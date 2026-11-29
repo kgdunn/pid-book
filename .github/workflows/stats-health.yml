@@ -1,0 +1,39 @@
+# Daily check that learnche.org's readership data is fresh and complete.
+#
+# The nightly build on the server (04:17 UTC) can go wrong without any
+# visible error: the /pid/stats dashboard then freezes on its last good day,
+# or shows days of zero reads, as it did for 23–26 November 2026 while
+# Caddy's rotated logs were not being read. This job reads the public
+# sparklines.json and fails when the newest day is older than yesterday, or
+# a day in the last week has under 30% of the usual reads. The rule is in
+# scripts/server/check-stats-health.py.
+#
+# A failed scheduled run is emailed by GitHub to the user who created the
+# workflow, or, after the workflow is disabled and re-enabled in the Actions
+# tab, to whoever re-enabled it. GitHub also turns off scheduled workflows
+# in a public repository after 60 days without activity, and emails a
+# warning first.
+name: Stats health
+
+on:
+  schedule:
+    - cron: "43 6 * * *" # 06:43 UTC, after the nightly build
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/stats-health.yml
+      - scripts/server/check-stats-health.py
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/server
+      - name: Check https://learnche.org/_stats/sparklines.json
+        run: python3 scripts/server/check-stats-health.py
