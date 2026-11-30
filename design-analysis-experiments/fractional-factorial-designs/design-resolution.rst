@@ -65,10 +65,12 @@ Generating the trade-off table
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The table is also computed, rather than read off the page, by ``process_improve``. The
-generators in each cell are found by an exhaustive *minimum-aberration* search: for every
-candidate set of generators the defining relation is worked out, the lengths of its words are
-counted, and the set that has the fewest short words is kept. Nothing is looked up from a
-catalogue, and the cells agree with :ref:`the printed table <DOE_design_trade_off_BHH_272>`.
+generators in each cell are those of the *minimum-aberration* design: for each candidate set of
+generators the defining relation is worked out, the lengths of its words are counted, and the
+set that has the fewest short words is kept. Where there are too many candidate sets to score on
+request, as for 12 or more factors in 64 runs, the design is read from a table stored in
+``process_improve``; each design in that table has as many words of each length as the published
+minimum-aberration design. The cells agree with :ref:`the printed table <DOE_design_trade_off_BHH_272>`.
 
 .. code-block:: python
 
