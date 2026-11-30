@@ -56,6 +56,9 @@ You can use the following table to visualize the trade-off between design resolu
 	:scale: 100
 	:align: center
 
+With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off
+for up to 50 factors.
+
 .. _DOE-trade-off-table-in-code:
 
 Generating the trade-off table
