@@ -589,6 +589,49 @@ factors and their interactions, since the two codings are still related by a fix
 :math:`\mathbf{T}`. And the fitted prediction :math:`\widehat{y}(\mathbf{x})` does not depend on the
 coding at all, so the I-optimality comparison is unaffected too.
 
+.. _DOE-orthogonal-coding:
+
+Only the comparison of two designs is free of the coding; a D-efficiency read on its own is not.
+The D-efficiency :math:`100\,\det(\mathbf{M})^{1/p}/N` scores a design against an ideal one whose
+information matrix is :math:`N\mathbf{I}`: every column orthogonal to the others, each with a sum of
+squares of :math:`N`. Continuous factors coded :math:`-1` and :math:`+1` meet that standard, but none
+of the three codings above does for a categorical factor. In the four-run example, one run at each
+level is the best that four runs can do, yet its D-efficiency is 25 under reference coding and 50
+under effects coding.
+
+*Orthogonal coding* rescales effects coding to meet the standard. The columns :math:`e_1` to
+:math:`e_{L-1}` are made orthogonal to each other, in order, and each is scaled so that its squares
+over the :math:`L` levels sum to :math:`L`. For :math:`L = 3`, with one row per level,
+
+.. math::
+
+    \begin{bmatrix} \sqrt{3/2} & -1/\sqrt{2} \\ 0 & \sqrt{2} \\ -\sqrt{3/2} & -1/\sqrt{2} \end{bmatrix}.
+
+A design that runs every level equally often then has :math:`\mathbf{M} = N\mathbf{I}` in the
+factor's columns, so it scores 100. The three codings of the four-run example, side by side:
+
+.. code-block:: python
+
+    import pandas as pd
+    from process_improve.experiments import evaluate_design
+
+    one_run_per_level = pd.DataFrame({"supplier": ["A", "B", "C", "D"]})
+    for coding in ["treatment", "effect", "orthogonal"]:
+        found = evaluate_design(one_run_per_level, model="supplier", metric="d_efficiency",
+                                categorical_coding=coding)
+        print(coding, round(found["d_efficiency"], 1))
+    # treatment 25.0
+    # effect 50.0
+    # orthogonal 100.0
+
+The two codings answer different questions. Orthogonal coding measures how close a design is to the
+ideal, so design software reports a design's D-, A- and E-efficiencies, its correlations and its
+alias matrix in it. Effects coding gives each coefficient a meaning, the departure of a level from
+the average, so the fitted model and the power of a test on one coefficient are reported in it. The
+``process-improve`` package keeps the same division: ``evaluate_design`` uses orthogonal coding for a
+design's properties and effects coding for power, and its ``categorical_coding`` argument sets one
+coding for all of them.
+
 The reason to include a categorical factor is often *robustness*. Suppose the categorical factor is
 a supplier whose material we cannot control, and we want the process to behave the same whatever
 that supplier delivers. A model with only a main effect for supplier says the suppliers differ by a
