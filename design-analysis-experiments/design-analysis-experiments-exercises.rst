@@ -638,6 +638,8 @@ Exercises
 
 		The experimental strategy changes by including axial points into the factorial design, allowing one to calculate the quadratic terms in the model, such as a :math:`b_{AA} x_A^2` term for the quadratic effect of factor **A**.
 
+.. _DOE-exercise-wood-polish:
+
 .. admonition:: Question
 
 	*Adapted from Box, Hunter and Hunter*
@@ -677,6 +679,8 @@ Exercises
 	+-----------+------------+-----------+------------+------------+------------+------------+
 	| 8         | |+|        | |+|       |  Q         |  No        |  No        |  Slightly  |
 	+-----------+------------+-----------+------------+------------+------------+------------+
+
+	You can check your reading of the table with Factorial, the designed-experiments app, which opens these eight runs with each answer entered as 1 (Yes, or Slightly) or 0 (No): the :factorial:`milky appearance <polish-milky>`, the :factorial:`viscosity <polish-viscous>` and the :factorial:`yellow colour <polish-yellow>`.
 
 	#.	What is the cause of a milky appearance?
 	#.	What causes a more viscous product?
