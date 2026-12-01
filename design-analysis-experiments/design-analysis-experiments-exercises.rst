@@ -343,6 +343,8 @@ Exercises
 	.. literalinclude:: ../figures/doe/bioreactor-case-improved.R
 			:language: s
 
+.. _DOE-exercise-product-stability:
+
 .. admonition:: Question
 
 	Your group is developing a new product, but have been struggling to get the product's stability, measured in days, to the level required. You are aiming for a stability value of 50 days or more. Four factors have been considered:
@@ -376,7 +378,11 @@ Exercises
 	| 8         | 8     | |+|           | |+|             | |+|             | |+|             | 20              |
 	+-----------+-------+---------------+-----------------+-----------------+-----------------+-----------------+
 
+	You can check your analysis with :factorial:`product-stability`, the designed-experiments app, which opens these eight runs with their results.
+
 	Where would you run the next experiment to try get the stability above 50 or greater?
+
+.. _DOE-exercise-central-composite:
 
 .. admonition:: Question
 
@@ -398,7 +404,7 @@ Exercises
 		:width: 900px
 		:alt:	../figures/doe/central-composite-question.svg
 
-	You can check your model with `Factorial <https://factori.al/>`__, the designed-experiments app: generate a central composite design in two factors, with rotatable axial points and 4 center points, type each result against its run, and analyse it with the quadratic model.
+	You can check your model with :factorial:`ccd-stirrer-question`, the designed-experiments app, which opens these twelve runs with their results.
 
 	If you are using R, you can use the ``rbind(...)`` or ``cbind(...)`` functions to build up your :math:`\mathbf{X}` matrix row-by-row or column-by-column. The equivalent of meshgrid in R is the ``expand.grid(...)`` function. See the `R code on the course website <https://learnche.org/4C3/Design_and_analysis_of_experiments_(2014)>`_ that shows how to generate surface plots in R.
 
@@ -632,6 +638,8 @@ Exercises
 
 		The experimental strategy changes by including axial points into the factorial design, allowing one to calculate the quadratic terms in the model, such as a :math:`b_{AA} x_A^2` term for the quadratic effect of factor **A**.
 
+.. _DOE-exercise-wood-polish:
+
 .. admonition:: Question
 
 	*Adapted from Box, Hunter and Hunter*
@@ -671,6 +679,8 @@ Exercises
 	+-----------+------------+-----------+------------+------------+------------+------------+
 	| 8         | |+|        | |+|       |  Q         |  No        |  No        |  Slightly  |
 	+-----------+------------+-----------+------------+------------+------------+------------+
+
+	You can check your reading of the table with Factorial, the designed-experiments app, which opens these eight runs with each answer entered as 1 (Yes, or Slightly) or 0 (No): the :factorial:`milky appearance <polish-milky>`, the :factorial:`viscosity <polish-viscous>` and the :factorial:`yellow colour <polish-yellow>`.
 
 	#.	What is the cause of a milky appearance?
 	#.	What causes a more viscous product?
