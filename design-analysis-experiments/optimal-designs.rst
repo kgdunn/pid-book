@@ -625,12 +625,12 @@ factor's columns, so it scores 100. The three codings of the four-run example, s
     # orthogonal 100.0
 
 The two codings answer different questions. Orthogonal coding measures how close a design is to the
-ideal, so design software reports a design's D-, A- and E-efficiencies, its correlations and its
-alias matrix in it. Effects coding gives each coefficient a meaning, the departure of a level from
-the average, so the fitted model and the power of a test on one coefficient are reported in it. The
-``process-improve`` package keeps the same division: ``evaluate_design`` uses orthogonal coding for a
-design's properties and effects coding for power, and its ``categorical_coding`` argument sets one
-coding for all of them.
+ideal, so a design's D-, A- and E-efficiencies, its correlations and its alias matrix are reported
+in it. Effects coding gives each coefficient a meaning, the departure of a level from the average, so
+the fitted model and the power of a test on one coefficient are reported in it. ``evaluate_design``
+in the ``process-improve`` package follows this division: orthogonal coding for a design's
+properties and effects coding for power, with a ``categorical_coding`` argument to set one coding for
+all of them.
 
 The reason to include a categorical factor is often *robustness*. Suppose the categorical factor is
 a supplier whose material we cannot control, and we want the process to behave the same whatever
