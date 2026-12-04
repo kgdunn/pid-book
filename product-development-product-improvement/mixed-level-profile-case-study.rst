@@ -184,6 +184,9 @@ The two efficiencies are normalized per run and differently from each other, so 
 column rather than across the row: D-efficiency scales as
 :math:`100\,|\mathbf{X}^T\mathbf{X}|^{1/p}/N`, and G-efficiency as :math:`100\,p/(N v_\text{max})`,
 with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest prediction variance.
+The six-level compound is in :ref:`orthogonal coding <DOE-orthogonal-coding>`, so that a design
+running every compound equally often would score 100; the code says so with
+``categorical_coding="orthogonal"``, so the scores do not depend on the library's default.
 
 .. code-block:: python
 
@@ -195,7 +198,8 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
                             model_type="quadratic", random_state=42)
         m = evaluate_design(d, model="quadratic",
                             metric=["d_efficiency", "average_prediction_variance",
-                                    "g_efficiency", "fds"])
+                                    "g_efficiency", "fds"],
+                            categorical_coding="orthogonal")
         return d, m
 
     print("design, n, D-eff, average prediction variance, G-eff, FDS median, FDS max")
@@ -207,10 +211,10 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
             print(f"{criterion}, {budget}, {m['d_efficiency']:.1f}, "
                   f"{m['average_prediction_variance']:.3g}, {m['g_efficiency']:.1f}, "
                   f"{q['0.5']:.2f}, {q['1']:.2f}")
-            # i_optimal, 60, 24.1, 0.41, 40.5, 0.39, 1.65
-            # i_optimal, 48, 22.2, 0.6, 26.9, 0.55, 3.10
-            # d_optimal, 60, 28.1, 0.585, 66.0, 0.59, 1.01
-            # d_optimal, 48, 26.1, 1.49, 30.5, 1.47, 2.74
+            # i_optimal, 60, 58.9, 0.41, 40.5, 0.39, 1.65
+            # i_optimal, 48, 54.5, 0.6, 26.9, 0.55, 3.10
+            # d_optimal, 60, 68.3, 0.625, 62.2, 0.62, 1.07
+            # d_optimal, 48, 63.9, 1.49, 30.5, 1.47, 2.74
             fig.add_scatter(x=[float(k) for k in q], y=list(q.values()),
                             mode="lines+markers",
                             line=dict(color=colour, dash=dash, width=width),
@@ -236,25 +240,25 @@ design has the lower average prediction variance.
         - :math:`\downarrow` FDS median
         - :math:`\downarrow` FDS max
     *   - I-optimal, n = 60
-        - 24.1
+        - 58.9
         - 0.410
         - 40.5
         - 0.39
         - 1.65
     *   - I-optimal, n = 48
-        - 22.2
+        - 54.5
         - 0.600
         - 26.9
         - 0.55
         - 3.10
     *   - D-optimal, n = 60
-        - 28.1
-        - 0.585
-        - 66.0
-        - 0.59
-        - 1.01
+        - 68.3
+        - 0.625
+        - 62.2
+        - 0.62
+        - 1.07
     *   - D-optimal, n = 48
-        - 26.1
+        - 63.9
         - 1.49
         - 30.5
         - 1.47
