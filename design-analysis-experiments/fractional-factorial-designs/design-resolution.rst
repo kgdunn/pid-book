@@ -56,16 +56,20 @@ You can use the following table to visualize the trade-off between design resolu
 	:scale: 100
 	:align: center
 
+With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off
+for up to 50 factors.
+
 .. _DOE-trade-off-table-in-code:
 
 Generating the trade-off table
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The table is also computed, rather than read off the page, by ``process_improve``. The
-generators in each cell are found by an exhaustive *minimum-aberration* search: for every
-candidate set of generators the defining relation is worked out, the lengths of its words are
-counted, and the set that has the fewest short words is kept. Nothing is looked up from a
-catalogue, and the cells agree with :ref:`the printed table <DOE_design_trade_off_BHH_272>`.
+generators in each cell are those of the *minimum-aberration* design: for each candidate set of
+generators the defining relation is worked out, the lengths of its words are counted, and the
+set that has the fewest short words is kept. Where there are too many candidate sets to score,
+the design comes from a stored table, checked against the published minimum-aberration designs.
+The cells agree with :ref:`the printed table <DOE_design_trade_off_BHH_272>`.
 
 .. code-block:: python
 
