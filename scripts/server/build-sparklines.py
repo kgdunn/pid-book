@@ -69,7 +69,7 @@ Default config path is /etc/pid-book/sparklines.conf if it exists,
 otherwise the defaults below. The config is a tiny INI file:
 
     [paths]
-    logs = /var/log/caddy/learnche.org.access.log* /var/log/learnche-archive/access.log*
+    logs = /var/log/caddy/learnche.org.access* /var/log/learnche-archive/access.log*
     output = /var/www/learnche.org/_stats/sparklines.json
     bot_list = /etc/pid-book/bots.txt
 
@@ -108,9 +108,12 @@ LOG = logging.getLogger("build-sparklines")
 DEFAULT_CONFIG = "/etc/pid-book/sparklines.conf"
 
 DEFAULT_LOG_GLOBS = [
-    # Caddy's default per-host log path on Debian/Ubuntu installs (the
-    # post-migration target server).
-    "/var/log/caddy/learnche.org.access.log*",
+    # Caddy's per-host log on the Hetzner server. The pattern must not end
+    # in ".log*": Caddy rolls the file to
+    # learnche.org.access-<timestamp>-size.log.gz, and "access.log*" matches
+    # only the live file, which silently drops every day before the last
+    # roll (about one day of traffic per 50 MiB file).
+    "/var/log/caddy/learnche.org.access*",
     # Current pre-migration server: Apache per-vhost CustomLog path. This
     # is where learnche.org actually logs today; keep it in the default
     # list so a config drift toward the Caddy path does not silently

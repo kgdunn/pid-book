@@ -110,6 +110,37 @@ curl -sf -o /dev/null -w '%{http_code}\n' https://learnche-pid.goatcounter.com/c
 
 ## Daily verification
 
+### The automatic check
+
+`.github/workflows/stats-health.yml` runs every day at 06:43 UTC, after the
+04:17 UTC nightly build, and runs `scripts/server/check-stats-health.py`
+against the public `sparklines.json`. It fails, and GitHub emails the
+failed run, when:
+
+* the newest day in the file is older than yesterday (the nightly build
+  has stopped), or
+* a day in the last week has under 30% of the usual daily reads, where
+  "usual" is the median of the 28 normal days before it. A drop that large
+  means log data was not read; the US Thanksgiving dip is about 30%.
+
+`/pid/stats` shows the same two conditions as a warning above the chart,
+using the same rule (`lowDays` in `_static/js/telemetry.js`).
+
+GitHub sends a scheduled workflow's failure email to the user who created
+the workflow. To make sure it reaches you, open the Actions tab, select
+**Stats health**, choose **Disable workflow** from the `...` menu, then
+**Enable workflow**: the person who re-enables it receives the emails from
+then on. Do the same after GitHub turns the schedule off for inactivity
+(60 days without activity in the repository; it emails a warning first).
+
+To run the check by hand, from anywhere:
+
+```sh
+python3 scripts/server/check-stats-health.py                    # the public file
+python3 scripts/server/check-stats-health.py --recent 180       # every gap in the history
+python3 scripts/server/check-stats-health.py /var/www/learnche.org/_stats/sparklines.json
+```
+
 ### Is it working?
 
 ```sh
@@ -419,6 +450,26 @@ for day in sorted(t)[-21:]:
     print(day, name, str(t[day]).rjust(6))
 "
 ```
+
+### "Several days in a row show zero reads."
+
+A run of zero days that ends at the newest day with a partial count is the
+signature of log files the pipeline does not read. Caddy rolls its log at
+`roll_size` to `learnche.org.access-<timestamp>-size.log.gz`; if the
+`logs =` line in `/etc/pid-book/sparklines.conf` ends in
+`learnche.org.access.log*`, only the live file matches, and every day
+before the last roll reads as zero. This happened from 22 to 27 November
+2026. Compare the two:
+
+```sh
+sudo ls -lh /var/log/caddy/ | grep learnche
+grep '^logs' /etc/pid-book/sparklines.conf
+```
+
+The pattern must be `/var/log/caddy/learnche.org.access*`. Fix the line
+and run `build-sparklines.py` and `run-goaccess.sh` once by hand. Both
+re-read every log on each run, and count unique IPs per page and day, so
+the missing days come back without double counting.
 
 ### "The window is shorter than the 365 days I configured."
 

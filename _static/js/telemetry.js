@@ -142,6 +142,30 @@
     });
   }
 
+  // The indexes of the days in `totals` with under 30% of the usual reads,
+  // where "usual" is the median of the 28 normal days before. A drop that
+  // large means log data was not read, not that readers stayed away. A
+  // flagged day is left out of later baselines, so a long outage stays
+  // flagged. scripts/server/check-stats-health.py applies the same rule in
+  // the daily check that emails the maintainer: keep the two in step.
+  function lowDays(totals) {
+    var normal = [];
+    var low = [];
+    totals.forEach(function (reads, i) {
+      var usual = normal.length >= 7 ? median(normal.slice(-28)) : 0;
+      if (reads < 0.3 * usual) low.push(i);
+      else normal.push(reads);
+    });
+    return low;
+  }
+  function median(values) {
+    var s = values.slice().sort(function (a, b) {
+      return a - b;
+    });
+    var m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
   // "14 Nov" from "2026-11-14", in the reader's locale. No year: the days
   // shown span less than one.
   function formatDay(iso, weekday) {
@@ -473,6 +497,45 @@
           ? '<p class="pid-stats-offnote"><span class="pid-stats-offdot"></span> Off the scale: ' +
             offDays.join(", ") + ".</p>"
           : "";
+
+        // Warnings above the chart: days that are probably missing from the
+        // data (lowDays), and a data file the nightly build has stopped
+        // updating. The newest complete day is yesterday, or the day before
+        // in the hours until the nightly build runs, so up to 2 days behind
+        // is normal.
+        function warning(title, body) {
+          return (
+            '<div class="admonition warning"><p class="admonition-title">' + title +
+            "</p><p>" + body + "</p></div>"
+          );
+        }
+        var runs = [];
+        lowDays(site).forEach(function (i) {
+          var last = runs[runs.length - 1];
+          if (last && last[1] === i - 1) last[1] = i;
+          else runs.push([i, i]);
+        });
+        var when = runs.map(function (r) {
+          return formatDay(days[r[0]]) + (r[1] > r[0] ? " to " + formatDay(days[r[1]]) : "");
+        });
+        var warnings = when.length
+          ? warning(
+              "Days probably missing from the data",
+              (when.length > 1 ? when.slice(0, -1).join(", ") + " and " : "") + when[when.length - 1] +
+                ": under 30% of the usual daily reads (the median of the 28 normal days before). " +
+                "A drop that large means the server logs for those days were probably not read, " +
+                "so the chart and the figures below undercount them."
+            )
+          : "";
+        var behind = Math.floor((Date.now() - Date.parse(days[n - 1] + "T00:00:00Z")) / 864e5);
+        if (behind > 2) {
+          warnings += warning(
+            "These figures are out of date",
+            "The newest day shown is " + formatDay(days[n - 1]) + ", " + behind +
+              " days ago. The nightly update of the data has stopped."
+          );
+        }
+
         var ticks = "";
         for (var t = 0; t <= top; t += step) {
           ticks +=
@@ -503,6 +566,7 @@
           .join("");
         var edge = '<input type="range" min="0" max="' + (n - 1) + '" aria-label="Edge of the window of days">';
         daily.innerHTML =
+          warnings +
           '<div class="pid-stats-bar"><span class="pid-stats-presets">' + presets + "</span>" +
           '<span class="pid-stats-readout"></span></div>' +
           '<div class="pid-stats-plot">' + ticks +

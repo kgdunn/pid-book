@@ -371,9 +371,17 @@ European pre-dawn).
 `sparklines.conf` instead, so the two halves cannot drift apart. The
 pre-migration Apache server logs the learnche.org vhost to
 `/var/www/logs/learnche.org/access.log*`; the post-migration Caddy box
-will use `/var/log/caddy/learnche.org.access.log*`. The shipped
+will use `/var/log/caddy/learnche.org.access*`. The shipped
 `sparklines.conf.example` lists both, so the same config works across the
 move.
+
+The Caddy pattern deliberately does not end in `.log*`. Caddy rolls the
+log at `roll_size` (50 MiB, about one day of traffic) to
+`learnche.org.access-<timestamp>-size.log.gz`, which
+`learnche.org.access.log*` does not match. With that narrower pattern the
+pipeline reads only the live file, and every day before the last roll
+shows zero reads. This happened from 22 to 27 November 2026, and the
+daily health check described in `operations.md` exists to catch it.
 
 To run once immediately and verify:
 
@@ -579,7 +587,7 @@ python3 -m json.tool /tmp/sparklines.json | head -40
 
 If the output looks empty:
 
-* Are the log globs matching? Add `--logs '/var/log/caddy/learnche.org.access.log*'`
+* Are the log globs matching? Add `--logs '/var/log/caddy/learnche.org.access*'`
   explicitly.
 * Are all hits being dropped as bots? Try `--bot-list /dev/null` for
   a one-shot run that uses the fallback list — if that helps,

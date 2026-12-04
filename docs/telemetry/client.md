@@ -417,6 +417,21 @@ that the text keeps its shape while the drawing stretches:
   month;
 * a cursor line and a readout that follow the pointer (`onHover`).
 
+### Warnings above the chart
+
+Two conditions put a theme `admonition warning` box above the chart:
+
+* **Days probably missing.** `lowDays()` flags each day with under 30%
+  of the usual reads, where "usual" is the median of the 28 normal days
+  before it. A flagged day stays out of later baselines, so a long outage
+  is flagged for its whole length. Consecutive days are named as one
+  range ("23 Nov to 26 Nov"). The rule is the one the daily
+  `stats-health` workflow applies in `scripts/server/check-stats-health.py`;
+  keep the two in step.
+* **Out of date.** The newest day shown is more than 2 days before the
+  reader's clock. Up to 2 is normal: yesterday, or the day before in the
+  hours until the nightly build runs.
+
 ### The slider
 
 The slider is two `<input type="range">` elements laid over the
