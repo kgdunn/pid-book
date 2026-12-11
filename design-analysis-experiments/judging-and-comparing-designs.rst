@@ -376,8 +376,8 @@ worst-case values; the next section uses it to draw the plot.
 	# precision-optimal (A-optimal) 13-run OMARS member of the same foldover family,
 	# the latter carrying two estimable two-factor interactions. is_omars confirms each.
 	factors4 = [Factor(name=c, low=-1, high=1) for c in "ABCD"]
-	dsd4 = np.asarray(generate_design(factors4, design_type="dsd").design[list("ABCD")],
-	                  float)
+	dsd4 = np.asarray(generate_design(factors4, design_type="dsd", budget=9)  # 13 runs without a budget
+	                  .design[list("ABCD")], float)
 	omars4 = np.asarray(
 	    generate_omars(factors4, n_runs=13, model="main_quadratic",
 	                   selection_criterion="a_optimal").design[list("ABCD")], float)
