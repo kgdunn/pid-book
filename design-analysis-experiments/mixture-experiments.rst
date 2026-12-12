@@ -37,6 +37,8 @@ keep the sum at one. The ingredient proportions therefore cannot be made orthogo
 effects cannot be estimated independently, unlike the factors of a
 :ref:`factorial design <DOE-two-level-factorials>`.
 
+.. _kg-constraint:
+
 Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle,
 usually drawn as a :index:`ternary plot`: each vertex is a pure component, each edge is a
 two-ingredient blend, and the interior holds the full three-ingredient blends. Constraints such
@@ -61,6 +63,8 @@ intercept.
 .. math::
 
 	x_i^2 = x_i\left(1 - \sum_{j \ne i} x_j\right) = x_i - \sum_{j \ne i} x_i x_j.
+
+.. _kg-quadratic-model:
 
 A pure quadratic :math:`x_i^2` is thus a linear combination of the ingredient's own linear term
 and its cross-products with the other ingredients. Once the linear and two-factor terms are in

@@ -728,7 +728,9 @@ Read together, the plots make these points:
 * **The measures disagree about which design is best.** At twenty-one runs with one centre run
   there are 1859 OMARS designs, and the six measures of the first two rows pick four different
   ones. A single number in a cell would have to say which measure it is.
-* **Power is not a single number either.** It needs an effect size and a significance level, gives
+* .. _kg-effect-size:
+
+  **Power is not a single number either.** It needs an effect size and a significance level, gives
   a separate value for each type of term, and changes with the model being scored.
 
 The two tools therefore divide the work. The trade-off table sets the run count from capability

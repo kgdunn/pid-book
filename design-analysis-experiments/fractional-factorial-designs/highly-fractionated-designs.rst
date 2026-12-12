@@ -3,6 +3,8 @@
 Highly fractionated designs: beyond half-fractions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-fractional-factorial:
+
 Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}` is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so on.
 
 The purpose of a fractionated design is to reduce the number of experiments when your budget - or time - does not allow you to complete a full factorial. Also, the full factorial is often not required, especially when :math:`k` is greater than about 4, since the higher-order interaction terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, then our options are to run a:
@@ -124,6 +126,8 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 #.	The choice of generators is not unique and other choices may lead to a different, more preferable confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just reassign the factors to the letters to achieve the "least-worst" confounding for your situation.
 
-#.	In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
+#.	.. _kg-defining-relation:
+
+        In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
 
 There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without having to go through the process shown in this section. This is described next when we look at :ref:`design resolution <DOE-design-resolution>`.

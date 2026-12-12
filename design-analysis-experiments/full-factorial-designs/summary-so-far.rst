@@ -13,13 +13,18 @@ Summary so far
 
 		y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e
 
+	.. _kg-hierarchy-rule:
+	.. _kg-interpret-with-interaction:
+
 	*We cannot interpret the main effects separately from the interaction effects* when we have significant interaction terms in the model.  Also, if you conclude the interaction term is significant, then you must also include all main factors that make up that interaction term in the model.
 
 	For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page 185.
 
 -	Factorial designs use the collected data much more efficiently than one-at-a-time experimentation. As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, the estimated variance is halved when using a factorial design compared to a COST approach.
 
--	A small or zero effect from an :math:`x` variable to the :math:`y` response variable implies the :math:`y` is insensitive to that :math:`x`. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
+-	.. _kg-robustness:
+
+        A small or zero effect from an :math:`x` variable to the :math:`y` response variable implies the :math:`y` is insensitive to that :math:`x`. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
 
 Example: analysis of systems with 4 factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

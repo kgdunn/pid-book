@@ -16,6 +16,8 @@ Furthermore, we are probably interested in only the 5 main effects and 10 two-fa
 
 Running a half fraction, or quarter fraction, of the full set will allow us to estimate the main effects and two-factor interactions (2fi) in many cases, at the expense of *confounding* the higher interactions. [We will explain exactly what is meant by that term *confounding* later on, but for now you can interpret it is as 'confused with'].
 
+.. _kg-three-factor-interaction:
+
 For many real systems it is the main effects that are mostly of interest, and at most two-factor interactions. Very very seldom do three-factor interactions occur, nor are they often of practical significance. As such, we are willing to allow some confounding (confusing) with these factors.
 
 So let's move into this section where we show how to construct and analyze these :index:`fractional factorials <pair: fractional factorial; experiments>`, which are tremendously useful when :index:`screening <pair: screening designs; experiments>` many variables - especially for a first-pass at experimenting on a new system. They are used when you, as the experimenter, suspect that you have more factors on your list than are actually needed. Which ones can you eliminate?

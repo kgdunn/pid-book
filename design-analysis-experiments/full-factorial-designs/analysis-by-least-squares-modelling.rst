@@ -101,6 +101,8 @@ Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\ma
 		:align: center
 		:scale: 45
 
+	.. _kg-ex-two-factor:
+
 	The 61.5 term in the least squares model is the expected conversion at the baseline conditions. Notice from the least squares equations how it is just the average of the four experimental values, even though we did not actually perform an experiment at the center.
 
 Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-effects>` where the four outcome values in standard order were
