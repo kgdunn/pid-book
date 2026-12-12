@@ -463,7 +463,7 @@
     "two-sample t-test"
    ],
    "book_label": "DOE_expts_with_single_variable",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27",
    "quote": "We first calculate a pooled variance, then a",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
    "book_anchor": "kg-two-group-comparison",
@@ -540,7 +540,7 @@
    "definition": "The reference distribution for a difference or a coefficient divided by its standard error.",
    "aliases": [],
    "book_label": "DOE_expts_with_single_variable",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:35",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:39",
    "quote": "from the data (rather than known), this statistic is strictly",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
@@ -1152,7 +1152,7 @@
     "center run"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:270",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272",
    "quote": "Note that the center point runs do not change the orthogonality of",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
@@ -2274,7 +2274,7 @@
    "definition": "Interaction terms similar to or larger than the main effects.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:282",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:286",
    "quote": "The two-factor interaction terms become similar to, or larger than, the main effect terms.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2513,7 +2513,7 @@
    "definition": "Spend no more than 20% to 25% of time and budget on the first group of experiments.",
    "aliases": [],
    "book_label": "DOE-general-approach",
-   "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:20",
+   "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:22",
    "quote": "do not spend more than 20% to 25% of your time and budget on your first group of experiments.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
@@ -3840,7 +3840,7 @@
    "definition": "Judges effects of an unreplicated design against a pseudo standard error from the small effects: beyond the margin of error is significant; the simultaneous margin allows for testing all.",
    "aliases": [],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112",
    "quote": "When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still place an objective cutoff",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
@@ -4904,14 +4904,14 @@
    "source": "two_group_comparison",
    "type": "USES",
    "target": "pooled_variance",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27",
    "also": []
   },
   {
    "source": "two_group_comparison",
    "type": "USES",
    "target": "confidence_interval",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27",
    "also": [
     "reviewed_text_2"
    ]
@@ -4920,7 +4920,7 @@
    "source": "two_group_comparison",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:35",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:39",
    "also": [
     "reviewed_text_2"
    ]
@@ -5205,7 +5205,7 @@
    "source": "robustness",
    "type": "APPLIES_TO",
    "target": "main_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:22",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:27",
    "also": []
   },
   {
@@ -5231,7 +5231,7 @@
    "source": "center_point",
    "type": "KEEPS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:270",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5278,7 +5278,7 @@
    "source": "pareto_plot",
    "type": "REQUIRES",
    "target": "coding",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:31",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33",
    "also": []
   },
   {
@@ -5573,7 +5573,7 @@
    "source": "resolution_iii",
    "type": "SUITED_TO",
    "target": "screening",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:24",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:25",
    "also": [
     "reviewed_text_2"
    ]
@@ -5922,7 +5922,7 @@
    "source": "big_interactions",
    "type": "INDICATES",
    "target": "near_optimum",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:282",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:286",
    "also": []
   },
   {
@@ -6167,7 +6167,7 @@
    "source": "budget_rule",
    "type": "APPLIES_TO",
    "target": "sequential_experimentation",
-   "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:20",
+   "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:22",
    "also": []
   },
   {
@@ -6218,7 +6218,7 @@
    "source": "optimal_design",
    "type": "USES",
    "target": "candidate_set",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:119",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:121",
    "also": [
     "reviewed_text_2"
    ]
@@ -6422,7 +6422,7 @@
    "source": "ex_brittleness",
    "type": "ILLUSTRATES",
    "target": "randomization_test",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:204",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:206",
    "also": []
   },
   {
@@ -6443,7 +6443,7 @@
    "source": "ex_two_factor",
    "type": "ILLUSTRATES",
    "target": "least_squares_model",
-   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:8",
+   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:10",
    "also": []
   },
   {
@@ -6464,7 +6464,7 @@
    "source": "ex_pollutant",
    "type": "ILLUSTRATES",
    "target": "two_factor_interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:132",
+   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134",
    "also": []
   },
   {
@@ -6506,7 +6506,7 @@
    "source": "ex_8_factor",
    "type": "ILLUSTRATES",
    "target": "resolution_iv",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:16",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:18",
    "also": []
   },
   {
@@ -6557,7 +6557,7 @@
    "source": "q_narrow_factors",
    "type": "ANSWERED_BY",
    "target": "screening",
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:13",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14",
    "also": []
   },
   {
@@ -6991,7 +6991,7 @@
    "source": "variance_inflation_factor",
    "type": "GENERALIZES",
    "target": "maximum_absolute_correlation_between_model_terms",
-   "evidence": "design-analysis-experiments/judging-and-comparing-designs.rst:591",
+   "evidence": "design-analysis-experiments/judging-and-comparing-designs.rst:593",
    "also": []
   },
   {
@@ -7278,14 +7278,14 @@
    "source": "lenth_method",
    "type": "APPLIES_TO",
    "target": "pareto_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:31",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33",
    "also": []
   },
   {
    "source": "effect_sparsity",
    "type": "JUSTIFIES",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112",
    "also": []
   },
   {
@@ -7458,7 +7458,7 @@
    "source": "scheffe_model",
    "type": "SUITED_TO",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:87",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:89",
    "also": [
     "reviewed_text_1"
    ]
@@ -7596,7 +7596,7 @@
    "source": "lenth_method",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112",
    "also": []
   },
   {
@@ -7619,7 +7619,7 @@
    "source": "pseudo_standard_error",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112",
    "also": []
   },
   {
@@ -7656,7 +7656,7 @@
    "source": "half_normal_plot",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112",
    "also": []
   },
   {
@@ -8404,7 +8404,7 @@
    "source": "constraint",
    "type": "LIMITS",
    "target": "region_of_interest",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:34",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:32",
    "also": [
     "reviewed_text_2"
    ]

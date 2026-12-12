@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: d9537a4cee0d37c60f952cf8f71dabfa9e40895b
+checked_against: 76890a2114344138d9912deb764885463178c57e
 
 nodes:
 - id: experiment
@@ -235,7 +235,7 @@ nodes:
   - pooled t-test
   - two-sample t-test
   book_label: DOE_expts_with_single_variable
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27
   quote: We first calculate a pooled variance, then a
 - id: pooled_variance
   name: Pooled variance
@@ -272,7 +272,7 @@ nodes:
   definition: The reference distribution for a difference or a coefficient divided by its standard error.
   aliases: []
   book_label: DOE_expts_with_single_variable
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:35
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:39
   quote: from the data (rather than known), this statistic is strictly
 - id: null_hypothesis
   name: Null hypothesis
@@ -579,7 +579,7 @@ nodes:
   - baseline run
   - center run
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:270
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272
   quote: Note that the center point runs do not change the orthogonality of
 - id: standard_error
   name: Standard error
@@ -1127,7 +1127,7 @@ nodes:
   definition: Interaction terms similar to or larger than the main effects.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:282
+  evidence: design-analysis-experiments/response-surface-methods.rst:286
   quote: The two-factor interaction terms become similar to, or larger than, the main effect terms.
 - id: center_mismatch
   name: Center point far from prediction
@@ -1246,7 +1246,7 @@ nodes:
   definition: Spend no more than 20% to 25% of time and budget on the first group of experiments.
   aliases: []
   book_label: DOE-general-approach
-  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:20
+  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:22
   quote: do not spend more than 20% to 25% of your time and budget on your first group of experiments.
 - id: after_the_experiment
   name: The best time to run an experiment
@@ -1902,7 +1902,7 @@ nodes:
     beyond the margin of error is significant; the simultaneous margin allows for testing all.'
   aliases: []
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112
   quote: When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still
     place an objective cutoff
 - id: pseudo_standard_error
@@ -2334,9 +2334,9 @@ edges:
 - [pairing, LIMITS, disturbance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:14"]
 - [blocking, LIMITS, disturbance, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:26"]
 - [pairing, IS_A, blocking, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:14"]
-- [two_group_comparison, USES, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23"]
-- [two_group_comparison, USES, confidence_interval, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:23"]
-- [two_group_comparison, USES, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:35"]
+- [two_group_comparison, USES, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27"]
+- [two_group_comparison, USES, confidence_interval, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27"]
+- [two_group_comparison, USES, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:39"]
 - [two_group_comparison, AGREES_WITH, least_squares_model, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:183"]
 - [indicator_variable, PART_OF, least_squares_model, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:155"]
 - [confidence_interval, TESTS, statistical_significance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:41"]
@@ -2369,16 +2369,16 @@ edges:
 - [coding, ENABLES, coefficient, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:4"]
 - [hierarchy_rule, APPLIES_TO, interaction, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19"]
 - [interpret_with_interaction, APPLIES_TO, main_effect, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19"]
-- [robustness, APPLIES_TO, main_effect, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:22"]
+- [robustness, APPLIES_TO, main_effect, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:27"]
 - [replicate, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:44"]
 - [center_point, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:270"]
+- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272"]
 - [repeat_measurement, CONTRASTS_WITH, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14"]
 - [noise_standard_deviation, REQUIRES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:8"]
 - [se_significance, REQUIRES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
 - [se_significance, USES, confidence_interval, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:221"]
 - [se_significance, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:274"]
-- [pareto_plot, REQUIRES, coding, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:31"]
+- [pareto_plot, REQUIRES, coding, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
 - [pareto_plot, SHOWS, coefficient, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:36"]
 - [pareto_plot, CONTRASTS_WITH, se_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
 - [refit, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:290"]
@@ -2412,7 +2412,7 @@ edges:
 - [resolution_iii, IS_A, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:25"]
 - [resolution_iv, IS_A, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:35"]
 - [resolution_v, IS_A, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:45"]
-- [resolution_iii, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:24"]
+- [resolution_iii, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:25"]
 - [resolution_v, SUITED_TO, phase_optimize, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:46"]
 - [saturated_design, HAS_PROPERTY, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:10"]
 - [trade_off_table, SHOWS, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
@@ -2453,7 +2453,7 @@ edges:
 - [curvature_check, TESTS, curvature, "design-analysis-experiments/response-surface-methods.rst:294"]
 - [plateau, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:274"]
 - [overshoot, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:278"]
-- [big_interactions, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:282"]
+- [big_interactions, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:286"]
 - [center_mismatch, INDICATES, curvature, "design-analysis-experiments/response-surface-methods.rst:878"]
 - [curvature, REMEDIED_BY, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:294"]
 - [overshoot, REMEDIED_BY, last_best_point, "design-analysis-experiments/response-surface-methods.rst:212"]
@@ -2484,14 +2484,14 @@ edges:
 - [phase_sequential, USES, projectivity, "design-analysis-experiments/general-approach-for-experimentation.rst:45"]
 - [phase_optimize, USES, rsm, "design-analysis-experiments/general-approach-for-experimentation.rst:48"]
 - [phase_maintain, USES, evop, "design-analysis-experiments/general-approach-for-experimentation.rst:55"]
-- [budget_rule, APPLIES_TO, sequential_experimentation, "design-analysis-experiments/general-approach-for-experimentation.rst:20"]
+- [budget_rule, APPLIES_TO, sequential_experimentation, "design-analysis-experiments/general-approach-for-experimentation.rst:22"]
 - [after_the_experiment, APPLIES_TO, sequential_experimentation, "design-analysis-experiments/general-approach-for-experimentation.rst:13"]
 - [first_run_center, APPLIES_TO, center_point, "design-analysis-experiments/general-approach-for-experimentation.rst:32"]
 - [first_run_center, APPLIES_TO, phase_screening, "design-analysis-experiments/general-approach-for-experimentation.rst:32"]
 - [constraint, CAUSES, lost_orthogonality, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:57"]
 - [constraint, REMEDIED_BY, optimal_design, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:59"]
 - [optimal_design, IS_A, designed_experiment, "design-analysis-experiments/optimal-designs.rst:10"]
-- [optimal_design, USES, candidate_set, "design-analysis-experiments/optimal-designs.rst:119"]
+- [optimal_design, USES, candidate_set, "design-analysis-experiments/optimal-designs.rst:121"]
 - [optimal_design, USES, exchange_algorithm, "design-analysis-experiments/optimal-designs.rst:347"]
 - [optimal_design, USES, optimality_criterion, "design-analysis-experiments/optimal-designs.rst:85"]
 - [optimal_design, REQUIRES, specify_model, "design-analysis-experiments/optimal-designs.rst:124"]
@@ -2516,26 +2516,26 @@ edges:
 - [ex_cost_bioreactor, ILLUSTRATES, cost, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:29"]
 - [ex_cost_bioreactor, ILLUSTRATES, false_optimum, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:52"]
 - [ex_tea, ILLUSTRATES, randomization, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202"]
-- [ex_brittleness, ILLUSTRATES, randomization_test, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:204"]
+- [ex_brittleness, ILLUSTRATES, randomization_test, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:206"]
 - [ex_brittleness, ILLUSTRATES, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:181"]
 - [ex_two_factor, ILLUSTRATES, main_effect, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:93"]
-- [ex_two_factor, ILLUSTRATES, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:8"]
+- [ex_two_factor, ILLUSTRATES, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:10"]
 - [ex_handwashing, ILLUSTRATES, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:138"]
 - [ex_pollutant, ILLUSTRATES, full_factorial, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:42"]
-- [ex_pollutant, ILLUSTRATES, two_factor_interaction, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:132"]
+- [ex_pollutant, ILLUSTRATES, two_factor_interaction, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134"]
 - [ex_yield_pressure, ILLUSTRATES, happenstance_data, "design-analysis-experiments/why-learning-about-systems-is-important.rst:55"]
 - [ex_yield_pressure, ILLUSTRATES, correlation, "design-analysis-experiments/why-learning-about-systems-is-important.rst:71"]
 - [ex_7_factor_screen, ILLUSTRATES, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:10"]
 - [ex_7_factor_screen, ILLUSTRATES, alias_structure, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:32"]
 - [ex_7_factor_screen, ILLUSTRATES, single_factor_foldover, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:16"]
-- [ex_8_factor, ILLUSTRATES, resolution_iv, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:16"]
+- [ex_8_factor, ILLUSTRATES, resolution_iv, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:18"]
 - [ex_raw_material_blocks, ILLUSTRATES, blocking, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:68"]
 - [ex_rsm_profit, ILLUSTRATES, rsm, "design-analysis-experiments/response-surface-methods.rst:550"]
 - [ex_rsm_profit, ILLUSTRATES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:292"]
 - [ex_rsm_profit, ILLUSTRATES, ccd, "design-analysis-experiments/response-surface-methods.rst:322"]
 - [ex_fruit_punch, ILLUSTRATES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:186"]
 - [ex_cell_culture, ILLUSTRATES, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/index.rst:17"]
-- [q_narrow_factors, ANSWERED_BY, screening, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:13"]
+- [q_narrow_factors, ANSWERED_BY, screening, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14"]
 - [q_after_screening, ANSWERED_BY, phase_sequential, "design-analysis-experiments/general-approach-for-experimentation.rst:45"]
 - [q_after_screening, ANSWERED_BY, rsm, "design-analysis-experiments/response-surface-methods.rst:913"]
 - [q_old_data, ANSWERED_BY, least_squares_model, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14"]
@@ -2594,7 +2594,7 @@ edges:
 - [judge_separability_and_precision_separately, USES, optimality_criterion, "design-analysis-experiments/judging-and-comparing-designs.rst:528"]
 - [cost, ILLUSTRATES, judge_separability_and_precision_separately, "design-analysis-experiments/judging-and-comparing-designs.rst:576"]
 - [maximum_absolute_correlation_between_model_terms, MEASURES, confounding, "design-analysis-experiments/judging-and-comparing-designs.rst:567"]
-- [variance_inflation_factor, GENERALIZES, maximum_absolute_correlation_between_model_terms, "design-analysis-experiments/judging-and-comparing-designs.rst:591"]
+- [variance_inflation_factor, GENERALIZES, maximum_absolute_correlation_between_model_terms, "design-analysis-experiments/judging-and-comparing-designs.rst:593"]
 - [variance_inflation_factor, MEASURES, orthogonality, "design-analysis-experiments/judging-and-comparing-designs.rst:612"]
 - [alias_matrix, MEASURES, confounding, "design-analysis-experiments/judging-and-comparing-designs.rst:642"]
 - [alias_matrix, APPLIES_TO, omars_design, "design-analysis-experiments/judging-and-comparing-designs.rst:669"]
@@ -2632,8 +2632,8 @@ edges:
 - [minimum_aberration, USES, resolution, "design-analysis-experiments/omars-designs.rst:524"]
 - [minimum_aberration, MEASURES, word, "design-analysis-experiments/omars-designs.rst:525"]
 - [minimum_aberration, USES, trade_off_table, "design-analysis-experiments/omars-designs.rst:525"]
-- [lenth_method, APPLIES_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:31"]
-- [effect_sparsity, JUSTIFIES, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106"]
+- [lenth_method, APPLIES_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
+- [effect_sparsity, JUSTIFIES, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [lenth_method, USES, pseudo_standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
 - [half_normal_plot, SHOWS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
 - [pseudo_standard_error, ESTIMATES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
@@ -2655,7 +2655,7 @@ edges:
 - [overall_desirability, ALTERNATIVE_TO, sweet_spot, "design-analysis-experiments/multi-response-optimization.rst:259"]
 - [confirm_the_prediction, APPLIES_TO, optimum, "design-analysis-experiments/multi-response-optimization.rst:457"]
 - [overall_desirability, PRECEDES, confirm_the_prediction, "design-analysis-experiments/screen-then-optimise-study.rst:22"]
-- [scheffe_model, SUITED_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:87"]
+- [scheffe_model, SUITED_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:89"]
 - [mixture_constraint, CAUSES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:56"]
 - [scheffe_model, CONTRASTS_WITH, quadratic_model, "design-analysis-experiments/mixture-experiments.rst:109"]
 - [pseudocomponent, USES, simplex, "design-analysis-experiments/mixture-experiments.rst:163"]
@@ -2673,15 +2673,15 @@ edges:
 - [screen_then_optimise_reactor_study, ILLUSTRATES, dsd, "design-analysis-experiments/screen-then-optimise-study.rst:18"]
 - [screen_then_optimise_reactor_study, ILLUSTRATES, optimal_design, "design-analysis-experiments/screen-then-optimise-study.rst:20"]
 - [screen_then_optimise_reactor_study, ILLUSTRATES, phase_screening, "design-analysis-experiments/screen-then-optimise-study.rst:7"]
-- [lenth_method, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106"]
+- [lenth_method, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [lenth_method, ALTERNATIVE_TO, se_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
 - [lenth_method, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [pseudo_standard_error, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106"]
+- [pseudo_standard_error, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
 - [margin_of_error, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
 - [simultaneous_margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:147"]
 - [half_normal_plot, ALTERNATIVE_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
-- [half_normal_plot, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:106"]
+- [half_normal_plot, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [allocating_runs_between_two_levels, APPLIES_TO, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:50"]
 - [allocating_runs_between_two_levels, CONTRASTS_WITH, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:52"]
 - [randomization_test, USES, reference_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:222"]
@@ -2771,7 +2771,7 @@ edges:
 - [i_optimal, IS_A, optimality_criterion, "design-analysis-experiments/optimal-designs.rst:261"]
 - [v_optimal, ALTERNATIVE_TO, i_optimal, "design-analysis-experiments/optimal-designs.rst:264"]
 - [i_optimal, CONTRASTS_WITH, g_optimal, "design-analysis-experiments/judging-and-comparing-designs.rst:482"]
-- [constraint, LIMITS, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:34"]
+- [constraint, LIMITS, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:32"]
 - [contrast, ESTIMATES, main_effect, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
 - [contrast, USES, model_matrix, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
 - [conditional_inference_chart, COMPLEMENTS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197"]
