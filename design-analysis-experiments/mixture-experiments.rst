@@ -170,6 +170,8 @@ and :math:`a_3 = 0.0`.
 	finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 	ruling out combinations that are too acidic.
 
+.. _DOE-mixture-process:
+
 Mixture experiments with process variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
