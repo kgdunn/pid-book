@@ -310,8 +310,6 @@ There is some circular reasoning here: postulate that one or more effects are ze
 Variance of estimates from the COST approach versus the factorial approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. _kg-factorial-efficiency:
-
 .. image:: ../../figures/doe/comparison-of-variances.png
 	:align: center
 	:scale: 50
@@ -321,6 +319,8 @@ Variance of estimates from the COST approach versus the factorial approach
 Finally, we end this section on factorials by illustrating their efficiency. Contrast the two cases: COST and the full factorial approach. For this analysis we define the main effect simply as the difference between the high and low values (normally we divide through by 2, but the results still hold). Define the variance of the measured :math:`y` value as :math:`\sigma_y^2`.
 
 	.. tabularcolumns:: |l|l|
+
+.. _kg-factorial-efficiency:
 
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
 | COST approach                                                            | Factorial approach                                                                                             |

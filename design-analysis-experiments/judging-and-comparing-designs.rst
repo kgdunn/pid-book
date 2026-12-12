@@ -87,8 +87,6 @@ minimum of :math:`0.625\,\sigma^2` at :math:`x = \pm 0.707`, and beyond :math:`x
 climbs steeply (already :math:`5.2\,\sigma^2` at :math:`x = 1.5`): a quantitative warning
 against extrapolation.
 
-.. _kg-scaled-prediction-variance:
-
 This and every figure in this subchapter is reproducible with `process_improve
 <https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``, which
 installs every optional extra). The designs on this page and on the :ref:`companion page
@@ -114,6 +112,8 @@ them in order. The prediction variance of the three-run quadratic design is a cl
 	fig.add_vrect(x0=1, x1=1.6, fillcolor="LightSalmon", opacity=0.2, line_width=0)
 	fig.update_layout(xaxis_title="x (coded)", yaxis_title="Prediction variance / sigma^2")
 	fig.show()
+
+.. _kg-scaled-prediction-variance:
 
 .. figure:: ../figures/doe/prediction-variance-extrapolation.png
     :align: center

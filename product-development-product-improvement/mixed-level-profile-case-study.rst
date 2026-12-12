@@ -33,11 +33,11 @@ mixing to plateau, so each run yields a ten-point **colour-development curve**. 
 reach the same final absorbance yet differ in how quickly the colour forms and whether it keeps
 drifting at long times, so the whole curve, not its endpoint, is the response.
 
-.. _kg-split-plot-design:
-
 The incumbent chromogen works but is under review on cost and shelf-stability grounds. Five cheaper
 candidate analogs are screened against it. The categorical factor is therefore the compound
 identity, at six levels, a reference plus five single-substituent analogs of one scaffold:
+
+.. _kg-split-plot-design:
 
 .. list-table:: The six chromogens (categorical factor ``compound``)
     :widths: 12 60
@@ -348,14 +348,14 @@ A ten-point curve has ten correlated responses, so a separate regression per tim
 ignore that the points move together. A projection-to-latent-structures (PLS) model regresses all
 ten at once against the factors, using a few latent components that capture the shared movement.
 
-.. _kg-coding-schemes-for-a-categorical-factor:
-
 The factor block ``X`` has to be fully numeric, so the six-level compound is expanded into indicator
 columns, one per level: each run takes a single 1 in the column for its compound and 0 in the others.
 
 .. code-block:: python
 
     pd.get_dummies(pd.Series(compounds, name="compound")).astype(int)
+
+.. _kg-coding-schemes-for-a-categorical-factor:
 
 .. list-table:: Indicator coding of the six compound levels
     :widths: 20 10 10 10 10 10 10
@@ -516,8 +516,6 @@ absent.
 Testing the compound-by-factor interactions for colour peak, using two models
 -----------------------------------------------------------------------------
 
-.. _kg-joint-f-test-of-a-categorical-interaction:
-
 Now we can ask how the co-solvent, the pH, or the temperature moves the colour for different
 compounds. Reducing each curve to its peak absorbance gives a single response, and two models are
 fitted to it: an analysis of variance and a PLS regression, both with explicit compound-by-factor
@@ -526,6 +524,8 @@ interaction terms. The compound is written with sum-to-zero (effects) coding thr
 the formula validator accepts the patsy contrast helper directly. F-tests on the interaction terms
 answer the first three questions, and the two fits are then set side by side on the peak to show they
 agree.
+
+.. _kg-joint-f-test-of-a-categorical-interaction:
 
 .. code-block:: python
 

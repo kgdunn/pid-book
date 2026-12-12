@@ -145,10 +145,10 @@ A row of :math:`\mathbf{H}` and its sign-flipped copy are a
 most of the OMARS catalogue and the :ref:`definitive screening design
 <DOE-definitive-screening-designs>`, where :math:`\mathbf{H}` is a conference matrix.
 
-.. _kg-mirror-image-pair:
-
 A foldover pair gives *identical* values in every second-order column, since
 :math:`(-x_i)^2 = x_i^2` and :math:`(-x_i)(-x_j) = x_i x_j`. Five runs in two factors show it:
+
+.. _kg-mirror-image-pair:
 
 .. code-block:: text
 
@@ -180,8 +180,6 @@ every non-centre run has :math:`x_i^2 = 1`; a three-level foldover built for the
 We call this threshold, which has no established name, the **estimability frontier**: the smallest
 foldover in which all :math:`p` coefficients of the full second-order model can be estimated
 jointly.
-
-.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
 
 With no centre run or two, :math:`N` is even and there are :math:`N/2` distinct rows, so an even run
 count supports the same model as the odd count one below it, with one more spare run. This section
@@ -227,6 +225,8 @@ exactly the number of two-factor interactions. So for a foldover, more runs than
 not make the model estimable; and the smallest design that does, at the frontier, has
 :math:`k(k-1)/2` error degrees of freedom to test it. The four-factor case at nineteen and
 twenty-one runs:
+
+.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
 
 .. code-block:: python
 
@@ -342,8 +342,6 @@ which to bring in, and those left out still bias those that come in. Setting
 :math:`h - k \ge k(k-1)/2` recovers the frontier, so ``Full`` is exactly where every interaction
 fits at once.
 
-.. _kg-omars-trade-off-table:
-
 The tags sort alphabetically in decreasing order of capability. The table and the single-cell
 report come from ``process_improve``:
 
@@ -375,6 +373,8 @@ report come from ``process_improve``:
 	54                                                       Full 26 | BBD    Quad 39
 	57                                                                        Full 21
 	62                                                                        Full 26 | BBD
+
+.. _kg-omars-trade-off-table:
 
 .. figure:: ../figures/doe/omars-capability-staircase.png
 	:align: center
@@ -484,12 +484,12 @@ What a cell in either table reports
 
 This section and the next explain the cell contents; the table can be used without them.
 
-.. _kg-minimum-aberration:
-
 A cell of the :ref:`two-level table <DOE_design_trade_off_BHH_272>` gives the best resolution
 available at its size, not that of every design of that size. Counting every choice of generators
 gives, for three cells, the number of designs, the best resolution, and how many of the best
 designs have each number of shortest words in their defining relation:
+
+.. _kg-minimum-aberration:
 
 .. code-block:: python
 
