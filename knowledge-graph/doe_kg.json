@@ -11,10 +11,11 @@
    "definition": "Intentionally disturbing a system by changing factors, to learn cause and effect.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:274",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:276",
    "quote": "In order to learn about a system, we have to disturb it and change it. This is to ensure cause and effect.",
    "found_as": [],
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-experiment",
    "chapter": 5,
    "level": 1,
    "order": 1,
@@ -34,9 +35,10 @@
     "treatment combination"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:338",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:354",
    "quote": "When we perform an experiment, we call it a run.",
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-run",
    "chapter": 5,
    "level": 1,
    "order": 8,
@@ -58,9 +60,10 @@
     "dependent variable"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:300",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:306",
    "quote": "An important aspect about the outcome is that it is always measurable--in some way.",
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-response",
    "chapter": 5,
    "level": 1,
    "order": 2,
@@ -75,10 +78,11 @@
    "definition": "An outcome described in categories, such as pass or fail, or a colour.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:310",
    "quote": "A qualitative outcome might also be a description of what happened, for example,",
    "found_as": [],
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-qualitative-outcome",
    "chapter": 5,
    "level": 1,
    "order": 4,
@@ -91,10 +95,11 @@
    "definition": "An outcome together with what you want of it: maximize, minimize, or keep the same.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:307",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:317",
    "quote": "which combines an outcome and the need to adjust that outcome.",
    "found_as": [],
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-objective",
    "chapter": 5,
    "level": 1,
    "order": 5,
@@ -113,9 +118,10 @@
     "design parameter"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:298",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
    "quote": "is the thing you can change to influence the outcome.",
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-factor",
    "chapter": 5,
    "level": 1,
    "order": 3,
@@ -133,10 +139,11 @@
     "continuous factor"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:325",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:337",
    "quote": "Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to the plant each day.",
    "found_as": [],
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-numeric-factor",
    "chapter": 5,
    "level": 1,
    "order": 7,
@@ -153,10 +160,11 @@
     "qualitative factor"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:327",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:341",
    "quote": "Categorical factors usually take on a limited number of values.",
    "found_as": [],
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
+   "book_anchor": "kg-categorical-factor",
    "chapter": 5,
    "level": 1,
    "order": 6,
@@ -174,10 +182,11 @@
     "high level"
    ],
    "book_label": "DOE-two-level-factorials",
-   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:19",
+   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:22",
    "quote": "In this section we consider the case when these factors are at two levels.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "kg-level",
    "chapter": 5,
    "level": 1,
    "order": 45,
@@ -198,6 +207,7 @@
    "quote": "you must disturb your system, and then observe it. This is the principle of causality, or",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 16,
@@ -218,6 +228,7 @@
    "quote": "That is why happenstance data cannot be relied on to imply cause and effect.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 20,
@@ -234,6 +245,7 @@
    "quote": "Feedback control systems keep the region of operation to a small zone.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 21,
@@ -250,6 +262,7 @@
    "quote": "some observable association is usually present when there is a causal link, but the association on its own is not sufficient evidence of it.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE-yield-pressure-impurity-correlation",
    "chapter": 5,
    "level": 1,
    "order": 23,
@@ -268,6 +281,7 @@
    "quote": "learning from and improving a system is an iterative process. It usually follows this cycle:",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 17,
@@ -286,6 +300,7 @@
    "quote": "Make a conjecture (hypothesis), which we believe is true.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 18,
@@ -302,6 +317,7 @@
    "quote": "One of the most frequent reasons we experiment is to fix a problem with our process.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE_learning_about_systems",
    "chapter": 5,
    "level": 1,
    "order": 19,
@@ -322,6 +338,7 @@
    "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:14",
    "quote": "Operators, ambient conditions, physical equipment, lab analyses, and time-dependent effects (catalyst deactivation, fouling), will impact the response.",
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE_blocking_section",
    "chapter": 5,
    "level": 2,
    "order": 119,
@@ -339,9 +356,10 @@
     "held-constant factor"
    ],
    "book_label": "DOE_blocking_section",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:20",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:22",
    "quote": "in which case it isn't a disturbance anymore, as it is held constant for all experiments, and its effect cancels out.",
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE_blocking_section",
    "chapter": 5,
    "level": 2,
    "order": 122,
@@ -362,6 +380,7 @@
    "quote": "and time-dependent effects (catalyst deactivation, fouling), will impact the response.",
    "found_as": [],
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE_blocking_section",
    "chapter": 5,
    "level": 2,
    "order": 120,
@@ -380,6 +399,7 @@
    "quote": "experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from impacting the system.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 31,
@@ -396,10 +416,11 @@
     "permutation test"
    ],
    "book_label": "DOE-randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:194",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:196",
    "quote": "Fisher's insight was to create one long vector of these outcomes",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 35,
@@ -418,9 +439,10 @@
     "paired t-test"
    ],
    "book_label": "DOE_expts_with_single_variable",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:16",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18",
    "quote": "pairing is when two experiments are run on the same subject and we analyze the differences in the two response values, rather than the actual response values.",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "kg-pairing",
    "chapter": 5,
    "level": 2,
    "order": 32,
@@ -444,6 +466,7 @@
    "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:19",
    "quote": "We first calculate a pooled variance, then a",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 24,
@@ -464,6 +487,7 @@
    "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:40",
    "quote": "which already assumes the spread at level A equals the spread at level B.",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 28,
@@ -482,6 +506,7 @@
    "quote": "is an indicator variable. For example,",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 30,
@@ -500,6 +525,7 @@
    "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:33",
    "quote": "significant effect when this confidence interval does not span zero.",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 26,
@@ -518,6 +544,7 @@
    "quote": "from the data (rather than known), this statistic is strictly",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 25,
@@ -532,10 +559,11 @@
    "definition": "The statement a test takes as true until the data give evidence against it; for A versus B, that there is no difference between them.",
    "aliases": [],
    "book_label": "DOE-randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:196",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:198",
    "quote": "We do this because the null hypothesis, the statement a test takes as true until the data give evidence against it, is that there is no difference between A and B.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 36,
@@ -550,10 +578,11 @@
    "definition": "An effect is statistically significant when its confidence interval does not span zero; without replicates, Lenth's margin of error gives an objective cutoff instead.",
    "aliases": [],
    "book_label": "DOE_expts_with_single_variable",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "quote": "There are three ways to judge whether a main effect or interaction is significant.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "kg-statistical-significance",
    "chapter": 5,
    "level": 1,
    "order": 64,
@@ -572,6 +601,7 @@
    "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:33",
    "quote": "However, the width of this interval and how symmetrically it spans zero can cause us to come to a different,",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE_expts_with_single_variable",
    "chapter": 5,
    "level": 1,
    "order": 27,
@@ -592,6 +622,7 @@
    "quote": "is not an efficient way for experimentation. Note that OFAT is an alternative name for COST",
    "found_as": [],
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
+   "book_anchor": "DOE-COST-approach",
    "chapter": 5,
    "level": 1,
    "order": 39,
@@ -612,6 +643,7 @@
    "quote": "Changing one single variable at a time leads you into thinking you've reached the optimum, when all you've done in fact is trap yourself at a suboptimal solution.",
    "found_as": [],
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
+   "book_anchor": "DOE-COST-approach",
    "chapter": 5,
    "level": 1,
    "order": 41,
@@ -628,6 +660,7 @@
    "quote": "This is very unsatisfactory: we cannot use methods to optimize our processes that depend on the order of experiments!",
    "found_as": [],
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
+   "book_anchor": "DOE-COST-approach",
    "chapter": 5,
    "level": 1,
    "order": 42,
@@ -651,6 +684,7 @@
    "evidence": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:52",
    "quote": "Designed experiments are always run in random order -- as we will presently see -- and we will get the same result, no matter the order.",
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
+   "book_anchor": "DOE-COST-approach",
    "chapter": 5,
    "level": 1,
    "order": 43,
@@ -674,6 +708,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:25",
    "quote": "the :math:`2` refers to the number of levels for each factor",
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials",
    "chapter": 5,
    "level": 1,
    "order": 44,
@@ -697,6 +732,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:28",
    "quote": "It is standard practice to represent the data from designed experiments in a centered and scaled form:",
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "DOE-analysis-by-least-squares",
    "chapter": 5,
    "level": 1,
    "order": 54,
@@ -719,6 +755,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:25",
    "quote": "which alternates the sign of the first variable the fastest and the last variable the slowest.",
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials",
    "chapter": 5,
    "level": 1,
    "order": 47,
@@ -733,10 +770,11 @@
    "definition": "Choose low and high at the edges of normal operation, not at the extreme values a factor could take.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:19",
+   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:22",
    "quote": "The general guidance is to choose the low and high values at the edges of normal operation.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/index.rst",
+   "book_anchor": "kg-operating-range",
    "chapter": 5,
    "level": 1,
    "order": 46,
@@ -753,6 +791,7 @@
    "quote": "For simple systems you can visualize the design and results",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials",
    "chapter": 5,
    "level": 1,
    "order": 48,
@@ -771,6 +810,7 @@
    "quote": "The effects are considered, by convention, to be the difference from the high level to the low level.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials-main-effects",
    "chapter": 5,
    "level": 1,
    "order": 49,
@@ -794,6 +834,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:134",
    "quote": "In summary, interaction means the effect of one factor depends on the level of the other factor.",
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials-interaction-effects",
    "chapter": 5,
    "level": 1,
    "order": 51,
@@ -814,6 +855,7 @@
    "quote": "What is missing is an interaction term, given by the product of temperature and substrate.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials-interaction-effects",
    "chapter": 5,
    "level": 1,
    "order": 52,
@@ -830,10 +872,11 @@
     "3fi"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/index.rst:19",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/index.rst:21",
    "quote": "Very very seldom do three-factor interactions occur, nor are they often of practical significance.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst",
+   "book_anchor": "kg-three-factor-interaction",
    "chapter": 5,
    "level": 1,
    "order": 59,
@@ -854,6 +897,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:186",
    "quote": "The lack of parallel lines is a clear indication of interaction.",
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials-interaction-effects",
    "chapter": 5,
    "level": 1,
    "order": 50,
@@ -876,9 +920,10 @@
     "linear statistical model"
    ],
    "book_label": "DOE-analysis-by-least-squares",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:28",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:34",
    "quote": "whether the experimental design was executed accurately or not: the least squares model always works",
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "kg-least-squares-model",
    "chapter": 5,
    "order": 233,
    "also": [
@@ -899,9 +944,10 @@
     "table of plus and minus signs"
    ],
    "book_label": "DOE-analysis-by-least-squares",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:147",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:149",
    "quote": "Each row is one experimental run; each column is one term in the model.",
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "kg-model-matrix",
    "chapter": 5,
    "order": 174,
    "also": [
@@ -921,6 +967,7 @@
    "quote": "matrix has only zeros on the off-diagonals: it indicates that matrix",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "DOE_orthogonality",
    "chapter": 5,
    "level": 1,
    "order": 55,
@@ -938,10 +985,11 @@
     "b0"
    ],
    "book_label": "DOE-analysis-by-least-squares",
-   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:104",
+   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:106",
    "quote": "Notice from the least squares equations how it is just the average of the four experimental values, even though we did not actually perform an experiment at the center.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "DOE-analysis-by-least-squares",
    "chapter": 5,
    "level": 1,
    "order": 58,
@@ -964,6 +1012,7 @@
    "quote": "They are the same, as long as we are careful to interpret them as the change over",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
+   "book_anchor": "DOE-analysis-by-least-squares",
    "chapter": 5,
    "level": 1,
    "order": 56,
@@ -983,9 +1032,10 @@
     "hierarchy principle"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:16",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19",
    "quote": "Also, if you conclude the interaction term is significant, then you must also include all main factors that make up that interaction term in the model.",
    "book_file": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst",
+   "book_anchor": "kg-hierarchy-rule",
    "chapter": 5,
    "level": 1,
    "order": 83,
@@ -1000,10 +1050,11 @@
    "definition": "A main effect cannot be interpreted on its own when it takes part in a significant interaction.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:16",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19",
    "quote": "We cannot interpret the main effects separately from the interaction effects",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst",
+   "book_anchor": "kg-interpret-with-interaction",
    "chapter": 5,
    "level": 1,
    "order": 84,
@@ -1016,10 +1067,11 @@
    "definition": "A small effect means y is insensitive to that factor: y is robust to changes in it.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:22",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:27",
    "quote": "This is desirable in some situations. It means we can adjust that",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst",
+   "book_anchor": "kg-robustness",
    "chapter": 5,
    "level": 1,
    "order": 85,
@@ -1034,10 +1086,11 @@
    "definition": "Independent values in a sum of squares. With $n$ runs, $p$ parameters and $m$ distinct factor combinations ($i$-th run $n_i$ times): residual $n - p$ = pure error $\\sum_i (n_i - 1)$ + lack of fit $m - p$.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:193",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:195",
    "quote": "If there are more experiments than parameters to be estimated, then we have extra degrees of freedom.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 75,
@@ -1060,6 +1113,7 @@
    "quote": "A replicate is one run repeated in full: system setup, running the experiment and measuring the result",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 63,
@@ -1081,6 +1135,7 @@
    "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:8",
    "quote": "is not a true replicate. That is only an estimate of the measurement error and analytical error.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 62,
@@ -1097,10 +1152,11 @@
     "center run"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:238",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:240",
    "quote": "Note that the center point runs do not change the orthogonality of",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 77,
@@ -1115,10 +1171,11 @@
    "definition": "The spread of an estimate such as a coefficient: its estimated standard deviation. In a coded orthogonal design, $S_E(b) = \\sqrt{S_E^2 / \\sum x^2}$, with $S_E$ the estimated noise standard deviation.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:195",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197",
    "quote": "the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 76,
@@ -1137,6 +1194,7 @@
    "quote": "There are no degrees of freedom left to estimate the noise standard deviation, the run-to-run scatter of the response when every factor is held fixed.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 61,
@@ -1152,9 +1210,10 @@
     "Pareto chart"
    ],
    "book_label": "DOE-Pareto-plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:26",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:28",
    "quote": "then plot as shown the absolute value of the model coefficients in sorted order, from largest magnitude to smallest, ignoring the intercept term.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-Pareto-plot",
    "chapter": 5,
    "level": 1,
    "order": 65,
@@ -1167,10 +1226,11 @@
    "definition": "Report each effect with its standard error; it is significant when $\\text{effect} \\pm c_t \\times \\text{SE}$ excludes zero.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:240",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:242",
    "quote": "However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 78,
@@ -1185,10 +1245,11 @@
     "model reduction"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:252",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:254",
    "quote": "After having established which effects are significant, we can exclude the nonsignificant effects and increase the degrees of freedom.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 79,
@@ -1207,9 +1268,10 @@
     "plot of residuals"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:252",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:254",
    "quote": "Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment tools from earlier are used, as usual.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 80,
@@ -1224,10 +1286,11 @@
    "definition": "A factorial halves a main effect's variance versus COST, partly by using more runs; those same runs also estimate the other effects and interactions at no additional cost.",
    "aliases": [],
    "book_label": "DOE-COST-vs-factorial-efficiency",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295",
    "quote": "whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-COST-vs-factorial-efficiency",
    "chapter": 5,
    "level": 1,
    "order": 82,
@@ -1244,9 +1307,10 @@
     "missing value"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:26",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:30",
    "quote": "if the least squares model was saturated, it becomes an underdetermined system: more unknowns than equations",
    "book_file": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst",
+   "book_anchor": "kg-missing-values",
    "chapter": 5,
    "level": 3,
    "order": 232,
@@ -1261,10 +1325,11 @@
    "definition": "A run set to a level other than planned. Code its actual value and fit by least squares; X is then almost orthogonal.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:18",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20",
    "quote": "will not be a diagonal matrix, but it will be almost diagonal.",
    "found_as": [],
    "book_file": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst",
+   "book_anchor": "kg-off-target-run",
    "chapter": 5,
    "level": 3,
    "order": 231,
@@ -1283,9 +1348,10 @@
     "fractional replication"
    ],
    "book_label": "DOE-fractional-factorials",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:6",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:8",
    "quote": "In general, we can run a :math:`2^{k-p}` fractional factorial.",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/index.rst",
+   "book_anchor": "kg-fractional-factorial",
    "chapter": 5,
    "level": 2,
    "order": 88,
@@ -1306,6 +1372,7 @@
    "quote": "So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments as shown by the open points in the figure.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst",
+   "book_anchor": "DOE-half-fractions",
    "chapter": 5,
    "level": 2,
    "order": 86,
@@ -1322,10 +1389,11 @@
     "quarter replicate"
    ],
    "book_label": "DOE-highly-fractionated-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:6",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:8",
    "quote": "while a :math:`2^{k-2}` design is a quarter fraction, and so on.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
+   "book_anchor": "DOE-highly-fractionated-designs",
    "chapter": 5,
    "level": 2,
    "order": 87,
@@ -1346,6 +1414,7 @@
    "evidence": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:106",
    "quote": "This complementary fraction is found by flipping the sign on the generating factor.",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-generators",
    "chapter": 5,
    "level": 2,
    "order": 98,
@@ -1364,6 +1433,7 @@
    "quote": "is one in which the number of runs equals the number of parameters being estimated, so there are **no degrees of freedom left over**.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
+   "book_anchor": "DOE-saturated-screening-designs",
    "chapter": 5,
    "level": 2,
    "order": 110,
@@ -1381,10 +1451,11 @@
     "PB design"
    ],
    "book_label": "DOE-saturated-screening-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183",
    "quote": "Plackett-Burman designs are screening designs that can be run in any multiple of 4",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
+   "book_anchor": "DOE-saturated-screening-designs",
    "chapter": 5,
    "level": 2,
    "order": 112,
@@ -1409,6 +1480,7 @@
    "evidence": "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:138",
    "quote": "the least-squares coefficient is a sum of both these effects.",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst",
+   "book_anchor": "DOE-half-fractions",
    "chapter": 5,
    "level": 2,
    "order": 92,
@@ -1432,6 +1504,7 @@
    "evidence": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:8",
    "quote": "Calculating which main effects and two-factor interactions will be confounded with each other, called the",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-generators",
    "chapter": 5,
    "level": 2,
    "order": 93,
@@ -1450,6 +1523,7 @@
    "quote": "because one or more columns are exactly identical to another column, also known as",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst",
+   "book_anchor": "DOE-half-fractions",
    "chapter": 5,
    "level": 2,
    "order": 91,
@@ -1470,6 +1544,7 @@
    "evidence": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:14",
    "quote": "This is called the *generating relation* for the design.",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-generators",
    "chapter": 5,
    "level": 2,
    "order": 94,
@@ -1484,10 +1559,11 @@
    "definition": "A product of factor letters equal to I, such as ABD.",
    "aliases": [],
    "book_label": "DOE-highly-fractionated-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:63",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:65",
    "quote": "The generator terms such as **ABD** and **ACE** are called",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
+   "book_anchor": "DOE-highly-fractionated-designs",
    "chapter": 5,
    "level": 2,
    "order": 102,
@@ -1504,10 +1580,11 @@
     "defining relationship"
    ],
    "book_label": "DOE-generators",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:127",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:131",
    "quote": "factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "kg-defining-relation",
    "chapter": 5,
    "level": 2,
    "order": 96,
@@ -1528,6 +1605,7 @@
    "quote": "A factor multiplied by itself is the identity, or intercept column",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-generators",
    "chapter": 5,
    "level": 2,
    "order": 95,
@@ -1546,6 +1624,7 @@
    "quote": "can be found quickly by multiplying the effect we are interested in by the defining relationship.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-generators",
    "chapter": 5,
    "level": 2,
    "order": 97,
@@ -1558,10 +1637,11 @@
    "definition": "Choose which real factor gets which letter to obtain the least harmful confounding.",
    "aliases": [],
    "book_label": "DOE-highly-fractionated-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:125",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:127",
    "quote": "then just reassign the factors to the letters to achieve the \"least-worst\" confounding for your situation.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
+   "book_anchor": "DOE-highly-fractionated-designs",
    "chapter": 5,
    "level": 2,
    "order": 103,
@@ -1580,6 +1660,7 @@
    "quote": "of a design is given by the length of the shortest word in the defining relation.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst",
+   "book_anchor": "DOE-design-resolution",
    "chapter": 5,
    "level": 2,
    "order": 104,
@@ -1594,10 +1675,11 @@
    "definition": "Shortest defining word has three letters: main effects are not confounded with each other but are aliased with two-factor interactions. Good for screening.",
    "aliases": [],
    "book_label": "DOE-design-resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:23",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:27",
    "quote": "Main effects are not confounded with each other.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst",
+   "book_anchor": "DOE-design-resolution",
    "chapter": 5,
    "level": 2,
    "order": 106,
@@ -1612,10 +1694,11 @@
    "definition": "Main effects are clear of two-factor interactions, which are aliased with each other. Good for characterizing.",
    "aliases": [],
    "book_label": "DOE-design-resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:31",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:35",
    "quote": "Main effects are not aliased with two-factor interactions either",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst",
+   "book_anchor": "DOE-design-resolution",
    "chapter": 5,
    "level": 2,
    "order": 107,
@@ -1630,10 +1713,11 @@
    "definition": "Shortest word in the defining relation has five letters: no main effect or two-factor interaction is aliased with another, but two-factor interactions are aliased with three-factor interactions.",
    "aliases": [],
    "book_label": "DOE-design-resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:40",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:44",
    "quote": "But two-factor interactions are aliased with three-factor interactions",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst",
+   "book_anchor": "DOE-design-resolution",
    "chapter": 5,
    "level": 2,
    "order": 108,
@@ -1648,10 +1732,11 @@
    "definition": "Resolution against number of factors and runs (Box, Hunter and Hunter, p 272).",
    "aliases": [],
    "book_label": "DOE_design_trade_off_BHH_272",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:51",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:55",
    "quote": "You can use the following table to visualize the trade-off between design resolution, the number of factors",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst",
+   "book_anchor": "DOE_design_trade_off_BHH_272",
    "chapter": 5,
    "level": 2,
    "order": 109,
@@ -1668,9 +1753,10 @@
     "projection property"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:62",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:66",
    "quote": "contains an embedded full factorial using a combination of any 3 factors",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst",
+   "book_anchor": "kg-projectivity",
    "chapter": 5,
    "level": 2,
    "order": 118,
@@ -1686,9 +1772,10 @@
     "fold over"
    ],
    "book_label": "DOE-foldover-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:18",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:20",
    "quote": "Now consider putting all 16 runs together and analyzing the joint results.",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst",
+   "book_anchor": "DOE-foldover-designs",
    "chapter": 5,
    "level": 2,
    "order": 114,
@@ -1708,9 +1795,10 @@
     "single-factor fold over"
    ],
    "book_label": "DOE-foldover-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:20",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:22",
    "quote": "switching the sign of one factor will de-alias that factor's main effect, and all its associated two-factor interactions",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst",
+   "book_anchor": "DOE-foldover-designs",
    "chapter": 5,
    "level": 2,
    "order": 116,
@@ -1730,9 +1818,10 @@
     "full fold over"
    ],
    "book_label": "DOE-foldover-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:34",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:36",
    "quote": "Its shortest word now has four letters, so this is a",
    "book_file": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst",
+   "book_anchor": "DOE-foldover-designs",
    "chapter": 5,
    "level": 2,
    "order": 117,
@@ -1750,9 +1839,10 @@
     "sequential approach"
    ],
    "book_label": "DOE-general-approach",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:10",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:12",
    "quote": "Experiments are not a one-shot operation. They are almost always sequential, as we learn more and more about our system.",
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "kg-sequential-experimentation",
    "chapter": 5,
    "level": 2,
    "order": 115,
@@ -1767,10 +1857,11 @@
    "definition": "Finding the few important factors among many candidates.",
    "aliases": [],
    "book_label": "DOE-saturated-screening-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:22",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:26",
    "quote": "to separate out the important factors from the many potential factors.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
+   "book_anchor": "kg-screening",
    "chapter": 5,
    "level": 2,
    "order": 90,
@@ -1788,10 +1879,11 @@
     "sparsity of effects"
    ],
    "book_label": "DOE-screening-principles",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:194",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:196",
    "quote": "The principle of effect sparsity states that only a few of the many factors studied drive most of the variation in the response.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
+   "book_anchor": "DOE-screening-principles",
    "chapter": 5,
    "level": 1,
    "order": 69,
@@ -1804,10 +1896,11 @@
    "definition": "Running the experiment in groups so a known disturbance affects the response without misleading the results.",
    "aliases": [],
    "book_label": "DOE-Blocking-and-confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:20",
    "quote": "blocking is a special way of running the experiment so that the disturbance actually does affect the response, but we construct the experiment so that this effect is not misleading.",
    "found_as": [],
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE-Blocking-and-confounding",
    "chapter": 5,
    "level": 2,
    "order": 121,
@@ -1822,10 +1915,11 @@
    "definition": "A group of runs made under one level of a disturbance, such as one batch of material. Runs within a block are randomized.",
    "aliases": [],
    "book_label": "DOE-Blocking-and-confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:54",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:56",
    "quote": "The experiments within each block must be run randomly.",
    "found_as": [],
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE-Blocking-and-confounding",
    "chapter": 5,
    "level": 2,
    "order": 124,
@@ -1844,6 +1938,7 @@
    "quote": "to confound the two blocks of experiments with the 3-factor interaction, **ABC**.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-Generators-for-blocking",
    "chapter": 5,
    "level": 2,
    "order": 99,
@@ -1860,6 +1955,7 @@
    "quote": "You should always confound your block effect on the highest possible interaction term.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-Generators-for-blocking",
    "chapter": 5,
    "level": 2,
    "order": 100,
@@ -1879,6 +1975,7 @@
    "quote": "RSM is a way to explore the effect of operating conditions (the factors) on the response variable",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 130,
@@ -1899,6 +1996,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:18",
    "quote": "As we map out the unknown response surface of",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 129,
@@ -1920,6 +2018,7 @@
    "quote": "it is a useful direction to climb while the main effects are large compared with the two-factor interactions, the curvature and the noise",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 127,
@@ -1938,6 +2037,7 @@
    "quote": "big enough to cause a change in the response in a reasonable number of experiments, but not so big as to miss an optimum.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 132,
@@ -1954,6 +2054,7 @@
    "quote": "So we return back to our *last best point*, because the surface has obviously changed, and we should refit our model with a new factorial in this neighbourhood",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 133,
@@ -1972,6 +2073,7 @@
    "quote": "An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 138,
@@ -1995,6 +2097,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:826",
    "quote": "Curvature can be assessed by comparing the predicted center point, i.e. the model's intercept",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 154,
@@ -2017,9 +2120,10 @@
     "second-order response surface model"
    ],
    "book_label": "DOE_central_composite_designs",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:67",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:71",
    "quote": "the pure quadratics add nothing and must be left out.",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "kg-quadratic-model",
    "chapter": 5,
    "order": 217,
    "also": [
@@ -2040,6 +2144,7 @@
    "quote": "If there is curvature, add axial points to expand the factorial into a central composite design.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE_central_composite_designs",
    "chapter": 5,
    "level": 2,
    "order": 140,
@@ -2061,6 +2166,7 @@
    "quote": "coded units away from the center for a 2 factor system",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE_central_composite_designs",
    "chapter": 5,
    "level": 2,
    "order": 141,
@@ -2079,6 +2185,7 @@
    "quote": "A BBD places no runs at the cube vertices: there is no run with every",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-box-behnken-designs",
    "chapter": 5,
    "level": 2,
    "order": 151,
@@ -2099,6 +2206,7 @@
    "quote": "Draw contour plots of this estimated response surface",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 128,
@@ -2117,6 +2225,7 @@
    "quote": "An optimum on a constraint, at the edge of that region, need not be flat",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 134,
@@ -2135,6 +2244,7 @@
    "quote": "The response variable will start to plateau, since, recall that the first derivative is zero at an optimum",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 135,
@@ -2151,6 +2261,7 @@
    "quote": "The response variable decreases, sometimes very rapidly, because we have overshot the optimum.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 136,
@@ -2167,6 +2278,7 @@
    "quote": "The two-factor interaction terms become similar to, or larger than, the main effect terms.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 137,
@@ -2183,6 +2295,7 @@
    "quote": "indicates the response surface is curved.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 153,
@@ -2199,6 +2312,7 @@
    "quote": "An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable to use to find the direction of steepest ascent",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 139,
@@ -2216,9 +2330,10 @@
     "multiple response optimization"
    ],
    "book_label": "DOE-multi-response-optimization",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:841",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:843",
    "quote": "For example we can achieve a higher production rate, but it is at the expense of more energy.",
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
+   "book_anchor": "kg-multiple-responses",
    "chapter": 5,
    "level": 2,
    "order": 155,
@@ -2233,10 +2348,11 @@
    "definition": "Rewrite the outcomes as one y, such as total cost or net profit.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:843",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:845",
    "quote": "One way to balance all competing objectives is to rephrase the",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 156,
@@ -2252,9 +2368,10 @@
     "overlay plot"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:845",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:847",
    "quote": "This is tremendously helpful when discussing and evaluating alternate operating points, because plant managers and operators can then visually see the trade-offs.",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 157,
@@ -2269,10 +2386,11 @@
    "definition": "Fix a categorical factor, optimize the rest, then try its other value.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:855",
    "quote": "are handled by fixing them at one or the other value, and then performing the optimization conditional on those selected values.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 158,
@@ -2287,10 +2405,11 @@
     "EVOP"
    ],
    "book_label": "DOE-EVOP",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:868",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:870",
    "quote": "EVOP is an iterative hunt for the process optimum by making small perturbations to the system.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-EVOP",
    "chapter": 5,
    "level": 3,
    "order": 160,
@@ -2305,10 +2424,11 @@
    "definition": "The optimum moves as heat exchangers foul, catalyst deactivates, and raw materials change.",
    "aliases": [],
    "book_label": "DOE-EVOP",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:866",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:868",
    "quote": "Since the process is not constant, the optimum will gradually move away from its current operating point.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-EVOP",
    "chapter": 5,
    "level": 3,
    "order": 159,
@@ -2325,6 +2445,7 @@
    "quote": "Include as many factors into as few runs as possible. Use a saturated, resolution III design, or a Plackett and Burman design.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 227,
@@ -2341,6 +2462,7 @@
    "quote": "The **second phase** is to add *sequential experiments* to the previous experiments.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 228,
@@ -2359,6 +2481,7 @@
    "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:39",
    "quote": "Once you reach the optimum, then second order effects and curvature must be added to assess the direction of the optimum.",
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 229,
@@ -2377,6 +2500,7 @@
    "quote": "You should be always hunting for the process optimum.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 230,
@@ -2393,6 +2517,7 @@
    "quote": "do not spend more than 20% to 25% of your time and budget on your first group of experiments.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 224,
@@ -2409,6 +2534,7 @@
    "quote": "The best time to run an experiment is after the experiment.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 223,
@@ -2425,6 +2551,7 @@
    "quote": "Since the center point is not required to analyze the data, it is worth using that first run to learn about your system.",
    "found_as": [],
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 226,
@@ -2440,10 +2567,11 @@
     "infeasible region"
    ],
    "book_label": "DOE-handling-constraints",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:43",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:45",
    "quote": "lower or upper bounds on an ingredient cut the simplex down to a smaller region inside it",
    "found_as": [],
    "book_file": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst",
+   "book_anchor": "kg-constraint",
    "chapter": 5,
    "order": 216,
    "also": [
@@ -2457,10 +2585,11 @@
    "definition": "Moving a run to obey a constraint makes X no longer orthogonal and shrinks the region the design spans.",
    "aliases": [],
    "book_label": "DOE-handling-constraints",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:49",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:55",
    "quote": "We have lost orthogonality. We have also reduced the space",
    "found_as": [],
    "book_file": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst",
+   "book_anchor": "DOE-handling-constraints",
    "chapter": 5,
    "level": 3,
    "order": 234,
@@ -2482,6 +2611,7 @@
    "evidence": "design-analysis-experiments/optimal-designs.rst:83",
    "quote": "select the experimental runs by optimizing some criterion,",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 166,
@@ -2502,6 +2632,7 @@
    "quote": "The computer enumerates every combination of factor levels that satisfies the",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 168,
@@ -2521,9 +2652,10 @@
     "point exchange method"
    ],
    "book_label": "DOE-exchange-algorithms",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:302",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:304",
    "quote": "keeping the swap whenever it improves the criterion, until no",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-exchange-algorithms",
    "chapter": 5,
    "level": 3,
    "order": 181,
@@ -2544,6 +2676,7 @@
    "evidence": "design-analysis-experiments/optimal-designs.rst:135",
    "quote": "A criterion is a single number computed from the design, and every criterion we use is built",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 173,
@@ -2562,9 +2695,10 @@
     "D-criterion"
    ],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:203",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:205",
    "quote": "confidence region for all the coefficients is an ellipsoid whose volume is proportional to :math:`1/\\sqrt{\\det(\\mathbf{M})}`",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 175,
@@ -2582,9 +2716,10 @@
     "A-optimal"
    ],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:212",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:214",
    "quote": "minimizes :math:`\\text{trace}(\\mathbf{M}^{-1}) = \\sum_j 1/\\lambda_j`, which is exactly the sum of the individual coefficient variances (the diagonal entries of :math:`\\mathbf{M}^{-1}`)",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 176,
@@ -2602,9 +2737,10 @@
     "G-optimal"
    ],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:234",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:236",
    "quote": "G-optimality minimizes the largest prediction variance anywhere in",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 178,
@@ -2619,10 +2755,11 @@
    "definition": "Minimize the average prediction variance over a chosen finite set of points, rather than over the whole region as I-optimality does.",
    "aliases": [],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:236",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:238",
    "quote": "variance over the whole region. V-optimality is the closely related criterion that averages",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 180,
@@ -2641,6 +2778,7 @@
    "quote": "First, the user must specify the model.",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 171,
@@ -2659,6 +2797,7 @@
    "quote": "A D-optimal augmentation finds the extra",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-augmenting-a-design",
    "chapter": 5,
    "level": 3,
    "order": 170,
@@ -2677,6 +2816,7 @@
    "quote": "the same needs without an optimization step: the definitive screening design.",
    "found_as": [],
    "book_file": "design-analysis-experiments/definitive-screening-designs.rst",
+   "book_anchor": "DOE-definitive-screening-designs",
    "chapter": 5,
    "level": 3,
    "order": 183,
@@ -2697,6 +2837,7 @@
    "quote": "Mixture experiments are used to optimize recipes: the factors being varied are the proportions",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 212,
@@ -2718,6 +2859,7 @@
    "quote": "The constraint has one immediate consequence: you cannot change a single ingredient proportion",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 214,
@@ -2732,10 +2874,11 @@
     "mixture space"
    ],
    "book_label": "DOE-mixture-designs",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:40",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:42",
    "quote": "Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle,",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 215,
@@ -2752,6 +2895,7 @@
    "quote": "We're proud of ourselves because we have boosted our yield from 63% to 67%, and then from 67% to 69.7%.",
    "found_as": [],
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
+   "book_anchor": "DOE-COST-approach",
    "chapter": 5,
    "level": 1,
    "order": 40,
@@ -2764,10 +2908,11 @@
    "definition": "Fisher's illustration of randomization: is her score better than chance?",
    "aliases": [],
    "book_label": "DOE-randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:182",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
    "quote": "If the lady has test score values better than by random chance, then there is a reasonable claim the lady is reliable.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 33,
@@ -2780,10 +2925,11 @@
    "definition": "Brittleness from TK104 and TK107: enumerating all 24,310 splits gives 79.6%, close to the 79.4% from the t-distribution with 15 degrees of freedom.",
    "aliases": [],
    "book_label": "DOE-randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:200",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202",
    "quote": "degrees of freedom, would be 79.4%. See how close they agree?",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 37,
@@ -2796,10 +2942,11 @@
    "definition": "A $2^2$ factorial in temperature and substrate: $y = 61.5 - 5 x_T - 3 x_S - 0.5 x_T x_S$.",
    "aliases": [],
    "book_label": "DOE-two-level-factorials",
-   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:104",
+   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:106",
    "quote": "The 61.5 term in the least squares model is the expected conversion at the baseline conditions.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "kg-ex-two-factor",
    "chapter": 5,
    "level": 1,
    "order": 57,
@@ -2816,6 +2963,7 @@
    "quote": "The effect of warm water enhances the effect of soap. Conversely, the effect of soap is enhanced by using warm water.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
+   "book_anchor": "DOE-two-level-factorials-interaction-effects",
    "chapter": 5,
    "level": 1,
    "order": 53,
@@ -2828,10 +2976,11 @@
    "definition": "A $2^3$ factorial in chemical, temperature and stirring; a large chemical $\\times$ speed interaction.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:132",
+   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134",
    "quote": "It is expected that the chemical compound and speed have a strong effect on",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst",
+   "book_anchor": "kg-ex-pollutant",
    "chapter": 5,
    "level": 1,
    "order": 60,
@@ -2848,6 +2997,7 @@
    "quote": "However, it is the high impurity that actually causes the lower yield, not the pressure itself.",
    "found_as": [],
    "book_file": "design-analysis-experiments/why-learning-about-systems-is-important.rst",
+   "book_anchor": "DOE-yield-pressure-impurity-correlation",
    "chapter": 5,
    "level": 1,
    "order": 22,
@@ -2860,10 +3010,11 @@
    "definition": "A saturated $2^{7-4}_{\\text{III}}$ design, $D = AB$, $E = AC$, $F = BC$, $G = ABC$; by Lenth's method $A$ and $C$ are active, $G$ a candidate to confirm.",
    "aliases": [],
    "book_label": "DOE-highly-fractionated-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:177",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:179",
    "quote": "falls just below the margin, so on this evidence it is a candidate rather than a confirmed effect",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
+   "book_anchor": "kg-ex-7-factor-screen",
    "chapter": 5,
    "level": 2,
    "order": 111,
@@ -2876,10 +3027,11 @@
    "definition": "A $2^{8-4}$ design of resolution IV.",
    "aliases": [],
    "book_label": "DOE-highly-fractionated-designs",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:14",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:16",
    "quote": "had as the shortest word length of 4 characters, so this would be a",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
+   "book_anchor": "kg-ex-8-factor",
    "chapter": 5,
    "level": 2,
    "order": 105,
@@ -2892,10 +3044,11 @@
    "definition": "A $2^3$ factorial split into two blocks of 4, with the batch confounded with $ABC$.",
    "aliases": [],
    "book_label": "DOE-Blocking-and-confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:50",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:52",
    "quote": "the question is how to arrange the 2 sets of 4 runs so that the known, but unmeasurable disturbance from the impurity has the least effect on our results",
    "found_as": [],
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE-Blocking-and-confounding",
    "chapter": 5,
    "level": 2,
    "order": 123,
@@ -2912,6 +3065,7 @@
    "quote": "As the solid contour lines in the illustration show, we should run our next experiments roughly at",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 142,
@@ -2924,10 +3078,11 @@
    "definition": "The cheapest blend that still tastes right, with a region of high acidity excluded.",
    "aliases": [],
    "book_label": "DOE-mixture-designs",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:166",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:170",
    "quote": "finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 221,
@@ -2944,6 +3099,7 @@
    "quote": "It would take almost a year to collect the data at all the combinations of",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/index.rst",
+   "book_anchor": "DOE-fractional-factorials",
    "chapter": 5,
    "level": 2,
    "order": 89,
@@ -2956,10 +3112,11 @@
    "definition": "Narrow a list of plausible factors and rank their effects.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:12",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14",
    "quote": "How do we narrow down the list to a more manageable size and rank their effect on melt index?",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-q-narrow-factors",
    "chapter": 5,
    "level": 2,
    "order": 9,
@@ -2972,10 +3129,11 @@
    "definition": "How to run the rest of the experiments after screening.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:13",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:17",
    "quote": "Our initial screening experiments reduced the list down to three factors of interest. Now, how do we perform the rest of the experiments?",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-q-after-screening",
    "chapter": 5,
    "level": 2,
    "order": 10,
@@ -2988,10 +3146,11 @@
    "definition": "Interpret existing experimental data and choose where to operate.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:20",
    "quote": "What interesting results do you see in this data, and where should we operate the system",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-q-old-data",
    "chapter": 5,
    "level": 1,
    "order": 11,
@@ -3004,10 +3163,11 @@
    "definition": "Find settings that keep one outcome good while improving another.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:15",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:23",
    "quote": "How can we determine other settings (factors) that give long shelf life but reduce the energy consumed?",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-q-two-goals",
    "chapter": 5,
    "level": 2,
    "order": 12,
@@ -3020,10 +3180,11 @@
    "definition": "Plan an experiment when part of the region cannot be run.",
    "aliases": [],
    "book_label": null,
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:16",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:26",
    "quote": "operating at both high temperature and pressure is unsafe. How do we plan such an experiment?",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-q-unsafe-corner",
    "chapter": 5,
    "level": 3,
    "order": 13,
@@ -3036,10 +3197,11 @@
    "definition": "Fisher's 1935 book; its Chapter 2 describes randomization through the lady tasting tea, and his work showed that changing one factor at a time is inefficient.",
    "aliases": [],
    "book_label": "DOE_references",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:182",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
    "quote": "The concept of randomization was elegantly described in an example by Fisher in Chapter 2 of his book,",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-ref-fisher",
    "chapter": 5,
    "level": 1,
    "order": 34,
@@ -3054,10 +3216,11 @@
     "BHH"
    ],
    "book_label": "DOE_references",
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:35",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:45",
    "quote": "Chapters 5 and 6 with topics from Chapters 11, 12, 13 and 15 are the most heavily used in this chapter.",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "DOE_references",
    "chapter": 5,
    "level": 1,
    "order": 14,
@@ -3070,10 +3233,11 @@
    "definition": "Box and Hunter's two-part 1961 Technometrics paper on $2^{k-p}$ fractional factorial designs, listed in the chapter's references.",
    "aliases": [],
    "book_label": "DOE_references",
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:36",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:46",
    "quote": "Fractional Factorial Designs - Part I",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "DOE_references",
    "chapter": 5,
    "level": 2,
    "order": 15,
@@ -3086,10 +3250,11 @@
    "definition": "George Box, Evolutionary Operation: A Method for Increasing Industrial Productivity, Applied Statistics, 1957; a reading the chapter gives on evolutionary operation.",
    "aliases": [],
    "book_label": "DOE_references",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:872",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:876",
    "quote": "Some examples of the success of EVOP and a review paper are in these readings:",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
+   "book_anchor": "kg-ref-box-1957",
    "chapter": 5,
    "level": 3,
    "order": 161,
@@ -3106,6 +3271,7 @@
    "quote": "D-Optimality for Regression Designs: A Review",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 172,
@@ -3122,6 +3288,7 @@
    "quote": "introduced by Jones and Nachtsheim in 2011, collapses the two phases into one.",
    "found_as": [],
    "book_file": "design-analysis-experiments/definitive-screening-designs.rst",
+   "book_anchor": "DOE-definitive-screening-designs",
    "chapter": 5,
    "level": 3,
    "order": 184,
@@ -3138,6 +3305,7 @@
    "quote": "The defining property generalises the one that makes the DSD work: the main effects are orthogonal",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-designs",
    "chapter": 5,
    "level": 3,
    "order": 186,
@@ -3154,6 +3322,7 @@
    "quote": "of a conference matrix with a centre run added, a route to the DSD",
    "found_as": [],
    "book_file": "design-analysis-experiments/definitive-screening-designs.rst",
+   "book_anchor": "DOE-definitive-screening-designs",
    "chapter": 5,
    "level": 3,
    "order": 185,
@@ -3175,6 +3344,7 @@
    "evidence": "design-analysis-experiments/omars-designs.rst:158",
    "quote": "Runs 3 and 4 flip sign in the main-effect columns, which is what estimates the main effects, but",
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-estimability-frontier",
    "chapter": 5,
    "level": 3,
    "order": 187,
@@ -3191,6 +3361,7 @@
    "quote": "The frontier is a property of the foldover construction, not of OMARS designs as such.",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-estimability-frontier",
    "chapter": 5,
    "level": 3,
    "order": 189,
@@ -3207,6 +3378,7 @@
    "quote": "The OMARS trade-off table as a capability staircase. Each cell gives the largest model the",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-reading-the-table",
    "chapter": 5,
    "level": 3,
    "order": 190,
@@ -3219,10 +3391,11 @@
    "definition": "$\\mathbf{M} = \\mathbf{X}^T\\mathbf{X}$, from the model matrix; $\\sigma^2$ times its inverse is the variance-covariance matrix of the coefficients, and every optimality criterion is a summary of $\\mathbf{M}$.",
    "aliases": [],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:168",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:170",
    "quote": "It earns its name from the least squares result for the covariance of the estimated coefficients",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 167,
@@ -3235,10 +3408,11 @@
    "definition": "Maximize the smallest eigenvalue of $\\mathbf{X}^T\\mathbf{X}$, strengthening the worst-estimated combination of coefficients; a minimax criterion, rarely the primary one in practice.",
    "aliases": [],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:226",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:228",
    "quote": "confidence ellipsoid stretches furthest. E-optimality is a minimax criterion: it forces",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 177,
@@ -3254,9 +3428,10 @@
     "coordinate exchange method"
    ],
    "book_label": "DOE-exchange-algorithms",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:306",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:308",
    "quote": "altogether. It walks through each coordinate of each run in turn and sets it to the value that",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-exchange-algorithms",
    "chapter": 5,
    "level": 3,
    "order": 169,
@@ -3271,10 +3446,11 @@
    "definition": "Coding an $L$-level categorical factor so its level effects sum to zero, each the departure from the average; two-level $-1/+1$ coding is the case $L = 2$.",
    "aliases": [],
    "book_label": "DOE-categorical-factors",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:522",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:524",
    "quote": "a two-level factor is exactly effects coding for the case",
    "found_as": [],
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-categorical-factors",
    "chapter": 5,
    "level": 3,
    "order": 182,
@@ -3293,6 +3469,7 @@
    "quote": "Read this as a product of three things. The variance of a prediction at a new point depends on",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-judging-and-comparing-designs",
    "chapter": 5,
    "level": 3,
    "order": 196,
@@ -3313,6 +3490,7 @@
    "quote": "The SPV depends only on the geometry of the design. The G-criterion is its maximum",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-judging-and-comparing-designs",
    "chapter": 5,
    "level": 3,
    "order": 197,
@@ -3333,6 +3511,7 @@
    "quote": "therefore just the running fraction (percentiles), and the curve is the empirical cumulative",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-fds-plot",
    "chapter": 5,
    "level": 3,
    "order": 200,
@@ -3349,6 +3528,7 @@
    "quote": "A good design has to do two separate jobs well, and it helps to keep them apart in",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-judging-and-comparing-designs",
    "chapter": 5,
    "level": 3,
    "order": 198,
@@ -3365,6 +3545,7 @@
    "quote": "entanglement lives) is the single tightest confounding anywhere in the design (the worst case you",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-judging-and-comparing-designs",
    "chapter": 5,
    "level": 3,
    "order": 201,
@@ -3381,6 +3562,7 @@
    "quote": "raises a flag past 5, and a serious one past 10.",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-variance-inflation-factors",
    "chapter": 5,
    "level": 3,
    "order": 202,
@@ -3399,6 +3581,7 @@
    "quote": "interaction shifts one fitted coefficient: an entry of zero leaves that coefficient",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-alias-bias",
    "chapter": 5,
    "level": 3,
    "order": 203,
@@ -3419,6 +3602,7 @@
    "evidence": "design-analysis-experiments/judging-and-comparing-designs.rst:680",
    "quote": "experimenter actually cares about: if an effect is really there, how likely are we to detect it? We",
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-statistical-power",
    "chapter": 5,
    "level": 3,
    "order": 205,
@@ -3433,10 +3617,11 @@
    "definition": "The size of a coefficient worth detecting, in units of the noise standard deviation; power is always quoted for a stated effect size and significance level.",
    "aliases": [],
    "book_label": "DOE-statistical-power",
-   "evidence": "design-analysis-experiments/omars-designs.rst:731",
+   "evidence": "design-analysis-experiments/omars-designs.rst:733",
    "quote": "It needs an effect size and a significance level, gives",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "kg-effect-size",
    "chapter": 5,
    "level": 3,
    "order": 192,
@@ -3455,6 +3640,7 @@
    "evidence": "design-analysis-experiments/comparing-design-families.rst:251",
    "quote": "takes the D-optimal design as 100%, so it is worth checking which one a given package reports.",
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
+   "book_anchor": "DOE-omnibus-comparison",
    "chapter": 5,
    "level": 3,
    "order": 206,
@@ -3473,6 +3659,7 @@
    "quote": "they frequently disagree, so choose by what you will actually do with the model. Second,",
    "found_as": [],
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
+   "book_anchor": "DOE-omnibus-comparison",
    "chapter": 5,
    "level": 3,
    "order": 207,
@@ -3489,6 +3676,7 @@
    "quote": "different run counts it favours the smaller design, so judge larger-versus-smaller on",
    "found_as": [],
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
+   "book_anchor": "DOE-omnibus-comparison",
    "chapter": 5,
    "level": 3,
    "order": 208,
@@ -3508,6 +3696,7 @@
    "evidence": "design-analysis-experiments/screen-then-optimise-study.rst:209",
    "quote": "A face-centred central composite design (CCD) keeps every run inside the factor ranges,",
    "book_file": "design-analysis-experiments/screen-then-optimise-study.rst",
+   "book_anchor": "DOE-screen-then-optimise-study",
    "chapter": 5,
    "level": 3,
    "order": 211,
@@ -3528,6 +3717,7 @@
    "quote": "giving roughly uniform prediction variance at a",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-box-behnken-designs",
    "chapter": 5,
    "level": 2,
    "order": 152,
@@ -3542,10 +3732,11 @@
    "definition": "Analysis for DSD and OMARS data: check estimability, estimate and test main effects, pool inactive ones into error, F-test for any second-order effect, then select second-order terms.",
    "aliases": [],
    "book_label": "DOE-analysing-economical-designs",
-   "evidence": "design-analysis-experiments/omars-designs.rst:788",
+   "evidence": "design-analysis-experiments/omars-designs.rst:790",
    "quote": "clean; pool the inactive ones into the error estimate; then test for, and select among, the",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-analysing-economical-designs",
    "chapter": 5,
    "level": 3,
    "order": 193,
@@ -3561,9 +3752,10 @@
     "heredity"
    ],
    "book_label": "DOE-analysing-economical-designs",
-   "evidence": "design-analysis-experiments/omars-designs.rst:851",
+   "evidence": "design-analysis-experiments/omars-designs.rst:853",
    "quote": "range its linear effect is small, so strong heredity can drop the terms that locate the optimum, as",
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-analysing-economical-designs",
    "chapter": 5,
    "level": 3,
    "order": 194,
@@ -3582,6 +3774,7 @@
    "quote": "present the fake factors pick up only noise. They give the analysis 2 degrees of freedom for error",
    "found_as": [],
    "book_file": "design-analysis-experiments/screen-then-optimise-study.rst",
+   "book_anchor": "DOE-screen-then-optimise-study",
    "chapter": 5,
    "level": 3,
    "order": 210,
@@ -3598,6 +3791,7 @@
    "quote": "block, and every main effect sums to zero within each block, whichever way the pairs are divided.",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-worked-study.rst",
+   "book_anchor": "DOE-omars-worked-study",
    "chapter": 5,
    "level": 3,
    "order": 195,
@@ -3614,6 +3808,7 @@
    "quote": "model. Judge estimability from the rank of the model matrix, not from the",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-estimability-frontier",
    "chapter": 5,
    "level": 3,
    "order": 188,
@@ -3630,6 +3825,7 @@
    "quote": "factors resolution alone does not decide: 95 designs reach resolution IV, and the table prints one",
    "found_as": [],
    "book_file": "design-analysis-experiments/omars-designs.rst",
+   "book_anchor": "DOE-omars-what-a-cell-reports",
    "chapter": 5,
    "level": 3,
    "order": 191,
@@ -3644,10 +3840,11 @@
    "definition": "Judges effects of an unreplicated design against a pseudo standard error from the small effects: beyond the margin of error is significant; the simultaneous margin allows for testing all.",
    "aliases": [],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:94",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:96",
    "quote": "When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still place an objective cutoff",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 66,
@@ -3665,9 +3862,10 @@
     "pseudostandard error"
    ],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "quote": "(PSE) is a robust estimate of the standard error of an effect.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 68,
@@ -3685,9 +3883,10 @@
     "half-normal probability plot"
    ],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "quote": "Noise effects fall along a straight line through the origin; the real effects break away to the upper right.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 67,
@@ -3709,6 +3908,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:536",
    "quote": "two or more runs at exactly the same factor-level combination, differ only by noise, so the spread",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-lack-of-fit",
    "chapter": 5,
    "level": 2,
    "order": 148,
@@ -3729,6 +3929,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:535",
    "quote": "The idea is to split the model's residual sum of squares into two parts. Replicated runs, meaning",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-lack-of-fit",
    "chapter": 5,
    "level": 2,
    "order": 147,
@@ -3747,6 +3948,7 @@
    "quote": "The sweet spot is the set of settings meeting every specification at once. It ranks",
    "found_as": [],
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
+   "book_anchor": "DOE-sweet-spot",
    "chapter": 5,
    "level": 2,
    "order": 162,
@@ -3765,6 +3967,7 @@
    "quote": "Individual desirability grades one response from 0 to 1 between a pair of limits, with a",
    "found_as": [],
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
+   "book_anchor": "DOE-desirability",
    "chapter": 5,
    "level": 2,
    "order": 164,
@@ -3785,6 +3988,7 @@
    "quote": "the unweighted geometric mean that Derringer and Suich proposed",
    "found_as": [],
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
+   "book_anchor": "DOE-desirability",
    "chapter": 5,
    "level": 2,
    "order": 163,
@@ -3810,6 +4014,7 @@
    "evidence": "design-analysis-experiments/multi-response-optimization.rst:536",
    "quote": "The recommended setting is a prediction. Report the prediction interval for each response",
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
+   "book_anchor": "DOE-uncertainty-at-the-optimum",
    "chapter": 5,
    "level": 2,
    "order": 165,
@@ -3828,10 +4033,11 @@
     "quadratic mixture model"
    ],
    "book_label": "DOE-mixture-experiments",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:100",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:104",
    "quote": "These readings hold in the Scheffe form",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-experiments",
    "chapter": 5,
    "level": 3,
    "order": 213,
@@ -3849,10 +4055,11 @@
     "Pseudocomponents"
    ],
    "book_label": "DOE-mixture-experiments",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:147",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:151",
    "quote": "the original. The same kind of design is then optimal for the constrained region as for the full",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-experiments",
    "chapter": 5,
    "level": 3,
    "order": 220,
@@ -3867,10 +4074,11 @@
    "definition": "A study varying ingredient proportions and ordinary process variables together; its model crosses a Scheffe model with a response-surface model, with no intercept or process-variable main effects.",
    "aliases": [],
    "book_label": "DOE-mixture-experiments",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:176",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:180",
    "quote": "the combined model has no intercept and no process-variable main effects.",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-experiments",
    "chapter": 5,
    "level": 3,
    "order": 222,
@@ -3887,6 +4095,7 @@
    "quote": "This section runs both stages on a simulated reactor whose true behaviour is known, so the",
    "found_as": [],
    "book_file": "design-analysis-experiments/screen-then-optimise-study.rst",
+   "book_anchor": "DOE-screen-then-optimise-study",
    "chapter": 5,
    "level": 3,
    "order": 209,
@@ -3899,10 +4108,11 @@
    "definition": "Lenth's individual 95% cutoff, $t(0.975,\\, m/3)$ times the pseudo standard error; an effect whose magnitude exceeds it is significant on its own.",
    "aliases": [],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "quote": "(ME) is the individual 95% cutoff: an effect whose magnitude exceeds the ME is significant on its own.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 70,
@@ -3917,10 +4127,11 @@
    "definition": "Lenth's stricter cutoff for testing all m effects at once, set so that all noise effects together stay below it with probability 0.95.",
    "aliases": [],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "quote": "It is the stricter cutoff to use when scanning many effects at once.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 71,
@@ -3939,6 +4150,7 @@
    "quote": "The general principle is to place more runs where the variance is larger and where the runs are cheaper.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-two-level-allocation",
    "chapter": 5,
    "level": 1,
    "order": 29,
@@ -3954,9 +4166,10 @@
     "randomization distribution"
    ],
    "book_label": "DOE-randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:204",
    "quote": "You can build the reference distribution yourself; enumerating all 24,310 splits takes under a second:",
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
+   "book_anchor": "DOE-randomization",
    "chapter": 5,
    "level": 1,
    "order": 38,
@@ -3975,6 +4188,7 @@
    "quote": "The goal is to keep those three block contrasts away from the effects we care about, and especially away from the main effects.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
+   "book_anchor": "DOE-Generators-for-blocking",
    "chapter": 5,
    "level": 2,
    "order": 101,
@@ -3993,6 +4207,7 @@
    "evidence": "design-analysis-experiments/general-approach-for-experimentation.rst:18",
    "quote": "Three principles underpin the design of any experiment: randomization, replication, and blocking.",
    "book_file": "design-analysis-experiments/general-approach-for-experimentation.rst",
+   "book_anchor": "DOE-general-approach",
    "chapter": 5,
    "level": 3,
    "order": 225,
@@ -4013,6 +4228,7 @@
    "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:62",
    "quote": "split-plot: the two hard-to-change factors are held over a block of runs (a whole plot) while the",
    "book_file": "product-development-product-improvement/mixed-level-profile-case-study.rst",
+   "book_anchor": "APPS_mixed_level_profile_case_study",
    "chapter": 7,
    "level": 3,
    "order": 235,
@@ -4025,10 +4241,11 @@
    "definition": "Ways to remove the redundant indicator column: reference coding drops one level, sum coding makes level effects sum to zero, cell-means coding drops the intercept. Coefficients change meaning.",
    "aliases": [],
    "book_label": "profile-coding-intro",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:412",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:416",
    "quote": "the choice fixes what each compound coefficient means:",
    "found_as": [],
    "book_file": "product-development-product-improvement/mixed-level-profile-case-study.rst",
+   "book_anchor": "profile-coding-intro",
    "chapter": 7,
    "level": 3,
    "order": 236,
@@ -4041,10 +4258,11 @@
    "definition": "A categorical-by-continuous interaction carries one coefficient fewer than the number of levels; one F-test checks them all at once, showing the slopes differ without naming which level.",
    "aliases": [],
    "book_label": "APPS_mixed_level_profile_case_study",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:552",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:556",
    "quote": "compounds. The F-test is a single joint test of all five at once: it weighs the drop in the",
    "found_as": [],
    "book_file": "product-development-product-improvement/mixed-level-profile-case-study.rst",
+   "book_anchor": "APPS_mixed_level_profile_case_study",
    "chapter": 7,
    "level": 3,
    "order": 237,
@@ -4068,6 +4286,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:23",
    "quote": "or a sphere in coded units, around the current conditions, over which the local",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM",
    "chapter": 5,
    "level": 2,
    "order": 131,
@@ -4089,6 +4308,7 @@
    "quote": "splits the residual row into lack of fit and pure error when some runs are replicated",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-lack-of-fit",
    "chapter": 5,
    "level": 2,
    "order": 149,
@@ -4112,6 +4332,7 @@
    "evidence": "design-analysis-experiments/response-surface-methods.rst:590",
    "quote": "group of terms at once rather than one coefficient at a time.",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-lack-of-fit",
    "chapter": 5,
    "level": 2,
    "order": 150,
@@ -4132,9 +4353,10 @@
     "data transformation"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:257",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:259",
    "quote": "fitting the model to a function of the response, such as :math:`\\log y`, instead of :math:`y`.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 81,
@@ -4154,9 +4376,10 @@
     "normal probability plot of the effect estimates"
    ],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:135",
    "quote": "which some software draws instead, plots the signed effects against normal quantiles.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 72,
@@ -4177,6 +4400,7 @@
    "quote": "misses the true response by the :index:`bias error <pair: bias error; experiments>` :math:`(\\mathbf{x}_1^T\\mathbf{A} - \\mathbf{x}_2^T)\\,\\boldsymbol{\\beta}_2`",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-alias-bias",
    "chapter": 5,
    "level": 3,
    "order": 204,
@@ -4193,6 +4417,7 @@
    "quote": "gives the *stationary point*",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM-canonical-analysis",
    "chapter": 5,
    "level": 3,
    "order": 144,
@@ -4211,6 +4436,7 @@
    "quote": "**Canonical analysis: the shape of the fitted surface**",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM-canonical-analysis",
    "chapter": 5,
    "level": 3,
    "order": 143,
@@ -4229,6 +4455,7 @@
    "quote": "complements it: it finds the settings",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM-canonical-analysis",
    "chapter": 5,
    "level": 3,
    "order": 145,
@@ -4247,9 +4474,10 @@
     "additivity of the randomized block model"
    ],
    "book_label": "DOE-Blocking-and-confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:103",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:105",
    "quote": "every response in its block by the same amount",
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE-Blocking-and-confounding",
    "chapter": 5,
    "level": 2,
    "order": 126,
@@ -4268,6 +4496,7 @@
    "quote": "The raw criteria scale with the spread of the runs as well as with their number.",
    "found_as": [],
    "book_file": "design-analysis-experiments/judging-and-comparing-designs.rst",
+   "book_anchor": "DOE-judging-and-comparing-designs",
    "chapter": 5,
    "level": 3,
    "order": 199,
@@ -4280,10 +4509,11 @@
    "definition": "Main effects tend to be larger than two-factor interactions, which tend to be larger than higher-order ones; a tendency, not a law.",
    "aliases": [],
    "book_label": "DOE-screening-principles",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:196",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:198",
    "quote": "The principle of effect hierarchy states that main effects tend to be larger than two-factor interactions",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
+   "book_anchor": "DOE-screening-principles",
    "chapter": 5,
    "level": 2,
    "order": 113,
@@ -4304,9 +4534,10 @@
     "integrated variance criterion"
    ],
    "book_label": "DOE-optimal-designs",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:235",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:237",
    "quote": "I-optimality (also called *IV-optimality*) minimizes the *average* prediction",
    "book_file": "design-analysis-experiments/optimal-designs.rst",
+   "book_anchor": "DOE-optimal-designs",
    "chapter": 5,
    "level": 3,
    "order": 179,
@@ -4321,10 +4552,11 @@
    "definition": "A weighted sum of the responses whose weights add to zero. Each main effect and interaction of a two-level factorial is one, with weights from its column of signs.",
    "aliases": [],
    "book_label": "DOE-Blocking-and-confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:83",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:85",
    "quote": "is a weighted sum of the responses in which the weights add to zero",
    "found_as": [],
    "book_file": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst",
+   "book_anchor": "DOE-Blocking-and-confounding",
    "chapter": 5,
    "level": 2,
    "order": 125,
@@ -4339,10 +4571,11 @@
    "definition": "For an unreplicated two-level design: limits of plus and minus two standard errors, drawn for a range of assumed noise standard deviations, showing which effects would be significant at each.",
    "aliases": [],
    "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:173",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:175",
    "quote": "the chart draws limits at plus and minus two standard errors for a range of such values",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-lenth-method",
    "chapter": 5,
    "level": 1,
    "order": 73,
@@ -4355,10 +4588,11 @@
    "definition": "The change a factor makes to the spread of the response, not its average; with replicated runs it shows as more scatter at one level than at the other.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:191",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:193",
    "quote": "A factor can change the spread of the response and not only its average.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
+   "book_anchor": "DOE-replicate_points",
    "chapter": 5,
    "level": 1,
    "order": 74,
@@ -4377,6 +4611,7 @@
    "quote": "The block effect is orthogonal to every term of the",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
+   "book_anchor": "DOE-RSM-orthogonal-blocking",
    "chapter": 5,
    "level": 2,
    "order": 146,
@@ -4391,10 +4626,11 @@
    "definition": "A mixture design whose runs sit on a regular grid of the simplex: for a second-order model in three ingredients, the three vertices and the three edge midpoints.",
    "aliases": [],
    "book_label": "DOE-mixture-designs",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:106",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:110",
    "quote": "`simplex-lattice design` for a second-order model in three ingredients",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 218,
@@ -4407,10 +4643,11 @@
    "definition": "The simplex-lattice runs plus the overall centroid: seven runs for three ingredients, each pure component, each two-way blend and the equal blend of all three.",
    "aliases": [],
    "book_label": "DOE-mixture-designs",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:108",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:112",
    "quote": "`simplex-centroid design` in three ingredients.",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
+   "book_anchor": "DOE-mixture-designs",
    "chapter": 5,
    "level": 3,
    "order": 219,
@@ -4480,7 +4717,7 @@
    "source": "response",
    "type": "PART_OF",
    "target": "experiment",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:309",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:319",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4490,7 +4727,7 @@
    "source": "factor",
    "type": "PART_OF",
    "target": "experiment",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:323",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:333",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4500,7 +4737,7 @@
    "source": "experiment",
    "type": "MAY_HAVE",
    "target": "objective",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:309",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:319",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4510,14 +4747,14 @@
    "source": "qualitative_outcome",
    "type": "IS_A",
    "target": "response",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:310",
    "also": []
   },
   {
    "source": "numeric_factor",
    "type": "IS_A",
    "target": "factor",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:323",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:333",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4527,7 +4764,7 @@
    "source": "categorical_factor",
    "type": "IS_A",
    "target": "factor",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:323",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:333",
    "also": [
     "reviewed_text_2"
    ]
@@ -4536,7 +4773,7 @@
    "source": "factor",
    "type": "HAS_PROPERTY",
    "target": "level",
-   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:19",
+   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:22",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4546,7 +4783,7 @@
    "source": "categorical_factor",
    "type": "CONTRASTS_WITH",
    "target": "numeric_factor",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:327",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:341",
    "also": [
     "reviewed_text_2"
    ]
@@ -4555,7 +4792,7 @@
    "source": "run",
    "type": "PART_OF",
    "target": "experiment",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:338",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:354",
    "also": [
     "reviewed_text_2"
    ]
@@ -4564,7 +4801,7 @@
    "source": "designed_experiment",
    "type": "IS_A",
    "target": "experiment",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:274",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:276",
    "also": [
     "reviewed_text_2"
    ]
@@ -4582,7 +4819,7 @@
    "source": "controlled_disturbance",
    "type": "IS_A",
    "target": "disturbance",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:20",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:22",
    "also": [
     "reviewed_text_2"
    ]
@@ -4617,7 +4854,7 @@
    "source": "randomization",
    "type": "JUSTIFIES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:252",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:254",
    "also": [
     "reviewed_text_2"
    ]
@@ -4626,14 +4863,14 @@
    "source": "randomization_test",
    "type": "TESTS",
    "target": "null_hypothesis",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:196",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:198",
    "also": []
   },
   {
    "source": "randomization_test",
    "type": "AGREES_WITH",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:200",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202",
    "also": [
     "reviewed_text_2"
    ]
@@ -4649,7 +4886,7 @@
    "source": "blocking",
    "type": "LIMITS",
    "target": "disturbance",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:20",
    "also": [
     "reviewed_text_2"
    ]
@@ -4747,7 +4984,7 @@
    "source": "cost",
    "type": "CANNOT_SHOW",
    "target": "interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295",
    "also": [
     "reviewed_text_2"
    ]
@@ -4773,7 +5010,7 @@
    "source": "factorial_efficiency",
    "type": "CONTRASTS_WITH",
    "target": "cost",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:279",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:281",
    "also": []
   },
   {
@@ -4789,7 +5026,7 @@
    "source": "full_factorial",
    "type": "HAS_PROPERTY",
    "target": "factorial_efficiency",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297",
    "also": []
   },
   {
@@ -4842,7 +5079,7 @@
    "source": "operating_range",
    "type": "APPLIES_TO",
    "target": "level",
-   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:19",
+   "evidence": "design-analysis-experiments/full-factorial-designs/index.rst:22",
    "also": []
   },
   {
@@ -4914,7 +5151,7 @@
    "source": "least_squares_model",
    "type": "USES",
    "target": "model_matrix",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:18",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4924,7 +5161,7 @@
    "source": "intercept",
    "type": "PART_OF",
    "target": "least_squares_model",
-   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:104",
+   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:106",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -4952,7 +5189,7 @@
    "source": "hierarchy_rule",
    "type": "APPLIES_TO",
    "target": "interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:16",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19",
    "also": [
     "reviewed_text_2"
    ]
@@ -4961,7 +5198,7 @@
    "source": "interpret_with_interaction",
    "type": "APPLIES_TO",
    "target": "main_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:16",
+   "evidence": "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19",
    "also": []
   },
   {
@@ -4985,7 +5222,7 @@
    "source": "center_point",
    "type": "CAUSES",
    "target": "degrees_of_freedom",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "also": [
     "reviewed_text_2"
    ]
@@ -4994,7 +5231,7 @@
    "source": "center_point",
    "type": "KEEPS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:238",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:240",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5020,63 +5257,63 @@
    "source": "se_significance",
    "type": "REQUIRES",
    "target": "standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "also": []
   },
   {
    "source": "se_significance",
    "type": "USES",
    "target": "confidence_interval",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:193",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:195",
    "also": []
   },
   {
    "source": "se_significance",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:240",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:242",
    "also": []
   },
   {
    "source": "pareto_plot",
    "type": "REQUIRES",
    "target": "coding",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:23",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:25",
    "also": []
   },
   {
    "source": "pareto_plot",
    "type": "SHOWS",
    "target": "coefficient",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:26",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:28",
    "also": []
   },
   {
    "source": "pareto_plot",
    "type": "CONTRASTS_WITH",
    "target": "se_significance",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "also": []
   },
   {
    "source": "refit",
    "type": "CAUSES",
    "target": "degrees_of_freedom",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:252",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:254",
    "also": []
   },
   {
    "source": "refit",
    "type": "PRECEDES",
    "target": "residual_analysis",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:252",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:254",
    "also": []
   },
   {
    "source": "missing_values",
    "type": "REMEDIED_BY",
    "target": "least_squares_model",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:26",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:30",
    "also": [
     "reviewed_text_2"
    ]
@@ -5085,14 +5322,14 @@
    "source": "off_target_run",
    "type": "REMEDIED_BY",
    "target": "least_squares_model",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:18",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20",
    "also": []
   },
   {
    "source": "off_target_run",
    "type": "LIMITS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:18",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20",
    "also": []
   },
   {
@@ -5126,7 +5363,7 @@
    "source": "quarter_fraction",
    "type": "IS_A",
    "target": "fractional_factorial",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:6",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:8",
    "also": [
     "reviewed_text_2"
    ]
@@ -5182,7 +5419,7 @@
    "source": "fractional_factorial",
    "type": "USES",
    "target": "generator",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:63",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:65",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5202,14 +5439,14 @@
    "source": "fractional_factorial",
    "type": "HAS_PROPERTY",
    "target": "projectivity",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:62",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:66",
    "also": []
   },
   {
    "source": "effect_sparsity",
    "type": "JUSTIFIES",
    "target": "fractional_factorial",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:194",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:196",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5226,7 +5463,7 @@
    "source": "alias_structure",
    "type": "SHOWS",
    "target": "confounding",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:87",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:89",
    "also": [
     "reviewed_text_2"
    ]
@@ -5235,7 +5472,7 @@
    "source": "generator",
    "type": "PART_OF",
    "target": "defining_relation",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:65",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:67",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5245,7 +5482,7 @@
    "source": "word",
    "type": "PART_OF",
    "target": "defining_relation",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:75",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:77",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5255,7 +5492,7 @@
    "source": "word",
    "type": "EQUALS",
    "target": "identity_column",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:65",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:67",
    "also": [
     "reviewed_text_2"
    ]
@@ -5273,7 +5510,7 @@
    "source": "alias_calculation",
    "type": "SHOWS",
    "target": "alias_structure",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:77",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:79",
    "also": [
     "reviewed_text_1"
    ]
@@ -5282,7 +5519,7 @@
    "source": "reassign_letters",
    "type": "APPLIES_TO",
    "target": "alias_structure",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:98",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:100",
    "also": []
   },
   {
@@ -5299,7 +5536,7 @@
    "source": "resolution",
    "type": "MEASURES",
    "target": "alias_structure",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:17",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:19",
    "also": [
     "reviewed_text_2"
    ]
@@ -5308,7 +5545,7 @@
    "source": "resolution_iii",
    "type": "IS_A",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:21",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:23",
    "also": [
     "reviewed_text_2"
    ]
@@ -5317,7 +5554,7 @@
    "source": "resolution_iv",
    "type": "IS_A",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:27",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:31",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5327,7 +5564,7 @@
    "source": "resolution_v",
    "type": "IS_A",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:35",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:39",
    "also": [
     "reviewed_text_2"
    ]
@@ -5345,7 +5582,7 @@
    "source": "resolution_v",
    "type": "SUITED_TO",
    "target": "phase_optimize",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:36",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:40",
    "also": []
   },
   {
@@ -5361,21 +5598,21 @@
    "source": "trade_off_table",
    "type": "SHOWS",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:51",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:55",
    "also": []
   },
   {
    "source": "trade_off_table",
    "type": "SHOWS",
    "target": "fractional_factorial",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:51",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:55",
    "also": []
   },
   {
    "source": "projectivity",
    "type": "USES",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:62",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:66",
    "also": []
   },
   {
@@ -5389,7 +5626,7 @@
    "source": "plackett_burman",
    "type": "SUITED_TO",
    "target": "screening",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183",
    "also": [
     "reviewed_text_1"
    ]
@@ -5398,7 +5635,7 @@
    "source": "plackett_burman",
    "type": "CONTRASTS_WITH",
    "target": "fractional_factorial",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183",
    "also": [
     "reviewed_text_2"
    ]
@@ -5414,7 +5651,7 @@
    "source": "single_factor_foldover",
    "type": "IS_A",
    "target": "foldover",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:12",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:14",
    "also": [
     "reviewed_text_2"
    ]
@@ -5423,7 +5660,7 @@
    "source": "full_foldover",
    "type": "IS_A",
    "target": "foldover",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:22",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:24",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5433,7 +5670,7 @@
    "source": "foldover",
    "type": "IS_A",
    "target": "sequential_experimentation",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:10",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:12",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5443,7 +5680,7 @@
    "source": "single_factor_foldover",
    "type": "PREVENTS",
    "target": "confounding",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:18",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:20",
    "also": [
     "reviewed_text_1"
    ]
@@ -5452,7 +5689,7 @@
    "source": "full_foldover",
    "type": "CAUSES",
    "target": "resolution",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:34",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:36",
    "also": []
   },
   {
@@ -5469,14 +5706,14 @@
    "source": "saturated_design",
    "type": "CAN_AUGMENT_TO",
    "target": "full_foldover",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:179",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
    "also": []
   },
   {
    "source": "blocking",
    "type": "USES",
    "target": "block",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:54",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:56",
    "also": [
     "reviewed_text_2"
    ]
@@ -5510,7 +5747,7 @@
    "source": "blocking",
    "type": "LIMITS",
    "target": "confounding",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:81",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:83",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5520,7 +5757,7 @@
    "source": "block",
    "type": "USES",
    "target": "randomization",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:54",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:56",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5783,14 +6020,14 @@
    "source": "multiple_responses",
    "type": "REMEDIED_BY",
    "target": "single_combined_response",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:843",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:845",
    "also": []
   },
   {
    "source": "multiple_responses",
    "type": "REMEDIED_BY",
    "target": "overlay_surfaces",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:845",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:847",
    "also": [
     "reviewed_text_2"
    ]
@@ -5809,28 +6046,28 @@
    "source": "categorical_in_rsm",
    "type": "APPLIES_TO",
    "target": "categorical_factor",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:855",
    "also": []
   },
   {
    "source": "categorical_in_rsm",
    "type": "APPLIES_TO",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:855",
    "also": []
   },
   {
    "source": "evop",
    "type": "IS_A",
    "target": "sequential_experimentation",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:868",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:870",
    "also": []
   },
   {
    "source": "evop",
    "type": "LOCATES",
    "target": "optimum",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:866",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:868",
    "also": [
     "reviewed_text_2"
    ]
@@ -5846,14 +6083,14 @@
    "source": "evop",
    "type": "USES",
    "target": "replicate",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:870",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:872",
    "also": []
   },
   {
    "source": "process_drift",
    "type": "IS_A",
    "target": "time_effect",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:866",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:868",
    "also": []
   },
   {
@@ -5958,14 +6195,14 @@
    "source": "constraint",
    "type": "CAUSES",
    "target": "lost_orthogonality",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:49",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:55",
    "also": []
   },
   {
    "source": "constraint",
    "type": "REMEDIED_BY",
    "target": "optimal_design",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:51",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:57",
    "also": [
     "reviewed_text_2"
    ]
@@ -5990,7 +6227,7 @@
    "source": "optimal_design",
    "type": "USES",
    "target": "exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:315",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:317",
    "also": [
     "reviewed_text_2"
    ]
@@ -6044,14 +6281,14 @@
    "source": "v_optimal",
    "type": "IS_A",
    "target": "optimality_criterion",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:233",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:235",
    "also": []
   },
   {
    "source": "d_optimal",
    "type": "USES",
    "target": "model_matrix",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:51",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:57",
    "also": [
     "reviewed_text_2"
    ]
@@ -6069,21 +6306,21 @@
    "source": "augmentation",
    "type": "USES",
    "target": "d_optimal",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:456",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:458",
    "also": []
   },
   {
    "source": "augmentation",
    "type": "IS_A",
    "target": "sequential_experimentation",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:439",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:441",
    "also": []
   },
   {
    "source": "off_target_run",
    "type": "REMEDIED_BY",
    "target": "augmentation",
-   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:22",
+   "evidence": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:24",
    "also": []
   },
   {
@@ -6129,7 +6366,7 @@
    "source": "mixture_design",
    "type": "USES",
    "target": "simplex",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:40",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:42",
    "also": [
     "reviewed_text_1"
    ]
@@ -6138,7 +6375,7 @@
    "source": "d_optimal",
    "type": "SUITED_TO",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:165",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:169",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -6155,7 +6392,7 @@
    "source": "constraint",
    "type": "APPLIES_TO",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:43",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:45",
    "also": [
     "reviewed_text_1"
    ]
@@ -6178,14 +6415,14 @@
    "source": "ex_tea",
    "type": "ILLUSTRATES",
    "target": "randomization",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:182",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
    "also": []
   },
   {
    "source": "ex_brittleness",
    "type": "ILLUSTRATES",
    "target": "randomization_test",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:186",
    "also": []
   },
   {
@@ -6255,14 +6492,14 @@
    "source": "ex_7_factor_screen",
    "type": "ILLUSTRATES",
    "target": "alias_structure",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:28",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:30",
    "also": []
   },
   {
    "source": "ex_7_factor_screen",
    "type": "ILLUSTRATES",
    "target": "single_factor_foldover",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:14",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:16",
    "also": []
   },
   {
@@ -6276,7 +6513,7 @@
    "source": "ex_raw_material_blocks",
    "type": "ILLUSTRATES",
    "target": "blocking",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:54",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:56",
    "also": [
     "reviewed_text_2"
    ]
@@ -6306,7 +6543,7 @@
    "source": "ex_fruit_punch",
    "type": "ILLUSTRATES",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:166",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:170",
    "also": []
   },
   {
@@ -6334,7 +6571,7 @@
    "source": "q_after_screening",
    "type": "ANSWERED_BY",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:851",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
    "also": []
   },
   {
@@ -6348,21 +6585,21 @@
    "source": "q_two_goals",
    "type": "ANSWERED_BY",
    "target": "multiple_responses",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:841",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:843",
    "also": []
   },
   {
    "source": "q_unsafe_corner",
    "type": "ANSWERED_BY",
    "target": "optimal_design",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:367",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:369",
    "also": []
   },
   {
    "source": "randomization",
    "type": "DESCRIBED_IN",
    "target": "ref_fisher",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:182",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
    "also": []
   },
   {
@@ -6376,28 +6613,28 @@
    "source": "trade_off_table",
    "type": "DESCRIBED_IN",
    "target": "ref_bhh",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:51",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:55",
    "also": []
   },
   {
    "source": "coefficient",
    "type": "CONTRASTS_WITH",
    "target": "ref_bhh",
-   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:144",
+   "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:146",
    "also": []
   },
   {
    "source": "fractional_factorial",
    "type": "DESCRIBED_IN",
    "target": "ref_box_hunter_1961",
-   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:36",
+   "evidence": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:46",
    "also": []
   },
   {
    "source": "evop",
    "type": "DESCRIBED_IN",
    "target": "ref_box_1957",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:874",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:878",
    "also": []
   },
   {
@@ -6425,7 +6662,7 @@
    "source": "ex_tea",
    "type": "DESCRIBED_IN",
    "target": "ref_fisher",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:182",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184",
    "also": []
   },
   {
@@ -6446,7 +6683,7 @@
    "source": "design_based_staged_analysis",
    "type": "APPLIES_TO",
    "target": "omars_design",
-   "evidence": "design-analysis-experiments/omars-designs.rst:834",
+   "evidence": "design-analysis-experiments/omars-designs.rst:836",
    "also": []
   },
   {
@@ -6543,14 +6780,14 @@
    "source": "information_matrix",
    "type": "USES",
    "target": "model_matrix",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:146",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:148",
    "also": []
   },
   {
    "source": "optimality_criterion",
    "type": "MEASURES",
    "target": "information_matrix",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:197",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:199",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -6560,7 +6797,7 @@
    "source": "information_matrix",
    "type": "SHOWS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:192",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:194",
    "also": [
     "reviewed_text_1"
    ]
@@ -6569,28 +6806,28 @@
    "source": "e_optimality",
    "type": "IS_A",
    "target": "optimality_criterion",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:222",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:224",
    "also": []
   },
   {
    "source": "e_optimality",
    "type": "MEASURES",
    "target": "information_matrix",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:222",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:224",
    "also": []
   },
   {
    "source": "i_optimal",
    "type": "SUITED_TO",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:617",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:662",
    "also": []
   },
   {
    "source": "i_optimal",
    "type": "USES",
    "target": "prediction_variance",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:235",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:237",
    "also": [
     "reviewed_text_2"
    ]
@@ -6599,21 +6836,21 @@
    "source": "v_optimal",
    "type": "USES",
    "target": "prediction_variance",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:237",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:239",
    "also": []
   },
   {
    "source": "coordinate_exchange_algorithm",
    "type": "ALTERNATIVE_TO",
    "target": "exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:305",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:307",
    "also": []
   },
   {
    "source": "coordinate_exchange_algorithm",
    "type": "CONTRASTS_WITH",
    "target": "candidate_set",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:305",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:307",
    "also": [
     "reviewed_text_2"
    ]
@@ -6622,35 +6859,35 @@
    "source": "constraint",
    "type": "REMEDIED_BY",
    "target": "coordinate_exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:308",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:310",
    "also": []
   },
   {
    "source": "augmentation",
    "type": "USES",
    "target": "coordinate_exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:463",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:465",
    "also": []
   },
   {
    "source": "effects_coding",
    "type": "APPLIES_TO",
    "target": "categorical_factor",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:500",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:502",
    "also": []
   },
   {
    "source": "effects_coding",
    "type": "ALTERNATIVE_TO",
    "target": "indicator_variable",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:515",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:517",
    "also": []
   },
   {
    "source": "effects_coding",
    "type": "GENERALIZES",
    "target": "coding",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:521",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:523",
    "also": []
   },
   {
@@ -6664,7 +6901,7 @@
    "source": "g_optimal",
    "type": "USES",
    "target": "prediction_variance",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:234",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:236",
    "also": [
     "reviewed_text_2"
    ]
@@ -6918,42 +7155,42 @@
    "source": "design_based_staged_analysis",
    "type": "APPLIES_TO",
    "target": "dsd",
-   "evidence": "design-analysis-experiments/omars-designs.rst:833",
+   "evidence": "design-analysis-experiments/omars-designs.rst:835",
    "also": []
   },
   {
    "source": "design_based_staged_analysis",
    "type": "USES",
    "target": "effect_heredity",
-   "evidence": "design-analysis-experiments/omars-designs.rst:840",
+   "evidence": "design-analysis-experiments/omars-designs.rst:842",
    "also": []
   },
   {
    "source": "judge_estimability_from_the_rank_of_the_model_matrix",
    "type": "PART_OF",
    "target": "design_based_staged_analysis",
-   "evidence": "design-analysis-experiments/omars-designs.rst:827",
+   "evidence": "design-analysis-experiments/omars-designs.rst:829",
    "also": []
   },
   {
    "source": "effect_heredity",
    "type": "JUSTIFIES",
    "target": "hierarchy_rule",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:198",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:200",
    "also": []
   },
   {
    "source": "effect_heredity",
    "type": "PART_OF",
    "target": "design_based_staged_analysis",
-   "evidence": "design-analysis-experiments/omars-designs.rst:840",
+   "evidence": "design-analysis-experiments/omars-designs.rst:842",
    "also": []
   },
   {
    "source": "effect_hierarchy",
    "type": "JUSTIFIES",
    "target": "resolution_iii",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:196",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:198",
    "also": []
   },
   {
@@ -7041,21 +7278,21 @@
    "source": "lenth_method",
    "type": "APPLIES_TO",
    "target": "pareto_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:23",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:25",
    "also": []
   },
   {
    "source": "effect_sparsity",
    "type": "JUSTIFIES",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:94",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:96",
    "also": []
   },
   {
    "source": "lenth_method",
    "type": "USES",
    "target": "pseudo_standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": [
     "reviewed_text_2"
    ]
@@ -7064,21 +7301,21 @@
    "source": "half_normal_plot",
    "type": "SHOWS",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "also": []
   },
   {
    "source": "pseudo_standard_error",
    "type": "ESTIMATES",
    "target": "standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": []
   },
   {
    "source": "pseudo_standard_error",
    "type": "PART_OF",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": [
     "reviewed_text_2"
    ]
@@ -7087,14 +7324,14 @@
    "source": "lenth_method",
    "type": "SHOWS",
    "target": "half_normal_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "also": []
   },
   {
    "source": "half_normal_plot",
    "type": "COMPLEMENTS",
    "target": "pareto_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "also": []
   },
   {
@@ -7221,7 +7458,7 @@
    "source": "scheffe_model",
    "type": "SUITED_TO",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:77",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:81",
    "also": [
     "reviewed_text_1"
    ]
@@ -7230,7 +7467,7 @@
    "source": "mixture_constraint",
    "type": "CAUSES",
    "target": "scheffe_model",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:48",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:50",
    "also": [
     "reviewed_text_1"
    ]
@@ -7239,14 +7476,14 @@
    "source": "scheffe_model",
    "type": "CONTRASTS_WITH",
    "target": "quadratic_model",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:97",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:101",
    "also": []
   },
   {
    "source": "pseudocomponent",
    "type": "USES",
    "target": "simplex",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:145",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:149",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7256,7 +7493,7 @@
    "source": "constraint",
    "type": "REMEDIED_BY",
    "target": "pseudocomponent",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:142",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:146",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7266,21 +7503,21 @@
    "source": "mixture_process_variable_experiment",
    "type": "GENERALIZES",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:172",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:176",
    "also": []
   },
   {
    "source": "mixture_process_variable_experiment",
    "type": "USES",
    "target": "scheffe_model",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:174",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:178",
    "also": []
   },
   {
    "source": "effect_hierarchy",
    "type": "JUSTIFIES",
    "target": "block_on_highest",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:97",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99",
    "also": []
   },
   {
@@ -7301,14 +7538,14 @@
    "source": "ex_7_factor_screen",
    "type": "ILLUSTRATES",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:177",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:179",
    "also": []
   },
   {
    "source": "minimum_aberration",
    "type": "APPLIES_TO",
    "target": "generator",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:72",
    "also": [
     "reviewed_text_2"
    ]
@@ -7317,7 +7554,7 @@
    "source": "trade_off_table",
    "type": "USES",
    "target": "minimum_aberration",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:64",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:71",
    "also": []
   },
   {
@@ -7359,21 +7596,21 @@
    "source": "lenth_method",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:94",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:96",
    "also": []
   },
   {
    "source": "lenth_method",
    "type": "ALTERNATIVE_TO",
    "target": "se_significance",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:12",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14",
    "also": []
   },
   {
    "source": "lenth_method",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": [
     "reviewed_text_2"
    ]
@@ -7382,21 +7619,21 @@
    "source": "pseudo_standard_error",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:94",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:96",
    "also": []
   },
   {
    "source": "margin_of_error",
    "type": "TESTS",
    "target": "statistical_significance",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": []
   },
   {
    "source": "margin_of_error",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:105",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:107",
    "also": [
     "reviewed_text_2"
    ]
@@ -7405,21 +7642,21 @@
    "source": "simultaneous_margin_of_error",
    "type": "TESTS",
    "target": "statistical_significance",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:129",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
    "also": []
   },
   {
    "source": "half_normal_plot",
    "type": "ALTERNATIVE_TO",
    "target": "pareto_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "also": []
   },
   {
    "source": "half_normal_plot",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:94",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:96",
    "also": []
   },
   {
@@ -7440,7 +7677,7 @@
    "source": "randomization_test",
    "type": "USES",
    "target": "reference_distribution",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:198",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:200",
    "also": [
     "reviewed_text_2"
    ]
@@ -7449,7 +7686,7 @@
    "source": "reference_distribution",
    "type": "AGREES_WITH",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:250",
+   "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:252",
    "also": []
   },
   {
@@ -7463,7 +7700,7 @@
    "source": "i_optimal",
    "type": "CONTRASTS_WITH",
    "target": "d_optimal",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:617",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:662",
    "also": [
     "reviewed_text_2"
    ]
@@ -7472,21 +7709,21 @@
    "source": "d_optimal",
    "type": "USES",
    "target": "information_matrix",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:202",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:204",
    "also": []
   },
   {
    "source": "coordinate_exchange_algorithm",
    "type": "CONTRASTS_WITH",
    "target": "exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:342",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:344",
    "also": []
   },
   {
    "source": "optimal_design",
    "type": "USES",
    "target": "coordinate_exchange_algorithm",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:309",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:311",
    "also": [
     "reviewed_text_2"
    ]
@@ -7518,7 +7755,7 @@
    "source": "pseudocomponent",
    "type": "APPLIES_TO",
    "target": "simplex",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:145",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:149",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7528,7 +7765,7 @@
    "source": "pseudocomponent",
    "type": "APPLIES_TO",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:147",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:151",
    "also": [
     "reviewed_text_1"
    ]
@@ -7537,14 +7774,14 @@
    "source": "e_optimality",
    "type": "CONTRASTS_WITH",
    "target": "d_optimal",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:230",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:232",
    "also": []
   },
   {
    "source": "e_optimality",
    "type": "CONTRASTS_WITH",
    "target": "a_optimal",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:230",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:232",
    "also": []
   },
   {
@@ -7658,49 +7895,49 @@
    "source": "coding_schemes_for_a_categorical_factor",
    "type": "APPLIES_TO",
    "target": "categorical_factor",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:409",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:413",
    "also": []
   },
   {
    "source": "coding_schemes_for_a_categorical_factor",
    "type": "USES",
    "target": "indicator_variable",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:346",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:350",
    "also": []
   },
   {
    "source": "coding_schemes_for_a_categorical_factor",
    "type": "GENERALIZES",
    "target": "coding",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:522",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:524",
    "also": []
   },
   {
    "source": "joint_f_test_of_a_categorical_interaction",
    "type": "TESTS",
    "target": "interaction",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:554",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:558",
    "also": []
   },
   {
    "source": "joint_f_test_of_a_categorical_interaction",
    "type": "USES",
    "target": "categorical_factor",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:551",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:555",
    "also": []
   },
   {
    "source": "joint_f_test_of_a_categorical_interaction",
    "type": "REQUIRES",
    "target": "degrees_of_freedom",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:556",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:560",
    "also": []
   },
   {
    "source": "standard_error",
    "type": "REQUIRES",
    "target": "noise_standard_deviation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:195",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197",
    "also": []
   },
   {
@@ -7723,7 +7960,7 @@
    "source": "standard_order",
    "type": "CONTRASTS_WITH",
    "target": "randomization",
-   "evidence": "design-analysis-experiments/design-analysis-experiments-exercises.rst:651",
+   "evidence": "design-analysis-experiments/design-analysis-experiments-exercises.rst:659",
    "also": [
     "reviewed_text_1"
    ]
@@ -7741,7 +7978,7 @@
    "source": "effect_sparsity",
    "type": "JUSTIFIES",
    "target": "screening",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:192",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:194",
    "also": [
     "reviewed_text_1"
    ]
@@ -7750,7 +7987,7 @@
    "source": "mixture_constraint",
    "type": "CAUSES",
    "target": "collinearity",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:48",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:50",
    "also": [
     "reviewed_text_1"
    ]
@@ -7788,7 +8025,7 @@
    "source": "factor",
    "type": "CAUSES",
    "target": "response",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:298",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7798,7 +8035,7 @@
    "source": "coefficient",
    "type": "HAS_PROPERTY",
    "target": "standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:199",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7808,7 +8045,7 @@
    "source": "fractional_factorial",
    "type": "SUITED_TO",
    "target": "screening",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:851",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7828,7 +8065,7 @@
    "source": "generator",
    "type": "IS_A",
    "target": "word",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:63",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:65",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7838,7 +8075,7 @@
    "source": "plackett_burman",
    "type": "CAN_AUGMENT_TO",
    "target": "full_foldover",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183",
    "also": [
     "reviewed_text_1"
    ]
@@ -7847,7 +8084,7 @@
    "source": "plackett_burman",
    "type": "HAS_PROPERTY",
    "target": "resolution_iii",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7857,7 +8094,7 @@
    "source": "quadratic_model",
    "type": "REQUIRES",
    "target": "level",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:254",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:256",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7946,14 +8183,14 @@
    "source": "design_based_staged_analysis",
    "type": "USES",
    "target": "extra_sum_of_squares_test",
-   "evidence": "design-analysis-experiments/omars-designs.rst:811",
+   "evidence": "design-analysis-experiments/omars-designs.rst:813",
    "also": []
   },
   {
    "source": "residual_analysis",
    "type": "INDICATES",
    "target": "response_transformation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:254",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:256",
    "also": [
     "reviewed_text_2"
    ]
@@ -7962,7 +8199,7 @@
    "source": "response_transformation",
    "type": "APPLIES_TO",
    "target": "response",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:257",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:259",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7972,7 +8209,7 @@
    "source": "normal_probability_plot_of_effects",
    "type": "ALTERNATIVE_TO",
    "target": "half_normal_plot",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:135",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:137",
    "also": [
     "reviewed_text_2"
    ]
@@ -7981,7 +8218,7 @@
    "source": "normal_probability_plot_of_effects",
    "type": "USES",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:134",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:136",
    "also": []
   },
   {
@@ -8070,21 +8307,21 @@
    "source": "blocking",
    "type": "REQUIRES",
    "target": "additive_block_effect",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:81",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:83",
    "also": []
   },
   {
    "source": "additive_block_effect",
    "type": "JUSTIFIES",
    "target": "block_generator",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:101",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:103",
    "also": []
   },
   {
    "source": "ex_raw_material_blocks",
    "type": "ILLUSTRATES",
    "target": "additive_block_effect",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:95",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:97",
    "also": []
   },
   {
@@ -8135,14 +8372,14 @@
    "source": "effect_hierarchy",
    "type": "COMPLEMENTS",
    "target": "effect_sparsity",
-   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:192",
+   "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:194",
    "also": []
   },
   {
    "source": "i_optimal",
    "type": "IS_A",
    "target": "optimality_criterion",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:233",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:235",
    "also": [
     "reviewed_text_2"
    ]
@@ -8151,7 +8388,7 @@
    "source": "v_optimal",
    "type": "ALTERNATIVE_TO",
    "target": "i_optimal",
-   "evidence": "design-analysis-experiments/optimal-designs.rst:236",
+   "evidence": "design-analysis-experiments/optimal-designs.rst:238",
    "also": []
   },
   {
@@ -8176,35 +8413,35 @@
    "source": "contrast",
    "type": "ESTIMATES",
    "target": "main_effect",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:83",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:85",
    "also": []
   },
   {
    "source": "contrast",
    "type": "USES",
    "target": "model_matrix",
-   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:83",
+   "evidence": "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:85",
    "also": []
   },
   {
    "source": "conditional_inference_chart",
    "type": "COMPLEMENTS",
    "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:173",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:175",
    "also": []
   },
   {
    "source": "conditional_inference_chart",
    "type": "USES",
    "target": "noise_standard_deviation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:173",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:175",
    "also": []
   },
   {
    "source": "factor",
    "type": "MAY_HAVE",
    "target": "dispersion_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:191",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:193",
    "also": [
     "reviewed_text_2"
    ]
@@ -8213,7 +8450,7 @@
    "source": "dispersion_effect",
    "type": "USES",
    "target": "replicate",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:191",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:193",
    "also": []
   },
   {
@@ -8234,28 +8471,28 @@
    "source": "simplex_lattice_design",
    "type": "IS_A",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:106",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:110",
    "also": []
   },
   {
    "source": "simplex_lattice_design",
    "type": "ESTIMATES",
    "target": "scheffe_model",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:106",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:110",
    "also": []
   },
   {
    "source": "simplex_centroid_design",
    "type": "IS_A",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:108",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:112",
    "also": []
   },
   {
    "source": "simplex_lattice_design",
    "type": "CAN_AUGMENT_TO",
    "target": "simplex_centroid_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:107",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:111",
    "also": []
   },
   {
@@ -8287,7 +8524,7 @@
    "source": "coding",
    "type": "APPLIES_TO",
    "target": "factor",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:79",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:81",
    "also": [
     "reviewed_text_2"
    ]
@@ -8321,7 +8558,7 @@
    "source": "half_normal_plot",
    "type": "SHOWS",
    "target": "main_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "also": [
     "reviewed_text_2"
    ]
@@ -8330,7 +8567,7 @@
    "source": "half_normal_plot",
    "type": "SHOWS",
    "target": "interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:131",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:133",
    "also": [
     "reviewed_text_2"
    ]
@@ -8339,7 +8576,7 @@
    "source": "least_squares_model",
    "type": "ESTIMATES",
    "target": "response_surface",
-   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:121",
+   "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:123",
    "also": [
     "reviewed_text_2"
    ]
