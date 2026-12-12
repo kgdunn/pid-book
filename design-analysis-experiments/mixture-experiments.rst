@@ -58,13 +58,13 @@ dropped. This is the same singularity met when a
 :ref:`categorical factor is given one dummy per level <DOE-categorical-factors>` alongside an
 intercept.
 
+.. _kg-quadratic-model:
+
 *No pure quadratic terms.* Using the constraint, :math:`x_i = 1 - \sum_{j \ne i} x_j`, so
 
 .. math::
 
 	x_i^2 = x_i\left(1 - \sum_{j \ne i} x_j\right) = x_i - \sum_{j \ne i} x_i x_j.
-
-.. _kg-quadratic-model:
 
 A pure quadratic :math:`x_i^2` is thus a linear combination of the ingredient's own linear term
 and its cross-products with the other ingredients. Once the linear and two-factor terms are in

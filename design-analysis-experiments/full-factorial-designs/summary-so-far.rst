@@ -7,14 +7,14 @@ Summary so far
 	-	These coefficients have the lowest variability possible: :math:`(\mathbf{X}^T\mathbf{X})^{-1}S_E^2`.
 	-	We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the value of the coefficient is unrelated to the other values.
 
--	However, we still need to take the usual care in *interpreting* the coefficients. The usual precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant. That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`.
+-	.. _kg-hierarchy-rule:
+	.. _kg-interpret-with-interaction:
+
+	However, we still need to take the usual care in *interpreting* the coefficients. The usual precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant. That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`.
 
 	.. math::
 
 		y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e
-
-	.. _kg-hierarchy-rule:
-	.. _kg-interpret-with-interaction:
 
 	*We cannot interpret the main effects separately from the interaction effects* when we have significant interaction terms in the model.  Also, if you conclude the interaction term is significant, then you must also include all main factors that make up that interaction term in the model.
 
@@ -24,7 +24,7 @@ Summary so far
 
 -	.. _kg-robustness:
 
-        A small or zero effect from an :math:`x` variable to the :math:`y` response variable implies the :math:`y` is insensitive to that :math:`x`. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
+	A small or zero effect from an :math:`x` variable to the :math:`y` response variable implies the :math:`y` is insensitive to that :math:`x`. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
 
 Example: analysis of systems with 4 factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

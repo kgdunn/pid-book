@@ -296,12 +296,12 @@ Every experiment has these two components:
 	pair: factor; experiments
 	pair: variable; experiments
 
-#.  An *outcome*: the result or the *response* from an experiment.
+#.  .. _kg-response:
+
+    An *outcome*: the result or the *response* from an experiment.
 #.  .. _kg-factor:
 
     One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are also called *variables*.
-
-.. _kg-response:
 
 An important aspect about the outcome is that it is always measurable--in some way. In other words, after you finish the experiment, you must have some measurement.
 

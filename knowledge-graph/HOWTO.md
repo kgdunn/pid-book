@@ -99,7 +99,9 @@ Terms. Aim for the 30 to 40 ideas a reader most needs; fewer is fine.
 - In the text, put the label `.. _kg-<id>:` (the id with hyphens for underscores) and a blank line
   before the paragraph that holds the quote, at its indent. In a list item, the label follows the
   item's marker, and the item's text moves to the line after a blank line, at the same column; a
-  label between two items would split the list. The map's link opens the book there.
+  label between two items would split the list. The map's link opens the book there. Never put a
+  label straight after an image, a list or an equation: the PDF then joins the paragraph to it.
+  Put it before the paragraph or list item ahead of that, in the quote's section.
 
 Links.
 - One per line: [source, VERB, target, "PATH:LINE"], with a verb from VERBS in kg/build_kg.py.

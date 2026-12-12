@@ -128,6 +128,6 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 #.	.. _kg-defining-relation:
 
-        In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
+	In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
 
 There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without having to go through the process shown in this section. This is described next when we look at :ref:`design resolution <DOE-design-resolution>`.
