@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: f54816dc0dc5698ff78660e62349fd8c1e813e80
+checked_against: 963465264060aee7253eb6d9a5483a3564c4a9ee
 
 nodes:
 - id: experiment
@@ -64,7 +64,7 @@ nodes:
   - design factor
   - design parameter
   book_label: file:design-analysis-experiments/design-analysis-experiments.rst
-  evidence: design-analysis-experiments/design-analysis-experiments.rst:302
+  evidence: design-analysis-experiments/design-analysis-experiments.rst:304
   quote: is the thing you can change to influence the outcome.
 - id: numeric_factor
   name: Numeric factor
@@ -2727,7 +2727,7 @@ edges:
 - [pure_error, HAS_PROPERTY, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:556"]
 - [orthogonality, PREVENTS, correlation, "design-analysis-experiments/judging-and-comparing-designs.rst:597"]
 - [screening, USES, projectivity, "design-analysis-experiments/general-approach-for-experimentation.rst:33"]
-- [factor, CAUSES, response, "design-analysis-experiments/design-analysis-experiments.rst:302"]
+- [factor, CAUSES, response, "design-analysis-experiments/design-analysis-experiments.rst:304"]
 - [coefficient, HAS_PROPERTY, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:199"]
 - [fractional_factorial, SUITED_TO, screening, "design-analysis-experiments/response-surface-methods.rst:853"]
 - [experiment, TESTS, conjecture, "design-analysis-experiments/why-learning-about-systems-is-important.rst:16"]

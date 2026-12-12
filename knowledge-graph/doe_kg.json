@@ -118,7 +118,7 @@
     "design parameter"
    ],
    "book_label": null,
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:304",
    "quote": "is the thing you can change to influence the outcome.",
    "book_file": "design-analysis-experiments/design-analysis-experiments.rst",
    "book_anchor": "kg-factor",
@@ -8025,7 +8025,7 @@
    "source": "factor",
    "type": "CAUSES",
    "target": "response",
-   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:302",
+   "evidence": "design-analysis-experiments/design-analysis-experiments.rst:304",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
