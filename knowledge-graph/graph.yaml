@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: fdffd5b42188c33607e9bf84fea1b4897a922ad2
+checked_against: f54816dc0dc5698ff78660e62349fd8c1e813e80
 
 nodes:
 - id: experiment
@@ -2021,8 +2021,8 @@ nodes:
   definition: A study varying ingredient proportions and ordinary process variables together; its model crosses
     a Scheffe model with a response-surface model, with no intercept or process-variable main effects.
   aliases: []
-  book_label: DOE-mixture-experiments
-  evidence: design-analysis-experiments/mixture-experiments.rst:180
+  book_label: DOE-mixture-process
+  evidence: design-analysis-experiments/mixture-experiments.rst:182
   quote: the combined model has no intercept and no process-variable main effects.
 - id: screen_then_optimise_reactor_study
   name: Screen-then-optimise reactor study
@@ -2660,8 +2660,8 @@ edges:
 - [scheffe_model, CONTRASTS_WITH, quadratic_model, "design-analysis-experiments/mixture-experiments.rst:101"]
 - [pseudocomponent, USES, simplex, "design-analysis-experiments/mixture-experiments.rst:149"]
 - [constraint, REMEDIED_BY, pseudocomponent, "design-analysis-experiments/mixture-experiments.rst:146"]
-- [mixture_process_variable_experiment, GENERALIZES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:176"]
-- [mixture_process_variable_experiment, USES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:178"]
+- [mixture_process_variable_experiment, GENERALIZES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:178"]
+- [mixture_process_variable_experiment, USES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:180"]
 - [effect_hierarchy, JUSTIFIES, block_on_highest, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
 - [lenth_method, APPLIES_TO, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:159"]
 - [lenth_method, COMPLEMENTS, pareto_plot, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:175"]

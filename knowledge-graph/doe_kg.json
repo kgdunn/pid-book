@@ -4073,12 +4073,12 @@
    "type": "DesignType",
    "definition": "A study varying ingredient proportions and ordinary process variables together; its model crosses a Scheffe model with a response-surface model, with no intercept or process-variable main effects.",
    "aliases": [],
-   "book_label": "DOE-mixture-experiments",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:180",
+   "book_label": "DOE-mixture-process",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:182",
    "quote": "the combined model has no intercept and no process-variable main effects.",
    "found_as": [],
    "book_file": "design-analysis-experiments/mixture-experiments.rst",
-   "book_anchor": "DOE-mixture-experiments",
+   "book_anchor": "DOE-mixture-process",
    "chapter": 5,
    "level": 3,
    "order": 222,
@@ -7503,14 +7503,14 @@
    "source": "mixture_process_variable_experiment",
    "type": "GENERALIZES",
    "target": "mixture_design",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:176",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:178",
    "also": []
   },
   {
    "source": "mixture_process_variable_experiment",
    "type": "USES",
    "target": "scheffe_model",
-   "evidence": "design-analysis-experiments/mixture-experiments.rst:178",
+   "evidence": "design-analysis-experiments/mixture-experiments.rst:180",
    "also": []
   },
   {
