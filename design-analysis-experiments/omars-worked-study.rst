@@ -161,6 +161,8 @@ parallel runs.
 Building the campaign
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-keep-mirror-pairs-in-one-block:
+
 .. code-block:: python
 
 	design = generate_omars(factors, n_runs=27, model="full_second_order", random_state=42)

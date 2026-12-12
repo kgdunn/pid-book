@@ -73,13 +73,14 @@ def book_labels() -> dict[str, str]:
 
 
 def book_anchor(term: dict, labels: dict[str, str]) -> str | None:
-    """The label the term's link goes to, on the page it quotes: its own (kg-<id>), else its section's; or None.
+    """The label the term's link goes to: its own (kg-<id>), on the page it quotes; or None.
 
-    The map opens the book in one tab, and a browser follows only an anchor there, not a text fragment.
+    The map opens the book in one tab, and a browser follows only an anchor there, not a text fragment. A
+    section's label is not enough: it can stand hundreds of lines above the sentence the term quotes.
     """
     page = term.get("evidence", "").rpartition(":")[0]
     own = "kg-" + term["id"].replace("_", "-")
-    return next((label for label in (own, term["book_label"]) if labels.get(label) == page), None)
+    return own if labels.get(own) == page else None
 
 
 def label_apart(term: dict) -> bool:
@@ -287,7 +288,7 @@ def check(graph: dict, labels: dict[str, str]) -> list[str]:
             problems.append(f"{where}: book reference {ref} does not resolve")
         elif book_anchor(n, labels) is None:
             label = "kg-" + n["id"].replace("_", "-")
-            problems.append(f"{where}: no label on the page it quotes; put .. _{label}: before the paragraph or list item")
+            problems.append(f"{where}: no label of its own on the page it quotes; put .. _{label}: before the paragraph or list item")
         elif label_apart(n):
             problems.append(f"{where}: its label is not before its quote in the same section")
         if not quote_found(n.get("evidence", ""), n.get("quote", "")):

@@ -17,13 +17,19 @@ In the previous example we had a :math:`2^{7-4}_{\text{III}}` system with genera
 
 The way we can do this is to run another 8 experiments, but this time just change the sign of **C** to **-C**; in other words, re-run the original 8 experiments where the *only* thing that is changed is to flip the signs on column **C**; the columns which are generated from column **C** should remain as they were. This implies that the generators have become **D=AB**, **E=-AC**, **F=-BC**, and **G=-ABC**. We must emphasize, do not re-create these generated columns from new signs in column **C**. What we have now is another :math:`2^{7-4}_{\text{III}}` design. You can calculate the aliasing pattern for the recent 8 experiments is :math:`\widehat{\beta}_{\mathbf{C}} \rightarrow` **C** - **AE** - **BF** - **DG**.
 
+.. _kg-foldover:
+
 Now consider putting all 16 runs together and analyzing the joint results. There are now 16 parameters that can be estimated. Using computer software you can see that factor C will have no confounding with any two-factor interactions. Also, any two-factor interactions involving **C** are removed from the other main effects. For example, factor **A** was originally confounded with **CE** with the first 8 experiments; but that will be removed when analyzing all 16 together.
+
+.. _kg-single-factor-foldover:
 
 So our **general conclusion** is: switching the sign of one factor will de-alias that factor's main effect, and all its associated two-factor interactions when analyzing the two fractional factorials together. In the above example, we will have an unconfounded estimate of **C** and 2-factor interactions involving **C** will be unconfounded with main effects: i.e. **AC**, **BC**, **CD**, **CE**, **CF** and **CG**.
 
 *Increase design resolution* (switching all signs)
 
 One can improve the aliasing structure of a design when switching all the signs of all factors from the first fraction. Switching the signs means that we take the complete design matrix of factor settings, and simply flip the signs to create the second fraction. A factor setting that was run at the low level in the first fraction is then run at a high level in the second fraction. This includes generated factors: imagine that **D = AB**, and we had **A** :math:`=-1`, **B** :math:`=+1` for a particular run in the first fraction. In the first fraction we would have **D** :math:`= (-1)(+1) = -1`, while in the second fraction it would simply be **D** :math:`=+1`, with **A** :math:`=+1` and **B** :math:`=-1` respectively, since we simply flip signs. **We do not regenerate the generated factors.**
+
+.. _kg-full-foldover:
 
 In the :math:`2^{7-4}_\text{III}` example we ran 8 experiments, with the defining relation
 

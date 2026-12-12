@@ -9,6 +9,8 @@ on interactions. :index:`OMARS designs <pair: OMARS design; experiments>` (Ortho
 Aliased Response Surface designs, Núñez Ares and Goos, 2020) fill the range between a DSD and a
 central composite design, for when a few more runs can buy better estimates of the interactions.
 
+.. _kg-omars-design:
+
 The defining property generalises the one that makes the DSD work: the main effects are orthogonal
 to one another *and* to every second-order effect, quadratics and two-factor interactions alike.
 The name records this: **o**\ rthogonal (main effects clean of each other), **m**\ inimally
@@ -146,6 +148,8 @@ most of the OMARS catalogue and the :ref:`definitive screening design
 A foldover pair gives *identical* values in every second-order column, since
 :math:`(-x_i)^2 = x_i^2` and :math:`(-x_i)(-x_j) = x_i x_j`. Five runs in two factors show it:
 
+.. _kg-mirror-image-pair:
+
 .. code-block:: text
 
 	 run     x1  x2 |   1   x1²  x2²  x1x2     <- intercept and second-order columns
@@ -222,6 +226,8 @@ not make the model estimable; and the smallest design that does, at the frontier
 :math:`k(k-1)/2` error degrees of freedom to test it. The four-factor case at nineteen and
 twenty-one runs:
 
+.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
+
 .. code-block:: python
 
 	import itertools
@@ -252,6 +258,8 @@ despite four spare runs. No foldover rescues it: nineteen runs give ten distinct
 eleven intercept and second-order terms, and ``generate_omars`` refuses to build one for the full
 model. Judge estimability from the rank of the model matrix, not from the
 determinant of the information matrix.
+
+.. _kg-estimability-frontier:
 
 The frontier is a property of the foldover construction, not of OMARS designs as such. The
 nineteen-run design below, found by computer search, is not a foldover (only six of its eighteen
@@ -366,6 +374,8 @@ report come from ``process_improve``:
 	57                                                                        Full 21
 	62                                                                        Full 26 | BBD
 
+.. _kg-omars-trade-off-table:
+
 .. figure:: ../figures/doe/omars-capability-staircase.png
 	:align: center
 	:width: 640px
@@ -478,6 +488,8 @@ A cell of the :ref:`two-level table <DOE_design_trade_off_BHH_272>` gives the be
 available at its size, not that of every design of that size. Counting every choice of generators
 gives, for three cells, the number of designs, the best resolution, and how many of the best
 designs have each number of shortest words in their defining relation:
+
+.. _kg-minimum-aberration:
 
 .. code-block:: python
 
@@ -786,6 +798,8 @@ second-order terms as though they were not. In simulations by Hameed, Núñez Ar
 the staged analysis below detected active effects more often than stepwise regression, the Dantzig
 selector and hierNet, while keeping false detections under control.
 
+.. _kg-design-based-staged-analysis:
+
 This *design-based* analysis works in stages: estimate the main effects, which the design keeps
 clean; pool the inactive ones into the error estimate; then test for, and select among, the
 second-order effects in their own subspace, limited by how few can be told apart:
@@ -847,7 +861,9 @@ settings are:
 * ``interaction_heredity="strong"``, the rule in the diagram: an interaction is admitted only if
   both of its parent main effects are active.
 * ``interaction_heredity="weak"``: at least one parent main effect must be active.
-* ``quadratic_heredity="strong"``: a quadratic is admitted only if its own main effect is active.
+* .. _kg-effect-heredity:
+
+  ``quadratic_heredity="strong"``: a quadratic is admitted only if its own main effect is active.
 
 Heredity can mislead in either direction. When a factor's optimum lies near the centre of its
 range its linear effect is small, so strong heredity can drop the terms that locate the optimum, as

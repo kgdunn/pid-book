@@ -8,6 +8,8 @@ Design resolution
 	single: resolution IV design
 	single: resolution V design
 
+.. _kg-resolution:
+
 The :index:`resolution <pair: design resolution; experiments>` of a design is given by the length of the shortest word in the defining relation. We normally write the resolution as a subscript to the factorial design using Roman numerals. Some examples:
 
 	#.	The :math:`2^{7-4}` *example 1* in the previous section had  the shortest word of 3 characters, so this would be called a :math:`2^{7-4}_\text{III}` design. Main effects were confounded with 2-factor interactions in that example.
@@ -24,7 +26,9 @@ Resolution III designs: are good for screening
 	-	.. _kg-screening:
 
 		Are excellent for initial screening: to separate out the important factors from the many potential factors. To identify important variables that can be studied in the next experiments.
-	-	Main effects are not confounded with each other.
+	-	.. _kg-resolution-iii:
+
+		Main effects are not confounded with each other.
 	-	Main effects are aliased with two-factor interactions (:math:`3 - 1 = 2`).
 	-	Two-factor interactions are aliased with main effects (:math:`3 - 2 = 1`).
 
@@ -32,7 +36,9 @@ Resolution IV designs: are good for characterizing
 	-	Most useful for characterizing (learning about and understanding) a system, both the main effects and the interactions, since:
 	-	Interactions are very interesting in many systems, since they go beyond just the main effects and can improve your process even more (or sometimes take away from it too!).
 	-	Main effects are not confounded with each other.
-	-	Main effects are not aliased with two-factor interactions either (:math:`4-1=3`).
+	-	.. _kg-resolution-iv:
+
+		Main effects are not aliased with two-factor interactions either (:math:`4-1=3`).
 	-	Main effects are aliased with three-factor interactions though (:math:`4-1=3`).
 	-	Two-factor interactions are still aliased with each other though (:math:`4-2=2`).
 
@@ -41,9 +47,13 @@ Resolution V designs: are good for optimizing
 	-	Main effects are not confounded with each other.
 	-	Main effects are not aliased with two-factor interactions.
 	-	Two-factor interactions are not aliased with each other either.
-	-	But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`).
+	-	.. _kg-resolution-v:
+
+		But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`).
 
 The above guidance about using resolution IV and V designs for characterization and optimization is fairly general - there are many cases where a satisfactory optimization can be performed with a resolution IV experiment.
+
+.. _kg-trade-off-table:
 
 In this text currently, for resolution III, IV and V designs we look at factorial designs. However, there are a number of other design types which can also be used. If you are interested, please research Plackett-Burman designs, Box-Behnken designs, central composite designs, and :ref:`definitive screening designs <DOE-definitive-screening-designs>`.
 

@@ -3,6 +3,8 @@
 Half fractions
 ~~~~~~~~~~~~~~~~~~
 
+.. _kg-half-fraction:
+
 .. youtube:: https://www.youtube.com/watch?v=yddiDn_0vww&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=44
 
 A half fraction has :math:`\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the runs do we omit? Let's use an example of a :math:`2^3` full factorial which has 8 experiments. The half-fraction would have 4 runs. Since 4 runs can be represented by a :math:`2^2` factorial, we start by writing down the usual :math:`2^2` factorial for any 2 factors (we will use **A** and **B** in this example, but you can use any 2 factors). Now create the :math:`3^\text{rd}` factor as the product of the first two, **C** = **AB**.
@@ -44,6 +46,8 @@ Experiment  A            B           C            AB           AC           BC  
 =========== ============ =========== ============ ============ ============ ============ ============ ============
 
 Before even constructing the :math:`\mathbf{X}`-matrix, you can see that **A=BC**, and that **B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**.
+
+.. _kg-collinearity:
 
 The least squares model would be:
 
@@ -132,7 +136,9 @@ Writing it this way clearly shows how the main effects and two-factor interactio
 
 	-	:math:`b_B + b_{AC} = \widehat{\beta}_B \rightarrow` **B + AC**
 
-	-	:math:`b_C + b_{AB} = \widehat{\beta}_C \rightarrow` **C + AB**
+	-	.. _kg-confounding:
+
+		:math:`b_C + b_{AB} = \widehat{\beta}_C \rightarrow` **C + AB**
 
 
 It means we cannot separate, for example, the effect of the **BC** interaction from the main effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with **AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the 3-factor interaction **ABC**.

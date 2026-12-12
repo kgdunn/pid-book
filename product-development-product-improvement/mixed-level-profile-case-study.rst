@@ -37,6 +37,8 @@ The incumbent chromogen works but is under review on cost and shelf-stability gr
 candidate analogs are screened against it. The categorical factor is therefore the compound
 identity, at six levels, a reference plus five single-substituent analogs of one scaffold:
 
+.. _kg-split-plot-design:
+
 .. list-table:: The six chromogens (categorical factor ``compound``)
     :widths: 12 60
     :header-rows: 1
@@ -353,6 +355,8 @@ columns, one per level: each run takes a single 1 in the column for its compound
 
     pd.get_dummies(pd.Series(compounds, name="compound")).astype(int)
 
+.. _kg-coding-schemes-for-a-categorical-factor:
+
 .. list-table:: Indicator coding of the six compound levels
     :widths: 20 10 10 10 10 10 10
     :header-rows: 1
@@ -520,6 +524,8 @@ interaction terms. The compound is written with sum-to-zero (effects) coding thr
 the formula validator accepts the patsy contrast helper directly. F-tests on the interaction terms
 answer the first three questions, and the two fits are then set side by side on the peak to show they
 agree.
+
+.. _kg-joint-f-test-of-a-categorical-interaction:
 
 .. code-block:: python
 

@@ -3,9 +3,13 @@
 Generators and defining relationships
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-alias-structure:
+
 .. youtube:: https://www.youtube.com/watch?v=3Wp-0aOo-ns&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=45
 
 Calculating which main effects and two-factor interactions will be confounded with each other, called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding pattern.
+
+.. _kg-generator:
 
 Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors are written down, then the final :math:`k^\text{th}` factor is *generated* from the product of the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors **A**, **B**, **C** and **D**. The half-fraction has :math:`\frac{1}{2} 2^4 = 2^3 = 8` experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:
 
@@ -13,7 +17,9 @@ Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k
 
 This is called the *generating relation* for the design. Here are some rules when working with this notation:
 
-*	A factor multiplied by itself is the identity, or intercept column: **A** :math:`\times` **A = I**, **B** :math:`\times` **B = I**, etc. Think about that: if you look at the previous designs we have written out, this makes sense. Any column multiplied by itself is equal to a column of ones.
+*	.. _kg-identity-column:
+
+	A factor multiplied by itself is the identity, or intercept column: **A** :math:`\times` **A = I**, **B** :math:`\times` **B = I**, etc. Think about that: if you look at the previous designs we have written out, this makes sense. Any column multiplied by itself is equal to a column of ones.
 * 	A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\times` **I = D**
 *	The intercept **I** is simply a column of ones, which is what the intercept column is. And for emphasis: **I** :math:`\times` **I = I**.
 *	You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic equation, we can multiply both sides by **D** to get **D** :math:`\times` **D** = **ABC** :math:`\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result it to substitute the generating relationship in twice: **ABC** :math:`\times` **D** =  **ABC** :math:`\times` **ABC = AABBCC = I I I = I = ABCD**.
@@ -23,6 +29,8 @@ This is called the *generating relation* for the design. Here are some rules whe
 	pair: defining relationship; experiments
 
 This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we started with the *generating relation* and simplified it by multiplying the terms in that relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, and ended up with **I = ABCD**.
+
+.. _kg-alias-calculation:
 
 This is our defining relationship for this design:
 
@@ -103,6 +111,8 @@ Let's return to the table in the :ref:`previous section <DOE-half-fractions>` an
 
 After running these additional 4 experiments shown (in random order of course) we have a complete set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs. Confirm it for yourself visually in the plot alongside.
 
+.. _kg-complementary-fraction:
+
 So we see that we can always complete our half-fraction by creating a complementary fraction. This complementary fraction is found by flipping the sign on the generating factor. For example, changing the sign from **C = AB** to **C = -AB**. In the illustration this is equivalent to running the 4 experiments at the closed circles.
 
 .. _DOE-Generators-for-blocking:
@@ -110,7 +120,11 @@ So we see that we can always complete our half-fraction by creating a complement
 Generators: to determine confounding due to blocking
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-block-generator:
+
 Generators are also great for determining the blocking pattern. Recall the case described earlier where we only had enough material to run two sets of 4 experiments to complete our :math:`2^3` full factorial. An unintended disturbance could have been introduced by running the first half-fraction on different materials to the second half-fraction. We :ref:`intentionally decided <DOE-Blocking-and-confounding>` to confound the two blocks of experiments with the 3-factor interaction, **ABC**. So if there is an effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, it will show up as a significant coefficient for :math:`b_{ABC}`.
+
+.. _kg-block-on-highest:
 
 So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a :math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the complementary half-fraction. You should always confound your block effect on the highest possible interaction term. Then block 1 runs will have that highest interaction factor with all positive signs, and block 2 will have all negative signs for that interaction factor.
 
@@ -133,6 +147,8 @@ Blocking into more than two groups
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but there is only enough material for two experiments from each lot, so the eight runs are split across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the differences between lots do the least damage.
+
+.. _kg-blocking-into-more-than-two-blocks:
 
 Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` factorial, with two new indicator variables **D** and **E** labelling the four lots.
 

@@ -3,6 +3,8 @@
 Saturated designs for screening
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-saturated-design:
+
 A :index:`saturated design <pair: saturated design; experiments>` is one in which the number of runs equals the number of parameters being estimated, so there are **no degrees of freedom left over**. The model fits the data exactly, every residual is zero, and there is no estimate of the noise, so no classical standard error of an effect can be computed. A saturated design can be likened to a well trained doctor asking you a few, but very specific, questions to identify a disease or problem. On the other hand, if you just sit there and tell the doctor all your symptoms, you may or may not get an accurate diagnosis. Designed experiments, like visiting this doctor, shorten the time required to identify the major effects in a system, and to do so as accurately as possible, within a limited budget.
 
 Saturated designs are most suited for screening, and are a natural choice when you are investigating a new system with many factors. These designs are usually of resolution III and estimate all the main effects with a low number of experiments. A :math:`2^{7-4}_{\text{III}}` factorial, for instance, spends its 8 runs on an intercept and 7 main effects, so it is saturated.
@@ -180,6 +182,8 @@ The pseudo standard error is :math:`\text{PSE} = 0.60`, giving a margin of error
 
 The factors **B**, **D** and **F** are small and can be set aside in this region. Future experiments should focus on **A** and **C**, on confirming **G**, and on resolving the aliasing among their interactions. We show how to reuse these existing 8 experiments, adding a few new ones, in the next section on design foldover and by understanding projectivity.
 
+.. _kg-plackett-burman:
+
 A side note on screening designs is a mention of :index:`Plackett and Burman designs <pair: Plackett-Burman designs; experiments>`. These designs can sometimes be of greater use than a highly fractionated design. A fractional factorial must have :math:`2^{k-p}` runs, for integers :math:`k` and :math:`p`: i.e. either :math:`4, 8, 16, 32, 64, 128, \ldots` runs. Plackett-Burman designs are screening designs that can be run in any multiple of 4, i.e. :math:`12, 16, 20, 24, \ldots` runs. The non-geometric cases (12, 20, 24, 28, ...), which are not powers of 2, are the ones that a fractional factorial cannot provide. Like a saturated fractional factorial, a Plackett-Burman design has resolution III: no main effect is aliased with another, but each is aliased with two-factor interactions, fully when the number of runs is a power of 2, and partially otherwise, where each main effect carries a fraction of many interactions. A :ref:`full foldover <DOE-foldover-designs>`, which repeats the design with every sign switched, separates the main effects from all two-factor interactions. The Box, Hunter, and Hunter book has more information in Chapter 7, but another interesting paper on these topic is by Box and :index:`Bisgaard <single: Bisgaard, Søren>`: "What can you find out from 12 experimental runs?", which shows how to screen for 11 factors in 12 experiments.
 
 .. youtube:: https://www.youtube.com/watch?v=zrZS-zovKSc&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=50
@@ -193,7 +197,11 @@ Three principles behind screening: sparsity, hierarchy, and heredity
 
 Screening works because real systems tend to behave in a particular way. Three empirical principles describe that behaviour. Together they explain why a saturated design can find the important factors, and how to build a model from the results. All three are discussed at length in :ref:`Goos and Jones <DOE_references>`.
 
+.. _kg-effect-sparsity:
+
 *Sparsity.* The principle of effect sparsity states that only a few of the many factors studied drive most of the variation in the response. This is the experimental form of the Pareto principle: a small number of causes account for a large part of the effect. The saturated :math:`2^{7-4}_{\text{III}}` design above relied on it. It spent 8 runs on 7 factors and found that **A** and **C** stood out, with **G** a possible third. Sparsity is what lets the :ref:`Pareto plot <DOE-Pareto-plot>` separate the few large effects from the many small ones. As the number of active effects grows towards half the number of runs, that separation becomes harder to make.
+
+.. _kg-effect-hierarchy:
 
 *Hierarchy.* The principle of effect hierarchy states that main effects tend to be larger than two-factor interactions, which in turn tend to be larger than three-factor and higher-order interactions. This is why a resolution III design confounds main effects with two-factor interactions rather than confounding main effects with each other: the terms it gives up to save runs are the ones expected to be small. In model building, hierarchy suggests adding the main effects before any interaction or quadratic term.
 

@@ -11,6 +11,8 @@ Mixture experiments
 	single: ternary plot
 	single: Scheffe model
 
+.. _kg-mixture-design:
+
 Mixture experiments are used to optimize recipes: the factors being varied are the proportions
 of the ingredients that make up a blend. They arise constantly in fine chemicals,
 pharmaceuticals, food manufacturing, and polymer processing. As with factorial systems, there
@@ -31,11 +33,15 @@ The defining feature of a mixture experiment is the *mixture constraint*. If :ma
 mix by weight or volume). The key assumption is that the response depends only on the
 *proportions* of the ingredients, not on the total amount of mixture made.
 
+.. _kg-mixture-constraint:
+
 The constraint has one immediate consequence: you cannot change a single ingredient proportion
 on its own. If you raise :math:`x_i`, then at least one other proportion :math:`x_j` must fall to
 keep the sum at one. The ingredient proportions therefore cannot be made orthogonal, and their
 effects cannot be estimated independently, unlike the factors of a
 :ref:`factorial design <DOE-two-level-factorials>`.
+
+.. _kg-simplex:
 
 .. _kg-constraint:
 
@@ -78,6 +84,8 @@ the model, the pure quadratics add nothing and must be left out.
 Scheffe models
 ~~~~~~~~~~~~~~~~
 
+.. _kg-scheffe-model:
+
 The standard models for a mixture response are the *Scheffe* models, which build in the removals
 above. In :math:`q` ingredients, the first-order model is
 
@@ -103,6 +111,10 @@ is the response at the pure component :math:`x_i = 1`; a positive :math:`\beta_{
 ingredients blend synergistically (the blend beats the average of the pure components), and a
 negative one means they work against each other. These readings hold in the Scheffe form: rewriting
 the model through the mixture constraint gives the same fitted surface with different coefficients.
+
+.. _kg-simplex-lattice-design:
+
+.. _kg-simplex-centroid-design:
 
 The support points of these models sit at recognisable places on the simplex. A second-order
 Scheffe model in three ingredients has six terms (three linear, three blends), and its natural
@@ -143,6 +155,8 @@ centroid is a common extra run, held back to check the fit. Adding it gives seve
 Lower bounds and pseudocomponents
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-pseudocomponent:
+
 Ingredients often carry lower bounds: a recipe may need at least some of each component. Suppose
 three ingredients :math:`a_1, a_2, a_3` obey :math:`0.2 \le a_1 \le 0.8`,
 :math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. The lower bounds remove a smaller
@@ -159,6 +173,8 @@ zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 100\%` do
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
 and :math:`a_3 = 0.0`.
 
+.. _kg-ex-fruit-punch:
+
 .. figure:: ../figures/doe/mixture-design.png
 	:align: center
 	:scale: 60
@@ -174,6 +190,8 @@ and :math:`a_3 = 0.0`.
 
 Mixture experiments with process variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-mixture-process-variable-experiment:
 
 In practice the ingredients are rarely the only factors of interest. Ordinary *process
 variables*, such as temperature or mixing speed, often matter too. Such a study is a

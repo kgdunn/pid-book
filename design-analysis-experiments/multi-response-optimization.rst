@@ -295,6 +295,8 @@ region can deliver: profit from $725 to $740 per day, purity from 90% to 96%. Se
 specification limit means a setting that misses the specification scores zero, which ties the
 desirability to the sweet-spot boundary already drawn.
 
+.. _kg-overall-desirability:
+
 The individual desirabilities are combined into an *overall desirability* :math:`D`, the
 geometric mean of the individual values:
 
@@ -522,10 +524,14 @@ interpreting any single recommended setting.
 	grade, or by optimizing one principal response with the others as constraints. Each moves
 	the judgement to a different place; none removes it.
 
-#.	The sweet spot is the set of settings meeting every specification at once. It ranks
+#.	.. _kg-sweet-spot:
+
+	The sweet spot is the set of settings meeting every specification at once. It ranks
 	nothing inside it, and it can be empty, which is a useful finding rather than a failure.
 
-#.	Individual desirability grades one response from 0 to 1 between a pair of limits, with a
+#.	.. _kg-individual-desirability:
+
+	Individual desirability grades one response from 0 to 1 between a pair of limits, with a
 	weight controlling the shape of the ramp. Overall desirability is the geometric mean of
 	the individual grades, weighted by importances, so that a single failed specification
 	drives the overall value to zero.
@@ -533,5 +539,7 @@ interpreting any single recommended setting.
 #.	The weight shapes one response's own ramp; the importance sets how heavily that response
 	counts against the others. They are different parameters.
 
-#.	The recommended setting is a prediction. Report the prediction interval for each response
+#.	.. _kg-confirm-the-prediction:
+
+	The recommended setting is a prediction. Report the prediction interval for each response
 	at that setting, and confirm it with a run before treating it as established.
