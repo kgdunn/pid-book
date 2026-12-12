@@ -20,6 +20,8 @@ follows almost immediately: when you are handed two or three candidate designs
 (perhaps a small screening design, a slightly larger one, and a classical response
 surface design), how do you decide which is *better*?
 
+.. _kg-judge-separability-and-precision-separately:
+
 A good design has to do two separate jobs well, and it helps to keep them apart in
 your mind:
 
@@ -42,6 +44,8 @@ design families and closes with a checklist for choosing among them.
 
 Prediction variance
 ~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-prediction-variance:
 
 We rarely stop at the coefficients; in :ref:`response surface work <DOE-RSM>` we use the
 model to *predict*, and to chase an optimum, so the variance of a prediction is what we
@@ -118,6 +122,8 @@ them in order. The prediction variance of the three-run quadratic design is a cl
     design points, dips to :math:`0.625\,\sigma^2` midway between them, and climbs steeply once
     :math:`x` leaves the design region :math:`[-1, +1]`. The shaded bands are the extrapolation
     zone, where predictions become rapidly less certain.
+
+.. _kg-scaled-prediction-variance:
 
 To *compare designs* we strip out two nuisance factors. We divide by the unknown
 :math:`\sigma^2` (a property of the process, not the design), and we multiply by the
@@ -268,6 +274,8 @@ warning to keep for later: the raw criteria scale with the number of runs :math:
 cannot be used to compare designs of different size. We undo that scaling below. For the same
 reason, the base design cannot be compared with either five-run design.
 
+.. _kg-scale-sensitivity-of-optimality-criteria:
+
 The raw criteria scale with the spread of the runs as well as with their number. For the base
 design, multiplying every coded setting by :math:`c > 1` multiplies the linear column of
 :math:`\mathbf{X}` by :math:`c` and the squared column by :math:`c^2`, so :math:`D` grows by a
@@ -413,6 +421,8 @@ one of those locations we evaluate the SPV formula. We now hold tens of thousand
 per sampled location, a dense picture of how precisely the fitted model would predict across the
 entire region.
 
+.. _kg-fraction-of-design-space-plot:
+
 Finally we turn that cloud of numbers into a curve. Sort the SPV values from smallest to largest.
 The :math:`i`-th value in the sorted list is plotted at horizontal position
 :math:`f = i / (\text{number of points})`, and its height is the SPV itself. The horizontal axis is
@@ -545,6 +555,8 @@ orthogonal to every second-order term (the definitive screening designs and thei
 being the prime example), the main-effect part is already zero, so there only the centring does any
 work; in general both pieces are removed.
 
+.. _kg-maximum-absolute-correlation-between-model-terms:
+
 We report the *absolute* value of :math:`r` because its sign is an artefact of how the factor
 levels happen to be coded: flip the direction of one factor and the sign of every term
 containing it flips with it. The magnitude is the coding-invariant quantity, and it is what
@@ -584,6 +596,8 @@ much a coefficient suffers from its entanglement with *all* the other terms at o
 .. math::
 
     \text{VIF}_j = \frac{1}{1 - R_j^2}
+
+.. _kg-variance-inflation-factor:
 
 where :math:`R_j^2` is the coefficient of determination from regressing column :math:`j` of the
 model matrix on all of the other columns. Equivalently, :math:`\text{VIF}_j` is the :math:`j`-th
@@ -628,6 +642,8 @@ two-factor interactions out, and if any of them is not in fact zero, leaving it 
 its effect onto the coefficients we do estimate. How much, and onto which ones, is read
 from the alias matrix.
 
+.. _kg-alias-matrix:
+
 Split the model terms into the ones we keep and the ones we drop. For this four-factor running
 example, let :math:`\mathbf{X}_1` hold the nine fitted columns (the intercept, the four linear
 terms, and the four pure quadratics) and :math:`\mathbf{X}_2` hold the six two-factor interaction
@@ -657,6 +673,8 @@ whose rows are not zero. The :ref:`omnibus comparison <DOE-omnibus-comparison>` 
 absolute entry of :math:`\mathbf{A}` for each design, so this bias sits in the same table as the
 variance it trades against.
 
+.. _kg-bias-error:
+
 The shift in the coefficients carries into every prediction. At a point where the kept and omitted
 terms take the values :math:`\mathbf{x}_1` and :math:`\mathbf{x}_2`, the expected prediction
 misses the true response by the :index:`bias error <pair: bias error; experiments>`
@@ -675,6 +693,8 @@ and so the bias error, unchanged.
 
 Statistical power
 ~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-statistical-power:
 
 Everything so far describes how *precisely* a design estimates. Power asks the question the
 experimenter actually cares about: if an effect is really there, how likely are we to detect it? We

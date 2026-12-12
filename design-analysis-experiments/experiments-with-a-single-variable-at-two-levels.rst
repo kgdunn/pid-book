@@ -16,6 +16,10 @@ We can perform several runs (experiments) at level A, and some runs at level B. 
 Recap of group-to-group differences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-two-group-comparison:
+
+.. _kg-t-distribution:
+
 We have already seen in the :ref:`univariate statistics section <univariate-group-to-group-differences-no-reference-set>` how to analyze this sort of data. We first calculate a pooled variance, then a :math:`z`-value, and finally a confidence interval based on this :math:`z`. Please refer back to that section to review the important assumptions we have to make to arrive at this equation:
 
 .. math::
@@ -30,12 +34,18 @@ We have already seen in the :ref:`univariate statistics section <univariate-grou
 
 .. note:: We keep the symbol :math:`z` here to match the univariate section, but because the pooled variance :math:`s_P^2` is *estimated* from the data (rather than known), this statistic is strictly :math:`t`-distributed, not standard normal. That is why the critical value :math:`c_t` and the degrees of freedom :math:`n_A + n_B - 2` come from the :math:`t`-distribution.
 
+.. _kg-confidence-interval:
+
+.. _kg-practical-significance:
+
 We consider the effect of changing from condition A to condition B to be a *statistically* significant effect when this confidence interval does not span zero. However, the width of this interval and how symmetrically it spans zero can cause us to come to a different, *practical* conclusion. In other words, we override the narrow statistical conclusion based on the richer information we can infer from the width of the confidence interval and the variance of the process.
 
 .. _DOE-two-level-allocation:
 
 How many runs at each level?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-pooled-variance:
 
 The recap above pooled the two groups into a single variance, :math:`s_P^2`, which already assumes the spread at level A equals the spread at level B. Before running the experiment, there is a planning question hiding inside that assumption: if the budget allows a fixed total of :math:`N` runs, how many should be measured at level A and how many at level B?
 
@@ -119,6 +129,8 @@ Runs at A  Runs at B  Variance    Efficiency
 
 Now the best split is 3 runs at level A and 9 at level B, and the balanced split has fallen to 80.0% efficiency. The extra runs at level B offset its larger variance, keeping the term :math:`\sigma_B^2 / n_B` from dominating the sum. With equal costs the variance is smallest when the runs are shared in proportion to the standard deviations, :math:`n_A : n_B = \sigma_A : \sigma_B`, which places 3 and 9 runs here.
 
+.. _kg-allocating-runs-between-two-levels:
+
 Cost can move the split away from even in the same way. Suppose the two levels have the same variance, but a run at level A costs twice as much as a run at level B, and the budget is fixed at a total cost of 24, so that :math:`2 n_A + n_B = 24`. The third call above finds that the variance is smallest with 7 runs at level A and 10 at level B: an unbalanced design whose total run count is not even. Combining both effects, the variance is smallest when
 
 .. math::
@@ -131,6 +143,8 @@ In practice the two variances are seldom known before the experiment, whereas th
 
 Using linear least squares models
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-indicator-variable:
 
 There's another interesting way that you can analyze data from an A versus B set of tests and get the identical result to the methods we showed in the section where :ref:`we made group-to-group comparisons <univariate-group-to-group-differences-no-reference-set>`. In this method, instead of using a :math:`t`-test, we use a least squares model of the form:
 
@@ -177,7 +191,11 @@ The importance of randomization
 	pair: randomization; experiments
 	pair: pairing; experiments
 
+.. _kg-randomization:
+
 We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-set>` that experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from impacting the system.
+
+.. _kg-ex-tea:
 
 .. _kg-ref-fisher:
 
@@ -193,13 +211,21 @@ Let's take a look at a more engineering-oriented example. We :ref:`previously co
 **Case B**   338 470 558 426 733 539 240 628 517
 ==========   === === === === === === === === ===
 
+.. _kg-randomization-test:
+
 Fisher's insight was to create one long vector of these outcomes (length of vector = :math:`n_A + n_B`) and randomly assign "A" to :math:`n_A` of the values and "B" to :math:`n_B` of the values. One can show that there are :math:`\dfrac{(n_A + n_B)!}{n_A! n_B!}` possible combinations. For example, if :math:`n_A=8` and :math:`n_B = 9`, then the number of unique ways to split these 17 experiments into two groups of 8 (A) and 9 (B) is 24,310 ways. For example, one way is BABB ABBA ABAB BAAB A, and you would therefore assign the experimental values accordingly (B = 254, A = 440, B = 501, B = 368, A = 697, etc.).
+
+.. _kg-null-hypothesis:
 
 Only one of the 24,310 sequences will correspond to the actual data printed in the above table. Although all the other realizations are possible, they are fictitious. We do this because the null hypothesis, the statement a test takes as true until the data give evidence against it, is that there is no difference between A and B. Values in the table could have come from either system.
 
 So for each of the 24,310 realizations, we calculate the difference of the averages, :math:`\overline{y}_B - \overline{y}_A`, and plot a histogram of these differences. This is shown below, together with a vertical line indicating the actual realization in the table. There are 4956 permutations that had a greater difference than the one actually realized; that is, 79.6% of the combinations had a difference no greater than it.
 
+.. _kg-ex-brittleness:
+
 Had we used a formal test of differences where we pooled the variances, we would have found a :math:`z`-value of 0.8435, and the probability of obtaining that value, using the :math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how close they agree?
+
+.. _kg-reference-distribution:
 
 You can build the reference distribution yourself; enumerating all 24,310 splits takes under a second:
 

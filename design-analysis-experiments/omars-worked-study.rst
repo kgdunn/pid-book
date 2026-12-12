@@ -167,6 +167,8 @@ Building the campaign
 	coded = design.design[names].to_numpy(float)
 	print(design.metadata["model_rank"], design.metadata["expected_error_df"])   # 15 12
 
+.. _kg-keep-mirror-pairs-in-one-block:
+
 The 27 runs are thirteen half-rows, their thirteen sign-flipped copies, and one centre run. The two
 parallel runs are weeks apart, so anything that differs between them, a new lot of feed medium
 in this study, moves the titer of every batch in the second parallel run. Each parallel run is

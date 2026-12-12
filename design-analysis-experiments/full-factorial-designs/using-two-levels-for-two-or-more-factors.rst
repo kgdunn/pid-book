@@ -22,7 +22,11 @@ The range over which they will be varied is given in the table. This range was i
 
 #.	Write down the factors that will be varied: :math:`T` and :math:`S`.
 
-#.	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start all runs at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
+#.	.. _kg-full-factorial:
+
+	.. _kg-standard-order:
+
+	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start all runs at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
 
 	.. tabularcolumns:: |c|c|c|c|
 
@@ -59,7 +63,9 @@ The range over which they will be varied is given in the table. This range was i
 
 	:factorial:`conversion`, the designed-experiments app, opens these four runs with their results, in the order they were run.
 
-#.	For simple systems you can visualize the design and results :ref:`as shown in the following figure <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`.
+#.	.. _kg-cube-plot:
+
+	For simple systems you can visualize the design and results :ref:`as shown in the following figure <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`.
 
 	.. _DOE-fig-Cube-plot:
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-no-analysis.png
@@ -75,6 +81,8 @@ Analysis of a factorial design: main effects
 
 .. index::
 	pair: main effect; experiments
+
+.. _kg-main-effect:
 
 The first step is to calculate the :index:`main effect` of each variable. The effects are considered, by convention, to be the difference from the high level to the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
 
@@ -129,7 +137,11 @@ Consider the case when washing your hands with cold water. If you use soap with 
 
 Now consider the case when washing your hands with hot water. The time taken to clean your hands with hot water when you use soap is greatly reduced, far faster than any other combination. We say there is an interaction between using soap and the temperature of the water. This is an example of an interaction that works to help us reach the objective faster.
 
+.. _kg-ex-handwashing:
+
 The effect of warm water enhances the effect of soap. Conversely, the effect of soap is enhanced by using warm water. So symmetry means that if soap interacts with water temperature, then we also know that water temperature interacts with soap.
+
+.. _kg-interaction:
 
 In summary, interaction means the effect of one factor depends on the level of the other factor. In this example, that implies the effect of soap is different, depending on if we use cold water or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by warm water, and the warm water’s effect is enhanced by soap.
 
@@ -175,6 +187,10 @@ Similarly, the main effect of substrate concentration is
 which gives the average substrate concentration main effect as 7% per 0.75 g/L.
 
 .. TODO: Draw in Inkscape, the geometrical analysis of the main effects, and the interaction plot for this system: annotated with T effect at low S, T effect at high S, S effect at low T, S effect at high T
+
+.. _kg-two-factor-interaction:
+
+.. _kg-interaction-plot:
 
 The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-interaction>` here, showing a higher degree of interaction.
 

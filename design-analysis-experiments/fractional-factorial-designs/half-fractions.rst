@@ -21,6 +21,8 @@ A half fraction has :math:`\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the
 | 4         | |+|        | |+|       |  |+|       |
 +-----------+------------+-----------+------------+
 
+.. _kg-half-fraction:
+
 So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments as shown by the open points in the figure. The experiments given by the solid points are not run.
 
 
@@ -44,6 +46,8 @@ Experiment  A            B           C            AB           AC           BC  
 =========== ============ =========== ============ ============ ============ ============ ============ ============
 
 Before even constructing the :math:`\mathbf{X}`-matrix, you can see that **A=BC**, and that **B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**.
+
+.. _kg-collinearity:
 
 The least squares model would be:
 
@@ -134,6 +138,8 @@ Writing it this way clearly shows how the main effects and two-factor interactio
 
 	-	:math:`b_C + b_{AB} = \widehat{\beta}_C \rightarrow` **C + AB**
 
+
+.. _kg-confounding:
 
 It means we cannot separate, for example, the effect of the **BC** interaction from the main effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with **AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the 3-factor interaction **ABC**.
 

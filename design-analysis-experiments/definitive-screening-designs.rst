@@ -3,6 +3,8 @@
 Definitive screening designs (DSD): screen factors and detect curvature in one experiment
 ==========================================================================================
 
+.. _kg-dsd:
+
 The :ref:`previous section <DOE-optimal-designs>` let a computer build a design to order, by
 optimizing a criterion. This section turns to a structured, ready-made family that meets many of
 the same needs without an optimization step: the definitive screening design.
@@ -19,6 +21,8 @@ discover whether a factor bends the response in the second phase. And a low-reso
 screening design :ref:`aliases <DOE-design-resolution>` main effects with two-factor
 interactions, so a large "main effect" may really be an interaction in disguise.
 
+.. _kg-ref-jones-2011:
+
 A :index:`definitive screening design <pair: definitive screening design; experiments>` (DSD),
 introduced by Jones and Nachtsheim in 2011, collapses the two phases into one. It is a
 three-level design, economical (about :math:`2k + 1` runs for :math:`k` factors), that screens
@@ -26,6 +30,8 @@ the main effects *and* lets you detect curvature, all from a single set of runs.
 
 The foldover construction and its consequences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-conference-matrix:
 
 The construction is a *foldover* of a conference matrix with a centre run added, a route to the DSD
 due to Xiao, Lin, and Bai (2012). A conference

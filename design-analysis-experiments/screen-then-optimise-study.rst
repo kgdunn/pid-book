@@ -9,6 +9,8 @@ from those that do not, in as few runs as possible. The optimisation has to pred
 the best settings might lie, and that region is not always the cube a classical design fills: a
 limit the process must respect can cut a corner off it.
 
+.. _kg-screen-then-optimise-reactor-study:
+
 This section runs both stages on a simulated reactor whose true behaviour is known, so the
 recommended settings can be scored against the best ones available. It uses 36 runs in three
 steps:
@@ -144,6 +146,8 @@ order.
 Finding the factors that matter, in seventeen runs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-fake-factor:
+
 A definitive screening design with fake factors tests each main effect against an error estimate
 that no quadratic or interaction effect can bias. The smallest definitive screening design for six factors
 has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and leaves no
@@ -201,6 +205,8 @@ terms, and modelling the curvature is what the second experiment is for.
 
 Building the second design inside the heat limit
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-face-centred-central-composite-design:
 
 When a limit cuts a corner off the region, a classical response surface design laid out on the
 full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of

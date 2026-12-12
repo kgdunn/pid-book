@@ -11,13 +11,21 @@ Characterization of disturbances
 
 .. youtube:: https://www.youtube.com/watch?v=ugqXsS_r4WU&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=47
 
+.. _kg-disturbance:
+
+.. _kg-time-effect:
+
 External disturbances will always have an effect on our response variable, :math:`y`. Operators, ambient conditions, physical equipment, lab analyses, and time-dependent effects (catalyst deactivation, fouling), will impact the response. This is why it is crucial to :ref:`randomize <DOE-randomization>` the order of experiments: so that these **unknown, unmeasurable, and uncontrollable** disturbances cannot systematically affect the response.
 
 .. _kg-pairing:
 
 However, certain disturbances are **known, or controllable, or measurable**. For these cases we perform pairing and blocking. We have already discussed pairing in the :ref:`univariate section <univariate_paired_tests>`: pairing is when two experiments are run on the same subject and we analyze the differences in the two response values, rather than the actual response values. If the effect of the disturbance has the same magnitude on both experiments, then that disturbance will cancel out when calculating the difference. The magnitude of the disturbance is expected to be different between paired experiments, but is expected to be the same within the two values of the pair.
 
+.. _kg-blocking:
+
 Blocking is slightly different: blocking is a special way of running the experiment so that the disturbance actually does affect the response, but we construct the experiment so that this effect is not misleading.
+
+.. _kg-controlled-disturbance:
 
 Finally, a disturbance can be characterized as a **controlled disturbance**, in which case it isn't a disturbance anymore, as it is held constant for all experiments, and its effect cancels out. But it might be important to investigate  the controlled disturbance, especially if the system is operated later on when this disturbance is at a different level.
 
@@ -49,9 +57,13 @@ It is common for known, or controllable or measurable factors to have an effect 
 
 In this section then we will deal with disturbances that are known, but their effect may or may not be measurable. We will also assume that we cannot control that disturbance, but we would like to minimize its effect.
 
+.. _kg-ex-raw-material-blocks:
+
 For example, if we don't have enough material for all :math:`2^3` runs, but only enough for 4 runs, the question is how to arrange the 2 sets of 4 runs so that the known, but unmeasurable disturbance from the impurity has the least effect on our results and interpretation of the 3 factors.
 
 Our approach is to intentionally *confound*  the effect of the disturbance with an effect that is expected to be the least significant. The :math:`A \times B \times C` interaction term is almost always going to be small for many systems, so we will split the runs that the first 4 are run at the low level of :math:`ABC` and the other four at the high level, as illustrated.
+
+.. _kg-block:
 
 Each group of 4 runs is called a *block* and the process of creating these 2 blocks is called :index:`blocking <pair: blocking; experiments>`. The experiments within each block must be run randomly.
 
@@ -82,6 +94,8 @@ If the raw material has a significant effect on the response variable, then we w
 
 But the small loss due to this confusion of effects, is the gain that we can still estimate the main effects and two-factor interactions without bias, provided the effect of the disturbance is constant. Let's see how we get this result by denoting :math:`\widetilde{y}_i` as a :math:`y` response from the first batch of materials and let :math:`\mathring{y}_i` denote a response from the second batch.
 
+.. _kg-contrast:
+
 Each estimate is the corresponding column of :math:`\pm 1` signs applied to the responses. A :index:`contrast <pair: contrast; experiments>` is a weighted sum of the responses in which the weights add to zero. Each main effect and each interaction of a two-level factorial is a contrast, with weights from its column of plus and minus signs, which holds as many plus signs as minus signs. Writing :math:`\widetilde{y}` for a batch 1 response and :math:`\mathring{y}` for a batch 2 response, the seven contrasts are:
 
 	.. math::
@@ -99,6 +113,8 @@ Now imagine the :math:`y` response was raised by :math:`g` units for every batch
 The :math:`ABC` contrast is the exception. By construction batch 1 is the four runs with :math:`ABC = -1` and batch 2 the four with :math:`ABC = +1`, so :math:`\hat{\beta}_{ABC}` has all :math:`-1` signs on batch 1 and all :math:`+1` on batch 2. Its bias is :math:`(-4)g + (+4)h = 4(h - g)`: the whole batch-to-batch difference lands on :math:`\hat{\beta}_{ABC}`, which is why the block is confounded with the three-factor interaction and nowhere else. This is exactly the outcome we wanted: the disturbance is quarantined in the one effect we expected to be negligible, leaving all the main effects and two-factor interactions clean.
 
 Another way to view this problem is that the first batch of materials and the second batch of materials can be represented by a new variable, called :math:`D` with value of :math:`D_{-} =` batch 1 and :math:`D_{+} =` batch 2. We will show next that we must consider this new factor to be generated from the other three: **D = ABC**.
+
+.. _kg-additive-block-effect:
 
 Representing the batch by the single column **D = ABC** relies on an
 :index:`additive block effect <pair: additive block effect; experiments>`: the batch raises or lowers

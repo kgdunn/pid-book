@@ -56,6 +56,8 @@ identity, at six levels, a reference plus five single-substituent analogs of one
     *   - F
         - 4-(2-quinolylazo)benzene-1,3-diol
 
+.. _kg-split-plot-design:
+
 Four continuous process factors act alongside the compound. Two of them, the co-solvent fraction
 and the temperature, are slow to reset between runs (the co-solvent needs re-equilibration, the
 bath needs to settle), so a fully randomized order is impractical and the design is run as a
@@ -408,6 +410,8 @@ columns, one per level: each run takes a single 1 in the column for its compound
         - 0
         - 1
 
+.. _kg-coding-schemes-for-a-categorical-factor:
+
 .. _profile-coding-intro:
 
 All six indicators cannot enter the model alongside the intercept: they sum to one in every row, so
@@ -549,6 +553,8 @@ compound-by-co-solvent and compound-by-temperature (both :math:`F = 15`), each w
 :math:`p < 10^{-6}`.
 
 .. admonition:: An interaction term is a joint test of five coefficients
+
+    .. _kg-joint-f-test-of-a-categorical-interaction:
 
     Each of those interaction terms is not a single coefficient but five. Sum-to-zero coding gives
     each of the six compounds a departure from the average, and the sixth is fixed by the other five,
