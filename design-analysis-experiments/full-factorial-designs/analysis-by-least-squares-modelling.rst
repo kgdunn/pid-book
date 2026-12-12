@@ -97,6 +97,8 @@ Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\ma
 
 	Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful to interpret them as the change over **half the range**.
 
+	.. _kg-ex-two-factor:
+
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-with-analysis.png
 		:align: center
 		:scale: 45

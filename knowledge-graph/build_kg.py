@@ -56,6 +56,10 @@ ADVANCED_SECTIONS = {"DOE-RSM-canonical-analysis", "DOE-EVOP"}  # specialised su
 INDEX_ENTRY = re.compile(r":index:`([^`<]+?)\s*(?:<[^>]*>)?`|^\s*(?:pair|single):\s*([^;\n]+)")
 EM_DASH = "—"
 lines_of: dict[str, list[str]] = {}
+# A label: at the start of a line, indented inside a block, or first in a list item (a bullet, or a number and a dot).
+LABEL = re.compile(r"^[ \t]*(?:(?:[-*+]|#\.|\d+\.)[ \t]+)?\.\. _([^:`]+):[ \t]*$", flags=re.M)
+# A section title's underline: one punctuation character repeated, at the start of the line under the title.
+UNDERLINE = re.compile(r"^([=\-~^\"'`#*+:._])\1{2,}[ \t]*$")
 
 
 def book_labels() -> dict[str, str]:
@@ -63,9 +67,33 @@ def book_labels() -> dict[str, str]:
     found = {}
     for chapter in CHAPTERS:
         for rst in (BOOK / chapter).rglob("*.rst"):
-            for label in re.findall(r"^\.\. _([^:]+):", rst.read_text(encoding="utf-8"), flags=re.M):
+            for label in LABEL.findall(rst.read_text(encoding="utf-8")):
                 found[label] = str(rst.relative_to(BOOK))
     return found
+
+
+def book_anchor(term: dict, labels: dict[str, str]) -> str | None:
+    """The label the term's link goes to, on the page it quotes: its own (kg-<id>), else its section's; or None.
+
+    The map opens the book in one tab, and a browser follows only an anchor there, not a text fragment.
+    """
+    page = term.get("evidence", "").rpartition(":")[0]
+    own = "kg-" + term["id"].replace("_", "-")
+    return next((label for label in (own, term["book_label"]) if labels.get(label) == page), None)
+
+
+def label_apart(term: dict) -> bool:
+    """True when the term's own label (kg-<id>) comes after its quote, or a section title stands between them."""
+    found = book_line(term.get("evidence", ""))
+    if found is None:
+        return False
+    lines, quote = found
+    own = "kg-" + term["id"].replace("_", "-")
+    at = next((i for i, line in enumerate(lines) if (m := LABEL.match(line)) and m[1] == own), None)
+    if at is None:
+        return False
+    title = lambda i: UNDERLINE.match(lines[i]) and lines[i - 1].strip() and not UNDERLINE.match(lines[i - 1])
+    return at > quote or any(title(i) for i in range(at + 1, quote))
 
 
 def book_line(evidence: str) -> tuple[list[str], int] | None:
@@ -257,6 +285,11 @@ def check(graph: dict, labels: dict[str, str]) -> list[str]:
         ref = n["book_label"]
         if ref.startswith("file:") and not (BOOK / ref[5:]).is_file() or not ref.startswith("file:") and ref not in labels:
             problems.append(f"{where}: book reference {ref} does not resolve")
+        elif book_anchor(n, labels) is None:
+            label = "kg-" + n["id"].replace("_", "-")
+            problems.append(f"{where}: no label on the page it quotes; put .. _{label}: before the paragraph or list item")
+        elif label_apart(n):
+            problems.append(f"{where}: its label is not before its quote in the same section")
         if not quote_found(n.get("evidence", ""), n.get("quote", "")):
             problems.append(f"{where}: quote not found at {n.get('evidence') or '(no evidence)'}")
     seen = Counter()
@@ -311,6 +344,7 @@ def main() -> None:
         ref = n["book_label"]
         label, path = (None, ref[5:]) if ref.startswith("file:") else (ref, labels[ref])
         nodes.append({**n, "found_as": n.get("found_as") or [], "book_label": label, "book_file": path,
+                      "book_anchor": book_anchor(n, labels),
                       "chapter": CHAPTERS.index(path.split("/")[0]) + 1, "level": level[n["id"]], "order": rank[n["id"]],
                       "also": also.get(n["id"], [])})
     edges = [{"source": s, "type": r, "target": t, "evidence": rest[0] if rest else "", "also": also.get((s, r, t), [])}
@@ -323,7 +357,7 @@ def main() -> None:
              "CREATE CONSTRAINT term_id IF NOT EXISTS FOR (n:Term) REQUIRE n.id IS UNIQUE;"]
     for n in nodes:
         props = ", ".join(f"{k}: {q(n[k])}" for k in ("id", "name", "definition", "aliases", "found_as", "level", "order", "book_label", "book_file",
-                                                       "chapter", "evidence", "quote", "also"))
+                                                       "book_anchor", "chapter", "evidence", "quote", "also"))
         lines.append(f"CREATE (:Term:{n['type']} {{{props}}});")
     for e in edges:
         lines.append(f"MATCH (a:Term {{id: {q(e['source'])}}}), (b:Term {{id: {q(e['target'])}}}) "

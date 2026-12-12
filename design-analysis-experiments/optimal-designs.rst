@@ -141,6 +141,8 @@ held every factor fixed and simply repeated the experiment. Every variance below
 only that second part, the geometry. It can do nothing about :math:`\sigma` itself; pinning that
 down, by replication or from prior knowledge of the process, is the experimenter's job.
 
+.. _kg-model-matrix:
+
 Everything starts with the :math:`\mathbf{X}` matrix from least squares
 (:ref:`multiple linear regression <LS_multiple_X_MLR>`). The point that trips people up:
 **the columns of** :math:`\mathbf{X}` **are the terms of the model you intend to fit, not just

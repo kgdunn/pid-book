@@ -37,6 +37,8 @@ keep the sum at one. The ingredient proportions therefore cannot be made orthogo
 effects cannot be estimated independently, unlike the factors of a
 :ref:`factorial design <DOE-two-level-factorials>`.
 
+.. _kg-constraint:
+
 Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle,
 usually drawn as a :index:`ternary plot`: each vertex is a pure component, each edge is a
 two-ingredient blend, and the interior holds the full three-ingredient blends. Constraints such
@@ -55,6 +57,8 @@ of ones in every row, which is the intercept column. The intercept is therefore 
 dropped. This is the same singularity met when a
 :ref:`categorical factor is given one dummy per level <DOE-categorical-factors>` alongside an
 intercept.
+
+.. _kg-quadratic-model:
 
 *No pure quadratic terms.* Using the constraint, :math:`x_i = 1 - \sum_{j \ne i} x_j`, so
 
@@ -165,6 +169,8 @@ and :math:`a_3 = 0.0`.
 	is infeasible. A D-optimal algorithm places the runs within the remaining region. The example
 	finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 	ruling out combinations that are too acidic.
+
+.. _DOE-mixture-process:
 
 Mixture experiments with process variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

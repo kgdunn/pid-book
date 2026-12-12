@@ -7,6 +7,8 @@ Design foldover
 	pair: foldover; experiments
 	pair: dealiasing; experiments
 
+.. _kg-sequential-experimentation:
+
 Experiments are not a one-shot operation. They are almost always sequential, as we learn more and more about our system. Once the first screening experiments are complete there will always be additional questions. In this section we consider two common questions that arise after an initial set of fractional factorials have been run.
 
 *Dealias a single main effect* (switch sign of one factor)
@@ -58,5 +60,7 @@ Consider the diagram here, where a half fraction in factors **A**, **B** and **C
 
 
 On analyzing the data, the experimenter discovers that factor **C** does not actually have an impact on response :math:`y`. This means the **C** dimension could have been removed from the experiment, and is illustrated by projecting the **A** and **B** factors forward, removing factor **C**. Notice that this is now a full factorial in factors **A** and **B**. The same situation would hold if either factor **B** or factor **A** were found to be unimportant. Furthermore if two factors are found to be unimportant, then this corresponds to 2 replicate experiments in 1 factor.
+
+.. _kg-projectivity:
 
 This projectivity of factorials holds in general for a larger number of factors. The above example, actually a :math:`2^{3-1}_\text{III}` experiment, was a case of projectivity = 2. In general, projectivity = :math:`P` = resolution :math:`-` 1. So if you have a resolution IV fractional factorial, then it has projectivity = :math:`P = 4 - 1`, implying that it contains a full factorial in 3 factors. So a :math:`2^{6-2}_\text{IV}` (16 runs) system with 6 factors, contains an embedded full factorial using a combination of any 3 factors; if any 3 factors were found unimportant, then a replicated full factorial exists in the remaining 3 factors.

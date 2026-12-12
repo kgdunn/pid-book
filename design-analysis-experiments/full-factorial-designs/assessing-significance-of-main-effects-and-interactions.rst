@@ -9,6 +9,8 @@ The noise standard deviation can be estimated if replicates are available. A rep
 
 Furthermore, there are better ways to spend our experimental budget than replicating every run -- see the section on :ref:`screening designs <DOE-saturated-screening-designs>` later on. Only later in the overall experimental procedure should we run replicate experiments as a verification step and to assess the statistical significance of effects.
 
+.. _kg-statistical-significance:
+
 There are three ways to judge whether a main effect or interaction is significant. The first two need no replicate runs: a Pareto plot ranks the effects, and :ref:`Lenth's method <DOE-lenth-method>`, together with the half-normal plot, adds an objective cutoff to that ranking. The third uses each effect's standard error, and becomes available once replicate runs, center points, or an external estimate of the noise supply some degrees of freedom.
 
 .. _DOE-Pareto-plot:
