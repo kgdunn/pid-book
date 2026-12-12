@@ -169,6 +169,8 @@ a poor design.
 Quality metrics for the four designs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-d-efficiency:
+
 .. list-table:: Quality metrics for the four response-surface designs (five factors).
     :header-rows: 1
     :widths: 40 15 15 15 15
@@ -238,8 +240,6 @@ Quality metrics for the four designs
         - 28.0%
         - 40.1%
         - 39.9%
-
-.. _kg-d-efficiency:
 
 Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of
 the information matrix :math:`\mathbf{X}^T\mathbf{X}`, raises it to the power :math:`1/p` to put it
@@ -539,15 +539,15 @@ Let the purpose of the experiment set the priorities.
         data exactly and leaves *nothing* to estimate :math:`\sigma^2` with: no standard
         errors, no tests, no power. Favour D-optimality here.
 
-    *   **Optimization / response surfaces** (map the surface and find the optimum): lead with
+    *   .. _kg-d-for-estimation-i-for-prediction:
+
+        .. _kg-compare-d-efficiency-only-at-equal-run-counts:
+
+        **Optimization / response surfaces** (map the surface and find the optimum): lead with
         the FDS plot and I-optimality (the average prediction variance over the region), then
         quadratic estimability, then how the design
         behaves when projected onto the subset of factors that turn out to be active. Favour a
         design whose FDS curve is low and flat.
-
-.. _kg-d-for-estimation-i-for-prediction:
-
-.. _kg-compare-d-efficiency-only-at-equal-run-counts:
 
 Two rules of thumb close the loop. First, use **D for estimation and I for prediction**;
 they frequently disagree, so choose by what you will actually do with the model. Second,

@@ -28,10 +28,10 @@ Pareto plot
 	single: Pareto plot of effects
 	see: Pareto plot; Pareto plot of effects
 
+.. _kg-pareto-plot:
+
 .. Note:: The Pareto plot ranks the effects but leaves the cutoff to the eye; the :ref:`next section <DOE-lenth-method>` adds an objective one. It is only meaningful when the factors are centered and scaled, so that the coefficients are directly comparable.
 
-
-.. _kg-pareto-plot:
 
 A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients are established by visual judgement -- establishing a visual cutoff by contrasting the small coefficients to the larger ones.
 
@@ -103,13 +103,13 @@ Lenth's method and the half-normal plot: an objective cutoff
 
 .. _kg-lenth-method:
 
-The Pareto plot ranks the effects but leaves the cutoff to the eye. When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still place an objective cutoff by using the idea of :index:`effect sparsity`: in most systems only a few of the many effects are real, and the rest scatter around zero at the size of the experimental noise. Those many near-zero effects can therefore be used to estimate the noise, and any effect standing well clear of that noise is judged significant.
-
 .. _kg-pseudo-standard-error:
 
 .. _kg-margin-of-error:
 
 .. _kg-simultaneous-margin-of-error:
+
+The Pareto plot ranks the effects but leaves the cutoff to the eye. When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still place an objective cutoff by using the idea of :index:`effect sparsity`: in most systems only a few of the many effects are real, and the rest scatter around zero at the size of the experimental noise. Those many near-zero effects can therefore be used to estimate the noise, and any effect standing well clear of that noise is judged significant.
 
 :index:`Lenth's method <single: Lenth's method>` turns this into a number. Work with the estimated effects, here the model coefficients :math:`c_1, c_2, \ldots, c_m`, excluding the intercept (for a :math:`2^4` factorial :math:`m = 15`). The steps are:
 
@@ -225,7 +225,11 @@ If there are more experiments than parameters to be estimated, then we have extr
 For an experiment with :math:`n` runs, and where we have coded our :math:`\mathbf{X}` matrix to contain :math:`-1` and :math:`+1` elements, and when the :math:`\mathbf{X}` matrix is orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \sqrt{\mathcal{V}\left(b_i\right)} = \sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`. Some examples:
 
 	*	A :math:`2^3` factorial where every combination has been repeated will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
-	*	A :math:`2^3` factorial with three additional runs at the center point would have the following least squares representation:
+	*	.. _kg-center-point:
+
+		.. _kg-se-significance:
+
+		A :math:`2^3` factorial with three additional runs at the center point would have the following least squares representation:
 
 		.. math::
 
@@ -245,8 +249,6 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 			\end{bmatrix}
 			\begin{bmatrix} b_0 \\ b_A \\ b_B \\ b_{C} \\ b_{AB} \\ b_{AC} \\ b_{BC} \\ b_{ABC} \end{bmatrix} +
 			\begin{bmatrix} e_1\\ e_2\\ e_3 \\ e_4 \\ e_5 \\ e_6 \\ e_7 \\ e_8 \\ e_{c,1} \\ e_{c,2} \\ e_{c,3} \end{bmatrix}\\
-
-		.. _kg-center-point:
 
 		And substituting in the values, using vector shortcut notation for :math:`\mathbf{y}` and :math:`\mathbf{e}`:
 
@@ -268,8 +270,6 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 			\begin{bmatrix} b_0 \\ b_A \\ b_B \\ b_{C} \\ b_{AB} \\ b_{AC} \\ b_{BC} \\ b_{ABC} \end{bmatrix} + \mathbf{e}
 
 		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs, so the noise variance is estimated as :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
-
-.. _kg-se-significance:
 
 Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. For example,
 
@@ -310,6 +310,8 @@ There is some circular reasoning here: postulate that one or more effects are ze
 Variance of estimates from the COST approach versus the factorial approach
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+.. _kg-factorial-efficiency:
+
 .. image:: ../../figures/doe/comparison-of-variances.png
 	:align: center
 	:scale: 50
@@ -329,8 +331,6 @@ Finally, we end this section on factorials by illustrating their efficiency. Con
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
 | So :math:`\mathcal{V}(b_T) = 2\sigma_y^2`.                               | And :math:`\mathcal{V}(b_T) = \sigma_y^2`.                                                                     |
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
-
-.. _kg-factorial-efficiency:
 
 The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs. The point is that those same four runs *also* estimate :math:`b_S` and the interaction :math:`b_{TS}` at no additional cost, whereas the COST approach cannot estimate the effect of interactions at all. Interactions are important, especially as systems approach optima that lie on ridges (see the contour plots earlier in this section for an example).
 

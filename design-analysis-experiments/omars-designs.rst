@@ -145,6 +145,8 @@ A row of :math:`\mathbf{H}` and its sign-flipped copy are a
 most of the OMARS catalogue and the :ref:`definitive screening design
 <DOE-definitive-screening-designs>`, where :math:`\mathbf{H}` is a conference matrix.
 
+.. _kg-mirror-image-pair:
+
 A foldover pair gives *identical* values in every second-order column, since
 :math:`(-x_i)^2 = x_i^2` and :math:`(-x_i)(-x_j) = x_i x_j`. Five runs in two factors show it:
 
@@ -156,8 +158,6 @@ A foldover pair gives *identical* values in every second-order column, since
 	 -H  3   -1  -1 |   1    1    1    +1      identical to run 1
 	 -H  4   -1  +1 |   1    1    1    -1      identical to run 2
 	  0  5    0   0 |   1    0    0     0
-
-.. _kg-mirror-image-pair:
 
 Runs 3 and 4 flip sign in the main-effect columns, which is what estimates the main effects, but
 repeat runs 1 and 2 in the other columns. Those columns therefore see only :math:`h + 1` distinct
@@ -180,6 +180,8 @@ every non-centre run has :math:`x_i^2 = 1`; a three-level foldover built for the
 We call this threshold, which has no established name, the **estimability frontier**: the smallest
 foldover in which all :math:`p` coefficients of the full second-order model can be estimated
 jointly.
+
+.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
 
 With no centre run or two, :math:`N` is even and there are :math:`N/2` distinct rows, so an even run
 count supports the same model as the odd count one below it, with one more spare run. This section
@@ -250,8 +252,6 @@ twenty-one runs:
 
 	# 19 (19, 15) 13
 	# 21 (21, 15) 15
-
-.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
 
 At nineteen runs the rank falls two short of the fifteen columns, so the model cannot be fitted
 despite four spare runs. No foldover rescues it: nineteen runs give ten distinct rows against the
@@ -342,6 +342,8 @@ which to bring in, and those left out still bias those that come in. Setting
 :math:`h - k \ge k(k-1)/2` recovers the frontier, so ``Full`` is exactly where every interaction
 fits at once.
 
+.. _kg-omars-trade-off-table:
+
 The tags sort alphabetically in decreasing order of capability. The table and the single-cell
 report come from ``process_improve``:
 
@@ -373,8 +375,6 @@ report come from ``process_improve``:
 	54                                                       Full 26 | BBD    Quad 39
 	57                                                                        Full 21
 	62                                                                        Full 26 | BBD
-
-.. _kg-omars-trade-off-table:
 
 .. figure:: ../figures/doe/omars-capability-staircase.png
 	:align: center
@@ -484,6 +484,8 @@ What a cell in either table reports
 
 This section and the next explain the cell contents; the table can be used without them.
 
+.. _kg-minimum-aberration:
+
 A cell of the :ref:`two-level table <DOE_design_trade_off_BHH_272>` gives the best resolution
 available at its size, not that of every design of that size. Counting every choice of generators
 gives, for three cells, the number of designs, the best resolution, and how many of the best
@@ -515,8 +517,6 @@ designs have each number of shortest words in their defining relation:
 	# 8 4 4 4 {1: 1}
 	# 16 7 165 4 {7: 4}
 	# 32 7 325 4 {1: 40, 2: 25, 3: 30}
-
-.. _kg-minimum-aberration:
 
 With eight runs and four factors there are four designs, and only one, :math:`D = ABC`, reaches
 resolution IV. Of the 165 sixteen-run, seven-factor designs, four reach resolution IV; with seven

@@ -116,10 +116,10 @@ The general procedure is always the same:
 
     #.  The user states how many runs they can actually afford.
 
-    #.  An algorithm selects that many runs from the candidate set so as to optimize the
-        chosen criterion.
+    #.  .. _kg-specify-model:
 
-.. _kg-specify-model:
+        An algorithm selects that many runs from the candidate set so as to optimize the
+        chosen criterion.
 
 There are two things to notice. First, the user must specify the model. This feels like an
 extra burden, but it is no different from a factorial or a central composite design, where
@@ -546,10 +546,10 @@ remedies each drop one redundant piece:
 
     *   drop one dummy, making its level a reference against which the others are measured; or
 
-    *   constrain the level effects to sum to zero (*effects coding*), so each
-        :math:`\delta_i` is the departure of level :math:`i` from the average.
+    *   .. _kg-effects-coding:
 
-.. _kg-effects-coding:
+        constrain the level effects to sum to zero (*effects coding*), so each
+        :math:`\delta_i` is the departure of level :math:`i` from the average.
 
 These are three ways of writing the same model, and neither the D-optimal nor the I-optimal
 design depends on which one is used. The :math:`-1 / +1` coding used throughout this chapter for

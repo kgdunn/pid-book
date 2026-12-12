@@ -3,17 +3,17 @@
 Generators and defining relationships
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. youtube:: https://www.youtube.com/watch?v=3Wp-0aOo-ns&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=45
-
 .. _kg-alias-structure:
 
+.. youtube:: https://www.youtube.com/watch?v=3Wp-0aOo-ns&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=45
+
 Calculating which main effects and two-factor interactions will be confounded with each other, called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding pattern.
+
+.. _kg-generator:
 
 Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors are written down, then the final :math:`k^\text{th}` factor is *generated* from the product of the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors **A**, **B**, **C** and **D**. The half-fraction has :math:`\frac{1}{2} 2^4 = 2^3 = 8` experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:
 
 .. centered:: **D = ABC**
-
-.. _kg-generator:
 
 This is called the *generating relation* for the design. Here are some rules when working with this notation:
 
@@ -30,11 +30,11 @@ This is called the *generating relation* for the design. Here are some rules whe
 
 This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we started with the *generating relation* and simplified it by multiplying the terms in that relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, and ended up with **I = ABCD**.
 
+.. _kg-alias-calculation:
+
 This is our defining relationship for this design:
 
 .. centered:: **I = ABCD**
-
-.. _kg-alias-calculation:
 
 We will discuss this topic again later with more examples. The main point though is that the effects which are aliased (confounded) with each other can be found quickly by multiplying the effect we are interested in by the defining relationship. For example, if we wanted to know what the main effect **A** would be confounded with in this :math:`2^{4-1}` half fraction we should multiply **A** by the defining relationship as in
 
@@ -148,6 +148,8 @@ Blocking into more than two groups
 
 What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but there is only enough material for two experiments from each lot, so the eight runs are split across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the differences between lots do the least damage.
 
+.. _kg-blocking-into-more-than-two-blocks:
+
 Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` factorial, with two new indicator variables **D** and **E** labelling the four lots.
 
 .. tabularcolumns:: |c||c|c|
@@ -163,8 +165,6 @@ Find the smallest full factorial that can index the :math:`g` groups: here a :ma
 +-------------------+-------------+-------------+
 |  4                | |+|         | |+|         |
 +-------------------+-------------+-------------+
-
-.. _kg-blocking-into-more-than-two-blocks:
 
 It is as if we have added two new variables to the :math:`2^3` factorial: alongside the real factors **A**, **B** and **C**, the block indicators **D** and **E** record which lot was used (for lot 3, :math:`D = -1` and :math:`E = +1`). Three contrasts (weighted sums of the responses whose weights add to zero) carry the differences among the four lots: **D**, **E**, and their product **DE**. The goal is to keep those three block contrasts away from the effects we care about, and especially away from the main effects.
 

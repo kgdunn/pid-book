@@ -3,6 +3,8 @@
 Analysis by least squares modelling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-coding:
+
 .. youtube:: https://www.youtube.com/watch?v=f8HFKO7iGVU&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=40
 
 Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-factorials>` and analyze the experimental data using a least squares model. We represent the original data here, with the baseline conditions:
@@ -24,8 +26,6 @@ Let's review the :ref:`original system (the one with little interaction) <DOE-tw
 	+-----------+---------------+-----------------+--------------+
 
 :factorial:`conversion`, the designed-experiments app, opens these four runs with their results, and fits this least squares model to them.
-
-.. _kg-coding:
 
 It is standard practice to represent the data from designed experiments in a centered and scaled form: :math:`\dfrac{\text{variable} - \text{center point}}{\text{range}/2}`. This gives the following values:
 

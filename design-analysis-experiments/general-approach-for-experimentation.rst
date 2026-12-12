@@ -17,9 +17,9 @@ We complete this section with some guidance for experimentation in general. The 
 		The best time to run an experiment is after the experiment. You will discover things from the previous experiment that you wish you had considered the first time around.
 	#.	.. _kg-budget-rule:
 
-		For the above reason, do not spend more than 20% to 25% of your time and budget on your first group of experiments. Keep some time aside to add more experiments and learn more about the system.
+		.. _kg-randomization-replication-and-blocking:
 
-.. _kg-randomization-replication-and-blocking:
+		For the above reason, do not spend more than 20% to 25% of your time and budget on your first group of experiments. Keep some time aside to add more experiments and learn more about the system.
 
 Three principles underpin the design of any experiment: randomization, replication, and blocking. :ref:`Randomization <DOE-randomization>` runs the experiments in random order, so that unmeasured disturbances show up as noise rather than biasing a particular factor. Replication repeats one or more factor-level combinations, which gives a *model-independent* estimate of the noise (the :ref:`pure error <DOE-lack-of-fit>`), separate from the residuals of any fitted model. :ref:`Blocking <DOE_blocking_section>` groups the runs so that a known nuisance source of variation, such as a change of raw-material batch or a passage of time, is absorbed by a block effect instead of contaminating the factor effects. Replicates that fall in different blocks also differ by the block effect, so pure error comes only from replicates within the same block.
 
@@ -35,9 +35,9 @@ The **first phase** is usually *screening*. Screening designs are used when deve
 
 		Include as many factors into as few runs as possible. Use a saturated, resolution III design, or a Plackett and Burman design.
 
-	-	Main effects will be aliased with two-factor interactions, but this is a preliminary investigation to isolate the important effects.
+	-	.. _kg-phase-sequential:
 
-.. _kg-phase-sequential:
+		Main effects will be aliased with two-factor interactions, but this is a preliminary investigation to isolate the important effects.
 
 The **second phase** is to add *sequential experiments* to the previous experiments.
 

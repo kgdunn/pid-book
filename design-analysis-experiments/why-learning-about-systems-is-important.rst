@@ -18,9 +18,9 @@ As described :ref:`in the first reference, the book by Box, Hunter and Hunter <D
 		Make a conjecture (hypothesis), which we believe is true.
 	*	If it is true, we expect certain consequences.
 	*	Experiment and collect data. Are the consequences that we expected visible in the data?
-	*	If so, it may lead to the next hypothesis. If not, we formulate an alternative hypothesis. Or perhaps it is not so clear cut: we see the consequence, but not to the extent expected. Perhaps modifications are required in the experimental conditions.
+	*	.. _kg-troubleshooting:
 
-.. _kg-troubleshooting:
+		If so, it may lead to the next hypothesis. If not, we formulate an alternative hypothesis. Or perhaps it is not so clear cut: we see the consequence, but not to the extent expected. Perhaps modifications are required in the experimental conditions.
 
 And so we go about learning. One of the most frequent reasons we experiment is to fix a problem with our process. This is called :index:`troubleshooting`. We can list several causes for the problem, change the factors, isolate the problem, and thereby learn more about our system while fixing the problem.
 
@@ -72,9 +72,9 @@ Pressure is correlated with the yield, but there is no cause-and-effect relation
 
 Another problem with using happenstance data is that they are not taken in random order. Time-based effects, such as changes in the seasonal or daily temperatures, will affect a process. We are all well aware of slow changes: fridges and stoves degrade over time, cars need periodic maintenance. Even our human bodies follow this rule. If we do not randomize the order of experiments, we risk inferring a causal relationship when none actually exists.
 
-.. Other factors are always affecting the system. The operator mistakenly adjusts the temperature set point to 480K instead of 470K. The conversion value at the end of the shift is 3% higher. This "experiment" of sorts enters the collection of anecdotes that operators and engineers like to tell each other, and soon it becomes "accepted" that temperature can be used to improve conversion. However, it might have been a lower impurity in the raw materials, the new pump that was installed the previous day, improved controller tuning by another team of engineers, or any other event(s).
-
 .. _kg-correlation:
+
+.. Other factors are always affecting the system. The operator mistakenly adjusts the temperature set point to 480K instead of 470K. The conversion value at the end of the shift is 3% higher. This "experiment" of sorts enters the collection of anecdotes that operators and engineers like to tell each other, and soon it becomes "accepted" that temperature can be used to improve conversion. However, it might have been a lower impurity in the raw materials, the new pump that was installed the previous day, improved controller tuning by another team of engineers, or any other event(s).
 
 Designed experiments are the only way we can be sure that these correlated events are causal. You often hear people repeat the phrase that "correlation does not imply causality". That is true, but it is worth adding the other half: some observable association is usually present when there is a causal link, but the association on its own is not sufficient evidence of it. (The association need not be a linear correlation; a genuine causal effect can show near-zero linear correlation when the relationship is curved or when competing mechanisms offset each other.)
 

@@ -3,6 +3,10 @@
 Response surface methods
 ==========================
 
+.. _kg-rsm:
+
+.. _kg-response-surface:
+
 .. youtube:: https://www.youtube.com/watch?v=CFoj2mEVWvA&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=52
 
 .. Add this somewhere appropriate: https://xkcd.com/605/   .... on extrapolation
@@ -14,10 +18,6 @@ Response surface methods
 	see: path of steepest ascent; steepest ascent
 	see: real-world units; coded units
 	see: RSM; response surface methods
-
-.. _kg-rsm:
-
-.. _kg-response-surface:
 
 The purpose of :index:`response surface methods <pair: response surface methods; experiments>` (RSM) is to optimize a process or system. RSM is a way to explore the effect of operating conditions (the factors) on the response variable, :math:`y`. As we map out the unknown response surface of :math:`y`, we move our process as close as possible towards the optimum, taking into account any constraints.
 
@@ -205,9 +205,9 @@ We decide to make another move, in the same direction of steepest ascent, i.e. a
 Again, we determine profit at :math:`y_6 =` $ 688. It is still increasing, but not by nearly as much. Perhaps we are starting to level off. However, we still decide to move temperature up by another 5 K and increase the substrate concentration in the required ratio:
 
 	*	:math:`T_7 = T_6 + \Delta x_{T,\text{actual}} = 335 + 5 = 340` K
-	*	:math:`S_7 = S_6 + \Delta x_{S,\text{actual}} = 1.97 + 0.61 = 2.58` g/L
+	*	.. _kg-last-best-point:
 
-.. _kg-last-best-point:
+		:math:`S_7 = S_6 + \Delta x_{S,\text{actual}} = 1.97 + 0.61 = 2.58` g/L
 
 The profit at this point is :math:`y_7 =` $ 463. We have gone too far as profit has dropped off. So we return back to our *last best point*, because the surface has obviously changed, and we should refit our model with a new factorial in this neighbourhood:
 
@@ -277,13 +277,13 @@ One must realize that as one approaches an optimum we will find:
 
 		The response variable decreases, sometimes very rapidly, because we have overshot the optimum.
 
-	-	.. _kg-big-interactions:
+	-	.. _kg-curvature:
+
+		.. _kg-big-interactions:
+
+		.. _kg-near-optimum:
 
 		The two-factor interaction terms become similar to, or larger than, the main effect terms. This signals that the planar (first-order) model no longer describes the surface well: a large interaction warps the plane into a twisted surface. It is a warning that the first-order approximation is breaking down, though it is distinct from the pure quadratic curvature detected by the centre-point check below.
-
-.. _kg-curvature:
-
-.. _kg-near-optimum:
 
 An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable to use to find the direction of steepest ascent along the *true response surface*. We must add terms that account for this curvature.
 

@@ -84,6 +84,8 @@ the model, the pure quadratics add nothing and must be left out.
 Scheffe models
 ~~~~~~~~~~~~~~~~
 
+.. _kg-scheffe-model:
+
 The standard models for a mixture response are the *Scheffe* models, which build in the removals
 above. In :math:`q` ingredients, the first-order model is
 
@@ -96,8 +98,6 @@ the second-order model adds the two-ingredient blends,
 .. math::
 
 	Y = \sum_{i=1}^{q} \beta_i x_i + \sum_{i<j} \beta_{ij} x_i x_j + \varepsilon,
-
-.. _kg-scheffe-model:
 
 and the special-cubic model adds the three-ingredient blends,
 

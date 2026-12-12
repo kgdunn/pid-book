@@ -186,11 +186,11 @@ Similarly, the main effect of substrate concentration is
 
 which gives the average substrate concentration main effect as 7% per 0.75 g/L.
 
-.. TODO: Draw in Inkscape, the geometrical analysis of the main effects, and the interaction plot for this system: annotated with T effect at low S, T effect at high S, S effect at low T, S effect at high T
-
 .. _kg-two-factor-interaction:
 
 .. _kg-interaction-plot:
+
+.. TODO: Draw in Inkscape, the geometrical analysis of the main effects, and the interaction plot for this system: annotated with T effect at low S, T effect at high S, S effect at low T, S effect at high T
 
 The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-interaction>` here, showing a higher degree of interaction.
 

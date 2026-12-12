@@ -33,6 +33,8 @@ mixing to plateau, so each run yields a ten-point **colour-development curve**. 
 reach the same final absorbance yet differ in how quickly the colour forms and whether it keeps
 drifting at long times, so the whole curve, not its endpoint, is the response.
 
+.. _kg-split-plot-design:
+
 The incumbent chromogen works but is under review on cost and shelf-stability grounds. Five cheaper
 candidate analogs are screened against it. The categorical factor is therefore the compound
 identity, at six levels, a reference plus five single-substituent analogs of one scaffold:
@@ -55,8 +57,6 @@ identity, at six levels, a reference plus five single-substituent analogs of one
         - 4-(5-methyl-2-pyridylazo)benzene-1,3-diol
     *   - F
         - 4-(2-quinolylazo)benzene-1,3-diol
-
-.. _kg-split-plot-design:
 
 Four continuous process factors act alongside the compound. Two of them, the co-solvent fraction
 and the temperature, are slow to reset between runs (the co-solvent needs re-equilibration, the
@@ -348,6 +348,8 @@ A ten-point curve has ten correlated responses, so a separate regression per tim
 ignore that the points move together. A projection-to-latent-structures (PLS) model regresses all
 ten at once against the factors, using a few latent components that capture the shared movement.
 
+.. _kg-coding-schemes-for-a-categorical-factor:
+
 The factor block ``X`` has to be fully numeric, so the six-level compound is expanded into indicator
 columns, one per level: each run takes a single 1 in the column for its compound and 0 in the others.
 
@@ -409,8 +411,6 @@ columns, one per level: each run takes a single 1 in the column for its compound
         - 0
         - 0
         - 1
-
-.. _kg-coding-schemes-for-a-categorical-factor:
 
 .. _profile-coding-intro:
 
@@ -516,6 +516,8 @@ absent.
 Testing the compound-by-factor interactions for colour peak, using two models
 -----------------------------------------------------------------------------
 
+.. _kg-joint-f-test-of-a-categorical-interaction:
+
 Now we can ask how the co-solvent, the pH, or the temperature moves the colour for different
 compounds. Reducing each curve to its peak absorbance gives a single response, and two models are
 fitted to it: an analysis of variance and a PLS regression, both with explicit compound-by-factor
@@ -553,8 +555,6 @@ compound-by-co-solvent and compound-by-temperature (both :math:`F = 15`), each w
 :math:`p < 10^{-6}`.
 
 .. admonition:: An interaction term is a joint test of five coefficients
-
-    .. _kg-joint-f-test-of-a-categorical-interaction:
 
     Each of those interaction terms is not a single coefficient but five. Sum-to-zero coding gives
     each of the six compounds a departure from the average, and the sixth is fixed by the other five,

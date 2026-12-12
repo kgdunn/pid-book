@@ -87,6 +87,8 @@ minimum of :math:`0.625\,\sigma^2` at :math:`x = \pm 0.707`, and beyond :math:`x
 climbs steeply (already :math:`5.2\,\sigma^2` at :math:`x = 1.5`): a quantitative warning
 against extrapolation.
 
+.. _kg-scaled-prediction-variance:
+
 This and every figure in this subchapter is reproducible with `process_improve
 <https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``, which
 installs every optional extra). The designs on this page and on the :ref:`companion page
@@ -122,8 +124,6 @@ them in order. The prediction variance of the three-run quadratic design is a cl
     design points, dips to :math:`0.625\,\sigma^2` midway between them, and climbs steeply once
     :math:`x` leaves the design region :math:`[-1, +1]`. The shaded bands are the extrapolation
     zone, where predictions become rapidly less certain.
-
-.. _kg-scaled-prediction-variance:
 
 To *compare designs* we strip out two nuisance factors. We divide by the unknown
 :math:`\sigma^2` (a property of the process, not the design), and we multiply by the
@@ -588,6 +588,8 @@ recommend something you would never want to run. Look at both axes.
 Variance inflation factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-variance-inflation-factor:
+
 The correlation :math:`r` above is a *pairwise* measure. Its multivariate cousin, which asks how
 much a coefficient suffers from its entanglement with *all* the other terms at once, is the
 :index:`variance inflation factor <pair: variance inflation factor; experiments>` (VIF). For term
@@ -596,8 +598,6 @@ much a coefficient suffers from its entanglement with *all* the other terms at o
 .. math::
 
     \text{VIF}_j = \frac{1}{1 - R_j^2}
-
-.. _kg-variance-inflation-factor:
 
 where :math:`R_j^2` is the coefficient of determination from regressing column :math:`j` of the
 model matrix on all of the other columns. Equivalently, :math:`\text{VIF}_j` is the :math:`j`-th
