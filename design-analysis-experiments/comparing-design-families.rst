@@ -144,7 +144,8 @@ the library scores exactly this model and not the full second-order one:
 .. figure:: ../figures/doe/power-comparison-six-designs.png
     :align: center
     :width: 750px
-    :alt: power-comparison-six-designs.py
+    :source: doe/power-comparison-six-designs.py
+    :alt: Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for each of the four response-surface designs
 
     Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four
     response-surface designs on the five-factor model. Power broadly rises with the number of runs,
@@ -509,7 +510,8 @@ on the two scales:
 .. figure:: ../figures/doe/fds-plot-six-designs.png
     :align: center
     :width: 750px
-    :alt: fds-plot-six-designs.py
+    :source: doe/fds-plot-six-designs.py
+    :alt: Two panels of fraction-of-design-space curves for the four response-surface designs: prediction variance scaled by the run count on the left, unscaled on the right
 
     FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling
     by the run count lowers the small DSD's curve; in real :math:`\sigma^2` units the DSD curve is

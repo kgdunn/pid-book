@@ -30,8 +30,9 @@ inversion question is "which three measurements would give me a taste I have cho
 	:width: 600px
 	:align: center
 
-	The 30 cheeses in the raw data. The diagonal shows each variable's distribution; the off-diagonal
-	panels are the pairwise scatter plots with a least-squares line. The three inputs rise together,
+	The 30 cheeses in the raw data. The diagonal shows each variable's distribution; the panels
+	below it are the pairwise scatter plots, and the panels above it give the corresponding
+	correlation coefficients. The three inputs rise together,
 	and each rises with Taste. It is these correlations that give the inverted model room to return
 	more than one set of inputs for a target taste.
 

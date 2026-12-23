@@ -51,7 +51,7 @@ where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of t
 	.. math::
 		T^2_{A=2, 0.95} = \dfrac{t^2_{1}}{s^2_1} + \dfrac{t^2_{2}}{s^2_2}
 
-	On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs :math:`t_b` scatterplots of the scores. Points inside this elliptical region are within the 95% confidence limit for |T2|.
+	On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs :math:`t_b` scatterplots of the scores. For a model with two components, points inside this elliptical region are below the 95% limit for |T2|. For a model with more components, the ellipse judges only the two scores that are plotted.
 
 *	The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line.
 

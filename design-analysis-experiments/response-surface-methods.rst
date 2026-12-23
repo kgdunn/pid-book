@@ -774,7 +774,7 @@ practice.
     :widths: 22 20 32 18
 
     *   - Factors :math:`k`
-        - Edge points
+        - Non-centre runs
         - Centre points (typical)
         - Total runs
     *   - 3

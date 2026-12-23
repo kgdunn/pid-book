@@ -53,7 +53,7 @@ Projectivity
 
 A final observation for this section is how fractional factorials will collapse down to a full factorial under certain conditions.
 
-Consider the diagram here, where a half fraction in factors **A**, **B** and **C** was run (4 experiments) at the closed points.
+Consider the diagram here, where a half fraction in factors **A**, **B** and **C** was run (4 experiments) at the closed points. Note that the markers are reversed from the figure of the :ref:`half fraction <DOE-half-fractions>`, where the open points were the runs; with the axes pointing as in that figure, the closed points here are the complementary half fraction, **C = -AB**.
 
 .. image:: ../../figures/doe/projectivity-of-a-half-fraction-in-3-factors.png
 	:align: right

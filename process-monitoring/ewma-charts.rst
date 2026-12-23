@@ -20,7 +20,7 @@ As a stepping stone to the EWMA chart, consider first the simple :index:`moving 
 	:width: 800px
 	:align: left
 	:scale: 50
-	:alt: fake width
+	:alt: A sequence of raw values with overlapping windows of five; each window gives one moving average and is one sample later than the window before it
 
 The MA chart plots values of :math:`\overline{x}_t`, calculated from groups of size :math:`n`, using equal weight for each of the :math:`n` most recent raw data.
 

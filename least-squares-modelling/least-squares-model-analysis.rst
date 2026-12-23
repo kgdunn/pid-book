@@ -797,9 +797,9 @@ We might expect the error is related to the average size of the residuals. After
 	:width: 900px
 	:align: center
 	:scale: 65
-	:alt: Histogram of residuals centered at zero and roughly normally distributed
+	:alt: Histogram of residuals centered at zero, beside a normal q-q plot of the same residuals
 
-A typical histogram of the residuals looks as shown here: it is always centered around zero, and appears to be normally distributed. So we could expect to write our prediction error as :math:`\hat{y}_\text{new} = \left(b_0 + b_1 x_\text{new}\right) \pm c \cdot S_E`, where :math:`c` is the number of standard deviations around the average residual, for example we could have set :math:`c=2`, approximating the 95% confidence limit.
+A typical histogram of the residuals is shown here. The residuals of a model with an intercept always average zero; whether they are normally distributed has to be checked, for example with the q-q plot in the right panel. So we could expect to write our prediction error as :math:`\hat{y}_\text{new} = \left(b_0 + b_1 x_\text{new}\right) \pm c \cdot S_E`, where :math:`c` is the number of standard deviations around the average residual, for example we could have set :math:`c=2`, approximating the 95% confidence limit.
 
 But there is something wrong with that error estimate. It says that our prediction error is constant at any value of :math:`x_i`, even at values far outside the range where we built the model. This is a naive estimate of the prediction error. We have forgotten that coefficients :math:`b_0` and :math:`b_1` have error, and that error must be propagated into :math:`\hat{y}_\text{new}`.
 

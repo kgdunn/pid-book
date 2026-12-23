@@ -184,8 +184,9 @@ and :math:`a_3 = 0.0`.
 	:width: 900px
 	:alt: mixture-design.svg
 
-	A three-ingredient simplex (left) and a constrained sub-region (right), where the shaded area
-	is infeasible. A D-optimal algorithm places the runs within the remaining region. The example
+	The simplex of three ingredients drawn as a plane inside the cube of three ordinary factors
+	(left), and the same simplex seen face on (right). The shaded area, labelled "Constrained
+	region" in the figure, is infeasible. A D-optimal algorithm places the runs within the remaining region. The example
 	finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 	ruling out combinations that are too acidic.
 

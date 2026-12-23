@@ -77,7 +77,7 @@ The computer screenshot shows the monitoring system, called Caster SOS (Stable O
 	:width: 900px
 	:align: center
 	:scale: 70
-	:alt: fake width
+	:alt: Screenshot of the Caster SOS operator screen: two stability-index charts with warning and action limits above a display of the mould level and a grid of numbered readings
 
 The economics of monitoring charts cannot be overstated. The ArcelorMittal example above was introduced around 1997. The calculations required by this system are complex - however the computer systems performs them in near real-time, allowing the operators to take corrective action within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with permission of Dr. John MacGregor*).
 
@@ -85,7 +85,7 @@ The economics of monitoring charts cannot be overstated. The ArcelorMittal examp
 	:width: 750px
 	:align: left
 	:scale: 80
-	:alt: fake width
+	:alt: Breakouts per year from 1988 to 2006: between 8 and 23 a year before multivariate monitoring began in 1997, and 9 or fewer a year from then on
 
 The economic savings and increased productivity is in the millions of dollars per year, as each breakout costs around $200,000 to $500,000 due to process shutdowns and/or equipment damage.
 
