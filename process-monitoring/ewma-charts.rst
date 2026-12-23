@@ -7,9 +7,9 @@ EWMA charts
 	see: exponentially weighted moving average; EWMA
 	pair: EWMA; process monitoring
 
-The two previous charts highlight 2 extremes of monitoring charts. On the one hand, a Shewhart chart assumes each subgroup sample is independent (unrelated) to the next - implying there is no "memory" in the chart. On the other hand, a CUSUM chart has an infinite memory, all the way back to the time the chart was started or reset at :math:`t=0` (see the :ref:`equation in the prior section <monitoring_eqn_CUSUM-derivation>`).
+The two previous charts highlight 2 extremes of monitoring charts. On the one hand, each point on a Shewhart chart is calculated from the current subgroup alone: the chart has no "memory" of earlier points. On the other hand, a CUSUM chart has an infinite memory, all the way back to the time the chart was started or reset at :math:`t=0` (see the :ref:`equation in the prior section <monitoring_eqn_CUSUM-derivation>`). The limits of all three charts in this chapter are derived for independent observations.
 
-We will see that the EWMA (exponentially weighted moving average) chart spans these two extremes through a single adjustable weight, :math:`\lambda`, chosen between 0 and 1. As :math:`\lambda \rightarrow 1`, the EWMA chart behaves more as a Shewhart chart, giving only weight to the most recent observation. As :math:`\lambda \rightarrow 0`, the EWMA chart starts to have an infinite memory, like a CUSUM chart. Depending on the weight :math:`\lambda`, the user can pick where between these two extremes to operate. The rest of this section derives the chart, shows how :math:`\lambda` sets the weight given to past data, and gives the control limits.
+We will see that the EWMA (exponentially weighted moving average) chart spans these two extremes through a single adjustable weight, :math:`\lambda`, chosen between 0 and 1. As :math:`\lambda \rightarrow 1`, the EWMA chart behaves more as a Shewhart chart, giving only weight to the most recent observation. As :math:`\lambda \rightarrow 0`, the EWMA gives nearly equal weight to all past observations, as a CUSUM chart does. Depending on the weight :math:`\lambda`, the user can pick where between these two extremes to operate. The rest of this section derives the chart, shows how :math:`\lambda` sets the weight given to past data, and gives the control limits.
 
 From the moving average to the EWMA
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -48,16 +48,16 @@ So putting into equation form that "an estimate of that incoming value, is given
 
 To start the EWMA sequence we define the value for :math:`\hat{x}_0 = T` and :math:`\hat{x}_1 = \lambda x_1 + T \left(1-\lambda \right)`. A worked example is given further on in this section.
 
-The last line in the equation group above shows that a 1-step-ahead prediction for :math:`x` at time :math:`t+1` is a weighted sum of two components: the current measured value, :math:`x_t`, and secondly the predicted value, :math:`\hat{x}_t`, with the weights summing up to 1. This gives a way to experimentally find a suitable :math:`\lambda` value from historical data: adjust it up and down until the differences between :math:`\hat{x}_{t+1}` and the actual measured values of :math:`x_{t+1}` are small.
+The first line in the equation group above shows that the estimate at time :math:`t` is a weighted sum of two components: the current measured value, :math:`x_t`, and secondly the prior estimate, :math:`\hat{x}_{t-1}`, with the weights summing up to 1. Because :math:`\hat{x}_t` also serves as the forecast of the next measurement, this gives a way to experimentally find a suitable :math:`\lambda` value from historical data: adjust it up and down until the differences between :math:`\hat{x}_{t}` and the actual measured values of :math:`x_{t+1}` are small.
 
 To see why :math:`\hat{x}_{t}` represents historical data, you can recursively substitute and show that:
 
 .. math::
 
-	\hat{x}_{t+1} &= \sum_{i=0}^{i=t}{w_i x_i} = w_0x_0 + w_1x_1 + w_2x_2 + \ldots \\
+	\hat{x}_{t} &= \sum_{i=0}^{i=t}{w_i x_i} = w_0x_0 + w_1x_1 + w_2x_2 + \ldots \\
 	\text{where the weights are:} \qquad w_i &= \lambda (1-\lambda)^{t-i}
 
-which emphasizes that the prediction is a just a weighted sum of the raw measurements, with weights declining in time.
+which emphasizes that the estimate is just a weighted sum of the raw measurements, with weights declining in time.
 
 As a small example, take :math:`\lambda=0.5` and :math:`t=7`. The weight on each of the eight measurements :math:`x_0` to :math:`x_7` is :math:`w_i = \lambda(1-\lambda)^{t-i} = 0.5 \times 0.5^{\,7-i}`, so each weight is half the next more recent one:
 
@@ -88,30 +88,13 @@ The code here shows one way of calculating the EWMA values for a vector of data.
 	# Try using this function now. It reproduces the
 	# worked-example table at the end of this section:
 	x = np.array([200, 210, 190, 190, 190, 190])
-	ewma(x, lam=0.3, target=200)
-
-.. code-block:: r
-
-	ewma <- function(x, lambda, target=x[1]){
-	    N <- length(x)
-	    y <- numeric(N)
-	    previous <- target
-	    for (k in 1:N){
-	        y[k] = lambda*x[k] + (1 - lambda)*previous
-	        previous = y[k]
-	    }
-	return(y)
-	}
-
-	# Try using this function now. It reproduces the
-	# worked-example table at the end of this section:
-	x <- c(200, 210, 190, 190, 190, 190)
-	ewma(x, lambda = 0.3, target = 200)
+	print(ewma(x, lam=0.3, target=200).round(1))
+	# [200.  203.  199.1 196.4 194.5 193.1]
 
 The EWMA weights
 ~~~~~~~~~~~~~~~~~
 
-The next figure compares the weights each chart gives to past observations, for the four charts studied so far. There are 12 data points used in the example, so the CUSUM 'weight' is one twelfth, or :math:`\approx 0.0833`, spread equally over all points. The EWMA weights (here with :math:`\lambda=0.4`) decay geometrically, while the Shewhart chart places all its weight on the single most recent point. The figure makes concrete the trade-off previewed at the start of this section: :math:`\lambda` slides the EWMA between the Shewhart and CUSUM extremes.
+The next figure compares the weights each chart gives to past observations, for the four charts studied so far. There are 12 data points used in the example, so the CUSUM 'weight' is drawn as one twelfth, or :math:`\approx 0.0833`, spread equally over all points. The CUSUM itself is a sum in which every deviation has a weight of 1; the weights are scaled here to add up to 1, so the four charts can be compared. The EWMA weights (here with :math:`\lambda=0.4`) decay geometrically, while the Shewhart chart places all its weight on the single most recent point. The figure makes concrete the trade-off previewed at the start of this section: :math:`\lambda` slides the EWMA between the Shewhart and CUSUM extremes.
 
 .. code-block:: python
 
@@ -140,7 +123,7 @@ The next figure compares the weights each chart gives to past observations, for 
 	fig.show()
 
 .. image:: ../figures/monitoring/explain-weights-for-process-monitoring.png
-	:alt: ../figures/monitoring/explain-weights-for-process-monitoring.R
+	:alt: ../figures/monitoring/shewhart_capability_figures.py
 	:width: 900px
 	:align: center
 	:scale: 65
@@ -168,9 +151,9 @@ The next plot shows visually what happens as the weight of :math:`\lambda` is ch
 
 The first chart is the raw data and also a Shewhart chart with subgroup size of 1; the control limits are at :math:`\pm 3` times the standard deviation, so at 11.0 and 29.0 units. This control chart barely picks up the shift, as was explained in a :ref:`prior section <monitoring_shewart_chart_slugishness>`.
 
-The second, third and fourth charts are EWMA charts with different values of :math:`\lambda`; the line is the value on the left-hand side of equation :eq:`ewma-derivation-2`, in other words it is :math:`\hat{x}_{t+1}`, the EWMA value at time :math:`t`. We see that as :math:`\lambda` decreases, the charts are smoother, since the averaging effect is greater: more and more weight is given to the history, :math:`\hat{x}_{t}`, and less weight to the current data point, :math:`x_t`. The control limits also become narrower as :math:`\lambda` decreases: the half-width in equation :eq:`ewma-limits` above is proportional to :math:`\sqrt{\lambda/(2-\lambda)}`, which shrinks as :math:`\lambda \rightarrow 0`.
+The second, third and fourth charts are EWMA charts with different values of :math:`\lambda`; the line is the value on the left-hand side of equation :eq:`ewma-derivation-2`, in other words it is :math:`\hat{x}_{t}`, the EWMA value at time :math:`t`. We see that as :math:`\lambda` decreases, the charts are smoother, since the averaging effect is greater: more and more weight is given to the history, :math:`\hat{x}_{t}`, and less weight to the current data point, :math:`x_t`. The control limits also become narrower as :math:`\lambda` decreases: the half-width in equation :eq:`ewma-limits` above is proportional to :math:`\sqrt{\lambda/(2-\lambda)}`, which shrinks as :math:`\lambda \rightarrow 0`.
 
-The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`the ideal chart <monitoring_CUSUM_charts>` for picking up such an abrupt shift in the level.
+The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`well suited <monitoring_CUSUM_charts>` to picking up a small, sustained shift in the level such as this one.
 
 .. code-block:: python
 
@@ -204,7 +187,7 @@ The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`the
 	:align: center
 	:scale: 80
 
-An interesting implementation can be to show both the Shewhart and EWMA plot on the same chart, with both sets of limits. The EWMA value plotted is actually the one-step ahead prediction of the next :math:`x`-value, which can be informative for slow-moving processes.
+An interesting implementation can be to show both the Shewhart and EWMA plot on the same chart, with both sets of limits. The EWMA value plotted, :math:`\hat{x}_t`, also serves as the one-step ahead prediction of the next :math:`x`-value, which can be informative for slow-moving processes.
 
 .. EWMA can detect both changes in level and changes in variance
 .. TODO: After introducing concept, show why Shewhart fails with heavy autocorr. Have to increase Shewhart N, or widen the limits.

@@ -21,19 +21,14 @@ mineral density. The negative correlation is just as clear, yet neither variable
 both change with a third variable that is not on the plot, the person's age. Such a hidden third
 variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter
 plot shows the association between two variables; it cannot, on its own, tell you whether that
-association is causal. Establishing causality requires deliberately changing one variable and
-observing the response, which is the subject of the chapter on
+association is causal. The most reliable way to establish causality is to deliberately change one
+variable, in randomized order, and observe the response, which is the subject of the chapter on
 :ref:`designed experiments <SECTION-design-analysis-experiments>`.
 
 This source code generates similar, but not identical, figures to those shown here in the text.
 
 .. literalinclude:: /data-visualization/gists/scatter-plot-example.py
 	:language: python
-
-The equivalent code in R:
-
-.. literalinclude:: /data-visualization/gists/scatter-plot-example.R
-	:language: r
 
 Strive for graphical excellence by doing the following:
 
@@ -54,13 +49,13 @@ You will see this in industrial settings as well. The next time you go into an i
 Further improvements can be made to your scatter plots. For example, extend the frames only as far as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where appropriate:
 
 	.. image:: ../figures/visualization/scatterplot-figures-with-regression-lines.png
-		:scale: 75
+		:scale: 30
 
 You can add box plots and histograms to the side of the axes to aid interpretation:
 
 	.. image:: ../figures/visualization/scatterplot-with-histograms-updated.png
-		:scale: 42
-		:align: right
+		:scale: 80
+		:align: center
 		:width: 900px
 		:alt: fake width
 

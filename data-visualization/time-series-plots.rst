@@ -57,7 +57,10 @@ Here are some tips for effective time-series plots:
 	other packages. The results are clearer to interpret: variables "Type A" and "Type B" move up
 	and down together, while variable "Type C" moves in the opposite direction. Note how the
 	*y*-axis for "Type C" is rescaled to start from its minimum value, rather than a value of zero.
-	Use tight limits on the *y*-axis, so that the vertical space is used to show the data.
+	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Each
+	trajectory has its own axis here because the reader compares the shape and timing of the
+	trajectories; when the reader must compare magnitudes between panels, give the panels the same
+	limits.
 
 	.. image:: ../figures/visualization/three_correlated_variables_-_better.png
 

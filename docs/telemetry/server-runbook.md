@@ -1,7 +1,8 @@
 # Server-side runbook
 
-Everything that runs on the production server (`139.162.148.246`,
-Hetzner) to make the telemetry layer work end to end. Read this if
+Everything that runs on the production server (`178.104.167.195`,
+Hetzner, since 2026-11-22; before that the site ran on Apache at
+`139.162.148.246`, Linode) to make the telemetry layer work end to end. Read this if
 you are setting up a new server, troubleshooting why
 `/_stats/sparklines.json` is stale, or porting the pipeline to a
 different host.
@@ -49,6 +50,23 @@ your install differs.
 
 /etc/cron.d/pid-book-stats    # nightly cron entry
 ```
+
+On the Hetzner host the site root is `/home/deploy/learnche/site`, owned by
+the `deploy` user. `/var/www/learnche.org` is a symlink to it, so every path
+in this runbook and every default in `scripts/server/` works unchanged.
+
+CI deploys with its own SSH key, limited on the server to rsync into the site
+root. Its line in `/home/deploy/.ssh/authorized_keys` is:
+
+```
+restrict,command="/usr/bin/rrsync -wo /home/deploy/learnche/site" ssh-ed25519 AAAA... pid-book-deploy
+```
+
+`rrsync` reads the remote path `/pid/` in `build-deploy.yml` as relative to
+that root. The repository secrets are `LEARNCHE_SSH_KEY` (the private key),
+`LEARNCHE_SSH_USER` (`deploy`) and `LEARNCHE_KNOWN_HOSTS` (the host's
+`ssh-keyscan` line); the repository variable `LEARNCHE_DEPLOY_HOST`
+overrides the host address.
 
 The git checkout at `/opt/pid-book` exists so the server uses the
 **same** scripts that ship in the repo. To update the scripts:
@@ -153,12 +171,13 @@ learnche.org {
 
     # Per-host access log. JSON encoder is the default; we keep it.
     # Retention must be ≥ the sparkline window (default 365 days; see
-    # sparklines.conf.example). 400 days = 365 + ~5 weeks of slack.
+    # sparklines.conf.example). 1825 days matches the 5 years the Apache
+    # server kept.
     log {
         output file /var/log/caddy/learnche.org.access.log {
             roll_size 50MiB
-            roll_keep 400
-            roll_keep_for 400d
+            roll_keep 2000
+            roll_keep_for 1825d
         }
         format json
     }
@@ -171,9 +190,30 @@ Key points:
   pipeline depends on this; if you ever switch to a `transform` /
   `console` formatter, update `caddy-json-to-combined.py` or set the
   Caddyfile back to `json`.
-* **`roll_size` / `roll_keep` / `roll_keep_for`** — Caddy rotates the
-  log itself. The 400-day retention is ≥ the 365-day sparkline window
-  with ~5 weeks of slack. Increase if you want longer history.
+* **`roll_size` / `roll_keep` / `roll_keep_for`**: Caddy rotates the
+  log itself. 1825 days matches the 5 years (`rotate 1825`) the Apache
+  server kept, and is longer than the 365-day sparkline window. Logs
+  dropped at rotation cannot be recovered.
+* **Real client IPs behind Cloudflare.** learnche.org is proxied by
+  Cloudflare, so the peer Caddy sees is a Cloudflare edge address. Caddy
+  records the visitor in the log's `client_ip` field only when it trusts
+  the Cloudflare ranges, set once in the global options block at the top
+  of the Caddyfile:
+
+  ```caddyfile
+  {
+      servers {
+          trusted_proxies static <ranges from https://www.cloudflare.com/ips-v4 and ips-v6>
+          client_ip_headers Cf-Connecting-Ip
+      }
+  }
+  ```
+
+  `build-sparklines.py` and `caddy-json-to-combined.py` read `client_ip`
+  first and fall back to `remote_ip`. Without the block every visitor
+  looks like one of a few Cloudflare addresses and the sparkline dedup
+  undercounts, as it did on Apache before 2026-05-24. Refresh the ranges
+  when Cloudflare updates its list.
 * **`/_stats/*` handle** — same-origin under `learnche.org` so the
   sidebar `fetch("/_stats/sparklines.json")` does not need CORS
   headers. The 1-hour cache is the staleness budget for browser
@@ -232,9 +272,13 @@ occasionally — Cloudflare updates the list every few months.
 
 **Log rotation.** Debian's default `/etc/logrotate.d/apache2` ships
 with `rotate 4`, which keeps only **4 days** of history for busy
-vhosts. With a 365-day sparkline window, that's catastrophic — the
-script reads 4 days of recent data and silently shows almost nothing.
-For 5 years of history bump it to **`rotate 1825`**:
+vhosts. With a 365-day sparkline window, the script then reads 4 days of
+recent data and silently shows almost nothing. This is not hypothetical:
+it is what ran on learnche.org until 2026-05-26, and it is why the
+readership archive now starts in late May 2026 with nothing usable from
+Feb 2022 onward. Deleted logs cannot be recovered, so fix this **before**
+you start relying on the window. For 5 years of history bump it to
+**`rotate 1825`**:
 
 ```sh
 sudo sed -i 's/^\s*rotate 4$/    rotate 1825/' /etc/logrotate.d/apache2
@@ -327,9 +371,17 @@ European pre-dawn).
 `sparklines.conf` instead, so the two halves cannot drift apart. The
 pre-migration Apache server logs the learnche.org vhost to
 `/var/www/logs/learnche.org/access.log*`; the post-migration Caddy box
-will use `/var/log/caddy/learnche.org.access.log*`. The shipped
+will use `/var/log/caddy/learnche.org.access*`. The shipped
 `sparklines.conf.example` lists both, so the same config works across the
 move.
+
+The Caddy pattern deliberately does not end in `.log*`. Caddy rolls the
+log at `roll_size` (50 MiB, about one day of traffic) to
+`learnche.org.access-<timestamp>-size.log.gz`, which
+`learnche.org.access.log*` does not match. With that narrower pattern the
+pipeline reads only the live file, and every day before the last roll
+shows zero reads. This happened from 22 to 27 November 2026, and the
+daily health check described in `operations.md` exists to catch it.
 
 To run once immediately and verify:
 
@@ -408,7 +460,9 @@ is stdlib-only Python. Algorithm:
    * UAs matching the bot list (`/etc/pid-book/bots.txt` or fallback),
    * paths matching `STATIC_EXTS`,
    * paths outside `/pid/`,
-   * timestamps outside the 365-day window.
+   * timestamps outside the window, which runs 365 days back from the
+     last complete day. The current day is excluded via `lag_days`
+     (default 1) so no partial bucket is ever published.
 4. For each surviving hit, normalise the URL to a Sphinx pagename
    via `normalise_pagename` (rules documented in
    [`sparklines-schema.md`](sparklines-schema.md)).
@@ -533,7 +587,7 @@ python3 -m json.tool /tmp/sparklines.json | head -40
 
 If the output looks empty:
 
-* Are the log globs matching? Add `--logs '/var/log/caddy/learnche.org.access.log*'`
+* Are the log globs matching? Add `--logs '/var/log/caddy/learnche.org.access*'`
   explicitly.
 * Are all hits being dropped as bots? Try `--bot-list /dev/null` for
   a one-shot run that uses the fallback list — if that helps,
@@ -578,7 +632,6 @@ E.g. reprocess a historical range:
 | Component | Where it runs | Cadence |
 |---|---|---|
 | `make html` (Sphinx) | GitHub Actions runner | every push/PR |
-| ECharts curl fetch | GitHub Actions runner | every non-PR push |
 | rsync deploy | GitHub Actions runner | every non-PR push |
 | GoatCounter pixel | reader's browser | every page load |
 | Search-event hook | reader's browser | every keystroke (debounced) |

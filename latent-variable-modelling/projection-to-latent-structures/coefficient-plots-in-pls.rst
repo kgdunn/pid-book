@@ -40,12 +40,12 @@ From this derivation we see these regression coefficients are a function of *all
 In the example below there were :math:`A=6` components, and :math:`K=14` and :math:`M=5`. Investigating all 6 of the  :math:`\mathbf{r:c}` vectors is informative, but the coefficient plot provides an efficient way to understand how the |X| variables are related to this particular |Y| variable across all the components in the model.
 
 .. figure:: ../../figures/pls/coefficient-plot-LDPE-A-is-6.png
-	:alt:	../../figures/pls/coefficient-plot-LDPE.R
+	:alt: Regression coefficients of the fourteen X-variables for conversion, sorted and coloured by sign
 	:scale: 70%
 	:width: 900px
 	:align: center
 
-In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and ``Press`` variables are all related to conversion, the |y| variable. This does not imply a cause and effect relationships, rather it just shows they are strongly correlated.
+In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and ``Press`` variables are all related to conversion, the |y| variable. This does not imply cause and effect. A coefficient shows how the model's prediction of conversion changes with that variable when the other variables are held fixed. With correlated |X|-variables it can differ in size, and even in sign, from the simple correlation between that variable and conversion: ``Tin`` has the largest coefficient in the plot, yet its simple correlation with conversion is the weakest of these eight variables.
 
 .. The coefficient plots from PLS-DA models (:ref:`supervised classification <LVM-supervised-classification-PLSDA>`) can be particularly informative if there are many components. It shows which variables in |X| are important in discriminating (predicting) the particular class. To see this, one plots the coefficients from the relevant class column in :math:`\beta`.
 
@@ -53,4 +53,4 @@ In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, 
 
 .. YOU NEED AN EXAMPLE HERE. I can find several contradicting examples; eg. Kamyr digester case study, where Y = YKappa; 4 components by cross; not all the variables in PC 3 and 4 match up with the coefficient plot's expectation.
 
-.. Variable importance to projection (VIP): See: https://dx.doi.org/10.1137/0905052 - this paper has no mention of VIP (despite what ProSensus software says)
+.. Variable importance in projection (VIP), if it is added here: cite Wold, Johansson and Cocchi, "PLS: partial least squares projections to latent structures", in H. Kubinyi (ed.), 3D QSAR in Drug Design: Theory, Methods and Applications, ESCOM, Leiden, 1993, pp. 523-550, where VIP was proposed; Chong and Jun (2005), https://doi.org/10.1016/j.chemolab.2004.12.011, compare it with other variable-selection methods. Not https://doi.org/10.1137/0905052 (Wold, Ruhe, Wold and Dunn, 1984), which does not mention VIP. process_improve provides PLS.vip(), so an example can be computed.

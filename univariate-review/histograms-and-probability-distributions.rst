@@ -10,7 +10,7 @@ Histograms and probability distributions
 
 The :ref:`previous section <univariate-about-variability>` has hopefully convinced you that variation in a process is inevitable. This section aims to show how we can visualize and quantify any variability in a recorded vector of data.
 
-A histogram is a summary of the variation in a measured variable. It shows the *number* of samples that occur in a *category*: this is called a **frequency distribution**. For example: number of children born, categorized against their birth gender: male or female.
+A **frequency distribution** is a summary of the variation in a measured variable. It shows the *number* of samples that occur in a *category*. For example: number of children born, categorized against the sex recorded at birth: male or female.
 
 .. image:: ../figures/univariate/histogram-children-by-gender.png
 	:scale: 35
@@ -20,7 +20,7 @@ A histogram is a summary of the variation in a measured variable. It shows the *
 
 The raw data in the above example was a vector that consisted of 2739 text entries, with 1420 of them as ``Male`` and 1319 of them as ``Female``. In this case ``Female`` and ``Male`` represent the two categories.
 
-Histograms make sense for :index:`categorical variables <single: categorical variable>`, but a histogram can also be derived from a :index:`continuous variable`. Here is an example showing the mass of cartons of 1 kg of flour. The continuous variable, mass, is divided into equal-size :index:`bins <single: bin, in a histogram>` that cover the range of the available data.  Notice how the packaging system has to overfill each carton so that the vast majority of packages weigh over 1 kg (what is the average package mass?). If the variability in the packaging system could be reduced - the spread of the data made narrower - then the histogram can be shifted to the left, thereby reducing overfill.
+A bar plot shows the frequency distribution of a :index:`categorical variable <single: categorical variable>`; for a :index:`continuous variable` the same idea gives a histogram, after dividing the range into bins. Here is an example showing the mass of cartons of 1 kg of flour. The continuous variable, mass, is divided into equal-size :index:`bins <single: bin, in a histogram>` that cover the range of the available data.  Notice how the packaging system has to overfill each carton so that the vast majority of packages weigh over 1 kg (what is the average package mass?). If the variability in the packaging system could be reduced - the spread of the data made narrower - then the histogram can be shifted to the left, thereby reducing overfill.
 
 .. image:: ../figures/univariate/histogram-package-mass.png
 	:scale: 50
@@ -30,9 +30,6 @@ Histograms make sense for :index:`categorical variables <single: categorical var
 
 .. literalinclude:: /univariate-review/gists/histogram-normal-distribution.py
 	:language: python
-
-.. literalinclude:: /univariate-review/gists/histogram-normal-distribution.R
-	:language: r
 
 Try creating a fictitious histogram for each of the following situations:
 
@@ -66,7 +63,7 @@ Steps to creating a frequency distribution, illustrated with 4 examples, labelle
 	#.	Decide on a resolution for the measurement axis:
 
 		A.	acceptable/unacceptable (1/0) code for the metal's appearance
-		B.	use a scale from 1 to 4 that grades the metal's appearance
+		B.	use a scale from 1 to 4 that grades the number of defects: none, low, medium, high
 		C.	batch yield is measured in 1% increments, reported either as 78, 79, 80, 81%, *etc*.
 		D.	temperature is measured to a 0.05 K precision, but we can report the values in bins of 5K
 
@@ -79,17 +76,28 @@ Steps to creating a frequency distribution, illustrated with 4 examples, labelle
 
 	#.	Plot the number of observations in category as a bar plot. If you plot the number of observations divided by the total number of observations, :math:`N`, then you are plotting the **relative frequency**.
 
-.. TODO: show the above plots
+The four cases are shown below. Notice how the resolution chosen in step 2 sets what the
+plot can show: A has two bars and can only report a proportion, B has four ordered grades,
+C is quantized to whole percentages so each bar is one distinct yield value, and D is a
+continuous measurement that only becomes a distribution once it is collected into bins.
+
+.. image:: ../figures/univariate/frequency-distribution-four-cases.png
+	:alt:	../figures/univariate/histogram_chapter_figures.py
+	:scale: 20
+	:align: center
+
+.. literalinclude:: ../figures/univariate/frequency-distribution-four-cases.py
+	:language: python
 
 .. index::
 	single: frequency, relative
 
-A :index:`relative frequency`, also called :index:`density`, is sometimes preferred:
+A :index:`relative frequency` (the count divided by :math:`N`) is sometimes preferred:
 
 -	we do not need to report the total number of observations, :math:`N`
 -	it can be compared to other distributions
 -	if :math:`N` is large enough, then the relative frequency histogram starts to resemble the population's distribution
--	the area under the histogram is equal to 1, and related to probability
+-	dividing the relative frequency by the bin width gives the :index:`density`: the area under a density histogram is equal to 1, which is what relates it to probability
 
 .. image:: ../figures/univariate/frequency-histogram.png
 	:scale: 60
@@ -98,7 +106,3 @@ A :index:`relative frequency`, also called :index:`density`, is sometimes prefer
 
 .. literalinclude:: /univariate-review/gists/histogram-area.py
 	:language: python
-
-
-.. literalinclude:: /univariate-review/gists/histogram-area.R
-	:language: r

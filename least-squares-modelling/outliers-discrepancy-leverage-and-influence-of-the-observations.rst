@@ -17,7 +17,7 @@ Background
 	:align: center
 	:alt: Three least squares models showing a discrepant point, an influential point, and a high-leverage point
 
-A discrepancy is a data point that is unusual *in the context of the least squares model*, as shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the square point is not unusual. But it is unusual in the context of the least squares model. When that square point is removed, the updated least squares line (dashed line) is obtained. This square point clearly has little influence on the model, even though it is discrepant.
+A discrepancy is a data point that is unusual *in the context of the least squares model*, as shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the square point is not unusual. But it is unusual in the context of the least squares model. When that square point is removed, the updated least squares line (dashed line) is obtained. The line changes only slightly when this square point is removed, even though the point is discrepant.
 
 The discrepant square point in model B has much more influence on the model. Given that the objective function aims to minimize the sum of squares of the deviations, it is not surprising that the slope is pulled towards this discrepant point. Removing that point gives a different dashed-line estimate of the slope and intercept.
 
@@ -60,7 +60,7 @@ Discrepancy can be measured by the residual distance. However the residual is no
 
 .. _LS-studentized-residuals:
 
-Where :math:`e_i` is the residual for the :math:`i^\text{th}` point, as usual, but :math:`S_{E(-i)}` is the standard error of the model when deleting the :math:`i^\text{th}` point and refitting the model. This studentized residual accounts for the fact that high leverage observations pull the model towards themselves. In practice the model is not recalculated by omitting each point one at a time, rather there are shortcut formula that implement this efficiently. Use the ``rstudent(lm(y~x))`` function in R to compute the :index:`studentized residuals` from a given model.
+Where :math:`e_i` is the residual for the :math:`i^\text{th}` point, as usual, but :math:`S_{E(-i)}` is the standard error of the model when deleting the :math:`i^\text{th}` point and refitting the model. This studentized residual accounts for the fact that high leverage observations pull the model towards themselves. In practice the model is not recalculated by omitting each point one at a time, rather there are shortcut formula that implement this efficiently. The code for the :ref:`influence plot <LS-influence-plot>` computes the :index:`studentized residuals` of a given model with ``statsmodels``.
 
 	.. image:: ../figures/least-squares/studentized-residuals.png
 		:width: 900px
@@ -73,7 +73,7 @@ This figure illustrates how the square point in model A and B is highly discrepa
 Influence
 ~~~~~~~~~~~~~~
 
-The :index:`influence <pair: influence; least squares>` of each data point can be quantified by seeing how much the model changes when we omit that data point. The influence of a point is a combination its leverage and its discrepancy. In model A, the square point had large discrepancy but low leverage, so its influence on the model parameters (slope and intercept) was small. For model C, the square point had high leverage, but low discrepancy, so again the change in the slope and intercept of the model was small. However model B had both large discrepancy and high leverage, so its influence is large.
+The :index:`influence <pair: influence; least squares>` of each data point can be quantified by seeing how much the model changes when we omit that data point. The influence of a point is a combination its leverage and its discrepancy. In model A, the square point had large discrepancy but low leverage, so its influence on the model parameters (slope and intercept) was much smaller than in model B. For model C, the square point had high leverage, but low discrepancy, so again the change in the slope and intercept of the model was small. However model B had both large discrepancy and high leverage, so its influence is large.
 
 .. index::
 	single: Cook's D-statistic
@@ -87,9 +87,9 @@ One measure is called *Cook's statistic*, usually called :math:`D_i`, and often 
 
 		D_i = \dfrac{e_i^2}{k \times S_E^2} \times \dfrac{h_i}{\left(1-h_i\right)^2}
 
-where :math:`S_E^2 = \dfrac{\sum{e_i^2}}{n-k}` is the mean square error of the model, and :math:`k` is the number of parameters estimated (2 for a straight line). The first factor grows with the size of the residual (the discrepancy), and the second factor grows with the leverage, so it is easy to see here now why influence is the product of discrepancy and leverage. This is the formula implemented by R's ``cooks.distance(model)`` and by ``statsmodels`` in Python.
+where :math:`S_E^2 = \dfrac{\sum{e_i^2}}{n-k}` is the mean square error of the model, and :math:`k` is the number of parameters estimated (2 for a straight line). The first factor grows with the size of the residual (the discrepancy), and the second factor grows with the leverage, so it is easy to see here now why influence is the product of discrepancy and leverage. This is the formula implemented by ``statsmodels`` and by the ``OLS`` class of ``process_improve``.
 
-The values of :math:`D_i` are conveniently calculated in R using the ``cooks.distance(model)`` function. The results for the 3 models are shown. Interestingly for model C there is a point with even higher influence than the square point. Can you locate that point in the least squares plot?
+The values of :math:`D_i` are conveniently calculated by software, as the :ref:`code below <LS-outlier-diagnostics-python>` shows. The results for the 3 models are shown. The dashed line is a rule-of-thumb cut-off at :math:`4/(n-k)`. The square point of model A lies above it, even though its influence is far smaller than that of the square point in model B. Interestingly for model C there is a point with even higher influence than the square point. Can you locate that point in the least squares plot?
 
 	.. image:: ../figures/least-squares/cooks-distance.png
 		:width: 900px
@@ -107,8 +107,11 @@ the formulas yourself. The example below uses the same ``OLS`` class introduced 
 :ref:`single-x section <LS_single_x_sklearn_distillation>`, on the
 :ref:`11-point example <LS-class-example>` used throughout this chapter. The fitted model
 object provides the hat values in ``model.leverage_`` and the Cook's D values in
-``model.influence_``; printing the model shows a summary in the same layout as R's
-``summary(lm(...))``.
+``model.influence_``; printing the model shows the summary interpreted in the
+:ref:`section on software output <LS-software-output>`. Up to and including version 1.78 the two
+attributes were computed only for a model with a single predictor and an intercept, and held a
+single ``nan`` otherwise; from version 1.79 they are computed from the hat matrix of whatever model
+was fitted, so they are available for multiple regression and with or without an intercept.
 
 .. code-block:: python
 
@@ -123,7 +126,7 @@ object provides the hat values in ``model.leverage_`` and the Cook's D values in
 	              7.24, 4.26, 10.84, 4.82, 5.68])
 
 	model = OLS().fit(x.reshape(-1, 1), y)
-	print(model)  # summary in the style of R's lm()
+	print(model)  # the summary of the fit
 
 	n = len(x)
 	k = 2  # parameters in the model: intercept and slope
@@ -154,14 +157,15 @@ residual. The dashed line at :math:`4/(n-k)` on the Cook's D panel is a rule of 
 observations to investigate further; as with the hat-value cut-offs at 2 and 3 times
 :math:`\overline{h}`, judge the values in the plot rather than applying the rule mechanically.
 
+.. _LS-influence-plot:
+
 The influence plot
 ~~~~~~~~~~~~~~~~~~~~~
 
 The three diagnostics can be combined in a single display, called an :index:`influence plot
 <pair: influence plot; least squares>`: the studentized residual (discrepancy) on the vertical
 axis, the hat value (leverage) on the horizontal axis, and each marker drawn with an area
-proportional to that observation's Cook's D (influence). R draws this display with the
-``influencePlot(model)`` function in the ``car`` package. The code below builds the same display
+proportional to that observation's Cook's D (influence). The code below builds this display
 with plotly, reusing ``leverage`` and ``cooks_d`` from the previous code block; the studentized
 residuals come from ``statsmodels``, which implements the leave-one-out shortcut formula for the
 :ref:`studentized residuals <LS-studentized-residuals>`.

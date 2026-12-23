@@ -25,7 +25,7 @@ Room temperature
 Imagine the room you are in has 4 temperature probes that sample and record the local temperature every 30 minutes. Here is an example of what the four measurements might look like over 3 days.
 
 .. image:: ../figures/examples/room-temperature/room-temperature-plots.png
-	:alt:	../figures/examples/room-temperature/room-temperature-plots.py
+	:alt: Four thermometer readings over three days, one panel per corner of the room
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -36,12 +36,12 @@ In table form, the first few measurements are:
    :header: Date, :math:`x_1`, :math:`x_2`, :math:`x_3`, :math:`x_4`
    :widths: 50, 30, 30, 30, 30
 
-	Friday 11:00, 295.2,     297.0,     295.8,     296.3
-	Friday 11:30, 296.2,     296.4,     296.2,     296.3
-	Friday 12:00, 297.3,     297.5,     296.7,     297.1
-	Friday 12:30, 295.9,     296.7,     297.4,     297.0
-	Friday 13:00, 297.2,     296.5,     297.6,     297.4
-	Friday 13:30, 296.6,     297.7,     296.7,     296.5
+	11 April 11:30, 295.2,     297.0,     295.8,     296.3
+	11 April 12:00, 296.2,     296.4,     296.2,     296.3
+	11 April 12:30, 297.3,     297.5,     296.7,     297.1
+	11 April 13:00, 295.9,     296.7,     297.4,     297.0
+	11 April 13:30, 297.2,     296.5,     297.6,     297.4
+	11 April 14:00, 296.6,     297.7,     296.7,     296.5
 
 .. Some questions that come to mind are what are fluctuations due to in the data; what is the sharp spike in the 3rd measurement due to; and why is there an unusual dip in the first temperature measurement?
 

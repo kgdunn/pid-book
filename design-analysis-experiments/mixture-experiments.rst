@@ -11,6 +11,8 @@ Mixture experiments
 	single: ternary plot
 	single: Scheffe model
 
+.. _kg-mixture-design:
+
 Mixture experiments are used to optimize recipes: the factors being varied are the proportions
 of the ingredients that make up a blend. They arise constantly in fine chemicals,
 pharmaceuticals, food manufacturing, and polymer processing. As with factorial systems, there
@@ -31,11 +33,17 @@ The defining feature of a mixture experiment is the *mixture constraint*. If :ma
 mix by weight or volume). The key assumption is that the response depends only on the
 *proportions* of the ingredients, not on the total amount of mixture made.
 
+.. _kg-mixture-constraint:
+
 The constraint has one immediate consequence: you cannot change a single ingredient proportion
 on its own. If you raise :math:`x_i`, then at least one other proportion :math:`x_j` must fall to
 keep the sum at one. The ingredient proportions therefore cannot be made orthogonal, and their
 effects cannot be estimated independently, unlike the factors of a
 :ref:`factorial design <DOE-two-level-factorials>`.
+
+.. _kg-simplex:
+
+.. _kg-constraint:
 
 Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle,
 usually drawn as a :index:`ternary plot`: each vertex is a pure component, each edge is a
@@ -56,6 +64,8 @@ dropped. This is the same singularity met when a
 :ref:`categorical factor is given one dummy per level <DOE-categorical-factors>` alongside an
 intercept.
 
+.. _kg-quadratic-model:
+
 *No pure quadratic terms.* Using the constraint, :math:`x_i = 1 - \sum_{j \ne i} x_j`, so
 
 .. math::
@@ -73,6 +83,8 @@ the model, the pure quadratics add nothing and must be left out.
 
 Scheffe models
 ~~~~~~~~~~~~~~~~
+
+.. _kg-scheffe-model:
 
 The standard models for a mixture response are the *Scheffe* models, which build in the removals
 above. In :math:`q` ingredients, the first-order model is
@@ -95,14 +107,24 @@ and the special-cubic model adds the three-ingredient blends,
 	    + \sum_{i<j<k} \beta_{ijk} x_i x_j x_k + \varepsilon.
 
 None of these has an intercept or a pure quadratic term. The linear coefficient :math:`\beta_i`
-is the response at the pure component :math:`x_i = 1`; a positive :math:`\beta_{ij}` means the two
-ingredients blend synergistically (the blend beats the average of the pure components), and a
-negative one means they work against each other.
+is the response at the pure component :math:`x_i = 1`; a positive :math:`\beta_{ij}` means a blend
+of the two ingredients gives a response above the linear-blending value
+:math:`\beta_i x_i + \beta_j x_j` (synergistic blending), and a negative one a response below it (antagonistic blending). The
+departure is :math:`\beta_{ij} x_i x_j`, largest at the 50:50 blend, where it equals
+:math:`\beta_{ij}/4`. Whether a response above or below linear blending is wanted depends on the
+response. These readings hold in the Scheffe form: rewriting
+the model through the mixture constraint gives the same fitted surface with different coefficients.
+
+.. _kg-simplex-lattice-design:
+
+.. _kg-simplex-centroid-design:
 
 The support points of these models sit at recognisable places on the simplex. A second-order
 Scheffe model in three ingredients has six terms (three linear, three blends), and its natural
-runs are the three pure-component vertices and the three edge midpoints. The overall centroid is
-a common extra run, held back to check the fit.
+runs are the three pure-component vertices and the three edge midpoints. These six runs are the
+:index:`simplex-lattice design` for a second-order model in three ingredients. The overall
+centroid is a common extra run, held back to check the fit. Adding it gives seven runs, the
+:index:`simplex-centroid design` in three ingredients.
 
 .. code-block:: python
 
@@ -119,7 +141,8 @@ a common extra run, held back to check the fit.
 	    mode="markers", marker=dict(size=12), name="support points"))
 	fig.add_trace(go.Scatterternary(
 	    a=[p[0] for p in centroid], b=[p[1] for p in centroid], c=[p[2] for p in centroid],
-	    mode="markers", marker=dict(size=12, symbol="circle-open"), name="centroid (check run)"))
+	    mode="markers", marker=dict(size=12, symbol="circle-open"),
+	    name="centroid (check run)"))
 	fig.update_layout(ternary=dict(aaxis_title="x1", baxis_title="x2", caxis_title="x3"))
 	fig.show()
 
@@ -135,6 +158,8 @@ a common extra run, held back to check the fit.
 Lower bounds and pseudocomponents
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-pseudocomponent:
+
 Ingredients often carry lower bounds: a recipe may need at least some of each component. Suppose
 three ingredients :math:`a_1, a_2, a_3` obey :math:`0.2 \le a_1 \le 0.8`,
 :math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. The lower bounds remove a smaller
@@ -144,12 +169,14 @@ one, once we work in *pseudocomponents*:
 
 .. math::
 
-	x_i = \frac{a_i - L_i}{1 - \sum_{i=1}^{q} L_i},
+	x_i = \frac{a_i - L_i}{1 - \sum_{j=1}^{q} L_j},
 
 where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponents lie between
 zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 100\%` does not mean a pure
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
 and :math:`a_3 = 0.0`.
+
+.. _kg-ex-fruit-punch:
 
 .. figure:: ../figures/doe/mixture-design.png
 	:align: center
@@ -162,8 +189,12 @@ and :math:`a_3 = 0.0`.
 	finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 	ruling out combinations that are too acidic.
 
+.. _DOE-mixture-process:
+
 Mixture experiments with process variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-mixture-process-variable-experiment:
 
 In practice the ingredients are rarely the only factors of interest. Ordinary *process
 variables*, such as temperature or mixing speed, often matter too. Such a study is a
@@ -172,7 +203,8 @@ ingredients with a response-surface model in the process variables. Following th
 the combined model has no intercept and no process-variable main effects.
 
 The number of parameters grows quickly. For :math:`q` ingredients and :math:`m` process
-variables, a full second-order crossing needs
+variables, crossing the quadratic mixture model with a process model of main effects and
+two-factor interactions needs
 
 .. math::
 
@@ -213,13 +245,15 @@ line from the :math:`x_1` vertex through the current point, shown dashed below.
 
 	start = (0.30, 0.30, 0.40)
 	moved = (0.50, 0.214, 0.286)   # x1 raised by 0.20; x2, x3 rescaled, ratio kept at 0.75
-	# The Cox-effect direction: the line from the x1 vertex through the point to the far edge.
+	# The Cox-effect direction: the line from the x1 vertex through the point to the
+	# far edge.
 	share = start[1] / (start[1] + start[2])
 	direction = [(1, 0, 0), (0.0, share, 1 - share)]
 
 	fig = go.Figure()
 	fig.add_trace(go.Scatterternary(
-	    a=[p[0] for p in direction], b=[p[1] for p in direction], c=[p[2] for p in direction],
+	    a=[p[0] for p in direction], b=[p[1] for p in direction],
+	    c=[p[2] for p in direction],
 	    mode="lines", line=dict(dash="dash"), name="Cox direction"))
 	fig.add_trace(go.Scatterternary(
 	    a=[start[0], moved[0]], b=[start[1], moved[1]], c=[start[2], moved[2]],

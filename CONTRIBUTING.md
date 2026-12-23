@@ -77,12 +77,37 @@ make setup
 | `make latexpdf` | Build the PDF (5–10 minutes; needs LaTeX). Output: `_build/latex/PID.pdf?2026-05-19` |
 | `make epub` | Build the EPUB into `_build/epub/` |
 | `make linkcheck` | Verify external links |
+| `make check-code` | Execute every Python code block and included `.py` script in the book against `process-improve` (see below) |
 | `make clean` | Remove build artifacts (`_build/`, caches) |
 | `make clean-all` | Also remove `.venv/` and `uv.lock` (forces a re-resolve on next `make setup`) |
 | `make` | Default target is `latexpdf`. Run `make help` for the full list |
 
 Compare your PDF against <https://learnche.org/pid/PID.pdf?2026-05-19> to confirm a
 clean build.
+
+## Checking the code in the book
+
+Every `.. code-block:: python` and every `.. literalinclude::` of a `.py` file
+is executable, and CI (`.github/workflows/check-code.yml`) executes all of them
+against the released `process-improve` package on every pull request. Run the
+same check locally before you push:
+
+```bash
+make check-code                                        # every chapter, in parallel
+make check-code-chapter CHAPTER=least-squares-modelling   # one chapter, one line per block
+make check-code-file FILE=least-squares-modelling/enrichment-topics.rst
+```
+
+The checker (`tools/check_code_blocks.py`) runs each chapter as one script in
+toctree order, so a block may reuse names defined earlier in the same chapter.
+It fails on tracebacks and on deprecation warnings that point at the book's own
+code, and it compares a comment that echoes a `print` result (for example
+`# [0.255, 0.367, ...]`, on the print's own line or on the lines right after it)
+with what the block printed. A result in a comment that no `print` produces fails
+too, because no run could check it. The rules, and the
+`.. code-check:` markers for the rare block that must not run, are in
+[`CLAUDE.md`](CLAUDE.md#every-python-case-in-the-book-runs-in-ci). Data sets
+from openmv.net are cached in `.cache/openmv/` after the first download.
 
 ## Repository layout
 
@@ -152,6 +177,49 @@ has its own invariants — see [Telemetry and privacy](#telemetry-and-privacy).
 Figures live in a separate repository: <https://github.com/kgdunn/figures>.
 If your change adds or modifies figures, please open a parallel PR there and
 link the two PRs.
+
+### Linking a figure to the code that drew it
+
+Long-pressing a figure in the HTML book (or Alt-clicking it) shows which
+script in the figures repository drew it. Nothing needs to be added to a
+figure for this to work: `my-extensions/figure_source.py` scans the figures
+repository at build time, matching each image against the script that names
+it in a line that writes a file, and puts the answer on the `<img>` itself as
+`data-figure-source`.
+
+That attribute is the mechanism; the JavaScript is only a convenience on top
+of it. With JavaScript off, offline, or reading a `file://` copy, the page is
+unchanged and the link is still in the markup. The build also writes
+`_static/figure-sources.json`, the whole mapping in one file, for tooling;
+the page never reads it.
+
+Setting `figure_source_show_link = True` in `conf.py` adds a real link after
+each figure, off screen until it receives keyboard focus, in the manner of a
+skip link. That is a keyboard route to the source with no JavaScript at all;
+the cost is one more thing for a screen reader to announce per figure, which
+is why it is off by default.
+
+Two things keep that mapping correct as figures are replaced:
+
+* **A replacement names what it replaces.** When a new generator supersedes
+  an older script, say so in its module docstring, naming the old file.
+  Where two scripts claim the same image, a script that another script names
+  loses, so the replacement wins automatically.
+* **Reads are not claims.** A script that opens an image (the ones that join
+  panels side by side, for instance) is not treated as its author. Only
+  lines that write count.
+
+To pin a figure explicitly, or to record a generator the scan cannot infer,
+add a `:source:` option with the path inside the figures repository:
+
+```rst
+.. figure:: ../figures/monitoring/adaptive-softsensor-motivation.png
+    :source: monitoring/adaptive-softsensor-figures.py
+    :alt: Static soft-sensor prediction and laboratory values over time.
+```
+
+An explicit `:source:` always beats the scan. Keep `:alt:` for what it is
+for: a description of the image for anyone who cannot see it.
 
 ## RST style notes
 

@@ -28,7 +28,7 @@ Three constraints rule out the obvious answer (drop in Google Analytics):
    tracking; adding intrusive instrumentation now would betray that
    posture.
 3. **Free-only budget; full server ownership.** The owner runs
-   `139.162.148.246` (Hetzner), has shell access, holds the
+   `178.104.167.195` (Hetzner), has shell access, holds the
    pre-Hetzner Apache logs from earlier hosting. There is no business
    case for a paid SaaS like Plausible Cloud or Fathom.
 
@@ -57,8 +57,10 @@ spots.
   readers, machine-to-machine fetches, and old-browser readers.
 * **Output:** static HTML report at
   <https://learnche.org/_stats/>, regenerated nightly.
-* **Privacy posture:** invoked with `--anonymize-ip`; raw logs rotate
-  within 30 days; only aggregated daily roll-ups survive.
+* **Privacy posture:** invoked with `--anonymize-ip`; only aggregated
+  daily roll-ups are published. Raw logs are retained for 5 years
+  (`rotate 1825`, set 2026-05-26); the previous 4-day rotation is what
+  destroyed the pre-May-2026 history.
 * **Limitations:** doesn't measure engagement (no time-on-page, no
   scroll depth), inflated by bots without filtering.
 
@@ -96,17 +98,21 @@ spots.
 * **Limitations:** same ad-block undercounting as Layer B; the
   email-regex guard is heuristic, not bulletproof.
 
-### Layer D — Per-page year-long sparkline
+### Layer D — Per-page sparkline
 
 * **Source:** same access logs as Layer A, processed by
   [`scripts/server/build-sparklines.py`](../../scripts/server/build-sparklines.py)
   into a public JSON file
   `https://learnche.org/_stats/sparklines.json`.
+* **Window:** configured for a rolling 365 days, ending at the last
+  complete day (the running day is excluded; see `lag_days`). The file
+  holds only as much history as the logs do, which currently means late
+  May 2026 onward. See "History depth" in
+  [`README.md`](README.md#history-depth-the-window-is-a-ceiling-not-a-promise).
 * **Strength:** because it derives from server logs, it counts
-  **ad-blocked readers** too — making it the *honest* signal in the
-  sidebar. Each page shows its own trend.
-* **Output:** ECharts SVG line chart in the sidebar, lazy-loaded only
-  when a `#pid-sparkline` mount point exists.
+  **ad-blocked readers** too. Each page shows its own trend.
+* **Output:** an inline SVG line chart in the sidebar, drawn by
+  `telemetry.js` where a `#pid-sparkline` mount point exists.
 * **Privacy posture:** the JSON is aggregate-only — daily unique-IP
   counts per page, no IPs, no UAs. The same nightly cron that runs
   GoAccess generates it.
@@ -126,8 +132,7 @@ spots.
 | Cloudflare Web Analytics | Requires fronting the site with Cloudflare. We don't, and shouldn't have to. |
 | Server logs only | Misses referrers, devices, in-book search — Layer B and C exist for a reason. |
 | JS-only (no logs) | Ad-blockers; Layer A is the floor that catches everyone else. |
-| Inline ECharts in `html_js_files` (always loaded) | Pays the bytes on every page even when no sparkline is shown. We lazy-load it from the sparkline render path instead. |
-| Commit ECharts as a binary blob | We did consider this. Curl'ing it at CI time from a pinned jsdelivr URL is cleaner, keeps the git history small, and lets dependabot-style scans flag updates. The drawback is build-time network dependency — acceptable for a hobby-scale book and mitigated by `--retry 3`. |
+| A charting library (ECharts, used until November 2026) | The pinned `echarts.simple` build had no tooltip, no slider and no SVG renderer, cost about 155 KB gzip on every page, and gave a chart created in a hidden container a width of 100 px until the window was resized. A sparkline is two SVG paths, so `telemetry.js` draws them and CSS sizes them. |
 | Patch Sphinx's vendored `searchtools.js` | Sphinx regenerates it on every build; we'd be fighting upstream forever. We listen on the `<input>` element from outside. |
 | Track scroll depth or click events | Too much instrumentation for the value. Pageviews + searches are enough to identify pages that need attention. |
 | Add a consent banner | Not legally required for cookieless analytics with no IP storage; banners hurt the reader experience. The Privacy page (`/pid/privacy`) is the disclosure baseline. |
@@ -185,7 +190,7 @@ We *do* defend against:
 We do **not** defend against:
 
 * **Network adversaries correlating GoatCounter requests with same-IP
-  ECharts fetches.** Theoretically de-anonymising; practically
+  `sparklines.json` fetches.** Theoretically de-anonymising; practically
   irrelevant for an open educational site.
 * **Sophisticated bot impersonation.** UA-based filters miss
   headless-Chrome-with-real-UA. Expect the first week of data to be
@@ -193,9 +198,11 @@ We do **not** defend against:
 * **Compromise of the GoatCounter SaaS.** If their data is leaked it
   contains anonymous pageview hits and search queries, no cookies, no
   IPs. Damage is bounded.
-* **Compromise of the production webserver.** Raw logs exist for up
-  to 30 days; an attacker with shell access could see IPs. Mitigated
-  by standard server hardening (out of scope for this doc).
+* **Compromise of the production webserver.** Raw logs are retained
+  for 5 years, so an attacker with shell access could see IPs over
+  that whole span. This is the cost of keeping the readership history
+  after the 4-day rotation destroyed the earlier archive. Mitigated by
+  standard server hardening (out of scope for this doc).
 
 ## Why not just one provider for everything
 
