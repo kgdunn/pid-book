@@ -64,7 +64,8 @@ Exercises
 		# Reshape so each column is one subgroup.
 		subgroup = Yield.reshape(N // N_sub, N_sub).T
 		N_groups = subgroup.shape[1]
-		subgroup.shape  # (5, 60)
+		print(subgroup.shape)
+		# (5, 60)
 
 		subgroup_sd = subgroup.std(axis=0, ddof=1)
 		subgroup_xbar = subgroup.mean(axis=0)
@@ -422,10 +423,11 @@ Exercises
 
 		# Parts 3 and 4: CUSUM chart, using the median of the first
 		# 200 points (before the suspected problem) as a robust target.
-		target = np.median(aeration[:200])       # 23.95
+		target = np.median(aeration[:200])
 		S = np.cumsum(aeration - target)
 		print(f"mean={aeration.mean():.2f}, median={np.median(aeration):.2f}, "
 		      f"CUSUM target={target:.2f}")
+		      # mean=24.18, median=24.10, CUSUM target=23.95
 		pd.Series(S).plot.line(title="CUSUM chart").update_layout(
 		    xaxis_title_text="Time [minutes]",
 		    yaxis_title_text="Cumulative sum, S(t)").show()
@@ -595,13 +597,15 @@ Exercises
 		Cp = 1.7
 		USL, LSL = 2.0 + 0.4, 2.0 - 0.4
 		sigma = (USL - LSL) / (Cp * 6)
-		print(f"Process standard deviation = {sigma:.4f} mm")   # 0.0784
+		print(f"Process standard deviation = {sigma:.4f} mm")
+		# Process standard deviation = 0.0784 mm
 
 		# Shewhart limits for subgroups of size n = 4, at the target.
 		n, target = 4, 2.0
 		LCL = target - 3 * sigma / np.sqrt(n)
 		UCL = target + 3 * sigma / np.sqrt(n)
-		print(f"LCL = {LCL:.2f} mm, UCL = {UCL:.2f} mm")   # 1.88, 2.12
+		print(f"LCL = {LCL:.2f} mm, UCL = {UCL:.2f} mm")
+		# LCL = 1.88 mm, UCL = 2.12 mm
 
 	The R code used to generate the figure:
 

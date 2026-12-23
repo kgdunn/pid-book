@@ -111,7 +111,7 @@ what it needs and reuses variables from the blocks before it, so paste them in o
 
 	current = {"hold_temp": 30.0, "shift_day": 2.75, "pH": 7.1, "feed_rate": 0.055}
 	reps = np.array([run_batch(config, **current, random_state=s) for s in range(20)])
-	print(f"{reps.mean():#.4g} {reps.std(ddof=1):#.4g}")   # 7.477 0.2308, a CV of 3.1%
+	print(f"{reps.mean():#.4g} {reps.std(ddof=1):#.4g}")   # 7.477 0.2308
 
 Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of
 0.2308 g/L, a coefficient of variation of 3.1%. That is the noise every effect below is
@@ -188,7 +188,8 @@ block, and every main effect sums to zero within each block, whichever way the p
 	    j = next(k for k in rows if k not in seen and k != i and np.allclose(coded[k], -coded[i]))
 	    pairs.append((i, j))
 	    seen.update((i, j))
-	print(len(pairs), int(is_centre.sum()))   # 13 foldover pairs, 1 centre run
+	# The number of foldover pairs, then of centre runs:
+	print(len(pairs), int(is_centre.sum()))   # 13 1
 
 The second-order columns do not sum to zero within a block, so the split of the thirteen pairs into
 seven and six is chosen to keep the block indicator as nearly uncorrelated with the quadratics and
@@ -657,7 +658,8 @@ fit set against the best second-order approximation of the undisturbed process:
 	b_fit = np.linalg.lstsq(model_matrix(full, C), plan["log_titer_adj"], rcond=None)[0]
 	real = np.abs(b_true[1:]) > 1e-6
 	print(real.sum(), (np.sign(b_fit[1:]) == np.sign(b_true[1:]))[real].sum())   # 10 10
-	print(f"{b_true[6]:#.4g} {b_fit[6]:#.4g}")   # -0.06627 -0.008206, downshift-day quadratic
+	# The downshift-day quadratic: its true value, then the fitted one.
+	print(f"{b_true[6]:#.4g} {b_fit[6]:#.4g}")   # -0.06627 -0.008206
 
 	opt_true = search(lambda z: -float((model_matrix(full, z) @ b_true)[0]), 4)
 	share = lambda x: (truth(x) - truth(np.zeros(4))) / (-best.fun - truth(np.zeros(4)))

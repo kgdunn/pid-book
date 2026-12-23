@@ -322,7 +322,9 @@ The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 8
 	# Probability of this z?
 	# We have normalized to zero mean
 	# and to unit standard deviation:
-	p = norm.cdf(z, loc=0, scale=1)  # 0.8481164
+	p = norm.cdf(z, loc=0, scale=1)
+	print(f"p = {p:.7f}")
+	# p = 0.8481164
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")
 	# Probability by chance: 15.2%
@@ -403,7 +405,9 @@ The probability of obtaining a :math:`z`-value greater than this can be calculat
 
 	# Probability of this z?
 	# Compare it against the t-distribution:
-	p = t.cdf(z, df=dof)  # 0.8361346
+	p = t.cdf(z, df=dof)
+	print(f"p = {p:.7f}")
+	# p = 0.8361346
 
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")

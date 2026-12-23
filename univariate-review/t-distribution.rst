@@ -76,14 +76,14 @@ Calculating the t-distribution
 		x = 0.0
 
 		# Recall, for the normal distribution:
-		norm.pdf(x, loc=0, scale=1)   # 0.3989423
+		print(round(norm.pdf(x, loc=0, scale=1), 7))  # 0.3989423
 
 		# For the t-distribution we don't have
 		# a sigma, but we do need to say how
 		# many degrees of freedom we have:
 
 		dof = 8
-		t.pdf(x, df=dof)              # 0.386699
+		print(round(t.pdf(x, df=dof), 7))  # 0.386699
 
 		# Shows that the t-distribution has a
 		# lower peak than the normal distribution.
@@ -119,13 +119,13 @@ Calculating the t-distribution
 		q = 1.0
 
 		# Recall, for the normal distribution:
-		norm.cdf(q, loc=0, scale=1)  # 0.8413447
+		print(round(norm.cdf(q, loc=0, scale=1), 7))  # 0.8413447
 
 		# For the t-distribution we need to
 		# specify the degrees of freedom:
 
 		dof = 8
-		t.cdf(q, df=dof)             # 0.8267032
+		print(round(t.cdf(q, df=dof), 7))  # 0.8267032
 
 		# Shows that the t-distribution is
 		# similar, but the areas are slightly
@@ -157,12 +157,12 @@ Calculating the t-distribution
 		p = 0.5
 
 		# Recall, for the normal distribution:
-		norm.ppf(p, loc=0, scale=1)  # 0.0
+		print(round(norm.ppf(p, loc=0, scale=1), 7))  # 0.0
 
 		# For the t-distribution:
 
 		dof = 8
-		t.ppf(p, df=dof)             # 0.0
+		print(round(t.ppf(p, df=dof), 7))  # 0.0
 
 		# Both distributions have their 50%
 		# quantile at p=0. But try it for

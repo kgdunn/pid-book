@@ -193,18 +193,18 @@ To calculate the point on the curve :math:`p(x)` we use the ``dnorm(...)`` funct
 
 		# x=0, mu=0, and sigma=1
 		# This is the maximum of the curve
-		norm.pdf(x=0, loc=0, scale=1)  # 0.3989423
+		print(round(norm.pdf(x=0, loc=0, scale=1), 7))  # 0.3989423
 
 		# x=1, mu=0, and sigma=1
-		norm.pdf(x=1, loc=0, scale=1)  # 0.2419707
+		print(round(norm.pdf(x=1, loc=0, scale=1), 7))  # 0.2419707
 
 		# x=-1, mu=0, and sigma=1
 		# It is symmetrical
-		norm.pdf(x=-1, loc=0, scale=1) # 0.2419707
+		print(round(norm.pdf(x=-1, loc=0, scale=1), 7))  # 0.2419707
 
 		# x=+3, mu=0, and sigma=1
 		# This is at a point very far from center
-		norm.pdf(x=+3, loc=0, scale=1) # 0.00443185
+		print(round(norm.pdf(x=+3, loc=0, scale=1), 7))  # 0.0044318
 
 	.. code-block:: r
 
@@ -244,15 +244,15 @@ It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\infty
 
 		# gives area from -Inf to -1,
 		# for mu=0, sigma=1
-		norm.cdf(-1, loc=0, scale=1)   # 0.1586553
+		print(round(norm.cdf(-1, loc=0, scale=1), 7))  # 0.1586553
 
 		# Gives area from -Inf to +1,
 		# for mu=0, sigma=1
-		norm.cdf(1, loc=0, scale=1)    # 0.8413447
+		print(round(norm.cdf(1, loc=0, scale=1), 7))  # 0.8413447
 
 		# Spread is wider, but the
 		# fractional area is the same
-		norm.cdf(3, loc=0, scale=3)    # 0.8413447
+		print(round(norm.cdf(3, loc=0, scale=3), 7))  # 0.8413447
 
 	.. code-block:: r
 
@@ -463,8 +463,10 @@ All the above code together in one script for you to test out:
 
 	yields = np.array([86.2, 85.7, 71.9, 95.3, 77.1,
 	                   71.4, 68.9, 78.9, 86.9, 78.4])
-	mean_yield = yields.mean()              # 80.0
-	sd_yield = yields.std(ddof=1)           # 8.35
+	mean_yield = yields.mean()
+	sd_yield = yields.std(ddof=1)
+	print(f"{mean_yield:.2f} {sd_yield:.2f}")
+	# 80.07 8.35
 
 	yields_z = (yields - mean_yield) / sd_yield
 	yields_z_sorted = np.sort(yields_z)

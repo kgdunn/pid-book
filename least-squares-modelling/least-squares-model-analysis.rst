@@ -679,13 +679,15 @@ Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculat
 
 	# or using
 	print("The model coefficients are: ")
-	mod_ls.params
+	print(mod_ls.params.round(4))
+	# [3.0001 0.5001]
 
 	# Model predictions:
 	print("The predicted values are: ")
-	mod_ls.predict()
-	# [ 8.001  7.000  9.501  7.501  8.501
-	#  10.001  6.000  5.000  9.001  6.500  5.501]
+	print(mod_ls.predict().round(3))
+	# [ 8.001  7.001  9.501  7.501  8.501
+	#  10.001  6.001  5.     9.001  6.501
+	#   5.501]
 
 	# Prediction error = observed - predicted
 	error = y - mod_ls.predict()
@@ -788,19 +790,15 @@ In many cases the confidence interval for the intercept is not of any value beca
 	# calculate the confidence intervals as shown
 	# above. But there is a short-cut, to save
 	# time, and is less error prone:
-	mod_ls.conf_int()
-
-	#                  0         1
-	# const     0.455737  5.544445
-	# x1        0.233370  0.766812
+	print(mod_ls.conf_int().round(4))
+	# [[0.4557 5.5444]
+	#  [0.2334 0.7668]]
 
 	# If you want the confidence interval at any
 	# other level, for example, at the 90% level:
-	mod_ls.conf_int(alpha=0.10)
-
-	#                  0         1
-	# const     0.938303  5.061879
-	# x1        0.283957  0.716225
+	print(mod_ls.conf_int(alpha=0.10).round(4))
+	# [[0.9383 5.0619]
+	#  [0.284  0.7162]]
 
 	# Compare this to the calculated value by hand
 	# above. It is exactly the same!
