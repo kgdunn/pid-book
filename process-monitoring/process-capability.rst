@@ -1,3 +1,5 @@
+.. _monitoring_process_capability:
+
 Process capability
 ===================
 
@@ -35,7 +37,7 @@ Interpretation of the PCR:
 
 	*	assumes the PCR value was calculated when the process was stable
 
-The PCR is often called the :index:`process width`. Let's see why by taking a look at a process with PCR=0.5 and then PCR=2.0. In the first case :math:`\text{USL} - \text{LSL} = 3\sigma`. Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as shown below:
+The PCR compares the width of the specifications, :math:`\text{USL} - \text{LSL}`, with the :index:`process width`, :math:`6\sigma`. Let's see what that means by taking a look at a process with PCR=0.5 and then PCR=2.0. In the first case :math:`\text{USL} - \text{LSL} = 3\sigma`. Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as shown below:
 
 .. code-block:: python
 
@@ -92,7 +94,7 @@ The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These
 
 	-	Shaded area probability = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13.4% of production is out of the specification limits.
 
-Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process capability, using the *same upper and lower specifications* we have to  reduce the standard deviation by a factor of 4, down to :math:`\sigma = 2.5`.  The figure below illustrates that almost no off-specification product is produced for a centered process at PCR = 2.0. There is a width of :math:`12 \sigma` units from the LSL to the USL, giving the process location (mean) ample room to drift left or right without creating additional off-specification product.
+Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process capability, using the *same upper and lower specifications* we have to  reduce the standard deviation by a factor of 4, down to :math:`\sigma = 2.5`.  The figure below illustrates that almost no off-specification product is produced for a centered process at PCR = 2.0. There is a width of :math:`12 \sigma` units from the LSL to the USL, giving the process location (mean) ample room to drift left or right while creating very little additional off-specification product.
 
 .. code-block:: python
 
@@ -126,7 +128,7 @@ Processes are not very often centered between their upper and lower specificatio
 
 		\text{PCR}_\text{k} = \text{C}_\text{pk} = \min \left( \frac{\text{Upper specification limit} - \overline{\overline{x}}}{3\sigma};  \frac{\overline{\overline{x}} - \text{Lower specification limit}}{3\sigma} \right)
 
-The |xdb| term would be the process target from a Shewhart chart, or simply the actual average operating point. Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So even an excellent process with C\ :sub:`p` = 2.0 that is running off-center will have a lower |Cpk|.
+The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart can be used only if it was estimated from the data, and not if it was set to a desired target. Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So even an excellent process with C\ :sub:`p` = 2.0 that is running off-center will have a lower |Cpk|.
 
 .. index::
 	single: six-sigma process

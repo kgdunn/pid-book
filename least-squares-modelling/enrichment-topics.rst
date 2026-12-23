@@ -144,7 +144,15 @@ We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail)
 
 A logistic model however accounts for the nature of the y-variable: rather than predicting |y| directly, it models the *probability* of success as a function of the |x| variables, passed through a function, called a logistic function, which is bounded between 0 and 1. In fact you are already familiar with a function of this shape: the cumulative probability of the normal distribution looks similar.
 
-The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of ``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric vector and ``X`` holds the |x| variables and a column of ones for the intercept. The model output is interpreted as any other.
+The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of ``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric vector and ``X`` holds the |x| variables and a column of ones for the intercept.
+
+The model for the probability of success, :math:`p`, is:
+
+.. math::
+
+	p = \dfrac{1}{1 + e^{-\left(b_0 + b_1 x_1 + \ldots + b_k x_k\right)}} \qquad \text{so that} \qquad \ln\left(\dfrac{p}{1-p}\right) = b_0 + b_1 x_1 + \ldots + b_k x_k
+
+The output is not read as that of a least squares model. Each coefficient is the change in the logarithm of the odds, :math:`\ln\left(p/(1-p)\right)`, for a one-unit change in that |x| variable with the others held fixed; the change in the probability itself depends on where on the curve the observation lies. The summary reports a :math:`z`-value for each coefficient and the log-likelihood of the model, in place of the :math:`t`-values and the standard error of a least squares model.
 
 
 Testing of least-squares models
@@ -162,7 +170,7 @@ The gold standard is always to have a :index:`testing data <pair: testing data; 
 
 In both cases, the testing data has no influence on the model parameters. However the first case is not representative of how the model will be used in the future. The results from the first case are likely to give over-optimistic results, while the second case represents the intended use of the model more closely, and gives a more realistic estimate of future performance. Find out sooner, rather than later, that the model's long-term performance is not what you expect. It may be that you have to keep rebuilding the model every 3 months, updating the model with the most recent data, in order to maintain its predictive performance.
 
-How do we quantify this predictive performance?  A common way is to calculate the root mean square of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error <standard-error-section>` that we saw earlier for regression models. Assuming the errors are centered at zero and follow a normal distribution, the RMSEP can be interpreted as the standard deviation of the prediction residuals. It is important the RMSEP be calculated only from new, unseen testing data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` (model-building data). The :index:`RMSEE` :math:`\approx S_E` = standard error; the small difference being due to the denominator used (:math:`n` versus :math:`n-k`).
+How do we quantify this predictive performance?  A common way is to calculate the root mean square of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error <standard-error-section>` that we saw earlier for regression models. If the prediction errors average zero, the RMSEP is their standard deviation, whatever their distribution. Otherwise :math:`\text{RMSEP}^2 = \text{standard deviation}^2 + \text{bias}^2`, where the bias is the average prediction error. It is important the RMSEP be calculated only from new, unseen testing data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` (model-building data). The :index:`RMSEE` :math:`\approx S_E` = standard error; the small difference being due to the denominator used (:math:`n` versus :math:`n-k`).
 
 .. math::
 
