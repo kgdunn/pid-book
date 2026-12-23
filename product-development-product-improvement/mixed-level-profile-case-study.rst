@@ -985,7 +985,8 @@ that are at once predictable from the factors and descriptive of the curves.
 
 Functional principal component analysis (FPCA) describes the shapes. It smooths each run's ten
 readings with a penalised spline, then finds the shape functions, the *eigenfunctions*, whose
-weighted sum rebuilds every smoothed curve; a run's weight on a shape is its *score*.
+weighted sum, added to the mean curve, rebuilds every smoothed curve; a run's weight on a shape is
+its *score*.
 ``analyze_functional_experiment`` keeps the shapes that carry 99% of the curves' variance, and any
 later one whose score the factors explain, and fits the model used so far to each score:
 
@@ -994,30 +995,40 @@ later one whose score the factors explain, and fits the model used so far to eac
     from process_improve.experiments import analyze_functional_experiment
 
     profile = curves.set_axis(time_points, axis=1)  # each column is the time of a reading
-    settings = adf[["compound", *cont]]
-    fda = analyze_functional_experiment(settings, profile, model=rhs)
+    run_settings = adf[["compound", *cont]]
+    fda = analyze_functional_experiment(run_settings, profile, model=rhs)
     kept = fda.components.loc[fda.components["kept"], "variance_ratio"]
     print(", ".join(f"{name} {share:.1%}" for name, share in kept.items()))
     # FPC 1 97.8%, FPC 2 2.0%
 
-The first shape is the height of the curve. The second is the late drift, which differs by
+The first shape is the height of the curve. The second sets the late readings against the earlier
+ones: a curve scores high on it when it keeps rising after the plateau. That late drift differs by
 chromogen.
 
-A shape's own analysis of variance can show a term the model lacks. In the ground truth the drift
+The fit treats the 60 runs as independent, and the simulated curves carry no whole-plot error. For
+measured split-plot data, add the ``WholePlot`` column to the settings: the function then tests the
+hard-to-change factors against the whole-plot error, and resamples the runs of a whole plot together
+when it builds the band.
+
+A shape's own analysis of variance can test a term the model lacks. In the ground truth the drift
 is a shape of each chromogen multiplied by the curve's height, so the concentration changes the
 drift by a different amount for each chromogen: a compound-by-concentration interaction, which the
-model fitted so far leaves out. Added to the model, the term is significant on the drift score, and
-the curves predicted at the 60 runs' settings come closer to the true ones, by their
-root-mean-square gap in units of the measurement noise:
+model fitted so far leaves out. Without a ground truth, a plot of each score's residuals against
+the concentration, one chromogen at a time, points to the same term. Added to the model, the term is
+significant on both scores, since the first shape is also non-zero over the late readings, and the
+curves predicted at the 60 runs' settings come closer to the true ones, by their root-mean-square
+gap in units of the measurement noise:
 
 .. code-block:: python
 
     wider = rhs + " + C(compound, Sum):concentration"
-    fda_wider = analyze_functional_experiment(settings, profile, model=wider)
-    drift_anova = pd.DataFrame(fda_wider.scores["FPC 2"]["anova_table"]).set_index("source")
-    term = drift_anova.loc["C(compound, Sum):concentration"]
-    print(f"F = {term['F']:.0f}, p = {term['p_value']:.0e}")
-    # F = 33, p = 3e-11
+    fda_wider = analyze_functional_experiment(run_settings, profile, model=wider)
+    for name in ("FPC 1", "FPC 2"):  # the height score, then the drift score
+        table = pd.DataFrame(fda_wider.scores[name]["anova_table"]).set_index("source")
+        term = table.loc["C(compound, Sum):concentration"]
+        print(f"{name}: F = {term['F']:.0f}, p = {term['p_value']:.0e}")
+        # FPC 1: F = 32, p = 4e-11
+        # FPC 2: F = 33, p = 3e-11
 
     def true_profile(r):  # the ground truth the curves were simulated from, at one run's settings
         drift, s_co, s_ph, s_tp = truth[r["compound"]]
@@ -1025,16 +1036,17 @@ root-mean-square gap in units of the measurement noise:
                   + s_ph * r["pH"] + s_tp * r["temperature"], 0.05)
         return amp * np.clip(ref + drift * tail, 0, None)
 
-    true_profiles = np.vstack([true_profile(r) for _, r in settings.iterrows()])
+    true_profiles = np.vstack([true_profile(r) for _, r in run_settings.iterrows()])
     for name, fitted in [("model so far", fda), ("with the interaction", fda_wider)]:
-        gap = fitted.predict(settings, random_state=1)["curve"].to_numpy() - true_profiles
+        gap = fitted.predict(run_settings, random_state=1)["curve"].to_numpy() - true_profiles
         print(f"{name}: {np.sqrt(np.mean(gap ** 2)) / noise_sd:.2f}")
         # model so far: 0.87
         # with the interaction: 0.48
 
-The gap matters most where the drift is largest. For chromogen D at high concentration, with the
+The gap is largest for the chromogens whose drift is furthest from the average of the six: F, which
+drifts down, and E and D, which drift up the most. For chromogen D at high concentration, with the
 other factors centred, the curve predicted without the interaction ends more than twice the
-measurement noise below the true one, and its 95% band at each time point is three times as wide:
+measurement noise below the true one, and its 95% band is three times as wide there:
 
 .. code-block:: python
 
@@ -1068,7 +1080,13 @@ measurement noise below the true one, and its 95% band at each time point is thr
     in square brackets: the height of the curve and the late drift. Right: chromogen D at high
     concentration, the other factors centred. Without the compound-by-concentration term the
     predicted curve (dashed) falls below the true curve from the fifth time point on, and its 95%
-    band at each point (shaded) is wide; with the term, the predicted curve lies on the true one.
+    band (shaded) widens over the late time points; with the term, the predicted curve lies on the
+    true one from the third time point on.
+
+The band shows how much the fitted curve would move with new noise. It does not allow for a term the
+model lacks: without the interaction, the true curve of chromogen D ends outside the band.
+
+The sections that follow keep the model fitted so far, without the compound-by-concentration term.
 
 .. _profile-model-diagnostics:
 
