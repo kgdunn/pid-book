@@ -122,7 +122,7 @@ Any strong and consistent time-based or sequence-order trends in the raw data wi
 
 Plotting any two score variables on a scatter plot shows how the observations are spread in those two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For example, a binary colour scheme could denote success of failure of each observation.
 
-A continuous 3rd variable can be implied using a varying colour scheme, going from reds to oranges to yellows to greens and then blue, together with an accompanying legend. For example profitability of operation at that point, or some other process variable. A 4th dimension could be inferred by plotting smaller or larger points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>` earlier.
+A continuous 3rd variable can be implied using a sequential colour scale, going from light to dark, together with an accompanying legend. For example profitability of operation at that point, or some other process variable. A 4th dimension could be inferred by plotting smaller or larger points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>` earlier.
 
 **Summary**
 

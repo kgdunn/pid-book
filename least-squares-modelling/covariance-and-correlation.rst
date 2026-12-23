@@ -11,7 +11,7 @@ You probably have an intuitive sense for what it means when two things are corre
 Consider the measurements from a gas cylinder; temperature (K) and pressure (kPa). We know the ideal gas law applies under moderate conditions: :math:`pV = nRT`.
 
 	-	Fixed volume, :math:`V = 20 \times 10^{-3} \text{m}^3` = 20 L
-	-	Moles of gas, :math:`n = 14.1` mols of chlorine gas, molar mass = 70.9 g/mol, so this is 1 kg of gas
+	-	Moles of gas, :math:`n = 14.1` mols of nitrogen gas, molar mass = 28.0 g/mol, so this is about 0.4 kg of gas
 	-	Gas constant, :math:`R = 8.314` J/(mol.K)
 
 Given these numbers, we can simplify the ideal gas law to: :math:`p=\beta_1 T`, where :math:`\beta_1 = \dfrac{nR}{V} > 0`. These data are collected from sampling the system:

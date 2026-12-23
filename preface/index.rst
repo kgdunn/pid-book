@@ -101,14 +101,14 @@ Thanks also to instructors at other universities who have used these notes and s
 
 	This book is unusual in that it is not available from a publisher. You may download it electronically, use it for yourself, or share it with anyone.
 
-	The copyright to the book is held by Kevin Dunn, but it is licensed to you under the permissive `Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) <https://creativecommons.org/licenses/by-sa/4.0/>`_  license.
+	The copyright to the book is held by Kevin Dunn, but it is licensed to you under the `Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) <https://creativecommons.org/licenses/by-sa/4.0/>`_  license.
 
 	In particular, you are free to
 
 	*	**share** -  copy, distribute and transmit the work (which includes printing it).
-	*	**adapt** - but you must distribute the new result under the same or similar license to this one.
+	*	**adapt** - but you must distribute the new result under the same license or a compatible one.
 	*	**commercialize** - you *are allowed* to create commercial applications based on this work.
-	*	**attribute** - but you must attribute the work as follows:
+	*	**attribute** - but you must attribute the work, name the license, and say if you changed the material. Attribute it as follows:
 
 		*	*Using selected portions*: "Portions of this work are the copyright of Kevin Dunn."
 		*	*Or if used in its entirety*: "This work is the copyright of Kevin Dunn."

@@ -28,12 +28,14 @@ Colour
 Note also that a single standard colour progression does *not* exist. We often see dark blues and
 purples representing low numbers and reds the higher numbers, with greens, yellows and orange
 in-between. There are several such `colour schemes
-<https://en.wikipedia.org/wiki/Color_scheme>`_ - there isn't a universal standard. Most plotting
-software now defaults to a colour scale designed to be *perceptually uniform*: equal steps in the
+<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`_ - there isn't a universal
+standard. Widely used plotting packages, matplotlib and Plotly among them, now default to a colour
+scale designed to be *perceptually uniform*: equal steps in the
 data appear as equal steps in colour, the scale converts sensibly to grayscale, and it remains
-readable for colour-blind readers. Examples are the ColorBrewer schemes of Harrower and Brewer
-(2003), listed in the :ref:`references <visualization_references>`, and the viridis and cividis
-colour maps that ship with matplotlib and Plotly. Avoid the older rainbow (or "jet") colour
+readable for colour-blind readers. Examples are the viridis and cividis colour maps that ship with
+matplotlib and Plotly, and the sequential ColorBrewer schemes of Harrower and Brewer (2003), listed
+in the :ref:`references <visualization_references>`; the ColorBrewer website marks which of its
+schemes are safe for colour-blind readers and for photocopying. Avoid the older rainbow (or "jet") colour
 scale: its perceived brightness rises and falls along the scale, which creates bands and false
 boundaries that are not in the data. A grayscale axis, ranging from black to white, remains a safe
 progression for printed output.

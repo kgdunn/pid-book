@@ -38,7 +38,7 @@ Usage examples
 
 .. youtube:: https://www.youtube.com/watch?v=o97imeRitMI&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=60
 
-The material in this section is used whenever you need to rapidly detect problems. It has tangible application in many areas - in fact, you have likely encountered these monitoring charts in areas such as a hospital (monitoring a patient's heart beat), stock market charts (for intraday trading), or in a processing/manufacturing facility (control room computer screens).
+The material in this section is used whenever you need to rapidly detect problems. It has tangible application in many areas - in fact, you have likely watched a display for unusual behaviour over time in areas such as a hospital (monitoring a patient's heart beat), stock market charts (for intraday trading), or in a processing/manufacturing facility (control room computer screens). A monitoring chart adds a target and statistically derived limits to such a display.
 
 	-	*Co-worker*: We need a system to ensure an important dimension on our product is stable and consistent over the entire shift.
 	-	*Yourself*: We know that as the position of a manufacturing robot moves out of alignment that our product starts becoming inconsistent; more variable. How can we quickly detect this slow drift in alignment and predict when to stop the process and perform preventative maintenance?

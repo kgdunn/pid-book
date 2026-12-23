@@ -70,7 +70,7 @@ The general approach to using the eigenvalue decomposition would be:
 	#.	Calculate the eigenvectors and eigenvalues of this square matrix and sort the results from largest to smallest eigenvalue.
 	#.	A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of the eigenvalues as a guide. Alternative methods to determine the number of components are described in the :ref:`section on cross-validation <LVM_number_of_components>`.
 
-However, we should note that calculating the latent variable model using an eigenvalue algorithm is usually not recommended, since it calculates all eigenvectors (loadings), even though only the first few will be used. The maximum number of components possible is :math:`A_\text{max} = \min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software packages cannot handle missing data.
+However, we should note that a full eigenvalue decomposition calculates all eigenvectors (loadings), even though only the first few will be used; truncated variants of the algorithm return only the first few. The maximum number of components possible is :math:`A_\text{max} = \min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software packages cannot handle missing data.
 
 Singular value decomposition
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -93,7 +93,7 @@ Matrices :math:`\mathbf{U}` and :math:`\mathbf{V}` are orthonormal (each column 
 
 where matrix :math:`\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix |X| allows us to get the PCA model by setting :math:`\mathbf{P} = \mathbf{V}`, and :math:`\mathbf{T} = \mathbf{U} \mathbf{\Sigma}`. The diagonal terms in :math:`\mathbf{\Sigma}` are related to the variances of each principal component and can be plotted as a scree plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`.
 
-Like the eigenvalue method, the SVD method calculates all principal components possible, :math:`A=\min(N-1, K)` for mean-centered data, and also cannot handle missing data by default.
+Like the eigenvalue method, a full SVD calculates all principal components possible, :math:`A=\min(N-1, K)` for mean-centered data (truncated variants return only the first few), and also cannot handle missing data by default.
 
 .. _LVM_PCA_NIPALS_algorithm:
 
@@ -108,7 +108,7 @@ Non-linear iterative partial least-squares (NIPALS)
 
 .. ADD arrow diagram, with numeric labels next to arrows, as in the PLS section.
 
-The non-linear iterative partial least squares (NIPALS) algorithm is a sequential method of computing the principal components. The calculation may be terminated early, when the user deems that enough components have been computed. Most computer packages tend to use the NIPALS algorithm as it has two main advantages: it handles missing data and calculates the components sequentially.
+The non-linear iterative partial least squares (NIPALS) algorithm is a sequential method of computing the principal components. The calculation may be terminated early, when the user deems that enough components have been computed. Chemometrics software commonly uses the NIPALS algorithm as it has two main advantages: it handles missing data and calculates the components sequentially. General-purpose software uses the SVD when the data are complete.
 
 The purpose of considering this algorithm here is three-fold:  it gives additional insight into what the loadings and scores mean; it shows how each component is independent of (orthogonal to) the other components, and it shows how the algorithm can handle missing data.
 
@@ -187,9 +187,9 @@ In summary:
 
 	*	It works well for very large data sets.
 
-	*	It is used by most software packages, especially those that handle missing data.
+	*	It is used by chemometrics software, and by other packages when data are missing.
 
-	*	Of interest: it is well known that Google used this algorithm for the early versions of their search engine, `called PageRank <https://ilpubs.stanford.edu:8090/422/>`_.
+	*	Of interest: it is well known that the early versions of Google's search engine used this algorithm to rank web pages, in a calculation `called PageRank <https://ilpubs.stanford.edu:8090/422/>`_.
 
 .. Kernel methods for PCA
 .. ^^^^^^^^^^^^^^^^^^^^^^

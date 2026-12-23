@@ -325,8 +325,8 @@ directly:
 
 	#.	**To learn about the system**, by interpreting the slope or the intercept. Here the
 		:ref:`confidence interval for that coefficient <LS-CI-for-model-parameters>` is the
-		matching quantity. A reaction rate reported as :math:`k = 0.81 \pm 0.26\,\text{s}^{-1}`
-		and the same rate reported as :math:`k = 0.81 \pm 0.68\,\text{s}^{-1}` support quite
+		matching quantity. A rate constant reported as :math:`k = 0.81 \pm 0.26\,\text{s}^{-1}`
+		and the same rate constant reported as :math:`k = 0.81 \pm 0.68\,\text{s}^{-1}` support quite
 		different conclusions, and the interval is in units of :math:`\text{s}^{-1}`, which is
 		what the reactor design calculation requires.
 
@@ -512,7 +512,7 @@ Confidence intervals for the model coefficients |b0| and |b1|
 
 Up to this point we have made no assumptions about the data. In fact we can calculate the model estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the data. It is only when we need additional information such as :index:`confidence intervals <pair: confidence interval; least squares>` for the coefficients and prediction error estimates that we must make assumptions.
 
-Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a reaction rate (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the reaction rate as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case the reaction rate is known so imprecisely, anywhere from 0.13 to 1.49 :math:`\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is required. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
+Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a rate constant (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the rate constant as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case the rate constant is known so imprecisely, anywhere from 0.13 to 1.49 :math:`\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is required. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
 
 We first take a look at some assumptions in least squares modelling, then return to deriving the confidence interval.
 

@@ -55,7 +55,7 @@ The above guidance about using resolution IV and V designs for characterization 
 
 .. _kg-trade-off-table:
 
-In this text currently, for resolution III, IV and V designs we look at factorial designs. However, there are a number of other design types which can also be used. If you are interested, please research Plackett-Burman designs, Box-Behnken designs, central composite designs, and :ref:`definitive screening designs <DOE-definitive-screening-designs>`.
+:ref:`Plackett-Burman designs <kg-plackett-burman>` are another two-level screening family. :ref:`Definitive screening designs <DOE-definitive-screening-designs>` use three levels, so they screen and also detect curvature. The :ref:`central composite <DOE_central_composite_designs>` and :ref:`Box-Behnken <DOE-box-behnken-designs>` designs, which fit the full quadratic model, are covered with response surface methods.
 
 .. you could also include ideas from this link?
 	https://asq.org/quality-progress/2005/10/statistics-roundtable/how-to-choose-the-appropriate-design.html

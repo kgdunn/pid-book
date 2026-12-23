@@ -69,7 +69,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 	.. literalinclude:: /univariate-review/gists/create-normally-distributed-values.py
 		:language: python
 
-	This is only one of several statistics that describes your data: if you told your customer that the average density of your liquid product was 1.421 g/L, and nothing further, the customer might assume all lots of the same product have a density of 1.421 g/L. But we know from :ref:`our earlier discussion <univariate-about-variability>` that there will be variation. We need information, in addition to the mean, to quantify the distribution of values: *the spread*.
+	This is only one of several statistics that describes your data: if you told your customer that the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our earlier discussion <univariate-about-variability>` that there will be variation. We need information, in addition to the mean, to quantify the distribution of values: *the spread*.
 
 .. _univariate-variance:
 
