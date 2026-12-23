@@ -210,6 +210,13 @@ intersection.
 	print(spec.metadata["sweet_spot_empty"])
 	# False
 
+	# The overlay counts the cells of its plotting grid. On a finer grid, 401 points a side:
+	side = np.linspace(-1, 1, 401)
+	grid = pd.DataFrame({"T": np.repeat(side, 401), "S": np.tile(side, 401)})
+	both = (fit_profit.predict(grid) >= 725) & (fit_purity.predict(grid) >= 90)
+	print(f"{both.mean():.1%}")
+	# 39.8%
+
 	overlay.to_plotly()
 
 .. figure:: ../figures/doe/multi-response-sweet-spot.png
@@ -221,7 +228,7 @@ intersection.
     the shaded region is where both are satisfied. The star marks the setting of highest
     overall desirability, defined in the next subsection.
 
-About 39% of the region studied satisfies both requirements. That is the useful output here:
+About 40% of the region studied satisfies both requirements. That is the useful output here:
 not a single point, but a set of settings among which the operator can choose on other
 grounds, such as which is easiest to hold steady, which is furthest from a safety limit, or
 which the unit happens to be running at already.
@@ -354,9 +361,9 @@ One detail about the region being searched. The search runs over the coded cube,
 :math:`-1` to :math:`+1` on each factor, which is the region the four corner runs span. The
 axial runs of this central composite design sit further out, at 1.41 coded units, so the
 experiment covers a little more ground than the cube. Passing
-``search_bounds=(-alpha, alpha)`` searches that wider region instead. Here it makes no
-difference, because the optimum is already inside the cube, but it would matter for a
-surface still rising at the cube face.
+``search_bounds=(-alpha, alpha)`` searches that wider region instead. For this optimum it makes no
+difference, because it is already inside the cube, but it matters for an optimum that sits
+on the cube face.
 
 .. figure:: ../figures/doe/multi-response-composite-desirability.png
     :align: center
@@ -384,10 +391,21 @@ on them. Counting profit three times as heavily as purity, and then the reverse:
 	# [3, 1]: T 341.1 K, S 1.63 g/L; profit 735, purity 92.0
 	# [1, 3]: T 339.0 K, S 1.66 g/L; profit 730, purity 94.5
 
+	# The [1, 3] answer is on the cube face (339.0 K is coded -1). Search out to the axial runs:
+	alpha = 2 ** 0.5
+	wide = optimize_responses(
+	    models, goals=goals, method="desirability", factor_ranges=ranges,
+	    response_importance=[1, 3], search_bounds=(-alpha, alpha),
+	)["desirability"]
+	print(f"T {wide['optimal_actual']['T']:.1f} K, coded {wide['optimal_coded']['T']:.2f}")
+	# T 338.5 K, coded -1.13
+
 Both answers stay inside the sweet spot, and both move in the direction the importance would
 suggest: favouring profit raises the temperature and gives up purity, and favouring purity
 does the reverse. The spread between the two, about 2 K in temperature, is a measure of how
-much the choice of importances matters here. Note that the value of :math:`D` cannot be
+much the choice of importances matters here. The purity-weighted answer lies on the face of
+the cube that was searched, so the search bound limits it: searched out to the axial runs, it
+moves to 338.5 K and the spread becomes 2.6 K. Note that the value of :math:`D` cannot be
 compared across different importance settings, since the exponents that define it have
 changed.
 

@@ -173,9 +173,12 @@ In source code:
 	UCL = xdb + (3 * S / (an * np.sqrt(N_sub)))
 	print(f"Control limits: [{round(LCL, 2)}; "
 	      f"{round(UCL, 2)}]")
+	# Control limits: [225.55; 252.05]
 
 	print(f"Number > UCL: {(xbar > UCL).sum()}")
+	# Number > UCL: 1
 	print(f"Number < LCL: {(xbar < LCL).sum()}")
+	# Number < LCL: 0
 
 	# Look at the raw data of the subgroup above the UCL,
 	# the 14th bale, before excluding it.
@@ -204,6 +207,7 @@ In source code:
 	UCL = xdb + (3 * S / (an * np.sqrt(N_sub)))
 	print(f"Control limits: [{round(LCL)}; "
 	      f"{round(UCL)}]")
+	# Control limits: [224; 252]
 
 Phase 1 versus phase 2 in this example
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -230,6 +234,12 @@ Nothing has been monitored yet. Phase 1 answers only the question "where should 
 	for k, (value, flag) in enumerate(zip(new_xbar, signals), start=1):
 	    state = "SIGNAL" if flag else "in control"
 	    print(f"Bale {k}: xbar={value} -> {state}")
+	# Bale 1: xbar=242 -> in control
+	# Bale 2: xbar=236 -> in control
+	# Bale 3: xbar=248 -> in control
+	# Bale 4: xbar=254 -> SIGNAL
+	# Bale 5: xbar=240 -> in control
+	# Bale 6: xbar=233 -> in control
 
 The limits are calculated *once*, in phase 1, and then held fixed throughout phase 2. Re-estimating them from the phase 2 data as it arrives would let the centre line, and the limits with it, follow a slow drift and hide the very problem you are trying to detect.
 
@@ -283,6 +293,7 @@ To quantify the probability :math:`\beta`, recall that a Shewhart chart is for m
 	LCL, UCL = -3 * se, 3 * se       # limits around the in-control mean of 0
 	beta = norm.cdf(UCL, delta, se) - norm.cdf(LCL, delta, se)
 	print(f"beta = {beta:.4f} for a {delta} sigma shift, n = {n}")
+	# beta = 0.8413 for a 1.0 sigma shift, n = 4
 
 	x = np.linspace(-4 * se, delta + 4 * se, 600)
 	fig = go.Figure()

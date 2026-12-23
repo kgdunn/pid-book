@@ -145,7 +145,7 @@ The upper and lower control limits for the EWMA plot are plotted in the same way
 
 where :math:`\sigma_{\text{Shewhart}}` represents the standard deviation as calculated for the Shewhart chart; for individual observations (subgroup size 1, as in the example below) this is simply the process standard deviation :math:`\sigma`. The multiplier :math:`L` is usually a value of 3, similar to the 3 standard deviations used in a Shewhart chart, but can of course be set to any level that balances the type I (false alarms) and type II errors (not detecting a deviation which is present already). We write :math:`L` rather than :math:`K` to avoid a clash with the CUSUM reference value :math:`K` of the :ref:`previous section <monitoring_CUSUM_charts>`.
 
-The limits in equation :eq:`ewma-limits` are the steady-state limits. For the first few points the exact standard deviation of :math:`\hat{x}_t` is smaller, by the factor :math:`\sqrt{1-(1-\lambda)^{2t}}`, so many software packages draw limits that start narrower and widen to the steady-state value within a handful of samples.
+The limits in equation :eq:`ewma-limits` are the steady-state limits. For the first few points the exact standard deviation of :math:`\hat{x}_t` is smaller, by the factor :math:`\sqrt{1-(1-\lambda)^{2t}}`, so many software packages draw limits that start narrower and widen to the steady-state value: within a few samples for a large :math:`\lambda`, and over about 20 samples for :math:`\lambda = 0.1`.
 
 The next plot shows visually what happens as the weight of :math:`\lambda` is changed. In this example a shift of :math:`\Delta = 1\sigma = 3` units occurs abruptly at :math:`t=150`. This is of course not known in practice, but the purpose here is to illustrate the effects of choosing :math:`\lambda`. Prior to that change the process mean is :math:`\mu=20` and the raw data has :math:`\sigma = 3`.
 
@@ -197,14 +197,14 @@ Worked example
 
 Here is a worked example, starting with the assumption the process is at the target value of :math:`T = 200` units, and :math:`\lambda=0.3`. We intentionally show what happens if the new value stays fixed at 190: you see the value plotted gets only a weight of 0.3, while the 0.7 weight is for the prior historical value. Slowly the value plotted catches up, but there is always a lag. The value plotted on the chart is from the first equation in the set of :eq:`ewma-derivation-2`, namely :math:`\hat{x}_t = \lambda x_t + (1-\lambda)\hat{x}_{t-1}`.
 
-============= ==================== ==================================================
+============= ==================== ====================================================
 Sample number Raw data :math:`x_t` Value plotted on chart: :math:`\hat{x}_t`
-============= ==================== ==================================================
+============= ==================== ====================================================
 0             NA                   200
 1             200                  :math:`0.3 \times 200 + 0.7 \times 200 = 200`
 2             210                  :math:`0.3 \times 210 + 0.7 \times 200 = 203`
 3             190                  :math:`0.3 \times 190 + 0.7 \times 203 = 199.1`
-4             190                  :math:`0.3 \times 190 + 0.7 \times 199.1 = 196.4`
-5             190                  :math:`0.3 \times 190 + 0.7 \times 196.4 = 194.5`
-6             190                  :math:`0.3 \times 190 + 0.7 \times 194.5 = 193.1`
-============= ==================== ==================================================
+4             190                  :math:`0.3 \times 190 + 0.7 \times 199.1 = 196.37`
+5             190                  :math:`0.3 \times 190 + 0.7 \times 196.37 = 194.46`
+6             190                  :math:`0.3 \times 190 + 0.7 \times 194.46 = 193.12`
+============= ==================== ====================================================

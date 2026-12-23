@@ -787,8 +787,8 @@ four-factor main-effects-and-quadratic model.
         - 3.67
         - 2.52
     *   - :math:`\downarrow\ I`, average SPV
-        - 6.59
-        - 6.19
+        - 6.60
+        - 6.20
     *   - :math:`\downarrow\ G`, maximum SPV
         - 9.00
         - 13.00
@@ -843,6 +843,17 @@ design is lower on both :math:`|r|` summaries, the nine-run DSD on both VIF summ
 	    print(f"{A:.2f} {len(design) * A:.1f}")
 	# 3.67 33.0
 	# 2.52 32.7
+
+	# I in closed form: the run count times trace(inv(X'X) B), where B holds the averages over
+	# the cube of the products of the model terms (1/3 for x**2, 1/5 for x**4, 1/9 for x1**2 x2**2).
+	B = np.diag([1.0] + [1 / 3] * 4 + [1 / 5] * 4)
+	B[0, 5:] = B[5:, 0] = 1 / 3
+	B[5:, 5:] += (1 - np.eye(4)) / 9
+	for design in (dsd4, omars4):
+	    X = np.column_stack([np.ones(len(design)), design, design**2])
+	    print(f"{len(design) * np.trace(np.linalg.inv(X.T @ X) @ B):.2f}")
+	# 6.60
+	# 6.20
 
 Read this for the method, not for a verdict on the design types. The rows rank these two particular
 designs on one model; they do not say that an OMARS design is in general better or worse than a
