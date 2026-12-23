@@ -133,34 +133,43 @@ Fixed and random block effects
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 So far the block has been a single :math:`\pm 1` column (the :math:`ABC` contrast, or the factor
-:math:`D`), and we estimated its effect like any other. Whether to treat that block effect as
-*fixed* or *random* is a modelling choice, and it depends on where the blocks came from.
+:math:`D`), whose effect was confounded with the three-factor interaction. Whether to treat that
+block effect as *fixed* or *random* is a modelling choice, and it depends on where the blocks came
+from.
 
-Treat the blocks as **fixed** when they are specific, non-repeatable conditions and you care only
-about the runs you actually performed: this particular reactor versus that one, or these two
-particular batches of material. Each block then carries its own effect, so :math:`b` blocks cost
+Treat the blocks as **fixed** when the blocks in the experiment are the only ones of interest: this
+particular reactor versus that one. Fixed blocks are also the practical choice when there are too
+few blocks to estimate a variance between them, as with the two batches of material in the
+eight-run example. Each block then carries its own effect, so :math:`b` blocks cost
 :math:`b - 1` parameters to estimate. Ordinary least squares handles this, and it is what the
 confounding approach above does. The limitation is that a fixed-block model says nothing about a
 *future* block: it describes only the blocks in hand.
 
 Treat the blocks as **random** when they are a sample from a larger population you want to
 generalize over. A blocking factor is usually not under your control and not reproducible: you can
-include several days, operators, or supplier lots in the study, but you cannot recreate a given day
+include several days, shifts, or supplier lots in the study, but you cannot recreate a given day
 or lot to run more experiments on it later. When the interest is in future days or lots, model the
 block-to-block variation as random. The block effect :math:`\gamma_i` is then a draw from a
 distribution with variance :math:`\sigma_\gamma^2`, and quantifying the differences between blocks
-costs just that *one* variance parameter, no matter how many blocks there are.
+costs just that *one* variance parameter, no matter how many blocks there are. That one parameter
+is estimated from the differences between the blocks, so it is only as well determined as the
+number of blocks allows: with two or three blocks, as in the eight-run example with its two batches,
+there is too little information to estimate a variance, and the blocks are treated as fixed.
 
 Writing the response of the :math:`j`-th run in block :math:`i`,
 
 .. math::
 
-	Y_{ij} = \mathbf{f}'(\mathbf{x}_{ij})\,\boldsymbol{\beta} + \gamma_i + \varepsilon_{ij},
+	y_{ij} = \mathbf{f}^T(\mathbf{x}_{ij})\,\boldsymbol{\beta} + \gamma_i + \varepsilon_{ij},
 
+where the vector :math:`\mathbf{f}(\mathbf{x}_{ij})` holds the model terms of that run
+(:math:`1, x_A, x_B, x_A x_B`, and so on) and :math:`\boldsymbol{\beta}` their coefficients,
 gives a :index:`mixed model <pair: mixed model; experiments>`: the factor effects
 :math:`\boldsymbol{\beta}` are *fixed*, while the block effects
 :math:`\gamma_i \sim N(0, \sigma_\gamma^2)` and the residuals
-:math:`\varepsilon_{ij} \sim N(0, \sigma_\varepsilon^2)` are *random*. Two runs in the same block
+:math:`\varepsilon_{ij} \sim N(0, \sigma_\varepsilon^2)` are *random* and independent of each
+other. The block shifts every run in it by the same amount :math:`\gamma_i`, the
+:ref:`additive block effect <kg-additive-block-effect>`. Two runs in the same block
 share the same :math:`\gamma_i`, so they are correlated. That within-block (intraclass) correlation
 is
 
@@ -169,9 +178,12 @@ is
 	\rho = \frac{\sigma_\gamma^2}{\sigma_\gamma^2 + \sigma_\varepsilon^2},
 
 the fraction of the total variance that the block-to-block differences account for. The two
-variance components are the two scatters in the figure below: :math:`\sigma_\gamma` is the spread of
-the block means about the grand mean, and :math:`\sigma_\varepsilon` is the scatter of the runs
-about their own block mean.
+variance components are the two scatters in the figure below. There the four runs of a block are
+repeats at the same factor settings, so :math:`\mathbf{f}^T(\mathbf{x}_{ij})\,\boldsymbol{\beta}`
+is the same for every run. Then :math:`\sigma_\gamma` is the spread of the true block levels about
+the overall mean, and :math:`\sigma_\varepsilon` is the scatter of the runs about their own block
+level. The spread of the observed block means is slightly larger than :math:`\sigma_\gamma`, because
+each mean of four runs also carries :math:`\sigma_\varepsilon^2/4`.
 
 .. code-block:: python
 
@@ -202,9 +214,9 @@ about their own block mean.
 	:alt: blocking-variance-components.py
 
 	The two variance components of a blocked experiment. Each block (day) has a mean offset from
-	the grand mean; the spread of those offsets is :math:`\sigma_\gamma`, the random block effect.
-	Within a block, the runs scatter about the block mean by :math:`\sigma_\varepsilon`, the
-	residual. The larger :math:`\sigma_\gamma` is relative to :math:`\sigma_\varepsilon`, the more
+	the grand mean; the spread of those offsets is :math:`\sigma_\gamma`, the standard deviation of
+	the block effects. Within a block, the runs, which are repeats at the same factor settings,
+	scatter about the block mean by :math:`\sigma_\varepsilon`, the residual. The larger :math:`\sigma_\gamma` is relative to :math:`\sigma_\varepsilon`, the more
 	alike two runs from the same block are.
 
 The two ways of modelling the block differ in what they cost and what they deliver. Fixed blocks
@@ -212,20 +224,32 @@ make no assumption about a population of blocks, but they spend :math:`b - 1` pa
 predict beyond the blocks that were run. Random blocks spend a single variance parameter and support
 statements about future blocks, at the cost of assuming the blocks are exchangeable draws. Because
 random blocks are so much cheaper in parameters, a fixed-block design needs more runs to fit the
-same factor model: when each block holds only two runs, the smallest fixed-block design needs
-roughly twice as many runs as the smallest random-block design.
+same factor model: when each block holds only two runs and the model has many terms, the smallest
+fixed-block design needs roughly twice as many runs as the smallest random-block design.
 
-Because the responses within a block are correlated, ordinary least squares is no longer the most
-precise estimator (it stays unbiased, but discards the correlation). The mixed model is fitted by
+The saving has a cost. The random-block model needs fewer runs because it also uses the differences
+between blocks, and those differences carry the block variance: an effect that is not orthogonal to
+the blocks is then estimated with a variance that includes :math:`\sigma_\gamma^2`. If the blocks
+differ much more than the runs within them, that extra information is worth little, and the two
+models give nearly the same estimates.
+
+Because the responses within a block are correlated, the standard errors that ordinary least squares
+reports are no longer right, and when the blocks are not orthogonal to the factor effects its
+estimates are also less precise than they could be (they stay unbiased). For an orthogonally
+blocked design, such as the :math:`2^3` factorial in two blocks on this page, the factor effects are
+the same either way. The mixed model is fitted by
 *generalized least squares* (GLS), which weights the correlated responses through their
 covariance, with the variance components :math:`\sigma_\gamma^2` and :math:`\sigma_\varepsilon^2`
-estimated by *restricted maximum likelihood* (REML), a method that returns unbiased variance
-estimates. Statistical software does this for you; the derivation is given in
+estimated by *restricted maximum likelihood* (REML), which corrects the downward bias of maximum
+likelihood by allowing for the degrees of freedom used to estimate the factor effects. Statistical
+software does this for you; the derivation is given in
 :ref:`Goos and Jones <DOE_references>`.
 
 Whichever way the block is modelled, making the grouping explicit pulls the block-to-block variation
-out of the residual. That lowers the error variance, :math:`\sigma_\varepsilon^2`, which raises the
-:ref:`power <DOE-statistical-power>` of the significance tests for the factor effects. So blocking a
+out of the residual: the residual variance of the analysis falls from
+:math:`\sigma_\gamma^2 + \sigma_\varepsilon^2` to :math:`\sigma_\varepsilon^2`. When the blocks
+really differ, that gain outweighs the degrees of freedom the block terms use, and the
+:ref:`power <DOE-statistical-power>` of the significance tests for the factor effects rises. So blocking a
 known source of variation does two things at once: it keeps the disturbance from biasing the factor
 effects, and it sharpens the tests of those effects.
 

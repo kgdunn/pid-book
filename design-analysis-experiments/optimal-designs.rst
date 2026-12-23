@@ -533,29 +533,38 @@ follow-up runs are developed in :ref:`Goos and Jones <DOE_references>`.
 Blocking when an orthogonal block is impossible
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The block-for-drift term added just above was orthogonal to the factor effects by construction, and
-classical :ref:`blocking <DOE_blocking_section>`, which confounds a high-order interaction with the
-block, also keeps the block orthogonal to the effects of interest. Orthogonal blocking is the ideal,
-but it is not always attainable.
+Classical :ref:`blocking <DOE_blocking_section>`, which confounds a high-order interaction with the
+block, keeps the block orthogonal to the effects of interest. The block-for-drift term added just
+above is already not quite orthogonal to them: the seven new runs of that example cannot be split
+evenly between the two levels of a factor. Orthogonal blocking is the ideal, but it is not always
+attainable.
 
 Consider a six-factor half-fraction (a 32-run :math:`2^{6-1}` design) that has to be run in eight
 blocks of four, one block per day, because the measuring apparatus is recalibrated daily. The goal
-is to estimate all six main effects and all fifteen two-factor interactions: with the eight block
-effects that is only :math:`6 + 15 + 8 = 29` parameters, which 32 runs can support. Yet every
+is to estimate all six main effects and all fifteen two-factor interactions: with an intercept and
+seven block contrasts (eight block means) that is only :math:`6 + 15 + 8 = 29` parameters, which
+32 runs can support. Yet every
 orthogonal arrangement of the eight blocks forces three of the two-factor interactions to be
-confounded with block contrasts, so those three cannot be estimated at all. Doubling the run count
-does not rescue the situation: more runs bring more blocks, and so more block parameters to absorb.
+confounded with block contrasts, so those three cannot be estimated at all. The obstacle is the
+block size, not the run count. Four runs can keep at most three two-level columns balanced and
+mutually orthogonal, so with six factors at least three pairs of factors move together within every
+block, and their interactions are confounded with blocks. Doubling the experiment to 64 runs in
+sixteen blocks of four therefore leaves three interactions confounded as well.
 
 The optimal-design recipe handles it. Instead of insisting on orthogonal blocks, a D-optimal design
 chooses the run-to-block assignment that makes the blocks *nearly* orthogonal to the factor effects,
-so that all 29 effects become estimable. The price is a small correlation between the block contrasts
-and a few of the factor effects, which shows up as a
-:ref:`variance inflation factor <DOE-variance-inflation-factors>` slightly above one for those
-effects. Reading the VIFs tells you exactly how much precision the non-orthogonal blocking costs; for
-an optimally blocked design that cost is usually minor, and in exchange every effect of interest can
+so that all 21 factor effects become estimable. The price is that the blocks are no longer orthogonal
+to all of the interactions, which shows up as a
+:ref:`variance inflation factor <DOE-variance-inflation-factors>` (VIF) above one for those
+effects. Reading the VIFs tells you exactly how much precision the non-orthogonal blocking costs. In
+the most D-efficient designs found for this problem the six main effects keep a VIF of 1.0, while
+six to ten of the fifteen interactions have a VIF of 1.5 or 2.0, so their standard errors are 22%
+or 41% larger than in an orthogonal design. With blocks of four runs no design avoids this: the
+average VIF over the 21 effects is at least 1.17. In exchange every effect of interest can
 be estimated. If the blocks can be treated as
 :ref:`random rather than fixed <DOE-fixed-and-random-blocks>`, fewer runs are needed still, because
-the blocks then cost a single variance parameter rather than one per block. Optimal blocking is
+the blocks then cost a single variance parameter rather than one per block; an effect that is not
+orthogonal to the blocks then carries the block variance, as that section explains. Optimal blocking is
 developed in :ref:`Goos and Jones <DOE_references>`.
 
 .. _DOE-categorical-factors:
