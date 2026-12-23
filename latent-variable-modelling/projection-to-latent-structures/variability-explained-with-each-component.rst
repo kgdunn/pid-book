@@ -130,7 +130,7 @@ modelled as well.
 ..
 .. This question is best answered by first reading the subsection above called ":ref:`How do I use a PLS model on new data <LVM-PLS-on-new-data>`". After that, please read the description of deflation in the section on the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>`.
 
-.. Comparison to MLR (using R)
+.. Comparison to MLR
 .. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ..
 .. .. Still to come.

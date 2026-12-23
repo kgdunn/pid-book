@@ -28,7 +28,7 @@ Indicator variables, also called dummy variables, are most often binary variable
 Sometimes these variables are imported into the computer software, but *not used in the model*. They are only used in the display of results, where the indicator variable is shown in a different colour or with a different marker shape. We will see :ref:`an example of this for process troubleshooting <LVM_troubleshooting>`, to help isolate causes for poor yield from a process:
 
 .. image:: ../../figures/examples/raw-material-outcome/process-troubleshooting.png
-	:alt:	../../figures/examples/raw-material-outcome/process-troubleshooting.R
+	:alt: Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements
 	:scale: 80
 	:width: 750px
 	:align: center
