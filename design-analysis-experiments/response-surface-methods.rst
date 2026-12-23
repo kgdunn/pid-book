@@ -133,6 +133,10 @@ The model is fitted from the four corner runs (the centre run is held back to ch
 	print(round(dS_actual, 2))
 	# 0.61
 
+	# Curvature check: the baseline run at the centre, $407, less the model's prediction there.
+	print(f"{407 - b[0]:.1f}")
+	# 21.5
+
 The model shows that we can expect an increase of $55/day of profit for a unit increase in :math:`x_T` (coded units). In real-world units that would require increasing temperature by :math:`\Delta x_{T,\text{actual}} = (1) \times \Delta_T /2` = 5K to achieve that goal. That scaling factor comes from the coding we used:
 
 .. math::
@@ -142,7 +146,7 @@ The model shows that we can expect an increase of $55/day of profit for a unit i
 
 Similarly, we can increase :math:`S` by :math:`\Delta x_S = \text{1 unit} = 1 \times \Delta_S/2 = 0.5/2` = 0.25 g/L real-world units, to achieve a $134 per day profit increase.
 
-The interaction term is small, indicating the response surface is mostly linear in this region. The illustration shows the model's contours (straight, green lines). Notice that the model contours are a good approximation to the actual contours (dotted, light grey), which are unknown in practice.
+The interaction term is small, so the fitted surface is a plane with little twist. The baseline run checks for curvature: the model predicts $385.5 at the centre and the baseline gave $407, a difference of $21.5, which is small compared with the coefficients of 55 and 134, so a planar model is adequate in this region. The illustration shows the model's contours (straight, green lines). Notice that the model contours are a good approximation to the actual contours (dotted, light grey), which are unknown in practice.
 
 .. image:: ../figures/doe/RSM-base-case-with-first-factorial-notes.png
 	:alt:	RSM-base-case.py
@@ -397,7 +401,9 @@ over the region with the square root of this average. The bioreactor has no repl
 	# 3.7, 17
 
 The fitted profit changes by about 62 average standard errors across the nine runs, so the
-high-profit region that the contours of this model mark out is not an artefact of noise.
+differences in profit that the model shows among the runs are not an artefact of noise. The check
+covers the region of the runs. The predicted maximum lies outside that region, and the
+:ref:`canonical analysis <DOE-RSM-canonical-analysis>` gives the standard error there.
 
 That reading depends on :math:`s`, which rests on 3 degrees of freedom and also contains any lack of
 fit. Lack of fit makes :math:`s` larger and the ratio smaller. The few degrees of freedom can make
@@ -455,27 +461,37 @@ stationary point along the eigenvector changes :math:`\hat{y}` by :math:`\lambda
 	      f"profit {top['predicted_response']:.0f}; inside the design: {top['inside_design_space']}")
 	# T 343.1 K, S 1.61 g/L, profit 736; inside the design: False
 
+	# The standard error of the fitted value at the stationary point.
+	rsm_top = rsm_fit.get_prediction(pd.DataFrame({"T": [xs["T"]], "S": [xs["S"]]}))
+	print(f"{rsm_top.se_mean[0]:.1f}")
+	# 8.3
+
 The profit surface is a maximum, at the setting read off the contours by eye. The eigenvector of the
 eigenvalue larger in size, :math:`-12.3`, points almost along substrate concentration, and that of
 the smaller one, :math:`-4.0`, almost along temperature. For the same move in coded units, profit
 therefore falls about three times faster when substrate moves away from its best value than when
 temperature does, so the best temperature is the less precisely located of the two. The stationary
-point also lies outside the region the design covers, so it is an extrapolation, and a confirmation
-run there is what tests it.
+point also lies outside the region the design covers, so it is an extrapolation: the fitted value
+there has a standard error of 8.3, against an average of 1.88 at the runs. A confirmation run there
+is what tests it.
 
 A ridge takes one of two forms. On a *stationary ridge* the response is level along the ridge, so
 a line (or, with more factors, a plane) of settings gives almost the same best response, and the
 choice among them can be made on other grounds, such as cost or ease of control. On a *rising
 ridge* the response keeps increasing slowly along it, the stationary point lies far outside the
-region, and the next experiments follow the ridge. The *B canonical form* separates the two cases.
-It is written about a point near the design rather than about the stationary point. In the form
-``optimize_responses`` returns as ``b_canonical``, that point is the one on the ridge axis (the
+region, and the next experiments follow the ridge. The *ridge form* of the fitted surface separates the two
+cases. It is written about a point near the design and not about the stationary point. That point
+is the one on the ridge axis (the
 line through the stationary point along the eigenvector whose eigenvalue :math:`\lambda_k` is near
 zero) nearest the centre of the design, and the surface becomes :math:`\hat{y} = y_0 + \theta X_k
 + \sum_i \lambda_i X_i^2`. The :math:`X_i` are distances from that point along the eigenvectors,
 :math:`y_0` is the fitted response there, and :math:`\theta` is the slope along the ridge axis.
 With :math:`\lambda_k` near zero, a :math:`\theta` near zero is a stationary ridge and a clearly
-nonzero :math:`\theta` is a rising ridge. The ``flat_tolerance`` argument sets how small an
+nonzero :math:`\theta` is a rising ridge. ``optimize_responses`` returns this form as
+``ridge_form``. It is not either of the two forms that Box and Draper name in *Response Surfaces, Mixtures, and Ridge Analyses* (2007): their *A canonical
+form* only rotates the axes about the centre of the design and keeps a slope along every axis, and
+their *B canonical form* also moves the origin to the stationary point and has no linear terms. The
+``flat_tolerance`` argument sets how small an
 eigenvalue must be, relative to the largest, to be read as zero.
 
 A ridge can also point to a better variable. Along a ridge one factor can be traded for another
@@ -547,7 +563,7 @@ term instead leaves exactly the same residuals. The $2.75 could therefore be a s
 two sets of runs or curvature that the quadratic does not describe. A centre run in the axial block
 separates the two.
 
-This example has demonstrated how powerful response surface methods are. A minimal number of experiments has quickly converged onto the true, unknown process optimum. We achieved this by building successive least squares models that approximate the underlying surface. Those least squares models are built using the tools of fractional and full factorials and basic optimization theory, to climb the hill of steepest ascent.
+This example has demonstrated the response surface method. Sixteen experiments after the baseline have brought the process from $407 per day to a region where $725 per day was measured, and the fitted model points to a nearby setting predicted to give about $736, which a confirmation run would test. We achieved this by building successive least squares models that approximate the underlying surface. Those least squares models are built using the tools of fractional and full factorials and basic optimization theory, to climb the hill of steepest ascent.
 
 .. youtube:: https://www.youtube.com/watch?v=h80k3AusIcI&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=56
 
@@ -869,7 +885,7 @@ The general approach for response surface modelling
 
 #.	At this point you repeat the factorial experiment from step 1, making the last best response value your new baseline. This is also a good point to reintroduce factors that you may have omitted earlier. Also, if you have a binary factor; investigate the effect of alternating its sign at this point. These additional factorial experiments should also include center points.
 
-#.	Repeat steps 1 through 5 until the linear model estimate starts to show evidence of curvature, or that the interaction terms start to dominate the main effects. This indicates that you are reaching an optimum.
+#.	Repeat steps 1 through 5 until the linear model estimate starts to show evidence of curvature, or that the interaction terms start to dominate the main effects. This indicates that a plane no longer describes the surface, as happens near an optimum, and also on a ridge or near a saddle.
 
 	-	.. _kg-curvature-check:
 

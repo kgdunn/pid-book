@@ -20,7 +20,7 @@ You will certainly have seen the recommendation that we must **c**\ hange **o**\
 
 	*	.. _kg-cost:
 
-		University labs are notorious for asking you to change one variable at a time. The reason is that these labs intend for you to learn what the effect of a single variable is on some other variable (e.g. change temperature in a distillation column to improve product purity). The labs teach you that this is good scientific procedure, which is fine if your goal is to only initially learn about a system, especially a new system that has never been explored.
+		University labs are notorious for asking you to change one variable at a time. The reason is that these labs intend for you to learn what the effect of a single variable is on some other variable (e.g. change temperature in a distillation column to improve product purity). The labs teach you that this is good scientific procedure, and it does isolate the effect of one variable when nothing else changes. It does not show how the variables act together.
 
 		However, when you want to *optimize and improve* a process, then a different style of experiments is required, where multiple factors are changed simultaneously.
 
@@ -59,4 +59,4 @@ We have not yet even considered the effect of the other four variables of dissol
 
 .. _kg-designed-experiment:
 
-Designed experiments, on the other hand, provide an efficient mechanism to learn about a system, often in fewer runs than the COST approach, and avoid misleading conclusions that might be drawn from the COST approach. Designed experiments are always run in random order -- as we will presently see -- and we will get the same result, no matter the order.
+Designed experiments, on the other hand, provide an efficient mechanism to learn about a system, often in fewer runs than the COST approach, and avoid misleading conclusions that might be drawn from the COST approach. The runs of a designed experiment are chosen before any of them is made, and they are run in random order, as we will presently see. The conclusions then do not depend on which factor we chose to investigate first.

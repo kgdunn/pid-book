@@ -4,7 +4,7 @@ Summary so far
 -	The factorial experimental design is intentionally constructed so that each factor is independent of the others. There are :math:`2^k` experiments for :math:`k` factors.
 
 	-	This implies the :math:`\mathbf{X}^T\mathbf{X}` matrix is easily constructed (a diagonal matrix, with a value of :math:`2^k` for each diagonal entry).
-	-	These coefficients have the lowest variability possible: :math:`(\mathbf{X}^T\mathbf{X})^{-1}S_E^2`.
+	-	For a given number of runs, and with every factor kept between its low and high level, these coefficients have the lowest variance possible: :math:`(\mathbf{X}^T\mathbf{X})^{-1}S_E^2`.
 	-	We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the value of the coefficient is unrelated to the other values.
 
 -	.. _kg-hierarchy-rule:
@@ -20,7 +20,7 @@ Summary so far
 
 	For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page 185.
 
--	Factorial designs use the collected data much more efficiently than one-at-a-time experimentation. As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, the estimated variance is halved when using a factorial design compared to a COST approach.
+-	Factorial designs use the collected data much more efficiently than one-at-a-time experimentation. As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, for two factors, the four runs of a factorial give each main effect with half the variance that the three runs of a COST approach give, and they give the interaction as well. The COST approach needs six runs, each of its three conditions run twice, to match that variance.
 
 -	.. _kg-robustness:
 

@@ -181,9 +181,9 @@ the least squares model:
 	print(f"g = {model.coefficients_[0]:.1f}, {lower:.1f} <= g <= {upper:.1f}")
 	# g = 49.1, -21.4 <= g <= 119.6
 
-Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
+Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the 95% confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
 
-Both methods give identical results, but by very different routes.
+Both methods give identical results, but by very different routes. Both also treat the two reactors' values as independent groups. Each row of this data set is in fact one lot of raw material split between the reactors, a pairing that the :ref:`section on randomization <DOE-randomization>` returns to.
 
 .. _DOE-randomization:
 
@@ -196,7 +196,7 @@ The importance of randomization
 
 .. _kg-randomization:
 
-We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-set>` that experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from impacting the system.
+We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-set>` that experiments must be performed in random order, so that unmeasured and uncontrolled disturbances are not systematically aligned with the change we are testing. The disturbances still act, but their influence then appears as noise and not as a false effect.
 
 .. _kg-ex-tea:
 
@@ -206,7 +206,7 @@ The concept of randomization was elegantly described in an example by Fisher in 
 
 .. _kg-randomization-test:
 
-Let's take a look at a more engineering-oriented example. We :ref:`previously considered <univariate-CO2-question>` the brittleness of a material made in either TK104 or TK107. The same raw materials were charged to each reactor. So, in effect, we are testing the difference due to using reactor TK104 or reactor TK107. Let's call them case A (TK104) and case B (TK107) so the notation is more general. We collected 20 brittleness values from TK104 and 23 values from TK107. We will only use the first 8 values from TK104 and the first 9 values from TK107 (you will see why soon):
+Let's take a look at a more engineering-oriented example. We :ref:`previously considered <univariate-CO2-question>` the brittleness of a material made in either TK104 or TK107. Each lot of raw material was split between the reactors, so each row of that data set is a matched pair. To show the mechanics of a reference set for two independent groups, we first ignore the pairing and treat the values from each reactor as a separate sample; the pairing is taken up after the figure. Let's call them case A (TK104) and case B (TK107) so the notation is more general. We collected 20 brittleness values from TK104 and 23 values from TK107. We will only use the first 8 values from TK104 and the first 9 values from TK107 (you will see why soon):
 
 .. tabularcolumns:: |l|lllllllll|
 
@@ -253,6 +253,22 @@ You can build the reference distribution yourself; enumerating all 24,310 splits
 	print(len(differences), f"{observed:.1f}", exceed, f"{1 - exceed / len(differences):.1%}")
 	# 24310 63.2 4956 79.6%
 
+	# A random sample of the splits estimates that probability without enumerating them all.
+	rng = np.random.default_rng(0)
+	sampled = np.array([rng.permutation(outcomes) for _ in range(100_000)])
+	sampled_differences = sampled[:, n_A:].mean(axis=1) - sampled[:, :n_A].mean(axis=1)
+	print(f"{(sampled_differences <= observed).mean():.1%}")
+	# 79.4%
+
+	# The first 8 values of each case are matched pairs, one lot of raw material each. The
+	# reference set for pairs is every assignment of signs to the 8 differences, B minus A.
+	paired = case_B[:n_A] - case_A
+	sign_sets = itertools.product([-1, 1], repeat=n_A)
+	paired_means = [np.mean(np.array(signs) * paired) for signs in sign_sets]
+	as_large = sum(m >= paired.mean() for m in paired_means)
+	print(len(paired_means), f"{paired.mean():.1f}", as_large, f"{as_large / len(paired_means):.1%}")
+	# 256 60.4 1 0.4%
+
 	# The t-distribution with n_A + n_B - 2 = 15 degrees of freedom, on the scale of the
 	# difference (its pooled standard error) and of the histogram's counts.
 	from scipy import stats
@@ -260,6 +276,8 @@ You can build the reference distribution yourself; enumerating all 24,310 splits
 	dof = n_total - 2
 	s_pooled = np.sqrt(((n_A - 1) * case_A.var(ddof=1) + (len(case_B) - 1) * case_B.var(ddof=1)) / dof)
 	std_error = s_pooled * np.sqrt(1 / n_A + 1 / len(case_B))
+	print(f"{observed / std_error:.4f}", f"{stats.t.cdf(observed / std_error, dof):.1%}")
+	# 0.8435 79.4%
 	width = (max(differences) - min(differences)) / 50
 	curve_x = np.linspace(min(differences), max(differences), 201)
 	curve_y = stats.t.pdf(curve_x / std_error, dof) / std_error * len(differences) * width
@@ -280,6 +298,8 @@ You can build the reference distribution yourself; enumerating all 24,310 splits
 
 The figure shows the differences in the averages, :math:`\overline{y}_B - \overline{y}_A`, for the 24,310 realizations. The vertical line represents the difference in the average for the one particular set of numbers we measured in the experiment. The smooth curve is the :math:`t`-distribution with 15 degrees of freedom, scaled to the same number of experiments, so that the two ways of judging the result can be compared directly.
 
-Recall that independence is required to calculate the :math:`z`-value for the average difference and compare it against the :math:`t`-distribution. By randomizing our experiments, we are able to guarantee that the results we obtain from using :math:`t`-distributions are appropriate. Without randomization, these :math:`z`-values and confidence intervals may be misleading.
+Recall that independence is required to calculate the :math:`z`-value for the average difference and compare it against the :math:`t`-distribution. Randomizing the runs is what justifies using the :math:`t`-distribution as an approximation to this reference distribution. Without randomization, these :math:`z`-values and confidence intervals may be misleading.
 
-The reason we prefer using the :math:`t`-distribution approach over randomization is that formulating all random combinations and then calculating all the average differences as shown here quickly becomes impractical. The complete dataset has 20 values from group A and 23 values from group B, which can be split in 960,566,918,220 ways. Enumerating them in Python takes about 3.5 seconds per million combinations on a current machine, so the full set would take around 40 days of computing, against a fraction of a second for the :math:`t`-distribution result.
+The two cases here are not independent groups, though. The first 8 values of each case come from the same 8 lots of raw material, and case B is the higher of the two in every one of those pairs. For matched pairs the reference set is built from the 8 differences, B minus A: if there is no difference between the reactors, each difference is as likely to be negative as positive, which gives :math:`2^8 = 256` assignments of signs. The observed average difference, 60.4, is the largest of the 256, a probability of 0.4%, where the unpaired reference set has 20.4% of its splits beyond the observed one. The variation from lot to lot is large compared with the difference between the reactors, and the :ref:`paired analysis <univariate_paired_tests>` removes it.
+
+The reason we prefer using the :math:`t`-distribution approach over randomization is that formulating all random combinations and then calculating all the average differences as shown here quickly becomes impractical. The complete dataset has 20 values from group A and 23 values from group B, which can be split in 960,566,918,220 ways. Enumerating them in Python takes about 3.5 seconds per million combinations on a current machine, so the full set would take around 40 days of computing, against a fraction of a second for the :math:`t`-distribution result. In practice the splits are sampled and not enumerated: the 100,000 random splits of the 17 values in the code give 79.4%, against 79.6% from all 24,310.

@@ -23,7 +23,7 @@ Now consider putting all 16 runs together and analyzing the joint results. There
 
 .. _kg-single-factor-foldover:
 
-So our **general conclusion** is: switching the sign of one factor will de-alias that factor's main effect, and all its associated two-factor interactions when analyzing the two fractional factorials together. In the above example, we will have an unconfounded estimate of **C** and 2-factor interactions involving **C** will be unconfounded with main effects: i.e. **AC**, **BC**, **CD**, **CE**, **CF** and **CG**.
+So our **general conclusion** is: switching the sign of one factor will de-alias that factor's main effect, and all its associated two-factor interactions when analyzing the two fractional factorials together. In the above example, we will have an estimate of **C** that is free of all two-factor interactions, and 2-factor interactions involving **C** will be unconfounded with main effects: i.e. **AC**, **BC**, **CD**, **CE**, **CF** and **CG**. The other six main effects remain aliased with the two-factor interactions that do not involve **C** (for example, **A** with **BD** and **FG**), so the 16 runs together are still a resolution III design.
 
 *Increase design resolution* (switching all signs)
 
@@ -69,4 +69,4 @@ On analyzing the data, the experimenter discovers that factor **C** does not act
 
 .. _kg-projectivity:
 
-This projectivity of factorials holds in general for a larger number of factors. The above example, actually a :math:`2^{3-1}_\text{III}` experiment, was a case of projectivity = 2. In general, projectivity = :math:`P` = resolution :math:`-` 1. So if you have a resolution IV fractional factorial, then it has projectivity = :math:`P = 4 - 1`, implying that it contains a full factorial in 3 factors. So a :math:`2^{6-2}_\text{IV}` (16 runs) system with 6 factors, contains an embedded full factorial using a combination of any 3 factors; if any 3 factors were found unimportant, then a replicated full factorial exists in the remaining 3 factors.
+This projectivity of factorials holds in general for a larger number of factors. The above example, actually a :math:`2^{3-1}_\text{III}` experiment, was a case of projectivity = 2. In general, for a fractional factorial built from generators, as the ones in this chapter are, projectivity = :math:`P` = resolution :math:`-` 1. Designs that are not built from generators can have a higher projectivity: the 12-run :ref:`Plackett-Burman design <DOE-saturated-screening-designs>` has resolution III but projectivity 3. So if you have a resolution IV fractional factorial, then it has projectivity = :math:`P = 4 - 1`, implying that it contains a full factorial in 3 factors. So a :math:`2^{6-2}_\text{IV}` (16 runs) system with 6 factors, contains an embedded full factorial using a combination of any 3 factors; if any 3 factors were found unimportant, then a replicated full factorial exists in the remaining 3 factors.

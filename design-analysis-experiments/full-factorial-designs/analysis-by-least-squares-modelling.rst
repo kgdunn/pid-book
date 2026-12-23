@@ -111,7 +111,7 @@ Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\ma
 		:align: center
 		:scale: 45
 
-	The 61.5 term in the least squares model is the expected conversion at the baseline conditions. Notice from the least squares equations how it is just the average of the four experimental values, even though we did not actually perform an experiment at the center.
+	The 61.5 term in the least squares model is the expected conversion at the baseline conditions. Notice from the least squares equations how it is just the average of the four experimental values: no run at the center is among the values the model was fitted to. The baseline itself was run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface plotted in the previous section, but does not establish it.
 
 Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-effects>` where the four outcome values in standard order were
 77, 79, 81 and 89. Looking back, the baseline operation was :math:`T` = 395 K and :math:`S = \frac{1.25 + 0.5}{2}` = 0.875 g/L; you should prove to yourself that the least squares model is
@@ -120,7 +120,7 @@ Let's return to the :ref:`system with high interaction <DOE-two-level-factorials
 
 		y = 81.5 + 2.5 x_T + 3.5 x_S + 1.5 x_T x_S
 
-The interaction term can now be readily interpreted: it is the additional increase in conversion seen when both temperature and substrate concentration are at their high level. If :math:`T` is at the high level and :math:`S` is at the low level, then the least squares model shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has *decreased* conversion by 1.5 units.
+The interaction term can now be readily interpreted: it adds 1.5 units of conversion when temperature and substrate concentration are at the same level (both high or both low), and subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated by hand in the previous section, because a coefficient is the change over half the range. If :math:`T` is at the high level and :math:`S` is at the low level, then the least squares model shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has *decreased* conversion by 1.5 units.
 
 	.. image:: ../../figures/doe/factorial-two-level-surface-with-interaction-cropped.png
 		:align: right
