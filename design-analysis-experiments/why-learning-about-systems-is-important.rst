@@ -11,7 +11,7 @@ One of the important reasons why we must experiment is that it brings us increas
 
 .. _kg-learning-cycle:
 
-As described :ref:`in the first reference, the book by Box, Hunter and Hunter <DOE_references>`, learning from and improving a system is an iterative process. It usually follows this cycle:
+As described :ref:`in the book by Box, Hunter and Hunter <DOE_references>`, learning from and improving a system is an iterative process. It usually follows this cycle:
 
 	*	.. _kg-conjecture:
 
@@ -78,6 +78,6 @@ Another problem with using happenstance data is that they are not taken in rando
 
 A designed, randomized experiment is the most direct and reliable way to establish that such a correlation is causal. You often hear people repeat the phrase that "correlation does not imply causality". That is true, but it is worth adding the other half: some observable association is usually present when there is a causal link, but the association on its own is not sufficient evidence of it. (The association need not be a linear correlation; a genuine causal effect can show near-zero linear correlation when the relationship is curved or when competing mechanisms offset each other.)
 
-In summary, do not rely on anecdotal "evidence" from colleagues. Always question the system, and always try to perturb the system intentionally. In practice you won't always be allowed to move the system too drastically, so at the end of this chapter we will discuss :ref:`response surface methods <DOE-RSM>` and :ref:`evolutionary operation <DOE-EVOP>`, which can be implemented on-line in production processes.
+In summary, do not rely on anecdotal "evidence" from colleagues. Always question the system, and always try to perturb the system intentionally. In practice you won't always be allowed to move the system too drastically, so later in this chapter we discuss :ref:`response surface methods <DOE-RSM>` and :ref:`evolutionary operation <DOE-EVOP>`, which can be implemented on-line in production processes.
 
 Designed experiments are an efficient way to extract information about a system: much information from few changes. That is why an experiment is usually worth its cost.

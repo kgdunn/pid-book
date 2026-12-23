@@ -110,7 +110,7 @@ The following surface plot illustrates the true, but unknown, surface from which
 		:alt: True response surface with slight curvature over the factorial region
 		:width: 900px
 
-An :index:`interaction plot` is an :ref:`alternative way to visualize these main effects <DOE-fig-Interaction-plot-example>`. Use this method when you don't have computer software to draw the surfaces. [We saw this earlier in the :ref:`visualization section <SECTION-data-visualization>`]. We will discuss interaction plots more in the next section. Here is an illustration of one such plot for a system with little interaction.
+An :index:`interaction plot` is an :ref:`alternative way to visualize these main effects <DOE-fig-Interaction-plot-example>`. Use this method when you don't have computer software to draw the surfaces. We will discuss interaction plots more in the next section. Here is an illustration of one such plot for a system with little interaction.
 
 	.. _DOE-fig-Interaction-plot-example:
 	.. image:: ../../figures/doe/factorial-two-level-line-plot.png

@@ -880,7 +880,7 @@ describes the one-step fit and not the procedure that missed the term.
 	:widths: 45 55
 
 	* - In this study
-	  - The property, from 5.16
+	  - The property, from :ref:`OMARS designs <DOE-omars-designs>`
 	* - 27 runs fit all fifteen terms with 12 error degrees of freedom
 	  - A foldover with one centre run fits the full model from :math:`k^2 + k + 1 = 21` runs;
 	    27 runs is the ``Full df=12`` cell (:ref:`estimability frontier

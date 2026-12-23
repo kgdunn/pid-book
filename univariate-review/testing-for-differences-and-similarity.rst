@@ -159,7 +159,7 @@ The usual approach for assessing if the difference between :math:`\overline{x}_B
 
 	#.	Assume the data for sample A and sample B have been independently sampled from their respective populations.
 
-	#.	Assume the data for sample A and sample B have the same population variance, :math:`\sigma_A = \sigma_B = \sigma` (there is a test for this, see the next section).
+	#.	Assume the data for sample A and sample B have the same population variance, :math:`\sigma_A = \sigma_B = \sigma` (there is a :ref:`test for this <univariate_pooled_variance>`).
 
 	#.	Let the sample A have population mean :math:`\mu_A` and sample B have population mean :math:`\mu_B`.
 

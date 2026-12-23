@@ -73,7 +73,8 @@ you happen to want a prediction, and the last is a property of the process.
 That is the entire derivation: it is just error propagation through the linear
 predictor, using :math:`\text{Var}(\mathbf{b}) = \sigma^2 \mathbf{M}^{-1}`.
 
-For the three-run example from the :ref:`previous section <DOE-information-matrix-worked-example>`,
+For the three-run example from the
+:ref:`section on optimal designs <DOE-information-matrix-worked-example>`,
 multiplying :math:`[1, x, x^2]` through :math:`\mathbf{M}^{-1}` and contracting gives a tidy
 polynomial:
 
@@ -144,8 +145,8 @@ whole region).
 A worked example: augmenting a small design
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The :ref:`previous section <DOE-information-matrix-worked-example>` worked out the information
-matrix of the smallest design with curvature: a single factor at three levels,
+The :ref:`section on optimal designs <DOE-information-matrix-worked-example>` worked out the
+information matrix of the smallest design with curvature: a single factor at three levels,
 :math:`x = -1, 0, +1`, fitting the quadratic model :math:`y = b_0 + b_1 x + b_2 x^2 + e`. That
 single design is rarely the end of the story. Suppose the budget stretches to two more runs.
 Two natural options present themselves, and they pull in different directions:
@@ -206,7 +207,7 @@ the maximum and average of the prediction variance
 It is worth seeing the matrices these summaries come from. Writing each run as
 :math:`\mathbf{x}_m = [\,1,\ x,\ x^2\,]` and stacking the runs as the rows of :math:`\mathbf{X}`,
 the base three-run design (row 1) gives the matrix already worked out in the
-:ref:`previous section <DOE-information-matrix-worked-example>`,
+:ref:`section on optimal designs <DOE-information-matrix-worked-example>`,
 
 .. math::
 

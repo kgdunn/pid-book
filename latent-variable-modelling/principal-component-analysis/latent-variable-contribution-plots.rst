@@ -3,7 +3,7 @@
 Latent variable contribution plots
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-We have :ref:`previously seen <LVM_mathematical_geometric_derivation>` how :index:`contribution plots` are constructed for a score value, for the SPE and for |T2|. We breakdown the value, such as SPE, into its individual terms, one from each variable. Then we plot these |K| contribution values as a bar chart.
+We have previously seen how :index:`contribution plots` are constructed for a :ref:`score value <LVM_interpreting_scores>` and for the :ref:`SPE <LVM-interpreting-SPE-residuals>`. This section repeats both and adds the contribution to |T2|. We break down the value, such as SPE, into its individual terms, one from each variable. Then we plot these |K| contribution values as a bar chart.
 
 There are :math:`K` contribution terms for a score: :math:`t_{i,a} = \mathbf{x}'_{i} \mathbf{p}_a`:
 

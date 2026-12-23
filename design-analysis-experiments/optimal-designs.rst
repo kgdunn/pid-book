@@ -23,8 +23,8 @@ region you are allowed to explore, and a single number that measures how good a 
 then let an algorithm choose the runs that make that number as good as possible. This first
 section develops that idea as *optimal designs*. Making "how good a design is" precise forces us
 to introduce one object, the information matrix, that the rest of this section (and the
-:ref:`next one <DOE-judging-and-comparing-designs>`) uses throughout. The
-:ref:`second section <DOE-definitive-screening-designs>` then covers definitive screening
+section on :ref:`judging and comparing designs <DOE-judging-and-comparing-designs>`) uses throughout.
+The :ref:`second section <DOE-definitive-screening-designs>` then covers definitive screening
 designs, and the :ref:`third <DOE-omars-designs>` the OMARS family they belong to: structured,
 economical designs that do the work of a screening experiment and a response surface experiment
 in a single set of runs.

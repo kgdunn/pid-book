@@ -23,8 +23,8 @@ Testing the model on unseen data
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The residual statistics on the building data give one view of the model. A more demanding assessment
-is the residuals on data that the model has **never seen**. Continuing the distillation example
-from the :ref:`prior chapter <LS_residuals_and_R2_with_sklearn>`, where we held out the rows from
+is the residuals on data that the model has **never seen**. Continuing the
+:ref:`distillation example <LS_single_x_sklearn_distillation>`, where we held out the rows from
 index 150 onward as the testing partition, we can call ``.predict(...)`` again, but on the test
 set:
 
@@ -323,7 +323,7 @@ Linearity of the model (incorrect model specification)
 
 Recall that the linear model is just a tool to either learn more about our data, or to make predictions. Many cases of practical interest are from systems where the general theory is either unknown, or too complex, or known to be non-linear.
 
-Certain cases of non-linearity can be dealt with by simple transformations of the raw data: use a **non-linear transformation** of the raw data and then build a *linear model* as usual. An alternative method which fits the non-linear function, using concepts of optimization, by minimizing the sum of squares is covered in a section on non-linear regression. Again the book by Draper and Smith (Chapter 24, 3rd edition), may be consulted if this topic is of further interest to you. Let's take a look at a few examples.
+Certain cases of non-linearity can be dealt with by simple transformations of the raw data: use a **non-linear transformation** of the raw data and then build a *linear model* as usual. An alternative method which fits the non-linear function, using concepts of optimization, by minimizing the sum of squares is called non-linear regression, and is not covered in this book. Again the book by Draper and Smith (Chapter 24, 3rd edition), may be consulted if this topic is of further interest to you. Let's take a look at a few examples.
 
 We saw earlier a case where a square-root transformation of the |y| variable made the residuals more normally distributed. There is in fact a sequence of transformations that can be tried to modify the distribution of a single variable: :math:`x_\text{transformed} \leftarrow x^p_\text{original}`.
 

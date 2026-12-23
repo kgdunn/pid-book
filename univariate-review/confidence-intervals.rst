@@ -5,7 +5,7 @@ Confidence intervals
 
 .. index:: confidence interval
 
-So far we have calculated point estimates of parameters, such as the sample mean. In the last section in the :math:`t`-distribution we already calculated a confidence interval. In this section we formalize the idea, starting with an example.
+So far we have calculated point estimates of parameters, such as the sample mean. In the :ref:`section on the t-distribution <univariate_confidence_interval_t_distribution>` we already calculated a confidence interval. In this section we formalize the idea, starting with an example.
 
 *Example*: a new customer is evaluating your product, they would like a confidence interval for the impurity level in your sulphuric acid. You can tell them: "*the range from 497 ppm to 605 ppm contains the true mean impurity level with 95% confidence*". This is a compact representation of the mean impurity level. You could have told your potential customer that
 
