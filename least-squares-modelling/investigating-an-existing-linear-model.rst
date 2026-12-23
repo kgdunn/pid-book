@@ -66,14 +66,41 @@ The assumption of normally distributed errors
 
 We look for normally distributed errors because the confidence intervals derived earlier rely on the :math:`t`-distribution, which assumes the errors are normal. Non-normal errors, most often a few large residuals in the tails, inflate the standard error :math:`S_E` and the other variances that depend on :math:`S_E`, such as :math:`\mathcal{V}(b_1)`, and put their interpretation in doubt. This might, for example, lead us to infer that a slope coefficient is not important when it actually is.
 
-This is one of the easiest assumptions to verify: use a :index:`q-q plot <pair: q-q plot; residuals>` (see the :ref:`univariate review <univariate_check_for_normality_qqplot>`) to assess the distribution of the residuals. Do *not* plot the residuals in sequence or some other order to verify normality - it is extremely difficult to see that. A q-q plot highlights very clearly when tails from the residuals are too heavy. A histogram may also be used, but for real data sets, the choice of bin width can dramatically distort the interpretation - rather use a q-q plot. Some code for R:
+This is one of the easiest assumptions to verify: use a :index:`q-q plot <pair: q-q plot; residuals>` (see the :ref:`univariate review <univariate_check_for_normality_qqplot>`) to assess the distribution of the residuals. Do *not* plot the residuals in sequence or some other order to verify normality - it is extremely difficult to see that. A q-q plot highlights very clearly when tails from the residuals are too heavy. A histogram may also be used, but for real data sets, the choice of bin width can dramatically distort the interpretation - rather use a q-q plot. The code below draws one for the residuals of the distillation model; the :ref:`studentized residuals <LS-studentized-residuals>` can be used in place of the raw residuals.
 
-.. code-block:: s
+.. code-block:: python
 
-	model = lm(...)
-	library(car)
-	qqPlot(model)            # uses studentized residuals
-	qqPlot(resid(model))     # uses raw residuals
+	import numpy as np
+	import pandas as pd
+	import plotly.express as px
+	from process_improve.regression import OLS
+	from scipy.stats import probplot
+
+	distill = pd.read_csv(
+	    "https://openmv.net/file/distillation-tower.csv"
+	)
+	build = distill.iloc[:150]
+	model = OLS().fit(build[["InvTemp3"]],
+	                  build["VapourPressure"])
+
+	# The ordered residuals against the quantiles
+	# of the normal distribution:
+	quantiles, ordered = probplot(model.residuals_,
+	                              fit=False)
+	fig = px.scatter(x=quantiles, y=ordered,
+	                 labels={"x": "Normal quantile",
+	                         "y": "Residual"})
+
+	# A reference line through the first and third
+	# quartiles, which the normal distribution has
+	# at -0.6745 and +0.6745:
+	q1, q3 = np.percentile(ordered, [25, 75])
+	fig.add_scatter(
+	    x=quantiles,
+	    y=(q1 + q3) / 2 + (q3 - q1) / 1.349 * quantiles,
+	    mode="lines", name="Through the quartiles",
+	)
+	fig.show()
 
 If the residuals appear non-normal, then attempt the following:
 
@@ -164,7 +191,7 @@ If you suspect that there may be lack of independence, use plots of the residual
 	:scale: 70
 	:alt: Residuals plotted in time order showing unmodelled dynamics
 
-One way around the autocorrelation is to subsample - use only every :math:`k^\text{th}` sample, where :math:`k` is a certain number of gaps between the points. How do we know how many gaps to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ to determine how many samples. You can use the ``acf(...)`` function in R, which will show how many significant lags there are between observations. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
+One way around the autocorrelation is to subsample - use only every :math:`k^\text{th}` sample, where :math:`k` is a certain number of gaps between the points. How do we know how many gaps to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
 
 Here are some examples of the autocorrelation plot: in the first case you would have to leave at least 16 samples between each sub-sample, while the second and third cases require a gap of 1 sample, i.e. use only every second data point.
 
@@ -174,7 +201,7 @@ Here are some examples of the autocorrelation plot: in the first case you would 
 	:scale: 70
 	:alt: Three examples of autocorrelation function plots with different lag structures
 
-Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin-Watson test; autocorrelation>`. For more on this test see the book by Draper and Smith (Chapter 7, 3rd edition); in R you can use the ``durbinWatsonTest(model)`` function in ``library(car)``. Try generating autocorrelation of varying strength (positive, e.g. ``phi_long = 0.80`` and negative, e.g. ``phi_long = -0.75``) in the code below. Inspect the plots which are generated as a result, especially the time order plot: get a feeling for what a strong and weak positive/negative correlation looks like in the time order.
+Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin-Watson test; autocorrelation>`. For more on this test see the book by Draper and Smith (Chapter 7, 3rd edition). Its statistic is :math:`d = \dfrac{\sum_t{(e_t - e_{t-1})^2}}{\sum_t{e_t^2}}`, which is approximately :math:`2(1 - r_1)`, where :math:`r_1` is the correlation between each residual and the one before it: near 2 for independent residuals, towards 0 for positive autocorrelation and towards 4 for negative autocorrelation. The ``statsmodels`` library calculates it with ``sm.stats.durbin_watson(residuals)``. Try generating autocorrelation of varying strength (positive, e.g. ``phi_long = 0.80`` and negative, e.g. ``phi_long = -0.75``) in the code below. Inspect the plots which are generated as a result, especially the time order plot: get a feeling for what a strong and weak positive/negative correlation looks like in the time order.
 
 .. code-block:: python
 
@@ -187,15 +214,16 @@ Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin
 	# Adjust this autocorrelation parameter:
 	phi_long = 0.80
 
+	rng = np.random.default_rng(2)
 	N = 1005
 	data = np.zeros(N)
 	for k in range(1, N):
-	    data[k] = (np.random.normal(scale=4)
+	    data[k] = (rng.normal(scale=4)
 	               + phi_long * data[k - 1])
 	x = data + 50
 	pd.Series(x).describe()
 
-	# Plot autocorrelation in the first 100 points
+	# Plot the first 100 values in time order
 	pd.Series(data[:100]).plot.line(
 	    title="Raw data").update_layout(
 	    xaxis_title_text="Time order").show()
@@ -206,6 +234,8 @@ Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin
 	X = sm.add_constant(xk)
 	model = sm.OLS(xk1, X).fit()
 	r = np.corrcoef(xk1, xk)[0, 1]
+	print(f"Correlation = r = {r:.2f}")
+	# Correlation = r = 0.77
 
 	fig = pd.DataFrame({"x[k]": xk,
 	                    "x[k+1]": xk1}
@@ -230,35 +260,6 @@ Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin
 	    font=dict(color="darkgreen", size=18),
 	)
 	fig.show()
-
-.. code-block:: r
-
-	# Adjust this autocorrelation parameter:
-	phi_long = 0.80
-
-	N = 1005
-	data <- numeric(N)
-	for (k in 2:N){
-	  data[k] = rnorm(1, sd=4) +
-	                       phi_long * data[k-1]
-	}
-	x <- data + 50
-	summary(x)
-
-	# Plot autocorrelation in the first 100 points
-	plot(data[1:100], type='b',
-	     main='Raw data', xlab = 'Time order')
-
-	plot.new()
-	lims = c(30,70)
-	plot(x[1:1000], x[2:1001], asp=1,
-	     xlim=lims, ylim=lims)
-	model <- lm(x[2:1001] ~ x[1:1000])
-	abline(model, col="darkgreen", lwd=2)
-	text(30, 30, paste("Correlation = r = ",
-	                   round(cor(x[2:1001],
-	                         x[1:1000]), 2)),
-	     col="darkgreen", cex=1.5, adj = c(0, NA))
 
 
 Two autocorrelated series can appear strongly related
@@ -365,5 +366,3 @@ Here we show both plots for the example just prior (where we used a linear model
 Transformations are considered successful once the residuals appear to have no more structure in them. Also bear in mind that structure in the residuals might indicate the model is missing an additional explanatory variable (see the section on :ref:`multiple linear regression <LS_multiple_X_MLR>`).
 
 Another type of plot to diagnose non-linearity present in the linear model is called a *component-plus-residual plot* or a *partial-residual plot*. This is an advanced topic not covered here, but well covered in the :ref:`Fox reference <LS_references>`.
-
-.. Also see:  https://www.apsnet.org/education/advancedplantpath/topics/RModules/doc1/05_Nonlinear_regression.html

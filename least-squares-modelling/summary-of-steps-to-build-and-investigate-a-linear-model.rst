@@ -6,22 +6,28 @@ Summary of steps to build and investigate a linear model
 
 #.	Plot the data to assess model structure and degree of correlation between the |x| and |y| variable.
 
-	.. code-block:: s
-
-		plot(x, y)           # plot the raw data
-		lines(lowess(x,y))   # superimpose non-parametric smoother to see correlation
-
-#.	Fit the model and examine the printed output.
-
-	.. code-block:: s
-
-		model <- lm(y ~ x)   # fit the model: "y as described by variable x"
-		summary(model)
-		confint(model)
-
-	The Python versions of steps 2 to 8 use the distillation data from the
+	The code for these steps uses the distillation data from the
 	:ref:`single-x section <LS_single_x_sklearn_distillation>`: ``InvTemp3`` as |x| and
 	``VapourPressure`` as |y|, on the first 150 rows (``build``).
+
+	.. code-block:: python
+
+		import pandas as pd
+		import plotly.express as px
+
+		distill = pd.read_csv(
+		    "https://openmv.net/file/distillation-tower.csv"
+		)
+		build = distill.iloc[:150]
+
+		# Plot the raw data, with a non-parametric
+		# smoother superimposed to see the correlation.
+		fig = px.scatter(build, x="InvTemp3",
+		                 y="VapourPressure",
+		                 trendline="lowess")
+		fig.show()
+
+#.	Fit the model and examine the printed output.
 
 	.. code-block:: python
 
@@ -31,9 +37,9 @@ Summary of steps to build and investigate a linear model
 		y = build["VapourPressure"]
 		model = OLS().fit(build[["InvTemp3"]], y)
 
-		print(model)  # summary(model)
+		print(model)  # the summary of the fit
 
-		# confint(model): the intercept, then the slope
+		# Confidence intervals: the intercept, then the slope
 		print(model.conf_interval_intercept_,
 		      model.conf_intervals_)
 
@@ -42,15 +48,7 @@ Summary of steps to build and investigate a linear model
 
 #.	Visualize the model's predictions in the context of the model building data.
 
-	.. code-block:: s
-
-		plot(x, y)
-		lines(lowess(x,y))        # show the smoother
-		abline(model, col="red")  # and show the least squares model
-
 	.. code-block:: python
-
-		import plotly.express as px
 
 		fig = px.scatter(build, x="InvTemp3",
 		                 y="VapourPressure",
@@ -61,30 +59,30 @@ Summary of steps to build and investigate a linear model
 
 #.	Plot a normal probability plot, or a q-q plot, of the residuals. Are they normally distributed?  If not, investigate if a transformation of the |y| variable might improve them. But also see the additional plots on checking for non-linearity and consider adding extra explanatory variables.
 
-	.. code-block:: s
-
-		library(car)
-		qqPlot(resid(model))
-
 	.. code-block:: python
 
+		import numpy as np
 		from scipy.stats import probplot
 
 		quantiles, ordered = probplot(model.residuals_,
 		                              fit=False)
 		fig = px.scatter(x=quantiles, y=ordered,
-		                 trendline="ols",
 		                 labels={"x": "Normal quantile",
 		                         "y": "Residual"})
+
+		# A reference line through the first and third
+		# quartiles, which the normal distribution has
+		# at -0.6745 and +0.6745:
+		q1, q3 = np.percentile(ordered, [25, 75])
+		fig.add_scatter(
+		    x=quantiles,
+		    y=(q1 + q3) / 2 + (q3 - q1) / 1.349 * quantiles,
+		    mode="lines", name="Through the quartiles",
+		)
 		fig.show()
 
 
 #.	Plot the residuals against the |x|-values. We expect to see no particular structure. If you see trends in the data, it indicates that a transformation of the |x| variable might be appropriate, or that there are unmodelled phenomena in the |y| variable - we might need an additional |x| variable.
-
-	.. code-block:: s
-
-		plot(x, resid(model))
-		abline(h=0, col="red")
 
 	.. code-block:: python
 
@@ -94,18 +92,13 @@ Summary of steps to build and investigate a linear model
 		fig.add_hline(y=0, line_color="red")
 		fig.show()
 
-#.	Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If there are patterns in the plot, assess whether autocorrelation is present in the |y| variable (use the ``acf(y)`` function in R). If so, you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your model.
-
-	.. code-block:: s
-
-		plot(resid(model))
-		abline(h=0, col="red")
-		lines(lowess(resid(model), f=0.2))   # use a shorter smoothing span
+#.	Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If there are patterns in the plot, assess whether the residuals are autocorrelated (use the ``autocorrelation`` function in ``process_improve.univariate`` on ``model.residuals_``). If so, you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your model.
 
 	.. code-block:: python
 
 		fig = px.scatter(y=model.residuals_,
 		                 trendline="lowess",
+		                 # a shorter smoothing span
 		                 trendline_options={"frac": 0.2},
 		                 labels={"x": "Sequence order",
 		                         "y": "Residual"})
@@ -116,12 +109,6 @@ Summary of steps to build and investigate a linear model
 
 	.. That last line was from Fox's notes; cross reference it still
 
-	.. code-block:: s
-
-		plot(predict(model), rstudent(model))
-		lines(lowess(predict(model), rstudent(model)))
-		abline(h=0, col="red")
-
 	.. code-block:: python
 
 		import statsmodels.api as sm
@@ -129,8 +116,8 @@ Summary of steps to build and investigate a linear model
 		    OLSInfluence,
 		)
 
-		# OLS has no counterpart to rstudent(), so the
-		# studentized residuals come from statsmodels:
+		# The OLS class does not calculate studentized
+		# residuals, so they come from statsmodels:
 		studentized = OLSInfluence(
 		    sm.OLS(y, sm.add_constant(x)).fit()
 		).resid_studentized_external
@@ -143,12 +130,6 @@ Summary of steps to build and investigate a linear model
 		fig.show()
 
 #.	Plot the predictions of |y| against the actual values of |y|. We expect the data to fall around a 45 degree line.
-
-	.. code-block:: s
-
-		plot(y, predict(model))
-		lines(lowess(y, predict(model), f=0.5))     # a smoother
-		abline(a=0, b=1, col="red")                 # a 45 degree line
 
 	.. code-block:: python
 
