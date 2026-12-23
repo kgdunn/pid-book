@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: 76890a2114344138d9912deb764885463178c57e
+checked_against: 7fbe98971c8bce12dc40948e7e8c776a9376317d
 
 nodes:
 - id: experiment
@@ -1787,7 +1787,7 @@ nodes:
     quoted for a stated effect size and significance level.
   aliases: []
   book_label: DOE-statistical-power
-  evidence: design-analysis-experiments/omars-designs.rst:745
+  evidence: design-analysis-experiments/omars-designs.rst:748
   quote: It needs an effect size and a significance level, gives
 - id: d_efficiency
   name: D-efficiency
@@ -1846,7 +1846,7 @@ nodes:
     ones into error, F-test for any second-order effect, then select second-order terms.'
   aliases: []
   book_label: DOE-analysing-economical-designs
-  evidence: design-analysis-experiments/omars-designs.rst:804
+  evidence: design-analysis-experiments/omars-designs.rst:807
   quote: clean; pool the inactive ones into the error estimate; then test for, and select among, the
 - id: effect_heredity
   name: Effect heredity
@@ -1857,7 +1857,7 @@ nodes:
   found_as:
   - heredity
   book_label: DOE-analysing-economical-designs
-  evidence: design-analysis-experiments/omars-designs.rst:869
+  evidence: design-analysis-experiments/omars-designs.rst:872
   quote: range its linear effect is small, so strong heredity can drop the terms that locate the optimum, as
 - id: fake_factor
   name: Fake factor
@@ -1893,7 +1893,7 @@ nodes:
     its defining relation (four-letter words at resolution IV).
   aliases: []
   book_label: DOE-omars-what-a-cell-reports
-  evidence: design-analysis-experiments/omars-designs.rst:524
+  evidence: design-analysis-experiments/omars-designs.rst:527
   quote: 'factors resolution alone does not decide: 95 designs reach resolution IV, and the table prints one'
 - id: lenth_method
   name: Lenth's method
@@ -2109,7 +2109,7 @@ nodes:
     level effects sum to zero, cell-means coding drops the intercept. Coefficients change meaning.'
   aliases: []
   book_label: profile-coding-intro
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:420
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:421
   quote: 'the choice fixes what each compound coefficient means:'
 - id: joint_f_test_of_a_categorical_interaction
   name: Joint F-test of a categorical interaction
@@ -2118,7 +2118,7 @@ nodes:
     F-test checks them all at once, showing the slopes differ without naming which level.
   aliases: []
   book_label: APPS_mixed_level_profile_case_study
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:562
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:564
   quote: 'compounds. The F-test is a single joint test of all five at once: it weighs the drop in the'
 - id: region_of_interest
   name: Region of interest
@@ -2553,7 +2553,7 @@ edges:
 - [ex_tea, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202"]
 - [omars_design, GENERALIZES, dsd, "design-analysis-experiments/judging-and-comparing-designs.rst:351"]
 - [box_behnken, IS_A, omars_design, "design-analysis-experiments/omars-designs.rst:71"]
-- [design_based_staged_analysis, APPLIES_TO, omars_design, "design-analysis-experiments/omars-designs.rst:850"]
+- [design_based_staged_analysis, APPLIES_TO, omars_design, "design-analysis-experiments/omars-designs.rst:853"]
 - [dsd, USES, conference_matrix, "design-analysis-experiments/definitive-screening-designs.rst:36"]
 - [foldover, APPLIES_TO, conference_matrix, "design-analysis-experiments/definitive-screening-designs.rst:40"]
 - [mirror_image_pair, PART_OF, foldover, "design-analysis-experiments/omars-designs.rst:143"]
@@ -2564,7 +2564,7 @@ edges:
 - [estimability_frontier, PART_OF, omars_trade_off_table, "design-analysis-experiments/omars-designs.rst:402"]
 - [omars_trade_off_table, CONTRASTS_WITH, trade_off_table, "design-analysis-experiments/omars-designs.rst:112"]
 - [omars_trade_off_table, CONTRASTS_WITH, resolution, "design-analysis-experiments/omars-designs.rst:114"]
-- [omars_trade_off_table, SHOWS, omars_design, "design-analysis-experiments/omars-designs.rst:545"]
+- [omars_trade_off_table, SHOWS, omars_design, "design-analysis-experiments/omars-designs.rst:548"]
 - [omars_trade_off_table, SHOWS, degrees_of_freedom, "design-analysis-experiments/omars-designs.rst:390"]
 - [information_matrix, USES, model_matrix, "design-analysis-experiments/optimal-designs.rst:160"]
 - [optimality_criterion, MEASURES, information_matrix, "design-analysis-experiments/optimal-designs.rst:213"]
@@ -2615,23 +2615,23 @@ edges:
 - [box_behnken, HAS_PROPERTY, rotatability, "design-analysis-experiments/response-surface-methods.rst:743"]
 - [rotatability, APPLIES_TO, prediction_variance, "design-analysis-experiments/response-surface-methods.rst:744"]
 - [ccd, HAS_PROPERTY, rotatability, "design-analysis-experiments/comparing-design-families.rst:459"]
-- [design_based_staged_analysis, APPLIES_TO, dsd, "design-analysis-experiments/omars-designs.rst:849"]
-- [design_based_staged_analysis, USES, effect_heredity, "design-analysis-experiments/omars-designs.rst:856"]
-- [judge_estimability_from_the_rank_of_the_model_matrix, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:843"]
+- [design_based_staged_analysis, APPLIES_TO, dsd, "design-analysis-experiments/omars-designs.rst:852"]
+- [design_based_staged_analysis, USES, effect_heredity, "design-analysis-experiments/omars-designs.rst:859"]
+- [judge_estimability_from_the_rank_of_the_model_matrix, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:846"]
 - [effect_heredity, JUSTIFIES, hierarchy_rule, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:208"]
-- [effect_heredity, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:856"]
+- [effect_heredity, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:859"]
 - [effect_hierarchy, JUSTIFIES, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:206"]
 - [fake_factor, PART_OF, dsd, "design-analysis-experiments/screen-then-optimise-study.rst:156"]
 - [fake_factor, CAUSES, degrees_of_freedom, "design-analysis-experiments/screen-then-optimise-study.rst:158"]
 - [design_based_staged_analysis, USES, fake_factor, "design-analysis-experiments/screen-then-optimise-study.rst:172"]
 - [keep_mirror_pairs_in_one_block, USES, blocking, "design-analysis-experiments/omars-worked-study.rst:176"]
 - [keep_mirror_pairs_in_one_block, USES, mirror_image_pair, "design-analysis-experiments/omars-worked-study.rst:177"]
-- [keep_mirror_pairs_in_one_block, APPLIES_TO, dsd, "design-analysis-experiments/omars-worked-study.rst:368"]
+- [keep_mirror_pairs_in_one_block, APPLIES_TO, dsd, "design-analysis-experiments/omars-worked-study.rst:369"]
 - [judge_estimability_from_the_rank_of_the_model_matrix, APPLIES_TO, model_matrix, "design-analysis-experiments/omars-designs.rst:259"]
 - [judge_estimability_from_the_rank_of_the_model_matrix, TESTS, estimability_frontier, "design-analysis-experiments/omars-designs.rst:256"]
-- [minimum_aberration, USES, resolution, "design-analysis-experiments/omars-designs.rst:524"]
-- [minimum_aberration, MEASURES, word, "design-analysis-experiments/omars-designs.rst:525"]
-- [minimum_aberration, USES, trade_off_table, "design-analysis-experiments/omars-designs.rst:525"]
+- [minimum_aberration, USES, resolution, "design-analysis-experiments/omars-designs.rst:527"]
+- [minimum_aberration, MEASURES, word, "design-analysis-experiments/omars-designs.rst:528"]
+- [minimum_aberration, USES, trade_off_table, "design-analysis-experiments/omars-designs.rst:528"]
 - [lenth_method, APPLIES_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
 - [effect_sparsity, JUSTIFIES, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [lenth_method, USES, pseudo_standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
@@ -2641,7 +2641,7 @@ edges:
 - [lenth_method, SHOWS, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
 - [half_normal_plot, COMPLEMENTS, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
 - [pure_error, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:574"]
-- [pure_error, USES, center_point, "design-analysis-experiments/omars-worked-study.rst:618"]
+- [pure_error, USES, center_point, "design-analysis-experiments/omars-worked-study.rst:619"]
 - [pure_error, PART_OF, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:573"]
 - [lack_of_fit_test, USES, pure_error, "design-analysis-experiments/response-surface-methods.rst:573"]
 - [lack_of_fit_test, GENERALIZES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:566"]
@@ -2711,12 +2711,12 @@ edges:
 - [split_plot_design, LIMITS, randomization, "product-development-product-improvement/mixed-level-profile-case-study.rst:63"]
 - [optimal_design, SUITED_TO, split_plot_design, "design-analysis-experiments/optimal-designs.rst:61"]
 - [split_plot_design, USES, factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:65"]
-- [coding_schemes_for_a_categorical_factor, APPLIES_TO, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:417"]
-- [coding_schemes_for_a_categorical_factor, USES, indicator_variable, "product-development-product-improvement/mixed-level-profile-case-study.rst:352"]
+- [coding_schemes_for_a_categorical_factor, APPLIES_TO, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:418"]
+- [coding_schemes_for_a_categorical_factor, USES, indicator_variable, "product-development-product-improvement/mixed-level-profile-case-study.rst:353"]
 - [coding_schemes_for_a_categorical_factor, GENERALIZES, coding, "design-analysis-experiments/optimal-designs.rst:556"]
-- [joint_f_test_of_a_categorical_interaction, TESTS, interaction, "product-development-product-improvement/mixed-level-profile-case-study.rst:564"]
-- [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:561"]
-- [joint_f_test_of_a_categorical_interaction, REQUIRES, degrees_of_freedom, "product-development-product-improvement/mixed-level-profile-case-study.rst:566"]
+- [joint_f_test_of_a_categorical_interaction, TESTS, interaction, "product-development-product-improvement/mixed-level-profile-case-study.rst:566"]
+- [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:563"]
+- [joint_f_test_of_a_categorical_interaction, REQUIRES, degrees_of_freedom, "product-development-product-improvement/mixed-level-profile-case-study.rst:568"]
 - [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:225"]
 - [pure_error, ESTIMATES, noise_standard_deviation, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, LIMITS, pure_error, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
@@ -2744,7 +2744,7 @@ edges:
 - [analysis_of_variance, MAY_HAVE, block, "design-analysis-experiments/response-surface-methods.rst:622"]
 - [extra_sum_of_squares_test, GENERALIZES, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:647"]
 - [extra_sum_of_squares_test, GENERALIZES, joint_f_test_of_a_categorical_interaction, "design-analysis-experiments/response-surface-methods.rst:650"]
-- [design_based_staged_analysis, USES, extra_sum_of_squares_test, "design-analysis-experiments/omars-designs.rst:827"]
+- [design_based_staged_analysis, USES, extra_sum_of_squares_test, "design-analysis-experiments/omars-designs.rst:830"]
 - [residual_analysis, INDICATES, response_transformation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:294"]
 - [response_transformation, APPLIES_TO, response, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297"]
 - [normal_probability_plot_of_effects, ALTERNATIVE_TO, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:157"]
