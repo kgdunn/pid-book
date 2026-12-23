@@ -131,7 +131,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. math::
 
-			\text{mad}\left\{ x_i \right\} = c \cdot \text{median}\left\{ \| x_i - \text{median}\left\{ x_i \right\}  \|  \right\} \qquad\qquad \text{where}\qquad c = 1.4826
+			\text{mad}\left\{ x_i \right\} = c \cdot \text{median}\left\{ \left| x_i - \text{median}\left\{ x_i \right\}  \right|  \right\} \qquad\qquad \text{where}\qquad c = 1.4826
 
 	The constant :math:`c` makes the MAD consistent with the standard deviation when the observations :math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like the median, we can replace just under half the data with outliers before the MAD estimate becomes unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale="normal")`` from ``scipy.stats``.
 

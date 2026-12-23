@@ -324,12 +324,13 @@ a face of the cube, where neither the sample nor the vertices land.
 The two rows report the worst case under each scaling, and they disagree most for
 the designs at the extremes of run count. In real :math:`\sigma^2` units the thirteen-run DSD has
 the highest maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS
-design has the lowest (:math:`0.53`). The scaled maximum :math:`G`, which divides the worst-case
-variance through by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`,
+design has the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case
+variance by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`,
 just above the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate
 unscaled maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the
-DSD and the Box-Behnken is the same per-run normalisation seen in the two D rows; dividing by the
-run count rewards the design that spends fewer experiments. Read the unscaled maximum for the
+DSD and the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided by the run count
+and variance is multiplied by it, and either way the scaling rewards the design that spends fewer
+experiments. Read the unscaled maximum for the
 variance obtained at the bench, and the scaled :math:`G` to compare worst cases per experiment.
 
 Aliasing from the omitted interactions

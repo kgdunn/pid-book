@@ -35,7 +35,7 @@ So by taking :index:`subgroups <single: subgroups (monitoring charts)>` of size 
 
 	z = \frac{\displaystyle \overline{x} - \mu}{\displaystyle \sigma_{\overline{X}}}
 
-Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in practice, we can invoke the normal distribution and calculate the probability of finding a value of :math:`z` between :math:`c_n = -3` to :math:`c_n = +3`:
+Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in practice, we can invoke the normal distribution and calculate the probability of finding a value of :math:`z` between :math:`-c_n` and :math:`+c_n`, with :math:`c_n = 3`:
 
 .. math::
 	:label: shewhart-theoretical
@@ -46,7 +46,7 @@ Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in pract
 		\text{LCL}                                           &\leq&  \mu                                              &\leq& \text{UCL}
 	\end{array}
 
-The reason for :math:`c_n = \pm 3` is that the total area between that lower and upper bound spans 99.73% of the area (``norm.cdf(3) - norm.cdf(-3)`` gives 0.9973, with ``norm`` from ``scipy.stats``). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
+The reason for :math:`c_n = 3` is that the total area between that lower and upper bound spans 99.73% of the area (``norm.cdf(3) - norm.cdf(-3)`` gives 0.9973, with ``norm`` from ``scipy.stats``). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
 
 The algebra above is written as an interval that brackets :math:`\mu`, but in operation the centre line is held fixed (at the target, or at |xdb| once it is estimated) and these same limits are used to bracket each newly plotted :math:`\overline{x}`. The two views give the identical LCL and UCL because the interval is symmetric about the centre.
 
@@ -88,7 +88,7 @@ The derivation in equation :eq:`shewhart-theoretical` requires knowing the popul
 
 Let's take a look at phase 1, the step where we are building the monitoring chart's limits from historical data. Create a new variable |xdb| :math:`= \displaystyle \frac{1}{K} \sum_{k=1}^{K}{ \overline{x}_k}`, where :math:`K` is the number of :math:`\overline{x}` samples we have available to build the monitoring chart, called the :index:`phase 1 <single: phase 1 (monitoring charts)>` data. Note that |xdb| is sometimes called the :index:`grand mean <see: grand mean; mean>`. Alternatively, just set |xdb| to the desired target value for :math:`x` or use a long portion of stable data to estimate a suitable target
 
-The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviation of the :math:`n` values in the :math:`k^\text{th}` subgroup. We do not show it here, but for a subgroup of :math:`n` samples, an unbiased estimator of :math:`\sigma` is given by :math:`\displaystyle \frac{\overline{S}}{a_n}`, where :math:`\overline{S} =  \displaystyle \frac{1}{K} \displaystyle \sum_{k=1}^{K}{s_k}` is simply the average standard deviation calculated from :math:`K` subgroups. Values for :math:`a_n` are looked up from a table, or using the formula below, and depend on the number of samples we use within each subgroup.
+The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviation of the :math:`n` values in the :math:`k^\text{th}` subgroup. We do not show it here, but for a subgroup of :math:`n` samples, an unbiased estimator of :math:`\sigma` is given by :math:`\displaystyle \frac{\overline{S}}{a_n}`, where :math:`\overline{S} =  \displaystyle \frac{1}{K} \displaystyle \sum_{k=1}^{K}{s_k}` is simply the average standard deviation calculated from :math:`K` subgroups. (The :ref:`CUSUM section <monitoring_CUSUM_charts>` uses the letters :math:`K` and :math:`S` again, with other meanings: there :math:`K` is the reference value and :math:`S_t` the cumulative sum.) Values for :math:`a_n` are looked up from a table, or using the formula below, and depend on the number of samples we use within each subgroup.
 
 ===========  ====== ====== ====== ====== ====== ====== ====== ====== ======
 :math:`n`    2      3      4      5      6      7      8      10     15
@@ -360,10 +360,10 @@ Extensions to the basic Shewhart chart to help monitor stability of the location
 .. index::
 	single: center line
 
-The :index:`Western Electric rules`: we saw above how sluggish the Shewhart chart is in detecting a small shift in the process mean, from :math:`\mu` to :math:`\mu + \Delta\sigma`. The **Western Electric rules** are an attempt to more rapidly detect a process shift, by raising an alarm when these *improbable* events occur. The basic chart already implements the primary rule, a single point beyond :math:`3\sigma`; the three supplementary run rules are added on top of it:
+The :index:`Western Electric rules`: we saw above how sluggish the Shewhart chart is in detecting a small shift in the process mean, from :math:`\mu` to :math:`\mu + \Delta\sigma`. The **Western Electric rules** are an attempt to more rapidly detect a process shift, by raising an alarm when these *improbable* events occur. The basic chart already implements the primary rule, a single point beyond :math:`3\sigma_{\overline{X}}`, where :math:`\sigma_{\overline{X}}` is the standard deviation of the plotted value; the three supplementary run rules are added on top of it:
 
-#. Two out of 3 points lie beyond :math:`2\sigma` on the same side of the centre line
-#. Four out of 5 points lie beyond :math:`1\sigma` on the same side of the centre line
+#. Two out of 3 consecutive points lie beyond :math:`2\sigma_{\overline{X}}` on the same side of the centre line
+#. Four out of 5 consecutive points lie beyond :math:`1\sigma_{\overline{X}}` on the same side of the centre line
 #. Eight successive points lie on the same side of the center line
 
 However, an alternative chart, the CUSUM chart is more effective at detecting a small, sustained shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370, meaning more frequent false alarms. Adding still more rules continues this trade-off.
@@ -378,11 +378,11 @@ However, an alternative chart, the CUSUM chart is more effective at detecting a 
 	single: warning limits
 	single: action limits
 
-**Warning limits**: it is common to see warning limits on a monitoring chart at :math:`\pm 2 \sigma`, while the :math:`\pm 3\sigma` limits are called the action limits. Real-time computer systems usually use a colour scheme to distinguish between the warning state and the action state. For example, the chart background changes from green, to orange to red as the deviations from target become more severe.
+**Warning limits**: it is common to see warning limits on a monitoring chart at :math:`\pm 2 \sigma_{\overline{X}}`, while the :math:`\pm 3\sigma_{\overline{X}}` limits are called the action limits. Real-time computer systems usually use a colour scheme to distinguish between the warning state and the action state. For example, the chart background changes from green, to orange to red as the deviations from target become more severe.
 
 .. _monitoring_adjust_limits:
 
-**Adjusting the limits**: The :math:`\pm 3\sigma` limits are not set in stone. Depending on the degree to which the source data obey the assumptions, and the frequency with which spikes and outliers contaminate your data, you may need to adjust your limits, usually wider, to avoid frequent false alarms. Nothing makes a monitoring chart more useless to operators than frequent false alarms ("`crying wolf <https://en.wikipedia.org/wiki/The_Boy_Who_Cried_Wolf>`_"). However, :ref:`recall that there is no free lunch <monitoring_judging_performance>`: for a given chart and subgroup size, moving the limits lowers one error and raises the other.
+**Adjusting the limits**: The :math:`\pm 3\sigma_{\overline{X}}` limits are not set in stone. Depending on the degree to which the source data obey the assumptions, and the frequency with which spikes and outliers contaminate your data, you may need to adjust your limits, usually wider, to avoid frequent false alarms. Nothing makes a monitoring chart more useless to operators than frequent false alarms ("`crying wolf <https://en.wikipedia.org/wiki/The_Boy_Who_Cried_Wolf>`_"). However, :ref:`recall that there is no free lunch <monitoring_judging_performance>`: for a given chart and subgroup size, moving the limits lowers one error and raises the other.
 
 **Changing the subgroup size**: It is perhaps a counterintuitive result that increasing the subgroup size, :math:`n`, leads to a more sensitive detection system for shifts in the mean, because the control limits are pulled in tighter. However, the larger :math:`n` also means that it will take longer to see the detection signal as the subgroup mean is averaged over more raw data points. So there is a trade-off between subgroup size and the run length (time to detection of a signal).
 

@@ -113,7 +113,7 @@ Writing it this way clearly shows how the main effects and two-factor interactio
 
 	-	:math:`b_0 + b_{ABC} = \widehat{\beta}_0 \rightarrow` **I + ABC**
 
-	-	:math:`b_A + b_{BC} = \widehat{\beta}_A \rightarrow` **A + BC** : this implies :math:`\beta_A` estimates the **A** main effect and the **BC** interaction
+	-	:math:`b_A + b_{BC} = \widehat{\beta}_A \rightarrow` **A + BC** : this implies the fitted coefficient :math:`\widehat{\beta}_A` estimates the sum of the **A** main effect and the **BC** interaction
 
 	-	:math:`b_B + b_{AC} = \widehat{\beta}_B \rightarrow` **B + AC**
 

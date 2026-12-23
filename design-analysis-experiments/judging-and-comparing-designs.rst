@@ -428,8 +428,9 @@ entire region.
 Finally we turn that cloud of numbers into a curve. Sort the SPV values from smallest to largest.
 The :math:`i`-th value in the sorted list is plotted at horizontal position
 :math:`f = i / (\text{number of points})`, and its height is the SPV itself. The horizontal axis is
-therefore just the running fraction (percentiles), and the curve is the empirical cumulative
-distribution of SPV over the region: with enough points it converges to the true distribution.
+therefore just the running fraction (percentiles), and the curve is the empirical quantile
+function of the SPV over the region, that is, its cumulative distribution with the axes exchanged:
+with enough points it converges to the true quantile function.
 
 The horizontal axis is the part that confuses people on first sight: it is **not** a
 factor axis. A point at horizontal position :math:`f` means "a fraction :math:`f` of the
@@ -547,8 +548,9 @@ Separability is not the same as precision
 The optimality criteria and the FDS plot all speak to *precision*. They are silent on the
 other question, *separability*, which is governed by the off-diagonal structure of
 :math:`\mathbf{M}`: how correlated the effects are with one another. The correlation between
-two model-term columns, :math:`\mathbf{c}_a` and :math:`\mathbf{c}_b`, is just the cosine of
-the angle between them once each has been centred:
+two model-term columns, :math:`\mathbf{c}_a` and :math:`\mathbf{c}_b`, is the cosine of
+the angle between them once the intercept and the main-effect columns have been regressed out of
+each (a partial correlation):
 
 .. math::
 
@@ -792,10 +794,10 @@ four-factor main-effects-and-quadratic model.
     *   - :math:`\downarrow\ G`, maximum SPV
         - 9.00
         - 13.00
-    *   - :math:`\downarrow` Maximum :math:`|r|`
+    *   - :math:`\downarrow` Maximum :math:`|r|` among second-order terms
         - 0.707
         - 0.570
-    *   - :math:`\downarrow` Mean :math:`|r|`
+    *   - :math:`\downarrow` Mean :math:`|r|` among second-order terms
         - 0.322
         - 0.307
     *   - :math:`\downarrow` Maximum VIF

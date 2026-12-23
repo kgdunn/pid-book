@@ -89,11 +89,11 @@ Where the last line is a more compact representation. Notice then that the :ref:
 
 .. _DOE_orthogonality:
 
-Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\mathbf{X}` and (2) the interpretation of these coefficients.
+Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\mathbf{X}` and (2) the interpretation of these coefficients.
 
 #.	.. _kg-orthogonality:
 
-	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that matrix :math:`\mathbf{X}` is orthogonal and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
+	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that the columns of :math:`\mathbf{X}` are orthogonal to each other and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
 
 #.	What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on :ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K increase in temperature. It equally well represents the effect of changing :math:`x_T` from :math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%.
 
@@ -126,8 +126,8 @@ The interaction term can now be readily interpreted: it adds 1.5 units of conver
 		:align: right
 		:scale: 40
 		:width: 900px
-		:alt: Nonlinear response surface with the fitted least-squares plane below it
+		:alt: Nonlinear response surface with the fitted least-squares surface below it
 
-Finally, out of interest, the nonlinear surface that was used to generate the experimental data for the interacting system is shaded in the illustration. In practice we never know what this surface looks like, but we estimate it with the least squares plane, which appears as the grid below the nonlinear surface. The corners of the box are outer levels at which we ran the factorial experiments.
+Finally, out of interest, the nonlinear surface that was used to generate the experimental data for the interacting system is shaded in the illustration. In practice we never know what this surface looks like, but we estimate it with the least squares surface, which appears as the grid below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at which we ran the factorial experiments.
 
-The plane passes exactly through the four corner values, because we have used the four values to estimate four model parameters. There are no degrees of freedom left, and the model's residuals are therefore zero. Obviously, the linear model will be less accurate away from the corner points when the true system is nonlinear, but it is a useful model over the region in which we will use it later in the :ref:`section on response surface methods <DOE-RSM>`.
+The fitted surface passes exactly through the four corner values, because we have used the four values to estimate four model parameters. There are no degrees of freedom left, and the model's residuals are therefore zero. Obviously, the linear model will be less accurate away from the corner points when the true system is nonlinear, but it is a useful model over the region in which we will use it later in the :ref:`section on response surface methods <DOE-RSM>`.

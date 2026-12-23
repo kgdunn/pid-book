@@ -56,7 +56,7 @@ How the constraint changes the model
 The mixture constraint removes three kinds of term that appear in ordinary response-surface
 models. Each removal is a case of :ref:`perfect collinearity <DOE-categorical-factors>`: a column
 of the model matrix :math:`\mathbf{X}` equals a linear combination of other columns, so
-:math:`\mathbf{X}^T\mathbf{X}` is singular and the least squares estimator does not exist.
+:math:`\mathbf{X}^T\mathbf{X}` is singular, cannot be inverted, and the least squares coefficients are not unique.
 
 *No intercept.* If the model has one term per ingredient, those :math:`q` columns sum to a column
 of ones in every row, which is the intercept column. The intercept is therefore redundant and is
@@ -160,11 +160,14 @@ Lower bounds and pseudocomponents
 
 .. _kg-pseudocomponent:
 
-Ingredients often carry lower bounds: a recipe may need at least some of each component. Suppose
+Ingredients often carry lower bounds: a recipe may need at least some of each component. In this
+subsection only, :math:`a_i` stands for the actual proportion of ingredient :math:`i`, and
+:math:`x_i` for its pseudocomponent, defined below. Suppose
 three ingredients :math:`a_1, a_2, a_3` obey :math:`0.2 \le a_1 \le 0.8`,
-:math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. The lower bounds remove a smaller
-triangle from each corner, but the region that remains is still a simplex of the same shape as
-the original. The same kind of design is then optimal for the constrained region as for the full
+:math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. Each lower bound removes a strip
+along the edge opposite that ingredient's vertex. The region that remains is still a simplex, a
+smaller triangle of the same shape and orientation as the original, here with vertices
+:math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)` and :math:`(0.2, 0.2, 0.6)`. The same kind of design is then optimal for the constrained region as for the full
 one, once we work in *pseudocomponents*:
 
 .. math::
@@ -172,7 +175,7 @@ one, once we work in *pseudocomponents*:
 	x_i = \frac{a_i - L_i}{1 - \sum_{j=1}^{q} L_j},
 
 where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponents lie between
-zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 100\%` does not mean a pure
+zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 1` does not mean a pure
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
 and :math:`a_3 = 0.0`.
 
