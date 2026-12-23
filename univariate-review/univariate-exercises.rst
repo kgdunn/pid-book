@@ -18,12 +18,26 @@ Exercises
 	#. :math:`\mu = \mathcal{E}(x) = \dfrac{1}{N_\text{pop}}\sum{x} = \dfrac{1}{6}(1+2+3+4+5+6) = \mathbf{3.5}`
 	#. :math:`\mathcal{V}\left\{x\right\} = \mathcal{E}\left\{ (x - \mu )^2\right\} =  \dfrac{1}{N_\text{pop}}\sum{(1-3.5)^2 + (2-3.5)^2 + (3-3.5)^2 + (4-3.5)^2 + (5-3.5)^2 + (6-3.5)^2} = 17.5/6 = \mathbf{2.92}`
 
-	If you're feeling adventurous, you can simulate random dice rolls and verify your answers::
+	If you're feeling adventurous, you can simulate random dice rolls and verify your answers:
 
-		> N = 10000
-		> hist(as.integer(runif(N, 1, 7)))      # make sure you get a uniform distribution
-		> mean(as.integer(runif(N, 1, 7)))      # 3.4929
-		> var(as.integer(runif(N, 1, 7)))       # 2.885426
+	.. code-block:: python
+
+		import numpy as np
+		import pandas as pd
+
+		pd.options.plotting.backend = "plotly"
+
+		# 10000 throws: whole numbers from 1 up to, but excluding, 7
+		rng = np.random.default_rng(13)
+		rolls = rng.integers(1, 7, size=10000)
+
+		# Make sure you get a uniform distribution
+		fig = pd.Series(rolls).value_counts().sort_index().plot.bar()
+		fig.show()
+
+		# rolls.var() divides by N, as the definition above does
+		print(f"Mean = {rolls.mean():.3f}; variance = {rolls.var():.3f}")
+		# Mean = 3.502; variance = 2.906
 
 .. admonition:: Question
 
@@ -38,17 +52,11 @@ Exercises
 	.. literalinclude:: ../figures/univariate/soy-salt-content.py
 	   :language: python
 
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/univariate/soy-salt-content.R
-	   :language: s
-	   :lines: 1-11,13,15-
-
 	.. image:: ../figures/univariate/soy-salt-content.png
 		:alt:	../figures/univariate/univariate_exercise_figures.py
 		:scale: 58
 
-	Note that the units of spread are the same as the variable being quantified. The IQR is 240 mg salt/15 mL serving. The standard deviation (202 mg salt/15 mL serving), and MAD (193 mg salt/15 mL serving), are 2 other ways to quantify the spread of the data.  Note that the IQR, for normally distributed data, will only be consistent if you divide the result by 1.349. Read the help for the ``IQR`` function in R for more details. Note from the code how the IQR is a *distance* between two points.
+	Note that the units of spread are the same as the variable being quantified. The IQR is 240 mg salt/15 mL serving. The standard deviation (202 mg salt/15 mL serving), and MAD (193 mg salt/15 mL serving), are 2 other ways to quantify the spread of the data.  Note that the IQR, for normally distributed data, will only be consistent if you divide the result by 1.349. The ``scale="normal"`` option of ``scipy.stats.iqr`` does this division. Note from the code how the IQR is a *distance* between two points.
 
 	In this example the numbers are mostly in agreement, because there are no major outliers. The MAD and IQR are two robust methods of quantifying spread, while the standard deviation is extremely sensitive to outliers - due to the squaring of residuals about the mean.  You can verify this by replacing one of the values and recalculating the numbers.
 
@@ -68,7 +76,7 @@ Exercises
 
 		- How many variables in the data set?
 		- How many observations?
-		- The data are properties of a powder. Plot each variable, one at a time, and locate any outliers. R-users will benefit from `the R tutorial <https://learnche.org/4C3/Software_tutorial>`_ (see the use of the ``identify`` function).
+		- The data are properties of a powder. Plot each variable, one at a time, and locate any outliers.
 
 .. admonition:: Solution
 
@@ -78,13 +86,6 @@ Exercises
 
 	.. literalinclude:: ../figures/univariate/raw-materials-univariate-checks.py
 	   :language: python
-
-	or the equivalent in R, where ``identify()`` lets you click on the
-	interesting points:
-
-	.. literalinclude:: ../figures/univariate/raw-materials-univariate-checks.R
-	   :lines: 1-27
-	   :language: s
 
 	.. image:: ../figures/univariate/size1.png
 		:scale: 45
@@ -151,12 +152,6 @@ Exercises
 	.. literalinclude:: ../figures/univariate/hamilton-weather-data.py
 		:language: python
 
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/univariate/hamilton-weather-data.R
-		:language: s
-		:lines: 1-7,9-11,13,15-17
-
 
 	.. image:: ../figures/univariate/snowfall-data.png
 		:alt:	../figures/univariate/univariate_exercise_figures.py
@@ -175,12 +170,6 @@ Exercises
 	.. literalinclude:: ../figures/univariate/website-visits-univariate.py
 		:language: python
 
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/univariate/website-visits-univariate.R
-		:language: s
-		:lines: 1-19
-
 	The above source code was used to generate these plots to answer the question. The data do appear to follow a normal distribution. This means we can calculate the mean and standard deviation from the data.
 
 		-	Mean number of visits = 22 visits
@@ -195,7 +184,7 @@ Exercises
 	The ammonia concentration in your wastewater treatment plant is measured every 6 hours. The data for one year are available from the `dataset website <https://openmv.net/info/ammonia>`_.
 
 	#.	Use a visualization plot to hypothesize from which distribution the data might come. Which distribution do you think is most likely? Once you've decided on a distribution, use a qq-plot to test your decision.
-	#.	Estimate location and spread statistics assuming the data are from a normal distribution. You can investigate using the ``fitdistr`` function in R, in the MASS package.
+	#.	Estimate location and spread statistics assuming the data are from a normal distribution. You can investigate using the ``scipy.stats.norm.fit`` function.
 	#.	What if you were told the measured values are not independent. How does it affect your answer?
 	#.	What is the probability of having an ammonia concentration greater than 40 mg/L when:
 
@@ -206,10 +195,57 @@ Exercises
 
 .. admonition:: Solution
 
-	.. literalinclude:: ../figures/univariate/ammonia-in-wastewater.R
-		:language: s
+	.. code-block:: python
 
-	#.	When plotting a histogram, it seems that an appropriate distribution might be the normal distribution. A qq-plot shows it it mostly normal, apart from the right hand side tail (upper tail) which is slightly heavier, outside the given limits,  than would be found on the normal distribution.
+		from scipy import stats
+
+		ammonia = pd.read_csv(
+		    "https://openmv.net/file/ammonia.csv")["Ammonia"]
+
+		# Investigate the histogram first
+		fig = ammonia.plot.hist()
+		fig.show()
+
+		# Estimate the parameters of the distribution
+		mean = ammonia.mean()
+		sd = ammonia.std(ddof=1)
+		print(f"mean = {mean:.1f}; sd = {sd:.2f}")
+		# mean = 36.1; sd = 8.52
+
+		# Fitting a normal distribution gives very similar values
+		loc, scale = stats.norm.fit(ammonia)
+		print(f"Fitted: mean = {loc:.1f}; sd = {scale:.2f}")
+		# Fitted: mean = 36.1; sd = 8.52
+
+		# The q-q plot. Values from a normal distribution with this
+		# mean and standard deviation would lie along the line.
+		osm, osr = stats.probplot(ammonia, dist="norm", fit=False)
+		fig = pd.DataFrame(
+		    {"theoretical quantile": osm, "ammonia": osr}
+		).plot.scatter(x="theoretical quantile", y="ammonia")
+		fig.add_scatter(x=osm, y=mean + sd * osm, mode="lines",
+		                name="Normal distribution")
+		fig.show()
+
+		level = 40
+
+		# Using only the data to calculate p(Ammonia > level):
+		# the fraction of samples greater than the level
+		print(f"From the data: {(ammonia > level).mean():.1%}")
+		# From the data: 34.4%
+
+		# Using the normal distribution to estimate p(Ammonia > level):
+		# calculate a z-value first, then the area above it
+		z = (level - mean) / sd
+		print(f"Normal distribution: {1 - stats.norm.cdf(z):.1%}")
+		# Normal distribution: 32.3%
+
+		# The t-distribution gives the same answer
+		dof = len(ammonia) - 1
+		print(f"t-distribution: {1 - stats.t.cdf(z, df=dof):.1%}")
+		# t-distribution: 32.3%
+
+	#.	When plotting a histogram, it seems that an appropriate distribution might be the normal distribution. A qq-plot shows it is mostly normal, apart from the right hand side tail (upper tail), where the points fall below the line: the largest values are smaller than would be found on the normal distribution.
 
 	#.	Assuming the data are normal, we can calculate the distribution's parameters as :math:`\overline{x} = \hat{\mu} = 36.1` and :math:`s= \hat{\sigma} = 8.52`.
 
@@ -217,8 +253,8 @@ Exercises
 
 	#.	The probability of having an ammonia concentration greater than 40 mg/L:
 
-		-	When counting the fraction of the samples greater than 40 mg/L (i.e. we only use the data themselves): **3.44%** (see code)
-		-	When using the estimated values of the mean and standard deviation from the normal distribution, we can calculate a :math:`z`-value, then find the area under the normal distribution corresponding to this :math:`z`: **3.23%** (see code)
+		-	When counting the fraction of the samples greater than 40 mg/L (i.e. we only use the data themselves): **34.4%** (see code)
+		-	When using the estimated values of the mean and standard deviation from the normal distribution, we can calculate a :math:`z`-value, then find the area under the normal distribution corresponding to this :math:`z`: **32.3%** (see code)
 
 			*Note*: We should use actually be using the :math:`t`-distribution, since we used *an estimate* of the population variance and not the true population variance to calculate :math:`z`. However, since the degrees of freedom, :math:`n-1 = 1439`, are so large, there is no practical difference in our answer.
 
@@ -246,13 +282,32 @@ Exercises
 
 .. admonition:: Solution
 
-	.. literalinclude:: ../figures/univariate/polymer-bale-samples.R
-		:language: s
+	.. code-block:: python
+
+		viscosity = np.array([23, 19, 17, 18, 24, 26, 21, 14, 18])
+		n = len(viscosity)
+
+		# Mean and standard deviation
+		x_avg = viscosity.mean()
+		x_sd = viscosity.std(ddof=1)
+		print(f"Average = {x_avg:.0f}; standard deviation = {x_sd:.2f}")
+		# Average = 20; standard deviation = 3.81
+
+		c_n = stats.norm.ppf(1 - 0.05 / 2)
+		print(f"c_n = {c_n:.6f}")
+		# c_n = 1.959964
+
+		# Assume we know sigma:
+		sigma = 3.5
+		LB = x_avg - c_n * sigma / np.sqrt(n)
+		UB = x_avg + c_n * sigma / np.sqrt(n)
+		print(f"From {LB:.1f} to {UB:.1f}")
+		# From 17.7 to 22.3
 
 	-	Sample average = 20
 	-	Sample standard deviation = 3.81
 	-	By the central limit theorem, and if the samples are taken independently, the mean, :math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma/\sqrt{n}\right)`
-	-	The z-value for :math:`\overline{x}` can be constructed as :math:`z = \dfrac{\overline{x} - \mu}{\sigma/\sqrt{n}}`. An interval within which we can find :math:`\mu` with 95\% certainty is given below where :math:`c_n` is found from the normal distribution, and in R: ``qnorm(0.975) = 1.959964``, approximately 1.96.
+	-	The z-value for :math:`\overline{x}` can be constructed as :math:`z = \dfrac{\overline{x} - \mu}{\sigma/\sqrt{n}}`. An interval within which we can find :math:`\mu` with 95\% certainty is given below where :math:`c_n` is found from the normal distribution: ``scipy.stats.norm.ppf(0.975) = 1.959964``, approximately 1.96.
 
 	.. math::
 		\begin{array}{rcccl}
@@ -340,7 +395,7 @@ Exercises
 
 		- assume a standard deviation of :math:`\hat{\sigma}_{\text{BOD}}` = 4 mg/L
 		- use 95% confidence intervals
-		- assume we know the population standard deviation, so we use the normal distribution to calculate :math:`c_n` as ``qnorm(1-0.05/2)`` in R.
+		- assume we know the population standard deviation, so we use the normal distribution to calculate :math:`c_n` as ``scipy.stats.norm.ppf(1-0.05/2)``.
 
 	Solving for :math:`n` at these values gives: :math:`n = \left(\dfrac{2(1.96)(\hat{\sigma}_{\text{BOD}})}{2}\right)^2 = (1.96 \times 4)^2 \sim 62`. This large number of samples makes sense: compare the range (2 mg/L) to the standard deviation of 4 mg/L: you have to take a large number of samples to get your precision up when you have so much noise in your signal.
 
@@ -357,7 +412,7 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	Assume the 300 data points represent an entire population. Plot a ``qqPlot(...)`` using the ``car`` package:
+	#.	Assume the 300 data points represent an entire population. Plot a qq-plot of the data:
 
 		.. image:: ../figures/univariate/batch-yields-qqplot.png
 			:alt:	../figures/univariate/univariate_exercise_figures.py
@@ -372,23 +427,59 @@ Exercises
 
 			z_\text{bound} = \frac{y-\mu}{\sigma} = \frac{60-80.353}{6.597} = -3.085
 
-		In this data set of 300 numbers there are zero entries below this limit. But using the distribution's fit, we can calculate the probability as ``pnorm(-3.085)``, which is :math:`\approx 0.001`. This is equivalent to saying that there is a *1 in 1000 chance* of achieving a yield less than 60\%.
+		In this data set of 300 numbers there are zero entries below this limit. But using the distribution's fit, we can calculate the probability as ``scipy.stats.norm.cdf(-3.085)``, which is :math:`\approx 0.001`. This is equivalent to saying that there is a *1 in 1000 chance* of achieving a yield less than 60\%.
 
 	#.	We only had to assume the data are normally distributed - we did not need the data to be independent - in order to use the estimated parameters from the distribution to calculate the probability.
 
-		.. literalinclude:: ../figures/univariate/batch-yields.R
-			:language: s
+		.. code-block:: python
+
+			yields = pd.read_csv(
+			    "https://openmv.net/file/batch-yields.csv")["Yield"]
+
+			# The 300 values are taken as the whole population, so the
+			# standard deviation divides by N (ddof=0), not by N - 1
+			mean = yields.mean()
+			sd = yields.std(ddof=0)
+			print(f"mean = {mean:.3f}; sd = {sd:.3f}")
+			# mean = 80.353; sd = 6.597
+
+			# The q-q plot. Values from a normal distribution with this
+			# mean and standard deviation would lie along the line.
+			osm, osr = stats.probplot(yields, dist="norm", fit=False)
+			fig = pd.DataFrame(
+			    {"theoretical quantile": osm, "yield": osr}
+			).plot.scatter(x="theoretical quantile", y="yield")
+			fig.add_scatter(x=osm, y=mean + sd * osm, mode="lines",
+			                name="Normal distribution")
+			fig.show()
+
+			print(f"Yields below 60: {(yields < 60).sum()}")
+			# Yields below 60: 0
+
+			# Assuming a normal distribution, the probability of a
+			# yield below 60
+			z = (60 - mean) / sd
+			p = stats.norm.cdf(z)
+			print(f"z = {z:.3f}; p = {p:.3f}")
+			# z = -3.085; p = 0.001
 
 .. admonition:: Question
 
     One aspect of your job responsibility is to reduce energy consumption on the plant floor. You ask the electrical supplier for the energy requirements (W.h) for running a particular light fixture for 24 hours. They won't give you the raw data, only their histogram when they tested randomly selected bulbs (see the data and code below).
 
-	.. code-block:: s
+	.. code-block:: python
 
-		> bin.centers <- c(4025, 4075, 4125, 4175, 4225, 4275, 4325, 4375)
-		> bin.counts <- c(4, 19, 14,  5,  4,  1,  2,  1)
-		> barplot(bin.counts, names.arg=bin.centers, ylab="Number of bulbs (N=50)",
-		     xlab="Energy required over 24 hours (W.h)", col="White", ylim=c(0,20))
+		centres = np.array([4025, 4075, 4125, 4175,
+		                    4225, 4275, 4325, 4375])
+		counts = np.array([4, 19, 14, 5, 4, 1, 2, 1])
+
+		fig = pd.Series(counts, index=centres).plot.bar()
+		fig.update_layout(
+		    xaxis_title_text="Energy required over 24 hours (W.h)",
+		    yaxis_title_text="Number of bulbs (N=50)",
+		    showlegend=False,
+		)
+		fig.show()
 
 	.. image:: ../figures/univariate/bulb-energy-barplot.png
 		:align: center
@@ -406,15 +497,9 @@ Exercises
 	    .. literalinclude:: ../figures/univariate/bulb-energy-barplot.py
 	       :language: python
 
-	    or the equivalent in R:
-
-	    .. literalinclude:: ../figures/univariate/bulb-energy-assignment3-2010.R
-	       :language: s
-	       :lines: 13-17
-
 	-   Strictly speaking we cannot calculate a confidence interval for the mean, as the data are not normally distributed. We can see that there is a heavy tail to the right hand side. Why do we require the data to be normally distributed?  To create the confidence interval we have to use an estimate of the standard deviation, and then use the :math:`t`-distribution to estimate the confidence interval bounds. However, the :math:`t`-distribution requires that we assume the raw data come from a normal distribution.
 
-	    But if we do calculate the confidence interval, we have to use the :math:`t`-distribution at the 95% cumulative area, with 50 - 1 = 49 degrees of freedom. In R: ``qt(0.025, df=49)`` gives :math:`-c_t = -2.009575`. Using our estimates of :math:`s=79` and :math:`\overline{x} = 4127`
+	    But if we do calculate the confidence interval, we have to use the :math:`t`-distribution at the 95% cumulative area, with 50 - 1 = 49 degrees of freedom. ``scipy.stats.t.ppf(0.025, df=49)`` gives :math:`-c_t = -2.009575`. Using our estimates of :math:`s=79` and :math:`\overline{x} = 4127`
 
 	    .. math::
 
@@ -440,7 +525,7 @@ Exercises
 
 .. admonition:: Solution
 
-	This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more broad)** than the normal distribution. The 90% region spanned by the :math:`t`-distribution with 12 degrees of freedom has upper and lower limits at ``qt((1-0.9)/2, df=12)``, i.e. from **-1.782** to **1.782**. The equivalent 90% region spanned by the normal distribution is ``qnorm((1-0.9)/2)``, spanning from **z=-1.64** to **z=1.64**. Everything else in the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and :math:`c_n`.
+	This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more broad)** than the normal distribution. The 90% region spanned by the :math:`t`-distribution with 12 degrees of freedom has upper and lower limits at ``scipy.stats.t.ppf((1-0.9)/2, df=12)``, i.e. from **-1.782** to **1.782**. The equivalent 90% region spanned by the normal distribution is ``scipy.stats.norm.ppf((1-0.9)/2)``, spanning from **z=-1.64** to **z=1.64**. Everything else in the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and :math:`c_n`.
 
 
 .. admonition:: Question
@@ -459,7 +544,7 @@ Exercises
 
 		The purpose of this question is to compare two systems. There are two ways: either compare one group to another group, or to have paired tests. We could consider this a paired test, because the material is run in both reactors at the same conditions. In this answer we compare reactor I to reactor J as groups. Our answer will be to run experiments in the reactors that show the smallest difference.
 
-	.. note:: This question also has missing data, denote as ``NA`` in R. Most real data sets that you deal with will have missing data and the questions will expect to deal with them. For example, the degrees of freedom will be reduced because of the missing data. Use this solution to see how to write code in R that deals with missing values.
+	.. note:: This question also has missing data, which pandas reads as ``NaN``. Most real data sets that you deal with will have missing data and the questions will expect to deal with them. For example, the degrees of freedom will be reduced because of the missing data. Use this solution to see how to write code that deals with missing values.
 
 	We can start by looking at the data. A box plot is a reasonable way to compare both the location and spread of the brittleness values from each reactor.
 
@@ -482,21 +567,57 @@ Exercises
 
 	We can also expand the :math:`z` value into a confidence interval at a given confidence level. We do this in the code at the 95% level (see ``LB`` and ``UB`` terms).
 
-	    -   :math:`\mu_{104} - \mu_{105}`: :math:`z` = 1.25; risk we are wrong: 89.1%; CI: :math:`-31.4 \leq \mu_{104} - \mu_{105} \leq 134`
-	    -   :math:`\mu_{104} - \mu_{107}`: :math:`z` = 1.41; risk we are wrong: 91.6%; CI  :math:`-21.4 \leq \mu_{104} - \mu_{107} \leq 120`
-	    -   :math:`\mu_{105} - \mu_{107}`: :math:`z` = -0.0532; risk we are wrong: 52.1% and :math:`-81.8 \leq \mu_{105} - \mu_{107} \leq 77.6` (note that the minimum risk is 50%; the risk is not 47.8%)
+	    -   :math:`\mu_{105} - \mu_{104}`: :math:`z` = 1.25; risk we are wrong: 89.1%; CI: :math:`-31.4 \leq \mu_{105} - \mu_{104} \leq 134`
+	    -   :math:`\mu_{107} - \mu_{104}`: :math:`z` = 1.41; risk we are wrong: 91.6%; CI  :math:`-21.4 \leq \mu_{107} - \mu_{104} \leq 120`
+	    -   :math:`\mu_{107} - \mu_{105}`: :math:`z` = -0.0533; risk we are wrong: 52.1% and :math:`-81.8 \leq \mu_{107} - \mu_{105} \leq 77.6` (note that the minimum risk is 50%; the risk is not 47.9%)
 
 	While all three reactors have confidence intervals that span zero at the 95% level, notice how the interval gives us a feel for the degree of difference. Clearly **reactors TK105 and TK107 are the most similar**, however all 3 are statistically equivalent from a confidence interval point of view. Contrast this to using a hypothesis test, which you may have encountered in other statistical courses. A hypothesis test just tells you  "yes" or "no"; a confidence interval gives a much better engineering feel for the degree of difference.
 
 	A full solution to this question require you report the :math:`z`-values and its corresponding risk.
 
-	.. literalinclude:: ../figures/univariate/brittleness-comparison.py
-	       :language: python
+	.. code-block:: python
 
-	or the equivalent in R:
+		brittle = pd.read_csv(
+		    "https://openmv.net/file/brittleness-index.csv")
 
-	.. literalinclude:: ../figures/univariate/brittleness-comparison-assignment3-2010.R
-	       :language: s
+		fig = brittle.plot.box()
+		fig.update_layout(yaxis_title_text="Brittleness index",
+		                  showlegend=False)
+		fig.show()
+
+
+		def group_difference(group_a, group_b):
+		    """z-value, risk and 95% interval for the difference in means.
+
+		    The groups have different numbers of measurements, and
+		    missing values, so each one is cleaned separately.
+		    """
+		    a = group_a.dropna()
+		    b = group_b.dropna()
+		    dof = len(a) - 1 + len(b) - 1
+		    var_pooled = ((len(a) - 1) * a.var(ddof=1)
+		                  + (len(b) - 1) * b.var(ddof=1)) / dof
+		    spread = np.sqrt(var_pooled * (1 / len(a) + 1 / len(b)))
+		    difference = b.mean() - a.mean()
+		    z = difference / spread
+		    # The area below the size of z, so the risk is 50% or more
+		    risk = stats.t.cdf(abs(z), df=dof)
+		    c_t = stats.t.ppf(0.975, df=dof)
+		    LB = difference - c_t * spread
+		    UB = difference + c_t * spread
+		    return z, risk, LB, UB
+
+
+		pairs = (("TK104", "TK105"), ("TK104", "TK107"),
+		         ("TK105", "TK107"))
+		for first, second in pairs:
+		    z, risk, LB, UB = group_difference(brittle[first],
+		                                       brittle[second])
+		    print(f"{second} - {first}: z = {z:.3g}; "
+		          f"risk = {risk:.1%}; {LB:.3g} to {UB:.3g}")
+		# TK105 - TK104: z = 1.25; risk = 89.1%; -31.4 to 134
+		# TK107 - TK104: z = 1.41; risk = 91.6%; -21.4 to 120
+		# TK107 - TK105: z = -0.0533; risk = 52.1%; -81.8 to 77.6
 
 	**Using a paired test**
 
@@ -504,11 +625,34 @@ Exercises
 
 	The code below shows how the paired differences are evaluated for each of the 3 combinations. The paired test highlights the similarity between TK105 and TK107, the same as the unpaired test. However the paired test shows much more clearly how different tanks TK104 and TK105 are, and especially TK104 and TK107.
 
-	In the case of TK104 and TK105 the difference might seem surprising - take a look back at the box plots and how much they overlap.  However a paired test cannot be judged by a box plot, because it looks at the case-by-case difference, not the overall between group difference. A better plot with which to confirm the really large :math:`z`-value for the TK105 and TK107 difference is the plot of the differences.
+	In the case of TK104 and TK105 the difference might seem surprising - take a look back at the box plots and how much they overlap.  However a paired test cannot be judged by a box plot, because it looks at the case-by-case difference, not the overall between group difference. A better plot with which to confirm the really large :math:`z`-value for the TK104 and TK107 difference is the plot of the differences.
 
-	.. literalinclude:: ../figures/univariate/brittleness-paired-comparison-assignment3-2010.R
-	       :language: s
-	       :lines: 1-36
+	.. code-block:: python
+
+		# A difference is missing when either of its two values is
+		# missing, so only the runs made in both reactors are paired
+		differences = pd.DataFrame({
+		    f"{second} - {first}": brittle[second] - brittle[first]
+		    for first, second in pairs
+		})
+		fig = differences.plot.line(markers=True)
+		fig.update_layout(xaxis_title_text="Run",
+		                  yaxis_title_text="Paired difference")
+		fig.show()
+
+		for name, w in differences.items():
+		    w = w.dropna()
+		    n = len(w)
+		    spread = w.std(ddof=1) / np.sqrt(n)
+		    z = w.mean() / spread
+		    c_t = stats.t.ppf(0.975, df=n - 1)
+		    LB = w.mean() - c_t * spread
+		    UB = w.mean() + c_t * spread
+		    print(f"{name}: z = {z:.3g}; dof = {n - 1}; "
+		          f"{LB:.3g} to {UB:.3g}")
+		# TK105 - TK104: z = 2.64; dof = 17; 9.81 to 88.4
+		# TK107 - TK104: z = 12; dof = 19; 48.3 to 68.7
+		# TK107 - TK105: z = -0.33; dof = 20; -46.1 to 33.5
 
 	Not required for the full grade, but one can show the confidence intervals are:
 
@@ -555,11 +699,60 @@ Exercises
 
 	    But since we used an estimated variance, we cannot say that :math:`z` comes from the normal distribution anymore. It now follows the :math:`t`-distribution with 58 degrees of freedom (which is still comparable to the normal distribution - see question 7 below). The corresponding probability that :math:`z<3.1` is 99.85%, using the :math:`t`-distribution with 58 degrees of freedom. This difference is significant; there is a very small probability that this difference is due to chance alone.
 
-	-   The code was modified to generate the matrix of z-value results in the comments below. The largest difference is between Sunday and Wednesday, and the smallest difference is between Monday and Tuesday.
+	-   The code below also calculates the z-value for every pair of days, with the
+	    ``group_difference`` function from the solution to the
+	    :ref:`brittleness question <univariate-CO2-question>`. Each printed value is for the day at
+	    the top of its column minus the day at the start of its row. The largest difference is
+	    between Saturday and Wednesday, and the smallest difference is between Monday and Tuesday.
 
-	.. literalinclude:: ../figures/univariate/website-differences-assignment3-2010.R
-		:language: s
-		:lines: 32-54,75-
+	.. code-block:: python
+
+		website = pd.read_csv(
+		    "https://openmv.net/file/website-traffic.csv")
+		by_day = {day: rows["Visits"]
+		          for day, rows in website.groupby("DayOfWeek")}
+		fri, sat = by_day["Friday"], by_day["Saturday"]
+
+		# Look at a box plot of the data from Friday and Saturday
+		fig = pd.DataFrame({"Friday": fri.to_numpy(),
+		                    "Saturday": sat.to_numpy()}).plot.box()
+		fig.update_layout(yaxis_title_text="Number of visits",
+		                  showlegend=False)
+		fig.show()
+
+		n_fri, n_sat = len(fri), len(sat)
+		print(f"Friday: n = {n_fri}; mean = {fri.mean():.2f}; "
+		      f"variance = {fri.var(ddof=1):.2f}")
+		# Friday: n = 30; mean = 20.77; variance = 45.56
+		print(f"Saturday: n = {n_sat}; mean = {sat.mean():.2f}; "
+		      f"variance = {sat.var(ddof=1):.2f}")
+		# Saturday: n = 30; mean = 15.27; variance = 48.62
+
+		dof = n_fri - 1 + n_sat - 1
+		var_pooled = ((n_fri - 1) * fri.var(ddof=1)
+		              + (n_sat - 1) * sat.var(ddof=1)) / dof
+		z = (fri.mean() - sat.mean()) / np.sqrt(
+		    var_pooled * (1 / n_fri + 1 / n_sat))
+		print(f"Pooled variance = {var_pooled:.2f}; z = {z:.1f}; "
+		      f"probability = {stats.t.cdf(z, df=dof):.2%}")
+		# Pooled variance = 47.09; z = 3.1; probability = 99.85%
+
+		# The z-value for every pair of days: the day at the top of
+		# the column minus the day at the start of the row
+		days = ["Monday", "Tuesday", "Wednesday", "Thursday",
+		        "Friday", "Saturday", "Sunday"]
+		print("   ", " ".join(f"{day[:3]:>5}" for day in days[:-1]))
+		for i, day in enumerate(days[1:], start=1):
+		    z_row = [group_difference(by_day[day], by_day[other])[0]
+		             for other in days[:i]]
+		    print(day[:3], " ".join(f"{z:5.2f}" for z in z_row))
+		#       Mon   Tue   Wed   Thu   Fri   Sat
+		# Tue -0.23
+		# Wed -0.74 -0.50
+		# Thu  0.85  1.07  1.59
+		# Fri  2.50  2.68  3.25  1.62
+		# Sat  5.43  5.55  6.15  4.58  3.10
+		# Sun  3.99  4.14  4.70  3.17  1.69 -1.26
 
 .. admonition:: Question
 
@@ -616,7 +809,7 @@ Exercises
 
 	So omitting the second point and repeating the analysis gives: calculate :math:`z = 3.24 = \dfrac{9.20}{2.84}` (where :math:`s_p^2 = 40.4`), with a probability of 99.8% that we will have a value smaller than this (risk = 0.2% that we are wrong). A confidence interval would be :math:`3.2 <  \mu_{\text{M}} - \mu_{\text{D}}< 15.2`; this is a result that is much more aligned with the plotted data.
 
-	.. note:: You may have discovered/used the ``t.test(...)`` function in R. If you know what you are doing with this function, you are welcome to use it; however I'm reluctant to advocate its use at this point, because these exercises are all about understanding what is going on with confidence intervals and calculating them yourself.
+	.. note:: You may have discovered/used the ``scipy.stats.ttest_ind(...)`` function. If you know what you are doing with this function, you are welcome to use it; however I'm reluctant to advocate its use at this point, because these exercises are all about understanding what is going on with confidence intervals and calculating them yourself.
 
 .. admonition:: Question
 
@@ -631,11 +824,6 @@ Exercises
 
 	.. literalinclude:: ../figures/univariate/normal-vs-t-distribution.py
 	       :language: python
-
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/univariate/t-distribution-normal-comparison-assignment3-2010.R
-	       :language: s
 
 	.. image:: ../figures/univariate/normal-t-comparison.png
 	    :alt:	../figures/univariate/univariate_comparison_figures.py
@@ -671,7 +859,7 @@ Exercises
 			z &>	\dfrac{40- 37.4}{1.03} \\
 			z &> 2.52
 
-		The exact answer is ``(1 - pnorm(2.52))*1000 = 5.86``, though using tables you could use the value corresponding to :math:`z=2.5`, which is 99.38%, which is the area below that z-value. The area above it is 0.62%, corresponding to 6.2 people. Either 5, 6 or 7 people is an acceptable answer, depending on your rounding error.
+		The exact answer is ``(1 - scipy.stats.norm.cdf(2.52))*1000 = 5.87``, though using tables you could use the value corresponding to :math:`z=2.5`, which is 99.38%, which is the area below that z-value. The area above it is 0.62%, corresponding to 6.2 people. Either 5, 6 or 7 people is an acceptable answer, depending on your rounding error.
 
 .. admonition:: Question
 
@@ -685,7 +873,7 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	Given that it is a long-term standard deviation, we have :math:`\sigma = 2.8\,\text{grams}`. Calculate the :math:`z`-value and find which fraction of :math:`z` falls at or below 1.5% of the probability area. From the tables this is :math:`z = -2.17` = ``qnorm(0.015)``.
+	#.	Given that it is a long-term standard deviation, we have :math:`\sigma = 2.8\,\text{grams}`. Calculate the :math:`z`-value and find which fraction of :math:`z` falls at or below 1.5% of the probability area. From the tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``.
 
 		Then solve for :math:`\mu`:
 
@@ -701,7 +889,7 @@ Exercises
 			z &> \dfrac{55 - 56.08}{2.8} \\
 			z &> -0.385
 
-		The exact answer is ``(1 - pnorm(-0.385))*100 = 64.98``, so around 65 customers out of every 100 (you might have a slightly different number if you used tables to answer your question - make sure you can use the statistical tables to answer this problem too.)
+		The exact answer is ``(1 - scipy.stats.norm.cdf(-0.385))*100 = 64.99``, so around 65 customers out of every 100 (you might have a slightly different number if you used tables to answer your question - make sure you can use the statistical tables to answer this problem too.)
 
 .. admonition:: Question
 
@@ -728,7 +916,7 @@ Exercises
 
 	#.	The 21 data points are independent and come from *any distribution* of finite variance.
 
-	#.	From the :math:`t`-distribution at 20 degrees of freedom, with 5% in each tail: :math:`c_t = 1.72` = ``qt(0.95, df=20)``. The :math:`t`-distribution is used because the standard deviation is estimated, rather than being a population deviation.
+	#.	From the :math:`t`-distribution at 20 degrees of freedom, with 5% in each tail: :math:`c_t = 1.72` = ``scipy.stats.t.ppf(0.95, df=20)``. The :math:`t`-distribution is used because the standard deviation is estimated, rather than being a population deviation.
 
 	#.	The standard deviation may be calculated from:
 
@@ -748,7 +936,7 @@ Exercises
 
 			z = \frac{460 - 181.9}{154.5} = 1.80
 
-		Probability is ``1 - pt(1.8, df=20)`` = :math:`1 - 0.9565176 = 0.0434824`, or about :math:`0.0434824 \times 365 = 15.9`, or about 16 days in the year (some variation is expected, if you have used a statistical table)
+		Probability is ``1 - scipy.stats.t.cdf(1.8, df=20)`` = :math:`1 - 0.9565176 = 0.0434824`, or about :math:`0.0434824 \times 365 = 15.9`, or about 16 days in the year (some variation is expected, if you have used a statistical table)
 
 	#.	A wide confidence interval implies that our sulphur dioxide emissions are extremely variable (the confidence interval bounds are a strong function of the process standard deviation). Some days we are putting more pollution up into the air and balancing it out with lower pollution on other days. Those days with high pollution are more environmentally detrimental.
 
@@ -805,9 +993,9 @@ Exercises
 		z &= \dfrac{-400 - (\mu_B - \mu_A)}{196.7} = -2.03 \qquad \text{on the hypothesis that}\qquad \mu_B = \mu_A
 
 
-	The probability of obtaining this value of :math:`z` can be found using the :math:`t`-distribution at 6 + 15 - 2 = 19 degrees of freedom (because the standard deviation is an estimate, not a population value). Using tables, a value of 0.025, or 2.5% is found (in R, it would be ``pt(-2.03, df=19) = 0.0283``, or 2.83%). At this point one can argue either way that the new excipient leads to longer times, though I would be inclined to say that this probability is too small to be due to chance alone. Therefore there is a significant difference, and we should revert back to the previous excipient. Factors such as operators, and other process conditions could have affected the 6 new runs.
+	The probability of obtaining this value of :math:`z` can be found using the :math:`t`-distribution at 6 + 15 - 2 = 19 degrees of freedom (because the standard deviation is an estimate, not a population value). Using tables, a value of 0.025, or 2.5% is found (the exact value is ``scipy.stats.t.cdf(-2.03, df=19) = 0.0283``, or 2.83%). At this point one can argue either way that the new excipient leads to longer times, though I would be inclined to say that this probability is too small to be due to chance alone. Therefore there is a significant difference, and we should revert back to the previous excipient. Factors such as operators, and other process conditions could have affected the 6 new runs.
 
-	Alternatively, and this is the way I prefer to look at these sort of questions, is to create a confidence interval. At the 95% level, the value of :math:`c_t` in the equation below, using 19 degrees of freedom is ``qt(0.975, df=19) = 2.09`` (any value close to this from the tables is acceptable):
+	Alternatively, and this is the way I prefer to look at these sort of questions, is to create a confidence interval. At the 95% level, the value of :math:`c_t` in the equation below, using 19 degrees of freedom is ``scipy.stats.t.ppf(0.975, df=19) = 2.09`` (any value close to this from the tables is acceptable):
 
 		.. math::
 			\begin{array}{rcccl}
@@ -1113,7 +1301,7 @@ Exercises
 
 		#.	What is the expected value thrown of a fair, 12-sided dice?
 		#.	What is the expected variance of a fair, 12-sided dice?
-		#.	Simulate 10,000 throws in a software package (R, MATLAB, or Python) from this dice and see if your answers match those above. Record the average value from the 10,000 throws, call that average :math:`\overline{x}`.
+		#.	Simulate 10,000 throws in a software package from this dice and see if your answers match those above. Record the average value from the 10,000 throws, call that average :math:`\overline{x}`.
 		#.	Repeat the simulation 10 times, calculating the average value of all the dice throws. Calculate the mean and standard deviation of the 10 :math:`\overline{x}` values and *comment* whether the results match the theoretically expected values.
 
 .. admonition:: Solution
@@ -1132,26 +1320,67 @@ Exercises
 		.. math::
 			\mathcal{V}(X) = \frac{1}{N_\text{pop}}\sum_i^{12}{(x_i - \mu)^2} = \frac{1}{12} \cdot \left[ (1 - 6.5)^2 + (2 - 6.5)^2 + \ldots + (12 - 6.5)^2 \right] \approx \bf{11.9167}
 
-	#.	Simulating 10,000 throws corresponds to 10,000 independent and mutually exclusive random events, each with an outcome between 1 and 12. The sample mean and variance from my sample was calculated using this code in R:
+	#.	Simulating 10,000 throws corresponds to 10,000 independent and mutually exclusive random events, each with an outcome between 1 and 12. The sample mean and variance from my sample was calculated using this code:
 
 		.. math::
 
-			\overline{x} &= 6.5219\\
-			s^2 &= 12.03732
+			\overline{x} &= 6.5006\\
+			s^2 &= 11.8380
 
-		.. literalinclude:: ../figures/univariate/simulate-dice.R
-			:language: s
+		.. code-block:: python
 
-	#.	Repeating the above simulation 10 times (i.e. 10 independent experiments) produces 10 different estimates of :math:`\mu` and :math:`\sigma^2`. Note, your answer should be slightly different, and different each time you run the simulation.
+			# Set the seed of the random number generator, so that
+			# these pseudorandom throws can be repeated
+			rng = np.random.default_rng(13)
+			throws = rng.integers(1, 13, size=10000)
 
-		.. literalinclude:: ../figures/univariate/simulate-dice-CLT.R
-			:language: s
+			# Verify that the throws are roughly uniformly
+			# distributed across the 12 faces
+			fig = pd.Series(throws).value_counts().sort_index().plot.bar()
+			fig.show()
+
+			print(f"{throws.mean():.4f}")
+			# 6.5006
+			print(f"{throws.var(ddof=1):.4f}")
+			# 11.8380
+
+	#.	Repeating the above simulation 10 times (i.e. 10 independent experiments) produces 10 different estimates of :math:`\mu` and :math:`\sigma^2`. Note, your answer will be slightly different when you use another seed.
+
+		.. code-block:: python
+
+			# Each row is one repeat of the simulation: 10000 throws
+			rng = np.random.default_rng(13)
+			throws = rng.integers(1, 13, size=(10, 10000))
+			x_mean = throws.mean(axis=1)
+			x_var = throws.var(axis=1, ddof=1)
+			print(x_mean)
+			# [6.5006 6.4858 6.4965 6.484  6.5256 6.5635 6.4606 6.5195 6.5287 6.4829]
+			print(x_var.round(2))
+			# [11.84 11.96 11.86 12.03 11.77 11.89 11.96 11.88 11.96 11.89]
+
+			# You should run the code with several seeds and verify
+			# whether the following values are around their expected,
+			# theoretical levels. Some runs should be above, and other
+			# runs below the theoretical values.
+
+			# Is it around 6.5?
+			print(f"{x_mean.mean():.3f}")
+			# 6.505
+
+			# Is it around 11.9167?
+			print(f"{x_var.mean():.2f}")
+			# 11.90
+
+			# Is it around sigma^2 / n = 11.9167/10000 = 0.00119167?
+			print(f"{x_mean.var(ddof=1):.5f}")
+			# 0.00089
 
 		Note that each :math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n \right)`, where :math:`n = 10000`. We know what :math:`\sigma^2` is in this case: it is our theoretical value of **11.92**, calculated earlier, and for :math:`n=10000` samples, our theoretical expectation is that :math:`\overline{x} \sim \mathcal{N}\left(6.5, 0.00119167\right)`.
 
 		Calculating the average of those 10 means, let's call that :math:`\overline{\overline{x}}`, shows a value close to 6.5, the theoretical mean.
 
-		Calculating the variance of those 10 means shows a number around 0.00119167, as expected.
+		Calculating the variance of those 10 means gives 0.00089 here, against the theoretical 0.00119. A
+		variance estimated from only 10 values is rough: other seeds give values on both sides of 0.00119.
 
 .. admonition:: Question
 
@@ -1185,7 +1414,7 @@ Exercises
 				  - c_t &\leq& \displaystyle \frac{\overline{x} - \mu}{s/\sqrt{n}}  &\leq &  c_t
 			\end{array}
 
-		The 95% region spanned by the :math:`t`-distribution with 6 degrees of freedom has upper and lower limits at :math:`c_t = \pm` ``qt((1-0.95)/2, df=6)``, i.e. from **-2.45** to **2.45**. The equivalent 95% region spanned by the normal distribution is :math:`c_n = \pm` ``qnorm((1-0.95)/2)``, spanning from **z=-1.96** to **z=1.96**. Everything else in the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and :math:`c_n`.
+		The 95% region spanned by the :math:`t`-distribution with 6 degrees of freedom has upper and lower limits at :math:`c_t = \pm` ``scipy.stats.t.ppf((1-0.95)/2, df=6)``, i.e. from **-2.45** to **2.45**. The equivalent 95% region spanned by the normal distribution is :math:`c_n = \pm` ``scipy.stats.norm.ppf((1-0.95)/2)``, spanning from **z=-1.96** to **z=1.96**. Everything else in the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and :math:`c_n`.
 
 	#.	The question asked to overlay the probability distributions (not cumulative probability distributions):
 
@@ -1194,16 +1423,10 @@ Exercises
 			:scale: 36
 			:align: center
 
-		where the above figure was generated with the R-code:
+		where the above figure was generated with this code:
 
 		.. literalinclude:: ../figures/univariate/overlaid-distributions-normal-and-t.py
 			:language: python
-
-		or the equivalent in R:
-
-		.. literalinclude:: ../figures/univariate/overlaid-distributions-normal-and-t.R
-			:language: s
-			:lines: 1-5,7-10
 
 	#.	Repeated use of the above code, but changing :math:`n`, shows that little *practical* difference between the distributions with as few as :math:`n=20` samples. After :math:`n=40` and especially :math:`n=60`, there is almost no *theoretical* difference between them.
 
@@ -1252,24 +1475,44 @@ Exercises
 
 	We expect that case B should match the theoretical case the closest, since data from case B are truly independent, since the autocorrelation parameter is zero. We expect case A and C datasets, which violate that assumption of independence, to be biased one way or another. This question aims to see **how** they are biased.
 
-	.. literalinclude:: ../figures/univariate/variance-inflation.R
-		:language: s
+	.. code-block:: python
 
-	You should be able to reproduce the results I have below, because the above code uses the ``set.seed(...)`` function, which forces R to generate random numbers in the same order on my computer as yours (as long as we all use the same version of R).
+		rng = np.random.default_rng(37)  # to reproduce these results
+		nsim = 1000    # number of simulations
+		N = 100        # number of points in an autocorrelated sequence
+		spread = 5.0   # standard deviation of the random error
 
-	*	Case A:	``0.50000000, 0.00428291,   1.65963302``
-	*	Case B:	``0.50000000, 0.001565456,  0.509676562``
-	*	Case C:	``0.50000000, 0.0004381761, 0.3217627596``
+		theoretical = spread / np.sqrt(N)
+		print(f"Theoretical standard deviation: {theoretical:.2f}")
+		# Theoretical standard deviation: 0.50
 
-	The first output is the same for all 3 cases: this is the theoretical standard deviation of the distribution from which the :math:`\overline{x}_i` values come: :math:`\overline{x}_i \sim \mathcal{N}\left(\mu, \sigma^2/N \right)`, where :math:`N=100`, the number of points in the autocorrelated sequence. This result comes from the central limit theorem, which tells us that :math:`\overline{x}_i` should be normally distributed, with the same mean as our individual :math:`x`-values, but have smaller variance. That variance is :math:`\sigma^2/N`, where :math:`\sigma` is the variance of the distribution from which we took the raw :math:`x` values. That theoretical variance value is :math:`25/100`, or theoretical standard deviation of :math:`\sqrt{25/100} = \bf{0.5}`.
+		for case, phi in (("A", 0.7), ("B", 0.0), ("C", -0.6)):
+		    # Each row is one sequence; each column is one step, k
+		    a = rng.normal(loc=0, scale=spread, size=(nsim, N))
+		    x = np.zeros((nsim, N))
+		    x[:, 0] = a[:, 0]
+		    for k in range(1, N):
+		        x[:, k] = phi * x[:, k - 1] + a[:, k]
+		    x_mean = x.mean(axis=1)
+		    print(f"Case {case}: mean = {x_mean.mean():.4f}; "
+		          f"standard deviation = {x_mean.std(ddof=1):.2f}")
+		# Case A: mean = 0.0028; standard deviation = 1.65
+		# Case B: mean = -0.0418; standard deviation = 0.50
+		# Case C: mean = -0.0001; standard deviation = 0.32
+
+	You should be able to reproduce the results printed by the code above, because the code seeds its
+	random number generator, ``np.random.default_rng(37)``, which draws the same random numbers on my
+	computer as on yours (as long as we all use the same version of NumPy).
+
+	The first line printed is the same for all 3 cases: this is the theoretical standard deviation of the distribution from which the :math:`\overline{x}_i` values come: :math:`\overline{x}_i \sim \mathcal{N}\left(\mu, \sigma^2/N \right)`, where :math:`N=100`, the number of points in the autocorrelated sequence. This result comes from the central limit theorem, which tells us that :math:`\overline{x}_i` should be normally distributed, with the same mean as our individual :math:`x`-values, but have smaller variance. That variance is :math:`\sigma^2/N`, where :math:`\sigma` is the variance of the distribution from which we took the raw :math:`x` values. That theoretical variance value is :math:`25/100`, or theoretical standard deviation of :math:`\sqrt{25/100} = \bf{0.5}`.
 
 	But, the central limit theorem only has one *crucial* assumption: that those raw :math:`x` values are independent. We intentionally violated this assumption for case A and C.
 
-	We use the 1000 simulated values of :math:`\overline{x}_i` and calculate the average of the 1000 :math:`\overline{x}_i` values and the standard deviation of the 1000 :math:`\overline{x}_i` values. Those are the second and third values reported above.
+	We use the 1000 simulated values of :math:`\overline{x}_i` and calculate the average of the 1000 :math:`\overline{x}_i` values and the standard deviation of the 1000 :math:`\overline{x}_i` values. Those are the two values printed for each case.
 
 	We see in all cases that the mean of the 1000 values nearly matches 0.0. If you run the simulations again, with a different seed, you will see it above zero, and sometimes below zero for all 3 cases. So we can conclude that lack of independence *does not* affect the estimated mean.
 
-	The major disagreement is in the variance though. Case B matches the theoretical variance; data that are positively correlated have an inflated standard deviation, 1.66; data that are negatively correlated have a deflated standard deviation, 0.32 when :math:`\phi=-0.6`.
+	The major disagreement is in the variance though. Case B matches the theoretical variance; data that are positively correlated have an inflated standard deviation, 1.65; data that are negatively correlated have a deflated standard deviation, 0.32 when :math:`\phi=-0.6`.
 
 	This is problematic for the following reason. When doing a test of significance, we construct a confidence interval:
 
