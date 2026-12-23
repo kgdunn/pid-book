@@ -62,10 +62,10 @@ answer the previous model could not give.
    |                  | five quality attributes  | part of a batch, and whether a   | trajectories do not drive  |
    |                  |                          | running batch is departing       |                            |
    +------------------+--------------------------+----------------------------------+----------------------------+
-   | FMC dryer        | Eleven charge-chemistry  | Which of the three input blocks  | A cause in none of the     |
-   |                  | measurements, nine       | a quality problem came from      | three input blocks         |
-   |                  | operating conditions,    |                                  |                            |
-   |                  | eleven trajectories and  |                                  |                            |
+   | FMC dryer        | Eleven charge-chemistry  | In which of the three input      | A cause in none of the     |
+   |                  | measurements, nine       | blocks a batch is unusual, and   | three input blocks         |
+   |                  | operating conditions,    | how much each block has to do    |                            |
+   |                  | eleven trajectories and  | with quality                     |                            |
    |                  | eight quality attributes |                                  |                            |
    +------------------+--------------------------+----------------------------------+----------------------------+
 

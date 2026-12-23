@@ -874,8 +874,8 @@ batches differ there.
 
 A missing cell has no residual and no contribution, so a batch with missing samples still has
 contributions wherever it was measured. As in the :ref:`first case study
-<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`K = 11`
-tags by :math:`J = 325` samples.
+<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`J = 11`
+tags by :math:`K = 325` samples.
 
 .. code-block:: python
 
