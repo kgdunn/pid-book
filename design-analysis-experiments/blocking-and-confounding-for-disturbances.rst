@@ -112,7 +112,7 @@ Now imagine the :math:`y` response was raised by :math:`g` units for every batch
 
 The :math:`ABC` contrast is the exception. By construction batch 1 is the four runs with :math:`ABC = -1` and batch 2 the four with :math:`ABC = +1`, so :math:`\hat{\beta}_{ABC}` has all :math:`-1` signs on batch 1 and all :math:`+1` on batch 2. Its bias is :math:`(-4)g + (+4)h = 4(h - g)`: the whole batch-to-batch difference lands on :math:`\hat{\beta}_{ABC}`, which is why the block is confounded with the three-factor interaction and nowhere else. This is exactly the outcome we wanted: the disturbance is quarantined in the one effect we expected to be negligible, leaving all the main effects and two-factor interactions clean.
 
-Another way to view this problem is that the first batch of materials and the second batch of materials can be represented by a new variable, called :math:`D` with value of :math:`D_{-} =` batch 1 and :math:`D_{+} =` batch 2. We will show next that we must consider this new factor to be generated from the other three: **D = ABC**.
+Another way to view this problem is that the first batch of materials and the second batch of materials can be represented by a new variable, called :math:`D` with value of :math:`D_{-} =` batch 1 and :math:`D_{+} =` batch 2. Batch 1 holds the runs with :math:`ABC = -1` and batch 2 the runs with :math:`ABC = +1`, so this new factor is generated from the other three: **D = ABC**.
 
 .. _kg-additive-block-effect:
 
@@ -125,7 +125,7 @@ impurity in batch 2 also changed how strongly **A** acts, that change is an inte
 A large **BC** estimate from this blocked design can then be the batch changing the effect of **A**,
 rather than an interaction between **B** and **C**.
 
-We will also address the case when there are more than two blocks in the next section on the :ref:`use of generators <DOE-generators>`. For example, what should we do if we have to run a :math:`2^3` factorial but with only enough material for 2 experiments at a time?
+The case of more than two blocks is addressed in the section on :ref:`blocking into more than two groups <kg-blocking-into-more-than-two-blocks>`. For example, what should we do if we have to run a :math:`2^3` factorial but with only enough material for 2 experiments at a time?
 
 
 .. TODO: point out how blocking can be visualized as projectivity: in a 2 factor system (A and B) you have enough material only for 2 runs at a time. So you block on the AB interaction. But you can visualize that as a 3-factor factorial now, but run as a half-fraction, i.e. a 2^3_{III} design (show the cube with open and closed circles). This design has projectivity of 2 = 3-1, meaning a full 2^2 factorial is embedded in the design. If factor C (the blocking variable) has no effect on y, then you recover your full 2^2 factorial. That's why we typically block on the highest interaction possible.

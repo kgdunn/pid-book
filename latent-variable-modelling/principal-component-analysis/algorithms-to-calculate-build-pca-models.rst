@@ -68,7 +68,7 @@ The general approach to using the eigenvalue decomposition would be:
 	#.	Preprocess the raw data, particularly centering and scaling, to create a matrix :math:`\mathbf{X}`.
 	#.	Calculate :math:`\mathbf{X}'\mathbf{X}/(N-1)`: the correlation matrix when the columns of :math:`\mathbf{X}` are centered and scaled to unit variance, the covariance matrix when they are only centered. Its eigenvectors are those of :math:`\mathbf{X}'\mathbf{X}`, and each eigenvalue is the variance of a score vector.
 	#.	Calculate the eigenvectors and eigenvalues of this square matrix and sort the results from largest to smallest eigenvalue.
-	#.	A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of the eigenvalues as a guide. Alternative methods to determine the number of components are described in the section on cross-validation and randomization.
+	#.	A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of the eigenvalues as a guide. Alternative methods to determine the number of components are described in the :ref:`section on cross-validation <LVM_number_of_components>`.
 
 However, we should note that calculating the latent variable model using an eigenvalue algorithm is usually not recommended, since it calculates all eigenvectors (loadings), even though only the first few will be used. The maximum number of components possible is :math:`A_\text{max} = \min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software packages cannot handle missing data.
 
