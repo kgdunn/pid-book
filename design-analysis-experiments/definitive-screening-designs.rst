@@ -178,9 +178,8 @@ staged analysis serves both.
 
 **Readings**
 
-* Jones, B. and Nachtsheim, C.J.: "`A Class of Three-Level Designs for Definitive Screening in
-  the Presence of Second-Order Effects <https://yint.org/dsdesign>`_", *Journal of Quality
-  Technology*, **43**, 1--15, 2011.
+* Jones, B. and Nachtsheim, C.J.: "A Class of Three-Level Designs for Definitive Screening in
+  the Presence of Second-Order Effects", *Journal of Quality Technology*, **43**, 1--15, 2011.
   `doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__
 * Xiao, L., Lin, D.K.J. and Bai, F.: "Constructing Definitive Screening Designs Using Conference
   Matrices", *Journal of Quality Technology*, **44**, 2--8, 2012.
