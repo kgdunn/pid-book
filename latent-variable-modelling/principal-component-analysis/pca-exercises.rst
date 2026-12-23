@@ -55,7 +55,7 @@ Now use the :ref:`concept of brushing <LVM_linking_brushing>` to interrogate and
 #.	Describe how a 3-D scatter plot would look with :math:`t_1` and :math:`t_2` as the :math:`(x,y)` axes, and SPE as the :math:`z`-axis.
 
 .. image:: ../../figures/examples/room-temperature/3d-example-empty.png
-	:alt:	../../figures/examples/room-temperature//3d-example.R
+	:alt: Empty three-dimensional axes, with t1 and t2 on the base and SPE as the height
 	:scale: 50
 	:width: 750px
 	:align: center

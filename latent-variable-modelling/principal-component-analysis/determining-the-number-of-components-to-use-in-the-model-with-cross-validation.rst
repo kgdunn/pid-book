@@ -29,8 +29,6 @@ As we add successive components to a model we are increasing the size of the mod
 
 This holds for any model where the :math:`\widehat{\mathbf{X}}` and :math:`\mathbf{E}` matrices are completely orthogonal to each other: :math:`\widehat{\mathbf{X}}'\mathbf{E} = \mathbf{0}` (a matrix of zeros), such as in PCA, PLS and least squares models.
 
-.. Also see "../../figures/pca/testing-orthogonality-of-Xhat-and-E.R" for a quick test of this
-
 There comes a point for any real data set where the number of components, |A| = the number of columns in :math:`\mathbf{T}` and :math:`\mathbf{P}`, extracts all systematic variance from :math:`\mathbf{X}`, leaving unstructured residual variance in :math:`\mathbf{E}`. Fitting any further components will start to fit this noise, and unstructured variance, in :math:`\mathbf{E}`.
 
 Cross-validation for multivariate data sets was described by Svante Wold in his paper on `Cross-validatory estimation of the number of components in factor and principal components models <https://literature.learnche.org/item/12/cross-validatory-estimation-of-the-number-of-components-in-factor-and-principal-components-models>`_, in *Technometrics*, **20**, 397-405, 1978.
@@ -240,7 +238,6 @@ choice of *where to stop looking* matters as much as the choice of criterion.
 .. *	Does it work well for DOE data (the usual shortcoming for Q2 calculations)
 .. *	Use a robust correlation estimate to guard against outliers in score correlations
 .. 	*	https://www.jstor.org/stable/2349088
-.. 	*	``covRob`` function in ``robust`` package in R
 ..
 .. *	Risk metric more interpretably for automated model fitting (quite common nowadays)
 .. *	Helpful to see the risk metric on a per-component basis, even if it is not used to determine the number of components.
