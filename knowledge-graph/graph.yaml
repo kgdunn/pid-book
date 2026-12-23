@@ -465,7 +465,7 @@ nodes:
   - linear statistical model
   book_label: DOE-analysis-by-least-squares
   evidence: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:34
-  quote: 'whether the experimental design was executed accurately or not: the least squares model always works'
+  quote: 'whether the experimental design was executed accurately or not: the least squares model still works'
 - id: model_matrix
   name: Model matrix X
   type: Concept
@@ -1239,7 +1239,7 @@ nodes:
   aliases: []
   book_label: DOE-general-approach
   evidence: design-analysis-experiments/general-approach-for-experimentation.rst:59
-  quote: You should be always hunting for the process optimum.
+  quote: an EVOP program helps to track the optimum as raw materials change
 - id: budget_rule
   name: Spend 25% first
   type: Guideline
@@ -1723,7 +1723,7 @@ nodes:
   - variance function
   book_label: DOE-judging-and-comparing-designs
   evidence: design-analysis-experiments/judging-and-comparing-designs.rst:139
-  quote: The SPV depends only on the geometry of the design. The G-criterion is its maximum
+  quote: The SPV depends only on the design and on the model assumed
 - id: fraction_of_design_space_plot
   name: Fraction-of-design-space plot
   type: Plot
@@ -1816,7 +1816,7 @@ nodes:
   aliases: []
   book_label: DOE-omnibus-comparison
   evidence: design-analysis-experiments/comparing-design-families.rst:555
-  quote: different run counts it favours the smaller design, so judge larger-versus-smaller on
+  quote: different run counts it gives the larger design no credit for its extra runs
 - id: face_centred_central_composite_design
   name: Face-centred central composite design
   type: DesignType
