@@ -36,7 +36,7 @@ Formally, the Poisson distribution can be written as :math:`\displaystyle \frac{
 		3, 8.9%
 		6, 16%
 		10, 4.1%
-		15, 0.1%
+		15, 0.089%
 
 .. code-block:: python
 
@@ -48,13 +48,3 @@ Formally, the Poisson distribution can be written as :math:`\displaystyle \frac{
 	print(poisson.pmf(x, mu=6))
 	# [0.00247875 0.01487251 0.08923508
 	#  0.16062314 0.04130309 0.00089126]
-
-.. code-block:: r
-
-	x <- c(0, 1, 3, 6, 10, 15)
-
-	# Note: R calls the Poisson parameter 'lambda'
-	dpois(x, lambda=6)
-
-	# Output:
-	# 0.0025 0.0149 0.0892 0.161 0.0413 0.001
