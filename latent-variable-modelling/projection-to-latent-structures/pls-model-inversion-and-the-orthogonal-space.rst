@@ -1177,18 +1177,23 @@ The 415 designs in the :ref:`specification-region figure <LVM-PLS-specification-
 found by trying 550 candidates and keeping those that stayed inside the :math:`T^2` limit. That is
 enough to draw a picture with, and it is the natural thing to do with two components. It is worth
 seeing that the same region has a closed form, because the picture stops being available as soon as
-the model has more components than can be plotted.
+the model has more components than can be plotted. In scores, the region is every
+:math:`\boldsymbol{\tau}` with :math:`T^2` at or below its limit and a predicted taste between 20 and
+30: the :math:`T^2` ellipse cut by the two null-space lines for 20 and 30. What follows describes one
+slice of it, the null space of a single target.
 
 Start from how any design on the null space is written, the walk set out in
 :ref:`the section on where the null-space line comes from <LVM-PLS-null-space-direction>`:
 :math:`\boldsymbol{\tau} = \boldsymbol{\tau}_\text{DI} + s\,\mathbf{g}`, the direct-inversion solution
 plus a step of size :math:`s`. Hotelling's :math:`T^2` divides each score by that score's standard
-deviation :math:`\sigma_a` before squaring, so putting that expression into it gives
+deviation :math:`\sigma_a` (written :math:`s_a` where
+:ref:`Hotelling's T2 was defined <LVM-Hotellings-T2>`; here :math:`s` is the step) before squaring,
+so putting that expression into it gives
 
 .. math::
 
 	T^2(s) = \sum_{a=1}^{A} \left( \frac{\tau_{\text{DI},a} + s\,g_a}{\sigma_a} \right)^2
-	       = M s^2 + 2 b s + c
+	       = h_2 s^2 + 2 h_1 s + h_0
 
 Nothing has been assumed. It is the same :math:`T^2`, rewritten in the one coordinate that the null
 space leaves free, and it is a quadratic in :math:`s` because :math:`T^2` squares a quantity that is
@@ -1196,44 +1201,77 @@ linear in :math:`s`. The three coefficients are sums over the components:
 
 .. math::
 
-	M = \sum_a \frac{g_a^2}{\sigma_a^2}
+	h_2 = \sum_a \frac{g_a^2}{\sigma_a^2}
 	\qquad
-	b = \sum_a \frac{\tau_{\text{DI},a}\, g_a}{\sigma_a^2}
+	h_1 = \sum_a \frac{\tau_{\text{DI},a}\, g_a}{\sigma_a^2}
 	\qquad
-	c = \sum_a \frac{\tau_{\text{DI},a}^2}{\sigma_a^2}
+	h_0 = \sum_a \frac{\tau_{\text{DI},a}^2}{\sigma_a^2}
 
-A quadratic has a vertex, and two roots for any limit above that vertex. Both have already appeared
-in this chapter, found numerically:
+A quadratic has a vertex, and two roots for any limit above that vertex. The vertex was computed
+earlier, as the step of least :math:`T^2`. The roots are new: they are where the grid search of
+:ref:`the previous section <LVM-PLS-specification-regions>` stopped keeping candidates.
 
 .. code-block:: python
 
-	M = ((g / sf) ** 2).sum()
-	b = ((tau * g) / sf**2).sum()
-	c = ((tau / sf) ** 2).sum()
+	h2 = ((g / sf) ** 2).sum()
+	h1 = ((tau * g) / sf**2).sum()
+	h0 = ((tau / sf) ** 2).sum()
 
-	s_centre = -b / M                 # the step of least T2
-	t2_centre = c - b**2 / M          # the T2 there
-	half_width = np.sqrt((t2_limit - t2_centre) / M)
+	s_centre = -h1 / h2               # the step of least T2
+	t2_centre = h0 - h1**2 / h2       # the T2 there
+	half_width = np.sqrt((t2_limit - t2_centre) / h2)
+	roots = [s_centre - half_width, s_centre + half_width]
 
-	print(M, b, c)                    # 1.971 0.203 0.064
-	print(s_centre, t2_centre)        # -0.103 0.043
-	print(s_centre - half_width, s_centre + half_width)   # -2.03 1.82
+	print(f"{h2:.3f} {h1:.3f} {h0:.3f}")             # 1.971 0.203 0.064
+	print(f"{s_centre:.3f} {t2_centre:.3f}")         # -0.103 0.043
+	print(f"{roots[0]:.2f} {roots[1]:.2f}")          # -2.03 1.82
+
+	# The formula beside the library: T2 at the vertex, then at the two roots.
+	for step in [s_centre, *roots]:
+	    library = pls.invert(20.9, null_space_coordinates=[step]).hotellings_t2
+	    print(f"{h2 * step**2 + 2 * h1 * step + h0:.3f} {library:.3f}")
+	# 0.043 0.043
+	# 7.362 7.362
+	# 7.362 7.362
+
+	# The vertex without the walk, from the scaled target z and the y-loadings q.
+	z = q @ tau.ravel()
+	q_var_q = (q**2 * sf**2).sum()
+	print(f"{z**2 / q_var_q:.3f} {t2_centre:.3f}")   # 0.043 0.043
+	print((z * sf**2 * q / q_var_q).round(3), (tau + s_centre * g).ravel().round(3))
+	# [-0.298  0.029] [-0.298  0.029]
+
+	# The width of the interval, for each of the eleven targets.
+	widths = []
+	for target in np.linspace(20.0, 30.0, 11):
+	    tau_target = pls.invert(target).scores.to_numpy().ravel()
+	    t2_least = (q @ tau_target) ** 2 / q_var_q
+	    widths.append(2 * np.sqrt((t2_limit - t2_least) / h2))
+	print(f"{min(widths):.2f} {max(widths):.2f}")    # 3.81 3.87
 
 The vertex is the least-:math:`T^2` design met in
 :ref:`the comparison of the two distance measures <LVM-PLS-null-space-distance-figure>`, at a step of
 :math:`-0.103`. The two roots are where the walk crosses the 95% limit, at steps of :math:`-2.03` and
-:math:`+1.82`. Everything between them is a design the data support, so for a target taste of 20.9
-that interval *is* the region, obtained by solving one quadratic rather than by testing candidates. A
-specification written over a range of tastes has one such interval for each target in the range, and
-the region is what those intervals cover between them.
+:math:`+1.82`. Everything between them is a design whose scores lie inside the 95% :math:`T^2` limit,
+so for a target taste of 20.9 that interval *is* the region, obtained by solving one quadratic rather
+than by testing candidates. The limit bounds how far the design sits from the calibration data; it
+does not remove the uncertainty in the null-space direction described in
+:ref:`the earlier section <LVM-PLS-null-space-uncertainty>`, which grows towards the ends of the
+interval. A specification written over a range of tastes has one such interval for each target in the
+range, and the region is what those intervals cover between them. The walk is not needed to find the
+vertex: for a target whose centred and scaled value is :math:`z`, it is at
+:math:`\boldsymbol{\tau}^* = z\,\boldsymbol{\Lambda}\mathbf{q} /
+(\mathbf{q}'\boldsymbol{\Lambda}\mathbf{q})`, where
+:math:`T^2 = z^2 / (\mathbf{q}'\boldsymbol{\Lambda}\mathbf{q})`, with
+:math:`\boldsymbol{\Lambda}` the diagonal matrix of the score variances :math:`\sigma_a^2`.
 
-One feature of the coefficients is worth reading off. :math:`M` depends only on the null-space
+One feature of the coefficients is worth reading off. :math:`h_2` depends only on the null-space
 direction and the score standard deviations, neither of which changes with the target, so every target
-gives a parabola of the same curvature. Only :math:`b` and :math:`c` move, and what they move is the
-vertex. How wide the interval comes out therefore depends only on how far that vertex sits below the
-limit, which is to say on how close that target's null space passes to the centre of the model. Across
-tastes of 20 to 30 the interval stays between 3.81 and 3.86 units of :math:`s` wide, so sweeping the
-target mostly slides it rather than resizing it.
+gives a parabola of the same curvature. Only :math:`h_1` and :math:`h_0` move, and what they move is
+the vertex. How wide the interval comes out therefore depends only on how far that vertex sits below
+the limit, which is to say on how close that target's null space passes to the centre of the model.
+Across tastes of 20 to 30 the interval stays between 3.81 and 3.87 units of :math:`s` wide, so sweeping
+the target mostly slides it rather than resizing it.
 
 The same algebra covers a model with more components. With :math:`A` components and one response the
 null space has :math:`A - 1` dimensions, so :math:`s` becomes a vector of :math:`A - 1` steps rather
@@ -1241,23 +1279,36 @@ than a single number, and the quadratic becomes
 
 .. math::
 
-	T^2(\mathbf{s}) = \mathbf{s}^T \mathbf{M} \mathbf{s} + 2 \mathbf{b}^T \mathbf{s} + c
+	T^2(\mathbf{s}) = \mathbf{s}' \mathbf{H} \mathbf{s} + 2 \mathbf{h}' \mathbf{s} + h_0
 
-with :math:`\mathbf{M} = \mathbf{G}^T \boldsymbol{\Lambda}^{-1} \mathbf{G}`, where :math:`\mathbf{G}`
-holds the null-space basis vectors as columns and :math:`\boldsymbol{\Lambda}` is the diagonal matrix
-of score variances. :math:`\mathbf{M}` is positive definite, so the set of steps with
-:math:`T^2 \le` limit is the inside of an ellipsoid. Its centre is
-:math:`\mathbf{s}^* = -\mathbf{M}^{-1}\mathbf{b}`, the design of least :math:`T^2`. Its shape comes
-from the eigenvectors of :math:`\mathbf{M}`: along the eigenvector with eigenvalue :math:`\lambda`,
-the region extends :math:`\sqrt{(\text{limit} - T^2_\text{min}) / \lambda}` either side of the centre.
+with :math:`\mathbf{H} = \mathbf{G}' \boldsymbol{\Lambda}^{-1} \mathbf{G}`,
+:math:`\mathbf{h} = \mathbf{G}' \boldsymbol{\Lambda}^{-1} \boldsymbol{\tau}_\text{DI}` and
+:math:`h_0 = \boldsymbol{\tau}_\text{DI}' \boldsymbol{\Lambda}^{-1} \boldsymbol{\tau}_\text{DI}`,
+where :math:`\mathbf{G}` holds the null-space basis vectors as columns and
+:math:`\boldsymbol{\Lambda}` is the diagonal matrix of score variances. :math:`\mathbf{H}` is positive
+definite, so the set of steps with :math:`T^2 \le` limit is the inside of an ellipsoid. Its centre is
+:math:`\mathbf{s}^* = -\mathbf{H}^{-1}\mathbf{h}`, the design of least :math:`T^2`, where
+:math:`T^2_\text{min} = h_0 - \mathbf{h}'\mathbf{H}^{-1}\mathbf{h}`. Its shape comes
+from the eigenvectors of :math:`\mathbf{H}`: along the eigenvector with eigenvalue :math:`\mu`,
+the region extends :math:`\sqrt{(\text{limit} - T^2_\text{min}) / \mu}` either side of the centre.
+The columns of :math:`\mathbf{G}` are orthonormal, so the lengths are in score units; multiplying a
+direction by the |X|-loadings gives the corresponding change in the inputs.
 
-That is the answer to what happens when the region can no longer be drawn. A six-component model with
-one response gives a five-dimensional ellipsoid, reported as a centre and five direction-and-length
-pairs: the recommended design, and how far it may move along each independent direction before it
-leaves the region. The number of dimensions here is set by the number of components, not by the number
-of inputs, so a model of a hundred measurements summarised by six components still has five of them.
-Sampling the region is one way to explore a specification when the constraints on it are non-linear;
-the geometry itself does not require it.
+That is the answer to what happens when the region can no longer be drawn. For one target, a
+six-component model with one response gives a five-dimensional ellipsoid, reported as a centre, the
+design of least :math:`T^2` (not the direct-inversion solution, which sits at
+:math:`\mathbf{s} = \mathbf{0}`), and five direction-and-length pairs: how far the design may move
+along each independent direction before it leaves the region. The number of dimensions here is set by
+the number of components, not by the number of inputs, so a model of a hundred measurements summarised
+by six components still has five of them. Over a range of targets the region has six dimensions: the
+:math:`T^2` ellipsoid between two parallel hyperplanes. Sampling, or a numerical optimisation over the
+scores, is needed when further constraints are added that are not quadratic in the scores, such as
+bounds on individual inputs or a cost; the :math:`T^2` bound on its own does not require it.
+
+A measured lot is tested in three steps: project it onto the model to get its scores; check that the
+scores lie in the region (:math:`T^2` below its limit and predicted response inside the window); check
+that its SPE is below the SPE limit, because the region is defined on the model plane and a lot far
+from the plane is not described by it.
 
 Inversion is not the only route to a specification region. The inputs can also be mapped directly into a
 region without inverting a model, an approach known as direct mapping. Paris and co-workers (2021)
