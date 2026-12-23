@@ -442,8 +442,8 @@ A Bayesian complement: the probability that system B exceeds system A
 	single: posterior
 	single: credible interval
 
-The three routes above all end with a statement of the same shape: the probability that the
-observed improvement of 3.04 units of yield could have arisen by chance. The section on
+The three routes above all end with a statement of the same shape: the chance of seeing an
+improvement of 3.04 units of yield or more if system B really has no effect. The section on
 :ref:`Bayesian estimates and credible intervals <univariate_bayesian_credible_intervals>` supplies
 a fourth, complementary route, which phrases its answer directly in terms of the two long-run
 means. Recall the key object there: the posterior distribution, the probability distribution for a
@@ -452,8 +452,9 @@ parameter after the data have been taken into account.
 State the scenario first. Use only the 20 experimental runs. Assume, as in the pooled-variance
 calculation of :ref:`the internal estimate of spread <univariate_eqn_pooled_variance>`, that the
 two systems share a common variance, and that the runs are independent and normally distributed.
-Give the long-run means, :math:`\mu_A` and :math:`\mu_B`, and the shared variance, priors so wide
-that they express no preference (the weak priors of that earlier section). The quantity of
+Give the long-run means, :math:`\mu_A` and :math:`\mu_B`, flat priors, and the shared standard
+deviation a prior that is flat on the logarithmic scale, :math:`p(\sigma) \propto 1/\sigma` (the
+weak priors of that earlier section). The quantity of
 interest is the difference :math:`\mu_B - \mu_A`.
 
 With these ingredients, the posterior for :math:`\mu_B - \mu_A` works out to be a
@@ -507,11 +508,12 @@ right of zero:
 	:align: center
 	:scale: 90
 
-For this weak-prior, pooled-variance formulation the 84% is exactly :math:`100\% - 16.4\%`: the
+For this weak-prior, pooled-variance formulation the 83.6% (84% rounded) is exactly
+:math:`100\% - 16.4\%`: the
 same :math:`t`-distribution curve with 18 degrees of freedom, read from the other side. The two
 readings answer differently phrased questions. The 16.4% is the probability of observing a
 difference at least this large if system B has no effect; the 84% is the probability, given the
-data and the weak priors, that system B's long-run mean really does exceed system A's. Placed
+data, the weak priors and the assumption of independent runs, that system B's long-run mean really does exceed system A's. Placed
 beside the three earlier routes (11%, 15.2% and 16.4%), this fourth route reaches the same
 practical conclusion about the two systems from the same 20 runs.
 
@@ -521,5 +523,6 @@ units of yield, then :math:`p\left(\mu_B - \mu_A > 2 \,|\, \text{data}\right) = 
 as the posterior's area to the right of 2.
 
 One caution on scope: the exact agreement with the pooled-variance route holds for the weak
-priors used here. An informative prior on either mean, from experience with these control systems
+priors used here, and is approximate for other wide priors on the variance (82% to 83% here). An
+informative prior on either mean, from experience with these control systems
 elsewhere, would shift the posterior, and the 84% along with it.

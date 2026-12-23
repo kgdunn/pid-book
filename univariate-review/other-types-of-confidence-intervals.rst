@@ -86,11 +86,17 @@ The section on :ref:`Bayesian estimates and credible intervals
 probability distribution for the parameter after the data have been taken into account. The same
 complementary route applies to a proportion, and the calculation is short.
 
-Before the inspection, suppose nothing is known about the batch's proportion :math:`p` other than
-that it lies between 0 and 1. That state of knowledge is encoded by the uniform prior,
-written :math:`\text{Beta}(1, 1)`: every proportion between 0 and 1 equally plausible. After
-observing :math:`y` passes and :math:`n - y` failures, the posterior is again a Beta distribution,
-obtained by adding the observed counts to the prior's two parameters:
+The :math:`\text{Beta}(a, b)` distribution describes a proportion :math:`p` between 0 and 1; its
+density is proportional to :math:`p^{a-1} (1 - p)^{b-1}` and its mean is :math:`a/(a + b)`. Suppose
+we choose not to use the machine's history for this batch's proportion :math:`p`, and start from
+the uniform prior, written :math:`\text{Beta}(1, 1)`. It treats every proportion between 0 and 1 as
+equally plausible, and acts as one pass and one failure seen beforehand.
+
+Take the :math:`n` inspected items to be a random sample from the batch. The likelihood of
+:math:`y` passes and :math:`n - y` failures is then proportional to :math:`p^{y} (1 - p)^{n-y}`, so
+multiplying it by a :math:`\text{Beta}(a, b)` prior gives :math:`p^{a+y-1} (1 - p)^{b+n-y-1}`. The
+posterior is again a Beta distribution, obtained by adding the observed counts to the prior's two
+parameters:
 
 .. math::
 
@@ -104,13 +110,23 @@ central 95% of the posterior's area gives the credible interval :math:`[0.936; 0
 	import numpy as np
 	import plotly.graph_objects as go
 	from scipy import stats
+	from statsmodels.stats.proportion import proportion_confint
 
 	n, y = 200, 194
+	lo, hi = proportion_confint(y, n, method="normal")
+	print(f"Normal approximation: [{lo:.3f}; {hi:.3f}]")  # [0.946; 0.994]
+	lo, hi = proportion_confint(y, n, method="wilson")
+	print(f"Wilson score: [{lo:.3f}; {hi:.3f}]")  # [0.936; 0.986]
+
 	a, b = 1 + y, 1 + n - y
 	print(f"Posterior mean: {a / (a + b):.3f}")  # 0.965
 	lo, hi = stats.beta.ppf([0.025, 0.975], a, b)
 	print(f"95% credible interval: [{lo:.3f}; {hi:.3f}]")  # [0.936; 0.986]
-	print(f"p(p > 0.95 | data) = {1 - stats.beta.cdf(0.95, a, b):.2f}")  # 0.88
+	print(f"Probability that p > 0.95: {1 - stats.beta.cdf(0.95, a, b):.2f}")
+	# Probability that p > 0.95: 0.88
+	p_half = 1 - stats.beta.cdf(0.95, 0.5 + y, 0.5 + n - y)
+	print(f"With a Beta(1/2, 1/2) prior: {p_half:.2f}")
+	# With a Beta(1/2, 1/2) prior: 0.91
 
 	p = np.linspace(0.85, 1.0, 500)
 	fig = go.Figure()
@@ -133,13 +149,20 @@ The two intervals have similar widths, and they differ in shape. The normal-appr
 :math:`\text{Beta}(195, 7)` posterior is not symmetric: its left tail is longer, and its density
 is zero outside :math:`[0, 1]`, so the credible interval :math:`[0.936; 0.986]` sits lower. This
 difference is most visible exactly where this example operates, with :math:`\hat{p}` close to 0
-or 1 and few observed failures. The posterior also answers direct questions, such as
-:math:`p(p > 0.95 \,|\, \text{data}) = 0.88`: the probability, given the inspection and the
-uniform prior, that at least 95% of the batch is acceptable.
+or 1 and few observed failures. The difference comes from the normal approximation, not from the
+Bayesian route: the Wilson score interval, another confidence interval for a proportion, which is
+not symmetric about :math:`\hat{p}`, is :math:`[0.936; 0.986]` for the same data, the same numbers
+as the credible interval.
 
-Other Beta priors can encode past inspection data (the counts from earlier batches of the same
-product), in the same way that the plant records entered the viscosity example through an
-informative prior.
+The posterior also answers direct questions: the posterior probability that the proportion exceeds
+0.95 is 0.88. That is the probability, given the inspection and the uniform prior, that at least
+95% of the batch is acceptable. Other weak priors are in use, and with only 6 failures the choice
+changes the second decimal: 0.88 here, and 0.91 with :math:`\text{Beta}(1/2, 1/2)`.
+
+Other Beta priors can encode past experience: choose :math:`a` and :math:`b` so that the prior's
+mean and spread match how the proportion has varied from batch to batch of the same product, as the
+plant records gave the mean and spread of the viscosity prior. Adding the earlier batches' counts
+directly would assume every batch has the same proportion.
 
 .. Hypothesis tests; test of significance
 	=======================================

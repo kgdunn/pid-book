@@ -1891,7 +1891,8 @@ Exercises
 
 	A density analyzer checks incoming solvent shipments; its measurement standard deviation is
 	known from calibration records to be :math:`\sigma = 5` kg/m\ :sup:`3`. Months of records for
-	this supplier show shipment densities centred at 776 kg/m\ :sup:`3`, varying with a standard
+	this supplier, corrected for the analyzer's own variation, show shipment densities centred at
+	776 kg/m\ :sup:`3`, varying with a standard
 	deviation of 4 kg/m\ :sup:`3` from shipment to shipment, which we encode as the prior
 	:math:`\mu \sim \mathcal{N}(776, 4^2)`. A new shipment is measured 5 times:
 	``781, 776, 785, 778, 780`` kg/m\ :sup:`3`.
@@ -1910,9 +1911,9 @@ Exercises
 
 	#.	The sample average of the 5 measurements is :math:`\overline{x} = 780.0`. The posterior
 		precision is :math:`1/4^2 + 5/5^2 = 0.0625 + 0.2 = 0.2625`, so
-		:math:`s_{\text{post}} = 1/\sqrt{0.2625} = 1.95`, and the posterior mean is
-		:math:`(776 \times 0.0625 + 780.0 \times 0.2)/0.2625 = 779.0`. The 95% credible interval
-		is :math:`779.0 \pm 1.96 \times 1.95 = [775.2; 782.9]` kg/m\ :sup:`3`.
+		:math:`\tau_{\text{post}} = 1/\sqrt{0.2625} = 1.952`, and the posterior mean is
+		:math:`(776 \times 0.0625 + 780.0 \times 0.2)/0.2625 = 779.05`. The 95% credible interval
+		is :math:`779.05 \pm 1.96 \times 1.952 = [775.2; 782.9]` kg/m\ :sup:`3`.
 
 		.. code-block:: python
 
@@ -1920,12 +1921,13 @@ Exercises
 			from scipy import stats
 
 			d = np.array([781, 776, 785, 778, 780])
-			sigma, m0, s0 = 5.0, 776.0, 4.0
-			precision = 1 / s0**2 + len(d) / sigma**2
-			m_post = (m0 / s0**2 + len(d) * d.mean() / sigma**2) / precision
-			s_post = 1 / np.sqrt(precision)
-			lo, hi = stats.norm.ppf([0.025, 0.975], loc=m_post, scale=s_post)
-			print(f"[{lo:.1f}; {hi:.1f}]")  # [775.2; 782.9]
+			sigma, m0, tau0 = 5.0, 776.0, 4.0
+			precision = 1 / tau0**2 + len(d) / sigma**2
+			m_post = (m0 / tau0**2 + len(d) * d.mean() / sigma**2) / precision
+			tau_post = 1 / np.sqrt(precision)
+			lo, hi = stats.norm.ppf([0.025, 0.975], loc=m_post, scale=tau_post)
+			print(f"[{lo:.1f}; {hi:.1f}], width {hi - lo:.1f}")
+			# [775.2; 782.9], width 7.7
 
 	#.	With a weak prior the posterior is centred at the sample average, with standard
 		deviation :math:`\sigma/\sqrt{n} = 5/\sqrt{5} = 2.24`, so the interval is
@@ -1934,8 +1936,18 @@ Exercises
 		and narrows it (7.7 kg/m\ :sup:`3` against 8.8 kg/m\ :sup:`3` wide), since the supplier
 		records contribute information the 5 measurements alone do not have.
 
-	#.	The area of the posterior from part 1 above 775 kg/m\ :sup:`3` is
-		``1 - stats.norm.cdf(775, m_post, s_post)`` :math:`= 0.98`.
+		.. code-block:: python
+
+			lo, hi = stats.norm.ppf([0.025, 0.975], loc=d.mean(),
+			                        scale=sigma / np.sqrt(len(d)))
+			print(f"[{lo:.1f}; {hi:.1f}], width {hi - lo:.1f}")
+			# [775.6; 784.4], width 8.8
+
+	#.	The area of the posterior from part 1 above 775 kg/m\ :sup:`3` is 0.98.
+
+		.. code-block:: python
+
+			print(f"{1 - stats.norm.cdf(775, m_post, tau_post):.2f}")  # 0.98
 
 .. admonition:: Question
 
@@ -1958,10 +1970,11 @@ Exercises
 
 		from scipy import stats
 
-		print(1 - stats.t.cdf(0, df=14, loc=2.9, scale=2.0))  # 0.92
+		print(f"{1 - stats.t.cdf(0, df=14, loc=2.9, scale=2.0):.2f}")  # 0.92
+		print(f"{stats.t.cdf(0, df=14, loc=2.9, scale=2.0):.1%}")  # 8.5%
 
 	The complementary reading of the same curve: if impeller B has no effect, a difference at
-	least as large as the observed 2.9% conversion would arise by chance in 8.5% of such
+	least as large as the observed 2.9 percentage points of conversion would arise in 8.5% of such
 	comparisons (about 1 in 12).
 
 .. admonition:: Question
@@ -1990,6 +2003,7 @@ Exercises
 
 			from scipy import stats
 
+			print(f"Posterior mean: {45 / 52:.3f}")  # Posterior mean: 0.865
 			lo, hi = stats.beta.ppf([0.025, 0.975], 45, 7)
 			print(f"[{lo:.3f}; {hi:.3f}]")  # [0.761; 0.943]
 
@@ -1999,6 +2013,17 @@ Exercises
 		above its centre, since the :math:`\text{Beta}(45, 7)` posterior has the longer left
 		tail. The two intervals have similar widths.
 
-	#.	The posterior's area above 0.90 is ``1 - stats.beta.cdf(0.90, 45, 7)``
-		:math:`= 0.25`. The inspection gives weak support for the customer's statement: a larger
-		sample would be needed to make a convincing case either way.
+		.. code-block:: python
+
+			import numpy as np
+
+			half = 1.96 * np.sqrt(0.88 * 0.12 / 50)
+			print(f"[{0.88 - half:.3f}; {0.88 + half:.3f}]")  # [0.790; 0.970]
+
+	#.	The posterior's area above 0.90 is 0.25. The inspection does not support the customer's
+		statement: the posterior gives it a probability of 0.25. A larger sample is needed to
+		settle it either way.
+
+		.. code-block:: python
+
+			print(f"{1 - stats.beta.cdf(0.90, 45, 7):.2f}")  # 0.25
