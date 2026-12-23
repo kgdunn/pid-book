@@ -28,13 +28,13 @@ Usage examples
 
 -   *Engineer 2*: Our current top line product is made with 6 different ingredients. Can we reduce this number down by adjusting the ratios or the choices of ingredients?
 
-As these examples show, the common case is not a request for entirely new specifications, but a change to one of three things while the specifications stay the same:
+As these examples show, the request is seldom for a wholly new product. Either the specifications move a little, or they stay the same while one of three things changes:
 
     * which ingredients (raw materials) we use,
     * the ratios in which we combine them, by mass fraction, and
     * the process conditions used to make the product.
 
-The methods in this chapter handle both situations --- a wholly new product and the adaptation of an existing one --- because the underlying problem is the same: pick values for those three groups of variables that produce the desired outcomes, using whatever historical data we have to guide the choice.
+A wholly new product and the adaptation of an existing one are the same underlying problem: pick values for those three groups of variables that produce the desired outcomes, using whatever historical data we have to guide the choice.
 
 The three degrees of freedom
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -59,7 +59,7 @@ The desired outcome is the end goal: a vector of one or more specifications. A s
 	single: sigmoid function
 	single: Gompertz function
 
-Some entries are inequalities rather than targets: an *elongation* of 15 or lower is acceptable, a *shelf-life* of 30 days or greater is acceptable. These are yes/no constraints, and they introduce a discontinuity into the objective. Discontinuities are awkward for the optimizers later in the chapter, so we replace each one with a smoothed indicator --- a sigmoid or a `Gompertz function <https://en.wikipedia.org/wiki/Gompertz_function>`_ --- that approximates the cliff but stays differentiable.
+Some entries are inequalities rather than targets: an *elongation* of 15 or lower is acceptable, a *shelf-life* of 30 days or greater is acceptable. These can be kept as inequality constraints of the optimization. If they are instead folded into a single objective as a pass/fail term, that term is discontinuous, which is awkward for most optimizers. One treatment replaces it with a smoothed indicator (a sigmoid or a `Gompertz function <https://en.wikipedia.org/wiki/Gompertz_function>`_) that approximates the step but stays differentiable.
 
 The desired outcome is sometimes a very long vector: a release-rate curve, a pH trajectory, an NIR spectrum. The entries in such a vector are heavily correlated, so we do not work with them directly. The first step is a :ref:`principal component model <SECTION_PCA>` of the output space; the few scores that explain it become the specification, and the rest of the methodology proceeds unchanged.
 
@@ -84,7 +84,7 @@ The :ref:`introduction to latent variable methods <LVM_extracting_value_from_dat
 
 Product design and improvement is not a sixth area. It is what happens when we do all five at once, on the same data set, in the same iteration. Each Design-Build-Test-Learn cycle (introduced below) draws on every one of them:
 
-	*	We start each campaign with a round of **process understanding** on the historical :math:`(\mathbf{F}, \mathbf{Z}, \mathbf{Y})` data: which materials, ratios and conditions drove the past quality outcomes? The score and loading plots of a :ref:`PCA <SECTION_PCA>` or :ref:`PLS <SECTION_PLS>` model on these matrices answer that question directly.
+	*	We start each campaign with a round of **process understanding** on the historical recipes, process conditions and quality outcomes (the tables :math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}` defined :ref:`below <APPS_product_development_data>`): which materials, ratios and conditions drove the past quality outcomes? The score and loading plots of a :ref:`PCA <SECTION_PCA>` or :ref:`PLS <SECTION_PLS>` model on these matrices answer that question directly.
 
 	*	Each new experiment that misses the target is an act of **troubleshooting**: the same multivariate contribution plots that diagnose a process upset tell us which input is responsible for a missed quality target.
 
@@ -103,7 +103,7 @@ Why product development is difficult
 	pair: Design-Build-Test-Learn cycle; product development
 	single: DBTL cycle
 
-Most product development is still done by intuition and trial-and-error. The methods later in this chapter can speed that work up considerably, but only if they address the things that make the problem difficult in the first place. The challenges below appear in almost every campaign, and a tool that ignores them will not improve on a good engineer's intuition.
+Most product development is still done by intuition and trial-and-error. Data-based methods can speed that work up considerably, but only if they address the things that make the problem difficult in the first place. The challenges below appear in almost every campaign, and a tool that ignores them will not improve on a good engineer's intuition.
 
 We frame each iteration as a Design-Build-Test-Learn (DBTL) cycle, a framing widely used in the biotechnology and autonomous-experimentation literature:
 
@@ -112,7 +112,7 @@ We frame each iteration as a Design-Build-Test-Learn (DBTL) cycle, a framing wid
 	* **Test**: measure the outcomes on the resulting product.
 	* **Learn**: compare the outcomes against the targets, update the model, decide on the next iteration.
 
-We do not get the product right on the first cycle, so we iterate. Even when you work by eye from plots you are running an implicit model of the system; the methods in this chapter make that model explicit, so it can be reused, criticized and improved. Six broad areas of difficulty recur --- one for each stage of the cycle, plus a cross-cutting set that affects the iteration as a whole.
+We do not get the product right on the first cycle, so we iterate. Even when you work by eye from plots you are running an implicit model of the system; the methods in this chapter make that model explicit, so it can be reused, criticized and improved. Six broad areas of difficulty recur: the specifications, one for each of the four stages of the cycle, and a set that affects the iteration as a whole.
 
 Problems with the specifications
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -181,9 +181,11 @@ Problems with the cycle itself
 
 	*	When do we stop? The obvious case is when the goal is reached, but we also need to detect diminishing returns, and to recognize when no feasible solution exists.
 
-	*	An optimum sits in a nonlinear region by definition. How do we know we have found the global peak rather than a local one?
+	*	An optimum inside the operating window, away from every constraint, sits where the response is curved, and a curved response can have more than one peak. How do we know we have found the global peak rather than a local one?
 
 	*	Storage and provenance. How do we name experiments, record ratios and units, and capture covariates (ambient humidity, operator, lot numbers, raw-material amounts that were "constant") that we did not think mattered until the day they did? Model versioning, input-data lineage and a clear audit trail are part of this discipline.
+
+.. _APPS_ideal_framework:
 
 What we ask of an ideal framework
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -195,19 +197,21 @@ What we ask of an ideal framework
 	single: operating window
 	single: explore-exploit tradeoff
 
-The difficulties above tell us what an ideal framework needs to do. Most of those properties --- handling correlated and high-dimensional outputs, tolerating missing data, working from small experimental sets, balancing exploration against exploitation, supporting model inversion --- are addressed directly by the methods later in this chapter and the cross-references above. Four further properties cut across the whole cycle and are worth stating explicitly:
+The difficulties above tell us what an ideal framework needs to do. Methods from other chapters meet several of those needs: :ref:`latent variable models <SECTION_latent_variable_modelling>` handle correlated and high-dimensional outputs and tolerate missing data, :ref:`designed experiments <SECTION-design-analysis-experiments>` are built for small experimental sets, and a PLS model can be :ref:`inverted <LVM-PLS-model-inversion>`. Balancing exploration against exploitation is not treated in this book. Four further properties cut across the whole cycle and are worth stating explicitly:
 
 	*	**Guided by the subject matter expert.** The tool accelerates the expert; it does not replace them. The SME specifies constraints, vetoes infeasible suggestions, and chooses between alternative solutions when the inversion is non-unique.
 
-	*	**Inductive, not transductive.** The model must generalize to new ingredients, conditions and properties --- not just interpolate within the training set. This is why we represent the recipe through a property database (the :math:`\mathbf{D}` matrix in the next section), rather than as a categorical choice between named materials. See the `transduction <https://en.wikipedia.org/wiki/Transduction_(machine_learning)>`_ entry for the contrast with the inductive case.
+	*	**Inductive, not transductive.** A model that names each ingredient by a label can predict only for the ingredients it was trained on; this is the `transductive <https://en.wikipedia.org/wiki/Transduction_(machine_learning)>`_ case. Describing each ingredient by its properties (the :math:`\mathbf{D}` matrix in the :ref:`next section <APPS_product_development_data>`) lets the model predict for an ingredient it has not seen, provided its properties lie within the range of those it has.
 
 	*	**Interpretable.** The results must be understandable to the expert: they should confirm prior knowledge where it exists, and surface new insight where it does not. Score and loading plots from :ref:`PCA <SECTION_PCA>` and :ref:`PLS <SECTION_PLS>` are the workhorses here, which is one reason we lean on :ref:`latent variable methods <SECTION_latent_variable_modelling>` for the rest of the chapter.
 
 	*	**Reports an operating window.** When constraints are active at a solution, the framework names them, so we learn the limits of the system. When constraints are inactive, the directions in which we can move without losing the solution are reported as an :index:`operating window <single: operating window>`, and ideally the solution is parameterised so the SME can fine-tune within that window. Multivariate :ref:`troubleshooting tools <LVM_troubleshooting>` give us the same diagnostic in the latent-variable space.
 
-The remainder of this chapter shows how the methods already developed in the book --- :ref:`designed experiments <SECTION-design-analysis-experiments>`, :ref:`response surface methods <DOE-RSM>` and :ref:`latent variable models <SECTION_latent_variable_modelling>`, together with standard and Bayesian optimization --- deliver against these properties.
+The remainder of this chapter works two examples with methods already developed in the book: a :ref:`PCA model read backwards <LVM_model_inversion_example>` on measurements of a pastry, and a :ref:`constrained inversion of a PLS model <profile-constrained-inversion>` built on a designed experiment.
 
-Three further goals are sometimes asked of a product-development framework but are not treated rigorously here: handling **large** data sets, **transfer learning** across manufacturing sites, and a formal proof of **permutation invariance**. The methods we use cope with each of them informally --- latent-variable models scale to large :math:`N`, mean-centring and scaling are insensitive to row order in practice, and a model trained on one site can be re-fit at another --- but a careful treatment is left to the literature.
+Two further goals are sometimes asked of a product-development framework but are not treated rigorously here: handling **large** data sets and **transfer learning** across manufacturing sites. The methods we use cope with each of them informally (latent-variable models scale to large :math:`N`, and a model trained on one site can be re-fit at another), but a careful treatment is left to the literature. A third goal, **permutation invariance**, is met exactly: PCA and PLS are unchanged by reordering the rows or the columns, because the scores and loadings are reordered with them.
+
+.. _APPS_product_development_data:
 
 Data needed for product development
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -219,7 +223,7 @@ Data needed for product development
 	single: Z matrix; product development
 	single: Y matrix; product development
 
-The methods later in this chapter operate on four data tables that fit together. We refer to them by capital letters: :math:`\mathbf{D}`, :math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}`. Each table answers a different question and each one normally comes from a different source. Setting them up correctly --- and getting the alignment between them right --- is most of what makes the rest of the workflow possible.
+The product-development literature :ref:`cited at the end of this page <APPS_product_development_references>` organizes the data in four tables that fit together. We refer to them by capital letters: :math:`\mathbf{D}`, :math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}`. Each table answers a different question and each one normally comes from a different source. Setting them up correctly --- and getting the alignment between them right --- is most of what makes the rest of the workflow possible.
 
 * :math:`\mathbf{D}`: a property database, one column per candidate building block, one row per measured property.
 * :math:`\mathbf{F}`: a recipe table, one row per experiment, columns aligned with :math:`\mathbf{D}`, entries are mass fractions that sum to 1.
@@ -239,9 +243,9 @@ A few practical points:
 
 	*	**Do not break "compound" ingredients into their pure constituents.** If you use *milk* as an ingredient, store the properties of milk; do not try to split it into water, fat, protein and lactose. The same goes for any pre-mix or proprietary blend. The columns of :math:`\mathbf{D}` should match the units in which you actually purchase, weigh and add the materials --- the same units that appear in :math:`\mathbf{F}`.
 
-	*	**Properties are usually blocked.** Some rows are only meaningful for solids, others only for liquids, others only for spectroscopic samples. The methods in this chapter handle missing values explicitly, as long as you mark them as missing rather than filling with zeros.
+	*	**Properties are usually blocked.** Some rows are only meaningful for solids, others only for liquids, others only for spectroscopic samples. Latent variable methods handle missing values, as long as you mark them as missing rather than filling with zeros.
 
-	*	**The result must not depend on the order of rows or columns.** We may *group* rows --- for example, all NIR wavelengths together --- so that block-wise preprocessing is possible, but inside a group the order is arbitrary. This is one of the desiderata (item M) in the previous section.
+	*	**The result must not depend on the order of rows or columns.** We may *group* rows (for example, all NIR wavelengths together) so that block-wise preprocessing is possible, but inside a group the order does not matter to the model. Order-dependent preprocessing of a spectrum or a distribution (smoothing, derivatives) must be done in the natural order first. PCA and PLS meet this requirement exactly, as noted under :ref:`what we ask of an ideal framework <APPS_ideal_framework>`.
 
 	*	**Vector-valued properties belong in :math:`\mathbf{D}`** as consecutive rows: a particle-size distribution, a thermogravimetric trace, an NIR spectrum. Such blocks are highly correlated and are a natural fit for a :ref:`principal component model <SECTION_PCA>`.
 
@@ -273,11 +277,13 @@ How the four tables fit together
 
 	*	:math:`\mathbf{D}` and :math:`\mathbf{F}` share columns. Every ingredient appearing in any recipe must have a property column in :math:`\mathbf{D}`. A new, unseen ingredient can later be added to :math:`\mathbf{D}` and then used in :math:`\mathbf{F}`, provided its properties lie within the correlation structure of the existing materials.
 
-	*	:math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}` share rows. Row :math:`i` of each describes the same experiment, so they can be concatenated horizontally for a multi-block :ref:`PLS <SECTION_PLS>` analysis. Standard :ref:`preprocessing <LVM_preprocessing>` (mean-centring, scaling, optional block scaling) applies before the model is built.
+	*	:math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}` share rows. Row :math:`i` of each describes the same experiment. :math:`\mathbf{F}` and :math:`\mathbf{Z}` are the predictor blocks, and :math:`\mathbf{Y}` the response, of a :ref:`PLS <SECTION_PLS>` model; because the three share rows, :math:`\mathbf{F}` and :math:`\mathbf{Z}` can be used side by side as two blocks of a multiblock PLS. Standard :ref:`preprocessing <LVM_preprocessing>` (mean-centring, scaling, optional block scaling) applies before the model is built.
 
-	*	The forward model :math:`(\mathbf{F}, \mathbf{Z}) \rightarrow \mathbf{Y}` is augmented by the property information in :math:`\mathbf{D}`, so that the model is expressed in terms of *what the materials do* (their physical and chemical properties), not just *which materials were chosen*. This is what allows the model to generalize to new ingredients --- the inductive property (item D) of the desiderata.
+	*	The forward model :math:`(\mathbf{F}, \mathbf{Z}) \rightarrow \mathbf{Y}` is augmented by the property information in :math:`\mathbf{D}`, so that the model is expressed in terms of *what the materials do* (their physical and chemical properties), not just *which materials were chosen*. This is what allows the model to generalize to new ingredients: the inductive property asked for in :ref:`an ideal framework <APPS_ideal_framework>`.
 
-	*	Inversion of this model is generally underdetermined: there are typically more inputs than outputs, so a target :math:`\mathbf{y}_\text{new}` corresponds to a *region* of feasible :math:`(\mathbf{f}_\text{new}, \mathbf{z}_\text{new})` rather than a single point. The dimension of that region is the difference between the rank of the input space and the rank of the output space (the "rank" idea in the previous subsection); the inactive directions are the operating window described by item J of the desiderata.
+	*	Inversion of this model is generally underdetermined: there are typically more inputs than outputs, so a target :math:`\mathbf{y}_\text{new}` corresponds to a *region* of feasible :math:`(\mathbf{f}_\text{new}, \mathbf{z}_\text{new})` rather than a single point. In a latent variable model with :math:`A` components, the set of solutions has dimension :math:`A` minus the rank of the response, provided the target is attainable; the :ref:`PLS inversion example <LVM-PLS-model-inversion>` works one such null space. The sum-to-one constraint on the recipe and the bounds on each variable then cut that set down, and the directions that remain are the operating window asked for in :ref:`an ideal framework <APPS_ideal_framework>`.
+
+.. _APPS_optimizing_new_product:
 
 Optimizing: new operating point and/or new product development
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -287,15 +293,15 @@ Optimizing: new operating point and/or new product development
 
 .. Mention latent variable control of processes (MacGregor et al paper 2005 has a section on this)
 
-This application area is rapidly growing in importance. Fortunately it is fairly straightforward to get an impression of how powerful this tool is. Let's return back to the :ref:`food texture example considered previously <LVM_food_texture_example>`, where data from a biscuit/pastry product was considered. These 5 measurements were used:
+This application area is rapidly growing in importance. Fortunately it is fairly straightforward to get an impression of how powerful this tool is. Let's return to the :ref:`food texture example considered previously <LVM_food_texture_example>`, where data from a biscuit/pastry product was considered. These 5 measurements were used:
 
 	#.	Percentage oil in the pastry
 	#.	The product's density (the higher the number, the more dense the product)
 	#.	A crispiness measurement, on a scale from 7 to 15, with 15 being more crispy.
-	#.	The product's fracturability: the angle, in degrees, through which the pasty can be slowly bent before it fractures.
+	#.	The product's fracturability: the angle, in degrees, through which the pastry can be slowly bent before it fractures.
 	#.	Hardness: a sharp point is used to measure the amount of force required before breakage occurs.
 
-The scores and loadings plot are repeated here again:
+The score and loading plots are repeated here:
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-scores-and-loadings.png
 	:alt: Score plot of the pastries beside the loadings plot of the five measurements, for the first two components
@@ -303,17 +309,19 @@ The scores and loadings plot are repeated here again:
 	:width: 750px
 	:align: center
 
+	Scores (left) and loadings (right) of the food texture model. Pastries in the lower right of the score plot have more oil and a lower density.
+
 Process optimization follows the principle that certain regions of operation are more desirable than others. For example, if all the pastry batches produced on the score plot are of acceptable quality, there might be regions in the plot which are more economically profitable than others.
 
-For example, pastries produced in the lower right quadrant of the score plot (high values of :math:`t_1` and low values of :math:`t_2`), require more oil, but might require a lower cooking time, due to the decreased product density. Economically, the additional oil cost is offset by the lower energy costs. All other things being equal, we can optimize the process by moving production conditions so that we consistently produce pastries in this region of the score plot. We could cross-reference the machine settings for the days when batches 17, 49, 36, 37 and 30 were produced and ensure we always operate at those conditions.
+For example, pastries produced in the lower right quadrant of the score plot (high values of :math:`t_1` and low values of :math:`t_2`), require more oil, but might require a lower cooking time, due to the decreased product density. Suppose that the additional oil cost were offset by lower energy costs. All other things being equal, we could then optimize the process by moving production conditions so that we consistently produce pastries in this region of the score plot. The machine settings on the days when batches 17, 49, 36, 37 and 30 were produced are a hypothesis to test, not yet conditions to operate at: those pastries may also differ because of their raw materials.
 
 New product development follows a similar line of thought, but uses more of a "what-if" scenario. If market research or customer requests show that a pastry product with lower oil, but still with high crispiness is required, we can initially guess from the loadings plot that this is not possible: oil percentage and crispiness are positively correlated, not negatively correlated.
 
-But if our manager asks, can we readily produce a pastry with the 5 variables set at [Oil=14%, Density=2600, Crispy=14, Fracture can be any value, Hardness=100]. We can treat this as a new observation, and following the steps described in the earlier :ref:`section on using a PCA model <LVM-using-a-PCA-model>`, we will find that :math:`\mathbf{e} = [2.50, 1.57, -1.10, -0.18, 0.67]`, whose sum of squares is 10.4; the SPE value is the square root of that sum, 3.22, which is the scale on which the ``process_improve`` package reports SPE so that it compares with the limit from ``spe_limit``. This is well above the 95% limit of SPE, indicating that such a pastry is not consistent with how we have run our process in the past. So there isn't a quick solution.
+But suppose our manager asks whether we can readily produce a pastry with the 5 variables set at [Oil=14%, Density=2600, Crispy=14, Fracture can be any value, Hardness=100]. We can treat this as a new observation in which Fracture is missing, and follow the steps described in the :ref:`section on using a PCA model <LVM-using-a-PCA-model>`; the :ref:`worked example below <LVM_model_inversion_request>` does the calculation. In mean-centered and scaled units the residual is :math:`\mathbf{e} = [-2.53, -1.53, 1.02, \cdot, -0.73]`, with no entry for Fracture, because a missing value does not contribute. Its sum of squares is 10.4; the SPE value is the square root of that sum, 3.22, which is the scale on which the ``process_improve`` package reports SPE so that it compares with the limit from ``spe_limit``. This is well above the 95% limit of 1.38, indicating that such a pastry is not consistent with how we have run our process in the past. So there isn't a quick solution.
 
 Fortunately, there are systematic tools to move on from this step. They involve the *inversion* of a latent variable model: running the model backwards, from a desired result to the recipe that would produce it. The :ref:`worked example below <LVM_model_inversion_example>` introduces the idea on the food texture data. A good starting point for further reading is the paper by Christiane Jaeckle and John MacGregor, "`Product design through multivariate statistical analysis of process data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_". *AIChE Journal*, **44**, 1105-1118, 1998.
 
-The general principle in model inversion problems is to manipulate the any degrees of freedom in the process (variables that can be manipulated in a process control sense) to obtain a product as close as possible to the required specification, but with low SPE in the model. A PLS model built with these manipulated variables, and other process measurements in |X|, and collecting the required product specifications in |Y| can be used for these model inversion problems.
+The general principle in model inversion problems is to manipulate any degrees of freedom in the process (variables that can be manipulated in a process control sense) to obtain a product as close as possible to the required specification, but with low SPE in the model. A PLS model built with these manipulated variables, and other process measurements in |X|, and collecting the required product specifications in |Y| can be used for these model inversion problems. The :ref:`PLS inversion example <LVM-PLS-model-inversion>` works one.
 
 .. _LVM_model_inversion_example:
 
@@ -324,7 +332,9 @@ Worked example: PCA model inversion
 	pair: model inversion; latent variable modelling
 	single: inversion of a latent variable model
 
-The previous section ended with a manager's question: *what recipe will give us the pastry we want?* A latent variable model can be run in reverse to answer it. This is called model inversion. The forward calculation takes a new observation and projects it onto the model to obtain its scores; inversion does the opposite, starting from a desired score and recovering the raw variables that would place an observation there.
+A latent variable model can be run in reverse, which is called model inversion. The forward calculation takes a new observation and projects it onto the model to obtain its scores; inversion does the opposite, starting from a desired score and recovering the raw variables that would place an observation there.
+
+The five food texture variables are measured properties of the pastry, not ingredients, ratios or process conditions. Inverting this PCA model therefore answers a narrower question than the :ref:`manager's <APPS_optimizing_new_product>`: which combinations of the five properties are consistent with how the pastry has been made. Going from a specification to the manipulated variables that produce it needs a PLS model, as in the :ref:`PLS inversion example <LVM-PLS-model-inversion>` and the :ref:`constrained inversion <profile-constrained-inversion>` of the next case study.
 
 For a two-component PCA model the idea is geometric. The model is a flat plane embedded in the five-dimensional space of pastry properties, and every pastry projects onto that plane at a score :math:`(t_1, t_2)`. To invert the model we choose a *target* score and read off the point on the plane it corresponds to. With the loadings matrix |P| (here :math:`5 \times 2`) and a target score :math:`\mathbf{t} = [t_1, t_2]`:
 
@@ -332,7 +342,7 @@ For a two-component PCA model the idea is geometric. The model is a flat plane e
 
 	\mathbf{x}_\text{scaled} = \mathbf{t}\,\mathbf{P}^{T}
 
-This result is in the model's mean-centered and scaled units; undoing the centering and scaling returns a recipe in the original units of percentage oil, density, and so on.
+This result is in the model's mean-centered and scaled units; undoing the centering and scaling returns the five properties in their original units of percentage oil, density, and so on.
 
 We build the model on the same :ref:`food texture data <LVM_food_texture_example>` as before, mean-centered and scaled to unit variance:
 
@@ -354,11 +364,12 @@ Two components are enough for this small data set:
 
 	A = 2
 	model = PCA(n_components=A).fit(food_mcuv)
-	print(model.r2_cumulative_)
+	print((100 * model.r2_per_component_).round(1).tolist())      # [60.6, 25.9]
+	print(f"{100 * model.r2_cumulative_.iloc[-1]:.1f}")             # 86.5
 
 The first component explains 60.6% of the variability in the five measurements and the second a further 25.9%, for a cumulative :math:`R^2` of 86.5%.
 
-Before trusting the model to *generate* recipes, we should check that it is a faithful summary of the data. We plot the SPE and Hotelling's |T2| value of each pastry, together with their 95% limits. The pastries are the observations the model was fitted to, so the |T2| limit is the :ref:`one for those observations <LVM-Hotellings-T2-judged-rows>`, ``judged_rows="fitted"``:
+Before trusting the model to *generate* pastry properties, we should check that it is a faithful summary of the data. We plot the SPE and Hotelling's |T2| value of each pastry, together with their 95% limits. The pastries are the observations the model was fitted to, so the |T2| limit is the :ref:`one for those observations <LVM-Hotellings-T2-judged-rows>`, ``judged_rows="fitted"``:
 
 .. code-block:: python
 
@@ -388,18 +399,42 @@ Before trusting the model to *generate* recipes, we should check that it is a fa
 	fig.show()
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-model-inversion-spe.png
-	:alt:	../figures/examples/food-texture/pca-on-food-texture-model-inversion.py
+	:source: examples/food-texture/pca-on-food-texture-model-inversion.py
+	:alt: SPE of each of the 50 pastries with its 95% limit
 	:scale: 80
 	:width: 600px
 	:align: center
+
+	SPE of each pastry. Two of the 50 lie above the 95% limit, and none lies far above it.
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-model-inversion-t2.png
-	:alt:	../figures/examples/food-texture/pca-on-food-texture-model-inversion.py
+	:source: examples/food-texture/pca-on-food-texture-model-inversion.py
+	:alt: Hotelling's T-squared of each of the 50 pastries with its 95% limit
 	:scale: 80
 	:width: 600px
 	:align: center
 
-The 95% limits work out to :math:`\text{SPE} = 1.38` and |T2| :math:`= 5.75`. Two pastries sit just above the SPE limit and two just above the |T2| limit, about what a 95% limit implies for 50 observations, and none is a gross outlier. The two-component plane is a sound summary of how this product has been made, so it is a sensible basis for inversion.
+	Hotelling's |T2| of each pastry. Two of the 50 lie above the 95% limit for the fitted observations.
+
+The 95% limits work out to :math:`\text{SPE} = 1.38` and |T2| :math:`= 5.75`. Two pastries sit above the SPE limit and two above the |T2| limit, about what a 95% limit implies for 50 observations, and none is a gross outlier. The two-component plane is a sound summary of how this product has been made, so it is a sensible basis for inversion.
+
+.. _LVM_model_inversion_request:
+
+The :ref:`manager's request <APPS_optimizing_new_product>` can now be tested as a new observation, with Fracture left missing:
+
+.. code-block:: python
+
+	request = pd.DataFrame([[14, 2600, 14, np.nan, 100]], columns=food.columns,
+	                       index=["request"])
+	request_mcuv = scaler.transform(request)
+	e = model.spe_contributions(request_mcuv).iloc[0]
+	print(e.round(2).tolist())
+	# [-2.53, -1.53, 1.02, nan, -0.73]
+	spe_request = float(model.diagnose(request_mcuv).spe.iloc[0])
+	print(f"sum of squares {np.nansum(e**2):.1f}, SPE {spe_request:.2f}")
+	# sum of squares 10.4, SPE 3.22
+
+The request lies off the model plane, at more than twice the SPE limit. The largest residual is for Oil: 14% is far below what the model expects of a pastry with this density and crispiness. The nearest pastry that is consistent with past production is the projection of the request onto the plane.
 
 The score plot is the model's two-dimensional map of the data, and the loadings give that map its meaning:
 
@@ -428,43 +463,59 @@ The score plot is the model's two-dimensional map of the data, and the loadings 
 	fig.show()
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-model-inversion-scores-and-loadings.png
-	:alt:	../figures/examples/food-texture/pca-on-food-texture-model-inversion.py
+	:source: examples/food-texture/pca-on-food-texture-model-inversion.py
+	:alt: Score plot of the 50 pastries with the 95% T-squared ellipse, beside the loadings plot of the five measurements
 	:scale: 80
 	:width: 750px
 	:align: center
 
-Earlier we noted that the lower-right quadrant of the score plot — high :math:`t_1`, low :math:`t_2` — is the economically attractive region. Model inversion turns a chosen point in that quadrant into a concrete recipe. We extract the loadings as a plain array and project a target score back through them:
+	Scores (left) and loadings (right) of the two-component model. A target for inversion is a point chosen in the score plot; the loadings say what moving it changes.
+
+The lower-right quadrant of the score plot (high :math:`t_1`, low :math:`t_2`) is the region that the :ref:`section on optimizing <APPS_optimizing_new_product>` supposed to be economically attractive. Model inversion turns a chosen point in that quadrant into values of the five properties. We extract the loadings as a plain array and project a target score back through them:
 
 .. code-block:: python
 
 	P = model.loadings_.values
 
 	def invert(t1, t2):
-	    """Return the pastry recipe for a target score (t1, t2)."""
+	    """Return the five pastry properties for a target score (t1, t2)."""
 	    x_scaled = np.array([[t1, t2]]) @ P.T
-	    recipe = scaler.inverse_transform(pd.DataFrame(x_scaled, columns=food.columns))
-	    return recipe.iloc[0]
+	    pastry = scaler.inverse_transform(pd.DataFrame(x_scaled, columns=food.columns))
+	    return pastry.iloc[0]
 
-	print(invert(0, 0))     # the origin returns the average pastry
-	print(invert(2, -1))    # a point in the profitable quadrant
+	def describe(pastry):
+	    """One line of text: the five properties, rounded as the text quotes them."""
+	    return (f"Oil {pastry['Oil']:.1f}, Density {pastry['Density']:.0f}, "
+	            f"Crispy {pastry['Crispy']:.1f}, Fracture {pastry['Fracture']:.1f}, "
+	            f"Hardness {pastry['Hardness']:.0f}")
+
+	print(describe(invert(0, 0)))     # the origin returns the average pastry
+	# Oil 17.2, Density 2858, Crispy 11.5, Fracture 20.9, Hardness 128
+	print(describe(invert(2, -1)))    # a point in the lower-right quadrant
+	# Oil 19.2, Density 2694, Crispy 13.1, Fracture 16.6, Hardness 113
+
+	# The same point as a new observation: where does the model place it?
+	check = model.diagnose(scaler.transform(invert(2, -1).to_frame().T))
+	print(f"T2 {check.cumulative_hotellings_t2.iloc[0, -1]:.2f}, SPE {check.spe.iloc[0]:.2f}")
+	# T2 2.09, SPE 0.00
 
 Inverting the origin :math:`(0, 0)` returns Oil = 17.2%, Density = 2858, Crispy = 11.5, Fracture = 20.9, Hardness = 128. These are the column means: a useful sanity check, since the centre of the score plot must correspond to the average pastry.
 
-The target :math:`(t_1 = 2,\ t_2 = -1)` inverts to a recipe of Oil = 19.2%, Density = 2694, Crispy = 13.1, Fracture = 16.6, Hardness = 113. Next to the average pastry this one is oilier, less dense, and crispier — exactly the trade-off the loadings plot predicts for that quadrant, now written as numbers a process engineer can aim for.
+The target :math:`(t_1 = 2,\ t_2 = -1)` inverts to Oil = 19.2%, Density = 2694, Crispy = 13.1, Fracture = 16.6, Hardness = 113. Next to the average pastry this one is oilier, less dense, and crispier, which is the trade-off the loadings plot shows for that quadrant, now written as values of the five properties.
 
-Two cautions apply. First, a target is only realistic if it lies within the model: inside the |T2| ellipse, and implying a low SPE. Asking for a score far outside the cloud of pastries inverts to a recipe the process has never been shown to produce. Second, the inversion above is *unconstrained* — it is free to move all five variables at once. In practice some variables are fixed (a hardness specification, say) and the rest must be solved for. We work through that case next.
+Two cautions apply. First, a target is only realistic if it lies within the cloud of past pastries: inside the |T2| ellipse, as the target :math:`(2, -1)` does with a |T2| of 2.09 against the limit of 5.75. Its SPE is zero by construction, because an inverted point lies on the model plane; SPE tests a specification that is given variable by variable, as in the :ref:`manager's request <LVM_model_inversion_request>`. Asking for a score far outside the cloud of pastries inverts to a pastry the process has never been shown to produce. Second, the inversion above is *unconstrained*: it is free to move all five variables at once. In practice some variables are fixed (a hardness specification, say) and the rest must be solved for. We work through that case next.
 
-A recipe is often not free in every variable. A product specification may *fix* one of them — suppose a customer requires the hardness to come out at an exact value. The model still has only two score degrees of freedom, :math:`t_1` and :math:`t_2`. Pinning one variable adds one equation that those two scores must satisfy, so it uses up one degree of freedom: we are no longer free to roam the whole score plane, only a line within it.
+A target is often not free in every variable. A product specification may *fix* one of them — suppose a customer requires the hardness to come out at an exact value. The model still has only two score degrees of freedom, :math:`t_1` and :math:`t_2`. Pinning one variable adds one equation that those two scores must satisfy, so it uses up one degree of freedom: we are no longer free to roam the whole score plane, only a line within it.
 
 Each scaled variable is reconstructed from the scores through its own row of the loadings matrix |P|. Writing :math:`\mathbf{p}_h = [p_{h,1},\ p_{h,2}]` for the hardness row, the hardness of any point on the model plane is
 
 .. math::
 
-	z_h = t_1 p_{h,1} + t_2 p_{h,2} = \mathbf{p}_h \cdot \mathbf{t}
+	x_h = t_1 p_{h,1} + t_2 p_{h,2} = \mathbf{p}_h \cdot \mathbf{t}
 
-where :math:`z_h` is the desired hardness, expressed in the model's mean-centered and scaled units. Fixing :math:`z_h` turns this into the equation of a straight line in the :math:`(t_1, t_2)` plane: every score on that line reproduces the requested hardness exactly.
+where :math:`x_h` is the desired hardness, expressed in the model's mean-centered and scaled units. Fixing :math:`x_h` turns this into the equation of a straight line in the :math:`(t_1, t_2)` plane: every score on that line reproduces the requested hardness exactly.
 
-We still have a target score in mind — the profitable point :math:`\mathbf{t}^\star = (2, -1)` from before — but in general it does not lie on the constraint line. To find the score we should use instead, split the target into two parts: the component pointing *along* the hardness loading direction :math:`\mathbf{p}_h`, and the component *perpendicular* to it. Only the first part changes the hardness — the perpendicular component contributes nothing to the dot product :math:`\mathbf{p}_h \cdot \mathbf{t}`. So we keep the perpendicular part of the target exactly as it is, and reset only the along-:math:`\mathbf{p}_h` part, choosing it so the hardness comes out at the requested value. Holding the perpendicular component fixed moves the score as little as the constraint allows.
+We still have a target score in mind, the point :math:`\mathbf{t}^\star = (2, -1)` inverted without a constraint, but in general it does not lie on the constraint line. To find the score we should use instead, split the target into two parts: the component pointing *along* the hardness loading direction :math:`\mathbf{p}_h`, and the component *perpendicular* to it. Only the first part changes the hardness — the perpendicular component contributes nothing to the dot product :math:`\mathbf{p}_h \cdot \mathbf{t}`. So we keep the perpendicular part of the target exactly as it is, and reset only the along-:math:`\mathbf{p}_h` part, choosing it so the hardness comes out at the requested value. Holding the perpendicular component fixed moves the score as little as the constraint allows, measured as a straight-line distance in the score plot. Measured in |T2|, which weights a step in :math:`t_2` more heavily than the same step in :math:`t_1`, the nearest point on the line is a different one.
 
 That operation — keep the perpendicular part, reset the part along :math:`\mathbf{p}_h` — is the orthogonal projection of the target :math:`\mathbf{t}^\star` onto the constraint line. It shifts the target along :math:`\mathbf{p}_h`:
 
@@ -472,11 +523,11 @@ That operation — keep the perpendicular part, reset the part along :math:`\mat
 
 	\mathbf{t} = \mathbf{t}^\star - \lambda\,\mathbf{p}_h
 	\qquad\text{where}\qquad
-	\lambda = \frac{\mathbf{p}_h \cdot \mathbf{t}^\star - z_h}{\mathbf{p}_h \cdot \mathbf{p}_h}
+	\lambda = \frac{\mathbf{p}_h \cdot \mathbf{t}^\star - x_h}{\mathbf{p}_h \cdot \mathbf{p}_h}
 
 The numerator is the amount by which the unconstrained target misses the required hardness; the correction :math:`\lambda\,\mathbf{p}_h` is subtracted from the target scores to bring them onto the constraint line. The further the requested hardness is from what the target naturally gives, the larger :math:`\lambda`, and the more the other four variables must move to compensate.
 
-Fixing one variable used up only one of the two score degrees of freedom; the second is still ours to spend. Projection spends it on *staying as close to the original target as possible* — the perpendicular component of the target is carried over untouched. That is the natural default, but not the only choice: we could instead hold :math:`t_1` at its target value and solve :math:`t_2` alone for the required hardness, which gives a different recipe that is equally, and exactly, at the requested hardness. Whenever a constraint leaves a degree of freedom unclaimed, some rule has to decide how to use it.
+Fixing one variable used up only one of the two score degrees of freedom; the second is still ours to spend. Projection spends it on *staying as close to the original target as possible* — the perpendicular component of the target is carried over untouched. That is the natural default, but not the only choice: we could instead hold :math:`t_1` at its target value and solve :math:`t_2` alone for the required hardness, which gives a different pastry that is equally, and exactly, at the requested hardness. Whenever a constraint leaves a degree of freedom unclaimed, some rule has to decide how to use it.
 
 .. code-block:: python
 
@@ -484,39 +535,46 @@ Fixing one variable used up only one of the two score degrees of freedom; the se
 
 	def invert_fixing_hardness(t_star, hardness):
 	    """Invert towards t_star, but force Hardness to an exact value."""
-	    z_h = (hardness - scaler.center_["Hardness"]) / scaler.scale_["Hardness"]
+	    x_h = (hardness - scaler.center_["Hardness"]) / scaler.scale_["Hardness"]
 	    t_star = np.array(t_star, dtype=float)
-	    lam = (p_h @ t_star - z_h) / (p_h @ p_h)
+	    lam = (p_h @ t_star - x_h) / (p_h @ p_h)
 	    t = t_star - lam * p_h
-	    recipe = scaler.inverse_transform(pd.DataFrame([t @ P.T], columns=food.columns))
-	    return recipe.iloc[0]
+	    return invert(*t), lam, t
 
-	print(invert_fixing_hardness([2, -1], 110))
-	print(invert_fixing_hardness([2, -1], 150))
+	for hardness in (110, 150):
+	    pastry, lam, t = invert_fixing_hardness([2, -1], hardness)
+	    print(f"lambda {lam:.2f}, t = ({t[0]:.2f}, {t[1]:.2f}): {describe(pastry)}")
+	# lambda 0.13, t = (1.98, -1.10): Oil 19.3, Density 2691, Crispy 13.0, Fracture 16.7, Hardness 110
+	# lambda -1.79, t = (2.27, 0.44): Oil 18.6, Density 2741, Crispy 13.8, Fracture 14.1, Hardness 150
 
 The unconstrained target :math:`(2, -1)` already gave a hardness of 113, so asking for 110 barely disturbs anything: the correction is tiny (:math:`\lambda = 0.13`) and the other four variables are essentially unchanged — Oil = 19.3%, Density = 2691, Crispy = 13.0, Fracture = 16.7, against the unconstrained 19.2, 2694, 13.1, 16.6. The model is telling us this hardness was almost free.
 
-Asking for a hardness of 150 is a different matter. It is well above what the target naturally produces, so the correction is large (:math:`\lambda = -1.79`) and the scores swing all the way from :math:`t_2 = -1` to :math:`t_2 = +0.4`. The recipe becomes Oil = 18.6%, Density = 2741, Crispy = 13.8, Fracture = 14.1, Hardness = 150 — every other variable has moved to pay for the harder pastry. This is the model's honest answer: there is no recipe close to the original target that is also that hard, so something has to give.
+Asking for a hardness of 150 is a different matter. It is well above what the target naturally produces, so the correction is large (:math:`\lambda = -1.79`) and the scores swing all the way from :math:`t_2 = -1` to :math:`t_2 = +0.4`. The pastry becomes Oil = 18.6%, Density = 2741, Crispy = 13.8, Fracture = 14.1, Hardness = 150: every other variable has moved to pay for the harder pastry. This is what the model returns: there is no pastry close to the original target that is also that hard, so the other properties have to move.
 
 This projection geometry is easiest to see drawn. The score plane below shows the target :math:`\mathbf{t}^\star`, the two constraint lines, and the correction that lands the target on each — short for the nearby hardness of 110, long for the distant hardness of 150:
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-model-inversion-constraint-projection.png
-	:alt:	../figures/examples/food-texture/pca-on-food-texture-model-inversion.py
+	:source: examples/food-texture/pca-on-food-texture-model-inversion.py
+	:alt: Score plot with the target (2, -1), the two lines of constant hardness, 110 and 150, and the projection of the target onto each line
 	:scale: 80
 	:width: 750px
 	:align: center
 
-To explore the inversion interactively — hovering over any target in the score plot and reading off the recipe it implies — download and run this notebook: :download:`PCA-model-inversion.ipynb <PCA-model-inversion.ipynb>`.
+	A fixed hardness is a straight line in the score plot. The target :math:`\mathbf{t}^\star` is projected onto each line: a short move for a hardness of 110, a long one for 150.
+
+To explore the inversion interactively, hovering over any target in the score plot and reading off the pastry properties it implies, download and run this notebook: :download:`PCA-model-inversion.ipynb <PCA-model-inversion.ipynb>`.
+
+.. _APPS_product_development_references:
 
 References
 ~~~~~~~~~~
 
-The four-table organization is drawn from a sequence of papers, several of whose authors I have had the pleasure of working with over the past 25 years:
+The four-table organization follows Muteki, MacGregor and Ueda (2007) and García-Muñoz (2014); the model inversion follows Jaeckle and MacGregor (1998) and Tomba, Barolo and García-Muñoz (2012). I have had the pleasure of working with several of these authors over the past 25 years:
 
 	*	Salvador García-Muñoz, "Two Novel Methods to Analyze the Combined Effect of Multiple Raw-Materials and Processing Conditions on the Product's Final Attributes: JRPLS and TPLS." *Chemometrics and Intelligent Laboratory Systems*, **133**, 2014, https://doi.org/10.1016/j.chemolab.2014.02.006
 
 	*	Koji Muteki, John F. MacGregor and Toshihiro Ueda, "`Mixture Designs and Models for the Simultaneous Selection of Ingredients and Their Ratios <https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-selection-of-ingredients-and-their-ratios>`_." *Chemometrics and Intelligent Laboratory Systems*, **86**, 2007.
 
-	*	Christiane M. Jaeckle and John F. MacGregor, "`Product Design through Multivariate Statistical Analysis of Process Data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_." *AIChE Journal*, **44**, 1998.
+	*	Christiane M. Jaeckle and John F. MacGregor, "`Product Design through Multivariate Statistical Analysis of Process Data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_." *AIChE Journal*, **44**, 1105-1118, 1998.
 
 	*	Emanuele Tomba, Massimiliano Barolo and Salvador García-Muñoz, "General Framework for Latent Variable Model Inversion for the Design and Manufacturing of New Products." *Industrial & Engineering Chemistry Research*, **51**, 2012, https://doi.org/10.1021/ie301214c
