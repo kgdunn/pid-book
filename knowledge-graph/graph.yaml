@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: 7fbe98971c8bce12dc40948e7e8c776a9376317d
+checked_against: 7c4ba25c9d72bde66f2396dfc36c63eae4cf9b5f
 
 nodes:
 - id: experiment
@@ -199,7 +199,7 @@ nodes:
   aliases:
   - random order
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:196
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:199
   quote: experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from
     impacting the system.
 - id: randomization_test
@@ -210,7 +210,7 @@ nodes:
   aliases:
   - permutation test
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:216
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:219
   quote: Fisher's insight was to create one long vector of these outcomes
 - id: pairing
   name: Pairing
@@ -281,7 +281,7 @@ nodes:
     there is no difference between them."
   aliases: []
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:220
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:223
   quote: "We do this because the null hypothesis, the statement a test takes as true until the data give evidence
     against it, is that there is no difference between A and B."
 - id: statistical_significance
@@ -731,7 +731,7 @@ nodes:
   - Plackett and Burman design
   - PB design
   book_label: DOE-saturated-screening-designs
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:187
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145
   quote: Plackett-Burman designs are screening designs that can be run in any multiple of 4
 - id: confounding
   name: Confounding
@@ -744,7 +744,7 @@ nodes:
   found_as:
   - confounded
   book_label: DOE-half-fractions
-  evidence: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:144
+  evidence: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:125
   quote: the least-squares coefficient is a sum of both these effects.
 - id: alias_structure
   name: Alias structure
@@ -792,7 +792,7 @@ nodes:
   aliases:
   - defining relationship
   book_label: DOE-generators
-  evidence: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:137
+  evidence: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:148
   quote: factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
 - id: identity_column
   name: Identity column I
@@ -817,7 +817,7 @@ nodes:
   definition: Choose which real factor gets which letter to obtain the least harmful confounding.
   aliases: []
   book_label: DOE-highly-fractionated-designs
-  evidence: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:133
+  evidence: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:144
   quote: then just reassign the factors to the letters to achieve the "least-worst" confounding for your situation.
 - id: resolution
   name: Resolution
@@ -934,7 +934,7 @@ nodes:
   - effect sparsity
   - sparsity of effects
   book_label: DOE-screening-principles
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:202
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:160
   quote: The principle of effect sparsity states that only a few of the many factors studied drive most of the variation
     in the response.
 - id: blocking
@@ -1193,7 +1193,7 @@ nodes:
   aliases:
   - EVOP
   book_label: DOE-EVOP
-  evidence: design-analysis-experiments/response-surface-methods.rst:936
+  evidence: design-analysis-experiments/response-surface-methods.rst:939
   quote: EVOP is an iterative hunt for the process optimum by making small perturbations to the system.
 - id: process_drift
   name: Process drift
@@ -1201,7 +1201,7 @@ nodes:
   definition: The optimum moves as heat exchangers foul, catalyst deactivates, and raw materials change.
   aliases: []
   book_label: DOE-EVOP
-  evidence: design-analysis-experiments/response-surface-methods.rst:932
+  evidence: design-analysis-experiments/response-surface-methods.rst:935
   quote: Since the process is not constant, the optimum will gradually move away from its current operating point.
 - id: phase_screening
   name: 'Phase 1: screening'
@@ -1438,7 +1438,7 @@ nodes:
   definition: 'Fisher''s illustration of randomization: is her score better than chance?'
   aliases: []
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205
   quote: If the lady has test score values better than by random chance, then there is a reasonable claim the lady
     is reliable.
 - id: ex_brittleness
@@ -1448,7 +1448,7 @@ nodes:
     the t-distribution with 15 degrees of freedom.'
   aliases: []
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:226
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:229
   quote: degrees of freedom, would be 79.4%. See how close they agree?
 - id: ex_two_factor
   name: Conversion vs T and S
@@ -1489,7 +1489,7 @@ nodes:
   definition: 'A saturated $2^{7-4}_{\text{III}}$ design, $D = AB$, $E = AC$, $F = BC$, $G = ABC$; by Lenth''s method $A$ and $C$ are active, $G$ a candidate to confirm.'
   aliases: []
   book_label: DOE-highly-fractionated-designs
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:139
   quote: falls just below the margin, so on this evidence it is a candidate rather than a confirmed effect
 - id: ex_8_factor
   name: Eight factors in 16 runs
@@ -1581,7 +1581,7 @@ nodes:
     showed that changing one factor at a time is inefficient.
   aliases: []
   book_label: DOE_references
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205
   quote: The concept of randomization was elegantly described in an example by Fisher in Chapter 2 of his book,
 - id: ref_bhh
   name: Box, Hunter and Hunter, Statistics for Experimenters
@@ -1607,7 +1607,7 @@ nodes:
     1957; a reading the chapter gives on evolutionary operation.'
   aliases: []
   book_label: DOE_references
-  evidence: design-analysis-experiments/response-surface-methods.rst:942
+  evidence: design-analysis-experiments/response-surface-methods.rst:945
   quote: 'Some examples of the success of EVOP and a review paper are in these readings:'
 - id: ref_st_john_draper
   name: St. John and Draper, D-optimality (1975)
@@ -2067,7 +2067,7 @@ nodes:
   found_as:
   - randomization distribution
   book_label: DOE-randomization
-  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:230
+  evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:233
   quote: 'You can build the reference distribution yourself; enumerating all 24,310 splits takes under a second:'
 - id: blocking_into_more_than_two_blocks
   name: Blocking into more than two blocks
@@ -2239,7 +2239,7 @@ nodes:
   definition: "Main effects tend to be larger than two-factor interactions, which tend to be larger than higher-order ones; a tendency, not a law."
   aliases: []
   book_label: DOE-screening-principles
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:206
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:164
   quote: "The principle of effect hierarchy states that main effects tend to be larger than two-factor interactions"
 - id: i_optimal
   name: I-optimality
@@ -2328,16 +2328,16 @@ edges:
 - [time_effect, IS_A, disturbance, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18"]
 - [disturbance, CAUSES, response, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18"]
 - [randomization, PREVENTS, disturbance, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:18"]
-- [randomization, JUSTIFIES, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:280"]
-- [randomization_test, TESTS, null_hypothesis, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:220"]
-- [randomization_test, AGREES_WITH, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:226"]
+- [randomization, JUSTIFIES, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:283"]
+- [randomization_test, TESTS, null_hypothesis, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:223"]
+- [randomization_test, AGREES_WITH, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:229"]
 - [pairing, LIMITS, disturbance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:14"]
 - [blocking, LIMITS, disturbance, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:26"]
 - [pairing, IS_A, blocking, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:14"]
 - [two_group_comparison, USES, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27"]
 - [two_group_comparison, USES, confidence_interval, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:27"]
 - [two_group_comparison, USES, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:39"]
-- [two_group_comparison, AGREES_WITH, least_squares_model, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:183"]
+- [two_group_comparison, AGREES_WITH, least_squares_model, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:186"]
 - [indicator_variable, PART_OF, least_squares_model, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:155"]
 - [confidence_interval, TESTS, statistical_significance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:41"]
 - [practical_significance, CONTRASTS_WITH, statistical_significance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:41"]
@@ -2394,12 +2394,12 @@ edges:
 - [complementary_fraction, IS_A, half_fraction, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:88"]
 - [half_fraction, CAN_AUGMENT_TO, full_factorial, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:116"]
 - [complementary_fraction, COMPLEMENTS, half_fraction, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:112"]
-- [fractional_factorial, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:146"]
+- [fractional_factorial, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:127"]
 - [fractional_factorial, USES, generator, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:69"]
 - [fractional_factorial, HAS_PROPERTY, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:13"]
 - [fractional_factorial, HAS_PROPERTY, projectivity, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:72"]
-- [effect_sparsity, JUSTIFIES, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:202"]
-- [collinearity, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:131"]
+- [effect_sparsity, JUSTIFIES, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:160"]
+- [collinearity, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:112"]
 - [alias_structure, SHOWS, confounding, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:93"]
 - [generator, PART_OF, defining_relation, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:71"]
 - [word, PART_OF, defining_relation, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:81"]
@@ -2419,8 +2419,8 @@ edges:
 - [trade_off_table, SHOWS, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
 - [projectivity, USES, resolution, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:72"]
 - [saturated_design, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:10"]
-- [plackett_burman, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:187"]
-- [plackett_burman, CONTRASTS_WITH, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:187"]
+- [plackett_burman, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
+- [plackett_burman, CONTRASTS_WITH, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
 - [pareto_plot, APPLIES_TO, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:49"]
 - [single_factor_foldover, IS_A, foldover, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:14"]
 - [full_foldover, IS_A, foldover, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:28"]
@@ -2428,7 +2428,7 @@ edges:
 - [single_factor_foldover, PREVENTS, confounding, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:22"]
 - [full_foldover, CAUSES, resolution, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:42"]
 - [resolution_iii, CAN_AUGMENT_TO, resolution_iv, "design-analysis-experiments/general-approach-for-experimentation.rst:44"]
-- [saturated_design, CAN_AUGMENT_TO, full_foldover, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:183"]
+- [saturated_design, CAN_AUGMENT_TO, full_foldover, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:141"]
 - [blocking, USES, block, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:68"]
 - [blocking, USES, block_generator, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:131"]
 - [block_generator, IS_A, generator, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:125"]
@@ -2469,11 +2469,11 @@ edges:
 - [overlay_surfaces, USES, contour_plot, "design-analysis-experiments/multi-response-optimization.rst:188"]
 - [categorical_in_rsm, APPLIES_TO, categorical_factor, "design-analysis-experiments/response-surface-methods.rst:917"]
 - [categorical_in_rsm, APPLIES_TO, rsm, "design-analysis-experiments/response-surface-methods.rst:917"]
-- [evop, IS_A, sequential_experimentation, "design-analysis-experiments/response-surface-methods.rst:936"]
-- [evop, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:932"]
+- [evop, IS_A, sequential_experimentation, "design-analysis-experiments/response-surface-methods.rst:939"]
+- [evop, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:935"]
 - [process_drift, REMEDIED_BY, evop, "design-analysis-experiments/general-approach-for-experimentation.rst:59"]
-- [evop, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:938"]
-- [process_drift, IS_A, time_effect, "design-analysis-experiments/response-surface-methods.rst:932"]
+- [evop, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:941"]
+- [process_drift, IS_A, time_effect, "design-analysis-experiments/response-surface-methods.rst:935"]
 - [phase_screening, PRECEDES, phase_sequential, "design-analysis-experiments/general-approach-for-experimentation.rst:42"]
 - [phase_sequential, PRECEDES, phase_optimize, "design-analysis-experiments/general-approach-for-experimentation.rst:48"]
 - [phase_optimize, PRECEDES, phase_maintain, "design-analysis-experiments/general-approach-for-experimentation.rst:55"]
@@ -2515,9 +2515,9 @@ edges:
 - [constraint, APPLIES_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:51"]
 - [ex_cost_bioreactor, ILLUSTRATES, cost, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:29"]
 - [ex_cost_bioreactor, ILLUSTRATES, false_optimum, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:52"]
-- [ex_tea, ILLUSTRATES, randomization, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202"]
-- [ex_brittleness, ILLUSTRATES, randomization_test, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:206"]
-- [ex_brittleness, ILLUSTRATES, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:181"]
+- [ex_tea, ILLUSTRATES, randomization, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205"]
+- [ex_brittleness, ILLUSTRATES, randomization_test, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:209"]
+- [ex_brittleness, ILLUSTRATES, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184"]
 - [ex_two_factor, ILLUSTRATES, main_effect, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:93"]
 - [ex_two_factor, ILLUSTRATES, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:10"]
 - [ex_handwashing, ILLUSTRATES, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:138"]
@@ -2541,16 +2541,16 @@ edges:
 - [q_old_data, ANSWERED_BY, least_squares_model, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14"]
 - [q_two_goals, ANSWERED_BY, multiple_responses, "design-analysis-experiments/response-surface-methods.rst:899"]
 - [q_unsafe_corner, ANSWERED_BY, optimal_design, "design-analysis-experiments/optimal-designs.rst:399"]
-- [randomization, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202"]
+- [randomization, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205"]
 - [cost, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:27"]
 - [trade_off_table, DESCRIBED_IN, ref_bhh, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
 - [coefficient, CONTRASTS_WITH, ref_bhh, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:146"]
 - [fractional_factorial, DESCRIBED_IN, ref_box_hunter_1961, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:50"]
-- [evop, DESCRIBED_IN, ref_box_1957, "design-analysis-experiments/response-surface-methods.rst:944"]
+- [evop, DESCRIBED_IN, ref_box_1957, "design-analysis-experiments/response-surface-methods.rst:947"]
 - [d_optimal, DESCRIBED_IN, ref_st_john_draper, "design-analysis-experiments/optimal-designs.rst:138"]
 - [dsd, DESCRIBED_IN, ref_jones_2011, "design-analysis-experiments/definitive-screening-designs.rst:27"]
 - [learning_cycle, DESCRIBED_IN, ref_bhh, "design-analysis-experiments/why-learning-about-systems-is-important.rst:14"]
-- [ex_tea, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:202"]
+- [ex_tea, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205"]
 - [omars_design, GENERALIZES, dsd, "design-analysis-experiments/judging-and-comparing-designs.rst:351"]
 - [box_behnken, IS_A, omars_design, "design-analysis-experiments/omars-designs.rst:71"]
 - [design_based_staged_analysis, APPLIES_TO, omars_design, "design-analysis-experiments/omars-designs.rst:853"]
@@ -2618,9 +2618,9 @@ edges:
 - [design_based_staged_analysis, APPLIES_TO, dsd, "design-analysis-experiments/omars-designs.rst:852"]
 - [design_based_staged_analysis, USES, effect_heredity, "design-analysis-experiments/omars-designs.rst:859"]
 - [judge_estimability_from_the_rank_of_the_model_matrix, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:846"]
-- [effect_heredity, JUSTIFIES, hierarchy_rule, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:208"]
+- [effect_heredity, JUSTIFIES, hierarchy_rule, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:166"]
 - [effect_heredity, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:859"]
-- [effect_hierarchy, JUSTIFIES, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:206"]
+- [effect_hierarchy, JUSTIFIES, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:164"]
 - [fake_factor, PART_OF, dsd, "design-analysis-experiments/screen-then-optimise-study.rst:156"]
 - [fake_factor, CAUSES, degrees_of_freedom, "design-analysis-experiments/screen-then-optimise-study.rst:158"]
 - [design_based_staged_analysis, USES, fake_factor, "design-analysis-experiments/screen-then-optimise-study.rst:172"]
@@ -2663,9 +2663,9 @@ edges:
 - [mixture_process_variable_experiment, GENERALIZES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:196"]
 - [mixture_process_variable_experiment, USES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:198"]
 - [effect_hierarchy, JUSTIFIES, block_on_highest, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:113"]
-- [lenth_method, APPLIES_TO, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:161"]
-- [lenth_method, COMPLEMENTS, pareto_plot, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:177"]
-- [ex_7_factor_screen, ILLUSTRATES, lenth_method, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:181"]
+- [lenth_method, APPLIES_TO, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:119"]
+- [lenth_method, COMPLEMENTS, pareto_plot, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:135"]
+- [ex_7_factor_screen, ILLUSTRATES, lenth_method, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:139"]
 - [minimum_aberration, APPLIES_TO, generator, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:82"]
 - [trade_off_table, USES, minimum_aberration, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:81"]
 - [blocking_into_more_than_two_blocks, USES, block_generator, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:173"]
@@ -2684,8 +2684,8 @@ edges:
 - [half_normal_plot, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
 - [allocating_runs_between_two_levels, APPLIES_TO, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:50"]
 - [allocating_runs_between_two_levels, CONTRASTS_WITH, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:52"]
-- [randomization_test, USES, reference_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:222"]
-- [reference_distribution, AGREES_WITH, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:278"]
+- [randomization_test, USES, reference_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:225"]
+- [reference_distribution, AGREES_WITH, t_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:281"]
 - [blocking_into_more_than_two_blocks, GENERALIZES, blocking, "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:149"]
 - [i_optimal, CONTRASTS_WITH, d_optimal, "design-analysis-experiments/optimal-designs.rst:694"]
 - [d_optimal, USES, information_matrix, "design-analysis-experiments/optimal-designs.rst:220"]
@@ -2720,9 +2720,9 @@ edges:
 - [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:225"]
 - [pure_error, ESTIMATES, noise_standard_deviation, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, LIMITS, pure_error, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
-- [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:659"]
+- [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:727"]
 - [constraint, LIMITS, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:866"]
-- [effect_sparsity, JUSTIFIES, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:198"]
+- [effect_sparsity, JUSTIFIES, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:156"]
 - [mixture_constraint, CAUSES, collinearity, "design-analysis-experiments/mixture-experiments.rst:56"]
 - [pure_error, HAS_PROPERTY, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:594"]
 - [orthogonality, PREVENTS, correlation, "design-analysis-experiments/judging-and-comparing-designs.rst:611"]
@@ -2732,8 +2732,8 @@ edges:
 - [fractional_factorial, SUITED_TO, screening, "design-analysis-experiments/response-surface-methods.rst:913"]
 - [experiment, TESTS, conjecture, "design-analysis-experiments/why-learning-about-systems-is-important.rst:20"]
 - [generator, IS_A, word, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:69"]
-- [plackett_burman, CAN_AUGMENT_TO, full_foldover, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:187"]
-- [plackett_burman, HAS_PROPERTY, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:187"]
+- [plackett_burman, CAN_AUGMENT_TO, full_foldover, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
+- [plackett_burman, HAS_PROPERTY, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
 - [quadratic_model, REQUIRES, level, "design-analysis-experiments/optimal-designs.rst:282"]
 - [ccd, USES, resolution_v, "design-analysis-experiments/comparing-design-families.rst:81"]
 - [rsm, USES, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:28"]
@@ -2767,7 +2767,7 @@ edges:
 - [ccd, MAY_HAVE, blocking, "design-analysis-experiments/response-surface-methods.rst:500"]
 - [analysis_of_variance, TESTS, null_hypothesis, "design-analysis-experiments/response-surface-methods.rst:623"]
 - [least_squares_model, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:324"]
-- [effect_hierarchy, COMPLEMENTS, effect_sparsity, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:198"]
+- [effect_hierarchy, COMPLEMENTS, effect_sparsity, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:156"]
 - [i_optimal, IS_A, optimality_criterion, "design-analysis-experiments/optimal-designs.rst:261"]
 - [v_optimal, ALTERNATIVE_TO, i_optimal, "design-analysis-experiments/optimal-designs.rst:264"]
 - [i_optimal, CONTRASTS_WITH, g_optimal, "design-analysis-experiments/judging-and-comparing-designs.rst:482"]
