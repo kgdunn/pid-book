@@ -569,12 +569,12 @@ To explore the inversion interactively, hovering over any target in the score pl
 References
 ~~~~~~~~~~
 
-The four-table organization follows Muteki, MacGregor and Ueda (2007) and García-Muñoz (2014); the model inversion follows Jaeckle and MacGregor (1998) and Tomba, Barolo and García-Muñoz (2012). I have had the pleasure of working with several of these authors over the past 25 years:
+The four-table organization follows Muteki, MacGregor and Ueda (2007) and García-Muñoz (2014); the model inversion follows Jaeckle and MacGregor (1998) and Tomba, Barolo and García-Muñoz (2012). Both of the first two write :math:`\mathbf{R}` for the table of ratios and :math:`\mathbf{X}` for the table of raw-material properties, where this page writes :math:`\mathbf{F}` and :math:`\mathbf{D}`. I have had the pleasure of working with several of these authors over the past 25 years:
 
-	*	Salvador García-Muñoz, "Two Novel Methods to Analyze the Combined Effect of Multiple Raw-Materials and Processing Conditions on the Product's Final Attributes: JRPLS and TPLS." *Chemometrics and Intelligent Laboratory Systems*, **133**, 2014, https://doi.org/10.1016/j.chemolab.2014.02.006
+	*	Salvador García-Muñoz, "Two Novel Methods to Analyze the Combined Effect of Multiple Raw-Materials and Processing Conditions on the Product's Final Attributes: JRPLS and TPLS." *Chemometrics and Intelligent Laboratory Systems*, **133**, 49-62, 2014, https://doi.org/10.1016/j.chemolab.2014.02.006
 
-	*	Koji Muteki, John F. MacGregor and Toshihiro Ueda, "`Mixture Designs and Models for the Simultaneous Selection of Ingredients and Their Ratios <https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-selection-of-ingredients-and-their-ratios>`_." *Chemometrics and Intelligent Laboratory Systems*, **86**, 2007.
+	*	Koji Muteki, John F. MacGregor and Toshihiro Ueda, "`Mixture Designs and Models for the Simultaneous Selection of Ingredients and Their Ratios <https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-selection-of-ingredients-and-their-ratios>`_." *Chemometrics and Intelligent Laboratory Systems*, **86**, 17-25, 2007.
 
 	*	Christiane M. Jaeckle and John F. MacGregor, "`Product Design through Multivariate Statistical Analysis of Process Data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_." *AIChE Journal*, **44**, 1105-1118, 1998.
 
-	*	Emanuele Tomba, Massimiliano Barolo and Salvador García-Muñoz, "General Framework for Latent Variable Model Inversion for the Design and Manufacturing of New Products." *Industrial & Engineering Chemistry Research*, **51**, 2012, https://doi.org/10.1021/ie301214c
+	*	Emanuele Tomba, Massimiliano Barolo and Salvador García-Muñoz, "General Framework for Latent Variable Model Inversion for the Design and Manufacturing of New Products." *Industrial & Engineering Chemistry Research*, **51**, 12886-12900, 2012, https://doi.org/10.1021/ie301214c
