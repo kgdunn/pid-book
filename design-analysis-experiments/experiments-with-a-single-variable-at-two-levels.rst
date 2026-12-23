@@ -150,35 +150,38 @@ There's another interesting way that you can analyze data from an A versus B set
 
 .. math::
 
-	y_i = b_0 + g d_i
+	y_i = b_0 + g d_i + e_i
 
-where :math:`y_i` is the response variable :math:`d_i` is an indicator variable. For example, :math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model, and then examine the *confidence interval* for the coefficient :math:`g`. The following R function uses the :math:`y`-values from experiments under condition A and the values under condition B to calculate the least squares model:
+where :math:`y_i` is the response variable and :math:`d_i` is an indicator variable. For example, :math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model, and then examine the *confidence interval* for the coefficient :math:`g`.
+The code below compares reactors TK104 and TK107 from :ref:`the carbon dioxide exercise in the
+univariate section <univariate-CO2-question>` both ways: first with the pooled variance, then with
+the least squares model:
 
-.. code-block:: s
+.. code-block:: python
 
-	lm_difference <- function(groupA, groupB)
-	{
-	    # Build a linear model with groupA = 0, and groupB = 1
+	import numpy as np
+	from process_improve.regression import OLS
+	from process_improve.univariate import ttest_independent
 
-	    y.A <- groupA[!is.na(groupA)]
-	    y.B <- groupB[!is.na(groupB)]
-	    x.A <- numeric(length(y.A))
-	    x.B <- numeric(length(y.B)) + 1
-	    y <- c(y.A, y.B)
-	    x <- c(x.A, x.B)
-	    x <- factor(x, levels=c("0", "1"), labels=c("A", "B"))
+	brittle = pd.read_csv("https://openmv.net/file/brittleness-index.csv")
+	group_A = brittle["TK104"].dropna()     # condition A: d = 0
+	group_B = brittle["TK107"].dropna()     # condition B: d = 1
 
-	    model <- lm(y ~ x)
-	    return(list(summary(model), confint(model)))
-	}
+	# The pooled variance, the z-value and its confidence interval.
+	pooled = ttest_independent(group_A, group_B, conflevel=0.95)
+	print(f"z = {pooled['t value']:.4f}, "
+	      f"{pooled['ConfInt: Lo']:.1f} <= difference <= {pooled['ConfInt: Hi']:.1f}")
+	# z = 1.4056, -21.4 <= difference <= 119.6
 
-	brittle <- read.csv('https://openmv.net/file/brittleness-index.csv')
+	# The least squares model: y against the indicator variable d.
+	y = np.concatenate((group_A, group_B))
+	d = np.concatenate((np.zeros(len(group_A)), np.ones(len(group_B))))
+	model = OLS().fit(d.reshape(-1, 1), y)
+	lower, upper = model.conf_intervals_[0]
+	print(f"g = {model.coefficients_[0]:.1f}, {lower:.1f} <= g <= {upper:.1f}")
+	# g = 49.1, -21.4 <= g <= 119.6
 
-	# We developed the "group_difference" function in the Univariate section
-	group_difference(brittle$TK104, brittle$TK107)
-	lm_difference(brittle$TK104, brittle$TK107)
-
-Use this function in the same way you did in :ref:`the carbon dioxide exercise in the univariate section <univariate-CO2-question>`. For example, you will find when comparing TK104 and TK107 that :math:`z = 1.4056` and the confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
+Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
 
 Both methods give identical results, but by very different routes.
 

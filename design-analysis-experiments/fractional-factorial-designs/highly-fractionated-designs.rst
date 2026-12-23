@@ -126,7 +126,18 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 .. rubric:: Summary
 
-#.	It is tedious and error prone to calculate the aliasing structure by hand, so computer software is useful in this case.  For example, for the :math:`2^{7-4}` system can be created in  R by first loading the ``BHH2`` package, then using the command ``ffDesMatrix(k=7, gen=list(c(4,1,2), c(5,1,3), c(6,2,3), c(7,1,2,3)))``. See the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ for more details on how to install packages like BHH2.
+#.	It is tedious and error prone to calculate the aliasing structure by hand, so computer software is useful in this case.
+	For the :math:`2^{7-4}` system of Example 1, this code prints the generators and the alias chains
+	that were derived there by hand:
+
+	.. code-block:: python
+
+		from process_improve.experiments import get_trade_off_table_entry
+
+		get_trade_off_table_entry(n_runs=8, n_factors=7)
+
+	The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what
+	the function reports.
 
 #.	.. _kg-reassign-letters:
 

@@ -175,6 +175,3 @@ staged analysis serves both.
 * Xiao, L., Lin, D.K.J. and Bai, F.: "Constructing Definitive Screening Designs Using Conference
   Matrices", *Journal of Quality Technology*, **44**, 2--8, 2012.
   `doi:10.1080/00224065.2012.11917877 <https://doi.org/10.1080/00224065.2012.11917877>`__
-* John Lawson: "`DefScreen: Definitive Screening Designs, in package "daewr"
-  <https://rdrr.io/cran/daewr/man/DefScreen.html>`_", *Design and Analysis of Experiments with
-  R*.

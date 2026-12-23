@@ -83,8 +83,8 @@ How do you assess which main effects are important?  There are eight data points
 	print(demo.summary())
 
 	# OK, now we are ready to generate the Pareto plot.
-	# Sort the absolute coefficient values, dropping
-	# the intercept (matching the R paretoPlot conventions).
+	# Sort the absolute coefficient values; the intercept
+	# is left out.
 	names = ["A", "B", "C", "D", "E", "F", "G"]
 	effects = pd.Series(
 	    np.abs(demo.params[1:]),
@@ -107,55 +107,13 @@ How do you assess which main effects are important?  There are eight data points
 	b = np.linalg.solve(XtX, Xty)
 	print("The solution vector is:")
 	print(b)
-
-.. code-block:: r
-
-	# Create vectors for each factor in the experiment
-	A = B = C = c(-1, +1)
-	design = expand.grid(A=A, B=B, C=C)
-	A = design$A
-	B = design$B
-	C = design$C
-	D = A*B
-	E = A*C
-	F = B*C
-	G = A*B*C
-	y = c(77.1, 68.9, 75.5, 72.5, 67.9, 68.5, 71.5, 63.7)
-
-	demo = lm(y ~ A + B + C + D + E + F + G)
-	summary(demo)
-
-	# OK, now we are ready to generate the Pareto plot.
-	# Let's use a library to do that for us.
-
-	# library(pid) <-- best to use this!
-	# It is better to uncomment and use the line above.
-
-	# But this embedded R script on this website does not have the
-	# "pid" library available. So we will load the required function
-	# from an external server instead:
-	source('https://yint.org/paretoPlot.R')
-
-	# And now we can generate the plot:
-	paretoPlot(demo)
-
-	# Try getting the results manually:
-	X_matrix = model.matrix(demo)
-	XtX <- t(X_matrix) %*% X_matrix
-	print('The XtX matrix is:')
-	print(XtX)
-
-	Xty <- t(X_matrix) %*% y
-	b = solve(XtX) %*% Xty
-	print('The solution vector is:')
-	print(b)
-
+	# [70.7 -2.3  0.1 -2.8 -0.4  0.5 -0.4 -1.7]
 
 .. image:: ../../figures/doe/pareto-plot-pid.png
 	:align: right
 	:scale: 37
 	:width: 900px
-	:alt:	../../figures/doe/pareto-plot.R
+	:alt: Pareto plot of the seven coefficients: C and A pass the Lenth margin of error of 2.26, G does not
 
 
 The Pareto plot ranks the effects; to place an objective cutoff on this zero-degrees-of-freedom design we apply :ref:`Lenth's method <DOE-lenth-method>` to the seven coefficients:
