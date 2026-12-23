@@ -3,7 +3,8 @@ import plotly.graph_objects as go
 
 pd.options.plotting.backend = "plotly"
 
-# Real ammonia concentrations from a waste-water treatment plant.
+# Ammonia concentrations (simulated, representing a waste-water
+# treatment plant).
 waste = pd.read_csv("https://openmv.net/file/ammonia.csv")
 
 # Give the x-axis real time units rather than raw integer indices.
@@ -17,7 +18,7 @@ waste.index = pd.date_range(
 fig = waste["Ammonia"].plot.line()
 fig.update_layout(
     xaxis_title_text="Date",
-    yaxis_title_text="Ammonia [mmol/L]",
+    yaxis_title_text="Ammonia [mg/L]",
     width=800,
     height=400,
     showlegend=False,
@@ -39,7 +40,7 @@ fig.add_trace(
 )
 fig.update_layout(
     xaxis_title_text="Date",
-    yaxis_title_text="Ammonia [mmol/L]",
+    yaxis_title_text="Ammonia [mg/L]",
     width=800,
     height=400,
 )

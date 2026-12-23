@@ -33,14 +33,10 @@ the end of this section.
 
 The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal
 thickness and width of the wooden board, in inches), taken at six locations around the edge. Here is
-a sample of the measurements and a summary of the first 100 boards (code in Python and R
-respectively):
+a sample of the measurements and a summary of the first 100 boards:
 
 .. literalinclude:: /data-visualization/gists/board-thickness-boxplot.py
 	:language: python
-
-.. literalinclude:: /data-visualization/gists/board-thickness-boxplot.R
-	:language: r
 
 .. _visualization_boxplot_example:
 
@@ -79,7 +75,9 @@ combines three views of the same variable: a one-sided density curve (the "cloud
 and the jittered raw observations (the "rain"). Showing the raw points guards against the box
 plot's main weakness: distributions that differ in important ways can still produce the same
 five-number summary. The accompanying ``process_improve`` library draws one raincloud per group with
-a single function call, reusing the ``boards`` data frame loaded above:
+a single function call, reusing the ``boards`` data frame loaded above. The library is installed
+with ``pip install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for
+the figures in this book:
 
 .. code-block:: python
 

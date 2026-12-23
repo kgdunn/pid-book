@@ -41,7 +41,7 @@ The algorithm starts by selecting a column from :math:`\mathbf{Y}_a` as our init
 			\mathbf{c}_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{Y}'_a\mathbf{t}_a
 
    **Arrow 5**
-      Finally, regress each of the :math:`N` rows in :math:`\mathbf{Y}_a` onto this weight vector, :math:`\mathbf{c}_a`. Observations in :math:`\mathbf{Y}_a` that are strongly related to :math:`\mathbf{c}_a` will have large positive or negative slope coefficients in vector :math:`\mathbf{u}_a`:
+      Finally, regress each of the :math:`N` rows in :math:`\mathbf{Y}_a` onto this loading vector, :math:`\mathbf{c}_a`. Observations in :math:`\mathbf{Y}_a` that are strongly related to :math:`\mathbf{c}_a` will have large positive or negative slope coefficients in vector :math:`\mathbf{u}_a`:
 
       .. math::
 		\mathbf{u}_a = \dfrac{1}{\mathbf{c}'_a\mathbf{c}_a} \cdot \mathbf{Y}_a\mathbf{c}_a
@@ -110,7 +110,8 @@ The problem comes once we deflate. The :math:`\mathbf{w}_2` vector is calculated
 .. math::
 
 	\mathbf{t}_2 = \mathbf{X}_2 \mathbf{w}_2 &= \left(\mathbf{X}_1 - \mathbf{t}_1 \mathbf{p}'_1 \right) \mathbf{w}_2 \\
-	                                         &= \left(\mathbf{X}_1 - \mathbf{X}_1 \mathbf{w}_1 \mathbf{p}_1 \right) \mathbf{w}_2
+	                                         &= \left(\mathbf{X}_1 - \mathbf{X}_1 \mathbf{w}_1 \mathbf{p}'_1 \right) \mathbf{w}_2 \\
+	                                         &= \mathbf{X}_1 \left(\mathbf{I} - \mathbf{w}_1 \mathbf{p}'_1 \right) \mathbf{w}_2
 
 The :math:`\mathbf{w}_2` is not really giving us insight into the relationships between the score, :math:`\mathbf{t}_2`, and the data, :math:`\mathbf{X}`, but rather between the score and the *deflated* data, :math:`\mathbf{X}_2`.
 

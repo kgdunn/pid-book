@@ -16,12 +16,12 @@ We summarize various properties of the PCA model, most have been described in th
 *	This plane is calculated with respect to a given data set, |X|, an :math:`N \times K` matrix, so that the direction vectors best-fit the data. We can say then that with one component, the best estimate of the original matrix |X| is:
 
 	.. math::
-		\widehat{\mathbf{X}}_1 = \mathbf{t}_1 \mathbf{p}_1 \qquad \text{or equivalently:} \qquad \mathbf{X}_1 = \mathbf{t}_1 \mathbf{p}_1 + \mathbf{E}_1
+		\widehat{\mathbf{X}}_1 = \mathbf{t}_1 \mathbf{p}'_1 \qquad \text{or equivalently:} \qquad \mathbf{X} = \mathbf{t}_1 \mathbf{p}'_1 + \mathbf{E}_1
 
 	where :math:`\mathbf{E}_1` is the residual matrix after fitting one component. The estimate for |X| will have smaller residuals if we fit a second component:
 
 	.. math::
-		\widehat{\mathbf{X}}_2 = \mathbf{t}_1 \mathbf{p}_1 + \mathbf{t}_2 \mathbf{p}_2 \qquad \text{or equivalently:} \qquad \mathbf{X}_2 = \mathbf{t}_1 \mathbf{p}_1 + \mathbf{t}_2 \mathbf{p}_2 + \mathbf{E}_2
+		\widehat{\mathbf{X}}_2 = \mathbf{t}_1 \mathbf{p}'_1 + \mathbf{t}_2 \mathbf{p}'_2 \qquad \text{or equivalently:} \qquad \mathbf{X} = \mathbf{t}_1 \mathbf{p}'_1 + \mathbf{t}_2 \mathbf{p}'_2 + \mathbf{E}_2
 
 	In general we can illustrate this:
 
@@ -38,16 +38,16 @@ We summarize various properties of the PCA model, most have been described in th
 
 *	Orthonormal matrices have the property that :math:`\mathbf{P}'\mathbf{P} = \mathbf{I}_A`, an identity matrix of size :math:`A \times A`.
 
-*	These last 3 properties imply that :math:`\mathbf{P}` is an orthonormal matrix. From matrix algebra and geometry you will recall that this means |P| is a rigid rotation matrix. We are rotating our real-world data in |X| to a new set of values, scores, using the rotation matrix |P|. But a rigid rotation implies that distances and angles between observations are preserved. Practically, this means that by looking at our data in the score space, points which are close together in the original :math:`K` variables will be close to each other in the scores, :math:`\mathbf{T}`, now reduced to :math:`A` variables.
+*	These last 3 properties imply that :math:`\mathbf{P}` is an orthonormal matrix. From matrix algebra and geometry you will recall that when all :math:`K` components are kept, |P| is a rigid rotation matrix (possibly with a reflection): we are rotating our real-world data in |X| to a new set of values, the scores, and distances and angles between observations are preserved. With :math:`A < K` the data are first projected onto the model plane and then rotated. Practically, this means that by looking at our data in the score space, points which are close together in the original :math:`K` variables will be close to each other in the scores, :math:`\mathbf{T}`, now reduced to :math:`A` variables. The converse does not hold: points that are close in the scores can differ in their distance off the plane, which is what the SPE measures.
 
-*	The variance of the :math:`\mathbf{t}_1` vector must be greater than the variance of the :math:`\mathbf{t}_2` vector. This is because we intentionally find the components in this manner. In our notation: :math:`s_1 > s_2 > \ldots > s_A`, where :math:`s_a` is the standard deviation of the :math:`a^\text{th}` score.
+*	The variance of the :math:`\mathbf{t}_1` vector is at least as large as the variance of the :math:`\mathbf{t}_2` vector. This is because we intentionally find the components in this manner. In our notation: :math:`s_1 \geq s_2 \geq \ldots \geq s_A`, where :math:`s_a` is the standard deviation of the :math:`a^\text{th}` score.
 
-*	The maximum number of components that can be extracted is the smaller of :math:`N` or :math:`K`; but usually we will extract only :math:`A \ll K` number of components. If we do extract all components, :math:`A^* = \min(N, K)`, then our loadings matrix, |P|, merely rotates our original coordinate system to a new system without error.
+*	The maximum number of components that can be extracted is the smaller of :math:`N-1` or :math:`K` for mean-centered data; but usually we will extract only :math:`A \ll K` number of components. If we do extract all components, :math:`A^* = \min(N-1, K)`, then our loadings matrix, |P|, merely rotates our original coordinate system to a new system without error.
 
-*	The eigenvalue decomposition of :math:`\mathbf{X}'\mathbf{X}` gives the loadings, |P|, as the eigenvectors, and the eigenvalue for each eigenvector is the variance of the score vector.
+*	The eigenvalue decomposition of :math:`\mathbf{X}'\mathbf{X}` gives the loadings, |P|, as the eigenvectors, and the eigenvalue for each eigenvector is the sum of squares of the score vector, :math:`\mathbf{t}'_a \mathbf{t}_a = (N-1) s_a^2`, where :math:`s_a^2` is the variance of that score.
 
 * 	The singular value decomposition of |X| is given by :math:`\mathbf{X} = \mathbf{U \Sigma V}'`, so :math:`\mathbf{V}' = \mathbf{P}'` and :math:`\mathbf{U\Sigma} = \mathbf{T}`, showing the equivalence between PCA and this method.
 
-*	If there are no missing values in |X|, then the mean of each score vector is 0.0, which allows us to calculate the variance of each score simply from :math:`\mathbf{t}'_a \mathbf{t}_a`.
+*	If the columns of |X| are mean-centered and there are no missing values, then the mean of each score vector is 0.0, which allows us to calculate the variance of each score simply from :math:`\mathbf{t}'_a \mathbf{t}_a / (N-1)`.
 
-*	Notice that some score values are positive and others negative. Each loading direction, :math:`\mathbf{p}_a`, must point in the direction that best explains the data; but this direction is not unique, since :math:`-\mathbf{p}_a` also meets this criterion. If we did select :math:`-\mathbf{p}_a` as the direction, then the scores would just be :math:`-\mathbf{t}_a` instead. This does not matter too much, because :math:`(-\mathbf{t}_a)(-\mathbf{p}'_a) = \mathbf{t}_a \mathbf{p}'_a`, which is used to calculate the predicted |X| and the residuals. But this phenomena can lead to a confusing situation for newcomers when different computer packages give different-looking loading plots and score plots for the same data set.
+*	Notice that some score values are positive and others negative. Each loading direction, :math:`\mathbf{p}_a`, must point in the direction that best explains the data; but this direction is not unique, since :math:`-\mathbf{p}_a` also meets this criterion. If we did select :math:`-\mathbf{p}_a` as the direction, then the scores would just be :math:`-\mathbf{t}_a` instead. This does not matter too much, because :math:`(-\mathbf{t}_a)(-\mathbf{p}'_a) = \mathbf{t}_a \mathbf{p}'_a`, which is used to calculate the predicted |X| and the residuals. But this phenomenon can lead to a confusing situation for newcomers when different computer packages give different-looking loading plots and score plots for the same data set.

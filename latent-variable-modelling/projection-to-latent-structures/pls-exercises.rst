@@ -22,13 +22,9 @@ The taste of cheddar cheese
 *	Description: This very simple case study considers the taste of mature cheddar cheese. There are 3 measurements taken on each cheese: lactic acid, acetic acid and :math:`\text{H}_2\text{S}`.
 
 
-#.	Import the data into R: ``cheese <- read.csv('https://openmv.net/file/cheddar-cheese.csv')``
+#.	Import the data.
 
-#.	Use the ``car`` library and plot a scatter plot matrix of the raw data:
-
-	* ``library(car)``
-
-	* ``scatterplotMatrix(cheese[,2:5])``
+#.	Plot a scatter plot matrix of the raw data:
 
 	.. figure:: ../../figures/examples/cheese/cheese-plots.png
 		:alt: Scatterplot matrix of acetic acid, H2S, lactic acid and taste for the 30 cheeses
@@ -48,17 +44,6 @@ The taste of cheddar cheese
 		fig = px.scatter_matrix(cheese.iloc[:, 1:5])
 		fig.show()
 
-	.. code-block:: r
-
-		filename <- 'https://openmv.net/file/cheddar-cheese.csv'
-		cheese <- read.csv(filename)
-		summary(cheese)
-
-		library(car)
-		scatterplotMatrix(cheese[, 2:5],
-		                  col=c(1,1,1),
-		                  smooth=FALSE)
-
 #.	Using this figure, how many components do you expect to have in a PCA model on the 3 |X| variables: ``Acetic``, ``H2S`` and ``Lactic``?
 
 #.	What would the loadings look like?
@@ -74,23 +59,12 @@ The taste of cheddar cheese
 		cheese = pd.read_csv(filename)
 		cheese.describe()
 
-		X = MCUVScaler().fit_transform(cheese.iloc[:, 1:5])
-		model_pca = PCA(n_components=4).fit(X)
-		print(model_pca.r2_cumulative_)
+		X = MCUVScaler().fit_transform(cheese.iloc[:, 1:4])
+		model_pca = PCA(n_components=3).fit(X)
+		print(model_pca.r2_cumulative_.round(3).to_list())
+		# [0.748, 0.882, 1.0]
 		loadings_P = model_pca.loadings_
 		scores_T = model_pca.scores_
-
-	.. code-block:: r
-
-		filename <- 'https://openmv.net/file/cheddar-cheese.csv'
-		cheese <- read.csv(filename)
-		summary(cheese)
-
-		model.pca <- prcomp(cheese[, 2:5],
-		                    scale=TRUE)
-		summary(model.pca)
-		loadings.P <- model.pca$rotation
-		scores.T <- model.pca$x
 
 
 #.	Before building the PLS model, how many components would you expect?  And what would the weights look like (:math:`\mathbf{r}_1`, and :math:`\mathbf{c}_1`)?
@@ -99,11 +73,9 @@ The taste of cheddar cheese
 
 #.	Now plot the SPE plot; these are the SPE values for the projections onto the |X|-space. Any outliers apparent?
 
-#.	In R, build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables.
+#.	Build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables.
 
-	*	``model.lm <- lm(Taste ~ Acetic + H2S + Lactic, data=cheese)``
-
-	*	Report each coefficient :math:`\pm 2 S_E(b_i)`. Which coefficients does R find significant in MLR? (You can use the ``confint(model.lm)`` function too.)
+	*	Report each coefficient :math:`\pm 2 S_E(b_i)`. Which coefficients are significant in MLR? (The fitted model's ``conf_int()`` method gives the confidence intervals too.)
 
 		.. math::
 			\beta_\text{Acetic} &= \qquad \qquad \pm \\
@@ -140,27 +112,7 @@ The taste of cheddar cheese
 		print(f"Least squares R^2 = "
 		      f"{round(R2_value * 100, 2)}%")
 
-	.. code-block:: r
-
-		cheese <- read.csv('https://openmv.net/file/cheddar-cheese.csv')
-		summary(cheese)
-
-		# Least squares model:
-		model.lm <- lm(Taste ~ Acetic + H2S +
-		               Lactic, data=cheese)
-		resid = residuals(model.lm)
-		resid.ssq = sum(resid**2)
-		standard.error = sqrt( resid.ssq /
-		                     model.lm$df.residual )
-		ssq.total = sum((cheese$Taste -
-		                  mean(cheese$Taste)) ** 2)
-		R2.value = 1 - resid.ssq / ssq.total
-		paste0('Least squares SE = ',
-		       round(standard.error, 2))
-		paste0('Least squares R^2 = ',
-		       round(R2.value*100, 2), '%')
-
-#.	Now build a PCR model in R using only 1 component, then using 2 components. Again calculate the standard error and :math:`R^2_y` values.
+#.	Now build a PCR model using only 1 component, then using 2 components. Again calculate the standard error and :math:`R^2_y` values.
 
 	.. code-block:: python
 
@@ -197,34 +149,6 @@ The taste of cheddar cheese
 		      f"{round(SE_1, 2)}")
 		print(f"SE for PCR with 2 components: "
 		      f"{round(SE_2, 2)}")
-
-	.. code-block:: r
-
-		cheese <- read.csv('https://openmv.net/file/cheddar-cheese.csv')
-		summary(cheese)
-
-		# PCA model with only 2 components
-		model.pca <- prcomp(cheese[,2:4],
-		                    scale = TRUE,
-		                    rank. = 2)
-
-		scores.T <- model.pca$x
-
-		# PCR model using only PC 1
-		pcr.1 <- lm(cheese$Taste ~ scores.T[,1])
-
-		# PCR model using PC 1 and PC 2
-		pcr.2 <- lm(cheese$Taste ~ scores.T[,1:2])
-
-		SE.1 <- sqrt( sum( residuals(pcr.1)^2 ) /
-		                      pcr.1$df.residual )
-		SE.2 <- sqrt( sum( residuals(pcr.2)^2 ) /
-		                pcr.2$df.residual )
-
-		paste0('SE for PCR with 1 component: ',
-		       round(SE.1, 2))
-		paste0('SE for PCR with 2 components: ',
-		       round(SE.2, 2))
 
 
 #.	Plot the observed |y| values against the predicted |y| values for the PLS model.
@@ -268,7 +192,7 @@ Predicting final quality from on-line process data: LDPE system
 
 * 	:math:`K = 14`
 
-* 	:math:`K = 5`
+* 	:math:`M = 5`
 
 *	`Link to dataset website <https://openmv.net/info/LDPE>`_ and description of the data.
 

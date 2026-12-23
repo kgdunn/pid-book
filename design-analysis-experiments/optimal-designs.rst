@@ -80,6 +80,8 @@ an *optimal* design. The name is provocative: it implies the designs we have use
 somehow sub-optimal, which, as we just argued, they usually are not. So what does an optimal
 design actually do?
 
+.. _kg-optimal-design:
+
 All an optimal design does is **select the experimental runs by optimizing some criterion,
 subject to constraints.** Some examples of the kinds of problem it solves:
 
@@ -95,7 +97,9 @@ subject to constraints.** Some examples of the kinds of problem it solves:
 
     *   The user wants more than two levels in each factor.
 
-    *   The experimenter has already run :math:`n` experiments and wants to add a few more to
+    *   .. _kg-augmentation:
+
+        The experimenter has already run :math:`n` experiments and wants to add a few more to
         decrease the variance of the parameters. A D-optimal augmentation finds the extra
         run(s) that most increase :math:`\det\left(\mathbf{X}^T\mathbf{X}\right)`.
 
@@ -103,34 +107,42 @@ The general procedure is always the same:
 
     #.  The user specifies the **model** (which is to say, the parameters to be estimated).
 
-    #.  The computer enumerates every combination of factor levels that satisfies the
+    #.  .. _kg-candidate-set:
+
+        The computer enumerates every combination of factor levels that satisfies the
         constraints, including centre points. This long list is the
         :index:`candidate set <pair: candidate set; optimal designs>`. The user may add any
         particular runs they want to be considered.
 
     #.  The user states how many runs they can actually afford.
 
-    #.  An algorithm selects that many runs from the candidate set so as to optimize the
+    #.  .. _kg-specify-model:
+
+        An algorithm selects that many runs from the candidate set so as to optimize the
         chosen criterion.
 
 There are two things to notice. First, the user must specify the model. This feels like an
 extra burden, but it is no different from a factorial or a central composite design, where
 the model is simply *implicit* in the template. An optimal design only makes the assumption
 explicit. Second, "optimize a criterion" presumes we have agreed on a criterion. The usual
-ones carry single-letter names, A-, D-, G- and V-optimality, and a full :math:`2^k` factorial
-turns out to be A-, D-, G- and V-optimal all at once for the main-effects-and-interactions
+ones carry single-letter names, A-, D-, G- and I-optimality, and a full :math:`2^k` factorial
+turns out to be A-, D-, G- and I-optimal all at once for the main-effects-and-interactions
 model. To say what those letters mean, and why they can disagree for the economical designs of
 the :ref:`next two sections <DOE-definitive-screening-designs>`, we need the information matrix,
 which is the subject of the next subsection.
 
 **Readings**
 
-* St. John and Draper: "`D-Optimality for Regression Designs: A Review
+* .. _kg-ref-st-john-draper:
+
+  St. John and Draper: "`D-Optimality for Regression Designs: A Review
   <https://www.jstor.org/stable/1267995>`_", *Technometrics*, **17**, 15--23, 1975.
   `doi:10.1080/00401706.1975.10489266 <https://doi.org/10.1080/00401706.1975.10489266>`__
 
 The information matrix and the optimality criteria
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-optimality-criterion:
 
 A criterion is a single number computed from the design, and every criterion we use is built
 from one matrix. Before we define it, one quantity deserves to be pinned down, because it runs
@@ -140,6 +152,8 @@ held every factor fixed and simply repeated the experiment. Every variance below
 :math:`\sigma^2` multiplied by something that depends only on the design, and a design controls
 only that second part, the geometry. It can do nothing about :math:`\sigma` itself; pinning that
 down, by replication or from prior knowledge of the process, is the experimenter's job.
+
+.. _kg-model-matrix:
 
 Everything starts with the :math:`\mathbf{X}` matrix from least squares
 (:ref:`multiple linear regression <LS_multiple_X_MLR>`). The point that trips people up:
@@ -158,6 +172,8 @@ interaction :math:`x_i x_j`. The same physical design produces a *different* :ma
 for a different model. A single row of :math:`\mathbf{X}` is the *model expansion* of that run:
 a run at settings :math:`(x_1, x_2, \ldots)` becomes the row
 :math:`\mathbf{x}_m^T = [\,1,\ x_1,\ x_2,\ \ldots,\ x_1^2,\ \ldots,\ x_1 x_2,\ \ldots\,]`.
+
+.. _kg-information-matrix:
 
 The **information matrix** is
 
@@ -199,7 +215,9 @@ summaries of it. They are easiest to understand through the eigenvalues
 :math:`\lambda_1, \ldots, \lambda_p` of :math:`\mathbf{M}`, remembering that the coefficient
 variances live in the reciprocals :math:`1/\lambda`.
 
-    *   **D-optimality** maximizes :math:`\det(\mathbf{M}) = \prod_j \lambda_j`. The joint
+    *   .. _kg-d-optimal:
+
+        **D-optimality** maximizes :math:`\det(\mathbf{M}) = \prod_j \lambda_j`. The joint
         confidence region for all the coefficients is an ellipsoid whose volume is proportional to
         :math:`1/\sqrt{\det(\mathbf{M})}`, so a large determinant means the smallest *overall,
         joint* uncertainty. Because the determinant is a *product*, a design that distributes
@@ -208,7 +226,9 @@ variances live in the reciprocals :math:`1/\lambda`.
         natural criterion when the goal is to estimate the full set of model coefficients
         together, as in screening, where the joint confidence ellipsoid matters.
 
-    *   **A-optimality** minimizes :math:`\text{trace}(\mathbf{M}^{-1}) = \sum_j 1/\lambda_j`,
+    *   .. _kg-a-optimal:
+
+        **A-optimality** minimizes :math:`\text{trace}(\mathbf{M}^{-1}) = \sum_j 1/\lambda_j`,
         which is exactly the sum of the individual coefficient variances (the diagonal entries of
         :math:`\mathbf{M}^{-1}`). Because it is a *sum* rather than a product, every coefficient
         contributes equally: a design that lets one variance become large is penalised even when
@@ -219,7 +239,9 @@ variances live in the reciprocals :math:`1/\lambda`.
         A-optimality resists that trade-off. Mnemonic: D for the Determinant of the joint
         confidence ellipsoid; A for the Average individual variance.
 
-    *   **E-optimality** maximizes the smallest eigenvalue of :math:`\mathbf{M}`. The eigenvectors
+    *   .. _kg-e-optimality:
+
+        **E-optimality** maximizes the smallest eigenvalue of :math:`\mathbf{M}`. The eigenvectors
         of :math:`\mathbf{M}` are directions in coefficient space; the eigenvalues are the
         information available in each direction. The smallest eigenvalue corresponds to the linear
         combination of coefficients that is hardest to estimate, the direction in which the
@@ -230,7 +252,13 @@ variances live in the reciprocals :math:`1/\lambda`.
         single worst-case direction can degrade the average (A) and joint (D) measures noticeably.
         Mnemonic: E for the Eigenvalue of the worst-Estimated direction.
 
-    *   **G-**, **I-**, and **V-optimality** are about the variance of the *predictions* rather than
+    *   .. _kg-g-optimal:
+
+        .. _kg-v-optimal:
+
+        .. _kg-i-optimal:
+
+        **G-**, **I-**, and **V-optimality** are about the variance of the *predictions* rather than
         the coefficients directly. G-optimality minimizes the largest prediction variance anywhere in
         the region. I-optimality (also called *IV-optimality*) minimizes the *average* prediction
         variance over the whole region. V-optimality is the closely related criterion that averages
@@ -282,7 +310,7 @@ For this design those summaries are easy to read off. The D-criterion is
 :math:`\det(\mathbf{M}) = 4`. The A-criterion is
 :math:`\text{trace}(\mathbf{M}^{-1}) = 1.0 + 0.5 + 1.5 = 3.0`, the sum of the three coefficient
 variances. The E-criterion is the smallest eigenvalue of :math:`\mathbf{M}`, here about
-:math:`0.44`. The prediction-based G- and V-criteria need the prediction variance, which we develop
+:math:`0.44`. The prediction-based G- and I-criteria need the prediction variance, which we develop
 in :ref:`Judging and comparing designs <DOE-judging-and-comparing-designs>`. We also return to this
 very design there: in :ref:`Judging and comparing designs <DOE-judging-and-comparing-designs>` we
 add two more runs to it and watch every one of these numbers change, which is the starting point for
@@ -297,12 +325,16 @@ Choosing the best :math:`n` runs is a combinatorial problem: from a candidate se
 points, which handful makes :math:`\det(\mathbf{M})` (or whichever criterion) largest? Checking every
 subset is hopeless for all but trivial cases, so we use iterative search, and two families dominate.
 
-    *   **Point-exchange** algorithms (Fedorov; Wynn-Mitchell; the DETMAX procedure) start from an
+    *   .. _kg-exchange-algorithm:
+
+        **Point-exchange** algorithms (Fedorov; Wynn-Mitchell; the DETMAX procedure) start from an
         initial design drawn from the candidate set and then repeatedly swap a point that is *in* the
         design for one that is *out*, keeping the swap whenever it improves the criterion, until no
         swap helps.
 
-    *   **Coordinate-exchange** (Meyer and Nachtsheim, 1995) dispenses with an explicit candidate set
+    *   .. _kg-coordinate-exchange-algorithm:
+
+        **Coordinate-exchange** (Meyer and Nachtsheim, 1995) dispenses with an explicit candidate set
         altogether. It walks through each coordinate of each run in turn and sets it to the value that
         most improves the criterion, cycling through all coordinates repeatedly until nothing improves.
         This scales to many factors and handles constrained regions gracefully, which is why it is the
@@ -373,7 +405,7 @@ template into the feasible region without abandoning what makes it a template.
 
 The optimal-design recipe handles it without fuss. We specify the quadratic model, let the computer
 build the candidate set from the feasible grid points (everything with :math:`x_1 + x_2 \le 1`), ask
-for, say, ten runs, and let coordinate-exchange maximize :math:`\det(\mathbf{M})`. The resulting
+for, say, ten runs, and let point exchange maximize :math:`\det(\mathbf{M})` over those points. The resulting
 D-optimal design is:
 
 .. list-table:: A 10-run D-optimal design for the quadratic model on the constrained region.
@@ -514,12 +546,27 @@ remedies each drop one redundant piece:
 
     *   drop one dummy, making its level a reference against which the others are measured; or
 
-    *   constrain the level effects to sum to zero (*effects coding*), so each
+    *   .. _kg-effects-coding:
+
+        constrain the level effects to sum to zero (*effects coding*), so each
         :math:`\delta_i` is the departure of level :math:`i` from the average.
 
 These are three ways of writing the same model, and neither the D-optimal nor the I-optimal
 design depends on which one is used. The :math:`-1 / +1` coding used throughout this chapter for
 a two-level factor is exactly effects coding for the case :math:`L = 2`.
+
+Under effects coding a factor with :math:`L` levels has :math:`L - 1` columns, :math:`e_1` to
+:math:`e_{L-1}`. Each level but one is marked by a :math:`1` in its own column, and the remaining
+level, here the last, is coded :math:`-1` in every column, so each column sums to zero over the
+levels. With one row per level, the columns for :math:`L = 3` and :math:`L = 4` are
+
+.. math::
+
+    L = 3: \quad
+    \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ -1 & -1 \end{bmatrix},
+    \qquad
+    L = 4: \quad
+    \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \\ -1 & -1 & -1 \end{bmatrix}.
 
 To see that the coding does not change the chosen design, take a factor at four levels and, for
 clarity, a design with one run at each level, fitting only the four level means. Dropping the
@@ -575,6 +622,49 @@ value of the criterion moves with the coding. The same holds for the full model 
 factors and their interactions, since the two codings are still related by a fixed invertible
 :math:`\mathbf{T}`. And the fitted prediction :math:`\widehat{y}(\mathbf{x})` does not depend on the
 coding at all, so the I-optimality comparison is unaffected too.
+
+.. _DOE-orthogonal-coding:
+
+Only the comparison of two designs is free of the coding; a D-efficiency read on its own is not.
+The D-efficiency :math:`100\,\det(\mathbf{M})^{1/p}/N` scores a design against an ideal one whose
+information matrix is :math:`N\mathbf{I}`: every column orthogonal to the others, each with a sum of
+squares of :math:`N`. Continuous factors coded :math:`-1` and :math:`+1` meet that standard, but none
+of the three codings above does for a categorical factor. In the four-run example, one run at each
+level is the best that four runs can do, yet its D-efficiency is 25 under reference coding and 50
+under effects coding.
+
+*Orthogonal coding* rescales effects coding to meet the standard. The columns :math:`e_1` to
+:math:`e_{L-1}` are made orthogonal to each other, in order, and each is scaled so that its squares
+over the :math:`L` levels sum to :math:`L`. For :math:`L = 3`, with one row per level,
+
+.. math::
+
+    \begin{bmatrix} \sqrt{3/2} & -1/\sqrt{2} \\ 0 & \sqrt{2} \\ -\sqrt{3/2} & -1/\sqrt{2} \end{bmatrix}.
+
+A design that runs every level equally often then has :math:`\mathbf{M} = N\mathbf{I}` in the
+factor's columns, so it scores 100. The three codings of the four-run example, side by side:
+
+.. code-block:: python
+
+    import pandas as pd
+    from process_improve.experiments import evaluate_design
+
+    one_run_per_level = pd.DataFrame({"supplier": ["A", "B", "C", "D"]})
+    for coding in ["treatment", "effect", "orthogonal"]:
+        found = evaluate_design(one_run_per_level, model="supplier", metric="d_efficiency",
+                                categorical_coding=coding)
+        print(coding, round(found["d_efficiency"], 1))
+    # treatment 25.0
+    # effect 50.0
+    # orthogonal 100.0
+
+The two codings answer different questions. Orthogonal coding measures how close a design is to the
+ideal, so a design's D-, A- and E-efficiencies, its correlations and its alias matrix are reported
+in it. Effects coding gives each coefficient a meaning, the departure of a level from the average, so
+the fitted model and the power of a test on one coefficient are reported in it. ``evaluate_design``
+in the ``process-improve`` package follows this division: orthogonal coding for a design's
+properties and effects coding for power, with a ``categorical_coding`` argument to set one coding for
+all of them.
 
 The reason to include a categorical factor is often *robustness*. Suppose the categorical factor is
 a supplier whose material we cannot control, and we want the process to behave the same whatever

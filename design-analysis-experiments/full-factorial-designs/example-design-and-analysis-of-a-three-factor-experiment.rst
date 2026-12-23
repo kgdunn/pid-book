@@ -39,6 +39,8 @@ The data are from a plastics molding factory that must treat its waste before di
 	| 8         | 8     | Choice Q      | 100             | 400             | 4               |
 	+-----------+-------+---------------+-----------------+-----------------+-----------------+
 
+	You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens these eight runs with their results.
+
 #.	Draw a geometric figure that illustrates the data from this experiment.
 
 #.	Calculate the main effect for each factor by hand.
@@ -127,16 +129,18 @@ Learning notes:
 
 	*	The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) or (chemical P = :math:`+1`, chemical Q = :math:`-1`). The interpretation of the :math:`x_C` coefficient is the same, regardless of the coding.
 
- 	*	Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the variables are manipulated independently, we can just look at the relationship of each factor to :math:`y`, without considering the others.  It is expected that the chemical compound and speed have a strong effect on :math:`y`, but we can also see the **chemical** :math:`\times` **speed** interaction. You can see this last interpretation by writing out the full :math:`\mathbf{X}` design matrix and comparing the bold column, associated with the :math:`b_\text{CS}` term, with the :math:`y` column.
+ 	*	.. _kg-ex-pollutant:
+
+		Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the factors are varied independently, each effect is estimated separately from the others. The effects cannot all be interpreted separately here, because the chemical compound and the stirring speed interact strongly: the discharge is high (30 and 33) only for chemical Q at 200 rpm, and at 400 rpm the choice of chemical makes almost no difference. This is the **chemical** :math:`\times` **speed** interaction. You can see this last interpretation by writing out the full model matrix :math:`\mathbf{X}` and comparing the bold column, associated with the :math:`b_\text{CS}` term, with the :math:`y` column.
 
 .. rubric:: A note about magnitude of effects
 
-In this text we quantify the effect as the change in response over *half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 K and the upper level is 425 K, then an effect of ``"-5"`` represents a reduction in :math:`y` of 5 units for every increase of 25 K in :math:`x`.
+The least squares coefficients in this text quantify an effect as the change in response over *half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 K and the upper level is 425 K, then a coefficient of ``"-5"`` represents a reduction in :math:`y` of 5 units for every increase of 25 K in :math:`x`. The effects calculated by hand earlier in this section are twice the coefficients: the change from the lower level to the upper level.
 
-We use this representation because it corresponds with the results calculated from least-squares software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as :math:`\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can calculate these effects as :math:`\mathbf{b} = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y}`.
+We use this representation because it corresponds with the results calculated from least-squares software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as :math:`\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can calculate these coefficients as :math:`\mathbf{b} = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y}`.
 
-Other textbooks, specifically Box, Hunter and Hunter, will report effects that are double ours. This is because they consider the effect to be the change from the lower level to the upper level (double the distance). The advantage of their representation is that binary factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas in our notation, the effect is a little harder to describe (simply double it!).
+Box, Hunter and Hunter, like the hand calculations in this section, report effects that are double the coefficients. This is because they consider the effect to be the change from the lower level to the upper level (double the distance). The advantage of their representation is that binary factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas a coefficient is a little harder to describe (simply double it!).
 
-The advantage of our methodology, though, is that the results calculated by hand would be the same as those from any computer software with respect to the magnitude of the coefficients and the standard errors, particularly in the case of duplicate runs and experiments with center points.
+The advantage of working with coefficients, though, is that they are what a least squares fit returns, together with their standard errors, also in the case of duplicate runs and experiments with center points. Software written for designed experiments often reports the effect, twice the coefficient, as well; ``analyze_experiment`` in ``process_improve`` does.
 
-Remember: our effects are half those reported in Box, Hunter and Hunter, and in some other textbooks; our standard error would also be half of theirs. The conclusions drawn will always be the same, as long as one is consistent.
+Remember: the coefficients are half the effects reported in Box, Hunter and Hunter, and in some other textbooks; their standard errors are also half. The conclusions drawn will always be the same, as long as one is consistent.

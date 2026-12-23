@@ -25,11 +25,9 @@ As we add successive components to a model we are increasing the size of the mod
 .. math::
 	\mathbf{X} &= \mathbf{TP'} + \mathbf{E}  \\
 	\mathbf{X} &= \widehat{\mathbf{X}} + \mathbf{E}  \\
-	\mathcal{V}(\mathbf{X}) &= \mathcal{V}(\widehat{\mathbf{X}}) + \mathcal{V}(\mathbf{E})
+	\text{Var}(\mathbf{X}) &= \text{Var}(\widehat{\mathbf{X}}) + \text{Var}(\mathbf{E})
 
-This holds for any model where the :math:`\widehat{\mathbf{X}}` and :math:`\mathbf{E}` matrices are completely orthogonal to each other: :math:`\widehat{\mathbf{X}}'\mathbf{E} = \mathbf{0}` (a matrix of zeros), such as in PCA, PLS and least squares models.
-
-.. Also see "../../figures/pca/testing-orthogonality-of-Xhat-and-E.R" for a quick test of this
+Here the variance of a matrix, :math:`\text{Var}(\cdot)`, is taken as the sum of squares of its entries. The equation holds for any model where the :math:`\widehat{\mathbf{X}}` and :math:`\mathbf{E}` matrices are completely orthogonal to each other: :math:`\widehat{\mathbf{X}}'\mathbf{E} = \mathbf{0}` (a matrix of zeros), such as in PCA, PLS and least squares models.
 
 There comes a point for any real data set where the number of components, |A| = the number of columns in :math:`\mathbf{T}` and :math:`\mathbf{P}`, extracts all systematic variance from :math:`\mathbf{X}`, leaving unstructured residual variance in :math:`\mathbf{E}`. Fitting any further components will start to fit this noise, and unstructured variance, in :math:`\mathbf{E}`.
 
@@ -39,9 +37,9 @@ For a critical review of cross-validation procedures applied to component models
 
 The general idea is to divide the matrix |X| into :math:`G` groups of rows. These rows should be selected randomly, but are often selected in order: row 1 goes in group 1, row 2 goes in group 2, and so on. We can collect the rows belonging to the first group into a new matrix called :math:`\mathbf{X}_{(1)}`, and leave behind all the other rows from all other groups, which we will call group :math:`\mathbf{X}_{(-1)}`. So in general, for the :math:`g^\text{th}` group, we can split matrix |X| into :math:`\mathbf{X}_{(g)}` and :math:`\mathbf{X}_{(-g)}`.
 
-Wold's cross-validation procedure asks to build the PCA model on the data in :math:`\mathbf{X}_{(-1)}` using |A| components. Then use data in :math:`\mathbf{X}_{(1)}` as new, testing data. In other words, we preprocess the :math:`\mathbf{X}_{(1)}` rows, calculate their score values, :math:`\mathbf{T}_{(1)} = \mathbf{X}_{(1)} \mathbf{P}`, calculate their predicted values, :math:`\widehat{\mathbf{X}}_{(1)} = \mathbf{T}_{(1)} \mathbf{P'}`, and their residuals, :math:`\mathbf{E}_{(1)} = \mathbf{X}_{(1)} - \widehat{\mathbf{X}}_{(1)}`.  We repeat this process, building the model on :math:`\mathbf{X}_{(-2)}` and testing it with :math:`\mathbf{X}_{(2)}`, to eventually obtain :math:`\mathbf{E}_{(2)}`.
+A row-wise cross-validation procedure asks to build the PCA model on the data in :math:`\mathbf{X}_{(-1)}` using |A| components. Then use data in :math:`\mathbf{X}_{(1)}` as new, testing data. In other words, we preprocess the :math:`\mathbf{X}_{(1)}` rows, calculate their score values, :math:`\mathbf{T}_{(1)} = \mathbf{X}_{(1)} \mathbf{P}`, calculate their predicted values, :math:`\widehat{\mathbf{X}}_{(1)} = \mathbf{T}_{(1)} \mathbf{P'}`, and their residuals, :math:`\mathbf{E}_{(1)} = \mathbf{X}_{(1)} - \widehat{\mathbf{X}}_{(1)}`.  We repeat this process, building the model on :math:`\mathbf{X}_{(-2)}` and testing it with :math:`\mathbf{X}_{(2)}`, to eventually obtain :math:`\mathbf{E}_{(2)}`.
 
-After repeating this on :math:`G` groups, we gather up :math:`\mathbf{E}_{1}, \mathbf{E}_{2}, \ldots, \mathbf{E}_{G}` and assemble a type of residual matrix, :math:`\mathbf{E}_{A,\text{CV}}`, where the |A| represents the number of components used in each of the :math:`G` PCA models. The :math:`\text{CV}` subscript indicates that this is not the usual error matrix, :math:`\mathbf{E}`. From this we can calculate a type of :math:`R^2` value. We don't call this :math:`R^2`, but it follows the same definition for an :math:`R^2` value. We will call it :math:`Q^2_A` instead, where |A| is the number of components used to fit the :math:`G` models.
+After repeating this on :math:`G` groups, we gather up :math:`\mathbf{E}_{(1)}, \mathbf{E}_{(2)}, \ldots, \mathbf{E}_{(G)}` and assemble a type of residual matrix, :math:`\mathbf{E}_{A,\text{CV}}`, where the |A| represents the number of components used in each of the :math:`G` PCA models. The :math:`\text{CV}` subscript indicates that this is not the usual error matrix, :math:`\mathbf{E}`. The sum of squares of its entries, :math:`\text{Var}(\mathbf{E}_{A,\text{CV}})`, is called the prediction error sum of squares (PRESS). From this we can calculate a type of :math:`R^2` value. We don't call this :math:`R^2`, but it follows the same definition for an :math:`R^2` value. We will call it :math:`Q^2_A` instead, where |A| is the number of components used to fit the :math:`G` models.
 
 .. math::
 	Q^2_A = 1 - \dfrac{\text{Var}(\mathbf{E}_{A, \text{CV}})}{\text{Var}(\mathbf{X})}
@@ -51,10 +49,37 @@ We also calculate the usual PCA model on all the rows of |X| using |A| component
 .. math::
 	R^2_A = 1 - \dfrac{\text{Var}(\mathbf{E}_A)}{\text{Var}(\mathbf{X})}
 
-The :math:`Q^2_A` behaves exactly as :math:`R^2`, but with two important differences. Like :math:`R^2`, it is a number less than 1.0 that indicates how well the testing data, in this case testing data that was generated by the cross-validation procedure, are explained by the model. The first difference is that :math:`Q^2_A` is always less than the :math:`R^2` value. The other difference is that :math:`Q^2_A` will not keep increasing with each successive component, it will, after a certain number of components, start to decrease. This decrease in :math:`Q^2_A` indicates the new component just added is not systematic: it is unable to explain the cross-validated testing data. We often see plots such as this one:
+The :math:`Q^2_A` behaves exactly as :math:`R^2`, but with two important differences. Like :math:`R^2`, it is a number less than 1.0 that indicates how well the testing data, in this case testing data that was generated by the cross-validation procedure, are explained by the model. The first difference is that :math:`Q^2_A` is always less than the :math:`R^2` value. The other difference is that :math:`Q^2_A` will not keep increasing with each successive component, it will, after a certain number of components, start to decrease. This decrease in :math:`Q^2_A` indicates the new component just added is not systematic: it is unable to explain the cross-validated testing data. We often see plots such as this one, redrawn by the code below for the LDPE data used later in this section. The :math:`R^2` values are recomputed; the :math:`Q^2` values are the ones Simca-P 11.5 reported, carried as recorded data because they come from a commercial package.
+
+.. code-block:: python
+
+	import pandas as pd
+	from plotly.subplots import make_subplots
+	from process_improve.multivariate import PCA, MCUVScaler
+
+	ldpe = pd.read_csv("https://openmv.net/file/LDPE.csv").iloc[:, 1:]
+	components = list(range(1, 9))
+	r2 = PCA(n_components=8).fit(MCUVScaler().fit_transform(ldpe)).r2_cumulative_.to_list()
+
+	# Cumulative Q2 recorded from Simca-P 11.5, PCA on the same 54 rows and 19 columns
+	q2_simca = [0.254, 0.341, 0.319, 0.250, 0.324, 0.270, 0.198, 0.246]
+	print(f"R2: {r2[2]:.0%} to {r2[3]:.0%}; Q2: {q2_simca[2]:.0%} to {q2_simca[3]:.0%}")
+	# R2: 66% to 75%; Q2: 32% to 25%
+
+	fig = make_subplots(rows=1, cols=2, shared_yaxes=True)
+	for col, values in ((1, r2), (2, q2_simca)):
+	    fig.add_bar(x=components, y=values, text=[f"{v:.2f}" for v in values],
+	                textposition="outside", showlegend=False, row=1, col=col)
+	fig.add_vline(x=2.5, line_dash="dash", line_color="firebrick", row=1, col=2,
+	              annotation_text="Q² is highest at 2 components")
+	fig.update_xaxes(title_text="Component number", dtick=1)
+	fig.update_yaxes(range=[0, 1.12])
+	fig.update_yaxes(title_text="Cumulative R²", row=1, col=1)
+	fig.update_yaxes(title_text="Cumulative Q² (Simca-P 11.5)", row=1, col=2)
+	fig.show()
 
 .. image:: ../../figures/pca/barplot-for-R2-and-Q2.png
-	:alt: Cumulative R-squared beside cumulative Q-squared, which stops rising after two components
+	:alt: Cumulative R-squared beside cumulative Q-squared, which is highest at two components
 	:scale: 60
 	:width: 750px
 	:align: center
@@ -67,7 +92,7 @@ The number of components to use should be judged by the relevance of each compon
 
 However, cross-validation's objective is useful for predictive models, such as PLS, so we avoid over-fitting components. Models where we intend to learn from, or optimize, or monitor a process may well benefit from fewer or more components than suggested by cross-validation.
 
-**A caution: do not reconstruct a left-out row from its own values.** Wold's procedure above projects
+**A caution: do not reconstruct a left-out row from its own values.** The procedure above projects
 each held-out row onto the loadings, :math:`\mathbf{T}_{(g)} = \mathbf{X}_{(g)} \mathbf{P}`, and then
 reconstructs that same row from those scores. The scores used to predict the row are therefore
 calculated from the very values we are trying to predict. As more components are added the loadings
@@ -78,10 +103,18 @@ becomes too optimistic. The effect is strongest when there are few variables, wh
 situation in the small example above.
 
 This weakness of the row-wise scheme is the central point of the Bro *et al.* (2008) review cited
-earlier. They recommend instead leaving out individual *elements* of :math:`\mathbf{X}`, one scattered
-group of cells at a time, and predicting each missing element from a model that never used it. This
-element-wise scheme keeps the prediction genuinely independent of the value being predicted. It is the
-approach recommended in that review and implemented in several chemometrics packages. The
+earlier: a prediction must not use the value it is predicting. For the same reason, the
+``process_improve`` package uses the element-wise k-fold scheme for PCA, ``cv_scheme="ekf"``
+(described below), by default.
+
+The remedy is older than the criticism. Wold's own 1978 paper left out individual *elements* of
+:math:`\mathbf{X}`, a scattered group of cells at a time, and estimated each of them as a missing
+value from a model that never used it. Eastment and Krzanowski (1982), *Technometrics*, **24**,
+73-77, made the same property exact by a different route: an element is predicted from a model
+fitted with its row deleted and one fitted with its column deleted, so it enters neither. The
+row-wise procedure above is the later simplification, and it is the one the review argues against.
+
+Either element-wise scheme keeps the prediction independent of the value being predicted. The
 interpretation of the resulting :math:`Q^2_A` curve is unchanged; only the way each held-out value is
 predicted differs.
 
@@ -113,29 +146,35 @@ models.
 
 .. _LVM_q2_across_packages:
 
-**The same data, both schemes.** The bar plot above is Simca-P's output, from the row-wise scheme. The
-same LDPE data can be run through the ``process_improve`` package that accompanies this book, which
-provides the element-wise scheme just described. Both work on the same 54 rows and 19 variables, and
+**The same data, two element-wise predictors.** The bar plot above is Simca-P's output. Simca-P
+cross-validates a PCA by the Eastment and Krzanowski route, holding out rows to estimate the loadings
+and columns to estimate the scores; its row-wise cross-validation is reserved for PLS. The same LDPE
+data can be run through the ``process_improve`` package that accompanies this book, which holds out a
+scattered group of cells and imputes them. Both work on the same 54 rows and 19 variables, and
 fit the same eleven components. Their :math:`R^2` values agree to within :math:`5 \times 10^{-7}` at
 every component, so whatever separates the :math:`Q^2` curves comes from the cross-validation and not
 from the model underneath it.
 
 .. code-block:: python
 
-	import pandas as pd
-	from process_improve.multivariate.methods import PCA, MCUVScaler
-
-	ldpe = pd.read_csv("https://openmv.net/file/LDPE.csv").iloc[:, 1:]
-	scaled = MCUVScaler().fit_transform(ldpe)
-
+	# ldpe, loaded for the bar plot above, is passed raw. The element-wise
+	# scheme centres and scales inside every fold, and measures its error
+	# in that same space, so the units a column arrives in do not affect
+	# its weight in the curve. That matters here: Mw carries 99.5% of the
+	# raw sum of squares, and a scheme measuring in the input units would
+	# return Mw's own curve. Passing a mean-centred, unit-variance block
+	# gives the same result.
+	#
 	# cv_scheme="ekf" is the element-wise k-fold scheme: scattered single
 	# cells of X are held out, and each is predicted from a model that
 	# never used it. n_repeats reshuffles the folds, so the spread of Q2
 	# across the repeats can be reported alongside it.
-	chosen = PCA.select_n_components(scaled, max_components=11, cv=7,
+	chosen = PCA.select_n_components(ldpe, max_components=11, cv=7,
 	                                 cv_scheme="ekf", n_repeats=5, random_state=42)
 	print(chosen.q2.round(3).to_list())
-	# [0.255, 0.367, 0.333, 0.3, 0.297, 0.186, 0.029, 0.126, 0.673, 0.844, 0.808]
+	# [0.292, 0.404, 0.374, 0.343, 0.341, 0.24, 0.1, 0.193, 0.696, 0.85, 0.807]
+	print(chosen.q2_se.round(3).to_list())
+	# [0.016, 0.017, 0.021, 0.028, 0.039, 0.055, 0.064, 0.049, 0.017, 0.022, 0.016]
 
 .. image:: ../../figures/pca/q2-across-packages.png
 	:alt: Cross-validated Q-squared from three implementations on the same LDPE data
@@ -144,15 +183,21 @@ from the model underneath it.
 	:align: center
 
 The shaded band on the element-wise curve is one standard error either side, taken across the five
-fold permutations. It is never wider than 0.01, so the shape of that curve is not an artefact of which
-cells happened to be held out together.
+fold permutations. That standard error, ``q2_se`` in the code block above, runs from 0.016 at eleven
+components to 0.064 at seven components, and is widest in the dip between six and eight components.
+Two features of the curve are large relative to it: the rise of 0.11 from one component to two, and
+the fall of 0.30 from two components to seven. Neither depends on which cells happened to be held
+out together. The gaps between two, three, four and five components (0.404, 0.374, 0.343 and 0.341)
+are each no more than about one to two standard errors, so the curve on its own does not separate
+those component counts from one another; it does place all of them well above the value at seven
+components.
 
 The two curves track each other over the first eight components. Both reach their highest value at two
-components, 0.34 for Simca-P and 0.37 for the element-wise scheme, and neither exceeds it again. That
-is the turnover described :ref:`earlier in this section <LVM_number_of_components>`, and it is why two
-or three components is the reading these data support. The element-wise scheme, which does not let a
-held-out value contribute to its own prediction, reaches the same conclusion here as the package the
-figure above came from.
+components, 0.34 for Simca-P and 0.40 for the element-wise scheme, and over those eight neither
+exceeds it again. That is the turnover described :ref:`earlier in this section
+<LVM_number_of_components>`, and it is why two or three components is the reading these data
+support. Two element-wise schemes that form their predictions differently therefore read these
+data the same way, which is more reassuring than either curve on its own.
 
 Past the eighth component both curves climb steeply. By the ninth component :math:`R^2` is 99.1%, so
 there is very little left to hold out and predict, and the values in that region describe the
@@ -193,7 +238,6 @@ choice of *where to stop looking* matters as much as the choice of criterion.
 .. *	Does it work well for DOE data (the usual shortcoming for Q2 calculations)
 .. *	Use a robust correlation estimate to guard against outliers in score correlations
 .. 	*	https://www.jstor.org/stable/2349088
-.. 	*	``covRob`` function in ``robust`` package in R
 ..
 .. *	Risk metric more interpretably for automated model fitting (quite common nowadays)
 .. *	Helpful to see the risk metric on a per-component basis, even if it is not used to determine the number of components.

@@ -23,7 +23,7 @@ On most data sets though the columns in |X| are correlated. Correlated columns a
 	:width: 750px
 	:align: center
 
-The plane will rotate around the axial, dashed line if we make small changes in the raw data. At each new rotation we will get very different values of :math:`b_1` and :math:`b_2`, even changing in sign(!), but the objective function's minimum value does not change very much. This phenomena shows up in the least squares solution as wide confidence intervals for the coefficients, since the off-diagonal elements in :math:`\mathbf{X'X}` will be large. This has important consequences when you are trying to learn about your process from this model: you have to use caution. A model with low or uncorrelated variables is well-supported by the data, and cannot be arbitrarily rotated.
+The plane will rotate around the axial, dashed line if we make small changes in the raw data. At each new rotation we will get very different values of :math:`b_1` and :math:`b_2`, even changing in sign(!), but the objective function's minimum value does not change very much. This phenomenon shows up in the least squares solution as wide confidence intervals for the coefficients, since strongly correlated columns make :math:`\mathbf{X'X}` nearly singular, so the entries of :math:`\left(\mathbf{X'X}\right)^{-1}`, which set the width of the confidence intervals, are large. This has important consequences when you are trying to learn about your process from this model: you have to use caution. A model with low or uncorrelated variables is well-supported by the data, and cannot be arbitrarily rotated.
 
 The common "solution" to this problem of collinearity is to revert to variable selection. In the above example the modeller would select either :math:`x_1` or :math:`x_2`. In general, the modeller must select a subset of uncorrelated columns from the :math:`K` columns in |X| rather than using the full matrix. When :math:`K` is large, then this becomes a large computational burden. Further, it is not clear what the trade-offs are, and how many columns should be in the subset. When is a correlation too large to be problematic?
 
@@ -62,7 +62,7 @@ This has a number of advantages:
 
 #.	These |T| scores can be calculated even if there are missing data in |X|.
 
-#.	We have reduced the assumption of errors in |X|, since :math:`\widehat{\mathbf{X}} = \mathbf{TP' + E}`. We have replaced it with the assumption that there is no error in |T|, a more realistic assumption, since PCA separates the noise from the systematic variation in |X|. The :math:`\mathbf{T}\text{'s}` are expected to have much less noise than the  :math:`\mathbf{X}\text{'s}`.
+#.	We have relaxed the assumption that |X| is free of error, since :math:`\mathbf{X} = \mathbf{TP' + E}`: the regression uses only |T|, and the noise is left in :math:`\mathbf{E}`. We have replaced it with the assumption that there is no error in |T|, a more realistic assumption, since PCA separates the noise from the systematic variation in |X|. The :math:`\mathbf{T}\text{'s}` are expected to have much less noise than the  :math:`\mathbf{X}\text{'s}`.
 
 #.	The relationship of each score column in |T| to vector |y| can be interpreted independently of each other.
 
