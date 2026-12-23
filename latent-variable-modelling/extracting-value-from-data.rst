@@ -155,7 +155,7 @@ Issues faced with engineering data
 
 **Lack of independence**
 
-	The lack of independence is a big factor in modern data sets - it is problematic for example with MLR where the :math:`\mathbf{X}'\mathbf{X}` becomes singular as the data become more dependent. Sometimes we can make our data more independent by selecting a reduced number of columns, but this requires good knowledge of the system being investigated, is time-consuming, and we risk omitting important variables.
+	The lack of independence is a big factor in modern data sets - it is problematic for example with MLR where the :math:`\mathbf{X}'\mathbf{X}` becomes ill-conditioned as the columns become more dependent, and singular when one column is an exact linear combination of the others. Sometimes we can make our data more independent by selecting a reduced number of columns, but this requires good knowledge of the system being investigated, is time-consuming, and we risk omitting important variables.
 
 **Low signal to noise ratio**
 

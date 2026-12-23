@@ -105,7 +105,7 @@ Summary of steps to build and investigate a linear model
 		fig.add_hline(y=0, line_color="red")
 		fig.show()
 
-#.	Plot the residuals against the fitted-values. By definition of the least-squares model, the covariance between the residuals and the fitted values is zero. You can verify that :math:`e^T\hat{y} = \sum_i^n{e_i\hat{y}_i} = 0`. A fan-shape to the residuals indicates the residual variance is not constant over the range of data: you will have to use weighted least squares to counteract that. It is better to use :ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since the actual residuals can show non-constant variance even though the errors have constant variance.
+#.	Plot the residuals against the fitted-values. By definition of the least-squares model, the covariance between the residuals and the fitted values is zero. You can verify that :math:`e^T\hat{y} = \sum_i^n{e_i\hat{y}_i} = 0`. A fan-shape to the residuals indicates the residual variance is not constant over the range of data: if the fan shape is pronounced, use weighted least squares or a transformation of the |y| variable to counteract that (see the section on :ref:`non-constant error variance <LS-non-constant-error-variance>`). It is better to use :ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since the actual residuals can show non-constant variance even though the errors have constant variance.
 
 	.. That last line was from Fox's notes; cross reference it still
 
@@ -149,8 +149,9 @@ Summary of steps to build and investigate a linear model
 A worked example of the workflow in Python
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The steps above describe a general workflow that applies to any data analysis project, not just
-least squares. We illustrate the early steps of that workflow on the
+A data analysis project usually follows six steps: define the objective, get the data, explore,
+clean, calculate and communicate. The steps above, which are specific to least squares, belong to
+the calculation step. We illustrate the six steps, up to the point where a model is fitted, on the
 `blender efficiency <https://openmv.net/info/blender-efficiency>`_ data set, which records the
 result of designed experiments where four factors were varied to study blending efficiency:
 ``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, and ``BlendingTime``.

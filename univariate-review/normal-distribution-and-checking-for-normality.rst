@@ -12,7 +12,7 @@ Central limit theorem
 
 The :index:`Central limit theorem` plays an important role in the theory of probability and in the derivation of the normal distribution. We don't prove this theorem here, but we only use the result that:
 
-	The average of a sequence of values *from any distribution* will approach the normal distribution, provided the original distribution has finite variance.
+	Take :math:`n` independent values *from any one distribution* that has a finite variance, and calculate their average. If this is repeated many times, the averages follow a distribution that comes closer to the normal distribution as :math:`n` increases, whatever the shape of the original distribution.
 
 The condition of finite variance is true for almost all systems of practical interest.
 
@@ -20,7 +20,7 @@ The condition of finite variance is true for almost all systems of practical int
 	:alt:	../figures/univariate/CLT-derivation.svg
 	:align: center
 
-The critical requirement for the central limit theorem to be true is that the samples used to compute that average are independent of each other. The average produced from such samples will be more nearly normal though. Note: we **do not** require the original data to be normally distributed. This is a common misconception though.
+The critical requirement for the central limit theorem to be true is that the samples used to compute that average are independent of each other. Note: we **do not** require the original data to be normally distributed. This is a common misconception though.
 
 Imagine a case where we are throwing dice. The distributions, shown below, are obtained when we throw a die :math:`M` times and we plot the distribution of the *average* of these :math:`M` throws.
 
@@ -58,14 +58,14 @@ As one sees from the above figures, the distribution from these averages quickly
 	    )
 	fig.show()
 
-What is the engineering significance of this averaging process (which is really just a weighted sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or particle size. We can conceptually imagine that the bulk property measured is the combination of the same property, measured on smaller and smaller components. Even if the value measured on the smaller component is not normally distributed, the bulk property will be as if it came from a normal distribution.
+What is the engineering significance of this averaging process (which is really just a weighted sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or particle size. We can conceptually imagine that the bulk property measured is the combination of the same property, measured on smaller and smaller components. When a bulk property is the sum or average of the same property over many small, independent parts, its distribution tends to the normal distribution, even if the distribution for one part is not normal. Density is such a property.
 
 Independence
 ~~~~~~~~~~~~~~~~~~~~~
 
 The assumption of :index:`independence` is widely used in statistical work and is a condition for using the central limit theorem.
 
-.. note:: The assumption of independence means that the samples we have in front of us are *randomly taken* from a population. If two samples are independent, there is no possible relationship between them.
+.. note:: Two observations are independent when knowing the value of one tells us nothing about the value of the other. Taking the samples *at random* from the population is the usual way to make this true.
 
 We frequently violate this assumption of independence in engineering applications. Think about these examples for a while:
 
@@ -97,11 +97,11 @@ We frequently violate this assumption of independence in engineering application
 		-	The probability that both system A and fail at the same time: :math:`p(\text{both A and B fail}) = \frac{1}{100} \cdot \frac{3}{1000} = 3 \times 10^{-5}`, but only if system A and B are totally independent.
 		-	For the previous question, what does it mean for system A to be totally independent of system B?
 
-				It means the 2 systems must be installed in parallel, so that there is no interaction between them at all.
+				It means that the failure of system A tells us nothing about whether system B will fail: the two share no common cause of failure, such as the same fouling service, power supply, maintenance procedure or manufacturing defect.
 
 		-	How would the probability of both A and B failing simultaneously change if A and B were not independent?
 
-				The probability of both failing simultaneously will increase.
+				If a common cause can fail both systems, the probability of both failing simultaneously is higher than :math:`3 \times 10^{-5}`; it can be as high as 3/1000.
 
 .. See Hodges and Lehmann (1970): there is a whole Chapter devoted to it.
 
@@ -125,7 +125,7 @@ Formal definition for the normal distribution
 
 -	:math:`x` is the variable of interest
 
--	:math:`p(x)` is the probability of obtaining that value of :math:`x`
+-	:math:`p(x)` is the probability density at :math:`x`; the probability that :math:`x` lies in an interval is the area under :math:`p(x)` over that interval
 
 -	:math:`\mu` is the population average for the distribution (first parameter)
 
@@ -291,7 +291,7 @@ Now the **inverse cumulative distribution** is used when we know the area, but w
 
 On to checking for normality. We start by first constructing some quantities that we would expect for truly normally distributed data. Secondly, we construct the same quantities for the actual data. A plot of these 2 quantities against each other will reveal if the data are normal, or not.
 
-#.	Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest to largest. The first data point should be the :math:`(1/N \times 100)` quantile, the next data point is the :math:`(2/N \times 100)` quantile, the middle, sorted data point is the 50th quantile, :math:`(1/2 \times 100)`, and the last, sorted data point is the :math:`(N/N \times 100)` quantile.
+#.	Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest to largest. The first data point should be the :math:`(1/N \times 100)` percentile, the next data point is the :math:`(2/N \times 100)` percentile, the middle, sorted data point is the 50th percentile, :math:`(1/2 \times 100)`, and the last, sorted data point is the :math:`(N/N \times 100)` percentile.
 
 	The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on the standardized scale of 0.0 (we can verify that by using ``norm.ppf(0.5)``). By definition, 50% of the data should lie below this mid point. The first data point will be at ``norm.ppf(1/N)``, the second at ``norm.ppf(2/N)``, the middle data point at ``norm.ppf(0.5)``, and so on. In general, the :math:`i^\text{th}` sorted point should be at ``norm.ppf((i-0.5)/N)``, for values of :math:`i = 1, 2, \ldots, N`. We subtract off 0.5 by convention to account for the fact that ``norm.ppf(1.0) = inf``. So we construct this vector of theoretically expected quantities from the inverse cumulative distribution function.
 
@@ -441,7 +441,7 @@ Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`.
 
 #.	The estimated population variance is :math:`s^2 =\displaystyle  \frac{1}{n-1}\sum_i^{i=n}{(x_i - \overline{x})^2}\qquad` (we also :ref:`saw this before <univariate_calculate_variance>`)
 
-#.	This is new: the estimated mean, :math:`\overline{x}`, is a value that is also normally distributed with mean of :math:`\mu` and variance of :math:`\sigma^2/n`, with only one requirement: this result holds only if each of the :math:`x_i` values are independent of each other.
+#.	This is new: the estimated mean, :math:`\overline{x}`, is a value that is also normally distributed with mean of :math:`\mu` and variance of :math:`\sigma^2/n`. This requires the :math:`x_i` values to be independent of each other. The result is exact when the :math:`x_i` come from a normal distribution, and an approximation that improves as :math:`n` increases when they do not.
 
 	Mathematically we write: :math:`\displaystyle \overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n\right)`.
 
@@ -500,6 +500,6 @@ Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`.
 
 	Notice that the lower and upper bound are a function of the known sample mean, :math:`\overline{x}`, the values for :math:`c_n` which we chose, the known sample size, :math:`n`, and the unknown population standard deviation, :math:`\sigma`.
 
-	So to estimate our bounds we must know the value of this population standard deviation. This is not very likely, (I can't think of any practical cases where we know the population standard deviation, but not the population mean, which is the quantity we are constructing this range for), however there is a hypothetical example in :ref:`the next section <univariate_confidence_interval_t_distribution>` to illustrate the calculations.
+	So to estimate our bounds we must know the value of this population standard deviation. This is uncommon: it happens when a long history of data fixes the standard deviation, as in the :ref:`external estimate of spread <univariate-external-internal-spread>` used later in the chapter. There is also a hypothetical example in :ref:`the next section <univariate_confidence_interval_t_distribution>` to illustrate the calculations.
 
 	The :math:`t`-distribution is required to remove this impractical requirement of knowing the population standard deviation.

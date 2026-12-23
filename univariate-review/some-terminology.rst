@@ -48,7 +48,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 **Statistic**
 
-	A :index:`statistic` is an estimate of a population parameter.
+	A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic that is used to estimate a population parameter is called an estimate of that parameter.
 
 **Mean (location)**
 
@@ -97,7 +97,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 **Degrees of freedom**
 
-	The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that the sum of the deviations around :math:`\overline{x}` must add up to zero. This constraint is from the definition of the mean. However, if we knew what the sample mean was without having to estimate it, then we could subtract each :math:`x_i` from that value, and our degrees of freedom would be :math:`n`.
+	The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that the sum of the deviations around :math:`\overline{x}` must add up to zero. This constraint is from the definition of the mean. However, if we knew the population mean, :math:`\mu`, without having to estimate it from the sample, then we could subtract :math:`\mu` from each :math:`x_i`, and our degrees of freedom would be :math:`n`.
 
 **Outliers**
 
@@ -116,7 +116,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 **Median (robust measure of location)**
 
-	The :index:`median` is an alternative measure of :index:`location`. It is a sample statistic, not a population statistic, and is computed by sorting the data and taking the middle value (or average of the middle 2 values, for even :math:`n`). It is also called a robust statistic, because it is insensitive (robust) to outliers in the data.
+	The :index:`median` is an alternative measure of :index:`location`. The sample median is computed by sorting the data and taking the middle value (or the average of the middle 2 values, for even :math:`n`); it estimates the population median, the value below which half of the distribution lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the data.
 
 	.. note::
 

@@ -148,7 +148,7 @@ Non-constant error variance
 
 It is common in many situations that the variability in |y| increases or decreases as |y| is increased (e.g. certain properties are more consistently measured at low levels than at high levels). Similarly, variability in |y| increases or decreases as |x| is increased (e.g. as temperature, |x|, increases the variability of a particular |y| increases).
 
-Violating the assumption of constant error variance (i.e. having :index:`non-constant error variance`) increases the :index:`standard error`, :math:`S_E`, undermining the estimates of the confidence intervals, and other analyses that depend on the standard error. Fortunately, it is only problematic if the non-constant variance is extreme, so we can tolerate minor violations of this assumption.
+When the assumption of constant error variance is violated (i.e. having :index:`non-constant error variance`), the :index:`standard error`, :math:`S_E`, is only an average of the differing variances. The formulas for the confidence intervals of the coefficients and for the prediction interval, which depend on the standard error, then no longer hold: the intervals can be too narrow or too wide. The coefficient estimates themselves remain unbiased. Fortunately, it is only problematic if the non-constant variance is extreme, so we can tolerate minor violations of this assumption.
 
 To detect this problem you should plot:
 
@@ -164,7 +164,7 @@ This problem reveals itself by showing a fan shape across the plot; an example i
 	:width: 900px
 	:alt: Fan-shaped residuals indicating non-constant error variance
 
-To counteract this problem one can use :index:`weighted least squares <pair: weighted least squares; WLS>`, with smaller weights on the high-variance observations. Weighted least squares minimizes :math:`f(\mathrm{b}) = \sum_i^n{w_ie_i^2}`, with a different weight :math:`w_i` for each error term; choosing each weight inversely proportional to the error variance of that observation, :math:`w_i \propto 1/\sigma_i^2`, gives every observation the same influence on the fit. More on this topic can be found in the book by Draper and Smith (p 224 to 229, 3rd edition).
+To counteract this problem one can use :index:`weighted least squares <pair: weighted least squares; WLS>`, with smaller weights on the high-variance observations. Weighted least squares minimizes :math:`f(\mathrm{b}) = \sum_i^n{w_ie_i^2}`, with a different weight :math:`w_i` for each error term; choosing each weight inversely proportional to the error variance of that observation, :math:`w_i \propto 1/\sigma_i^2`, gives every weighted error term the same variance, so the constant-variance assumption holds for the weighted problem, and the noisier observations count for less. More on this topic can be found in the book by Draper and Smith (p 224 to 229, 3rd edition).
 
 .. _LS-autocorrelation-test:
 
@@ -193,7 +193,7 @@ If you suspect that there may be lack of independence, use plots of the residual
 
 One way around the autocorrelation is to subsample - use only every :math:`k^\text{th}` sample, where :math:`k` is a certain number of gaps between the points. How do we know how many gaps to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
 
-Here are some examples of the autocorrelation plot: in the first case you would have to leave at least 16 samples between each sub-sample, while the second and third cases require a gap of 1 sample, i.e. use only every second data point.
+Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the first case you would have to leave at least 16 samples between each sub-sample, while the second and third cases require a gap of 1 sample, i.e. use only every second data point. The number of significant lags is a lower bound on the gap. The significance band narrows as more observations are used, so a longer series from the same process shows more significant lags; the aim is a gap at which the autocorrelation is close to zero.
 
 .. image:: ../figures/least-squares/demonstrate-autocorrelation.png
 	:width: 900px
@@ -310,8 +310,11 @@ model:
 
 The p-value from the first regression is not interpretable: its derivation assumed independent
 errors, and the Durbin-Watson statistic shows that assumption fails here. Differencing the series
-is one way to restore independence for a random-walk-like signal; the subsampling approach
-:ref:`described in this section <LS-autocorrelation-test>` is another.
+is the way to restore independence for a random-walk-like signal. The subsampling approach
+:ref:`described in this section <LS-autocorrelation-test>` helps only when the autocorrelation
+dies out after a number of lags. For a random walk it does not: every :math:`k^\text{th}` value of a
+random walk is again a random walk, so the subsampled series are as strongly autocorrelated as the
+original ones.
 
 .. _LS-model-linearity:
 
@@ -340,7 +343,7 @@ In other instances we may know from first-principles theory, or some other means
 
 	*	There are plenty of other examples, some classic cases being the non-linear models that arise during reactor design and biological growth rate models. With some ingenuity (taking logs, inverting the equation), these can often be simplified into linear models.
 
-	*	Some cases cannot be linearized and are best estimated by non-linear least squares methods. However, a make-shift approach which works quite well for simple cases is to perform a grid search. For example imagine the equation to fit is :math:`y = \beta_1\left(1-e^{-\beta_2 x} \right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of trial values :math:`\beta_1 = [10, 20, 30, 40, 50]` and :math:`\beta_2 = [0.0, 0.2, 0.4, 0.8]`. Build up a grid for each combination of :math:`\beta_1` and :math:`\beta_2` and calculate the sum of squares objective function for each point in the grid. By trial-and-error you can converge to an approximate value of :math:`\beta_1` and :math:`\beta_2` that best fit the data. You can then calculate :math:`S_E`, but not the confidence intervals for :math:`\beta_1` and :math:`\beta_2`.
+	*	Some cases cannot be linearized and are best estimated by non-linear least squares methods. However, a make-shift approach which works quite well for simple cases is to perform a grid search. For example imagine the equation to fit is :math:`y = \beta_1\left(1-e^{-\beta_2 x} \right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of trial values :math:`\beta_1 = [10, 20, 30, 40, 50]` and :math:`\beta_2 = [0.0, 0.2, 0.4, 0.8]`. Build up a grid for each combination of :math:`\beta_1` and :math:`\beta_2` and calculate the sum of squares objective function for each point in the grid. By trial-and-error you can converge to an approximate value of :math:`\beta_1` and :math:`\beta_2` that best fit the data. You can then calculate :math:`S_E`. The confidence interval formulas for a linear model do not apply to :math:`\beta_1` and :math:`\beta_2`, but the grid points whose sum of squares is close to the minimum show roughly how well each parameter is determined.
 
 Before launching into various :index:`transformations` or non-linear least squares models, bear in mind that the linear model may be useful over the region of interest. In the figure we might only be concerned with using the model over the region shown, even though the system under observation is known to behave non-linearly over a wider region of operation.
 

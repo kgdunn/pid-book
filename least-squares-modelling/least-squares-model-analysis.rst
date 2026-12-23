@@ -121,8 +121,8 @@ Do the following in the space below:
 
 From this exercise we learn that:
 
--	The null model (:math:`y_i = e_i`) has ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 0`.
--	Models where the fit is perfect have a ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 1`. This number is called :math:`R^2`, and we will see why it is called that next.
+-	The null model (:math:`y_i = e_i`) has ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 0` when :math:`b_1` is exactly zero. For measured noise the fitted slope is small but not exactly zero, so the ratio is small but not zero, about :math:`(k-1)/(n-1)` on average, and :math:`F_0` averages about 1.
+-	Models where the fit is perfect have :math:`\text{RSS} = 0`, so the ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 1` and :math:`F_0` grows without bound. This ratio is called :math:`R^2`, and we will see why it is called that next.
 
 
 .. The variance breakdown: algebraically
@@ -505,7 +505,7 @@ Confidence intervals for the model coefficients |b0| and |b1|
 
 Up to this point we have made no assumptions about the data. In fact we can calculate the model estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the data. It is only when we need additional information such as :index:`confidence intervals <pair: confidence interval; least squares>` for the coefficients and prediction error estimates that we must make assumptions.
 
-Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a reaction rate (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the reaction rate as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case it is doubtful whether the reaction rate is of practical significance. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
+Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a reaction rate (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the reaction rate as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case the reaction rate is known so imprecisely, anywhere from 0.13 to 1.49 :math:`\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is required. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
 
 We first take a look at some assumptions in least squares modelling, then return to deriving the confidence interval.
 
@@ -553,7 +553,7 @@ Furthermore, our derivation for the confidence intervals of |b0| and |b1| requir
 
 .. note:: Derivation of the model's coefficients do not require these assumptions, only the derivation of the coefficient's confidence intervals require this.
 
-Also, if we want to interpret the model's :math:`S_E` as the estimated standard deviation of the residuals, then it helps if the residuals are normally distributed.
+Also, to read the model's :math:`S_E` as "about 95% of the errors lie within :math:`\pm 2 S_E`", the errors must be normally distributed. As the estimated standard deviation of the errors, :math:`S_E` needs constant error variance, but not normality.
 
 .. _LS-CI-for-model-parameters:
 
@@ -811,7 +811,7 @@ The derivation for the :index:`prediction interval` is similar to that for |b1|.
         \mathcal{V}\{y_*\} &= \mathcal{V}\{\overline{\mathrm{y}}\} + \mathcal{V}\{b_1(x_* - \overline{\mathrm{x}})\} + 2 \text{Cov}\{\overline{\mathrm{y}}, b_1(x_* - \overline{\mathrm{x}})\} \\
         \mathcal{V}\{y_*\} &= \dfrac{S_E^2}{n} + (x_* - \overline{\mathrm{x}})^2 S_E^2(b_1) + 0
 
-You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the average predicted value of |y|. In other words, it is the variance we expect if we repeatedly brought in observations at :math:`x_*`. The prediction error of an individual observation, :math:`x_i`, and its corresponding prediction, :math:`\hat{y}_i`, is inflated slightly further:
+You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at :math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation at :math:`x_i` also carries its own error, of variance :math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:
 
 :math:`\mathcal{V}\{\hat{y}_i\} = S_E^2\left(1 + \dfrac{1}{n} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)`, where :math:`j` is the index for all points used to build the least squares model.
 
@@ -895,7 +895,7 @@ Make sure you can calculate the following values using the equations developed s
 	- The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of freedom.
 	- Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = 1.12475`.
 	- Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.11791`.
-	- The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`; the value that we compare to the :math:`t`-statistic and used to create the confidence interval).
+	- The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
 	- The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again).
 	- The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
 	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
@@ -961,7 +961,7 @@ As for the first output, we can see at a glance:
 	- The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of freedom. The summary output table does not show the standard error, but you can get it from ``np.sqrt(results.scale)``, where ``results`` is the Python object from fitting the linear model.
 	- Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = 1.1247`, which is reported directly in the table.
 	- Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`, which is reported directly in the table.
-	- The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`; the value that we compare to the :math:`t`-statistic and used to create the confidence interval).
+	- The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
 	- The :math:`z`-value for the |b1| term is 4.241 (see the above comment again).
 	- The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
 	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you desire, for example, the 99% confidence interval, you can adjust the code: ``print(results.summary(alpha=1-0.99))``
