@@ -33,14 +33,10 @@ the end of this section.
 
 The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal
 thickness and width of the wooden board, in inches), taken at six locations around the edge. Here is
-a sample of the measurements and a summary of the first 100 boards (code in Python and R
-respectively):
+a sample of the measurements and a summary of the first 100 boards:
 
 .. literalinclude:: /data-visualization/gists/board-thickness-boxplot.py
 	:language: python
-
-.. literalinclude:: /data-visualization/gists/board-thickness-boxplot.R
-	:language: r
 
 .. _visualization_boxplot_example:
 

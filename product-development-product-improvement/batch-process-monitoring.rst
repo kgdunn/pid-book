@@ -7,16 +7,18 @@ Batch process monitoring and improvement
 	single: batch process monitoring
 	pair: batch processes; applications
 
-A batch makes its product in a fixed time and is then emptied, so what it leaves behind is not a
+A batch makes its product over one run of finite length and is then emptied, so what it leaves
+behind is not a
 row of numbers but a table: every recorded tag, at every sample of the batch. Stack the tables of
 many batches and the data set is a three-way array of batches by tags by time.
 
 Every model of the trajectories in this section reaches that array the same way. The table of one batch is flattened
 into a single long row, so the array becomes an ordinary matrix with one row per batch and one
 column per (tag, time) pair, and the tools of the preceding sections apply to it unchanged. This is
-batchwise unfolding, set out for PCA by `Nomikos and MacGregor (1994)
+batchwise unfolding, the multi-way PCA of Wold, Geladi, Esbensen and Öhman (1987), which `Nomikos
+and MacGregor (1994)
 <https://literature.learnche.org/item/30/monitoring-batch-processes-using-multiway-principal-component-analysis>`_
-and carried to PLS in their `multi-way partial least squares paper
+applied to batch monitoring and carried to PLS in their `multi-way partial least squares paper
 <https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-batch-processes>`_
 the following year. A component is then a weight on every (tag, time) cell, which says both which
 tags matter and when in the batch they matter. `Westerhuis, Kourti and MacGregor (1999)
@@ -60,18 +62,18 @@ answer the previous model could not give.
    |                  | five quality attributes  | part of a batch, and whether a   | trajectories do not drive  |
    |                  |                          | running batch is departing       |                            |
    +------------------+--------------------------+----------------------------------+----------------------------+
-   | FMC dryer        | Eleven charge-chemistry  | Which of the three input blocks  | A cause in none of the     |
-   |                  | measurements, nine       | a quality problem came from      | three input blocks         |
-   |                  | operating conditions,    |                                  |                            |
-   |                  | eleven trajectories and  |                                  |                            |
+   | FMC dryer        | Eleven charge-chemistry  | In which of the three input      | A cause in none of the     |
+   |                  | measurements, nine       | blocks a batch is unusual, and   | three input blocks         |
+   |                  | operating conditions,    | how much each block has to do    |                            |
+   |                  | eleven trajectories and  | with quality                     |                            |
    |                  | eight quality attributes |                                  |                            |
    +------------------+--------------------------+----------------------------------+----------------------------+
 
 Read the last column. A model is silent about whatever it was not given, and that silence is not
-visible from inside the model. Four of the DuPont batches made poor product and sit among
-the normal batches on both statistics the ten trajectories support. The
-:ref:`first case study <APPS_batch_case_dupont>` ends on that point: the condition of a batch has
-to be observable through the measurements before any model of them can report on it.
+visible from inside the model. Three DuPont batches with poor product, and a fourth at the quality
+limit, sit among the normal batches on both statistics the ten trajectories support. The :ref:`first
+case study <APPS_batch_case_dupont>` ends on that point: the condition of a batch has to be
+observable through the measurements before any model of them can report on it.
 
 Adding a block is therefore a measurement decision before it is a modelling one. It also costs
 something: in the :ref:`third case study <APPS_batch_case_fmc>` the chemistry block keeps under a
@@ -108,14 +110,15 @@ detects a fault of a given size is assessed by `Ramaker and co-workers (2006)
 Two decisions taken before the model
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The first is alignment. Unfolding assumes that sample :math:`k` means the same stage of the batch
-in every row, so the batches have to be put on one time axis before any of this. Batches that run to different lengths are aligned
-within each phase against a maturity variable, a measured quantity that rises steadily through
-that phase, as the :ref:`third case study <APPS_batch_case_fmc>` does with the collector level and
-the dryer temperature. `González-Martínez, Ferrer and Westerhuis (2011)
+The first is alignment. Unfolding assumes that sample :math:`k` means the same stage of the batch in
+every row, so the batches have to be put on one time axis before any of this. Batches that run to
+different lengths are aligned within each phase against a maturity variable, a measured quantity
+that moves in one direction through that phase and, taken as a fraction of its own range where the
+batches differ, starts and ends at the same value in every batch, as the :ref:`third case study
+<APPS_batch_case_fmc>` does with the collector level and the dryer temperature. Kassidas, MacGregor and Taylor (1998) introduced dynamic time warping for batch data,
+which aligns the raw trajectories instead, and `González-Martínez, Ferrer and Westerhuis (2011)
 <https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-for-on-line-multivariate-statistical-process-control-using-dynamic-time-warping>`_
-set out dynamic time warping, which aligns the raw trajectories instead, and does so for a batch
-that is still running.
+adapt it to a batch that is still running.
 
 Alignment discards the durations, so a process where the duration itself carries information keeps
 it as a column, which is what the eleventh trajectory of the batch dryer does.
@@ -144,12 +147,12 @@ what shape to run. `Duchesne and MacGregor (2000)
 <https://literature.learnche.org/item/92/multivariate-analysis-and-optimization-of-process-variable-trajectories-for-batch-processes>`_
 optimize the trajectories themselves this way, and `Flores-Cerrillo and MacGregor (2004)
 <https://literature.learnche.org/item/39/control-of-batch-product-quality-by-trajectory-manipulation-using-latent-variable-models>`_
-adjust a running batch to hit a quality target, a mid-course correction, while their
+recompute the remaining trajectories of a running batch so that it reaches a quality target (control
+by trajectory manipulation, which generalises the single mid-course correction), while their
 `batch-to-batch paper
 <https://literature.learnche.org/item/163/multivariate-monitoring-of-batch-processes-using-batch-to-batch-information>`_
 carries information from one batch to the next, for a process that repeats the same recipe. The
-:ref:`second case study <APPS_batch_case_sbr_online>` watches a running batch without adjusting
-it.
+:ref:`second case study <APPS_batch_case_sbr_online>` watches a running batch without adjusting it.
 
 Estimating the scores of a batch observed so far is a
 :ref:`missing-data problem <APPS_batch_missing_data>`.
@@ -184,6 +187,8 @@ References
 
 Foundational multiway PCA / PLS for batches
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Svante Wold, Paul Geladi, Kim Esbensen and Jerker Öhman, "Multi-way principal components- and PLS-analysis", *Journal of Chemometrics*, **1**, 41-56, 1987.
 
 * Paul Nomikos and John F. MacGregor, "`Monitoring batch processes using multiway principal component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-multiway-principal-component-analysis>`_", *AIChE Journal*, **40**, 1361-1375, 1994.
 
@@ -222,6 +227,8 @@ Performance, alignment, and spectroscopy
 * Stephen P. Gurden, Johan A. Westerhuis and Age K. Smilde, "`Monitoring of batch processes using spectroscopy <https://literature.learnche.org/item/140/monitoring-of-batch-processes-using-spectroscopy>`_", *AIChE Journal*, **48**, 2283-2297, 2002.
 
 * Henk-Jan Ramaker, Eric N. M. Van Sprang, Johan A. Westerhuis, Stephen P. Gurden, Age K. Smilde and Frank H. Van Der Meulen, "`Performance assessment and improvement of control charts for statistical batch process monitoring <https://literature.learnche.org/item/164/performance-assessment-and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`_", *Statistica Neerlandica*, **60**, 339-360, 2006.
+
+* Athanassios Kassidas, John F. MacGregor and Paul A. Taylor, "Synchronization of batch trajectories using dynamic time warping", *AIChE Journal*, **44**, 864-875, 1998.
 
 * José M. González-Martínez, Alberto J. Ferrer and Johan A. Westerhuis, "`Real-time synchronization of batch trajectories for on-line multivariate statistical process control using Dynamic Time Warping <https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-for-on-line-multivariate-statistical-process-control-using-dynamic-time-warping>`_", *Chemometrics and Intelligent Laboratory Systems*, **105**, 195-206, 2011.
 

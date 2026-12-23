@@ -74,6 +74,7 @@
   const normalise = (text) =>
     text
       .replace(/\s+/g, " ")
+      .replace(/\[\s+/g, "[")
       .replace(/(^|[^\w.])-(0(?:\.0+)?)(?![\d.])/g, "$1$2")
       .trim();
 

@@ -111,7 +111,7 @@ what it needs and reuses variables from the blocks before it, so paste them in o
 
 	current = {"hold_temp": 30.0, "shift_day": 2.75, "pH": 7.1, "feed_rate": 0.055}
 	reps = np.array([run_batch(config, **current, random_state=s) for s in range(20)])
-	print(f"{reps.mean():#.4g} {reps.std(ddof=1):#.4g}")   # 7.477 0.2308, a CV of 3.1%
+	print(f"{reps.mean():#.4g} {reps.std(ddof=1):#.4g}")   # 7.477 0.2308
 
 Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of
 0.2308 g/L, a coefficient of variation of 3.1%. That is the noise every effect below is
@@ -161,18 +161,20 @@ parallel runs.
 Building the campaign
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-keep-mirror-pairs-in-one-block:
+
 .. code-block:: python
 
 	design = generate_omars(factors, n_runs=27, model="full_second_order", random_state=42)
 	coded = design.design[names].to_numpy(float)
 	print(design.metadata["model_rank"], design.metadata["expected_error_df"])   # 15 12
 
-The 27 runs are thirteen half-rows, their thirteen mirror images, and one centre run. The two
+The 27 runs are thirteen half-rows, their thirteen sign-flipped copies, and one centre run. The two
 parallel runs are weeks apart, so anything that differs between them, a new lot of feed medium
 in this study, moves the titer of every batch in the second parallel run. Each parallel run is
 therefore a *block*, a group of runs that share conditions the study does not control, and the
 design is run in two blocks. The shift between them must not be confused with a factor effect,
-and a foldover makes that easy to arrange: keep each half-row with its mirror image in the same
+and a foldover makes that easy to arrange: keep each half-row with its sign-flipped copy in the same
 block, and every main effect sums to zero within each block, whichever way the pairs are divided.
 
 .. code-block:: python
@@ -186,7 +188,8 @@ block, and every main effect sums to zero within each block, whichever way the p
 	    j = next(k for k in rows if k not in seen and k != i and np.allclose(coded[k], -coded[i]))
 	    pairs.append((i, j))
 	    seen.update((i, j))
-	print(len(pairs), int(is_centre.sum()))   # 13 mirror pairs, 1 centre run
+	# The number of foldover pairs, then of centre runs:
+	print(len(pairs), int(is_centre.sum()))   # 13 1
 
 The second-order columns do not sum to zero within a block, so the split of the thirteen pairs into
 seven and six is chosen to keep the block indicator as nearly uncorrelated with the quadratics and
@@ -258,7 +261,7 @@ with room to spare.
 	fill. The heavy line is the change from the first parallel run to the second, and with it
 	the change of feed-medium lot. The outlined columns, runs 6, 12, 22 and 26, are the centre
 	runs, two in each parallel run and spread through its order. The pair split keeps each
-	mirror pair in one parallel run, which the grid does not show.
+	foldover pair in one parallel run, which the grid does not show.
 
 Running it
 ~~~~~~~~~~~~
@@ -315,7 +318,7 @@ The shift between the parallel runs
 The centre points suggest the second parallel run gave lower titers, but four points on two
 degrees of freedom cannot say so with any confidence. The design as a whole can. A least-squares
 fit of log titer on a parallel-run indicator and the four main effects estimates the shift from
-all thirty runs, and because whole mirror pairs were kept together, the main effects and the
+all thirty runs, and because whole foldover pairs were kept together, the main effects and the
 parallel-run indicator are exactly orthogonal, so neither steals from the other.
 
 .. code-block:: python
@@ -344,6 +347,24 @@ freedom to judge it on. The signal is the same size in both; only the design has
 the degrees of freedom to call it. The shift is subtracted from the second parallel run's
 responses, and the rest of the analysis works on the adjusted values.
 
+This two-step adjustment is an approximation, in two ways. The shift is estimated from a model with
+no second-order terms, and the parallel-run indicator, although orthogonal to the main effects, is
+correlated with those terms (0.22 at most), so the estimate takes up part of them. The adjustment
+also uses one degree of freedom that the fits of the adjusted values do not count. Fitting the
+indicator as a sixteenth term of the full second-order model gives a shift of 0.1340 and 14 degrees
+of freedom for error, one fewer than the :ref:`staged analysis <DOE-omars-study-staged-analysis>`
+below counts at each step. In the one-step fit below, the same five coefficients have intervals that
+exclude zero with the indicator in the model.
+
+.. code-block:: python
+
+	second_order = np.column_stack([C**2] + [C[:, i] * C[:, j]
+	                                         for i, j in itertools.combinations(range(4), 2)])
+	X16 = np.column_stack([X, second_order])      # intercept, indicator, 4 main effects, 10 more
+	b16 = np.linalg.lstsq(X16, plan["log_titer"], rcond=None)[0]
+	print(f"{b16[1]:#.4g} on {len(plan) - X16.shape[1]} df")   # -0.1340 on 14 df
+	print(f"{max(abs(np.corrcoef(second_run, col)[0, 1]) for col in second_order.T):.2f}")   # 0.22
+
 Subtracting one number treats the lot change as the same at every setting. The simulator, with
 every disturbance switched off, shows what it really was at each of the thirty settings:
 
@@ -362,18 +383,21 @@ estimate of 0.1470 is within one standard error of the average of 0.09574, and t
 effect that varies with the settings stays in the residuals of the analysis.
 
 This is the practical reason to build a block into a design rather than to hope a few
-replicates will reveal one afterwards. Keeping each mirror pair within one block is the scheme
+replicates will reveal one afterwards. Keeping each foldover pair within one block is the scheme
 Jones and Nachtsheim (2016) proposed for definitive screening designs, and it makes the blocks
 orthogonal to the main effects. Núñez Ares and Goos (2023), cited in :ref:`the introduction to
 OMARS designs <DOE-omars-designs>`, do not keep every pair together: they arrange the blocks to be
 orthogonal to the main effects and as close as possible to orthogonal to the quadratics and
 interactions, so those effects are estimated more precisely.
 
+.. _DOE-omars-study-staged-analysis:
+
 The staged analysis
 ~~~~~~~~~~~~~~~~~~~~~~
 
 At thirty runs the full second-order model, fifteen terms, can be fitted in one step, with
-fifteen degrees of freedom for error. The :ref:`staged analysis
+fifteen degrees of freedom for error (fourteen once the estimated shift is counted). The
+:ref:`staged analysis
 <DOE-analysing-economical-designs>` takes a route that also works at the sizes where the full
 model cannot be fitted at all, and it pools the inactive terms into the error estimate as it
 goes, which gives it more degrees of freedom to test the second-order terms with.
@@ -484,8 +508,8 @@ feed at 0.070 L/day per litre, and predicts 8.872 g/L there. Two of the three se
 at the edge of the region. The feed rate at its top is what the data say, a strong positive main
 effect with no feed-rate curvature in the selected model. The downshift day reaches its lower edge
 through its interaction with hold temperature, with no downshift-day curvature in the model to stop
-it. A recommendation on a boundary is the model saying it does not know the shape of the response in
-that direction.
+it. A recommendation on a boundary means the fitted model has no turning point in that direction
+inside the region; it does not show that the process has none.
 
 That the selected model has no feed-rate curvature is partly a property of the simulator. From about
 day 4 its culture runs short of substrate:
@@ -619,17 +643,19 @@ model is adequate.
 .. code-block:: python
 
 	rs = plan["log_titer_adj"] - model_matrix(terms, C) @ bs
-	cp_adj = plan.loc[is_cp, "log_titer_adj"]
-	pure = ((cp_adj - cp_adj.mean()) ** 2).sum()
-	df_pe = len(cp_adj) - 1
-	df_lof = len(plan) - len(bs) - df_pe
+	# Centre runs are replicates only within a parallel run: one degree of freedom in each.
+	centre = plan.loc[is_cp].groupby("parallel_run")["log_titer"]
+	pure = sum(((y - y.mean()) ** 2).sum() for _, y in centre)
+	df_pe = is_cp.sum() - centre.ngroups
+	df_lof = len(plan) - len(bs) - 1 - df_pe      # the 1 is the estimated shift
 	F = ((rs @ rs - pure) / df_lof) / (pure / df_pe)
 	p_lof = 1 - stats.f.cdf(F, df_lof, df_pe)
 	print(f"{np.sqrt(pure / df_pe):#.4g} {F:#.4g} on ({df_lof}, {df_pe}) df, p = {p_lof:#.4g}")
-	# 0.04072 6.600 on (22, 3) df, p = 0.07240
+	# 0.04442 5.568 on (22, 2) df, p = 0.1632
 
-The lack-of-fit *F* is 6.600, with a *p*-value of 0.0724: not significant at 5%, on three degrees
-of freedom of pure error, although the model does leave out real effects, as :ref:`the model that
+The lack-of-fit *F* is 5.568, with a *p*-value of 0.1632: not significant at 5%, on two degrees
+of freedom of pure error, one within each parallel run, although the model does leave out real
+effects, as :ref:`the model that
 generated the data <DOE-omars-study-true-model>` lists. A team that wanted this test to be more
 sensitive would run more centre points, or accept, as here, that it is a check rather than a
 verdict.
@@ -655,7 +681,8 @@ fit set against the best second-order approximation of the undisturbed process:
 	b_fit = np.linalg.lstsq(model_matrix(full, C), plan["log_titer_adj"], rcond=None)[0]
 	real = np.abs(b_true[1:]) > 1e-6
 	print(real.sum(), (np.sign(b_fit[1:]) == np.sign(b_true[1:]))[real].sum())   # 10 10
-	print(f"{b_true[6]:#.4g} {b_fit[6]:#.4g}")   # -0.06627 -0.008206, downshift-day quadratic
+	# The downshift-day quadratic: its true value, then the fitted one.
+	print(f"{b_true[6]:#.4g} {b_fit[6]:#.4g}")   # -0.06627 -0.008206
 
 	opt_true = search(lambda z: -float((model_matrix(full, z) @ b_true)[0]), 4)
 	share = lambda x: (truth(x) - truth(np.zeros(4))) / (-best.fun - truth(np.zeros(4)))
@@ -761,7 +788,8 @@ follow the recipe the fitted model recommends, and read the true titer there.
 	  - 100
 	  - 88
 
-* **13 and 17 runs** lose the most in their worst campaign. At 13 runs the feed rate is seldom
+* **13 and 17 runs**, and the 27-run Box-Behnken design, lose the most in their worst campaign. At
+  13 runs the feed rate is seldom
   found, so the median campaign gains nothing, and a campaign that finds only interactions follows
   them to an edge of the region. At 17 runs the feed rate is found, but a design that finds it
   without the hold-temperature curvature sends the hold to an edge of the region.
@@ -774,7 +802,8 @@ follow the recipe the fitted model recommends, and read the true titer there.
   the lower tail but not the median, which the form of the model limits.
 * **Box-Behnken** has the highest median but finds the interaction in 41% of campaigns; missing it
   leaves the hold and the downshift at today's settings, so the median campaign raises only the
-  feed rate, which here does better than moving them.
+  feed rate, which here does better than moving them. Its 10th percentile is the lowest of the
+  three 27-run designs.
 * **Face-centred central composite** is close to the 27-run OMARS design throughout.
 
 The variance factor of the hold-temperature quadratic, the diagonal entry of
@@ -816,8 +845,8 @@ analysis:
   interactions with the downshift day and the feed rate;
 * **correctly declared** no pH main effect;
 * **missed** the downshift-day curvature, which sent the downshift to the edge of the region,
-  the downshift-day by feed-rate interaction, and three smaller terms: the hold-temperature main
-  effect and the curvature in pH and in the feed rate.
+  the downshift-day by feed-rate interaction, and four smaller terms: the hold-temperature and
+  downshift-day main effects and the curvature in pH and in the feed rate.
 
 .. _DOE-omars-study-theory:
 
@@ -825,10 +854,12 @@ How each result traces back to the OMARS properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Each result of this study follows from a property set out in :ref:`OMARS designs
-<DOE-omars-designs>`, and the one miss follows from the model rather than the design. Two
-checks make that concrete: the feed-rate estimate in the one-step, staged and marginal fits, and
-the power to detect the true downshift-day curvature, against the error the analysis measures and
-against the replicate noise alone.
+<DOE-omars-designs>`, and the miss that moved the recipe follows from the model rather than the
+design. Two checks make that concrete: the feed-rate estimate in the one-step, staged and marginal
+fits, and the power of a 5% *F*-test in the one-step fit to detect the true downshift-day
+curvature, against the error the analysis measures and against the replicate noise alone. The
+staged analysis tests the second-order terms differently, at 20% on a pooled error, so this power
+describes the one-step fit and not the procedure that missed the term.
 
 .. code-block:: python
 
@@ -854,8 +885,8 @@ against the replicate noise alone.
 	  - A foldover with one centre run fits the full model from :math:`k^2 + k + 1 = 21` runs;
 	    27 runs is the ``Full df=12`` cell (:ref:`estimability frontier
 	    <DOE-omars-estimability-frontier>`)
-	* - Mirror pairs kept in one block leave the block orthogonal to every main effect
-	  - A run and its mirror image differ only in sign (:ref:`mirror-image pairs
+	* - Foldover pairs kept in one block leave the block orthogonal to every main effect
+	  - The two runs of a foldover pair differ only in sign (:ref:`foldover pairs
 	    <DOE-omars-estimability-frontier>`)
 	* - The feed-rate estimate is the same, 0.1018, in all three fits
 	  - Main effects are orthogonal to every second-order term (:ref:`OMARS designs
@@ -869,10 +900,11 @@ against the replicate noise alone.
 	* - The downshift-day curvature is missed
 	  - Power for a stated effect size (:ref:`nine measures <DOE-omars-metric-choice>`)
 
-The one miss comes from the model, not the design. A second-order model cannot follow the
+The miss that moved the recipe comes from the model, not the design. A second-order model cannot
+follow the
 simulator exactly, so the error the analysis measures, 0.1030 on the log scale, is more than
-three times the replicate noise, 0.03070. That lowers the power to find the downshift-day
-curvature from 0.997 to 0.290.
+three times the replicate noise, 0.03070. That lowers the power of the one-step test to find the
+downshift-day curvature from 0.997 to 0.290.
 
 **Readings**
 

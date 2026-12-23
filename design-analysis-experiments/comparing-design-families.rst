@@ -159,7 +159,8 @@ twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the pra
 and exactly what an efficiency score that normalizes out the number of runs would have hidden.
 
 One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is
-built on an assumption of effect sparsity, not for this saturated eleven-term fit: its design
+built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which
+leaves two residual degrees of freedom: its design
 intent (Jones and Nachtsheim, 2011) is to project onto the few factors that turn out to be active
 and estimate their quadratics cleanly, rather than to test all five quadratics at once on thirteen
 runs. Held to the full model here it is being asked for more than it was built to give; the
@@ -168,6 +169,8 @@ a poor design.
 
 Quality metrics for the four designs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-d-efficiency:
 
 .. list-table:: Quality metrics for the four response-surface designs (five factors).
     :header-rows: 1
@@ -249,6 +252,36 @@ D-optimal design. That ceiling is out of reach for a model with pure-quadratic t
 cube, since the squared columns cannot be made orthogonal to the intercept, which is why even the
 strongest designs here sit near 30 to 40%. (A separate *relative* D-efficiency convention instead
 takes the D-optimal design as 100%, so it is worth checking which one a given package reports.)
+
+A small example shows the two conventions side by side, on three factors of its own: a
+face-centred central composite design with one centre run, and a D-optimal design with the same
+fifteen runs, both for the full quadratic model. With equal run counts, the relative D-efficiency
+of one design against the other is the ratio of their absolute D-efficiencies.
+
+.. code-block:: python
+
+	names3 = list("ABC")
+	factors3 = [Factor(name=c, low=-1, high=1) for c in names3]
+	model3 = "(A + B + C)**2 + I(A**2) + I(B**2) + I(C**2)"   # full quadratic, 10 terms
+
+	def as_frame(result):
+	    return pd.DataFrame(np.asarray(result.design[names3], float), columns=names3)
+
+	ccd3 = as_frame(generate_design(factors3, "ccd", alpha="face_centered", n_center_points=1))
+	dopt3 = as_frame(generate_design(factors3, "d_optimal", budget=len(ccd3), model_type="quadratic",
+	                                 random_state=1))
+	d_eff3 = {label: evaluate_design(d, model=model3, metric="d_efficiency")["d_efficiency"]
+	          for label, d in {"CCD": ccd3, "D-optimal": dopt3}.items()}
+	print({label: f"{value:.1f}%" for label, value in d_eff3.items()})
+	# {'CCD': '44.7%', 'D-optimal': '45.9%'}
+	print(f"CCD relative to the D-optimal design: {100 * d_eff3['CCD'] / d_eff3['D-optimal']:.1f}%")
+	# CCD relative to the D-optimal design: 97.3%
+
+On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches
+the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best
+design that fifteen runs allow for this model. The absolute number compares designs on a fixed
+scale that no quadratic design attains; the relative number says how much a different choice of
+the same number of runs could gain.
 
 The two D rows make this concrete. The **unscaled** D-optimal information
 :math:`|\mathbf{X}^T\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and the
@@ -505,9 +538,13 @@ Let the purpose of the experiment set the priorities.
         low, and insist on a few residual degrees of freedom so that you can actually test
         significance. A saturated design with zero residual degrees of freedom fits its own
         data exactly and leaves *nothing* to estimate :math:`\sigma^2` with: no standard
-        errors, no tests, no power. Favour D-optimality here.
+        errors, no :math:`t`- or :math:`F`-tests, no power. Favour D-optimality here.
 
-    *   **Optimization / response surfaces** (map the surface and find the optimum): lead with
+    *   .. _kg-d-for-estimation-i-for-prediction:
+
+        .. _kg-compare-d-efficiency-only-at-equal-run-counts:
+
+        **Optimization / response surfaces** (map the surface and find the optimum): lead with
         the FDS plot and I-optimality (the average prediction variance over the region), then
         quadratic estimability, then how the design
         behaves when projected onto the subset of factors that turn out to be active. Favour a
@@ -516,9 +553,10 @@ Let the purpose of the experiment set the priorities.
 Two rules of thumb close the loop. First, use **D for estimation and I for prediction**;
 they frequently disagree, so choose by what you will actually do with the model. Second,
 **compare D-efficiency only between designs of the same number of runs**: across
-different run counts it favours the smaller design, so judge larger-versus-smaller on
-the quantities that carry real units: average coefficient variance, prediction variance, power,
-and the number of residual degrees of freedom.
+different run counts it gives the larger design no credit for its extra runs, so a small design
+can score as high as a large one that estimates and predicts more precisely. Judge
+larger-versus-smaller on the quantities that carry real units: average coefficient variance,
+prediction variance, power, and the number of residual degrees of freedom.
 
 Read the whole comparison as an illustration of the process, not as a ranking of the design
 families. The table orders these particular designs on one model and one region; it is not a claim

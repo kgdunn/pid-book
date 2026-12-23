@@ -69,7 +69,7 @@ Default config path is /etc/pid-book/sparklines.conf if it exists,
 otherwise the defaults below. The config is a tiny INI file:
 
     [paths]
-    logs = /var/log/caddy/learnche.org.access.log* /var/log/learnche-archive/access.log*
+    logs = /var/log/caddy/learnche.org.access* /var/log/learnche-archive/access.log*
     output = /var/www/learnche.org/_stats/sparklines.json
     bot_list = /etc/pid-book/bots.txt
 
@@ -108,9 +108,12 @@ LOG = logging.getLogger("build-sparklines")
 DEFAULT_CONFIG = "/etc/pid-book/sparklines.conf"
 
 DEFAULT_LOG_GLOBS = [
-    # Caddy's default per-host log path on Debian/Ubuntu installs (the
-    # post-migration target server).
-    "/var/log/caddy/learnche.org.access.log*",
+    # Caddy's per-host log on the Hetzner server. The pattern must not end
+    # in ".log*": Caddy rolls the file to
+    # learnche.org.access-<timestamp>-size.log.gz, and "access.log*" matches
+    # only the live file, which silently drops every day before the last
+    # roll (about one day of traffic per 50 MiB file).
+    "/var/log/caddy/learnche.org.access*",
     # Current pre-migration server: Apache per-vhost CustomLog path. This
     # is where learnche.org actually logs today; keep it in the default
     # list so a config drift toward the Caddy path does not silently
@@ -228,6 +231,7 @@ def parse_caddy_json(line: str) -> Hit | None:
         {"ts": 1746866243.123,
          "msg": "handled request",
          "request": {
+            "client_ip": "198.51.100.7",         # visitor, with trusted_proxies
             "remote_ip": "203.0.113.5",          # Caddy ≥ 2.7
             "remote_addr": "203.0.113.5:54321",  # older Caddy
             "method": "GET",
@@ -256,7 +260,9 @@ def parse_caddy_json(line: str) -> Hit | None:
     if not isinstance(req, dict):
         return None
 
-    ip = req.get("remote_ip") or ""
+    # client_ip is the visitor once Caddy trusts the Cloudflare ranges;
+    # remote_ip is the immediate peer (a Cloudflare edge address behind the proxy).
+    ip = req.get("client_ip") or req.get("remote_ip") or ""
     if not ip:
         addr = req.get("remote_addr") or ""
         # remote_addr is "ip:port"; rsplit handles IPv6 forms like

@@ -9,6 +9,8 @@ on interactions. :index:`OMARS designs <pair: OMARS design; experiments>` (Ortho
 Aliased Response Surface designs, Núñez Ares and Goos, 2020) fill the range between a DSD and a
 central composite design, for when a few more runs can buy better estimates of the interactions.
 
+.. _kg-omars-design:
+
 The defining property generalises the one that makes the DSD work: the main effects are orthogonal
 to one another *and* to every second-order effect, quadratics and two-factor interactions alike.
 The name records this: **o**\ rthogonal (main effects clean of each other), **m**\ inimally
@@ -28,9 +30,11 @@ added. The :ref:`spectrum below <DOE-design-spectrum>` places them between the D
 classical response surface designs.
 
 Most of the catalogue is foldover designs, built like the DSD by stacking a base matrix on its
-sign-flipped copy. Folding over is sufficient for clean main effects but not necessary: what is
-required is that all odd design moments through order three are zero. The non-foldover members
-therefore have equally clean main effects, and can estimate more two-factor interactions jointly
+sign-flipped copy. Folding over makes the main effects orthogonal to every second-order effect; for
+the main effects to be orthogonal to one another, the columns of the base matrix must be orthogonal
+too. A foldover is not necessary for either property: what is required is that all odd design
+moments through order three are zero. The non-foldover members therefore have main effects with the
+same two properties, and can estimate more two-factor interactions jointly
 than a foldover of the same size (Goos, 2025). Centre runs can be added to any member without
 disturbing these properties.
 
@@ -127,8 +131,8 @@ The full second-order model in :math:`k` factors has an intercept, :math:`k` mai
 
 	p = 1 + 2k + \frac{k(k-1)}{2}
 
-Spending at least :math:`p` runs is enough for factorial, central composite, optimal and
-Box-Behnken designs. For a foldover near the parameter count it is not.
+The central composite and Box-Behnken designs have enough runs that the count derived below does
+not limit them. For a foldover with a run count near :math:`p` it does.
 
 A foldover stacks a half-design :math:`\mathbf{H}` of :math:`h` runs on its own sign-flipped copy,
 then adds a centre run:
@@ -139,12 +143,14 @@ then adds a centre run:
 	\qquad N = 2h + 1
 
 A row of :math:`\mathbf{H}` and its sign-flipped copy are a
-:index:`mirror-image pair <pair: mirror-image pair; experiments>`. This construction is behind
+:index:`foldover pair <pair: foldover pair; experiments>`. This construction is behind
 most of the OMARS catalogue and the :ref:`definitive screening design
 <DOE-definitive-screening-designs>`, where :math:`\mathbf{H}` is a conference matrix.
 
-A mirror-image pair gives *identical* values in every second-order column, since
+A foldover pair gives *identical* values in every second-order column, since
 :math:`(-x_i)^2 = x_i^2` and :math:`(-x_i)(-x_j) = x_i x_j`. Five runs in two factors show it:
+
+.. _kg-mirror-image-pair:
 
 .. code-block:: text
 
@@ -222,6 +228,8 @@ not make the model estimable; and the smallest design that does, at the frontier
 :math:`k(k-1)/2` error degrees of freedom to test it. The four-factor case at nineteen and
 twenty-one runs:
 
+.. _kg-judge-estimability-from-the-rank-of-the-model-matrix:
+
 .. code-block:: python
 
 	import itertools
@@ -253,9 +261,11 @@ eleven intercept and second-order terms, and ``generate_omars`` refuses to build
 model. Judge estimability from the rank of the model matrix, not from the
 determinant of the information matrix.
 
+.. _kg-estimability-frontier:
+
 The frontier is a property of the foldover construction, not of OMARS designs as such. The
 nineteen-run design below, found by computer search, is not a foldover (only six of its eighteen
-non-centre runs form mirror-image pairs), yet its main effects are orthogonal to each other and to
+non-centre runs form foldover pairs), yet its main effects are orthogonal to each other and to
 every second-order column, and it estimates the full model. It visits the middle levels of its
 factors unequally often, which makes it what Goos (2025) calls a *non-uniform-precision* OMARS
 design: its main effects are estimated with different precision.
@@ -366,6 +376,8 @@ report come from ``process_improve``:
 	57                                                                        Full 21
 	62                                                                        Full 26 | BBD
 
+.. _kg-omars-trade-off-table:
+
 .. figure:: ../figures/doe/omars-capability-staircase.png
 	:align: center
 	:width: 640px
@@ -408,8 +420,10 @@ the table:
 		a DSD has :math:`2k+1` runs and lands in ``Satd``. For an odd number the
 		conference-matrix construction needs :math:`2k+3` runs, so the three-, five- and
 		seven-factor DSDs arrive with two spare degrees of freedom and land in ``Quad df=2``.
-		Every Box-Behnken design is past the frontier and so ``Full``, but none is the
-		smallest design that is: at five factors it takes 46 runs where 31 reach ``Full``.
+		Every Box-Behnken design is past the frontier and so ``Full``. With its usual centre
+		runs none is the smallest design that is: at five factors it takes 46 runs where 31
+		reach ``Full``. In three factors the same twelve points with one centre run are a
+		13-run design, which sits on the frontier.
 
 For a single budget the same information is reported in words, with the neighbouring thresholds:
 
@@ -434,9 +448,12 @@ asked for:
 
 	design = generate_omars([Factor(name=c, low=-1, high=1) for c in "ABCD"], random_state=42)
 	print(design.n_runs)                                  # 21
-	print(design.metadata["model_rank"])                  # 15, so the model is estimable
-	print(design.metadata["min_runs_for_model"])          # 21, the frontier
-	print(design.metadata["expected_error_df"])           # 6, which is k(k-1)/2
+	# The model's rank, so the model is estimable:
+	print(design.metadata["model_rank"])                  # 15
+	# The frontier:
+	print(design.metadata["min_runs_for_model"])          # 21
+	# The error degrees of freedom, which are k(k-1)/2:
+	print(design.metadata["expected_error_df"])           # 6
 
 .. _DOE-omars-worked-examples:
 
@@ -478,6 +495,8 @@ A cell of the :ref:`two-level table <DOE_design_trade_off_BHH_272>` gives the be
 available at its size, not that of every design of that size. Counting every choice of generators
 gives, for three cells, the number of designs, the best resolution, and how many of the best
 designs have each number of shortest words in their defining relation:
+
+.. _kg-minimum-aberration:
 
 .. code-block:: python
 
@@ -545,8 +564,10 @@ Nine measures down one column
 
 Could a quality measure be the number in each cell instead? To test this, follow the three-factor
 column of the OMARS trade-off table down its run counts, plotting at each size the best score any
-OMARS design of that size reaches: the value a cell would have to report. In three factors every
-OMARS design of each size can be scored, so these best values are exact.
+OMARS foldover of that size reaches: the value a cell would have to report. In three factors every
+OMARS foldover of each size can be scored, so these best values are exact over the foldovers. The
+non-foldover members are not scored, and a non-foldover design can score better than the best
+foldover of its size.
 
 Write :math:`\mathbf{M} = \mathbf{X}^T\mathbf{X}` for the main-effects-and-quadratics model, with
 :math:`p = 2k + 1` terms, and :math:`\mathbf{f}(\mathbf{x})` for that model's row at a point
@@ -594,7 +615,7 @@ For a coefficient with variance :math:`\sigma^2 c`, where :math:`c` is its diago
 :math:`\mathbf{M}^{-1}`, the test statistic follows a non-central :math:`F` distribution with
 :math:`1` and :math:`N - p` degrees of freedom and non-centrality
 :math:`\lambda = (|\beta|/\sigma)^2 / c`. For example, at nineteen runs with one centre run the
-best attainable :math:`c` for a quadratic is 0.2619, so a one-sigma curvature sits
+best attainable :math:`c` for a quadratic in a foldover is 0.2619, so a one-sigma curvature sits
 :math:`1/\sqrt{0.2619} = 1.954` standard errors from zero, against a critical :math:`t` of 2.262
 at nine degrees of freedom. The test falls short more often than not: the power is 0.4154.
 
@@ -677,7 +698,7 @@ Power is computed from the same design, against the full second-order model:
 `Factorial <https://factori.al/>`__, the designed-experiments app, computes the same nine measures
 in the browser, for factors a reader enters and every design the app can generate for them.
 
-Running ``criteria`` and ``power`` on every OMARS design of every size in three factors, and
+Running ``criteria`` and ``power`` on every OMARS foldover of every size in three factors, and
 keeping the best value of each measure at each size, gives the nine curves below.
 
 .. figure:: ../figures/doe/omars-metric-choice.png
@@ -686,7 +707,7 @@ keeping the best value of each measure at each size, gives the nine curves below
 	:alt: Nine small plots of design measures against run count for three factors: A/p, I, D, E, G and max |r| in the first two rows and power for a main effect, an interaction and a quadratic in the third, with correlation-map insets.
 
 	Nine candidate measures down the three-factor column of the OMARS trade-off table, each point
-	the best value attainable at that run count over every OMARS design of the size. In the first
+	the best value attainable at that run count over every OMARS foldover of the size. In the first
 	two rows the left pair of plots averages, the middle pair takes the worst case of the same two
 	quantities, and the right pair does neither. The insets are correlation maps of five plotted
 	designs, rows and columns the three quadratics then the three interactions, darker squares
@@ -728,7 +749,9 @@ Read together, the plots make these points:
 * **The measures disagree about which design is best.** At twenty-one runs with one centre run
   there are 1859 OMARS designs, and the six measures of the first two rows pick four different
   ones. A single number in a cell would have to say which measure it is.
-* **Power is not a single number either.** It needs an effect size and a significance level, gives
+* .. _kg-effect-size:
+
+  **Power is not a single number either.** It needs an effect size and a significance level, gives
   a separate value for each type of term, and changes with the model being scored.
 
 The two tools therefore divide the work. The trade-off table sets the run count from capability
@@ -744,7 +767,8 @@ The same measures with four factors
 
 These conclusions do not depend on there being three factors. The four-factor column, drawn the
 same way in the figure below, reads the same: the alphabetic criteria never get worse as runs are
-added, the best attainable max :math:`|r|` still can, and the power row cannot start before the
+added, the best attainable max :math:`|r|` still can, and the power row cannot start, for a
+foldover, before the
 :ref:`estimability frontier <DOE-omars-estimability-frontier>` at 21 runs.
 
 Every four-factor design up to 21 runs, a ten-row half-design folded over plus a centre run, was
@@ -777,12 +801,15 @@ more than a nine-run DSD or a thirteen-run OMARS design provides, and as :ref:`t
 frontier <DOE-omars-estimability-frontier>` shows, a nineteen-run foldover cannot estimate them
 either.
 
-A generic stepwise or penalised regression leaves the main effects unbiased, since the design makes
-them orthogonal to every second-order column, but it searches all the columns together. Its error
+A generic stepwise regression leaves the main effects free of bias from omitted second-order terms,
+since the design makes them orthogonal to every second-order column, but it searches all the columns
+together. Its error
 estimate absorbs any active second-order effect it leaves out, and it treats correlated
 second-order terms as though they were not. In simulations by Hameed, Núñez Ares and Goos (2023),
 the staged analysis below detected active effects more often than stepwise regression, the Dantzig
 selector and hierNet, while keeping false detections under control.
+
+.. _kg-design-based-staged-analysis:
 
 This *design-based* analysis works in stages: estimate the main effects, which the design keeps
 clean; pool the inactive ones into the error estimate; then test for, and select among, the
@@ -845,7 +872,9 @@ settings are:
 * ``interaction_heredity="strong"``, the rule in the diagram: an interaction is admitted only if
   both of its parent main effects are active.
 * ``interaction_heredity="weak"``: at least one parent main effect must be active.
-* ``quadratic_heredity="strong"``: a quadratic is admitted only if its own main effect is active.
+* .. _kg-effect-heredity:
+
+  ``quadratic_heredity="strong"``: a quadratic is admitted only if its own main effect is active.
 
 Heredity can mislead in either direction. When a factor's optimum lies near the centre of its
 range its linear effect is small, so strong heredity can drop the terms that locate the optimum, as

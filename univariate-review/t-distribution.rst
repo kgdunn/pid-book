@@ -27,7 +27,7 @@ An obvious way out of our dilemma is to replace :math:`\sigma` by the sample sta
 	:width: 900
 	:alt: fake width
 
-There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution (carefully note that in the previous section we didn't have this restriction!). Fortunately it is easy to check this requirement: just use the :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>`. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
+There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution. In the previous section the requirement was weaker: the average of values from another distribution is still approximately normally distributed, and the approximation improves as :math:`n` increases. The :math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, an interval built from it contains :math:`\mu` less often than its stated level of confidence. The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a strong departure from this requirement. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
 
 .. image:: ../figures/univariate/t-distribution-derivation.png
 	:align: center
@@ -67,7 +67,7 @@ We will come back to :eq:`distribution-for-sample-average` in a minute; let's fi
 Calculating the t-distribution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--	In R we use the function ``dt(x=..., df=...)`` to give us the values of the probability density values, :math:`p(x)`, of the :math:`t`-distribution (compare this to the ``dnorm(x, mean=..., sd=...)`` function for the normal distribution).
+-	We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the probability density values, :math:`p(x)`, of the :math:`t`-distribution (compare this to the ``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution).
 
 	.. code-block:: python
 
@@ -76,41 +76,21 @@ Calculating the t-distribution
 		x = 0.0
 
 		# Recall, for the normal distribution:
-		norm.pdf(x, loc=0, scale=1)   # 0.3989423
+		print(round(norm.pdf(x, loc=0, scale=1), 7))  # 0.3989423
 
 		# For the t-distribution we don't have
 		# a sigma, but we do need to say how
 		# many degrees of freedom we have:
 
 		dof = 8
-		t.pdf(x, df=dof)              # 0.386699
+		print(round(t.pdf(x, df=dof), 7))  # 0.386699
 
 		# Shows that the t-distribution has a
 		# lower peak than the normal distribution.
 		# Try it again, but with fewer and
 		# greater degrees of freedom (`dof`).
 
-	.. code-block:: r
-
-		x = 0.0
-
-		# Recall, for the normal distribution:
-		dnorm(x, mean=0, sd=1)    # 0.3989423
-
-		# For the t-distribution we don't have
-		# a sigma, but we do need to say how
-		# many degrees of freedom we have:
-
-		dof <- 8
-		dt(x, df=dof)             # 0.386699
-
-		# Shows that the t-distribution has a
-		# lower peak than the normal distribution.
-		# Try it again, but with fewer and
-		# greater degrees of freedom (`dof`).
-
-
--	The cumulative area from :math:`-\infty` to :math:`x` under the probability density curve gives us the probability that values less than or equal to :math:`x` could be observed. It is calculated in R using ``pt(q=..., df=...)``. For example, ``pt(1.0, df=8)`` is 0.8267. Compare this to the R function for the standard normal distribution: ``pnorm(1.0, mean=0, sd=1)`` which returns 0.8413.
+-	The cumulative area from :math:`-\infty` to :math:`x` under the probability density curve gives us the probability that values less than or equal to :math:`x` could be observed. It is calculated using ``t.cdf(x=..., df=...)``. For example, ``t.cdf(1.0, df=8)`` is 0.8267. Compare this to the function for the standard normal distribution: ``norm.cdf(1.0, loc=0, scale=1)`` which returns 0.8413.
 
 	.. code-block:: python
 
@@ -119,36 +99,19 @@ Calculating the t-distribution
 		q = 1.0
 
 		# Recall, for the normal distribution:
-		norm.cdf(q, loc=0, scale=1)  # 0.8413447
+		print(round(norm.cdf(q, loc=0, scale=1), 7))  # 0.8413447
 
 		# For the t-distribution we need to
 		# specify the degrees of freedom:
 
 		dof = 8
-		t.cdf(q, df=dof)             # 0.8267032
+		print(round(t.cdf(q, df=dof), 7))  # 0.8267032
 
 		# Shows that the t-distribution is
 		# similar, but the areas are slightly
 		# different.
 
-	.. code-block:: r
-
-		q = 1.0
-
-		# Recall, for the normal distribution:
-		pnorm(q, mean=0, sd=1) # 0.8413447
-
-		# For the t-distribution we need to
-		# specify the degrees of freedom:
-
-		dof <- 8
-		pt(q, df=dof)          # 0.8267032
-
-		# Shows that the t-distribution is
-		# similar, but the areas are slightly
-		# different.
-
--	And similarly to the ``qnorm`` function which returns the ordinate for a given area under the normal distribution, the function ``qt(0.8267, df=8)`` returns 0.9999857, close enough to 1.0, which is the inverse of the previous example.
+-	And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, close enough to 1.0, which is the inverse of the previous example.
 
 	.. code-block:: python
 
@@ -157,41 +120,23 @@ Calculating the t-distribution
 		p = 0.5
 
 		# Recall, for the normal distribution:
-		norm.ppf(p, loc=0, scale=1)  # 0.0
+		print(round(norm.ppf(p, loc=0, scale=1), 7))  # 0.0
 
 		# For the t-distribution:
 
 		dof = 8
-		t.ppf(p, df=dof)             # 0.0
+		print(round(t.ppf(p, df=dof), 7))  # 0.0
 
 		# Both distributions have their 50%
-		# quantile at p=0. But try it for
+		# quantile at x = 0. But try it for
 		# other values of probability, p.
-
-	.. code-block:: r
-
-		p = 0.5
-
-		# Recall, for the normal distribution:
-		qnorm(p, mean=0, sd=1)   # 0.0
-
-		# For the t-distribution:
-
-		dof <- 8
-		qt(p, df=dof)            # 0.0
-
-		# Both distributions have their 50%
-		# quantile at p=0. But try it for
-		# other values of probability, p.
-
-
 
 .. _univariate_confidence_interval_t_distribution:
 
 Using the t-distribution to calculate our confidence interval
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-..  But in R, we use the ``dt(x, df=...)`` function to give us the values of the :math:`t`-distribution for a given value of :math:`x` which has been computed with ``df`` degrees of freedom. We use the :math:`t`-distribution in calculations related to a sample *mean*, and it is the sample mean that we use as the :math:`z` value, on the :math:`x`-axis in the distribution. This is why the distribution is only a function of the degrees of freedom.
+..  But we use the ``t.pdf(x, df=...)`` function to give us the values of the :math:`t`-distribution for a given value of :math:`x` which has been computed with ``df`` degrees of freedom. We use the :math:`t`-distribution in calculations related to a sample *mean*, and it is the sample mean that we use as the :math:`z` value, on the :math:`x`-axis in the distribution. This is why the distribution is only a function of the degrees of freedom.
 
 .. youtube:: https://www.youtube.com/watch?v=B22K3Fw49zo&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=13
 
@@ -227,9 +172,9 @@ If we repeat this process with a different set of 9 samples we will get a differ
 
 #.	Using the Central limit theorem, from what distribution does :math:`\overline{x}` come, and what are its parameters?
 
-		:math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n \right)`, requiring only that the samples are independent estimates of the population viscosity.
+		:math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n \right)`, approximately, requiring that the samples are independent estimates of the population viscosity.
 
-		The Central limit theorem gives us this normality of :math:`\overline{x}` even when the individual :math:`x_i` are not normally distributed. To use the :math:`t`-distribution in the steps that follow, however, we will additionally require the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot in the step below.
+		The Central limit theorem gives us this normality of :math:`\overline{x}` approximately, and better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. To use the :math:`t`-distribution in the steps that follow, however, we will additionally require the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot in the step below.
 
 #.	Assume, for some hypothetical reason, that we know the population viscosity standard deviation is :math:`\sigma=3.5` units. Calculate a lower and upper bound for :math:`\mu`:
 
@@ -242,7 +187,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 			          &= 20 - 2.286 = {\bf 17.7} \\
 			\text{UB} &= 20 + 2.286 = {\bf 22.3}
 
-#.	We can confirm these 9 samples are normally distributed by using a q-q plot (not shown, but you can use the code below to generate the plot). This is an important requirement to use the :math:`t`-distribution, next.
+#.	A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but you can use the code below to generate the plot). With so few points the plot can reveal only a strong departure. This is an important requirement to use the :math:`t`-distribution, next.
 
 #.	Calculate an estimate of the standard deviation.
 
@@ -263,7 +208,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 			          &= 20 - 2.929 = 17.1 \\
 			\text{UB} &= 20 + 2.929 = 22.9
 
-		using from R that ``qt(0.025, df=8)`` and ``qt(0.975, df=8)``, which gives ``2.306004``
+		using ``t.ppf(0.975, df=8)``, which gives ``2.306004``; ``t.ppf(0.025, df=8)`` gives ``-2.306004``.
 
 	.. code-block:: python
 
@@ -314,48 +259,9 @@ If we repeat this process with a different set of 9 samples we will get a differ
 		print(f"The {round(conf_level * 100):.0f}"
 		      f"% confidence interval is: ")
 		print(f"[{round(LB, 1)}; {round(UB, 1)}]")
+		# [17.1; 22.9]
 
-	.. code-block:: r
-
-		# Step 0: the raw data
-		viscosity <- c(23, 19, 17, 18,
-		               24, 26, 21, 14, 18)
-		n <- length(viscosity)
-
-		# Step 1:
-		x.avg <- mean(viscosity)
-
-		# Step 4: Verify the data are normal
-		library(car)
-		qqPlot(viscosity)
-
-		# Step 5:
-		x.sd <- sd(viscosity)
-
-		# Step 6: t-distribution
-		dof <- n - 1
-
-		# Step 7:
-		conf.level <- 0.95
-
-		# Can be calculated at either
-		# the lower tail
-		c.t <- qt(p = (1-conf.level)/2,
-		          df = dof)
-
-		# or the upper tail
-		c.t <- qt(p = 1-(1-conf.level)/2,
-		          df = dof)
-
-		LB <- x.avg - c.t * x.sd / sqrt(n)
-		UB <- x.avg + c.t * x.sd / sqrt(n)
-		paste0('The ', round(conf.level*100, 0),
-		       '% confidence interval is: ')
-		paste0('[', round(LB, 1), '; ', round(UB, 1), ']')
-
-
-
-Comparing the answers for parts 4 and 8 we see the interval, for the same level of 95% certainty, is wider when we have to estimate the standard deviation. This makes sense: the standard deviation is an estimate (meaning there is error in that estimate) of the true standard deviation. That uncertainty must propagate, leading to a wider interval within which we expect to locate the true population viscosity, :math:`\mu`.
+Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence, is wider when we have to estimate the standard deviation. This makes sense: the standard deviation is an estimate (meaning there is error in that estimate) of the true standard deviation. That uncertainty must propagate, leading on average to a wider interval for the true population viscosity, :math:`\mu`, because the critical value is larger (2.306 against 1.960). In this sample the estimate :math:`s = 3.81` is also larger than :math:`\sigma = 3.5`.
 
 We will interpret confidence intervals in more detail a :ref:`little later on <univariate_confidence_intervals>`.
 

@@ -18,7 +18,7 @@ levels <DOE-categorical-factors>`, and hard-to-change factors that force the run
 is a ten-point colour-development curve, modelled with projection to latent structures so the
 correlated time points are fitted jointly. From there the study checks if each continuous factor
 interacts with the chemical compound, inverts the model, including a constrained inversion that lets
-the target float off the model plane, to read which candidate reaches the incumbent's curve and at
+the solution leave the model plane, to read which candidate reaches the incumbent's curve and at
 what settings, and closes on what it would take to bring a seventh compound into the same model.
 
 The worked example runs end to end with the ``process_improve`` library.
@@ -26,16 +26,17 @@ The worked example runs end to end with the ``process_improve`` library.
 The problem
 -----------
 
-An analytical laboratory develops a coloured metal-chelate complex using an arylazo *chromogen*,
-and reads the depth of colour as absorbance at the complex's maximum-absorbance wavelength. The
-colour is not read once: it is followed as it develops, logging absorbance at ten time points from
-mixing to plateau, so each run yields a ten-point **colour-development curve**. Two reagents can
-reach the same final absorbance yet differ in how quickly the colour forms and whether it keeps
+An analytical laboratory develops a coloured metal-chelate complex using an arylazo *chromogen*, and
+reads the depth of colour as absorbance at the complex's maximum-absorbance wavelength. The colour
+is not read once: it is followed as it develops, logging absorbance at ten equally spaced time
+points from mixing to plateau, so each run yields a ten-point **colour-development curve**. Two
+reagents can reach the same absorbance at the plateau yet differ in whether the colour keeps
 drifting at long times, so the whole curve, not its endpoint, is the response.
 
 The incumbent chromogen works but is under review on cost and shelf-stability grounds. Five cheaper
 candidate analogs are screened against it. The categorical factor is therefore the compound
-identity, at six levels, a reference plus five single-substituent analogs of one scaffold:
+identity, at six levels, a reference plus five analogs of one scaffold: three carry a single
+substituent (B, D and E), and two replace the pyridine ring with another heteroaryl ring (C and F):
 
 .. list-table:: The six chromogens (categorical factor ``compound``)
     :widths: 12 60
@@ -56,6 +57,8 @@ identity, at six levels, a reference plus five single-substituent analogs of one
     *   - F
         - 4-(2-quinolylazo)benzene-1,3-diol
 
+.. _kg-split-plot-design:
+
 Four continuous process factors act alongside the compound. Two of them, the co-solvent fraction
 and the temperature, are slow to reset between runs (the co-solvent needs re-equilibration, the
 bath needs to settle), so a fully randomized order is impractical and the design is run as a
@@ -73,8 +76,8 @@ rather than held across it.
         - High
         - Change cost
     *   - Concentration
-        - 2 umol/L
-        - 8 umol/L
+        - 2 µmol/L
+        - 8 µmol/L
         - easy
     *   - Co-solvent fraction
         - 5% v/v
@@ -85,16 +88,15 @@ rather than held across it.
         - 7.0
         - easy
     *   - Temperature
-        - 15 degC
-        - 35 degC
+        - 15 °C
+        - 35 °C
         - hard
 
 The study has five questions. The first three ask whether a process factor acts *differently*
 depending on which compound is used, that is, whether there is a compound-by-factor interaction on
 colour intensity, for the co-solvent, the pH, and the temperature in turn. The fourth asks which
 chemical compound's colour-development *shape* stays closest to the reference. The fifth asks which
-process setting changes compensate for each compound so that they can each deliver a desired target
-colour intensity.
+changes to the process settings bring each compound's curve closest to the reference curve.
 
 Building the design
 -------------------
@@ -137,12 +139,16 @@ the variance of the run-to-run error.
                              model_type="quadratic", random_state=42)
 
     print(design.n_runs)  # 60
-    print(design.design["compound"].value_counts())  # 10 runs per compound
+    print(design.design["compound"].value_counts().sort_index().to_dict())
+    # {'A': 10, 'B': 10, 'C': 10, 'D': 10, 'E': 10, 'F': 10}
 
     order = design.design.sort_values("RunOrder").reset_index(drop=True)
     changes = {n: int((order[n].diff().iloc[1:] != 0).sum()) for n in cont}
     print(changes)  # level changes across the sixty runs
     # {'concentration': 44, 'co_solvent': 16, 'pH': 42, 'temperature': 14}
+    runs_per_plot = design.design.groupby("WholePlot").size()
+    print(len(runs_per_plot), sorted(set(runs_per_plot)))  # whole plots, runs in each
+    # 20 [3]
     x = np.arange(len(order))
     fig = go.Figure()
     for name in ["co_solvent", "temperature", "concentration", "pH"]:
@@ -150,10 +156,13 @@ the variance of the run-to-run error.
     fig.update_layout(xaxis_title="run order", yaxis_title="coded level")
     fig.show()
 
-The sixty runs spread evenly across the six compounds, ten per compound, and the
-continuous factors fill the coded range. The run order shows the split-plot structure directly. The
-hard-to-change factors hold their level over blocks of consecutive runs, the whole plots, exactly the
-grouping a split-plot is meant to produce.
+The sixty runs spread evenly across the six compounds, ten per compound, and the continuous factors
+fill the coded range. The design has 20 whole plots of three consecutive runs each (its
+``WholePlot`` column), and the hard-to-change factors hold their level within a whole plot, the
+grouping a split-plot is meant to produce. Two consecutive whole plots can share the level of a
+hard-to-change factor, which is why these factors change 16 and 14 times and not 19 times; the
+factor is still reset between such whole plots, so that each whole plot has its own whole-plot
+error.
 
 .. figure:: ../figures/doe/colour-split-plot-run-order.png
     :align: center
@@ -170,10 +179,12 @@ Judging the design before running it
 Before a single experiment is even run, the design can be scored on how well it will support the
 model, using ``evaluate_design`` on the same quadratic model. The prediction variance at a point in
 the factor region is the variance of the model's predicted response there, in units of the error
-variance :math:`\sigma^2`.
+variance :math:`\sigma^2`. The scores below treat the sixty runs as independent: ``evaluate_design``
+is called without the whole-plot error that the construction of the design assumed.
 
-* The **average prediction variance** averages it over the whole factor region; lower is better, and
-  it is the quantity the I-optimal criterion minimizes.
+* The **average prediction variance** averages it over the whole factor region; lower is better. The
+  I-optimal criterion minimizes this average, here in the version that includes the whole-plot
+  error.
 * The :ref:`fraction-of-design-space (FDS) curve <DOE-fds-plot>` shows how the prediction variance is
   distributed, from the best-predicted point to the worst, on the same scale.
 * The :ref:`D-efficiency <DOE-judging-and-comparing-designs>` summarises the information determinant
@@ -184,6 +195,9 @@ The two efficiencies are normalized per run and differently from each other, so 
 column rather than across the row: D-efficiency scales as
 :math:`100\,|\mathbf{X}^T\mathbf{X}|^{1/p}/N`, and G-efficiency as :math:`100\,p/(N v_\text{max})`,
 with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest prediction variance.
+The six-level compound is in :ref:`orthogonal coding <DOE-orthogonal-coding>`, so that a design
+running every compound equally often would score 100; the code says so with
+``categorical_coding="orthogonal"``, so the scores do not depend on the library's default.
 
 .. code-block:: python
 
@@ -195,7 +209,8 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
                             model_type="quadratic", random_state=42)
         m = evaluate_design(d, model="quadratic",
                             metric=["d_efficiency", "average_prediction_variance",
-                                    "g_efficiency", "fds"])
+                                    "g_efficiency", "fds"],
+                            categorical_coding="orthogonal")
         return d, m
 
     print("design, n, D-eff, average prediction variance, G-eff, FDS median, FDS max")
@@ -207,16 +222,16 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
             print(f"{criterion}, {budget}, {m['d_efficiency']:.1f}, "
                   f"{m['average_prediction_variance']:.3g}, {m['g_efficiency']:.1f}, "
                   f"{q['0.5']:.2f}, {q['1']:.2f}")
-            # i_optimal, 60, 24.1, 0.41, 40.5, 0.39, 1.65
-            # i_optimal, 48, 22.2, 0.6, 26.9, 0.55, 3.10
-            # d_optimal, 60, 28.1, 0.585, 66.0, 0.59, 1.01
-            # d_optimal, 48, 26.1, 1.49, 30.5, 1.47, 2.74
+            # i_optimal, 60, 58.9, 0.41, 40.5, 0.39, 1.65
+            # i_optimal, 48, 54.5, 0.6, 26.9, 0.55, 3.10
+            # d_optimal, 60, 68.3, 0.625, 62.2, 0.62, 1.07
+            # d_optimal, 48, 63.9, 1.49, 30.5, 1.47, 2.74
             fig.add_scatter(x=[float(k) for k in q], y=list(q.values()),
                             mode="lines+markers",
                             line=dict(color=colour, dash=dash, width=width),
                             name=f"{criterion}, n={budget}")
     fig.update_layout(xaxis_title="Fraction of design space",
-                      yaxis_title="Scaled prediction variance")
+                      yaxis_title="Prediction variance")
     fig.show()
 
 Scoring the :ref:`I-optimal and D-optimal designs <DOE-optimal-designs>` at 48 and 60 runs lays out
@@ -236,25 +251,25 @@ design has the lower average prediction variance.
         - :math:`\downarrow` FDS median
         - :math:`\downarrow` FDS max
     *   - I-optimal, n = 60
-        - 24.1
+        - 58.9
         - 0.410
         - 40.5
         - 0.39
         - 1.65
     *   - I-optimal, n = 48
-        - 22.2
+        - 54.5
         - 0.600
         - 26.9
         - 0.55
         - 3.10
     *   - D-optimal, n = 60
-        - 28.1
-        - 0.585
-        - 66.0
-        - 0.59
-        - 1.01
+        - 68.3
+        - 0.625
+        - 62.2
+        - 0.62
+        - 1.07
     *   - D-optimal, n = 48
-        - 26.1
+        - 63.9
         - 1.49
         - 30.5
         - 1.47
@@ -266,11 +281,12 @@ design has the lower average prediction variance.
     :alt: colour-fds-curves.py
 
     Fraction-of-design-space curves. Each curve reads as the fraction of the region (horizontal)
-    whose scaled prediction variance is at or below a given level (vertical). The I-optimal design
-    at 60 runs is lowest over most of the region; near the worst-case (right) end the D-optimal
-    design at 60 runs edges below it, matching its higher G-efficiency. The D-optimal design at 48
-    runs is highest over almost all of the region. Only at the worst-predicted points near the
-    region's edge does the I-optimal design at 48 runs rise steeply past it.
+    whose prediction variance, in units of :math:`\sigma^2`, is at or below a given level
+    (vertical). The I-optimal design at 60 runs is lowest over most of the region; near the
+    worst-case (right) end the D-optimal design at 60 runs edges below it, matching its higher
+    G-efficiency. The D-optimal design at 48 runs is highest over almost all of the region. Only at
+    the worst-predicted points near the region's edge does the I-optimal design at 48 runs rise
+    steeply past it.
 
 The purpose here is to predict and compare colour across the whole factor region, not to estimate
 a single coefficient as precisely as possible, so the I-optimal criterion matches the goal, and the
@@ -349,6 +365,8 @@ columns, one per level: each run takes a single 1 in the column for its compound
 
     pd.get_dummies(pd.Series(compounds, name="compound")).astype(int)
 
+.. _kg-coding-schemes-for-a-categorical-factor:
+
 .. list-table:: Indicator coding of the six compound levels
     :widths: 20 10 10 10 10 10 10
     :header-rows: 1
@@ -422,11 +440,12 @@ the choice fixes what each compound coefficient means:
   expressed as a difference from a hypothetical average compound (the mean of all six), and a
   continuous factor's main effect is its average slope across the six compounds.
 
-Either way five numbers describe the compound, and the two codings fit the same model: the same
-predictions, the same :math:`R^2`, and the same interaction tests. Only the coefficients, and their
-standard errors, move with the choice. The main-effects PLS just below uses reference coding (where
-we drop A); in the interaction analysis later we will use and show the sum coding, and in a
-:ref:`later section <profile-categorical-coding>` we compare the difference the choice makes.
+Either way five numbers describe the compound. In a full-rank least-squares fit the two codings give
+the same predictions, the same :math:`R^2`, and the same interaction tests; only the coefficients,
+and their standard errors, change with the choice. A PLS model with fewer components than columns
+does depend on the coding, as a :ref:`later section <profile-categorical-coding>` shows. The
+main-effects PLS just below uses reference coding (where we drop A); in the interaction analysis
+later we will use and show the sum coding.
 
 .. code-block:: python
 
@@ -435,13 +454,14 @@ we drop A); in the interaction analysis later we will use and show the sum codin
                    dummies.drop(columns=["cmp_A"])], axis=1)
 
 The four continuous factors keep their coded :math:`-1` to :math:`+1` values, and the compound
-contributes via the five indicators B to F. This is called a main-effects model: each compound shifts
-the colour by a fixed amount through its indicator, and the continuous factors act the same way for
-every compound. The response columns are on different scales (the early points carry far less variance
-than the plateau), so the blocks are standardized before fitting. ``PLS(scale=True)`` does this
-internally, mean-centering and scaling both the factor block and the response block to unit variance,
-but we return and show predictions on the original absorbance scale, so raw ``X`` and raw ``curves``
-can be passed straight in. Fitting it, and reading the scores and the
+contributes via the five indicators B to F. This is called a main-effects model: each compound
+shifts the colour by a fixed amount through its indicator, and the continuous factors act the same
+way for every compound. The response columns share one unit but differ in variance (the early points
+carry far less variance than the plateau), and the blocks are standardized before fitting, a choice
+that gives the early, low-signal points the same weight as the plateau. ``PLS(scale=True)`` does
+this internally, mean-centering and scaling both the factor block and the response block to unit
+variance, but we return and show predictions on the original absorbance scale, so raw ``X`` and raw
+``curves`` can be passed straight in. Fitting it, and reading the scores and the
 :math:`\mathbf{W}^*`/:math:`\mathbf{C}` loadings:
 
 .. code-block:: python
@@ -450,7 +470,8 @@ can be passed straight in. Fitting it, and reading the scores and the
     from process_improve.multivariate.methods import PLS
 
     pls = PLS(n_components=5, scale=True).fit(X, curves)
-    print(", ".join(f"{v:.2f}" for v in pls.r2_cumulative_))  # cumulative R2Y by component
+    # Cumulative R2Y by component
+    print(", ".join(f"{v:.2f}" for v in pls.r2_cumulative_))
     # 0.77, 0.80, 0.81, 0.81, 0.81
 
     scores = np.asarray(pls.scores_)  # X scores, one row per run
@@ -487,10 +508,12 @@ falls on the same side as the compounds that drift upward. A factor and a respon
 same direction means that factor raises the colour at those times.
 
 Since reference (treatment) coding is used here, compound A is the baseline: a run of A is all zeros
-across the columns for B to F, absorbed into the intercept, so A has no indicator column and no marker
-in the loadings plot. Each plotted compound weight, B to F, is that compound's difference from A.
-Compound A still appears in the score plot, since every run has a score; only its compound *weight* is
-absent.
+across the columns for B to F, absorbed into the intercept, so A has no indicator column and no
+marker in the loadings plot. Because the model mean-centres each indicator column, a plotted
+compound weight, B to F, reflects how that compound's runs differ from the average of all sixty runs
+along the component, not its difference from A; only the regression coefficients are differences
+from A. Compound A still appears in the score plot, since every run has a score; only its compound
+*weight* is absent.
 
 .. figure:: ../figures/doe/colour-pls-scores-loadings.png
     :align: center
@@ -509,13 +532,16 @@ Testing the compound-by-factor interactions for colour peak, using two models
 -----------------------------------------------------------------------------
 
 Now we can ask how the co-solvent, the pH, or the temperature moves the colour for different
-compounds. Reducing each curve to its peak absorbance gives a single response, and two models are
-fitted to it: an analysis of variance and a PLS regression, both with explicit compound-by-factor
-interaction terms. The compound is written with sum-to-zero (effects) coding through
-``C(compound, Sum)``, so each compound effect is a departure from a hypothetical average compound;
-the formula validator accepts the patsy contrast helper directly. F-tests on the interaction terms
-answer the first three questions, and the two fits are then set side by side on the peak to show they
-agree.
+compounds. Reducing each curve to its peak absorbance, the largest of its ten readings, gives a
+single response. For a compound that drifts upward the peak is most often the last reading, so it
+carries the late drift as well as the colour intensity. Two models are fitted to the peak: an
+analysis of variance and a PLS regression, both with explicit compound-by-factor interaction terms.
+The compound is written with sum-to-zero (effects) coding through ``C(compound, Sum)``, so each
+compound effect is a departure from a hypothetical average compound; the formula validator accepts
+the patsy contrast helper directly. F-tests on the interaction terms answer the first three
+questions, and the two fits are then set side by side on the peak to show they agree.
+
+.. _kg-joint-f-test-of-a-categorical-interaction:
 
 .. code-block:: python
 
@@ -560,8 +586,7 @@ These three significant interactions answer the first three questions: the proce
 differently across compounds, which is how the response was constructed. As the
 :ref:`categorical-factor section
 <DOE-categorical-factors>` noted, these interaction terms are also what make a robust operating point
-reachable, a setting where the compounds give nearly the same colour, which the fifth question would
-search for.
+reachable, a setting where the compounds give nearly the same colour.
 
 The same interaction terms can be modelled with a PLS model, using the peak as its single response.
 Building the model matrix from the formula right-hand side (dropping the intercept, since ``PLS``
@@ -573,7 +598,8 @@ least-squares coefficients term by term:
     from patsy import dmatrix
 
     X_int = dmatrix(rhs, adf, return_type="dataframe").drop(columns=["Intercept"])
-    print(X_int.shape)  # (60, 24): 24 model terms
+    # 60 runs by 24 model terms
+    print(X_int.shape)  # (60, 24)
 
     ols = analyze_experiment(adf, response_column="peak", model="peak ~ " + rhs,
                              analysis_type=["coefficients"])["coefficients"]
@@ -695,8 +721,7 @@ are omitted):
     standard error on the least-squares estimate; the PLS point falls inside the band for 12 of the
     24 terms and within two standard errors for 23 of them. Terms are sorted by the
     least-squares coefficient; the ``cmp`` prefix marks a compound's departure from the average under
-    sum coding. Reference coding, measuring each compound against A, would widen the gap between the
-    two fits.
+    sum coding.
 
 The PLS point falls inside the :math:`\pm` one-standard-error band for 12 of the 24 terms, and the
 largest gap is 2.4 standard errors, so the low-rank shrinkage is of the same order as the estimation
@@ -770,14 +795,13 @@ a designed experiment. A design places its runs to span the whole factor region,
 repeats, so leaving a run out removes a location the remaining runs do not surround, and predicting
 it is closer to extrapolation than to interpolation. A low :math:`Q^2_Y` then reflects the spread of
 the design as much as any fault in the model. Where a design has replicate runs at some locations,
-cross-validating over those replicates is informative, though still to be read with care; with no
-replicates, as here, a modest :math:`Q^2_Y` is expected.
+cross-validating over those replicates is informative, though still to be read with care; with a
+single replicated run, as here, a modest :math:`Q^2_Y` is expected.
 
-Read with that caution, the table still shows :math:`R^2_Y` rising to 0.90 while :math:`Q^2_Y`
-changes little beyond the second component: the later components raise the in-sample fit without
-improving prediction for held-out runs. Three components are kept for the analysis that follows,
-enough to carry the interactions without adding directions the cross-validation does not support. At
-three components the interaction model's :math:`R^2_Y` is 0.88.
+Read with that caution, the table still shows :math:`R^2_Y` rising to 0.90 while the :math:`Q^2_Y`
+averaged over the ten time points changes little beyond the second component. Three components are
+kept for the analysis that follows, the number at which that average is highest. At three components
+the interaction model's :math:`R^2_Y` is 0.88.
 
 Scores and loadings of the interaction model
 --------------------------------------------
@@ -793,7 +817,8 @@ components gives its scores and loadings for the expanded model:
     # 0.78, 0.86, 0.88
 
     tscore = np.asarray(pls_full.scores_)  # X scores, one row per run
-    print(f"{np.corrcoef(adf['concentration'], tscore[:, 0])[0, 1]:.2f}")  # concentration vs t1
+    # Correlation of concentration with the first score
+    print(f"{np.corrcoef(adf['concentration'], tscore[:, 0])[0, 1]:.2f}")
     # 0.72
     wstar = pls_full.direct_weights_  # W*: the 24 model terms
     cw = pls_full.y_weights_  # C: the ten time points
@@ -802,10 +827,10 @@ components gives its scores and loadings for the expanded model:
     colour_of = dict(zip(compounds, palette))
 
     # Score plot: four encodings on one point. Colour is the compound (as before);
-    # marker shape is the pH level (down triangle low, circle high); marker size grows
-    # with the concentration; and the co-solvent is an open, outline-only marker at the
-    # low setting and a filled marker at the high setting (the "-open" symbol suffix
-    # draws the outline only).
+    # marker shape is the pH (down triangle below the centre, circle at or above it);
+    # marker size grows with the concentration; and the co-solvent is an open,
+    # outline-only marker below the centre and a filled marker at or above it (the
+    # "-open" symbol suffix draws the outline only).
     base = np.where(adf["pH"] < 0, "triangle-down", "circle")
     symbol = np.where(adf["co_solvent"] < 0, np.char.add(base, "-open"), base)
     size = 8 + 5 * (adf["concentration"] + 1)  # coded concentration in [-1, 1]
@@ -834,13 +859,12 @@ components gives its scores and loadings for the expanded model:
                     marker=dict(color="#c0392b"))
     fig.show()
 
-The model keeps three components, the number chosen from the leave-one-out :math:`Q^2_Y` above:
-enough to carry the interactions without adding directions the cross-validation does not support.
-Taken over the ten time points jointly, its :math:`R^2_Y` is 0.88. A single joint number can hide a
-profile that is fitted well in some places and poorly in others, so it is worth reading the fit one
-time point at a time. ``r2y_per_variable_`` gives the in-sample :math:`R^2_Y` per response (its last
-column, at three components), and the leave-one-out :math:`Q^2_Y` per response comes from
-``cross_validate``:
+The model keeps three components, the number at which the average leave-one-out :math:`Q^2_Y` above
+is highest. Taken over the ten time points jointly, its :math:`R^2_Y` is 0.88. A single joint number
+can hide a profile that is fitted well in some places and poorly in others, so it is worth reading
+the fit one time point at a time. ``r2y_per_variable_`` gives the in-sample :math:`R^2_Y` per
+response (its last column, at three components), and the leave-one-out :math:`Q^2_Y` per response
+comes from ``cross_validate``:
 
 .. code-block:: python
 
@@ -898,23 +922,24 @@ which is what the study is about, is fitted well throughout; the joint 0.88 is h
 near-zero point.
 
 Colour still marks the compound, so the six compounds are told apart as before. The added encoding
-puts three more factors on the same axes: the marker shape is the pH level (a down triangle for the
-low setting, a circle for the high setting), the marker size is proportional to the concentration (a
-larger marker is a higher concentration), and the marker fill marks the co-solvent (an open,
-outline-only marker at the low setting, a filled marker at the high). A single run now shows its
-compound together with its pH, concentration, and co-solvent at a glance, so the score plot can be
-read against the factors
-directly rather than by cross-referencing a separate table of run settings. In the loadings panel each
-compound term carries its compound's colour, so a compound and its interaction terms are followed
-across the plot; the continuous-factor terms are black and the response points red.
+puts three more factors on the same axes: the marker shape is the pH (a down triangle below the
+centre of its range, a circle at or above the centre), the marker size is proportional to the
+concentration (a larger marker is a higher concentration), and the marker fill marks the co-solvent
+(an open, outline-only marker below the centre, a filled marker at or above it). A single run now
+shows its compound together with its pH, concentration, and co-solvent at a glance, so the score
+plot can be read against the factors directly rather than by cross-referencing a separate table of
+run settings. In the loadings panel each compound term carries its compound's colour, so a compound
+and its interaction terms are followed across the plot; the continuous-factor terms are black and
+the response points red.
 
 Component 1 is again the amplitude direction, and the encoding shows what drives it. The
 concentration weight sits far out on component 1 with the time points from ``t1`` onward, so a run's
 component-1 score tracks how high its whole curve rises. The large markers (high concentration) fall
 to the right and the small markers to the left, and the concentration and the first score correlate
-at 0.72. The down triangles (low pH) also lie to the right of the circles on average, because a lower
-pH raises the colour for this chelate. Reading shape and size together, the runs high on component 1
-are the high-concentration, low-pH runs, which is where the deepest colour is expected.
+at 0.72. The down triangles (pH below the centre) also lie to the right of the circles on average,
+because the simulated pH slopes are negative for every compound. Reading shape and size together,
+the runs high on component 1 are the high-concentration, low-pH runs, which is where the deepest
+colour is expected.
 
 Component 2 carries 8% of the response variation. The loadings place the concentration, with the
 time points, at its negative end, and the pH, the co-solvent and all five compound-by-temperature
@@ -936,16 +961,16 @@ component, which this plot does not show.
     :alt: colour-pls-interaction-scores-loadings.py
 
     Left: the first two PLS scores of the interaction model on the full curve, one point per run.
-    Colour is the chromogen, marker shape is the pH level (down triangle low, circle high), marker
-    size is proportional to the concentration, and the marker fill marks the co-solvent (open,
-    outline-only low; filled high), and each axis gives the percent of the response variance its
-    component explains. High-concentration and low-pH runs sit to the right along component 1, the
-    amplitude direction. Right: the W* weights for the 24 model terms and the C weights for the ten
-    time points on the same axes. Each compound term and its label are coloured like its compound in
-    the score plot, with the labels listed beside the cluster; the continuous-factor terms are black,
-    and the time points are red. Concentration and the time points from ``t1`` onward sit together at
-    high component 1; along component 2 the concentration sits opposite the pH, the co-solvent and
-    the compound-by-temperature terms.
+    Colour is the chromogen, marker shape is the pH (down triangle below the centre, circle at or
+    above it), marker size is proportional to the concentration, and the marker fill marks the
+    co-solvent (open, outline-only below the centre; filled at or above it), and each axis gives the
+    percent of the response variance its component explains. High-concentration and low-pH runs sit
+    to the right along component 1, the amplitude direction. Right: the W* weights for the 24 model
+    terms and the C weights for the ten time points on the same axes. Each compound term and its
+    label are coloured like its compound in the score plot, with the labels listed beside the
+    cluster; the continuous-factor terms are black, and the time points are red. Concentration and
+    the time points from ``t1`` onward sit together at high component 1; along component 2 the
+    concentration sits opposite the pH, the co-solvent and the compound-by-temperature terms.
 
 .. _profile-functional-route:
 
@@ -1053,13 +1078,15 @@ Model diagnostics: SPE and Hotelling's T2
 Before the model is used to answer the fourth question, it is worth checking where its own runs sit
 relative to it. Two diagnostics summarise that. Hotelling's :math:`T^2` measures how far a run lies
 from the centre *within* the model plane, scaled by the score spread. The squared prediction error
-(SPE) is computed on the model matrix, not on the curve: it is the summed squared residual between a
-run's row of the standardised model matrix (the 24 columns of ``X_int``, after the centring and
-scaling that ``scale=True`` applies) and the reconstruction of that row from the run's three scores
-and the X-loadings. It measures the part of the row that lies *off* the plane, in the 21 directions
-the three components do not span. ``process_improve`` reports its square root in ``spe_``, so the SPE
+(SPE) is computed on the model matrix, not on the curve: it is the square root of the summed squared
+residual between a run's row of the standardised model matrix (the 24 columns of ``X_int``, after
+the centring and scaling that ``scale=True`` applies) and the reconstruction of that row from the
+run's three scores and the X-loadings, which is what ``spe_`` returns. It measures the part of the
+row that lies *off* the plane, in the 21 directions the three components do not span, so the SPE
 values quoted here are the run's off-plane distance in scaled model-matrix units. Each has a 95%
-limit, from ``hotellings_t2_limit`` and ``spe_limit``.
+limit, from ``hotellings_t2_limit`` and ``spe_limit``. The :math:`T^2` limit is the one for the runs
+the model was fitted to, ``judged_rows="fitted"`` (:ref:`which observations a limit judges
+<LVM-Hotellings-T2-judged-rows>`).
 
 New rows are needed here and in the inversion that follows, so a small helper builds a model-matrix
 row for one setting with the same coding as the fitted matrix:
@@ -1090,19 +1117,24 @@ for new rows:
 
     goal_x = encode("A", concentration=0, co_solvent=0, pH=0, temperature=0)
     goal = pls_full.diagnose(goal_x)
-    goal_t2 = float(goal.cumulative_hotellings_t2.iloc[0, -1])  # T2 of the three-component model
+    goal_t2 = float(goal.cumulative_hotellings_t2.iloc[0, -1])  # last column: all components
     print(f"SPE {float(goal.spe.iloc[0]):.1f}, T2 {goal_t2:.2f}")
     # SPE 1.6, T2 0.06
 
     t2 = pls_full.hotellings_t2_.iloc[:, -1]  # per-run T2 at three components
     spe = pls_full.spe_.iloc[:, -1]  # per-run SPE at three components
-    t2_limit, spe_limit = pls_full.hotellings_t2_limit(), pls_full.spe_limit()
+    # the limit for the runs the model was fitted to
+    t2_limit = pls_full.hotellings_t2_limit(judged_rows="fitted")
+    spe_limit = pls_full.spe_limit()
     print(f"limits: T2 {t2_limit:.1f}, SPE {spe_limit:.1f}")
-    # limits: T2 8.7, SPE 6.2
+    # limits: T2 7.5, SPE 6.2
     flagged = design.design["compound"][((t2 > t2_limit) | (spe > spe_limit)).to_numpy()]
     print(int((t2 > t2_limit).sum()), int((spe > spe_limit).sum()), sorted(set(flagged)),
           f"{t2.max():.1f}")  # runs over T2, over SPE, their compounds, largest T2
     # 6 3 ['F'] 20.2
+    # fraction of the standardised model matrix that the three components reproduce
+    print(f"{1 - float((spe ** 2).sum()) / ((len(X_int) - 1) * X_int.shape[1]):.2f}")
+    # 0.29
 
     # Same four-way encoding as the score plot (colour_of, symbol, size defined above),
     # so the same run is trackable across the two figures: colour = compound,
@@ -1116,21 +1148,29 @@ for new rows:
     fig.add_scatter(x=[goal_t2], y=[float(goal.spe.iloc[0])],
                     mode="markers", name="goal: A at centre",
                     marker=dict(symbol="star", size=16, color="black"))
-    fig.add_vline(x=pls_full.hotellings_t2_limit(), line_dash="dash")
+    fig.add_vline(x=t2_limit, line_dash="dash")
     fig.add_hline(y=pls_full.spe_limit(), line_dash="dash")
     fig.update_layout(xaxis_title="Hotelling's T2", yaxis_title="SPE")
     fig.show()
 
-The goal's SPE is 1.6 and its :math:`T^2` is 0.06, both well inside the 95% limits of 6.2 and 8.7. It
-sits in the region the design covered, so the model's prediction there can be used as an inversion
-target. Most of the sixty runs also fall inside both limits. The exceptions, six beyond the
+The goal's SPE is 1.6 and its :math:`T^2` is 0.06, both well inside the 95% limits of 6.2 and 7.5
+drawn for the runs, and the :math:`T^2` limit for a new row such as the goal is wider still. Its
+coded settings are all zero, the centre of the studied region, so the model's prediction there can
+be used as an inversion target.
+
+The three components reproduce 29% of the standardised model matrix: the columns of a designed model
+matrix are close to orthogonal, so three directions cannot summarise them and most of every row is
+residual. The SPE and :math:`T^2` here therefore show how the coding places a row relative to the
+three components; whether a setting lies inside the studied region is read from its coded settings.
+
+Most of the sixty runs also fall inside both limits. The exceptions, six beyond the
 :math:`T^2` limit (the largest at 20) and three beyond the SPE limit, are all compound F. Those
 outliers are, somewhat surprisingly, mostly a property of the sum-based coding used for the compound,
 not of F particularly. The :ref:`next section <profile-categorical-coding>` writes the same model in
-three different ways and shows the outliers move from F to another level, or leave no run past the
-:math:`T^2` limit, as the coding changes. No matter which coding is used, we find compound A projects
-to a low-leverage, well-reconstructed point (its :math:`T^2` stays below 0.6 and its SPE between 1.0
-and 2.3).
+three different ways and shows the outliers move from F to another level, or shrink to a few runs
+just past the :math:`T^2` limit, as the coding changes. No matter which coding is used, we find
+compound A projects to a low-leverage, well-reconstructed point (its :math:`T^2` stays below 0.6 and
+its SPE between 1.0 and 2.3).
 
 .. figure:: ../figures/doe/colour-pls-t2-spe.png
     :align: center
@@ -1163,7 +1203,9 @@ difference from a reference level, here A, the all-zero row. A third coding is a
 comparison:
 
 - **Cell-means coding**, ``0 + C(compound)``: every compound has its own indicator column, with no
-  intercept and no omitted level.
+  intercept and no omitted level. In the interaction model below only the compound main effect is
+  written this way: the formula keeps the ``*`` operator, so each compound-by-factor slope is still
+  a treatment contrast against A.
 
 The UCLA statistical consulting group's `coding systems for categorical variables
 <https://stats.oarc.ucla.edu/spss/faq/coding-systems-for-categorical-variables-in-regression-analysis/>`__
@@ -1198,12 +1240,12 @@ stops holding:
     # 2 -> 0.17
     # 3 -> 0.00
 
-The full-rank ordinary least squares predictions match to :math:`10^{-15}` across the two codings. A
-PLS kept at one or two components does not: its predictions differ by 0.37 and 0.17 between sum and
-treatment coding, and only at three components, which is full rank for a three-term model, do they
-agree. The reason is in how each method builds its fit. Ordinary least squares projects the response
-onto the column space of the model, and that subspace is the same for every coding, so the fitted
-values are identical.
+At three components, which is full rank for a three-term model, PLS returns the ordinary least
+squares fit, and the predictions agree across the two codings (the last line of the output). A PLS
+kept at one or two components does not: its predictions differ by 0.37 and 0.17 between sum and
+treatment coding. The reason is in how each method builds its fit. Ordinary least squares projects
+the response onto the column space of the model, and that subspace is the same for every coding, so
+the fitted values are identical.
 
 .. admonition:: Projection onto the column space
 
@@ -1247,7 +1289,11 @@ under each coding and reading Hotelling's :math:`T^2` per run:
                                            categories=list(order))
         mat = dmatrix(formula, frame, return_type="dataframe")
         X = mat.drop(columns=["Intercept"], errors="ignore")
-        return PLS(n_components=3, scale=True).fit(X, curves)
+        return PLS(n_components=3, scale=True).fit(X, curves), mat.design_info
+
+    # the goal, compound A at the centre point, to project under each coding
+    centre_a = pd.DataFrame({"compound": ["A"], "concentration": [0.0], "co_solvent": [0.0],
+                             "pH": [0.0], "temperature": [0.0]})
 
     panels = [("sum, F omitted", rhs_sum, ("A", "B", "C", "D", "E", "F")),
               ("sum, A omitted", rhs_sum, ("F", "E", "D", "C", "B", "A")),
@@ -1256,28 +1302,35 @@ under each coding and reading Hotelling's :math:`T^2` per run:
 
     fig = make_subplots(rows=2, cols=2, subplot_titles=[p[0] for p in panels])
     for k, (title, formula, order) in enumerate(panels):
-        model = fit_coding(formula, order)
+        model, coding_info = fit_coding(formula, order)
         t2 = model.hotellings_t2_.iloc[:, -1]
+        goal_row = build_design_matrices([coding_info], centre_a, return_type="dataframe")[0]
+        goal_k = model.diagnose(goal_row.drop(columns=["Intercept"], errors="ignore"))
         r, c = divmod(k, 2)
         for comp in compounds:
             sel = (adf["compound"] == comp).to_numpy()
             fig.add_scatter(x=[comp] * int(sel.sum()), y=t2[sel], mode="markers",
                             marker=dict(color=colour_of[comp]), row=r + 1, col=c + 1,
                             showlegend=False)
-        fig.add_hline(y=model.hotellings_t2_limit(), line_dash="dash", row=r + 1, col=c + 1)
+        fig.add_hline(y=model.hotellings_t2_limit(judged_rows="fitted"), line_dash="dash",
+                      row=r + 1, col=c + 1)
         print(f"{title}: R2Y {model.r2_cumulative_.iloc[-1]:.2f}, "
-              f"{int((t2 > model.hotellings_t2_limit()).sum())} over, max {t2.max():.1f}")
-        # sum, F omitted: R2Y 0.88, 6 over, max 20.2
-        # sum, A omitted: R2Y 0.88, 6 over, max 17.8
-        # treatment, A reference: R2Y 0.90, 0 over, max 8.6
-        # cell-means: R2Y 0.90, 0 over, max 8.5
+              f"{int((t2 > model.hotellings_t2_limit(judged_rows='fitted')).sum())} over, "
+              f"max {t2.max():.1f}, "
+              f"goal T2 {float(goal_k.cumulative_hotellings_t2.iloc[0, -1]):.2f}, "
+              f"SPE {float(goal_k.spe.iloc[0]):.1f}")
+        # sum, F omitted: R2Y 0.88, 6 over, max 20.2, goal T2 0.06, SPE 1.6
+        # sum, A omitted: R2Y 0.88, 6 over, max 17.8, goal T2 3.47, SPE 1.8
+        # treatment, A reference: R2Y 0.90, 3 over, max 8.6, goal T2 0.02, SPE 1.0
+        # cell-means: R2Y 0.90, 2 over, max 8.5, goal T2 0.56, SPE 2.3
     fig.show()
 
-Under sum coding with F omitted, the six runs past the 95% :math:`T^2` limit of 8.7 are all compound
+Under sum coding with F omitted, the six runs past the 95% :math:`T^2` limit of 7.5 are all compound
 F, and the largest reaches 20. Omit A instead, by reversing the level order, and the six flagged runs
 become compound A, at a :math:`T^2` up to 18, while F now sits inside. Under treatment or cell-means
-coding, where no level is written at the far corner of the contrast space, no run passes the limit:
-the largest :math:`T^2` is 8.6. The omitted level's runs carry :math:`-1` in every sum contrast,
+coding, where no level is written at the far corner of the contrast space, three runs and two runs
+respectively pass the limit, none by much: the largest :math:`T^2` is 8.6. A few runs just past a
+95% limit is what that limit allows among sixty. The omitted level's runs carry :math:`-1` in every sum contrast,
 which places them at the :math:`(-1, \ldots, -1)` corner of the contrast space; ``scale=True`` puts
 the contrasts on a common scale, so those runs sit farthest from the centre and take the highest
 leverage. That effect belongs to the parameterization and moves with whichever level is omitted. This
@@ -1290,23 +1343,26 @@ the coding choice.
     :alt: colour-coding-diagnostics.py
 
     Hotelling's :math:`T^2` for each run at three components, under four codings of the same
-    interaction model. The dashed line is the 95% limit (8.7). The runs over the limit follow the
-    omitted sum-coding level, F when F is dropped and A when A is dropped; treatment and cell-means
-    coding, which place no level at the far corner of the contrast space, flag no run. The high
+    interaction model. The dashed line is the 95% limit for the runs the model was fitted to (7.5).
+    The runs far over the limit follow the omitted sum-coding level, F when F is dropped and A when
+    A is dropped; treatment and cell-means coding, which place no level at the far corner of the
+    contrast space, leave three and two runs just over it. The high
     leverage of the omitted level is a property of the coding, not of the chemistry.
 
 Two things do not move with the coding. The interaction F-tests and the full-rank least-squares
-coefficients are the same under all three, because they use the whole column space. And the goal
-projection stays inside both limits under all three: A is omitted by none of them, so compound A at
-the centre point keeps its :math:`T^2` below 0.6 and its SPE between 1.0 and 2.3. (Omit A
-instead, as the second panel does, and A's own runs become the flagged ones.) The goal check the
-inversion relies on does not depend on the choice among the three.
+fitted values are the same under all three, because they use the whole column space; the
+coefficients differ, as coordinates in different bases. And the goal projection stays inside both
+limits under all three: in none of them is A the level that sum coding carries as :math:`-1` in
+every contrast, so compound A at the centre point keeps its :math:`T^2` below 0.6 and its SPE
+between 1.0 and 2.3, as the block above prints. (Omit A instead, as the second panel does, and A's
+own runs become the flagged ones.) The goal check the inversion relies on does not depend on the
+choice among the three.
 
 The practical risk is a false alarm. A run past the :math:`T^2` or SPE limit is the usual signal to
-set that run aside, and here that signal falls on the runs of the omitted level for a reason that
-has nothing to do with the response. Dropping compound F would be unfortunate, since the validation
-reveals it to be one of the closest matches to the reference. So a coding choice would remove a
-leading candidate.
+investigate that run, and sometimes to set it aside, and here that signal falls on the runs of the
+omitted level for a reason that has nothing to do with the response. Dropping compound F would be
+unfortunate, since the validation reveals it to be one of the closest matches to the reference. So a
+coding choice would remove a leading candidate.
 
 The advice is then to try an alternative coding when unsure about removing outliers involved with
 coded columns in the model. Alternatively verify in the raw data, which is a step that should be done
@@ -1329,7 +1385,7 @@ One theme runs through this book: do not search for them by trial and error. The
 alternative is model inversion, running the model backwards from the desired output (the goal) to the
 input factors that produce it.
 
-The :ref:`product-development chapter <LVM_model_inversion_example>` sets this out for a PCA model,
+The :ref:`product-development section <LVM_model_inversion_example>` sets this out for a PCA model,
 using the loadings to map a target score to a recipe; here the same idea is applied to the PLS
 interaction model, with the compound held fixed and the continuous factors as the manipulated
 variables. The starting point for the method is Jaeckle and MacGregor's 1998 paper on `product design
@@ -1380,23 +1436,23 @@ the nominal centre.
         # E [ 0.61 -0.76  3.06 -0.15]
         # F [ 0.27 -2.06  1.47 -0.6 ]
 
-Converting each coded setting to real units gives the recipe that would make each candidate reproduce
-the reference profile as closely as possible. Because the response here is simulated, each recipe can
+Converting each coded setting to real units gives the recipe that the score match proposes for each
+candidate. Because the response here is simulated, each recipe can
 also be run back through the true simulator to measure how close it actually gets, reported as a
 root-mean-square error on the developed curve (``t1`` onward, since ``t0`` is noise) alongside the best
 attainable match, the closest any amplitude of that compound's fixed shape can reach (the
 :ref:`ground-truth check <profile-ground-truth-check>` below sets this out). The first two rows give
 the low and high level of each factor:
 
-.. list-table:: Continuous-factor settings that reproduce the reference goal (chromogen A at centre)
+.. list-table:: Score-match settings for the reference goal (chromogen A at centre)
     :widths: 18 15 15 10 15 15 15
     :header-rows: 1
 
     *   - Chromogen
-        - Concentration (umol/L)
+        - Concentration (µmol/L)
         - Co-solvent (% v/v)
         - pH
-        - Temperature (degC)
+        - Temperature (°C)
         - Best match RMSE (t1-t9)
         - Validated RMSE (t1-t9)
     *   - Low level
@@ -1472,28 +1528,28 @@ match below closes most of that gap.
     :width: 720px
     :alt: colour-pls-inversion.py
 
-    The inverted continuous-factor settings that place each candidate on the reference goal, in coded
-    units, one row per factor, with light dashed separators between the rows. The shaded band between
-    the dashed lines at :math:`-1` and :math:`+1` is the studied range. Only B is reachable within the
-    ranges; C needs a pH just above the studied window, D a higher concentration and co-solvent, E a
-    pH far above the window, and F a lower co-solvent and a higher pH. A setting outside the window is
-    marked with a heavy outline.
+    The inverted continuous-factor settings that place each candidate on the three-component score
+    of the reference goal, in coded units, one row per factor, with light dashed separators between
+    the rows. The shaded band between the dashed lines at :math:`-1` and :math:`+1` is the studied
+    range. Only B is reachable within the ranges; C needs a pH just above the studied window, D a
+    higher concentration and co-solvent, E a pH far above the window, and F a lower co-solvent and a
+    higher pH. A setting outside the window is marked with a heavy outline.
 
 The compensation figure shows the coded settings directly; a Plotly version, with the studied range
 shaded and light separators between the factor rows:
 
 .. code-block:: python
 
-    factors = ["concentration", "co_solvent", "pH", "temperature"]
+    factor_names = ["concentration", "co_solvent", "pH", "temperature"]
     coded = pd.DataFrame({c: compensate(c) for c in ["B", "C", "D", "E", "F"]},
-                         index=factors)
+                         index=factor_names)
 
     fig = go.Figure()
     fig.add_vrect(x0=-1, x1=1, fillcolor="#e8eef5", line_width=0)
     for ysep in (0.5, 1.5, 2.5):  # separate each factor into its own lane
         fig.add_hline(y=ysep, line=dict(color="#cccccc", dash="dash", width=0.7))
     for c in coded.columns:
-        fig.add_scatter(x=coded[c], y=factors, mode="markers", name=c)
+        fig.add_scatter(x=coded[c], y=factor_names, mode="markers", name=c)
     fig.update_layout(xaxis_title="coded setting to match the goal (0 = nominal centre)")
     fig.show()
 
@@ -1518,17 +1574,20 @@ same question about the same data and return three different recipes.
     For each candidate and each way of posing the inversion, whether the recipe stays within the
     studied ranges or, where it does not, which factors leave the window and by how much (in real
     units, with the crossed bound in brackets). The first three columns match the three-component
-    score, one per coding, and give three different recipes; the fourth matches the predicted ten-point
-    curve at full rank, the same under any coding, and places every candidate outside the ranges, B
-    by the smallest step. A modest step outside the coded box is the extrapolation a designed
-    experiment supports, so a crossed bound is a flag, not a disqualification.
+    score, one per coding, and give three different recipes; the fourth matches the predicted
+    ten-point curve at full rank, the same under any coding, and places every candidate outside the
+    ranges, B by the smallest step. A modest step outside the coded box is an extrapolation, so a
+    crossed bound is a flag that calls for a confirmation run.
 
 A reading that does not depend on the coding matches the model's **predicted** ten-point curve rather
 than the score, built from the measured runs, so no ground truth is needed here (the ground truth
 enters only in the validation below). Matching all ten points is over-determined against the four
 factors, which is exactly why the inversion above worked in the reduced three-component score; the
 trade is that the predicted curve, unlike the score, does not depend on the coding, so its
-least-squares closest match gives a coding-invariant reading:
+least-squares closest match gives a coding-invariant reading. This step does not use the
+three-component PLS model: the code fits the same model matrix to the ten time points by ordinary
+least squares, one regression per time point, which at full rank is also what PLS with all of its
+components returns:
 
 .. code-block:: python
 
@@ -1560,18 +1619,18 @@ least-squares closest match gives a coding-invariant reading:
         # F [ 1.11 -1.18  1.45  2.41]
 
 The curve match places every candidate outside the studied box; the grid above gives each factor and
-the bound it crosses. A modest step outside is not disqualifying: it is the extrapolation a designed
-experiment is built to support, paid for by a larger prediction variance. B steps out the least, to a
-co-solvent of 2.8% v/v and a temperature of 35.6 degC (coded :math:`-1.22` and 1.06). F needs all
-four factors outside, the temperature farthest, at 49 degC (coded 2.41). Other settings land farther
-out, D at a concentration of 16.1 umol/L (coded 3.69) and E at a temperature of 59 degC (coded 3.41),
-which itself signals that the amplitude-only factors cannot reproduce those shapes.
-Whether a setting is worth using is separate from whether it sits in the box, and is checked below
-against the ground truth. The score match and curve match ask different things: the three-component
-score is a low-rank summary several candidates reach with small moves, while the full curve asks for
-the whole profile, which the factors mostly cannot give, since they move amplitude while the compounds
-differ in late-time shape. Shape, not amplitude, is the binding constraint, returning to the
-shape-distance ranking: B is closest to the reference, then F.
+the bound it crosses. A modest step outside is an extrapolation: the prediction variance is larger
+there and the model form is untested, so such a setting needs a confirmation run. B steps out the
+least, to a co-solvent of 2.8% v/v and a temperature of 35.6 °C (coded :math:`-1.22` and 1.06). F
+needs all four factors outside, the temperature farthest, at 49 °C (coded 2.41). Other settings land
+farther out, D at a concentration of 16.1 µmol/L (coded 3.69) and E at a temperature of 59 °C (coded
+3.41). Whether a setting is worth using is separate from whether it sits in the box, and is checked
+below against the ground truth. The score match and curve match ask different things: the
+three-component score is a low-rank summary several candidates reach with small moves, while the
+full curve asks for the whole profile, which the factors mostly cannot give, since they move
+amplitude while the compounds differ in late-time shape. Shape, not amplitude, is the binding
+constraint, and the :ref:`ground-truth check <profile-ground-truth-check>` below ranks the
+candidates by it: B is closest to the reference, then F.
 
 Adding a new chromogen
 ----------------------
@@ -1672,15 +1731,16 @@ belongs to F, which the six-level model had omitted. Every existing departure is
 an average that includes G, so all six are redefined. For carrying the fitted results forward,
 treatment and cell-means leave what is already known untouched; sum coding rewrites it.
 
-The efficient route is to augment the existing design rather than start again. The number of new runs
-follows from how many terms G brings. The model gives each compound its own mean and its own slopes on
-co-solvent, pH and temperature, while the concentration slope is shared across compounds. So in the
-interaction model G carries four terms of its own: a mean and three interaction slopes. Four terms
-need at least four runs of G, placed so co-solvent, pH and temperature
-are not confounded (a four-run resolution-III fraction in the three factors, with concentration held
-at the centre since its slope is borrowed). Four runs estimate the four terms and leave nothing over
-to check them; six to eight give a residual degree of freedom or two to test the fit and show any
-curvature.
+The efficient route is to augment the existing design rather than start again. The number of new
+runs follows from how many terms G brings. The model gives each compound its own mean and its own
+slopes on co-solvent, pH and temperature, while the concentration slope is shared across compounds.
+So in the interaction model G carries four terms of its own: a mean and three interaction slopes.
+That count rests on the shared concentration slope, an assumption of the model that this study does
+not test. Four terms need at least four runs of G, placed so co-solvent, pH and temperature are not
+confounded (a four-run resolution-III fraction in the three factors, with concentration held at the
+centre since its slope is borrowed). Four runs estimate the four terms and leave nothing over to
+check them; six to eight give two to four residual degrees of freedom to test the fit. Showing
+curvature would also need centre runs.
 
 Those runs have to use G. None of the sixty existing runs did, so G's own mean and slopes cannot be
 read from them. What the sixty runs still provide is the shared concentration slope and a pooled
@@ -1709,20 +1769,23 @@ interaction model:
                               "co_solvent": a, "pH": b, "temperature": c}
                              for a, b, c in rows])
 
+    # the compound as a plain factor, so that categorical_coding sets its coding
+    rhs_plain = rhs.replace("C(compound, Sum)", "compound")
     # base has no G: patsy fits the six-level model
     for label, block in [("base", base.iloc[:0]),
                          ("+4", g_block(res3)), ("+8", g_block(full))]:
         aug = pd.concat([base, block], ignore_index=True)
-        m = evaluate_design(aug, model=rhs,
+        m = evaluate_design(aug, model=rhs_plain,
                             metric=["d_efficiency", "average_prediction_variance",
-                                    "g_efficiency", "fds"])
+                                    "g_efficiency", "fds"],
+                            categorical_coding="orthogonal")
         q = m["fds"]["quantiles"]
         print(label, len(aug), round(m["d_efficiency"], 1),
               f"{m['average_prediction_variance']:.3g}",
               round(m["g_efficiency"], 1), round(q["0.5"], 2), round(q["1"], 2))
-    # base 60 23.9 0.258 56.3 0.25 0.74
-    # +4   64 19.6 0.294 44.3 0.27 1.02
-    # +8   68 20.3 0.258 57.6 0.25 0.74
+    # base 60 75.1 0.258 56.3 0.25 0.74
+    # +4   64 74.9 0.294 44.3 0.27 1.02
+    # +8   68 77.6 0.258 57.6 0.25 0.74
 
 .. list-table:: Design quality before and after adding compound G (interaction model)
     :widths: 30 16 16 16
@@ -1733,9 +1796,9 @@ interaction model:
         - 60 + 4 G (64)
         - 60 + 8 G (68)
     *   - :math:`\uparrow` D-efficiency
-        - 23.9\*
-        - 19.6
-        - 20.3
+        - 75.1
+        - 74.9
+        - 77.6
     *   - :math:`\downarrow` Average prediction variance
         - 0.258
         - 0.294
@@ -1754,16 +1817,19 @@ interaction model:
         - 0.74
 
 The base column scores the six-level interaction model (24 terms); with no G runs it cannot estimate
-the seven-level model at all, which is the reason to augment rather than start again. The +4 and +8
+the seven-level model at all, so G runs must be added; the sixty runs are kept because they already
+estimate the other terms and the error variance. The +4 and +8
 columns score that seven-level model (28 terms), so the base and augmented columns carry a different
 number of parameters and are not directly comparable.
 
-The asterisk on the base D-efficiency marks that gap: the apparent fall from 23.9 to 20.3 is the move
-from 24 to 28 parameters, not a design that got worse. It is worth recalling what the two criteria
-measure. D-optimality maximizes the information determinant :math:`|\mathbf{X}^T\mathbf{X}|`, which
-sharpens the coefficient estimates; I-optimality minimizes the prediction variance averaged over the
-factor region. The aim here is to predict the colour-development curve across that region, not to pin
-down coefficients as precisely as possible, so the average prediction variance is the row to watch.
+The D-efficiency row has the compound in :ref:`orthogonal coding <DOE-orthogonal-coding>`, as in the
+design scoring at the start, and its :math:`1/p` root allows for the number of terms: the four-run
+block leaves it nearly unchanged and the eight-run block raises it. It is worth recalling what the
+two criteria measure. D-optimality maximizes the information determinant
+:math:`|\mathbf{X}^T\mathbf{X}|`, which sharpens the coefficient estimates; I-optimality minimizes
+the prediction variance averaged over the factor region. The aim here is to predict the
+colour-development curve across that region, not to pin down coefficients as precisely as possible,
+so the average prediction variance is the row to watch.
 
 The eight-run block gives a lower average prediction variance than the four-run block (0.258 against
 0.294); it also lowers the worst-case prediction variance (FDS max 0.74 against 1.02) and buys
@@ -1771,10 +1837,11 @@ residual degrees of freedom to check G's fit. These numbers use the interaction 
 they are not comparable to the quadratic-model scores of the six-level design; the four-run count
 itself is a property of the smaller interaction model.
 
-One route needs no runs at all. If the compounds carried measured molecular descriptors, a
-property-to-property model could place G from its structure, the statistical-molecular-design approach
-of `Muteki and MacGregor
-<https://literature.learnche.org/item/170/sequential-design-of-mixture-experiments-for-the-development-of-new-products>`__.
+One route could place G before any run. If the compounds carried measured molecular descriptors, a
+model built on those descriptors could predict G from its structure, a prediction to be confirmed by
+a few runs. This is the statistical molecular design that `Muteki, MacGregor and Ueda (2007)
+<https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-selection-of-ingredients-and-their-ratios>`__
+combine with mixture designs.
 Here the compounds are unordered categories with no descriptors, so each one is independent and G is
 known only once it is run.
 
@@ -1870,8 +1937,8 @@ close.
 
 The developed part of the curve makes the accuracy plainer. Dropping the first time point, where
 every curve is near zero, and tightening the vertical axis to the plotted range (so it does not start
-at zero) shows each candidate's best inverted solution against the reference at the scale of the
-differences that remain:
+at zero) shows the closest curve each candidate could give at any amplitude, computed from the
+generating model, against the reference at the scale of the differences that remain:
 
 .. code-block:: python
 
@@ -1899,37 +1966,42 @@ band; D and E separate at the tail, the late-time drift amplitude cannot remove.
     :alt: colour-emulation-detail.py
 
     The developed part of the curve (t0 omitted, vertical axis tightened to the plotted range so it
-    excludes zero), showing each candidate's best inverted solution against the reference. B and F
-    track the reference across the whole developed curve; C stays close; D and E lift away at the
-    tail, by their late-time drift. The legend gives each candidate's RMSE to the reference.
+    excludes zero), showing the closest curve each candidate could give at any amplitude, computed
+    from the generating model, against the reference. B and F track the reference across the whole
+    developed curve; C stays close; D and E lift away at the tail, by their late-time drift. The
+    legend gives each candidate's RMSE to the reference.
 
-So the inversion does its job: for each candidate it finds the settings that bring the curve as close
-to the reference as that candidate's shape allows, recovering the drift ordering B, F, C, D, E.
+The curve match comes within 0.02 absorbance units of each candidate's best attainable match and
+recovers the drift ordering B, F, C, D, E. The score match, whose validated errors order the
+candidates B, C, D, F, E, does not.
 
 .. _profile-constrained-inversion:
 
-One variant of the inversion is worth ruling out. The inversions above hold each candidate on the
-goal's projection, matching its three-component score or its predicted curve, so each solution sits
-close to the model plane. `Muteki and MacGregor (2007)
+One variant of the inversion is worth trying. The score match above fixes the three scores and
+leaves the SPE free; the curve match constrains neither :math:`T^2` nor the SPE. `Muteki and
+MacGregor (2007)
 <https://literature.learnche.org/item/170/sequential-design-of-mixture-experiments-for-the-development-of-new-products>`__
-pose the inversion as a constrained optimization: minimize the distance to the target subject to
-Hotelling's :math:`T^2` and the SPE staying below their limits, so the solution may float off the
-model plane. Their objective drives the
-latent score to the target; here it drives the predicted curve, under the same :math:`T^2` and SPE
-constraints. With both free to rise to their 95% limits, it does not bring any candidate below its
-best attainable match:
+pose the inversion as a constrained optimization: minimize the distance to the target subject to a
+bound on Hotelling's :math:`T^2`, with the SPE held close to zero so that the solution stays on the
+model plane. Their objective drives the latent score to the target. The variant here drives the
+predicted curve, and lets both :math:`T^2` and the SPE rise to their 95% limits, so the solution may
+leave the model plane. It does not bring any candidate below its best attainable match, which no
+setting can do, since that match is the smallest deviation over every amplitude of the candidate's
+shape:
 
 .. code-block:: python
 
     from scipy.optimize import minimize
 
-    t2_lim, spe_lim = pls_full.hotellings_t2_limit(), pls_full.spe_limit()
+    # an inverted point is a new row, so it is held below the limit for new rows
+    t2_lim, spe_lim = pls_full.hotellings_t2_limit(judged_rows="new"), pls_full.spe_limit()
 
     def t2_spe(compound, coded):  # 3-component diagnostics of an inverted point
         d = pls_full.diagnose(encode(compound, *coded))
         return float(d.cumulative_hotellings_t2.iloc[0, -1]), float(d.spe.iloc[0])
 
-    def relaxed_inversion(compound):  # constrained inversion (Muteki-MacGregor 2007)
+    # constrained inversion after Muteki and MacGregor (2007), with the SPE bound relaxed
+    def relaxed_inversion(compound):
         objective = lambda c: float(np.sum((y_goal - curve_of(compound, c)) ** 2))
         limits = [{"type": "ineq", "fun": lambda c: t2_lim - t2_spe(compound, c)[0]},
                   {"type": "ineq", "fun": lambda c: spe_lim - t2_spe(compound, c)[1]}]
@@ -1954,15 +2026,15 @@ centre and re-optimizing over concentration and pH alone also leaves every candi
 best attainable match.
 The off-plane freedom the continuous factors reach is amplitude, not shape, so it cannot close a
 compound's late-time drift: the closest attainable curve stays the projection of the target onto the
-model plane, which is Muteki and MacGregor's feasibility condition.
+model plane, which is what Muteki and MacGregor state for a target that cannot be reached.
 
 Read together, the answer to which compound matches the reference is not one candidate but a graded
 ranking that depends on how the question is posed. The score match returns a binary reachable set that
 changes with the coding and with where the studied box is drawn, a statement about a low-rank
 projection. The curve match, checked against the ground truth, gives the reading that holds: the
 candidates line up by their fixed curve shape, B closest and F next, then C, with D and E not
-reproducible however the factors are set. F is not singled out; it sits second behind B, as the
-shape-distance ranking said at the start.
+reproducible however the factors are set. F is not singled out; it sits second behind B, the
+order of the known late-time drift.
 
 The model that generated the data
 ---------------------------------
@@ -2029,13 +2101,17 @@ analogs drift by the amounts set at the start:
 
 Set against what the analysis recovered, the generative model lines up on the readings the study
 leaned on. The drift column orders the compounds B, F, C, D, E by distance from the reference, the
-same order the shape-distance ranking and the ground-truth inversion check produced, and A's zero
+same order the ground-truth inversion check produced, and A's zero
 drift is why it serves as the reference. The concentration slope is shared and positive, matching the
 single amplitude direction the first PLS component picked out. Across the six compounds the
 per-compound slopes spread most on pH, which also has the largest interaction F-test; the spreads on
 temperature and co-solvent are closer to each other, and their two F-tests tie at 15. The recovered
 coefficients are departures from the average compound rather than the raw slopes, so they do not
-equal the table entries term for term, but their signs and relative sizes track it.
+equal the table entries term for term, but their signs and relative sizes track it. They are also
+coefficients of the peak, which is the amplitude multiplied by the largest value of the compound's
+shape (1 plus the drift for a compound that drifts upward): that factor scales every slope, and it
+gives the compounds different mean peaks although the generating amplitude has no compound main
+effect.
 
 A single design, several questions
 ----------------------------------
@@ -2047,11 +2123,11 @@ ten-point response was modelled with ``PLS`` and reduced to interaction tests wi
 
 The study answered several questions from a single design:
 
-- all interactions of the chemical compound with the continuous process variables were significant
+- the chemical compound interacts significantly with the co-solvent, the pH and the temperature
   (objectives 1 to 3);
 - the process for inverting the model to achieve a desired colour curve was shown; since we also had
   the known ground truth, we could verify the result, with compound B matching to within about half
-  the measurement noise and compound F to about one and a half times it (objective 4);
+  the measurement noise and compound F to about one and a half times it (objectives 4 and 5);
 - the choice of categorical coding changed which candidates the low-rank score match declared
   reachable, so we compared the sum, reference, and cell-means codings and how each was interpreted;
 - a new compound was introduced as an extra level of the categorical factor, augmenting the original
