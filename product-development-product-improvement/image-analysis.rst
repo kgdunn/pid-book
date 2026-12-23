@@ -8,9 +8,9 @@ Multivariate image analysis
 	pair: multivariate image analysis; applications
 	single: image unfolding
 
-This section just gives a impression how 3-D and higher dimensional data sets are dealt with. Tools such as PCA and PLS work on two-dimensional matrices. When we receive a 3-dimensional array, such as an image, or a batch data set, then we must unfold that array into a (2D) matrix if we want to use PCA and PLS in the usual manner.
+This section just gives an impression how 3-D and higher dimensional data sets are dealt with. Tools such as PCA and PLS work on two-dimensional matrices. When we receive a 3-dimensional array, such as an image, or a batch data set, then we must unfold that array into a (2D) matrix if we want to use PCA and PLS in the usual manner.
 
-The following illustration shows how we deal with an image, such as the one taken from a colour camera. Imagine we have :math:`I` rows and :math:`J` columns of pixels, on 3 layers (red, green and blue wavelengths). Each entry in this array is an intensity value, a number between 0 and 255. For example, a pure red pixel is has the following 3 intensity values in layer 1, 2 and 3: (255, 0, 0), because layer 1 contains the intensity of the red wavelengths. A pure blue pixel would be (0, 0, 255), while a pure green pixel would be (0, 255, 0) and a pure white pixel is (255, 255, 255). In other words, each pixel is represented as a triplet of 3 intensity values.
+The following illustration shows how we deal with an image, such as the one taken from a colour camera. Imagine we have :math:`I` rows and :math:`J` columns of pixels, on 3 layers (red, green and blue wavelengths). Each entry in this array is an intensity value, a number between 0 and 255. For example, a pure red pixel has the following 3 intensity values in layer 1, 2 and 3: (255, 0, 0), because layer 1 contains the intensity of the red wavelengths. A pure blue pixel would be (0, 0, 255), while a pure green pixel would be (0, 255, 0) and a pure white pixel is (255, 255, 255). In other words, each pixel is represented as a triplet of 3 intensity values.
 
 .. image:: ../figures/image/image-unfolding.jpg
 	:alt:	../figures/image/image-unfolding.jpg
@@ -26,10 +26,10 @@ In the unfolded matrix we have :math:`IJ` rows and 3 columns. In other words, ea
 	:width: 900px
 	:align: center
 
-You can learn more about using PCA on image data in the manual that accompanies the interactive software that is freely available from https://macc.mcmaster.ca/maccmia.php.
+You can learn more about using PCA on image data in the papers of Bharati and MacGregor listed below.
 
-References to incorporate
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Further reading
+~~~~~~~~~~~~~~~
 
 Foundational MIA papers and books
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -71,7 +71,7 @@ Industrial applications and case studies
 
 * Jay Liu, Manish H. Bharati, Kevin G. Dunn and John F. MacGregor, "`Automatic masking in multivariate image analysis using support vector machines <https://literature.learnche.org/item/42/automatic-masking-in-multivariate-image-analysis-using-support-vector-machines>`_", *Chemometrics and Intelligent Laboratory Systems*, **79**, 42-54, 2005.
 
-* Gabor Szatvanyi, Carl Duchesne and G. Bartolacci, "`Multivariate image analysis of flames for product quality and combustion control in rotary kilns <https://literature.learnche.org/item/141/multivariate-image-analysis-of-flames-for-product-quality-and-combustion-control-in-rotary-kilns>`_", *Industrial and Engineering Chemistry Research*, **45**, 4706-4715, 2005.
+* Gabor Szatvanyi, Carl Duchesne and G. Bartolacci, "`Multivariate image analysis of flames for product quality and combustion control in rotary kilns <https://literature.learnche.org/item/141/multivariate-image-analysis-of-flames-for-product-quality-and-combustion-control-in-rotary-kilns>`_", *Industrial and Engineering Chemistry Research*, **45**, 4706-4715, 2006.
 
 * Jay Liu and John F. MacGregor, "`On the extraction of spectral and spatial information from images <https://literature.learnche.org/item/125/on-the-extraction-of-spectral-and-spatial-information-from-images>`_", *Chemometrics and Intelligent Laboratory Systems*, **85**, 119-130, 2007.
 

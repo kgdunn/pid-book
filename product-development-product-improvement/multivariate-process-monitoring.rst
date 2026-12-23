@@ -36,7 +36,7 @@ Monitoring with latent variable methods
 
 Any variable can be monitored using control charts, as we saw in the earlier section on :ref:`process monitoring <SECTION-process-monitoring>`. The main purpose of these charts is to rapidly distinguish between two types of operation: in-control and out-of-control. We also aim to have a minimum number of false alarms (type I error: we raise an alarm when one isn't necessary) and the lowest number of false negatives possible (type II error, when an alarm should be raised, but we don't pick up the problem with the chart). We used Shewhart charts, CUSUM and EWMA charts to achieve these goals.
 
-Consider the case of two variables, called :math:`x_1` and :math:`x_2`, shown on the right, on the two horizontal axes. These could be time-oriented data, or just measurements from various sequential batches of material. The main point is that each variable's :math:`3\sigma` Shewhart control limits indicate that all observations are within control. It may not be apparent, but these two variables are negatively correlated with each other: as :math:`x_1` increases, the :math:`x_2` value decreases.
+Consider the case of two variables, called :math:`x_1` and :math:`x_2`, each with its own control chart in the figure. These could be time-oriented data, or just measurements from various sequential batches of material. The main point is that each variable's :math:`3\sigma` Shewhart control limits flag only one of the 50 observations: sample 30, on the :math:`x_1` chart, which is discussed below. It may not be apparent, but these two variables are negatively correlated with each other: as :math:`x_1` increases, the :math:`x_2` value decreases.
 
 .. figure:: ../figures/monitoring/two-axis-monitoring-plot.png
 	:alt: Joint scatter plot of two negatively correlated variables with their T-squared ellipse, beside each variable's own control chart, marking one sample that only the ellipse flags and one that only a control chart flags
@@ -44,13 +44,13 @@ Consider the case of two variables, called :math:`x_1` and :math:`x_2`, shown on
 	:width: 900px
 	:align: center
 
-Rearranging the axes at 90 degrees to each other, and plotting the joint scatter plot of the two variables in the upper left corner reveals the negative correlation, if you didn't notice it initially. Ignore the ellipse for now. It is clear that sample 11, marked and labelled in all three panels, is very different from the other samples. It is not an outlier from the perspective of :math:`x_1`, nor of :math:`x_2`, but jointly it is an outlier. This particular batch of materials would result in very different process operation and final product quality to the other samples. Yet a producer using separate control charts for :math:`x_1` and :math:`x_2` would not pick up this problem.
+Rearranging the axes at 90 degrees to each other, and plotting the joint scatter plot of the two variables in the upper left corner reveals the negative correlation, if you didn't notice it initially. The ellipse is the 99.9% Hotelling's :math:`T^2` limit for the two variables jointly, a different level from the 99.73% of each pair of :math:`3\sigma` limits. It is clear that sample 11, marked and labelled in all three panels, is very different from the other samples. It is not an outlier from the perspective of :math:`x_1`, nor of :math:`x_2`, but jointly it is an outlier. This particular batch of materials would result in very different process operation and final product quality to the other samples. Yet a producer using separate control charts for :math:`x_1` and :math:`x_2` would not pick up this problem.
 
 Sample 30, marked in the same three panels, shows the disagreement running the other way. Its :math:`x_1` value falls outside that variable's own :math:`3\sigma` limit, so the :math:`x_1` chart raises an alarm, while its :math:`x_2` value is unremarkable. Jointly, though, it sits inside the ellipse. A low :math:`x_1` together with a high :math:`x_2` is the direction in which these two variables move anyway, and the ellipse reaches furthest in that direction, so the pair of measurements is ordinary even though one of them on its own is not. Reacting to that alarm means stopping a process that is behaving normally: a type I error, and a cost paid in lost production rather than in lost quality.
 
 So the two views disagree in both directions. A sample can be inside every univariate limit and still be jointly unusual, as sample 11 is, and a sample can breach a univariate limit and still be jointly ordinary, as sample 30 is. The limits are different shapes: the univariate charts together mark out a rectangle, while the joint limit is an ellipse tilted along the correlation. Neither shape contains the other.
 
-While using univariate control charts is *necessary* to pick up problems, univariate charts are not *sufficient* to pick up all quality problems if the variables are correlated. The key point here is that **quality is a multivariate attribute**. All our measurements on a system must be jointly within in the limits of common operation. Using only univariate control charts will raise the type II error: an alarm should be raised, but we don't pick up the problem with the charts.
+While using univariate control charts is *necessary* to pick up problems, univariate charts are not *sufficient* to pick up all quality problems if the variables are correlated. The key point here is that **quality is a multivariate attribute**. All our measurements on a system must be jointly within the limits of common operation. Using only univariate control charts will raise the type II error: an alarm should be raised, but we don't pick up the problem with the charts.
 
 Let's take a look at how process monitoring can be improved when dealing with *many attributes* (many variables). We note here that the same charts are used: Shewhart, CUSUM and EWMA charts, the only difference is that we replace the variables in the charts with variables from a *latent variable model*. We monitor instead the:
 
@@ -62,13 +62,13 @@ The last two values are particularly appealing: they measure the on-the-plane an
 
 There are a few other good reasons to use latent variables models:
 
-	*	The scores are orthogonal, totally uncorrelated to each other. The scores are also unrelated to the SPE: this means that we are not going to inflate our type II error rate, which happens when using correlated variables.
+	*	The scores are uncorrelated with each other in the data used to build the model, and the residuals of those rows are orthogonal to the scores, so |T2| and SPE describe two separate kinds of deviation. Two charts in place of :math:`K` also keep the overall false alarm rate low, because that rate grows with the number of charts that are watched.
 
 	*	There are far fewer scores than original variables on the process, yet the scores capture all the essential variation in the original data, leading to fewer monitoring charts on the operators' screens.
 
 	*	We can calculate the scores, |T2| and SPE values even if there are missing data present; conversely, univariate charts have gaps when sensors go off-line.
 
-	*	Rather than waiting for laboratory final quality checks, we can use the automated measurements from our process. There are many more of these measurements, so they will be correlated -- we have to use latent variable tools. The process data are usually measured with greater accuracy than the lab values, and they are measured at higher frequency (often once per second). Furthermore, if a problem is detected in the lab values, then we would have to come back to these process data anyway to uncover the reason for the problem.
+	*	Rather than waiting for laboratory final quality checks, we can use the automated measurements from our process. There are many more of these measurements, so they will be correlated -- we have to use latent variable tools. The process data are usually measured with better precision (less noise) than the lab values, and they are measured at a much higher frequency (often once per second). Furthermore, if a problem is detected in the lab values, then we would have to come back to these process data anyway to uncover the reason for the problem.
 
 	*	But by far, one of the most valuable attributes of the process data is the fact that they are measured in real-time. The residence time in complex processes can be in the order of hours to days, going from start to end. Having to wait till much later in time to detect problems, based on lab measurements can lead to monetary losses as off-spec product must be discarded or reworked. Conversely, having the large quantity of data available in real-time means we can detect faults as they occur (making it much easier to decode what went wrong). But we need to use a tool that handles these highly correlated measurements.
 
@@ -91,15 +91,15 @@ The procedure for building a multivariate monitoring chart, i.e. the phase I ste
 
 		*	Prune out observations which have high |T2| and SPE (after verifying they are outliers).
 
-		*	Prune out variables in |X| that have low :math:`R^2`.
+		*	Prune out variables in |X| that have low :math:`R^2`. The model does not describe such a variable, so once it is removed it needs its own univariate chart if it is still to be monitored.
 
 	*	The observations that are pruned out are excellent testing data that can be set aside and used later to verify the detection limits for the scores, |T2| and SPE.
 
 	*	The control limits depend on the type of variable:
 
-		*	Each score has variance of :math:`s_a^2`, so this can be used to derive the Shewhart or EWMA control limits. Recall that Shewhart limits are typically placed at :math:`\pm 3 \sigma/\sqrt{n}`, for subgroups of size :math:`n`.
+		*	Each score has variance of :math:`s_a^2`, so this can be used to derive the Shewhart or EWMA control limits. If each row of |X| is one observation (or one subgroup mean) and each new row is plotted as it arrives, the Shewhart limits for score :math:`a` are :math:`\pm 3 s_a`.
 
-		*	Hotelling's |T2| and SPE have limits provided by the software (we do not derive here how these limits are calculated, though its not difficult).
+		*	Hotelling's |T2| and SPE have limits provided by the software (we do not derive here how these limits are calculated, though it is not difficult).
 
 		However, do not feel that these control limits are fixed. Adjust them up or down, using your testing data to find the desirable levels of type I and type II error.
 
@@ -120,7 +120,7 @@ The usual phase II approach when an alarm is raised is to investigate the variab
 			\mathbf{e}'_{\text{new}} &= \mathbf{x}'_\text{new} - \hat{\mathbf{x}}'_\text{new} = \mathbf{x}'_\text{new} - \mathbf{t}'_\text{new} \mathbf{P}'\\
 			  				&= \begin{bmatrix}(x_{\text{new},1} - \hat{x}_{\text{new},1}) & (x_{\text{new},2} - \hat{x}_{\text{new},2}) & \ldots & (x_{\text{new},k} - \hat{x}_{\text{new},k}) &  \ldots & (x_{\text{new},K} - \hat{x}_{\text{new},K})\end{bmatrix}
 
-	*	|T2| alarm: an alarm in |T2| implies one or more scores are large. In many cases it is sufficient to go investigate the score(s) that caused the value of :math:`T^2_\text{new}` to be large. Though as long as the SPE value is below its alarm level, many practitioners will argue that a high |T2| value really isn't an alarm at all; it indicates that the observation is multivariately in-control (on the plane), but beyond the boundaries of what has been observed when the model was built. My advice is to consider this point tentative: investigate it further (it might well be an interesting operating point that still produces good product).
+	*	|T2| alarm: an alarm in |T2| implies one or more scores are large. In many cases it is sufficient to go investigate the score(s) that caused the value of :math:`T^2_\text{new}` to be large. Though as long as the SPE value is below its alarm level, many practitioners will argue that a high |T2| value really isn't an alarm at all; it indicates that the observation is multivariately in-control (on the plane), but beyond the boundaries of what has been observed when the model was built. Our advice is to consider this point tentative: investigate it further (it might well be an interesting operating point that still produces good product).
 
 .. _APPS_multivariate_monitoring_flotation:
 
@@ -128,12 +128,13 @@ The flotation cell
 ~~~~~~~~~~~~~~~~~~
 
 `Flotation <https://openmv.net/info/flotation-cell>`_ is the workhorse
-separation step in mineral processing. Crushed ore is mixed with water and a
+separation step in mineral processing. Finely ground ore is mixed with water and a
 collector reagent into a slurry, fed into an agitated tank, and aerated from
 below. Hydrophobic particles (the valuable mineral) attach to the rising
 bubbles and concentrate in the froth at the surface; hydrophilic particles
-(the gangue) sink and leave through the tailings stream. The product is the
-froth that overflows. Five process tags are recorded every 30 seconds:
+(the gangue) stay in the pulp and leave through the tailings stream. The product is the
+froth that overflows. The data come from a zinc-lead flotation cell, where five process
+tags are recorded about every 30 seconds:
 
 * ``Feed rate`` -- slurry feed into the cell (tonnes per hour),
 * ``Upstream pH`` -- pH of the upstream conditioner where collector dosing
@@ -143,8 +144,9 @@ froth that overflows. Five process tags are recorded every 30 seconds:
 * ``Pulp level`` -- froth-pulp interface depth inside the cell,
 * ``Air flow rate`` -- aeration rate into the bottom of the cell.
 
-The dataset is a 30-second sampling of those five tags over two consecutive
-days. The first 479 observations (all of 15 December 2004 and the first sample
+The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours
+(the evening of 15 December 2004 and most of 16 December), with one gap of 28
+minutes that falls inside one phase-1 subgroup. The first 479 observations (all of 15 December 2004 and the first sample
 of 16 December) were visibly unsettled and make a poor in-control reference,
 so we discard them entirely. Phase 1 is the next 1000 observations (125
 4-minute subgroups of 8 samples, plenty for fitting a 2-component PCA model
@@ -171,6 +173,14 @@ Loading the data and setting up the phase split:
 	phase1 = num.iloc[N_DROP : N_DROP + N_PHASE1_RAW].reset_index(drop=True)
 	phase2 = num.iloc[N_DROP + N_PHASE1_RAW :].reset_index(drop=True)
 	print(f"phase1 shape: {phase1.shape}  phase2 shape: {phase2.shape}")
+
+	when = pd.to_datetime(flot["Date and time"], dayfirst=True)
+	gap = when.diff().dt.total_seconds()
+	hours = (when.iloc[-1] - when.iloc[0]).total_seconds() / 3600
+	print(f"{len(flot)} rows over {hours:.1f} hours; median interval {gap.median():.0f} s")
+	# 2922 rows over 25.3 hours; median interval 31 s
+	print(f"longest gap: {gap.max() / 60:.0f} minutes, before row {gap.idxmax()}")
+	# longest gap: 28 minutes, before row 1427
 
 This gives 1000 raw phase-1 observations and 1443 raw phase-2 observations.
 
@@ -271,21 +281,30 @@ upper limits, and apply those limits to the phase-2 subgroups:
 
 The 99.7% Shewhart limits on Pulp level come out at :math:`30.12 \pm 2.72`
 (LCL = 27.40, UCL = 32.83), and the **first phase-2 alarm appears at
-subgroup 2**, about eight minutes into the monitoring period. The limits
+subgroup 2**. Subgroups are numbered from 0, so this is the third subgroup,
+which is complete about 12 minutes into the monitoring period. The limits
 are tight, though: 54 of the 125 phase-1 subgroup means, the data the limits
 were estimated from, fall outside them. That is the autocorrelation at work.
-The half-width is built from the *within*-subgroup standard deviation (2.47
-on average), and consecutive 30-second samples inside a subgroup stay close
-to each other, so that figure understates how much the subgroup means move
-from one subgroup to the next (their standard deviation is 3.55). A chart
-with these limits alarms on 43% of its own reference period, so its phase-2
-alarm at subgroup 2 carries little weight on its own.
+The half-width assumes that the subgroup means have a standard deviation of
+:math:`\hat{\sigma}/\sqrt{8} = 0.91`, where :math:`\hat{\sigma} = 2.56` comes
+from the *within*-subgroup spread. Consecutive 30-second samples inside a
+subgroup stay close to each other, so that spread understates how much the
+subgroup means move from one subgroup to the next: their standard deviation
+is 3.55, about four times larger. A chart with these limits alarms on 43% of
+its own reference period, so its phase-2 alarm at subgroup 2 carries little
+weight on its own.
 
 .. code-block:: python
 
 	outside_p1 = int(((xbar_p1 < lcl) | (xbar_p1 > ucl)).sum())
 	print(f"phase-1 subgroups outside the limits: {outside_p1} of {len(xbar_p1)}")
 	# phase-1 subgroups outside the limits: 54 of 125
+	outside_p2 = int(((xbar_p2 < lcl) | (xbar_p2 > ucl)).sum())
+	print(f"phase-2 subgroups outside the limits: {outside_p2} of {len(xbar_p2)}")
+	# phase-2 subgroups outside the limits: 36 of 180
+	print(f"sigma_hat={sigma_hat:.2f}  sigma_hat/sqrt(n)={sigma_hat / sqrt(n_sub):.2f}  "
+	      f"sd of subgroup means={xbar_p1.std(ddof=1):.2f}")
+	# sigma_hat=2.56  sigma_hat/sqrt(n)=0.91  sd of subgroup means=3.55
 
 	# Estimate the spread from the subgroup means themselves; this carries
 	# the between-subgroup movement the within-subgroup deviation misses.
@@ -349,9 +368,10 @@ difference.
 	are also outside the limits, because the within-subgroup spread that set
 	them understates the movement between subgroups.
 
-So a univariate chart on a *well-chosen* single tag, with limits set the
-textbook way, does flag this upset, and quickly, at the price of flagging
-much of the reference period too. The question for the multivariate model is no longer
+With limits set the textbook way the ``Pulp level`` chart alarms at phase-2
+subgroup 2, but it alarms on 43% of the reference subgroups and on only 20%
+of the phase-2 subgroups (36 of 180), so that alarm is not evidence that the
+chart detected the change. The question for the multivariate model is therefore not
 "can we detect faster than this?" but "what does watching all five tags
 jointly tell us that watching one of them cannot?".
 
@@ -365,7 +385,7 @@ multivariate analysis uses the same :math:`n_\text{sub} = 8` aggregation:
 each block of eight consecutive 30-second observations becomes one
 4-minute subgroup mean, and we fit and monitor on those. Otherwise the
 multivariate machinery would be picking up within-subgroup noise that
-the Shewhart chart has averaged away, and the timing comparison later
+the Shewhart chart has averaged away, and the comparison later
 in the section would be unfair.
 
 .. code-block:: python
@@ -382,7 +402,7 @@ in the section would be unfair.
 
 This gives 125 phase-1 subgroups and 180 phase-2 subgroups. We centre
 and scale the 5 tags using their phase-1 subgroup means and standard
-deviations, then fit a :math:`A`-component PCA on phase 1 only. The
+deviations, then fit a PCA model with :math:`A = 2` components on phase 1 only. The
 cumulative :math:`R^2_X` tells us how much joint variability each latent
 variable picks up:
 
@@ -400,6 +420,17 @@ extra 30%, for a cumulative 66%), and a third component adds another 15%.
 Two components are enough to demonstrate the monitoring idea, so we proceed
 with the 2-component model.
 
+``Air flow rate`` barely moves in phase 1, so scaling it to unit variance gives
+that small movement the same weight as the movement of the other four tags, and
+a later change in air flow would show as a large scaled deviation:
+
+.. code-block:: python
+
+	air = phase1["Air flow rate"]
+	print(f"{air.nunique()} distinct values; standard deviation "
+	      f"{100 * air.std() / air.mean():.2f}% of the mean")
+	# 12 distinct values; standard deviation 0.19% of the mean
+
 The score plot of phase 1 with the 95% Hotelling's :math:`T^2` ellipse shows
 where the in-control operating region lies in score space. The ellipse is
 drawn for the subgroups the model was fitted to, ``judged_rows="fitted"``
@@ -416,14 +447,20 @@ drawn for the subgroups the model was fitted to, ``judged_rows="fitted"``
 	:align: center
 
 	Phase-1 score plot (125 subgroup means from the training stretch) with
-	the 95% :math:`T^2` ellipse drawn in. The in-control cloud sits
-	inside the ellipse and is roughly centred at the origin.
+	the 95% :math:`T^2` ellipse drawn in. Nearly all the subgroups sit
+	inside the ellipse, with no separate cluster.
 
-The phase-1 cloud is roughly elliptical and centred at the origin -- exactly
-what we want from a stable operating period. The loadings tell us which raw
+The phase-1 scores show no separate clusters and no points far outside the
+ellipse; their centre is at the origin by construction, because the model is
+fitted to centred data. The loadings tell us which raw
 tags align with each latent direction:
 
 .. code-block:: python
+
+	print(model.loadings_.round(2).T.to_string())
+	#    Feed rate  Upstream pH  CuSO4 added  Pulp level  Air flow rate
+	# 1       0.52         0.40         0.49        0.34           0.47
+	# 2       0.46        -0.39         0.51       -0.49          -0.36
 
 	for a in (1, 2):
 	    p = model.loadings_.iloc[:, a - 1]
@@ -441,12 +478,9 @@ tags align with each latent direction:
 
 	First and second loading vectors as bar plots. All five loadings on
 	:math:`p_1` are positive and of similar size (0.34 to 0.52): it is the
-	direction along which every tag rises and falls together, the overall
-	operating level of the cell. :math:`p_2` contrasts ``Feed rate`` and
+	direction along which every tag rises and falls together. :math:`p_2` contrasts ``Feed rate`` and
 	``CuSO4 added`` (positive, 0.46 and 0.51) with ``Pulp level``,
-	``Upstream pH`` and ``Air flow rate`` (negative, -0.49 to -0.37): the
-	reagent-and-throughput side of the cell against its froth-and-aeration
-	side.
+	``Upstream pH`` and ``Air flow rate`` (negative, -0.49 to -0.36).
 
 .. _APPS_multivariate_monitoring_phase2:
 
@@ -483,12 +517,25 @@ the wider one for new observations, ``judged_rows="new"``:
 	first_spe = int(flagged_spe.index[0]) if len(flagged_spe) else None
 	print(f"first T^2 alarm at phase-2 subgroup {first_t2}")
 	print(f"first SPE alarm at phase-2 subgroup {first_spe}")
+	print(f"phase-2 subgroups above the limit: T^2 {len(flagged_t2)}, SPE {len(flagged_spe)}, "
+	      f"of {len(t2)}")
+	# phase-2 subgroups above the limit: T^2 176, SPE 170, of 180
+
+	# The phase-1 subgroups are the rows the model was fitted to, so their T^2 is
+	# judged by the limit for fitted rows
+	t2_lim_fitted = float(model.hotellings_t2_limit(conf_level=0.95, judged_rows="fitted"))
+	fitted = model.diagnose(scaler.transform(p1_sub))
+	t2_p1 = fitted.cumulative_hotellings_t2.iloc[:, -1]
+	print(f"95% T^2 limit for fitted rows: {t2_lim_fitted:.2f}")
+	# 95% T^2 limit for fitted rows: 5.90
+	print(f"phase-1 subgroups above the limit: T^2 {int((t2_p1 > t2_lim_fitted).sum())}, "
+	      f"SPE {int((fitted.spe > spe_lim).sum())}, of {len(t2_p1)}")
+	# phase-1 subgroups above the limit: T^2 4, SPE 6, of 125
 
 The 95% T² limit is 6.24 and the 95% SPE limit is 2.26. **The first
 phase-2 SPE alarm comes at subgroup 0 and the first T² alarm at subgroup
-3** -- the SPE chart fires on the very first monitored subgroup, and the
-T² chart fires one subgroup behind the univariate Pulp-level Shewhart
-(which fired at subgroup 2). Drawing the two multivariate traces side by
+3** (subgroups are numbered from 0, so these alarms come 4 and 16 minutes into
+the monitoring period). Drawing the two multivariate traces side by
 side with their 95% limits:
 
 .. code-block:: python
@@ -523,10 +570,13 @@ side with their 95% limits:
 	elevated through the rest of the monitoring period.
 
 Both diagnostics rise within the first few subgroups and stay elevated
-for the rest of phase 2. The SPE chart is the fastest of the three
-charts considered here (univariate Shewhart, multivariate T², SPE);
-the T² chart is the slowest of the three but still keeps up to within
-one subgroup of the univariate.
+for the rest of phase 2: :math:`T^2` is above its limit on 176 of the 180
+subgroups and SPE on 170. A model that flags nearly all of a 12-hour period
+is reporting a lasting change in how the cell is run, not a brief upset. The
+data cannot say whether that later operation is a fault or a second normal
+operating point. If it is normal operation, the nine overnight hours of
+phase 1 are too narrow a reference, and the model would be built on a longer
+period that covers both.
 
 .. _APPS_multivariate_monitoring_contribution:
 
@@ -534,7 +584,7 @@ Diagnosing the alarm: contribution plot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The :math:`T^2` and SPE statistics tell us *that* the operation has moved
-off-spec; the contribution plot tells us *which* tags carry the alarm.
+away from the phase-1 reference; the contribution plot tells us *which* tags carry the alarm.
 ``PCA.t2_contributions(X)`` splits each subgroup's :math:`T^2` into one
 signed term per variable: the subgroup's scaled value for that variable,
 multiplied by the sum over the components of the score divided by its
@@ -553,6 +603,9 @@ values:
 	# 'Pulp level': 0.68, 'Air flow rate': -0.49}
 	print(round(float(contribs.sum()), 2), round(float(t2.loc[first_alarm]), 2))
 	# 9.32 9.32
+	print(scaler.transform(p2_sub).loc[first_alarm].round(1).to_dict())
+	# {'Feed rate': 0.5, 'Upstream pH': 5.9, 'CuSO4 added': 2.8,
+	# 'Pulp level': 0.7, 'Air flow rate': -0.4}
 
 	fig = go.Figure(go.Bar(x=contribs.index, y=contribs.values,
 		marker_color="#4c72b0"))
@@ -580,7 +633,7 @@ At the first :math:`T^2` alarm the shift is **not spread evenly over the
 five tags**. ``Upstream pH`` is 5.9 scaled standard deviations above its
 phase-1 mean and ``CuSO4 added`` is 2.8 above; ``Pulp level``, the tag the
 univariate chart watches, is only 0.7 above. The contribution plot points
-the operator at the pH measurement and the collector dosing first, from a
+the operator at the upstream pH and the copper sulphate (activator) dosing first, from a
 chart that was not built around either tag. That is the step a univariate
 chart cannot take: a limit on one tag can report that the tag is off, but
 not which of the other four moved with it, or by how much relative to their
@@ -588,8 +641,8 @@ normal spread.
 
 .. _APPS_multivariate_monitoring_compare:
 
-What the multivariate chart catches that the univariate chart misses
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+One model in place of five univariate charts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To make the comparison concrete we plot the ``Pulp level`` subgroup mean
 (left axis, blue) and the multivariate Hotelling's :math:`T^2` (right
@@ -612,6 +665,8 @@ minutes apart:
 		line=dict(color="#d62728"), marker=dict(size=3),
 		name="Hotelling's T^2 (right)"), secondary_y=True)
 	fig.add_hline(y=t2_lim, line_color="#d62728", line_dash="dash", opacity=0.6)
+	fig.add_vline(x=first_alarm_p2, line_color="#1f77b4", line_dash="dot")
+	fig.add_vline(x=first_t2, line_color="#d62728", line_dash="dot")
 
 	fig.update_yaxes(title_text="Pulp level", color="#1f77b4", secondary_y=False)
 	fig.update_yaxes(title_text="Hotelling's T^2", color="#d62728", secondary_y=True)
@@ -627,54 +682,81 @@ minutes apart:
 
 	Phase-2 ``Pulp level`` subgroup mean (left axis, blue) and Hotelling's
 	:math:`T^2` of the 5-variable subgroup mean (right axis, red), on a
-	shared subgroup-index x-axis. Dashed lines on each axis are the 95%
-	limits; vertical dotted lines mark the first alarm on each chart.
-	Both charts fire within the first few subgroups -- Pulp level Shewhart
-	at subgroup 2, multivariate :math:`T^2` at subgroup 3 -- and the SPE
-	(not on this plot) fires at subgroup 0.
+	shared subgroup-index x-axis. Dashed lines are the limits of each chart
+	(3-sigma for ``Pulp level``, 95% for :math:`T^2`); vertical dotted lines
+	mark the first alarm on each chart. ``Pulp level`` crosses its limits now
+	and then throughout phase 2, as it does in phase 1, while :math:`T^2`
+	leaves its limit at subgroup 3 and stays above it.
 
-Putting the three stories side by side:
+``Pulp level`` is one tag of five. A chart on each tag, with limits at three
+standard deviations of its phase-1 subgroup means (the between-subgroup
+construction of the :ref:`univariate section <APPS_multivariate_monitoring_univariate>`),
+shows which of them moved:
 
-* The **univariate Pulp-level Shewhart**, with limits from the
-  within-subgroup spread, first alarms at subgroup 2 of phase 2, about
-  **eight minutes** into the monitoring period; it also alarms on 54 of
-  the 125 phase-1 subgroups. With limits from the between-subgroup spread
-  it alarms once in phase 1 and not at all in phase 2.
+.. code-block:: python
+
+	centre, spread = p1_sub.mean(), p1_sub.std(ddof=1)
+	out_p1 = (p1_sub - centre).abs() > 3 * spread
+	out_p2 = (p2_sub - centre).abs() > 3 * spread
+	for tag in p1_sub.columns:
+	    first = int(np.argmax(out_p2[tag].values)) if out_p2[tag].any() else None
+	    print(f"{tag:14s} phase 1: {int(out_p1[tag].sum())}   "
+	          f"phase 2: {int(out_p2[tag].sum()):3d}   first: {first}")
+	# Feed rate      phase 1: 0   phase 2:  25   first: 52
+	# Upstream pH    phase 1: 0   phase 2:  65   first: 1
+	# CuSO4 added    phase 1: 0   phase 2: 157   first: 22
+	# Pulp level     phase 1: 1   phase 2:   0   first: None
+	# Air flow rate  phase 1: 0   phase 2:   0   first: None
+
+	# The multivariate limits at the 99.73% level of a 3-sigma chart
+	t2_lim_3s = float(model.hotellings_t2_limit(conf_level=0.9973, judged_rows="new"))
+	spe_lim_3s = float(model.spe_limit(conf_level=0.9973))
+	print(f"first alarm at 99.73%: T^2 at subgroup {int(np.argmax(t2.values > t2_lim_3s))}, "
+	      f"SPE at subgroup {int(np.argmax(spe.values.ravel() > spe_lim_3s))}")
+	# first alarm at 99.73%: T^2 at subgroup 4, SPE at subgroup 1
+
+Putting the charts side by side:
+
+* The **univariate Shewhart chart on Pulp level**, with limits from the
+  within-subgroup spread, alarms on 54 of the 125 phase-1 subgroups and on
+  36 of the 180 phase-2 subgroups. With limits from the between-subgroup
+  spread it alarms once in phase 1 and not at all in phase 2.
+* The **univariate chart on Upstream pH**, with limits from the
+  between-subgroup spread, has no phase-1 alarm and first alarms at
+  phase-2 subgroup 1.
 * The **multivariate** :math:`T^2` -- on the *same* 4-minute subgroups
-  -- alarms at subgroup 3, and on 1 of the 125 phase-1 subgroups (its
-  limit is set at 95%, so about 6 would be expected).
+  -- alarms at subgroup 3, after 16 minutes, and on 4 of the 125 phase-1
+  subgroups against the limit for fitted rows, 5.90 (about 6 would be
+  expected at 95%).
 * The **multivariate SPE** -- the off-plane residual -- alarms on the
-  very first phase-2 subgroup, and on 6 of the 125 phase-1 subgroups.
+  very first phase-2 subgroup, after 4 minutes, and on 6 of the 125
+  phase-1 subgroups.
 
 Two observations:
 
-1. Whether the multivariate chart is faster depends on how the univariate
-   limits were set. Against the tight within-subgroup limits, the
-   :math:`T^2` statistic, which projects onto the in-control model plane,
-   is one subgroup slower and SPE one or two subgroups faster, so the
-   timing dividend is small either way. Against limits that respect the
-   autocorrelation, the univariate chart on ``Pulp level`` does not flag
-   the upset at all, while :math:`T^2` and SPE do, with a phase-1 alarm
-   rate close to their nominal 5%.
-2. What the multivariate chart adds is the **diagnosis**. The
-   contribution decomposition at the first :math:`T^2` alarm attributes
-   most of the statistic to ``Upstream pH``, with ``CuSO4 added`` second
-   and ``Pulp level`` a minor term. A univariate chart on ``Pulp level``
-   can only report that pulp level is off; the multivariate model reports
-   which tags moved, and by how much relative to their normal spread, from
-   one statistic.
+1. Five univariate charts detect this change about as fast as the model
+   does. SPE at its 95% limit alarms one subgroup before the
+   ``Upstream pH`` chart at its 3-sigma limits; with every limit at
+   99.73%, both alarm at subgroup 1 and :math:`T^2` at subgroup 4. The
+   data do not show a joint change that every univariate chart misses,
+   which is the situation of sample 11 in the :ref:`opening figure
+   <LVM_monitoring>`.
+2. What the multivariate model adds is **one place to look**. Two
+   statistics watch all five tags, and the contribution decomposition at
+   the first :math:`T^2` alarm attributes most of the statistic to
+   ``Upstream pH``, with ``CuSO4 added`` second and ``Pulp level`` a
+   minor term. Five separate charts show the same tags; the model ranks
+   them by how far each moved relative to its normal spread.
 
-The fair-comparison qualifier matters: both univariate and multivariate
-charts are aggregating the same data into the same 4-minute subgroups,
-so the small SPE timing dividend cannot be explained away by saying
-"the multivariate chart just samples faster". The off-plane signal
-comes from the disturbance breaking the *correlation structure* the
-model learned in phase 1, and SPE catches that violation directly.
+Both kinds of chart aggregate the same data into the same 4-minute
+subgroups, so the one-subgroup lead of SPE does not come from faster
+sampling. It comes from the lower confidence level of its limit, and it
+disappears at matched limits.
 
-This is the same pattern :ref:`monitoring is not feedback control
-<monitoring_is_not_feedback_control>` warned about in chapter 3: catching
-the upset early gives the operator time to act before off-spec material
-moves downstream. The price of admission is a model -- not three chart
+Catching the change early gives the operator time to act before the
+disturbance moves downstream. That action is manual and made for a special
+cause, which is what separates :ref:`monitoring from feedback control
+<monitoring_is_not_feedback_control>`. The price of admission is a model -- not three chart
 limits, but a 2-component PCA on a phase-1 stretch -- and the running cost
 is a single ``model.diagnose(scaler.transform(new_row))`` per new
 observation.
@@ -689,20 +771,26 @@ observation.
 	  fresh data; re-fit *reactively* when the alarm rate climbs above
 	  some threshold (simple, but it can produce frustrating false alarms
 	  if "alarm rate" is just measuring a real but slow drift the operator
-	  is already aware of); or use an *adaptive* model that updates
-	  continuously from a small rolling window of in-control data without
-	  a discrete re-fit step. `Kadlec, Grbić and Gabrys (2011)
+	  is already aware of); or use a *recursive* model that updates
+	  from each new in-control observation and stores no window of data.
+	  `Kadlec, Grbić and Gabrys (2011)
 	  <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-sensors>`_
-	  review the trade-offs of the three approaches in detail. The same
+	  review adaptation mechanisms under three headings: moving-window
+	  techniques, recursive adaptation and ensembles of models. The same
 	  considerations apply to the :ref:`Kappa soft sensor
 	  <APPS_soft_sensors_case_kamyr>` discussed in a later section.
 	* **Autocorrelation**. The 30-second sampling makes consecutive
 	  observations highly correlated. A practical deployment usually
 	  monitors the 4-minute subgroup mean rather than every 30-second
-	  sample, exactly as the univariate Shewhart chart above does.
-	* **Contribution plots are correlational**. A high contribution from
-	  ``Pulp level`` says the variable is *off-pattern relative to the
-	  others*, not that it is the *cause* of the upset. Diagnosis is for
+	  sample, as this section does. Subgrouping removes the short-range
+	  correlation but not the slower oscillation in ``Pulp level``, so the
+	  limits also have to be set from the spread of the subgroup means, as
+	  the :ref:`univariate section <APPS_multivariate_monitoring_univariate>`
+	  shows.
+	* **Contribution plots are correlational**. A high :math:`T^2`
+	  contribution from ``Upstream pH`` says that tag is far from its
+	  phase-1 level along the directions of the model, not that it is the
+	  *cause* of the change. Diagnosis is for
 	  the process engineer with knowledge of the unit operation.
 
 .. _APPS_multivariate_monitoring_literature:
@@ -753,8 +841,10 @@ ordinary model, on an industrial polyester film process.
 An alarm on :math:`T^2` or SPE is one number computed from every tag, so it says that the
 process has moved but not which tags moved. `Miller, Swanson and Heckler (1998)
 <https://literature.learnche.org/item/78/contribution-plots-a-missing-link-in-multivariate-quality-control>`_
-call this a missing link in multivariate quality control, and propose the contribution plots
-used at the :ref:`flotation alarm <APPS_multivariate_monitoring_contribution>`. `Alvarez,
+call this a missing link in multivariate quality control, and propose contribution plots for an
+individual score and for the residual. The :math:`T^2` contributions used at the :ref:`flotation
+alarm <APPS_multivariate_monitoring_contribution>` add the score contributions over the
+components, each weighted by its score divided by the score's variance. `Alvarez,
 Brandolin and Sánchez (2007)
 <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-statistic>`_
 split the D-statistic, computed in the original variables rather than in the scores, into one
@@ -842,7 +932,7 @@ Industrial troubleshooting case studies
 
 * Bert Skagerberg, John F. MacGregor and Costas Kiparissides, "`Multivariate data analysis applied to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-polyethylene-reactors>`_", *Chemometrics and Intelligent Laboratory Systems*, **14**, 341-356, 1992.
 
-* John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, "`Process monitoring and diagnosis by multiblock PLS method <https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-method>`_", *AIChE Journal*, **40**, 826-838, 1994.
+* John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, "`Process monitoring and diagnosis by multiblock PLS methods <https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-method>`_", *AIChE Journal*, **40**, 826-838, 1994.
 
 * Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "`Troubleshooting of an industrial batch process using multivariate methods <https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-multivariate-methods>`_", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, 2003.
 

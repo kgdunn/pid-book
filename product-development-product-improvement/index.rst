@@ -5,7 +5,7 @@ Applications of Process Improvement using Data
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-Over the years since 2010 when this online book has been available, there has been the request of case studies and examples showing how the tools can be implemented. The focus of this chapter is not just the direct implementation of the equations and tools, but a discussion about the thought process, the details and issues that came up during the cases.
+Since this book went online in 2010, readers have asked for case studies and examples that show how the tools are applied. The focus of this chapter is not just the direct implementation of the equations and tools, but a discussion about the thought process, the details and issues that came up during the cases.
 
 .. toctree::
    :maxdepth: 1
