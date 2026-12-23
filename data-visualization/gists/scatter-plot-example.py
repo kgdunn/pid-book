@@ -4,7 +4,7 @@ import pandas as pd
 pd.options.plotting.backend = "plotly"
 
 # Plot of temperature vs vapour pressure.
-data_file = "http://openmv.net/file/distillation-tower.csv"
+data_file = "https://openmv.net/file/distillation-tower.csv"
 distillation = pd.read_csv(data_file)
 fig = distillation.plot.scatter(x="Temp9", y="VapourPressure")
 fig.update_layout(

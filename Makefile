@@ -79,13 +79,7 @@ setup:		## Bootstrap the toolchain: install uv, create .venv, sync deps from pyp
 # project environment with ``uv run --with`` so uv.lock does not change; the
 # default is the PyPI release, which is what readers install.
 CHECK_WITH ?= process-improve[all]
-# CHECK_ALSO adds one more distribution to the environment. The mixed-level case
-# study needs pyoptex, which cannot share an environment with the [all] extra, so
-# that page is checked separately with CHECK_WITH=process-improve
-# CHECK_ALSO=pyoptex, which is exactly what the chapter tells the reader to install.
-CHECK_ALSO ?=
-CHECK_RUN   = uv run --with '$(CHECK_WITH)' $(if $(CHECK_ALSO),--with '$(CHECK_ALSO)',) \
-              --with pytest --with pytest-xdist
+CHECK_RUN   = uv run --with '$(CHECK_WITH)' --with pytest --with pytest-xdist
 
 check-code:	## Execute every Python case in the book (all chapters in parallel)
 	$(CHECK_RUN) pytest tests -n auto
@@ -114,9 +108,12 @@ html:
 	# files; Pagefind skips non-HTML content automatically. Sphinx's own
 	# searchindex.js remains the primary search.
 	npx -y pagefind --site $(BUILDDIR)/html --glob "**"
-	# index.html is the web-server directory-index convention so that
-	# https://learnche.org/pid/ auto-redirects to /pid/contents.
-	printf '<!DOCTYPE html>\n<html><head><meta http-equiv="refresh" content="0; url=contents"><link rel="canonical" href="contents"></head><body><a href="contents">Redirecting to contents…</a></body></html>\n' > $(BUILDDIR)/html/index.html
+	# index.html is the web server's directory index, so https://learnche.org/pid/
+	# serves it. It is a copy of the contents page, not a redirect stub: the reader
+	# sees the page at once, the relative links work unchanged because both files
+	# sit in the same folder, and the canonical link still names /pid/contents.
+	# The copy is made after Pagefind, so search does not index the page twice.
+	cp $(BUILDDIR)/html/contents $(BUILDDIR)/html/index.html
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 

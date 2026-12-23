@@ -3,7 +3,11 @@
 Shewhart charts
 ===============
 
-.. For the mean: p174 to p186 of Barnes. KGD: what does "Barnes" refer to?
+.. Source for the derivation of the x-bar chart limits below: the chapter on statistical quality
+	control in Montgomery and Runger, *Applied Statistics and Probability for Engineers*, which this
+	chapter's reading list recommends. An older note cited "p174 to p186 of Barnes", most likely
+	J. W. Barnes, *Statistical Analysis for Engineers and Scientists* (McGraw-Hill, 1994). Those
+	pages could not be checked, so that citation is not used.
 
 .. youtube:: https://www.youtube.com/watch?v=8Ln3emiwQzU&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=61
 
@@ -25,7 +29,7 @@ Define the variable of interest as :math:`x`, and assume that we have samples of
 	:width: 800px
 	:alt: fake width
 
-So by taking :index:`subgroups <single: subgroups (monitoring charts)>` of size :math:`n` values, we now have for each subgroup a newly calculated variable, :math:`\overline{x}` and we will define a shorthand symbol for its standard deviation: :math:`\sigma_{\overline{X}} = \sigma/\sqrt{n}`. Writing a :math:`z`-value for :math:`\overline{x}`, and its associated confidence interval for :math:`\mu` is now easy after studying :ref:`the section on confidence intervals<univariate_confidence_intervals>`:
+So by taking :index:`subgroups <single: subgroups (monitoring charts)>` of size :math:`n` values, we now have for each subgroup a newly calculated variable, :math:`\overline{x}` and we will define a shorthand symbol for its standard deviation: :math:`\sigma_{\overline{X}} = \sigma/\sqrt{n}`. That expression assumes the :math:`n` values within a subgroup are independent of each other; the list of :ref:`mistakes to avoid <monitoring_mistakes_to_avoid>` describes what happens to the limits when they are not. Writing a :math:`z`-value for :math:`\overline{x}`, and its associated confidence interval for :math:`\mu` is now easy after studying :ref:`the section on confidence intervals<univariate_confidence_intervals>`:
 
 .. math::
 
@@ -42,7 +46,7 @@ Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in pract
 		\text{LCL}                                           &\leq&  \mu                                              &\leq& \text{UCL}
 	\end{array}
 
-The reason for :math:`c_n = \pm 3` is that the total area between that lower and upper bound spans 99.73% of the area (in R: ``pnorm(+3) - pnorm(-3)`` gives 0.9973). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
+The reason for :math:`c_n = \pm 3` is that the total area between that lower and upper bound spans 99.73% of the area (``norm.cdf(3) - norm.cdf(-3)`` gives 0.9973, with ``norm`` from ``scipy.stats``). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
 
 The algebra above is written as an interval that brackets :math:`\mu`, but in operation the centre line is held fixed (at the target, or at |xdb| once it is estimated) and these same limits are used to bracket each newly plotted :math:`\overline{x}`. The two views give the identical LCL and UCL because the interval is symmetric about the centre.
 
@@ -94,7 +98,7 @@ The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviati
 
 ..	See Devore, page 683
 
-More generally, using the :math:`\Gamma(...)` function, for example ``gamma(...)`` in R or MATLAB, or ``math.gamma(...)`` in Python, you can reproduce the above :math:`a_n` values.
+More generally, using the :math:`\Gamma(...)` function, for example ``math.gamma(...)`` in Python, you can reproduce the above :math:`a_n` values.
 
 .. math::
 
@@ -192,58 +196,6 @@ In source code:
 	print(f"Control limits: [{round(LCL)}; "
 	      f"{round(UCL)}]")
 
-.. code-block:: r
-
-	# Given information (but calculate yourself
-	# from https://openmv.net/info/rubber-colour)
-	xbar = c(245, 239, 239, 241, 241, 241, 238,
-	         238, 236, 248, 233, 236, 246, 253,
-	         227, 231, 237, 228, 239, 240)
-
-	# Number of measurements per subgroup
-	N.sub = 5
-
-	# Average of the 20 standard deviations
-	# of the 20 subgroups
-	S = 9.28
-
-	# xdb = x double bar = overall mean =
-	#       mean of the means
-	xdb = mean(xbar)
-
-	num.an = sqrt(2) * gamma(N.sub/2)
-	den.an = sqrt(N.sub-1) * gamma((N.sub-1)/2)
-	an = num.an / den.an
-
-	LCL = xdb - (3 * S/(an * sqrt(N.sub)))
-	UCL = xdb + (3 * S/(an * sqrt(N.sub)))
-	paste0('Control limits: [', round(LCL, 2),
-	       '; ', round(UCL,2), ']')
-
-	paste0('Number > UCL: ', sum(xbar > UCL))
-	paste0('Number < LCL: ', sum(xbar < LCL))
-
-	# Exclude the one subgroup above the UCL.
-	# Do this by setting it to 'NA' (missing)
-	xbar[xbar > UCL] = NA
-
-	# Calculate the mean, removing missing
-	# values (ignore it).
-	xdb = mean(xbar, na.rm=TRUE)
-
-	# 'S' will change also. If you download the
-	# raw data (link above), you can prove
-	# that the new 'S' will be:
-	S = 9.68
-
-	# The 'an' and 'N.sub' will not change.
-
-	LCL = xdb - (3 * S/(an * sqrt(N.sub)))
-	UCL = xdb + (3 * S/(an * sqrt(N.sub)))
-	paste0('Control limits: [', round(LCL, 0),
-	       '; ', round(UCL,0), ']')
-
-
 Phase 1 versus phase 2 in this example
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -305,7 +257,7 @@ You make a **type II error** when your sample really is abnormal, but falls with
 
 *Synonyms* for a **type II error**: false negative (used mainly for testing of diseases), consumer's risk (used for acceptance sampling, because your consumer will be receiving available product which is defective), false acceptance rate, or beta.
 
-To quantify the probability :math:`\beta`, recall that a Shewhart chart is for monitoring location, so we make an assumption that the new, abnormal sample comes from a distribution which has shifted its location from :math:`\mu` to :math:`\mu + \Delta\sigma` (e.g. :math:`\Delta` can be positive or negative). Now, what is the probability this new sample, which come from the shifted distribution, will fall within the existing LCL and UCL? This figure shows the probability is :math:`\beta = (1 - \text{the shaded area})`.
+To quantify the probability :math:`\beta`, recall that a Shewhart chart is for monitoring location, so we make an assumption that the new, abnormal sample comes from a distribution which has shifted its location from :math:`\mu` to :math:`\mu + \Delta\sigma` (e.g. :math:`\Delta` can be positive or negative). Now, what is the probability this new sample, which come from the shifted distribution, will fall within the existing LCL and UCL? The figure below shades that probability, :math:`\beta`: the part of the shifted distribution that still lies between the LCL and the UCL.
 
 .. math::
 
@@ -342,14 +294,9 @@ To quantify the probability :math:`\beta`, recall that a Shewhart chart is for m
 	:scale: 70
 	:alt: fake width
 
-.. todo  How did Devore calculate these numbers: see p 667 of his book - it doesn't make sense to me. See my attempt in "show-shift-typeII-error.R"
-
-..	See Montgomery and Runger, Second edition, p 313, for a possible derivation
-.. \beta = pnorm(3-delta*sqrt(n)) - pnorm(-3 - delta*sqrt(n))
-
 .. _monitoring_sluggish_shewhart_chart:
 
-The table highlights that :math:`\beta` is a function of the amount by which the process shifts = :math:`\Delta`, where :math:`\Delta=1` implies the process has shifted up by :math:`1\sigma`. The table was calculated for :math:`n=4` and used critical limits of :math:`\pm 3 \sigma_{\overline{X}}`. You can calculate your own values of :math:`\beta` using this line of R code: ``beta <- pnorm(3 - delta*sqrt(n)) - pnorm(-3 - delta*sqrt(n))``
+The table highlights that :math:`\beta` is a function of the amount by which the process shifts = :math:`\Delta`, where :math:`\Delta=1` implies the process has shifted up by :math:`1\sigma`. The table was calculated for :math:`n=4` and used critical limits of :math:`\pm 3 \sigma_{\overline{X}}`. Each entry is :math:`\beta = \Phi(3 - \Delta\sqrt{n}) - \Phi(-3 - \Delta\sqrt{n})`, the probability that the shifted subgroup mean still lands between the limits, where :math:`\Phi` is the cumulative distribution function of the standard normal. The code below reproduces the table.
 
 ==============================  ====== ====== ====== ====== ====== ======
 :math:`\Delta`                  0.25   0.50   0.75   1.00   1.50   2.00
@@ -362,23 +309,13 @@ The table highlights that :math:`\beta` is a function of the amount by which the
 	import numpy as np
 	from scipy.stats import norm
 
-	delta = 1
 	n = 4
+	delta = np.array([0.25, 0.50, 0.75, 1.00, 1.50, 2.00])
 	beta = (norm.cdf(+3 - delta * np.sqrt(n))
 	        - norm.cdf(-3 - delta * np.sqrt(n)))
 
-	print(f"When delta={delta} and n={n} "
-	      f"then beta = {round(beta, 4)}")
-
-.. code-block:: r
-
-	delta <- 1
-	n <- 4
-	beta <- pnorm(+3 - delta*sqrt(n)) -
-	        pnorm(-3 - delta*sqrt(n))
-
-	paste0('When delta=', delta, ' and n=', n,
-	       ' then beta = ', round(beta, 4))
+	print(" ".join(f"{b:.4f}" for b in beta))
+	# 0.9936 0.9772 0.9332 0.8413 0.5000 0.1587
 
 .. _monitoring_shewart_chart_slugishness:
 
@@ -437,10 +374,10 @@ Mistakes to avoid
 .. index::
 	single: specification limits
 
-.. TODO: check if the assumption of independence within each subgroup is required
-
 #.	Imagine you are monitoring an aspect of the final product's quality, e.g. viscosity, and you have a product specification that requires that viscosity to be within, say 40 to 60 cP. It is a mistake to place those **specification limits** on the monitoring chart as a guide when to take action. It is also a mistake to use the required specification limits instead of the LCL and UCL. The monitoring chart is to detect abnormal variation in the process and gives a signal on when to take action, not to inspect for quality specifications. You can certainly have another chart for that, but the process monitoring chart's limits are intended to monitor process stability, and these Shewhart stability limits are calculated differently. Ideally the specification limits lie beyond the LCL and UCL action limits.
 
 #.	Shewhart chart limits were calculated with the assumption of **independent subgroups** (e.g. subgroup :math:`i` has no effect on subgroup :math:`i+1`). For a process with mild autocorrelation, averaging :math:`n` samples into each subgroup reduces, though does not remove, the relationship between successive subgroup means. However processes with heavy autocorrelation (slow moving processes sampled at a high rate, for example), will have LCL and UCL calculated from equation :eq:`shewhart-limits` that will raise false alarms too frequently. In these cases you can widen the limits, or remove the autocorrelation from the signal. More on this in the later section on :ref:`exponentially weighted moving average (EWMA) charts <monitoring_EWMA>`.
+
+#.	The limits also assume that the :math:`n` values **within each subgroup** are independent, since :math:`\sigma_{\overline{X}} = \sigma/\sqrt{n}` relies on it. Consecutive samples from a process are often positively autocorrelated, which has two effects that act in the same direction: the within-subgroup standard deviations understate :math:`\sigma`, and the subgroup means vary more than :math:`\sigma/\sqrt{n}`. Both make the LCL and UCL too narrow, so the chart raises false alarms on a process that has not changed. The :ref:`flotation cell example <APPS_multivariate_monitoring_univariate>` shows this on plant data, and compares those limits with limits estimated from the spread of the subgroup means.
 
 #.	Using Shewhart charts on two or more **highly correlated quality variables**, usually on your final product measurement, can increase your type II (consumer's risk) dramatically. We will come back to this very important topic in the section on :ref:`latent variable models <LVM_monitoring>`, where we will counterintuitively prove that even having individual charts each within their respective limits can result where it is outside the joint limits.

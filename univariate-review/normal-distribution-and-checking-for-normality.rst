@@ -58,42 +58,6 @@ As one sees from the above figures, the distribution from these averages quickly
 	    )
 	fig.show()
 
-.. code-block:: r
-
-	N = 500
-
-	# Layout the plots in 2 rows and 3 columns
-	m <- t(matrix(seq(1,6), 3, 2))
-	layout(m)
-
-	# Throw the dice several times
-	s1 <- as.integer(runif(N, 1, 7))
-	s2 <- as.integer(runif(N, 1, 7))
-	s3 <- as.integer(runif(N, 1, 7))
-	s4 <- as.integer(runif(N, 1, 7))
-	s5 <- as.integer(runif(N, 1, 7))
-	s6 <- as.integer(runif(N, 1, 7))
-	s7 <- as.integer(runif(N, 1, 7))
-	s8 <- as.integer(runif(N, 1, 7))
-	s9 <- as.integer(runif(N, 1, 7))
-	s10 <- as.integer(runif(N, 1, 7))
-
-
-	hist(s1, main="", xlab="One throw", breaks=seq(0,6)+0.5)
-	bins = 8
-	hist((s1+s2)/2, breaks=bins,
-	     main="", xlab="Average of two throws")
-	hist((s1+s2+s3+s4)/4, breaks=bins,
-	     main="", xlab="Average of 4 throws")
-	hist((s1+s2+s3+s4+s5+s6)/6, breaks=bins,
-	     main="", xlab="Average of 6 throws")
-	bins=12
-	hist((s1+s2+s3+s4+s5+s6+s7+s8)/8, breaks=bins,
-	     main="", xlab="Average of 8 throws")
-	hist((s1+s2+s3+s4+s5+s6+s7+s8+s9+s10)/10, breaks=bins,
-	     main="", xlab="Average of 10 throws")
-
-
 What is the engineering significance of this averaging process (which is really just a weighted sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or particle size. We can conceptually imagine that the bulk property measured is the combination of the same property, measured on smaller and smaller components. Even if the value measured on the smaller component is not normally distributed, the bulk property will be as if it came from a normal distribution.
 
 Independence
@@ -185,7 +149,7 @@ Some questions:
 		1, 1, 0,
 		-1, 1, 0,
 
-To calculate the point on the curve :math:`p(x)` we use the ``dnorm(...)`` function in R. It requires you specify the two parameters:
+To calculate the point on the curve :math:`p(x)` we use the ``norm.pdf(...)`` function from ``scipy.stats``. It requires you specify the two parameters:
 
 	.. code-block:: python
 
@@ -193,35 +157,18 @@ To calculate the point on the curve :math:`p(x)` we use the ``dnorm(...)`` funct
 
 		# x=0, mu=0, and sigma=1
 		# This is the maximum of the curve
-		norm.pdf(x=0, loc=0, scale=1)  # 0.3989423
+		print(round(norm.pdf(x=0, loc=0, scale=1), 7))  # 0.3989423
 
 		# x=1, mu=0, and sigma=1
-		norm.pdf(x=1, loc=0, scale=1)  # 0.2419707
+		print(round(norm.pdf(x=1, loc=0, scale=1), 7))  # 0.2419707
 
 		# x=-1, mu=0, and sigma=1
 		# It is symmetrical
-		norm.pdf(x=-1, loc=0, scale=1) # 0.2419707
+		print(round(norm.pdf(x=-1, loc=0, scale=1), 7))  # 0.2419707
 
 		# x=+3, mu=0, and sigma=1
 		# This is at a point very far from center
-		norm.pdf(x=+3, loc=0, scale=1) # 0.00443185
-
-	.. code-block:: r
-
-		# x=0, mu=0, and sigma=1
-		# This is the maximum of the curve
-		dnorm(x = 0, mean = 0, sd = 1)  # 0.3989423
-
-		# x=1, mu=0, and sigma=1
-		dnorm(x = 1, mean = 0, sd = 1)  # 0.2419707
-
-		# x=-1, mu=0, and sigma=1
-		# It is symmetrical
-		dnorm(x = -1, mean = 0, sd = 1) # 0.2419707
-
-		# x=+3, mu=0, and sigma=1
-		# This is at a point very far from center
-		dnorm(x = +3, mean = 0, sd = 1) # 0.00443185
+		print(round(norm.pdf(x=+3, loc=0, scale=1), 7))  # 0.0044318
 
 Some useful points:
 
@@ -244,32 +191,18 @@ It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\infty
 
 		# gives area from -Inf to -1,
 		# for mu=0, sigma=1
-		norm.cdf(-1, loc=0, scale=1)   # 0.1586553
+		print(round(norm.cdf(-1, loc=0, scale=1), 7))  # 0.1586553
 
 		# Gives area from -Inf to +1,
 		# for mu=0, sigma=1
-		norm.cdf(1, loc=0, scale=1)    # 0.8413447
+		print(round(norm.cdf(1, loc=0, scale=1), 7))  # 0.8413447
 
 		# Spread is wider, but the
 		# fractional area is the same
-		norm.cdf(3, loc=0, scale=3)    # 0.8413447
-
-	.. code-block:: r
-
-		# gives area from -Inf to -1,
-		# for mu=0, sigma=1
-		pnorm(-1, mean = 0, sd = 1)    # 0.1586553
-
-		# Gives area from -Inf to +1,
-		# for mu=0, sigma=1
-		pnorm(1, mean = 0, sd = 1)     # 0.8413447
-
-		# Spread is wider, but the
-		# fractional area is the same
-		pnorm(3, mean = 0, sd = 3)     # 0.8413447
+		print(round(norm.cdf(3, loc=0, scale=3), 7))  # 0.8413447
 
 
-You might still find yourself having to refer to tables of cumulative area under the normal distribution, instead of using the ``pnorm()`` function (for example in a test or exam). If you look at the appendix of most statistical texts you will find these tables, and there is one :ref:`at the end of this chapter <univariate_statistical_tables>`. Since these tables cannot be produced for all combinations of mean and standard deviation parameters, they use what is called :index:`standard form`.
+You might still find yourself having to refer to tables of cumulative area under the normal distribution, instead of using the ``norm.cdf()`` function (for example in a test or exam). If you look at the appendix of most statistical texts you will find these tables, and there is one :ref:`at the end of this chapter <univariate_statistical_tables>`. Since these tables cannot be produced for all combinations of mean and standard deviation parameters, they use what is called :index:`standard form`.
 
 .. youtube:: https://www.youtube.com/watch?v=hkHJ5dc2l4c&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=11
 
@@ -287,7 +220,7 @@ This is a common statistical technique, to :index:`standardize a variable`, whic
 
 The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. Standardization also allows us to straightforwardly compare 2 variables that may have different means and spreads. For example if our company has two reactors at different locations, producing the same product. We can standardize a variable of interest, e.g. viscosity, from both reactors and then proceed to use the standardized variables to compare performance.
 
-Consult a statistical table found in most statistical textbooks for the normal distribution, such as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you can firstly understand how to read the table. Secondly, duplicate a few entries in the table using R. Complete these small exercises by estimating what the rough answer should be. Use the tables first, then use R to get a more accurate estimate.
+Consult a statistical table found in most statistical textbooks for the normal distribution, such as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you can firstly understand how to read the table. Secondly, duplicate a few entries in the table using ``norm.cdf()``. Complete these small exercises by estimating what the rough answer should be. Use the tables first, then use ``norm.cdf()`` to get a more accurate estimate.
 
 #.	Assume :math:`x`, the measurement of biological activity for a drug, is normally distributed with mean of 26.2 and standard deviation of 9.2. What is the probability of obtaining an activity reading less than or equal to 30.0?
 
@@ -303,18 +236,6 @@ Consult a statistical table found in most statistical textbooks for the normal d
 		mu = 26.2
 		sigma = ____
 		norm.cdf(x, loc=mu, scale=sigma)
-
-		# Now modify this above to answer the question.
-
-	.. code-block:: r
-
-		# We know that the probability should be 50%
-		# if the activity is equal to the mean.
-
-		x <- 26.2
-		mu <- 26.2
-		sigma <- ____
-		pnorm(x, mean=mu, sd=sigma)
 
 		# Now modify this above to answer the question.
 
@@ -343,23 +264,6 @@ Consult a statistical table found in most statistical textbooks for the normal d
 		# Now subtract the two areas to get
 		# the answer. Why?
 
-	.. code-block:: r
-
-		mu <- 85 # g/L
-		sigma <- sqrt(16) # g/L
-		x.left <- ___
-		area.left.tail <- pnorm(x.left,
-		                        mean=mu,
-		                        sd=sigma)
-
-		x.right <- ___
-		area.right.tail <- pnorm(x.right,
-		                         mean=mu,
-		                         sd=sigma)
-
-		# Now subtract the two areas to get
-		# the answer. Why?
-
 .. _univariate_check_for_normality_qqplot:
 
 Checking for normality: using a q-q plot
@@ -373,13 +277,13 @@ Checking for normality: using a q-q plot
 
 Often we are not sure if a sample of data can be assumed to be normally distributed. This section shows you how to test whether the data are normally distributed, or not.
 
-Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the distribution function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 15%, as we showed earlier, and we can use the ``pnorm()`` function in R to verify that.
+Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the distribution function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 15%, as we showed earlier, and we can use the ``norm.cdf()`` function to verify that.
 
 .. index:: inverse cumulative distribution
 
-Now the **inverse cumulative distribution** is used when we know the area, but want to get back to the value along the :math:`z`-axis. For example, below which value of :math:`z` does 95% of the area lie for a standardized normal distribution?  Answer: :math:`z=1.64`. In R we use the ``qnorm(0.95, mean=0, sd=1)`` to calculate this value. The ``q`` stands for `quantile <https://en.wikipedia.org/wiki/Quantile>`_, because we give it the quantile and it returns the :math:`z`-value: e.g. ``qnorm(0.5)`` gives 0.0.
+Now the **inverse cumulative distribution** is used when we know the area, but want to get back to the value along the :math:`z`-axis. For example, below which value of :math:`z` does 95% of the area lie for a standardized normal distribution?  Answer: :math:`z=1.64`. We use ``norm.ppf(0.95, loc=0, scale=1)`` to calculate this value. The name ``ppf`` stands for percent point function, which is another name for the `quantile <https://en.wikipedia.org/wiki/Quantile>`_ function: we give it the area and it returns the :math:`z`-value, e.g. ``norm.ppf(0.5)`` gives 0.0.
 
-.. image:: ../figures/univariate/show-pnorm-and-qnorm.png
+.. image:: ../figures/univariate/show-norm-cdf-and-ppf.png
 	:width: 900px
 	:scale: 60 %
 	:align: right
@@ -389,40 +293,57 @@ On to checking for normality. We start by first constructing some quantities tha
 
 #.	Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest to largest. The first data point should be the :math:`(1/N \times 100)` quantile, the next data point is the :math:`(2/N \times 100)` quantile, the middle, sorted data point is the 50th quantile, :math:`(1/2 \times 100)`, and the last, sorted data point is the :math:`(N/N \times 100)` quantile.
 
-	The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on the standardized scale of 0.0 (we can verify that by using ``qnorm(0.5)``). By definition, 50% of the data should lie below this mid point. The first data point will be at ``qnorm(1/N)``, the second at ``qnorm(2/N)``, the middle data point at ``qnorm(0.5)``, and so on. In general, the :math:`i^\text{th}` sorted point should be at ``qnorm((i-0.5)/N)``, for values of :math:`i = 1, 2, \ldots, N`. We subtract off 0.5 by convention to account for the fact that ``qnorm(1.0) = Inf``. So we construct this vector of theoretically expected quantities from the inverse cumulative distribution function.
+	The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on the standardized scale of 0.0 (we can verify that by using ``norm.ppf(0.5)``). By definition, 50% of the data should lie below this mid point. The first data point will be at ``norm.ppf(1/N)``, the second at ``norm.ppf(2/N)``, the middle data point at ``norm.ppf(0.5)``, and so on. In general, the :math:`i^\text{th}` sorted point should be at ``norm.ppf((i-0.5)/N)``, for values of :math:`i = 1, 2, \ldots, N`. We subtract off 0.5 by convention to account for the fact that ``norm.ppf(1.0) = inf``. So we construct this vector of theoretically expected quantities from the inverse cumulative distribution function.
 
-	.. code-block:: s
+	.. code-block:: python
+
+		import numpy as np
+		from scipy.stats import norm
 
 		N = 10
-		index = seq(1, N)
+		index = np.arange(1, N + 1)
 		P = (index - 0.5) / N
-		P
-		[1] 0.05  0.15  0.25  0.35  0.45  0.55  0.65  0.75  0.85  0.95
-		theoretical.quantity = qnorm(P)
-		[1] -1.64 -1.04 -0.674 -0.385 -0.126  0.125  0.385  0.6744 1.036  1.64
+		print(P)
+		# [0.05 0.15 0.25 0.35 0.45 0.55 0.65 0.75 0.85 0.95]
 
-#.	We also construct the actual quantiles for the sampled data. First, standardize the sampled data by subtracting off its mean and dividing by its standard deviation. Here is an example of 10 batch yields (see actual values below). The mean yield is 80.0 and the standard deviation is 8.35. The standardized yields are found by subtracting off the mean and dividing by the standard deviation. Then the standardized values are sorted. Compare them to the theoretical quantities.
+		theoretical_quantity = norm.ppf(P)
+		print(theoretical_quantity.round(2))
+		# [-1.64 -1.04 -0.67 -0.39 -0.13  0.13  0.39  0.67  1.04  1.64]
 
-	.. code-block:: s
+#.	We also construct the actual quantiles for the sampled data. First, standardize the sampled data by subtracting off its mean and dividing by its standard deviation. Here is an example of 10 batch yields (see actual values below). The mean yield is 80.1 and the standard deviation is 8.35. The standardized yields are found by subtracting off the mean and dividing by the standard deviation. Then the standardized values are sorted. Compare them to the theoretical quantities.
 
-		yields <- c(86.2, 85.7, 71.9, 95.3, 77.1, 71.4, 68.9, 78.9, 86.9, 78.4)
-		mean.yield <- mean(yields)		# 80.0
-		sd.yield <- sd(yields)			# 8.35
+	.. code-block:: python
 
-		yields.z = (yields - mean.yield)/sd.yield
-		[1] 0.734  0.674 -0.978  1.82 -0.35 -1.04 -1.34 -0.140  0.818 -0.200
+		yields = np.array([86.2, 85.7, 71.9, 95.3, 77.1,
+		                   71.4, 68.9, 78.9, 86.9, 78.4])
+		mean_yield = yields.mean()
+		sd_yield = yields.std(ddof=1)
+		print(f"mean = {mean_yield:.1f}, sd = {sd_yield:.2f}")
+		# mean = 80.1, sd = 8.35
 
-		yields.z.sorted = sort(yields.z)
-		[1] -1.34 -1.04 -0.978 -0.355 -0.200 -0.140  0.674  0.734  0.818  1.82
+		yields_z = (yields - mean_yield) / sd_yield
+		yields_z_sorted = np.sort(yields_z)
+		print(yields_z_sorted.round(2))
+		# [-1.34 -1.04 -0.98 -0.36 -0.2  -0.14  0.67  0.73  0.82  1.82]
 
-		theoretical.quantity  # numbers are rounded in the printed output
-		[1] -1.64 -1.04 -0.674 -0.385 -0.126  0.125  0.385  0.6744 1.036  1.64
+		print(theoretical_quantity.round(2))
+		# [-1.64 -1.04 -0.67 -0.39 -0.13  0.13  0.39  0.67  1.04  1.64]
 
 #.	The final step is to plot this data in a suitable way. If the sampled quantities match the theoretical quantities, then a scatter plot of these numbers should form a 45 degree line.
 
-	.. code-block:: s
+	.. code-block:: python
 
-		plot(theoretical.quantity, yields.z.sorted, type="p")
+		import pandas as pd
+
+		pd.options.plotting.backend = "plotly"
+
+		fig = pd.DataFrame(
+		    {"theoretical": theoretical_quantity,
+		     "sample":      yields_z_sorted}
+		).plot.scatter(x="theoretical", y="sample")
+		fig.add_scatter(x=[-2, 2], y=[-2, 2], mode="lines",
+		                name="45 degree line")
+		fig.show()
 
 	.. image:: ../figures/univariate/qqplot-derivation.png
 		:align: left
@@ -431,105 +352,49 @@ On to checking for normality. We start by first constructing some quantities tha
 		:alt: fake width
 
 
-A built-in function exists in R that runs the above calculations and shows a scatter plot. The 45 degree line is added using the ``qqline(...)`` function. However, a better function that adds a confidence limit envelope is included in the ``car`` library (see the *Package Installer* menu in R for adding libraries from the internet).
-
-.. code-block:: s
-
-	qqnorm(yields)
-	qqline(yields)
-
-	# or, using the ``car`` library
-	library(car)
-	qqPlot(yields)
-
-.. image:: ../figures/univariate/qqplot-from-R.png
-	:align: center
-	:scale: 100
-
-All the above code together in one script for you to test out:
+The ``probplot`` function in ``scipy.stats`` calculates the points of a q-q plot directly from the
+raw data. It leaves the sample values in their original units, and it places the points at slightly
+different theoretical quantiles than ``norm.ppf((i-0.5)/N)`` gives. It also returns the slope and
+intercept of the least squares line through the points. On this scale that line is the reference, in
+place of the 45 degree line.
 
 .. code-block:: python
 
-	import numpy as np
-	import pandas as pd
-	from scipy.stats import norm, probplot
+	from scipy.stats import probplot
 
-	pd.options.plotting.backend = "plotly"
+	(osm, osr), (slope, intercept, r) = probplot(
+	    yields, dist="norm")
+	print(osm.round(2))
+	# [-1.5  -0.98 -0.65 -0.37 -0.12  0.12  0.37  0.65  0.98  1.5 ]
 
-	N = 10
-	index = np.arange(1, N + 1)
-	P = (index - 0.5) / N
-	theoretical_quantity = norm.ppf(P)
-
-	yields = np.array([86.2, 85.7, 71.9, 95.3, 77.1,
-	                   71.4, 68.9, 78.9, 86.9, 78.4])
-	mean_yield = yields.mean()              # 80.0
-	sd_yield = yields.std(ddof=1)           # 8.35
-
-	yields_z = (yields - mean_yield) / sd_yield
-	yields_z_sorted = np.sort(yields_z)
-
-	# Manual q-q plot, on standardized scale.
-	fig = pd.DataFrame(
-	    {"theoretical": theoretical_quantity,
-	     "sample":      yields_z_sorted}
-	).plot.scatter(x="theoretical", y="sample")
-	fig.show()
-
-	# Built-in q-q plot, on the original scale.
-	# scipy.stats.probplot returns (osm, osr) and
-	# the slope/intercept of the regression line.
-	osm, osr = probplot(yields, dist="norm",
-	                    fit=False)
 	fig = pd.DataFrame(
 	    {"theoretical quantile": osm,
 	     "yields":                osr}
 	).plot.scatter(x="theoretical quantile",
 	               y="yields")
+	fig.add_scatter(x=osm, y=intercept + slope * osm,
+	                mode="lines", name="reference line")
 	fig.show()
 
-.. code-block:: r
+.. image:: ../figures/univariate/qqplot-basic-and-envelope.png
+	:align: center
+	:scale: 100
 
-	N = 10
-	index <- seq(1, N)
-	P <- (index - 0.5) / N
-	theoretical.quantity <- qnorm(P)
-
-	yields <- c(86.2, 85.7, 71.9, 95.3, 77.1,
-	            71.4, 68.9, 78.9, 86.9, 78.4)
-	mean.yield <- mean(yields)        # 80.0
-	sd.yield <- sd(yields)            # 8.35
-
-	yields.z <- (yields - mean.yield)/sd.yield
-	yields.z.sorted <- sort(yields.z)
-
-	plot(theoretical.quantity,
-	     yields.z.sorted,
-	     type="p")
-
-	qqnorm(yields)
-	qqline(yields)
-
-	# or, using the ``car`` library
-	library(car)
-	qqPlot(yields)
-
-The R plot rescales the :math:`y`-axis (sample quantiles) back to the original units to make interpretation easier. We expect some departure from the 45 degree line due to the fact that these are only a sample of data. However, large deviations indicates the data are not normally distributed. An error region, or confidence envelope, may be superimposed around the 45 degree line.
+Keeping the :math:`y`-axis (sample quantiles) in the original units makes interpretation easier. We
+expect some departure from the reference line due to the fact that these are only a sample of data.
+However, large deviations indicates the data are not normally distributed. An error region, or
+confidence envelope, may be superimposed around the reference line, as in the right-hand panel.
 
 The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. In fact, we can use the horizontal axis for any distribution, it need not be the theoretical normal distribution. We might be interested if our data follow an :math:`F`-distribution then we could use the quantiles for that theoretical distribution on the horizontal axis.
 
-We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of :math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can calculate quantiles for any sample of data using the ``quantile`` function in R. The simple example below shows how to compare the q-q plot for 1000 normal distribution samples against 2000 :math:`F`-distribution samples.
+We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of :math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can calculate quantiles for any sample of data using the ``np.quantile`` function. The example below draws 2000 values from an :math:`F`-distribution and plots them against the theoretical quantiles of the normal distribution.
 
 .. code-block:: python
 
-	import numpy as np
 	import pandas as pd
 	from scipy.stats import f, probplot
 
 	pd.options.plotting.backend = "plotly"
-
-	# 1000 normal values
-	rand_norm = np.random.normal(size=1000)
 
 	# 2000 values from F-distribution
 	rand_f = f.rvs(dfn=200, dfd=150, size=2000)
@@ -539,7 +404,7 @@ We can use the q-q plot to compare any 2 *samples of data*, even if they have di
 	    histnorm="probability density",
 	    title="Are these data from a normal distribution?",
 	)
-	fig.update_layout(yaxis_title_text="Frequency")
+	fig.update_layout(yaxis_title_text="Relative density")
 	fig.show()
 
 	# But your eye is being fooled ...
@@ -553,29 +418,8 @@ We can use the q-q plot to compare any 2 *samples of data*, even if they have di
 	               y="sample")
 	fig.show()
 
-.. code-block:: r
-
-	# 1000 normal values
-	rand.norm <- rnorm(1000)
-
-	# 2000 values from F-distribution
-	rand.f <- rf(2000, df1=200, df=150)
-
-	# looks sort of normally distributed
-	hist(rand.f, freq=FALSE, ylim=c(0, 2.6),
-	     main="Are these data from a normal distribution?",
-	     ylab="Frequency")
-
-	# Add the density line on top
-	lines(density(rand.f))
-
-	# But your eye is being fooled ...
-	# See the heavy tail
-	library(car)
-	qqPlot(rand.f, distribution="norm")
-
 .. image:: ../figures/univariate/qqplot-comparison.png
-	:alt:   ../figures/univariate/qqplot-comparison.R
+	:alt:   Histogram of 2000 F-distributed values, beside their q-q plot against the normal distribution
 	:align: center
 
 Even though the histogram of the :math:`F`-distribution samples looks normal to the eye (left), the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-tail is too heavy.
@@ -606,7 +450,7 @@ Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`.
 	We can illustrate this result as shown below:
 
 	.. image:: ../figures/univariate/explain-confidence-interval.png
-		:alt:	../figures/univariate/explain-confidence-interval.R
+		:alt:	The distribution of the raw data, and the narrower distribution of the sample mean
 		:scale: 70
 		:width: 900
 		:align: center
@@ -631,14 +475,14 @@ Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`.
 	which subtracts off the unknown population mean from our estimate of the mean, and divides through by the standard deviation for :math:`\overline{x}`. We can illustrate this as:
 
 	.. image:: ../figures/univariate/explain-confidence-interval-normalized.png
-		:alt:	../figures/univariate/explain-confidence-interval.R
+		:alt:	Both distributions on the z scale; dashed lines contain 95% of the sample mean's distribution
 		:scale: 70
 		:width: 900
 		:align: center
 
 #.	Using the known normal distribution for :math:`\displaystyle \overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n\right)`, we can find the vertical, dashed red lines shown in the previous figure, that contain 95% of the area under the distribution for :math:`\overline{x}`.
 
-#.	These vertical lines are symmetrical about 0, and we will call them :math:`-c_n` and :math:`+c_n`, where the subscript :math:`n` refers to the fact that they are from the normal distribution (it doesn't refer to the :math:`n` samples). From the preceding section on q-q plots we know how to calculate the :math:`c_n` value from R: using ``qnorm(1 - 0.05/2)``, so that there is 2.5% area in each tail.
+#.	These vertical lines are symmetrical about 0, and we will call them :math:`-c_n` and :math:`+c_n`, where the subscript :math:`n` refers to the fact that they are from the normal distribution (it doesn't refer to the :math:`n` samples). From the preceding section on q-q plots we know how to calculate the :math:`c_n` value: using ``norm.ppf(1 - 0.05/2)``, so that there is 2.5% area in each tail.
 
 #.	Finally, we construct an interval for the true population mean, :math:`\mu`, using the standard form:
 

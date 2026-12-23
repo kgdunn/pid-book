@@ -224,37 +224,6 @@ To calculate the least squares model:
 	      f"the predicted y = "
 	      f"{round(y_predicted, 3)}")
 
-.. code-block:: r
-
-	x <- c(10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5)
-	y <- c(8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
-	      7.24, 4.26, 10.84, 4.82, 5.68)
-
-	# "Calculate for me the linear model,
-	# where y is described by x"
-	mod.ls <- lm(y ~ x)
-
-	# Call:
-	# lm(formula = y ~ x)
-	#
-	# Coefficients:
-	# (Intercept)            x
-	#	       3.0001       0.5001
-
-	# You can get more information with
-	summary(mod.ls)
-
-	print('The model coefficients are: ')
-	coefficients(mod.ls)
-
-	b0 <- coefficients(mod.ls)[1]
-	b1 <- coefficients(mod.ls)[2]
-	x.new <- 5.5
-	y_predicted <- b0 + b1 * x.new
-	paste0('Given a new x value of ', x.new,
-	       ' the predicted y = ',
-	       round(y_predicted, 3))
-
 *	:math:`b_0 = 3.0`
 *	:math:`b_1 = 0.5`
 *	When :math:`x_i = 5.5`, then :math:`\hat{y}_i = 3.0 + 0.5 \times 5.5 = 5.75`
@@ -271,8 +240,8 @@ provides a convenient API that fits naturally with Pandas data frames. It follow
 estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_``
 attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are
 specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses
-``coef_``), and printing the fitted model gives a summary in the layout of R's
-``summary(lm(...))``, which ``LinearRegression`` does not provide. We will use it again on the
+``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression``
+does not provide. We will use it again on the
 `distillation tower <https://openmv.net/info/distillation-tower>`_ data set introduced in the
 :ref:`prior section <LS_correlation_matrix_in_python>`.
 
@@ -297,21 +266,23 @@ accessor in Pandas selects rows by position, so we use it to split the 253 obser
 
 Now fit a single-variable least squares model that uses ``InvTemp3`` (the inverse of a temperature
 measurement on tray 3) to predict ``VapourPressure``. The double-bracket idiom
-``build[["InvTemp3"]]`` returns a column matrix (a 2-D :math:`n \times 1` array). ``OLS.fit``
-also accepts a 1-D array for a single predictor and reshapes it to one column itself, but the
-2-D form is the one scikit-learn requires for the predictor matrix :math:`\mathbf{X}`, and it
-is the form used for the predictor matrix in the rest of this chapter:
+``build[["InvTemp3"]]`` returns a one-column data frame (a 2-D :math:`n \times 1` table).
+``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one column
+itself, but the 2-D form is the one scikit-learn requires for the predictor matrix
+:math:`\mathbf{X}`, and it is the form used for the predictor matrix in the rest of this chapter.
+Passing the data frame, rather than its ``.values`` array, lets ``OLS`` keep the column names and
+use them in its printed summary:
 
 .. code-block:: python
 
 	from process_improve.regression import OLS
 
-	# X is a 2-D array (n_rows by n_cols), the form
-	# scikit-learn expects. build[["InvTemp3"]] returns
-	# a column matrix; build["InvTemp3"] would return a
-	# 1-D array, which OLS.fit reshapes to one column.
-	X = build[["InvTemp3"]].values
-	y = build["VapourPressure"].values
+	# X is 2-D (n_rows by n_cols), the form scikit-learn
+	# expects. build[["InvTemp3"]] returns a one-column
+	# data frame; build["InvTemp3"] would return a 1-D
+	# series, which OLS.fit reshapes to one column.
+	X = build[["InvTemp3"]]
+	y = build["VapourPressure"]
 
 	mymodel = OLS()
 	mymodel.fit(X, y)
@@ -323,9 +294,8 @@ is the form used for the predictor matrix in the rest of this chapter:
 	    f"slope = {mymodel.coefficients_[0]:.5g}"
 	)
 
-	# Printing the model shows a summary in the same
-	# layout as R's summary(lm(...)), interpreted in
-	# the section on software output:
+	# Printing the model shows a summary of the fit,
+	# interpreted in the section on software output:
 	print(mymodel)
 
 We will return to this model in the :ref:`next section <standard-error-section>` to inspect its

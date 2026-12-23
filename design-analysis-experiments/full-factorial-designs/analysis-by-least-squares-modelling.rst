@@ -3,6 +3,8 @@
 Analysis by least squares modelling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-coding:
+
 .. youtube:: https://www.youtube.com/watch?v=f8HFKO7iGVU&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=40
 
 Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-factorials>` and analyze the experimental data using a least squares model. We represent the original data here, with the baseline conditions:
@@ -89,13 +91,21 @@ Where the last line is a more compact representation. Notice then that the :ref:
 
 Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\mathbf{X}` and (2) the interpretation of these coefficients.
 
-#.	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that matrix :math:`\mathbf{X}` is orthogonal and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
+#.	.. _kg-orthogonality:
+
+	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that matrix :math:`\mathbf{X}` is orthogonal and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
 
 #.	What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on :ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K increase in temperature. It equally well represents the effect of changing :math:`x_T` from :math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%.
 
 	Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L.
 
+	.. _kg-intercept:
+
+	.. _kg-coefficient:
+
 	Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful to interpret them as the change over **half the range**.
+
+	.. _kg-ex-two-factor:
 
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-with-analysis.png
 		:align: center

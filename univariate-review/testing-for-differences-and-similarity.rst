@@ -46,26 +46,17 @@ Either we want to confirm things are statistically the same, or confirm they hav
 	)
 	fig.show()
 
-.. code-block:: r
-
-	# Generate the boxplot
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	data.A <- data.frame(observe=A, method='A')
-	data.B <- data.frame(observe=B, method='B')
-	data <- rbind(data.A, data.B)
-
-	limits <- range(data$observe)
-	boxplot(data$obs ~ data$method, lwd=2,
-	        main="Batch yield (%) for two trials")
-
-
 We address the question of whether or not there was a *significant difference* between system A and B. A significant difference means that when system B is compared to a suitable reference, that we can be sure that the long run implementation of B will lead, in general, to a different yield (%). We want to be sure that any change in the 10 runs under system B were not *only due to chance*, because system B will cost us $100,000 to install, and $20,000 in annual software license fees.
 
-	*Note*: those with a traditional statistical background will recognize this section as one-sided :index:`hypothesis tests <single: hypothesis test>`. We will only consider tests for a significant increase or decrease, i.e. :index:`one-sided tests <single: hypothesis test; one-sided>`, in this section. Rather than casting the calculation as a formal hypothesis test with a fixed cut-off, we report the probability that the observed difference could have arisen by chance; the underlying calculation is the same. That probability lets you weigh the risk against the cost of the change, instead of returning a clear-cut yes/no answer.
+	*Note*: those with a traditional statistical background will recognize the yield example as a
+	:index:`one-sided <single: hypothesis test; one-sided>`
+	:index:`hypothesis test <single: hypothesis test>`, because it asks only whether system B gives
+	a significant increase. Rather than casting the calculation as a formal hypothesis test with a
+	fixed cut-off, we report the probability that the observed difference could have arisen by
+	chance; the underlying calculation is the same. That probability lets you weigh the risk against
+	the cost of the change, instead of returning a clear-cut yes/no answer. The two-sided question,
+	whether B gives the same result as A, is answered with a confidence interval
+	:ref:`at the end of this section <univariate-difference-confidence-interval>`.
 
 There are two main ways to test for a significant increase or significant decrease.
 
@@ -97,12 +88,13 @@ Notice that no assumption of independence or any form of distributions was requi
 
 So to summarize: we can use a historical data set if it is relevant. And there are no assumptions of independence or shape of the distribution, e.g. a normal distribution.
 
-In fact, for this example, the data were not independent, they were autocorrelated. There was a relationship from one batch to the next: :math:`x[k] = \phi x[k-1] + a[k]`, with :math:`\phi = -0.3`, and  :math:`a[k] \sim \mathcal{N}\left(\mu=0, \sigma^2=6.7^2\right)`. As an aside you can simulate your own set of autocorrelated data using this R code:
+In fact, for this example, the data were not independent, they were autocorrelated. There was a relationship from one batch to the next: :math:`x[k] = \phi x[k-1] + a[k]`, with :math:`\phi = -0.3`, and  :math:`a[k] \sim \mathcal{N}\left(\mu=0, \sigma^2=6.7^2\right)`. As an aside you can simulate your own set of autocorrelated data using this code:
 
 .. code-block:: python
 
 	import numpy as np
 	import pandas as pd
+	import statsmodels.api as sm
 
 	pd.options.plotting.backend = "plotly"
 
@@ -130,41 +122,14 @@ In fact, for this example, the data were not independent, they were autocorrelat
 	               title=title)
 	fig.update_xaxes(range=[60, 100])
 	fig.update_yaxes(range=[60, 100])
+
+	# A smoothed trend through the points
+	trend = sm.nonparametric.lowess(A_hist[1:],
+	                               A_hist[:-1])
+	fig.add_scatter(x=trend[:, 0], y=trend[:, 1],
+	                mode="lines",
+	                name="LOWESS trend")
 	fig.show()
-
-	# Hint: run the code several times, with
-	# different values of variable `phi`.
-
-.. code-block:: r
-
-	N <- 300
-	phi <- -0.3
-	spread <- 6.7
-	location <- 79.9
-
-	# create a vector of zeros
-	A.hist <- numeric(N)
-	for (k in 2:N)
-	{
-	  A.hist[k] <- phi*(A.hist[k-1]) +
-	           rnorm(1, mean = 0, sd = spread)
-	}
-	A.hist <- A.hist + location
-
-	# Note: your plot will look different to
-	# the text, because it will be from a
-	# different set of random numbers
-	title = paste0("Autocorrelation between ",
-	        "successive values of batch yield")
-	plot(A.hist[1:N-1], A.hist[2:N],
-	     xlab = "x[k]",
-	     ylab = "x[k+1]",
-	     main = title,
-	     lwd = 3,
-	     xlim = c(60,100),
-	     ylim = c(60,100))
-
-	lines(lowess(A.hist[1:N-1], A.hist[2:N]))
 
 	# Hint: run the code several times, with
 	# different values of variable `phi`.
@@ -226,21 +191,6 @@ The usual approach for assessing if the difference between :math:`\overline{x}_B
 
 		The only question remains is what is a suitable value for :math:`\sigma`?  As we have seen before, when we have a large enough reference set, then we can use the value of :math:`\sigma` from the historical data, called an *external estimate*. Or we can use an *internal estimate* of spread; both approaches are discussed below.
 
-
-..	ON USING CONFIDENCE INTERVAL  #. A confidence limit for :math:`z` can be formed, and if this limit includes zero, then we have some evidence that there may not be long term improvement, i.e. we have some evidence that :math:`\mu_B - \mu_A` may be zero.
-
-				.. math::
-					:nowrap:
-						\begin{alignat*}{4}
-							(\overline{x}_B - \overline{x}_A) - c_n \sqrt{\sigma^2 \left(\displaystyle \frac{1}{n_A} + \frac{1}{n_B}\right)}  &\qquad<\qquad& \mu_B - \mu_A &\qquad<\qquad& (\overline{x}_B - \overline{x}_A) + c_n \sqrt{\sigma^2 \left(\displaystyle \frac{1}{n_A} + \frac{1}{n_B}\right)}
-						\end{alignat*}
-
-
-		 		The value for :math:`c_n` is determined by confidence level, and is taken from the normal distribution (e.g. :math:`c_n` = ``qnorm(0.975)`` for a 95% confidence limit).
-
-		HOWEVER, DO NOT INTRODUCE it with this example, because this example is actually a one-sided t-test, where as the CI is usually 2-sided. To introduce a 1-sided CI in addition to the other topics is a mess.
-
-
 Now we know the approach required, using the above 6 steps, to determine if there was a significant difference. And we know the assumptions that are required: normally distributed and independent samples. But how can we be sure our data are independent?  This is the most critical aspect, so let's look at a few cases and discuss, then we will return to our example and calculate the :math:`z`-values with both an *external* and *internal* estimate of spread.
 
 Discuss whether these experiments would lead to :index:`independent data <single: independence>` or not, and how we might improve the situation.
@@ -288,33 +238,9 @@ So to recap the progress so far, we are aiming to test if there is a *significan
 
 But, because we do not always have a large and relevant body of data available, we can calculate the difference between A and B and test if this difference could have occurred by chance alone. For that we use equation :eq:`zvalue-for-difference`, but we need an estimate of the spread, :math:`\sigma`.
 
-.. Then, because we do not always have a large, relevant body of data available, we can calculate the difference between A and B and test if this difference lies in a confidence interval that includes zero. We highlighted several assumptions required to generate this confidence interval, noting that these assumptions are quite demanding.
-
-	.. math::
-		:nowrap:
-		\begin{alignat*}{4}
-			(\overline{x}_B - \overline{x}_A) - c_n \sqrt{\sigma^2 \left(\displaystyle \frac{1}{n_A} + \frac{1}{n_B}\right)}  &\qquad<\qquad& \mu_B - \mu_A &\qquad<\qquad& (\overline{x}_B - \overline{x}_A) + c_n \sqrt{\sigma^2 \left(\displaystyle \frac{1}{n_A} + \frac{1}{n_B}\right)}
-		\end{alignat*}
-
-	.. todo:: this is a one-sided :math:`t`-test: why is the CI symmetric?
-
-.. AS BEFORE, DO NOT use confidence limits here. Perhaps if you rework the example to be one where we test for no-difference, then a CI would work nicely.
-
 **External estimate of spread**
 
-The question we turn to now is what value to use for :math:`\sigma`  in equation :eq:`zvalue-for-difference`. We got to that equation by assuming we have no historical, external data. But what if we did have some external data?  We could at least estimate :math:`\sigma` from that.  For example, the 300 historical batch yields has :math:`\sigma = 6.61`:
-
-
-.. At the 95% confidence level: IGNORE THIS SECTION FOR NOW
-
-	.. math::
-		:nowrap:
-		\begin{alignat*}{3}
-			(82.93-79.89) - 1.96 \sqrt{6.61^2 \left(\displaystyle \frac{1}{10} + \frac{1}{10}\right)}  &\qquad<\qquad \mu_B - \mu_A &\qquad<\qquad& (82.93-79.89) + 1.96 \sqrt{6.61^2 \left(\displaystyle \frac{1}{10} + \frac{1}{10}\right)} \\
-			-2.75  &\qquad<\qquad \mu_B - \mu_A &\qquad<\qquad& 8.83
-		\end{alignat*}
-
-.. AGAIN, avoid using CI's here
+The question we turn to now is what value to use for :math:`\sigma`  in equation :eq:`zvalue-for-difference`. We got to that equation by assuming we have no historical, external data. But what if we did have some external data?  We could at least estimate :math:`\sigma` from that.  For example, the 300 historical batch yields has :math:`\sigma = 6.61`.
 
 Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-difference` by using the hypothesis that the value :math:`\mu_B - \mu_A = 0`. In other words we are making a statement, or a test of significance. Then we calculate this :math:`z`-value and its associated *cumulative probability*:
 
@@ -328,7 +254,7 @@ Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-differ
 	\end{alignat*}
 
 
-The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 84.8% (use the ``pnorm(1.03)`` function in R). But we are interested in the probability of obtaining a :math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of obtaining :math:`z=1.03`?  It is (100-84.8)% = 15.2%, which means that system B's performance could have been obtained by pure luck in 15.2% of cases.
+The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 84.8% (use ``norm.cdf(1.03)`` from ``scipy.stats``). But we are interested in the probability of obtaining a :math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of obtaining :math:`z=1.03`?  It is (100-84.8)% = 15.2%, which means that system B's performance could have been obtained by pure luck in 15.2% of cases.
 
 
 .. code-block:: python
@@ -353,33 +279,12 @@ The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 8
 	# Probability of this z?
 	# We have normalized to zero mean
 	# and to unit standard deviation:
-	p = norm.cdf(z, loc=0, scale=1)  # 0.8481164
+	p = norm.cdf(z, loc=0, scale=1)
+	print(f"p = {p:.7f}")
+	# p = 0.8481164
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")
-
-.. code-block:: r
-
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	xA.avg <- mean(A)
-	xB.avg <- mean(B)
-	n.A <- length(A)
-	n.B <- length(B)
-	sigma.external <- 6.61 # given
-
-	den <- sigma.external**2 * (1/n.A + 1/n.B)
-	z <- (xB.avg - xA.avg) / sqrt(den)
-
-	# Probability of this z?
-	# We have normalized to zero mean
-	# and to unit standard deviation:
-	p <- pnorm(z, mean=0, sd=1)  # 0.8481164
-	paste0('Probability by chance: ',
-	       round((1-p)*100, 1), '%')
-
+	# Probability by chance: 15.2%
 
 We interpret this number of "15.2%" in the summary section, but let's finally look at what happens if we have no historical data - then we generate an *internal* estimate of :math:`\sigma` from the 20 experimental runs alone.
 
@@ -407,9 +312,7 @@ Now using this value of :math:`s_P` instead of :math:`\sigma` in :eq:`zvalue-for
 	  &= \frac{3.04 - 0}{\sqrt{45.63 \times 2/10}} \\
 	z  &= {\bf 1.01}
 
-..	TODO: add the equation for the confidence interval here
-
-The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using the :math:`t`-distribution with 18 degrees of freedom (use ``1-pt(1.01, df=18)`` in R). We use a :math:`t`-distribution because an estimate of the variance is used, :math:`s_p^2`, not a population variance, :math:`\sigma^2`.
+The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using the :math:`t`-distribution with 18 degrees of freedom (use ``1 - t.cdf(z, df=18)`` with the unrounded :math:`z`, as the code below does). We use a :math:`t`-distribution because an estimate of the variance is used, :math:`s_p^2`, not a population variance, :math:`\sigma^2`.
 
 .. code-block:: python
 
@@ -435,36 +338,13 @@ The probability of obtaining a :math:`z`-value greater than this can be calculat
 
 	# Probability of this z?
 	# Compare it against the t-distribution:
-	p = t.cdf(z, df=dof)  # 0.8361346
+	p = t.cdf(z, df=dof)
+	print(f"p = {p:.7f}")
+	# p = 0.8361346
 
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")
-
-.. code-block:: r
-
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	xA.avg <- mean(A)
-	xB.avg <- mean(B)
-	n.A <- length(A)
-	n.B <- length(B)
-	# degrees of freedom
-	dof <- n.A - 1 + n.B - 1
-	var.pooled <- ((n.A - 1) * var(A) +
-	          (n.B - 1) * var(B)) / dof
-
-	den <- var.pooled * (1/n.A + 1/n.B)
-	z <- (xB.avg - xA.avg) / sqrt(den)
-
-	# Probability of this z?
-	# Compare it against the t-distribution:
-	p <- pt(z, df = dof)  # 0.8361346
-
-	paste0('Probability by chance: ',
-	       round((1-p)*100, 1), '%')
+	# Probability by chance: 16.4%
 
 As an aside: we used a normal distribution for the external :math:`\sigma` and a :math:`t`-distribution for the internal :math:`s`. Both cases had a similar value for :math:`z` (compare :math:`z = 1.01` to :math:`z = 1.03`). Note however that the probabilities are higher in the :math:`t`-distribution's tails, which means that even though we have similar :math:`z`-values, the probability is greater: 16.4% against 15.2%. While this difference is not much from a practical point of view, it illustrates the difference between the :math:`t`-distribution and the normal distribution.
 
@@ -496,3 +376,54 @@ The reference data method shows that the trial with 10 experiments using system 
 When constructing the reference set, we have to be sure the reference data are appropriate. Were the reference data acquired under conditions that were similar to the time in which data from system B were acquired?  In this example, they were, but in practice, careful inspection of plant records must be made to verify this.
 
 The other two methods mainly use the experimental data, and provide essentially the same answer *in this case study*, though that is not always the case. The main point here is that our experimental data are usually not independent. However, by careful planning, and expense, we can meet the requirement of independence by randomizing the order in which we acquire the data. Randomization is the insurance (cost) we pay so that we do not have to rely on a large body of prior reference data. But in some cases it is not possible to randomize, so blocking is required. More on blocking in the :ref:`design of experiments section <DOE_blocking_section>`.
+
+.. _univariate-difference-confidence-interval:
+
+Testing for no difference with a confidence interval
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. index::
+	single: confidence interval; for a difference between two means
+
+A question such as "does a cheaper material B work as well as material A?" is two-sided: a change
+in either direction matters, and a two-sided
+:ref:`confidence interval <univariate_confidence_intervals>` for :math:`\mu_B - \mu_A` answers it.
+If the interval spans zero, the data show no evidence of a difference at that confidence level. The
+width of the interval shows how large a difference, in either direction, the data cannot rule out.
+
+The interval bounds the :math:`z`-value of :eq:`zvalue-for-difference` between the critical values
+:math:`-c_t` and :math:`+c_t`, with the :ref:`pooled variance <univariate_eqn_pooled_variance>`,
+:math:`s_P^2`, in place of :math:`\sigma^2`, and then rearranges for :math:`\mu_B - \mu_A`:
+
+.. math::
+
+	\begin{array}{rcccl}
+		-c_t &\leq& z &\leq& +c_t\\
+		(\overline{x}_B - \overline{x}_A) - c_t \sqrt{s_P^2 \left(\frac{1}{n_A} + \frac{1}{n_B}\right)}
+		&\leq& \mu_B - \mu_A &\leq&
+		(\overline{x}_B - \overline{x}_A) + c_t \sqrt{s_P^2 \left(\frac{1}{n_A} + \frac{1}{n_B}\right)}
+	\end{array}
+
+The critical value :math:`c_t` comes from the :math:`t`-distribution with :math:`n_A + n_B - 2`
+degrees of freedom. Because that distribution is symmetric, and the excluded area is split equally
+between its two tails (2.5% in each for a 95% interval), the interval is symmetric about
+:math:`\overline{x}_B - \overline{x}_A`: it treats a decrease and an increase alike. With an
+external :math:`\sigma` in place of :math:`s_P`, the critical value :math:`c_n` comes from the
+normal distribution instead.
+
+Suppose the question for the yield example were whether system B changes the yield in either
+direction. With the pooled variance and the 18 degrees of freedom of the internal estimate, the 20
+runs give the 95% interval :math:`-3.31 \leq \mu_B - \mu_A \leq 9.39`:
+
+.. code-block:: python
+
+	# Two-sided: 2.5% of the area in each tail
+	c_t = t.ppf(1 - 0.05 / 2, df=dof)
+	LB = (xB_avg - xA_avg) - c_t * np.sqrt(den)
+	UB = (xB_avg - xA_avg) + c_t * np.sqrt(den)
+	print(f"95% interval: {LB:.2f} to {UB:.2f}")
+	# 95% interval: -3.31 to 9.39
+
+The interval spans zero, so the 20 runs show no evidence, at the 95% level, that system B changes
+the yield. The interval is also wide: these runs cannot rule out a long-term change in yield
+anywhere from a loss of 3.31 to a gain of 9.39 percentage points.

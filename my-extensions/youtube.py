@@ -71,7 +71,7 @@ def visit_youtube_node_html(self, node):
             "src": "https://www.youtube.com/embed/{}".format(node["id"]),
             "style": css(style),
         }
-        self.body.append(self.starttag(node, "iframe", **attrs))
+        self.body.append(self.starttag(youtube(), "iframe", **attrs))
         self.body.append("</iframe></div>")
     else:
         if width is None:
@@ -90,7 +90,10 @@ def visit_youtube_node_html(self, node):
             "src": "https://www.youtube.com/embed/{}".format(node["id"]),
             "style": css(style),
         }
-        self.body.append(self.starttag(node, "iframe", **attrs))
+        # A browser does not parse what is written inside an iframe, where starttag would put every label but the
+        # first, so each label goes before the frame as an empty span.
+        self.body.append("".join(f'<span id="{label}"></span>' for label in node["ids"]))
+        self.body.append(self.starttag(youtube(), "iframe", **attrs))
         self.body.append("</iframe>")
 
 

@@ -108,7 +108,8 @@ toward a middling one.
 	Y = train[["Taste"]]
 
 	pls = PLS(n_components=2).fit(X, Y)
-	print(pls.r2_cumulative_.iloc[-1])   # R2 on Taste: 0.672
+	# R2 on Taste, with both components:
+	print(round(pls.r2_cumulative_.iloc[-1], 3))   # 0.672
 
 It explains about 67% of the variation in Taste, which is enough for what follows: the null space is a
 property of the model's geometry rather than of its predictive accuracy. That geometry is itself
@@ -135,7 +136,7 @@ predicts will give that taste.
 	actual = holdout[x_columns].iloc[1]
 	for label, inputs in [("Actual", actual), ("Predicted", result.x_new)]:
 	    d = pls.diagnose(inputs.to_frame().T)
-	    print(f"{label}: T2 = {d.hotellings_t2.iloc[0]:.2f}, "
+	    print(f"{label}: T2 = {d.cumulative_hotellings_t2.iloc[0, -1]:.2f}, "
 	          f"SPE = {d.spe.iloc[0]:.2f}")
 	# Actual: T2 = 0.21, SPE = 0.68
 	# Predicted: T2 = 0.06, SPE = 0.00
@@ -175,7 +176,7 @@ Collecting those points, and putting the measured cheese alongside for compariso
 	    d = pls.diagnose(inputs.to_frame().T)
 	    v = scaler.transform(inputs.to_frame().T).iloc[0]
 	    print(f"{label:<22}{inputs.round(2).to_list()}  "
-	          f"T2 = {d.hotellings_t2.iloc[0]:.2f}, SPE = {d.spe.iloc[0]:.2f}, "
+	          f"T2 = {d.cumulative_hotellings_t2.iloc[0, -1]:.2f}, SPE = {d.spe.iloc[0]:.2f}, "
 	          f"deviation = {((a - v) ** 2).sum():.2f}")
 
 .. _LVM-PLS-null-space-steps-table:
@@ -372,10 +373,12 @@ We can confirm both the slope and the perpendicularity from the fitted model.
 .. code-block:: python
 
 	q = pls.y_loadings_.to_numpy().ravel()
-	print(q)                       # [0.546 -0.262]
-	print(-q[0] / q[1])            # 2.08, the slope of the line
-	print(g)                       # [0.433 0.902], the null-space direction
-	print(round(g @ q, 12))        # 0.0: g is perpendicular to q
+	print(q.round(3))               # [0.546 -0.262]
+	# The slope of the line:
+	print(round(-q[0] / q[1], 2))   # 2.08
+	# The null-space direction, g, which is perpendicular to q:
+	print(g.round(3))               # [0.433 0.902]
+	print(round(g @ q, 12))         # 0.0
 
 The particular solution the inversion returns is the shortest one, and the same picture shows where it
 comes from. Split any candidate :math:`\boldsymbol{\tau}` into a part along :math:`\mathbf{q}` and a
@@ -439,7 +442,7 @@ along the null space costs.
 	                  yaxis_title="squared distance from the model centre")
 	fig.show()
 
-	print(sf)                                     # [1.468 0.657]
+	print(sf.round(3))                            # [1.468 0.657]
 	print(-(tau / sf**2) @ g / ((g / sf**2) @ g))  # -0.103
 	# -0.103, the step at which T2 is least
 
@@ -534,10 +537,11 @@ coordinate multiplying it, so the alignment leaves those numbers untouched.
 	    # A direction and its negative describe the same line, so compare without sign.
 	    angles.append(np.degrees(np.arccos(np.clip(abs(d @ reference), 0, 1))))
 
-	print(np.percentile(q2, [2.5, 97.5]))       # [-0.573 0.112]
-	print(np.mean(np.array(q2) > 0))       # 0.044, the share that change sign
-	print(np.percentile(slopes, [2.5, 97.5]))   # [-3.78 6.41]
-	print(np.percentile(angles, [50, 90, 95]))  # [20.6 54.4 68.3]
+	print(np.percentile(q2, [2.5, 97.5]).round(3))       # [-0.573 0.112]
+	# The fraction of the resamples in which the second loading changes sign:
+	print(np.mean(np.array(q2) > 0))                     # 0.044
+	print(np.percentile(slopes, [2.5, 97.5]).round(2))   # [-3.78 6.41]
+	print(np.percentile(angles, [50, 90, 95]).round(1))  # [20.6 54.4 68.3]
 	print(np.mean(np.array(angles) > 45))       # 0.15
 	print(np.percentile(designs, [2.5, 97.5], axis=0).round(2))
 	# [[5.24 4.97 1.3 ]
@@ -700,9 +704,9 @@ The fitted model reports the two directions as ``opls.predictive_weights_`` and
 
 	opls = OPLS(n_orthogonal_components=1).fit(X, Y)
 
-	print(opls.predictive_weights_)     # [0.474  0.657  0.586]
-	print(opls.orthogonal_weights_)     # [0.808 -0.590  0.008]
-	print(opls.predictive_loadings_)    # [0.472  0.654  0.591]
+	print(opls.predictive_weights_.to_numpy().round(3))           # [0.474 0.657 0.586]
+	print(opls.orthogonal_weights_.to_numpy().ravel().round(3))   # [0.808 -0.59 0.008]
+	print(opls.predictive_loadings_.to_numpy().round(3))          # [0.472 0.654 0.591]
 
 	print(pls.x_weights_.round(3).to_numpy())   # the PLS weights, side by side
 	# [[ 0.474  0.808]
@@ -739,9 +743,9 @@ The consequence shows up in the scores, not the weights.
 	# O-PLS predictive 0.82
 	# O-PLS orthogonal -0.0
 
-	print(np.corrcoef(t_p, scores.iloc[:, 0])[0, 1])   # 0.978
+	print(round(np.corrcoef(t_p, scores.iloc[:, 0])[0, 1], 3))   # 0.978
 
-	print(pls.r2_cumulative_)                         # [0.642, 0.672]
+	print(pls.r2_cumulative_.round(3).tolist())       # [0.642, 0.672]
 	print(np.corrcoef(t_p, y_centred)[0, 1] ** 2)     # 0.672
 
 .. _LVM-PLS-score-correlation-table:
@@ -890,14 +894,14 @@ response.
 
 .. code-block:: python
 
-	print(opls_result.x_new)   # [5.46, 5.62, 1.39]
+	print(opls_result.x_new.round(2).tolist())   # [5.46, 5.62, 1.39]
 	print(opls_result.y_hat)   # 20.9
 
 	ns_input = result.null_space_basis.to_numpy().T @ pls.x_loadings_.to_numpy().T
 	os_input = opls_result.orthogonal_space_basis.to_numpy().T
 
-	print(ns_input / np.linalg.norm(ns_input))    # [0.948 -0.238 0.211]
-	print(os_input / np.linalg.norm(os_input))    # [0.948 -0.238 0.211]
+	print((ns_input / np.linalg.norm(ns_input)).round(3))    # [[0.948 -0.238 0.211]]
+	print((os_input / np.linalg.norm(os_input)).round(3))    # [[0.948 -0.238 0.211]]
 
 	cosine = np.abs(ns_input @ os_input.T).item() / (
 	    np.linalg.norm(ns_input) * np.linalg.norm(os_input)
@@ -956,7 +960,7 @@ deviation is a distance in the input space, measured between the two recipes the
 	    rows.append({
 	        "Taste": target,
 	        "T2 design": design.hotellings_t2,          # the proposed recipe
-	        "T2 cheese": pls.diagnose(measured.to_frame().T).hotellings_t2.iloc[0],
+	        "T2 cheese": pls.diagnose(measured.to_frame().T).cumulative_hotellings_t2.iloc[0, -1],
 	        "Input dev": ((a - p) ** 2).sum(),   # between the two recipes
 	    })
 
@@ -1037,8 +1041,10 @@ fill out a region.
 
 Two boundaries close the region off. The acceptable range of taste bounds it in one direction. In the
 other direction, along each null space, the region would run on without limit, so we bound it by the
-Hotelling's :math:`T^2` limit: solutions beyond it are extrapolations, as
-:ref:`the previous section <LVM-PLS-inversion-in-practice>` described. `Paris and co-workers (2021)
+Hotelling's :math:`T^2` limit for a new observation, since a candidate is not one of the cheeses the
+model was fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`).
+Solutions beyond it are extrapolations, as :ref:`the previous section <LVM-PLS-inversion-in-practice>`
+described. `Paris and co-workers (2021)
 <https://literature.learnche.org/item/181/establishing-multivariate-specification-regions-for-incoming-raw-materials-using-projection-to-latent-structure-models-comparison-between-direct-mapping-and-model-inversion>`_
 do exactly this, constraining the region by the 95% :math:`T^2` limit so it stays inside the space the
 data support.
@@ -1053,7 +1059,7 @@ Suppose a taste between 20 and 30 is acceptable.
 
 .. code-block:: python
 
-	t2_limit = pls.hotellings_t2_limit(0.95)
+	t2_limit = pls.hotellings_t2_limit(0.95, judged_rows="new")
 
 	region = []
 	for target in np.linspace(20.0, 30.0, 11):       # the tastes we accept
@@ -1064,7 +1070,8 @@ Suppose a taste between 20 and 30 is acceptable.
 
 	region = pd.DataFrame(region)
 	print(round(t2_limit, 2))                        # 7.36
-	print(len(region))          # 415 of the 550 inversions are kept
+	# The number of the 550 inversions that are kept:
+	print(len(region))          # 415
 	print(region.agg(["min", "max"]).round(2))
 	#      Acetic   H2S  Lactic
 	# min    4.38  4.44    1.25
@@ -1082,7 +1089,7 @@ Both the region and the box it is reported as can be drawn.
 	corners = np.array(np.meshgrid(*zip(region.min(), region.max()))).reshape(3, -1).T
 	corner_frame = pd.DataFrame(corners, columns=x_columns)
 	corner_taste = pls.predict(corner_frame).to_numpy().ravel()
-	corner_t2 = pls.diagnose(corner_frame).hotellings_t2.to_numpy()
+	corner_t2 = pls.diagnose(corner_frame).cumulative_hotellings_t2.iloc[:, -1].to_numpy()
 
 	for taste, t2 in sorted(zip(corner_taste.round(1), corner_t2.round(1))):
 	    print(taste, t2)

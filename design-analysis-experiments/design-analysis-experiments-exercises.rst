@@ -194,7 +194,7 @@ Exercises
 	#.	Refit the model using only the significant terms identified in the second question.
 
 		-	Explain why you don't actually have to recalculate the least squares model parameters.
-		-	Compute the standard error and confirm that the effects are indeed significant at the 95% level.
+		-	Estimate the noise standard deviation and the standard errors of the effects, and confirm that the effects are indeed significant at the 95% level.
 
 	#.	Write down the exact settings for **A**, **B**, **C**, and **D** you would provide to the graduate student running a half-fraction in 8 runs for this system.
 
@@ -257,7 +257,7 @@ Exercises
 
 		The subset matrix of :math:`\mathbf{X}_{\text{sub}}` is found by sub-sampling from the full :math:`16 \times 16` matrix; similarly for the coefficient vector :math:`\mathbf{b}`. From this we can calculate:
 
-		-	The standard error is :math:`S_E = 3.1`, which is pretty tight, considering the ranges of y-values in the data set
+		-	The noise standard deviation is estimated as :math:`S_E = 3.1`, which is pretty tight, considering the ranges of y-values in the data set
 		-	The critical :math:`t`-value for the 95% confidence level = 2.23
 		-	The variances of the parameters in the model are the diagonal of :math:`\left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and :math:`\mathbf{X}^T\mathbf{X} = 16\mathbf{I}` because the columns are orthogonal. So :math:`S_E(b_i) = \sqrt{\dfrac{3.1^2}{16}}` = 0.78.
 		-	The confidence intervals for each of the significant effects are:
@@ -338,10 +338,76 @@ Exercises
 
 		To de-alias **C**, re-run the 8 experiments with only the signs of column **C** flipped, leaving column **D** as it was. Every new run then has :math:`D = -ABC`, so the new runs are exactly the 8 experiments of the other half-fraction, :math:`I = -ABCD`. Analysed together, the 16 runs are the full factorial, in which **C** is aliased with nothing.
 
-	**R code for this question**
+	**Python code for this question**
 
-	.. literalinclude:: ../figures/doe/bioreactor-case-improved.R
-			:language: s
+	.. code-block:: python
+
+		import itertools
+		import numpy as np
+		import plotly.graph_objects as go
+		from process_improve.regression import OLS
+		from scipy import stats
+
+		# The 2^4 design in standard order (factor A alternates fastest), and the yields.
+		design = np.array(list(itertools.product([-1, +1], repeat=4)))[:, ::-1]
+		A, B, C, D = design.T
+		y = np.array([60, 59, 63, 61, 69, 61, 94, 93, 56, 63, 70, 65, 44, 45, 78, 77])
+
+		# Part 1: the full model has a column for every main effect and interaction.
+		terms = {"A": A, "B": B, "C": C, "D": D,
+		         "AB": A * B, "AC": A * C, "AD": A * D, "BC": B * C, "BD": B * D, "CD": C * D,
+		         "ABC": A * B * C, "ABD": A * B * D, "ACD": A * C * D, "BCD": B * C * D,
+		         "ABCD": A * B * C * D}
+		X = np.column_stack([np.ones(16)] + list(terms.values()))
+		b = np.linalg.solve(X.T @ X, X.T @ y)
+		print(b[:5].round(3).tolist())      # intercept, A, B, C, D
+		# [66.125, -0.625, 9.0, 4.0, -3.875]
+		print(b[5:11].round(3).tolist())    # AB, AC, AD, BC, BD, CD
+		# [-0.5, -0.5, 0.875, 6.375, 1.25, -5.25]
+		print(b[11:].round(3).tolist())     # ABC, ABD, ACD, BCD, ABCD
+		# [1.125, -1.25, 0.25, -0.125, 0.125]
+
+		# Part 2: Pareto plot of the absolute coefficients, orange if positive and blue if negative.
+		coefficients = dict(zip(terms, b[1:]))
+		ordered = sorted(coefficients, key=lambda name: abs(coefficients[name]))
+		colours = ["#E69F00" if coefficients[name] > 0 else "#0072B2" for name in ordered]
+		fig = go.Figure(go.Bar(x=[abs(coefficients[name]) for name in ordered], y=ordered,
+		                       orientation="h", marker_color=colours))
+		fig.update_layout(xaxis_title_text="Magnitude of effect", yaxis_title_text="Effect")
+		fig.show()
+
+		# Part 3: refit with only B, C, D, BC and CD. The estimates do not change, and the ten
+		# degrees of freedom left over give the noise standard deviation and the intervals.
+		kept = ["B", "C", "D", "BC", "CD"]
+		reduced = OLS().fit(np.column_stack([terms[name] for name in kept]), y)
+		print(reduced.coefficients_.round(3).tolist())
+		# [9.0, 4.0, -3.875, 6.375, -5.25]
+		print(f"S_E = {reduced.se_:.1f}, t = {stats.t.ppf(0.975, reduced.df_resid_):.2f}, "
+		      f"S_E(b) = {reduced.standard_errors_[0]:.2f}")
+		# S_E = 3.1, t = 2.23, S_E(b) = 0.78
+		for name, (lower, upper) in zip(kept, reduced.conf_intervals_):
+		    print(f"{lower:.1f} <= {name} <= {upper:.1f}")
+		# 7.3 <= B <= 10.7
+		# 2.3 <= C <= 5.7
+		# -5.6 <= D <= -2.1
+		# 4.6 <= BC <= 8.1
+		# -7.0 <= CD <= -3.5
+
+		# Part 6: the half fraction with D = ABC, in the order of the table in part 4. A, B and C
+		# are in standard order, as in the first eight runs. Each yield is read from the last
+		# eight runs (D = +1) where ABC = +1, and from the first eight (D = -1) otherwise.
+		A8, B8, C8 = A[:8], B[:8], C[:8]
+		D8 = A8 * B8 * C8
+		y8 = np.where(D8 > 0, y[8:], y[:8])
+		print(y8.tolist())
+		# [60, 63, 70, 61, 44, 61, 94, 77]
+
+		X8 = np.column_stack([np.ones(8), A8, B8, C8, D8, A8 * B8, A8 * C8, A8 * D8])
+		b8 = np.linalg.solve(X8.T @ X8, X8.T @ y8)
+		print(b8.round(2).tolist())         # intercept, A, B, C, D, AB, AC, AD
+		# [66.25, -0.75, 9.25, 2.75, -2.75, -5.75, 0.75, 7.25]
+
+.. _DOE-exercise-product-stability:
 
 .. admonition:: Question
 
@@ -376,7 +442,11 @@ Exercises
 	| 8         | 8     | |+|           | |+|             | |+|             | |+|             | 20              |
 	+-----------+-------+---------------+-----------------+-----------------+-----------------+-----------------+
 
+	You can check your analysis with :factorial:`product-stability`, the designed-experiments app, which opens these eight runs with their results.
+
 	Where would you run the next experiment to try get the stability above 50 or greater?
+
+.. _DOE-exercise-central-composite:
 
 .. admonition:: Question
 
@@ -398,9 +468,13 @@ Exercises
 		:width: 900px
 		:alt:	../figures/doe/central-composite-question.svg
 
-	You can check your model with `Factorial <https://factori.al/>`__, the designed-experiments app: generate a central composite design in two factors, with rotatable axial points and 4 center points, type each result against its run, and analyse it with the quadratic model.
+	You can check your model with :factorial:`ccd-stirrer-question`, the designed-experiments app, which opens these twelve runs with their results.
 
-	If you are using R, you can use the ``rbind(...)`` or ``cbind(...)`` functions to build up your :math:`\mathbf{X}` matrix row-by-row or column-by-column. The equivalent of meshgrid in R is the ``expand.grid(...)`` function. See the `R code on the course website <https://learnche.org/4C3/Design_and_analysis_of_experiments_(2014)>`_ that shows how to generate surface plots in R.
+	In Python, you can use the ``numpy.vstack(...)`` or ``numpy.column_stack(...)`` functions to build
+	up your :math:`\mathbf{X}` matrix row-by-row or column-by-column, and ``numpy.meshgrid(...)`` to
+	create the grid of points for a surface plot. The code in the solution to the
+	:ref:`chemical reaction exercise <DOE-exercise-chemical-reaction>` shows how to draw the contours
+	of a fitted model.
 
 
 .. admonition:: Question
@@ -632,6 +706,8 @@ Exercises
 
 		The experimental strategy changes by including axial points into the factorial design, allowing one to calculate the quadratic terms in the model, such as a :math:`b_{AA} x_A^2` term for the quadratic effect of factor **A**.
 
+.. _DOE-exercise-wood-polish:
+
 .. admonition:: Question
 
 	*Adapted from Box, Hunter and Hunter*
@@ -671,6 +747,8 @@ Exercises
 	+-----------+------------+-----------+------------+------------+------------+------------+
 	| 8         | |+|        | |+|       |  Q         |  No        |  No        |  Slightly  |
 	+-----------+------------+-----------+------------+------------+------------+------------+
+
+	You can check your reading of the table with Factorial, the designed-experiments app, which opens these eight runs with each answer entered as 1 (Yes, or Slightly) or 0 (No): the :factorial:`milky appearance <polish-milky>`, the :factorial:`viscosity <polish-viscous>` and the :factorial:`yellow colour <polish-yellow>`.
 
 	#.	What is the cause of a milky appearance?
 	#.	What causes a more viscous product?
@@ -948,16 +1026,6 @@ Exercises
 
 	You can check your analysis with :factorial:`injection-molding`, the designed-experiments app, which opens these eight runs with their results.
 
-	You can obtain a copy of this data set if you install the ``BsMD`` package in R. Then use the following commands:
-
-	.. code-block:: s
-
-		library(BsMD)
-		data(BM93.e3.data)
-
-		# Use only a subset of the original experiments
-		X <- BM93.e3.data[1:8, 2:10]
-
 	#.	How many experiments would have been required for a full factorial experiment?
 
 	#.	What type of fractional factorial is this (i.e. is it a half fraction, quarter fraction ...)?
@@ -999,7 +1067,7 @@ Exercises
 
 	#.	The least squares model would be found by setting |-| = :math:`-1` and |+| = :math:`+1` in the table above as the :math:`\mathbf{X}` matrix, and adding an additional column of 1's to account for the intercept. This gives a total of 8 columns in the matrix. The :math:`\mathbf{X}^T\mathbf{X}` will be diagonal, with 8's on the diagonal. The :math:`\mathbf{y}` vector is just the table of results above.
 
-		From this we calculate :math:`\mathbf{b} = \left(\mathbf{X}^T\mathbf{X}\right)^{-1} \mathbf{X}^T\mathbf{y}` (R code is given at the end).
+		From this we calculate :math:`\mathbf{b} = \left(\mathbf{X}^T\mathbf{X}\right)^{-1} \mathbf{X}^T\mathbf{y}` (Python code is given at the end).
 
 		.. math::
 
@@ -1043,10 +1111,42 @@ Exercises
 
 		The only way we can uncouple that coefficient is by performing additional, *foldover* experiments.
 
-	The R code for this question is given below, and also code to draw the Pareto plot to determine the most important coefficients.
+	The Python code for this question is given below. It fits the model, applies Lenth's method, and
+	draws the Pareto plot to determine the most important coefficients.
 
-		.. literalinclude:: ../figures/doe/fractional-factorial-question.R
-			:language: s
+		.. code-block:: python
+
+			import numpy as np
+			import plotly.graph_objects as go
+			from process_improve.experiments import lenth
+
+			# The eight runs: A, B and C in standard order, with D = AB, E = AC, F = BC and G = ABC.
+			A = np.array([-1, +1, -1, +1, -1, +1, -1, +1])
+			B = np.array([-1, -1, +1, +1, -1, -1, +1, +1])
+			C = np.array([-1, -1, -1, -1, +1, +1, +1, +1])
+			y = np.array([14.0, 16.8, 15.0, 15.4, 27.6, 24.0, 27.4, 22.6])
+
+			X = np.column_stack([np.ones(8), A, B, C, A * B, A * C, B * C, A * B * C])
+			b = np.linalg.solve(X.T @ X, X.T @ y)
+			print(b.round(2).tolist())          # intercept, then A to G
+			# [20.35, -0.65, -0.25, 5.05, -0.45, -1.45, -0.15, 0.15]
+
+			# Lenth's method on the seven coefficients; the intercept is left out.
+			coefficients = dict(zip("ABCDEFG", b[1:]))
+			result = lenth(coefficients)
+			PSE, ME = result["pseudo_standard_error"], result["margin_of_error"]
+			print(f"PSE = {PSE:.3f}, ME = {ME:.2f}")
+			# PSE = 0.525, ME = 1.98
+
+			# Pareto plot of the absolute coefficients, orange if positive and blue if negative,
+			# with a dashed line at the margin of error.
+			ordered = sorted(coefficients, key=lambda name: abs(coefficients[name]))
+			colours = ["#E69F00" if coefficients[name] > 0 else "#0072B2" for name in ordered]
+			fig = go.Figure(go.Bar(x=[abs(coefficients[name]) for name in ordered], y=ordered,
+			                       orientation="h", marker_color=colours))
+			fig.add_vline(x=ME, line_dash="dash")
+			fig.update_layout(xaxis_title_text="Magnitude of effect", yaxis_title_text="Effect")
+			fig.show()
 
 		.. image:: ../figures/doe/fractional-factorial-question.png
 			:alt: Sorted magnitude of the seven main effects, with C much larger than the rest, then E and A
@@ -1180,13 +1280,13 @@ Exercises
 
 		that you would use to solve the equation :math:`\mathbf{b} = \left(\mathbf{X}^T \mathbf{X} \right)^{-1} \mathbf{X}^T \mathbf{y}` to obtain the parameter estimates of the model you proposed in the previous part. You must use data from all 10 experiments.
 
-	#.	How many degrees of freedom will be available to estimate the standard error and confidence intervals?
+	#.	How many degrees of freedom will be available to estimate the noise standard deviation and the confidence intervals?
 
 .. admonition:: Solution
 
 	#.	These are centerpoint (baseline) runs. They may have been run for some of the following reasons:
 
-		*	To give degrees of freedom for calculating the standard error and then confidence intervals for the slopes.
+		*	To give degrees of freedom for estimating the noise standard deviation and then confidence intervals for the slopes.
 
 		*	Trial runs, though they were not done first, so that's unlikely.
 
