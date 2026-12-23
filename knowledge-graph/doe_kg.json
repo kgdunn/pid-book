@@ -396,7 +396,7 @@
    ],
    "book_label": "DOE-randomization",
    "evidence": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:199",
-   "quote": "experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from impacting the system.",
+   "quote": "experiments must be performed in random order, so that unmeasured and uncontrolled disturbances are not systematically aligned with the change we are testing.",
    "found_as": [],
    "book_file": "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst",
    "book_anchor": "kg-randomization",
@@ -682,7 +682,7 @@
    ],
    "book_label": "DOE-COST-approach",
    "evidence": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:62",
-   "quote": "Designed experiments are always run in random order -- as we will presently see -- and we will get the same result, no matter the order.",
+   "quote": "The runs of a designed experiment are chosen before any of them is made, and they are run in random order, as we will presently see.",
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
    "book_anchor": "kg-designed-experiment",
    "chapter": 5,
@@ -873,7 +873,7 @@
    ],
    "book_label": null,
    "evidence": "design-analysis-experiments/fractional-factorial-designs/index.rst:23",
-   "quote": "Very very seldom do three-factor interactions occur, nor are they often of practical significance.",
+   "quote": "Three-factor interactions are active much less often than main effects and two-factor interactions, and are seldom of practical significance.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst",
    "book_anchor": "kg-three-factor-interaction",
@@ -986,7 +986,7 @@
    ],
    "book_label": "DOE-analysis-by-least-squares",
    "evidence": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:114",
-   "quote": "Notice from the least squares equations how it is just the average of the four experimental values, even though we did not actually perform an experiment at the center.",
+   "quote": "Notice from the least squares equations how it is just the average of the four experimental values",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
    "book_anchor": "kg-intercept",
@@ -1287,7 +1287,7 @@
    "aliases": [],
    "book_label": "DOE-COST-vs-factorial-efficiency",
    "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:335",
-   "quote": "whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs.",
+   "quote": "whereas the COST comparison uses only two, which accounts for the whole of this variance reduction.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-factorial-efficiency",
@@ -1452,7 +1452,7 @@
    ],
    "book_label": "DOE-saturated-screening-designs",
    "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145",
-   "quote": "Plackett-Burman designs are screening designs that can be run in any multiple of 4",
+   "quote": "Plackett-Burman designs are screening designs whose number of runs is a multiple of 4",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst",
    "book_anchor": "kg-plackett-burman",
@@ -1935,7 +1935,7 @@
    "aliases": [],
    "book_label": "DOE-Generators-for-blocking",
    "evidence": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:125",
-   "quote": "to confound the two blocks of experiments with the 3-factor interaction, **ABC**.",
+   "quote": "the two blocks of experiments are intentionally confounded with the 3-factor interaction, **ABC**.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
    "book_anchor": "kg-block-generator",
@@ -1952,7 +1952,7 @@
    "aliases": [],
    "book_label": "DOE-Generators-for-blocking",
    "evidence": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:129",
-   "quote": "You should always confound your block effect on the highest possible interaction term.",
+   "quote": "With two blocks, confound the block effect with the highest-order interaction.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst",
    "book_anchor": "kg-block-on-highest",
@@ -2014,7 +2014,7 @@
     "Steepest descent"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:864",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:931",
    "quote": "it is a useful direction to climb while the main effects are large compared with the two-factor interactions, the curvature and the noise",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2050,7 +2050,7 @@
    "definition": "When the response drops, go back to the best run and fit a new factorial around it.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:212",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:216",
    "quote": "So we return back to our *last best point*, because the surface has obviously changed, and we should refit our model with a new factorial in this neighbourhood",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2069,7 +2069,7 @@
     "nonlinearity"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:288",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:292",
    "quote": "An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2094,7 +2094,7 @@
     "test for curvature"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:878",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:945",
    "quote": "Curvature can be assessed by comparing the predicted center point, i.e. the model's intercept",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-curvature-check",
@@ -2140,7 +2140,7 @@
     "CCD"
    ],
    "book_label": "DOE_central_composite_designs",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:882",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:949",
    "quote": "If there is curvature, add axial points to expand the factorial into a central composite design.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2162,7 +2162,7 @@
     "axial run"
    ],
    "book_label": "DOE_central_composite_designs",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:314",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:318",
    "quote": "coded units away from the center for a 2 factor system",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2181,7 +2181,7 @@
    "definition": "A three-level response surface design for the full quadratic model with no runs at the cube corners; suits infeasible corners but cannot be built sequentially from a factorial.",
    "aliases": [],
    "book_label": "DOE-box-behnken-designs",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:726",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:793",
    "quote": "A BBD places no runs at the cube vertices: there is no run with every",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2202,7 +2202,7 @@
     "contour diagram"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:890",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:957",
    "quote": "Draw contour plots of this estimated response surface",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2221,7 +2221,7 @@
    "definition": "The allowed settings with the best response. The surface is flat at an optimum inside the region, but need not be at one on a constraint.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:272",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:276",
    "quote": "An optimum on a constraint, at the edge of that region, need not be flat",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2240,7 +2240,7 @@
     "Two equal steps"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:272",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:276",
    "quote": "The response variable will start to plateau, since, recall that the first derivative is zero at an optimum",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2257,7 +2257,7 @@
    "definition": "The response falls, sometimes fast, after a step: you overshot the optimum.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:278",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:282",
    "quote": "The response variable decreases, sometimes very rapidly, because we have overshot the optimum.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2274,7 +2274,7 @@
    "definition": "Interaction terms similar to or larger than the main effects.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:286",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:290",
    "quote": "The two-factor interaction terms become similar to, or larger than, the main effect terms.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2291,7 +2291,7 @@
    "definition": "The measured center point differs from the predicted center point, b0, by an amount that is large compared with the model's effects.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:878",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:945",
    "quote": "indicates the response surface is curved.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2308,7 +2308,7 @@
    "definition": "The region where the surface bends, so a linear model no longer points the way.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:288",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:292",
    "quote": "An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable to use to find the direction of steepest ascent",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2330,7 +2330,7 @@
     "multiple response optimization"
    ],
    "book_label": "DOE-multi-response-optimization",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:899",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:966",
    "quote": "For example we can achieve a higher production rate, but it is at the expense of more energy.",
    "book_file": "design-analysis-experiments/multi-response-optimization.rst",
    "book_anchor": "kg-multiple-responses",
@@ -2348,7 +2348,7 @@
    "definition": "Rewrite the outcomes as one y, such as total cost or net profit.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:903",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:970",
    "quote": "One way to balance all competing objectives is to rephrase the",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2368,7 +2368,7 @@
     "overlay plot"
    ],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:907",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:974",
    "quote": "This is tremendously helpful when discussing and evaluating alternate operating points, because plant managers and operators can then visually see the trade-offs.",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-overlay-surfaces",
@@ -2386,7 +2386,7 @@
    "definition": "Fix a categorical factor, optimize the rest, then try its other value.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:917",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:984",
    "quote": "are handled by fixing them at one or the other value, and then performing the optimization conditional on those selected values.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2405,7 +2405,7 @@
     "EVOP"
    ],
    "book_label": "DOE-EVOP",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:939",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:1006",
    "quote": "EVOP is an iterative hunt for the process optimum by making small perturbations to the system.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2424,7 +2424,7 @@
    "definition": "The optimum moves as heat exchangers foul, catalyst deactivates, and raw materials change.",
    "aliases": [],
    "book_label": "DOE-EVOP",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:935",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:1002",
    "quote": "Since the process is not constant, the optimum will gradually move away from its current operating point.",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -2960,7 +2960,7 @@
    "aliases": [],
    "book_label": "DOE-two-level-factorials-interaction-effects",
    "evidence": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:142",
-   "quote": "The effect of warm water enhances the effect of soap. Conversely, the effect of soap is enhanced by using warm water.",
+   "quote": "The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by using hot water.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst",
    "book_anchor": "kg-ex-handwashing",
@@ -2977,7 +2977,7 @@
    "aliases": [],
    "book_label": null,
    "evidence": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134",
-   "quote": "It is expected that the chemical compound and speed have a strong effect on",
+   "quote": "the chemical compound and the stirring speed interact strongly",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst",
    "book_anchor": "kg-ex-pollutant",
@@ -3011,7 +3011,7 @@
    "aliases": [],
    "book_label": "DOE-highly-fractionated-designs",
    "evidence": "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:139",
-   "quote": "falls just below the margin, so on this evidence it is a candidate rather than a confirmed effect",
+   "quote": "is a candidate that a follow-up experiment would have to settle.",
    "found_as": [],
    "book_file": "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst",
    "book_anchor": "kg-ex-7-factor-screen",
@@ -3061,7 +3061,7 @@
    "definition": "Factorials, steepest ascent and a central composite design find the profit optimum near 343 K and 1.6 g/L.",
    "aliases": [],
    "book_label": "DOE-RSM",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:409",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:415",
    "quote": "As the solid contour lines in the illustration show, we should run our next experiments roughly at",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -3250,7 +3250,7 @@
    "definition": "George Box, Evolutionary Operation: A Method for Increasing Industrial Productivity, Applied Statistics, 1957; a reading the chapter gives on evolutionary operation.",
    "aliases": [],
    "book_label": "DOE_references",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:945",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:1012",
    "quote": "Some examples of the success of EVOP and a review paper are in these readings:",
    "found_as": [],
    "book_file": "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst",
@@ -3713,7 +3713,7 @@
     "rotatable design"
    ],
    "book_label": "DOE-box-behnken-designs",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:744",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:811",
    "quote": "giving roughly uniform prediction variance at a",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -3905,7 +3905,7 @@
     "pure experimental error"
    ],
    "book_label": "DOE-lack-of-fit",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:574",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:590",
    "quote": "two or more runs at exactly the same factor-level combination, differ only by noise, so the spread",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-pure-error",
@@ -3926,7 +3926,7 @@
     "lack of fit"
    ],
    "book_label": "DOE-lack-of-fit",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:573",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:589",
    "quote": "The idea is to split the model's residual sum of squares into two parts. Replicated runs, meaning",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-lack-of-fit-test",
@@ -4304,7 +4304,7 @@
     "ANOVA table"
    ],
    "book_label": "DOE-lack-of-fit",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:620",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:636",
    "quote": "splits the residual row into lack of fit and pure error when some runs are replicated",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -4329,7 +4329,7 @@
     "extra sum of squares method"
    ],
    "book_label": "DOE-lack-of-fit",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:632",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:648",
    "quote": "group of terms at once rather than one coefficient at a time.",
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-extra-sum-of-squares-test",
@@ -4413,7 +4413,7 @@
    "definition": "The settings where every first derivative of a fitted quadratic model is zero. It can be a maximum, a minimum or a saddle point, so it is not necessarily an optimum.",
    "aliases": [],
    "book_label": "DOE-RSM-canonical-analysis",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:430",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:436",
    "quote": "gives the *stationary point*",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -4432,7 +4432,7 @@
    "definition": "Rewriting a fitted quadratic model on rotated axes with no cross-products, about its stationary point or, when that is remote, a point near the design; the eigenvalues' signs show the shape.",
    "aliases": [],
    "book_label": "DOE-RSM-canonical-analysis",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:417",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:423",
    "quote": "**Canonical analysis: the shape of the fitted surface**",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -4451,7 +4451,7 @@
    "definition": "Tracing the settings of highest (or lowest) predicted response on spheres of growing radius about a chosen centre, usually the design centre; for a first-order model, the path of steepest ascent.",
    "aliases": [],
    "book_label": "DOE-RSM-canonical-analysis",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:493",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:509",
    "quote": "complements it: it finds the settings",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -4607,7 +4607,7 @@
    "definition": "Dividing a design into blocks so that the block effect is orthogonal to every model term; a shift between blocks then leaves the coefficients unchanged.",
    "aliases": [],
    "book_label": "DOE-RSM-orthogonal-blocking",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:509",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:525",
    "quote": "The block effect is orthogonal to every term of the",
    "found_as": [],
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
@@ -5812,7 +5812,7 @@
    "source": "full_factorial",
    "type": "SUITED_TO",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:846",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:897",
    "also": [
     "reviewed_text_1"
    ]
@@ -5821,7 +5821,7 @@
    "source": "steepest_ascent",
    "type": "PART_OF",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:854",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:905",
    "also": [
     "reviewed_text_1"
    ]
@@ -5858,7 +5858,7 @@
    "source": "last_best_point",
    "type": "APPLIES_TO",
    "target": "steepest_ascent",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:870",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:921",
    "also": []
   },
   {
@@ -5929,7 +5929,7 @@
    "source": "center_mismatch",
    "type": "INDICATES",
    "target": "curvature",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:878",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:929",
    "also": [
     "reviewed_text_2"
    ]
@@ -5974,7 +5974,7 @@
    "source": "ccd",
    "type": "USES",
    "target": "center_point",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:802",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:853",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5994,14 +5994,14 @@
    "source": "box_behnken",
    "type": "ESTIMATES",
    "target": "quadratic_model",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:738",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:789",
    "also": []
   },
   {
    "source": "contour_plot",
    "type": "SHOWS",
    "target": "response_surface",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:797",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:848",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -6020,14 +6020,14 @@
    "source": "multiple_responses",
    "type": "REMEDIED_BY",
    "target": "single_combined_response",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:903",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:954",
    "also": []
   },
   {
    "source": "multiple_responses",
    "type": "REMEDIED_BY",
    "target": "overlay_surfaces",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:907",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:958",
    "also": [
     "reviewed_text_2"
    ]
@@ -6046,28 +6046,28 @@
    "source": "categorical_in_rsm",
    "type": "APPLIES_TO",
    "target": "categorical_factor",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:917",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:968",
    "also": []
   },
   {
    "source": "categorical_in_rsm",
    "type": "APPLIES_TO",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:917",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:968",
    "also": []
   },
   {
    "source": "evop",
    "type": "IS_A",
    "target": "sequential_experimentation",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:939",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:990",
    "also": []
   },
   {
    "source": "evop",
    "type": "LOCATES",
    "target": "optimum",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:935",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:986",
    "also": [
     "reviewed_text_2"
    ]
@@ -6083,14 +6083,14 @@
    "source": "evop",
    "type": "USES",
    "target": "replicate",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:941",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:992",
    "also": []
   },
   {
    "source": "process_drift",
    "type": "IS_A",
    "target": "time_effect",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:935",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:986",
    "also": []
   },
   {
@@ -6571,7 +6571,7 @@
    "source": "q_after_screening",
    "type": "ANSWERED_BY",
    "target": "rsm",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:913",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:964",
    "also": []
   },
   {
@@ -6585,7 +6585,7 @@
    "source": "q_two_goals",
    "type": "ANSWERED_BY",
    "target": "multiple_responses",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:899",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:950",
    "also": []
   },
   {
@@ -6634,7 +6634,7 @@
    "source": "evop",
    "type": "DESCRIBED_IN",
    "target": "ref_box_1957",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:947",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:998",
    "also": []
   },
   {
@@ -7125,7 +7125,7 @@
    "source": "box_behnken",
    "type": "HAS_PROPERTY",
    "target": "rotatability",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:743",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:794",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7135,7 +7135,7 @@
    "source": "rotatability",
    "type": "APPLIES_TO",
    "target": "prediction_variance",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:744",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:795",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7748,7 +7748,7 @@
    "source": "face_centred_central_composite_design",
    "type": "CONTRASTS_WITH",
    "target": "box_behnken",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:823",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:874",
    "also": []
   },
   {
@@ -7969,7 +7969,7 @@
    "source": "constraint",
    "type": "LIMITS",
    "target": "steepest_ascent",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:866",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:917",
    "also": [
     "reviewed_text_1"
    ]
@@ -8045,7 +8045,7 @@
    "source": "fractional_factorial",
    "type": "SUITED_TO",
    "target": "screening",
-   "evidence": "design-analysis-experiments/response-surface-methods.rst:913",
+   "evidence": "design-analysis-experiments/response-surface-methods.rst:964",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
