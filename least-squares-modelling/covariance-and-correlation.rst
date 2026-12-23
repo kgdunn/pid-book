@@ -64,7 +64,7 @@ Use this to calculate the covariance between temperature and pressure by breakin
 
 			# np.cov returns the covariance matrix; the
 			# off-diagonal entry [0, 1] is Cov{temp, pres}
-			# (with N-1 normalisation, matching R).
+			# (np.cov divides by N-1, not by N).
 			# Calculated covariance is 7533.33
 			print("Covariance of temperature and "
 			      "pressure is = "
@@ -77,40 +77,7 @@ Use this to calculate the covariance between temperature and pressure by breakin
 			print("while the variance = "
 			      f"{round(temp.var(ddof=1), 2)}")
 
-		.. code-block:: r
-
-			temp <- c(273, 285, 297, 309, 321, 333,
-			          345, 357, 369, 381)
-			pres <- c(1600, 1670, 1730, 1830, 1880,
-			          1920, 2000, 2100, 2170, 2200)
-			humidity <- c(42, 48, 45, 49, 41, 46,
-			              48, 48, 45, 49)
-
-			temp.centered <- temp - mean(temp)
-			pres.centered <- pres - mean(pres)
-			product <- temp.centered * pres.centered
-
-			# R does element-by-element  multiplication in the above line
-			print(product)
-			# [1] 16740 10080  5400  1440   180
-			#        60  1620  5700 10920 15660
-
-			# Average of 'product':
-			mean(product)    # 6780
-
-			# Calculated covariance is 7533.33
-			paste0('Covariance of temperature and ',
-			       'pressure is = ',
-			       round(cov(temp, pres), 2))
-
-			# The covariance of a variable with
-			# itself is just the variance:
-			paste0('Covariance with itself is = ',
-			       round(cov(temp, temp), 2))
-			paste0('while the variance = ',
-			       round(var(temp), 2))
-
-	-	The expected value of this product can be estimated by using the average, or any other suitable measure of location. In this case ``mean(product)`` in R gives 6780. This is the covariance value.
+	-	The expected value of this product can be estimated by using the average, or any other suitable measure of location. In this case ``product.mean()`` gives 6780. This is the covariance value.
 
 	-	More specifically, we should provide the units as well:  the covariance between temperature and pressure is 6780 [K.kPa] in this example. Similarly the covariance between temperature and humidity is 35.4 [K.%].
 
@@ -131,7 +98,7 @@ In your own time calculate a rough numeric value and give the units of covarianc
 
 One last point is that the covariance of a variable with itself is the variance: :math:`\text{Cov}\left\{x, x\right\} = \mathcal{V}(x) = \mathcal{E}\left\{ (x - \overline{x}) (x - \overline{x})\right\}`, a definition :ref:`we saw earlier <univariate-variance>`.
 
-Using the ``cov(temp, pres)`` function in R gives ``7533.333``, while we calculated 6780. The difference comes from :math:`6780 \times \dfrac{N}{N-1}= 7533.33`, indicating that R divides by :math:`N-1` rather than :math:`N`. This is because the variance function in R for a vector ``x`` is internally called as ``cov(x, x)``. Since R returns the unbiased estimate of the variance, it divides through by :math:`N-1` (the same correction :ref:`seen earlier <univariate-variance>` for the sample variance). The difference between the two conventions shrinks as :math:`N` grows, but it emphasizes that one should always read the documentation for the software being used.
+The ``np.cov`` function gives ``7533.33`` for this covariance, while we calculated 6780. The difference comes from :math:`6780 \times \dfrac{N}{N-1}= 7533.33`, indicating that ``np.cov`` divides by :math:`N-1` rather than :math:`N`. This gives the unbiased estimate of the covariance (the same correction :ref:`seen earlier <univariate-variance>` for the sample variance). NumPy's ``var`` and ``std`` functions divide by :math:`N` unless ``ddof=1`` is given, which is why the code in this section calls ``temp.var(ddof=1)``. The difference between the two conventions shrinks as :math:`N` grows, but it emphasizes that one should always read the documentation for the software being used.
 
 Note that deviation variables are not affected by a *shift* in the raw data of :math:`x` or :math:`y`. For example, measuring temperature in Celsius or Kelvin has no effect on the covariance number; but measuring it in Celsius vs Fahrenheit does change the covariance value.
 
@@ -184,27 +151,6 @@ So returning back to our example of the gas cylinder, the correlation between te
 	# and pressure?
 	np.corrcoef(___, ___)[0, 1]
 
-.. code-block:: r
-
-	temp <- c(273, 285, 297, 309, 321, 333, 345,
-	          357, 369, 381)
-	pres <- c(1600, 1670, 1730, 1830, 1880, 1920,
-	          2000, 2100, 2170, 2200)
-	humidity <- c(42, 48, 45, 49, 41, 46, 48,
-	              48, 45, 49)
-
-	# Correlation between temperature
-	# and pressure is high: 0.9968355
-	cor(temp, pres)
-
-	# Correlation between temperature
-	# and humidity is low: 0.3803919
-	cor(temp, humidity)
-
-	# What is correlation of humidity
-	# and pressure?
-	cor(___, ___)
-
 
 Note that correlation is the same whether we measure temperature in Celsius or Kelvin. Study the plots here to get a feeling for the correlation value and its interpretation:
 
@@ -249,7 +195,7 @@ data sets, so it is written once here:
 
 
 	def density(x, points=256):
-	    """Gaussian kernel density estimate; bandwidth from the nrd0 rule."""
+	    """Gaussian kernel density estimate; bandwidth by Silverman's rule of thumb."""
 	    x = np.asarray(x, float)
 	    iqr = np.subtract(*np.percentile(x, [75, 25]))
 	    spread = min(x.std(ddof=1), iqr / 1.349) if iqr > 0 else x.std(ddof=1)
