@@ -139,7 +139,8 @@ down by one or two, simply because of which rows or cells happened to land toget
 *	*Prefer the simpler model when the difference is small.* Instead of taking the absolute best
 	:math:`Q^2_A`, keep the *fewest* components whose cross-validated error is within one standard
 	error of the best value, where the standard error is calculated across the folds of all the
-	repeats. This "one standard error" rule guards against
+	repeats. This "one standard error" rule (Hastie, Tibshirani and Friedman, 2009, *The Elements of
+	Statistical Learning*, second edition, Springer, section 7.10) guards against
 	adding a component that wins by a margin smaller than the noise in the estimate itself.
 
 A complementary approach avoids splitting the data at all. A *randomization* (permutation) test asks
