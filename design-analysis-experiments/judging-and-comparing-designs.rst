@@ -20,6 +20,8 @@ follows almost immediately: when you are handed two or three candidate designs
 (perhaps a small screening design, a slightly larger one, and a classical response
 surface design), how do you decide which is *better*?
 
+.. _kg-judge-separability-and-precision-separately:
+
 A good design has to do two separate jobs well, and it helps to keep them apart in
 your mind:
 
@@ -42,6 +44,8 @@ design families and closes with a checklist for choosing among them.
 
 Prediction variance
 ~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-prediction-variance:
 
 We rarely stop at the coefficients; in :ref:`response surface work <DOE-RSM>` we use the
 model to *predict*, and to chase an optimum, so the variance of a prediction is what we
@@ -109,6 +113,8 @@ them in order. The prediction variance of the three-run quadratic design is a cl
 	fig.update_layout(xaxis_title="x (coded)", yaxis_title="Prediction variance / sigma^2")
 	fig.show()
 
+.. _kg-scaled-prediction-variance:
+
 .. figure:: ../figures/doe/prediction-variance-extrapolation.png
     :align: center
     :width: 750px
@@ -130,8 +136,8 @@ is the :index:`scaled prediction variance <pair: scaled prediction variance; exp
     \text{SPV}(\mathbf{x}) = N\, \mathbf{x}_m(\mathbf{x})^T \mathbf{M}^{-1} \mathbf{x}_m(\mathbf{x})
                            = \frac{N\,\text{Var}\big(\widehat{y}(\mathbf{x})\big)}{\sigma^2}
 
-The SPV depends only on the geometry of the design. The G-optimal value is its maximum
-over the region, and the I-optimal value is its average over the region (V-optimality is the
+The SPV depends only on the geometry of the design. The G-criterion is its maximum
+over the region, and the I-criterion is its average over the region (V-optimality is the
 same average taken over a chosen set of points rather than over the whole region).
 
 A worked example: augmenting a small design
@@ -268,6 +274,20 @@ warning to keep for later: the raw criteria scale with the number of runs :math:
 cannot be used to compare designs of different size. We undo that scaling below. For the same
 reason, the base design cannot be compared with either five-run design.
 
+.. _kg-scale-sensitivity-of-optimality-criteria:
+
+The raw criteria scale with the spread of the runs as well as with their number. For the base
+design, multiplying every coded setting by :math:`c > 1` multiplies the linear column of
+:math:`\mathbf{X}` by :math:`c` and the squared column by :math:`c^2`, so :math:`D` grows by a
+factor of :math:`(c \cdot c^2)^2 = c^6`, :math:`A` falls and :math:`E` rises, while the design
+keeps its shape. This
+:index:`scale sensitivity <pair: scale sensitivity of optimality criteria; experiments>` means two
+designs can be compared only when they cover the same region, in the same coded units, as the two
+five-run designs here do. Recoding both designs in the same way leaves the ratio of their :math:`D`
+values unchanged, for the reason shown for :ref:`categorical codings <DOE-categorical-factors>`, and
+leaves :math:`G` and :math:`I` unchanged over the recoded region, but it can reorder the two designs
+on :math:`A` and :math:`E`.
+
 The fair comparison is between the two five-run designs, and here the criteria start to help make a
 decision. Adding the two extreme points maximises :math:`D` (16 versus 12 when adding two replicate
 centre points): spreading runs to the boundary gives more joint information on the coefficient
@@ -364,8 +384,8 @@ worst-case values; the next section uses it to draw the plot.
 	# precision-optimal (A-optimal) 13-run OMARS member of the same foldover family,
 	# the latter carrying two estimable two-factor interactions. is_omars confirms each.
 	factors4 = [Factor(name=c, low=-1, high=1) for c in "ABCD"]
-	dsd4 = np.asarray(generate_design(factors4, design_type="dsd").design[list("ABCD")],
-	                  float)
+	dsd4 = np.asarray(generate_design(factors4, design_type="dsd", budget=9)  # 13 runs without a budget
+	                  .design[list("ABCD")], float)
 	omars4 = np.asarray(
 	    generate_omars(factors4, n_runs=13, model="main_quadratic",
 	                   selection_criterion="a_optimal").design[list("ABCD")], float)
@@ -401,6 +421,8 @@ one of those locations we evaluate the SPV formula. We now hold tens of thousand
 per sampled location, a dense picture of how precisely the fitted model would predict across the
 entire region.
 
+.. _kg-fraction-of-design-space-plot:
+
 Finally we turn that cloud of numbers into a curve. Sort the SPV values from smallest to largest.
 The :math:`i`-th value in the sorted list is plotted at horizontal position
 :math:`f = i / (\text{number of points})`, and its height is the SPV itself. The horizontal axis is
@@ -418,9 +440,9 @@ shape. What to read off it:
         centre;
     *   the **median** (:math:`f = 0.5`): the typical precision you will experience;
     *   the **right end** (:math:`f \to 1`): the worst SPV in the region, which is the
-        G-optimal value, usually at a corner;
+        G-criterion, usually at a corner;
     *   the **overall height**: lower is more precise everywhere, and the area under the
-        curve is essentially the V-/I-optimal (average) value;
+        curve is essentially the I-criterion (the average);
     *   the **flatness**: a flat curve means uniform precision across the whole region,
         which is the response-surface ideal: you predict equally well everywhere. A
         curve that ramps up sharply at the right predicts well in the middle but poorly
@@ -457,7 +479,7 @@ The thirteen-run OMARS curve sits *below* the nine-run DSD curve for roughly the
 quarters of the region: it has lower best-case, median, and average prediction variance.
 But the two curves **cross** near :math:`f \approx 0.73`, and the thirteen-run OMARS curve then
 rises well above: its worst-case prediction variance is noticeably higher. This crossing is the
-practical tension between V- (average) and G- (worst-case) optimality, and it has a physical cause:
+practical tension between I- (average) and G- (worst-case) optimality, and it has a physical cause:
 the larger design here places fewer runs out near the edge of the region, so prediction there
 behaves like mild extrapolation. The reading is concrete: if you care about prediction on
 average across the space (typical optimization work), prefer the larger design; if you must
@@ -533,6 +555,8 @@ orthogonal to every second-order term (the definitive screening designs and thei
 being the prime example), the main-effect part is already zero, so there only the centring does any
 work; in general both pieces are removed.
 
+.. _kg-maximum-absolute-correlation-between-model-terms:
+
 We report the *absolute* value of :math:`r` because its sign is an artefact of how the factor
 levels happen to be coded: flip the direction of one factor and the sign of every term
 containing it flips with it. The magnitude is the coding-invariant quantity, and it is what
@@ -563,6 +587,8 @@ recommend something you would never want to run. Look at both axes.
 
 Variance inflation factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-variance-inflation-factor:
 
 The correlation :math:`r` above is a *pairwise* measure. Its multivariate cousin, which asks how
 much a coefficient suffers from its entanglement with *all* the other terms at once, is the
@@ -616,6 +642,8 @@ two-factor interactions out, and if any of them is not in fact zero, leaving it 
 its effect onto the coefficients we do estimate. How much, and onto which ones, is read
 from the alias matrix.
 
+.. _kg-alias-matrix:
+
 Split the model terms into the ones we keep and the ones we drop. For this four-factor running
 example, let :math:`\mathbf{X}_1` hold the nine fitted columns (the intercept, the four linear
 terms, and the four pure quadratics) and :math:`\mathbf{X}_2` hold the six two-factor interaction
@@ -645,6 +673,17 @@ whose rows are not zero. The :ref:`omnibus comparison <DOE-omnibus-comparison>` 
 absolute entry of :math:`\mathbf{A}` for each design, so this bias sits in the same table as the
 variance it trades against.
 
+.. _kg-bias-error:
+
+The shift in the coefficients carries into every prediction. At a point where the kept and omitted
+terms take the values :math:`\mathbf{x}_1` and :math:`\mathbf{x}_2`, the expected prediction
+misses the true response by the :index:`bias error <pair: bias error; experiments>`
+:math:`(\mathbf{x}_1^T\mathbf{A} - \mathbf{x}_2^T)\,\boldsymbol{\beta}_2`. The mean squared error
+of the prediction is its variance,
+:math:`\sigma^2\,\mathbf{x}_1^T(\mathbf{X}_1^T\mathbf{X}_1)^{-1}\mathbf{x}_1`, plus the square of
+this bias. Replicating every run of the design lowers the variance but leaves :math:`\mathbf{A}`,
+and so the bias error, unchanged.
+
 .. _DOE-statistical-power:
 
 .. index::
@@ -654,6 +693,8 @@ variance it trades against.
 
 Statistical power
 ~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-statistical-power:
 
 Everything so far describes how *precisely* a design estimates. Power asks the question the
 experimenter actually cares about: if an effect is really there, how likely are we to detect it? We

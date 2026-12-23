@@ -3,8 +3,8 @@
 A graph of the design and analysis of experiments in *Process Improvement using Data*, for the
 factorial app: chapter 5, plus three design terms from chapter 7's mixed-level profile case study
 (split-plot design, coding schemes for a categorical factor, the joint F-test of a categorical
-interaction). 217 terms and 411 links of 35 kinds, grouped into 10 topics by consensus Louvain
-clustering, six of which open into 26 sub-topics.
+interaction). 237 terms and 490 links of 35 kinds, grouped into 13 topics by consensus Louvain
+clustering, three of which open into 14 sub-topics.
 
 Chapter 7's multivariate sections (batch and multivariate monitoring, soft sensors, image
 analysis, process understanding, troubleshooting, product development by model inversion) and the
@@ -22,11 +22,13 @@ map's page (`web/map/index.html` and `web/map.js` in
 [process-improve](https://github.com/kgdunn/process-improve/tree/main/web)) is its only viewer, so a
 change to how the map looks is made there, once.
 
+To do the same with your own texts, see [`HOWTO.md`](HOWTO.md).
+
 ## Files
 
 | File | What it is |
 |---|---|
-| `graph.yaml` | **The source.** Terms (with their evidence) and links, one per line: `[source, VERB, target, evidence]`. |
+| `graph.yaml` | **The source.** Terms (with their evidence) and links, one per line: `[source, VERB, target, evidence]`. A term's `aliases` are other names the book uses, shown on the map; its `found_as` are names other texts use: searched, matched, and listed on the term's card on a line of their own, "In other texts". |
 | `build_kg.py` | Checks `graph.yaml` against the book; writes the generated files below. |
 | `layout_kg.py` | Consensus Louvain topics and fixed positions for the map; writes `doe_kg_map.json`. |
 | `check_levels.py` | How stable the topics are across Louvain seeds, and which get a second level, and why. |
@@ -34,6 +36,7 @@ change to how the map looks is made there, once.
 | `doe_kg.json`, `doe_kg_map.json` | Generated: the graph, then with topics and positions (the data the map draws). |
 | `doe_kg.cypher` | Generated: the graph as Cypher, for an empty Neo4j database. |
 | `audit/` | The November 2026 accuracy review, and the one-off scripts that reshaped the graph. |
+| `video/` | A short video of the map, drawn from `doe_kg_map.json`: the scripts only. See [`video/README.md`](video/README.md). |
 
 ## Rebuild
 
@@ -45,9 +48,11 @@ uv run --no-project --with networkx==3.4.2 --with numpy==2.5.3 python -I layout_
 ```
 
 `build_kg.py` stops, listing every problem, when a quote is not on its cited line, a book label
-does not resolve, a verb is not in its list, a term has no links, a definition is over 32 words,
-or a text contains an em-dash. The layout is reproducible: Louvain runs on integer node ids and each
-topic's layout on a sorted graph.
+does not resolve, a term has no label of its own (`.. _kg-<id>:` before the quoted paragraph or
+list item) on the page it quotes, a term's label is after its quote or in another section, a verb
+is not in its list, a term has no links, a definition is over 32 words (a formula, LaTeX between
+dollar signs, counts as one) or leaves a formula open, or a text contains an em-dash. The layout
+is reproducible: Louvain runs on integer node ids and each topic's layout on a sorted graph.
 
 Then check the result:
 
@@ -72,6 +77,31 @@ json.dump({"source": source, **data}, open(sys.argv[1], "w"), separators=(",", "
   path/to/process-improve/web/map/graph.json
 ```
 
+## Reading levels
+
+The map shows the graph at three levels: Beginner, Intermediate and Adventurous, each holding every level
+below it. `build_kg.py` gives each term its level (`levels()`) from where chapter 5 introduces it, reading
+the chapter in its own order (the toctree, as `tools/check_code_blocks.py` reads it):
+
+- **Beginner**: up to the two-level full factorials and their analysis.
+- **Intermediate**: from fractional factorials through blocking, response surface methods and several
+  responses.
+- **Adventurous**: from optimal designs on: DSD and OMARS designs, judging designs, mixtures, the general
+  approach that ties the chapter together, and the specialised subsections on canonical analysis and EVOP.
+
+A term is introduced at its first index entry or at the line the graph cites, whichever the reader meets
+first; a `level:` on the term overrides that when the book teaches it earlier than either. A term that
+another REQUIRES is pulled down to that term's level, and a term with no link at its level moves up until it
+has one. Each term also carries its `order`, its rank in the book's order of introduction.
+
+## What another text also states
+
+`project_text.py` compares another book with the graph (`PROJECTION.md`). What a reviewed text shares with
+the graph is listed under that text in `graph.yaml`'s `corroborated`, with the text itself in `sources`; the
+text's own words stay out of this repository. An entry is a link the text also states, written as the link
+is in `edges`, or the id of a term the text defines as the book does. `build_kg.py` checks that each entry
+exists and gives every link and every term an `also` list of the texts that back it, which the map draws.
+
 ## When the book changes
 
 A paragraph added near the top of a file moves every line below it. `graph.yaml` records the book
@@ -83,6 +113,10 @@ that commit to the book as it is now, with git and a line diff:
 - a link whose cited line was rewritten is listed (`check: ...`) for a person to read again, since a
   link has no quote to search for;
 - a term whose quote is gone from the book stops the build.
+
+A squash merge leaves the recorded commit out of `main`. The build then follows from the commit that
+last changed `graph.yaml`, the one that wrote the line numbers it holds, so a pull request that only
+moves cited lines needs no change to the map.
 
 `build_kg.py --relocate ..` writes the new line numbers, and the book's current commit, into
 `graph.yaml`. The `Knowledge graph` workflow (`.github/workflows/knowledge-graph.yml`) runs the
@@ -101,9 +135,9 @@ degrees of freedom, alias matrix). At 100 runs a round, a whole small topic coul
 
 **The second level** is found the same way, by consensus inside each topic, and drawn only where it
 is worth reading: a topic gets sub-topics when it has at least 20 terms and two other seed batches
-reproduce its split at an adjusted Rand index of 0.8 or better. Six topics qualify (26 sub-topics);
-"Factors, coding, coefficients and steepest ascent" has 21 terms but splits differently with the seed
-(0.72), and the other three are small enough to read whole. A sub-topic is named after its most
+reproduce its split at an adjusted Rand index of 0.8 or better. Three topics qualify (14 sub-topics);
+"Fractional factorials, aliasing, resolution and screening" has 30 terms but splits differently with
+the seed (0.76), and the other nine have fewer than 20 terms and are read whole. A sub-topic is named after its most
 connected term unless `SUB_NAMES` in `layout_kg.py` gives it a better heading; the layout says when
 one of those names no longer has its term as a hub. Sub-topics are packed tightly, greedily, so a
 chain of links does not stretch them into a line.
@@ -132,6 +166,6 @@ curvature; and folding the link verbs had turned the book's "a word equals I" in
 
 ## Known limits
 
-- USES still carries 88 of the 411 links; some could be sharper.
+- USES still carries 97 of the 490 links; some could be sharper.
 - A quote must sit on one source line for the mechanical check, so some are sentence fragments.
 - The chapter exercises are not covered.

@@ -26,7 +26,7 @@ and it shows how the loadings are our link from the :math:`K`-dimensional, real-
 Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We derived there that a plausible summary of the 4 temperatures could be found from:
 
 .. math::
-	t_1 &= \begin{bmatrix} x_1 & x_2 & x_3 & x_4 \end{bmatrix}\begin{bmatrix} p_{1,1} \\ p_{2,1} \\ p_{3,1} \\ p_{4,1} \end{bmatrix} = \begin{bmatrix} x_1 & x_2 & x_3 & x_4 \end{bmatrix}\begin{bmatrix} 0.25 \\ 0.25 \\ 0.25 \\ 0.25 \end{bmatrix}  = \mathbf{x}_i \mathbf{p}_1
+	t_{i,1} &= \begin{bmatrix} x_{i,1} & x_{i,2} & x_{i,3} & x_{i,4} \end{bmatrix}\begin{bmatrix} p_{1,1} \\ p_{2,1} \\ p_{3,1} \\ p_{4,1} \end{bmatrix} = \begin{bmatrix} x_{i,1} & x_{i,2} & x_{i,3} & x_{i,4} \end{bmatrix}\begin{bmatrix} 0.25 \\ 0.25 \\ 0.25 \\ 0.25 \end{bmatrix}  = \mathbf{x}'_i \mathbf{p}_1
 
 So the loading vector for this example points in the direction :math:`\mathbf{p}'_1 = [0.25, 0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:
 

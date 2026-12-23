@@ -27,19 +27,19 @@ Recall that the latent variable directions (the loading vectors) were oriented s
 	  \max        \quad & \phi = \mathbf{t}'_1 \mathbf{t}_1 = \mathbf{p}'_1\mathbf{X}' \mathbf{X} \mathbf{p}_1 \\
 	  \text{s.t.} \quad &  \mathbf{p}'_1 \mathbf{p}_1 = 1
 
-This is equivalent to :math:`\max \,\, \phi = \mathbf{p}'_1 \mathbf{X}' \mathbf{X} \mathbf{p}_1 - \lambda \left(\mathbf{p}'_1 \mathbf{p}_1 - 1\right)`, because we can move the constraint into the objective function with a Lagrange multiplier, :math:`\lambda_1`.
+This is equivalent to :math:`\max \,\, \phi = \mathbf{p}'_1 \mathbf{X}' \mathbf{X} \mathbf{p}_1 - \lambda_1 \left(\mathbf{p}'_1 \mathbf{p}_1 - 1\right)`, because we can move the constraint into the objective function with a Lagrange multiplier, :math:`\lambda_1`.
 
 The maximum value must occur when the partial derivatives with respect to :math:`\mathbf{p}_1`, our search variable, are zero:
 
 .. math::
-	  \dfrac{\partial \phi}{\partial \mathbf{p}_1} &= \mathbf{0} = \mathbf{p}'_1 \mathbf{X}' \mathbf{X} \mathbf{p}_1 - \lambda_1\left(\mathbf{p}'_1 \mathbf{p}_1 - 1\right) \\
+	  \dfrac{\partial \phi}{\partial \mathbf{p}_1} &= \dfrac{\partial}{\partial \mathbf{p}_1}\left[\mathbf{p}'_1 \mathbf{X}' \mathbf{X} \mathbf{p}_1 - \lambda_1\left(\mathbf{p}'_1 \mathbf{p}_1 - 1\right)\right] = \mathbf{0} \\
 										\mathbf{0} &= 2 \mathbf{X}' \mathbf{X} \mathbf{p}_1 - 2\lambda_1 \mathbf{p}_1 \\
 										\mathbf{0} &= (\mathbf{X}' \mathbf{X} - \lambda_1 I_{K\times K}) \mathbf{p}_1 \\
 										\mathbf{X}' \mathbf{X}\mathbf{p}_1  &= \lambda_1 \mathbf{p}_1
 
-which is just the eigenvalue equation, indicating that :math:`\mathbf{p}_1` is the eigenvector of :math:`\mathbf{X}' \mathbf{X}` and :math:`\lambda_1` is the eigenvalue. One can show that :math:`\lambda_1 = \mathbf{t}'_1 \mathbf{t}_1`, which is proportional to the variance of the first component.
+which is just the eigenvalue equation, indicating that :math:`\mathbf{p}_1` is the eigenvector of :math:`\mathbf{X}' \mathbf{X}` and :math:`\lambda_1` is the eigenvalue. One can show that :math:`\lambda_1 = \mathbf{t}'_1 \mathbf{t}_1`, which is proportional to the variance of the first component. Every eigenvector of :math:`\mathbf{X}' \mathbf{X}` satisfies this equation, and at each of them :math:`\phi` equals its eigenvalue, so the maximum is at the eigenvector with the largest eigenvalue.
 
-In a similar manner we can calculate the second eigenvalue, but this time we add the additional constraint that :math:`\mathbf{p}_1 \perp \mathbf{p}_2`. Writing out this objective function and taking partial derivatives leads to showing that :math:`\mathbf{X}' \mathbf{X}\mathbf{p}_2 = \lambda_2 \mathbf{p}_2`.
+In a similar manner we can calculate the second eigenvalue, but this time we add the additional constraint that :math:`\mathbf{p}_1 \perp \mathbf{p}_2`, which brings a second Lagrange multiplier. Writing out this objective function and taking partial derivatives leads to showing that :math:`\mathbf{X}' \mathbf{X}\mathbf{p}_2 = \lambda_2 \mathbf{p}_2`.
 
 From this we learn that:
 
@@ -47,9 +47,9 @@ From this we learn that:
 
 	*	Sorting the eigenvalues in order from largest to smallest gives the order of the corresponding eigenvectors, the loadings.
 
-	*	We know from the theory of eigenvalues that if there are distinct eigenvalues, then their eigenvectors are linearly independent (orthogonal).
+	*	We know from the theory of eigenvalues that, because :math:`\mathbf{X}'\mathbf{X}` is symmetric, eigenvectors that belong to distinct eigenvalues are orthogonal, which is a stronger property than linear independence.
 
-	*	We also know the eigenvalues of :math:`\mathbf{X}'\mathbf{X}` must be real values and positive; this matches with the interpretation that the eigenvalues are proportional to the variance of each score vector.
+	*	We also know the eigenvalues of :math:`\mathbf{X}'\mathbf{X}` must be real values and non-negative (zero when columns are exactly collinear, or when :math:`K > N-1` for mean-centered data); this matches with the interpretation that the eigenvalues are proportional to the variance of each score vector.
 
 	*	Also, the sum of the eigenvalues must add up to sum of the diagonal entries of :math:`\mathbf{X}'\mathbf{X}`, which represents of the total variance of the :math:`\mathbf{X}` matrix, if all eigenvectors are extracted. So plotting the eigenvalues is equivalent to showing the proportion of variance explained in :math:`\mathbf{X}` by each component. This is not necessarily a good way to judge the number of components to use, but it is a rough guide: use a Pareto plot of the eigenvalues (though in the context of eigenvalue problems, this plot is called a :index:`scree plot`).
 
@@ -66,11 +66,11 @@ From this we learn that:
 The general approach to using the eigenvalue decomposition would be:
 
 	#.	Preprocess the raw data, particularly centering and scaling, to create a matrix :math:`\mathbf{X}`.
-	#.	Calculate the correlation matrix :math:`\mathbf{X}'\mathbf{X}`.
+	#.	Calculate :math:`\mathbf{X}'\mathbf{X}/(N-1)`: the correlation matrix when the columns of :math:`\mathbf{X}` are centered and scaled to unit variance, the covariance matrix when they are only centered. Its eigenvectors are those of :math:`\mathbf{X}'\mathbf{X}`, and each eigenvalue is the variance of a score vector.
 	#.	Calculate the eigenvectors and eigenvalues of this square matrix and sort the results from largest to smallest eigenvalue.
 	#.	A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of the eigenvalues as a guide. Alternative methods to determine the number of components are described in the section on cross-validation and randomization.
 
-However, we should note that calculating the latent variable model using an eigenvalue algorithm is usually not recommended, since it calculates all eigenvectors (loadings), even though only the first few will be used. The maximum number of components possible is :math:`A_\text{max} = \min(N, K)`. Also, the default eigenvalue algorithms in software packages cannot handle missing data.
+However, we should note that calculating the latent variable model using an eigenvalue algorithm is usually not recommended, since it calculates all eigenvectors (loadings), even though only the first few will be used. The maximum number of components possible is :math:`A_\text{max} = \min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software packages cannot handle missing data.
 
 Singular value decomposition
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -93,7 +93,7 @@ Matrices :math:`\mathbf{U}` and :math:`\mathbf{V}` are orthonormal (each column 
 
 where matrix :math:`\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix |X| allows us to get the PCA model by setting :math:`\mathbf{P} = \mathbf{V}`, and :math:`\mathbf{T} = \mathbf{U} \mathbf{\Sigma}`. The diagonal terms in :math:`\mathbf{\Sigma}` are related to the variances of each principal component and can be plotted as a scree plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`.
 
-Like the eigenvalue method, the SVD method calculates all principal components possible, :math:`A=\min(N, K)`, and also cannot handle missing data by default.
+Like the eigenvalue method, the SVD method calculates all principal components possible, :math:`A=\min(N-1, K)` for mean-centered data, and also cannot handle missing data by default.
 
 .. _LVM_PCA_NIPALS_algorithm:
 
@@ -131,7 +131,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 	.. math::
 		p_{k,a} = \dfrac{\mathbf{t}'_a \mathbf{X}_k}{\mathbf{t}'_a\mathbf{t}_a}
 
-	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_k`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do this one column at time; we can regress all columns in |X| in go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
+	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_a`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do this one column at time; we can regress all columns in |X| in go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
 
 #.	The loading vector :math:`\mathbf{p}'_a` won't have unit length (magnitude) yet. So we simply rescale it to have magnitude of 1.0:
 
@@ -149,7 +149,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 	.. math::
 		t_{i,a} = \dfrac{\mathbf{x}'_i \mathbf{p}_a}{\mathbf{p}'_a\mathbf{p}_a}
 
-	where :math:`\mathbf{x}'_i` is an :math:`K \times 1` column vector. We can combine these :math:`N` separate least-squares models and calculate them in one go to get the entire vector, :math:`\mathbf{t}_a = \dfrac{1}{\mathbf{p}'_a\mathbf{p}_a} \cdot \mathbf{X} \mathbf{p}_a`, where :math:`\mathbf{p}_a` is a :math:`K \times 1` column vector.
+	where :math:`\mathbf{x}_i` is a :math:`K \times 1` column vector (row :math:`i` of |X| written as a column). We can combine these :math:`N` separate least-squares models and calculate them in one go to get the entire vector, :math:`\mathbf{t}_a = \dfrac{1}{\mathbf{p}'_a\mathbf{p}_a} \cdot \mathbf{X} \mathbf{p}_a`, where :math:`\mathbf{p}_a` is a :math:`K \times 1` column vector.
 
 #.	We keep iterating steps 2, 3 and 4 until the change in vector :math:`\mathbf{t}_a` from one iteration to the next is small (usually around :math:`1 \times 10^{-6}` to :math:`1 \times 10^{-9}`). Most data sets require no more than 200 iterations before achieving convergence.
 
@@ -181,7 +181,7 @@ In summary:
 
 	*	The algorithm can handle missing data in |X|.
 
-	*	The algorithm always converges, but the convergence can sometimes be slow.
+	*	The algorithm converges when the largest remaining eigenvalue is distinct. The rate is set by the ratio of successive eigenvalues, so convergence is slow when two components have nearly the same variance, and it is not guaranteed when data are missing.
 
 	*	It is also known as the Power algorithm to calculate eigenvectors and eigenvalues.
 

@@ -30,8 +30,10 @@ const PROCESS_IMPROVE_DEPS = ["numpy", "pandas", "scipy", "scikit-learn", "stats
 // pandas.plotting under its default backend. ".plot.hist(" is the Plotly
 // backend's spelling and is left out, so those chapters skip the download.
 // pandas also draws a KDE (kind="kde", diagonal="kde", .plot.kde()) with scipy.
+// Plotly Express fits a trendline (trendline="ols" or "lowess") with statsmodels.
 const LAZY = [
   [/statsmodels\.graphics/, ["matplotlib"]],
+  [/\btrendline\s*=\s*["']/, ["statsmodels"]],
   [/\.plot\(|(?<!\.plot)\.hist\(|\.boxplot\(|\bpandas\.plotting\b|\bpd\.plotting\./, ["matplotlib"]],
   [/["'](?:kde|density)["']|\.plot\.(?:kde|density)\(/, ["scipy"]],
 ];

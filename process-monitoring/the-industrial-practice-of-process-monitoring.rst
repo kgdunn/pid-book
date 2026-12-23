@@ -92,7 +92,3 @@ The economic savings and increased productivity is in the millions of dollars pe
 .. FUTURE: Agnico-Eagle monitoring
 .. FUTURE: show how a scatter plot can be used
 .. FUTURE: show how a spectral plot can be used (or a distribution, e.g. size distribution)
-
-.. Software for monitoring charts
-
-	* Quality control charts in R: https://cran.r-project.org/web/packages/qcc/

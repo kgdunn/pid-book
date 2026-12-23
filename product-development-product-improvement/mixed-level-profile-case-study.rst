@@ -37,6 +37,8 @@ The incumbent chromogen works but is under review on cost and shelf-stability gr
 candidate analogs are screened against it. The categorical factor is therefore the compound
 identity, at six levels, a reference plus five single-substituent analogs of one scaffold:
 
+.. _kg-split-plot-design:
+
 .. list-table:: The six chromogens (categorical factor ``compound``)
     :widths: 12 60
     :header-rows: 1
@@ -137,7 +139,8 @@ the variance of the run-to-run error.
                              model_type="quadratic", random_state=42)
 
     print(design.n_runs)  # 60
-    print(design.design["compound"].value_counts())  # 10 runs per compound
+    print(design.design["compound"].value_counts().sort_index().to_dict())
+    # {'A': 10, 'B': 10, 'C': 10, 'D': 10, 'E': 10, 'F': 10}
 
     order = design.design.sort_values("RunOrder").reset_index(drop=True)
     changes = {n: int((order[n].diff().iloc[1:] != 0).sum()) for n in cont}
@@ -184,6 +187,9 @@ The two efficiencies are normalized per run and differently from each other, so 
 column rather than across the row: D-efficiency scales as
 :math:`100\,|\mathbf{X}^T\mathbf{X}|^{1/p}/N`, and G-efficiency as :math:`100\,p/(N v_\text{max})`,
 with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest prediction variance.
+The six-level compound is in :ref:`orthogonal coding <DOE-orthogonal-coding>`, so that a design
+running every compound equally often would score 100; the code says so with
+``categorical_coding="orthogonal"``, so the scores do not depend on the library's default.
 
 .. code-block:: python
 
@@ -195,7 +201,8 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
                             model_type="quadratic", random_state=42)
         m = evaluate_design(d, model="quadratic",
                             metric=["d_efficiency", "average_prediction_variance",
-                                    "g_efficiency", "fds"])
+                                    "g_efficiency", "fds"],
+                            categorical_coding="orthogonal")
         return d, m
 
     print("design, n, D-eff, average prediction variance, G-eff, FDS median, FDS max")
@@ -207,10 +214,10 @@ with :math:`p` model terms, :math:`N` runs and :math:`v_\text{max}` the largest 
             print(f"{criterion}, {budget}, {m['d_efficiency']:.1f}, "
                   f"{m['average_prediction_variance']:.3g}, {m['g_efficiency']:.1f}, "
                   f"{q['0.5']:.2f}, {q['1']:.2f}")
-            # i_optimal, 60, 24.1, 0.41, 40.5, 0.39, 1.65
-            # i_optimal, 48, 22.2, 0.6, 26.9, 0.55, 3.10
-            # d_optimal, 60, 28.1, 0.585, 66.0, 0.59, 1.01
-            # d_optimal, 48, 26.1, 1.49, 30.5, 1.47, 2.74
+            # i_optimal, 60, 58.9, 0.41, 40.5, 0.39, 1.65
+            # i_optimal, 48, 54.5, 0.6, 26.9, 0.55, 3.10
+            # d_optimal, 60, 68.3, 0.625, 62.2, 0.62, 1.07
+            # d_optimal, 48, 63.9, 1.49, 30.5, 1.47, 2.74
             fig.add_scatter(x=[float(k) for k in q], y=list(q.values()),
                             mode="lines+markers",
                             line=dict(color=colour, dash=dash, width=width),
@@ -236,25 +243,25 @@ design has the lower average prediction variance.
         - :math:`\downarrow` FDS median
         - :math:`\downarrow` FDS max
     *   - I-optimal, n = 60
-        - 24.1
+        - 58.9
         - 0.410
         - 40.5
         - 0.39
         - 1.65
     *   - I-optimal, n = 48
-        - 22.2
+        - 54.5
         - 0.600
         - 26.9
         - 0.55
         - 3.10
     *   - D-optimal, n = 60
-        - 28.1
-        - 0.585
-        - 66.0
-        - 0.59
-        - 1.01
+        - 68.3
+        - 0.625
+        - 62.2
+        - 0.62
+        - 1.07
     *   - D-optimal, n = 48
-        - 26.1
+        - 63.9
         - 1.49
         - 30.5
         - 1.47
@@ -348,6 +355,8 @@ columns, one per level: each run takes a single 1 in the column for its compound
 .. code-block:: python
 
     pd.get_dummies(pd.Series(compounds, name="compound")).astype(int)
+
+.. _kg-coding-schemes-for-a-categorical-factor:
 
 .. list-table:: Indicator coding of the six compound levels
     :widths: 20 10 10 10 10 10 10
@@ -450,7 +459,8 @@ can be passed straight in. Fitting it, and reading the scores and the
     from process_improve.multivariate.methods import PLS
 
     pls = PLS(n_components=5, scale=True).fit(X, curves)
-    print(", ".join(f"{v:.2f}" for v in pls.r2_cumulative_))  # cumulative R2Y by component
+    # Cumulative R2Y by component
+    print(", ".join(f"{v:.2f}" for v in pls.r2_cumulative_))
     # 0.77, 0.80, 0.81, 0.81, 0.81
 
     scores = np.asarray(pls.scores_)  # X scores, one row per run
@@ -517,6 +527,8 @@ the formula validator accepts the patsy contrast helper directly. F-tests on the
 answer the first three questions, and the two fits are then set side by side on the peak to show they
 agree.
 
+.. _kg-joint-f-test-of-a-categorical-interaction:
+
 .. code-block:: python
 
     from process_improve.experiments import analyze_experiment
@@ -573,7 +585,8 @@ least-squares coefficients term by term:
     from patsy import dmatrix
 
     X_int = dmatrix(rhs, adf, return_type="dataframe").drop(columns=["Intercept"])
-    print(X_int.shape)  # (60, 24): 24 model terms
+    # 60 runs by 24 model terms
+    print(X_int.shape)  # (60, 24)
 
     ols = analyze_experiment(adf, response_column="peak", model="peak ~ " + rhs,
                              analysis_type=["coefficients"])["coefficients"]
@@ -793,7 +806,8 @@ components gives its scores and loadings for the expanded model:
     # 0.78, 0.86, 0.88
 
     tscore = np.asarray(pls_full.scores_)  # X scores, one row per run
-    print(f"{np.corrcoef(adf['concentration'], tscore[:, 0])[0, 1]:.2f}")  # concentration vs t1
+    # Correlation of concentration with the first score
+    print(f"{np.corrcoef(adf['concentration'], tscore[:, 0])[0, 1]:.2f}")
     # 0.72
     wstar = pls_full.direct_weights_  # W*: the 24 model terms
     cw = pls_full.y_weights_  # C: the ten time points

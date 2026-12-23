@@ -3,13 +3,21 @@
 Assessing significance of main effects and interactions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When there are no :index:`replicate points <pair: replicates; experiments>`, then the number of parameters to estimate from a full factorial is :math:`2^k` from the :math:`2^k` observations. There are no degrees of freedom left to calculate the standard error or the confidence intervals for the main effects and interaction terms.
+.. _kg-noise-standard-deviation:
 
-The standard error can be estimated if complete replicates are available. However, a complete replicate is onerous, because a complete replicate implies the entire experiment is repeated: system setup, running the experiment and measuring the result. Taking two samples from one actual experiment and measuring :math:`y` twice is not a true replicate. That is only an estimate of the measurement error and analytical error.
+When there are no :index:`replicate points <pair: replicates; experiments>`, then the number of parameters to estimate from a full factorial is :math:`2^k` from the :math:`2^k` observations. There are no degrees of freedom left to estimate the noise standard deviation, the run-to-run scatter of the response when every factor is held fixed. Its estimate is written :math:`S_E`, which the :ref:`least squares section <standard-error-section>` calls the model's standard error. Without :math:`S_E` the main effects and interactions have no standard errors (the estimated standard deviation of each one), and so no confidence intervals.
 
-Furthermore, there are better ways to spend our experimental budget than running complete replicate experiments -- see the section on :ref:`screening designs <DOE-saturated-screening-designs>` later on. Only later in the overall experimental procedure should we run replicate experiments as a verification step and to assess the statistical significance of effects.
+.. _kg-replicate:
 
-There are three ways to judge whether a main effect or interaction is significant. The first two need no replicate runs: a Pareto plot ranks the effects, and :ref:`Lenth's method <DOE-lenth-method>`, together with the half-normal plot, adds an objective cutoff to that ranking. The third uses the standard error, and becomes available once replicate runs, center points, or an external estimate of the noise supply some degrees of freedom.
+.. _kg-repeat-measurement:
+
+The noise standard deviation can be estimated if replicates are available. A replicate is one run repeated in full: system setup, running the experiment and measuring the result, which is why replicates are onerous. Taking two samples from one actual experiment and measuring :math:`y` twice is not a true replicate. That is only an estimate of the measurement error and analytical error. Other texts also call one complete pass through all the runs of a design a replicate; in this book a replicate is a single run, and a design that is run twice has every run replicated.
+
+Furthermore, there are better ways to spend our experimental budget than replicating every run -- see the section on :ref:`screening designs <DOE-saturated-screening-designs>` later on. Only later in the overall experimental procedure should we run replicate experiments as a verification step and to assess the statistical significance of effects.
+
+.. _kg-statistical-significance:
+
+There are three ways to judge whether a main effect or interaction is significant. The first two need no replicate runs: a Pareto plot ranks the effects, and :ref:`Lenth's method <DOE-lenth-method>`, together with the half-normal plot, adds an objective cutoff to that ranking. The third uses each effect's standard error, and becomes available once replicate runs, center points, or an external estimate of the noise supply some degrees of freedom.
 
 .. _DOE-Pareto-plot:
 
@@ -20,12 +28,14 @@ Pareto plot
 	single: Pareto plot of effects
 	see: Pareto plot; Pareto plot of effects
 
+.. _kg-pareto-plot:
+
 .. Note:: The Pareto plot ranks the effects but leaves the cutoff to the eye; the :ref:`next section <DOE-lenth-method>` adds an objective one. It is only meaningful when the factors are centered and scaled, so that the coefficients are directly comparable.
 
 
 A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients are established by visual judgement -- establishing a visual cutoff by contrasting the small coefficients to the larger ones.
 
-The example below is from a :math:`2^4` full factorial (four factors, sixteen runs) where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen effects.
+The example below is from a :math:`2^4` full factorial (four factors, sixteen runs) where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the intercept excluded.
 
 .. code-block:: python
 
@@ -52,17 +62,17 @@ The example below is from a :math:`2^4` full factorial (four factors, sixteen ru
 
 	X = np.column_stack([np.ones(16)] + list(terms.values()))
 	b = np.linalg.solve(X.T @ X, X.T @ y)   # X is orthogonal, so this is exact
-	effects = dict(zip(terms.keys(), b[1:]))  # drop the intercept
+	coefficients = dict(zip(terms.keys(), b[1:]))  # drop the intercept
 
-	# Pareto plot: absolute effects, largest bar at the top. Colour each bar by the
-	# sign of its effect, using the colourblind-safe Okabe-Ito pair: orange for a
-	# positive effect, blue for a negative one.
-	ordered = sorted(effects, key=lambda name: abs(effects[name]))
+	# Pareto plot: absolute coefficients, largest bar at the top. Colour each bar by the
+	# sign of its coefficient, using the colourblind-safe Okabe-Ito pair: orange for a
+	# positive coefficient, blue for a negative one.
+	ordered = sorted(coefficients, key=lambda name: abs(coefficients[name]))
 	orange, blue = "#E69F00", "#0072B2"
-	colours = [orange if effects[name] > 0 else blue for name in ordered]
-	fig = go.Figure(go.Bar(x=[abs(effects[name]) for name in ordered],
+	colours = [orange if coefficients[name] > 0 else blue for name in ordered]
+	fig = go.Figure(go.Bar(x=[abs(coefficients[name]) for name in ordered],
 	                       y=ordered, orientation="h", marker_color=colours))
-	fig.update_layout(xaxis_title_text="|effect|", yaxis_title_text="Term",
+	fig.update_layout(xaxis_title_text="|coefficient|", yaxis_title_text="Term",
 	                  showlegend=False)
 	fig.show()
 
@@ -91,6 +101,14 @@ Lenth's method and the half-normal plot: an objective cutoff
 	pair: half-normal plot; experiments
 	single: pseudo standard error
 
+.. _kg-lenth-method:
+
+.. _kg-pseudo-standard-error:
+
+.. _kg-margin-of-error:
+
+.. _kg-simultaneous-margin-of-error:
+
 The Pareto plot ranks the effects but leaves the cutoff to the eye. When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still place an objective cutoff by using the idea of :index:`effect sparsity`: in most systems only a few of the many effects are real, and the rest scatter around zero at the size of the experimental noise. Those many near-zero effects can therefore be used to estimate the noise, and any effect standing well clear of that noise is judged significant.
 
 :index:`Lenth's method <single: Lenth's method>` turns this into a number. Work with the estimated effects, here the model coefficients :math:`c_1, c_2, \ldots, c_m`, excluding the intercept (for a :math:`2^4` factorial :math:`m = 15`). The steps are:
@@ -104,15 +122,15 @@ The Pareto plot ranks the effects but leaves the cutoff to the eye. When the des
 
 The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the effects small enough (within :math:`2.5\, s_0`) to be plausibly noise, so that a few large, real effects cannot inflate it. The *margin of error* (ME) is the individual 95% cutoff: an effect whose magnitude exceeds the ME is significant on its own. The *simultaneous margin of error* (SME) allows for testing all :math:`m` effects at once. Its :math:`t`-value is taken at :math:`\gamma`, so that each noise effect stays below the SME with probability :math:`0.95^{1/m}`, and all :math:`m` of them together, were they independent, with probability 0.95. It is the stricter cutoff to use when scanning many effects at once. Lenth's rule sets the degrees of freedom for the :math:`t`-value to :math:`d = m/3`.
 
-Applying this to the :math:`2^4` example above, reusing the ``effects`` computed for the Pareto plot:
+Applying this to the :math:`2^4` example above, reusing the ``coefficients`` computed for the Pareto plot:
 
 .. code-block:: python
 
 	import numpy as np
 	from scipy import stats
 
-	coeffs = np.array(list(effects.values()))
-	m = len(coeffs)                                       # 15 effects
+	coeffs = np.array(list(coefficients.values()))
+	m = len(coeffs)                                       # 15 coefficients
 	abs_c = np.abs(coeffs)
 	s0 = 1.5 * np.median(abs_c)
 	pse = 1.5 * np.median(abs_c[abs_c < 2.5 * s0])
@@ -122,25 +140,33 @@ Applying this to the :math:`2^4` example above, reusing the ``effects`` computed
 	print(f"PSE = {pse:.2f}, ME = {ME:.2f}, SME = {SME:.2f}")
 	# PSE = 1.31, ME = 3.37, SME = 6.85
 
-	print(sorted((k for k in effects if abs(effects[k]) > ME),
-	             key=lambda k: -abs(effects[k])))
+	print(sorted((k for k in coefficients if abs(coefficients[k]) > ME),
+	             key=lambda k: -abs(coefficients[k])))
 	# ['A', 'AC', 'AD', 'D', 'C']
 
 The pseudo standard error is :math:`\text{PSE} = 1.31`, so the margin of error is :math:`\text{ME} = 3.37`. Five effects exceed it, **A**, **C**, **D**, **AC** and **AD**, exactly the five the eye picked from the Pareto plot. The simultaneous margin of error is :math:`\text{SME} = 6.85`: **A**, **D**, **AC** and **AD** clear even that stricter bar, while **C** (:math:`|c_C| = 4.9`) sits between the two margins, significant individually but not once we allow for having scanned all fifteen effects.
 
+.. _kg-half-normal-plot:
+
+.. _kg-normal-probability-plot-of-effects:
+
 The :index:`half-normal plot <pair: half-normal plot; experiments>` shows the same judgement graphically, and is the plot JMP, Minitab and Stat-Ease draw for unreplicated designs. Order the effects by absolute value and plot them against the quantiles of the half-normal distribution at the plotting positions :math:`(i - 0.5)/m`. Noise effects fall along a straight line through the origin; the real effects break away to the upper right.
+A :index:`normal probability plot of effects <pair: normal probability plot of effects; experiments>`,
+which some software draws instead, plots the signed effects against normal quantiles. The real
+effects then leave the line of noise effects at both ends, positive ones at the upper right and
+negative ones at the lower left. The half-normal plot folds those two ends into one corner.
 
 .. code-block:: python
 
 	import plotly.graph_objects as go
 
-	ordered = sorted(effects, key=lambda k: abs(effects[k]))
-	absv = np.array([abs(effects[k]) for k in ordered])
+	ordered = sorted(coefficients, key=lambda k: abs(coefficients[k]))
+	absv = np.array([abs(coefficients[k]) for k in ordered])
 	quantiles = stats.halfnorm.ppf((np.arange(1, m + 1) - 0.5) / m)
 	fig = go.Figure(go.Scatter(x=quantiles, y=absv, mode="markers+text",
 	                           text=ordered, textposition="top left"))
 	fig.update_layout(xaxis_title_text="Half-normal quantile",
-	                  yaxis_title_text="|effect|", showlegend=False)
+	                  yaxis_title_text="|coefficient|", showlegend=False)
 	fig.show()
 
 Running the block draws the half-normal plot: the ten noise effects sit on a line through the origin, and **A**, **C**, **D**, **AC** and **AD** stand clear of it.
@@ -166,12 +192,16 @@ The same result is available directly from ``process_improve``. Note that ``anal
 
 The pseudo-standard-error cutoff is from :index:`Lenth <single: Lenth, Russell>` (1989), "`Quick and Easy Analysis of Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`_", *Technometrics*, **31**, 469-473. The half-normal plot of effects is due to :index:`Daniel <single: Daniel, Cuthbert>` (1959), "`Use of Half-Normal Plots in Interpreting Factorial Two-Level Experiments <https://doi.org/10.1080/00401706.1959.10489866>`_", *Technometrics*, **1**, 311-341.
 
-Standard error: from replicate runs or from an external dataset
+.. _kg-conditional-inference-chart:
+
+A :index:`conditional inference chart <pair: conditional inference chart; experiments>` is a further aid for an unreplicated two-level design, beside the Pareto plot and Lenth's method. Each assumed value of the noise standard deviation fixes the standard error of the effects, and the chart draws limits at plus and minus two standard errors for a range of such values. The effect estimates outside the limits at one assumed value would be judged significant there, so the chart shows how the conclusion depends on that value.
+
+Standard errors of the effects, from replicate runs or an external dataset
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. note:: It is often better to spend your experimental budget screening for additional factors rather than replicating experiments.
 
-If a duplicate run exists at every combination of the factorial, then the standard error can be estimated directly:
+If every run of the factorial has been replicated once, then the noise standard deviation can be estimated directly:
 
 	-	Let :math:`y_{i,1}` and :math:`y_{i,2}` be the two response values for each of the :math:`i^\text{th}` runs, where :math:`i=1, 2, \ldots, 2^k`.
 	-	The mean response for the :math:`i^\text{th}` run is :math:`\overline{y}_i = 0.5\,y_{i,1} + 0.5\,y_{i,2}`.
@@ -180,14 +210,26 @@ If a duplicate run exists at every combination of the factorial, then the standa
 	-	Pooling these :math:`2^k` single-degree-of-freedom estimates means *averaging* them, giving :math:`\widehat{\sigma}^2 = S_E^2 = \dfrac{1}{2^k}\displaystyle\sum_{i=1}^{2^k}{s_i^2} = \dfrac{1}{2^{k+1}}\displaystyle\sum_{i=1}^{2^k}{d_i^2}`, on :math:`2^k` degrees of freedom.
 	-	Each coefficient's ratio :math:`b_i / S_E(b_i)` is then :math:`t`-distributed on those :math:`2^k` degrees of freedom, which is what makes the confidence interval and significance test possible.
 
-The standard error can be found in a similar way if more than one duplicate run is performed. Note that a full replicate is expensive: as discussed in the :ref:`screening designs <DOE-saturated-screening-designs>` section, it is often more productive to spend those extra runs on additional factors than on repeating existing runs.
+The noise standard deviation can be estimated in a similar way if each run has more than one replicate. Note that replicating every run is expensive: as discussed in the :ref:`screening designs <DOE-saturated-screening-designs>` section, it is often more productive to spend those extra runs on additional factors than on replicating existing runs.
 
-If there are more experiments than parameters to be estimated, then we have extra degrees of freedom. Having degrees of freedom implies we can calculate the standard error, :math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each model coefficient, and then confidence intervals can be constructed for each main effect and interaction. And because the model matrix is orthogonal, the confidence interval for each effect is independent of the other. This is because the variance-covariance matrix of the estimates is :math:`\mathcal{V}\left(\mathbf{b}\right) = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and the off-diagonal elements in :math:`\mathbf{X}^T\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence interval for each coefficient is then :math:`b_i \pm c_t \sqrt{\mathcal{V}(b_i)}`.
+.. _kg-dispersion-effect:
+
+A factor can change the spread of the response and not only its average. This is called a :index:`dispersion effect <pair: dispersion effect; experiments>`, and with replicated runs it shows as the replicates scattering more at one level of the factor than at the other.
+
+.. _kg-degrees-of-freedom:
+
+If there are more experiments than parameters to be estimated, then we have extra degrees of freedom. Having degrees of freedom implies we can estimate the noise standard deviation, :math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each model coefficient, and then confidence intervals can be constructed for each main effect and interaction. And because the columns of the model matrix are orthogonal, the estimate of each effect is uncorrelated with the others. This is because the variance-covariance matrix of the estimates is :math:`\mathcal{V}\left(\mathbf{b}\right) = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and the off-diagonal elements in :math:`\mathbf{X}^T\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence interval for each coefficient is then :math:`b_i \pm c_t \sqrt{\mathcal{V}(b_i)}`.
+
+.. _kg-standard-error:
 
 For an experiment with :math:`n` runs, and where we have coded our :math:`\mathbf{X}` matrix to contain :math:`-1` and :math:`+1` elements, and when the :math:`\mathbf{X}` matrix is orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \sqrt{\mathcal{V}\left(b_i\right)} = \sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`. Some examples:
 
-	*	A :math:`2^3` factorial where every combination has been repeated will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
-	*	A :math:`2^3` factorial with three additional runs at the center point would have the following least squares representation:
+	*	A :math:`2^3` factorial in which every run has been replicated (each condition run twice) will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
+	*	.. _kg-center-point:
+
+		.. _kg-se-significance:
+
+		A :math:`2^3` factorial with three additional runs at the center point would have the following least squares representation:
 
 		.. math::
 
@@ -227,23 +269,37 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 			\end{bmatrix}
 			\begin{bmatrix} b_0 \\ b_A \\ b_B \\ b_{C} \\ b_{AB} \\ b_{AC} \\ b_{BC} \\ b_{ABC} \end{bmatrix} + \mathbf{e}
 
-		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs, so the standard error is decreased to :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
+		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual degrees of freedom. Two of them come from the spread of the three center runs and estimate the noise variance. The third is the difference between the average of the center runs and the average of the eight factorial runs, which is a check for curvature. The model's residual variance, :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`, pools all three, so it estimates the noise variance only when there is no curvature; with curvature it is larger than the noise variance. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
 
-Once we obtain the standard error for our system and calculate the variance of the parameters, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. For example,
+Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. For example,
 
 	.. math::
 
-		\text{Temperature effect}, b_T &= 11.5 \pm 0.707\\
-		\text{Catalyst effect}, b_K &= 1.1 \pm 0.707
+		\text{Temperature coefficient}, b_T &= 11.5 \pm 0.707\\
+		\text{Catalyst coefficient}, b_K &= 1.1 \pm 0.707
 
 Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \times 0.707 \leq \beta_T \leq 11.5 + c_t \times 0.707`, it is clear that at the 95% confidence level, the above representation shows the temperature effect is significant, while the catalyst effect is not (:math:`c_t \approx 2`).
 
 Refitting the model after removing nonsignificant effects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-After having established which effects are significant, we can exclude the nonsignificant effects and increase the degrees of freedom. (We do not have to recalculate the model parameters -- why?) The residuals will be nonzero now, so we can then estimate the standard error and apply all the tools from least squares modelling to assess the residuals. Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment tools from earlier are used, as usual.
+.. _kg-refit:
 
-As an example, consider a :math:`2^4` factorial (16 runs) where the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89, 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method <DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, omitting the nonsignificant effects, there are only five parameters to estimate, including the intercept, so the standard error is :math:`S_E^2 = \dfrac{39}{16-5} = 3.55`, with 11 degrees of freedom. The :math:`S_E(b_i)` value for all coefficients, except the intercept, is :math:`\sqrt{\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is ``qt(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \times 0.471 = 1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`.
+.. _kg-residual-analysis:
+
+After having established which effects are significant, we can exclude the nonsignificant effects and increase the degrees of freedom. (We do not have to recalculate the model parameters -- why?) The residuals will be nonzero now, so we can then estimate the noise standard deviation, :math:`S_E`, and apply all the tools from least squares modelling to assess the residuals. Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment tools from earlier are used, as usual.
+
+.. _kg-response-transformation:
+
+A :ref:`fan shape <LS-non-constant-error-variance>` in the residuals against the fitted values,
+with the noise growing as the response grows, points to a
+:index:`response transformation <pair: response transformation; experiments>`:
+fitting the model to a function of the response, such as :math:`\log y`, instead of :math:`y`.
+When the noise standard deviation grows in proportion to the response, the log scale makes the
+noise variance nearly constant. If the factors also act by scaling the response, their effects
+multiply on the original scale and add on the log scale, so the model needs fewer interaction terms.
+
+As an example, consider a :math:`2^4` factorial (16 runs) where the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89, 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method <DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, omitting the nonsignificant effects, there are only five parameters to estimate, including the intercept, so the noise variance is estimated as :math:`S_E^2 = \dfrac{39}{16-5} = 3.55`, with 11 degrees of freedom. The :math:`S_E(b_i)` value for all coefficients, except the intercept, is :math:`\sqrt{\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is ``scipy.stats.t.ppf(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \times 0.471 = 1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`.
 
 :factorial:`significance`, the designed-experiments app, opens these 16 runs with their results, fitted with only **A**, **B**, **D** and **BD**.
 
@@ -264,6 +320,8 @@ Finally, we end this section on factorials by illustrating their efficiency. Con
 
 	.. tabularcolumns:: |l|l|
 
+.. _kg-factorial-efficiency:
+
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
 | COST approach                                                            | Factorial approach                                                                                             |
 +==========================================================================+================================================================================================================+
@@ -274,6 +332,6 @@ Finally, we end this section on factorials by illustrating their efficiency. Con
 | So :math:`\mathcal{V}(b_T) = 2\sigma_y^2`.                               | And :math:`\mathcal{V}(b_T) = \sigma_y^2`.                                                                     |
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
 
-The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs. The point is that those same four runs *also* estimate :math:`b_S` and the interaction :math:`b_{TS}` at no additional cost, whereas the COST approach cannot estimate the effect of interactions at all. Interactions are important, especially as systems approach optima that lie on ridges (see the contour plots earlier in this section for an example).
+The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only two, which accounts for the whole of this variance reduction. The point is that those same four runs *also* estimate :math:`b_S` to the same precision, and the interaction :math:`b_{TS}`, at no additional cost, whereas the COST approach cannot estimate the effect of interactions at all. To match that precision on both main effects, the COST approach needs six runs: each of its three conditions run twice. Interactions are important, especially as systems approach optima that lie on ridges (see the contour plots earlier in this section for an example).
 
 Factorial designs make each experimental observation work twice.

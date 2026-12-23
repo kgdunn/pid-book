@@ -22,7 +22,11 @@ The range over which they will be varied is given in the table. This range was i
 
 #.	Write down the factors that will be varied: :math:`T` and :math:`S`.
 
-#.	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start all runs at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
+#.	.. _kg-full-factorial:
+
+	.. _kg-standard-order:
+
+	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start all runs at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
 
 	.. tabularcolumns:: |c|c|c|c|
 
@@ -59,7 +63,9 @@ The range over which they will be varied is given in the table. This range was i
 
 	:factorial:`conversion`, the designed-experiments app, opens these four runs with their results, in the order they were run.
 
-#.	For simple systems you can visualize the design and results :ref:`as shown in the following figure <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`.
+#.	.. _kg-cube-plot:
+
+	For simple systems you can visualize the design and results :ref:`as shown in the following figure <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`.
 
 	.. _DOE-fig-Cube-plot:
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-no-analysis.png
@@ -75,6 +81,8 @@ Analysis of a factorial design: main effects
 
 .. index::
 	pair: main effect; experiments
+
+.. _kg-main-effect:
 
 The first step is to calculate the :index:`main effect` of each variable. The effects are considered, by convention, to be the difference from the high level to the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
 
@@ -116,7 +124,7 @@ Analysis of a factorial design: interaction effects
 
 .. youtube:: https://www.youtube.com/watch?v=_NIA8RGGtAs&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=38
 
-We expect in many real systems that the main effect of temperature, :math:`T`, for example, is different at other levels of substrate concentration, :math:`S`. It is quite plausible for a bioreactor system that the main temperature effect on conversion is much greater if the substrate concentration, :math:`S`, is also high, while at low values of :math:`S`, the temperature effect is smaller.
+We expect in many real systems that the effect of temperature, :math:`T`, for example, is different at other levels of substrate concentration, :math:`S`. It is quite plausible for a bioreactor system that the temperature effect on conversion is much greater if the substrate concentration, :math:`S`, is also high, while at low values of :math:`S`, the temperature effect is smaller.
 
 .. index::
 	pair: interaction effect; experiments
@@ -127,11 +135,15 @@ We call this result an *interaction*, when the effect of one factor is different
 
 Consider the case when washing your hands with cold water. If you use soap with cold water, it will take less time to clean your hands than if you did not use soap. It is clear that factor **B**, the categorical factor of using no soap vs some soap, will reduce the time to clean your hands.
 
-Now consider the case when washing your hands with hot water. The time taken to clean your hands with hot water when you use soap is greatly reduced, far faster than any other combination. We say there is an interaction between using soap and the temperature of the water. This is an example of an interaction that works to help us reach the objective faster.
+Now consider the case when washing your hands with hot water. Suppose that soap saves 20 seconds with cold water but 40 seconds with hot water. The effect of soap then depends on the temperature of the water, and we say there is an interaction between using soap and the temperature of the water. Had soap saved 20 seconds at both temperatures there would be no interaction, even though hot water with soap would still be the fastest combination. This is an example of an interaction that works to help us reach the objective faster.
 
-The effect of warm water enhances the effect of soap. Conversely, the effect of soap is enhanced by using warm water. So symmetry means that if soap interacts with water temperature, then we also know that water temperature interacts with soap.
+.. _kg-ex-handwashing:
 
-In summary, interaction means the effect of one factor depends on the level of the other factor. In this example, that implies the effect of soap is different, depending on if we use cold water or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by warm water, and the warm water’s effect is enhanced by soap.
+The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by using hot water. So symmetry means that if soap interacts with water temperature, then we also know that water temperature interacts with soap.
+
+.. _kg-interaction:
+
+In summary, interaction means the effect of one factor depends on the level of the other factor. In this example, that implies the effect of soap is different, depending on if we use cold water or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by hot water, and the hot water’s effect is enhanced by soap.
 
 Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-example-contour-plot>` interaction effects, but still using :math:`T` and :math:`S` as the variables being changed and keeping the response variable, :math:`y`, as the conversion, shown by the contour lines.
 
@@ -158,21 +170,25 @@ Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-examp
 
 :factorial:`conversion-interaction`, the designed-experiments app, opens these four runs with their results.
 
-The main effect of temperature for this system is
+The effect of temperature for this system, at each level of :math:`S`, is
 
 		-	:math:`\Delta T_{S-} = 79 - 77 = 2\%` per 10 K
 		-	:math:`\Delta T_{S+} = 89 - 81 = 8\%` per 10 K
 
-which means that the average temperature main effect is 5% per 10 K.
+which means that the temperature main effect, the average of the two, is 5% per 10 K.
 
-Notice how different the main effect is at the low and high levels of :math:`S`. So the average of the two is an incomplete description of the system. There is some other aspect to the system that we have not captured.
+Notice how different the temperature effect is at the low and high levels of :math:`S`. So their average, the main effect, is an incomplete description of the system. There is some other aspect to the system that we have not captured.
 
-Similarly, the main effect of substrate concentration is
+Similarly, the effect of substrate concentration, at each level of :math:`T`, is
 
 		-	:math:`\Delta S_{T-} = 81 - 77 = 4\%` per 0.75 g/L
 		-	:math:`\Delta S_{T+} = 89 - 79 = 10\%` per 0.75 g/L
 
-which gives the average substrate concentration main effect as 7% per 0.75 g/L.
+which gives the substrate concentration main effect, the average of the two, as 7% per 0.75 g/L.
+
+.. _kg-two-factor-interaction:
+
+.. _kg-interaction-plot:
 
 .. TODO: Draw in Inkscape, the geometrical analysis of the main effects, and the interaction plot for this system: annotated with T effect at low S, T effect at high S, S effect at low T, S effect at high T
 
@@ -185,7 +201,7 @@ The data may also be visualized using an :ref:`interaction plot <DOE-fig-interac
 
 The lack of parallel lines is a clear indication of interaction. The temperature effect is stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at high levels of temperature. What is missing is an interaction term, given by the product of temperature and substrate. We represent this as  :math:`T \times S` and call it the temperature-substrate interaction term.
 
-This interaction term should be zero for systems with no interaction, which implies the lines are parallel in the interaction plot. Such systems will have roughly the same effect of :math:`T` at both low and high values of :math:`S` (and in between). So then, a good way to quantify interaction is by how different the main effect terms are at the high and low levels of the other factor in the interaction. The interaction *must* also be symmetrical: if :math:`T` interacts with :math:`S`, then :math:`S` interacts with :math:`T` by the same amount.
+This interaction term should be zero for systems with no interaction, which implies the lines are parallel in the interaction plot. Such systems will have roughly the same effect of :math:`T` at both low and high values of :math:`S` (and in between). So then, a good way to quantify interaction is by how different the effect of one factor is at the high and low levels of the other factor in the interaction. The interaction *must* also be symmetrical: if :math:`T` interacts with :math:`S`, then :math:`S` interacts with :math:`T` by the same amount.
 
 We can quantify the interaction of our current example in this way. For the :math:`T` interaction with :math:`S`:
 
@@ -199,7 +215,7 @@ For the :math:`S` interaction with :math:`T`,
 	-	Change in conversion due to :math:`S` at low :math:`T`: :math:`81 - 77 = +4`
 	-	The half difference: :math:`[+10 - (+4)]/2 = \bf{3}`
 
-A large, positive interaction term indicates that temperature and substrate concentration will increase conversion by a greater amount when both :math:`T` and :math:`S` are high.
+A large, positive interaction term indicates that each factor increases conversion by a greater amount when the other factor is at its high level.
 
 We will get an improved appreciation for interpreting main effects and the interaction effect when we consider the analysis in the form of a linear, least squares model.
 

@@ -25,11 +25,9 @@ As we add successive components to a model we are increasing the size of the mod
 .. math::
 	\mathbf{X} &= \mathbf{TP'} + \mathbf{E}  \\
 	\mathbf{X} &= \widehat{\mathbf{X}} + \mathbf{E}  \\
-	\mathcal{V}(\mathbf{X}) &= \mathcal{V}(\widehat{\mathbf{X}}) + \mathcal{V}(\mathbf{E})
+	\text{Var}(\mathbf{X}) &= \text{Var}(\widehat{\mathbf{X}}) + \text{Var}(\mathbf{E})
 
-This holds for any model where the :math:`\widehat{\mathbf{X}}` and :math:`\mathbf{E}` matrices are completely orthogonal to each other: :math:`\widehat{\mathbf{X}}'\mathbf{E} = \mathbf{0}` (a matrix of zeros), such as in PCA, PLS and least squares models.
-
-.. Also see "../../figures/pca/testing-orthogonality-of-Xhat-and-E.R" for a quick test of this
+Here the variance of a matrix, :math:`\text{Var}(\cdot)`, is taken as the sum of squares of its entries. The equation holds for any model where the :math:`\widehat{\mathbf{X}}` and :math:`\mathbf{E}` matrices are completely orthogonal to each other: :math:`\widehat{\mathbf{X}}'\mathbf{E} = \mathbf{0}` (a matrix of zeros), such as in PCA, PLS and least squares models.
 
 There comes a point for any real data set where the number of components, |A| = the number of columns in :math:`\mathbf{T}` and :math:`\mathbf{P}`, extracts all systematic variance from :math:`\mathbf{X}`, leaving unstructured residual variance in :math:`\mathbf{E}`. Fitting any further components will start to fit this noise, and unstructured variance, in :math:`\mathbf{E}`.
 
@@ -41,7 +39,7 @@ The general idea is to divide the matrix |X| into :math:`G` groups of rows. Thes
 
 A row-wise cross-validation procedure asks to build the PCA model on the data in :math:`\mathbf{X}_{(-1)}` using |A| components. Then use data in :math:`\mathbf{X}_{(1)}` as new, testing data. In other words, we preprocess the :math:`\mathbf{X}_{(1)}` rows, calculate their score values, :math:`\mathbf{T}_{(1)} = \mathbf{X}_{(1)} \mathbf{P}`, calculate their predicted values, :math:`\widehat{\mathbf{X}}_{(1)} = \mathbf{T}_{(1)} \mathbf{P'}`, and their residuals, :math:`\mathbf{E}_{(1)} = \mathbf{X}_{(1)} - \widehat{\mathbf{X}}_{(1)}`.  We repeat this process, building the model on :math:`\mathbf{X}_{(-2)}` and testing it with :math:`\mathbf{X}_{(2)}`, to eventually obtain :math:`\mathbf{E}_{(2)}`.
 
-After repeating this on :math:`G` groups, we gather up :math:`\mathbf{E}_{1}, \mathbf{E}_{2}, \ldots, \mathbf{E}_{G}` and assemble a type of residual matrix, :math:`\mathbf{E}_{A,\text{CV}}`, where the |A| represents the number of components used in each of the :math:`G` PCA models. The :math:`\text{CV}` subscript indicates that this is not the usual error matrix, :math:`\mathbf{E}`. From this we can calculate a type of :math:`R^2` value. We don't call this :math:`R^2`, but it follows the same definition for an :math:`R^2` value. We will call it :math:`Q^2_A` instead, where |A| is the number of components used to fit the :math:`G` models.
+After repeating this on :math:`G` groups, we gather up :math:`\mathbf{E}_{(1)}, \mathbf{E}_{(2)}, \ldots, \mathbf{E}_{(G)}` and assemble a type of residual matrix, :math:`\mathbf{E}_{A,\text{CV}}`, where the |A| represents the number of components used in each of the :math:`G` PCA models. The :math:`\text{CV}` subscript indicates that this is not the usual error matrix, :math:`\mathbf{E}`. The sum of squares of its entries, :math:`\text{Var}(\mathbf{E}_{A,\text{CV}})`, is called the prediction error sum of squares (PRESS). From this we can calculate a type of :math:`R^2` value. We don't call this :math:`R^2`, but it follows the same definition for an :math:`R^2` value. We will call it :math:`Q^2_A` instead, where |A| is the number of components used to fit the :math:`G` models.
 
 .. math::
 	Q^2_A = 1 - \dfrac{\text{Var}(\mathbf{E}_{A, \text{CV}})}{\text{Var}(\mathbf{X})}
@@ -240,7 +238,6 @@ choice of *where to stop looking* matters as much as the choice of criterion.
 .. *	Does it work well for DOE data (the usual shortcoming for Q2 calculations)
 .. *	Use a robust correlation estimate to guard against outliers in score correlations
 .. 	*	https://www.jstor.org/stable/2349088
-.. 	*	``covRob`` function in ``robust`` package in R
 ..
 .. *	Risk metric more interpretably for automated model fitting (quite common nowadays)
 .. *	Helpful to see the risk metric on a per-component basis, even if it is not used to determine the number of components.
