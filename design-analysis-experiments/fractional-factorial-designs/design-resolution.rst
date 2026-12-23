@@ -51,7 +51,7 @@ Resolution V designs: are good for optimizing
 
 		But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`).
 
-The above guidance about using resolution IV and V designs for characterization and optimization is fairly general - there are many cases where a satisfactory optimization can be performed with a resolution IV experiment.
+The above guidance about using resolution IV and V designs for characterization and optimization is fairly general - there are many cases where a satisfactory optimization can be performed with a resolution IV experiment. A two-level design of any resolution cannot estimate the squared terms, so locating an optimum on a curved surface needs the second-order designs of the :ref:`response surface section <DOE_central_composite_designs>`.
 
 .. _kg-trade-off-table:
 

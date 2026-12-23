@@ -200,8 +200,8 @@ nodes:
   - random order
   book_label: DOE-randomization
   evidence: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:199
-  quote: experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from
-    impacting the system.
+  quote: experiments must be performed in random order, so that unmeasured and uncontrolled disturbances are not
+    systematically aligned with the change we are testing.
 - id: randomization_test
   name: Randomization test
   type: Method
@@ -348,8 +348,8 @@ nodes:
   - statistical design
   book_label: DOE-COST-approach
   evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:62
-  quote: "Designed experiments are always run in random order -- as we will presently see -- and we will get the
-    same result, no matter the order."
+  quote: "The runs of a designed experiment are chosen before any of them is made, and they are run in random
+    order, as we will presently see."
 - id: full_factorial
   name: Full factorial
   type: DesignType
@@ -440,7 +440,8 @@ nodes:
   - 3fi
   book_label: file:design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
   evidence: design-analysis-experiments/fractional-factorial-designs/index.rst:23
-  quote: Very very seldom do three-factor interactions occur, nor are they often of practical significance.
+  quote: Three-factor interactions are active much less often than main effects and two-factor interactions, and
+    are seldom of practical significance.
 - id: interaction_plot
   name: Interaction plot
   type: Plot
@@ -496,8 +497,7 @@ nodes:
   - b0
   book_label: DOE-analysis-by-least-squares
   evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:114
-  quote: Notice from the least squares equations how it is just the average of the four experimental values, even
-    though we did not actually perform an experiment at the center.
+  quote: Notice from the least squares equations how it is just the average of the four experimental values
 - id: coefficient
   name: Coefficient
   type: Concept
@@ -651,7 +651,7 @@ nodes:
   aliases: []
   book_label: DOE-COST-vs-factorial-efficiency
   evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:335
-  quote: whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs.
+  quote: whereas the COST comparison uses only two, which accounts for the whole of this variance reduction.
 - id: missing_values
   name: Missing values
   type: Concept
@@ -732,7 +732,7 @@ nodes:
   - PB design
   book_label: DOE-saturated-screening-designs
   evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145
-  quote: Plackett-Burman designs are screening designs that can be run in any multiple of 4
+  quote: Plackett-Burman designs are screening designs whose number of runs is a multiple of 4
 - id: confounding
   name: Confounding
   type: Concept
@@ -963,7 +963,7 @@ nodes:
   aliases: []
   book_label: DOE-Generators-for-blocking
   evidence: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:125
-  quote: to confound the two blocks of experiments with the 3-factor interaction, **ABC**.
+  quote: the two blocks of experiments are intentionally confounded with the 3-factor interaction, **ABC**.
 - id: block_on_highest
   name: Block on the highest interaction
   type: Guideline
@@ -971,7 +971,7 @@ nodes:
   aliases: []
   book_label: DOE-Generators-for-blocking
   evidence: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst:129
-  quote: You should always confound your block effect on the highest possible interaction term.
+  quote: With two blocks, confound the block effect with the highest-order interaction.
 - id: rsm
   name: Response surface methods
   type: Method
@@ -1465,8 +1465,8 @@ nodes:
   aliases: []
   book_label: DOE-two-level-factorials-interaction-effects
   evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:142
-  quote: The effect of warm water enhances the effect of soap. Conversely, the effect of soap is enhanced by using
-    warm water.
+  quote: The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by using
+    hot water.
 - id: ex_pollutant
   name: Pollutant from a molding plant
   type: Example
@@ -1474,7 +1474,7 @@ nodes:
   aliases: []
   book_label: file:design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
   evidence: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134
-  quote: It is expected that the chemical compound and speed have a strong effect on
+  quote: the chemical compound and the stirring speed interact strongly
 - id: ex_yield_pressure
   name: Yield, pressure and impurity
   type: Example
@@ -1490,7 +1490,7 @@ nodes:
   aliases: []
   book_label: DOE-highly-fractionated-designs
   evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:139
-  quote: falls just below the margin, so on this evidence it is a candidate rather than a confirmed effect
+  quote: is a candidate that a follow-up experiment would have to settle.
 - id: ex_8_factor
   name: Eight factors in 16 runs
   type: Example

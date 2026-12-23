@@ -70,7 +70,7 @@ indicating that **A** is aliased with the 3-factor interaction **BCD**.  What is
 		-	Aliasing for **B**? (*Answer*: **ABCD**)
 		-	Aliasing for **C**? (*Answer*: **AD**)
 
-	Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the main effects of **A** and **C**  which could be important, are aliased with 2fi. Had we generated the design with the usual 3fi term, **ABC**, the main effects would only be aliased with three-factor interactions (3fi).
+	Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the main effects of **A**, **C** and **D**, which could be important, are each aliased with a 2fi (**A = CD**, **C = AD**, **D = AC**). Had we generated the design with the usual 3fi term, **ABC**, the main effects would only be aliased with three-factor interactions (3fi).
 
 	.. youtube:: https://www.youtube.com/watch?v=LaWQyZxl2do&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=46
 
@@ -122,11 +122,11 @@ Generators: to determine confounding due to blocking
 
 .. _kg-block-generator:
 
-Generators are also great for determining the blocking pattern. Recall the case described earlier where we only had enough material to run two sets of 4 experiments to complete our :math:`2^3` full factorial. An unintended disturbance could have been introduced by running the first half-fraction on different materials to the second half-fraction. We :ref:`intentionally decided <DOE-Blocking-and-confounding>` to confound the two blocks of experiments with the 3-factor interaction, **ABC**. So if there is an effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, it will show up as a significant coefficient for :math:`b_{ABC}`.
+Generators are also great for determining the blocking pattern. Consider the case, worked in the :ref:`section on blocking <DOE-Blocking-and-confounding>`, where there is only enough material to run two sets of 4 experiments to complete a :math:`2^3` full factorial. Each set of 4 runs is called a block. An unintended disturbance could be introduced by running the first half-fraction on different materials to the second half-fraction. That section shows why the two blocks of experiments are intentionally confounded with the 3-factor interaction, **ABC**. So if there is an effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, it will show up as a significant coefficient for :math:`b_{ABC}`.
 
 .. _kg-block-on-highest:
 
-So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a :math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the complementary half-fraction. You should always confound your block effect on the highest possible interaction term. Then block 1 runs will have that highest interaction factor with all positive signs, and block 2 will have all negative signs for that interaction factor.
+So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a :math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the complementary half-fraction. With two blocks, confound the block effect with the highest-order interaction. Then block 1 runs will have that highest interaction factor with all negative signs, and block 2 will have all positive signs for that interaction factor, as in the :ref:`blocking example <DOE-Blocking-and-confounding>`. With more than two blocks the products of the block generators are confounded with blocks too, so the choice needs more care, as the next subsection shows.
 
 Here are the block generators you can use when splitting a :math:`2^k` factorial in 2 blocks:
 
@@ -135,11 +135,11 @@ Here are the block generators you can use when splitting a :math:`2^k` factorial
 +-----------+-----------------+-------------------------------+-------------------------------+
 | :math:`k` | Design          | Block 1 defining relation     | Block 2 defining relation     |
 +===========+=================+===============================+===============================+
-| 3         | :math:`2^{3-1}` | **I=ABC**                     | **I=-ABC**                    |
+| 3         | :math:`2^{3-1}` | **I=-ABC**                    | **I=ABC**                     |
 +-----------+-----------------+-------------------------------+-------------------------------+
-| 4         | :math:`2^{4-1}` | **I=ABCD**                    | **I=-ABCD**                   |
+| 4         | :math:`2^{4-1}` | **I=-ABCD**                   | **I=ABCD**                    |
 +-----------+-----------------+-------------------------------+-------------------------------+
-| 5         | :math:`2^{5-1}` | **I=ABCDE**                   | **I=-ABCDE**                  |
+| 5         | :math:`2^{5-1}` | **I=-ABCDE**                  | **I=ABCDE**                   |
 +-----------+-----------------+-------------------------------+-------------------------------+
 
 

@@ -35,7 +35,7 @@ Pareto plot
 
 A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients are established by visual judgement -- establishing a visual cutoff by contrasting the small coefficients to the larger ones.
 
-The example below is from a :math:`2^4` full factorial (four factors, sixteen runs) where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen effects.
+The example below is from a :math:`2^4` full factorial (four factors, sixteen runs) where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the intercept excluded.
 
 .. code-block:: python
 
@@ -62,17 +62,17 @@ The example below is from a :math:`2^4` full factorial (four factors, sixteen ru
 
 	X = np.column_stack([np.ones(16)] + list(terms.values()))
 	b = np.linalg.solve(X.T @ X, X.T @ y)   # X is orthogonal, so this is exact
-	effects = dict(zip(terms.keys(), b[1:]))  # drop the intercept
+	coefficients = dict(zip(terms.keys(), b[1:]))  # drop the intercept
 
-	# Pareto plot: absolute effects, largest bar at the top. Colour each bar by the
-	# sign of its effect, using the colourblind-safe Okabe-Ito pair: orange for a
-	# positive effect, blue for a negative one.
-	ordered = sorted(effects, key=lambda name: abs(effects[name]))
+	# Pareto plot: absolute coefficients, largest bar at the top. Colour each bar by the
+	# sign of its coefficient, using the colourblind-safe Okabe-Ito pair: orange for a
+	# positive coefficient, blue for a negative one.
+	ordered = sorted(coefficients, key=lambda name: abs(coefficients[name]))
 	orange, blue = "#E69F00", "#0072B2"
-	colours = [orange if effects[name] > 0 else blue for name in ordered]
-	fig = go.Figure(go.Bar(x=[abs(effects[name]) for name in ordered],
+	colours = [orange if coefficients[name] > 0 else blue for name in ordered]
+	fig = go.Figure(go.Bar(x=[abs(coefficients[name]) for name in ordered],
 	                       y=ordered, orientation="h", marker_color=colours))
-	fig.update_layout(xaxis_title_text="|effect|", yaxis_title_text="Term",
+	fig.update_layout(xaxis_title_text="|coefficient|", yaxis_title_text="Term",
 	                  showlegend=False)
 	fig.show()
 
@@ -122,15 +122,15 @@ The Pareto plot ranks the effects but leaves the cutoff to the eye. When the des
 
 The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the effects small enough (within :math:`2.5\, s_0`) to be plausibly noise, so that a few large, real effects cannot inflate it. The *margin of error* (ME) is the individual 95% cutoff: an effect whose magnitude exceeds the ME is significant on its own. The *simultaneous margin of error* (SME) allows for testing all :math:`m` effects at once. Its :math:`t`-value is taken at :math:`\gamma`, so that each noise effect stays below the SME with probability :math:`0.95^{1/m}`, and all :math:`m` of them together, were they independent, with probability 0.95. It is the stricter cutoff to use when scanning many effects at once. Lenth's rule sets the degrees of freedom for the :math:`t`-value to :math:`d = m/3`.
 
-Applying this to the :math:`2^4` example above, reusing the ``effects`` computed for the Pareto plot:
+Applying this to the :math:`2^4` example above, reusing the ``coefficients`` computed for the Pareto plot:
 
 .. code-block:: python
 
 	import numpy as np
 	from scipy import stats
 
-	coeffs = np.array(list(effects.values()))
-	m = len(coeffs)                                       # 15 effects
+	coeffs = np.array(list(coefficients.values()))
+	m = len(coeffs)                                       # 15 coefficients
 	abs_c = np.abs(coeffs)
 	s0 = 1.5 * np.median(abs_c)
 	pse = 1.5 * np.median(abs_c[abs_c < 2.5 * s0])
@@ -140,8 +140,8 @@ Applying this to the :math:`2^4` example above, reusing the ``effects`` computed
 	print(f"PSE = {pse:.2f}, ME = {ME:.2f}, SME = {SME:.2f}")
 	# PSE = 1.31, ME = 3.37, SME = 6.85
 
-	print(sorted((k for k in effects if abs(effects[k]) > ME),
-	             key=lambda k: -abs(effects[k])))
+	print(sorted((k for k in coefficients if abs(coefficients[k]) > ME),
+	             key=lambda k: -abs(coefficients[k])))
 	# ['A', 'AC', 'AD', 'D', 'C']
 
 The pseudo standard error is :math:`\text{PSE} = 1.31`, so the margin of error is :math:`\text{ME} = 3.37`. Five effects exceed it, **A**, **C**, **D**, **AC** and **AD**, exactly the five the eye picked from the Pareto plot. The simultaneous margin of error is :math:`\text{SME} = 6.85`: **A**, **D**, **AC** and **AD** clear even that stricter bar, while **C** (:math:`|c_C| = 4.9`) sits between the two margins, significant individually but not once we allow for having scanned all fifteen effects.
@@ -160,13 +160,13 @@ negative ones at the lower left. The half-normal plot folds those two ends into 
 
 	import plotly.graph_objects as go
 
-	ordered = sorted(effects, key=lambda k: abs(effects[k]))
-	absv = np.array([abs(effects[k]) for k in ordered])
+	ordered = sorted(coefficients, key=lambda k: abs(coefficients[k]))
+	absv = np.array([abs(coefficients[k]) for k in ordered])
 	quantiles = stats.halfnorm.ppf((np.arange(1, m + 1) - 0.5) / m)
 	fig = go.Figure(go.Scatter(x=quantiles, y=absv, mode="markers+text",
 	                           text=ordered, textposition="top left"))
 	fig.update_layout(xaxis_title_text="Half-normal quantile",
-	                  yaxis_title_text="|effect|", showlegend=False)
+	                  yaxis_title_text="|coefficient|", showlegend=False)
 	fig.show()
 
 Running the block draws the half-normal plot: the ten noise effects sit on a line through the origin, and **A**, **C**, **D**, **AC** and **AD** stand clear of it.
@@ -218,13 +218,13 @@ A factor can change the spread of the response and not only its average. This is
 
 .. _kg-degrees-of-freedom:
 
-If there are more experiments than parameters to be estimated, then we have extra degrees of freedom. Having degrees of freedom implies we can estimate the noise standard deviation, :math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each model coefficient, and then confidence intervals can be constructed for each main effect and interaction. And because the model matrix is orthogonal, the confidence interval for each effect is independent of the other. This is because the variance-covariance matrix of the estimates is :math:`\mathcal{V}\left(\mathbf{b}\right) = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and the off-diagonal elements in :math:`\mathbf{X}^T\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence interval for each coefficient is then :math:`b_i \pm c_t \sqrt{\mathcal{V}(b_i)}`.
+If there are more experiments than parameters to be estimated, then we have extra degrees of freedom. Having degrees of freedom implies we can estimate the noise standard deviation, :math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each model coefficient, and then confidence intervals can be constructed for each main effect and interaction. And because the columns of the model matrix are orthogonal, the estimate of each effect is uncorrelated with the others. This is because the variance-covariance matrix of the estimates is :math:`\mathcal{V}\left(\mathbf{b}\right) = \left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and the off-diagonal elements in :math:`\mathbf{X}^T\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence interval for each coefficient is then :math:`b_i \pm c_t \sqrt{\mathcal{V}(b_i)}`.
 
 .. _kg-standard-error:
 
 For an experiment with :math:`n` runs, and where we have coded our :math:`\mathbf{X}` matrix to contain :math:`-1` and :math:`+1` elements, and when the :math:`\mathbf{X}` matrix is orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \sqrt{\mathcal{V}\left(b_i\right)} = \sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`. Some examples:
 
-	*	A :math:`2^3` factorial where every combination has been repeated will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
+	*	A :math:`2^3` factorial in which every run has been replicated (each condition run twice) will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
 	*	.. _kg-center-point:
 
 		.. _kg-se-significance:
@@ -269,14 +269,14 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 			\end{bmatrix}
 			\begin{bmatrix} b_0 \\ b_A \\ b_B \\ b_{C} \\ b_{AB} \\ b_{AC} \\ b_{BC} \\ b_{ABC} \end{bmatrix} + \mathbf{e}
 
-		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs, so the noise variance is estimated as :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
+		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual degrees of freedom. Two of them come from the spread of the three center runs and estimate the noise variance. The third is the difference between the average of the center runs and the average of the eight factorial runs, which is a check for curvature. The model's residual variance, :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`, pools all three, so it estimates the noise variance only when there is no curvature; with curvature it is larger than the noise variance. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
 
 Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. For example,
 
 	.. math::
 
-		\text{Temperature effect}, b_T &= 11.5 \pm 0.707\\
-		\text{Catalyst effect}, b_K &= 1.1 \pm 0.707
+		\text{Temperature coefficient}, b_T &= 11.5 \pm 0.707\\
+		\text{Catalyst coefficient}, b_K &= 1.1 \pm 0.707
 
 Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \times 0.707 \leq \beta_T \leq 11.5 + c_t \times 0.707`, it is clear that at the 95% confidence level, the above representation shows the temperature effect is significant, while the catalyst effect is not (:math:`c_t \approx 2`).
 
@@ -332,6 +332,6 @@ Finally, we end this section on factorials by illustrating their efficiency. Con
 | So :math:`\mathcal{V}(b_T) = 2\sigma_y^2`.                               | And :math:`\mathcal{V}(b_T) = \sigma_y^2`.                                                                     |
 +--------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------+
 
-The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only two, so part of the variance reduction is simply the extra runs. The point is that those same four runs *also* estimate :math:`b_S` and the interaction :math:`b_{TS}` at no additional cost, whereas the COST approach cannot estimate the effect of interactions at all. Interactions are important, especially as systems approach optima that lie on ridges (see the contour plots earlier in this section for an example).
+The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only two, which accounts for the whole of this variance reduction. The point is that those same four runs *also* estimate :math:`b_S` to the same precision, and the interaction :math:`b_{TS}`, at no additional cost, whereas the COST approach cannot estimate the effect of interactions at all. To match that precision on both main effects, the COST approach needs six runs: each of its three conditions run twice. Interactions are important, especially as systems approach optima that lie on ridges (see the contour plots earlier in this section for an example).
 
 Factorial designs make each experimental observation work twice.

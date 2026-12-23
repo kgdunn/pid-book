@@ -15,7 +15,7 @@ In this section we learn how, and why, we should change more than one variable a
 
 	-	We can visually interpret these designs, and see where to run future experiments;
 
-	-	These designs require relatively few experiments; and
+	-	These designs require relatively few experiments per factor studied; and
 
 	-	They are often building blocks for more complex designs.
 

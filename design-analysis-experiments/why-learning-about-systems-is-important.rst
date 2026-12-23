@@ -52,7 +52,7 @@ You must intentionally change the system to perturb it, and then observe it.
 Another engineering example
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Here's a great example from the book by Box, Hunter and Hunter. Consider the negative-slope :ref:`relationship between pressure and yield <DOE-yield-pressure-impurity-correlation>`: as pressure increases, the yield drops. A line could be drawn through the points from the happenstance measurements, taken from the process at different times in the past. That line could be from a :ref:`least squares model <SECTION-least-squares-modelling>`. It is true that the observed pressure and yield are correlated, as that is exactly what a least squares model is intended for: to quantify correlation.
+Here's a great example from the book by Box, Hunter and Hunter. Consider the negative-slope :ref:`relationship between pressure and yield <DOE-yield-pressure-impurity-correlation>`: as pressure increases, the yield drops. A line could be drawn through the points from the happenstance measurements, taken from the process at different times in the past. That line could be from a :ref:`least squares model <SECTION-least-squares-modelling>`. It is true that the observed pressure and yield are correlated, and a least squares line describes that association.
 
 .. _kg-happenstance-data:
 
@@ -76,8 +76,8 @@ Another problem with using happenstance data is that they are not taken in rando
 
 .. Other factors are always affecting the system. The operator mistakenly adjusts the temperature set point to 480K instead of 470K. The conversion value at the end of the shift is 3% higher. This "experiment" of sorts enters the collection of anecdotes that operators and engineers like to tell each other, and soon it becomes "accepted" that temperature can be used to improve conversion. However, it might have been a lower impurity in the raw materials, the new pump that was installed the previous day, improved controller tuning by another team of engineers, or any other event(s).
 
-Designed experiments are the only way we can be sure that these correlated events are causal. You often hear people repeat the phrase that "correlation does not imply causality". That is true, but it is worth adding the other half: some observable association is usually present when there is a causal link, but the association on its own is not sufficient evidence of it. (The association need not be a linear correlation; a genuine causal effect can show near-zero linear correlation when the relationship is curved or when competing mechanisms offset each other.)
+A designed, randomized experiment is the most direct and reliable way to establish that such a correlation is causal. You often hear people repeat the phrase that "correlation does not imply causality". That is true, but it is worth adding the other half: some observable association is usually present when there is a causal link, but the association on its own is not sufficient evidence of it. (The association need not be a linear correlation; a genuine causal effect can show near-zero linear correlation when the relationship is curved or when competing mechanisms offset each other.)
 
 In summary, do not rely on anecdotal "evidence" from colleagues. Always question the system, and always try to perturb the system intentionally. In practice you won't always be allowed to move the system too drastically, so at the end of this chapter we will discuss :ref:`response surface methods <DOE-RSM>` and :ref:`evolutionary operation <DOE-EVOP>`, which can be implemented on-line in production processes.
 
-Experiments are the most efficient way to extract information about a system, that is, the most information in the fewest number of changes. So it is always worthwhile to experiment.
+Designed experiments are an efficient way to extract information about a system: much information from few changes. That is why an experiment is usually worth its cost.
