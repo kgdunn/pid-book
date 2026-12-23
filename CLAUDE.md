@@ -105,8 +105,8 @@ same edits do not have to be made again.
   the sample at which a curve crosses a threshold), and print it in the
   code with the value echoed in a comment, so the checker verifies it.
 - Explain a principle in general terms and keep case-specific numbers for
-  the results. "The early estimates scatter more widely than the final
-  scores" belongs in the explanation; "fourteen times more after four
+  the results. "The early estimates lie closer together than the final
+  scores" belongs in the explanation; "about 0.4 of their spread after four
   samples" does not.
 - Use bullets for a sequence of steps or a set of parallel facts, and do
   not dive into detail inside them.

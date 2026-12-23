@@ -18,13 +18,15 @@ and the contribution plots, which are used here without being explained again. I
 out which batches were unusual without knowing; here the fault is known, so each diagnosis can
 be checked against it.
 
-Styrene-butadiene rubber (SBR) is made by emulsion polymerization in a batch reactor. Six
+Styrene-butadiene rubber (SBR) is made here by emulsion polymerization in a semi-batch reactor:
+the monomers are fed during the run. Six
 trajectories of the reactor are used here: the reactor, cooling-water and jacket temperatures, the
 latex density, the conversion, and the energy released.
 
 Five quality attributes of the latex are measured at the end: composition, particle size, branching,
-cross-linking and polydispersity. Branching and cross-linking are one measurement in two units, in a
-fixed ratio, so the quality block carries four independent attributes rather than five.
+cross-linking and polydispersity. Branching and cross-linking are different properties of the
+polymer, but in these batches they move together almost exactly (their ratio stays between 3.877 and
+3.878), so the quality block carries four independent attributes rather than five.
 
 The 53 batches were simulated from a first-principles model of the reactor (Nomikos and
 MacGregor, 1994; Nomikos, 1995), so the fault is known. Batch 37 received 30% more organic
@@ -51,6 +53,10 @@ Three of its nine trajectories, the two feed flow rates and the feed temperature
 noise the simulation adds and nothing that differs between batches. Scaled to unit variance they
 would weigh as much as the informative ones, so the model uses the six trajectories of the reactor
 itself, which ``load_sbr`` reads from the workbook.
+
+Two numberings of the samples appear on this page. An onset, an alarm and "after :math:`k` samples"
+count the samples from one; the horizontal axis of an overlay, departure or forecast figure numbers
+them from zero, so an onset reported as 104 sits at 103 on such an axis.
 
 .. code-block:: python
 
@@ -119,8 +125,10 @@ itself, which ``load_sbr`` reads from the workbook.
 The overlay already shows both faults: batch 37 from the start, in the conversion, and
 batch 34 from about sample 100, in the two service temperatures (cooling water and jacket)
 and the energy released.
-Neither shows in the reactor temperature, which is held within a narrow range in every
-batch.
+Neither is visible in the reactor temperature at this scale: after the start-up transient it is
+held within a few hundredths of a degree in every batch. The departure analysis
+:ref:`below <APPS_batch_case_sbr_departure>` shows that batch 34's does dip briefly just after
+sample 100.
 
 The batch PLS model
 ~~~~~~~~~~~~~~~~~~~
@@ -209,14 +217,14 @@ The first component explains 65.3% of the variance in the quality block and the 
 	:ref:`below <APPS_batch_case_sbr_online_prediction>` to show the prediction while the
 	batch runs.
 
-What the plot cannot show is that both faulty batches are inside this fit. Each is extreme
-along a component that its own deviation helped to define, which is why the fault lands in
-the scores and leaves so little in the residual, and why the two largest values of
-:math:`T^2` (:ref:`Hotelling's statistic <LVM-Hotellings-T2>`) belong to two of the smallest
-residuals. The 95% limits inherit the same circularity, since they are computed from the 53
-batches that include the two faults being judged. The ellipse and the :math:`T^2` limit drawn here
-are therefore the ones for the batches a model was fitted to (:ref:`which observations a limit
-judges <LVM-Hotellings-T2-judged-rows>`).
+What the plot cannot show is that both faulty batches are inside this fit. Each is extreme along a
+component that its own deviation helped to define, which is why the fault lands in the scores and
+leaves so little in the residual, and why the two largest values of :math:`T^2` (:ref:`Hotelling's
+statistic <LVM-Hotellings-T2>`) belong to the smallest residual of the 53 (batch 37) and to one in
+the lowest quarter (batch 34). The 95% limits inherit the same circularity, since they are computed
+from the 53 batches that include the two faults being judged. The ellipse and the :math:`T^2` limit
+drawn here are therefore the ones for the batches a model was fitted to (:ref:`which observations a
+limit judges <LVM-Hotellings-T2-judged-rows>`).
 
 The SPE answers the other question about a batch, how far it sits away from the components.
 Drawing it against :math:`T^2` puts both questions in one figure, each axis carrying its own
@@ -268,8 +276,9 @@ Drawing it against :math:`T^2` puts both questions in one figure, each axis carr
 A 95% limit is crossed by about three of 53 batches when nothing is wrong, so the three the SPE
 flags are what the limit allows, not evidence of a fault.
 
-The figure cannot show why the two known faults are not among them. The SPE sums the residuals of
-all 1200 cells of a batch after the components have taken their share. A deviation along a component
+The figure cannot show why the two known faults are not among them. The SPE is the root of the sum
+of the squared residuals of all 1200 cells of a batch, taken after the components have removed what
+they explain. A deviation along a component
 is absorbed by the scores, and a deviation confined to a few cells is small against a sum over 1200.
 
 The scores say a batch moved in a direction the model knows; the SPE, that it moved in one the model
@@ -341,8 +350,8 @@ The weights say what a score means:
 * a low :math:`t_1` is a below-average latex density and conversion throughout the batch;
 * a high :math:`t_2` is cooling-water and jacket temperatures above their average
   trajectories over the second half, with the energy released, the latex density and the
-  conversion below theirs, and the reactor temperature carrying weights that change sign from
-  sample to sample, so the component says nothing consistent about it.
+  conversion below theirs, and the reactor temperature carrying weights that alternate in sign over
+  the batch, the largest of them a negative stretch just after sample 100.
 
 A component says these tags move together, not which of them drives the others. Those are
 predictions about batches 37 and 34 respectively, and the contribution plots test them.
@@ -387,7 +396,7 @@ Batch 37: the fault from the start
 	density carry the contribution, and every part of the batch contributes.
 
 As in the :ref:`first case study <APPS_batch_case_dupont>`, the contribution vector has one
-entry per (tag, time) cell, here :math:`K = 6` tags by :math:`J = 200` time samples, and
+entry per (tag, time) cell, here :math:`J = 6` tags by :math:`K = 200` time samples, and
 summing it per tag or per sample says which trajectory and which part of the batch the score
 came from.
 
@@ -440,7 +449,7 @@ The code below answers that for batches 34 and 37. Each tag becomes a :math:`z` 
 sample: a distance from a centre, divided by a spread, both taken from the 51 batches with no known
 fault. Two versions are shown:
 
-* classical: centred on the mean of those 51 at that sample, divided by their standard   deviation;
+* classical: centred on the mean of those 51 at that sample, divided by their standard deviation;
 * robustified: centred on their median, divided by their median absolute deviation, scaled to
   agree with the standard deviation on normally distributed values, then :ref:`EWMA-smoothed
   <monitoring_EWMA>`.
@@ -448,8 +457,9 @@ fault. Two versions are shown:
 A tag has left the band when its :math:`z` value stays beyond plus or minus two for 20 samples in a
 row, a tenth of the batch.
 
-Twenty samples is longer than the reactor temperature ever stays outside the band in a normal
-batch, but not longer than the other tags do: the latex density and the conversion of a normal
+Twenty samples is longer than the reactor temperature (9 samples) or the energy released (18) ever
+stays outside the band in a normal batch, but not longer than the other four tags do: the latex
+density and the conversion of a normal
 batch can stay outside it for 50 samples or more. A sustained departure therefore says where
 to look, not that there is a fault.
 
@@ -480,8 +490,8 @@ to look, not that there is a fault.
 	        # i+run-1 lie outside the band. "valid" keeps only the windows that fit
 	        # entirely inside the batch, so entry i starts at sample i. A window summing
 	        # to `run` is an unbroken stretch, and argmax finds the first True, which is
-	        # the sample the stretch starts at. The +1 counts samples from one, as the
-	        # rest of the page does. Without a True, argmax returns 0, so test `any()`
+	        # the sample the stretch starts at. The +1 counts samples from one, as every
+	        # onset and alarm on the page does. Without a True, argmax returns 0, so test `any()`
 	        # first and report None instead.
 	        runs = np.convolve(outside[:, j], np.ones(run, dtype=int), mode="valid") == run
 	        onset[tag] = int(runs.argmax()) + 1 if runs.any() else None
@@ -521,6 +531,11 @@ to look, not that there is a fault.
 	       for j, tag in enumerate(sbr.trajectory_tags)})
 	# longest run outside the band with no fault: {'ReactorTemp': 9, 'CoolingTemp': 36,
 	# 'JacketTemp': 37, 'LatexDensity': 51, 'Conversion': 72, 'EnergyReleased': 18}
+	# batch 34's reactor temperature as the impurity enters: a dip too short for the rule
+	dip = z[34][95:125, 0]
+	print(f"batch 34, reactor temperature: lowest z {dip.min():.1f} at sample"
+	      f" {95 + int(dip.argmin()) + 1}, below -2 for {longest_run(dip < -2)} samples in a row")
+	# batch 34, reactor temperature: lowest z -4.0 at sample 106, below -2 for 9 samples in a row
 	print("run lengths giving the same onsets:",
 	      [run for run in (15, 20, 25, 30, 40)
 	       if all(sustained_departure(z[b], run=run) == sustained_departure(z[b])
@@ -552,6 +567,8 @@ to look, not that there is a fault.
 	fig.update_layout(title=title, height=420)
 	fig.show()
 
+.. _APPS_batch_case_sbr_departure:
+
 .. figure:: ../figures/batch/batch-case-sbr-departure.png
 	:source: batch/batch-case-sbr-figures.py
 	:alt: Twelve small panels, one per tag for batch 37 in the top row and batch 34 in the bottom row, each with a solid robust distance and a dashed standard-deviation distance from the other batches and the band between plus and minus two shaded; batch 37 falls below the band in latex density and conversion early, and batch 34 rises above it in the two service temperatures and falls below it in the energy released at about sample 100, then in latex density and conversion later.
@@ -566,11 +583,13 @@ to look, not that there is a fault.
 
 Batch 37 leaves the band in the conversion and latex density within the first 20 samples and
 stays out. Batch 34 leaves it midway, first in the two service temperatures and the energy
-released, then some 20 samples later in the conversion and latex density. The robust distance
-moves batch 34's onsets by two to five samples, and for batch 37 it also puts the
-cooling-water and jacket temperatures outside the band from the first sample, where the
-standard-deviation distance never holds them there long enough to count. This demonstrates the
-added value of robust methods.
+released, then some 20 samples later in the conversion and latex density. Its reactor temperature
+leaves the band first, falling to 4.0 standard deviations below the other batches at sample 106,
+but returns after nine samples, too few for the 20-sample rule to list it.
+
+The robust, smoothed distance puts batch 34's onsets two to five samples later, and for batch 37
+it also puts the cooling-water and jacket temperatures outside the band from the first sample,
+where the standard-deviation distance never holds them there long enough to count.
 
 One fault, two places in the score plot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -642,7 +661,9 @@ before the laboratory did.
 	    fig = model.predictions_vs_observed_plot(quality, variable=variable)
 	    fig.add_annotation(xref="paper", yref="paper", x=0.02, y=0.98,
 	                       showarrow=False, align="left",
-	                       text=f"RMSEP {error:.3g} ({error / sd[variable]:.2f} sd)"
+	                       text=f"RMSEE {rmsee[variable]:.3g}"
+	                            f" ({rmsee[variable] / sd[variable]:.2f} sd)"
+	                            f"<br>RMSEP {error:.3g} ({error / sd[variable]:.2f} sd)"
 	                            f"<br>Q² {q2[variable]:.3f}")
 	    lo, hi = quality[variable].min(), quality[variable].max()
 	    half = 2 * rmsep[variable]
@@ -737,21 +758,25 @@ branching, cross-linking and polydispersity, and a model that never saw it predi
 on all three. Either batch would have been flagged from the trajectories alone, before the
 laboratory results arrived.
 
-Batch 34 is the interesting one, because one attribute does not follow.
+Batch 34 is the interesting one, because two attributes do not follow.
 
-==============  ====================  =======================
-Attribute       Measured rank, of 53  Held-out predicted rank
-==============  ====================  =======================
-Composition     5                     26
-Particle size   1                     1
-Polydispersity  17                    2
-==============  ====================  =======================
+===========================  ====================  =======================
+Attribute                    Measured rank, of 53  Held-out predicted rank
+===========================  ====================  =======================
+Composition                  5                     26
+Particle size                1                     1
+Branching and cross-linking  4                     2
+Polydispersity               17                    2
+===========================  ====================  =======================
 
 Where batch 34 sits among the 53, rank 1 the lowest value, measured and as predicted by a
-model fitted on the other 52. Branching and cross-linking are left out: they are one
-measurement in two units, so they repeat the particle-size row exactly.
+model fitted on the other 52. Branching and cross-linking share a row because their ranks are
+identical in these batches.
 
-Composition is the exception, and the reason is in the scores rather than in the fault. Batch
+Polydispersity is one exception: the model, which never saw batch 34, predicts it second lowest of
+the 53, and it was measured 17th.
+
+Composition is the other, and the reason is in the scores rather than in the fault. Batch
 34's two scores move its composition in opposite directions, :math:`t_1` by 1.4 standard
 deviations down and :math:`t_2` by 1.0 up, so the prediction lands mid-pack while the
 measurement sits near the bottom. A component's share of the quality block says how much it
@@ -846,13 +871,14 @@ The particle size is the one attribute that does not settle early. Its error hov
 standard deviation through the first half of the batch and stays below it only from sample 125,
 where the :ref:`fit of every (tag, time) cell <APPS_batch_case_sbr_r2>` also placed the information.
 
-Nomikos and MacGregor (1995) give the reason: particle size is set largely by the seed particles
-charged before the batch starts, which the trajectories do not record. It was the attribute their
-model explained least.
+Nomikos and MacGregor, in their multi-way PLS paper of 1995, give the reason: particle size is set
+largely by the seed particles charged before the batch starts, which the trajectories do not record.
+It was the attribute their model explained least.
 
 Kourti, Nomikos and MacGregor (1995) set out how such a block of before-the-batch measurements
 enters the model beside the trajectories. The :ref:`third case study <APPS_batch_case_fmc>` does
-that with two of them.
+that with the chemistry of the charge, and adds a second block, the operating conditions, that is
+mostly read from the trajectories.
 
 Two batches show what the curves summarise, both for the particle size: batch 4, nearest the average
 quality, and batch 34, whose particle size is the lowest of the 53.
@@ -879,6 +905,7 @@ the model was fitted to.
 	                             line=dict(width=0), name="one prediction error"))
 	    fig.add_trace(go.Scatter(x=trace.time[4:], y=evolving.iloc[4:],
 	                             name="prediction so far", line=dict(color=colour)))
+	    fig.add_hline(y=quality["ParticleSize"].mean(), line_dash="dot", line_color=GREY)
 	    fig.add_hline(y=model.predictions_.loc[batch_id, "ParticleSize"],
 	                  line_dash="dash", line_color=GREY,
 	                  annotation_text="final prediction")
@@ -934,8 +961,9 @@ The band is widest in the middle of the batch, at sample 103, and narrowest at t
 units.
 
 While a prediction sits inside the band it says only that the batch looks average. Batch 34's
-leaves the band at sample 107, seven samples after the impurity enters. The SPE chart flagged the
-same batch at 105.
+leaves the band at sample 107, seven samples after the impurity enters. The SPE chart of the
+:ref:`on-line section <APPS_batch_case_sbr_online>` below, on a model that has never seen batch 34,
+flags it at 105.
 
 Batch 4 is already at the average, so its prediction is close to right from the tenth sample and
 moves little after it. Batch 34 starts in the same place and leaves it between samples 100 and 150,
@@ -965,8 +993,8 @@ The :math:`T^2` limit is the same at every sample, depending only on the number 
 components and of reference batches, and it assumes the score estimates of the reference
 batches at each sample are normally distributed. What changes is the spread of the score
 estimates. A score estimated from the first few samples uses only a few cells of the unfolded
-row, and across the reference batches such estimates scatter far more widely than the final
-scores.
+row. Trimmed score regression then pulls the estimate toward the average batch, so across the
+reference batches the early estimates lie much closer together than the final scores do.
 
 :math:`T^2` at each sample is therefore computed against the covariance of the reference
 estimates at that same sample, which the monitor stores. Nomikos and MacGregor, in their
@@ -999,10 +1027,20 @@ mean does vary.
 	                             name=f"t{a + 1}", line=dict(color=colour)))
 	fig.add_hline(y=1.0, line_dash="dash", line_color=GREY,
 	              annotation_text="spread of the final scores")
+	fig.add_hline(y=0.5, line_dash="dot", line_color=GREY,
+	              annotation_text="half the final spread")
 	fig.update_layout(xaxis_title="Samples observed",
 	                  yaxis_title="Spread relative to the final scores",
 	                  yaxis_type="log", height=380)
 	fig.show()
+	for k in (1, 4, 50):
+	    print(f"after {k} samples: t1 {spread[k - 1, 0]:.2f}, t2 {spread[k - 1, 1]:.2f}"
+	          " of the final spread")
+	# after 1 samples: t1 0.28, t2 0.24 of the final spread
+	# after 4 samples: t1 0.41, t2 0.39 of the final spread
+	# after 50 samples: t1 0.86, t2 0.52 of the final spread
+	print(f"largest over the batch: {spread.max():.2f}")
+	# largest over the batch: 1.00
 
 .. figure:: ../figures/batch/batch-case-sbr-score-spread.png
 	:source: batch/batch-case-sbr-figures.py
@@ -1069,6 +1107,16 @@ limit, the same kind of rule the departure analysis used.
 	print("  longest SPE alarm run in a reference batch:",
 	      max(longest_run(r.spe_alarm) for r in traced), "samples")
 	#   longest SPE alarm run in a reference batch: 15 samples
+	print("  with any SPE value above the limit:",
+	      sum(bool(r.spe_alarm.any()) for r in traced), "of 51")
+	#   with any SPE value above the limit: 15 of 51
+	# The reference batches are rows the model was fitted to, and the limit above is the
+	# wider one for new batches. Judged by the limit for fitted rows:
+	fitted_limit = reference.hotellings_t2_limit(conf_level=0.99, judged_rows="fitted")
+	print(f"  T2 limit for fitted rows {fitted_limit:.1f}: a three-sample run above it in",
+	      sum(first_sustained(np.asarray(r.hotellings_t2) > fitted_limit) is not None
+	          for r in traced), "of 51")
+	#   T2 limit for fitted rows 8.6: a three-sample run above it in 4 of 51
 	print("batch 34: above the SPE limit for",
 	      int(monitor.monitor(trajectories[34]).spe_alarm[104:].sum()),
 	      "of its last 96 samples; batch 37: longest T2 alarm run",
@@ -1116,11 +1164,19 @@ limit, the same kind of rule the departure analysis used.
 	enters at sample 100 (dotted vertical) and the first sustained alarm is after 105
 	samples. Right: the share of the squared residual per tag at that alarm sample.
 
-Batch 37 raises both alarms and batch 34 only the SPE, each with most of the batch still to run.
+Batch 37 raises both alarms within its first 23 samples. Batch 34 raises the SPE alarm after 105
+samples, five after the impurity enters and with 95 still to run; its :math:`T^2` alarm follows
+only after 190.
 
-The SPE limit does not hold on this reference set: thirteen of the fifty-one normal batches raise
-a sustained alarm on it, against one on :math:`T^2`. Both statistics are autocorrelated, so
-crossings arrive in runs rather than singly.
+The SPE limit holds sample by sample: 1.13% of the reference values are above the 99% limit. A
+batch gives it 200 chances, though, and thirteen of the fifty-one normal batches raise a sustained
+alarm somewhere. Both statistics are autocorrelated, so crossings arrive in runs rather than
+singly, and the three-in-a-row rule removes only two of the fifteen batches with any crossing.
+
+On :math:`T^2` one reference batch raises a sustained alarm. That count uses the limit for new
+batches, 10.5, although the reference batches are rows the model was fitted to; against the
+narrower limit for fitted rows, 8.6 (:ref:`which observations a limit judges
+<LVM-Hotellings-T2-judged-rows>`), it is four of the fifty-one.
 
 Three ways to make the limit harder to trip by chance. Pooling it over five neighbouring samples
 does not help, leaving all thirteen. The cumulative SPE leaves two and a 99.9% limit none, and
@@ -1165,13 +1221,16 @@ Early in a batch every fault looks like the second kind, because the model canno
 batch along its components. That is why batch 37's SPE crosses at 15, before its :math:`T^2` at
 23.
 
-The contribution shares name which tags stopped fitting, not what happened in the reactor: the
-departure analysis puts the onsets in the two service temperatures, while the reactor temperature
-is simply the tag the model explains least.
+The contribution shares name the tags that first stopped fitting. The reactor temperature leads
+because it dipped 4.0 standard deviations below the normal batches as the impurity entered, ahead
+of the cooling-water and jacket temperatures, which then stay displaced. That order is consistent
+with a slowing reaction and a temperature controller answering it. The dip lasts nine samples,
+which is why the 20-sample rule of the :ref:`departure analysis <APPS_batch_case_sbr_departure>`
+does not list the reactor temperature, and why its share falls from 41% to 12% four samples later.
 
-The same score estimate that predicts the quality also predicts the rest of the
-trajectories, as the model's reconstruction :math:`\hat{\boldsymbol{\tau}} \mathbf{P}^{T}`
-read off for the samples not yet seen (Wold and co-workers, 2009, Eq. 4). García-Muñoz,
+The same score estimate that predicts the quality also predicts the rest of the trajectories, as the
+model's reconstruction :math:`\hat{\mathbf{t}}' \mathbf{P}'`, the estimated scores times the
+loadings, read off for the samples not yet seen (Wold and co-workers, 2009, Eq. 4). García-Muñoz,
 Kourti and MacGregor (2004) show it to be an adaptive time-series forecast, built on how the
 variables co-vary over the whole batch rather than on the trend so far.
 
@@ -1231,7 +1290,8 @@ against the zero line.
 	panel = forecast_panel(34, "CoolingTemp", (60, 115), ORANGE)
 	panel.add_vline(x=100, line_dash="dash", line_color=ORANGE).show()
 	for batch_id, tag, k in ((37, "Conversion", 30), (37, "Conversion", 60),
-	                         (34, "CoolingTemp", 60), (34, "CoolingTemp", 115)):
+	                         (34, "CoolingTemp", 60), (34, "CoolingTemp", 115),
+	                         (34, "CoolingTemp", 160)):
 	    forecast = z_form(reference.predict_online(trajectories[batch_id],
 	                                               upto_k=k).forecast)[tag].iloc[k:]
 	    print(f"batch {batch_id}, {tag}, from sample {k} onwards:"
@@ -1241,6 +1301,7 @@ against the zero line.
 	# batch 37, Conversion, from sample 60 onwards: forecast mean -3.62 sd, actual -4.82 sd
 	# batch 34, CoolingTemp, from sample 60 onwards: forecast mean 0.01 sd, actual 2.36 sd
 	# batch 34, CoolingTemp, from sample 115 onwards: forecast mean 0.36 sd, actual 3.30 sd
+	# batch 34, CoolingTemp, from sample 160 onwards: forecast mean 0.77 sd, actual 2.51 sd
 
 .. figure:: ../figures/batch/batch-case-sbr-forecast.png
 	:source: batch/batch-case-sbr-figures.py
@@ -1263,8 +1324,10 @@ against the zero line.
 	later one, with more of the batch behind it, lies closer to it.
 
 A fault along the model's components can be forecast; one off them can only be flagged. Batch
-37's two forecasts run in the right direction, the later one closer, while batch 34's stay on
-the average batch.
+37's two forecasts run in the right direction, the later one closer. Batch 34's forecast from
+sample 60 is made before the impurity enters, so it can only be the average batch; the one from
+sample 115, with 15 samples of the fault behind it, stays near the average as well, and so does
+one made from sample 160 (0.77 against 2.51 standard deviations).
 
 Every number here comes from the reference set, easy to choose because the simulation says
 which batches are faulty. On plant data those batches are the first thing to get right, and

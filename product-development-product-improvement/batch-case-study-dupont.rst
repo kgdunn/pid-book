@@ -29,9 +29,11 @@ Ten trajectories are recorded per batch: three reactor temperatures, three press
 rates, and two temperatures of the heating medium, which the tag names split into a heating and a
 cooling one.
 
-These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches,
-aligned to 100 time intervals by the original authors and supplied scaled. The time column is
-identical in every batch, so a batch that ran fast or slow leaves no trace in these ten tags.
+These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches of
+100 time intervals, supplied scaled. The process is well automated, so the original authors only
+discarded a few observations before the start and after the end of each batch, and warped no time
+axis. Every batch has the same length, and a step that came early or late remains visible in the
+trajectories.
 
 From the laboratory records, batches 40, 41, 42, 50, 51, 53, 54 and 55 were well outside the
 quality limit, and batches 38, 45, 46, 49 and 52 above or close to it. The models never use
@@ -42,9 +44,13 @@ The data
 ~~~~~~~~
 
 The `polymerization dataset <https://openmv.net/info/polymerization>`_ is one table of 5500
-rows, one per aligned sample, with a batch identifier and a time index. ``load_dupont``, in
+rows, one per sample, with a batch identifier and a time index. ``load_dupont``, in
 the `process_improve <https://github.com/kgdunn/process-improve>`_ package, downloads it and
 splits it into one data frame per batch, 100 samples by 10 tags.
+
+Samples are numbered from 0 on this page, as the rows of those data frames are. The time column of
+the file and the source papers number the same samples from 1, so sample 56 on this page is time
+period 57 there.
 
 .. code-block:: python
 
@@ -62,7 +68,7 @@ splits it into one data frame per batch, 100 samples by 10 tags.
 	# 'Flow-1', 'TempH-1', 'TempC-1', 'Press-2', 'Press-3', 'Flow-2']
 
 Plotting one tag for every batch, a few of them in colour, is the first check. The
-trajectories overlay well, confirming the alignment, and a few batches are visibly unusual
+trajectories overlay well with no alignment applied, and a few batches are visibly unusual
 in the cooling-medium temperature ``TempC-1`` and in ``Press-1``, while the two flow rates
 are noisy in every batch.
 
@@ -84,7 +90,7 @@ are noisy in every batch.
 	        fig.add_trace(go.Scatter(y=batches[batch_id][tag], mode="lines",
 	                                 name=f"batch {batch_id}",
 	                                 line=dict(color=colour, width=3)))
-	    fig.update_layout(title=tag, xaxis_title="Sample [aligned time]", height=320)
+	    fig.update_layout(title=tag, xaxis_title="Sample", height=320)
 	    return fig
 
 	for tag in ("TempC-1", "Press-1", "Flow-1", "TempR-1"):
@@ -121,11 +127,11 @@ the recipe they all follow, which is known before any model is fitted.
 Model A, our first of three, uses two components to explore the dataset. It is fitted on all 55
 batches, to see which of them stand out.
 
-The alternative, observation-wise unfolding, has one row per time sample and one column per
-tag, so its components describe the shape of the trajectories rather than the differences
-between batches. Comparing batches then needs a second model of its scores (Wold and
-co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor,
-1999). It suits trajectories varied on purpose, as in a designed experiment.
+The alternative, observation-wise unfolding, has one row per sample of every batch (5500 rows here)
+and one column per tag, so its components describe the shape of the trajectories rather than the
+differences between batches. Comparing batches then needs a second model of its scores (Wold and
+co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor, 1999).
+It suits trajectories varied on purpose, as in a designed experiment.
 
 .. code-block:: python
 
@@ -227,7 +233,8 @@ one figure, each 95% limit dividing it into quadrants.
 	53, 54 and 55 (aqua) are the other way round. Colour marks which of the two limits the
 	batch exceeds.
 
-Batches 49 and 51 sit in the upper left: ordinary along the two components, extreme away from them.
+Batches 49 and 51 sit in the upper left: inside the :math:`T^2` limit, extreme away from the
+components.
 That is a break in the correlation structure, not a large deviation along it.
 
 The other five of the last six sit in the lower right, extreme along the components with ordinary
@@ -267,7 +274,7 @@ per tag.
 	by_time = spe_share.loc[49].groupby(level="sequence").sum()
 	fig = go.Figure(go.Bar(x=by_time.index, y=by_time.values, marker_color=BLUE))
 	fig.update_layout(title="Batch 49: share of the squared SPE per time sample",
-	                  xaxis_title="Sample [aligned time]",
+	                  xaxis_title="Sample",
 	                  yaxis_title="Share of the squared SPE [%]", height=320)
 	fig.show()
 	print("share per tag [%]:",
@@ -284,14 +291,14 @@ per tag.
 
 .. figure:: ../figures/batch/batch-case-dupont-batch-49-spe-contributions.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the shares summed per sample, a single narrow peak between samples 55 and 65.
+	:alt: Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the shares summed per sample, a single narrow peak between samples 56 and 65.
 	:width: 800px
 	:scale: 80
 	:align: center
 
 	Top: the share of the squared SPE of batch 49 carried by each (tag, time) cell. Middle: the
 	same shares summed per tag. Bottom: summed per sample. The residual is concentrated in a
-	single window, samples 55 to 65, and in the heating- and cooling-medium temperatures,
+	single window, samples 56 to 65, and in the heating- and cooling-medium temperatures,
 	``Press-2``, ``Press-3`` and ``Flow-2``.
 
 ``Flow-1`` carries almost none of the residual. It belongs to the two medium temperatures,
@@ -330,9 +337,21 @@ inside the limit.
 	      f" at {int(np.median([zero[b] for b in zero if b not in (49, 54)]))} in the others")
 	# Flow-2 reaches zero at 66 in batch 49, at 62 in batch 54, at 62 in the others
 
+	def straightness(batch):
+	    """Largest second difference over samples 56 to 65, as a multiple of the tag's
+	    median second difference over samples 5 to 50; the largest over the ten tags. Zero
+	    is a straight line."""
+	    bend = batch.diff().diff().abs()
+	    return float((bend.loc[58:65].max() / bend.loc[5:50].median()).max())
+
+	bends = pd.Series({b: straightness(batch) for b, batch in batches.items()}).sort_values()
+	print(f"batch {bends.index[0]}: {bends.iloc[0]:.2f} times its usual second difference;"
+	      f" the next lowest batch: {bends.iloc[1]:.0f} times")
+	# batch 49: 0.13 times its usual second difference; the next lowest batch: 53 times
+
 .. figure:: ../figures/batch/batch-case-dupont-batch-49-raw.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches hold a plateau until about sample 61 and then fall steeply, while batch 49 leaves the plateau at sample 56 and falls gradually; batch 54 stays with the others. Dashed rules mark samples 56 and 65.
+	:alt: Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches hold a plateau until about sample 61 and then fall steeply, while the record of batch 49 leaves the plateau at sample 56 and runs in a straight line to sample 65; batch 54 stays with the others. Dashed rules mark samples 56 and 65.
 	:width: 900px
 	:scale: 80
 	:align: center
@@ -340,20 +359,23 @@ inside the limit.
 	The four tags carrying most of batch 49's residual, over samples 40 to 80: all 55 batches
 	(grey) with batch 49 (orange) and batch 54 (aqua), and dashed rules at the window holding
 	80% of batch 49's squared SPE. The other batches hold their plateau to sample 60 or 61 and
-	then turn down sharply; batch 49 leaves at 56 and descends gradually, and its second feed
-	takes until sample 66 to reach zero where the others stop at 62. The same early, slower
-	transition in two temperatures, a pressure and a feed is one event, not four. Batch 54
+	then turn down sharply; the record of batch 49 leaves at 56 and runs in a straight line to
+	sample 65 in each of the four tags. Batch 54
 	leaves the plateau with the others and reaches zero flow with them, and departs only after
 	sample 65, outside the window.
 
 The ``Flow-2`` share needs a qualifier. Most of it comes from samples 62 to 65, where every other
-batch has already reached zero flow and batch 49 alone has not. Batch 49 therefore sets the spread
-of those four columns by itself, and its scaled value there is the same whatever the raw deviation
-was.
+batch has already reached zero flow and the record of batch 49 alone has not. Batch 49 therefore
+sets the spread of those four columns by itself, and its scaled value there is the same whatever the
+raw deviation was.
 
-The share says its feed stopped a few samples late, not that the deviation was large. Nomikos (1996)
-attributes the disturbance to a failure in the heating system, and Wold and co-workers (2009) reach
-the same event from a different model.
+Over samples 56 to 65 the record of batch 49 is a straight line in every one of the ten tags,
+``Flow-1`` included, which is what a gap in the record bridged by linear interpolation would look
+like. The contributions therefore locate the window in which the logged values of batch 49 do not
+follow the other batches; they do not show how the reactor moved inside it.
+
+Nomikos (1996) attributes the disturbance over these samples to a failure in the heating system, and
+Wold and co-workers (2009) reach the same event from a different model.
 
 The final quality of batch 49 was barely acceptable. Its cooling-medium temperature does drop
 below the others from sample 56 and rejoin them by sample 65, a change easy to miss until the
@@ -367,8 +389,8 @@ Batches 50, 52, 53, 54 and 55 are far out along the components, so the tool for 
 contribution: how much every (tag, time) cell contributes to :math:`t_1` or :math:`t_2`.
 
 A score sums the scaled value times the loading over all 1000 cells,
-:math:`t_{i,1} = \sum_{k=1}^{K}\sum_{j=1}^{J} x_{i,kj}\, p_{kj,1}`, for batch :math:`i`
-over the :math:`K = 10` tags and :math:`J = 100` samples. A cell contributes strongly when
+:math:`t_{i,1} = \sum_{j=1}^{J}\sum_{k=1}^{K} x_{i,jk}\, p_{jk,1}`, for batch :math:`i`
+over the :math:`J = 10` tags and :math:`K = 100` samples. A cell contributes strongly when
 it is far from average in the direction of the loading. ``time_varying_loading_plot`` draws
 the 1000-entry :ref:`loading <LVM_interpreting_loadings>` :math:`\mathbf{p}_1` as ten
 curves.
@@ -622,15 +644,16 @@ residuals, so it is itself estimated from 40 numbers.
 	# A training batch sits closer to the plane than a batch the model has not seen, so the
 	# limit is tight for a new one. Refitting without each of the 40 in turn and projecting
 	# the batch left out puts both sides of the comparison on the same footing.
-	held_out = {}
+	held_out, held_out_t2 = {}, {}
 	for batch_id in kept_c:
 	    rest = {b: x for b, x in kept_c.items() if b != batch_id}
 	    model_wo = BatchPCA(n_components=3).fit(rest)
-	    held_out[batch_id] = (
-	        float(model_wo.predict_online(batches[batch_id],
-	                                      upto_k=model_wo.n_timesteps_).spe)
-	        / model_wo.spe_limit(conf_level=0.95))
-	held_out = pd.Series(held_out)
+	    result = model_wo.predict_online(batches[batch_id], upto_k=model_wo.n_timesteps_)
+	    held_out[batch_id] = float(result.spe) / model_wo.spe_limit(conf_level=0.95)
+	    held_out_t2[batch_id] = (float(result.hotellings_t2)
+	                             / model_wo.hotellings_t2_limit(conf_level=0.95,
+	                                                            judged_rows="new"))
+	held_out, held_out_t2 = pd.Series(held_out), pd.Series(held_out_t2)
 	print(f"held out: median {held_out.median():.2f}, "
 	      f"up to {held_out.max():.2f} times the limit,",
 	      f"{(held_out > 1).mean():.0%} above it")
@@ -638,6 +661,9 @@ residuals, so it is itself estimated from 40 numbers.
 	print("the four poor-quality batches held out:",
 	      held_out.loc[poor_quality].round(2).tolist())
 	# the four poor-quality batches held out: [0.94, 0.88, 0.78, 1.03]
+	print("their T2 over the limit for new batches:",
+	      held_out_t2.loc[poor_quality].round(2).tolist())
+	# their T2 over the limit for new batches: [0.35, 0.06, 0.02, 0.01]
 	print("left out, SPE over the limit: second group",
 	      (outside.loc[second_group, "SPE"] / spe_limit).round(1)
 	      .agg(["min", "max"]).tolist(),
@@ -666,9 +692,10 @@ without it. All 15 left-out batches sit beyond the range those 40 cover, batches
 more than a hundred times the SPE limit, and those six and batch 37 are above the
 :math:`T^2` limit for new batches as well.
 
-Batches 38, 40, 41 and 42 produced poor product and stayed in the training set. Projected the
-same way, each onto a model fitted without it, they sit where the normal batches sit, at 0.8 to
-1.0 times the SPE limit and inside the :math:`T^2` limit. Nomikos and MacGregor (1995) also
+Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four
+stayed in the training set. Projected the same way, each onto a model fitted without it, they sit
+where the normal batches sit: at 0.78 to 1.03 times the SPE limit, where the median of all 40 is
+0.94, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also
 left these four out of their reference set, holding that a reference set should carry only
 batches with acceptable operation *and* acceptable product. They are
 kept here so that this check can be made.
