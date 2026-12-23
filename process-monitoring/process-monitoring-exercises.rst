@@ -14,7 +14,7 @@ Exercises
 
 	But, in general, I feel the above statement is incorrect. Even in phase 2 a monitoring chart is not really like an on-line confidence interval. Mainly because a monitoring chart is intended to check for *system stability*, and to alarm quickly if the system moves away from the assumed distribution (usually a normal distribution). The monitoring limits are calculated to provide the required alarm level (the ARL). A confidence interval, on the other hand, defines the limits within which we expect to find the true population mean with a certain degree of confidence when we use a given sample of data.
 
-	The similarity comes from the way the monitoring chart's limits are calculated: by using the concept of a confidence interval. But a monitoring chart's limits can and *should be adjusted* up or down to improve your type I and II error levels, while for a confidence interval, the only way to alter the limits is to take a different sample size, take a new sample of data, and choose a different level of confidence. But doing this, will still only find you bounds within which you expect the population mean to lie. A monitoring chart's bounds are only there to signal when things are not the same any more.
+	The similarity comes from the way the monitoring chart's limits are calculated: by using the concept of a confidence interval. But a monitoring chart's limits can and *should be adjusted* up or down to improve your type I and II error levels, while for a confidence interval, the only way to alter the limits is to take a different sample size, take a new sample of data, or choose a different level of confidence. But doing this, will still only find you bounds within which you expect the population mean to lie. A monitoring chart's bounds are only there to signal when things are not the same any more.
 
 .. admonition:: Question
 
@@ -105,7 +105,7 @@ Exercises
 
 .. admonition:: Question
 
-    The `boards data <https://openmv.net/info/six-point-board-thickness>`_ on the website are from a line which cuts spruce, pine and fir (SPF) to produce general quality lumber that you could purchase at Rona, Home Depot, etc. The price that a saw mill receives for its lumber is strongly dependent on how accurate the cut is made. Use the data for the 2 by 6 boards (each row is one board) and develop a monitoring system using these steps.
+    The `boards data <https://openmv.net/info/six-point-board-thickness>`_ on the website are from a line which cuts spruce, pine and fir (SPF) to produce general quality lumber that you could purchase at Rona, Home Depot, etc. The price that a saw mill receives for its lumber is strongly dependent on how accurate the cut is made. Use the data for the 2 by 6 boards (each row is one board) and develop a monitoring system using these steps. Each board has six thickness measurements, in mils (thousandths of an inch); use their median as the thickness of the board.
 
     	a) Plot all the data.
     	b) Now assume that boards 1 to 500 are the phase 1 data; identify any boards in this subset that appear to be unusual (where the board thickness is not consistent with most of the other operation)
@@ -117,20 +117,20 @@ Exercises
 
 .. admonition:: Solution
 
-	This questions answers are derived in the source code (at the end).
+	The answers to this question are derived in the code at the end.
 
 	#.	A plot of the raw data:
 
 		.. image:: ../figures/monitoring/boards-monitoring-raw-data.png
 			:width: 750px
 			:align: center
-	#.	A plot of just the phase 1 data shows no particular outliers. Most people found a few outliers, that's OK - remember it is a subjective test, and if this were a process you were responsible for, then you would know more clearly what an outlier was. For me though, I didn't think any of these points were particularly unusual.
+	#.	A plot of just the phase 1 data shows no particular outliers. This is a subjective test: you may have marked a few boards, and if this were a process you were responsible for, then you would know more clearly what an outlier was.
 
 		.. image:: ../figures/monitoring/boards-monitoring-find-outliers-phase1.png
 			:width: 750px
 			:align: center
 
-	#.	Each board carries six thickness measurements across its width; we use the median of those six values as the single thickness for that board. The initial Shewhart parameters found were:
+	#.	The thickness of each board is the median of its six measurements. The initial Shewhart parameters found, in mils, were:
 
 		-	UCL = 1699
 		-	Target = 1677
@@ -156,7 +156,7 @@ Exercises
 
 		Assuming the subgroups in phase 2 are all in control, the :math:`\alpha` value is sum of the points outside the limits, divided by the total number of subgroups in phase 2 = 6/214 = 2.8%. This is much greater than the theoretically expected :math:`\alpha` of 0.27%.
 
-		Notice though there is a group of points all on one side of the target line. According to the Western Electric rules, a group of more than 8 points on one side of the target line is highly improbable and an alarm should be raised. This indicates that these phase 2 testing data are likely not from in-control operation.
+		Notice though there is a group of points all on one side of the target line. According to the Western Electric rules, eight or more successive points on one side of the target line are highly improbable and an alarm should be raised. This indicates that these phase 2 testing data are likely not from in-control operation.
 
 	#.	The ARL = :math:`1/\alpha = 1/0.028` = 35.7; i.e. 1 subgroup in every 36 will lie outside the control limits, even if that subgroup is from in-control operation. That number looks about right from the above phase 2 chart, although, most of the outliers seem to occur in the last half of the chart (see answer to part 4). The time stamps in the raw data show that boards 1 to 2000 span about 5 hours and 24 minutes (324 minutes) of operation; during this time there were 285 subgroups that would have been shown on a real Shewhart chart. With an ARL of 36 subgroups, there would be about 8 (285/36) false alarms over these 324 minutes. In other words a false alarm about once every 41 minutes. This is still too high for practical use. Either the limits must be made wider, or this data really is not from in-control operation.
 
@@ -243,18 +243,23 @@ Exercises
 
 .. admonition:: Solution
 
-	The new Cpk value is 1.5. The number of defects per million items at Cpk = 2.0 is 0.00099 (essentially no defects), while at Cpk = 1.5 it is 3.4 defects per million items. You only have to consider one-side of the distribution, since Cpk is by definition for an uncentered process, and deals with the side closest to the specification limits.
+	The new Cpk value is 1.5. The number of defects per million items at Cpk = 2.0 is 0.00099 (essentially no defects), while at Cpk = 1.5 it is 3.4 defects per million items. Only one side of the distribution is considered here, because Cpk fixes the distance to the closest specification limit only. The value before the drift is therefore a lower bound: a centered process, with the other specification limit equally far away, has twice as many defects (0.002 per million).
 
 	.. code-block:: python
 
 		from scipy.stats import norm
 
-		Cpk = 1.5
-		n_sigma_distance = 3 * Cpk
-		dpm = norm.cdf(-n_sigma_distance,
-		               loc=0,
-		               scale=1) * 1e6
-		print(f"Defects per million = {round(dpm, 3)}")
+		for Cpk in (2.0, 1.5):
+		    n_sigma_distance = 3 * Cpk
+		    dpm = norm.cdf(-n_sigma_distance,
+		                   loc=0,
+		                   scale=1) * 1e6
+		    print(f"Cpk = {Cpk}: {dpm:.2g} defects per million")
+		# Cpk = 2.0: 0.00099 defects per million
+		# Cpk = 1.5: 3.4 defects per million
+
+		# A centered process at Cpk = 2.0 has both tails
+		print(f"{2 * norm.cdf(-6) * 1e6:.1g}")  # 0.002
 
 .. admonition:: Question
 
@@ -262,7 +267,7 @@ Exercises
 
 .. admonition:: Solution
 
-	A Shewhart chart has no memory, and is suited to detecting unusual spikes in your production. CUSUM and EWMA charts have memory, and while they would pick up this spike, they would also create a long duration of false alarms after that. So those charts are much less appropriate.
+	A Shewhart chart has no memory, and is suited to detecting unusual spikes in your production. CUSUM and EWMA charts have memory, which makes them much less appropriate: an EWMA chart with a small :math:`\lambda` down-weights a single point and may not flag the spike at all, while a cumulative sum carries the spike forward in every later value.
 
 .. admonition:: Question
 
@@ -278,7 +283,7 @@ Exercises
 
 	#.	Use the `aeration rate dataset <https://openmv.net/info/aeration-rate>`_ from the website and plot the raw data (total litres of air added in a 1 minute period). Are you able to detect any problems?
 
-	#.	Construct the chart you described in part 1, and show it's performance on all the data. Make any necessary assumptions to construct the chart.
+	#.	Construct the chart you described in part 1, and show its performance on all the data. Make any necessary assumptions to construct the chart.
 
 	#.	At what point in time are you able to detect the problem, using this chart?
 
@@ -328,7 +333,7 @@ Exercises
 		*	LCL = :math:`23.9 - 3\cdot\frac{1.28}{0.940\sqrt{5}}= 22.1`
 		*	UCL = :math:`23.9 + 3\cdot\frac{1.28}{0.940\sqrt{5}}= 25.8`
 
-	The Shewhart chart applied to the entire dataset is shown below. In contrast to the CUSUM chart, the Shewhart chart is unable to detect the problem in the aeration rate. Unlike the CUSUM chart, which has infinite memory, the Shewhart chart has no memory and cannot adequately assess the location of the monitored variable in relation to its specified target. Instead, the Shewhart chart merely monitors aeration rate with respect to the control limits for the process. Since the aeration rate does not exceed the control limits for the process (i.e. process remains in control), the Shewhart chart does not detect any abnormalities.
+	The Shewhart chart applied to the entire dataset is shown below. In contrast to the CUSUM chart, the Shewhart chart does not detect the problem in the aeration rate. The subgroup means stay inside the control limits, so the chart raises no alarm, although the level has shifted: the shift is small compared with the width of the limits, and, unlike the CUSUM chart, the Shewhart chart has no memory with which to accumulate it.
 
 		.. image:: ../figures/monitoring/aeration-Shewhart-chart.png
 			:scale: 100
@@ -401,7 +406,7 @@ Exercises
 
 	No, a Shewhart chart is not suitable for monitoring stock prices. Stock prices are volatile variables (not stable), so there is no sense in monitoring their location. Hopefully the stock is moving up, which it should on average, but the point is that stock prices are not stable. Nor are stock prices independent day-to-day.
 
-	So what aspect of a stock price is stable?  The difference between the opening and closing price of a stock is remarkably stationary. Monitoring the day-to-day change in a stock price would work. Since you aren't expected to know this fact, any reasonable answer that attempts to monitor a *stable* substitute for the price will be accepted. E.g. another alternative is to remove the linear up or down trend from a stock price and monitor the residuals.
+	So what aspect of a stock price is stable?  The day-to-day change in the price (better, the percentage change) has a roughly constant average and can be monitored. Its variability is not constant over time, though, so limits set in a calm period will alarm often in a turbulent one. Any other *stable* substitute for the price can be monitored too: another alternative is to remove the linear up or down trend from a stock price and monitor the residuals.
 
 	There are many alternatives; if this sort of thing interests you, you might find the area called `technical analysis <https://en.wikipedia.org/wiki/Technical_analysis>`_ worth investigating. An EWMA chart is widely used in this sort of analysis.
 
@@ -427,7 +432,7 @@ Exercises
 
 	#.	Give an unbiased estimate of the process standard deviation?
 
-	#.	Calculate lower and upper control limits for operation at :math:`\pm 3` of these standard deviations from target. These are called the action limits.
+	#.	Calculate the lower and upper control limits at 3 standard deviations of the subgroup mean from the target. These are called the action limits.
 
 	#.	Operators like warning limits on their charts, so they don't have to wait until an action limit alarm occurs. Discussions with the operators indicate that lines at 590 and 820 might be good warning limits. What percentage of in control operation will lie inside the proposed warning limit region?
 
@@ -441,15 +446,15 @@ Exercises
 			\text{UCL} &= \overline{\overline{x}} + 3 \frac{\overline{S}}{a_n \sqrt{n}} = 714 + 3 \times \frac{98}{0.921 \times 2 } = \mathrm{874} \\
 			\text{LCL} &= \overline{\overline{x}} - 3 \frac{\overline{S}}{a_n \sqrt{n}} = 714 - 3 \times \frac{98}{0.921 \times 2 } = \mathrm{554}
 
-	#.	Since Shewhart charts assume a normal distribution in their derivation, we can use the same principle to calculate a :math:`z`-value, and the fraction of the area under the distribution. But you have to be careful here: which standard deviation do you use to calculate the :math:`z`-value?   You should use the subgroup's standard deviation, not the process standard deviation. The Shewhart chart shows the subgroup averages, so the values of 590 and 820 refer to the subgroup values.
+	#.	Since Shewhart charts assume a normal distribution in their derivation, we can use the same principle to calculate a :math:`z`-value, and the fraction of the area under the distribution. But you have to be careful here: which standard deviation do you use to calculate the :math:`z`-value?   You should use the standard deviation of the subgroup means, :math:`\sigma/\sqrt{n}`, not the process standard deviation, :math:`\sigma`. The Shewhart chart shows the subgroup averages, so the values of 590 and 820 refer to the subgroup values.
 
-	If that explanation doesn't make sense, think of the central limit theorem: the mean of a group of samples, :math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n\right)`, where :math:`\sigma^2` is the process variance, and :math:`\sigma^2/n` is the subgroup variance of :math:`\overline{x}`.
+	If that explanation doesn't make sense, think of the central limit theorem: the mean of a group of samples, :math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n\right)`, where :math:`\sigma^2` is the process variance, and :math:`\sigma^2/n` is the variance of the subgroup mean, :math:`\overline{x}`.
 
 	.. math::
 		z_{\text{low}}  &= \frac{x_\text{low} - \overline{\overline{x}}}{\hat{\sigma}/\sqrt{n}} = \frac{590 - 714}{106.4/\sqrt{4}} = -2.33 \\
 		z_{\text{high}} &= \frac{x_\text{high} - \overline{\overline{x}}}{\hat{\sigma}/\sqrt{n}} =\frac{820 - 714}{106.4/\sqrt{4}} = +2.00
 
-	The area below -2.33 is ``norm.cdf(-2.33) = 0.009903076`` (with ``norm`` from ``scipy.stats``), though I will accept any value around 1%, eyeballed from the printed tables. The area below +2.00 is 97.72%, which was on the tables already. So the total amount of normal operation within the warning limits is 97.72-1.00 = **96.7%**.
+	The area below -2.33 is ``norm.cdf(-2.33) = 0.009903076`` (with ``norm`` from ``scipy.stats``), or about 1%. The area below +2.00 is 97.72%. So the total amount of normal operation within the warning limits is 97.72-1.00 = **96.7%**.
 
 	The asymmetry in their chosen warning limits might be because a violation of the lower bound is more serious than the upper bound.
 
@@ -467,9 +472,9 @@ Exercises
 
 	.. From the final exam, 2010
 
-	The most recent estimate of the process capability ratio for a key quality variable was 1.30, and the average quality value was 64.0. Your process operates closer to the lower specification limit of 56.0. The upper specification limit is 93.0.
+	The most recent estimate of the process capability ratio for an uncentered process, :math:`\text{PCR}_\text{k}` (Cpk), for a key quality variable was 1.30, and the average quality value was 64.0. Your process operates closer to the lower specification limit of 56.0. The upper specification limit is 93.0.
 
-	What are the two parameters of the system you could adjust, and by how much, to achieve a capability ratio of 1.67, required by recent safety regulations. Assume you can adjust these parameters independently.
+	What are the two parameters of the system you could adjust, and by how much, to achieve a :math:`\text{PCR}_\text{k}` of 1.67, required by recent safety regulations. Assume you can adjust these parameters independently.
 
 .. admonition:: Solution
 
@@ -512,7 +517,7 @@ Exercises
 
 	#.	Recall the Cpk is defined relative to the closest specification limit. So in this case it must be due to the lower limit. Cpk = :math:`\frac{\overline{\overline{x}} - LSL}{3\sigma} = \frac{37.4 - 35.0}{3 \times 0.8} = \mathrm{1.0}`
 	#.	To obtain Cpk = 1.3 we solve the above equation for :math:`\overline{\overline{x}} = 1.3 \times 3 \times 0.8 + 35.0 = \mathrm{38.12}` grams.
-	#.	Changing the lower specification limit is not an option to raise Cpk, because the bags are sold as containing 35.0 grams of snackfood. Changing the specification limit is in general an artificial way of changing Cpk. The only practical way to improve Cpk is to decrease the process variance (e.g. using better equipment with tighter control). The new :math:`\sigma = \frac{37.4 - 35.0}{3 \times 1.3} = \mathrm{0.615}` grams.
+	#.	Changing the lower specification limit is not an option to raise Cpk: a specification limit is set by what the customer requires, so changing it is in general an artificial way of changing Cpk. The only practical way to improve Cpk is to decrease the process variance (e.g. using better equipment with tighter control). The new :math:`\sigma = \frac{37.4 - 35.0}{3 \times 1.3} = \mathrm{0.615}` grams.
 
 .. admonition:: Question
 
@@ -525,10 +530,10 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	The notes show that Cp values require us to assume that (a) the process values follow a normal distribution, the process was centered when the data were collected, and (c) that the process was stable (use a monitoring chart to verify this last assumption).
+	#.	Cp values require us to assume that (a) the process values follow a normal distribution, (b) the process was centered when the data were collected, and (c) that the process was stable (use a monitoring chart to verify this last assumption).
 	#.	The range from the lower to the upper specification limit is 0.8 mm, which spans 6 standard deviations. Given the Cp value of 1.7, the process standard deviation must have been :math:`\sigma = \frac{0.8}{1.7 \times 6} = \mathrm{0.0784}` mm.
 	#.	This time we have the process standard deviation, so there is no need to estimate it from historical phase 1 data (remember the assumption that Cp and Cpk value are calculated from stable process operation?). The Shewhart control limits would be: :math:`\overline{\overline{x}} \pm 3 \times \frac{\sigma}{\sqrt{n}} = 2 \pm 3 \times 0.0784 / 2`. The LCL = 1.88 mm and the UCL = 2.12 mm.
-	#.	An illustration is shown here with the USL, LSL, LCL and UCL, and target values. This question merely required you to show the LCL and UCL within the LSL and USL, on any normal distribution curve. However, for illustration, I have added to the diagram the distribution for the Shewhart chart (thicker line) and distribution for the raw process data (thinner line).
+	#.	An illustration is shown here with the USL, LSL, LCL and UCL, and target values. It is enough to show the LCL and UCL within the LSL and USL on a normal distribution curve. The diagram also shows the distribution for the Shewhart chart (thicker line) and the distribution for the raw process data (thinner line).
 
 	.. image:: ../figures/monitoring/plastic-sheet-control-specification-limits.png
 		:scale: 80
@@ -597,9 +602,9 @@ Exercises
 
 	#.	The time-series plot shows a cyclical, almost saw-tooth, pattern in the weight of feed entering. I would investigate the feeding equipment to see what is leading to these fluctuations in the feed weight. Perhaps some rotary device is responsible for the periodic variation.
 
-	#.	The variability is not seen in the Shewhart monitoring chart. The Shewhart chart used subgroups of size 5 (20 Shewhart samples for 100 time-series samples). These fluctuations obviously cancel out when calculating the Shewhart subgroups (a limitation of the Shewhart chart).
+	#.	The variability is not seen in the Shewhart monitoring chart. The Shewhart chart used subgroups of size 5 (20 Shewhart samples for 100 time-series samples). Each subgroup spans about one cycle, so these fluctuations cancel out of the subgroup means (a limitation of the Shewhart chart). The cycle is also inside every subgroup, which inflates the subgroup standard deviations and so widens the limits.
 
-	#.	As engineers we are aiming for stability in our processes; stability in the raw material characteristics, stability in how we operate the process over time and minimizing as many disturbances as possible. If we can do this, it will lead to greatly improved consistency in our products (low output variability). Having this sort of input to the reactor means we have to provide apply (feedback) control to counteract it. In this case the feedback control may not have been effective to eliminate the feed variation, or the feedback control itself caused other disruptions to the process quality.
+	#.	As engineers we are aiming for stability in our processes; stability in the raw material characteristics, stability in how we operate the process over time and minimizing as many disturbances as possible. If we can do this, it will lead to greatly improved consistency in our products (low output variability). Having this sort of input to the reactor means we have to apply (feedback) control to counteract it. In this case the feedback control may not have been effective to eliminate the feed variation, or the feedback control itself caused other disruptions to the process quality.
 
 .. admonition:: Question
 
@@ -610,7 +615,7 @@ Exercises
 		- `Kaizen <https://en.wikipedia.org/wiki/Kaizen>`_ (a component of `The Toyota Way <https://en.wikipedia.org/wiki/The_Toyota_Way>`_)
 		- `Genchi Genbutsu <https://en.wikipedia.org/wiki/Genchi_Genbutsu>`_  (also a component of `The Toyota Way <https://en.wikipedia.org/wiki/The_Toyota_Way>`_)
 
-		In early 2010 Toyota experienced some of its worst press coverage on this very topic. `Here is an article <https://www.reuters.com/article/us-toyota-us-manufacturers-analysis/toyota-stumbles-but-its-kaizen-cult-endures-idUSTRE6161RV20100207>`_ in case you missed it.
+		In early 2010 Toyota received some of its worst press coverage on this topic; see `this article from February 2010 <https://www.reuters.com/article/us-toyota-us-manufacturers-analysis/toyota-stumbles-but-its-kaizen-cult-endures-idUSTRE6161RV20100207>`_.
 
 .. _monitoring-kappa-number-question:
 
@@ -720,7 +725,7 @@ Exercises
 
 .. admonition:: Question
 
-	In this section we showed how one can monitor any variable in a process. Modern instrumentation though capture a wider variety of data. It is common to measure point values, e.g. temperature, pressure, concentration and other hard-to-measure values. But it is increasingly common to measure spectral data. These spectral data are a vector of numbers instead of a single number.
+	In this section we showed how one can monitor any variable in a process. Modern instrumentation, though, captures a wider variety of data. It is common to measure point values, e.g. temperature, pressure or concentration. But it is increasingly common to measure spectral data. These spectral data are a vector of numbers instead of a single number.
 
 	Below is an example from a pharmaceutical process: a complete spectrum can be acquired many times per minute, and it gives a complete chemical fingerprint or signature of the system. There are 460 spectra in figure below; they could have come, for example, from a process where they are measured 5 seconds apart. It is common to find fibre optic probes embedded into pipelines and reactors to monitor the progress of a reaction or mixing.
 
@@ -780,13 +785,13 @@ Exercises
 			:width: 750px
 			:align: center
 
-	#.	One approach to fixing the problem is to subsample the data, i.e. only use every :math:`k^\text{th}` data point as the raw data, e.g. :math:`k=10`, and then form subgroups from that sampled data.
+	#.	One approach to fixing the problem is to subsample the data, i.e. only use every :math:`k^\text{th}` data point as the raw data, with :math:`k` large enough that the sampled values are no longer correlated, and then form subgroups from that sampled data. Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, which ``plot_acf(...)`` from ``statsmodels`` draws in the code below, to verify the degree of relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond about the 17th lag.
 
-		Another is to use a larger subgroup size. Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, which ``plot_acf(...)`` from ``statsmodels`` draws in the code below, to verify the degree of relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond about the 17th lag, so we could use subgroups of that size. However, even then we see the Shewhart chart showing frequent violation, though fewer than before.
+		A larger subgroup of consecutive values does not fix the problem. The limits use :math:`\overline{S}/(a_n\sqrt{n})`, which assumes the values inside a subgroup are independent; for autocorrelated data the standard deviation inside a subgroup understates :math:`\sigma`, so the limits are too narrow at any subgroup size. With subgroups of size 17 the Shewhart chart still shows frequent violations, though fewer than before.
 
-		Yet another alternative is to use an EWMA chart, which takes the :index:`autocorrelation` into account. However, the EWMA chart limits are found from the assumption that the subgroup means (or raw data, if subgroup size is 1), are independent.
+		An EWMA chart with its usual limits does not fix it either: those limits are found from the assumption that the subgroup means (or raw data, if subgroup size is 1), are independent. What does take the :index:`autocorrelation` into account is to monitor the one-step-ahead prediction errors, and the EWMA can supply that prediction.
 
-		So we are finally left with the conclusion that perhaps there data really are not from in control operation, or, if they are, we must manually adjust the limits to be wider.
+		So we are finally left with the conclusion that perhaps these data really are not from in control operation, or, if they are, we must manually adjust the limits to be wider.
 
 	.. code-block:: python
 
@@ -803,9 +808,8 @@ Exercises
 		N_raw = len(CO2)
 		N_sub = 6
 
-		# Change N_sub to 10, 15, 20, etc.
-		# At N_sub = 17 we see the
-		# autocorrelation disappear.
+		# Change N_sub to 10, 15, 20, etc. to see
+		# the effect of the subgroup size.
 
 		# Plot all the data.
 		raw = pd.DataFrame({"Sequence order": np.arange(N_raw), "CO2": CO2})
@@ -825,8 +829,9 @@ Exercises
 		ylim = (subgroups_xbar.min() - 3,
 		        subgroups_xbar.max() + 3)
 
-		# Keep adjusting N_sub until you don't see
-		# any autocorrelation between subgroups.
+		# The autocorrelation in the raw data, and
+		# between the subgroup means.
+		plot_acf(CO2)
 		plot_acf(subgroups_xbar)
 
 		# Create a function to calculate Shewhart
@@ -853,6 +858,10 @@ Exercises
 		    subgroups_xbar, subgroups_S, N_sub)
 		print(f"LCL = {LCL:.1f}, target = {xdb:.1f}, UCL = {UCL:.1f}")
 		# LCL = 52.1, target = 53.5, UCL = 54.9
+		outside = ((subgroups_xbar < LCL)
+		           | (subgroups_xbar > UCL)).sum()
+		print(f"{outside} of {N_groups} subgroups outside")
+		# 30 of 49 subgroups outside
 
 		# Any points outside these limits?
 		fig = pd.Series(subgroups_xbar).plot.line(

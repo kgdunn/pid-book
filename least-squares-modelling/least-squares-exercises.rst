@@ -14,7 +14,7 @@ Exercises
 		-	:math:`y_i = b_0 + b_1 (x_i - \overline{x})` (what does the :math:`b_0` coefficient represent in this case?)
 		-	:math:`(y_i - \overline{y}) = b_0 + b_1 (x_i - \overline{x})`
 
-		Prove to yourself that centering the |x| and |y| variables gives the same model for the 3 cases in terms of the :math:`b_1` slope coefficient, standard errors and other model outputs.
+		Prove to yourself that centering the |x| and |y| variables gives the same slope coefficient :math:`b_1`, the same standard error for it, and the same :math:`S_E` and :math:`R^2` in the 3 cases; only the intercept and its standard error change.
 
 .. admonition:: Solution
 
@@ -43,13 +43,19 @@ Exercises
 		y_mc = y - y.mean()
 		print(sm.OLS(y_mc, sm.add_constant(x_mc)).fit().summary())
 
+		# The intercept of model 2 is the average of y
+		print(f"{y.mean():.2f}")  # 36.65
+
+	In the second model :math:`b_0` is the average of the :math:`y`-values, 36.65: it is the prediction
+	when |x| is at its average.
+
 .. admonition:: Question
 
-	For a :math:`x_{\text{new}}` value and the linear model :math:`y = b_0 + b_1 x` the prediction interval for :math:`\hat{y}_\text{new}` is:
+	For a :math:`x_{\text{new}}` value and the linear model :math:`y = b_0 + b_1 x` the prediction interval for a new observation :math:`y_\text{new}` is:
 
 		.. math::
 
-			\hat{y}_i \pm c_t \sqrt{V\{\hat{y}_i\}}
+			\hat{y}_\text{new} \pm c_t \sqrt{V\{\hat{y}_\text{new}\}}
 
 		where :math:`c_t` is the critical t-value, for example at the 95% confidence level.
 
@@ -57,11 +63,11 @@ Exercises
 
 .. admonition:: Solution
 
-	The prediction interval is dependent on the value of :math:`x_\text{new, i}` used to make the prediction. For this model, :math:`S_E = 2.989` kPa, :math:`n=253`,  :math:`\sum_j{(x_j - \overline{x})^2} = 86999.6`, and :math:`\overline{x} = 480.82`.
+	The prediction interval is dependent on the value of :math:`x_\text{new}` used to make the prediction. For this model, :math:`S_E = 2.989` kPa, :math:`n=253`,  :math:`\sum_j{(x_j - \overline{x})^2} = 86999.6`, and :math:`\overline{x} = 480.82`.
 
 	.. math::
 
-		\mathcal{V}\left(\hat{y}_\text{new,i}\right) = S_E^2 \left(1 + \dfrac{1}{n} + \dfrac{\left(x_\text{new}-\overline{x}\right)^2}{ \sum_j{(x_j - \overline{x})^2}} \right)
+		\mathcal{V}\left\{\hat{y}_\text{new}\right\} = S_E^2 \left(1 + \dfrac{1}{n} + \dfrac{\left(x_\text{new}-\overline{x}\right)^2}{ \sum_j{(x_j - \overline{x})^2}} \right)
 
 	Calculating this term manually, or with the ``prediction_interval`` method of the ``OLS`` class in Python, gives the 95% prediction interval:
 
@@ -148,7 +154,7 @@ Exercises
 			:scale: 65
 			:alt: Q-q plots of the residuals for the raw and inverse temperature models
 
-	-	The slope coefficient of 75571 has units of ``kPa.°F``, indicating that each one unit *decrease* in temperature results in an *increase* in vapour pressure. Since division is not additive, the change in vapour pressure when decreasing 10 degrees from 430 °F is a different decrease to that when temperature is 530 °F. The interpretation of transformed variables in linear models is often a lot harder. The easiest interpretation is to show a plot of 1/T against vapour pressure.
+	-	The slope coefficient of 75571 has units of ``kPa.°F``, indicating that each one unit *decrease* in temperature results in an *increase* in vapour pressure. Since division is not additive, the change in vapour pressure when decreasing 10 degrees from 430 °F is a different increase to that when temperature is 530 °F. The interpretation of transformed variables in linear models is often a lot harder. The easiest interpretation is to show a plot of 1/T against vapour pressure.
 
 		.. image:: ../figures/least-squares/distillation-prediction-inverted-temperature.png
 			:align: right
@@ -156,7 +162,7 @@ Exercises
 			:scale: 35
 			:alt: Vapour pressure plotted against the inverse of temperature
 
-	-	The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\pm 5.68`, or within the range [31.0 to 42.4] with 95% confidence, very similar to the prediction interval from question 2.
+	-	The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\pm 5.68`, or within the range [31.0 to 42.4] with 95% confidence, very similar to the prediction interval from the previous question.
 
 	The code for this solution; ``print(model_inv)`` gives the summary shown above:
 
@@ -202,11 +208,11 @@ Exercises
 			:width: 750px
 			:scale: 45
 
-	-	The points considered as influential would be 38 and 84, which have both high leverage and high discrepancy. Points 53 and 101 would also be considered influential: they have high leverage, though moderately sized residuals. The other points marked in red have a large Cook's D value, however, their leverage is low, so it is unlikely that their removal will change the plot and its interpretation by very much.
+	-	The points considered as influential would be 38 and 84, which have both high leverage and high discrepancy. Points 53 and 101 are also selected, for their leverage and not for their Cook's D: their leverage is about three times the average, though their residuals are moderately sized. The other points marked in red have a Cook's D value as large as that of point 101, however, their leverage is low, so it is unlikely that their removal will change the plot and its interpretation by very much.
 
-	-	The points selected for removal are [38, 53, 84, 101]. The model was rebuilt and the slope coefficient changed from -0.368 to -0.358, while the standard error decreased from 2.679 to 2.455. So their removal has decreased the size of the confidence intervals (before: :math:`-0.395 \leq \beta_T \leq - 0.342`, and after: :math:`-0.385 \leq \beta_T \leq -0.332`), however the slope coefficient is roughly comparable to that from before.
+	-	The points selected for removal are [38, 53, 84, 101]. The model was rebuilt and the slope coefficient changed from -0.368 to -0.358, while the standard error decreased from 2.679 to 2.455. The confidence interval for the slope has moved, but it has the same width of 0.053 (before: :math:`-0.395 \leq \beta_T \leq - 0.342`, and after: :math:`-0.385 \leq \beta_T \leq -0.332`). The standard error decreased, but removing high-leverage points also reduced the spread of the temperatures, and the two effects cancel in the standard error of the slope.
 
-	-	The RMSEP has reduced from 4.18kPa to 3.92 kPa, a smallish reduction, given the range of the |y| variable.
+	-	The RMSEP has reduced from 4.18 kPa to 3.92 kPa, a smallish reduction, given the range of the |y| variable.
 
 	The code for these steps, with the rows numbered from 1:
 
@@ -246,26 +252,27 @@ Exercises
 		    low, high = fitted.conf_intervals_[0]
 		    print(f"slope {fitted.coefficients_[0]:.3f} "
 		          f"[{low:.3f}, {high:.3f}], "
+		          f"width {high - low:.3f}, "
 		          f"S_E {fitted.se_:.3f}, RMSEP {rmsep:.2f}")
-		# slope -0.368 [-0.395, -0.342], S_E 2.679, RMSEP 4.18
-		# slope -0.358 [-0.385, -0.332], S_E 2.455, RMSEP 3.92
+		# slope -0.368 [-0.395, -0.342], width 0.053, S_E 2.679, RMSEP 4.18
+		# slope -0.358 [-0.385, -0.332], width 0.053, S_E 2.455, RMSEP 3.92
 
 .. admonition:: Question
 
-	The `Kappa number data set <https://openmv.net/info/kappa-number>`_ was used in an :ref:`earlier question <monitoring-kappa-number-question>` to construct a Shewhart chart. The :ref:`"Mistakes to avoid" <monitoring_mistakes_to_avoid>` section (Process Monitoring), warns that the subgroups for a Shewhart chart must be independent to satisfy the assumptions used to derived the Shewhart limits. If the subgroups are not independent, then it will increase the type I (false alarm) rate.
+	The `Kappa number data set <https://openmv.net/info/kappa-number>`_ was used in an :ref:`earlier question <monitoring-kappa-number-question>` to construct a Shewhart chart. The :ref:`"Mistakes to avoid" <monitoring_mistakes_to_avoid>` section (Process Monitoring), warns that the subgroups for a Shewhart chart must be independent to satisfy the assumptions used to derive the Shewhart limits. If the subgroups are not independent, then it will increase the type I (false alarm) rate.
 
-	This is no different to the independence required for least squares models. Use the autocorrelation tool to determine a subgroup size for the Kappa variable that will satisfy the Shewhart chart assumptions. Show your autocorrelation plot and interpret it as well.
+	This is no different to the independence required for least squares models. Use the autocorrelation tool to determine how far apart the Kappa values must be sampled, before forming subgroups from them, to satisfy the Shewhart chart assumptions. Show your autocorrelation plot and interpret it as well.
 
 .. admonition:: Solution
 
-	The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector with every 4th or 5th element should yield independent samples. The autocorrelation with every 5th observation confirms this. You could also use every 6th, 7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead to a long delay before the control chart showed any problems.
+	The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector with every 4th or 5th element should yield samples that are close to independent, and the subgroups are then formed from those samples. The autocorrelation of every 5th observation is inside the band at lag 1, and slightly outside it at lags 2 to 5. You could also use every 6th, 7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead to a long delay before the control chart showed any problems.
 
 	.. image:: ../figures/least-squares/kappa-number-autocorrelation.png
 		:align: center
 		:width: 750px
 		:scale: 50
 
-	The ACF plot indicates that there is significant reappearance of correlation around lags 9 to 15. It wasn't required for you to identify why for this assignment, but usually this would be related to a recycle stream that reenters a reactor, or due to an oscillation in a control loop.
+	The ACF plot indicates that there is significant reappearance of correlation around lags 9 to 15. This is the correlation seen at lags 2 to 5 of the subsampled series. It is usually related to a recycle stream that reenters a reactor, or to an oscillation in a control loop.
 
 	You can also verify the autocorrelation by plotting scatterplots of the vector against itself. The first plot below shows what an ACF coefficient of 1.0 means, while the second plot shows what it means to use a lag offset of 1 position. The correlation value = :math:`\sqrt{R^2}` is shown on each plot. Compare that value shown to the y-axis of the ACF plots.
 
@@ -301,7 +308,7 @@ Exercises
 
 .. admonition:: Question
 
-	You presume the yield from your lab-scale bioreactor, :math:`y`, is a function of reactor temperature, batch duration, impeller speed and reactor type (one with with baffles and one without). You have collected these data from various experiments.
+	You presume the yield from your lab-scale bioreactor, :math:`y`, is a function of reactor temperature, batch duration, impeller speed and reactor type (one with baffles and one without). You have collected these data from various experiments.
 
 	.. tabularcolumns:: |C|p{5em}|C|C|C|
 
@@ -363,7 +370,7 @@ Exercises
 			# Multiple R-squared:  0.8659, Adjusted R-squared:  0.8256
 			# F-statistic: 21.52 on 3 and 10 DF, p-value: 0.0001108
 
-	-	The confidence intervals for each variable is significant at the 95% level. The duration variable must be omitted from the model, because it has no variation. While it might affect the yield, there is no variability in this data set to assess that.
+	-	Each coefficient is significant at the 95% level: none of the confidence intervals spans zero. The duration variable must be omitted from the model, because it has no variation. While it might affect the yield, there is no variability in this data set to assess that.
 
 		* :math:`0.00034 \leq b_\text{speed} \leq 0.017`: a 100 rpm increase in impeller speed serves to increase yield by 0.87 percentage points on average, keeping all other variables constant
 		* :math:`-15.9 \leq b_\text{baffles} \leq -2.30`: the use of baffles decreases yield, on average, by 9.1 percentage points, keeping all other variables constant
@@ -526,7 +533,7 @@ Exercises
 		* The sum of squares, :math:`\sum_i{\left(T_i-\overline{T}\right)^2} = 5469.0`
 
 	#.	Use this information to build a predictive linear model for melt index from the reactor temperature.
-	#.	What is the model's standard error and how do you interpret it in the context of this model?  You might find the following software software output helpful, but it is not required to answer the question.
+	#.	What is the model's standard error and how do you interpret it in the context of this model?  You might find the following software output helpful, but it is not required to answer the question.
 
 		.. code-block:: text
 
@@ -551,7 +558,7 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	The simplest linear predictive model possible is :math:`m = \beta_0 + \beta_1 T + \varepsilon`, predicting the melt index from temperature. Once we find estimates for these coefficients we write: :math:`m = b_0 + b_1 T + e`. And one way to calculate these coefficients is by least squares. In the class notes we showed that for a variable :math:`x` used to predict a variable :math:`y` that:
+	#.	The simplest linear predictive model possible is :math:`m = \beta_0 + \beta_1 T + \varepsilon`, predicting the melt index from temperature. Once we find estimates for these coefficients we write: :math:`m = b_0 + b_1 T + e`. And one way to calculate these coefficients is by least squares. The :ref:`least squares solution <LS_eqn_define-2-LS-b0-b1-result>` for a variable :math:`x` used to predict a variable :math:`y` is:
 
 	.. math::
 
@@ -563,9 +570,9 @@ Exercises
 	.. math::
 
 		b_1 &= \dfrac{ -422.1 }{ 5469.0 } = - 0.0772 \frac{\text{g per 10 minutes}}{K}\\
-		b_0 &= 4.925 + 0.0772 \times 481 = 42.0 \text{g per 10 minutes}
+		b_0 &= 4.925 + 0.0772 \times 481 = 42.1 \text{g per 10 minutes}
 
-	A predictive model of melt flow is: :math:`\hat{m} = 42.0 - 0.0772 \times T`
+	A predictive model of melt flow is: :math:`\hat{m} = 42.1 - 0.0772 \times T`
 
 	#.	The standard error, :math:`S_E` can be read directly from the software output as 1.322 g per 10 minutes. If you like, you could also have calculated it by hand, using the above predictive model, calculating residuals (:math:`e_i = m_i - \hat{m}_i`), from which the standard error is :math:`\sqrt{\dfrac{\sum_i^n{e_i^2}}{n-k}}`, where :math:`n=12` and :math:`k=2` (there are 2 parameters in the model). However I recommend you always use the software output and avoid these tedious hand calculations.
 
@@ -641,7 +648,7 @@ Exercises
 		print(f"{low:.2f} to {high:.2f}")  # -0.35 to -0.31
 
 
-	#.	This predictive model allows us to achieve better control of the vapour pressure, because we can predict it from temperature (measured in real-time), rather than wait several hours for the laboratory vapour pressure value. The slope coefficient is -0.331, and since no units were given, I can't expect any in your solution; however one should report the units, which is this case would be units of pressure divided by units temperature (e.g. psi/K). What this means, in terms of feedback control of the vapour pressure is that we must decrease the temperature to raise the vapour pressure. This is important when tuning the feedback control loop in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we have to add a large amount of energy into the distillation column to achieve a smallish reduction in vapour pressure?  The answer depends heavily on the units, which I omitted to provide.
+	#.	This predictive model allows us to achieve better control of the vapour pressure, because we can predict it from temperature (measured in real-time), rather than wait several hours for the laboratory vapour pressure value. The slope coefficient is -0.331, in units of pressure divided by units of temperature: kPa per °F, with the units used in the earlier questions on this data set. What this means, in terms of feedback control of the vapour pressure is that we must decrease the temperature to raise the vapour pressure. This is important when tuning the feedback control loop in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we have to add a large amount of energy into the distillation column to achieve a smallish reduction in vapour pressure?  The answer depends on the units.
 
 	#.	These are reported in the above software output: (a) the residual IQR is 2.00 - (-2.38) = 4.38 units of vapour pressure, while (b) the median residual is close to zero, as expected.
 
@@ -657,11 +664,11 @@ Exercises
 				-0.35							&\leq& \beta_1                         &\leq&	-0.31
 			\end{array}
 
-		This shows, at the 95% confidence level, the range within which we can expect to find the true slope coefficient. This range is remarkably narrow; i.e. our feedback controller gain is unlikely to change on either extreme. So we can likely design our control loop at the center point, and be sure it will work over the entire range of expected operation. Please also cross reference the solutions to question 2.4 in the written midterm to correctly understand what a confidence interval is.
+		This shows, at the 95% confidence level, the range within which we can expect to find the true slope coefficient. This range is remarkably narrow; i.e. the process gain is unlikely to change on either extreme. So we can likely design our control loop at the center point, and be sure it will work over the entire range of expected operation.
 
 		If you used 99% confidence levels, the answer should be: :math:`-0.358 \leq \beta_1 \leq -0.305`.
 
-		We have illustrated the actual slope (thick, solid line) at the upper and lower bounds of the slope coefficient (thin, dashed lines) in the accompanying figure. Not required for this question, but added nevertheless, are the prediction intervals for :math:`\hat{y}_i`.
+		The accompanying figure shows the least squares line (solid), the 99% confidence interval for the line (dashed) and, though not required for this question, the 99% prediction interval (dotted).
 
 		.. image:: ../figures/least-squares/distillation-least-squares.png
 			:align: center
@@ -736,7 +743,7 @@ Exercises
 
 		.. note::
 
-			Please note that our calculations above are not the true effect of each of the variables (temperature, speed and baffles) on yield. Our calculations assume that there is no interaction between temperature, speed and baffles, and that each effect operates independent of the others. That's not necessarily true. See the section on :ref:`interpreting MLR coefficients <MLR_coefficient_interpretation>` to learn how to "control for the effects" of other variables.
+			Please note that our calculations above are not the true effect of each of the variables (temperature, speed and baffles) on yield. Each of these models leaves the other two variables out. Because temperature, speed and baffles are correlated with each other in this data set, each slope also carries part of the effect of the omitted variables. See the section on :ref:`interpreting MLR coefficients <MLR_coefficient_interpretation>` to learn how to "control for the effects" of other variables.
 
 	#.	The scatterplot matrix, shown below, agrees with our interpretation. This is an information rich visualization that gives us a feel for the multivariate relationships and really summarizes all the variables well (especially the last row of plots).
 
@@ -774,7 +781,7 @@ Exercises
 
 	.. _gas_furnace_LS_question:
 
-	Use the `gas furnace data <https://openmv.net/info/gas-furnace>`_ from the website to answer these questions. The data represent the gas flow rate (centered)  from a process and the corresponding CO\ :sub:`2` measurement.
+	Use the `gas furnace data <https://openmv.net/info/gas-furnace>`_ from the website to answer these questions. The data represent a coded gas feed rate to a furnace and the corresponding CO\ :sub:`2` measurement in the outlet gas. The source of the data (Box and Jenkins, series J) codes the gas rate with a negative scale factor, so a larger value in the ``InputGasRate`` column is a lower gas feed rate.
 
 	#.	Make a scatter plot of the data to visualize the relationship between the variables. How would you characterize the relationship?
 
@@ -809,7 +816,7 @@ Exercises
 		*	Covariance between input gas flow and CO\ :sub:`2` = -1.66 [gas flow units][CO\ :sub:`2` units]
 		*	Correlation = -0.48, i.e. around -0.5.
 
-		From my experience with data, I personally would interpret this as a reasonably strong correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of a relationship to confidently say that "the CO\ :sub:`2` output does decrease at higher gas flow rates".
+		From my experience with data, I personally would interpret this as a reasonably strong correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of a relationship to say that the CO\ :sub:`2` output decreases at higher values of the coded gas rate. Because the coding reverses the sign, that is an increase in CO\ :sub:`2` at a higher gas feed rate.
 
 	#.	From the model output:
 
@@ -825,7 +832,7 @@ Exercises
 
 	#.	This shows the interesting result that when regressing :math:`x` on :math:`y` (instead of the usual regression of :math:`y` on :math:`x`), that we get the same :math:`R^2` value. Note however that the *intercept* and *slope* are different between the two regressions. This symmetry, and what follows from it, is covered in the :ref:`section on the two properties of R-squared <LS_R2_two_properties>`.
 
-		This also calls into question the interpretation of the :math:`R^2` value in regression. :math:`R^2` is just the square of the correlation coefficient. Recall from class the slide on the `Wikipedia examples of correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_: there were examples where :math:`r(x,y) = \sqrt{R^2}` was zero, but still a strong *relationship* existing in the data. So we should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables. And bear its quadratic nature in mind  - interpreting the correlation is actually easier, and more "linear", in that a 0.2 improvement in correlation means the same thing when going from :math:`r=0.2` to 0.4, as it does when going from :math:`r=0.7` to 0.9 (not so for :math:`R^2`).
+		This also calls into question the interpretation of the :math:`R^2` value in regression. :math:`R^2` is just the square of the correlation coefficient. The `Wikipedia examples of correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_ include cases where :math:`r(x,y) = \sqrt{R^2}` is zero, but a strong *relationship* still exists in the data. So we should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables. The correlation is the slope between the two variables once each is scaled to unit variance, so it is on a linear scale in that one sense; it is not a linear measure of how much better the predictions become.
 
 	.. code-block:: python
 
@@ -903,7 +910,7 @@ Exercises
 
 	#.	Are you satisfied with this model, based on the coefficient of determination (:math:`R^2`) value?
 
-	#.	What is the model's standard error?  Now, are you satisfied with the model's prediction ability, given that temperatures can usually be recorded to an accuracy of :math:`\pm 0.5` K with most inexpensive thermocouples.
+	#.	What is the model's standard error?  Now, are you satisfied with the model's prediction ability, given that standard thermocouples are accurate to about :math:`\pm 1` to :math:`\pm 2` K?
 
 	#.	What is your (revised) conclusion now about the usefulness of the :math:`R^2` value?
 
@@ -968,15 +975,20 @@ Exercises
 			      f"T = {calibration.predict(new)[0]:.1f} K")
 			# S_E = 3.92 K, T = 413.9 K
 
+			# The 95% prediction interval at 1.00 mV
+			interval = calibration.prediction_interval([1.00])
+			half_width = interval.upper[0] - interval.predicted[0]
+			print(f"+/- {half_width:.1f} K")  # +/- 9.8 K
+
 	#.	The :math:`R^2` value from this linear fit is :math:`R^2 = 0.996`, which being so close to 1.0, implies the linear relationship in the data is strong (the linear model fits the data very well) - that's all.
 
-		One cannot be satisfied with only an :math:`R^2` value: it has nothing to do with whether the model's prediction accuracy is any good. So we can't tell anything from this number.
+		One cannot be satisfied with only an :math:`R^2` value: on its own it does not say whether the model's prediction error is small enough for the purpose.
 
-	#.	The model's standard error is 3.9 K. If we assume the prediction error is normally distributed around the linear fit, this corresponds to one standard deviation. So 95% of our prediction error lies roughly within a range of :math:`\pm 2\times 3.92` or :math:`\pm 7.8` K. These are the dashed red lines drawn on the figure. (Please note: the true error intervals are not parallel to the regression line, they are curved; however the :math:`\pm 2S_E` limits are a good-enough approximation for most engineering applications.
+	#.	The model's standard error is 3.92 K. If we assume the prediction error is normally distributed around the linear fit, this corresponds to one standard deviation. So 95% of our prediction error lies roughly within a range of :math:`\pm 2\times 3.92` or :math:`\pm 7.8` K. These are the dashed red lines drawn on the figure. Please note that with only 10 calibration points this shortcut understates the interval: the 95% prediction interval, which uses the :math:`t`-value for 8 degrees of freedom, is :math:`\pm 9.8` K at 1.00 mV, and it is curved, not parallel to the regression line.
 
-		This prediction ability of :math:`\pm 8` K is probably not satisfying for most engineering applications, since we can predict temperatures far more accurately, over the range from 273K to 453K, using off-the-shelf commercial thermocouples.
+		This prediction ability of :math:`\pm 8` to :math:`\pm 10` K is probably not satisfying for most engineering applications, since we can predict temperatures far more accurately, over the range from 273K to 453K, using off-the-shelf commercial thermocouples.
 
-	#.	The purpose of this question is to mainly point out the misleading nature of :math:`R^2` - this value looks really good: 99.6%, yet the actual purpose of the model, the ability to predict temperature from the millivolt reading, has no relationship at all to this :math:`R^2` value.
+	#.	The purpose of this question is to mainly point out the misleading nature of :math:`R^2` - this value looks really good: 99.6%, yet it does not say whether the model meets its purpose, which is to predict temperature from the millivolt reading to the accuracy required. :math:`R^2` fixes the standard error only as a fraction of the spread in :math:`y`: the temperatures here span 180 K, so an :math:`R^2` of 0.996 still leaves :math:`S_E = 3.92` K. The standard error, in the units of :math:`y`, is what must be compared with the accuracy required.
 
 	.. sd(T) = 60.5
 	.. diff(range(T)) = 180
@@ -999,7 +1011,7 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	The ANOVA table values were calculated in the code solutions for question 2:
+	#.	The ANOVA table values were calculated in the code of the :ref:`gas furnace solution <gas_furnace_LS_question>`:
 
 		=================== ========================================= =================== ============== ========================================
 		Type of variance    Distance                                  Degrees of freedom  SSQ            Mean square
@@ -1013,7 +1025,7 @@ Exercises
 
 		The residual standard error, or just standard error, :math:`S_E = \sqrt{\frac{2314.9}{296-2}} = 2.8` %CO\ :sub:`2`, which agrees with the value in the software output.
 
-	#.	These residuals were normally distributed, as verified in the q-q plot:
+	#.	The residuals show no important departure from normality in the q-q plot:
 
 		.. image:: ../figures/least-squares/CO2-gas-furnace-residuals.png
 			:alt:	../figures/least-squares/least_squares_exercise_figures.py
@@ -1022,7 +1034,7 @@ Exercises
 			:align: center
 
 
-		The dashed lines are the confidence envelope at the 95% level. The single point just outside the confidence envelope is not going to have any practical effect on our assumption of normality. We expect 1 point in 20 to lie outside the limits.
+		The dashed lines are the confidence envelope at the 95% level. The single point just outside the confidence envelope is not going to have any practical effect on our assumption of normality.
 
 		Read ahead, if required, on the meaning of :ref:`studentized residuals <LS-studentized-residuals>`, which are used on the :math:`y`-axis.
 
@@ -1046,7 +1058,7 @@ Exercises
 
 	#.	Choose any :math:`x`-variable, either ``Acetic`` acid concentration (already log-transformed), ``H2S`` concentration  (already log-transformed), or ``Lactic`` acid concentration (in original units) and use this to predict the ``Taste`` variable in the data set. The ``Taste`` is a subjective measurement, presumably measured by a panel of tasters.
 
-		Prove that you get the same linear model coefficients, :math:`R^2`, :math:`S_E` and confidence intervals whether or not you first mean center the :math:`x` and :math:`y` variables.
+		Prove that you get the same slope coefficient, the same confidence interval for it, and the same :math:`R^2` and :math:`S_E` whether or not you first mean center the :math:`x` and :math:`y` variables. Only the intercept changes.
 
 	#.	What is the level of correlation between each of the :math:`x`-variables. Also show a scatterplot matrix to learn what this level of correlation looks like visually.
 
@@ -1101,19 +1113,19 @@ Exercises
 
 		The :math:`R^2` value is 0.65 in the MLR, compared to the value of 0.30 in the single variable regression. The :math:`R^2` value, computed on the building data, never decreases when adding a new variable to the model, even if that variable has little value to the regression model (yet another caution related to :math:`R^2`).
 
-		The MLR standard error is 10.13 on 26 degrees of freedom, a decrease of about 3 units from the individual regression in part 1; a small decrease given the :math:`y`-variable's range of about 50 units.
+		The MLR standard error is 10.13 on 26 degrees of freedom, a decrease of about 4 units from the individual regression in part 1; a small decrease given the :math:`y`-variable's range of about 57 units.
 
 		Since each :math:`x`-variable is about 60% correlated with the others, we can loosely interpret this by inferring that *either* ``lactic``, *or* ``acetic`` *or* ``H2S`` could have been used in a single-variable regression. In fact, if you compare :math:`S_E` values for the single-variable regressions, (13.8, 10.8 and 11.8), to the combined regression :math:`S_E` of 10.13, there isn't much of a reduction in the MLR's standard error.
 
-		This interpretation can be quite profitable: it means that we get by with one only one :math:`x`-variable to make a reasonable prediction of taste in the future, however, the other two measurements must be consistent. In other words we can pick lactic acid as our predictor of taste (it might be the cheapest of the 3 to measure). But a new cheese with high lactic acid, must also have high levels of ``H2S`` and ``acetic`` acid for this prediction to work. If those two, now unmeasured variables, had low levels, then the predicted taste may not be an accurate reflection of the true cheese's taste!  We say "the correlation structure has been broken" for that new observation.
+		This interpretation can be quite profitable: it means that we get by with only one :math:`x`-variable to make a reasonable prediction of taste in the future, however, the other two measurements must be consistent. In other words we can pick lactic acid as our predictor of taste (it might be the cheapest of the 3 to measure). But a new cheese with high lactic acid, must also have high levels of ``H2S`` and ``acetic`` acid for this prediction to work. If those two, now unmeasured variables, had low levels, then the predicted taste may not be an accurate reflection of the true cheese's taste!  We say "the correlation structure has been broken" for that new observation.
 
 		*Other, advanced explanations*:
 
-		Highly correlated :math:`x`-variables are problematic in least squares, because the confidence intervals and slope coefficients are not independent anymore. This leads to the problem we see above: the acetic acid's effect is shown to be insignificant in the MLR, yet it was significant in the single-variable regression!	  Which model do we believe?
+		Correlated :math:`x`-variables are problematic in least squares, because the confidence intervals and slope coefficients are not independent anymore. This leads to the problem we see above: the acetic acid's effect is shown to be insignificant in the MLR, yet it was significant in the single-variable regression!	  Which model do we believe?
 
-		This resolution to this problem is simple: look at the raw data and see how correlated each of the :math:`x`-variables are with each other. One of the shortcomings of least squares is that we must invert :math:`\mathbf{X}'\mathbf{X}`. For highly correlated variables this matrix is unstable in that small changes in the data lead to large changes in the inversion. What we need is a method that handles correlation.
+		The resolution to this problem is simple: look at the raw data and see how correlated each of the :math:`x`-variables are with each other. One of the shortcomings of least squares is that we must invert :math:`\mathbf{X}'\mathbf{X}`. For strongly correlated variables, more so than in this data set, this matrix is unstable in that small changes in the data lead to large changes in the inversion. What we need is a method that handles correlation.
 
-		One quick, simple, but suboptimal way to deal with high correlation is to create a new variable, :math:`x_\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L` that blends the 3 separate pieces of information into an average. Averages are always less noisy than the separate variables the make up the average. Then use this average in a single-variable regression. See the code below for an example.
+		One quick, simple, but suboptimal way to deal with correlation is to create a new variable, :math:`x_\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L` that blends the 3 separate pieces of information into an average. An average is usually less noisy than the separate variables that make up the average. Then use this average in a single-variable regression. See the code below for an example. The three variables here are on different scales, so the average is dominated by ``H2S``, which has the largest spread; scaling each variable first gives a more even blend.
 
 	.. literalinclude:: ../figures/least-squares/cheddar-cheese.py
 		:language: python
@@ -1168,6 +1180,8 @@ Exercises
 		    )
 		# Intercept = -61.5, slope = 15.65 [6.4, 24.9], S_E = 13.8, R^2 = 0.30
 		# Intercept = 0.0, slope = 15.65 [6.4, 24.9], S_E = 13.8, R^2 = 0.30
+		print(f"Range of Taste = {y.max() - y.min():.1f}")
+		# Range of Taste = 56.5
 
 		# The standard error with each of the other two
 		# x-variables:
@@ -1223,7 +1237,7 @@ Exercises
 
 .. admonition:: Solution
 
-	Starter code for the exploration:
+	Starter code for the exploration, which also answers part 3:
 
 	.. code-block:: python
 
@@ -1233,8 +1247,9 @@ Exercises
 		digester = pd.read_csv(
 		    "https://openmv.net/file/kamyr-digester.csv"
 		)
-		# The first column is a row identifier, not a
-		# measurement; drop it before any arithmetic.
+		# The first column is a time stamp (day and hour), not
+		# a measurement; drop it before any arithmetic. The
+		# rows stay in time order.
 		digester = digester.drop(columns="Observation")
 
 		# A histogram per column, one panel each.
@@ -1265,10 +1280,23 @@ Exercises
 		    .index.tolist()
 		)
 		subset = digester[positives + negatives + ["Y-Kappa"]]
+		for name in positives + negatives:
+		    print(f"{name.strip()}: {correlations[name]:.2f}")
+		# ChipLevel4: 0.42
+		# T-Top-Chips-4: 0.31
+		# BlackFlow-2: 0.20
+		# SteamHeatF-3: -0.53
+		# WhiteFlow-4: -0.52
+		# SteamFlow-4: -0.52
 
 		from pandas.plotting import scatter_matrix
 		scatter_matrix(subset, alpha=0.4,
 		               figsize=(12, 12), diagonal="kde")
+
+	For part 4, these correlations suggest raising the three positively correlated variables and
+	lowering the three negatively correlated ones to increase the Kappa number. They are correlations
+	in routine operating data, though: they show which variables move with the Kappa number, not that
+	changing one of them will change it.
 
 .. admonition:: Question
 
@@ -1286,16 +1314,16 @@ Exercises
 
 	#.	Are the residuals from the multiple linear regression model normally distributed?
 
-	#.	In this part we are investigating the variance-covariance matrices used to calculate the linear model.
+	#.	In this part we are investigating the matrices used to calculate the linear model. For centered data their entries are sums of squares and cross-products, which are :math:`n-1` times the variances and covariances.
 
 		#.	First center the :math:`x`-variables and the :math:`y`-variable that you used in the model.
 
 			*Note*: feel free to use MATLAB, or any other tool to answer this question. In Python,
 			subtracting the column means from a data frame mean-centers its columns: ``X - X.mean()``.
 
-		#.	Show your calculated :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` variance-covariance matrices from the centered data.
+		#.	Show your calculated :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` matrices from the centered data.
 
-		#.	Explain why the interpretation of covariances in :math:`\mathbf{X}^T\mathbf{y}` match the results from the full MLR model you calculated in part 1 of this question.
+		#.	Explain why the interpretation of the entries in :math:`\mathbf{X}^T\mathbf{y}` matches the results from the full MLR model you calculated in part 1 of this question.
 
 		#.	Calculate :math:`\mathbf{b} =\left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y}` and show that it agrees with the estimates from part 1 (even though the model in part 1 has an intercept term, while your :math:`\mathbf{b}` does not).
 
@@ -1328,18 +1356,18 @@ Exercises
 		-	:math:`\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed
 		-	:math:`\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and :math:`B=0` with no baffles
 
-		The signs of the coefficients between MLR and OLS (ordinary least squares) are in agreement, but not the magnitudes. The problem is that when building the single-variable regression model we place all the other effects into the residuals. For example, a model considering only temperature, but ignoring speed and baffles is essentially saying:
+		The signs of the coefficients from the multiple regression and from the single-variable regressions are in agreement, but not the magnitudes. The problem is that when building the single-variable regression model we place all the other effects into the residuals. For example, a model considering only temperature, but ignoring speed and baffles is essentially saying:
 
 		.. math::
 
 			y &= b_0 + b_T x_T + e \\
 			y &= b_0 + b_T x_T + (e' + b_S' x_S + b_B' x_B)
 
-		i.e. we are lumping the effect of speed and baffles which we have omitted from the model, into the residuals, and we should see structure in our residuals due to these omitted effects.
+		i.e. we are lumping the effect of speed and baffles which we have omitted from the model, into the residuals, and the part of these effects that the slope does not absorb leaves structure in our residuals.
 
-		Since the objective function for least squares is to minimize the sum of squares of the residuals, the effect of speed and baffles can be "smeared" into the coefficient we are estimating, the :math:`b_T` coefficient, and this is even more so when any of the :math:`x`-variables are correlated with each other.
+		Since the objective function for least squares is to minimize the sum of squares of the residuals, the effect of speed and baffles is carried partly by the coefficient we are estimating, the :math:`b_T` coefficient, because those variables are correlated with temperature in this data set. Were they uncorrelated with temperature, :math:`b_T` would not change.
 
-	#.	The residuals from the multiple linear regression model are normally distributed. This can be verified in the q-q plot below:
+	#.	The residuals from the multiple linear regression model show no important departure from normality in the q-q plot below:
 
 		.. image:: ../figures/least-squares/bioreactor-residuals-qq-plot.png
 			:alt:	../figures/least-squares/least_squares_exercise_figures.py
@@ -1347,7 +1375,7 @@ Exercises
 			:width: 550px
 			:align: center
 
-	#.	The :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` variance-covariance matrices from the centered data, where the order of the variables is: temperature, speed and then baffles:
+	#.	The :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` matrices from the centered data, rounded to 4 significant figures, where the order of the variables is: temperature, speed and then baffles:
 
 		.. math::
 
@@ -1356,7 +1384,7 @@ Exercises
 													  36.43&  -1029  &  3.43  \end{bmatrix} \\
 			\mathbf{X}^T\mathbf{y} &= \begin{bmatrix} -1310 \\  29690 \\-57.3 \end{bmatrix}
 
-		The covariances show a negative relationship between temperature and yield (:math:`-1310`), a positive relationship between speed and yield (:math:`29690`) and a negative relationship between baffles and yield (:math:`-57.3`). Unfortunately, covariances are unit-dependent, so we cannot interpret the relative magnitude of these values: i.e. it would be wrong to say that speed has a greater effect than temperature because its covariance magnitude is larger. If we had two :math:`x`-variables with the same units, then we could compare them fairly, but not in this case where all 3 units are different.
+		The entries of :math:`\mathbf{X}^T\mathbf{y}`, which are :math:`n-1` times the covariances, show a negative relationship between temperature and yield (:math:`-1310`), a positive relationship between speed and yield (:math:`29690`) and a negative relationship between baffles and yield (:math:`-57.3`). Unfortunately, covariances are unit-dependent, so we cannot interpret the relative magnitude of these values: i.e. it would be wrong to say that speed has a greater effect than temperature because its covariance magnitude is larger. If we had two :math:`x`-variables with the same units, then we could compare them fairly, but not in this case where all 3 units are different.
 
 		We can calculate
 
@@ -1408,7 +1436,8 @@ Exercises
 		# speed        0.000340  0.0171
 		# baffles         -15.9   -2.30
 
-		# Residuals normally distributed? Yes
+		# Residuals normally distributed? No important
+		# departure
 		quantiles, ordered = probplot(model_all.residuals_,
 		                              fit=False)
 		fig = px.scatter(x=quantiles, y=ordered, trendline="ols",
@@ -1420,7 +1449,7 @@ Exercises
 		X = (bio[terms] - bio[terms].mean()).to_numpy()
 		y = (bio["yield"] - bio["yield"].mean()).to_numpy()
 
-		# Now calculate the variance-covariance matrices
+		# Now calculate the sums of squares and cross-products
 		XTX = X.T @ X
 		XTy = X.T @ y
 		with np.printoptions(precision=2, suppress=True):
@@ -1470,7 +1499,7 @@ Exercises
 		#.	Are the residuals normally distributed?
 		#.	What is the standard error of this model?
 		#.	Are there any time-based trends in the residuals (the rows in the data are already in time-order)?
-		#.	Use any other relevant plots of the predicted values, the residuals, the :math:`x`-variable, as described in class, and diagnose the problem with this linear model.
+		#.	Use any other relevant plots of the predicted values, the residuals, the :math:`x`-variable, and diagnose the problem with this linear model.
 		#.	What can be done to fix the problem? (You don't need to implement the fix yet).
 
 	#.	Show a plot of the hat-values (leverage) from the ``z2`` model.
@@ -1502,9 +1531,10 @@ Exercises
 		*	``Tmax1`` and ``SCB`` show a strong positive correlation
 		*	``Tmax2`` and ``z2`` have a really strong negative correlation, and the 4 outliers are very clearly revealed in almost any plot with ``z2``
 		*	``z1`` and ``SCB`` have a negative correlation
-		*	``Tmax2`` and ``SCB`` have a negative correlation
+		*	``z2`` and ``SCB`` have a negative correlation
+		*	``Tmax2`` and ``SCB`` have a positive correlation
 		*	Very little relationship appears between ``Tmax1`` and ``Tmax2``, which is expected, given how/where these 2 data variables are recorded.
-		*	Similarly for ``Tmax2`` and ``z2``.
+		*	Similarly for ``z1`` and ``z2``.
 
 
 	#.	A linear model between ``z2`` and ``SCB``: :math:`\widehat{\text{SCB}} = 32.23 - 10.6 z_2`
@@ -1527,7 +1557,7 @@ Exercises
 
 		#.	We notice there is no strong evidence of non-normality, however, we can see a trend in the tails on both sides (there are large positive residuals and large negative residuals). The identified points in the two plots help understand which points affect the residual tails.
 
-		#.	This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the :math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the range. Given that a conservative estimate of the prediction interval is :math:`\pm 2 S_E`, or a total range of :math:`4S_E`, this is quite large.
+		#.	This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the :math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the range. Given that a rough estimate of the prediction interval is :math:`\pm 2 S_E` (the proper interval is wider), or a total range of :math:`4S_E`, this is quite large.
 
 
 		#.	The residuals in time-order
@@ -1585,7 +1615,7 @@ Exercises
 
 		which is reasonable to stop at, since the problem has mostly gone away. If you keep omitting points, you will likely deplete all the data. At some point, especially when there is no obvious structure in the residuals, it is time to stop interrogating (i.e. investigating) and removing outliers.
 
-		 The updated model has a slightly improved standard error :math:`S_E = 0.11` and the least squares model fit (see the code) appears much more reasonable in the data.
+		 The updated model has a slightly improved standard error :math:`S_E = 0.109` and the least squares model fit (see the code) appears much more reasonable in the data.
 
 	#.	The influence index plots for the model with all 54 points is shown first, followed by the influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni p-values* panel in these figures.
 
@@ -1595,7 +1625,7 @@ Exercises
 			:width: 900px
 			:align: left
 
-		The increasing leverage, as the abnormal process operation develops is clearly apparent. This leverage is not "bad" (i.e. influential) initially, because it is "in-line" with the regression slope. But by observation 54, there is significant deviation that observation 54 has high residuals distance, and therefore a combined high influence on the model (high Cook's D).
+		The increasing leverage, as the abnormal process operation develops is clearly apparent. This leverage is not "bad" (i.e. influential) initially, because it is "in-line" with the regression slope. But observation 54 also has a large residual, and therefore a combined high influence on the model (high Cook's D).
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-iip-after.png
 			:alt:	../figures/least-squares/ldpe_question_figures.py
@@ -1626,6 +1656,13 @@ Exercises
 
 		# `subdata` is the data frame from the question.
 		px.scatter_matrix(subdata).show()
+		print(subdata.corr().round(2))
+		#        Tmax1  Tmax2    z1    z2   SCB
+		# Tmax1   1.00   0.24 -0.86 -0.20  0.76
+		# Tmax2   0.24   1.00 -0.27 -0.92  0.78
+		# z1     -0.86  -0.27  1.00  0.20 -0.69
+		# z2     -0.20  -0.92  0.20  1.00 -0.70
+		# SCB     0.76   0.78 -0.69 -0.70  1.00
 
 		model_z2 = OLS().fit(subdata[["z2"]], subdata["SCB"])
 		print(model_z2)
@@ -1702,7 +1739,7 @@ Exercises
 		# The last model, without 51 to 54, is the updated
 		# z2 model.
 		model_z2_updated = refit
-		print(f"S_E = {model_z2_updated.se_:.2f}")  # S_E = 0.11
+		print(f"S_E = {model_z2_updated.se_:.3f}")  # S_E = 0.109
 
 		# Problem in the residuals gone? Yes
 		px.scatter(x=model_z2_updated.fitted_values_,
@@ -1775,7 +1812,7 @@ Exercises
 
 	A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude, but quick test often used to measure the effect of polymer additives that are mixed with the concrete to improve workability.
 
-	The concrete mixture is prepared with a polymer additive. The mixture is placed in a mold and filled to the top. The mold is inverted and removed. The height of the mold minus the height of the remaining concrete pile is called the "slump".
+	The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped mold in layers and compacted. The mold is lifted straight up and removed. The height of the mold minus the height of the remaining concrete pile is called the "slump".
 
 	.. image:: ../figures/least-squares/concrete-slump.png
 		:alt:	../figures/least-squares/concrete-slump.svg
@@ -1849,7 +1886,7 @@ Exercises
 
 .. admonition:: Question
 
-	Some data were collected from tests where the compressive strength, :math:`x`, used to form concrete was measured, as well as the intrinsic permeability of the product, :math:`y`. There were 16 data points collected. The mean :math:`x`-value was :math:`\overline{x} = 3.1` and the variance of the :math:`x`-values was 1.52. The average :math:`y`-value was 40.9. The estimated covariance between :math:`x` and :math:`y` was :math:`-5.5`.
+	Some data were collected from tests where the compressive strength of concrete, :math:`x`, was measured, as well as the intrinsic permeability of the product, :math:`y`. There were 16 data points collected. The mean :math:`x`-value was :math:`\overline{x} = 3.1` and the variance of the :math:`x`-values was 1.52. The average :math:`y`-value was 40.9. The estimated covariance between :math:`x` and :math:`y` was :math:`-5.5`.
 
 	The least squares estimate of the slope and intercept was: :math:`y = 52.1 - 3.6 x`.
 
@@ -1859,7 +1896,7 @@ Exercises
 
 	#.	Provide a rough estimate of the 95% prediction interval when the compressive strength is at 5.8 units (same level as for part 1). What assumptions did you make to provide this estimate?
 
-	#.	Now provide a more accurate, calculated 95% prediction confidence interval for the previous part.
+	#.	Now provide a more accurate, calculated 95% prediction interval for the previous part.
 
 .. admonition:: Solution
 
@@ -1869,7 +1906,7 @@ Exercises
 
 		.. math::
 
-			S_E^2(b_i)	&= \dfrac{S_E^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}} \\
+			S_E^2(b_1)	&= \dfrac{S_E^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}} \\
 						&= \dfrac{4.5^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}
 
 		We need the denominator term, which can be found by back-calculation:
@@ -1879,11 +1916,11 @@ Exercises
 			\mathcal{V}(x) = 1.52 &= \frac{\sum_j{(x_j - \overline{\mathrm{x}})^2}}{n-1} \\
 			\sum_j{(x_j - \overline{\mathrm{x}})^2} &= 1.52 \times (16-1) = 22.8
 
-		So the 95% confidence interval for the slope, :math:`b_i`:
+		So the 95% confidence interval for the slope, :math:`b_1`:
 
 		.. math::
 
-			b_i &\pm c_t S_E(b_i) \\
+			b_1 &\pm c_t S_E(b_1) \\
 			-3.6 &\pm 2.14 \sqrt{\dfrac{4.5^2}{22.8}}\\
 			-3.6 &\pm 2.02
 
@@ -1891,7 +1928,7 @@ Exercises
 
 		Since this confidence interval *does not* span zero, we conclude the slope coefficient is statistically significant.
 
-	#.	A rough estimate would be at :math:`\hat{y} \pm 2 S_E`, in other words, :math:`31.2 \pm 9.0`, which is :math:`[22.2, 40.2]`
+	#.	A rough estimate would be at :math:`\hat{y} \pm 2 S_E`, in other words, :math:`31.2 \pm 9.0`, which is :math:`[22.2, 40.2]`. This assumes the errors are independent and normally distributed with constant variance, and it ignores the uncertainty in :math:`b_0` and :math:`b_1`.
 
 	#.	A more accurate prediction interval is given by :math:`\hat{y}_i \pm c_t \sqrt{V\{\hat{y}_i\}}`, where:
 
@@ -1909,11 +1946,11 @@ Exercises
 
 	A simple linear model relating reactor temperature to polymer viscosity is desirable, because measuring viscosity online, in real time is far too costly, and inaccurate. Temperature, on the other hand, is quick and inexpensive. This is the concept of *soft sensors*, also known as *inferential sensors*.
 
-	Data were collected from a rented online viscosity unit and a least squares model build:
+	Data were collected from a rented online viscosity unit and a least squares model built:
 
 	.. math::
 
-		\hat{v} = 1977 - 3.75 T
+		\hat{v} = 858 - 1.29 T
 
 	where the viscosity, :math:`v`, is measured in Pa.s (Pascal seconds) and the temperature is in Kelvin. A reasonably linear trend was observed over the 86 data points collected. Temperature values were taken over the range of normal operation: 430 to 480 K and the raw temperature data had a sample standard deviation of 8.2 K.
 
@@ -1934,11 +1971,11 @@ Exercises
 
 	#.	Which is the causal direction: does a change in viscosity cause a change in temperature, or does a change in temperature cause a change in viscosity?
 
-	#.	Calculate the ``Root MSE``, what we have called standard error, :math:`S_E` in this course.
+	#.	Calculate the ``Root MSE``, what we have called standard error, :math:`S_E` in this book.
 
 	#.	What is the :math:`R^2` value that would have been reported in the above output?
 
-	#.	What is the interpretation of the slope coefficient, -3.75, and what are its units?
+	#.	What is the interpretation of the slope coefficient, -1.29, and what are its units?
 
 	#.	What is the viscosity prediction at 430K?  And at 480K?
 
@@ -1956,21 +1993,50 @@ Exercises
 
 	#.	:math:`R^2 = \displaystyle \frac{\text{RegSS}}{\text{TSS}} = \frac{9532.7}{19496.4} = \bf{0.49}`
 
-	#.	The slope coefficient is :math:`-3.75 \frac{\text{Pa.s}}{\text{}K}` and implies that the viscosity is expected to decrease by 3.75 Pa.s for every one degree increase in temperature.
+	#.	The slope coefficient is :math:`-1.29 \frac{\text{Pa.s}}{\text{}K}` and implies that the viscosity is expected to decrease by 1.29 Pa.s for every one degree increase in temperature.
 
-	#.	The viscosity prediction at 430K is :math:`1977 - 3.75 \times 430 = \bf{364.5}` Pa.s and is :math:`\bf{177}` Pa.s at 480 K.
+	#.	The viscosity prediction at 430K is :math:`858 - 1.29 \times 430 = \bf{303.3}` Pa.s and is :math:`\bf{238.8}` Pa.s at 480 K.
 
 	#.	The confidence interval is
 
 		.. math::
 
 			b_1   & \pm c_t S_E(b_1)\\
-			-3.75 & \pm 1.99\displaystyle \sqrt{\frac{S_E^2}{\sum_{j}{\left(x_j - \overline{x}\right)^2}}} \\
-			-3.75 & \pm 1.99\sqrt{\frac{118.6}{5715}}\\
-			-3.75 & \pm 0.29
+			-1.29 & \pm 1.99\displaystyle \sqrt{\frac{S_E^2}{\sum_{j}{\left(x_j - \overline{x}\right)^2}}} \\
+			-1.29 & \pm 1.99\sqrt{\frac{118.6}{5715}}\\
+			-1.29 & \pm 0.29
 
-		where the raw temperature data had a sample *standard deviation* of 8.2 K, so :math:`\displaystyle \sum_j \left(x_j - \overline{x}\right)^2 = 8.2^2 \times (n-1) = 8.2^2 \times 85 = 5715\,\text{K}^2` (though any reasonable value/attempt to get this value should be acceptable) and :math:`c_t = 1.99`, using :math:`n-k = 84` degrees of freedom at 95% confidence.
+		where the raw temperature data had a sample *standard deviation* of 8.2 K, so :math:`\displaystyle \sum_j \left(x_j - \overline{x}\right)^2 = 8.2^2 \times (n-1) = 8.2^2 \times 85 = 5715\,\text{K}^2` and :math:`c_t = 1.99`, using :math:`n-k = 84` degrees of freedom at 95% confidence.
 
-		*Interpretation*: this interval is narrow relative to the slope estimate of :math:`-3.75`, i.e. our slope estimate is precise. We can be sure that any change made to the temperature in our system will have the desired effect on viscosity in the feedback control system.
+		*Interpretation*: the interval, from :math:`-1.58` to :math:`-1.00`, does not include zero, so an increase in temperature lowers the viscosity. The size of that change is known less precisely: for a given change in temperature, the change in viscosity could be about 22% smaller or larger than the slope estimate gives, and the feedback control system must work over that range.
 
-	#.	The standard error, :math:`S_E = 10.9` Pa.s is interpreted as the amount of spread in the residuals. In addition, if we assume the residuals to be normally distributed (easily confirmed with a q-q plot) and independent. If that is true, then :math:`S_E` is the one-sigma standard deviation for the residuals and we can say 95% of the residuals are expected within a range of :math:`\pm 2 S_E`.
+	#.	The standard error, :math:`S_E = 10.9` Pa.s is interpreted as the amount of spread in the residuals. If we also assume the residuals to be normally distributed (easily confirmed with a q-q plot) and independent, then :math:`S_E` is the one-sigma standard deviation for the residuals and we can say 95% of the residuals are expected within a range of :math:`\pm 2 S_E`.
+
+	These calculations, in Python. The first line confirms that the slope agrees with the analysis of
+	variance table, because the regression sum of squares equals
+	:math:`b_1^2 \sum_j \left(x_j - \overline{x}\right)^2`:
+
+	.. code-block:: python
+
+		import numpy as np
+		from scipy.stats import t
+
+		n, RegSS, RSS = 86, 9532.7, 9963.7
+		Sxx = 8.2**2 * (n - 1)
+		print(f"Sxx = {Sxx:.0f}, slope = {-np.sqrt(RegSS / Sxx):.2f}")
+		# Sxx = 5715, slope = -1.29
+
+		S_E = np.sqrt(RSS / (n - 2))
+		print(f"S_E = {S_E:.1f}, R2 = {RegSS / (RegSS + RSS):.2f}")
+		# S_E = 10.9, R2 = 0.49
+
+		b0, b1 = 858, -1.29
+		print(f"{b0 + b1 * 430:.1f} and {b0 + b1 * 480:.1f} Pa.s")
+		# 303.3 and 238.8 Pa.s
+
+		c_t = t.ppf(0.975, n - 2)
+		half_width = c_t * S_E / np.sqrt(Sxx)
+		print(f"c_t = {c_t:.2f}, interval = {b1} +/- {half_width:.2f}, "
+		      f"from {b1 - half_width:.2f} to {b1 + half_width:.2f}, "
+		      f"or +/- {half_width / abs(b1):.0%}")
+		# c_t = 1.99, interval = -1.29 +/- 0.29, from -1.58 to -1.00, or +/- 22%
