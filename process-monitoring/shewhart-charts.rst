@@ -113,7 +113,7 @@ Notice how the :math:`a_n` values tend to 1.0 the larger the subgroup size, indi
 		 \text{LCL} = \overline{\overline{x}} - 3 \cdot \frac{\displaystyle \overline{S}}{\displaystyle a_n\sqrt{n}} &&  &&  \text{UCL} = \overline{\overline{x}} + 3 \cdot \frac{\displaystyle \overline{S}}{\displaystyle a_n\sqrt{n}}
 	\end{array}
 
-It is highly unlikely that all the data chosen to calculate the phase 1 limits actually lie within these calculated LCL and UCLs. Those portions of data not from stable operation, which are outside the limits, should not have been used to calculate these limits. Those unstable data bias the limits to be wider than required.
+Historical data usually contain periods of unstable operation, so some of the subgroups chosen to calculate the phase 1 limits will often lie outside these calculated LCL and UCLs. (For data from stable operation, about 1 subgroup in 370 does so by chance alone.) Those portions of data not from stable operation, which are outside the limits, should not have been used to calculate these limits. Those unstable data bias the limits to be wider than required.
 
 Exclude these :index:`outlier` data points and recompute the LCL and UCLs. Usually this process is repeated 2 to 3 times. It is wise to investigate the data being excluded to ensure they truly are from unstable operation. If they are from stable operation, then they should not be excluded. These data may be :ref:`violating the assumption of independence <monitoring_mistakes_to_avoid>`. One may consider using wider limits, or use an :ref:`EWMA control chart <monitoring_EWMA>`.
 
@@ -121,7 +121,7 @@ Exclude these :index:`outlier` data points and recompute the LCL and UCLs. Usual
 
 Bales of rubber are being produced, with every 10th bale automatically removed from the line for testing. Measurements of colour intensity are made on 5 sides of that bale, using calibrated digital cameras under controlled lighting conditions. The rubber compound is used for medical devices, so it needs to have the correct colour, as measured on a scale from 0 to 255. The average of the 5 colour measurements is to be plotted on a Shewhart chart. So we have a new data point appearing on the monitoring chart after every 10th bale.
 
-In the above example the raw data are the bale's colour. There are :math:`n = 5` values in each subgroup. Collect say :math:`K=20` samples of good production bales considered to be from stable operation. No special process events occurred while these bales were manufactured.
+In the above example the raw data are the bale's colour. There are :math:`n = 5` values in each subgroup. Collect say :math:`K=20` samples of good production bales considered to be from stable operation. No special process events were recorded while these bales were manufactured.
 
 The data below represent the average of the :math:`n=5` samples from each bale, there are :math:`K=20` of these subgroups.
 
@@ -137,7 +137,7 @@ The overall average is :math:`\overline{\overline{x}} = 238.8` and :math:`\overl
 	*	LCL = :math:`\overline{\overline{x}} - 3 \cdot \frac{\displaystyle \overline{S}}{\displaystyle a_n\sqrt{n}} = 238.8 - 3 \cdot \displaystyle \frac{9.28}{(0.94)(\sqrt{5})} = 225.6`
 	*	UCL = :math:`\overline{\overline{x}} + 3 \cdot \frac{\displaystyle \overline{S}}{\displaystyle a_n\sqrt{n}} = 238.8 + 3 \cdot \displaystyle \frac{9.28}{(0.94)(\sqrt{5})} = 252.0`
 	*	The group with :math:`\overline{x}` = 253 exceeds the calculated upper control limit.
-	*	That :math:`\overline{x}` point should be excluded and the limits recomputed. You can show the new :math:`\overline{\overline{x}} = 238.0` and :math:`\overline{S} = 9.68` and the new LCL = 224 and UCL = 252.
+	*	Investigate that subgroup before excluding it. Its 5 raw values lie between 251 and 255, and their standard deviation of 1.58 is far below the average of 9.28, so this bale is unlike the others. That :math:`\overline{x}` point is excluded and the limits recomputed. You can show the new :math:`\overline{\overline{x}} = 238.0` and :math:`\overline{S} = 9.68` and the new LCL = 224 and UCL = 252.
 
 
 In source code:
@@ -177,6 +177,15 @@ In source code:
 	print(f"Number > UCL: {(xbar > UCL).sum()}")
 	print(f"Number < LCL: {(xbar < LCL).sum()}")
 
+	# Look at the raw data of the subgroup above the UCL,
+	# the 14th bale, before excluding it.
+	import pandas as pd
+
+	raw = pd.read_csv("https://openmv.net/file/rubber-colour.csv")
+	bale = raw["Colour"].values.reshape(-1, N_sub)[13]
+	print(bale, f"{bale.std(ddof=1):.2f}")
+	# [254 255 253 252 251] 1.58
+
 	# Exclude the one subgroup above the UCL.
 	# Do this by setting it to NaN (missing).
 	xbar[xbar > UCL] = np.nan
@@ -203,7 +212,7 @@ The rubber-bale calculation above is entirely **phase 1**: we used a batch of hi
 
 #.	collect :math:`K=20` subgroups believed to be from stable operation;
 #.	compute the grand mean |xdb| and the average subgroup standard deviation :math:`\overline{S}`, giving a first set of limits, [225.6, 252.0];
-#.	notice the subgroup with :math:`\overline{x}=253` lies above the UCL, exclude it, and recompute, arriving at the final limits, [224, 252].
+#.	notice the subgroup with :math:`\overline{x}=253` lies above the UCL, investigate it, exclude it, and recompute, arriving at the final limits, [224, 252].
 
 Nothing has been monitored yet. Phase 1 answers only the question "where should the limits sit?".
 
@@ -222,7 +231,7 @@ Nothing has been monitored yet. Phase 1 answers only the question "where should 
 	    state = "SIGNAL" if flag else "in control"
 	    print(f"Bale {k}: xbar={value} -> {state}")
 
-The limits are calculated *once*, in phase 1, and then held fixed throughout phase 2. Re-estimating them from the phase 2 data as it arrives would let a slow drift quietly widen the limits and hide the very problem you are trying to detect.
+The limits are calculated *once*, in phase 1, and then held fixed throughout phase 2. Re-estimating them from the phase 2 data as it arrives would let the centre line, and the limits with it, follow a slow drift and hide the very problem you are trying to detect.
 
 .. _monitoring_judging_performance:
 
@@ -323,7 +332,7 @@ The key point you should note from the table is that a Shewhart chart is *not go
 
 It is straightforward to see how the type I, :math:`\alpha`, error rate can be adjusted - simply move the LCL and UCL up and down, as required, to achieve your desired error rates. There is nothing wrong in arbitrarily shifting these limits - :ref:`more on this later <monitoring_adjust_limits>` in the section on adjusting limits.
 
-However what happens to the type II error rate as the LCL and UCL bounds are shifted away from the target?  Imagine the case where you want to have :math:`\alpha \rightarrow 0`. As you make the UCL higher and higher, the value for :math:`\alpha` drops, but the value for :math:`\beta` will also increase, since the control limits have become wider!  **You cannot simultaneously have low type I and type II error**, or as said more colloquially, "there is no free lunch".
+However what happens to the type II error rate as the LCL and UCL bounds are shifted away from the target?  Imagine the case where you want to have :math:`\alpha \rightarrow 0`. As you make the UCL higher and higher, the value for :math:`\alpha` drops, but the value for :math:`\beta` will also increase, since the control limits have become wider!  **For a given chart and subgroup size, you cannot simultaneously lower the type I and type II error by moving the limits**, or as said more colloquially, "there is no free lunch".
 
 .. _monitoring_arl:
 
@@ -346,7 +355,7 @@ The :index:`Western Electric rules`: we saw above how sluggish the Shewhart char
 #. Four out of 5 points lie beyond :math:`1\sigma` on the same side of the centre line
 #. Eight successive points lie on the same side of the center line
 
-However, an alternative chart, the CUSUM chart is more effective at detecting a shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370, meaning more frequent false alarms. Adding still more rules continues this trade-off.
+However, an alternative chart, the CUSUM chart is more effective at detecting a small, sustained shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370, meaning more frequent false alarms. Adding still more rules continues this trade-off.
 
 **Adding robustness**: the phase I derivation of a monitoring chart is iterative. If you find a point that violates the LCL and UCL limits, then the approach is to remove that point, and recompute the LCL and UCL values. That is because the LCL and UCL limits would have been biased up or down by these unusual points :math:`\overline{x}_k` points.
 
@@ -362,7 +371,7 @@ However, an alternative chart, the CUSUM chart is more effective at detecting a 
 
 .. _monitoring_adjust_limits:
 
-**Adjusting the limits**: The :math:`\pm 3\sigma` limits are not set in stone. Depending on the degree to which the source data obey the assumptions, and the frequency with which spikes and outliers contaminate your data, you may need to adjust your limits, usually wider, to avoid frequent false alarms. Nothing makes a monitoring chart more useless to operators than frequent false alarms ("`crying wolf <https://en.wikipedia.org/wiki/The_Boy_Who_Cried_Wolf>`_"). However, :ref:`recall that there is no free lunch <monitoring_judging_performance>`: you cannot simultaneously have low type I and type II error.
+**Adjusting the limits**: The :math:`\pm 3\sigma` limits are not set in stone. Depending on the degree to which the source data obey the assumptions, and the frequency with which spikes and outliers contaminate your data, you may need to adjust your limits, usually wider, to avoid frequent false alarms. Nothing makes a monitoring chart more useless to operators than frequent false alarms ("`crying wolf <https://en.wikipedia.org/wiki/The_Boy_Who_Cried_Wolf>`_"). However, :ref:`recall that there is no free lunch <monitoring_judging_performance>`: for a given chart and subgroup size, moving the limits lowers one error and raises the other.
 
 **Changing the subgroup size**: It is perhaps a counterintuitive result that increasing the subgroup size, :math:`n`, leads to a more sensitive detection system for shifts in the mean, because the control limits are pulled in tighter. However, the larger :math:`n` also means that it will take longer to see the detection signal as the subgroup mean is averaged over more raw data points. So there is a trade-off between subgroup size and the run length (time to detection of a signal).
 
@@ -374,7 +383,7 @@ Mistakes to avoid
 .. index::
 	single: specification limits
 
-#.	Imagine you are monitoring an aspect of the final product's quality, e.g. viscosity, and you have a product specification that requires that viscosity to be within, say 40 to 60 cP. It is a mistake to place those **specification limits** on the monitoring chart as a guide when to take action. It is also a mistake to use the required specification limits instead of the LCL and UCL. The monitoring chart is to detect abnormal variation in the process and gives a signal on when to take action, not to inspect for quality specifications. You can certainly have another chart for that, but the process monitoring chart's limits are intended to monitor process stability, and these Shewhart stability limits are calculated differently. Ideally the specification limits lie beyond the LCL and UCL action limits.
+#.	Imagine you are monitoring an aspect of the final product's quality, e.g. viscosity, and you have a product specification that requires that viscosity to be within, say 40 to 60 cP. It is a mistake to place those **specification limits** on the monitoring chart as a guide when to take action. It is also a mistake to use the required specification limits instead of the LCL and UCL. The monitoring chart is to detect abnormal variation in the process and gives a signal on when to take action, not to inspect for quality specifications. You can certainly have another chart for that, but the process monitoring chart's limits are intended to monitor process stability, and these Shewhart stability limits are calculated differently. Ideally the specification limits lie beyond the spread of the individual values, :math:`\mu \pm 3\sigma` (see the section on :ref:`process capability <monitoring_process_capability>`). For a chart of subgroup means the LCL and UCL are narrower than that spread by a factor of :math:`\sqrt{n}`, so they cannot be compared with the specification limits directly.
 
 #.	Shewhart chart limits were calculated with the assumption of **independent subgroups** (e.g. subgroup :math:`i` has no effect on subgroup :math:`i+1`). For a process with mild autocorrelation, averaging :math:`n` samples into each subgroup reduces, though does not remove, the relationship between successive subgroup means. However processes with heavy autocorrelation (slow moving processes sampled at a high rate, for example), will have LCL and UCL calculated from equation :eq:`shewhart-limits` that will raise false alarms too frequently. In these cases you can widen the limits, or remove the autocorrelation from the signal. More on this in the later section on :ref:`exponentially weighted moving average (EWMA) charts <monitoring_EWMA>`.
 

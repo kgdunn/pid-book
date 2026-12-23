@@ -33,7 +33,7 @@ The least squares model postulates that there is a linear relationship between m
 		\mathcal{E}\left\{\mathrm{y}\right\} &= \beta_0 + \beta_1 \mathrm{x} \\
 		\mathrm{y} &= \beta_0 + \beta_1 \mathrm{x} + \epsilon
 
-The :math:`\beta_0`, :math:`\beta_1` and :math:`\epsilon` terms are *population* parameters, which are unknown (see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\epsilon` term represents any unmodelled components of the linear model, measurement error, and is simply called *the error* term. Notice that the error is not due to :math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on :ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between :math:`x` and :math:`y` then :math:`\beta_1 = 0`.
+The :math:`\beta_0` and :math:`\beta_1` terms are *population* parameters, which are unknown (see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\epsilon` term is a random error, different for every observation; its variance is a third unknown parameter. The :math:`\epsilon` term represents any unmodelled components of the linear model, measurement error, and is simply called *the error* term. Notice that the error is not due to :math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on :ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between :math:`x` and :math:`y` then :math:`\beta_1 = 0`.
 
 We develop **the least squares method** to estimate these parameters; these estimates are defined as :math:`b_0 = \hat{\beta_0}`, :math:`b_1 = \hat{\beta_1}` and :math:`e = \hat{\epsilon}`. Using this new nomenclature we can write, for a given observation :math:`i`:
 
@@ -66,7 +66,7 @@ Here are some valid approaches, usually called objective functions for making th
 	#.	:math:`\sum_{i=1}^{n}{|e_i|}`, known as the least absolute deviations model, or the :math:`l`-1 norm problem
 	#.	*least median of squared error* model, which is a robust form of least squares that is far less sensitive to outliers.
 
-The traditional least squares model, the first objective function listed, has the lowest variance for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, provided certain additional :ref:`assumptions are met <LS-assumptions>` (this result is known as the Gauss-Markov theorem). The low variance of these parameter estimates is very desirable, for both model interpretation and using the model. The other objective functions are good alternatives and may be useful in many situations, particularly the last alternative.
+The traditional least squares model, the first objective function listed, has the lowest variance for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, provided the errors have a mean of zero, the same variance at every :math:`x`, and are uncorrelated with each other (this result is known as the Gauss-Markov theorem; of the :ref:`assumptions listed later <LS-assumptions>`, it does not need the errors to be normally distributed). The low variance of these parameter estimates is very desirable, for both model interpretation and using the model. The other objective functions are good alternatives and may be useful in many situations, particularly the last alternative.
 
 Other reasons for so much focus on the least squares alternative is because it is computationally tractable by hand and very fast on computers, and it is easy to prove various mathematical properties. The other forms take much longer to calculate, almost always have to be done on a computer, may have multiple solutions, the solutions can change dramatically given small deviations in the data (unstable, high variance solutions), and the mathematical proofs are difficult. Also the interpretation of the least squares objective function is suitable in many situations: it penalizes deviations quadratically; i.e. large deviations much more than the smaller deviations.
 
@@ -132,7 +132,7 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 
 #.	Also prove and *interpret* that :math:`\sum_i{(\hat{y}_i e_i)} = 0`, the dot product of the predictions and the errors is zero.
 
-#.	Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are correlated - you cannot estimate them independently.
+#.	Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are correlated - you cannot estimate them independently. This holds whenever the mean of the :math:`x`-data is not zero: :math:`\text{Cov}\left\{b_0, b_1\right\} = -\overline{\mathrm{x}}\,\mathcal{V}\left\{b_1\right\}`, so centering the :math:`x`-data removes the correlation.
 
 #.	You can also compute the second derivative of the objective function to confirm that the optimum is indeed a minimum.
 
@@ -154,7 +154,7 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 
 #.	What does it mean that :math:`\sum_i{(x_i e_i)} = x^T e = 0` (i.e. the dot product is zero):
 
-	-	The residuals are uncorrelated with the input variables, :math:`x`. There is no information in the residuals that is in :math:`x`.
+	-	The residuals are uncorrelated with the input variables, :math:`x`: no linear relationship with :math:`x` is left in the residuals. Curvature or a changing spread can remain, which is why the residuals are plotted against :math:`x` when the model is :ref:`investigated <LS-model-linearity>`.
 
 #.	What does it mean that :math:`\sum_i{(\hat{y}_i e_i)} =  \hat{y}^T e = 0`
 
@@ -264,8 +264,8 @@ accessor in Pandas selects rows by position, so we use it to split the 253 obser
 	test = distill.iloc[150:]
 	build.shape, test.shape
 
-Now fit a single-variable least squares model that uses ``InvTemp3`` (the inverse of a temperature
-measurement on tray 3) to predict ``VapourPressure``. The double-bracket idiom
+Now fit a single-variable least squares model that uses ``InvTemp3`` (1000 divided by the
+temperature ``Temp9``, which is in degrees Fahrenheit) to predict ``VapourPressure``. The double-bracket idiom
 ``build[["InvTemp3"]]`` returns a one-column data frame (a 2-D :math:`n \times 1` table).
 ``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one column
 itself, but the 2-D form is the one scikit-learn requires for the predictor matrix
