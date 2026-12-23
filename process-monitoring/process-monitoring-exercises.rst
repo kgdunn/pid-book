@@ -22,7 +22,7 @@ Exercises
 
 .. admonition:: Solution
 
-	Please see the code below. The Shewhart chart's parameters are as below, with plots generated from the R code.
+	Please see the code below. The Shewhart chart's parameters are as below.
 
 	-	Target = 80.4
 	-	Lower control limit at 3 standard deviations = 71.1
@@ -90,7 +90,8 @@ Exercises
 		sigma_estimate = Sbar / an
 		LCL = target - 3 * sigma_estimate / np.sqrt(N_sub)
 		UCL = target + 3 * sigma_estimate / np.sqrt(N_sub)
-		(LCL, target, UCL)
+		print(f"LCL = {LCL:.1f}, target = {target:.1f}, UCL = {UCL:.1f}")
+		# LCL = 71.1, target = 80.4, UCL = 89.6
 
 		fig = pd.Series(subgroup_xbar).plot.line(
 		    title="Shewhart chart")
@@ -101,61 +102,6 @@ Exercises
 		fig.add_hline(y=UCL, line_color="red")
 		fig.add_hline(y=LCL, line_color="red")
 		fig.show()
-
-	.. code-block:: r
-
-		data_file <- 'https://openmv.net/file/batch-yields.csv'
-		batch <- read.csv(data_file)
-
-		# make sure we have the expected data
-		summary(batch)
-		attach(batch)
-
-		# To get a feel for the data;
-		# looks pretty good; no unusual outliers
-		plot(Yield)
-
-		N = length(Yield)
-		N.sub = 5       # subgroup size
-		subgroup <- matrix(Yield, N.sub, N/N.sub)
-		N.groups <- ncol(subgroup)
-		dim(subgroup)   # 5 by 60 matrix
-
-		subgroup.sd <- apply(subgroup, 2, sd)
-		subgroup.xbar <- apply(subgroup, 2, mean)
-
-		# Take a look at what these numbers mean
-		plot(subgroup.xbar,
-		     type="b",
-		     ylab="Subgroup average")
-		plot(subgroup.sd,
-		     type="b",
-		     ylab="Subgroup spread")
-
-		# Report your target value, lower control
-		# limit and upper control limit, showing
-		# the calculations you made.
-		target <- mean(subgroup.xbar)
-		Sbar <- mean(subgroup.sd)
-
-		# a_n value is from the table when
-		# subgroup size = 5
-		an <- 0.94
-		an.num <- sqrt(2)*gamma(N.sub/2)
-		an.den <- sqrt(N.sub-1)*gamma(N.sub/2-0.5)
-		an <- an.num/an.den
-		sigma.estimate <- Sbar / an
-		LCL <- target - 3 * sigma.estimate/sqrt(N.sub)
-		UCL <- target + 3 * sigma.estimate/sqrt(N.sub)
-		c(LCL, target, UCL)
-		plot(subgroup.xbar,
-		     ylim=c(LCL-5, UCL+5),
-		     ylab="Subgroup means",
-		     main="Shewhart chart")
-		abline(h=target, col="green")
-		abline(h=UCL, col="red")
-		abline(h=LCL, col="red")
-
 
 .. admonition:: Question
 
@@ -310,15 +256,6 @@ Exercises
 		               scale=1) * 1e6
 		print(f"Defects per million = {round(dpm, 3)}")
 
-	.. code-block:: r
-
-		Cpk <- 1.5
-		n.sigma.distance <- 3 * Cpk
-		dpm <- pnorm(-n.sigma.distance,
-		             mean=0,
-		             sd=1) * 1E6
-		paste0('Defects per million = ', round(dpm,3))
-
 .. admonition:: Question
 
 	Which type of monitoring chart would be appropriate to detect unusual spikes (outliers) in your production process?
@@ -369,9 +306,9 @@ Exercises
 	#.	Assumptions for the CUSUM chart:
 
 		*	We will plot the CUSUM chart on raw data, though you could use subgroups if you wanted to.
-		*	The target value can be the mean (24.17) of all the data, or more robustly, use the median (24.1), especially if we expect problems with the raw data (true of almost every real data set).
+		*	The target value can be the mean (24.18) of all the data, or more robustly, use the median (24.1), especially if we expect problems with the raw data (true of almost every real data set).
 
-	#.	The CUSUM chart, using the median as target value showed a problem starting to occur around :math:`t=300`. So we recalculated the median, using only data from 0 to :math:`t=200`, to avoid biasing the target value. Using this median instead, 23.95, we get the following CUSUM chart:
+		The CUSUM chart, using the median as target value showed a problem starting to occur around :math:`t=300`. So we recalculated the median, using only data from 0 to :math:`t=200`, to avoid biasing the target value. Using this median instead, 23.95, we get the following CUSUM chart:
 
 		.. image:: ../figures/monitoring/aeration-CUSUM.png
 			:alt:	../figures/monitoring/monitoring_exercise_figures.py
@@ -381,10 +318,7 @@ Exercises
 
 	#.	The revised CUSUM chart suggests that the error occurs around 275 min, as evidenced by the steep positive slope thereafter. It should be noted that the CUSUM chart begins to bear a positive slope around 200 min, but this initial increase in the cumulative error would likely not be diagnosable (i.e. using a V-mask).
 
-		.. literalinclude:: ../figures/monitoring/aeration-rate-monitoring.R
-			:language: s
-
-	#.	Using the iterative Shewhart code from the previous question, we used
+	#.	For the Shewhart chart, with the limits calculated in the code below, we used
 
 	 	*	Phase I was taken far enough away from the suspected error: 0 - 200 min
 	 	*	Subgroup size of :math:`n=5`
@@ -403,7 +337,7 @@ Exercises
 
 	If you used the Western Electric rules, in addition to the Shewhart chart limits, you would have picked up a consecutive sequence of 8 points on one side of the target around :math:`t=350`.
 
-	The full solution in Python (the original R is in the ``literalinclude`` above):
+	The full solution in Python:
 
 	.. code-block:: python
 
@@ -444,6 +378,20 @@ Exercises
 		print(f"Shewhart phase 1: xbar={xdb:.1f}, Sbar={sbar:.2f}, "
 		      f"LCL={xdb - half:.1f}, UCL={xdb + half:.1f}")
 		# xbar=23.9, Sbar=1.28, LCL=22.1, UCL=25.8
+
+		# Use these limits on all the data, as if it were phase 2.
+		g_all = aeration[: (len(aeration) // N_sub) * N_sub].reshape(-1, N_sub).T
+		x_all = g_all.mean(axis=0)
+		outside = int(((x_all < xdb - half) | (x_all > xdb + half)).sum())
+		print(f"Subgroups outside: {outside} of {len(x_all)}")
+		# Subgroups outside: 0 of 114
+		fig = pd.Series(x_all).plot.line(title="Shewhart chart")
+		fig.add_hline(y=xdb, line_color="green")
+		fig.add_hline(y=xdb - half, line_color="red")
+		fig.add_hline(y=xdb + half, line_color="red")
+		fig.update_layout(xaxis_title_text="Subgroup number",
+		                  yaxis_title_text="Subgroup average")
+		fig.show()
 
 .. admonition:: Question
 
@@ -501,7 +449,7 @@ Exercises
 		z_{\text{low}}  &= \frac{x_\text{low} - \overline{\overline{x}}}{\hat{\sigma}/\sqrt{n}} = \frac{590 - 714}{106.4/\sqrt{4}} = -2.33 \\
 		z_{\text{high}} &= \frac{x_\text{high} - \overline{\overline{x}}}{\hat{\sigma}/\sqrt{n}} =\frac{820 - 714}{106.4/\sqrt{4}} = +2.00
 
-	The area below -2.33 is ``pnorm(-2.33) = 0.009903076``, though I will accept any value around 1%, eyeballed from the printed tables. The area below +2.00 is 97.73%, which was on the tables already. So the total amount of normal operation within the warning limits is 97.73-1.00 = **96.7%**.
+	The area below -2.33 is ``norm.cdf(-2.33) = 0.009903076`` (with ``norm`` from ``scipy.stats``), though I will accept any value around 1%, eyeballed from the printed tables. The area below +2.00 is 97.72%, which was on the tables already. So the total amount of normal operation within the warning limits is 97.72-1.00 = **96.7%**.
 
 	The asymmetry in their chosen warning limits might be because a violation of the lower bound is more serious than the upper bound.
 
@@ -607,11 +555,27 @@ Exercises
 		print(f"LCL = {LCL:.2f} mm, UCL = {UCL:.2f} mm")
 		# LCL = 1.88 mm, UCL = 2.12 mm
 
-	The R code used to generate the figure:
+	The diagram for part 4, drawn from the same values:
 
-	.. literalinclude:: ../figures/monitoring/plastic-sheet-control-specification-limits.R
-			:language: s
-			:lines: 3-44
+	.. code-block:: python
+
+		import plotly.graph_objects as go
+		from scipy.stats import norm
+
+		# The single measurements have standard deviation sigma; the
+		# subgroup means, which the Shewhart chart plots, sigma / sqrt(n).
+		x = np.linspace(LSL, USL, 500)
+		fig = go.Figure()
+		fig.add_trace(go.Scatter(x=x, y=norm.pdf(x, target, sigma / np.sqrt(n)),
+		                         line_width=4, name="subgroup mean"))
+		fig.add_trace(go.Scatter(x=x, y=norm.pdf(x, target, sigma),
+		                         name="single measurement"))
+		for name, value in (("LSL", LSL), ("LCL", LCL),
+		                    ("UCL", UCL), ("USL", USL)):
+		    fig.add_vline(x=value, line_dash="dash", annotation_text=name)
+		fig.add_vline(x=target)
+		fig.update_layout(xaxis_title="Sheet thickness [mm]")
+		fig.show()
 
 .. admonition:: Question
 
@@ -672,7 +636,7 @@ Exercises
 		:align: center
 		:width: 750px
 
-	Next we remove the subgroups which lie outside the limits. Please try using the code to see how to do it automatically. The new limits, after removing the subgroups beyond the limits from the first round are: LCL = 18.24, target = 21.71 and UCL = 25.19. They barely changed. But the updated plot with subgroups removed is now shown below. There is no need to perform another round of pruning. Only if you used a subgroup size of 4 would you need to do a third round. You could also have just shifted the limits to a different level, for example, to :math:`\pm 4` standard deviations. We can do this if we have enough process knowledge to understand the implication of it, in terms of profit.
+	Next we remove the subgroups which lie outside the limits. Please try using the code to see how to do it automatically. The new limits, after removing the subgroups beyond the limits from the first round are: LCL = 18.24, target = 21.71 and UCL = 25.19. They barely changed. But the updated plot with subgroups removed is now shown below. There is no need to perform another round of pruning. With a subgroup size of 4 or smaller you would need to do a third round. You could also have just shifted the limits to a different level, for example, to :math:`\pm 4` standard deviations. We can do this if we have enough process knowledge to understand the implication of it, in terms of profit.
 
 	.. image:: ../figures/monitoring/Kappa-phaseI-second-round.png
 		:align: center
@@ -686,7 +650,7 @@ Exercises
 
 	The limits identify 2 prolonged periods of unusual operation at sequence point 80 and 140. If we apply the Western Electric rules, we see a third unusual region around sequence step 220. A few other alarms are scattered in the phase 2 data. About 7% of the subgroups lie outside these control limits, so these phase 2 data are definitely not from in-control operation; which we expected from the raw data plot at the start of this question.
 
-	The code for all the calculation steps is provided here in Python, followed by the original R:
+	The code for all the calculation steps is provided here in Python:
 
 	.. code-block:: python
 
@@ -702,6 +666,13 @@ Exercises
 		N_sub = 6              # subgroup size; try other sizes too
 		phase1 = kappa[:2000]  # the first 2000 points are phase 1
 
+		# Plot all the data; the vertical line marks the end of phase 1.
+		fig = pd.Series(kappa).plot.line()
+		fig.add_vline(x=len(phase1))
+		fig.update_layout(xaxis_title_text="Sequence order",
+		                  yaxis_title_text="Kappa number: raw data")
+		fig.show()
+
 		def an(n):
 		    return (np.sqrt(2) * gamma(n / 2)
 		            / (np.sqrt(n - 1) * gamma((n - 1) / 2)))
@@ -715,17 +686,28 @@ Exercises
 		    half = 3 * sbar / (an(N_sub) * np.sqrt(N_sub))
 		    return xbar, xdb - half, xdb, xdb + half
 
+		def shewhart_chart(xbar, LCL, target, UCL, title):
+		    fig = pd.Series(xbar).plot.line(title=title)
+		    fig.add_hline(y=target, line_color="green")
+		    fig.add_hline(y=LCL, line_color="red")
+		    fig.add_hline(y=UCL, line_color="red")
+		    fig.update_layout(xaxis_title_text="Sequence order",
+		                      yaxis_title_text="Subgroup average")
+		    fig.show()
+
 		# Round 1: all phase-1 subgroups.
 		xbar, LCL, target, UCL = shewhart_limits(phase1)
 		print(f"Round 1: LCL={LCL:.2f}, target={target:.2f}, UCL={UCL:.2f}")
 		# Round 1: LCL=18.26, target=21.73, UCL=25.21
+		shewhart_chart(xbar, LCL, target, UCL, "Phase 1 subgroups: round 1")
 
 		# Round 2: drop the subgroups that fell outside, then recompute.
 		keep = (xbar >= LCL) & (xbar <= UCL)
 		kept = phase1[: len(xbar) * N_sub].reshape(-1, N_sub)[keep].ravel()
-		_, LCL, target, UCL = shewhart_limits(kept)
+		xbar, LCL, target, UCL = shewhart_limits(kept)
 		print(f"Round 2: LCL={LCL:.2f}, target={target:.2f}, UCL={UCL:.2f}")
 		# Round 2: LCL=18.24, target=21.71, UCL=25.19
+		shewhart_chart(xbar, LCL, target, UCL, "Phase 1 subgroups: round 2")
 
 		# Phase 2: everything after the first 2000 points.
 		phase2 = kappa[2000:]
@@ -734,10 +716,7 @@ Exercises
 		frac = ((x2 < LCL) | (x2 > UCL)).mean()
 		print(f"Phase 2 fraction outside limits = {100 * frac:.1f}%")
 		# Phase 2 fraction outside limits = 7.1%
-
-	.. literalinclude:: ../figures/monitoring/Kappa-number-monitoring.R
-	       :language: s
-	       :lines: 18-32,36-40,42-80,84-89,91-108,112-117,119-136,140-145,147-151,155-160,162-
+		shewhart_chart(x2, LCL, target, UCL, "Phase 2 subgroups")
 
 .. admonition:: Question
 
@@ -791,8 +770,8 @@ Exercises
 		*	:math:`\bar{\bar{x}} =\frac{1}{K}\sum\limits_{k=1}^K\bar{x}_k= 53.5`\
 		*	:math:`\bar{S} =\frac{1}{K}\sum\limits_{k=1}^K s_k= 1.10`
 		*	:math:`a_n =0.952`
-		*	LCL = :math:`53.5 -3 \cdot\frac{1.10}{0.952\sqrt{6}} = 52.08`
-		*	UCL = :math:`53.5 +3 \cdot\frac{1.10}{0.952\sqrt{6}} = 54.92`
+		*	LCL = :math:`53.5 -3 \cdot\frac{1.10}{0.952\sqrt{6}} = 52.1`
+		*	UCL = :math:`53.5 +3 \cdot\frac{1.10}{0.952\sqrt{6}} = 54.9`
 
 	#.	The Shewhart chart using a subgroup of size 6 is not a useful monitoring chart. There are too many false alarms, which will cause the operators to just ignore the chart. The problem is that the first assumption of independence is not correct and has a detrimental effect, as shown in :ref:`a previous question <lack_of_independence_question>`.
 
@@ -803,13 +782,11 @@ Exercises
 
 	#.	One approach to fixing the problem is to subsample the data, i.e. only use every :math:`k^\text{th}` data point as the raw data, e.g. :math:`k=10`, and then form subgroups from that sampled data.
 
-		Another is to use a larger subgroup size. Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, and the corresponding ``acf(...)`` function in R to verify the degree of relationship. Using this function we can see the raw data are unrelated after the 17th lag, so we could use subgroups of that size. However, even then we see the Shewhart chart showing frequent violation, though fewer than before.
+		Another is to use a larger subgroup size. Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, which ``plot_acf(...)`` from ``statsmodels`` draws in the code below, to verify the degree of relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond about the 17th lag, so we could use subgroups of that size. However, even then we see the Shewhart chart showing frequent violation, though fewer than before.
 
 		Yet another alternative is to use an EWMA chart, which takes the :index:`autocorrelation` into account. However, the EWMA chart limits are found from the assumption that the subgroup means (or raw data, if subgroup size is 1), are independent.
 
 		So we are finally left with the conclusion that perhaps there data really are not from in control operation, or, if they are, we must manually adjust the limits to be wider.
-
-		.. Source code: ../figures/monitoring/CO2-question.R
 
 	.. code-block:: python
 
@@ -874,7 +851,8 @@ Exercises
 
 		LCL, xdb, UCL = shewhart_limits(
 		    subgroups_xbar, subgroups_S, N_sub)
-		(LCL, xdb, UCL)
+		print(f"LCL = {LCL:.1f}, target = {xdb:.1f}, UCL = {UCL:.1f}")
+		# LCL = 52.1, target = 53.5, UCL = 54.9
 
 		# Any points outside these limits?
 		fig = pd.Series(subgroups_xbar).plot.line(
@@ -886,87 +864,6 @@ Exercises
 		fig.add_hline(y=LCL, line_color="red")
 		fig.add_hline(y=xdb, line_color="green")
 		fig.show()
-
-	.. code-block:: r
-
-		file <- 'https://openmv.net/file/gas-furnace.csv'
-		data <- read.csv(file)
-		CO2 <- data$CO2
-		N.raw <- length(CO2)
-		N.sub <- 6
-
-		# Change ``N.sub`` to 10, 15, 20, etc
-		# At N.sub <- 17 we see the
-		# autocorrelation disappear
-
-		# Plot all the data
-		par(mar=c(4.2, 4.2, 0.5, 0.5))
-		par(cex.lab=1.3, cex.main=1.5,
-		    cex.sub=1.5, cex.axis=1.5)
-		plot(CO2, type="p", pch=".", cex=2,
-		     main="", ylab="CO2: raw data",
-		     xlab="Sequence order")
-
-		# Create the subgroups on ALL the raw data.
-		# Form a matrix with `N.subgroup` rows by
-		# placing the vector of data down each row,
-		# then going across to form the columns.
-		# Calculate the mean and standard deviation
-		# within each subgroup (columns of the matrix)
-
-		subgroups <- matrix(CO2, N.sub, N.raw/N.sub)
-		subgroups.S <- apply(subgroups, 2, sd)
-		subgroups.xbar <- apply(subgroups, 2, mean)
-		ylim <- range(subgroups.xbar) + c(-3, +3)
-
-		# Keep adjusting N.sub until you don't see
-		# any autocorrelation between subgroups
-		acf(subgroups.xbar)
-
-		# Create a function to calculate
-		# Shewhart chart limits
-		shewhart_limits <- function(xbar, S,
-		                        sub.n, N.stdev=3){
-		  # Give the xbar and S vector containing
-		  # the subgroup means and standard
-		  # deviations.  Also give the subgroup
-		  # size used. Returns the lower and upper
-		  # control limits for the Shewhart chart
-		  # (UCL and LCL) which are N.stdev away
-		  # from the target.
-
-		  # xdb = x.double.bar = mean of means
-		  xdb <- mean(xbar)
-		  s.bar <- mean(S)
-		  num.an <- sqrt(2)*gamma(sub.n/2)
-		  den.an <- sqrt(sub.n-1)*gamma((sub.n-1)/2)
-		  an <- num.an / den.an
-		  LCL <- xdb - 3*s.bar/(an*sqrt(sub.n))
-		  UCL <- xdb + 3*s.bar/(an*sqrt(sub.n))
-		  return(list(LCL, xdb, UCL))
-		}
-
-		limits <- shewhart_limits(subgroups.xbar,
-		                     subgroups.S, N.sub)
-		LCL <- limits[1]
-		xdb <- limits[2]
-		UCL <- limits[3]
-		c(LCL, xdb, UCL)
-
-		# Any points outside these limits?
-		par(mar=c(4.2, 4.2, 0.5, 0.5))
-		par(cex.lab=1.3, cex.main=1.5,
-		    cex.sub=1.5, cex.axis=1.5)
-		plot(subgroups.xbar, type="b", pch=".",
-		     cex=5, main="", ylim=ylim,
-		     ylab="Phase I subgroups: round 1",
-		     xlab="Sequence order")
-		abline(h=UCL, col="red")
-		abline(h=LCL, col="red")
-		abline(h=xdb, col="green")
-		lines(subgroups.xbar, type="b", pch=".",
-		      cex=5)
-
 
 .. admonition:: Question
 
@@ -996,7 +893,7 @@ Exercises
 			\text{using}\,\,a_n		&=  0.886\qquad \text{for a subgroup size of 3}\\
 			\text{and}\,\,\overline{\overline{x}} &= 75.3
 
-		Noticing that the mean for subgroup 42, :math:`\overline{x}_{42}=63.3`, falls below this LCL, the control limits were recalculated excluding this subgroup from phase 1 data (see R-code). Following this adjustment, the new control limits were calculated to be:
+		Noticing that the mean for subgroup 42, :math:`\overline{x}_{42}=63.3`, falls below this LCL, the control limits were recalculated excluding this subgroup from phase 1 data (see the code below). Following this adjustment, the new control limits were calculated to be:
 
 		*	LCL = 65.0
 		*	UCL = 85.8
@@ -1016,8 +913,6 @@ Exercises
 	.. raw:: html
 
 		<div style="clear: both;"></div>
-
-	.. Source code: ../figures/monitoring/batch-yield-and-purity-recursive.R
 
 	.. code-block:: python
 
@@ -1082,74 +977,6 @@ Exercises
 		    keep = (x_mean >= LCL) & (x_mean <= UCL)
 		    x_sd = x_sd[keep]
 		    x_mean = x_mean[keep]
-
-	.. code-block:: r
-
-		# Thanks to Mudassir for his source code to
-		# recursively calculate the limits. Some
-		# updates were made.
-
-		file <- 'https://openmv.net/file/batch-yield-and-purity.csv'
-		data <- read.csv(file)
-		y <- data$yield
-		variable <- "Yield"
-		N <- 3
-
-		# No further changes required. The code
-		# below will work for any new data set
-		subgroups <- matrix(y, N, length(y)/N)
-		x.mean <- numeric(length(y)/N)
-		x.sd <- numeric(length(y)/N)
-
-		# Calculate mean and sd of subgroups
-		# (see R-tutorial)
-		x.mean <- apply(subgroups, 2, mean)
-		x.sd <- apply(subgroups, 2, sd)
-		ylim <- range(x.mean) + c(-5, +5)
-		k <- 1
-		doloop <- TRUE
-
-		# Prevent infinite loops
-		while (doloop & k < 5){
-
-		  num.an <- sqrt(2)*gamma(N/2)
-		  den.an <- sqrt(N-1)*gamma((N-1)/2)
-		  an <- num.an / den.an
-
-		  S <- mean(x.sd)
-		  xdb <- mean(x.mean) # x-double bar
-		  LCL <- xdb - (3*S/(an*sqrt(N)))
-		  UCL <- xdb + (3*S/(an*sqrt(N)))
-		  print(c(LCL, UCL))
-
-		  # Create a figure on every loop
-		  par(mar=c(4.2, 4.2, 0.5, 0.5))
-		  par(cex.lab=1.3, cex.main=1.5,
-		      cex.sub=1.5, cex.axis=1.5)
-		  plot(x.mean, type="b", pch=".",
-		       cex=5, main="",
-		  ylab=paste("Phase I subgroups: round", k),
-		       xlab="Sequence order", ylim=ylim)
-		  abline(h=UCL, col="red")
-		  abline(h=LCL, col="red")
-		  abline(h=xdb, col="green")
-		  lines(x.mean, type="b", pch=".", cex=5)
-
-		  if (!(any(x.mean < LCL) | any(x.mean > UCL))){
-		    # Finally!  No more points to exclude
-		    doloop <- FALSE
-		  }
-		  k <- k + 1
-
-		  # Retain in x.sd and x.mean only those
-		  # entries that are within the control
-		  # limits
-		  x.sd <- x.sd[x.mean>=LCL]
-		  x.mean <- x.mean[x.mean>=LCL]
-		  x.sd <- x.sd[x.mean<=UCL]
-		  x.mean <- x.mean[x.mean<=UCL]
-		} # end: while doloop
-
 
 .. admonition:: Question
 

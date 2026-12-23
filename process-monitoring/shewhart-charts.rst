@@ -46,7 +46,7 @@ Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in pract
 		\text{LCL}                                           &\leq&  \mu                                              &\leq& \text{UCL}
 	\end{array}
 
-The reason for :math:`c_n = \pm 3` is that the total area between that lower and upper bound spans 99.73% of the area (in R: ``pnorm(+3) - pnorm(-3)`` gives 0.9973). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
+The reason for :math:`c_n = \pm 3` is that the total area between that lower and upper bound spans 99.73% of the area (``norm.cdf(3) - norm.cdf(-3)`` gives 0.9973, with ``norm`` from ``scipy.stats``). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
 
 The algebra above is written as an interval that brackets :math:`\mu`, but in operation the centre line is held fixed (at the target, or at |xdb| once it is estimated) and these same limits are used to bracket each newly plotted :math:`\overline{x}`. The two views give the identical LCL and UCL because the interval is symmetric about the centre.
 
@@ -98,7 +98,7 @@ The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviati
 
 ..	See Devore, page 683
 
-More generally, using the :math:`\Gamma(...)` function, for example ``gamma(...)`` in R or MATLAB, or ``math.gamma(...)`` in Python, you can reproduce the above :math:`a_n` values.
+More generally, using the :math:`\Gamma(...)` function, for example ``math.gamma(...)`` in Python, you can reproduce the above :math:`a_n` values.
 
 .. math::
 
@@ -195,58 +195,6 @@ In source code:
 	UCL = xdb + (3 * S / (an * np.sqrt(N_sub)))
 	print(f"Control limits: [{round(LCL)}; "
 	      f"{round(UCL)}]")
-
-.. code-block:: r
-
-	# Given information (but calculate yourself
-	# from https://openmv.net/info/rubber-colour)
-	xbar = c(245, 239, 239, 241, 241, 241, 238,
-	         238, 236, 248, 233, 236, 246, 253,
-	         227, 231, 237, 228, 239, 240)
-
-	# Number of measurements per subgroup
-	N.sub = 5
-
-	# Average of the 20 standard deviations
-	# of the 20 subgroups
-	S = 9.28
-
-	# xdb = x double bar = overall mean =
-	#       mean of the means
-	xdb = mean(xbar)
-
-	num.an = sqrt(2) * gamma(N.sub/2)
-	den.an = sqrt(N.sub-1) * gamma((N.sub-1)/2)
-	an = num.an / den.an
-
-	LCL = xdb - (3 * S/(an * sqrt(N.sub)))
-	UCL = xdb + (3 * S/(an * sqrt(N.sub)))
-	paste0('Control limits: [', round(LCL, 2),
-	       '; ', round(UCL,2), ']')
-
-	paste0('Number > UCL: ', sum(xbar > UCL))
-	paste0('Number < LCL: ', sum(xbar < LCL))
-
-	# Exclude the one subgroup above the UCL.
-	# Do this by setting it to 'NA' (missing)
-	xbar[xbar > UCL] = NA
-
-	# Calculate the mean, removing missing
-	# values (ignore it).
-	xdb = mean(xbar, na.rm=TRUE)
-
-	# 'S' will change also. If you download the
-	# raw data (link above), you can prove
-	# that the new 'S' will be:
-	S = 9.68
-
-	# The 'an' and 'N.sub' will not change.
-
-	LCL = xdb - (3 * S/(an * sqrt(N.sub)))
-	UCL = xdb + (3 * S/(an * sqrt(N.sub)))
-	paste0('Control limits: [', round(LCL, 0),
-	       '; ', round(UCL,0), ']')
-
 
 Phase 1 versus phase 2 in this example
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -368,15 +316,6 @@ The table highlights that :math:`\beta` is a function of the amount by which the
 
 	print(" ".join(f"{b:.4f}" for b in beta))
 	# 0.9936 0.9772 0.9332 0.8413 0.5000 0.1587
-
-.. code-block:: r
-
-	n <- 4
-	delta <- c(0.25, 0.50, 0.75, 1.00, 1.50, 2.00)
-	beta <- pnorm(+3 - delta*sqrt(n)) -
-	        pnorm(-3 - delta*sqrt(n))
-
-	sprintf('%.4f', beta)
 
 .. _monitoring_shewart_chart_slugishness:
 
