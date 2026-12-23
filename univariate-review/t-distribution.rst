@@ -27,7 +27,7 @@ An obvious way out of our dilemma is to replace :math:`\sigma` by the sample sta
 	:width: 900
 	:alt: fake width
 
-There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution (carefully note that in the previous section we didn't have this restriction!). Fortunately it is easy to check this requirement: just use the :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>`. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
+There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution. In the previous section the requirement was weaker: the average of values from another distribution is still approximately normally distributed, and the approximation improves as :math:`n` increases. The :math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, an interval built from it contains :math:`\mu` less often than its stated level of confidence. The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a strong departure from this requirement. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
 
 .. image:: ../figures/univariate/t-distribution-derivation.png
 	:align: center
@@ -111,7 +111,7 @@ Calculating the t-distribution
 		# similar, but the areas are slightly
 		# different.
 
--	And similarly to the ``norm.ppf`` function which returns the ordinate for a given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, close enough to 1.0, which is the inverse of the previous example.
+-	And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, close enough to 1.0, which is the inverse of the previous example.
 
 	.. code-block:: python
 
@@ -128,7 +128,7 @@ Calculating the t-distribution
 		print(round(t.ppf(p, df=dof), 7))  # 0.0
 
 		# Both distributions have their 50%
-		# quantile at p=0. But try it for
+		# quantile at x = 0. But try it for
 		# other values of probability, p.
 
 .. _univariate_confidence_interval_t_distribution:
@@ -172,9 +172,9 @@ If we repeat this process with a different set of 9 samples we will get a differ
 
 #.	Using the Central limit theorem, from what distribution does :math:`\overline{x}` come, and what are its parameters?
 
-		:math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n \right)`, requiring only that the samples are independent estimates of the population viscosity.
+		:math:`\overline{x} \sim \mathcal{N}\left(\mu, \sigma^2/n \right)`, approximately, requiring that the samples are independent estimates of the population viscosity.
 
-		The Central limit theorem gives us this normality of :math:`\overline{x}` even when the individual :math:`x_i` are not normally distributed. To use the :math:`t`-distribution in the steps that follow, however, we will additionally require the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot in the step below.
+		The Central limit theorem gives us this normality of :math:`\overline{x}` approximately, and better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. To use the :math:`t`-distribution in the steps that follow, however, we will additionally require the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot in the step below.
 
 #.	Assume, for some hypothetical reason, that we know the population viscosity standard deviation is :math:`\sigma=3.5` units. Calculate a lower and upper bound for :math:`\mu`:
 
@@ -187,7 +187,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 			          &= 20 - 2.286 = {\bf 17.7} \\
 			\text{UB} &= 20 + 2.286 = {\bf 22.3}
 
-#.	We can confirm these 9 samples are normally distributed by using a q-q plot (not shown, but you can use the code below to generate the plot). This is an important requirement to use the :math:`t`-distribution, next.
+#.	A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but you can use the code below to generate the plot). With so few points the plot can reveal only a strong departure. This is an important requirement to use the :math:`t`-distribution, next.
 
 #.	Calculate an estimate of the standard deviation.
 
@@ -261,7 +261,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 		print(f"[{round(LB, 1)}; {round(UB, 1)}]")
 		# [17.1; 22.9]
 
-Comparing the answers for parts 4 and 8 we see the interval, for the same level of 95% certainty, is wider when we have to estimate the standard deviation. This makes sense: the standard deviation is an estimate (meaning there is error in that estimate) of the true standard deviation. That uncertainty must propagate, leading to a wider interval within which we expect to locate the true population viscosity, :math:`\mu`.
+Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence, is wider when we have to estimate the standard deviation. This makes sense: the standard deviation is an estimate (meaning there is error in that estimate) of the true standard deviation. That uncertainty must propagate, leading on average to a wider interval for the true population viscosity, :math:`\mu`, because the critical value is larger (2.306 against 1.960). In this sample the estimate :math:`s = 3.81` is also larger than :math:`\sigma = 3.5`.
 
 We will interpret confidence intervals in more detail a :ref:`little later on <univariate_confidence_intervals>`.
 

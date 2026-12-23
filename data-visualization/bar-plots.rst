@@ -24,12 +24,12 @@ Here is some advice for bar plots:
 	.. literalinclude:: /data-visualization/gists/quarterly-profit-barplots.py
 		:language: python
 
--	Bar plots can be wasteful as each data point is repeated several times:
+-	Bar plots can be wasteful as each data point is repeated several times. For a vertical bar with its number printed above it:
 
 	#. Left edge (line) of each bar
 	#. Right edge (line) of each bar
 	#. The height of the colour in the bar
-	#. The number's position (up and down along the *y*-axis)
+	#. The number's position along the value axis
 	#. The top edge of each bar, just below the number
 	#. The number itself
 

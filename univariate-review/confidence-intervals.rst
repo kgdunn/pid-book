@@ -5,15 +5,15 @@ Confidence intervals
 
 .. index:: confidence interval
 
-So far we have calculated point estimates of parameters, called statistics. In the last section in the :math:`t`-distribution we already calculated a confidence interval. In this section we formalize the idea, starting with an example.
+So far we have calculated point estimates of parameters, such as the sample mean. In the last section in the :math:`t`-distribution we already calculated a confidence interval. In this section we formalize the idea, starting with an example.
 
-*Example*: a new customer is evaluating your product, they would like a confidence interval for the impurity level in your sulphuric acid. You can tell them: "*the range from 429ppm to 673ppm contains the true impurity level with 95% confidence*". This is a compact representation of the impurity level. You could have told your potential customer that
+*Example*: a new customer is evaluating your product, they would like a confidence interval for the impurity level in your sulphuric acid. You can tell them: "*the range from 497 ppm to 605 ppm contains the true mean impurity level with 95% confidence*". This is a compact representation of the mean impurity level. You could have told your potential customer that
 
-	- the sample mean from the last year of data is 551 ppm
-	- the sample standard deviation from the last year of data is 102 ppm
-	- the last year of data are normally distributed
+	- the sample mean from the last 16 lots is 551 ppm
+	- the sample standard deviation from the last 16 lots is 102 ppm
+	- the values from the last 16 lots are normally distributed
 
-But a confidence interval conveys a similar concept, in a useful manner. It gives an estimate of the location and spread and uncertainty associated with that parameter (e.g. impurity level in this case).
+But a confidence interval combines these in one statement about the mean impurity level and the uncertainty in it. The spread from one lot to the next is described by the standard deviation, not by the interval.
 
 Let's return to the previous viscosity example, where we had the 9 viscosity measurements ``23, 19, 17, 18, 24, 26, 21, 14, 18``. The sample average was :math:`\overline{x} = 20.0` and the standard deviation was :math:`s = 3.81`. The :math:`z`-value is: :math:`z = \dfrac{\overline{x} - \mu}{s/\sqrt{n}}`. And we showed this was distributed according to the :math:`t`-distribution with 8 degrees of freedom.
 
@@ -41,13 +41,13 @@ Interpreting the confidence interval
 
 -	The expression in :eq:`CI-mean-variance-unknown-repeated` should not be interpreted to mean that the viscosity is 20 units and lies inside the LB (lower-bound) to UB (upper-bound) range of 17.1 to 22.9 with a 95% probability. In fact, the sample mean lies exactly at the mid-point of the range with 100% certainty - that is how the range was calculated.
 
--	What the expression in :eq:`CI-mean-variance-unknown-repeated` **does imply** is that :math:`\mu` lies in this interval. The confidence interval is a range of possible values for :math:`\mu`, not for :math:`\overline{x}`. Confidence intervals are for parameters, not for statistics.
+-	The expression in :eq:`CI-mean-variance-unknown-repeated` **is a statement about** :math:`\mu`: the confidence interval is a range of plausible values for :math:`\mu`, not for :math:`\overline{x}`. Confidence intervals are for parameters, not for statistics.
 
 -	Notice that the upper and lower bounds are a function of the data sample used to calculate :math:`\overline{x}` and the number of points, :math:`n`. If we take a different sample of data, we will get different upper and lower bounds.
 
 -	What does the level of confidence mean?
 
-		It is the probability that the true population viscosity, :math:`\mu` is in the given range. At 95% confidence, it means that 5% of the time the interval *will not contain* the true mean. So if we collected 20 sets of :math:`n` samples, 19 times out of 20 the confidence interval range **will contain** the true mean, but one of those 20 confidence intervals is expected not to contain the true mean.
+		The level of confidence describes how often the method succeeds, not the probability that :math:`\mu` is in one calculated range. If we repeatedly collected sets of :math:`n` samples and calculated a 95% confidence interval from each set, about 95% of those intervals *would contain* the true mean, :math:`\mu`, and about 5% *would not*: on average, 1 interval in 20 misses. Any one calculated interval, such as 17.1 to 22.9, either contains :math:`\mu` or does not.
 
 -	What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for 90%, 95%, 99%.
 
@@ -105,7 +105,7 @@ Confidence interval for the mean from a normal distribution
 
 .. youtube:: https://www.youtube.com/watch?v=yyK1O3JKd1U&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=15
 
-The aim here is to formalize the calculations for the confidence interval of :math:`\overline{x}`, given a sample of :math:`n`
+The aim here is to formalize the calculation of the confidence interval for the population mean, :math:`\mu`, given a sample of :math:`n`
 
 	a)	independent points, taken from
 	b)	the normal distribution.

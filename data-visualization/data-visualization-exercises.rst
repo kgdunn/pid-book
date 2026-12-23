@@ -295,7 +295,7 @@ Exercises
 
 	The general negative correlation in the scatter plot, and the trends observed in the time-series plots ask you to infer a relationship between the two trajectories. In this case the plot's author would like you to infer that increased cellphone penetration in the population has been (partly) responsible for the reduction in kidnappings.
 
-	This relationship may, or may not be, causal in nature. The only way to ascertain causality would be to do an experiment: in this case, you would remove cellphone antennae and see if kidnappings increased again. This example outlines the problem with trends and data observed from society - we can never be sure the phenomena are causal:
+	This relationship may, or may not be, causal in nature. The most reliable way to ascertain causality would be to do an experiment: in this case, you would remove cellphone antennae and see if kidnappings increased again. This example outlines the problem with trends and data observed from society - without an experiment we cannot be confident the phenomena are causal:
 
 		*	firstly we couldn't possibly perform that experiment of removing cell towers, and
 		*	even if we could, the time scales are too long to control the experimental conditions: something else would change while we were doing the experiment.
@@ -438,7 +438,7 @@ Exercises
 
 	#.	This is a tough one to answer. The data are compelling in their lack of scatter. Usually systems with dubious correlations show a high degree of scatter. As before, colour or shape codes for each country will give a better idea of cause and effect. I suspect this plot shows a strong correlation simply because there are small clusters for each country that are close together, but the negative trend simply comes from a country-to-country difference.
 
-		As emphasized before in this course, we can only truly tell causality by doing an experiment. Here there are no major ethical obligations, however it is unlikely that you would be able to convince companies to enforce short vs long working hours so you can observe productivity. The time before the change also takes effect is likely very long.
+		As emphasized before in this course, the most reliable way to tell causality is by doing an experiment. Here there are no major ethical obligations, however it is unlikely that you would be able to convince companies to enforce short vs long working hours so you can observe productivity. The time before the change also takes effect is likely very long.
 
 		So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard that people whose work-life balance is better are more productive), but we cannot test it explicitly.
 

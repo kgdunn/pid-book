@@ -44,7 +44,9 @@ Chapter 4 introduces the area of multivariate data. The first natural applicatio
 
 Chapter 5 covers :ref:`designed experiments <SECTION-design-analysis-experiments>`, where we intentionally introduce variation into our system to learn more about it. We learn how to use the models from the experiments to optimize our process (e.g. for improved profitability).
 
-The final chapter, Chapter 6, is on :ref:`latent variable modelling <SECTION_latent_variable_modelling>` where we learn how to deal with multiple variables and extract information from them. This section is divided in several chapters (PCA, PLS, and applications). It is still a work in progress and will be improved in the future.
+Chapter 6 covers :ref:`latent variable modelling <SECTION_latent_variable_modelling>` (PCA, PCR and PLS), where we learn how to deal with multiple variables and extract information from them.
+
+The final chapter, Chapter 7, :ref:`applies the methods of the earlier chapters <SECTION-applications-pid>`: troubleshooting, multivariate and batch monitoring, soft sensors, image analysis and product development.
 
 The chapters build on one another, as the figure below shows. Data visualization, in Chapter 1,
 is used in every chapter, so it sits under all of them. Each method chapter sits above the chapters

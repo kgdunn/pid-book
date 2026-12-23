@@ -21,8 +21,8 @@ mineral density. The negative correlation is just as clear, yet neither variable
 both change with a third variable that is not on the plot, the person's age. Such a hidden third
 variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter
 plot shows the association between two variables; it cannot, on its own, tell you whether that
-association is causal. Establishing causality requires deliberately changing one variable and
-observing the response, which is the subject of the chapter on
+association is causal. The most reliable way to establish causality is to deliberately change one
+variable, in randomized order, and observe the response, which is the subject of the chapter on
 :ref:`designed experiments <SECTION-design-analysis-experiments>`.
 
 This source code generates similar, but not identical, figures to those shown here in the text.
