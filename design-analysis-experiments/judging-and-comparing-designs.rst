@@ -20,6 +20,8 @@ follows almost immediately: when you are handed two or three candidate designs
 (perhaps a small screening design, a slightly larger one, and a classical response
 surface design), how do you decide which is *better*?
 
+.. _kg-judge-separability-and-precision-separately:
+
 A good design has to do two separate jobs well, and it helps to keep them apart in
 your mind:
 
@@ -42,6 +44,8 @@ design families and closes with a checklist for choosing among them.
 
 Prediction variance
 ~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-prediction-variance:
 
 We rarely stop at the coefficients; in :ref:`response surface work <DOE-RSM>` we use the
 model to *predict*, and to chase an optimum, so the variance of a prediction is what we
@@ -85,8 +89,12 @@ against extrapolation.
 
 This and every figure in this subchapter is reproducible with `process_improve
 <https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``, which
-includes the ``expt`` and ``ilp`` extras needed for the Box-Behnken, central composite, and
-OMARS designs used below).
+installs every optional extra). The designs on this page and on the :ref:`companion page
+<DOE-omnibus-comparison>` need none of those extras: ``process_improve`` builds the Box-Behnken
+and central composite designs itself, and ``generate_omars`` solves its integer program with the
+HiGHS solver that ships with SciPy. The four-factor, thirteen-run OMARS design used on this page
+is small enough for ``generate_omars`` to find by exhaustive enumeration (every feasible design
+of that size is listed and scored).
 Each block imports what it needs and reuses variables defined in the blocks before it, so paste
 them in order. The prediction variance of the three-run quadratic design is a closed form:
 
@@ -104,6 +112,8 @@ them in order. The prediction variance of the three-run quadratic design is a cl
 	fig.add_vrect(x0=1, x1=1.6, fillcolor="LightSalmon", opacity=0.2, line_width=0)
 	fig.update_layout(xaxis_title="x (coded)", yaxis_title="Prediction variance / sigma^2")
 	fig.show()
+
+.. _kg-scaled-prediction-variance:
 
 .. figure:: ../figures/doe/prediction-variance-extrapolation.png
     :align: center
@@ -126,8 +136,8 @@ is the :index:`scaled prediction variance <pair: scaled prediction variance; exp
     \text{SPV}(\mathbf{x}) = N\, \mathbf{x}_m(\mathbf{x})^T \mathbf{M}^{-1} \mathbf{x}_m(\mathbf{x})
                            = \frac{N\,\text{Var}\big(\widehat{y}(\mathbf{x})\big)}{\sigma^2}
 
-The SPV depends only on the geometry of the design. The G-optimal value is its maximum
-over the region, and the I-optimal value is its average over the region (V-optimality is the
+The SPV depends only on the geometry of the design. The G-criterion is its maximum
+over the region, and the I-criterion is its average over the region (V-optimality is the
 same average taken over a chosen set of points rather than over the whole region).
 
 A worked example: augmenting a small design
@@ -264,9 +274,23 @@ warning to keep for later: the raw criteria scale with the number of runs :math:
 cannot be used to compare designs of different size. We undo that scaling below. For the same
 reason, the base design cannot be compared with either five-run design.
 
+.. _kg-scale-sensitivity-of-optimality-criteria:
+
+The raw criteria scale with the spread of the runs as well as with their number. For the base
+design, multiplying every coded setting by :math:`c > 1` multiplies the linear column of
+:math:`\mathbf{X}` by :math:`c` and the squared column by :math:`c^2`, so :math:`D` grows by a
+factor of :math:`(c \cdot c^2)^2 = c^6`, :math:`A` falls and :math:`E` rises, while the design
+keeps its shape. This
+:index:`scale sensitivity <pair: scale sensitivity of optimality criteria; experiments>` means two
+designs can be compared only when they cover the same region, in the same coded units, as the two
+five-run designs here do. Recoding both designs in the same way leaves the ratio of their :math:`D`
+values unchanged, for the reason shown for :ref:`categorical codings <DOE-categorical-factors>`, and
+leaves :math:`G` and :math:`I` unchanged over the recoded region, but it can reorder the two designs
+on :math:`A` and :math:`E`.
+
 The fair comparison is between the two five-run designs, and here the criteria start to help make a
 decision. Adding the two extreme points maximises :math:`D` (16 versus 12 when adding two replicate
-centre points): spreading runs to the boundary buys more joint information on the coefficient
+centre points): spreading runs to the boundary gives more joint information on the coefficient
 estimates, so it is the choice when the goal is to estimate the coefficients jointly.
 
 Adding the two centre points instead reduces :math:`A` (1.67 versus 2.50) because it lowers the
@@ -321,8 +345,8 @@ A running comparison: a DSD and an OMARS design
 The running example for the rest of the subchapter is a pair of four-factor designs, both fitted on
 the main-effects-plus-quadratic model: a nine-run :ref:`definitive screening design
 <DOE-definitive-screening-designs>` and a thirteen-run *orthogonal minimally aliased response
-surface* (OMARS) design that spends its four extra runs to buy two estimable two-factor
-interactions. OMARS designs are a recent generalization of the definitive screening design: they
+surface* (OMARS) design that uses its four extra runs to make two two-factor interactions
+estimable. OMARS designs are a recent generalization of the definitive screening design: they
 keep the main effects orthogonal to every second-order term while trading a handful of runs for
 interaction estimability, and the definitive screening designs are themselves a special case within
 that family.
@@ -343,25 +367,28 @@ worst-case values; the next section uses it to draw the plot.
 	import numpy as np
 	import pandas as pd
 	import plotly.graph_objects as go
-	from process_improve.experiments import Factor, evaluate_design, generate_design, generate_omars, is_omars
+	from process_improve.experiments import (Factor, evaluate_design, generate_design,
+	                                         generate_omars, is_omars)
 
 	def fds(design, model, *, n_samples, seed=1):
 	    """Region prediction-variance summary from ``evaluate_design``: the FDS
 	    curve (fraction of the design space vs prediction variance, scaled and
 	    unscaled) together with the average and worst-case values. The 2**k cube
-	    vertices, where the worst case usually sits, are included by default."""
+	    vertices, where the worst case often sits, are included by default."""
 	    cols = [chr(ord("A") + i) for i in range(np.shape(design)[1])]
 	    df = pd.DataFrame(np.asarray(design, float), columns=cols)
 	    return evaluate_design(df, model=model, metric="fds", n_samples=n_samples,
-	                           random_seed=seed, fds_resolution=200)["fds"]
+	                           random_state=seed, fds_resolution=200)["fds"]
 
 	# Both four-factor designs come from process_improve: the 9-run DSD and the
 	# precision-optimal (A-optimal) 13-run OMARS member of the same foldover family,
 	# the latter carrying two estimable two-factor interactions. is_omars confirms each.
 	factors4 = [Factor(name=c, low=-1, high=1) for c in "ABCD"]
-	dsd4 = np.asarray(generate_design(factors4, design_type="dsd").design[list("ABCD")], float)
-	omars4 = np.asarray(generate_omars(factors4, n_runs=13, model="main_quadratic",
-	                                   selection_criterion="a_optimal").design[list("ABCD")], float)
+	dsd4 = np.asarray(generate_design(factors4, design_type="dsd", budget=9)  # 13 runs without a budget
+	                  .design[list("ABCD")], float)
+	omars4 = np.asarray(
+	    generate_omars(factors4, n_runs=13, model="main_quadratic",
+	                   selection_criterion="a_optimal").design[list("ABCD")], float)
 	assert is_omars(dsd4) and is_omars(omars4)
 	model4 = " + ".join(list("ABCD") + [f"I({c}**2)" for c in "ABCD"])
 
@@ -386,12 +413,15 @@ So we sample the region. Scatter a large number of locations, tens of thousands 
 below uses 80,000), uniformly at random across the coded factor region: for :math:`k` factors that
 means drawing each coordinate independently and uniformly on :math:`[-1, +1]`, so the points fill
 the cube evenly. One point is easy to miss: uniform random sampling almost never lands exactly on a
-corner of the cube, yet the prediction variance is usually largest at a vertex, where the G-optimal
-worst case sits. Add the :math:`2^k` extreme vertices back to the sampled set explicitly, so the
+corner of the cube, yet the prediction variance is often largest at a vertex (the worst case can
+also sit inside an edge or a face, which :ref:`the search for G <DOE-worst-case-search>` below
+handles). Add the :math:`2^k` extreme vertices back to the sampled set explicitly, so the
 worst-case (right-hand) tail of the curve is represented and the region is covered fairly. At every
 one of those locations we evaluate the SPV formula. We now hold tens of thousands of SPV values, one
 per sampled location, a dense picture of how precisely the fitted model would predict across the
 entire region.
+
+.. _kg-fraction-of-design-space-plot:
 
 Finally we turn that cloud of numbers into a curve. Sort the SPV values from smallest to largest.
 The :math:`i`-th value in the sorted list is plotted at horizontal position
@@ -410,9 +440,9 @@ shape. What to read off it:
         centre;
     *   the **median** (:math:`f = 0.5`): the typical precision you will experience;
     *   the **right end** (:math:`f \to 1`): the worst SPV in the region, which is the
-        G-optimal value, usually at a corner;
+        G-criterion, usually at a corner;
     *   the **overall height**: lower is more precise everywhere, and the area under the
-        curve is essentially the V-/I-optimal (average) value;
+        curve is essentially the I-criterion (the average);
     *   the **flatness**: a flat curve means uniform precision across the whole region,
         which is the response-surface ideal: you predict equally well everywhere. A
         curve that ramps up sharply at the right predicts well in the middle but poorly
@@ -449,21 +479,48 @@ The thirteen-run OMARS curve sits *below* the nine-run DSD curve for roughly the
 quarters of the region: it has lower best-case, median, and average prediction variance.
 But the two curves **cross** near :math:`f \approx 0.73`, and the thirteen-run OMARS curve then
 rises well above: its worst-case prediction variance is noticeably higher. This crossing is the
-practical tension between V- (average) and G- (worst-case) optimality, and it has a physical cause:
+practical tension between I- (average) and G- (worst-case) optimality, and it has a physical cause:
 the larger design here places fewer runs out near the edge of the region, so prediction there
 behaves like mild extrapolation. The reading is concrete: if you care about prediction on
 average across the space (typical optimization work), prefer the larger design; if you must
 predict reliably even in the worst spot, the flatter nine-run DSD curve is the safer choice.
 
+.. _DOE-worst-case-search:
+
 One detail of method is worth stating, because it is easy to get wrong. The worst-case figure
-:math:`G` is a maximum over the whole design region, and that maximum can sit exactly at an extreme
-corner (a vertex of the :math:`[-1, 1]` cube), where random interior sampling rarely lands.
-``evaluate_design`` therefore adds the cube vertices to its interior sample by default (its
-``include_vertices`` argument). Including them lifts the nine-run DSD's :math:`G` from :math:`8.98`
-to :math:`9.00`, a maximum that turns out to sit precisely at a corner, and leaves the thirteen-run
-OMARS value at :math:`12.70` because its worst case lies in the interior. The shift is tiny, so it
-changes no conclusion here, but including the extreme points is the correct procedure, and the
-:ref:`omnibus comparison <DOE-omnibus-comparison>` relies on it.
+:math:`G` is a maximum over the whole design region, and a uniform sample of the region seldom lands
+on the point where that maximum sits. When it sits at a corner (a vertex of the :math:`[-1, 1]`
+cube), the vertices that ``evaluate_design`` adds to its sample by default (its ``include_vertices``
+argument) cover it: they lift the nine-run DSD's :math:`G` from :math:`8.98` to :math:`9.00`.
+
+The thirteen-run OMARS design's maximum sits elsewhere, at points such as :math:`(1, -1, 0, 0)`:
+two factors at their limits and two at their centre. Neither the sample nor the vertices include
+such a point, so the largest value the sample finds, :math:`12.50`, falls short of the design's
+:math:`G` of :math:`13.00`. With ``max_search="optimize"``, ``evaluate_design`` starts from the
+sample's largest points and steps each factor up or down while the prediction variance rises, which
+finds that maximum:
+
+.. code-block:: python
+
+	def worst_case(design, model):
+	    """G: the run count times the largest prediction variance over the cube, searched for."""
+	    cols = [chr(ord("A") + i) for i in range(np.shape(design)[1])]
+	    df = pd.DataFrame(np.asarray(design, float), columns=cols)
+	    found = evaluate_design(df, model=model, metric="g_efficiency", n_samples=80_000,
+	                            random_state=1, max_search="optimize")
+	    return len(df) * found["max_prediction_variance"]
+
+	print(f"{fds(omars4, model4, n_samples=80_000)['scaled_max_prediction_variance']:.2f}")   # 12.50
+	print(f"{worst_case(dsd4, model4):.2f} {worst_case(omars4, model4):.2f}")   # 9.00 13.00
+
+The :ref:`comparison table <DOE-design-comparison-table>` reports the searched :math:`G`, while the
+:ref:`FDS plot <DOE-fds-plot>`, drawn from the sample, ends at the sample's largest value. The
+difference changes no conclusion here: the OMARS design's worst case is the higher of the two
+either way. The :ref:`omnibus comparison <DOE-omnibus-comparison>` searches for its maxima in the
+same way.
+
+`Factorial <https://factori.al/>`__, the designed-experiments app, draws FDS plots in the browser,
+for factors a reader enters and every design the app can generate for them.
 
 Separability is not the same as precision
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -498,6 +555,8 @@ orthogonal to every second-order term (the definitive screening designs and thei
 being the prime example), the main-effect part is already zero, so there only the centring does any
 work; in general both pieces are removed.
 
+.. _kg-maximum-absolute-correlation-between-model-terms:
+
 We report the *absolute* value of :math:`r` because its sign is an artefact of how the factor
 levels happen to be coded: flip the direction of one factor and the sign of every term
 containing it flips with it. The magnitude is the coding-invariant quantity, and it is what
@@ -528,6 +587,8 @@ recommend something you would never want to run. Look at both axes.
 
 Variance inflation factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-variance-inflation-factor:
 
 The correlation :math:`r` above is a *pairwise* measure. Its multivariate cousin, which asks how
 much a coefficient suffers from its entanglement with *all* the other terms at once, is the
@@ -581,6 +642,8 @@ two-factor interactions out, and if any of them is not in fact zero, leaving it 
 its effect onto the coefficients we do estimate. How much, and onto which ones, is read
 from the alias matrix.
 
+.. _kg-alias-matrix:
+
 Split the model terms into the ones we keep and the ones we drop. For this four-factor running
 example, let :math:`\mathbf{X}_1` hold the nine fitted columns (the intercept, the four linear
 terms, and the four pure quadratics) and :math:`\mathbf{X}_2` hold the six two-factor interaction
@@ -610,6 +673,17 @@ whose rows are not zero. The :ref:`omnibus comparison <DOE-omnibus-comparison>` 
 absolute entry of :math:`\mathbf{A}` for each design, so this bias sits in the same table as the
 variance it trades against.
 
+.. _kg-bias-error:
+
+The shift in the coefficients carries into every prediction. At a point where the kept and omitted
+terms take the values :math:`\mathbf{x}_1` and :math:`\mathbf{x}_2`, the expected prediction
+misses the true response by the :index:`bias error <pair: bias error; experiments>`
+:math:`(\mathbf{x}_1^T\mathbf{A} - \mathbf{x}_2^T)\,\boldsymbol{\beta}_2`. The mean squared error
+of the prediction is its variance,
+:math:`\sigma^2\,\mathbf{x}_1^T(\mathbf{X}_1^T\mathbf{X}_1)^{-1}\mathbf{x}_1`, plus the square of
+this bias. Replicating every run of the design lowers the variance but leaves :math:`\mathbf{A}`,
+and so the bias error, unchanged.
+
 .. _DOE-statistical-power:
 
 .. index::
@@ -619,6 +693,8 @@ variance it trades against.
 
 Statistical power
 ~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-statistical-power:
 
 Everything so far describes how *precisely* a design estimates. Power asks the question the
 experimenter actually cares about: if an effect is really there, how likely are we to detect it? We
@@ -643,7 +719,7 @@ freedom**: the non-central distribution needs an estimate of :math:`\sigma^2`, a
 design with :math:`\nu = 0` supplies none. This is exactly why the definitive screening design's
 power entries in the comparison table below are marked "n/a": with nine runs and nine terms in the
 main-effects-and-quadratic model it has nothing left over to estimate the noise, so no test can be
-run at all. The four extra runs of the thirteen-run OMARS design buy :math:`\nu = 4`, and with
+run at all. The four extra runs of the thirteen-run OMARS design supply :math:`\nu = 4`, and with
 them the ability to test.
 
 Second, power is always quoted *for a stated effect size and* :math:`\alpha`. The table's values
@@ -676,12 +752,12 @@ four-factor main-effects-and-quadratic model.
     :header-rows: 1
     :widths: 48 26 26
 
-    *   - metric (arrow shows the preferred direction)
+    *   - Metric (arrow shows the preferred direction)
         - DSD [n=9], 4 factors
         - OMARS [n=13], 4 factors
     *   - :math:`\uparrow` D-efficiency
-        - 42.8 %
-        - 39.0 %
+        - 42.8%
+        - 39.0%
     *   - :math:`\downarrow\ A`, summed coefficient variance
         - 3.67
         - 2.52
@@ -690,29 +766,29 @@ four-factor main-effects-and-quadratic model.
         - 6.19
     *   - :math:`\downarrow\ G`, maximum SPV
         - 9.00
-        - 12.70
-    *   - :math:`\downarrow` maximum :math:`|r|`
+        - 13.00
+    *   - :math:`\downarrow` Maximum :math:`|r|`
         - 0.707
         - 0.570
-    *   - :math:`\downarrow` mean :math:`|r|`
+    *   - :math:`\downarrow` Mean :math:`|r|`
         - 0.322
         - 0.307
-    *   - :math:`\downarrow` maximum VIF
+    *   - :math:`\downarrow` Maximum VIF
         - 1.00
         - 1.18
-    *   - :math:`\downarrow` mean VIF
+    *   - :math:`\downarrow` Mean VIF
         - 1.00
         - 1.08
-    *   - :math:`\uparrow` residual degrees of freedom
+    *   - :math:`\uparrow` Residual degrees of freedom
         - 0
         - 4
-    *   - :math:`\uparrow` power, main effect at :math:`\delta = \sigma`
+    *   - :math:`\uparrow` Power, main effect at :math:`\delta = \sigma`
         - n/a
         - 0.46
-    *   - :math:`\uparrow` power, quadratic at :math:`\delta = \sigma`
+    *   - :math:`\uparrow` Power, quadratic at :math:`\delta = \sigma`
         - n/a
         - 0.25
-    *   - :math:`\uparrow` two-factor interactions estimable
+    *   - :math:`\uparrow` Two-factor interactions estimable
         - 0
         - 2
 

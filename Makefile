@@ -15,7 +15,7 @@ PAPEROPT_letter = -D latex_paper_size=letter
 ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 ALLRELAXEDOPTS  =  -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(RELAXOPTS) .
 
-.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run
+.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run check-code check-code-chapter check-code-file check-run-deps check-browser check-factorial-links
 
 .DEFAULT_GOAL := latexpdf
 
@@ -35,10 +35,17 @@ help:
 	@echo "  linkcheck           Check all external links"
 	@echo "  pre-commit-install  Install the pre-commit git hook"
 	@echo "  pre-commit-run      Run every pre-commit hook over the tree"
+	@echo "  check-code          Execute every Python case in the book against process-improve"
+	@echo "  check-code-chapter  One chapter, verbose: make check-code-chapter CHAPTER=least-squares-modelling"
+	@echo "  check-code-file     One RST file (after the files before it): make check-code-file FILE=path.rst"
+	@echo "  check-run-deps      Prove the Run in browser plans: CHAPTER=... for one chapter"
+	@echo "  check-browser       Click every Run in browser button in headless Chromium (after make html)"
 	@echo "  clean               Remove build artifacts"
 	@echo "  clean-all           Also remove the venv and lockfile"
 	@echo
 	@echo "Set PAPER=a4 or PAPER=letter for the LaTeX targets."
+	@echo "Set CHECK_WITH='process-improve[all] @ git+https://github.com/kgdunn/process-improve@main'"
+	@echo "to run the code checks against the library's main branch instead of the PyPI release."
 
 
 
@@ -65,6 +72,33 @@ setup:		## Bootstrap the toolchain: install uv, create .venv, sync deps from pyp
 		echo "  (or on Fedora:  sudo dnf install texlive-scheme-full latexmk)"; \
 	}
 
+# -- Executable book ----------------------------------------------------------
+# Every ``.. code-block:: python`` and every ``.. literalinclude::`` of a .py
+# file is executed against the installed process-improve, chapter by chapter, by
+# tools/check_code_blocks.py. The checker's dependencies are layered onto the
+# project environment with ``uv run --with`` so uv.lock does not change; the
+# default is the PyPI release, which is what readers install.
+CHECK_WITH ?= process-improve[all]
+CHECK_RUN   = uv run --with '$(CHECK_WITH)' --with pytest --with pytest-xdist
+
+check-code:	## Execute every Python case in the book (all chapters in parallel)
+	$(CHECK_RUN) pytest tests -n auto
+
+check-code-chapter:	## One chapter, verbose: make check-code-chapter CHAPTER=least-squares-modelling
+	$(CHECK_RUN) python tools/check_code_blocks.py --chapter $(CHAPTER) --strict-output -v
+
+check-code-file:	## One RST file, run after the files that precede it in its chapter
+	$(CHECK_RUN) python tools/check_code_blocks.py --file $(FILE) --strict-output -v
+
+check-run-deps:	## Each Run in browser plan leaves its example as the whole chapter does
+	$(CHECK_RUN) python tools/check_run_deps.py $(if $(CHAPTER),--chapter $(CHAPTER),)
+
+check-browser:	## Click every Run in browser button in headless Chromium: needs make html, Playwright
+	node tools/check_browser.mjs $(if $(CHAPTER),--chapter $(CHAPTER),)
+
+check-factorial-links:	## Each :factorial: link names an example factori.al publishes, linking back to its page
+	uv run python tools/check_factorial_links.py $(if $(INDEX),--index $(INDEX),)
+
 html:
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	$(SPHINXBUILD) -b text $(ALLSPHINXOPTS) $(BUILDDIR)/text
@@ -74,9 +108,12 @@ html:
 	# files; Pagefind skips non-HTML content automatically. Sphinx's own
 	# searchindex.js remains the primary search.
 	npx -y pagefind --site $(BUILDDIR)/html --glob "**"
-	# index.html is the web-server directory-index convention so that
-	# https://learnche.org/pid/ auto-redirects to /pid/contents.
-	printf '<!DOCTYPE html>\n<html><head><meta http-equiv="refresh" content="0; url=contents"><link rel="canonical" href="contents"></head><body><a href="contents">Redirecting to contents…</a></body></html>\n' > $(BUILDDIR)/html/index.html
+	# index.html is the web server's directory index, so https://learnche.org/pid/
+	# serves it. It is a copy of the contents page, not a redirect stub: the reader
+	# sees the page at once, the relative links work unchanged because both files
+	# sit in the same folder, and the canonical link still names /pid/contents.
+	# The copy is made after Pagefind, so search does not index the page twice.
+	cp $(BUILDDIR)/html/contents $(BUILDDIR)/html/index.html
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 

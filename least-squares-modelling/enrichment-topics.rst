@@ -14,7 +14,7 @@ Nonparametric models
 
 Consider the example of plotting Prestige (the `Pineo-Porter prestige <https://en.wikipedia.org/wiki/John_Porter_(sociologist)>`_ score) against Income, from the 1971 Canadian census. A snippet of the data is given by:
 
-.. code-block:: s
+.. code-block:: text
 
 	                       education income women prestige census type
 	ECONOMISTS                 14.44   8049 57.31     62.2   2311 prof
@@ -70,90 +70,48 @@ One criticism of robust methods is that there are many different robust methods 
 
 If you would like to read up some more, a nice introduction targeted at engineering readers is given in PJ Rousseeuw's "`Tutorial to Robust Statistics <https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_", *Journal of Chemometrics*, **5**, 1-20, 1991.
 
-In R the various efforts of international researchers is being consolidated. The ``robustbase`` package provides basic functionality that is now well established in the field; use that package if you want to assemble various robust tools yourself. On the other hand, a more comprehensive package called ``robust`` is also available which provides robust tools that you should use if you are not too concerned with the details of implementation.
-
-For example:
-
-.. code-block:: s
-
-	> data <- read.csv('https://openmv.net/file/distillation-tower.csv')
-
-	# Using ordinary least squares
-	# -----------------------------
-	> summary(lm(data$VapourPressure ~ data$TempC2))
-
-	Call:
-	lm(formula = data$VapourPressure ~ data$TempC2)
-
-	Residuals:
-	     Min       1Q   Median       3Q      Max
-	-5.59621 -2.37597  0.06674  2.00212 14.18660
-
-	Coefficients:
-	             Estimate Std. Error t value Pr(>|t|)
-	(Intercept) 195.96141    4.87669   40.18   <2e-16 ***
-	data$TempC2  -0.33133    0.01013  -32.69   <2e-16 ***
-	---
-	Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-	Residual standard error: 2.989 on 251 degrees of freedom
-	Multiple R-squared: 0.8098,	Adjusted R-squared: 0.8091
-	F-statistic:  1069 on 1 and 251 DF,  p-value: < 2.2e-16
-
-	# Use robust least squares (with automatic selection of robust method)
-	# --------------------------------------------------------------------
-	> library(robust)
-	> summary(lmRob(data$VapourPressure ~ data$TempC2))
-
-	Call: lmRob(formula = data$VapourPressure ~ data$TempC2)
-
-	Residuals:
-	       Min         1Q     Median         3Q        Max
-	-5.2631296 -1.9805384  0.1677174  2.1565730 15.8846460
-
-	Coefficients:
-	            Value        Std. Error   t value      Pr(>|t|)
-	(Intercept) 179.48579886   4.92870640  36.41641120   0.00000000
-	data$TempC2  -0.29776778   0.01021412 -29.15256677   0.00000000
-
-	Residual standard error: 2.791 on 251 degrees of freedom
-	Multiple R-Squared: 0.636099
-
-	Test for Bias:
-	            statistic     p-value
-	M-estimate   7.962583 0.018661525
-	LS-estimate 12.336592 0.002094802
-
-In this example the robust fit shifts the coefficients noticeably: the intercept moves from 196 to 179, and the slope from :math:`-0.331` to :math:`-0.298` (about 10%), while the residual standard error drops from 2.99 to 2.79. The "Test for Bias" at the bottom of the robust output compares the two fits, and its small p-values indicate the ordinary least squares estimates are influenced by the outlying observations, visible in the ``Max`` residual of over 14 units in both fits. Which model to use depends on the purpose: the robust fit describes the bulk of the data, while the ordinary fit is pulled towards the unusual observations.
-
-The same comparison can be run in Python. The `process_improve
-<https://github.com/kgdunn/process_improve>`_ package (the Python library accompanying this book)
+In Python, the ``RLM`` class of ``statsmodels`` fits robust linear models, and the `process_improve
+<https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book)
 implements a robust fit built on Siegel's *repeated median* slope: for each point, take the median
 of the pairwise slopes to every other point, then take the median of those medians. Up to half the
 observations can be unusual before this slope estimate breaks down.
 
+For example:
+
 .. code-block:: python
 
 	import pandas as pd
-	from process_improve.regression import robust_regression
+	from process_improve.regression import OLS, robust_regression
 
 	distill = pd.read_csv(
 	    "https://openmv.net/file/distillation-tower.csv"
 	)
-	out = robust_regression(
-	    distill["TempC2"].values,
-	    distill["VapourPressure"].values,
-	)
+	x = distill["TempC2"]
+	y = distill["VapourPressure"]
 
-	# Slope -0.290 and intercept 175.6: close to the
-	# lmRob values above (-0.298 and 179.5), and shifted
-	# away from the ordinary least squares fit in the
-	# same direction.
-	print(out["intercept"], out["coefficients"])
+	# Using ordinary least squares
+	ols = OLS().fit(x, y)
+	print(f"Intercept = {ols.intercept_:.1f}, "
+	      f"slope = {ols.coefficients_[0]:.3f}, "
+	      f"largest residual = {ols.residuals_.max():.1f}")
+	# Intercept = 196.0, slope = -0.331, largest residual = 14.2
+
+	# Using robust least squares
+	robust = robust_regression(
+	    x, y,
+	    # Confidence intervals from refits to resampled data, so they
+	    # resist outliers as the slope does.
+	    intervals="bootstrap",
+	)
+	print(f"Intercept = {robust['intercept']:.1f}, "
+	      f"slope = {robust['coefficients'][0]:.3f}, "
+	      f"largest residual = {robust['residuals'].max():.1f}")
+	# Intercept = 175.6, slope = -0.290, largest residual = 16.1
+
+In this example the robust fit shifts the coefficients noticeably: the intercept moves from 196 to 176, and the slope from :math:`-0.331` to :math:`-0.290` (about 13%). The ordinary least squares estimates are influenced by the outlying observations, visible in the largest residual of over 14 units in both fits. Which model to use depends on the purpose: the robust fit describes the bulk of the data, while the ordinary fit is pulled towards the unusual observations.
 
 .. - Least angle least squares (regression)
 .. see the Efron paper mentioned above
-.. also note the rlm() function in MASS
 
 Logistic modelling (regression)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -186,7 +144,15 @@ We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail)
 
 A logistic model however accounts for the nature of the y-variable: rather than predicting |y| directly, it models the *probability* of success as a function of the |x| variables, passed through a function, called a logistic function, which is bounded between 0 and 1. In fact you are already familiar with a function of this shape: the cumulative probability of the normal distribution looks similar.
 
-The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum likelihood rather than by minimizing a sum of squares. In R one uses the ``glm(y ~ x1 + x2, family=binomial)`` function to build such a model, where ``y`` is a factor variable (type ``help(factor)`` to learn more) or a 0/1 numeric vector. The model output is interpreted as any other.
+The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of ``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric vector and ``X`` holds the |x| variables and a column of ones for the intercept.
+
+The model for the probability of success, :math:`p`, is:
+
+.. math::
+
+	p = \dfrac{1}{1 + e^{-\left(b_0 + b_1 x_1 + \ldots + b_k x_k\right)}} \qquad \text{so that} \qquad \ln\left(\dfrac{p}{1-p}\right) = b_0 + b_1 x_1 + \ldots + b_k x_k
+
+The output is not read as that of a least squares model. Each coefficient is the change in the logarithm of the odds, :math:`\ln\left(p/(1-p)\right)`, for a one-unit change in that |x| variable with the others held fixed; the change in the probability itself depends on where on the curve the observation lies. The summary reports a :math:`z`-value for each coefficient and the log-likelihood of the model, in place of the :math:`t`-values and the standard error of a least squares model.
 
 
 Testing of least-squares models
@@ -204,7 +170,7 @@ The gold standard is always to have a :index:`testing data <pair: testing data; 
 
 In both cases, the testing data has no influence on the model parameters. However the first case is not representative of how the model will be used in the future. The results from the first case are likely to give over-optimistic results, while the second case represents the intended use of the model more closely, and gives a more realistic estimate of future performance. Find out sooner, rather than later, that the model's long-term performance is not what you expect. It may be that you have to keep rebuilding the model every 3 months, updating the model with the most recent data, in order to maintain its predictive performance.
 
-How do we quantify this predictive performance?  A common way is to calculate the root mean square of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error <standard-error-section>` that we saw earlier for regression models. Assuming the errors are centered at zero and follow a normal distribution, the RMSEP can be interpreted as the standard deviation of the prediction residuals. It is important the RMSEP be calculated only from new, unseen testing data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` (model-building data). The :index:`RMSEE` :math:`\approx S_E` = standard error; the small difference being due to the denominator used (:math:`n` versus :math:`n-k`).
+How do we quantify this predictive performance?  A common way is to calculate the root mean square of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error <standard-error-section>` that we saw earlier for regression models. If the prediction errors average zero, the RMSEP is their standard deviation, whatever their distribution. Otherwise :math:`\text{RMSEP}^2 = \text{standard deviation}^2 + \text{bias}^2`, where the bias is the average prediction error. It is important the RMSEP be calculated only from new, unseen testing data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` (model-building data). The :index:`RMSEE` :math:`\approx S_E` = standard error; the small difference being due to the denominator used (:math:`n` versus :math:`n-k`).
 
 .. math::
 
@@ -265,7 +231,7 @@ This confidence interval, together with the bootstrapped values of :math:`b_1` g
 
 By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as exercise for interested readers. The above example was inspired from an example in `ASA Statistics Computing and Graphics <https://stat-computing.org/newsletter/>`_, **13** (1), 2002. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
 
-.. Give R example source code for bootstrapping.
+.. Give example source code for bootstrapping.
 
 .. Ridge least squares (regression)
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -9,11 +9,21 @@ Usage examples
 
 After you complete this chapter, you will be able to answer questions such as those presented in these scenarios:
 
-	- *Colleague*: We have this list of eight plausible factors that affect the polymer melt index (the outcome). How do we narrow down the list to a more manageable size and rank their effect on melt index?
- 	- *You*: Our initial screening experiments reduced the list down to three factors of interest. Now, how do we perform the rest of the experiments?
- 	- *Manager*: Two years ago someone collected these experimental data for the effectiveness of a new chemical to treat water. What interesting results do you see in this data, and where should we operate the system to achieve water quality that meets the required standards?
-	- *Colleague*: The current production settings for our food product gives us good shelf life, but the energy used is high. How can we determine other settings (factors) that give long shelf life but reduce the energy consumed?
-	- *Colleague*: We would like to run experiments by varying temperature and pressure, but operating at both high temperature and pressure is unsafe. How do we plan such an experiment?
+	- .. _kg-q-narrow-factors:
+
+	  *Colleague*: We have this list of eight plausible factors that affect the polymer melt index (the outcome). How do we narrow down the list to a more manageable size and rank their effect on melt index?
+ 	- .. _kg-q-after-screening:
+
+	  *You*: Our initial screening experiments reduced the list down to three factors of interest. Now, how do we perform the rest of the experiments?
+ 	- .. _kg-q-old-data:
+
+	  *Manager*: Two years ago someone collected these experimental data for the effectiveness of a new chemical to treat water. What interesting results do you see in this data, and where should we operate the system to achieve water quality that meets the required standards?
+	- .. _kg-q-two-goals:
+
+	  *Colleague*: The current production settings for our food product gives us good shelf life, but the energy used is high. How can we determine other settings (factors) that give long shelf life but reduce the energy consumed?
+	- .. _kg-q-unsafe-corner:
+
+	  *Colleague*: We would like to run experiments by varying temperature and pressure, but operating at both high temperature and pressure is unsafe. How do we plan such an experiment?
 
 .. TODO: add more questions/answers here
 
@@ -31,8 +41,13 @@ References and readings
 .. index::
 	pair: references and readings; experiments
 
--	**Strongly recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition. Chapters 5 and 6 with topics from Chapters 11, 12, 13 and 15 are the most heavily used in this chapter. ISBN 978-0-471-71813-0.
--	George Box and J. Stuart Hunter, "The :math:`2^{k-p}` `Fractional Factorial Designs - Part I <https://doi.org/10.2307/1266725>`_", *Technometrics*, **3**, 311-351, 1961.
+-	Ronald A. Fisher, *The Design of Experiments*, Oliver and Boyd, Edinburgh, 1935.
+-	.. _kg-ref-bhh:
+
+	**Strongly recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition. Chapters 5 and 6 with topics from Chapters 11, 12, 13 and 15 are the most heavily used in this chapter. ISBN 978-0-471-71813-0.
+-	.. _kg-ref-box-hunter-1961:
+
+	George Box and J. Stuart Hunter, "The :math:`2^{k-p}` `Fractional Factorial Designs - Part I <https://doi.org/10.2307/1266725>`_", *Technometrics*, **3**, 311-351, 1961.
 -	George Box and J. Stuart Hunter, "The :math:`2^{k-p}` `Fractional Factorial Designs - Part II <https://doi.org/10.2307/1266553>`_", *Technometrics*, **3**, 449-458, 1961.
 -	George Box, "`Evolutionary Operation: A Method for Increasing Industrial Productivity <https://doi.org/10.2307/2985505>`_", *Journal of the Royal Statistical Society* (Applied Statistics), **6**, 81-101, 1957.
 -	William G. Hunter and J. R. Kittrell, "`Evolutionary Operation: A Review <https://doi.org/10.2307/1266686>`_", *Technometrics*, **8**, 389-397, 1966.

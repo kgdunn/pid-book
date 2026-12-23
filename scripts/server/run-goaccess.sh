@@ -37,7 +37,9 @@ LOG_GLOBS_DEFAULT=(
     # Try common Caddy / Apache / Nginx default per-host log locations.
     # If your server is elsewhere, set LOG_GLOBS in the cron file or the
     # `logs =` line of sparklines.conf (read below).
-    "/var/log/caddy/learnche.org.access.log*"
+    # Caddy rolls to learnche.org.access-<timestamp>-size.log.gz, which
+    # "learnche.org.access.log*" would not match.
+    "/var/log/caddy/learnche.org.access*"
     "/var/www/logs/learnche.org/access.log*"
     "/var/log/apache2/learnche.org-access.log*"
     "/var/log/nginx/learnche.org.access.log*"

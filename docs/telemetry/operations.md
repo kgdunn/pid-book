@@ -110,6 +110,37 @@ curl -sf -o /dev/null -w '%{http_code}\n' https://learnche-pid.goatcounter.com/c
 
 ## Daily verification
 
+### The automatic check
+
+`.github/workflows/stats-health.yml` runs every day at 06:43 UTC, after the
+04:17 UTC nightly build, and runs `scripts/server/check-stats-health.py`
+against the public `sparklines.json`. It fails, and GitHub emails the
+failed run, when:
+
+* the newest day in the file is older than yesterday (the nightly build
+  has stopped), or
+* a day in the last week has under 30% of the usual daily reads, where
+  "usual" is the median of the 28 normal days before it. A drop that large
+  means log data was not read; the US Thanksgiving dip is about 30%.
+
+`/pid/stats` shows the same two conditions as a warning above the chart,
+using the same rule (`lowDays` in `_static/js/telemetry.js`).
+
+GitHub sends a scheduled workflow's failure email to the user who created
+the workflow. To make sure it reaches you, open the Actions tab, select
+**Stats health**, choose **Disable workflow** from the `...` menu, then
+**Enable workflow**: the person who re-enables it receives the emails from
+then on. Do the same after GitHub turns the schedule off for inactivity
+(60 days without activity in the repository; it emails a warning first).
+
+To run the check by hand, from anywhere:
+
+```sh
+python3 scripts/server/check-stats-health.py                    # the public file
+python3 scripts/server/check-stats-health.py --recent 180       # every gap in the history
+python3 scripts/server/check-stats-health.py /var/www/learnche.org/_stats/sparklines.json
+```
+
 ### Is it working?
 
 ```sh
@@ -159,7 +190,8 @@ print('newest bucket:', newest,
   absolute numbers (because of ad-blockers). The "Events" tab should
   show search queries with `path: /search?q=...`.
 * Open any book page in a private window and confirm the sidebar
-  sparkline renders. Hover for tooltip. If the page is brand-new (no
+  sparkline renders, as wide as the sidebar. Point at it and the
+  heading reads that day's views. If the page is brand-new (no
   history yet), the heading and mount should be **hidden** — not
   showing a flat zero line.
 
@@ -257,7 +289,7 @@ docker run -d \
   arp242/goatcounter:latest
 
 # Front-end via Caddy, on a subdomain or path. Subdomain is simpler:
-# add an A record for stats.learnche.org → 139.162.148.246, then add
+# add an A record for stats.learnche.org → 178.104.167.195, then add
 # this site block to /etc/caddy/Caddyfile (Caddy auto-provisions the
 # TLS cert via ACME; no certbot needed):
 cat >>/etc/caddy/Caddyfile <<'EOF'
@@ -346,7 +378,7 @@ section for the canonical talking points.
 
 ### "The sparkline shows nothing on a page that should have data."
 
-Symptoms: sidebar shows the "Page views (60 days)" heading but no
+Symptoms: sidebar shows the "Page views (180 days)" heading but no
 chart underneath, or shows no heading at all when the page does have
 hits.
 
@@ -366,10 +398,6 @@ curl -sf https://learnche.org/_stats/sparklines.json |
 # 3. What is the page actually asking for?
 curl -s https://learnche.org/pid/data-visualization/box-plots |
     grep 'data-page' | head -1
-
-# 4. Does ECharts load?
-curl -sf -o /dev/null -w '%{http_code}\n' https://learnche.org/pid/_static/js/echarts-min.js
-# 200 expected. 404 → the CI fetch step failed; check the workflow logs.
 ```
 
 If `data-page` is wrong, the bug is in
@@ -397,11 +425,13 @@ drop to almost zero. That was an artefact of when the job ran, not a
 change in readership.
 
 Both halves now exclude it: `build-sparklines.py` ends its window at
-`lag_days` (default 1) days back, and `telemetry.js` clips to the last
-complete UTC day regardless of what the file contains. If you still see
-the cliff, the server is running an older copy of the script and a
-browser is serving a cached `telemetry.js`; redeploy the script and
-hard-reload.
+`lag_days` (default 1) days back, and `telemetry.js` clips to the day
+before the file was built (its `Last-Modified`), regardless of what the
+file contains. Until 2026-11-15 the client clipped to the day before
+*today* instead, which let the partial day through from midnight UTC
+until the next cron run. If you still see the cliff, the server is
+running an older copy of the script and a browser is serving a cached
+`telemetry.js`; redeploy the script and hard-reload.
 
 Once the partial day is excluded, judge the trend on complete days and
 allow for the weekly cycle before concluding anything. Weekends run
@@ -420,6 +450,26 @@ for day in sorted(t)[-21:]:
     print(day, name, str(t[day]).rjust(6))
 "
 ```
+
+### "Several days in a row show zero reads."
+
+A run of zero days that ends at the newest day with a partial count is the
+signature of log files the pipeline does not read. Caddy rolls its log at
+`roll_size` to `learnche.org.access-<timestamp>-size.log.gz`; if the
+`logs =` line in `/etc/pid-book/sparklines.conf` ends in
+`learnche.org.access.log*`, only the live file matches, and every day
+before the last roll reads as zero. This happened from 22 to 27 November
+2026. Compare the two:
+
+```sh
+sudo ls -lh /var/log/caddy/ | grep learnche
+grep '^logs' /etc/pid-book/sparklines.conf
+```
+
+The pattern must be `/var/log/caddy/learnche.org.access*`. Fix the line
+and run `build-sparklines.py` and `run-goaccess.sh` once by hand. Both
+re-read every log on each run, and count unique IPs per page and day, so
+the missing days come back without double counting.
 
 ### "The window is shorter than the 365 days I configured."
 
@@ -497,22 +547,6 @@ Update both:
 
 Then run `build-sparklines.py` once manually so the JSON keys match
 the new scheme; subsequent nightly runs are correct.
-
-### "ECharts download in CI fails."
-
-Symptom: workflow fails on `Fetch ECharts` step with `curl: (22) ...`.
-
-Causes:
-
-* jsdelivr is intermittently down. `--retry 3` mitigates; if the
-  failure persists, switch to a different CDN with the same path.
-* The pinned version was unpublished. Bump the pin to the next
-  release; verify the build still works locally.
-* GitHub Actions runner has no outbound network (rare). Re-run the
-  workflow.
-
-The `test -s` after the curl asserts the file is non-empty, so a
-silent zero-byte download is impossible.
 
 ### "GoAccess report has no entries despite the access log being non-empty."
 
@@ -592,6 +626,10 @@ page list. If a new Sphinx category appears (e.g. `/_modules/`), add
 it to the filter list and re-run `build-sparklines.py` — the next
 nightly rebuild will drop it.
 
+Since 2026-11-15 the stats page lists only the keys that are pages of
+the build, so a key of this kind no longer shows there. It is still in
+`sparklines.json`.
+
 ### "Stats page shows data from a week ago, even though the cron is running."
 
 Symptom: the on-disk `/var/www/learnche.org/_stats/sparklines.json`
@@ -644,9 +682,6 @@ their cache and pick up the new `telemetry.js`.
 * **Quarterly**: review `/etc/pid-book/bots.txt` against current
   GoAccess top-UAs. Add new bots; never delete entries (they cost
   nothing).
-* **Yearly**: bump the pinned ECharts version
-  (`echarts@5.5.1` → next stable). Test in a PR (sparkline render
-  visually unchanged) before merging.
 * **As needed**: review [`/pid/privacy`](https://learnche.org/pid/privacy)
   for accuracy any time the pipeline changes. Discrepancies between
   what the page promises and what the code does are the worst-case

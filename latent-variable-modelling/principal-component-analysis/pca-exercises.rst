@@ -55,7 +55,7 @@ Now use the :ref:`concept of brushing <LVM_linking_brushing>` to interrogate and
 #.	Describe how a 3-D scatter plot would look with :math:`t_1` and :math:`t_2` as the :math:`(x,y)` axes, and SPE as the :math:`z`-axis.
 
 .. image:: ../../figures/examples/room-temperature/3d-example-empty.png
-	:alt:	../../figures/examples/room-temperature//3d-example.R
+	:alt: Empty three-dimensional axes, with t1 and t2 on the base and SPE as the height
 	:scale: 50
 	:width: 750px
 	:align: center
@@ -94,13 +94,16 @@ Food texture data set
 	You should get :math:`t_1 \approx 3.6`. Describe what a pastry with that profile looks like in terms of its five attributes.
 
 #.	**Repeat for sample 33**, with raw values ``Oil = 15.5``, ``Density = 3125``, ``Crispy = 7``, ``Fracture = 33``, ``Hardness = 92``. You should
-	get :math:`t_1 \approx -4.2`. Contrast this attribute profile against pastry B758. Which contributions to :math:`t_1` (variable-by-variable)
-	are largest in magnitude for each of the two pastries, and what does that tell you about which raw measurements drive the first component?
+	get :math:`t_1 \approx -4.14` by hand; the fitted model reports :math:`-4.17`, and the gap comes from the rounded loadings, means and
+	standard deviations used in the hand calculation. Contrast this attribute profile against pastry B758. Which contributions to :math:`t_1`
+	(variable-by-variable) are largest in magnitude for each of the two pastries, and what does that tell you about which raw measurements
+	drive the first component?
 
 **Reproducing this analysis in Python**
 
 The block below runs the whole analysis end-to-end, including the hand-calculation verifications for questions 6 and 7. It uses the same
-``process-improve`` package and plotly idiom as the rest of the book.
+``process-improve`` package and plotly idiom as the rest of the book. Its score plot and |T2| plot judge the pastries the model was fitted
+to, so they pass ``judged_rows="fitted"``, the :ref:`limit for those observations <LVM-Hotellings-T2-judged-rows>`.
 
 .. code-block:: python
 
@@ -110,7 +113,7 @@ The block below runs the whole analysis end-to-end, including the hand-calculati
 	from plotly.subplots import make_subplots
 	from process_improve.multivariate import PCA, MCUVScaler
 
-	food = pd.read_csv("https://openmv.net/file/food-texture.csv")
+	food = pd.read_csv("https://openmv.net/file/food-texture.csv", index_col=0)
 
 	scaler = MCUVScaler().fit(food)
 	model = PCA(n_components=2).fit(scaler.transform(food))
@@ -130,7 +133,7 @@ The block below runs the whole analysis end-to-end, including the hand-calculati
 	fig.show()
 
 	# Q4: scores plot t1 vs t2, and the raw data in sequence order
-	fig = model.score_plot(pc_horiz=1, pc_vert=2)
+	fig = model.score_plot(pc_horiz=1, pc_vert=2, judged_rows="fitted")
 	fig.show()
 
 	sample = np.arange(len(food))
@@ -144,7 +147,7 @@ The block below runs the whole analysis end-to-end, including the hand-calculati
 	fig.show()
 
 	# Q5: Hotelling's T^2 and SPE
-	model.t2_plot().show()
+	model.t2_plot(judged_rows="fitted").show()
 	model.spe_plot().show()
 
 	# Q6: hand calculation of t1 for B758 (row 36, i.e. iloc[35])
@@ -162,7 +165,7 @@ The block below runs the whole analysis end-to-end, including the hand-calculati
 	s33_raw = food.iloc[32].values
 	s33_scaled = (s33_raw - xbar_pub) / sd_pub
 	t1_s33 = float(np.dot(s33_scaled, p1_pub))
-	print(f"Hand-computed t1 for sample 33: {t1_s33:.2f}  (expect approx -4.2)")
+	print(f"Hand-computed t1 for sample 33: {t1_s33:.2f}  (expect approx -4.14)")
 	print(f"Model t1 for sample 33:          {model.scores_.iloc[32, 0]:.2f}")
 
 	# Variable-by-variable contributions for each pastry, for the comparison
@@ -251,7 +254,9 @@ Silicon wafer thickness
 **Reproducing this analysis in Python**
 
 The block below runs the full exercise end-to-end: an initial all-184 model for outlier scouting, then the train-on-100 / test-on-all-184
-variant for questions 10 and 11.
+variant for questions 10 and 11. There the first 100 wafers, the ones the model was fitted to, are judged by the |T2| limit for those
+observations, and the other 84 by the wider limit for new observations (:ref:`which observations a limit judges
+<LVM-Hotellings-T2-judged-rows>`).
 
 .. code-block:: python
 
@@ -267,8 +272,8 @@ variant for questions 10 and 11.
 	model = PCA(n_components=2).fit(scaler.transform(wafer))
 	print("R^2 cumulative (all 184):", model.r2_cumulative_.values)
 
-	model.score_plot(pc_horiz=1, pc_vert=2).show()
-	model.t2_plot().show()
+	model.score_plot(pc_horiz=1, pc_vert=2, judged_rows="fitted").show()
+	model.t2_plot(judged_rows="fitted").show()
 	model.spe_plot().show()
 
 	for a in (1, 2):
@@ -294,18 +299,22 @@ variant for questions 10 and 11.
 	train = wafer.iloc[:100]
 	scaler_t = MCUVScaler().fit(train)
 	model_t = PCA(n_components=2).fit(scaler_t.transform(train))
-	result = model_t.predict(scaler_t.transform(wafer))
+	result = model_t.diagnose(scaler_t.transform(wafer))
 
-	t2 = result.hotellings_t2.iloc[:, -1]
+	t2 = result.cumulative_hotellings_t2.iloc[:, -1]
 	spe = result.spe
-	t2_limit = float(model_t.hotellings_t2_limit(conf_level=0.95))
+	# the wafers the model was fitted to, and the new ones, each against its own limit
+	t2_limit = pd.Series(float(model_t.hotellings_t2_limit(conf_level=0.95, judged_rows="new")),
+		index=t2.index)
+	t2_limit.loc[train.index] = float(model_t.hotellings_t2_limit(conf_level=0.95,
+		judged_rows="fitted"))
 	spe_limit = float(model_t.spe_limit(conf_level=0.95))
 
 	fig = go.Figure()
 	fig.add_trace(go.Scatter(x=t2.index, y=t2.values, mode="lines",
 		name="T^2 (cumulative)"))
-	fig.add_hline(y=t2_limit, line_color="red", line_dash="dash",
-		annotation_text="95% limit")
+	fig.add_trace(go.Scatter(x=t2_limit.index, y=t2_limit.values, mode="lines",
+		line=dict(color="red", dash="dash", shape="hv"), name="95% limit"))
 	fig.add_vline(x=99.5, line_color="grey", line_dash="dot",
 		annotation_text="train / test boundary")
 	fig.update_layout(xaxis_title="Sample (wafer index)",
@@ -378,6 +387,147 @@ What we learned:
 *	How to use an indicator variable in the model to learn more from our score plot.
 
 *	How to build a data set, and bring in new observations as testing data.
+
+Repeated rows in a database extract
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Data extracted from a database to build a model sometimes contain the same row several times, for
+example when a join matches one record more than once.
+
+*	:math:`N = 50` unique rows
+*	:math:`K = 5` + 1 column containing the labels for each batch
+*	Web address: https://openmv.net/info/food-texture
+*	Description: the :ref:`food texture data <LVM_food_texture_example>`, used here as the unique rows of
+	an extract.
+
+#.	Fit a PCA model with 2 components to the 50 unique rows, after mean centring and scaling each column
+	to unit variance. Find the pastry farthest from the model centre, as the one with the largest
+	Hotelling's |T2| value. Is it above the 95% limit?
+
+#.	Mimic an extract that repeats that pastry: append 9 copies of its row, so that it appears 10 times
+	in 59 rows. Refit the model with the same preprocessing and 2 components.
+
+#.	How has the model changed? Compare the two models on:
+
+	*	the angle between their :math:`p_1` vectors, and between their :math:`p_2` vectors;
+	*	the :math:`R^2` of each component;
+	*	the scores of the repeated pastry;
+	*	the Hotelling's |T2| value of the repeated pastry, relative to each model's 95% limit.
+
+#.	Explain why the model changed in this way.
+
+.. admonition:: Solution
+
+	A repeated row counts 10 times in every step that builds the model: the column means and standard
+	deviations used for preprocessing, and the covariance matrix from which the loadings are calculated.
+	The model moves toward the repeated observation, and that observation then looks less unusual than
+	it is.
+
+	.. code-block:: python
+
+		import numpy as np
+		import pandas as pd
+		from process_improve.multivariate import PCA, MCUVScaler
+
+		pastries = pd.read_csv("https://openmv.net/file/food-texture.csv", index_col=0)
+
+		# Q1: model on the 50 unique rows; the pastry with the largest T2
+		scaler_unique = MCUVScaler().fit(pastries)
+		pca_unique = PCA(n_components=2).fit(scaler_unique.transform(pastries))
+		t2_unique = pca_unique.hotellings_t2_.iloc[:, -1]
+		repeated_id = t2_unique.idxmax()
+		print(repeated_id)
+		# B758
+
+		# Q2: the extract repeats that row, so it appears 10 times in 59 rows
+		pastries_repeated = pd.concat([pastries, pastries.loc[[repeated_id] * 9]])
+		print(len(pastries_repeated), pastries_repeated.duplicated().sum())
+		# 59 9
+
+		scaler_repeated = MCUVScaler().fit(pastries_repeated)
+		pca_repeated = PCA(n_components=2).fit(scaler_repeated.transform(pastries_repeated))
+
+		# Q3: angle between matching loading vectors [degrees]. The sign of a component
+		# is arbitrary, so the repeated model's scores are flipped to match where needed.
+		cos_p = np.sum(pca_unique.loadings_.values * pca_repeated.loadings_.values, axis=0)
+		print(np.degrees(np.arccos(np.abs(cos_p))).round(0))
+		# [11. 12.]
+
+		t2_repeated = pca_repeated.hotellings_t2_.iloc[:, -1]
+		comparison = pd.DataFrame(
+		    {
+		        "Unique rows": [
+		            *pca_unique.r2_per_component_,
+		            *pca_unique.scores_.loc[repeated_id],
+		            t2_unique[repeated_id],
+		            pca_unique.hotellings_t2_limit(0.95, judged_rows="fitted"),
+		        ],
+		        "Repeated 10 times": [
+		            *pca_repeated.r2_per_component_,
+		            *pca_repeated.scores_.loc[repeated_id].iloc[0] * np.sign(cos_p),
+		            t2_repeated[repeated_id].iloc[0],
+		            pca_repeated.hotellings_t2_limit(0.95, judged_rows="fitted"),
+		        ],
+		    },
+		    index=["R2, component 1", "R2, component 2", "t1, repeated pastry",
+		           "t2, repeated pastry", "T2, repeated pastry", "T2 limit at 95%"],
+		)
+		print(comparison.round(2))
+		#                      Unique rows  Repeated 10 times
+		# R2, component 1             0.61               0.66
+		# R2, component 2             0.26               0.25
+		# t1, repeated pastry         3.61               2.77
+		# t2, repeated pastry        -1.76              -0.72
+		# T2, repeated pastry         6.69               2.74
+		# T2 limit at 95%             5.75               5.79
+
+		# Other pastries with a larger T2 than the repeated one, in the new model
+		print((t2_repeated.drop(repeated_id) > t2_repeated[repeated_id].iloc[0]).sum())
+		# 13
+
+		# Q4: the repeated pastry, preprocessed with the unique rows' means and standard
+		# deviations; then the change in each standard deviation [%]
+		row_unique = scaler_unique.transform(pastries.loc[[repeated_id]]).iloc[0]
+		print(row_unique.round(1).to_dict())
+		# {'Oil': 2.5, 'Density': -2.3, 'Crispy': 1.4, 'Fracture': -1.4, 'Hardness': -0.7}
+		sd_change = (scaler_repeated.scale_ / scaler_unique.scale_ - 1) * 100
+		print(sd_change.round().astype(int).to_dict())
+		# {'Oil': 29, 'Density': 24, 'Crispy': 5, 'Fracture': 6, 'Hardness': -4}
+
+		# After each model's own preprocessing: the repeated pastry's squared distance
+		# from the centre, and the angle between its row and p1 [degrees]
+		row_repeated = scaler_repeated.transform(pastries.loc[[repeated_id]]).iloc[0]
+		print(f"{row_unique @ row_unique:.1f} {row_repeated @ row_repeated:.1f}")
+		# 16.2 8.2
+
+		p1_unique = pca_unique.loadings_.values[:, 0]
+		p1_repeated = pca_repeated.loadings_.values[:, 0]
+		cos_row = [
+		    abs(row_unique @ p1_unique) / np.linalg.norm(row_unique),
+		    abs(row_repeated @ p1_repeated) / np.linalg.norm(row_repeated),
+		]
+		print(np.degrees(np.arccos(cos_row)).round(0))
+		# [26. 15.]
+
+	Pastry B758 has the largest |T2| value of the 50 unique pastries, 6.69, above the 95% limit of 5.75
+	for the pastries the model was fitted to. With B758 repeated 10 times:
+
+	*	Each column mean moves 9/59 of the way toward B758's value, and the standard deviations of Oil
+		and Density, on which B758 lies more than two standard deviations from the mean, grow by 29%
+		and 24%. After this preprocessing B758 lies closer to the centre: its squared distance from the
+		centre falls from 16.2 to 8.2.
+	*	The loadings rotate, :math:`p_1` by 11° and :math:`p_2` by 12°. The vector :math:`p_1` turns
+		toward B758: the angle between B758's preprocessed row and :math:`p_1` falls from 26° to 15°. The
+		first component explains more of the variation, and the second slightly less.
+	*	B758's scores move toward the origin, and its |T2| value falls to 2.74, inside the 95% limit.
+		Thirteen of the other 49 pastries now have a larger |T2| value than B758.
+
+	The same mechanism applies to a PLS model: its preprocessing and its weights are calculated from the
+	same rows, so the repeated row counts 10 times there too.
+
+	Before building a model from a database extract, check it for exact duplicate rows, for example with
+	``df.duplicated().sum()``, and either remove them with ``df.drop_duplicates()`` or keep them as a
+	deliberate choice to give those observations more weight.
 
 
 .. Principal properties of surfactants

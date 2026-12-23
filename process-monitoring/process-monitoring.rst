@@ -24,7 +24,7 @@
 Process monitoring in context
 ==============================
 
-In the first section we learned about :ref:`visualizing data <SECTION-data-visualization>`, then we moved on to reviewing :ref:`univariate statistics <SECTION-univariate-review>`. This section now combines both topics, showing how to create a system that monitors a single, univariate, value from any process. These monitoring systems are easily implemented online, and generate great value for companies that use them in day-to-day production. This is one of their greatest advantages: almost no training is required to interpret the visualization and secondly the human eye can quickly pick up any patterns or trends in the plots; both expected and unexpected patterns.
+In the first section we learned about :ref:`visualizing data <SECTION-data-visualization>`, then we moved on to reviewing :ref:`univariate statistics <SECTION-univariate-review>`. This section now combines both topics, showing how to create a system that monitors a single, univariate, value from any process. These monitoring systems are easily implemented online, and generate great value for companies that use them in day-to-day production. This is one of their greatest advantages: the visualization is quick to read, although training operators to act on it takes time, and secondly the human eye can quickly pick up any patterns or trends in the plots; both expected and unexpected patterns.
 
 Monitoring charts are a graphical tool, enabling anyone to rapidly detect a problem by visual analysis. The next logical step after detection of a problem is to diagnose it, but we will cover diagnosis in the section on :ref:`latent variable models <SECTION_latent_variable_modelling>`.
 
@@ -52,7 +52,7 @@ We point out in the :ref:`next section <monitoring_is_not_feedback_control>` tha
 What we will cover
 ~~~~~~~~~~~~~~~~~~~~
 
-We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM charts and (exponentially weighted moving average) charts. The EWMA chart has an adjustable parameter that captures the behaviour of a Shewhart chart at one extreme and a CUSUM chart at the other extreme, or a combination of both is possible by settings this parameter on a sliding scale.
+We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM charts and (exponentially weighted moving average) charts. The EWMA chart has an adjustable parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights past observations almost equally, as a CUSUM chart does. A combination of both is possible by setting this parameter on a sliding scale.
 
 Concepts
 ~~~~~~~~~~~~~~~
