@@ -3,7 +3,8 @@ name: Knowledge graph
 # knowledge-graph/ is a map of the ideas of chapter 5, published in Factorial at https://factori.al/map/.
 # Every term and link in it cites a line of the book, and this job checks the graph against the book as a
 # pull request leaves it (knowledge-graph/build_kg.py). The graph records the book commit it was last
-# checked against, and each citation is followed from there:
+# checked against, and each citation is followed from there (or, when a squash merge has left that
+# commit out of main, from the commit that last changed graph.yaml):
 #
 # - a line that only moved is followed, and needs nothing;
 # - a link whose cited line was rewritten is flagged, as a warning, for a person to check;

@@ -14,6 +14,11 @@ nothing. A term whose cited line was rewritten is found again by its quote, anyw
 link has no quote, so a link whose cited line was rewritten is listed for a person to check. A term
 whose quote is gone from the book stops the build. --relocate writes the new line numbers, and the
 book's current commit, back into graph.yaml.
+
+A squash merge leaves the recorded commit out of main's history. The build then follows from the commit
+that last changed graph.yaml, which is the one that wrote the line numbers it holds. With no commit to
+follow from at all (a shallow checkout), the terms are still found by their quotes, and the build says
+that the links were not followed.
 """
 
 import difflib
@@ -118,9 +123,9 @@ def quote_found(evidence: str, quote: str) -> bool:
     return squash(quote) in squash(" ".join(lines[max(0, i - 1): i + 2]))
 
 
-def git(*args: str) -> str | None:
-    """Run git in the book's checkout: its output, or None when that fails (no checkout, or an unknown commit)."""
-    done = subprocess.run(["git", "-C", str(BOOK), *args], capture_output=True, text=True, check=False)
+def git(*args: str, at: Path | None = None) -> str | None:
+    """Run git in the book's checkout (or in ``at``): its output, or None when that fails (no checkout, or an unknown commit)."""
+    done = subprocess.run(["git", "-C", str(at or BOOK), *args], capture_output=True, text=True, check=False)
     return done.stdout if done.returncode == 0 else None
 
 
@@ -150,15 +155,24 @@ def find_quote(evidence: str, quote: str) -> str | None:
     return f"{path}:{hits[len(hits) // 2] + 1}" if hits and hits[-1] - hits[0] <= 2 else None
 
 
+def start_commit(recorded: str | None) -> str | None:
+    """The commit to follow the citations from: the recorded one, or the one that last changed graph.yaml."""
+    if recorded and git("cat-file", "-e", f"{recorded}^{{commit}}") is not None:
+        return recorded
+    # A squash merge leaves the recorded commit out of the history; the last commit to change graph.yaml wrote its lines.
+    return (git("log", "-1", "--format=%H", "--", "graph.yaml", at=HERE) or "").strip() or None
+
+
 def follow_the_book(graph: dict) -> tuple[int, list[str], str | None]:
     """Move every citation to where its line is now; return how many moved, the links to check, and the book's commit."""
-    rev = graph.get("checked_against")
+    rev = start_commit(graph.get("checked_against"))
     head = (git("rev-parse", "HEAD") or "").strip() or None
     cites = [n["evidence"] for n in graph["nodes"]] + [e[3] for e in graph["edges"]]
     maps = line_maps(rev, {c.rpartition(":")[0] for c in cites}) if rev else None
-    if maps is None:
-        return 0, [], head
     moved, recheck = 0, []
+    if maps is None:  # no commit to follow from: a term is still found by its quote, a link has none
+        maps = {}
+        recheck.append("no commit to follow the citations from (a shallow checkout?), so the links were not followed")
 
     def follow(evidence: str) -> str | None:
         path, _, num = evidence.rpartition(":")
