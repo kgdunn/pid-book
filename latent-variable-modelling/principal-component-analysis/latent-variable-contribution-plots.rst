@@ -5,12 +5,15 @@ Latent variable contribution plots
 
 We have :ref:`previously seen <LVM_mathematical_geometric_derivation>` how :index:`contribution plots` are constructed for a score value, for the SPE and for |T2|. We breakdown the value, such as SPE, into its individual terms, one from each variable. Then we plot these |K| contribution values as a bar chart.
 
-There are :math:`K` contribution terms for a score: :math:`t_{i,a} = \mathbf{x}_{i} \mathbf{p}_a`:
+There are :math:`K` contribution terms for a score: :math:`t_{i,a} = \mathbf{x}'_{i} \mathbf{p}_a`:
 
 .. math::
 	\begin{bmatrix}x_{i,1} \,\, p_{1,a} & x_{i,2} \,\, p_{2,a} & \ldots & x_{i,k} \,\, p_{k,a} & \ldots & x_{i,K} \,\, p_{K,a} \end{bmatrix}
 
-The contribution to |T2| is similar to a score contribution, except we calculate the weighted summation over all the scores, :math:`t_{i,a}`, where the weights are the variances of the :math:`a^\text{th}` score.
+The contribution to |T2| is similar to a score contribution, except we sum the score contributions over all :math:`A` components, each weighted by :math:`t_{i,a}/s_a^2`, where :math:`s_a^2` is the variance of the :math:`a^\text{th}` score. The :math:`K` contributions are the terms of the outer sum, and they add up to :math:`T^2_i`:
+
+.. math::
+	T^2_i = \sum_{k=1}^{K}{x_{i,k} \sum_{a=1}^{A}{\dfrac{t_{i,a}}{s_a^2} \, p_{k,a}}}
 
 For SPE = :math:`\sqrt{\mathbf{e}'_{i}\mathbf{e}_{i}}`, where :math:`\mathbf{e}'_{i} = \mathbf{x}'_i - \widehat{\mathbf{x}}'_{i}`, the bars in the contribution plots are:
 
@@ -21,7 +24,7 @@ The SPE contributions are usually shown as the square of the values in brackets,
 
 The other point to mention here is that contributions are calculated *from* one point *to* another point. Most often, the *from* point is the model center or the model plane. So for SPE, the contributions are *from* the model plane *to* the :math:`i^\text{th}` observation off the model plane. The score contributions are *from* the model center *to* the observation's projection on the (hyper)plane.
 
-But sometimes we would like to know, as in the figure below, what are the contribution from one point to another. And these start and end points need not be an actual point; for a group of points we can use a suitable average of the points in the cluster. So there are point-to-point, point-to-group, group-to-point, and group-to-group contributions in the scores.
+But sometimes we would like to know, as in the figure below, what the contributions are from one point to another. And these start and end points need not be an actual point; for a group of points we can use a suitable average of the points in the cluster. So there are point-to-point, point-to-group, group-to-point, and group-to-group contributions in the scores.
 
 .. image:: ../../figures/concepts/contributions/contribution-plots-in-the-scores.png
 	:alt:	../../figures/concepts/contributions/contribution-plots-in-the-scores.svg
@@ -29,4 +32,4 @@ But sometimes we would like to know, as in the figure below, what are the contri
 	:width: 750px
 	:align: center
 
-The calculation procedure is actually the same in all cases: for a group of points, collapse it down to the center point in the group, then calculate the point-to-point contribution. If the starting point is not specified, then the contribution will be from the model center, i.e. :math:`(t_i, t_j) = (0, 0)` to the point.
+The calculation procedure is actually the same in all cases: for a group of points, collapse it down to the center point in the group, then calculate the point-to-point contribution. If the starting point is not specified, then the contribution will be from the model center, i.e. :math:`(t_a, t_b) = (0, 0)` to the point.
