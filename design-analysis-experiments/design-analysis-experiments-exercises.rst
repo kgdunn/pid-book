@@ -9,14 +9,14 @@ Exercises
 	These readings are to illustrate the profound effect that designed experiments have had in some areas.
 
 		*	`Application of Statistical Design of Experiments Methods in Drug Discovery <https://dx.doi.org/10.1016/S1359-6446(04)03086-7>`_ and `using DOE for high-throughput screening to locate new drug compounds <https://dx.doi.org/10.1016/1359-6446(96)10025-8>`_.
-		*	High traffic websites offer a unique opportunity to perform testing and optimization. This is because each visitor to the site is independent of the others (randomized), and these tests can be run in parallel. Read more in this `brief writeup <https://youtube.googleblog.com/2009/08/look-inside-1024-recipe-multivariate.html>`_ on how Google uses testing tools to optimize YouTube, one of their web properties. Unfortunately they use the term "multivariate" incorrectly - a better term is "multi-variable"; nevertheless, the number of factors and combinations to be tested is large. It's well known that fractional factorial methods are used to analyze these data.
+		*	High traffic websites offer a unique opportunity to perform testing and optimization. This is because each visitor to the site is independent of the others (randomized), and these tests can be run in parallel. Read more in this `brief writeup <https://youtube.googleblog.com/2009/08/look-inside-1024-recipe-multivariate.html>`_ on how Google uses testing tools to optimize YouTube, one of their web properties. The post calls this a multivariate test, the term in web testing for what this chapter calls a factorial experiment in several factors. This test ran 1,024 combinations; a fractional factorial is used when the full set of combinations is too large to run.
 		*	See three chemical engineering examples of factorial designs in Box, Hunter, and Hunter: Chapter 11 (1st edition), or page 173 to 183 in the second edition.
 
 .. _DOE-exercise-web-sales:
 
 .. admonition:: Question
 
-	Your family runs a small business selling low dollar value products over the web. They want to improve sales. There is a known effect from the day of the week, so to avoid that effect they run the following designed experiment every Tuesday for the past eight weeks. The first factor of interest is whether to provide free shipping over $30 or over $50. The second factor is whether or not the purchaser must first create a profile (user name, password, address, etc) before completing the transaction. The purchaser can still complete their transaction without creating a profile.
+	Your family runs a small business selling low dollar value products over the web. They want to improve sales. There is a known effect from the day of the week, so to avoid that effect they run the following designed experiment every Tuesday for the past eight weeks. The first factor of interest is whether to provide free shipping over $30 or over $50. The second factor is whether or not the purchaser must first create a profile (user name, password, address, etc) before completing the transaction. At the low level of this factor no profile is needed: the purchaser can complete the transaction without one.
 
 		These are the data collected:
 
@@ -94,13 +94,31 @@ Exercises
 			-	**A** at low **B**: $ 110.00
 			-	**AB** interaction = :math:`\tfrac{1}{2}\left(-615 - 110\right) = \dfrac{-725}{2} =  - 362.50`
 
-		This interaction term is larger than one of the main effects, so I would judge this to be important. Also, it is roughly 10% of the :math:`y_i =` daily sales values, so it is definitely important.
+		This interaction term is larger than one of the main effects, and it is roughly 10% of the daily sales values, so I would judge it to be important.
+
+		The replicate at each corner lets us check that judgement against the noise, as the section on :ref:`replicate points <DOE-replicate_points>` shows. The four pairs give a pooled standard deviation of $127, with 4 degrees of freedom, so the 95% margin for an effect is about $250. The **B** effect (-742.5) and the **AB** interaction (-362.5) are clear of that margin; the **A** effect (-252.5) is at its edge.
+
+		.. code-block:: python
+
+			import numpy as np
+			from scipy import stats
+
+			# The two days of sales at each corner: (A, B) = (-,-), (+,-), (-,+), (+,+).
+			sales = np.array([[3438, 3562], [3594, 3626], [3275, 2965], [2439, 2571]])
+
+			# Pooled variance of the four pairs: 4 degrees of freedom. An effect is the
+			# difference between two averages of 4 days each, so its variance is s^2/4 + s^2/4.
+			s_pooled = np.sqrt(sales.var(axis=1, ddof=1).mean())
+			se_effect = s_pooled * np.sqrt(1 / 4 + 1 / 4)
+			margin = stats.t.ppf(0.975, df=4) * se_effect
+			print(f"s = {s_pooled:.0f}, SE(effect) = {se_effect:.0f}, 95% margin = {margin:.0f}")
+			# s = 127, SE(effect) = 90, 95% margin = 250
 
 		In part 2 we showed the main effect of requiring a profile is to decrease sales. The strong negative interaction term here indicates that sales are even further reduced when free shipping is over $50, rather than $30. Maybe it's because customers "give up" making their purchase when free shipping is at a higher amount *and*  they need to create a profile - perhaps they figure this isn't worth it. If they get free shipping over $30, the penalty of creating a profile is not as great anymore. This last effect might be considered counterintuitive - but I'm not an expert on why people buy stuff.
 
 		In general, an interaction term indicates that the usual main effects are increased or decreased more or less than they would have been when acting on their own.
 
-	#.	Sales can be definitely increased by not requiring the user to create a profile before completing the transaction (creating a profile is a strong deterrent to increasing sales, whether free shipping over $30 or $50 is offered). The effect of free shipping when not requiring a profile is small. The raw data for the case when no profile was required (below), show slightly higher sales when free shipping over $50 is required. Further experimentation to assess if this is significant or not would be required.
+	#.	Sales can be definitely increased by not requiring the user to create a profile before completing the transaction (creating a profile is a strong deterrent to increasing sales, whether free shipping over $30 or $50 is offered). The effect of free shipping when not requiring a profile is small. The raw data for the case when no profile was required (below), show slightly higher sales when free shipping over $50 is offered. Further experimentation to assess if this is significant or not would be required.
 
 		.. tabularcolumns:: |l|C|p{10em}|C|
 
@@ -194,7 +212,7 @@ Exercises
 	#.	Refit the model using only the significant terms identified in the second question.
 
 		-	Explain why you don't actually have to recalculate the least squares model parameters.
-		-	Estimate the noise standard deviation and the standard errors of the effects, and confirm that the effects are indeed significant at the 95% level.
+		-	Estimate the noise standard deviation and the standard errors of the coefficients, and confirm that the coefficients are indeed significant at the 95% level.
 
 	#.	Write down the exact settings for **A**, **B**, **C**, and **D** you would provide to the graduate student running a half-fraction in 8 runs for this system.
 
@@ -251,7 +269,7 @@ Exercises
 			:align: center
 			:scale: 63
 
-	#.	The model does not have to be refitted because the columns in matrix :math:`\mathbf{X}` are orthogonal, meaning that the coefficient estimates do not depend on the levels of any other variables.
+	#.	The model does not have to be refitted because the columns in matrix :math:`\mathbf{X}` are orthogonal, so each coefficient estimate is unaffected by which other terms are kept in, or dropped from, the model.
 
 		By dropping out the insignificant coefficients and keeping only the 5 parameters from the Pareto plus the intercept, we have 6 parameters, 16 data points, so 10 degrees of freedom. The residual vector is found from :math:`\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}`, where :math:`\hat{\mathbf{y}} = \underbrace{\mathbf{X}_{\text{sub}}}_{16 \times 6}  \underbrace{\mathbf{b}_\text{sub}}_{6 \times 1}`.
 
@@ -260,7 +278,7 @@ Exercises
 		-	The noise standard deviation is estimated as :math:`S_E = 3.1`, which is pretty tight, considering the ranges of y-values in the data set
 		-	The critical :math:`t`-value for the 95% confidence level = 2.23
 		-	The variances of the parameters in the model are the diagonal of :math:`\left(\mathbf{X}^T\mathbf{X}\right)^{-1}S_E^2`, and :math:`\mathbf{X}^T\mathbf{X} = 16\mathbf{I}` because the columns are orthogonal. So :math:`S_E(b_i) = \sqrt{\dfrac{3.1^2}{16}}` = 0.78.
-		-	The confidence intervals for each of the significant effects are:
+		-	The confidence intervals for the five coefficients are below. None includes zero. An effect is twice its coefficient, so its standard error is :math:`2 \times 0.78 = 1.57` and its interval is twice as wide.
 
 			.. math::
 
@@ -444,7 +462,7 @@ Exercises
 
 	You can check your analysis with :factorial:`product-stability`, the designed-experiments app, which opens these eight runs with their results.
 
-	Where would you run the next experiment to try get the stability above 50 or greater?
+	Where would you run the next experiment to get the stability to 50 days or more?
 
 .. _DOE-exercise-central-composite:
 
@@ -457,7 +475,7 @@ Exercises
 	#.	Where would you move **A** and **B** if your objective is to increase the response value?
 
 		#.	Report your answer in coded units.
-		#.	Report your answer in real-world units, if the full factorial portion of the experiments were ran at:
+		#.	Report your answer in real-world units, if the full factorial portion of the experiments was run at:
 
 			*	**A** = *stirrer speed*, 200rpm and 340 rpm
 			*	**B** = *stirring time*, 30 minutes and 40 minutes
@@ -517,7 +535,30 @@ Exercises
 
 		The determinant with these two rows replaced is now :math:`6.430 \times 10^6`.
 
-	*	The ratio is :math:`\frac{6.430 \times 10^6}{16777216} = 0.38`, a fairly large reduction in the objective.
+	*	The ratio is :math:`\frac{6.430 \times 10^6}{16777216} = 0.38`. The determinant is a product over the :math:`p = 8` parameters of the model, so two designs with the same number of runs are compared on the scale of the :ref:`D-efficiency <DOE-orthogonal-coding>`, which takes its :math:`1/p` power: :math:`0.38^{1/8} = 0.89`. On that scale the two off-target runs cost about 11%.
+
+		.. code-block:: python
+
+			import itertools
+			import numpy as np
+
+			def model_matrix(runs):
+			    """Columns: intercept, A, B, C, AB, AC, BC, ABC."""
+			    A, B, C = runs.T
+			    return np.column_stack([np.ones(len(runs)), A, B, C, A * B, A * C, B * C, A * B * C])
+
+			# The 2^3 design in standard order, then with experiments 2 and 3 off target.
+			# Coding: A = (A - 40%) / 10% and B = (B - 322) / 90.
+			planned = np.array(list(itertools.product([-1.0, +1.0], repeat=3)))[:, ::-1]
+			actual = planned.copy()
+			actual[1] = [(45 - 40) / 10, (200 - 322) / 90, -1]
+			actual[2] = [(35 - 40) / 10, (400 - 322) / 90, -1]
+
+			det_planned = np.linalg.det(model_matrix(planned).T @ model_matrix(planned))
+			det_actual = np.linalg.det(model_matrix(actual).T @ model_matrix(actual))
+			ratio = det_actual / det_planned
+			print(f"{det_planned:.0f}, {det_actual:.4g}, ratio = {ratio:.2f}, ratio^(1/8) = {ratio ** (1 / 8):.2f}")
+			# 16777216, 6.43e+06, ratio = 0.38, ratio^(1/8) = 0.89
 
 .. admonition:: Question
 
@@ -535,11 +576,11 @@ Exercises
 
 		There are 6 factors to examine. As stated, we would like our treatment method to work on *any* contaminated soil sample, however we have testing soil only from 2 sites. This is a blocking variable, since we might expect differences due to the site where the soil came from, but we want it to have the least possible effect on our results.
 
-		An alternative way to view this problem is to assume that soil is an extra factor in the experiment, but when choosing the generators, we will associate it with the highest level of confounding possible. This latter interpretation makes it easier to use the trade-off table.
+		An alternative way to view this problem is to assume that the heap of soil is an extra, seventh factor in the experiment. This latter interpretation makes it easier to use the trade-off table.
 
 		Using the :ref:`trade-off table <DOE_design_trade_off_BHH_272>`, and looking down the column with 7 factors, we are constrained to the cell with 8 experiments, since the next cell down has 16 experiments, which is too many. So a :math:`2^{7-4}_\text{III}` design would be most appropriate.
 
-		We would write out our usual :math:`2^3` full factorial, then assign **D=AB**, **E=AC**, **F=BC** and **G=ABC**. We will let that last factor, the column built from the three-factor interaction **ABC**, be the heap of soil factor.
+		We would write out our usual :math:`2^3` full factorial, then assign **D=AB**, **E=AC**, **F=BC** and **G=ABC**. With six factors and the heap, all seven columns of the eight-run design are in use, so the heap is confounded with two-factor interactions whichever column it takes. We put it on the **ABC** column by convention, where it is aliased with **AF**, **BE** and **CD**; no column offers better protection.
 
 		We can run a 9th experiment. In this case, I would put all variables at the center point (if they are continuous), and use a 50/50 blend of the two soil samples. Also, I would run this experiment first, to iron out any experimental protocol issues that I did not think of; rather discover them on this first run, which can be discarded in the analysis later on.
 
@@ -623,15 +664,17 @@ Exercises
 
 	#.	Experiments 5 and 6 from the standard order might have been included as baseline experiments, since they appear at the center point for factors **A** and **B**.
 
-		These two runs give 2 degrees of freedom as well, one of them from the repeat, which estimates the pure error. This helps with estimating confidence intervals on the least squares parameters.
+		These two runs give 2 degrees of freedom as well. Had both been run on the same day, the one from the repeat would estimate the pure error, which helps with estimating confidence intervals on the least squares parameters. Here the repeats are on different days, so their difference of 19 g mixes the noise with the day-to-day (and operator) difference.
+
+		Center points also check for curvature: the two center runs average 205.5 g, against an average of 246.0 g for the four corner runs. That difference of 40.5 g is not small next to the coefficients found in part 4.
 
 		Also, since one of them was performed first, it could have been used to establish the experimental workflow. In other words, the experiment was used to see how to run the experiment the first time. If things go horribly wrong, then this data point can just be discarded. If we had started with a corner of the factorial, we would have had to repeat that experiment if it failed, or if it succeeded, had a duplicate experiment at the one corner but not the others.
 
-		Finally, it could also have been used to assess the effect of the operators, since runs 5 and 6 are identical, though in this case runs 5 and 6 are on different days, so it could be the day-to-day being measured here.
+		Finally, it could also have been used to assess the effect of the operators, since runs 5 and 6 are identical, though in this case runs 5 and 6 are on different days, with a different operator on each, so it is the day-to-day difference being measured here.
 
 	#.	Yes. If we consider the day effect to be a new factor, **C**, then we could treat runs 1 to 4 as a half fraction in 3 factors. The least disruptive generator would be **C = AB**. Using this we can see that runs 1 and 4 should be run on one day, and runs 2 and 3 on the next day: this is what was done. The center points can be run on either day, and in this case one was run on each day.
 
-		Using this generator confounds the interaction effect, **AB** with the day-to-day (and operator-to-operator) effect. We can never clear up that confounding with this set of experiments.
+		Using this generator confounds the interaction effect, **AB** with the day-to-day (and operator-to-operator) effect. The four factorial runs on their own cannot clear up that confounding.
 
 	#.	The model would have the form:
 
@@ -677,7 +720,9 @@ Exercises
 							\begin{bmatrix} 1395 \\  448 \\ 270 \\ 90 \end{bmatrix} \\
 			\mathbf{b}  & = \left(\mathbf{X'X}\right)^{-1}\mathbf{X'y} = \begin{bmatrix} 232.5 \\ 112 \\ 67.5 \\  22.5 \end{bmatrix}
 
-	#.	The above least squares solution shows the two main effects are large: their coefficients are 112 and 67.5 per coded unit. Relative to these two, the interaction term of :math:`b_{AB} = 22.5` is small. This implies the day-to-day effect (which is confounded with the operator effect) is small.
+	#.	The above least squares solution shows the two main effects are large: their coefficients are 112 and 67.5 per coded unit. Relative to these two, the interaction term of :math:`b_{AB} = 22.5` is small. From the four factorial runs it is the **AB** interaction plus half the day-to-day difference (which is confounded with the operator difference), so a small value does not show that each part is small.
+
+		The center runs, one on each day, give the only separate estimate of the day-to-day difference: :math:`196 - 215 = -19` g, day 1 minus day 2. That puts the **AB** coefficient at :math:`22.5 + 19/2 = 32.0`. Both numbers rest on one pair of runs, with no replicate within a day, so neither can be judged against the noise.
 
 	#.	A new run in **A** and **B** would be at *lower* values of **A** and **B**, since we want to reduce the side product. We will make a move from the baseline point by reducing factor **A** by 1 unit, and then ratio that with the necessary change in **B** to go down the direction of steepest descent:
 
@@ -691,20 +736,67 @@ Exercises
 			                    \Delta x_{B,\text{actual}} &= \frac{67.5}{112} \times (-1) \times 2 \text{kg} / 2\\
 			                    \Delta x_{B,\text{actual}} &= \bf{-0.60}\,\,\text{kg}\\
 
-		Note that :math:`\Delta_B \neq \Delta x_B`. The former is the range for factor **B**, the latter is the amount by which we change factor **B** from the baseline. So the new settings for the next experiment would be at:
+		Note that :math:`\Delta_B \neq \Delta x_B`. The former is the range for factor **B**, the latter is the amount by which we change factor **B** from the baseline. One such step from the baseline is at:
 
 		*	**A** = ``430  - 10`` = 420 K
 		*	**B** = :math:`11 - 0.60` = 10.4 kg
 
-		The second run continues one more step along the same direction: **A** = 410 K and **B** = :math:`10.4 - 0.60` = 9.8 kg.
+		That point is on the edge of the region already studied, 0.4 kg from run 1, so a run there would add little. With only two runs available, we place them further along the same direction, at 1.5 and 2 steps from the baseline:
+
+		*	**A** = 415 K and **B** = :math:`11 - 1.5 \times 0.60` = 10.1 kg, where the model predicts 34 g
+		*	**A** = 410 K and **B** = :math:`11 - 2 \times 0.60` = 9.8 kg, where the model predicts -19 g
+
+		A negative mass is impossible, so at the second point the planar model gives the direction to move in, not a prediction. The curvature found in part 1 is a second reason to read these extrapolations with care.
 
 	#.	An optimum is present in a factorial experiment if you notice that:
 
 		*	interaction terms start to become large,
-		*	the center point in the factorial has higher/lower values than any of the corner points (remember that with an optimum you are the peak or the valley)
-		*	curvature terms, i.e. quadratic terms, in the model are larger than the main effect.
+		*	the center point in the factorial has higher/lower values than any of the corner points (remember that with an optimum you are at the peak or in the valley)
+		*	the curvature estimate, the average of the corner runs minus the average of the center runs, :math:`\bar{y}_F - \bar{y}_C`, becomes large relative to the main effects and to the noise.
 
-		The experimental strategy changes by including axial points into the factorial design, allowing one to calculate the quadratic terms in the model, such as a :math:`b_{AA} x_A^2` term for the quadratic effect of factor **A**.
+		The experimental strategy changes by including axial points into the factorial design. The factorial with center points gives only that single curvature estimate, the sum of the quadratic coefficients; the axial runs allow one to calculate each quadratic term in the model:
+
+		.. math::
+
+			y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2
+
+	**Python code for this question**
+
+	.. code-block:: python
+
+		import numpy as np
+
+		# The six runs in the order of the table, in coded units, with their day.
+		xA = np.array([-1, +1, -1, +1, 0, 0])
+		xB = np.array([-1, -1, +1, +1, 0, 0])
+		day = np.array([+1, -1, -1, +1, +1, -1])        # +1 is day 1, -1 is day 2
+		side_product = np.array([89, 268, 179, 448, 196, 215])
+
+		# Part 1: the average of the corner runs and of the center runs.
+		print(side_product[:4].mean(), side_product[4:].mean())
+		# 246.0 205.5
+
+		# Part 4: intercept, A, B and AB.
+		X = np.column_stack([np.ones(6), xA, xB, xA * xB])
+		b = np.linalg.solve(X.T @ X, X.T @ side_product)
+		print(b.tolist())
+		# [232.5, 112.0, 67.5, 22.5]
+
+		# Part 5: with a column for the day, the center runs separate it from AB. The day
+		# coefficient is half the day 1 minus day 2 difference.
+		X_day = np.column_stack([X, day])
+		b_day = np.linalg.solve(X_day.T @ X_day, X_day.T @ side_product)
+		print(f"AB = {b_day[3]:.1f}, day = {b_day[4]:.1f}")
+		# AB = 32.0, day = -9.5
+
+		# Part 6: predictions at 1, 1.5 and 2 steps along the path of steepest descent.
+		for step in (1, 1.5, 2):
+		    dA, dB = -step, -step * b[2] / b[1]
+		    predicted = b[0] + b[1] * dA + b[2] * dB + b[3] * dA * dB
+		    print(f"{430 + 10 * dA:.0f} K, {11 + dB:.1f} kg: {predicted:.0f} g")
+		# 420 K, 10.4 kg: 93 g
+		# 415 K, 10.1 kg: 34 g
+		# 410 K, 9.8 kg: -19 g
 
 .. _DOE-exercise-wood-polish:
 
@@ -712,7 +804,7 @@ Exercises
 
 	*Adapted from Box, Hunter and Hunter*
 
-	A liquid polymer formulation is being made that is applied as a polish to wood surfaces. The group responsible for the product have identified 3 elements to the formulation that have an effect of the liquid polish's final quality attributes (FQAs: this acronym is becoming a standard in most companies these days).
+	A liquid polymer formulation is being made that is applied as a polish to wood surfaces. The group responsible for the product have identified 3 elements to the formulation that have an effect on the liquid polish's final quality attributes (FQAs).
 
 	*	**A**: amount of reactive monomer in the recipe (10% at the low level and 30% at the high level)
 	*	**B**: the amount of chain length regulator (1% at the low level and 4% at the high level)
@@ -753,8 +845,8 @@ Exercises
 	#.	What is the cause of a milky appearance?
 	#.	What causes a more viscous product?
 	#.	What is the cause of a slight yellow appearance?
-	#.	Which conditions would you use to create a product was *not* milky, was of low viscosity, and had no yellowness?
-	#.	Which conditions would you use to create a product was *not* milky, was of low viscosity, and had some yellowness?
+	#.	Which conditions would you use to create a product that was *not* milky, was of low viscosity, and had no yellowness?
+	#.	Which conditions would you use to create a product that was *not* milky, was of low viscosity, and had some yellowness?
 
 .. admonition:: Solution
 
@@ -782,7 +874,7 @@ Exercises
 
 		These correspond to conditions in experiment 8.
 
-	In all these questions we can conclusively state there is cause and effect, since we see repeated changes in the factors (holding the other variables and disturbances constant) and the corresponding effects in the 3 :math:`y`-variables.
+	In each case the response follows the factor, or the pair of factors, in every one of the eight runs, across all settings of the other factors, and the run order was randomized, so a causal reading is well supported.
 
 .. _DOE-exercise-chemical-reaction:
 
@@ -831,6 +923,8 @@ Exercises
 			:scale: 44
 			:align: center
 
+		In this plot temperature, **A**, increases from left to right, pH, **B**, from bottom to top, and agitation rate, **C**, from front to back.
+
 	#.	The main effects and interactions are:
 
 		*	**A effect**: There are 4 estimates of :math:`A = \displaystyle \frac{(73-72) + (87-66) + (73-70) + (87-67)}{4} = \frac{45}{4} = \bf{11.25}`
@@ -870,11 +964,11 @@ Exercises
 			-	Or, you can calculate this by considering the :math:`BC` effect at the two levels of :math:`A`.
 			-	All 3 approaches give the same result.
 
-	#.	These results show that temperature, **A**, has by far the greatest effect on the conversion: an increase in conversion of 11.25% when the temperature rises by 20 °C, from 140 °C to 160 °C. The agitation rate, **C**, has a negligible effect and the effect of pH, **B**, is between the two: an expected 4.75% increase when the pH rises by 1.0 unit, from 7.0 to 8.0.
+	#.	Temperature, **A**, and pH, **B**, interact strongly: the **AB** interaction of 9.25 is nearly as large as the main effect of **A** and about twice that of **B**, so the two factors are read together. At pH 8 raising the temperature from 140 °C to 160 °C raises the conversion by about 20 percentage points; at pH 7 it adds only 1 to 3 points. Raising the pH from 7.0 to 8.0 adds 14 points at 160 °C, and lowers the conversion by 3 to 6 points at 140 °C. Conversion is highest when both factors are at their high levels.
 
-		There are no interactions involving agitation rate (the **BC** and **AC** interactions are both small), so we can safely drop the agitation, factor **C**, from future consideration in this system.
+		The main effects are averages over those two cases: 11.25 points for temperature and 4.75 points for pH. Neither average describes a setting that was run.
 
-		There is however an interaction between temperature and pH, the **AB** interaction. This shows that conversion is further increased when both these factors are operated at their high levels.
+		The agitation rate, **C**, has a negligible effect. There are no interactions involving agitation rate either (the **BC** and **AC** interactions are both small), so we can safely drop the agitation, factor **C**, from future consideration in this system.
 
 
 	#.	A least squares model was found by solving for :math:`\mathbf{b} = \left(\mathbf{X}'\mathbf{X}\right)^{-1}\mathbf{X}'\mathbf{y}`, where
@@ -954,9 +1048,9 @@ Exercises
 
 .. admonition:: Solution
 
-	#.	When performing experiments in groups, for example, half the experiments are run on day one and the others on day 2, we must block the experiments we choose to run on each day, to avoid inadvertently introducing a new effect, a day-to-day effect in the model. In other words, we must choose in a careful way the half group of runs we place on day 1 and day 2.
+	#.	When performing experiments in groups, for example, half the experiments are run on day one and the others on day 2, we must block the experiments we choose to run on each day, so that the day-to-day difference, which is present in the results either way, is not mixed with the effects we want to estimate. In other words, we must choose in a careful way the half group of runs we place on day 1 and day 2.
 
-		Blocking applies in many other cases: sometimes we have to use two batches of raw materials to do an experiment, because there is not enough for the full factorial. We must block to prevent the effect of raw materials to affect our :math:`y`-variable.
+		Blocking applies in many other cases: sometimes we have to use two batches of raw materials to do an experiment, because there is not enough for the full factorial. We block so that the difference between the raw-material batches is confounded with an interaction we are willing to give up, instead of with the main effects.
 
 		Or to run the experiments efficiently in a short time, we choose to do them in parallel in two different reactors. Here we must block against the reactor effect.
 
@@ -994,7 +1088,7 @@ Exercises
 
 .. admonition:: Question
 
-	Factors related to the shrinkage of plastic film, produced in an injection molding device, are being investigated. The following factors have been identified by the engineer responsible:
+	Factors related to the shrinkage of parts produced by injection molding are being investigated. The following factors have been identified by the engineer responsible:
 
 	*	**A** = mold temperature
 	*	**B** = moisture content
@@ -1109,7 +1203,7 @@ Exercises
 
 	#.	It is necessary to know the confounding pattern because it helps to interpret the coefficients. For example, we see that factor **C** is aliased with the **AE** interaction, and factors **A** and **E** are the next largest effects. We cannot be sure though if that large coefficient for **C** is due purely to **C**, or if it is also due to the **AE** interaction.
 
-		The only way we can uncouple that coefficient is by performing additional, *foldover* experiments.
+		We can uncouple that coefficient only by adding runs, for example a :ref:`foldover <DOE-foldover-designs>` on **C** or an :ref:`optimal augmentation <DOE-augmenting-a-design>`.
 
 	The Python code for this question is given below. It fits the model, applies Lenth's method, and
 	draws the Pareto plot to determine the most important coefficients.
@@ -1331,11 +1425,13 @@ Exercises
 
 	#.	There are 4 degrees of freedom (10 observations, 6 parameters), one of them pure error, from the two center runs.
 
+		The four axial runs were made after the first six. If the two groups of runs are treated as blocks, a block term takes one more degree of freedom, leaving 3. Both center runs are in the first group; a center run in the axial group would have allowed a direct check for a shift between them.
+
 .. admonition:: Question
 
-	Biological drugs are rapidly growing in importance in the treatment of certain diseases, such as cancers and arthritis, since they are designed to target very specific sites in the human body. This can result in treating diseases with minimal side effects. Such drugs differ from traditional drugs in the way they are manufactured -- they are produced during the complex reactions that take place in live cell culture. The cells are grown in lab-scale bioreactors, harvested, purified and packaged.
+	Biological drugs are rapidly growing in importance in the treatment of certain diseases, such as cancers and arthritis, since they are designed to target very specific sites in the human body. This can result in treating diseases with minimal side effects. Such drugs differ from traditional drugs in the way they are manufactured -- they are produced during the complex reactions that take place in live cell culture. The cells are grown in bioreactors; the product is then harvested from the culture, purified and packaged.
 
-	These processes are plagued by low yields which makes these treatments very costly. Your group has run an initial set of experiments to learn more about the system and find better operating conditions to boost the yield. The following factors were chosen in the usual factorial manner:
+	Raising the yield of the cell culture lowers the cost of each dose. Your group has run an initial set of experiments to learn more about the system and find better operating conditions to boost the yield. The following factors were chosen in the usual factorial manner:
 
 	*	**G** = glucose substrate choice: a binary factor, either **Gm** at the low level code or **Gp** at the high level.
 	*	**A** = agitation level: low level = 10 rpm and high level = 20 rpm, but can only be set at integer values.
@@ -1369,8 +1465,8 @@ Exercises
 
 		*	Fix temperature at 40°C, implying that :math:`T^\text{(next)} = 40\text{°C}` and :math:`x_\text{T}^\text{(next)} = \frac{40-33}{3} = 2.33`.
 		*	Factor **G** must be run at the highest level possible, i.e. **G = Gp**
-		*	Factor **A** must be run at a lower level, specifically :math:`\Delta A = -0.25 \times 2.33 = -0.583`, or a deviation of -2.9 rpm from the baseline. Since we have to use integer values, that implies :math:`A^\text{(next)} = 12` rpm and :math:`x_\text{A}^\text{(next)} = \frac{12-15}{5} = -0.6`.
-		*	Factor **C** must be run at a higher level, specifically :math:`\Delta C = 3.5/4 \times 2.33 = 2.04`, or a deviation of +306 in actual units from the baseline. Since we have to round to the closest 50, that implies :math:`C^\text{(next)} = 1550` concentration units and :math:`x_\text{C}^\text{(next)} = \frac{1550-1250}{150} = +2`.
+		*	Factor **A** must be run at a lower level, specifically :math:`\Delta x_\text{A} = -0.25 \times 2.33 = -0.583` coded units, or a deviation of -2.9 rpm from the baseline. Since we have to use integer values, that implies :math:`A^\text{(next)} = 12` rpm and :math:`x_\text{A}^\text{(next)} = \frac{12-15}{5} = -0.6`.
+		*	Factor **C** must be run at a higher level, specifically :math:`\Delta x_\text{C} = 3.5/4 \times 2.33 = 2.04` coded units, or a deviation of +306 in actual units from the baseline. Since we have to round to the closest 50, that implies :math:`C^\text{(next)} = 1550` concentration units and :math:`x_\text{C}^\text{(next)} = \frac{1550-1250}{150} = +2`.
 
 	#.	The predicted yield can be found by substituting the coded values into the model equation, choosing to either use or ignore the small interactions:
 
@@ -1391,9 +1487,11 @@ Exercises
 
 			y = 24 + 3 (+1) - 1.0 (-0.6) + 4.0 (2.33) + 3.5 (+2) = 43.9
 
+		The proposed run is 2.33 coded units from the baseline in **T** and 2 coded units in **C**, about twice as far as any run of the experiment, so the prediction of 42.5 to 43.9 mg is an extrapolation, which the run itself tests.
+
 .. admonition:: Question
 
-	A coating process has been studied with a central composite design in two factors, both
+	A coating process has been studied with a factorial design with center points in two factors, both
 	coded to the usual :math:`-1` to :math:`+1` range: :math:`x_1` is the line speed and
 	:math:`x_2` is the drying temperature. Two responses were measured on every run, and the
 	following models were fitted:

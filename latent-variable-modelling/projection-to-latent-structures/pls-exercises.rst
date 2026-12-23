@@ -155,7 +155,7 @@ The taste of cheddar cheese
 
 #.	PLS models do not have a standard error, since the degrees of freedom are not as easily defined. But you can calculate the RMSEE (root mean square error of estimation) = :math:`\sqrt{\dfrac{\mathbf{e}'\mathbf{e}}{N}}`. Compare the RMSEE values for all the models just built.
 
-Obviously the best way to test the model is to retain a certain amount of testing data (e.g. 10 observations), then calculate the root mean square error of prediction (RMSEP) on those testing data.
+#.	Testing data that the model has not seen (e.g. 10 observations kept aside) give the root mean square error of prediction (RMSEP). With only 30 cheeses a single split is noisy, so compare it with the cross-validated error from ``PLS.select_n_components``.
 
 
 Comparing the loadings from a PCA model to a PLS model
@@ -173,7 +173,7 @@ The data are from the :ref:`plastic pellets troubleshooting example <LVM-process
 
 *	Description: 3 of the 6 measurements are size values for the plastic pellets, while the other 3 are the outputs from thermogravimetric analysis (TGA), differential scanning calorimetry (DSC) and thermomechanical analysis (TMA), measured in a laboratory. These 6 measurements are thought to adequately characterize the raw material. Also provided is a designation ``Adequate`` or ``Poor`` that reflects the process engineer's opinion of the yield from that lot of materials.
 
-#.	Build a PCA model on all seven variables, including the 0-1 process outcome variable in the |X| space. Previously we omitted that variable from the model, this time include it.
+#.	First code the ``Outcome`` column as 1 for ``Adequate`` and 0 for ``Poor``. Build a PCA model on all seven variables, including this 0-1 process outcome variable in the |X| space. Previously we omitted that variable from the model, this time include it.
 
 #.	How do the loadings look for the first, second and third components?
 
