@@ -5,7 +5,7 @@ Like in PCA, our scores in PLS are a summary of the data from *both* blocks. The
 
 The scores for PLS are interpreted in exactly the :ref:`same way as for PCA <LVM_interpreting_scores>`. Particularly, we look for clusters, outliers and interesting patterns in the line plots of the scores.
 
-The only difference that must be remembered is that these scores have a different orientation to the PCA scores. As illustrated below, the PCA scores are found so that they only explain the variance in |X|; the PLS scores are calculated so that they also explain |Y| and have a maximum relationship between |X| and |Y|. Most time these directions will be close together, but not identical.
+The only difference that must be remembered is that these scores have a different orientation to the PCA scores. As illustrated below, the PCA scores are found so that they only explain the variance in |X|; the PLS scores are calculated so that they also explain |Y| and have a strong relationship between |X| and |Y|. These directions are close together when the main variation in |X| is also what relates to |Y|, and can differ a great deal when it is not.
 
 .. image:: ../../figures/pls/geometric-comparison-PCA-PLS.png
 	:alt:	../../figures/pls/geometric-comparison-PCA-PLS.svg

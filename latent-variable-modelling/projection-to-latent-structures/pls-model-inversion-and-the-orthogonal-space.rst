@@ -487,10 +487,19 @@ Finally, it is worth asking what that direction means for the inputs, rather tha
 Multiplying the direction by the |X|-loadings maps it back to the three measurements, and a step of
 :math:`+1` moves acetic acid by :math:`+0.57`, hydrogen sulfide by :math:`-0.54`, and lactic acid by only
 :math:`+0.06`, in the original units. Moving along the null space therefore trades acetic acid up against
-hydrogen sulfide down, leaving lactic acid nearly alone. Both of those measurements rise with taste,
-correlating :math:`+0.55` and :math:`+0.76` across the thirty cheeses, as the
-:ref:`scatterplot matrix <LVM-PLS-cheese-scatterplot>` reports, so raising one while lowering the other
-leaves the predicted taste where it was. That trade-off is what the diagonal line is recording.
+hydrogen sulfide down, with a small rise in lactic acid. Multiplying each move by that input's
+regression coefficient, in the original units, gives its share of the change in predicted taste:
+
+.. code-block:: python
+
+	step = pls.invert(20.9, null_space_coordinates=[1]).x_new - result.x_new
+	print((pls.beta_coefficients_["Taste"] * step).round(2).to_list())
+	# [0.96, -2.15, 1.2]
+
+Small as it is, the rise in lactic acid matters: lactic acid has the largest coefficient per unit, and
+its :math:`+1.20` offsets a little over half of the :math:`-2.15` from hydrogen sulfide, with the
+:math:`+0.96` from acetic acid offsetting the rest. The three add up to zero, so the predicted taste
+stays where it was. That trade-off is what the diagonal line is recording.
 
 .. _LVM-PLS-null-space-uncertainty:
 
@@ -692,7 +701,8 @@ perpendicular to the weight:
 	\left(\mathbf{p}_1 - \mathbf{w}_1\right)' \mathbf{w}_1
 	  = \mathbf{p}'_1 \mathbf{w}_1 - \mathbf{w}'_1 \mathbf{w}_1 = 1 - 1 = 0
 
-That perpendicular difference is the orthogonal direction. The orthogonal direction is simply the
+That perpendicular difference gives the orthogonal weight: the direction |X| is projected onto to get
+the orthogonal score. It is simply the
 amount by which the first PLS loading misses the first PLS weight. For these cheeses the difference is
 :math:`(0.078, -0.057, 0.001)`, which scaled to unit length is :math:`(0.808, -0.590, 0.008)`. Nothing
 was searched for or optimised to get it: it is a subtraction between two vectors the PLS model had
@@ -712,6 +722,7 @@ The fitted model reports the two directions as ``opls.predictive_weights_`` and
 	print(opls.predictive_weights_.to_numpy().round(3))           # [0.474 0.657 0.586]
 	print(opls.orthogonal_weights_.to_numpy().ravel().round(3))   # [0.808 -0.59 0.008]
 	print(opls.predictive_loadings_.to_numpy().round(3))          # [0.472 0.654 0.591]
+	print(opls.orthogonal_loadings_.to_numpy().ravel().round(3))  # [1.044 -0.263 0.232]
 
 	print(pls.x_weights_.round(3).to_numpy())   # the PLS weights, side by side
 	# [[ 0.474  0.808]
@@ -720,10 +731,15 @@ The fitted model reports the two directions as ``opls.predictive_weights_`` and
 
 The predictive weight :math:`\mathbf{w}_\text{p} = (0.474, 0.657, 0.586)` has three positive entries of
 similar size, which restates the raw-data picture: the three inputs rise together, and each rises with
-taste. The orthogonal weight :math:`\mathbf{w}_\text{o} = (0.808, -0.590, 0.008)` reads as a recipe:
-raise acetic acid, lower hydrogen sulfide, leave lactic acid alone. That is the same trade-off the
-:ref:`table of null-space steps <LVM-PLS-null-space-steps-table>` set out in the original units, arrived
-at here without inverting anything.
+taste. The orthogonal weight :math:`\mathbf{w}_\text{o} = (0.808, -0.590, 0.008)` is the direction |X| is
+projected onto to get the orthogonal score :math:`t_\text{o}`: that score is high for a cheese with high
+acetic acid and low hydrogen sulfide. It is not the direction the inputs move in when :math:`t_\text{o}`
+changes. That direction is the orthogonal loading, :math:`\mathbf{p}_\text{o} = (1.044, -0.263, 0.232)`:
+raise acetic acid, lower hydrogen sulfide a little, raise lactic acid a little. It is
+:math:`\mathbf{p}_\text{o}`, not :math:`\mathbf{w}_\text{o}`, that leaves the predicted taste unchanged
+and matches the trade-off in the :ref:`table of null-space steps <LVM-PLS-null-space-steps-table>`,
+arrived at here without inverting anything. A step along :math:`\mathbf{w}_\text{o}` changes the
+predicted taste, by :math:`q_2 = -0.262` per unit step in the scaled units.
 
 The two methods are less different than they appear. The columns of ``pls.x_weights_`` *are* the two
 O-PLS weights, in the same order and to the same digits, and both models return regression coefficients
@@ -917,7 +933,8 @@ The O-PLS design, (Acetic 5.46, H2S 5.62, Lactic 1.39), differs from the PLS dir
 but lies on the same line and gives the same predicted taste. The two methods simply report different
 representative points on it: PLS the point of smallest score norm, O-PLS the point whose orthogonal
 score is zero. Written as unit vectors in the inputs both bases come out as
-:math:`(0.948,\ -0.238,\ 0.211)`, with a cosine of 1.0 between them. This is what the green circles in
+:math:`(0.948,\ -0.238,\ 0.211)`, with a cosine of 1.0 between them. That vector is the orthogonal
+loading :math:`\mathbf{p}_\text{o}` scaled to unit length. This is what the green circles in
 the :ref:`score plot <LVM-PLS-null-space-figure>` show: the orthogonal space projected into the PLS
 score plot, lying on the orange null-space line.
 
@@ -1038,6 +1055,11 @@ different and often more useful question. Rather than "which inputs give a taste
 "which inputs give a taste we would accept?" The set of inputs that answer it is called a
 :index:`multivariate specification region <single: multivariate specification region>`, and for incoming
 raw materials it is a statement of what we are prepared to buy.
+
+It is a region of *predicted* taste. The cheese model's prediction error, about 11 taste units in
+:ref:`cross-validation <LVM-PLS-number-of-components>`, is as large as the 10-unit range of taste used
+below, so this example shows the geometry of such a region. A region used to accept lots needs a more
+precise model.
 
 Building it needs nothing new. Each acceptable taste has its own null space, and those null spaces are
 parallel, as the :ref:`score plot <LVM-PLS-null-space-figure>` shows. Sweeping
@@ -1186,9 +1208,10 @@ one, so the null space has dimension :math:`A - \text{rank}(\mathbf{Q})`, where 
 model has at least as many components as independent responses. Here that is
 :math:`3 - 2 = 1`: a line of solvent designs, all giving the same :math:`\log P` and solubility. With
 only two components the null space would collapse to a single point, because both score directions would
-be fixed by the two targets. Second, the O-PLS route does not carry over. O-PLS separates a single
-predictive component, so its one-division inversion is defined for one response; with two responses we
-solve the inversion directly, as above. The proof that the null space and the orthogonal space coincide
+be fixed by the two targets. Second, the O-PLS route does not carry over as one division. With one
+response O-PLS has a single predictive component, which is what made its inversion one division. With
+several responses O-PLS can have several predictive components, and one division no longer fixes them;
+with two responses we solve the inversion directly, as above. The proof that the null space and the orthogonal space coincide
 was given for the single-response case; extending it to several responses is noted as open work by
 García-Carrión et al. (2025).
 

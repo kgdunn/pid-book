@@ -16,7 +16,7 @@ The final quantity from a PCA model that we need to consider is called Hotelling
 where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of the :math:`a^\text{th}` score, calculated from the :math:`N` observations used to build the model, with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number that summarizes all the score values. Some other properties regarding |T2|:
 
 *	It is a positive number, greater than or equal to zero.
-*	It is the distance from the center of the (hyper)plane to the projection of the observation onto the (hyper)plane.
+*	It is a squared distance, measured within the (hyper)plane from its center to the projection of the observation, with each score first divided by its standard deviation, so that every component counts equally.
 *	An observation that projects onto the model's center (usually the observation where every value is at the mean), has :math:`T^2 = 0`.
 *	The limit for |T2| depends on which observations it judges. Below the 95% limit we expect,
 	under normal conditions, to find 95% of the observations. For a model built from :math:`N`
@@ -180,9 +180,11 @@ largest |T2| an observation used to build the model can have:
 
 The beta and :math:`F` limits are exact when the :math:`A` scores are a fixed set of normally
 distributed variables. The scores of a PCA or PLS model are not fixed: the loadings that define them
-are calculated from the same :math:`N` observations. For these scores both limits are close
+are calculated from the same :math:`N` observations. For these scores both limits are
 approximations, which improve as :math:`N` grows, and the beta limit still respects the bound
-:math:`(N-1)^2/N`.
+:math:`(N-1)^2/N`. The components are chosen to have the largest variance among the :math:`N`
+observations, so :math:`s_a^2` overstates the variance a new observation has along them, and the
+:math:`F` limit for a new observation is somewhat too wide when :math:`N` is small.
 
 In ``process_improve``, every function that returns or draws a |T2| limit (``hotellings_t2_limit``,
 ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` and ``detect_outliers``) takes the argument
