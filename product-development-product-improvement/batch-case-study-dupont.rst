@@ -30,9 +30,11 @@ Ten trajectories are recorded per batch: three reactor temperatures, three press
 rates, and two temperatures of the heating medium, which the tag names split into a heating and a
 cooling one.
 
-These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches,
-aligned to 100 time intervals by the original authors and supplied scaled. The time column is
-identical in every batch, so a batch that ran fast or slow leaves no trace in these ten tags.
+These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches of
+100 time intervals, supplied scaled. The process is well automated, so the original authors only
+discarded a few observations before the start and after the end of each batch, and warped no time
+axis. Every batch has the same length, and a step that came early or late remains visible in the
+trajectories.
 
 From the laboratory records, batches 40, 41, 42, 50, 51, 53, 54 and 55 were well outside the
 quality limit, and batches 38, 45, 46, 49 and 52 above or close to it. The models never use
@@ -43,9 +45,13 @@ The data
 ~~~~~~~~
 
 The `polymerization dataset <https://openmv.net/info/polymerization>`_ is one table of 5500
-rows, one per aligned sample, with a batch identifier and a time index. ``load_dupont``, in
+rows, one per sample, with a batch identifier and a time index. ``load_dupont``, in
 the `process_improve <https://github.com/kgdunn/process-improve>`_ package, downloads it and
 splits it into one data frame per batch, 100 samples by 10 tags.
+
+Samples are numbered from 0 on this page, as the rows of those data frames are. The time column of
+the file and the source papers number the same samples from 1, so sample 56 on this page is time
+period 57 there.
 
 .. code-block:: python
 
@@ -63,7 +69,7 @@ splits it into one data frame per batch, 100 samples by 10 tags.
 	# 'Flow-1', 'TempH-1', 'TempC-1', 'Press-2', 'Press-3', 'Flow-2']
 
 Plotting one tag for every batch, a few of them in colour, is the first check. The
-trajectories overlay well, confirming the alignment, and a few batches are visibly unusual
+trajectories overlay well with no alignment applied, and a few batches are visibly unusual
 in the cooling-medium temperature ``TempC-1`` and in ``Press-1``, while the two flow rates
 are noisy in every batch.
 
@@ -85,7 +91,7 @@ are noisy in every batch.
 	        fig.add_trace(go.Scatter(y=batches[batch_id][tag], mode="lines",
 	                                 name=f"batch {batch_id}",
 	                                 line=dict(color=colour, width=3)))
-	    fig.update_layout(title=tag, xaxis_title="Sample [aligned time]", height=320)
+	    fig.update_layout(title=tag, xaxis_title="Sample", height=320)
 	    return fig
 
 	for tag in ("TempC-1", "Press-1", "Flow-1", "TempR-1"):
@@ -124,21 +130,21 @@ the recipe they all follow, which is known before any model is fitted.
 Model A, our first of three, uses two components to explore the dataset. It is fitted on all 55
 batches, to see which of them stand out.
 
-The alternative, observation-wise unfolding, has one row per time sample and one column per
-tag, so its components describe the shape of the trajectories rather than the differences
-between batches. Comparing batches then needs a second model of its scores (Wold and
-co-workers, 2009), and on these data it takes six components to leave the residual that three
-batchwise components leave (Westerhuis, Kourti and MacGregor, 1999). It suits trajectories varied
-on purpose, as in a designed experiment. A third layout appends each sample's preceding samples to
-its row. :ref:`The comparison of the three layouts <APPS_batch_case_dupont_lagged>`, below, runs
-batch 49 through all three.
+The alternative, observation-wise unfolding, has one row per sample of every batch (5500 rows here)
+and one column per tag, so its components describe the shape of the trajectories rather than the
+differences between batches. Comparing batches then needs a second model of its scores (Wold and
+co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor, 1999).
+It suits trajectories varied on purpose, as in a designed experiment. A third layout
+appends each sample's preceding samples to its row.
+:ref:`The comparison of the three layouts <APPS_batch_case_dupont_lagged>`, below, runs batch 49
+through all three.
 
 .. code-block:: python
 
 	def scores(model, pc_horiz=1, pc_vert=2, highlight=None):
 	    """Score plot with the percent of the variance each component explains on its
 	    axis."""
-	    fig = model.score_plot(pc_horiz=pc_horiz, pc_vert=pc_vert,
+	    fig = model.score_plot(pc_horiz=pc_horiz, pc_vert=pc_vert, judged_rows="fitted",
 	                           items_to_highlight=highlight,
 	                           settings={"show_labels": True})
 	    r2 = model.r2_per_component_
@@ -163,7 +169,8 @@ batch 49 through all three.
 	      sorted(spe.index[spe > model_a.spe_limit(conf_level=0.95)]))
 	# above the SPE limit: [49, 51]
 	print("above the T2 limit:",
-	      sorted(t2.index[t2 > model_a.hotellings_t2_limit(conf_level=0.95)]))
+	      sorted(t2.index[t2 > model_a.hotellings_t2_limit(conf_level=0.95,
+	                                                         judged_rows="fitted")]))
 	# above the T2 limit: [50, 52, 53, 54, 55]
 
 The two components together explain 55.9% of the variance in the unfolded matrix. Two
@@ -181,8 +188,9 @@ plots are enough to find the batches that differ most.
 	batches and batch 51 to the right of them; the figure below shows what separates them.
 
 The :ref:`score plot <LVM_interpreting_scores>` shows the last six batches away from the
-rest, five outside the 95% confidence ellipse. Batches this far out pull the components
-towards themselves, so the model is rebuilt without them once they have been examined.
+rest, five outside the 95% confidence ellipse, which is drawn for the batches the model was fitted
+to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`). Batches this far
+out pull the components towards themselves, so the model is rebuilt without them once they have been examined.
 
 The score plot says how far a batch sits *along* the directions the model found. The
 :ref:`SPE <LVM-interpreting-SPE-residuals>` says how far it sits *off* them. Drawing
@@ -203,7 +211,7 @@ one figure, each 95% limit dividing it into quadrants.
 	        fig.add_trace(go.Scatter(x=[t2.loc[batch_id]], y=[spe.loc[batch_id]],
 	                                 mode="markers", name=f"batch {batch_id}",
 	                                 marker=dict(size=12, color=colour)))
-	    fig.add_vline(x=model.hotellings_t2_limit(conf_level=conf_level),
+	    fig.add_vline(x=model.hotellings_t2_limit(conf_level=conf_level, judged_rows="fitted"),
 	                  line_dash="dash", line_color=GREY)
 	    fig.add_hline(y=model.spe_limit(conf_level=conf_level),
 	                  line_dash="dash", line_color=GREY)
@@ -231,7 +239,8 @@ one figure, each 95% limit dividing it into quadrants.
 	53, 54 and 55 (aqua) are the other way round. Colour marks which of the two limits the
 	batch exceeds.
 
-Batches 49 and 51 sit in the upper left: ordinary along the two components, extreme away from them.
+Batches 49 and 51 sit in the upper left: inside the :math:`T^2` limit, extreme away from the
+components.
 That is a break in the correlation structure, not a large deviation along it.
 
 The other five of the last six sit in the lower right, extreme along the components with ordinary
@@ -271,7 +280,7 @@ per tag.
 	by_time = spe_share.loc[49].groupby(level="sequence").sum()
 	fig = go.Figure(go.Bar(x=by_time.index, y=by_time.values, marker_color=BLUE))
 	fig.update_layout(title="Batch 49: share of the squared SPE per time sample",
-	                  xaxis_title="Sample [aligned time]",
+	                  xaxis_title="Sample",
 	                  yaxis_title="Share of the squared SPE [%]", height=320)
 	fig.show()
 	print("share per tag [%]:",
@@ -288,14 +297,14 @@ per tag.
 
 .. figure:: ../figures/batch/batch-case-dupont-batch-49-spe-contributions.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the shares summed per sample, a single narrow peak between samples 55 and 65.
+	:alt: Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the shares summed per sample, a single narrow peak between samples 56 and 65.
 	:width: 800px
 	:scale: 80
 	:align: center
 
 	Top: the share of the squared SPE of batch 49 carried by each (tag, time) cell. Middle: the
 	same shares summed per tag. Bottom: summed per sample. The residual is concentrated in a
-	single window, samples 55 to 65, and in the heating- and cooling-medium temperatures,
+	single window, samples 56 to 65, and in the heating- and cooling-medium temperatures,
 	``Press-2``, ``Press-3`` and ``Flow-2``.
 
 ``Flow-1`` carries almost none of the residual. It belongs to the two medium temperatures,
@@ -334,11 +343,23 @@ inside the limit.
 	      f" at {int(np.median([zero[b] for b in zero if b not in (49, 54)]))} in the others")
 	# Flow-2 reaches zero at 66 in batch 49, at 62 in batch 54, at 62 in the others
 
+	def straightness(batch):
+	    """Largest second difference over samples 56 to 65, as a multiple of the tag's
+	    median second difference over samples 5 to 50; the largest over the ten tags. Zero
+	    is a straight line."""
+	    bend = batch.diff().diff().abs()
+	    return float((bend.loc[58:65].max() / bend.loc[5:50].median()).max())
+
+	bends = pd.Series({b: straightness(batch) for b, batch in batches.items()}).sort_values()
+	print(f"batch {bends.index[0]}: {bends.iloc[0]:.2f} times its usual second difference;"
+	      f" the next lowest batch: {bends.iloc[1]:.0f} times")
+	# batch 49: 0.13 times its usual second difference; the next lowest batch: 53 times
+
 .. _APPS_batch_case_dupont_batch49_raw:
 
 .. figure:: ../figures/batch/batch-case-dupont-batch-49-raw.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches hold a plateau until about sample 61 and then fall steeply, while batch 49 leaves the plateau at sample 56 and falls gradually; batch 54 stays with the others. Dashed rules mark samples 56 and 65.
+	:alt: Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches hold a plateau until about sample 61 and then fall steeply, while the record of batch 49 leaves the plateau at sample 56 and runs in a straight line to sample 65; batch 54 stays with the others. Dashed rules mark samples 56 and 65.
 	:width: 900px
 	:scale: 80
 	:align: center
@@ -346,20 +367,23 @@ inside the limit.
 	The four tags carrying most of batch 49's residual, over samples 40 to 80: all 55 batches
 	(grey) with batch 49 (orange) and batch 54 (aqua), and dashed rules at the window holding
 	80% of batch 49's squared SPE. The other batches hold their plateau to sample 60 or 61 and
-	then turn down sharply; batch 49 leaves at 56 and descends gradually, and its second feed
-	takes until sample 66 to reach zero where the others stop at 62. The same early, slower
-	transition in two temperatures, a pressure and a feed is one event, not four. Batch 54
+	then turn down sharply; the record of batch 49 leaves at 56 and runs in a straight line to
+	sample 65 in each of the four tags. Batch 54
 	leaves the plateau with the others and reaches zero flow with them, and departs only after
 	sample 65, outside the window.
 
 The ``Flow-2`` share needs a qualifier. Most of it comes from samples 62 to 65, where every other
-batch has already reached zero flow and batch 49 alone has not. Batch 49 therefore sets the spread
-of those four columns by itself, and its scaled value there is the same whatever the raw deviation
-was.
+batch has already reached zero flow and the record of batch 49 alone has not. Batch 49 therefore
+sets the spread of those four columns by itself, and its scaled value there is the same whatever the
+raw deviation was.
 
-The share says its feed stopped a few samples late, not that the deviation was large. Nomikos (1996)
-attributes the disturbance to a failure in the heating system, and Wold and co-workers (2009) reach
-the same event from a different model.
+Over samples 56 to 65 the record of batch 49 is a straight line in every one of the ten tags,
+``Flow-1`` included, which is what a gap in the record bridged by linear interpolation would look
+like. The contributions therefore locate the window in which the logged values of batch 49 do not
+follow the other batches; they do not show how the reactor moved inside it.
+
+Nomikos (1996) attributes the disturbance over these samples to a failure in the heating system, and
+Wold and co-workers (2009) reach the same event from a different model.
 
 The final quality of batch 49 was barely acceptable. Its cooling-medium temperature does drop
 below the others from sample 56 and rejoin them by sample 65, a change easy to miss until the
@@ -373,8 +397,8 @@ Batches 50, 52, 53, 54 and 55 are far out along the components, so the tool for 
 contribution: how much every (tag, time) cell contributes to :math:`t_1` or :math:`t_2`.
 
 A score sums the scaled value times the loading over all 1000 cells,
-:math:`t_{i,1} = \sum_{k=1}^{K}\sum_{j=1}^{J} x_{i,kj}\, p_{kj,1}`, for batch :math:`i`
-over the :math:`K = 10` tags and :math:`J = 100` samples. A cell contributes strongly when
+:math:`t_{i,1} = \sum_{j=1}^{J}\sum_{k=1}^{K} x_{i,jk}\, p_{jk,1}`, for batch :math:`i`
+over the :math:`J = 10` tags and :math:`K = 100` samples. A cell contributes strongly when
 it is far from average in the direction of the loading. ``time_varying_loading_plot`` draws
 the 1000-entry :ref:`loading <LVM_interpreting_loadings>` :math:`\mathbf{p}_1` as ten
 curves.
@@ -445,6 +469,10 @@ separates. Removing batches changes the model, so the plots are examined again.
 	print("R2 per component:", model_b.r2_per_component_.round(3).tolist())
 	# R2 per component: [0.333, 0.133, 0.085]
 	second_group = [37, 39, 43, 44, 45, 46, 47, 48]
+	print("group members above model B's SPE limit:",
+	      int((model_b.spe_.loc[second_group].iloc[:, -1]
+	           > model_b.spe_limit(conf_level=0.95)).sum()))
+	# group members above model B's SPE limit: 0
 	# the group's average point
 	group_t2, group_t3 = model_b.scores_.loc[second_group].iloc[:, 1:3].mean()
 	# One colour and one marker for the group wherever it appears: orange already
@@ -477,8 +505,9 @@ separates. Removing batches changes the model, so the plots are examined again.
 
 With the extreme batches gone, a second group separates in the plane of :math:`t_2` and
 :math:`t_3`: batches 37, 39 and 43 to 48, the same group Nomikos and MacGregor (1995) single
-out in the same plane of a three-component model of these 48 batches. The group is inside model
-B's limits; it is removed below as a distinct mode of operation, not as a set of outliers.
+out in the same plane of a three-component model of these 48 batches. Every member is inside
+model B's SPE limit, though most lie outside its 95% ellipse; the group is removed below as a
+distinct mode of operation, not as a set of outliers.
 
 A contribution is the weighted difference between two points, each either an actual batch or
 a synthetic one such as the model centre or a group average. Here the eight are compared
@@ -557,7 +586,10 @@ The final model, used to verify the unusual batches detected above
 Model C is fitted on the 40 batches left once batch 49, batches 50 to 55 and the second group are
 removed. The 15 removed batches are then projected onto it: unfolded and pre-processed with model
 C's centring and scaling vectors, scores computed, :math:`T^2` and SPE compared with the 95%
-limits of the 40 model building batches.
+limits computed from the 40 model building batches. The 15 are new batches to model C, so their
+:math:`T^2` is judged by the wider limit for new rows, while model C's own 40 are judged by the
+limit for the rows it was fitted to (:ref:`which observations a limit judges
+<LVM-Hotellings-T2-judged-rows>`).
 
 The two limits assume different things. The :math:`T^2` limit takes the scores of the 40 as normally
 distributed. The SPE limit is a scaled chi-square matched to the mean and variance of their 40
@@ -588,7 +620,15 @@ residuals, so it is itself estimated from 40 numbers.
 	             for ids in left_out.values() for b in ids}
 	outside = pd.DataFrame({b: (float(r.hotellings_t2), float(r.spe))
 	                        for b, r in projected.items()}, index=["T2", "SPE"]).T
+	# model C's own batches against the limit for fitted rows, the 15 against the one
+	# for new rows
+	t2_limit_fitted, t2_limit_new, spe_limit = (
+	    model_c.hotellings_t2_limit(conf_level=0.95, judged_rows="fitted"),
+	    model_c.hotellings_t2_limit(conf_level=0.95, judged_rows="new"),
+	    model_c.spe_limit(conf_level=0.95))
 	fig = influence_plot(model_c, highlight={}, labels=[])
+	fig.add_vline(x=t2_limit_new, line_dash="dot", line_color=GREY,
+	              annotation_text="new batches")
 	for label, ids in left_out.items():
 	    colour, symbol = styles[label]
 	    fig.add_trace(go.Scatter(x=outside.loc[ids, "T2"], y=outside.loc[ids, "SPE"],
@@ -598,31 +638,30 @@ residuals, so it is itself estimated from 40 numbers.
 	# the projected batches lie far outside the limits
 	fig.update_xaxes(type="log").update_yaxes(type="log")
 	fig.show()
-	t2_limit, spe_limit = (model_c.hotellings_t2_limit(conf_level=0.95),
-	                       model_c.spe_limit(conf_level=0.95))
 	print("left-out batches above the SPE limit:",
 	      sorted(outside.index[outside["SPE"] > spe_limit]))
 	# left-out batches above the SPE limit: [37, 39, 43, 44, 45, 46, 47, 48, 49, 50,
 	# 51, 52, 53, 54, 55]
 	print("left-out batches above the T2 limit:",
-	      sorted(outside.index[outside["T2"] > t2_limit]))
+	      sorted(outside.index[outside["T2"] > t2_limit_new]))
 	# left-out batches above the T2 limit: [37, 50, 51, 52, 53, 54, 55]
 	print("batches 38, 40, 41 and 42 inside both limits:",
-	      bool((model_c.hotellings_t2_.loc[poor_quality].iloc[:, -1] < t2_limit).all()
+	      bool((model_c.hotellings_t2_.loc[poor_quality].iloc[:, -1] < t2_limit_fitted).all()
 	           and (model_c.spe_.loc[poor_quality].iloc[:, -1] < spe_limit).all()))
 	# batches 38, 40, 41 and 42 inside both limits: True
 	# A training batch sits closer to the plane than a batch the model has not seen, so the
 	# limit is tight for a new one. Refitting without each of the 40 in turn and projecting
 	# the batch left out puts both sides of the comparison on the same footing.
-	held_out = {}
+	held_out, held_out_t2 = {}, {}
 	for batch_id in kept_c:
 	    rest = {b: x for b, x in kept_c.items() if b != batch_id}
 	    model_wo = BatchPCA(n_components=3).fit(rest)
-	    held_out[batch_id] = (
-	        float(model_wo.predict_online(batches[batch_id],
-	                                      upto_k=model_wo.n_timesteps_).spe)
-	        / model_wo.spe_limit(conf_level=0.95))
-	held_out = pd.Series(held_out)
+	    result = model_wo.predict_online(batches[batch_id], upto_k=model_wo.n_timesteps_)
+	    held_out[batch_id] = float(result.spe) / model_wo.spe_limit(conf_level=0.95)
+	    held_out_t2[batch_id] = (float(result.hotellings_t2)
+	                             / model_wo.hotellings_t2_limit(conf_level=0.95,
+	                                                            judged_rows="new"))
+	held_out, held_out_t2 = pd.Series(held_out), pd.Series(held_out_t2)
 	print(f"held out: median {held_out.median():.2f}, "
 	      f"up to {held_out.max():.2f} times the limit,",
 	      f"{(held_out > 1).mean():.0%} above it")
@@ -630,6 +669,9 @@ residuals, so it is itself estimated from 40 numbers.
 	print("the four poor-quality batches held out:",
 	      held_out.loc[poor_quality].round(2).tolist())
 	# the four poor-quality batches held out: [0.94, 0.88, 0.78, 1.03]
+	print("their T2 over the limit for new batches:",
+	      held_out_t2.loc[poor_quality].round(2).tolist())
+	# their T2 over the limit for new batches: [0.35, 0.06, 0.02, 0.01]
 	print("left out, SPE over the limit: second group",
 	      (outside.loc[second_group, "SPE"] / spe_limit).round(1)
 	      .agg(["min", "max"]).tolist(),
@@ -640,7 +682,7 @@ residuals, so it is itself estimated from 40 numbers.
 
 .. figure:: ../figures/batch/batch-case-dupont-model-c.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, Hotelling's T2 against SPE on logarithmic axes, the 40 training batches inside the T2 limit and all but two inside the SPE limit, with the same four marked again low in that cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well.
+	:alt: Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside their T2 limit and all but two inside the SPE limit, with the same four marked again low in that cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well.
 	:width: 1000px
 	:scale: 80
 	:align: center
@@ -650,16 +692,18 @@ residuals, so it is itself estimated from 40 numbers.
 	(blue) and of the 15 left-out batches projected onto model C: batch 49 (orange), batches
 	50 to 55 (aqua circles) and the second group (purple triangles). The same four diamonds
 	are marked in the right panel, where they sit inside the training cloud on both statistics,
-	which is the comparison the next paragraphs make.
+	which is the comparison the next paragraphs make. The dashed :math:`T^2` limit judges model C's
+	own 40 batches, the dotted one, wider, the 15 left out.
 
 The fair comparison is with the 40 model building batches, each projected onto a model fitted
 without it. All 15 left-out batches sit beyond the range those 40 cover, batches 50 to 55 by
 more than a hundred times the SPE limit, and those six and batch 37 are above the
-:math:`T^2` limit as well.
+:math:`T^2` limit for new batches as well.
 
-Batches 38, 40, 41 and 42 produced poor product and stayed in the training set. Projected the
-same way, each onto a model fitted without it, they sit where the normal batches sit, at 0.8 to
-1.0 times the SPE limit and inside the :math:`T^2` limit. Nomikos and MacGregor (1995) also
+Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four
+stayed in the training set. Projected the same way, each onto a model fitted without it, they sit
+where the normal batches sit: at 0.78 to 1.03 times the SPE limit, where the median of all 40 is
+0.94, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also
 left these four out of their reference set, holding that a reference set should carry only
 batches with acceptable operation *and* acceptable product. They are
 kept here so that this check can be made.

@@ -32,7 +32,7 @@
 # entry is the post-migration target. Listing both means the same config
 # works before and after the move. The archive glob is the immutable
 # pre-Hetzner history.
-logs = /var/www/logs/learnche.org/access.log* /var/log/caddy/learnche.org.access.log* /var/log/learnche-archive/access.log*
+logs = /var/www/logs/learnche.org/access.log* /var/log/caddy/learnche.org.access* /var/log/learnche-archive/access.log*
 
 # Public path. Must be served as-is by Caddy under the same origin as
 # the book (learnche.org/_stats/) so the sidebar `fetch()` does not need

@@ -16,10 +16,10 @@ fig.update_layout(
 )
 fig.show()
 
-# Relative-density histogram (area sums to 1).
+# Density histogram (area sums to 1).
 fig = values.plot.hist(histnorm="probability density")
 fig.update_layout(
-    yaxis_title_text="Relative density",
+    yaxis_title_text="Density",
     showlegend=False,
 )
 fig.show()

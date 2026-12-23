@@ -26,15 +26,20 @@ Execution model
   no-op for both matplotlib and plotly.
 * Data sets read from ``openmv.net`` are fetched once into a cache directory
   (``.cache/openmv`` by default, override with ``PID_BOOK_DATA_CACHE``) and read
-  from disk afterwards.
+  from disk afterwards. That covers both ``pd.read_csv`` on an openmv.net URL and
+  process-improve's own loaders (``load_sbr``, ``load_fmc``, ``load_dupont``).
 * A ``DeprecationWarning``, or any warning class defined by ``process_improve``
   (for example ``SpecificationWarning``), that points at the book's own code
   fails the block. Warnings raised deep inside third-party code are not
   attributed to the book and do not fail it. ``FutureWarning`` pointing at the
   book is reported as a notice.
-* Comment lines that echo a ``print`` result (the book's idiom, e.g.
-  ``# [0.255, 0.367, ...]``) are compared with the captured output. Mismatches
-  are advisory unless ``--strict-output`` is given.
+* A comment that echoes a ``print`` result (the book's idiom, e.g.
+  ``# [0.255, 0.367, ...]``), on the lines right after the ``print`` or at the end
+  of its own line, is compared with the captured output.
+* A result in a comment that no ``print`` produces (``norm.pdf(0)  # 0.3989``, or an
+  array under a bare expression) is reported: a script prints nothing there, so no
+  run can check the number. Both findings are advisory unless ``--strict-output``
+  is given.
 
 Markers
 -------
@@ -68,6 +73,7 @@ chapters in parallel).
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import dataclasses
 import importlib.util
@@ -78,6 +84,7 @@ import sys
 import tempfile
 import textwrap
 import time
+import tokenize
 import traceback
 import urllib.request
 import warnings
@@ -101,7 +108,6 @@ OPTION_RE = re.compile(r"^\s*:(?P<name>[\w-]+):\s*(?P<value>.*?)\s*$")
 TOCTREE_RE = re.compile(r"^\s*\.\.\s+toctree::")
 TOCTREE_TARGET_RE = re.compile(r"^.*<(?P<target>[^>]+)>\s*$")
 OPENMV_RE = re.compile(r"^https?://openmv\.net/file/(?P<name>[^/?#]+)$")
-PRINT_RE = re.compile(r"^\s*print\(")
 
 
 # --------------------------------------------------------------------------- data model
@@ -143,6 +149,7 @@ class Outcome:
     seconds: float = 0.0
     notices: list[str] = dataclasses.field(default_factory=list)
     output_mismatches: list[str] = dataclasses.field(default_factory=list)
+    unprinted: list[str] = dataclasses.field(default_factory=list)
 
 
 def _relative(path: Path) -> str:
@@ -369,6 +376,44 @@ def _install_dataset_cache() -> None:
     pd.read_csv = read_csv
 
 
+def _install_library_cache() -> None:
+    """Serve process-improve's own openmv.net downloads (``load_sbr``, ``load_fmc``, ...) from the cache.
+
+    The library's loaders fetch through ``process_improve._remote_data.fetch_remote_bytes``
+    and never reach the wrapped ``pd.read_csv``. The CSV and Excel readers look that
+    name up in their module at call time, so replacing the module attribute covers
+    every loader. ``_remote_data`` is private: if the library renames it, fail loudly
+    rather than silently download on every run again.
+    """
+    try:
+        import process_improve  # noqa: F401
+    except ImportError:
+        return
+    try:
+        from process_improve import _remote_data
+    except ImportError as exc:
+        raise RuntimeError(
+            "process_improve._remote_data is gone, so the checker can no longer serve the "
+            "library's sample-data downloads from .cache/openmv: update _install_library_cache."
+        ) from exc
+    original = getattr(_remote_data, "fetch_remote_bytes", None)
+    if original is None:
+        raise RuntimeError(
+            "process_improve._remote_data.fetch_remote_bytes is gone: update _install_library_cache."
+        )
+    if getattr(original, "_pid_book_cached", False):
+        return
+
+    def fetch_remote_bytes(url, timeout=None):  # type: ignore[no-untyped-def]
+        if isinstance(url, str) and OPENMV_RE.match(url):
+            return fetch_dataset(url).read_bytes()
+        return original(url, timeout=timeout)
+
+    fetch_remote_bytes._pid_book_cached = True  # type: ignore[attr-defined]
+    fetch_remote_bytes.__doc__ = original.__doc__
+    _remote_data.fetch_remote_bytes = fetch_remote_bytes
+
+
 def configure_environment() -> None:
     """Make plotting headless and route openmv.net reads through the cache. Idempotent."""
     os.environ.setdefault("MPLBACKEND", "Agg")
@@ -386,6 +431,7 @@ def configure_environment() -> None:
         basedatatypes.BaseFigure.show = lambda self, *args, **kwargs: None
         pio.show = lambda *args, **kwargs: None
     _install_dataset_cache()
+    _install_library_cache()
 
 
 # --------------------------------------------------------------------------- warnings
@@ -409,28 +455,54 @@ def _classify_warnings(caught: Iterable[warnings.WarningMessage], filename: str)
 
 
 # --------------------------------------------------------------------------- expected output
+def _comments(source: str) -> tuple[list[str], list[str]]:
+    """The comments of a block, in reading order: those attached to a ``print``, and the rest.
+
+    A comment is attached to a ``print`` when it ends the print's last line, or sits on
+    the comment-only lines right after it with no blank line between. That is where
+    the book echoes a result. Code that does not parse has no comments to read.
+    """
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return [], []
+    comments: dict[int, tuple[str, bool]] = {}  # line -> (text, the line also holds code)
+    for token in tokenize.generate_tokens(io.StringIO(source).readline):
+        if token.type == tokenize.COMMENT:
+            comments[token.start[0]] = (token.string[1:].strip(), bool(token.line[: token.start[1]].strip()))
+    attached: set[int] = set()
+    for node in ast.walk(tree):
+        call = node.value if isinstance(node, ast.Expr) else None
+        if isinstance(call, ast.Call) and getattr(call.func, "id", "") == "print":
+            line = node.end_lineno
+            attached.update({line} & comments.keys())
+            while (line := line + 1) in comments and not comments[line][1]:
+                attached.add(line)
+    echoes = [comments[line][0] for line in sorted(attached)]
+    rest = [text for line, (text, _) in sorted(comments.items()) if line not in attached]
+    return echoes, rest
+
+
 def expected_output_lines(source: str) -> list[str]:
-    """Comment lines that echo a print result: ``print(...)`` followed by ``# 1.23``."""
-    lines = source.splitlines()
-    expected: list[str] = []
-    i = 0
-    while i < len(lines):
-        if not PRINT_RE.match(lines[i]):
-            i += 1
-            continue
-        depth, j = 0, i
-        while j < len(lines):  # step over a multi-line print(...)
-            depth += lines[j].count("(") - lines[j].count(")")
-            j += 1
-            if depth <= 0:
-                break
-        while j < len(lines) and lines[j].strip().startswith("#"):
-            text = lines[j].strip()[1:].strip()
-            if re.search(r"\d", text) and not _looks_like_prose(text):
-                expected.append(text)
-            j += 1
-        i = j
-    return expected
+    """Comments that echo a print result: ``print(x)  # 1.23``, or ``# 1.23`` on the next lines."""
+    return [text for text in _comments(source)[0] if re.search(r"\d", text) and not _looks_like_prose(text)]
+
+
+# A number, an array or a labelled row, and nothing else: "0.3989", "(5, 60)",
+# "array([0.1, 0.2,", "Temp9    -0.918". The two spaces after a label are how pandas
+# aligns a row; they keep "Step 2" out.
+_NUMBER = r"[-+]?\d+\.?\d*(?:[eE][-+]?\d+)?"
+VALUE_RE = re.compile(rf"^(?:array\()?[\[({{\s]*(?:[A-Za-z_]\w*\s{{2,}})?{_NUMBER}(?:[\s,]+{_NUMBER})*[\])}}\s,]*$")
+
+
+def unprinted_results(source: str) -> list[str]:
+    """Comments that hold a result and are attached to no ``print``.
+
+    ``norm.pdf(0)  # 0.3989`` reads as output, but a script shows nothing there, so no
+    run can compare the number and a wrong one stays. Print the value instead, and
+    echo what it prints on the next line.
+    """
+    return [text for text in _comments(source)[1] if VALUE_RE.match(text)]
 
 
 def _looks_like_prose(text: str) -> bool:
@@ -450,8 +522,15 @@ def _looks_like_prose(text: str) -> bool:
     return len(words) >= 5 and len(numbers) < 3
 
 
+# A zero's sign is rounding noise: it flips with the BLAS kernel or a library release while the value
+# stays the same, so "-0.0" and "0.0" (or "-0." and "0.") compare equal. "-0.05" is left alone.
+# NumPy pads "[" with a space where a sign could go, so that padding is dropped too.
+SIGNED_ZERO_RE = re.compile(r"(?<![\w.])-(0(?:\.0*)?)(?![\d.])")
+
+
 def _normalise(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\[\s+", "[", re.sub(r"\s+", " ", text).strip())
+    return SIGNED_ZERO_RE.sub(r"\1", text)
 
 
 def output_mismatches(source: str, stdout: str) -> list[str]:
@@ -528,12 +607,21 @@ def run_block(block: Block, namespace: dict, *, strict_output: bool = False) -> 
     if failures and block.marker != "allow-warnings":
         detail = "warnings attributed to the book's code:\n  " + "\n  ".join(failures)
         return Outcome(block, "failed", detail, buffer.getvalue(), elapsed, notices)
-    mismatches = output_mismatches(block.source, buffer.getvalue()) if block.kind == "code-block" else []
-    status = "failed" if (mismatches and strict_output) else "passed"
-    detail = ""
-    if mismatches and strict_output:
-        detail = "expected output not found in what the block printed:\n  " + "\n  ".join(mismatches)
-    return Outcome(block, status, detail, buffer.getvalue(), elapsed, notices, mismatches)
+    mismatches = output_mismatches(source, buffer.getvalue())
+    unprinted = unprinted_results(source)
+    problems = []
+    if mismatches:
+        problems.append("expected output not found in what the block printed:\n  " + "\n  ".join(mismatches))
+    if unprinted:
+        problems.append(
+            "a result in a comment that no print produces, so nothing checks it "
+            "(print the value and echo its output on the next line):\n  " + "\n  ".join(unprinted)
+        )
+    failed = bool(problems) and strict_output
+    detail = "\n".join(problems) if failed else ""
+    return Outcome(
+        block, "failed" if failed else "passed", detail, buffer.getvalue(), elapsed, notices, mismatches, unprinted
+    )
 
 
 def run_unit(unit: Unit, *, strict_output: bool = False, verbose: bool = False) -> list[Outcome]:
@@ -584,6 +672,8 @@ def format_report(unit: Unit, outcomes: list[Outcome], *, only_failures: bool = 
                     lines.append(f"SKIPPED {where}{suffix}: {o.detail}")
             if o.output_mismatches:
                 lines.append(f"OUTPUT? {o.block.label}: expected but not printed: {o.output_mismatches}")
+            if o.unprinted:
+                lines.append(f"OUTPUT? {o.block.label}: a result that no print produces: {o.unprinted}")
             for notice in o.notices:
                 lines.append(f"NOTICE  {o.block.label}: {notice}")
     return "\n".join(lines)
@@ -638,7 +728,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--file", help="run one RST file, after the files that precede it in its chapter")
     parser.add_argument("--alone", action="store_true", help="with --file: run the file in a fresh namespace")
     parser.add_argument("--list", action="store_true", help="list chapters, files and blocks; do not run")
-    parser.add_argument("--strict-output", action="store_true", help="fail when an echoed print result does not match")
+    parser.add_argument(
+        "--strict-output",
+        action="store_true",
+        help="fail when an echoed result does not match, or no print produces it",
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="print one line per block as it runs")
     parser.add_argument("--in-process", action="store_true", help=argparse.SUPPRESS)  # set by the parent process
     args = parser.parse_args(argv)

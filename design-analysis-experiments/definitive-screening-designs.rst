@@ -3,6 +3,8 @@
 Definitive screening designs (DSD): screen factors and detect curvature in one experiment
 ==========================================================================================
 
+.. _kg-dsd:
+
 The :ref:`previous section <DOE-optimal-designs>` let a computer build a design to order, by
 optimizing a criterion. This section turns to a structured, ready-made family that meets many of
 the same needs without an optimization step: the definitive screening design.
@@ -14,10 +16,13 @@ actually matter. Then, on the handful that survive, you run a separate *response
 experiment, a :ref:`central composite <DOE_central_composite_designs>` or Box-Behnken design,
 to model the curvature and find an optimum. The logic is sound, but it has real friction. It
 takes two rounds of experimentation, with the delay and overhead of stopping, analysing, and
-restarting. The screening design is at two levels, so it cannot see curvature at all; you only
-discover whether a factor bends the response in the second phase. And a low-resolution
+restarting. The screening design is at two levels, so even with centre points it can show only that
+curvature is present, not which factor it belongs to; you discover which factor bends the response
+in the second phase. And a low-resolution
 screening design :ref:`aliases <DOE-design-resolution>` main effects with two-factor
 interactions, so a large "main effect" may really be an interaction in disguise.
+
+.. _kg-ref-jones-2011:
 
 A :index:`definitive screening design <pair: definitive screening design; experiments>` (DSD),
 introduced by Jones and Nachtsheim in 2011, collapses the two phases into one. It is a
@@ -27,12 +32,14 @@ the main effects *and* lets you detect curvature, all from a single set of runs.
 The foldover construction and its consequences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-conference-matrix:
+
 The construction is a *foldover* of a conference matrix with a centre run added, a route to the DSD
 due to Xiao, Lin, and Bai (2012). A conference
 matrix :math:`\mathbf{C}` of order :math:`m` is an :math:`m \times m` matrix with zeros on the
 diagonal and :math:`\pm 1` off it, whose columns are orthogonal:
 :math:`\mathbf{C}^T\mathbf{C} = (m-1)\mathbf{I}`. The design stacks :math:`\mathbf{C}`, its
-mirror image :math:`-\mathbf{C}`, and a row of zeros:
+sign-flipped copy :math:`-\mathbf{C}`, and a row of zeros:
 
 .. math::
 
@@ -40,33 +47,38 @@ mirror image :math:`-\mathbf{C}`, and a row of zeros:
 
 so that every factor is run at all three levels :math:`-1, 0, +1`.
 
-The foldover is what gives the design its remarkable properties, and the reason is worth
+The foldover gives the design its main property, and the reason is worth
 understanding because it returns when we meet OMARS designs. Consider what happens when we
 negate a run, flipping the sign of every factor at once, which is exactly what the
 :math:`-\mathbf{C}` block does. A main effect, being linear in a single factor, reverses sign.
 The intercept, a quadratic :math:`x_i^2`, and a two-factor interaction :math:`x_i x_j` (where
 both factors flip together, so the product is unchanged) all stay exactly as they were. So when
-a run is added to its negated mirror, every product between a main-effect column and a
+a run is added to its negated copy, every product between a main-effect column and a
 second-order column cancels between the two halves, while the second-order columns reproduce
-themselves identically. The consequences are:
+themselves identically. The design's properties, each with its source, are:
 
-    *   main effects are orthogonal to one another, and estimated as cleanly as in a two-level
-        design;
+    *   from the foldover: main effects are orthogonal to (unaliased with) *every* two-factor
+        interaction and *every* quadratic effect, so a real interaction cannot appear as a main
+        effect;
 
-    *   main effects are orthogonal to (unaliased with) *every* two-factor interaction and
-        *every* quadratic effect, so a real interaction can never masquerade as a main effect;
+    *   from the orthogonal columns of the conference matrix: main effects are orthogonal to one
+        another, as in a two-level design, though each is estimated a little less precisely
+        because three runs sit at its centre level. A foldover of a matrix whose columns are
+        correlated keeps that correlation;
 
-    *   all :math:`k` quadratic effects are estimable, so curvature can be detected in every
-        factor; and
+    *   from the three levels: each factor sits at its centre level in its own pair of foldover
+        runs and in the centre run, so all :math:`k` quadratic effects are estimable and curvature
+        can be detected in every factor; and
 
     *   under effect sparsity (the common assumption that only a few of the many factors actually
         drive the response), a sufficiently large design has a further useful property. A three-factor
-        full quadratic has ten parameters, so the design needs at least ten runs, a count a DSD of
-        five or more factors comfortably provides (the run count is :math:`2k+1` for even :math:`k`
-        and :math:`2k+3` for odd :math:`k`, so a five-factor DSD already has thirteen runs). Meeting
+        full quadratic has ten parameters, so the design needs at least ten runs (the run count is
+        :math:`2k+1` for even :math:`k` and :math:`2k+3` for odd :math:`k`). Meeting
         the run count is necessary but not sufficient: Jones and Nachtsheim (2011) prove the stronger
         result that from six factors upward, restricted to *any* three of the factors, the runs form a
-        design able to fit the full quadratic model in just those three factors. So if only a handful of factors turn out to matter, the same single set of runs
+        design able to fit the full quadratic model in just those three factors. The thirteen-run
+        five-factor DSD is the six-factor design with one column dropped, so it has the property
+        too. So if only a handful of factors turn out to matter, the same single set of runs
         supports a complete response-surface model in them. (A small DSD cannot do this: the
         nine-run, four-factor design used as the running example in
         :ref:`Judging and comparing designs <DOE-judging-and-comparing-designs>` has fewer runs
@@ -91,7 +103,9 @@ It helps to see a DSD as a concrete table of runs. The ``process_improve`` packa
 from a list of factors: ask for the ``"dsd"`` design type and you get back the coded run matrix.
 Here we take six continuous factors, :math:`A` through :math:`F`. Six factors give
 :math:`2k + 1 = 13` runs; the centre run is part of the construction, so no extra centre points
-are requested.
+are requested. `Factorial <https://factori.al/>`__, the designed-experiments app, generates a DSD
+for factors a reader enters, simulates its results from a process with a known model, and analyses
+them, in the browser.
 
 .. code-block:: python
 
@@ -100,19 +114,19 @@ are requested.
     from process_improve.experiments import Factor, generate_design
 
     factors = [Factor(name=c, low=-1, high=1) for c in "ABCDEF"]   # six factors
-    dsd = generate_design(factors, design_type="dsd", random_seed=42)
+    dsd = generate_design(factors, design_type="dsd", random_state=42)
     print(dsd.n_runs, dsd.metadata["construction"])               # 13 paley_q=5
 
     # generate_design returns the runs in randomized execution order. Reorder them into
     # the construction pattern [C; -C; 0] so the foldover structure is visible: the rows
-    # whose first non-zero entry is +1 form C, their sign-flipped mirrors form -C, and the
+    # whose first non-zero entry is +1 form C, their sign-flipped copies form -C, and the
     # all-zero row is the centre run.
     levels = dsd.design[dsd.factor_names].to_numpy(dtype=float)
     top = [i for i, r in enumerate(levels) if r.any() and r[r != 0][0] > 0]
-    mirror = [next(j for j, s in enumerate(levels) if np.array_equal(s, -levels[i]))
-              for i in top]
+    flipped = [next(j for j, s in enumerate(levels) if np.array_equal(s, -levels[i]))
+               for i in top]
     centre = [i for i, r in enumerate(levels) if not r.any()]
-    matrix = levels[top + mirror + centre]
+    matrix = levels[top + flipped + centre]
 
     fig = go.Figure(go.Heatmap(
         z=matrix, x=dsd.factor_names, zmid=0, showscale=False,
@@ -127,9 +141,9 @@ Reading the figure top to bottom, there is a light interpretation worth
 making now, leaving the mechanics to the construction above and the quantitative comparison to
 the :ref:`next sections <DOE-omars-designs>`:
 
-    *   The runs come in *mirror-image pairs*. The lower block is the upper block with every
+    *   The runs come in *foldover pairs*. The lower block is the upper block with every
         sign flipped (each blue cell becomes vermillion and the reverse): this is the
-        :math:`-\mathbf{C}` half folded under the :math:`\mathbf{C}` half. That mirror symmetry
+        :math:`-\mathbf{C}` half folded under the :math:`\mathbf{C}` half. That symmetry
         is the foldover, and it is what buys the clean, unaliased main effects.
 
     *   A single *centre run* sits at the bottom, every factor at :math:`0` (all grey). It
@@ -137,8 +151,8 @@ the :ref:`next sections <DOE-omars-designs>`:
         response from a straight one.
 
     *   Every factor is exercised at all three levels, and exactly one factor sits at :math:`0`
-        in each non-centre run (the grey staircase, which is the conference matrix's zero
-        diagonal). Thirteen runs cover six factors at three levels each: the economy that makes
+        in each non-centre run (the grey cells: the conference matrix has exactly one zero in each
+        row and each column). Thirteen runs cover six factors at three levels each: the economy that makes
         a DSD attractive as a first experiment.
 
 .. figure:: ../figures/doe/dsd-run-matrix.png
@@ -148,7 +162,7 @@ the :ref:`next sections <DOE-omars-designs>`:
 
     The run matrix of a six-factor definitive screening design (13 runs), shown in construction
     order. The top block is a conference matrix :math:`\mathbf{C}`; the middle block is its
-    sign-flipped mirror :math:`-\mathbf{C}`; the final row is the centre run. Colours are the
+    sign-flipped copy :math:`-\mathbf{C}`; the final row is the centre run. Colours are the
     coded levels :math:`-1` (blue), :math:`0` (grey), and :math:`+1` (vermillion), using the
     colourblind-safe Okabe-Ito palette.
 
@@ -167,6 +181,3 @@ staged analysis serves both.
 * Xiao, L., Lin, D.K.J. and Bai, F.: "Constructing Definitive Screening Designs Using Conference
   Matrices", *Journal of Quality Technology*, **44**, 2--8, 2012.
   `doi:10.1080/00224065.2012.11917877 <https://doi.org/10.1080/00224065.2012.11917877>`__
-* John Lawson: "`DefScreen: Definitive Screening Designs, in package "daewr"
-  <https://rdrr.io/cran/daewr/man/DefScreen.html>`_", *Design and Analysis of Experiments with
-  R*.

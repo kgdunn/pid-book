@@ -143,7 +143,7 @@ The inverse of the :math:`\mathbf{X}^T\mathbf{X}` matrix is particularly importa
 		\left(\mathbf{X}^T\mathbf{X}\right)^{-1}= \begin{bmatrix} 0.323 & 0.297 \\ 0.297 & 0.289 \end{bmatrix}
 	\end{array}
 
-The non-zero off-diagonal elements indicate that the variance of the :math:`b_1` coefficient is related to the variance of the :math:`b_2` coefficient as well. This result is true for most regression models, indicating we can't accurately interpret each regression coefficient's confidence interval on its own.
+Multiplied by :math:`S_E^2`, this matrix is the covariance matrix of the estimates: the diagonal holds :math:`\mathcal{V}\left(b_1\right)` and :math:`\mathcal{V}\left(b_2\right)`, and the off-diagonal holds the covariance between :math:`b_1` and :math:`b_2`. A non-zero off-diagonal element means the two estimates are correlated. Here it is positive, so an estimate of :math:`b_1` that is too high tends to come with an estimate of :math:`b_2` that is too high as well. This result is true for most regression models, indicating we can't accurately interpret each regression coefficient's confidence interval on its own.
 
 For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship is that:
 
@@ -216,9 +216,9 @@ names instead of a single one.
 	full_model = OLS()
 	full_model.fit(X=X_build_MLR, y=y_build)
 
-	# Residuals on the building data:
-	predict_MLR_build = full_model.predict(X_build_MLR)
-	errors_MLR_build = y_build - predict_MLR_build
+	# Residuals (actual - predicted) on the building
+	# data are stored in the fitted model:
+	errors_MLR_build = full_model.residuals_
 	avg_absolute_error_MLR_build = (
 	    pd.Series(errors_MLR_build).abs().mean()
 	)
@@ -327,25 +327,33 @@ useless term can absorb. The 14 runs of the `bioreactor yields
 	    X_bio = np.hstack([X_real, noise[:, :extra]])
 	    model = OLS().fit(X_bio, y_bio)
 	    r2 = model.score(X_bio, y_bio)
-	    k = X_bio.shape[1] + 1  # parameters, incl. intercept
-	    r2_adj = 1 - (1 - r2) * (n_bio - 1) / (n_bio - k)
 	    print(f"{extra} noise columns: R2 = {r2:.3f}, "
-	          f"adjusted R2 = {r2_adj:.3f}")
-
+	          f"adjusted R2 = {model.adj_r2_:.3f}")
 	# 0 noise columns: R2 = 0.866, adjusted R2 = 0.826
 	# 1 noise columns: R2 = 0.875, adjusted R2 = 0.819
 	# 2 noise columns: R2 = 0.885, adjusted R2 = 0.813
 	# 3 noise columns: R2 = 0.894, adjusted R2 = 0.802
 
-Each noise column raises :math:`R^2` by roughly 0.01, from 0.866 with the three real predictors to
-0.894 with three junk columns added, even though the junk columns carry no information about the
+	# Chance that a column of noise has |t| > 1 when it is
+	# added to the 4-parameter model (14 - 5 = 9 degrees
+	# of freedom), which raises the adjusted R2:
+	from scipy.stats import t as t_dist
+
+	print(f"{2 * t_dist.sf(1, df=n_bio - 5):.2f}")
+	# 0.34
+
+With this random seed each noise column raises :math:`R^2` by roughly 0.01, from 0.866 with the
+three real predictors to 0.894 with three junk columns added, even though the junk columns carry no information about the
 yield. Kept up, this reaches :math:`R^2 = 1.0` exactly when the parameter count reaches the number
 of runs: with all 10 noise columns, 3 real predictors and the intercept, 14 parameters fit the 14
 runs perfectly. The adjusted :math:`R^2`, which divides each sum of squares by its degrees of
-freedom, moves in the opposite direction, falling from 0.826 to 0.802: the penalty for each extra
-term outweighs its accidental gain in fit. This is why :math:`R^2` on the building data cannot
-tell you whether a new term earns its place in the model. Two better checks were introduced
-earlier: the adjusted :math:`R^2`, and the prediction error on
+freedom, moves in the opposite direction with this seed, falling from 0.826 to 0.802. It does not
+fall for every added term: the adjusted :math:`R^2` rises when the :math:`t`-value of the added
+coefficient is larger than 1 in magnitude, which a column of noise achieves about one time in
+three here. This is why :math:`R^2` on the building data cannot
+tell you whether a new term earns its place in the model. Two other checks were introduced
+earlier: the adjusted :math:`R^2`, which corrects for the added term only in part, and the
+prediction error on
 :ref:`testing data <LS_test_set_predictions_with_sklearn>`, which a noise column will generally
 make *worse*.
 
@@ -401,7 +409,7 @@ The :math:`\gamma` parameter, estimated by :math:`g`, is the difference in inter
 		\text{Radial impellers:} \qquad &\qquad y = b_0 + g
 	\end{array}
 
-Now if :math:`\beta_1 \neq 0`, then the horizontal lines in the above figure are tilted, but still parallel to each other. Nothing else is new here, other than the representation of the variable used for :math:`d_i`. The interpretation of its coefficient, :math:`g`, is the same as with any other least squares coefficient. In this particular example, had :math:`g = -56 \mu\text{g}`, it would indicate that the average decrease in yield is 56 :math:`\mu\text{g}` when using a radial impeller.
+Now if :math:`\beta_1 \neq 0`, then the horizontal lines in the above figure are tilted, but still parallel to each other. Nothing else is new here, other than the representation of the variable used for :math:`d_i`. The interpretation of its coefficient, :math:`g`, is the same as with any other least squares coefficient. In this particular example, had :math:`g = -5.5 \mu\text{g}`, it would indicate that the average decrease in yield is 5.5 :math:`\mu\text{g}` when using a radial impeller.
 
 The rest of the analysis tools for least squares models can be used quite powerfully. For example, a 95% confidence interval for the impeller variable might have been:
 
@@ -431,4 +439,4 @@ and solve for the least squares model: :math:`y = \beta_0 + \beta_1x_1 + \ldots 
 	- India: :math:`d_{i1} = 0` and :math:`d_{i2} = 1` and :math:`d_{i3} = 0`
 	- Vietnam: :math:`d_{i1} = 0` and :math:`d_{i2} = 0` and :math:`d_{i3} = 1`
 
-and :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \gamma_3 d_3 + \varepsilon`, where the coefficients :math:`\gamma_1, \gamma_2` and :math:`\gamma_3` are assumed to be more easily interpreted. However, calculating this model will fail, because there is a built-in perfect linear combination. The :math:`\mathbf{X}^T\mathbf{X}` matrix is not invertible.
+and :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \gamma_3 d_3 + \varepsilon`, where the coefficients :math:`\gamma_1, \gamma_2` and :math:`\gamma_3` are assumed to be more easily interpreted. However, the three columns add up to the intercept column, a built-in perfect linear combination, so the :math:`\mathbf{X}^T\mathbf{X}` matrix is not invertible and the coefficients are not unique. Depending on the software, the calculation stops with an error, drops a column, or returns one of the many solutions, with or without a warning that the design matrix is rank-deficient. Use :math:`p-1` columns with an intercept, or :math:`p` columns and no intercept.

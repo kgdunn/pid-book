@@ -43,7 +43,7 @@ An observation in |X| that has :math:`\text{SPE}_i = 0` is exactly on the plane 
 
 The most convenient way to visualize these SPE values is as a sequence plot, or a line plot, where the :math:`y`-axis has a lower limit of 0.0, and the 95% and/or 99% SPE limit is also shown. Remember that we would expect 5 out of 100 points to naturally fall above the 95% limit.
 
-If we find an observation that has a large squared prediction error, i.e. the observation is far off the model plane, then we say this observation is *inconsistent with the model*. For example, if you have data from a chemical process, taken over several days, your first 300 observations show SPE values below the limit. Then on the 4th day you notice a persistent trend upwards in SPE values: this indicates that those observations are inconsistent with the model, indicating a problem with the process, as reflected in the data captured during that time.
+If we find an observation that has a large squared prediction error, i.e. the observation is far off the model plane, then we say this observation is *inconsistent with the model*. For example, if you have data from a chemical process, taken over several days, your first 300 observations show SPE values mostly below the limit, with no pattern. Then on the 4th day you notice a persistent trend upwards in SPE values: this indicates that those observations are inconsistent with the model. Something in the process, or in its sensors, has changed, as reflected in the data captured during that time.
 
 We would like to know why, specifically which variable(s) in |X|, are most related with this deviation off the model plane. As we did in the section on :ref:`interpreting scores <LVM_interpreting_scores>`, we can generate a contribution plot.
 
@@ -56,7 +56,7 @@ Dropping the :math:`A` subscript for convenience we can write the :math:`1 \time
 	\mathbf{e}'_{i} 	&= \mathbf{x}'_i - \widehat{\mathbf{x}}'_{i} \\
 	(1 \times K)		&= \begin{bmatrix}(x_{i,1} - \hat{x}_{i,1}) & (x_{i,2} - \hat{x}_{i,2}) & \ldots & (x_{i,k} - \hat{x}_{i,k}) &  \ldots & (x_{i,K} - \hat{x}_{i,K})\end{bmatrix}
 
-The SPE is just the sum of the squares of these :math:`K` terms, so a residual contribution plot, most conveniently shown as a bar chart of these :math:`K` terms, indicates which of the original :math:`K` variable(s) are most associated with the deviation off the model plane. We say that the *correlation structure among these variables has been broken*. This is because PCA provides a model of the correlation structure in the data table. When an observation has a large residual, then that observation is said to break the correlation structure, and is inconsistent with the model.
+The SPE is the square root of the sum of the squares of these :math:`K` terms, so a residual contribution plot, most conveniently shown as a bar chart of these :math:`K` terms, indicates which of the original :math:`K` variable(s) are most associated with the deviation off the model plane. We say that the *correlation structure among these variables has been broken*. This is because PCA provides a model of the correlation structure in the data table. When an observation has a large residual, then that observation is said to break the correlation structure, and is inconsistent with the model.
 
 Looking back at the :ref:`room-temperature example <LVM_room_temperature_example>`: if we fit a model with one component, then the residual distance, shown with the 95% limit, appears as follows:
 
@@ -94,16 +94,16 @@ In the section on :ref:`least squares modelling <SECTION-least-squares-modelling
 .. math::
 	R^2_k = 1 - \dfrac{\text{Var}(\mathbf{x}_k - \widehat{\mathbf{x}}_k)}{\text{Var}(\mathbf{x}_k)} = 1 -  \dfrac{\text{Var}(\mathbf{e}_k)}{\text{Var}(\mathbf{x}_k)}
 
-The :math:`R^2_k` value for each variable will increase with every component that is added to the model. The minimum value is 0.0 when there are no components (since :math:`\widehat{\mathbf{x}}_k = \mathbf{0}`), and the maximum value is 1.0, when the maximum number of components have been added (and :math:`\widehat{\mathbf{x}}_k = \mathbf{x}_k`, or :math:`\mathbf{e}_k = \mathbf{0}`). This latter extreme is usually not reached, because such a model would be fitting the noise inherent in :math:`\mathbf{x}_k` as well.
+The :math:`R^2_k` value for each variable cannot decrease when a component is added to the model, and it increases for the variables that have a non-zero loading in that component. The minimum value is 0.0 when there are no components (since :math:`\widehat{\mathbf{x}}_k = \mathbf{0}`), and the maximum value is 1.0, when the maximum number of components have been added (and :math:`\widehat{\mathbf{x}}_k = \mathbf{x}_k`, or :math:`\mathbf{e}_k = \mathbf{0}`). This latter extreme is usually not reached, because such a model would be fitting the noise inherent in :math:`\mathbf{x}_k` as well.
 
 The :math:`R^2` values for each column can be visualized as a bar plot for dissimilar variables (chemical process data), or as a line plot if there are many similar variables that have a logical left-to-right relationship, such as the case with :ref:`spectral variables <lvm_spectral_data_example>` (wavelengths).
 
 Residuals for the whole matrix X
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Finally, we can calculate an :math:`R^2` value for the entire matrix |X|. This is the ratio between the variance of |X| we can explain with the model over the ratio of variance initially present in |X|.
+Finally, we can calculate an :math:`R^2` value for the entire matrix |X|. This is the ratio of the variance of |X| we can explain with the model to the variance initially present in |X|.
 
 .. math::
 	R^2 = 1 - \dfrac{\text{Var}(\mathbf{X} - \widehat{\mathbf{X}})}{\text{Var}(\mathbf{X})} = 1 - \dfrac{\text{Var}(\mathbf{E})}{\text{Var}(\mathbf{X})}
 
-The variance of a general matrix, :math:`\mathbf{G}`, is taken as the sum of squares of every element in :math:`\mathbf{G}`. The example in the next section illustrates how to interpret these residuals. The smallest value of  :math:`R^2` value is :math:`R^2_{a=0} = 0.0` when there are no components. After the first component is added we can calculate :math:`R^2_{a=1}`. Then after fitting a second component we get :math:`R^2_{a=2}`. Since each component is extracting new information from |X|, we know that :math:`R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \ldots < R^2_{a=A} = 1.0`.
+The variance of a general matrix, :math:`\mathbf{G}`, is taken as the sum of squares of every element in :math:`\mathbf{G}`. The example in the next section illustrates how to interpret these residuals. The smallest value of  :math:`R^2` value is :math:`R^2_{a=0} = 0.0` when there are no components. After the first component is added we can calculate :math:`R^2_{a=1}`. Then after fitting a second component we get :math:`R^2_{a=2}`. Since each component is extracting new information from |X|, we know that :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \ldots < R^2_{a=A} \leq 1.0`. The value 1.0 is reached only if every component is extracted, :math:`A = \min(N-1, K)` for mean-centered data.

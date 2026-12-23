@@ -3,6 +3,8 @@
 Analysis by least squares modelling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-coding:
+
 .. youtube:: https://www.youtube.com/watch?v=f8HFKO7iGVU&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=40
 
 Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-factorials>` and analyze the experimental data using a least squares model. We represent the original data here, with the baseline conditions:
@@ -22,6 +24,8 @@ Let's review the :ref:`original system (the one with little interaction) <DOE-tw
 	+-----------+---------------+-----------------+--------------+
 	| 4         | |+|  (354 K)  | |+| (1.75 g/L)  |  53          |
 	+-----------+---------------+-----------------+--------------+
+
+:factorial:`conversion`, the designed-experiments app, opens these four runs with their results, and fits this least squares model to them.
 
 It is standard practice to represent the data from designed experiments in a centered and scaled form: :math:`\dfrac{\text{variable} - \text{center point}}{\text{range}/2}`. This gives the following values:
 
@@ -87,19 +91,27 @@ Where the last line is a more compact representation. Notice then that the :ref:
 
 Some things to note are (1) the :index:`orthogonality` of :math:`\mathbf{X}^T\mathbf{X}` and (2) the interpretation of these coefficients.
 
-#.	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that matrix :math:`\mathbf{X}` is orthogonal and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
+#.	.. _kg-orthogonality:
+
+	Note how the :math:`\mathbf{X}^T\mathbf{X}` matrix has only zeros on the off-diagonals: it indicates that matrix :math:`\mathbf{X}` is orthogonal and confirms, algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was independent of the changes we made in substrate concentration, :math:`S`. This means that we can separately calculate *and interpret* the slope coefficients in the model.
 
 #.	What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on :ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K increase in temperature. It equally well represents the effect of changing :math:`x_T` from :math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%.
 
 	Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L.
 
+	.. _kg-intercept:
+
+	.. _kg-coefficient:
+
 	Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful to interpret them as the change over **half the range**.
+
+	.. _kg-ex-two-factor:
 
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-with-analysis.png
 		:align: center
 		:scale: 45
 
-	The 61.5 term in the least squares model is the expected conversion at the baseline conditions. Notice from the least squares equations how it is just the average of the four experimental values, even though we did not actually perform an experiment at the center.
+	The 61.5 term in the least squares model is the expected conversion at the baseline conditions. Notice from the least squares equations how it is just the average of the four experimental values: no run at the center is among the values the model was fitted to. The baseline itself was run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface plotted in the previous section, but does not establish it.
 
 Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-effects>` where the four outcome values in standard order were
 77, 79, 81 and 89. Looking back, the baseline operation was :math:`T` = 395 K and :math:`S = \frac{1.25 + 0.5}{2}` = 0.875 g/L; you should prove to yourself that the least squares model is
@@ -108,7 +120,7 @@ Let's return to the :ref:`system with high interaction <DOE-two-level-factorials
 
 		y = 81.5 + 2.5 x_T + 3.5 x_S + 1.5 x_T x_S
 
-The interaction term can now be readily interpreted: it is the additional increase in conversion seen when both temperature and substrate concentration are at their high level. If :math:`T` is at the high level and :math:`S` is at the low level, then the least squares model shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has *decreased* conversion by 1.5 units.
+The interaction term can now be readily interpreted: it adds 1.5 units of conversion when temperature and substrate concentration are at the same level (both high or both low), and subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated by hand in the previous section, because a coefficient is the change over half the range. If :math:`T` is at the high level and :math:`S` is at the low level, then the least squares model shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has *decreased* conversion by 1.5 units.
 
 	.. image:: ../../figures/doe/factorial-two-level-surface-with-interaction-cropped.png
 		:align: right

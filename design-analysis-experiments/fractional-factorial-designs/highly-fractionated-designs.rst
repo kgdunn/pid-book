@@ -3,6 +3,10 @@
 Highly fractionated designs: beyond half-fractions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-quarter-fraction:
+
+.. _kg-fractional-factorial:
+
 Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}` is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so on.
 
 The purpose of a fractionated design is to reduce the number of experiments when your budget - or time - does not allow you to complete a full factorial. Also, the full factorial is often not required, especially when :math:`k` is greater than about 4, since the higher-order interaction terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, then our options are to run a:
@@ -13,7 +17,7 @@ The purpose of a fractionated design is to reduce the number of experiments when
 	- :math:`2^{6-3}` fractional factorial with **6 factors**, or a
 	- :math:`2^{7-4}` fractional factorial with **7 factors**.
 
-At the early stages of our work we might prefer to screen many factors, :math:`k = 6~\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which factors actually affect our response. Later, as we are optimizing our process, particularly as we approach an optimum, then the 2 factor and perhaps 3-factor interactions are more dominant. So investigating and calculating these effects more accurately and more precisely becomes important and we have to use full factorials. But by then we have hopefully identified much fewer factors :math:`k` than what we started off with.
+At the early stages of our work we might prefer to screen many factors, :math:`k = 6~\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which factors actually affect our response. Later, as we are optimizing our process, particularly as we approach an optimum, the two-factor interactions and the curvature (squared) terms become comparable in size with the main effects. These must then be estimated free of aliasing: the interactions with a full factorial, or with a fraction that keeps the main effects and two-factor interactions clear of one another (a resolution V design, defined in the section on :ref:`design resolution <DOE-design-resolution>`), and the curvature with a :ref:`response surface design <DOE_central_composite_designs>`. But by then we have hopefully identified much fewer factors :math:`k` than what we started off with.
 
 So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` runs to a highly fractionated factorial, :math:`2^{k-p}`.
 
@@ -60,7 +64,9 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 			| 8         | |+|        | |+|       |  |+|       |  |+|       |  |+|       |  |+|       |  |+|       |  63.7      |
 			+-----------+------------+-----------+------------+------------+------------+------------+------------+------------+
 
-		#.	So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I = ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called *"words"*.
+		#.	.. _kg-word:
+
+			So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I = ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called *"words"*.
 
 		#.	The *defining relationship* is a sequence of :index:`words <pair: words; experiments>` which are all equal to **I**. The :index:`defining relation <pair: defining relationship; experiments>` is found from the product of all possible generator combinations, and then simplified to be written as **I = ....**.
 
@@ -68,7 +74,7 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 			-	Intercept:	**I** [1]
 			-	Each generator combined with **I**:	 **I = ABD = ACE = BCF = ABCG** [2,3,4,5]
-			-	Two combinations of generators:	**I = BDCE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]
+			-	Two combinations of generators:	**I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]
 			-	Three combinations of generators:	**I = DEF = ADEG = CEFG = BDFG** [12 to 15]
 			-	Four combinations of generators: **I = ABCDEFG** [16]
 
@@ -76,7 +82,7 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 		#.	The aliasing or confounding pattern for any desired effect can be calculated by multiplying the defining relationship by that effect. Let's take **A** as an example, below, and multiply it by the 16 words in the defining relation:
 
-			**AI = BD = CE = ABCF = BCG = ABDCE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate of:
+			**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate of:
 
 				:math:`\widehat{\beta}_A \rightarrow` A + **BD** + **CE** + ABCF + BCG + ABCDE + CDF + ACDG + BEF + ABEG + **FG** + ADEF + DEG + ACEFG + ABDFG + BCDEFG.
 
@@ -86,7 +92,7 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 			Listed below are all the aliases for the main effects, reporting only the two-factor interactions. The bold words indicate the confounding that was intentionally created when we set up the design.
 
-			-	:math:`\widehat{\beta}_0` = ABCDEFG
+			-	:math:`\widehat{\beta}_0 \rightarrow` I + all 15 words of the defining relation, none of them a two-factor interaction
 			-	:math:`\widehat{\beta}_{\mathbf{A}} \rightarrow` A + BD + CE + FG
 			-	:math:`\widehat{\beta}_{\mathbf{B}} \rightarrow` B + AD + CF + EG
 			-	:math:`\widehat{\beta}_{\mathbf{C}} \rightarrow` C + AE + BF + DG
@@ -120,10 +126,25 @@ So this section is concerned with the trade-offs as we go from a full factorial 
 
 .. rubric:: Summary
 
-#.	It is tedious and error prone to calculate the aliasing structure by hand, so computer software is useful in this case.  For example, for the :math:`2^{7-4}` system can be created in  R by first loading the ``BHH2`` package, then using the command ``ffDesMatrix(k=7, gen=list(c(4,1,2), c(5,1,3), c(6,2,3), c(7,1,2,3)))``. See the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ for more details on how to install packages like BHH2.
+#.	It is tedious and error prone to calculate the aliasing structure by hand, so computer software is useful in this case.
+	For the :math:`2^{7-4}` system of Example 1, this code prints the generators and the alias chains
+	that were derived there by hand:
 
-#.	The choice of generators is not unique and other choices may lead to a different, more preferable confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just reassign the factors to the letters to achieve the "least-worst" confounding for your situation.
+	.. code-block:: python
 
-#.	In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
+		from process_improve.experiments import get_trade_off_table_entry
+
+		get_trade_off_table_entry(n_runs=8, n_factors=7)
+
+	The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what
+	the function reports.
+
+#.	.. _kg-reassign-letters:
+
+	The choice of generators is not unique and other choices may lead to a different, more preferable confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just reassign the factors to the letters to achieve the "least-worst" confounding for your situation.
+
+#.	.. _kg-defining-relation:
+
+	In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a defining relationship of :math:`2^p` words.
 
 There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without having to go through the process shown in this section. This is described next when we look at :ref:`design resolution <DOE-design-resolution>`.

@@ -27,11 +27,11 @@ If each observation is independent of the other, then:
 
 Another example: you work in a company that produces tablets. The machine creates acceptable, unbroken tablets 97% of the time, so :math:`p_\text{acceptable} = 0.97`, so :math:`p_\text{defective} = 0.03`.
 
-	-	In a future batch of 850,000 tablets, how many tablets are expected to be defective? (Most companies will call this quantity "the cost of waste".)
+	-	In a future batch of 850,000 tablets, how many tablets are expected to be defective? (The cost of these tablets is part of what most companies call "the cost of waste".)
 
 		:math:`850000 \times (1-0.97) = 25500` tablets per batch will be defective
 
-	-	You take a random sample of :math:`n` tablets from a large population of :math:`N` tablets. What is the chance that **all** :math:`n` tablets are acceptable if :math:`p` is the Bernoulli population parameter of finding acceptable tablets:
+	-	You take a random sample of :math:`n` tablets from a large population of tablets. What is the chance that **all** :math:`n` tablets are acceptable if :math:`p` is the Bernoulli population parameter of finding acceptable tablets:
 
 		===================== ================== =================
 		Sample size           :math:`p` = 95%    :math:`p` = 97%
@@ -41,4 +41,4 @@ Another example: you work in a company that produces tablets. The machine create
 		:math:`n=100`
 		===================== ================== =================
 
-	-	Are you surprised by the large reduction in the number of defective tablets for only a small increase in :math:`p`? It is for this reason that a well-performing process producing acceptable product does not need to have inspection of every product produced.
+	-	Are you surprised by how much the chance of finding no defective tablet in the sample increases for only a small increase in :math:`p`?

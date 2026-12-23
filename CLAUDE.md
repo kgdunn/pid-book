@@ -105,8 +105,8 @@ same edits do not have to be made again.
   the sample at which a curve crosses a threshold), and print it in the
   code with the value echoed in a comment, so the checker verifies it.
 - Explain a principle in general terms and keep case-specific numbers for
-  the results. "The early estimates scatter more widely than the final
-  scores" belongs in the explanation; "fourteen times more after four
+  the results. "The early estimates lie closer together than the final
+  scores" belongs in the explanation; "about 0.4 of their spread after four
   samples" does not.
 - Use bullets for a sequence of steps or a set of parallel facts, and do
   not dive into detail inside them.
@@ -203,9 +203,12 @@ The contract, which any new or edited code must satisfy:
   the library defines (for instance `SpecificationWarning`), that points at the
   book's own line fails the block. When the library renames something, the book
   moves with it; do not paper over the warning.
-- **Echoed results are checked, and a mismatch fails.** A comment right after a
-  `print(...)` that repeats its output (`# [0.255, 0.367, ...]`) is compared with
-  what the block printed. Every `make check-code…` target and CI run with
+- **Echoed results are checked, and a mismatch fails.** A comment that repeats the
+  output of a `print(...)` (`# [0.255, 0.367, ...]`), on the print's own line or on
+  the lines right after it, is compared with what the block printed. A result in a
+  comment that no `print` produces (`norm.pdf(0)  # 0.3989`, or an array under a bare
+  expression) fails too: a script prints nothing there, so no run could check the
+  number. Every `make check-code…` target and CI run with
   `--strict-output`, so a number that stops reproducing fails the chapter even
   though the code still runs, and a per-chapter or per-file run is as trustworthy
   as the full one; invoking `tools/check_code_blocks.py` directly without the flag
@@ -238,12 +241,20 @@ The contract, which any new or edited code must satisfy:
   the same three apply to **every** block in that file. That is the right
   granularity when one block's dependency decides the whole file: the blocks
   share a namespace, so a file whose first block cannot run has nothing later
-  to run either. `mixed-level-profile-case-study.rst` uses it for `pyoptex`.
-  A per-block marker still wins for the block it sits above.
+  to run either: a file whose first block imports a package that cannot share
+  an environment with `process-improve[all]` takes
+  `.. code-check-file: requires <module>`. A per-block marker still wins for
+  the block it sits above.
 - **Before pushing**, run the chapter you touched:
   `make check-code-chapter CHAPTER=<dir>` (verbose, one line per block), or
   `make check-code-file FILE=<path.rst>` for one file after the files that
-  precede it. `make check-code` runs everything in parallel. The PR body
+  precede it. `make check-code` runs everything in parallel. For a chapter with
+  "Run in browser" buttons, also run `make check-run-deps CHAPTER=<dir>`: it
+  checks that each page, run as its first click runs it, leaves every example as
+  the whole chapter does, and CI gates on it. CI also clicks every button of a
+  chapter the PR touches in headless Chromium (`run-in-browser.yml`); after
+  changing the runner itself, run that locally with `make html` then
+  `make check-browser` (it needs Playwright and its Chromium). The PR body
   reports the result. Always go through `make`: it resolves
   `process-improve[all]` the way a reader's `pip install` does. Running the
   checker inside a clone of the library instead uses that clone's dev
@@ -272,12 +283,13 @@ Skip this and the citation button keeps showing a stale revision.
 
 ## Cutting a release (Zenodo DOI archiving)
 
-Releases are deliberate: not every merge to `main` warrants one, and they are
-never created automatically. **After a PR with substantive changes merges to
-`main`, ask whether to cut a release.** If the answer is no, do nothing.
+Releases come about every 3 to 4 months, and they are never created
+automatically. **Do not ask about a release after a merge; the maintainer says
+when.**
 
 The tag has to be pushed by the maintainer, because a Claude-on-the-web session's
-git proxy accepts only the working branch. So prepare and hand over:
+git proxy accepts only the working branch. So when the maintainer asks for a
+release, prepare and hand over:
 
 1. Confirm `main` is up to date with `origin/main`.
 2. Write the release notes to a file; they become the Release body, so summarise

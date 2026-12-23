@@ -15,7 +15,8 @@ Frames are the basic containers that surround the data and give context to our n
 #.	Use round numbers for the axis limits and tick marks.
 #.	Generally, tighten the axes as much as possible. Two exceptions: bar plots, where the value
 	axis must include zero, and comparison plots, described next.
-#.	When showing comparison plots, all axes must have the same minima and maxima.
+#.	When showing comparison plots in which the reader compares magnitudes between panels, all axes
+	must have the same minima and maxima.
 
 .. TODO: give an example of a bad visualization here that has unequal axes for comparison
 
@@ -32,7 +33,7 @@ software now defaults to a colour scale designed to be *perceptually uniform*: e
 data appear as equal steps in colour, the scale converts sensibly to grayscale, and it remains
 readable for colour-blind readers. Examples are the ColorBrewer schemes of Harrower and Brewer
 (2003), listed in the :ref:`references <visualization_references>`, and the viridis and cividis
-colour maps that ship with matplotlib, Plotly and R. Avoid the older rainbow (or "jet") colour
+colour maps that ship with matplotlib and Plotly. Avoid the older rainbow (or "jet") colour
 scale: its perceived brightness rises and falls along the scale, which creates bands and false
 boundaries that are not in the data. A grayscale axis, ranging from black to white, remains a safe
 progression for printed output.
@@ -46,7 +47,7 @@ There is no generic advice that applies in every instance. These tips are useful
 
 -	If the question you want answered is about the relationship between two variables, show that
 	relationship (the most effective way is with bivariate scatter plots), keeping in mind that a
-	scatter plot shows association: establishing causality requires a
+	scatter plot shows association: the most reliable way to establish causality is a
 	:ref:`designed experiment <SECTION-design-analysis-experiments>`. If trying to answer a
 	question with alternatives, show comparisons (with :index:`tiles of plots
 	<pair: small multiples; visualization>` or a simple table).

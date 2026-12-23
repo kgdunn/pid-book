@@ -121,8 +121,8 @@ Do the following in the space below:
 
 From this exercise we learn that:
 
--	The null model (:math:`y_i = e_i`) has ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 0`.
--	Models where the fit is perfect have a ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 1`. This number is called :math:`R^2`, and we will see why it is called that next.
+-	The null model (:math:`y_i = e_i`) has ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 0` when :math:`b_1` is exactly zero. For measured noise the fitted slope is small but not exactly zero, so the ratio is small but not zero, about :math:`(k-1)/(n-1)` on average, and :math:`F_0` averages about 1.
+-	Models where the fit is perfect have :math:`\text{RSS} = 0`, so the ratio :math:`\dfrac{\text{RegSS}}{\text{TSS}} = 1` and :math:`F_0` grows without bound. This ratio is called :math:`R^2`, and we will see why it is called that next.
 
 
 .. The variance breakdown: algebraically
@@ -130,15 +130,14 @@ From this exercise we learn that:
 
 	For those of you that prefer to understand concepts algebraically, you can get the equivalent result by starting with the definition of the variance of :math:`\mathrm{y}`.
 
-	.. todo:: check this still: there is a mistake in the middle line
-
 	.. math::
 
 		\mathcal{V}\{\mathrm{y}\} 	&= \mathcal{E}\{(\mathrm{y}-\overline{\mathrm{y}})^2\} \\
-						 			&= \mathcal{E}\{(b_0 + b_1 \mathrm{x} + e - \overline{\mathrm{y}})^2\} \\
-						 			&= \mathcal{E}\{(b_0 + b_1 \mathrm{x} + e)^2\} \\
-						 			&= \mathcal{E}\{(b_0 + b_1 \mathrm{x} + e)^2\} \\
+						 			&= \mathcal{E}\{(b_0 + b_1 \mathrm{x} - \overline{\mathrm{y}} + e)^2\} \\
+						 			&= \mathcal{E}\{(b_0 + b_1 \mathrm{x} - \overline{\mathrm{y}})^2\} + \mathcal{E}\{e^2\} + 2\,\mathcal{E}\{(b_0 + b_1 \mathrm{x} - \overline{\mathrm{y}})\, e\} \\
 						 			&= \mathcal{V}\{b_0 + b_1 \mathrm{x}\} + \mathcal{V}\{e\} + 2\text{Cov}\{b_0 + b_1 \mathrm{x}, e\}
+
+	The last line uses two facts about a least squares model with an intercept: the residuals average to zero, and the predictions :math:`b_0 + b_1 \mathrm{x}` average to :math:`\overline{\mathrm{y}}`. So each expectation above is a variance or a covariance about its own mean.
 
 	Since the covariance between the predicted |y| value and the residuals is zero (we proved that earlier with :math:`\mathrm{\hat{y}}^T\mathrm{e} = 0`), we have:
 
@@ -506,7 +505,7 @@ Confidence intervals for the model coefficients |b0| and |b1|
 
 Up to this point we have made no assumptions about the data. In fact we can calculate the model estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the data. It is only when we need additional information such as :index:`confidence intervals <pair: confidence interval; least squares>` for the coefficients and prediction error estimates that we must make assumptions.
 
-Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a reaction rate (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the reaction rate as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case it is doubtful whether the reaction rate is of practical significance. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
+Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change in the |x|-variable. Let's say you are estimating a reaction rate (kinetics) from a linear least squares model, a standard step in reactor design, you would want a measure of confidence of your coefficient. For example, if you calculate the reaction rate as :math:`k = b_1 = 0.81 \,\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k = 0.81 \pm 0.26 \,\text{s}^{-1}` or :math:`k = 0.81 \pm 0.68 \,\text{s}^{-1}`. In the latter case the reaction rate is known so imprecisely, anywhere from 0.13 to 1.49 :math:`\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is required. Point estimates of the least squares model parameters are satisfactory, but the confidence interval information is richer to interpret.
 
 We first take a look at some assumptions in least squares modelling, then return to deriving the confidence interval.
 
@@ -554,7 +553,7 @@ Furthermore, our derivation for the confidence intervals of |b0| and |b1| requir
 
 .. note:: Derivation of the model's coefficients do not require these assumptions, only the derivation of the coefficient's confidence intervals require this.
 
-Also, if we want to interpret the model's :math:`S_E` as the estimated standard deviation of the residuals, then it helps if the residuals are normally distributed.
+Also, to read the model's :math:`S_E` as "about 95% of the errors lie within :math:`\pm 2 S_E`", the errors must be normally distributed. As the estimated standard deviation of the errors, :math:`S_E` needs constant error variance, but not normality.
 
 .. _LS-CI-for-model-parameters:
 
@@ -603,7 +602,7 @@ So we can write:
 
 where :math:`j` is an index for all data points used to build the least squares model.
 
-Two rules take us from the expectation line to the variance line. First, a constant multiplying a random variable comes out of the variance as its square, :math:`\mathcal{V}\{m_i y_i\} = m_i^2 \mathcal{V}\{y_i\}`, in the same way that :math:`\mathcal{E}\{m_i y_i\} = m_i \mathcal{E}\{y_i\}` for the expectation. Second, the variance of a sum equals the sum of the individual variances only when the terms are independent. That is assumption 6, that the :math:`y_i` are independent of one another; the cross-covariance terms are then zero, so no products between different :math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, those cross terms would not vanish and this step would not hold.
+Two rules take us from the expectation line to the variance line. First, a constant multiplying a random variable comes out of the variance as its square, :math:`\mathcal{V}\{m_i y_i\} = m_i^2 \mathcal{V}\{y_i\}`, in the same way that :math:`\mathcal{E}\{m_i y_i\} = m_i \mathcal{E}\{y_i\}` for the expectation. Second, the variance of a sum equals the sum of the individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is, when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one another, ensures this. The cross-covariance terms are then zero, so no products between different :math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, those cross terms would not vanish and this step would not hold.
 
 The last two lines use assumption 2, the constant error variance: every :math:`\mathcal{V}\{y_i\}` has the same value, so it factors out of the sum to leave :math:`\mathcal{V}\{b_1\} = \mathcal{V}\{y_i\} \sum_i m_i^2`. The remaining sum collapses because :math:`\sum_i m_i^2 = \dfrac{\sum_i (x_i - \overline{\mathrm{x}})^2}{\left(\sum_j (x_j - \overline{\mathrm{x}})^2\right)^2} = \dfrac{1}{\sum_j (x_j - \overline{\mathrm{x}})^2}`.
 
@@ -680,13 +679,15 @@ Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculat
 
 	# or using
 	print("The model coefficients are: ")
-	mod_ls.params
+	print(mod_ls.params.round(4))
+	# [3.0001 0.5001]
 
 	# Model predictions:
 	print("The predicted values are: ")
-	mod_ls.predict()
-	# [ 8.001  7.000  9.501  7.501  8.501
-	#  10.001  6.000  5.000  9.001  6.500  5.501]
+	print(mod_ls.predict().round(3))
+	# [ 8.001  7.001  9.501  7.501  8.501
+	#  10.001  6.001  5.     9.001  6.501
+	#   5.501]
 
 	# Prediction error = observed - predicted
 	error = y - mod_ls.predict()
@@ -697,40 +698,7 @@ Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculat
 	print(f"Standard error SE = "
 	      f"{round(std_error, 3)}")
 
-.. code-block:: r
-
-	x <- c(10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5)
-	y <- c(8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
-	      7.24, 4.26, 10.84, 4.82, 5.68)
-
-	# "Calculate for me the linear model,
-	# where y is described by x"
-	mod.ls <- lm(y ~ x)
-
-	# We can find what the "b0" and "b1"
-	# values are in several different ways:
-	summary(mod.ls)
-
-	# or using
-	print('The model coefficients are: ')
-	coefficients(mod.ls)
-
-	# Model predictions:
-	print('The predicted values are: ')
-	predict(mod.ls)
-	# 8.001  7.000  9.501  7.501  8.501
-	# 10.001  6.00  5.000  9.001  6.500  5.501
-
-	# Prediction error = observed - predicted
-	error <- y - predict(mod.ls)
-	N <- length(x)
-
-	# The SE = standard error = 1.236603
-	std.error <- sqrt(sum(error^2) / (N-2))
-	paste0('Standard error SE = ',
-	       round(std.error, 3))
-
-Use that :math:`S_E` value to calculate the confidence intervals for :math:`\beta_0` and :math:`\beta_1`, and use that :math:`c_t = 2.26` at the 95% confidence level. You can calculate  this value in R using ``qt(0.975, df=(N-2))``. There are :math:`n-2` degrees of freedom, the number of degrees of freedom used to calculate :math:`S_E`.
+Use that :math:`S_E` value to calculate the confidence intervals for :math:`\beta_0` and :math:`\beta_1`, and use that :math:`c_t = 2.26` at the 95% confidence level. You can calculate this value with ``scipy.stats.t.ppf(0.975, df=n-2)``. There are :math:`n-2` degrees of freedom, the number of degrees of freedom used to calculate :math:`S_E`.
 
 First calculate the :math:`S_E` value and the standard errors for the |b0| and |b1|. Substitute these into the equation for the confidence interval and calculate:
 
@@ -789,50 +757,15 @@ In many cases the confidence interval for the intercept is not of any value beca
 	# calculate the confidence intervals as shown
 	# above. But there is a short-cut, to save
 	# time, and is less error prone:
-	mod_ls.conf_int()
-
-	#                  0         1
-	# const     0.455737  5.544445
-	# x1        0.233370  0.766812
+	print(mod_ls.conf_int().round(4))
+	# [[0.4557 5.5444]
+	#  [0.2334 0.7668]]
 
 	# If you want the confidence interval at any
 	# other level, for example, at the 90% level:
-	mod_ls.conf_int(alpha=0.10)
-
-	#                  0         1
-	# const     0.938303  5.061879
-	# x1        0.283957  0.716225
-
-	# Compare this to the calculated value by hand
-	# above. It is exactly the same!
-
-.. code-block:: r
-
-	x <- c(10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5)
-	y <- c(8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
-	      7.24, 4.26, 10.84, 4.82, 5.68)
-
-	# "Calculate for me the linear model,
-	# where y is described by x"
-	mod.ls <- lm(y ~ x)
-
-	# You can (and should at the beginning)
-	# calculate the confidence intervals as shown
-	# above. But there is a short-cut, to save
-	# time, and is less error prone:
-	confint(mod.ls)
-
-	#                 2.5 %    97.5 %
-	# (Intercept) 0.4557369 5.5444449
-	# x           0.2333701 0.7668117
-
-	# If you want the confidence interval at any
-	# other level, for example, at the 90% level:
-	confint(mod.ls, level=0.90)
-
-	#                   5 %     95 %
-	# (Intercept) 0.9383030 5.061879
-	# x           0.2839568 0.716225
+	print(mod_ls.conf_int(alpha=0.10).round(4))
+	# [[0.9383 5.0619]
+	#  [0.284  0.7162]]
 
 	# Compare this to the calculated value by hand
 	# above. It is exactly the same!
@@ -862,9 +795,7 @@ A typical histogram of the residuals looks as shown here: it is always centered 
 
 But there is something wrong with that error estimate. It says that our prediction error is constant at any value of :math:`x_i`, even at values far outside the range where we built the model. This is a naive estimate of the prediction error. We have forgotten that coefficients :math:`b_0` and :math:`b_1` have error, and that error must be propagated into :math:`\hat{y}_\text{new}`.
 
-.. CHECK THIS STILL
-
-This estimate is however a reasonable guess for the prediction interval when you only know the model's :math:`S_E` and don't have access to a calculator or computer to calculate the proper prediction interval, shown next.
+This estimate is however a reasonable guess for the prediction interval when you only know the model's :math:`S_E` and don't have access to a calculator or computer to calculate the proper prediction interval, shown next. The proper interval adds two terms to :math:`S_E^2`: one that shrinks as the number of observations grows, and one that grows with the distance of :math:`x_\text{new}` from the average |x|. It also replaces :math:`c` with a critical value from the :math:`t`-distribution with :math:`n-k` degrees of freedom, which is larger than the normal value, by more when :math:`n` is small. Near the center of the data, with many observations, both terms are small, the two critical values are close, and the naive interval is close to the proper one. Away from the center it is too narrow, and increasingly so the further out you predict.
 
 A better attempt to construct prediction intervals for the least squares model
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -880,7 +811,7 @@ The derivation for the :index:`prediction interval` is similar to that for |b1|.
         \mathcal{V}\{y_*\} &= \mathcal{V}\{\overline{\mathrm{y}}\} + \mathcal{V}\{b_1(x_* - \overline{\mathrm{x}})\} + 2 \text{Cov}\{\overline{\mathrm{y}}, b_1(x_* - \overline{\mathrm{x}})\} \\
         \mathcal{V}\{y_*\} &= \dfrac{S_E^2}{n} + (x_* - \overline{\mathrm{x}})^2 S_E^2(b_1) + 0
 
-You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the average predicted value of |y|. In other words, it is the variance we expect if we repeatedly brought in observations at :math:`x_*`. The prediction error of an individual observation, :math:`x_i`, and its corresponding prediction, :math:`\hat{y}_i`, is inflated slightly further:
+You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at :math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation at :math:`x_i` also carries its own error, of variance :math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:
 
 :math:`\mathcal{V}\{\hat{y}_i\} = S_E^2\left(1 + \dfrac{1}{n} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)`, where :math:`j` is the index for all points used to build the least squares model.
 
@@ -922,58 +853,57 @@ Interpretation of software output
 
 To complete this section we show how to interpret the output from computer software packages. Most packages have very standardized output, and you should make sure that whatever package you use, that you can interpret the estimates of the parameters, their confidence intervals and get a feeling for the model's performance.
 
-The following output is obtained in R for the :ref:`example <LS-class-example>` we have been using in this section. The Python version follows below.
+The following code fits the :ref:`example <LS-class-example>` we have been using in this section with the ``OLS`` class of ``process_improve``, and prints the summary of the model. The ``statsmodels`` version follows below.
 
-.. code-block:: r
+.. code-block:: python
 
-	x <- c(10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5)
-	y <- c(8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
-	      7.24, 4.26, 10.84, 4.82, 5.68)
+	import numpy as np
+	from process_improve.regression import OLS
 
-	# "Calculate for me the linear model,
-	# where y is described by x"
-	mod.ls <- lm(y ~ x)
+	x = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5])
+	y = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
+	              7.24, 4.26, 10.84, 4.82, 5.68])
 
-	summary(mod.ls)
+	# Calculate the linear model, where y
+	# is described by x.
+	model = OLS().fit(x, y)
 
-and produces this output:
-
-.. code-block:: text
-
-	Call:
-	lm(formula = y ~ x)
-
-	Residuals:
-	     Min       1Q   Median       3Q      Max
-	-1.92127 -0.45577 -0.04136  0.70941  1.83882
-
-	Coefficients:
-	            Estimate Std. Error t value Pr(>|t|)
-	(Intercept)   3.0001     1.1247   2.667  0.02573 *
-	x             0.5001     0.1179   4.241  0.00217 **
-	---
-	Signif. codes:  0 `***' 0.001 `**' 0.01 `*' 0.05 `.' 0.1 ` ' 1
-
-	Residual standard error: 1.237 on 9 degrees of freedom
-	Multiple R-squared: 0.6665,	Adjusted R-squared: 0.6295
-	F-statistic: 17.99 on 1 and 9 DF,  p-value: 0.002170
+	print(model)
+	# Call:
+	#   OLS(fit_intercept=True, na_rm=True, conflevel=0.95)
+	#   formula: y ~ x1
+	#
+	# Residuals:
+	#        Min         1Q     Median         3Q        Max
+	#   -1.92127   -0.45577   -0.04136    0.70941    1.83882
+	#
+	# Coefficients:
+	#                Estimate  Std. Error   t value    Pr(>|t|)
+	# (Intercept)     3.00009     1.12475   2.66735     0.02573 *
+	# x1              0.50009     0.11791   4.24146     0.00217 **
+	# ---
+	# Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+	#
+	# Residual standard error: 1.237 on 9 degrees of freedom
+	# Multiple R-squared:  0.6665,  Adjusted R-squared:  0.6295
+	# F-statistic: 17.99 on 1 and 9 DF, p-value: 0.00217
 
 Make sure you can calculate the following values using the equations developed so far, based on the above software output:
 
-	- The intercept term |b0| = 3.0001.
-	- The slope term |b1| = 0.5001.
+	- The intercept term |b0| = 3.00009.
+	- The slope term |b1| = 0.50009.
 	- The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of freedom.
-	- Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = 1.1247`.
-	- Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`.
-	- The :math:`z`-value for the |b0| term is 2.667 (R calls this the ``t value`` in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`; the value that we compare to the :math:`t`-statistic and used to create the confidence interval).
-	- The :math:`z`-value for the |b1| term is 4.241 (see the above comment again).
+	- Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = 1.12475`.
+	- Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.11791`.
+	- The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
+	- The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again).
 	- The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
-	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``qt((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
+	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
 	- The :math:`R^2 = 0.6665` value.
 	- The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA table <LS-ANOVA-table>`: :math:`F_0 = \dfrac{\text{RegSS}/(k-1)}{\text{RSS}/(n-k)}` on :math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside.
 	- Be able to calculate the residuals: :math:`e_i = y_i - \hat{y}_i = y_i - b_0 - b_1 x_i`. We expect the median of the residuals to be around 0, and the rest of the summary of the residuals gives a feeling for how far the residuals range about zero.
 
-Using Python, you can run the following code:
+Using ``statsmodels``, you can run the following code:
 
 .. code-block:: python
 
@@ -1024,14 +954,14 @@ which produces the following output:
 
 	Standard error = 1.2366033227263207
 
-As for the R code, we can see at a glance:
+As for the first output, we can see at a glance:
 
 	- The intercept term |b0| = 3.0001.
 	- The slope term |b1| = 0.5001.
 	- The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of freedom. The summary output table does not show the standard error, but you can get it from ``np.sqrt(results.scale)``, where ``results`` is the Python object from fitting the linear model.
 	- Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = 1.1247`, which is reported directly in the table.
 	- Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`, which is reported directly in the table.
-	- The :math:`z`-value for the |b0| term is 2.667 (Python calls this the ``t``-value in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`; the value that we compare to the :math:`t`-statistic and used to create the confidence interval).
+	- The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
 	- The :math:`z`-value for the |b1| term is 4.241 (see the above comment again).
 	- The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
 	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you desire, for example, the 99% confidence interval, you can adjust the code: ``print(results.summary(alpha=1-0.99))``

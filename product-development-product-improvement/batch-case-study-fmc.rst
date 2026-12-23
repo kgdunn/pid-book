@@ -11,13 +11,14 @@ Combining initial conditions and trajectories: multiblock batch PLS on a batch d
 
 This is the third of three case studies on batch data, and the most complete. Each batch is
 described by four blocks rather than one, the chemistry of the charge, the operating
-conditions, the trajectories and the final quality, so a multiblock PLS can say which of the
-three input blocks a quality problem came from.
+conditions, the trajectories and the final quality, so a multiblock PLS can show in which of the
+three input blocks a batch is unusual, and how much each block has to do with quality.
 
 The :ref:`first case <APPS_batch_case_dupont>` had trajectories alone and the
-:ref:`second case <APPS_batch_case_sbr>` added final quality. Both cases came supplied with
-data already aligned to a common length. These are plant data: the batches run for different
-lengths and the record has gaps, so the trajectories are aligned before they can be unfolded.
+:ref:`second case <APPS_batch_case_sbr>` added final quality. Both cases came with
+batches of a common length and without gaps. Here the batches run for different lengths and the
+record has gaps: the aligned trajectories of the original study come with the plant's unaligned
+record, so the alignment itself can be shown.
 
 An agricultural chemical is dried in an industrial batch dryer. Wet cake, the solid product
 with the solvent still in it, is charged, and the solvent is driven off into a side tank.
@@ -51,11 +52,16 @@ Four blocks of data describe each batch:
   measurements, ``Z1`` to ``Z11``.
 * :math:`\mathbf{Z}_\text{op}`, nine values the original study calls the operating
   conditions: the weight of the cake charged, known before the batch starts, and eight
-  landmarks read off the batch's own trajectories when they were aligned, among them the
-  peak dryer temperature, the lengths of the ramp and the cooling phase, and the slope of the
-  temperature ramp. Because those landmarks are read from the trajectories, this block and the
-  trajectory block share information: the phase lengths are what ``ClockTime`` records and the
-  peak temperature is the maximum of the dryer temperature. The multiblock models below split
+  landmarks read off the batch's own trajectories when they were aligned: the collector level
+  at the end of the first phase (``Level1``), the dryer temperature at the ends of the first and
+  second phases (``Temp1`` and ``Temp2``, the second being the peak), the lengths of the ramp and
+  of the cooling phase (``Time2``, ``Time3``), the length of high-speed agitation (``Time4``), the
+  slope of the temperature ramp (``TempSlope``) and ``Time1``. In the original study ``Time1`` is
+  the length of the first phase; in the public workbook it equals ``Time2`` plus ``Time3`` in every
+  batch, so the block holds eight independent columns and no first-phase duration. Because those
+  landmarks are read from the trajectories, this block and the trajectory block share information:
+  the lengths of the ramp and of the cooling phase are what ``ClockTime`` records and the peak
+  temperature is the maximum of the dryer temperature. The multiblock models below split
   the credit for that shared variation between the two blocks.
 * :math:`\mathbf{X}`, the ten trajectories over the batch, and an eleventh described below.
 * :math:`\mathbf{Y}`, eight final quality attributes: seven numbered attributes, ``Y1`` to
@@ -79,8 +85,9 @@ The questions are those a plant engineer or operator asks, in the order they ask
 * What do the trajectories add?
 * Which batches deserve a closer look?
 
-The original study answers with a sequence of two-component models, and this page follows it,
-adding one block at a time:
+The original study answers with a sequence of two-component models: a PCA on quality, PLS models
+from the initial conditions, and a batch PLS from the trajectories. This page follows the same
+order and adds the multiblock versions:
 
 * A PCA on the quality block.
 * A PLS model from the chemistry block and from the operating-condition block to the quality
@@ -92,16 +99,23 @@ adding one block at a time:
 The data
 ~~~~~~~~
 
-The `batch dryer dataset <https://openmv.net/info/batch-dryer>`_ holds the four blocks for
-59 batches, numbered 2 to 71 with gaps. The numbering encodes the plant's classification,
-good up to 33, abnormal to 61 and high in residual solvent beyond, which plays no part in
-the models and appears on the score plots only as a colour and marker shape.
+The `batch dryer dataset <https://openmv.net/info/batch-dryer>`_ holds the four blocks for 59
+batches, numbered 2 to 71 with gaps. The plant record has 71 batches; the original study removed 12
+as outliers in its quality PCA, and the public workbook holds the remaining 59. The numbering
+encodes the plant's classification, good up to 33, abnormal to 61 and high in residual solvent
+beyond, which plays no part in the models and appears on the score plots only as a colour and marker
+shape.
 
-Batch durations vary widely, so the trajectories were aligned within each phase to 325
-samples. The first two phases were aligned against a maturity variable, a quantity that rises
-steadily through the phase, first the collector tank level and then the dryer temperature,
-and the cooling phase linearly in time. The first phase ends at sample 175 and the ramp at
-249.
+Batch durations vary widely, so the trajectories were aligned phase by phase to 325 samples in all:
+175 for solvent collection, 75 for the ramp and 75 for cooling. The first two phases were aligned
+against a maturity variable, a quantity that rises steadily through the phase, first the collector
+tank level and then the dryer temperature, and the cooling phase linearly in time. The first phase
+ends at sample 175 and the ramp at 249.
+
+Within the phase it aligns, a maturity variable is resampled at equal steps of its own range, so
+after alignment it is a straight line to the batch's own end value. The collector-level columns of
+the first phase therefore all carry one number per batch, ``Level1``, and the dryer-temperature
+columns of the ramp carry two, ``Temp1`` and ``Temp2``.
 
 ``ClockTime``, the wall-clock time at each aligned sample, is the eleventh trajectory. It
 records how much each batch was stretched or compressed, so a batch whose ramp took longer
@@ -110,11 +124,13 @@ those of the original study, and ``load_dryer`` bundles the same dryer's unalign
 trajectories, so the batches can be drawn before and after. (`batch_dtw <https://github.com/kgdunn/process-improve/blob/main/src/process_improve/batch/preprocessing.py>`_
 aligns raw batch data by dynamic time warping, a different method, and is not used here.)
 
-Thirteen batches have no chemistry measurements and are left out, the exclusion the original
-study also made; ``load_fmc`` lists them as ``missing_chemistry``, and 46 remain. The study
-worked with 44 batches, so the models on this page are fitted to a slightly larger set than
-the ones it reports. A few quality and chemistry cells and the trajectories of ten batches
-still have missing values.
+Thirteen batches have no, or almost no, chemistry measurements (eight have none, five have two of
+the eleven) and are left out; ``load_fmc`` lists them as ``missing_chemistry``, and 46 remain. The
+original study left out fifteen on the same ground and worked with 44 batches, so the models on
+this page are fitted to a slightly larger set than the ones it reports.
+
+One quality attribute, ``Y2``, is missing for 18 of the 46 batches. One other quality cell, one
+chemistry cell and samples in the trajectories of ten batches are also missing.
 
 The ``PCA``, ``PLS`` and `MBPLS <https://github.com/kgdunn/process-improve/blob/main/src/process_improve/multivariate/_mbpls.py>`_ estimators handle missing values through the
 :ref:`NIPALS algorithm <LVM_PCA_NIPALS_algorithm>`, so this case study uses them on the
@@ -139,6 +155,15 @@ unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data.
 	                          labels=["good", "abnormal", "high solvent"]).astype(str),
 	                   index=keep)
 	incomplete = [batch_id for batch_id, batch in X.items() if batch.isna().any().any()]
+	print("Time1 = Time2 + Time3 in every batch:",
+	      bool((Zop["Time1"] == Zop["Time2"] + Zop["Time3"]).all()),
+	      "; rank of the centred block:", int(np.linalg.matrix_rank(Zop - Zop.mean())))
+	# Time1 = Time2 + Time3 in every batch: True ; rank of the centred block: 8
+	# chemistry cells missing, of eleven, in the batches left out: cells -> batches
+	print(fmc.Zchem.loc[fmc.missing_chemistry].isna().sum(axis=1).value_counts().to_dict())
+	# {11: 8, 9: 5}
+	print("quality cells missing per attribute:", Y.isna().sum()[Y.isna().sum() > 0].to_dict())
+	# quality cells missing per attribute: {'Y2': 18, 'Y10': 1}
 	print(len(X), "batches kept; missing cells: Y", int(Y.isna().sum().sum()),
 	      "Zchem", int(Zchem.isna().sum().sum()), "X in batches", incomplete)
 	# 46 batches kept; missing cells: Y 19 Zchem 1 X in batches
@@ -160,6 +185,8 @@ unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data.
 .. code-block:: python
 
 	raw = load_dryer()                              # the same dryer, before alignment
+	print(len(raw), "batches in the plant record;", len(fmc.X), "in the workbook")
+	# 71 batches in the plant record; 59 in the workbook
 	shared = [batch_id for batch_id in raw if batch_id in fmc.X]
 	duration = {batch_id: float(np.nanmax(batch["ClockTime"])
 	                            - np.nanmin(batch["ClockTime"]))
@@ -230,7 +257,7 @@ unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data.
 	    fig.update_layout(title=tag, xaxis_title="Sample [aligned time]", height=320)
 	    return fig
 
-	for tag in ("D-Temp", "J-Temp", "CTankLvl", "ClockTime"):
+	for tag in ("DryPress", "D-Temp", "CTankLvl", "ClockTime"):
 	    overlay(X, tag, {20: ORANGE}).show()
 	first_phase = pd.concat([X[batch_id]["D-Temp"].iloc[:phase_ends[0]]
 	                         for batch_id in keep if batch_id != 20])
@@ -255,15 +282,19 @@ unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data.
 	in the orange line are missing samples. The vertical dashed lines mark the ends of the
 	first two phases, at samples 175 and 249.
 
-Batch 20, chosen for the overlay, is one to keep in mind. Its dryer temperature averaged
-33.8 units over the solvent-collection phase against 23.7 for the other batches.
+Batch 20, chosen for the overlay, is one to keep in mind; the plant classed it good. Its dryer
+temperature averaged 33.8 °C over the solvent-collection phase against 23.7 °C for the other
+batches. The original study gives the temperatures in degrees Celsius, the collector level in
+percent fill and the agitator speed in RPM; the units of the pressures and the sampling interval
+are not given, and are written as units on this page.
 
 Product quality on its own
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Product quality is a multivariate property. A :ref:`PCA <SECTION_PCA>` on the eight quality
 attributes shows how the batches group in quality space before any process data are
-involved.
+involved. Its score plot, like every one on this page, draws the 95% ellipse for the batches the
+model was fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`).
 
 .. code-block:: python
 
@@ -335,7 +366,8 @@ involved.
 	                           xshift=13 * dx, yshift=11 * dy, font=dict(size=11))
 	        # so the next label avoids it
 	        placed.append(here + 0.03 * np.ptp(points, axis=0) * np.array([dx, dy]))
-	    ex, ey = model.ellipse_coordinates(score_horiz=1, score_vert=2, conf_level=0.95)
+	    ex, ey = model.ellipse_coordinates(score_horiz=1, score_vert=2, conf_level=0.95,
+	                                       judged_rows="fitted")
 	    fig.add_trace(go.Scatter(x=ex, y=ey, mode="lines", name="95% confidence ellipse",
 	                             line=dict(color=GREY, dash="dash")))
 	    r2 = np.asarray(r2)
@@ -373,6 +405,12 @@ involved.
 	# negative t1: 15 of 17 abnormal; positive t1: 21 of 23 good; positive on both:
 	# 6 of 6 high solvent
 	contributions = pca_y.score_contributions(y_scaled, component=1)
+	print("largest t1 contribution of batch 61:", contributions.loc[61].abs().idxmax(),
+	      "; of batch 14:", contributions.loc[14].abs().idxmax())
+	# largest t1 contribution of batch 61: Y11 ; of batch 14: Y10
+	print("loading p1:", pca_y.loadings_.iloc[:, 0].round(2).to_dict())
+	# loading p1: {'Y1': 0.38, 'Y2': -0.32, 'Y4': -0.43, 'Y6': 0.44, 'Y9': -0.11,
+	# 'Y10': -0.42, 'Y11': -0.38, 'SolventConc': 0.19}
 	fig = go.Figure()
 	for batch_id, colour in ((61, ORANGE), (14, AQUA)):
 	    fig.add_trace(go.Bar(x=list(Y.columns), y=contributions.loc[batch_id],
@@ -392,17 +430,19 @@ involved.
 	Left: scores of the two-component PCA on the quality block, coded by the plant's
 	classification (blue circles good, purple triangles abnormal, gold squares high solvent);
 	batches 61 (orange) and 14 (aqua) are at opposite ends of :math:`t_1`. Right: their
-	contributions to :math:`t_1`, attribute by attribute, are mirror images. ``Y2`` is
+	contributions to :math:`t_1`, attribute by attribute, mirror each other in ``Y1``, ``Y4``,
+	``Y6`` and ``Y10``. ``Y2`` is
 	missing for batch 61 and has no bar.
 
 Two components explain 70.3% of the quality block, and the first separates the batches by
 class. Of the 17 abnormal batches 15 have a negative :math:`t_1`, 21 of the 23 good ones a
 positive :math:`t_1`, and the six high in residual solvent are positive on both components.
 
-Batches 61 and 14, one from each of the first two groups, have mirror-image :math:`t_1`
-contributions, with ``Y1`` and ``Y6`` low and ``Y4`` and ``Y10`` high in the abnormal batch,
-and the other way round in the good one. The first component is a contrast between those two
-sets of attributes rather than a general level of quality.
+Batches 61 and 14, one from each of the first two groups, mirror each other in four attributes,
+with ``Y1`` and ``Y6`` low and ``Y4`` and ``Y10`` high in the abnormal batch, and the other way
+round in the good one. Batch 61 is also high in ``Y11``, its largest contribution, which batch 14
+does not mirror. The first component contrasts ``Y1`` and ``Y6`` with ``Y2``, ``Y4``, ``Y10`` and
+``Y11`` rather than giving a general level of quality.
 
 How many components does the quality block support?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -473,11 +513,23 @@ then from the operating conditions :math:`\mathbf{Z}_\text{op}`.
 	    # widest-ranging one decides the number almost on its own. "scaled_total" gives
 	    # each attribute the same weight, which is the footing the fitted R2Y above is
 	    # already on, so the two columns of the table can be read against each other. The
-	    # choice matters here: pooled on the raw scale these two rows read 14.8 and -5.0,
-	    # which reverses which block predicts better.
+	    # choice matters here: pooled on the raw scale the chemistry reads -7.6 and -7.7
+	    # and the operating conditions 14.8 and 11.1, which after two components
+	    # reverses which block predicts better.
 	    print(name, (cv.r2y_validated["scaled_total"] * 100).round(1).tolist())
-	# PLS Zchem [2.8, 1.2]
+	# PLS Zchem [0.4, -1.3]
 	# PLS Zop [1.3, -5.3]
+	# The value moves with the grouping: the first component at four other seeds.
+	for name, Z in (("PLS Zchem", Zchem), ("PLS Zop", Zop)):
+	    print(name, [round(float(PLS.select_n_components(
+	        Z, Y, max_components=2, cv=7,
+	        random_state=seed).r2y_validated["scaled_total"].iloc[0] * 100), 1)
+	        for seed in (1, 2, 3, 4)])
+	# PLS Zchem [0.6, 1.6, 0.0, -0.5]
+	# PLS Zop [2.8, 2.8, 3.3, 1.7]
+	print("Temp2: weight on t1", round(float(pls_op.x_weights_.loc["Temp2"].iloc[0]), 2),
+	      "; smallest VIP of the nine:", pls_op.vip().idxmin())
+	# Temp2: weight on t1 0.01 ; smallest VIP of the nine: Temp2
 	fig = scores(pls_op, explained_x(pls_op), {20: ORANGE}, note="R2X ",
 	             labels=[20, 61, 14])
 	contribution = pls_op.score_contributions(zop_scaled, component=1).loc[20]
@@ -506,7 +558,7 @@ study found.
    +=========================================+==========================+===========+==============+==============+==============+==============+
    | PCA on quality                          | the quality block itself | cells     | 50.0         | 70.3         | 33.4         | 25.1         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
-   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 2.8          | 1.2          |
+   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 0.4          | -1.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
    | PLS from :math:`\mathbf{Z}_\text{op}`   | the operating conditions | batches   | 20.7         | 26.2         | 1.3          | -5.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
@@ -530,8 +582,9 @@ with every later model. The PCA row in the table is a different measurement that
 share the column.
 
 The :math:`Q^2_Y` columns are far below the fits. Held out of the fit, neither block predicts
-more than 3% of the quality block, and the second component takes both towards zero or below
-it: it adds to the fit of each block and nothing to the prediction of either.
+more than 3.3% of the quality block at any of the five groupings tried, and the second component
+takes both below zero: it adds to
+the fit of each block and nothing to the prediction of either.
 
 Batch 20 stands out in the operating-condition score plot, put there by the recipe timings
 and the temperature slope. It is the batch whose temperature ramp took longer in the
@@ -549,6 +602,11 @@ trajectory overlay.
 	puts it there, variable by variable. Two of the recipe timings and the temperature slope
 	carry the batch's first-component score; the dryer temperature at the end of the first phase
 	and the peak temperature contribute little.
+
+The peak temperature (``Temp2``) carries almost no weight in this model, as the original study
+also found. It is the variable the operators adjusted to correct quality, so its relationship with
+quality in these data mixes its own effect with that of the disturbances it was moved to cancel. A
+small weight here does not say that it has a small effect.
 
 Both blocks together: multiblock PLS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -576,6 +634,12 @@ of each block the components describe.
 	print("MBPLS Z -> Y, Q2Y cumulative:",
 	      (cv_mb.r2y_validated["scaled_total"] * 100).round(1).tolist())
 	# MBPLS Z -> Y, Q2Y cumulative: [8.6, 4.5]
+	print("the first component at four other seeds:",
+	      [round(float(MBPLS.select_n_components(
+	          blocks_z, Y, max_components=2, cv=7,
+	          random_state=seed).r2y_validated["scaled_total"].iloc[0] * 100), 1)
+	       for seed in (1, 2, 3, 4)])
+	# the first component at four other seeds: [9.7, 10.2, 10.3, 10.0]
 
 	def block_axes(fig, r2, row=None, col=None, prefix="block t", note=""):
 	    """Axis titles of one score plot, with the percent of the variance each component
@@ -589,6 +653,8 @@ of each block the components describe.
 	                                    "Zop block scores", "Super weights",
 	                                    "Zchem block weights", "Zop block weights"])
 	super_t = mb_z.super_scores_
+	print("batch 20, super scores:", super_t.loc[20].round(2).tolist())
+	# batch 20, super scores: [1.19, 0.86]
 	group_scatter(fig, super_t.iloc[:, 0], super_t.iloc[:, 1], {20: ORANGE}, row=1, col=1)
 	block_axes(fig, mb_z.r2_y_per_component_, 1, 1, prefix="super t", note="R2Y ")
 	weights = mb_z.super_weights_  # one row per block, one column per component
@@ -612,13 +678,13 @@ of each block the components describe.
 
 .. figure:: ../figures/batch/batch-case-fmc-mbpls-z.png
 	:source: batch/batch-case-fmc-figures.py
-	:alt: Six panels in three columns: the super scores of the multiblock PLS on the chemistry and operating-condition blocks, coded by classification, with batch 20 at the lower left, above the super weights of the two components, larger for the operating-condition block on both; the chemistry block scores, where batch 20 sits inside the cloud of batches, above the chemistry block weights; and the operating-condition block scores, where batch 20 sits far outside, above the operating-condition block weights.
+	:alt: Six panels in three columns: the super scores of the multiblock PLS on the chemistry and operating-condition blocks, coded by classification, with batch 20 at the upper right, above the super weights of the two components, larger for the operating-condition block on both; the chemistry block scores, where batch 20 sits inside the cloud of batches, above the chemistry block weights; and the operating-condition block scores, where batch 20 sits far outside, above the operating-condition block weights.
 	:width: 1000px
 	:scale: 80
 	:align: center
 
 	Left column: super scores of the multiblock PLS on the chemistry and operating-condition blocks,
-	coded by the plant's classification, with batch 20 (orange) at the lower left, and below
+	coded by the plant's classification, with batch 20 (orange) at the upper right, and below
 	them the super weights of the two components. Middle and right columns: the chemistry
 	block and the operating-condition block, each with its block scores above the block
 	weights that define them. Batch 20 sits inside the cloud of batches in the chemistry
@@ -631,11 +697,10 @@ the chemistry block and far outside it in the operating-condition block. Along t
 components of each, it is unusual in its operation and not in its chemistry; what those
 components leave in the chemistry block's residual is not examined here.
 
-The cross-validated value does not follow the fit. The multiblock model predicts 8.6% of the
-quality block after one component and 4.5% after two, where neither block on its own reaches
-3%. Joining the two blocks raises the fit from 26.2 to 36.4% and the held-out value from
-under 3% to 8.6%, which is what the two blocks together buy: a prediction that is still weak,
-but no longer indistinguishable from predicting the average batch.
+The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to
+4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out
+value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks
+together buy: a prediction that is still weak, but higher than either block gives alone.
 
 .. table:: Quality explained, as a cumulative percentage, with the chemistry and
    operating-condition blocks used together, added to the earlier table. The multiblock row
@@ -650,7 +715,7 @@ but no longer indistinguishable from predicting the average batch.
    +=========================================+==========================+===========+==============+==============+==============+==============+
    | PCA on quality                          | the quality block itself | cells     | 50.0         | 70.3         | 33.4         | 25.1         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
-   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 2.8          | 1.2          |
+   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 0.4          | -1.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
    | PLS from :math:`\mathbf{Z}_\text{op}`   | the operating conditions | batches   | 20.7         | 26.2         | 1.3          | -5.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
@@ -661,7 +726,9 @@ The trajectories alone
 ~~~~~~~~~~~~~~~~~~~~~~
 
 ``dict_to_wide`` unfolds the trajectories batchwise, one row per batch of 11 tags by 325
-samples, 3575 columns, the layout ``BatchPCA`` uses internally. The eleventh tag is
+samples, 3575 columns, the layout ``BatchPCA`` uses internally. Two of those columns, the collector
+level and the clock time at the first sample, hold the same value in every batch; the models warn
+about them and leave them out. The eleventh tag is
 ``ClockTime``, so how fast each batch moved through each phase is part of what the models
 see.
 
@@ -675,29 +742,39 @@ see.
 	# batches x columns; missing cells
 	print(list(wide.shape), int(wide.isna().sum().sum()))
 	# [46, 3575] 1340
+	print("columns that do not vary:", list(wide.columns[wide.std() == 0]))
+	# columns that do not vary: [('CTankLvl', 0), ('ClockTime', 0)]
+	halfway = wide["CTankLvl"].iloc[:, 87] / Zop["Level1"]
+	print(f"collector level at sample 87 over Level1: {halfway.min():.3f} to {halfway.max():.3f}")
+	# collector level at sample 87 over Level1: 0.500 to 0.500
+	steady = wide["Agitator"].std() < 0.5
+	print(f"agitator columns with a spread under 0.5 RPM: {int(steady.sum())} of {len(steady)}")
+	# agitator columns with a spread under 0.5 RPM: 250 of 325
 	pca_x = PCA(n_components=2).fit(x_scaled)
 	print(pca_x.r2_cumulative_.round(3).tolist())  # R2 of the trajectory block, cumulative
 	# [0.231, 0.376]
 	scores(pca_x, pca_x.r2_per_component_, {20: ORANGE}, labels=[20, 61, 14]).show()
 	t2, spe = pca_x.hotellings_t2_.iloc[:, -1], pca_x.spe_.iloc[:, -1]
-	t2_limit, spe_limit = (pca_x.hotellings_t2_limit(conf_level=0.95),
+	t2_limit, spe_limit = (pca_x.hotellings_t2_limit(conf_level=0.95, judged_rows="fitted"),
 	                       pca_x.spe_limit(conf_level=0.95))
 	# above both limits
 	both = sorted(t2.index[(t2 > t2_limit) & (spe > spe_limit)])
 	# above the SPE limit only
 	spe_only = sorted(spe.index[(spe > spe_limit) & (t2 <= t2_limit)])
-	print(both, spe_only)
-	# [20] [41, 51]
+	# above the T2 limit only
+	t2_only = sorted(t2.index[(t2 > t2_limit) & (spe <= spe_limit)])
+	print(both, spe_only, t2_only)
+	# [20] [41, 51] [10, 60]
 	print(round(float(t2.loc[20] / t2_limit), 1), int((spe >= spe.loc[20]).sum()),
 	      round(float(spe.loc[47] / spe_limit), 2))
-	# 2.0 2 0.99
+	# 2.3 2 0.99
 
 	def influence_plot(model, highlight, labels, conf_level=0.95):
 	    """Hotelling's T2 against SPE, one marker per batch coded by classification, with
 	    both limits drawn."""
 	    t2, spe = model.hotellings_t2_.iloc[:, -1], model.spe_.iloc[:, -1]
 	    fig = group_scatter(go.Figure(), t2, spe, highlight)
-	    fig.add_vline(x=model.hotellings_t2_limit(conf_level=conf_level),
+	    fig.add_vline(x=model.hotellings_t2_limit(conf_level=conf_level, judged_rows="fitted"),
 	                  line_dash="dash", line_color=GREY)
 	    fig.add_hline(y=model.spe_limit(conf_level=conf_level),
 	                  line_dash="dash", line_color=GREY)
@@ -707,11 +784,11 @@ see.
 	    fig.update_layout(xaxis_title="Hotelling's T\u00b2", yaxis_title="SPE", height=420)
 	    return fig
 
-	influence_plot(pca_x, highlight={20: ORANGE}, labels=[41, 47, 51]).show()
+	influence_plot(pca_x, highlight={20: ORANGE}, labels=[10, 41, 47, 51, 60]).show()
 
 .. figure:: ../figures/batch/batch-case-fmc-batch-pca.png
 	:source: batch/batch-case-fmc-figures.py
-	:alt: Scores and the influence plot of the batch PCA on the trajectories, coded by the plant's classification; batch 20 is outside the confidence ellipse and is the only batch above both limits, while batches 41 and 51 are above the SPE limit only.
+	:alt: Scores and the influence plot of the batch PCA on the trajectories, coded by the plant's classification; batch 20 is outside the confidence ellipse and is the only batch above both limits, while batches 41 and 51 are above the SPE limit only and batches 10 and 60 above the T2 limit only.
 	:width: 1000px
 	:scale: 80
 	:align: center
@@ -719,15 +796,15 @@ see.
 	Scores (left) and Hotelling's :math:`T^2` against the SPE (right) of the batch PCA on the
 	trajectories, coded by the plant's classification. Batch 20 (orange) is outside the 95%
 	confidence ellipse and is the only batch above both limits; batches 41 and 51 are above
-	the SPE limit only.
+	the SPE limit only, and batches 10 and 60 the :math:`T^2` limit only.
 
 Two components describe 37.6% of the batch-to-batch variation in the trajectories. Batch 20 is the
-only batch above both limits: its :math:`T^2` is twice its limit and its SPE the second largest of
+only batch above both limits: its :math:`T^2` is 2.3 times its limit and its SPE the second largest of
 the 46, so it is both unusual along the components and poorly described by them.
 
-Batches 41 and 51 are above the SPE limit alone, and batch 47 at 0.99 of it. Two batches above a 95%
-limit is what that limit allows among 46, so neither is a finding on its own. Batch 20, above both
-limits, is.
+Batches 41 and 51 are above the SPE limit alone, and batch 47 at 0.99 of it. Batches 10 and 60 are
+above the :math:`T^2` limit alone. Two batches above a 95% limit is what that limit allows among 46,
+so none of these is a finding on its own. Batch 20, above both limits, is.
 
 .. code-block:: python
 
@@ -774,27 +851,31 @@ limits, is.
 	batch; the dryer pressure, the jacket temperature set point and the dryer temperature
 	change sign within it.
 
-A batch with a high :math:`t_1` collected more solvent than average at every point and took
-more clock time to reach each one. Where a loading changes sign the component contrasts the
+A batch with a high :math:`t_1` ended the first phase with a higher collector level than average,
+which the alignment spreads over every sample of that phase, and took more clock time to reach each
+sample. Where a loading changes sign the component contrasts the
 phases, as the dryer temperature (``D-Temp``) does in going from negative over the first part
 of the batch to positive from about sample 130 onwards.
 
 The :math:`R^2` per cell says how much of that cell's batch-to-batch variation the two components
 describe, and so where the loadings can be read with confidence. The collector tank level and the
 clock time are described best, about 70% of their variance on average; the agitator speed least,
-under 10%.
+under 10%. Through the first phase the collector level's columns repeat one landmark, ``Level1``,
+so its :math:`R^2` there is that of a single number per batch.
 
-The agitator speed is a step at the same sample in every batch, so most of its columns carry only
-noise once each is scaled to unit variance. A low :math:`R^2` there says the column is noise, not
-that the model missed something.
+The agitator runs at one of a few fixed speeds, and the alignment places its first switch at the
+same sample in every batch, so about three quarters of its columns (250 of 325) carry only noise
+once each is scaled to unit variance. A low :math:`R^2` there says the column is noise, not that the
+model missed something. The remaining columns, around the later switches, record when each batch
+switched, and two components describe little of that.
 
 For most tags the :math:`R^2` falls in the cooling phase, so the model says little about how the
 batches differ there.
 
 A missing cell has no residual and no contribution, so a batch with missing samples still has
 contributions wherever it was measured. As in the :ref:`first case study
-<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`K = 11`
-tags by :math:`J = 325` samples.
+<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`J = 11`
+tags by :math:`K = 325` samples.
 
 .. code-block:: python
 
@@ -863,12 +944,35 @@ Trajectories to quality
 	# [0.266, 0.41]
 	print(explained_x(pls_x).round(3).tolist())  # R2 of the trajectory block, per component
 	# [0.217, 0.131]
+	# held-out batches, as for the other rows of the table: about two minutes
+	cv_x = PLS.select_n_components(wide, Y, max_components=2, cv=7, random_state=0)
+	print("batch PLS, Q2Y cumulative:",
+	      (cv_x.r2y_validated["scaled_total"] * 100).round(1).tolist())
+	# batch PLS, Q2Y cumulative: [-13.1, -13.9]
+	# the same without the agitator's 325 columns: about two minutes more
+	cv_no_agitator = PLS.select_n_components(wide.drop(columns="Agitator", level="tag"), Y,
+	                                         max_components=2, cv=7, random_state=0)
+	print("without the agitator:",
+	      (cv_no_agitator.r2y_validated["scaled_total"] * 100).round(1).tolist())
+	# without the agitator: [12.6, 14.7]
+	# batch 23 against the spread of the other 45, column by column of the agitator
+	speed = wide["Agitator"]
+	z_23 = (speed.loc[23] - speed.drop(index=23).mean()) / speed.drop(index=23).std()
+	print("batch 23: agitator columns over 100 standard deviations from the other batches:",
+	      int((z_23.abs() > 100).sum()))
+	# batch 23: agitator columns over 100 standard deviations from the other batches: 11
 	scores(pls_x, explained_x(pls_x), {13: ORANGE, 5: AQUA, 7: AQUA}, note="R2X ",
 	       labels=[13, 5, 7, 61, 14]).show()
 	t1 = pls_x.score_contributions(x_scaled, component=1)
 	unfolded_contribution_plot(t1, batch_id=13, by_tag=True).show()
+
+	def largest(values, n, decimals=2):
+	    """The `n` values largest in size, with their sign. The sign of a component is
+	    arbitrary, so ranking by size names the same variables whichever way it points."""
+	    return values[values.abs().nlargest(n).index].round(decimals).to_dict()
+
 	# batch 13's four largest
-	print(t1.loc[13].groupby(level="tag", sort=False).sum().nsmallest(4).round(1).to_dict())
+	print(largest(t1.loc[13].groupby(level="tag", sort=False).sum(), 4, decimals=1))
 	# {'ClockTime': -8.1, 'CTankLvl': -8.0, 'D-Temp': -4.7, 'J-Temp-SP': -4.2}
 	for tag in ("D-Temp", "CTankLvl", "ClockTime", "J-Temp-SP"):
 	    overlay(X, tag, {13: ORANGE, 5: AQUA, 7: BLUE}).show()
@@ -910,10 +1014,8 @@ batches against the nine of the operating conditions. That width lifts a fit on 
 gap does not by itself say that the trajectories predict quality better.
 
 .. table:: Quality explained, as a cumulative percentage, with the trajectory block added to the
-   earlier table. The batch PLS row carries no cross-validated value. On 46 batches the held-out
-   estimate of a block with 3575 columns does not settle: ten-repeat averages from different
-   groupings range from 3 to 10% after one component and from -7 to 6% after two. The held-out
-   column reads as in the first table.
+   earlier table. The held-out value of the batch PLS row is below zero; the text after the table
+   gives the reason. The held-out column reads as in the first table.
 
    +-----------------------------------------+--------------------------+-----------+-----------------------------+-----------------------------+
    | Model                                   | Quality explained from   | Held out  | Cumulative :math:`R^2_Y`    | Cumulative :math:`Q^2_Y`    |
@@ -922,18 +1024,28 @@ gap does not by itself say that the trajectories predict quality better.
    +=========================================+==========================+===========+==============+==============+==============+==============+
    | PCA on quality                          | the quality block itself | cells     | 50.0         | 70.3         | 33.4         | 25.1         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
-   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 2.8          | 1.2          |
+   | PLS from :math:`\mathbf{Z}_\text{chem}` | the incoming chemistry   | batches   | 16.3         | 22.2         | 0.4          | -1.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
    | PLS from :math:`\mathbf{Z}_\text{op}`   | the operating conditions | batches   | 20.7         | 26.2         | 1.3          | -5.3         |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
    | Multiblock PLS on :math:`\mathbf{Z}`    | both blocks together     | batches   | 29.2         | 36.4         | 8.6          | 4.5          |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
-   | Batch PLS on :math:`\mathbf{X}`         | the trajectories         | -         | 26.6         | 41.0         | -            | -            |
+   | Batch PLS on :math:`\mathbf{X}`         | the trajectories         | batches   | 26.6         | 41.0         | -13.1        | -13.9        |
    +-----------------------------------------+--------------------------+-----------+--------------+--------------+--------------+--------------+
+
+Held out, the batch PLS predicts the quality block worse than its average does: -13.1% after one
+component. The agitator's columns are the reason. Each column is scaled by the spread of the
+batches in the fit, and around the agitator's later switches a batch that switched at a different
+sample from the rest lands far outside that spread: batch 23 is more than 100 standard deviations
+from the other batches in 11 agitator columns. Without the agitator tag the same cross-validation
+gives 12.6% after one component and 14.7% after two, against 8.6% and 4.5% for the chemistry and
+operating conditions together.
 
 Batch 13 sits at the low end of :math:`t_1` with contributions all of one sign, led by the
 clock time (-8.1) and the collector tank level (-8.0), then the dryer temperature (-4.7) and
-the jacket temperature set point (-4.2). Batches 5 and 7 lie on the other side of
+the jacket temperature set point (-4.2). The collector level's total is summed over first-phase
+columns that repeat one value, which weights it against tags whose columns vary independently.
+Batches 5 and 7 lie on the other side of
 :math:`t_1` among the batches classed abnormal, although both were classed good.
 
 .. _APPS_batch_case_fmc_overlay_13:
@@ -963,9 +1075,9 @@ is shown again for the final model in the next section.
 All three blocks: batch multiblock PLS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The final model joins the chemistry, operating-condition and unfolded trajectory blocks in
-one multiblock PLS. The trajectory block enters as 3575 columns, so dividing each block by the
-square root of its number of columns is what keeps it from drowning out the eleven chemistry
+The final model joins the chemistry, operating-condition and unfolded trajectory blocks in one
+multiblock PLS. The trajectory block enters as 3575 columns, so dividing each block by the square
+root of its number of columns that vary is what keeps it from drowning out the eleven chemistry
 columns and the nine operating ones.
 
 .. code-block:: python
@@ -976,9 +1088,13 @@ columns and the nine operating ones.
 	# [0.369, 0.47]
 	# R2 of each block after two components
 	print(mb.r2_x_per_block_cumulative_.iloc[:, -1].round(3).to_dict())
-	# {'Zchem': 0.234, 'Zop': 0.304, 'X': 0.258}
+	# {'Zchem': 0.234, 'Zop': 0.304, 'X': 0.259}
 	print(mb.super_vip_.round(2).to_dict())                     # super VIP per block
 	# {'Zchem': 0.86, 'Zop': 1.07, 'X': 1.06}
+	# held-out batches, as for the earlier models: about three minutes
+	cv_final = MBPLS.select_n_components(blocks, Y, max_components=2, cv=7, random_state=0)
+	print("Q2Y cumulative:", (cv_final.r2y_validated["scaled_total"] * 100).round(1).tolist())
+	# Q2Y cumulative: [16.4, 12.8]
 	super_t = mb.super_scores_
 	fig = group_scatter(go.Figure(), super_t.iloc[:, 0], super_t.iloc[:, 1],
 	                    {13: ORANGE, 5: AQUA, 7: AQUA})
@@ -1016,9 +1132,11 @@ columns and the nine operating ones.
 	panel, so each batch can be followed from the score plot to its fit.
 
 The combined model explains 47.0% of the quality block after two components, against 41.0%
-for the trajectories alone and 36.4% for the chemistry and operating conditions together. The
+for the trajectories alone and 36.4% for the chemistry and operating conditions together. Held
+out the same way as the earlier models, it predicts 16.4% of the quality block after one component
+and 12.8% after two. The
 components describe 23.4% of the chemistry block, 30.4% of the operating-condition block
-and 25.8% of the trajectory block.
+and 25.9% of the trajectory block.
 
 Every one of the six batches classed high in residual solvent is fitted below the line, by
 0.47 on average in an attribute spanning 1.26 across the batches. A model that describes
@@ -1027,9 +1145,10 @@ sitting at the top of the range is fitted below it.
 
 The Variable Importance in Projection (VIP) summarises, per variable, how much it
 contributes to explaining the quality block, scaled so that a value above one marks
-above-average importance. The super VIP applies the same idea to a whole block. It puts the
-operating conditions (1.07) and the trajectories (1.06) level and the chemistry last (0.86),
-which is where the earlier models left the chemistry, one block at a time.
+above-average importance. Wold, Johansson and Cocchi (1993) proposed it. The super VIP
+applies the same idea to a whole block. It puts the operating conditions (1.07) and the
+trajectories (1.06) level and the chemistry last (0.86), which is where the earlier models
+left the chemistry, one block at a time.
 
 That ordering is what the original study concluded: the chemistry of the charge had little
 impact on the quality, and the variation in how the batches were operated was the dominant
@@ -1038,7 +1157,8 @@ contribution to the poor-quality product.
 A model of this kind is what a plant builds its monitoring and prediction tools on. The super-score
 plot places every batch in one space. A batch's contributions in the trajectory block, drawn
 with ``unfolded_contribution_plot``, name the tags and the phase. The predicted quality
-attributes are available as soon as a batch ends, before the laboratory results. The block
+attributes are available as soon as a batch ends, but with 16.4% of the quality block predicted on
+held-out batches they do not replace the laboratory results. The block
 scores, which say whether a batch is unusual in its chemistry, its operation or its
 trajectories, are read in the next section.
 
@@ -1074,8 +1194,11 @@ conditions or only its trajectories are considered, and the three plots need not
 	# {2: 'good', 3: 'good', 6: 'good', 7: 'good'}
 	print(mb.super_scores_.iloc[:, 0].groupby(groups).mean().round(2).to_dict(),
 	      mb.super_scores_.loc[anomalous].iloc[:, 0].round(2).to_dict())
-	# {'abnormal': -0.55, 'good': 0.36, 'high solvent': 0.19}
-	# {2: 0.31, 3: 0.14, 6: 0.17, 7: 0.18}
+	# {'abnormal': 0.55, 'good': -0.36, 'high solvent': -0.19}
+	# {2: -0.31, 3: -0.14, 6: -0.17, 7: -0.18}
+	# the two highest super scores among the batches classed good
+	print(mb.super_scores_.iloc[:, 0][groups == "good"].nlargest(2).round(2).to_dict())
+	# {20: 0.71, 5: 0.36}
 	fig = make_subplots(rows=1, cols=3, subplot_titles=[f"{name} block" for name in blocks])
 	for col, (name, block_t) in enumerate(mb.block_scores_.items(), start=1):
 	    for label in ("good", "abnormal"):  # a spoke from each batch to its group's average
@@ -1114,15 +1237,22 @@ conditions or only its trajectories are considered, and the three plots need not
 	two blocks they reach to the good one (blue).
 
 A batch can be unusual in one block and ordinary in the others, and the super score hides
-exactly that. Only the block scores show it.
+exactly that. The block scores show it, as separate models of each block do.
 
 Batches 2, 3, 6 and 7 are the case. Placing every batch with whichever of the two class
-centres is nearer, which is what the figure draws, puts these four with the abnormal batches
-in the trajectory block and with the good batches in the other two. Their product was
+centres is nearer puts these four with the abnormal batches in the trajectory block and with the
+good batches in the other two; the figure joins each batch to the average of the batches it was
+placed with. Their product was
 on-specification, so they ran an unusual path and still made good material: either the
-trajectory block carries variation that does not reach the quality, or something outside all
-three blocks compensated. On the super score they sit between the two groups with nothing to
-mark them out.
+trajectory block carries variation that does not reach the quality, or something else
+compensated, in another block or outside all three. On the super score they sit between the two
+groups with nothing to mark them out.
+
+A fifth good batch, batch 5, is placed with the abnormal ones in the trajectory block as well. It
+is kept apart from the four because its operating conditions are placed there too. On the super
+score batch 5 and batch 20 are the two good batches on the abnormal side (0.36 and 0.71, against an
+abnormal average of 0.55), so the reading of the four below is not a rule the model supports for
+every batch.
 
 .. code-block:: python
 
@@ -1140,17 +1270,17 @@ mark them out.
 	contributions = mb.score_contributions(blocks, component=1)
 	x_by_tag = contributions["X"].T.groupby(level="tag", sort=False).sum().T
 	# the four batches' largest trajectory contributions
-	print(x_by_tag.loc[anomalous].mean().nsmallest(3).round(2).to_dict())
-	# {'CTankLvl': -0.07, 'ClockTime': -0.03, 'J-Temp-SP': -0.02}
+	print(largest(x_by_tag.loc[anomalous].mean(), 3))
+	# {'CTankLvl': 0.07, 'ClockTime': 0.03, 'J-Temp-SP': 0.02}
 	# their neighbours'
-	print(x_by_tag.loc[neighbours].mean().nsmallest(3).round(2).to_dict())
-	# {'ClockTime': -0.07, 'J-Temp-SP': -0.03, 'CTankLvl': -0.03}
+	print(largest(x_by_tag.loc[neighbours].mean(), 3))
+	# {'ClockTime': 0.07, 'J-Temp-SP': 0.03, 'CTankLvl': 0.03}
 	move = (contributions["Zop"].loc[anomalous].mean()
 	        - contributions["Zop"].loc[neighbours].mean())
 	# Zop: from the neighbours' average to the four's average
 	print(move.round(2)[move.abs() >= 0.01].to_dict())
-	# {'Level1': -0.05, 'Temp1': 0.02, 'Time4': 0.05, 'Time2': 0.06, 'Time3': 0.11,
-	# 'TempSlope': 0.06, 'WgtCake': -0.05}
+	# {'Level1': 0.05, 'Temp1': -0.02, 'Time4': -0.05, 'Time2': -0.06, 'Time3': -0.11,
+	# 'TempSlope': -0.06, 'WgtCake': 0.05}
 	fig = go.Figure(go.Bar(x=list(move.index), y=move, marker_color=BLUE))
 	shade_alternate(fig, len(move))
 	fig.update_layout(title="Operating conditions: from the neighbours' average"
@@ -1171,10 +1301,17 @@ mark them out.
 	print(round(np.mean([X[b]["D-Temp-SP"].max() for b in anomalous]), 1),
 	      round(np.mean([X[b]["D-Temp-SP"].max() for b in neighbours]), 1))
 	# 86.9 87.2
+	# the variables whose bar reaches 0.05, and how many of those bars point against the
+	# raw move from the neighbours' average to the four's
+	large = move.index[move.round(2).abs() >= 0.05]
+	raw_move = Zop.loc[anomalous, large].mean() - Zop.loc[neighbours, large].mean()
+	print(len(large), "bars reach 0.05;",
+	      int((np.sign(move[large]) != np.sign(raw_move)).sum()), "run against the raw move")
+	# 6 bars reach 0.05; 2 run against the raw move
 
 .. figure:: ../figures/batch/batch-case-fmc-anomalous.png
 	:source: batch/batch-case-fmc-figures.py
-	:alt: Left, the contribution from the neighbours' average to the four batches' average in the operating-condition block, with positive bars for the cool-down, the ramp length and slope and a fourth recipe timing, and negative bars for the collector level and the cake weight; right, four raw trajectories with the four batches in orange and their neighbours in aqua, running together in the collector level and the clock time, with the same peak set point.
+	:alt: Left, the contribution from the neighbours' average to the four batches' average in the operating-condition block, with negative bars for the cool-down, the ramp length and slope and the length of high-speed agitation, and positive bars for the collector level and the cake weight; right, four raw trajectories with the four batches in orange and their neighbours in aqua, running together in the collector level and the clock time, with the same peak set point.
 	:width: 1100px
 	:scale: 80
 	:align: center
@@ -1201,12 +1338,12 @@ variables:
 
 * the length of the cooling phase (``Time3``);
 * the length and slope of the ramp (``Time2``, ``TempSlope``);
-* a fourth recipe timing (``Time4``);
+* the length of high-speed agitation (``Time4``);
 * the collector tank level (``Level1``);
 * the weight of the cake charged (``WgtCake``).
 
 A contribution carries the sign of the variable's weight as well as the sign of the move, so the
-direction of a bar is not the direction of the raw value. Four of these six run the opposite way.
+direction of a bar is not the direction of the raw value. Two of these six run the opposite way.
 
 In clock time the four ramped in 24 time units against 32 and cooled for 50 against 38, at the
 same peak set point (86.9 against 87.2): not a set point that was moved, but how long each
@@ -1261,6 +1398,9 @@ quality :math:`\mathbf{Y}`, with a dash where the model never saw that block.
 	# quality explained, per model
 	print(summary["Y"].sum(axis=1, min_count=1).round(1).dropna().tolist())
 	# [70.3, 22.2, 26.2, 36.4, 41.0, 47.0]
+	print("super weights:", mb.super_weights_.round(2).to_dict("index"))
+	# super weights: {'Zchem': {1: 0.47, 2: 0.58}, 'Zop': {1: 0.64, 2: 0.51},
+	# 'X': {1: 0.6, 2: 0.64}}
 	zchem = summary["Zchem"].round(1)
 	print("Zchem: its own PLS", zchem.loc["PLS from Zchem"].sum().round(1),
 	      "against the batch multiblock PLS", zchem.loc["Batch multiblock PLS"].tolist())
@@ -1300,8 +1440,9 @@ components of its own PLS, and keeps under a quarter of itself over the two of t
 PLS, while the quality block gains.
 
 The super score is one direction shared by the three blocks, chosen for what predicts
-:math:`\mathbf{Y}` across all of them. With the smallest super weight, the chemistry block is
-described along a direction the other two blocks mostly chose.
+:math:`\mathbf{Y}` across all of them. With the smallest super weight on the first component (0.47
+against 0.64 and 0.60), the chemistry block is described along a direction the other two blocks
+mostly chose; the second component gives it more weight.
 
 Where to go next
 ~~~~~~~~~~~~~~~~
@@ -1363,3 +1504,7 @@ The full list of readings on batch data is on the :ref:`batch process monitoring
   processes <https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-processes>`_",
   *Technometrics*, **37**, 41-59, 1995. Its closing discussion sets out why a batch model
   describes correlation, not cause and effect.
+
+* Svante Wold, Erik Johansson and Marina Cocchi, "PLS: partial least squares projections to
+  latent structures", in H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and
+  Applications*, ESCOM, Leiden, 1993, 523-550. Where the VIP was proposed.
