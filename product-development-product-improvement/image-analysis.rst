@@ -9,9 +9,9 @@ Multivariate image analysis
 	single: image unfolding
 	pair: masking; multivariate image analysis
 
-A digital image is a measurement with several variables at every pixel, and once it is arranged
+A colour or spectral image is a measurement with several variables at every pixel, and once it is arranged
 as a matrix, the latent variable methods of the :ref:`PCA <SECTION_PCA>` and :ref:`PLS
-<SECTION_PLS>` sections apply to it unchanged. A camera above a conveyor, or looking into a flame,
+<SECTION_PLS>` sections apply to it. A camera above a conveyor, or looking into a flame,
 then becomes a sensor that reports with every new image on what the product or the process looks
 like: its colour, its coating, its defects.
 
@@ -31,11 +31,18 @@ Each pixel becomes one row and each channel one column, which gives a matrix of 
 and :math:`K` columns, as the figure below shows. A colour image of 768 by 1024 pixels unfolds to a
 matrix of 786,432 rows and 3 columns.
 
-.. image:: ../figures/image/image-unfolding.jpg
+.. figure:: ../figures/image/image-unfolding.jpg
 	:alt:	A three-layer colour image unfolded into a matrix with one row per pixel
 	:scale: 55
 	:width: 750px
 	:align: center
+
+	Unfolding an image of :math:`I` rows and :math:`J` columns of pixels on 3 layers. Each pixel
+	becomes one row of the matrix on the right, and each layer one of its 3 columns.
+
+The number of rows is no obstacle to fitting the model. The matrix is long and thin, so the loadings
+are calculated from the small :math:`K \times K` matrix :math:`\mathbf{X}^T\mathbf{X}`, which is
+formed once, and the scores of a new image follow by multiplying its pixels by those loadings.
 
 A :ref:`PCA model <SECTION_PCA>` fitted to this matrix, as proposed by `Geladi, Isaksson,
 Lindqvist, Wold and Esbensen (1989)
@@ -43,14 +50,20 @@ Lindqvist, Wold and Esbensen (1989)
 gives every pixel a score on each component and an SPE value. Folding a column of scores back into
 the :math:`I \times J` shape of the image gives a *score image*. The figure below shows a board of
 lumber, the score image of its first component, and the residual of each pixel after that
-component. The knots and the split stand out in the score image, while the residual image picks
-out the grain lines, colour variation that the first component does not describe.
+component. The knots and the split stand out in the score image. The residual image shows what one
+component does not describe: the grain lines, and also the knots, whose colour differs from clear
+wood in more than the one direction the first component captures.
 
-.. image:: ../figures/examples/lumber-images/lumber-example-combine.png
+.. figure:: ../figures/examples/lumber-images/lumber-example-combine.png
 	:alt:	A lumber board in colour, its first score image, and its residual image
 	:scale: 70
 	:width: 900px
 	:align: center
+
+	A board of lumber (left), the score image of its first component (middle), and the size of
+	each pixel's residual after that component (right). The scores are rescaled to the range 0 to
+	255 for display. In both colour scales, red marks the largest values: look for the knots in
+	the middle and right panels, and for the grain lines in the right panel.
 
 Unfolding discards where each pixel is. PCA treats the pixels as unrelated observations, and the
 spatial arrangement comes back only when the scores are folded into an image again. A model of the
@@ -143,8 +156,8 @@ analysis, process monitoring and regression.
 Further reading
 ~~~~~~~~~~~~~~~
 
-Foundational papers and books
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Papers and books
+^^^^^^^^^^^^^^^^
 
 * Paul Geladi, Svante Wold and Kim H. Esbensen, "`Image analysis and chemical information in images <https://literature.learnche.org/item/136/image-analysis-and-chemical-information-in-images>`_", *Analytica Chimica Acta*, **191**, 473-480, 1986.
 
