@@ -203,9 +203,12 @@ The contract, which any new or edited code must satisfy:
   the library defines (for instance `SpecificationWarning`), that points at the
   book's own line fails the block. When the library renames something, the book
   moves with it; do not paper over the warning.
-- **Echoed results are checked, and a mismatch fails.** A comment right after a
-  `print(...)` that repeats its output (`# [0.255, 0.367, ...]`) is compared with
-  what the block printed. Every `make check-code…` target and CI run with
+- **Echoed results are checked, and a mismatch fails.** A comment that repeats the
+  output of a `print(...)` (`# [0.255, 0.367, ...]`), on the print's own line or on
+  the lines right after it, is compared with what the block printed. A result in a
+  comment that no `print` produces (`norm.pdf(0)  # 0.3989`, or an array under a bare
+  expression) fails too: a script prints nothing there, so no run could check the
+  number. Every `make check-code…` target and CI run with
   `--strict-output`, so a number that stops reproducing fails the chapter even
   though the code still runs, and a per-chapter or per-file run is as trustworthy
   as the full one; invoking `tools/check_code_blocks.py` directly without the flag
@@ -280,12 +283,13 @@ Skip this and the citation button keeps showing a stale revision.
 
 ## Cutting a release (Zenodo DOI archiving)
 
-Releases are deliberate: not every merge to `main` warrants one, and they are
-never created automatically. **After a PR with substantive changes merges to
-`main`, ask whether to cut a release.** If the answer is no, do nothing.
+Releases come about every 3 to 4 months, and they are never created
+automatically. **Do not ask about a release after a merge; the maintainer says
+when.**
 
 The tag has to be pushed by the maintainer, because a Claude-on-the-web session's
-git proxy accepts only the working branch. So prepare and hand over:
+git proxy accepts only the working branch. So when the maintainer asks for a
+release, prepare and hand over:
 
 1. Confirm `main` is up to date with `origin/main`.
 2. Write the release notes to a file; they become the Release body, so summarise

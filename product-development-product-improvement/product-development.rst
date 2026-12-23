@@ -298,7 +298,7 @@ This application area is rapidly growing in importance. Fortunately it is fairly
 The scores and loadings plot are repeated here again:
 
 .. figure:: ../figures/examples/food-texture/pca-on-food-texture-scores-and-loadings.png
-	:alt:	../figures/examples/food-texture//pca-on-food-texture-data.R
+	:alt: Score plot of the pastries beside the loadings plot of the five measurements, for the first two components
 	:scale: 80
 	:width: 750px
 	:align: center

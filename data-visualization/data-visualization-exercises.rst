@@ -132,7 +132,11 @@ Exercises
 
 .. admonition:: Question
 
-	This question is an extension to visualizing more than 3 variables. Investigate on your own the term ":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`", and draw one for the `Food texture data set <https://openmv.net/info/food-texture>`_. See the ``car`` library in R to create an effective scatterplot matrix with the ``scatterplotMatrix`` function. List some bullet-points that interpret the plot.
+	This question is an extension to visualizing more than 3 variables. Investigate on your own the
+	term ":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`", and draw one for the
+	`Food texture data set <https://openmv.net/info/food-texture>`_. In Python, the ``scatter_matrix``
+	function of ``plotly.express`` draws a scatterplot matrix. List some bullet-points that interpret
+	the plot.
 
 .. admonition:: Solution
 
@@ -154,18 +158,8 @@ Exercises
 		fig.show()
 
 	Plotly plots each variable against itself on the diagonal, giving a straight
-	line. The figure above instead follows the R version, which puts the
-	distribution of each variable there.
-
-	.. code-block:: r
-
-		library(car)
-		data_file = 'https://openmv.net/file/food-texture.csv'
-		food <- read.csv(data_file)
-
-		# Hide the smoother and its confidence bounds
-		scatterplotMatrix(food[,2:6], smoother=FALSE)
-
+	line. The figure above instead puts the distribution of each variable
+	there, and adds a regression line to each scatter plot.
 
 	From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) shows the linear regression between the two variables. The lower-triangular part of the plot is a 90 degree rotation of the upper-triangular part. Some software packages will just draw either the upper or lower part.
 
@@ -216,16 +210,6 @@ Exercises
 		    fig.show()
 
 
-		.. code-block:: r
-
-		    web = read.csv('https://openmv.net/file/website-traffic.csv')
-
-		    # Re-order the factors in this order
-		    day.names = c("Saturday", "Sunday", "Monday", "Tuesday",
-		                  "Wednesday","Thursday", "Friday" )
-		    days = factor(web$DayOfWeek, levels=day.names)
-		    boxplot(web$Visits ~ days)
-
 		.. image:: ../figures/visualization/website-traffic-boxplot.png
 			:alt:	../figures/visualization/data_visualization_exercise_figures.py
 			:scale: 28
@@ -244,7 +228,9 @@ Exercises
 			:align: center
 			:scale: 26
 
-	The best way to draw the time-series plot is to use proper time-based labelling on the x-axis, but we won't cover that topic here. If you are interested, read up about the ``xts`` package (`see the R tutorial <https://learnche.org/4C3/Software_tutorial>`_) and its plot command; in Python, convert the column to a real date with ``pd.to_datetime`` and plot against that. Both approaches are shown in the code below:
+	The best way to draw the time-series plot is to use proper time-based labelling on the x-axis:
+	convert the column to a real date with ``pd.to_datetime`` and plot against that. The code below
+	draws the plot both ways, against the sequence order and against a date axis:
 
 		.. code-block:: python
 
@@ -268,19 +254,6 @@ Exercises
 			fig.update_layout(yaxis_title_text="Visits")
 			fig.show()
 
-
-		.. code-block:: r
-
-			web = read.csv('https://openmv.net/file/website-traffic.csv')
-
-			layout(matrix(c(1,2), 1, 2))
-			plot(web$Visits, type="o")
-
-			# A better plot using the xts library
-			library(xts)
-			date.order = as.Date(web$MonthDay, format=" %B %d")
-			web.visits = xts(web$Visits, order.by=date.order)
-			plot(web.visits, major.format="%b")
 
 .. admonition:: Question
 
@@ -311,12 +284,6 @@ Exercises
 		.. literalinclude:: ../figures/visualization/kidnappings.py
 		       :language: python
 
-		or the equivalent in R:
-
-		.. literalinclude:: ../figures/visualization/kidnappings.R
-		       :language: s
-		       :lines: 1,3-6
-
 		.. image:: ../figures/visualization/kidnap-mobile.png
 			:alt:	../figures/visualization/data_visualization_exercise_figures.py
 			:scale: 38
@@ -340,7 +307,8 @@ Exercises
 
 .. admonition:: Question
 
-	Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into R, Python or MATLAB, or whichever software tool you prefer to plot with.
+	Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into Python,
+	MATLAB, or whichever software tool you prefer to plot with.
 
 	#.	Plot the 4 trajectories, ``FrontLeft``, ``FrontRight``, ``BackLeft`` and ``BackRight`` on the same plot.
 	#.	Comment on any features you observe in your plot.
@@ -357,7 +325,7 @@ Exercises
 
 			data_file = 'https://openmv.net/file/room-temperature.csv'
 			roomtemp = pd.read_csv(data_file)
-			roomtemp.describe()
+			print(roomtemp.describe())
 
 			fig = roomtemp[["FrontLeft", "FrontRight",
 			                "BackLeft", "BackRight"]].plot.line(
@@ -370,42 +338,6 @@ Exercises
 			    yaxis_title_text="Room temperature [K]",
 			)
 			fig.show()
-
-
-		.. code-block:: r
-
-			data_file = 'https://openmv.net/file/room-temperature.csv'
-			roomtemp <- read.csv(data_file)
-			summary(roomtemp)
-			ylim = c(290, 300)
-
-			plot(roomtemp$FrontLeft,
-				 type='l',
-				 col="blue",
-				 ylim=c(290, 300),
-				 xlab="Sequence order",
-				 ylab="Room temperature [K]")
-			lines(roomtemp$FrontRight,
-				 type='b',
-				 pch='o',
-				 col="blue")
-			lines(roomtemp$BackLeft,
-				 type='l',
-				 col="black")
-			lines(roomtemp$BackRight,
-				 type='b',
-				 pch='o',
-				 col="black")
-
-			legend(20, 300,
-				 legend=c("Front left",
-				          "Front right",
-				          "Back left",
-				          "Back right"),
-				col=c("blue", "blue",
-				      "black", "black"),
-				lwd=2,
-				pch=c(NA, "o", NA, "o"))
 
 
 		.. image:: ../figures/examples/room-temperature/room-temperatures.png
@@ -430,10 +362,24 @@ Exercises
 			:scale: 27
 			:align: center
 
-		If you looked around for how to generate sparklines in R you may have come across `this website <https://cran.r-project.org/web/packages/YaleToolkit/>`_. Notice in the top left corner that the ``sparklines`` function comes from the ``YaleToolkit``, which is an add-on package to R. We show how to `install packages in the tutorial <https://learnche.org/4C3/Software_tutorial/Extending_R_with_packages>`_. Once installed, you can try out that ``sparklines`` function:
+		This code draws the sparklines: one small line plot for each trajectory, with the axes hidden
+		and the same range, 290 to 300 K, on every strip.
 
-		*	First load the library: ``library(YaleToolkit)``
-		*	Then see the help for the function: ``help(sparklines)`` to see how to generate your sparklines
+		.. code-block:: python
+
+			fig = roomtemp[["FrontLeft", "FrontRight",
+			                "BackLeft", "BackRight"]].plot.line(
+			    facet_row="variable",
+			)
+			# Label each strip with the name of its trajectory
+			fig.for_each_annotation(
+			    lambda label: label.update(text=label.text.split("=")[1],
+			                               textangle=0)
+			)
+			fig.update_xaxes(visible=False)
+			fig.update_yaxes(visible=False, range=[290, 300])
+			fig.update_layout(showlegend=False, height=300)
+			fig.show()
 
 .. admonition:: Question
 
@@ -453,27 +399,13 @@ Exercises
 
 			data_file = 'https://openmv.net/file/six-point-board-thickness.csv'
 			boards = pd.read_csv(data_file)
-			boards.describe()
+			print(boards.describe())
 
 			# Ignore the first date/time column; use only Pos1...Pos6
 			first100 = boards.iloc[:100, 1:7]
 			fig = first100.plot.box()
 			fig.update_layout(yaxis_title_text="Thickness [mils]")
 			fig.show()
-
-
-		.. code-block:: r
-
-			data_file = 'https://openmv.net/file/six-point-board-thickness.csv'
-			boards <- read.csv(data_file)
-			summary(boards)
-
-			plot(boards[1:100,2], type='l')
-			plot(boards[1:100,5], type='l')
-			first100 <- boards[1:100, 2:7]
-
-			# Ignore the first date/time column: using only Pos1, Pos2, ... Pos6 columns
-			boxplot(first100, ylab="Thickness [mils]")
 
 
 		.. image:: ../figures/visualization/boxplot-for-two-by-six-100-boards.png

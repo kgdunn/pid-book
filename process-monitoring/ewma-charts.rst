@@ -88,25 +88,8 @@ The code here shows one way of calculating the EWMA values for a vector of data.
 	# Try using this function now. It reproduces the
 	# worked-example table at the end of this section:
 	x = np.array([200, 210, 190, 190, 190, 190])
-	ewma(x, lam=0.3, target=200)
-
-.. code-block:: r
-
-	ewma <- function(x, lambda, target=x[1]){
-	    N <- length(x)
-	    y <- numeric(N)
-	    previous <- target
-	    for (k in 1:N){
-	        y[k] = lambda*x[k] + (1 - lambda)*previous
-	        previous = y[k]
-	    }
-	return(y)
-	}
-
-	# Try using this function now. It reproduces the
-	# worked-example table at the end of this section:
-	x <- c(200, 210, 190, 190, 190, 190)
-	ewma(x, lambda = 0.3, target = 200)
+	print(ewma(x, lam=0.3, target=200).round(1))
+	# [200.  203.  199.1 196.4 194.5 193.1]
 
 The EWMA weights
 ~~~~~~~~~~~~~~~~~
