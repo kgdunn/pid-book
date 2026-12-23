@@ -13,7 +13,7 @@ The :ref:`section on preprocessing <LVM_preprocessing>` describes these and othe
 added to |X|, such as transformed variables and quantities calculated from first-principles knowledge.
 
 
-The PLS loadings plots from analyzing these DOE data are interpreted in the usual manner; and the coefficient plot is informative if :math:`A>2`.
+The PLS loadings plots from analyzing these DOE data are interpreted in the usual manner. The coefficient plot is informative if :math:`A>2`, which can happen with several responses, or once covariates are added to |X|, as described below.
 
 .. EXAMPLE: Carlos' thesis.
 
@@ -92,4 +92,4 @@ argument gives one component for each linearly independent direction among those
 components that improve the fit is the rank of :math:`\mathbf{X}'\mathbf{Y}`, at most |M|, so two
 responses whose effects are proportional to each other share one component.
 
-Lastly, models built from DOE data allow a much stronger interpretation of the loading vectors, :math:`\mathbf{R:C}`. This time we can infer cause-and-effect behaviour; normally in PLS models the best we can say is that the variables in |X| and |Y| are correlated. Experimental studies that are run in a factorial manner will break happenstance correlation structures; so if any correlation that is present, then this truly is causal in nature.
+Lastly, models built from DOE data allow a much stronger interpretation of the loading vectors, :math:`\mathbf{R:C}`. For the factors that were set by the experimenter, in randomized runs, the weights and coefficients can be read as cause and effect; normally in PLS models the best we can say is that the variables in |X| and |Y| are correlated. Experimental studies that are run in a factorial manner break happenstance correlation structures among the factors. That does not extend to covariates added to |X|: those were observed, not set, and their relationship with |Y| remains a correlation.

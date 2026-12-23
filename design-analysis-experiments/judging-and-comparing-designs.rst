@@ -136,9 +136,10 @@ is the :index:`scaled prediction variance <pair: scaled prediction variance; exp
     \text{SPV}(\mathbf{x}) = N\, \mathbf{x}_m(\mathbf{x})^T \mathbf{M}^{-1} \mathbf{x}_m(\mathbf{x})
                            = \frac{N\,\text{Var}\big(\widehat{y}(\mathbf{x})\big)}{\sigma^2}
 
-The SPV depends only on the geometry of the design. The G-criterion is its maximum
-over the region, and the I-criterion is its average over the region (V-optimality is the
-same average taken over a chosen set of points rather than over the whole region).
+The SPV depends only on the design and on the model assumed, not on :math:`\sigma^2` or on any
+data. The G-criterion is its maximum over the region, and the I-criterion is its average over the
+region (V-optimality is the same average taken over a chosen set of points rather than over the
+whole region).
 
 A worked example: augmenting a small design
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -407,7 +408,7 @@ Start from the key fact that
 is a *closed-form function of position*. A "point" here is not an experimental run: it is any
 location :math:`\mathbf{x}` in the factor region, and once the design has fixed :math:`\mathbf{M}`
 we can evaluate the SPV there by simply plugging :math:`\mathbf{x}` into the formula, with no data
-and no experiment required. The whole plot is a property of the design's geometry alone.
+and no experiment required. The whole plot is a property of the design and the assumed model alone.
 
 So we sample the region. Scatter a large number of locations, tens of thousands of them (the figure
 below uses 80,000), uniformly at random across the coded factor region: for :math:`k` factors that
@@ -471,19 +472,23 @@ helper from the previous section:
     :alt: fds-plot-dsd-vs-omars.py
 
     FDS plot for a nine-run definitive screening design and a thirteen-run OMARS design,
-    both in four factors on the main-effects-plus-quadratic model. The curves cross near a
-    fraction of 0.73: the larger design predicts better on average but worse at the extreme
-    corners.
+    both in four factors on the main-effects-plus-quadratic model. The SPV multiplies each
+    design's prediction variance by its own run count, so the curves compare precision per run.
+    They cross near a fraction of 0.73: beyond it the larger design is the less efficient per run.
 
-The thirteen-run OMARS curve sits *below* the nine-run DSD curve for roughly the first three
-quarters of the region: it has lower best-case, median, and average prediction variance.
-But the two curves **cross** near :math:`f \approx 0.73`, and the thirteen-run OMARS curve then
-rises well above: its worst-case prediction variance is noticeably higher. This crossing is the
-practical tension between I- (average) and G- (worst-case) optimality, and it has a physical cause:
-the larger design here places fewer runs out near the edge of the region, so prediction there
-behaves like mild extrapolation. The reading is concrete: if you care about prediction on
-average across the space (typical optimization work), prefer the larger design; if you must
-predict reliably even in the worst spot, the flatter nine-run DSD curve is the safer choice.
+The SPV multiplies each design's prediction variance by its own run count, so this plot compares
+how much each design gets from one run, not the variance obtained at the bench. Per run, the
+thirteen-run OMARS curve sits *below* the nine-run DSD curve for roughly the first three quarters of
+the region. The two curves **cross** near :math:`f \approx 0.73`, and the thirteen-run OMARS curve
+then rises above: at its worst points the larger design is the less efficient of the two per run.
+This crossing is the tension between I- (average) and G- (worst-case) optimality, read per run.
+
+The variance obtained at the bench is the SPV divided by :math:`N`, in units of :math:`\sigma^2`.
+On that scale the thirteen-run OMARS design's prediction variance is no higher than the nine-run
+DSD's at any point of the region: the two designs share a maximum of :math:`1.00\,\sigma^2`, and
+they average :math:`0.48\,\sigma^2` and :math:`0.73\,\sigma^2`. The crossing therefore shows how
+well the four extra runs are used at the worst points, not that the nine-run DSD predicts better
+anywhere. The code below prints these values.
 
 .. _DOE-worst-case-search:
 
@@ -513,9 +518,22 @@ finds that maximum:
 	print(f"{fds(omars4, model4, n_samples=80_000)['scaled_max_prediction_variance']:.2f}")   # 12.50
 	print(f"{worst_case(dsd4, model4):.2f} {worst_case(omars4, model4):.2f}")   # 9.00 13.00
 
+	def pred_var(design, points):
+	    """Prediction variance / sigma^2 on the main-effects-plus-quadratic model, not scaled by N."""
+	    expand = lambda d: np.column_stack([np.ones(len(d)), d, d**2])
+	    M_inv = np.linalg.inv(expand(design).T @ expand(design))
+	    return np.einsum("ij,jk,ik->i", expand(points), M_inv, expand(points))
+
+	# At the bench (not scaled by N): the maximum, the average, and a point-by-point comparison.
+	points = np.random.default_rng(1).uniform(-1, 1, (80_000, 4))
+	bench = {name: pred_var(d, points) for name, d in [("dsd", dsd4), ("omars", omars4)]}
+	print(f"{worst_case(dsd4, model4) / 9:.2f} {worst_case(omars4, model4) / 13:.2f}")   # 1.00 1.00
+	print(f"{bench['dsd'].mean():.2f} {bench['omars'].mean():.2f}")                       # 0.73 0.48
+	print(bool((bench["omars"] <= bench["dsd"] + 1e-9).all()))                            # True
+
 The :ref:`comparison table <DOE-design-comparison-table>` reports the searched :math:`G`, while the
 :ref:`FDS plot <DOE-fds-plot>`, drawn from the sample, ends at the sample's largest value. The
-difference changes no conclusion here: the OMARS design's worst case is the higher of the two
+difference changes no conclusion here: the OMARS design's :math:`G` is the higher of the two
 either way. The :ref:`omnibus comparison <DOE-omnibus-comparison>` searches for its maxima in the
 same way.
 
@@ -566,16 +584,18 @@ at all. Two summaries are useful: the **maximum** :math:`|r|` over all pairs of 
 effects (the quadratics and two-factor interactions, which is where a screening design's
 entanglement lives) is the single tightest confounding anywhere in the design (the worst case you
 would have to defend), while the **mean** :math:`|r|` is the overall level of entanglement. In the
-comparison table, the definitive screening design has a worst-pair value of :math:`0.707` (a
-structural hallmark of DSDs, and a confounding between two of its second-order effects), which the
+comparison table, the definitive screening design has a worst-pair value of :math:`0.707` (for
+this nine-run DSD, between a quadratic and an interaction of two other factors; the value depends on
+the size of the DSD, and is :math:`0.50` for the thirteen-run DSD of the
+:ref:`next page <DOE-omnibus-comparison>`), which the
 thirteen-run OMARS design improves to :math:`0.570`; the mean values, :math:`0.322`
 against :math:`0.307`, are much closer, telling us the extra runs help most with the *worst* pair
 rather than with the average.
 
 It is essential to treat separability and precision as *two* axes, because a design can be
-excellent on one and poor on the other. A one-factor-at-a-time design, for instance, has
-almost no correlation between its effects (good separability) and yet very poor precision
-(its information is spread thinly, giving a low determinant and high prediction variance).
+excellent on one and poor on the other. A two-level factorial with many added centre runs, for
+instance, keeps its main effects and interactions uncorrelated (good separability), yet the centre
+runs add nothing to the information about those effects, so its precision per run is poor.
 Ranking designs on any single number (including a correlation summary) will eventually
 recommend something you would never want to run. Look at both axes.
 
@@ -624,8 +644,10 @@ In the comparison table below, both summaries are reported for the main-effects-
 model. The definitive screening design shows :math:`\text{VIF} = 1.0` throughout: on that model its
 terms are mutually orthogonal. (This is not in tension with the worst-pair :math:`|r| = 0.707`
 quoted above: that correlation involves the two-factor interactions, which this model leaves out.
-Restricted to the main effects and quadratics, the DSD really is orthogonal.) The thirteen-run
-OMARS design carries a maximum VIF of :math:`1.18`
+Restricted to the main effects and quadratics, this nine-run DSD is orthogonal. That belongs to the
+four-factor, nine-run case: the quadratic columns of a larger DSD are correlated with one another,
+as the VIF of the thirteen-run DSD on the :ref:`next page <DOE-omnibus-comparison>` shows.) The
+thirteen-run OMARS design carries a maximum VIF of :math:`1.18`
 and a mean of
 :math:`1.08`, which inflates the worst standard error by only :math:`\sqrt{1.18} \approx 1.09`,
 about nine percent. That is a mild and entirely acceptable price for the residual degrees of freedom
@@ -715,12 +737,14 @@ distribution, :math:`\text{power} = P\!\left(F_{1,\nu} > F_{\text{crit}} \mid \l
 power, for a fixed effect size and significance level.
 
 Two consequences deserve to be stated plainly. First, **power requires residual degrees of
-freedom**: the non-central distribution needs an estimate of :math:`\sigma^2`, and a saturated
+freedom**: the test statistic needs an estimate of :math:`\sigma^2`, and a saturated
 design with :math:`\nu = 0` supplies none. This is exactly why the definitive screening design's
 power entries in the comparison table below are marked "n/a": with nine runs and nine terms in the
-main-effects-and-quadratic model it has nothing left over to estimate the noise, so no test can be
-run at all. The four extra runs of the thirteen-run OMARS design supply :math:`\nu = 4`, and with
-them the ability to test.
+main-effects-and-quadratic model it has nothing left over to estimate the noise, so no :math:`t`-
+or :math:`F`-test against a residual variance can be run. Only the methods that assume effect
+sparsity, such as :ref:`Lenth's method <DOE-lenth-method>`, remain. The four extra runs of the
+thirteen-run OMARS design supply :math:`\nu = 4`, and with them a residual variance to test
+against.
 
 Second, power is always quoted *for a stated effect size and* :math:`\alpha`. The table's values
 assume an effect of one noise standard deviation (:math:`\delta = \sigma`) at :math:`\alpha = 0.05`.
@@ -792,18 +816,32 @@ four-factor main-effects-and-quadratic model.
         - 0
         - 2
 
-No design wins every row, which is the entire point. The thirteen-run OMARS design is better on
-average coefficient variance, average prediction, both correlation summaries, and is the only one
-of the two
-that can estimate interactions or test anything at all; the nine-run DSD holds a higher
-D-efficiency and a lower worst-case prediction variance :math:`G`. Read the D-efficiency and the
-per-run figures with care, though: as the dilemma table showed, these quantities shift with the
-number of runs, so a head-to-head on :math:`D` across a nine-run DSD and a thirteen-run OMARS design
-is not a
-like-for-like comparison. The reading that carries weight leans on the quantities that carry real
-meaning here,
-separability (:math:`|r|`, VIF), prediction (:math:`I`, :math:`G`), and the ability to test at all
-(residual degrees of freedom), and lets the purpose of the study break the ties.
+No design is best in every row. The rows are of two kinds, which answer different questions. The
+per-run rows (the D-efficiency, and :math:`I` and :math:`G` as scaled prediction variances) divide
+out the run count: they show how well each design uses one run, and give the thirteen-run OMARS
+design no credit for its four extra runs. The raw rows (:math:`A`, the residual degrees of freedom
+and the power) include the run count: they show what each design delivers at the bench.
+
+Per run, the nine-run DSD has the higher D-efficiency and the lower :math:`G`, and the thirteen-run
+OMARS design the lower :math:`I`. On :math:`A` multiplied by the run count the two are nearly equal,
+:math:`33.0` against :math:`32.7`, so the difference in the :math:`A` row is almost entirely the run
+count.
+
+At the bench, the thirteen-run OMARS design has the lower summed coefficient variance :math:`A`
+and the lower average prediction variance (:math:`0.48\,\sigma^2` against :math:`0.73\,\sigma^2`),
+the same maximum prediction variance (:math:`1.00\,\sigma^2`), and is the only one of the two that
+leaves residual degrees of freedom for a :math:`t`- or :math:`F`-test and estimates interactions. It
+costs four more runs. The separability rows do not depend on this scaling: the thirteen-run OMARS
+design is lower on both :math:`|r|` summaries, the nine-run DSD on both VIF summaries.
+
+.. code-block:: python
+
+	for design in (dsd4, omars4):      # A, and A multiplied by the run count
+	    X = np.column_stack([np.ones(len(design)), design, design**2])
+	    A = np.trace(np.linalg.inv(X.T @ X))
+	    print(f"{A:.2f} {len(design) * A:.1f}")
+	# 3.67 33.0
+	# 2.52 32.7
 
 Read this for the method, not for a verdict on the design types. The rows rank these two particular
 designs on one model; they do not say that an OMARS design is in general better or worse than a

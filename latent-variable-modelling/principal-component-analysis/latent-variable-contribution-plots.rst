@@ -20,7 +20,7 @@ For SPE = :math:`\sqrt{\mathbf{e}'_{i}\mathbf{e}_{i}}`, where :math:`\mathbf{e}'
 .. math::
 	\begin{bmatrix}(x_{i,1} - \hat{x}_{i,1}) & (x_{i,2} - \hat{x}_{i,2}) & \ldots & (x_{i,k} - \hat{x}_{i,k}) &  \ldots & (x_{i,K} - \hat{x}_{i,K})\end{bmatrix}
 
-The SPE contributions are usually shown as the square of the values in brackets, accounting for the sign, as in :math:`e_{i,k} = (x_{i,k} - \hat{x}_{i,k})`, and then plot each bar: :math:`\text{sign}(e_{i,k}) \times e^2_{i,k}`. The squared values are more realistic indicators of the contributions, while the sign information might be informative in some cases.
+These are the signed residuals, :math:`e_{i,k} = (x_{i,k} - \hat{x}_{i,k})`, and they are what ``spe_contributions`` in ``process_improve`` returns. Their squares add up to the square of the SPE. Some software packages plot each bar as :math:`\text{sign}(e_{i,k}) \times e^2_{i,k}` instead: the squared values are the shares of :math:`\text{SPE}^2` from each variable, and the sign shows whether the variable was above or below the model's prediction.
 
 The other point to mention here is that contributions are calculated *from* one point *to* another point. Most often, the *from* point is the model center or the model plane. So for SPE, the contributions are *from* the model plane *to* the :math:`i^\text{th}` observation off the model plane. The score contributions are *from* the model center *to* the observation's projection on the (hyper)plane.
 

@@ -45,7 +45,7 @@ In the example below there were :math:`A=6` components, and :math:`K=14` and :ma
 	:width: 900px
 	:align: center
 
-In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and ``Press`` variables are all related to conversion, the |y| variable. This does not imply a cause and effect relationships, rather it just shows they are strongly correlated.
+In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and ``Press`` variables are all related to conversion, the |y| variable. This does not imply cause and effect. A coefficient shows how the model's prediction of conversion changes with that variable when the other variables are held fixed. With correlated |X|-variables it can differ in size, and even in sign, from the simple correlation between that variable and conversion: ``Tin`` has the largest coefficient in the plot, yet its simple correlation with conversion is the weakest of these eight variables.
 
 .. The coefficient plots from PLS-DA models (:ref:`supervised classification <LVM-supervised-classification-PLSDA>`) can be particularly informative if there are many components. It shows which variables in |X| are important in discriminating (predicting) the particular class. To see this, one plots the coefficients from the relevant class column in :math:`\beta`.
 

@@ -31,7 +31,7 @@ If one or more experiments have missing :math:`y` values, you can still estimate
 
 .. _kg-least-squares-model:
 
-The above discussion illustrates clearly our preference for using the least squares model: whether the experimental design was executed accurately or not: the least squares model always works, whereas the :ref:`short cut tools <DOE-two-level-factorials>` developed for perfectly executed experiments will fail.
+The above discussion illustrates clearly our preference for using the least squares model: whether the experimental design was executed accurately or not: the least squares model still works, as long as the runs available can support the terms in the model, whereas the :ref:`short cut tools <DOE-two-level-factorials>` developed for perfectly executed experiments will fail.
 
 
 .. _DOE-handling-constraints:
@@ -54,7 +54,7 @@ A simple bioreactor example for 2 factors is shown: at high temperatures and hig
 	:alt:	../figures/doe/two-factors-with-constraint.svg
 	:width: 900px
 
-Unfortunately, these 5 runs do not form an orthogonal (independent) :math:`\mathbf{X}` matrix anymore. We have lost orthogonality. We have also reduced the space (or volume when we have 3 or more factors) spanned by the factorial design.
+Unfortunately, the columns of :math:`\mathbf{X}` for these 5 runs are no longer orthogonal, so the coefficient estimates are correlated. We have lost orthogonality. We have also reduced the space (or volume when we have 3 or more factors) spanned by the factorial design.
 
 It is easy to find experiments that obey the constraints for 2-factor cases: run them on the corner points. But for 3 or more factors the constraints form planes that cut through a cube. We then use :ref:`optimal designs <DOE-optimal-designs>` to determine where to place our experiments. A D-optimal design works well for constraint-handling because it places the experiments, within the constraints, so that the model's coefficients are estimated as precisely as possible, jointly. It does this by maximizing the determinant of :math:`\mathbf{X}^T\mathbf{X}`, which is why it is called D-optimal.
 

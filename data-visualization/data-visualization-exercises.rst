@@ -54,7 +54,7 @@ Exercises
 
 	.. Final exam, 2013
 
-	Why is the principle of minimizing "data ink" so important in an effective visualization? Give a scientific or engineering example of why this is important.
+	Why is the principle of maximizing the data-ink ratio (removing ink that carries no data) so important in an effective visualization? Give a scientific or engineering example of why this is important.
 
 .. admonition:: Solution
 
@@ -63,17 +63,16 @@ Exercises
 
 .. admonition:: Question
 
-	Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: histogram; visualization>` are.
+	Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: histogram; visualization>` are. The histogram is introduced in the :doc:`next chapter <../univariate-review/histograms-and-probability-distributions>`.
 
 .. admonition:: Solution
 
-	The solution is taken directly from: https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/
+	*	A histogram shows the distribution of one quantitative variable; a bar chart compares a value across categories.
+	*	The horizontal axis of a histogram is a numeric scale divided into bins, so the order of its bars is fixed. The category axis of a bar chart has no numeric scale, and its bars may be reordered.
+	*	The bars of a histogram touch, because the bins cover the scale without gaps; an empty bin shows as a bar of zero height. The bars of a bar chart are separated by spaces.
+	*	The bins of a histogram need not have the same width, in which case the area of a bar, not its height, represents the count or the percentage. The bars of a bar chart have the same width, and the length of a bar represents the value.
 
-	*	Histograms are used to show distributions of variables while bar charts are used to compare variables.
-	*	Histograms plot quantitative data with ranges of the data grouped into bins or intervals while bar charts plot categorical data.
-	*	Bars can be reordered in bar charts but not in histograms.
-	*	There are no spaces between the bars of a histogram since there are no gaps between the bins. An exception would occur if there were no values in a given bin but in that case the value is zero rather than a space. On the other hand, there are spaces between the variables of a bar chart.
-	*	The bars of bar charts typically have the same width. The widths of the bars in a histogram need not be the same as long as the total area is one hundred percent if percents are used or the total count if counts are used. Therefore, values in bar charts are given by the length of the bar while values in histograms are given by areas.
+	Further reading: Naomi Robbins, `A histogram is not a bar chart <https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`_, *Forbes*, 4 January 2012.
 
 
 .. admonition:: Question
@@ -86,7 +85,7 @@ Exercises
 
 	.. _economist-question:
 
-	The following graphics were shown in the print issue of *The Economist* in the 28 November 2009 issue, page 85. The article attempts to argue that there are enough similarities between Japan's stagnant economic experience in the 1990's (known as "Japan's Lost Decade"), and the current experience in the "rich world" western countries to give their policymakers pause for concern. You can `read the full article here <https://www.economist.com/node/14973163?story_id=14973163>`_. What problems do you notice with the graphics?
+	The following graphics were shown in the print issue of *The Economist* in the 28 November 2009 issue, page 85. The article attempts to argue that there are enough similarities between Japan's stagnant economic experience in the 1990s (known as "Japan's Lost Decade"), and the current experience in the "rich world" western countries to give their policymakers pause for concern. You can `read the full article here <https://www.economist.com/node/14973163?story_id=14973163>`_. What problems do you notice with the graphics?
 
 	.. image:: ../figures/visualization/economist-figure-story-id-14973163.png
 		:align: center
@@ -96,10 +95,10 @@ Exercises
 
 	There are several problems with this graphical comparison, but the main concerns are with showing time trends as bar plots, and the alignment of the time trends.
 
-	- The purpose of the plot is to show the similarities between Japan in the 1990's to the current trends (2000's) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in this case.
+	- The purpose of the plot is to show the similarities between Japan in the 1990s to the current trends (2000s) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in this case.
 	- The data are time-based: a bar-plot is a poor choice to show time-based trends.
-	- Notice the symmetry above and below the zero line: in colours: "light blue + grey = dark blue", i.e. "General government balance + Net capital inflow = Private financial balance". Given this constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea which 2 of the 3 would be most relevant.
-	- The data for Japan from the 1990's should be shown on the same plot for USA and Britain for the 2000's, since that was the purpose - to show a comparison between Japan's experience and the USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each of Japan, Britain and USA for "General government balance". Then have a second plot, similar to the first, showing the "Private financial balance".
+	- Notice the symmetry above and below the zero line: the three balances add up to zero in every year (private financial balance + general government balance + net capital inflow = 0). Given this constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea which 2 of the 3 would be most relevant.
+	- The data for Japan from the 1990s should be shown on the same plot for USA and Britain for the 2000s, since that was the purpose - to show a comparison between Japan's experience and the USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each of Japan, Britain and USA for "General government balance". Then have a second plot, similar to the first, showing the "Private financial balance".
 
 	Minor problems are:
 
@@ -125,7 +124,7 @@ Exercises
 		:align: center
 		:scale: 60
 
-	Some people have suggested using a scatter plot - I never thought of that, but it works. It shows a straight line relationship between interest rate and the monthly payment. I suppose the advantage of that plot is that you can see (a) the relationship is linear, which it should be, and (b) you can visually *interpolate* the monthly payment given any interest rate between 2 and 5%.
+	A scatter plot of the monthly payment against the interest rate also works. Over this range the points lie close to a straight line, although the payment formula is curved: each extra percentage point costs a little more than the one before. The advantage of that plot is that you can visually *interpolate* the monthly payment for any interest rate between 2.25 and 5.25%.
 
 	A key point though: the mortgage amount and the amortization period must be shown with the plot or table. The cost of the house and the downpayment are actually irrelevant. You are paying interest on the mortgage amount, where :math:`\text{mortgage amount} = \text{cost of the house} + \text{mortgage insurance} - \text{downpayment}`. The table or the plot will change if either of those two variables change. Your monthly payment is higher for shorter amortization periods, and for larger mortgage amounts.
 
@@ -157,11 +156,17 @@ Exercises
 		fig = px.scatter_matrix(food, dimensions=food.columns[1:6])
 		fig.show()
 
+		# The correlation of Hardness with each of the other 4 variables
+		r = food.iloc[:, 1:6].corr()["Hardness"].drop("Hardness")
+		print(", ".join(f"{name}: {value:.2f}"
+		                for name, value in r.items()))
+		# Oil: -0.10, Density: 0.11, Crispy: 0.41, Fracture: -0.37
+
 	Plotly plots each variable against itself on the diagonal, giving a straight
 	line. The figure above instead puts the distribution of each variable
 	there, and adds a regression line to each scatter plot.
 
-	From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) shows the linear regression between the two variables. The lower-triangular part of the plot is a 90 degree rotation of the upper-triangular part. Some software packages will just draw either the upper or lower part.
+	From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) shows the linear regression between the two variables. Each panel below the diagonal shows the same pair of variables as its partner above the diagonal, with the two axes swapped (a mirror image about the diagonal). Some software packages will just draw either the upper or lower part.
 
 	From these plots we quickly gain an insight into the data:
 
@@ -172,7 +177,7 @@ Exercises
 		*	There is a negative correlation between density and crispiness (consistent with the prior relationships with ``Oil``): less dense pastries (e.g. more air in them) are crispier.
 		*	There is a positive correlation between ``Density`` and ``Fracture``. As described in the dataset file, ``Fracture`` is the angle by which the pastry can be bent, before it breaks; more dense pastries have a higher fracture angle.
 		*	Similarly, a very strong negative correlation between ``Crispy`` and ``Fracture``, indicating the expected effect that very crispy pastries have a low fracture angle.
-		*	The pastry's hardness seems to be uncorrelated to all the other 4 variables.
+		*	The pastry's hardness is uncorrelated with ``Oil`` and ``Density``. Harder pastries tend to be crispier (:math:`r = 0.41`) and to have a lower fracture angle (:math:`r = -0.37`); these two relationships are weaker than those among the other 4 variables, as the correlations printed by the code show.
 
 
 .. admonition:: Question
@@ -218,7 +223,7 @@ Exercises
 
 			- Much less website traffic on Saturdays and Sundays, especially Sunday which has less spread than Saturday.
 			- Visits increase during the weekday, peaking on Wednesday and then dropping down by Friday.
-			- All week days seem to have about the same level of spread, except Friday, which is more variable.
+			- All week days have about the same level of spread.
 			- This is a website of academic interest, so these trends are expected.
 
 	#.	A time-series plot of the data shows increased visits in September and October, and declining visits in November and December. This coincides with the phases of the academic term. A plot of the total number of visits within each month will show this effect clearly. The lowest number of visits were recorded in late June and July.
@@ -228,9 +233,10 @@ Exercises
 			:align: center
 			:scale: 26
 
-	The best way to draw the time-series plot is to use proper time-based labelling on the x-axis:
-	convert the column to a real date with ``pd.to_datetime`` and plot against that. The code below
-	draws the plot both ways, against the sequence order and against a date axis:
+		A better plot uses time-based labelling on the x-axis, as in the
+		:ref:`time-series section <visualization_time_series>`: convert the column to a real date
+		with ``pd.to_datetime`` and plot against that. The code below draws the plot both ways,
+		against the sequence order and against a date axis:
 
 		.. code-block:: python
 
@@ -275,7 +281,7 @@ Exercises
 
 	#.	The rate of cellphone usage (expected to be proportional to number of mobile phone antennae) has increased in Colombia, especially since 2002. Likely this is the usual case where the price comes down, leading to greater use. Though some other political or economic change may have taken place in 2002 leading to increased phone use.
 
-		The rate of kidnappings peaked in 2000, at a rate of 8 per 100,000 residents, and has steadily decreased since that peak.
+		The rate of kidnappings peaked in 2000, at a rate of close to 9 per 100,000 residents, and has steadily decreased since that peak.
 
 	#.	A scatter plot.
 
@@ -353,7 +359,7 @@ Exercises
 	#.	*	Oscillations, with a period of roughly 48 to 50 samples (corresponding to 24 hours), show a daily cycle in the temperature.
 		*	All 4 temperatures are correlated (move together).
 		*	There is a break in the correlation around samples 50 to 60 on the front temperatures (maybe a door or window was left open?). Notice that the oscillatory trend still continues within the offset region - just shifted lower.
-		*	A spike up in the room's back left temperature, around sample 135.
+		*	A spike up in the room's back left temperature, around sample 130.
 
 	#.	The above plot was requested to be on one axis, which leads to some clutter in the presentation. Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features would still be observed when the 4 tiny plots are stacked one on top of each other.
 
@@ -383,9 +389,9 @@ Exercises
 
 .. admonition:: Question
 
-	Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset, available from datasets website.
+	Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset.
 
-	#.	Plot a boxplot of the first 100 rows of data to match the figure :ref:`in these notes <visualization_boxplot_example>`
+	#.	Plot a boxplot of the first 100 rows of data to match the figure :ref:`in the box plots section <visualization_boxplot_example>`
 	#.	Explain why the thick center line in the box plot is not symmetrical with the outer edges of the box.
 
 .. admonition:: Solution
@@ -424,25 +430,25 @@ Exercises
 	.. image:: ../figures/visualization/scatterplot-GDP-working-hours.png
 
 	#.	What is the plot's author trying to convey with this scatter plot?
-	#.	Do you believe this an effective and complete message (i.e. could you improve it somehow?)
+	#.	Do you believe this is an effective and complete message (i.e. could you improve it somehow?)
 	#.	Is there a causal mechanism at play between the two variables?
 	#.	How would you confirm or disprove the message the plot's author is making?
 
 .. admonition:: Solution
 
-	#.	The message is likely that longer working hours do not translate into greater earnings (measured with GDP) as might be expected. In fact, the opposite holds: longer working hours are correlated with *lower* earnings (we say: "there's a negative correlation between working hours and earnings"). The axes have been scaled to account for purchasing power.
+	#.	The message is that longer working hours go with lower productivity: the output per hour worked (the GDP per hour, on the y-axis) is *lower* where the annual hours worked are higher (we say: "there's a negative correlation between working hours and productivity"). The y-axis has been scaled to account for purchasing power.
 
 	#.	As the original article alludes, there are differences between countries; and given the large number of points on the plot (well over 200) it is safe to assume that there are several points per country, showing the shifts over time. As a result, colour coding, or using different markers to show each country's shift and change over time will provide some additional insight. For example, the line of points stretching from 2200 to 2600 on the x-axis: is that due to one country and in which direction is it moving over time (left or right)?
 
-		Some students rightly pointed out that policy shifts occurred during this period; some countries joined the EU, and that may have led to a change in the plots. So the picture is by no means complete. However, the picture is almost never complete for any data set.
+		Policy shifts occurred during this period; some countries joined the EU, and that may have led to a change in the plots. So the picture is by no means complete. However, the picture is almost never complete for any data set.
 
-	#.	This is a tough one to answer. The data are compelling in their lack of scatter. Usually systems with dubious correlations show a high degree of scatter. As before, colour or shape codes for each country will give a better idea of cause and effect. I suspect this plot shows a strong correlation simply because there are small clusters for each country that are close together, but the negative trend simply comes from a country-to-country difference.
+	#.	This is a tough one to answer. A tight relationship is not evidence of causality: recall the :ref:`white hairs example <visualization_scatter_plots>`. Note also that hours appear on both axes (GDP per hour is GDP per worker divided by hours), so the plot would slope downward even if the output per worker did not depend on the hours worked. As before, colour or shape codes for each country will give a better idea of cause and effect. I suspect this plot shows a strong correlation simply because there are small clusters for each country that are close together, but the negative trend simply comes from a country-to-country difference.
 
-		As emphasized before in this course, the most reliable way to tell causality is by doing an experiment. Here there are no major ethical obligations, however it is unlikely that you would be able to convince companies to enforce short vs long working hours so you can observe productivity. The time before the change also takes effect is likely very long.
+		As emphasized before in this book, the most reliable way to tell causality is by doing an experiment. Here there are no major ethical objections, however it is unlikely that you would be able to convince companies to enforce short vs long working hours so you can observe productivity. The time before the change takes effect is also likely to be very long.
 
 		So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard that people whose work-life balance is better are more productive), but we cannot test it explicitly.
 
-	#.	Also see the prior answer: it would require experiments over a broad range of employment types and regions, using shorter and longer working hours, and measuring the corresponding earnings.
+	#.	Also see the prior answer: it would require experiments over a broad range of employment types and regions, using shorter and longer working hours, and measuring the corresponding output per hour.
 
 .. admonition:: Question
 

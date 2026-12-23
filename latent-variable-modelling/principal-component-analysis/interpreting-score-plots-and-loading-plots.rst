@@ -28,7 +28,9 @@ The first score vector, :math:`\mathbf{t}_1`,explains the greatest variation in 
 
 	*	scatter plots of one score against another score
 
-An important point with PCA is that because the matrix |P| is orthonormal (see the :ref:`later section on PCA properties <LVM-PCA-properties>`), any relationships that were present in |X| are still present in :math:`\mathbf{T}`. We can see this quite easily using the previous equation. Imagine two observations taken from a process at different points in time. It would be quite hard to identify those similar points by looking at the :math:`K` columns of raw data, especially when the two rows are not close to each other. But with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations.
+An important point with PCA is that every row of |X| is multiplied by the same loadings in |P|, so two rows that are similar in |X| have similar scores in :math:`\mathbf{T}`. We can see this quite easily using the previous equation. Imagine two similar observations taken from a process at different points in time. It would be quite hard to identify those similar points by looking at the :math:`K` columns of raw data, especially when the two rows are not close to each other. But with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations.
+
+The converse needs care. Two rows with similar scores are similar only in the part of |X| that the :math:`A` components describe, so check that both also have a small :ref:`SPE <LVM_geometric_predictions>`, their distance off the model plane.
 
 When investigating score plots we look for *clustering*, *outliers*, time-based *patterns*. We can also colour-code our plots to be more informative. Let's take a look at each of these.
 
@@ -49,7 +51,7 @@ It shows how the process was operating in region A, then moved to region B and f
 
 **Outliers**
 
-Outliers are readily detected in a score plot, and using the equation below we can see why. Recall that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is operating at the mean level will be roughtly zero. An observation that is at the mean value for all :math:`K` variables will have a score vector of :math:`\mathbf{t}_i = [0, 0, \ldots, 0]`. An observation where many of the variables have values far from their average level is called a :index:`multivariate outlier <single: multivariate outlier>`. It will have one or more score values that are far from zero, and will show up on the outer edges of the score scatterplots.
+Outliers are readily detected in a score plot, and using the equation below we can see why. Recall that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is operating at the mean level will be roughtly zero. An observation that is at the mean value for all :math:`K` variables will have a score vector of :math:`\mathbf{t}_i = [0, 0, \ldots, 0]`. An observation that is unusual when the variables are considered together is called a :index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single variable. One kind has one or more score values that are far from zero, and will show up on the outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up in the :ref:`SPE <LVM_geometric_predictions>` instead.
 
 Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to cause :math:`t_{i,a}` to be large:
 
@@ -110,7 +112,7 @@ average value.
 
 This gives a more accurate indication of exactly how the low :math:`t_i` value was achieved. Previously we had said that pastry 33 was denser than the other pastries, and had a higher fracture angle; now we can see the relative contributions from each variable more clearly.
 
-In the figure from the FCC process (in the :ref:`preceding subsection on clustering <LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the other observations. This indicates problematic process behaviour around that time. Normal process operation is expected to be in the center of the score plot. These outlying observations can be investigated as to why they are unusual by constructing contribution bar plots for a few of the points in cluster C.
+In the figure from the FCC process (in the :ref:`preceding subsection on clustering <LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the other observations. This indicates that the process was operating differently around that time. If the model is built only from normal operation, then normal operation is found around the center of the score plot. These outlying observations can be investigated as to why they are unusual by constructing contribution bar plots for a few of the points in cluster C.
 
 **Time-based or sequence-based trends**
 
@@ -118,7 +120,7 @@ Any strong and consistent time-based or sequence-order trends in the raw data wi
 
 **Colour-coding**
 
-Plotting any two score variables on a scatter plot provides good insight into the relationship between those independent variables. Additional information can be provided by :ref:`colour-coding the points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For example, a binary colour scheme could denote success of failure of each observation.
+Plotting any two score variables on a scatter plot shows how the observations are spread in those two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For example, a binary colour scheme could denote success of failure of each observation.
 
 A continuous 3rd variable can be implied using a varying colour scheme, going from reds to oranges to yellows to greens and then blue, together with an accompanying legend. For example profitability of operation at that point, or some other process variable. A 4th dimension could be inferred by plotting smaller or larger points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>` earlier.
 
@@ -132,7 +134,7 @@ A continuous 3rd variable can be implied using a varying colour scheme, going fr
 
 *	We can *determine exactly why* a point is at the outer edge of a score plot by constructing a contribution plot to see which of the original variables in |X| are most related with a particular score. This provides a more precise indication of exactly why a score is at its given position.
 
-*	Original observations in |X| that are similar to each other will be similar in the score plot, while observations much further apart are dissimilar. This comes from the way the scores are computed: they are found so that span the greatest variance possible. But it is much easier to detect this similarity in an :math:`A`-dimensional space than the original :math:`K`-dimensional space.
+*	Original observations in |X| that are similar to each other will be similar in the score plot, while observations much further apart are dissimilar. This comes from the way the scores are computed: every row is multiplied by the same loadings. Two observations that are close in the score plot are similar in the part of |X| the model describes, provided both have a small SPE. It is much easier to detect this similarity in an :math:`A`-dimensional space than the original :math:`K`-dimensional space.
 
 .. _LVM_interpreting_loadings:
 
@@ -150,7 +152,9 @@ Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; l
 	:width: 750px
 	:align: center
 
-In this system the first component, :math:`\mathbf{p}_1`, is oriented primarily in the :math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for the others. Imagine this were the only component in the model, i.e. it is a one-component model. We would then correctly conclude the other variables measured have little importance or relevance in understanding the total variability in the system. Say these 3 variables represented the quality of our product, and we had been getting complaints about the variability of it. This model indicates we should focus on whatever aspect causes in variance in :math:`x_2`, rather than other variables.
+In this system the first component, :math:`\mathbf{p}_1`, is oriented primarily in the :math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for the others. Imagine this were the only component in the model, i.e. it is a one-component model. Suppose also that these three variables are in the same units and were centered but not scaled. Then :math:`x_2` varies far more than the other two, so most of the total variance in the system is in :math:`x_2`. Say these 3 variables represented the quality of our product, and we had been getting complaints about the variability of it. This model indicates that most of that variability, in these units, is in :math:`x_2`.
+
+With centered and scaled data this cannot be read from a loading. Every variable then has a variance of 1.0, and a variable with a small coefficient in the first loading is one that the first component explains poorly (its :ref:`R2 value <LVM_PCA_R2_values>` is low), not one that varies little.
 
 Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the predominant directions in which the observations vary; the :math:`x_3` variable is only "noise". Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation.
 
@@ -165,8 +169,8 @@ A model of such a system would have a loading vector with roughly equal weight i
 This illustrates two points:
 
 	*	Variables which have little contribution to a direction have almost zero weight in that loading.
-	*	Strongly correlated variables, will have approximately the same weight value when they are positively correlated. In a loadings plot of :math:`p_i` vs :math:`p_j` they will appear near each other, while negatively correlated variables will appear diagonally opposite each other.
-	*	Signs of the loading variables are useful to compare within a direction vector; but these vectors can be rotated by 180° and still have the same interpretation.
+	*	Strongly correlated variables, will have approximately the same weight value when they are positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each other, while negatively correlated variables will appear diagonally opposite each other. This holds for variables far from the origin of the loadings plot, that is, variables which those two components explain well.
+	*	Signs of the loading variables are useful to compare within a direction vector; but a loading vector and its score vector can both be multiplied by :math:`-1` without changing the model or its interpretation.
 
 This is why they are called loadings: they show how the original variables load, (contribute), to creating the component.
 
@@ -178,16 +182,16 @@ Another issue to consider is the case when one has many highly correlated variab
 	:width: 750px
 	:align: center
 
-Notice how the model spreads the weights out evenly over all the correlated variables. Each variable is individually important. The model could well have assigned a weight of 1.0 to one of the variables and 0.0 to the others. This is a common feature in latent variable models: variables which have roughly equal influence on defining a direction are correlated with each other and will have roughly equal numeric weights.
+Notice how the model spreads the weights out evenly over all the correlated variables. Each variable is individually important. A method that selects variables might keep one thermometer and drop the other three. PCA does not: the direction of greatest variance weights the four almost equally. This is a common feature in latent variable models: variables which have roughly equal influence on defining a direction are correlated with each other and will have roughly equal numeric weights.
 
-Finally, one way to locate unimportant variables in the model is by finding which variables have small weights in all components. These variables can generally be removed, as they show no correlation to any of the components or with other variables.
+Finally, a variable with small weights in every one of the :math:`A` components kept is poorly explained by the model: its :ref:`R2 value <LVM_PCA_R2_values>` is low, and it is nearly uncorrelated with the patterns the model describes. Whether to remove it depends on the purpose of the model; first check that a further component does not pick it up.
 
 Interpreting loadings and scores together
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 It is helpful to visualize any two score vectors, e.g. :math:`\mathbf{t}_1` *vs* :math:`\mathbf{t}_2`, in a scatterplot: the :math:`N` points in the scatterplot are the projection of the raw data onto the model plane described by the two loadings vectors, :math:`\mathbf{p}_1` and :math:`\mathbf{p}_2`.
 
-Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading direction is orthogonal and independent of the other direction.
+Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading direction is orthogonal to the other direction.
 
 .. image:: ../../figures/examples/food-texture/pca-on-food-texture-scores-and-loadings.png
 	:alt: Score plot and loading plot of the first two components, side by side
@@ -205,3 +209,15 @@ Use these two plots to characterize what values the 5 measurements would have be
 	* sample 20:
 	* sample 35:
 	* sample 42:
+
+Check your answers against the centered and scaled data, where 0 is the average of a variable and the units are standard deviations. Sample 42 is close to the origin of the score plot, and all five of its measurements are within 0.3 standard deviations of average.
+
+.. code-block:: python
+
+	# Samples 8, 20, 35 and 42 are at positions 7, 19, 34 and 41, counting from zero.
+	print(food_mcuv.iloc[[7, 19, 34, 41]].round(1).to_string())
+	#       Oil  Density  Crispy  Fracture  Hardness
+	# B264  0.2     -0.7    -0.9       0.9      -2.1
+	# B488  1.2     -0.8     1.4      -2.0       0.4
+	# B727 -0.8      0.3     0.3       0.0       2.1
+	# B869 -0.3      0.1     0.3      -0.2      -0.2

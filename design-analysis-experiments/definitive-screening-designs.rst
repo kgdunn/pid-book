@@ -16,8 +16,9 @@ actually matter. Then, on the handful that survive, you run a separate *response
 experiment, a :ref:`central composite <DOE_central_composite_designs>` or Box-Behnken design,
 to model the curvature and find an optimum. The logic is sound, but it has real friction. It
 takes two rounds of experimentation, with the delay and overhead of stopping, analysing, and
-restarting. The screening design is at two levels, so it cannot see curvature at all; you only
-discover whether a factor bends the response in the second phase. And a low-resolution
+restarting. The screening design is at two levels, so even with centre points it can show only that
+curvature is present, not which factor it belongs to; you discover which factor bends the response
+in the second phase. And a low-resolution
 screening design :ref:`aliases <DOE-design-resolution>` main effects with two-factor
 interactions, so a large "main effect" may really be an interaction in disguise.
 
@@ -46,7 +47,7 @@ sign-flipped copy :math:`-\mathbf{C}`, and a row of zeros:
 
 so that every factor is run at all three levels :math:`-1, 0, +1`.
 
-The foldover is what gives the design its remarkable properties, and the reason is worth
+The foldover gives the design its main property, and the reason is worth
 understanding because it returns when we meet OMARS designs. Consider what happens when we
 negate a run, flipping the sign of every factor at once, which is exactly what the
 :math:`-\mathbf{C}` block does. A main effect, being linear in a single factor, reverses sign.
@@ -54,25 +55,30 @@ The intercept, a quadratic :math:`x_i^2`, and a two-factor interaction :math:`x_
 both factors flip together, so the product is unchanged) all stay exactly as they were. So when
 a run is added to its negated copy, every product between a main-effect column and a
 second-order column cancels between the two halves, while the second-order columns reproduce
-themselves identically. The consequences are:
+themselves identically. The design's properties, each with its source, are:
 
-    *   main effects are orthogonal to one another, and estimated as cleanly as in a two-level
-        design;
+    *   from the foldover: main effects are orthogonal to (unaliased with) *every* two-factor
+        interaction and *every* quadratic effect, so a real interaction cannot appear as a main
+        effect;
 
-    *   main effects are orthogonal to (unaliased with) *every* two-factor interaction and
-        *every* quadratic effect, so a real interaction can never masquerade as a main effect;
+    *   from the orthogonal columns of the conference matrix: main effects are orthogonal to one
+        another, as in a two-level design, though each is estimated a little less precisely
+        because three runs sit at its centre level. A foldover of a matrix whose columns are
+        correlated keeps that correlation;
 
-    *   all :math:`k` quadratic effects are estimable, so curvature can be detected in every
-        factor; and
+    *   from the three levels: each factor sits at its centre level in its own pair of foldover
+        runs and in the centre run, so all :math:`k` quadratic effects are estimable and curvature
+        can be detected in every factor; and
 
     *   under effect sparsity (the common assumption that only a few of the many factors actually
         drive the response), a sufficiently large design has a further useful property. A three-factor
-        full quadratic has ten parameters, so the design needs at least ten runs, a count a DSD of
-        five or more factors comfortably provides (the run count is :math:`2k+1` for even :math:`k`
-        and :math:`2k+3` for odd :math:`k`, so a five-factor DSD already has thirteen runs). Meeting
+        full quadratic has ten parameters, so the design needs at least ten runs (the run count is
+        :math:`2k+1` for even :math:`k` and :math:`2k+3` for odd :math:`k`). Meeting
         the run count is necessary but not sufficient: Jones and Nachtsheim (2011) prove the stronger
         result that from six factors upward, restricted to *any* three of the factors, the runs form a
-        design able to fit the full quadratic model in just those three factors. So if only a handful of factors turn out to matter, the same single set of runs
+        design able to fit the full quadratic model in just those three factors. The thirteen-run
+        five-factor DSD is the six-factor design with one column dropped, so it has the property
+        too. So if only a handful of factors turn out to matter, the same single set of runs
         supports a complete response-surface model in them. (A small DSD cannot do this: the
         nine-run, four-factor design used as the running example in
         :ref:`Judging and comparing designs <DOE-judging-and-comparing-designs>` has fewer runs
