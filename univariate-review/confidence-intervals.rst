@@ -3,8 +3,6 @@
 Confidence intervals
 ====================
 
-.. See code in yield-exercise.R for the R source code
-
 .. index:: confidence interval
 
 So far we have calculated point estimates of parameters, called statistics. In the last section in the :math:`t`-distribution we already calculated a confidence interval. In this section we formalize the idea, starting with an example.
@@ -31,7 +29,7 @@ Calculating a confidence interval requires we find a range within which that :ma
 			  \text{LB}                              &\leq&  \mu                                                &\leq& \text{UB}
 		\end{array}
 
-The critical values of :math:`c_t` are ``qt(1 - 0.05/2, df=8) = 2.306004`` when we used the 95% confidence interval (2.5% in each tail). We calculated that LB = 20.0 - 2.92 = 17.1 and that UB = 20.0 + 2.92 = 22.9.
+The critical values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` when we used the 95% confidence interval (2.5% in each tail). We calculated that LB = 20.0 - 2.93 = 17.1 and that UB = 20.0 + 2.93 = 22.9.
 
 Interpreting the confidence interval
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -86,25 +84,7 @@ Interpreting the confidence interval
 			print(f"The {round(conf_level * 100):.0f}"
 			      f"% confidence interval is: ")
 			print(f"[{round(LB, 1)}; {round(UB, 1)}]")
-
-		.. code-block:: r
-
-			# Try varying this value:
-			conf.level <- 0.90
-
-			viscosity <- c(23, 19, 17, 18,
-			               24, 26, 21, 14, 18)
-			n <- length(viscosity)
-			x.avg <- mean(viscosity)
-			x.sd <- sd(viscosity)
-			dof <- n - 1
-			c.t <- qt(p = 1-(1-conf.level)/2,
-			          df = dof)
-			LB <- x.avg - c.t * x.sd / sqrt(n)
-			UB <- x.avg + c.t * x.sd / sqrt(n)
-			paste0('The ', round(conf.level*100, 0),
-			       '% confidence interval is: ')
-			paste0('[', round(LB, 1), '; ', round(UB, 1), ']')
+			# [17.6; 22.4]
 
 ..	TODO: show the confidence ranges, like BHH, p114 (2nd edition)
 
@@ -156,7 +136,7 @@ When the variance is known, the confidence interval is given by :eq:`CI-mean-var
 			  \text{LB}                                  &\leq&  \mu                                                     &\leq& \text{UB}
 		\end{array}
 
-The values of :math:`c_n` are ``qnorm(1 - 0.05/2) = 1.96`` when we happen to use the 95% confidence interval (2.5% in each tail).
+The values of :math:`c_n` are ``norm.ppf(1 - 0.05/2) = 1.96`` when we happen to use the 95% confidence interval (2.5% in each tail).
 
 Case B. Variance is unknown
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -176,7 +156,7 @@ In the more realistic case when the variance is unknown we use the equation :ref
 		  \text{LB}                             &\leq& \mu                                                 &\leq& \text{UB}
 	\end{array}
 
-The values of :math:`c_t` are ``qt(1 - 0.05/2, df=...)`` when we use the 95% confidence interval (2.5% in each tail). This :math:`z`-deviate is distributed according to the :math:`t`-distribution, since we have additional uncertainty when using the standard deviation estimate, :math:`s`, instead of the population standard deviation, :math:`\sigma`.
+The values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=...)`` when we use the 95% confidence interval (2.5% in each tail). This :math:`z`-deviate is distributed according to the :math:`t`-distribution, since we have additional uncertainty when using the standard deviation estimate, :math:`s`, instead of the population standard deviation, :math:`\sigma`.
 
 Comparison
 ^^^^^^^^^^
@@ -185,4 +165,4 @@ If we have the fortunate case where our estimated variance, :math:`s^2`, is equa
 
 This implies the confidence limits are wider for the case when the standard deviation is unknown, leading to more conservative results, reflecting our uncertainty of the standard deviation parameter, :math:`\sigma`.
 
-.. Plot these in R to verify:  plot(seq(0,1,0.01), qt(seq(0,1,0.01), df=2)); lines(seq(0,1,0.01), qnorm(seq(0,1,0.01)))
+.. Plot these to verify, with p = np.linspace(0, 1, 101):  t.ppf(p, df=2) and norm.ppf(p) against p

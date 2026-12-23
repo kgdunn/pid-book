@@ -69,9 +69,6 @@ We review a couple of concepts that you should have seen in a prior statistical 
 	.. literalinclude:: /univariate-review/gists/create-normally-distributed-values.py
 		:language: python
 
-	.. literalinclude:: /univariate-review/gists/create-normally-distributed-values.R
-		:language: r
-
 	This is only one of several statistics that describes your data: if you told your customer that the average density of your liquid product was 1.421 g/L, and nothing further, the customer might assume all lots of the same product have a density of 1.421 g/L. But we know from :ref:`our earlier discussion <univariate-about-variability>` that there will be variation. We need information, in addition to the mean, to quantify the distribution of values: *the spread*.
 
 .. _univariate-variance:
@@ -95,9 +92,6 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. literalinclude:: /univariate-review/gists/create-normally-distributed-values-with-variance-parameter.py
 		:language: python
-
-	.. literalinclude:: /univariate-review/gists/create-normally-distributed-values-with-variance-parameter.R
-		:language: r
 
 	The square root of variance, called the :index:`standard deviation` is a more useful measure of spread: it is easier to visualize on a histogram and has the advantage of being in the same units of measurement as the variable itself.
 
@@ -126,7 +120,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. note::
 
-		The median is the most robust estimator of the sample location: it has a breakdown of 50%, which means that just under 50% of the data need to be replaced with unusual values before the median breaks down as a suitable estimate. The mean on the other hand has a breakdown value of :math:`1/n`, as only one of the data points needs to be unusual to cause the mean to be a poor estimate. To compute the median of a vector ``x``, use ``np.median(x)`` in Python, or the ``median(x)`` function in R.
+		The median is the most robust estimator of the sample location: it has a breakdown of 50%, which means that just under 50% of the data need to be replaced with unusual values before the median breaks down as a suitable estimate. The mean on the other hand has a breakdown value of :math:`1/n`, as only one of the data points needs to be unusual to cause the mean to be a poor estimate. To compute the median of a vector ``x``, use ``np.median(x)``.
 
 
 	Governments will report the median income, rather than the mean, to avoid influencing the value with the few very high earners and the many low earners. The median income per person is a more fair measure of location in this case.
@@ -139,7 +133,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 			\text{mad}\left\{ x_i \right\} = c \cdot \text{median}\left\{ \| x_i - \text{median}\left\{ x_i \right\}  \|  \right\} \qquad\qquad \text{where}\qquad c = 1.4826
 
-	The constant :math:`c` makes the MAD consistent with the standard deviation when the observations :math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like the median, we can replace just under half the data with outliers before the MAD estimate becomes unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale="normal")`` from ``scipy.stats`` in Python, or the ``mad(x)`` function in R.
+	The constant :math:`c` makes the MAD consistent with the standard deviation when the observations :math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like the median, we can replace just under half the data with outliers before the MAD estimate becomes unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale="normal")`` from ``scipy.stats``.
 
 	.. code-block:: python
 
@@ -153,7 +147,8 @@ We review a couple of concepts that you should have seen in a prior statistical 
 		print("Without any outliers:")
 		print(f"Standard deviation = {np.std(x, ddof=1)}")
 		# scale='normal' applies the 1.4826 factor so the
-		# MAD agrees with sd() for normal data.
+		# MAD agrees with the standard deviation for
+		# normal data.
 		print(f"The MAD is         = "
 		      f"{median_abs_deviation(x, scale='normal')}")
 		print("These two should agree mostly.")
@@ -169,29 +164,6 @@ We review a couple of concepts that you should have seen in a prior statistical 
 		print(f"*The MAD is         = "
 		      f"{median_abs_deviation(x, scale='normal')}")
 		print("See how MAD is not affected.")
-
-	.. code-block:: r
-
-		# A vector of 500 normally distributed
-		# random numbers
-
-		x <- rnorm(500)
-
-		paste0('Without any outliers:')
-		paste0('Standard deviation = ', sd(x))
-		paste0('The MAD is         = ', mad(x))
-		print('These two should agree mostly')
-
-		# Run it several times to verify that the
-		# two are similar, when there are no
-		# outliers
-
-		# Now add a huge outlier:
-		x[2] <- 9876
-		paste0('But now add an outlier...')
-		paste0('*Standard deviation = ', sd(x))
-		paste0('*The MAD is         = ', mad(x))
-		paste0('See how MAD is not affected.')
 
 	Enrichment reading: read pages *1 to 8* of "`Tutorial to Robust Statistics <https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_", PJ Rousseeuw, *Journal of Chemometrics*, **5**, 1-20, 1991.
 
