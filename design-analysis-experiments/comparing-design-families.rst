@@ -159,7 +159,8 @@ twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the pra
 and exactly what an efficiency score that normalizes out the number of runs would have hidden.
 
 One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is
-built on an assumption of effect sparsity, not for this saturated eleven-term fit: its design
+built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which
+leaves two residual degrees of freedom: its design
 intent (Jones and Nachtsheim, 2011) is to project onto the few factors that turn out to be active
 and estimate their quadratics cleanly, rather than to test all five quadratics at once on thirteen
 runs. Held to the full model here it is being asked for more than it was built to give; the
@@ -537,7 +538,7 @@ Let the purpose of the experiment set the priorities.
         low, and insist on a few residual degrees of freedom so that you can actually test
         significance. A saturated design with zero residual degrees of freedom fits its own
         data exactly and leaves *nothing* to estimate :math:`\sigma^2` with: no standard
-        errors, no tests, no power. Favour D-optimality here.
+        errors, no :math:`t`- or :math:`F`-tests, no power. Favour D-optimality here.
 
     *   .. _kg-d-for-estimation-i-for-prediction:
 
@@ -552,9 +553,10 @@ Let the purpose of the experiment set the priorities.
 Two rules of thumb close the loop. First, use **D for estimation and I for prediction**;
 they frequently disagree, so choose by what you will actually do with the model. Second,
 **compare D-efficiency only between designs of the same number of runs**: across
-different run counts it favours the smaller design, so judge larger-versus-smaller on
-the quantities that carry real units: average coefficient variance, prediction variance, power,
-and the number of residual degrees of freedom.
+different run counts it gives the larger design no credit for its extra runs, so a small design
+can score as high as a large one that estimates and predicts more precisely. Judge
+larger-versus-smaller on the quantities that carry real units: average coefficient variance,
+prediction variance, power, and the number of residual degrees of freedom.
 
 Read the whole comparison as an illustration of the process, not as a ranking of the design
 families. The table orders these particular designs on one model and one region; it is not a claim

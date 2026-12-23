@@ -103,7 +103,7 @@ subject to constraints.** Some examples of the kinds of problem it solves:
         decrease the variance of the parameters. A D-optimal augmentation finds the extra
         run(s) that most increase :math:`\det\left(\mathbf{X}^T\mathbf{X}\right)`.
 
-The general procedure is always the same:
+The classical procedure is:
 
     #.  The user specifies the **model** (which is to say, the parameters to be estimated).
 
@@ -120,6 +120,8 @@ The general procedure is always the same:
 
         An algorithm selects that many runs from the candidate set so as to optimize the
         chosen criterion.
+
+The coordinate-exchange algorithm, described below, needs no candidate set and skips the second step.
 
 There are two things to notice. First, the user must specify the model. This feels like an
 extra burden, but it is no different from a factorial or a central composite design, where
@@ -202,8 +204,11 @@ entry :math:`M_{jk}` is the dot product of model columns :math:`j` and :math:`k`
         design exercises that term. Bigger means more information about that coefficient;
 
     *   the **off-diagonal** :math:`M_{jk}` measures how *entangled* terms :math:`j` and
-        :math:`k` are. Zero means the two effects are orthogonal and are estimated independently;
-        a large value means their estimates are correlated and their variances inflate.
+        :math:`k` are. A column that is orthogonal to every other column (zeros along its row
+        of :math:`\mathbf{M}`, apart from the diagonal) is estimated independently of the rest. A
+        single zero :math:`M_{jk}` is not enough: the correlation between two estimates is read
+        from :math:`\mathbf{M}^{-1}`, not from :math:`\mathbf{M}`. Large off-diagonal values mean
+        the estimates are correlated and their variances inflate.
 
 If a design is fully orthogonal, :math:`\mathbf{M}` is diagonal and every coefficient is estimated
 on its own with variance :math:`\sigma^2 / M_{jj}`. If two columns are linearly dependent (one
@@ -377,9 +382,9 @@ candidate set, so a coarse grid caps the quality of the result: had we offered i
 and on a finer grid it has many more points
 to sift through. Coordinate-exchange carries no candidate set; it slides each coordinate along its
 continuous range, so it can place a run anywhere, including at points no grid would have listed.
-That freedom is what makes it the natural choice for constrained regions and for many factors, and
-the price, more criterion evaluations per move, is exactly what the determinant-update shortcut is
-there to absorb.
+That freedom is what makes it the natural choice for constrained regions and for many factors. It
+needs a one-dimensional search for each coordinate, and the determinant-update shortcut keeps each
+of those evaluations cheap.
 
 **Readings**
 
@@ -450,7 +455,7 @@ sensible thing.
 
 A D-optimal design is not unique: several different run allocations can share the same maximum
 :math:`\det(\mathbf{M})`. The table above is one such optimum; your own solver, or a different random
-start for the coordinate-exchange search, may return a different allocation of the ten runs that is
+start of the search, may return a different allocation of the ten runs that is
 equally D-optimal.
 
 .. figure:: ../figures/doe/constrained-d-optimal-region.png
@@ -628,8 +633,9 @@ coding at all, so the I-optimality comparison is unaffected too.
 Only the comparison of two designs is free of the coding; a D-efficiency read on its own is not.
 The D-efficiency :math:`100\,\det(\mathbf{M})^{1/p}/N` scores a design against an ideal one whose
 information matrix is :math:`N\mathbf{I}`: every column orthogonal to the others, each with a sum of
-squares of :math:`N`. Continuous factors coded :math:`-1` and :math:`+1` meet that standard, but none
-of the three codings above does for a categorical factor. In the four-run example, one run at each
+squares of :math:`N`. Two-level factors coded :math:`-1` and :math:`+1` meet that standard; a
+three-level factor, a quadratic term and a categorical factor in any of the three codings above do
+not. In the four-run example, one run at each
 level is the best that four runs can do, yet its D-efficiency is 25 under reference coding and 50
 under effects coding.
 

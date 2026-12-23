@@ -39,11 +39,14 @@ The **first phase** is usually *screening*. Screening designs are used when deve
 
 		Main effects will be aliased with two-factor interactions, but this is a preliminary investigation to isolate the important effects.
 
+	-	When curvature or interactions are expected among a few active factors, a :ref:`definitive screening design <DOE-definitive-screening-designs>` or an :ref:`OMARS design <DOE-omars-designs>` is an alternative: it screens at three levels and keeps the main effects unaliased with the two-factor interactions, for more runs.
+
 The **second phase** is to add *sequential experiments* to the previous experiments.
 
 	-	Use the concept of foldover: switching the sign of the factor of interest to learn more about a single factor, or switch all signs to increase the design's resolution.
 	-	If you had a prior screening experiment, use the concept of projectivity in the important factors to limit the number of additional experiments required.
 	-	Move to quarter and half-fractions of higher resolution, to better understand the main effects and 2-factor interactions.
+	-	Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones already made.
 
 The **third phase** is to start *optimizing* by exploring the response surface using the important variables discovered in the prior phases.
 
@@ -51,9 +54,10 @@ The **third phase** is to start *optimizing* by exploring the response surface u
 	-	.. _kg-phase-optimize:
 
 		Once you reach the optimum, then second order effects and curvature must be added to assess the direction of the optimum.
+	-	If the first phase used a definitive screening or OMARS design, its runs may already support a second-order model in the active factors.
 
 The **fourth phase** is to *maintain the process optimum* using the concepts of evolutionary operation (EVOP).
 
 	-	.. _kg-phase-maintain:
 
-		An EVOP program should always be in place on a process, because raw materials change, fouling and catalyst deactivation take place, and other slow moving disturbances have an effect. You should be always hunting for the process optimum.
+		Where the process allows small deliberate changes, an EVOP program helps to track the optimum as raw materials change, as fouling and catalyst deactivation take place, and as other slow moving disturbances have an effect.

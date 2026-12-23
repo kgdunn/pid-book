@@ -107,9 +107,12 @@ and the special-cubic model adds the three-ingredient blends,
 	    + \sum_{i<j<k} \beta_{ijk} x_i x_j x_k + \varepsilon.
 
 None of these has an intercept or a pure quadratic term. The linear coefficient :math:`\beta_i`
-is the response at the pure component :math:`x_i = 1`; a positive :math:`\beta_{ij}` means the two
-ingredients blend synergistically (the blend beats the average of the pure components), and a
-negative one means they work against each other. These readings hold in the Scheffe form: rewriting
+is the response at the pure component :math:`x_i = 1`; a positive :math:`\beta_{ij}` means a blend
+of the two ingredients gives a response above the linear-blending value
+:math:`\beta_i x_i + \beta_j x_j` (synergistic blending), and a negative one a response below it (antagonistic blending). The
+departure is :math:`\beta_{ij} x_i x_j`, largest at the 50:50 blend, where it equals
+:math:`\beta_{ij}/4`. Whether a response above or below linear blending is wanted depends on the
+response. These readings hold in the Scheffe form: rewriting
 the model through the mixture constraint gives the same fitted surface with different coefficients.
 
 .. _kg-simplex-lattice-design:
