@@ -283,12 +283,13 @@ Skip this and the citation button keeps showing a stale revision.
 
 ## Cutting a release (Zenodo DOI archiving)
 
-Releases are deliberate: not every merge to `main` warrants one, and they are
-never created automatically. **After a PR with substantive changes merges to
-`main`, ask whether to cut a release.** If the answer is no, do nothing.
+Releases come about every 3 to 4 months, and they are never created
+automatically. **Do not ask about a release after a merge; the maintainer says
+when.**
 
 The tag has to be pushed by the maintainer, because a Claude-on-the-web session's
-git proxy accepts only the working branch. So prepare and hand over:
+git proxy accepts only the working branch. So when the maintainer asks for a
+release, prepare and hand over:
 
 1. Confirm `main` is up to date with `origin/main`.
 2. Write the release notes to a file; they become the Release body, so summarise
