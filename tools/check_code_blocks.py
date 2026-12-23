@@ -607,8 +607,8 @@ def run_block(block: Block, namespace: dict, *, strict_output: bool = False) -> 
     if failures and block.marker != "allow-warnings":
         detail = "warnings attributed to the book's code:\n  " + "\n  ".join(failures)
         return Outcome(block, "failed", detail, buffer.getvalue(), elapsed, notices)
-    mismatches = output_mismatches(block.source, buffer.getvalue()) if block.kind == "code-block" else []
-    unprinted = unprinted_results(block.source) if block.kind == "code-block" else []
+    mismatches = output_mismatches(source, buffer.getvalue())
+    unprinted = unprinted_results(source)
     problems = []
     if mismatches:
         problems.append("expected output not found in what the block printed:\n  " + "\n  ".join(mismatches))

@@ -1,7 +1,15 @@
 """The echoed-output check: where an echo may sit, what counts as a result, and a zero's sign as noise."""
 
+from pathlib import Path
+
 import pytest
-from check_code_blocks import expected_output_lines, output_mismatches, unprinted_results
+from check_code_blocks import (
+    Block,
+    expected_output_lines,
+    output_mismatches,
+    run_block,
+    unprinted_results,
+)
 
 
 @pytest.mark.parametrize(
@@ -71,3 +79,21 @@ def test_a_result_that_no_print_produces_is_reported(source: str) -> None:
 )
 def test_other_comments_are_left_alone(source: str) -> None:
     assert unprinted_results(source) == []
+
+
+@pytest.mark.parametrize(
+    ("script", "problem"),
+    [
+        ("print(1 + 1)  # 3\n", "expected output not found"),
+        ("total = 1 + 1  # 2\n", "no print produces"),
+    ],
+)
+def test_an_included_script_is_held_to_the_same_rules(
+    tmp_path: Path, script: str, problem: str
+) -> None:
+    include = tmp_path / "script.py"
+    include.write_text(script, encoding="utf-8")
+    block = Block(path=tmp_path / "page.rst", line=1, kind="literalinclude", include=include)
+    outcome = run_block(block, {}, strict_output=True)
+    assert outcome.status == "failed"
+    assert problem in outcome.detail
