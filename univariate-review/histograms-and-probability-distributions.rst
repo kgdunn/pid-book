@@ -31,9 +31,6 @@ Histograms make sense for :index:`categorical variables <single: categorical var
 .. literalinclude:: /univariate-review/gists/histogram-normal-distribution.py
 	:language: python
 
-.. literalinclude:: /univariate-review/gists/histogram-normal-distribution.R
-	:language: r
-
 Try creating a fictitious histogram for each of the following situations:
 
 -	The grades for a class for a really easy test.
@@ -109,7 +106,3 @@ A :index:`relative frequency`, also called :index:`density`, is sometimes prefer
 
 .. literalinclude:: /univariate-review/gists/histogram-area.py
 	:language: python
-
-
-.. literalinclude:: /univariate-review/gists/histogram-area.R
-	:language: r
