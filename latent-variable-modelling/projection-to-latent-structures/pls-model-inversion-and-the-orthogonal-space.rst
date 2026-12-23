@@ -146,7 +146,8 @@ it, that is interesting. The null space has dimension 1, which is the model sayi
 *the* answer but one point on a line of answers. Two score directions, one target: the target fixes
 one of them and leaves the other free. Anything we do along that free direction changes the recipe
 while leaving the prediction exactly where it was. That free direction is the *null space*, and its
-dimension is the number of components minus the rank of the response, here :math:`2 - 1 = 1`.
+dimension is the number of components minus the rank of the :math:`y`-loadings, here
+:math:`2 - 1 = 1`.
 
 We can walk along it by passing coordinates along its basis. Stepping one unit either way:
 
@@ -303,7 +304,9 @@ The line has to run somewhere, and its direction is not arbitrary. It is fixed e
 :math:`y`-loadings, the two numbers that convert scores into a predicted taste.
 
 Start from how the model predicts. For a two-component model the prediction is a weighted sum of the two
-scores, with the :math:`y`-loadings :math:`q_1` and :math:`q_2` as the weights:
+scores, with the :math:`y`-loadings :math:`q_1` and :math:`q_2` as the weights (with one response,
+:math:`q_a` is the single entry of the vector written :math:`\mathbf{c}_a` in the
+:ref:`section on the algorithm <LVM_PLS_calculation>`):
 
 .. math::
 
@@ -337,10 +340,10 @@ The constant cancels, leaving
 
 	q_1 \Delta t_1 + q_2 \Delta t_2 = 0
 	\qquad \text{or} \qquad
-	\mathbf{q}^T \Delta \mathbf{t} = 0
+	\mathbf{q}' \Delta \mathbf{t} = 0
 
 Any step along the line is therefore perpendicular to the vector :math:`\mathbf{q} = (q_1, q_2)`.
-That vector has a meaning: since :math:`\hat{y} = \mathbf{q}^T \mathbf{t}`, it is the gradient of
+That vector has a meaning: since :math:`\hat{y} = \mathbf{q}' \mathbf{t}`, it is the gradient of
 the prediction, the direction in the score plot along which the predicted taste changes fastest.
 Moving at right angles to a gradient is what keeps a quantity constant. It is like walking a path on
 a hill where you stay at exactly the same elevation (the output value) while your latitude and
@@ -383,19 +386,19 @@ We can confirm both the slope and the perpendicularity from the fitted model.
 The particular solution the inversion returns is the shortest one, and the same picture shows where it
 comes from. Split any candidate :math:`\boldsymbol{\tau}` into a part along :math:`\mathbf{q}` and a
 part perpendicular to it. The perpendicular part contributes nothing to the prediction, since
-:math:`\hat{y} = \mathbf{q}^T \boldsymbol{\tau}` ignores it, but it does add to the length of
+:math:`\hat{y} = \mathbf{q}' \boldsymbol{\tau}` ignores it, but it does add to the length of
 :math:`\boldsymbol{\tau}`. The shortest solution therefore carries no perpendicular part at all, which
 is to say it lies along :math:`\mathbf{q}`. Writing it as
 :math:`\boldsymbol{\tau} = c\, \mathbf{q}` and requiring
-:math:`\mathbf{q}^T \boldsymbol{\tau} = y_\text{des}` gives
-:math:`c\, \mathbf{q}^T \mathbf{q} = y_\text{des}`, so that
+:math:`\mathbf{q}' \boldsymbol{\tau} = y_\text{des}` gives
+:math:`c\, \mathbf{q}' \mathbf{q} = y_\text{des}`, so that
 
 .. math::
 
-	\boldsymbol{\tau}_\text{DI} = \frac{y_\text{des}\, \mathbf{q}}{\mathbf{q}^T \mathbf{q}}
+	\boldsymbol{\tau}_\text{DI} = \frac{y_\text{des}\, \mathbf{q}}{\mathbf{q}' \mathbf{q}}
 
 Geometrically that is the point where a perpendicular dropped from the origin meets the line. Here
-:math:`\mathbf{q}^T \mathbf{q} = 0.367` and :math:`y_\text{des} = -0.17`, which gives
+:math:`\mathbf{q}' \mathbf{q} = 0.367` and :math:`y_\text{des} = -0.17`, which gives
 :math:`\boldsymbol{\tau}_\text{DI} = (-0.253, 0.121)`. It points opposite to :math:`\mathbf{q}` because
 the requested taste of 20.9 sits below the training average of 23.7.
 
@@ -668,24 +671,26 @@ the weight is therefore the part of the variation that travelled with the score 
 taste.
 
 That difference is simpler to write down than it looks. For every PLS component the weight and its own
-loading satisfy :math:`\mathbf{w}_a^T \mathbf{p}_a = 1`:
+loading satisfy :math:`\mathbf{w}'_a \mathbf{p}_a = 1`:
 
 .. math::
 
-	\mathbf{w}_a^T \mathbf{p}_a
-	  = \mathbf{w}_a^T \left( \frac{\mathbf{X}^T \mathbf{t}_a}{\mathbf{t}_a^T \mathbf{t}_a} \right)
-	  = \frac{\left(\mathbf{X} \mathbf{w}_a\right)^T \mathbf{t}_a}{\mathbf{t}_a^T \mathbf{t}_a}
-	  = \frac{\mathbf{t}_a^T \mathbf{t}_a}{\mathbf{t}_a^T \mathbf{t}_a}
+	\mathbf{w}'_a \mathbf{p}_a
+	  = \mathbf{w}'_a \left( \frac{\mathbf{X}'_a \mathbf{t}_a}{\mathbf{t}'_a \mathbf{t}_a} \right)
+	  = \frac{\left(\mathbf{X}_a \mathbf{w}_a\right)' \mathbf{t}_a}{\mathbf{t}'_a \mathbf{t}_a}
+	  = \frac{\mathbf{t}'_a \mathbf{t}_a}{\mathbf{t}'_a \mathbf{t}_a}
 	  = 1
 
+where :math:`\mathbf{X}_a` is the matrix deflated :math:`a-1` times, as in the
+:ref:`algorithm <LVM_PLS_calculation>`, so that :math:`\mathbf{t}_a = \mathbf{X}_a \mathbf{w}_a`.
 Taking away from the loading the part
 of it that lies along the weight therefore leaves a plain subtraction, and what is left is exactly
 perpendicular to the weight:
 
 .. math::
 
-	\left(\mathbf{p}_1 - \mathbf{w}_1\right)^T \mathbf{w}_1
-	  = \mathbf{p}_1^T \mathbf{w}_1 - \mathbf{w}_1^T \mathbf{w}_1 = 1 - 1 = 0
+	\left(\mathbf{p}_1 - \mathbf{w}_1\right)' \mathbf{w}_1
+	  = \mathbf{p}'_1 \mathbf{w}_1 - \mathbf{w}'_1 \mathbf{w}_1 = 1 - 1 = 0
 
 That perpendicular difference is the orthogonal direction. The orthogonal direction is simply the
 amount by which the first PLS loading misses the first PLS weight. For these cheeses the difference is
@@ -779,8 +784,8 @@ is one |X| here, not two blocks of data side by side:
 .. math::
 
 	\begin{aligned}
-	\mathbf{X} &= \underbrace{\mathbf{t}_\text{p} \mathbf{p}_\text{p}^T}_{\text{predictive}}
-	  \,+\, \underbrace{\mathbf{T}_\text{o} \mathbf{P}_\text{o}^T}_{Y\text{-orthogonal}}
+	\mathbf{X} &= \underbrace{\mathbf{t}_\text{p} \mathbf{p}'_\text{p}}_{\text{predictive}}
+	  \,+\, \underbrace{\mathbf{T}_\text{o} \mathbf{P}'_\text{o}}_{Y\text{-orthogonal}}
 	  \,+\, \underbrace{\mathbf{E}}_{\text{residual}} \\
 	\mathbf{y} &= q_\text{p}\, \mathbf{t}_\text{p} + \mathbf{f}
 	\end{aligned}
@@ -794,7 +799,7 @@ then the predictive score from what is left, which is what lets it absorb all of
 
 	\begin{aligned}
 	\mathbf{t}_\text{o} &= \mathbf{X}\, \mathbf{w}_\text{o} \\
-	\mathbf{t}_\text{p} &= \left(\mathbf{X} - \mathbf{t}_\text{o} \mathbf{p}_\text{o}^T\right)
+	\mathbf{t}_\text{p} &= \left(\mathbf{X} - \mathbf{t}_\text{o} \mathbf{p}'_\text{o}\right)
 	  \mathbf{w}_\text{p} \\
 	\hat{\mathbf{y}} &= q_\text{p}\, \mathbf{t}_\text{p}
 	\end{aligned}
@@ -804,9 +809,9 @@ Substituting this cheese model's coefficients, with |X| centred and scaled:
 .. math::
 
 	\begin{aligned}
-	\mathbf{t}_\text{o} &= \mathbf{X}\, (0.808,\ -0.590,\ 0.008)^T \\
-	\mathbf{t}_\text{p} &= \left(\mathbf{X} - \mathbf{t}_\text{o} \mathbf{p}_\text{o}^T\right)
-	  (0.474,\ 0.657,\ 0.586)^T \\
+	\mathbf{t}_\text{o} &= \mathbf{X}\, (0.808,\ -0.590,\ 0.008)' \\
+	\mathbf{t}_\text{p} &= \left(\mathbf{X} - \mathbf{t}_\text{o} \mathbf{p}'_\text{o}\right)
+	  (0.474,\ 0.657,\ 0.586)' \\
 	\hat{\mathbf{y}} &= 0.571\, \mathbf{t}_\text{p}
 	\end{aligned}
 
@@ -826,21 +831,21 @@ interpretability O-PLS was built to deliver.
 .. _LVM-PLS-opls-construction:
 
 The zero in the table is exact rather than merely small, and it holds by algebra rather than by fitting.
-The predictive weight is read straight off the response, :math:`\mathbf{w}_\text{p} = \mathbf{X}^T
-\mathbf{y}` scaled to unit length, so each entry is the covariance between one input and taste (Trygg
-and Wold, 2002); that direction is settled first and never revised. The subtraction that produced
-:math:`\mathbf{w}_\text{o}` already makes it perpendicular to :math:`\mathbf{w}_\text{p}`, and the zero
+The predictive weight is read straight off the response, :math:`\mathbf{w}_\text{p} = \mathbf{X}'
+\mathbf{y}` scaled to unit length, so each entry is proportional to the covariance between one input and
+taste (Trygg and Wold, 2002); that direction is settled first and never revised. The subtraction that
+produced :math:`\mathbf{w}_\text{o}` already makes it perpendicular to :math:`\mathbf{w}_\text{p}`, and the zero
 correlation then follows in one line:
 
 .. math::
 
-	\mathbf{t}_\text{o}^T \mathbf{y} = \left(\mathbf{X} \mathbf{w}_\text{o}\right)^T \mathbf{y}
-	  = \mathbf{w}_\text{o}^T \left(\mathbf{X}^T \mathbf{y}\right)
-	  = \left\|\mathbf{X}^T \mathbf{y}\right\| \, \mathbf{w}_\text{o}^T \mathbf{w}_\text{p} = 0
+	\mathbf{t}'_\text{o} \mathbf{y} = \left(\mathbf{X} \mathbf{w}_\text{o}\right)' \mathbf{y}
+	  = \mathbf{w}'_\text{o} \left(\mathbf{X}' \mathbf{y}\right)
+	  = \left\|\mathbf{X}' \mathbf{y}\right\| \, \mathbf{w}'_\text{o} \mathbf{w}_\text{p} = 0
 
 Perpendicular in the space of the inputs therefore means uncorrelated with the response in the space of
 the observations. The argument survives the removal step: what is taken out of |X| changes
-:math:`\mathbf{X}^T\mathbf{y}` by :math:`\mathbf{p}_\text{o}(\mathbf{t}_\text{o}^T \mathbf{y})`, which
+:math:`\mathbf{X}'\mathbf{y}` by :math:`\mathbf{p}_\text{o}(\mathbf{t}'_\text{o} \mathbf{y})`, which
 the line above makes zero, so the same reasoning applies at every further orthogonal component.
 
 That difference between the two models is visible in the :math:`y`-loadings. PLS spread the response
@@ -1176,7 +1181,9 @@ properties give a solvent with a chosen :math:`\log P` and solubility.
 	# {'logP': 0.5, 'Solubility': 0.0}
 
 Two things change with two responses. First, the target now pins down two score directions instead of
-one, so the null space has dimension :math:`A - \text{rank}(\mathbf{Y})`. Here that is
+one, so the null space has dimension :math:`A - \text{rank}(\mathbf{Q})`, where the columns of
+:math:`\mathbf{Q}` hold the :math:`y`-loadings; that rank equals :math:`\text{rank}(\mathbf{Y})` when the
+model has at least as many components as independent responses. Here that is
 :math:`3 - 2 = 1`: a line of solvent designs, all giving the same :math:`\log P` and solubility. With
 only two components the null space would collapse to a single point, because both score directions would
 be fixed by the two targets. Second, the O-PLS route does not carry over. O-PLS separates a single

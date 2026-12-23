@@ -62,7 +62,7 @@ What that means is that once we have settled on a direction for the second compo
 
 	* The scores (distances), collected in the vector called :math:`\mathbf{t}_2`, are found by taking a perpendicular projection from each observation onto the :math:`\mathbf{p}_2` vector.
 
-Notice that the |p1| and :math:`\mathbf{p}_2` vectors jointly define a plane. This plane is the *latent variable model* with two components. With one component the latent variable model is just a line, with two components, the model is a plane, and with 3 or more components, the model is defined by a hyperplane. We will use the letter :math:`a` to identify the number of components. The PCA model is said to have :math:`A` components, or :math:`A` latent variables, where :math:`a = 1, 2, 3, \ldots A`.
+Notice that the |p1| and :math:`\mathbf{p}_2` vectors jointly define a plane. This plane is the *latent variable model* with two components. With one component the latent variable model is just a line, with two components, the model is a plane, and with 3 or more components, the model is a higher-dimensional plane, loosely called a hyperplane. We will use the letter :math:`a` to index the components: :math:`a = 1, 2, 3, \ldots A`, where :math:`A` is the number of components, or latent variables, in the PCA model.
 
 This hyperplane is really just the best approximation we can make of the original data. The perpendicular distance from each point onto the plane is called the *residual distance* or *residual error*. So what a principal component model does is break down our raw data into two parts:
 
