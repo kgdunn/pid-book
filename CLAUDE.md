@@ -203,9 +203,12 @@ The contract, which any new or edited code must satisfy:
   the library defines (for instance `SpecificationWarning`), that points at the
   book's own line fails the block. When the library renames something, the book
   moves with it; do not paper over the warning.
-- **Echoed results are checked, and a mismatch fails.** A comment right after a
-  `print(...)` that repeats its output (`# [0.255, 0.367, ...]`) is compared with
-  what the block printed. Every `make check-code…` target and CI run with
+- **Echoed results are checked, and a mismatch fails.** A comment that repeats the
+  output of a `print(...)` (`# [0.255, 0.367, ...]`), on the print's own line or on
+  the lines right after it, is compared with what the block printed. A result in a
+  comment that no `print` produces (`norm.pdf(0)  # 0.3989`, or an array under a bare
+  expression) fails too: a script prints nothing there, so no run could check the
+  number. Every `make check-code…` target and CI run with
   `--strict-output`, so a number that stops reproducing fails the chapter even
   though the code still runs, and a per-chapter or per-file run is as trustworthy
   as the full one; invoking `tools/check_code_blocks.py` directly without the flag
