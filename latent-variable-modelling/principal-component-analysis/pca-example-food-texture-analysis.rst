@@ -126,6 +126,6 @@ The second loading vector is shown as a bar plot:
 	:width: 750px
 	:align: center
 
-This direction is aligned mainly with the hardness variable: all other variables have a small coefficient in :math:`\mathbf{p}_2`. A high :math:`t_2` value is straightforward to interpret: it would imply the pastry has a high value on the hardness scale. Also, this component explains an additional 26% of the variability in the dataset.
+This direction is aligned mainly with the hardness variable (0.80). Oil (-0.37) and density (+0.36) have smaller coefficients in :math:`\mathbf{p}_2`, of opposite sign, and crispiness and fracture have the smallest. A high :math:`t_2` value implies mainly that the pastry has a high value on the hardness scale and, to a lesser degree, that it is dense with little oil. Also, this component explains an additional 26% of the variability in the dataset.
 
 The second component is uncorrelated with the first, as every pair of components in a PCA model is. In these pastries the variation in hardness is mostly unrelated to the oil, density, crispiness and fracture pattern described by :math:`\mathbf{p}_1`. Whether hardness can be changed without changing those other properties is a question about cause, which these data :ref:`cannot answer <LVM_non_causal_data>`; a designed experiment can.

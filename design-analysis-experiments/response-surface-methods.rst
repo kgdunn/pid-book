@@ -257,13 +257,13 @@ As before we take a step in the direction of steepest ascent of :math:`b_T` unit
 
 .. math::
 
-	\frac{\Delta x_S}{\Delta x_T} &= \frac{-39}{13} \\
-	\Delta x_S &= \frac{-39}{13} \times 1\\
-	\Delta x_{S, \text{actual}} &= \frac{-39}{13} \times 1 \times 0.4 /2 = -0.6\,\text{g/L}\\
+	\frac{\Delta x_S}{\Delta x_T} &= \frac{-39.25}{13.25} \\
+	\Delta x_S &= \frac{-39.25}{13.25} \times 1 = -2.96\\
+	\Delta x_{S, \text{actual}} &= -2.96 \times 0.4 /2 = -0.59\,\text{g/L}\\
 	\Delta x_{T, \text{actual}} &= 4\,\text{K}\\
 
 *	:math:`T_{12} = T_6 + \Delta x_{T, \text{actual}}` = 335 + 4 = 339K
-*	:math:`S_{12} = S_6 + \Delta x_{S, \text{actual}}` = 1.97 - 0.6 = 1.37 g/L
+*	:math:`S_{12} = S_6 + \Delta x_{S, \text{actual}}` = 1.97 - 0.59 = 1.38 g/L
 
 We determine that at run 12 the profit is :math:`y_{12}` = $ 716. But our previous factorial had a profit value of $725 on one of the corners. Now it could be that we have a noisy system; after all, the difference between $716 and $725 is not too much, but there is a relatively large difference in profit between the other points in the factorial.
 
@@ -345,7 +345,7 @@ The four response values were :math:`y_{13} = 720`, :math:`y_{14} = 699`, :math:
 
 :factorial:`rsm-central-composite`, the designed-experiments app, opens these nine runs with their results, and fits this model to them.
 
-The linear terms are close to those from the factorial alone, and the interaction term is unchanged, because the axial and center runs all have :math:`x_T x_S = 0`. The curvature in substrate concentration, :math:`b_{SS} = -12.2`, is large compared with the other effects, and it is what prevented the linear model from projecting out to point 12. The curvature in temperature, :math:`b_{TT} = -4.2`, is smaller, and its 95% confidence interval just includes zero.
+The linear terms are close to those from the factorial alone, and the interaction term is unchanged, because the axial and center runs all have :math:`x_T x_S = 0`. The curvature in substrate concentration, :math:`b_{SS} = -12.2`, is about nine times its standard error and three times the curvature in temperature, and it is what prevented the linear model from projecting out to point 12. The curvature in temperature, :math:`b_{TT} = -4.2`, is smaller, and its 95% confidence interval just includes zero.
 
 The two pure quadratic coefficients sum to :math:`-16.4`, close to the :math:`-17.75` that the
 factorial-minus-centre difference estimated before the axial runs were made.
@@ -369,6 +369,10 @@ factorial-minus-centre difference estimated before the axial runs were made.
 	quad_sum = rsm_fit.params["I(T ** 2)"] + rsm_fit.params["I(S ** 2)"]
 	print(f"{rsm_ccd['profit'][:4].mean() - 688:.2f}, {quad_sum:.3f}")
 	# -17.75, -16.375
+
+	# The two curvature coefficients, each divided by its standard error.
+	print(rsm_fit.tvalues[["I(T ** 2)", "I(S ** 2)"]].round(1).tolist())
+	# [-3.1, -9.0]
 
 **Checking that the fitted surface stands out from its noise**
 

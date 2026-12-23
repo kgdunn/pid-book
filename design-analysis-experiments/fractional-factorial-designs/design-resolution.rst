@@ -71,7 +71,8 @@ You can use the following table to visualize the trade-off between design resolu
 	:align: center
 
 With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off
-for up to 50 factors.
+for up to 50 factors in 64 or 128 runs. From 256 runs up, a cell with 12 factors or more shows ``?``,
+because the minimum-aberration generators for it are not stored.
 
 .. _DOE-trade-off-table-in-code:
 

@@ -448,9 +448,21 @@ The heredity option changes the result here.
 	                       quadratic_heredity="strong", interaction_heredity="strong")
 	print(strict.active_quadratics, strict.active_interactions)   # ['feed_rate^2'] []
 
+	# The feed-rate quadratic in the one-step fit of the full model: its p-value, then the
+	# correlation of its column with the hold-temperature quadratic's.
+	import statsmodels.api as sm
+	one_step = sm.OLS(plan["log_titer_adj"].to_numpy(),
+	                  np.column_stack([np.ones(len(C)), C, second_order])).fit()
+	print(f"{one_step.pvalues[8]:.2f} "
+	      f"{np.corrcoef(second_order[:, 0], second_order[:, 3])[0, 1]:.2f}")   # 0.79 0.66
+
 Strong heredity admits a second-order term only if its parent main effects are active. Only the
 feed rate qualifies, so it offers the feed-rate quadratic alone, and discards the hold-temperature
-quadratic and both hold-temperature interactions. The hold temperature's
+quadratic and both hold-temperature interactions. The search then declares the feed-rate
+quadratic active, although the one-step fit gives it no support (*p* = 0.79): its column is
+correlated at 0.66 with the hold-temperature quadratic's, so it takes up part of that curvature.
+
+The hold temperature's
 optimum lies near the centre of its range, so its linear effect is small and the rule discards the
 terms that locate the optimum. Goos et al. (2026) report the opposite case, in which the search
 without heredity admitted an interaction the process engineers judged spurious, so the
@@ -663,15 +675,15 @@ verdict.
 How close the study came to the true process
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Each setting's distance from the true optimum, as a percentage of the current recipe, then the
+Each setting's distance from the true optimum in its own units, and the titer's, then the
 fit set against the best second-order approximation of the undisturbed process:
 
 .. code-block:: python
 
 	rec, opt, gap = decode(x_rec), decode(best.x), truth(x_rec) + best.fun
-	print({n: f"{100 * (rec[n] - opt[n]) / current[n]:+.1f}%" for n in names},
-	      f"titer {100 * gap / truth(np.zeros(4)):+.1f}%")
-	# {'hold_temp': '+3.7%', 'shift_day': '-22.7%', 'pH': '+0.0%', 'feed_rate': '+0.0%'} titer -11.3%
+	print({n: f"{rec[n] - opt[n]:+.2f}" for n in names},
+	      f"titer {gap:+.2f} g/L, {100 * gap / -best.fun:+.1f}% of the best")
+	# {'hold_temp': '+1.11', 'shift_day': '-0.62', 'pH': '+0.00', 'feed_rate': '+0.00'} titer -0.84 g/L, -8.9% of the best
 
 	full = [("m", j) for j in range(4)] + [("q", j) for j in range(4)]
 	full += [("i", pair) for pair in itertools.combinations(range(4), 2)]
@@ -689,7 +701,8 @@ fit set against the best second-order approximation of the undisturbed process:
 	print(f"{share(x_rec):.0%} {share(opt_true.x):.0%}")   # of the gain available
 	# 58% 52%
 
-Feed rate and pH are exact; the titer ends 11.3% short of the best. All ten real terms get the
+Feed rate and pH are exact, the hold is 1.11 °C too warm and the downshift 0.62 day too early; the
+titer ends 0.84 g/L short of the best, 8.9%. All ten real terms get the
 right sign, and the five whose intervals exclude zero in the effects figure are all real, so the
 study declared nothing the process does not have. The miss that moves the recipe is the
 downshift-day curvature, estimated at an eighth of its size, which sends the downshift to the edge

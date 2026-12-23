@@ -73,7 +73,8 @@ themselves identically. The design's properties, each with its source, are:
     *   under effect sparsity (the common assumption that only a few of the many factors actually
         drive the response), a sufficiently large design has a further useful property. A three-factor
         full quadratic has ten parameters, so the design needs at least ten runs (the run count is
-        :math:`2k+1` for even :math:`k` and :math:`2k+3` for odd :math:`k`). Meeting
+        :math:`2k+1` for even :math:`k` and :math:`2k+3` for odd :math:`k`, where a conference
+        matrix of the order needed exists; 22 factors, for example, take 49 runs and not 45). Meeting
         the run count is necessary but not sufficient: Jones and Nachtsheim (2011) prove the stronger
         result that from six factors upward, restricted to *any* three of the factors, the runs form a
         design able to fit the full quadratic model in just those three factors. The thirteen-run
@@ -101,6 +102,9 @@ A worked DSD: generating and reading the design
 
 It helps to see a DSD as a concrete table of runs. The ``process_improve`` package builds one
 from a list of factors: ask for the ``"dsd"`` design type and you get back the coded run matrix.
+For fewer than six factors the package returns the thirteen-run design with columns left out,
+unless a smaller ``budget`` is given: ``budget=9`` returns the nine-run DSD for three or four
+factors.
 Here we take six continuous factors, :math:`A` through :math:`F`. Six factors give
 :math:`2k + 1 = 13` runs; the centre run is part of the construction, so no extra centre points
 are requested. `Factorial <https://factori.al/>`__, the designed-experiments app, generates a DSD

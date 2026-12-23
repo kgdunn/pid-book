@@ -80,6 +80,7 @@ The PCR compares the width of the specifications, :math:`\text{USL} - \text{LSL}
 	fig, pcr, oos = plot_capability(process_mean, sigma=10)
 	fig.show()
 	print(f"PCR = {pcr:.2f}, out of spec = {100 * oos:.1f}%")
+	# PCR = 0.50, out of spec = 13.4%
 
 .. image:: ../figures/monitoring/explain-PCR-half.png
 	:align: center
@@ -103,6 +104,7 @@ Contrast this to the case where PCR = 2.0 for the same system. To achieve that l
 	fig, pcr, oos = plot_capability(process_mean, sigma=2.5)
 	fig.show()
 	print(f"PCR = {pcr:.2f}, out of spec = {100 * oos:.4f}%")
+	# PCR = 2.00, out of spec = 0.0000%
 
 .. image:: ../figures/monitoring/explain-PCR-two.png
 	:align: center

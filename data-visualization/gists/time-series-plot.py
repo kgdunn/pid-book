@@ -8,10 +8,10 @@ pd.options.plotting.backend = "plotly"
 waste = pd.read_csv("https://openmv.net/file/ammonia.csv")
 
 # Give the x-axis real time units rather than raw integer indices.
-# The CSV ships without a timestamp; attach an hourly index that
-# starts at the beginning of 2010 so the time axis is meaningful.
+# The CSV ships without a timestamp. The readings are 6 hours apart,
+# so attach a 6-hourly index; the start of 2010 is an arbitrary choice.
 waste.index = pd.date_range(
-    start="2010-01-01", periods=len(waste), freq="h"
+    start="2010-01-01", periods=len(waste), freq="6h"
 )
 
 # A clean line plot of the raw signal, with month/year tick labels.
@@ -26,7 +26,7 @@ fig.update_layout(
 fig.update_xaxes(tickformat="%b %Y")
 fig.show()
 
-# Overlay a 5-day rolling mean to separate signal from noise.
+# Overlay a 5-day rolling mean (20 readings) to separate signal from noise.
 rolling = waste["Ammonia"].rolling("5D", center=True).mean()
 fig = go.Figure()
 fig.add_trace(go.Scatter(x=waste.index, y=waste["Ammonia"], name="Ammonia"))

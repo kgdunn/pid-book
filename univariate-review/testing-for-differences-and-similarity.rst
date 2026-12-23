@@ -226,7 +226,7 @@ Discuss whether these experiments would lead to :index:`independent data <single
 
 		 This confounding with all these other, potential factors means that we will not be able to determine whether material B caused a true difference, or whether it was due to the other conditions.
 
-		-	It is certainly expensive and impractical to randomize the runs in this case. :index:`Randomization` would mean we randomly run the 16 tests, with the A and B chosen in random order, e.g. ``A B A B A A B B A A B B B A B A``. This particular randomization sequence would require changing the dispenser 9 times.
+		-	It is certainly expensive and impractical to randomize the runs in this case. :index:`Randomization` would mean we randomly run the 16 tests, with the A and B chosen in random order, e.g. ``A B A B A A B B A A B B B A B A``. This particular randomization sequence would require changing the dispenser 10 times.
 
 		-	One suboptimal sequence of running the system is ``A A A A B B B B A A A A B B B B``. This requires changing the dispenser 4 times (one extra change to get the system back to material A). We run each (``A A A A B B B B``) sequence on two different weekends, changing the operating staff between the two groups of 8 runs, making sure the sample analysis follows the usual protocols: so  we reduce the chance of confounding the results.
 

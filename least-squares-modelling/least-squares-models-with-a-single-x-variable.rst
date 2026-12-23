@@ -85,7 +85,15 @@ The least squares problem can be posed as an :index:`unconstrained optimization`
 		\min_{\displaystyle b_0, b_1} f(b_0, b_1) &= \sum_{i=1}^{n}{(e_i)^2} \\
 												  &= \sum_{i=1}^{n}{\left(y_i - b_0 - b_1 x_i\right)^2}
 
-Returning to our example of the gas cylinder. In this case we know that :math:`\beta_0 = 0` from theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect :math:`b_1 \approx \beta_1 = \dfrac{nR}{V} = \dfrac{(14.1 \text{~mol})(8.314 \text{~J/(mol.K)})}{20 \times 10^{-3} \text{m}^3} = 5.861 \text{~kPa/K}`. So construct equally spaced points of :math:`5.0 \leq b_1 \leq 6.5`, set :math:`b_0 = 0`. Then calculate the objective function using the :math:`(x_i, y_i)` data points recorded earlier using :eq:`define-2-LS-optimization`.
+Returning to our example of the gas cylinder. In this case we know that :math:`\beta_0 = 0` from theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect :math:`b_1 \approx \beta_1 = \dfrac{nR}{V} = \dfrac{(14.1 \text{~mol})(8.314 \text{~J/(mol.K)})}{20 \times 10^{-3} \text{m}^3} = 5.861 \text{~kPa/K}`. So construct equally spaced points of :math:`5.3 \leq b_1 \leq 6.4`, set :math:`b_0 = 0`. Then calculate the objective function using the :math:`(x_i, y_i)` data points recorded earlier using :eq:`define-2-LS-optimization`.
+
+.. code-block:: python
+
+	# temp and pres are the cylinder readings entered earlier.
+	b1_grid = np.arange(5.30, 6.40, 0.02)
+	objective = [np.sum((pres - b1 * temp) ** 2) for b1 in b1_grid]
+	print(f"{b1_grid[np.argmin(objective)]:.2f}")
+	# 5.84
 
 .. image:: ../figures/least-squares/cylinder-case-study-objective.png
 	:align: left
@@ -93,7 +101,7 @@ Returning to our example of the gas cylinder. In this case we know that :math:`\
 	:width: 900px
 	:alt: Least squares objective function values from a grid search over the slope coefficient
 
-We find our best estimate for :math:`b_1` roughly at 5.88, the minimum of our grid search, which is very close to the theoretically expected value of 5.86 kPa/K.
+We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid search, which is close to the theoretically expected value of 5.86 kPa/K.
 
 For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the objective function values at all points on the grid. The least squares objective function is shaped like a bowl for these cases, and a unique minimum will be found as long as there is variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex optimization; least squares>`.
 

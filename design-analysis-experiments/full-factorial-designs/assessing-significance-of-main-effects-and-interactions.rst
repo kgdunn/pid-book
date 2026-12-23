@@ -271,14 +271,14 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 
 		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual degrees of freedom. Two of them come from the spread of the three center runs and estimate the noise variance. The third is the difference between the average of the center runs and the average of the eight factorial runs, which is a check for curvature. The model's residual variance, :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`, pools all three, so it estimates the noise variance only when there is no curvature; with curvature it is larger than the noise variance. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
 
-Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. For example,
+Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. They also need the degrees of freedom of that standard error, because the critical :math:`t`-value depends on them. For example,
 
 	.. math::
 
 		\text{Temperature coefficient}, b_T &= 11.5 \pm 0.707\\
 		\text{Catalyst coefficient}, b_K &= 1.1 \pm 0.707
 
-Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \times 0.707 \leq \beta_T \leq 11.5 + c_t \times 0.707`, it is clear that at the 95% confidence level, the above representation shows the temperature effect is significant, while the catalyst effect is not (:math:`c_t \approx 2`).
+Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \times 0.707 \leq \beta_T \leq 11.5 + c_t \times 0.707`, it is clear that at the 95% confidence level, the above representation shows the temperature effect is significant, while the catalyst effect is not. This holds for any number of degrees of freedom: :math:`c_t` is 3.18 with the 3 degrees of freedom of the design above, and it falls towards 1.96 only when there are many (2.31 with 8, 2.00 with 60).
 
 Refitting the model after removing nonsignificant effects
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

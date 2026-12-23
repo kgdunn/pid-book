@@ -47,6 +47,15 @@ set:
 	    f"{avg_absolute_error_test:.3f}, "
 	    f"std. dev. = {std_error_test:.3f}"
 	)
+	# Testing-data: average absolute error = 1.716, std. dev. = 1.847
+
+	# The standard deviation subtracts the average residual, so print
+	# the average too, and the root mean square error, which does not
+	# subtract it. Last, the standard deviation of the building-data
+	# residuals, for comparison.
+	rms_error_test = np.sqrt(np.mean(errors_test ** 2))
+	print(f"{errors_test.mean():.2f}, {rms_error_test:.2f}, {errors_build.std():.2f}")
+	# -0.78, 2.01, 2.92
 
 	# Inspect the residuals in time order; any
 	# drift or pattern is a sign that the model
@@ -60,6 +69,11 @@ If the testing-data error is much larger than the building-data error, or if the
 series shows an obvious drift, then the model has not generalized: there is structure in the data
 that is not captured by ``InvTemp3`` alone. The remedy is to add more explanatory variables, which
 is the topic of the :ref:`section on multiple linear regression <LS_multiple_X_MLR>`.
+
+Here the testing-data error is no larger than the building-data error: the root mean square error
+of the testing residuals is 2.01 kPa, against a standard deviation of 2.92 kPa for the building
+residuals. The testing residuals are offset, though: their average is :math:`-0.78` kPa, so the
+model over-predicts on the later rows.
 
 The assumption of normally distributed errors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -124,7 +138,7 @@ The group of outliers were due to 10 observations of a certain class of vehicle 
 
 	\begin{array}{rcccl}
 		\text{Before}: \qquad & b_1 = -0.173 & \qquad -0.255 \leq \beta_1 \leq -0.0898 &\qquad S_E = \text{\$} 9789\\
-		\text{After}:  \qquad & b_1 = -0.155 & \qquad -0.230 \leq \beta_1 \leq -0.0807 &\qquad S_E = \text{\$} 8655
+		\text{After}:  \qquad & b_1 = -0.155 & \qquad -0.229 \leq \beta_1 \leq -0.0807 &\qquad S_E = \text{\$} 8655
 	\end{array}
 
 The slope coefficient (*interpretation*: each extra mile on the odometer reduces the sale price on average by 15 to 17 cents) has a tighter confidence interval after removing those unusual observations.
@@ -289,24 +303,26 @@ model:
 	u = np.cumsum(rng.normal(size=n_steps))
 	w = np.cumsum(rng.normal(size=n_steps))
 
-	# Regressing one walk on the other: R2 = 0.585 and
-	# a slope p-value around 1e-20, yet the two series
+	# Regressing one walk on the other gives a high R2 and
+	# a very small slope p-value, yet the two series
 	# are independent by construction. The Durbin-Watson
-	# statistic of 0.10 (far below 2) warns that the
-	# residuals are strongly autocorrelated.
+	# statistic, far below 2, warns that the residuals
+	# are strongly autocorrelated. Printed: R2, the
+	# slope's p-value, the Durbin-Watson statistic.
 	walks = sm.OLS(w, sm.add_constant(u)).fit()
-	print(walks.rsquared, walks.pvalues[1])
-	print(sm.stats.durbin_watson(walks.resid))
+	dw_walks = sm.stats.durbin_watson(walks.resid)
+	print(f"{walks.rsquared:.3f} {walks.pvalues[1]:.0e} {dw_walks:.2f}")
+	# 0.585 2e-20 0.10
 
 	# The differenced series recover the fresh noise
 	# added at each step, so the independence assumption
-	# holds for them. The apparent relationship is gone:
-	# R2 = 0.0003 and a slope p-value of 0.87, with a
-	# Durbin-Watson statistic near 2.
+	# holds for them. The apparent relationship is gone,
+	# and the Durbin-Watson statistic is close to 2.
 	diffs = sm.OLS(np.diff(w),
 	               sm.add_constant(np.diff(u))).fit()
-	print(diffs.rsquared, diffs.pvalues[1])
-	print(sm.stats.durbin_watson(diffs.resid))
+	dw_diffs = sm.stats.durbin_watson(diffs.resid)
+	print(f"{diffs.rsquared:.4f} {diffs.pvalues[1]:.2f} {dw_diffs:.2f}")
+	# 0.0003 0.87 2.26
 
 The p-value from the first regression is not interpretable: its derivation assumed independent
 errors, and the Durbin-Watson statistic shows that assumption fails here. Differencing the series

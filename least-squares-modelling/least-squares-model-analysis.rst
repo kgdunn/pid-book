@@ -433,6 +433,12 @@ Both effects can be shown together by simulating from a single model,
 	            x=0.04, y=0.96, align="left", showarrow=False,
 	            row=row, col=col,
 	        )
+	        # R2, the standard error and the slope of this panel:
+	        print(f"{sim.rsquared:.2f} {se_sim:.1f} {sim.params[1]:.2f}")
+	# 0.97 1.0 0.97
+	# 0.90 1.0 1.00
+	# 0.90 2.0 1.00
+	# 0.60 2.0 0.96
 
 	fig.update_xaxes(title_text="x", row=2)
 	fig.update_yaxes(title_text="y [kg]", col=1)
@@ -448,7 +454,8 @@ Both effects can be shown together by simulating from a single model,
 
 	Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the
 	realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom
-	row, and the two shaded panels report the same :math:`R^2` of 0.90.
+	row, and the two shaded panels, top right and bottom left, report the same :math:`R^2` of
+	0.90.
 
 There are three comparisons to make in the figure:
 
@@ -462,10 +469,10 @@ There are three comparisons to make in the figure:
 	to 0.60 on the right. This is the comparison in which :math:`R^2` moves for the reason
 	usually attached to it.
 
--	**Across the two shaded panels**, :math:`R^2` is 0.90 in both, and the prediction error in
-	one is twice that in the other: :math:`S_E` = 1.0 kg against 2.0 kg.
+-	**Across the two shaded panels**, top right and bottom left, :math:`R^2` is 0.90 in both, and
+	the prediction error in one is twice that in the other: :math:`S_E` = 1.0 kg against 2.0 kg.
 
-The slope is recovered in all four panels, between 0.97 and 1.00 kg per unit of |x|. The quantity
+The slope is recovered in all four panels, between 0.96 and 1.00 kg per unit of |x|. The quantity
 to report when the purpose is to learn about the system is unaffected by either change.
 
 Both of the first two comparisons follow from what the ratio contains. :math:`R^2` is the share of
@@ -768,7 +775,8 @@ In many cases the confidence interval for the intercept is not of any value beca
 	#  [0.284  0.7162]]
 
 	# Compare this to the calculated value by hand
-	# above. It is exactly the same!
+	# above. It is the same, apart from the rounding
+	# in the hand calculation.
 
 
 .. _LS-prediction-interval:
@@ -833,9 +841,9 @@ Let's understand the interpretation of :math:`\mathcal{V}\{\hat{y}_i\} = S_E^2 \
 
 #.	Now let's say our :math:`x_\text{new}` happens to be :math:`\overline{\mathrm{x}}`, the center point of our data. Write down the upper and lower value of the prediction bounds for the corresponding :math:`\hat{y}`, given that :math:`c_t = 2.26` at the 95% confidence level.
 
-	- The LB = :math:`\hat{y}_i - c_t \sqrt{V\{\hat{y}_i\}} = 7.5 - 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)} = 7.5 - 2.26  \times 1.29 = 7.50 - 2.917 = 4.58`
+	- The LB = :math:`\hat{y}_i - c_t \sqrt{V\{\hat{y}_i\}} = 7.50 - 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 - 2.26  \times 1.292 = 7.50 - 2.92 = 4.58`
 
-	- The UB = :math:`\hat{y}_i + c_t \sqrt{V\{\hat{y}_i\}} = 7.5 + 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)} = 7.5 + 2.26 \times 1.29 = 7.50 + 2.917 = 10.4`
+	- The UB = :math:`\hat{y}_i + c_t \sqrt{V\{\hat{y}_i\}} = 7.50 + 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 + 2.26 \times 1.292 = 7.50 + 2.92 = 10.42`
 
 #.	Now move left and right, away from :math:`\overline{\mathrm{x}}`, and mark the confidence intervals. What general shape do they have?
 
@@ -992,10 +1000,13 @@ is worth checking.
 	    "https://openmv.net/file/distillation-tower.csv"
 	)
 
+	# The first 150 rows: the data the model of the prior section was built on.
+	build = distill.iloc[:150]
+
 	ax = sns.regplot(
 	    x="InvTemp3",
 	    y="VapourPressure",
-	    data=distill,
+	    data=build,
 	)
 	ax.grid(True)
 
@@ -1008,7 +1019,7 @@ variable to the margins of the plot:
 	sns.jointplot(
 	    x="InvTemp3",
 	    y="VapourPressure",
-	    data=distill,
+	    data=build,
 	    kind="reg",
 	)
 
@@ -1016,7 +1027,7 @@ variable to the margins of the plot:
 	sns.jointplot(
 	    x="InvTemp3",
 	    y="VapourPressure",
-	    data=distill,
+	    data=build,
 	    kind="kde",
 	)
 

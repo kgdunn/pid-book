@@ -43,7 +43,7 @@ This code will calculate principal components for this data:
 
 The first line printed is the :math:`R^2` of each component and the second is the cumulative :math:`R^2`. The first component explains 73.7% of the variability in |X|, the second explains an additional 18.5% for a cumulative total of 92.2%, and the third component explains an additional 1.99%. These three components together explain 94.2% of all the variation in |X|. This means we have reduced |X| from a :math:`460 \times 650` matrix to a :math:`460 \times 3` matrix of scores, |T|, and a :math:`650 \times 3` matrix of loadings, |P|. This is a large reduction in data size, with a minimal loss of information.
 
-Let's visually show what the :math:`R^2` values are for each column. Shown below are these values for the first 3 components. The first component (green, thin line) explains certain regions of the spectra very well, particularly the region around 1100nm. Wavelengths beyond 1800 nm are not well explained at all. The second component is primarily responsible for explaining additional variability in the 700 to 1100nm region. The third component only seems to explain the additional variability from 1700 to 1800nm. Fitting a fourth component is only going to start fitting the noisy regions of the spectrum on the very right. For these data we could use 2 components for most applications, or perhaps 3 if the region between 1700 and 1800nm was also important.
+Let's visually show what the :math:`R^2` values are for each column. Shown below are these values for the first 3 components. The first component (green, thin line) explains certain regions of the spectra very well, particularly the region around 1100nm. Wavelengths beyond 1800 nm are not well explained at all. The second component is primarily responsible for explaining additional variability in the 700 to 1100nm region. The third component, and the fourth, which is not drawn, each explain a little more of the region from 1700 to 1800 nm, whose average :math:`R^2` rises from 0.84 after two components to 0.91 and then to 0.99, and of the noisy wavelengths beyond 1800 nm. For these data we could use 2 components for most applications; if the region between 1700 and 1800 nm is also important, four are needed.
 
 .. image:: ../../figures/examples/tablet-spectra/spectral-data-R2-per-variable.png
 	:alt: Cumulative R-squared per wavelength after one, two and three components
@@ -99,6 +99,11 @@ The code for the above plots is:
 	    yaxis=dict(range=[0, 1]),
 	)
 	r2_fig.show()
+
+	# Average R^2 from 1700 to 1800 nm after 2, 3 and 4 components.
+	region = (wavelengths >= 1700) & (wavelengths <= 1800)
+	print([f"{model_pca.r2_per_variable_[a][region].mean():.2f}" for a in (2, 3, 4)])
+	# ['0.84', '0.91', '0.99']
 
 	# SPE plot: 3 stacked panels (A=1, A=2, A=3).
 	N = spectra.shape[0]

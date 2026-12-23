@@ -92,7 +92,7 @@ How do you assess which main effects are important?  There are eight data points
 	).sort_values()
 	fig = effects.plot.bar(orientation="h")
 	fig.update_layout(
-	    xaxis_title_text="|effect|",
+	    xaxis_title_text="|coefficient|",
 	    yaxis_title_text="Factor",
 	    showlegend=False,
 	)
@@ -131,6 +131,19 @@ The Pareto plot ranks the effects; to place an objective cutoff on this zero-deg
 	# PSE = 0.60, ME = 2.26
 	for name, c in zip(names, coeffs):
 	    print(name, round(c, 2), abs(c) > ME)
+
+	# The Pareto plot again, now coloured by the sign of each coefficient
+	# and with the margin of error as a dashed line.
+	signed = pd.Series(coeffs, index=names).sort_values(key=np.abs)
+	fig = signed.abs().plot.bar(orientation="h")
+	fig.update_traces(marker_color=["orange" if c > 0 else "steelblue" for c in signed])
+	fig.add_vline(x=ME, line_dash="dash")
+	fig.update_layout(
+	    xaxis_title_text="|coefficient|",
+	    yaxis_title_text="Factor",
+	    showlegend=False,
+	)
+	fig.show()
 
 In the Pareto plot, each bar is coloured by the sign of its effect (orange for a positive coefficient, blue for a negative one), and the dashed vertical line is the Lenth margin of error. Here both of the largest effects, **A** and **C**, are negative, so they appear in blue but still extend past the margin-of-error line.
 

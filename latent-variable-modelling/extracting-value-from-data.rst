@@ -74,7 +74,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 
 **N much larger than K**
 
-	A current-day chemical refinery easily records about 2 observations (rows) per second on around 2000 to 5000 variables (called tags); generating in the region of 50 to 100 Mb of data per second. The number of columns is large, but the number of rows soon becomes far larger.
+	A current-day chemical refinery easily records about 2 observations (rows) per second on around 2000 to 5000 variables (called tags); generating in the region of 30 to 80 kB of data per second when each value is stored in 8 bytes, which is several GB per day. The number of columns is large, but the number of rows soon becomes far larger.
 
 	For example, a modest size distillation column would have about 35 temperature measurements, 5 to 10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from these recorded values.
 
@@ -159,7 +159,7 @@ Issues faced with engineering data
 
 **Low signal to noise ratio**
 
-	Engineering systems are usually kept as stable as possible: the ideal being a flat line. Data from such systems have very little signal and high noise. Even though we might record 50 Mb per second from various sensors, computer systems can, and actually do, "throw away" much of the data. This is not advisable from a multivariate data analysis perspective, but the reasoning behind it is hard to fault: much of the data we collect is not very informative. A lot of it is just from constant operation, noise, slow drift or error.
+	Engineering systems are usually kept as stable as possible: the ideal being a flat line. Data from such systems have very little signal and high noise. Even though we might record 50 kB per second from various sensors, computer systems can, and actually do, "throw away" much of the data. This is not advisable from a multivariate data analysis perspective, but the reasoning behind it is hard to fault: much of the data we collect is not very informative. A lot of it is just from constant operation, noise, slow drift or error.
 
 	Finding the interesting signals in these routine data (also known as :index:`happenstance data <single: happenstance data>`), is a challenge.
 

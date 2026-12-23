@@ -185,9 +185,9 @@ residuals come from ``statsmodels``, which implements the leave-one-out shortcut
 	        mode="markers+text",
 	        text=[str(i) for i in range(1, n + 1)],
 	        textposition="top center",
-	        # Marker diameter proportional to the square
-	        # root of Cook's D, so marker AREA is
-	        # proportional to Cook's D itself:
+	        # Marker diameter grows with the square root
+	        # of Cook's D; the 8 pixels added keep a point
+	        # with a Cook's D near zero visible:
 	        marker=dict(size=8 + 60 * np.sqrt(cooks_d),
 	                    opacity=0.6),
 	        showlegend=False,
@@ -206,7 +206,7 @@ residuals come from ``statsmodels``, which implements the leave-one-out shortcut
 Observation 3 (the point at :math:`x = 13`) sits low on the plot with the largest marker: moderate
 leverage combined with the largest studentized residual (:math:`-2.08`) gives it the largest
 Cook's D. Observation 6 (the point at :math:`x = 14`) sits at the far right with a studentized
-residual near zero, so its marker is barely visible: high leverage alone does not make an
+residual near zero, so its marker is among the smallest: high leverage alone does not make an
 observation influential. The reference lines are the same cut-offs as in the bar charts: vertical
 lines at 2 and 3 times :math:`\overline{h}`, and horizontal lines at studentized residuals of
 :math:`\pm 2`.

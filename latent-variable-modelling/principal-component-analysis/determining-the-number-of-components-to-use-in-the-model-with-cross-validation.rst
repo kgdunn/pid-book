@@ -138,7 +138,8 @@ down by one or two, simply because of which rows or cells happened to land toget
 
 *	*Prefer the simpler model when the difference is small.* Instead of taking the absolute best
 	:math:`Q^2_A`, keep the *fewest* components whose cross-validated error is within one standard
-	error of the best value seen across the repeats. This "one standard error" rule guards against
+	error of the best value, where the standard error is calculated across the folds of all the
+	repeats. This "one standard error" rule guards against
 	adding a component that wins by a margin smaller than the noise in the estimate itself.
 
 A complementary approach avoids splitting the data at all. A *randomization* (permutation) test asks
@@ -171,13 +172,15 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	# in that same space, so the units a column arrives in do not affect
 	# its weight in the curve. That matters here: Mw carries 99.5% of the
 	# raw sum of squares, and a scheme measuring in the input units would
-	# return Mw's own curve. Passing a mean-centred, unit-variance block
-	# gives the same result.
+	# return Mw's own curve. Pass the raw block: one that is already
+	# mean-centred and scaled to unit variance gives the same numbers, but
+	# the library then warns, because scaling fitted on all the rows leaks
+	# into every fold.
 	#
 	# cv_scheme="ekf" is the element-wise k-fold scheme: scattered single
 	# cells of X are held out, and each is predicted from a model that
-	# never used it. n_repeats reshuffles the folds, so the spread of Q2
-	# across the repeats can be reported alongside it.
+	# never used it. n_repeats reshuffles the folds; q2_se is the standard
+	# error across all 35 folds (7 folds in each of the 5 repeats).
 	chosen = PCA.select_n_components(ldpe, max_components=11, cv=7,
 	                                 cv_scheme="ekf", n_repeats=5, random_state=42)
 	print(chosen.q2.round(3).to_list())
@@ -193,6 +196,15 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	print([int(press.iloc[:, 7 * r : 7 * r + 7].sum(axis=1).idxmin()) for r in range(5)])
 	# [5, 2, 2, 2, 5]
 
+	# Q2 of each fold permutation on its own, at one, two and seven components:
+	# the rise from one to two, then the fall from two to seven.
+	by_perm = np.column_stack([press.iloc[:, 7 * r : 7 * r + 7].sum(axis=1) for r in range(5)])
+	q2_perm = 1 - (1 - chosen.q2.to_numpy()[:8, None]) * by_perm / by_perm.mean(axis=1, keepdims=True)
+	print((q2_perm[1] - q2_perm[0]).round(2).tolist())
+	# [0.1, 0.12, 0.11, 0.11, 0.12]
+	print((q2_perm[1] - q2_perm[6]).round(2).tolist())
+	# [0.21, 0.45, 0.44, 0.35, 0.07]
+
 	# Cumulative R2 of the model at nine and at ten components.
 	r2_all = PCA(n_components=11).fit(MCUVScaler().fit_transform(ldpe)).r2_cumulative_
 	print(f"{r2_all[9]:.1%} and {r2_all[10]:.1%}")
@@ -204,13 +216,14 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	:width: 800px
 	:align: center
 
-The shaded band on the element-wise curve is one standard error either side, taken across the five
-fold permutations. That standard error, ``q2_se`` in the code block above, runs from 0.016 at eleven
-components to 0.064 at seven components, and is widest in the dip between six and eight components.
+The shaded band on the element-wise curve is one standard error either side, calculated across the
+35 folds (7 folds in each of the five fold permutations). That standard error, ``q2_se`` in the code
+block above, runs from 0.016 at eleven components to 0.064 at seven components, and is widest in the dip between six and eight components.
 Two features of the curve are large relative to it: the rise of 0.11 from one component to two, and
-the fall of 0.30 from two components to seven. Neither depends on which cells happened to be held
-out together. The gaps between two, three, four and five components (0.404, 0.374, 0.343 and 0.341)
-are each no more than about one to two standard errors, so the curve on its own does not separate
+the fall of 0.30 from two components to seven. The rise is nearly the same in every fold
+permutation, 0.10 to 0.12. The fall appears in every permutation, but its size depends on which
+cells are held out together: from 0.07 to 0.45. The gaps between two, three, four and five
+components (0.404, 0.374, 0.343 and 0.341) are each no more than about one to two standard errors, so the curve on its own does not separate
 those component counts from one another; it does place all of them well above the value at seven
 components.
 

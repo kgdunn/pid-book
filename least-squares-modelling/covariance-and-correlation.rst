@@ -305,6 +305,14 @@ symmetric matrix with ones down the diagonal. The example below uses a `flotatio
 
 	scatterplot_matrix(flot, marker_size=3, opacity=0.15).show()
 
+	# The air flow rate: its number of distinct values and their spacing. The copper
+	# sulphate dosage: its minimum, and the share of the record at or below 0.5.
+	air, cuso4 = flot["Air flow rate"], flot["CuSO4 added"]
+	print(air.nunique(), f"{np.diff(np.sort(air.unique())).mean():.4f}")
+	# 12 0.0037
+	print(f"{cuso4.min():.2f} {(cuso4 <= 0.5).mean():.0%}")
+	# 0.21 5%
+
 .. _LS_flotation_scatterplot_matrix:
 
 .. figure:: ../figures/least-squares/flotation-cell-scatterplot-matrix.png
@@ -314,9 +322,9 @@ symmetric matrix with ones down the diagonal. The example below uses a `flotatio
 
 	The five flotation cell tags. The strongest correlation in the whole matrix is
 	:math:`r = 0.44`, between the feed rate and the copper sulphate added; the rest are below 0.2.
-	Two of the diagonals show what the rug is for: the air flow rate is recorded to two decimals,
-	so its readings sit on a small number of discrete levels, and the copper sulphate dosage
-	spends part of the record at zero.
+	Two of the diagonals show what the rug is for: the air flow rate takes only 12 distinct
+	values, 0.0037 apart, so its readings sit on a small number of discrete levels, and the copper
+	sulphate dosage spends about 5% of the record near its minimum of 0.21.
 
 The same matrix can be shown as a *heat map*: one coloured cell per pair, on a diverging scale
 running from :math:`-1`, through white at zero, to :math:`+1`. Reading the colour rather than the

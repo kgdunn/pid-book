@@ -509,7 +509,7 @@ How well is that direction determined?
 This is the caveat promised earlier. Every number quoted so far comes from one model fitted to 26
 cheeses, and the direction of the null
 space is set by the second :math:`y`-loading, :math:`q_2 = -0.262`. That component was the one
-cross-validation did not keep. It adds 3.0% to :math:`R^2Y`, against 64.3% for the first. It is worth
+cross-validation did not keep. It adds 3.0% to :math:`R^2Y`, against 64.2% for the first. It is worth
 asking how much of the geometry survives if the 26 cheeses had come out slightly differently.
 
 Refitting the model on bootstrap resamples of the calibration set answers that directly. One step in
@@ -729,6 +729,9 @@ The fitted model reports the two directions as ``opls.predictive_weights_`` and
 	#  [ 0.657 -0.59 ]
 	#  [ 0.586  0.008]]
 
+	# The regression coefficients of the two models agree to floating-point round-off.
+	print(np.allclose(pls.beta_coefficients_, opls.beta_coefficients_))   # True
+
 The predictive weight :math:`\mathbf{w}_\text{p} = (0.474, 0.657, 0.586)` has three positive entries of
 similar size, which restates the raw-data picture: the three inputs rise together, and each rises with
 taste. The orthogonal weight :math:`\mathbf{w}_\text{o} = (0.808, -0.590, 0.008)` is the direction |X| is
@@ -743,7 +746,7 @@ predicted taste, by :math:`q_2 = -0.262` per unit step in the scaled units.
 
 The two methods are less different than they appear. The columns of ``pls.x_weights_`` *are* the two
 O-PLS weights, in the same order and to the same digits, and both models return regression coefficients
-agreeing to :math:`1.4 \times 10^{-13}`, so they predict a new cheese identically. What differs is the
+that agree to floating-point round-off, so they predict a new cheese identically. What differs is the
 order the directions are peeled off |X|: PLS removes the predictive component first, O-PLS the
 orthogonal one, computing the predictive score on what is left. That score therefore absorbs all of the
 taste information.
@@ -1118,10 +1121,10 @@ Both the region and the box it is reported as can be drawn.
 	corner_taste = pls.predict(corner_frame).to_numpy().ravel()
 	corner_t2 = pls.diagnose(corner_frame).cumulative_hotellings_t2.iloc[:, -1].to_numpy()
 
-	for taste, t2 in sorted(zip(corner_taste.round(1), corner_t2.round(1))):
+	for taste, t2 in sorted(zip(corner_taste.round(2), corner_t2.round(1))):
 	    print(taste, t2)
-	# 11.9 3.9    15.9 10.7    19.8 3.2    23.8 10.5
-	# 26.0 10.3   30.0 3.4     33.9 10.8   37.9 4.4
+	# 11.87 3.9    15.92 10.7    19.75 3.2    23.79 10.5
+	# 25.99 10.3   30.03 3.4     33.86 10.8   37.91 4.4
 
 	fig = go.Figure()
 	fig.add_scatter3d(x=region["Acetic"], y=region["H2S"], z=region["Lactic"],
@@ -1158,7 +1161,8 @@ Both the region and the box it is reported as can be drawn.
 The eight corners make the difference concrete. Every one of them satisfies all three ranges, since
 each coordinate is either the reported minimum or the reported maximum, and not one of them is an
 acceptable lot. They fail in two different ways. Six predict a taste outside the window, running from
-11.9 at one corner to 37.9 at another. The other two predict a taste that would be perfectly
+11.9 at one corner to 37.9 at another; two of the six miss the window narrowly, at 19.75 and
+30.03, which the figure labels 20 and 30. The other two predict a taste that would be perfectly
 acceptable, 23.8 and 26.0, but they sit at :math:`T^2` values of 10.5 and 10.3 against a limit of
 7.36. A recipe that far from the centre of the calibration data is an extrapolation, and the model
 carries no evidence about what it would really taste like.

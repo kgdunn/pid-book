@@ -257,7 +257,8 @@ twenty-one runs:
 
 At nineteen runs the rank falls two short of the fifteen columns, so the model cannot be fitted
 despite four spare runs. No foldover rescues it: nineteen runs give ten distinct rows against the
-eleven intercept and second-order terms, and ``generate_omars`` refuses to build one for the full
+eleven intercept and second-order terms, so the rank is fourteen at most (this design reaches
+thirteen), and ``generate_omars`` refuses to build one for the full
 model. Judge estimability from the rank of the model matrix, not from the
 determinant of the information matrix.
 
@@ -329,16 +330,19 @@ The smallest ``Quad`` design has :math:`2k + 2` runs: the saturated design with 
 run, which adds one error degree of freedom and no new distinct row.
 
 In a ``Quad`` design the interactions cannot all enter the model, but some can. The same count
-says how many: of the :math:`h + 1` distinct rows the intercept and quadratics use :math:`1 + k`,
-leaving
+gives an upper limit on how many: of the :math:`h + 1` distinct rows the intercept and quadratics
+use :math:`1 + k`, leaving
 
 .. math::
 	:label: eq-omars-spare-interactions
 
-	\text{interactions that can be added} \; = \; h - k \; = \; \frac{N-1}{2} - k
+	\text{interactions that can be added} \; \le \; h - k \; = \; \frac{N-1}{2} - k
 
 for an odd :math:`N`, and the same for the even count one run above it. A seventeen-run design in
-four factors can carry four of its six interactions, a thirteen-run one only two. The staged
+four factors can carry at most four of its six interactions, a thirteen-run one at most two. A
+given design reaches the limit only if its half-rows allow it, so check the rank of the model
+matrix of the design in hand: the nineteen-run design above carries four where the limit is five.
+The staged
 analysis of :ref:`Analysing data from these designs <DOE-analysing-economical-designs>` decides
 which to bring in, and those left out still bias those that come in. Setting
 :math:`h - k \ge k(k-1)/2` recovers the frontier, so ``Full`` is exactly where every interaction
@@ -553,8 +557,9 @@ Their cells therefore report a capability class and the error degrees of freedom
 *estimability*, like resolution, and monotone in the run count.
 
 An OMARS cell stands for many more designs than a two-level one: in three factors at twenty-one
-runs with one centre run there are 1859. The cell says what that budget can estimate; which of the
-designs to run is a separate choice, made with quality metrics as in :ref:`DOE-omnibus-comparison`
+runs with one centre run there are 1859 OMARS foldovers, or 161 when designs that differ only in
+the labelling or the signs of the factors are counted once. The cell says what that budget can
+estimate; which of the designs to run is a separate choice, made with quality metrics as in :ref:`DOE-omnibus-comparison`
 and :ref:`DOE-omars-metric-choice`.
 
 .. _DOE-omars-metric-choice:
@@ -742,12 +747,12 @@ Read together, the plots make these points:
 * **The nine-run definitive screening design is the best design of its size** on all six measures
   of the first two rows. It has nine runs rather than :math:`2k + 1 = 7` because its conference
   matrix needs an even order, so three factors use one of order four and drop a column.
-* **The fifteen-run Box-Behnken design reaches the best attainable value for five measures and
-  falls short of it for four.** Its runs sit on the edges of the cube rather than the corners,
-  which favours curvature over main effects, interactions and the worst-case measures :math:`E`
+* **The fifteen-run Box-Behnken design reaches the best value among fifteen-run designs with three
+  centre runs for five measures and falls short of it for four.** Its runs sit on the edges of the
+  cube rather than the corners, which favours curvature over main effects, interactions and the worst-case measures :math:`E`
   and :math:`G`.
 * **The measures disagree about which design is best.** At twenty-one runs with one centre run
-  there are 1859 OMARS designs, and the six measures of the first two rows pick four different
+  there are 1859 OMARS foldovers, and the six measures of the first two rows pick four different
   ones. A single number in a cell would have to say which measure it is.
 * .. _kg-effect-size:
 
@@ -820,10 +825,12 @@ second-order effects in their own subspace, limited by how few can be told apart
     design matrix  +  measured responses
              |
              v
-    (0)  is the model ESTIMABLE, with error df to spare?
-         ( rank of the model matrix equals the number of terms
-           being fitted, and the run count exceeds it )
-         if not  ->  stop; shrink the model, replicate, or add runs
+    (0)  is the MAIN-EFFECTS model ESTIMABLE, with error df to spare?
+         ( rank of its model matrix equals its number of terms;
+           the error df are what the second-order terms leave )
+         not estimable  ->  stop; shrink the model or add runs
+         no error df    ->  no t-tests in (2): judge the main
+                            effects by size, largest first
              |
              v
     (1)  estimate the MAIN EFFECTS
@@ -849,10 +856,15 @@ second-order effects in their own subspace, limited by how few can be told apart
 
 Steps 0 and 4 need explanation; step 1 rests on the orthogonality the design guarantees.
 
-**Step 0** checks that the analysis can start. A *saturated* design leaves nothing to estimate
-:math:`\sigma^2`, and in a foldover below the :ref:`estimability frontier
-<DOE-omars-estimability-frontier>` the coefficients have no unique solution, which is why the
-check is on the rank of the model matrix, not the run count.
+**Step 0** checks that the analysis can start. The model that must be estimable is the
+main-effects model, and the check is on the rank of its model matrix, not the run count. The full
+second-order model need not be estimable: in a foldover below the :ref:`estimability frontier
+<DOE-omars-estimability-frontier>` its coefficients have no unique solution, and the later steps
+allow for that.
+
+A *saturated* design leaves nothing to estimate :math:`\sigma^2`, so step 2 has no
+:math:`t`-test of each main effect. The analysis does not stop there: under effect sparsity the
+main effects are judged by their size, largest first, which is what ``analyze_omars`` does.
 
 **Step 4** manages the design's one weakness: the second-order effects are correlated among
 themselves, so only a limited number can be estimated together.
