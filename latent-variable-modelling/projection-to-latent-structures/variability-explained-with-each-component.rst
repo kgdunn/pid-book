@@ -77,9 +77,10 @@ Why a component that points the right way can still be dropped
 
 Each component adds a correction to every prediction, and the model sets the size of that correction
 from the rows it was fitted on. On testing data the correction tends to be too large, because part of
-what the model fitted is noise that belongs to those rows only. Cross-validation therefore drops a
-component when, on the testing data, the true change is less than half its correction, even if the
-correction points the right way.
+what the model fitted is noise that belongs to those rows only. The prediction error on the testing
+data therefore rises with a component whenever the true change is less than half its correction, even
+if the correction points the right way. Above one half the error falls, but the one-standard-error
+rule keeps the component only if the error falls by more than one standard error.
 
 Half is the break-even point. Suppose a component raises a cheese's predicted taste by 4 units. If the
 cheese's taste is really 4 units above the earlier prediction, the error falls from 4 to 0. If it is 2
@@ -87,35 +88,40 @@ units above, the prediction moves from 2 units too low to 2 units too high, and 
 If it is only 1.4 units above, the error grows from 1.4 to 2.6, although the correction pointed the
 right way.
 
-In cross-validation each row is left out of one fold model, and a fold's left-out rows are its testing
-data. Call :math:`g_i` the correction that component :math:`a` makes to the prediction of test row
-:math:`i`, computed by the fold model that did not see that row, and :math:`r_i` the prediction error
-before that correction: the actual |Y| value minus the prediction from the first :math:`a-1`
-components. Call :math:`s_a` the least-squares slope of :math:`r_i` on :math:`g_i` through the origin.
+In one round of cross-validation each row is left out of one fold model, and a fold's left-out rows are
+its testing data. Call :math:`\delta_i` the correction that component :math:`a` makes to the prediction
+of test row :math:`i`, computed by the fold model that did not see that row, and :math:`r_i` the
+prediction error before that correction: the actual |Y| value minus the prediction from the first
+:math:`a-1` components. Call :math:`b_a` the least-squares slope of :math:`r_i` on :math:`\delta_i`
+through the origin.
 It is 1 when the testing data follow the corrections exactly, and 0 when they do not follow them at
 all. The prediction error sum of squares, PRESS, then changes by
 
 .. math::
 
-	\text{PRESS}_{a-1} - \text{PRESS}_a = \sum_i r_i^2 - \sum_i \left(r_i - g_i\right)^2
-	= \left(2 s_a - 1\right) \sum_i g_i^2
+	\text{PRESS}_{a-1} - \text{PRESS}_a = \sum_i r_i^2 - \sum_i \left(r_i - \delta_i\right)^2
+	= \left(2 b_a - 1\right) \sum_i \delta_i^2
 
-so the prediction error falls, and :math:`Q^2_Y` rises, only when :math:`s_a` is above one half.
+so the prediction error falls, and :math:`Q^2_Y` rises, only when :math:`b_a` is above one half.
 
-The ``compare_cv_criteria`` function runs one cross-validation and reports :math:`s_a` for every
-component, among other checks. The block below also computes it from the fold models directly, one
-test cheese at a time, which is what the figure draws.
+The ``compare_cv_criteria`` function reports :math:`b_a` for every component, among other checks. It
+runs a single seven-fold cross-validation, not the five folds repeated ten times that
+``select_n_components`` ran, so its :math:`Q^2_Y` values differ slightly from those printed there.
+The block below also computes :math:`b_a` from the fold models directly, one test cheese at a time,
+which is what the figure draws.
 
 .. code-block:: python
 
 	import numpy as np
 	from process_improve.multivariate import compare_cv_criteria
 
-	checks = compare_cv_criteria(X, Y, max_components=2, random_state=0)
+	# n_cv_permutations: the number of shuffles behind the p-value of r_cv, used further on.
+	checks = compare_cv_criteria(X, Y, max_components=2, random_state=0, n_cv_permutations=1999)
 	print(checks.table["slope_ratio"].round(2).tolist())  # [0.93, 0.36]
+	print([f"{q2:.3f}" for q2 in checks.table["q2y"]])    # ['0.556', '0.545']
 
 	# For every test cheese: the correction component a makes to its predicted taste
-	# (g in the text), and its prediction error before that correction (r).
+	# (delta in the text), and its prediction error before that correction (r).
 	correction = np.zeros((len(X), 2))
 	error_before = np.zeros((len(X), 2))
 	fold_weights = []
@@ -132,6 +138,11 @@ test cheese at a time, which is what the figure draws.
 	test_slope = (correction * error_before).sum(axis=0) / (correction**2).sum(axis=0)
 	print(test_slope.round(2))  # [0.93 0.36]
 
+	# The slope of component 2 without the cheese that has the largest correction:
+	rest = np.abs(correction[:, 1]) < np.abs(correction[:, 1]).max()
+	rest_slope = (correction[rest, 1] * error_before[rest, 1]).sum() / (correction[rest, 1] ** 2).sum()
+	print(f"{rest_slope:.2f}")  # 0.76
+
 .. code-block:: python
 
 	import plotly.graph_objects as go
@@ -142,7 +153,7 @@ test cheese at a time, which is what the figure draws.
 	    reach = 1.08 * np.abs(correction[:, a]).max()
 	    high = 1.1 * np.abs(error_before[:, a]).max()
 	    ends = np.array([-reach, reach])
-	    # A correction g reduces a cheese's error r when g * (2 r - g) > 0: shade that region.
+	    # A correction delta reduces a cheese's error r when delta * (2 r - delta) > 0: shade that region.
 	    fig.add_scatter(x=[0, reach, reach, 0, 0, None, 0, -reach, -reach, 0, 0],
 	                    y=[0, reach / 2, high, high, 0, None, 0, -reach / 2, -high, -high, 0],
 	                    mode="lines", fill="toself", fillcolor="rgba(120, 190, 100, 0.25)", line={"width": 0},
@@ -173,23 +184,52 @@ test cheese at a time, which is what the figure draws.
 	vertical axis the prediction error before that correction. On the solid line the correction removes
 	the error exactly. In the shaded region the correction reduces a cheese's error, and the component
 	lowers the prediction error overall when the dashed slope through all the dots lies there, above the
-	dotted line at one half. The first component's slope does. The second component's points the same way
-	but falls below it.
+	dotted line at one half. The first component's slope does. With this fold assignment the second
+	component's slope is positive but falls below it, and it rests on few cheeses: without the cheese
+	furthest to the right it is 0.76.
 
-This is why cross-validation keeps one component for this data set: the second component makes the
-predictions for the testing data worse, although it points the right way.
-
-Whether the second component is only noise is a separate question. On the testing data, the
-correlation between the component's score and the prediction error it has left to explain is positive.
-With 30 cheeses, though, it cannot be told apart from chance: when the tastes are shuffled among the
-cheeses, which removes any real relation, a correlation at least this large turns up in about 6% of the
-shuffles. Its weights, on the other hand, are much the same in every fold model, so its direction in
-|X| does not depend on which cheeses were used to fit it.
+The slope of the second component depends on how the 30 cheeses are dealt into folds. The block below
+repeats the seven-fold cross-validation with 100 fold assignments, and then leaves out one cheese at a
+time, which has no assignment to choose.
 
 .. code-block:: python
 
-	print(checks.table["r_cv"].round(2).tolist())    # [0.76, 0.36]
-	print(checks.table["r_cv_p"].round(2).tolist())  # [0.01, 0.06]
+	# n_cv_permutations=0 skips the shuffles, which the slope does not use.
+	slopes = np.array([
+	    compare_cv_criteria(X, Y, max_components=2, random_state=seed, n_cv_permutations=0)
+	    .table["slope_ratio"].iloc[1]
+	    for seed in range(100)
+	])
+	# The median slope of component 2, and the fraction of fold assignments with it above one half:
+	print(f"{np.median(slopes):.2f}, {np.mean(slopes > 0.5):.2f}")  # 0.55, 0.57
+
+	one_out = compare_cv_criteria(X, Y, max_components=2, cv=len(X), n_cv_permutations=0)
+	print(f"{one_out.table['slope_ratio'].iloc[1]:.2f}")  # 0.55
+
+For these cheeses the slope of the second component is near one half: 0.36 with the fold assignment
+in the figure, above one half in 57% of the fold assignments, and 0.55 when one cheese is left out at
+a time. The 30 cheeses cannot show whether the component improves the predictions for the testing
+data, and the one-standard-error rule then keeps the smaller model.
+
+Whether the second component is only noise is a separate question. The ``r_cv`` column is the
+correlation, on the testing data, between the component's score and the prediction error it has left
+to explain, after each fold model has divided that error by its own loading for |Y|. For the second
+component it is positive. It is a different quantity from the slope, although both round to 0.36 here.
+With 30 cheeses, though, it cannot be told apart from chance: when the tastes are shuffled among the
+cheeses, which removes any real relation, a correlation at least this large turns up in about 7% of the
+shuffles.
+
+Its weights keep the same pattern in every fold model, Acetic against H2S. Fold models share most of
+their cheeses, though, so their agreement understates the uncertainty: the angle between fold models
+that ``compare_cv_criteria`` reports, scaled up to allow for the shared rows, is 28 degrees for the
+second component, against 7 degrees for the first.
+
+.. code-block:: python
+
+	print(checks.table["r_cv"].round(2).tolist())           # [0.76, 0.36]
+	# 0.0005 is the smallest value that 1999 shuffles can return.
+	print([f"{p:.4f}" for p in checks.table["r_cv_p"]])     # ['0.0005', '0.0730']
+	print([f"{angle:.0f}" for angle in checks.table["angle_component_deg"]])  # ['7', '28']
 
 	full_weights = checks.global_model.x_weights_.to_numpy()
 	fig = make_subplots(rows=1, cols=2, shared_yaxes=True,
@@ -219,8 +259,9 @@ shuffles. Its weights, on the other hand, are much the same in every fold model,
 The second component is a contrast of Acetic against H2S that recurs in every fold model, but it
 carries too little of the taste for 30 cheeses to show that it improves the prediction. A model used
 only to predict taste has no use for it. A model that must also describe the chemistry of the cheeses,
-as :ref:`inverting the model <LVM-PLS-inversion-components>` requires, keeps it, and its direction can
-be relied on even though its effect on taste is not established.
+as :ref:`inverting the model <LVM-PLS-inversion-components>` requires, keeps it, with the caveat set
+out there: the sign pattern of the component is stable, but the direction of the null space built from
+it is poorly determined by 30 cheeses.
 
 
 .. Common questions about PLS models
