@@ -33,7 +33,6 @@
 	Illustrate over-fitting: picture and equations
 
 	Eigenvalue:
-		* are you sure about lambda_1 = t1' t1?
 		* add notes for kernel method
 
 	Read/enhance Esbensen notes on calibration

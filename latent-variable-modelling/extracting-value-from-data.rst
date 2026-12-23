@@ -52,11 +52,11 @@ These data sets from the 1950's frequently had many more rows than columns, beca
 	* the columns of X were often independent, with little or no overlapping information
 	* the variables were measured in a controlled environment, with a low amount of error
 
-These data sets meet all the assumptions required to use the so-called "classical" tools, especially least squares modelling. Data sets that engineers currently deal with though can be of any configuration with both large and small :math:`N` and large and small :math:`K`, but more likely we have many columns for each observation.
+These data sets suit the so-called "classical" tools, especially least squares modelling: the columns are not collinear, and the variables carry little error. Data sets that engineers currently deal with though can be of any configuration with both large and small :math:`N` and large and small :math:`K`, but more likely we have many columns for each observation.
 
 **Small N and small K**
 
-	These cases are mostly for when we have expensive measurements, and they are hard to obtain frequently. Classical methods to visualize and analyze these data always work well: scatterplots, linear regression, *etc*.
+	These cases are mostly for when we have expensive measurements, and they are hard to obtain frequently. Classical methods to visualize and analyze these data usually work well: scatterplots, linear regression, *etc*.
 
 **Small N and large K**
 
@@ -72,9 +72,9 @@ These data sets meet all the assumptions required to use the so-called "classica
 
 	An ordinary least squares regression model, where we would like to predict some :math:`y`-variable from these spectral data, cannot be calculated when :math:`K>N`, since we are then estimating more unknowns than we have observations for. A common strategy used to deal with non-independence is to select only a few columns (wavelengths in the spectral example) so that :math:`K < N`. The choice of columns is subjective, so a better approach is required, such as :ref:`projection to latent structures <SECTION_PLS>`.
 
-**Large N and small K**
+**N much larger than K**
 
-	A current-day chemical refinery easily records about 2 observations (rows) per second on around 2000 to 5000 variables (called tags); generating in the region of 50 to 100 Mb of data per second.
+	A current-day chemical refinery easily records about 2 observations (rows) per second on around 2000 to 5000 variables (called tags); generating in the region of 50 to 100 Mb of data per second. The number of columns is large, but the number of rows soon becomes far larger.
 
 	For example, a modest size distillation column would have about 35 temperature measurements, 5 to 10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from these recorded values.
 
@@ -84,7 +84,7 @@ These data sets meet all the assumptions required to use the so-called "classica
 		:width: 500px
 		:align: center
 
-	An `industrial distillation example <https://openmv.net/info/distillation-tower>`_ is given on the data set website with :math:`K=27`, from a small column in Canada.
+	An `industrial distillation example <https://openmv.net/info/distillation-tower>`_ is given on the data set website with :math:`N=253` and :math:`K=27`, from a small column in Canada.
 
 **N approximately equal to K**
 
@@ -163,17 +163,19 @@ Issues faced with engineering data
 
 	Finding the interesting signals in these routine data (also known as :index:`happenstance data <single: happenstance data>`), is a challenge.
 
+.. _LVM_non_causal_data:
+
 **Non-causal data**
 
 	This happenstance data is also non-causal. The opposite case is when one runs a designed experiment; this intentionally adds variability into a process, allowing us to conclude cause-and-effect relationships, if we properly block and randomize.
 
-	But happenstance data just allows us to draw inference based on correlation effects. Since correlation is a prerequisite for causality, we can often learn a good deal from the correlation patterns in the data. Then we use our engineering knowledge to validate any correlations, and we can go on to truly verify causality with a randomized designed experiment, if it is an important effect to verify.
+	But happenstance data just allows us to draw inference based on correlation effects. Causal relationships often show up as correlation, so the correlation patterns in the data are a good place to start. A missing correlation does not rule a cause out: a variable that was held constant, or one that a controller was adjusting, can affect the outcome and show no correlation with it. Then we use our engineering knowledge to validate any correlations, and we can go on to truly verify causality with a randomized designed experiment, if it is an important effect to verify.
 
 **Errors in the data**
 
-	Tools, such as least squares analysis, assume the recorded data has no error. But most engineering systems have error in their measurements, some of it quite large, since much of the data is collected by automated systems under non-ideal conditions.
+	Tools such as least squares analysis assume the :math:`x`-variables are recorded without error: all the error is assigned to :math:`y`. But most engineering systems have error in their measurements, some of it quite large, since much of the data is collected by automated systems under non-ideal conditions.
 
-	So we require tools that relax the assumption that measurements have no error.
+	So we require tools that allow for error in every recorded variable.
 
 **Missing data**
 
@@ -198,7 +200,8 @@ Issues faced with engineering data
 	*	deal with missing data
 	*	deal with 3-D and higher dimensional data sets
 	*	be able to combine data on the same object, that is stored in different data tables
-	*	handle collinearity in the data (low signal to noise ratio)
+	*	handle collinearity in the data
+	*	separate the signal from the noise when the signal to noise ratio is low
 	*	assume measurement error in all the recorded data.
 
 Latent variable methods are a suitable tool that meet these requirements.
