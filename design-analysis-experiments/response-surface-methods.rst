@@ -916,7 +916,10 @@ The general approach for response surface modelling
 
 	Response surface methods generally work best when the variables we adjust are numerically continuous. Categorical variables (yes/no, catalyst A or B) are handled by fixing them at one or the other value, and then performing the optimization conditional on those selected values. It is always worth investigating the alternative values once the optimum has been reached.
 
-#.	Many software packages provide tools that help with an RSM study. If you would like to use R in your work, we highly recommend the ``rsm`` package by :index:`Russel Lenth <single: Lenth, Russel>`, available in R. You can read more about the package in `this article <https://cran.r-project.org/web/packages/rsm/vignettes/rsm.pdf>`_ as well as a `case-study <https://cran.r-project.org/web/packages/rsm/vignettes/rs-illus.pdf>`_.
+#.	Many software packages provide tools that help with an RSM study.
+	The ``process_improve`` package used in this section is one: ``analyze_experiment`` fits a model
+	and tests for curvature, and ``optimize_responses`` finds the stationary point of a fitted
+	quadratic model and classifies it.
 
 .. _DOE-EVOP:
 

@@ -95,25 +95,6 @@ For these reasons the least squares model cannot be solved by inverting the :mat
 	print(np.linalg.det(XtX))
 	# 0.0
 
-.. code-block:: r
-
-	int <- c(1, 1, 1, 1)
-	A <- c(-1, +1, -1, +1)
-	B <- c(-1, -1, +1, +1)
-	C = A * B
-	X = cbind(int, A, B, C, AB=A*B,
-		  AC=A*C, BC=B*C, ABC=A*B*C)
-
-	XtX <- t(X) %*% X
-	print("The X'X matrix is = ")
-	print(XtX)
-
-	print('Calculate the inverse (it will fail!)')
-	solve(XtX)
-
-	# We cannot, since the determinant is 0:
-	det(XtX)
-
 To resolve this problem we can reformulate the model to obtain independent columns, grouping together the columns which are identical. There are now 4 equations and 4 unknowns:
 
 .. math::

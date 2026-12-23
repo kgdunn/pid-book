@@ -1,6 +1,6 @@
 .. TODO
 
-	Website with DOE problems and R code: https://www.stat.ualberta.ca/~wiens/stat368/stat368.html
+	Website with DOE problems: https://www.stat.ualberta.ca/~wiens/stat368/stat368.html
 	DOE Textbook: https://users.stat.umn.edu/~gary/Book.html
 
 	Mention that experiments don't have to be done in order. Can be done in parallel (e.g. growing plants).
