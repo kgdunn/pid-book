@@ -1,6 +1,6 @@
 .. TODO
 
-	Website with DOE problems and R code: https://www.stat.ualberta.ca/~wiens/stat368/stat368.html
+	Website with DOE problems: https://www.stat.ualberta.ca/~wiens/stat368/stat368.html
 	DOE Textbook: https://users.stat.umn.edu/~gary/Book.html
 
 	Mention that experiments don't have to be done in order. Can be done in parallel (e.g. growing plants).
@@ -271,6 +271,8 @@ Design and analysis of experiments in context
 This chapter will take a totally different approach to learning about and understanding systems in general, not only (chemical) engineering systems. The systems we could apply this to could be as straightforward as growing plants or perfecting your favourite recipe at home. Or they may be as complex as the entire production line in a large factory producing multiple products and shipping them to customers.
 
 
+.. _kg-experiment:
+
 In order to learn about a system, we have to disturb it and change it. This is to ensure cause and effect. If we do not intentionally change the system, we are only guessing, or using our intuition. To disturb the system, we change several factors. When we make these changes, we say that we have "run an experiment".
 
 In this chapter we learn the best way to intentionally disturb the system to learn more about it. We will use some of the tools of :ref:`least squares modelling <SECTION-least-squares-modelling>`, :ref:`visualization <SECTION-data-visualization>` and :ref:`univariate statistics <SECTION-univariate-review>` that were described in earlier chapters. Where necessary, we will refer back to those earlier sections.
@@ -294,15 +296,23 @@ Every experiment has these two components:
 	pair: factor; experiments
 	pair: variable; experiments
 
-#.  An *outcome*: the result or the *response* from an experiment.
-#.  One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are also called *variables*.
+#.  .. _kg-response:
+
+    An *outcome*: the result or the *response* from an experiment.
+#.  .. _kg-factor:
+
+    One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are also called *variables*.
 
 An important aspect about the outcome is that it is always measurable--in some way. In other words, after you finish the experiment, you must have some measurement.
+
+.. _kg-qualitative-outcome:
 
 Let's use an example of growing plants. The outcome of growing a plant might be the height of the plant, or the average width of the leaves, or the number of flowers on the plant. These are numeric measurements, also called quantitative measurements. Qualitative measurements are also possible. For example, perhaps the outcome is the colour of the flower: light red, red, or dark red. A qualitative outcome might also be a description of what happened, for example, *pass* or *fail*.
 
 .. index::
 	 pair: objective; experiments
+
+.. _kg-objective:
 
 An experiment can have an *objective*, which combines an outcome and the need to adjust that outcome. For example, you may want to maximize the height of the plant. Most often you want to maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be *the same* even though you are changing factors. For example, you might want to change a recipe for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. Your outcome is taste, and your objective is "the same".
 
@@ -322,7 +332,11 @@ Another term we will use is factors. In the plant example, you could have change
 
 All experiments must have at least one factor that is changed. We distinguish between two types of factors: *numeric factors* and *categorical factors*.
 
+.. _kg-numeric-factor:
+
 Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to the plant each day. An important point about numerical variables is that there is some order to them. 15 mL of water is less than 30 mL or water. Another name for this type of factor is a quantitative factor.
+
+.. _kg-categorical-factor:
 
 Categorical factors usually take on a limited number of values. For example, soil type A or soil type B could be used to grow the plants. Categorical variables have no implicit ordering. You could have switched the names of soil A and soil B around. Categorical variables and qualitative variables can be used as synonyms.
 
@@ -334,5 +348,7 @@ Most experiments will have both numeric and categorical factors.
 
 .. index::
 	pair: run; experiments
+
+.. _kg-run:
 
 When we perform an experiment, we call it a run. If we perform eight experiments, we can say "there are eight runs" in the set of experiments.

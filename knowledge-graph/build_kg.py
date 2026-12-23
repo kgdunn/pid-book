@@ -14,6 +14,11 @@ nothing. A term whose cited line was rewritten is found again by its quote, anyw
 link has no quote, so a link whose cited line was rewritten is listed for a person to check. A term
 whose quote is gone from the book stops the build. --relocate writes the new line numbers, and the
 book's current commit, back into graph.yaml.
+
+A squash merge leaves the recorded commit out of main's history. The build then follows from the commit
+that last changed graph.yaml, which is the one that wrote the line numbers it holds. With no commit to
+follow from at all (a shallow checkout), the terms are still found by their quotes, and the build says
+that the links were not followed.
 """
 
 import difflib
@@ -56,6 +61,10 @@ ADVANCED_SECTIONS = {"DOE-RSM-canonical-analysis", "DOE-EVOP"}  # specialised su
 INDEX_ENTRY = re.compile(r":index:`([^`<]+?)\s*(?:<[^>]*>)?`|^\s*(?:pair|single):\s*([^;\n]+)")
 EM_DASH = "—"
 lines_of: dict[str, list[str]] = {}
+# A label: at the start of a line, indented inside a block, or first in a list item (a bullet, or a number and a dot).
+LABEL = re.compile(r"^[ \t]*(?:(?:[-*+]|#\.|\d+\.)[ \t]+)?\.\. _([^:`]+):[ \t]*$", flags=re.M)
+# A section title's underline: one punctuation character repeated, at the start of the line under the title.
+UNDERLINE = re.compile(r"^([=\-~^\"'`#*+:._])\1{2,}[ \t]*$")
 
 
 def book_labels() -> dict[str, str]:
@@ -63,9 +72,34 @@ def book_labels() -> dict[str, str]:
     found = {}
     for chapter in CHAPTERS:
         for rst in (BOOK / chapter).rglob("*.rst"):
-            for label in re.findall(r"^\.\. _([^:]+):", rst.read_text(encoding="utf-8"), flags=re.M):
+            for label in LABEL.findall(rst.read_text(encoding="utf-8")):
                 found[label] = str(rst.relative_to(BOOK))
     return found
+
+
+def book_anchor(term: dict, labels: dict[str, str]) -> str | None:
+    """The label the term's link goes to: its own (kg-<id>), on the page it quotes; or None.
+
+    The map opens the book in one tab, and a browser follows only an anchor there, not a text fragment. A
+    section's label is not enough: it can stand hundreds of lines above the sentence the term quotes.
+    """
+    page = term.get("evidence", "").rpartition(":")[0]
+    own = "kg-" + term["id"].replace("_", "-")
+    return own if labels.get(own) == page else None
+
+
+def label_apart(term: dict) -> bool:
+    """True when the term's own label (kg-<id>) comes after its quote, or a section title stands between them."""
+    found = book_line(term.get("evidence", ""))
+    if found is None:
+        return False
+    lines, quote = found
+    own = "kg-" + term["id"].replace("_", "-")
+    at = next((i for i, line in enumerate(lines) if (m := LABEL.match(line)) and m[1] == own), None)
+    if at is None:
+        return False
+    title = lambda i: UNDERLINE.match(lines[i]) and lines[i - 1].strip() and not UNDERLINE.match(lines[i - 1])
+    return at > quote or any(title(i) for i in range(at + 1, quote))
 
 
 def book_line(evidence: str) -> tuple[list[str], int] | None:
@@ -89,9 +123,9 @@ def quote_found(evidence: str, quote: str) -> bool:
     return squash(quote) in squash(" ".join(lines[max(0, i - 1): i + 2]))
 
 
-def git(*args: str) -> str | None:
-    """Run git in the book's checkout: its output, or None when that fails (no checkout, or an unknown commit)."""
-    done = subprocess.run(["git", "-C", str(BOOK), *args], capture_output=True, text=True, check=False)
+def git(*args: str, at: Path | None = None) -> str | None:
+    """Run git in the book's checkout (or in ``at``): its output, or None when that fails (no checkout, or an unknown commit)."""
+    done = subprocess.run(["git", "-C", str(at or BOOK), *args], capture_output=True, text=True, check=False)
     return done.stdout if done.returncode == 0 else None
 
 
@@ -121,15 +155,24 @@ def find_quote(evidence: str, quote: str) -> str | None:
     return f"{path}:{hits[len(hits) // 2] + 1}" if hits and hits[-1] - hits[0] <= 2 else None
 
 
+def start_commit(recorded: str | None) -> str | None:
+    """The commit to follow the citations from: the recorded one, or the one that last changed graph.yaml."""
+    if recorded and git("cat-file", "-e", f"{recorded}^{{commit}}") is not None:
+        return recorded
+    # A squash merge leaves the recorded commit out of the history; the last commit to change graph.yaml wrote its lines.
+    return (git("log", "-1", "--format=%H", "--", "graph.yaml", at=HERE) or "").strip() or None
+
+
 def follow_the_book(graph: dict) -> tuple[int, list[str], str | None]:
     """Move every citation to where its line is now; return how many moved, the links to check, and the book's commit."""
-    rev = graph.get("checked_against")
+    rev = start_commit(graph.get("checked_against"))
     head = (git("rev-parse", "HEAD") or "").strip() or None
     cites = [n["evidence"] for n in graph["nodes"]] + [e[3] for e in graph["edges"]]
     maps = line_maps(rev, {c.rpartition(":")[0] for c in cites}) if rev else None
-    if maps is None:
-        return 0, [], head
     moved, recheck = 0, []
+    if maps is None:  # no commit to follow from: a term is still found by its quote, a link has none
+        maps = {}
+        recheck.append("no commit to follow the citations from (a shallow checkout?), so the links were not followed")
 
     def follow(evidence: str) -> str | None:
         path, _, num = evidence.rpartition(":")
@@ -257,6 +300,11 @@ def check(graph: dict, labels: dict[str, str]) -> list[str]:
         ref = n["book_label"]
         if ref.startswith("file:") and not (BOOK / ref[5:]).is_file() or not ref.startswith("file:") and ref not in labels:
             problems.append(f"{where}: book reference {ref} does not resolve")
+        elif book_anchor(n, labels) is None:
+            label = "kg-" + n["id"].replace("_", "-")
+            problems.append(f"{where}: no label of its own on the page it quotes; put .. _{label}: before the paragraph or list item")
+        elif label_apart(n):
+            problems.append(f"{where}: its label is not before its quote in the same section")
         if not quote_found(n.get("evidence", ""), n.get("quote", "")):
             problems.append(f"{where}: quote not found at {n.get('evidence') or '(no evidence)'}")
     seen = Counter()
@@ -311,6 +359,7 @@ def main() -> None:
         ref = n["book_label"]
         label, path = (None, ref[5:]) if ref.startswith("file:") else (ref, labels[ref])
         nodes.append({**n, "found_as": n.get("found_as") or [], "book_label": label, "book_file": path,
+                      "book_anchor": book_anchor(n, labels),
                       "chapter": CHAPTERS.index(path.split("/")[0]) + 1, "level": level[n["id"]], "order": rank[n["id"]],
                       "also": also.get(n["id"], [])})
     edges = [{"source": s, "type": r, "target": t, "evidence": rest[0] if rest else "", "also": also.get((s, r, t), [])}
@@ -323,7 +372,7 @@ def main() -> None:
              "CREATE CONSTRAINT term_id IF NOT EXISTS FOR (n:Term) REQUIRE n.id IS UNIQUE;"]
     for n in nodes:
         props = ", ".join(f"{k}: {q(n[k])}" for k in ("id", "name", "definition", "aliases", "found_as", "level", "order", "book_label", "book_file",
-                                                       "chapter", "evidence", "quote", "also"))
+                                                       "book_anchor", "chapter", "evidence", "quote", "also"))
         lines.append(f"CREATE (:Term:{n['type']} {{{props}}});")
     for e in edges:
         lines.append(f"MATCH (a:Term {{id: {q(e['source'])}}}), (b:Term {{id: {q(e['target'])}}}) "

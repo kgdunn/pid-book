@@ -96,6 +96,16 @@ Terms. Aim for the 30 to 40 ideas a reader most needs; fewer is fine.
   on the next line takes the formula with it, as the text writes it (``:math:`...` ``), so the map
   draws the formula and the quote does not end in mid-air. The check reads the line before and the
   line after as well.
+- In the text, put the label `.. _kg-<id>:` (the id with hyphens for underscores) and a blank line
+  before the paragraph that holds the quote, at its indent. In a list item, the label follows the
+  item's marker, and the item's text moves to the line after a blank line, at the same column; a
+  label between two items would split the list. The map's link opens the book there. A label follows
+  a paragraph or a section title, or stands straight above a figure, a code block or a table, which
+  take it inside them. After a list, put it in the list's last item; after an equation, an image, a
+  note or another block, put it above the nearest figure, code block or table ahead, or else before
+  the paragraph or list item ahead, in the quote's section: in the PDF a label after such a block
+  takes the place of the blank line after it, and the paragraph runs on from it. A comment writes
+  nothing to the PDF, so a label goes above a comment, not between it and the paragraph.
 
 Links.
 - One per line: [source, VERB, target, "PATH:LINE"], with a verb from VERBS in kg/build_kg.py.
@@ -104,8 +114,9 @@ Links.
 - Every term needs at least one link.
 
 Then run "python kg/build_kg.py ." and correct kg/graph.yaml until it prints "checks passed".
-Never change kg/build_kg.py to make it pass. Commit kg/graph.yaml with the two files the check
-writes, kg/doe_kg.json and kg/doe_kg.cypher.
+Never change kg/build_kg.py to make it pass. Commit the labelled texts first, then set
+"checked_against" to that commit, run the check again, and commit kg/graph.yaml with the two
+files the check writes, kg/doe_kg.json and kg/doe_kg.cypher.
 ```
 
 The check is what makes the map trustworthy: no term is in it whose quoted words are not on the line

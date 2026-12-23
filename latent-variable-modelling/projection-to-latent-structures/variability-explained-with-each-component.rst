@@ -46,8 +46,9 @@ one standard error of the best.
 	# Raw X and Y may be passed: the scaling is fit inside every fold.
 	result = PLS.select_n_components(X, Y, random_state=0)
 	print(result.n_components)                     # 1
-	print(result.rmsecv["total"].round(2))         # A=1: 10.88, A=2: 11.02, A=3: 11.08
-	print(result.r2y_validated["total"].round(3))  # A=1: 0.537, A=2: 0.525, A=3: 0.519
+	# One value per number of components, A, from one to three:
+	print(result.rmsecv["total"].round(2).tolist())         # [10.88, 11.02, 11.08]
+	print(result.r2y_validated["total"].round(3).tolist())  # [0.537, 0.525, 0.519]
 
 For this small data set cross-validation retains a single component. The cross-validated
 :math:`Q^2_Y` is highest at :math:`A = 1` (0.54) and edges down as further components are added, so the
@@ -129,7 +130,7 @@ modelled as well.
 ..
 .. This question is best answered by first reading the subsection above called ":ref:`How do I use a PLS model on new data <LVM-PLS-on-new-data>`". After that, please read the description of deflation in the section on the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>`.
 
-.. Comparison to MLR (using R)
+.. Comparison to MLR
 .. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ..
 .. .. Still to come.

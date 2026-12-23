@@ -32,7 +32,7 @@ software now defaults to a colour scale designed to be *perceptually uniform*: e
 data appear as equal steps in colour, the scale converts sensibly to grayscale, and it remains
 readable for colour-blind readers. Examples are the ColorBrewer schemes of Harrower and Brewer
 (2003), listed in the :ref:`references <visualization_references>`, and the viridis and cividis
-colour maps that ship with matplotlib, Plotly and R. Avoid the older rainbow (or "jet") colour
+colour maps that ship with matplotlib and Plotly. Avoid the older rainbow (or "jet") colour
 scale: its perceived brightness rises and falls along the scale, which creates bands and false
 boundaries that are not in the data. A grayscale axis, ranging from black to white, remains a safe
 progression for printed output.

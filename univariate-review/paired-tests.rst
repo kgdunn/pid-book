@@ -73,7 +73,7 @@ The disadvantage of the paired test is that we lose degrees of freedom. Let's se
 		.. math::
 			\overline{w} - c_t \frac{s_w}{\sqrt{n}} < \mu_w < \overline{w} + c_t \frac{s_w}{\sqrt{n}}
 
-		The value of :math:`c_t` is taken from the :math:`t`-distribution with :math:`n-1` degrees of freedom at the level of confidence required: use the ``qt(...)`` function in R to obtain the values of :math:`c_t`.
+		The value of :math:`c_t` is taken from the :math:`t`-distribution with :math:`n-1` degrees of freedom at the level of confidence required: use the ``t.ppf(...)`` function from ``scipy.stats`` to obtain the values of :math:`c_t`.
 
 The :index:`loss of degrees of freedom <single: degrees of freedom; loss of>` is the cost of
 pairing. The same :math:`2n` measurements, made instead on :math:`2n` separate objects (two

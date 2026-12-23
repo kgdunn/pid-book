@@ -16,6 +16,14 @@ We can perform several runs (experiments) at level A, and some runs at level B. 
 Recap of group-to-group differences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-two-group-comparison:
+
+.. _kg-confidence-interval:
+
+.. _kg-t-distribution:
+
+.. _kg-practical-significance:
+
 We have already seen in the :ref:`univariate statistics section <univariate-group-to-group-differences-no-reference-set>` how to analyze this sort of data. We first calculate a pooled variance, then a :math:`z`-value, and finally a confidence interval based on this :math:`z`. Please refer back to that section to review the important assumptions we have to make to arrive at this equation:
 
 .. math::
@@ -36,6 +44,8 @@ We consider the effect of changing from condition A to condition B to be a *stat
 
 How many runs at each level?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _kg-pooled-variance:
 
 The recap above pooled the two groups into a single variance, :math:`s_P^2`, which already assumes the spread at level A equals the spread at level B. Before running the experiment, there is a planning question hiding inside that assumption: if the budget allows a fixed total of :math:`N` runs, how many should be measured at level A and how many at level B?
 
@@ -119,6 +129,8 @@ Runs at A  Runs at B  Variance    Efficiency
 
 Now the best split is 3 runs at level A and 9 at level B, and the balanced split has fallen to 80.0% efficiency. The extra runs at level B offset its larger variance, keeping the term :math:`\sigma_B^2 / n_B` from dominating the sum. With equal costs the variance is smallest when the runs are shared in proportion to the standard deviations, :math:`n_A : n_B = \sigma_A : \sigma_B`, which places 3 and 9 runs here.
 
+.. _kg-allocating-runs-between-two-levels:
+
 Cost can move the split away from even in the same way. Suppose the two levels have the same variance, but a run at level A costs twice as much as a run at level B, and the budget is fixed at a total cost of 24, so that :math:`2 n_A + n_B = 24`. The third call above finds that the variance is smallest with 7 runs at level A and 10 at level B: an unbalanced design whose total run count is not even. Combining both effects, the variance is smallest when
 
 .. math::
@@ -132,39 +144,44 @@ In practice the two variances are seldom known before the experiment, whereas th
 Using linear least squares models
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. _kg-indicator-variable:
+
 There's another interesting way that you can analyze data from an A versus B set of tests and get the identical result to the methods we showed in the section where :ref:`we made group-to-group comparisons <univariate-group-to-group-differences-no-reference-set>`. In this method, instead of using a :math:`t`-test, we use a least squares model of the form:
 
 .. math::
 
-	y_i = b_0 + g d_i
+	y_i = b_0 + g d_i + e_i
 
-where :math:`y_i` is the response variable :math:`d_i` is an indicator variable. For example, :math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model, and then examine the *confidence interval* for the coefficient :math:`g`. The following R function uses the :math:`y`-values from experiments under condition A and the values under condition B to calculate the least squares model:
+where :math:`y_i` is the response variable and :math:`d_i` is an indicator variable. For example, :math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model, and then examine the *confidence interval* for the coefficient :math:`g`.
+The code below compares reactors TK104 and TK107 from :ref:`the carbon dioxide exercise in the
+univariate section <univariate-CO2-question>` both ways: first with the pooled variance, then with
+the least squares model:
 
-.. code-block:: s
+.. code-block:: python
 
-	lm_difference <- function(groupA, groupB)
-	{
-	    # Build a linear model with groupA = 0, and groupB = 1
+	import numpy as np
+	from process_improve.regression import OLS
+	from process_improve.univariate import ttest_independent
 
-	    y.A <- groupA[!is.na(groupA)]
-	    y.B <- groupB[!is.na(groupB)]
-	    x.A <- numeric(length(y.A))
-	    x.B <- numeric(length(y.B)) + 1
-	    y <- c(y.A, y.B)
-	    x <- c(x.A, x.B)
-	    x <- factor(x, levels=c("0", "1"), labels=c("A", "B"))
+	brittle = pd.read_csv("https://openmv.net/file/brittleness-index.csv")
+	group_A = brittle["TK104"].dropna()     # condition A: d = 0
+	group_B = brittle["TK107"].dropna()     # condition B: d = 1
 
-	    model <- lm(y ~ x)
-	    return(list(summary(model), confint(model)))
-	}
+	# The pooled variance, the z-value and its confidence interval.
+	pooled = ttest_independent(group_A, group_B, conflevel=0.95)
+	print(f"z = {pooled['t value']:.4f}, "
+	      f"{pooled['ConfInt: Lo']:.1f} <= difference <= {pooled['ConfInt: Hi']:.1f}")
+	# z = 1.4056, -21.4 <= difference <= 119.6
 
-	brittle <- read.csv('https://openmv.net/file/brittleness-index.csv')
+	# The least squares model: y against the indicator variable d.
+	y = np.concatenate((group_A, group_B))
+	d = np.concatenate((np.zeros(len(group_A)), np.ones(len(group_B))))
+	model = OLS().fit(d.reshape(-1, 1), y)
+	lower, upper = model.conf_intervals_[0]
+	print(f"g = {model.coefficients_[0]:.1f}, {lower:.1f} <= g <= {upper:.1f}")
+	# g = 49.1, -21.4 <= g <= 119.6
 
-	# We developed the "group_difference" function in the Univariate section
-	group_difference(brittle$TK104, brittle$TK107)
-	lm_difference(brittle$TK104, brittle$TK107)
-
-Use this function in the same way you did in :ref:`the carbon dioxide exercise in the univariate section <univariate-CO2-question>`. For example, you will find when comparing TK104 and TK107 that :math:`z = 1.4056` and the confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
+Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the confidence interval is :math:`-21.4 \leq \mu_{107} - \mu_{104}\leq 119.6`. Similarly, when coding :math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares confidence interval for parameter :math:`g`: :math:`-21.4 \leq g \leq 119.6`. This is a little surprising, because the first method creates a pooled variance and calculates a :math:`z`-value and then a confidence interval. The least squares method builds a linear model, and then calculates the confidence interval from the standard error of :math:`g`, which it estimates from the model's residuals.
 
 Both methods give identical results, but by very different routes.
 
@@ -177,9 +194,17 @@ The importance of randomization
 	pair: randomization; experiments
 	pair: pairing; experiments
 
+.. _kg-randomization:
+
 We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-set>` that experiments must be performed in random order to avoid any unmeasured, and uncontrolled, disturbances from impacting the system.
 
+.. _kg-ex-tea:
+
+.. _kg-ref-fisher:
+
 The concept of randomization was elegantly described in an example by Fisher in Chapter 2 of his book, :ref:`The Design of Experiments <DOE_references>`. A lady claims that she can taste the difference in a cup of tea when the milk is added after the tea or when the tea is added after the milk. By setting up :math:`N` cups of tea that contain either the milk first (M) or the tea first (T), the lady is asked to taste these :math:`N` cups and make her assessment. Fisher shows that if the experiments are performed in random order, the actual set of decisions made by the lady are just one of many possible outcomes. He calculates all possibilities (we show how below), and then he calculates the probability of the lady's actual set of decisions being due to chance alone. If the lady has test score values better than by random chance, then there is a reasonable claim the lady is reliable.
+
+.. _kg-randomization-test:
 
 Let's take a look at a more engineering-oriented example. We :ref:`previously considered <univariate-CO2-question>` the brittleness of a material made in either TK104 or TK107. The same raw materials were charged to each reactor. So, in effect, we are testing the difference due to using reactor TK104 or reactor TK107. Let's call them case A (TK104) and case B (TK107) so the notation is more general. We collected 20 brittleness values from TK104 and 23 values from TK107. We will only use the first 8 values from TK104 and the first 9 values from TK107 (you will see why soon):
 
@@ -193,11 +218,17 @@ Let's take a look at a more engineering-oriented example. We :ref:`previously co
 
 Fisher's insight was to create one long vector of these outcomes (length of vector = :math:`n_A + n_B`) and randomly assign "A" to :math:`n_A` of the values and "B" to :math:`n_B` of the values. One can show that there are :math:`\dfrac{(n_A + n_B)!}{n_A! n_B!}` possible combinations. For example, if :math:`n_A=8` and :math:`n_B = 9`, then the number of unique ways to split these 17 experiments into two groups of 8 (A) and 9 (B) is 24,310 ways. For example, one way is BABB ABBA ABAB BAAB A, and you would therefore assign the experimental values accordingly (B = 254, A = 440, B = 501, B = 368, A = 697, etc.).
 
+.. _kg-null-hypothesis:
+
 Only one of the 24,310 sequences will correspond to the actual data printed in the above table. Although all the other realizations are possible, they are fictitious. We do this because the null hypothesis, the statement a test takes as true until the data give evidence against it, is that there is no difference between A and B. Values in the table could have come from either system.
 
 So for each of the 24,310 realizations, we calculate the difference of the averages, :math:`\overline{y}_B - \overline{y}_A`, and plot a histogram of these differences. This is shown below, together with a vertical line indicating the actual realization in the table. There are 4956 permutations that had a greater difference than the one actually realized; that is, 79.6% of the combinations had a difference no greater than it.
 
+.. _kg-ex-brittleness:
+
 Had we used a formal test of differences where we pooled the variances, we would have found a :math:`z`-value of 0.8435, and the probability of obtaining that value, using the :math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how close they agree?
+
+.. _kg-reference-distribution:
 
 You can build the reference distribution yourself; enumerating all 24,310 splits takes under a second:
 

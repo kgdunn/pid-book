@@ -224,37 +224,6 @@ To calculate the least squares model:
 	      f"the predicted y = "
 	      f"{round(y_predicted, 3)}")
 
-.. code-block:: r
-
-	x <- c(10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5)
-	y <- c(8.04, 6.95, 7.58, 8.81, 8.33, 9.96,
-	      7.24, 4.26, 10.84, 4.82, 5.68)
-
-	# "Calculate for me the linear model,
-	# where y is described by x"
-	mod.ls <- lm(y ~ x)
-
-	# Call:
-	# lm(formula = y ~ x)
-	#
-	# Coefficients:
-	# (Intercept)            x
-	#	       3.0001       0.5001
-
-	# You can get more information with
-	summary(mod.ls)
-
-	print('The model coefficients are: ')
-	coefficients(mod.ls)
-
-	b0 <- coefficients(mod.ls)[1]
-	b1 <- coefficients(mod.ls)[2]
-	x.new <- 5.5
-	y_predicted <- b0 + b1 * x.new
-	paste0('Given a new x value of ', x.new,
-	       ' the predicted y = ',
-	       round(y_predicted, 3))
-
 *	:math:`b_0 = 3.0`
 *	:math:`b_1 = 0.5`
 *	When :math:`x_i = 5.5`, then :math:`\hat{y}_i = 3.0 + 0.5 \times 5.5 = 5.75`
@@ -271,8 +240,8 @@ provides a convenient API that fits naturally with Pandas data frames. It follow
 estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_``
 attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are
 specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses
-``coef_``), and printing the fitted model gives a summary in the layout of R's
-``summary(lm(...))``, which ``LinearRegression`` does not provide. We will use it again on the
+``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression``
+does not provide. We will use it again on the
 `distillation tower <https://openmv.net/info/distillation-tower>`_ data set introduced in the
 :ref:`prior section <LS_correlation_matrix_in_python>`.
 
@@ -325,9 +294,8 @@ use them in its printed summary:
 	    f"slope = {mymodel.coefficients_[0]:.5g}"
 	)
 
-	# Printing the model shows a summary in the same
-	# layout as R's summary(lm(...)), interpreted in
-	# the section on software output:
+	# Printing the model shows a summary of the fit,
+	# interpreted in the section on software output:
 	print(mymodel)
 
 We will return to this model in the :ref:`next section <standard-error-section>` to inspect its

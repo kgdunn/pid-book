@@ -18,22 +18,8 @@ Exercises
 
 .. admonition:: Solution
 
-	Once you have created an ``x`` and ``y`` variable in R, compare the output from these 3 models:
-
-	.. code-block:: s
-
-		# Model 1
-		summary(lm(y ~ x))
-
-		# Model 2
-		x.mc <- x - mean(x)
-		summary(lm(y ~ x.mc))
-
-		# Model 3
-		y.mc <- y - mean(y)
-		summary(lm(y.mc ~ x.mc))
-
-	The same comparison in Python, using ``statsmodels``, would be:
+	Once you have created an ``x`` and ``y`` variable, compare the output from these 3 models, here in
+	Python using ``statsmodels``:
 
 	.. code-block:: python
 
@@ -77,7 +63,7 @@ Exercises
 
 		\mathcal{V}\left(\hat{y}_\text{new,i}\right) = S_E^2 \left(1 + \dfrac{1}{n} + \dfrac{\left(x_\text{new}-\overline{x}\right)^2}{ \sum_j{(x_j - \overline{x})^2}} \right)
 
-	Calculating this term manually, with the ``prediction_interval`` method of the ``OLS`` class in Python, or with the ``predict(model, newdata=..., int="p")`` function in R gives the 95% prediction interval:
+	Calculating this term manually, or with the ``prediction_interval`` method of the ``OLS`` class in Python, gives the 95% prediction interval:
 
 		*	:math:`x_\text{new} = 430` °F: :math:`\hat{y}_\text{new} = 53.49 \pm 5.99`, or [47.50, 59.47]
 		*   :math:`x_\text{new} = 480` °F: :math:`\hat{y}_\text{new} = 36.92 \pm 5.90`, or [31.02, 42.82]
@@ -118,12 +104,6 @@ Exercises
 	.. literalinclude:: ../figures/least-squares/distillation-prediction-intervals.py
 		:language: python
 
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/least-squares/distillation-column-questions.R
-		:language: s
-		:lines: 1-25,30-33
-
 .. admonition:: Question
 
 	 Refit the distillation model from the previous question with a transformed temperature variable. Use :math:`1/T` instead of the actual temperature.
@@ -135,27 +115,30 @@ Exercises
 
 .. admonition:: Solution
 
-	-	Using the ``model.inv <- lm(VapourPressure ~ I(1/TempC2))`` instruction, one obtains the model summary below. The model fit has improved slightly: the standard error is 2.88 kPa, reduced from 2.99 kPa.
+	-	Fitting the model with the inverse temperature as the |x|-variable gives the model summary below
+		(the code is at the end of this solution). The model fit has improved slightly: the standard error
+		is 2.88 kPa, reduced from 2.99 kPa.
 
 		.. code-block:: text
 
 			Call:
-			lm(formula = VapourPressure ~ I(1/TempC2))
+			  OLS(fit_intercept=True, na_rm=True, conflevel=0.95)
+			  formula: VapourPressure ~ InvTempC2
 
 			Residuals:
-			     Min       1Q   Median       3Q      Max
-			-5.35815 -2.27855 -0.08518  1.95057 13.38436
+			       Min         1Q     Median         3Q        Max
+			  -5.35815   -2.27855   -0.08518    1.95057   13.38436
 
 			Coefficients:
-			             Estimate Std. Error t value Pr(>|t|)
-			(Intercept)  -120.760      4.604  -26.23   <2e-16 ***
-			I(1/TempC2) 75571.306   2208.631   34.22   <2e-16 ***
+			               Estimate  Std. Error   t value    Pr(>|t|)
+			(Intercept)  -120.76045     4.60399  -26.22953   7.224e-74 ***
+			InvTempC2    75571.30630  2208.63145  34.21635   1.671e-96 ***
 			---
-			Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+			Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 			Residual standard error: 2.88 on 251 degrees of freedom
-			Multiple R-squared: 0.8235,	Adjusted R-squared: 0.8228
-			F-statistic:  1171 on 1 and 251 DF,  p-value: < 2.2e-16
+			Multiple R-squared:  0.8235,	Adjusted R-squared:  0.8228
+			F-statistic: 1171 on 1 and 251 DF, p-value: 1.671e-96
 
 	-	The residuals have roughly the same distribution as before, maybe a little more normal on the left tail, but hardly noticeable.
 
@@ -175,12 +158,7 @@ Exercises
 
 	-	The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\pm 5.68`, or within the range [31.0 to 42.4] with 95% confidence, very similar to the prediction interval from question 2.
 
-
-	.. literalinclude:: ../figures/least-squares/distillation-column-questions.R
-		:language: s
-		:lines: 36-39,43-45,48-56,60-63
-
-	The same model in Python; ``print(model_inv)`` gives the same summary as R:
+	The code for this solution; ``print(model_inv)`` gives the summary shown above:
 
 	.. code-block:: python
 
@@ -206,7 +184,9 @@ Exercises
 	Again, for the distillation model, use the data from 2000 and 2001 to build the model (the first column in the data set contains the dates). Then use the remaining data to test the model. Use |x| = ``TempC2`` and |y| = ``VapourPressure`` in your model.
 
 		-	Calculate the RMSEP for the testing data. How does it compare to the standard error from the model?
-		-	Now use the ``influencePlot(...)`` function from the ``car`` library, to highlight the influential observations in the model building data (2000 and 2001). Show your plot with observation labels (observation numbers are OK). See part 5 of the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ for some help.
+		-	Now draw an :ref:`influence plot <LS-outlier-diagnostics-python>`, to highlight the influential
+			observations in the model building data (2000 and 2001). Show your plot with observation labels
+			(observation numbers are OK).
 		-	Explain how the points you selected are influential on the model?
 		-	Remove these influential points, and refit the model on the training data. How has the model's slope and standard error changed?
 		-	Recalculate the RMSEP for the testing data; how has it changed?
@@ -228,11 +208,7 @@ Exercises
 
 	-	The RMSEP has reduced from 4.18kPa to 3.92 kPa, a smallish reduction, given the range of the |y| variable.
 
-	.. literalinclude:: ../figures/least-squares/distillation-column-questions.R
-		:language: s
-		:lines: 1-3,8,66-89,93-94,96-108
-
-	The same steps in Python, with the rows numbered from 1 as in R:
+	The code for these steps, with the rows numbered from 1:
 
 	.. code-block:: python
 
@@ -244,7 +220,7 @@ Exercises
 		before = OLS().fit(build[["TempC2"]],
 		                   build["VapourPressure"])
 
-		# Leverage (the x-axis of R's influence plot) and
+		# Leverage (the x-axis of the influence plot) and
 		# Cook's D (its circle size), largest Cook's D first:
 		influence = pd.DataFrame(
 		    {"leverage": before.leverage_,
@@ -301,11 +277,27 @@ Exercises
 	.. literalinclude:: ../figures/least-squares/kappa-number-autocorrelation.py
 	       :language: python
 
-	or the equivalent in R:
+	The scatterplots, and the correlation shown on each, come from this code:
 
-	.. literalinclude:: ../figures/least-squares/kappa-number-autocorrelation.R
-	       :language: s
-	       :lines: 1-9,13-15,21-37
+	.. code-block:: python
+
+		import plotly.express as px
+
+		# `kappa` and `np` are from the code above. Plot the
+		# vector against itself, offset by 0 to 5 positions.
+		for lag in range(6):
+		    earlier = kappa[:len(kappa) - lag]
+		    later = kappa[lag:]
+		    r = np.corrcoef(earlier, later)[0, 1]
+		    px.scatter(x=earlier, y=later,
+		               title=f"Lag {lag}").show()
+		    print(f"Lag {lag}: r = {r:.2f}")
+		# Lag 0: r = 1.00
+		# Lag 1: r = 0.40
+		# Lag 2: r = 0.28
+		# Lag 3: r = 0.16
+		# Lag 4: r = 0.05
+		# Lag 5: r = -0.01
 
 .. admonition:: Question
 
@@ -333,18 +325,43 @@ Exercises
 			92,      260,  4900,       Yes,     38
 
 
-	-	Use software to fit a linear model that predicts the yield from these variables (the `data set is available from the website <https://openmv.net/info/bioreactor-yields>`_). See the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ for building linear models with integer variables in R.
-	-	Interpret the meaning of each effect in the model. If you are using R, then the ``confint(...)`` function will be helpful as well. Show plots of each |x| variable in the model against yield. Use a box plot for the baffles indicator variable.
+	-	Use software to fit a linear model that predicts the yield from these variables (the `data set is available from the website <https://openmv.net/info/bioreactor-yields>`_).
+	-	Interpret the meaning of each effect in the model. The confidence interval of each coefficient will be helpful as well. Show plots of each |x| variable in the model against yield. Use a box plot for the baffles indicator variable.
 	-	Now calculate the :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` matrices; include a column in the :math:`\mathbf{X}` matrix for the intercept. Since you haven't mean centered the data to create these matrices, it would be misleading to try interpret them.
-	-	Calculate the least squares model estimates from these two matrices. See the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ for doing matrix operations in R, but you might prefer to use MATLAB for this step. Either way, you should get the same answer here as in the first part of this question.
+	-	Calculate the least squares model estimates from these two matrices. You should get the same answer here as in the first part of this question.
 
 .. admonition:: Solution
 
-	-	After importing the data, just make sure the ``baffles`` variable is imported as a factor. Then build the model as usual. The computer output below shows the linear model's coefficients.
+	-	After importing the data, convert the ``baffles`` variable from ``Yes`` and ``No`` to 1 and 0. Then build the model as usual. The computer output below shows the linear model's coefficients.
 
-		.. literalinclude:: ../figures/least-squares/bioreactor-yields-problem.R
-			:language: s
-			:lines: 17-45
+		.. code-block:: python
+
+			import pandas as pd
+			from process_improve.regression import OLS
+
+			bio = pd.read_csv(
+			    "https://openmv.net/file/bioreactor-yields.csv"
+			)
+			# Code the Yes/No baffles column as 1/0:
+			bio["baffles"] = (bio["baffles"] == "Yes").astype(int)
+
+			terms = ["speed", "baffles", "temperature"]
+			bio_model = OLS().fit(bio[terms], bio["yield"])
+			print(bio_model)
+			# Residuals:
+			#        Min         1Q     Median         3Q        Max
+			#   -5.55212   -3.25428   -0.43561    2.29530    8.15190
+			#
+			# Coefficients:
+			#                Estimate  Std. Error   t value    Pr(>|t|)
+			# (Intercept)    52.48365    18.42151   2.84904     0.01728 *
+			# speed           0.00871     0.00376   2.31855     0.04288 *
+			# baffles        -9.09070     3.04881  -2.98172     0.01377 *
+			# temperature    -0.47100     0.11924  -3.94992     0.00273 **
+			#
+			# Residual standard error: 4.651 on 10 degrees of freedom
+			# Multiple R-squared:  0.8659, Adjusted R-squared:  0.8256
+			# F-statistic: 21.52 on 3 and 10 DF, p-value: 0.0001108
 
 	-	The confidence intervals for each variable is significant at the 95% level. The duration variable must be omitted from the model, because it has no variation. While it might affect the yield, there is no variability in this data set to assess that.
 
@@ -353,7 +370,7 @@ Exercises
 		* :math:`-0.74 \leq b_\text{temp} \leq -0.21`: each one degree increase in temperature lowers yield by 0.47 percentage points on average, keeping all other variables constant
 		* We cannot say anything about the effect of batch duration
 
-		The plots are not shown here, they can be drawn with ``plot(bio)`` to obtain a scatterplot matrix of plots.
+		The plots are not shown here, they can be drawn with ``px.scatter_matrix(bio)`` to obtain a scatterplot matrix of plots.
 
 	-	For the model :math:`y = b_0  + b_\text{speed}x_\text{speed} + b_\text{baffles}x_\text{baffles} + b_\text{temp}x_\text{temp}` let the coefficient vector be :math:`\mathrm{b} = [b_0, b_\text{speed},  b_\text{baffles}, b_\text{temp}]`, then we can write down the following X matrix to estimate it:
 
@@ -376,7 +393,7 @@ Exercises
 							1 &  4900 & 1 & 92
 						\end{bmatrix}
 
-		You can obtain the above :math:`\mathrm{X}` matrix in R using the ``model.matrix(model)`` function. The :math:`\mathrm{X}^T\mathrm{X}` and :math:`\mathrm{X}^T\mathrm{y}` matrices are:
+		The code at the end of this solution builds the above :math:`\mathrm{X}` matrix with ``np.column_stack``. The :math:`\mathrm{X}^T\mathrm{X}` and :math:`\mathrm{X}^T\mathrm{y}` matrices are:
 
 		.. math::
 
@@ -401,11 +418,46 @@ Exercises
 			\mathrm{b} = \left(\mathrm{X}^T\mathrm{X} \right)^{-1}\mathrm{X}^T\mathrm{y} =  \begin{bmatrix} 52.48 \\ 0.00871 \\ -9.09 \\ -0.471 \end{bmatrix}
 
 
-		This result matches the results from R. Note however that R, like most decent software packages, will not solve for the inverse of :math:`\left(\mathrm{X}^T\mathrm{X} \right)^{-1}` directly to compute :math:`\mathrm{b}`; instead it uses the `QR decomposition <https://en.wikipedia.org/wiki/QR_decomposition>`_.
+		This result matches the coefficients of the model in the first part. Note however that most
+		software packages will not invert :math:`\mathrm{X}^T\mathrm{X}` directly to compute
+		:math:`\mathrm{b}`; instead they use a matrix decomposition, such as the
+		`QR decomposition <https://en.wikipedia.org/wiki/QR_decomposition>`_.
 
-		.. literalinclude:: ../figures/least-squares/bioreactor-yields-problem.R
-			:language: s
-			:lines: 46-
+		.. code-block:: python
+
+			import numpy as np
+			import plotly.express as px
+
+			# Confidence intervals for the three slopes, to 3
+			# significant figures (the # keeps a trailing zero)
+			intervals = pd.DataFrame(bio_model.conf_intervals_,
+			                         index=terms,
+			                         columns=["lower", "upper"])
+			print(intervals.map("{:#.3g}".format))
+			#                 lower   upper
+			# speed        0.000340  0.0171
+			# baffles         -15.9   -2.30
+			# temperature    -0.737  -0.205
+
+			# Show a scatterplot matrix
+			px.scatter_matrix(bio).show()
+
+			# The model's coefficients from inv(X'X) X'y
+			X = np.column_stack([np.ones(len(bio), dtype=int),
+			                     bio[terms]])
+			y = bio["yield"].to_numpy()
+			XtX = X.T @ X
+			Xty = X.T @ y
+			print(XtX)
+			# [[       14     59100         6      1119]
+			#  [    59100 251330000     24300   4714700]
+			#  [        6     24300         6       516]
+			#  [     1119   4714700       516     91351]]
+			print(Xty)
+			# [    668 2849600     229   52082]
+			b = np.linalg.inv(XtX) @ Xty
+			print(f"{b[0]:.2f}, {b[1]:.5f}, {b[2]:.2f}, {b[3]:.3f}")
+			# 52.48, 0.00871, -9.09, -0.471
 
 .. admonition:: Question
 
@@ -479,20 +531,21 @@ Exercises
 		.. code-block:: text
 
 			Call:
-			lm(formula = Melt.Index ~ Temperature)
+			  OLS(fit_intercept=True, na_rm=True, conflevel=0.95)
+			  formula: MeltIndex ~ Temperature
 
 			Residuals:
-			    Min      1Q  Median      3Q     Max
-			-2.5771 -0.7372  0.1300  1.2035  1.2811
+			       Min         1Q     Median         3Q        Max
+			  -2.57706   -0.73723    0.12997    1.20355    1.28112
 
 			Coefficients:
-			            Estimate Std. Error t value Pr(>|t|)
-			(Intercept) --------    8.60936   4.885 0.000637
-			Temperature --------    0.01788  -4.317 0.001519
+			               Estimate  Std. Error   t value    Pr(>|t|)
+			(Intercept)    --------     8.60936   4.88515     0.00064
+			Temperature    --------     0.01788  -4.31734     0.00152
 
 			Residual standard error: 1.322 on 10 degrees of freedom
-			Multiple R-squared: 0.6508,	Adjusted R-squared: 0.6159
-			F-statistic: 18.64 on 1 and 10 DF,  p-value: 0.001519
+			Multiple R-squared:  0.6508,	Adjusted R-squared:  0.6159
+			F-statistic: 18.64 on 1 and 10 DF, p-value: 0.001519
 
 	#.	Quote a confidence interval for the slope coefficient in the model and describe what it means. Again, you may use the above software output to help answer your question.
 
@@ -556,31 +609,36 @@ Exercises
 
 .. admonition:: Solution
 
-	The solution to this question can be almost entirely solved using R, though any other language could be used. These commands, with the output that follows, were used:
+	The solution to this question can be read almost entirely from the summary that the software
+	prints for the model. This code, with its output in the comments, was used:
 
-	.. code-block:: text
+	.. code-block:: python
 
-		> distillation <- read.csv('https://openmv.net/file/distillation-tower.csv')
-		> model <- lm(distillation$VapourPressure ~ distillation$TempC2)
-		> summary(model)
+		import pandas as pd
+		from process_improve.regression import OLS
 
-		Call:
-		lm(formula = distillation$VapourPressure ~ distillation$TempC2)
+		distillation = pd.read_csv(
+		    "https://openmv.net/file/distillation-tower.csv"
+		)
+		model = OLS().fit(distillation[["TempC2"]],
+		                  distillation["VapourPressure"])
+		print(model)
+		# Residuals:
+		#        Min         1Q     Median         3Q        Max
+		#   -5.59621   -2.37597    0.06674    2.00212   14.18660
+		#
+		# Coefficients:
+		#                Estimate  Std. Error   t value    Pr(>|t|)
+		# (Intercept)   195.96141     4.87669  40.18332  2.519e-111 ***
+		# TempC2         -0.33133     0.01013  -32.69239   1.917e-92 ***
+		#
+		# Residual standard error: 2.989 on 251 degrees of freedom
+		# Multiple R-squared:  0.8098, Adjusted R-squared:  0.8091
+		# F-statistic: 1069 on 1 and 251 DF, p-value: 1.917e-92
 
-		Residuals:
-		     Min       1Q   Median       3Q      Max
-		-5.59621 -2.37597  0.06674  2.00212 14.18660
-
-		Coefficients:
-		                     Estimate Std. Error t value Pr(>|t|)
-		(Intercept)         195.96141    4.87669   40.18   <2e-16 ***
-		distillation$TempC2  -0.33133    0.01013  -32.69   <2e-16 ***
-		---
-		Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-		Residual standard error: 2.989 on 251 degrees of freedom
-		Multiple R-squared: 0.8098,	Adjusted R-squared: 0.8091
-		F-statistic:  1069 on 1 and 251 DF,  p-value: < 2.2e-16
+		# The 95% confidence interval for the slope
+		low, high = model.conf_intervals_[0]
+		print(f"{low:.2f} to {high:.2f}")  # -0.35 to -0.31
 
 
 	#.	This predictive model allows us to achieve better control of the vapour pressure, because we can predict it from temperature (measured in real-time), rather than wait several hours for the laboratory vapour pressure value. The slope coefficient is -0.331, and since no units were given, I can't expect any in your solution; however one should report the units, which is this case would be units of pressure divided by units temperature (e.g. psi/K). What this means, in terms of feedback control of the vapour pressure is that we must decrease the temperature to raise the vapour pressure. This is important when tuning the feedback control loop in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we have to add a large amount of energy into the distillation column to achieve a smallish reduction in vapour pressure?  The answer depends heavily on the units, which I omitted to provide.
@@ -610,16 +668,10 @@ Exercises
 			:width: 750px
 			:scale: 60
 
-	I recommended that you reproduce R's output yourself. The code below calculates these same values.
+	I recommended that you reproduce the software's output yourself. The code below calculates these same values.
 
 	.. literalinclude:: ../figures/least-squares/distillation-least-squares.py
 	       :language: python
-
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/least-squares/distillation-least-squares.R
-	       :language: s
-	       :lines: 1-67,70-82
 
 .. admonition:: Question
 
@@ -633,23 +685,31 @@ Exercises
 
 	#.	Build a linear model that uses the presence (represent it as 1) or absence (represent it as 0) of baffles to predict yield. Interpret the slope and intercept term.
 
-		*Note*: if you use R it will automatically convert the ``baffles`` variable to 1's and 0's for you. If you wanted to make the conversion yourself, to  verify what R does behind the scenes, try this:
+		*Note*: the ``baffles`` column in the data file holds the text ``Yes`` and ``No``. To convert it
+		to 1's and 0's, try this:
 
-		.. code-block:: s
+		.. code-block:: python
+
+			import pandas as pd
 
 			# Read in the data frame
-			bio <- read.csv('https://openmv.net/file/bioreactor-yields.csv')
+			bio = pd.read_csv(
+			    "https://openmv.net/file/bioreactor-yields.csv"
+			)
 
-			# Force the baffles variables to 0's and 1's
-			bio$baffles <- as.numeric(bio$baffles) - 1
+			# Convert the baffles variable to 0's and 1's
+			bio["baffles"] = (bio["baffles"] == "Yes").astype(int)
 
 	#.	Which variable(s) would you change to boost the batch yield, at the lowest cost of implementation?
 
-	#.	Use the ``plot(bio)`` function in R, where ``bio`` is the data frame you loaded using the ``read.csv(...)`` function. R notices that ``bio`` is not a single variable, but a group of variables, i.e. a data frame, so it plots what is called a *scatterplot matrix* instead. Describe how the scatterplot matrix agrees with your interpretation of the slopes in parts 1, 2 and 3 of this question.
+	#.	Draw a *scatterplot matrix* of the data: a grid of scatter plots, one for each pair of
+		variables. One way is ``px.scatter_matrix(bio)`` from ``plotly.express``, where ``bio`` is the
+		data frame you loaded with ``pd.read_csv(...)``. Describe how the scatterplot matrix agrees with
+		your interpretation of the slopes in parts 1, 2 and 3 of this question.
 
 .. admonition:: Solution
 
-	The R code (below) was used to answer all questions.
+	The code at the end of this solution was used to answer all questions.
 
 	#.
 		*	The model is: :math:`\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature.
@@ -691,8 +751,24 @@ Exercises
 			:align: center
 			:alt:	fake width
 
-	.. literalinclude:: ../figures/least-squares/bioreactor-regression-assignment.R
-		:language: s
+	.. code-block:: python
+
+		import plotly.express as px
+		from process_improve.regression import OLS
+
+		# `bio` is the data frame from the question, with
+		# the baffles coded as 0 and 1.
+		for x_name in ["temperature", "speed", "baffles"]:
+		    print(OLS().fit(bio[[x_name]], bio["yield"]))
+		# (Intercept)   102.51972    14.25794   7.19036   1.101e-05 ***
+		# temperature    -0.68568     0.17651  -3.88470     0.00217 **
+		# (Intercept)   -20.26036    30.34636  -0.66764     0.51700
+		# speed           0.01610     0.00716   2.24822     0.04414 *
+		# (Intercept)    54.87500     2.61348  20.99688   7.899e-11 ***
+		# baffles       -16.70833     3.99216  -4.18528     0.00126 **
+
+		# Scatterplot matrix
+		px.scatter_matrix(bio).show()
 
 .. admonition:: Question
 
@@ -720,11 +796,13 @@ Exercises
 			:width: 750px
 			:align: center
 
-		I've chosen to use the ``sp`` or ``scatterplot`` function from the ``car`` library. It shows the scatterplot smoother (a.k.a. loess line) as solid red, the spread around the smoother (dashed red), the least squares regression line (black) and boxplots for each axis.
+		The figure shows the least squares line (solid), a LOESS smoother (dashed), the spread about the
+		smoother (dotted) and a box plot for each axis.
 
 		This is a great example of an information-rich visualization: packing the maximum amount of information into a small space. This plot answers so many questions we might have about the data.
 
-	#.	The ``cov(...)`` command supplies the variance and covariance, and the ``cor(...)`` command gives the correlation.
+	#.	The ``cov()`` method of the data frame supplies the variance and covariance, and the ``corr()``
+		method gives the correlation.
 
 		*	Variance of input gas flow rate = 1.15 [gas flow units] :math:`^2`
 		*	Variance of CO\ :sub:`2` = 10.3 [CO\ :sub:`2` units] :math:`^2`
@@ -733,13 +811,13 @@ Exercises
 
 		From my experience with data, I personally would interpret this as a reasonably strong correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of a relationship to confidently say that "the CO\ :sub:`2` output does decrease at higher gas flow rates".
 
-	#.	From the R model output:
+	#.	From the model output:
 
-	 	*	intercept is -1.44 units of CO\ :sub:`2`
-		*	slope is 53.4 :math:`\frac{[\text{units of CO}_2]}{[\text{units of gas flow}]}`
+		*	intercept is 53.4 units of CO\ :sub:`2`
+		*	slope is -1.45 :math:`\frac{[\text{units of CO}_2]}{[\text{units of gas flow}]}`
 
 	#.
-		*	From the R model output: :math:`R^2 = 0.2347`
+		*	From the model output: :math:`R^2 = 0.2347`
 		*	From earlier, the squared correlation is :math:`(-0.484)^2 = 0.2347`, the same value.
 		*	Correlation can be interpreted as the square root of the :math:`R^2` value when regressing :math:`y` on :math:`x` (i.e. fitting a linear model to :math:`y` using :math:`x` as the input), with the sign taken from the slope: here :math:`r = -\sqrt{0.2347} = -0.484`.
 		*	Most novices would be misled and consider an :math:`R^2` value of 0.23 quite low. But notice that there is a repeatable and consistent negative linear relationship between :math:`x` and :math:`y` in this data.
@@ -749,8 +827,63 @@ Exercises
 
 		This also calls into question the interpretation of the :math:`R^2` value in regression. :math:`R^2` is just the square of the correlation coefficient. Recall from class the slide on the `Wikipedia examples of correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_: there were examples where :math:`r(x,y) = \sqrt{R^2}` was zero, but still a strong *relationship* existing in the data. So we should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables. And bear its quadratic nature in mind  - interpreting the correlation is actually easier, and more "linear", in that a 0.2 improvement in correlation means the same thing when going from :math:`r=0.2` to 0.4, as it does when going from :math:`r=0.7` to 0.9 (not so for :math:`R^2`).
 
-	.. literalinclude:: ../figures/least-squares/CO2-gas-furnace-question.R
-		:language: s
+	.. code-block:: python
+
+		import numpy as np
+		import pandas as pd
+		import plotly.express as px
+		from process_improve.regression import OLS
+		from scipy.stats import probplot
+
+		gas = pd.read_csv(
+		    "https://openmv.net/file/gas-furnace.csv"
+		)
+
+		# Scatter plot with a smoother, and a box plot of
+		# each variable
+		fig = px.scatter(gas, x="InputGasRate", y="CO2",
+		                 trendline="lowess",
+		                 marginal_x="box", marginal_y="box")
+		fig.show()
+
+		# (Co)variance, to 3 significant figures, and
+		# correlation
+		print(gas.cov().map("{:.3g}".format))
+		#              InputGasRate    CO2
+		# InputGasRate         1.15  -1.66
+		# CO2                 -1.66   10.3
+		r = gas["InputGasRate"].corr(gas["CO2"])
+		print(f"r = {r:.3f}, r squared = {r**2:.4f}")
+		# r = -0.484, r squared = 0.2347
+
+		# Linear model
+		gas_model = OLS().fit(gas[["InputGasRate"]], gas["CO2"])
+		print(gas_model)
+		# (Intercept)     53.42694     0.16333  327.11645   0.000e+00 ***
+		# InputGasRate    -1.44605     0.15229  -9.49523   7.968e-19 ***
+		# Multiple R-squared:  0.2347, Adjusted R-squared:  0.2321
+
+		# ANOVA values
+		y_mean = gas["CO2"].mean()
+		RegSS = ((gas_model.fitted_values_ - y_mean) ** 2).sum()
+		RSS = (gas_model.residuals_ ** 2).sum()
+		TSS = ((gas["CO2"] - y_mean) ** 2).sum()
+		mean_square_residual = RSS / gas_model.df_resid_
+		print(f"RegSS = {RegSS:.1f}, RSS = {RSS:.1f}, "
+		      f"TSS = {TSS:.1f}")
+		# RegSS = 709.9, RSS = 2314.9, TSS = 3024.8
+		print(f"Mean squares: {mean_square_residual:.2f} and "
+		      f"{TSS / (len(gas) - 1):.1f}, "
+		      f"S_E = {np.sqrt(mean_square_residual):.1f}")
+		# Mean squares: 7.87 and 10.3, S_E = 2.8
+
+		# Test normality of the residuals
+		quantiles, ordered = probplot(gas_model.residuals_,
+		                              fit=False)
+		fig = px.scatter(x=quantiles, y=ordered, trendline="ols",
+		                 labels={"x": "Normal quantile",
+		                         "y": "Residual"})
+		fig.show()
 
 .. admonition:: Question
 
@@ -800,30 +933,40 @@ Exercises
 		.. literalinclude:: ../figures/least-squares/voltage_linear_model.py
 			:language: python
 
-		If you used ``R`` to fit the model, you would written something like this::
+		The ``OLS`` class from ``process_improve`` fits the same model, and prints a summary of it:
 
-			> V <- c(0.01, 0.12, 0.24, 0.38, 0.51, 0.67, 0.84, 1.01, 1.15, 1.31)
-			> T <- c(273, 293, 313, 333, 353, 373, 393, 413, 433, 453)
-			> model <- lm(T ~ V)
-			> summary(model)
+		.. code-block:: python
 
-			Call:
-			lm(formula = T ~ V)
+			import pandas as pd
+			from process_improve.regression import OLS
 
-			Residuals:
-			    Min      1Q  Median      3Q     Max
-			-6.9272 -2.1212 -0.1954  2.7480  5.4239
+			thermocouple = pd.DataFrame({
+			    "V": [0.01, 0.12, 0.24, 0.38, 0.51,
+			          0.67, 0.84, 1.01, 1.15, 1.31],
+			    "T": [273, 293, 313, 333, 353,
+			          373, 393, 413, 433, 453],
+			})
+			calibration = OLS().fit(thermocouple[["V"]],
+			                        thermocouple["T"])
+			print(calibration)
+			# Residuals:
+			#        Min         1Q     Median         3Q        Max
+			#   -6.92724   -2.12117   -0.19543    2.74805    5.42393
+			#
+			# Coefficients:
+			#                Estimate  Std. Error   t value    Pr(>|t|)
+			# (Intercept)   278.57426     2.20401  126.39402   1.716e-14 ***
+			# V             135.29765     2.92190  46.30462   5.229e-11 ***
+			#
+			# Residual standard error: 3.916 on 8 degrees of freedom
+			# Multiple R-squared:  0.9963, Adjusted R-squared:  0.9958
+			# F-statistic: 2144 on 1 and 8 DF, p-value: 5.229e-11
 
-			Coefficients:
-			            Estimate Std. Error t value Pr(>|t|)
-			(Intercept)  278.574      2.204  126.39 1.72e-14 ***
-			V            135.298      2.922   46.30 5.23e-11 ***
-			---
-			Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-			Residual standard error: 3.916 on 8 degrees of freedom
-			Multiple R-squared: 0.9963,	Adjusted R-squared: 0.9958
-			F-statistic:  2144 on 1 and 8 DF,  p-value: 5.229e-11
+			# The standard error, and the prediction at 1.00 mV
+			new = pd.DataFrame({"V": [1.00]})
+			print(f"S_E = {calibration.se_:.2f} K, "
+			      f"T = {calibration.predict(new)[0]:.1f} K")
+			# S_E = 3.92 K, T = 413.9 K
 
 	#.	The :math:`R^2` value from this linear fit is :math:`R^2 = 0.996`, which being so close to 1.0, implies the linear relationship in the data is strong (the linear model fits the data very well) - that's all.
 
@@ -845,13 +988,14 @@ Exercises
 
 .. admonition:: Question
 
-	#.	Use the linear model you derived in the :ref:`gas furnace question <gas_furnace_LS_question>`, where you used the gas flow rate to predict the CO\ :sub:`2` measurement, and construct the analysis of variance table (ANOVA) for the dataset. Use your ANOVA table to reproduce the residual standard error, :math:`S_E` value, that you get from the R software output.
+	#.	Use the linear model you derived in the :ref:`gas furnace question <gas_furnace_LS_question>`, where you used the gas flow rate to predict the CO\ :sub:`2` measurement, and construct the analysis of variance table (ANOVA) for the dataset. Use your ANOVA table to reproduce the residual standard error, :math:`S_E` value, that you get from the software output.
 
-		Go through the `R tutorial <https://learnche.org/4C3/Software_tutorial>`_ to learn how to efficiently obtain the residuals and predicted values from a linear model object.
+		The ``residuals_`` and ``fitted_values_`` attributes of a fitted ``OLS`` model hold the residuals
+		and the predicted values.
 
 	#.	Also for the above linear model, verify whether the residuals are normally distributed.
 
-	#.	Use the linear model you derived in :ref:`the thermocouple question <thermocouple_LS_question>`, where you used the voltage measurement to predict the temperature, and construct the analysis of variance table (ANOVA) for that dataset. Use your ANOVA table to reproduce the residual standard error, :math:`S_E` value, that you get from the R software output.
+	#.	Use the linear model you derived in :ref:`the thermocouple question <thermocouple_LS_question>`, where you used the voltage measurement to predict the temperature, and construct the analysis of variance table (ANOVA) for that dataset. Use your ANOVA table to reproduce the residual standard error, :math:`S_E` value, that you get from the software output.
 
 .. admonition:: Solution
 
@@ -867,7 +1011,7 @@ Exercises
 		Total               :math:`y_i - \overline{\mathrm{y}}`       :math:`n-1 = 295`   3024.8         10.3
 		=================== ========================================= =================== ============== ========================================
 
-		The residual standard error, or just standard error, :math:`S_E = \sqrt{\frac{2314.9}{296-2}} = 2.8` %CO\ :sub:`2`, which agrees with the value from R.
+		The residual standard error, or just standard error, :math:`S_E = \sqrt{\frac{2314.9}{296-2}} = 2.8` %CO\ :sub:`2`, which agrees with the value in the software output.
 
 	#.	These residuals were normally distributed, as verified in the q-q plot:
 
@@ -878,7 +1022,7 @@ Exercises
 			:align: center
 
 
-		As mentioned in the ``help(qqPlot)`` output, the dashed red line is the confidence envelope at the 95% level. The single point just outside the confidence envelope is not going to have any practical effect on our assumption of normality. We expect 1 point in 20 to lie outside the limits.
+		The dashed lines are the confidence envelope at the 95% level. The single point just outside the confidence envelope is not going to have any practical effect on our assumption of normality. We expect 1 point in 20 to lie outside the limits.
 
 		Read ahead, if required, on the meaning of :ref:`studentized residuals <LS-studentized-residuals>`, which are used on the :math:`y`-axis.
 
@@ -894,7 +1038,7 @@ Exercises
 		Total               :math:`y_i - \overline{\mathrm{y}}`       :math:`n-1 = 9`     33000          3667
 		=================== ========================================= =================== ============== ========================================
 
-		The residual standard error, or just standard error, :math:`S_E = \sqrt{\frac{122.7}{10-2}} = 3.9` K, which agrees with the value from R.
+		The residual standard error, or just standard error, :math:`S_E = \sqrt{\frac{122.7}{10-2}} = 3.9` K, which agrees with the value in the software output.
 
 .. admonition:: Question
 
@@ -927,7 +1071,7 @@ Exercises
 		*	Multiple R-squared, :math:`R^2` = 0.30
 		*	Confidence interval for the slope, :math:`b_a` was:  :math:`6.4 \leq b_A \leq 24.9`.
 
-		Please see the R code at the end of this question.
+		Please see the code at the end of this question.
 
 		If you had used :math:`x` = ``H2S``, then :math:`S_E = 10.8` and if used :math:`x` = ``Lactic``, then :math:`S_E = 11.8`.
 
@@ -974,11 +1118,6 @@ Exercises
 	.. literalinclude:: ../figures/least-squares/cheddar-cheese.py
 		:language: python
 
-	or the equivalent in R:
-
-	.. literalinclude:: ../figures/least-squares/cheddar-cheese.R
-		:language: s
-
 	A Pandas / ``process_improve`` version of the same workflow is given below for reference:
 
 	.. code-block:: python
@@ -996,7 +1135,13 @@ Exercises
 		cheese = cheese.drop(columns="Case")
 
 		# Correlation matrix and scatter plot matrix:
-		cheese.corr()
+		print(cheese.corr().round(3))
+		#         Acetic    H2S  Lactic  Taste
+		# Acetic   1.000  0.618   0.604  0.550
+		# H2S      0.618  1.000   0.644  0.756
+		# Lactic   0.604  0.644   1.000  0.703
+		# Taste    0.550  0.756   0.703  1.000
+
 		scatter_matrix(
 		    cheese,
 		    alpha=0.8,
@@ -1006,24 +1151,54 @@ Exercises
 		)
 
 		# Single-variable model: predict Taste from
-		# acetic acid concentration.
-		X = cheese[["Acetic"]].values
-		y = cheese["Taste"].values
-		single = OLS().fit(X, y)
-		print(
-		    f"Intercept = {single.intercept_:.3f}, "
-		    f"slope = {single.coefficients_[0]:.3f}"
-		)
+		# acetic acid concentration, first without and
+		# then with mean centering of x and y.
+		X = cheese[["Acetic"]]
+		y = cheese["Taste"]
+		for X_fit, y_fit in ((X, y),
+		                     (X - X.mean(), y - y.mean())):
+		    single = OLS().fit(X_fit, y_fit)
+		    low, high = single.conf_intervals_[0]
+		    print(
+		        f"Intercept = {single.intercept_:.1f}, "
+		        f"slope = {single.coefficients_[0]:.2f} "
+		        f"[{low:.1f}, {high:.1f}], "
+		        f"S_E = {single.se_:.1f}, "
+		        f"R^2 = {single.r2_:.2f}"
+		    )
+		# Intercept = -61.5, slope = 15.65 [6.4, 24.9], S_E = 13.8, R^2 = 0.30
+		# Intercept = 0.0, slope = 15.65 [6.4, 24.9], S_E = 13.8, R^2 = 0.30
+
+		# The standard error with each of the other two
+		# x-variables:
+		for name in ["H2S", "Lactic"]:
+		    other = OLS().fit(cheese[[name]], y)
+		    print(f"{name}: S_E = {other.se_:.1f}")
+		# H2S: S_E = 10.8
+		# Lactic: S_E = 11.8
 
 		# Multiple linear regression with all three
 		# x-variables:
-		X_mlr = cheese[["Acetic", "H2S", "Lactic"]].values
+		X_mlr = cheese[["Acetic", "H2S", "Lactic"]]
 		mlr = OLS().fit(X_mlr, y)
-		print(
-		    f"Intercept = {mlr.intercept_:.3f}, "
-		    f"coefficients = {mlr.coefficients_}"
-		)
-		print(f"R^2 = {mlr.score(X_mlr, y):.3f}")
+		print(mlr)
+		# (Intercept)   -28.85436    19.74165  -1.46160     0.15583
+		# Acetic          0.31471     4.46390   0.07050     0.94434
+		# H2S             3.92036     1.24766   3.14217     0.00416 **
+		# Lactic         19.67439     8.64662   2.27539     0.03136 *
+		print(mlr.conf_intervals_.round(1))
+		# [[-8.9  9.5]
+		#  [ 1.4  6.5]
+		#  [ 1.9 37.4]]
+		print(f"S_E = {mlr.se_:.2f}, R^2 = {mlr.r2_:.2f}")
+		# S_E = 10.13, R^2 = 0.65
+
+		# A single x-variable instead: the average of the
+		# three x-variables.
+		x_avg = X_mlr.mean(axis=1).to_frame("x_avg")
+		print(OLS().fit(x_avg, y))
+		# (Intercept)   -35.20984     9.24382  -3.80902     0.00070 ***
+		# x_avg          13.91383     2.10739   6.60240   3.677e-07 ***
 
 .. admonition:: Question
 
@@ -1115,13 +1290,14 @@ Exercises
 
 		#.	First center the :math:`x`-variables and the :math:`y`-variable that you used in the model.
 
-			*Note*: feel free to use MATLAB, or any other tool to answer this question. If you are using R, then you will benefit from `this page in the R tutorial <https://learnche.org/4C3/Software_tutorial/Vectors_and_matrices>`_. Also, read the help for the ``model.matrix(...)`` function to get the :math:`\mathbf{X}`-matrix. Then read the help for the ``sweep(...)`` function, or more simply use the ``scale(...)`` function to do the mean-centering.
+			*Note*: feel free to use MATLAB, or any other tool to answer this question. In Python,
+			subtracting the column means from a data frame mean-centers its columns: ``X - X.mean()``.
 
 		#.	Show your calculated :math:`\mathbf{X}^T\mathbf{X}` and :math:`\mathbf{X}^T\mathbf{y}` variance-covariance matrices from the centered data.
 
 		#.	Explain why the interpretation of covariances in :math:`\mathbf{X}^T\mathbf{y}` match the results from the full MLR model you calculated in part 1 of this question.
 
-		#.	Calculate :math:`\mathbf{b} =\left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y}` and show that it agrees with the estimates that R calculated (even though R fits an intercept term, while your :math:`\mathbf{b}` does not).
+		#.	Calculate :math:`\mathbf{b} =\left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y}` and show that it agrees with the estimates from part 1 (even though the model in part 1 has an intercept term, while your :math:`\mathbf{b}` does not).
 
 	#.	What would be the predicted yield for an experiment run without baffles, at 4000 rpm impeller speed, run at a reactor temperature of 90 °C?
 
@@ -1144,7 +1320,7 @@ Exercises
 
 		*	*Speed effect*: :math:`0.34 < \beta_S <  17.1` with :math:`b_S = 8.7`, all expressed per 1000 RPM: increasing the impeller speed by 1000 RPM will increase the yield by about 8.7 percentage points, holding the other factors constant. While the confidence interval does not span zero, it is quite wide.
 
-		*	*Baffles effect*: :math:`-15.9 < \beta_B < -2.29` with :math:`b_B = -9.1` indicates the presence of baffles decreases yield on average by 9.1 units, holding the temperature and speed effects constant. The confidence interval does not span zero, indicating this coefficient is significant. It is an important effect to consider when wanting to change yield.
+		*	*Baffles effect*: :math:`-15.9 < \beta_B < -2.30` with :math:`b_B = -9.1` indicates the presence of baffles decreases yield on average by 9.1 units, holding the temperature and speed effects constant. The confidence interval does not span zero, indicating this coefficient is significant. It is an important effect to consider when wanting to change yield.
 
 	#.	In the :ref:`previous question <bioreactor_LS_question>` we considered the separate effects:
 
@@ -1188,7 +1364,7 @@ Exercises
 
 			\mathbf{b}  =\left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T\mathbf{y} = \begin{bmatrix} -0.471 \\ 0.0087 \\ -9.1 \end{bmatrix}
 
-		which agrees with the estimates that R calculated (even though R fits an intercept term, while we do not estimate an intercept).
+		which agrees with the estimates from part 1 (even though the model in part 1 has an intercept term, while we do not estimate an intercept).
 
 	#.	The predicted yield for an experiment run without baffles, at 4000 rpm impeller speed, run at a reactor temperature of 90 °C would be 45%:
 
@@ -1199,8 +1375,73 @@ Exercises
 
 	All the code for this question is given below:
 
-	.. literalinclude:: ../figures/least-squares/bioreactor-ML-regression.R
-		:language: s
+	.. code-block:: python
+
+		import numpy as np
+		import pandas as pd
+		import plotly.express as px
+		from process_improve.regression import OLS
+		from scipy.stats import probplot
+
+		bio = pd.read_csv(
+		    "https://openmv.net/file/bioreactor-yields.csv"
+		)
+		bio["baffles"] = (bio["baffles"] == "Yes").astype(int)
+
+		# Model with all three x-variables
+		terms = ["temperature", "speed", "baffles"]
+		model_all = OLS().fit(bio[terms], bio["yield"])
+		print(model_all)
+		# (Intercept)    52.48365    18.42151   2.84904     0.01728 *
+		# temperature    -0.47100     0.11924  -3.94992     0.00273 **
+		# speed           0.00871     0.00376   2.31855     0.04288 *
+		# baffles        -9.09070     3.04881  -2.98172     0.01377 *
+
+		# Confidence intervals for the three slopes, to 3
+		# significant figures (the # keeps a trailing zero)
+		intervals = pd.DataFrame(model_all.conf_intervals_,
+		                         index=terms,
+		                         columns=["lower", "upper"])
+		print(intervals.map("{:#.3g}".format))
+		#                 lower   upper
+		# temperature    -0.737  -0.205
+		# speed        0.000340  0.0171
+		# baffles         -15.9   -2.30
+
+		# Residuals normally distributed? Yes
+		quantiles, ordered = probplot(model_all.residuals_,
+		                              fit=False)
+		fig = px.scatter(x=quantiles, y=ordered, trendline="ols",
+		                 labels={"x": "Normal quantile",
+		                         "y": "Residual"})
+		fig.show()
+
+		# Center the x-variables and the y-variable first
+		X = (bio[terms] - bio[terms].mean()).to_numpy()
+		y = (bio["yield"] - bio["yield"].mean()).to_numpy()
+
+		# Now calculate the variance-covariance matrices
+		XTX = X.T @ X
+		XTy = X.T @ y
+		with np.printoptions(precision=2, suppress=True):
+		    print(XTX)
+		    # [[   1910.93   -9078.57      36.43]
+		    #  [  -9078.57 1843571.43   -1028.57]
+		    #  [     36.43   -1028.57       3.43]]
+		    print(XTy)
+		    # [-1310.29 29685.71   -57.29]
+
+		# b agrees with the slopes of `model_all`
+		b = np.linalg.inv(XTX) @ XTy
+		print(f"{b[0]:.3f}, {b[1]:.4f}, {b[2]:.1f}")
+		# -0.471, 0.0087, -9.1
+
+		# No baffles, 4000 rpm and 90 degrees Celsius
+		new = pd.DataFrame({"temperature": [90],
+		                    "speed": [4000],
+		                    "baffles": [0]})
+		print(f"Yield = {model_all.predict(new)[0]:.0f}%")
+		# Yield = 45%
 
 
 .. admonition:: Question
@@ -1211,11 +1452,16 @@ Exercises
 
 	#.	Use only the following subset of :math:`x`-variables: ``Tmax1``, ``Tmax2``, ``z1`` and ``z2`` and the :math:`y` variable = ``SCB``. Show the relationship between these 5 variables in a scatter plot matrix.
 
-		Use this code to get you started (make sure you understand what it is doing)::
+		Use this code to get you started (make sure you understand what it is doing):
 
-			LDPE <- read.csv('https://openmv.net/file/ldpe.csv')
-			subdata <- data.frame(cbind(LDPE$Tmax1, LDPE$Tmax2, LDPE$z1, LDPE$z2, LDPE$SCB))
-			colnames(subdata) <- c("Tmax1", "Tmax2", "z1", "z2", "SCB")
+		.. code-block:: python
+
+			import pandas as pd
+
+			# The first column of the file holds the row numbers
+			LDPE = pd.read_csv("https://openmv.net/file/ldpe.csv",
+			                   index_col=0)
+			subdata = LDPE[["Tmax1", "Tmax2", "z1", "z2", "SCB"]]
 
 		Using bullet points, describe the nature of relationships between the 5 variables, and particularly the relationship to the :math:`y`-variable.
 
@@ -1231,12 +1477,15 @@ Exercises
 
 		#.	Add suitable horizontal cut-off lines to your hat-value plot.
 		#.	Identify on your plot the observations that have large leverage on the model
-		#.	Remove the high-leverage outliers and refit the model. Call this the ``z2.updated`` model
+		#.	Remove the high-leverage outliers and refit the model. Call this the updated ``z2`` model
 		#.	Show the updated hat-values and verify whether the problem has mostly gone away
 
-		*Note*: see the R tutorial on how to rebuild a model by removing points
+		*Note*: to rebuild a model without certain points, remove their rows with the ``drop`` method of
+		the data frame and fit the model again.
 
-	#.	Use the ``influenceIndexPlot(...)`` function in the ``car`` library on both the ``z2`` model and the ``z2.updated`` model. Interpret what each plot is showing for the two models. You may ignore the *Bonferroni p-values*  subplot.
+	#.	Plot the Cook's distance, the Studentized residuals and the hat-values against the observation
+		number (an influence index plot), for both the ``z2`` model and the updated ``z2`` model.
+		Interpret what each plot is showing for the two models.
 
 
 .. admonition:: Solution
@@ -1278,7 +1527,7 @@ Exercises
 
 		#.	We notice there is no strong evidence of non-normality, however, we can see a trend in the tails on both sides (there are large positive residuals and large negative residuals). The identified points in the two plots help understand which points affect the residual tails.
 
-		#.	This model's standard error is :math:`S_E = 0.114`, which should be compared to the range of the :math:`y`-axis, 0.70 units, to get an idea whether this is large or small, so about 15% of the range. Given that a conservative estimate of the prediction interval is :math:`\pm 2 S_E`, or a total range of :math:`4S_E`, this is quite large.
+		#.	This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the :math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the range. Given that a conservative estimate of the prediction interval is :math:`\pm 2 S_E`, or a total range of :math:`4S_E`, this is quite large.
 
 
 		#.	The residuals in time-order
@@ -1336,9 +1585,9 @@ Exercises
 
 		which is reasonable to stop at, since the problem has mostly gone away. If you keep omitting points, you will likely deplete all the data. At some point, especially when there is no obvious structure in the residuals, it is time to stop interrogating (i.e. investigating) and removing outliers.
 
-		 The updated model has a slightly improved standard error :math:`S_E = 0.11` and the least squares model fit (see the R code) appears much more reasonable in the data.
+		 The updated model has a slightly improved standard error :math:`S_E = 0.11` and the least squares model fit (see the code) appears much more reasonable in the data.
 
-	#.	The influence index plots for the model with all 54 points is shown first, followed by the influence index plot of the model with only the first 50 points.
+	#.	The influence index plots for the model with all 54 points is shown first, followed by the influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni p-values* panel in these figures.
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-iip-before.png
 			:alt:	../figures/least-squares/ldpe_question_figures.py
@@ -1354,16 +1603,173 @@ Exercises
 			:width: 900px
 			:align: left
 
-		The updated model shows only point 8 as an influential observation, due to its moderate leverage and large residual. However, this point does not warrant removal: its Cook's distance is only marginally above the rule-of-thumb cut-off value of :math:`4/(n-k) = 4/(50-2) = 0.083`, and a point just past a rule of thumb is not, on its own, a reason to discard it.
+		The updated model shows point 8 as the most influential observation, due to its moderate leverage
+		and large residual: its Cook's distance is 0.26, about three times the rule-of-thumb cut-off value
+		of :math:`4/(n-k) = 4/(50-2) = 0.083`. Points 27, 36 and 49 are only marginally above that cut-off.
+		However, point 8 does not warrant removal on this evidence alone: its hat value is below twice the
+		average, and a point past a rule of thumb is not, on its own, a reason to discard it.
 
 		The other large hat values don't have large Studentized residuals, so they are not influential on the model.
 
 		Notice how the residuals in the updated model are all a little smaller than in the initial model.
 
-	All the code for this question is given here:
+	All the code for this question is given here. For parts 1 and 2:
 
-	.. literalinclude:: ../figures/least-squares/LDPE-question.R
-		:language: s
+	.. code-block:: python
+
+		import numpy as np
+		import pandas as pd
+		import plotly.express as px
+		import statsmodels.api as sm
+		from process_improve.regression import OLS
+		from scipy.stats import probplot
+
+		# `subdata` is the data frame from the question.
+		px.scatter_matrix(subdata).show()
+
+		model_z2 = OLS().fit(subdata[["z2"]], subdata["SCB"])
+		print(model_z2)
+		# (Intercept)    32.22598     0.86431  37.28506   3.397e-39 ***
+		# z2            -10.55084     1.48474  -7.10619   3.351e-09 ***
+
+		# The standard error, compared to the range of y
+		y_range = subdata["SCB"].max() - subdata["SCB"].min()
+		print(f"S_E = {model_z2.se_:.3f}, range = {y_range:.2f}, "
+		      f"ratio = {model_z2.se_ / y_range:.0%}")
+		# S_E = 0.115, range = 0.72, ratio = 16%
+
+		# Raw data, each point labelled with its row number,
+		# and the least squares line
+		fig = px.scatter(subdata, x="z2", y="SCB",
+		                 text=subdata.index)
+		fig.add_scatter(x=subdata["z2"],
+		                y=model_z2.fitted_values_,
+		                mode="lines", showlegend=False)
+		fig.update_traces(textposition="top center")
+		fig.show()
+
+		# Residuals normal? Yes, but they have heavy tails
+		residuals = model_z2.residuals_
+		quantiles, ordered = probplot(residuals, fit=False)
+		px.scatter(x=quantiles, y=ordered, trendline="ols",
+		           labels={"x": "Normal quantile",
+		                   "y": "Residual"}).show()
+
+		# Residuals in time order, and their autocorrelation:
+		# no problems detected
+		px.line(y=residuals, markers=True,
+		        title="Residuals in time order").show()
+		px.bar(y=sm.tsa.acf(residuals, nlags=17),
+		       title="Autocorrelation of the residuals").show()
+
+		# Predictions vs residuals, and x-variable vs
+		# residuals: definite structure in the residuals
+		predictions = model_z2.fitted_values_
+		px.scatter(x=predictions, y=residuals,
+		           title="Predictions vs residuals").show()
+		px.scatter(x=subdata["z2"], y=residuals,
+		           title="z2 vs residuals").show()
+
+		# Predicted vs measured, with the 45 degree line
+		fig = px.scatter(x=subdata["SCB"], y=predictions,
+		                 title="Measured vs predicted SCB")
+		fig.add_scatter(x=subdata["SCB"], y=subdata["SCB"],
+		                mode="lines", showlegend=False)
+		fig.show()
+
+	For part 3:
+
+	.. code-block:: python
+
+		# Hat values, with lines at 2 and 3 times their
+		# average: for all the data, then without
+		# observations 52, 53 and 54, then also without 51.
+		for removed in ([], [52, 53, 54], [51, 52, 53, 54]):
+		    kept = subdata.drop(index=removed)
+		    refit = OLS().fit(kept[["z2"]], kept["SCB"])
+		    hat = pd.Series(refit.leverage_, index=kept.index)
+		    fig = px.scatter(x=hat.index, y=hat,
+		                     labels={"x": "Observation",
+		                             "y": "Hat value"})
+		    fig.add_hline(y=2 * hat.mean(), line_dash="dash")
+		    fig.add_hline(y=3 * hat.mean(), line_dash="dot")
+		    fig.show()
+		    print(hat[hat > 2 * hat.mean()].round(3).to_dict())
+		# {52: 0.107, 53: 0.212, 54: 0.421}
+		# {27: 0.107, 38: 0.092, 41: 0.08, 51: 0.175}
+		# {27: 0.129, 38: 0.101, 41: 0.097}
+
+		# The last model, without 51 to 54, is the updated
+		# z2 model.
+		model_z2_updated = refit
+		print(f"S_E = {model_z2_updated.se_:.2f}")  # S_E = 0.11
+
+		# Problem in the residuals gone? Yes
+		px.scatter(x=model_z2_updated.fitted_values_,
+		           y=model_z2_updated.residuals_,
+		           title="Predictions vs residuals").show()
+
+		# Does the least squares line fit the data better?
+		fig = px.scatter(subdata, x="z2", y="SCB")
+		fig.add_scatter(x=kept["z2"],
+		                y=model_z2_updated.fitted_values_,
+		                mode="lines", showlegend=False)
+		fig.show()
+
+	For part 4:
+
+	.. code-block:: python
+
+		from plotly.subplots import make_subplots
+		from statsmodels.stats.outliers_influence import (
+		    OLSInfluence,
+		)
+
+		# Influence index plot: Cook's distance, Studentized
+		# residuals and hat values against the observation
+		# number, for the z2 model and the updated z2 model.
+		for rows, fitted in ((subdata, model_z2),
+		                     (kept, model_z2_updated)):
+		    studentized = OLSInfluence(
+		        sm.OLS(rows["SCB"],
+		               sm.add_constant(rows["z2"])).fit()
+		    ).resid_studentized_external
+		    fig = make_subplots(
+		        rows=3, cols=1, shared_xaxes=True,
+		        subplot_titles=("Cook's distance",
+		                        "Studentized residuals",
+		                        "Hat values"),
+		    )
+		    fig.add_bar(x=rows.index, y=fitted.influence_,
+		                row=1, col=1)
+		    fig.add_bar(x=rows.index, y=studentized,
+		                row=2, col=1)
+		    fig.add_bar(x=rows.index, y=fitted.leverage_,
+		                row=3, col=1)
+		    fig.update_layout(showlegend=False)
+		    fig.show()
+
+		# Cook's distances of the updated z2 model that are
+		# above the cut-off of 4/(n - k)
+		cooks = pd.Series(model_z2_updated.influence_,
+		                  index=kept.index)
+		cutoff = 4 / (len(kept) - 2)
+		print(f"Cut-off = {cutoff:.3f}")  # Cut-off = 0.083
+		print(cooks[cooks > cutoff].round(3))
+		# 8     0.260
+		# 27    0.086
+		# 36    0.100
+		# 49    0.090
+
+		# All four x-variables in one model (not required
+		# for the question)
+		print(OLS().fit(subdata[["z1", "z2", "Tmax1", "Tmax2"]],
+		                subdata["SCB"]))
+		# (Intercept)    -1.03311     2.63327  -0.39233     0.69652
+		# z1              3.56193     5.11430   0.69647     0.48943
+		# z2             -0.10172     1.14224  -0.08906     0.92940
+		# Tmax1           0.05769     0.00513  11.25150   3.480e-15 ***
+		# Tmax2           0.03515     0.00433   8.11079   1.294e-10 ***
 
 .. admonition:: Question
 
@@ -1409,23 +1815,34 @@ Exercises
 				-0.205	&\leq& \mu_B - \mu_A	&\leq&   2.245
 			\end{array}
 
-	Fit a least squares model to the data using an integer variable, :math:`x_A = 0` for additive A, and :math:`x_A = 1` for additive B. The model should include an intercept term also: :math:`y = b_0 + b_A x_A`. *Hint*: use R to build the model, and search the R tutorial with the term *categorical variable* or *integer variable* for assistance.
+	Fit a least squares model to the data using an integer variable, :math:`x_A = 0` for additive A, and :math:`x_A = 1` for additive B. The model should include an intercept term also: :math:`y = b_0 + b_A x_A`.
 
 	Show that the 95% confidence interval for :math:`b_A` gives exactly the same lower and upper bounds, as derived above with the traditional approach for tests of differences.
 
 .. admonition:: Solution
 
-	This short piece of R code shows the expected result when regressing the slump value onto the binary factor variable:
+	This short piece of code shows the expected result when regressing the slump value onto the binary variable:
 
-	.. code-block:: s
+	.. code-block:: python
 
-		additive <- as.factor(c("A", "A", "B", "A", "B", "A", "A", "B", "B", "B"))
-		slump <- c(5.2, 3.3, 5.8, 4.6, 6.3, 5.8, 4.1, 6.0, 5.5, 4.5)
-		confint(lm(slump ~ additive))
+		import pandas as pd
+		from process_improve.regression import OLS
 
-		                 2.5 %   97.5 %
-		(Intercept)  3.7334823 5.466518
-		additive    -0.2054411 2.245441
+		concrete = pd.DataFrame({
+		    "additive": list("AABABAABBB"),
+		    "slump": [5.2, 3.3, 5.8, 4.6, 6.3,
+		              5.8, 4.1, 6.0, 5.5, 4.5],
+		})
+		# The integer variable: 0 for additive A, 1 for B
+		concrete["x_A"] = (concrete["additive"] == "B").astype(int)
+
+		slump_model = OLS().fit(concrete[["x_A"]],
+		                        concrete["slump"])
+		# Confidence interval for the intercept, then the slope
+		print(slump_model.conf_interval_intercept_.round(3))
+		# [3.733 5.467]
+		print(slump_model.conf_intervals_.round(3))
+		# [[-0.205  2.245]]
 
 
 	Note that this approach works only if your coding has a one unit difference between the two levels. For example, you can code :math:`A = 17` and :math:`B = 18` and still get the same result. Usually though :math:`A=0` and :math:`B=1` or the :math:`A = 1` and :math:`B = 2` coding is the most natural, but all 3 of these codings would give the same confidence interval (the intercept changes though).

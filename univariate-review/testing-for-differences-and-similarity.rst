@@ -46,23 +46,6 @@ Either we want to confirm things are statistically the same, or confirm they hav
 	)
 	fig.show()
 
-.. code-block:: r
-
-	# Generate the boxplot
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	data.A <- data.frame(observe=A, method='A')
-	data.B <- data.frame(observe=B, method='B')
-	data <- rbind(data.A, data.B)
-
-	limits <- range(data$observe)
-	boxplot(data$obs ~ data$method, lwd=2,
-	        main="Batch yield (%) for two trials")
-
-
 We address the question of whether or not there was a *significant difference* between system A and B. A significant difference means that when system B is compared to a suitable reference, that we can be sure that the long run implementation of B will lead, in general, to a different yield (%). We want to be sure that any change in the 10 runs under system B were not *only due to chance*, because system B will cost us $100,000 to install, and $20,000 in annual software license fees.
 
 	*Note*: those with a traditional statistical background will recognize the yield example as a
@@ -105,12 +88,13 @@ Notice that no assumption of independence or any form of distributions was requi
 
 So to summarize: we can use a historical data set if it is relevant. And there are no assumptions of independence or shape of the distribution, e.g. a normal distribution.
 
-In fact, for this example, the data were not independent, they were autocorrelated. There was a relationship from one batch to the next: :math:`x[k] = \phi x[k-1] + a[k]`, with :math:`\phi = -0.3`, and  :math:`a[k] \sim \mathcal{N}\left(\mu=0, \sigma^2=6.7^2\right)`. As an aside you can simulate your own set of autocorrelated data using this R code:
+In fact, for this example, the data were not independent, they were autocorrelated. There was a relationship from one batch to the next: :math:`x[k] = \phi x[k-1] + a[k]`, with :math:`\phi = -0.3`, and  :math:`a[k] \sim \mathcal{N}\left(\mu=0, \sigma^2=6.7^2\right)`. As an aside you can simulate your own set of autocorrelated data using this code:
 
 .. code-block:: python
 
 	import numpy as np
 	import pandas as pd
+	import statsmodels.api as sm
 
 	pd.options.plotting.backend = "plotly"
 
@@ -138,41 +122,14 @@ In fact, for this example, the data were not independent, they were autocorrelat
 	               title=title)
 	fig.update_xaxes(range=[60, 100])
 	fig.update_yaxes(range=[60, 100])
+
+	# A smoothed trend through the points
+	trend = sm.nonparametric.lowess(A_hist[1:],
+	                               A_hist[:-1])
+	fig.add_scatter(x=trend[:, 0], y=trend[:, 1],
+	                mode="lines",
+	                name="LOWESS trend")
 	fig.show()
-
-	# Hint: run the code several times, with
-	# different values of variable `phi`.
-
-.. code-block:: r
-
-	N <- 300
-	phi <- -0.3
-	spread <- 6.7
-	location <- 79.9
-
-	# create a vector of zeros
-	A.hist <- numeric(N)
-	for (k in 2:N)
-	{
-	  A.hist[k] <- phi*(A.hist[k-1]) +
-	           rnorm(1, mean = 0, sd = spread)
-	}
-	A.hist <- A.hist + location
-
-	# Note: your plot will look different to
-	# the text, because it will be from a
-	# different set of random numbers
-	title = paste0("Autocorrelation between ",
-	        "successive values of batch yield")
-	plot(A.hist[1:N-1], A.hist[2:N],
-	     xlab = "x[k]",
-	     ylab = "x[k+1]",
-	     main = title,
-	     lwd = 3,
-	     xlim = c(60,100),
-	     ylim = c(60,100))
-
-	lines(lowess(A.hist[1:N-1], A.hist[2:N]))
 
 	# Hint: run the code several times, with
 	# different values of variable `phi`.
@@ -297,7 +254,7 @@ Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-differ
 	\end{alignat*}
 
 
-The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 84.8% (use the ``pnorm(1.03)`` function in R). But we are interested in the probability of obtaining a :math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of obtaining :math:`z=1.03`?  It is (100-84.8)% = 15.2%, which means that system B's performance could have been obtained by pure luck in 15.2% of cases.
+The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 84.8% (use ``norm.cdf(1.03)`` from ``scipy.stats``). But we are interested in the probability of obtaining a :math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of obtaining :math:`z=1.03`?  It is (100-84.8)% = 15.2%, which means that system B's performance could have been obtained by pure luck in 15.2% of cases.
 
 
 .. code-block:: python
@@ -322,34 +279,12 @@ The probability of seeing a :math:`z`-value from :math:`-\infty` up to 1.03 is 8
 	# Probability of this z?
 	# We have normalized to zero mean
 	# and to unit standard deviation:
-	p = norm.cdf(z, loc=0, scale=1)  # 0.8481164
+	p = norm.cdf(z, loc=0, scale=1)
+	print(f"p = {p:.7f}")
+	# p = 0.8481164
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")
 	# Probability by chance: 15.2%
-
-.. code-block:: r
-
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	xA.avg <- mean(A)
-	xB.avg <- mean(B)
-	n.A <- length(A)
-	n.B <- length(B)
-	sigma.external <- 6.61 # given
-
-	den <- sigma.external**2 * (1/n.A + 1/n.B)
-	z <- (xB.avg - xA.avg) / sqrt(den)
-
-	# Probability of this z?
-	# We have normalized to zero mean
-	# and to unit standard deviation:
-	p <- pnorm(z, mean=0, sd=1)  # 0.8481164
-	paste0('Probability by chance: ',
-	       round((1-p)*100, 1), '%')
-
 
 We interpret this number of "15.2%" in the summary section, but let's finally look at what happens if we have no historical data - then we generate an *internal* estimate of :math:`\sigma` from the 20 experimental runs alone.
 
@@ -377,7 +312,7 @@ Now using this value of :math:`s_P` instead of :math:`\sigma` in :eq:`zvalue-for
 	  &= \frac{3.04 - 0}{\sqrt{45.63 \times 2/10}} \\
 	z  &= {\bf 1.01}
 
-The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using the :math:`t`-distribution with 18 degrees of freedom (use ``1-pt(1.01, df=18)`` in R). We use a :math:`t`-distribution because an estimate of the variance is used, :math:`s_p^2`, not a population variance, :math:`\sigma^2`.
+The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using the :math:`t`-distribution with 18 degrees of freedom (use ``1 - t.cdf(z, df=18)`` with the unrounded :math:`z`, as the code below does). We use a :math:`t`-distribution because an estimate of the variance is used, :math:`s_p^2`, not a population variance, :math:`\sigma^2`.
 
 .. code-block:: python
 
@@ -403,37 +338,13 @@ The probability of obtaining a :math:`z`-value greater than this can be calculat
 
 	# Probability of this z?
 	# Compare it against the t-distribution:
-	p = t.cdf(z, df=dof)  # 0.8361346
+	p = t.cdf(z, df=dof)
+	print(f"p = {p:.7f}")
+	# p = 0.8361346
 
 	print(f"Probability by chance: "
 	      f"{round((1 - p) * 100, 1)}%")
 	# Probability by chance: 16.4%
-
-.. code-block:: r
-
-	A <- c(92.7, 73.3, 80.5, 81.2, 87.1,
-	       69.2, 81.9, 73.9, 78.6, 80.5)
-	B <- c(83.5, 78.9, 82.7, 93.2, 86.3,
-	       74.7, 81.6, 92.4, 83.6, 72.4)
-
-	xA.avg <- mean(A)
-	xB.avg <- mean(B)
-	n.A <- length(A)
-	n.B <- length(B)
-	# degrees of freedom
-	dof <- n.A - 1 + n.B - 1
-	var.pooled <- ((n.A - 1) * var(A) +
-	          (n.B - 1) * var(B)) / dof
-
-	den <- var.pooled * (1/n.A + 1/n.B)
-	z <- (xB.avg - xA.avg) / sqrt(den)
-
-	# Probability of this z?
-	# Compare it against the t-distribution:
-	p <- pt(z, df = dof)  # 0.8361346
-
-	paste0('Probability by chance: ',
-	       round((1-p)*100, 1), '%')
 
 As an aside: we used a normal distribution for the external :math:`\sigma` and a :math:`t`-distribution for the internal :math:`s`. Both cases had a similar value for :math:`z` (compare :math:`z = 1.01` to :math:`z = 1.03`). Note however that the probabilities are higher in the :math:`t`-distribution's tails, which means that even though we have similar :math:`z`-values, the probability is greater: 16.4% against 15.2%. While this difference is not much from a practical point of view, it illustrates the difference between the :math:`t`-distribution and the normal distribution.
 
@@ -512,15 +423,6 @@ runs give the 95% interval :math:`-3.31 \leq \mu_B - \mu_A \leq 9.39`:
 	UB = (xB_avg - xA_avg) + c_t * np.sqrt(den)
 	print(f"95% interval: {LB:.2f} to {UB:.2f}")
 	# 95% interval: -3.31 to 9.39
-
-.. code-block:: r
-
-	# Two-sided: 2.5% of the area in each tail
-	c.t <- qt(1 - 0.05/2, df = dof)
-	LB <- (xB.avg - xA.avg) - c.t * sqrt(den)
-	UB <- (xB.avg - xA.avg) + c.t * sqrt(den)
-	paste0('95% interval: ', round(LB, 2),
-	       ' to ', round(UB, 2))
 
 The interval spans zero, so the 20 runs show no evidence, at the 95% level, that system B changes
 the yield. The interval is also wide: these runs cannot rule out a long-term change in yield

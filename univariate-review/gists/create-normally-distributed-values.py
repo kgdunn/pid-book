@@ -1,7 +1,5 @@
 # A vector of 50 normally distributed
-# random numbers. If you have Python 3.8
-# or higher, consider using the
-# 'statistics' package instead.
+# random numbers.
 
 import numpy as np
 

@@ -166,11 +166,13 @@ buys, against the usual :ref:`cross-validation <LVM-PLS-number-of-components>`.
 	                                         line=dict(color="#404040", width=1.5))))
 	fig.update_layout(xaxis_title=f"t1 [R2X {r2x[0]:.1%}]",
 	                  yaxis_title=f"t2 [R2X {r2x[1]:.1%}]", height=520).show()
+	# Rank 1 is the smallest residual
 	print(f"SPE rank of batch 37: {int(spe.rank().loc[37])} of {len(spe)};",
-	      f"batch 34: {int(spe.rank().loc[34])}")            # 1 = the smallest residual
+	      f"batch 34: {int(spe.rank().loc[34])}")
 	# SPE rank of batch 37: 1 of 53; batch 34: 12
+	# Rank 1 is the lowest score
 	print(f"t1 rank of batch 37: {int(t1.rank().loc[37])} of {len(t1)};",
-	      f"t2 rank of batch 34: {int(t2.rank().loc[34])}")   # 1 = the lowest score
+	      f"t2 rank of batch 34: {int(t2.rank().loc[34])}")
 	# t1 rank of batch 37: 1 of 53; t2 rank of batch 34: 53
 	# the batch nearest the average quality
 	standardised = (quality - quality.mean()) / quality.std(ddof=1)
