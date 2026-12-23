@@ -114,6 +114,10 @@ that commit to the book as it is now, with git and a line diff:
   link has no quote to search for;
 - a term whose quote is gone from the book stops the build.
 
+A squash merge leaves the recorded commit out of `main`. The build then follows from the commit that
+last changed `graph.yaml`, the one that wrote the line numbers it holds, so a pull request that only
+moves cited lines needs no change to the map.
+
 `build_kg.py --relocate ..` writes the new line numbers, and the book's current commit, into
 `graph.yaml`. The `Knowledge graph` workflow (`.github/workflows/knowledge-graph.yml`) runs the
 check on every pull request that touches chapter 5, chapter 7 or this folder, and turns each link to
