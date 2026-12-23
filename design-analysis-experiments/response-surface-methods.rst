@@ -678,9 +678,14 @@ run-to-run noise that does not depend on the fitted model.
 Each of the two slopes is the slope of a chord, a straight line between two points placed
 symmetrically about the centre of the design. Whatever its curvature, a quadratic gives both chords
 the slope of the surface at the centre, because each squared term adds the same amount at both ends
-of a chord, and the interaction term is zero on the axial runs and averages out over the factorial runs
-at :math:`x_S = -1` and :math:`+1`. Only terms beyond the quadratic can make the two chords differ,
-and the lower panels of the figure below show this for the two third-order terms.
+of a chord, and the linear term in :math:`x_S` and the interaction term are zero on the axial runs
+and average out over the factorial runs at :math:`x_S = -1` and :math:`+1`. Only terms beyond the
+quadratic can make the two chords differ, and the lower panels of the figure below show this for the
+two third-order terms that change temperature's chords, :math:`x_T^3` and :math:`x_T x_S^2` (the
+other two, :math:`x_T^2 x_S` and :math:`x_S^3`, do the same for substrate). In general the contrast
+estimates :math:`(\alpha^2 - 1)\,b_{TTT} - b_{TSS}`, so with the axial runs on the faces of the cube
+(:math:`\alpha = 1`) a cubic term in the factor itself tilts both chords equally and the contrast
+does not detect it.
 
 For the bioreactor, the axial runs 16 and 14 give one chord for temperature, and the factorial
 runs, averaged at the low and at the high temperature, give the other.
@@ -697,8 +702,9 @@ runs, averaged at the low and at the high temperature, give the other.
 	# 12.73, 13.25, contrast -0.52
 
 	chords = go.Figure()
-	chords.add_scatter(x=axial["T"], y=axial["profit"], mode="lines+markers", name="axial runs 16 and 14")
-	chords.add_scatter(x=[-1, 1], y=corners.values, mode="lines+markers",
+	chords.add_scatter(x=axial["T"], y=axial["profit"], mode="lines+markers", line_color="#D55E00",
+	                   name="axial runs 16 and 14")
+	chords.add_scatter(x=[-1, 1], y=corners.values, mode="lines+markers", line_color="#0072B2",
 	                   name="factorial runs, averaged at each temperature")
 	chords.update_layout(xaxis_title="Coded temperature, x_T", yaxis_title="Profit [$/day]")
 	chords.show()
@@ -711,10 +717,11 @@ runs, averaged at the low and at the high temperature, give the other.
 	Each factor's slope is measured twice in a composite design. (a) For temperature: from axial
 	runs 16 and 14, and from the factorial pairs 10 to 11 and 8 to 9. (b) In the bioreactor runs
 	the two chords are close to parallel, as any quadratic surface makes them. (c) A cubic term in
-	:math:`T` tilts the wider axial chord more, by :math:`(\alpha^2 - 1)\,b_{TTT}`. (d) A term in
+	:math:`T` tilts both chords, the wider axial chord more, by :math:`(\alpha^2 - 1)\,b_{TTT}`. (d) A term in
 	:math:`x_T x_S^2` tilts only the factorial chord, whose runs sit at :math:`x_S = \pm 1`, by
 	:math:`b_{TSS}`. The cubic coefficients in (c) and (d) are illustrative. The faint curves are the
-	surface along :math:`x_S = 0` (orange) and its average over :math:`x_S = \pm 1` (blue).
+	fitted quadratic (with the added term in (c) and (d)) along :math:`x_S = 0` (orange) and averaged
+	over :math:`x_S = \pm 1` (blue).
 
 ``third_order_contrasts`` in ``process_improve`` computes the contrast for every factor, with its
 standard error.
