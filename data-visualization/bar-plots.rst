@@ -24,11 +24,6 @@ Here is some advice for bar plots:
 	.. literalinclude:: /data-visualization/gists/quarterly-profit-barplots.py
 		:language: python
 
-	or this R code:
-
-	.. literalinclude:: /data-visualization/gists/quarterly-profit-barplots.R
-		:language: r
-
 -	Bar plots can be wasteful as each data point is repeated several times:
 
 	#. Left edge (line) of each bar

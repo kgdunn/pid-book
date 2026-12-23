@@ -30,11 +30,6 @@ This source code generates similar, but not identical, figures to those shown he
 .. literalinclude:: /data-visualization/gists/scatter-plot-example.py
 	:language: python
 
-The equivalent code in R:
-
-.. literalinclude:: /data-visualization/gists/scatter-plot-example.R
-	:language: r
-
 Strive for graphical excellence by doing the following:
 
 - Make each axis as tight as possible.
