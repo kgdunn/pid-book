@@ -444,9 +444,12 @@ asked for:
 
 	design = generate_omars([Factor(name=c, low=-1, high=1) for c in "ABCD"], random_state=42)
 	print(design.n_runs)                                  # 21
-	print(design.metadata["model_rank"])                  # 15, so the model is estimable
-	print(design.metadata["min_runs_for_model"])          # 21, the frontier
-	print(design.metadata["expected_error_df"])           # 6, which is k(k-1)/2
+	# The model's rank, so the model is estimable:
+	print(design.metadata["model_rank"])                  # 15
+	# The frontier:
+	print(design.metadata["min_runs_for_model"])          # 21
+	# The error degrees of freedom, which are k(k-1)/2:
+	print(design.metadata["expected_error_df"])           # 6
 
 .. _DOE-omars-worked-examples:
 

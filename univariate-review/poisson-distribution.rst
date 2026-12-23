@@ -45,11 +45,9 @@ Formally, the Poisson distribution can be written as :math:`\displaystyle \frac{
 	x = [0, 1, 3, 6, 10, 15]
 
 	# scipy calls the Poisson parameter 'mu'.
-	poisson.pmf(x, mu=6)
-
-	# Output:
-	# array([0.00247875, 0.01487251, 0.08923508,
-	#        0.16062314, 0.04130303, 0.00103326])
+	print(poisson.pmf(x, mu=6))
+	# [0.00247875 0.01487251 0.08923508
+	#  0.16062314 0.04130309 0.00089126]
 
 .. code-block:: r
 

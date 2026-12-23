@@ -343,7 +343,8 @@ symmetric matrix with ones down the diagonal. The example below uses a `flotatio
 	flot = pd.read_csv(
 	    "https://openmv.net/file/flotation-cell.csv", index_col=0
 	)
-	flot.shape                # (2922, 5)
+	print(flot.shape)
+	# (2922, 5)
 
 	# A square matrix of correlation values, one
 	# per pair of numeric columns:
@@ -428,7 +429,8 @@ and by frequency.
 	distill = pd.read_csv(
 	    "https://openmv.net/file/distillation-tower.csv", index_col=0
 	)
-	distill.shape             # (253, 27)
+	print(distill.shape)
+	# (253, 27)
 
 
 	def cluster_order(corr):
@@ -495,9 +497,9 @@ ranks every potential predictor by how strongly it correlates with the outcome.
 	# How each variable correlates with the outcome
 	# variable, VapourPressure, strongest first:
 	outcome = distill.corr()["VapourPressure"].drop("VapourPressure")
-	outcome.reindex(
+	print(outcome.reindex(
 	    outcome.abs().sort_values(ascending=False).index
-	).round(3)
+	).round(3))
 	# InvTemp3        0.927
 	# Temp9          -0.918
 	# InvTemp1        0.912

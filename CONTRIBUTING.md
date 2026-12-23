@@ -101,8 +101,10 @@ make check-code-file FILE=least-squares-modelling/enrichment-topics.rst
 The checker (`tools/check_code_blocks.py`) runs each chapter as one script in
 toctree order, so a block may reuse names defined earlier in the same chapter.
 It fails on tracebacks and on deprecation warnings that point at the book's own
-code, and it compares comment lines that echo a `print` result (for example
-`# [0.255, 0.367, ...]`) with what the block printed. The rules, and the
+code, and it compares a comment that echoes a `print` result (for example
+`# [0.255, 0.367, ...]`, on the print's own line or on the lines right after it)
+with what the block printed. A result in a comment that no `print` produces fails
+too, because no run could check it. The rules, and the
 `.. code-check:` markers for the rare block that must not run, are in
 [`CLAUDE.md`](CLAUDE.md#every-python-case-in-the-book-runs-in-ci). Data sets
 from openmv.net are cached in `.cache/openmv/` after the first download.

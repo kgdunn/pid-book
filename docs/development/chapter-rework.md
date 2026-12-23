@@ -66,7 +66,8 @@ immediately before it.
 1. `make check-code-chapter CHAPTER=<chapter-dir>`.
 2. Every number the prose quotes (R², RMSEP, row counts, table values) must
    reproduce. Echo each one in a comment after the `print(...)` that produces
-   it, so the checker compares it too.
+   it, so the checker compares it too. A result in a comment with no `print`
+   (`norm.pdf(0)  # 0.3989`) fails the check.
 3. `make text` must succeed with zero warnings.
 4. `make html` must succeed, and `grep -r goatcounter _build/html/contents` must
    return zero hits.
