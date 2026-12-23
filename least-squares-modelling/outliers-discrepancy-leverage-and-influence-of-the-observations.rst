@@ -17,7 +17,7 @@ Background
 	:align: center
 	:alt: Three least squares models showing a discrepant point, an influential point, and a high-leverage point
 
-A discrepancy is a data point that is unusual *in the context of the least squares model*, as shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the square point is not unusual. But it is unusual in the context of the least squares model. When that square point is removed, the updated least squares line (dashed line) is obtained. This square point clearly has little influence on the model, even though it is discrepant.
+A discrepancy is a data point that is unusual *in the context of the least squares model*, as shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the square point is not unusual. But it is unusual in the context of the least squares model. When that square point is removed, the updated least squares line (dashed line) is obtained. The line changes only slightly when this square point is removed, even though the point is discrepant.
 
 The discrepant square point in model B has much more influence on the model. Given that the objective function aims to minimize the sum of squares of the deviations, it is not surprising that the slope is pulled towards this discrepant point. Removing that point gives a different dashed-line estimate of the slope and intercept.
 
@@ -73,7 +73,7 @@ This figure illustrates how the square point in model A and B is highly discrepa
 Influence
 ~~~~~~~~~~~~~~
 
-The :index:`influence <pair: influence; least squares>` of each data point can be quantified by seeing how much the model changes when we omit that data point. The influence of a point is a combination its leverage and its discrepancy. In model A, the square point had large discrepancy but low leverage, so its influence on the model parameters (slope and intercept) was small. For model C, the square point had high leverage, but low discrepancy, so again the change in the slope and intercept of the model was small. However model B had both large discrepancy and high leverage, so its influence is large.
+The :index:`influence <pair: influence; least squares>` of each data point can be quantified by seeing how much the model changes when we omit that data point. The influence of a point is a combination its leverage and its discrepancy. In model A, the square point had large discrepancy but low leverage, so its influence on the model parameters (slope and intercept) was much smaller than in model B. For model C, the square point had high leverage, but low discrepancy, so again the change in the slope and intercept of the model was small. However model B had both large discrepancy and high leverage, so its influence is large.
 
 .. index::
 	single: Cook's D-statistic
@@ -89,7 +89,7 @@ One measure is called *Cook's statistic*, usually called :math:`D_i`, and often 
 
 where :math:`S_E^2 = \dfrac{\sum{e_i^2}}{n-k}` is the mean square error of the model, and :math:`k` is the number of parameters estimated (2 for a straight line). The first factor grows with the size of the residual (the discrepancy), and the second factor grows with the leverage, so it is easy to see here now why influence is the product of discrepancy and leverage. This is the formula implemented by ``statsmodels`` and by the ``OLS`` class of ``process_improve``.
 
-The values of :math:`D_i` are conveniently calculated by software, as the :ref:`code below <LS-outlier-diagnostics-python>` shows. The results for the 3 models are shown. Interestingly for model C there is a point with even higher influence than the square point. Can you locate that point in the least squares plot?
+The values of :math:`D_i` are conveniently calculated by software, as the :ref:`code below <LS-outlier-diagnostics-python>` shows. The results for the 3 models are shown. The dashed line is a rule-of-thumb cut-off at :math:`4/(n-k)`. The square point of model A lies above it, even though its influence is far smaller than that of the square point in model B. Interestingly for model C there is a point with even higher influence than the square point. Can you locate that point in the least squares plot?
 
 	.. image:: ../figures/least-squares/cooks-distance.png
 		:width: 900px
