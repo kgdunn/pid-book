@@ -20,5 +20,6 @@ Since this book went online in 2010, readers have asked for case studies and exa
    batch-case-study-dupont
    batch-case-study-sbr
    batch-case-study-fmc
+   batch-mid-course-correction
    product-development
    mixed-level-profile-case-study
