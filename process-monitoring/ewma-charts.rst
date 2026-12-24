@@ -54,20 +54,20 @@ To see why :math:`\hat{x}_{t}` represents historical data, you can recursively s
 
 .. math::
 
-	\hat{x}_{t} &= \sum_{i=0}^{i=t}{w_i x_i} = w_0x_0 + w_1x_1 + w_2x_2 + \ldots \\
+	\hat{x}_{t} &= \sum_{i=1}^{i=t}{w_i x_i} + (1-\lambda)^t\, T = w_1x_1 + w_2x_2 + \ldots + w_tx_t + (1-\lambda)^t\, T \\
 	\text{where the weights are:} \qquad w_i &= \lambda (1-\lambda)^{t-i}
 
-which emphasizes that the estimate is just a weighted sum of the raw measurements, with weights declining in time.
+which emphasizes that the estimate is a weighted sum of the raw measurements and the starting value :math:`\hat{x}_0 = T`, with weights declining in time.
 
-As a small example, take :math:`\lambda=0.5` and :math:`t=7`. The weight on each of the eight measurements :math:`x_0` to :math:`x_7` is :math:`w_i = \lambda(1-\lambda)^{t-i} = 0.5 \times 0.5^{\,7-i}`, so each weight is half the next more recent one:
+As a small example, take :math:`\lambda=0.5` and :math:`t=7`. The weight on each of the seven measurements :math:`x_1` to :math:`x_7` is :math:`w_i = \lambda(1-\lambda)^{t-i} = 0.5 \times 0.5^{\,7-i}`, so each weight is half the next more recent one:
 
-====  ======  ======  ======  ======  ======  ======  ======  ======
-i     0       1       2       3       4       5       6       7
-====  ======  ======  ======  ======  ======  ======  ======  ======
-w_i   0.0039  0.0078  0.0156  0.0313  0.0625  0.1250  0.2500  0.5000
-====  ======  ======  ======  ======  ======  ======  ======  ======
+====  ======  ======  ======  ======  ======  ======  ======
+i     1       2       3       4       5       6       7
+====  ======  ======  ======  ======  ======  ======  ======
+w_i   0.0078  0.0156  0.0313  0.0625  0.1250  0.2500  0.5000
+====  ======  ======  ======  ======  ======  ======  ======
 
-These eight weights sum to 0.9961; the remaining 0.0039 is the weight :math:`(1-\lambda)^{t+1} = 0.5^{8}` carried by the starting value :math:`\hat{x}_0 = T`, so the weights total 1.
+These seven weights sum to 0.9922; the remaining 0.0078 is the weight :math:`(1-\lambda)^{t} = 0.5^{7}` carried by the starting value :math:`\hat{x}_0 = T`, so the weights total 1.
 
 The code here shows one way of calculating the EWMA values for a vector of data. Once you have defined the function, use it as ``ewma(x, lam=..., target=...)``. It is reused below, both to generate the comparison figures and in the worked example at the end of this section.
 
@@ -90,6 +90,12 @@ The code here shows one way of calculating the EWMA values for a vector of data.
 	x = np.array([200, 210, 190, 190, 190, 190])
 	print(ewma(x, lam=0.3, target=200).round(1))
 	# [200.  203.  199.1 196.4 194.5 193.1]
+
+	# The small example above (lambda = 0.5, t = 7): the sum of the
+	# seven weights, and the weight left on the starting value.
+	w = 0.5 * 0.5 ** (7 - np.arange(1, 8))
+	print(f"{w.sum():.4f}, {0.5 ** 7:.4f}")
+	# 0.9922, 0.0078
 
 The EWMA weights
 ~~~~~~~~~~~~~~~~~
@@ -139,11 +145,11 @@ The upper and lower control limits for the EWMA plot are plotted in the same way
 	:label: ewma-limits
 
 	\begin{array}{rcl}
-		 \text{LCL} &=& \overline{\overline{x}} - L \cdot \sigma_{\text{Shewhart}}\sqrt{\dfrac{\lambda}{2-\lambda}} \\ \\
-		 \text{UCL} &=& \overline{\overline{x}} + L \cdot \sigma_{\text{Shewhart}} \sqrt{\dfrac{\lambda}{2-\lambda}}
+		 \text{LCL} &=& T - L \cdot \sigma_{\overline{X}}\sqrt{\dfrac{\lambda}{2-\lambda}} \\ \\
+		 \text{UCL} &=& T + L \cdot \sigma_{\overline{X}} \sqrt{\dfrac{\lambda}{2-\lambda}}
 	\end{array}
 
-where :math:`\sigma_{\text{Shewhart}}` represents the standard deviation as calculated for the Shewhart chart; for individual observations (subgroup size 1, as in the example below) this is simply the process standard deviation :math:`\sigma`. The multiplier :math:`L` is usually a value of 3, similar to the 3 standard deviations used in a Shewhart chart, but can of course be set to any level that balances the type I (false alarms) and type II errors (not detecting a deviation which is present already). We write :math:`L` rather than :math:`K` to avoid a clash with the CUSUM reference value :math:`K` of the :ref:`previous section <monitoring_CUSUM_charts>`.
+where :math:`T` is the target at which the recursion was started (the phase 1 grand mean, |xdb|, when no other target is set) and :math:`\sigma_{\overline{X}}` is the standard deviation of the value plotted on the Shewhart chart: :math:`\sigma/\sqrt{n}` for subgroups of size :math:`n`, and for individual observations (subgroup size 1, as in the example below) simply the process standard deviation :math:`\sigma`. The multiplier :math:`L` is usually a value of 3, similar to the 3 standard deviations used in a Shewhart chart, but can of course be set to any level that balances the type I (false alarms) and type II errors (not detecting a deviation which is present already). We write :math:`L` rather than :math:`K` to avoid a clash with the CUSUM reference value :math:`K` of the :ref:`previous section <monitoring_CUSUM_charts>`.
 
 The limits in equation :eq:`ewma-limits` are the steady-state limits. For the first few points the exact standard deviation of :math:`\hat{x}_t` is smaller, by the factor :math:`\sqrt{1-(1-\lambda)^{2t}}`, so many software packages draw limits that start narrower and widen to the steady-state value: within a few samples for a large :math:`\lambda`, and over about 20 samples for :math:`\lambda = 0.1`.
 

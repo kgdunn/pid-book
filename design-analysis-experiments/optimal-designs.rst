@@ -308,7 +308,8 @@ The diagonal gives the coefficient variances in units of :math:`\sigma^2`:
 :math:`\text{Var}(b_0) = 1.0\,\sigma^2`, :math:`\text{Var}(b_1) = 0.5\,\sigma^2`, and
 :math:`\text{Var}(b_2) = 1.5\,\sigma^2`. The quadratic is the least precise (curvature is the hardest
 thing to pin down from only three points), and the :math:`-1` off-diagonal is the
-intercept-quadratic correlation we anticipated from :math:`M_{02}`. Every optimality criterion above
+covariance of :math:`b_0` and :math:`b_2` in units of :math:`\sigma^2`, a correlation of
+:math:`-1/\sqrt{1.0 \times 1.5} = -0.82`, which we anticipated from :math:`M_{02}`. Every optimality criterion above
 is just a one-number summary of these same two matrices.
 
 For this design those summaries are easy to read off. The D-criterion is

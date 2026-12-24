@@ -10,7 +10,7 @@ Nonparametric models
 .. index::
 	see: locally weighted regression; LOESS
 
-:index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \varepsilon`, but the function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth function.
+:index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \epsilon`, but the function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth function.
 
 Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from a social survey of the mid-1960s) against Income (the average income in that occupation, from the 1971 Canadian census). The data are the `Prestige data set <https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian occupations, used in the book by Fox. A snippet of the data is given by:
 
@@ -36,7 +36,7 @@ The plot on the left is the raw data, while on the right is the raw data with th
 	:scale: 70
 	:alt: Prestige against income: the raw data, and the data with a LOESS smoother superimposed
 
-For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair: scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the model; one way is by :index:`locally weighted scatterplot smoother <pair: LOESS; nonparametric modelling>` (LOESS), described as follows. Inside a fixed subregion along the :math:`x`-axis (called the window):
+For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair: scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the model; one way is by :index:`locally weighted scatterplot smoothing <pair: LOESS; nonparametric modelling>` (LOWESS; a later generalization is called LOESS), described as follows. Inside a fixed subregion along the :math:`x`-axis (called the window):
 
 .. TODO: be specific in point 2 below
 

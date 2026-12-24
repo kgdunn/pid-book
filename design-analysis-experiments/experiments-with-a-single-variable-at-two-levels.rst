@@ -137,7 +137,7 @@ Cost can move the split away from even in the same way. Suppose the two levels h
 
 	n_A : n_B = \frac{\sigma_A}{\sqrt{c_A}} : \frac{\sigma_B}{\sqrt{c_B}}
 
-where :math:`c_A` and :math:`c_B` are the cost of a single run at each level. The general principle is to place more runs where the variance is larger and where the runs are cheaper. The even split is best only in the particular case of equal variances, equal costs, and an even number of runs. This allocation question, and the case study that motivates it, is treated in the opening chapter of :ref:`Goos and Jones <DOE_references>`.
+where :math:`c_A` and :math:`c_B` are the cost of a single run at each level. The general principle is to place more runs where the variance is larger and where the runs are cheaper. For an even number of runs, the even split is best when :math:`\sigma_A^2 / c_A = \sigma_B^2 / c_B`, of which equal variances and equal costs is the common case. This allocation question, and the case study that motivates it, is treated in the opening chapter of :ref:`Goos and Jones <DOE_references>`.
 
 In practice the two variances are seldom known before the experiment, whereas the two costs usually are. The balanced split stayed at least 80% efficient across every case above, so it is a reasonable default when nothing is known about the variances. When a cost difference is known, the split that accounts for it can be chosen deliberately.
 

@@ -41,9 +41,9 @@ To help the discussion below it is useful to omit the least squares model's inte
 
 .. math::
 
-	y_i &= b_0 + b_1 x_i \\
-	\overline{y} &= b_0 + b_1 \overline{x} \\
-	y_i - \overline{y} &= 0 +b_1(x_i - \overline{x}) \qquad \text{by subtracting the previous lines from each other}
+	y_i &= b_0 + b_1 x_i + e_i \\
+	\overline{y} &= b_0 + b_1 \overline{x} \qquad \text{because the residuals average to zero} \\
+	y_i - \overline{y} &= 0 +b_1(x_i - \overline{x}) + e_i \qquad \text{by subtracting the previous lines from each other}
 
 This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\text{original} - \text{mean}\left(x_\text{original} \right)` and :math:`y = y_\text{original} - \text{mean}\left(y_\text{original} \right)`, then we still estimate the same slope for :math:`b_1`, but the intercept term is zero. All we gain from this is simplification of the subsequent analysis. Of course, if you need to know what :math:`b_0` was, you can use the fact that :math:`b_0 = \overline{y} - b_1 \overline{x}`. Nothing else changes: the :math:`R^2, S_E, S_E(b_1)` and all other model interpretations remain the same. You can easily prove this for yourself.
 
@@ -53,11 +53,11 @@ The general linear model is given by:
 
 .. math::
 
-	y_i &= \beta_1 x_1 + \beta_2x_2 + \ldots + \beta_kx_k + \epsilon_i \\
-	y_i &= [x_1, x_2, \ldots, x_k] \begin{bmatrix} \beta_1 \\ \beta_2 \\ \vdots \\ \beta_k \end{bmatrix} + \epsilon_i \\
+	y_i &= \beta_1 x_{i,1} + \beta_2x_{i,2} + \ldots + \beta_kx_{i,k} + \epsilon_i \\
+	y_i &= [x_{i,1}, x_{i,2}, \ldots, x_{i,k}] \begin{bmatrix} \beta_1 \\ \beta_2 \\ \vdots \\ \beta_k \end{bmatrix} + \epsilon_i \\
 	y_i &= \underbrace{\mathit{x}^T}_{(1 \times k)} \underbrace{\beta}_{(k \times 1)} + \,\epsilon_i
 
-And writing the last equation |n| times over for each observation in the data:
+And writing the last equation |n| times over for each observation in the data, and replacing the unknown :math:`\beta` and :math:`\epsilon` with their estimates :math:`\mathbf{b}` and the residuals :math:`\mathbf{e}`:
 
 .. math::
 
@@ -97,7 +97,7 @@ Three important relationships are now noted:
 
 #. :math:`\mathcal{E}\{\mathbf{b}\} = \mathbf{\beta}`, provided the postulated linear model form is correct
 #. :math:`\mathcal{V}\{\mathbf{b}\} = \left( \mathbf{X}^T\mathbf{X} \right)^{-1} \sigma_\epsilon^2`, which we estimate as :math:`\left( \mathbf{X}^T\mathbf{X} \right)^{-1} S_E^2`
-#. An estimate of the standard error is given by: :math:`\sigma_\epsilon \approx S_E = \sqrt{\dfrac{\mathbf{e}^T\mathbf{e}}{n-k}}`, where :math:`k` is the number of parameters estimated in the model and :math:`n` is the number of observations. When the data have been centered, as in this section, count the intercept in :math:`k` as well: the mean used for the centering was also estimated from the data, so :math:`k` is the number of slope coefficients plus one.
+#. An estimate of the standard error is given by: :math:`\sigma_\epsilon \approx S_E = \sqrt{\dfrac{\mathbf{e}^T\mathbf{e}}{n-k-1}}`, where :math:`n` is the number of observations and :math:`k` is the number of slope coefficients, the columns of the centered :math:`\mathbf{X}` of this section. The 1 counts the mean used for the centering, which was also estimated from the data. In the rest of the chapter :math:`k` counts every estimated parameter, the intercept included, and the same denominator is written :math:`n-k`.
 
 These relationships imply that our estimates of the model parameters are unbiased (the first line), and that the variability of our parameters is related to the :math:`\mathbf{X}^T\mathbf{X}` matrix and the model's standard error, :math:`S_E`.
 
@@ -389,8 +389,8 @@ We will start with the simplest case, using the example of the radial or axial i
 
 .. math::
 
-	y &= \beta_0 + \beta_1x + \gamma d + \varepsilon \\
-	y &= b_0 + b_1 x + g d_i + e_i \\
+	y_i &= \beta_0 + \beta_1x_i + \gamma d_i + \epsilon_i \\
+	y_i &= b_0 + b_1 x_i + g d_i + e_i \\
 
 where :math:`d_i = 0` if an axial impeller was used, or :math:`d_i = 1` if a radial impeller was used. All other least squares assumptions hold, particularly that the variance of :math:`y_i` is unrelated to the value of :math:`d_i`. For the initial discussion let's assume that :math:`\beta_1 = 0`, then geometrically, what is happening here is:
 
@@ -433,10 +433,10 @@ We have to introduce additional terms into the model if we have integer variable
 	- India: :math:`d_{i1} = 1` and :math:`d_{i2} = 0`
 	- Vietnam: :math:`d_{i1} = 0` and :math:`d_{i2} = 1`.
 
-and solve for the least squares model: :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \varepsilon`, where :math:`\gamma_1` is the effect of the Indian supplier, holding all other terms constant (i.e. it is the incremental effect of India relative to Spain);  :math:`\gamma_2` is the incremental effect of the Vietnamese supplier relative to the base case of the Spanish supplier. Because of this somewhat confusing interpretation of the coefficients, sometimes people will assume they can sacrifice an extra degree of freedom, but introduce :math:`p` new terms for the :math:`p` levels of the integer variable, instead of :math:`p-1` terms.
+and solve for the least squares model: :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \epsilon`, where :math:`\gamma_1` is the effect of the Indian supplier, holding all other terms constant (i.e. it is the incremental effect of India relative to Spain);  :math:`\gamma_2` is the incremental effect of the Vietnamese supplier relative to the base case of the Spanish supplier. Because of this somewhat confusing interpretation of the coefficients, sometimes people will assume they can sacrifice an extra degree of freedom, but introduce :math:`p` new terms for the :math:`p` levels of the integer variable, instead of :math:`p-1` terms.
 
 	- Spain: :math:`d_{i1} = 1` and :math:`d_{i2} = 0` and :math:`d_{i3} = 0`
 	- India: :math:`d_{i1} = 0` and :math:`d_{i2} = 1` and :math:`d_{i3} = 0`
 	- Vietnam: :math:`d_{i1} = 0` and :math:`d_{i2} = 0` and :math:`d_{i3} = 1`
 
-and :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \gamma_3 d_3 + \varepsilon`, where the coefficients :math:`\gamma_1, \gamma_2` and :math:`\gamma_3` are assumed to be more easily interpreted. However, the three columns add up to the intercept column, a built-in perfect linear combination, so the :math:`\mathbf{X}^T\mathbf{X}` matrix is not invertible and the coefficients are not unique. Depending on the software, the calculation stops with an error, drops a column, or returns one of the many solutions, with or without a warning that the design matrix is rank-deficient. Use :math:`p-1` columns with an intercept, or :math:`p` columns and no intercept.
+and :math:`y = \beta_0 + \beta_1x_1 + \ldots + \beta_k x_k + \gamma_1 d_1 + \gamma_2 d_2 + \gamma_3 d_3 + \epsilon`, where the coefficients :math:`\gamma_1, \gamma_2` and :math:`\gamma_3` are assumed to be more easily interpreted. However, the three columns add up to the intercept column, a built-in perfect linear combination, so the :math:`\mathbf{X}^T\mathbf{X}` matrix is not invertible and the coefficients are not unique. Depending on the software, the calculation stops with an error, drops a column, or returns one of the many solutions, with or without a warning that the design matrix is rank-deficient. Use :math:`p-1` columns with an intercept, or :math:`p` columns and no intercept.

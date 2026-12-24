@@ -6,7 +6,7 @@ Investigating an existing linear model
 Summary so far
 ~~~~~~~~~~~~~~~~~~~
 
-We have introduced the linear model, :math:`y = \beta_0 + \beta_1 x + \varepsilon` and shown how to estimate the 2 model parameters, :math:`b_0 = \hat{\beta}_0` and :math:`b_1 = \hat{\beta}_1`. This can be done on any data set without any additional assumptions. But, in order to calculate confidence intervals so we can better understand our model's performance, we must make several assumptions of the data. In the next sections we will learn how to interpret various plots that indicate when these assumptions are violated.
+We have introduced the linear model, :math:`y = \beta_0 + \beta_1 x + \epsilon` and shown how to estimate the 2 model parameters, :math:`b_0 = \hat{\beta}_0` and :math:`b_1 = \hat{\beta}_1`. This can be done on any data set without any additional assumptions. But, in order to calculate confidence intervals so we can better understand our model's performance, we must make several assumptions of the data. In the next sections we will learn how to interpret various plots that indicate when these assumptions are violated.
 
 Along the way, while investigating these assumptions, we will introduce some new topics:
 
@@ -191,7 +191,7 @@ Lack of independence in the data
 
 .. youtube:: https://www.youtube.com/watch?v=7fd8Qu1i3Dk&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=26
 
-The assumption of :index:`independence <single: independence in least squares>` in the data requires that values in the |y| variable are independent. Given that we have assumed the |x| variable to be fixed, this implies that the errors, :math:`e_i` are independent. Independence was required in the derivation of the standard errors: it is what allowed the variance of a sum to be written as the sum of the variances, with no covariance terms.
+The assumption of :index:`independence <single: independence in least squares>` in the data requires that values in the |y| variable are independent. Given that we have assumed the |x| variable to be fixed, this implies that the errors, :math:`\epsilon_i`, are independent of each other; we check this on the residuals, :math:`e_i`. Independence was required in the derivation of the standard errors: it is what allowed the variance of a sum to be written as the sum of the variances, with no covariance terms.
 
 Data are not independent when they are correlated with each other. This is common on slow moving processes: for example, measurements taken from a large reactor are unlikely to change much from one minute to the next.
 

@@ -487,7 +487,7 @@ nodes:
   - orthogonal design
   book_label: DOE_orthogonality
   evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:96
-  quote: "matrix has only zeros on the off-diagonals: it indicates that matrix"
+  quote: "matrix has only zeros on the off-diagonals: it indicates that the columns of"
 - id: intercept
   name: Intercept
   type: Concept
@@ -955,7 +955,7 @@ nodes:
   aliases: []
   book_label: DOE-Blocking-and-confounding
   evidence: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:68
-  quote: The experiments within each block must be run randomly.
+  quote: The experiments within each block must be run in random order.
 - id: block_generator
   name: Block generator
   type: Concept
@@ -1733,7 +1733,7 @@ nodes:
   - FDS plot
   book_label: DOE-fds-plot
   evidence: design-analysis-experiments/judging-and-comparing-designs.rst:429
-  quote: therefore just the running fraction (percentiles), and the curve is the empirical cumulative
+  quote: therefore just the running fraction (percentiles), and the curve is the empirical quantile
 - id: judge_separability_and_precision_separately
   name: Judge separability and precision separately
   type: Guideline
@@ -2014,7 +2014,7 @@ nodes:
   - Pseudocomponents
   book_label: DOE-mixture-experiments
   evidence: design-analysis-experiments/mixture-experiments.rst:165
-  quote: "the original. The same kind of design is then optimal for the constrained region as for the full"
+  quote: "The same kind of design is then optimal for the constrained region as for the full"
 - id: mixture_process_variable_experiment
   name: Mixture-process variable experiment
   type: DesignType

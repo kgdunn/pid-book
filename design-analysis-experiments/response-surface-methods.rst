@@ -531,10 +531,10 @@ quadratic model when
 
 .. math::
 
-	\alpha^2 = \frac{F\,(2ks + c_a)}{2s\,(F + c_c)}
+	\alpha^2 = \frac{n_F\,(2kr + c_a)}{2r\,(n_F + c_c)}
 
-for :math:`F` factorial runs and :math:`c_c` centre runs in the factorial block, :math:`k`
-factors whose :math:`2k` axial points are each run :math:`s` times, and :math:`c_a` centre runs in
+for :math:`n_F` factorial runs and :math:`c_c` centre runs in the factorial block, :math:`k`
+factors whose :math:`2k` axial points are each run :math:`r` times, and :math:`c_a` centre runs in
 the axial block. For the bioreactor, with one centre run (run 6) in the factorial block and none in
 the axial block, that distance is 1.26 coded units, not the :math:`\sqrt{2}` used. With three centre
 runs in each block it is exactly :math:`\sqrt{2}`, which is also the rotatable distance.
@@ -713,8 +713,8 @@ transformation of the response or of a factor. The *Box-Cox transformation* uses
 multiplicatively, :math:`y = f_1(x_1)\, f_2(x_2)`, the interaction in :math:`y` disappears in
 :math:`\ln y = \ln f_1(x_1) + \ln f_2(x_2)`, so the model needs fewer terms.
 
-The *Box-Tidwell method* transforms a factor instead: it estimates the power :math:`\alpha` for
-which the response is closest to a straight line in :math:`x^\alpha`, with :math:`x` in its own
+The *Box-Tidwell method* transforms a factor instead: it estimates the power :math:`\gamma` for
+which the response is closest to a straight line in :math:`x^\gamma`, with :math:`x` in its own
 positive units, not coded ones. In ``process_improve``,
 ``analyze_experiment(..., transform="box_cox")`` fits the model to the transformed response and
 reports :math:`\lambda` as ``box_cox_lambda`` in its ``model_summary``, and

@@ -172,15 +172,15 @@ To calculate the point on the curve :math:`p(x)` we use the ``norm.pdf(...)`` fu
 
 Some useful points:
 
-	-	The total area from :math:`x=-\infty` to :math:`x=+\infty` is 1.0; we cannot calculate the integral of :math:`p(x)` analytically.
+	-	The total area from :math:`x=-\infty` to :math:`x=+\infty` is 1.0. The area up to a finite value of :math:`x` has no closed-form expression, so it is calculated numerically or read from tables.
 
 	-	:math:`\sigma` is the distance from the mean, :math:`\mu`, to the :index:`point of inflection <single: inflection point>`
 
 	-	The normal distribution only requires two parameters to describe it: :math:`\mu` and :math:`\sigma`
 
-	-	The area from :math:`x= -\sigma` to :math:`x = \sigma` is about 70% (68.3% exactly) of the distribution. So we have a probability of about 16% of seeing an :math:`x` value greater than :math:`x = \sigma`, and also 16% of :math:`x < -\sigma`
+	-	The area from :math:`x = \mu - \sigma` to :math:`x = \mu + \sigma` is about 68% (68.3% to three figures) of the distribution. So we have a probability of about 16% of seeing an :math:`x` value greater than :math:`\mu + \sigma`, and also 16% of :math:`x < \mu - \sigma`
 
-	-	The :index:`tail <single: tail, in a histogram>` area outside :math:`\pm 2\sigma` is about 5% (2.275 outside each tail)
+	-	The :index:`tail <single: tail, in a histogram>` area outside :math:`\mu \pm 2\sigma` is about 5% (2.275% in each tail)
 
 
 It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\infty` to a particular point :math:`x`. This is called the cumulative distribution, and is discussed more fully in :ref:`the next section <univariate_check_for_normality_qqplot>`.
@@ -277,7 +277,7 @@ Checking for normality: using a q-q plot
 
 Often we are not sure if a sample of data can be assumed to be normally distributed. This section shows you how to test whether the data are normally distributed, or not.
 
-Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the distribution function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 15%, as we showed earlier, and we can use the ``norm.cdf()`` function to verify that.
+Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the distribution function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we can use the ``norm.cdf()`` function to verify that.
 
 .. index:: inverse cumulative distribution
 
