@@ -253,8 +253,9 @@ higher than the peak at two. Two changes each return the early maximum instead:
 	it, returns two for this averaged curve. The cap has to be read from the curve, so it cannot be
 	set before the cross-validation is run.
 
-*	Use the incremental criterion rather than the best value. Wold's original rule keeps a component
-	only if it improves the cross-validated error by more than a set margin, so it stops at the first
+*	Use the incremental criterion rather than the best value. A criterion in the style of Wold's rule keeps
+	a component only if it raises the cumulative :math:`Q^2` by more than a set margin (0.01 by
+	default), so it stops at the first
 	component that fails the test and never sees the late rise. In ``process_improve`` this is
 	``selection_rule="q2_increment"``, and it returns two on this data.
 

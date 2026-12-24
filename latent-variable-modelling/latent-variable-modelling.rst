@@ -318,7 +318,7 @@ General
 
 * John MacGregor, Honglu Yu, Salvador García-Muñoz, Jesus Flores-Cerrillo, "`Data-Based Latent Variable Methods for Process Analysis, Monitoring and Control <https://literature.learnche.org/item/15/data-based-latent-variable-methods-for-process-analysis-monitoring-and-control>`_". *Computers and Chemical Engineering*, **29**, 1217-1223, 2005.
 
-* Ericsson, Johansson, Kettaneth-Wold, Trygg, Wikström, Wold:  "Multivariate and Megavariate Data Analysis".
+* \L. Eriksson, E. Johansson, N. Kettaneh-Wold, J. Trygg, C. Wikström and S. Wold: "Multi- and Megavariate Data Analysis", Umetrics, 2006.
 
 PCA
 ~~~

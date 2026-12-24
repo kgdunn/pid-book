@@ -21,7 +21,7 @@ upgraded from plain text or external link to a catalogue hyperlink.
 
 - **Edward Tufte (1990)**, *Envisioning Information*, Graphics Press.
   Cited in `data-visualization/data-visualization-in-context.rst` references list.
-- **Edward Tufte (1997)**, *Visual Explanations: Images and Quantities, Evidence and Narrative*, 2nd edition, Graphics Press.
+- **Edward Tufte (1997)**, *Visual Explanations: Images and Quantities, Evidence and Narrative*, Graphics Press.
   Cited in `data-visualization/data-visualization-in-context.rst` references list.
 - **Stephen Few**, *Show Me the Numbers*, Analytics Press.
   Cited in `data-visualization/data-visualization-in-context.rst` references list. Publication year not currently captured in book.
@@ -31,10 +31,14 @@ upgraded from plain text or external link to a catalogue hyperlink.
   Cited in `data-visualization/data-visualization-in-context.rst` references list.
 - **William Cleveland (1994)**, *The Elements of Graphing Data*, 2nd edition, Hobart Press.
   Cited in `data-visualization/data-visualization-in-context.rst` references list.
-- **Su (2008)**, *It's Easy to Produce Chartjunk Using Microsoft Excel 2007 but Hard to Make Good Graphs*, Computational Statistics and Data Analysis, 52 (10), 4594–4601. DOI: 10.1016/j.csda.2008.03.007.
+- **Yu-Sung Su (2008)**, *It's Easy to Produce Chartjunk Using Microsoft Excel 2007 but Hard to Make Good Graphs*, Computational Statistics and Data Analysis, 52 (10), 4594–4601. DOI: 10.1016/j.csda.2008.03.007.
   Cited in `data-visualization/data-visualization-in-context.rst` references list (already linked to DOI; could still benefit from a catalogue entry).
 - **Hadley Wickham and Lisa Stryjewski**, *40 Years of Boxplots*. Available at <https://vita.had.co.nz/papers/boxplots.pdf>.
   Cited inline in `data-visualization/box-plots.rst`. Year not stated in current text but is approximately 2011.
+- **Edward Tufte (2006)**, *Beautiful Evidence*, Graphics Press.
+  Cited in `data-visualization/data-visualization-in-context.rst` references list; the book in which Tufte published sparklines.
+- **Micah Allen, Davide Poggiali, Kirstie Whitaker, Tom Rhys Marshall and Rogier Kievit (2019)**, *Raincloud plots: a multi-platform tool for robust data visualization*, Wellcome Open Research, **4**, 63. DOI: 10.12688/wellcomeopenres.15191.1.
+  Cited in `data-visualization/box-plots.rst` and in the chapter's references list.
 
 ### Chapter 2 — Univariate Data Analysis
 
@@ -55,12 +59,24 @@ No new missing references; standard textbooks (Box-Hunter-Hunter, Montgomery-Run
 
 - **John Fox**, *Applied Regression Analysis and Generalized Linear Models*. Sage.
   Cited as recommended reading in `least-squares-modelling/least-squares-modelling.rst` references list.
-- **N.R. Draper and H. Smith**, *Applied Regression Analysis*. Wiley.
+- **N.R. Draper and H. Smith (1998)**, *Applied Regression Analysis*, 3rd edition. Wiley.
   Cited as recommended reading in `least-squares-modelling/least-squares-modelling.rst` references list.
+- **David Birkes and Yadolah Dodge (1993)**, *Alternative Methods of Regression*. Wiley.
+  Cited inline in `least-squares-modelling/least-squares-models-with-a-single-x-variable.rst`.
+- **F. J. Anscombe (1973)**, *Graphs in Statistical Analysis*, The American Statistician, **27** (1), 17-21. DOI: 10.1080/00031305.1973.10478966.
+  Cited inline in `least-squares-modelling/least-squares-models-with-a-single-x-variable.rst` as the source of the chapter's running example.
+- **Shonda Kuiper (2008)**, *Introduction to Multiple Regression: How Much Is Your Car Worth?*, Journal of Statistics Education, **16** (3). DOI: 10.1080/10691898.2008.11889579.
+  Cited inline in `least-squares-modelling/investigating-an-existing-linear-model.rst` as the source of the used-vehicle data.
+- **A. F. Siegel (1982)**, *Robust regression using repeated medians*, Biometrika, **69** (1), 242-244. DOI: 10.1093/biomet/69.1.242.
+  Cited inline in `least-squares-modelling/enrichment-topics.rst`.
+- **A. C. Davison and D. Kuonen (2002)**, *An introduction to the bootstrap with applications in R*, Statistical Computing and Statistical Graphics Newsletter, **13** (1), 6-10.
+  Cited inline in `least-squares-modelling/enrichment-topics.rst` as the source of the bootstrap example. No DOI; the issue is linked from <https://community.amstat.org/jointscsg-section/newsletter>.
+- **Bradley Efron (1988)**, *Computer-intensive methods in statistical regression*, SIAM Review, **30** (3), 421-449. DOI: 10.1137/1030093.
+  Cited inline in `least-squares-modelling/enrichment-topics.rst` as the origin of the radiation survival data.
 
 ### Chapter 6 — Latent Variable Modelling
 
-- **Eriksson, Johansson, Kettaneh-Wold, Trygg, Wikström and Wold**, *Multivariate and Megavariate Data Analysis* (Umetrics).
+- **Eriksson, Johansson, Kettaneh-Wold, Trygg, Wikström and Wold (2006)**, *Multi- and Megavariate Data Analysis* (Umetrics).
   Cited as a "General" entry in `latent-variable-modelling/latent-variable-modelling.rst` references list. No DOI/URL currently in book; check Umetrics/Sartorius for canonical citation form.
 - **Paul Garthwaite (1994)**, *An Interpretation of Partial Least Squares*, Journal of the American Statistical Association, **89**, 122-127.
   Cited as a "PLS" entry in `latent-variable-modelling/latent-variable-modelling.rst` references list (currently linked to JSTOR).
@@ -102,3 +118,11 @@ No new missing references; standard textbooks (Box-Hunter-Hunter, Montgomery-Run
   Cited inline in `design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst` (Plackett-Burman discussion).
 - **George Box (1989)**, *Quality Improvement - An Expanding Domain for the Application of Scientific Method* (R.A. Fisher Memorial Lecture), Philosophical Transactions of the Royal Society A, **327**, 617-630. DOI: 10.1098/rsta.1989.0017.
   Cited in `design-analysis-experiments/design-analysis-experiments-exercises.rst`.
+- **Xiang Li, Nandan Sudarsanam and Daniel D. Frey (2006)**, *Regularities in data from factorial experiments*, Complexity, **11** (5), 32-45. DOI: 10.1002/cplx.20123.
+  Cited inline in `design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst`.
+- **Søren Bisgaard (1998)**, *Conditional inference chart for small unreplicated two-level factorial experiments*, Quality Engineering, **11** (2), 267-271. DOI: 10.1080/08982119808919238.
+  Cited inline in `design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst`.
+- **Scott M. Kowalski, John A. Cornell and G. Geoffrey Vining (2002)**, *Split-plot designs and estimation methods for mixture experiments with process variables*, Technometrics, **44** (1), 72-79. DOI: 10.1198/004017002753398344.
+  Cited in `design-analysis-experiments/mixture-experiments.rst`.
+- **Greg F. Piepel, Scott K. Cooley and Bradley Jones (2005)**, *Construction of a 21-component layered mixture experiment design using a new mixture coordinate-exchange algorithm*, Quality Engineering, **17** (4), 579-594. DOI: 10.1080/08982110500225364.
+  Cited in `design-analysis-experiments/mixture-experiments.rst`.

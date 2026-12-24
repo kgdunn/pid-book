@@ -1,7 +1,7 @@
 Topics of aesthetics and style
 ==============================
 
-We won't cover these topics, but :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. use more horizontal than vertical - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.4 to 2.0; and flow the graphics into the location in the text where discussed).
+We won't cover these topics, but :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text where discussed).
 
 Axes and frames
 ---------------------
@@ -64,7 +64,7 @@ There is no generic advice that applies in every instance. These tips are useful
 
 -	Maximize the :index:`data-ink ratio <pair: data-ink ratio; visualization>` = (ink for data) / (total ink for graphics). Maximizing this ratio, within reason, means you should (a) eliminate nondata ink and (b) erase redundant data-ink.
 
--	Maximize :index:`data density <pair: data density; visualization>`. Tufte `estimates
+-	Maximize :index:`data density <pair: data density; visualization>`. Tufte `quotes a cartographer's figure
 	<https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that
-	people can interpret data displays of around 100 data points per centimeter (250 data points
-	per linear inch) and around 10000 per square centimeter (60000 data points per square inch).
+	the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch)
+	and around 10000 per square centimeter (60000 per square inch).

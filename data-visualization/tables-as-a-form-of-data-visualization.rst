@@ -46,9 +46,10 @@ Three common pitfalls to avoid:
 	`"Save the pies for dessert" <https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The key
 	problem is that the human eye decodes angles far less accurately than it judges positions and
 	lengths. The graphical-perception experiments of Cleveland and McGill (1984), listed in the
-	:ref:`references <visualization_references>`, measured this ranking directly: judgements based
-	on position along a common scale were the most accurate, followed by length, with angle and
-	area well behind.
+	:ref:`references <visualization_references>`, tested this: readers judged values 1.96 times as
+	accurately from position along a common scale (a bar chart) as from angle (a pie chart). Their
+	ordering of the perceptual tasks places position first, then length, direction and angle
+	together, then area.
 
 #.	*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*
 

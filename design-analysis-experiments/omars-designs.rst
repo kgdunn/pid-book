@@ -25,7 +25,8 @@ effects* remains and varies widely between designs, so choosing the size and cho
 are separate questions.
 
 OMARS is a *catalogue*, not a single design. Núñez Ares and Goos (2020) enumerated it for three to
-seven factors by integer programming: 7,933 basic designs, or 55,531 with zero to six centre runs
+seven factors by integer programming, completely for up to five factors and 44 runs and in part for
+six and seven factors: 7,933 basic designs, or 55,531 with zero to six centre runs
 added. The :ref:`spectrum below <DOE-design-spectrum>` places them between the DSD and the
 classical response surface designs.
 
@@ -730,8 +731,9 @@ Read together, the plots make these points:
   nearly coincide.
 * :math:`E` **rises as a staircase with flat treads.** Along a tread, the extra runs do not improve
   the combination of coefficients the data estimate worst.
-* :math:`G` **has a floor that no design can beat.** Kiefer and Wolfowitz showed that no design of
-  :math:`N` runs has :math:`G` below :math:`p/N`, and the best three-factor designs touch that floor
+* :math:`G` **has a floor that no design can beat.** Kiefer and Wolfowitz (1960) noted that
+  the prediction variance averaged over the :math:`N` runs of a design is :math:`p/N`, so no design
+  of :math:`N` runs has :math:`G` below :math:`p/N`, and the best three-factor designs touch that floor
   at a few sizes.
 * **Max** :math:`|r|` **can get worse as runs are added**, and it separates the centre-run series
   widely. The three insets on the left show why: the same design points with more centre runs have

@@ -233,14 +233,15 @@ non-linear blending terms, which keeps the run count manageable.
 One caution: because process variables are often harder to change than a recipe, mixture-process
 experiments are frequently not fully randomized, but run in a *split-plot* structure. That
 changes both the design and the analysis. Split-plot designs are beyond the scope of this
-chapter; see the references below.
+chapter; see Kowalski, Cornell and Vining (2002) in the references below.
 
 Constructing the design on the simplex
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The :ref:`coordinate-exchange algorithm <DOE-exchange-algorithms>` for ordinary optimal designs
 changes one coordinate at a time, holding the others fixed. That cannot work on a simplex,
-because changing one proportion forces the others to move. The mixture version moves each point
+because changing one proportion forces the others to move. The mixture version, due to Piepel, Cooley
+and Jones (2005), moves each point
 along the *Cox-effect direction*: it changes one ingredient while rescaling the others so their
 pairwise ratios stay fixed and the sum stays at one. When ingredient :math:`i` is changed by
 :math:`\delta`, each other proportion is updated as
@@ -248,6 +249,9 @@ pairwise ratios stay fixed and the sum stays at one. When ingredient :math:`i` i
 .. math::
 
 	x_j \;\rightarrow\; x_j - \frac{\delta\, x_j}{1 - x_i}.
+
+The update needs :math:`x_i < 1`: at the vertex of pure ingredient :math:`i` the other proportions
+are all zero and have no ratios to keep.
 
 For example, raising :math:`x_1` from :math:`0.30` to :math:`0.50` in the blend
 :math:`(0.30, 0.30, 0.40)` rescales the other two to :math:`0.214` and :math:`0.286`, which keep
@@ -298,6 +302,12 @@ References
 - Scott M. Kowalski, John A. Cornell and G. Geoffrey Vining, "A new model and class of designs
   for mixture experiments with process variables", *Communications in Statistics: Theory and
   Methods*, **29**, 2255-2280, 2000.
+- Scott M. Kowalski, John A. Cornell and G. Geoffrey Vining, "`Split-plot designs and estimation
+  methods for mixture experiments with process variables
+  <https://doi.org/10.1198/004017002753398344>`_", *Technometrics*, **44** (1), 72-79, 2002.
+- Greg F. Piepel, Scott K. Cooley and Bradley Jones, "`Construction of a 21-component layered
+  mixture experiment design using a new mixture coordinate-exchange algorithm
+  <https://doi.org/10.1080/08982110500225364>`_", *Quality Engineering*, **17** (4), 579-594, 2005.
 - Gregory F. Piepel, "Programs for generating extreme vertices and centroids of linearly
   constrained experimental regions", *Journal of Quality Technology*, **20**, 125-139, 1988.
 - Koji Muteki and John F. MacGregor, "`Sequential design of mixture experiments for the

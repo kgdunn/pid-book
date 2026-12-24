@@ -602,6 +602,6 @@ colour maps.
   Response Surface Designs", *Technometrics*, **62**, 21--36, 2020
   (`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the
   review by Goos, "OMARS designs for factor screening and response surface experimentation in one
-  step", *WIREs Computational Statistics*, **17**, e70018, 2025
+  step: A review", *WIREs Computational Statistics*, **17**, e70018, 2025
   (`doi:10.1002/wics.70018 <https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in
   the comparison above.

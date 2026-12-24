@@ -7,6 +7,9 @@ So far we have used a PLS model in the forward direction: given the inputs in |X
 outputs in |Y|. Many design problems ask the reverse question. We fix the quality we want and
 solve for the inputs that would achieve it. Finding the inputs that give a chosen output is called
 *model inversion*, and it is the basis of latent-variable product and process design (`Jaeckle and
+MacGregor, 1998
+<https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_,
+with industrial applications in `Jaeckle and
 MacGregor, 2000
 <https://literature.learnche.org/item/180/industrial-applications-of-product-design-through-the-inversion-of-latent-variable-models>`_).
 
@@ -1225,6 +1228,11 @@ was given for the single-response case; extending it to several responses is not
 García-Carrión et al. (2025).
 
 .. rubric:: References
+
+* C. M. Jaeckle and J. F. MacGregor, "`Product design through multivariate statistical analysis of
+  process data
+  <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-of-process-data>`_",
+  *AIChE Journal*, **44** (1998): 1105-1118.
 
 * C. M. Jaeckle and J. F. MacGregor, "`Industrial applications of product design through the inversion of
   latent variable models

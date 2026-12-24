@@ -124,13 +124,13 @@ If the residuals appear non-normal, then attempt the following:
 
 	-	Add :ref:`additional terms to the least squares model <LS_multiple_X_MLR>`
 
-The simple example shown here builds a model that predicts the price of a used vehicle using only the mileage as an explanatory variable.
+The simple example shown here builds a model that predicts the price of a used vehicle using only the mileage as an explanatory variable. The data are from Shonda Kuiper, "`Introduction to Multiple Regression: How Much Is Your Car Worth? <https://doi.org/10.1080/10691898.2008.11889579>`_", *Journal of Statistics Education*, **16** (3), 2008.
 
 .. image:: ../figures/least-squares/non-normal-errors-outliers.png
 	:align: left
 	:width: 900px
 	:scale: 70
-	:alt: Used vehicle price data and a residual q-q plot showing a group of outliers
+	:alt: Residual q-q plots for the used vehicle model, before and after removing the outlying cars
 
 The group of outliers were due to 10 observations of a certain class of vehicle (Cadillac convertibles) that distorted the model. We removed these observations, which now limits our model to be useful only for other vehicle types, but we gain a smaller standard error and a tighter confidence interval. These residuals are still very non-normal though.
 

@@ -37,7 +37,7 @@ Strive for graphical excellence by doing the following:
 - Use the least amount of ink.
 - Do not distort the axes.
 
-There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte <single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that there are no scatter plots in a sample (1974 to 1980) of U.S., German and British dailies, despite studies showing that 12-year-olds can interpret such plots: Japanese newspapers frequently use them.
+There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte <single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled the share was 1.7% to 9.3%.
 
 You will see this in industrial settings as well. The next time you go into an industrial control room (or look carefully at some screens in online videos), try finding any scatter plots. The audience is not to blame: it is the producers of these charts who assume the audience is incapable of interpreting them.
 
