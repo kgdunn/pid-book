@@ -828,9 +828,10 @@ window as :ref:`the raw panels of batch 49 <APPS_batch_case_dupont_batch49_raw>`
 	# lagged, 2 lags: above the limit from sample 56 to 65
 	# batchwise, so far: above the limit from sample 56 to 99
 	observation = sample_models["observation-wise"]
-	t2_49 = np.asarray(observation.diagnose(pd.DataFrame(table_49)).hotellings_t2)[:, -1]
+	t2_49 = np.asarray(observation.diagnose(pd.DataFrame(table_49)).cumulative_hotellings_t2)[:, -1]
 	print(f"observation-wise T2 at sample 64: "
-	      f"{t2_49[64] / observation.hotellings_t2_limit(conf_level=0.95):.1f} times its limit")
+	      f"{t2_49[64] / observation.hotellings_t2_limit(conf_level=0.95, judged_rows='new'):.1f}"
+	      f" times its limit")           # batch 49 is a new batch, not a fitted row
 	# observation-wise T2 at sample 64: 1.7 times its limit
 	for name, lags in lags_of.items():         # the same comparison, at other component counts
 	    last = []
@@ -872,13 +873,17 @@ window as :ref:`the raw panels of batch 49 <APPS_batch_case_dupont_batch49_raw>`
 	panel: its SPE at every sample as a multiple of each layout's 95% limit. What differs between
 	the layouts is how long each keeps the event in its row.
 
-Within the window shown, all three flag batch 49 at sample 56, the sample at which it leaves the
-plateau, and they differ in what they carry forward. Before the event the batchwise curve runs
+Within the window shown, all three flag batch 49 at sample 56, the sample at which its record
+leaves the plateau, and they differ in what they carry forward. Over samples 56 to 65 that record
+is a straight line in every tag, as :ref:`the raw panels of batch 49
+<APPS_batch_case_dupont_batch49_raw>` show, and is probably interpolated. What the three layouts
+keep or forget here is therefore a displaced stretch of record with no variation from one sample
+to the next, not a measured movement of the ten tags. Before the event the batchwise curve runs
 nearer its limit than the other two: an SPE summed over the hundreds of cells observed so far
 varies less from batch to batch, relative to its limit, than one summed over ten cells.
 
 The observation-wise row holds only the current sample, so its SPE is back inside the limit at
-sample 64, while the cooling-medium temperature of batch 49 is still below the others. The
+sample 64, while the recorded cooling-medium temperature of batch 49 is still below the others. The
 displacement that remains at that sample lies along the three components, where Hotelling's
 :math:`T^2` still reads 1.7 times its limit, not off them.
 

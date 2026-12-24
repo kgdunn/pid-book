@@ -46,9 +46,12 @@ How closely does a plant actually repeat its recipe? The book's software package
 batches from an industrial nylon polymerization autoclave. Real batches do not all run for the
 same length of time, so before their
 trajectories can be compared sample by sample they are *aligned*: each batch is resampled onto a
-common time base (here, batch 1's), so that sample *i* means the same point in the recipe for
-every batch. :ref:`Alignment <APPS_batch_mcc_requirements>` is revisited when the
-modelling starts. All the code on this page runs top to bottom as one script; this first block
+common time base (here, batch 1's), which stretches or compresses it linearly to the same number
+of samples. That makes the batches the same length; it does not make sample *i* the same point in
+the recipe for every batch. The recipe's steps fall at nearly the same raw sample in every batch,
+the batches differ in length at their end, and the linear stretch therefore moves the steps a few
+samples apart, so part of the spread measured below is made by the alignment.
+:ref:`Alignment <APPS_batch_mcc_requirements>` is revisited when the modelling starts. All the code on this page runs top to bottom as one script; this first block
 loads that dataset, aligns it, and measures the spread of each of the ten recorded variables
 across the batches, as the average over time of the batch-to-batch standard deviation, relative
 to the variable's average level:
@@ -75,6 +78,16 @@ to the variable's average level:
 	    matrix = np.array([b[tag].to_numpy() for b in aligned.values()])
 	    spread = 100 * np.mean(matrix.std(axis=0, ddof=1)) / np.mean(np.abs(matrix.mean(axis=0)))
 	    print(f"{tag}: average relative spread across the 57 batches = {spread:.2f}%")
+	    # Tag01: average relative spread across the 57 batches = 3.09%
+	    # Tag02: average relative spread across the 57 batches = 0.63%
+	    # Tag03: average relative spread across the 57 batches = 0.68%
+	    # Tag04: average relative spread across the 57 batches = 0.68%
+	    # Tag05: average relative spread across the 57 batches = 5.52%
+	    # Tag06: average relative spread across the 57 batches = 0.54%
+	    # Tag07: average relative spread across the 57 batches = 1.89%
+	    # Tag08: average relative spread across the 57 batches = 0.68%
+	    # Tag09: average relative spread across the 57 batches = 3.94%
+	    # Tag10: average relative spread across the 57 batches = 7.38%
 
 	fig = make_subplots(rows=1, cols=2, subplot_titles=("Tag06: 0.54% spread", "Tag10: 7.38% spread"))
 	for col, tag in ((1, "Tag06"), (2, "Tag10")):
@@ -92,12 +105,16 @@ to the variable's average level:
 	:scale: 80
 	:align: center
 
-The ten variables split into two groups. Five of them (``Tag02``, ``Tag03``, ``Tag04``,
-``Tag06`` and ``Tag08``) repeat to an average relative spread between 0.54% and 0.68% across all
-57 batches. These are presumably the variables the control layer holds: the recipe is being
-replayed, and the control layer is delivering it. The other five spread between 1.9% and
-7.4%. ``Tag10``, the widest, spreads 7.38%, about fourteen times more than ``Tag06``, in the same
-57 batches under the same recipe. A variable that spreads this much under a fixed recipe is
+On this measure the ten variables split into two groups. Five of them (``Tag02``, ``Tag03``,
+``Tag04``, ``Tag06`` and ``Tag08``) repeat to an average relative spread between 0.54% and 0.68%
+across all 57 batches. The other five spread between 1.9% and 7.4%. ``Tag10``, the widest, spreads
+7.38%, about fourteen times more than ``Tag06``, in the same 57 batches under the same recipe.
+
+The measure does not say which variables the control layer holds and which respond. It divides by
+each variable's average level, so it depends on where the variable's zero sits. ``Tag01`` is the
+recipe's step counter, and ``Tag10`` is a stepped recipe variable whose spread comes largely from
+the samples around its step down, where the resampling leaves the step a few samples apart between
+batches. A variable that the recipe does not set and that still spreads under a fixed recipe is
 responding to what happens inside the batch. The recipe repeats, but the batch does not.
 
 The golden batch also serves as a monitoring reference: the average trajectory of a set of good
@@ -121,7 +138,9 @@ improvement on a single batch requires that second run of the same batch, and re
 do not contain it.
 
 The simulator here (``process_improve.simulation.BioreactorSimulator``) is a ten-day fed-batch
-bioreactor producing a protein, sampled twice a day. The recipe is a pH schedule and a
+bioreactor producing a protein, sampled twice a day. A row of a schedule is the setpoint for the
+half-day that starts at its time stamp, and a recorded sample is stamped with the end of its
+half-day. The recipe is a pH schedule and a
 temperature schedule: warm growth days at 36.8 °C to build biomass, then a ramp between days 3.5
 and 4.5 down to a cooler production hold at 29.05 °C, the biphasic profile used industrially in
 mammalian cell culture. The recorded tags are pH, temperature, dissolved oxygen, offgas carbon
@@ -147,10 +166,12 @@ produces when nothing disturbs it:
 	titer = campaign.quality["titer"]
 	print(f"titer: mean {titer.mean():.2f} g/L, spread {titer.min():.2f} to {titer.max():.2f}, "
 	      f"CV {100 * titer.std(ddof=1) / titer.mean():.1f}%")
+	# titer: mean 7.57 g/L, spread 4.24 to 9.83, CV 14.4%
 
 	quiet = dataclasses.replace(BioreactorConfig(), ic_scale=0.0, within_batch_scale=0.0, noise_scale=0.0)
 	reference = BioreactorSimulator(quiet).simulate_batch(None).titer
 	print(f"disturbance-free reference: {reference:.2f} g/L")
+	# disturbance-free reference: 8.01 g/L
 
 	fig = make_subplots(rows=1, cols=2, column_widths=[0.65, 0.35],
 	                    subplot_titles=("Recorded temperature", "Final titer"))
@@ -170,7 +191,9 @@ produces when nothing disturbs it:
 	:align: center
 
 Every batch requested the identical schedule, and the recorded temperatures confirm the control
-layer delivered it to within a fraction of a degree. The final titers still average 7.57 g/L and
+layer delivered it to within a fraction of a degree. The recorded ramp ends at day 5, half a day
+after the last setpoint row of the ramp, because a recorded sample is stamped with the end of its
+half-day. The final titers still average 7.57 g/L and
 range from 4.24 to 9.83 g/L, a 14.4% coefficient of variation, around the disturbance-free
 reference of 8.01 g/L. This is the nylon picture again, but now the causes can be separated and
 measured.
@@ -181,11 +204,22 @@ size and schedule (one with all channels active, then one for each channel on it
 each source's share. The three single-channel variances do not add up to the total, because the
 process is nonlinear; the difference is reported as a fourth share rather than folded into the
 others. The four campaigns are independent draws, so that fourth share also absorbs the sampling
-error of four variance estimates, roughly a tenth of the total at 200 batches:
+error of four variance estimates. At 200 batches that error is large for the first and the fourth
+share, so the code repeats the decomposition with 3000 batches per campaign:
 
 .. code-block:: python
 
 	print(variance_decomposition(simulator, n_batches=200, random_state=0).round(3))
+	#                                variance     sd  cv_pct  pct_of_total
+	# measured initial conditions       0.438  0.662   8.851        31.150
+	# within-batch disturbance          0.385  0.620   8.297        27.374
+	# control and measurement noise     0.000  0.022   0.290         0.033
+	# interaction residual              0.582  0.763  10.209        41.442
+	# total                             1.405  1.185  15.858       100.000
+	larger = variance_decomposition(simulator, n_batches=3000, random_state=0)   # about a minute
+	print("3000 batches per campaign, share of the total [%]:",
+	      [round(float(v), 2) for v in larger["pct_of_total"].iloc[:4]])
+	# 3000 batches per campaign, share of the total [%]: [54.3, 26.28, 0.03, 19.39]
 
 .. _APPS_batch_mcc_variance:
 
@@ -196,18 +230,19 @@ error of four variance estimates, roughly a tenth of the total at 200 batches:
 	:scale: 80
 	:align: center
 
-The four shares are read one at a time.
+The four shares are read one at a time. The figure shows the 200-batch draw, and the share from
+the 3000-batch campaigns follows in parentheses.
 
-- The *measured initial conditions* account for 31% of the titer variance. They are known before
-  the batch starts, so a schedule chosen for each batch's own initial conditions, which is
+- The *measured initial conditions* account for 31% of the titer variance (54%). They are known
+  before the batch starts, so a schedule chosen for each batch's own initial conditions, which is
   **feedforward adaptation**, can act on this share.
-- The *within-batch disturbance* accounts for 27%. It cannot be seen before the batch starts.
-  Only watching the batch and reacting while it runs can act on this share.
+- The *within-batch disturbance* accounts for 27% (26%). It cannot be seen before the batch
+  starts. Only watching the batch and reacting while it runs can act on this share.
 - *Control and measurement noise* contributes 0.03%. At realistic instrument scales the noise is
   not where the variance comes from.
-- The *interaction of the sources* accounts for the remaining 41%, a share comparable to the initial
-  conditions'. The two disturbances do not add: the titer a within-batch disturbance costs depends
-  on the initial conditions it meets. In this process a batch from a poor feed lot grows slowly, and
+- The *interaction of the sources* accounts for the remaining 41% (19%, well under the initial
+  conditions' share). The two disturbances do not add: the titer a within-batch disturbance costs
+  depends on the initial conditions it meets. In this process a batch from a poor feed lot grows slowly, and
   a disturbance that slows growth further costs it far more than the same disturbance costs a
   fast-growing batch. Acting on this share needs an intervention that knows which kind of batch it
   is acting on, a point that returns when the prediction models are built.
@@ -243,9 +278,10 @@ do. A plant can run the regression that stands in for it: fit the final quality 
 block |Z| alone, over batches that ran one recipe, and read the fit :math:`R^2` and its
 cross-validated counterpart :math:`Q^2` (the fraction of the variance predicted for batches the
 model was not fitted on; see :ref:`the cross-validation notes <LVM_q2_across_packages>`). The
-share |Z| explains is the share a feedforward policy can act on, either by adapting the schedule
-before the batch starts or by tightening the raw material specifications. The remainder is what
-only the running batch reveals, plus noise. On the replay campaign:
+share a linear model of |Z| explains is a lower bound on the share a feedforward policy can act
+on, either by adapting the schedule before the batch starts or by tightening the raw material
+specifications. The remainder is an upper bound on what only the running batch reveals, plus
+noise. On the replay campaign:
 
 .. code-block:: python
 
@@ -253,11 +289,14 @@ only the running batch reveals, plus noise. On the replay campaign:
 	cv = z_only.cross_validate(campaign.initial_conditions, campaign.quality[["titer"]])
 	print(f"Z alone: R2 = {float(z_only.r2_cumulative_.iloc[-1]):.2f}, "
 	      f"Q2 = {float(cv.q_squared.iloc[0]):.2f}")
+	# Z alone: R2 = 0.27, Q2 = 0.23
 
-Two components of |Z| explain 27% of the titer variance in the fit and 23% in cross-validation,
-consistent with the decomposition's 31% for the initial conditions. Roughly three quarters of the
-outcome variance on this process is not predicted from |Z| before the batch starts. That
-remainder is an upper bound on the share that only a method acting during the batch can address:
+Two components of |Z| explain 27% of the titer variance in the fit and 23% in cross-validation.
+The decomposition's share for the initial conditions is a different quantity, the variance that
+remains when the within-batch disturbance is switched off, and it is the larger of the two: the
+linear fit is a lower bound on what |Z| determines, because the process is nonlinear. Roughly
+three quarters of the outcome variance on this process is not predicted by a linear model of |Z|
+before the batch starts. That remainder is an upper bound on the share that only a method acting during the batch can address:
 it also contains the quality assay's own repeatability (measured from duplicate assays, and
 subtracted) and whatever arrives after the last decision point. How much of it the trajectories
 reveal in time is what the
@@ -390,6 +429,7 @@ supplier or a seed lot; the campaign has 81, 71 and 48 batches of each.
 	labels = np.asarray(list(train.classes))
 	z_mean, z_sd = z_train.mean(), z_train.std(ddof=1)
 	print(f"training campaign: mean titer {train.quality['titer'].mean():.2f} g/L")
+	# training campaign: mean titer 5.99 g/L
 
 One more look at the pre-batch block |Z| before modelling it. The eleven measured variables are
 correlated (they reflect a few underlying causes: how viable the seed culture is, how rich the
@@ -435,6 +475,9 @@ class:
 	        initial_conditions=z_train.loc[ids],
 	    )
 	    print(f"class {group}: {len(ids)} batches, R2 = {models[group].r2_cumulative_.iloc[-1]:.2f}")
+	    # class A: 81 batches, R2 = 0.81
+	    # class B: 71 batches, R2 = 0.90
+	    # class C: 48 batches, R2 = 0.94
 
 	def nearest_class(z_row):
 	    z_std = (z_row - z_mean) / z_sd
@@ -443,17 +486,17 @@ class:
 
 	agreement = np.mean([nearest_class(z_train.loc[i]) == c for i, c in zip(train.batches, labels)])
 	print(f"nearest-centroid assignment agrees with the recorded class {100 * agreement:.1f}% of the time")
+	# nearest-centroid assignment agrees with the recorded class 84.5% of the time
 
-One model per feed class, rather than one global model, follows from the interaction that
-:ref:`the variance decomposition <APPS_batch_mcc_variance>` reported: the effect of a schedule
-change depends on the feed class. Executing one change on the |Z| of every training batch shows
-it. Holding the reactor 2 °C warmer from day 4 to day 5.5 helps the poorest class, C, whose
+One model per feed class, rather than one global model, follows from the next experiment: the
+effect of a schedule change depends on the feed class. Executing one change on the |Z| of every
+training batch shows it. Holding the reactor 2 °C warmer from day 4 to day 6 helps the poorest class, C, whose
 slow-growing batches need the extra growing time, and on average costs the other two:
 
 .. code-block:: python
 
 	hold = simulator.nominal_trajectory()
-	hold.iloc[8:12, hold.columns.get_loc("temperature")] += 2.0      # 2 °C warmer, days 4 to 5.5
+	hold.iloc[8:12, hold.columns.get_loc("temperature")] += 2.0      # 2 °C warmer, days 4 to 6
 	effect = {}
 	for g in "ABC":
 	    rows = z_train.loc[labels == g]
@@ -604,6 +647,10 @@ feed class in a fresh campaign of 40 batches, and asks for the prediction at eve
 	                 "spe": p.spe_so_far, "spe_limit": p.spe_limit_monitor})
 	funnel = pd.DataFrame(rows)
 	print(funnel.round(2).to_string(index=False))
+	#  day  y_hat  half_width  spe  spe_limit
+	#  0.5   3.52        2.28 4.37       4.76
+	#  4.0   3.51        1.59 5.08       7.65
+	#  9.5   3.12        0.93 5.36      10.57
 
 	fig = go.Figure()
 	fig.add_trace(go.Scatter(x=funnel["day"], y=funnel["y_hat"] + funnel["half_width"],
@@ -660,27 +707,41 @@ no execution, only recorded batches with known outcomes. Here it uses the 40 fre
 	checks = pd.DataFrame(checks)
 	checks["error"] = checks["y_hat"] - checks["titer"]
 	checks["covered"] = checks["error"].abs() <= checks["half_width"]
+	checks["above"] = checks["error"] < -checks["half_width"]   # finished above the upper end
+	checks["below"] = checks["error"] > checks["half_width"]    # finished below the lower end
 	summary = checks.groupby("day").agg(batches=("error", "size"),
 	                                     rmsep=("error", lambda e: float(np.sqrt(np.mean(e**2)))),
-	                                     bias=("error", "mean"), coverage=("covered", "mean"))
+	                                     bias=("error", "mean"), coverage=("covered", "mean"),
+	                                     above=("above", "sum"), below=("below", "sum"))
 	print(summary.round(2))
+	#       batches  rmsep  bias  coverage  above  below
+	# 1.0        38   1.70 -1.40      0.92      3      0
+	# 2.0        39   1.44 -1.12      0.92      3      0
+	# 3.0        39   1.10 -0.84      0.95      2      0
+	# 4.0        39   0.80 -0.53      0.95      2      0
+	# 5.0        40   0.86 -0.57      0.95      2      0
+	# 6.0        40   0.92 -0.60      0.88      5      0
+	# 8.0        40   0.90 -0.66      0.88      5      0
+	# 9.0        40   0.89 -0.68      0.80      8      0
+	# 10.0       40   0.94 -0.77      0.72     11      0
 	worst = checks.loc[checks["error"].abs().idxmax()]
 	print(f"worst projection: batch {worst['batch']} at day {worst['day']}: finished at {worst['titer']:.2f}, "
 	      f"projected {worst['y_hat']:.0f} ± {worst['half_width']:.0f} g/L")
+	# worst projection: batch 17 at day 1.0: finished at 8.33, projected 4 ± 2 g/L
 
-============  ===========  ===============  ============  ===============
-Decision day  Batches      RMSEP [g/L]      Bias [g/L]    Coverage (95%)
-============  ===========  ===============  ============  ===============
-1             38           1.70             -1.40         0.92
-2             39           1.44             -1.12         0.92
-3             39           1.10             -0.84         0.95
-4             39           0.80             -0.53         0.95
-5             40           0.86             -0.57         0.95
-6             40           0.92             -0.60         0.88
-8             40           0.90             -0.66         0.88
-9             40           0.89             -0.68         0.80
-10            40           0.94             -0.77         0.72
-============  ===========  ===============  ============  ===============
+============  ===========  ===============  ============  ===============  ==================
+Decision day  Batches      RMSEP [g/L]      Bias [g/L]    Coverage (95%)   Above the interval
+============  ===========  ===============  ============  ===============  ==================
+1             38           1.70             -1.40         0.92             3
+2             39           1.44             -1.12         0.92             3
+3             39           1.10             -0.84         0.95             2
+4             39           0.80             -0.53         0.95             2
+5             40           0.86             -0.57         0.95             2
+6             40           0.92             -0.60         0.88             5
+8             40           0.90             -0.66         0.88             5
+9             40           0.89             -0.68         0.80             8
+10            40           0.94             -0.77         0.72             11
+============  ===========  ===============  ============  ===============  ==================
 
 The *Batches* column counts the test batches the SPE validity gate admits at each decision point.
 The prediction becomes usable at day 4, where its root mean square error over those 39 batches is
@@ -692,8 +753,14 @@ because deliberate perturbations of a good recipe mostly cost titer. An early pr
 replay batch is therefore pulled low, by 1.4 g/L on average at day 1; the worst projection,
 printed last, is a batch that finished at 8.3 g/L and was projected at day 1 to 4 ± 2 g/L. The
 interval carries most of this: coverage is 92% on days 1 and 2 and at the nominal 95% from day 3
-to day 5, which is what the no-correction rule (the dead band, defined in :ref:`the correction
-section <APPS_batch_mcc_correcting>`) relies on.
+to day 5.
+
+The no-correction rule (the dead band, defined in :ref:`the correction section
+<APPS_batch_mcc_correcting>`) uses only the upper end of the interval, so the miss that matters
+to it is a batch that finishes above that end. The negative bias puts every miss on that side:
+the last column counts them, and no batch at any decision day finished below the lower end of its
+interval. At day 4 that is 2 of 39 batches, 5% against the 2.5% that one side of a 95% interval
+allows.
 
 Later in the batch the bias stays, and it is still there at day 10, when every column is known, so
 it belongs to the model rather than to the partial row. The nominal recipe sits near the top of the
@@ -760,8 +827,9 @@ inside the model's region. Golshan and co-workers give both forms for latent var
 predictive control: one optimises a correction to the scores, with the manipulated-variable
 constraints written in terms of it, and the other optimises the future manipulated variables
 directly. Written in the setpoint columns, with :math:`\mathbf{u}` the future setpoint values in
-the model's scaled units and :math:`\mathbf{u}_\text{nom}` their planned values, the correction
-is
+the model's scaled units, :math:`\mathbf{u}_\text{nom}` their planned values, and the predicted
+quality :math:`\hat{y}` and its set point :math:`y_\text{sp}` in the model's scaled units as
+well, the correction is
 
 .. math::
 
@@ -804,8 +872,8 @@ Each term has a plain language reading:
   place them on the score adjustment rather than on the setpoints.
 
 With the two validity terms as penalties, the problem is a small convex quadratic program: a few
-dozen unknowns at most (eight here, four knots for each manipulated variable), solved in
-milliseconds, with a unique answer. Turning the :math:`T^2` and SPE limits into hard caps makes
+dozen unknowns at most (eight here, four knots for each manipulated variable, of whose values
+:math:`\mathbf{u}` is a linear function), solved in milliseconds, with a unique answer. Turning the :math:`T^2` and SPE limits into hard caps makes
 them quadratic constraints, so the problem becomes a quadratically constrained one; it is solved
 here by returning the caps to the objective and raising their weights until the caps are
 respected, to within 1%. Either way, no plant model in differential equation form is required,
@@ -816,8 +884,8 @@ Here is the whole procedure on the batch whose predictions are shown in :ref:`th
 figure <APPS_batch_mcc_funnel>`. The correctors below extend the predictors with the
 settings the decision needs: the target (8 g/L, treated as a floor, so batches predicted at or
 above it are never touched), the dead band (1.0 half-widths: the whole interval must fall short),
-the weights (tracking 1.0, movement 0.1, and no soft SPE or :math:`T^2` penalty, since the caps
-do that job here), the actuator bounds (tightened inward by about two control-error standard
+the weights (tracking 1.0, movement 0.1, and no soft SPE or :math:`T^2` penalty, which leaves the
+caps as the only limit on the two statistics), the actuator bounds (tightened inward by about two control-error standard
 deviations, so an optimised setpoint does not sit on a rail the control loop then clips), the
 rate limits, the caps at this decision point's limits, and the knot parameterisation:
 
@@ -866,6 +934,12 @@ rate limits, the caps at this decision point's limits, and the knot parameterisa
 	print(f"replay {base.titer:.2f} g/L -> corrected {redo.titer:.2f} g/L "
 	      f"(model predicted {float(outcome.y_hat.iloc[0]):.2f})")
 	# replay 3.66 g/L -> corrected 5.65 g/L (model predicted 4.84)
+	print(corrected.loc[[4.0, 5.5, 7.5, 9.5]].round(2).to_string())
+	#        pH  temperature
+	# 4.0  7.00        34.14
+	# 5.5  7.04        31.21
+	# 7.5  7.11        29.15
+	# 9.5  7.02        29.65
 	gain_predicted = float(outcome.y_hat.iloc[0] - outcome.y_hat_no_change.iloc[0])
 	print(f"gain: predicted {gain_predicted:.1f} g/L, executed {redo.titer - base.titer:.1f} g/L")
 	# gain: predicted 1.3 g/L, executed 2.0 g/L
@@ -911,16 +985,24 @@ The nominal schedule drops from the warm growth phase to the 29 °C production h
 3.5 and 4.5. The corrected schedule does not complete that drop on time: it holds at 34.1 °C at
 day 4 and descends by about 1 °C per half-day until day 5.5 and more slowly after that, reaching
 the production hold only around day 7.5, with a small pH excursion (a dip to 7.00 at day 4, back
-through nominal near day 7, a peak of 7.11 at day 7.5). The physical reading is direct. This
+through nominal near day 7, a peak of 7.11 at day 7.5). After day 7.5 the corrected schedule leaves
+the nominal one again: the temperature rises to 29.65 °C at day 9.5, 0.6 °C above the production
+hold, and the pH falls back to 7.02. The schedule is a straight line between its four knots, at
+days 4, 5.8, 7.7 and 9.5, and this last segment runs to wherever the optimiser placed the final
+knot.
+
+The physical reading of the delayed drop is direct. This
 batch's poor feed lot made it grow slowly: its biomass at day 4, printed last, is the lowest of the
 40 test batches and well under half their median. Cooling it on the nominal timetable would nearly
-stop its growth at that low density. The correction gives the batch more growing time. No such
+stop its growth at that low density. The correction gives the batch more growing time; that
+reading does not cover the drift over the last two days. No such
 rule was programmed anywhere: the behaviour emerges from a regression on historical batches whose
 schedules were deliberately varied.
 
 Executed with the identical disturbance history, the batch finishes at 5.65 g/L instead of
 3.66 g/L, a 55% improvement on this single batch. The model predicted a gain of 1.3 g/L and the
-executed gain is 2.0 g/L, so the model *understated* what its own correction delivered.
+executed gain is 2.0 g/L, so on this batch the model *understated* what its own correction
+delivered.
 
 The difference between a predicted and an executed gain matters on a plant. There a batch runs
 once: its corrected quality is measured, but the quality it would have reached without the
@@ -937,8 +1019,8 @@ Does it work on the whole campaign?
 One corrected batch is a single case. The campaign test runs many fresh batches through the full
 procedure (predict at the decision point; check the model applies; apply the dead band; correct
 when warranted; execute) and compares against the alternatives on the same batches with the same
-disturbances. The package wraps that comparison, including two reference policies that bracket
-what is achievable. The wrapper rebuilds the pipeline assembled by hand in :ref:`the correction
+disturbances. The package wraps that comparison, including two reference policies to compare
+against. The wrapper rebuilds the pipeline assembled by hand in :ref:`the correction
 section <APPS_batch_mcc_correcting>` (the same master seed, the same 200 training batches,
 the same per-class models, and correctors with the same settings, correcting at day 4), so its
 corrected row is the configured procedure measured on the same 40 test batches:
@@ -947,6 +1029,11 @@ corrected row is the configured procedure measured on the same 40 test batches:
 
 	result = evaluate_control_policies(simulator, y_target=8.0, random_state=0)   # about 7 minutes
 	print(result.summary.round(3))
+	#                 mean     sd    min    max
+	# replay         7.507  1.198  3.655  8.925
+	# midcourse      7.786  0.750  5.652  8.925
+	# oracle_from_k  7.984  0.509  6.392  8.925
+	# adapted        7.824  1.013  4.573  9.309
 	fixed = result.batches[result.batches["corrected"]]
 	predicted_gain = fixed["y_hat_predicted"] - fixed["y_hat_no_change"]
 	executed_gain = fixed["midcourse"] - fixed["replay"]
@@ -960,6 +1047,50 @@ corrected row is the configured procedure measured on the same 40 test batches:
 	print(f"one global model: {single.n_corrected} corrected, {single.n_harmed} harmed, "
 	      f"mean gain {gain_single.mean():.2f} g/L")
 	# one global model: 5 corrected, 0 harmed, mean gain 0.51 g/L
+
+	def executed_gain_of(run):
+	    """Executed gain of each corrected batch of one comparison."""
+	    done = run.batches[run.batches["corrected"]]
+	    return done["midcourse"] - done["replay"]
+
+	def without_ceilings(**settings):
+	    """The executed comparison without the oracle and adapted rows: a few seconds."""
+	    return evaluate_control_policies(simulator, y_target=8.0, include_adapted=False,
+	                                     oracle="none", **settings)
+
+	for k in (6, 8, 10):                  # days 3, 4 and 5, each under ten other master seeds
+	    others = []
+	    for master in range(1, 11):
+	        run = without_ceilings(random_state=master, decision_points=(k,))
+	        done = run.batches[run.batches["corrected"]]
+	        others.append({
+	            "corrected": run.n_corrected, "harmed": run.n_harmed,
+	            "gain": executed_gain_of(run).mean(),
+	            "understated": (done["y_hat_predicted"] - done["y_hat_no_change"]
+	                            < executed_gain_of(run)).sum(),
+	            "sd": 100 * (run.summary.loc["midcourse", "sd"] / run.summary.loc["replay", "sd"] - 1)})
+	    others = pd.DataFrame(others)
+	    print(f"day {k // 2}, master seeds 1 to 10: {others['harmed'].sum()} of "
+	          f"{others['corrected'].sum()} corrected batches harmed, in "
+	          f"{(others['harmed'] > 0).sum()} campaigns; median gain {others['gain'].median():.2f} g/L; "
+	          f"median change in sd {others['sd'].median():.0f}%; "
+	          f"gain understated for {others['understated'].sum()}")
+	    # day 3, master seeds 1 to 10: 4 of 51 corrected batches harmed, in 3 campaigns; median gain 1.15 g/L; median change in sd -17%; gain understated for 37
+	    # day 4, master seeds 1 to 10: 11 of 61 corrected batches harmed, in 5 campaigns; median gain 0.63 g/L; median change in sd -12%; gain understated for 42
+	    # day 5, master seeds 1 to 10: 19 of 70 corrected batches harmed, in 8 campaigns; median gain 0.18 g/L; median change in sd -4%; gain understated for 44
+
+	every = result.batches
+	lower = every["adapted"] - every["replay"]
+	print(f"adapted against replay: {(lower < 0).sum()} of {len(every)} batches finish lower, by up to "
+	      f"{-lower.min():.2f} g/L; mean change by assigned class [g/L]: "
+	      f"{ {str(g): round(float(v), 2) for g, v in lower.groupby(every['class_assigned']).mean().items()} }")
+	# adapted against replay: 12 of 40 batches finish lower, by up to 1.16 g/L; mean change by assigned class [g/L]: {'A': 0.06, 'B': 0.18, 'C': 1.06}
+	print(f"{(every['replay'] < 8.0).sum()} of {len(every)} replay batches finish below the floor; "
+	      f"lowest oracle titer among the corrected batches {fixed['oracle_from_k'].min():.2f} g/L")
+	# 23 of 40 replay batches finish below the floor; lowest oracle titer among the corrected batches 7.48 g/L
+	print(f"the eight corrected batches: no-change prediction {fixed['y_hat_no_change'].mean():.2f} g/L, "
+	      f"replay {fixed['replay'].mean():.2f} g/L")
+	# the eight corrected batches: no-change prediction 5.21 g/L, replay 5.66 g/L
 
 ============================  ==========  ========  =========  =========
 Policy                        Mean [g/L]  Sd [g/L]  Min [g/L]  Max [g/L]
@@ -982,15 +1113,19 @@ All four rows are executed titers over the same 40 fresh batches. Reading them o
   batch (3.655 g/L, the single-batch demonstration) rises to 5.65 g/L and remains the lowest
   batch of the corrected campaign. For every one of the eight, the model's predicted gain was
   smaller than the executed one. Run with one global model in place of the per-class models, the
-  last line printed, the same procedure corrects five batches and harms none, but its mean gain
+  second line printed, the same procedure corrects five batches and harms none, but its mean gain
   per corrected batch is about a third of the per-class models'.
 - **Oracle from the same day** answers "how much was achievable at that decision point at all?"
   For each corrected batch, the remaining schedule is optimised against the *simulator itself*
   (the true process), from the same day-4 state, with the same seed. Because the objective is the
   true process, this row estimates the ceiling for any mid-course scheme from that starting point
   (it is a local direct search over the same four-knot parameterisation, so it is a lower bound
-  on the true ceiling). The mid-course policy captured 58% of the oracle's mean improvement. The
-  remainder mixes three things the comparison does not separate:
+  on the true ceiling). The oracle acts only on the eight batches the mid-course policy
+  corrected. Of the 23 batches that finish below the floor on replay, the other 15 run the
+  nominal schedule in every row, and the oracle row's minimum, 6.392 g/L, is one of them: the
+  lowest batch the oracle corrected reaches 7.48 g/L. The mid-course policy captured 58% of
+  the oracle's mean improvement. The remainder mixes three things the comparison does not
+  separate:
 
   - model error, from steering with a regression restricted to the region its history explored
     rather than with the process equations;
@@ -1001,14 +1136,28 @@ All four rows are executed titers over the same 40 fresh batches. Reading them o
 
 - **Adapted (feedforward)** runs *every* batch on the schedule that maximises the disturbance-free
   titer for its own measured |Z|, optimised against the simulator's equations before the batch
-  starts: feedforward adaptation with a perfect process model, again an estimate of a ceiling
-  rather than an implementable policy. It raises the mean and the best batches (its maximum,
-  9.31 g/L, is the table's highest), but its *minimum is worse than the corrected policy's*:
-  4.57 against 5.65 g/L. A schedule fixed at time zero, however well chosen, cannot answer a
+  starts. It is feedforward adaptation with a perfect process model and one objective, the
+  titer when nothing disturbs the batch, and it is then executed with the disturbances. It is not
+  an implementable policy, and it is not a ceiling for feedforward either: 12 of the 40
+  batches finish lower than on replay, by up to 1.16 g/L. By assigned feed class the mean
+  change is +0.06 (A), +0.18 (B) and +1.06 g/L (C), so nearly all of the rise in the mean comes
+  from the poorest class. It raises the mean and the best batches (its maximum, 9.31 g/L, is the
+  table's highest), but its *minimum is worse than the corrected policy's*: 4.57 against
+  5.65 g/L. A schedule fixed at time zero, however well chosen, cannot answer a
   disturbance that develops during the batch. :ref:`The variance decomposition
   <APPS_batch_mcc_variance>` showed the outcome variance has a before-batch share and a
   during-batch share; the adapted row addresses the first, the mid-course row the second, and
   neither substitutes for the other.
+
+This campaign is one master seed, and the comparison is sensitive to the seed. The three lines
+printed after the global model's repeat it, without the two reference rows, under master seeds 1
+to 10 at days 3, 4 and 5. At day 4, 11 of the 61 corrected batches are harmed, in five of the ten
+campaigns. The median over those campaigns of the mean gain per corrected batch is 0.63 g/L,
+under half of this campaign's 1.40 g/L, and the standard deviation falls by a median of 12%,
+against 37% here. The model's predicted gain is below the executed one for 42 of those 61
+batches, so the understatement seen here is not a property of the method. The settings (four
+components, day 4, the dead band, the weights) were also chosen and are reported on the same 40
+test batches, which the comparisons in the rest of this page reuse.
 
 .. figure:: ../figures/batch/mcc-policy-comparison.png
 	:source: batch/midcourse-correction-figures.py
@@ -1024,19 +1173,35 @@ Re-running the comparison with smaller training campaigns, changing only the ``n
 of ``evaluate_control_policies`` (the ceilings switched off, the same 40 test batches), measures
 what a shorter history gives up:
 
-=================  ==========================  ===========  =================  ==============================
-Training batches   Fit :math:`R^2` (A, B, C)   Corrected    Of which harmed    Mean gain, corrected batches
-=================  ==========================  ===========  =================  ==============================
-60                 0.95, 0.99, 1.00            10           4                  +0.11 g/L
-100                0.83, 0.92, 0.97            6            0                  +1.04 g/L
-200                0.81, 0.90, 0.94            8            0                  +1.40 g/L
-=================  ==========================  ===========  =================  ==============================
+.. code-block:: python
+
+	for n_train in (60, 100, 200):
+	    run = without_ceilings(random_state=0, n_train=n_train)
+	    r2 = ", ".join(f"{float(v):.2f}" for v in run.models["fit_r2"].values())
+	    print(f"{n_train} training batches: fit R2 {r2}; {run.n_corrected} corrected, {run.n_harmed} harmed, "
+	          f"mean gain {executed_gain_of(run).mean():+.2f} g/L, summed {executed_gain_of(run).sum():.1f} g/L; "
+	          f"{(run.batches['reason'] == 'spe_gate').sum()} refused by the SPE gate")
+	    # 60 training batches: fit R2 0.95, 0.99, 1.00; 10 corrected, 4 harmed, mean gain +0.11 g/L, summed 1.1 g/L; 12 refused by the SPE gate
+	    # 100 training batches: fit R2 0.83, 0.92, 0.97; 6 corrected, 0 harmed, mean gain +1.04 g/L, summed 6.2 g/L; 6 refused by the SPE gate
+	    # 200 training batches: fit R2 0.81, 0.90, 0.94; 8 corrected, 0 harmed, mean gain +1.40 g/L, summed 11.2 g/L; 1 refused by the SPE gate
+
+=================  ==========================  ===========  =================  ==============================  ========================
+Training batches   Fit :math:`R^2` (A, B, C)   Corrected    Of which harmed    Mean gain, corrected batches    Refused by the SPE gate
+=================  ==========================  ===========  =================  ==============================  ========================
+60                 0.95, 0.99, 1.00            10           4                  +0.11 g/L                       12
+100                0.83, 0.92, 0.97            6            0                  +1.04 g/L                       6
+200                0.81, 0.90, 0.94            8            0                  +1.40 g/L                       1
+=================  ==========================  ===========  =================  ==============================  ========================
 
 With 60 batches, about 20 per class, four components fit the training batches almost perfectly
 (:math:`R^2` of 0.95 to 1.00 on 111 columns), which is over-fitting: the intervals built from
 those residuals are too narrow, the dead band admits ten batches, four are harmed, and the mean
-gain is close to nothing. With 100 batches the scheme works at about three quarters of the gain
-it reaches with 200. The fit :math:`R^2` cannot tell these cases apart; the held-out check of
+gain is close to nothing. The SPE gate also refuses 12 of the 40 test batches. With 100 batches
+the gain per corrected batch is about three quarters of what it is with 200, on six corrected
+batches against eight, so the gain summed over the campaign is 6.2 against 11.2 g/L. This is one
+master seed, and :ref:`under other seeds <APPS_batch_mcc_campaign>` the gain per corrected batch
+at 200 training batches ranges more widely than these two rows differ, so the comparison does not
+settle what a history of 100 gives up. The fit :math:`R^2` cannot tell these cases apart; the held-out check of
 :ref:`the prediction section <APPS_batch_mcc_heldout>` can, which is why it is the arbiter
 in :ref:`the procedure <APPS_batch_mcc_procedure>`. Flores-Cerrillo and MacGregor's
 15-batch result was obtained with one global model; the per-class models here divide the history
@@ -1081,10 +1246,14 @@ fallen to 1.1 g/L and one of nine corrections harms its batch; by day 4 none doe
 Late in the batch the process still responds to its schedule: the oracle's gain falls only
 slowly, and at day 7 it is still larger than the best executed gain at any decision day. What
 fades is the model's view of that leverage. Its predicted gains fall toward zero after day 4, and
-the corrections computed from them do slight damage to nearly every batch. On this process the
-window is days 3 to 5. Days 3 and 4 give the same mean gain, about +1.4 g/L, and day 4 harms no
-batch: late enough that a struggling batch has revealed itself in the gas trajectories, early
-enough that the model still sees the effect of a schedule change. The window is set by the model
+the corrections computed from them do slight damage to nearly every batch. In this campaign days
+3 and 4 give the same mean gain, about +1.4 g/L, day 4 harms no batch, and day 5 gains a third
+as much. Under master seeds 1 to 10, printed in :ref:`the campaign comparison
+<APPS_batch_mcc_campaign>`, day 3 has the higher median gain (1.15 against 0.63 g/L) and fewer
+batches harmed (4 of 51 against 11 of 61), and at day 5 the median gain is 0.18 g/L with 19 of
+70 corrections harming their batch. On this process the window is therefore days 3 and 4: late
+enough that a struggling batch has revealed itself in the gas trajectories, early enough that the
+model still sees the effect of a schedule change. The window is set by the model
 as much as by the process; finding it needs the held-out prediction check, process knowledge of
 where the leverage lies, and, where a simulator exists, a sweep like this one.
 
@@ -1093,7 +1262,7 @@ where the leverage lies, and, where a simulator exists, a sweep like this one.
 A plant without a simulator has a data-only version of the leverage half of this picture: the
 model's predicted effect of one fixed reference move of the remaining schedule, a single number
 per candidate decision day. Here the reference move raises the temperature setpoint by 2 °C for
-the next two days, for the batch of :ref:`the correction section <APPS_batch_mcc_correcting>`.
+the next two days, or to the end of the batch where less than two days remain, for the batch of :ref:`the correction section <APPS_batch_mcc_correcting>`.
 The code also executes the move on the simulator, which a plant cannot do, to show what the
 data-only measure misses:
 
@@ -1143,12 +1312,47 @@ region should the optimiser be allowed to move? Relaxing the :math:`T^2` penalty
 ``weights["t2"]`` setting, swept from 3.0 down to 0, with the hard caps removed) and re-running
 the executed comparison at each setting measures the answer for this process. The table gives the
 mean titer of the eight corrected batches, predicted by the model and executed, and the figure
-below, the exploration figure, plots it:
+below, the exploration figure, plots it. The code then repeats the two ends of the sweep at days
+6 and 7, with the caps on and with them removed:
+
+.. code-block:: python
+
+	def t2_weight(w):
+	    return {"target": 1.0, "movement": 0.1, "spe": 0.0, "t2": w}
+
+	for w in (3.0, 1.0, 0.3, 0.1, 0.03, 0.0):
+	    run = without_ceilings(random_state=0, weights=t2_weight(w), spe_cap=None, t2_cap=None)
+	    done = run.batches[run.batches["corrected"]]
+	    print(f"T2 weight {w}: predicted {done['y_hat_predicted'].mean():.2f} g/L, executed "
+	          f"{done['midcourse'].mean():.2f} g/L; gain predicted "
+	          f"{(done['y_hat_predicted'] - done['y_hat_no_change']).mean():+.2f}, executed "
+	          f"{executed_gain_of(run).mean():+.2f} g/L")
+	    # T2 weight 3.0: predicted 5.62 g/L, executed 6.75 g/L; gain predicted +0.41, executed +1.10 g/L
+	    # T2 weight 1.0: predicted 5.73 g/L, executed 6.85 g/L; gain predicted +0.52, executed +1.19 g/L
+	    # T2 weight 0.3: predicted 5.82 g/L, executed 6.98 g/L; gain predicted +0.61, executed +1.32 g/L
+	    # T2 weight 0.1: predicted 5.86 g/L, executed 7.04 g/L; gain predicted +0.65, executed +1.38 g/L
+	    # T2 weight 0.03: predicted 5.88 g/L, executed 7.05 g/L; gain predicted +0.67, executed +1.39 g/L
+	    # T2 weight 0.0: predicted 5.89 g/L, executed 7.06 g/L; gain predicted +0.68, executed +1.40 g/L
+
+	for k in (8, 12, 14):                 # days 4, 6 and 7
+	    for w in (0.0, 3.0):
+	        capped = without_ceilings(random_state=0, weights=t2_weight(w), decision_points=(k,))
+	        free = without_ceilings(random_state=0, weights=t2_weight(w), decision_points=(k,),
+	                                spe_cap=None, t2_cap=None)
+	        moved = float((capped.batches["midcourse"] - free.batches["midcourse"]).abs().max())
+	        print(f"day {k // 2}, T2 weight {w}: {capped.n_harmed} of {capped.n_corrected} corrected "
+	              f"batches harmed; largest change in a titer when the caps are removed {moved:.2f} g/L")
+	        # day 4, T2 weight 0.0: 0 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
+	        # day 4, T2 weight 3.0: 0 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
+	        # day 6, T2 weight 0.0: 7 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
+	        # day 6, T2 weight 3.0: 2 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
+	        # day 7, T2 weight 0.0: 8 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
+	        # day 7, T2 weight 3.0: 3 of 8 corrected batches harmed; largest change in a titer when the caps are removed 0.00 g/L
 
 =====================  =================  ================
 :math:`T^2` weight     Predicted [g/L]    Executed [g/L]
 =====================  =================  ================
-3.0                    5.62               6.76
+3.0                    5.62               6.75
 1.0                    5.73               6.85
 0.3                    5.82               6.98
 0.1                    5.86               7.04
@@ -1164,24 +1368,34 @@ below, the exploration figure, plots it:
 	:align: center
 
 On this process, at this decision point, freeing the optimiser helped monotonically. The executed
-mean titer of the eight corrected batches rises from 6.76 g/L at the most conservative setting
+mean titer of the eight corrected batches rises from 6.75 g/L at the most conservative setting
 to 7.06 g/L with the penalty removed, each step of extra freedom produced a real improvement, and
 the executed titer sat *above* the model's own prediction at every setting (the prediction rises
-from 5.62 to 5.89 g/L over the same range). The reason is where the poorest class's best
-schedule sits. It is not outside the actuator range, which the training campaigns already span.
-It lies far from the centre of the
-training data, along a direction the history explored only a little: a warm hold carried well past
-the day the nominal recipe cools, which few training batches did. Distance from the centre of the
-training data within the model plane is what :math:`T^2` measures, so penalising :math:`T^2` holds
-the correction back from a schedule that is physically available and, for these batches, better.
+from 5.62 to 5.89 g/L over the same range). Part of that gap is not about the correction. The
+model predicts these eight batches 0.45 g/L too low before anything is changed, a no-change
+prediction of 5.21 g/L against 5.66 g/L on replay, which is the bias of :ref:`the held-out table
+<APPS_batch_mcc_heldout>`. Compared as gains, the model predicts +0.41 to +0.68 g/L and the
+executed gains are +1.10 to +1.40 g/L.
 
-This does not show that the constraints are unnecessary. The same freedom, at the late decision
-points in :ref:`the decision-day sweep <APPS_batch_mcc_window>`, is what made corrections
-harmful: there the model's apparent leverage was error, and the constraints are what would have
-contained it. Taken together, the two figures show the trade-off: the validity limits exchange
+The corrected schedules do not lie far from the centre of the training data. The correction of
+:ref:`the single batch <APPS_batch_mcc_correcting>`, computed with no :math:`T^2` penalty, has a
+:math:`T^2` of 1.0 against a limit of 11.3, and a training batch averages about 4, the number of
+components. Distance from the centre of the training data within the model plane is what
+:math:`T^2` measures, so a weight of 3.0 pulls a correction that is already well inside the limit
+further toward the average training batch, and the average training batch is a poor one
+(5.99 g/L). The 0.3 g/L given up at that setting is the price of that shrinkage.
+
+This does not show that the constraints are unnecessary, and it does not show that the caps
+protect. In :ref:`the decision-day sweep <APPS_batch_mcc_window>` both caps were on, and the
+lines printed last show that they bound for no batch at days 4, 6 and 7: removing them changes no
+executed titer. The late corrections that harmed their batches were computed inside the caps;
+there the model's apparent leverage was error. A :math:`T^2` weight of 3.0 lowers the number of
+batches harmed, from 7 to 2 of 8 at day 6 and from 8 to 3 of 8 at day 7, without preventing the
+harm, so the protection against a late correction is the choice of decision point. Taken
+together, the two figures show the trade-off: the validity limits exchange
 reachable improvement for protection from model error, the balance depends on where the process's
 true optimum sits relative to the explored region, and the balance can be *measured*, on batches
-the model has never seen, before the scheme is trusted in production.
+the model was not fitted on, before the scheme is trusted in production.
 
 .. _APPS_batch_mcc_procedure:
 
@@ -1237,7 +1451,8 @@ trusted.
    permitted operating range for the product, tightened inward by about two control-error
    standard deviations, and excluding any region where a control loop saturates. Rate limits the
    control loops can follow, a knot parameterisation as smooth as the schedules the plant runs,
-   and the SPE and :math:`T^2` caps at the limits computed for the decision point. Begin with a
+   and the SPE and :math:`T^2` caps at the limits computed for the decision point (in this page's
+   runs the caps bound for no batch, so they did not limit a correction). Begin with a
    strong :math:`T^2` penalty, the conservative end of :ref:`the exploration figure
    <APPS_batch_mcc_trust>` where the weight is 3.0: the executed gains in that figure were
    measured against the true process, which a plant cannot do.
@@ -1285,7 +1500,8 @@ extrapolate past the region the history explored, to the extent that its mechani
 right. This page does not build one. The simulator plays the plant and is never part of the
 controller. The oracle row of :ref:`the campaign comparison <APPS_batch_mcc_campaign>`
 optimises against the process equations with the disturbances still to come already known, so it
-estimates a ceiling that even a perfect model could not exceed from the same decision point.
+estimates, from below, the best that could be done from the same decision point on the batches
+the mid-course policy corrected.
 
 The methods on this page are implemented in `process_improve
 <https://github.com/kgdunn/process-improve>`_ (``BatchPLS``, ``PLS.project``,
