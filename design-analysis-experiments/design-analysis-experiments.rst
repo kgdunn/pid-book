@@ -250,7 +250,7 @@
 
 .. note:: Coursera students
 
-	If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive open online course), then we wish to welcome you and want to let you know that this book is generally part of a larger set of notes. The cross-references in this chapter will point you to other parts, where background knowledge is provided.
+	If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive open online course), then we wish to welcome you and want to let you know that this chapter is one part of a larger book. The cross-references in this chapter will point you to the other chapters, where background knowledge is provided.
 
 	.. youtube:: https://www.youtube.com/watch?v=9Sljs2064u4&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=31
 
@@ -316,7 +316,7 @@ Let's use an example of growing plants. The outcome of growing a plant might be 
 
 An experiment can have an *objective*, which combines an outcome and the need to adjust that outcome. For example, you may want to maximize the height of the plant. Most often you want to maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be *the same* even though you are changing factors. For example, you might want to change a recipe for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. Your outcome is taste, and your objective is "the same".
 
-Every experiment always has an outcome. Every experiment does not have to have an objective, but usually we have an objective in our mind.
+Every experiment always has an outcome. Not every experiment has to have an objective, but usually we have an objective in our mind.
 
 Another term we will use is factors. In the plant example, you could have changed three factors:
 
@@ -334,7 +334,7 @@ All experiments must have at least one factor that is changed. We distinguish be
 
 .. _kg-numeric-factor:
 
-Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to the plant each day. An important point about numerical variables is that there is some order to them. 15 mL of water is less than 30 mL or water. Another name for this type of factor is a quantitative factor.
+Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to the plant each day. An important point about numerical variables is that there is some order to them. 15 mL of water is less than 30 mL of water. Another name for this type of factor is a quantitative factor.
 
 .. _kg-categorical-factor:
 

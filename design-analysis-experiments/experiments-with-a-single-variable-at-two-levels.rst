@@ -222,11 +222,11 @@ Fisher's insight was to create one long vector of these outcomes (length of vect
 
 Only one of the 24,310 sequences will correspond to the actual data printed in the above table. Although all the other realizations are possible, they are fictitious. We do this because the null hypothesis, the statement a test takes as true until the data give evidence against it, is that there is no difference between A and B. Values in the table could have come from either system.
 
-So for each of the 24,310 realizations, we calculate the difference of the averages, :math:`\overline{y}_B - \overline{y}_A`, and plot a histogram of these differences. This is shown below, together with a vertical line indicating the actual realization in the table. There are 4956 permutations that had a greater difference than the one actually realized; that is, 79.6% of the combinations had a difference no greater than it.
+So for each of the 24,310 realizations, we calculate the difference of the averages, :math:`\overline{y}_B - \overline{y}_A`, and plot a histogram of these differences. This is shown below, together with a vertical line indicating the actual realization in the table. There are 4956 splits that had a greater difference than the one actually realized; that is, 79.6% of the splits had a difference no greater than it.
 
 .. _kg-ex-brittleness:
 
-Had we used a formal test of differences where we pooled the variances, we would have found a :math:`z`-value of 0.8435, and the probability of obtaining that value, using the :math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how close they agree?
+Had we used a formal test of differences where we pooled the variances, we would have found a :math:`z`-value of 0.8435, and the probability of a value no greater than that, using the :math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how close they agree?
 
 .. _kg-reference-distribution:
 
@@ -296,7 +296,7 @@ You can build the reference distribution yourself; enumerating all 24,310 splits
 	:width: 900px
 	:alt: Histogram of the average B-minus-A difference over all randomization permutations
 
-The figure shows the differences in the averages, :math:`\overline{y}_B - \overline{y}_A`, for the 24,310 realizations. The vertical line represents the difference in the average for the one particular set of numbers we measured in the experiment. The smooth curve is the :math:`t`-distribution with 15 degrees of freedom, scaled to the same number of experiments, so that the two ways of judging the result can be compared directly.
+The figure shows the differences in the averages, :math:`\overline{y}_B - \overline{y}_A`, for the 24,310 realizations. The vertical line represents the difference in the average for the one particular set of numbers we measured in the experiment. The smooth curve is the :math:`t`-distribution with 15 degrees of freedom, scaled to the 24,310 splits, so that the two ways of judging the result can be compared directly.
 
 Recall that independence is required to calculate the :math:`z`-value for the average difference and compare it against the :math:`t`-distribution. Randomizing the runs is what justifies using the :math:`t`-distribution as an approximation to this reference distribution. Without randomization, these :math:`z`-values and confidence intervals may be misleading.
 

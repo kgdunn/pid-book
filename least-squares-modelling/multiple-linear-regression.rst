@@ -14,7 +14,7 @@ We now move to including more than one explanatory |x| variable in the linear mo
 
 	#.	show how the optimization problem is solved to estimate the model parameters
 
-	#.	how to interpret the model coefficients
+	#.	show how to interpret the model coefficients
 
 	#.	extend our tools from the previous section to analyze the MLR model
 
@@ -47,7 +47,7 @@ To help the discussion below it is useful to omit the least squares model's inte
 
 This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\text{original} - \text{mean}\left(x_\text{original} \right)` and :math:`y = y_\text{original} - \text{mean}\left(y_\text{original} \right)`, then we still estimate the same slope for :math:`b_1`, but the intercept term is zero. All we gain from this is simplification of the subsequent analysis. Of course, if you need to know what :math:`b_0` was, you can use the fact that :math:`b_0 = \overline{y} - b_1 \overline{x}`. Nothing else changes: the :math:`R^2, S_E, S_E(b_1)` and all other model interpretations remain the same. You can easily prove this for yourself.
 
-So in the rest of the this section we will omit the model's intercept term, since it can always be recovered afterwards.
+So in the rest of this section we will omit the model's intercept term, since it can always be recovered afterwards.
 
 The general linear model is given by:
 
@@ -176,7 +176,7 @@ The points are used to fit the plane by minimizing the sum of square distances s
 
 When we have multiple |x| variables, then the value of coefficient :math:`b_1` is the average change we would expect in :math:`\mathbf{y}` for a one unit change in :math:`{x}_1` provided we hold :math:`{x}_2` fixed. It is the last part that is new:  we must assume that other |x| variables are fixed.
 
-For example, let :math:`y = b_T T + b_S S = -0.52 T + 3.2 S`, where :math:`T` is reactor temperature in Kelvin, and :math:`S` is substrate concentration in g/L, and :math:`y` is yield in :math:`\mu\text{g}`, for a bioreactor reactor system. The :math:`b_T = -0.52 \mu\text{g}/\text{K}` coefficient is the decrease in yield for every 1 Kelvin increase in temperature, holding the substrate concentration fixed.
+For example, let :math:`y = b_T T + b_S S = -0.52 T + 3.2 S`, where :math:`T` is reactor temperature in Kelvin, and :math:`S` is substrate concentration in g/L, and :math:`y` is yield in :math:`\mu\text{g}`, for a bioreactor system; all three variables are mean-centered. The :math:`b_T = -0.52 \mu\text{g}/\text{K}` coefficient is the decrease in yield for every 1 Kelvin increase in temperature, holding the substrate concentration fixed.
 
 This is a good point to introduce some terminology you might come across.  Imagine you have a model where :math:`{y}` is the used vehicle price and :math:`{x}_1` is the mileage on the odometer (we expect that :math:`b_1` will be negative) and :math:`{x}_2` is the number of doors on the car. You might hear the phrase: "the effect of the number of doors, controlling for mileage, is not significant". The part "controlling for ..." indicates that the controlled variable has been added to regression model, and its effect is accounted for. In other words, for two vehicles with the same mileage, the coefficient :math:`b_2` indicates whether the second hand price increases or decreases as the number of doors on the car changes (e.g. a 2-door vs a 4-door car).
 

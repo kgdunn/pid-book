@@ -410,7 +410,7 @@ nodes:
   aliases: []
   book_label: DOE-two-level-factorials-main-effects
   evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:87
-  quote: The effects are considered, by convention, to be the difference from the high level to the low level.
+  quote: By convention, an effect is the outcome at the high level minus the outcome at the low level.
 - id: interaction
   name: Interaction
   type: Concept
@@ -1230,8 +1230,7 @@ nodes:
   - optimization experiment
   book_label: DOE-general-approach
   evidence: design-analysis-experiments/general-approach-for-experimentation.rst:53
-  quote: Once you reach the optimum, then second order effects and curvature must be added to assess the direction
-    of the optimum.
+  quote: Once you approach the optimum, then second order effects and curvature must be added to locate the optimum.
 - id: phase_maintain
   name: 'Phase 4: maintain the optimum'
   type: Phase
@@ -1498,7 +1497,7 @@ nodes:
   aliases: []
   book_label: DOE-highly-fractionated-designs
   evidence: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:18
-  quote: had as the shortest word length of 4 characters, so this would be a
+  quote: had the shortest word of 4 characters, so this would be a
 - id: ex_raw_material_blocks
   name: Two batches of raw material
   type: Example
@@ -2004,7 +2003,7 @@ nodes:
   - quadratic mixture model
   book_label: DOE-mixture-experiments
   evidence: design-analysis-experiments/mixture-experiments.rst:112
-  quote: "These readings hold in the Scheffe form"
+  quote: "These readings hold in the Scheffé form"
 - id: pseudocomponent
   name: Pseudocomponent
   type: Concept

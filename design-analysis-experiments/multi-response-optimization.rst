@@ -285,8 +285,8 @@ between them:
 
 The exponent :math:`w` is the :index:`weight <pair: weight; desirability>`. At :math:`w = 1`
 the ramp is a straight line. Above 1 the ramp is pushed towards the top end, so only values
-close to :math:`U` score well. Below 1 it is pulled towards the bottom, so anything inside
-the range scores nearly as well as the best. A response to be minimized uses the same
+close to :math:`U` score well. Below 1 the ramp rises steeply near :math:`L`, so a response
+only part of the way into the range already scores well. A response to be minimized uses the same
 expression with the ends exchanged. A response with a target value uses two ramps back to
 back, rising from :math:`L` to the target and falling from the target to :math:`U`, and can
 carry a different weight on each side.

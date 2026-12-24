@@ -161,7 +161,7 @@ The usual approach for assessing if the difference between :math:`\overline{x}_B
 
 	#.	Assume the data for sample A and sample B have the same population variance, :math:`\sigma_A = \sigma_B = \sigma` (there is a :ref:`test for this <univariate_pooled_variance>`).
 
-	#.	Let the sample A have population mean :math:`\mu_A` and sample B have population mean :math:`\mu_B`.
+	#.	Let sample A come from a population with mean :math:`\mu_A` and sample B from a population with mean :math:`\mu_B`.
 
 	#.	Because the samples within each group are independent, the variance of each average is:
 
@@ -190,7 +190,7 @@ The usual approach for assessing if the difference between :math:`\overline{x}_B
 
 	 	We could ask, what is the probability of seeing a :math:`z` value from equation :eq:`zvalue-for-difference` of that magnitude?  Recall that this :math:`z`-value is the equivalent of :math:`\overline{x}_B - \overline{x}_A`, expressed in deviation form, and we are interested if this difference is due to chance. So we should ask, what is the probability of getting a value of :math:`z` **greater** than this, or **smaller** that this, depending on the case?
 
-		The only question remains is what is a suitable value for :math:`\sigma`?  As we have seen before, when we have a large enough reference set, then we can use the value of :math:`\sigma` from the historical data, called an *external estimate*. Or we can use an *internal estimate* of spread; both approaches are discussed below.
+		The only question that remains is what is a suitable value for :math:`\sigma`?  As we have seen before, when we have a large enough reference set, then we can use the value of :math:`\sigma` from the historical data, called an *external estimate*. Or we can use an *internal estimate* of spread; both approaches are discussed below.
 
 Now we know the approach required, using the above 6 steps, to determine if there was a significant difference. And we know the assumptions that are required: normally distributed and independent samples. But how can we be sure our data are independent?  This is the most critical aspect, so let's look at a few cases and discuss, then we will return to our example and calculate the :math:`z`-values with both an *external* and *internal* estimate of spread.
 
@@ -210,9 +210,9 @@ Discuss whether these experiments would lead to :index:`independent data <single
 
 		-	Even so, this may still be inadequate, because what if the packaging sheet selected has overly high or low hydrophobicity (i.e. it is not representative of regular packaging sheets). What should be done is that random packaging sheets should be selected, and they should be selected across different lots from the sheet supplier (sheets within one lot are likely to be more similar than between lots). Then on each sheet we apply coatings A and B, in a random order on each sheet.
 
-		-	It is tempting to apply coating A and B to one half of the various sheets and measure the *difference* between the moisture repelling values from each half. It is tempting because this approach would cancel out any base variation between difference sheets, as long as that variation is present across the entire sheet. Then we can go on to assess if this difference is significant.
+		-	It is tempting to apply coating A and B to one half of the various sheets and measure the *difference* between the moisture repelling values from each half. It is tempting because this approach would cancel out any base variation between different sheets, as long as that variation is present across the entire sheet. Then we can go on to assess if this difference is significant.
 
-			There is nothing wrong with this methodology, however, there is a different, specific test for paired data, covered in a :ref:`later section <univariate_paired_tests>`. If you use the above test, you violate the assumption in step 5, which requires that :math:`\overline{x}_A` and :math:`\overline{x}_B` be independent. Values within group A and B are independent, but not their sample averages, because you cannot calculate :math:`\overline{x}_A` and :math:`\overline{x}_B` independently.
+			There is nothing wrong with this methodology, however, there is a different, specific test for paired data, covered in a :ref:`later section <univariate_paired_tests>`. If you use the above test, you violate the assumption in step 5, which requires that :math:`\overline{x}_A` and :math:`\overline{x}_B` be independent. Values within group A and B are independent, but not their sample averages, because the two halves of a sheet share that sheet's properties.
 
 	b)	We are testing an alternative, cheaper raw material in our process, but want to be sure our product's final properties are unaffected. Our raw material dispensing system will need to be modified to dispense material B. This requires the production line to be shut down for 15 hours while the new dispenser, lent from the supplier, is installed. The new supplier has given us 8 representative batches of their new material to test, and each test will take 3 hours. We are inclined to run these 8 batches over the weekend: set up the dispenser on Friday night (15 hours), run the tests from Saturday noon to Sunday noon, then return the line back to normal for Monday's shift. How might we violate the assumptions required by the data analysis steps above when we compare 8 batches of material A (collected on Thursday and Friday) to the 8 batches from material B (from the weekend)?  What might we do to avoid these problems?
 
@@ -230,7 +230,7 @@ Discuss whether these experiments would lead to :index:`independent data <single
 
 		-	One suboptimal sequence of running the system is ``A A A A B B B B A A A A B B B B``. This requires changing the dispenser 4 times (one extra change to get the system back to material A). We run each (``A A A A B B B B``) sequence on two different weekends, changing the operating staff between the two groups of 8 runs, making sure the sample analysis follows the usual protocols: so  we reduce the chance of confounding the results.
 
-Randomization might be expensive and time-consuming in some studies, but it is the insurance we require to avoid being misled. These two examples demonstrate this principle: **block what you can and randomize what you cannot** (see :index:`blocking <single: blocking; in experimental design>`). We will review these concepts again in the :ref:`design and analysis of experiments section <SECTION-design-analysis-experiments>`. If the change being tested is expected to improve the process, then we must follow these precautions to avoid a process upgrade/modification  that does not lead to the expected improvement; or the the converse - a missed opportunity of implementing a change for the better.
+Randomization might be expensive and time-consuming in some studies, but it is the insurance we require to avoid being misled. These two examples demonstrate this principle: **block what you can and randomize what you cannot** (see :index:`blocking <single: blocking; in experimental design>`). We will review these concepts again in the :ref:`design and analysis of experiments section <SECTION-design-analysis-experiments>`. If the change being tested is expected to improve the process, then we must follow these precautions to avoid a process upgrade/modification  that does not lead to the expected improvement; or the converse - a missed opportunity of implementing a change for the better.
 
 .. _univariate-external-internal-spread:
 

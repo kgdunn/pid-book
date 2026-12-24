@@ -34,7 +34,7 @@ they limit the region, and what remains is still called the region of interest.
 
 .. TODO: RSM overview figure here with COST approach superimposed
 
-Notice how it is a *sequential* approach. RSM then is a tool the describes how we should run these sequential sets of experiments. At the start of this :ref:`section on designed experiments <DOE-COST-approach>` we showed how sequential experimentation (COST) leads to sub-optimal solutions. Why are we advocating sequential experimentation now?   The difference is that here we use sequential experiments by changing *multiple factors simultaneously*, and not changing only one factor at a time.
+Notice how it is a *sequential* approach. RSM then is a tool that describes how we should run these sequential sets of experiments. At the start of this :ref:`section on designed experiments <DOE-COST-approach>` we showed how sequential experimentation (COST) leads to sub-optimal solutions. Why are we advocating sequential experimentation now?   The difference is that here we use sequential experiments by changing *multiple factors simultaneously*, and not changing only one factor at a time.
 
 .. rubric:: RSM concept for a single variable: COST approach
 
@@ -48,7 +48,7 @@ We will however first consider just the effect of a single factor, :math:`x_1` a
 	:scale: 70
 	:width: 900px
 
-We start at the point marked :math:`i=0` as our initial baseline (cp=center point). We run a 2-level experiment, above and below this baseline at :math:`-1` and :math:`+1`, in coded units of :math:`x_1`, and obtain the corresponding response values of :math:`y_{0,-}` and :math:`y_{0,+}`. From this we can estimate a best-fit straight line and move in the direction that increases :math:`y`. The sloping tangential line, also called the *path of steepest ascent*. Make a move of step-size = :math:`\gamma_1` units along :math:`x_1` and measure the response, recorded as :math:`y_1`. The response variable increased, so we keep going in this direction.
+We start at the point marked :math:`i=0` as our initial baseline (cp=center point). We run a 2-level experiment, above and below this baseline at :math:`-1` and :math:`+1`, in coded units of :math:`x_1`, and obtain the corresponding response values of :math:`y_{0,-}` and :math:`y_{0,+}`. From this we can estimate a best-fit straight line and move in the direction that increases :math:`y`. This sloping line is also called the *path of steepest ascent*. Make a move of step-size = :math:`\gamma_1` units along :math:`x_1` and measure the response, recorded as :math:`y_1`. The response variable increased, so we keep going in this direction.
 
 .. _kg-step-size:
 
@@ -101,7 +101,7 @@ The results from the full factorial are in the table here:
 
 :factorial:`rsm-first-factorial`, the designed-experiments app, opens these four runs with their results; the baseline run is held back from the model, as it is here.
 
-Clearly the promising direction to maximize profit is to operate at higher temperatures and higher substrate concentrations. But how much much higher and in what ratio should we increase :math:`T` and :math:`S`?  These answers are found by building a linear model of the system from the factorial data:
+Clearly the promising direction to maximize profit is to operate at higher temperatures and higher substrate concentrations. But how much higher and in what ratio should we increase :math:`T` and :math:`S`?  These answers are found by building a linear model of the system from the factorial data:
 
 .. math::
 
@@ -182,7 +182,7 @@ So we will choose to increase :math:`\Delta x_T = 1` coded unit, which means:
 *	:math:`T_5 = T_\text{baseline} + \Delta x_{T,\text{actual}} = 325 + 5 = 330` K
 *	:math:`S_5 = S_\text{baseline} + \Delta x_{S,\text{actual}} = 0.75 + 0.61 = 1.36` g/L
 
-So when we run the next experiment at these conditions. The daily profit is :math:`y_5 =` $ 669, improving quite substantially from the  baseline case.
+So we run the next experiment at these conditions. The daily profit is :math:`y_5 =` $ 669, improving quite substantially from the  baseline case.
 
 .. _DOE-RSM-coding-and-path:
 
@@ -253,7 +253,7 @@ A least squares model from the 4 factorial points (experiments 8, 9, 10, 11, run
 		\hat{y} &= b_0 + b_T x_T + b_S x_S + b_{TS} x_T x_S \\
 		\hat{y} &= 670.25 + 13.25 x_T - 39.25 x_S - 2.25 x_T x_S
 
-As before we take a step in the direction of steepest ascent of :math:`b_T` units along the :math:`x_T` direction and :math:`b_S` units along the :math:`x_S` direction. Again we choose :math:`\Delta x_T = 1` unit, though we must emphasize that we could used a smaller or larger amount, if desired.
+As before we take a step in the direction of steepest ascent of :math:`b_T` units along the :math:`x_T` direction and :math:`b_S` units along the :math:`x_S` direction. Again we choose :math:`\Delta x_T = 1` unit, though we must emphasize that we could have used a smaller or larger amount, if desired.
 
 .. math::
 
@@ -295,7 +295,7 @@ An optimum exhibits curvature, so a model that only has linear terms in it will 
 
 The model above was fitted from the four corner runs only, so the centre run is held back as an independent check for curvature. The linear model predicts the centre from :math:`(x_T, x_S) = (0, 0)`, which is just the intercept term. In the last factorial, the predicted centre point was :math:`\hat{y}_\text{cp}` = $670.25; yet the actual centre point from run 6 showed a profit of $688. This is a difference of about $18, which is substantial when compared to the main effects' coefficients, particularly of temperature.
 
-So when the measured center point value is quite different from the predicted center point in the linear model, then that is a good indication there is :index:`curvature <pair: curvature; response surface>` in the response surface. The way to accommodate for that is to add quadratic terms to the estimate model.
+So when the measured center point value is quite different from the predicted center point in the linear model, then that is a good indication there is :index:`curvature <pair: curvature; response surface>` in the response surface. The way to accommodate for that is to add quadratic terms to the estimated model.
 
 The comparison is also an estimate. With :math:`n_F` factorial runs and :math:`n_C` centre runs,
 the difference :math:`\bar{y}_F - \bar{y}_C` estimates the sum of the pure quadratic coefficients,
@@ -341,7 +341,7 @@ The four response values were :math:`y_{13} = 720`, :math:`y_{14} = 699`, :math:
 						1 &-\sqrt{2}&   0&  0 &  2 &  0
 		\end{bmatrix}
 		\begin{bmatrix} b_0 \\ b_T \\ b_S \\ b_{TS} \\ b_{TT} \\ b_{SS} \end{bmatrix} + \mathbf{e}\\
-		y &= 688 + 13x_T - 39x_S - 2.25 x_T x_S - 4.2 x_T^2 - 12.2 x_S^2
+		\hat{y} &= 688 + 13x_T - 39x_S - 2.25 x_T x_S - 4.2 x_T^2 - 12.2 x_S^2
 
 :factorial:`rsm-central-composite`, the designed-experiments app, opens these nine runs with their results, and fits this model to them.
 
@@ -879,7 +879,7 @@ The general approach for response surface modelling
 
 		\dfrac{\partial \hat{y}}{\partial x_1} = b_1  \qquad\qquad \dfrac{\partial \hat{y}}{\partial x_2} = b_2 \qquad \ldots
 
-	The path of steepest ascent is climbed. Move any one of the main effects, e.g. :math:`b_A` by a certain amount, :math:`\Delta x_A`. Then move the other effects: :math:`\Delta x_i = \frac{b_i}{b_A} \Delta x_A`. For example, :math:`\Delta x_C` is moved by :math:`\frac{b_C}{b_A} \Delta x_A`.
+	The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a certain amount, :math:`\Delta x_A`. Then move the other factors: :math:`\Delta x_i = \frac{b_i}{b_A} \Delta x_A`. For example, :math:`\Delta x_C` is moved by :math:`\frac{b_C}{b_A} \Delta x_A`.
 
 	.. _kg-steepest-ascent:
 
@@ -966,7 +966,7 @@ Because every experimental run is a run that is expected to produce saleable pro
 
 Some examples of the success of EVOP and a review paper are in these readings:
 
-- George Box: `Evolutionary Operation: A Method for Increasing Industrial Productivity <https://www.jstor.org/stable/2985505>`_", *Journal of the Royal Statistical Society* (Applied Statistics), **6**, 81 - 101, 1957.
+- George Box: "`Evolutionary Operation: A Method for Increasing Industrial Productivity <https://www.jstor.org/stable/2985505>`_", *Journal of the Royal Statistical Society* (Applied Statistics), **6**, 81 - 101, 1957.
 - William G. Hunter and J. R. Kittrell, "`Evolutionary Operation: A Review <https://www.jstor.org/stable/1266686>`_", *Technometrics*, **8**, 389-397, 1966.
 
 Current-day examples of EVOP do not appear much in the scientific literature.

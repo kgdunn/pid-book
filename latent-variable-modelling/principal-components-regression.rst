@@ -11,7 +11,7 @@ Principal Component Regression (PCR)
 
 Principal component regression (PCR) is an alternative to multiple linear regression (MLR) and has many advantages over MLR.
 
-In :ref:`multiple linear regression <LS_multiple_X_MLR>` we have two matrices (blocks): :math:`\mathbf{X}`, an :math:`N \times K` matrix whose columns we relate to the single vector, :math:`\mathbf{y}`, an :math:`N \times 1` vector, using a model of the form: :math:`\mathbf{y} = \mathbf{Xb}`. The solution vector :math:`\mathbf{b}` is found by solving :math:`\mathbf{b} = \left(\mathbf{X'X}\right)^{-1}\mathbf{X'y}`. The variance of the estimated solution is given by :math:`\mathcal{V}(\mathbf{b}) = \left(\mathbf{X'X}\right)^{-1}S_E^2`.
+In :ref:`multiple linear regression <LS_multiple_X_MLR>` we have two matrices (blocks): :math:`\mathbf{X}`, an :math:`N \times K` matrix whose columns we relate to the single vector, :math:`\mathbf{y}`, an :math:`N \times 1` vector, using a model of the form: :math:`\mathbf{y} = \mathbf{Xb} + \mathbf{e}`. The solution vector :math:`\mathbf{b}` is found by solving :math:`\mathbf{b} = \left(\mathbf{X'X}\right)^{-1}\mathbf{X'y}`. The variance of the estimated solution is given by :math:`\mathcal{V}(\mathbf{b}) = \left(\mathbf{X'X}\right)^{-1}S_E^2`.
 
 In the section on :ref:`factorial experiments <DOE-two-level-factorials>` we intentionally set our process to generate a matrix :math:`\mathbf{X}` that has independent columns. This means that each column is orthogonal to the others, you cannot express one column in terms of the other, and it results in a diagonal :math:`\mathbf{X'X}` matrix.
 
@@ -25,7 +25,7 @@ On most data sets though the columns in |X| are correlated. Correlated columns a
 
 The plane will rotate around the axial, dashed line if we make small changes in the raw data. At each new rotation we will get very different values of :math:`b_1` and :math:`b_2`, even changing in sign(!), but the objective function's minimum value does not change very much. This phenomenon shows up in the least squares solution as wide confidence intervals for the coefficients, since strongly correlated columns make :math:`\mathbf{X'X}` nearly singular, so the entries of :math:`\left(\mathbf{X'X}\right)^{-1}`, which set the width of the confidence intervals, are large. This has important consequences when you are trying to learn about your process from this model: you have to use caution. A model with low or uncorrelated variables is well-supported by the data, and cannot be arbitrarily rotated.
 
-The common "solution" to this problem of collinearity is to revert to variable selection. In the above example the modeller would select either :math:`x_1` or :math:`x_2`. In general, the modeller must select a subset of uncorrelated columns from the :math:`K` columns in |X| rather than using the full matrix. When :math:`K` is large, then this becomes a large computational burden. Further, it is not clear what the trade-offs are, and how many columns should be in the subset. When is a correlation too large to be problematic?
+The common "solution" to this problem of collinearity is to resort to variable selection. In the above example the modeller would select either :math:`x_1` or :math:`x_2`. In general, the modeller must select a subset of uncorrelated columns from the :math:`K` columns in |X| rather than using the full matrix. When :math:`K` is large, then this becomes a large computational burden. Further, it is not clear what the trade-offs are, and how many columns should be in the subset. When is a correlation too large to be problematic?
 
 We face another problem with MLR: the assumption that the variables in |X| are measured without error, which we know to be untrue in many practical engineering situations. Error in |X| biases the coefficients; and with strongly correlated columns even small errors, in |X| or in |y|, move the plane a great deal. Furthermore, MLR cannot handle missing data. To summarize, the shortcomings of multiple linear regression are that:
 
@@ -72,9 +72,9 @@ This has a number of advantages:
 
 #.	There is much less need to resort to selecting variables from |X|; the general approach is to use the entire |X| matrix to fit the PCA model. We actually use the correlated columns in |X| to stabilize the PCA solution, much in the same way that extra data improves the estimate of a mean (recall the central limit theorem).
 
-#.	But by far one of the greatest advantages of PCR though is the free consistency check that one gets on the raw data, split into a distance within the model plane (|T2|) and a distance off it (SPE). Always check the SPE and Hotelling's |T2| value for a new observation during the first step. If SPE is close to the model plane, and |T2| is within the range of the previous |T2| values, then the prediction from the second step should be reasonable.
+#.	But by far one of the greatest advantages of PCR though is the free consistency check that one gets on the raw data, split into a distance within the model plane (|T2|) and a distance off it (SPE). Always check the SPE and Hotelling's |T2| value for a new observation during the first step. If the new observation is close to the model plane (its SPE is small), and |T2| is within the range of the previous |T2| values, then the prediction from the second step should be reasonable.
 
-Illustrated as follows we see the misleading strategy that is regularly seen with MLR. The modeller has build a least squares model relating :math:`x_1` and :math:`x_2` to :math:`y`, over the given ranges of :math:`x`. The closed circles represent the actual data, while the open circles are the projections of the :math:`x_1` and :math:`x_2` values on the :math:`x_1 - x_2` plane. The predictive model works adequately.
+Illustrated as follows we see the misleading strategy that is regularly seen with MLR. The modeller has built a least squares model relating :math:`x_1` and :math:`x_2` to :math:`y`, over the given ranges of :math:`x`. The closed circles represent the actual data, while the open circles are the projections of the :math:`x_1` and :math:`x_2` values on the :math:`x_1 - x_2` plane. The predictive model works adequately.
 
 .. image:: ../figures/pls/correlated-x-variables-related-to-y.png
 	:alt:	../figures/pls/correlated-x-variables-related-to-y.svg
@@ -112,9 +112,9 @@ Here then is the procedure for **building** a principal component regression mod
 
 #.	And the Hotelling's |T2| value for the new observation: :math:`T^2_\text{new} = \displaystyle \sum_{a=1}^{a=A}{\left(\dfrac{t_{\text{new},a}}{s_a}\right)^2}`.
 
-#.	Before calculating the prediction from the PCR model, first check if the :math:`\text{SPE}_\text{new}` and :math:`T^2_\text{new}` values are below their 95% or 99% limits. If the new observation is below these limits, then go on to calculate the prediction: :math:`\widehat{y}_\text{new} = \mathbf{t}'_\text{new}\mathbf{b}`, where :math:`\mathbf{b}` was from the
+#.	Before calculating the prediction from the PCR model, first check if the :math:`\text{SPE}_\text{new}` and :math:`T^2_\text{new}` values are below their 95% or 99% limits. If the new observation is below these limits, then go on to calculate the prediction: :math:`\widehat{y}_\text{new} = \mathbf{t}'_\text{new}\mathbf{b}`, where :math:`\mathbf{b}` was calculated in step 5 of the model-building procedure; then add the mean of :math:`\mathbf{y}` (and undo any scaling of :math:`\mathbf{y}`).
 
-#.	If either of the :math:`\text{SPE}` or :math:`T^2` limits were exceeded, then one should investigate the contributions to SPE, |T2| or the individuals scores to see why the new observation is unusual.
+#.	If either of the :math:`\text{SPE}` or :math:`T^2` limits were exceeded, then one should investigate the contributions to SPE, |T2| or the individual scores to see why the new observation is unusual.
 
 	Predictions of :math:`\widehat{y}_\text{new}` when a point is above either limit, especially the SPE limit, are not to be trusted.
 

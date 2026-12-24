@@ -19,25 +19,25 @@ The data are from a plastics molding factory that must treat its waste before di
 
 	.. tabularcolumns:: |l|l||c|c|c||c|
 
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| Experiment| Order | :math:`C`     | :math:`T` [°F]  | :math:`S` [rpm] | :math:`y` [lb]  |
-	+===========+=======+===============+=================+=================+=================+
-	| 1         | 5     | Choice P      | 72              | 200             | 5               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 2         | 6     | Choice Q      | 72              | 200             | 30              |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 3         | 1     | Choice P      | 100             | 200             | 6               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 4         | 4     | Choice Q      | 100             | 200             | 33              |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 5         | 2     | Choice P      | 72              | 400             | 4               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 6         | 7     | Choice Q      | 72              | 400             | 3               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 7         | 3     | Choice P      | 100             | 400             | 5               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
-	| 8         | 8     | Choice Q      | 100             | 400             | 4               |
-	+-----------+-------+---------------+-----------------+-----------------+-----------------+
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| Experiment| Order | :math:`C`     | :math:`T` [°F]  | :math:`S` [rpm] | :math:`y` [lb/day]  |
+	+===========+=======+===============+=================+=================+=====================+
+	| 1         | 5     | Choice P      | 72              | 200             | 5                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 2         | 6     | Choice Q      | 72              | 200             | 30                  |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 3         | 1     | Choice P      | 100             | 200             | 6                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 4         | 4     | Choice Q      | 100             | 200             | 33                  |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 5         | 2     | Choice P      | 72              | 400             | 4                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 6         | 7     | Choice Q      | 72              | 400             | 3                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 7         | 3     | Choice P      | 100             | 400             | 5                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
+	| 8         | 8     | Choice Q      | 100             | 400             | 4                   |
+	+-----------+-------+---------------+-----------------+-----------------+---------------------+
 
 	You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens these eight runs with their results.
 
@@ -60,9 +60,9 @@ The data are from a plastics molding factory that must treat its waste before di
 		.. math::
 			\displaystyle \frac{(-27) + (-1) + (-29) + (-1)}{4} = \frac{-58}{4} = \bf{-14.5}
 
-#.	Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as the half difference going from high to low.
+#.	Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as the half difference, high minus low.
 
-		For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are calculated as the half difference going from high to low. Consider the change in :math:`C` when
+		For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are calculated as the half difference, high minus low. Consider the change in :math:`C` when
 
 		*	:math:`T_\text{high}` (at :math:`S` high) = :math:`4 - 5 = -1`
 		*	:math:`T_\text{low}` (at :math:`S` high) = :math:`3 - 4 = -1`
@@ -127,7 +127,7 @@ The data are from a plastics molding factory that must treat its waste before di
 
 Learning notes:
 
-	*	The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) or (chemical P = :math:`+1`, chemical Q = :math:`-1`). The interpretation of the :math:`x_C` coefficient is the same, regardless of the coding.
+	*	The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) or (chemical P = :math:`+1`, chemical Q = :math:`-1`). Swapping the coding reverses the sign of the :math:`x_C` coefficient and of every interaction that contains :math:`C`; the conclusion about the two chemicals is the same, regardless of the coding.
 
  	*	.. _kg-ex-pollutant:
 

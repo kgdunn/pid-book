@@ -87,7 +87,7 @@ The PCR compares the width of the specifications, :math:`\text{USL} - \text{LSL}
 	:scale: 65
 	:width: 750
 
-The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specification are fixed, set by our production guidelines. If the process variation is :math:`\sigma = 10`, then this implies that PCR=0.5. Assuming further that the our production is centered at the mean of 80, we can calculate how much defective product is produced in the shaded region of the plot. Assuming a normal distribution:
+The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specifications are fixed, set by our production guidelines. If the process variation is :math:`\sigma = 10`, then this implies that PCR=0.5. Assuming further that our production is centered at the mean of 80, we can calculate how much defective product is produced in the shaded region of the plot. Assuming a normal distribution:
 
 	-	:math:`z` for LSL = :math:`(65 - 80)/10 = -1.5`
 
@@ -123,7 +123,7 @@ Uncentered processes
 
 .. youtube:: https://www.youtube.com/watch?v=qgfutIul_5E&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=64
 
-Processes are not very often centered between their upper and lower specification limits. So a measure of process capability for an uncentered processes is defined:
+Processes are not very often centered between their upper and lower specification limits. So a measure of process capability for an uncentered process is defined:
 
 .. math::
 	:label: process-capability-ratio-uncentered

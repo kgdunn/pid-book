@@ -51,7 +51,7 @@ From this we learn that:
 
 	*	We also know the eigenvalues of :math:`\mathbf{X}'\mathbf{X}` must be real values and non-negative (zero when columns are exactly collinear, or when :math:`K > N-1` for mean-centered data); this matches with the interpretation that the eigenvalues are proportional to the variance of each score vector.
 
-	*	Also, the sum of the eigenvalues must add up to sum of the diagonal entries of :math:`\mathbf{X}'\mathbf{X}`, which represents of the total variance of the :math:`\mathbf{X}` matrix, if all eigenvectors are extracted. So plotting the eigenvalues is equivalent to showing the proportion of variance explained in :math:`\mathbf{X}` by each component. This is not necessarily a good way to judge the number of components to use, but it is a rough guide: use a Pareto plot of the eigenvalues (though in the context of eigenvalue problems, this plot is called a :index:`scree plot`).
+	*	Also, the sum of the eigenvalues must add up to the sum of the diagonal entries of :math:`\mathbf{X}'\mathbf{X}`, which represents the total variance of the :math:`\mathbf{X}` matrix, if all eigenvectors are extracted. So plotting the eigenvalues is equivalent to showing the proportion of variance explained in :math:`\mathbf{X}` by each component. This is not necessarily a good way to judge the number of components to use, but it is a rough guide: use a Pareto plot of the eigenvalues (though in the context of eigenvalue problems, this plot is called a :index:`scree plot`).
 
 		.. image:: ../../figures/pca/eigenvalue-scree-plot.png
 			:alt: Scree plot: variance explained by each of the first ten components
@@ -131,7 +131,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 	.. math::
 		p_{k,a} = \dfrac{\mathbf{t}'_a \mathbf{X}_k}{\mathbf{t}'_a\mathbf{t}_a}
 
-	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_a`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do this one column at time; we can regress all columns in |X| in go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
+	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_a`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do this one column at time; we can regress all columns in |X| in one go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
 
 #.	The loading vector :math:`\mathbf{p}'_a` won't have unit length (magnitude) yet. So we simply rescale it to have magnitude of 1.0:
 
@@ -177,7 +177,7 @@ There are 3 missing observations (open circles), but despite this, the regressio
 
 In summary:
 
-	*	The NIPALS algorithm computes one component at a time. The first component computed is equivalent to the :math:`\mathbf{t}_1` and |p1| vectors that would have been found from an eigenvalue or singular value decomposition.
+	*	The NIPALS algorithm computes one component at a time. With complete data, each component computed is equivalent to the :math:`\mathbf{t}_a` and :math:`\mathbf{p}_a` vectors that would have been found from an eigenvalue or singular value decomposition, apart from a possible change of sign.
 
 	*	The algorithm can handle missing data in |X|.
 

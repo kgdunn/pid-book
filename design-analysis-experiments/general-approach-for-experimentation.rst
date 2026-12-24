@@ -53,7 +53,7 @@ The **third phase** is to start *optimizing* by exploring the response surface u
 	-	Use full or half-fraction factorials to estimate the direction of steepest ascent or descent.
 	-	.. _kg-phase-optimize:
 
-		Once you reach the optimum, then second order effects and curvature must be added to assess the direction of the optimum.
+		Once you approach the optimum, then second order effects and curvature must be added to locate the optimum.
 	-	If the first phase used a definitive screening or OMARS design, its runs may already support a second-order model in the active factors.
 
 The **fourth phase** is to *maintain the process optimum* using the concepts of evolutionary operation (EVOP).

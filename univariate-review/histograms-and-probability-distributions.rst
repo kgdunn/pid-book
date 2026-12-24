@@ -43,7 +43,7 @@ Try creating a fictitious histogram for each of the following situations:
 .. - games such as poker, roulette, lotteries, dice
 .. - weight of corn seeds (average is 200mg)
 
-In preparing the above histograms, what have you implicitly inferred about time-scales? These histograms show the long-term distribution (probabilities) of the system being considered. This is why *concepts of chance and random phenomena* can be use to described systems and processes. Probabilities can be used to describe our long-term expectations. Let us contrast some long-term and short-term expectations next:
+In preparing the above histograms, what have you implicitly inferred about time-scales? These histograms show the long-term distribution (probabilities) of the system being considered. This is why *concepts of chance and random phenomena* can be used to describe systems and processes. Probabilities can be used to describe our long-term expectations. Let us contrast some long-term and short-term expectations next:
 
 -	The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant mother would not know the sex.
 -	The long-term data from a process shows an 85% output yield from our batch reactor; but tomorrow it could be 59% and the day after that 86%.
@@ -58,14 +58,14 @@ Steps to creating a frequency distribution, illustrated with 4 examples, labelle
 		A.	acceptable or unacceptable metal appearance: yes/no
 		B.	number of defects on a metal sheet: none, low, medium, high
 		C.	yield from the batch reactor: somewhat continuous - quantized due to rounding to the closest integer
-		D.	daily ambient temperature, in Kelvin: continuous values
+		D.	daily ambient temperature, in kelvin: continuous values
 
 	#.	Decide on a resolution for the measurement axis:
 
 		A.	acceptable/unacceptable (1/0) code for the metal's appearance
 		B.	use a scale from 1 to 4 that grades the number of defects: none, low, medium, high
 		C.	batch yield is measured in 1% increments, reported either as 78, 79, 80, 81%, *etc*.
-		D.	temperature is measured to a 0.05 K precision, but we can report the values in bins of 5K
+		D.	temperature is measured to a 0.05 K precision, but we can report the values in bins of 5 K
 
 	#.	Report the number of observations in the sample or population that fall within each bin (resolution step):
 
