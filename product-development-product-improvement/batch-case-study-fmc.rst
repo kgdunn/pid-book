@@ -1502,7 +1502,7 @@ The full list of readings on batch data is on the :ref:`batch process monitoring
 
 * Paul Nomikos and John F. MacGregor, "`Multivariate SPC charts for monitoring batch
   processes <https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-processes>`_",
-  *Technometrics*, **37**, 41-59, 1995. Its closing discussion sets out why a batch model
+  *Technometrics*, **37**, 41-59, 1995. Its closing discussion (page 57) sets out why a batch model
   describes correlation, not cause and effect.
 
 * Svante Wold, Erik Johansson and Marina Cocchi, "PLS: partial least squares projections to
