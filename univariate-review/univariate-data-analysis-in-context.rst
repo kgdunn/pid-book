@@ -48,7 +48,7 @@ References and readings
 .. index::
 	pair: references and readings; univariate data
 
-Any standard statistics text book will cover the topics from this part of the book in much greater depth than these notes. Some that you might refer to:
+Any standard statistics text book will cover the topics from this part of the book in much greater depth than this chapter. Some that you might refer to:
 
 #. **Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, Chapter 2.
 #. Hodges and Lehmann, *Basic Concepts of Probability and Statistics*.

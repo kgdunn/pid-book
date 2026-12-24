@@ -72,7 +72,8 @@ Some variations for the box plot are possible:
 - Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than
   at the most extreme points within the 1.5 IQR fences.
 
-A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>`, which
+A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>`
+(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which
 combines three views of the same variable: a one-sided density curve (the "cloud"), the box plot,
 and the jittered raw observations (the "rain"). Showing the raw points guards against the box
 plot's main weakness: distributions that differ in important ways can still produce the same

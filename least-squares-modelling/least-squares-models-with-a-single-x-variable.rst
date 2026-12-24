@@ -70,7 +70,7 @@ The traditional least squares model, the first objective function listed, has th
 
 Other reasons for so much focus on the least squares alternative is because it is computationally tractable by hand and very fast on computers, and it is easy to prove various mathematical properties. The other forms take much longer to calculate, almost always have to be done on a computer, may have multiple solutions, the solutions can change dramatically given small deviations in the data (unstable, high variance solutions), and the mathematical proofs are difficult. Also the interpretation of the least squares objective function is suitable in many situations: it penalizes deviations quadratically; i.e. large deviations much more than the smaller deviations.
 
-You can read more about least squares alternatives in the book by Birkes and Dodge: "Alternative Methods of Regression".
+You can read more about least squares alternatives in the book by Birkes and Dodge: "Alternative Methods of Regression" (Wiley, 1993).
 
 Solving the least squares problem and interpreting the model
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -177,7 +177,7 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 Example
 ~~~~~~~~
 
-We will refer back to the following example several times. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the given data. Also calculate the predicted value of :math:`\hat{y}_i` when :math:`x_i = 5.5`
+We will refer back to the following example several times. The data are the first of the four data sets in F. J. Anscombe, "`Graphs in Statistical Analysis <https://doi.org/10.1080/00031305.1973.10478966>`_", *The American Statistician*, **27** (1), 17-21, 1973. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the given data. Also calculate the predicted value of :math:`\hat{y}_i` when :math:`x_i = 5.5`
 
 =========== ==== ==== ==== ==== ==== ==== ==== ==== ===== ==== ====
 :math:`x`   10.0 8.0  13.0 9.0  11.0 14.0 6.0  4.0  12.0  7.0  5.0

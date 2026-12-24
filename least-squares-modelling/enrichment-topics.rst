@@ -72,7 +72,9 @@ If you would like to read up some more, a nice introduction targeted at engineer
 
 In Python, the ``RLM`` class of ``statsmodels`` fits robust linear models, and the `process_improve
 <https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book)
-implements a robust fit built on Siegel's *repeated median* slope: for each point, take the median
+implements a robust fit built on Siegel's *repeated median* slope (A. F. Siegel, "`Robust regression
+using repeated medians <https://doi.org/10.1093/biomet/69.1.242>`_", *Biometrika*, **69** (1),
+242-244, 1982): for each point, take the median
 of the pairwise slopes to every other point, then take the median of those medians. Up to half the
 observations can be unusual before this slope estimate breaks down.
 
@@ -229,7 +231,7 @@ For completeness the confidence interval at the 95% level for :math:`\beta_1` is
 
 This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional insight when making our interpretation of :math:`b_1`.
 
-By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as exercise for interested readers. The above example was inspired from an example in `ASA Statistics Computing and Graphics <https://stat-computing.org/newsletter/>`_, **13** (1), 2002. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
+By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as exercise for interested readers. The above example follows A. C. Davison and D. Kuonen, "An introduction to the bootstrap with applications in R", `Statistical Computing and Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, **13** (1), 6-10, 2002, which takes the data from Efron, "`Computer-intensive methods in statistical regression <https://doi.org/10.1137/1030093>`_", *SIAM Review*, **30** (3), 421-449, 1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
 
 .. Give example source code for bootstrapping.
 

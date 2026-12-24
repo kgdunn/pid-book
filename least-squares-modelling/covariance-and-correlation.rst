@@ -378,9 +378,10 @@ them into blocks along the diagonal. The reordering here comes from *hierarchica
 distance between two variables is taken as :math:`1 - r(x, y)`, which is 0 for a pair that moves
 exactly together and 2 for a pair that moves exactly opposite; variables are then merged into
 successively larger groups (average linkage), and the columns are read off in the order the
-resulting tree places its leaves. This is the "by cluster" ordering that the `D3 Les Miserables
-co-occurrence matrix <https://bost.ocks.org/mike/miserables/>`_ offers alongside ordering by name
-and by frequency.
+resulting tree places its leaves. Ordering by cluster is the same idea as the "by Cluster" option of the `D3 Les Miserables
+co-occurrence matrix <https://bost.ocks.org/mike/miserables/>`_, which groups its rows by
+clusters computed by a community-detection algorithm, and offers that order alongside ordering by
+name and by frequency.
 
 .. code-block:: python
 

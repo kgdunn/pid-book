@@ -75,9 +75,10 @@ themselves identically. The design's properties, each with its source, are:
         full quadratic has ten parameters, so the design needs at least ten runs (the run count is
         :math:`2k+1` for even :math:`k` and :math:`2k+3` for odd :math:`k`, where a conference
         matrix of the order needed exists; 22 factors, for example, take 49 runs and not 45). Meeting
-        the run count is necessary but not sufficient: Jones and Nachtsheim (2011) prove the stronger
-        result that from six factors upward, restricted to *any* three of the factors, the runs form a
-        design able to fit the full quadratic model in just those three factors. The thirteen-run
+        the run count is necessary but not sufficient: Jones and Nachtsheim (2011) report the stronger
+        result, from a numerical check of every three-factor projection of their designs with 6 to 12
+        factors, that restricted to *any* three of the factors, the runs form a design able to fit the
+        full quadratic model in just those three factors. The thirteen-run
         five-factor DSD is the six-factor design with one column dropped, so it has the property
         too. So if only a handful of factors turn out to matter, the same single set of runs
         supports a complete response-surface model in them. (A small DSD cannot do this: the

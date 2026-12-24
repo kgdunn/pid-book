@@ -38,7 +38,7 @@ The PLS model goes a bit further and introduces some additional advantages over 
 
 *	PLS is more efficient than PCR in two ways: with PCR, one or more of the score columns in |T| may only have a small correlation with |Y|, so these scores are needlessly calculated. Or as is more common, we have to extract many PCA components, going beyond the level of what would normally be calculated (essentially over fitting the PCA model), in order to capture sufficient predictive columns in |T|. This augments the size of the PCR model, and makes interpretation harder, which is already strained by the two-step modelling required for PCR.
 
-Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but that it calculates the model in one go. From the last point just mentioned, it is not surprising that PLS often requires fewer components than PCR to achieve the same level of prediction. In fact when compared to several regression methods, MLR, ridge regression and PCR, a PLS model is often the most "compact" model.
+Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but that it calculates the model in one go. From the last point just mentioned, it is not surprising that PLS often requires fewer components than PCR to achieve the same level of prediction.
 
 We will get into the details shortly, but as a starting approximation, you can visualize PLS as a method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously.
 

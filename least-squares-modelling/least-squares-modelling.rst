@@ -94,9 +94,9 @@ This section is only a simple review of the least squares model. More details ma
 
 -	**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, Sage.
 
--	**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, Wiley.
+-	**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, 3rd edition, Wiley, 1998.
 
--	Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd edition), Wiley.
+-	Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd edition), Wiley, 2005.
 
 -	Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, Prentice Hall.
 

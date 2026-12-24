@@ -55,7 +55,7 @@ There are a number of possibilities for data preprocessing. We mainly discuss ce
 
 	As we learned in the section on :ref:`univariate data analysis <SECTION-univariate-review>`, the mean has a low resistance to outliers: any large outlier will distort the value of the mean. So users often resort to trimming their data and then mean centering. Centering each column around its median is a robust alternative: :index:`median centering <single: centering, about median>` avoids the trimming step, and simultaneously highlights any outliers. It has a consequence, though. The columns, and so the scores, no longer have a mean of exactly zero, while the variances of the scores and the |T2| limits in this chapter assume that they do. The examples in this book, and ``MCUVScaler`` in ``process_improve``, center about the mean.
 
-	In the paper by `Bro and Smilde on centering and scaling <https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`_ they show how centering is far more influential on the model than scaling. Centering can be seen as adding a new principal component to the model, while scaling has much less of an effect.
+	The paper by `Bro and Smilde on centering and scaling <https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`_ (*Journal of Chemometrics*, **17**, 16-33, 2003) describes the two steps differently. Centering is a projection step, which fits a model that includes offsets. Scaling changes how the model is fitted: it is a way to use a weighted least squares objective, so it sets how much each column counts.
 
 **Scaling**
 

@@ -74,9 +74,9 @@ Here are some tips for effective time-series plots:
 			:align: center
 
 	Sparklines are small graphics that carry a high :index:`density of information
-	<pair: data density; visualization>`. Tufte, who introduced them, estimates that the human eye
-	can comfortably resolve around 100 points per linear centimeter, and around 10000 points per
-	square centimeter. These :index:`sparklines <pair: sparklines; visualization>` show the same
+	<pair: data density; visualization>`. Tufte, who introduced them, quotes a cartographer's figure
+	that the eye can distinguish marks 0.1 mm apart, which is 100 per linear centimeter and 10000
+	per square centimeter. These :index:`sparklines <pair: sparklines; visualization>` show the same
 	data as the previous plots in a fraction of the space, and are easy to consume on hand-held
 	devices such as cellphones and tablet computing devices that are common in chemical plants and
 	other engineering facilities. Read more about them in `Tufte's essay on sparklines
