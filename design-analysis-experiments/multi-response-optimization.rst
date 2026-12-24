@@ -119,8 +119,8 @@ matter of reading two plots and finding they agree.
 .. code-block:: python
 
 	def surface(fit, n=80):
-	    """Predict a fitted response over the coded region, in actual units."""
-	    grid = np.linspace(-1, 1, n)
+	    """Predict a fitted response out to the axial runs, in actual units."""
+	    grid = np.linspace(-alpha, alpha, n)
 	    x_t, x_s = np.meshgrid(grid, grid)
 	    frame = pd.DataFrame({"T": x_t.ravel(), "S": x_s.ravel()})
 	    z = fit.predict(frame).to_numpy().reshape(x_t.shape)
@@ -133,6 +133,9 @@ matter of reading two plots and finding they agree.
 	for col, (z, scale) in enumerate([(z_profit, "Blues"), (z_purity, "Reds")], start=1):
 	    fig.add_trace(go.Contour(x=temp_axis, y=subs_axis, z=z, colorscale=scale,
 	                             contours=dict(showlabels=True), showscale=False),
+	                  row=1, col=col)
+	    fig.add_trace(go.Scatter(x=343.0 + 4.0 * design["T"], y=1.60 + 0.2 * design["S"],
+	                             mode="markers", marker_color="black", showlegend=False),
 	                  row=1, col=col)
 	fig.update_xaxes(title_text="Temperature [K]")
 	fig.update_yaxes(title_text="Substrate concentration [g/L]", row=1, col=1)

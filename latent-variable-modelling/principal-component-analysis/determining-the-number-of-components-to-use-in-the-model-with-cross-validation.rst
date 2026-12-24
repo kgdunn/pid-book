@@ -212,7 +212,7 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	# 99.1% and 99.9%
 
 .. image:: ../../figures/pca/q2-across-packages.png
-	:alt: Cross-validated Q-squared from three implementations on the same LDPE data
+	:alt: Cross-validated Q-squared from two implementations on the same LDPE data
 	:scale: 55
 	:width: 800px
 	:align: center

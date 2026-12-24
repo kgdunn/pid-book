@@ -80,7 +80,7 @@ Illustrated as follows we see the misleading strategy that is regularly seen wit
 	:width: 750px
 	:align: center
 
-But the misleading strategy often used by engineers is to say that the model is valid as long as :math:`-5 \leq x_1 \leq +6` and :math:`-2 \leq x_2 \leq +1`. If the engineer wants to use the model at the points marked with \*, the results will be uncertain, even though those marked points obey the given constraints. The problem is that the engineer has not taken the correlation between the variables into account. With PCR we would immediately detect this: the points marked as * would have large SPE values from the PCA step, indicating they are not consistent with the model.
+But the misleading strategy often used by engineers is to say that the model is valid as long as :math:`-5 \leq x_1 \leq +6` and :math:`-2 \leq x_2 \leq +3`. If the engineer wants to use the model at the point marked with a star, the results will be uncertain, even though that point obeys the given constraints. The problem is that the engineer has not taken the correlation between the variables into account. With PCR we would immediately detect this: the starred point would have a large SPE value from the PCA step, here a one-component model, indicating it is not consistent with the model.
 
 Here then is the procedure for **building** a principal component regression model.
 

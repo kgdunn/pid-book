@@ -416,12 +416,12 @@ and by frequency.
 	:alt: Clustered correlation heat map of the 27 distillation column variables
 
 	The 27 distillation column variables, with rows and columns reordered by hierarchical
-	clustering. The nine tray temperatures from ``Temp8`` through to ``Temp2`` form the dark red
+	clustering. The nine temperatures from ``Temp8`` through to ``Temp2`` form the dark red
 	core, correlated at :math:`0.65` and above with each other. ``VapourPressure`` sits with the
 	three ``InvTemp`` columns in a group of its own, correlated at :math:`0.87` and above
 	internally and between :math:`-0.65` and :math:`-0.998` against those nine temperatures: this
-	is the block of dark blue in the upper right. The five flow measurements from ``FlowC1`` to
-	``FlowC4`` are correlated at :math:`0.70` and above among themselves and more loosely with the
+	is the block of dark blue in the upper right. The five variables from ``FlowC1`` to
+	``FlowC4`` (three flows, with ``TempC9`` and ``Temp11``) are correlated at :math:`0.70` and above among themselves and more loosely with the
 	temperature core, reaching :math:`0.75` at most. ``Temp1``, ``TempC3`` and ``Temp4`` form a
 	small group correlated :math:`0.84` and above with each other but no more than :math:`0.14`
 	with anything else in the data set. ``FlowC2`` joins nothing: its strongest correlation
@@ -535,8 +535,9 @@ columns, the ``Time`` taken to finish and the ``Grade`` achieved.
 	:alt: Time taken against grade achieved, showing no relationship
 
 	Time taken against grade achieved for 80 students writing an open-book exam with no time
-	limit. Grades in the 70s and 90s appear at every finishing time, and the slowest finishers are
-	spread over the full range of grades.
+	limit. Grades in the 70s appear at every finishing time, grades in the 90s among both the
+	fastest and the slowest finishers, and the slowest finishers are spread over the full range of
+	grades.
 
 The scatter plot shows no visible pattern, and the correlation matrix agrees: :math:`r = -0.044`.
 Two things are worth noting from this example:

@@ -48,11 +48,13 @@ The following box plot is a graphical summary of these numbers.
 	:width: 900px
 	:alt: fake width
 
-A box plot is great for comparisons. In this figure we see how the thickness at position 1 is
-greater than at the other positions. Position 1 also shows high variability: its whiskers span a
-wide range and several points lie beyond them. This indicates that something about the saw blade at
-that position is not what it should be. The median is also not centered between the two quartiles
-for this box plot, when compared to the others.
+A box plot is great for comparisons. In this figure we see that the box for position 1 sits
+slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while
+positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is expected
+from 100 normally distributed values. Differences like these between positions are a reason to
+examine the saw blade at each position. The median for position 1 is also not centered between the
+two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and 25 mils below
+the 3rd.
 
 Some variations for the box plot are possible:
 

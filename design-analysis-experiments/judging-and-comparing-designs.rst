@@ -119,7 +119,8 @@ them in order. The prediction variance of the three-run quadratic design is a cl
 .. figure:: ../figures/doe/prediction-variance-extrapolation.png
     :align: center
     :width: 750px
-    :alt: prediction-variance-extrapolation.py
+    :source: doe/prediction-variance-extrapolation.py
+    :alt: Prediction variance against x for the three-run quadratic design: equal to the noise variance at the three design points, lower between them, and rising steeply outside the design region, which is shaded
 
     Prediction variance for the three-run quadratic design. It equals :math:`\sigma^2` at the three
     design points, dips to :math:`0.625\,\sigma^2` midway between them, and climbs steeply once
@@ -470,7 +471,8 @@ helper from the previous section:
 .. figure:: ../figures/doe/fds-plot-dsd-vs-omars.png
     :align: center
     :width: 750px
-    :alt: fds-plot-dsd-vs-omars.py
+    :source: doe/fds-plot-dsd-vs-omars.py
+    :alt: Scaled prediction variance against the fraction of design space for a nine-run definitive screening design and a thirteen-run OMARS design; the two curves cross near a fraction of 0.73
 
     FDS plot for a nine-run definitive screening design and a thirteen-run OMARS design,
     both in four factors on the main-effects-plus-quadratic model. The SPV multiplies each

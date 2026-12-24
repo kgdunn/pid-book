@@ -165,7 +165,8 @@ the :ref:`next sections <DOE-omars-designs>`:
     :alt: dsd-run-matrix.py
 
     The run matrix of a six-factor definitive screening design (13 runs), shown in construction
-    order. The top block is a conference matrix :math:`\mathbf{C}`; the middle block is its
+    order. The top block is a conference matrix :math:`\mathbf{C}` with its rows reordered, so
+    its zeros do not fall on the diagonal; the middle block is its
     sign-flipped copy :math:`-\mathbf{C}`; the final row is the centre run. Colours are the
     coded levels :math:`-1` (blue), :math:`0` (grey), and :math:`+1` (vermillion), using the
     colourblind-safe Okabe-Ito palette.

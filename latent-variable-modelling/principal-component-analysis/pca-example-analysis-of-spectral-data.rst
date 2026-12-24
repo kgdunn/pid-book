@@ -68,6 +68,7 @@ The code for the above plots is:
 	import pandas as pd
 	from plotly.subplots import make_subplots
 	from process_improve.multivariate import PCA, MCUVScaler
+	from process_improve.multivariate.methods import spe_calculation
 
 	file = "https://openmv.net/file/tablet-spectra.csv"
 	spectra = pd.read_csv(file, header=None, index_col=0)
@@ -81,7 +82,7 @@ The code for the above plots is:
 	# SPE values directly, both indexed by component.
 	# r2_per_variable_ is K-by-A; spe_ is N-by-A.
 	wavelengths = np.arange(600, 1900, 2)
-	colors = {1: "darkgreen", 2: "black", 3: "blue"}
+	colors = {1: "#009E73", 2: "#0072B2", 3: "#D55E00"}  # green, blue, vermillion
 	widths = {1: 2, 2: 4, 3: 6}
 
 	r2_fig = go.Figure()
@@ -90,12 +91,12 @@ The code for the above plots is:
 	        x=wavelengths,
 	        y=model_pca.r2_per_variable_[a],
 	        mode="lines",
-	        name=f"R^2: component {a}",
+	        name=f"Cumulative R^2 after {a} component" + ("s" if a > 1 else ""),
 	        line=dict(color=colors[a], width=widths[a]),
 	    ))
 	r2_fig.update_layout(
 	    xaxis_title_text="Wavelengths",
-	    yaxis_title_text="R^2 per component (wavelength)",
+	    yaxis_title_text="R^2 per wavelength",
 	    yaxis=dict(range=[0, 1]),
 	)
 	r2_fig.show()
@@ -120,6 +121,10 @@ The code for the above plots is:
 	                   showlegend=False),
 	        row=k, col=1,
 	    )
+	    # The 95% limit for the SPE values at this number of components.
+	    limit = float(spe_calculation(model_pca.spe_[a], conf_level=0.95))
+	    spe_fig.add_hline(y=limit, line_dash="dash", row=k, col=1,
+	                      annotation_text=f"95% limit = {limit:.1f}")
 	spe_fig.update_xaxes(title_text="Tablet number",
 	                     row=3, col=1)
 	spe_fig.show()

@@ -46,7 +46,7 @@ Most engineering systems have limits of performance, either by design or from a 
 
 .. _kg-lost-orthogonality:
 
-A simple bioreactor example for 2 factors is shown: at high temperatures and high substrate concentrations we risk activating a different, undesirable side-reaction. The shaded region represents the constraint where we may not operate. We could for example replace the :math:`(T_{+}, C_{+})` experiment with two others, and then analyze these 5 runs using least squares.
+A simple reactor example for 2 factors is shown: at high temperatures and high substrate concentrations we risk activating a different, undesirable side-reaction. The shaded region represents the constraint where we may not operate. We could for example replace the :math:`(T_{+}, C_{+})` experiment with two others, and then analyze these 5 runs using least squares.
 
 .. image:: ../figures/doe/two-factors-with-constraint.png
 	:align: right

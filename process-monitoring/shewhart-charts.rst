@@ -27,7 +27,7 @@ Define the variable of interest as :math:`x`, and assume that we have samples of
 	:align: left
 	:scale: 50
 	:width: 800px
-	:alt: fake width
+	:alt: A sequence of raw values split into consecutive subgroups of five, with one average calculated per subgroup
 
 So by taking :index:`subgroups <single: subgroups (monitoring charts)>` of size :math:`n` values, we now have for each subgroup a newly calculated variable, :math:`\overline{x}` and we will define a shorthand symbol for its standard deviation: :math:`\sigma_{\overline{X}} = \sigma/\sqrt{n}`. That expression assumes the :math:`n` values within a subgroup are independent of each other; the list of :ref:`mistakes to avoid <monitoring_mistakes_to_avoid>` describes what happens to the limits when they are not. Writing a :math:`z`-value for :math:`\overline{x}`, and its associated confidence interval for :math:`\mu` is now easy after studying :ref:`the section on confidence intervals<univariate_confidence_intervals>`:
 
@@ -68,12 +68,13 @@ The following illustration should help connect the concepts: the raw data's dist
 	fig.add_trace(go.Scatter(x=x, y=norm.pdf(x, raw_mean, raw_sd),
 	                         name="raw data, x"))
 	fig.add_trace(go.Scatter(x=x, y=norm.pdf(x, raw_mean, sub_sd),
-	                         name="subgroup average (n=5)"))
+	                         name="subgroup average (n=5)", line_width=4))
 	fig.update_layout(xaxis_title="x", yaxis_title="Probability density")
 	fig.show()
 
 .. image:: ../figures/monitoring/explain-shewhart.png
-	:alt:	../figures/monitoring/shewhart_capability_figures.py
+	:source: monitoring/shewhart_capability_figures.py
+	:alt: Two normal curves centred at 6: a wide one for the raw data and a much narrower one for the averages of subgroups of five
 	:scale: 70
 	:width: 750px
 	:align: right
@@ -312,7 +313,7 @@ To quantify the probability :math:`\beta`, recall that a Shewhart chart is for m
 	:width: 800px
 	:align: center
 	:scale: 70
-	:alt: fake width
+	:alt: The distribution of subgroup averages before and after a shift in the mean; the part of the shifted distribution that still lies between the control limits is shaded as the type II error
 
 .. _monitoring_sluggish_shewhart_chart:
 
