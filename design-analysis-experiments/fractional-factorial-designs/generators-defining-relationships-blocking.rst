@@ -22,7 +22,7 @@ This is called the *generating relation* for the design. Here are some rules whe
 	A factor multiplied by itself is the identity, or intercept column: **A** :math:`\times` **A = I**, **B** :math:`\times` **B = I**, etc. Think about that: if you look at the previous designs we have written out, this makes sense. Any column multiplied by itself is equal to a column of ones.
 * 	A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\times` **I = D**
 *	The intercept **I** is simply a column of ones, which is what the intercept column is. And for emphasis: **I** :math:`\times` **I = I**.
-*	You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic equation, we can multiply both sides by **D** to get **D** :math:`\times` **D** = **ABC** :math:`\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result it to substitute the generating relationship in twice: **ABC** :math:`\times` **D** =  **ABC** :math:`\times` **ABC = AABBCC = I I I = I = ABCD**.
+*	You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic equation, we can multiply both sides by **D** to get **D** :math:`\times` **D** = **ABC** :math:`\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result is to substitute the generating relationship for **D**: **ABC** :math:`\times` **D** =  **ABC** :math:`\times` **ABC = AABBCC = I I I = I = ABCD**.
 
 .. index::
 	pair: generating relationship; experiments

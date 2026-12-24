@@ -265,8 +265,8 @@ lower average coefficient variance), when :math:`E` is **larger** (a bigger smal
 means the worst-estimated direction is better pinned down), and when :math:`G` and :math:`I` are
 **smaller** (lower worst-case and lower average prediction variance). The arrow at the head of each
 column marks that direction of improvement: :math:`\uparrow` where larger is better and
-:math:`\downarrow` where smaller is better. "Better" points a different way in each column, which is
-precisely why no single design is best in every column.
+:math:`\downarrow` where smaller is better. The criteria measure different things, which is
+why no single design is best in every column.
 
 Now read the rows, and notice the run-count effect first. Going from the base design to the same
 design with every run repeated, *every* criterion improves: :math:`D` jumps by a factor of
@@ -641,8 +641,8 @@ raises a flag past 5, and a serious one past 10.
 The link to :math:`r` is direct: if a term were correlated with just one other term at level
 :math:`r`, its VIF would be :math:`1/(1 - r^2)`. The VIF generalizes this to the joint effect of
 every other term, and is computed on whichever model you actually intend to fit. The quadratic
-columns :math:`x_i^2` have a nonzero mean, but because each column is centered when the factor is
-formed (the corrected sum of squares :math:`S_{jj}` above reflects the same centering), that mean
+columns :math:`x_i^2` have a nonzero mean, but because the regression that defines :math:`R_j^2` includes an intercept, which centres each
+column (the corrected sum of squares :math:`S_{jj}` above reflects the same centring), that mean
 does not by itself inflate the VIF; only genuine correlation with the other fitted terms does.
 
 In the comparison table below, both summaries are reported for the main-effects-and-quadratic

@@ -9,7 +9,7 @@ Mixture experiments
 	pair: mixture experiment; experiments
 	single: simplex (mixture design)
 	single: ternary plot
-	single: Scheffe model
+	single: Scheffé model
 
 .. _kg-mixture-design:
 
@@ -76,17 +76,18 @@ A pure quadratic :math:`x_i^2` is thus a linear combination of the ingredient's 
 and its cross-products with the other ingredients. Once the linear and two-factor terms are in
 the model, the pure quadratics add nothing and must be left out.
 
-*No process-variable main effects (when all their blends are present).* If a process variable
+*No process-variable main effects (when the process variable is crossed with every ingredient's
+linear term).* If a process variable
 :math:`z` (an ordinary factor such as temperature) is crossed with every ingredient, then
 :math:`z x_1 + z x_2 + \cdots + z x_q = z\,(x_1 + \cdots + x_q) = z`, so the main effect of
 :math:`z` is redundant with its interactions and is dropped.
 
-Scheffe models
+Scheffé models
 ~~~~~~~~~~~~~~~~
 
 .. _kg-scheffe-model:
 
-The standard models for a mixture response are the *Scheffe* models, which build in the removals
+The standard models for a mixture response are the *Scheffé* models, which build in the removals
 above. In :math:`q` ingredients, the first-order model is
 
 .. math::
@@ -112,7 +113,7 @@ of the two ingredients gives a response above the linear-blending value
 :math:`\beta_i x_i + \beta_j x_j` (synergistic blending), and a negative one a response below it (antagonistic blending). The
 departure is :math:`\beta_{ij} x_i x_j`, largest at the 50:50 blend, where it equals
 :math:`\beta_{ij}/4`. Whether a response above or below linear blending is wanted depends on the
-response. These readings hold in the Scheffe form: rewriting
+response. These readings hold in the Scheffé form: rewriting
 the model through the mixture constraint gives the same fitted surface with different coefficients.
 
 .. _kg-simplex-lattice-design:
@@ -120,7 +121,7 @@ the model through the mixture constraint gives the same fitted surface with diff
 .. _kg-simplex-centroid-design:
 
 The support points of these models sit at recognisable places on the simplex. A second-order
-Scheffe model in three ingredients has six terms (three linear, three blends), and its natural
+Scheffé model in three ingredients has six terms (three linear, three blends), and its natural
 runs are the three pure-component vertices and the three edge midpoints. These six runs are the
 :index:`simplex-lattice design` for a second-order model in three ingredients. The overall
 centroid is a common extra run, held back to check the fit. Adding it gives seven runs, the
@@ -151,7 +152,7 @@ centroid is a common extra run, held back to check the fit. Adding it gives seve
 	:width: 500px
 	:alt: mixture-scheffe-design.py
 
-	Support points of a second-order Scheffe model in three ingredients: the three pure-component
+	Support points of a second-order Scheffé model in three ingredients: the three pure-component
 	vertices and the three binary-blend edge midpoints, with the overall centroid as an optional
 	check run.
 
@@ -202,7 +203,7 @@ Mixture experiments with process variables
 
 In practice the ingredients are rarely the only factors of interest. Ordinary *process
 variables*, such as temperature or mixing speed, often matter too. Such a study is a
-*mixture-process variable* experiment, and its model is built by crossing a Scheffe model in the
+*mixture-process variable* experiment, and its model is built by crossing a Scheffé model in the
 ingredients with a response-surface model in the process variables. Following the removals above,
 the combined model has no intercept and no process-variable main effects.
 

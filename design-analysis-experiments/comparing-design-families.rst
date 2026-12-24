@@ -89,16 +89,16 @@ large family: the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-f
 that place their runs differently and so score differently on the metrics below, and the generator
 returns the one its A-optimality search settles on.
 
-Each design carries its textbook number of center runs rather than padding added to equalize the
+Each design carries its textbook number of centre runs rather than padding added to equalise the
 comparison: six for the Box-Behnken design (the canonical 46-run design is forty design runs plus
-six center runs) and six for the face-centred CCD, against one each for the definitive screening and
-OMARS designs. Those center runs set the pure-error degrees of freedom and steady the prediction
-variance near the center of the region. In practice one might add two or three further center runs
+six centre runs) and six for the face-centred CCD, against one each for the definitive screening and
+OMARS designs. Those centre runs set the pure-error degrees of freedom and steady the prediction
+variance near the centre of the region. In practice one might add two or three further centre runs
 for a firmer estimate of the noise; here each design is held to its textbook count. One consequence
-is worth keeping in view when reading the table: the six-versus-one difference in center runs is
-itself part of the contrast, not a controlled-for constant. The extra center replication lowers the
-larger designs' prediction variance near the center and adds residual degrees of freedom, so some of
-that advantage comes from the replication rather than from where the non-center points are placed.
+is worth keeping in view when reading the table: the six-versus-one difference in centre runs is
+itself part of the contrast, not a controlled-for constant. The extra centre replication lowers the
+larger designs' prediction variance near the centre and adds residual degrees of freedom, so some of
+that advantage comes from the replication rather than from where the non-centre points are placed.
 
 The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so
 the library scores exactly this model and not the full second-order one:
@@ -157,7 +157,7 @@ or more on main effects, and the Box-Behnken design, the largest at forty-six ru
 chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at :math:`0.53`.
 Power broadly rewards the larger designs, though not strictly in run order: on curvature the
 twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the practical reading,
-and exactly what an efficiency score that normalizes out the number of runs would have hidden.
+and exactly what an efficiency score that normalises out the number of runs would have hidden.
 
 One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is
 built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which
@@ -237,7 +237,7 @@ Quality metrics for the four designs
         - 8.97
         - 10.0
         - 5.19
-    *   - :math:`\uparrow` D-efficiency, per run (see note)
+    *   - :math:`\uparrow` D-efficiency, per run (explained below the table)
         - 30.5%
         - 28.0%
         - 40.1%
@@ -343,8 +343,9 @@ interactions, so any that are present bias the coefficients we keep, by the
 at zero on this model (:math:`|\mathbf{A}| = 0`): their quadratics are balanced against the
 omitted interactions, so a present interaction leaves the fitted coefficients untouched. The
 definitive screening and OMARS designs instead protect the main effects, whose alias is
-zero, but let a present interaction shift a quadratic by a large fraction of a unit, up to
-:math:`0.77` here for the OMARS design and :math:`1.09` for the definitive screening design.
+zero, but let a present interaction shift a quadratic by up to :math:`0.77` times the
+interaction's coefficient here for the OMARS design and :math:`1.09` times for the definitive
+screening design.
 Whether that matters is a question about the system rather than the design: it is the price of
 setting the interactions aside, and it is why a follow-up design is run once a screening study
 has flagged the active factors.
@@ -391,10 +392,10 @@ interactions across the columns:
     main-effect rows at zero and carry the bias on the quadratic rows, up to :math:`0.77` and
     :math:`1.09` respectively.
 
-The same entanglement is a correlation rather than a directed bias. The figure below shows the
+The same entanglement can also be shown as a correlation, which has no direction. The figure below shows the
 absolute correlation among the twenty model-effect columns, in three blocks separated by lines: the
 five main effects, the five quadratics, and the ten two-factor interactions the model leaves out.
-Pearson correlation centers each column, so the quadratics' positive mean does not inflate the
+Pearson correlation centres each column, so the quadratics' positive mean does not inflate the
 values:
 
 .. code-block:: python
@@ -520,7 +521,7 @@ on the two scales:
 
 Within either panel the rule from before still holds: a low and flat curve is what you want, and the
 right tail shows the worst case the sample found. The two panels differ only in how they put the
-designs on a common footing. The left panel is scaled, normalized by the number of runs, so it
+designs on a common footing. The left panel is scaled, normalised by the number of runs, so it
 compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the rest
 rather than far above them, and the lowest right tail belongs to the OMARS design. The table's
 :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just behind at
@@ -536,7 +537,7 @@ A checklist for choosing among designs
 
 Let the purpose of the experiment set the priorities.
 
-    *   **Screening** (which factors and effects matter): prioritize the power to detect a
+    *   **Screening** (which factors and effects matter): prioritise the power to detect a
         main effect, keep the correlations among any terms you might promote into the model
         low, and insist on a few residual degrees of freedom so that you can actually test
         significance. A saturated design with zero residual degrees of freedom fits its own
@@ -573,7 +574,7 @@ bias, and power from it.
 
 `Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison
 in the browser for other factors and models: it generates each design the factor count allows and
-reports the nine measures of :ref:`DOE-omars-metric-choice`, with FDS curves and correlation
+reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation
 colour maps.
 
 **Readings**

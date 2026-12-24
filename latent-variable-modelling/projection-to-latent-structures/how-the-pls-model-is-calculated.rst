@@ -59,7 +59,7 @@ Then we deflate. Deflation removes variability already explained from :math:`\ma
    **Step 1: Calculate a loadings vector for the X space**
       We calculate the loadings for the |X| space, called :math:`\mathbf{p}_a`, using the |X|-space scores: :math:`\mathbf{p}_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{X}'_a\mathbf{t}_a`. This loading vector contains the regression slope of every column in :math:`\mathbf{X}_a` onto the scores, :math:`\mathbf{t}_a`. In this regression the |x|-variable is the score vector, and the |y| variable is the column from :math:`\mathbf{X}_a`. If we want to use this regression model in the usual least squares way, we would need a score vector (our |x|-variable) and predict the column from :math:`\mathbf{X}_a` as our |y|-variable.
 
-      If this is your first time reading through the notes, you should probably skip ahead to the next step in deflation.
+      If this is your first time reading through this section, you should probably skip ahead to the next step in deflation.
 
       Because it is a regression, it means that if we have a vector of scores, :math:`\mathbf{t}_a`, in the future, we can predict each column in :math:`\mathbf{X}_a` using the corresponding slope coefficient in :math:`\mathbf{p}_a`. So for the :math:`k^\text{th}` column, our prediction of column :math:`\mathbf{X}_k` is the product of the slope coefficient, :math:`p_{k,a}`, and the score vector, :math:`\mathbf{t}_a`. Or, we can simply predict the entire matrix in one operation: :math:`\widehat{\mathbf{X}} = \mathbf{t}_a\mathbf{p}'_a`.
 
@@ -92,7 +92,7 @@ Then we deflate. Deflation removes variability already explained from :math:`\ma
 
       Notice how in both deflation steps we only use the scores, :math:`\mathbf{t}_a`, to deflate. The scores, :math:`\mathbf{u}_a`, are not used for the reason described above: when applying the PLS model to new data in the future, we won't have the actual |y|-values, which means we also don't know the :math:`\mathbf{u}_a` values.
 
-The algorithm repeats all over again using the deflated matrices for the subsequent iterations.
+The algorithm repeats all over again using the deflated matrices for the subsequent components.
 
 
 .. _LVM_PLS_W_and_R:
@@ -105,7 +105,7 @@ After reading about the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>` yo
 .. math::
 	\mathbf{t}_1 = \mathbf{X}_{a=1} \mathbf{w}_1 = \mathbf{X}_1 \mathbf{w}_1
 
-The problem comes once we deflate. The :math:`\mathbf{w}_2` vector is calculated from the deflated matrix :math:`\mathbf{X}_{a=2}`, so  interpreting these scores is a quite a bit harder.
+The problem comes once we deflate. The :math:`\mathbf{w}_2` vector is calculated from the deflated matrix :math:`\mathbf{X}_{a=2}`, so  interpreting these scores is quite a bit harder.
 
 .. math::
 

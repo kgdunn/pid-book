@@ -124,7 +124,7 @@ Several points are apparent in the box plot:
 * the spread (interquartile distance) when using the problem solving method is smaller
 * both box plots show a skew towards the lower grades (compare the distance from the median to each
   of the first and third quartiles)
-* we will use a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>` in a later chapter to judge whether this difference is statistically significant or not.
+* a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in a later chapter, is used to judge whether a difference between two groups such as these is statistically significant or not.
 
 
 **More readings**

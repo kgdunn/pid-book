@@ -7,7 +7,7 @@ So for predictive uses, a PLS model is very similar to :ref:`principal component
 
 *	It extracts these scores |T| even if there are missing values in |X|.
 
-*	We reduce, but don't remove, the severity of the assumption in MLR that the predictor's, |T| in this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|.
+*	We reduce, but don't remove, the severity of the assumption in MLR that the predictors, |T| in this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|.
 
 *	With MLR we require that :math:`N > K` (number of observations is greater than the number of variables), but with PCR this is reduced to :math:`N > A`, and since :math:`A \ll K` this requirement is often true, especially for spectral data sets.
 

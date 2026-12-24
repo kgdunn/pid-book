@@ -6,14 +6,14 @@ Interpreting the residuals
 	pair: residuals; principal component analysis
 	pair: R-squared; principal component analysis
 
-We consider three types of residuals: residuals within each row of |X|, called squared prediction errors (SPE); residuals for each column of |X|, called :math:`R^2_k` for each column, and finally residuals for the entire matrix |X|, usually just called :math:`R^2` for the model.
+We consider three summaries of the residuals: one for each row of |X|, called the squared prediction error (SPE); one for each column of |X|, called :math:`R^2_k`; and finally one for the entire matrix |X|, usually just called :math:`R^2` for the model.
 
 .. _LVM-interpreting-SPE-residuals:
 
-Residuals for each observation: the square prediction error
+Residuals for each observation: the squared prediction error
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We have already introduced the :ref:`squared prediction error geometrically <LVM_geometric_predictions>`. We showed in that section that the residual distance from the actual observation to the model plane is given by:
+We have already introduced the :ref:`squared prediction error geometrically <LVM_geometric_predictions>`. We showed in that section that the residual vector between the actual observation and the model plane is given by:
 
 .. math::
 	\mathbf{e}'_{i,A} &= \mathbf{x}'_i - \widehat{\mathbf{x}}'_{i,A} \\
@@ -74,7 +74,7 @@ Using the `raw data for this example <https://openmv.net/info/room-temperature>`
 	:width: 700px
 	:align: center
 
-Finally, the SPE value is a complete summary of the residual vector. As such, it is sometimes used to colour-code  score plots, as we mentioned back in the section on :ref:`score plots <LVM_interpreting_scores>`.  Another interesting way people sometimes display SPE is to plot a 3D data cloud, with :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete picture of the major dimensions in the model: the explained variation on-the-plane, given by :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and the residual distance off-the-plane, summarized by SPE.
+Finally, the SPE value summarizes the size of the residual vector in one number. As such, it is sometimes used to colour-code  score plots, as can be done with any third variable (see the section on :ref:`score plots <LVM_interpreting_scores>`).  Another interesting way people sometimes display SPE is to plot a 3D data cloud, with :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete picture of the major dimensions in the model: the explained variation on-the-plane, given by :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and the residual distance off-the-plane, summarized by SPE.
 
 .. _LVM_PCA_R2_values:
 

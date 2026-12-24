@@ -93,8 +93,8 @@ We frequently violate this assumption of independence in engineering application
 -	We need a highly reliable pressure release system. Manufacturer A sells a system that fails 1 in every 100 occasions, and manufacturer B sells a system that fails 3 times in every 1000 occasions. Given this information, answer the following:
 
 		-	The probability that system A fails: :math:`p(\text{A}_\text{fails}) = 1/100`
-		-	The probability that system B fails::math:`p(\text{B}_\text{fails}) = 3/1000`
-		-	The probability that both system A and fail at the same time: :math:`p(\text{both A and B fail}) = \frac{1}{100} \cdot \frac{3}{1000} = 3 \times 10^{-5}`, but only if system A and B are totally independent.
+		-	The probability that system B fails: :math:`p(\text{B}_\text{fails}) = 3/1000`
+		-	The probability that both system A and system B fail at the same time: :math:`p(\text{both A and B fail}) = \frac{1}{100} \cdot \frac{3}{1000} = 3 \times 10^{-5}`, but only if system A and B are totally independent.
 		-	For the previous question, what does it mean for system A to be totally independent of system B?
 
 				It means that the failure of system A tells us nothing about whether system B will fail: the two share no common cause of failure, such as the same fouling service, power supply, maintenance procedure or manufacturing defect.
@@ -437,9 +437,9 @@ This range is called a :index:`confidence interval`, and we study them :ref:`in 
 
 Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`.
 
-#.	An estimate of the population mean is given by :math:`\overline{x} = \displaystyle  \dfrac{1}{n}  \sum_i^{i=n}{x_i}\qquad\qquad` (we :ref:`saw this before <univariate_calculate_mean>`)
+#.	An estimate of the population mean is given by :math:`\overline{x} = \displaystyle  \dfrac{1}{n}  \sum_{i=1}^{n}{x_i}\qquad\qquad` (we :ref:`saw this before <univariate_calculate_mean>`)
 
-#.	The estimated population variance is :math:`s^2 =\displaystyle  \frac{1}{n-1}\sum_i^{i=n}{(x_i - \overline{x})^2}\qquad` (we also :ref:`saw this before <univariate_calculate_variance>`)
+#.	The estimated population variance is :math:`s^2 =\displaystyle  \frac{1}{n-1}\sum_{i=1}^{n}{(x_i - \overline{x})^2}\qquad` (we also :ref:`saw this before <univariate_calculate_variance>`)
 
 #.	This is new: the estimated mean, :math:`\overline{x}`, is a value that is also normally distributed with mean of :math:`\mu` and variance of :math:`\sigma^2/n`. This requires the :math:`x_i` values to be independent of each other. The result is exact when the :math:`x_i` come from a normal distribution, and an approximation that improves as :math:`n` increases when they do not.
 

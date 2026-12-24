@@ -16,4 +16,4 @@ You can simulate uniformly distributed random numbers in most software packages.
 	.. literalinclude:: /univariate-review/gists/uniform-distribution-example.py
 		:language: python
 
-A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when there is equal probability of every measurement occurring within a given lower- and upper-bound. This sort of phenomena is not often found in practice. Usually, continuous measurements follow some other distribution, of which we will discuss the normal and :math:`t`-distribution next.
+A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when there is equal probability of every measurement occurring within a given lower- and upper-bound. This sort of phenomenon is not often found in practice. Usually, continuous measurements follow some other distribution, of which we will discuss the normal and :math:`t`-distribution next.

@@ -205,7 +205,7 @@ If you suspect that there may be lack of independence, use plots of the residual
 	:scale: 70
 	:alt: Residuals plotted in time order showing unmodelled dynamics
 
-One way around the autocorrelation is to subsample - use only every :math:`k^\text{th}` sample, where :math:`k` is a certain number of gaps between the points. How do we know how many gaps to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
+One way around the autocorrelation is to subsample - keep one sample and skip the next :math:`k`, where :math:`k` is the gap between the points that are kept. How do we know how large a gap to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ of the residuals to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
 
 Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the first case you would have to leave at least 16 samples between each sub-sample, while the second and third cases require a gap of 1 sample, i.e. use only every second data point. The number of significant lags is a lower bound on the gap. The significance band narrows as more observations are used, so a longer series from the same process shows more significant lags; the aim is a gap at which the autocorrelation is close to zero.
 
@@ -374,7 +374,7 @@ How can we detect when the linear model is not sufficient anymore?  While a q-q 
 	-	the predicted values of |y| (on the x-axis) against the residuals (y-axis)
 	-	the |x| values against the residuals (y-axis)
 
-Here we show both plots for the example just prior (where we used a linear model for a smaller sub-region). The last two plots look the same, because the predicted :math:`\hat{\mathrm{y}}` values, :math:`\hat{\mathrm{y}} = b_0 + b_1 x_1`; in other words, just a linear transformation of the |x| values.
+Here we show both plots for the example just prior (where we used a linear model for a smaller sub-region). The last two plots look the same, because the predicted :math:`\hat{\mathrm{y}}` values, :math:`\hat{\mathrm{y}} = b_0 + b_1 x`, are just a linear transformation of the |x| values.
 
 	.. image:: ../figures/least-squares/nonlinear-detection.png
 		:align: left

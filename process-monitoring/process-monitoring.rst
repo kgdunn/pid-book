@@ -52,7 +52,7 @@ We point out in the :ref:`next section <monitoring_is_not_feedback_control>` tha
 What we will cover
 ~~~~~~~~~~~~~~~~~~~~
 
-We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM charts and (exponentially weighted moving average) charts. The EWMA chart has an adjustable parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights past observations almost equally, as a CUSUM chart does. A combination of both is possible by setting this parameter on a sliding scale.
+We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM charts and EWMA (exponentially weighted moving average) charts. The EWMA chart has an adjustable parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights past observations almost equally, as a CUSUM chart does. A combination of both is possible by setting this parameter on a sliding scale.
 
 Concepts
 ~~~~~~~~~~~~~~~
@@ -62,7 +62,7 @@ Concepts and acronyms that you must be familiar with by the end of this section:
 	*	Shewhart chart, CUSUM chart and EWMA chart
 	*	Phase 1 and phase 2 when building a monitoring system
 	*	False alarms
-	*	Type 1 and type 2 errors
+	*	Type I and type II errors
 	*	LCL and UCL
 	*	Target
 	*	C\ :sub:`p` and |Cpk|

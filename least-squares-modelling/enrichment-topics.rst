@@ -42,7 +42,7 @@ For bivariate cases, the nonparametric model is often called a :index:`scatterpl
 
 -	collect the :math:`x`- and :math:`y`-values inside this window
 
--	calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that peak at the center of the window and declines towards the edges,
+-	calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that peak at the center of the window and decline towards the edges,
 
 -	record that fitted :math:`y`-value against the window's center (:math:`x`-value)
 
@@ -58,7 +58,7 @@ Robust least squares models
 
 .. index:: robust least squares
 
-Outliers are often the most interesting observations and are usually the points from which we learn the most about the system. A manual step where we review the :index:`outliers <pair: outliers; least squares>` and their influence should always done for any important model. For example, inspection of the residual plots as described in the preceding sections.
+Outliers are often the most interesting observations and are usually the points from which we learn the most about the system. A manual step where we review the :index:`outliers <pair: outliers; least squares>` and their influence should always be done for any important model, for example by inspecting the residual plots described in the preceding sections.
 
 However, the ability to build a linear model that is not heavily influenced by outliers might be of interest in certain cases.
 
@@ -229,7 +229,7 @@ For completeness the confidence interval at the 95% level for :math:`\beta_1` is
 
 This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional insight when making our interpretation of :math:`b_1`.
 
-By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as exercise for interested readers. The above example was inspired from an example in `ASA Statistics Computing and Graphics <https://stat-computing.org/newsletter/>`_, **13** (1), 2002. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
+By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as an exercise for interested readers. The above example was inspired by an example in `ASA Statistics Computing and Graphics <https://stat-computing.org/newsletter/>`_, **13** (1), 2002. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
 
 .. Give example source code for bootstrapping.
 
