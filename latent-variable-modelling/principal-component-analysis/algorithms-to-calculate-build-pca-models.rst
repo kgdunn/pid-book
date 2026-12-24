@@ -91,7 +91,7 @@ Matrices :math:`\mathbf{U}` and :math:`\mathbf{V}` are orthonormal (each column 
 .. math::
 	\mathbf{X} = \mathbf{T}  \mathbf{P}'
 
-where matrix :math:`\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix |X| allows us to get the PCA model by setting :math:`\mathbf{P} = \mathbf{V}`, and :math:`\mathbf{T} = \mathbf{U} \mathbf{\Sigma}`. The diagonal terms in :math:`\mathbf{\Sigma}` are related to the variances of each principal component and can be plotted as a scree plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`.
+where matrix :math:`\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix |X| allows us to get the PCA model by setting :math:`\mathbf{P} = \mathbf{V}`, and :math:`\mathbf{T} = \mathbf{U} \mathbf{\Sigma}`. The squares of the diagonal terms in :math:`\mathbf{\Sigma}` are the eigenvalues, and so give the variance of each principal component: :math:`\sigma_a^2 = \lambda_a = \mathbf{t}'_a\mathbf{t}_a = (N-1)\,s_a^2`, where :math:`s_a^2` is the variance of the :math:`a^\text{th}` score. They can be plotted as a scree plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`.
 
 Like the eigenvalue method, a full SVD calculates all principal components possible, :math:`A=\min(N-1, K)` for mean-centered data (truncated variants return only the first few), and also cannot handle missing data by default.
 
@@ -167,7 +167,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 
 The final reason for outlining the NIPALS algorithm is to show one way in which missing data can be handled. All that step 2 and step 4 are doing is a series of regressions. Let's take step 2 to illustrate, but the same idea holds for step 4. In step 2, we were regressing columns from |X| onto the score :math:`\mathbf{t}_a`. We can visualize this for a hypothetical system below
 
-There are 3 missing observations (open circles), but despite this, the regression's slope can still be adequately determined. The slope is unlikely to change by very much if we did have the missing values. In practice though we have no idea where these open circles would fall, but the principle is the same: we calculate the slope coefficient just ignoring any missing entries.
+There are 3 missing observations (open circles), but despite this, the regression's slope can still be adequately determined. The slope is unlikely to change by very much if we did have the missing values. In practice though we have no idea where these open circles would fall, but the principle is the same: we calculate the slope coefficient just ignoring any missing entries. Both sums in the slope then run over the observed entries only, :math:`p_{k,a} = \sum_{i\,\in\,\text{obs}}{t_{i,a}\,x_{i,k}} \,\big/\, \sum_{i\,\in\,\text{obs}}{t_{i,a}^2}`, and likewise for the score in step 4. This works when a modest fraction of the entries is missing, and missing at random; the loadings and the scores are then no longer exactly orthogonal.
 
 .. image:: ../../figures/pca/NIPALS-with-missing-values.png
 	:alt:	../../figures/pca/NIPALS-with-missing-values.svg

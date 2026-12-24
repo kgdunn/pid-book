@@ -11,7 +11,7 @@ Once we have fitted the |b0| and |b1| terms using the data and the equations fro
 
 #.	We will also take a look at the interpretation of the software output.
 
-In order to perform the second part we need to make a few assumptions about the data, and if the data follow those assumptions, then we can derive confidence intervals for the model parameters.
+For the second and third parts, and for the p-value attached to the F-statistic in the first, we need to make a few assumptions about the data, and if the data follow those assumptions, then we can derive confidence intervals for the model parameters and prediction intervals for the :math:`y`-variable.
 
 The variance breakdown
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -42,6 +42,8 @@ Using the accompanying figure, we see that geometrically, at any fixed value of 
 		\text{Sum and simplify:}      & \sum{(y_i - \overline{\mathrm{y}})^2} &=& \sum{(\hat{y}_i - \overline{\mathrm{y}})^2} + \sum{(y_i - \hat{y}_i)^2} \\
 		                              & \text{Total sum of squares (TSS)} &=& \text{Regression SS (RegSS)} + \text{Residual SS (RSS)}
 	\end{array}
+
+In the last step the cross term sums to zero, because :math:`\sum_i{(\hat{y}_i e_i)} = 0` and :math:`\sum_i{e_i} = 0` for a least squares model with an intercept.
 
 .. image:: ../figures/least-squares/ANOVA-graphically.png
 	:width: 900px
@@ -609,7 +611,9 @@ So we can write:
 
 where :math:`j` is an index for all data points used to build the least squares model.
 
-Two rules take us from the expectation line to the variance line. First, a constant multiplying a random variable comes out of the variance as its square, :math:`\mathcal{V}\{m_i y_i\} = m_i^2 \mathcal{V}\{y_i\}`, in the same way that :math:`\mathcal{E}\{m_i y_i\} = m_i \mathcal{E}\{y_i\}` for the expectation. Second, the variance of a sum equals the sum of the individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is, when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one another, ensures this. The cross-covariance terms are then zero, so no products between different :math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, those cross terms would not vanish and this step would not hold.
+The expectation line evaluates to :math:`\mathcal{E}\{b_1\} = \sum_i m_i\left(\beta_0 + \beta_1 x_i\right) = \beta_1`, because :math:`\sum_i m_i = 0` and :math:`\sum_i m_i x_i = 1`. So :math:`b_1` is an unbiased estimate of :math:`\beta_1` when the linear model is correct and the errors have zero mean (assumptions 1 and 3).
+
+Two rules take us from the first line to the variance line. First, a constant multiplying a random variable comes out of the variance as its square, :math:`\mathcal{V}\{m_i y_i\} = m_i^2 \mathcal{V}\{y_i\}`, in the same way that :math:`\mathcal{E}\{m_i y_i\} = m_i \mathcal{E}\{y_i\}` for the expectation. Second, the variance of a sum equals the sum of the individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is, when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one another, ensures this. The cross-covariance terms are then zero, so no products between different :math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, those cross terms would not vanish and this step would not hold.
 
 The last two lines use assumption 2, the constant error variance: every :math:`\mathcal{V}\{y_i\}` has the same value, so it factors out of the sum to leave :math:`\mathcal{V}\{b_1\} = \mathcal{V}\{y_i\} \sum_i m_i^2`. The remaining sum collapses because :math:`\sum_i m_i^2 = \dfrac{\sum_i (x_i - \overline{\mathrm{x}})^2}{\left(\sum_j (x_j - \overline{\mathrm{x}})^2\right)^2} = \dfrac{1}{\sum_j (x_j - \overline{\mathrm{x}})^2}`.
 
@@ -823,7 +827,7 @@ You may read the reference texts for the interesting derivation of this variance
 
 :math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\} = S_E^2\left(1 + \dfrac{1}{n} + \dfrac{(x_* - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)`, where :math:`j` is the index for all points used to build the least squares model.
 
-We may construct a prediction interval in the standard manner. The quantity being bracketed is the new observation itself, :math:`y_\text{new}`: the difference :math:`y_\text{new} - \hat{y}_*` is normally distributed with mean zero and the variance :math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\}` given above. We will use an estimate of this variance since we do not know the population variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at a given degree of confidence, e.g. 95%.
+We may construct a prediction interval in the standard manner. The quantity being bracketed is the new observation itself, :math:`y_\text{new}`: the difference :math:`y_\text{new} - \hat{y}_*` is normally distributed with mean zero and the variance :math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\}` given above. This holds when the new observation follows the same model as the data used to build it, with an independent error of the same variance, and when the errors are normally distributed; the prediction interval contains one raw error, so it is more sensitive to non-normal errors than the intervals for the coefficients, which average over all :math:`n` observations. We will use an estimate of this variance since we do not know the population variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at a given degree of confidence, e.g. 95%.
 
 .. math::
 
@@ -908,7 +912,7 @@ Make sure you can calculate the following values using the equations developed s
 	- The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
 	- You can construct the confidence interval for :math:`\beta_0` or :math:`\beta_1` from the estimate, its reported standard error and the critical value :math:`c_t` of the :math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
 	- The :math:`R^2 = 0.6665` value.
-	- The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA table <LS-ANOVA-table>`: :math:`F_0 = \dfrac{\text{RegSS}/(k-1)}{\text{RSS}/(n-k)}` on :math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside.
+	- The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA table <LS-ANOVA-table>`: :math:`F_0 = \dfrac{\text{RegSS}/(k-1)}{\text{RSS}/(n-k)}` on :math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside. That p-value tests the hypothesis that all the slope coefficients are zero. With one :math:`x`-variable this is the same test as the one on |b1|: :math:`F_0 = 4.24146^2 = 17.99`, with the same p-value of 0.00217.
 	- Be able to calculate the residuals: :math:`e_i = y_i - \hat{y}_i = y_i - b_0 - b_1 x_i`. We expect the median of the residuals to be around 0, and the rest of the summary of the residuals gives a feeling for how far the residuals range about zero.
 
 Using ``statsmodels``, you can run the following code:

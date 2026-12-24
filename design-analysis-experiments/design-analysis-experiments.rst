@@ -352,3 +352,5 @@ Experiments often have both numeric and categorical factors.
 .. _kg-run:
 
 When we perform an experiment, we call it a run. If we perform eight experiments, we can say "there are eight runs" in the set of experiments.
+
+A *level* is one of the values, or categories, at which a factor is set in the experiment: a two-level factor is run at two values or two categories. An *effect* is the change in the outcome when a factor is moved from one of its levels to the other.

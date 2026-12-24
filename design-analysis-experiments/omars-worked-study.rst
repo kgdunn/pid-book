@@ -115,7 +115,9 @@ what it needs and reuses variables from the blocks before it, so paste them in o
 
 Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of
 0.2308 g/L, a coefficient of variation of 3.1%. That is the noise every effect below is
-measured against. The response is analysed as log titer, because the kinetics are
+measured against. It is measured at the current recipe only: the least squares fits below, and the
+power calculation that closes this section, take it to be the same at every setting in the region.
+The response is analysed as log titer, because the kinetics are
 multiplicative: a change that scales titer by a fixed fraction becomes a fixed difference on the
 log scale.
 

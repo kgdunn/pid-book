@@ -39,7 +39,7 @@ This shows that each observation (row in |X|) can be split and interpreted in tw
 	:width: 900px
 	:align: center
 
-An observation in |X| that has :math:`\text{SPE}_i = 0` is exactly on the plane and follows the model structure exactly; this is the smallest SPE value possible. For a given data set we have a distribution of SPE values. We can calculate a confidence limit below which we expect to find a certain fraction of the data, e.g. a 95% confidence limit. We won't go into how this limit is derived, suffice to say that most software packages will compute it and show it.
+An observation in |X| that has :math:`\text{SPE}_i = 0` is exactly on the plane and follows the model structure exactly; this is the smallest SPE value possible. For a given data set we have a distribution of SPE values. We can calculate a limit below which we expect to find a certain fraction of the data, e.g. a 95% limit. The squared SPE values are approximately distributed as :math:`g\,\chi^2_h`, a chi-squared distribution with :math:`h` degrees of freedom scaled by :math:`g`, where :math:`g = v/(2m)` and :math:`h = 2m^2/v` are found from the mean :math:`m` and the variance :math:`v` of the squared SPE values of the model-building data. The 95% limit for SPE is the square root of the 95th percentile of that distribution; the ``spe_limit`` method of a fitted model in ``process_improve`` returns it.
 
 The most convenient way to visualize these SPE values is as a sequence plot, or a line plot, where the :math:`y`-axis has a lower limit of 0.0, and the 95% and/or 99% SPE limit is also shown. Remember that we would expect 5 out of 100 points to naturally fall above the 95% limit.
 

@@ -124,7 +124,12 @@ Scheffe model in three ingredients has six terms (three linear, three blends), a
 runs are the three pure-component vertices and the three edge midpoints. These six runs are the
 :index:`simplex-lattice design` for a second-order model in three ingredients. The overall
 centroid is a common extra run, held back to check the fit. Adding it gives seven runs, the
-:index:`simplex-centroid design` in three ingredients.
+:index:`simplex-centroid design` in three ingredients. In general, a :math:`\{q, m\}`
+simplex-lattice design takes every blend of :math:`q` ingredients whose proportions are multiples
+of :math:`1/m`, which is :math:`(q+m-1)!/(m!\,(q-1)!)` runs, and a simplex-centroid design takes
+the :math:`2^q - 1` blends of one, two, and so on up to all :math:`q` ingredients in equal
+proportions. For three ingredients the seven runs of the simplex-centroid design are also the
+support of the seven-term special-cubic model, whose :math:`\beta_{123}` needs the centroid.
 
 .. code-block:: python
 
@@ -167,7 +172,9 @@ three ingredients :math:`a_1, a_2, a_3` obey :math:`0.2 \le a_1 \le 0.8`,
 :math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. Each lower bound removes a strip
 along the edge opposite that ingredient's vertex. The region that remains is still a simplex, a
 smaller triangle of the same shape and orientation as the original, here with vertices
-:math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)` and :math:`(0.2, 0.2, 0.6)`. The same kind of design is then optimal for the constrained region as for the full
+:math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)` and :math:`(0.2, 0.2, 0.6)`. The upper bounds
+quoted here are the values the lower bounds imply, :math:`U_i = L_i + 1 - \sum_j L_j`, so they
+remove nothing further. The same kind of design is then optimal for the constrained region as for the full
 one, once we work in *pseudocomponents*:
 
 .. math::
@@ -177,7 +184,10 @@ one, once we work in *pseudocomponents*:
 where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponents lie between
 zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 1` does not mean a pure
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
-and :math:`a_3 = 0.0`.
+and :math:`a_3 = 0.0`. An upper bound tighter than the implied one, or a constraint on several
+ingredients together, leaves a region that is not a simplex; its design is then built from the
+extreme vertices of the region (Piepel, 1988, in the readings below) or by an optimal-design
+algorithm.
 
 .. _kg-ex-fruit-punch:
 

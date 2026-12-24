@@ -24,7 +24,7 @@ Summary so far
 
 -	.. _kg-robustness:
 
-	A small or zero effect from an :math:`x` variable to the :math:`y` response variable implies the :math:`y` is insensitive to that :math:`x`. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
+	A small or zero main effect from an :math:`x` variable that is also in no important interaction implies the :math:`y` response variable is insensitive to that :math:`x`, over the range that was studied. This is desirable in some situations. It means we can adjust that :math:`x` without affecting :math:`y`, sometimes stated as "the :math:`y` is robust to changes in :math:`x`".
 
 Example: analysis of systems with 4 factors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

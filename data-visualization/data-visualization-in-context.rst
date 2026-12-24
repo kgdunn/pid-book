@@ -46,7 +46,6 @@ References and readings
 	single: Tufte, Edward
 	single: Few, Stephen
 	single: Cleveland, William
-	single: chartjunk
 
 #. Edward Tufte, *Envisioning Information*, Graphics Press, 1990. (10th printing in 2005)
 #. Edward Tufte, `The Visual Display of Quantitative Information <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_, Graphics Press, 2001.

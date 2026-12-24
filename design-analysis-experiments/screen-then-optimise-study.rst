@@ -170,9 +170,10 @@ before anything is assumed about which effects are active.
 	print(np.abs(x.T @ second_order).max())   # 0.0
 
 The staged analysis tests the main effects first, against the fake-factor error estimate. It then
-pools the inactive main effects into that estimate and searches for second-order terms among the
-factors whose main effects are active. With strong heredity, a quadratic or interaction may enter
-only if the main effects of its factors are active. Both responses are analysed, since the second
+pools the inactive main effects into that estimate and searches for second-order terms. With
+strong heredity, the setting used here, that search is restricted to the factors whose main
+effects are active: a quadratic or interaction may enter only if the main effects of its factors
+are active. Both responses are analysed, since the second
 experiment has to model both.
 
 .. code-block:: python

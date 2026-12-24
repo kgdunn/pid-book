@@ -255,6 +255,7 @@ structure.
 	    f"= {avg_absolute_error_MLR_test:.3f}, "
 	    f"std. dev. = {std_error_MLR_test:.3f}"
 	)
+	# MLR testing-data average absolute error = 0.705, std. dev. = 1.137
 
 
 .. _LS_R2_never_decreases:
@@ -409,7 +410,7 @@ The :math:`\gamma` parameter, estimated by :math:`g`, is the difference in inter
 		\text{Radial impellers:} \qquad &\qquad y = b_0 + g
 	\end{array}
 
-Now if :math:`\beta_1 \neq 0`, then the horizontal lines in the above figure are tilted, but still parallel to each other. Nothing else is new here, other than the representation of the variable used for :math:`d_i`. The interpretation of its coefficient, :math:`g`, is the same as with any other least squares coefficient. In this particular example, had :math:`g = -5.5 \mu\text{g}`, it would indicate that the average decrease in yield is 5.5 :math:`\mu\text{g}` when using a radial impeller.
+Now if :math:`\beta_1 \neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are tilted, but still parallel to each other. They are parallel because the model assumes the same slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. Nothing else is new here, other than the representation of the variable used for :math:`d_i`. The interpretation of its coefficient, :math:`g`, is the same as with any other least squares coefficient. In this particular example, had :math:`g = -5.5 \mu\text{g}`, it would indicate that the average decrease in yield is 5.5 :math:`\mu\text{g}` when using a radial impeller.
 
 The rest of the analysis tools for least squares models can be used quite powerfully. For example, a 95% confidence interval for the impeller variable might have been:
 

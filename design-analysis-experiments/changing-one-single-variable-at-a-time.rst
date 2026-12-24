@@ -51,6 +51,8 @@ Our final operating point chosen is marked on the plot with a hexagon, at 330 K 
 
 The problem with this approach is that it leaves undiscovered values behind. Changing one single variable at a time leads you into thinking you've reached the optimum, when all you've done in fact is trap yourself at a suboptimal solution.
 
+The cause is that the two factors interact: the temperature that gives the best yield depends on the substrate concentration, so the ridge in the figure runs diagonally. Changing one factor with the other held fixed cannot show this; :ref:`interaction effects <DOE-two-level-factorials-interaction-effects>` are taken up with the factorial designs.
+
 .. _kg-order-dependence:
 
 Furthermore, notice that we would have got a completely different outcome had we decided to first change substrate concentration, :math:`S`, and then temperature, :math:`T`. We would have likely landed closer to the optimum. This is very unsatisfactory: we cannot use methods to optimize our processes that depend on the order of experiments!

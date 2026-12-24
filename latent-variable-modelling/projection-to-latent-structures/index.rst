@@ -13,7 +13,7 @@ Introduction to Projection to Latent Structures (PLS)
 	pair: response block; projection to latent structures (PLS)
 	single: multivariate calibration
 
-Projection to Latent Structures (PLS) is the first step we will take to extending latent variable methods to using more than one block of data. In the PLS method we divide our variables (columns) into two blocks: called |X| and |Y|.
+Projection to Latent Structures (PLS), also widely known as partial least squares, is the first step we will take to extending latent variable methods to using more than one block of data. In the PLS method we divide our variables (columns) into two blocks: called |X| and |Y|.
 
 To choose which variables go in each block, you may use the rule of thumb that says |X| takes the variables which are always available when using the model, while |Y| takes the variables that are *not always available*. Both |X| and |Y| must be available when building the model, but later, when using the model, only |X| is required. As you can guess, one of the major uses of PLS is for predicting variables in |Y| using variables in |X|, but this is not its only purpose as a model. It is a very good model for process understanding and troubleshooting.
 

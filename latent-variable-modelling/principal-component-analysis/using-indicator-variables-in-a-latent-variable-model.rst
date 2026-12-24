@@ -23,7 +23,7 @@ Using indicator variables in a latent variable model
 
 
 
-Indicator variables, also called dummy variables, are most often binary variables that indicate the presence or absence of a certain effect. For example, a variable that shows if reactor A or reactor B was used. Its value is either a 0 or a 1 in the data matrix |X|. It's valid to include these sort of variables in a principal component analysis model where they are used and interpreted as any other continuous variable.
+Indicator variables, also called dummy variables, are most often binary variables that indicate the presence or absence of a certain effect. For example, a variable that shows if reactor A or reactor B was used. Its value is either a 0 or a 1 in the data matrix |X|. A variable with more than two categories, such as three reactors, is entered as one 0/1 column per category: a single column that numbers the categories 1, 2, 3 would impose an order and an equal spacing on them. It's valid to include these sort of variables in a principal component analysis model where they are used and interpreted as any other continuous variable.
 
 Sometimes these variables are imported into the computer software, but *not used in the model*. They are only used in the display of results, where the indicator variable is shown in a different colour or with a different marker shape. We will see :ref:`an example of this for process troubleshooting <LVM_troubleshooting>`, to help isolate causes for poor yield from a process:
 

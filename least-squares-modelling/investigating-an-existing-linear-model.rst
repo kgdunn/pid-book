@@ -345,7 +345,7 @@ We saw earlier a case where a square-root transformation of the |y| variable mad
 
 	*	When :math:`p` goes from 1 and higher, say 1.5, 1.75, 2.0, *etc*, it compresses small values of :math:`x` and inflates larger values.
 
-	*	When :math:`p` goes down from 1, 0.5 (:math:`\sqrt{x}`), 0.25, -0.5, -1.0 (:math:`1/x`), -1.5, -2.0, *etc*, it compresses large values of :math:`x` and inflates smaller values.
+	*	When :math:`p` goes down from 1, 0.5 (:math:`\sqrt{x}`), 0.25, -0.5, -1.0 (:math:`1/x`), -1.5, -2.0, *etc*, it compresses large values of :math:`x` and inflates smaller values. These powers need positive values of :math:`x`. A negative :math:`p` also reverses the order of the values, so the largest :math:`x` becomes the smallest; using :math:`-x^p` keeps the order.
 
 	*	The case of :math:`\log(x)` approximates :math:`p=0` in terms of the severity of the transformation.
 
@@ -353,11 +353,13 @@ In other instances we may know from first-principles theory, or some other means
 
 	*	The logarithm of the vapour pressure of a liquid, :math:`P`, is linearly related to the reciprocal of the absolute temperature, :math:`1/T` with :math:`T` in kelvin (the Clausius-Clapeyron relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \leftarrow 1/T` and where :math:`y \leftarrow \log(P)`. The slope coefficient will have a different interpretation and a different set of units as compared to the case when predicting vapour pressure directly from temperature.
 
-	*	If :math:`y = p \times q^x`, then we can take logs and estimate this equivalent linear model: :math:`\log(y) = \log(p) + x \log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the slope coefficient will be an estimate of :math:`\log(q)`.
+	*	If :math:`y = p \times q^x`, then we can take logs and estimate this linear model: :math:`\log(y) = \log(p) + x \log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the slope coefficient will be an estimate of :math:`\log(q)`.
 
 	*	If :math:`y = \dfrac{1}{p+qx}`, then invert both sides and estimate the model :math:`y = b_0 + b_1 x` where :math:`b_0 \leftarrow p`, :math:`b_1 \leftarrow q` and :math:`y\leftarrow 1/y`.
 
 	*	There are plenty of other examples, some classic cases being the non-linear models that arise during reactor design and biological growth rate models. With some ingenuity (taking logs, inverting the equation), these can often be simplified into linear models.
+
+	*	These transformations also change the error term: the fit minimizes the squared error in :math:`\log(y)` or :math:`1/y`, not in :math:`y`. Check the residuals on the transformed scale for constant variance; if the error has constant variance on the original scale, the non-linear equation is fitted directly, as in the next point.
 
 	*	Some cases cannot be linearized and are best estimated by non-linear least squares methods. However, a make-shift approach which works quite well for simple cases is to perform a grid search. For example imagine the equation to fit is :math:`y = \beta_1\left(1-e^{-\beta_2 x} \right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of trial values :math:`\beta_1 = [10, 20, 30, 40, 50]` and :math:`\beta_2 = [0.0, 0.2, 0.4, 0.8]`. Build up a grid for each combination of :math:`\beta_1` and :math:`\beta_2` and calculate the sum of squares objective function for each point in the grid. By trial-and-error you can converge to an approximate value of :math:`\beta_1` and :math:`\beta_2` that best fit the data. You can then calculate :math:`S_E`. The confidence interval formulas for a linear model do not apply to :math:`\beta_1` and :math:`\beta_2`, but the grid points whose sum of squares is close to the minimum show roughly how well each parameter is determined.
 
