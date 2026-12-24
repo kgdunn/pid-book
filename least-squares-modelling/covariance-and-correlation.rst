@@ -30,7 +30,7 @@ The formal definition for covariance between any two variables is: [terminology 
 
 		\text{Cov}\left\{x, y\right\} = \mathcal{E}\left\{ (x - \mu_x) (y - \mu_y)\right\}
 
-where :math:`\mu_x = \mathcal{E}\left\{x\right\}` and :math:`\mu_y = \mathcal{E}\left\{y\right\}` are the population means. From :math:`N` pairs of data the covariance is estimated by putting the sample averages :math:`\mu_x` and :math:`\mu_y` in place of the population means, and an average over the :math:`N` pairs in place of the expectation.
+where :math:`\mu_x = \mathcal{E}\left\{x\right\}` and :math:`\mu_y = \mathcal{E}\left\{y\right\}` are the population means. From :math:`N` pairs of data the covariance is estimated by putting the sample averages :math:`\overline{x}` and :math:`\overline{y}` in place of the population means, and an average over the :math:`N` pairs in place of the expectation.
 
 Use this to calculate the covariance between temperature and pressure by breaking the problem into steps:
 
