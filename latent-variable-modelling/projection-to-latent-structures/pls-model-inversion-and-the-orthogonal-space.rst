@@ -20,7 +20,8 @@ section.
 
 The running example is the same :ref:`cheddar-cheese data <LVM-cheddar-cheese-example>` as before.
 Thirty cheeses were each measured for acetic acid, hydrogen sulfide and lactic acid, and given a taste
-score by a panel. The forward question was "what taste do these three measurements imply?" The
+score by a panel; the acetic acid and hydrogen sulfide columns hold the logarithm of the
+concentration. The forward question was "what taste do these three measurements imply?" The
 inversion question is "which three measurements would give me a taste I have chosen?"
 
 .. _LVM-PLS-cheese-scatterplot:
@@ -487,9 +488,9 @@ components it leaves a plane, and so on.
 Finally, it is worth asking what that direction means for the inputs, rather than in the scores.
 Multiplying the direction by the |X|-loadings maps it back to the three measurements, and a step of
 :math:`+1` moves acetic acid by :math:`+0.57`, hydrogen sulfide by :math:`-0.54`, and lactic acid by only
-:math:`+0.06`, in the original units. Moving along the null space therefore trades acetic acid up against
+:math:`+0.06`, in the units of the data table. Moving along the null space therefore trades acetic acid up against
 hydrogen sulfide down, with a small rise in lactic acid. Multiplying each move by that input's
-regression coefficient, in the original units, gives its share of the change in predicted taste:
+regression coefficient, in the units of the data table, gives its share of the change in predicted taste:
 
 .. code-block:: python
 
@@ -1188,7 +1189,7 @@ More than one response
 The equivalence above is for a single response. Model inversion itself is not limited to one output.
 Consider the `solvents data set <https://openmv.net/info/solvents>`_: 103 solvents described by seven
 physical properties, with two further properties we might want to target, the octanol-water partition
-coefficient (:math:`\log P`) and an aqueous solubility. We invert the model to ask which physical
+coefficient (:math:`\log P`) and the logarithm of an aqueous solubility. We invert the model to ask which physical
 properties give a solvent with a chosen :math:`\log P` and solubility.
 
 .. code-block:: python

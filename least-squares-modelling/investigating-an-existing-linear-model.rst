@@ -351,7 +351,7 @@ We saw earlier a case where a square-root transformation of the |y| variable mad
 
 In other instances we may know from first-principles theory, or some other means, what the expected non-linear relationship is between an |x| and |y| variable.
 
-	*	In a distillation column the logarithm of the vapour pressure, :math:`P`, is linearly related to the reciprocal of temperature, :math:`1/T` (the Clausius-Clapeyron relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \leftarrow 1/T` and where :math:`y \leftarrow \log(P)`. The slope coefficient will have a different interpretation and a different set of units as compared to the case when predicting vapour pressure directly from temperature.
+	*	The logarithm of the vapour pressure of a liquid, :math:`P`, is linearly related to the reciprocal of the absolute temperature, :math:`1/T` with :math:`T` in kelvin (the Clausius-Clapeyron relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \leftarrow 1/T` and where :math:`y \leftarrow \log(P)`. The slope coefficient will have a different interpretation and a different set of units as compared to the case when predicting vapour pressure directly from temperature.
 
 	*	If :math:`y = p \times q^x`, then we can take logs and estimate this equivalent linear model: :math:`\log(y) = \log(p) + x \log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the slope coefficient will be an estimate of :math:`\log(q)`.
 

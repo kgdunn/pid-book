@@ -17,7 +17,7 @@ Centered processes
 .. index:: Cp
 
 
-Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the quality attributes of your product. For example, your plastic product is characterized by its Mooney viscosity and melting point. A PCR value can be calculated for either property, using the definition below:
+Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the quality attributes of your product. For example, your plastic product is characterized by its melt flow rate and melting point. A PCR value can be calculated for either property, using the definition below:
 
 .. math::
 	:label: process-capability-ratio-centered
@@ -136,7 +136,7 @@ The |xdb| term is the actual long-run average of the process. The centre line of
 	single: six-sigma process
 	see: 6-sigma; six-sigma process
 
-It is the |Cpk| value that is requested by your customer. Values of 1.3 are usually a minimum requirement, while 1.67 and higher are requested for health and safety-critical applications. A value of |Cpk| :math:`\geq 2.0` is termed a six-sigma process, because the distance from the current operating point, |xdb|, to the closest specification is at least :math:`6\sigma` units.
+It is the |Cpk| value that is requested by your customer. Values of 1.33 are usually a minimum requirement, while 1.67 and higher are requested for health and safety-critical applications. A value of |Cpk| :math:`\geq 2.0` is termed a six-sigma process, because the distance from the current operating point, |xdb|, to the closest specification is at least :math:`6\sigma` units.
 
 You can calculate that a shift of :math:`1.5\sigma` from process center will introduce only 3.4 :index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5.
 

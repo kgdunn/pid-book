@@ -150,7 +150,7 @@ The pseudo standard error is :math:`\text{PSE} = 1.31`, so the margin of error i
 
 .. _kg-normal-probability-plot-of-effects:
 
-The :index:`half-normal plot <pair: half-normal plot; experiments>` shows the same judgement graphically, and is the plot JMP, Minitab and Stat-Ease draw for unreplicated designs. Order the effects by absolute value and plot them against the quantiles of the half-normal distribution at the plotting positions :math:`(i - 0.5)/m`. Noise effects fall along a straight line through the origin; the real effects break away to the upper right.
+The :index:`half-normal plot <pair: half-normal plot; experiments>` shows the same judgement graphically, and is one of the effects plots that JMP, Minitab and Stat-Ease offer for two-level designs. Order the effects by absolute value and plot them against the quantiles of the half-normal distribution at the plotting positions :math:`(i - 0.5)/m`. Noise effects fall along a straight line through the origin; the real effects break away to the upper right.
 A :index:`normal probability plot of effects <pair: normal probability plot of effects; experiments>`,
 which some software draws instead, plots the signed effects against normal quantiles. The real
 effects then leave the line of noise effects at both ends, positive ones at the upper right and

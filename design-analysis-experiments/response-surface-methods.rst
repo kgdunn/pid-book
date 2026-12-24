@@ -734,7 +734,7 @@ Box-Behnken designs
 A :index:`Box-Behnken design <pair: Box-Behnken designs; experiments>` (BBD) is a three-level
 (:math:`-1, 0, +1`) response surface design that supports the same full second-order
 (quadratic) model as the central composite design above. Box and Behnken (1960) constructed
-them by combining two-level factorials with balanced incomplete block designs. Each non-centre
+them by combining two-level factorials with incomplete block designs. Each non-centre
 run sets a small group of factors to their extremes, a two-level factorial in that group, while
 all the remaining factors are held at the centre. The group is a pair of factors for three to
 five factors, and three factors for six and seven; with three factors the runs are the midpoints
@@ -967,7 +967,7 @@ Some examples of the success of EVOP and a review paper are in these readings:
 - George Box: `Evolutionary Operation: A Method for Increasing Industrial Productivity <https://www.jstor.org/stable/2985505>`_", *Journal of the Royal Statistical Society* (Applied Statistics), **6**, 81 - 101, 1957.
 - William G. Hunter and J. R. Kittrell, "`Evolutionary Operation: A Review <https://www.jstor.org/stable/1266686>`_", *Technometrics*, **8**, 389-397, 1966.
 
-Current day examples of EVOP do not appear in the scientific literature much, because this methodology is now so well established.
+Current-day examples of EVOP do not appear much in the scientific literature.
 
 
 ..	Robust process operation

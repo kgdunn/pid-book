@@ -12,7 +12,7 @@ Nonparametric models
 
 :index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \varepsilon`, but the function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth function.
 
-Consider the example of plotting Prestige (the `Pineo-Porter prestige <https://en.wikipedia.org/wiki/John_Porter_(sociologist)>`_ score) against Income, from the 1971 Canadian census. A snippet of the data is given by:
+Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from a social survey of the mid-1960s) against Income (the average income in that occupation, from the 1971 Canadian census). The data are the `Prestige data set <https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian occupations, used in the book by Fox. A snippet of the data is given by:
 
 .. code-block:: text
 

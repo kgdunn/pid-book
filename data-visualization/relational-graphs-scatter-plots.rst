@@ -14,7 +14,7 @@ figure below tries to convince you:
 
 .. image:: ../figures/visualization/scatterplot-figures.png
 
-The left-hand plot shows measurements from a distillation column: the temperature on a tray and the
+The left-hand plot shows measurements from a distillation column: a temperature in the column and the
 vapour pressure of the product move together because of a real physical mechanism. The right-hand
 plot shows (simulated) data of the number of white hairs on a person's scalp against their bone
 mineral density. The negative correlation is just as clear, yet neither variable causes the other:

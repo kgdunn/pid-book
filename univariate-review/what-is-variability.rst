@@ -62,9 +62,9 @@ Three broad outcomes are possible when you sell a highly variable product:
 
 #. Your brand is diminished: your products, even though acceptable will be considered with suspicion in the future.
 
-	An extreme example was the food poisoning and deaths that occurred due to the listeriosis outbreak at Maple Leaf Foods, Canada in 2008. The bacterial count in food products is always non-zero, however the established tolerance limits were exceeded during this outbreak.
+	An extreme example was the food poisoning and deaths that occurred due to the listeriosis outbreak at Maple Leaf Foods, Canada in 2008. The ready-to-eat meats were contaminated with *Listeria monocytogenes*; in foods of this kind, in which the bacterium can grow, Health Canada treats its detection as a potential health risk.
 
-	Another example was the inadvertent acceleration that occurred in some Toyota car models in 2010. It is still uncertain whether this was manufacturer error or driver error.
+	Another example was the unintended acceleration reported in some Toyota car models, which led to the recall of nearly 8 million vehicles in the United States. Investigators attributed the incidents to accelerator pedals that stuck, floor mats that trapped the pedal, and drivers pressing the wrong pedal.
 
 In addition to the risk of decreasing your market share (see the above 3 points), variability in your product also has these costs:
 

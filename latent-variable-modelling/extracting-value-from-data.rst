@@ -35,7 +35,7 @@ There are five main areas where engineers use large quantities of data.
 The types of data engineers deal with now
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When industrial manufacturing and chemical engineering started to develop around the 1920's to 1950's, data collected from a process were, at most, just a handful of columns. These data were collected manually and often at considerable expense.
+When statistical methods were first applied to manufacturing and chemical processes, from the 1920s to the 1950s, data collected from a process were, at most, just a handful of columns. These data were collected manually and often at considerable expense.
 
 The "classical" tools required to visualize and understand these datasets are :ref:`scatter plots <visualization_scatter_plots>`, :ref:`time-series plots <visualization_time_series>`, :ref:`Shewhart charts <monitoring_shewhart_chart>` and :ref:`EWMA charts <monitoring_EWMA>` for process monitoring, and :ref:`multiple linear regression <LS_multiple_X_MLR>` (MLR) least-squares models; all the tools which we have already learned about so far.
 
@@ -60,7 +60,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 
 **Small N and large K**
 
-	This case is common for laboratory instrumentation, particularly spectroscopic devices. In recent years we are routinely collecting large quantities of data. A typical example is with near-infrared probes embedded at-line. These probes record a spectral response at around 1000 to 2000 different wavelengths. The data are represented in |X| using one wavelength per column and each sample appears in a row. The illustration here shows data from :math:`N=460` samples, with data recorded every 2 nm (:math:`K=650`).
+	This case is common for laboratory instrumentation, particularly spectroscopic devices. In recent years we are routinely collecting large quantities of data. A typical example is with near-infrared probes embedded in the process (in-line). These probes record a spectral response at around 1000 to 2000 different wavelengths. The data are represented in |X| using one wavelength per column and each sample appears in a row. The illustration here shows data from :math:`N=460` samples, with data recorded every 2 nm (:math:`K=650`).
 
 	.. image:: ../figures/examples/tablet-spectra/pharma-spectra.png
 		:alt: 460 tablet spectra overlaid, absorbance against wavelength
