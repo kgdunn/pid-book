@@ -13,8 +13,9 @@ a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a :ref:`definitive screen
 counts differ, and we do not pad them to match: comparing designs at their natural sizes is the
 whole point. Every design here is confined to the coded range :math:`[-1, 1]` on each factor, so
 the contest is like-for-like on one fixed experimental region. The fuller second-order story, with
-all the two-factor interactions, is where strong OMARS and composite designs really compete; the
-comparison below holds to
+all the two-factor interactions, is where *strong* OMARS designs and composite designs really
+compete: Goos (2025) calls an OMARS design strong when its two-factor interactions are also
+orthogonal to one another and to the quadratic effects. The comparison below holds to
 main-effects-and-quadratics so it lines up with the rest of the chapter. Holding the
 two-factor interactions out is an assumption: if they are in fact present, they bias the
 eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table
@@ -464,9 +465,10 @@ Two design-specific cautions sit alongside this. The composite design here is **
 would place those runs at :math:`\pm 2`, scoring much better only by quietly spending experiments
 on a region twice as wide, which is not a fair comparison and explains the face-centred design's
 weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`). And the families
-overlap: a composite design built on a resolution-V fraction is itself a strong OMARS design, while
-a definitive screening design is a special case within the OMARS family, so think of these as a
-spectrum.
+overlap: a face-centred composite design built on a resolution-V fraction is itself a strong OMARS
+design (its two-factor interactions are orthogonal to one another and to the quadratic effects),
+while a definitive screening design is a special case within the OMARS family, so think of these
+as a spectrum.
 
 Two views of prediction variance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

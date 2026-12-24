@@ -267,8 +267,10 @@ Desirability
 ------------------------------------------------------
 
 The sweet spot treats each requirement as pass or fail. Desirability instead grades how well
-a response does, on a scale from 0 to 1, and then combines the grades. The approach is due to
-:index:`Derringer <single: Derringer, George>` and :index:`Suich <single: Suich, Ronald>`.
+a response does, on a scale from 0 to 1, and then combines the grades. The approach originates with
+Harrington (1965). The functions used here are those of
+:index:`Derringer <single: Derringer, George>` and :index:`Suich <single: Suich, Ronald>` (1980),
+who modified his.
 
 For a response to be maximized, pick the value below which the result is of no use, and the
 value at or above which nothing further is gained. Call them :math:`L` and :math:`U`. The
@@ -316,7 +318,7 @@ geometric mean of the individual values:
 
 The exponents :math:`r_i` are the :index:`importances <pair: importance; desirability>`, and
 they set how much each response counts relative to the others. With all of them equal, :math:`D` is
-the unweighted geometric mean that Derringer and Suich proposed. The weight :math:`w` and the
+the unweighted geometric mean that Derringer and Suich use. The weight :math:`w` and the
 importance :math:`r` are easy to confuse, so it is worth separating them: the weight shapes
 one response's own ramp, and the importance sets how heavily that response's grade counts
 when the grades are combined.
@@ -531,6 +533,10 @@ interpreting any single recommended setting.
 * George Derringer and Ronald Suich, "`Simultaneous Optimization of Several Response Variables
   <https://doi.org/10.1080/00224065.1980.11980968>`_", *Journal of Quality Technology*, **12**,
   214-219, 1980. The paper that introduced the desirability functions used here.
+
+* E. C. Harrington, Jr., "The Desirability Function", *Industrial Quality Control*, **21** (10),
+  494-498, 1965. The paper that introduced the desirability approach, with exponential functions
+  in place of the ramps.
 
 * George Derringer, "A Balancing Act: Optimizing a Product's Properties", *Quality Progress*,
   **27**, 51-58, 1994. A later, less formal account by the same author, with guidance on

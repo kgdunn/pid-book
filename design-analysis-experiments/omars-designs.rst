@@ -25,9 +25,12 @@ effects* remains and varies widely between designs, so choosing the size and cho
 are separate questions.
 
 OMARS is a *catalogue*, not a single design. Núñez Ares and Goos (2020) enumerated it for three to
-seven factors by integer programming, completely for up to five factors and 44 runs and in part for
-six and seven factors: 7,933 basic designs, or 55,531 with zero to six centre runs
-added. The :ref:`spectrum below <DOE-design-spectrum>` places them between the DSD and the
+seven factors by integer programming: 7,933 basic designs (their Table 2), or 55,531 with zero to
+six centre runs added. The enumeration is complete for three factors (8 to 14 runs), four factors
+(8 to 24 runs) and five factors (12 to 24 runs), and partial for six and seven factors. A basic
+design has no replicated runs and visits the middle level of every factor equally often, so every
+main effect is estimated with the same precision; Goos (2025) calls these *uniform-precision*
+designs. The :ref:`spectrum below <DOE-design-spectrum>` places them between the DSD and the
 classical response surface designs.
 
 Most of the catalogue is foldover designs, built like the DSD by stacking a base matrix on its
