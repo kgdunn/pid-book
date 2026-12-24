@@ -38,7 +38,8 @@ where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of t
 	individual observations", *Journal of Quality Technology*, **24** (2), 88-95, 1992. The section on
 	:ref:`why a new observation needs a wider limit <LVM-Hotellings-T2-judged-rows>` explains the
 	difference. The 460 tablets in the figure below were used to build the model, so they are drawn
-	against the beta limit, at 95% and at 99%.
+	against the beta limit, at 95% and at 99%. The model has three components, so |T2| and both
+	limits in the figure are for :math:`A=3`.
 
 	.. image:: ../../figures/examples/tablet-spectra/spectral-data-T2-lineplot.png
 		:alt: Hotelling's T-squared per tablet against the 95% and 99% limits
@@ -56,7 +57,7 @@ where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of t
 *	The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line.
 
 .. image:: ../../figures/examples/tablet-spectra/spectral-data-t1-t2-scoreplot.png
-	:alt: Score plot of the tablet spectra with the 95% and 99% T-squared ellipses
+	:alt: Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components
 	:scale: 80
 	:width: 750px
 	:align: center
