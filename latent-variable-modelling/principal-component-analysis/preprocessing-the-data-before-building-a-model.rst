@@ -8,7 +8,7 @@ Preprocessing the data before building a model
 	single: unit-variance scaling
 	see: unit-variance scaling; autoscaling
 
-The previous sections of this chapter considered the interpretation of a PCA latent variable model. From this section onwards we return to filling important gaps in our knowledge. There are 3 major steps to building any latent variable models:
+The previous sections of this chapter considered the interpretation of a PCA latent variable model. From this section onwards we return to filling important gaps in our knowledge. There are 3 major steps to building any latent variable model:
 
 	#.	Preprocessing the data
 	#.	Building the latent variable model in the :ref:`algorithms section <LVM_algorithms_for_PCA>`
@@ -51,7 +51,7 @@ There are a number of possibilities for data preprocessing. We mainly discuss ce
 
 **Centering**
 
-	:index:`Centering <single: centering>` moves the coordinate system to a new reference point, usually the origin of the coordinate system in :math:`K` variables (i.e. in :math:`K`-dimensional space). Mean centering is effective and commonly used: after mean centering the mean of every column in |Xraw| will be exactly 0.0. An example of mean centering was given in the :ref:`food texture example <LVM_food_texture_example>`.
+	:index:`Centering <single: centering>` moves the origin of the coordinate system to a new reference point, usually the mean of each of the :math:`K` variables (i.e. in :math:`K`-dimensional space). Mean centering is effective and commonly used: after mean centering the mean of every column in |X| will be exactly 0.0. An example of mean centering was given in the :ref:`food texture example <LVM_food_texture_example>`.
 
 	As we learned in the section on :ref:`univariate data analysis <SECTION-univariate-review>`, the mean has a low resistance to outliers: any large outlier will distort the value of the mean. So users often resort to trimming their data and then mean centering. Centering each column around its median is a robust alternative: :index:`median centering <single: centering, about median>` avoids the trimming step, and simultaneously highlights any outliers. It has a consequence, though. The columns, and so the scores, no longer have a mean of exactly zero, while the variances of the scores and the |T2| limits in this chapter assume that they do. The examples in this book, and ``MCUVScaler`` in ``process_improve``, center about the mean.
 
@@ -65,4 +65,4 @@ There are a number of possibilities for data preprocessing. We mainly discuss ce
 
 	Imagine a variable that is mostly constant, just noise. It will have a small standard deviation. When dividing by the standard deviation we artificially inflate its variance to the level of the other, truly-varying variables. These noisy, uninformative variables can be removed from |Xraw|, or they can simply be multiplied by a smaller weight, so that their variance after preprocessing is less than 1.0. After unit-variance scaling, such a variable has small loading coefficients in the components that describe the correlated variables, and a component almost to itself, with an eigenvalue near 1.0 and a loading near 1.0 in size. That is how it is discovered during model investigation, if not sooner.
 
-	One could use the median absolute deviation (MAD) instead of the standard deviation to scale the columns, but it most cases, any approximate scaling vector will work adequately (see the Bro and Smilde paper referenced earlier).
+	One could use the median absolute deviation (MAD) instead of the standard deviation to scale the columns, but in most cases, any approximate scaling vector will work adequately (see the Bro and Smilde paper referenced earlier).

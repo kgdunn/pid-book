@@ -10,7 +10,7 @@ Univariate data analysis in context
 
 This section gives a starting idea to the general area of data analysis. We cover concepts from univariate data analysis shown in the pictorial outline below. This section is only a *review of these concepts* for one single variable. If you have more than one variable, you can repeat the analysis for each one. Later, in the :ref:`multivariate chapter <SECTION_latent_variable_modelling>`, we learn how to extract information from multiple variables at the same time.
 
-Some introductory statistics textbooks, for more detailed background, are recommend further down.
+Some introductory statistics textbooks, for more detailed background, are recommended in the :ref:`references and readings <univariate-references-and-readings>`.
 
 Usage examples
 ~~~~~~~~~~~~~~~~~~~~
@@ -42,13 +42,15 @@ What we will cover
   :align: center
   :scale: 92
 
+.. _univariate-references-and-readings:
+
 References and readings
 =======================
 
 .. index::
 	pair: references and readings; univariate data
 
-Any standard statistics text book will cover the topics from this part of the book in much greater depth than this chapter. Some that you might refer to:
+Any standard statistics text book will cover the topics from this part of the book in much greater depth than this book. Some that you might refer to:
 
 #. **Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, Chapter 2.
 #. Hodges and Lehmann, *Basic Concepts of Probability and Statistics*.

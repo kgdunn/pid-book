@@ -11,7 +11,7 @@ Let's take a look at an example to consolidate and extend the ideas introduced s
 	#.	Percentage oil in the pastry
 	#.	The product's density (the higher the number, the more dense the product)
 	#.	A crispiness measurement, on a scale from 7 to 15, with 15 being more crispy.
-	#.	The product's fracturability: the angle, in degrees, through which the pasty can be slowly bent before it fractures.
+	#.	The product's fracturability: the angle, in degrees, through which the pastry can be slowly bent before it fractures.
 	#.	Hardness: a sharp point is used to measure the amount of force required before breakage occurs.
 
 A scatter plot matrix of these :math:`K = 5` measurements is shown for the :math:`N=50` observations.

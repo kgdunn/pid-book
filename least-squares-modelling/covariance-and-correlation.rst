@@ -28,7 +28,9 @@ The formal definition for covariance between any two variables is: [terminology 
 .. math::
 	:label: definition-covariance
 
-		\text{Cov}\left\{x, y\right\} = \mathcal{E}\left\{ (x - \overline{x}) (y - \overline{y})\right\} \qquad \text{where} \qquad \mathcal{E}\left\{ z \right\} = \overline{z}
+		\text{Cov}\left\{x, y\right\} = \mathcal{E}\left\{ (x - \mu_x) (y - \mu_y)\right\}
+
+where :math:`\mu_x = \mathcal{E}\left\{x\right\}` and :math:`\mu_y = \mathcal{E}\left\{y\right\}` are the population means. From :math:`N` pairs of data the covariance is estimated by putting the sample averages :math:`\overline{x}` and :math:`\overline{y}` in place of the population means, and an average over the :math:`N` pairs in place of the expectation.
 
 Use this to calculate the covariance between temperature and pressure by breaking the problem into steps:
 
@@ -103,7 +105,7 @@ In your own time calculate a rough numeric value and give the units of covarianc
 
 	Also describe what an outlier observation would mean in these cases.
 
-One last point is that the covariance of a variable with itself is the variance: :math:`\text{Cov}\left\{x, x\right\} = \mathcal{V}(x) = \mathcal{E}\left\{ (x - \overline{x}) (x - \overline{x})\right\}`, a definition :ref:`we saw earlier <univariate-variance>`.
+One last point is that the covariance of a variable with itself is the variance: :math:`\text{Cov}\left\{x, x\right\} = \mathcal{V}(x) = \mathcal{E}\left\{ (x - \mu_x) (x - \mu_x)\right\}`, a definition :ref:`we saw earlier <univariate-variance>`.
 
 The ``np.cov`` function gives ``7533.33`` for this covariance, while we calculated 6780. The difference comes from :math:`6780 \times \dfrac{N}{N-1}= 7533.33`, indicating that ``np.cov`` divides by :math:`N-1` rather than :math:`N`. This gives the unbiased estimate of the covariance (the same correction :ref:`seen earlier <univariate-variance>` for the sample variance). NumPy's ``var`` and ``std`` functions divide by :math:`N` unless ``ddof=1`` is given, which is why the code in this section calls ``temp.var(ddof=1)``. The variances in the table at the start of this section also divide by :math:`N-1`, and the covariance to use with them is the one with the same divisor: 7533 [K.kPa] for temperature and pressure, and 39.3 [K.%] for temperature and humidity. The difference between the two conventions shrinks as :math:`N` grows, but it emphasizes that one should always read the documentation for the software being used.
 
@@ -124,7 +126,7 @@ The variance and covariance values are units dependent. For example, you get a v
 .. math::
 	:label: definition-correlation
 
-		\text{Correlation}\,\,=\,\,r(x, y) = \dfrac{\mathcal{E}\left\{ (x - \overline{x}) (y - \overline{y})\right\}}{\sqrt{\mathcal{V}\left\{x\right\}\mathcal{V}\left\{y\right\}}} = \dfrac{\text{Cov}\left\{x, y\right\}}{\sqrt{\mathcal{V}\left\{x\right\}\mathcal{V}\left\{y\right\}}}
+		\text{Correlation}\,\,=\,\,r(x, y) = \dfrac{\mathcal{E}\left\{ (x - \mu_x) (y - \mu_y)\right\}}{\sqrt{\mathcal{V}\left\{x\right\}\mathcal{V}\left\{y\right\}}} = \dfrac{\text{Cov}\left\{x, y\right\}}{\sqrt{\mathcal{V}\left\{x\right\}\mathcal{V}\left\{y\right\}}}
 
 It takes the covariance value and divides through by the product of the standard deviations of :math:`x` and :math:`y`, which carry the units of :math:`x` and :math:`y`, to obtain a dimensionless result. The covariance and the two variances must use the same divisor, either :math:`N` in all three or :math:`N-1` in all three; the divisor then cancels. The values of :math:`r(x,y)` range from :math:`-1` to :math:`+1`. Also note that :math:`r(x,y) = r(y,x)`.
 
@@ -568,15 +570,15 @@ Some definitions
 
 Be sure that you can derive (and interpret!) these relationships, which are derived from the definition of the covariance and correlation:
 
-	-	:math:`\mathcal{E}\{x\} = \overline{x}`
+	-	:math:`\mathcal{E}\{x\} = \mu_x`, the population mean, which the sample average :math:`\overline{x}` estimates
 
-	-	:math:`\mathcal{E}\{x+y\} = \mathcal{E}\{x\} + \mathcal{E}\{y\} = \overline{x} + \overline{y}`
+	-	:math:`\mathcal{E}\{x+y\} = \mathcal{E}\{x\} + \mathcal{E}\{y\} = \mu_x + \mu_y`
 
-	-	:math:`\mathcal{V}\{x\} = \mathcal{E}\{(x-\overline{x})^2\}`
+	-	:math:`\mathcal{V}\{x\} = \mathcal{E}\{(x-\mu_x)^2\}`
 
 	-	:math:`\mathcal{V}\{cx\} = c^2\mathcal{V}\{x\}`
 
-	-	:math:`\text{Cov}\{x,y\} = \mathcal{E}\{(x-\overline{x})(y-\overline{y})\}` which we take as the definition for covariance
+	-	:math:`\text{Cov}\{x,y\} = \mathcal{E}\{(x-\mu_x)(y-\mu_y)\}` which we take as the definition for covariance
 
 	-	:math:`\mathcal{V}\{x+x\} = 2\mathcal{V}\{x\} + 2\text{Cov}\{x,x\} = 4\mathcal{V}\{x\}`
 
@@ -595,9 +597,9 @@ Be sure that you can derive (and interpret!) these relationships, which are deri
 		.. math::
 			:label: eq_add_variance_2
 
-			\mathcal{V}\{x+y\}	&= \mathcal{E}\{ \left(  x+y-\overline{x}-\overline{y} \right)^2 \}  \\
-								&= \mathcal{E}\{ \left( (x-\overline{x}) + (y-\overline{y}) \right)^2 \} \\
-								&= \mathcal{E}\{ (x-\overline{x})^2 + 2(x-\overline{x})(y-\overline{y}) + (y-\overline{y})^2 \}\\
-								&= \mathcal{E}\{ (x-\overline{x})^2 \} + 2\mathcal{E}\{(x-\overline{x})(y-\overline{y})\} + \mathcal{E}\{(y-\overline{y})^2 \} \\
+			\mathcal{V}\{x+y\}	&= \mathcal{E}\{ \left(  x+y-\mu_x-\mu_y \right)^2 \}  \\
+								&= \mathcal{E}\{ \left( (x-\mu_x) + (y-\mu_y) \right)^2 \} \\
+								&= \mathcal{E}\{ (x-\mu_x)^2 + 2(x-\mu_x)(y-\mu_y) + (y-\mu_y)^2 \}\\
+								&= \mathcal{E}\{ (x-\mu_x)^2 \} + 2\mathcal{E}\{(x-\mu_x)(y-\mu_y)\} + \mathcal{E}\{(y-\mu_y)^2 \} \\
 								&= \mathcal{V}\{ x \}             + 2\text{Cov}\{x,y\} + \mathcal{V}\{ y \}\\
 			\mathcal{V}\{x+y\}	&= \mathcal{V}\{x\} + \mathcal{V}\{y\}, \qquad\text{only if $x$ and $y$ are uncorrelated, i.e. } \text{Cov}\{x,y\} = 0

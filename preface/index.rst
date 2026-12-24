@@ -83,7 +83,7 @@ Because this is a predominantly electronic book, we resort to many hyperlinks in
 
 **Updates**: This book is continually updated; there isn't a fixed edition. You should view it as a wiki. You might currently have an incomplete or older draft of the document. The latest version is always available at `https://learnche.org/pid <https://learnche.org/pid>`_.
 
-**Acknowledgements**: I would like to thank my students, teaching assistants, and instructors from McMaster University, as well as other universities who have, over the years, made valuable comments, suggestions and corrections. They have graciously given permission to use their solutions to various questions. Particular thanks to Emily Nichols (2010), Ian Washington (2011), Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), Pedro Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), Krishna Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), and Ghassan Marjaba (2014), Kyla Sask (2015, and 2016). *Their contributions are greatly appreciated.*
+**Acknowledgements**: I would like to thank my students, teaching assistants, and instructors from McMaster University, as well as other universities who have, over the years, made valuable comments, suggestions and corrections. They have graciously given permission to use their solutions to various questions. Particular thanks to Emily Nichols (2010), Ian Washington (2011), Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), Pedro Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), Krishna Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), Ghassan Marjaba (2014) and Kyla Sask (2015 and 2016). *Their contributions are greatly appreciated.*
 
 The textbook was used in an online course from July to August 2014, `Experimentation for Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was relaunched, and is still active. All videos created for that, as well as videos created for the Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the web version of this book, or if reading it from a PDF, watch for the icon shown.
 
@@ -92,7 +92,7 @@ The textbook was used in an online course from July to August 2014, `Experimenta
    :scale: 40%
    :align: left
 
-In particular, I'd like to thank Devon Mordell, from McMaster University, for her informal help on editing parts of the book. As well as countless others who have via email or web forms provided feedback. Any errors, poor spelling and grammar are entirely my own fault -- any feedback to improve them `will be appreciated <https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`_.
+In particular, I'd like to thank Devon Mordell, from McMaster University, for her informal help on editing parts of the book, as well as countless others who have via email or web forms provided feedback. Any errors, poor spelling and grammar are entirely my own fault -- any feedback to improve them `will be appreciated <https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`_.
 
 Thanks also to instructors at other universities who have used these notes and slides in their courses and provided helpful feedback.
 

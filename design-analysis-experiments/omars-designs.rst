@@ -411,7 +411,7 @@ the table:
 
 	*	**A blank above the** ``BBD`` **mark is a budget below** :math:`2k + 1`, which cannot
 		hold the main effects and the quadratics. The default rows are odd, foldovers with one
-		centre run. The 46- and 54-run rows, added for the Box-Behnken designs, show how an
+		centre run. The 46-, 54- and 62-run rows, added for the Box-Behnken designs, show how an
 		even budget reads: the model of the odd budget one run below, with one more error
 		degree of freedom.
 
@@ -545,7 +545,7 @@ designs, not of any particular measure, stand in the way:
   factors, with one, three or five centre runs added, give a largest absolute correlation between
   second-order terms of :math:`0.300`, :math:`0.07143` and :math:`0.05556`.
 * **A measure scaled by the run count can get worse as runs are added.** The best value of that
-  same correlation is :math:`0.05556` at seventeen runs and :math:`0.1364` at nineteen.
+  same correlation, over any number of centre runs, is :math:`0.05556` at seventeen runs and :math:`0.1364` at nineteen.
 * **A measure not scaled by the run count mostly restates it.** The alphabetic optimality criteria
   never worsen when a run is added, but they fall at close to the rate :math:`1/N`, as
   :ref:`DOE-omars-metric-choice` below shows.
@@ -594,7 +594,7 @@ five of them are the *alphabetic optimality criteria*, each a single summary of
   prediction at a setting :math:`\mathbf{x}` has variance
   :math:`\mathbf{f}^T\mathbf{M}^{-1}\mathbf{f}`, the quantity behind the error band around a
   fitted curve; :math:`I` averages it over the region, with :math:`\mathbf{B}` holding the
-  averages of the model terms there.
+  averages of the products of the model terms there.
 * :math:`G = \max_{\mathbf{x}}\, \mathbf{f}(\mathbf{x})^T \mathbf{M}^{-1}\mathbf{f}(\mathbf{x})`,
   the same prediction variance at its worst point in the region, so the worst case matching
   :math:`I`.
@@ -742,7 +742,7 @@ Read together, the plots make these points:
   factorial at twenty-seven runs; the same twelve points with four centre runs reach it at sixteen.
 * **Power rises steadily with the run count**, like the alphabetic criteria, and it ranks the types
   of term. Main effects need the fewest runs, interactions a few more, and quadratics far more. An
-  interaction column takes the values :math:`\pm 1`, like a main effect, while a quadratic column
+  interaction column, like a main effect, is balanced about zero, while a quadratic column
   takes only zero and one and overlaps the intercept. The quadratics therefore set the run count.
 * **Centre runs trade one kind of power for another.** They lower main-effect and interaction power
   and raise quadratic power, up to about twenty-five runs.

@@ -10,7 +10,7 @@ Nonparametric models
 .. index::
 	see: locally weighted regression; LOESS
 
-:index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \varepsilon`, but the function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth function.
+:index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \epsilon`, but the function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth function.
 
 Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from a social survey of the mid-1960s) against Income (the average income in that occupation, from the 1971 Canadian census). The data are the `Prestige data set <https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian occupations, used in the book by Fox. A snippet of the data is given by:
 
@@ -36,13 +36,13 @@ The plot on the left is the raw data, while on the right is the raw data with th
 	:scale: 70
 	:alt: Prestige against income: the raw data, and the data with a LOESS smoother superimposed
 
-For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair: scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the model; one way is by :index:`locally weighted scatterplot smoother <pair: LOESS; nonparametric modelling>` (LOESS), described as follows. Inside a fixed subregion along the :math:`x`-axis (called the window):
+For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair: scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the model; one way is by :index:`locally weighted scatterplot smoothing <pair: LOESS; nonparametric modelling>` (LOWESS; a later generalization is called LOESS), described as follows. Inside a fixed subregion along the :math:`x`-axis (called the window):
 
 .. TODO: be specific in point 2 below
 
 -	collect the :math:`x`- and :math:`y`-values inside this window
 
--	calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that peak at the center of the window and declines towards the edges,
+-	calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that peak at the center of the window and decline towards the edges,
 
 -	record that fitted :math:`y`-value against the window's center (:math:`x`-value)
 
@@ -58,7 +58,7 @@ Robust least squares models
 
 .. index:: robust least squares
 
-Outliers are often the most interesting observations and are usually the points from which we learn the most about the system. A manual step where we review the :index:`outliers <pair: outliers; least squares>` and their influence should always done for any important model. For example, inspection of the residual plots as described in the preceding sections.
+Outliers are often the most interesting observations and are usually the points from which we learn the most about the system. A manual step where we review the :index:`outliers <pair: outliers; least squares>` and their influence should always be done for any important model, for example by inspecting the residual plots described in the preceding sections.
 
 However, the ability to build a linear model that is not heavily influenced by outliers might be of interest in certain cases.
 
@@ -231,7 +231,7 @@ For completeness the confidence interval at the 95% level for :math:`\beta_1` is
 
 This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional insight when making our interpretation of :math:`b_1`.
 
-By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as exercise for interested readers. The above example follows A. C. Davison and D. Kuonen, "An introduction to the bootstrap with applications in R", `Statistical Computing and Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, **13** (1), 6-10, 2002, which takes the data from Efron, "`Computer-intensive methods in statistical regression <https://doi.org/10.1137/1030093>`_", *SIAM Review*, **30** (3), 421-449, 1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
+By now you should also be wondering whether you can bootstrap the confidence interval bounds! That's left as an exercise for interested readers. The above example follows A. C. Davison and D. Kuonen, "An introduction to the bootstrap with applications in R", `Statistical Computing and Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, **13** (1), 6-10, 2002, which takes the data from Efron, "`Computer-intensive methods in statistical regression <https://doi.org/10.1137/1030093>`_", *SIAM Review*, **30** (3), 421-449, 1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) <https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to the Bootstrap*, Chapman and Hall.
 
 .. Give example source code for bootstrapping.
 

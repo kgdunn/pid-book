@@ -101,7 +101,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 		:width: 500px
 		:align: center
 
-	The "classical" solution to this problem is to build and maintain :math:`M` different least squares models. We will see in the section on  :ref:`projection to latent structures <SECTION_PLS>` that we can build a single regression model. The sections on :ref:`principal component regression <LVM_PCR>` also investigates the above data structure, but for single :math:`y`-variables.
+	The "classical" solution to this problem is to build and maintain :math:`M` different least squares models. We will see in the section on  :ref:`projection to latent structures <SECTION_PLS>` that we can build a single regression model. The section on :ref:`principal component regression <LVM_PCR>` also investigates the above data structure, but for single :math:`y`-variables.
 
 **3D data sets and higher dimensions**
 
@@ -118,7 +118,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 
 **Batch data sets**
 
-	Batch systems are common with high-value products: pharmaceuticals, fine-chemicals, and polymers. The |Z| matrix below contains data that describes how the batch is prepared and also contains data that is constant over the duration of the whole batch. The |X| matrix contains the recorded values for each variable over the duration of the batch. For example, temperature ramp-up and ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, recorded at the end of the batch, are collected in matrix |Y|.
+	Batch systems are common with high-value products: pharmaceuticals, fine chemicals, and polymers. The |Z| matrix below contains data that describes how the batch is prepared and also contains data that is constant over the duration of the whole batch. The |X| matrix contains the recorded values for each variable over the duration of the batch. For example, temperature ramp-up and ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, recorded at the end of the batch, are collected in matrix |Y|.
 
 	.. figure:: ../figures/batch/Batch-data-layers-into-the-page.png
 		:alt:	../figures/batch/Batch-data-layers-into-the-page.svg
@@ -126,7 +126,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 		:width: 750px
 		:align: center
 
-	An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 times points, on about 20 batches is shown here:
+	An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 time points, on about 20 batches is shown here:
 
 	.. image:: ../figures/batch/aligned-trajectories-many-batches-yeast.png
 		:scale: 60
@@ -149,7 +149,7 @@ Issues faced with engineering data
 
 	The most outstanding feature of the above data sets is their large size, both in terms of the number of rows and columns. This is primarily because data acquisition and data storage has become cheap.
 
-	The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on our computers or distributed computing (a.k.a. cloud computing) to deal with this. The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns can be visualized using :math:`K(K-1)/2` :ref:`pairs of scatterplots <LVM_visualization_scatterplot_matrix>`;  this is manageable for :math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot matrices to visualize this data, especially when :math:`K>10`.
+	The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on our computers or distributed computing (for example, on rented cloud machines) to deal with this. The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns can be visualized using :math:`K(K-1)/2` :ref:`scatterplots <LVM_visualization_scatterplot_matrix>`, one for each pair of variables;  this is manageable for :math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot matrices to visualize this data, especially when :math:`K>10`.
 
 	The need here is for a tool that deals with large :math:`K`.
 

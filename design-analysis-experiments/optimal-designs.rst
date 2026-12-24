@@ -308,7 +308,8 @@ The diagonal gives the coefficient variances in units of :math:`\sigma^2`:
 :math:`\text{Var}(b_0) = 1.0\,\sigma^2`, :math:`\text{Var}(b_1) = 0.5\,\sigma^2`, and
 :math:`\text{Var}(b_2) = 1.5\,\sigma^2`. The quadratic is the least precise (curvature is the hardest
 thing to pin down from only three points), and the :math:`-1` off-diagonal is the
-intercept-quadratic correlation we anticipated from :math:`M_{02}`. Every optimality criterion above
+covariance of :math:`b_0` and :math:`b_2` in units of :math:`\sigma^2`, a correlation of
+:math:`-1/\sqrt{1.0 \times 1.5} = -0.82`, which we anticipated from :math:`M_{02}`. Every optimality criterion above
 is just a one-number summary of these same two matrices.
 
 For this design those summaries are easy to read off. The D-criterion is
@@ -400,12 +401,13 @@ A worked example: a design the catalogue cannot give you
 
 Suppose we are studying two continuous factors and want to fit the full quadratic model
 :math:`y = b_0 + b_1 x_1 + b_2 x_2 + b_{11}x_1^2 + b_{22}x_2^2 + b_{12}x_1 x_2 + e`. Ordinarily a
-:math:`3^2` grid or a face-centred central composite design would do the job. But suppose a safety
+:math:`3^2` grid (which for two factors is also the face-centred central composite design) would do
+the job. But suppose a safety
 constraint forbids running both factors high at once, so in coded units the region is the square
 :math:`[-1, +1]^2` with the top-right corner sliced off by :math:`x_1 + x_2 \le 1`.
 
-Now the template fails outright: a :math:`3^2` factorial and a face-centred composite design both
-*require* a run at :math:`(+1, +1)`, which we are not allowed to perform. There is no way to nudge the
+Now the template fails outright: a :math:`3^2` factorial, and so the face-centred composite design,
+*requires* a run at :math:`(+1, +1)`, which we are not allowed to perform. There is no way to nudge the
 template into the feasible region without abandoning what makes it a template.
 
 The optimal-design recipe handles it without fuss. We specify the quadratic model, let the computer

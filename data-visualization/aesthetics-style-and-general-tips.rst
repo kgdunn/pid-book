@@ -3,12 +3,12 @@ Topics of aesthetics and style
 
 We won't cover these topics, but :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text where discussed).
 
-Data frames (axes)
+Axes and frames
 ---------------------
 
 .. index::
-	pair: data frame; visualization
-	single: axes, data frame
+	pair: axes; visualization
+	single: frame, of a plot
 
 Frames are the basic containers that surround the data and give context to our numbers. Here are some tips:
 

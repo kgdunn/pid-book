@@ -61,7 +61,7 @@ The example below is from a :math:`2^4` full factorial (four factors, sixteen ru
 	        terms["".join(combo)] = column
 
 	X = np.column_stack([np.ones(16)] + list(terms.values()))
-	b = np.linalg.solve(X.T @ X, X.T @ y)   # X is orthogonal, so this is exact
+	b = np.linalg.solve(X.T @ X, X.T @ y)   # the columns of X are orthogonal, so this is exact
 	coefficients = dict(zip(terms.keys(), b[1:]))  # drop the intercept
 
 	# Pareto plot: absolute coefficients, largest bar at the top. Colour each bar by the
@@ -171,7 +171,7 @@ negative ones at the lower left. The half-normal plot folds those two ends into 
 
 Running the block draws the half-normal plot: the ten noise effects sit on a line through the origin, and **A**, **C**, **D**, **AC** and **AD** stand clear of it.
 
-The same result is available directly from ``process_improve``. Note that ``analyze_experiment`` reports effects on the high-to-low scale (twice the model coefficient, the Box, Hunter and Hunter convention), so its ``PSE``, ``ME`` and ``SME`` come out at twice the values above; the significance decision is identical, because both the effects and the cutoff double.
+The same result is available directly from ``process_improve``. Note that ``analyze_experiment`` reports effects as high minus low (twice the model coefficient, the Box, Hunter and Hunter convention), so its ``PSE``, ``ME`` and ``SME`` come out at twice the values above; the significance decision is identical, because both the effects and the cutoff double.
 
 .. code-block:: python
 
@@ -208,7 +208,7 @@ If every run of the factorial has been replicated once, then the noise standard 
 	-	Denote the difference between them as :math:`d_i = y_{i,2} - y_{i,1}` (the sign does not matter).
 	-	Each pair gives a variance estimate on a single degree of freedom, :math:`s_i^2 = \dfrac{(y_{i,1} - \overline{y}_i)^2 + (y_{i,2} - \overline{y}_i)^2}{1} = \dfrac{d_i^2}{2}`.
 	-	Pooling these :math:`2^k` single-degree-of-freedom estimates means *averaging* them, giving :math:`\widehat{\sigma}^2 = S_E^2 = \dfrac{1}{2^k}\displaystyle\sum_{i=1}^{2^k}{s_i^2} = \dfrac{1}{2^{k+1}}\displaystyle\sum_{i=1}^{2^k}{d_i^2}`, on :math:`2^k` degrees of freedom.
-	-	Each coefficient's ratio :math:`b_i / S_E(b_i)` is then :math:`t`-distributed on those :math:`2^k` degrees of freedom, which is what makes the confidence interval and significance test possible.
+	-	Each coefficient's ratio :math:`(b_i - \beta_i) / S_E(b_i)`, with :math:`S_E(b_i) = S_E / \sqrt{2^{k+1}}` for these :math:`2^{k+1}` runs, is then :math:`t`-distributed on those :math:`2^k` degrees of freedom, which is what makes the confidence interval and significance test possible.
 
 The noise standard deviation can be estimated in a similar way if each run has more than one replicate. Note that replicating every run is expensive: as discussed in the :ref:`screening designs <DOE-saturated-screening-designs>` section, it is often more productive to spend those extra runs on additional factors than on replicating existing runs.
 
@@ -222,7 +222,7 @@ If there are more experiments than parameters to be estimated, then we have extr
 
 .. _kg-standard-error:
 
-For an experiment with :math:`n` runs, and where we have coded our :math:`\mathbf{X}` matrix to contain :math:`-1` and :math:`+1` elements, and when the :math:`\mathbf{X}` matrix is orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \sqrt{\mathcal{V}\left(b_i\right)} = \sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`. Some examples:
+For an experiment with :math:`n` runs, and where we have coded our :math:`\mathbf{X}` matrix to contain :math:`-1` and :math:`+1` elements, and when the columns of :math:`\mathbf{X}` are orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \sqrt{\mathcal{V}\left(b_i\right)} = \sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`. Some examples:
 
 	*	A :math:`2^3` factorial in which every run has been replicated (each condition run twice) will have :math:`n=16` runs, so the standard error for each coefficient will be the same, at :math:`S_E(b_i) = \sqrt{\dfrac{S_E^2}{16}} = \dfrac{S_E}{4}`.
 	*	.. _kg-center-point:
@@ -269,7 +269,7 @@ For an experiment with :math:`n` runs, and where we have coded our :math:`\mathb
 			\end{bmatrix}
 			\begin{bmatrix} b_0 \\ b_A \\ b_B \\ b_{C} \\ b_{AB} \\ b_{AC} \\ b_{BC} \\ b_{ABC} \end{bmatrix} + \mathbf{e}
 
-		Note that the center point runs do not change the orthogonality of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual degrees of freedom. Two of them come from the spread of the three center runs and estimate the noise variance. The third is the difference between the average of the center runs and the average of the eight factorial runs, which is a check for curvature. The model's residual variance, :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`, pools all three, so it estimates the noise variance only when there is no curvature; with curvature it is larger than the noise variance. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
+		Note that the center point runs do not change the orthogonality of the columns of :math:`\mathbf{X}` (verify this by writing out and computing the :math:`\mathbf{X}^T\mathbf{X}` matrix and observing that all off-diagonal entries are zeros). However, as we expect after having studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, additional runs decrease the variance of the model parameters, :math:`\mathcal{V}(\mathbf{b})`. In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual degrees of freedom. Two of them come from the spread of the three center runs and estimate the noise variance. The third is the difference between the average of the center runs and the average of the eight factorial runs, which is a check for curvature. The model's residual variance, :math:`S_E^2 = \dfrac{\mathbf{e}^T\mathbf{e}}{11 - 8}`, pools all three, so it estimates the noise variance only when there is no curvature; with curvature it is larger than the noise variance. However, the center points do not further reduce the variance of the parameters in :math:`\sqrt{\dfrac{S_E^2}{\sum{x_i^2}}}`, because the denominator is still :math:`2^k` (**except for the intercept term**, whose variance is reduced by the center points).
 
 Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we can multiply it by the critical :math:`t`-value at the desired confidence level in order to calculate the confidence limit. However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence. They also need the degrees of freedom of that standard error, because the critical :math:`t`-value depends on them. For example,
 
@@ -299,7 +299,7 @@ When the noise standard deviation grows in proportion to the response, the log s
 noise variance nearly constant. If the factors also act by scaling the response, their effects
 multiply on the original scale and add on the log scale, so the model needs fewer interaction terms.
 
-As an example, consider a :math:`2^4` factorial (16 runs) where the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89, 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method <DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, omitting the nonsignificant effects, there are only five parameters to estimate, including the intercept, so the noise variance is estimated as :math:`S_E^2 = \dfrac{39}{16-5} = 3.55`, with 11 degrees of freedom. The :math:`S_E(b_i)` value for all coefficients, except the intercept, is :math:`\sqrt{\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is ``scipy.stats.t.ppf(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \times 0.471 = 1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`.
+As an example, consider a :math:`2^4` factorial (16 runs) where the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89, 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method <DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, omitting the nonsignificant effects, there are only five parameters to estimate, including the intercept, so the noise variance is estimated as :math:`S_E^2 = \dfrac{39}{16-5} = 3.55`, with 11 degrees of freedom. The :math:`S_E(b_i)` value for every coefficient, the intercept included, is :math:`\sqrt{\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is ``scipy.stats.t.ppf(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \times 0.471 = 1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`.
 
 :factorial:`significance`, the designed-experiments app, opens these 16 runs with their results, fitted with only **A**, **B**, **D** and **BD**.
 

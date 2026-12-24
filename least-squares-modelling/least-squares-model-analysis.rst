@@ -5,7 +5,7 @@ Once we have fitted the |b0| and |b1| terms using the data and the equations fro
 
 #.	Analysis of variance: breaking down the data's variability into components
 
-#.	Confidence intervals for the model coefficients, :math:`b_0` and :math:`b_1`
+#.	Confidence intervals for the model parameters, :math:`\beta_0` and :math:`\beta_1`
 
 #.	Prediction error estimates for the :math:`y`-variable
 
@@ -49,12 +49,12 @@ Using the accompanying figure, we see that geometrically, at any fixed value of 
 	:scale: 45
 	:alt: Geometric breakdown of the distance from y to the mean of y into a model component and a residual component
 
-The total sum of squares (TSS) is the total variance in the vector of :math:`y`-data. This broken down into two components: the sum of squares due to regression, :math:`\sum \left(\hat{y}_i - \overline{y}\right)^2`, called RegSS, and the sum of squares of the residuals (RSS), :math:`\sum e_i^2 = e^T e`.
+The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This is broken down into two components: the sum of squares due to regression, :math:`\sum \left(\hat{y}_i - \overline{y}\right)^2`, called RegSS, and the sum of squares of the residuals (RSS), :math:`\sum e_i^2 = e^T e`.
 
 
 .. _LS-ANOVA-table:
 
-It is convenient to write these sums of squares (variances) in table form, called an Analysis of Variance (:index:`ANOVA`) table:
+It is convenient to write these sums of squares in table form, called an Analysis of Variance (:index:`ANOVA`) table:
 
 	=================== ========================================= ================================================== ======= ========================================
 	Type of variance    Distance                                  Degrees of freedom                                 SSQ     Mean square
@@ -167,7 +167,7 @@ Derivation of :math:`R^2`
 
 		\cos \theta_{ab} = \dfrac{a^Tb}{\|a\| \|b\|}
 
-As introduced by example in the previous part, :math:`R^2 = \dfrac{\text{RegSS}}{\text{TSS}} = \dfrac{\sum_i{ \left(\hat{y}_i - \overline{\mathrm{y}}\right)^2}}{\sum_i{ \left(y_i - \overline{\mathrm{y}}\right)^2}}`: simply the ratio between the variance we can explain with the model (RegSS) and the total variance we started off with (TSS). We can also write that :math:`R^2 = 1-\dfrac{\text{RSS}}{\text{TSS}}`, based on the fact that TSS = RegSS + RSS.
+As introduced by example in the previous part, :math:`R^2 = \dfrac{\text{RegSS}}{\text{TSS}} = \dfrac{\sum_i{ \left(\hat{y}_i - \overline{\mathrm{y}}\right)^2}}{\sum_i{ \left(y_i - \overline{\mathrm{y}}\right)^2}}`: simply the ratio between the variation we can explain with the model (RegSS) and the total variation we started off with (TSS). We can also write that :math:`R^2 = 1-\dfrac{\text{RSS}}{\text{TSS}}`, based on the fact that TSS = RegSS + RSS.
 
 From the above ratios it is straightforward to see that if :math:`R^2 = 0`, it requires that :math:`\hat{y}_i = \overline{\mathrm{y}}`: we are predicting just a flat line, the mean of the |y| data. On the other extreme, an :math:`R^2 = 1` implies that :math:`\hat{y}_i = y_i`, we have perfect predictions for every data point.
 
@@ -312,7 +312,7 @@ each sum of squares by its degrees of freedom:
 
 	R^2_\text{adj} = 1 - \dfrac{\text{RSS}/(n-k)}{\text{TSS}/(n-1)}
 
-where :math:`k=2` for the case of estimating a model :math:`y_i = b_0 + b_1 x_i`, as there are 2
+where :math:`k=2` for the case of estimating a model :math:`\hat{y}_i = b_0 + b_1 x_i`, as there are 2
 parameters.
 
 .. _LS_metric_matched_to_purpose:
@@ -343,13 +343,13 @@ observations the model has not seen.
 
 A higher :math:`R^2` does correspond to a narrower confidence interval and a smaller standard
 error, and for the single-|x| model the connection is exact. Writing
-:math:`z = b_1 / S_E(b_1)` for the ratio reported in the software output, and :math:`s_y` for the
+:math:`z = b_1 / S_E(b_1)`, which carries the sign of the slope, for the ratio reported in the software output, and :math:`s_y` for the
 standard deviation of the :math:`y`-data:
 
 .. math::
 	:label: R2-relation-to-SE
 
-	z = \dfrac{b_1}{S_E(b_1)} = \sqrt{\dfrac{(n-k)R^2}{1-R^2}} \qquad\qquad
+	|z| = \dfrac{|b_1|}{S_E(b_1)} = \sqrt{\dfrac{(n-k)R^2}{1-R^2}} \qquad\qquad
 	S_E = s_y \sqrt{\dfrac{(1-R^2)(n-1)}{n-k}}
 
 where :math:`k = 2` for the straight-line model, so :math:`n-k = 9` in the example below.
@@ -505,7 +505,7 @@ a model for a particular purpose is better assessed by:
   model performs on new, unseen and unused observations.
 
 
-Confidence intervals for the model coefficients |b0| and |b1|
+Confidence intervals for the model parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. Note:: A good reference for this section is the book by Fox (Chapter 6), and the book by Draper and Smith.
@@ -528,7 +528,7 @@ Assumptions required for analysis of the least squares model
 
 .. youtube:: https://www.youtube.com/watch?v=Qls1R2HOzy0&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=22
 
-Recall that the population (true) model is :math:`y_i = \beta_0 + \beta_1 x_i + \epsilon_i` and :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and :math:`\mathrm{e}` be the estimate of the true error :math:`\epsilon`. Note we are assuming imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`e_i`. For example, measurement error, structural error (we are not sure the process follows a linear structure), inherent randomness, and so on.
+Recall that the population (true) model is :math:`y_i = \beta_0 + \beta_1 x_i + \epsilon_i` and :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and :math:`\mathrm{e}` is the estimate of the true error :math:`\epsilon`. Note we are assuming imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`\epsilon_i`. For example, measurement error, structural error (we are not sure the process follows a linear structure), inherent randomness, and so on.
 
 Furthermore, our derivation for the confidence intervals of |b0| and |b1| requires that we assume:
 
@@ -736,7 +736,7 @@ The confidence interval for :math:`\beta_1`:
 		0.233  &\leq& \beta_1                         &\leq& 0.767	\\
 	\end{array}
 
-The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its upper bound. Notice that the slope always passes through the mean of the data :math:`(\overline{x}, \overline{y})`.
+The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its upper bound. Notice that the line always passes through the mean of the data :math:`(\overline{x}, \overline{y})`.
 
 .. image:: ../figures/least-squares/show-anscome-solution-marked.png
 	:width: 750px
@@ -816,38 +816,38 @@ The derivation for the :index:`prediction interval` is similar to that for |b1|.
 
 .. math::
 
-        \mathcal{V}\{y_*\} &= \mathcal{V}\{\overline{\mathrm{y}}\} + \mathcal{V}\{b_1(x_* - \overline{\mathrm{x}})\} + 2 \text{Cov}\{\overline{\mathrm{y}}, b_1(x_* - \overline{\mathrm{x}})\} \\
-        \mathcal{V}\{y_*\} &= \dfrac{S_E^2}{n} + (x_* - \overline{\mathrm{x}})^2 S_E^2(b_1) + 0
+        \mathcal{V}\{\hat{y}_*\} &= \mathcal{V}\{\overline{\mathrm{y}}\} + \mathcal{V}\{b_1(x_* - \overline{\mathrm{x}})\} + 2 \text{Cov}\{\overline{\mathrm{y}}, b_1(x_* - \overline{\mathrm{x}})\} \\
+        \mathcal{V}\{\hat{y}_*\} &= \dfrac{S_E^2}{n} + (x_* - \overline{\mathrm{x}})^2 S_E^2(b_1) + 0
 
-You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at :math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation at :math:`x_i` also carries its own error, of variance :math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:
+You may read the reference texts for the interesting derivation of this variance. However, this is only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at :math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation at :math:`x_*`, written :math:`y_\text{new}`, also carries its own error, of variance :math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:
 
-:math:`\mathcal{V}\{\hat{y}_i\} = S_E^2\left(1 + \dfrac{1}{n} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)`, where :math:`j` is the index for all points used to build the least squares model.
+:math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\} = S_E^2\left(1 + \dfrac{1}{n} + \dfrac{(x_* - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)`, where :math:`j` is the index for all points used to build the least squares model.
 
-We may construct a prediction interval in the standard manner. The quantity being bracketed is the new observation itself, :math:`y_\text{new}`: the difference :math:`y_\text{new} - \hat{y}_i` is normally distributed with mean zero and the variance :math:`\mathcal{V}\{\hat{y}_i\}` given above. We will use an estimate of this variance since we do not know the population variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at a given degree of confidence, e.g. 95%.
+We may construct a prediction interval in the standard manner. The quantity being bracketed is the new observation itself, :math:`y_\text{new}`: the difference :math:`y_\text{new} - \hat{y}_*` is normally distributed with mean zero and the variance :math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\}` given above. We will use an estimate of this variance since we do not know the population variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at a given degree of confidence, e.g. 95%.
 
 .. math::
 
     \begin{array}{rcccl}
-        -c_t &<& \dfrac{y_\text{new} - \hat{y}_i}{\sqrt{V\{\hat{y}_i\}}} &<& +c_t \\
-        \hat{y}_i -c_t \sqrt{V\{\hat{y}_i\}} &<& y_\text{new} &<& \hat{y}_i + c_t \sqrt{V\{\hat{y}_i\}}
+        -c_t &<& \dfrac{y_\text{new} - \hat{y}_*}{\sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}}} &<& +c_t \\
+        \hat{y}_* -c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}} &<& y_\text{new} &<& \hat{y}_* + c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}}
     \end{array}
 
-This is a prediction interval for a new observation, :math:`y_\text{new}`, at a new |x| value, :math:`x_i`. For example, if :math:`\hat{y}_i` = 20 at a given value of :math:`x_i`, and if :math:`c_t \sqrt{V\{\hat{y}_i\}}` = 5, then you will usually see written in reports and documents that, the prediction was :math:`20 \pm 5`. A more correct way of expressing this concept is to say the actual observation at the value of :math:`x_i` will lie within a bound from 15 to 25, with 95% confidence.
+This is a prediction interval for a new observation, :math:`y_\text{new}`, at a new |x| value, :math:`x_*`. For example, if :math:`\hat{y}_*` = 20 at a given value of :math:`x_*`, and if :math:`c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}}` = 5, then you will usually see written in reports and documents that, the prediction was :math:`20 \pm 5`. A more correct way of expressing this concept is to say the actual observation at the value of :math:`x_*` will lie within a bound from 15 to 25, with 95% confidence.
 
 Implications of the prediction error of a new |y|
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Let's understand the interpretation of :math:`\mathcal{V}\{\hat{y}_i\} = S_E^2 \left(1 + \dfrac{1}{n} + \dfrac{(x_i - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)` as the variance of the predicted :math:`\hat{y}_i` at the given value of :math:`x_i`. Using the previous example where we calculated the least squares line, now:
+Let's understand the interpretation of :math:`\mathcal{V}\{y_\text{new} - \hat{y}_*\} = S_E^2 \left(1 + \dfrac{1}{n} + \dfrac{(x_* - \overline{\mathrm{x}})^2}{\sum_j{\left( x_j - \overline{\mathrm{x}} \right)^2}}\right)` as the variance of the prediction error, :math:`y_\text{new} - \hat{y}_*`, at the given value of :math:`x_*`. Using the previous example where we calculated the least squares line, now:
 
 #.	Now let's say our :math:`x_\text{new}` happens to be :math:`\overline{\mathrm{x}}`, the center point of our data. Write down the upper and lower value of the prediction bounds for the corresponding :math:`\hat{y}`, given that :math:`c_t = 2.26` at the 95% confidence level.
 
-	- The LB = :math:`\hat{y}_i - c_t \sqrt{V\{\hat{y}_i\}} = 7.50 - 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 - 2.26  \times 1.292 = 7.50 - 2.92 = 4.58`
+	- The LB = :math:`\hat{y}_* - c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}} = 7.50 - 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 - 2.26  \times 1.292 = 7.50 - 2.92 = 4.58`
 
-	- The UB = :math:`\hat{y}_i + c_t \sqrt{V\{\hat{y}_i\}} = 7.50 + 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 + 2.26 \times 1.292 = 7.50 + 2.92 = 10.42`
+	- The UB = :math:`\hat{y}_* + c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}} = 7.50 + 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 + 2.26 \times 1.292 = 7.50 + 2.92 = 10.42`
 
-#.	Now move left and right, away from :math:`\overline{\mathrm{x}}`, and mark the confidence intervals. What general shape do they have?
+#.	Now move left and right, away from :math:`\overline{\mathrm{x}}`, and mark the prediction intervals. What general shape do they have?
 
-	-	The prediction bounds are curved: the term :math:`(x_i - \overline{\mathrm{x}})^2` under the square root is smallest at the center of the model and grows as :math:`x_i` moves away from :math:`\overline{\mathrm{x}}` in either direction. The narrowest prediction interval therefore occurs at the center of the model, and the interval widens progressively as one moves away from the model center. This is illustrated in the figure and makes intuitive sense as well.
+	-	The prediction bounds are curved: the term :math:`(x_* - \overline{\mathrm{x}})^2` under the square root is smallest at the center of the model and grows as :math:`x_*` moves away from :math:`\overline{\mathrm{x}}` in either direction. The narrowest prediction interval therefore occurs at the center of the model, and the interval widens progressively as one moves away from the model center. This is illustrated in the figure and makes intuitive sense as well.
 
 	.. image:: ../figures/least-squares/show-anscome-solution-with-yhat-bounds.png
 		:width: 900px
@@ -906,7 +906,7 @@ Make sure you can calculate the following values using the equations developed s
 	- The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
 	- The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again).
 	- The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
-	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
+	- You can construct the confidence interval for :math:`\beta_0` or :math:`\beta_1` from the estimate, its reported standard error and the critical value :math:`c_t` of the :math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.12; 0.88]`.
 	- The :math:`R^2 = 0.6665` value.
 	- The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA table <LS-ANOVA-table>`: :math:`F_0 = \dfrac{\text{RegSS}/(k-1)}{\text{RSS}/(n-k)}` on :math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside.
 	- Be able to calculate the residuals: :math:`e_i = y_i - \hat{y}_i = y_i - b_0 - b_1 x_i`. We expect the median of the residuals to be around 0, and the rest of the summary of the residuals gives a feeling for how far the residuals range about zero.
@@ -972,8 +972,8 @@ As for the first output, we can see at a glance:
 	- The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, but in our notes we have called this :math:`z = \dfrac{b_0 - \beta_0}{S_E(b_0)}`, evaluated here for the hypothesis :math:`\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the :math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical value :math:`c_t` of that distribution).
 	- The :math:`z`-value for the |b1| term is 4.241 (see the above comment again).
 	- The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
-	- You can construct the confidence interval for |b0| or |b1| by using their reported standard errors and multiplying by the corresponding :math:`t`-value. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you desire, for example, the 99% confidence interval, you can adjust the code: ``print(results.summary(alpha=1-0.99))``
-	- The :math:`R^2 = 0.6665` value.
+	- You can construct the confidence interval for :math:`\beta_0` or :math:`\beta_1` from the estimate, its reported standard error and the critical value :math:`c_t` of the :math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you desire, for example, the 99% confidence interval, you can adjust the code: ``print(results.summary(alpha=1-0.99))``
+	- The :math:`R^2 = 0.667` value.
 	- Be able to calculate the residuals: :math:`e_i = y_i - \hat{y}_i = y_i - b_0 - b_1 x_i`.
 
 

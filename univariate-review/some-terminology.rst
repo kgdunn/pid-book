@@ -3,7 +3,7 @@ Some terminology
 
 .. youtube:: https://www.youtube.com/watch?v=FIuU1REQvRM&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=7
 
-We review a couple of concepts that you should have seen in a prior statistical course or elsewhere. If unfamiliar, please type the word or concept in a search engine for more background.
+This section defines the terms used in the rest of the chapter. If unfamiliar, please type the word or concept in a search engine for more background.
 
 .. _univariate-population:
 
@@ -54,7 +54,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. _univariate_calculate_mean:
 
-	The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. For each measurement, :math:`x_i`, in your sample, the population mean is also called the :index:`expected value`, written as :math:`\mathcal{E}\left\{x\right\}`.
+	The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The population mean is also called the :index:`expected value`, written as :math:`\mathcal{E}\left\{x\right\}`.
 
 	.. math::
 		:nowrap:
@@ -120,7 +120,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. note::
 
-		The median is the most robust estimator of the sample location: it has a breakdown of 50%, which means that just under 50% of the data need to be replaced with unusual values before the median breaks down as a suitable estimate. The mean on the other hand has a breakdown value of :math:`1/n`, as only one of the data points needs to be unusual to cause the mean to be a poor estimate. To compute the median of a vector ``x``, use ``np.median(x)``.
+		The median is the most robust estimator of the sample location: it has a breakdown point of 50%, which means that the median stays a suitable estimate as long as fewer than half of the data are replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as only one of the data points needs to be unusual to cause the mean to be a poor estimate. To compute the median of a vector ``x``, use ``np.median(x)``.
 
 
 	Governments will report the median income, rather than the mean, to avoid influencing the value with the few very high earners and the many low earners. The median income per person is a more fair measure of location in this case.
@@ -131,7 +131,7 @@ We review a couple of concepts that you should have seen in a prior statistical 
 
 	.. math::
 
-			\text{mad}\left\{ x_i \right\} = c \cdot \text{median}\left\{ \| x_i - \text{median}\left\{ x_i \right\}  \|  \right\} \qquad\qquad \text{where}\qquad c = 1.4826
+			\text{mad}\left\{ x_i \right\} = c \cdot \text{median}\left\{ \left| x_i - \text{median}\left\{ x_i \right\}  \right|  \right\} \qquad\qquad \text{where}\qquad c = 1.4826
 
 	The constant :math:`c` makes the MAD consistent with the standard deviation when the observations :math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like the median, we can replace just under half the data with outliers before the MAD estimate becomes unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale="normal")`` from ``scipy.stats``.
 

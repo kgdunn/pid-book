@@ -6,7 +6,7 @@ Investigating an existing linear model
 Summary so far
 ~~~~~~~~~~~~~~~~~~~
 
-We have introduced the linear model, :math:`y = \beta_0 + \beta_1 x + \varepsilon` and shown how to estimate the 2 model parameters, :math:`b_0 = \hat{\beta}_0` and :math:`b_1 = \hat{\beta}_1`. This can be done on any data set without any additional assumptions. But, in order to calculate confidence intervals so we can better understand our model's performance, we must make several assumptions of the data. In the next sections we will learn how to interpret various plots that indicate when these assumptions are violated.
+We have introduced the linear model, :math:`y = \beta_0 + \beta_1 x + \epsilon` and shown how to estimate the 2 model parameters, :math:`b_0 = \hat{\beta}_0` and :math:`b_1 = \hat{\beta}_1`. This can be done on any data set without any additional assumptions. But, in order to calculate confidence intervals so we can better understand our model's performance, we must make several assumptions of the data. In the next sections we will learn how to interpret various plots that indicate when these assumptions are violated.
 
 Along the way, while investigating these assumptions, we will introduce some new topics:
 
@@ -191,7 +191,7 @@ Lack of independence in the data
 
 .. youtube:: https://www.youtube.com/watch?v=7fd8Qu1i3Dk&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=26
 
-The assumption of :index:`independence <single: independence in least squares>` in the data requires that values in the |y| variable are independent. Given that we have assumed the |x| variable to be fixed, this implies that the errors, :math:`e_i` are independent. Independence was required in the derivation of the standard errors: it is what allowed the variance of a sum to be written as the sum of the variances, with no covariance terms.
+The assumption of :index:`independence <single: independence in least squares>` in the data requires that values in the |y| variable are independent. Given that we have assumed the |x| variable to be fixed, this implies that the errors, :math:`\epsilon_i`, are independent of each other; we check this on the residuals, :math:`e_i`. Independence was required in the derivation of the standard errors: it is what allowed the variance of a sum to be written as the sum of the variances, with no covariance terms.
 
 Data are not independent when they are correlated with each other. This is common on slow moving processes: for example, measurements taken from a large reactor are unlikely to change much from one minute to the next.
 
@@ -205,7 +205,7 @@ If you suspect that there may be lack of independence, use plots of the residual
 	:scale: 70
 	:alt: Residuals plotted in time order showing unmodelled dynamics
 
-One way around the autocorrelation is to subsample - use only every :math:`k^\text{th}` sample, where :math:`k` is a certain number of gaps between the points. How do we know how many gaps to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
+One way around the autocorrelation is to subsample - keep one sample and skip the next :math:`k`, where :math:`k` is the gap between the points that are kept. How do we know how large a gap to leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ of the residuals to determine how many samples. You can use the ``autocorrelation(...)`` function in ``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with its approximate standard error: a lag is significant when its autocorrelation is more than about two standard errors from zero. Calculating the autocorrelation accurately requires a large data set, which is a requirement anyway if you need to subsample your data to obtain independence.
 
 Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the first case you would have to leave at least 16 samples between each sub-sample, while the second and third cases require a gap of 1 sample, i.e. use only every second data point. The number of significant lags is a lower bound on the gap. The significance band narrows as more observations are used, so a longer series from the same process shows more significant lags; the aim is a gap at which the autocorrelation is close to zero.
 
@@ -374,7 +374,7 @@ How can we detect when the linear model is not sufficient anymore?  While a q-q 
 	-	the predicted values of |y| (on the x-axis) against the residuals (y-axis)
 	-	the |x| values against the residuals (y-axis)
 
-Here we show both plots for the example just prior (where we used a linear model for a smaller sub-region). The last two plots look the same, because the predicted :math:`\hat{\mathrm{y}}` values, :math:`\hat{\mathrm{y}} = b_0 + b_1 x_1`; in other words, just a linear transformation of the |x| values.
+Here we show both plots for the example just prior (where we used a linear model for a smaller sub-region). The last two plots look the same, because the predicted :math:`\hat{\mathrm{y}}` values, :math:`\hat{\mathrm{y}} = b_0 + b_1 x`, are just a linear transformation of the |x| values.
 
 	.. image:: ../figures/least-squares/nonlinear-detection.png
 		:align: left

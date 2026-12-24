@@ -343,7 +343,7 @@ parallel-run indicator are exactly orthogonal, so neither steals from the other.
 The second parallel run gave titers 0.1470 log units lower, a titer 13.7% below the first, with a
 standard error of 0.06611: a *t* of 2.223 on 24 degrees of freedom. The four centre points on
 their own give a similar *t*, 2.587, and a *p*-value of 0.12, because they have two degrees of
-freedom to judge it on. The signal is the same size in both; only the design has
+freedom to judge it on. The *t* ratio is of similar size in both; only the thirty-run fit has
 the degrees of freedom to call it. The shift is subtracted from the second parallel run's
 responses, and the rest of the analysis works on the adjusted values.
 

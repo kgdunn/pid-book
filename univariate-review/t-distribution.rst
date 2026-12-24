@@ -67,7 +67,7 @@ We will come back to :eq:`distribution-for-sample-average` in a minute; let's fi
 Calculating the t-distribution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--	We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the probability density values, :math:`p(x)`, of the :math:`t`-distribution (compare this to the ``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution).
+-	We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the probability density, :math:`p(x)`, of the :math:`t`-distribution (compare this to the ``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution).
 
 	.. code-block:: python
 
@@ -178,7 +178,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 
 #.	Assume, for some hypothetical reason, that we know the population viscosity standard deviation is :math:`\sigma=3.5` units. Calculate a lower and upper bound for :math:`\mu`:
 
-		The interval is calculated using from an :ref:`earlier equation when discussing the normal distribution <univariate_eqn_CI-mean-variance-known>`:
+		The interval is calculated from an :ref:`earlier equation when discussing the normal distribution <univariate_eqn_CI-mean-variance-known>`:
 
 		.. math::
 
@@ -197,7 +197,7 @@ If we repeat this process with a different set of 9 samples we will get a differ
 
 		It comes from the :math:`t`-distribution with :math:`n-1 = 8` degrees of freedom, and is given by :math:`\displaystyle \frac{\overline{x} - \mu}{s/\sqrt{n}}`
 
-#.	Construct an interval, symbolically, that will contain the population mean of the viscosity. Also calculate the lower and upper bounds of the interval assuming the internal to span 95\% of the area of this distribution.
+#.	Construct an interval, symbolically, that will contain the population mean of the viscosity. Also calculate the lower and upper bounds of the interval assuming the interval spans 95\% of the area of this distribution.
 
 		The interval is calculated using :eq:`CI-mean-variance-unknown`:
 

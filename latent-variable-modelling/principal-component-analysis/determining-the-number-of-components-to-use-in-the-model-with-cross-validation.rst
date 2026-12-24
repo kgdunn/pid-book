@@ -172,7 +172,8 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	# scheme centres and scales inside every fold, and measures its error
 	# in that same space, so the units a column arrives in do not affect
 	# its weight in the curve. That matters here: Mw carries 99.5% of the
-	# raw sum of squares, and a scheme measuring in the input units would
+	# sum of squares about the column means, in the raw units, and a
+	# scheme measuring in the input units would
 	# return Mw's own curve. Pass the raw block: one that is already
 	# mean-centred and scaled to unit variance gives the same numbers, but
 	# the library then warns, because scaling fitted on all the rows leaks

@@ -84,15 +84,15 @@ Analysis of a factorial design: main effects
 
 .. _kg-main-effect:
 
-The first step is to calculate the :index:`main effect` of each variable. The effects are considered, by convention, to be the difference from the high level to the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
+The first step is to calculate the :index:`main effect` of each variable. By convention, an effect is the outcome at the high level minus the outcome at the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
 
 .. youtube:: https://www.youtube.com/watch?v=fPbd74KN7zw&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=37
 
-Consider the two runs where :math:`S` is at the |-| level for both experiments 1 and 2. The only change between these two runs is the **temperature**, so the temperature effect is :math:`\Delta T_{S-} = 60-69 = -9\%\,\,\text{per}\,\,(354-338)~\text{K}`, that is, a :math:`-9\%` change in the conversion outcome per :math:`+16~\text{K}` change in the temperature.
+Consider the two runs where :math:`S` is at the |-| level for both experiments 1 and 2. The only change between these two runs is the **temperature**, so the temperature effect is :math:`\Delta y_{T \mid S-} = 60-69 = -9\%\,\,\text{per}\,\,(354-338)~\text{K}`, that is, a :math:`-9\%` change in the conversion outcome per :math:`+16~\text{K}` change in the temperature. The subscript names the factor that was changed and the level at which the other factor was held, and the change is in percentage points of conversion (from 69% to 60%), here and in the rest of this section.
 
-Runs 3 and 4 both have :math:`S` at the |+| level. Again, the only change is in the **temperature**: :math:`\Delta T_{S+} = 53-64 = -11\%` per :math:`+16~\text{K}`. So we now have two temperature effects, and the average of them is a :math:`-10\%` change in conversion per :math:`+16~\text{K}` change in temperature.
+Runs 3 and 4 both have :math:`S` at the |+| level. Again, the only change is in the **temperature**: :math:`\Delta y_{T \mid S+} = 53-64 = -11\%` per :math:`+16~\text{K}`. So we now have two temperature effects, and the average of them is a :math:`-10\%` change in conversion per :math:`+16~\text{K}` change in temperature.
 
-We can perform a similar calculation for the main effect of substrate concentration, :math:`S`, by comparing experiments 1 and 3: :math:`\Delta S_{T-} = 64-69 = -5\%\,\,\text{per}\,\,0.5\,\text{g/L}`, while experiments 2 and 4 give :math:`\Delta S_{T+} = 53-60 = -7\%` per :math:`0.5\,\text{g/L}`. So the average main effect for :math:`S` is a :math:`-6\%` change in conversion for every :math:`0.5\,\text{g/L}` change in substrate concentration. You should use the following :ref:`graphical method <DOE-fig-Calculate-main-effects>` when calculating main effects from a cube plot by hand.
+We can perform a similar calculation for the main effect of substrate concentration, :math:`S`, by comparing experiments 1 and 3: :math:`\Delta y_{S \mid T-} = 64-69 = -5\%\,\,\text{per}\,\,0.5\,\text{g/L}`, while experiments 2 and 4 give :math:`\Delta y_{S \mid T+} = 53-60 = -7\%` per :math:`0.5\,\text{g/L}`. So the average main effect for :math:`S` is a :math:`-6\%` change in conversion for every :math:`0.5\,\text{g/L}` change in substrate concentration. You should use the following :ref:`graphical method <DOE-fig-Calculate-main-effects>` when calculating main effects from a cube plot by hand.
 
 
 .. _DOE-fig-Calculate-main-effects:
@@ -172,8 +172,8 @@ Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-examp
 
 The effect of temperature for this system, at each level of :math:`S`, is
 
-		-	:math:`\Delta T_{S-} = 79 - 77 = 2\%` per 10 K
-		-	:math:`\Delta T_{S+} = 89 - 81 = 8\%` per 10 K
+		-	:math:`\Delta y_{T \mid S-} = 79 - 77 = 2\%` per 10 K
+		-	:math:`\Delta y_{T \mid S+} = 89 - 81 = 8\%` per 10 K
 
 which means that the temperature main effect, the average of the two, is 5% per 10 K.
 
@@ -181,8 +181,8 @@ Notice how different the temperature effect is at the low and high levels of :ma
 
 Similarly, the effect of substrate concentration, at each level of :math:`T`, is
 
-		-	:math:`\Delta S_{T-} = 81 - 77 = 4\%` per 0.75 g/L
-		-	:math:`\Delta S_{T+} = 89 - 79 = 10\%` per 0.75 g/L
+		-	:math:`\Delta y_{S \mid T-} = 81 - 77 = 4\%` per 0.75 g/L
+		-	:math:`\Delta y_{S \mid T+} = 89 - 79 = 10\%` per 0.75 g/L
 
 which gives the substrate concentration main effect, the average of the two, as 7% per 0.75 g/L.
 

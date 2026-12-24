@@ -35,7 +35,7 @@ In PCA, the objective was to best explain :math:`\mathbf{X}_a`. To do this we ca
 
 	\max : \mathbf{t}'_a \mathbf{t}_a \qquad \text{subject to}\quad \mathbf{p}'_a \mathbf{p}_a = 1.0
 
-The above was shown to be a concise mathematical way to state that these scores and loadings best explain |X|; no other loading direction will have greater variance of :math:`\mathbf{t}'_a`. (The scores have mean of zero, so their variance is proportional to :math:`\mathbf{t}'_a \mathbf{t}_a`).
+The above was shown to be a concise mathematical way to state that these scores and loadings best explain |X|; no other loading direction will have greater variance of :math:`\mathbf{t}_a`. (The scores have mean of zero, so their variance is proportional to :math:`\mathbf{t}'_a \mathbf{t}_a`).
 
 For PCA, for the :math:`a^\text{th}` component, we can calculate the scores as follows (we are projecting the values in :math:`\mathbf{X}_a` onto the loading direction :math:`\mathbf{p}_a`):
 
@@ -43,7 +43,7 @@ For PCA, for the :math:`a^\text{th}` component, we can calculate the scores as f
 
 	\mathbf{t}_a = \mathbf{X}_a \mathbf{p}_a
 
-Now let's look at PLS. Earlier we said that PLS extracts a single set of scores, |T|, from |X| and |Y| simultaneously. That wasn't quite true, but it is still an accurate statement!  PLS actually extracts two sets of scores, one set for |X| and another set for |Y|. We write these scores for each space as:
+Now let's look at PLS. Earlier we said that PLS extracts a single set of scores, |T|, from |X| and |Y| simultaneously. That was a simplification.  PLS actually extracts two sets of scores, one set for |X| and another set for |Y|. We write these scores for each space as:
 
 .. math::
 	:nowrap:
@@ -68,7 +68,7 @@ Now covariance is a hard number to interpret; a large covariance can come from a
 	\text{Cov}\left(\mathbf{t}_a, \mathbf{u}_a\right) &= \text{Correlation}\left(\mathbf{t}_a, \mathbf{u}_a\right) \times \sqrt{\text{Var}\left(\mathbf{t}_a\right)}\times \sqrt{\text{Var}\left(\mathbf{u}_a\right)} \\
 	\text{Cov}\left(\mathbf{t}_a, \mathbf{u}_a\right) &\propto \text{Correlation}\left(\mathbf{t}_a, \mathbf{u}_a\right) \times \sqrt{\mathbf{t}'_a \mathbf{t}_a}  \times \sqrt{\mathbf{u}'_a \mathbf{u}_a} \\
 
-As this shows then, maximizing the covariance between :math:`\mathbf{t}'_a` and :math:`\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:
+As this shows then, maximizing the covariance between :math:`\mathbf{t}_a` and :math:`\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:
 
 	#. The explanation of the |X|-space: given by :math:`\sqrt{\mathbf{t}'_a \mathbf{t}_a}`
 
@@ -78,7 +78,7 @@ As this shows then, maximizing the covariance between :math:`\mathbf{t}'_a` and 
 
 Maximizing a product does not maximize each of its factors. A PLS component gives up some of the variance it could explain in |X| (the PCA direction explains more), and some of the correlation it could have with |Y|, to make the product of the three as large as possible.
 
-These scores, :math:`\mathbf{t}'_a` and :math:`\mathbf{u}_a`, are found subject to the constraints that :math:`\mathbf{\mathbf{w}'_a \mathbf{w}_a} = 1.0` and :math:`\mathbf{\mathbf{c}'_a \mathbf{c}_a} = 1.0`. This is similar to PCA, where the loadings :math:`\mathbf{p}_a` were constrained to unit length. In this statement of the objective we constrain the weights for |X|, called :math:`\mathbf{w}_a`, and the loadings for |Y|, called :math:`\mathbf{c}_a`, to unit length. The :ref:`NIPALS algorithm <LVM_PLS_calculation>` finds the same directions, but keeps only :math:`\mathbf{w}_a` at unit length: it leaves :math:`\mathbf{c}_a` as the regression slopes of :math:`\mathbf{Y}_a` on :math:`\mathbf{t}_a`, so the :math:`\mathbf{c}_a` and :math:`\mathbf{u}_a` it reports differ from the unit-length versions by a scale factor.
+These scores, :math:`\mathbf{t}_a` and :math:`\mathbf{u}_a`, are found subject to the constraints that :math:`\mathbf{\mathbf{w}'_a \mathbf{w}_a} = 1.0` and :math:`\mathbf{\mathbf{c}'_a \mathbf{c}_a} = 1.0`. This is similar to PCA, where the loadings :math:`\mathbf{p}_a` were constrained to unit length. In this statement of the objective we constrain the weights for |X|, called :math:`\mathbf{w}_a`, and the loadings for |Y|, called :math:`\mathbf{c}_a`, to unit length. The :ref:`NIPALS algorithm <LVM_PLS_calculation>` finds the same directions, but keeps only :math:`\mathbf{w}_a` at unit length: it leaves :math:`\mathbf{c}_a` as the regression slopes of :math:`\mathbf{Y}_a` on :math:`\mathbf{t}_a`, so the :math:`\mathbf{c}_a` and :math:`\mathbf{u}_a` it reports differ from the unit-length versions by a scale factor.
 
 The above is the criterion that each component of the NIPALS algorithm satisfies, on the deflated matrices :math:`\mathbf{X}_a` and :math:`\mathbf{Y}_a`. A closely related variant, `known as SIMPLS <https://literature.learnche.org/item/79/simpls-an-alternative-approach-to-partial-least-squares-regression>`_, maximizes the same covariance without deflating |X| and |Y|, with the scores constrained to be orthogonal; the two give the same model for a single |y|-variable, and slightly different models for several.
 
@@ -100,7 +100,7 @@ A geometric interpretation of PLS
 	:width: 900px
 	:align: center
 
-We assume here that you understand how the scores are the perpendicular projection of each data point onto each direction vector (if not, please review the :ref:`relevant section <LVM_PCA_geometric_interpretation>` in the PCA notes). In PLS though, the direction vectors, :math:`\mathbf{w}_1` and :math:`\mathbf{c}_1`, are found and each observation is projected onto the direction. The point at which each observation lands is called the |X|-space score, :math:`t_i`, or the |Y|-space score, :math:`u_i`. These scores are found so that the covariance between the :math:`t`-values and :math:`u`-values is maximized.
+We assume here that you understand how the scores are the perpendicular projection of each data point onto each direction vector (if not, please review the :ref:`relevant section <LVM_PCA_geometric_interpretation>` in the PCA section). In PLS though, the direction vectors, :math:`\mathbf{w}_1` and :math:`\mathbf{c}_1`, are found and each observation is projected onto the direction. The point at which each observation lands is called the |X|-space score, :math:`t_i`, or the |Y|-space score, :math:`u_i`. These scores are found so that the covariance between the :math:`t`-values and :math:`u`-values is maximized.
 
 .. image:: ../../figures/pls/geometric-interpretation-of-PLS-step3.png
 	:alt:	../../figures/pls/geometric-interpretation-of-PLS.svg

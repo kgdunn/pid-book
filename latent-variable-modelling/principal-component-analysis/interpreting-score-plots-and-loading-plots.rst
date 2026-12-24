@@ -7,7 +7,7 @@ Interpreting score plots
 	pair: interpret score plot; latent variable modelling
 	single: score plot
 
-Before summarizing some points about how to interpret a score plot, let's quickly repeat what a score value is. There is one score value for each observation (row) in the data set, so there are are :math:`N` score values for the first component, another :math:`N` for the second component, and so on.
+Before summarizing some points about how to interpret a score plot, let's quickly repeat what a score value is. There is one score value for each observation (row) in the data set, so there are :math:`N` score values for the first component, another :math:`N` for the second component, and so on.
 
 The score value for an observation, for say the first component, is the distance from the origin, along the direction (loading vector) of the first component, up to the point where that observation projects onto the direction vector. We repeat :ref:`an earlier figure here <LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations.
 
@@ -22,7 +22,7 @@ We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_
 .. math::
 	t_{i,a} = x_{i,1}\,\, p_{1,a} + x_{i,2}\,\, p_{2,a} + \ldots + x_{i,k}\,\, p_{k,a} + \ldots + x_{i,K}\,\, p_{K,a}
 
-The first score vector, :math:`\mathbf{t}_1`,explains the greatest variation in the data; it is considered the most important score from that point of view, at least when we look at a data set for the first time. (After that we may find other scores that are more interesting). Then we look at the second score, which explains the next greatest amount of variation in the data, then the third score, and so on. Most often we will plot:
+The first score vector, :math:`\mathbf{t}_1`, explains the greatest variation in the data; it is considered the most important score from that point of view, at least when we look at a data set for the first time. (After that we may find other scores that are more interesting). Then we look at the second score, which explains the next greatest amount of variation in the data, then the third score, and so on. Most often we will plot:
 
 	*	time-series plots of the scores, or sequence order plots, depending on how the rows of |X| are ordered
 
@@ -51,7 +51,7 @@ It shows how the process was operating in region A, then moved to region B and f
 
 **Outliers**
 
-Outliers are readily detected in a score plot, and using the equation below we can see why. Recall that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is operating at the mean level will be roughtly zero. An observation that is at the mean value for all :math:`K` variables will have a score vector of :math:`\mathbf{t}_i = [0, 0, \ldots, 0]`. An observation that is unusual when the variables are considered together is called a :index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single variable. One kind has one or more score values that are far from zero, and will show up on the outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up in the :ref:`SPE <LVM_geometric_predictions>` instead.
+Outliers are readily detected in a score plot, and using the equation below we can see why. Recall that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is operating at the mean level will be roughly zero. An observation that is at the mean value for all :math:`K` variables will have a score vector of :math:`\mathbf{t}_i = [0, 0, \ldots, 0]`. An observation that is unusual when the variables are considered together is called a :index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single variable. One kind has one or more score values that are far from zero, and will show up on the outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up in the :ref:`SPE <LVM_geometric_predictions>` instead.
 
 Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to cause :math:`t_{i,a}` to be large:
 
@@ -110,7 +110,7 @@ A loading describes the whole data set, while a contribution describes one obser
 variable with a large loading contributes nothing to an observation that sits at that variable's
 average value.
 
-This gives a more accurate indication of exactly how the low :math:`t_i` value was achieved. Previously we had said that pastry 33 was denser than the other pastries, and had a higher fracture angle; now we can see the relative contributions from each variable more clearly.
+This gives a more accurate indication of exactly how the low :math:`t_{33,1}` value was achieved. Previously we had said that pastry 33 was denser than the other pastries, and had a higher fracture angle; now we can see the relative contributions from each variable more clearly.
 
 In the figure from the FCC process (in the :ref:`preceding subsection on clustering <LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the other observations. This indicates that the process was operating differently around that time. If the model is built only from normal operation, then normal operation is found around the center of the score plot. These outlying observations can be investigated as to why they are unusual by constructing contribution bar plots for a few of the points in cluster C.
 
@@ -120,13 +120,13 @@ Any strong and consistent time-based or sequence-order trends in the raw data wi
 
 **Colour-coding**
 
-Plotting any two score variables on a scatter plot shows how the observations are spread in those two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For example, a binary colour scheme could denote success of failure of each observation.
+Plotting any two score variables on a scatter plot shows how the observations are spread in those two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For example, a binary colour scheme could denote success or failure of each observation.
 
 A continuous 3rd variable can be implied using a sequential colour scale, going from light to dark, together with an accompanying legend. For example profitability of operation at that point, or some other process variable. A 4th dimension could be inferred by plotting smaller or larger points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>` earlier.
 
 **Summary**
 
-*	Points close the average appear at the origin of the score plot.
+*	Points close to the average appear at the origin of the score plot.
 
 *	Scores further out are either outliers or naturally extreme observations.
 
@@ -164,9 +164,9 @@ Let's consider another visual example where two variables, :math:`x_1` and :math
 	:width: 750px
 	:align: center
 
-A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1` direction as it has in the :math:`-x_2` direction. The direction could be represented as :math:`p_1 = [+1,\, -1,\, 0]`, or rescaled as a unit vector:  :math:`p_1 = [+0.707,\, -0.707,\, 0]`. An equivalent representation, with exactly the same interpretation, could be :math:`p_1 = [-0.707,\, +0.707,\, 0]`.
+A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1` direction as it has in the :math:`-x_2` direction. The direction could be represented as :math:`\mathbf{p}_1 = [+1,\, -1,\, 0]`, or rescaled as a unit vector:  :math:`\mathbf{p}_1 = [+0.707,\, -0.707,\, 0]`. An equivalent representation, with exactly the same interpretation, could be :math:`\mathbf{p}_1 = [-0.707,\, +0.707,\, 0]`.
 
-This illustrates two points:
+This illustrates three points:
 
 	*	Variables which have little contribution to a direction have almost zero weight in that loading.
 	*	Strongly correlated variables, will have approximately the same weight value when they are positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each other, while negatively correlated variables will appear diagonally opposite each other. This holds for variables far from the origin of the loadings plot, that is, variables which those two components explain well.

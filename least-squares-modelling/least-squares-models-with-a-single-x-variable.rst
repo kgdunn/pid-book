@@ -85,7 +85,7 @@ The least squares problem can be posed as an :index:`unconstrained optimization`
 		\min_{\displaystyle b_0, b_1} f(b_0, b_1) &= \sum_{i=1}^{n}{(e_i)^2} \\
 												  &= \sum_{i=1}^{n}{\left(y_i - b_0 - b_1 x_i\right)^2}
 
-Returning to our example of the gas cylinder. In this case we know that :math:`\beta_0 = 0` from theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect :math:`b_1 \approx \beta_1 = \dfrac{nR}{V} = \dfrac{(14.1 \text{~mol})(8.314 \text{~J/(mol.K)})}{20 \times 10^{-3} \text{m}^3} = 5.861 \text{~kPa/K}`. So construct equally spaced points of :math:`5.3 \leq b_1 \leq 6.4`, set :math:`b_0 = 0`. Then calculate the objective function using the :math:`(x_i, y_i)` data points recorded earlier using :eq:`define-2-LS-optimization`.
+Returning to our example of the gas cylinder. In this case we know that :math:`\beta_0 = 0` from theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect :math:`b_1 \approx \beta_1 = \dfrac{nR}{V} = \dfrac{(14.1 \text{~mol})(8.314 \text{~J/(mol.K)})}{20 \times 10^{-3} \text{m}^3} = 5.861 \text{~kPa/K}`, where :math:`n` in this one expression is the amount of gas, 14.1 mol, and not the number of data pairs. So construct equally spaced points of :math:`5.3 \leq b_1 \leq 6.4`, set :math:`b_0 = 0`. Then calculate the objective function using the :math:`(x_i, y_i)` data points recorded earlier using :eq:`define-2-LS-optimization`.
 
 .. code-block:: python
 
@@ -170,7 +170,7 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 
 #.	How could the denominator term for :math:`b_1` equal zero?  And what would that mean?
 
-	-	This shows that as long as there is variation in the :math:`x`-data that we will obtain a solution. We get no solution to the least squares objective if there is no variation in the data.
+	-	This shows that as long as there is variation in the :math:`x`-data that we will obtain a solution. With no variation in the :math:`x`-data there is no unique solution: every line through :math:`(\overline{\mathrm{x}}, \overline{\mathrm{y}})` fits equally well.
 
 .. _LS-class-example:
 

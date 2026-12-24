@@ -37,7 +37,7 @@ In this section we outline the process required to use an existing PCA model. Wh
 	 	.. math::
 			\widehat{\mathbf{x}}'_\text{new} = \mathbf{t}'_\text{new} \mathbf{P}'
 
-	#.	The residual vector is the difference between the actual observation and its projection onto the plane. The :math:`K` individual entries inside this residual vector are also the called the *contributions* to the error.
+	#.	The residual vector is the difference between the actual observation and its projection onto the plane. The :math:`K` individual entries inside this residual vector are also called the *contributions* to the error.
 
 		.. math::
 			\mathbf{e}'_\text{new} = \mathbf{x}'_{\text{new}} - \widehat{\mathbf{x}}'_\text{new}

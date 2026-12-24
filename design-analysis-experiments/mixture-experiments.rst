@@ -9,7 +9,7 @@ Mixture experiments
 	pair: mixture experiment; experiments
 	single: simplex (mixture design)
 	single: ternary plot
-	single: Scheffe model
+	single: Scheffé model
 
 .. _kg-mixture-design:
 
@@ -56,7 +56,7 @@ How the constraint changes the model
 The mixture constraint removes three kinds of term that appear in ordinary response-surface
 models. Each removal is a case of :ref:`perfect collinearity <DOE-categorical-factors>`: a column
 of the model matrix :math:`\mathbf{X}` equals a linear combination of other columns, so
-:math:`\mathbf{X}^T\mathbf{X}` is singular and the least squares estimator does not exist.
+:math:`\mathbf{X}^T\mathbf{X}` is singular, cannot be inverted, and the least squares coefficients are not unique.
 
 *No intercept.* If the model has one term per ingredient, those :math:`q` columns sum to a column
 of ones in every row, which is the intercept column. The intercept is therefore redundant and is
@@ -76,17 +76,18 @@ A pure quadratic :math:`x_i^2` is thus a linear combination of the ingredient's 
 and its cross-products with the other ingredients. Once the linear and two-factor terms are in
 the model, the pure quadratics add nothing and must be left out.
 
-*No process-variable main effects (when all their blends are present).* If a process variable
+*No process-variable main effects (when the process variable is crossed with every ingredient's
+linear term).* If a process variable
 :math:`z` (an ordinary factor such as temperature) is crossed with every ingredient, then
 :math:`z x_1 + z x_2 + \cdots + z x_q = z\,(x_1 + \cdots + x_q) = z`, so the main effect of
 :math:`z` is redundant with its interactions and is dropped.
 
-Scheffe models
+Scheffé models
 ~~~~~~~~~~~~~~~~
 
 .. _kg-scheffe-model:
 
-The standard models for a mixture response are the *Scheffe* models, which build in the removals
+The standard models for a mixture response are the *Scheffé* models, which build in the removals
 above. In :math:`q` ingredients, the first-order model is
 
 .. math::
@@ -112,7 +113,7 @@ of the two ingredients gives a response above the linear-blending value
 :math:`\beta_i x_i + \beta_j x_j` (synergistic blending), and a negative one a response below it (antagonistic blending). The
 departure is :math:`\beta_{ij} x_i x_j`, largest at the 50:50 blend, where it equals
 :math:`\beta_{ij}/4`. Whether a response above or below linear blending is wanted depends on the
-response. These readings hold in the Scheffe form: rewriting
+response. These readings hold in the Scheffé form: rewriting
 the model through the mixture constraint gives the same fitted surface with different coefficients.
 
 .. _kg-simplex-lattice-design:
@@ -120,7 +121,7 @@ the model through the mixture constraint gives the same fitted surface with diff
 .. _kg-simplex-centroid-design:
 
 The support points of these models sit at recognisable places on the simplex. A second-order
-Scheffe model in three ingredients has six terms (three linear, three blends), and its natural
+Scheffé model in three ingredients has six terms (three linear, three blends), and its natural
 runs are the three pure-component vertices and the three edge midpoints. These six runs are the
 :index:`simplex-lattice design` for a second-order model in three ingredients. The overall
 centroid is a common extra run, held back to check the fit. Adding it gives seven runs, the
@@ -151,7 +152,7 @@ centroid is a common extra run, held back to check the fit. Adding it gives seve
 	:width: 500px
 	:alt: mixture-scheffe-design.py
 
-	Support points of a second-order Scheffe model in three ingredients: the three pure-component
+	Support points of a second-order Scheffé model in three ingredients: the three pure-component
 	vertices and the three binary-blend edge midpoints, with the overall centroid as an optional
 	check run.
 
@@ -160,11 +161,14 @@ Lower bounds and pseudocomponents
 
 .. _kg-pseudocomponent:
 
-Ingredients often carry lower bounds: a recipe may need at least some of each component. Suppose
+Ingredients often carry lower bounds: a recipe may need at least some of each component. In this
+subsection only, :math:`a_i` stands for the actual proportion of ingredient :math:`i`, and
+:math:`x_i` for its pseudocomponent, defined below. Suppose
 three ingredients :math:`a_1, a_2, a_3` obey :math:`0.2 \le a_1 \le 0.8`,
-:math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. The lower bounds remove a smaller
-triangle from each corner, but the region that remains is still a simplex of the same shape as
-the original. The same kind of design is then optimal for the constrained region as for the full
+:math:`0.2 \le a_2 \le 0.8`, and :math:`0.0 \le a_3 \le 0.6`. Each lower bound removes a strip
+along the edge opposite that ingredient's vertex. The region that remains is still a simplex, a
+smaller triangle of the same shape and orientation as the original, here with vertices
+:math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)` and :math:`(0.2, 0.2, 0.6)`. The same kind of design is then optimal for the constrained region as for the full
 one, once we work in *pseudocomponents*:
 
 .. math::
@@ -172,7 +176,7 @@ one, once we work in *pseudocomponents*:
 	x_i = \frac{a_i - L_i}{1 - \sum_{j=1}^{q} L_j},
 
 where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponents lie between
-zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 100\%` does not mean a pure
+zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 1` does not mean a pure
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
 and :math:`a_3 = 0.0`.
 
@@ -199,7 +203,7 @@ Mixture experiments with process variables
 
 In practice the ingredients are rarely the only factors of interest. Ordinary *process
 variables*, such as temperature or mixing speed, often matter too. Such a study is a
-*mixture-process variable* experiment, and its model is built by crossing a Scheffe model in the
+*mixture-process variable* experiment, and its model is built by crossing a Scheffé model in the
 ingredients with a response-surface model in the process variables. Following the removals above,
 the combined model has no intercept and no process-variable main effects.
 
