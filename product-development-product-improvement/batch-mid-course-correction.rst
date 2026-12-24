@@ -1516,7 +1516,7 @@ Further reading
 
 The methods used on this page, in their original sources:
 
-* Yuichi Yabuki and John F. MacGregor, "Product quality control in semibatch reactors using
+* Yasuaki Yabuki and John F. MacGregor, "Product quality control in semibatch reactors using
   midcourse correction policies", *Industrial and Engineering Chemistry Research*, **36**,
   1268-1275, 1997. `<https://doi.org/10.1021/ie960536m>`_ Mid-course correction policies with a
   no-control region, the role the dead band plays on this page.
