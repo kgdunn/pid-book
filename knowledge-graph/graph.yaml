@@ -1971,12 +1971,12 @@ nodes:
 - id: overall_desirability
   name: Overall desirability
   type: Criterion
-  definition: "One of several ways to combine responses: the importance-weighted geometric mean of the individual desirabilities (unweighted, as Derringer and Suich proposed, when importances are equal). One failed specification makes it zero."
+  definition: "One of several ways to combine responses: the importance-weighted geometric mean of the individual desirabilities (unweighted, as in Derringer and Suich, when importances are equal). One failed specification makes it zero."
   aliases:
   - Desirability
   book_label: DOE-desirability
   evidence: design-analysis-experiments/multi-response-optimization.rst:310
-  quote: "the unweighted geometric mean that Derringer and Suich proposed"
+  quote: "the unweighted geometric mean that Derringer and Suich use"
 - id: confirm_the_prediction
   name: Confirm the prediction
   type: Guideline
