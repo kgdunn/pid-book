@@ -16,7 +16,7 @@ For example, you are responsible for a cell-culture bioreactor at a pharmaceutic
 
 Furthermore, we are probably interested in only the 5 main effects and 10 two-factor interactions (2fi). The remaining 10 three-factor interactions, 5 four-factor interactions, a single five-factor interaction are likely not too important either, at least initially. A full factorial would estimate 32 effects, even if we are likely only interested in at most 16 of them (5 main effects + 10 of the 2fi's + 1 intercept).
 
-Running a half fraction, or quarter fraction, of the full set will allow us to estimate the main effects and two-factor interactions (2fi) in many cases, at the expense of *confounding* the higher interactions. [We will explain exactly what is meant by that term *confounding* later on, but for now you can interpret it is as 'confused with'].
+Running a half fraction, or quarter fraction, of the full set will allow us to estimate the main effects and two-factor interactions (2fi) in many cases, at the expense of *confounding* the higher interactions. [We will explain exactly what is meant by that term *confounding* later on, but for now you can interpret it as 'confused with'].
 
 .. _kg-three-factor-interaction:
 

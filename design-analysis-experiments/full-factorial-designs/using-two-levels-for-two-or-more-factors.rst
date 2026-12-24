@@ -84,7 +84,7 @@ Analysis of a factorial design: main effects
 
 .. _kg-main-effect:
 
-The first step is to calculate the :index:`main effect` of each variable. The effects are considered, by convention, to be the difference from the high level to the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
+The first step is to calculate the :index:`main effect` of each variable. By convention, an effect is the outcome at the high level minus the outcome at the low level. So the interpretation of a main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable.
 
 .. youtube:: https://www.youtube.com/watch?v=fPbd74KN7zw&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=37
 

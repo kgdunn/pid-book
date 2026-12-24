@@ -159,6 +159,6 @@ The main points from this section are:
 	*	Latent variables capture, in some way, an underlying phenomenon in the system being investigated.
 	*	After calculating the latent variables in a system, we can use these fewer number of variables, instead of the :math:`K` columns of raw data. This is because the actual measurements are *correlated* with the latent variable.
 
-The examples given so far showed what a single latent variables is. In practice we usually obtain several latent variables for a data array. At this stage you likely have more questions, such as "*how many latent variables are there in a matrix*" and "*how are the values in* |P| *chosen*", and "*how do we know these latent variables are a good summary of the original data*"?
+The examples given so far showed what a single latent variable is. In practice we usually obtain several latent variables for a data array. At this stage you likely have more questions, such as "*how many latent variables are there in a matrix*" and "*how are the values in* |P| *chosen*", and "*how do we know these latent variables are a good summary of the original data*"?
 
 We address these issues more formally in the next section on :ref:`principal component analysis <SECTION_PCA>`.

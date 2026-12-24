@@ -49,12 +49,12 @@ Using the accompanying figure, we see that geometrically, at any fixed value of 
 	:scale: 45
 	:alt: Geometric breakdown of the distance from y to the mean of y into a model component and a residual component
 
-The total sum of squares (TSS) is the total variance in the vector of :math:`y`-data. This broken down into two components: the sum of squares due to regression, :math:`\sum \left(\hat{y}_i - \overline{y}\right)^2`, called RegSS, and the sum of squares of the residuals (RSS), :math:`\sum e_i^2 = e^T e`.
+The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This is broken down into two components: the sum of squares due to regression, :math:`\sum \left(\hat{y}_i - \overline{y}\right)^2`, called RegSS, and the sum of squares of the residuals (RSS), :math:`\sum e_i^2 = e^T e`.
 
 
 .. _LS-ANOVA-table:
 
-It is convenient to write these sums of squares (variances) in table form, called an Analysis of Variance (:index:`ANOVA`) table:
+It is convenient to write these sums of squares in table form, called an Analysis of Variance (:index:`ANOVA`) table:
 
 	=================== ========================================= ================================================== ======= ========================================
 	Type of variance    Distance                                  Degrees of freedom                                 SSQ     Mean square
@@ -167,7 +167,7 @@ Derivation of :math:`R^2`
 
 		\cos \theta_{ab} = \dfrac{a^Tb}{\|a\| \|b\|}
 
-As introduced by example in the previous part, :math:`R^2 = \dfrac{\text{RegSS}}{\text{TSS}} = \dfrac{\sum_i{ \left(\hat{y}_i - \overline{\mathrm{y}}\right)^2}}{\sum_i{ \left(y_i - \overline{\mathrm{y}}\right)^2}}`: simply the ratio between the variance we can explain with the model (RegSS) and the total variance we started off with (TSS). We can also write that :math:`R^2 = 1-\dfrac{\text{RSS}}{\text{TSS}}`, based on the fact that TSS = RegSS + RSS.
+As introduced by example in the previous part, :math:`R^2 = \dfrac{\text{RegSS}}{\text{TSS}} = \dfrac{\sum_i{ \left(\hat{y}_i - \overline{\mathrm{y}}\right)^2}}{\sum_i{ \left(y_i - \overline{\mathrm{y}}\right)^2}}`: simply the ratio between the variation we can explain with the model (RegSS) and the total variation we started off with (TSS). We can also write that :math:`R^2 = 1-\dfrac{\text{RSS}}{\text{TSS}}`, based on the fact that TSS = RegSS + RSS.
 
 From the above ratios it is straightforward to see that if :math:`R^2 = 0`, it requires that :math:`\hat{y}_i = \overline{\mathrm{y}}`: we are predicting just a flat line, the mean of the |y| data. On the other extreme, an :math:`R^2 = 1` implies that :math:`\hat{y}_i = y_i`, we have perfect predictions for every data point.
 
@@ -312,7 +312,7 @@ each sum of squares by its degrees of freedom:
 
 	R^2_\text{adj} = 1 - \dfrac{\text{RSS}/(n-k)}{\text{TSS}/(n-1)}
 
-where :math:`k=2` for the case of estimating a model :math:`y_i = b_0 + b_1 x_i`, as there are 2
+where :math:`k=2` for the case of estimating a model :math:`\hat{y}_i = b_0 + b_1 x_i`, as there are 2
 parameters.
 
 .. _LS_metric_matched_to_purpose:
@@ -528,7 +528,7 @@ Assumptions required for analysis of the least squares model
 
 .. youtube:: https://www.youtube.com/watch?v=Qls1R2HOzy0&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=22
 
-Recall that the population (true) model is :math:`y_i = \beta_0 + \beta_1 x_i + \epsilon_i` and :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and :math:`\mathrm{e}` be the estimate of the true error :math:`\epsilon`. Note we are assuming imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`e_i`. For example, measurement error, structural error (we are not sure the process follows a linear structure), inherent randomness, and so on.
+Recall that the population (true) model is :math:`y_i = \beta_0 + \beta_1 x_i + \epsilon_i` and :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and :math:`\mathrm{e}` is the estimate of the true error :math:`\epsilon`. Note we are assuming imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`\epsilon_i`. For example, measurement error, structural error (we are not sure the process follows a linear structure), inherent randomness, and so on.
 
 Furthermore, our derivation for the confidence intervals of |b0| and |b1| requires that we assume:
 
@@ -736,7 +736,7 @@ The confidence interval for :math:`\beta_1`:
 		0.233  &\leq& \beta_1                         &\leq& 0.767	\\
 	\end{array}
 
-The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its upper bound. Notice that the slope always passes through the mean of the data :math:`(\overline{x}, \overline{y})`.
+The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its upper bound. Notice that the line always passes through the mean of the data :math:`(\overline{x}, \overline{y})`.
 
 .. image:: ../figures/least-squares/show-anscome-solution-marked.png
 	:width: 750px
@@ -845,7 +845,7 @@ Let's understand the interpretation of :math:`\mathcal{V}\{y_\text{new} - \hat{y
 
 	- The UB = :math:`\hat{y}_* + c_t \sqrt{\mathcal{V}\{y_\text{new} - \hat{y}_*\}} = 7.50 + 2.26 \times \sqrt{(1.237)^2  \left(1+\dfrac{1}{11} + 0\right)} = 7.50 + 2.26 \times 1.292 = 7.50 + 2.92 = 10.42`
 
-#.	Now move left and right, away from :math:`\overline{\mathrm{x}}`, and mark the confidence intervals. What general shape do they have?
+#.	Now move left and right, away from :math:`\overline{\mathrm{x}}`, and mark the prediction intervals. What general shape do they have?
 
 	-	The prediction bounds are curved: the term :math:`(x_* - \overline{\mathrm{x}})^2` under the square root is smallest at the center of the model and grows as :math:`x_*` moves away from :math:`\overline{\mathrm{x}}` in either direction. The narrowest prediction interval therefore occurs at the center of the model, and the interval widens progressively as one moves away from the model center. This is illustrated in the figure and makes intuitive sense as well.
 
@@ -973,7 +973,7 @@ As for the first output, we can see at a glance:
 	- The :math:`z`-value for the |b1| term is 4.241 (see the above comment again).
 	- The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the coefficient differs from zero; equivalently, the confidence interval for that coefficient does not contain zero.
 	- You can construct the confidence interval for :math:`\beta_0` or :math:`\beta_1` from the estimate, its reported standard error and the critical value :math:`c_t` of the :math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\pm 3.25`. So the 99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \times 0.1179; 0.5 + 3.25 \times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you desire, for example, the 99% confidence interval, you can adjust the code: ``print(results.summary(alpha=1-0.99))``
-	- The :math:`R^2 = 0.6665` value.
+	- The :math:`R^2 = 0.667` value.
 	- Be able to calculate the residuals: :math:`e_i = y_i - \hat{y}_i = y_i - b_0 - b_1 x_i`.
 
 

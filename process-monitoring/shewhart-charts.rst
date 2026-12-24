@@ -48,7 +48,7 @@ Assuming we know :math:`\sigma_{\overline{X}}`, which we usually do not in pract
 
 The reason for :math:`c_n = 3` is that the total area between that lower and upper bound spans 99.73% of the area (``norm.cdf(3) - norm.cdf(-3)`` gives 0.9973, with ``norm`` from ``scipy.stats``). So it is highly unlikely, a chance of 1 in 370, that a data point, :math:`\overline{x}`, calculated from a subgroup of :math:`n` raw :math:`x`-values, will lie outside these bounds.
 
-The algebra above is written as an interval that brackets :math:`\mu`, but in operation the centre line is held fixed (at the target, or at |xdb| once it is estimated) and these same limits are used to bracket each newly plotted :math:`\overline{x}`. The two views give the identical LCL and UCL because the interval is symmetric about the centre.
+The algebra above is written as an interval that brackets :math:`\mu`, but in operation the centre line is held fixed (at the target, or at |xdb| once it is estimated) and these same limits are used to bracket each newly plotted :math:`\overline{x}`. The two views describe the same event, :math:`|\overline{x} - \mu| \leq c_n\sigma_{\overline{X}}`, so the limits have the same half-width; on the chart they are centred on the fixed centre line.
 
 The following illustration should help connect the concepts: the raw data's distribution happens to have a mean of 6 and standard deviation of 2, while it is clear the distribution of the subgroups of 5 samples (thicker line) is much narrower.
 
@@ -87,7 +87,7 @@ The derivation in equation :eq:`shewhart-theoretical` requires knowing the popul
 
 .. index:: ! phase 1 (monitoring charts)
 
-Let's take a look at phase 1, the step where we are building the monitoring chart's limits from historical data. Create a new variable |xdb| :math:`= \displaystyle \frac{1}{K} \sum_{k=1}^{K}{ \overline{x}_k}`, where :math:`K` is the number of :math:`\overline{x}` samples we have available to build the monitoring chart, called the :index:`phase 1 <single: phase 1 (monitoring charts)>` data. Note that |xdb| is sometimes called the :index:`grand mean <see: grand mean; mean>`. Alternatively, just set |xdb| to the desired target value for :math:`x` or use a long portion of stable data to estimate a suitable target
+Let's take a look at phase 1, the step where we are building the monitoring chart's limits from historical data. Create a new variable |xdb| :math:`= \displaystyle \frac{1}{K} \sum_{k=1}^{K}{ \overline{x}_k}`, where :math:`K` is the number of :math:`\overline{x}` samples we have available to build the monitoring chart, called the :index:`phase 1 <single: phase 1 (monitoring charts)>` data. Note that |xdb| is sometimes called the :index:`grand mean <see: grand mean; mean>`. Alternatively, just set |xdb| to the desired target value for :math:`x` or use a long portion of stable data to estimate a suitable target.
 
 The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviation of the :math:`n` values in the :math:`k^\text{th}` subgroup. We do not show it here, but for a subgroup of :math:`n` samples, an unbiased estimator of :math:`\sigma` is given by :math:`\displaystyle \frac{\overline{S}}{a_n}`, where :math:`\overline{S} =  \displaystyle \frac{1}{K} \displaystyle \sum_{k=1}^{K}{s_k}` is simply the average standard deviation calculated from :math:`K` subgroups. (The :ref:`CUSUM section <monitoring_CUSUM_charts>` uses the letters :math:`K` and :math:`S` again, with other meanings: there :math:`K` is the reference value and :math:`S_t` the cumulative sum.) Values for :math:`a_n` are looked up from a table, or using the formula below, and depend on the number of samples we use within each subgroup.
 
@@ -275,9 +275,9 @@ You make a **type I error** when your sample is typical of normal operation, yet
 
 You make a **type II error** when your sample really is abnormal, but falls within the UCL and LCL limits and is therefore not detected. This error rate is denoted by :math:`\beta`, and it is a function of the degree of abnormality, which we derive next.
 
-*Synonyms* for a **type II error**: false negative (used mainly for testing of diseases), consumer's risk (used for acceptance sampling, because your consumer will be receiving available product which is defective), false acceptance rate, or beta.
+*Synonyms* for a **type II error**: false negative (used mainly for testing of diseases), consumer's risk (used for acceptance sampling, because your consumer will be receiving product that was accepted but is defective), false acceptance rate, or beta.
 
-To quantify the probability :math:`\beta`, recall that a Shewhart chart is for monitoring location, so we make an assumption that the new, abnormal sample comes from a distribution which has shifted its location from :math:`\mu` to :math:`\mu + \Delta\sigma` (e.g. :math:`\Delta` can be positive or negative). Now, what is the probability this new sample, which come from the shifted distribution, will fall within the existing LCL and UCL? The figure below shades that probability, :math:`\beta`: the part of the shifted distribution that still lies between the LCL and the UCL.
+To quantify the probability :math:`\beta`, recall that a Shewhart chart is for monitoring location, so we make an assumption that the new, abnormal sample comes from a distribution which has shifted its location from :math:`\mu` to :math:`\mu + \Delta\sigma` (:math:`\Delta` can be positive or negative). Now, what is the probability this new sample, which comes from the shifted distribution, will fall within the existing LCL and UCL? The figure below shades that probability, :math:`\beta`: the part of the shifted distribution that still lies between the LCL and the UCL.
 
 .. math::
 
@@ -317,7 +317,7 @@ To quantify the probability :math:`\beta`, recall that a Shewhart chart is for m
 
 .. _monitoring_sluggish_shewhart_chart:
 
-The table highlights that :math:`\beta` is a function of the amount by which the process shifts = :math:`\Delta`, where :math:`\Delta=1` implies the process has shifted up by :math:`1\sigma`. The table was calculated for :math:`n=4` and used critical limits of :math:`\pm 3 \sigma_{\overline{X}}`. Each entry is :math:`\beta = \Phi(3 - \Delta\sqrt{n}) - \Phi(-3 - \Delta\sqrt{n})`, the probability that the shifted subgroup mean still lands between the limits, where :math:`\Phi` is the cumulative distribution function of the standard normal. The code below reproduces the table.
+The table below shows that :math:`\beta` is a function of the amount by which the process shifts = :math:`\Delta`, where :math:`\Delta=1` implies the process has shifted up by :math:`1\sigma`. The table was calculated for :math:`n=4` and used critical limits of :math:`\pm 3 \sigma_{\overline{X}}`. Each entry is :math:`\beta = \Phi(3 - \Delta\sqrt{n}) - \Phi(-3 - \Delta\sqrt{n})`, the probability that the shifted subgroup mean still lands between the limits, where :math:`\Phi` is the cumulative distribution function of the standard normal. The code below reproduces the table.
 
 ==============================  ====== ====== ====== ====== ====== ======
 :math:`\Delta`                  0.25   0.50   0.75   1.00   1.50   2.00
@@ -344,7 +344,7 @@ The key point you should note from the table is that a Shewhart chart is *not go
 
 It is straightforward to see how the type I, :math:`\alpha`, error rate can be adjusted - simply move the LCL and UCL up and down, as required, to achieve your desired error rates. There is nothing wrong in arbitrarily shifting these limits - :ref:`more on this later <monitoring_adjust_limits>` in the section on adjusting limits.
 
-However what happens to the type II error rate as the LCL and UCL bounds are shifted away from the target?  Imagine the case where you want to have :math:`\alpha \rightarrow 0`. As you make the UCL higher and higher, the value for :math:`\alpha` drops, but the value for :math:`\beta` will also increase, since the control limits have become wider!  **For a given chart and subgroup size, you cannot simultaneously lower the type I and type II error by moving the limits**, or as said more colloquially, "there is no free lunch".
+However what happens to the type II error rate as the LCL and UCL bounds are shifted away from the target?  Imagine the case where you want to have :math:`\alpha \rightarrow 0`. As you make the UCL higher and higher, the value for :math:`\alpha` drops, but the value for :math:`\beta` increases, since the control limits have become wider!  **For a given chart and subgroup size, you cannot simultaneously lower the type I and type II error by moving the limits**, or as said more colloquially, "there is no free lunch".
 
 .. _monitoring_arl:
 
@@ -369,7 +369,7 @@ The :index:`Western Electric rules`: we saw above how sluggish the Shewhart char
 
 However, an alternative chart, the CUSUM chart is more effective at detecting a small, sustained shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370, meaning more frequent false alarms. Adding still more rules continues this trade-off.
 
-**Adding robustness**: the phase I derivation of a monitoring chart is iterative. If you find a point that violates the LCL and UCL limits, then the approach is to remove that point, and recompute the LCL and UCL values. That is because the LCL and UCL limits would have been biased up or down by these unusual points :math:`\overline{x}_k` points.
+**Adding robustness**: the phase 1 derivation of a monitoring chart is iterative. If you find a point that violates the LCL and UCL limits, then the approach is to remove that point, and recompute the LCL and UCL values. That is because the LCL and UCL limits would have been biased up or down by these unusual :math:`\overline{x}_k` points.
 
 	This iterative approach can be tiresome with data that has spikes, missing values, outliers, and other problems typical of data pulled from a process database (:index:`historian <single: data historian>`). :index:`Robust monitoring charts <single: robust monitoring chart>` are procedures to calculate the limits so the LCL and UCL are resistant to the effect of outliers. For example, a robust procedure might use the medians and MAD instead of the mean and standard deviation. An examination of various robust procedures, especially that of the interquartile range, is given in the paper by D. M. Rocke, `Robust Control Charts <https://literature.learnche.org/item/174/robust-control-charts>`_, *Technometrics*, **31** (2), p 173 - 184, 1989.
 
@@ -401,4 +401,4 @@ Mistakes to avoid
 
 #.	The limits also assume that the :math:`n` values **within each subgroup** are independent, since :math:`\sigma_{\overline{X}} = \sigma/\sqrt{n}` relies on it. Consecutive samples from a process are often positively autocorrelated, which has two effects that act in the same direction: the within-subgroup standard deviations understate :math:`\sigma`, and the subgroup means vary more than :math:`\sigma/\sqrt{n}`. Both make the LCL and UCL too narrow, so the chart raises false alarms on a process that has not changed. The :ref:`flotation cell example <APPS_multivariate_monitoring_univariate>` shows this on plant data, and compares those limits with limits estimated from the spread of the subgroup means.
 
-#.	Using Shewhart charts on two or more **highly correlated quality variables**, usually on your final product measurement, can increase your type II (consumer's risk) dramatically. We will come back to this very important topic in the section on :ref:`latent variable models <LVM_monitoring>`, where we will counterintuitively prove that even having individual charts each within their respective limits can result where it is outside the joint limits.
+#.	Using Shewhart charts on two or more **highly correlated quality variables**, usually on your final product measurement, can increase your type II (consumer's risk) dramatically. We will come back to this very important topic in the section on :ref:`latent variable models <LVM_monitoring>`, where we will counterintuitively prove that an observation can be within the limits of every individual chart and still be outside the joint limits.

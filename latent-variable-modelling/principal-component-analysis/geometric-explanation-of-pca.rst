@@ -40,7 +40,7 @@ After we have added this best-fit line to the data, we have calculated the first
 
 	*	The collection of :math:`N` score values along this line. We call this our score vector, :math:`\mathbf{t}_1`, and it is an :math:`N \times 1` vector.
 
-	*	The subscript of "1" emphasizes that this is the first latent variable.
+The subscript of "1" emphasizes that this is the first latent variable.
 
 .. image:: ../../figures/pca/geometric-PCA-5-and-6-first-component-with-projections-and-second-component.png
 	:alt: 	../../figures/pca/geometric-interpretation-of-PCA.svg

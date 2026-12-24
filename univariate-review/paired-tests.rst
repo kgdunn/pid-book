@@ -64,14 +64,14 @@ The disadvantage of the paired test is that we lose degrees of freedom. Let's se
 		.. math::
 			z = \frac{\overline{w} - \mu_w}{s_w / \sqrt{n}}
 
-	#.	Because we have used the sample standard deviation, :math:`s_w`, we have to use to the :math:`t`-distribution with :math:`n-1` degrees of freedom, to calculate the critical values.
+	#.	Because we have used the sample standard deviation, :math:`s_w`, we have to use the :math:`t`-distribution with :math:`n-1` degrees of freedom, to calculate the critical values.
 
 	#.	We can calculate a confidence interval, below, and if this interval includes zero, then the
 		difference between treatments A and B is not statistically significant at that level of
 		confidence.
 
 		.. math::
-			\overline{w} - c_t \frac{s_w}{\sqrt{n}} < \mu_w < \overline{w} + c_t \frac{s_w}{\sqrt{n}}
+			\overline{w} - c_t \frac{s_w}{\sqrt{n}} \leq \mu_w \leq \overline{w} + c_t \frac{s_w}{\sqrt{n}}
 
 		The value of :math:`c_t` is taken from the :math:`t`-distribution with :math:`n-1` degrees of freedom at the level of confidence required: use the ``t.ppf(...)`` function from ``scipy.stats`` to obtain the values of :math:`c_t`.
 
