@@ -90,16 +90,21 @@ large family: the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-f
 that place their runs differently and so score differently on the metrics below, and the generator
 returns the one its A-optimality search settles on.
 
-Each design carries its textbook number of centre runs rather than padding added to equalise the
-comparison: six for the Box-Behnken design (the canonical 46-run design is forty design runs plus
-six centre runs) and six for the face-centred CCD, against one each for the definitive screening and
-OMARS designs. Those centre runs set the pure-error degrees of freedom and steady the prediction
-variance near the centre of the region. In practice one might add two or three further centre runs
-for a firmer estimate of the noise; here each design is held to its textbook count. One consequence
-is worth keeping in view when reading the table: the six-versus-one difference in centre runs is
-itself part of the contrast, not a controlled-for constant. The extra centre replication lowers the
-larger designs' prediction variance near the centre and adds residual degrees of freedom, so some of
-that advantage comes from the replication rather than from where the non-centre points are placed.
+The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has
+six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred CCD
+has six, against one each for the definitive screening and OMARS designs. Six is more than the
+face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the
+eighth edition) gives two or three centre runs as sufficient for that design, and notes that more
+are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees of
+freedom and steady the prediction variance near the centre of the region. In practice one might add
+two or three further centre runs for a firmer estimate of the noise; here each design is held to the
+count just given.
+
+One consequence is worth keeping in view when reading the table: the six-versus-one difference in
+centre runs is itself part of the contrast, not a controlled-for constant. The extra centre
+replication lowers the larger designs' prediction variance near the centre and adds residual degrees
+of freedom, so some of that advantage comes from the replication rather than from where the
+non-centre points are placed.
 
 The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so
 the library scores exactly this model and not the full second-order one:

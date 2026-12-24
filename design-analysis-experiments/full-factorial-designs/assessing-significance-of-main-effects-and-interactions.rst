@@ -35,7 +35,7 @@ Pareto plot
 
 A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients are established by visual judgement -- establishing a visual cutoff by contrasting the small coefficients to the larger ones.
 
-The example below is from a :math:`2^4` full factorial (four factors, sixteen runs) where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the intercept excluded.
+The example below is from a :math:`2^4` full factorial (four factors, sixteen runs): the pilot plant experiment on a filtration rate in :ref:`Montgomery <DOE_references>` (Example 6.2 of the eighth edition), where the results for :math:`y` in standard order were :math:`y = \left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \right]`. The code fits the sixteen-parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the intercept excluded.
 
 .. code-block:: python
 
