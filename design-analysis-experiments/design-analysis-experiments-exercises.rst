@@ -40,7 +40,7 @@ Exercises
 		#.	Calculate the average response from replicate experiments to calculate the 4 corner points.
 		#.	Calculate and interpret the main effects in the design.
 		#.	Show the interaction plot for the 2 factors.
-		#.	We will show in the next class how to calculate confidence intervals for each effect, but would you say there is an interaction effect here?  How would you interpret the interaction (whether there is one or not)?
+		#.	Confidence intervals for each effect are covered in :ref:`the section on assessing significance <DOE-replicate_points>`; for now, would you say there is an interaction effect here?  How would you interpret the interaction (whether there is one or not)?
 		#.	What is the recommendation to increase sales?
 		#.	Calculate the main effects and interactions by hand using a least squares model. You may confirm your result using software, but your answer should not just be the computer software output.
 
@@ -184,7 +184,7 @@ Exercises
 
 	More readings:
 
-	#.	It is worth reading this paper by Bisgaard to see how the same tools shown in these notes were used to solve a real industrial problem: designed experiments, autocorrelation plots, data visualization, and quality control charts. Also he describes how the very real pressure from managers, time-constraints and interactions with team-members impacted the work.
+	#.	It is worth reading this paper by Bisgaard to see how the same tools shown in this book were used to solve a real industrial problem: :ref:`designed experiments <SECTION-design-analysis-experiments>`, :ref:`autocorrelation plots <LS-autocorrelation-test>`, :ref:`data visualization <SECTION-data-visualization>`, and :ref:`quality control charts <SECTION-process-monitoring>`. Also he describes how the very real pressure from managers, time-constraints and interactions with team-members impacted the work.
 
 		"`The Quality Detective: A Case Study <https://dx.doi.org/10.1098/rsta.1989.0006>`_" (and discussion), *Philosophical Transactions of the Royal Society A*, **327**, 499-511, 1989.
 
@@ -810,7 +810,7 @@ Exercises
 	*	**B**: the amount of chain length regulator (1% at the low level and 4% at the high level)
 	*	**C**: the type of chain length regulator (regulator P at the :math:`-` level or regulator Q at the :math:`+` level)
 
-	In class we have focused on the case where our :math:`y`-variable is continuous, but it could also be *descriptive*. In this question we also see what happens when we have more than one :math:`y`-variable.
+	The :ref:`analysis of two-level factorials <DOE-two-level-factorials>` focused on the case where our :math:`y`-variable is continuous, but it could also be *descriptive*. In this question we also see what happens when we have more than one :math:`y`-variable.
 
 	*	:math:`y_1` = Milky appearance: either *Yes* or *No*
 	*	:math:`y_2` = Viscous: either *Yes* or *No*
@@ -1252,7 +1252,7 @@ Exercises
 
 .. admonition:: Question
 
-	One of the experiment projects investigated by a previous student of this course was understanding effects related to the preparation of uncooked, breaded chicken strips.
+	One student's experiment project was understanding effects related to the preparation of uncooked, breaded chicken strips.
 
 	The student investigated these 3 factors in a full factorial design :math:`^\ast`:
 
