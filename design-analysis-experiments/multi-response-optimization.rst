@@ -469,8 +469,10 @@ quantity, since it covers a future single run rather than the long-run mean.
 	# purity 93.5 [92.9, 94.1] [92.5, 94.5]
 
 Both prediction intervals stay on the acceptable side of their specifications, so the optimum
-is not merely predicted to pass but is expected to pass on a single future run. The profit
-interval is the tighter case: its lower bound of $727 per day sits only about $2 above the
+is not merely predicted to pass but is expected to pass on a single future run. Each is a
+separate interval, from a fit with 3 residual degrees of freedom, so the confidence that both
+responses fall inside their intervals on the same run is below that of either interval alone.
+The profit interval is the tighter case: its lower bound of $727 per day sits only about $2 above the
 $725 specification. A setting whose interval straddled a specification limit would be
 predicted to meet it while being quite capable of missing it in practice, which is a
 different situation from the point estimate alone.

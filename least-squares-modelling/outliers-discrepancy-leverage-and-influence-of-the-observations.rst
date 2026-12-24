@@ -35,7 +35,7 @@ Leverage
 .. index::
 	pair: leverage; least squares
 
-Leverage measures how much each observation contributes to the model's prediction of :math:`\hat{y}_i`. It is also called the :index:`hat value <see: hat value; leverage>`, :math:`h_i`, and simply measures how far away the data point is from the center of the model, but it takes the model's correlation into account:
+Leverage measures how much each observation contributes to the model's prediction of :math:`\hat{y}_i`. It is also called the :index:`hat value <see: hat value; leverage>`, :math:`h_i`, and simply measures how far away the data point is from the center of the model, but it takes the model's correlation into account. In general :math:`h_i` is the :math:`i^\text{th}` diagonal element of the hat matrix :math:`\mathbf{H} = \mathbf{X}\left(\mathbf{X}^T\mathbf{X}\right)^{-1}\mathbf{X}^T`, so called because :math:`\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}`, where :math:`\mathbf{X}` includes the column of ones for the intercept. For a model with an intercept and a single :math:`x`-variable this becomes, with :math:`k` the number of parameters estimated (2 for a straight line):
 
 	.. math::
 
@@ -60,7 +60,7 @@ Discrepancy can be measured by the residual distance. However the residual is no
 
 .. _LS-studentized-residuals:
 
-Where :math:`e_i` is the residual for the :math:`i^\text{th}` point, as usual, but :math:`S_{E(-i)}` is the standard error of the model when deleting the :math:`i^\text{th}` point and refitting the model. This studentized residual accounts for the fact that high leverage observations pull the model towards themselves. In practice the model is not recalculated by omitting each point one at a time, rather there are shortcut formulas that implement this efficiently. The code for the :ref:`influence plot <LS-influence-plot>` computes the :index:`studentized residuals` of a given model with ``statsmodels``.
+Where :math:`e_i` is the residual for the :math:`i^\text{th}` point, as usual, but :math:`S_{E(-i)}` is the standard error of the model when deleting the :math:`i^\text{th}` point and refitting the model. This studentized residual accounts for the fact that high leverage observations pull the model towards themselves. These are the *externally* studentized residuals; with :math:`S_E` in place of :math:`S_{E(-i)}` they are called internally studentized, or standardized, residuals. If the errors are normally distributed, each :math:`e_i^*` follows a :math:`t`-distribution with :math:`n - k - 1` degrees of freedom, where :math:`k` is the number of parameters in the model, which is why values beyond about :math:`\pm 2` are examined. In practice the model is not recalculated by omitting each point one at a time, rather there are shortcut formulas that implement this efficiently. The code for the :ref:`influence plot <LS-influence-plot>` computes the :index:`studentized residuals` of a given model with ``statsmodels``.
 
 	.. image:: ../figures/least-squares/studentized-residuals.png
 		:width: 900px

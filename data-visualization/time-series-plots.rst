@@ -36,7 +36,8 @@ Here are some tips for effective time-series plots:
 	vertical scales are chosen independently of each other, so the point where the lines cross, and
 	how strongly the lines appear to move together, depends on the scaling and is not a property of
 	the data. When plotting three or more trajectories that are in the same numeric range, it is
-	better to use several :index:`parallel axes <pair: parallel axes; visualization>`.
+	better to use several :index:`parallel axes <pair: parallel axes; visualization>`: one panel for
+	each trajectory, stacked on a shared time axis.
 
 	.. _visualization-cluttered-trajectories:
 

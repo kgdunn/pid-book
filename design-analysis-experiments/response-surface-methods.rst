@@ -315,7 +315,7 @@ We will not go into too much detail about :index:`central composite designs`, ot
 
 .. _kg-axial-point:
 
-The :index:`axial points <pair: axial points; experiments>` are placed :math:`4^{0.25} = \sqrt{2} \approx 1.4` coded units away from the center for a 2 factor system, and :math:`8^{0.25} = 1.7` units away for a :math:`k=3` factor system. Rules for higher numbers of factors, and the reasoning behind the 1.4 and 1.7 unit step size can be found, for example in the textbook by Box, Hunter and Hunter. These distances reach beyond the :math:`-1` to :math:`+1` range of each factor, so the region of interest decides whether they can be used: when a factor cannot go beyond its range, the axial points are placed on the faces of the cube instead, at 1 coded unit (the face-centred central composite design).
+The :index:`axial points <pair: axial points; experiments>` are placed :math:`4^{0.25} = \sqrt{2} \approx 1.4` coded units away from the center for a 2 factor system, and :math:`8^{0.25} = 1.7` units away for a :math:`k=3` factor system. This distance, :math:`\alpha = F^{1/4}` for :math:`F` factorial runs, makes the design *rotatable*: the variance of the predicted response is the same at all points that are the same distance from the center. Rules for higher numbers of factors, and the reasoning behind the 1.4 and 1.7 unit step size can be found, for example in the textbook by Box, Hunter and Hunter. These distances reach beyond the :math:`-1` to :math:`+1` range of each factor, so the region of interest decides whether they can be used: when a factor cannot go beyond its range, the axial points are placed on the faces of the cube instead, at 1 coded unit (the face-centred central composite design).
 
 .. image:: ../figures/doe/central-composite-design.png
 	:align: left
@@ -536,8 +536,9 @@ quadratic model when
 for :math:`n_F` factorial runs and :math:`c_c` centre runs in the factorial block, :math:`k`
 factors whose :math:`2k` axial points are each run :math:`r` times, and :math:`c_a` centre runs in
 the axial block. For the bioreactor, with one centre run (run 6) in the factorial block and none in
-the axial block, that distance is 1.26 coded units, not the :math:`\sqrt{2}` used. With three centre
-runs in each block it is exactly :math:`\sqrt{2}`, which is also the rotatable distance.
+the axial block, that distance is 1.26 coded units, not the :math:`\sqrt{2}` used. With the same number
+of centre runs in each block, three each for example, it is exactly :math:`\sqrt{2}`, which is also
+the rotatable distance.
 
 .. code-block:: python
 
@@ -709,7 +710,8 @@ A surface that a quadratic describes poorly in :math:`y` may be described well a
 transformation of the response or of a factor. The *Box-Cox transformation* uses the powers
 :math:`y^\lambda` of the :ref:`section on model linearity <LS-model-linearity>`, written as
 :math:`(y^\lambda - 1)/\lambda` so that :math:`\lambda = 0` gives :math:`\ln y`, and chooses
-:math:`\lambda` by maximum likelihood for the model being fitted. When the factors act
+:math:`\lambda` by maximum likelihood for the model being fitted. It needs a response that is
+positive at every run; a response with zero or negative values has a constant added to it first. When the factors act
 multiplicatively, :math:`y = f_1(x_1)\, f_2(x_2)`, the interaction in :math:`y` disappears in
 :math:`\ln y = \ln f_1(x_1) + \ln f_2(x_2)`, so the model needs fewer terms.
 

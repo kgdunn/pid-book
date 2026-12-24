@@ -1109,7 +1109,10 @@ Suppose a taste between 20 and 30 is acceptable.
 	# min    4.38  4.44    1.25
 	# max    6.78  7.99    1.68
 
-A cheese whose inputs fall in this region is predicted to have an acceptable taste. Note that these
+A cheese whose inputs fall in this region is predicted to have an acceptable taste. A measured
+cheese does not lie exactly on the model plane, so to test one, project it onto the model: the
+taste predicted from its scores must be in the acceptable range, its :math:`T^2` below the limit,
+and its SPE below the SPE limit. Note that these
 minima and maxima are the box that encloses the region, not the region itself. The region is a slanted
 band in the three inputs, so a lot may sit inside every one of the three ranges while still lying
 outside the band.

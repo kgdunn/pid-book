@@ -32,4 +32,4 @@ But sometimes we would like to know, as in the figure below, what the contributi
 	:width: 750px
 	:align: center
 
-The calculation procedure is actually the same in all cases: for a group of points, collapse it down to the center point in the group, then calculate the point-to-point contribution. If the starting point is not specified, then the contribution will be from the model center, i.e. :math:`(t_a, t_b) = (0, 0)` to the point.
+The calculation procedure is actually the same in all cases: for a group of points, collapse it down to the center point in the group, then calculate the point-to-point contribution. For component :math:`a`, the contribution of variable :math:`k` from point :math:`j` to point :math:`i` is :math:`(x_{i,k} - x_{j,k})\,p_{k,a}`, and these :math:`K` terms add up to :math:`t_{i,a} - t_{j,a}`; a move in a score plot of two components has one such set of bars for each component. If the starting point is not specified, then the contribution will be from the model center, i.e. :math:`(t_a, t_b) = (0, 0)` to the point.

@@ -27,7 +27,7 @@ Purchasers of your product may request a :index:`process capability ratio` (PCR)
 .. index::
 	see: tolerance limits; specification limits
 
-Since the population standard deviation, :math:`\sigma`, is not known, an estimate of it is used. Note that the :index:`lower specification limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The LSL and USL are the tolerance limits required by your customers, or set from your internal specifications.
+Since the population standard deviation, :math:`\sigma`, is not known, an estimate of it is used: the standard deviation of the individual measurements, for example :math:`\overline{S}/a_n` from the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a subgroup mean, :math:`\overline{S}/(a_n\sqrt{n})`. Note that the :index:`lower specification limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The LSL and USL are the tolerance limits required by your customers, or set from your internal specifications.
 
 Interpretation of the PCR:
 

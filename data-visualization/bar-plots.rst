@@ -49,7 +49,7 @@ Here is some advice for bar plots:
 		:align: center
 		:scale: 23
 
--	Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting visual vibrations.
+-	Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the viewer nothing new about the data, :index:`chartjunk`.
 
 	.. image:: ../figures/visualization/hatched-barplot.png
 		:alt:	../figures/visualization/barplot_chapter_figures.py

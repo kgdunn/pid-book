@@ -3,7 +3,7 @@
 Mathematical derivation for PCA
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to minimize the error, i.e. the residual distances from each point to the best-fit line is the smallest possible. This is also mathematically equivalent to maximizing the variance of the scores, :math:`\mathbf{t}_a`.
+Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to minimize the error, i.e. the sum of the squared residual distances from each point to the best-fit line is the smallest possible. This is also mathematically equivalent to maximizing the variance of the scores, :math:`\mathbf{t}_a`: for each centered row, Pythagoras gives :math:`\|\mathbf{x}_i\|^2 = t_i^2 + \|\mathbf{e}_i\|^2`, and the left side does not depend on the direction of the line, so the smallest sum of squared residuals goes with the largest sum of squared scores. How that direction is found is derived in the section on the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`.
 
 ..	See Normal Cliff, Analyzing Multivariate Data, 1987, p 295 to 300
 

@@ -516,9 +516,11 @@ keeping that shift from biasing the factor effects of interest. This is the same
 protect a single experiment against a nuisance variable, with the passage of time playing the
 part of the nuisance.
 
-*How many runs to add.* The follow-up needs only as many runs as there are new terms to
+*How many runs to add.* The follow-up needs at least as many runs as there are new terms to
 estimate. If the enlarged model adds six interactions and one block effect to a model already
-supported by the original runs, seven new runs suffice. This is where optimal augmentation
+supported by the original runs, seven new runs is the minimum: they must be placed so that all
+the terms can be estimated together, and they leave the degrees of freedom for error where they
+were. This is where optimal augmentation
 departs from the classical :ref:`foldover <DOE-foldover-designs>`, which reflects the signs of
 the whole design and so doubles the run count. A foldover de-aliases a fixed set of effects (a
 main effect from its two-factor interactions, for instance); optimal augmentation instead
@@ -546,8 +548,9 @@ level, the same construction used for :ref:`integer variables in a regression mo
 :math:`s_2` is :math:`1` for level 2, and so on. All :math:`L` dummies cannot sit in the model alongside the
 intercept, however: they sum to one in every row (:math:`s_1 + s_2 + \cdots + s_L = 1`), which
 is the intercept column, so the columns are linearly dependent and
-:math:`\mathbf{M} = \mathbf{X}^T\mathbf{X}` is singular and cannot be inverted. The usual
-remedies each drop one redundant piece:
+:math:`\mathbf{M} = \mathbf{X}^T\mathbf{X}` is singular and cannot be inverted. Write
+:math:`\delta_i` for the coefficient of :math:`s_i`. The usual remedies each drop one redundant
+piece:
 
     *   drop the intercept, so each :math:`\delta_i` is the intercept for its own level;
 

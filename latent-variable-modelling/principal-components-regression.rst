@@ -54,6 +54,8 @@ In other words, we replace the :math:`N \times K` matrix of raw data with a smal
 	1.&\qquad \mathbf{T} = \mathbf{XP} \qquad \text{from the PCA model}\\
 	2.&\qquad \widehat{\mathbf{y}} = \mathbf{Tb} \qquad \text{and can be solved as}\qquad \mathbf{b} = \left(\mathbf{T'T}\right)^{-1}\mathbf{T'y}
 
+Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean of |y| is added back to a prediction. Because :math:`\mathbf{T'T}` is diagonal, each coefficient is its own one-variable regression, :math:`b_a = \mathbf{t}'_a\mathbf{y} / \left(\mathbf{t}'_a\mathbf{t}_a\right)`, and in terms of the preprocessed :math:`x`-variables the model is :math:`\widehat{\mathbf{y}} = \mathbf{XPb}`, with the :math:`K` coefficients :math:`\mathbf{Pb}`.
+
 .. _PCR_advantages_over_MLR:
 
 This has a number of advantages:
@@ -86,7 +88,7 @@ Here then is the procedure for **building** a principal component regression mod
 
 #.	Collect the |X| and |y| data required for the model.
 
-#.	Build a PCA model on the data in |X|, fitting :math:`A` components. We usually set :math:`A` by cross-validation, but often components beyond this will be useful. Iterate back to this point after the initial model to assess if :math:`A` should be changed.
+#.	Build a PCA model on the data in |X|, fitting :math:`A` components. We usually set :math:`A` by cross-validation of the PCA model, but often components beyond this will be useful: a later component with little variance in |X| can still be the one that is correlated with |y|, so compare the cross-validated prediction error of |y| for a few values of :math:`A`. Iterate back to this point after the initial model to assess if :math:`A` should be changed.
 
 #.	Examine the SPE and |T2| plots from the PCA model to ensure the model is not biased by unusual outliers.
 
