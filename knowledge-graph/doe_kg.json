@@ -3637,7 +3637,7 @@
     "D-efficient"
    ],
    "book_label": "DOE-omnibus-comparison",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:256",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:261",
    "quote": "takes the D-optimal design as 100%, so it is worth checking which one a given package reports.",
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
    "book_anchor": "kg-d-efficiency",
@@ -3655,7 +3655,7 @@
    "definition": "Choose D-optimality when the goal is to estimate the coefficients and I-optimality when the goal is prediction over the region; the two often disagree.",
    "aliases": [],
    "book_label": "DOE-omnibus-comparison",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:560",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:565",
    "quote": "they frequently disagree, so choose by what you will actually do with the model. Second,",
    "found_as": [],
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
@@ -3672,7 +3672,7 @@
    "definition": "Across run counts, D-efficiency and scaled prediction variance favour the smaller design; compare designs of different size on unscaled prediction variance, coefficient variance, power and error df.",
    "aliases": [],
    "book_label": "DOE-omnibus-comparison",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:562",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:567",
    "quote": "different run counts it gives the larger design no credit for its extra runs",
    "found_as": [],
    "book_file": "design-analysis-experiments/comparing-design-families.rst",
@@ -7065,7 +7065,7 @@
    "source": "d_efficiency",
    "type": "USES",
    "target": "d_optimal",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:247",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:252",
    "also": [
     "reviewed_text_2"
    ]
@@ -7074,28 +7074,28 @@
    "source": "compare_d_efficiency_only_at_equal_run_counts",
    "type": "LIMITS",
    "target": "d_efficiency",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:561",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:566",
    "also": []
   },
   {
    "source": "d_for_estimation_i_for_prediction",
    "type": "APPLIES_TO",
    "target": "d_optimal",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:559",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:564",
    "also": []
   },
   {
    "source": "d_for_estimation_i_for_prediction",
    "type": "APPLIES_TO",
    "target": "i_optimal",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:559",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:564",
    "also": []
   },
   {
    "source": "compare_d_efficiency_only_at_equal_run_counts",
    "type": "LIMITS",
    "target": "scaled_prediction_variance",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:296",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:301",
    "also": []
   },
   {
@@ -7109,7 +7109,7 @@
    "source": "face_centred_central_composite_design",
    "type": "IS_A",
    "target": "ccd",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:462",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:467",
    "also": [
     "reviewed_text_2"
    ]
@@ -7145,7 +7145,7 @@
    "source": "ccd",
    "type": "HAS_PROPERTY",
    "target": "rotatability",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:464",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:469",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -7739,7 +7739,7 @@
    "source": "face_centred_central_composite_design",
    "type": "USES",
    "target": "axial_point",
-   "evidence": "design-analysis-experiments/comparing-design-families.rst:463",
+   "evidence": "design-analysis-experiments/comparing-design-families.rst:468",
    "also": [
     "reviewed_text_2"
    ]

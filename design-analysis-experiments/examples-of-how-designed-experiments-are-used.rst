@@ -53,6 +53,7 @@ References and readings
 -	William G. Hunter and J. R. Kittrell, "`Evolutionary Operation: A Review <https://doi.org/10.2307/1266686>`_", *Technometrics*, **8**, 389-397, 1966.
 -	Heather Tye, "`Application of Statistical Design of Experiments Methods in Drug Discovery <https://doi.org/10.1016/S1359-6446(04)03086-7>`_", *Drug Discovery Today*, **9**, 485-491, 2004.
 -	Raymond H. Myers, Douglas C. Montgomery and Christine M. Anderson-Cook, *Response Surface Methodology: Process and Product Optimization Using Designed Experiments*, Wiley, 2009. ISBN 978-0-470-17446-3.
+-	Douglas C. Montgomery, *Design and Analysis of Experiments*, 8th edition, Wiley, 2013.
 -	William Hill and William Hunter, "`A Review of Response Surface Methodology: A Literature Survey <https://doi.org/10.1080/00401706.1966.10490404>`_", *Technometrics*, **8**, 571-590, 1966.
 -	Owen L. Davies, `The Design and Analysis of Industrial Experiments <https://www.amazon.com/The-design-analysis-industrial-experiments/dp/B0007J7BME>`_, Chapter 11, revised 2nd edition, Hafner, 1967.
 -	Torbjörn Lundstedt, Elisabeth Seifert, Lisbeth Abramo, Bernt Thelin, Åsa Nyström, Jarle Pettersen and Rolf Bergman, `Experimental design and optimization <https://doi.org/10.1016/S0169-7439(98)00065-3>`_, *Chemometrics and Intelligent Laboratory Systems*, **42**, 3-40, 1998.
