@@ -534,15 +534,13 @@ Exercises
 		fig.update_layout(showlegend=False, plot_bgcolor="white", height=800)
 		fig.show()
 
-	.. figure:: ../figures/visualization/perception-self-test.png
+	.. image:: ../figures/visualization/perception-self-test.png
 		:source: visualization/perception-self-test.py
 		:alt: Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A and B. No axis carries a number.
 		:width: 800px
 		:align: center
 
-		Twelve charts of five values each. In every chart, compare the two values lettered A
-		and B. Each row asks for a different visual judgement, which is named under the chart
-		type.
+	Each row asks for a different visual judgement, which is named under the chart type.
 
 .. admonition:: Solution
 
