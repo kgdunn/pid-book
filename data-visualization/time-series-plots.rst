@@ -167,6 +167,11 @@ Here are some tips for effective time-series plots:
 
 		panels(polymer, highlight=54).show()
 
+		# The batches that are not yet at pressure in the first sample.
+		at_pressure = polymer[polymer["Press-1"] > 0.5].groupby("batch_id")["time"].min()
+		print("at pressure after sample 1:", at_pressure[at_pressure > 1].index.tolist())
+		# at pressure after sample 1: [50, 51, 52, 53, 54, 55]
+
 	.. _visualization-batch-panels-in-context:
 
 	.. figure:: ../figures/visualization/batch-trajectories-panels-in-context.png
@@ -178,5 +183,6 @@ Here are some tips for effective time-series plots:
 		The same panels with the other 54 batches in grey behind batch 54. The grey lines are
 		thin and transparent, so they darken where many batches run together. Batch 54 reaches
 		pressure in ``Press-1`` about 20 samples after most batches, and its cooling-medium
-		temperature ``TempC-1`` ends above theirs. A few grey lines follow it in both panels:
-		batch 54 is one of a small group of batches that ran this way.
+		temperature ``TempC-1`` ends above theirs. The grey lines that follow it in both panels
+		are five more batches. The laboratory found five of these six batches, 50 to 55, well
+		outside the quality limit.
