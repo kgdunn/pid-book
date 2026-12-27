@@ -457,6 +457,118 @@ Exercises
 	Here's a `great example that proves his point <https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`_ from the Canada Revenue Agency.
 
 
+.. _visualization_perception_self_test:
+
+.. admonition:: Question
+
+	How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and
+	McGill (1984), listed in the :ref:`references <visualization_references>`, tested this on
+	groups of readers. This question tests it on you.
+
+	Each of the twelve charts below shows five values, and two of them are lettered A and B. For
+	each chart, write down which of A and B is the smaller, and what percentage you judge it to be
+	of the larger. Judge by eye, without measuring.
+
+	.. code-block:: python
+
+		import numpy as np
+		import plotly.graph_objects as go
+		from plotly.subplots import make_subplots
+
+		rng = np.random.default_rng(1984)
+		charts = ["Bar plot", "Stacked bar plot", "Pie chart", "Bubble plot"]
+		# Each chart type gets a low, a middle and a high percentage, in a shuffled order.
+		bands = [(15, 35), (35, 60), (60, 85)]
+
+		def trial(low, high):
+		    """Five values, two of them lettered: the smaller is `low` to `high` percent
+		    of the larger."""
+		    values = rng.uniform(20, 60, size=5)
+		    left, right = sorted(rng.choice(5, size=2, replace=False))
+		    larger, smaller = rng.permutation([left, right])
+		    values[larger] = rng.uniform(45, 60)
+		    values[smaller] = values[larger] * rng.uniform(low, high) / 100
+		    letters = [""] * 5
+		    letters[left], letters[right] = "A", "B"
+		    return values, letters
+
+		trials = [[trial(*band) for band in rng.permutation(bands)] for _ in charts]
+
+		def shade(letters):
+		    return ["#0072B2" if letter else "lightgrey" for letter in letters]
+
+		gap = dict(color="white", width=2)  # between segments and slices that touch
+		fig = make_subplots(rows=4, cols=3, row_titles=charts,
+		                    row_heights=[0.3, 0.12, 0.38, 0.2],
+		                    specs=[[{}] * 3, [{}] * 3, [{"type": "pie"}] * 3, [{}] * 3])
+		for col in (1, 2, 3):
+		    # Bar plot: the reader judges positions on a common scale.
+		    values, letters = trials[0][col - 1]
+		    fig.add_bar(y=values, marker_color=shade(letters), row=1, col=col)
+		    fig.update_xaxes(tickvals=[0, 1, 2, 3, 4], ticktext=letters, row=1, col=col)
+
+		    # Stacked bar plot: the reader judges lengths, as the segments start at
+		    # different places.
+		    values, letters = trials[1][col - 1]
+		    start = np.cumsum(values) - values
+		    fig.add_bar(x=values, base=start, y=[0] * 5, orientation="h",
+		                marker=dict(color=shade(letters), line=gap), row=2, col=col)
+		    fig.update_xaxes(tickvals=start + values / 2, ticktext=letters, row=2, col=col)
+
+		    # Pie chart: the reader judges angles.
+		    values, letters = trials[2][col - 1]
+		    fig.add_pie(values=values, text=letters, textinfo="text", textposition="outside",
+		                sort=False, direction="clockwise",
+		                marker=dict(colors=shade(letters), line=gap), row=3, col=col)
+
+		    # Bubble plot: the reader judges areas. Without sizemode="area" Plotly sets the
+		    # diameter from the value, and draws twice the value with four times the area.
+		    values, letters = trials[3][col - 1]
+		    fig.add_scatter(x=[0, 1, 2, 3, 4], y=[0] * 5, mode="markers",
+		                    marker=dict(size=values, sizemode="area", sizeref=0.08, opacity=1,
+		                                color=shade(letters)), row=4, col=col)
+		    fig.update_xaxes(tickvals=[0, 1, 2, 3, 4], ticktext=letters, row=4, col=col)
+
+		fig.update_xaxes(showgrid=False, zeroline=False, tickfont_size=16)
+		fig.update_yaxes(visible=False)
+		fig.update_layout(showlegend=False, plot_bgcolor="white", height=800)
+		fig.show()
+
+	.. figure:: ../figures/visualization/perception-self-test.png
+		:source: visualization/perception-self-test.py
+		:alt: Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A and B. No axis carries a number.
+		:width: 800px
+		:align: center
+
+		Twelve charts of five values each. In every chart, compare the two values lettered A
+		and B. Each row asks for a different visual judgement, which is named under the chart
+		type.
+
+.. admonition:: Solution
+
+	The values come from a seeded random number generator, so the code can print the answers. The
+	rows and columns below are those of the figure.
+
+	.. code-block:: python
+
+		for chart, row in zip(charts, trials):
+		    answers = []
+		    for values, letters in row:
+		        a, b = values[letters.index("A")], values[letters.index("B")]
+		        answers.append(f"{'A' if a < b else 'B'} {100 * min(a, b) / max(a, b):.0f}%")
+		    print(f"{chart:17}", "  ".join(answers))
+		# Bar plot          B 51%  A 82%  B 31%
+		# Stacked bar plot  A 76%  B 40%  B 28%
+		# Pie chart         A 72%  B 46%  B 24%
+		# Bubble plot       A 42%  A 34%  A 78%
+
+	For each chart, take the difference between your percentage and the true one, and ignore its
+	sign. Then average the three differences in each row. Cleveland and McGill ordered these
+	judgements from most to least accurate: position on a common scale, then length and angle,
+	then area. Compare the order of your four averages with theirs. With only three charts in a
+	row, your order can differ from theirs.
+
+
 .. admonition:: Question
 
 	*Enrichment*:

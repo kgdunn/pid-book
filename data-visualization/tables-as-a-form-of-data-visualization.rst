@@ -49,7 +49,8 @@ Three common pitfalls to avoid:
 	:ref:`references <visualization_references>`, tested this: readers judged values 1.96 times as
 	accurately from position along a common scale (a bar chart) as from angle (a pie chart). Their
 	ordering of the perceptual tasks places position first, then length, direction and angle
-	together, then area.
+	together, then area. The :ref:`self-test in the exercises <visualization_perception_self_test>`
+	lets you try these judgements yourself.
 
 #.	*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*
 
