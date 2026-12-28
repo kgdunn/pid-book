@@ -55,6 +55,13 @@ The decrease appears only when each held-out value is predicted without using th
 
 We often see plots such as this one, redrawn by the code below for the LDPE data used later in this section. The :math:`R^2` values are recomputed; the :math:`Q^2` values are the ones Simca-P 11.5 reported from its element-wise procedure, carried as recorded data because they come from a commercial package.
 
+That package reports a *cumulative* :math:`Q^2`, which is a different statistic from the :math:`Q^2_A` defined above. It is built one component at a time. The prediction error sum of squares of component :math:`a`, :math:`\text{PRESS}_a`, is divided by :math:`\text{SS}_{a-1}`, the residual sum of squares that the model fitted with :math:`a-1` components leaves, and the cumulative value is one minus the product of these ratios (sections 16.5.5 and 16.8.1 of the SIMCA 15 User Guide):
+
+.. math::
+	Q^2_{\text{cum},A} = 1 - \prod_{a=1}^{A} \dfrac{\text{PRESS}_a}{\text{SS}_{a-1}}
+
+Each component is compared with the variation that was left for it to explain, and not with the total variation in |X|, so the cumulative value falls when a ratio is above 1. The code below recovers the ratios from the recorded values. The fourth is 1.100: the package limits the ratio to 1.1 for a component that it finds not significant, and the values recorded from version 11.5 follow that rule.
+
 .. code-block:: python
 
 	import pandas as pd
@@ -66,9 +73,16 @@ We often see plots such as this one, redrawn by the code below for the LDPE data
 	r2 = PCA(n_components=8).fit(MCUVScaler().fit_transform(ldpe)).r2_cumulative_.to_list()
 
 	# Cumulative Q2 recorded from Simca-P 11.5, PCA on the same 54 rows and 19 columns
-	q2_simca = [0.254, 0.341, 0.319, 0.250, 0.324, 0.270, 0.198, 0.246]
+	q2_simca = [0.253787, 0.341342, 0.318556, 0.250411,
+	            0.32386, 0.270315, 0.19828, 0.245897]
 	print(f"R2: {r2[2]:.0%} to {r2[3]:.0%}; Q2: {q2_simca[2]:.0%} to {q2_simca[3]:.0%}")
 	# R2: 66% to 75%; Q2: 32% to 25%
+
+	# The ratio PRESS/SS of each component, recovered from the cumulative values
+	left = [1.0] + [1 - q for q in q2_simca]
+	ratios = [after / before for before, after in zip(left, left[1:])]
+	print(", ".join(f"{ratio:.3f}" for ratio in ratios))
+	# 0.746, 0.883, 1.035, 1.100, 0.902, 1.079, 1.099, 0.941
 
 	fig = make_subplots(rows=1, cols=2, shared_yaxes=True)
 	for col, values in ((1, r2), (2, q2_simca)):
@@ -163,8 +177,9 @@ and columns to estimate the scores; its row-wise cross-validation is reserved fo
 data can be run through the ``process_improve`` package that accompanies this book, which holds out a
 scattered group of cells and imputes them. Both work on the same 54 rows and 19 variables, and
 fit the same eleven components. Their :math:`R^2` values agree to within :math:`5 \times 10^{-7}` at
-every component, so whatever separates the :math:`Q^2` curves comes from the cross-validation, and
-from how each package defines its cumulative :math:`Q^2`, and not from the model underneath it.
+every component, so whatever separates the two curves comes from the cross-validation, and from the
+two statistics being defined differently (Simca-P's cumulative :math:`Q^2` against the :math:`Q^2_A`
+of ``process_improve``), and not from the model underneath it.
 
 .. code-block:: python
 
@@ -207,6 +222,13 @@ from how each package defines its cumulative :math:`Q^2`, and not from the model
 	print((q2_perm[1] - q2_perm[6]).round(2).tolist())
 	# [0.21, 0.45, 0.44, 0.35, 0.07]
 
+	# The ratio PRESS/SS of components nine, ten and eleven, from the cumulative
+	# Q2 that the commercial package recorded for them.
+	late = [left[8]] + [1 - q for q in (0.774703, 0.963812, 0.990275)]
+	ratios = [after / before for before, after in zip(late, late[1:])]
+	print(", ".join(f"{ratio:.2f}" for ratio in ratios))
+	# 0.30, 0.16, 0.27
+
 	# Cumulative R2 of the model at nine and at ten components.
 	r2_all = PCA(n_components=11).fit(MCUVScaler().fit_transform(ldpe)).r2_cumulative_
 	print(f"{r2_all[9]:.1%} and {r2_all[10]:.1%}")
@@ -229,21 +251,27 @@ components (0.404, 0.374, 0.343 and 0.341) are each no more than about one to tw
 those component counts from one another; it does place all of them well above the value at seven
 components.
 
-The two curves track each other over the first eight components. Both reach their highest value at two
-components, 0.34 for Simca-P and 0.40 for the element-wise scheme, and over those eight neither
-exceeds it again. That is the turnover described :ref:`earlier in this section
-<LVM_number_of_components>`. The 0.40 is an average over five fold permutations: taken one at a
-time, three of them have their lowest prediction error over those eight components at two components
-and two of them at five. Two to five components, with the highest averaged value at two, is the reading
-these data support. Two element-wise schemes that form their predictions differently therefore read these
-data the same way, which is more reassuring than either curve on its own.
+The two curves track each other over the first eight components. They are different statistics, the
+cumulative :math:`Q^2` and :math:`Q^2_A`, so it is the shape of each curve that is compared, and not
+its height. Both reach their highest value at two components, 0.34 for Simca-P and 0.40 for the
+element-wise scheme, and over those eight neither exceeds it again. That is the turnover described
+:ref:`earlier in this section <LVM_number_of_components>`. The 0.40 is an average over five fold
+permutations: taken one at a time, three of them have their lowest prediction error over those eight
+components at two components and two of them at five. Two to five components, with the highest
+averaged value at two, is the reading these data support. Two element-wise schemes that form their
+predictions differently, and summarise them with different statistics, therefore read these data the
+same way, which is more reassuring than either curve on its own.
 
 Past the eighth component both curves climb steeply. The reason is in these simulated data: nine
-components hold 99.1% of the variance and ten hold 99.9%, so the 19 variables lie almost exactly in a
-ten-dimensional subspace. Once the model spans that subspace, a held-out cell is almost an exact
-linear function of the other cells in its row, and it is predicted well. Which part of the
-:math:`Q^2` curve to read depends on the purpose of the model: the early maximum for the components
-that describe the main variation, the late rise for the count that predicts a held-out cell best.
+components hold 99.1% of the variance and ten hold 99.9%, so the 19 variables lie almost exactly in
+a ten-dimensional subspace. Once the model spans that subspace, a held-out cell is almost an exact
+linear function of the other cells in its row, and it is predicted well. For Simca-P's curve the
+product in its cumulative :math:`Q^2` adds to the climb. Components nine, ten and eleven have ratios
+of 0.30, 0.16 and 0.27, each measured against the small residual left to that component and not
+against the total, and three small ratios carry the product to 0.99 whatever the ratios before them
+were. Which part of the :math:`Q^2` curve to read depends on the purpose of the model: the early
+maximum for the components that describe the main variation, the late rise for the count that
+predicts a held-out cell best.
 
 That has a practical consequence for anyone using an automatic rule. Asking for the
 component count with the best :math:`Q^2` returns **ten** on this curve, because the late rise is
@@ -254,7 +282,7 @@ higher than the peak at two. Two changes each return the early maximum instead:
 	set before the cross-validation is run.
 
 *	Use the incremental criterion rather than the best value. A criterion in the style of Wold's rule keeps
-	a component only if it raises the cumulative :math:`Q^2` by more than a set margin (0.01 by
+	a component only if it raises :math:`Q^2_A` by more than a set margin (0.01 by
 	default), so it stops at the first
 	component that fails the test and never sees the late rise. In ``process_improve`` this is
 	``selection_rule="q2_increment"``, and it returns two on this data.
