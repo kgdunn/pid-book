@@ -13,6 +13,10 @@ Here is some advice for bar plots:
 
 -	Use a bar plot when there are many categories and interpretation of the plot does not differ if the category axis is reshuffled. (It might be easier to interpret the plot with a particular ordering; however, the interpretation won't be different with a different ordering of the categories.)
 
+-	Order the bars by their values, unless the categories have an order of their own, such as age
+	groups: the reader then also sees how the categories rank. The same advice holds for the
+	:ref:`rows of a table <visualization_table_row_order>`.
+
 -	A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the categories, because usually you want to imply some sort of trend with time-ordered data. Therefore do not use a bar plot for time trends, rather use a time-series plot.
 
 	.. figure:: ../figures/visualization/quarterly-profit-barplot-vs-lineplot.png
@@ -52,9 +56,10 @@ Here is some advice for bar plots:
 -	Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the viewer nothing new about the data, :index:`chartjunk`.
 
 	.. image:: ../figures/visualization/hatched-barplot.png
-		:alt:	../figures/visualization/barplot_chapter_figures.py
+		:source: visualization/barplot_chapter_figures.py
+		:alt: A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five bars stand side by side: rural males, rural females, urban males and urban females, with one bar per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the chapter's example of hatching that distracts from the data.
 		:align: center
-		:scale: 35
+		:scale: 55
 		:width: 900px
 
 .. FAKE WIDTH in the above image
@@ -62,6 +67,11 @@ Here is some advice for bar plots:
 .. COMMENTS
   Stack bar plots are OK, they show breakdowns quite nicely, even though one has to read the accompanying text carefully to make sure the break down is what you think it is. Never underestimate the audience's intelligence.
   - My preference is to avoid stacked bar plots. I'm never sure, until I read the text carefully, or the plot annotations, whether the bars represent a cumulative amount or an incremental amount. Is the blue region showing 25% or 15%?
+
+-	When each category has two values, such as before and after a change, the bars can be drawn
+	side by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A
+	:ref:`slopegraph <visualization_slopegraph>` is an alternative: it joins the two values of each
+	category with a line, and the slope of the line shows the change.
 
 -	Use :index:`horizontal bars <pair: horizontal bar chart; visualization>` if
 
