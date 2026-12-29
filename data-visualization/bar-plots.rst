@@ -53,6 +53,46 @@ Here is some advice for bar plots:
 		:align: center
 		:scale: 23
 
+-	For more values than a table shows well, a :index:`dot plot <pair: dot plot; visualization>`
+	uses less ink than a bar plot: one mark for each value, placed by its position on the value
+	axis. The reader judges position and not length, so the value axis of a dot plot does not have
+	to start at zero.
+
+	.. code-block:: python
+
+		import plotly.express as px
+
+		# One measurement, from a DSC device, on each of 24 lots of plastic pellets.
+		lots = pd.read_csv("https://openmv.net/file/raw-material-characterization.csv")
+		lots = lots.sort_values("DSC")
+		print(lots["DSC"].min(), "to", lots["DSC"].max())
+		# 17.5 to 19.6
+
+		# Bars: the reader judges length, so the value axis starts at zero.
+		fig = px.bar(lots, x="DSC", y="Lot number", orientation="h", height=600)
+		fig.show()
+
+		# Dots: the reader judges position, so the value axis can cover only the data.
+		fig = px.scatter(lots, x="DSC", y="Lot number", height=600)
+		fig.update_traces(marker_size=10)
+		fig.update_yaxes(dtick=1)  # a label for every lot
+		fig.show()
+
+	.. _visualization_dot_plot:
+
+	.. figure:: ../figures/visualization/dot-plot-vs-bar-plot.png
+		:source: visualization/dot-plot.py
+		:alt: Two panels that show the same measurement for 24 lots of plastic pellets, sorted from the largest value at the top to the smallest at the bottom. On the left, 24 horizontal bars start at zero and end between 17.5 and 19.6, so they differ little in length. On the right, 24 dots lie on an axis from 17.4 to 19.8 and spread across the whole panel, each joined to its lot name by a light line.
+		:width: 900px
+		:scale: 80
+		:align: center
+
+		The same 24 values as bars and as dots. The values lie between 17.5 and 19.6, so bars
+		that start at zero differ little in length. The dots use the whole width of the panel
+		for that range and show which lots share a value. The axis of the dot plot starts at
+		17.4, so the reader compares the positions of the dots and not their distances from the
+		left edge.
+
 -	Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the viewer nothing new about the data, :index:`chartjunk`.
 
 	.. image:: ../figures/visualization/hatched-barplot.png
@@ -81,7 +121,9 @@ Here is some advice for bar plots:
 -	You can place the labels inside the bars.
 
 -	Start the value axis at zero: the reader judges each category by the length of its bar, so bars
-	that start at a nonzero value distort the comparison.
+	that start at a nonzero value distort the comparison. For values that lie far from zero, a
+	:ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at
+	zero.
 
 ..
   Exception to starting at zero: todo Few, p 189 (ranges)

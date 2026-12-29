@@ -42,37 +42,113 @@ Here are some tips for effective time-series plots:
 	.. _visualization-cluttered-trajectories:
 
 	.. image:: ../figures/visualization/three_correlated_variables_-_badly_displayed_in_Numbers.png
+		:alt: Three trajectories of 43 samples on one pair of axes, drawn as thick blue, green and orange lines with large ring markers that cross each other many times. The legend sits below the plot, the vertical axis runs from 0 to 3, and each label on the time axis carries the year and a time of 0:00.
 
 	The previous figure shows this jumbled result, drawn with the default settings of a spreadsheet
 	package (Apple iWork's *Numbers*, 2009). Differently coloured lines and/or markers may work in
 	selected instances, but with three trajectories the lines already clutter each other.
 
 	Using different markers, improving the axis labelling, tightening up the axis ranges, and
-	thinning out the ink improves the chart slightly, as shown next. This took about 3 minutes extra
-	in the software, because I had not used the software before and had to find the settings.
+	thinning out the ink improves the chart slightly, as shown next.
 
-	.. figure:: ../figures/visualization/three_correlated_variables_-_slightly_better.png
+	.. code-block:: python
 
-	The version below, with parallel axes, is greatly improved. It took about 10 minutes to
-	assemble, and would likely take a similar amount of time to format in MATLAB, Excel, Python or
-	other packages. The results are clearer to interpret: variables "Type A" and "Type B" move up
-	and down together, while variable "Type C" moves in the opposite direction. Note how the
+		# Three variables, sampled every 12 hours: the values of the figure above, to two decimals.
+		type_a = [0.20, 0.25, 0.85, 0.57, 0.43, 0.41, 0.93, 0.10, 0.43, 0.96, 0.34, 0.79, 0.07, 0.68,
+		          0.06, 0.82, 0.38, 0.55, 0.68, 0.44, 0.23, 0.42, 0.15, 0.89, 0.43, 0.35, 0.61, 0.76,
+		          0.08, 0.31, 0.80, 0.29, 0.41, 0.57, 0.04, 1.00, 0.31, 0.54, 0.84, 0.62, 0.07, 0.59,
+		          0.81]
+		type_b = [0.59, 0.62, 1.85, 1.24, 0.96, 0.90, 2.06, 0.38, 0.99, 2.11, 0.81, 1.71, 0.14, 1.38,
+		          0.28, 1.80, 0.77, 1.19, 1.43, 0.97, 0.67, 0.97, 0.31, 1.93, 1.05, 0.87, 1.29, 1.64,
+		          0.21, 0.74, 1.77, 0.70, 0.96, 1.21, 0.23, 2.15, 0.76, 1.27, 1.81, 1.42, 0.28, 1.29,
+		          1.74]
+		type_c = [1.78, 1.79, 1.27, 1.54, 1.63, 1.67, 1.18, 1.89, 1.62, 1.18, 1.70, 1.33, 1.96, 1.48,
+		          1.90, 1.30, 1.70, 1.55, 1.45, 1.64, 1.74, 1.64, 1.91, 1.23, 1.58, 1.67, 1.51, 1.35,
+		          1.94, 1.71, 1.30, 1.73, 1.63, 1.53, 1.93, 1.15, 1.70, 1.51, 1.29, 1.47, 1.90, 1.52,
+		          1.32]
+		three = pd.DataFrame({"Type A": type_a, "Type B": type_b, "Type C": type_c},
+		                     index=pd.date_range("2009-01-23", "2009-02-13", periods=43))
+
+		# One pair of axes. Each variable has its own marker shape, and its name stands at the
+		# end of its line in place of a legend.
+		fig = go.Figure()
+		for name, shape in zip(three.columns, ["circle", "square", "diamond"]):
+		    fig.add_scatter(x=three.index, y=three[name], mode="lines+markers", marker_symbol=shape)
+		    fig.add_annotation(x=three.index[-1], y=three[name].iloc[-1], text=name,
+		                       xanchor="left", xshift=8, showarrow=False)
+		# Three colours that a reader with a colour-vision deficiency can tell apart.
+		fig.update_layout(showlegend=False, colorway=["#0072B2", "#009E73", "#D55E00"])
+		fig.update_xaxes(tickformat="%d %b")
+		fig.show()
+
+	.. figure:: ../figures/visualization/three-trajectories-one-axis.png
+		:source: visualization/three-trajectories.py
+		:alt: The same three trajectories on one pair of axes, as thin lines in blue, green and orange with a circle, a square and a diamond as markers. The name of each variable stands at the right end of its line, the vertical axis runs from 0 to about 2.2, and the time axis is labelled with the day and the month. The lines still cross each other.
+		:width: 900px
+		:align: center
+
+	The version below, with parallel axes, is greatly improved. The results are clearer to
+	interpret: variables "Type A" and "Type B" move up and down together, while variable "Type C"
+	moves in the opposite direction. Note how the
 	*y*-axis for "Type C" is rescaled to start from its minimum value, rather than a value of zero.
 	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Each
 	trajectory has its own axis here because the reader compares the shape and timing of the
 	trajectories; when the reader must compare magnitudes between panels, give the panels the same
 	limits.
 
-	.. image:: ../figures/visualization/three_correlated_variables_-_better.png
+	.. code-block:: python
+
+		from plotly.subplots import make_subplots
+
+		# One panel for each variable on a shared time axis. Each panel has its own vertical
+		# scale, which covers only the values of its variable.
+		fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.05)
+		for row, name in enumerate(three.columns, start=1):
+		    fig.add_scatter(x=three.index, y=three[name], mode="lines+markers",
+		                    line_color="black", row=row, col=1)
+		    fig.update_yaxes(title_text=name, row=row, col=1)
+		fig.update_layout(showlegend=False, height=500)
+		fig.update_xaxes(tickformat="%d %b")
+		fig.show()
+
+	.. image:: ../figures/visualization/three-trajectories-panels.png
+		:source: visualization/three-trajectories.py
+		:alt: The three trajectories in three panels stacked on one time axis, each as a black line with small dots and with its own vertical scale. The peaks of Type A and Type B fall at the same samples, and Type C has a valley at each of those samples. The axis of Type C runs from about 1.1 to 2.0.
+		:width: 900px
+		:align: center
 
 -	Using the same data as in the previous tip, a much improved visualization technique is to use sparklines to represent the sequence of data.
 
-		.. _visualization-sparkline-trajectories:
+	.. code-block:: python
 
-	  .. image:: ../figures/visualization/three_correlated_variables_as_sparklines.png
-			:width: 400px
-			:scale: 50
-			:align: center
+		# Sparklines: no axes. The first and the last value are printed at the ends of each line,
+		# and the lowest and the highest value are marked and printed.
+		fig = make_subplots(rows=3, cols=1, vertical_spacing=0.25)
+		for row, name in enumerate(three.columns, start=1):
+		    series = three[name]
+		    ends = series.iloc[[0, -1]]
+		    extremes = series[[series.idxmin(), series.idxmax()]]
+		    place = dict(cliponaxis=False, row=row, col=1)
+		    fig.add_scatter(x=series.index, y=series, mode="lines", line_color="black", **place)
+		    fig.add_scatter(x=ends.index, y=ends, mode="markers+text", marker_color="black",
+		                    text=[f"{name}   {ends.iloc[0]:.2f} ", f" {ends.iloc[1]:.2f}"],
+		                    textposition=["middle left", "middle right"], **place)
+		    fig.add_scatter(x=extremes.index, y=extremes, mode="markers+text",
+		                    marker_color="#D55E00", text=[f"{value:.2f}" for value in extremes],
+		                    textposition=["bottom center", "top center"], **place)
+		fig.update_xaxes(visible=False)
+		fig.update_yaxes(visible=False)
+		fig.update_layout(showlegend=False, height=300, width=500, plot_bgcolor="white",
+		                  margin=dict(l=130, r=60, t=25, b=25))
+		fig.show()
+
+	.. _visualization-sparkline-trajectories:
+
+	.. image:: ../figures/visualization/three-trajectories-sparklines.png
+		:source: visualization/three-trajectories.py
+		:alt: Three small line plots without axes, one below the other, for Type A, Type B and Type C. Each line has a black dot at its first and at its last sample with the value printed beside it, and an orange dot at its lowest and at its highest sample with the value printed below or above it.
+		:width: 460px
+		:align: center
 
 	Sparklines are small graphics that carry a high :index:`density of information
 	<pair: data density; visualization>`. Tufte, who introduced them, quotes a cartographer's figure
@@ -131,8 +207,6 @@ Here are some tips for effective time-series plots:
 		scaled: temperatures, pressures and flows in their own units would not.
 
 	.. code-block:: python
-
-		from plotly.subplots import make_subplots
 
 		def panels(batches, highlight):
 		    """One panel per tag on a shared time axis: batch `highlight` in colour,
