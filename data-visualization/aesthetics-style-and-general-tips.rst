@@ -62,8 +62,6 @@ its colours.
 
 .. code-block:: python
 
-	import plotly.express as px
-
 	# Two colour scales, each as 11 colours from its low end to its high end.
 	batlow = ["#011959", "#0f3c5f", "#185562", "#30685c", "#577647", "#828231",
 	          "#b38e2f", "#e19752", "#fba689", "#fdb9c2", "#faccfa"]
