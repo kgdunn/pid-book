@@ -4,7 +4,7 @@ message: "If you use this book, please cite it as below."
 authors:
   - family-names: Dunn
     given-names: Kevin G.
-    email: kgdunn@gmail.com
+    email: Kevin.Dunn@learnche.org
     orcid: "https://orcid.org/0000-0002-0681-6794"
 abstract: >-
   An open-access textbook covering data visualization, univariate statistics,

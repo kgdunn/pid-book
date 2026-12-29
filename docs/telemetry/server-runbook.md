@@ -353,7 +353,7 @@ cat >/etc/cron.d/pid-book-stats <<'EOF'
 # log; its stderr (MISSING / STALE) is deliberately NOT redirected, so a
 # cron MAILTO mails the alert. Set MAILTO at the top of the file to
 # receive it.
-MAILTO=kgdunn@gmail.com
+MAILTO=Kevin.Dunn@learnche.org
 17 4 * * *  root  { /usr/local/bin/run-goaccess.sh; /usr/local/bin/build-sparklines.py; } >> /var/log/pid-book-stats.log 2>&1; /usr/local/bin/check-stats-fresh.sh >> /var/log/pid-book-stats.log
 EOF
 chmod 644 /etc/cron.d/pid-book-stats
