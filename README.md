@@ -163,7 +163,7 @@ your derivative work under the same terms.
 
 Suggested attribution:
 
-> Dunn, K. G. (2010–2026). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. https://doi.org/10.5281/zenodo.20284934
+> Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. https://doi.org/10.5281/zenodo.20284934
 
 Each tagged release is archived on Zenodo. The DOI above is the concept DOI:
 it always resolves to the latest archived edition. Machine-readable citation
