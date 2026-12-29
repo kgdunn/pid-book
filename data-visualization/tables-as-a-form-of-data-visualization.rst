@@ -54,6 +54,8 @@ Three common pitfalls to avoid:
 
 #.	*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*
 
+	.. _visualization_table_row_order:
+
 	Listing the car types alphabetically is trivial, and time order is only meaningful when the
 	rows are events. Instead, list the rows by another criterion of interest: perhaps minimum down
 	payment required, typical lease duration, or total amount of interest paid on the loan. That
@@ -67,6 +69,8 @@ Three common pitfalls to avoid:
 		:scale: 60
 		:width: 1036px
 
+
+.. _visualization_slopegraph:
 
 To wrap up this section is a demonstration of tabular data in a different format, based on an idea of `Tufte (2001) <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ in *The Visual Display of Quantitative Information*, p. 158. Here we compare the corrosion resistance and roughness of a steel surface for two different types of coatings, A and B.
 
@@ -90,9 +94,10 @@ A layout that you expect to see in a standard engineering report:
 	| S567     | 0.76      | 0.51      | 63        |   70      |
 	+----------+-----------+-----------+-----------+-----------+
 
-And the layout advocated by Tufte:
+And the layout advocated by Tufte, called a :index:`slopegraph <pair: slopegraph; visualization>`
+or :index:`slope chart <pair: slope chart; visualization>`:
 
 	.. image:: ../figures/visualization/tables-recast-as-plots-both.png
 	   :scale: 75
 
-Note how the slopes carry the information about the effect of changing the coating type. The rearranged row ordering shows these changes as well. This idea is effective for two treatments but could be extended to three or four treatments by adding extra "columns". Only the extremes are numbered, but every point could be numbered if the values are also required by the readers.
+A slopegraph suits paired values: two numbers for each item, here one for each coating. Note how the slopes carry the information about the effect of changing the coating type. The rearranged row ordering shows these changes as well. This idea is effective for two treatments but could be extended to three or four treatments by adding extra "columns". Only the extremes are numbered, but every point could be numbered if the values are also required by the readers.
