@@ -332,7 +332,7 @@ PLS
 
 * Svante Wold, Michael Sjöström, Lennart Eriksson: "`PLS-regression: A Basic Tool of Chemometrics <https://literature.learnche.org/item/1/pls-regression-a-basic-tool-of-chemometrics>`_", *Chemometrics and Intelligent Laboratory Systems*, **58**, 109-130, 2001.
 
-* \S. Wold, S. Hellberg, T. Lundstedt, M. Sjöström and H. Wold, "`PLS Modeling With Latent Variables in Two or More Dimensions <https://literature.learnche.org/item/4/pls-modeling-with-latent-variables-in-two-or-more-dimensions>`_", Frankfurt PLS meeting, 1987 (*available on request, by email to kgdunn@gmail.com*)
+* \S. Wold, S. Hellberg, T. Lundstedt, M. Sjöström and H. Wold, "`PLS Modeling With Latent Variables in Two or More Dimensions <https://literature.learnche.org/item/4/pls-modeling-with-latent-variables-in-two-or-more-dimensions>`_", Frankfurt PLS meeting, 1987 (*available on request, by email to Kevin.Dunn@learnche.org*)
 
 * Paul Geladi and Bruce Kowalski, "`Partial Least-Squares Regression: A Tutorial <https://literature.learnche.org/item/44/partial-least-squares-regression-a-tutorial>`_", *Analytica Chimica Acta*, **185**, 1-17, 1986.
 

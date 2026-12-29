@@ -123,7 +123,7 @@ Thanks also to instructors at other universities who have used these notes and s
 		*	Please email to ask permission if you would like changes to the above terms and conditions.
 
 	Thanks,
-	`Kevin <mailto:kgdunn@gmail.com>`_
+	`Kevin <mailto:Kevin.Dunn@learnche.org>`_
 
 .. raw:: latex
 
