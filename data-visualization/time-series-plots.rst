@@ -114,7 +114,7 @@ Here are some tips for effective time-series plots:
 		# What a first plot of one batch gives: every tag on one pair of axes.
 		one = polymer[polymer["batch_id"] == 54]
 		fig = go.Figure([go.Scatter(x=one["time"], y=one[tag], name=tag) for tag in tags])
-		fig.update_layout(xaxis_title_text="Sample [aligned time]",
+		fig.update_layout(xaxis_title_text="Sample",
 		                  yaxis_title_text="Scaled value")
 		fig.show()
 
