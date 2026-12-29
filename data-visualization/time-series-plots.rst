@@ -95,3 +95,94 @@ Here are some tips for effective time-series plots:
 		:width: 900px
 		:align: center
 		:alt: fake width
+
+-	Give each tag its own panel, and show the batch against the other batches. This is one answer
+	to the batch question at the :ref:`start of this chapter <visualization_usage_examples>`, drawn
+	here in three steps for an industrial polymerization reactor: 55 batches, ten tags and 100
+	samples per batch, with the values supplied scaled. The same data are analysed in a
+	:ref:`batch case study <APPS_batch_case_dupont>`.
+
+	.. code-block:: python
+
+		# One row per sample: the batch number, the sample number, then the ten tags.
+		polymer = pd.read_csv("https://openmv.net/file/polymerization.csv")
+		tags = list(polymer.columns[2:])
+		print(polymer["batch_id"].nunique(), "batches,", len(tags), "tags,",
+		      polymer["time"].nunique(), "samples per batch:", polymer[tags].size, "values")
+		# 55 batches, 10 tags, 100 samples per batch: 55000 values
+
+		# What a first plot of one batch gives: every tag on one pair of axes.
+		one = polymer[polymer["batch_id"] == 54]
+		fig = go.Figure([go.Scatter(x=one["time"], y=one[tag], name=tag) for tag in tags])
+		fig.update_layout(xaxis_title_text="Sample",
+		                  yaxis_title_text="Scaled value")
+		fig.show()
+
+	.. _visualization-batch-one-axis:
+
+	.. figure:: ../figures/visualization/batch-trajectories-one-axis.png
+		:source: visualization/batch-trajectories.py
+		:alt: Ten trajectories of batch 54 drawn as ten coloured lines on one pair of axes, with a legend of the ten tag names; the lines cross each other many times.
+		:width: 700px
+		:align: center
+
+		The ten tags of batch 54 on one pair of axes. The lines cross, and each one needs the
+		legend to identify it. The tags fit on one axis only because the values were supplied
+		scaled: temperatures, pressures and flows in their own units would not.
+
+	.. code-block:: python
+
+		from plotly.subplots import make_subplots
+
+		def panels(batches, highlight):
+		    """One panel per tag on a shared time axis: batch `highlight` in colour,
+		    drawn on top of the other batches in `batches`, which are grey."""
+		    fig = make_subplots(rows=2, cols=5, subplot_titles=tags, shared_xaxes=True)
+		    one = batches[batches["batch_id"] == highlight]
+		    others = batches[batches["batch_id"] != highlight]
+		    for number, tag in enumerate(tags):
+		        place = dict(row=number // 5 + 1, col=number % 5 + 1)
+		        for _, batch in others.groupby("batch_id"):
+		            fig.add_scatter(x=batch["time"], y=batch[tag], mode="lines", opacity=0.2,
+		                            line=dict(color="grey", width=1), **place)
+		        fig.add_scatter(x=one["time"], y=one[tag], mode="lines",
+		                        line=dict(color="#D55E00", width=3), **place)
+		    return fig.update_layout(showlegend=False, height=500)
+
+		panels(one, highlight=54).show()
+
+	.. _visualization-batch-panels:
+
+	.. figure:: ../figures/visualization/batch-trajectories-panels.png
+		:source: visualization/batch-trajectories.py
+		:alt: The ten trajectories of batch 54 in ten small panels, two rows of five, each panel with its own vertical scale and all on the same time axis.
+		:width: 900px
+		:align: center
+
+		The same batch with one panel per tag. The panels share the time axis and each has its
+		own vertical scale, so every trajectory can be read. Nothing here shows whether batch 54
+		ran as the other batches did.
+
+	.. code-block:: python
+
+		panels(polymer, highlight=54).show()
+
+		# The batches that are not yet at pressure in the first sample.
+		at_pressure = polymer[polymer["Press-1"] > 0.5].groupby("batch_id")["time"].min()
+		print("at pressure after sample 1:", at_pressure[at_pressure > 1].index.tolist())
+		# at pressure after sample 1: [50, 51, 52, 53, 54, 55]
+
+	.. _visualization-batch-panels-in-context:
+
+	.. figure:: ../figures/visualization/batch-trajectories-panels-in-context.png
+		:source: visualization/batch-trajectories.py
+		:alt: The same ten panels with the other 54 batches as thin grey lines behind batch 54; in the Press-1 panel batch 54 steps up near sample 20 while most batches are high from the first sample, and in the TempC-1 panel batch 54 ends above most of the other batches.
+		:width: 900px
+		:align: center
+
+		The same panels with the other 54 batches in grey behind batch 54. The grey lines are
+		thin and transparent, so they darken where many batches run together. Batch 54 reaches
+		pressure in ``Press-1`` about 20 samples after most batches, and its cooling-medium
+		temperature ``TempC-1`` ends above theirs. The grey lines that follow it in both panels
+		are five more batches. The laboratory found five of these six batches, 50 to 55, well
+		outside the quality limit.

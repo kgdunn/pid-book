@@ -11,6 +11,8 @@ This is the first chapter in the book. Why? Many of you have heard the phrase "p
 
 In this chapter we consider quantitative plots -- plots that show numbers. We cover various plots that will help you gain more insight from your data. We end with a list of tips for effective data visualization.
 
+.. _visualization_usage_examples:
+
 .. rubric:: Usage examples
 
 You can use the material in this chapter when you must learn more about your system from the data. For example, you may get these questions:
