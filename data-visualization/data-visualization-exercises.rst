@@ -462,8 +462,8 @@ Exercises
 .. admonition:: Question
 
 	How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and
-	McGill (1984), listed in the :ref:`references <visualization_references>`, tested this on
-	groups of readers. This question tests it on you.
+	McGill (1984), listed in the :ref:`references <visualization_references>`, tested the first
+	three on groups of readers. This question tests all four on you.
 
 	Each of the twelve charts below shows five values, and two of them are lettered A and B. For
 	each chart, write down which of A and B is the smaller, and what percentage you judge it to be
