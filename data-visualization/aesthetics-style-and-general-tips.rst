@@ -102,8 +102,9 @@ its colours.
 	Oliveira and Fernandes (2009).
 
 See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which colour
-shows a fourth variable. That screenshot uses a rainbow scale; by the first rule, a sequential scale
-suits its variable, life expectancy.
+shows a fourth variable. That figure is a screenshot from the GapMinder website, kept as it was, and
+its colour scale is a rainbow scale; by the first rule, a sequential scale suits its variable, life
+expectancy.
 
 General summary: revealing complex data graphically
 ======================================================
