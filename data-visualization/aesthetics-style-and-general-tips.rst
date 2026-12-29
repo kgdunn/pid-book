@@ -1,7 +1,7 @@
 Topics of aesthetics and style
 ==============================
 
-We won't cover these topics, but :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text where discussed).
+We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text where discussed).
 
 Axes and frames
 ---------------------
@@ -19,6 +19,8 @@ Frames are the basic containers that surround the data and give context to our n
 	must have the same minima and maxima.
 
 .. TODO: give an example of a bad visualization here that has unequal axes for comparison
+
+.. _visualization_colour:
 
 Colour
 ---------------------
@@ -40,7 +42,70 @@ scale: its perceived brightness rises and falls along the scale, which creates b
 boundaries that are not in the data. A grayscale axis, ranging from black to white, remains a safe
 progression for printed output.
 
-See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example of the effective use of colour.
+Three rules cover most process plots:
+
+#.	Match the colour scale to the data. An ordered quantity, such as a temperature, takes a
+	:index:`sequential scale <pair: sequential colour scale; visualization>`: one that runs from
+	dark to light. A quantity with a meaningful reference, such as the deviation from a target,
+	takes a :index:`diverging scale <pair: diverging colour scale; visualization>`: two hues that
+	leave a neutral middle, which is placed at the reference. Categories that have no order take
+	distinct hues.
+#.	Draw the context in grey and the item under discussion in one colour.
+#.	Look at the plot as a reader with a :index:`colour-vision deficiency
+	<single: colour-vision deficiency>` sees it, and in grayscale.
+
+The code draws one tag of the :ref:`polymerization batches <visualization-batch-panels-in-context>`,
+the cooling-medium temperature, with a sequential scale and then with a diverging scale. Both scales
+are among the scientific colour maps described by Crameri, Shephard and Heron (2020), listed in the
+:ref:`references <visualization_references>`. Neither ships with Plotly, so each is given as 11 of
+its colours.
+
+.. code-block:: python
+
+	import plotly.express as px
+
+	# Two colour scales, each as 11 colours from its low end to its high end.
+	batlow = ["#011959", "#0f3c5f", "#185562", "#30685c", "#577647", "#828231",
+	          "#b38e2f", "#e19752", "#fba689", "#fdb9c2", "#faccfa"]
+	vik = ["#020a27", "#243c5b", "#426b8a", "#6996b1", "#b0c8d6", "#f7f5f4",
+	       "#dabfb1", "#bb876d", "#925d48", "#5d3028", "#270408"]
+
+	# One row per batch and one column per sample.
+	cooling = polymer.pivot(index="batch_id", columns="time", values="TempC-1")
+
+	# A measured value: a sequential scale. Replace `batlow` with "Jet" to see a rainbow scale.
+	fig = px.imshow(cooling, color_continuous_scale=batlow, aspect="auto",
+	                labels=dict(x="Sample", y="Batch", color="TempC-1"))
+	fig.show()
+
+	# A deviation from a reference, here the average batch: a diverging scale,
+	# with its neutral middle at a deviation of zero.
+	deviation = cooling - cooling.mean()
+	fig = px.imshow(deviation, color_continuous_scale=vik, color_continuous_midpoint=0,
+	                aspect="auto", labels=dict(x="Sample", y="Batch", color="Deviation"))
+	fig.show()
+
+.. _visualization-colour-scales:
+
+.. figure:: ../figures/visualization/colour-scales.png
+	:source: visualization/colour-scales.py
+	:alt: Twelve panels in three rows and four columns. The columns show the cooling-medium temperature of 55 batches as a heat map on a rainbow scale, as a heat map on a scale from dark blue to pale pink, its deviation from the average batch on a scale from blue through white to brown, and as lines with batch 54 in orange over grey. The rows show the panels in full colour, as simulated for a red-green colour-vision deficiency, and in grayscale. In grayscale the rainbow panel is dark at both ends of its scale and light in the middle.
+	:width: 900px
+	:align: center
+
+	The cooling-medium temperature of the 55 batches, drawn four ways (the columns) and seen by
+	three readers (the rows). In grayscale the rainbow scale is dark at both of its ends, so the
+	highest and the lowest temperatures look alike; the sequential scale stays in order from dark
+	to light in every row. The diverging scale shows the batches that end above the average, 50
+	to 55, in one hue and the batches below it in the other; in grayscale it shows the size of a
+	deviation and not its sign. The last column is the :ref:`batch figure
+	<visualization-batch-panels-in-context>` for this tag: batch 54 is darker than the grey, so
+	it stays visible in grayscale. The middle row is simulated with the model of Machado,
+	Oliveira and Fernandes (2009).
+
+See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which colour
+shows a fourth variable. That screenshot uses a rainbow scale; by the first rule, a sequential scale
+suits its variable, life expectancy.
 
 General summary: revealing complex data graphically
 ======================================================
