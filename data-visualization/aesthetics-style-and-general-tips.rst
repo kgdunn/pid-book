@@ -20,7 +20,8 @@ Frames are the basic containers that surround the data and give context to our n
 	so the tick labels are what show the size of the variation. Two exceptions: bar plots, where
 	the value axis must include zero, and comparison plots, described next.
 #.	When showing comparison plots in which the reader compares magnitudes between panels, all axes
-	must have the same minima and maxima. The :ref:`figure below
+	must have the same minima and maxima: the reader then :ref:`compares positions on identical
+	scales <visualization_ranking_of_judgements>`. The :ref:`figure below
 	<visualization-axis-limits-own-and-shared>` shows two panels with their own limits and with the
 	same limits.
 #.	Label every axis with its quantity and its unit, for example "Room temperature [K]".

@@ -46,7 +46,9 @@ Here are some tips for effective time-series plots:
 
 	When plotting three or more trajectories that are in the same numeric range, it is better to use
 	several :index:`parallel axes <pair: parallel axes; visualization>`: one panel for each
-	trajectory, stacked on a shared time axis.
+	trajectory, stacked on a shared time axis. The panels keep one time scale, so the reader
+	compares when the trajectories change by :ref:`position on a common scale
+	<visualization_ranking_of_judgements>`.
 
 	.. _visualization-cluttered-trajectories:
 

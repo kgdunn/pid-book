@@ -38,6 +38,40 @@ on style, colour, and revealing complex data graphically.
 	:align: center
 	:scale: 60
 
+.. _visualization_ranking_of_judgements:
+
+Which judgements a reader makes accurately
+===========================================
+
+.. index::
+	single: Cleveland, William
+	pair: graphical perception; visualization
+
+A reader judges a value more accurately from its position on a scale than from a length, an angle
+or an area. A plot that puts the values to compare on one scale is therefore read with smaller
+errors than a plot that shows them as lengths, angles or areas. Several tips in this chapter are
+cases of this one result.
+
+Cleveland and McGill (1984), listed in the :ref:`references <visualization_references>`, ordered
+the judgements that a reader makes, from the most accurate to the least accurate:
+
+#.	Position along a common scale: the points of a time-series plot or a scatter plot, and the ends
+	of bars that start from the same line.
+#.	Position along identical scales that are not aligned: the same variable drawn in separate panels.
+#.	Length, direction and angle: a segment of a stacked bar that does not start at the axis, and a
+	slice of a pie chart.
+#.	Area: a marker whose size shows a value.
+#.	Volume and curvature.
+#.	Shading and colour saturation.
+
+Their experiments compared the first rank with the third. The errors were between 1.4 and 2.5
+times as large when readers judged a length, and 1.96 times as large when they judged an angle, as
+when they judged a position on a common scale. Heer and Bostock (2010), also in the references,
+repeated the first experiment and added the slices of a pie chart and circles: readers judged the
+area of a circle less accurately than an angle, and both less accurately than a position. The
+:ref:`self-test in the exercises <visualization_perception_self_test>` lets you make four of these
+judgements yourself.
+
 .. _visualization_references:
 
 References and readings
@@ -47,7 +81,6 @@ References and readings
 	pair: references and readings; visualization
 	single: Tufte, Edward
 	single: Few, Stephen
-	single: Cleveland, William
 
 #. Edward Tufte, *Envisioning Information*, Graphics Press, 1990. (10th printing in 2005)
 #. Edward Tufte, `The Visual Display of Quantitative Information <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_, 2nd edition, Graphics Press, 2001.
@@ -58,6 +91,7 @@ References and readings
 #. William Cleveland, *Visualizing Data*, 1st edition, Hobart Press, 1993.
 #. William Cleveland, *The Elements of Graphing Data*, 2nd edition, Hobart Press, 1994.
 #. William Cleveland and Robert McGill, `Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods <https://doi.org/10.1080/01621459.1984.10478080>`_, *Journal of the American Statistical Association*, **79** (387), 531-554, 1984.
+#. Jeffrey Heer and Michael Bostock, `Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design <https://doi.org/10.1145/1753326.1753357>`_, *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*, 203-212, 2010.
 #. Mark Harrower and Cynthia Brewer, `ColorBrewer.org: An Online Tool for Selecting Colour Schemes for Maps <https://doi.org/10.1179/000870403235002042>`_, *The Cartographic Journal*, **40** (1), 27-37, 2003.
 #. Fabio Crameri, Grace Shephard and Philip Heron, `The misuse of colour in science communication <https://doi.org/10.1038/s41467-020-19160-7>`_, *Nature Communications*, **11**, 5444, 2020.
 #. G. M. Machado, M. M. Oliveira and L. Fernandes, `A Physiologically-based Model for Simulation of Color Vision Deficiency <https://doi.org/10.1109/TVCG.2009.113>`_, *IEEE Transactions on Visualization and Computer Graphics*, **15** (6), 1291-1298, 2009.

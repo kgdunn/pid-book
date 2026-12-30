@@ -104,7 +104,7 @@ Exercises
 	Minor problems are:
 
 	- The colour scheme is poor: four different shades of blue are used (two background shades, and two of the time-based parameters)
-	- The use of stacked bar plots is almost always problematic: the reader cannot tell whether the bars show cumulative or incremental amounts, unless they know the subject matter or read the accompanying text.
+	- The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental amounts, unless they know the subject matter or read the accompanying text, and judges every segment that does not start at the zero line :ref:`by its length <visualization_ranking_of_judgements>`.
 
 
 .. admonition:: Question
@@ -618,10 +618,11 @@ Exercises
 		# Bubble plot       A 42%  A 34%  A 78%
 
 	For each chart, take the difference between your percentage and the true one, and ignore its
-	sign. Then average the three differences in each row. Cleveland and McGill ordered these
-	judgements from most to least accurate: position on a common scale, then length and angle,
-	then area. Compare the order of your four averages with theirs. With only three charts in a
-	row, your order can differ from theirs.
+	sign. Then average the three differences in each row. Cleveland and McGill
+	:ref:`ordered these judgements <visualization_ranking_of_judgements>` from most to least
+	accurate: position on a common scale, then length and angle, then area. Compare the order of
+	your four averages with theirs. With only three charts in a row, your order can differ from
+	theirs.
 
 
 .. admonition:: Question

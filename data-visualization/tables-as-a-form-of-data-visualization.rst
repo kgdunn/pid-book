@@ -44,13 +44,10 @@ Three common pitfalls to avoid:
 	https://www.macc.mcmaster.ca/gradstudies.php). We won't go into details here, but I strongly
 	suggest you read the convincing evidence of :index:`Stephen Few <single: Few, Stephen>` in:
 	`"Save the pies for dessert" <https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The key
-	problem is that the human eye decodes angles far less accurately than it judges positions and
-	lengths. The graphical-perception experiments of Cleveland and McGill (1984), listed in the
-	:ref:`references <visualization_references>`, tested this: readers judged values 1.96 times as
-	accurately from position along a common scale (a bar chart) as from angle (a pie chart). Their
-	ordering of the perceptual tasks places position first, then length, direction and angle
-	together, then area. The :ref:`self-test in the exercises <visualization_perception_self_test>`
-	lets you try these judgements yourself.
+	problem is that the human eye decodes angles less accurately than it judges positions on a
+	common scale: see :ref:`the ranking of these judgements <visualization_ranking_of_judgements>`. The
+	:ref:`self-test in the exercises <visualization_perception_self_test>` lets you try these
+	judgements yourself.
 
 #.	*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*
 

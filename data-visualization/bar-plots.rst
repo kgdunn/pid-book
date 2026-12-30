@@ -107,9 +107,11 @@ Here is some advice for bar plots:
 		:align: center
 		:width: 495px
 
-.. COMMENTS
-  Stack bar plots are OK, they show breakdowns quite nicely, even though one has to read the accompanying text carefully to make sure the break down is what you think it is. Never underestimate the audience's intelligence.
-  - My preference is to avoid stacked bar plots. I'm never sure, until I read the text carefully, or the plot annotations, whether the bars represent a cumulative amount or an incremental amount. Is the blue region showing 25% or 15%?
+-	A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides
+	into parts. Only the lowest segment starts at the axis, so the reader judges every other segment
+	by its length, which is :ref:`less accurate than a position on a common scale
+	<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment
+	shows its own amount or the running total.
 
 -	When each category has two values, such as before and after a change, the bars can be drawn
 	side by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A
@@ -126,7 +128,8 @@ Here is some advice for bar plots:
 -	Start the value axis at zero: the reader judges each category by the length of its bar, so bars
 	that start at a nonzero value distort the comparison. For values that lie far from zero, a
 	:ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at
-	zero.
+	zero: the reader of a dot plot judges positions on a common scale, the
+	:ref:`most accurate of the judgements <visualization_ranking_of_judgements>`.
 
 ..
   Exception to starting at zero: todo Few, p 189 (ranges)

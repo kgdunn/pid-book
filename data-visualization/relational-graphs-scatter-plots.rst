@@ -63,7 +63,10 @@ You can add box plots and histograms to the side of the axes to aid interpretati
 		:width: 900px
 		:alt: A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are drawn along the top and along the right side of the scatter plot.
 
-Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; scatter plot>`, and add a fourth variable with the use of colour:
+Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; scatter plot>`, and add a fourth variable with the use of colour.
+A reader judges the area of a marker :ref:`less accurately than its position
+<visualization_ranking_of_judgements>`, so the two axes carry the variables that are read most
+accurately:
 
     .. _reference_to_use_of_colour:
 
