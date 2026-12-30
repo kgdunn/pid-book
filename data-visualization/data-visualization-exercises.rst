@@ -625,6 +625,55 @@ Exercises
 	theirs.
 
 
+.. _visualization_batch_exercise:
+
+.. admonition:: Question
+
+	The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the
+	polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other
+	batches did, except for about ten samples.
+
+	#.	Use the ``panels`` function of that example to draw batch 49 in front of the other batches.
+		At which samples does batch 49 leave the other batches, and in which tags?
+	#.	Which parts of your answer could you not give from a plot of batch 49 on its own?
+
+.. admonition:: Solution
+
+	.. code-block:: python
+
+		# The samples at which batch 49 lies outside the range of the other 54 batches, per tag.
+		batch_49 = polymer[polymer["batch_id"] == 49].set_index("time")[tags]
+		others = polymer[polymer["batch_id"] != 49].groupby("time")[tags]
+		outside = (batch_49 > others.max()) | (batch_49 < others.min())
+		in_band = outside.loc[57:66].sum()
+		print(f"{outside.sum().sum()} values outside, {in_band.sum()} of them in samples 57 to 66")
+		# 56 values outside, 47 of them in samples 57 to 66
+		print(in_band[in_band >= 5].to_dict())
+		# {'TempH-1': 10, 'TempC-1': 7, 'Press-2': 8, 'Press-3': 7, 'Flow-2': 9}
+
+		fig = panels(polymer, highlight=49)
+		fig.add_vrect(x0=57, x1=66, fillcolor="#D55E00", opacity=0.2, line_width=0)
+		fig.show()
+
+	.. figure:: ../figures/visualization/batch-trajectories-panels-batch-49.png
+		:source: visualization/batch-trajectories.py
+		:alt: Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside the shaded samples it runs inside the grey lines.
+		:width: 900px
+		:align: center
+
+		Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples
+		batch 49 starts to fall before the other batches in five of the tags.
+
+	#.	Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time:
+		``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts
+		to fall at sample 57, about five samples before the other batches, and falls more slowly.
+	#.	A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall
+		came early needs the other batches behind it, and that five tags moved at the same samples
+		needs the panels on one time axis. The
+		:ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to this batch. It numbers the
+		samples from 0, so samples 57 to 66 here are samples 56 to 65 there.
+
+
 .. admonition:: Question
 
 	*Enrichment*:

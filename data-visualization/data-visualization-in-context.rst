@@ -1,6 +1,5 @@
 .. todo:: another scatter plot question
 .. todo:: spectral data question
-.. todo:: batch data question
 
 .. index:: data visualization, quantitative plots
 
