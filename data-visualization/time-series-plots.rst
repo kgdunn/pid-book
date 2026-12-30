@@ -81,6 +81,8 @@ Here are some tips for effective time-series plots:
 		fig.update_xaxes(tickformat="%d %b")
 		fig.show()
 
+	.. _visualization-three-trajectories-one-axis:
+
 	.. figure:: ../figures/visualization/three-trajectories-one-axis.png
 		:source: visualization/three-trajectories.py
 		:alt: The same three trajectories on one pair of axes, as thin lines in blue, green and orange with a circle, a square and a diamond as markers. The name of each variable stands at the right end of its line, the vertical axis runs from 0 to about 2.2, and the time axis is labelled with the day and the month. The lines still cross each other.

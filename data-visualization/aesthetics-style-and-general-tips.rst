@@ -17,6 +17,7 @@ Frames are the basic containers that surround the data and give context to our n
 	axis must include zero, and comparison plots, described next.
 #.	When showing comparison plots in which the reader compares magnitudes between panels, all axes
 	must have the same minima and maxima.
+#.	Label every axis with its quantity and its unit, for example "Room temperature [K]".
 
 .. TODO: give an example of a bad visualization here that has unequal axes for comparison
 
@@ -120,7 +121,24 @@ There is no generic advice that applies in every instance. These tips are useful
 
 -	Words and graphics belong together. Add labels to plots for outliers, and explain interesting points. Add equations and even small summary tables on top of your plots. Remember that a graph should be like a paragraph of text, not necessarily just a graphical display of numbers that you discuss later on.
 
+-	A title or a caption tells the reader what to see in the plot, so the plot must show what the
+	title or the caption claims. Readers take the message of a plot from its title. In a study of
+	two charts, each shown under one of two titles that emphasized different variables of the same
+	chart, the readers wrote down the main message afterwards. Of the 101 messages that took a
+	side, 77 took the side of the title that the reader had seen, and at least 80% of the readers
+	rated the information as neutral (Kong, Liu and Karahalios, 2018, in the
+	:ref:`references <visualization_references>`). Both charts were on political topics, and the
+	authors of the study do not extend its result to other topics or to other types of plot. In the
+	:ref:`stock-price figure <visualization-apple-stock>`, the title of the first panel states a
+	conclusion that the later panels, which show more of the data, do not support. An
+	:ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles.
+
 -	Avoid obscure coding on the graph. Don't label points as "A", "B", "C", .... and then put a legend: "A: grade TK133", "B: grade RT231", "C: grade TK134". Just put the labels directly on the plot.
+
+-	A variable that is shown by colour, by the size of a marker or by the style of a line needs a
+	legend, which gives the unit when the variable is a quantity. For a few lines or groups, a
+	name next to each one replaces the legend, as in the :ref:`plot of three trajectories
+	<visualization-three-trajectories-one-axis>`.
 
 -	Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once in his books, "*If the statistics are boring, then you've got the wrong numbers.*". The graph should stand on its own.
 
