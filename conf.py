@@ -427,11 +427,14 @@ linkcheck_anchors = True
 
 # -- Options for LaTeX output --------------------------------------------------
 
-# The author on the PDF's cover, with the email address below the name, both aligned right. The
-# second argument of \texorpdfstring is the plain text for the PDF's own "author" field.
+# The author on the PDF's cover, with the email address below the name and, after a wider gap, the
+# book's DOI, all aligned right. The second argument of \texorpdfstring is the plain text for the
+# PDF's own "author" field.
 _COVER_AUTHOR = (
     r"\texorpdfstring{\begin{tabular}[t]{@{}r@{}}Kevin Dunn\\[0.5ex]"
-    r"\large\href{mailto:Kevin.Dunn@learnche.org}{Kevin.Dunn@learnche.org}\end{tabular}}{Kevin Dunn}"
+    r"\large\href{mailto:Kevin.Dunn@learnche.org}{Kevin.Dunn@learnche.org}\\[3ex]"
+    rf"\large\href{{https://doi.org/{concept_doi}}}{{https://doi.org/{concept_doi}}}"
+    r"\end{tabular}}{Kevin Dunn}"
 )
 
 # Grouping the document tree into LaTeX files. List of tuples
