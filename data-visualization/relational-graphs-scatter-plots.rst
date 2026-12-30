@@ -31,6 +31,20 @@ This source code generates similar, but not identical, figures to those shown he
 .. literalinclude:: /data-visualization/gists/scatter-plot-example.py
 	:language: python
 
+When you read a scatter plot, look for:
+
+-	the direction of the association: whether the points rise or fall together;
+-	its shape and strength: a line or a curve, and how closely the points follow it;
+-	the spread of the points: whether it stays the same along the horizontal axis;
+-	groups: clusters of points with space between them;
+-	points that lie far from a group or from the trend;
+-	a third variable, when the colour or the size of a marker shows one: whether it changes along
+	the trend or from one group to the next.
+
+Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and
+for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>`
+for a curve and for a spread that changes.
+
 Strive for graphical excellence by doing the following:
 
 - Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data

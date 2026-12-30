@@ -72,6 +72,29 @@ area of a circle less accurately than an angle, and both less accurately than a 
 :ref:`self-test in the exercises <visualization_perception_self_test>` lets you make four of these
 judgements yourself.
 
+.. _visualization_reading_a_plot:
+
+Reading a plot that someone else drew
+======================================
+
+.. index::
+	pair: reading a plot; visualization
+
+Read the words of a plot before its pattern. The person who drew the plot knew the data, the units
+and the meaning of each marker before looking at it, and the reader does not. These steps take a
+plot in that order:
+
+#.	Read the title and the caption: what was measured, where and when.
+#.	Read each axis: its quantity, its unit, its range and the direction in which it increases. Check
+	whether the axis starts at zero, whether it is logarithmic, and whether the plot has a
+	:ref:`second vertical axis <visualization-second-axis>`.
+#.	Read the legend and the notes: what a marker, a line, a colour and a marker size each stand for.
+#.	Look at the pattern as a whole: its direction, its shape, and how far the points lie from it.
+#.	Look again for what a first look can miss: a group, a gap, a point that lies far from the others.
+#.	Ask whether the pattern comes from the data or from how the plot was drawn. A :ref:`tight axis
+	<visualization_axes_and_frames>` makes a small variation fill the plot, and a :ref:`short time
+	window <visualization-apple-stock>` can show a trend that the longer record does not have.
+
 .. _visualization_references:
 
 References and readings
