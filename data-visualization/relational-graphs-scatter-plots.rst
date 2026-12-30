@@ -13,6 +13,7 @@ between the two variables. However, not all scatter plots actually show causal p
 figure below tries to convince you:
 
 .. image:: ../figures/visualization/scatterplot-figures.png
+	:alt: Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50 kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413 degrees. The right plot shows the bone mineral density, in grams per square centimetre, against the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs to about 0.75 near 800 hairs, with more scatter than in the left plot.
 
 The left-hand plot shows measurements from a distillation column: the vapour pressure of the product
 falls as a temperature in the column rises, because of a real physical mechanism. The right-hand
@@ -49,6 +50,7 @@ You will see this in industrial settings as well. The next time you go into an i
 Further improvements can be made to your scatter plots. For example, extend the frames only as far as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where appropriate:
 
 	.. image:: ../figures/visualization/scatterplot-figures-with-regression-lines.png
+		:alt: The same two scatter plots, of vapour pressure against temperature and of bone mineral density against the number of white hairs, each with three additions: a straight regression line through the points, axis lines that extend only over the range of the data, and a box plot of each variable in the margin, above the plot for the horizontal variable and to the right of the plot for the vertical variable. The box plots of the left plot mark the points at the lowest temperatures and at the highest pressures as outliers.
 		:scale: 30
 
 You can add box plots and histograms to the side of the axes to aid interpretation:

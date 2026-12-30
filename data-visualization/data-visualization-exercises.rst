@@ -88,6 +88,7 @@ Exercises
 	The following graphics were shown in the print issue of *The Economist* in the 28 November 2009 issue, page 85. The article attempts to argue that there are enough similarities between Japan's stagnant economic experience in the 1990s (known as "Japan's Lost Decade"), and the current experience in the "rich world" western countries to give their policymakers pause for concern. You can `read the full article here <https://www.economist.com/node/14973163?story_id=14973163>`_. What problems do you notice with the graphics?
 
 	.. image:: ../figures/visualization/economist-figure-story-id-14973163.png
+		:alt: A graphic from The Economist titled "The save trade": financial balances as a percentage of GDP, in three panels of stacked bars with one bar for each year, on an axis from -15 to 15. Each bar stacks the general government balance, the net capital inflow and the private financial balance. The panel for Japan covers 1990 to 2009: from about 1994 the private financial balance is positive, between 5 and 12, and the general government balance is negative. The panels for Britain and for the United States cover 2000 to 2009: the bars stay within about 6 of zero until 2008, and in the forecast for 2009 the private financial balance reaches about 12 above zero and the general government balance about 12 below. The source named is the IMF.
 		:align: center
 		:scale: 40
 
@@ -111,6 +112,7 @@ Exercises
 	This figure is a screenshot from a Toronto Star article about mortgage payments as a function of the interest rate. Redraw the same information in a more suitable form.
 
 	.. image:: ../figures/visualization/Toronto-Star-Mortgage-Rates.png
+		:alt: A screenshot of part of an article in the Toronto Star, with a graphic titled "If credit costs increase". The graphic combines a photograph of a house, a sign that reads $400,000 home, a drawing of a bank note marked down payment $20,000, and the mortgage amount of $391,970, which includes insurance. Beside these, a red arrow lists four mortgage rates, amortized over 35 years, and a black horizontal bar gives the monthly payment at each rate: $2,027 at 5.25%, $1,786 at 4.25%, $1,559 at 3.25% and $1,347 at 2.25%. The text of the article surrounds the graphic.
 		:align: center
 		:scale: 80
 
@@ -121,6 +123,7 @@ Exercises
 	A simple annotated table will show the data well enough. A bar chart, horizontally or vertically aligned is not suitable.
 
 	.. image:: ../figures/visualization/mortgage-repayment-table.png
+		:alt: A table with two columns, the interest rate in percent and the monthly payment: $1,347 at 2.25, $1,559 at 3.25, $1,786 at 4.25 and $2,027 at 5.25. Two assumptions are listed under the table: a mortgage amount of $391,970 and an amortization of 35 years.
 		:align: center
 		:scale: 60
 
@@ -266,6 +269,7 @@ Exercises
 	.. See the higher resolution PNG file version also
 
 	.. image:: ../figures/visualization/kidnappings-question.png
+		:alt: A plot from The Economist of 17 December 2009, titled "Talked down", for Colombia. Two lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from 0 to 10. The kidnappings per 100,000 residents, on the left axis, rise from 4 in 1996 to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the right axis, stay below 1 until 2002 and rise to about 7 in 2007. The sources named are CEDE, the Ministry of Communications, the National Police and Dane.
 		:scale: 30
 		:align: center
 
@@ -480,6 +484,7 @@ Exercises
 	Consider this plot from the Economist article regarding `"Working hours" <https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`_
 
 	.. image:: ../figures/visualization/scatterplot-GDP-working-hours.png
+		:alt: A scatter plot titled "Relationship between hours worked and productivity", for OECD countries from 1990 to 2012: the GDP per hour worked, in US dollars at 2005 purchasing power parity, on an axis from 0 to 80, against the hours worked per person engaged, on an axis from 1200 to 2800. Several hundred diamond markers form a band that falls from between 35 and 65 dollars near 1400 hours to about 10 dollars near 2650 hours, and a thin curved line through the band falls in the same way. Most of the markers lie between 1400 and 2100 hours.
 
 	#.	What is the plot's author trying to convey with this scatter plot?
 	#.	Do you believe this is an effective and complete message (i.e. could you improve it somehow?)

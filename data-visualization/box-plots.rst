@@ -117,6 +117,7 @@ Draw two box plots next to each other that compare the grades of students who di
 Several points are apparent in the box plot:
 
 .. image:: ../figures/visualization/boxplot-for-systematic-method-used-2014.png
+	:alt: Two box plots side by side of the grades for one exam question, out of 28 points. For the students who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28. For the students who did not use the method the median is 15, the box runs from about 7 to 20 and the whiskers from 2 to 28.
 	:align: left
 	:scale: 50
 	:width: 700px
