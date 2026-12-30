@@ -625,6 +625,52 @@ Exercises
 	theirs.
 
 
+.. _visualization_third_variable_exercise:
+
+.. admonition:: Question
+
+	The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a
+	bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the
+	impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch.
+
+	#.	Draw the yield against the temperature. What does the plot say about the temperature?
+	#.	Show the baffles in the same plot, by the colour and the shape of the marker. What changes in
+		your answer?
+
+.. admonition:: Solution
+
+	.. code-block:: python
+
+		bio = pd.read_csv("https://openmv.net/file/bioreactor-yields.csv")
+		px.scatter(bio, x="temperature", y="yield").show()
+		px.scatter(bio, x="temperature", y="yield", color="baffles", symbol="baffles").show()
+
+		# The temperatures at which runs were made both with and without baffles.
+		both = bio[bio["temperature"].between(78, 92)]
+		for baffles, runs in both.groupby("baffles"):
+		    print(f"baffles {baffles}: {len(runs)} runs, mean yield {runs['yield'].mean():.1f}")
+		# baffles No: 3 runs, mean yield 53.0
+		# baffles Yes: 6 runs, mean yield 38.2
+
+	.. figure:: ../figures/visualization/scatter-third-variable.png
+		:source: visualization/scatter-third-variable.py
+		:alt: Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right plot the runs without baffles are blue circles and the runs with baffles are orange squares: the squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the circles in that range.
+		:width: 800px
+		:align: center
+
+		The same 14 runs with one marker (left), and with the marker showing the baffles (right). The
+		runs with baffles were made at the higher temperatures and have the lower yields.
+
+	#.	The yield falls as the temperature rises, so the plot suggests running at a lower temperature.
+	#.	The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is
+		38.2%, against 53.0% for the runs without baffles. The fall in the first plot therefore comes
+		from two things that changed together, the temperature and the baffles, and a scatter plot
+		cannot separate them: the baffles act here as the :ref:`lurking variable
+		<visualization_scatter_plots>` of the first plot. The speed of the impeller also changes from
+		run to run and is on neither plot. A :ref:`model with an indicator variable
+		<LS-dummy-variables>` estimates the two effects from these runs.
+
+
 .. _visualization_batch_exercise:
 
 .. admonition:: Question
