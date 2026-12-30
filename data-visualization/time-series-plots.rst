@@ -32,13 +32,21 @@ Here are some tips for effective time-series plots:
 
 -	When plotting more than one trajectory (a vector of values) against time, it is helpful if the
 	lines do not cross or jumble too much. This allows you to clearly see the relationship with
-	other variables. A second *y*-axis on the right-hand side is sometimes used when plotting two
-	trajectories that have different units or ranges. Interpret such plots with care: the two
-	vertical scales are chosen independently of each other, so the point where the lines cross, and
-	how strongly the lines appear to move together, depends on the scaling and is not a property of
-	the data. When plotting three or more trajectories that are in the same numeric range, it is
-	better to use several :index:`parallel axes <pair: parallel axes; visualization>`: one panel for
-	each trajectory, stacked on a shared time axis.
+	other variables.
+
+	.. _visualization-second-axis:
+
+	A second *y*-axis on the right-hand side is sometimes used when plotting two trajectories that
+	have different units or ranges. Interpret such plots with care: the two vertical scales are
+	chosen independently of each other, so the point where the lines cross, and how strongly the
+	lines appear to move together, depends on the scaling and is not a property of the data. Two
+	alternatives need no second axis: give each trajectory its own panel, stacked on a shared time
+	axis, or divide each trajectory by its own first value, so that both start at 1 and share one
+	axis.
+
+	When plotting three or more trajectories that are in the same numeric range, it is better to use
+	several :index:`parallel axes <pair: parallel axes; visualization>`: one panel for each
+	trajectory, stacked on a shared time axis.
 
 	.. _visualization-cluttered-trajectories:
 
@@ -94,10 +102,13 @@ Here are some tips for effective time-series plots:
 	interpret: variables "Type A" and "Type B" move up and down together, while variable "Type C"
 	moves in the opposite direction. Note how the
 	*y*-axis for "Type C" is rescaled to start from its minimum value, rather than a value of zero.
-	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Each
-	trajectory has its own axis here because the reader compares the shape and timing of the
-	trajectories; when the reader must compare magnitudes between panels, give the panels the same
-	limits.
+
+	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Tight
+	limits fill each panel with whatever variation its trajectory has, small or large, so the tick
+	labels are what show the size of the variation. Each trajectory has its own axis here because
+	the reader compares the shape and timing of the trajectories; when the reader must compare
+	magnitudes between panels, give the panels the same limits, as in the :ref:`tips on axes and
+	frames <visualization_axes_and_frames>`.
 
 	.. code-block:: python
 

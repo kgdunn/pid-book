@@ -303,7 +303,7 @@ Exercises
 
 	**Comment**:
 
-	The general negative correlation in the scatter plot, and the trends observed in the time-series plots ask you to infer a relationship between the two trajectories. In this case the plot's author would like you to infer that increased cellphone penetration in the population has been (partly) responsible for the reduction in kidnappings.
+	The general negative correlation in the scatter plot, and the trends observed in the time-series plots ask you to infer a relationship between the two trajectories. In this case the plot's author would like you to infer that increased cellphone penetration in the population has been (partly) responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes with different units, so the year in which the lines cross, and how closely one line mirrors the other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second axis <visualization-second-axis>`).
 
 	This relationship may, or may not be, causal in nature. The most reliable way to ascertain causality would be to do an experiment: in this case, you would remove cellphone antennae and see if kidnappings increased again. This example outlines the problem with trends and data observed from society - without an experiment we cannot be confident the phenomena are causal:
 

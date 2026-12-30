@@ -23,7 +23,13 @@ Here is some advice for bar plots:
 		:alt: Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, 104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, which shows the change from each quarter to the next.
 		:align: center
 
-	Use this Python code to draw the figures:
+		The same eight quarterly profits as bars and as a line. The bars start at zero, so their
+		heights are in proportion to the profits: the bar of the lowest profit, 63, is about half
+		as tall as the bar of the highest, 132. The axis of the line starts at 60, so the changes
+		from quarter to quarter fill the panel, and the lowest profit lies near the bottom of it.
+
+	Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits
+	the axis of the line to the values, as in the figure:
 
 	.. literalinclude:: /data-visualization/gists/quarterly-profit-barplots.py
 		:language: python

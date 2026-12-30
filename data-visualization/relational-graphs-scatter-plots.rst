@@ -33,7 +33,9 @@ This source code generates similar, but not identical, figures to those shown he
 
 Strive for graphical excellence by doing the following:
 
-- Make each axis as tight as possible.
+- Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data
+  have, small or large, so the tick labels are what show the size of the variation (see the
+  :ref:`tips on axes and frames <visualization_axes_and_frames>`).
 - Avoid heavy grid lines.
 - Use the least amount of ink.
 - Do not distort the axes.
@@ -74,11 +76,13 @@ Add a third variable to the plot by adjusting the :index:`marker size <single: m
 
     This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org <https://yint.org/gapminder-example>`_), shows data until 2007 for:
 
-		1. income per person (*x*-axis);
-		2. against fertility (*y*-axis);
+		1. income per person (*x*-axis, logarithmic);
+		2. against fertility, in children per woman (*y*-axis, logarithmic);
 		3. the size of each data point is proportional to the country's population;
 		4. the marker colour shows life expectancy at birth (years);
 		5. and the GapMinder website allows you to "play" the graph over time, effectively adding a fifth dimension to the 2D plot.
+
+		On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how the numbers along it progress.
 
 		So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such as a virtual-reality display, using the third spatial dimension to show another variable from the data set.
 
