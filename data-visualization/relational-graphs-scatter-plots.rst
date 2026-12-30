@@ -57,7 +57,7 @@ You can add box plots and histograms to the side of the axes to aid interpretati
 		:scale: 80
 		:align: center
 		:width: 900px
-		:alt: fake width
+		:alt: A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are drawn along the top and along the right side of the scatter plot.
 
 Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; scatter plot>`, and add a fourth variable with the use of colour:
 
@@ -67,7 +67,7 @@ Add a third variable to the plot by adjusting the :index:`marker size <single: m
 		:width: 900px
 		:align: center
 		:scale: 60
-		:alt: fake width
+		:alt: A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on logarithmic axes. The size of a circle shows the population of the country, and its colour shows the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher income have fewer children per woman and a higher life expectancy.
 
 
     This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org <https://yint.org/gapminder-example>`_), shows data until 2007 for:

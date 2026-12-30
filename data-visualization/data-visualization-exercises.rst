@@ -14,7 +14,7 @@ Exercises
 	The data shown here are the number of visits to a university website for a particular statistics course. There are 90 students in the class.
 
 	.. image:: ../figures/visualization/course-website-visits.png
-		:alt:	../figures/visualization/data_visualization_exercise_figures.py
+		:alt: Two plots of the number of visits to a course website on each day. In the left plot the visits, on an axis from 0 to 180, are drawn against the date from 4 January to early February, as dots joined by a line: they vary between about 35 and 150, with peaks near 11, 18 and 25 January and higher values in February. The right plot is small and has no axes: it is a line that ends in a marked point labelled 108.
 		:align: center
 		:scale: 20
 
@@ -143,7 +143,7 @@ Exercises
 		:align: center
 		:scale: 100
 		:width: 900px
-		:alt: fake width
+		:alt: A scatterplot matrix of the five variables of the food texture data: Oil, Density, Crispy, Fracture and Hardness. Each panel off the diagonal is a scatter plot of two variables with a fitted line, and each panel on the diagonal shows the distribution of one variable. Density falls as Oil rises, Fracture falls as Crispy rises, and Hardness shows little relationship with the other four variables.
 
 	.. code-block:: python
 
@@ -216,7 +216,7 @@ Exercises
 
 
 		.. image:: ../figures/visualization/website-traffic-boxplot.png
-			:alt:	../figures/visualization/data_visualization_exercise_figures.py
+			:alt: Seven box plots of the number of visits to the website in a day, one for each day of the week from Saturday to Friday. The median is about 15 visits on Saturday and on Sunday, rises to about 27 on Wednesday and falls to 20 on Friday. Saturday and Sunday have the lowest boxes.
 			:scale: 28
 
 		The box plot shows:
@@ -229,7 +229,7 @@ Exercises
 	#.	A time-series plot of the data shows increased visits in September and October, and declining visits in November and December. This coincides with the phases of the academic term. A plot of the total number of visits within each month will show this effect clearly. The lowest number of visits were recorded in late June and July.
 
 		.. image:: ../figures/visualization/website-traffic-timeseries.png
-			:alt:	../figures/visualization/data_visualization_exercise_figures.py
+			:alt: A time-series plot of the number of visits to the website on each day from June to December. The visits vary between about 3 and 48 in a day. They are highest in September and October and decline in November and December.
 			:align: center
 			:scale: 26
 
@@ -291,7 +291,7 @@ Exercises
 		       :language: python
 
 		.. image:: ../figures/visualization/kidnap-mobile.png
-			:alt:	../figures/visualization/data_visualization_exercise_figures.py
+			:alt: A scatter plot of kidnappings per 100,000 residents against the number of mobile phone antennae, in thousands, with one point for each year from 1996 to 2007; the first and the last year are labelled. The kidnappings rise from 4 to almost 9 while the antennae stay below 1 thousand, and then fall to just above 1 as the antennae increase to more than 7 thousand.
 			:scale: 38
 			:align: center
 
@@ -347,7 +347,7 @@ Exercises
 
 
 		.. image:: ../figures/examples/room-temperature/room-temperatures.png
-			:alt:	../figures/examples/room-temperature/room_temperature_figures.py
+			:alt: A plot of four room temperatures, in kelvin, against the sequence order of about 144 samples: front left, front right, back left and back right, each with its own line style. The four temperatures move together between about 291 K and 299 K, in a cycle of roughly 48 samples. Near samples 50 to 60 the two front temperatures drop below the two back temperatures, and the back left temperature has a spike near sample 130.
 			:scale: 60
 			:align: center
 			:width: 900px
@@ -364,7 +364,7 @@ Exercises
 	#.	The above plot was requested to be on one axis, which leads to some clutter in the presentation. Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features would still be observed when the 4 tiny plots are stacked one on top of each other.
 
 		.. image:: ../figures/examples/room-temperature/room-temperature-sparklines.png
-			:alt:	../figures/examples/room-temperature/room_temperature_figures.py
+			:alt: Four sparklines stacked one above the other, one for each room temperature: front left, front right, back left and back right. Every strip covers the same range, 290 to 300 K, and has no axes. The four lines rise and fall together, the two front lines dip a little more than a third of the way along, and the back left line has a spike near its end.
 			:scale: 27
 			:align: center
 
@@ -415,7 +415,7 @@ Exercises
 
 
 		.. image:: ../figures/visualization/boxplot-for-two-by-six-100-boards.png
-			:alt: ../figures/visualization/boxplot_chapter_figures.py
+			:alt: Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4.
 			:align: center
 			:scale: 45
 			:width: 900px

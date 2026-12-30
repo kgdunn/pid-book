@@ -46,7 +46,7 @@ The following box plot is a graphical summary of these numbers.
 	:align: center
 	:scale: 40
 	:width: 900px
-	:alt: fake width
+	:alt: Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4.
 
 A box plot is great for comparisons. In this figure we see that the box for position 1 sits
 slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while
