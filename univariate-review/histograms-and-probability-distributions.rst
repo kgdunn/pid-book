@@ -1,3 +1,5 @@
+.. _univariate_histograms:
+
 Histograms and probability distributions
 =========================================
 

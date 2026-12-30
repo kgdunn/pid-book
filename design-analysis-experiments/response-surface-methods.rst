@@ -146,6 +146,8 @@ The model shows that we can expect an increase of $55/day of profit for a unit i
 
 Similarly, we can increase :math:`S` by :math:`\Delta x_S = \text{1 unit} = 1 \times \Delta_S/2 = 0.5/2` = 0.25 g/L real-world units, to achieve a $134 per day profit increase.
 
+.. _DOE-RSM-contour-plot:
+
 The interaction term is small, so the fitted surface is a plane with little twist. The baseline run checks for curvature: the model predicts $385.5 at the centre and the baseline gave $407, a difference of $21.5, which is small compared with the coefficients of 55 and 134, so a planar model is adequate in this region. The illustration shows the model's contours (straight, green lines). Notice that the model contours are a good approximation to the actual contours (dotted, light grey), which are unknown in practice.
 
 .. image:: ../figures/doe/RSM-base-case-with-first-factorial-notes.png

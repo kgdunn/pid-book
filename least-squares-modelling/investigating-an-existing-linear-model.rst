@@ -1,3 +1,5 @@
+.. _LS-investigating-an-existing-linear-model:
+
 Investigating an existing linear model
 =============================================
 
