@@ -204,6 +204,7 @@ Exercises
 	-	The influence plot from the model building data is given below.
 
 		.. image:: ../figures/least-squares/distillation-influence-plot.png
+			:alt: An influence plot titled Marker area is proportional to Cook's distance. The studentized residuals, from about -2.5 to 4.7, are plotted against the hat value (leverage), from about 0.006 to 0.061, with one circle for each observation. Dashed horizontal lines lie at -3, -2, 2 and 3, and dashed vertical lines at hat values of about 0.025 and 0.038. Most of the circles are small and lie at hat values below 0.025, with residuals between -2.5 and 1.5. Eight circles are labelled with their observation numbers. Observation 38 has the largest circle, the highest hat value, about 0.061, and the largest residual, about 4.7. Observation 84 has the second largest circle, at a hat value of about 0.044 and a residual of 2.3. Observations 53 and 101 lie at or beyond the second vertical line, with residuals below 2. Observation 93 has a residual of about 3.1 at a low hat value. Observations 25, 39 and 41 have residuals near 2.
 			:align: center
 			:width: 750px
 			:scale: 45
@@ -268,6 +269,7 @@ Exercises
 	The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector with every 4th or 5th element should yield samples that are close to independent, and the subgroups are then formed from those samples. The autocorrelation of every 5th observation is inside the band at lag 1, and slightly outside it at lags 2 to 5. You could also use every 6th, 7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead to a long delay before the control chart showed any problems.
 
 	.. image:: ../figures/least-squares/kappa-number-autocorrelation.png
+		:alt: Two autocorrelation plots, for lags from 0 to 50, each with a pair of dashed limits close to zero. The upper one, titled Autocorrelation for the Kappa number variable, has values of 1.0 at lag 0, 0.40 at lag 1, 0.28 at lag 2, 0.16 at lag 3 and 0.05 at lag 4; the values rise again to about 0.1 between lags 9 and 15, above the limit. The lower one, titled Autocorrelation after subsampling every 5th value, has a value of 1.0 at lag 0, and at every other lag a value inside or close to the limits, below 0.1.
 		:align: center
 		:width: 750px
 		:scale: 50
@@ -277,6 +279,7 @@ Exercises
 	You can also verify the autocorrelation by plotting scatterplots of the vector against itself. The first plot below shows what an ACF coefficient of 1.0 means, while the second plot shows what it means to use a lag offset of 1 position. The correlation value = :math:`\sqrt{R^2}` is shown on each plot. Compare that value shown to the y-axis of the ACF plots.
 
 	.. image:: ../figures/least-squares/kappa-number-autocorrelation-scatterplots.png
+		:alt: Six scatter plots of the Kappa number against itself, with the value at position k on the horizontal axis and the value at position k plus the lag on the vertical axis, each with a trend line. At lag 0 all the points lie on a straight line, r = 1.00. At lags 1 to 5 the points form a round cloud and the trend line becomes flatter: r = 0.40, 0.28, 0.16, 0.05 and -0.01.
 		:align: center
 		:width: 900px
 		:scale: 100
@@ -671,6 +674,7 @@ Exercises
 		The accompanying figure shows the least squares line (solid), the 99% confidence interval for the line (dashed) and, though not required for this question, the 99% prediction interval (dotted).
 
 		.. image:: ../figures/least-squares/distillation-least-squares.png
+			:alt: A scatter plot of the vapour pressure, in kilopascals, against the tray temperature, from about 420 to 526 degrees Fahrenheit. The pressure decreases as the temperature increases, from about 64 to about 25 kilopascals. A solid line shows the least squares fit, which falls from about 57 to about 22 kilopascals. Two dashed lines close to it show the 99% confidence interval on the line, and two dotted lines, about 8 kilopascals above and below it, show the 99% prediction interval. Most of the points lie between the two dotted lines; one point near 440 degrees lies well above the upper one.
 			:align: center
 			:width: 750px
 			:scale: 60
@@ -1815,7 +1819,7 @@ Exercises
 	The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped mold in layers and compacted. The mold is lifted straight up and removed. The height of the mold minus the height of the remaining concrete pile is called the "slump".
 
 	.. image:: ../figures/least-squares/concrete-slump.png
-		:alt:	../figures/least-squares/concrete-slump.svg
+		:alt: Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the slump as the vertical distance from the top of the mould to the top of the pile. In the drawing labelled Collapse the pile has spread out and the slump is more than half the height of the mould. In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled True slump the pile keeps its shape and the slump is small.
 		:width: 900px
 		:align: right
 		:scale: 60

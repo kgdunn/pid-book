@@ -122,11 +122,13 @@ Exercises
 	#.	A plot of the raw data:
 
 		.. image:: ../figures/monitoring/boards-monitoring-raw-data.png
+			:alt: A scatter plot titled Thickness: all data. The board thickness, the median of 6 positions, is plotted against the board number, from 1 to 5000. Most of the points lie between about 1620 and 1750, around 1680. The band of points becomes wider as the board number increases, and a few points lie below 1600.
 			:width: 750px
 			:align: center
 	#.	A plot of just the phase 1 data shows no particular outliers. This is a subjective test: you may have marked a few boards, and if this were a process you were responsible for, then you would know more clearly what an outlier was.
 
 		.. image:: ../figures/monitoring/boards-monitoring-find-outliers-phase1.png
+			:alt: A scatter plot titled Phase 1 raw data (boards 1 to 500): the board thickness against the board number. The points lie between about 1617 and 1762, around 1680, with no trend. One point, near board 372, lies at about 1762, above all the others.
 			:width: 750px
 			:align: center
 
@@ -145,12 +147,14 @@ Exercises
 		A Shewhart chart of all the phase 1 data (including outliers, to highlight them) is shown here. The limits were the final limits, after iteratively removing the first unusual subgroup. The code contains all the calculation steps.
 
 		.. image:: ../figures/monitoring/boards-monitoring-Shewhart-phase1.png
+			:alt: A Shewhart chart titled Shewhart chart for phase I: training data. The subgroup mean is plotted against the subgroup number, from 1 to 71, with a target line at about 1676 and control limits at about 1654 and 1699. The first subgroup, at about 1701, lies above the upper limit. All the other subgroup means lie inside the limits.
 			:width: 750px
 			:align: center
 
 	#.	Using these parameters on the phase 2 data generates the following plot:
 
 		.. image:: ../figures/monitoring/boards-monitoring-Shewhart-phase2.png
+			:alt: A Shewhart chart titled Shewhart chart for phase II: testing data. The subgroup mean is plotted against the subgroup number, from 72 to 285, with a target line at about 1676 and control limits at about 1654 and 1699. A few subgroup means lie outside the limits, most of them above the upper limit; the highest, about 1713, is near subgroup 158. From about subgroup 255 most of the means lie above the target line.
 			:width: 750px
 			:align: center
 
@@ -172,6 +176,7 @@ Exercises
 		-	A more sensitive monitoring chart for this would be the exponentially weighted moving variance: MacGregor, J.F. and Harris, T.J., "The Exponentially Weighted Moving Variance", *Journal of Quality Technology*, **25**, p 106-118, 1993.
 
 		.. image:: ../figures/monitoring/boards-monitoring-subgroup-standard-deviation.png
+			:alt: A scatter plot titled Slow increase in subgroup variability over the day. The subgroup standard deviation, between about 8 and 46, is plotted against the subgroup number, from 1 to 285. A smooth line through the points rises from about 17 at the first subgroup to about 23 at the last.
 			:width: 750px
 			:align: center
 			:scale: 80
@@ -336,6 +341,7 @@ Exercises
 	The Shewhart chart applied to the entire dataset is shown below. In contrast to the CUSUM chart, the Shewhart chart does not detect the problem in the aeration rate. The subgroup means stay inside the control limits, so the chart raises no alarm, although the level has shifted: the shift is small compared with the width of the limits, and, unlike the CUSUM chart, the Shewhart chart has no memory with which to accumulate it.
 
 		.. image:: ../figures/monitoring/aeration-Shewhart-chart.png
+			:alt: A Shewhart chart of the phase II subgroups against the time order, from 0 to about 565, with a target line at about 23.9 and control limits at about 22.1 and 25.8. All the subgroup means lie inside the limits; the last one lies at the upper limit. A vertical line at 275 carries the note: CUSUM detected the problem at t = 275. After that line more of the subgroup means lie above the target than below it.
 			:scale: 100
 			:width: 750px
 			:align: center
@@ -536,6 +542,7 @@ Exercises
 	#.	An illustration is shown here with the USL, LSL, LCL and UCL, and target values. It is enough to show the LCL and UCL within the LSL and USL on a normal distribution curve. The diagram also shows the distribution for the Shewhart chart (thicker line) and the distribution for the raw process data (thinner line).
 
 	.. image:: ../figures/monitoring/plastic-sheet-control-specification-limits.png
+		:alt: Two normal distribution curves on one axis, x from 1.6 to 2.4, both centred at the target, mu = 2.0. The wider, lower curve is the distribution of a single measurement, with its standard deviation marked as sigma. The narrower, taller curve is the distribution of the subgroup mean, with its standard deviation marked as sigma divided by the square root of n. Vertical lines mark the lower and upper specification limits, LSL at 1.6 and USL at 2.4, and inside them the lower and upper control limits, LCL at about 1.88 and UCL at about 2.12.
 		:scale: 80
 		:align: center
 		:width: 600px
@@ -630,6 +637,7 @@ Exercises
 	The raw data for the entire data set looks as follows. There are already regions in the phase 2 data that we expect to not be from normal operation (around 2500 and 2900)
 
 	.. image:: ../figures/monitoring/Kappa-raw-data.png
+		:alt: A scatter plot of the Kappa number raw data against the sequence order, from 0 to about 4450. The values lie between about 10 and 37, around 22. A vertical line at 2000 separates the phase I data, to its left, from the phase II data, to its right. In the phase II data the values lie higher than usual for a short time near 2450 and near 2900.
 		:align: center
 		:width: 750px
 
@@ -638,18 +646,21 @@ Exercises
 	The upper and lower control limits are calculated, and with a subgroup size of :math:`n=6`, there are 333 subgroups and the limits are: LCL = 18.26, target = 21.73, and UCL = 25.21. This is illustrated on the phase 1 data here:
 
 	.. image:: ../figures/monitoring/Kappa-phaseI-first-round.png
+		:alt: A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 333, with a target line at about 21.7 and control limits at about 18.3 and 25.2. A number of subgroup means lie outside the limits, some above the upper limit and some below the lower limit.
 		:align: center
 		:width: 750px
 
 	Next we remove the subgroups which lie outside the limits. Please try using the code to see how to do it automatically. The new limits, after removing the subgroups beyond the limits from the first round are: LCL = 18.24, target = 21.71 and UCL = 25.19. They barely changed. But the updated plot with subgroups removed is now shown below. There is no need to perform another round of pruning. With a subgroup size of 4 or smaller you would need to do a third round. You could also have just shifted the limits to a different level, for example, to :math:`\pm 4` standard deviations. We can do this if we have enough process knowledge to understand the implication of it, in terms of profit.
 
 	.. image:: ../figures/monitoring/Kappa-phaseI-second-round.png
+		:alt: A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to about 307, with a target line at about 21.7 and control limits at about 18.2 and 25.2. All the subgroup means lie inside or at the limits.
 		:align: center
 		:width: 750px
 
 	Now apply these control limits to the phase 2 data. The plot is shown below:
 
 	.. image:: ../figures/monitoring/Kappa-phaseII-testing.png
+		:alt: A Shewhart chart of the phase II subgroups, the testing data, against the sequence order, from 1 to about 410, with a target line at about 21.7 and control limits at about 18.2 and 25.2. The subgroup means lie above the upper limit for a run of subgroups between about 70 and 85, reaching about 28, and again between about 140 and 150. Single subgroup means lie outside the limits at other places, the lowest at about 14.5 near subgroup 42.
 		:align: center
 		:width: 750px
 
@@ -734,6 +745,7 @@ Exercises
 	.. /Users/kevindunn/ConnectMV/Datasets/Spectral data set - NIR/plot_spectra.py
 
 	.. image:: ../figures/monitoring/pharma-spectra.jpg
+		:alt: A plot of many spectra, drawn over each other in different colours: the absorbance, between about 2.4 and 6.6, against the wavelength, from 600 to 1900 nanometres. All the spectra have the same shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they differ mainly by a vertical offset. Above 1800 nanometres the spectra are noisy, with many sharp spikes.
 		:width: 750px
 		:align: center
 		:scale: 80
@@ -765,6 +777,7 @@ Exercises
 	First a plot of the raw data will be useful:
 
 	.. image:: ../figures/monitoring/CO2-raw-data.png
+		:alt: A scatter plot of the carbon dioxide raw data, between about 45.5 and 60.5, against the sequence order, from 1 to about 296. The points move in slow waves: each value lies close to the one before it, and the series rises and falls by several units over 20 to 40 points.
 		:scale: 75
 		:width: 750px
 		:align: center
@@ -781,6 +794,7 @@ Exercises
 	#.	The Shewhart chart using a subgroup of size 6 is not a useful monitoring chart. There are too many false alarms, which will cause the operators to just ignore the chart. The problem is that the first assumption of independence is not correct and has a detrimental effect, as shown in :ref:`a previous question <lack_of_independence_question>`.
 
 		.. image:: ../figures/monitoring/CO2-phaseI-first-round.png
+			:alt: A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 49, with a target line at 53.5 and control limits at 52.1 and 54.9. More than half of the subgroup means lie outside the limits, on both sides, and they move in slow waves between about 47 and 60.
 			:scale: 75
 			:width: 750px
 			:align: center
@@ -910,11 +924,13 @@ Exercises
 	#.	Shewhart charts for both rounds of the yield data (before and after removing the outlier):
 
 		.. image:: ../figures/monitoring/batch-yield-phaseI-round-1-Yield.png
+			:alt: A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 80, with a target line at 75.3 and control limits at 64.9 and 85.7. One subgroup mean, 63.3 at subgroup 42, lies below the lower limit. All the others lie inside the limits.
 			:width: 750px
 			:align: center
 			:scale: 80
 
 		.. image:: ../figures/monitoring/batch-yield-phaseI-round-2-Yield.png
+			:alt: A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to 79, with a target line at about 75.4 and control limits at 65.0 and 85.8. All the subgroup means lie inside the limits.
 			:scale: 80
 			:width: 750px
 			:align: center

@@ -61,6 +61,7 @@ Here is an example that shows these properties.
 	fig.show()
 
 .. image:: ../figures/monitoring/demo-of-monitoring-chart.png
+	:alt: A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the time sequence order, from 0 to 200, with a dotted target line at 10, an upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Up to about 150 the temperature varies around the target, between about 6.5 and 13. After that it rises, and from about 187 several points lie above the upper control limit.
 	:width: 750px
 	:scale: 80
 

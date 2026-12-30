@@ -106,6 +106,7 @@ We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid searc
 For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the objective function values at all points on the grid. The least squares objective function is shaped like a bowl for these cases, and a unique minimum will be found as long as there is variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex optimization; least squares>`.
 
 .. image:: ../figures/least-squares/least-squares-objective-function-annotated.png
+	:alt: A three-dimensional plot of a surface in the shape of a bowl, drawn as coloured contour lines. The two horizontal axes are labelled b0 and b1, and the height of the surface is the value of the objective function. The surface has one lowest point and rises in every direction away from it.
 	:width: 750px
 	:align: left
 	:scale: 45
@@ -193,6 +194,7 @@ We will refer back to the following example several times. The data are the firs
 
 ..
 	.. image:: ../figures/least-squares/regression-exercise.png
+		:alt: A table of 11 pairs of x and y values: 10.0 and 8.04, 8.0 and 6.95, 13.0 and 7.58, 9.0 and 8.81, 11.0 and 8.33, 14.0 and 9.96, 6.0 and 7.24, 4.0 and 4.26, 12.0 and 10.84, 7.0 and 4.82, 5.0 and 5.68. Below the table: the mean of x is 9.0, the mean of y is 7.5, the sum of the products of the deviations of x and of y from their means is 55.0, and the sum of the squared deviations of x from its mean is 110.
 		:align: center
 		:scale: 40
 

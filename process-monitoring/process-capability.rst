@@ -83,6 +83,7 @@ The PCR compares the width of the specifications, :math:`\text{USL} - \text{LSL}
 	# PCR = 0.50, out of spec = 13.4%
 
 .. image:: ../figures/monitoring/explain-PCR-half.png
+	:alt: A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 0.5. The curve is centred at 80 and spreads from about 50 to 110. Vertical lines mark the lower specification limit, LSL = 65, and the upper specification limit, USL = 95. Part of each tail of the curve lies outside the two limits.
 	:align: center
 	:scale: 65
 	:width: 750
@@ -107,6 +108,7 @@ Contrast this to the case where PCR = 2.0 for the same system. To achieve that l
 	# PCR = 2.00, out of spec = 0.0000%
 
 .. image:: ../figures/monitoring/explain-PCR-two.png
+	:alt: A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 2. The curve is centred at 80 and spreads from about 72 to 88. Vertical lines mark the lower specification limit, LSL = 65, and the upper specification limit, USL = 95. The whole curve lies well inside the two limits.
 	:align: center
 	:scale: 65
 	:width: 750
