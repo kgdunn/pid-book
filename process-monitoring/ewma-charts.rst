@@ -129,7 +129,7 @@ The next figure compares the weights each chart gives to past observations, for 
 	fig.show()
 
 .. image:: ../figures/monitoring/explain-weights-for-process-monitoring.png
-	:alt: ../figures/monitoring/shewhart_capability_figures.py
+	:alt: Four panels that show the weight each monitoring chart gives to the most recent observation, at lag 0, and to the eleven observations before it. Shewhart: a weight of 1 at lag 0 and of zero at every other lag. Moving average with n = 5: a weight of 0.2 at lags 0 to 4. EWMA with lambda = 0.4: a weight of 0.4 at lag 0 that decays to almost zero by lag 8. CUSUM: the same weight, 0.0833, at all twelve lags.
 	:width: 900px
 	:align: center
 	:scale: 65

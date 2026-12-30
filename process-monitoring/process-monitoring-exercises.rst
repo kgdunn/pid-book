@@ -32,7 +32,7 @@ Exercises
 		:align: right
 		:width: 750px
 		:scale: 60
-		:alt: ../figures/monitoring/monitoring_exercise_figures.py
+		:alt: A Shewhart chart of 60 subgroup means against the subgroup number, with a line at the target, 80.4, and at the control limits, 71.1 and 89.6. All 60 points lie inside the control limits, between about 74.5 and 85.
 
 	.. raw:: html
 
@@ -277,7 +277,7 @@ Exercises
 		:scale: 70
 		:align: right
 		:width: 400px
-		:alt: fake width
+		:alt: A drawing of a tank filled with liquid. A vertical tube runs down the centre of the tank: air enters the tube at the top and leaves near the bottom as bubbles, which rise among small solid particles. An arrow labelled Foam leaves over the edge of the tank at the top right.
 
 	#.	Which monitoring chart would you use to ensure the airflow is always near target?
 
@@ -301,7 +301,7 @@ Exercises
 	#.	The aeration rate dataset is depicted below:
 
 		.. image:: ../figures/monitoring/aeration-rate-raw-data.png
-			:alt:	../figures/monitoring/monitoring_exercise_figures.py
+			:alt: A time-series plot of the aeration rate, in litres per minute, against time, from 0 to about 575 minutes. The rate varies around 24 L/min, between about 20.5 and 28 L/min, and no shift is obvious.
 			:scale: 100
 			:width: 750px
 			:align: center
@@ -316,7 +316,7 @@ Exercises
 		The CUSUM chart, using the median as target value showed a problem starting to occur around :math:`t=300`. So we recalculated the median, using only data from 0 to :math:`t=200`, to avoid biasing the target value. Using this median instead, 23.95, we get the following CUSUM chart:
 
 		.. image:: ../figures/monitoring/aeration-CUSUM.png
-			:alt:	../figures/monitoring/monitoring_exercise_figures.py
+			:alt: A CUSUM chart: the cumulative deviations of the aeration rate against time, in minutes. The line stays near zero until about 250 minutes, climbs steeply to about 75 by 400 minutes, rises slowly until about 500 minutes and then climbs again, to about 130 at the end.
 			:scale: 100
 			:width: 750px
 			:align: center
@@ -589,7 +589,7 @@ Exercises
 	The following charts show the weight of feed entering your reactor. The variation in product quality leaving the reactor was unacceptably high during this period of time.
 
 	.. image:: ../figures/monitoring/monitoring-chart-cycling.png
-		:alt:	../figures/monitoring/monitoring_exercise_figures.py
+		:alt: Two charts of the weight of feed entering the reactor. The upper chart, titled Raw data, shows 100 time-ordered samples, in kg/s, that rise and fall in a repeating pattern between about 0.6 and 3.5, with a peak about every six samples. The lower chart, a Shewhart chart, shows 20 subgroup means: they all lie between the lower control limit, 0.99, and the upper control limit, 2.83, near the centre line at 1.91.
 		:scale: 80
 		:width: 750px
 		:align: center

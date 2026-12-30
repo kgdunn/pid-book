@@ -6,7 +6,7 @@ Bar plots
 The :index:`bar plot <pair: bar plot; visualization>` is another univariate plot on a two-dimensional axis. The two axes are not called *x*- or *y*-axes. Instead, one axis is called the :index:`category axis <pair: category axis; bar plot>` showing the category name, while the other, the :index:`value axis <pair: value axis; bar plot>`, shows the numeric value of that category, given by the length of the bar.
 
 .. image:: ../figures/visualization/barplot-example-expenses.png
-   :alt:	../figures/visualization/barplot_chapter_figures.py
+   :alt: A horizontal bar plot of eleven categories of expenses in 2009, in dollars, sorted from the largest, house expenses at more than 10000 dollars, to the smallest, insurance. One arrow marks the axis that names the categories as the category axis, and another marks the axis of amounts as the value axis.
    :scale: 27
 
 Here is some advice for bar plots:
@@ -20,7 +20,7 @@ Here is some advice for bar plots:
 -	A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the categories, because usually you want to imply some sort of trend with time-ordered data. Therefore do not use a bar plot for time trends, rather use a time-series plot.
 
 	.. figure:: ../figures/visualization/quarterly-profit-barplot-vs-lineplot.png
-		:alt:	../figures/visualization/barplot_chapter_figures.py
+		:alt: Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, 104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, which shows the change from each quarter to the next.
 		:align: center
 
 	Use this Python code to draw the figures:
@@ -49,7 +49,7 @@ Here is some advice for bar plots:
 -	Rather use a table than a bar plot for a handful of data points.
 
     .. image:: ../figures/visualization/profit-by-region.png
-		:alt:	../figures/visualization/barplot_chapter_figures.py
+		:alt: A table beside a bar plot of the same six values, the profit of six regions in thousands of dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 and British Columbia 82. The table takes less space than the bar plot and gives each value exactly.
 		:align: center
 		:scale: 23
 

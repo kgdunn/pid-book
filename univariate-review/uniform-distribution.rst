@@ -9,7 +9,7 @@ The histogram for an event with 4 possible outcomes that are uniformly distribut
 	:align: center
 	:scale: 40
 	:width: 900px
-	:alt: fake width
+	:alt: A bar plot of the number of defects of four types, for 1000 defects in total: 244 of type A, 256 of type B, 246 of type C and 254 of type D. The four bars have almost the same height, but not exactly.
 
 You can simulate uniformly distributed random numbers in most software packages. As an example, to generate 50 uniformly distributed random *integers* between 2 and 10, inclusive:
 

@@ -170,7 +170,7 @@ Here are some tips for effective time-series plots:
 		:scale: 70%
 		:width: 900px
 		:align: center
-		:alt: fake width
+		:alt: Four time-series plots of one stock price, in dollars, each with a title. Panel 1, Got to buy some of this stock!, shows a rise from 11 to 17 dollars between January and March. Panel 2, But, here is some more context, shows about two years: the rise is followed by a fall. Panel 3, And, even further context, shows 1989 to 1993, with the price between 6 and 18 dollars. Panel 4, To finish: all available data, shows about twenty years, at the end of which the price passes 200 dollars. Two vertical lines in panels 2, 3 and 4 mark the period of panel 1.
 
 -	Give each tag its own panel, and show the batch against the other batches. This is one answer
 	to the batch question at the :ref:`start of this chapter <visualization_usage_examples>`, drawn

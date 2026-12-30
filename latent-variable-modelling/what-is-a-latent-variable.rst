@@ -70,7 +70,7 @@ Mathematically the correct way to say this is that :math:`t_1` is a :index:`line
 We can visualize the data from this system in several ways, but we will simply show a 3-D representation of the first 3 temperatures: :math:`x_1, x_2, x_3`.
 
 .. image:: ../figures/examples/room-temperature/room-temperature-plots-combine.png
-	:alt:	../figures/examples/room-temperature/room-temperature-plots-combine.py
+	:alt: Three views, from three angles, of the same three-dimensional scatter plot of the temperatures x1, x2 and x3. The points lie close to a diagonal line through the cube, and a few points lie away from that line.
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -104,8 +104,9 @@ Note how correlated the data appear: forming a diagonal line across the cube's i
 
 	The plots of these different thicknesses are
 
-	.. figure:: ../figures/examples/board-thickness/board-thickness-2d-and-3d-plot.png
-		:alt:	../figures/examples/board-thickness/board-thickness-data-combine.py
+	.. figure:: ../figures/examples/board-thickness/2d-and-3d-plot.png
+		:alt: Two plots of the thickness of 100 boards. The left plot is a scatter plot of the feed thickness against the tail thickness, both between about 1600 and 1730: the points rise from the lower left to the upper right. The right plot is a three-dimensional scatter plot of the feed thickness, the tail thickness and the taper.
+		:source: examples/board-thickness/board-thickness-data-combine.py
 		:scale: 70
 		:width: 900px
 		:align: center

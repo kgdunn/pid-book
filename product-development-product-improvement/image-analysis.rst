@@ -21,7 +21,8 @@ The following illustration shows how we deal with an image, such as the one take
 In the unfolded matrix we have :math:`IJ` rows and 3 columns. In other words, each pixel in the image is represented in its own row. A digital image with 768 rows and 1024 columns, would therefore be unfolded into a matrix with 786,432 rows and 3 columns. If we perform PCA on this matrix we can calculate score values and SPE values: one per pixel. Those scores can be refolded back into the original shape of the image. It is useful to visualize those scores and SPE values in this way.
 
 .. image:: ../figures/examples/lumber-images/lumber-example-combine.png
-	:alt:	../figures/examples/lumber-images/lumber-example-combine.py
+	:alt: Three images of the same piece of lumber, side by side. The first, the RGB image from the data file, shows a board with dark knots and a thin crack. The second, the intensity image of principal component 1, shows the knots as bright spots on a uniform background. The third, the residual intensity image after 1 PC is extracted, shows the grain of the wood and the knots.
+	:source: examples/lumber-images/lumber-example-combine.py
 	:scale: 70
 	:width: 900px
 	:align: center

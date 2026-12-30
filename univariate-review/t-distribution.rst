@@ -25,7 +25,7 @@ An obvious way out of our dilemma is to replace :math:`\sigma` by the sample sta
 	:align: right
 	:scale: 70
 	:width: 900
-	:alt: fake width
+	:alt: The curves of the normal distribution and of the t-distribution with 8 degrees of freedom: p(z) against z, from -4 to 4. The t-distribution has a lower peak at z = 0 and heavier tails. An inset, titled Zoom of the right tail, shows z from 2 to 4, where the curve of the t-distribution lies above the curve of the normal distribution.
 
 There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution. In the previous section the requirement was weaker: the average of values from another distribution is still approximately normally distributed, and the approximation improves as :math:`n` increases. The :math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, an interval built from it contains :math:`\mu` less often than its stated level of confidence. The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a strong departure from this requirement. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
 
