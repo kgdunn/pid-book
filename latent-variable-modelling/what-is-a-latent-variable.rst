@@ -91,7 +91,7 @@ Note how correlated the data appear: forming a diagonal line across the cube's i
 		* :math:`x_3` = average taper: average of thickness 1, 2 and 3 subtracted from average thickness 4, 5, and 6
 
 		.. figure:: ../figures/examples/board-thickness//board_measurement_locations.png
-			:alt:	../figures/examples/board-thickness//board_measurement_locations.svg
+			:alt: A board with six measurement locations in two rows of three: 6, 5 and 4 along one edge, and 3, 2 and 1 along the other. Locations 3 and 6 are at the feed end and locations 1 and 4 at the tail end; an arrow points from the tail to the feed.
 			:scale: 50
 			:width: 900px
 			:align: center

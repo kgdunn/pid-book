@@ -15,7 +15,7 @@ Geometric explanation of PCA
 We refer to a :math:`K`-dimensional space when referring to the data in |X|. We will start by looking at the geometric interpretation of PCA when |X| has 3 columns, in other words a 3-dimensional space, using measurements: :math:`[x_1, x_2, x_3]`.
 
 .. image:: ../../figures/pca/geometric-PCA-1-and-2-swarm-with-mean.png
-	:alt: 	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: Two panels with the axes x1, x2 and x3. Left: a swarm of points that lies away from the origin. Right: the same swarm, with its centre marked by a point of another colour.
 	:width: 900px
 	:scale: 70
 	:align: center
@@ -27,7 +27,7 @@ After centering and scaling we have moved our raw data to the center of the coor
 The best-fit line is drawn through the swarm of points. The more correlated the original data, the better this line will explain the actual values of the observed measurements. This best-fit line will *best explain* all the observations with minimum residual error.  Another, but equivalent, way of expressing this is that the line goes in the direction of *maximum variance of the projections onto the line*. Let's take a look at what that phrase means.
 
 .. image:: ../../figures/pca/geometric-PCA-3-and-4-centered-with-first-component.png
-	:alt: 	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: Two panels with the axes x1, x2 and x3. Left: the swarm of points moved so that its centre is at the origin. Right: the same swarm with a best-fit line through the origin, labelled 1st component.
 	:width: 900px
 	:scale: 70
 	:align: center
@@ -43,7 +43,7 @@ After we have added this best-fit line to the data, we have calculated the first
 The subscript of "1" emphasizes that this is the first latent variable.
 
 .. image:: ../../figures/pca/geometric-PCA-5-and-6-first-component-with-projections-and-second-component.png
-	:alt: 	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: Two panels. Left: the centred swarm of points with the 1st component line, and two points joined to that line by perpendicular lines. Right: a second line through the origin, labelled 2nd component, perpendicular to the first.
 	:width: 900px
 	:scale: 70
 	:align: center
@@ -51,7 +51,7 @@ The subscript of "1" emphasizes that this is the first latent variable.
 This first principal component is fixed and we now add a second component to the system. We find the second component so that it is perpendicular to the first component's direction. Notice that this vector also starts at the origin, and can point in any direction as long as it remains perpendicular to the first component. We keep rotating the second component's direction vector around until we find a direction that gives the greatest variance in the score values when projected on this new direction vector.
 
 .. image:: ../../figures/pca/geometric-PCA-7-and-8-second-component-and-both-components.png
-	:alt: 	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: Two panels. Left: the swarm of points with both component lines, and two points joined to each line by perpendicular lines. Right: the same drawing with a dotted rectangle that outlines the plane the two components span.
 	:width: 900px
 	:scale: 70
 	:align: center

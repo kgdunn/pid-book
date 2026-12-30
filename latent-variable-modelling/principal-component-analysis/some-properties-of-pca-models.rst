@@ -26,7 +26,7 @@ We summarize various properties of the PCA model, most have been described in th
 	In general we can illustrate this:
 
 		.. image:: ../../figures/pca/decomposition-of-PCA-X-matrix.png
-			:alt:	../../figures/pca/decomposition-of-PCA-X-matrix.svg
+			:alt: The matrix X drawn as a sum: a tall score vector t1 with a wide loading vector p1, plus t2 with p2, plus further terms, plus a residual matrix E of the same size as X.
 			:scale: 75
 			:width: 750px
 			:align: center

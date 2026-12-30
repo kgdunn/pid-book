@@ -10,7 +10,7 @@ Geometrically, when finding the *best-fit line* for the swarm of points, our obj
 We briefly review here what that means. Let :math:`\mathbf{x}'_i` be a row from our data, so :math:`\mathbf{x}'_i` is a :math:`1 \times K` vector. We defined the score value for this observation as the distance from the origin, along the direction vector, |p1|, to the point where we find the perpendicular projection onto |p1|. This is illustrated below, where the score value for observation :math:`\mathbf{x}_i` has a value of :math:`t_{i,1}`.
 
 .. figure:: ../../figures/pca/component-along-a-vector.png
-	:alt:	../../figures/pca/component-along-a-vector.svg
+	:alt: A right-angled triangle. The vector to the observation x_i is the hypotenuse, at an angle theta to the direction vector p1. A dashed perpendicular drops from x_i onto p1, and the distance from the origin to where it meets p1 is the score t_i,1.
 	:align: center
 	:width: 500px
 	:scale: 50

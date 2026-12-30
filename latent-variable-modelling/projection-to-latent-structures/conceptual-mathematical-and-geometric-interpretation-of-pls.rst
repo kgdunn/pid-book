@@ -95,7 +95,7 @@ A geometric interpretation of PLS
 :ref:`As we did with PCA <LVM_PCA_geometric_interpretation>`, let's take a geometric look at the PLS model space. In the illustration below we happen to have :math:`K=3` variables in |X|, and :math:`M=3` variables in |Y|. (In general :math:`K \neq M`, but :math:`K=M=3` make explanation in the figures easier.)  Once the data are centered and scaled we have just shifted our coordinate system to the origin. Notice that there is one dot in |X| for each dot in |Y|. Each dot represents a row from the corresponding |X| and |Y| matrix.
 
 .. image:: ../../figures/pls/geometric-interpretation-of-PLS-step1.png
-	:alt:	../../figures/pls/geometric-interpretation-of-PLS.svg
+	:alt: Two panels. Left: a centred swarm of points in the axes x1, x2 and x3. Right: a second centred swarm of points, in the axes y1, y2 and y3, which lies in a narrow band.
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -103,7 +103,7 @@ A geometric interpretation of PLS
 We assume here that you understand how the scores are the perpendicular projection of each data point onto each direction vector (if not, please review the :ref:`relevant section <LVM_PCA_geometric_interpretation>` in the PCA section). In PLS though, the direction vectors, :math:`\mathbf{w}_1` and :math:`\mathbf{c}_1`, are found and each observation is projected onto the direction. The point at which each observation lands is called the |X|-space score, :math:`t_i`, or the |Y|-space score, :math:`u_i`. These scores are found so that the covariance between the :math:`t`-values and :math:`u`-values is maximized.
 
 .. image:: ../../figures/pls/geometric-interpretation-of-PLS-step3.png
-	:alt:	../../figures/pls/geometric-interpretation-of-PLS.svg
+	:alt: Two panels. Left: the swarm of points in the X-space with a line through the origin labelled 1st component (w1); perpendicular lines join two points to it, and one of them marks a score t_i. Right: the swarm of points in the Y-space with a line through the origin labelled 1st component (c1); a perpendicular line from one point marks a score u_i.
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -113,7 +113,7 @@ As :ref:`explained above <LVM-PLS-conceptual-interpretation>`, this means that t
 The second component is then found so that it is orthogonal to the first component in the |X| space (in the |Y|-space the directions :math:`\mathbf{c}_1` and :math:`\mathbf{c}_2` are in general not orthogonal). For this second component the points are first deflated, that is, the part along the first component is removed, and then projected onto :math:`\mathbf{w}_2`; see the :ref:`difference between W and R <LVM_PLS_W_and_R>`.
 
 .. image:: ../../figures/pls/geometric-interpretation-of-PLS-step4.png
-	:alt:	../../figures/pls/geometric-interpretation-of-PLS.svg
+	:alt: Two panels. Left: the X-space with the 1st component (w1), a 2nd component (w2) perpendicular to it, and a dotted rectangle that outlines the plane they span. Right: the Y-space with the 1st component (c1) and a 2nd component (c2) that crosses it at the origin.
 	:scale: 70
 	:width: 900px
 	:align: center

@@ -34,7 +34,7 @@ Or in general, for the whole data set
 This shows that each observation (row in |X|) can be split and interpreted in two portions: a vector on-the-plane, :math:`\mathbf{t}'_i \mathbf{P}'`, and a vector perpendicular to the plane, :math:`\mathbf{e}'_{i,A}`. This residual portion, a vector, can be reduced to a single number, a distance value called SPE, as :ref:`previously described <LVM_geometric_predictions>`.
 
 .. image:: ../../figures/pca/SPE-illustration.png
-	:alt:	../../figures/pca/SPE-illustration.svg
+	:alt: Three matrices in a row: X minus X-hat equals E. Row i is marked in each matrix, and an arrow leads from E to a column vector labelled SPE, in which entry i is marked.
 	:scale: 60
 	:width: 900px
 	:align: center
@@ -84,7 +84,7 @@ Residuals for each column
 Using the residual matrix :math:`\mathbf{E} = \mathbf{X} - \mathbf{T} \mathbf{P}' = \mathbf{X} - \widehat{\mathbf{X}}`, we can calculate the residuals for each column in the original matrix. This is summarized by the :math:`R^2` value for each column in |X| and gives an indication of how well the PCA model describes the data from that column.
 
 .. image:: ../../figures/pca/column-residuals-PCA.png
-	:alt:	../../figures/pca/column-residuals-PCA.svg
+	:alt: Three matrices in a row: X minus X-hat equals E. Column k is marked in each matrix, and an arrow leads from the column e_k of E to R-squared for variable k.
 	:scale: 60
 	:width: 900px
 	:align: center

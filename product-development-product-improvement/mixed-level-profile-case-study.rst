@@ -167,7 +167,7 @@ error.
 .. figure:: ../figures/doe/colour-split-plot-run-order.png
     :align: center
     :width: 750px
-    :alt: colour-split-plot-run-order.py
+    :alt: Two step plots of coded level against run order for the sixty runs. Top: the co-solvent and the temperature each hold a level for several runs at a time. Bottom: the concentration and the pH change at most runs.
 
     The split-plot run order. The two hard-to-change factors (top) hold their level over blocks of
     runs, changing 16 and 14 times across the sixty runs; the two easy-to-change factors (bottom)
@@ -278,7 +278,7 @@ design has the lower average prediction variance.
 .. figure:: ../figures/doe/colour-fds-curves.png
     :align: center
     :width: 720px
-    :alt: colour-fds-curves.py
+    :alt: Four curves of scaled prediction variance against the fraction of the design space: an I-optimal and a D-optimal design, each with 60 and with 48 runs. Each curve rises slowly and then steeply near a fraction of 1.0. Over most of the range the I-optimal design with 60 runs is the lowest and the D-optimal design with 48 runs the highest.
 
     Fraction-of-design-space curves. Each curve reads as the fraction of the region (horizontal)
     whose prediction variance, in units of :math:`\sigma^2`, is at or below a given level
@@ -345,7 +345,7 @@ the shape difference the fourth question is about, and it is invisible in the en
 .. figure:: ../figures/doe/colour-development-curves.png
     :align: center
     :width: 720px
-    :alt: colour-development-curves.py
+    :alt: Six curves of mean absorbance against time point, from 0 to 9, one curve per chromogen, A to F. The curves rise together to about 0.9 at time point 4 and then separate: at time point 9 they lie between about 0.9, for F, and about 1.3, for E.
 
     Mean colour-development curve for each chromogen (A to C solid, D to F dashed). The curves rise
     together to about the fourth time point, then diverge: the reference A and the analog B level off
@@ -518,7 +518,7 @@ from A. Compound A still appears in the score plot, since every run has a score;
 .. figure:: ../figures/doe/colour-pls-scores-loadings.png
     :align: center
     :width: 760px
-    :alt: colour-pls-scores-loadings.py
+    :alt: Two panels. Left: the PLS scores t2 against t1, one point per run, coloured by chromogen; the runs of chromogen F lie apart at the top, with t2 near 2, and the runs of D and E lie at the bottom. Right: the weights on component 2 against component 1; the concentration and the time points t1 to t9 lie near 0.9 on component 1, chromogen F has the largest weight on component 2, and D and E the most negative.
 
     Left: the first two PLS scores, one point per run, coloured by chromogen, with the percent of the
     response variance each component explains on its axis. Right: the factor weights
@@ -714,7 +714,7 @@ are omitted):
 .. figure:: ../figures/doe/colour-coefficient-comparison.png
     :align: center
     :width: 620px
-    :alt: colour-coefficient-comparison.py
+    :alt: A dot plot of the 24 model coefficients for the peak colour intensity, sorted from the largest at the top to the most negative at the bottom. Each row shows the least-squares estimate as a dot with a band of one standard error, and the PLS estimate as a cross. The coefficient of the concentration is the largest, near 0.4, and that of the pH the most negative, near -0.2.
 
     Coefficients for the peak colour intensity from ordinary least squares and from PLS with three
     components, fitted to the same interaction model under sum coding. The bands are :math:`\pm` one
@@ -958,7 +958,7 @@ component, which this plot does not show.
 .. figure:: ../figures/doe/colour-pls-interaction-scores-loadings.png
     :align: center
     :width: 780px
-    :alt: colour-pls-interaction-scores-loadings.py
+    :alt: Two panels. Left: the PLS scores t2 against t1, one marker per run; colour shows the chromogen, shape the pH, size the concentration and fill the co-solvent. Four runs of chromogen F lie far below the other runs, with t2 between about -4 and -6. Right: the weights on component 2 against component 1 for the process factors, the compound terms and the time points; the concentration and the later time points lie at the far right, and the pH and the co-solvent at the left.
 
     Left: the first two PLS scores of the interaction model on the full curve, one point per run.
     Colour is the chromogen, marker shape is the pH (down triangle below the centre, circle at or
@@ -1089,7 +1089,7 @@ its SPE between 1.0 and 2.3).
 .. figure:: ../figures/doe/colour-pls-t2-spe.png
     :align: center
     :width: 680px
-    :alt: colour-pls-t2-spe.py
+    :alt: A scatter plot of SPE against Hotelling's T2 for the sixty runs, with dashed limits at a T2 of 7.5 and an SPE of 6.2. Most runs lie in the lower-left rectangle, inside both limits; every run beyond a limit has the colour of chromogen F. A star near the lower-left corner marks the goal.
 
     Hotelling's :math:`T^2` against SPE for the sixty runs, with the 95% limits as dashed lines. Each
     run carries the same encoding as the interaction score plot (colour = chromogen, shape = pH, size
@@ -1254,7 +1254,7 @@ the coding choice.
 .. figure:: ../figures/doe/colour-coding-diagnostics.png
     :align: center
     :width: 760px
-    :alt: colour-coding-diagnostics.py
+    :alt: Four panels of Hotelling's T2 by chromogen, one panel per coding, each with a dashed limit at 7.5. Sum coding with F omitted: six runs of F are over the limit. Sum coding with A omitted: six runs of A. Treatment coding with A as the reference: three runs, of C and F. Cell-means coding: two runs of C.
 
     Hotelling's :math:`T^2` for each run at three components, under four codings of the same
     interaction model. The dashed line is the 95% limit for the runs the model was fitted to (7.5).
@@ -1440,7 +1440,7 @@ match below closes most of that gap.
 .. figure:: ../figures/doe/colour-pls-inversion.png
     :align: center
     :width: 720px
-    :alt: colour-pls-inversion.py
+    :alt: A dot plot with one row per factor (concentration, co-solvent, pH and temperature) and one dot per chromogen, B to F, on a coded scale where a shaded band from -1 to +1 is the studied range. All the temperature settings are inside the band. Outlined dots mark the settings outside it: D for the concentration; D and F for the co-solvent; and C, E and F for the pH.
 
     The inverted continuous-factor settings that place each candidate on the three-component score
     of the reference goal, in coded units, one row per factor, with light dashed separators between
@@ -1483,7 +1483,7 @@ same question about the same data and return three different recipes.
 .. figure:: ../figures/doe/colour-coding-inversion.png
     :align: center
     :width: 720px
-    :alt: colour-coding-inversion.py
+    :alt: A table with one row per chromogen, B to F, and one column per way of posing the inversion: a score match with sum coding, with treatment coding and with cell-means coding, and a curve match. Each cell either says within range or lists the factors that leave the studied range and by how much. Four of the twenty cells say within range, and none of those is in the curve-match column.
 
     For each candidate and each way of posing the inversion, whether the recipe stays within the
     studied ranges or, where it does not, which factors leave the window and by how much (in real
@@ -1838,7 +1838,7 @@ close.
 .. figure:: ../figures/doe/colour-inversion-validation.png
     :align: center
     :width: 780px
-    :alt: colour-inversion-validation.py
+    :alt: Two panels. Left: absorbance against time point for the reference curve of chromogen A and the closest curve of each candidate; the curves cross near time point 6 and fan out after it. Right: the emulation error of each candidate, as an RMSE, with vertical lines at one and at two times the noise; B has the lowest error and is the only candidate below one times the noise, followed by F, C, D and E.
 
     Left: the reference curve (chromogen A at the centre point) with the closest emulation each
     candidate can reach, the best amplitude for its fixed shape. The candidates track the reference
@@ -1877,7 +1877,7 @@ band; D and E separate at the tail, the late-time drift amplitude cannot remove.
 .. figure:: ../figures/doe/colour-emulation-detail.png
     :align: center
     :width: 680px
-    :alt: colour-emulation-detail.py
+    :alt: Absorbance against time point, from 1 to 9, for the reference curve of chromogen A and the closest curve of each of the five candidates, on a vertical axis from about 0.35 to 1.15. The curve of B stays closest to the reference. The curve of F is above the reference until time point 6 and below it after; the curves of C, D and E are below the reference until time point 6 and above it after.
 
     The developed part of the curve (t0 omitted, vertical axis tightened to the plotted range so it
     excludes zero), showing the closest curve each candidate could give at any amplitude, computed

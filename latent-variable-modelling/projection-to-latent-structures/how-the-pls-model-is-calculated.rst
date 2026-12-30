@@ -11,7 +11,7 @@ How the PLS model is calculated
 This section assumes that you are comfortable with the :ref:`NIPALS algorithm for calculating a PCA model <LVM_PCA_NIPALS_algorithm>` from |X|. The NIPALS algorithm proceeds in exactly the same way for PLS, except we iterate through both blocks of |X| and |Y|.
 
 .. figure:: ../../figures/pls/NIPALS-iterations-PLS.png
-	:alt:	../../figures/pls/NIPALS-iterations-PLS.svg
+	:alt: The matrices X and Y, with the score vectors t_a and u_a between them, the weight vector w_a below X and the vector c_a below Y. Numbered arrows show one iteration: 1, from u_a through each column of X to w_a; 2, at w_a; 3, from w_a through each row of X to t_a; 4, from t_a through each column of Y to c_a; 5, from c_a through each row of Y to u_a.
 	:scale: 70
 	:width: 900px
 	:align: center

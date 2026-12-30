@@ -42,7 +42,7 @@ The "classical" tools required to visualize and understand these datasets are :r
 We will represent any data set as a matrix, called |X|, where each row in |X| contains values taken from an *object* of some sort. These rows, or *observations* could be a collection of measurements at a particular point in time, various properties on a sample of final product, or a sample of raw material from a supplier. The columns in |X| are the values recorded for each observation. We call these the *variables* and there are :math:`K` of them; the number of observations (rows) is :math:`N`.
 
 	.. image:: ../figures/data-types/X-matrix-long-and-thin.png
-		:alt:	../figures/data-types/X-matrix-long-and-thin.svg
+		:alt: A tall, narrow rectangle labelled X, with N marked on its rows and K on its columns: there are many more rows than columns.
 		:align: center
 		:scale: 18
 		:width: 400px
@@ -79,7 +79,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 	For example, a modest size distillation column would have about 35 temperature measurements, 5 to 10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from these recorded values.
 
 	.. figure:: ../figures/examples/distillation/Distillation_column_correlation.png
-		:alt:	../figures/examples/distillation/Distillation_column_correlation.svg
+		:alt: A distillation column with a condenser and a drum on its overhead line. Nine dots mark the temperature probes: six down the column, one in the condenser, one in the drum and one on the outlet line.
 		:scale: 45
 		:width: 500px
 		:align: center
@@ -96,7 +96,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 
 
 	.. image:: ../figures/data-types/X-and-Y-matrices.png
-		:alt:	../figures/data-types/X-and-Y-matrices.svg
+		:alt: Two rectangles side by side: the matrix X, with N rows and K columns, and a narrower matrix Y, with N rows and M columns.
 		:scale: 30
 		:width: 500px
 		:align: center
@@ -109,7 +109,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 
 
 	.. image:: ../figures/data-types/image-data.png
-		:alt:	../figures/data-types/image-data.svg
+		:alt: Six layers stacked on top of each other, one per wavelength. Arrows name the three directions of the data cube: top-to-bottom, left-to-right and wavelengths.
 		:scale: 25
 		:width: 500px
 		:align: center
@@ -121,7 +121,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 	Batch systems are common with high-value products: pharmaceuticals, fine chemicals, and polymers. The |Z| matrix below contains data that describes how the batch is prepared and also contains data that is constant over the duration of the whole batch. The |X| matrix contains the recorded values for each variable over the duration of the batch. For example, temperature ramp-up and ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, recorded at the end of the batch, are collected in matrix |Y|.
 
 	.. figure:: ../figures/batch/Batch-data-layers-into-the-page.png
-		:alt:	../figures/batch/Batch-data-layers-into-the-page.svg
+		:alt: Three blocks side by side. Z is a matrix with N rows, one per batch. X is a stack of layers, with arrows that name its three directions: batches, variables and time. Y is a matrix with one row per batch.
 		:scale: 40
 		:width: 750px
 		:align: center
@@ -129,6 +129,7 @@ These data sets suit the so-called "classical" tools, especially least squares m
 	An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 time points, on about 20 batches is shown here:
 
 	.. image:: ../figures/batch/aligned-trajectories-many-batches-yeast.png
+		:alt: Four panels of overlaid batch trajectories against time, from 0 to 80: ethanol, temperature, NH3 in feed and air flow. In each panel most batches follow the same path, and a few batches lie away from the rest.
 		:scale: 60
 		:width: 550px
 		:align: center

@@ -16,7 +16,7 @@ So for predictive uses, a PLS model is very similar to :ref:`principal component
 An important point is that PCR is a two-step process:
 
 .. image:: ../../figures/pls/PCR-data-structure-compared-to-MLR.png
-	:alt:	../../figures/pls/PCR-data-structure-compared-to-MLR.svg
+	:alt: Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which leads, by MLR, to y.
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -43,7 +43,7 @@ Similar to PCA, the basis for PCR, we have that PLS also extracts sequential com
 We will get into the details shortly, but as a starting approximation, you can visualize PLS as a method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously.
 
 .. image:: ../../figures/pls/PLS-data-structure.png
-	:alt:	../../figures/pls/PLS-data-structure.svg
+	:alt: The blocks of a PLS model. On the left: X, with N rows and K columns; its scores T, with N rows and A columns; and its weights W', with A rows and K columns. On the right: Y, with N rows and M columns; its scores U, with N rows and A columns; and its weights C', with A rows and M columns.
 	:scale: 50%
 	:width: 900px
 	:align: center
