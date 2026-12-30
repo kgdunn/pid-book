@@ -756,7 +756,7 @@ Exercises
 			:scale: 60
 			:width: 900px
 			:align: center
-			:alt:	fake width
+			:alt: A scatterplot matrix of five variables of the bioreactor data: temperature, duration, speed, baffles and yield. In the last row, the yield falls as the temperature rises, rises with the speed, and is lower with baffles than without them. The duration is 260 in every run, so its panels show the points on one line.
 
 	.. code-block:: python
 
@@ -798,7 +798,7 @@ Exercises
 	#.	Relationship: the data are negatively correlated.
 
 		.. image:: ../figures/least-squares/CO2-gas-furnace-raw-data.png
-			:alt:	../figures/least-squares/least_squares_exercise_figures.py
+			:alt: A scatter plot of CO2 against the gas flow rate, under the title Scatter plot with smoother, spread, and L/S line. The points slope downwards, from a CO2 of about 55 at a gas flow rate of -2 to about 50 at a gas flow rate of 2. The plot shows the least squares line as a solid line, a LOESS smoother as a dashed line, the spread about the smoother as two dotted lines, and a box plot of each variable beside its axis.
 			:scale: 70
 			:width: 750px
 			:align: center
@@ -931,7 +931,7 @@ Exercises
 		The temperature prediction at 1.00 mV would be 413.9 K.
 
 		.. image:: ../figures/least-squares/voltage-linear-model.png
-			:alt:	../figures/least-squares/voltage_linear_model.py
+			:alt: A scatter plot of temperature, in kelvin, against voltage, in millivolts, for ten points, with the fitted line and a dashed line at two standard errors on each side of it. The points lie close to the line, which rises from about 280 K at 0 mV to about 455 K at 1.3 mV. A note on the plot gives the standard error as 3.9 K.
 			:scale: 38
 			:align: center
 
@@ -1028,7 +1028,7 @@ Exercises
 	#.	The residuals show no important departure from normality in the q-q plot:
 
 		.. image:: ../figures/least-squares/CO2-gas-furnace-residuals.png
-			:alt:	../figures/least-squares/least_squares_exercise_figures.py
+			:alt: A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution, from -3 to 3, with a straight reference line and a dashed confidence envelope. The points follow the line in the middle and bend away from it a little at both ends, and one point at the upper end lies just outside the envelope.
 			:scale: 35
 			:width: 900px
 			:align: center
@@ -1090,7 +1090,7 @@ Exercises
 	#.	The visual level of correlation is shown in the first :math:`3 \times 3` plots below, while the relationship of each :math:`x` to :math:`y` is shown in the last row and column:
 
 		.. image:: ../figures/least-squares/cheese-data-correlation.png
-			:alt:	../figures/least-squares/least_squares_exercise_figures.py
+			:alt: A scatterplot matrix of the four variables of the cheese data: Acetic, H2S, Lactic and Taste. Every pair of variables has a positive relationship, and in the last row Taste rises with each of the other three variables.
 			:width: 900px
 			:scale: 50
 			:align: left
@@ -1370,7 +1370,7 @@ Exercises
 	#.	The residuals from the multiple linear regression model show no important departure from normality in the q-q plot below:
 
 		.. image:: ../figures/least-squares/bioreactor-residuals-qq-plot.png
-			:alt:	../figures/least-squares/least_squares_exercise_figures.py
+			:alt: A quantile-quantile plot of the 14 residuals against the quantiles of the normal distribution, with a straight reference line and a dashed confidence envelope. The residuals lie between about -5.5 and 8, close to the line, and all of them are inside the envelope.
 			:scale: 50
 			:width: 550px
 			:align: center
@@ -1522,7 +1522,7 @@ Exercises
 	#.	A scatter plot matrix of the 5 variables is
 
 		.. image:: ../figures/least-squares/ldpe-scatterplot-matrix.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: A scatterplot matrix of five variables of the LDPE data: Tmax1, Tmax2, z1, z2 and SCB. Tmax2 and z2 have a strong negative relationship, and four points with a high value of z2 lie apart from the others in every panel that shows z2. Tmax1 and SCB rise together, and z1 and z2 each fall as SCB rises.
 			:scale: 50
 			:width: 900px
 			:align: right
@@ -1542,7 +1542,7 @@ Exercises
 		First start with a plot of the raw data with this regression line superimposed:
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-raw-data-identify.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: A scatter plot of short-chain branching, SCB, against the conversion in zone 2, z2, with the least squares line, which slopes downwards. Most of the 54 points lie at a z2 between 0.57 and 0.60. Several points are circled and labelled with their observation numbers, among them 52, 53 and 54, which lie to the right of the others at a z2 of about 0.605, 0.616 and 0.631.
 			:scale: 35
 			:width: 900px
 			:align: right
@@ -1550,7 +1550,7 @@ Exercises
 		which helps when we look at the q-q plot of the Studentized residuals to see the positive and the negative residuals:
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-resids-qqplot.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution, with a straight reference line and a dashed confidence envelope. The points stay inside the envelope, and in both tails they drift a little away from the line.
 			:scale: 35
 			:width: 900px
 			:align: right
@@ -1563,7 +1563,7 @@ Exercises
 		#.	The residuals in time-order
 
 			.. image:: ../figures/least-squares/ldpe-z2-SCB-raw-resids-in-order.png
-				:alt:	../figures/least-squares/ldpe_question_figures.py
+				:alt: A plot of the residuals against the observation number, from 1 to 54, joined by a line, with a horizontal line at zero. The residuals vary between about -0.24 and 0.24 without a consistent pattern, and the last four rise steadily.
 				:scale: 32
 				:width: 900px
 				:align: left
@@ -1576,17 +1576,17 @@ Exercises
 			*	*Predictions vs residuals*: definite structure in the residuals. We expect to see no structure, but a definite trend, formed by the 4 points is noticeable, as well as a negative correlation at high predicted ``SCB``.
 
 				.. image:: ../figures/least-squares/ldpe-z2-SCB-predictions-vs-residuals.png
-					:alt:	../figures/least-squares/ldpe_question_figures.py
+					:alt: A scatter plot of the residuals against the predicted SCB, with a horizontal line at zero. Most points have a predicted SCB between 26.0 and 26.2, where the residuals spread from about -0.24 to 0.24. Four points lie at lower predictions, from about 25.57 to 25.94, and their residuals fall steadily from 0.14 to zero.
 					:scale: 32
 					:width: 900px
 					:align: left
 
 			*	:math:`x`-variable vs residuals: definite structure in the residuals, which is similar to the above plot.
 
-			*	Predicted vs measured :math:`y`: we expect to see a strong trend about a 45° line (shown in blue). The strong departure from this line indicates there is a problem with the model
+			*	Predicted vs measured :math:`y`: we expect to see a strong trend about a 45° line (the solid line). The strong departure from this line indicates there is a problem with the model
 
 				.. image:: ../figures/least-squares/ldpe-z2-SCB-predictions-vs-actual.png
-					:alt:	../figures/least-squares/ldpe_question_figures.py
+					:alt: A scatter plot of the predicted SCB against the observed SCB, with a 45 degree line. The points are flatter than the line: the predicted values of most points stay between 26.0 and 26.2, while the observed values run from about 25.85 to 26.45.
 					:scale: 32
 					:width: 900px
 					:align: left
@@ -1596,7 +1596,7 @@ Exercises
 	#.	A plot of the hat-values (leverage) from the regression of ``SCB`` on ``z2`` is:
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-hat-values.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: A plot of the hat value, or leverage, of each of the 54 observations against the observation number, under the title All observations, with horizontal lines at 2 and at 3 times the average hat value. Observations 1 to 50 lie below 0.05. Observation 51 is at 0.05, observation 52 is at 0.11, on the upper line, observation 53 is at 0.21 and observation 54 is at 0.42.
 			:scale: 32
 			:width: 900px
 			:align: left
@@ -1608,7 +1608,7 @@ Exercises
 		The hat values from this updated model are:
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-hats-again.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: A plot of the hat value of each of the 50 remaining observations, under the title After removing observations 51 to 54, with horizontal lines at 2 and at 3 times the average hat value, 0.08 and 0.12. Observation 27 lies just above the upper line, at 0.13, and observations 38 and 41 lie between the two lines, near 0.10. All the other observations lie below 0.08.
 			:scale: 32
 			:width: 900px
 			:align: left
@@ -1620,7 +1620,7 @@ Exercises
 	#.	The influence index plots for the model with all 54 points is shown first, followed by the influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni p-values* panel in these figures.
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-iip-before.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: An influence index plot of all 54 observations: four panels against the observation number, for Cook's distance, the studentized residuals, the Bonferroni p-values and the hat-values. Observations 51 to 54 are labelled. The hat-values rise from observation 51 to 0.42 at observation 54, and the Cook's distance of observation 54 is close to 1, far above all the others.
 			:scale: 50
 			:width: 900px
 			:align: left
@@ -1628,7 +1628,7 @@ Exercises
 		The increasing leverage, as the abnormal process operation develops is clearly apparent. This leverage is not "bad" (i.e. influential) initially, because it is "in-line" with the regression slope. But observation 54 also has a large residual, and therefore a combined high influence on the model (high Cook's D).
 
 		.. image:: ../figures/least-squares/ldpe-z2-SCB-iip-after.png
-			:alt:	../figures/least-squares/ldpe_question_figures.py
+			:alt: An influence index plot of the 50 remaining observations, under the title after removing 51 to 54: four panels against the observation number, for Cook's distance, the studentized residuals, the Bonferroni p-values and the hat-values. Observations 27, 38 and 41 are labelled and have the highest hat-values, of which the largest is 0.13. Observation 8 has the largest Cook's distance, 0.26, and the only Bonferroni p-value below 1.
 			:scale: 50
 			:width: 900px
 			:align: left
