@@ -85,8 +85,6 @@ Note: the above discussion assumes that you are able to quantify product quality
 The high cost of variability in your raw materials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. TODO: Add a feedforward arrow to the diagram
-
 .. index::
 	single: variability; in raw materials
 
@@ -101,9 +99,8 @@ Turning the above discussion around, with you on the receiving end of a highly v
 
 	.. image:: ../figures/concepts/variation/feedback-control-variance-reduction-reduced.png
 		:align: center
-		:scale: 50
-		:width: 900px
-		:alt: Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-loop process, and the quality targets that leave it have a distribution just as wide. In the lower diagram the process has a feedback control loop: the same wide distribution of raw materials gives a narrow distribution of the quality targets, and a wide distribution is drawn under the feedback loop.
+		:width: 450px
+		:alt: Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-loop process, and the quality targets that leave it have a distribution just as wide. In the lower diagram the process has a feedback control loop, from its outlet back to the process, and a feedforward control path, from the raw material stream to the top of the process. The same wide distribution of raw materials gives a narrow distribution of the quality targets, and a wide distribution is drawn under the feedback loop.
 
 -	Even if you do take feedback or feed-forward corrective control: you have to incur additional cost, since you have to process materials that are not to specification: this will require energy and/or time, reducing your profit due to the supplier's raw material variability.
 
