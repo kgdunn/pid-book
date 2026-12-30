@@ -35,33 +35,34 @@ The key points are that a monitoring chart:
 
 Here is an example that shows these properties.
 
-.. TODO: show a time-series on the x-axis instead
-
 .. code-block:: python
 
 	import numpy as np
+	import pandas as pd
 	import plotly.graph_objects as go
 
-	# A tank temperature, tag TC241, plotted in time sequence order:
-	# in control for the first 150 samples, after which a slow upward
-	# drift begins and eventually crosses the upper control limit.
+	# A tank temperature, tag TC241, sampled every 5 minutes from 06:00:
+	# in control for the first 150 samples, until 18:30, after which a slow
+	# upward drift begins and eventually crosses the upper control limit.
 	rng = np.random.default_rng(0)
 	target, sd = 10.0, 1.5
 	tc241 = rng.normal(target, sd, 200)
 	tc241[150:] += 0.09 * np.arange(50)
 	UCL, LCL = target + 3 * sd, target - 3 * sd
+	sampled_at = pd.date_range("2026-03-02 06:00", periods=len(tc241), freq="5min")
 
 	fig = go.Figure()
-	fig.add_trace(go.Scatter(y=tc241, mode="lines"))
+	fig.add_trace(go.Scatter(x=sampled_at, y=tc241, mode="lines"))
 	fig.add_hline(y=target, line_dash="dot", annotation_text="Target")
 	fig.add_hline(y=UCL, line_color="red", annotation_text="UCL")
 	fig.add_hline(y=LCL, line_color="red", annotation_text="LCL")
-	fig.update_layout(xaxis_title="Time sequence order",
+	fig.update_layout(xaxis_title="Time of day (one sample every 5 minutes)",
 	                  yaxis_title="Tank temperature, TC241 [degC]")
+	fig.update_xaxes(tickformat="%H:%M")
 	fig.show()
 
 .. image:: ../figures/monitoring/demo-of-monitoring-chart.png
-	:alt: A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the time sequence order, from 0 to 200, with a dotted target line at 10, an upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Up to about 150 the temperature varies around the target, between about 6.5 and 13. After that it rises, and from about 187 several points lie above the upper control limit.
+	:alt: A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the time of day, from 06:00 to 22:35, one sample every 5 minutes, with a dotted target line at 10, an upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Until about 18:30 the temperature varies around the target, between about 6.5 and 13. After that it rises, and four points lie above the upper control limit, the first at 21:35.
 	:width: 750px
 	:scale: 80
 

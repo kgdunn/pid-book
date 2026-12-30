@@ -57,12 +57,9 @@ Consider the diagram here, where a half fraction in factors **A**, **B** and **C
 
 .. image:: ../../figures/doe/projectivity-of-a-half-fraction-in-3-factors.png
 	:align: right
-	:scale: 30
-	:width: 900px
+	:width: 270px
 	:alt: A cube with the factors A, B and C along its edges. Four of its eight corners are closed points, the half-fraction runs, and the other four are open points, the experiments not run. Dashed lines project the cube onto three squares, one for each pair of factors: A and B, A and C, and B and C. In each square all four corners are closed points.
 
-
-.. FAKE WIDTH ABOVE
 
 
 On analyzing the data, the experimenter discovers that factor **C** does not actually have an impact on response :math:`y`. This means the **C** dimension could have been removed from the experiment, and is illustrated by projecting the **A** and **B** factors forward, removing factor **C**. Notice that this is now a full factorial in factors **A** and **B**. The same situation would hold if either factor **B** or factor **A** were found to be unimportant. Furthermore if two factors are found to be unimportant, then this corresponds to 2 replicate experiments in 1 factor.

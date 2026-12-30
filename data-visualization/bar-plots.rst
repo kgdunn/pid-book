@@ -99,10 +99,7 @@ Here is some advice for bar plots:
 		:source: visualization/barplot_chapter_figures.py
 		:alt: A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five bars stand side by side: rural males, rural females, urban males and urban females, with one bar per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the chapter's example of hatching that distracts from the data.
 		:align: center
-		:scale: 55
-		:width: 900px
-
-.. FAKE WIDTH in the above image
+		:width: 495px
 
 .. COMMENTS
   Stack bar plots are OK, they show breakdowns quite nicely, even though one has to read the accompanying text carefully to make sure the break down is what you think it is. Never underestimate the audience's intelligence.
