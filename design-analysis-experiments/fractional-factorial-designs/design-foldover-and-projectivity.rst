@@ -59,7 +59,7 @@ Consider the diagram here, where a half fraction in factors **A**, **B** and **C
 	:align: right
 	:scale: 30
 	:width: 900px
-	:alt:	../../figures/doe/projectivity-of-a-half-fraction-in-3-factors.svg
+	:alt: A cube with the factors A, B and C along its edges. Four of its eight corners are closed points, the half-fraction runs, and the other four are open points, the experiments not run. Dashed lines project the cube onto three squares, one for each pair of factors: A and B, A and C, and B and C. In each square all four corners are closed points.
 
 
 .. FAKE WIDTH ABOVE

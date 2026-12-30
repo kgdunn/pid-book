@@ -39,6 +39,7 @@ What we will cover
 ~~~~~~~~~~~~~~~~~~~~
 
 .. image:: ../figures/mindmaps/univariate-section-mapping.png
+  :alt: A mind map with the central topic Review of topics related to univariate statistics and seven branches: All about variability; Histograms and probability; Distributions, with the sub-branches Binary, Uniform, Normal, t, Poisson and Chi squared; Central limit theorem; Importance of independence; Testing for differences using confidence intervals, with the sub-branches With reference data and Without reference data; and Paired tests.
   :align: center
   :scale: 92
 

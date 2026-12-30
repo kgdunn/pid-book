@@ -15,7 +15,7 @@ There are :math:`A` loading vectors and :math:`A` score vectors. In many cases t
 In the example shown here the company was interested in how their product performed against that of their competitor. Six variables called A to F were measured on all the product samples, (codes are used, because the actual variables measured are proprietary). The loadings for these 6 variables are labelled below, while the remaining points are the scores. The scores have been scaled and superimposed on the loadings plot, to create what is called a :index:`biplot`. The square, green points were the competitor's product, while the smaller purple squares were their own product.
 
 .. figure:: ../figures/examples/competitor-product/competitor-product.png
-	:alt:	process-understanding.key
+	:alt: A biplot of component 2 against component 1. Six triangles labelled A to F are the loadings: D, E and F lie near each other at the right, A and B at the top left, and C at the lower right. The small squares are the scores: those of the company's own product are spread over a wide area, and those of the competitor's product, each outlined, lie close together to the left of the centre.
 	:scale: 80
 	:width: 750px
 	:align: center

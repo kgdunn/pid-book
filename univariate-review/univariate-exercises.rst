@@ -289,6 +289,7 @@ Exercises
 			*Additional information*: To answer this part, you should move everything to :math:`z`-coordinates first. Then you need to find the points :math:`-c` and :math:`+c` in the following diagram that mark the boundary for a 95% of the total area under the distribution. This region gives the interval for the population mean of the viscosity, :math:`\mu`. Write your answer in form: :math:`\text{LB} < \mu < \text{UB}`.
 
 			.. image:: ../figures/univariate/show-confidence-interval.png
+				:alt: The bell-shaped curve of a distribution, p(z) against z, with a peak of 0.40 at its centre. Two vertical lines stand at equal distances on either side of the centre, marked -c and +c on the axis, and the area under the curve between the two lines is shaded.
 				:scale: 45
 				:width: 900
 
@@ -572,6 +573,7 @@ Exercises
 	We can start by looking at the data. A box plot is a reasonable way to compare both the location and spread of the brittleness values from each reactor.
 
 	.. image:: ../figures/univariate/brittleness-boxplot.png
+	    :alt: Three box plots of the brittleness index, one for each reactor. For TK104 the median is about 425, the box runs from 370 to 480 and the whiskers from 254 to 544, with one outlier near 190 and one near 700. For TK105 the median is 460, the box runs from 370 to 550 and the whiskers from 223 to 709. For TK107 the median is about 480, the box runs from 425 to 550 and the whiskers from 240 to 733.
 	    :align: center
 	    :scale: 50
 
@@ -701,6 +703,7 @@ Exercises
 	- Pick any other 2 days that you would find interesting to compare and repeat your analysis.
 
 	.. image:: ../figures/univariate/Website-traffic-TS.png
+	    :alt: A time-series plot of the number of visits to the website on each day from 1 June to the end of December. The visits vary between about 3 and 48 in a day.
 	    :align: center
 	    :width: 900
 	    :scale: 70
@@ -1665,7 +1668,7 @@ Exercises
 	The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped mold, in layers, until it is full. The mold is then lifted vertically off the concrete. The height of the mold minus the height of the remaining concrete pile is called the "slump", as shown in this `figure from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_.
 
 	.. image:: ../figures/least-squares/concrete-slump.png
-		:alt:	../figures/least-squares/concrete-slump.svg
+		:alt: Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the slump as the vertical distance from the top of the mould to the top of the pile. In the drawing labelled Collapse the pile has spread out and the slump is more than half the height of the mould. In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled True slump the pile keeps its shape and the slump is small.
 		:scale: 70
 		:align: center
 

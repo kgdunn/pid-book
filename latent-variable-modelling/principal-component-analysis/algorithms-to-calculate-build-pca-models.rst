@@ -121,7 +121,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 #.	Then we take every column in |X|, call it :math:`\mathbf{X}_k`, and regress it onto this initial column :math:`\mathbf{t}_a`;  store the regression coefficient as the entry in :math:`p_{k,a}`. What this means, and it is illustrated below, is that we perform an ordinary least squares regression (:math:`\mathbf{y} = \beta \mathbf{x}`), except our |x|-variable is this column of :math:`\mathbf{t}_a` values, and our |y|-variable is the particular column from |X|.
 
 	.. image:: ../../figures/pca/NIPALS-iterations-columns.png
-		:alt:	../../figures/pca/NIPALS-iterations-PCA.svg
+		:alt: The matrix X with one column, x_k, outlined, beside the score vector t_a and above the loading vector p_a. An arrow runs from t_a through the outlined column to one entry of p_a.
 		:scale: 35
 		:width: 750px
 		:align: center
@@ -141,7 +141,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 #.	The next step is to regress every row in |X| onto this normalized loadings vector. As illustrated below, in our linear regression the rows in |X| are our |y|-variable each time, while the loadings vector is our |x|-variable. The regression coefficient becomes the score value for that :math:`i^\text{th}` row:
 
 	.. image:: ../../figures/pca/NIPALS-iterations-rows.png
-		:alt:	../../figures/pca/NIPALS-iterations-PCA.svg
+		:alt: The matrix X with one row, x_i, outlined, beside the score vector t_a and above the loading vector p_a. An arrow runs from p_a through the outlined row to one entry of t_a.
 		:scale: 35
 		:width: 750px
 		:align: center
@@ -170,7 +170,7 @@ The final reason for outlining the NIPALS algorithm is to show one way in which 
 There are 3 missing observations (open circles), but despite this, the regression's slope can still be adequately determined. The slope is unlikely to change by very much if we did have the missing values. In practice though we have no idea where these open circles would fall, but the principle is the same: we calculate the slope coefficient just ignoring any missing entries. Both sums in the slope then run over the observed entries only, :math:`p_{k,a} = \sum_{i\,\in\,\text{obs}}{t_{i,a}\,x_{i,k}} \,\big/\, \sum_{i\,\in\,\text{obs}}{t_{i,a}^2}`, and likewise for the score in step 4. This works when a modest fraction of the entries is missing, and missing at random; the loadings and the scores are then no longer exactly orthogonal.
 
 .. image:: ../../figures/pca/NIPALS-with-missing-values.png
-	:alt:	../../figures/pca/NIPALS-with-missing-values.svg
+	:alt: A scatter plot of x_k against t_a with a dashed line through the origin. The filled points lie close to the line, and so do the three open circles, which are the missing values.
 	:scale: 30
 	:width: 750px
 	:align: center

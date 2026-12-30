@@ -6,7 +6,7 @@ The data, collected in a matrix |X|, contains rows that represent an *object* of
 Which variables should you use, and how many observations do you require? We address this issue later. For now though we consider that you have your data organized in this manner:
 
 .. image:: ../../figures/data-types/X-matrix.png
-	:alt:	../../figures/data-types/X-matrix.svg
+	:alt: A rectangle labelled X, with N marked on its rows and K on its columns.
 	:align: center
 	:scale: 15
 	:width: 900px

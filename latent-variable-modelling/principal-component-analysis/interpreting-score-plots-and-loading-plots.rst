@@ -12,7 +12,7 @@ Before summarizing some points about how to interpret a score plot, let's quickl
 The score value for an observation, for say the first component, is the distance from the origin, along the direction (loading vector) of the first component, up to the point where that observation projects onto the direction vector. We repeat :ref:`an earlier figure here <LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations.
 
 .. image:: ../../figures/pca/geometric-PCA-5-first-component-with-projections.png
-	:alt:	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: A centred swarm of points in the axes x1, x2 and x3, with a line through the origin labelled 1st component. Two points are joined to the line by perpendicular lines; the distance from the origin to where each perpendicular meets the line is the score of that point.
 	:scale: 40
 	:width: 900px
 	:align: center
@@ -147,7 +147,7 @@ Interpreting loading plots
 Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; latent variable modelling>` is a plot of the direction vectors that define the model. Returning back to a previous illustration:
 
 .. image:: ../../figures/pca/geometric-PCA-8-both-components-with-plane.png
-	:alt:	../../figures/pca/geometric-interpretation-of-PCA.svg
+	:alt: A centred swarm of points in the axes x1, x2 and x3, with two perpendicular lines through the origin, labelled 1st component and 2nd component, and a dotted rectangle that outlines the plane they span. Two points are joined to each line by perpendicular lines.
 	:scale: 40
 	:width: 750px
 	:align: center
@@ -159,7 +159,7 @@ With centered and scaled data this cannot be read from a loading. Every variable
 Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the predominant directions in which the observations vary; the :math:`x_3` variable is only "noise". Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation.
 
 .. image:: ../../figures/pca/two-variable-geometric-interpretation-of-loadings.png
-	:alt:	../../figures/pca/two-variable-geometric-interpretation-of-loadings.svg
+	:alt: The axes x1, x2 and x3, each drawn in its positive and its negative direction. The points lie along a line labelled 1st component, which runs between the +x1 and -x2 directions on one side and between -x1 and +x2 on the other, with almost no spread in the x3 direction.
 	:scale: 50
 	:width: 750px
 	:align: center

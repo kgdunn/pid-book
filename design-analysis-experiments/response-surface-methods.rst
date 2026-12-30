@@ -43,7 +43,7 @@ We will however first consider just the effect of a single factor, :math:`x_1` a
 .. youtube:: https://www.youtube.com/watch?v=id71dS8b8EA&list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE&index=53
 
 .. image:: ../figures/doe/steepest-ascent-univariately-corrected.png
-	:alt: steepest-ascent-univariately.svg
+	:alt: A sketch of the response y against one factor, x1. A thick curve, the true response surface, rises, flattens at a peak and then falls. A straight line, the estimated response surface, passes through the two points y0,- and y0,+ measured at -1 and +1 around the first centre point, i = 0. Arrows labelled gamma 1, gamma 2 and gamma 3 mark three steps to the right, to i = 1, i = 2 and i = 3, with the responses y1, y2 and y3 on the curve; y3 lies past the peak. A second straight line through two points around y3 slopes down, and an arrow labelled gamma 4 marks a step back to the left.
 	:align: left
 	:scale: 70
 	:width: 900px
@@ -151,7 +151,7 @@ Similarly, we can increase :math:`S` by :math:`\Delta x_S = \text{1 unit} = 1 \t
 The interaction term is small, so the fitted surface is a plane with little twist. The baseline run checks for curvature: the model predicts $385.5 at the centre and the baseline gave $407, a difference of $21.5, which is small compared with the coefficients of 55 and 134, so a planar model is adequate in this region. The illustration shows the model's contours (straight, green lines). Notice that the model contours are a good approximation to the actual contours (dotted, light grey), which are unknown in practice.
 
 .. image:: ../figures/doe/RSM-base-case-with-first-factorial-notes.png
-	:alt:	RSM-base-case.py
+	:alt: A contour plot titled Contours of profit per day ($), over temperature from 315 to 335 K and substrate concentration from about 0.3 to 1.2 g/L. Four factorial points form a rectangle: 1 at 320 K and 0.5 g/L, 2 at 330 K and 0.5 g/L, 3 at 320 K and 1.0 g/L, and 4 at 330 K and 1.0 g/L. A circled point at the centre, 325 K and 0.75 g/L, is labelled Baseline. Dotted contours, from 0 to 500, and solid straight contours, from 100 to 600, both show the profit increasing towards higher temperature and higher substrate concentration.
 	:align: left
 	:scale: 40
 	:width: 900px
@@ -247,7 +247,7 @@ model fits it less well and a second-order design is needed sooner.
 .. figure:: ../figures/doe/RSM-base-case-combined.png
 	:align: center
 	:scale: 100
-	:alt:	RSM-base-case.py
+	:alt: Two contour plots titled Contours of profit per day ($), over temperature from 315 to 350 K and substrate concentration from about 0.3 to 2.7 g/L. Dotted contours show the profit rising from 0 at the lower left to a peak above 725 near 347 K and 1.55 g/L. The left plot shows the first factorial, points 1 to 4 around the baseline at 325 K and 0.75 g/L, and arrows from the baseline through point 5, near 330 K and 1.36 g/L, and point 6, near 335 K and 1.97 g/L, to point 7, near 340 K and 2.58 g/L. The right plot adds a second factorial, points 8 to 11, around point 6; four axial points, 13 to 16; an arrow from point 6 down and to the right to point 12, near 339 K and 1.38 g/L; and the contours of a second model, from 575 to 735, which are closed curves around a peak near 343 K and 1.6 g/L.
 
 A least squares model from the 4 factorial points (experiments 8, 9, 10, 11, run in random order), seems to show that the promising direction now is to increase temperature but decrease the substrate concentration.
 
@@ -322,7 +322,7 @@ The :index:`axial points <pair: axial points; experiments>` are placed :math:`4^
 .. image:: ../figures/doe/central-composite-design.png
 	:align: left
 	:scale: 50
-	:alt:	central-composite-design.svg
+	:alt: Two drawings of a central composite design. For a 2-factor system: a square with a point at each of its four corners, 1 unit from the centre along each axis, a point at the centre, and four axial points on the axes, 1.41 units from the centre. For a 3-factor system: a cube with a point at each of its eight corners, a point at the centre, and six axial points on the axes, 1.7 units from the centre.
 	:width: 900px
 
 So a central composite design layout was added to the factorial in the above example and the experiments run, randomly, at the 4 axial points.

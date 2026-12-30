@@ -88,6 +88,7 @@ Because this is a predominantly electronic book, we resort to many hyperlinks in
 The textbook was used in an online course from July to August 2014, `Experimentation for Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was relaunched, and is still active. All videos created for that, as well as videos created for the Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the web version of this book, or if reading it from a PDF, watch for the icon shown.
 
 .. image:: High-contrast-camera-video-smaller.png
+   :alt: An icon of a video camera.
    :width: 150px
    :scale: 40%
    :align: left

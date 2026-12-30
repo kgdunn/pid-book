@@ -66,7 +66,7 @@ You can use the following table to visualize the trade-off between design resolu
 
 .. _DOE_design_trade_off_BHH_272:
 .. image:: ../../figures/doe/DOE-trade-off-table.png
-	:alt:	../../figures/doe/DOE-trade-off-table.svg
+	:alt: A table of two-level designs, with the number of factors, k, from 3 to 9 in the columns and the number of runs, 4, 8, 16, 32 and 64, in the rows. Arrows mark increasing cost down the rows, and increasing information about additional factors, with lower resolution and greater aliasing, along the columns. With 4 runs: 3 factors in a resolution III half fraction, C = AB. With 8 runs: 3 factors in a full factorial; 4 factors at resolution IV, D = ABC; 5 factors at resolution III, D = AB and E = AC; 6 factors at resolution III, adding F = BC; 7 factors at resolution III, adding G = ABC. With 16 runs: 3 factors twice over; 4 factors in a full factorial; 5 factors at resolution V, E = ABCD; 6 factors at resolution IV, E = ABC and F = ABD; 7 factors at resolution IV, adding G = ACD; 8 factors at resolution IV, adding H = BCD; 9 factors at resolution III. With 32 runs: 5 factors in a full factorial; 6 factors at resolution VI, F = ABCDE; 7 factors at resolution IV, F = ABC and G = ABDE; 8 factors at resolution IV, F = ABC, G = ABD and H = ACDE; 9 factors at resolution IV. With 64 runs: 6 factors in a full factorial; 7 factors at resolution VII, G = ABCDEF; 8 factors at resolution V, G = ABCD and H = ABEF; 9 factors at resolution IV. Each generator can take a plus or a minus sign.
 	:scale: 100
 	:align: center
 

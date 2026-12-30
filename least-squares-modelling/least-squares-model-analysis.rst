@@ -160,6 +160,7 @@ Derivation of :math:`R^2`
 
 .. To use this derivation you have to work in deviation variables (x-mean(x)) and (y-mean(y)). Too early in the notes to do that.
 	.. image:: ../figures/least-squares/angle-between-two-vectors.png
+		:alt: Two vectors, a and b, drawn as arrows from the same point, with the angle between them marked as theta.
 		:width: 400px
 		:align: center
 
@@ -743,6 +744,7 @@ The confidence interval for :math:`\beta_1`:
 The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its upper bound. Notice that the line always passes through the mean of the data :math:`(\overline{x}, \overline{y})`.
 
 .. image:: ../figures/least-squares/show-anscome-solution-marked.png
+	:alt: A scatter plot of 11 points, y against x, with three straight lines that cross at a star at the mean of the data, x = 9 and y = 7.5. The solid line is the least squares fit, from y = 3 at x = 0 to y = 10 at x = 14. The dotted line, with the slope at its lower bound, is flatter. The dashed line, with the slope at its upper bound, is steeper.
 	:width: 750px
 	:align: center
 	:scale: 40
@@ -854,6 +856,7 @@ Let's understand the interpretation of :math:`\mathcal{V}\{y_\text{new} - \hat{y
 	-	The prediction bounds are curved: the term :math:`(x_* - \overline{\mathrm{x}})^2` under the square root is smallest at the center of the model and grows as :math:`x_*` moves away from :math:`\overline{\mathrm{x}}` in either direction. The narrowest prediction interval therefore occurs at the center of the model, and the interval widens progressively as one moves away from the model center. This is illustrated in the figure and makes intuitive sense as well.
 
 	.. image:: ../figures/least-squares/show-anscome-solution-with-yhat-bounds.png
+		:alt: A scatter plot of 11 points, y against x, with the least squares fit as a straight line through a star at the mean of the data, x = 9 and y = 7.5. Two curves, one above and one below the line, show the bounds on the prediction. The curves are closest to the line near the star and move away from it to the left and to the right. All 11 points lie between the two curves.
 		:width: 900px
 		:align: center
 		:scale: 40

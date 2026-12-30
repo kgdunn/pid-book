@@ -144,7 +144,7 @@ matter of reading two plots and finding they agree.
 .. figure:: ../figures/doe/multi-response-two-contours.png
     :align: center
     :width: 750px
-    :alt: multi-response-desirability-figures.py
+    :alt: Two contour plots over the same axes, temperature from about 337 to 349 K and substrate concentration from about 1.3 to 1.9 g/L, each with the nine experimental runs marked: four corner points, four axial points and a centre point. In the left plot, titled Profit [dollars per day], the contours are closed curves from 705 to 740, with the highest contour near 346.5 K and 1.57 g/L. In the right plot, titled Purity [%], the contours run from 95.0 at the left to 80.0 at the lower right: the purity decreases as the temperature increases.
 
     The two fitted response surfaces over the same factor space, with the nine experimental
     runs marked. Profit is highest towards the middle and right of the temperature range;
@@ -225,7 +225,7 @@ intersection.
 .. figure:: ../figures/doe/multi-response-sweet-spot.png
     :align: center
     :width: 700px
-    :alt: multi-response-desirability-figures.py
+    :alt: A contour plot titled The sweet spot: where both specifications are met at once, over temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. Faint contours of the two responses lie under two heavy lines: profit = 725 dollars per day and purity = 90%. The region where both specifications are met is shaded: it lies on the left of the plot, bounded by the purity line on its right and by the profit line above and below. A star near 339.8 K and 1.64 g/L, inside the shaded region, is labelled highest overall desirability.
 
     The sweet spot. The two heavy lines are the specification limits, one per response, and
     the shaded region is where both are satisfied. The star marks the setting of highest
@@ -296,7 +296,7 @@ carry a different weight on each side.
 .. figure:: ../figures/doe/multi-response-desirability-functions.png
     :align: center
     :width: 750px
-    :alt: multi-response-desirability-figures.py
+    :alt: Three plots of the desirability, d, from 0 to 1, against the purity in percent. In the plot titled Maximize the desirability is 0 up to a purity of 90%, rises in a straight line to 1 at 96%, and stays at 1 above that. In the plot titled Target, at 93% the desirability is 0 up to 90%, rises in a straight line to 1 at 93%, falls in a straight line to 0 at 96%, and stays at 0 above that. The plot titled Effect of the weight repeats the first plot for three weights: with a weight of 1 the rise is a straight line, with a weight of 0.3 the curve rises steeply just above 90% and then levels off, and with a weight of 3 the curve stays low at first and rises steeply just below 96%.
 
     Individual desirability for purity. Left: a maximize goal, scoring 0 at or below 90% and
     1 at or above 96%. Middle: a target goal at 93%. Right: the effect of the weight on a
@@ -373,7 +373,7 @@ on the cube face.
 .. figure:: ../figures/doe/multi-response-composite-desirability.png
     :align: center
     :width: 700px
-    :alt: multi-response-desirability-figures.py
+    :alt: A filled contour plot titled Overall desirability, and the setting that maximizes it, over temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. The overall desirability, D, is above zero only in a region at the left of the plot, below about 344 K and between about 1.43 and 1.80 g/L. It rises towards a star near 339.8 K and 1.64 g/L, where it is about 0.5. Over the rest of the plot it is zero.
 
     Overall desirability across the region. The flat pale area is where at least one response
     misses its specification, so :math:`D` = 0. The star marks the maximum. Compare the

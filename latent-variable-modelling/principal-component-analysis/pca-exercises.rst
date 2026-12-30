@@ -221,7 +221,7 @@ This data set has become a classic data set when learning about multivariate dat
 *	Description: The data table lists for each country the relative consumption of certain food items, such as tea, jam, coffee, yoghurt, and others.
 
 .. image:: ../../figures/examples/food-consumption/food-consumption.png
-	:alt:	../../figures/examples/food-consumption/food-consumption.numbers
+	:alt: A table with one row for each of 16 countries, from Germany to Ireland, and one column for each of 20 food items, such as real coffee, tea, garlic and crisp bread. Each cell holds a number, except three shaded cells that hold no value.
 	:scale: 80
 	:width: 750px
 	:align: center
@@ -253,7 +253,7 @@ Silicon wafer thickness
 * Description: These are nine thickness measurements recorded from various batches of silicon wafers. One wafer is removed from each batch and the thickness of the wafer is measured at the nine locations, as shown in the illustration.
 
 .. figure:: ../../figures/examples/silicon-wafer-thickness/silicon-wafer-thickness-locations.png
-	:alt:	../../figures/examples/silicon-wafer-thickness/silicon-wafer-thickness-locations.svg
+	:alt: A circular wafer with nine numbered locations: 1 at the centre; 2, 3, 4 and 5 in a ring around it; and 6, 7, 8 and 9 near the edge, at the bottom, left, top and right.
 	:scale: 50
 	:width: 500px
 	:align: center

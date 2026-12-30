@@ -27,7 +27,7 @@ The other point to mention here is that contributions are calculated *from* one 
 But sometimes we would like to know, as in the figure below, what the contributions are from one point to another. And these start and end points need not be an actual point; for a group of points we can use a suitable average of the points in the cluster. So there are point-to-point, point-to-group, group-to-point, and group-to-group contributions in the scores.
 
 .. image:: ../../figures/concepts/contributions/contribution-plots-in-the-scores.png
-	:alt:	../../figures/concepts/contributions/contribution-plots-in-the-scores.svg
+	:alt: Three score plots of t2 against t1, each with a dotted ellipse around the points. Left: an arrow from the model centre to one point outside the ellipse. Middle: four arrows from a circled group of points, one to each of four open points. Right: an arrow from one circled group of points to another circled group.
 	:scale: 70
 	:width: 750px
 	:align: center

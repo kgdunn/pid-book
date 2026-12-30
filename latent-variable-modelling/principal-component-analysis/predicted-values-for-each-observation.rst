@@ -8,7 +8,7 @@ An interesting aspect of a PCA model is that it provides an estimate of each obs
 Referring to the illustration and assume we have a PCA model with a single component, the best estimate of observation :math:`\mathbf{x}_i` is the point along the direction vector, |p1|, where the original observation is projected. Recall that the distance along that direction vector was :math:`t_{i,1}`, but the actual point along |p1| is a vector, and it is our best estimate of the original observation. We will call that estimate :math:`\widehat{\mathbf{x}}_{i,1}`, indicating that it is an estimate of :math:`\mathbf{x}_i` using one component; the second subscript counts the components used.
 
 .. image:: ../../figures/pca/prediction-along-a-vector.png
-	:alt:	../../figures/pca/prediction-along-a-vector.svg
+	:alt: A right-angled triangle formed by three vectors: the observation x_i; its prediction x-hat_i,1, which lies along the direction vector p1; and the residual e_i,1, which joins the prediction to x_i at a right angle to p1. The score t_i,1 is the distance along p1 from the origin to the prediction.
 	:align: center
 	:scale: 50
 	:width: 500px

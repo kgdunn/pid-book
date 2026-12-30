@@ -189,6 +189,7 @@ The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`wel
 	fig.show()
 
 .. figure:: ../figures/monitoring/explain-EWMA.png
+	:alt: Five time-series plots of the same 200 time steps, one below the other, each with a dashed vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; limits at 3 sigma), varies around 20 between limits at about 11 and 29; after step 150 the values lie higher, and one point crosses the upper limit near step 190. The next three are EWMA charts with lambda = 0.8, 0.4 and 0.1: the smaller lambda is, the smoother the line and the closer together the limits. With lambda = 0.8 one point crosses the upper limit, near step 190. With lambda = 0.4 the line crosses the upper limit several times after step 150. With lambda = 0.1 the line crosses the upper limit shortly after step 150 and lies above it for most of the remaining steps. The last plot, titled CUSUM, has no limits: the line drifts down to about -50, then rises steadily from about step 140 to about 130 at step 200.
 	:width: 750px
 	:align: center
 	:scale: 80

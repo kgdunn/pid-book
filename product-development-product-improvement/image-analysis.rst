@@ -13,7 +13,7 @@ This section just gives an impression how 3-D and higher dimensional data sets a
 The following illustration shows how we deal with an image, such as the one taken from a colour camera. Imagine we have :math:`I` rows and :math:`J` columns of pixels, on 3 layers (red, green and blue wavelengths). Each entry in this array is an intensity value, a number between 0 and 255. For example, a pure red pixel has the following 3 intensity values in layer 1, 2 and 3: (255, 0, 0), because layer 1 contains the intensity of the red wavelengths. A pure blue pixel would be (0, 0, 255), while a pure green pixel would be (0, 255, 0) and a pure white pixel is (255, 255, 255). In other words, each pixel is represented as a triplet of 3 intensity values.
 
 .. image:: ../figures/image/image-unfolding.jpg
-	:alt:	../figures/image/image-unfolding.jpg
+	:alt: Left: three image layers, numbered 1, 2 and 3, each with I rows and J columns of coloured pixels. Right: the unfolded matrix, with three columns, one per layer, and one row per pixel, in the order found by going across the columns of the image.
 	:scale: 55
 	:width: 750px
 	:align: center

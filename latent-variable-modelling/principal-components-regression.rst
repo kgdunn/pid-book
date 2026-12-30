@@ -18,7 +18,7 @@ In the section on :ref:`factorial experiments <DOE-two-level-factorials>` we int
 On most data sets though the columns in |X| are correlated. Correlated columns are not too serious if they are mildly correlated. But the illustration here shows the problem with strongly correlated variables, in this example :math:`x_1` and :math:`x_2` are strongly, positively correlated. Both variables are used to create a predictive model for :math:`y`. The model plane, :math:`\hat{y}=b_0 + b_1x_1 + b_2x_2` is found so that it minimizes the residual error. There is a unique minimum for the sum of squares of the residual error (i.e. the objective function). But very small changes in the raw :math:`x`-data lead to almost no change in the objective function, but will show large fluctuations in the solution for :math:`\mathbf{b}` as the plane rotates around the axis of correlation. This can be visualized in this illustration.
 
 .. image:: ../figures/pls/correlated-x-variables.png
-	:alt:	../figures/pls/correlated-x-variables.svg
+	:alt: Three axes: x1, x2 and y. In the plane of x1 and x2 the points lie close to one straight line. A shaded plane, labelled y-hat, is fitted through the data, and a curved arrow shows that the plane can rotate about the dashed line the points follow.
 	:scale: 50%
 	:width: 750px
 	:align: center
@@ -42,7 +42,7 @@ We face another problem with MLR: the assumption that the variables in |X| are m
 The main idea with principal component regression is to replace the :math:`K` columns in |X| with their uncorrelated :math:`A` score vectors from PCA.
 
 .. image:: ../figures/pls/PCR-data-structure-compared-to-MLR.png
-	:alt:	../figures/pls/PCR-data-structure-compared-to-MLR.svg
+	:alt: Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which leads, by MLR, to y.
 	:scale: 70
 	:width: 900px
 	:align: center
@@ -77,7 +77,7 @@ This has a number of advantages:
 Illustrated as follows we see the misleading strategy that is regularly seen with MLR. The modeller has built a least squares model relating :math:`x_1` and :math:`x_2` to :math:`y`, over the given ranges of :math:`x`. The closed circles represent the actual data, while the open circles are the projections of the :math:`x_1` and :math:`x_2` values on the :math:`x_1 - x_2` plane. The predictive model works adequately.
 
 .. image:: ../figures/pls/correlated-x-variables-related-to-y.png
-	:alt:	../figures/pls/correlated-x-variables-related-to-y.svg
+	:alt: Three axes: x1 from -5 to +6, x2 from -2 to +3, and y. The filled circles, the data, lie along a dashed line on a shaded model plane; the open circles, their projections on the plane of x1 and x2, also lie close to one line. A star labelled New point is inside both ranges but away from that line.
 	:scale: 50
 	:width: 750px
 	:align: center

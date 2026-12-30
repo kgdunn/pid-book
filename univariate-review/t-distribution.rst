@@ -30,6 +30,7 @@ An obvious way out of our dilemma is to replace :math:`\sigma` by the sample sta
 There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the values that we sample, :math:`x_i` must come from a normal distribution. In the previous section the requirement was weaker: the average of values from another distribution is still approximately normally distributed, and the approximation improves as :math:`n` increases. The :math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, an interval built from it contains :math:`\mu` less often than its stated level of confidence. The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a strong departure from this requirement. Another requirement, which we had before, was that we must be sure these measurements, :math:`x_i`, are independent.
 
 .. image:: ../figures/univariate/t-distribution-derivation.png
+	:alt: A diagram of three steps joined by two arrows. A box reads: normal distribution, N(mu, sigma squared). The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 up to xn. The second arrow, labelled calculate the mean, leads to the symbol for the mean, x-bar.
 	:align: center
 	:scale: 75
 

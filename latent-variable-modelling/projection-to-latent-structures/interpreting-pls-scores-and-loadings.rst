@@ -8,7 +8,7 @@ The scores for PLS are interpreted in exactly the :ref:`same way as for PCA <LVM
 The only difference that must be remembered is that these scores have a different orientation to the PCA scores. As illustrated below, the PCA scores are found so that they only explain the variance in |X|; the PLS scores are calculated so that they also explain |Y| and have a strong relationship between |X| and |Y|. These directions are close together when the main variation in |X| is also what relates to |Y|, and can differ a great deal when it is not.
 
 .. image:: ../../figures/pls/geometric-comparison-PCA-PLS.png
-	:alt:	../../figures/pls/geometric-comparison-PCA-PLS.svg
+	:alt: A centred swarm of points in the axes x1, x2 and x3, with two lines through the origin: one labelled PCA component (p1) and one labelled PLS component (w1). The two lines point in similar directions, with a small angle between them.
 	:scale: 60%
 	:width: 900px
 	:align: center

@@ -19,6 +19,7 @@ This section defines the terms used in the rest of the chapter. If unfamiliar, p
 		single: sample
 
 	.. image:: ../figures/univariate/batch-yields.png
+		:alt: A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend.
 		:scale: 40
 		:align: center
 

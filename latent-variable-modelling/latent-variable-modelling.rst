@@ -292,6 +292,7 @@ What we will cover
 ~~~~~~~~~~~~~~~~~~
 
 .. image:: ../figures/mindmaps/latent-variable-modelling-simple.png
+	:alt: A mind map with the central topic Latent variable methods and six branches: Extracting value from data; Modern data sets; What is a latent variable; Principal components analysis; Principal components regression; and Other applications.
 	:width: 750px
 	:align: center
 	:scale: 80

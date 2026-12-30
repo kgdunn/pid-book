@@ -14,7 +14,7 @@ We already saw a troubleshooting example in the section on :ref:`interpreting sc
 #.	Structure the data so that the majority of the data is from normal, common-cause operation. The reason is that the PCA model plane should be oriented in the directions of normal operation. The rest of the |X| matrix should be from when the problem occurs and develops.
 
 	.. figure:: ../figures/concepts/troubleshooting/troubleshooting-a-process.png
-		:alt:	../figures/concepts/troubleshooting/troubleshooting-a-process.svg
+		:alt: A tall data matrix divided by dashed lines into three sections, from top to bottom: Typical operation, the largest section; Onset of problem; and Problem. An arrow beside each section marks its rows.
 		:scale: 45
 		:width: 500px
 		:align: center
