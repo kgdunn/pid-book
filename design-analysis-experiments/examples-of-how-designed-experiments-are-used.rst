@@ -30,6 +30,7 @@ After you complete this chapter, you will be able to answer questions such as th
 Here's a visual representation of the topics we will cover in this chapter.
 
 .. figure:: ../figures/mindmaps/DOE-section-mapping.png
+	:alt: A mind map with the central topic Design and Analysis of Experiments and eight branches: Randomization; Blocking; Replicates; Factorial designs, with the sub-branches Effects, Analysis of design and Interpretation; Fractional factorials, with the sub-branches Generators, Resolution, Defining relation and Combining fractions; Course project; Response surface methods (process optimization); and Optimal designs.
 	:align: center
 	:scale: 90
 

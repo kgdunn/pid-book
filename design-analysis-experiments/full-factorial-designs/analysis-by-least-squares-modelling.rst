@@ -108,6 +108,7 @@ Some things to note are (1) the :index:`orthogonality` of the columns of :math:`
 	.. _kg-ex-two-factor:
 
 	.. image:: ../../figures/doe/factorial-two-levels-two-variables-with-analysis.png
+		:alt: A square with the conversion at each corner, for temperature T at 338 K and 354 K on the horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two ovals join the values at each temperature, and a note gives the effect of substrate concentration: 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and 60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K.
 		:align: center
 		:scale: 45
 

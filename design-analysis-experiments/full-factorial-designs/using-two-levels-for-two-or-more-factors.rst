@@ -97,6 +97,7 @@ We can perform a similar calculation for the main effect of substrate concentrat
 
 .. _DOE-fig-Calculate-main-effects:
 .. image:: ../../figures/doe/factorial-two-levels-two-variables-with-analysis.png
+	:alt: A square with the conversion at each corner, for temperature T at 338 K and 354 K on the horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two ovals join the values at each temperature, and a note gives the effect of substrate concentration: 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and 60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K.
 	:align: center
 	:scale: 50
 
@@ -114,6 +115,7 @@ An :index:`interaction plot` is an :ref:`alternative way to visualize these main
 
 	.. _DOE-fig-Interaction-plot-example:
 	.. image:: ../../figures/doe/factorial-two-level-line-plot.png
+		:alt: An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion is plotted against temperature, from its low to its high level: one line falls from 69 at experiment 1 to 60 at experiment 2, and the other falls from 64 at experiment 3 to 53 at experiment 4. In the right panel the conversion is plotted against substrate concentration: one line falls from 69 at experiment 1 to 64 at experiment 3, and the other falls from 60 at experiment 2 to 53 at experiment 4. In each panel the two lines are nearly parallel.
 		:align: center
 		:scale: 80
 
@@ -196,6 +198,7 @@ The data may also be visualized using an :ref:`interaction plot <DOE-fig-interac
 
 .. _DOE-fig-interaction-plot-with-interaction:
 .. image:: ../../figures/doe/factorial-two-level-line-plot-with-interaction.png
+	:alt: An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion is plotted against temperature, from its low to its high level: one line rises from 77 at experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at experiment 4. In the right panel the conversion is plotted against substrate concentration: one line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line is steeper.
 	:align: center
 	:scale: 100
 

@@ -163,7 +163,7 @@ the :ref:`next sections <DOE-omars-designs>`:
 .. figure:: ../figures/doe/dsd-run-matrix.png
     :align: center
     :width: 520px
-    :alt: dsd-run-matrix.py
+    :alt: A grid of 13 rows, the runs in construction order, and 6 columns, the factors A to F. Each cell is coloured by its coded level: -1, 0 or +1. Rows 1 to 6, marked C, each have one cell at 0 and five cells at -1 or +1, and the 0 is in a different column in each row. Rows 7 to 12, marked -C, repeat rows 1 to 6 with every sign reversed. Row 13, marked centre, has all six cells at 0.
 
     The run matrix of a six-factor definitive screening design (13 runs), shown in construction
     order. The top block is a conference matrix :math:`\mathbf{C}` with its rows reordered, so

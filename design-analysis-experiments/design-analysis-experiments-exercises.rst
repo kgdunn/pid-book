@@ -75,7 +75,7 @@ Exercises
 		Not required for this question, but one of the best ways to visualize a small factorial, or a subset of a larger factorial, is with a cube plot:
 
 		.. image:: ../figures/doe/assignment-6-two-levels-two-variables-no-analysis.png
-			:alt:	../figures/doe/assignment-6-two-levels-two-variables-no-analysis.svg
+			:alt: A square with one sales value at each corner. The horizontal direction is the purchase amount above which shipping is free, 30 dollars on the left and 50 dollars on the right. The vertical direction is whether a profile is required before completing the purchase, No at the bottom and Yes at the top. Without a profile the sales are 3500 at 30 dollars and 3610 at 50 dollars. With a profile required they are 3120 at 30 dollars and 2505 at 50 dollars.
 			:align: center
 			:scale: 40
 			:width: 900px
@@ -83,7 +83,7 @@ Exercises
 	#.	The interaction plot which visually shows the main effects described above is:
 
 		.. image:: ../figures/doe/assignment-6-two-level-line-plot-with-interaction.png
-			:alt:	../figures/doe/assignment-6-two-level-line-plot-with-interaction.svg
+			:alt: An interaction plot titled Effect on sales, in two panels. In the left panel the sales are plotted against the purchase amount for free shipping, 30 and 50 dollars: the line for no profile required rises from 3500 to 3610, and the line for profile required falls from 3120 to 2505. In the right panel the sales are plotted against whether a profile is required, No and Yes: the line for free shipping over 30 dollars falls from 3500 to 3120, and the line for free shipping over 50 dollars falls from 3610 to 2505. The two lines are not parallel in either panel.
 			:align: center
 			:scale: 60
 			:width: 900px
@@ -484,7 +484,7 @@ Exercises
 		:align: right
 		:scale: 40
 		:width: 900px
-		:alt:	../figures/doe/central-composite-question.svg
+		:alt: A central composite design in two factors, A on the horizontal axis and B on the vertical axis, with the response written at each of the 12 runs. The four corners of the square: 234 at low A and low B, 252 at high A and low B, 273 at low A and high B, and 231 at high A and high B. The four axial points, outside the square: 249 on the left, 243 on the right, 243 at the bottom and 240 at the top. Four runs at the centre: 261, 258, 258 and 267.
 
 	You can check your model with :factorial:`ccd-stirrer-question`, the designed-experiments app, which opens these twelve runs with their results.
 
@@ -919,7 +919,7 @@ Exercises
 	#.	A cube plot for the data from these 8 runs is:
 
 		.. image:: ../figures/doe/chemical-reaction-cube-plot-3-factor-system.png
-			:alt:	../figures/doe/chemical-reaction-cube-plot-3-factor-system.svg
+			:alt: A cube plot with one response value at each of its 8 corners. On the front face: 72 at the bottom left, 73 at the bottom right, 66 at the top left and 87 at the top right. On the back face: 70 at the bottom left, 73 at the bottom right, 67 at the top left and 87 at the top right.
 			:scale: 44
 			:align: center
 

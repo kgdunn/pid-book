@@ -106,7 +106,7 @@ Let's return to the table in the :ref:`previous section <DOE-half-fractions>` an
 .. image:: ../../figures/doe/complementary-half-fraction-in-3-factors.png
 	:align: right
 	:scale: 30
-	:alt:	complementary-half-fraction-in-3-factors.svg
+	:alt: A cube with factor A from left to right, factor B from bottom to top and factor C from front to back. Four corners are closed points with a response: y5 at low A, low B and low C; y6 at high A, low B and high C; y7 at low A, high B and high C; and y8 at high A, high B and low C. The other four corners are open points.
 	:width: 900px
 
 After running these additional 4 experiments shown (in random order of course) we have a complete set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs. Confirm it for yourself visually in the plot alongside.

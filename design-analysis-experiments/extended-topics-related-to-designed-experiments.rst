@@ -51,7 +51,7 @@ A simple reactor example for 2 factors is shown: at high temperatures and high s
 .. image:: ../figures/doe/two-factors-with-constraint.png
 	:align: right
 	:scale: 40
-	:alt:	../figures/doe/two-factors-with-constraint.svg
+	:alt: A square with temperature on the horizontal axis, from 425 K to 475 K, and concentration on the vertical axis, from low to high. A shaded triangle labelled Constraint covers the corner at high temperature and high concentration, and the run at that corner is crossed out. Five runs are marked: the other three corners, a point about half way along the top edge and a point about two thirds of the way up the right edge.
 	:width: 900px
 
 Unfortunately, the columns of :math:`\mathbf{X}` for these 5 runs are no longer orthogonal, so the coefficient estimates are correlated. We have lost orthogonality. We have also reduced the space (or volume when we have 3 or more factors) spanned by the factorial design.

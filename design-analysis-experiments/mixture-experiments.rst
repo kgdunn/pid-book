@@ -155,7 +155,7 @@ support of the seven-term special-cubic model, whose :math:`\beta_{123}` needs t
 .. figure:: ../figures/doe/mixture-scheffe-design.png
 	:align: center
 	:width: 500px
-	:alt: mixture-scheffe-design.py
+	:alt: A triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom left and x3 = 1 at the bottom right. Six closed points mark the three corners and the middle of each of the three sides; one of the middle points is labelled binary blend. An open point at the centre of the triangle is labelled centroid (check run).
 
 	Support points of a second-order Scheffé model in three ingredients: the three pure-component
 	vertices and the three binary-blend edge midpoints, with the overall centroid as an optional
@@ -196,7 +196,7 @@ algorithm.
 	:align: center
 	:scale: 60
 	:width: 900px
-	:alt: mixture-design.svg
+	:alt: Two drawings under the title How a mixture design is just a constraint in an ordinary factorial. On the left is a cube with one axis for each of pineapple, orange and watermelon, from 0% to 100%; a triangular plane cuts through the cube and joins the three corners where one ingredient is at 100%. On the right is the same triangle seen face on, with orange at the top, watermelon at the bottom left and pineapple at the bottom right. Dashed lines from each corner to the middle of the opposite side meet at the centre, labelled as the (33%, 33%, 33%) blend. A shaded band along the side from orange to pineapple is labelled Constrained region.
 
 	The simplex of three ingredients drawn as a plane inside the cube of three ordinary factors
 	(left), and the same simplex seen face on (right). The shaded area, labelled "Constrained
@@ -283,7 +283,7 @@ line from the :math:`x_1` vertex through the current point, shown dashed below.
 .. figure:: ../figures/doe/mixture-cox-direction.png
 	:align: center
 	:width: 500px
-	:alt: mixture-cox-direction.py
+	:alt: A triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom left and x3 = 1 at the bottom right. A dashed line runs from the top corner to the bottom side. On that line an arrow points towards the top corner, from the point (0.30, 0.30, 0.40) to the point (0.50, 0.214, 0.286).
 
 	Moving along the Cox-effect direction for ingredient 1, from :math:`(0.30, 0.30, 0.40)` to
 	:math:`(0.50, 0.214, 0.286)`. The other two proportions shrink but keep their ratio, so the

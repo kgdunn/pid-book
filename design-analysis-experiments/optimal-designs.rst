@@ -463,7 +463,7 @@ equally D-optimal.
 .. figure:: ../figures/doe/constrained-d-optimal-region.png
     :align: center
     :width: 600px
-    :alt: constrained-d-optimal-region.py
+    :alt: A square region for two factors, x1 and x2, each from -1 to 1. A shaded triangle in the upper right corner is labelled infeasible, x1 + x2 > 1, and the corner at (1, 1) carries a cross labelled forbidden. Eight points mark the ten runs: two runs each at (-1, 1) and (-1, -1), and one run each at (0, 1), (-1, 0), (0, 0), (1, 0), (0, -1) and (1, -1).
 
     The feasible region (white) for the two-factor constrained example. The corner with
     :math:`x_1 + x_2 > 1` is infeasible (shaded), so the run at :math:`(+1, +1)` cannot be
