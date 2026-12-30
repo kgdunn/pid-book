@@ -387,6 +387,58 @@ Exercises
 			fig.update_layout(showlegend=False, height=300)
 			fig.show()
 
+.. _visualization_one_plot_two_titles:
+
+.. admonition:: Question
+
+	Both panels of this figure show the same line on the same axes: the ``FrontLeft`` temperature
+	of the `room temperature <https://openmv.net/info/room-temperature>`_ dataset. Only the title
+	differs.
+
+	.. figure:: ../figures/visualization/one-plot-two-titles.png
+		:source: visualization/one-plot-two-titles.py
+		:alt: Two panels with the same line: the temperature at the front left of a room, in kelvin, from 11 to 14 April 2010, which rises and falls between about 290 K and 298 K. The title of the left panel is The temperature of the room varied by almost 8 K in three days. The title of the right panel is The temperature of the room stayed within 2% of 295 K.
+		:width: 900px
+		:align: center
+
+	#.	Read only the title of the left panel. Is the temperature of this room well controlled?
+		Answer again after you read only the title of the right panel.
+	#.	Check each title against the plot. Is either title false?
+	#.	Name a purpose for which each title suits the reader. Then write one title that the reader
+		can check against the plot.
+
+.. admonition:: Solution
+
+	#.	The left title leads to the answer "no" and the right title to the answer "yes". The line is
+		the same in both panels.
+
+	#.	Both titles are true. The code prints the numbers behind them, then draws the plot twice.
+
+		.. code-block:: python
+
+			front_left = roomtemp["FrontLeft"]
+			low, high = front_left.min(), front_left.max()
+			furthest = max(high - 295, 295 - low)
+			print(f"{low:.1f} K to {high:.1f} K: a range of {high - low:.1f} K; "
+			      f"at most {furthest / 295:.1%} from 295 K")
+			# 290.2 K to 298.1 K: a range of 7.9 K; at most 1.6% from 295 K
+
+			# One plot, drawn twice: only the title differs.
+			when = pd.to_datetime(roomtemp["Date"], format="%m/%d/%Y %H:%M")
+			for title in ("The temperature of the room varied by almost 8 K in three days",
+			              "The temperature of the room stayed within 2% of 295 K"):
+			    fig = px.line(x=when, y=front_left, title=title)
+			    fig.update_layout(xaxis_title_text="Date in 2010",
+			                      yaxis_title_text="Temperature at the front left [K]")
+			    fig.update_xaxes(tickformat="%d %b")
+			    fig.show()
+
+	#.	For the comfort of the people in the room, a change of 8 K is large, and the left title
+		suits. In a calculation that uses the absolute temperature, such as the volume of a gas at
+		constant pressure, a change of 2% is small, and the right title suits. A title that gives
+		the numbers leaves that judgement to the reader: "The temperature at the front left of the
+		room ranged from 290 K to 298 K over three days".
+
 .. admonition:: Question
 
 	Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset.

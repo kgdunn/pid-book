@@ -17,6 +17,7 @@ Frames are the basic containers that surround the data and give context to our n
 	axis must include zero, and comparison plots, described next.
 #.	When showing comparison plots in which the reader compares magnitudes between panels, all axes
 	must have the same minima and maxima.
+#.	Label every axis with its quantity and its unit, for example "Room temperature [K]".
 
 .. TODO: give an example of a bad visualization here that has unequal axes for comparison
 
@@ -120,7 +121,25 @@ There is no generic advice that applies in every instance. These tips are useful
 
 -	Words and graphics belong together. Add labels to plots for outliers, and explain interesting points. Add equations and even small summary tables on top of your plots. Remember that a graph should be like a paragraph of text, not necessarily just a graphical display of numbers that you discuss later on.
 
+-	A title or a caption tells the reader what to see in the plot, so the plot must show what the
+	title or the caption claims. A reader often takes the message of a plot from its title. In a
+	study of two charts, each shown under one of two titles that emphasized different variables of
+	the same chart, the readers wrote down the main message afterwards. Of the 101 messages that
+	took a side, 77 took the side of the title that the reader had seen, and at least 80% of the
+	readers rated the information as neutral (Kong, Liu and Karahalios, 2018, in the
+	:ref:`references <visualization_references>`). Both charts were on political topics, and the
+	authors of the study do not extend its result to other topics or to other types of plot. In the
+	:ref:`stock-price figure <visualization-apple-stock>`, the title of the first panel states a
+	conclusion from two months of data, and the later panels show the longer record against which
+	the reader can check it. An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot
+	under two titles.
+
 -	Avoid obscure coding on the graph. Don't label points as "A", "B", "C", .... and then put a legend: "A: grade TK133", "B: grade RT231", "C: grade TK134". Just put the labels directly on the plot.
+
+-	A variable that is shown by colour, by the size of a marker or by the style of a line needs a
+	legend, which gives the unit when the variable is a quantity. For a few lines or groups, a
+	name next to each one replaces the legend, as in the :ref:`plot of three trajectories
+	<visualization-three-trajectories-one-axis>`.
 
 -	Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once in his books, "*If the statistics are boring, then you've got the wrong numbers.*". The graph should stand on its own.
 
@@ -132,3 +151,66 @@ There is no generic advice that applies in every instance. These tips are useful
 	<https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that
 	the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch)
 	and around 10000 per square centimeter (60000 per square inch).
+
+Most of the plots in the later chapters of this book are one of this chapter's plots with one
+addition.
+
+.. _visualization_plots_of_later_chapters:
+
+.. list-table:: The plots of the later chapters: what each one is and the question it answers. The
+	name of a plot is a link to where the book teaches it.
+	:header-rows: 1
+	:widths: 24 42 34
+
+	*	- Plot
+		- What it is
+		- The question it answers
+	*	- :ref:`Histogram <univariate_histograms>`
+		- Bars over the intervals of a numeric axis: the height of a bar is the number of values in
+		  its interval
+		- How are the values of one variable distributed?
+	*	- :ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`
+		- A scatter plot of the sorted values against the quantiles of the normal distribution
+		- Can the values be taken as normally distributed?
+	*	- :ref:`Shewhart chart <monitoring_shewhart_chart>`
+		- A time-series plot with a line at the target, an upper limit and a lower limit
+		- Does the variable remain on target and within its limits?
+	*	- :ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`
+		- A time-series plot of a running summary of the samples: a cumulative sum of the deviations
+		  from the target, or a weighted moving average
+		- Has the average moved away from the target by a small amount?
+	*	- :ref:`Residual plots <LS-investigating-an-existing-linear-model>`
+		- A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each
+		  observation that the model does not predict
+		- Is a pattern left in the residuals, so that an assumption of the least squares model does
+		  not hold?
+	*	- :ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`
+		- A line plot of the response against one factor, with one line for each level of a second
+		  factor
+		- Does the effect of one factor depend on the level of the other factor?
+	*	- :ref:`Pareto plot <DOE-Pareto-plot>`
+		- A bar plot of the absolute values of the model's coefficients, sorted from the largest to
+		  the smallest
+		- Which factors and interactions have the largest effects?
+	*	- :ref:`Contour plot <DOE-RSM-contour-plot>`
+		- Two factors on the axes, with lines that join the settings of equal predicted response
+		- In which direction does the response improve, and where is its optimum?
+	*	- :ref:`Score plot <LVM_interpreting_scores>`
+		- A scatter plot of two scores; a score is one number that summarizes all the variables of
+		  an observation
+		- Which observations are similar, which form clusters and which are unusual?
+	*	- :ref:`Loading plot <LVM_interpreting_loadings>`
+		- A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a
+		  score
+		- Which variables are correlated, and which have the largest weights in a score?
+	*	- :ref:`SPE plot <LVM-interpreting-SPE-residuals>`
+		- A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how
+		  far each observation is from the model
+		- Which observations does the model not describe?
+	*	- :ref:`Contribution plot <LVM_contribution_plots>`
+		- A bar plot with one bar for each variable
+		- Which variables make this observation unusual?
+	*	- :ref:`Batch trajectories <APPS_batch_case_dupont>`
+		- A time-series plot of one tag with one line for each batch, as in the
+		  :ref:`batch figure of this chapter <visualization-batch-panels-in-context>`
+		- In which tag, and at what time, does a batch differ from the other batches?
