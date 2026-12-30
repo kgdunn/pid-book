@@ -16,7 +16,7 @@ A **frequency distribution** is a summary of the variation in a measured variabl
 	:scale: 35
 	:align: left
 	:width: 900px
-	:alt: fake width
+	:alt: A bar plot of the number of children born in Hamilton in April 2009, 2739 in total: 1420 male and 1319 female.
 
 The raw data in the above example was a vector that consisted of 2739 text entries, with 1420 of them as ``Male`` and 1319 of them as ``Female``. In this case ``Female`` and ``Male`` represent the two categories.
 
@@ -26,7 +26,7 @@ A bar plot shows the frequency distribution of a :index:`categorical variable <s
 	:scale: 50
 	:align: center
 	:width: 900px
-	:alt: fake width
+	:alt: A histogram of the mass, in grams, of each of 500 packages. The masses run from 950 g to 1250 g, and the tallest bar, more than 90 packages, is near 1120 g. A dashed vertical line marks the nominal fill of 1 kg: almost all the packages lie above it.
 
 .. literalinclude:: /univariate-review/gists/histogram-normal-distribution.py
 	:language: python
@@ -82,7 +82,7 @@ C is quantized to whole percentages so each bar is one distinct yield value, and
 continuous measurement that only becomes a distribution once it is collected into bins.
 
 .. image:: ../figures/univariate/frequency-distribution-four-cases.png
-	:alt:	../figures/univariate/histogram_chapter_figures.py
+	:alt: Four frequency distributions. A, metal appearance, yes or no: two bars, 51 unacceptable and 349 acceptable pieces out of 400. B, defects on a metal sheet, four grades: 188 sheets with none, 108 low, 72 medium and 32 high. C, batch yield, rounded to 1%: one bar for each whole percentage, from about 66% to 98%, for 300 batches, with the tallest bar near 81%. D, daily temperature, binned every 5 K: a histogram of 365 days from 260 K to 310 K, with the tallest bar between 280 K and 285 K.
 	:scale: 20
 	:align: center
 

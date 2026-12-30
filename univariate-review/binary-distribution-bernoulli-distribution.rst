@@ -13,7 +13,7 @@ An example: a histogram for a system that produces 70% acceptable product, :math
 	:align: center
 	:scale: 25
 	:width: 900px
-	:alt: fake width
+	:alt: A bar plot of the percentage of tablets in two categories: 70% pass and 30% fail.
 
 If each observation is independent of the other, then:
 

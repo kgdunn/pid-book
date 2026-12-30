@@ -18,7 +18,7 @@ Formally, the Poisson distribution can be written as :math:`\displaystyle p(x) =
 	:align: right
 	:scale: 60
 	:width: 900
-	:alt: fake width
+	:alt: The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from 0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line joins the dots as a guide.
 
 
 :math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an integer) of this rare event in the same interval of time or unit area as :math:`\eta` was measured.

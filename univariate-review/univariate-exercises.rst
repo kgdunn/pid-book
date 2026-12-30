@@ -53,7 +53,7 @@ Exercises
 	   :language: python
 
 	.. image:: ../figures/univariate/soy-salt-content.png
-		:alt:	../figures/univariate/univariate_exercise_figures.py
+		:alt: A box plot of the sodium content, in mg per 15 mL serving. The median is at 890, the box runs from 700 to 940, and the whiskers reach 460 and 1100.
 		:scale: 58
 
 	The values are sodium contents (the script calls the variable ``salt``). Note that the units of spread are the same as the variable being quantified. The IQR is 240 mg sodium/15 mL serving. The standard deviation (202 mg sodium/15 mL serving), and MAD (193 mg sodium/15 mL serving), are 2 other ways to quantify the spread of the data.  Note that the IQR, for normally distributed data, will only be consistent if you divide the result by 1.349. The ``scale="normal"`` option of ``scipy.stats.iqr`` does this division. Note from the code how the IQR is a *distance* between two points.
@@ -107,32 +107,32 @@ Exercises
 		:scale: 45
 		:width: 900
 		:align: left
-		:alt: fake width
+		:alt: A plot of the particle size at level 1 against the index of the sample, from 1 to 36. Most values lie between 0.50 and 0.78. Two points are marked and labelled with their sample names: X15468 at 0.84 and X54272 at 0.96.
 	.. image:: ../figures/univariate/size2.png
 		:scale: 45
 		:width: 900
 		:align: right
-		:alt: fake width
+		:alt: A plot of the particle size at level 2 against the index of the sample, from 1 to 36. Most values lie between 2.05 and 2.66. Four points are marked and labelled with their sample names: X12558 at 2.69, X24055 at 2.81, X15468 at 2.85 and X54272 at 2.96.
 	.. image:: ../figures/univariate/size3.png
 		:scale: 45
 		:width: 900
 		:align: left
-		:alt: fake width
+		:alt: A plot of the particle size at level 3 against the index of the sample, from 1 to 36. Most values lie between 4.2 and 5.6. Five points are marked and labelled with their sample names: X61888 at 5.8, X40503 at 6.0, X24055 and X12558 near 6.4, and X54272 at 7.4.
 	.. image:: ../figures/univariate/density1.png
 		:scale: 45
 		:width: 900
 		:align: right
-		:alt: fake width
+		:alt: A plot of the particle density at level 1 against the index of the sample, from 1 to 36. Most values lie between 34.2 and 38.8. Four points are marked and labelled with their sample names: X72736 at 39.6, X56952 at 40.1, X24905 at 41.3 and X12558 at 41.8.
 	.. image:: ../figures/univariate/density2.png
 		:scale: 45
 		:width: 900
 		:align: left
-		:alt: fake width
+		:alt: A plot of the particle density at level 2 against the index of the sample, from 1 to 36. Most values lie between 10.5 and 14.9. Four points are marked and labelled with their sample names: X72736 at 15.5, X56952 at 15.7, X24905 at 16.7 and X12558 at 17.2.
 	.. image:: ../figures/univariate/density3.png
 		:scale: 45
 		:width: 900
 		:align: right
-		:alt: fake width
+		:alt: A plot of the particle density at level 3 against the index of the sample, from 1 to 36. Most values lie between 3.86 and 4.02. Two points are marked and labelled with their sample names: X53925 at 3.78 and X54272 at 4.20.
 
 .. admonition:: Question
 
@@ -170,11 +170,11 @@ Exercises
 
 
 	.. image:: ../figures/univariate/snowfall-data.png
-		:alt:	../figures/univariate/univariate_exercise_figures.py
+		:alt: A time-series plot of the snowfall, in cm, in each year from 2000 to 2008, with a horizontal line at 162 cm, the total annual snowfall averaged over 1971 to 2000. The snowfall varies between 57 cm, in 2006, and 243 cm, in 2008. It is above the line in six of the nine years and below it in three.
 		:scale: 30
 
 	.. image:: ../figures/univariate/temperature-data.png
-		:alt:	../figures/univariate/univariate_exercise_figures.py
+		:alt: A time-series plot of the average annual temperature, in degrees Celsius, in each year from 2000 to 2008, with a horizontal line at 7.6, the average over 1971 to 2000. The temperature is above the line in seven of the nine years, and highest, at 9.1, in 2006. It is on the line in 2000 and below it, at 7.3, in 2003.
 		:scale: 30
 
 .. admonition:: Question
@@ -431,7 +431,7 @@ Exercises
 	#.	Assume the 300 data points represent an entire population. Plot a qq-plot of the data:
 
 		.. image:: ../figures/univariate/batch-yields-qqplot.png
-			:alt:	../figures/univariate/univariate_exercise_figures.py
+			:alt: A quantile-quantile plot of the batch yields, in percent, against the quantiles of the normal distribution, with a straight reference line and a dashed 95% pointwise envelope. The points follow the line, from a yield of about 62% to about 99%.
 			:scale: 48
 			:align: center
 
@@ -501,7 +501,7 @@ Exercises
 		:align: center
 		:scale: 50
 		:width: 900px
-		:alt: fake width
+		:alt: A bar plot of the number of bulbs, 50 in total, against the energy required over 24 hours, in W.h, in eight bins. The counts are 4 at 4025, 19 at 4075, 14 at 4125, 5 at 4175, 4 at 4225, 1 at 4275, 2 at 4325 and 1 at 4375 W.h.
 
 	- Calculate an estimate of the mean and standard deviation, even though you don't have the original data.
 	- What is the 95% confidence interval for the mean? State and test any assumptions you need to make.
@@ -826,7 +826,7 @@ Exercises
 	    :language: python
 
 	.. image:: ../figures/univariate/BOD-comparison-plot.png
-	    :alt:	../figures/univariate/univariate_comparison_figures.py
+	    :alt: A plot of the difference between the two methods, dilution minus manometric, against the sample number, for 11 samples, with a horizontal line at zero. Ten of the differences lie between -20 and 0. The difference of sample 2 is 23, and its point is drawn in another colour.
 	    :align: center
 	    :scale: 60
 
@@ -885,7 +885,7 @@ Exercises
 	       :language: python
 
 	.. image:: ../figures/univariate/normal-t-comparison.png
-	    :alt:	../figures/univariate/univariate_comparison_figures.py
+	    :alt: Two panels of the cumulative probability against z, from -5 to 5, each with the normal distribution as dots and a t-distribution as a line. In the left panel, with 6 degrees of freedom, the line lies above the dots in the lower tail and below them in the upper tail. In the right panel, with 35 degrees of freedom, the line passes through the dots.
 	    :align: center
 	    :scale: 30
 
@@ -1038,7 +1038,7 @@ Exercises
 		:align: center
 		:scale: 60
 		:width: 900px
-		:alt: fake width
+		:alt: A drawing of a V-blender: a V-shaped vessel that holds small spheres of three colours, mounted on a horizontal axis between two supports. A curved arrow shows that the vessel rotates about that axis.
 
 	The 15 most recent runs with the current magnesium stearate supplier had an average mixing time of 2715 seconds, and a standard deviation of 390 seconds. So far you have run 6 batches from the new supplier, and the average mixing time of these runs is 3115 seconds with a standard deviation of 452 seconds. Your manager is not happy with these results so far - this extra mixing time will actually cost you more money via lost production.
 
@@ -1318,7 +1318,7 @@ Exercises
 		:align: center
 		:scale: 40
 		:width: 800px
-		:alt: fake width
+		:alt: Two drawings of a stirred tank with baffles, each with its flow pattern in dashed lines. On the left, with an axial impeller, the liquid flows down along the shaft, through the impeller, and back up along the walls. On the right, with a radial impeller, the liquid flows from the impeller out to the walls, where it splits into a loop above the impeller and a loop below it.
 
 	Before obtaining approval to run some experiments, your team wants you to explain how you will interpret the experimental data. Your reply is that you will calculate the average mixing time from each blade type and then calculate a confidence interval for the difference. A team member asks you what the following 95% confidence intervals would mean:
 
@@ -1507,7 +1507,7 @@ Exercises
 	#.	The question asked to overlay the probability distributions (not cumulative probability distributions):
 
 		.. image:: ../figures/univariate/overlaid-distributions-normal-and-t.png
-			:alt:	../figures/univariate/univariate_comparison_figures.py
+			:alt: The probability density of the normal distribution, as a solid line, and of the t-distribution with 6 degrees of freedom, as a dashed line, against z from -5 to 5. The t-distribution has a lower peak, about 0.38 against 0.40, and heavier tails.
 			:scale: 36
 			:align: center
 

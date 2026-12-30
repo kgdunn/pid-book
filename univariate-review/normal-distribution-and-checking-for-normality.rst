@@ -121,7 +121,7 @@ Formal definition for the normal distribution
 	:align: center
 	:width: 900px
 	:scale: 70
-	:alt: fake width
+	:alt: The curve of the normal distribution with a mean of 0 and a standard deviation of 1: the probability density p(x) against x, from -4 to 4. The curve is symmetric about x = 0, where it peaks at 0.4. Three arrows from the centre mark a distance of one, two and three standard deviations, to x = 1, 2 and 3.
 
 -	:math:`x` is the variable of interest
 
@@ -287,7 +287,7 @@ Now the **inverse cumulative distribution** is used when we know the area, but w
 	:width: 900px
 	:scale: 60 %
 	:align: right
-	:alt: fake width
+	:alt: The cumulative area under the normal distribution against z, from -4 to 4: an S-shaped curve that rises from 0 to 1 and passes 0.5 at z = 0. One arrow starts at z = -0.5, goes up to the curve and across to an area of about 0.31, with the note: start with z, read off the area, norm.cdf. A second arrow starts at an area of about 0.84, goes across to the curve and down to z = 1, with the note: start with the area, read off z, norm.ppf.
 
 On to checking for normality. We start by first constructing some quantities that we would expect for truly normally distributed data. Secondly, we construct the same quantities for the actual data. A plot of these 2 quantities against each other will reveal if the data are normal, or not.
 
@@ -349,7 +349,7 @@ On to checking for normality. We start by first constructing some quantities tha
 		:align: left
 		:scale: 30
 		:width: 900
-		:alt: fake width
+		:alt: A scatter plot of the standardized, sorted yield values against the theoretical normal quantiles, both from -2 to 2, with a dashed 45 degree line. The ten points lie close to the line.
 
 
 The ``probplot`` function in ``scipy.stats`` calculates the points of a q-q plot directly from the

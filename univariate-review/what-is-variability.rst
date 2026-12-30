@@ -6,7 +6,7 @@ What is variability?
 Life is pretty boring without :index:`variability`, and this book, and almost all the field of statistics would be unnecessary if things did not naturally vary.
 
 .. image:: ../figures/concepts/variation/variation-none.png
-		:alt:	../figures/concepts/variation/variation_figures.py
+		:alt: A plot titled No variability: the thickness of 500 boards, in mils, against the board number is a horizontal line at 1680 mils.
 		:scale: 36
 		:align: center
 
@@ -17,14 +17,14 @@ Fortunately, we have plenty of variability in the recorded data from our process
 	-	Unknown sources, often called "*error*" (note that the word :index:`error <single: error; statistical>` in statistics does not have the usual negative connotation from English). These errors are all sources of variation which our imperfect knowledge of the process cannot account for.
 
 		.. image:: ../figures/concepts/variation/variation-some.png
-			:alt:	../figures/concepts/variation/variation_figures.py
+			:alt: A plot titled Some variation: the thickness of 500 boards, in mils, against the board number. The values scatter randomly about a dashed line at 1680 mils, most of them between 1640 and 1720 mils.
 			:scale: 36
 			:align: center
 
 	-	Measurement and sampling variability: sensor drift, spikes, noise, recalibration shifts, errors in our sample analysis and laboratory equipment.
 
 		.. image:: ../figures/concepts/variation/variation-more.png
-			:alt:	../figures/concepts/variation/variation_figures.py
+			:alt: A plot titled A bit more variation: the thickness of 500 boards, in mils, against the board number, with a dashed line at 1680 mils. The values drift slowly between about 1657 and 1693 mils: they lie below the line for most of the boards from 20 to 410, and are lowest near board 400.
 			:scale: 36
 			:align: center
 
@@ -34,7 +34,7 @@ Fortunately, we have plenty of variability in the recorded data from our process
 		- pieces of plant equipment break down, wear out and are replaced.
 
 		.. image:: ../figures/concepts/variation/variation-spikes.png
-			:alt:	../figures/concepts/variation/variation_figures.py
+			:alt: A plot titled More variation, spikes and other real phenomena: the thickness of 500 boards, in mils, against the board number, with a dashed line at 1680 mils. The line has a gap from about board 175 to board 225, a spike up to about 1730 mils near board 315, and sudden drops to between 1600 and 1640 mils near boards 245, 380, 445 and 470, each followed by a slow return to the dashed line.
 			:scale: 36
 			:align: center
 
@@ -103,7 +103,7 @@ Turning the above discussion around, with you on the receiving end of a highly v
 		:align: center
 		:scale: 50
 		:width: 900px
-		:alt: fake width
+		:alt: Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-loop process, and the quality targets that leave it have a distribution just as wide. In the lower diagram the process has a feedback control loop: the same wide distribution of raw materials gives a narrow distribution of the quality targets, and a wide distribution is drawn under the feedback loop.
 
 -	Even if you do take feedback or feed-forward corrective control: you have to incur additional cost, since you have to process materials that are not to specification: this will require energy and/or time, reducing your profit due to the supplier's raw material variability.
 

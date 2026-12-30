@@ -141,7 +141,7 @@ We can visualize this :index:`autocorrelation` by plotting the values of :math:`
 	:align: center
 	:scale: 50
 	:width: 900
-	:alt: fake width
+	:alt: A scatter plot titled Autocorrelation between successive batch yields: the yield of batch k + 1 against the yield of batch k, both in percent on axes from 60 to 100. A LOWESS trend line slopes downwards, from about 87% at the left to about 74% at the right.
 
 
 We can immediately see the data are **not independent**, because the slope is non-zero.
@@ -202,7 +202,7 @@ Discuss whether these experiments would lead to :index:`independent data <single
 			:align: center
 			:scale: 30
 			:width: 900px
-			:alt: fake
+			:alt: A square sheet divided into a grid of four rows and four columns. The eight squares in the top two rows are labelled A, and the eight squares in the bottom two rows are labelled B.
 
 		Some problems with this approach:
 
