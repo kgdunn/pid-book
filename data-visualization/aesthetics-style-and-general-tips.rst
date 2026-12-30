@@ -122,16 +122,17 @@ There is no generic advice that applies in every instance. These tips are useful
 -	Words and graphics belong together. Add labels to plots for outliers, and explain interesting points. Add equations and even small summary tables on top of your plots. Remember that a graph should be like a paragraph of text, not necessarily just a graphical display of numbers that you discuss later on.
 
 -	A title or a caption tells the reader what to see in the plot, so the plot must show what the
-	title or the caption claims. Readers take the message of a plot from its title. In a study of
-	two charts, each shown under one of two titles that emphasized different variables of the same
-	chart, the readers wrote down the main message afterwards. Of the 101 messages that took a
-	side, 77 took the side of the title that the reader had seen, and at least 80% of the readers
-	rated the information as neutral (Kong, Liu and Karahalios, 2018, in the
+	title or the caption claims. A reader often takes the message of a plot from its title. In a
+	study of two charts, each shown under one of two titles that emphasized different variables of
+	the same chart, the readers wrote down the main message afterwards. Of the 101 messages that
+	took a side, 77 took the side of the title that the reader had seen, and at least 80% of the
+	readers rated the information as neutral (Kong, Liu and Karahalios, 2018, in the
 	:ref:`references <visualization_references>`). Both charts were on political topics, and the
 	authors of the study do not extend its result to other topics or to other types of plot. In the
 	:ref:`stock-price figure <visualization-apple-stock>`, the title of the first panel states a
-	conclusion that the later panels, which show more of the data, do not support. An
-	:ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles.
+	conclusion from two months of data, and the later panels show the longer record against which
+	the reader can check it. An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot
+	under two titles.
 
 -	Avoid obscure coding on the graph. Don't label points as "A", "B", "C", .... and then put a legend: "A: grade TK133", "B: grade RT231", "C: grade TK134". Just put the labels directly on the plot.
 
