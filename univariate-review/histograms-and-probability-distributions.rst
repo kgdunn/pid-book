@@ -102,6 +102,7 @@ A :index:`relative frequency` (the count divided by :math:`N`) is sometimes pref
 -	dividing the relative frequency by the bin width gives the :index:`density`: the area under a density histogram is equal to 1, which is what relates it to probability
 
 .. image:: ../figures/univariate/frequency-histogram.png
+	:alt: Two histograms of the same 1000 random values, which lie between about -3.5 and 3.5 and pile up around 0. The left one, titled Frequency histogram (counts), has the count in each bin on its vertical axis: the tallest bar is about 190. The right one, titled Density histogram (area = 1), has the same shape with the density on its vertical axis: the tallest bar is about 0.38.
 	:scale: 60
 	:align: center
 

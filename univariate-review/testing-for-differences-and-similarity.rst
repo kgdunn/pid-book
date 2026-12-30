@@ -17,10 +17,12 @@ Either we want to check that the data are consistent with no change, or to show 
 *Example*: A process operator needs to verify that a new form of feedback control on the batch reactor leads to improved yields. Yields under the current control system, A, are compared with yields under the new system, B. The last ten runs with system A are compared to the next 10 sequential runs with system B. The data are shown in the table, and shown in graphical form as well. (Note that the box plot uses the median, while the plots on the right show the mean.)
 
 .. image:: ../figures/univariate/system-comparison-boxplot-plots.png
+	:alt: Three panels of the batch yield, in percent, for two trials. The left panel has a box plot for system A and one for system B. For A the median is 80.5, the box runs from 75 to 82, the whiskers from 69 to 87, and one outlier lies at 93. For B the median is 83, the box runs from 80 to 86 and the whiskers from 72 to 93. The middle panel shows the ten yields of A against the run order, with a horizontal line at their mean of 79.89. The right panel shows the ten yields of B in the same way, with a line at their mean of 82.93.
 	:scale: 60
 	:align: center
 
 .. image:: ../figures/univariate/system-comparison-wikitable.png
+	:alt: A table of 20 experiments, with the experiment number, the feedback system and the yield. Experiments 1 to 10 used system A, with yields of 92.7, 73.3, 80.5, 81.2, 87.1, 69.2, 81.9, 73.9, 78.6 and 80.5: a mean of 79.89 and a standard deviation of 6.81. Experiments 11 to 20 used system B, with yields of 83.5, 78.9, 82.7, 93.2, 86.3, 74.7, 81.6, 92.4, 83.6 and 72.4: a mean of 82.93 and a standard deviation of 6.70.
 	:align: center
 
 .. code-block:: python
@@ -80,6 +82,7 @@ Here's the procedure:
 	#.	Repeat steps 2 and 3, but use batches 2 to 11 and 12 to 21. Repeat until all historical batch data are used up, i.e. batches 281 to 290 and 291 to 300. The plot below can be drawn, one point for each of these difference values.
 
 		.. image:: ../figures/univariate/system-comparison-dotplot-grouped.png
+			:alt: A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of 281 differences are at 3.04 or beyond (11%).
 			:align: center
 			:scale: 100
 

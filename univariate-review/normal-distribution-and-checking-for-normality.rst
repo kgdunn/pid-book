@@ -17,7 +17,7 @@ The :index:`Central limit theorem` plays an important role in the theory of prob
 The condition of finite variance is true for almost all systems of practical interest.
 
 .. image:: ../figures/univariate/CLT-derivation.png
-	:alt:	../figures/univariate/CLT-derivation.svg
+	:alt: A diagram of three steps joined by two arrows. A box reads: any distribution with finite variance. The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 up to xn. The second arrow, labelled calculate the average of these n samples, leads to the symbol for the average, x-bar.
 	:align: center
 
 The critical requirement for the central limit theorem to be true is that the samples used to compute that average are independent of each other. Note: we **do not** require the original data to be normally distributed. This is a common misconception though.
@@ -25,6 +25,7 @@ The critical requirement for the central limit theorem to be true is that the sa
 Imagine a case where we are throwing dice. The distributions, shown below, are obtained when we throw a die :math:`M` times and we plot the distribution of the *average* of these :math:`M` throws.
 
 .. image:: ../figures/univariate/simulate-CLT.png
+	:alt: Six histograms of 500 values each, all on a horizontal axis from 1 to 6: one throw of a die, and the average of two, 4, 6, 8 and 10 throws. For one throw the six bars have similar heights. As the number of throws in the average increases, the histogram becomes narrower, with its peak near 3.5, and takes the bell shape of the normal distribution.
 	:align: center
 
 As one sees from the above figures, the distribution from these averages quickly takes the shape of the so-called *normal distribution*. As :math:`M` increases, the y-axis starts to form a peak.  Try it yourself:
@@ -86,6 +87,7 @@ We frequently violate this assumption of independence in engineering application
 	In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot of raw materials for successive batches, the batch reactor may not have been cleaned properly between each run, and so on. It is very likely that two successive batches (:math:`k` and :math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are related. In the figure below, can you tell which sequence of values are independent?
 
 	.. image:: ../figures/univariate/simulate-independence.png
+		:alt: Three time-series plots of 100 batches, one below the other, labelled Sequence 1, Sequence 2 and Sequence 3, each with values between about 40 and 135 against the batch number. Sequence 1 moves in slow waves: each value lies close to the one before it. Sequence 2 jumps up and down with no visible pattern. Sequence 3 alternates: a high value is usually followed by a low value.
 		:align: center
 
 	Sequence 2 (sequence 1 is positively correlated, while sequence 3 is negatively correlated).
@@ -377,6 +379,7 @@ place of the 45 degree line.
 	fig.show()
 
 .. image:: ../figures/univariate/qqplot-basic-and-envelope.png
+	:alt: Two q-q plots of the same ten yield values, in percent, from about 69 to 95, against the theoretical quantile, from about -1.6 to 1.6. In the left plot, titled Basic q-q plot, in the original units, the ten points lie close to a straight reference line. The right plot, titled With a 95% confidence envelope, adds a dashed curve on each side of the line, and all ten points lie between the two curves.
 	:align: center
 	:scale: 100
 

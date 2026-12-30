@@ -10,6 +10,7 @@ Statistical tables for the normal- and t-distribution
 .. _univariate_statistical_tables:
 
 .. image:: ../figures/univariate/Statistical-tables/Statistical-tables.png
+	:alt: A page of statistical tables. The upper part, for the normal distribution, has two plots of the cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from 0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, 0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are 0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58.
 	:scale: 67
 	:width: 900
 	:align: center
