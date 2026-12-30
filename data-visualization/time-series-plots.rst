@@ -18,6 +18,7 @@ Here are some tips for effective time-series plots:
 	.. _visualization-bad-labels:
 
 	.. image:: ../figures/visualization/CPU-temperature_-_from_www_aw_org_on_26_Dec_2009.png
+		:alt: A screenshot of a plot titled "aq.org CPU temperature over time": the temperature, in degrees Celsius, on an axis from 35 to 60. Red plus markers show the actual values, which are whole degrees, and a thin green line shows the smoothed data. The temperature lies between about 50 and 56 degrees over the first five intervals of the time axis and then falls to between 44 and 50 degrees. All ten tick labels on the time axis read "Sat 00:00".
 		:align: center
 		:width: 750px
 		:scale: 76 %

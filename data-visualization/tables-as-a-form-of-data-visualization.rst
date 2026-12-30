@@ -13,7 +13,7 @@ A data table, or a spreadsheet, is an efficient format for comparative data anal
 This table compares monthly payments for buying or leasing various cars (categories). The first two columns are being compared; the other columns contain additional, secondary information.
 
 	.. figure:: ../figures/visualization/table-car-payments.png
-		:alt:	../figures/visualization/table-examples.numbers
+		:alt: A table that compares five cars, one in each row: Ford Fusion, Honda Civic, Mazda 3, Toyota Yaris and VW Golf. The first two columns of numbers are the monthly payment on a bank loan (552, 538, 506, 435 and 596) and the monthly lease payment (395, 424, 478, 490 and 550). A heavy vertical line separates them from three more columns: the minimum downpayment for a lease (0, 0, 1,000, 1,000 and 2,500), the total interest paid over 48 months (2,529, 2,466, 2,318, 1,992 and 2,730) and the monthly insurance payment (180, 236, 251, 198 and 244).
 		:align: center
 		:scale: 75
 		:width: 881px
@@ -21,7 +21,7 @@ This table compares monthly payments for buying or leasing various cars (categor
 The next table compares defect types (number of defects) for different product grades (categories).
 
 	.. image:: ../figures/visualization/table-defect-counts.png
-		:alt:	../figures/visualization/table-examples.numbers
+		:alt: A table of the number of defects for ten product grades, one grade in each row. The columns are the total defects and the five defect types, A to E. The rows are sorted by the total, from 131 defects for grade A4636 (37 of type A, 21 of B, 28 of C, none of D and 45 of E) to 39 defects for grade A2610. The last row gives the totals: 728 defects, of which 151 are of type A, 171 of type B, 162 of type C, 7 of type D and 237 of type E. A cell with no defects is left empty.
 		:align: left
 		:scale: 50
 
@@ -66,6 +66,7 @@ Three common pitfalls to avoid:
 	Tabular data should avoid vertical grid lines, except when the columns are so close that mistakes will be made. The human eye will use the visual white space between the numbers to create its own columns.
 
 	.. image:: ../figures/visualization/table-grid-comparison.png
+		:alt: The table of defects for ten product grades, shown twice, side by side. The left version separates the rows with faint horizontal lines and has no vertical lines between the columns of the defect types. The right version has a line around every cell and a heavy frame around the whole table.
 		:scale: 60
 		:width: 1036px
 
@@ -98,6 +99,7 @@ And the layout advocated by Tufte, called a :index:`slopegraph <pair: slopegraph
 or :index:`slope chart <pair: slope chart; visualization>`:
 
 	.. image:: ../figures/visualization/tables-recast-as-plots-both.png
+	   :alt: Two slopegraphs side by side, one titled Corrosion Resistance and one titled Surface roughness. In each, the names of the six products are written in a column for coating A on the left and again in a column for coating B on the right, at heights given by their values, and a straight line joins the two positions of each product. The lines are coloured by the first letter of the product name: K, P or S. For corrosion resistance the values run from 0.76 for S567 down to 0.22 for P271 with coating A, and from 0.51 for S567 down to 0.22 for K135 with coating B; the lines for S567 and S561 fall the most. For surface roughness the line for K136 falls from 86, the highest value with coating A, to 31, the lowest with coating B, and the line for P271 rises from 24 to 73. Some product names overlap where two values are close.
 	   :scale: 75
 
 A slopegraph suits paired values: two numbers for each item, here one for each coating. Note how the slopes carry the information about the effect of changing the coating type. The rearranged row ordering shows these changes as well. This idea is effective for two treatments but could be extended to three or four treatments by adding extra "columns". Only the extremes are numbered, but every point could be numbered if the values are also required by the readers.
