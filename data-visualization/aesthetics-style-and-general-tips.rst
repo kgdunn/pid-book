@@ -156,77 +156,60 @@ addition.
 
 .. _visualization_plots_of_later_chapters:
 
-.. list-table:: The plots of the later chapters: what each one is, the question it answers and
-	where the book teaches it.
+.. list-table:: The plots of the later chapters: what each one is and the question it answers. The
+	name of a plot is a link to where the book teaches it.
 	:header-rows: 1
-	:widths: 16 34 30 20
+	:widths: 24 42 34
 
 	*	- Plot
 		- What it is
 		- The question it answers
-		- Where
-	*	- Histogram
-		- Bars on a numeric axis that is divided into intervals: the height of a bar is the number
-		  of values in its interval
-		- How are the values of one variable distributed: their centre, their spread and their
-		  shape?
-		- :ref:`Histograms and probability distributions <univariate_histograms>`
-	*	- Normal probability (q-q) plot
+	*	- :ref:`Histogram <univariate_histograms>`
+		- Bars over the intervals of a numeric axis: the height of a bar is the number of values in
+		  its interval
+		- How are the values of one variable distributed?
+	*	- :ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`
 		- A scatter plot of the sorted values against the quantiles of the normal distribution
-		- Can these values be taken as normally distributed?
-		- :ref:`Checking for normality <univariate_check_for_normality_qqplot>`
-	*	- Shewhart chart
+		- Can the values be taken as normally distributed?
+	*	- :ref:`Shewhart chart <monitoring_shewhart_chart>`
 		- A time-series plot with a line at the target, an upper limit and a lower limit
 		- Does the variable remain on target and within its limits?
-		- :ref:`Shewhart charts <monitoring_shewhart_chart>`
-	*	- CUSUM chart and EWMA chart
-		- A time-series plot of a running summary of the samples: a cumulative sum of the
-		  deviations from the target, or a weighted moving average
+	*	- :ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`
+		- A time-series plot of a running summary of the samples: a cumulative sum of the deviations
+		  from the target, or a weighted moving average
 		- Has the average moved away from the target by a small amount?
-		- :ref:`CUSUM charts <monitoring_CUSUM_charts>` and :ref:`EWMA charts <monitoring_EWMA>`
-	*	- Residual plots
+	*	- :ref:`Residual plots <LS-investigating-an-existing-linear-model>`
 		- A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each
 		  observation that the model does not predict
-		- Do the residuals show a pattern, so that an assumption of the least squares model does
+		- Is a pattern left in the residuals, so that an assumption of the least squares model does
 		  not hold?
-		- :ref:`Investigating an existing linear model <LS-investigating-an-existing-linear-model>`
-	*	- Interaction plot
+	*	- :ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`
 		- A line plot of the response against one factor, with one line for each level of a second
 		  factor
 		- Does the effect of one factor depend on the level of the other factor?
-		- :ref:`Using two levels for two or more factors
-		  <DOE-fig-interaction-plot-with-interaction>`
-	*	- Pareto plot
-		- A bar plot of the absolute values of the model's coefficients, sorted from the largest
-		  to the smallest
+	*	- :ref:`Pareto plot <DOE-Pareto-plot>`
+		- A bar plot of the absolute values of the model's coefficients, sorted from the largest to
+		  the smallest
 		- Which factors and interactions have the largest effects?
-		- :ref:`Pareto plot <DOE-Pareto-plot>`
-	*	- Contour plot
+	*	- :ref:`Contour plot <DOE-RSM-contour-plot>`
 		- Two factors on the axes, with lines that join the settings of equal predicted response
 		- In which direction does the response improve, and where is its optimum?
-		- :ref:`Response surface methods <DOE-RSM-contour-plot>`
-	*	- Score plot
-		- A scatter plot of two scores. A score is one number that summarizes all the variables
-		  of an observation.
+	*	- :ref:`Score plot <LVM_interpreting_scores>`
+		- A scatter plot of two scores; a score is one number that summarizes all the variables of
+		  an observation
 		- Which observations are similar, which form clusters and which are unusual?
-		- :ref:`Interpreting score plots <LVM_interpreting_scores>`
-	*	- Loading plot
-		- A scatter plot or a bar plot of the loadings. A loading is the weight of one variable in
-		  a score.
-		- Which variables are correlated, and which variables have the largest weights in each
-		  score?
-		- :ref:`Interpreting loading plots <LVM_interpreting_loadings>`
-	*	- SPE plot
-		- A time-series plot, with a limit, of the squared prediction error (SPE): a measure of
-		  how far each observation is from the model
+	*	- :ref:`Loading plot <LVM_interpreting_loadings>`
+		- A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a
+		  score
+		- Which variables are correlated, and which have the largest weights in a score?
+	*	- :ref:`SPE plot <LVM-interpreting-SPE-residuals>`
+		- A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how
+		  far each observation is from the model
 		- Which observations does the model not describe?
-		- :ref:`Squared prediction error <LVM-interpreting-SPE-residuals>`
-	*	- Contribution plot
+	*	- :ref:`Contribution plot <LVM_contribution_plots>`
 		- A bar plot with one bar for each variable
 		- Which variables make this observation unusual?
-		- :ref:`Contribution plots <LVM_contribution_plots>`
-	*	- Batch trajectories
-		- A time-series plot of one tag with one line for each batch, as in the :ref:`batch figure
-		  of this chapter <visualization-batch-panels-in-context>`
+	*	- :ref:`Batch trajectories <APPS_batch_case_dupont>`
+		- A time-series plot of one tag with one line for each batch, as in the
+		  :ref:`batch figure of this chapter <visualization-batch-panels-in-context>`
 		- In which tag, and at what time, does a batch differ from the other batches?
-		- :ref:`A batch case study <APPS_batch_case_dupont>`
