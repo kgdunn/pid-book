@@ -104,10 +104,10 @@ Here are some tips for effective time-series plots:
 		:width: 900px
 		:align: center
 
-	The version below, with parallel axes, is greatly improved. The results are clearer to
-	interpret: variables "Type A" and "Type B" move up and down together, while variable "Type C"
-	moves in the opposite direction. Note how the
-	*y*-axis for "Type C" is rescaled to start from its minimum value, rather than a value of zero.
+	For these three trajectories the version below, with parallel axes, is clearer to interpret:
+	variables "Type A" and "Type B" move up and down together, while variable "Type C" moves in the
+	opposite direction. Note how the *y*-axis for "Type C" is rescaled to start from its minimum
+	value, rather than a value of zero.
 
 	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Tight
 	limits fill each panel with whatever variation its trajectory has, small or large, so the tick
