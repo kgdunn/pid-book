@@ -273,13 +273,29 @@ Exercises
 		:scale: 30
 		:align: center
 
+	#.	Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What does
+		each step find?
 	#.	What type of plot is shown here?
 	#.	Describe the two phenomena displayed.
 	#.	Which plot type asks you to draw a cause and effect relationship between two variables?
-	#.	Use rough values from the given plot to construct an approximate example of the plot you proposed in part 3.
-	#.	What advantage is there to the plot given here, over the type in your answer to part 3?
+	#.	Use rough values from the given plot to construct an approximate example of the plot you proposed in part 4.
+	#.	What advantage is there to the plot given here, over the type in your answer to part 4?
 
 .. admonition:: Solution
+
+	#.	The six steps find the following.
+
+		*	*Title and caption*: the plot is for Colombia, and its sources are named below it. The title,
+			"Talked down", gives the conclusion that the plot's author wants the reader to draw.
+		*	*Axes*: the years 1996 to 2008 on the horizontal axis, and two vertical axes with different
+			units: kidnappings per 100,000 residents on the left, and mobile-phone antennae in thousands on
+			the right. Both vertical axes run from 0 to 10.
+		*	*Legend and notes*: the plot has no legend. Each line has the colour of the label of its axis.
+		*	*Pattern*: one line falls while the other rises. Part 3 describes both.
+		*	*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in
+			2002, and the line of the antennae ends one year before the line of the kidnappings.
+		*	*Data or drawing*: the two lines cross between 2003 and 2004. The crossing comes from the two
+			scales and not from the data, as the comment below explains.
 
 	#.	A time-series plot.
 
