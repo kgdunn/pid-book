@@ -60,7 +60,9 @@ You will see this in industrial settings as well. The next time you go into an i
 
 .. note::
 
-	Assume that if you can understand the plot, so will your audience.
+	Assume that if you can understand the plot, so will your audience, provided the plot tells them
+	what you already know: the quantity and the unit on each axis, and what each marker stands for
+	(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`).
 
 
 Further improvements can be made to your scatter plots. For example, extend the frames only as far as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where appropriate:
