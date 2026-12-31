@@ -104,7 +104,7 @@ Exercises
 	Minor problems are:
 
 	- The colour scheme is poor: four different shades of blue are used (two background shades, and two of the time-based parameters)
-	- The use of stacked bar plots is almost always problematic: the reader cannot tell whether the bars show cumulative or incremental amounts, unless they know the subject matter or read the accompanying text.
+	- The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental amounts, unless they know the subject matter or read the accompanying text, and judges every segment that does not start at the zero line :ref:`by its length <visualization_ranking_of_judgements>`.
 
 
 .. admonition:: Question
@@ -303,7 +303,7 @@ Exercises
 
 	**Comment**:
 
-	The general negative correlation in the scatter plot, and the trends observed in the time-series plots ask you to infer a relationship between the two trajectories. In this case the plot's author would like you to infer that increased cellphone penetration in the population has been (partly) responsible for the reduction in kidnappings.
+	The general negative correlation in the scatter plot, and the trends observed in the time-series plots ask you to infer a relationship between the two trajectories. In this case the plot's author would like you to infer that increased cellphone penetration in the population has been (partly) responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes with different units, so the year in which the lines cross, and how closely one line mirrors the other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second axis <visualization-second-axis>`).
 
 	This relationship may, or may not be, causal in nature. The most reliable way to ascertain causality would be to do an experiment: in this case, you would remove cellphone antennae and see if kidnappings increased again. This example outlines the problem with trends and data observed from society - without an experiment we cannot be confident the phenomena are causal:
 
@@ -618,10 +618,106 @@ Exercises
 		# Bubble plot       A 42%  A 34%  A 78%
 
 	For each chart, take the difference between your percentage and the true one, and ignore its
-	sign. Then average the three differences in each row. Cleveland and McGill ordered these
-	judgements from most to least accurate: position on a common scale, then length and angle,
-	then area. Compare the order of your four averages with theirs. With only three charts in a
-	row, your order can differ from theirs.
+	sign. Then average the three differences in each row. Cleveland and McGill
+	:ref:`ordered these judgements <visualization_ranking_of_judgements>` from most to least
+	accurate: position on a common scale, then length and angle, then area. Compare the order of
+	your four averages with theirs. With only three charts in a row, your order can differ from
+	theirs.
+
+
+.. _visualization_third_variable_exercise:
+
+.. admonition:: Question
+
+	The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a
+	bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the
+	impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch.
+
+	#.	Draw the yield against the temperature. What does the plot say about the temperature?
+	#.	Show the baffles in the same plot, by the colour and the shape of the marker. What changes in
+		your answer?
+
+.. admonition:: Solution
+
+	.. code-block:: python
+
+		bio = pd.read_csv("https://openmv.net/file/bioreactor-yields.csv")
+		px.scatter(bio, x="temperature", y="yield").show()
+		px.scatter(bio, x="temperature", y="yield", color="baffles", symbol="baffles").show()
+
+		# The temperatures at which runs were made both with and without baffles.
+		both = bio[bio["temperature"].between(78, 92)]
+		for baffles, runs in both.groupby("baffles"):
+		    print(f"baffles {baffles}: {len(runs)} runs, mean yield {runs['yield'].mean():.1f}")
+		# baffles No: 3 runs, mean yield 53.0
+		# baffles Yes: 6 runs, mean yield 38.2
+
+	.. figure:: ../figures/visualization/scatter-third-variable.png
+		:source: visualization/scatter-third-variable.py
+		:alt: Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right plot the runs without baffles are blue circles and the runs with baffles are orange squares: the squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the circles in that range.
+		:width: 800px
+		:align: center
+
+		The same 14 runs with one marker (left), and with the marker showing the baffles (right). The
+		runs with baffles were made at the higher temperatures and have the lower yields.
+
+	#.	The yield falls as the temperature rises, so the plot suggests running at a lower temperature.
+	#.	The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is
+		38.2%, against 53.0% for the runs without baffles. The fall in the first plot therefore comes
+		from two things that changed together, the temperature and the baffles, and a scatter plot
+		cannot separate them: the baffles act here as the :ref:`lurking variable
+		<visualization_scatter_plots>` of the first plot. The speed of the impeller also changes from
+		run to run and is on neither plot. A :ref:`model with an indicator variable
+		<LS-dummy-variables>` estimates the two effects from these runs.
+
+
+.. _visualization_batch_exercise:
+
+.. admonition:: Question
+
+	The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the
+	polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other
+	batches did, except for about ten samples.
+
+	#.	Use the ``panels`` function of that example to draw batch 49 in front of the other batches.
+		At which samples does batch 49 leave the other batches, and in which tags?
+	#.	Which parts of your answer could you not give from a plot of batch 49 on its own?
+
+.. admonition:: Solution
+
+	.. code-block:: python
+
+		# The samples at which batch 49 lies outside the range of the other 54 batches, per tag.
+		batch_49 = polymer[polymer["batch_id"] == 49].set_index("time")[tags]
+		others = polymer[polymer["batch_id"] != 49].groupby("time")[tags]
+		outside = (batch_49 > others.max()) | (batch_49 < others.min())
+		in_band = outside.loc[57:66].sum()
+		print(f"{outside.sum().sum()} values outside, {in_band.sum()} of them in samples 57 to 66")
+		# 56 values outside, 47 of them in samples 57 to 66
+		print(in_band[in_band >= 5].to_dict())
+		# {'TempH-1': 10, 'TempC-1': 7, 'Press-2': 8, 'Press-3': 7, 'Flow-2': 9}
+
+		fig = panels(polymer, highlight=49)
+		fig.add_vrect(x0=57, x1=66, fillcolor="#D55E00", opacity=0.2, line_width=0)
+		fig.show()
+
+	.. figure:: ../figures/visualization/batch-trajectories-panels-batch-49.png
+		:source: visualization/batch-trajectories.py
+		:alt: Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside the shaded samples it runs inside the grey lines.
+		:width: 900px
+		:align: center
+
+		Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples
+		batch 49 starts to fall before the other batches in five of the tags.
+
+	#.	Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time:
+		``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts
+		to fall at sample 57, about five samples before the other batches, and falls more slowly.
+	#.	A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall
+		came early needs the other batches behind it, and that five tags moved at the same samples
+		needs the panels on one time axis. The
+		:ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to this batch. It numbers the
+		samples from 0, so samples 57 to 66 here are samples 56 to 65 there.
 
 
 .. admonition:: Question

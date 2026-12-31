@@ -31,9 +31,25 @@ This source code generates similar, but not identical, figures to those shown he
 .. literalinclude:: /data-visualization/gists/scatter-plot-example.py
 	:language: python
 
+When you read a scatter plot, look for:
+
+-	the direction of the association: whether the points rise or fall together;
+-	its shape and strength: a line or a curve, and how closely the points follow it;
+-	the spread of the points: whether it stays the same along the horizontal axis;
+-	groups: clusters of points with space between them;
+-	points that lie far from a group or from the trend;
+-	a third variable, when the colour or the size of a marker shows one: whether it changes along
+	the trend or from one group to the next.
+
+Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and
+for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>`
+for a curve and for a spread that changes.
+
 Strive for graphical excellence by doing the following:
 
-- Make each axis as tight as possible.
+- Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data
+  have, small or large, so the tick labels are what show the size of the variation (see the
+  :ref:`tips on axes and frames <visualization_axes_and_frames>`).
 - Avoid heavy grid lines.
 - Use the least amount of ink.
 - Do not distort the axes.
@@ -61,7 +77,10 @@ You can add box plots and histograms to the side of the axes to aid interpretati
 		:width: 900px
 		:alt: A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are drawn along the top and along the right side of the scatter plot.
 
-Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; scatter plot>`, and add a fourth variable with the use of colour:
+Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; scatter plot>`, and add a fourth variable with the use of colour.
+A reader judges the area of a marker :ref:`less accurately than its position
+<visualization_ranking_of_judgements>`, so the two axes carry the variables that are read most
+accurately:
 
     .. _reference_to_use_of_colour:
 
@@ -74,11 +93,13 @@ Add a third variable to the plot by adjusting the :index:`marker size <single: m
 
     This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org <https://yint.org/gapminder-example>`_), shows data until 2007 for:
 
-		1. income per person (*x*-axis);
-		2. against fertility (*y*-axis);
+		1. income per person (*x*-axis, logarithmic);
+		2. against fertility, in children per woman (*y*-axis, logarithmic);
 		3. the size of each data point is proportional to the country's population;
 		4. the marker colour shows life expectancy at birth (years);
 		5. and the GapMinder website allows you to "play" the graph over time, effectively adding a fifth dimension to the 2D plot.
+
+		On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how the numbers along it progress.
 
 		So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such as a virtual-reality display, using the third spatial dimension to show another variable from the data set.
 

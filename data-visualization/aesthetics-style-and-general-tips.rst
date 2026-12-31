@@ -3,6 +3,8 @@ Topics of aesthetics and style
 
 We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see :index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text where discussed).
 
+.. _visualization_axes_and_frames:
+
 Axes and frames
 ---------------------
 
@@ -13,13 +15,56 @@ Axes and frames
 Frames are the basic containers that surround the data and give context to our numbers. Here are some tips:
 
 #.	Use round numbers for the axis limits and tick marks.
-#.	Generally, tighten the axes as much as possible. Two exceptions: bar plots, where the value
-	axis must include zero, and comparison plots, described next.
+#.	Generally, tighten the axes as much as possible, so that the space of the plot is used to show
+	the data. A tight axis fills that space with whatever variation the data have, small or large,
+	so the tick labels are what show the size of the variation. Two exceptions: bar plots, where
+	the value axis must include zero, and comparison plots, described next.
 #.	When showing comparison plots in which the reader compares magnitudes between panels, all axes
-	must have the same minima and maxima.
+	must have the same minima and maxima: the reader then :ref:`compares positions on identical
+	scales <visualization_ranking_of_judgements>`. The :ref:`figure below
+	<visualization-axis-limits-own-and-shared>` shows two panels with their own limits and with the
+	same limits.
 #.	Label every axis with its quantity and its unit, for example "Room temperature [K]".
 
-.. TODO: give an example of a bad visualization here that has unequal axes for comparison
+The code below draws two pressures of batch 54 of the :ref:`polymerization reactor
+<visualization-batch-panels>` twice: first each panel has its own limits, then both panels have
+the same limits.
+
+.. code-block:: python
+
+	# Two pressures of batch 54, drawn twice: each panel with its own limits, then both
+	# panels with the same limits.
+	pressures = ["Press-1", "Press-2"]
+	batch_54 = polymer[polymer["batch_id"] == 54]
+	for same_limits in (False, True):
+	    fig = make_subplots(rows=1, cols=2, shared_yaxes=same_limits)
+	    for col, tag in enumerate(pressures, start=1):
+	        fig.add_scatter(x=batch_54["time"], y=batch_54[tag], mode="lines",
+	                        line_color="#D55E00", row=1, col=col)
+	        fig.update_xaxes(title_text="Sample", row=1, col=col)
+	        fig.update_yaxes(title_text=f"{tag} [scaled]", row=1, col=col)
+	    fig.update_layout(showlegend=False, height=350)
+	    fig.show()
+
+	# How far each pressure moves during the batch.
+	for tag in pressures:
+	    print(f"{tag}: from {batch_54[tag].min():.2f} to {batch_54[tag].max():.2f}")
+	# Press-1: from 0.05 to 0.98
+	# Press-2: from 0.83 to 1.00
+
+.. _visualization-axis-limits-own-and-shared:
+
+.. figure:: ../figures/visualization/axis-limits-own-and-shared.png
+	:source: visualization/axis-limits-own-and-shared.py
+	:alt: Four panels in two rows, each a line against the sample number, from 1 to 100, for batch 54. In the top row the panel of Press-1 has an axis from about 0 to 1 and the panel of Press-2 an axis from about 0.83 to 1.00: both lines fill the height of their panels. In the bottom row both panels have an axis from about 0 to 1: the line of Press-1 is unchanged, and the line of Press-2 is nearly flat near the top of its panel.
+	:width: 900px
+	:align: center
+
+	Two pressures of batch 54. In the top row each panel has its own limits: both trajectories
+	fill the height of their panels, and only the tick labels show that ``Press-2`` moves over
+	a much smaller range than ``Press-1``. In the bottom row both panels have the same limits,
+	so the heights of the two trajectories can be compared. The top row shows the shape and the
+	timing of each trajectory; the bottom row shows how far each one moves.
 
 .. _visualization_colour:
 

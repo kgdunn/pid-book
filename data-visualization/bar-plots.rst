@@ -23,7 +23,13 @@ Here is some advice for bar plots:
 		:alt: Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, 104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, which shows the change from each quarter to the next.
 		:align: center
 
-	Use this Python code to draw the figures:
+		The same eight quarterly profits as bars and as a line. The bars start at zero, so their
+		heights are in proportion to the profits: the bar of the lowest profit, 63, is about half
+		as tall as the bar of the highest, 132. The axis of the line starts at 60, so the changes
+		from quarter to quarter fill the panel, and the lowest profit lies near the bottom of it.
+
+	Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits
+	the axis of the line to the values, as in the figure:
 
 	.. literalinclude:: /data-visualization/gists/quarterly-profit-barplots.py
 		:language: python
@@ -101,9 +107,11 @@ Here is some advice for bar plots:
 		:align: center
 		:width: 495px
 
-.. COMMENTS
-  Stack bar plots are OK, they show breakdowns quite nicely, even though one has to read the accompanying text carefully to make sure the break down is what you think it is. Never underestimate the audience's intelligence.
-  - My preference is to avoid stacked bar plots. I'm never sure, until I read the text carefully, or the plot annotations, whether the bars represent a cumulative amount or an incremental amount. Is the blue region showing 25% or 15%?
+-	A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides
+	into parts. Only the lowest segment starts at the axis, so the reader judges every other segment
+	by its length, which is :ref:`less accurate than a position on a common scale
+	<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment
+	shows its own amount or the running total.
 
 -	When each category has two values, such as before and after a change, the bars can be drawn
 	side by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A
@@ -120,7 +128,8 @@ Here is some advice for bar plots:
 -	Start the value axis at zero: the reader judges each category by the length of its bar, so bars
 	that start at a nonzero value distort the comparison. For values that lie far from zero, a
 	:ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at
-	zero.
+	zero: the reader of a dot plot judges positions on a common scale, the
+	:ref:`most accurate of the judgements <visualization_ranking_of_judgements>`.
 
 ..
   Exception to starting at zero: todo Few, p 189 (ranges)
