@@ -760,6 +760,8 @@ Exercises
 
 	Later on we will learn about :ref:`multivariate monitoring methods <LVM_monitoring>`.
 
+.. _monitoring_gas_furnace_question:
+
 .. admonition:: Question
 
 	.. Advanced question
@@ -803,7 +805,7 @@ Exercises
 
 		A larger subgroup of consecutive values does not fix the problem. The limits use :math:`\overline{S}/(a_n\sqrt{n})`, which assumes the values inside a subgroup are independent; for autocorrelated data the standard deviation inside a subgroup understates :math:`\sigma`, so the limits are too narrow at any subgroup size. With subgroups of size 17 the Shewhart chart still shows frequent violations, though fewer than before.
 
-		An EWMA chart with its usual limits does not fix it either: those limits are found from the assumption that the subgroup means (or raw data, if subgroup size is 1), are independent. What does take the :index:`autocorrelation` into account is to monitor the one-step-ahead prediction errors, and the EWMA can supply that prediction.
+		An EWMA chart with its usual limits does not fix it either: those limits are found from the assumption that the subgroup means (or raw data, if subgroup size is 1), are independent. What does take the :index:`autocorrelation` into account is to monitor the one-step-ahead prediction errors, and the EWMA can supply that prediction: see the section on :ref:`autocorrelated data <monitoring_autocorrelated_data>`.
 
 		So we are finally left with the conclusion that perhaps these data really are not from in control operation, or, if they are, we must manually adjust the limits to be wider.
 
