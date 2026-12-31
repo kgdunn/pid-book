@@ -266,12 +266,12 @@ Exercises
 
 .. admonition:: Question
 
-	.. See the higher resolution PNG file version also
-
-	.. image:: ../figures/visualization/kidnappings-question.png
-		:alt: A plot from The Economist of 17 December 2009, titled "Talked down", for Colombia. Two lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from 0 to 10. The kidnappings per 100,000 residents, on the left axis, rise from 4 in 1996 to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the right axis, stay below 1 until 2002 and rise to about 7 in 2007. The sources named are CEDE, the Ministry of Communications, the National Police and Dane.
-		:scale: 30
+	.. figure:: ../figures/visualization/kidnappings-two-axes.png
+		:alt: A plot titled "Talked down", for Colombia, redrawn from The Economist of 17 December 2009. Two lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from 0 to 10. The kidnappings per 100,000 residents, on the left axis and in blue, rise from 4 in 1996 to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the right axis and in orange, stay below 1 until 2002 and rise to about 7 in 2007. Each axis is named in the colour of its line, and there is no legend. The sources named are CEDE, the Ministry of Communications, the National Police and Dane.
+		:width: 450px
 		:align: center
+
+		Redrawn from *The Economist*, 17 December 2009.
 
 	#.	Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What does
 		each step find?
@@ -294,7 +294,7 @@ Exercises
 		*	*Pattern*: one line falls while the other rises. Part 3 describes both.
 		*	*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in
 			2002, and the line of the antennae ends one year before the line of the kidnappings.
-		*	*Data or drawing*: the two lines cross between 2003 and 2004. The crossing comes from the two
+		*	*Data or drawing*: the two lines cross in 2004. The crossing comes from the two
 			scales and not from the data, as the comment below explains.
 
 	#.	A time-series plot.
