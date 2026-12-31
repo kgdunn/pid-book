@@ -44,11 +44,15 @@ Here are some tips for effective time-series plots:
 	axis, or divide each trajectory by its own first value, so that both start at 1 and share one
 	axis.
 
-	When plotting three or more trajectories that are in the same numeric range, it is better to use
-	several :index:`parallel axes <pair: parallel axes; visualization>`: one panel for each
-	trajectory, stacked on a shared time axis. The panels keep one time scale, so the reader
-	compares when the trajectories change by :ref:`position on a common scale
-	<visualization_ranking_of_judgements>`.
+	When plotting three or more trajectories that are in the same numeric range, there are two
+	layouts, and what the reader must compare decides between them. On one pair of axes the
+	trajectories share the vertical scale, so the reader compares their levels: which one is higher,
+	and where they cross. With several :index:`parallel axes <pair: parallel axes; visualization>`
+	(one panel for each trajectory, stacked on a shared time axis) no trajectory hides another, so
+	the reader sees the shape of each one. The panels keep one time scale, so the reader compares
+	when the trajectories change by :ref:`position on a common scale
+	<visualization_ranking_of_judgements>`. On one pair of axes, three or more trajectories can cross
+	so often that neither comparison is easy.
 
 	.. _visualization-cluttered-trajectories:
 
@@ -100,10 +104,10 @@ Here are some tips for effective time-series plots:
 		:width: 900px
 		:align: center
 
-	The version below, with parallel axes, is greatly improved. The results are clearer to
-	interpret: variables "Type A" and "Type B" move up and down together, while variable "Type C"
-	moves in the opposite direction. Note how the
-	*y*-axis for "Type C" is rescaled to start from its minimum value, rather than a value of zero.
+	For these three trajectories the version below, with parallel axes, is clearer to interpret:
+	variables "Type A" and "Type B" move up and down together, while variable "Type C" moves in the
+	opposite direction. Note how the *y*-axis for "Type C" is rescaled to start from its minimum
+	value, rather than a value of zero.
 
 	Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Tight
 	limits fill each panel with whatever variation its trajectory has, small or large, so the tick
@@ -133,7 +137,10 @@ Here are some tips for effective time-series plots:
 		:width: 900px
 		:align: center
 
--	Using the same data as in the previous tip, a much improved visualization technique is to use sparklines to represent the sequence of data.
+-	Using the same data as in the previous tip, sparklines show the shape and the timing of each
+	sequence in a small space. A sparkline has no axis, so a value can be read only where it is
+	printed beside the line, and each sparkline has its own vertical range, so heights cannot be
+	compared between sparklines.
 
 	.. code-block:: python
 
