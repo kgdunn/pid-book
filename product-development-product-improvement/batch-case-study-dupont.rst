@@ -669,7 +669,7 @@ residuals, so it is itself estimated from 40 numbers.
 	      .agg(["min", "max"]).tolist(),
 	      "batch 49", round(float(outside.loc[49, "SPE"] / spe_limit), 1),
 	      "batches 50 to 55 over", int((outside.loc[50:55, "SPE"] / spe_limit).min()))
-	# left out, SPE over the limit: second group [2.8, 4.5] batch 49 5.0
+	# left out, SPE over the limit: second group [2.8, 4.5] batch 49 5.1
 	# batches 50 to 55 over 128
 
 .. figure:: ../figures/batch/batch-case-dupont-model-c.png
