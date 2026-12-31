@@ -687,6 +687,80 @@ Exercises
 		<LS-dummy-variables>` estimates the two effects from these runs.
 
 
+.. _visualization_spectral_exercise:
+
+.. admonition:: Question
+
+	The `tablet spectra <https://openmv.net/info/tablet-spectra>`_ data set holds the spectra of 460
+	pharmaceutical tablets. Each spectrum is the absorbance at 650 wavelengths, from 600 to 1898 nm.
+
+	#.	Show all :math:`460 \times 650` values in one display. What does the display show?
+	#.	The differences between the tablets use a small part of that display. Change the display so
+		that they fill the vertical axis. What does it show that the first display does not?
+
+.. admonition:: Solution
+
+	.. code-block:: python
+
+		spectra = pd.read_csv("https://openmv.net/file/tablet-spectra.csv", header=None, index_col=0)
+		spectra.columns = range(600, 1900, 2)  # the wavelengths [nm]
+		print(spectra.shape)
+		# (460, 650)
+
+
+		def overlay(rows, y_title):
+		    """Every row of `rows` as a line against the wavelength, in one trace. A missing value
+		    after each row ends its line, so that no line joins one tablet to the next."""
+		    x = np.tile(np.append(rows.columns, np.nan), len(rows))
+		    y = np.column_stack([rows, np.full(len(rows), np.nan)]).ravel()
+		    # A transparent line: the display is darker where many spectra lie.
+		    faint = {"color": "rgba(0, 0, 0, 0.1)", "width": 1}
+		    fig = go.Figure(go.Scatter(x=x, y=y, mode="lines", line=faint))
+		    return fig.update_layout(xaxis_title="Wavelength [nm]", yaxis_title=y_title)
+
+
+		overlay(spectra, "Absorbance").show()
+
+		# The width that holds the middle 90% of the tablets at a typical wavelength, as a
+		# fraction of the range of the mean spectrum.
+		mean = spectra.mean()
+		between = (spectra.quantile(0.95) - spectra.quantile(0.05)).median()
+		print(f"{between / (mean.max() - mean.min()):.2f}")
+		# 0.20
+
+		centred = spectra - mean
+		fig = overlay(centred, "Absorbance minus the mean")
+		fig.add_vrect(x0=1450, x1=1650, fillcolor="#D55E00", opacity=0.2, line_width=0)
+		fig.show()
+
+		# The tablets that lie more than 0.3 above the mean, on average over the shaded wavelengths.
+		above = centred.loc[:, 1450:1650].mean(axis=1) > 0.3
+		print(f"{above.sum()} of {len(spectra)} tablets")
+		# 46 of 460 tablets
+
+	.. figure:: ../figures/visualization/spectra-overlay.png
+		:source: visualization/spectra-overlay.py
+		:alt: Two panels on one wavelength axis, from 600 to 1900 nanometres, each with one thin line for each of the 460 tablets. Top panel: the absorbance, between about 2.4 and 6.6. All the lines follow one shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they turn jagged above 1800 nanometres. Bottom panel: the same spectra minus the mean spectrum. Most lines lie within 0.5 of zero. A group of lines lies between about 0.3 and 1.0 above zero from 1100 to 1700 nanometres, and a label reads 46 tablets lie above the others. The wavelengths from 1450 to 1650 nanometres are shaded.
+		:width: 800px
+		:align: center
+
+		Every spectrum as a line (top), and the same spectra minus the mean spectrum (bottom). The top
+		panel shows the shape that the tablets share. The bottom panel shows how the tablets differ, and
+		a second group of tablets stands apart from the others.
+
+	#.	One line for each tablet, drawn against the wavelength, shows every value. The lines are
+		transparent, so the display is darker where many spectra lie. It shows what the tablets share:
+		the same peaks at the same wavelengths, and noise above about 1800 nm, where the lines are
+		jagged. That shared shape uses most of the vertical axis: at a typical wavelength the middle
+		90% of the tablets span 0.20 of the range of the mean spectrum.
+	#.	Subtract the mean spectrum from every spectrum, so that the vertical axis shows only how each
+		tablet differs from the mean. A second group then stands apart: 46 tablets lie above the
+		others from about 1100 to 1700 nm. The first display draws them as a faint band above the
+		main one. A group like this is worth explaining before a model is fitted to the spectra. The
+		:ref:`PCA example on these spectra <lvm_spectral_data_example>` starts with the same
+		subtraction, when it centres the data.
+
+
 .. _visualization_batch_exercise:
 
 .. admonition:: Question

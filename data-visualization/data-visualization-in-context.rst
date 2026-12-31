@@ -1,5 +1,3 @@
-.. todo:: spectral data question
-
 .. index:: data visualization, quantitative plots
 
 Data visualization in context
