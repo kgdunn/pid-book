@@ -30,6 +30,12 @@ export const slider = (id, name, { min, max, step, value }) => `
   <label class="pid-tool__slider"><span>${name}</span><output for="${id}"></output>
     <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
 
+/** A slider that stops at named places only, with a notch and a name for each. Its value is the number of the place. */
+export const notches = (id, name, places, value) => `
+  <label class="pid-tool__slider notched"><span>${name}</span><output for="${id}"></output>
+    <input type="range" id="${id}" min="0" max="${places.length - 1}" step="1" value="${value}">
+    <span class="pid-tool__notches" aria-hidden="true">${places.map((p) => `<i>${p}</i>`).join("")}</span></label>`;
+
 /** The arrow keys on a canvas: move(dx, dy) in steps, up being +1; turn(-1 or 1) for Page Up and Page Down. */
 export function arrows(canvas, move, turn = null) {
   canvas.addEventListener("keydown", (event) => {

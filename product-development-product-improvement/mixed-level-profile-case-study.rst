@@ -1907,8 +1907,9 @@ shape:
 
     from scipy.optimize import minimize
 
-    # an inverted point is a new row, so it is held below the limit for new rows
-    t2_lim, spe_lim = pls_full.hotellings_t2_limit(judged_rows="new"), pls_full.spe_limit()
+    # an inverted point is a new row, so it is held below the limits for new rows
+    t2_lim = pls_full.hotellings_t2_limit(judged_rows="new")
+    spe_lim = pls_full.spe_limit(judged_rows="new")
 
     def t2_spe(compound, coded):  # 3-component diagnostics of an inverted point
         d = pls_full.diagnose(encode(compound, *coded))
@@ -1927,13 +1928,13 @@ shape:
         rmse = np.sqrt(np.mean((true_curve(c, settings)[1:] - goal_curve[1:]) ** 2))
         print(c, round(float(rmse), 3))
         # B 0.015
-        # C 0.06
-        # D 0.088
-        # E 0.098
+        # C 0.061
+        # D 0.091
+        # E 0.099
         # F 0.041
 
 Each relaxed solution lands at or above its candidate's best attainable match (B at 0.015 and D at
-0.088, against best matches of 0.015 and 0.083). For compounds C, D, E and F the SPE rises to the 6.2
+0.091, against best matches of 0.015 and 0.083). For compounds C, D, E and F the SPE rises to the 7.2
 limit and the settings leave the studied ranges; compound B's solution stays inside both limits and
 inside the studied ranges. Pinning the two hard-to-change factors, temperature and co-solvent, at the
 centre and re-optimizing over concentration and pH alone also leaves every candidate at or above its

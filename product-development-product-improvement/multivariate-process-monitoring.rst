@@ -497,8 +497,8 @@ read out two diagnostics:
   as a distance from the plane, and its ``spe_limit`` is on the same scale.
 
 ``PCA.diagnose`` returns both, alongside the per-subgroup scores. The
-phase-2 subgroups are new rows to the model, so their :math:`T^2` limit is
-the wider one for new observations, ``judged_rows="new"``:
+phase-2 subgroups are new rows to the model, so their :math:`T^2` and SPE
+limits are the wider ones for new observations, ``judged_rows="new"``:
 
 .. code-block:: python
 
@@ -506,9 +506,10 @@ the wider one for new observations, ``judged_rows="new"``:
 	t2 = result.cumulative_hotellings_t2.iloc[:, -1]
 	spe = result.spe
 	t2_lim = float(model.hotellings_t2_limit(conf_level=0.95, judged_rows="new"))
-	spe_lim = float(model.spe_limit(conf_level=0.95))
+	spe_lim = float(model.spe_limit(conf_level=0.95, judged_rows="new"))
 	print(f"95% T^2 limit: {t2_lim:.2f}")
 	print(f"95% SPE limit: {spe_lim:.2f}")
+	# 95% SPE limit: 2.33
 
 	flagged_t2 = t2[t2 > t2_lim]
 	flagged_spe = spe[spe > spe_lim]
@@ -518,20 +519,21 @@ the wider one for new observations, ``judged_rows="new"``:
 	print(f"first SPE alarm at phase-2 subgroup {first_spe}")
 	print(f"phase-2 subgroups above the limit: T^2 {len(flagged_t2)}, SPE {len(flagged_spe)}, "
 	      f"of {len(t2)}")
-	# phase-2 subgroups above the limit: T^2 176, SPE 170, of 180
+	# phase-2 subgroups above the limit: T^2 176, SPE 168, of 180
 
-	# The phase-1 subgroups are the rows the model was fitted to, so their T^2 is
-	# judged by the limit for fitted rows
+	# The phase-1 subgroups are the rows the model was fitted to, so their T^2 and
+	# SPE are judged by the limits for fitted rows
 	t2_lim_fitted = float(model.hotellings_t2_limit(conf_level=0.95, judged_rows="fitted"))
+	spe_lim_fitted = float(model.spe_limit(conf_level=0.95, judged_rows="fitted"))
 	fitted = model.diagnose(scaler.transform(p1_sub))
 	t2_p1 = fitted.cumulative_hotellings_t2.iloc[:, -1]
 	print(f"95% T^2 limit for fitted rows: {t2_lim_fitted:.2f}")
 	# 95% T^2 limit for fitted rows: 5.90
 	print(f"phase-1 subgroups above the limit: T^2 {int((t2_p1 > t2_lim_fitted).sum())}, "
-	      f"SPE {int((fitted.spe > spe_lim).sum())}, of {len(t2_p1)}")
+	      f"SPE {int((fitted.spe > spe_lim_fitted).sum())}, of {len(t2_p1)}")
 	# phase-1 subgroups above the limit: T^2 4, SPE 6, of 125
 
-The 95% T² limit is 6.24 and the 95% SPE limit is 2.26. **The first
+The 95% T² limit is 6.24 and the 95% SPE limit is 2.33. **The first
 phase-2 SPE alarm comes at subgroup 0 and the first T² alarm at subgroup
 3** (subgroups are numbered from 0, so these alarms come 4 and 16 minutes into
 the monitoring period). Drawing the two multivariate traces side by
@@ -564,13 +566,13 @@ side with their 95% limits:
 	:align: center
 
 	Hotelling's :math:`T^2` (top, 95% limit at 6.24) and SPE (bottom, 95%
-	limit at 2.26) on the 180 phase-2 subgroups. The SPE first crosses
+	limit at 2.33) on the 180 phase-2 subgroups. The SPE first crosses
 	its limit at subgroup 0, the :math:`T^2` at subgroup 3; both stay
 	elevated through the rest of the monitoring period.
 
 Both diagnostics rise within the first few subgroups and stay elevated
 for the rest of phase 2: :math:`T^2` is above its limit on 176 of the 180
-subgroups and SPE on 170. A model that flags nearly all of a 12-hour period
+subgroups and SPE on 168. A model that flags nearly all of a 12-hour period
 is reporting a lasting change in how the cell is run, not a brief upset. The
 data cannot say whether that later operation is a fault or a second normal
 operating point. If it is normal operation, the nine overnight hours of
@@ -709,7 +711,7 @@ shows which of them moved:
 
 	# The multivariate limits at the 99.73% level of a 3-sigma chart
 	t2_lim_3s = float(model.hotellings_t2_limit(conf_level=0.9973, judged_rows="new"))
-	spe_lim_3s = float(model.spe_limit(conf_level=0.9973))
+	spe_lim_3s = float(model.spe_limit(conf_level=0.9973, judged_rows="new"))
 	print(f"first alarm at 99.73%: T^2 at subgroup {int(np.argmax(t2.values > t2_lim_3s))}, "
 	      f"SPE at subgroup {int(np.argmax(spe.values.ravel() > spe_lim_3s))}")
 	# first alarm at 99.73%: T^2 at subgroup 4, SPE at subgroup 1
@@ -729,7 +731,7 @@ Putting the charts side by side:
   expected at 95%).
 * The **multivariate SPE** -- the off-plane residual -- alarms on the
   very first phase-2 subgroup, after 4 minutes, and on 6 of the 125
-  phase-1 subgroups.
+  phase-1 subgroups against the limit for fitted rows.
 
 Two observations:
 

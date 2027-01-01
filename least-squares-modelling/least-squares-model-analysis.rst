@@ -448,17 +448,21 @@ Both effects can be shown together by simulating from a single model,
 	fig.update_layout(width=1000, height=780)
 	fig.show()
 
-.. _LS_R2_versus_SE_figure:
+.. interactive:: r-squared
+	:ask: Get R² to 0.90 in two different ways. Which of the two models predicts better?
+	:keep:
 
-.. figure:: ../figures/least-squares/r-squared-versus-standard-error.png
-	:width: 800px
-	:align: center
-	:alt: Four panels from the same model, showing R-squared and the standard error moving independently
+	.. _LS_R2_versus_SE_figure:
 
-	Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the
-	realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom
-	row, and the two shaded panels, top right and bottom left, report the same :math:`R^2` of
-	0.90.
+	.. figure:: ../figures/least-squares/r-squared-versus-standard-error.png
+		:width: 800px
+		:align: center
+		:alt: Four panels from the same model, showing R-squared and the standard error moving independently
+
+		Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the
+		realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom
+		row, and the two shaded panels, top right and bottom left, report the same :math:`R^2` of
+		0.90.
 
 There are three comparisons to make in the figure:
 
@@ -599,6 +603,16 @@ quantity that is identically zero, so it has no effect on :math:`b_1`.
 That last form of expressing :math:`b_1` shows that every data point contributes a small amount to the coefficient :math:`b_1`. But notice how it is broken into 2 pieces: each term in the sum has a component due to :math:`m_i` and one due to :math:`y_i`. The :math:`m_i` term is a function of the x-data only, and since we assume the x's are measured without error, that term has no error. The :math:`y_i` component is the only part that has error.
 
 Up to this point :math:`b_1` is a single number, computed from the data in hand. To describe how precise that number is, we change how we read the :math:`y_i`. We now treat each :math:`y_i` as one realisation of a random variable, drawn from :math:`y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i, \sigma_\epsilon^2)` (assumptions 1 to 3). Imagine repeating the experiment: hold every :math:`x_i` at exactly the same setting, take a fresh measurement of each :math:`y_i`, and recompute :math:`b_1`. Each repeat gives a slightly different :math:`b_1`. The expectation :math:`\mathcal{E}\{b_1\}` and variance :math:`\mathcal{V}\{b_1\}` below describe the distribution of :math:`b_1` over those hypothetical repeats. Because the :math:`x_i` are held fixed, the weights :math:`m_i` are constants that carry no error, and the only randomness enters through the :math:`y_i`.
+
+.. interactive:: repeats
+	:ask: Make the intervals narrower with the two sliders. How often do the intervals miss the true slope?
+
+	.. figure:: ../figures/least-squares/repeated-experiments.png
+		:width: 900px
+		:align: center
+		:alt: Left: 50 fitted lines around the dashed true line, close together at the mean of x and further apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach it.
+
+		The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and another 95% confidence interval for the slope (right). An interval that misses the true slope is orange.
 
 So we can write:
 

@@ -136,6 +136,30 @@ const TOOLS = {
     same(await text(".one"), "Length −42\u00a0K × height +1.9% = −79.8: one positive and one negative, so orange.", "one rectangle");
   },
 
+  async correlation(at) {
+    const { same, text } = says(at);
+    for (const [i, r] of ["−0.912", "−0.144", "0.523", "−0.050"].entries()) {
+      await choose(at, `[data-set="${i}"]`);
+      same([await text(".r"), await text(".n")], [r, "30"], `plot ${i + 1}`);
+      await adds(at, ".covariance", ".sum");
+      await adds(at, ".r", ".ratio");
+    }
+  },
+
+  async "r-squared"(at) {
+    const { tool, check } = at, { same, read } = says(at);
+    await tool.locator("canvas").press("ArrowUp");  // stops the play
+    await slide(tool, "r2-range", 20); await slide(tool, "r2-error", 1);
+    same((await read()).slice(2), ["0.97", "1.00 kg"], "the first panel of the book");
+    await slide(tool, "r2-range", 10.8);
+    same((await read())[0], "10.8", "the range of x");
+    await slide(tool, "r2-range", 10.6);
+    const closer = (await read()).slice(2);
+    await slide(tool, "r2-range", 20); await slide(tool, "r2-error", 1.9);
+    const noisier = (await read()).slice(2);
+    check(closer[0] === "0.90" && closer[1] === "1.00 kg" && noisier[0] === "0.90" && noisier[1] === "1.90 kg", `two ways to 0.90: ${closer} and ${noisier}`);
+  },
+
   async bowl(at) {
     const { page, tool, check } = at, { same, text } = says(at), shown = () => text('[data-meter="value"] output'), rest = () => page.waitForTimeout(950);
     const lowest = { squares: "13.76", quartic: "38.44", perpendicular: "8.20", absolute: "9.15", median: "0.18" }, bowl = tool.locator("canvas.bowl");
@@ -155,16 +179,49 @@ const TOOLS = {
     await choose(at, "[data-objective=squares]");
     await rest();
     same([await shown(), await text(".outlier")], ["58.98", "Put the data back"], "least squares, with the outlier");
-    await tool.locator(".outlier").click();
+    // The least squares line in deviation form goes through the origin, also with the outlier; the others need not.
+    const equation = () => text(".pid-tool__equation");
+    await choose(at, ".level");
     await choose(at, ".centre");
     await rest();
-    same(await shown(), "13.76", "the data put back, and x from its mean");
+    same([await shown(), await equation()], ["58.98", "y − ȳ = 0.00 + 0.30 (x − x̄)"], "both deviation forms, with the outlier");
+    await tool.locator(".outlier").click();
+    await rest();
+    same([await shown(), await equation()], ["13.76", "y − ȳ = 0.00 + 0.50 (x − x̄)"], "both deviation forms");
+    await choose(at, "[data-objective=median]");
+    await rest();
+    same(await equation(), "y − ȳ = 0.03 + 0.57 (x − x̄)", "the median in both deviation forms");
+    await choose(at, "[data-objective=squares]");
+    await tool.locator(".centre").click();
+    await rest();
+    same(await equation(), "y − ȳ = −4.50 + 0.50 x", "y alone in deviation form");
+    await tool.locator(".level").click();
+    await rest();
+    same(await equation(), "y = 3.00 + 0.50 x", "neither");
+    await choose(at, ".centre");
+    await rest();
+    same([await shown(), await equation()], ["13.76", "y = 7.50 + 0.50 (x − x̄)"], "x alone in deviation form");
     const { width, height } = await bowl.boundingBox();  // drag the ring, now in the middle
     await bowl.dragTo(bowl, { sourcePosition: { x: 34 + (width - 44) / 2, y: 10 + (height - 36) / 2 }, targetPosition: { x: width * 0.8, y: height / 2 } });
     check(Number(await shown()) > 30, `dragging the ring up the side of the bowl gave ${await shown()}`);
     const line = tool.locator("canvas.line"), box = await line.boundingBox(), at9 = { x: 34 + (7 / 14) * (box.width - 44), y: 10 + ((15.4 - 8.81) / 14.4) * (box.height - 36) };
     await line.dragTo(line, { sourcePosition: at9, targetPosition: { x: at9.x, y: 40 } });
     same(await text(".outlier"), "Put the data back", "a data point that the reader dragged");
+  },
+
+  async repeats(at) {
+    const { tool, check } = at, { text } = says(at), width = async () => Number((await text('[data-meter="width"] output')).slice(2));
+    const before = [];
+    for (const [id, value] of [["repeat-n", 11], ["repeat-n", 40], ["repeat-range", 15]]) {  // each plan is narrower, and misses as often
+      await slide(tool, id, value);
+      const [missed, all] = (await text('[data-meter="missed"] output')).split(" of ").map(Number), rate = await text(".rate"), half = await width();
+      check(all === 1000 && Math.abs(missed / all - 0.05) < 0.02, `${missed} of ${all} intervals miss the true slope, with ${id} at ${value}`);
+      check(rate.startsWith(`${(missed / 10).toFixed(1)}% `), `${missed} of 1000 is given as ${rate}`);
+      if (before.length) check(half < 0.8 * before.at(-1), `a half-width of ${half} with ${id} at ${value}, after ${before.at(-1)}`);
+      before.push(half);
+    }
+    await tool.locator('[data-times="1"]').click();
+    check((await text('[data-meter="missed"] output')).endsWith(" of 1001"), "the button does not repeat the experiment once");
   },
 
   async prediction(at) {
@@ -186,6 +243,25 @@ const TOOLS = {
     }
   },
 
+  async plane(at) {
+    const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), rest = () => page.waitForTimeout(1300);
+    const range = () => text('[data-meter="range"] output');
+    for (const [strength, slopes, factor, without] of [[0.97, "0.73 to 1.66", "14.8", "b₁ = 1.66, b₂ = 0.99"], [0, "1.04 to 1.25", "1.0", "b₁ = 1.22, b₂ = 0.65"]]) {
+      await slide(tool, "plane-r", strength);
+      await slide(tool, "plane-out", 8);
+      await rest();
+      same([await range(), await text("output.factor"), await text(".now")], [slopes, factor, `Without point 9: ${without}`], `a correlation of ${strength}`);
+      const [, one, size] = (await text(".sum")).match(/[\d.]+/g).map(Number);
+      same((1 / (one - size ** 2)).toFixed(1), factor, `its printed sum at ${strength}`);
+    }
+    await slide(tool, "plane-out", 10);
+    same(await text('[for="plane-out"]'), "none", "the last notch");
+    await rest();
+    same(await text(".now"), "All ten points: b₁ = 1.15, b₂ = 0.53", "the fit with every point");
+    const before = await pixels(space);
+    await space.press("ArrowLeft");
+    check((await pixels(space)) !== before, "the arrow keys do not turn the view");
+  },
 };
 
 // ------------------------------------------------------------ every tool
@@ -224,9 +300,9 @@ const jobs = found.flatMap((where) => [
     await canvas.press("ArrowUp");
     check(!(await playing()), "goes on after an arrow key");
     await page.waitForTimeout(800);
-    const text = await tool.textContent();
+    const state = async () => (await tool.textContent()) + (await pixels(canvas)), was = await state();  // at rest by now
     await canvas.press("ArrowUp");
-    check((await tool.textContent()) !== text, "the arrow keys change nothing");
+    check((await state()) !== was, "the arrow keys change nothing");
     const light = await pixels(canvas);
     await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
     await page.waitForTimeout(200);
@@ -241,7 +317,7 @@ const jobs = found.flatMap((where) => [
   }),
   () => open(where, { viewport: { width: 375, height: 700 } }, async (at) => {
     await arrive(at);
-    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.className || e.tagName));
+    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => !e.closest(".pid-tool__notches") && (e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")).map((e) => e.className || e.tagName));
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
   // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.
