@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Coursera students"
+msgstr "Estudiantes de Coursera"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive "
+"open online course), then we wish to welcome you and want to let you know that this chapter is one"
+" part of a larger book. The cross-references in this chapter will point you to the other chapters,"
+" where background knowledge is provided."
+msgstr ""
+"Si está usando este capítulo con el `MOOC de Coursera <https://yint.org/experiments>`__ (curso en "
+"línea masivo y abierto), le damos la bienvenida y queremos informarle de que este capítulo es una "
+"parte de un libro más amplio. Las referencias cruzadas de este capítulo le llevarán a los demás "
+"capítulos, donde se ofrecen los conocimientos previos."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter was written for engineers originally, but you will see the examples are very general "
+"and can be applied to any other systems."
+msgstr ""
+"Este capítulo se escribió originalmente para ingenieros, pero verá que los ejemplos son muy "
+"generales y pueden aplicarse a cualquier otro sistema."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"You can safely skip over the section on :ref:`DOE_expts_with_single_variable`; that section is not"
+" covered in the MOOC. You can also initially skip the section on "
+":ref:`DOE_learning_about_systems`, but make sure you come back and read it."
+msgstr ""
+"Puede omitir sin problema la sección :ref:`DOE_expts_with_single_variable`; esa sección no forma "
+"parte del MOOC. También puede omitir al principio la sección :ref:`DOE_learning_about_systems`, "
+"pero no olvide volver a ella y leerla."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Design and analysis of experiments in context"
+msgstr "El diseño y análisis de experimentos en contexto"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter will take a totally different approach to learning about and understanding systems in"
+" general, not only (chemical) engineering systems. The systems we could apply this to could be as "
+"straightforward as growing plants or perfecting your favourite recipe at home. Or they may be as "
+"complex as the entire production line in a large factory producing multiple products and shipping "
+"them to customers."
+msgstr ""
+"Este capítulo adopta un enfoque totalmente distinto para aprender sobre los sistemas en general y "
+"comprenderlos, no solo los sistemas de ingeniería (química). Los sistemas a los que podríamos "
+"aplicarlo pueden ser tan sencillos como cultivar plantas o perfeccionar su receta favorita en "
+"casa. O pueden ser tan complejos como toda la línea de producción de una gran fábrica que elabora "
+"múltiples productos y los envía a los clientes."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In order to learn about a system, we have to disturb it and change it. This is to ensure cause and"
+" effect. If we do not intentionally change the system, we are only guessing, or using our "
+"intuition. To disturb the system, we change several factors. When we make these changes, we say "
+"that we have \"run an experiment\"."
+msgstr ""
+"Para aprender sobre un sistema, tenemos que perturbarlo y cambiarlo. Así nos aseguramos de que "
+"existe una relación de causa y efecto. Si no cambiamos el sistema intencionalmente, solo estamos "
+"adivinando o usando nuestra intuición. Para perturbar el sistema, cambiamos varios factores. "
+"Cuando hacemos estos cambios, decimos que hemos \"realizado un experimento\"."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In this chapter we learn the best way to intentionally disturb the system to learn more about it. "
+"We will use some of the tools of :ref:`least squares modelling <SECTION-least-squares-modelling>`,"
+" :ref:`visualization <SECTION-data-visualization>` and :ref:`univariate statistics <SECTION-"
+"univariate-review>` that were described in earlier chapters. Where necessary, we will refer back "
+"to those earlier sections."
+msgstr ""
+"En este capítulo aprendemos la mejor manera de perturbar intencionalmente el sistema para saber "
+"más sobre él. Usaremos algunas de las herramientas de :ref:`modelado por mínimos cuadrados "
+"<SECTION-least-squares-modelling>`, :ref:`visualización <SECTION-data-visualization>` y "
+":ref:`estadística univariante <SECTION-univariate-review>` descritas en capítulos anteriores. "
+"Cuando sea necesario, remitiremos a esas secciones anteriores."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Terminology"
+msgstr "Terminología"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The area of designed experiments uses specific terminology."
+msgstr "El área de los experimentos diseñados usa una terminología específica."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Every experiment has these two components:"
+msgstr "Todo experimento tiene estos dos componentes:"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "An *outcome*: the result or the *response* from an experiment."
+msgstr "Una *respuesta*: el *resultado* de un experimento."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are "
+"also called *variables*."
+msgstr ""
+"Uno o más factores: un *factor* es aquello que usted puede cambiar para influir en la respuesta. "
+"Los factores también se llaman *variables*."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An important aspect about the outcome is that it is always measurable--in some way. In other "
+"words, after you finish the experiment, you must have some measurement."
+msgstr ""
+"Un aspecto importante de la respuesta es que siempre se puede medir de alguna manera. En otras "
+"palabras, al terminar el experimento, usted debe tener alguna medición."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Let's use an example of growing plants. The outcome of growing a plant might be the height of the "
+"plant, or the average width of the leaves, or the number of flowers on the plant. These are "
+"numeric measurements, also called quantitative measurements. Qualitative measurements are also "
+"possible. For example, perhaps the outcome is the colour of the flower: light red, red, or dark "
+"red. A qualitative outcome might also be a description of what happened, for example, *pass* or "
+"*fail*."
+msgstr ""
+"Usemos un ejemplo sobre el cultivo de plantas. La respuesta al cultivar una planta podría ser la "
+"altura de la planta, el ancho promedio de las hojas o el número de flores de la planta. Estas son "
+"mediciones numéricas, también llamadas mediciones cuantitativas. También son posibles las "
+"mediciones cualitativas. Por ejemplo, la respuesta podría ser el color de la flor: rojo claro, "
+"rojo o rojo oscuro. Una respuesta cualitativa también podría ser una descripción de lo que "
+"ocurrió, por ejemplo, *apto* o *no apto*."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An experiment can have an *objective*, which combines an outcome and the need to adjust that "
+"outcome. For example, you may want to maximize the height of the plant. Most often you want to "
+"maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be "
+"*the same* even though you are changing factors. For example, you might want to change a recipe "
+"for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. "
+"Your outcome is taste, and your objective is \"the same\"."
+msgstr ""
+"Un experimento puede tener un *objetivo*, que combina una respuesta y la necesidad de ajustar esa "
+"respuesta. Por ejemplo, es posible que quiera maximizar la altura de la planta. Lo más habitual es"
+" que el objetivo sea maximizar o minimizar la respuesta. Sin embargo, a veces se quiere que la "
+"respuesta sea *la misma* aunque se cambien los factores. Por ejemplo, podría querer cambiar la "
+"receta de su pastel favorito para que no tenga gluten, pero mantener el mismo sabor de la receta "
+"original. Su respuesta es el sabor, y su objetivo es \"el mismo\"."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Every experiment always has an outcome. Not every experiment has to have an objective, but usually"
+" we have an objective in our mind."
+msgstr ""
+"Todo experimento tiene siempre una respuesta. No todos los experimentos deben tener un objetivo, "
+"pero normalmente tenemos uno en mente."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Another term we will use is factors. In the plant example, you could have changed three factors:"
+msgstr ""
+"Otro término que usaremos es el de factores. En el ejemplo de la planta, podría haber cambiado "
+"tres factores:"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of water that you give the plant each day"
+msgstr "La cantidad de agua que da a la planta cada día"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of fertilizer that you give the plant each week"
+msgstr "La cantidad de fertilizante que da a la planta cada semana"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The type of soil you use, A or B"
+msgstr "El tipo de suelo que usa, A o B"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"All experiments must have at least one factor that is changed. We distinguish between two types of"
+" factors: *numeric factors* and *categorical factors*."
+msgstr ""
+"Todos los experimentos deben tener al menos un factor que se cambia. Distinguimos entre dos tipos "
+"de factores: los *factores numéricos* y los *factores categóricos*."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to "
+"the plant each day. An important point about numerical variables is that there is some order to "
+"them. 15 mL of water is less than 30 mL of water. Another name for this type of factor is a "
+"quantitative factor."
+msgstr ""
+"Los factores numéricos se cuantifican midiendo; por ejemplo, dar a la planta 15 mL de agua o 30 mL"
+" de agua al día. Un punto importante sobre las variables numéricas es que tienen un orden. 15 mL "
+"de agua es menos que 30 mL de agua. Otro nombre para este tipo de factor es factor cuantitativo."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Categorical factors usually take on a limited number of values. For example, soil type A or soil "
+"type B could be used to grow the plants. Categorical variables have no implicit ordering. You "
+"could have switched the names of soil A and soil B around. Categorical variables and qualitative "
+"variables can be used as synonyms."
+msgstr ""
+"Los factores categóricos suelen tomar un número limitado de valores. Por ejemplo, se podría usar "
+"el suelo de tipo A o el suelo de tipo B para cultivar las plantas. Las variables categóricas no "
+"tienen un orden implícito. Se podrían haber intercambiado los nombres del suelo A y del suelo B. "
+"Variables categóricas y variables cualitativas pueden usarse como sinónimos."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Some categorical factors can be replaced by a numeric factor, when one underlying quantity "
+"explains the difference between the categories. For example: no water vs some water (categorical) "
+"can be converted to 0 mL and 40 mL (now it is numeric). In the case of soil A vs soil B it might "
+"be that soil A contains a higher level of nutrients in total than soil B, so a numeric version of "
+"this factor could be measured as nutrient load."
+msgstr ""
+"Algunos factores categóricos pueden sustituirse por un factor numérico, cuando una sola magnitud "
+"subyacente explica la diferencia entre las categorías. Por ejemplo: sin agua o con algo de agua "
+"(categórico) puede convertirse en 0 mL y 40 mL (ahora es numérico). En el caso del suelo A frente "
+"al suelo B, es posible que el suelo A tenga en total un contenido de nutrientes mayor que el suelo"
+" B, de modo que una versión numérica de este factor podría medirse como carga de nutrientes."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you were working in the area of marketing, you might try three different colours of background "
+"in your advertising poster. Background colour is then a single categorical factor that takes three"
+" values: the three colours."
+msgstr ""
+"Si trabajara en el área de marketing, podría probar tres colores de fondo diferentes en su cartel "
+"publicitario. El color de fondo es entonces un solo factor categórico que toma tres valores: los "
+"tres colores."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Experiments often have both numeric and categorical factors."
+msgstr "Los experimentos suelen tener tanto factores numéricos como categóricos."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"When we perform an experiment, we call it a run. If we perform eight experiments, we can say "
+"\"there are eight runs\" in the set of experiments."
+msgstr ""
+"Cuando realizamos un experimento, lo llamamos ensayo. Si realizamos ocho experimentos, podemos "
+"decir que \"hay ocho ensayos\" en el conjunto de experimentos."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"A *level* is one of the values, or categories, at which a factor is set in the experiment: a two-"
+"level factor is run at two values or two categories. An *effect* is the change in the outcome when"
+" a factor is moved from one of its levels to the other."
+msgstr ""
+"Un *nivel* es uno de los valores, o categorías, en los que se fija un factor en el experimento: un"
+" factor de dos niveles se ensaya con dos valores o dos categorías. Un *efecto* es el cambio en la "
+"respuesta cuando un factor pasa de uno de sus niveles al otro."
