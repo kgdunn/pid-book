@@ -1,0 +1,325 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Example: design and analysis of a three-factor experiment"
+msgstr "예제: 세 요인 실험의 설계와 분석"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"This example should be done by yourself. It is based on Question 19 in the exercises for Chapter 5"
+" in Box, Hunter and Hunter (2nd edition)."
+msgstr "이 예제는 직접 풀어 보십시오. Box, Hunter, Hunter의 책(2판) 5장 연습문제 19번을 바탕으로 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The data are from a plastics molding factory that must treat its waste before discharge. The "
+":math:`y`-variable represents the average amount of pollutant discharged (lb per day), while the "
+"three factors that were varied were"
+msgstr ""
+"데이터는 폐기물을 방류하기 전에 처리해야 하는 플라스틱 성형 공장에서 얻은 것입니다. :math:`y` 변수는 평균 오염 물질 방류량(lb/일)을 나타내며, 실험에서 바꾼 세 "
+"요인은 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`C` = the chemical compound added (choose either chemical P or chemical Q)"
+msgstr ":math:`C` = 첨가한 화학 물질(화학 물질 P 또는 화학 물질 Q 가운데 선택)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T` = the treatment temperature (72 °F or 100 °F)"
+msgstr ":math:`T` = 처리 온도(72 °F 또는 100 °F)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` = the stirring speed (200 rpm or 400 rpm)"
+msgstr ":math:`S` = 교반 속도(200 rpm 또는 400 rpm)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` = the amount of pollutant discharged (lb per day)"
+msgstr ":math:`y` = 오염 물질 방류량(lb/일)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Order"
+msgstr "순서"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` [rpm]"
+msgstr ":math:`S` [rpm]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` [lb/day]"
+msgstr ":math:`y` [lb/일]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice P"
+msgstr "P 선택"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice Q"
+msgstr "Q 선택"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens "
+"these eight runs with their results."
+msgstr "실험계획 앱인 :factorial:`pollutant`\\ 에서 답을 확인할 수 있습니다. 이 앱은 여덟 번의 실험을 그 결과와 함께 엽니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Draw a geometric figure that illustrates the data from this experiment."
+msgstr "이 실험의 데이터를 나타내는 기하학적 그림을 그리십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the main effect for each factor by hand."
+msgstr "각 요인의 주효과를 손으로 계산하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **C effect**, there are four estimates of :math:`C`:"
+msgstr "**C 효과**\\ 에는 :math:`C`\\ 의 추정치가 네 개 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **T effect**, there are four estimates of :math:`T`:"
+msgstr "**T 효과**\\ 에는 :math:`T`\\ 의 추정치가 네 개 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **S effect**, there are four estimates of :math:`S`:"
+msgstr "**S 효과**\\ 에는 :math:`S`\\ 의 추정치가 네 개 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as "
+"the half difference, high minus low."
+msgstr ""
+"두 요인 교호작용(2fi, *two-factor interaction*) 3개를 손으로 계산하십시오. 교호작용은 높은 수준의 값에서 낮은 수준의 값을 뺀 차이의 절반으로 "
+"정의된다는 점을 떠올리십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are "
+"calculated as the half difference, high minus low. Consider the change in :math:`C` when"
+msgstr ""
+"**CT 교호작용**\\ 에는 :math:`CT`\\ 의 추정치가 두 개 있습니다. 교호작용은 높은 수준의 값에서 낮은 수준의 값을 뺀 차이의 절반으로 계산한다는 점을 "
+"떠올리십시오. 다음 조건에서 :math:`C`\\ 에 따른 변화를 생각합니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`T_\\text{high}`\\ (:math:`S`\\ 가 높을 때) = :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` high) = :math:`3 - 4 = -1`"
+msgstr ":math:`T_\\text{low}`\\ (:math:`S`\\ 가 높을 때) = :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (-1)]/2 = 0`. Similarly,"
+msgstr "여기에서 첫 번째 추정치 :math:`[(-1) - (-1)]/2 = 0`\\ 을 얻습니다. 마찬가지로,"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` low) = :math:`33 - 6 = +27`"
+msgstr ":math:`T_\\text{high}`\\ (:math:`S`\\ 가 낮을 때) = :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`T_\\text{low}`\\ (:math:`S`\\ 가 낮을 때) = :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(+27) - (+25)]/2 = +1`."
+msgstr "여기에서 두 번째 추정치 :math:`[(+27) - (+25)]/2 = +1`\\ 을 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CT** interaction  is therefore :math:`(0 + 1)/2 = \\mathbf{0.5}`. You can "
+"interchange :math:`C` and :math:`T` and still get the same result."
+msgstr ""
+"따라서 평균 **CT** 교호작용은 :math:`(0 + 1)/2 = \\mathbf{0.5}`\\ 입니다. :math:`C`\\ 와 :math:`T`\\ 를 서로 바꾸어도 "
+"같은 결과를 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CS interaction**, there are two estimates of :math:`CS`.  Consider the change in "
+":math:`C` when"
+msgstr "**CS 교호작용**\\ 에는 :math:`CS`\\ 의 추정치가 두 개 있습니다. 다음 조건에서 :math:`C`\\ 에 따른 변화를 생각합니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`S_\\text{high}`\\ (:math:`T`\\ 가 높을 때) = :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` high) = :math:`33 - 6 = +27`"
+msgstr ":math:`S_\\text{low}`\\ (:math:`T`\\ 가 높을 때) = :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (+27)]/2 = -14`. Similarly,"
+msgstr "여기에서 첫 번째 추정치 :math:`[(-1) - (+27)]/2 = -14`\\ 를 얻습니다. 마찬가지로,"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` low) = :math:`3 - 4 = -1`"
+msgstr ":math:`S_\\text{high}`\\ (:math:`T`\\ 가 낮을 때) = :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`S_\\text{low}`\\ (:math:`T`\\ 가 낮을 때) = :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(-1) - (+25)]/2 = -13`."
+msgstr "여기에서 두 번째 추정치 :math:`[(-1) - (+25)]/2 = -13`\\ 을 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CS** interaction is therefore :math:`(-13 - 14)/2 = \\mathbf{-13.5}`. You can "
+"interchange :math:`C` and :math:`S` and still get the same result."
+msgstr ""
+"따라서 평균 **CS** 교호작용은 :math:`(-13 - 14)/2 = \\mathbf{-13.5}`\\ 입니다. :math:`C`\\ 와 :math:`S`\\ 를 서로 "
+"바꾸어도 같은 결과를 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **ST interaction**, there are two estimates of :math:`ST`: :math:`(-1 + 0)/2 = "
+"\\mathbf{-0.5}`. Calculate in the same way as above."
+msgstr ""
+"**ST 교호작용**\\ 에는 :math:`ST`\\ 의 추정치가 두 개 있으며, :math:`(-1 + 0)/2 = \\mathbf{-0.5}`\\ 입니다. 위와 같은 "
+"방법으로 계산하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the single three-factor interaction (3fi)."
+msgstr "하나뿐인 세 요인 교호작용(3fi, *three-factor interaction*)을 계산하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"There is only a single estimate of :math:`CTS`. The :math:`CT` effect at high :math:`S` is 0, and "
+"the :math:`CT` effect at low :math:`S` is :math:`+1`. The :math:`CTS` interaction is then "
+":math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`."
+msgstr ""
+":math:`CTS`\\ 의 추정치는 하나뿐입니다. :math:`S`\\ 가 높을 때의 :math:`CT` 효과는 0이고, :math:`S`\\ 가 낮을 때의 "
+":math:`CT` 효과는 :math:`+1`\\ 입니다. 따라서 :math:`CTS` 교호작용은 :math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`\\"
+" 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can also calculate this by considering the :math:`CS` effect at the two levels of :math:`T`, "
+"or by considering the :math:`ST` effect at the two levels of :math:`C`. All three approaches give "
+"the same result."
+msgstr ""
+":math:`T`\\ 의 두 수준에서 :math:`CS` 효과를 비교하거나 :math:`C`\\ 의 두 수준에서 :math:`ST` 효과를 비교하여 계산할 수도 있습니다. 세 "
+"방법 모두 같은 결과를 줍니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Compute the main effects and interactions using matrix algebra and a least squares model."
+msgstr "행렬 대수와 최소제곱 모형을 사용하여 주효과와 교호작용을 계산하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Use computer software to build the following model and verify that:"
+msgstr "컴퓨터 소프트웨어를 사용하여 다음 모형을 만들고 다음을 확인하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Notice that each least-squares coefficient is exactly half the corresponding by-hand effect above:"
+" the :math:`C` effect of :math:`12.5` appears as :math:`b_C = 6.25`, and the :math:`CS` effect of "
+":math:`-13.5` appears as :math:`b_{CS} = -6.75`. The reason is that the coefficient measures the "
+"change over *half* the range of the coded factor, from :math:`0` to :math:`+1`, whereas the effect"
+" measures the change over the *full* range, from :math:`-1` to :math:`+1`. This convention is "
+"discussed in the note below."
+msgstr ""
+"각 최소제곱 계수는 위에서 손으로 계산한 해당 효과의 정확히 절반이라는 점에 유의하십시오. :math:`C` 효과 :math:`12.5`\\ 는 :math:`b_C = "
+"6.25`\\ 로 나타나고, :math:`CS` 효과 :math:`-13.5`\\ 는 :math:`b_{CS} = -6.75`\\ 로 나타납니다. 계수는 코드화된 요인 범위의 "
+"**절반**, 즉 :math:`0`\\ 에서 :math:`+1`\\ 까지의 변화를 측정하지만, 효과는 **전체** 범위, 즉 :math:`-1`\\ 에서 :math:`+1`\\"
+" 까지의 변화를 측정하기 때문입니다. 이 관례는 아래 참고 사항에서 설명합니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Learning notes:"
+msgstr "학습 참고 사항:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) "
+"or (chemical P = :math:`+1`, chemical Q = :math:`-1`). Swapping the coding reverses the sign of "
+"the :math:`x_C` coefficient and of every interaction that contains :math:`C`; the conclusion about"
+" the two chemicals is the same, regardless of the coding."
+msgstr ""
+"화학 물질은 (화학 물질 P = :math:`-1`, 화학 물질 Q = :math:`+1`) 또는 (화학 물질 P = :math:`+1`, 화학 물질 Q = "
+":math:`-1`)로 코드화할 수 있습니다. 코드를 서로 바꾸면 :math:`x_C` 계수와 :math:`C`\\ 가 포함된 모든 교호작용의 부호가 반대가 됩니다. 그러나 두"
+" 화학 물질에 대한 결론은 코드화 방법과 관계없이 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the "
+"factors are varied independently, each effect is estimated separately from the others. The effects"
+" cannot all be interpreted separately here, because the chemical compound and the stirring speed "
+"interact strongly: the discharge is high (30 and 33) only for chemical Q at 200 rpm, and at 400 "
+"rpm the choice of chemical makes almost no difference. This is the **chemical** :math:`\\times` "
+"**speed** interaction. You can see this last interpretation by writing out the full model matrix "
+":math:`\\mathbf{X}` and comparing the bold column, associated with the :math:`b_\\text{CS}` term, "
+"with the :math:`y` column."
+msgstr ""
+"원데이터를 표로 정리하기만 해도 결과를 어느 정도 해석할 수 있습니다. 왜 그럴까요? 요인들을 서로 독립적으로 바꾸었으므로 각 효과를 다른 효과와 분리하여 추정할 수 있습니다."
+" 그러나 여기서는 화학 물질과 교반 속도 사이에 강한 교호작용이 있으므로 모든 효과를 분리하여 해석할 수는 없습니다. 방류량은 200 rpm에서 화학 물질 Q를 사용할 때만 "
+"많고(30과 33), 400 rpm에서는 어떤 화학 물질을 선택하든 거의 차이가 없습니다. 이것이 **화학 물질** :math:`\\times` **속도** 교호작용입니다. "
+"전체 모형 행렬 :math:`\\mathbf{X}`\\ 를 쓰고 :math:`b_\\text{CS}` 항에 해당하는 굵게 표시된 열을 :math:`y` 열과 비교하면 이 마지막"
+" 해석을 확인할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "A note about magnitude of effects"
+msgstr "효과의 크기에 대한 참고 사항"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The least squares coefficients in this text quantify an effect as the change in response over "
+"*half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 "
+"K and the upper level is 425 K, then a coefficient of ``\"-5\"`` represents a reduction in "
+":math:`y` of 5 units for every increase of 25 K in :math:`x`. The effects calculated by hand "
+"earlier in this section are twice the coefficients: the change from the lower level to the upper "
+"level."
+msgstr ""
+"이 책의 최소제곱 계수는 요인 **범위의 절반**\\ 에 걸친 반응의 변화로 효과를 나타냅니다. 예를 들어 중심점이 400 K, 낮은 수준이 375 K, 높은 수준이 425 "
+"K라면, 계수 ``\"-5\"``\\ 는 :math:`x`\\ 가 25 K 증가할 때마다 :math:`y`\\ 가 5 단위 감소한다는 뜻입니다. 이 절의 앞부분에서 손으로 "
+"계산한 효과는 계수의 두 배, 즉 낮은 수준에서 높은 수준까지의 변화입니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"We use this representation because it corresponds with the results calculated from least-squares "
+"software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as "
+":math:`\\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can "
+"calculate these coefficients as :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`."
+msgstr ""
+"이 표현을 사용하는 이유는 최소제곱 소프트웨어로 계산한 결과와 일치하기 때문입니다. :math:`-1`\\ 과 :math:`+1`\\ 로 이루어진 행렬을 "
+":math:`\\mathbf{X}`\\ 로, 이에 대응하는 반응 벡터를 :math:`y`\\ 로 소프트웨어에 입력하면 계수를 :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`\\ 로 계산할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Box, Hunter and Hunter, like the hand calculations in this section, report effects that are double"
+" the coefficients. This is because they consider the effect to be the change from the lower level "
+"to the upper level (double the distance). The advantage of their representation is that binary "
+"factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas a coefficient is"
+" a little harder to describe (simply double it!)."
+msgstr ""
+"Box, Hunter, Hunter의 책에서는 이 절의 손 계산과 마찬가지로 계수의 두 배인 효과를 보고합니다. 효과를 낮은 수준에서 높은 수준까지의 변화(두 배의 거리)로 "
+"보기 때문입니다. 이 표현의 장점은 이진 요인(촉매 A 또는 B, 교반기 켜짐 또는 꺼짐)을 쉽게 해석할 수 있다는 것입니다. 반면 계수는 설명하기가 조금 더 어렵습니다(두 "
+"배로 하기만 하면 됩니다!)."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The advantage of working with coefficients, though, is that they are what a least squares fit "
+"returns, together with their standard errors, also in the case of duplicate runs and experiments "
+"with center points. Software written for designed experiments often reports the effect, twice the "
+"coefficient, as well; ``analyze_experiment`` in ``process_improve`` does."
+msgstr ""
+"그러나 계수를 사용하는 것의 장점은 최소제곱 적합의 결과로 계수가 표준오차와 함께 직접 나온다는 것입니다. 반복한 실험이나 중심점이 있는 실험에서도 마찬가지입니다. 계획된 "
+"실험을 위해 만든 소프트웨어는 계수의 두 배인 효과도 함께 보고하는 경우가 많습니다. ``process_improve``\\ 의 ``analyze_experiment``\\ 도"
+" 그렇습니다."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Remember: the coefficients are half the effects reported in Box, Hunter and Hunter, and in some "
+"other textbooks; their standard errors are also half. The conclusions drawn will always be the "
+"same, as long as one is consistent."
+msgstr ""
+"계수는 Box, Hunter, Hunter의 책과 일부 다른 교과서에서 보고하는 효과의 절반이며, 그 표준오차도 절반이라는 점을 기억하십시오. 한 가지 방법을 일관되게 사용하는"
+" 한 결론은 항상 같습니다."
