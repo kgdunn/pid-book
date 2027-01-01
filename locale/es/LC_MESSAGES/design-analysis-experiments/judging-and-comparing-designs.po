@@ -71,7 +71,7 @@ msgstr ""
 "se obtiene la varianza de predicción a partir de :math:`\\mathbf{M}`, cómo leer un gráfico de la "
 "fracción del espacio de diseño y qué dicen las medidas de separabilidad, sesgo y potencia en una "
 "misma comparación de dos diseños. La :ref:`página complementaria <DOE-omnibus-comparison>` amplía "
-"después esa comparación a las familias de diseños estándar y termina con una lista de verificación"
+"después esa comparación a las familias de diseños estándar y termina con una lista de comprobación"
 " para elegir entre ellas."
 
 #: design-analysis-experiments/judging-and-comparing-designs.rst
@@ -501,7 +501,7 @@ msgstr ""
 "Así, el dilema se resuelve según lo que usted busque: refuerce los extremos si quiere la "
 "estimación conjunta más precisa de los coeficientes, o añada ensayos centrales si le importan la "
 "precisión promedio y la predicción. Esa es la división entre :math:`D` para estimar e :math:`I` "
-"para predecir, a la que volvemos en la lista de verificación final."
+"para predecir, a la que volvemos en la lista de comprobación final."
 
 #: design-analysis-experiments/judging-and-comparing-designs.rst
 msgid ""
@@ -1382,4 +1382,4 @@ msgid ""
 msgstr ""
 "Esa es la comparación completa. La :ref:`página siguiente <DOE-omnibus-comparison>` la amplía de "
 "dos diseños a una selección de seis, compara las familias de diseños estándar para cinco factores "
-"con el mismo modelo y termina con una lista de verificación para elegir entre ellas."
+"con el mismo modelo y termina con una lista de comprobación para elegir entre ellas."
