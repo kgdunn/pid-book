@@ -315,6 +315,22 @@ const jobs = found.flatMap((where) => [
 await Promise.all(Array.from({ length: 5 }, async () => {  // a few at a time, so that timing means something
   for (let job = jobs.shift(); job; job = jobs.shift()) await job();
 }));
+{  // Taken up close to its next stop, the play goes on to the stop after that one, and does not rest first.
+  const page = await browser.newPage();
+  await page.goto(`${base}/_static/js/interactive/play.js`);
+  const waits = await page.evaluate(async () => {
+    const { tour } = await import(location.href);
+    return Promise.all([0.5, 0.1, 0.001, 0].map((left) => new Promise((done) => {
+      const stage = document.createElement("div"), since = performance.now(), start = 10 - left;
+      stage.innerHTML = '<button class="pid-tool__play"></button><div><p class="pid-tool__invite"></p></div>';
+      document.body.prepend(stage);
+      let at = start;
+      tour(stage, [[0], [10], [5]], { now: () => [at], put: ([v]) => { at = v; if (Math.abs(v - start) > 0.3) done(performance.now() - since); }, where: () => ({ x: 0, y: 0, above: false }) });
+      setTimeout(done, 6000, Infinity);
+    })));
+  });
+  if (Math.max(...waits) > 2000) problems.push(`play.js: started close to a stop, it stands still for ${waits.map(Math.round)} ms`);
+}
 await browser.close();
 server.close();
 for (const problem of problems) console.log(`FAIL ${problem}`);

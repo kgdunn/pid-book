@@ -82,11 +82,12 @@ export function autoplay(stage, { begin, step, end = () => {} }) {
  *    put(numbers)  draw the tool there; `where()` then says where the invitation goes, as step() above
  */
 export function tour(stage, stops, { now, put, where, end, move = 2200, hold = 2800 }) {
+  const range = stops[0].map((_, i) => Math.max(...stops.map((s) => s[i])) - Math.min(...stops.map((s) => s[i])) || 1);
   let from = stops[0], next = 1, time = 0;
   const onwards = (stop) => ([from, next, time] = [now(), stop % stops.length, 0]);
   return autoplay(stage, {
-    begin() {  // it never begins with a rest: where it already is at the next stop, it goes to the one after
-      const here = now(), there = stops[next].every((v, i) => Math.abs(v - here[i]) < 1e-9);
+    begin() {  // it never begins with a rest: where it is already close to the next stop, it goes to the one after
+      const here = now(), there = stops[next].every((v, i) => Math.abs(v - here[i]) < 0.1 * range[i]);
       onwards(there ? next + 1 : next);
     },
     step(ms) {
