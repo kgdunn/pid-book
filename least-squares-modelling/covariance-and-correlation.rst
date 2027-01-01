@@ -90,15 +90,21 @@ Use this to calculate the covariance between temperature and pressure by breakin
 
 	-	More specifically, we should provide the units as well:  the covariance between temperature and pressure is 6780 [K.kPa] in this example. Similarly the covariance between temperature and humidity is 35.4 [K.%].
 
+Each part of the formula can be seen on a plot of the data. The deviation :math:`T - \overline{T}` is a length, measured along the temperature axis from the mean point :math:`(\overline{T}, \overline{p})`. The deviation :math:`p - \overline{p}` is a height, measured from the same point along the pressure axis. Their product, length times height, is the area of the rectangle between the reading and the mean point. For the first reading the length is :math:`273 - 327 = -54` K and the height is :math:`1600 - 1910 = -310` kPa, so the area is 16740 [K.kPa].
+
+This area has a sign. It is positive if both deviations are positive, or if both are negative: these rectangles are blue in the figure. It is negative if one deviation is positive and the other is negative: these are orange.
+
+The symbol :math:`\mathcal{E}` then asks for the average of the areas: add them up, with the orange ones as negative numbers, and divide by :math:`N-1`. For temperature and pressure that is :math:`67800 / 9 = 7533` [K.kPa]. The average calculated before, 6780, divides by :math:`N` instead; the end of this section compares the two.
+
 .. interactive:: covariance
-	:ask: Change the temperature from K to °F. Which of the two results changes, and which does not?
+	:ask: Change the temperature from K to °C, and then to °F. When does the covariance change, and why?
 
 	.. figure:: ../figures/least-squares/covariance-rectangles.png
 		:width: 900px
 		:align: center
-		:alt: Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed lines through the means. A rectangle joins each point to the mean point. For pressure all ten rectangles are blue. For humidity six are blue and four are orange.
+		:alt: Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed lines through the means. A rectangle joins each point to the mean point. For pressure all ten rectangles are blue, and the first is marked with its length of -54 K and its height of -310 kPa. For humidity six are blue and four are orange, and the second reading is marked with its length of -42 K and its height of +1.9%.
 
-		Each product is the area of a rectangle between a point and the mean point: blue if the product is positive, orange if it is negative. The covariance is the blue area minus the orange area, divided by :math:`N-1`.
+		The areas for the :math:`N=10` readings, for pressure and for humidity. The covariance is the blue area minus the orange area, divided by :math:`N-1=9`.
 
 In your own time calculate a rough numeric value and give the units of covariance for these cases:
 
@@ -172,6 +178,8 @@ So returning back to our example of the gas cylinder, the correlation between te
 
 
 Note that correlation is the same whether we measure temperature in Celsius or Kelvin. Study the plots here to get a feeling for the correlation value and its interpretation:
+
+The rectangles show what makes these values differ. The correlation is the blue area minus the orange area, as in the covariance, divided by :math:`\sqrt{\sum{(x - \overline{x})^2}\,\sum{(y - \overline{y})^2}}`. That divisor is the largest area possible with this spread in :math:`x` and in :math:`y`: the area when all points lie on a straight line. So :math:`r(x,y)` is a fraction, without units. It is close to zero when the blue and the orange areas balance, and that can happen in a clear pattern too, as in the curve.
 
 .. interactive:: correlation
 	:ask: Can you halve the third plot's correlation of 0.52 by moving only one point?

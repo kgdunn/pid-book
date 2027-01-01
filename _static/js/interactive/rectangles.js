@@ -1,9 +1,9 @@
-// Covariance as signed areas: each point makes a rectangle with the mean point, blue where the product of
-// its two deviations is positive and orange where it is negative. covariance.js and correlation.js use it.
+// Covariance as signed areas, as the text breaks the formula down: each point's deviation in x is a length and
+// its deviation in y a height, both from the mean point, and their product is the area of a rectangle. It is
+// blue if both deviations have the same sign, and orange if not. covariance.js and correlation.js use this.
 //
-// The two bars are the blue and the orange area as fractions of the largest total that these x and y
-// values allow, the square root of (sum of squares of x) times (sum of squares of y). On that scale
-// blue minus orange is the correlation, and the units are gone.
+// The correlation divides by the largest area that this spread in x and in y allows, when all points lie on a
+// straight line: the square root of (sum of squares of x) times (sum of squares of y).
 
 import { arrows, measure, meter, result, written } from "./parts.js";
 import { clamp, drag, frame, mean, redrawOn, sum } from "./plot.js";
@@ -22,42 +22,64 @@ export function area(v) {
   return written(v, digits).replace(/\B(?=(\d{3})+(?!\d))(?<!\.\d*)/g, "\u202f");
 }
 
-export const panel = (note) => `
+// The results, each with its formula and the numbers in it, so that a reader can redo the calculation. N does not
+// change. `last` adds the correlation, which the text defines after the covariance.
+const deviation = (v) => written(v, Math.abs(v) < 99.95 && Math.abs(v - Math.round(v)) > 0.05 ? 1 : 0, true);
+const signs = (a, b) => (a * b > 0 ? `both ${a > 0 ? "positive" : "negative"}, so blue` : "one positive and one negative, so orange");
+
+export const panel = (note, last = false) => `
   <div class="pid-tool__side">
-    ${meter("blue", "Blue area")}
-    ${meter("orange", "Orange area")}
-    ${result("covariance", "Covariance", "(blue − orange) / (N − 1)")}
-    ${result("r", "Correlation", "length of the blue bar − the orange bar")}
+    <p class="pid-tool__note one" aria-live="polite"></p>
+    ${meter("blue", "Blue area", "deviations with the same sign")}
+    ${meter("orange", "Orange area", "deviations with opposite signs")}
+    ${result("n", "Number of points, N", '<span class="freedom"></span>')}
+    ${result("covariance", "Covariance", '(blue − orange) / (N − 1)<br><span class="sum"></span>')}
+    ${last ? result("r", "Correlation", '(blue − orange) / largest area possible<br><span class="ratio"></span>') : ""}
     <p class="pid-tool__hint">${note}</p>
   </div>`;
 
-// The plot and its numbers, for the data in `state`: x, y, range, labels, ticks, upto (how many rectangles) and
-// scale (from the area on the plot to the one in the units shown) with its unit. The reader can move any point.
+// The plot and its numbers, for the data in `state`: x, y, range, axes, upto (how many rectangles), and units:
+// how many of the unit shown go in one on the plot's x axis, and the two names. The reader can move any point.
 export function board(stage, state, { taken }) {
   stage.style = "--blue: var(--accent); --orange: var(--ochre)";
   const canvas = stage.querySelector("canvas");
   let plot, chosen = null;
 
   function draw() {
-    const { x, y, range, upto = x.length, scale = 1, unit = "" } = state, m = calculate(x, y, upto);
+    const { x, y, range, upto = x.length, units: [per, ux, uy] = [1, "", ""] } = state, m = calculate(x, y, upto);
+    const one = upto < x.length ? upto - 1 : chosen, of = (unit) => (unit && unit !== "%" ? `\u00a0${unit}` : unit);  // the rectangle to read
     plot = frame(canvas, { ...range, ...state.axes });
     const { c, ctx, px, py } = plot, seen = Math.min(0.2, 2.6 / x.length);
     for (const [i, p] of m.products.slice(0, upto).entries()) {
-      const [a, b, w, h] = [px(m.mx), py(m.my), px(x[i]) - px(m.mx), py(y[i]) - py(m.my)], newest = i === upto - 1 && upto < x.length;
-      ctx.globalAlpha = newest || i === chosen ? 0.45 : seen;
+      const [a, b, w, h] = [px(m.mx), py(m.my), px(x[i]) - px(m.mx), py(y[i]) - py(m.my)], read = i === one;
+      ctx.globalAlpha = read ? 0.45 : seen;
       ctx.fillStyle = p > 0 ? c.accent : c.ochre;
       ctx.fillRect(a, b, w, h);
-      ctx.globalAlpha = newest || i === chosen ? 1 : 0.35;
+      ctx.globalAlpha = read ? 1 : 0.35;
       ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1; ctx.strokeRect(a, b, w, h);
     }
     ctx.globalAlpha = 1;
     plot.line([[m.mx, range.y[0]], [m.mx, range.y[1]]], c.fg, 1.25, [5, 4]);
     plot.line([[range.x[0], m.my], [range.x[1], m.my]], c.fg, 1.25, [5, 4]);
-    x.forEach((v, i) => plot.dot(v, y[i], i < upto ? c.fg : c.muted, i === chosen ? 6 : 4));
-    measure(stage, "blue", area(m.blue * scale), m.blue / m.most);
-    measure(stage, "orange", area(m.orange * scale), m.orange / m.most);
-    stage.querySelector(".covariance").textContent = `${area(m.covariance * scale)}${unit && ` ${unit}`}`;
-    stage.querySelector(".r").textContent = written(m.r, 3);
+    if (one !== null) {  // its length and its height, from the mean point
+      const colour = m.products[one] > 0 ? c.accent : c.ochre;
+      plot.line([[m.mx, m.my], [x[one], m.my]], colour, 5);
+      plot.line([[x[one], m.my], [x[one], y[one]]], colour, 5);
+    }
+    x.forEach((v, i) => plot.dot(v, y[i], i < upto ? c.fg : c.muted, i === one ? 6 : 4));
+    const [blue, orange, n] = [m.blue * per, m.orange * per, x.length], whole = state.whole ?? m.most;
+    measure(stage, "blue", area(blue), m.blue / whole);
+    measure(stage, "orange", area(orange), m.orange / whole);
+    stage.querySelector(".covariance").textContent = area(m.covariance * per) + of(ux && `${ux}·${uy}`);
+    stage.querySelector(".sum").textContent = `= (${area(blue)} − ${area(orange)}) / ${n - 1}`;
+    stage.querySelector(".n").textContent = n;
+    stage.querySelector(".freedom").textContent = `so N − 1 = ${n - 1}`;
+    if (stage.querySelector(".r")) {
+      stage.querySelector(".r").textContent = written(m.r, 3);
+      stage.querySelector(".ratio").textContent = `= (${area(blue)} − ${area(orange)}) / ${area(m.most * per)}`;
+    }
+    stage.querySelector(".one").textContent = one === null ? "Tap a point to read its rectangle."
+      : `Length ${deviation((x[one] - m.mx) * per)}${of(ux)} × height ${deviation(y[one] - m.my)}${of(uy)} = ${area(m.products[one] * per)}: ${signs(x[one] - m.mx, y[one] - m.my)}.`;
     return m;
   }
 
@@ -74,7 +96,8 @@ export function board(stage, state, { taken }) {
   drag(canvas, {
     grab: nearest,
     move: (i, a, b) => { taken(); chosen = i; move(i, plot.ix(a), plot.iy(b)); },
-    tap: (a, b) => { chosen = nearest(a, b); draw(); },
+    drop: (i) => { chosen = i; draw(); },  // also a press that did not move: it reads the point
+    tap: () => { chosen = null; draw(); },
   });
   arrows(canvas, (dx, dy) => {
     const { range } = state, step = (k) => (range[k][1] - range[k][0]) / 40;

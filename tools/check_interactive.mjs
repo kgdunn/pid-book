@@ -30,7 +30,7 @@ async function open({ path, name }, { offline, ...options }, use, before = () =>
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, ...options });
   const page = await context.newPage();
   const check = (ok, what) => ok || problems.push(`${name}: ${what}`);
-  page.on("pageerror", (e) => check(e.message.includes("PagefindUI"), `page error: ${e.message}`));
+  page.on("pageerror", (e) => check(e.message.includes("PagefindUI") || !e.stack?.includes(base), `page error: ${e.message}`));  // not those of an embedded video
   page.on("console", (m) => check(offline || !m.text().startsWith("interactive:"), m.text()));
   await before(page);
   await page.goto(`${base}/${path}`, { waitUntil: "load" });
@@ -68,6 +68,12 @@ async function choose({ page, tool }, selector) {
   const button = tool.locator(selector);
   await button.click();
   await page.waitForFunction((b) => b.getAttribute("aria-pressed") === "true", await button.elementHandle(), { timeout: 5000 });
+}
+/** Redo the calculation that a tool prints, "= (a − b) / c", as a reader would: it must give the result beside it. */
+async function adds({ tool, check }, result, calculation) {
+  const numbers = async (selector) => (await tool.locator(selector).textContent()).replace(/\u202f/g, "").replace(/−(?=\d)/g, "-").match(/-?\d+(\.\d+)?/g);
+  const [shown] = await numbers(result), [a, b, c] = (await numbers(calculation)).map(Number), rounding = 0.5 / 10 ** (shown.split(".")[1]?.length ?? 0);
+  check(Math.abs((a - b) / c - Number(shown)) <= rounding + 1 / c, `(${a} - ${b}) / ${c} does not give the ${shown} shown`);
 }
 /** Set a slider as a reader's hand does. */
 const slide = (tool, id, value) => tool.locator(`#${id}`).evaluate((s, v) => { s.value = v; s.dispatchEvent(new Event("input", { bubbles: true })); }, value);
@@ -113,22 +119,30 @@ const TOOLS = {
   },
 
   async covariance(at) {
-    const { tool } = at, { same, text } = says(at), results = async () => [await text(".covariance"), await text(".r")];
+    const { tool, check } = at, { same, text } = says(at);
     await choose(at, "[data-set=pressure]");
-    same(await results(), ["7\u202f533 K·kPa", "0.997"], "pressure, in K");
-    await choose(at, '[data-unit="°F"]');
-    same(await results(), ["13\u202f560 °F·kPa", "0.997"], "pressure, in °F");
-    await choose(at, '[data-unit="°C"]');
-    same(await results(), ["7\u202f533 °C·kPa", "0.997"], "pressure, in °C");
+    for (const [unit, covariance] of [["K", "7\u202f533"], ["°C", "7\u202f533"], ["°F", "13\u202f560"]]) {
+      await choose(at, `[data-unit="${unit}"]`);
+      same(await text(".covariance"), `${covariance}\u00a0${unit}·kPa`, `pressure, in ${unit}`);
+      await adds(at, ".covariance", ".sum");
+    }
+    await choose(at, '[data-unit="K"]');
     await choose(at, "[data-set=humidity]");
-    same(await text(".r"), "0.380", "humidity");
+    same([await text(".covariance"), await text(".sum"), await text(".n")], ["39.3\u00a0K·%", "= (533 − 179) / 9", "10"], "humidity");
+    await adds(at, ".covariance", ".sum");
+    check(!(await tool.locator(".r").count()), "shows a correlation, which the text defines only later");
+    const canvas = tool.locator("canvas"), { width, height } = await canvas.boundingBox();  // the second reading, at 285 K and 48%
+    await canvas.click({ position: { x: 34 + (21 / 126) * (width - 44), y: 10 + (3 / 12) * (height - 36) } });
+    same(await text(".one"), "Length −42\u00a0K × height +1.9% = −79.8: one positive and one negative, so orange.", "one rectangle");
   },
 
   async correlation(at) {
     const { same, text } = says(at);
     for (const [i, r] of ["−0.912", "−0.144", "0.523", "−0.050"].entries()) {
       await choose(at, `[data-set="${i}"]`);
-      same(await text(".r"), r, `plot ${i + 1}`);
+      same([await text(".r"), await text(".n")], [r, "30"], `plot ${i + 1}`);
+      await adds(at, ".covariance", ".sum");
+      await adds(at, ".r", ".ratio");
     }
   },
 

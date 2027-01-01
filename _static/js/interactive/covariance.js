@@ -1,6 +1,6 @@
-// The gas cylinder: what covariance adds up, and that it changes with the units while r does not. By itself
-// the tool adds one rectangle at a time, for temperature against pressure and then against humidity. It
-// leaves the units alone, since the question is about them.
+// The gas cylinder: what covariance adds up. By itself the tool adds one rectangle at a time and reads its length,
+// height and area, for temperature against pressure and then against humidity. It leaves the units alone, since the
+// question is about them: a shift (K to °C) changes no deviation, a change of scale (to °F) does.
 
 import { autoplay } from "./play.js";
 import { board, calculate, canvas, panel } from "./rectangles.js";
@@ -18,7 +18,7 @@ export const UNITS = {
   "°C": { per: 1, of: (k) => k - 273.15, ticks: [0, 20, 40, 60, 80, 100] },
   "°F": { per: 1.8, of: (k) => 1.8 * k - 459.67, ticks: [50, 100, 150, 200] },
 };
-const EACH = 430, HOLD = 3000;  // ms for one rectangle, and with all of them
+const EACH = 1100, HOLD = 3000;  // ms for one rectangle, and with all of them
 
 export default function (stage) {
   stage.className = "pid-tool__grid";
@@ -27,14 +27,14 @@ export default function (stage) {
       <div class="pid-tool__buttons">${Object.keys(SETS).map((s) => `<button type="button" data-set="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join("")}
         <span class="pid-tool__group" role="group" aria-label="Unit of the temperature">${Object.keys(UNITS).map((u) => `<button type="button" data-unit="${u}">${u}</button>`).join("")}</span>
         <button type="button" class="pid-tool__play"></button></div>
-    </div>${panel("The dashed lines cross at the mean point. Drag any point. The bars are areas as fractions of the largest total possible.")}`;
+    </div>${panel("The dashed lines cross at the mean point. Drag any point.")}`;
   const state = {};
   let set = "pressure", unit = "K", time = 0;
   const view = board(stage, state, { taken: () => play.stop() });
 
   function show() {
     const s = SETS[set], u = UNITS[unit];
-    Object.assign(state, { scale: u.per, unit: `${unit}·${s.unit}`, range: { x: [264, 390], y: s.range } });
+    Object.assign(state, { units: [u.per, unit, s.unit], range: { x: [264, 390], y: s.range } });
     const back = (v) => (v - u.of(0)) / u.per;  // from this unit to K, where the plot has its points
     state.axes = { xTicks: u.ticks.map((v) => [back(v), v]), yTicks: s.ticks, xLabel: `temperature [${unit}]`, yLabel: s.label };
     for (const b of stage.querySelectorAll("[data-set], [data-unit]")) b.setAttribute("aria-pressed", b.dataset.set ? b.dataset.set === set : b.dataset.unit === unit);
@@ -42,7 +42,8 @@ export default function (stage) {
   }
   function load(name, upto) {
     set = name;
-    Object.assign(state, { x: [...T], y: [...SETS[name].y], upto });
+    const all = calculate(T, SETS[name].y);
+    Object.assign(state, { x: [...T], y: [...SETS[name].y], upto, whole: all.blue + all.orange });  // the bars: of the total area
     view.choose(null);
     show();
   }

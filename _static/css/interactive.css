@@ -305,6 +305,14 @@ html[data-theme="dark"] .pid-interactive {
 	line-height: 1.45;
 }
 
+/* The length, height and area of one rectangle. */
+.pid-tool .pid-tool__note.one {
+	min-height: 4.4em;
+	margin-top: 0;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+
 .pid-tool .pid-tool__hint {
 	color: var(--muted);
 	font-size: 0.85rem;

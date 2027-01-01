@@ -42,7 +42,7 @@ export default function (stage) {
       ${canvas("Scatter plot of 30 points, with a rectangle from each point to the mean point.")}
       <div class="pid-tool__buttons">${SETS.map(({ name }, i) => `<button type="button" data-set="${i}">${name}</button>`).join("")}
         <button type="button" class="pid-tool__play"></button></div>
-    </div>${panel("The dashed lines cross at the mean point. Drag any point. The bars are areas as fractions of the largest total possible.")}`;
+    </div>${panel("The dashed lines cross at the mean point. Drag any point. A full bar is the largest area possible: all points on a straight line.", true)}`;
   const state = {}, buttons = [...stage.querySelectorAll("[data-set]")];
   const view = board(stage, state, { taken: () => play.stop() });
   let invite;
