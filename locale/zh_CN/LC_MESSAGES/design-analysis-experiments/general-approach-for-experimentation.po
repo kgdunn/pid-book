@@ -1,0 +1,166 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "General approach for experimentation"
+msgstr "实验的一般方法"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"We complete this section with some guidance for experimentation in general. The main point is that"
+" experiments are never run in one go. You will always have more questions after the first round. "
+"Box, Hunter and Hunter (*Statistics for Experimenters*, 2nd edition, Wiley, 2005) provide two "
+"pieces of guidance on this:"
+msgstr ""
+"在本节的最后，我们给出一些关于实验的一般性建议。最重要的一点是，实验从来不是一次做完的。第一轮实验之后，您总会有更多的问题。Box、Hunter 和 Hunter（\\ *Statistics "
+"for Experimenters*\\ ，第 2 版，Wiley，2005）对此给出了两点建议："
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"\"The best time to plan an experiment is after you've done it\", a remark that they credit to R. "
+"A. Fisher. You will discover things from the previous experiment that you wish you had considered "
+"the first time around."
+msgstr "“规划实验的最佳时机，是在做完实验之后”，他们认为这句话出自 R. A. Fisher。您会从前一个实验中发现一些事情，并希望自己当初第一次就考虑到了它们。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"For the above reason, and as a rough rule, spend only about 25% of your time and budget on your "
+"first group of experiments. Keep some time aside to add more experiments and learn more about the "
+"system."
+msgstr "基于上述原因，作为一条粗略的规则，第一组实验只应使用大约 25% 的时间和预算。请留出一些时间，用来追加更多实验，进一步了解系统。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Three principles underpin the design of any experiment: randomization, replication, and blocking. "
+":ref:`Randomization <DOE-randomization>` runs the experiments in random order, so that unmeasured "
+"disturbances show up as noise rather than biasing a particular factor. Replication repeats one or "
+"more factor-level combinations, which gives a *model-independent* estimate of the noise (the "
+":ref:`pure error <DOE-lack-of-fit>`), separate from the residuals of any fitted model. "
+":ref:`Blocking <DOE_blocking_section>` groups the runs so that a known nuisance source of "
+"variation, such as a change of raw-material batch or a passage of time, is absorbed by a block "
+"effect instead of contaminating the factor effects. Replicates that fall in different blocks also "
+"differ by the block effect, so pure error comes only from replicates within the same block."
+msgstr ""
+"任何实验的设计都以三条原则为基础：随机化、重复实验和划分区组。\\ :ref:`随机化 <DOE-randomization>` "
+"是指按随机顺序进行实验，这样，未测量的干扰就会表现为噪声，而不会使某个特定因子产生偏差。重复实验是指把一个或多个因子水平组合再做一遍，由此得到一个\\ **不依赖于模型**\\ 的噪声估计值（即 "
+":ref:`纯误差 <DOE-lack-of-fit>`\\ ），它与任何拟合模型的残差是分开的。\\ :ref:`划分区组 <DOE_blocking_section>` "
+"是指把各次实验分组，使已知但并非研究对象的变异来源（例如原料批次的更换或时间的推移）被区组效应吸收，而不会混入因子效应。落在不同区组中的重复实验之间还相差一个区组效应，因此纯误差只能由同一区组内的重复实验得到。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **first phase** is usually *screening*. Screening designs are used when developing new "
+"products and tremendous uncertainty exists; or sometimes when a system is operating so poorly that"
+" one receives the go-ahead to manipulate the operating conditions wide enough to potentially upset"
+" the process, but learn from it."
+msgstr ""
+"**第一阶段**\\ 通常是\\ **筛选**\\ "
+"。在开发新产品、存在极大不确定性时，会使用筛选设计；有时，当系统运行得很差，以至于获准在足够宽的范围内调整操作条件（这可能会扰乱过程，但可以从中学习）时，也会使用筛选设计。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The ranges for each factor may also be uncertain; this is a perfect opportunity to identify "
+"suitable ranges for each factor."
+msgstr "每个因子的范围也可能是不确定的；这正是为每个因子确定合适范围的好机会。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"You also learn how to run the experiment on this system, as the operating protocol isn't always "
+"certain ahead of time. It is advisable to choose your first experiment to be the center point, "
+"since the first experiment will often \"fail\" for a variety of reasons (you discover that you "
+"need more equipment midway, you realize the protocol isn't sufficient, *etc*). Since the center "
+"point is not required to analyze the data, it is worth using that first run to learn about your "
+"system. If successful though, that center point run can be included in the least squares model."
+msgstr ""
+"您还会了解到如何在这个系统上进行实验，因为操作规程并不总是事先就能确定的。建议把中心点选为第一次实验，因为第一次实验常常会由于各种原因而“失败”（中途发现还需要更多设备，意识到操作规程不够完善，等等）。由于分析数据时并不需要中心点，所以值得用这第一次实验来了解系统。不过，如果这次实验成功了，也可以把这个中心点实验纳入最小二乘模型。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Include as many factors into as few runs as possible. Use a saturated, resolution III design, or a"
+" Plackett and Burman design."
+msgstr "用尽可能少的实验次数包含尽可能多的因子。使用分辨度为 III 的饱和设计，或 Plackett-Burman 设计。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Main effects will be aliased with two-factor interactions, but this is a preliminary investigation"
+" to isolate the important effects."
+msgstr "主效应会与二因子交互作用互为别名，但这是一项初步研究，目的是找出重要的效应。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"When curvature or interactions are expected among a few active factors, a :ref:`definitive "
+"screening design <DOE-definitive-screening-designs>` or an :ref:`OMARS design <DOE-omars-designs>`"
+" is an alternative: it screens at three levels and keeps the main effects unaliased with the two-"
+"factor interactions, for more runs."
+msgstr ""
+"如果预计少数几个活跃因子之间存在弯曲或交互作用，可以改用 :ref:`确定性筛选设计 <DOE-definitive-screening-designs>` 或 :ref:`OMARS 设计 "
+"<DOE-omars-designs>`\\ ：它在三个水平上进行筛选，并使主效应不与二因子交互作用互为别名，代价是需要更多次实验。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "The **second phase** is to add *sequential experiments* to the previous experiments."
+msgstr "**第二阶段**\\ 是在先前实验的基础上追加\\ **序贯实验**\\ 。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use the concept of foldover: switching the sign of the factor of interest to learn more about a "
+"single factor, or switch all signs to increase the design's resolution."
+msgstr "使用折叠的概念：改变所关注因子的符号，以便更多地了解单个因子；或者改变所有符号，以提高设计的分辨度。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If you had a prior screening experiment, use the concept of projectivity in the important factors "
+"to limit the number of additional experiments required."
+msgstr "如果之前做过筛选实验，可以对重要因子使用投影性的概念，以减少所需追加的实验次数。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Move to quarter and half-fractions of higher resolution, to better understand the main effects and"
+" 2-factor interactions."
+msgstr "转向分辨度更高的四分之一分式和半分式设计，以便更好地了解主效应和 2 因子交互作用。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones"
+" already made."
+msgstr "或者让 :ref:`最优设计 <DOE-optimal-designs>` 算法选择要在已完成的实验上追加哪些实验。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **third phase** is to start *optimizing* by exploring the response surface using the important"
+" variables discovered in the prior phases."
+msgstr "**第三阶段**\\ 是开始\\ **优化**\\ ，即利用前几个阶段发现的重要变量来探索响应曲面。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use full or half-fraction factorials to estimate the direction of steepest ascent or descent."
+msgstr "使用完全析因设计或半分式析因设计，估计最陡上升或最陡下降的方向。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Once you approach the optimum, then second order effects and curvature must be added to locate the"
+" optimum."
+msgstr "一旦接近最优点，就必须加入二阶效应和弯曲，才能找到最优点的位置。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If the first phase used a definitive screening or OMARS design, its runs may already support a "
+"second-order model in the active factors."
+msgstr "如果第一阶段使用了确定性筛选设计或 OMARS 设计，那么这些实验可能已经足以支持一个针对活跃因子的二阶模型。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **fourth phase** is to *maintain the process optimum* using the concepts of evolutionary "
+"operation (EVOP)."
+msgstr "**第四阶段**\\ 是利用调优操作（EVOP）的概念，\\ **使过程保持在最优点**\\ 。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Where the process allows small deliberate changes, an EVOP program helps to track the optimum as "
+"raw materials change, as fouling and catalyst deactivation take place, and as other slow moving "
+"disturbances have an effect."
+msgstr "如果过程允许有意地做小幅改变，那么在原料发生变化、出现结垢和催化剂失活，以及其他缓慢变化的干扰产生影响时，EVOP 计划有助于跟踪最优点。"
