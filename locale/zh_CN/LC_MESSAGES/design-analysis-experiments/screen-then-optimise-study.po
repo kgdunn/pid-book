@@ -1,0 +1,430 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr "先筛选后优化的完整示例：带放热限制的反应器中的六个因子"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"筛选和优化向过程提出的是不同的问题，因此，同时包含这两个阶段的研究可以针对各自的问题来设计每个阶段。筛选要用尽可能少的实验，把少数重要的因子与不重要的因子区分开。优化则要在最佳设置可能出现的任何地方都能很好地预测，而这个区域并不总是经典设计所填满的立方体：过程必须遵守的某个限制可能会切掉立方体的一角。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr "本节在一个模拟反应器上完成这两个阶段。由于反应器的真实行为是已知的，可以把推荐的设置与可能达到的最佳设置进行比较并打分。整个研究使用 36 次实验，分三步："
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"一个包含 17 次实验的六因子\\ :ref:`确定性筛选设计 <DOE-definitive-screening-designs>`\\ ，用\\ :ref:`分阶段分析 <DOE-"
+"analysing-economical-designs>`\\ 进行分析；"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr "一个包含 16 次实验的\\ :ref:`最优设计 <DOE-optimal-designs>`\\ ，只涉及三个重要的因子，并在放热限制之内构造；"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr "三次验证实验，在总\\ :ref:`合意性 <DOE-desirability>`\\ 最高的设置下进行。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "过程与问题"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr "一个催化反应在带搅拌和夹套的反应器中分批进行。产品的收率要尽可能高，而杂质必须低于 2.0%，达到这一水平的批次会被判为不合格。可能有影响的因子有六个："
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "低"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "高"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "温度 :math:`T`\\ ，°C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "反应时间 :math:`t`\\ ，min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "催化剂用量 :math:`C`\\ ，mol%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "压力 :math:`P`\\ ，bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "搅拌转速 :math:`S`\\ ，rpm"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "进料摩尔比 :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"筛选实验在实验室反应器中进行，优化实验在中试反应器中进行，而中试反应器还有一个额外的限制。一个批次放出的热量随反应物料体积的增大而增加，冷却夹套移走的热量则随夹套面积的增大而增加；对于形状相同的容器，容器越大，单位体积对应的面积就越小。因此，实验室反应器很容易冷却的配方，在中试反应器中放热的速度可能会超过夹套移热的速度。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr "放出的热量随温度和催化剂用量的升高而增加。在因子范围的一角，放热量超过了夹套的能力，工厂工程师用一条直线来近似这个限制："
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"其中 :math:`T` 的单位是 °C，\\ :math:`C` 的单位是 mol%。在 200 °C 时，催化剂用量不能超过 1.5 mol%；而在 187.5 °C "
+"及以下，范围内的任何用量都是允许的。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "用模拟器代替反应器"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"模拟器的真实模型写在下面的代码中，采用编码单位：每个因子从低设置的 :math:`-1` 变化到高设置的 :math:`+1`\\ "
+"。只有温度、反应时间和催化剂用量影响响应；压力、搅拌转速和进料比没有影响。每个批次都会加入噪声，收率噪声的标准差为 0.5 个百分点，杂质噪声的标准差为 0.05 "
+"个百分点。模拟器对两个反应器采用相同的化学反应，因此放热限制是二者之间唯一的区别。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"分析时只能看到模拟得到的测量值；真实模型只在最后使用一次，用来给答案打分。本节的每一幅图都可以用 ``process_improve`` "
+"重现。每个代码块都会导入自己所需的内容，并重复使用前面代码块中的变量，因此请按顺序粘贴。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "用十七次实验找出重要的因子"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"带有虚拟因子的确定性筛选设计，在检验每个主效应时所用的误差估计值，不会因任何二次效应或交互作用效应而产生偏差。六个因子的最小确定性筛选设计有 13 次实验，即一个 6 "
+"阶会议矩阵、它的符号翻转副本和一次中心点实验，没有留给虚拟因子的列。如果要求 17 次实验，设计就改由 8 阶会议矩阵构造，其中没有分配给任何因子的两列就是\\ **虚拟因子**\\ （\\ "
+"*fake factors*\\ "
+"）。折叠使每个主效应列（包括虚拟因子的列）都与每个二次项列和交互作用列正交，因此，在不存在三阶效应时，虚拟因子只反映噪声。在对哪些效应活跃作出任何假设之前，它们就为分析提供了 2 个误差自由度。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"分阶段分析首先检验主效应，以虚拟因子得到的误差估计值为依据。然后，它把不活跃的主效应合并到该估计值中，并搜索二阶项。这里采用的设置是强遗传性，此时搜索仅限于主效应活跃的因子：只有当一个二次项或交互作用项所含因子的主效应都活跃时，该项才可以进入模型。两个响应都要分析，因为第二个实验必须对两者都建模。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"两个响应对因子的区分是一样的。温度、反应时间和催化剂用量的 p 值低于 0.003，压力、搅拌转速和进料比的 p 值为 0.11 "
+"或更大。选出的二阶项与模拟器模型中的二阶项完全一致，这种核对只有在模拟中才能做到。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr "这一结果取决于遗传性的设置。强遗传性适合这次筛选：它有六个候选因子，只有 17 次实验，并且有三个很大的主效应。同样的数据，不要求遗传性时："
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr "对于收率，搜索现在选出了两个含搅拌转速的项，而模拟器中并没有这两项；同时，它漏掉了反应时间和催化剂用量的弯曲。杂质的模型则相同。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr "对团队来说，第二个实验只需要三个因子，而不是六个；压力、搅拌转速和进料比可以保持在最方便的任何值。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr "该实验拟合三个活跃因子的完整二次模型，共 10 个系数，而不是只拟合筛选所选出的项。筛选没有多少实验可以用于二阶项，而对弯曲建模正是第二个实验的目的。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "在放热限制之内构造第二个设计"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"当某个限制切掉区域的一角时，布置在整个立方体上的经典响应曲面设计要么会把实验放在过程无法到达的地方，要么在缩小到能够放入之后，使一部分允许的区域得不到考察。最优设计则是针对给定的模型，在剩下的区域内构造的，正如\\"
+" :ref:`带约束的二因子例子 <DOE-constrained-optimal-example>`\\ "
+"所示。面心中心复合设计（CCD）的每次实验都在因子范围之内，但它有两个立方体顶点超出了放热限制。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr "十七次筛选实验中也有三次超出了这个限制，这在实验室反应器中是可以接受的。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+"针对 :math:`T`\\ 、\\ :math:`t` 和 :math:`C` 的二次模型，构造了三个包含 16 次实验的设计，每个设计优化一个不同的准则；16 次实验留下 6 "
+"个误差自由度。其中两个准则使用\\ **预测方差**\\ ：拟合模型在某一点的预测值的方差，以噪声方差为单位（见\\ :ref:`预测方差 <DOE-judging-and-comparing-"
+"designs>`\\ ）。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"**D-最优**\\ 使 10 个系数的联合置信区域尽可能小。它的度量是 D-效率，即 :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N`\\ ，其中"
+" :math:`p` 为系数个数，\\ :math:`N` 为实验次数；数值越高越好。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr "**I-最优**\\ 使区域内预测方差的平均值尽可能小。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "**G-最优**\\ 使区域内预测方差的最大值尽可能小。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"每个设计都在构造它时所用的区域上评价，\\ ``evaluate_design`` 会从设计中读取该区域。三个设计都有 16 次实验，因此它们的预测方差可以直接比较，不需要按实验次数进行标度。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"每个设计在自身准则所优化的度量上都是最好的，没有一个设计在三个度量上都最好，因此选择取决于设计的用途。在这里，将在整个区域内用拟合模型搜索最佳设置，所以重要的是模型在整个区域上的平均预测效果。这正是"
+" I-最优设计所最小化的度量，团队要做的就是这个设计。如果团队必须限制区域内任何一处最差的预测，就会改用 G-最优设计；如果想要的是系数本身，就会采用 D-最优设计。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ":ref:`设计空间比例图 <DOE-fds-plot>`\\ 显示每个设计的预测方差在区域内如何分布，而不只是显示其平均值和最大值。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"D-最优、I-最优和 G-最优设计的设计空间比例曲线。I-最优曲线从左端开始一直最低，直到最右侧才升到另外两条曲线之上。D-最优和 G-最优曲线几乎重合，直到区域的最后百分之几才分开。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"三个 16 "
+"次实验的设计的设计空间比例曲线，每个设计都在放热限制之内的区域上评价。除最右侧外，I-最优曲线处处最低；在最右侧，它升到另外两条曲线之上，达到三者中最大的最大值：该设计在区域的一小部分接受更差的最坏情况，以换取其他各处更低的预测方差。D-最优和"
+" G-最优曲线几乎重合，直到区域的最后百分之几；在那里，G-最优设计的最大值保持最低。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr "下图在温度和催化剂用量的平面上，并排显示面心 CCD 和 I-最优设计。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr "两幅催化剂用量对温度的图。左图为面心中心复合设计的 17 次实验，其中两次位于超出放热限制的阴影角内。右图为 I-最优设计的 16 次实验，没有一次超出限制，有三次恰好位于限制线上。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"面心 CCD（左）和 I-最优设计（右）在温度和催化剂用量平面上的分布，反应时间用标记的形状表示。CCD "
+"有两个立方体顶点超出放热限制（朱红色）。I-最优设计的每次实验都在限制之内，并有三次恰好位于限制线上，研究的下一部分正是在那里找到最佳设置。温度和用量相同的实验并排画出，反应时间最短的在左边；重复的实验在其标记上方注明次数。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "在限制之内选择设置，并加以验证"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"当响应朝着被限制切掉的那一角改善时，允许的最佳设置就位于限制线上；只在允许区域内搜索的优化程序会在那里找到它们。在反应器中按 I-最优设计的 16 个设置进行实验，并为每个响应拟合一个二次模型。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr "残差标准差接近模拟器的噪声，即 0.5 和 0.05 个百分点，因此两个二次模型的拟合都已达到噪声所允许的接近程度。在真实的研究中，会用重复实验的离散程度来做同样的比较。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"两个目标用从 0 到 1 的合意性斜坡来评分：收率在 70% 时为 0，到 80% 时为 1；杂质在 1.6% 时为 1，到 2.0% 的不合格水平时为 "
+"0。总合意性是两个评分的几何平均值，因此，预测会达到不合格水平的设置，无论收率如何，得分都为零。把 I-最优设计的区域传给优化程序，可以使搜索保持在放热限制之内。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr "推荐的设置位于放热限制线上，下图说明了原因。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"左图为拟合收率随温度和催化剂用量变化的等高线图，收率朝着超出放热限制的灰色一角升高，限制线上有一颗星。右图为收率合意性、杂质合意性和总合意性随反应时间的变化；总合意性在 20.4 min "
+"处达到峰值。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"研究推荐这些设置的原因。左：推荐反应时间下的拟合收率，只画出放热限制允许的部分。收率朝着超出限制的灰色一角升高，因此允许的最佳设置（星号）位于限制线上。右：在推荐的温度和用量下，沿反应时间来看，反应时间越长，收率合意性越高，而杂质合意性越低。它们的几何平均值，即总合意性，在两者达到平衡处最高。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"推荐的设置只是一个预测，验证实验则在将要使用它的地方检验这个预测。在推荐的设置下进行三个批次，并把每个观测值与单次新实验的 95% "
+"预测区间进行比较：这个区间针对的是未来的一个批次，而不是长期平均值（见\\ :ref:`对最优点的了解有多准确？ <DOE-uncertainty-at-the-optimum>`\\ ）。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr "全部六个观测值都落在各自的区间之内，因此，模型对推荐设置下各批次的预测，与它们对 16 次实验的拟合所表明的一样好。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "研究结果与最佳设置有多接近"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"这 36 次实验找到的设置，其总合意性达到了反应器在放热限制之内所能达到的最佳值的 "
+"99.2%。最佳设置是这样得到的：把模拟器的真实模型（而不是拟合模型）交给同一个优化程序，并采用相同的目标和区域；然后用真实的响应对两组设置打分。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr "两组设置都位于放热限制线上，沿该线只相差几度；它们给出的真实收率和真实杂质之间的差别，远小于批次之间的噪声。对于操作反应器的人来说，仅凭少数几个批次，无法把这两个配方区分开。"
