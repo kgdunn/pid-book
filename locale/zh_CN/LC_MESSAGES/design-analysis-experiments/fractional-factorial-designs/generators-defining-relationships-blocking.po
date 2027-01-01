@@ -1,0 +1,399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators and defining relationships"
+msgstr "生成元与定义关系"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Calculating which main effects and two-factor interactions will be confounded with each other, "
+"called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious "
+"for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding "
+"pattern."
+msgstr ""
+"当 :math:`k` 的值较大时，计算哪些主效应和二因子交互作用会彼此混杂（称为\\ :index:`混杂模式 <pair: confounding pattern; "
+"experiments>`\\ ）可能很繁琐。这里介绍一种计算混杂模式的简便方法。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors "
+"are written down, then the final :math:`k^\\text{th}` factor is *generated* from the product of "
+"the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors "
+"**A**, **B**, **C** and **D**. The half-fraction has :math:`\\frac{1}{2} 2^4 = 2^3 = 8` "
+"experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
+msgstr ""
+"回想一下，对于 :math:`2^k` 析因设计的半分式，先写出前 :math:`k-1` 个主因子，然后由前面 :math:`k-1` 个因子的乘积\\ **生成**\\ 最后一个因子，即第 "
+":math:`k^\\text{th}` 个因子。考虑含因子 **A**\\ 、\\ **B**\\ 、\\ **C** 和 **D** 的 :math:`2^4` 半分式设计。该半分式有 "
+":math:`\\frac{1}{2} 2^4 = 2^3 = 8` 次实验，因此我们写出因子 **A**\\ 、\\ **B** 和 **C** 的 :math:`2^3` 析因设计，然后设定："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This is called the *generating relation* for the design. Here are some rules when working with "
+"this notation:"
+msgstr "这称为该设计的\\ **生成关系**\\ （\\ *generating relation*\\ ）。使用这种记号时，有以下规则："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by itself is the identity, or intercept column: **A** :math:`\\times` **A = "
+"I**, **B** :math:`\\times` **B = I**, etc. Think about that: if you look at the previous designs "
+"we have written out, this makes sense. Any column multiplied by itself is equal to a column of "
+"ones."
+msgstr ""
+"一个因子与自身相乘得到单位元，即截距列：\\ **A** :math:`\\times` **A = I**\\ ，\\ **B** :math:`\\times` **B = I**\\ "
+"，等等。想一想，看看前面写出的那些设计，就会明白这是合理的。任何一列与自身相乘，都等于全为一的列。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\\times` **I"
+" = D**"
+msgstr "一个因子与全为一的列相乘，等于它自身。例如：\\ **D** :math:`\\times` **I = D**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The intercept **I** is simply a column of ones, which is what the intercept column is. And for "
+"emphasis: **I** :math:`\\times` **I = I**."
+msgstr "截距 **I** 就是全为一的列，截距列正是如此。再强调一下：\\ **I** :math:`\\times` **I = I**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic "
+"equation, we can multiply both sides by **D** to get **D** :math:`\\times` **D** = **ABC** "
+":math:`\\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result "
+"is to substitute the generating relationship for **D**: **ABC** :math:`\\times` **D** =  **ABC** "
+":math:`\\times` **ABC = AABBCC = I I I = I = ABCD**."
+msgstr ""
+"可以代入\\ **生成关系** **D = ABC**\\ ，并且像处理代数方程那样，在两边同乘以 **D**\\ ，得到 **D** :math:`\\times` **D** = "
+"**ABC** :math:`\\times` **D**\\ ，化简后为 **I** = **ABCD**\\ 。得到同样结果的另一种方法是，用生成关系代替 **D**\\ ：\\ "
+"**ABC** :math:`\\times` **D** = **ABC** :math:`\\times` **ABC = AABBCC = I I I = I = ABCD**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we "
+"started with the *generating relation* and simplified it by multiplying the terms in that "
+"relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, "
+"and ended up with **I = ABCD**."
+msgstr ""
+"最后这部分 **I = ABCD** 称为该设计的\\ **定义关系**\\ （\\ *defining relation*\\ ）。请注意，我们从\\ **生成关系**\\ "
+"出发，把该关系中的各项彼此相乘，从而将其化简。由于有两项，即 **ABC** 和 **D**\\ ，我们把它们相乘，最后得到 **I = ABCD**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "This is our defining relationship for this design:"
+msgstr "该设计的定义关系为："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"We will discuss this topic again later with more examples. The main point though is that the "
+"effects which are aliased (confounded) with each other can be found quickly by multiplying the "
+"effect we are interested in by the defining relationship. For example, if we wanted to know what "
+"the main effect **A** would be confounded with in this :math:`2^{4-1}` half fraction we should "
+"multiply **A** by the defining relationship as in"
+msgstr ""
+"后面我们会用更多的例子再次讨论这一主题。不过，要点在于：把我们感兴趣的效应乘以定义关系，就可以很快找出哪些效应互为别名（彼此混杂）。例如，如果想知道在这个 :math:`2^{4-1}` "
+"半分式设计中主效应 **A** 会与什么混杂，就应该用 **A** 乘以定义关系，如下所示"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"indicating that **A** is aliased with the 3-factor interaction **BCD**.  What is the aliasing for "
+"these effects:"
+msgstr "这表明 **A** 与 3 因子交互作用 **BCD** 互为别名。以下这些效应的别名是什么："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is main effect **B** aliased with? (*Answer*: **ACD**)"
+msgstr "主效应 **B** 与什么互为别名？（答案：\\ **ACD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is the 2fi **AC** aliased with? (*Answer*: **BD**)"
+msgstr "2fi（二因子交互作用）\\ **AC** 与什么互为别名？（答案：\\ **BD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Another example**:"
+msgstr "**另一个例子**\\ ："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning back to the :math:`2^{3-1}` half fraction in the :ref:`previous section <DOE-half-"
+"fractions>`, use the generating relation to verify the aliasing of main-effects and two-factor "
+"interactions derived earlier by hand."
+msgstr ""
+"回到\\ :ref:`前一节 <DOE-half-fractions>`\\ 中的 :math:`2^{3-1}` 半分式设计，用生成关系验证前面手工推导出的主效应与二因子交互作用之间的别名关系。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First calculate the defining relationship. It is **I** = ....."
+msgstr "首先计算定义关系。它是 **I** = ....."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **BC**)"
+msgstr "**A** 的别名？（答案：\\ **BC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **AC**)"
+msgstr "**B** 的别名？（答案：\\ **AC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AB**: recall this is how we generated that half fraction)"
+msgstr "**C** 的别名？（答案：\\ **AB**\\ ：回想一下，我们正是这样生成那个半分式的）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for the intercept term, **I**? (*Answer*: **ABC**)"
+msgstr "截距项 **I** 的别名？（答案：\\ **ABC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Yet another example**:"
+msgstr "**再举一个例子**\\ ："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Which aliasing (confounding) would occur if you decided for a :math:`2^{4-1}` design to generate "
+"the half-fraction by using the 2-factor interaction term **AC** rather than the 3-factor "
+"interaction term **ABC**."
+msgstr "对于 :math:`2^{4-1}` 设计，如果您决定用 2 因子交互作用项 **AC**\\ ，而不是 3 因子交互作用项 **ABC** 来生成半分式，会出现怎样的别名（混杂）？"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First write out your generating relationship: **D** = **AC**"
+msgstr "首先写出生成关系：\\ **D** = **AC**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Now calculate the defining relationship: **I** = ...."
+msgstr "然后计算定义关系：\\ **I** = ...."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **CD**)"
+msgstr "**A** 的别名？（答案：\\ **CD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **ABCD**)"
+msgstr "**B** 的别名？（答案：\\ **ABCD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AD**)"
+msgstr "**C** 的别名？（答案：\\ **AD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the "
+"main effects of **A**, **C** and **D**, which could be important, are each aliased with a 2fi (**A"
+" = CD**, **C = AD**, **D = AC**). Had we generated the design with the usual 3fi term, **ABC**, "
+"the main effects would only be aliased with three-factor interactions (3fi)."
+msgstr ""
+"为什么这种选择不如用 **D = ABC** 来生成半分式？答案：主效应 **A**\\ 、\\ **C** 和 **D** 可能很重要，而它们各自都与一个 2fi 互为别名（\\ **A = "
+"CD**\\ 、\\ **C = AD**\\ 、\\ **D = AC**\\ ）。如果用通常的 3fi（三因子交互作用）项 **ABC** "
+"来生成设计，主效应就只会与三因子交互作用（3fi）互为别名。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generating the complementary half-fraction"
+msgstr "生成互补的半分式"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning to our example in the :ref:`previous section <DOE-half-fractions>` of a half-fraction "
+"from a full :math:`2^3` factorial, and imagine the half-fraction of 4 runs was completed. Imagine "
+"that all 3 factors showed significant effect on the outcome. Further, imagine that one of the "
+"factors actually gave a direction opposite to what was expected. This is really interesting, and "
+"unexpected new knowledge."
+msgstr ""
+"回到\\ :ref:`前一节 <DOE-half-fractions>`\\ 中由 :math:`2^3` 完全析因设计得到半分式的例子，设想这个含 4 次实验的半分式已经完成。设想全部 3 "
+"个因子都对响应有显著影响。再设想其中一个因子的作用方向实际上与预期相反。这是非常有意思的、意料之外的新知识。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The original generator was **C = AB** and the defining relation was **I = ABC**; so factor **C** "
+"was aliased with the 2fi of **AB**. If it was factor **C** that had an opposite sign, it could be "
+"due to **C**, or due to **AB**. So you wish to complete the full-factorial and run the other half "
+"fraction to find out. This will help clarify that interesting factor, because it will remove the "
+"aliasing when you then analyze all 8 data points together."
+msgstr ""
+"原来的生成元是 **C = AB**\\ ，定义关系是 **I = ABC**\\ ；因此，因子 **C** 与 2fi **AB** 互为别名。如果符号相反的正是因子 **C**\\ "
+"，那么原因可能是 **C**\\ ，也可能是 **AB**\\ 。所以，您希望进行另一半实验，完成整个完全析因设计，以便弄清原因。这有助于弄清那个有意思的因子，因为把全部 8 "
+"个数据点放在一起分析时，别名就消除了。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The defining relation for the complementary half-fraction is **I = -ABC**, or multiply both sides "
+"by **C** to equivalently obtain **IC = C = -AB**. This shows the complementary half fraction is in"
+" fact generated by **C = -AB**, while the original half-fraction was generated by **C = AB**. This"
+" is a general rule that applies to half-fractions."
+msgstr ""
+"互补半分式的定义关系是 **I = -ABC**\\ ；或者在两边同乘以 **C**\\ ，等价地得到 **IC = C = -AB**\\ 。这表明互补的半分式实际上是由 **C = -AB**"
+" 生成的，而原来的半分式是由 **C = AB** 生成的。这是适用于半分式的一般规则。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Let's return to the table in the :ref:`previous section <DOE-half-fractions>` and generate the "
+"other 4 runs from that **C = -AB** generating relation:"
+msgstr "让我们回到\\ :ref:`前一节 <DOE-half-fractions>`\\ 的表格，由生成关系 **C = -AB** 生成另外 4 次实验："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A cube with factor A from left to right, factor B from bottom to top and factor C from front to "
+"back. Four corners are closed points with a response: y5 at low A, low B and low C; y6 at high A, "
+"low B and high C; y7 at low A, high B and high C; and y8 at high A, high B and low C. The other "
+"four corners are open points."
+msgstr ""
+"立方体，因子 A 从左到右，因子 B 从下到上，因子 C 从前到后。四个顶点是标有响应的实心点：y5 位于 A 低、B 低、C 低处；y6 位于 A 高、B 低、C 高处；y7 位于 A 低、B "
+"高、C 高处；y8 位于 A 高、B 高、C 低处。另外四个顶点是空心点。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"After running these additional 4 experiments shown (in random order of course) we have a complete "
+"set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor "
+"interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs."
+" Confirm it for yourself visually in the plot alongside."
+msgstr ""
+"完成上面所示的这 4 次追加实验（当然是按随机顺序）之后，我们就有了完整的一组 8 次实验。把所有数据放在一起分析，就可以计算主效应和二因子交互作用，而没有别名，因为这又回到了通常的、有 "
+":math:`2^3` 次实验的完全析因设计。请在旁边的图中自己直观地确认这一点。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So we see that we can always complete our half-fraction by creating a complementary fraction. This"
+" complementary fraction is found by flipping the sign on the generating factor. For example, "
+"changing the sign from **C = AB** to **C = -AB**. In the illustration this is equivalent to "
+"running the 4 experiments at the closed circles."
+msgstr ""
+"由此可见，我们总是可以通过构造互补的分式来补全半分式。把用于生成的因子的符号反过来，就得到这个互补的分式。例如，把符号从 **C = AB** 改为 **C = -AB**\\ "
+"。在图中，这相当于进行实心圆处的 4 次实验。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators: to determine confounding due to blocking"
+msgstr "生成元：用来确定划分区组造成的混杂"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Generators are also great for determining the blocking pattern. Consider the case, worked in the "
+":ref:`section on blocking <DOE-Blocking-and-confounding>`, where there is only enough material to "
+"run two sets of 4 experiments to complete a :math:`2^3` full factorial. Each set of 4 runs is "
+"called a block. An unintended disturbance could be introduced by running the first half-fraction "
+"on different materials to the second half-fraction. That section shows why the two blocks of "
+"experiments are intentionally confounded with the 3-factor interaction, **ABC**. So if there is an"
+" effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, "
+"it will show up as a significant coefficient for :math:`b_{ABC}`."
+msgstr ""
+"生成元也非常适合用来确定区组的划分方式。考虑\\ :ref:`关于划分区组的一节 <DOE-Blocking-and-confounding>`\\ 中讨论过的情况：原料只够进行两组各 4 "
+"次实验，合起来完成一个 :math:`2^3` 完全析因设计。每组 4 "
+"次实验称为一个区组。第一个半分式和第二个半分式使用不同的原料，可能会引入并非有意的干扰。该节说明了为什么要有意让两个实验区组与 3 因子交互作用 **ABC** "
+"混杂。因此，如果区组（即原料）有影响，或者确实存在 3 因子交互作用，它就会表现为 :math:`b_{ABC}` 的系数显著。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a "
+":math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the "
+"complementary half-fraction. With two blocks, confound the block effect with the highest-order "
+"interaction. Then block 1 runs will have that highest interaction factor with all negative signs, "
+"and block 2 will have all positive signs for that interaction factor, as in the :ref:`blocking "
+"example <DOE-Blocking-and-confounding>`. With more than two blocks the products of the block "
+"generators are confounded with blocks too, so the choice needs more care, as the next subsection "
+"shows."
+msgstr ""
+"因此，\\ **一般来说**\\ ，如果分两个区组进行 :math:`2^k` 完全析因设计，就应当先构造一个 :math:`2^{k-1}` "
+"半分式作为第一个区组，然后用互补的半分式作为另一个区组。在有两个区组时，让区组效应与最高阶的交互作用混杂。这样，在区组 1 的各次实验中，该最高阶交互作用的符号全为负；在区组 2 "
+"中，该交互作用的符号全为正，就像\\ :ref:`划分区组的例子 <DOE-Blocking-and-confounding>`\\ "
+"那样。当区组多于两个时，区组生成元的乘积也会与区组混杂，因此选择时需要更加小心，下一小节将说明这一点。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Here are the block generators you can use when splitting a :math:`2^k` factorial in 2 blocks:"
+msgstr "把 :math:`2^k` 析因设计划分为 2 个区组时，可以使用以下区组生成元："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Design"
+msgstr "设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 1 defining relation"
+msgstr "区组 1 的定义关系"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 2 defining relation"
+msgstr "区组 2 的定义关系"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Blocking into more than two groups"
+msgstr "划分为多于两个区组"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but"
+" there is only enough material for two experiments from each lot, so the eight runs are split "
+"across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the "
+"differences between lots do the least damage."
+msgstr ""
+"如果干扰的水平多于两个，该怎么办？假设必须进行一个 :math:`2^3` 析因设计，但每批原料只够两次实验，因此八次实验要分配到四批原料上。我们有 :math:`g = 4` "
+"个组，希望对它们作出安排，使各批原料之间的差异造成的损害最小。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` "
+"factorial, with two new indicator variables **D** and **E** labelling the four lots."
+msgstr "找出能够给这 :math:`g` 个组编号的最小的完全析因设计：这里是一个 :math:`2^2` 析因设计，用两个新的指示变量 **D** 和 **E** 来标记四批原料。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Lot of material"
+msgstr "原料批号"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"It is as if we have added two new variables to the :math:`2^3` factorial: alongside the real "
+"factors **A**, **B** and **C**, the block indicators **D** and **E** record which lot was used "
+"(for lot 3, :math:`D = -1` and :math:`E = +1`). Three contrasts (weighted sums of the responses "
+"whose weights add to zero) carry the differences among the four lots: **D**, **E**, and their "
+"product **DE**. The goal is to keep those three block contrasts away from the effects we care "
+"about, and especially away from the main effects."
+msgstr ""
+"这就好像在 :math:`2^3` 析因设计中增加了两个新变量：除了真正的因子 **A**\\ 、\\ **B** 和 **C** 之外，区组指示变量 **D** 和 **E** "
+"记录使用的是哪一批原料（对于第 3 批，\\ :math:`D = -1`\\ ，\\ :math:`E = +1`\\ "
+"）。有三个对比（响应的加权和，其各权重之和为零）承载了四批原料之间的差异：\\ **D**\\ 、\\ **E** 以及它们的乘积 **DE**\\ "
+"。目标是让这三个区组对比避开我们关心的效应，尤其是避开主效应。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A tempting but poor choice is **D = ABC** and **E = BC**. The generators are then **I = ABCD** and"
+" **I = BCE**, and the defining relationship lists the generators and all their products, **I = "
+"ABCD = BCE = ADE** (the product **ABCD** :math:`\\times` **BCE** repeats **B** and **C**, and any "
+"letter times itself is the identity, which leaves **ADE**). The three block contrasts are "
+"therefore **D = ABC**, **E = BC**, and **DE = A**. That last one is the trouble: **DE = A** means "
+"the difference between the lots is confounded with the main effect of **A**. If the lots happen to"
+" differ, that difference is indistinguishable from a real **A** effect, and a main effect is what "
+"we least want to lose."
+msgstr ""
+"一个看似诱人但不好的选择是 **D = ABC** 和 **E = BC**\\ 。这时生成元为 **I = ABCD** 和 **I = BCE**\\ ，而定义关系列出各生成元及其所有乘积，即"
+" **I = ABCD = BCE = ADE**\\ （乘积 **ABCD** :math:`\\times` **BCE** 中 **B** 和 **C** "
+"重复出现，而任何字母与自身相乘都是单位元，因此剩下 **ADE**\\ ）。于是，三个区组对比为 **D = ABC**\\ 、\\ **E = BC** 和 **DE = A**\\ "
+"。问题就出在最后一个：\\ **DE = A** 意味着各批原料之间的差异与 **A** 的主效应混杂。如果各批原料恰好不同，那么这种差异就无法与真正的 **A** "
+"效应区分开来，而主效应正是我们最不愿意失去的。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A better choice is **D = AB** and **E = AC** (any two distinct two-factor interactions will do). "
+"The generators are **I = ABD** and **I = ACE**, giving the defining relationship **I = ABD = ACE ="
+" BCDE** (the product **ABD** :math:`\\times` **ACE** repeats **A**, which cancels to the identity,"
+" leaving **BCDE**). Now the three block contrasts are **D = AB**, **E = AC**, and **DE = BC**, all"
+" two-factor interactions. No main effect is confounded with a block; the price of blocking falls "
+"entirely on the three two-factor interactions **AB**, **AC** and **BC**, which is usually "
+"acceptable."
+msgstr ""
+"更好的选择是 **D = AB** 和 **E = AC**\\ （任意两个不同的二因子交互作用都可以）。生成元为 **I = ABD** 和 **I = ACE**\\ ，由此得到定义关系 "
+"**I = ABD = ACE = BCDE**\\ （乘积 **ABD** :math:`\\times` **ACE** 中 **A** 重复出现，相乘后成为单位元，剩下 **BCDE**\\"
+" ）。现在，三个区组对比为 **D = AB**\\ 、\\ **E = AC** 和 **DE = BC**\\ "
+"，它们都是二因子交互作用。没有任何主效应与区组混杂；划分区组的代价完全由三个二因子交互作用 **AB**\\ 、\\ **AC** 和 **BC** 承担，这通常是可以接受的。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Rather than search for the best assignment by trial and error, you can read it from a table, such "
+"as Table 5A.1 (page 221) in the second edition of Box, Hunter and Hunter, which lists the "
+"generators to use for each combination of factor count and block size. For this example you would "
+"use the row with :math:`k = 3` and a block size of 2. The same reference (page 219) works a larger"
+" case: a 64-run experiment split into 8 blocks of 8 runs."
+msgstr ""
+"不必通过反复试验来寻找最佳的分配方式，可以从表格中查出，例如 Box、Hunter 和 Hunter 第二版中的表 5A.1（第 221 "
+"页），该表列出了因子个数与区组大小的每种组合应使用的生成元。对于这个例子，应使用 :math:`k = 3`\\ 、区组大小为 2 的那一行。同一文献（第 219 页）还讨论了一个更大的例子：把 "
+"64 次实验划分为 8 个区组，每个区组 8 次实验。"
