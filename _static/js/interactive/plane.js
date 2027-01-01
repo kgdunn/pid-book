@@ -175,7 +175,7 @@ export default function (stage) {
 
   const spin = (dx, dy) => { view = [view[0] + dx, clamp(view[1] + dy, 0.08, 1.3)]; draw(); };
   correlation.addEventListener("input", () => { correlate(Number(correlation.value)); draw(); });
-  leaving.addEventListener("input", () => { leave(Number(leaving.value) === ALL.length ? -1 : Number(leaving.value)); start(); });
+  leaving.addEventListener("input", () => { leave(Number(leaving.value) === ALL.length ? -1 : Number(leaving.value)); draw(); start(); });
   turnable(space, { by: (dx, dy) => spin(-0.011 * dx, 0.009 * dy) });
   arrows(space, (dx, dy) => spin(-0.1 * dx, 0.08 * dy));
   draw();
