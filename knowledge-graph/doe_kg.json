@@ -4241,7 +4241,7 @@
    "definition": "Ways to remove the redundant indicator column: reference coding drops one level, sum coding makes level effects sum to zero, cell-means coding drops the intercept. Coefficients change meaning.",
    "aliases": [],
    "book_label": "profile-coding-intro",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:430",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:438",
    "quote": "the choice fixes what each compound coefficient means:",
    "found_as": [],
    "book_file": "product-development-product-improvement/mixed-level-profile-case-study.rst",
@@ -4258,7 +4258,7 @@
    "definition": "A categorical-by-continuous interaction carries one coefficient fewer than the number of levels; one F-test checks them all at once, showing the slopes differ without naming which level.",
    "aliases": [],
    "book_label": "APPS_mixed_level_profile_case_study",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:578",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:610",
    "quote": "compounds. The F-test is a single joint test of all five at once: it weighs the drop in the",
    "found_as": [],
    "book_file": "product-development-product-improvement/mixed-level-profile-case-study.rst",
@@ -7878,14 +7878,14 @@
    "source": "coding_schemes_for_a_categorical_factor",
    "type": "APPLIES_TO",
    "target": "categorical_factor",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:418",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:434",
    "also": []
   },
   {
    "source": "coding_schemes_for_a_categorical_factor",
    "type": "USES",
    "target": "indicator_variable",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:353",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:369",
    "also": []
   },
   {
@@ -7906,7 +7906,7 @@
    "source": "joint_f_test_of_a_categorical_interaction",
    "type": "USES",
    "target": "categorical_factor",
-   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:563",
+   "evidence": "product-development-product-improvement/mixed-level-profile-case-study.rst:605",
    "also": []
   },
   {
@@ -7943,7 +7943,7 @@
    "source": "standard_order",
    "type": "CONTRASTS_WITH",
    "target": "randomization",
-   "evidence": "design-analysis-experiments/design-analysis-experiments-exercises.rst:727",
+   "evidence": "design-analysis-experiments/design-analysis-experiments-exercises.rst:859",
    "also": [
     "reviewed_text_1"
    ]
