@@ -270,6 +270,8 @@ paragraph of `<page>.rst` with its Spanish text. Equations, code and figures sta
 - To add a page, copy its `.pot` file from `_build/locale/` to `locale/<language>/LC_MESSAGES/`
   with the ending `.po`, and fill in the translations. To add a language, add it to `EDITIONS` in
   `my-extensions/translations.py` as well.
+- `locale/terms.csv` lists the Spanish and French word for each statistical term. Use it for every
+  page, and add a term that it lacks.
 - `tests/test_translations.py` checks that each translated paragraph keeps the equations, links and
   numbers of the English one.
 
