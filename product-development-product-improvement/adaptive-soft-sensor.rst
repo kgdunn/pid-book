@@ -211,6 +211,7 @@ accounts for about three quarters of the mean squared error.
 	    xanchor="left", xshift=6, font=dict(color=ORANGE, size=12))
 	fig.update_layout(xaxis_title="Time since start [months]",
 	    yaxis_title="Vapour pressure [kPa]", height=380,
+	    yaxis_range=[15, 100],  # the predictions during shutdowns go off this scale
 	    margin=dict(l=70, r=20, t=30, b=50))
 	fig.show()
 
@@ -255,10 +256,10 @@ for every hour:
 
 	fig = make_subplots(rows=2, cols=1, shared_xaxes=True,
 	    subplot_titles=("Hotelling's T² (99% limit)", "SPE (99% limit)"))
-	fig.add_trace(go.Scatter(x=vp["month"], y=static_t2,
+	fig.add_trace(go.Scatter(x=vp["month"], y=static_t2, showlegend=False,
 	                         line=dict(color=DARK_BLUE, width=0.5)), row=1, col=1)
 	fig.add_hline(y=t2_lim, line_color="black", row=1, col=1)
-	fig.add_trace(go.Scatter(x=vp["month"], y=static_spe,
+	fig.add_trace(go.Scatter(x=vp["month"], y=static_spe, showlegend=False,
 	                         line=dict(color=DARK_BLUE, width=0.5)), row=2, col=1)
 	fig.add_hline(y=spe_lim, line_color="black", row=2, col=1)
 	# mark the times a laboratory sample was taken, as a row of asterisks in each panel
@@ -568,10 +569,10 @@ added scatter. Compare the two on your own data before you choose the more compl
 	fig.add_hline(y=0, line_color="black", line_width=0.8)
 	# start of the testing data
 	fig.add_vline(x=test_start, line_color=ORANGE, line_dash="dash")
-	fig.add_annotation(x=test_start, y=18, text="Testing data →", showarrow=False,
+	fig.add_annotation(x=test_start, y=-22, text="Testing data →", showarrow=False,
 	    xanchor="left", xshift=6, font=dict(color=ORANGE, size=12))
 	fig.update_layout(xaxis_title="Time since start [months]",
-	    yaxis_title="Prediction error [kPa]", height=380,
+	    yaxis_title="Prediction error [kPa]", yaxis_range=[-24, 24], height=380,
 	    margin=dict(l=70, r=20, t=30, b=50))
 	fig.show()
 
@@ -585,7 +586,7 @@ added scatter. Compare the two on your own data before you choose the more compl
 	Prediction error (predicted minus laboratory) of the static model (green squares),
 	the same model with a bias update (orange diamonds), and the adaptive model (blue
 	circles). Both corrections bring the errors back around zero; the adaptive model
-	has more scatter.
+	has more scatter. The few errors larger than 24 kPa are off the scale.
 
 What drives the adaptation: preprocessing or kernel
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -637,10 +638,10 @@ departure. The ``prediction_channels_`` attribute records the split, and
 	    xanchor="left", xshift=6, font=dict(color=ORANGE, size=12),
 	    row=2, col=1, secondary_y=False)
 	fig.update_yaxes(title_text="Correction vs static [kPa]", range=[-25, 25], row=1, col=1)
-	fig.update_yaxes(title_text="Centre migration [training SD]",
+	fig.update_yaxes(title_text="Centre migration [training SD]", range=[0, 12],
 	    row=2, col=1, secondary_y=False)
-	fig.update_yaxes(title_text="Subspace rotation [components]",
-	    row=2, col=1, secondary_y=True)
+	fig.update_yaxes(title_text="Subspace rotation [components]", range=[0, A],
+	    tickmode="linear", dtick=1, showgrid=False, row=2, col=1, secondary_y=True)
 	fig.update_layout(height=520, margin=dict(l=70, r=70, t=40, b=40),
 	    xaxis2_title="Time since start [months]")
 	fig.show()
