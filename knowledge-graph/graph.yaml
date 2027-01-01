@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: 7c4ba25c9d72bde66f2396dfc36c63eae4cf9b5f
+checked_against: 4f72618af3fa8f5ce1a5f93e0e46b71879dee15c
 
 nodes:
 - id: experiment
@@ -331,7 +331,7 @@ nodes:
   definition: With COST the result depends on which factor is changed first.
   aliases: []
   book_label: DOE-COST-approach
-  evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:56
+  evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:58
   quote: 'This is very unsatisfactory: we cannot use methods to optimize our processes that depend on the order
     of experiments!'
 - id: designed_experiment
@@ -347,7 +347,7 @@ nodes:
   found_as:
   - statistical design
   book_label: DOE-COST-approach
-  evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:62
+  evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:64
   quote: "The runs of a designed experiment are chosen before any of them is made, and they are run in random
     order, as we will presently see."
 - id: full_factorial
@@ -421,7 +421,7 @@ nodes:
   found_as:
   - nonadditivity
   book_label: DOE-two-level-factorials-interaction-effects
-  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:146
+  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:148
   quote: In summary, interaction means the effect of one factor depends on the level of the other factor.
 - id: two_factor_interaction
   name: Two-factor interaction
@@ -430,7 +430,7 @@ nodes:
   aliases:
   - 2fi
   book_label: DOE-two-level-factorials-interaction-effects
-  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:202
+  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:205
   quote: What is missing is an interaction term, given by the product of temperature and substrate.
 - id: three_factor_interaction
   name: Three-factor interaction
@@ -450,7 +450,7 @@ nodes:
   found_as:
   - interaction graph
   book_label: DOE-two-level-factorials-interaction-effects
-  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:202
+  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:205
   quote: The lack of parallel lines is a clear indication of interaction.
 - id: least_squares_model
   name: Least squares model
@@ -477,7 +477,7 @@ nodes:
   found_as:
   - table of plus and minus signs
   book_label: DOE-analysis-by-least-squares
-  evidence: design-analysis-experiments/optimal-designs.rst:161
+  evidence: design-analysis-experiments/optimal-designs.rst:163
   quote: Each row is one experimental run; each column is one term in the model.
 - id: orthogonality
   name: Orthogonality
@@ -496,7 +496,7 @@ nodes:
   - constant term
   - b0
   book_label: DOE-analysis-by-least-squares
-  evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:114
+  evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:115
   quote: Notice from the least squares equations how it is just the average of the four experimental values
 - id: coefficient
   name: Coefficient
@@ -544,7 +544,7 @@ nodes:
   definition: 'Independent values in a sum of squares. With $n$ runs, $p$ parameters and $m$ distinct factor combinations ($i$-th run $n_i$ times): residual $n - p$ = pure error $\sum_i (n_i - 1)$ + lack of fit $m - p$.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:221
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224
   quote: "If there are more experiments than parameters to be estimated, then we have extra degrees of freedom."
 - id: replicate
   name: Replicate
@@ -579,7 +579,7 @@ nodes:
   - baseline run
   - center run
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275
   quote: Note that the center point runs do not change the orthogonality of
 - id: standard_error
   name: Standard error
@@ -587,7 +587,7 @@ nodes:
   definition: 'The spread of an estimate such as a coefficient: its estimated standard deviation. In a coded orthogonal design, $S_E(b) = \sqrt{S_E^2 / \sum x^2}$, with $S_E$ the estimated noise standard deviation.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:225
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228
   quote: "the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \\sqrt{\\mathcal{V}\\left(b_i\\right)}
     = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`"
 - id: noise_standard_deviation
@@ -617,7 +617,7 @@ nodes:
   definition: 'Report each effect with its standard error; it is significant when $\text{effect} \pm c_t \times \text{SE}$ excludes zero.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:274
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:279
   quote: However, it is customary to just report the standard error next to the coefficients, so that users can
     apply their own level of confidence.
 - id: refit
@@ -627,7 +627,7 @@ nodes:
   aliases:
   - model reduction
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:290
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295
   quote: After having established which effects are significant, we can exclude the nonsignificant effects and increase
     the degrees of freedom.
 - id: residual_analysis
@@ -640,7 +640,7 @@ nodes:
   - analysis of residuals
   - plot of residuals
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:290
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295
   quote: Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment
     tools from earlier are used, as usual.
 - id: factorial_efficiency
@@ -650,7 +650,7 @@ nodes:
     also estimate the other effects and interactions at no additional cost.
   aliases: []
   book_label: DOE-COST-vs-factorial-efficiency
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:335
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340
   quote: whereas the COST comparison uses only two, which accounts for the whole of this variance reduction.
 - id: missing_values
   name: Missing values
@@ -731,7 +731,7 @@ nodes:
   - Plackett and Burman design
   - PB design
   book_label: DOE-saturated-screening-designs
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:158
   quote: Plackett-Burman designs are screening designs whose number of runs is a multiple of 4
 - id: confounding
   name: Confounding
@@ -871,7 +871,7 @@ nodes:
   - design projection
   - projection property
   book_label: file:design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst
-  evidence: design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:72
+  evidence: design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:69
   quote: contains an embedded full factorial using a combination of any 3 factors
 - id: foldover
   name: Foldover
@@ -934,7 +934,7 @@ nodes:
   - effect sparsity
   - sparsity of effects
   book_label: DOE-screening-principles
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:160
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:173
   quote: The principle of effect sparsity states that only a few of the many factors studied drive most of the variation
     in the response.
 - id: blocking
@@ -1000,7 +1000,7 @@ nodes:
   - path of steepest ascent
   - Steepest descent
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:864
+  evidence: design-analysis-experiments/response-surface-methods.rst:892
   quote: "it is a useful direction to climb while the main effects are large compared with the two-factor
     interactions, the curvature and the noise"
 - id: step_size
@@ -1018,7 +1018,7 @@ nodes:
   definition: When the response drops, go back to the best run and fit a new factorial around it.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:212
+  evidence: design-analysis-experiments/response-surface-methods.rst:218
   quote: So we return back to our *last best point*, because the surface has obviously changed, and we should refit
     our model with a new factorial in this neighbourhood
 - id: curvature
@@ -1028,7 +1028,7 @@ nodes:
   aliases:
   - nonlinearity
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:288
+  evidence: design-analysis-experiments/response-surface-methods.rst:294
   quote: An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable
 - id: curvature_check
   name: Checking for curvature
@@ -1040,7 +1040,7 @@ nodes:
   found_as:
   - test for curvature
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:878
+  evidence: design-analysis-experiments/response-surface-methods.rst:906
   quote: Curvature can be assessed by comparing the predicted center point, i.e. the model's intercept
 - id: quadratic_model
   name: Quadratic model
@@ -1064,7 +1064,7 @@ nodes:
   - composite design
   - CCD
   book_label: DOE_central_composite_designs
-  evidence: design-analysis-experiments/response-surface-methods.rst:882
+  evidence: design-analysis-experiments/response-surface-methods.rst:910
   quote: If there is curvature, add axial points to expand the factorial into a central composite design.
 - id: axial_point
   name: Axial point
@@ -1075,7 +1075,7 @@ nodes:
   - star point
   - axial run
   book_label: DOE_central_composite_designs
-  evidence: design-analysis-experiments/response-surface-methods.rst:314
+  evidence: design-analysis-experiments/response-surface-methods.rst:320
   quote: "coded units away from the center for a 2 factor system"
 - id: box_behnken
   name: Box-Behnken design
@@ -1084,7 +1084,7 @@ nodes:
     suits infeasible corners but cannot be built sequentially from a factorial.
   aliases: []
   book_label: DOE-box-behnken-designs
-  evidence: design-analysis-experiments/response-surface-methods.rst:726
+  evidence: design-analysis-experiments/response-surface-methods.rst:754
   quote: 'A BBD places no runs at the cube vertices: there is no run with every'
 - id: contour_plot
   name: Contour plot
@@ -1093,7 +1093,7 @@ nodes:
   aliases:
   - contour diagram
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:890
+  evidence: design-analysis-experiments/response-surface-methods.rst:918
   quote: Draw contour plots of this estimated response surface
 - id: optimum
   name: Optimum
@@ -1102,7 +1102,7 @@ nodes:
     need not be at one on a constraint."
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:272
+  evidence: design-analysis-experiments/response-surface-methods.rst:278
   quote: "An optimum on a constraint, at the edge of that region, need not be flat"
 - id: plateau
   name: Response levels off
@@ -1111,7 +1111,7 @@ nodes:
   aliases:
   - Two equal steps
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:272
+  evidence: design-analysis-experiments/response-surface-methods.rst:278
   quote: The response variable will start to plateau, since, recall that the first derivative is zero at an optimum
 - id: overshoot
   name: Response drops
@@ -1119,7 +1119,7 @@ nodes:
   definition: 'The response falls, sometimes fast, after a step: you overshot the optimum.'
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:278
+  evidence: design-analysis-experiments/response-surface-methods.rst:284
   quote: The response variable decreases, sometimes very rapidly, because we have overshot the optimum.
 - id: big_interactions
   name: Interactions as large as main effects
@@ -1127,7 +1127,7 @@ nodes:
   definition: Interaction terms similar to or larger than the main effects.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:286
+  evidence: design-analysis-experiments/response-surface-methods.rst:292
   quote: The two-factor interaction terms become similar to, or larger than, the main effect terms.
 - id: center_mismatch
   name: Center point far from prediction
@@ -1136,7 +1136,7 @@ nodes:
     compared with the model's effects.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:878
+  evidence: design-analysis-experiments/response-surface-methods.rst:906
   quote: "indicates the response surface is curved."
 - id: near_optimum
   name: Near an optimum
@@ -1144,7 +1144,7 @@ nodes:
   definition: The region where the surface bends, so a linear model no longer points the way.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:288
+  evidence: design-analysis-experiments/response-surface-methods.rst:294
   quote: An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable to use
     to find the direction of steepest ascent
 - id: multiple_responses
@@ -1156,7 +1156,7 @@ nodes:
   found_as:
   - multiple response optimization
   book_label: DOE-multi-response-optimization
-  evidence: design-analysis-experiments/response-surface-methods.rst:899
+  evidence: design-analysis-experiments/response-surface-methods.rst:927
   quote: For example we can achieve a higher production rate, but it is at the expense of more energy.
 - id: single_combined_response
   name: Combine into one response
@@ -1164,7 +1164,7 @@ nodes:
   definition: Rewrite the outcomes as one y, such as total cost or net profit.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:903
+  evidence: design-analysis-experiments/response-surface-methods.rst:931
   quote: One way to balance all competing objectives is to rephrase the
 - id: overlay_surfaces
   name: Overlay the response surfaces
@@ -1174,7 +1174,7 @@ nodes:
   found_as:
   - overlay plot
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:907
+  evidence: design-analysis-experiments/response-surface-methods.rst:935
   quote: This is tremendously helpful when discussing and evaluating alternate operating points, because plant managers
     and operators can then visually see the trade-offs.
 - id: categorical_in_rsm
@@ -1183,7 +1183,7 @@ nodes:
   definition: Fix a categorical factor, optimize the rest, then try its other value.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:917
+  evidence: design-analysis-experiments/response-surface-methods.rst:945
   quote: are handled by fixing them at one or the other value, and then performing the optimization conditional
     on those selected values.
 - id: evop
@@ -1193,7 +1193,7 @@ nodes:
   aliases:
   - EVOP
   book_label: DOE-EVOP
-  evidence: design-analysis-experiments/response-surface-methods.rst:939
+  evidence: design-analysis-experiments/response-surface-methods.rst:967
   quote: EVOP is an iterative hunt for the process optimum by making small perturbations to the system.
 - id: process_drift
   name: Process drift
@@ -1201,7 +1201,7 @@ nodes:
   definition: The optimum moves as heat exchangers foul, catalyst deactivates, and raw materials change.
   aliases: []
   book_label: DOE-EVOP
-  evidence: design-analysis-experiments/response-surface-methods.rst:935
+  evidence: design-analysis-experiments/response-surface-methods.rst:963
   quote: Since the process is not constant, the optimum will gradually move away from its current operating point.
 - id: phase_screening
   name: 'Phase 1: screening'
@@ -1219,7 +1219,7 @@ nodes:
   definition: 'Add runs to the first ones: foldover, projectivity, and fractions of higher resolution.'
   aliases: []
   book_label: DOE-general-approach
-  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:42
+  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:44
   quote: The **second phase** is to add *sequential experiments* to the previous experiments.
 - id: phase_optimize
   name: 'Phase 3: optimization'
@@ -1229,7 +1229,7 @@ nodes:
   found_as:
   - optimization experiment
   book_label: DOE-general-approach
-  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:53
+  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:56
   quote: Once you approach the optimum, then second order effects and curvature must be added to locate the optimum.
 - id: phase_maintain
   name: 'Phase 4: maintain the optimum'
@@ -1237,7 +1237,7 @@ nodes:
   definition: Keep hunting for the moving optimum with evolutionary operation.
   aliases: []
   book_label: DOE-general-approach
-  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:59
+  evidence: design-analysis-experiments/general-approach-for-experimentation.rst:63
   quote: an EVOP program helps to track the optimum as raw materials change
 - id: budget_rule
   name: Spend 25% first
@@ -1315,7 +1315,7 @@ nodes:
   found_as:
   - point exchange method
   book_label: DOE-exchange-algorithms
-  evidence: design-analysis-experiments/optimal-designs.rst:332
+  evidence: design-analysis-experiments/optimal-designs.rst:338
   quote: keeping the swap whenever it improves the criterion, until no
 - id: optimality_criterion
   name: Optimality criterion
@@ -1325,7 +1325,7 @@ nodes:
   found_as:
   - design criterion
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:147
+  evidence: design-analysis-experiments/optimal-designs.rst:149
   quote: A criterion is a single number computed from the design, and every criterion we use is built
 - id: d_optimal
   name: D-optimality
@@ -1336,7 +1336,7 @@ nodes:
   - D-optimal
   - D-criterion
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:221
+  evidence: design-analysis-experiments/optimal-designs.rst:227
   quote: 'confidence region for all the coefficients is an ellipsoid whose volume is proportional to :math:`1/\sqrt{\det(\mathbf{M})}`'
 - id: a_optimal
   name: A-optimality
@@ -1346,7 +1346,7 @@ nodes:
   found_as:
   - A-optimal
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:232
+  evidence: design-analysis-experiments/optimal-designs.rst:237
   quote: 'minimizes :math:`\text{trace}(\mathbf{M}^{-1}) = \sum_j 1/\lambda_j`, which is exactly the sum of the individual coefficient variances (the diagonal entries of :math:`\mathbf{M}^{-1}`)'
 - id: g_optimal
   name: G-optimality
@@ -1356,7 +1356,7 @@ nodes:
   found_as:
   - G-optimal
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:262
+  evidence: design-analysis-experiments/optimal-designs.rst:267
   quote: G-optimality minimizes the largest prediction variance anywhere in
 - id: v_optimal
   name: V-optimality
@@ -1365,7 +1365,7 @@ nodes:
     whole region as I-optimality does.
   aliases: []
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:264
+  evidence: design-analysis-experiments/optimal-designs.rst:269
   quote: variance over the whole region. V-optimality is the closely related criterion that averages
 - id: specify_model
   name: Specify the model first
@@ -1373,7 +1373,7 @@ nodes:
   definition: An optimal design needs the model before the runs; in a factorial the model is implicit.
   aliases: []
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:124
+  evidence: design-analysis-experiments/optimal-designs.rst:126
   quote: First, the user must specify the model.
 - id: augmentation
   name: Adding runs to a design
@@ -1455,7 +1455,7 @@ nodes:
   definition: 'A $2^2$ factorial in temperature and substrate: $y = 61.5 - 5 x_T - 3 x_S - 0.5 x_T x_S$.'
   aliases: []
   book_label: DOE-two-level-factorials
-  evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:114
+  evidence: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:115
   quote: The 61.5 term in the least squares model is the expected conversion at the baseline conditions.
 - id: ex_handwashing
   name: Washing hands
@@ -1463,7 +1463,7 @@ nodes:
   definition: 'Hot water enhances soap, and soap enhances hot water: an interaction.'
   aliases: []
   book_label: DOE-two-level-factorials-interaction-effects
-  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:142
+  evidence: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:144
   quote: The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by using
     hot water.
 - id: ex_pollutant
@@ -1488,7 +1488,7 @@ nodes:
   definition: 'A saturated $2^{7-4}_{\text{III}}$ design, $D = AB$, $E = AC$, $F = BC$, $G = ABC$; by Lenth''s method $A$ and $C$ are active, $G$ a candidate to confirm.'
   aliases: []
   book_label: DOE-highly-fractionated-designs
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:139
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:152
   quote: is a candidate that a follow-up experiment would have to settle.
 - id: ex_8_factor
   name: Eight factors in 16 runs
@@ -1514,7 +1514,7 @@ nodes:
     1.6 g/L.
   aliases: []
   book_label: DOE-RSM
-  evidence: design-analysis-experiments/response-surface-methods.rst:409
+  evidence: design-analysis-experiments/response-surface-methods.rst:423
   quote: As the solid contour lines in the illustration show, we should run our next experiments roughly at
 - id: ex_fruit_punch
   name: Fruit punch mixture
@@ -1522,7 +1522,7 @@ nodes:
   definition: The cheapest blend that still tastes right, with a region of high acidity excluded.
   aliases: []
   book_label: DOE-mixture-designs
-  evidence: design-analysis-experiments/mixture-experiments.rst:186
+  evidence: design-analysis-experiments/mixture-experiments.rst:206
   quote: finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 - id: ex_cell_culture
   name: Cell-culture bioreactor
@@ -1589,7 +1589,7 @@ nodes:
   aliases:
   - BHH
   book_label: DOE_references
-  evidence: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:47
+  evidence: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:48
   quote: Chapters 5 and 6 with topics from Chapters 11, 12, 13 and 15 are the most heavily used in this chapter.
 - id: ref_box_hunter_1961
   name: Box and Hunter, 2^(k-p) fractional factorial designs (1961)
@@ -1597,7 +1597,7 @@ nodes:
   definition: 'Box and Hunter''s two-part 1961 Technometrics paper on $2^{k-p}$ fractional factorial designs, listed in the chapter''s references.'
   aliases: []
   book_label: DOE_references
-  evidence: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:50
+  evidence: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:51
   quote: Fractional Factorial Designs - Part I
 - id: ref_box_1957
   name: Box, Evolutionary operation (1957)
@@ -1606,7 +1606,7 @@ nodes:
     1957; a reading the chapter gives on evolutionary operation.'
   aliases: []
   book_label: DOE_references
-  evidence: design-analysis-experiments/response-surface-methods.rst:945
+  evidence: design-analysis-experiments/response-surface-methods.rst:973
   quote: 'Some examples of the success of EVOP and a review paper are in these readings:'
 - id: ref_st_john_draper
   name: St. John and Draper, D-optimality (1975)
@@ -1614,7 +1614,7 @@ nodes:
   definition: A review of D-optimal designs.
   aliases: []
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:138
+  evidence: design-analysis-experiments/optimal-designs.rst:140
   quote: 'D-Optimality for Regression Designs: A Review'
 - id: ref_jones_2011
   name: Jones and Nachtsheim, definitive screening (2011)
@@ -1652,7 +1652,7 @@ nodes:
   - fold-over pair
   - mirror-image pair
   book_label: DOE-omars-estimability-frontier
-  evidence: design-analysis-experiments/omars-designs.rst:162
+  evidence: design-analysis-experiments/omars-designs.rst:168
   quote: Runs 3 and 4 flip sign in the main-effect columns, which is what estimates the main effects, but
 - id: estimability_frontier
   name: Estimability frontier
@@ -1660,7 +1660,7 @@ nodes:
   definition: 'The book''s name for the smallest foldover that estimates every coefficient of the full second-order model jointly: $N = k^2 + k + 1$ runs, $k(k-1)/2$ above the parameter count.'
   aliases: []
   book_label: DOE-omars-estimability-frontier
-  evidence: design-analysis-experiments/omars-designs.rst:264
+  evidence: design-analysis-experiments/omars-designs.rst:271
   quote: The frontier is a property of the foldover construction, not of OMARS designs as such.
 - id: omars_trade_off_table
   name: OMARS trade-off table
@@ -1669,7 +1669,7 @@ nodes:
     Quad or Satd) and the error degrees of freedom left to test it.
   aliases: []
   book_label: DOE-omars-reading-the-table
-  evidence: design-analysis-experiments/omars-designs.rst:384
+  evidence: design-analysis-experiments/omars-designs.rst:394
   quote: The OMARS trade-off table as a capability staircase. Each cell gives the largest model the
 - id: information_matrix
   name: Information matrix
@@ -1677,7 +1677,7 @@ nodes:
   definition: '$\mathbf{M} = \mathbf{X}^T\mathbf{X}$, from the model matrix; $\sigma^2$ times its inverse is the variance-covariance matrix of the coefficients, and every optimality criterion is a summary of $\mathbf{M}$.'
   aliases: []
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:184
+  evidence: design-analysis-experiments/optimal-designs.rst:186
   quote: It earns its name from the least squares result for the covariance of the estimated coefficients
 - id: e_optimality
   name: E-optimality
@@ -1685,7 +1685,7 @@ nodes:
   definition: 'Maximize the smallest eigenvalue of $\mathbf{X}^T\mathbf{X}$, strengthening the worst-estimated combination of coefficients; a minimax criterion, rarely the primary one in practice.'
   aliases: []
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:248
+  evidence: design-analysis-experiments/optimal-designs.rst:253
   quote: 'confidence ellipsoid stretches furthest. E-optimality is a minimax criterion: it forces'
 - id: coordinate_exchange_algorithm
   name: Coordinate-exchange algorithm
@@ -1696,7 +1696,7 @@ nodes:
   found_as:
   - coordinate exchange method
   book_label: DOE-exchange-algorithms
-  evidence: design-analysis-experiments/optimal-designs.rst:338
+  evidence: design-analysis-experiments/optimal-designs.rst:344
   quote: altogether. It walks through each coordinate of each run in turn and sets it to the value that
 - id: effects_coding
   name: Effects coding
@@ -1704,7 +1704,7 @@ nodes:
   definition: 'Coding an $L$-level categorical factor so its level effects sum to zero, each the departure from the average; two-level $-1/+1$ coding is the case $L = 2$.'
   aliases: []
   book_label: DOE-categorical-factors
-  evidence: design-analysis-experiments/optimal-designs.rst:556
+  evidence: design-analysis-experiments/optimal-designs.rst:566
   quote: a two-level factor is exactly effects coding for the case
 - id: prediction_variance
   name: Prediction variance
@@ -1721,7 +1721,7 @@ nodes:
   aliases:
   - variance function
   book_label: DOE-judging-and-comparing-designs
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:139
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:141
   quote: The SPV depends only on the design and on the model assumed
 - id: fraction_of_design_space_plot
   name: Fraction-of-design-space plot
@@ -1731,7 +1731,7 @@ nodes:
   aliases:
   - FDS plot
   book_label: DOE-fds-plot
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:429
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:432
   quote: therefore just the running fraction (percentiles), and the curve is the empirical quantile
 - id: judge_separability_and_precision_separately
   name: Judge separability and precision separately
@@ -1749,7 +1749,7 @@ nodes:
     confounding in the design. Zero means separable; one means identical columns.'
   aliases: []
   book_label: DOE-judging-and-comparing-designs
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:567
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:590
   quote: entanglement lives) is the single tightest confounding anywhere in the design (the worst case you
 - id: variance_inflation_factor
   name: Variance inflation factor
@@ -1757,7 +1757,7 @@ nodes:
   definition: '$\text{VIF}_j = 1/(1 - R_j^2)$: the factor by which correlation with the other model terms inflates a coefficient''s variance; 1 is orthogonal, and past 5 or 10 is a flag.'
   aliases: []
   book_label: DOE-variance-inflation-factors
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:614
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:639
   quote: raises a flag past 5, and a serious one past 10.
 - id: alias_matrix
   name: Alias matrix
@@ -1766,7 +1766,7 @@ nodes:
   aliases:
   - bias matrix
   book_label: DOE-alias-bias
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:661
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:688
   quote: 'interaction shifts one fitted coefficient: an entry of zero leaves that coefficient'
 - id: statistical_power
   name: Statistical power
@@ -1777,7 +1777,7 @@ nodes:
   found_as:
   - power of the test
   book_label: DOE-statistical-power
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:700
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:727
   quote: 'experimenter actually cares about: if an effect is really there, how likely are we to detect it? We'
 - id: effect_size
   name: Effect size
@@ -1786,7 +1786,7 @@ nodes:
     quoted for a stated effect size and significance level.
   aliases: []
   book_label: DOE-statistical-power
-  evidence: design-analysis-experiments/omars-designs.rst:748
+  evidence: design-analysis-experiments/omars-designs.rst:765
   quote: It needs an effect size and a significance level, gives
 - id: d_efficiency
   name: D-efficiency
@@ -1796,7 +1796,7 @@ nodes:
   found_as:
   - D-efficient
   book_label: DOE-omnibus-comparison
-  evidence: design-analysis-experiments/comparing-design-families.rst:253
+  evidence: design-analysis-experiments/comparing-design-families.rst:261
   quote: "takes the D-optimal design as 100%, so it is worth checking which one a given package reports."
 - id: d_for_estimation_i_for_prediction
   name: D for estimation, I for prediction
@@ -1805,7 +1805,7 @@ nodes:
     prediction over the region; the two often disagree.
   aliases: []
   book_label: DOE-omnibus-comparison
-  evidence: design-analysis-experiments/comparing-design-families.rst:553
+  evidence: design-analysis-experiments/comparing-design-families.rst:565
   quote: they frequently disagree, so choose by what you will actually do with the model. Second,
 - id: compare_d_efficiency_only_at_equal_run_counts
   name: Compare D-efficiency only at equal run counts
@@ -1814,7 +1814,7 @@ nodes:
     designs of different size on unscaled prediction variance, coefficient variance, power and error df.
   aliases: []
   book_label: DOE-omnibus-comparison
-  evidence: design-analysis-experiments/comparing-design-families.rst:555
+  evidence: design-analysis-experiments/comparing-design-families.rst:567
   quote: different run counts it gives the larger design no credit for its extra runs
 - id: face_centred_central_composite_design
   name: Face-centred central composite design
@@ -1826,7 +1826,7 @@ nodes:
   - face-centered central composite design
   - face-centered cube
   book_label: DOE-screen-then-optimise-study
-  evidence: design-analysis-experiments/screen-then-optimise-study.rst:215
+  evidence: design-analysis-experiments/screen-then-optimise-study.rst:232
   quote: A face-centred central composite design (CCD) keeps every run inside the factor ranges,
 - id: rotatability
   name: Rotatability
@@ -1836,7 +1836,7 @@ nodes:
   aliases:
   - rotatable design
   book_label: DOE-box-behnken-designs
-  evidence: design-analysis-experiments/response-surface-methods.rst:744
+  evidence: design-analysis-experiments/response-surface-methods.rst:772
   quote: giving roughly uniform prediction variance at a
 - id: design_based_staged_analysis
   name: Design-based staged analysis
@@ -1845,7 +1845,7 @@ nodes:
     ones into error, F-test for any second-order effect, then select second-order terms.'
   aliases: []
   book_label: DOE-analysing-economical-designs
-  evidence: design-analysis-experiments/omars-designs.rst:807
+  evidence: design-analysis-experiments/omars-designs.rst:826
   quote: clean; pool the inactive ones into the error estimate; then test for, and select among, the
 - id: effect_heredity
   name: Effect heredity
@@ -1856,7 +1856,7 @@ nodes:
   found_as:
   - heredity
   book_label: DOE-analysing-economical-designs
-  evidence: design-analysis-experiments/omars-designs.rst:872
+  evidence: design-analysis-experiments/omars-designs.rst:898
   quote: range its linear effect is small, so strong heredity can drop the terms that locate the optimum, as
 - id: fake_factor
   name: Fake factor
@@ -1874,7 +1874,7 @@ nodes:
     to zero within each block, orthogonal to the block effect.
   aliases: []
   book_label: DOE-omars-worked-study
-  evidence: design-analysis-experiments/omars-worked-study.rst:178
+  evidence: design-analysis-experiments/omars-worked-study.rst:180
   quote: block, and every main effect sums to zero within each block, whichever way the pairs are divided.
 - id: judge_estimability_from_the_rank_of_the_model_matrix
   name: Judge estimability from the rank of the model matrix
@@ -1883,7 +1883,7 @@ nodes:
     as a foldover near the parameter count shows.
   aliases: []
   book_label: DOE-omars-estimability-frontier
-  evidence: design-analysis-experiments/omars-designs.rst:259
+  evidence: design-analysis-experiments/omars-designs.rst:266
   quote: model. Judge estimability from the rank of the model matrix, not from the
 - id: minimum_aberration
   name: Minimum aberration
@@ -1892,7 +1892,7 @@ nodes:
     its defining relation (four-letter words at resolution IV).
   aliases: []
   book_label: DOE-omars-what-a-cell-reports
-  evidence: design-analysis-experiments/omars-designs.rst:527
+  evidence: design-analysis-experiments/omars-designs.rst:539
   quote: 'factors resolution alone does not decide: 95 designs reach resolution IV, and the table prints one'
 - id: lenth_method
   name: Lenth's method
@@ -1901,7 +1901,7 @@ nodes:
     beyond the margin of error is significant; the simultaneous margin allows for testing all.'
   aliases: []
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:115
   quote: When the design is unreplicated, so there are no degrees of freedom for a standard error, we can still
     place an objective cutoff
 - id: pseudo_standard_error
@@ -1913,7 +1913,7 @@ nodes:
   found_as:
   - pseudostandard error
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126
   quote: (PSE) is a robust estimate of the standard error of an effect.
 - id: half_normal_plot
   name: Half-normal plot
@@ -1924,7 +1924,7 @@ nodes:
   found_as:
   - half-normal probability plot
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156
   quote: Noise effects fall along a straight line through the origin; the real effects break away to the upper right.
 - id: pure_error
   name: Pure error
@@ -1936,7 +1936,7 @@ nodes:
   - internal estimate of error
   - pure experimental error
   book_label: DOE-lack-of-fit
-  evidence: design-analysis-experiments/response-surface-methods.rst:574
+  evidence: design-analysis-experiments/response-surface-methods.rst:601
   quote: two or more runs at exactly the same factor-level combination, differ only by noise, so the spread
 - id: lack_of_fit_test
   name: Lack-of-fit test
@@ -1947,7 +1947,7 @@ nodes:
   found_as:
   - lack of fit
   book_label: DOE-lack-of-fit
-  evidence: design-analysis-experiments/response-surface-methods.rst:573
+  evidence: design-analysis-experiments/response-surface-methods.rst:600
   quote: The idea is to split the model's residual sum of squares into two parts. Replicated runs, meaning
 - id: sweet_spot
   name: Sweet spot
@@ -1956,7 +1956,7 @@ nodes:
     the settings inside it, and it can be empty.
   aliases: []
   book_label: DOE-sweet-spot
-  evidence: design-analysis-experiments/multi-response-optimization.rst:529
+  evidence: design-analysis-experiments/multi-response-optimization.rst:558
   quote: The sweet spot is the set of settings meeting every specification at once. It ranks
 - id: individual_desirability
   name: Individual desirability
@@ -1966,7 +1966,7 @@ nodes:
   aliases:
   - desirability function
   book_label: DOE-desirability
-  evidence: design-analysis-experiments/multi-response-optimization.rst:534
+  evidence: design-analysis-experiments/multi-response-optimization.rst:563
   quote: Individual desirability grades one response from 0 to 1 between a pair of limits, with a
 - id: overall_desirability
   name: Overall desirability
@@ -1975,7 +1975,7 @@ nodes:
   aliases:
   - Desirability
   book_label: DOE-desirability
-  evidence: design-analysis-experiments/multi-response-optimization.rst:310
+  evidence: design-analysis-experiments/multi-response-optimization.rst:321
   quote: "the unweighted geometric mean that Derringer and Suich use"
 - id: confirm_the_prediction
   name: Confirm the prediction
@@ -1990,7 +1990,7 @@ nodes:
   - confirmation experiment
   - confirmation testing
   book_label: DOE-uncertainty-at-the-optimum
-  evidence: design-analysis-experiments/multi-response-optimization.rst:544
+  evidence: design-analysis-experiments/multi-response-optimization.rst:573
   quote: The recommended setting is a prediction. Report the prediction interval for each response
 - id: scheffe_model
   name: Scheffe model
@@ -2002,7 +2002,7 @@ nodes:
   - canonical polynomial
   - quadratic mixture model
   book_label: DOE-mixture-experiments
-  evidence: design-analysis-experiments/mixture-experiments.rst:112
+  evidence: design-analysis-experiments/mixture-experiments.rst:116
   quote: "These readings hold in the Scheffé form"
 - id: pseudocomponent
   name: Pseudocomponent
@@ -2012,7 +2012,7 @@ nodes:
   - pseudocoordinate
   - Pseudocomponents
   book_label: DOE-mixture-experiments
-  evidence: design-analysis-experiments/mixture-experiments.rst:165
+  evidence: design-analysis-experiments/mixture-experiments.rst:180
   quote: "The same kind of design is then optimal for the constrained region as for the full"
 - id: mixture_process_variable_experiment
   name: Mixture-process variable experiment
@@ -2021,7 +2021,7 @@ nodes:
     a Scheffe model with a response-surface model, with no intercept or process-variable main effects.
   aliases: []
   book_label: DOE-mixture-process
-  evidence: design-analysis-experiments/mixture-experiments.rst:200
+  evidence: design-analysis-experiments/mixture-experiments.rst:220
   quote: the combined model has no intercept and no process-variable main effects.
 - id: screen_then_optimise_reactor_study
   name: Screen-then-optimise reactor study
@@ -2038,7 +2038,7 @@ nodes:
   definition: 'Lenth''s individual 95% cutoff, $t(0.975,\, m/3)$ times the pseudo standard error; an effect whose magnitude exceeds it is significant on its own.'
   aliases: []
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126
   quote: '(ME) is the individual 95% cutoff: an effect whose magnitude exceeds the ME is significant on its own.'
 - id: simultaneous_margin_of_error
   name: Simultaneous margin of error
@@ -2047,7 +2047,7 @@ nodes:
     stay below it with probability 0.95.
   aliases: []
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126
   quote: It is the stricter cutoff to use when scanning many effects at once.
 - id: allocating_runs_between_two_levels
   name: Allocating runs between two levels
@@ -2108,7 +2108,7 @@ nodes:
     level effects sum to zero, cell-means coding drops the intercept. Coefficients change meaning.'
   aliases: []
   book_label: profile-coding-intro
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:421
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:430
   quote: 'the choice fixes what each compound coefficient means:'
 - id: joint_f_test_of_a_categorical_interaction
   name: Joint F-test of a categorical interaction
@@ -2117,7 +2117,7 @@ nodes:
     F-test checks them all at once, showing the slopes differ without naming which level.
   aliases: []
   book_label: APPS_mixed_level_profile_case_study
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:564
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:578
   quote: 'compounds. The F-test is a single joint test of all five at once: it weighs the drop in the'
 - id: region_of_interest
   name: Region of interest
@@ -2141,7 +2141,7 @@ nodes:
   - ANOVA
   - ANOVA table
   book_label: DOE-lack-of-fit
-  evidence: design-analysis-experiments/response-surface-methods.rst:620
+  evidence: design-analysis-experiments/response-surface-methods.rst:647
   quote: "splits the residual row into lack of fit and pure error when some runs are replicated"
 - id: extra_sum_of_squares_test
   name: Extra sum of squares test
@@ -2153,7 +2153,7 @@ nodes:
   found_as:
   - extra sum of squares method
   book_label: DOE-lack-of-fit
-  evidence: design-analysis-experiments/response-surface-methods.rst:632
+  evidence: design-analysis-experiments/response-surface-methods.rst:659
   quote: "group of terms at once rather than one coefficient at a time."
 - id: response_transformation
   name: Response transformation
@@ -2165,7 +2165,7 @@ nodes:
   found_as:
   - data transformation
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:302
   quote: "fitting the model to a function of the response, such as :math:`\\log y`, instead of :math:`y`."
 - id: normal_probability_plot_of_effects
   name: Normal probability plot of effects
@@ -2176,7 +2176,7 @@ nodes:
   found_as:
   - normal probability plot of the effect estimates
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:155
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:158
   quote: "which some software draws instead, plots the signed effects against normal quantiles."
 - id: bias_error
   name: Bias error
@@ -2185,7 +2185,7 @@ nodes:
   aliases:
   - model bias
   book_label: DOE-alias-bias
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:680
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:708
   quote: 'misses the true response by the :index:`bias error <pair: bias error; experiments>` :math:`(\mathbf{x}_1^T\mathbf{A} - \mathbf{x}_2^T)\,\boldsymbol{\beta}_2`'
 - id: stationary_point
   name: Stationary point
@@ -2193,7 +2193,7 @@ nodes:
   definition: "The settings where every first derivative of a fitted quadratic model is zero. It can be a maximum, a minimum or a saddle point, so it is not necessarily an optimum."
   aliases: []
   book_label: DOE-RSM-canonical-analysis
-  evidence: design-analysis-experiments/response-surface-methods.rst:430
+  evidence: design-analysis-experiments/response-surface-methods.rst:444
   quote: "gives the *stationary point*"
 - id: canonical_analysis
   name: Canonical analysis
@@ -2201,7 +2201,7 @@ nodes:
   definition: "Rewriting a fitted quadratic model on rotated axes with no cross-products, about its stationary point or, when that is remote, a point near the design; the eigenvalues' signs show the shape."
   aliases: []
   book_label: DOE-RSM-canonical-analysis
-  evidence: design-analysis-experiments/response-surface-methods.rst:417
+  evidence: design-analysis-experiments/response-surface-methods.rst:431
   quote: "**Canonical analysis: the shape of the fitted surface**"
 - id: ridge_analysis
   name: Ridge analysis
@@ -2209,7 +2209,7 @@ nodes:
   definition: "Tracing the settings of highest (or lowest) predicted response on spheres of growing radius about a chosen centre, usually the design centre; for a first-order model, the path of steepest ascent."
   aliases: []
   book_label: DOE-RSM-canonical-analysis
-  evidence: design-analysis-experiments/response-surface-methods.rst:493
+  evidence: design-analysis-experiments/response-surface-methods.rst:517
   quote: "complements it: it finds the settings"
 - id: additive_block_effect
   name: Additive block effect
@@ -2221,7 +2221,7 @@ nodes:
   found_as:
   - additivity of the randomized block model
   book_label: DOE-Blocking-and-confounding
-  evidence: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:121
+  evidence: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:123
   quote: "every response in its block by the same amount"
 - id: scale_sensitivity_of_optimality_criteria
   name: Scale sensitivity of optimality criteria
@@ -2230,7 +2230,7 @@ nodes:
   aliases:
   - scale dependence of the alphabetic criteria
   book_label: DOE-judging-and-comparing-designs
-  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:279
+  evidence: design-analysis-experiments/judging-and-comparing-designs.rst:282
   quote: "The raw criteria scale with the spread of the runs as well as with their number."
 - id: effect_hierarchy
   name: Effect hierarchy
@@ -2238,7 +2238,7 @@ nodes:
   definition: "Main effects tend to be larger than two-factor interactions, which tend to be larger than higher-order ones; a tendency, not a law."
   aliases: []
   book_label: DOE-screening-principles
-  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:164
+  evidence: design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:177
   quote: "The principle of effect hierarchy states that main effects tend to be larger than two-factor interactions"
 - id: i_optimal
   name: I-optimality
@@ -2252,7 +2252,7 @@ nodes:
   - IV criterion
   - integrated variance criterion
   book_label: DOE-optimal-designs
-  evidence: design-analysis-experiments/optimal-designs.rst:263
+  evidence: design-analysis-experiments/optimal-designs.rst:268
   quote: "I-optimality (also called *IV-optimality*) minimizes the *average* prediction"
 - id: contrast
   name: Contrast
@@ -2268,7 +2268,7 @@ nodes:
   definition: "For an unreplicated two-level design: limits of plus and minus two standard errors, drawn for a range of assumed noise standard deviations, showing which effects would be significant at each."
   aliases: []
   book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200
   quote: "the chart draws limits at plus and minus two standard errors for a range of such values"
 - id: dispersion_effect
   name: Dispersion effect
@@ -2276,7 +2276,7 @@ nodes:
   definition: "The change a factor makes to the spread of the response, not its average; with replicated runs it shows as more scatter at one level than at the other."
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:217
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220
   quote: "A factor can change the spread of the response and not only its average."
 - id: orthogonal_blocking
   name: Orthogonal blocking
@@ -2284,7 +2284,7 @@ nodes:
   definition: "Dividing a design into blocks so that the block effect is orthogonal to every model term; a shift between blocks then leaves the coefficients unchanged."
   aliases: []
   book_label: DOE-RSM-orthogonal-blocking
-  evidence: design-analysis-experiments/response-surface-methods.rst:509
+  evidence: design-analysis-experiments/response-surface-methods.rst:533
   quote: "The block effect is orthogonal to every term of the"
 - id: simplex_lattice_design
   name: Simplex-lattice design
@@ -2292,7 +2292,7 @@ nodes:
   definition: "A mixture design whose runs sit on a regular grid of the simplex: for a second-order model in three ingredients, the three vertices and the three edge midpoints."
   aliases: []
   book_label: DOE-mixture-designs
-  evidence: design-analysis-experiments/mixture-experiments.rst:122
+  evidence: design-analysis-experiments/mixture-experiments.rst:126
   quote: "`simplex-lattice design` for a second-order model in three ingredients"
 - id: simplex_centroid_design
   name: Simplex-centroid design
@@ -2300,7 +2300,7 @@ nodes:
   definition: "The simplex-lattice runs plus the overall centroid: seven runs for three ingredients, each pure component, each two-way blend and the equal blend of all three."
   aliases: []
   book_label: DOE-mixture-designs
-  evidence: design-analysis-experiments/mixture-experiments.rst:124
+  evidence: design-analysis-experiments/mixture-experiments.rst:128
   quote: "`simplex-centroid design` in three ingredients."
 
 edges:
@@ -2343,12 +2343,12 @@ edges:
 - [practical_significance, USES, confidence_interval, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:41"]
 - [cost, CAUSES, false_optimum, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:52"]
 - [cost, CAUSES, order_dependence, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:56"]
-- [cost, CANNOT_SHOW, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:335"]
+- [cost, CANNOT_SHOW, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:338"]
 - [cost, CONTRASTS_WITH, designed_experiment, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:62"]
 - [full_factorial, IS_A, designed_experiment, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:4"]
-- [factorial_efficiency, CONTRASTS_WITH, cost, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:319"]
+- [factorial_efficiency, CONTRASTS_WITH, cost, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:322"]
 - [full_factorial, HAS_PROPERTY, orthogonality, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:96"]
-- [full_factorial, HAS_PROPERTY, factorial_efficiency, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:337"]
+- [full_factorial, HAS_PROPERTY, factorial_efficiency, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340"]
 - [full_factorial, USES, coding, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:30"]
 - [full_factorial, USES, standard_order, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:29"]
 - [full_factorial, USES, randomization, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:62"]
@@ -2357,13 +2357,13 @@ edges:
 - [operating_range, APPLIES_TO, level, "design-analysis-experiments/full-factorial-designs/index.rst:22"]
 - [cube_plot, SHOWS, main_effect, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:95"]
 - [cube_plot, SHOWS, full_factorial, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:68"]
-- [interaction_plot, SHOWS, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:202"]
-- [two_factor_interaction, IS_A, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:202"]
+- [interaction_plot, SHOWS, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:205"]
+- [two_factor_interaction, IS_A, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:205"]
 - [three_factor_interaction, IS_A, interaction, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:95"]
 - [coefficient, IS_HALF_OF, main_effect, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:126"]
-- [least_squares_model, ESTIMATES, coefficient, "design-analysis-experiments/response-surface-methods.rst:324"]
+- [least_squares_model, ESTIMATES, coefficient, "design-analysis-experiments/response-surface-methods.rst:326"]
 - [least_squares_model, USES, model_matrix, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20"]
-- [intercept, PART_OF, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:114"]
+- [intercept, PART_OF, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:115"]
 - [model_matrix, MAY_HAVE, orthogonality, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:96"]
 - [coding, ENABLES, coefficient, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:4"]
 - [hierarchy_rule, APPLIES_TO, interaction, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:19"]
@@ -2371,17 +2371,17 @@ edges:
 - [robustness, APPLIES_TO, main_effect, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:27"]
 - [replicate, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:44"]
 - [center_point, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:272"]
+- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275"]
 - [repeat_measurement, CONTRASTS_WITH, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14"]
 - [noise_standard_deviation, REQUIRES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:8"]
 - [se_significance, REQUIRES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [se_significance, USES, confidence_interval, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:221"]
-- [se_significance, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:274"]
+- [se_significance, USES, confidence_interval, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224"]
+- [se_significance, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:277"]
 - [pareto_plot, REQUIRES, coding, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
 - [pareto_plot, SHOWS, coefficient, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:36"]
 - [pareto_plot, CONTRASTS_WITH, se_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [refit, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:290"]
-- [refit, PRECEDES, residual_analysis, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:290"]
+- [refit, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293"]
+- [refit, PRECEDES, residual_analysis, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293"]
 - [missing_values, REMEDIED_BY, least_squares_model, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:30"]
 - [off_target_run, REMEDIED_BY, least_squares_model, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20"]
 - [off_target_run, LIMITS, orthogonality, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20"]
@@ -2396,7 +2396,7 @@ edges:
 - [fractional_factorial, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:127"]
 - [fractional_factorial, USES, generator, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:69"]
 - [fractional_factorial, HAS_PROPERTY, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:13"]
-- [fractional_factorial, HAS_PROPERTY, projectivity, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:72"]
+- [fractional_factorial, HAS_PROPERTY, projectivity, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:69"]
 - [effect_sparsity, JUSTIFIES, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:160"]
 - [collinearity, CAUSES, confounding, "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst:112"]
 - [alias_structure, SHOWS, confounding, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:93"]
@@ -2416,7 +2416,7 @@ edges:
 - [saturated_design, HAS_PROPERTY, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:10"]
 - [trade_off_table, SHOWS, resolution, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
 - [trade_off_table, SHOWS, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
-- [projectivity, USES, resolution, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:72"]
+- [projectivity, USES, resolution, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:69"]
 - [saturated_design, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:10"]
 - [plackett_burman, SUITED_TO, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
 - [plackett_burman, CONTRASTS_WITH, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
@@ -2439,40 +2439,40 @@ edges:
 - [rsm, IS_A, sequential_experimentation, "design-analysis-experiments/response-surface-methods.rst:37"]
 - [rsm, ESTIMATES, response_surface, "design-analysis-experiments/response-surface-methods.rst:22"]
 - [rsm, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:22"]
-- [full_factorial, SUITED_TO, rsm, "design-analysis-experiments/response-surface-methods.rst:846"]
-- [steepest_ascent, PART_OF, rsm, "design-analysis-experiments/response-surface-methods.rst:854"]
-- [steepest_ascent, USES, coefficient, "design-analysis-experiments/response-surface-methods.rst:153"]
-- [steepest_ascent, USES, step_size, "design-analysis-experiments/response-surface-methods.rst:667"]
+- [full_factorial, SUITED_TO, rsm, "design-analysis-experiments/response-surface-methods.rst:852"]
+- [steepest_ascent, PART_OF, rsm, "design-analysis-experiments/response-surface-methods.rst:860"]
+- [steepest_ascent, USES, coefficient, "design-analysis-experiments/response-surface-methods.rst:155"]
+- [steepest_ascent, USES, step_size, "design-analysis-experiments/response-surface-methods.rst:673"]
 - [steepest_ascent, CONTRASTS_WITH, cost, "design-analysis-experiments/response-surface-methods.rst:37"]
-- [last_best_point, APPLIES_TO, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:870"]
-- [optimum, HAS_PROPERTY, curvature, "design-analysis-experiments/response-surface-methods.rst:288"]
-- [near_optimum, HAS_PROPERTY, curvature, "design-analysis-experiments/response-surface-methods.rst:288"]
-- [curvature_check, USES, center_point, "design-analysis-experiments/response-surface-methods.rst:675"]
-- [curvature_check, USES, intercept, "design-analysis-experiments/response-surface-methods.rst:675"]
-- [curvature_check, TESTS, curvature, "design-analysis-experiments/response-surface-methods.rst:294"]
-- [plateau, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:274"]
-- [overshoot, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:278"]
-- [big_interactions, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:286"]
-- [center_mismatch, INDICATES, curvature, "design-analysis-experiments/response-surface-methods.rst:878"]
-- [curvature, REMEDIED_BY, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:294"]
-- [overshoot, REMEDIED_BY, last_best_point, "design-analysis-experiments/response-surface-methods.rst:212"]
-- [ccd, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:324"]
-- [ccd, USES, axial_point, "design-analysis-experiments/response-surface-methods.rst:310"]
-- [ccd, USES, center_point, "design-analysis-experiments/response-surface-methods.rst:802"]
-- [full_factorial, CAN_AUGMENT_TO, ccd, "design-analysis-experiments/response-surface-methods.rst:310"]
-- [box_behnken, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:738"]
-- [contour_plot, SHOWS, response_surface, "design-analysis-experiments/response-surface-methods.rst:797"]
-- [contour_plot, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:409"]
-- [multiple_responses, REMEDIED_BY, single_combined_response, "design-analysis-experiments/response-surface-methods.rst:903"]
-- [multiple_responses, REMEDIED_BY, overlay_surfaces, "design-analysis-experiments/response-surface-methods.rst:907"]
+- [last_best_point, APPLIES_TO, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:876"]
+- [optimum, HAS_PROPERTY, curvature, "design-analysis-experiments/response-surface-methods.rst:290"]
+- [near_optimum, HAS_PROPERTY, curvature, "design-analysis-experiments/response-surface-methods.rst:290"]
+- [curvature_check, USES, center_point, "design-analysis-experiments/response-surface-methods.rst:681"]
+- [curvature_check, USES, intercept, "design-analysis-experiments/response-surface-methods.rst:681"]
+- [curvature_check, TESTS, curvature, "design-analysis-experiments/response-surface-methods.rst:296"]
+- [plateau, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:276"]
+- [overshoot, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:280"]
+- [big_interactions, INDICATES, near_optimum, "design-analysis-experiments/response-surface-methods.rst:288"]
+- [center_mismatch, INDICATES, curvature, "design-analysis-experiments/response-surface-methods.rst:884"]
+- [curvature, REMEDIED_BY, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:296"]
+- [overshoot, REMEDIED_BY, last_best_point, "design-analysis-experiments/response-surface-methods.rst:214"]
+- [ccd, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:326"]
+- [ccd, USES, axial_point, "design-analysis-experiments/response-surface-methods.rst:312"]
+- [ccd, USES, center_point, "design-analysis-experiments/response-surface-methods.rst:808"]
+- [full_factorial, CAN_AUGMENT_TO, ccd, "design-analysis-experiments/response-surface-methods.rst:312"]
+- [box_behnken, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:744"]
+- [contour_plot, SHOWS, response_surface, "design-analysis-experiments/response-surface-methods.rst:803"]
+- [contour_plot, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:413"]
+- [multiple_responses, REMEDIED_BY, single_combined_response, "design-analysis-experiments/response-surface-methods.rst:909"]
+- [multiple_responses, REMEDIED_BY, overlay_surfaces, "design-analysis-experiments/response-surface-methods.rst:913"]
 - [overlay_surfaces, USES, contour_plot, "design-analysis-experiments/multi-response-optimization.rst:188"]
-- [categorical_in_rsm, APPLIES_TO, categorical_factor, "design-analysis-experiments/response-surface-methods.rst:917"]
-- [categorical_in_rsm, APPLIES_TO, rsm, "design-analysis-experiments/response-surface-methods.rst:917"]
-- [evop, IS_A, sequential_experimentation, "design-analysis-experiments/response-surface-methods.rst:939"]
-- [evop, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:935"]
+- [categorical_in_rsm, APPLIES_TO, categorical_factor, "design-analysis-experiments/response-surface-methods.rst:923"]
+- [categorical_in_rsm, APPLIES_TO, rsm, "design-analysis-experiments/response-surface-methods.rst:923"]
+- [evop, IS_A, sequential_experimentation, "design-analysis-experiments/response-surface-methods.rst:945"]
+- [evop, LOCATES, optimum, "design-analysis-experiments/response-surface-methods.rst:941"]
 - [process_drift, REMEDIED_BY, evop, "design-analysis-experiments/general-approach-for-experimentation.rst:59"]
-- [evop, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:941"]
-- [process_drift, IS_A, time_effect, "design-analysis-experiments/response-surface-methods.rst:935"]
+- [evop, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:947"]
+- [process_drift, IS_A, time_effect, "design-analysis-experiments/response-surface-methods.rst:941"]
 - [phase_screening, PRECEDES, phase_sequential, "design-analysis-experiments/general-approach-for-experimentation.rst:42"]
 - [phase_sequential, PRECEDES, phase_optimize, "design-analysis-experiments/general-approach-for-experimentation.rst:48"]
 - [phase_optimize, PRECEDES, phase_maintain, "design-analysis-experiments/general-approach-for-experimentation.rst:55"]
@@ -2509,7 +2509,7 @@ edges:
 - [mixture_design, IS_A, designed_experiment, "design-analysis-experiments/mixture-experiments.rst:19"]
 - [mixture_design, REQUIRES, mixture_constraint, "design-analysis-experiments/mixture-experiments.rst:25"]
 - [mixture_design, USES, simplex, "design-analysis-experiments/mixture-experiments.rst:48"]
-- [d_optimal, SUITED_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:185"]
+- [d_optimal, SUITED_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:187"]
 - [mixture_constraint, CONTRASTS_WITH, full_factorial, "design-analysis-experiments/mixture-experiments.rst:41"]
 - [constraint, APPLIES_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:51"]
 - [ex_cost_bioreactor, ILLUSTRATES, cost, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:29"]
@@ -2519,7 +2519,7 @@ edges:
 - [ex_brittleness, ILLUSTRATES, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:184"]
 - [ex_two_factor, ILLUSTRATES, main_effect, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:93"]
 - [ex_two_factor, ILLUSTRATES, least_squares_model, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:10"]
-- [ex_handwashing, ILLUSTRATES, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:138"]
+- [ex_handwashing, ILLUSTRATES, interaction, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:140"]
 - [ex_pollutant, ILLUSTRATES, full_factorial, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:42"]
 - [ex_pollutant, ILLUSTRATES, two_factor_interaction, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:134"]
 - [ex_yield_pressure, ILLUSTRATES, happenstance_data, "design-analysis-experiments/why-learning-about-systems-is-important.rst:55"]
@@ -2529,30 +2529,30 @@ edges:
 - [ex_7_factor_screen, ILLUSTRATES, single_factor_foldover, "design-analysis-experiments/fractional-factorial-designs/design-foldover-and-projectivity.rst:16"]
 - [ex_8_factor, ILLUSTRATES, resolution_iv, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:18"]
 - [ex_raw_material_blocks, ILLUSTRATES, blocking, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:68"]
-- [ex_rsm_profit, ILLUSTRATES, rsm, "design-analysis-experiments/response-surface-methods.rst:550"]
-- [ex_rsm_profit, ILLUSTRATES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:292"]
-- [ex_rsm_profit, ILLUSTRATES, ccd, "design-analysis-experiments/response-surface-methods.rst:322"]
-- [ex_fruit_punch, ILLUSTRATES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:186"]
+- [ex_rsm_profit, ILLUSTRATES, rsm, "design-analysis-experiments/response-surface-methods.rst:556"]
+- [ex_rsm_profit, ILLUSTRATES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:294"]
+- [ex_rsm_profit, ILLUSTRATES, ccd, "design-analysis-experiments/response-surface-methods.rst:324"]
+- [ex_fruit_punch, ILLUSTRATES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:188"]
 - [ex_cell_culture, ILLUSTRATES, fractional_factorial, "design-analysis-experiments/fractional-factorial-designs/index.rst:17"]
 - [q_narrow_factors, ANSWERED_BY, screening, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14"]
 - [q_after_screening, ANSWERED_BY, phase_sequential, "design-analysis-experiments/general-approach-for-experimentation.rst:45"]
-- [q_after_screening, ANSWERED_BY, rsm, "design-analysis-experiments/response-surface-methods.rst:913"]
+- [q_after_screening, ANSWERED_BY, rsm, "design-analysis-experiments/response-surface-methods.rst:919"]
 - [q_old_data, ANSWERED_BY, least_squares_model, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:14"]
-- [q_two_goals, ANSWERED_BY, multiple_responses, "design-analysis-experiments/response-surface-methods.rst:899"]
+- [q_two_goals, ANSWERED_BY, multiple_responses, "design-analysis-experiments/response-surface-methods.rst:905"]
 - [q_unsafe_corner, ANSWERED_BY, optimal_design, "design-analysis-experiments/optimal-designs.rst:399"]
 - [randomization, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205"]
 - [cost, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:27"]
 - [trade_off_table, DESCRIBED_IN, ref_bhh, "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst:65"]
 - [coefficient, CONTRASTS_WITH, ref_bhh, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:146"]
-- [fractional_factorial, DESCRIBED_IN, ref_box_hunter_1961, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:50"]
-- [evop, DESCRIBED_IN, ref_box_1957, "design-analysis-experiments/response-surface-methods.rst:947"]
+- [fractional_factorial, DESCRIBED_IN, ref_box_hunter_1961, "design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst:51"]
+- [evop, DESCRIBED_IN, ref_box_1957, "design-analysis-experiments/response-surface-methods.rst:953"]
 - [d_optimal, DESCRIBED_IN, ref_st_john_draper, "design-analysis-experiments/optimal-designs.rst:138"]
 - [dsd, DESCRIBED_IN, ref_jones_2011, "design-analysis-experiments/definitive-screening-designs.rst:27"]
 - [learning_cycle, DESCRIBED_IN, ref_bhh, "design-analysis-experiments/why-learning-about-systems-is-important.rst:14"]
 - [ex_tea, DESCRIBED_IN, ref_fisher, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:205"]
 - [omars_design, GENERALIZES, dsd, "design-analysis-experiments/judging-and-comparing-designs.rst:351"]
 - [box_behnken, IS_A, omars_design, "design-analysis-experiments/omars-designs.rst:71"]
-- [design_based_staged_analysis, APPLIES_TO, omars_design, "design-analysis-experiments/omars-designs.rst:853"]
+- [design_based_staged_analysis, APPLIES_TO, omars_design, "design-analysis-experiments/omars-designs.rst:854"]
 - [dsd, USES, conference_matrix, "design-analysis-experiments/definitive-screening-designs.rst:36"]
 - [foldover, APPLIES_TO, conference_matrix, "design-analysis-experiments/definitive-screening-designs.rst:40"]
 - [mirror_image_pair, PART_OF, foldover, "design-analysis-experiments/omars-designs.rst:143"]
@@ -2603,22 +2603,22 @@ edges:
 - [saturated_design, LIMITS, statistical_power, "design-analysis-experiments/judging-and-comparing-designs.rst:719"]
 - [statistical_power, USES, effect_size, "design-analysis-experiments/judging-and-comparing-designs.rst:725"]
 - [effect_size, MEASURES, practical_significance, "design-analysis-experiments/judging-and-comparing-designs.rst:702"]
-- [d_efficiency, USES, d_optimal, "design-analysis-experiments/comparing-design-families.rst:244"]
-- [compare_d_efficiency_only_at_equal_run_counts, LIMITS, d_efficiency, "design-analysis-experiments/comparing-design-families.rst:554"]
-- [d_for_estimation_i_for_prediction, APPLIES_TO, d_optimal, "design-analysis-experiments/comparing-design-families.rst:552"]
-- [d_for_estimation_i_for_prediction, APPLIES_TO, i_optimal, "design-analysis-experiments/comparing-design-families.rst:552"]
-- [compare_d_efficiency_only_at_equal_run_counts, LIMITS, scaled_prediction_variance, "design-analysis-experiments/comparing-design-families.rst:293"]
-- [compare_d_efficiency_only_at_equal_run_counts, APPLIES_TO, statistical_power, "design-analysis-experiments/comparing-design-families.rst:556"]
-- [face_centred_central_composite_design, IS_A, ccd, "design-analysis-experiments/comparing-design-families.rst:457"]
+- [d_efficiency, USES, d_optimal, "design-analysis-experiments/comparing-design-families.rst:249"]
+- [compare_d_efficiency_only_at_equal_run_counts, LIMITS, d_efficiency, "design-analysis-experiments/comparing-design-families.rst:559"]
+- [d_for_estimation_i_for_prediction, APPLIES_TO, d_optimal, "design-analysis-experiments/comparing-design-families.rst:557"]
+- [d_for_estimation_i_for_prediction, APPLIES_TO, i_optimal, "design-analysis-experiments/comparing-design-families.rst:557"]
+- [compare_d_efficiency_only_at_equal_run_counts, LIMITS, scaled_prediction_variance, "design-analysis-experiments/comparing-design-families.rst:298"]
+- [compare_d_efficiency_only_at_equal_run_counts, APPLIES_TO, statistical_power, "design-analysis-experiments/comparing-design-families.rst:561"]
+- [face_centred_central_composite_design, IS_A, ccd, "design-analysis-experiments/comparing-design-families.rst:462"]
 - [face_centred_central_composite_design, IS_A, omars_design, "design-analysis-experiments/omars-designs.rst:70"]
-- [box_behnken, HAS_PROPERTY, rotatability, "design-analysis-experiments/response-surface-methods.rst:743"]
-- [rotatability, APPLIES_TO, prediction_variance, "design-analysis-experiments/response-surface-methods.rst:744"]
-- [ccd, HAS_PROPERTY, rotatability, "design-analysis-experiments/comparing-design-families.rst:459"]
-- [design_based_staged_analysis, APPLIES_TO, dsd, "design-analysis-experiments/omars-designs.rst:852"]
-- [design_based_staged_analysis, USES, effect_heredity, "design-analysis-experiments/omars-designs.rst:859"]
-- [judge_estimability_from_the_rank_of_the_model_matrix, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:846"]
+- [box_behnken, HAS_PROPERTY, rotatability, "design-analysis-experiments/response-surface-methods.rst:749"]
+- [rotatability, APPLIES_TO, prediction_variance, "design-analysis-experiments/response-surface-methods.rst:750"]
+- [ccd, HAS_PROPERTY, rotatability, "design-analysis-experiments/comparing-design-families.rst:464"]
+- [design_based_staged_analysis, APPLIES_TO, dsd, "design-analysis-experiments/omars-designs.rst:853"]
+- [design_based_staged_analysis, USES, effect_heredity, "design-analysis-experiments/omars-designs.rst:860"]
+- [judge_estimability_from_the_rank_of_the_model_matrix, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:847"]
 - [effect_heredity, JUSTIFIES, hierarchy_rule, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:166"]
-- [effect_heredity, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:859"]
+- [effect_heredity, PART_OF, design_based_staged_analysis, "design-analysis-experiments/omars-designs.rst:860"]
 - [effect_hierarchy, JUSTIFIES, resolution_iii, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:164"]
 - [fake_factor, PART_OF, dsd, "design-analysis-experiments/screen-then-optimise-study.rst:156"]
 - [fake_factor, CAUSES, degrees_of_freedom, "design-analysis-experiments/screen-then-optimise-study.rst:158"]
@@ -2632,19 +2632,19 @@ edges:
 - [minimum_aberration, MEASURES, word, "design-analysis-experiments/omars-designs.rst:528"]
 - [minimum_aberration, USES, trade_off_table, "design-analysis-experiments/omars-designs.rst:528"]
 - [lenth_method, APPLIES_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
-- [effect_sparsity, JUSTIFIES, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
-- [lenth_method, USES, pseudo_standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [half_normal_plot, SHOWS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
-- [pseudo_standard_error, ESTIMATES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [pseudo_standard_error, PART_OF, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [lenth_method, SHOWS, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
+- [effect_sparsity, JUSTIFIES, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:115"]
+- [lenth_method, USES, pseudo_standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [half_normal_plot, SHOWS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
+- [pseudo_standard_error, ESTIMATES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [pseudo_standard_error, PART_OF, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [lenth_method, SHOWS, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
 - [half_normal_plot, COMPLEMENTS, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [pure_error, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:574"]
+- [pure_error, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:580"]
 - [pure_error, USES, center_point, "design-analysis-experiments/omars-worked-study.rst:619"]
-- [pure_error, PART_OF, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:573"]
-- [lack_of_fit_test, USES, pure_error, "design-analysis-experiments/response-surface-methods.rst:573"]
-- [lack_of_fit_test, GENERALIZES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:566"]
-- [lack_of_fit_test, REQUIRES, replicate, "design-analysis-experiments/response-surface-methods.rst:611"]
+- [pure_error, PART_OF, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:579"]
+- [lack_of_fit_test, USES, pure_error, "design-analysis-experiments/response-surface-methods.rst:579"]
+- [lack_of_fit_test, GENERALIZES, curvature_check, "design-analysis-experiments/response-surface-methods.rst:572"]
+- [lack_of_fit_test, REQUIRES, replicate, "design-analysis-experiments/response-surface-methods.rst:617"]
 - [multiple_responses, REMEDIED_BY, sweet_spot, "design-analysis-experiments/multi-response-optimization.rst:24"]
 - [overlay_surfaces, SHOWS, sweet_spot, "design-analysis-experiments/multi-response-optimization.rst:188"]
 - [sweet_spot, ALTERNATIVE_TO, overall_desirability, "design-analysis-experiments/multi-response-optimization.rst:259"]
@@ -2657,10 +2657,10 @@ edges:
 - [scheffe_model, SUITED_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:89"]
 - [mixture_constraint, CAUSES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:56"]
 - [scheffe_model, CONTRASTS_WITH, quadratic_model, "design-analysis-experiments/mixture-experiments.rst:109"]
-- [pseudocomponent, USES, simplex, "design-analysis-experiments/mixture-experiments.rst:163"]
-- [constraint, REMEDIED_BY, pseudocomponent, "design-analysis-experiments/mixture-experiments.rst:160"]
-- [mixture_process_variable_experiment, GENERALIZES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:196"]
-- [mixture_process_variable_experiment, USES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:198"]
+- [pseudocomponent, USES, simplex, "design-analysis-experiments/mixture-experiments.rst:165"]
+- [constraint, REMEDIED_BY, pseudocomponent, "design-analysis-experiments/mixture-experiments.rst:162"]
+- [mixture_process_variable_experiment, GENERALIZES, mixture_design, "design-analysis-experiments/mixture-experiments.rst:198"]
+- [mixture_process_variable_experiment, USES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:200"]
 - [effect_hierarchy, JUSTIFIES, block_on_highest, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:113"]
 - [lenth_method, APPLIES_TO, saturated_design, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:119"]
 - [lenth_method, COMPLEMENTS, pareto_plot, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:135"]
@@ -2672,15 +2672,15 @@ edges:
 - [screen_then_optimise_reactor_study, ILLUSTRATES, dsd, "design-analysis-experiments/screen-then-optimise-study.rst:18"]
 - [screen_then_optimise_reactor_study, ILLUSTRATES, optimal_design, "design-analysis-experiments/screen-then-optimise-study.rst:20"]
 - [screen_then_optimise_reactor_study, ILLUSTRATES, phase_screening, "design-analysis-experiments/screen-then-optimise-study.rst:7"]
-- [lenth_method, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
+- [lenth_method, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:115"]
 - [lenth_method, ALTERNATIVE_TO, se_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [lenth_method, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [pseudo_standard_error, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
-- [margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [margin_of_error, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:123"]
-- [simultaneous_margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:147"]
-- [half_normal_plot, ALTERNATIVE_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
-- [half_normal_plot, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:112"]
+- [lenth_method, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [pseudo_standard_error, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:115"]
+- [margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [margin_of_error, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:126"]
+- [simultaneous_margin_of_error, TESTS, statistical_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:150"]
+- [half_normal_plot, ALTERNATIVE_TO, pareto_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
+- [half_normal_plot, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:115"]
 - [allocating_runs_between_two_levels, APPLIES_TO, two_group_comparison, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:50"]
 - [allocating_runs_between_two_levels, CONTRASTS_WITH, pooled_variance, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:52"]
 - [randomization_test, USES, reference_distribution, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:225"]
@@ -2690,11 +2690,11 @@ edges:
 - [d_optimal, USES, information_matrix, "design-analysis-experiments/optimal-designs.rst:220"]
 - [coordinate_exchange_algorithm, CONTRASTS_WITH, exchange_algorithm, "design-analysis-experiments/optimal-designs.rst:374"]
 - [optimal_design, USES, coordinate_exchange_algorithm, "design-analysis-experiments/optimal-designs.rst:341"]
-- [lack_of_fit_test, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:564"]
-- [face_centred_central_composite_design, USES, axial_point, "design-analysis-experiments/comparing-design-families.rst:458"]
-- [face_centred_central_composite_design, CONTRASTS_WITH, box_behnken, "design-analysis-experiments/response-surface-methods.rst:823"]
-- [pseudocomponent, APPLIES_TO, simplex, "design-analysis-experiments/mixture-experiments.rst:163"]
-- [pseudocomponent, APPLIES_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:165"]
+- [lack_of_fit_test, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:570"]
+- [face_centred_central_composite_design, USES, axial_point, "design-analysis-experiments/comparing-design-families.rst:463"]
+- [face_centred_central_composite_design, CONTRASTS_WITH, box_behnken, "design-analysis-experiments/response-surface-methods.rst:829"]
+- [pseudocomponent, APPLIES_TO, simplex, "design-analysis-experiments/mixture-experiments.rst:165"]
+- [pseudocomponent, APPLIES_TO, mixture_design, "design-analysis-experiments/mixture-experiments.rst:167"]
 - [e_optimality, CONTRASTS_WITH, d_optimal, "design-analysis-experiments/optimal-designs.rst:252"]
 - [e_optimality, CONTRASTS_WITH, a_optimal, "design-analysis-experiments/optimal-designs.rst:252"]
 - [sweet_spot, USES, overlay_surfaces, "design-analysis-experiments/multi-response-optimization.rst:188"]
@@ -2702,8 +2702,8 @@ edges:
 - [multiple_responses, REMEDIED_BY, overall_desirability, "design-analysis-experiments/multi-response-optimization.rst:25"]
 - [overall_desirability, LOCATES, optimum, "design-analysis-experiments/multi-response-optimization.rst:348"]
 - [overall_desirability, CONTRASTS_WITH, single_combined_response, "design-analysis-experiments/multi-response-optimization.rst:478"]
-- [lack_of_fit_test, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:611"]
-- [lack_of_fit_test, TESTS, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:564"]
+- [lack_of_fit_test, USES, replicate, "design-analysis-experiments/response-surface-methods.rst:617"]
+- [lack_of_fit_test, TESTS, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:570"]
 - [randomization, PART_OF, randomization_replication_and_blocking, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [replicate, PART_OF, randomization_replication_and_blocking, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, PART_OF, randomization_replication_and_blocking, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
@@ -2716,19 +2716,19 @@ edges:
 - [joint_f_test_of_a_categorical_interaction, TESTS, interaction, "product-development-product-improvement/mixed-level-profile-case-study.rst:566"]
 - [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:563"]
 - [joint_f_test_of_a_categorical_interaction, REQUIRES, degrees_of_freedom, "product-development-product-improvement/mixed-level-profile-case-study.rst:568"]
-- [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:225"]
+- [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228"]
 - [pure_error, ESTIMATES, noise_standard_deviation, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, LIMITS, pure_error, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:727"]
-- [constraint, LIMITS, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:866"]
+- [constraint, LIMITS, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:872"]
 - [effect_sparsity, JUSTIFIES, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:156"]
 - [mixture_constraint, CAUSES, collinearity, "design-analysis-experiments/mixture-experiments.rst:56"]
-- [pure_error, HAS_PROPERTY, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:594"]
+- [pure_error, HAS_PROPERTY, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:600"]
 - [orthogonality, PREVENTS, correlation, "design-analysis-experiments/judging-and-comparing-designs.rst:611"]
 - [screening, USES, projectivity, "design-analysis-experiments/general-approach-for-experimentation.rst:45"]
 - [factor, CAUSES, response, "design-analysis-experiments/design-analysis-experiments.rst:304"]
-- [coefficient, HAS_PROPERTY, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:227"]
-- [fractional_factorial, SUITED_TO, screening, "design-analysis-experiments/response-surface-methods.rst:913"]
+- [coefficient, HAS_PROPERTY, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:230"]
+- [fractional_factorial, SUITED_TO, screening, "design-analysis-experiments/response-surface-methods.rst:919"]
 - [experiment, TESTS, conjecture, "design-analysis-experiments/why-learning-about-systems-is-important.rst:20"]
 - [generator, IS_A, word, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:69"]
 - [plackett_burman, CAN_AUGMENT_TO, full_foldover, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:145"]
@@ -2738,34 +2738,34 @@ edges:
 - [rsm, USES, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:28"]
 - [coding, USES, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:33"]
 - [mixture_constraint, IS_A, constraint, "design-analysis-experiments/mixture-experiments.rst:25"]
-- [lack_of_fit_test, PART_OF, analysis_of_variance, "design-analysis-experiments/response-surface-methods.rst:620"]
-- [analysis_of_variance, USES, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:623"]
-- [analysis_of_variance, MAY_HAVE, block, "design-analysis-experiments/response-surface-methods.rst:622"]
-- [extra_sum_of_squares_test, GENERALIZES, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:647"]
-- [extra_sum_of_squares_test, GENERALIZES, joint_f_test_of_a_categorical_interaction, "design-analysis-experiments/response-surface-methods.rst:650"]
-- [design_based_staged_analysis, USES, extra_sum_of_squares_test, "design-analysis-experiments/omars-designs.rst:830"]
-- [residual_analysis, INDICATES, response_transformation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:294"]
-- [response_transformation, APPLIES_TO, response, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297"]
-- [normal_probability_plot_of_effects, ALTERNATIVE_TO, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:157"]
-- [normal_probability_plot_of_effects, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
+- [lack_of_fit_test, PART_OF, analysis_of_variance, "design-analysis-experiments/response-surface-methods.rst:626"]
+- [analysis_of_variance, USES, degrees_of_freedom, "design-analysis-experiments/response-surface-methods.rst:629"]
+- [analysis_of_variance, MAY_HAVE, block, "design-analysis-experiments/response-surface-methods.rst:628"]
+- [extra_sum_of_squares_test, GENERALIZES, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:653"]
+- [extra_sum_of_squares_test, GENERALIZES, joint_f_test_of_a_categorical_interaction, "design-analysis-experiments/response-surface-methods.rst:656"]
+- [design_based_staged_analysis, USES, extra_sum_of_squares_test, "design-analysis-experiments/omars-designs.rst:831"]
+- [residual_analysis, INDICATES, response_transformation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297"]
+- [response_transformation, APPLIES_TO, response, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:300"]
+- [normal_probability_plot_of_effects, ALTERNATIVE_TO, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:160"]
+- [normal_probability_plot_of_effects, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:159"]
 - [bias_error, USES, alias_matrix, "design-analysis-experiments/judging-and-comparing-designs.rst:681"]
 - [bias_error, CONTRASTS_WITH, prediction_variance, "design-analysis-experiments/judging-and-comparing-designs.rst:684"]
-- [quadratic_model, LOCATES, stationary_point, "design-analysis-experiments/response-surface-methods.rst:430"]
-- [stationary_point, CAN_BE, optimum, "design-analysis-experiments/response-surface-methods.rst:435"]
-- [canonical_analysis, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:425"]
-- [canonical_analysis, COMPLEMENTS, contour_plot, "design-analysis-experiments/response-surface-methods.rst:488"]
-- [canonical_analysis, USES, stationary_point, "design-analysis-experiments/response-surface-methods.rst:431"]
-- [ridge_analysis, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:493"]
-- [ridge_analysis, GENERALIZES, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:496"]
-- [ridge_analysis, COMPLEMENTS, canonical_analysis, "design-analysis-experiments/response-surface-methods.rst:493"]
+- [quadratic_model, LOCATES, stationary_point, "design-analysis-experiments/response-surface-methods.rst:434"]
+- [stationary_point, CAN_BE, optimum, "design-analysis-experiments/response-surface-methods.rst:439"]
+- [canonical_analysis, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:429"]
+- [canonical_analysis, COMPLEMENTS, contour_plot, "design-analysis-experiments/response-surface-methods.rst:492"]
+- [canonical_analysis, USES, stationary_point, "design-analysis-experiments/response-surface-methods.rst:435"]
+- [ridge_analysis, APPLIES_TO, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:497"]
+- [ridge_analysis, GENERALIZES, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:500"]
+- [ridge_analysis, COMPLEMENTS, canonical_analysis, "design-analysis-experiments/response-surface-methods.rst:497"]
 - [blocking, REQUIRES, additive_block_effect, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:95"]
 - [additive_block_effect, JUSTIFIES, block_generator, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:119"]
 - [ex_raw_material_blocks, ILLUSTRATES, additive_block_effect, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:111"]
 - [scale_sensitivity_of_optimality_criteria, LIMITS, optimality_criterion, "design-analysis-experiments/judging-and-comparing-designs.rst:285"]
 - [scale_sensitivity_of_optimality_criteria, COMPLEMENTS, compare_d_efficiency_only_at_equal_run_counts, "design-analysis-experiments/judging-and-comparing-designs.rst:279"]
-- [ccd, MAY_HAVE, blocking, "design-analysis-experiments/response-surface-methods.rst:500"]
-- [analysis_of_variance, TESTS, null_hypothesis, "design-analysis-experiments/response-surface-methods.rst:623"]
-- [least_squares_model, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:324"]
+- [ccd, MAY_HAVE, blocking, "design-analysis-experiments/response-surface-methods.rst:504"]
+- [analysis_of_variance, TESTS, null_hypothesis, "design-analysis-experiments/response-surface-methods.rst:629"]
+- [least_squares_model, ESTIMATES, quadratic_model, "design-analysis-experiments/response-surface-methods.rst:326"]
 - [effect_hierarchy, COMPLEMENTS, effect_sparsity, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:156"]
 - [i_optimal, IS_A, optimality_criterion, "design-analysis-experiments/optimal-designs.rst:261"]
 - [v_optimal, ALTERNATIVE_TO, i_optimal, "design-analysis-experiments/optimal-designs.rst:264"]
@@ -2773,27 +2773,27 @@ edges:
 - [constraint, LIMITS, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:32"]
 - [contrast, ESTIMATES, main_effect, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
 - [contrast, USES, model_matrix, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
-- [conditional_inference_chart, COMPLEMENTS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197"]
-- [conditional_inference_chart, USES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:197"]
-- [factor, MAY_HAVE, dispersion_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:217"]
-- [dispersion_effect, USES, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:217"]
-- [orthogonal_blocking, IS_A, blocking, "design-analysis-experiments/response-surface-methods.rst:509"]
-- [ccd, MAY_HAVE, orthogonal_blocking, "design-analysis-experiments/response-surface-methods.rst:509"]
+- [conditional_inference_chart, COMPLEMENTS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200"]
+- [conditional_inference_chart, USES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200"]
+- [factor, MAY_HAVE, dispersion_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
+- [dispersion_effect, USES, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
+- [orthogonal_blocking, IS_A, blocking, "design-analysis-experiments/response-surface-methods.rst:513"]
+- [ccd, MAY_HAVE, orthogonal_blocking, "design-analysis-experiments/response-surface-methods.rst:513"]
 - [simplex_lattice_design, IS_A, mixture_design, "design-analysis-experiments/mixture-experiments.rst:122"]
 - [simplex_lattice_design, ESTIMATES, scheffe_model, "design-analysis-experiments/mixture-experiments.rst:122"]
 - [simplex_centroid_design, IS_A, mixture_design, "design-analysis-experiments/mixture-experiments.rst:124"]
 - [simplex_lattice_design, CAN_AUGMENT_TO, simplex_centroid_design, "design-analysis-experiments/mixture-experiments.rst:123"]
-- [ccd, USES, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:314"]
-- [analysis_of_variance, TESTS, main_effect, "design-analysis-experiments/response-surface-methods.rst:621"]
-- [analysis_of_variance, TESTS, interaction, "design-analysis-experiments/response-surface-methods.rst:621"]
-- [coding, APPLIES_TO, factor, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:89"]
+- [ccd, USES, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:316"]
+- [analysis_of_variance, TESTS, main_effect, "design-analysis-experiments/response-surface-methods.rst:627"]
+- [analysis_of_variance, TESTS, interaction, "design-analysis-experiments/response-surface-methods.rst:627"]
+- [coding, APPLIES_TO, factor, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:92"]
 - [confidence_interval, REQUIRES, degrees_of_freedom, "design-analysis-experiments/omars-designs.rst:391"]
 - [constraint, LIMITS, level, "design-analysis-experiments/optimal-designs.rst:112"]
 - [factor, HAS_PROPERTY, main_effect, "design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst:46"]
-- [half_normal_plot, SHOWS, main_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
-- [half_normal_plot, SHOWS, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:153"]
-- [least_squares_model, ESTIMATES, response_surface, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:131"]
-- [optimal_design, ALTERNATIVE_TO, ccd, "design-analysis-experiments/screen-then-optimise-study.rst:213"]
+- [half_normal_plot, SHOWS, main_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
+- [half_normal_plot, SHOWS, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:156"]
+- [least_squares_model, ESTIMATES, response_surface, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:132"]
+- [optimal_design, ALTERNATIVE_TO, ccd, "design-analysis-experiments/screen-then-optimise-study.rst:230"]
 
 # Other texts that state the same link as the book: a link they corroborate is stronger. Only the source and the
 # link are recorded; the texts' own words stay out of this repository.
