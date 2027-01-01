@@ -377,8 +377,8 @@ msgid ""
 "estimate of 0.1470 is within one standard error of the average of 0.09574, and the part of the lot"
 " effect that varies with the settings stays in the residuals of the analysis."
 msgstr ""
-"더 약한 로트는 설정에 따라 로그 역가를 0.007656에서 0.1302까지 낮추었습니다. 추정치 0.1470은 그 평균인 0.09574에서 표준오차 하나 이내에 있으며, 로트"
-" 효과 가운데 설정에 따라 달라지는 부분은 분석의 잔차에 남습니다."
+"더 약한 로트는 설정에 따라 로그 역가를 0.007656에서 0.1302까지 낮추었습니다. 추정치 0.1470과 이 영향의 평균인 0.09574의 차이는 표준오차 하나 "
+"이내이며, 로트 효과 가운데 설정에 따라 달라지는 부분은 분석의 잔차에 남습니다."
 
 #: design-analysis-experiments/omars-worked-study.rst
 msgid ""
@@ -589,8 +589,8 @@ msgid ""
 "fitted to that lopsided shape it places the peak on the side where the response falls slowly."
 msgstr ""
 "권장 유지 온도는 또한 그 능선의 꼭대기보다 높습니다. 온도 하강일이 2.0일 때, 참 역가는 유지 온도 30.22 °C에서 9.157 g/L로 가장 높으며, 아래의 등고선 "
-"그림에서 보듯이 유지 온도가 그보다 낮을 때 높을 때보다 더 가파르게 떨어집니다. 이차식은 봉우리를 중심으로 대칭이므로, 이런 비대칭인 모양에 적합하면 반응이 천천히 떨어지는 "
-"쪽에 봉우리를 둡니다."
+"그림에서 보듯이 그보다 낮은 쪽에서 높은 쪽보다 더 가파르게 떨어집니다. 이차식은 봉우리를 중심으로 대칭이므로, 이런 비대칭인 모양에 적합하면 반응이 천천히 떨어지는 쪽에 "
+"봉우리를 둡니다."
 
 #: design-analysis-experiments/omars-worked-study.rst
 msgid ""
