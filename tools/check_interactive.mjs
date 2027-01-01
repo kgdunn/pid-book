@@ -202,14 +202,22 @@ const TOOLS = {
   },
 
   async prediction(at) {
-    const { page, tool } = at, { same, text } = says(at), canvas = tool.locator("canvas");
-    const inside = async () => [await text('[data-meter="proper"] output'), await text('[data-meter="naive"] output')];
+    const { tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), tall = (key) => tool.locator(`.${key} i`).evaluate((i) => i.getBoundingClientRect().height);
     const go = async (x) => { for (let k = 0; k < 45; k++) await canvas.press("ArrowLeft"); for (let k = 0; k < 2 * x - 1; k++) await canvas.press("ArrowRight"); };
     await go(9);
-    same([await text(".where"), ...(await inside())], ["At x = 9.0: 7.50 ± 2.92, from 4.58 to 10.42", "95%", "91%"], "at the mean");
-    await go(19);
-    same([...(await inside()), await text(".tilt-text")], ["95%", "81%", "0.91"], "at x = 19");
-    await page.waitForTimeout(50);
+    same([await text(".where"), await text("output.proper"), await text("output.naive")], ["At x = 9.0, the mean of x", "± 2.92", "± 2.47"], "at the mean");
+    const was = [await tall("own"), await tall("level")];
+    same(await tall("tilt"), 0, "the third bar at the mean");
+    for (const x of [1, 14, 17, 19]) {
+      await go(x);
+      // Repeat the calculation from the numbers on the screen.
+      const [t, se, one, level, tilt] = (await text(".proper-sum")).match(/[\d.]+/g).map(Number), [away, sxx] = (await text(".tilt .sum")).match(/[\d.]+/g).map(Number);
+      same(await text("output.proper"), "± " + (t * Math.sqrt(se ** 2 * (one + level + tilt))).toFixed(2), `the true half-width at x = ${x}`);
+      same(tilt, Number((away ** 2 / sxx).toFixed(3)), `the third term at x = ${x}`);
+      same(await text("output.naive"), "± 2.47", `the naive half-width at x = ${x}`);
+      same([await tall("own"), await tall("level")], was, `the first two bars at x = ${x}`);
+      check(Math.abs((await tall("tilt")) / was[0] - tilt) < 0.01, `the third bar at x = ${x} is not on the scale of the first`);
+    }
   },
 
   async plane(at) {

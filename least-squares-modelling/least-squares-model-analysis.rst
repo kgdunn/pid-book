@@ -808,6 +808,8 @@ Prediction error estimates for the y-variable
 
 Apart from understanding the error in the model's coefficient, we also would like an estimate of the error when predicting :math:`\hat{y}_i` from the model, :math:`y_i = b_0 + b_1 x_i + e_i` for a new value of :math:`x_i`. This is known as the :index:`prediction interval`, or :index:`prediction error interval`.
 
+.. _LS_naive_prediction_interval:
+
 A naive first attempt
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -869,14 +871,23 @@ Let's understand the interpretation of :math:`\mathcal{V}\{y_\text{new} - \hat{y
 
 	-	The prediction bounds are curved: the term :math:`(x_* - \overline{\mathrm{x}})^2` under the square root is smallest at the center of the model and grows as :math:`x_*` moves away from :math:`\overline{\mathrm{x}}` in either direction. The narrowest prediction interval therefore occurs at the center of the model, and the interval widens progressively as one moves away from the model center. This is illustrated in the figure and makes intuitive sense as well.
 
-.. interactive:: prediction
-	:ask: How far from the mean of x does the naive interval start to miss more than 15% of the new points?
+The variance is :math:`S_E^2` times the sum of three terms, and only the last one depends on :math:`x_*`:
 
-	.. image:: ../figures/least-squares/show-anscome-solution-with-yhat-bounds.png
-		:alt: A scatter plot of 11 points, y against x, with the least squares fit as a straight line through a star at the mean of the data, x = 9 and y = 7.5. Two curves, one above and one below the line, show the bounds on the prediction. The curves are closest to the line near the star and move away from it to the left and to the right. All 11 points lie between the two curves.
+-	the 1 is the error of the new observation itself;
+-	:math:`1/n` is the uncertainty in the level of the line;
+-	:math:`(x_* - \overline{\mathrm{x}})^2 / \sum_j{(x_j - \overline{\mathrm{x}})^2}` is the uncertainty in the slope of the line. It is zero at the center of the model, and grows with the square of the distance from it.
+
+The :ref:`naive interval <LS_naive_prediction_interval>`, :math:`\hat{y}_* \pm 2 S_E`, has the first term only. Its width is a constant, here :math:`\pm 2 \times 1.237 = \pm 2.47`: it does not show that a prediction far from the center is more uncertain than one at the center.
+
+.. interactive:: prediction
+	:ask: Why does the true prediction interval get wider away from the mean of x, while the naive interval does not?
+
+	.. figure:: ../figures/least-squares/prediction-interval-terms.png
 		:width: 900px
 		:align: center
-		:scale: 40
+		:alt: Left: 11 points with the least squares line and two intervals around it. The true prediction interval is narrowest at the mean of x, where it is plus and minus 2.92, and wider on both sides: plus and minus 3.62 at x = 17. The naive interval is plus and minus 2.47 at both places. Right: the three terms of the variance as bars. At the mean of x they are 1, 0.091 and 0, and at x = 17 they are 1, 0.091 and 0.582.
+
+		The true prediction interval gets wider away from the mean of x, because the third term grows. The naive interval has the first term only, so its width is the same at every x.
 
 .. _LS-software-output:
 

@@ -362,3 +362,61 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__under .pid-tool__buttons {
 	margin: 0 0 0.5rem;
 }
+
+/* The terms of a formula as upright bars, on one scale. */
+.pid-tool .pid-tool__terms-title {
+	margin: 0.75rem 0 0;
+	font-weight: 600;
+}
+
+.pid-tool__terms {
+	display: grid;
+	grid-template-columns: 3fr 3fr 4fr;
+	gap: 0 0.5rem;
+	margin: 0.25rem 0 0.75rem;
+	text-align: center;
+}
+
+.pid-tool__terms .bar {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	height: 8.5rem;
+	border-bottom: 2px solid var(--muted);
+}
+
+.pid-tool__terms output {
+	font-weight: 700;
+}
+
+.pid-tool__terms i {
+	display: block;
+	width: 2.5rem;
+	margin: 0 auto;
+	background: var(--accent);
+}
+
+.pid-tool__terms .own i {
+	background: var(--ochre);
+}
+
+.pid-tool__terms b,
+.pid-tool__terms small {
+	display: block;
+	line-height: 1.35;
+}
+
+.pid-tool__terms > div > b {  /* the same height for a term that is no fraction */
+	display: grid;
+	align-items: center;
+	height: 3.4rem;
+}
+
+.pid-tool .fraction {
+	display: inline-grid;
+	justify-self: center;
+}
+
+.pid-tool .fraction > span:first-child {
+	border-bottom: 1.5px solid currentcolor;
+}

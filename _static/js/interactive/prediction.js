@@ -1,91 +1,86 @@
-// What the uncertainty of a prediction is made of, and what the naive interval leaves out. The reader moves
-// the x value at which the next point is predicted. The fractions are counted in 20 000 simulated experiments:
-// 11 new y values, a new line, and one new point at that x. By itself the tool moves away from the mean of x.
+// The true prediction interval and the naive one, and the three terms of the variance that the text writes out. The
+// reader moves the x value of the prediction. Two terms stay as they are, and the third grows with the distance from
+// the mean of x. The naive interval, ± 2 S_E, has the first term only: its width is the same at every x. By itself
+// the tool moves away from the mean of x.
 
-import { arrows, glide, measure, meter } from "./parts.js";
+import { arrows, glide, result } from "./parts.js";
 import { tour } from "./play.js";
-import { clamp, drag, fit, frame, normal, redrawOn, seeded, t95 } from "./plot.js";
+import { clamp, drag, fit, frame, redrawOn, t95 } from "./plot.js";
 
 export const X = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5];
 export const Y = [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68];
-const LINE = fit(X, Y);
+const LINE = fit(X, Y), T = t95(LINE.n - 2);
 
-// At x: the prediction, both half-widths, and the three parts of the variance in units of S_E².
+// At x: the prediction, the half-width of each interval, and the three terms of the variance in units of S_E².
 export function calculate(x) {
-  const level = 1 / LINE.n, tilt = (x - LINE.mx) ** 2 / LINE.sxx;
-  return { predicted: LINE.at(x), naive: 2 * LINE.se, proper: LINE.prediction(x), own: 1, level, tilt };
+  const own = 1, level = 1 / LINE.n, tilt = (x - LINE.mx) ** 2 / LINE.sxx;
+  return { predicted: LINE.at(x), naive: 2 * LINE.se, proper: T * LINE.se * Math.sqrt(own + level + tilt), own, level, tilt };
+}
+// The same from the rounded numbers that the tool prints, so that a reader who repeats the calculation gets its result.
+const rounded = (v, digits) => Number(v.toFixed(digits));
+export function shown(at) {
+  const x = rounded(at, 1), t = rounded(T, 2), se = rounded(LINE.se, 3), m = calculate(x), level = rounded(m.level, 3), tilt = rounded(m.tilt, 3);
+  return { x, t, se, level, tilt, naive: 2 * se, proper: t * Math.sqrt(se * se * (1 + level + tilt)) };
 }
 
-// Experiments with the truth y = 3 + 0.5 x: for each, its line at the mean and its slope (as errors), S_E, and the
-// error of one new point.
-export function simulate(times, seed = 5) {
-  const uniform = seeded(seed), error = 1.237;
-  return Array.from({ length: times }, () => {
-    const e = X.map(() => error * normal(uniform)), m = fit(X, e);
-    return [m.my, m.slope, m.se, error * normal(uniform)];
-  });
-}
-// The fraction of the new points at x that each interval holds.
-export function held(experiments, x) {
-  const t = t95(LINE.n - 2), { level, tilt } = calculate(x), wide = t * Math.sqrt(1 + level + tilt);
-  let naive = 0, proper = 0;
-  for (const [mean, slope, se, own] of experiments) {
-    const miss = Math.abs(own - mean - slope * (x - LINE.mx));
-    naive += miss < 2 * se;
-    proper += miss < wide * se;
-  }
-  return { naive: naive / experiments.length, proper: proper / experiments.length };
-}
-
-const RANGE = { x: [0, 20], y: [-2, 18] }, MOST = 2.1;
-const PARTS = [["own", "accent", "the new point’s own error"], ["level", "third", "the level of the line, 1/n"], ["tilt", "ochre", "the slope of the line, which grows away from the mean of x"]];
+const RANGE = { x: [0, 20], y: [-2, 20] }, TALL = 6.5;  // rem, for a term of 1
+const fraction = (over, under) => `<span class="fraction"><span>${over}</span><span>${under}</span></span>`;
+const TERMS = [["own", "1", "constant", "the new point’s own error"], ["level", fraction("1", "n"), "constant", "the level of the line"],
+  ["tilt", fraction("(x<sub>*</sub> − x̄)²", "Σ(x<sub>j</sub> − x̄)²"), "varies with x", "the slope of the line"]];
 
 export default function (stage) {
-  const experiments = simulate(20000);
   stage.className = "pid-tool__grid";
-  stage.style = "--naive: var(--ochre); --proper: var(--accent)";
   stage.innerHTML = `<div>
       <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas tabindex="0" role="application" aria-label="Scatter plot of 11 points with the fitted line, the naive bounds and the prediction bounds. The left and right arrow keys move the x value of the next point."></canvas></div>
-      <p class="pid-tool__key"><span class="solid" style="--fg: var(--accent)">prediction interval</span> <span class="dashed" style="--fg: var(--ochre)">naive: ± 2 S<sub>E</sub></span></p>
+      <canvas tabindex="0" role="application" aria-label="Scatter plot of 11 points with the fitted line, the true prediction interval, which gets wider away from the mean of x, and the naive interval, which has the same width everywhere. The left and right arrow keys move the x value of the prediction."></canvas></div>
+      <p class="pid-tool__key"><span class="solid" style="--fg: var(--accent)">true prediction interval</span> <span class="dashed" style="--fg: var(--ochre)">naive interval, ± 2 S<sub>E</sub>: the same width at every x</span></p>
       <button type="button" class="pid-tool__play"></button>
     </div>
     <div class="pid-tool__side">
-      <p class="pid-tool__note where" aria-live="polite" style="min-height: 3em"></p>
-      ${meter("proper", "New points inside the prediction interval")}
-      ${meter("naive", "New points inside the naive interval", "the mark is 95%")}
-      <div class="meter"><b>Variance of the prediction error</b><output class="total"></output>
-        <span class="track">${PARTS.map(([key, colour]) => `<i class="${key}" style="background: var(--${colour})"></i>`).join("")}</span>
-        <small>${PARTS.map(([key, colour, name]) => `<span style="color: var(--${colour})">■</span> <b class="${key}-text"></b> ${name}`).join("<br>")}</small></div>
-      <p class="pid-tool__hint">In units of S<sub>E</sub>². Drag the vertical line. Counted in 20 000 simulated experiments.</p>
+      <p class="pid-tool__note one where" style="min-height: 1.5em" aria-live="polite"></p>
+      <p class="pid-tool__terms-title">Variance of the prediction error = S<sub>E</sub>² × the sum of three terms</p>
+      <div class="pid-tool__terms">${TERMS.map(([key, term, kind, name]) => `<div class="${key}"><div class="bar"><output></output><i></i></div><b>${term}</b><small class="sum"></small><small><b>${kind}</b></small><small>${name}</small></div>`).join("")}</div>
+      ${result("proper", "True prediction interval", '<span class="proper-sum"></span>')}
+      ${result("naive", "Naive interval", '<span class="naive-sum"></span>')}
+      <p class="pid-tool__hint">Drag the vertical line. The naive interval has the first term only.</p>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s);
-  let at = 9, stop = () => {}, plot;
+  let at = LINE.mx, stop = () => {}, plot;
 
   function draw() {
-    const m = calculate(at), h = held(experiments, at), steps = Array.from({ length: 41 }, (_, i) => i / 2);
-    plot = frame(canvas, { ...RANGE, xTicks: [0, 5, 10, 15, 20], yTicks: [0, 5, 10, 15], xLabel: "x", yLabel: "y" });
-    const { c, ctx } = plot, bound = (sign, of) => steps.map((v) => [v, LINE.at(v) + sign * calculate(v)[of]]);
+    const m = calculate(at), s = shown(at), steps = Array.from({ length: 41 }, (_, i) => i / 2);
+    plot = frame(canvas, { ...RANGE, xTicks: [0, 5, 10, 15, 20], yTicks: [0, 5, 10, 15, 20], xLabel: "x", yLabel: "y" });
+    const { c, ctx, px, py } = plot, bound = (sign, of) => steps.map((v) => [v, LINE.at(v) + sign * calculate(v)[of]]);
     ctx.globalAlpha = 0.12;
     plot.area([...bound(1, "proper"), ...bound(-1, "proper").reverse()], c.accent);
     ctx.globalAlpha = 1;
-    for (const sign of [1, -1]) { plot.line(bound(sign, "proper"), c.accent, 2); plot.line(bound(sign, "naive"), c.ochre, 2, [7, 5]); }
+    plot.line([[LINE.mx, RANGE.y[0]], [LINE.mx, LINE.my]], c.muted, 1.25, [2, 4]);
+    plot.text(LINE.mx, RANGE.y[0], "mean of x", c.muted, "right", [-5, -7]);
+    for (const sign of [1, -1]) { plot.line(bound(sign, "proper"), c.accent, 2.5); plot.line(bound(sign, "naive"), c.ochre, 2, [7, 5]); }
     plot.line(RANGE.x.map((v) => [v, LINE.at(v)]), c.fg, 2);
-    X.forEach((v, i) => plot.dot(v, Y[i], c.fg, 4));
-    plot.line([[at, RANGE.y[0]], [at, RANGE.y[1]]], c.muted, 1.25, [2, 4]);
-    plot.line([[at, m.predicted - m.proper], [at, m.predicted + m.proper]], c.accent, 7);
-    plot.line([[at, m.predicted - m.naive], [at, m.predicted + m.naive]], c.ochre, 3);
-    plot.ring(at, m.predicted, c.accent, 9);
-
-    find(".where").textContent = `At x = ${at.toFixed(1)}: ${m.predicted.toFixed(2)} ± ${m.proper.toFixed(2)}, from ${(m.predicted - m.proper).toFixed(2)} to ${(m.predicted + m.proper).toFixed(2)}`.replace(/-/g, "−");
-    for (const key of ["proper", "naive"]) measure(stage, key, `${(100 * h[key]).toFixed(0)}%`, h[key], 0.95);
-    let from = 0;
-    for (const [key] of PARTS) {
-      Object.assign(find(`i.${key}`).style, { left: `${(100 * from) / MOST}%`, width: `${(100 * m[key]) / MOST}%` });
-      find(`.${key}-text`).textContent = m[key].toFixed(2);
-      from += m[key];
+    // Both intervals at x, side by side, each with its half-width.
+    for (const [half, colour, aside] of [[m.proper, c.accent, -5], [m.naive, c.ochre, 5]]) {
+      const x = px(at) + aside, [top, foot] = [py(m.predicted + half), py(m.predicted - half)];
+      ctx.strokeStyle = colour; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, foot); ctx.stroke();
     }
-    find(".total").textContent = from.toFixed(2);
+    X.forEach((v, i) => plot.dot(v, Y[i], c.fg, 4));
+    // The half-widths, to the left of the top, where the band is lower.
+    const side = at < 3.5 ? ["left", [-8, -40]] : ["right", [0, -24]], above = m.predicted + m.proper;
+    for (const [k, [half, colour]] of [[s.proper, c.accent], [s.naive, c.ochre]].entries()) plot.text(at, above, `± ${half.toFixed(2)}`, colour, side[0], [side[1][0], side[1][1] + 15 * k]);
+    plot.ring(at, m.predicted, c.fg, 9);
+
+    const away = s.x - LINE.mx;
+    find(".where").textContent = `At x = ${s.x.toFixed(1)}, ${Math.abs(away) < 0.05 ? "the mean of x" : `${Math.abs(away).toFixed(1)} from the mean of x`}`;
+    const sums = { own: "\u00a0", level: `1 / ${LINE.n}`, tilt: `${Math.abs(away).toFixed(1)}² / ${LINE.sxx.toFixed(0)}` }, values = { own: "1", level: s.level.toFixed(3), tilt: s.tilt.toFixed(3) };
+    for (const [key] of TERMS) {
+      find(`.${key} output`).textContent = values[key];
+      find(`.${key} .sum`).textContent = sums[key];
+      find(`.${key} i`).style.height = `${TALL * m[key]}rem`;
+    }
+    for (const key of ["proper", "naive"]) find(`output.${key}`).textContent = `± ${s[key].toFixed(2)}`;
+    find(".proper-sum").textContent = `${s.t} × √(${s.se}² × (1 + ${s.level.toFixed(3)} + ${s.tilt.toFixed(3)}))`;
+    find(".naive-sum").textContent = `2 × ${s.se}, constant`;
   }
   function put([v]) { at = clamp(v, 0.5, 19.5); draw(); }
   drag(canvas, {

@@ -389,27 +389,24 @@ def test_repeated_experiments_have_the_coverage_and_the_spread_of_theory(tmp_pat
     assert more < book and wider < book
 
 
-def test_prediction_agrees_with_statsmodels_and_theory(tmp_path_factory):
+def test_prediction_agrees_with_statsmodels(tmp_path_factory):
     sm = pytest.importorskip("statsmodels.api")
-    stats = pytest.importorskip("scipy.stats")
-    places = [9, 14, 16.6, 19]
-    got = run(
-        tmp_path_factory,
-        "prediction",
-        f"""const all = tool.simulate(20000);
-        console.log(JSON.stringify({places}.map((x) => ({{ ...tool.calculate(x), held: tool.held(all, x) }}))));""",
-    )
+    places = [0.5, 4, 9, 14, 17.1, 19.5]
+    code = f"console.log(JSON.stringify({places}.map((x) => [tool.calculate(x), tool.shown(x)])));"
+    got = run(tmp_path_factory, "prediction", code)
     fitted = sm.OLS(Y11, sm.add_constant(X11)).fit()
-    low, high = fitted.get_prediction(np.column_stack([np.ones(4), places])).conf_int(obs=True).T
-    for m, lo, hi in zip(got, low, high, strict=True):
+    low, high = fitted.get_prediction(np.column_stack([np.ones(6), places])).conf_int(obs=True).T
+    for (m, shown), lo, hi in zip(got, low, high, strict=True):
         assert m["predicted"] - m["proper"] == pytest.approx(lo, abs=0.002)
         assert m["predicted"] + m["proper"] == pytest.approx(hi, abs=0.002)
-        variance = m["own"] + m["level"] + m["tilt"]
-        assert variance * fitted.mse_resid == pytest.approx((m["proper"] / 2.2622) ** 2, rel=1e-3)
-        assert m["held"]["proper"] == pytest.approx(0.95, abs=0.01)
-        naive = 1 - 2 * stats.t.sf(2 / np.sqrt(variance), 9)
-        assert m["held"]["naive"] == pytest.approx(naive, abs=0.01)
-    assert [round(m["held"]["naive"], 2) for m in got] == [0.91, 0.88, 0.85, 0.81]
+        # What the tool prints is calculated from rounded numbers, so that a reader can repeat it.
+        assert shown["proper"] == pytest.approx(m["proper"], abs=0.004)
+        # Two of the three terms, and the naive interval, are the same at every x.
+        assert (m["own"], m["level"]) == (1, pytest.approx(1 / 11))
+        assert m["naive"] == pytest.approx(2 * np.sqrt(fitted.mse_resid))
+    assert got[2][0]["tilt"] == 0  # at the mean of x
+    # The numbers of the chapter, calculated by hand at the mean of x.
+    assert round(got[2][1]["proper"], 2) == 2.92
 
 
 def test_plane_agrees_with_statsmodels_at_every_correlation(tmp_path_factory):
