@@ -1,0 +1,88 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid "Generators, defining-relationships, and blocking"
+msgstr "생성자, 정의 관계, 블록화"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid "Fractional factorial designs"
+msgstr "부분 요인 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"When there are many factors that we have identified as being potentially important, then the "
+":math:`2^k` runs required for a full factorial can quickly become large and too costly to "
+"implement."
+msgstr "중요할 가능성이 있다고 파악한 요인이 많으면, 완전 요인 설계에 필요한 :math:`2^k`\\ 번의 실험은 금방 많아져 비용 때문에 수행하기 어려워질 수 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"For example, you are responsible for a cell-culture bioreactor at a pharmaceutical company and "
+"there is a drive to minimize the production of an inhibiting by-product. Variables thought to be "
+"related with this by-product are: two types of **T** = temperature profile (:math:`T_{-}`: a slow "
+"ramp over time or :math:`T_{+}` a fast initial ramp then constant temperature), the **D** = "
+"dissolved oxygen at a low and high level, the **A** = agitation rate at a slow and faster speed, "
+"**P** = pH at a low and high level, and two blends of **S** = substrate type. These five factors, "
+"at two levels, require :math:`2^5 = 32` runs. It would take almost a year to collect the data at "
+"all the combinations of **T**, **D**, **A**, **P** and **S** if each experiment requires 10 days "
+"(typical in this industry), and if parallel reactors are not available."
+msgstr ""
+"예를 들어 여러분이 제약 회사에서 세포 배양 생물반응기를 담당하고 있으며, 회사는 억제 작용을 하는 부산물의 생성을 최소화하려 한다고 합시다. 이 부산물과 관련이 있다고 "
+"생각되는 변수는 다음과 같습니다. 두 종류의 온도 프로파일 **T**\\ (:math:`T_{-}`: 시간에 따라 천천히 올리기, :math:`T_{+}`: 처음에 빠르게 올린"
+" 다음 일정한 온도로 유지하기), 낮은 수준과 높은 수준의 용존 산소 **D**, 느린 속도와 더 빠른 속도의 교반 속도 **A**, 낮은 수준과 높은 수준의 pH **P**,"
+" 두 가지 혼합의 기질 종류 **S**. 이 다섯 요인을 두 수준에서 실험하려면 :math:`2^5 = 32`\\ 번의 실험이 필요합니다. 실험 한 번에 10일이 걸리고(이 "
+"산업에서는 일반적입니다) 병렬 반응기를 사용할 수 없다면, **T**, **D**, **A**, **P**, **S**\\ 의 모든 조합에서 데이터를 수집하는 데 거의 일 년이"
+" 걸립니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"Furthermore, we are probably interested in only the 5 main effects and 10 two-factor interactions "
+"(2fi). The remaining 10 three-factor interactions, 5 four-factor interactions, a single five-"
+"factor interaction are likely not too important either, at least initially. A full factorial would"
+" estimate 32 effects, even if we are likely only interested in at most 16 of them (5 main effects "
+"+ 10 of the 2fi's + 1 intercept)."
+msgstr ""
+"게다가 우리의 관심은 아마도 5개의 주효과와 10개의 두 요인 교호작용(2fi, *two-factor interaction*)뿐일 것입니다. 나머지인 10개의 세 요인 "
+"교호작용, 5개의 네 요인 교호작용, 하나뿐인 다섯 요인 교호작용은 적어도 처음에는 그다지 중요하지 않을 가능성이 높습니다. 완전 요인 설계는 32개의 효과를 추정하지만, "
+"우리가 관심을 가질 만한 효과는 많아야 그 가운데 16개입니다(주효과 5개 + 2fi 10개 + 절편 1개)."
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"Running a half fraction, or quarter fraction, of the full set will allow us to estimate the main "
+"effects and two-factor interactions (2fi) in many cases, at the expense of *confounding* the "
+"higher interactions. [We will explain exactly what is meant by that term *confounding* later on, "
+"but for now you can interpret it as 'confused with']."
+msgstr ""
+"전체 실험 묶음의 절반 부분 설계나 사분의 일 부분 설계를 수행하면, 많은 경우에 주효과와 두 요인 교호작용(2fi)을 추정할 수 있습니다. 그 대가로 고차 교호작용이 "
+"**교락**\\ (*confounding*)됩니다. [**교락**\\ 이라는 용어의 정확한 의미는 나중에 설명합니다. 지금은 '다른 것과 뒤섞여 구별할 수 없다'는 뜻으로 "
+"이해하면 됩니다]."
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"For many real systems it is the main effects that are mostly of interest, and at most two-factor "
+"interactions. Three-factor interactions are active much less often than main effects and two-"
+"factor interactions, and are seldom of practical significance. As such, we are willing to let "
+"these interactions be confounded (confused) with other effects."
+msgstr ""
+"실제 시스템에서는 주로 주효과가 관심 대상이고, 많아야 두 요인 교호작용까지인 경우가 많습니다. 세 요인 교호작용은 주효과나 두 요인 교호작용보다 활성인 경우가 훨씬 드물고, "
+"실용적으로 중요한 경우도 거의 없습니다. 따라서 이러한 교호작용이 다른 효과와 교락되는(뒤섞이는) 것을 받아들일 수 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"So let's move into this section where we show how to construct and analyze these "
+":index:`fractional factorials <pair: fractional factorial; experiments>`, which are tremendously "
+"useful when :index:`screening <pair: screening designs; experiments>` many variables - especially "
+"for a first-pass at experimenting on a new system. They are used when you, as the experimenter, "
+"suspect that you have more factors on your list than are actually needed. Which ones can you "
+"eliminate?"
+msgstr ""
+"이제 이 절에서 이러한 :index:`부분 요인 설계 <pair: fractional factorial; experiments>`\\ 를 만들고 분석하는 방법을 살펴봅시다. "
+"부분 요인 설계는 많은 변수를 :index:`선별 <pair: screening designs; experiments>`\\ 할 때, 특히 새로운 시스템에서 처음으로 실험할 때"
+" 매우 유용합니다. 실험자가 목록에 실제로 필요한 것보다 더 많은 요인이 있다고 생각할 때 사용합니다. 어떤 요인을 제외할 수 있을까요?"
