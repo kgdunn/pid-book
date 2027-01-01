@@ -32,7 +32,7 @@ export default function (stage) {
       <button type="button" class="pid-tool__play"></button>
     </div>
     <div class="pid-tool__side">
-      ${slider("r2-range", "x sampled over a range of", { min: 2 * HALF[0], max: 2 * HALF[1], step: 0.2, value: 20 })}
+      ${slider("r2-range", "Range of x", { min: 2 * HALF[0], max: 2 * HALF[1], step: 0.2, value: 20 })}
       ${slider("r2-error", "Size of the error", { min: ERROR[0], max: ERROR[1], step: 0.05, value: 1 })}
       ${meter("r2", "R²")}
       ${meter("se", "S<sub>E</sub>", "typical size of a prediction error")}

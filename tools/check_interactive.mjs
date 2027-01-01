@@ -210,18 +210,18 @@ const TOOLS = {
   },
 
   async repeats(at) {
-    const { tool, check } = at, { text } = says(at);
-    const counted = async () => (await text('[data-meter="held"] output')).split(" of ").map(Number), width = async () => Number((await text('[data-meter="width"] output')).slice(2));
-    await slide(tool, "repeat-n", 11);  // 100 experiments of a new plan
-    const wide = await width();
-    for (let k = 0; k < 9; k++) await tool.locator('[data-times="100"]').click();
-    const [held, all] = await counted();
-    check(all === 1000 && Math.abs(held / all - 0.95) < 0.03, `${held} of ${all} intervals hold the true slope`);
-    await slide(tool, "repeat-n", 40);
-    check((await width()) < 0.7 * wide, `40 points give a half-width of ${await width()}, and 11 points ${wide}`);
-    const ten = await width();
-    await slide(tool, "repeat-range", 15);
-    check((await width()) < 0.8 * ten && (await text('[for="repeat-range"]')) === "15", `a range of 15 gives a half-width of ${await width()}, and a range of 10 ${ten}`);
+    const { tool, check } = at, { text } = says(at), width = async () => Number((await text('[data-meter="width"] output')).slice(2));
+    const before = [];
+    for (const [id, value] of [["repeat-n", 11], ["repeat-n", 40], ["repeat-range", 15]]) {  // each plan is narrower, and misses as often
+      await slide(tool, id, value);
+      const [missed, all] = (await text('[data-meter="missed"] output')).split(" of ").map(Number), rate = await text(".rate"), half = await width();
+      check(all === 1000 && Math.abs(missed / all - 0.05) < 0.02, `${missed} of ${all} intervals miss the true slope, with ${id} at ${value}`);
+      check(rate.startsWith(`${(missed / 10).toFixed(1)}% `), `${missed} of 1000 is given as ${rate}`);
+      if (before.length) check(half < 0.8 * before.at(-1), `a half-width of ${half} with ${id} at ${value}, after ${before.at(-1)}`);
+      before.push(half);
+    }
+    await tool.locator('[data-times="1"]').click();
+    check((await text('[data-meter="missed"] output')).endsWith(" of 1001"), "the button does not repeat the experiment once");
   },
 
   async prediction(at) {

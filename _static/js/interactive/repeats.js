@@ -20,8 +20,10 @@ export function calculate(x, uniform) {
 
 const LEFT = { x: [1, 17], y: [-1, 15] }, RIGHT = { x: [-0.25, 1.25] }, ROWS = 40, EVERY = 650, ROUND = 60;  // ms between repeats, and repeats in a round
 
+const FULL = 0.2;  // the fraction of misses that fills the bar
+
 export default function (stage) {
-  stage.style = "--held: var(--accent); --width: var(--muted)";
+  stage.style = "--missed: var(--ochre); --width: var(--muted)";
   stage.innerHTML = `<div class="pid-tool__pair">
       <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
         <canvas class="lines" tabindex="0" role="application" aria-label="Scatter plot of the latest experiment, with its line and the lines of earlier experiments. The up arrow key repeats the experiment."></canvas></div>
@@ -31,19 +33,19 @@ export default function (stage) {
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${meter("held", "Hold the true slope", "the mark is 95%")}
+        ${meter("missed", "Miss the true slope", '<span class="rate"></span>')}
         ${meter("width", "Half-width, on average")}
       </div>
       <div class="pid-tool__side">
         ${slider("repeat-n", "Points in each experiment", { min: 5, max: 40, step: 1, value: 11 })}
-        ${slider("repeat-range", "x sampled over a range of", { min: 4, max: 15, step: 1, value: 10 })}
+        ${slider("repeat-range", "Range of x", { min: 4, max: 15, step: 1, value: 10 })}
         <div class="pid-tool__buttons"><button type="button" data-times="1">Repeat once</button><button type="button" data-times="100">100 times</button>
           <button type="button" class="pid-tool__play"></button></div>
       </div>
     </div>`;
   const [left, right] = ["canvas.lines", "canvas.intervals"].map((s) => stage.querySelector(s)), [n, range] = ["#repeat-n", "#repeat-range"].map((s) => stage.querySelector(s));
   const uniform = seeded(20);
-  let done = [], held = 0, width = 0, count = 0, a, time = 0;
+  let done = [], missed = 0, width = 0, count = 0, a, time = 0;
 
   function draw() {
     a = frame(left, { ...LEFT, xTicks: [4, 6, 8, 10, 12, 14], yTicks: [0, 5, 10], xLabel: "x", yLabel: "y" });
@@ -63,7 +65,8 @@ export default function (stage) {
       b.dot(m.slope, row, colour, row ? 2 : 4);
     });
     b.line([[TRUTH.slope, ROWS], [TRUTH.slope, -1]], c.fg, 1.75, [7, 5]);
-    measure(stage, "held", count ? `${held} of ${count}` : "none yet", count && held / count, 0.95);
+    measure(stage, "missed", `${missed} of ${count}`, count && missed / count / FULL);
+    stage.querySelector(".rate").textContent = `${((100 * missed) / (count || 1)).toFixed(1)}% of the intervals; a full bar is ${100 * FULL}%`;
     measure(stage, "width", count ? `± ${(width / count).toFixed(2)}` : "", count && width / count);
     stage.querySelector('[for="repeat-n"]').textContent = n.value;
     stage.querySelector('[for="repeat-range"]').textContent = range.value;
@@ -73,15 +76,15 @@ export default function (stage) {
     for (let k = 0; k < times; k++) {
       const m = calculate(x, uniform);
       done.push(m);
-      count += 1; held += m.holds; width += (m.high - m.low) / 2;
+      count += 1; missed += !m.holds; width += (m.high - m.low) / 2;
     }
     done = done.slice(-ROUND);
     draw();
   }
-  function restart() { done = []; held = width = count = 0; repeat(1); }
+  function restart() { done = []; missed = width = count = 0; repeat(1); }
 
   for (const button of stage.querySelectorAll("[data-times]")) button.addEventListener("click", () => repeat(Number(button.dataset.times)));
-  for (const s of [n, range]) s.addEventListener("input", () => { restart(); repeat(99); });  // the same plan for all of them
+  for (const s of [n, range]) s.addEventListener("input", () => { restart(); repeat(999); });  // the same plan for all, and enough of them: in 100, 9 can miss by chance
   left.addEventListener("keydown", (event) => { if (event.key === "ArrowUp") { event.preventDefault(); repeat(1); } });
   repeat(1);
   autoplay(stage, {

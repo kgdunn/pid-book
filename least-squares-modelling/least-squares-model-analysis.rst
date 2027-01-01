@@ -612,7 +612,7 @@ Up to this point :math:`b_1` is a single number, computed from the data in hand.
 		:align: center
 		:alt: Left: 50 fitted lines around the dashed true line, close together at the mean of x and further apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach it.
 
-		The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and another 95% confidence interval for the slope (right). An interval that misses the true slope is orange; about 1 in 20 does.
+		The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and another 95% confidence interval for the slope (right). An interval that misses the true slope is orange.
 
 So we can write:
 
