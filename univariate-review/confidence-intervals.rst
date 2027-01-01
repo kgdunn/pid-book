@@ -49,6 +49,18 @@ Interpreting the confidence interval
 
 		The level of confidence describes how often the method succeeds, not the probability that :math:`\mu` is in one calculated range. If we repeatedly collected sets of :math:`n` samples and calculated a 95% confidence interval from each set, about 95% of those intervals *would contain* the true mean, :math:`\mu`, and about 5% *would not*: on average, 1 interval in 20 misses. Any one calculated interval, such as 17.1 to 22.9, either contains :math:`\mu` or does not.
 
+		.. interactive:: confidence
+			:ask: How many of the intervals miss the true mean? Change the level of confidence.
+
+			.. figure:: ../figures/univariate/confidence-levels.png
+				:width: 900px
+				:align: center
+				:alt: Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other, with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of them miss the true mean: 190, 49 and 7 of 1000.
+
+				The same 40 samples of nine values at three levels of confidence. The samples are
+				simulated, so the true mean is known: it is 21. The top interval is that of the nine
+				viscosity measurements.
+
 -	What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for 90%, 95%, 99%.
 
 		.. csv-table::
@@ -85,8 +97,6 @@ Interpreting the confidence interval
 			      f"% confidence interval is: ")
 			print(f"[{round(LB, 1)}; {round(UB, 1)}]")
 			# [17.6; 22.4]
-
-..	TODO: show the confidence ranges, like BHH, p114 (2nd edition)
 
 -	What happens if the level of confidence is 100%?
 

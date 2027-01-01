@@ -5,7 +5,7 @@
 
 import { arrows, glide, result, slider, written } from "./parts.js";
 import { tour } from "./play.js";
-import { below, density } from "./monitoring.js";
+import { below, density } from "./probability.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 
 export const LSL = 65, USL = 95;

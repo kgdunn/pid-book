@@ -338,6 +338,101 @@ const TOOLS = {
       check(Math.abs(here / 60 - Number.parseFloat(outside) / 100) < 0.12, `${here} of the 60 means shown are outside at φ = ${phi}`);
     }
   },
+
+  async histogram(at) {
+    const { tool, check } = at, { same, text } = says(at);
+    for (const [place, width] of [[12, 100], [5, 20], [0, 2]]) {
+      await slide(tool, "bin-width", place);
+      const count = Number(await text("output.count")), relative = await text("output.relative");
+      same(relative, (count / 500).toFixed(3), `the relative frequency in bins of ${width} g`);
+      same(await text("output.density"), (Number(relative) / width).toFixed(4), `the density in bins of ${width} g`);
+    }
+    await slide(tool, "bin-width", 5);
+    const line = tool.locator('[data-line="0"]'), { width, height } = await line.boundingBox();
+    await line.click({ position: { x: 34 + ((1110 - 925) / 350) * (width - 44), y: height * 0.8 } });
+    same([await text("output.count"), await text(".where")], ["83", "line A, from 1100 up to 1120 g"], "the bar that was tapped");
+    check((await tool.locator('[for="bin-width"]').textContent()) === "20 g", "a tap on a bar changes the width of the bins");
+  },
+
+  async averages(at) {
+    const { tool, check } = at, { same, text } = says(at), die = tool.locator("canvas.die"), again = async () => {
+      const faces = await text(".one-sum"), n = Number(await text('[for="clt-throws"]')), numbers = faces.match(/\d+/g).map(Number);
+      const total = faces.startsWith("(") ? numbers.slice(0, n).reduce((a, b) => a + b, 0) : numbers[0];
+      same(await text("output.one"), (total / n).toFixed(2), `the average of ${faces}`);
+      const [sd, throws] = (await text(".sd-sum")).match(/[\d.]+/g).map(Number);
+      same(await text("output.sd"), (sd / Math.sqrt(throws)).toFixed(2), "the printed standard deviation of an average");
+    };
+    for (const [kind, mean] of [["fair", "3.50"], ["low", "2.00"], ["ends", "3.50"]]) {
+      await choose(at, `[data-die=${kind}]`);
+      for (const place of [2, 9]) { await slide(tool, "clt-throws", place); await again(); }
+      same(await text("output.mean"), mean, `the mean of the die ${kind}`);
+    }
+    await choose(at, "[data-die=fair]");
+    const { width, height } = await die.boundingBox(), px = (v) => 34 + ((v - 0.4) / 6.2) * (width - 44), py = (p) => 10 + (1 - p / 0.8) * (height - 36);
+    await die.dragTo(die, { sourcePosition: { x: px(6), y: py(1 / 6) }, targetPosition: { x: px(6), y: py(0.5) } });
+    const mean = Number(await text("output.mean"));
+    check(Math.abs(mean - (0.5 * 6 + 0.1 * 15)) < 0.06, `a die that shows 6 half of the time has a mean of ${mean}`);
+    check((await tool.locator("[data-die][aria-pressed=true]").count()) === 0, "a button still says that the die is its own");
+    await again();
+  },
+
+  async "qq-plot"(at) {
+    const { page, tool, check } = at, { same, text } = says(at);
+    await choose(at, "[data-sample=yields]");
+    for (const [point, across, up] of [[1, "−1.64", "−1.34"], [3, "−0.67", "−0.98"], [10, "1.64", "1.82"]]) {
+      await slide(tool, "qq-point", point);
+      same([await text("output.across"), await text("output.up")], [across, up], `point ${point} of the ten yields`);
+      const [value, mean, sd] = (await text(".up-sum")).match(/[\d.]+/g).map(Number);
+      check(Math.abs((value - mean) / sd - Number(up.replace("−", "-"))) < 0.011, `the printed sum of point ${point}`);
+    }
+    check(await tool.locator(".reveal").isDisabled(), "the ten yields have a distribution to show");
+    const canvas = tool.locator("canvas");
+    for (const [sample, distribution] of [["A", "uniform"], ["B", "normal"], ["C", "right tail"], ["D", "two long tails"]]) {
+      await choose(at, `[data-sample=${sample}]`);
+      check(!(await text(".answer")).includes(distribution === "normal" ? "comes from a normal" : distribution), `sample ${sample} gives its answer away`);
+      const before = await pixels(canvas);
+      await tool.locator(".reveal").click();
+      await page.waitForTimeout(50);
+      check((await text(".answer")).includes(distribution) && (await pixels(canvas)) !== before, `sample ${sample} does not show its distribution`);
+    }
+  },
+
+  async "reference-set"(at) {
+    const { tool } = at, { same, text } = says(at), record = tool.locator("canvas.record"), dots = tool.locator("canvas.dots");
+    await record.scrollIntoViewIfNeeded();
+    await slide(tool, "ref-start", 290.5);
+    same([await text("output.large"), await text(".large-sum")], ["11%", "31 of 281 are 3.04 or more"], "the count of the text");
+    same([await text('[for="ref-start"]'), await text(".difference-sum"), await text("output.difference")], ["281–290 with 291–300", "79.89 − 80.43", "−0.54"], "the last place of the groups");
+    const a = await record.boundingBox(), px = (v) => 34 + (v / 301) * (a.width - 44);
+    const haul = async (box, from, to) => { const { page } = at; await page.mouse.move(box.x + from, box.y + 40); await page.mouse.down(); await page.mouse.move(box.x + to, box.y + 44, { steps: 6 }); await page.mouse.up(); };
+    await haul(a, px(290), px(100.5));
+    same(await text('[for="ref-start"]'), "91–100 with 101–110", "the groups, dragged to batch 100");
+    const b = await dots.boundingBox(), at3 = (v) => 34 + ((v + 10) / 20) * (b.width - 44);
+    await haul(b, at3(3.04), at3(6));
+    const [large, all] = (await text(".large-sum")).match(/\d+/g).map(Number);
+    at.check(all === 281 && large > 0 && large < 10, `with the line at 6, ${large} of ${all} differences are as large`);
+    await tool.locator(".back").click();
+    same(await text(".large-sum"), "31 of 281 are 3.04 or more", "the button that brings the line back");
+  },
+
+  async confidence(at) {
+    const { tool, check } = at, { same, text } = says(at), missed = async () => Number((await text(".rate")).split(" ")[0]);
+    await slide(tool, "ci-n", 9);
+    let before = 1000;
+    for (const [place, level, interval] of [[2, 90, "17.6 to 22.4"], [3, 95, "17.1 to 22.9"], [4, 99, "15.7 to 24.3"]]) {  // the table of the text
+      await slide(tool, "ci-level", place);
+      same(await text("output.interval"), interval, `the interval of the text at ${level}%`);
+      const now = await missed();
+      check(now < before && Math.abs(now / 1000 - (1 - level / 100)) < 0.021, `${now} of 1000 intervals miss at ${level}%`);
+      before = now;
+      const [mean, c, sd, n] = (await text(".interval-sum")).split("=")[1].match(/[\d.]+/g).map(Number);
+      check(Math.abs(mean - (c * sd) / Math.sqrt(n) - Number(interval.split(" ")[0])) < 0.06, `the printed sum at ${level}%`);
+    }
+    await slide(tool, "ci-level", 3); await slide(tool, "ci-n", 3);
+    const own = await missed();
+    await choose(at, '[data-known="1"]');
+    check((await missed()) > 3 * own, `with 1.96 and n = 3, ${await missed()} of 1000 miss, and ${own} with the t-distribution`);
+  },
 };
 
 // ------------------------------------------------------------ every tool

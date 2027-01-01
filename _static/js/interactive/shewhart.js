@@ -6,7 +6,8 @@
 
 import { arrows, meter, notches, result, slider } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
-import { chart, density, missed } from "./monitoring.js";
+import { chart, missed } from "./monitoring.js";
+import { density } from "./probability.js";
 import { clamp, normal, redrawOn, seeded } from "./plot.js";
 
 const START = 10, WINDOW = 30, ROOM = 13, Y = [-3.6, 3.6], SHIFTS = Array.from({ length: 21 }, (_, i) => i / 20);  // a larger shift signals almost at once

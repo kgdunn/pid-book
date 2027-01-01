@@ -67,6 +67,7 @@ html[data-theme="dark"] .pid-interactive {
 	border-radius: 0.5rem;
 	background: var(--card);
 	font-size: 0.95rem;
+	color: var(--fg);  /* also in a list, whose text the theme makes gray */
 }
 
 .pid-tool p {
@@ -412,7 +413,8 @@ html[data-theme="dark"] .pid-interactive {
 	}
 }
 
-.pid-tool__key + .pid-tool__slider {
+.pid-tool__key + .pid-tool__slider,
+.pid-tool__pair + .pid-tool__slider {
 	margin-top: 0.6rem;
 }
 
@@ -574,6 +576,7 @@ html[data-theme="dark"] .pid-interactive {
 @container (max-width: 34rem) {
 	.pid-tool__plot {
 		--wide: 1.35;
+		--tall: 1;
 		--flat: 2.9;
 	}
 

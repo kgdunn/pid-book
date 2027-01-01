@@ -81,10 +81,13 @@ Here's the procedure:
 
 	#.	Repeat steps 2 and 3, but use batches 2 to 11 and 12 to 21. Repeat until all historical batch data are used up, i.e. batches 281 to 290 and 291 to 300. The plot below can be drawn, one point for each of these difference values.
 
-		.. image:: ../figures/univariate/system-comparison-dotplot-grouped.png
-			:alt: A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of 281 differences are at 3.04 or beyond (11%).
-			:align: center
-			:scale: 100
+		.. interactive:: reference-set
+			:ask: Nothing was changed in these 300 batches. How often do two groups of ten differ by 3.04 or more?
+
+			.. image:: ../figures/univariate/system-comparison-dotplot-grouped.png
+				:alt: A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of 281 differences are at 3.04 or beyond (11%).
+				:align: center
+				:scale: 100
 
 The vertical line at 3.04 is the difference value recorded between system B and system A.  From this we can see that historically, 31 out of the 281 differences, about 11%, had a value of 3.04 or greater, in comparisons where nothing had been changed. So a difference as large as the one we saw for system B is not unusual for the unchanged process. The 11% is not the probability that system B is no better than system A. Given this information, we can now judge, if the improved control system will be economically viable and judge, based on internal company criteria, if this is a suitable investment, also considering that an unchanged process produces a difference this large about 1 time in 9.
 

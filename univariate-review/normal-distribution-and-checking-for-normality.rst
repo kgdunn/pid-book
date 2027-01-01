@@ -59,6 +59,20 @@ As one sees from the above figures, the distribution from these averages quickly
 	    )
 	fig.show()
 
+The same happens with a loaded die. The average of :math:`n` throws has the same mean as one throw,
+and its standard deviation is that of one throw divided by :math:`\sqrt{n}`.
+
+.. interactive:: averages
+	:ask: Load the die any way you like. What shape does the average of many throws take?
+
+	.. figure:: ../figures/univariate/clt-loaded-dice.png
+		:width: 900px
+		:align: center
+		:alt: Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows only 1 and 6. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of a normal distribution over the averages. The distributions of one throw have three different shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow the curve.
+
+		Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the
+		normal distribution with the same mean and standard deviation.
+
 What is the engineering significance of this averaging process (which is really just a weighted sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or particle size. We can conceptually imagine that the bulk property measured is the combination of the same property, measured on smaller and smaller components. When a bulk property is the sum or average of the same property over many small, independent parts, its distribution tends to the normal distribution, even if the distribution for one part is not normal. Density is such a property.
 
 Independence
@@ -428,6 +442,19 @@ We can use the q-q plot to compare any 2 *samples of data*, even if they have di
 	:align: center
 
 Even though the histogram of the :math:`F`-distribution samples looks normal to the eye (left), the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-tail is too heavy.
+
+The way in which the points leave the line shows how the data differ from the normal distribution.
+
+.. interactive:: qq-plot
+	:ask: Which of the samples A to D comes from a normal distribution?
+
+	.. figure:: ../figures/univariate/qqplot-four-samples.png
+		:width: 900px
+		:align: center
+		:alt: Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the points form an S, above the line at the left end and below it at the right end. B, normal: the points follow the line, and all of them lie inside the envelope. C, long right tail: the points form a curve that lies above the line at both ends and below it in the middle. D, two long tails: the points lie below the line at the left end and above it at the right end.
+
+		Four samples of 50 values. The band around each line is the 95% confidence envelope, and the
+		points outside it are orange.
 
 Introduction to confidence intervals from the normal distribution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

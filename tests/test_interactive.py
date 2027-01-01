@@ -130,9 +130,9 @@ def node(tmp_path: Path, code: str):
     return json.loads(done.stdout)
 
 
-def figure_script(name: str):
+def figure_script(name: str, chapter: str = "least-squares"):
     """A script of kgdunn/figures, as a module."""
-    path = ROOT / "figures" / "least-squares" / name
+    path = ROOT / "figures" / chapter / name
     if not path.is_file():
         pytest.skip("the figures repository is not linked as figures/")
     pytest.importorskip("matplotlib")
@@ -453,7 +453,7 @@ def test_shewhart_run_lengths_are_those_of_the_text(tmp_path_factory):
     got = run(
         tmp_path_factory,
         "shewhart",
-        """import { below } from "./tools/monitoring.js";
+        """import { below } from "./tools/probability.js";
         import { mean, seeded } from "./tools/plot.js";
         const uniform = seeded(1), runs = (d) => Array.from({ length: 20000 }, () => tool.run(d, 4, uniform));
         console.log(JSON.stringify({
@@ -558,3 +558,150 @@ def test_autocorrelation_agrees_with_a_simulation(tmp_path_factory):
         assert case["outside"] == pytest.approx(np.mean(abs(means - 20) > half), abs=0.006)
     # The text finds 0.2%, 9.1% and 53.6% in one series of 20 000 samples.
     np.testing.assert_allclose([c["outside"] for c in got[:3]], [0.002, 0.091, 0.536], atol=0.01)
+
+
+# The chapter on univariate data analysis.
+
+
+def test_probabilities_agree_with_scipy(tmp_path_factory):
+    stats = pytest.importorskip("scipy.stats")
+    places = [(p, df) for p in (0.005, 0.1, 0.9, 0.975, 0.9995) for df in (1, 2, 3, 8, 29)]
+    got = run(
+        tmp_path_factory,
+        "probability",
+        f"""console.log(JSON.stringify({{
+          t: {[list(v) for v in places]}.map(([p, df]) => tool.inverse(p, (v) => tool.tBelow(v, df))),
+          z: {[p for p, _ in places]}.map((p) => tool.inverse(p)) }}));""",
+    )
+    np.testing.assert_allclose(got["t"], [stats.t.ppf(p, df) for p, df in places], rtol=1e-8)
+    np.testing.assert_allclose(got["z"], [stats.norm.ppf(p) for p, _ in places], rtol=1e-5)
+
+
+def test_histogram_hides_the_two_machines_in_wide_bins(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "histogram",
+        """const lines = tool.packages();
+        console.log(JSON.stringify({ lines, bins: lines.map((v) => tool.WIDTHS.map((w) => [w, tool.bins(v, w)])) }));""",
+    )
+    for mass, all_bins in zip(got["lines"], got["bins"], strict=True):
+        assert len(mass) == 500
+        assert np.mean(mass) == pytest.approx(1100, abs=1)
+        assert np.std(mass, ddof=1) == pytest.approx(51, abs=1)
+        for width, bins in all_bins:
+            low = [edge for edge, _ in bins]
+            counts, _ = np.histogram(mass, bins=np.arange(low[0], low[-1] + 1.5 * width, width))
+            assert [count for _, count in bins] == [c for c in counts if c]
+            assert sum(count for _, count in bins) == 500
+
+    def peaks(line: int, width: int) -> int:
+        counts = [0, *(c for _, c in dict(got["bins"][line])[width]), 0]
+        smooth = np.convolve(counts, [0.25, 0.5, 0.25], mode="same")
+        return sum(smooth[i - 1] < smooth[i] > smooth[i + 1] for i in range(1, len(smooth) - 1))
+
+    assert [peaks(0, 20), peaks(1, 20)] == [1, 2]
+    assert [peaks(0, 80), peaks(1, 80)] == [1, 1]
+    figure = figure_script("interactive_tool_figures.py", "univariate")
+    for mine, drawn in zip(got["lines"], figure.packages(), strict=True):
+        np.testing.assert_allclose(mine, drawn)
+
+
+def test_averages_have_the_distribution_of_theory(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "averages",
+        """const dice = [...Object.values(tool.DICE), tool.load(tool.DICE.fair, 2, 0.5), tool.load(tool.DICE.ends, 0, 0)];
+        console.log(JSON.stringify(dice.map((die) => ({ die, cases: [1, 2, 8, 30].map((n) =>
+          ({ n, all: tool.totals(die, n), ...tool.calculate(die, n) })) }))));""",
+    )
+    face = np.arange(1, 7)
+    for case in got:
+        die = np.array(case["die"])
+        assert die.sum() == pytest.approx(1)
+        for m in case["cases"]:
+            n, total = m["n"], np.array([1.0])
+            for _ in range(n):
+                total = np.convolve(total, die)
+            np.testing.assert_allclose(m["all"], total, atol=1e-12)
+            average = 1 + np.arange(len(total)) / n
+            sd = np.sqrt(total @ (average - total @ average) ** 2)
+            assert m["mean"] == pytest.approx(face @ die) == pytest.approx(total @ average)
+            assert m["sd"] / np.sqrt(n) == pytest.approx(
+                sd
+            )  # the claim: that of one throw / sqrt(n)
+            assert m["average"] == pytest.approx(sd, abs=0.011)
+    np.testing.assert_allclose(got[3]["die"], [0.1, 0.1, 0.5, 0.1, 0.1, 0.1])
+    assert got[4]["die"] == [0, 0, 0, 0, 0, 1]
+
+
+def test_qq_plot_repeats_the_steps_of_the_text(tmp_path_factory):
+    norm = pytest.importorskip("scipy.stats").norm
+    got = run(
+        tmp_path_factory,
+        "qq-plot",
+        """const all = tool.samples(), at = Array.from({ length: 1201 }, (_, i) => -6 + i / 50);
+        console.log(JSON.stringify(Object.fromEntries(Object.entries(all).map(([name, values]) => {
+          const m = tool.calculate(values);
+          return [name, { values, ...m, area: name === "yields" ? 1 : at.reduce((s, v) => s + tool.population(name, m, v) / 50, 0) }];
+        }))));""",
+    )
+    steps = [[round(p[key], 2) for p in got["yields"]["points"]] for key in ("z", "actual")]
+    assert steps[0] == [-1.64, -1.04, -0.67, -0.39, -0.13, 0.13, 0.39, 0.67, 1.04, 1.64]
+    assert steps[1] == [-1.34, -1.04, -0.98, -0.36, -0.2, -0.14, 0.67, 0.73, 0.82, 1.82]
+    assert (round(got["yields"]["mean"], 1), round(got["yields"]["sd"], 2)) == (80.1, 8.35)
+    drawn, outside = figure_script("interactive_tool_figures.py", "univariate").samples(), {}
+    for name, sample in got.items():
+        x, n = np.array(sample["values"]), sample["n"]
+        area = (np.arange(1, n + 1) - 0.5) / n
+        z, actual = norm.ppf(area), (x - x.mean()) / x.std(ddof=1)
+        half = norm.ppf(0.975) / norm.pdf(z) * np.sqrt(area * (1 - area) / n)
+        mine = np.array([[p["z"], p["actual"], p["half"]] for p in sample["points"]])
+        np.testing.assert_allclose(mine, np.column_stack([z, actual, half]), atol=1e-5)
+        assert sample["area"] == pytest.approx(1, abs=0.03)
+        outside[name] = int((abs(actual - z) > half).sum())
+        if name != "yields":
+            np.testing.assert_allclose(x, drawn[name])
+    assert outside == {"yields": 0, "A": 3, "B": 0, "C": 17, "D": 7}
+
+
+def test_reference_set_finds_the_31_differences_of_the_text(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "reference-set",
+        "console.log(JSON.stringify({ yields: tool.YIELDS, all: tool.differences, last: tool.calculate(280) }));",
+    )
+    path = ROOT / "figures" / "univariate" / "batch-yields.csv"
+    if path.is_file():
+        np.testing.assert_allclose(got["yields"], np.loadtxt(path, skiprows=1))
+    x = np.array(got["yields"])
+    means = np.convolve(x, np.ones(10) / 10, mode="valid")
+    np.testing.assert_allclose(got["all"], means[10:] - means[:-10], atol=1e-9)
+    assert (len(got["all"]), sum(d >= 3.04 for d in got["all"])) == (281, 31)
+    assert got["last"]["second"] == 79.89  # the last ten batches are the runs with system A
+
+
+def test_confidence_intervals_miss_as_often_as_the_level_says(tmp_path_factory):
+    stats = pytest.importorskip("scipy.stats")
+    got = run(
+        tmp_path_factory,
+        "confidence",
+        """console.log(JSON.stringify({ critical: [90, 95, 99].map((l) => [tool.critical(l, 9), tool.critical(l, 9, true)]),
+          runs: [3, 9, 30].map((n) => tool.experiments(n)) }));""",
+    )
+    for level, (own, known) in zip((90, 95, 99), got["critical"], strict=True):
+        p = 0.5 + level / 200
+        assert (own, known) == pytest.approx((stats.t.ppf(p, 8), stats.norm.ppf(p)), rel=1e-5)
+    first = got["runs"][1][0]
+    assert (first["mean"], round(first["sd"], 2)) == (20, 3.81)
+    text = [[17.6, 22.4], [17.1, 22.9], [15.7, 24.3]]  # the table of the text
+    mine = [[20 + sign * own * first["sd"] / 3 for sign in (-1, 1)] for own, _ in got["critical"]]
+    np.testing.assert_allclose(mine, text, atol=0.05)
+    for n, runs in zip((3, 9, 30), got["runs"], strict=True):
+        mean, sd = (np.array([r[key] for r in runs]) for key in ("mean", "sd"))
+        z = abs(mean - 21) / (sd / np.sqrt(n))
+        for level in (80, 95, 99):
+            expected = 1 - level / 100
+            missed = np.mean(z > stats.t.ppf(0.5 + level / 200, n - 1))
+            assert abs(missed - expected) < 3 * np.sqrt(expected * (1 - expected) / 1000)
+    drawn = figure_script("interactive_tool_figures.py", "univariate").experiments(9)
+    np.testing.assert_allclose([[r["mean"], r["sd"]] for r in got["runs"][1]], np.transpose(drawn))

@@ -1,0 +1,123 @@
+// How a q-q plot is made, and what it shows. Each point has its place from two calculations: across, the value of z that
+// has an area of (i - 0.5) / N to its left, and up, the data value in standardized form. So the normal distribution lies
+// below the plot, on the same axis, and the histogram of the data beside it. The ten yields are those of the text; the
+// samples A to D have 50 values each, and the reader finds out which of them comes from a normal distribution.
+
+import { arrows, result, slider, written } from "./parts.js";
+import { atThumb, autoplay } from "./play.js";
+import { density, inverse } from "./probability.js";
+import { clamp, frame, mean, normal, redrawOn, seeded, sum } from "./plot.js";
+
+export const YIELDS = [86.2, 85.7, 71.9, 95.3, 77.1, 71.4, 68.9, 78.9, 86.9, 78.4];
+const X = [-4.9, 2.75], Y = [-4.7, 4.05], LEFT = -2.75, FLOOR = -3.05;  // the q-q plot itself is to the right of LEFT and above FLOOR
+const NAMES = { yields: "ten batch yields", A: "a uniform distribution: no tails", B: "a normal distribution", C: "a distribution with a long right tail", D: "a distribution with two long tails" };
+
+/** The values of each sample, sorted. The seed is one for which 50 values show their distribution well. */
+export function samples(seed = 26470) {
+  const uniform = seeded(seed), fifty = (draw) => Array.from({ length: 50 }, () => Math.round(10 * draw()) / 10).sort((a, b) => a - b), z = () => normal(uniform);
+  return {
+    yields: [...YIELDS].sort((a, b) => a - b),
+    A: fifty(() => 50 + 34 * (uniform() - 0.5)),
+    B: fifty(() => 50 + 10 * z()),
+    C: fifty(() => 36 + 11.5 * Math.exp(0.75 * z())),
+    D: fifty(() => { const v = z(); return 50 + 6 * v * Math.exp(0.22 * v * v); }),
+  };
+}
+/** The points of the q-q plot of sorted values, and half the height of the 95% envelope at each (as car::qqPlot in R). */
+export function calculate(values) {
+  const n = values.length, m = mean(values), s = Math.sqrt(sum(values.map((v) => (v - m) ** 2)) / (n - 1));
+  return { n, mean: m, sd: s, points: values.map((value, i) => {
+    const area = (i + 0.5) / n, z = inverse(area);
+    return { value, area, z, actual: (value - m) / s, half: (inverse(0.975) / density(z)) * Math.sqrt((area * (1 - area)) / n) };
+  }) };
+}
+
+export default function (stage) {
+  const data = samples(), choices = Object.keys(data).map((k) => `<button type="button" class="choice" data-sample="${k}">${k === "yields" ? "Ten yields" : k}</button>`).join("");
+  stage.innerHTML = `<div class="pid-tool__buttons">${choices}</div>
+    <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 1.5)" aria-label="A q-q plot, with the histogram of the data at its left and the normal distribution below it. The left and right arrow keys go from point to point."></canvas>
+      ${slider("qq-point", "Point, from the smallest value to the largest", { min: 1, max: 10, step: 1, value: 1 })}</div>
+    <div class="pid-tool__under">
+      <div class="pid-tool__side">
+        ${result("across", "Across: z with this area to its left", '<span class="across-sum"></span>')}
+        ${result("up", "Up: the standardized value", '<span class="up-sum"></span>')}
+      </div>
+      <div class="pid-tool__side">
+        <p class="pid-tool__note one answer" style="min-height: 3em" aria-live="polite"></p>
+        <div class="pid-tool__buttons"><button type="button" class="reveal">Show the distribution</button><button type="button" class="pid-tool__play"></button></div>
+        <p class="pid-tool__hint">If the data are normal, the points follow the line. The band is the 95% envelope: orange points lie outside it.</p>
+      </div>
+    </div>`;
+  const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), sliding = find("#qq-point"), made = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, calculate(v)]));
+  let name = "yields", at = 0, open = false, time = 0;
+
+  function draw() {
+    const m = made[name], p = m.points[at], ticks = [-2, -1, 0, 1, 2];
+    const plot = frame(canvas, { x: X, y: Y, xTicks: [], yTicks: [] }), { c, ctx, px, py } = plot, pink = getComputedStyle(canvas).getPropertyValue("--mean").trim();
+    for (const v of ticks) { plot.line([[v, Y[0]], [v, Y[1]]], c.line, 1); plot.text(v, Y[0], written(v, 0), c.muted, "center", [0, 15]); }
+    for (const v of [...ticks, 3]) { plot.line([[X[0], v], [X[1], v]], c.line, 1); plot.text(X[0], v, written(v, 0), c.muted, "right", [-6, 4]); }
+    // The histogram of the data, on its side, and the normal distribution: their bases are the edges of the q-q plot.
+    const step = m.n > 20 ? 0.5 : 1, deep = m.n > 20 ? 1.9 / 0.55 : 1.9 / 0.6;
+    for (let low = -4; low < 4; low += step) {
+      const count = m.points.filter((q) => q.actual >= low && q.actual < low + step).length, out = LEFT - Math.min((count / m.n / step) * deep, 2.1), gap = 1.5 / (py(0) - py(1));
+      if (count) { ctx.globalAlpha = 0.75; plot.area([[LEFT, low + gap], [out, low + gap], [out, low + step - gap], [LEFT, low + step - gap]], c.accent); ctx.globalAlpha = 1; }
+    }
+    const curve = (a, b) => Array.from({ length: 101 }, (_, i) => a + ((b - a) * i) / 100).map((v) => [v, Y[0] + 0.12 + (density(v) / density(0)) * 1.35]), base = Y[0] + 0.12;
+    ctx.globalAlpha = 0.5; plot.area([[LEFT, base], ...curve(LEFT, p.z), [p.z, base]], pink); ctx.globalAlpha = 1;
+    plot.line(curve(LEFT, X[1]), c.fg, 1.75);
+    if (open && name !== "yields") plot.line(Array.from({ length: 161 }, (_, i) => -4 + i / 20).filter((v) => v < Y[1]).map((v) => [LEFT - population(name, m, v) * deep, v]), c.fg, 1.75);
+    plot.line([[LEFT, FLOOR], [LEFT, Y[1]]], c.muted, 1.25); plot.line([[LEFT, FLOOR], [X[1], FLOOR]], c.muted, 1.25);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(px(LEFT), py(Y[1]), px(X[1]) - px(LEFT), py(FLOOR) - py(Y[1])); ctx.clip();
+    ctx.globalAlpha = 0.13; plot.area([...m.points.map((q) => [q.z, q.z + q.half]), ...[...m.points].reverse().map((q) => [q.z, q.z - q.half])], c.accent); ctx.globalAlpha = 1;
+    plot.line([[-4, -4], [4, 4]], c.fg, 1.5, [6, 4]);
+    for (const q of m.points) plot.dot(q.z, q.actual, Math.abs(q.actual - q.z) > q.half ? c.ochre : c.accent, m.n > 20 ? 4 : 5);
+    ctx.restore();
+    // The chosen point, from its area below and its value at the left.
+    plot.line([[p.z, base], [p.z, p.actual], [LEFT, p.actual]], pink, 2);
+    plot.dot(LEFT, p.actual, pink, 4); plot.ring(p.z, p.actual, pink, 6);
+
+    sliding.max = m.n; sliding.value = at + 1;
+    find('[for="qq-point"]').textContent = `${at + 1} of ${m.n}`;
+    find("output.across").textContent = written(p.z);
+    find(".across-sum").textContent = `area (${at + 1} − 0.5) / ${m.n} = ${p.area.toFixed(2)}`;
+    find("output.up").textContent = written(p.actual);
+    find(".up-sum").textContent = `(${p.value.toFixed(1)} − ${m.mean.toFixed(1)}) / ${m.sd.toFixed(2)}`;
+    find(".answer").textContent = name === "yields" ? "The ten batch yields of the text." : open ? `Sample ${name} comes from ${NAMES[name]}.` : `Sample ${name}: 50 values. Does it come from a normal distribution?`;
+    find(".reveal").disabled = name === "yields" || open;
+    for (const b of stage.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", b.dataset.sample === name);
+  }
+  const pick = (k) => { const part = (at + 0.5) / made[name].n; [name, open] = [k, false]; at = clamp(Math.floor(part * made[k].n), 0, made[k].n - 1); draw(); };
+  for (const b of stage.querySelectorAll("[data-sample]")) b.addEventListener("click", () => pick(b.dataset.sample));
+  sliding.addEventListener("input", () => { at = Number(sliding.value) - 1; draw(); });
+  find(".reveal").addEventListener("click", () => { open = true; draw(); });
+  arrows(canvas, (dx, dy) => { at = clamp(at + dx + dy, 0, made[name].n - 1); draw(); });
+  const order = Object.keys(data);
+  autoplay(stage, {
+    begin: () => (time = 1e9),
+    step(ms) {
+      const n = made[name].n;
+      if ((time += ms) > (at === n - 1 ? 1600 : n > 20 ? 110 : 700)) {
+        time = 0;
+        if (at === n - 1) { name = order[(order.indexOf(name) + 1) % order.length]; open = false; at = 0; } else at += 1;
+        draw();
+      }
+      return atThumb(sliding);
+    },
+  });
+  draw();
+  redrawOn(canvas, draw);
+}
+
+/** The density of the distribution that a sample comes from, at a standardized value of that sample. */
+export function population(name, m, standardized) {
+  const x = m.mean + m.sd * standardized, scaled = (f) => m.sd * f;
+  if (name === "A") return Math.abs(x - 50) < 17 ? scaled(1 / 34) : 0;
+  if (name === "B") return scaled(density((x - 50) / 10) / 10);
+  if (name === "C") return x <= 36 ? 0 : scaled(density(Math.log((x - 36) / 11.5) / 0.75) / (0.75 * (x - 36)));
+  const g = (v) => 50 + 6 * v * Math.exp(0.22 * v * v);  // D: find the normal value behind it, then the density by the slope
+  let low = -6, high = 6;
+  for (let k = 0; k < 40; k++) { const mid = (low + high) / 2; if (g(mid) < x) low = mid; else high = mid; }
+  return scaled(density(low) / ((g(low + 1e-4) - g(low - 1e-4)) / 2e-4));
+}

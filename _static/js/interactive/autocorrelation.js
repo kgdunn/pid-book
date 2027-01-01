@@ -5,7 +5,8 @@
 
 import { arrows, meter, notches, written } from "./parts.js";
 import { atThumb, tour } from "./play.js";
-import { below, chart } from "./monitoring.js";
+import { chart } from "./monitoring.js";
+import { below } from "./probability.js";
 import { clamp, mean, normal, redrawOn, seeded, sum } from "./plot.js";
 
 export const MU = 20, SD = 3, N = 5, A5 = 0.94;  // a_n of the text for n = 5

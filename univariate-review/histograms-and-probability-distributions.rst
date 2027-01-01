@@ -109,3 +109,18 @@ A :index:`relative frequency` (the count divided by :math:`N`) is sometimes pref
 
 .. literalinclude:: /univariate-review/gists/histogram-area.py
 	:language: python
+
+The width of the bins is a choice, and it decides what a histogram can show. The height of a bar in
+a density histogram is its count, divided by :math:`N` and by the width of the bin. So the area of
+all the bars is 1, whatever the width.
+
+.. interactive:: histogram
+	:ask: Two packaging lines, 500 packages from each. Which line uses two filling machines?
+
+	.. figure:: ../figures/univariate/bin-width.png
+		:width: 900px
+		:align: center
+		:alt: Six density histograms of the mass of packages, in grams: line A in the top row and line B in the bottom row, with bins of 80, 20 and 4 g from left to right. With bins of 80 g both lines show one broad hump around 1100 g. With bins of 20 g line A has one peak near 1100 g, and line B has two peaks, near 1060 and 1140 g. With bins of 4 g the bars of both lines go up and down from one bin to the next.
+
+		Two packaging lines with nearly the same average and standard deviation, in bins of three
+		widths. One of the lines uses two filling machines.
