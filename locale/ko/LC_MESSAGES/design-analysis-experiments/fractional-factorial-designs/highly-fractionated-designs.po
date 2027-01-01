@@ -1,0 +1,376 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Highly fractionated designs: beyond half-fractions"
+msgstr "고도로 부분화된 설계: 절반 부분 설계를 넘어서"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of "
+"runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}`"
+" runs is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so "
+"on."
+msgstr ""
+":math:`2^k` 요인 설계의 절반 부분 설계를 수행하는 것이 실험 횟수를 줄이는 유일한 방법은 아닙니다. 일반적으로 :math:`2^{k-p}` 부분 요인 설계를 수행할 "
+"수 있습니다. 실험이 :math:`2^{k-1}`\\ 개인 시스템을 **절반 부분 설계**, :math:`2^{k-2}` 설계를 사분의 일 부분 설계라고 하며, 그다음도 이런 "
+"식으로 부릅니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The purpose of a fractionated design is to reduce the number of experiments when your budget - or "
+"time - does not allow you to complete a full factorial. Also, the full factorial is often not "
+"required, especially when :math:`k` is greater than about 4, since the higher-order interaction "
+"terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, "
+"then our options are to run a:"
+msgstr ""
+"부분화된 설계의 목적은 예산이나 시간이 부족하여 완전 요인 설계를 끝까지 수행할 수 없을 때 실험 횟수를 줄이는 것입니다. 또한 완전 요인 설계가 필요하지 않은 경우도 "
+"많습니다. 특히 :math:`k`\\ 가 약 4보다 크면 고차 교호작용 항은 거의 항상 유의하지 않습니다. 예산이나 시간이 실험 8개를 할 만큼만 있다면 다음 가운데 하나를 "
+"선택할 수 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^3` full factorial on **3 factors**"
+msgstr "**요인 3개**\\ 의 :math:`2^3` 완전 요인 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{4-1}` half fraction, investigating **4 factors**"
+msgstr "**요인 4개**\\ 를 조사하는 :math:`2^{4-1}` 절반 부분 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{5-2}` quarter fraction looking at the effects of **5 factors**"
+msgstr "**요인 5개**\\ 의 효과를 살펴보는 :math:`2^{5-2}` 사분의 일 부분 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{6-3}` fractional factorial with **6 factors**, or a"
+msgstr "**요인 6개**\\ 의 :math:`2^{6-3}` 부분 요인 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{7-4}` fractional factorial with **7 factors**."
+msgstr "**요인 7개**\\ 의 :math:`2^{7-4}` 부분 요인 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"At the early stages of our work we might prefer to screen many factors, :math:`k = "
+"6~\\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which "
+"factors actually affect our response. Later, as we are optimizing our process, particularly as we "
+"approach an optimum, the two-factor interactions and the curvature (squared) terms become "
+"comparable in size with the main effects. These must then be estimated free of aliasing: the "
+"interactions with a full factorial, or with a fraction that keeps the main effects and two-factor "
+"interactions clear of one another (a resolution V design, defined in the section on :ref:`design "
+"resolution <DOE-design-resolution>`), and the curvature with a :ref:`response surface design "
+"<DOE_central_composite_designs>`. But by then we have hopefully identified much fewer factors "
+":math:`k` than what we started off with."
+msgstr ""
+"작업의 초기 단계에서는 어떤 요인이 반응에 실제로 영향을 주는지 확실하지 않으므로, 매우 복잡한 교락 패턴을 받아들이고 많은 요인(:math:`k = "
+"6~\\text{or}~7`)을 선별하는 편을 택할 수 있습니다. 나중에 공정을 최적화할 때, 특히 최적점에 가까워지면, 두 요인 교호작용과 곡률 항(제곱항)의 크기가 주효과와"
+" 비슷해집니다. 이때는 이 항들을 별칭 없이 추정해야 합니다. 교호작용은 완전 요인 설계로, 또는 주효과와 두 요인 교호작용이 서로 섞이지 않는 부분 설계(:ref:`설계의 "
+"해상도 <DOE-design-resolution>` 절에서 정의하는 해상도 V 설계)로 추정합니다. 곡률은 :ref:`반응 표면 설계 "
+"<DOE_central_composite_designs>`\\ 로 추정합니다. 그때쯤이면 처음 시작할 때보다 훨씬 적은 수의 요인 :math:`k`\\ 를 찾아냈기를 "
+"기대합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` "
+"runs to a highly fractionated factorial, :math:`2^{k-p}`."
+msgstr "따라서 이 절에서는 실험이 :math:`2^k`\\ 개인 완전 요인 설계에서 고도로 부분화된 :math:`2^{k-p}` 요인 설계로 갈 때의 절충을 다룹니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 1*"
+msgstr "**예제 1**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "You have identified 7 factors that affect your response."
+msgstr "반응에 영향을 주는 요인 7개를 찾았습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "What is the smallest number of runs that can be performed to screen for the main effects?"
+msgstr "주효과를 선별하기 위해 수행할 수 있는 가장 적은 실험 횟수는 몇 번입니까?"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"A :math:`2^{7-p}` fractional factorial would have 64 (:math:`p=1`), 32 (:math:`p=2`), 16 "
+"(:math:`p=3`), or 8 (:math:`p=4`) runs. The last case is the smallest number that can be used to "
+"estimate the intercept and 7 main effects (8 data points, 8 unknowns)."
+msgstr ""
+":math:`2^{7-p}` 부분 요인 설계의 실험 횟수는 64(:math:`p=1`), 32(:math:`p=2`), 16(:math:`p=3`) 또는 "
+"8(:math:`p=4`)입니다. 마지막 경우가 절편과 7개의 주효과를 추정할 수 있는 가장 적은 횟수입니다(데이터 점 8개, 미지수 8개)."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"What would be the generators and defining relation for this :math:`2^{7-4} = 8` run experiment and"
+" what is the aliasing structure?"
+msgstr "실험이 :math:`2^{7-4} = 8`\\ 개인 이 설계의 생성자와 정의 관계는 무엇이며, 별칭 구조는 어떻습니까?"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Assign **A**, **B**, ... **G** as the 7 factor names. Since there are 8 runs, start by writing out"
+" the first 3 factors, **A**, **B**, and **C**, in the usual full factorial layout for these "
+":math:`2^3 = 8` runs."
+msgstr ""
+"7개의 요인 이름을 **A**, **B**, ... **G**\\ 로 정합니다. 실험이 8개이므로, 먼저 처음 3개의 요인 **A**, **B**, **C**\\ 를 이 "
+":math:`2^3 = 8`\\ 개의 실험에 대한 일반적인 완전 요인 설계로 적습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we assign the remaining factors to the highest-possible interaction terms from these 3 "
+"factors. Since we've already assigned **A**, **B** and **C** we only have to assign the other 4 "
+"factors, **D**, **E**, **F**, and **G**. Pick the 4 interaction terms that we are least interested"
+" in. In this particular example, we have to use all (saturate) the interaction terms."
+msgstr ""
+"다음으로 나머지 요인을 이 3개 요인의 가장 높은 차수의 교호작용 항에 배정합니다. **A**, **B**, **C**\\ 는 이미 배정했으므로 나머지 4개 요인 **D**, "
+"**E**, **F**, **G**\\ 만 배정하면 됩니다. 관심이 가장 적은 교호작용 항 4개를 고릅니다. 이 예제에서는 모든 교호작용 항을 사용해야 합니다(포화시킵니다)."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Record the experimental results for :math:`y` in the last column."
+msgstr ":math:`y`\\ 의 실험 결과를 마지막 열에 기록합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I ="
+" ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called "
+"*\"words\"*."
+msgstr ""
+"따라서 실험 설계를 만드는(생성하는) 데 사용한 생성자 4개는 **I = ABD**, **I = ACE**, **I = BCF**, **I = ABCG**\\ 입니다. "
+"**ABD**\\ 나 **ACE**\\ 와 같은 생성자 항을 **\"단어\"**\\ 라고 합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The *defining relationship* is a sequence of :index:`words <pair: words; experiments>` which are "
+"all equal to **I**. The :index:`defining relation <pair: defining relationship; experiments>` is "
+"found from the product of all possible generator combinations, and then simplified to be written "
+"as **I = ....**."
+msgstr ""
+"**정의 관계**\\ 는 모두 **I**\\ 와 같은 :index:`단어 <pair: words; experiments>`\\ 들을 나열한 것입니다. :index:`정의 관계 "
+"<pair: defining relationship; experiments>`\\ 는 가능한 모든 생성자 조합의 곱으로 구하며, 정리하여 **I = ....** 형태로 씁니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The rule is that a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words. So in this example there are :math:`p = 4` generators "
+"and :math:`2^p = 2^4 = 16` words in our defining relation. They are:"
+msgstr ""
+"규칙은 다음과 같습니다. :math:`2^{k-p}` 요인 설계는 :math:`p`\\ 개의 생성자로 만들며, 그 정의 관계에는 :math:`2^p`\\ 개의 단어가 있습니다."
+" 따라서 이 예제에서는 생성자가 :math:`p = 4`\\ 개이고 정의 관계의 단어는 :math:`2^p = 2^4 = 16`\\ 개입니다. 단어는 다음과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Intercept:      **I** [1]"
+msgstr "절편: **I** [1]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Each generator combined with **I**:      **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+msgstr "각 생성자를 **I**\\ 와 조합: **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Two combinations of generators: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]"
+msgstr "생성자 두 개의 조합: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6~11]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three combinations of generators:       **I = DEF = ADEG = CEFG = BDFG** [12 to 15]"
+msgstr "생성자 세 개의 조합: **I = DEF = ADEG = CEFG = BDFG** [12~15]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Four combinations of generators: **I = ABCDEFG** [16]"
+msgstr "생성자 네 개의 조합: **I = ABCDEFG** [16]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The 16 words in the defining relationship are written as: **I = ABD = ACE = BCF = ABCG = BCDE = "
+"ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG = CEFG = BDFG = ABCDEFG**. The shortest length word, "
+"not counting the intercept, has 3 letters. We will refer to this later as the :ref:`design's "
+"resolution <DOE-design-resolution>`."
+msgstr ""
+"정의 관계의 단어 16개를 모두 쓰면 **I = ABD = ACE = BCF = ABCG = BCDE = ACDF = CDG = ABEF = BEG = AFG = DEF = "
+"ADEG = CEFG = BDFG = ABCDEFG**\\ 입니다. 절편을 제외한 가장 짧은 단어는 3글자입니다. 뒤에서 이것을 :ref:`설계의 해상도 <DOE-design-"
+"resolution>`\\ 라고 부를 것입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The aliasing or confounding pattern for any desired effect can be calculated by multiplying the "
+"defining relationship by that effect. Let's take **A** as an example, below, and multiply it by "
+"the 16 words in the defining relation:"
+msgstr ""
+"원하는 효과의 별칭 패턴 또는 교락 패턴은 정의 관계에 그 효과를 곱하여 계산할 수 있습니다. 아래에서 **A**\\ 를 예로 들어 정의 관계의 단어 16개에 곱해 봅시다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate "
+"of:"
+msgstr ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. 따라서 요인 **A**\\ 의 추정치는 요인 **A**\\ 만의 추정치가 아니라 다음이 합쳐진 추정치이기도 합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by performing 8 runs instead of the full :math:`2^7`, we confound the main effects with a large"
+" number of 2-factor and higher interaction terms. In particular, the main effect of **A** is "
+"confounded here with the **BD**, **CE** and **FG** two-factor interactions. Any 3 and higher-order"
+" interaction confounding is usually not of interest."
+msgstr ""
+"따라서 전체 :math:`2^7`\\ 개 대신 8개의 실험만 수행하면, 주효과는 많은 2요인 이상의 교호작용 항과 교락됩니다. 특히 **A**\\ 의 주효과는 여기서 두 요인 "
+"교호작용 **BD**, **CE**, **FG**\\ 와 교락됩니다. 3요인 이상의 고차 교호작용과의 교락은 보통 관심 대상이 아닙니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Listed below are all the aliases for the main effects, reporting only the two-factor interactions."
+" The bold words indicate the confounding that was intentionally created when we set up the design."
+msgstr "아래는 주효과의 모든 별칭이며, 두 요인 교호작용만 표시했습니다. 굵은 글자로 쓴 단어는 설계를 만들 때 의도적으로 만든 교락을 나타냅니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+":math:`\\widehat{\\beta}_0 \\rightarrow` I + all 15 words of the defining relation, none of them a"
+" two-factor interaction"
+msgstr ":math:`\\widehat{\\beta}_0 \\rightarrow` I + 정의 관계의 단어 15개 모두(두 요인 교호작용은 하나도 없음)"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"If this confounding pattern is not suitable, for example, if you expect interaction **BG** to be "
+"important but also main effect **E**, then choose a different set of generators before running the"
+" experiment. Or more simply, reassign your variables (temperature, pressure, pH, agitation, *etc*)"
+" to different letters of **A**, **B**, *etc* to obtain another, hopefully more desirable, "
+"confounding relationship."
+msgstr ""
+"이 교락 패턴이 적합하지 않다면, 예를 들어 교호작용 **BG**\\ 도 중요하고 주효과 **E**\\ 도 중요할 것으로 예상한다면, 실험을 수행하기 전에 다른 생성자 묶음을 "
+"선택하십시오. 더 간단하게는, 변수(온도, 압력, pH, 교반 등)를 **A**, **B** 등의 다른 글자에 다시 배정하여 더 바람직한 교락 관계를 얻을 수도 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 2*"
+msgstr "**예제 2**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"From a cause-and-effect analysis, flowcharts, brainstorming session, expert opinions, operator "
+"opinions, and information from suppliers you might determine that there are 8 factors that could "
+"impact an important response variable. Rather than running :math:`2^8 = 256` experiments, you can "
+"run :math:`2^{8-4} = 16` experiments. (Note: you cannot have fewer experiments: :math:`2^{8-5} = "
+"8` runs are not sufficient to estimate the intercept and 8 main effects)."
+msgstr ""
+"인과 분석, 흐름도, 브레인스토밍, 전문가의 의견, 작업자의 의견, 공급업체의 정보를 통해 중요한 반응 변수에 영향을 줄 수 있는 요인이 8개라고 판단했다고 합시다. "
+":math:`2^8 = 256`\\ 개의 실험 대신 :math:`2^{8-4} = 16`\\ 개의 실험을 수행할 수 있습니다. (참고: 실험을 이보다 더 줄일 수는 없습니다. "
+":math:`2^{8-5} = 8`\\ 개의 실험으로는 절편과 8개의 주효과를 추정하기에 부족합니다.)"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the :math:`2^{8-4}` factorial will have :math:`2^4` runs. Assign the first 4 factors to **A**, "
+"**B**, **C** and **D** in the usual full factorial manner to create these 16 runs, then assign the"
+" remaining 4 factors to the three-factor interactions:"
+msgstr ""
+"따라서 :math:`2^{8-4}` 요인 설계의 실험은 :math:`2^4`\\ 개입니다. 처음 4개의 요인을 일반적인 완전 요인 설계 방식으로 **A**, **B**, "
+"**C**, **D**\\ 에 배정하여 이 16개의 실험을 만든 다음, 나머지 4개의 요인을 세 요인 교호작용에 배정합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**E** = **ABC**, or **I = ABCE**"
+msgstr "**E** = **ABC**, 즉 **I = ABCE**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**F** = **ABD**, or **I = ABDF**"
+msgstr "**F** = **ABD**, 즉 **I = ABDF**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**G** = **BCD**, or **I = BCDG**"
+msgstr "**G** = **BCD**, 즉 **I = BCDG**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**H** = **ACD**, or **I = ACDH**"
+msgstr "**H** = **ACD**, 즉 **I = ACDH**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by multiplying all combinations of the words we obtain the complete defining relationship. We "
+"expect :math:`p=4` generators and :math:`2^p=16` words in the defining relationship."
+msgstr ""
+"단어의 모든 조합을 곱하면 완전한 정의 관계를 얻습니다. 생성자는 :math:`p=4`\\ 개, 정의 관계의 단어는 :math:`2^p=16`\\ 개가 될 것으로 예상합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Two at a time: **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG ="
+" ADEG**, *etc*"
+msgstr ""
+"한 번에 두 개씩: **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG = "
+"ADEG** 등"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**, *etc*"
+msgstr "한 번에 세 개씩: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG** 등"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Four at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` "
+"**ACDH = ABCDEFGH**."
+msgstr ""
+"한 번에 네 개씩: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` **ACDH ="
+" ABCDEFGH**."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The defining relationship is **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**, and"
+" the shortest word, not counting the intercept, has 4 characters. We will refer to this later as "
+"the :ref:`design's resolution <DOE-design-resolution>`."
+msgstr ""
+"정의 관계는 **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**\\ 이며, 절편을 제외한 가장 짧은 단어는 "
+"4글자입니다. 뒤에서 이것을 :ref:`설계의 해상도 <DOE-design-resolution>`\\ 라고 부를 것입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we can calculate all aliases of the main effects. So for **A = IA = BCE = BDF = ABCDG = CDH ="
+" ACDEF = DEG = ... = BCDEFGH**, indicating that A will be confounded with **BCE + BDF + ABCDG + "
+"...**. In this example none of the main effects have been aliased with two-factor interactions. "
+"The aliasing is only with 3-factor and higher interaction terms."
+msgstr ""
+"다음으로 주효과의 모든 별칭을 계산할 수 있습니다. **A = IA = BCE = BDF = ABCDG = CDH = ACDEF = DEG = ... = BCDEFGH**\\ "
+"이므로 A는 **BCE + BDF + ABCDG + ...**\\ 와 교락됩니다. 이 예제에서는 어떤 주효과도 두 요인 교호작용과 별칭 관계가 아닙니다. 3요인 이상의 교호작용"
+" 항과만 별칭 관계입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Summary"
+msgstr "요약"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"It is tedious and error prone to calculate the aliasing structure by hand, so computer software is"
+" useful in this case. For the :math:`2^{7-4}` system of Example 1, this code prints the generators"
+" and the alias chains that were derived there by hand:"
+msgstr ""
+"별칭 구조를 손으로 계산하는 것은 지루하고 오류가 생기기 쉬우므로, 이때는 컴퓨터 소프트웨어가 유용합니다. 예제 1의 :math:`2^{7-4}` 시스템에 대해 다음 코드는 "
+"앞에서 손으로 구한 생성자와 별칭 사슬을 출력합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what "
+"the function reports."
+msgstr "이 함수가 보고하는 내용은 :ref:`절충표 만들기 <DOE-trade-off-table-in-code>` 절에서 설명합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The choice of generators is not unique and other choices may lead to a different, more preferable "
+"confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just "
+"reassign the factors to the letters to achieve the \"least-worst\" confounding for your situation."
+msgstr ""
+"생성자를 선택하는 방법은 하나가 아니며, 다르게 선택하면 더 바람직한 교락 패턴을 얻을 수도 있습니다. 그러나 **A, B, C** 등의 글자를 그대로 사용하고 요인을 글자에 "
+"다시 배정하여, 주어진 상황에서 \"가장 덜 나쁜\" 교락을 얻는 편이 더 쉬운 경우가 많습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words."
+msgstr "일반적으로 :math:`2^{k-p}` 요인 설계는 :math:`p`\\ 개의 생성자로 만들며, 그 정의 관계에는 :math:`2^p`\\ 개의 단어가 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without "
+"having to go through the process shown in this section. This is described next when we look at "
+":ref:`design resolution <DOE-design-resolution>`."
+msgstr ""
+"이 절에서 보인 과정을 거치지 않고도 주효과가 두 요인 교호작용(2fi, *two-factor interaction*) 또는 세 요인 교호작용(3fi, *three-factor"
+" interaction*)과 교락되는지 빠르게 계산하는 방법이 있습니다. 이 방법은 다음의 :ref:`설계의 해상도 <DOE-design-resolution>` 절에서 "
+"설명합니다."
