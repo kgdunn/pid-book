@@ -1,0 +1,535 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Using two levels for two or more factors"
+msgstr "Utiliser deux niveaux pour deux facteurs ou plus"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's take a look at the mechanics of factorial designs by using our previous example where the "
+"conversion, :math:`y`, is affected by two factors: temperature, :math:`T`, and substrate "
+"concentration, :math:`S`."
+msgstr ""
+"Voyons comment fonctionnent les plans factoriels avec notre exemple précédent, où la conversion, "
+":math:`y`, dépend de deux facteurs : la température, :math:`T`, et la concentration en substrat, "
+":math:`S`."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The range over which they will be varied is given in the table. This range was identified by the "
+"process operators as being sufficient to actually show a difference in the conversion, but not so "
+"large as to move the system to a totally different operating regime (that's because we will fit a "
+"linear model to the data)."
+msgstr ""
+"La plage sur laquelle on les fera varier est donnée dans le tableau. Les opérateurs du procédé ont"
+" jugé cette plage suffisante pour faire réellement apparaître une différence de conversion, mais "
+"pas assez large pour amener le système dans un régime de fonctionnement totalement différent (car "
+"nous ajusterons un modèle linéaire aux données)."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Factor"
+msgstr "Facteur"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Low level, |-|"
+msgstr "Niveau bas, |-|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "High level, |+|"
+msgstr "Niveau haut, |+|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Temperature, :math:`T`"
+msgstr "Température, :math:`T`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Substrate level, :math:`S`"
+msgstr "Niveau de substrat, :math:`S`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "1.25 g/L"
+msgstr "1,25 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "1.75 g/L"
+msgstr "1,75 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Write down the factors that will be varied: :math:`T` and :math:`S`."
+msgstr "Notez les facteurs que l'on fera varier : :math:`T` et :math:`S`."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Write down the coded runs in standard order, also called :index:`Yates order`, which alternates "
+"the sign of the first variable the fastest and the last variable the slowest. By convention we "
+"start all runs at their low levels and finish off with all factors at their high levels. There "
+"will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the "
+":math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` "
+"experiments (runs). **We perform the actual experiments in random order**, but always write the "
+"table in this standard order."
+msgstr ""
+"Notez les essais codés dans l'ordre standard, aussi appelé :index:`ordre de Yates <Yates order>`, "
+"dans lequel le signe de la première variable alterne le plus vite et celui de la dernière variable"
+" le plus lentement. Par convention, nous commençons avec tous les facteurs à leur niveau bas et "
+"nous terminons avec tous les facteurs à leur niveau haut. Il y aura :math:`2^k` essais, où "
+":math:`k` est le nombre de variables du plan et le :math:`2` désigne le nombre de niveaux de "
+"chaque facteur. Ici, :math:`2^2 = 4` expériences (essais). **Nous réalisons les expériences dans "
+"un ordre aléatoire**, mais nous écrivons toujours le tableau dans cet ordre standard."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Experiment"
+msgstr "Expérience"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Add an additional column to the table for the response variable. The response variable is a "
+"quantitative value, :math:`y`, which in this case is the conversion measured as a percentage."
+msgstr ""
+"Ajoutez au tableau une colonne supplémentaire pour la variable de réponse. La variable de réponse "
+"est une valeur quantitative, :math:`y`, qui est ici la conversion mesurée en pourcentage."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Order"
+msgstr "Ordre"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Experiments were performed in random order; in this case, we happened to run experiment 4 first "
+"and experiment 3 last."
+msgstr ""
+"Les expériences ont été réalisées dans un ordre aléatoire ; ici, il s'est trouvé que l'expérience "
+"4 a été réalisée en premier et l'expérience 3 en dernier."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"in the order they were run."
+msgstr ""
+":factorial:`conversion`, l'application de plans d'expériences, ouvre ces quatre essais avec leurs "
+"résultats, dans l'ordre où ils ont été réalisés."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"For simple systems you can visualize the design and results :ref:`as shown in the following figure"
+" <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`."
+msgstr ""
+"Pour des systèmes simples, vous pouvez visualiser le plan et les résultats :ref:`comme le montre "
+"la figure suivante <DOE-fig-Cube-plot>`. C'est ce que l'on appelle un :index:`graphique en cube "
+"<cube plot>`."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Cube plot of a two-factor, two-level factorial design"
+msgstr "Graphique en cube d'un plan factoriel à deux facteurs et deux niveaux"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: main effects"
+msgstr "Analyse d'un plan factoriel : effets principaux"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The first step is to calculate the :index:`main effect` of each variable. By convention, an effect"
+" is the outcome at the high level minus the outcome at the low level. So the interpretation of a "
+"main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable."
+msgstr ""
+"La première étape consiste à calculer l'\\ :index:`effet principal <main effect>` de chaque "
+"variable. Par convention, un effet est la réponse au niveau haut moins la réponse au niveau bas. "
+"Un effet principal s'interprète donc comme la quantité dont la réponse, :math:`y`, change lorsque "
+"l'on change la variable."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the two runs where :math:`S` is at the |-| level for both experiments 1 and 2. The only "
+"change between these two runs is the **temperature**, so the temperature effect is :math:`\\Delta "
+"y_{T \\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}`, that is, a "
+":math:`-9\\%` change in the conversion outcome per :math:`+16~\\text{K}` change in the "
+"temperature. The subscript names the factor that was changed and the level at which the other "
+"factor was held, and the change is in percentage points of conversion (from 69% to 60%), here and "
+"in the rest of this section."
+msgstr ""
+"Considérez les deux essais où :math:`S` est au niveau |-|, les expériences 1 et 2. Le seul "
+"changement entre ces deux essais est la **température**\\  ; l'effet de la température est donc "
+":math:`\\Delta y_{T \\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}`, c'est-à-"
+"dire un changement de :math:`-9\\%` de la conversion par changement de :math:`+16~\\text{K}` de la"
+" température. L'indice nomme le facteur qui a été changé et le niveau auquel l'autre facteur a été"
+" maintenu, et le changement est exprimé en points de pourcentage de conversion (de 69 % à 60 %), "
+"ici et dans le reste de cette section."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Runs 3 and 4 both have :math:`S` at the |+| level. Again, the only change is in the "
+"**temperature**: :math:`\\Delta y_{T \\mid S+} = 53-64 = -11\\%` per :math:`+16~\\text{K}`. So we "
+"now have two temperature effects, and the average of them is a :math:`-10\\%` change in conversion"
+" per :math:`+16~\\text{K}` change in temperature."
+msgstr ""
+"Dans les essais 3 et 4, :math:`S` est au niveau |+|. Là encore, le seul changement est celui de la"
+" **température**\\  : :math:`\\Delta y_{T \\mid S+} = 53-64 = -11\\%` par :math:`+16~\\text{K}`. "
+"Nous avons donc maintenant deux effets de la température, et leur moyenne est un changement de "
+":math:`-10\\%` de la conversion par changement de :math:`+16~\\text{K}` de la température."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can perform a similar calculation for the main effect of substrate concentration, :math:`S`, by"
+" comparing experiments 1 and 3: :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`, while experiments 2 and 4 give :math:`\\Delta y_{S"
+" \\mid T+} = 53-60 = -7\\%` per :math:`0.5\\,\\text{g/L}`. So the average main effect for "
+":math:`S` is a :math:`-6\\%` change in conversion for every :math:`0.5\\,\\text{g/L}` change in "
+"substrate concentration. You should use the following :ref:`graphical method <DOE-fig-Calculate-"
+"main-effects>` when calculating main effects from a cube plot by hand."
+msgstr ""
+"Nous pouvons faire un calcul semblable pour l'effet principal de la concentration en substrat, "
+":math:`S`, en comparant les expériences 1 et 3 : :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`, tandis que les expériences 2 et 4 donnent "
+":math:`\\Delta y_{S \\mid T+} = 53-60 = -7\\%` par :math:`0.5\\,\\text{g/L}`. L'effet principal "
+"moyen de :math:`S` est donc un changement de :math:`-6\\%` de la conversion pour chaque changement"
+" de :math:`0.5\\,\\text{g/L}` de la concentration en substrat. Utilisez la :ref:`méthode graphique"
+" <DOE-fig-Calculate-main-effects>` suivante lorsque vous calculez à la main les effets principaux "
+"à partir d'un graphique en cube."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"Un carré avec la conversion à chaque sommet, pour la température T à 338 K et 354 K sur l'axe "
+"horizontal et la concentration en substrat S à 1,25 et 1,75 g/L sur l'axe vertical : 69 à T basse "
+"et S basse, 60 à T haute et S basse, 64 à T basse et S haute, et 53 à T haute et S haute. Deux "
+"ovales relient les valeurs à chaque température, et une note donne l'effet de la concentration en "
+"substrat : 53 - 60 = -7 et 64 - 69 = -5, soit une moyenne de -6 % par 0,5 g/L, ou -3 % par 0,25 "
+"g/L. Deux ovales relient les valeurs à chaque concentration, et une note donne l'effet de la "
+"température : 53 - 64 = -11 et 60 - 69 = -9, soit une moyenne de -10 % par 16 K, ou -5 % par 8 K."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This visual summary is a very effective method of seeing how the system responds to the two "
+"variables. We can see the gradients in the system and the likely region where we can perform the "
+"next experiments to improve the reactor's conversion."
+msgstr ""
+"Ce résumé visuel est une méthode très efficace pour voir comment le système réagit aux deux "
+"variables. Nous pouvons voir les gradients du système et la zone probable où réaliser les "
+"prochaines expériences pour améliorer la conversion du réacteur."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The following surface plot illustrates the true, but unknown, surface from which our measurements "
+"are taken. Notice the slight curvature on the edges of each face. The main effects estimated above"
+" are a linear approximation of the conversion over the region spanned by the factorial."
+msgstr ""
+"Le graphique de surface suivant illustre la surface réelle, mais inconnue, d'où proviennent nos "
+"mesures. Remarquez la légère courbure sur les bords de chaque face. Les effets principaux estimés "
+"ci-dessus sont une approximation linéaire de la conversion sur le domaine couvert par le plan "
+"factoriel."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "True response surface with slight curvature over the factorial region"
+msgstr "Surface de réponse réelle avec une légère courbure sur le domaine du plan factoriel"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An :index:`interaction plot` is an :ref:`alternative way to visualize these main effects <DOE-fig-"
+"Interaction-plot-example>`. Use this method when you don't have computer software to draw the "
+"surfaces. We will discuss interaction plots more in the next section. Here is an illustration of "
+"one such plot for a system with little interaction."
+msgstr ""
+"Un :index:`graphique d'interaction <interaction plot>` est une :ref:`autre façon de visualiser ces"
+" effets principaux <DOE-fig-Interaction-plot-example>`. Utilisez cette méthode lorsque vous n'avez"
+" pas de logiciel pour dessiner les surfaces. Nous examinerons plus en détail les graphiques "
+"d'interaction dans la section suivante. Voici une illustration d'un tel graphique pour un système "
+"avec peu d'interaction."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line falls from 69 at "
+"experiment 1 to 60 at experiment 2, and the other falls from 64 at experiment 3 to 53 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line falls from 69 at experiment 1 to 64 at experiment 3, and the other falls from 60 at "
+"experiment 2 to 53 at experiment 4. In each panel the two lines are nearly parallel."
+msgstr ""
+"Un graphique d'interaction intitulé Effect on conversion (effet sur la conversion), en deux "
+"panneaux. Dans le panneau de gauche, la conversion est représentée en fonction de la température, "
+"de son niveau bas à son niveau haut : une ligne descend de 69 à l'expérience 1 à 60 à l'expérience"
+" 2, et l'autre descend de 64 à l'expérience 3 à 53 à l'expérience 4. Dans le panneau de droite, la"
+" conversion est représentée en fonction de la concentration en substrat : une ligne descend de 69 "
+"à l'expérience 1 à 64 à l'expérience 3, et l'autre descend de 60 à l'expérience 2 à 53 à "
+"l'expérience 4. Dans chaque panneau, les deux lignes sont presque parallèles."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: interaction effects"
+msgstr "Analyse d'un plan factoriel : effets d'interaction"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We expect in many real systems that the effect of temperature, :math:`T`, for example, is "
+"different at other levels of substrate concentration, :math:`S`. It is quite plausible for a "
+"catalytic reactor that the temperature effect on conversion is much greater if the substrate "
+"concentration, :math:`S`, is also high, while at low values of :math:`S`, the temperature effect "
+"is smaller."
+msgstr ""
+"Dans de nombreux systèmes réels, nous nous attendons à ce que l'effet de la température, "
+":math:`T`, par exemple, soit différent à d'autres niveaux de concentration en substrat, :math:`S`."
+" Dans un réacteur catalytique, il est tout à fait plausible que l'effet de la température sur la "
+"conversion soit beaucoup plus grand si la concentration en substrat, :math:`S`, est elle aussi "
+"élevée, alors qu'à des valeurs basses de :math:`S`, l'effet de la température est plus petit."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We call this result an *interaction*, when the effect of one factor is different at different "
+"levels of the other factors. Let's give a practical, everyday example: assume your hands are "
+"covered with dirt or oil. We know that if you wash your hands with cold water, it will take longer"
+" to clean them than washing with hot water. So let factor **A** be the temperature of the water; "
+"factor **A** has a significant effect on the time taken to clean your hands."
+msgstr ""
+"Nous appelons ce résultat une *interaction*\\  : l'effet d'un facteur est différent selon les "
+"niveaux des autres facteurs. Prenons un exemple pratique de la vie quotidienne : supposons que vos"
+" mains soient couvertes de terre ou d'huile. Nous savons que si vous vous lavez les mains à l'eau "
+"froide, il faudra plus de temps pour les nettoyer qu'à l'eau chaude. Soit donc le facteur **A** la"
+" température de l'eau ; le facteur **A** a un effet significatif sur le temps nécessaire pour vous"
+" nettoyer les mains."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the case when washing your hands with cold water. If you use soap with cold water, it "
+"will take less time to clean your hands than if you did not use soap. It is clear that factor "
+"**B**, the categorical factor of using no soap vs some soap, will reduce the time to clean your "
+"hands."
+msgstr ""
+"Considérez le cas où vous vous lavez les mains à l'eau froide. Si vous utilisez du savon avec "
+"l'eau froide, il faudra moins de temps pour vous nettoyer les mains que sans savon. Il est clair "
+"que le facteur **B**, le facteur catégoriel qui consiste à ne pas utiliser de savon ou à en "
+"utiliser un peu, réduira le temps nécessaire pour vous nettoyer les mains."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Now consider the case when washing your hands with hot water. Suppose that soap saves 20 seconds "
+"with cold water but 40 seconds with hot water. The effect of soap then depends on the temperature "
+"of the water, and we say there is an interaction between using soap and the temperature of the "
+"water. Had soap saved 20 seconds at both temperatures there would be no interaction, even though "
+"hot water with soap would still be the fastest combination. This is an example of an interaction "
+"that works to help us reach the objective faster."
+msgstr ""
+"Considérez maintenant le cas où vous vous lavez les mains à l'eau chaude. Supposons que le savon "
+"fasse gagner 20 secondes à l'eau froide, mais 40 secondes à l'eau chaude. L'effet du savon dépend "
+"alors de la température de l'eau, et nous disons qu'il y a une interaction entre l'utilisation du "
+"savon et la température de l'eau. Si le savon avait fait gagner 20 secondes aux deux températures,"
+" il n'y aurait pas d'interaction, même si l'eau chaude avec du savon restait la combinaison la "
+"plus rapide. C'est un exemple d'interaction qui nous aide à atteindre l'objectif plus vite."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by"
+" using hot water. So symmetry means that if soap interacts with water temperature, then we also "
+"know that water temperature interacts with soap."
+msgstr ""
+"L'effet de l'eau chaude renforce l'effet du savon. Inversement, l'effet du savon est renforcé par "
+"l'utilisation d'eau chaude. Par symétrie, si le savon interagit avec la température de l'eau, nous"
+" savons aussi que la température de l'eau interagit avec le savon."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"In summary, interaction means the effect of one factor depends on the level of the other factor. "
+"In this example, that implies the effect of soap is different, depending on if we use cold water "
+"or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by hot water, and "
+"the hot water’s effect is enhanced by soap."
+msgstr ""
+"En résumé, l'interaction signifie que l'effet d'un facteur dépend du niveau de l'autre facteur. "
+"Dans cet exemple, cela implique que l'effet du savon est différent selon que nous utilisons de "
+"l'eau froide ou de l'eau chaude. Les interactions sont aussi symétriques. L'effet du savon est "
+"renforcé par l'eau chaude, et l'effet de l'eau chaude est renforcé par le savon."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-example-contour-plot>` "
+"interaction effects, but still using :math:`T` and :math:`S` as the variables being changed and "
+"keeping the response variable, :math:`y`, as the conversion, shown by the contour lines."
+msgstr ""
+"Prenons ici un :ref:`système différent pour illustrer <DOE-fig-interaction-example-contour-plot>` "
+"les effets d'interaction, mais toujours avec :math:`T` et :math:`S` comme variables que l'on "
+"change et avec la conversion comme variable de réponse, :math:`y`, représentée par les lignes de "
+"contour."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Contour plot of a two-factor system that shows interaction"
+msgstr "Graphique de contours d'un système à deux facteurs qui présente une interaction"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "|-| (0.5 g/L)"
+msgstr "|-| (0,5 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "|+| (1.25 g/L)"
+msgstr "|+| (1,25 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion-interaction`, the designed-experiments app, opens these four runs with "
+"their results."
+msgstr ""
+":factorial:`conversion-interaction`, l'application de plans d'expériences, ouvre ces quatre essais"
+" avec leurs résultats."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The effect of temperature for this system, at each level of :math:`S`, is"
+msgstr "L'effet de la température pour ce système, à chaque niveau de :math:`S`, est"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%` per 10 K"
+msgstr ":math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%` par 10 K"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%` per 10 K"
+msgstr ":math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%` par 10 K"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "which means that the temperature main effect, the average of the two, is 5% per 10 K."
+msgstr ""
+"ce qui signifie que l'effet principal de la température, la moyenne des deux, est de 5 % par 10 K."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Notice how different the temperature effect is at the low and high levels of :math:`S`. So their "
+"average, the main effect, is an incomplete description of the system. There is some other aspect "
+"to the system that we have not captured."
+msgstr ""
+"Remarquez à quel point l'effet de la température est différent aux niveaux bas et haut de "
+":math:`S`. Leur moyenne, l'effet principal, est donc une description incomplète du système. Il y a"
+" un autre aspect du système que nous n'avons pas saisi."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Similarly, the effect of substrate concentration, at each level of :math:`T`, is"
+msgstr "De même, l'effet de la concentration en substrat, à chaque niveau de :math:`T`, est"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%` per 0.75 g/L"
+msgstr ":math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%` par 0,75 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%` per 0.75 g/L"
+msgstr ":math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%` par 0,75 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"which gives the substrate concentration main effect, the average of the two, as 7% per 0.75 g/L."
+msgstr ""
+"ce qui donne l'effet principal de la concentration en substrat, la moyenne des deux, soit 7 % par "
+"0,75 g/L."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-"
+"interaction>` here, showing a higher degree of interaction."
+msgstr ""
+"Les données peuvent aussi être visualisées à l'aide d'un :ref:`graphique d'interaction <DOE-fig-"
+"interaction-plot-with-interaction>`, qui montre ici un degré d'interaction plus élevé."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line rises from 77 at "
+"experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at "
+"experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line "
+"is steeper."
+msgstr ""
+"Un graphique d'interaction intitulé Effect on conversion (effet sur la conversion), en deux "
+"panneaux. Dans le panneau de gauche, la conversion est représentée en fonction de la température, "
+"de son niveau bas à son niveau haut : une ligne monte de 77 à l'expérience 1 à 79 à l'expérience "
+"2, et l'autre monte de 81 à l'expérience 3 à 89 à l'expérience 4. Dans le panneau de droite, la "
+"conversion est représentée en fonction de la concentration en substrat : une ligne monte de 77 à "
+"l'expérience 1 à 81 à l'expérience 3, et l'autre monte de 79 à l'expérience 2 à 89 à l'expérience "
+"4. Dans chaque panneau, les deux lignes ne sont pas parallèles : la seconde est plus pentue."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The lack of parallel lines is a clear indication of interaction. The temperature effect is "
+"stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at"
+" high levels of temperature. What is missing is an interaction term, given by the product of "
+"temperature and substrate. We represent this as  :math:`T \\times S` and call it the temperature-"
+"substrate interaction term."
+msgstr ""
+"L'absence de lignes parallèles est une indication claire d'interaction. L'effet de la température "
+"est plus fort aux niveaux élevés de :math:`S`, et l'effet de :math:`S` sur la conversion est lui "
+"aussi plus grand aux niveaux élevés de température. Ce qui manque est un terme d'interaction, "
+"donné par le produit de la température et du substrat. Nous le représentons par :math:`T \\times "
+"S` et l'appelons le terme d'interaction température-substrat."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This interaction term should be zero for systems with no interaction, which implies the lines are "
+"parallel in the interaction plot. Such systems will have roughly the same effect of :math:`T` at "
+"both low and high values of :math:`S` (and in between). So then, a good way to quantify "
+"interaction is by how different the effect of one factor is at the high and low levels of the "
+"other factor in the interaction. The interaction *must* also be symmetrical: if :math:`T` "
+"interacts with :math:`S`, then :math:`S` interacts with :math:`T` by the same amount."
+msgstr ""
+"Ce terme d'interaction devrait être nul pour les systèmes sans interaction, ce qui implique que "
+"les lignes sont parallèles dans le graphique d'interaction. Dans ces systèmes, l'effet de "
+":math:`T` sera à peu près le même aux valeurs basses et hautes de :math:`S` (et entre les deux). "
+"Une bonne façon de quantifier l'interaction est donc de voir à quel point l'effet d'un facteur "
+"diffère entre les niveaux haut et bas de l'autre facteur de l'interaction. L'interaction *doit* "
+"aussi être symétrique : si :math:`T` interagit avec :math:`S`, alors :math:`S` interagit avec "
+":math:`T` dans la même mesure."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can quantify the interaction of our current example in this way. For the :math:`T` interaction "
+"with :math:`S`:"
+msgstr ""
+"Nous pouvons quantifier ainsi l'interaction de notre exemple actuel. Pour l'interaction de "
+":math:`T` avec :math:`S`\\  :"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at high :math:`S`: :math:`89 - 81 = +8`"
+msgstr "Changement de la conversion dû à :math:`T` à :math:`S` haute : :math:`89 - 81 = +8`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at low :math:`S`: :math:`79 - 77 = +2`"
+msgstr "Changement de la conversion dû à :math:`T` à :math:`S` basse : :math:`79 - 77 = +2`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+8 - (+2)]/2 = \\bf{3}`"
+msgstr "La moitié de la différence : :math:`[+8 - (+2)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "For the :math:`S` interaction with :math:`T`,"
+msgstr "Pour l'interaction de :math:`S` avec :math:`T`,"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at high :math:`T`: :math:`89 - 79 = +10`"
+msgstr "Changement de la conversion dû à :math:`S` à :math:`T` haute : :math:`89 - 79 = +10`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at low :math:`T`: :math:`81 - 77 = +4`"
+msgstr "Changement de la conversion dû à :math:`S` à :math:`T` basse : :math:`81 - 77 = +4`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+10 - (+4)]/2 = \\bf{3}`"
+msgstr "La moitié de la différence : :math:`[+10 - (+4)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A large, positive interaction term indicates that each factor increases conversion by a greater "
+"amount when the other factor is at its high level."
+msgstr ""
+"Un terme d'interaction grand et positif indique que chaque facteur augmente davantage la "
+"conversion lorsque l'autre facteur est à son niveau haut."
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We will get an improved appreciation for interpreting main effects and the interaction effect when"
+" we consider the analysis in the form of a linear, least squares model."
+msgstr ""
+"Nous comprendrons mieux comment interpréter les effets principaux et l'effet d'interaction lorsque"
+" nous ferons l'analyse sous la forme d'un modèle linéaire des moindres carrés."
