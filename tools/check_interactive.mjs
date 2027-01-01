@@ -292,6 +292,32 @@ const jobs = found.flatMap((where) => [
     const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.className || e.tagName));
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
+  // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.
+  ...[820, 375].map((width) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
+    await arrive(at);
+    const faults = await at.tool.evaluate((tool) => {
+      const all = [...tool.querySelectorAll("*")].filter((e) => !e.closest("canvas, input")), sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+      all.forEach((e, i) => (e.style.fontSize = `${1.5 * sizes[i]}px`));
+      const texts = [], edge = tool.getBoundingClientRect().right, out = [], walk = document.createTreeWalker(tool, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden]")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const lines = [...range.getClientRects()];
+        if (node.parentElement.tagName === "OUTPUT" && lines.length > 1) out.push(`the number "${node.data}" breaks over two lines`);
+        for (const r of lines) {
+          if (r.right > edge - 4) out.push(`"${node.data.trim()}" reaches the edge`);
+          for (const t of texts) {
+            const [x, y] = [Math.min(r.right, t.r.right) - Math.max(r.left, t.r.left), Math.min(r.bottom, t.r.bottom) - Math.max(r.top, t.r.top)];
+            if (t.node !== node && x > 2 && y > 0.3 * Math.min(r.height, t.r.height)) out.push(`"${node.data.trim()}" lies on "${t.node.data.trim()}"`);
+          }
+          texts.push({ node, r });
+        }
+      }
+      return [...new Set(out)];
+    });
+    at.check(!faults.length, `with larger text at ${width} px: ${faults.join("; ")}`);
+  })),
   () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
     check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");
   }),

@@ -36,10 +36,12 @@ export default function (stage) {
       <p class="pid-tool__key"><span class="solid" style="--fg: var(--accent)">true prediction interval</span> <span class="dashed" style="--fg: var(--ochre)">naive interval, ± 2 S<sub>E</sub>: the same width at every x</span></p>
       <button type="button" class="pid-tool__play"></button>
     </div>
-    <div class="pid-tool__side">
-      <p class="pid-tool__note one where" style="min-height: 1.5em" aria-live="polite"></p>
+    <div class="pid-tool__below">
       <p class="pid-tool__terms-title">Variance of the prediction error = S<sub>E</sub>² × the sum of three terms</p>
       <div class="pid-tool__terms">${TERMS.map(([key, term, kind, name]) => `<div class="${key}"><div class="bar"><output></output><i></i></div><b>${term}</b><small class="sum"></small><small><b>${kind}</b></small><small>${name}</small></div>`).join("")}</div>
+    </div>
+    <div class="pid-tool__side">
+      <p class="pid-tool__note one where" style="min-height: 1.5em" aria-live="polite"></p>
       ${result("proper", "True prediction interval", '<span class="proper-sum"></span>')}
       ${result("naive", "Naive interval", '<span class="naive-sum"></span>')}
       <p class="pid-tool__hint">Drag the vertical line. The naive interval has the first term only.</p>
