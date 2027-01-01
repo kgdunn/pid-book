@@ -169,7 +169,7 @@ msgstr ""
 "el diseño de seis factores sin una de sus columnas, así que también tiene esta propiedad. Por "
 "tanto, si solo unos pocos factores resultan importantes, el mismo conjunto único de ensayos "
 "permite ajustar en ellos un modelo completo de superficie de respuesta. (Un DSD pequeño no puede "
-"hacerlo: el diseño de nueve ensayos y cuatro factores que se usa como ejemplo recurrente en "
+"hacerlo: el diseño de nueve ensayos y cuatro factores que se usa como ejemplo a lo largo de "
 ":ref:`Evaluar y comparar diseños <DOE-judging-and-comparing-designs>` tiene menos ensayos de los "
 "que requiere ese modelo de diez parámetros.)"
 

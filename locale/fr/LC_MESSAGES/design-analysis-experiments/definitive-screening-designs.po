@@ -170,7 +170,7 @@ msgstr ""
 "facteurs est le plan à six facteurs privé d'une colonne ; il a donc lui aussi cette propriété. "
 "Ainsi, si seuls quelques facteurs se révèlent importants, le même ensemble unique d'essais permet "
 "d'y ajuster un modèle complet de surface de réponse. (Un petit DSD ne le peut pas : le plan à neuf"
-" essais et quatre facteurs qui sert d'exemple récurrent dans :ref:`Évaluer et comparer les plans "
+" essais et quatre facteurs qui sert d'exemple tout au long de :ref:`Évaluer et comparer des plans "
 "<DOE-judging-and-comparing-designs>` a moins d'essais que n'en demande ce modèle à dix "
 "paramètres.)"
 
