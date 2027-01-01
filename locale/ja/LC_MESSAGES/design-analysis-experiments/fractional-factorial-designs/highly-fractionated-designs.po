@@ -162,23 +162,23 @@ msgstr ""
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "Intercept:      **I** [1]"
-msgstr "切片： **I** [1]"
+msgstr "切片：\\ **I** [1]"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "Each generator combined with **I**:      **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
-msgstr "各生成子と **I** の組み合わせ： **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+msgstr "各生成子と **I** の組み合わせ：\\ **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "Two combinations of generators: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]"
-msgstr "生成子二つの組み合わせ： **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 から 11]"
+msgstr "生成子二つの組み合わせ：\\ **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 から 11]"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "Three combinations of generators:       **I = DEF = ADEG = CEFG = BDFG** [12 to 15]"
-msgstr "生成子三つの組み合わせ： **I = DEF = ADEG = CEFG = BDFG** [12 から 15]"
+msgstr "生成子三つの組み合わせ：\\ **I = DEF = ADEG = CEFG = BDFG** [12 から 15]"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "Four combinations of generators: **I = ABCDEFG** [16]"
-msgstr "生成子四つの組み合わせ： **I = ABCDEFG** [16]"
+msgstr "生成子四つの組み合わせ：\\ **I = ABCDEFG** [16]"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid ""
