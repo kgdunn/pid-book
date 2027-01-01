@@ -1,11 +1,11 @@
 // The run length of a Shewhart chart. Ten subgroups are on target, and then the mean shifts by so many sigma. Each new
 // subgroup mean is a draw from the shifted distribution, which lies on its side at the right on the same axis: inside
 // the limits with probability beta, and outside them, a signal, with 1 - beta. The run length is the number of draws
-// until the first one outside. The axis is in units of sigma of the raw data, so a larger subgroup pulls the limits in.
+// until the first one outside. A green step shows the mean of the process, and where it shifts. The axis is in units of sigma of the raw data, so a larger subgroup pulls the limits in.
 // By itself the tool runs one shift after another; a reader's own shift runs until the chart signals.
 
 import { arrows, meter, notches, result, slider } from "./parts.js";
-import { autoplay } from "./play.js";
+import { atThumb, autoplay } from "./play.js";
 import { chart, density, missed } from "./monitoring.js";
 import { clamp, normal, redrawOn, seeded } from "./plot.js";
 
@@ -24,12 +24,12 @@ export function run(shift, n, uniform, most = 1e6) {
 
 export default function (stage) {
   stage.style = "--beta: var(--accent)";
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.2)" aria-label="A Shewhart chart of subgroup means, and at its right the distribution that each new mean comes from. The arrow keys change the shift."></canvas></div>
-    <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. At the right: the distribution they come from, after the shift</span></p>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.2)" aria-label="A Shewhart chart of subgroup means, and at its right the distribution that each new mean comes from. The arrow keys change the shift."></canvas>
+      <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. Green: the mean of the process, which shifts after subgroup 10. At the right: the distribution of the subgroup means after the shift</span></p>
+      ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}
         ${slider("shewhart-n", "Subgroup size, n", { min: 1, max: 10, step: 1, value: 4 })}
         <div class="pid-tool__buttons"><button type="button" class="again">Run again</button><button type="button" class="pid-tool__play"></button></div>
       </div>
@@ -51,7 +51,7 @@ export default function (stage) {
   }
   function draw() {
     const { limit, beta, printed, length } = calculate(shift, n), first = Math.max(1, values.length - WINDOW + 2), sd = 1 / Math.sqrt(n);
-    plot = chart(canvas, { values, first, count: WINDOW, y: Y, center: 0, limits: [-limit, limit], yTicks: [-3, -2, -1, 0, 1, 2, 3], xLabel: "", yLabel: "x̄", shift: START + 0.5, room: ROOM, radius: 4 });
+    plot = chart(canvas, { values, first, count: WINDOW, y: Y, center: 0, limits: [-limit, limit], yTicks: [-3, -2, -1, 0, 1, 2, 3], xLabel: "", yLabel: "x̄", shift: { at: START + 0.5, by: shift }, room: ROOM, radius: 4 });
     const { c, ctx, px, py } = plot, base = first + WINDOW + 0.5, reach = (ROOM - 1.5) / density(0), steps = (a, b) => Array.from({ length: 161 }, (_, i) => a + ((b - a) * i) / 160);
     const curve = (mean, from, to) => steps(from, to).map((v) => [base + reach * density((v - mean) / sd), v]);
     plot.line([[base, Y[0]], [base, Y[1]]], c.line, 1);
@@ -103,13 +103,21 @@ export default function (stage) {
   arrows(canvas, (dx, dy) => change(SHIFTS[clamp(SHIFTS.indexOf(shift) + dx + dy, 0, SHIFTS.length - 1)], n));
   restart();
   const plan = [[0.75, 4], [1, 4], [1, 4], [0.5, 4]];
-  let item = 0;
+  let item = 0, from = null, moved = 0;  // the slider moves to its next place, and then a run begins there
   autoplay(stage, {
-    begin() { cancelAnimationFrame(request); request = 0; lengths = []; restart(); wait = 0; },
+    begin() { cancelAnimationFrame(request); request = 0; lengths = []; from = null; restart(); wait = 0; },
     step(ms) {
-      pass(ms, () => { item = (item + 1) % plan.length; if (plan[item].some((v, i) => v !== [shift, n][i])) lengths = []; [shift, n] = plan[item]; restart(); });
+      if (from !== null) {
+        const [to, size] = plan[item], t = Math.min((moved += ms) / 700, 1);
+        [shift, n] = [Math.round(20 * (from + (to - from) * t)) / 20, size];
+        if (t === 1) { from = null; restart(); }
+      } else pass(ms, () => {
+        const was = [shift, n];
+        item = (item + 1) % plan.length;
+        if (plan[item].some((v, i) => v !== was[i])) { lengths = []; signal = null; [from, moved] = [shift, 0]; } else restart();
+      });
       draw();
-      return { x: plot.px(Math.min(values.length, values.length - Math.max(0, values.length - WINDOW + 2) + 1)), y: plot.py(-calculate(shift, n).limit), above: false };
+      return atThumb(shifting);
     },
   });
   draw();

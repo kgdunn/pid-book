@@ -4,7 +4,7 @@
 // subgroup means grows. The same 300 random shocks are drawn at every phi; the long run uses 100 000.
 
 import { arrows, glide, meter, slider } from "./parts.js";
-import { tour } from "./play.js";
+import { atThumb, tour } from "./play.js";
 import { below, chart } from "./monitoring.js";
 import { clamp, mean, normal, redrawOn, seeded, sum } from "./plot.js";
 
@@ -34,13 +34,13 @@ export function longRun(shocks, phi) {
 
 export default function (stage) {
   stage.style = "--assumed: var(--accent); --actual: var(--muted); --outside: var(--ochre)";
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.3)" aria-label="A chart of 60 subgroup means of a process that does not change, over its 300 samples. The left and right arrow keys change phi."></canvas></div>
-    <p class="pid-tool__key"><span class="plain">Means of subgroups of 5. Gray: the 300 samples. The process does not change: every orange point is a false alarm</span></p>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.3)" aria-label="A chart of 60 subgroup means of a process that does not change, over its 300 samples. The left and right arrow keys change phi."></canvas>
+      <p class="pid-tool__key"><span class="plain">Means of subgroups of 5. Gray: the 300 samples. The process does not change: every orange point is a false alarm</span></p>
+      ${slider("auto-phi", "Autocorrelation, φ", { min: PHI[0], max: PHI[1], step: 0.05, value: 0 })}
+      <p class="pid-tool__hint now"></p></div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("auto-phi", "Autocorrelation, φ", { min: PHI[0], max: PHI[1], step: 0.05, value: 0 })}
-        <p class="pid-tool__hint now"></p>
         ${meter("outside", "Means outside the limits", '<span class="count"></span>')}
         <button type="button" class="pid-tool__play"></button>
       </div>
@@ -78,7 +78,7 @@ export default function (stage) {
   arrows(canvas, (dx, dy) => { stop(); put([Math.round(20 * phi + dx + dy) / 20]); });
   tour(stage, [[0], [0.9], [0.5]], {
     now: () => (stop(), [phi]), put, move: 3600, hold: 2000,
-    where: () => ({ x: plot.px(30), y: plot.py(MU + 7.6), above: true }),
+    where: () => atThumb(sliding),
   });
   draw();
   redrawOn(canvas, draw);

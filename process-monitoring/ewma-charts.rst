@@ -186,7 +186,7 @@ The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`wel
 	fig.show()
 
 .. interactive:: three-charts
-	:ask: Which chart signals the shift first? Try a small shift, and then a large one.
+	:ask: Which chart signals the shift first? Move the shift, and change its size.
 	:keep:
 
 	.. figure:: ../figures/monitoring/explain-EWMA.png

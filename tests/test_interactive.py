@@ -527,6 +527,7 @@ def test_three_charts_plot_and_signal_as_the_text_says(tmp_path_factory):
         up, down = max(0, up + (new - 20) - 1.5), max(0, down - (new - 20) - 1.5)
         ewma.append(value)
         cusum.append([up, down])
+        up, down = (0 if c > 15 else c for c in (up, down))  # starts again after a signal
     np.testing.assert_allclose(got["charts"]["ewma"], ewma)
     np.testing.assert_allclose(got["charts"]["cusum"], cusum, atol=1e-9)
     assert got["charts"]["half"] == pytest.approx(9 * np.sqrt(0.3 / 1.7))

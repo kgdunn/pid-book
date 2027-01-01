@@ -120,6 +120,19 @@ html[data-theme="dark"] .pid-interactive {
 	pointer-events: none;
 }
 
+/* On one line, for a place on the track of a slider. */
+.pid-tool .pid-tool__invite.line {
+	width: auto;
+	white-space: nowrap;
+}
+
+@container (max-width: 34rem) {  /* a phone has room for two lines at most beside the middle of a slider */
+	.pid-tool .pid-tool__invite.line {
+		width: 6.6rem;
+		white-space: normal;
+	}
+}
+
 .pid-tool .pid-tool__play {
 	position: absolute;
 	top: 0.8rem;
@@ -397,6 +410,22 @@ html[data-theme="dark"] .pid-interactive {
 	}
 }
 
+.pid-tool__key + .pid-tool__slider {
+	margin-top: 0.6rem;
+}
+
+/* A slider for a place on the horizontal axis of the plot: its thumb is always right above that place. The plot has
+   34px at its left and 10px at its right (scales in plot.js). */
+.pid-tool__slider.along {
+	margin-bottom: 0.25rem;
+	--accent: var(--third);
+}
+
+.pid-tool .pid-tool__slider.along input[type="range"] {
+	width: calc(100% - 44px + var(--thumb));
+	margin-left: calc(34px - var(--thumb) / 2);
+}
+
 /* The names of the places where a slider stops, each below its notch: the middle of the thumb, when it is there. */
 .pid-tool__slider.notched {
 	padding-right: 0.6rem;
@@ -546,7 +575,7 @@ html[data-theme="dark"] .pid-interactive {
 		--flat: 2.9;
 	}
 
-	.pid-tool__row .sum {  /* a line of its own, so that the page does not move as the numbers change */
+	.pid-tool .pid-tool__row .sum {  /* a line of its own, so that the page does not move as the numbers change */
 		flex-basis: 100%;
 		order: 1;
 	}

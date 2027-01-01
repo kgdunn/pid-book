@@ -1,15 +1,17 @@
-// Three charts of the same samples: Shewhart, EWMA and CUSUM. The mean shifts after sample 20, and each chart marks its
-// first signal. Above each chart stands how it uses the newest sample: Shewhart that sample alone, EWMA a part of it
-// and the rest of its own last value, and CUSUM the sum of all deviations beyond K. The mean of 20 and the sigma of 3
-// are those of the text; K is half a sigma and H five. One run is chance, so the average run lengths stand beside it.
+// Three charts of the same samples: Shewhart, EWMA and CUSUM. The reader sets when the mean shifts and by how much, and
+// each chart marks its first signal after that. The slider for the time of the shift lies along the axis of the charts,
+// and the line of the shift can be dragged on each of them. Above each chart stands how it uses the newest sample:
+// Shewhart that sample alone, EWMA a part of it and the rest of its own last value, and CUSUM the sum of all
+// deviations beyond K, which starts again at zero after a signal. The mean of 20 and the sigma of 3 are those of the text; K is half a sigma and H five.
+// One run is chance, so the average run lengths stand beside it.
 
-import { arrows, notches, slider, written } from "./parts.js";
-import { autoplay } from "./play.js";
+import { arrows, between, notches } from "./parts.js";
+import { atThumb, autoplay } from "./play.js";
 import { chart, runLength } from "./monitoring.js";
-import { clamp, normal, redrawOn, seeded } from "./plot.js";
+import { clamp, drag, normal, redrawOn, seeded } from "./plot.js";
 
 export const MU = 20, SD = 3, K = 0.5 * SD, H = 5 * SD;
-const START = 20, WINDOW = 70, MOST = 180, SHIFTS = [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3], LAMBDAS = [0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1];
+const COUNT = 100, WHEN = [5, 80], SIZES = Array.from({ length: 21 }, (_, i) => i / 20), LAMBDAS = [0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1];
 
 /** One sample, with one decimal, so that a reader can repeat what the tool prints. */
 const measured = (z) => Math.round(10 * (MU + SD * z)) / 10;
@@ -21,104 +23,131 @@ export function calculate(x, lambda) {
     e = lambda * v + (1 - lambda) * e;
     up = Math.max(0, up + (v - MU) - K); down = Math.max(0, down - (v - MU) - K);
     ewma.push(e); cusum.push([up, down]);
+    if (up > H) up = 0;  // as the text does after a signal
+    if (down > H) down = 0;
   }
   return { ewma, cusum, half: 3 * SD * Math.sqrt(lambda / (2 - lambda)) };
 }
 
 export default function (stage) {
-  const row = (key, name, ratio) => `<div class="pid-tool__row ${key}"><p><b>${name}</b> <span class="sum"></span><output></output></p>
-      <canvas class="${key}" ${key === "shewhart" ? 'data-main tabindex="0" role="application"' : 'role="img"'} style="aspect-ratio: var(--flat, ${ratio})" aria-label="${name}: a monitoring chart of the same samples.${key === "shewhart" ? " The arrow keys change the shift." : ""}"></canvas></div>`;
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      ${row("shewhart", "Shewhart", 5)}${row("ewma", "EWMA", 5)}${row("cusum", "CUSUM", 5)}</div>
+  const row = (key, name) => `<div class="pid-tool__row ${key}"><p><b>${name}</b> <span class="sum"></span><output></output></p>
+      <canvas class="${key}" ${key === "shewhart" ? 'data-main tabindex="0" role="application"' : 'role="img"'} style="aspect-ratio: var(--flat, 5)" aria-label="${name}: a monitoring chart of the same samples.${key === "shewhart" ? " The left and right arrow keys move the time of the shift, up and down change its size." : ""}"></canvas></div>`;
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+      <label class="pid-tool__slider along"><span>The mean shifts after sample</span><output for="three-when"></output>
+        <input type="range" id="three-when" min="0" max="${COUNT + 1}" step="any"></label>
+      ${row("shewhart", "Shewhart")}${row("ewma", "EWMA")}${row("cusum", "CUSUM")}</div>
+    <p class="pid-tool__key"><span class="plain">Green: the mean of the process, and when it shifts. Orange: outside the limits, which is a false alarm if it comes before the shift</span></p>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${notches("three-shift", "Shift of the mean", SHIFTS, 4)}
+        ${notches("three-shift", "Size of the shift", SIZES.map((v) => (v % 0.25 ? "" : v)), 15)}
         ${notches("three-lambda", "λ of the EWMA", LAMBDAS, 1)}
-        <div class="pid-tool__buttons"><button type="button" class="again">Run again</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons"><button type="button" class="again">New samples</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
         <table class="pid-tool__table"><caption>Samples until a signal, on average</caption>
           <thead><tr><th></th><th>after the shift</th><th>false alarm every</th></tr></thead>
           <tbody>${["Shewhart", "EWMA", "CUSUM"].map((v) => `<tr class="${v.toLowerCase()}"><th>${v}</th><td></td><td></td></tr>`).join("")}</tbody></table>
-        <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, C⁺ above zero and C⁻ below it, with K = 0.5σ and H = 5σ. Dotted line: the shift.</p>
+        <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, C⁺ above zero and C⁻ below it, with K = 0.5σ and H = 5σ. After a signal it starts again at zero.</p>
       </div>
     </div>`;
-  const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), [shifting, weighing] = ["#three-shift", "#three-lambda"].map(find), uniform = seeded(23);
-  let shift = 1, lambda = 0.1, noise = [], request = 0, last = 0, wait = 0, plot, signals = {}, known = "";
+  const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), uniform = seeded(119);  // its first run is close to the averages in the table
+  const [placing, sizing, weighing] = ["#three-when", "#three-shift", "#three-lambda"].map(find);
+  let when = 20, size = 0.75, lambda = 0.1, noise = [], request = 0, last = 0, wait = 0, plot, signals = {}, known = "";
 
-  const samples = () => noise.map((z, i) => measured(z + (i >= START ? shift : 0)));
-  const all = () => Object.values(signals).every((v) => v !== null) || noise.length >= START + MOST;
-  const outside = (x) => { const m = calculate(x, lambda); return { shewhart: x.map((v) => Math.abs(v - MU) > 3 * SD), ewma: m.ewma.map((v) => Math.abs(v - MU) > m.half), cusum: m.cusum.map(([a, b]) => a > H || b > H) }; };
-  function restart() {  // no chart signals before the shift, so that every signal comes after it
-    do noise = Array.from({ length: START }, () => normal(uniform)); while (Object.values(outside(samples())).some((out) => out.includes(true)));
+  const samples = () => noise.map((z, i) => measured(z + (i >= when ? size : 0)));
+  const outside = (x, m) => ({ shewhart: x.map((v) => Math.abs(v - MU) > 3 * SD), ewma: m.ewma.map((v) => Math.abs(v - MU) > m.half), cusum: m.cusum.map(([a, b]) => a > H || b > H) });
+  const over = () => noise.length >= COUNT || Object.values(signals).every((v) => v !== null);
+  /** New samples up to the shift, without a false alarm among them: the others follow one by one. */
+  function restart() {
+    let x;
+    do { noise = Array.from({ length: Math.round(when) }, () => normal(uniform)); x = samples(); } while (Object.values(outside(x, calculate(x, lambda))).some((out) => out.includes(true)));
     wait = 400;
   }
+  /** All samples at once, for a reader who moves the shift: the charts answer with the same samples. */
+  function fill() {
+    cancelAnimationFrame(request); request = 0;
+    while (noise.length < COUNT) noise.push(normal(uniform));
+  }
   function draw() {
-    const x = samples(), m = calculate(x, lambda), first = Math.max(1, x.length - WINDOW + 2), t = x.length, common = { first, count: WINDOW, shift: START + 0.5, radius: 2.6 };
-    const after = (out) => { const i = out.findIndex((v, k) => k >= START && v); return i < 0 ? null : i + 1 - START; };
-    signals = Object.fromEntries(Object.entries(outside(x)).map(([key, out]) => [key, after(out)]));
-    plot = chart(canvases[0], { ...common, values: x, y: [MU - 4.4 * SD, MU + 4.4 * SD], center: MU, limits: [MU - 3 * SD, MU + 3 * SD], yTicks: [11, 20, 29] });
-    const wide = 1.75 * m.half;
-    const second = chart(canvases[1], { ...common, values: m.ewma.map((v) => clamp(v, MU - wide, MU + wide)), y: [MU - wide, MU + wide], center: MU, limits: [MU - m.half, MU + m.half], yTicks: [MU - m.half, MU, MU + m.half].map((v) => [v, v.toFixed(1)]) });
-    const sums = [0, 1].map((k) => m.cusum.map((v) => (k ? -1 : 1) * Math.min(v[k], 1.75 * H) || 0));
-    const third = chart(canvases[2], { ...common, values: sums, y: [-1.75 * H, 1.75 * H], center: 0, limits: [-H, H], names: ["−H", "H"], yTicks: [-H, 0, H] });
+    const x = samples(), m = calculate(x, lambda), t = x.length, at = when + 0.5, by = size * SD;
+    signals = Object.fromEntries(Object.entries(outside(x, m)).map(([key, out]) => { const i = out.findIndex((v, k) => k >= when && v); return [key, i < 0 ? null : i + 1 - Math.round(when)]; }));
+    const common = { count: COUNT, every: 20, radius: clamp(canvases[0].clientWidth / 280, 1.3, 2.6) }, tall = Math.max(1.75 * m.half, 1.45 * SD);
+    plot = chart(canvases[0], { ...common, values: x, shift: { at, by }, y: [MU - 4.4 * SD, MU + 4.4 * SD], center: MU, limits: [MU - 3 * SD, MU + 3 * SD], yTicks: [11, 20, 29] });
+    const second = chart(canvases[1], { ...common, values: m.ewma, shift: { at, by }, y: [MU - tall, MU + tall], center: MU, limits: [MU - m.half, MU + m.half], yTicks: [MU - m.half, MU, MU + m.half].map((v) => [v, v.toFixed(1)]) });
+    const sums = [0, 1].map((k) => m.cusum.map((v) => (k ? -v[k] : v[k]) || 0));
+    const third = chart(canvases[2], { ...common, values: sums, shift: { at, by: null }, y: [-1.75 * H, 1.75 * H], center: 0, limits: [-H, H], names: ["−H", "H"], yTicks: [-H, 0, H] });
     for (const [p, key] of [[plot, "shewhart"], [second, "ewma"], [third, "cusum"]]) {
-      const at = signals[key] === null ? null : START + signals[key];
-      if (at !== null && at >= first) { const { ctx, c } = p; ctx.globalAlpha = 0.22; p.area([[at - 0.5, p.iy(p.h - 26)], [t + 0.5, p.iy(p.h - 26)], [t + 0.5, p.iy(10)], [at - 0.5, p.iy(10)]], c.ochre); ctx.globalAlpha = 1; }
-      const out = find(`.${key} output`);
-      out.textContent = signals[key] === null ? "no signal yet" : `signal after ${signals[key]}`;
-      out.classList.toggle("signal", signals[key] !== null);
+      const { ctx, c } = p, first = signals[key], [low, high] = [p.iy(p.h - 26), p.iy(10)], out = find(`.${key} output`);
+      if (first !== null) { ctx.globalAlpha = 0.18; p.area([[when + first - 0.5, low], [t + 0.5, low], [t + 0.5, high], [when + first - 0.5, high]], c.ochre); ctx.globalAlpha = 1; }
+      p.ring(at, key === "cusum" ? 0 : MU, getComputedStyle(stage).getPropertyValue("--third").trim(), 6);
+      out.textContent = first === null ? `no signal${t < COUNT ? " yet" : ""}` : size ? `signal after ${first}` : "false alarm";
+      out.classList.toggle("signal", first !== null);
     }
     // How each chart uses the newest sample, in the symbols of the text.
-    const v = x.at(-1).toFixed(1), rest = Number((1 - lambda).toFixed(2)), before = (t > 1 ? m.ewma[t - 2] : MU).toFixed(2), [up] = m.cusum[t - 1], [was] = t > 1 ? m.cusum[t - 2] : [0];
+    const v = x.at(-1).toFixed(1), rest = Number((1 - lambda).toFixed(2)), before = (t > 1 ? m.ewma[t - 2] : MU).toFixed(2), [up] = m.cusum[t - 1], was = t > 1 && m.cusum[t - 2][0] <= H ? m.cusum[t - 2][0] : 0;
     find(".shewhart .sum").textContent = `x = ${v}`;
     find(".ewma .sum").textContent = `${lambda} × ${v} + ${rest} × ${before} = ${(lambda * v + rest * before).toFixed(2)}`;
     find(".cusum .sum").textContent = `C⁺ = ${was.toFixed(1)} + (${v} − 20) − 1.5${up > 0 ? ` = ${up.toFixed(1)}` : " < 0, so 0"}`;
-    if (known !== `${shift} ${lambda}`) {  // the averages
-      known = `${shift} ${lambda}`;
+    placing.value = at;
+    placing.setAttribute("aria-valuetext", Math.round(when));
+    find('[for="three-when"]').textContent = Math.round(when);
+    if (known !== `${size} ${lambda}`) {  // the averages
+      known = `${size} ${lambda}`;
       const short = (a) => (a < 10 ? a.toFixed(1) : a.toFixed(0)), of = { shewhart: (d) => runLength.shewhart(d), ewma: (d) => runLength.ewma(d, lambda), cusum: (d) => runLength.cusum(d) };
-      const delays = Object.values(of).map((f) => f(shift)), best = Math.min(...delays);
+      const delays = Object.values(of).map((f) => f(size)), best = Math.min(...delays);
       Object.entries(of).forEach(([key, f], i) => {
         const [a, b] = stage.querySelectorAll(`tr.${key} td`);
-        a.textContent = shift ? short(delays[i]) : "–"; b.textContent = short(f(0));
-        a.classList.toggle("best", shift > 0 && delays[i] < 1.02 * best);
+        a.textContent = size ? short(delays[i]) : "–"; b.textContent = short(f(0));
+        a.classList.toggle("best", size > 0 && delays[i] < 1.03 * best);
       });
-      find('[for="three-shift"]').textContent = `${shift} σ`;
+      find('[for="three-shift"]').textContent = `${size} σ`;
       find('[for="three-lambda"]').textContent = lambda;
-      shifting.value = SHIFTS.indexOf(shift); weighing.value = LAMBDAS.indexOf(lambda);
+      sizing.value = SIZES.indexOf(size); weighing.value = LAMBDAS.indexOf(lambda);
     }
   }
-  function pass(ms, done) {  // five or six samples a second, far faster in a long run, and a rest when all three have signalled
+  function pass(ms, done) {  // some eight samples a second, and a rest when all three have signalled
     wait -= ms;
     while (wait <= 0) {
-      if (all()) { done(); return; }
+      if (over()) { done(); return; }
       noise.push(normal(uniform));
       draw();
-      wait += all() ? 2600 : noise.length > START + 50 ? 35 : 180;
+      wait += over() ? 2400 : noise.length > when + 40 ? 60 : 130;
     }
   }
   function go(stamp) {
     request = 0;
-    let over = false;
-    pass(Math.min(Math.max(stamp - last, 0), 50), () => (over = true));
+    let ended = false;
+    pass(Math.min(Math.max(stamp - last, 0), 50), () => (ended = true));
     last = stamp;
-    if (!over) request = requestAnimationFrame(go);
+    if (!ended) request = requestAnimationFrame(go);
   }
-  function start() { restart(); draw(); last = performance.now(); if (!request) request = requestAnimationFrame(go); }
 
-  shifting.addEventListener("input", () => { shift = SHIFTS[shifting.value]; start(); });
-  weighing.addEventListener("input", () => { lambda = LAMBDAS[weighing.value]; draw(); });  // the same samples, weighed in another way
-  find(".again").addEventListener("click", start);
-  arrows(canvases[0], (dx, dy) => { shift = SHIFTS[clamp(SHIFTS.indexOf(shift) + dx + dy, 0, SHIFTS.length - 1)]; start(); });
-  restart();
-  const plan = [1, 0.5, 3];
-  let item = 0;
-  autoplay(stage, {
-    begin() { cancelAnimationFrame(request); request = 0; restart(); wait = 0; draw(); },
+  const shift = (k, d) => { when = clamp(Math.round(k), ...WHEN); size = d; fill(); draw(); };
+  placing.addEventListener("input", () => shift(placing.value - 0.5, size));
+  sizing.addEventListener("input", () => shift(when, SIZES[sizing.value]));
+  weighing.addEventListener("input", () => { lambda = LAMBDAS[weighing.value]; draw(); });
+  find(".again").addEventListener("click", () => { cancelAnimationFrame(request); restart(); draw(); last = performance.now(); request = requestAnimationFrame(go); });
+  arrows(canvases[0], (dx, dy) => shift(when + dx, SIZES[clamp(SIZES.indexOf(size) + dy, 0, SIZES.length - 1)]));
+  for (const canvas of canvases) drag(canvas, {
+    grab: (x) => (Math.abs(x - plot.px(when + 0.5)) < 22 ? "shift" : null),
+    move: (_, x) => { play.stop(); shift(plot.ix(x) - 0.5, size); },
+  });
+
+  // By itself: a run, and then the shift moves to its next place, with the same samples, where a new run begins.
+  const plan = [[20, 0.75], [62, 1], [10, 0.5]];  // on a phone the invitation has no room beside the middle of the slider
+  let item = 0, from = null, moved = 0;
+  const play = autoplay(stage, {
+    begin() { cancelAnimationFrame(request); request = 0; from = null; restart(); wait = 0; draw(); },
     step(ms) {
-      pass(ms, () => { item = (item + 1) % plan.length; shift = plan[item]; restart(); draw(); });
-      return { x: plot.px(Math.min(noise.length + 1, WINDOW)), y: plot.py(MU + 3 * SD) + canvases[0].offsetTop, above: false };
+      if (from) {
+        const t = Math.min((moved += ms) / 1400, 1), [k, d] = between(from, plan[item], t);
+        [when, size] = [t < 1 ? k : Math.round(k), Math.round(20 * d) / 20];
+        if (t === 1) { from = null; restart(); }
+        draw();
+      } else pass(ms, () => { item = (item + 1) % plan.length; [from, moved] = [[when, size], 0]; });
+      return atThumb(placing);
     },
+    end() { from = null; when = Math.round(when); fill(); requestAnimationFrame(draw); },  // later: the slider that the reader moved is read first
   });
   draw();
   canvases.forEach((c) => redrawOn(c, draw));

@@ -46,7 +46,8 @@ export const runLength = {
   },
 };
 
-/** A monitoring chart: one or more series of `values` from sample `first` on, the center and limits, and where the process shifted. */
+/** A monitoring chart: one or more series of `values` from sample `first` on, the center and limits. `shift` is where
+    the mean of the process shifts, and by how much (null where the chart does not plot that mean): a green step. */
 export function chart(canvas, { values, first = 1, count, y, center, limits: [low, high], yTicks, xLabel = "", yLabel = "", shift = null, room = 0, radius = 3.5, faint = null, every = 10, names = ["LCL", "UCL"] }) {
   const x = [first - 1, first + count + room], ticks = [];
   for (let v = Math.ceil(first / every) * every; v <= first + count - 1; v += every) ticks.push(v);
@@ -54,10 +55,14 @@ export function chart(canvas, { values, first = 1, count, y, center, limits: [lo
   ctx.globalAlpha = 0.13; plot.area([[x[0], low], [end, low], [end, high], [x[0], high]], c.accent); ctx.globalAlpha = 1;
   for (const v of [low, high]) plot.line([[x[0], v], [end, v]], c.fg, 1.25, [6, 4]);
   plot.line([[x[0], center], [end, center]], c.muted, 1);
-  if (shift !== null && shift > x[0]) plot.line([[shift, y[0]], [shift, y[1]]], c.muted, 1.5, [2, 4]);
   ctx.save();
   ctx.beginPath(); ctx.rect(px(x[0]), py(y[1]), px(x[1]) - px(x[0]), py(y[0]) - py(y[1])); ctx.clip();
   if (faint) plot.line(faint, c.muted, 1);
+  if (shift) {
+    const { at, by } = shift, green = getComputedStyle(canvas).getPropertyValue("--third").trim();
+    plot.line([[at, y[0]], [at, y[1]]], green, 1.5, [2, 4]);
+    if (by !== null) plot.line([[x[0], center], [Math.max(at, x[0]), center], [Math.max(at, x[0]), center + by], [end, center + by]], green, 2.25);
+  }
   const several = Array.isArray(values[0]);
   for (const one of several ? values : [values]) {
     const seen = one.map((v, i) => [i + 1, v]).filter(([i]) => i >= first);

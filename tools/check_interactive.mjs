@@ -294,21 +294,35 @@ const TOOLS = {
   },
 
   async "three-charts"(at) {
-    const { page, tool, check } = at, { same, text } = says(at), averages = () => tool.locator("tbody td").allTextContents();
+    const { page, tool, check } = at, { same, text } = says(at), averages = () => tool.locator("tbody td").allTextContents(), when = () => text('[for="three-when"]');
+    const signals = () => tool.locator(".pid-tool__row output").allTextContents(), chart = tool.locator("canvas.cusum");
     await slide(tool, "three-lambda", 1);
-    for (const [place, want, best] of [[4, ["44", "370", "11", "842", "10", "465"], 2], [7, ["2.0", "370", "3.0", "842", "2.6", "465"], 0]]) {
+    for (const [place, want] of [[20, ["44", "370", "11", "842", "10", "465"]], [10, ["155", "370", "37", "842", "38", "465"]]]) {
       await slide(tool, "three-shift", place);
-      same(await averages(), want, `the averages at place ${place} of the shift`);
-      check((await tool.locator("tbody tr").nth(best).locator(".best").count()) === 1, `the shortest delay at place ${place} is not marked`);
+      same(await averages(), want, `the averages at a shift of ${place / 20} σ`);
+      check((await tool.locator("tr.cusum .best").count()) === 1 && !(await tool.locator("tr.shewhart .best").count()), `the shortest delay at ${place / 20} σ is not marked`);
     }
-    await page.waitForFunction((t) => t.querySelectorAll("output.signal").length === 3, await tool.elementHandle(), { timeout: 20000 });
+    check(!(await signals()).some((s) => s.includes("yet")), `samples are still missing after the reader changed the shift: ${await signals()}`);
+    // The slider for the time of the shift lies along the axis of the charts, and the line itself can be dragged on each.
+    await slide(tool, "three-when", 60.5);
+    same(await when(), "60", "the time of the shift");
+    const { width } = await chart.boundingBox(), px = (k) => 34 + ((k + 0.5) / 101) * (width - 44);
+    const off = await tool.locator("#three-when").evaluate((e) => { const own = e.getBoundingClientRect(), plot = e.closest(".pid-tool").querySelector("canvas.cusum").getBoundingClientRect(); return own.left - plot.left + 10 + (e.value / e.max) * (own.width - 20); });
+    check(Math.abs(off - px(60)) < 1, `the thumb is ${(off - px(60)).toFixed(1)} px beside the line of the shift`);
+    await chart.dragTo(chart, { sourcePosition: { x: px(60), y: 30 }, targetPosition: { x: px(35), y: 40 } });
+    same(await when(), "35", "the line of the shift, dragged on the CUSUM chart");
+    await tool.locator("canvas.shewhart").press("ArrowRight");
+    same(await when(), "36", "the time of the shift, after an arrow key");
     // Repeat the calculations of the newest sample from the numbers on the screen.
     const numbers = async (key) => (await text(`.${key} .sum`)).replace("C⁺", "").match(/[\d.]+/g).map(Number), [weight, x, rest, last, estimate] = await numbers("ewma");
     same((weight * x + rest * last).toFixed(2), estimate.toFixed(2), "the EWMA's printed sum");
     const [was, again, , , now = 0] = await numbers("cusum");
     same([again, Math.max(0, was + x - 20 - 1.5).toFixed(1)], [x, now.toFixed(1)], "the CUSUM's printed sum");
     await slide(tool, "three-lambda", 7);  // the same samples: with lambda = 1 the EWMA is the Shewhart chart
-    same([await text(".ewma output"), (await averages()).slice(2, 4)], [await text(".shewhart output"), (await averages()).slice(0, 2)], "λ = 1");
+    same([(await signals())[1], (await averages()).slice(2, 4)], [(await signals())[0], (await averages()).slice(0, 2)], "λ = 1");
+    await tool.locator(".again").click();
+    check((await signals()).every((s) => s.endsWith("yet")), `new samples begin with a signal: ${await signals()}`);
+    await page.waitForFunction((t) => ![...t.querySelectorAll(".pid-tool__row output")].some((o) => o.textContent.includes("yet")), await tool.elementHandle(), { timeout: 20000 });
   },
 
   async autocorrelation(at) {
