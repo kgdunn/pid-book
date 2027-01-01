@@ -54,13 +54,10 @@
 
 	Enhance the support on the other correlated illustration. Show numerically how small changes in highly correlated X's can lead to a rotated plane (and illustrate it: add the slope coefficient to the illustration)
 
-	.. TODO: contribution plot here: add text
-
 	Mark points, in black, in pastry example which are used in the notes (e.g. 33, 36, 44)
 	.. TODO lagging picture here
 	.. PLOTS OF T2 with limit; plots of an ellipse.
 	Re-export the competitor model
-	SPE section: show contribution plot to SPE
 
 	Image unfolding
 
