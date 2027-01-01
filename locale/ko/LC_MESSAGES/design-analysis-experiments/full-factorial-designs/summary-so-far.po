@@ -15,7 +15,7 @@ msgstr "지금까지의 요약"
 msgid ""
 "The factorial experimental design is intentionally constructed so that each factor is independent "
 "of the others. There are :math:`2^k` experiments for :math:`k` factors."
-msgstr "요인 설계는 각 요인이 다른 요인과 독립이 되도록 의도적으로 구성됩니다. 요인이 :math:`k`\\ 개이면 실험은 :math:`2^k`\\ 개입니다."
+msgstr "요인 설계는 각 요인이 다른 요인과 독립이 되도록 의도적으로 구성됩니다. 요인이 :math:`k`\\ 개이면 실험은 :math:`2^k`\\ 회입니다."
 
 #: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
 msgid ""
