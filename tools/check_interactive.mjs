@@ -573,6 +573,31 @@ const jobs = found.flatMap((where) => [
       await page.mouse.up();
     }
   }),
+  // So does a finger that lands beside the thumb, on the track or on the name: the page stays where it is. A swipe up
+  // that begins on a slider scrolls the page, and leaves the slider alone. An iPad moves a slider only for a finger right
+  // on its thumb: without pointer events Chromium gives no help of its own either.
+  () => open(where, { hasTouch: true, isMobile: true, viewport: { width: 820, height: 900 } }, async (at) => {
+    const { page, tool, check } = at;
+    await arrive(at);
+    await page.addStyleTag({ content: ".pid-tool input[type=range] { pointer-events: none }" });
+    for (const slider of await tool.locator("input[type=range]").all()) {
+      await slider.scrollIntoViewIfNeeded();
+      const { id, was } = await slider.evaluate((s) => ({ id: s.id, was: (s.value - s.min) / (s.max - s.min) })), start = was > 0.5 ? 0.2 : 0.8, { x, y, width, height } = await slider.boundingBox();
+      const place = (part, up = 0) => ({ x: x + 10 + part * (width - 20), y: y + height / 2 - up }), value = () => slider.evaluate((s) => (s.value - s.min) / (s.max - s.min)), sideways = () => page.evaluate(() => [scrollX, visualViewport.offsetLeft].join());
+      for (const [up, end] of [[0, 0.45], [height, 0.6]]) {  // on the track, and above it
+        const before = await sideways();
+        await swipe(page, Array.from({ length: 9 }, (_, k) => place(start + ((end - start) * k) / 8, up)));
+        const now = await value(), step = await slider.evaluate((s) => (s.step === "any" ? 1 : Number(s.step)) / (s.max - s.min));
+        check(Math.abs(now - end) < Math.max(0.03, 0.55 * step), `#${id}: a finger that lands ${up ? "above the track" : "beside the thumb"} leaves the thumb at ${now.toFixed(2)}, not ${end}`);
+        check((await sideways()) === before, `#${id}: the page moves sideways with the finger`);
+      }
+      const from = await scrolled(page), held = await value(), far = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+      await swipe(page, Array.from({ length: 9 }, (_, k) => place(0.7 + k / 400, 12 * k)));
+      check(far < 60 || (await scrolled(page)) > from + 20, `#${id}: a swipe up that begins on the slider does not scroll the page`);
+      check((await value()) === held, `#${id}: a swipe up moves the thumb`);
+      await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), from);
+    }
+  }),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
   () => open(where, { offline: "tool" }, async ({ page, box, tool, check }) => {
     await box.scrollIntoViewIfNeeded();

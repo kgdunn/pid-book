@@ -12,12 +12,42 @@
 //   with the class pid-tool__invite. It is shown while the tool plays, and travels with what moves.
 
 import { between } from "./parts.js";
+import { clamp } from "./plot.js";
 
 const LONGEST = 50;  // ms: after a pause of the page, the play goes on from where it was
 const APART = 12, ASIDE = 4;  // px: between the invitation and the point, and how far it reaches past it
 const FADE = 140;  // ms
 
+/** A finger that lands anywhere on a slider, its name or its notches takes the thumb along. Left to itself, a tablet
+ *  moves the thumb only if the finger lands right on it, and drags the page otherwise. A swipe up or down still scrolls. */
+function hold(slider) {
+  let down = null, ours;  // where the finger landed, and whether its drag is the slider's, judged once
+  const set = (value) => { const was = slider.value; slider.value = value; if (slider.value !== was) slider.dispatchEvent(new Event("input", { bubbles: true })); };
+  const to = (x) => {
+    const own = slider.getBoundingClientRect(), half = 0.625 * parseFloat(getComputedStyle(document.documentElement).fontSize);  // half a thumb
+    set(Number(slider.min) + clamp((x - own.left - half) / (own.width - 2 * half), 0, 1) * (slider.max - slider.min));
+  };
+  const back = () => { if (down && !ours) set(down.value); down = null; };  // it was a swipe of the page, and some browsers have moved the thumb already
+  const row = slider.closest("label");
+  row.addEventListener("touchstart", ({ touches }) => { down = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY, value: slider.value } : null; ours = undefined; }, { passive: true });
+  row.addEventListener("touchmove", (event) => {
+    const [finger] = event.touches;
+    if (!down || event.touches.length > 1) return;
+    ours ??= Math.abs(finger.clientY - down.y) < 2 * Math.abs(finger.clientX - down.x);
+    if (!ours) return back();
+    if (event.cancelable) event.preventDefault();
+    to(finger.clientX);
+  }, { passive: false });
+  row.addEventListener("touchcancel", back);
+  row.addEventListener("touchend", () => {  // a tap on the track
+    const { top, bottom } = slider.getBoundingClientRect();
+    if (down && ours === undefined && down.y >= top && down.y <= bottom) to(down.x);
+    down = null;
+  });
+}
+
 export function autoplay(stage, { begin, step, end = () => {} }) {
+  stage.querySelectorAll("input[type=range]").forEach(hold);
   const button = stage.querySelector(".pid-tool__play"), invite = stage.querySelector(".pid-tool__invite");
   const spoken = stage.querySelector("[aria-live]");
   let playing = false, visible = false, last = 0, request = 0, side = null, shown = 0;

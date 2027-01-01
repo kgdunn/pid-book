@@ -71,7 +71,7 @@ export function frame(canvas, { x, y, xTicks = [], yTicks = [], xLabel = "", yLa
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  ctx.font = "12px system-ui, sans-serif";
+  ctx.font = getComputedStyle(canvas).getPropertyValue("--axis-font").trim() || "12px system-ui, sans-serif";  // a style sheet can set it
   ctx.fillStyle = c.muted; ctx.strokeStyle = c.line; ctx.lineWidth = 1;
   for (const [v, label = v] of xTicks.map((tick) => [tick].flat())) {
     ctx.beginPath(); ctx.moveTo(px(v), py(y[0])); ctx.lineTo(px(v), py(y[1])); ctx.stroke();
@@ -79,7 +79,7 @@ export function frame(canvas, { x, y, xTicks = [], yTicks = [], xLabel = "", yLa
   }
   for (const [v, label = v] of yTicks.map((tick) => [tick].flat())) {
     ctx.beginPath(); ctx.moveTo(px(x[0]), py(v)); ctx.lineTo(px(x[1]), py(v)); ctx.stroke();
-    ctx.textAlign = "right"; ctx.fillText(label, pad.left - 6, py(v) + 4);
+    ctx.textAlign = "right"; ctx.fillText(label, Math.max(pad.left - 6, ctx.measureText(label).width), py(v) + 4);  // a long number keeps its first digit
   }
   ctx.textAlign = "right"; ctx.fillText(xLabel, w - pad.right - 4, h - pad.bottom - 6);
   ctx.textAlign = "left"; ctx.fillText(yLabel, pad.left + 6, pad.top + 12);

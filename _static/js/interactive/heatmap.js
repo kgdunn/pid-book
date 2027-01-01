@@ -67,12 +67,12 @@ export default function (stage) {
       ctx.fillStyle = colour(correlation(i, j));
       ctx.fillRect(x, y, edge(left + (p[j] + 1) * cell) - x - gap, edge((p[i] + 1) * cell) - y - gap);
     }
-    ctx.font = "bold 10px system-ui, sans-serif";
+    ctx.font = "800 10px system-ui, sans-serif";
     const size = Math.min((10 * (left - 6)) / Math.max(...NAMES.map((name) => ctx.measureText(name).width)), cell * 0.95);
     ctx.textAlign = "right"; ctx.textBaseline = "middle";
     for (const i of every) {
       const own = pair.includes(i);
-      ctx.font = `${own ? "bold " : ""}${size}px system-ui, sans-serif`;
+      ctx.font = `${own ? 800 : 600} ${size}px system-ui, sans-serif`;
       ctx.fillStyle = token(own ? "fg" : "muted");
       ctx.fillText(NAMES[i], left - 4, (p[i] + 0.5) * cell);
     }
@@ -81,14 +81,18 @@ export default function (stage) {
     if (now - started < MOVE + SPREAD || now - moved < 600) request ||= requestAnimationFrame((time) => { request = 0; draw(time); });
   }
   function show() {  // the raw data of the pair, and the words
-    const [i, j] = pair, r = correlation(i, j), plot = frame(scatter, { x: [-14, 269], y: [-14, 269], xTicks: [[0, ENDS[j][0]], [255, ENDS[j][1]]], yTicks: [[0, ENDS[i][0]], [255, ENDS[i][1]]] }), { ctx } = plot;
+    const [i, j] = pair, r = correlation(i, j), plot = frame(scatter, { x: [-14, 269], y: [-14, 269], xTicks: [[0, ""], [255, ""]], yTicks: [[0, ""], [255, ""]] }), { ctx } = plot;
     ctx.globalAlpha = 0.55;
     data[j].forEach((x, k) => plot.dot(x, data[i][k], plot.c.accent, 2.6));
     ctx.globalAlpha = 1;
-    plot.text(127, -14, NAMES[j], plot.c.fg, "center", [0, 18]);  // between the two ends of its axis
-    ctx.save();
-    ctx.translate(22, plot.py(127)); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center"; ctx.fillText(NAMES[i], 0, 0);
-    ctx.restore();
+    const axis = (k, length) => {  // along an axis: its two ends, and the name between them
+      ctx.fillStyle = plot.c.fg;
+      for (const [words, at, align, font] of [[ENDS[k][0], 0, "left", "600 14px"], [NAMES[k], length / 2, "center", "bold 16px"], [ENDS[k][1], length, "right", "600 14px"]]) {
+        ctx.font = `${font} system-ui, sans-serif`; ctx.textAlign = align; ctx.fillText(words, at, 0);
+      }
+    };
+    ctx.save(); ctx.translate(plot.px(0), plot.h - 7); axis(j, plot.px(255) - plot.px(0)); ctx.restore();
+    ctx.save(); ctx.translate(24, plot.py(0)); ctx.rotate(-Math.PI / 2); axis(i, plot.py(0) - plot.py(255)); ctx.restore();
     find("output.r").textContent = written(r, 3);
     find(".names").textContent = i === j ? `${NAMES[i]} with itself` : `${NAMES[i]} (up) and ${NAMES[j]} (across)`;
     find(".says").textContent = ORDERS[order][2] + (touch && taken ? " To scroll the page, swipe beside the map." : "");

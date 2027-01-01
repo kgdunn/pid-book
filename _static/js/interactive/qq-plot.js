@@ -92,7 +92,7 @@ export default function (stage) {
   for (const b of stage.querySelectorAll("[data-sample]")) b.addEventListener("click", () => pick(b.dataset.sample));
   sliding.addEventListener("input", () => { at = Number(sliding.value) - 1; draw(); });
   find(".reveal").addEventListener("click", () => { open = true; draw(); });
-  arrows(canvas, (dx, dy) => { at = clamp(at + dx + dy, 0, made[name].n - 1); draw(); });
+  arrows(canvas, (dx, dy) => { const { n } = made[name]; at = (at + dx + dy + n) % n; draw(); });  // after the last point comes the first
   const order = Object.keys(data);
   autoplay(stage, {
     begin: () => (time = 1e9),

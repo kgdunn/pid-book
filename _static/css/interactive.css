@@ -15,6 +15,7 @@
 	--third: #009e73;
 	--mean: #c2188a;  /* the mean of a process: distinct from the blue of its samples and the orange of a signal */
 	--thumb: 1.25rem;  /* of a slider */
+	--axis-font: 600 13px system-ui, sans-serif;  /* the numbers and names on the charts: frame() in plot.js */
 	--box: #f6b27a40;  /* an error drawn as a square */
 	--box-edge: #e89a5b;
 	margin: 1.5rem 0;
@@ -337,6 +338,7 @@ html[data-theme="dark"] .pid-interactive {
 }
 
 .pid-tool__slider {
+	touch-action: pan-y pinch-zoom;  /* a drag to the side is the slider's: hold() in play.js */
 	display: grid;
 	grid-template-columns: 1fr auto;
 	gap: 0 0.75rem;
