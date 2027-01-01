@@ -1,5 +1,5 @@
 {
- "least-squares-modelling/covariance-and-correlation.rst 21ff8bc0bd81": {
+ "least-squares-modelling/covariance-and-correlation.rst 59d2df27d3d7": {
   "starts": "import numpy as np",
   "output": [
    "Covariance of temperature and pressure is = 7533.33",
@@ -7,7 +7,7 @@
    "while the variance = 1320.0"
   ]
  },
- "least-squares-modelling/covariance-and-correlation.rst 7c5c35d3819d": {
+ "least-squares-modelling/covariance-and-correlation.rst 3b4c6ee93bed": {
   "starts": "# How each variable correlates with the outcome",
   "output": [
    "Temp5 -0.909",
@@ -33,7 +33,7 @@
    "Name: VapourPressure, dtype: float64"
   ]
  },
- "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst 17ba602c81f8": {
+ "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst 3056c41a1d6f": {
   "starts": "import numpy as np",
   "output": [
    "Dep. Variable: y R-squared: 0.667",
@@ -55,7 +55,7 @@
    "Given a new x value of 5.5 the predicted y = 5.751"
   ]
  },
- "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst 1bb9ba8b672e": {
+ "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst a8f20abdb851": {
   "starts": "from process_improve.regression import OLS",
   "output": [
    "Intercept = -126.82, slope = 75.34",
@@ -71,14 +71,14 @@
    "F-statistic: 526.9 on 1 and 148 DF, p-value: 1.276e-50"
   ]
  },
- "least-squares-modelling/least-squares-model-analysis.rst 7dc07ee64251": {
+ "least-squares-modelling/least-squares-model-analysis.rst 32855c87e758": {
   "starts": "import numpy as np",
   "output": [
    "0.6665 0.6665",
    "0.6665"
   ]
  },
- "least-squares-modelling/least-squares-model-analysis.rst 07713b3ec2c9": {
+ "least-squares-modelling/least-squares-model-analysis.rst 5aafc8ae6177": {
   "starts": "import numpy as np",
   "output": [
    "Dep. Variable: y R-squared: 0.667",
@@ -100,7 +100,7 @@
    "Standard error SE = 1.237"
   ]
  },
- "least-squares-modelling/least-squares-model-analysis.rst 1df944606d47": {
+ "least-squares-modelling/least-squares-model-analysis.rst 76fbfd2b13d8": {
   "starts": "import numpy as np",
   "output": [
    "Dep. Variable: y R-squared: 0.667",
@@ -122,13 +122,13 @@
    "Standard error = 1.236603322726321"
   ]
  },
- "least-squares-modelling/least-squares-model-analysis.rst e2aa91ebdf8a": {
+ "least-squares-modelling/least-squares-model-analysis.rst b9fe62d1faa4": {
   "starts": "# Predictions and residuals on the building data:",
   "output": [
    "Average absolute error = 2.002, std. dev. of residuals = 2.919"
   ]
  },
- "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst 0d7932fc5848": {
+ "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst d45e1416880e": {
   "starts": "from process_improve.regression import OLS",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -144,7 +144,7 @@
    "[-140.75814018 -112.87678894] [[68.85371811 81.82591885]]"
   ]
  },
- "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst 4ea43c36584d": {
+ "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst ccdf914009f3": {
   "starts": "blender.head()",
   "output": [
    "RangeIndex: 18 entries, 0 to 17",
@@ -158,19 +158,19 @@
    "memory usage: 852.0 bytes"
   ]
  },
- "least-squares-modelling/multiple-linear-regression.rst 6ccaa817d4e6": {
+ "least-squares-modelling/multiple-linear-regression.rst 653bf7547242": {
   "starts": "import pandas as pd",
   "output": [
    "MLR building-data average absolute error = 0.958"
   ]
  },
- "least-squares-modelling/multiple-linear-regression.rst 1944ead79123": {
+ "least-squares-modelling/multiple-linear-regression.rst eb93784b5bc2": {
   "starts": "import numpy as np",
   "output": [
    "0.781 0.938"
   ]
  },
- "least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst ef311763faed": {
+ "least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst a1db5b54c03c": {
   "starts": "import numpy as np",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -185,7 +185,7 @@
    "F-statistic: 17.99 on 1 and 9 DF, p-value: 0.00217"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 6aa8041a6ada": {
+ "least-squares-modelling/least-squares-exercises.rst 49f1dac420c1": {
   "starts": "import pandas as pd",
   "output": [
    "Dep. Variable: y R-squared: 0.810",
@@ -239,7 +239,7 @@
    "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified."
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 27c0cc7425a8": {
+ "least-squares-modelling/least-squares-exercises.rst 5d75b8de252a": {
   "starts": "# Prediction intervals at three new temperatures.",
   "output": [
    "T = 430: 53.49, 95% PI 47.50 to 59.47",
@@ -247,7 +247,7 @@
    "T = 520: 23.67, 95% PI 17.72 to 29.62"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 62676aae5b9d": {
+ "least-squares-modelling/least-squares-exercises.rst 6a9c9f3d7980": {
   "starts": "# `tower` is from the prediction interval solution.",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -260,21 +260,21 @@
    "F-statistic: 1171 on 1 and 251 DF, p-value: 1.671e-96"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 94e60337e809": {
+ "least-squares-modelling/least-squares-exercises.rst 9e30ee7397ef": {
   "starts": "# How far apart must samples be before they stop being correlated?",
   "output": [
    "raw: lag-1 autocorrelation 0.404",
    "every 5th value: lag-1 autocorrelation 0.009"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst faf0a76005d7": {
+ "least-squares-modelling/least-squares-exercises.rst a62da4549199": {
   "starts": "import pandas as pd",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
    "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 7256184f9c86": {
+ "least-squares-modelling/least-squares-exercises.rst b05973997e45": {
   "starts": "import pandas as pd",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -282,7 +282,7 @@
    "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 84c2aee038e3": {
+ "least-squares-modelling/least-squares-exercises.rst 63f7de57cb47": {
   "starts": "# Least squares by hand, and with a library, on the distillation data.",
   "output": [
    "VapourPressure = 196.0 -0.3313 TempC2",
@@ -292,7 +292,7 @@
    "TSS = 11794, RSS = 2243, R2 = 0.810"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 44c183558501": {
+ "least-squares-modelling/least-squares-exercises.rst 8f91f5e65c7e": {
   "starts": "import plotly.express as px",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -318,7 +318,7 @@
    "F-statistic: 17.52 on 1 and 12 DF, p-value: 0.001265"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 5081bcac9fde": {
+ "least-squares-modelling/least-squares-exercises.rst 96720bf7add9": {
   "starts": "import numpy as np",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -330,21 +330,21 @@
    "F-statistic: 90.16 on 1 and 294 DF, p-value: 7.968e-19"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst edf34906c36b": {
+ "least-squares-modelling/least-squares-exercises.rst a763e2905052": {
   "starts": "\"\"\"Thermocouple calibration: temperature against voltage, by least squares.",
   "output": [
    "Temperature = 278.6 + 135.3 x voltage",
    "R2 = 0.9963, standard error = 3.9 K"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst be40b5fe7208": {
+ "least-squares-modelling/least-squares-exercises.rst 53455e726367": {
   "starts": "import pandas as pd",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
    "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst c4f0e668cb49": {
+ "least-squares-modelling/least-squares-exercises.rst e84ac185142c": {
   "starts": "# Correlation among the cheese predictors, and what it does to a model.",
   "output": [
    "Acetic H2S Lactic Taste",
@@ -357,7 +357,7 @@
    "Taste = -28.85 + 0.31 + 3.92 + 19.67"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 69b58d2a2c5e": {
+ "least-squares-modelling/least-squares-exercises.rst 84231d163e2c": {
   "starts": "import pandas as pd",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -377,7 +377,7 @@
    "F-statistic: 43.59 on 1 and 28 DF, p-value: 3.677e-07"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 4e002510c5b6": {
+ "least-squares-modelling/least-squares-exercises.rst 105cb681eccd": {
   "starts": "import numpy as np",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -389,7 +389,7 @@
    "F-statistic: 21.52 on 3 and 10 DF, p-value: 0.0001108"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst c882017c2750": {
+ "least-squares-modelling/least-squares-exercises.rst 23bfcd356c6d": {
   "starts": "import numpy as np",
   "output": [
    "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
@@ -402,7 +402,7 @@
    "F-statistic: 50.5 on 1 and 52 DF, p-value: 3.351e-09"
   ]
  },
- "least-squares-modelling/least-squares-exercises.rst 52612c94ce39": {
+ "least-squares-modelling/least-squares-exercises.rst ee9b6b95093d": {
   "starts": "from plotly.subplots import make_subplots",
   "output": [
    "dtype: float64",

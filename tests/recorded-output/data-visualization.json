@@ -1,5 +1,5 @@
 {
- "data-visualization/box-plots.rst b59588cbc416": {
+ "data-visualization/box-plots.rst f17ac8cd056c": {
   "starts": "import pandas as pd",
   "output": [
    "0 1761 1739 1758 1677 1684 1692",
@@ -14,7 +14,7 @@
    "99 1751 1736 1752 1692 1670 1671"
   ]
  },
- "data-visualization/data-visualization-exercises.rst 4b6d6307d4e9": {
+ "data-visualization/data-visualization-exercises.rst a40188a38e0b": {
   "starts": "import pandas as pd",
   "output": [
    "count 144.000000 144.000000 144.00000 144.000000",
@@ -27,7 +27,7 @@
    "max 298.100000 299.000000 297.60000 298.200000"
   ]
  },
- "data-visualization/data-visualization-exercises.rst e6a99705915d": {
+ "data-visualization/data-visualization-exercises.rst 981e9d14ef1e": {
   "starts": "import pandas as pd",
   "output": [
    "Pos1 Pos2 ... Pos5 Pos6",

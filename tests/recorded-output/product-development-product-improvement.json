@@ -1,31 +1,31 @@
 {
- "product-development-product-improvement/multivariate-process-monitoring.rst 092e07943e4c": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst 2e7cb1dc8b01": {
   "starts": "import numpy as np",
   "output": [
    "phase1 shape: (1000, 5) phase2 shape: (1443, 5)"
   ]
  },
- "product-development-product-improvement/multivariate-process-monitoring.rst 8acd0eb14535": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst 2670a999ea14": {
   "starts": "from math import gamma, sqrt",
   "output": [
    "Pulp level Shewhart: target=30.12 LCL=27.40 UCL=32.83",
    "first phase-2 alarm at subgroup index 2"
   ]
  },
- "product-development-product-improvement/multivariate-process-monitoring.rst 2fae9bbb135d": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst 38235ed9f7bc": {
   "starts": "def subgroup_means(df, n_sub):",
   "output": [
    "phase 1 subgroups: (125, 5) phase 2 subgroups: (180, 5)"
   ]
  },
- "product-development-product-improvement/multivariate-process-monitoring.rst 2d3d489f6200": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst 36750abb1b91": {
   "starts": "scaler = MCUVScaler().fit(p1_sub)",
   "output": [
    "R^2 cumulative (2 components): [0.36335101 0.65842102]",
    "R^2 cumulative (3 components): [0.36335101 0.65842102 0.80505782]"
   ]
  },
- "product-development-product-improvement/multivariate-process-monitoring.rst b8440f3e246e": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst e6a49c8412ec": {
   "starts": "result = model.diagnose(scaler.transform(p2_sub))",
   "output": [
    "95% T^2 limit: 6.24",
@@ -34,7 +34,7 @@
    "first SPE alarm at phase-2 subgroup 0"
   ]
  },
- "product-development-product-improvement/batch-case-study-fmc.rst 299c642f8010": {
+ "product-development-product-improvement/batch-case-study-fmc.rst 9baca981f080": {
   "starts": "# missing cells pass through; PCA switches to NIPALS",
   "output": [
    "1 2",
@@ -43,7 +43,7 @@
    "high solvent 1.25 0.20 2.20 6 1.52 0.66 2.08 6"
   ]
  },
- "product-development-product-improvement/batch-case-study-fmc.rst 6040f832e626": {
+ "product-development-product-improvement/batch-case-study-fmc.rst b4fb4b75e992": {
   "starts": "def block_r2(model):",
   "output": [
    "t1 t2 t1 t2 t1 t2 t1 t2",
@@ -56,7 +56,7 @@
    "Batch multiblock PLS 6.5 16.9 20.0 10.5 12.4 13.4 36.9 10.2"
   ]
  },
- "product-development-product-improvement/mixed-level-profile-case-study.rst 35bddf20dd06": {
+ "product-development-product-improvement/mixed-level-profile-case-study.rst aa71d81ac581": {
   "starts": "from process_improve.experiments import analyze_experiment",
   "output": [
    "0 C(compound, Sum) 5 ... 1.954489e-16 11.511622",
@@ -71,7 +71,7 @@
    "[9 rows x 7 columns]"
   ]
  },
- "product-development-product-improvement/mixed-level-profile-case-study.rst a1329cfec9cc": {
+ "product-development-product-improvement/mixed-level-profile-case-study.rst 87562f344b0f": {
   "starts": "# cumulative R2Y per time point, three components",
   "output": [
    "R2Y Q2Y",
@@ -84,7 +84,7 @@
    "t8 0.95 0.88"
   ]
  },
- "product-development-product-improvement/mixed-level-profile-case-study.rst 6a49914005d9": {
+ "product-development-product-improvement/mixed-level-profile-case-study.rst 66986f5daa04": {
   "starts": "gen = pd.DataFrame(truth, index=[\"drift\", \"co_solvent\", \"pH\", \"temperature\"]).T",
   "output": [
    "A 0.00 0.35 -0.05 -0.06 0.02",

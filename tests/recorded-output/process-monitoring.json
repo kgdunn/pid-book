@@ -1,11 +1,11 @@
 {
- "process-monitoring/process-monitoring-exercises.rst c073a1aba1fb": {
+ "process-monitoring/process-monitoring-exercises.rst 876ed6fcde2d": {
   "starts": "import numpy as np",
   "output": [
    "Shewhart phase 1: xbar=23.9, Sbar=1.28, LCL=22.1, UCL=25.8"
   ]
  },
- "process-monitoring/process-monitoring-exercises.rst 861144e66551": {
+ "process-monitoring/process-monitoring-exercises.rst 0294e6ff6f5f": {
   "starts": "import numpy as np",
   "output": [
    "(np.float64(64.87226353889945), np.float64(85.65273646110056))",

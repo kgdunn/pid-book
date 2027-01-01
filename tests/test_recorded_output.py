@@ -63,6 +63,10 @@ def test_a_block_is_known_by_its_code_and_not_by_its_comments() -> None:
     assert block_key("x = 1") != block_key("x = 2")
 
 
+def test_the_key_of_a_block_is_the_same_in_every_version_of_python() -> None:
+    assert block_key('f(1, f"{x:#>4}")  # one\n') == "6fa719ed93cd"
+
+
 def test_a_line_that_differs_between_two_runs_is_not_held() -> None:
     first = {"k": {"starts": "s", "output": ["fixed 1", "random 0.3"]}}
     second = {"k": {"starts": "s", "output": ["fixed 1", "random 0.9"]}}

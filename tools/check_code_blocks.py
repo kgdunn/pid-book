@@ -569,10 +569,18 @@ def unechoed_lines(source: str, stdout: str) -> list[str]:
 
 
 def block_key(source: str) -> str:
-    """Identify a block by its code alone, so that moving it or editing a comment changes nothing."""
-    with contextlib.suppress(SyntaxError):
-        source = ast.dump(ast.parse(source))
-    return hashlib.sha256(source.encode()).hexdigest()[:12]
+    """Identify a block by its code alone, so that moving it or editing a comment changes nothing.
+
+    The text is hashed, without comments and spaces. ``ast.dump`` would do the same with less code,
+    but what it writes differs between versions of Python.
+    """
+    lines = source.split("\n")
+    with contextlib.suppress(tokenize.TokenError, SyntaxError):
+        for token in tokenize.generate_tokens(io.StringIO(source).readline):
+            if token.type == tokenize.COMMENT:
+                row, column = token.start
+                lines[row - 1] = lines[row - 1][:column]
+    return hashlib.sha256("".join("".join(lines).split()).encode()).hexdigest()[:12]
 
 
 def _same_line(recorded: str, printed: str) -> bool:

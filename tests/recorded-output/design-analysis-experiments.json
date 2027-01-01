@@ -1,5 +1,5 @@
 {
- "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst d2cf664cd3a1": {
+ "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst b6206a669255": {
   "starts": "import pandas as pd",
   "output": [
    "0 1 11 1.090909 30.555556",
@@ -37,7 +37,7 @@
    "10 11 2 0.590909 41.098901"
   ]
  },
- "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst b6c2d7d8b5ae": {
+ "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst 498f8822cfba": {
   "starts": "import numpy as np",
   "output": [
    "[[4. 0. 0. 0. 0. 0. 0. 4.]",
@@ -50,7 +50,7 @@
    "[4. 0. 0. 0. 0. 0. 0. 4.]]"
   ]
  },
- "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst 5f8bd0461ca9": {
+ "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst 08c337e94db8": {
   "starts": "from process_improve.experiments import get_trade_off_table_entry",
   "output": [
    "With 8 experiments, and 7 factors:",
@@ -58,7 +58,7 @@
    "Aliasing (main effects and 2-factor interactions only):"
   ]
  },
- "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst f732ddf3128e": {
+ "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst 7f3054856fe6": {
   "starts": "from process_improve.experiments import get_trade_off_table_entry, trade_off_table",
   "output": [
    "factors 3 4 5 6 7 8 9",
@@ -73,7 +73,7 @@
    "Main effects are not aliased with 2-factor interactions."
   ]
  },
- "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 6ddf1e35bc56": {
+ "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 4950d06ed073": {
   "starts": "import itertools",
   "output": [
    "Dep. Variable: y R-squared: 1.000",
@@ -105,7 +105,7 @@
    "[0. 0. 0. 0. 0. 0. 0. 8.]]"
   ]
  },
- "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 1c928a07ef52": {
+ "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 2640d53fc2b8": {
   "starts": "from scipy import stats",
   "output": [
    "A -2.3 True",
@@ -117,14 +117,14 @@
    "G -1.7 False"
   ]
  },
- "design-analysis-experiments/omars-designs.rst 7bfc1499567d": {
+ "design-analysis-experiments/omars-designs.rst 880c84e9f701": {
   "starts": "import itertools",
   "output": [
    "19 (19, 15) 13",
    "21 (21, 15) 15"
   ]
  },
- "design-analysis-experiments/omars-designs.rst 8b9da8ffed15": {
+ "design-analysis-experiments/omars-designs.rst 0af6570fe404": {
   "starts": "from process_improve.experiments import (",
   "output": [
    "runs k=3 k=4 k=5 k=6 k=7",
@@ -148,7 +148,7 @@
    "4 more runs would reach Full (all two-factor interactions estimable)."
   ]
  },
- "design-analysis-experiments/omars-designs.rst fc7659eb6724": {
+ "design-analysis-experiments/omars-designs.rst 56cf026eb1ef": {
   "starts": "import functools",
   "output": [
    "8 4 4 4 {1: 1}",
@@ -156,7 +156,7 @@
    "32 7 325 4 {1: 40, 2: 25, 3: 30}"
   ]
  },
- "design-analysis-experiments/omars-designs.rst bf4c82a6b08e": {
+ "design-analysis-experiments/omars-designs.rst 5301e054d35d": {
   "starts": "def moment_matrix(k):",
   "output": [
    "N = 13 A/p = 0.3839 D = 5.384 E = 0.5626 I = 0.5125 G = 1.000 max |r| = 0.3000",
@@ -164,7 +164,7 @@
    "N = 17 A/p = 0.1839 D = 6.775 E = 2.635 I = 0.2592 G = 0.6125 max |r| = 0.05556"
   ]
  },
- "design-analysis-experiments/omars-designs.rst d1ce4f423cda": {
+ "design-analysis-experiments/omars-designs.rst 656289625564": {
   "starts": "from scipy import stats",
   "output": [
    "main effect 0.6228",
@@ -172,7 +172,7 @@
    "quadratic 0.3450"
   ]
  },
- "design-analysis-experiments/omars-worked-study.rst d8fa8ea5ab4a": {
+ "design-analysis-experiments/omars-worked-study.rst fe0692f5a790": {
   "starts": "lot = {1: config, 2: dataclasses.replace(config, feed_substrate=0.88 * config.feed_substrate)}",
   "output": [
    "6 1 7.804948",
