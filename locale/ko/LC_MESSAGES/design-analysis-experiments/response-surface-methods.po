@@ -1,0 +1,1628 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Response surface methods"
+msgstr "반응 표면 방법"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The purpose of :index:`response surface methods <pair: response surface methods; experiments>` "
+"(RSM) is to optimize a process or system. RSM is a way to explore the effect of operating "
+"conditions (the factors) on the response variable, :math:`y`. As we map out the unknown response "
+"surface of :math:`y`, we move our process as close as possible towards the optimum, taking into "
+"account any constraints."
+msgstr ""
+":index:`반응 표면 방법 <pair: response surface methods; experiments>`\\ (RSM, *response surface "
+"methods*)의 목적은 공정이나 시스템을 최적화하는 것입니다. RSM은 운전 조건(요인)이 반응 변수 :math:`y`\\ 에 미치는 효과를 탐색하는 방법입니다. 알지 "
+"못하는 :math:`y`\\ 의 반응 표면을 그려 나가면서, 모든 제약을 고려하여 공정을 최적점에 가능한 한 가까이 옮깁니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Initially, when we are far away from the optimum, we will use factorial experiments. As we "
+"approach the optimum then these factorials are replaced with better designs that more closely "
+"approximate conditions at the optimum."
+msgstr ""
+"처음에 최적점에서 멀리 떨어져 있을 때는 요인 실험을 사용합니다. 최적점에 가까워지면 이 요인 설계를 최적점 근처의 조건을 더 가깝게 근사하는 더 나은 설계로 바꿉니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Each set of runs covers a :index:`region of interest <pair: region of interest; experiments>`: a "
+"range for each factor, or a sphere in coded units, around the current conditions, over which the "
+"local model is meant to hold. When :ref:`constraints <DOE-handling-constraints>` rule out some "
+"combinations of factor settings, they limit the region, and what remains is still called the "
+"region of interest. :ref:`Coding <DOE-analysis-by-least-squares>` maps the ends of each range to "
+":math:`-1` and :math:`+1`."
+msgstr ""
+"각 실험 묶음은 :index:`관심 영역 <pair: region of interest; experiments>`\\ 을 조사합니다. 이것은 현재 조건을 중심으로 한 각 요인의"
+" 범위 또는 코드화 단위의 구이며, 국소 모형이 성립할 것으로 기대하는 영역입니다. :ref:`제약 <DOE-handling-constraints>` 때문에 일부 요인 설정 "
+"조합을 사용할 수 없으면 영역이 제한되며, 남은 부분도 여전히 관심 영역이라고 부릅니다. :ref:`코드화 <DOE-analysis-by-least-squares>`\\ 는 각"
+" 범위의 양 끝을 :math:`-1`\\ 과 :math:`+1`\\ 에 대응시킵니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Notice how it is a *sequential* approach. RSM then is a tool that describes how we should run "
+"these sequential sets of experiments. At the start of this :ref:`section on designed experiments "
+"<DOE-COST-approach>` we showed how sequential experimentation (COST) leads to sub-optimal "
+"solutions. Why are we advocating sequential experimentation now?   The difference is that here we "
+"use sequential experiments by changing *multiple factors simultaneously*, and not changing only "
+"one factor at a time."
+msgstr ""
+"이것이 **순차적인** 방법이라는 점에 주목하십시오. 즉 RSM은 이런 순차적인 실험 묶음을 어떻게 수행해야 하는지를 설명하는 도구입니다. :ref:`계획된 실험에 관한 절 "
+"<DOE-COST-approach>`\\ 의 시작 부분에서 순차 실험(COST)이 차선의 해로 이어진다는 것을 보았습니다. 그런데 왜 지금은 순차 실험을 권할까요? 차이점은, "
+"여기서는 한 번에 한 요인만 바꾸지 않고 **여러 요인을 동시에** 바꾸면서 순차 실험을 한다는 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "RSM concept for a single variable: COST approach"
+msgstr "한 변수에 대한 RSM의 개념: COST 방법"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We will however first consider just the effect of a single factor, :math:`x_1` as it relates to "
+"our response, :math:`y`. This is to illustrate the general response surface process."
+msgstr ""
+"그러나 먼저 하나의 요인 :math:`x_1`\\ 이 반응 :math:`y`\\ 에 미치는 효과만 살펴봅니다. 이는 반응 표면 방법의 일반적인 과정을 설명하기 위한 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A sketch of the response y against one factor, x1. A thick curve, the true response surface, "
+"rises, flattens at a peak and then falls. A straight line, the estimated response surface, passes "
+"through the two points y0,- and y0,+ measured at -1 and +1 around the first centre point, i = 0. "
+"Arrows labelled gamma 1, gamma 2 and gamma 3 mark three steps to the right, to i = 1, i = 2 and i "
+"= 3, with the responses y1, y2 and y3 on the curve; y3 lies past the peak. A second straight line "
+"through two points around y3 slopes down, and an arrow labelled gamma 4 marks a step back to the "
+"left."
+msgstr ""
+"한 요인 x1에 대한 반응 y의 그림. 참 반응 표면인 굵은 곡선은 올라가다가 봉우리에서 평평해진 다음 내려갑니다. 추정된 반응 표면인 직선은 첫 번째 중심점 i = 0의 "
+"양쪽인 -1과 +1에서 측정한 두 점 y0,-와 y0,+를 지납니다. gamma 1, gamma 2, gamma 3이라고 적힌 화살표는 오른쪽으로 i = 1, i = 2, i "
+"= 3까지의 세 걸음을 나타내며, 그 반응 y1, y2, y3은 곡선 위에 있습니다. y3은 봉우리를 지난 곳에 있습니다. y3 주위의 두 점을 지나는 두 번째 직선은 아래로 "
+"기울어져 있고, gamma 4라고 적힌 화살표는 왼쪽으로 되돌아가는 걸음을 나타냅니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We start at the point marked :math:`i=0` as our initial baseline (cp=center point). We run a "
+"2-level experiment, above and below this baseline at :math:`-1` and :math:`+1`, in coded units of "
+":math:`x_1`, and obtain the corresponding response values of :math:`y_{0,-}` and :math:`y_{0,+}`. "
+"From this we can estimate a best-fit straight line and move in the direction that increases "
+":math:`y`. This sloping line is also called the *path of steepest ascent*. Make a move of step-"
+"size = :math:`\\gamma_1` units along :math:`x_1` and measure the response, recorded as "
+":math:`y_1`. The response variable increased, so we keep going in this direction."
+msgstr ""
+"처음 기준점인 :math:`i=0`\\ 으로 표시된 점에서 시작합니다(cp는 중심점, *center point*). 이 기준점의 위와 아래, 즉 :math:`x_1`\\ 의 "
+"코드화 단위로 :math:`-1`\\ 과 :math:`+1`\\ 에서 2수준 실험을 수행하여 그에 해당하는 반응값 :math:`y_{0,-}`\\ 와 "
+":math:`y_{0,+}`\\ 를 얻습니다. 이로부터 가장 잘 맞는 직선을 추정하고 :math:`y`\\ 가 높아지는 방향으로 이동할 수 있습니다. 이 기울어진 직선을 "
+"**최대 경사 상승 경로**\\ 라고도 합니다. :math:`x_1`\\ 을 따라 보폭 = :math:`\\gamma_1` 단위만큼 이동하고 반응을 측정하여 "
+":math:`y_1`\\ 로 기록합니다. 반응 변수가 높아졌으므로 이 방향으로 계속 갑니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Make another step-size, this time of :math:`\\gamma_2` units in the direction that increases "
+":math:`y`. We measure the response, :math:`y_2`, and are still increasing. Encouraged by this, we "
+"take another step of size :math:`\\gamma_3`. The step-sizes, :math:`\\gamma_i` should be of a size"
+" that is big enough to cause a change in the response in a reasonable number of experiments, but "
+"not so big as to miss an optimum."
+msgstr ""
+":math:`y`\\ 가 높아지는 방향으로 이번에는 :math:`\\gamma_2` 단위만큼 한 걸음 더 이동합니다. 반응 :math:`y_2`\\ 를 측정하니 여전히 높아지고"
+" 있습니다. 그래서 크기가 :math:`\\gamma_3`\\ 인 걸음을 한 번 더 이동합니다. 보폭 :math:`\\gamma_i`\\ 는 적당한 횟수의 실험 안에서 반응에 "
+"변화를 일으킬 만큼 커야 하지만, 최적점을 지나칠 만큼 커서는 안 됩니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Our next value of :math:`y_3` is about the same size as :math:`y_2`, indicating that we have "
+"plateaued. At this point we can take some exploratory steps and refit the tangential line (which "
+"now has a slope in the opposite direction). Or we can just use the accumulated points :math:`y = "
+"[y_{0-},\\,\\, y_{0+},\\,\\, y_1,\\,\\, y_2,\\,\\, y_3]` and their corresponding :math:`x`-values "
+"to fit a non-linear curve. Either way, we can then estimate a different step-size "
+":math:`\\gamma_4` that will bring us closer to the optimum."
+msgstr ""
+"다음 값인 :math:`y_3`\\ 은 :math:`y_2`\\ 와 크기가 거의 같으므로, 더 이상 높아지지 않는 곳에 도달했음을 나타냅니다. 이때 탐색적인 실험을 몇 번 하고"
+" 접선을 다시 적합할 수 있습니다(이제 접선의 기울기는 반대 방향입니다). 또는 그동안 모은 점 :math:`y = [y_{0-},\\,\\, y_{0+},\\,\\, "
+"y_1,\\,\\, y_2,\\,\\, y_3]`\\ 과 그에 해당하는 :math:`x`-값으로 비선형 곡선을 적합할 수도 있습니다. 어느 쪽이든, 최적점에 더 가까이 가게 해"
+" 줄 다른 보폭 :math:`\\gamma_4`\\ 를 추정할 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This univariate example is in fact what experimenters do when using the :ref:`COST approach <DOE-"
+"COST-approach>` described earlier. We have:"
+msgstr ""
+"이 일변량 예제는 사실 실험자들이 앞에서 설명한 :ref:`COST 방법 <DOE-COST-approach>`\\ 을 사용할 때 하는 일입니다. 그 과정은 다음과 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "exploratory steps of different sizes towards an optimum"
+msgstr "최적점을 향해 크기가 다른 탐색적 걸음으로 이동"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "refit the model once we plateau"
+msgstr "더 이상 높아지지 않으면 모형을 다시 적합"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "repeat"
+msgstr "반복"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This approach works well if there really is only a single factor that affects the response. But "
+"with most systems there are multiple factors that affect the response. We show next how the exact "
+"same idea is used, only we change multiple variables at a time to find the optimum on the response"
+" surface."
+msgstr ""
+"이 방법은 반응에 영향을 주는 요인이 실제로 하나뿐일 때 잘 작동합니다. 그러나 대부분의 시스템에서는 여러 요인이 반응에 영향을 줍니다. 다음에는 정확히 같은 생각을 사용하되,"
+" 한 번에 여러 변수를 바꾸어 반응 표면의 최적점을 찾는 방법을 보입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Response surface optimization via a 2-variable system example"
+msgstr "변수가 2개인 시스템의 예제로 보는 반응 표면 최적화"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This example considers a new system here where two factors, temperature **T**, and substrate "
+"concentration **S** are known to affect the yield from a bioreactor. But in this example we are "
+"not just interested in yield, but actually the total profit from the system. This profit takes "
+"into account energy costs, raw materials costs and other relevant factors. The illustrations in "
+"this section show the contours of profit in light grey, but in practice these are obviously "
+"unknown."
+msgstr ""
+"이 예제에서는 온도 **T**\\ 와 기질 농도 **S**\\ 라는 두 요인이 생물반응기의 수율에 영향을 주는 것으로 알려진 새로운 시스템을 다룹니다. 그러나 이 예제에서 "
+"관심을 두는 것은 수율만이 아니라 시스템의 전체 이익입니다. 이 이익에는 에너지 비용, 원재료 비용, 그 밖의 관련 요소가 반영되어 있습니다. 이 절의 그림에는 이익의 등고선이"
+" 옅은 회색으로 표시되어 있지만, 실제로는 물론 알 수 없는 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "We currently operate at this baseline condition:"
+msgstr "현재는 다음 기준 조건에서 운전하고 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Profit = $407 per day"
+msgstr "이익 = 하루 407달러"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We start by creating a full factorial around this baseline by choosing :math:`\\Delta_T = 10` K, "
+"and :math:`\\Delta_S = 0.5` g/L based on our knowledge that  these are sufficiently large changes "
+"to show an actual difference in the response value, but not too large so as to move to a totally "
+"different form of operation in the bioreactor."
+msgstr ""
+"먼저 이 기준점을 중심으로 완전 요인 설계를 만들며, :math:`\\Delta_T = 10` K와 :math:`\\Delta_S = 0.5` g/L를 선택합니다. 이 변화는 "
+"반응값에 실제 차이가 나타날 만큼 충분히 크지만, 생물반응기의 운전 방식이 완전히 달라질 만큼 크지는 않다는 지식에 따른 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "The results from the full factorial are in the table here:"
+msgstr "완전 요인 설계의 결과는 다음 표와 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "T (actual)"
+msgstr "T (실제 단위)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "S (actual)"
+msgstr "S (실제 단위)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "T (coded)"
+msgstr "T (코드화 단위)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "S (coded)"
+msgstr "S (코드화 단위)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Profit"
+msgstr "이익"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Baseline"
+msgstr "기준점"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+":factorial:`rsm-first-factorial`, the designed-experiments app, opens these four runs with their "
+"results; the baseline run is held back from the model, as it is here."
+msgstr ""
+"실험계획 앱인 :factorial:`rsm-first-factorial`\\ 은 이 네 번의 실험을 결과와 함께 엽니다. 여기에서처럼 기준점 실험은 모형에 사용하지 않습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Clearly the promising direction to maximize profit is to operate at higher temperatures and higher"
+" substrate concentrations. But how much higher and in what ratio should we increase :math:`T` and "
+":math:`S`?  These answers are found by building a linear model of the system from the factorial "
+"data:"
+msgstr ""
+"이익을 최대화하는 유망한 방향은 분명히 더 높은 온도와 더 높은 기질 농도에서 운전하는 것입니다. 그러나 :math:`T`\\ 와 :math:`S`\\ 를 얼마나 더, 어떤 "
+"비율로 높여야 할까요? 이 답은 요인 실험의 데이터로 시스템의 선형 모형을 만들어 찾습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"where :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} = "
+"\\dfrac{x_{T,\\text{actual}} - 325}{5}` and similarly,  :math:`x_S = \\dfrac{x_{S,\\text{actual}} "
+"- 0.75}{0.25}`."
+msgstr ""
+"여기서 :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} = "
+"\\dfrac{x_{T,\\text{actual}} - 325}{5}`\\ 이고, 마찬가지로 :math:`x_S = \\dfrac{x_{S,\\text{actual}} - "
+"0.75}{0.25}`\\ 입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The model is fitted from the four corner runs (the centre run is held back to check for curvature "
+"later), and the coded design is orthogonal, so the coefficients are read straight off the corner "
+"responses:"
+msgstr ""
+"모형은 꼭짓점 실험 네 번으로 적합합니다(중심점 실험은 나중에 곡률을 확인하기 위해 남겨 둡니다). 코드화된 설계는 직교하므로, 계수는 꼭짓점의 반응에서 바로 읽을 수 "
+"있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The model shows that we can expect an increase of $55/day of profit for a unit increase in "
+":math:`x_T` (coded units). In real-world units that would require increasing temperature by "
+":math:`\\Delta x_{T,\\text{actual}} = (1) \\times \\Delta_T /2` = 5K to achieve that goal. That "
+"scaling factor comes from the coding we used:"
+msgstr ""
+"이 모형에 따르면 :math:`x_T`\\ 가 (코드화 단위로) 한 단위 증가할 때 이익이 하루 55달러 늘어날 것으로 예상할 수 있습니다. 실제 단위로는 온도를 "
+":math:`\\Delta x_{T,\\text{actual}} = (1) \\times \\Delta_T /2` = 5K 높여야 합니다. 이 환산 계수는 앞에서 사용한 "
+"코드화에서 나옵니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Similarly, we can increase :math:`S` by :math:`\\Delta x_S = \\text{1 unit} = 1 \\times "
+"\\Delta_S/2 = 0.5/2` = 0.25 g/L real-world units, to achieve a $134 per day profit increase."
+msgstr ""
+"마찬가지로 :math:`S`\\ 를 :math:`\\Delta x_S = \\text{1 unit} = 1 \\times \\Delta_S/2 = 0.5/2`, 즉 실제 단위로"
+" 0.25 g/L 높이면 이익을 하루 134달러 늘릴 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The interaction term is small, so the fitted surface is a plane with little twist. The baseline "
+"run checks for curvature: the model predicts $385.5 at the centre and the baseline gave $407, a "
+"difference of $21.5, which is small compared with the coefficients of 55 and 134, so a planar "
+"model is adequate in this region. The illustration shows the model's contours (straight, green "
+"lines). Notice that the model contours are a good approximation to the actual contours (dotted, "
+"light grey), which are unknown in practice."
+msgstr ""
+"교호작용 항은 작으므로 적합된 표면은 거의 비틀리지 않은 평면입니다. 기준점 실험으로 곡률을 확인합니다. 모형은 중심에서 385.5달러를 예측하고 기준점의 실제 값은 "
+"407달러이므로 차이는 21.5달러입니다. 이는 계수 55와 134에 비해 작으므로, 이 영역에서는 평면 모형으로 충분합니다. 그림은 모형의 등고선(곧은 초록색 선)을 보여 "
+"줍니다. 모형의 등고선이 실제로는 알 수 없는 참 등고선(옅은 회색 점선)을 잘 근사한다는 점에 주목하십시오."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A contour plot titled Contours of profit per day ($), over temperature from 315 to 335 K and "
+"substrate concentration from about 0.3 to 1.2 g/L. Four factorial points form a rectangle: 1 at "
+"320 K and 0.5 g/L, 2 at 330 K and 0.5 g/L, 3 at 320 K and 1.0 g/L, and 4 at 330 K and 1.0 g/L. A "
+"circled point at the centre, 325 K and 0.75 g/L, is labelled Baseline. Dotted contours, from 0 to "
+"500, and solid straight contours, from 100 to 600, both show the profit increasing towards higher "
+"temperature and higher substrate concentration."
+msgstr ""
+"제목이 Contours of profit per day ($)(하루 이익의 등고선, 달러)인 등고선 그림으로, 온도는 315 K에서 335 K까지, 기질 농도는 약 0.3 "
+"g/L에서 1.2 g/L까지입니다. 요인 설계의 네 점이 직사각형을 이룹니다: 1은 320 K와 0.5 g/L, 2는 330 K와 0.5 g/L, 3은 320 K와 1.0 "
+"g/L, 4는 330 K와 1.0 g/L. 중심인 325 K와 0.75 g/L의 동그라미 친 점에는 Baseline(기준점)이라고 적혀 있습니다. 0에서 500까지의 점선 "
+"등고선과 100에서 600까지의 곧은 실선 등고선은 모두 온도와 기질 농도가 높아질수록 이익이 늘어나는 것을 보여 줍니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"To improve our profit in the optimal way we move along our estimated model's surface, in the "
+"direction of steepest ascent. This direction is found by taking partial derivatives of the model "
+"function, ignoring the interaction term, since it is so small."
+msgstr ""
+"이익을 가장 효과적으로 높이려면 추정된 모형의 표면을 따라 최대 경사 상승 방향으로 이동합니다. 이 방향은 모형 함수의 편미분을 구하여 찾으며, 교호작용 항은 매우 작으므로 "
+"무시합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This says for every :math:`b_T = 55` coded units that we move by in :math:`x_T` we should also "
+"move :math:`x_S` by :math:`b_S = 134` coded units. Mathematically:"
+msgstr ""
+"이는 :math:`x_T`\\ 에서 :math:`b_T = 55` 코드화 단위만큼 이동할 때마다 :math:`x_S`\\ 도 :math:`b_S = 134` 코드화 단위만큼 "
+"이동해야 한다는 뜻입니다. 수식으로 쓰면 다음과 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The simplest way to do this is just to pick a move size in one of the variables, then change the "
+"move size of the other one."
+msgstr "가장 간단한 방법은 한 변수의 이동 크기를 정한 다음, 그에 맞추어 다른 변수의 이동 크기를 바꾸는 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "So we will choose to increase :math:`\\Delta x_T = 1` coded unit, which means:"
+msgstr "따라서 :math:`\\Delta x_T = 1` 코드화 단위만큼 높이기로 하면 다음과 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"So we run the next experiment at these conditions. The daily profit is :math:`y_5 =` $ 669, "
+"improving quite substantially from the  baseline case."
+msgstr "이 조건에서 다음 실험을 수행합니다. 하루 이익은 :math:`y_5 =` 669달러로, 기준점보다 상당히 좋아졌습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The path of steepest ascent is steepest only in the coded units chosen, and different factor "
+"ranges give a different path. In real units, a planar surface rises by :math:`g_T` per kelvin and "
+":math:`g_S` per g/L. A half-range of :math:`h_T = \\Delta_T/2` then gives the coded coefficient "
+":math:`b_T = g_T h_T`, and similarly :math:`b_S = g_S h_S`. Moving :math:`\\Delta x_S / \\Delta "
+"x_T = b_S / b_T` in coded units is a real move of"
+msgstr ""
+"최대 경사 상승 경로는 선택한 코드화 단위에서만 가장 가파르며, 요인의 범위가 다르면 경로도 달라집니다. 실제 단위에서 평면인 표면은 켈빈당 :math:`g_T`, g/L당 "
+":math:`g_S`\\ 만큼 올라갑니다. 그러면 반범위 :math:`h_T = \\Delta_T/2`\\ 에서 코드화된 계수는 :math:`b_T = g_T h_T`\\ "
+"이고, 마찬가지로 :math:`b_S = g_S h_S`\\ 입니다. 코드화 단위로 :math:`\\Delta x_S / \\Delta x_T = b_S / b_T`\\ 만큼 "
+"이동하는 것은 실제로 다음과 같은 이동입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"so doubling the substrate half-range, with the temperature half-range unchanged, would make the "
+"path four times steeper in substrate concentration. Neither path is wrong: each is the direction "
+"of fastest increase for one way of measuring distance in the factor space. The ranges therefore "
+"carry the experimenter's judgement of what a comparable change in each factor is."
+msgstr ""
+"따라서 온도의 반범위는 그대로 두고 기질의 반범위를 두 배로 하면, 기질 농도 방향으로 경로가 네 배 더 가팔라집니다. 어느 경로도 틀린 것이 아닙니다. 각각은 요인 공간에서 "
+"거리를 재는 한 가지 방법에 대해 가장 빠르게 증가하는 방향입니다. 그러므로 범위에는 각 요인에서 어느 정도의 변화가 서로 견줄 만한 변화인지에 대한 실험자의 판단이 들어 "
+"있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We decide to make another move, in the same direction of steepest ascent, i.e. along the vector "
+"that points in the :math:`\\frac{134}{55}` direction. We  move the temperature up 5K, although we "
+"could have used a larger or smaller step size if we wanted:"
+msgstr ""
+"같은 최대 경사 상승 방향으로, 즉 :math:`\\frac{134}{55}` 방향을 가리키는 벡터를 따라 한 번 더 이동하기로 합니다. 원한다면 더 크거나 작은 보폭을 사용할"
+" 수도 있었지만, 온도를 5K 높입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Again, we determine profit at :math:`y_6 =` $ 688. It is still increasing, but not by nearly as "
+"much. Perhaps we are starting to level off. However, we still decide to move temperature up by "
+"another 5 K and increase the substrate concentration in the required ratio:"
+msgstr ""
+"다시 이익을 측정하니 :math:`y_6 =` 688달러입니다. 여전히 늘어나고 있지만 이전만큼 크게 늘지는 않습니다. 더 이상 높아지지 않는 곳에 가까워지고 있는지도 "
+"모릅니다. 그래도 온도를 5 K 더 높이고, 필요한 비율로 기질 농도를 높이기로 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The profit at this point is :math:`y_7 =` $ 463. We have gone too far as profit has dropped off. "
+"So we return back to our *last best point*, because the surface has obviously changed, and we "
+"should refit our model with a new factorial in this neighbourhood:"
+msgstr ""
+"이 점의 이익은 :math:`y_7 =` 463달러입니다. 이익이 떨어졌으므로 너무 멀리 간 것입니다. 표면이 분명히 달라졌으므로, **마지막으로 가장 좋았던 점**\\ 으로 "
+"돌아가서 그 근처에서 새로운 요인 설계로 모형을 다시 적합해야 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+":factorial:`rsm-second-factorial`, the designed-experiments app, opens the four factorial runs "
+"with their results."
+msgstr "실험계획 앱인 :factorial:`rsm-second-factorial`\\ 은 요인 설계의 네 실험을 결과와 함께 엽니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This time we have decided to use slightly smaller ranges in the factorial, :math:`\\text{range}_T "
+"= 8 = (339 - 331)` K and :math:`\\text{range}_S = 0.4 = (2.17 - 1.77)` g/L, so that we can move "
+"more slowly along the surface."
+msgstr ""
+"이번에는 표면을 따라 더 천천히 이동할 수 있도록, 요인 설계에서 조금 더 작은 범위인 :math:`\\text{range}_T = 8 = (339 - 331)` K와 "
+":math:`\\text{range}_S = 0.4 = (2.17 - 1.77)` g/L를 사용하기로 했습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The width of the next factorial can go either way, and each choice has a cost. Near an optimum the"
+" surface flattens, so the effects a factorial of fixed width measures become smaller relative to "
+"the run-to-run noise. A narrower factorial keeps a planar model accurate over the region it "
+"covers, but its effects are harder to separate from that noise. A wider factorial measures larger "
+"effects against the same noise, but the region then contains more curvature, so a first-order "
+"model fits it less well and a second-order design is needed sooner."
+msgstr ""
+"다음 요인 설계의 폭은 넓게 할 수도 좁게 할 수도 있으며, 어느 쪽을 선택해도 대가가 있습니다. 최적점 근처에서는 표면이 평평해지므로, 폭이 일정한 요인 설계로 측정하는 "
+"효과는 실험 간 잡음에 비해 작아집니다. 더 좁은 요인 설계에서는 그 영역에서 평면 모형이 계속 정확하지만, 효과를 잡음과 구별하기가 더 어렵습니다. 더 넓은 요인 설계는 같은"
+" 잡음에 대해 더 큰 효과를 측정하지만, 영역에 곡률이 더 많이 포함됩니다. 그래서 일차 모형이 덜 잘 맞고 이차 설계가 더 일찍 필요해집니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Two contour plots titled Contours of profit per day ($), over temperature from 315 to 350 K and "
+"substrate concentration from about 0.3 to 2.7 g/L. Dotted contours show the profit rising from 0 "
+"at the lower left to a peak above 725 near 347 K and 1.55 g/L. The left plot shows the first "
+"factorial, points 1 to 4 around the baseline at 325 K and 0.75 g/L, and arrows from the baseline "
+"through point 5, near 330 K and 1.36 g/L, and point 6, near 335 K and 1.97 g/L, to point 7, near "
+"340 K and 2.58 g/L. The right plot adds a second factorial, points 8 to 11, around point 6; four "
+"axial points, 13 to 16; an arrow from point 6 down and to the right to point 12, near 339 K and "
+"1.38 g/L; and the contours of a second model, from 575 to 735, which are closed curves around a "
+"peak near 343 K and 1.6 g/L."
+msgstr ""
+"제목이 Contours of profit per day ($)(하루 이익의 등고선, 달러)인 등고선 그림 두 개로, 온도는 315 K에서 350 K까지, 기질 농도는 약 0.3"
+" g/L에서 2.7 g/L까지입니다. 점선 등고선은 이익이 왼쪽 아래의 0에서 347 K, 1.55 g/L 근처의 725가 넘는 봉우리까지 올라가는 것을 보여 줍니다. 왼쪽 "
+"그림에는 325 K, 0.75 g/L인 기준점 주위에 첫 번째 요인 설계인 점 1부터 4까지가 있고, 기준점에서 330 K, 1.36 g/L 근처의 점 5와 335 K, "
+"1.97 g/L 근처의 점 6을 지나 340 K, 2.58 g/L 근처의 점 7까지 가는 화살표가 있습니다. 오른쪽 그림에는 점 6 주위의 두 번째 요인 설계인 점 8부터 "
+"11까지, 네 축점인 13부터 16까지, 점 6에서 오른쪽 아래로 339 K, 1.38 g/L 근처의 점 12까지 가는 화살표, 그리고 575에서 735까지인 두 번째 모형의 "
+"등고선이 더해져 있으며, 이 등고선은 343 K, 1.6 g/L 근처의 봉우리를 둘러싼 닫힌 곡선입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A least squares model from the 4 factorial points (experiments 8, 9, 10, 11, run in random order),"
+" seems to show that the promising direction now is to increase temperature but decrease the "
+"substrate concentration."
+msgstr ""
+"요인 설계의 점 4개(실험 8, 9, 10, 11, 무작위 순서로 수행)로 만든 최소제곱 모형을 보면, 이제 유망한 방향은 온도를 높이고 기질 농도를 낮추는 것으로 보입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"As before we take a step in the direction of steepest ascent of :math:`b_T` units along the "
+":math:`x_T` direction and :math:`b_S` units along the :math:`x_S` direction. Again we choose "
+":math:`\\Delta x_T = 1` unit, though we must emphasize that we could have used a smaller or larger"
+" amount, if desired."
+msgstr ""
+"앞에서와 같이 최대 경사 상승 방향으로, :math:`x_T` 방향을 따라 :math:`b_T` 단위, :math:`x_S` 방향을 따라 :math:`b_S` 단위의 비율로 한"
+" 걸음 이동합니다. 이번에도 :math:`\\Delta x_T = 1` 단위를 선택하지만, 원한다면 더 작거나 큰 값을 사용할 수도 있다는 점을 강조해 둡니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We determine that at run 12 the profit is :math:`y_{12}` = $ 716. But our previous factorial had a"
+" profit value of $725 on one of the corners. Now it could be that we have a noisy system; after "
+"all, the difference between $716 and $725 is not too much, but there is a relatively large "
+"difference in profit between the other points in the factorial."
+msgstr ""
+"실험 12에서 이익은 :math:`y_{12}` = 716달러입니다. 그러나 앞의 요인 설계에서는 한 꼭짓점의 이익이 725달러였습니다. 시스템에 잡음이 많은 것일 수도 "
+"있습니다. 716달러와 725달러의 차이는 그리 크지 않습니다. 하지만 요인 설계의 다른 점들 사이에는 이익의 차이가 비교적 큽니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "One must realize that as one approaches an optimum we will find:"
+msgstr "최적점에 가까워지면 다음과 같은 일이 나타난다는 것을 알아 두어야 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The response variable will start to plateau, since, recall that the first derivative is zero at an"
+" optimum in the interior of the operating region, implying the surface flattens out, and all "
+"points, in all directions away from the optimum are worse off. An optimum on a constraint, at the "
+"edge of that region, need not be flat, because the response can still be improving where the "
+"constraint stops further moves."
+msgstr ""
+"반응 변수가 더 이상 높아지지 않기 시작합니다. 운전 영역 내부의 최적점에서는 일차 도함수가 영이므로, 표면은 평평해지고 최적점에서 어느 방향으로 벗어나든 모든 점이 더 "
+"나쁩니다. 영역의 경계에서 제약 위에 있는 최적점은 평평하지 않을 수 있습니다. 제약 때문에 더 이동할 수 없는 곳에서도 반응은 여전히 좋아지고 있을 수 있기 때문입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The response variable remains roughly constant for two consecutive jumps, because one has jumped "
+"over the optimum."
+msgstr "최적점을 뛰어넘었기 때문에, 연속된 두 번의 이동에서 반응 변수가 거의 일정하게 유지됩니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The response variable decreases, sometimes very rapidly, because we have overshot the optimum."
+msgstr "최적점을 지나쳤기 때문에 반응 변수가 낮아지며, 때로는 매우 빠르게 낮아집니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The two-factor interaction terms become similar to, or larger than, the main effect terms. This "
+"signals that the planar (first-order) model no longer describes the surface well: a large "
+"interaction warps the plane into a twisted surface. It is a warning that the first-order "
+"approximation is breaking down, though it is distinct from the pure quadratic curvature detected "
+"by the centre-point check below."
+msgstr ""
+"두 요인 교호작용 항이 주효과 항과 비슷해지거나 더 커집니다. 이는 평면(일차) 모형이 더 이상 표면을 잘 설명하지 못한다는 신호입니다. 큰 교호작용은 평면을 비틀린 표면으로 "
+"만듭니다. 이것은 일차 근사가 맞지 않게 되고 있다는 경고이지만, 아래의 중심점 확인으로 탐지하는 순수한 이차 곡률과는 다른 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"An optimum exhibits curvature, so a model that only has linear terms in it will not be suitable to"
+" use to find the direction of steepest ascent along the *true response surface*. We must add terms"
+" that account for this curvature."
+msgstr ""
+"최적점에는 곡률이 있으므로, 일차 항만 있는 모형은 **참 반응 표면**\\ 을 따라 최대 경사 상승 방향을 찾는 데 알맞지 않습니다. 이 곡률을 나타내는 항을 추가해야 "
+"합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Checking for curvature**"
+msgstr "**곡률 확인하기**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The model above was fitted from the four corner runs only, so the centre run is held back as an "
+"independent check for curvature. The linear model predicts the centre from :math:`(x_T, x_S) = (0,"
+" 0)`, which is just the intercept term. In the last factorial, the predicted centre point was "
+":math:`\\hat{y}_\\text{cp}` = $670.25; yet the actual centre point from run 6 showed a profit of "
+"$688. This is a difference of about $18, which is substantial when compared to the main effects' "
+"coefficients, particularly of temperature."
+msgstr ""
+"위의 모형은 꼭짓점 실험 네 번만으로 적합했으므로, 중심점 실험은 곡률을 독립적으로 확인하는 데 남아 있습니다. 선형 모형은 :math:`(x_T, x_S) = (0, "
+"0)`\\ 에서 중심을 예측하며, 이는 절편 항과 같습니다. 마지막 요인 설계에서 예측된 중심점은 :math:`\\hat{y}_\\text{cp}` = 670.25달러이지만, "
+"실험 6에서 얻은 실제 중심점의 이익은 688달러였습니다. 차이는 약 18달러이며, 이는 주효과의 계수, 특히 온도의 계수와 비교하면 상당히 큽니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"So when the measured center point value is quite different from the predicted center point in the "
+"linear model, then that is a good indication there is :index:`curvature <pair: curvature; response"
+" surface>` in the response surface. The way to accommodate for that is to add quadratic terms to "
+"the estimated model."
+msgstr ""
+"따라서 측정한 중심점 값이 선형 모형에서 예측한 중심점 값과 상당히 다르면, 반응 표면에 :index:`곡률 <pair: curvature; response "
+"surface>`\\ 이 있다는 좋은 표시입니다. 이를 반영하는 방법은 추정된 모형에 제곱항을 추가하는 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The comparison is also an estimate. With :math:`n_F` factorial runs and :math:`n_C` centre runs, "
+"the difference :math:`\\bar{y}_F - \\bar{y}_C` estimates the sum of the pure quadratic "
+"coefficients, :math:`b_{TT} + b_{SS}`, because every factorial run has :math:`x_T^2 = x_S^2 = 1` "
+"and the centre has both at zero. Here it is :math:`670.25 - 688 = -17.75`. If :math:`s` is the "
+"standard deviation of a single run, the difference has a standard error of :math:`s \\sqrt{1/n_F +"
+" 1/n_C}`, and their ratio is a :math:`t`-statistic. This example has a single centre run and no "
+"replicates, so there is no estimate of :math:`s` that is free of the model, and the comparison "
+"stays informal. With replicated centre runs, ``analyze_experiment(..., "
+"analysis_type=\"curvature_test\")`` in ``process_improve`` reports the difference, its standard "
+"error and the test."
+msgstr ""
+"이 비교는 하나의 추정이기도 합니다. 요인 설계 실험이 :math:`n_F`\\ 번, 중심점 실험이 :math:`n_C`\\ 번이면, 차이 :math:`\\bar{y}_F - "
+"\\bar{y}_C`\\ 는 순수 제곱항 계수의 합 :math:`b_{TT} + b_{SS}`\\ 를 추정합니다. 모든 요인 설계 실험에서는 :math:`x_T^2 = "
+"x_S^2 = 1`\\ 이고 중심에서는 둘 다 영이기 때문입니다. 여기서는 :math:`670.25 - 688 = -17.75`\\ 입니다. 실험 한 번의 표준편차가 "
+":math:`s`\\ 이면 이 차이의 표준오차는 :math:`s \\sqrt{1/n_F + 1/n_C}`\\ 이고, 둘의 비는 :math:`t`-통계량입니다. 이 예제에는 "
+"중심점 실험이 한 번뿐이고 반복실험이 없으므로, 모형과 무관한 :math:`s`\\ 의 추정치가 없어 비교는 비공식적인 것에 그칩니다. 중심점 실험을 반복하면 "
+"``process_improve``\\ 의 ``analyze_experiment(..., analysis_type=\"curvature_test\")``\\ 가 차이와 그 "
+"표준오차, 그리고 검정 결과를 보고합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Adding higher-order terms using central composite designs**"
+msgstr "**중심 합성 설계로 고차 항 추가하기**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"We will not go into too much detail about :index:`central composite designs`, other than to show "
+"what they look like for the case of 2 and 3 variables. These designs take an existing orthogonal "
+"factorial and augment it with axial points. This is great, because we can start off with an "
+"ordinary factorial and always come back later to add the terms to account for nonlinearity."
+msgstr ""
+":index:`중심 합성 설계 <central composite designs>`\\ 에 대해서는 변수가 2개와 3개일 때의 모양을 보여 주는 것 외에는 자세히 다루지 "
+"않습니다. 이 설계는 기존의 직교 요인 설계를 축점으로 확장한 것입니다. 일반적인 요인 설계로 시작하고, 나중에 언제든지 돌아와 비선형성을 나타내는 항을 추가할 수 있다는 점이"
+" 큰 장점입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The :index:`axial points <pair: axial points; experiments>` are placed :math:`4^{0.25} = \\sqrt{2}"
+" \\approx 1.4` coded units away from the center for a 2 factor system, and :math:`8^{0.25} = 1.7` "
+"units away for a :math:`k=3` factor system. This distance, :math:`\\alpha = F^{1/4}` for :math:`F`"
+" factorial runs, makes the design *rotatable*: the variance of the predicted response is the same "
+"at all points that are the same distance from the center. Rules for higher numbers of factors, and"
+" the reasoning behind the 1.4 and 1.7 unit step size can be found, for example in the textbook by "
+"Box, Hunter and Hunter. These distances reach beyond the :math:`-1` to :math:`+1` range of each "
+"factor, so the region of interest decides whether they can be used: when a factor cannot go beyond"
+" its range, the axial points are placed on the faces of the cube instead, at 1 coded unit (the "
+"face-centred central composite design)."
+msgstr ""
+":index:`축점 <pair: axial points; experiments>`\\ 은 요인이 2개인 시스템에서는 중심에서 :math:`4^{0.25} = \\sqrt{2} "
+"\\approx 1.4` 코드화 단위, 요인이 :math:`k=3`\\ 개인 시스템에서는 :math:`8^{0.25} = 1.7` 단위만큼 떨어진 곳에 둡니다. 요인 설계 "
+"실험이 :math:`F`\\ 번일 때 이 거리 :math:`\\alpha = F^{1/4}`\\ 는 설계를 **회전 가능**\\ 하게 합니다. 즉 중심에서 거리가 같은 모든 "
+"점에서 예측 반응의 분산이 같습니다. 요인이 더 많을 때의 규칙과, 1.4와 1.7 단위라는 거리의 근거는 예를 들어 Box, Hunter, Hunter의 교과서에서 찾을 수 "
+"있습니다. 이 거리는 각 요인의 :math:`-1`\\ 에서 :math:`+1`\\ 까지의 범위를 벗어나므로, 이를 사용할 수 있는지는 관심 영역에 따라 결정됩니다. 요인이 그"
+" 범위를 벗어날 수 없을 때는 축점을 정육면체의 면 위, 즉 1 코드화 단위에 둡니다(면 중심 중심 합성 설계)."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Two drawings of a central composite design. For a 2-factor system: a square with a point at each "
+"of its four corners, 1 unit from the centre along each axis, a point at the centre, and four axial"
+" points on the axes, 1.41 units from the centre. For a 3-factor system: a cube with a point at "
+"each of its eight corners, a point at the centre, and six axial points on the axes, 1.7 units from"
+" the centre."
+msgstr ""
+"중심 합성 설계의 두 그림. 2요인 시스템: 네 꼭짓점에 각각 점이 있는 정사각형으로, 꼭짓점은 각 축을 따라 중심에서 1 단위 떨어져 있습니다. 중심에 점 하나가 있고, 축 "
+"위에는 중심에서 1.41 단위 떨어진 축점 네 개가 있습니다. 3요인 시스템: 여덟 꼭짓점에 각각 점이 있는 정육면체로, 중심에 점 하나가 있고, 축 위에는 중심에서 1.7 "
+"단위 떨어진 축점 여섯 개가 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"So a central composite design layout was added to the factorial in the above example and the "
+"experiments run, randomly, at the 4 axial points."
+msgstr "따라서 위의 예제에서 요인 설계를 중심 합성 설계로 확장하고, 축점 4개에서 무작위 순서로 실험을 수행했습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The four response values were :math:`y_{13} = 720`, :math:`y_{14} = 699`, :math:`y_{15} = 610`, "
+"and :math:`y_{16} = 663`. This allows us to estimate a model with quadratic terms in it: :math:`y "
+"= b_0 + b_T x_T + b_S x_S + b_{TS} x_T x_S + b_{TT} x_T^2 + b_{SS} x_S^2`. The parameters in this "
+"model are found in the usual way, using a least-squares model:"
+msgstr ""
+"네 반응값은 :math:`y_{13} = 720`, :math:`y_{14} = 699`, :math:`y_{15} = 610`, :math:`y_{16} = 663`\\ "
+"이었습니다. 이로써 제곱항이 있는 모형 :math:`y = b_0 + b_T x_T + b_S x_S + b_{TS} x_T x_S + b_{TT} x_T^2 + b_{SS} "
+"x_S^2`\\ 을 추정할 수 있습니다. 이 모형의 매개변수는 일반적인 방법대로 최소제곱 모형으로 구합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+":factorial:`rsm-central-composite`, the designed-experiments app, opens these nine runs with their"
+" results, and fits this model to them."
+msgstr "실험계획 앱인 :factorial:`rsm-central-composite`\\ 는 이 아홉 번의 실험을 결과와 함께 열고 이 모형을 적합합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The linear terms are close to those from the factorial alone, and the interaction term is "
+"unchanged, because the axial and center runs all have :math:`x_T x_S = 0`. The curvature in "
+"substrate concentration, :math:`b_{SS} = -12.2`, is about nine times its standard error and three "
+"times the curvature in temperature, and it is what prevented the linear model from projecting out "
+"to point 12. The curvature in temperature, :math:`b_{TT} = -4.2`, is smaller, and its 95% "
+"confidence interval just includes zero."
+msgstr ""
+"일차 항은 요인 설계만으로 얻은 것과 비슷하며, 축점 실험과 중심점 실험에서는 모두 :math:`x_T x_S = 0`\\ 이므로 교호작용 항은 변하지 않습니다. 기질 농도의 "
+"곡률 :math:`b_{SS} = -12.2`\\ 는 그 표준오차의 약 아홉 배이고 온도 곡률의 세 배이며, 선형 모형이 점 12까지 제대로 예측하지 못한 것은 이 곡률 "
+"때문입니다. 온도의 곡률 :math:`b_{TT} = -4.2`\\ 는 더 작으며, 그 95% 신뢰구간에는 영이 겨우 포함됩니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The two pure quadratic coefficients sum to :math:`-16.4`, close to the :math:`-17.75` that the "
+"factorial-minus-centre difference estimated before the axial runs were made."
+msgstr ""
+"두 순수 제곱항 계수의 합은 :math:`-16.4`\\ 로, 축점 실험을 하기 전에 요인 설계의 평균에서 중심점을 뺀 차이로 추정한 :math:`-17.75`\\ 에 "
+"가깝습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Checking that the fitted surface stands out from its noise**"
+msgstr "**적합된 표면이 잡음과 구별되는지 확인하기**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The contours of a fitted model separate one setting from another only where :math:`\\hat{y}` "
+"changes by several of its own standard errors; smaller differences can come from the run-to-run "
+"noise alone. For a model with :math:`p` terms fitted to :math:`n` runs, the variance of "
+":math:`\\hat{y}` averaged over the runs is :math:`p\\sigma^2/n`, whatever the design, because the "
+"variance at run :math:`i` is :math:`h_i \\sigma^2` and the :doc:`leverages <../least-squares-"
+"modelling/outliers-discrepancy-leverage-and-influence-of-the-observations>` :math:`h_i` sum to "
+":math:`p`. The check due to Box and Wetz (Technical Report 9, Statistics Department, University of"
+" Wisconsin, 1973) compares the change in :math:`\\hat{y}` over the region with the square root of "
+"this average. A ratio above 4 is the usual requirement (Draper and Smith, *Applied Regression "
+"Analysis*, 3rd edition, Wiley, 1998, chapter 11). The bioreactor has no replicated runs, so "
+":math:`s`, the square root of the residual mean square of the quadratic fit, takes the place of "
+":math:`\\sigma`."
+msgstr ""
+"적합된 모형의 등고선은 :math:`\\hat{y}`\\ 가 자신의 표준오차의 몇 배만큼 변하는 곳에서만 한 설정을 다른 설정과 구별합니다. 그보다 작은 차이는 실험 간 "
+"잡음만으로도 생길 수 있습니다. 항이 :math:`p`\\ 개인 모형을 :math:`n`\\ 번의 실험에 적합할 때, 실험들에 대해 평균한 :math:`\\hat{y}`\\ 의"
+" 분산은 설계와 관계없이 :math:`p\\sigma^2/n`\\ 입니다. 실험 :math:`i`\\ 에서의 분산은 :math:`h_i \\sigma^2`\\ 이고, "
+":doc:`레버리지 <../least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-"
+"observations>` :math:`h_i`\\ 의 합은 :math:`p`\\ 이기 때문입니다. Box와 Wetz의 확인 방법(Technical Report 9, "
+"Statistics Department, University of Wisconsin, 1973)은 영역에서의 :math:`\\hat{y}`\\ 의 변화를 이 평균의 제곱근과 "
+"비교합니다. 보통 이 비가 4보다 클 것을 요구합니다(Draper와 Smith, *Applied Regression Analysis*, 3판, Wiley, 1998, 11장)."
+" 이 생물반응기에는 반복실험이 없으므로, :math:`\\sigma` 대신 이차 적합의 잔차 평균제곱의 제곱근인 :math:`s`\\ 를 사용합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The fitted profit changes by about 62 average standard errors across the nine runs, so the "
+"differences in profit that the model shows among the runs are not an artefact of noise. The check "
+"covers the region of the runs. The predicted maximum lies outside that region, and the "
+":ref:`canonical analysis <DOE-RSM-canonical-analysis>` gives the standard error there."
+msgstr ""
+"적합된 이익은 아홉 번의 실험에 걸쳐 평균 표준오차의 약 62배만큼 변합니다. 따라서 모형이 보여 주는 실험 사이의 이익 차이는 잡음 때문에 생긴 것이 아닙니다. 이 확인은 "
+"실험이 있는 영역에 대한 것입니다. 예측된 최댓점은 그 영역 밖에 있으며, 그곳의 표준오차는 :ref:`정준 분석 <DOE-RSM-canonical-analysis>`\\ 에서"
+" 구합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"That reading depends on :math:`s`, which rests on 3 degrees of freedom and also contains any lack "
+"of fit. Lack of fit makes :math:`s` larger and the ratio smaller. The few degrees of freedom can "
+"make :math:`s` smaller than :math:`\\sigma`, but even at the upper limit of the :ref:`95% "
+"confidence interval <univariate_CI_variance>` for :math:`\\sigma`, 3.7 times :math:`s`, the ratio "
+"is about 17."
+msgstr ""
+"이 해석은 :math:`s`\\ 에 달려 있으며, 이 값은 자유도 3에서 구한 것이고 적합성 결여도 포함합니다. 적합성 결여는 :math:`s`\\ 를 크게 하고 비를 작게 "
+"합니다. 자유도가 적으면 :math:`s`\\ 가 :math:`\\sigma`\\ 보다 작게 나올 수 있지만, :math:`\\sigma`\\ 에 대한 :ref:`95% "
+"신뢰구간 <univariate_CI_variance>`\\ 의 상한인 :math:`s`\\ 의 3.7배를 사용해도 비는 약 17입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The final step in the response surface methodology is to plot this model's contour plot and "
+"predict where to run the next few experiments. As the solid contour lines in the illustration "
+"show, we should run our next experiments roughly at :math:`T` = 343K and :math:`S` = 1.60 g/L "
+"where the expected profit is around $736. We get those two values by eye-balling the solid contour"
+" lines, drawn from the above non-linear model. :ref:`Canonical analysis <DOE-RSM-canonical-"
+"analysis>`, described below, finds it analytically."
+msgstr ""
+"반응 표면 방법의 마지막 단계는 이 모형의 등고선 그림을 그리고 다음 몇 번의 실험을 어디에서 수행할지 예측하는 것입니다. 그림의 실선 등고선에서 보듯이, 다음 실험은 대략 "
+":math:`T` = 343K, :math:`S` = 1.60 g/L에서 수행해야 하며 그곳의 예상 이익은 약 736달러입니다. 이 두 값은 위의 비선형 모형으로 그린 실선 "
+"등고선을 눈으로 읽어 얻은 것입니다. 아래에서 설명하는 :ref:`정준 분석 <DOE-RSM-canonical-analysis>`\\ 은 이를 해석적으로 구합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This is not exactly where the true process optimum is, but it is close to it (the temperature of "
+":math:`T` = 343 K is just a little lower than where the true optimum is)."
+msgstr "이는 공정의 참 최적점과 정확히 같지는 않지만 그에 가깝습니다(온도 :math:`T` = 343 K는 참 최적점보다 조금 낮을 뿐입니다)."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Canonical analysis: the shape of the fitted surface**"
+msgstr "**정준 분석: 적합된 표면의 모양**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The eigenvalues of a fitted quadratic say whether it has a maximum, a minimum, a saddle, or a "
+"ridge, and so whether a single best setting exists. Write the quadratic as :math:`\\hat{y} = b_0 +"
+" \\mathbf{x}^T\\mathbf{b} + \\mathbf{x}^T\\mathbf{B}\\mathbf{x}`, where :math:`\\mathbf{b}` holds "
+"the linear coefficients and the symmetric matrix :math:`\\mathbf{B}` holds the pure quadratic "
+"coefficients on its diagonal and half of each interaction coefficient off it. Setting the gradient"
+" to zero gives the *stationary point* :math:`\\mathbf{x}_s = "
+"-\\tfrac{1}{2}\\mathbf{B}^{-1}\\mathbf{b}`. Each eigenvector of :math:`\\mathbf{B}` is a direction"
+" through it, and its eigenvalue :math:`\\lambda` sets the curvature along that direction: a move "
+"of :math:`t` coded units from the stationary point along the eigenvector changes :math:`\\hat{y}` "
+"by :math:`\\lambda t^2`."
+msgstr ""
+"적합된 이차식의 고윳값은 표면에 최댓점, 최솟점, 안장점, 능선 가운데 무엇이 있는지, 따라서 하나의 가장 좋은 설정이 존재하는지를 알려 줍니다. 이차식을 "
+":math:`\\hat{y} = b_0 + \\mathbf{x}^T\\mathbf{b} + \\mathbf{x}^T\\mathbf{B}\\mathbf{x}`\\ 로 씁시다. "
+"여기서 :math:`\\mathbf{b}`\\ 에는 일차 계수가 들어 있고, 대칭 행렬 :math:`\\mathbf{B}`\\ 에는 대각선에 순수 제곱항의 계수가, 대각선 밖에"
+" 각 교호작용 계수의 절반이 들어 있습니다. 기울기 벡터를 영으로 놓으면 **정상점** :math:`\\mathbf{x}_s = "
+"-\\tfrac{1}{2}\\mathbf{B}^{-1}\\mathbf{b}`\\ 를 얻습니다. :math:`\\mathbf{B}`\\ 의 각 고유벡터는 정상점을 지나는 "
+"방향이며, 그 고윳값 :math:`\\lambda`\\ 는 그 방향의 곡률을 정합니다. 정상점에서 고유벡터를 따라 :math:`t` 코드화 단위만큼 이동하면 "
+":math:`\\hat{y}`\\ 는 :math:`\\lambda t^2`\\ 만큼 변합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "all eigenvalues negative: a maximum; all positive: a minimum; mixed signs: a saddle point;"
+msgstr "모든 고윳값이 음수이면 최댓점, 모두 양수이면 최솟점, 부호가 섞여 있으면 안장점입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"one eigenvalue close to zero: there is almost no curvature along that eigenvector, and the surface"
+" forms a *ridge* in that direction, either level or sloping."
+msgstr "한 고윳값이 영에 가까우면 그 고유벡터를 따라 곡률이 거의 없으며, 표면은 그 방향으로 평평하거나 기울어진 **능선**\\ 을 이룹니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The profit surface is a maximum, at the setting read off the contours by eye. The eigenvector of "
+"the eigenvalue larger in size, :math:`-12.3`, points almost along substrate concentration, and "
+"that of the smaller one, :math:`-4.0`, almost along temperature. For the same move in coded units,"
+" profit therefore falls about three times faster when substrate moves away from its best value "
+"than when temperature does, so the best temperature is the less precisely located of the two. The "
+"stationary point also lies outside the region the design covers, so it is an extrapolation: the "
+"fitted value there has a standard error of 8.3, against an average of 1.88 at the runs. A "
+"confirmation run there is what tests it."
+msgstr ""
+"이익 표면에는 등고선을 눈으로 읽어 얻은 설정에 최댓점이 있습니다. 크기가 더 큰 고윳값 :math:`-12.3`\\ 의 고유벡터는 거의 기질 농도 방향을, 더 작은 고윳값 "
+":math:`-4.0`\\ 의 고유벡터는 거의 온도 방향을 가리킵니다. 따라서 코드화 단위로 똑같이 이동할 때, 기질 농도가 가장 좋은 값에서 벗어나면 온도가 벗어날 때보다 "
+"이익이 약 세 배 빠르게 떨어집니다. 그러므로 두 요인 가운데 가장 좋은 값이 덜 정밀하게 정해지는 것은 온도입니다. 정상점은 또한 설계가 조사한 영역 밖에 있으므로 "
+"외삽입니다. 그곳에서 적합값의 표준오차는 8.3으로, 실험들에서의 평균인 1.88보다 큽니다. 이를 시험하는 것은 그곳에서 수행하는 확인 실험입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A ridge takes one of two forms. On a *stationary ridge* the response is level along the ridge, so "
+"a line (or, with more factors, a plane) of settings gives almost the same best response, and the "
+"choice among them can be made on other grounds, such as cost or ease of control. On a *rising "
+"ridge* the response keeps increasing slowly along it, the stationary point lies far outside the "
+"region, and the next experiments follow the ridge. The *ridge form* of the fitted surface "
+"separates the two cases. It is written about a point near the design and not about the stationary "
+"point. That point is the one on the ridge axis (the line through the stationary point along the "
+"eigenvector whose eigenvalue :math:`\\lambda_k` is near zero) nearest the centre of the design, "
+"and the surface becomes :math:`\\hat{y} = y_0 + \\theta X_k + \\sum_i \\lambda_i X_i^2`. The "
+":math:`X_i` are distances from that point along the eigenvectors, :math:`y_0` is the fitted "
+"response there, and :math:`\\theta` is the slope along the ridge axis. With :math:`\\lambda_k` "
+"near zero, a :math:`\\theta` near zero is a stationary ridge and a clearly nonzero :math:`\\theta`"
+" is a rising ridge. ``optimize_responses`` returns this form as ``ridge_form``. It is not either "
+"of the two forms that Box and Draper name in *Response Surfaces, Mixtures, and Ridge Analyses* "
+"(2007): their *A canonical form* only rotates the axes about the centre of the design and keeps a "
+"slope along every axis, and their *B canonical form* also moves the origin to the stationary point"
+" and has no linear terms. The ``flat_tolerance`` argument sets how small an eigenvalue must be, "
+"relative to the largest, to be read as zero."
+msgstr ""
+"능선에는 두 가지 형태가 있습니다. **정상 능선**\\ 에서는 능선을 따라 반응이 일정하므로, 하나의 선(요인이 더 많으면 평면) 위에 있는 설정들이 거의 같은 가장 좋은 "
+"반응을 줍니다. 그 가운데 어느 것을 고를지는 비용이나 제어의 용이성과 같은 다른 근거로 정할 수 있습니다. **상승 능선**\\ 에서는 능선을 따라 반응이 계속 천천히 "
+"높아지고 정상점은 영역에서 멀리 떨어져 있으며, 다음 실험들은 능선을 따라갑니다. 적합된 표면의 **능선 형식**\\ 은 두 경우를 구별해 줍니다. 이 형식은 정상점이 아니라 "
+"설계 근처의 한 점을 중심으로 씁니다. 그 점은 능선 축(고윳값 :math:`\\lambda_k`\\ 가 영에 가까운 고유벡터를 따라 정상점을 지나는 직선) 위에서 설계의 "
+"중심에 가장 가까운 점이며, 표면은 :math:`\\hat{y} = y_0 + \\theta X_k + \\sum_i \\lambda_i X_i^2`\\ 이 됩니다. "
+":math:`X_i`\\ 는 그 점에서 고유벡터들을 따라 잰 거리이고, :math:`y_0`\\ 은 그곳의 적합된 반응이며, :math:`\\theta`\\ 는 능선 축을 따른"
+" 기울기입니다. :math:`\\lambda_k`\\ 가 영에 가까울 때, :math:`\\theta`\\ 가 영에 가까우면 정상 능선이고 :math:`\\theta`\\ 가 "
+"분명히 영이 아니면 상승 능선입니다. ``optimize_responses``\\ 는 이 형식을 ``ridge_form``\\ 으로 돌려줍니다. 이것은 Box와 Draper가 "
+"*Response Surfaces, Mixtures, and Ridge Analyses*\\ (2007)에서 이름 붙인 두 형식 가운데 어느 것도 아닙니다. 그들의 *A "
+"canonical form*\\ 은 설계의 중심을 기준으로 축을 회전하기만 하고 모든 축에 기울기를 남기며, *B canonical form*\\ 은 원점도 정상점으로 옮기고 "
+"일차 항이 없습니다. ``flat_tolerance`` 인수는 고윳값이 가장 큰 고윳값에 비해 얼마나 작아야 영으로 볼지를 정합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A ridge can also point to a better variable. Along a ridge one factor can be traded for another "
+"with little change in the response: a longer reaction time at a lower temperature, for example, "
+"can give about the same conversion. The process then responds to a combination of the two, a "
+"compound variable, and a model written in that variable needs one factor fewer."
+msgstr ""
+"능선은 더 나은 변수를 알려 줄 수도 있습니다. 능선을 따라가면 반응을 거의 바꾸지 않으면서 한 요인을 다른 요인으로 대신할 수 있습니다. 예를 들어 더 낮은 온도에서 반응 "
+"시간을 더 길게 하면 거의 같은 전환율을 얻을 수 있습니다. 이때 공정은 두 요인의 결합, 즉 복합 변수에 반응하며, 그 변수로 쓴 모형에는 요인이 하나 덜 필요합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"What canonical analysis adds to a contour plot, or to a numerical optimizer, is a description of "
+"the fitted surface that holds in any number of factors. With more than two factors a contour plot "
+"shows two of them at a time, with the rest held fixed, and an optimizer returns one point without "
+"saying how the response changes around it; the eigenvalues say both. When the stationary point is "
+"a saddle, or lies far outside the region of interest, :index:`ridge analysis <pair: ridge "
+"analysis; experiments>` complements it: it finds the settings of highest (or lowest) predicted "
+"response on spheres of increasing radius about a chosen centre, usually the design centre, which "
+"shows how the best predicted response changes as the settings move away from the runs. For a "
+"first-order model that path is the path of steepest ascent."
+msgstr ""
+"정준 분석이 등고선 그림이나 수치 최적화 프로그램에 더해 주는 것은 요인의 수에 관계없이 성립하는, 적합된 표면에 대한 설명입니다. 요인이 두 개보다 많으면 등고선 그림은 "
+"나머지를 고정한 채 한 번에 두 요인만 보여 주고, 최적화 프로그램은 그 주위에서 반응이 어떻게 변하는지 알려 주지 않고 하나의 점만 돌려줍니다. 고윳값은 두 가지를 모두 알려"
+" 줍니다. 정상점이 안장점이거나 관심 영역에서 멀리 떨어져 있을 때는 :index:`능선 분석 <pair: ridge analysis; experiments>`\\ 이 이를 "
+"보완합니다. 능선 분석은 선택한 중심(보통 설계의 중심)에서 반지름을 늘려 가며 각 구 위에서 예측 반응이 가장 높은(또는 가장 낮은) 설정을 찾습니다. 이로써 설정이 "
+"실험들에서 멀어질 때 가장 좋은 예측 반응이 어떻게 변하는지를 볼 수 있습니다. 일차 모형에서는 그 경로가 최대 경사 상승 경로입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Running a composite design in two blocks**"
+msgstr "**합성 설계를 두 블록으로 수행하기**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The axial runs of a composite design are often made days after the factorial, so the two sets of "
+"runs form two :ref:`blocks <DOE_blocking_section>`, and the axial distance decides whether a shift"
+" between them biases the quadratic coefficients. The block effect is orthogonal to every term of "
+"the quadratic model (Box and Hunter, \"`Multi-factor experimental designs for exploring response "
+"surfaces <https://doi.org/10.1214/aoms/1177707047>`_\", *The Annals of Mathematical Statistics*, "
+"**28** (1), 195-241, 1957) when"
+msgstr ""
+"합성 설계의 축점 실험은 요인 설계 실험보다 며칠 뒤에 수행하는 경우가 많으므로, 두 실험 묶음은 두 개의 :ref:`블록 <DOE_blocking_section>`\\ 을 "
+"이룹니다. 둘 사이의 이동이 제곱항 계수를 편향시키는지는 축점 거리에 따라 결정됩니다. 다음 조건이 성립하면 블록 효과는 이차 모형의 모든 항과 직교합니다(Box와 "
+"Hunter, \"`Multi-factor experimental designs for exploring response surfaces "
+"<https://doi.org/10.1214/aoms/1177707047>`__\", *The Annals of Mathematical Statistics*, **28** "
+"(1), 195-241, 1957)."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"for :math:`n_F` factorial runs and :math:`c_c` centre runs in the factorial block, :math:`k` "
+"factors whose :math:`2k` axial points are each run :math:`r` times, and :math:`c_a` centre runs in"
+" the axial block. For the bioreactor, with one centre run (run 6) in the factorial block and none "
+"in the axial block, that distance is 1.26 coded units, not the :math:`\\sqrt{2}` used. With the "
+"same number of centre runs in each block, three each for example, it is exactly :math:`\\sqrt{2}`,"
+" which is also the rotatable distance."
+msgstr ""
+"여기서 요인 설계 블록에는 요인 설계 실험이 :math:`n_F`\\ 번, 중심점 실험이 :math:`c_c`\\ 번 있고, 요인은 :math:`k`\\ 개이며 "
+":math:`2k`\\ 개의 축점에서 각각 :math:`r`\\ 번씩 실험하고, 축점 블록에는 중심점 실험이 :math:`c_a`\\ 번 있습니다. 이 생물반응기에서는 요인 "
+"설계 블록에 중심점 실험이 한 번(실험 6) 있고 축점 블록에는 없으므로, 그 거리는 실제로 사용한 :math:`\\sqrt{2}`\\ 가 아니라 1.26 코드화 단위입니다. "
+"각 블록의 중심점 실험 횟수가 같으면, 예를 들어 세 번씩이면, 그 거리는 정확히 :math:`\\sqrt{2}`\\ 이며 이는 회전 가능한 거리이기도 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The block effect is estimated as $2.75 per day higher for the axial runs. Because the design is "
+"not orthogonally blocked, adding the block term also moves both quadratic coefficients, from "
+":math:`-4.19` to :math:`-4.875` and from :math:`-12.19` to :math:`-12.875`. At the orthogonal "
+"distance the block term would leave them unchanged."
+msgstr ""
+"블록 효과는 축점 실험이 하루 2.75달러 더 높은 것으로 추정됩니다. 이 설계는 직교하게 블록화된 것이 아니므로, 블록 항을 추가하면 두 제곱항 계수도 "
+":math:`-4.19`\\ 에서 :math:`-4.875`\\ 로, :math:`-12.19`\\ 에서 :math:`-12.875`\\ 로 바뀝니다. 직교가 되는 거리에서는 "
+"블록 항을 추가해도 바뀌지 않을 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"These nine runs cannot tell a block effect apart from lack of fit. With no centre run in the axial"
+" block, the block column lies in the same direction as an :math:`x_T^2 x_S^2` term, so fitting "
+"that term instead leaves exactly the same residuals. The $2.75 could therefore be a shift between "
+"the two sets of runs or curvature that the quadratic does not describe. A centre run in the axial "
+"block separates the two."
+msgstr ""
+"이 아홉 번의 실험으로는 블록 효과를 적합성 결여와 구별할 수 없습니다. 축점 블록에 중심점 실험이 없으므로 블록 열은 :math:`x_T^2 x_S^2` 항과 같은 방향에 "
+"있으며, 블록 대신 그 항을 적합해도 잔차는 정확히 같습니다. 따라서 2.75달러는 두 실험 묶음 사이의 이동일 수도 있고, 이차식이 설명하지 못하는 곡률일 수도 있습니다. "
+"축점 블록에 중심점 실험을 한 번 두면 둘을 구별할 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This example has demonstrated the response surface method. Sixteen experiments after the baseline "
+"have brought the process from $407 per day to a region where $725 per day was measured, and the "
+"fitted model points to a nearby setting predicted to give about $736, which a confirmation run "
+"would test. We achieved this by building successive least squares models that approximate the "
+"underlying surface. Those least squares models are built using the tools of fractional and full "
+"factorials and basic optimization theory, to climb the hill of steepest ascent."
+msgstr ""
+"이 예제에서는 반응 표면 방법을 보였습니다. 기준점 이후 열여섯 번의 실험으로 공정을 하루 407달러에서 하루 725달러가 측정된 영역으로 옮겼습니다. 적합된 모형은 약 "
+"736달러를 줄 것으로 예측되는 가까운 설정을 가리키며, 확인 실험으로 이를 시험하게 됩니다. 이는 실제 표면을 근사하는 최소제곱 모형을 차례로 만들어 이룬 것입니다. 이 "
+"최소제곱 모형들은 부분 요인 설계와 완전 요인 설계라는 도구와 기본적인 최적화 이론을 사용하여, 최대 경사 상승 방향으로 올라가도록 만든 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Checking the fit: pure error and the lack-of-fit test"
+msgstr "적합의 확인: 순수 오차와 적합성 결여 검정"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Once a quadratic model is fitted, a natural question is whether it actually describes the surface,"
+" or whether it is still missing a term. Comparing a predicted centre point against its measured "
+"value, as done above, is an informal version of this check. With *replicated* runs it can be made "
+"into a formal test."
+msgstr ""
+"이차 모형을 적합하고 나면, 그 모형이 실제로 표면을 설명하는지, 아니면 아직 빠진 항이 있는지 묻게 됩니다. 위에서처럼 예측된 중심점을 측정값과 비교하는 것은 이 확인의 "
+"비공식적인 형태입니다. **반복실험**\\ 이 있으면 이를 공식적인 검정으로 만들 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The idea is to split the model's residual sum of squares into two parts. Replicated runs, meaning "
+"two or more runs at exactly the same factor-level combination, differ only by noise, so the spread"
+" among their responses estimates the *pure error*: the run-to-run variability of the system, "
+"without reference to any model. Writing :math:`Y_{ij}` for the :math:`j`-th response at the "
+":math:`i`-th replicated combination, :math:`\\bar{Y}_i` for its average, :math:`m` for the number "
+"of replicated combinations, and :math:`n_i` for the number of replicates there, the pure-error sum"
+" of squares is"
+msgstr ""
+"기본 생각은 모형의 잔차 제곱합을 두 부분으로 나누는 것입니다. 반복실험, 즉 정확히 같은 요인 수준 조합에서 수행한 두 번 이상의 실험은 잡음에 의해서만 차이가 나므로, 그 "
+"반응들의 산포는 **순수 오차**\\ 를 추정합니다. 순수 오차는 어떤 모형도 참조하지 않은 시스템의 실험 간 변동입니다. :math:`i`\\ 번째 반복 조합에서 "
+":math:`j`\\ 번째 반응을 :math:`Y_{ij}`, 그 평균을 :math:`\\bar{Y}_i`, 반복 조합의 수를 :math:`m`, 그 조합의 반복실험 횟수를 "
+":math:`n_i`\\ 라고 하면, 순수 오차 제곱합은 다음과 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Whatever is left of the residual sum of squares :math:`\\text{SS}_\\text{E}` is the *lack-of-fit* "
+"sum of squares,"
+msgstr "잔차 제곱합 :math:`\\text{SS}_\\text{E}`\\ 에서 남은 부분이 **적합성 결여** 제곱합입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"which measures the part of the residual that the model failed to explain but that is not just "
+"noise. The degrees of freedom split the same way: with :math:`n` runs and :math:`p` parameters the"
+" residual carries :math:`n - p`, the pure error carries :math:`\\text{df}_\\text{PE} = \\sum_i "
+"(n_i - 1)`, and the lack of fit carries the remainder, :math:`\\text{df}_\\text{LOF} = n - p - "
+"\\text{df}_\\text{PE}`."
+msgstr ""
+"이것은 잔차 가운데 모형이 설명하지 못했지만 단순한 잡음도 아닌 부분을 잽니다. 자유도도 같은 방법으로 나뉩니다. 실험이 :math:`n`\\ 번이고 매개변수가 "
+":math:`p`\\ 개이면 잔차의 자유도는 :math:`n - p`, 순수 오차의 자유도는 :math:`\\text{df}_\\text{PE} = \\sum_i (n_i - "
+"1)`, 적합성 결여의 자유도는 나머지인 :math:`\\text{df}_\\text{LOF} = n - p - \\text{df}_\\text{PE}`\\ 입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"If the model is adequate, the lack-of-fit and pure-error mean squares both estimate the same noise"
+" variance, so their ratio"
+msgstr "모형이 충분하면 적합성 결여 평균제곱과 순수 오차 평균제곱은 모두 같은 잡음 분산을 추정합니다. 따라서 다음 비는"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"follows an :math:`F`-distribution with :math:`\\text{df}_\\text{LOF}` and "
+":math:`\\text{df}_\\text{PE}` degrees of freedom. A large :math:`F`, with a small :math:`p`-value,"
+" is evidence that the model is missing a term (often a higher-order effect). For example, a 15-run"
+" experiment fitting an 8-parameter model, with two combinations each run twice, has "
+":math:`\\text{df}_\\text{PE} = (2-1) + (2-1) = 2` and :math:`\\text{df}_\\text{LOF} = 15 - 8 - 2 ="
+" 5`. An :math:`F`-ratio near 3 there carries a :math:`p`-value of about 0.27, which gives no "
+"reason to doubt the model. The test needs both replicated points (to get "
+":math:`\\text{SS}_\\text{PE}`) and more distinct design points than parameters (to leave some "
+":math:`\\text{df}_\\text{LOF}`)."
+msgstr ""
+"자유도가 :math:`\\text{df}_\\text{LOF}`\\ 와 :math:`\\text{df}_\\text{PE}`\\ 인 :math:`F`-분포를 따릅니다. "
+":math:`F`\\ 가 크고 :math:`p`-값이 작으면 모형에 빠진 항(흔히 고차 효과)이 있다는 증거입니다. 예를 들어 매개변수가 8개인 모형을 적합하는 15회의 "
+"실험에서 두 조합을 각각 두 번씩 실험했다면, :math:`\\text{df}_\\text{PE} = (2-1) + (2-1) = 2`\\ 이고 "
+":math:`\\text{df}_\\text{LOF} = 15 - 8 - 2 = 5`\\ 입니다. 이때 :math:`F`-비가 3 근처이면 :math:`p`-값은 약 "
+"0.27이며, 이는 모형을 의심할 이유가 되지 않습니다. 이 검정에는 (:math:`\\text{SS}_\\text{PE}`\\ 를 구하기 위한) 반복실험 점과, "
+"(:math:`\\text{df}_\\text{LOF}`\\ 를 얼마간 남기기 위한) 매개변수보다 많은 서로 다른 설계점이 모두 필요합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Splitting a sum of squares into parts, each with its own degrees of freedom, extends the "
+":ref:`analysis of variance table <LS-ANOVA-table>` of the least squares chapter, which divided the"
+" total sum of squares into a regression row and a residual row. An :index:`analysis of variance "
+"<pair: analysis of variance; experiments>` of a designed experiment splits the residual row into "
+"lack of fit and pure error when some runs are replicated, and splits the regression row into one "
+"row per group of terms, such as the main effects, the interactions, the quadratic terms or the "
+"blocks. Each group's mean square, its sum of squares divided by its degrees of freedom, is "
+"compared with the residual mean square by an :math:`F` ratio, which shows whether that group "
+"explains more variation than noise would. In an orthogonal design, such as a full factorial, a "
+"group's sum of squares does not depend on which other groups are fitted, so the group rows add up "
+"to the regression row."
+msgstr ""
+"제곱합을 각각 자유도를 가진 부분으로 나누는 것은 최소제곱 장의 :ref:`분산분석표 <LS-ANOVA-table>`\\ 를 확장한 것입니다. 그 표에서는 전체 제곱합을 회귀 "
+"행과 잔차 행으로 나누었습니다. 계획된 실험의 :index:`분산분석 <pair: analysis of variance; experiments>`\\ 에서는 일부 실험을 반복한"
+" 경우 잔차 행을 적합성 결여와 순수 오차로 나누고, 회귀 행은 주효과, 교호작용, 제곱항, 블록과 같은 항의 묶음마다 한 행씩으로 나눕니다. 각 묶음의 평균제곱, 즉 제곱합을"
+" 자유도로 나눈 값을 잔차 평균제곱과 :math:`F` 비로 비교하면, 그 묶음이 잡음으로 설명될 수 있는 것보다 더 많은 변동을 설명하는지 알 수 있습니다. 완전 요인 설계와"
+" 같은 직교 설계에서는 한 묶음의 제곱합이 어떤 다른 묶음을 함께 적합하는지에 의존하지 않으므로, 묶음 행들을 더하면 회귀 행이 됩니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Each :math:`F` ratio in such a table is an :index:`extra sum of squares test <pair: extra sum of "
+"squares test; experiments>`, which judges a group of terms at once rather than one coefficient at "
+"a time. Other texts call it the :index:`general regression significance test <pair: general "
+"regression significance test; experiments>`. It compares two models, one containing the other. The"
+" terms that the larger model adds lower the residual sum of squares, and the test asks whether "
+"they lower it by more than noise would:"
+msgstr ""
+"이런 표에 있는 각 :math:`F` 비는 :index:`추가 제곱합 검정 <pair: extra sum of squares test; experiments>`\\ 이며, 한 "
+"번에 계수 하나가 아니라 항의 묶음을 한꺼번에 판단합니다. 다른 책에서는 이를 :index:`일반 회귀 유의성 검정 <pair: general regression "
+"significance test; experiments>`\\ 이라고 합니다. 이 검정은 한 모형이 다른 모형을 포함하는 두 모형을 비교합니다. 더 큰 모형이 추가하는 항은 "
+"잔차 제곱합을 낮추며, 검정은 그 항들이 잡음으로 생길 수 있는 것보다 더 많이 낮추는지를 묻습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"on :math:`q` and :math:`\\text{df}_\\text{large}` degrees of freedom, where :math:`q` is the "
+"number of added terms and :math:`\\text{df}_\\text{large}` is the residual degrees of freedom of "
+"the larger model."
+msgstr ""
+"자유도는 :math:`q`\\ 와 :math:`\\text{df}_\\text{large}`\\ 입니다. 여기서 :math:`q`\\ 는 추가한 항의 수이고 "
+":math:`\\text{df}_\\text{large}`\\ 는 더 큰 모형의 잔차 자유도입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The least squares chapter's :math:`F`-statistic, the regression mean square over the residual mean"
+" square, is this test with the intercept alone as the smaller model. The lack-of-fit test is this "
+"test with a larger model that gives each distinct factor combination its own mean, so that its "
+"residual sum of squares is :math:`\\text{SS}_\\text{PE}`. The same test checks whether both "
+"quadratic terms of a :ref:`central composite design <DOE_central_composite_designs>` are needed, "
+"or whether the several coefficients of an :ref:`interaction with a categorical factor "
+"<APPS_mixed_level_profile_case_study>` are all zero."
+msgstr ""
+"회귀 평균제곱을 잔차 평균제곱으로 나눈 최소제곱 장의 :math:`F`-통계량은 절편만 있는 모형을 더 작은 모형으로 한 이 검정입니다. 적합성 결여 검정은 서로 다른 요인 "
+"조합마다 고유한 평균을 두는 모형을 더 큰 모형으로 한 이 검정이며, 그 모형의 잔차 제곱합은 :math:`\\text{SS}_\\text{PE}`\\ 입니다. 같은 검정으로 "
+":ref:`중심 합성 설계 <DOE_central_composite_designs>`\\ 의 두 제곱항이 모두 필요한지, 또는 :ref:`범주형 요인과의 교호작용 "
+"<APPS_mixed_level_profile_case_study>`\\ 에 있는 여러 계수가 모두 영인지도 확인합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The lack-of-fit test pools every direction into one number, so it does not say along which axis a "
+"quadratic fails. A composite design can say this, because it measures each factor's slope twice: "
+"from the factor's two axial runs, and from the factorial runs. Under a second-order model the two "
+"slopes agree, so their difference, the *third-order contrast*, estimates the cubic term in that "
+"factor less its terms with another factor squared (for :math:`T` at :math:`\\alpha = \\sqrt{2}`, "
+":math:`b_{TTT} - b_{TSS}`). A contrast several standard errors from zero locates the axis where "
+"the quadratic fails, provided the standard error comes from replicated runs or another estimate of"
+" the run-to-run noise that does not depend on the fitted model."
+msgstr ""
+"적합성 결여 검정은 모든 방향을 하나의 수치로 합치므로, 이차식이 어느 축을 따라 맞지 않는지는 알려 주지 않습니다. 합성 설계는 이를 알려 줄 수 있습니다. 각 요인의 "
+"기울기를 그 요인의 두 축점 실험에서 한 번, 요인 설계 실험에서 한 번, 모두 두 번 측정하기 때문입니다. 이차 모형에서는 두 기울기가 일치하므로, 그 차이인 **삼차 "
+"대비**\\ 는 그 요인의 삼차 항에서 다른 요인의 제곱이 들어 있는 항을 뺀 것을 추정합니다(:math:`\\alpha = \\sqrt{2}`\\ 일 때 :math:`T`\\"
+" 에 대해서는 :math:`b_{TTT} - b_{TSS}`). 대비가 영에서 표준오차의 몇 배만큼 떨어져 있으면 이차식이 맞지 않는 축을 알 수 있습니다. 다만 표준오차를 "
+"반복실험에서, 또는 적합된 모형에 의존하지 않는 실험 간 잡음의 다른 추정치에서 얻어야 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The bioreactor design has no replicated runs, so the code takes the standard deviation from the "
+"residual of the quadratic fit, and with that choice the check cannot flag an axis. Both contrasts "
+"are part of that residual, so on its 3 degrees of freedom neither could exceed :math:`\\sqrt{3} "
+"\\approx 1.7` standard errors, whatever the data. What the numbers do show is where the residual "
+"lies. Of its 15.928 sum of squares, the two contrasts carry 0.803, and the direction the block "
+"term takes up in the :ref:`two-block analysis <DOE-RSM-orthogonal-blocking>` carries the other "
+"15.125. Checking the axes needs a standard deviation that does not come from the fitted model, "
+"such as one from replicated centre runs."
+msgstr ""
+"이 생물반응기 설계에는 반복실험이 없으므로 코드는 이차 적합의 잔차에서 표준편차를 구하며, 이렇게 하면 이 확인으로 어느 축도 찾아낼 수 없습니다. 두 대비가 모두 그 잔차의 "
+"일부이므로, 잔차의 자유도 3에서는 데이터가 무엇이든 어느 대비도 표준오차의 :math:`\\sqrt{3} \\approx 1.7`\\ 배를 넘을 수 없습니다. 이 수치들이 "
+"보여 주는 것은 잔차가 어디에 있는지입니다. 잔차 제곱합 15.928 가운데 두 대비가 0.803을, :ref:`두 블록 분석 <DOE-RSM-orthogonal-"
+"blocking>`\\ 에서 블록 항이 차지하는 방향이 나머지 15.125를 차지합니다. 축을 확인하려면 반복한 중심점 실험에서 얻은 것처럼, 적합된 모형에서 나오지 않은 "
+"표준편차가 필요합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**When the quadratic does not fit: transforming the response or a factor**"
+msgstr "**이차식이 맞지 않을 때: 반응이나 요인의 변환**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A surface that a quadratic describes poorly in :math:`y` may be described well after a "
+"transformation of the response or of a factor. The *Box-Cox transformation* uses the powers "
+":math:`y^\\lambda` of the :ref:`section on model linearity <LS-model-linearity>`, written as "
+":math:`(y^\\lambda - 1)/\\lambda` so that :math:`\\lambda = 0` gives :math:`\\ln y`, and chooses "
+":math:`\\lambda` by maximum likelihood for the model being fitted. It needs a response that is "
+"positive at every run; a response with zero or negative values has a constant added to it first. "
+"When the factors act multiplicatively, :math:`y = f_1(x_1)\\, f_2(x_2)`, the interaction in "
+":math:`y` disappears in :math:`\\ln y = \\ln f_1(x_1) + \\ln f_2(x_2)`, so the model needs fewer "
+"terms."
+msgstr ""
+":math:`y`\\ 로는 이차식이 잘 설명하지 못하는 표면도 반응이나 요인을 변환하면 잘 설명될 수 있습니다. **Box-Cox 변환**\\ 은 :ref:`모형의 선형성에 "
+"관한 절 <LS-model-linearity>`\\ 에 나오는 거듭제곱 :math:`y^\\lambda`\\ 를 사용합니다. 이를 :math:`(y^\\lambda - "
+"1)/\\lambda`\\ 로 써서 :math:`\\lambda = 0`\\ 이면 :math:`\\ln y`\\ 가 되게 하고, 적합하려는 모형에 대해 최대가능도로 "
+":math:`\\lambda`\\ 를 선택합니다. 이 변환에는 모든 실험에서 양수인 반응이 필요하며, 영이나 음수 값이 있는 반응에는 먼저 상수를 더합니다. 요인들이 곱으로 "
+"작용하여 :math:`y = f_1(x_1)\\, f_2(x_2)`\\ 이면, :math:`y`\\ 에 있는 교호작용이 :math:`\\ln y = \\ln f_1(x_1) +"
+" \\ln f_2(x_2)`\\ 에서는 사라지므로 모형에 필요한 항이 줄어듭니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The *Box-Tidwell method* transforms a factor instead: it estimates the power :math:`\\gamma` for "
+"which the response is closest to a straight line in :math:`x^\\gamma`, with :math:`x` in its own "
+"positive units, not coded ones. In ``process_improve``, ``analyze_experiment(..., "
+"transform=\"box_cox\")`` fits the model to the transformed response and reports :math:`\\lambda` "
+"as ``box_cox_lambda`` in its ``model_summary``, and ``process_improve.regression.box_tidwell`` "
+"estimates the power of a factor."
+msgstr ""
+"**Box-Tidwell 방법**\\ 은 이와 달리 요인을 변환합니다. 반응이 :math:`x^\\gamma`\\ 에 대해 직선에 가장 가까워지는 거듭제곱 "
+":math:`\\gamma`\\ 를 추정하며, :math:`x`\\ 는 코드화 단위가 아니라 양수인 원래 단위로 나타냅니다. ``process_improve``\\ 에서 "
+"``analyze_experiment(..., transform=\"box_cox\")``\\ 는 변환한 반응에 모형을 적합하고 :math:`\\lambda`\\ 를 "
+"``model_summary``\\ 의 ``box_cox_lambda``\\ 로 보고하며, ``process_improve.regression.box_tidwell``\\ 은 "
+"요인의 거듭제곱을 추정합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Both transformations are monotonic. The Box-Cox form keeps the order of the responses for every "
+":math:`\\lambda`, and a power of a factor keeps or reverses the order of its settings. A maximum "
+"inside the region therefore remains a maximum after either one, and the model still needs "
+"curvature terms to locate it. What they can remove is curvature or interaction that comes from the"
+" scale on which the response or the factor is measured."
+msgstr ""
+"두 변환은 모두 단조입니다. Box-Cox 형태는 모든 :math:`\\lambda`\\ 에 대해 반응의 순서를 유지하고, 요인의 거듭제곱은 설정의 순서를 유지하거나 "
+"뒤집습니다. 따라서 영역 안의 최댓점은 어느 변환을 하더라도 여전히 최댓점이며, 그 위치를 찾으려면 모형에 여전히 곡률 항이 필요합니다. 이 변환으로 없앨 수 있는 것은 "
+"반응이나 요인을 측정하는 척도에서 생긴 곡률이나 교호작용입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Box-Behnken designs"
+msgstr "Box-Behnken 설계"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"A :index:`Box-Behnken design <pair: Box-Behnken designs; experiments>` (BBD) is a three-level "
+"(:math:`-1, 0, +1`) response surface design that supports the same full second-order (quadratic) "
+"model as the central composite design above. Box and Behnken (1960) constructed them by combining "
+"two-level factorials with incomplete block designs. Each non-centre run sets a small group of "
+"factors to their extremes, a two-level factorial in that group, while all the remaining factors "
+"are held at the centre. The group is a pair of factors for three to five factors, and three "
+"factors for six and seven; with three factors the runs are the midpoints of the edges of the "
+"experimental cube. Centre points are then replicated, to estimate the pure error and to stabilise "
+"the prediction near the middle of the region."
+msgstr ""
+":index:`Box-Behnken 설계 <pair: Box-Behnken designs; experiments>`\\ (BBD, *Box-Behnken design*)는 세 "
+"수준(:math:`-1, 0, +1`)의 반응 표면 설계로, 위의 중심 합성 설계와 같은 완전한 이차 모형을 적합할 수 있습니다. Box와 Behnken(1960)은 두 수준 "
+"요인 설계를 불완비 블록 설계와 결합하여 이 설계를 만들었습니다. 중심점이 아닌 각 실험에서는 소수의 요인으로 된 묶음을 양 끝 수준에 두어 그 묶음 안에서 두 수준 요인 "
+"설계를 이루고, 나머지 요인은 모두 중심에 고정합니다. 묶음은 요인이 세 개에서 다섯 개이면 요인 두 개, 여섯 개와 일곱 개이면 요인 세 개입니다. 요인이 세 개일 때 실험은"
+" 실험 정육면체의 모서리 중점에 놓입니다. 그다음 순수 오차를 추정하고 영역 가운데 근처의 예측을 안정시키기 위해 중심점 실험을 반복합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"**The defining feature.** A BBD places no runs at the cube vertices: there is no run with every "
+"factor simultaneously at its high or low setting. All the design points lie on a sphere of radius "
+":math:`\\sqrt{2}` in coded units (:math:`\\sqrt{3}` for six and seven factors), plus the centre. "
+"This single property is what separates a BBD from a central composite design (CCD), and it drives "
+"every practical consequence. Because the extreme corner combinations are never required, a BBD is "
+"attractive when the corners of the region are infeasible, unsafe, or physically meaningless: high "
+"temperature with high pressure and high concentration all at once, for example. It also keeps each"
+" factor at three operationally convenient settings, which simplifies the execution."
+msgstr ""
+"**정의가 되는 특징.** BBD는 정육면체의 꼭짓점에 실험을 두지 않습니다. 즉 모든 요인이 동시에 높은 설정이나 낮은 설정에 있는 실험이 없습니다. 모든 설계점은 코드화 "
+"단위로 반지름이 :math:`\\sqrt{2}`\\ (요인이 여섯 개와 일곱 개이면 :math:`\\sqrt{3}`)인 구 위에 있으며, 여기에 중심이 더해집니다. 이 하나의 "
+"성질이 BBD를 중심 합성 설계(CCD)와 구별하며, 모든 실무적 결과가 여기에서 나옵니다. 극단적인 꼭짓점 조합이 전혀 필요하지 않으므로, 영역의 꼭짓점을 실행할 수 없거나 "
+"안전하지 않거나 물리적으로 의미가 없을 때 BBD가 매력적입니다. 예를 들면 높은 온도, 높은 압력, 높은 농도를 모두 동시에 적용하는 경우입니다. 또한 각 요인을 운전하기 "
+"편리한 세 설정에만 두므로 실험을 수행하기가 더 간단합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "A BBD has these properties:"
+msgstr "BBD의 성질은 다음과 같습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"it fits the full quadratic model: intercept, linear, two-factor interaction, and pure quadratic "
+"terms;"
+msgstr "완전한 이차 모형, 즉 절편, 일차 항, 두 요인 교호작용, 순수 제곱항을 적합합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "it requires at least three factors, and does not exist for two;"
+msgstr "요인이 적어도 세 개 필요하며, 두 개일 때는 존재하지 않습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"it is rotatable for :math:`k = 4` (and :math:`k = 7`), and nearly rotatable for the other factor "
+"counts, including :math:`k = 3`, giving roughly uniform prediction variance at a fixed distance "
+"from the centre;"
+msgstr ""
+":math:`k = 4`\\ (그리고 :math:`k = 7`)일 때 회전 가능하고, :math:`k = 3`\\ 을 포함한 다른 요인 수에서는 거의 회전 가능하므로, 중심에서"
+" 거리가 일정하면 예측 분산이 대략 균일합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"it is spherical rather than cuboidal: the prediction quality is good in the interior, and degrades"
+" towards the corners, where there is no design support."
+msgstr "직육면체가 아니라 구형입니다. 예측 품질은 내부에서 좋고, 설계점이 없는 꼭짓점 쪽으로 갈수록 나빠집니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The run count, and how it compares with a rotatable CCD, is what usually decides the matter in "
+"practice."
+msgstr "실제로는 실험 횟수와, 이를 회전 가능한 CCD와 비교한 결과가 선택을 결정하는 경우가 많습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Run counts for a Box-Behnken design."
+msgstr "Box-Behnken 설계의 실험 횟수."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Factors :math:`k`"
+msgstr "요인의 수 :math:`k`"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Non-centre runs"
+msgstr "중심점이 아닌 실험"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Centre points (typical)"
+msgstr "중심점(일반적인 수)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Total runs"
+msgstr "전체 실험 횟수"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Box-Behnken compared with central composite designs."
+msgstr "Box-Behnken 설계와 중심 합성 설계의 비교."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Aspect"
+msgstr "항목"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Central composite"
+msgstr "중심 합성"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Factor levels"
+msgstr "요인의 수준 수"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "5 (rotatable) or 3 (face-centred)"
+msgstr "5(회전 가능) 또는 3(면 중심)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Corner runs"
+msgstr "꼭짓점 실험"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "none"
+msgstr "없음"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "yes (the factorial portion)"
+msgstr "있음(요인 설계 부분)"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Region shape"
+msgstr "영역의 모양"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "spherical"
+msgstr "구형"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "spherical or cuboidal"
+msgstr "구형 또는 직육면체"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Runs at :math:`k = 3`"
+msgstr ":math:`k = 3`\\ 일 때의 실험 횟수"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "about 20"
+msgstr "약 20"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Sequential build"
+msgstr "순차적 구성"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "no"
+msgstr "불가능"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "yes: augment a factorial with axial and centre points"
+msgstr "가능: 요인 설계를 축점과 중심점으로 확장"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Prediction at corners"
+msgstr "꼭짓점에서의 예측"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "weak"
+msgstr "약함"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "strong"
+msgstr "강함"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"For three and four factors a BBD is usually more economical than a rotatable CCD. The trade-off is"
+" that a BBD cannot be assembled sequentially from a screening factorial, and it should not be used"
+" when the corner conditions are themselves of interest, since the model is effectively "
+"extrapolating there."
+msgstr ""
+"요인이 세 개와 네 개일 때는 보통 BBD가 회전 가능한 CCD보다 경제적입니다. 그 대신 BBD는 선별용 요인 설계에서 순차적으로 구성할 수 없습니다. 또한 꼭짓점의 조건 "
+"자체가 관심 대상일 때는 사용해서는 안 됩니다. 그곳에서 모형은 사실상 외삽을 하기 때문입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"**Where they are used.** Box-Behnken designs are an optimisation-stage tool, reached once "
+"screening has reduced the factor set to roughly three to five important continuous factors. They "
+"are common in analytical method development and analytical quality by design (HPLC and other "
+"separations), in pharmaceutical formulation and quality by design, in fermentation and bioprocess "
+"optimisation, in extraction, and in food and beverage science. In each case the appeal is the "
+"same: a compact second-order design that never asks for the dangerous or impossible corner of the "
+"operating space."
+msgstr ""
+"**사용되는 분야.** Box-Behnken 설계는 선별을 통해 요인이 대략 세 개에서 다섯 개의 중요한 연속형 요인으로 줄어든 뒤의 최적화 단계에서 사용하는 도구입니다. "
+"분석법 개발과 분석법의 설계 기반 품질 고도화(HPLC와 그 밖의 분리), 의약품 제형과 설계 기반 품질 고도화, 발효와 바이오공정 최적화, 추출, 식품 및 음료 과학에서 흔히"
+" 사용합니다. 어느 경우든 장점은 같습니다. 운전 공간에서 위험하거나 불가능한 꼭짓점을 결코 요구하지 않는, 크기가 작은 이차 설계라는 것입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "There are three situations where a BBD is the wrong choice:"
+msgstr "BBD가 알맞지 않은 상황은 세 가지입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"with only two factors, or when the corner conditions must be explored: use a CCD, or a face-"
+"centred CCD;"
+msgstr "요인이 두 개뿐이거나 꼭짓점의 조건을 반드시 조사해야 할 때: CCD나 면 중심 CCD를 사용하십시오."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"when a sequential path from screening to response surface modelling is planned: a CCD augments a "
+"factorial directly, whereas a BBD does not;"
+msgstr "선별에서 반응 표면 모형화까지 순차적으로 진행할 계획일 때: CCD는 요인 설계를 직접 확장하지만 BBD는 그렇지 않습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"with categorical factors, or hard constraints on the region: prefer an :ref:`optimal (D- or I-) "
+"design <DOE-optimal-designs>`."
+msgstr "범주형 요인이 있거나 영역에 엄격한 제약이 있을 때: :ref:`최적 설계(D- 또는 I-최적) <DOE-optimal-designs>`\\ 를 우선하십시오."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, generates Box-Behnken and "
+"central composite designs for factors a reader enters, simulates their results from a process with"
+" a known model, and analyses them, in the browser."
+msgstr ""
+"실험계획 앱인 `Factorial <https://factori.al/>`__\\ 은 독자가 입력한 요인에 대해 Box-Behnken 설계와 중심 합성 설계를 만들고, 모형이 "
+"알려진 공정에서 결과를 모의 생성하여 분석하는 일을 브라우저에서 수행합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "**Readings**"
+msgstr "**읽을거리**"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Box, G.E.P. and Behnken, D.W.: \"Some New Three Level Designs for the Study of Quantitative "
+"Variables\", *Technometrics*, **2**, 455--475, 1960. `doi:10.1080/00401706.1960.10489912 "
+"<https://doi.org/10.1080/00401706.1960.10489912>`__"
+msgstr ""
+"Box, G.E.P., Behnken, D.W.: \"Some New Three Level Designs for the Study of Quantitative "
+"Variables\", *Technometrics*, **2**, 455--475, 1960. `doi:10.1080/00401706.1960.10489912 "
+"<https://doi.org/10.1080/00401706.1960.10489912>`__"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, the chapter on second-order "
+"designs; and Montgomery, *Design and Analysis of Experiments*, the response surface chapter."
+msgstr ""
+"Myers, Montgomery, Anderson-Cook, *Response Surface Methodology*, 이차 설계에 대한 장. 그리고 Montgomery, "
+"*Design and Analysis of Experiments*, 반응 표면에 대한 장."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "The general approach for response surface modelling"
+msgstr "반응 표면 모형화의 일반적인 절차"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Start at your baseline conditions and identify the main factors based on physics of the process, "
+"operator input, expert opinion input, and intuition. Also be aware of any constraints, especially "
+"for safe process operation. Perform factorial experiments (full or fractional factorials), "
+"completely randomized. Use the results from the experiment to estimate a linear model of the "
+"system:"
+msgstr ""
+"기준 조건에서 시작하여, 공정의 물리, 작업자의 의견, 전문가의 의견, 직관을 바탕으로 주요 요인을 찾습니다. 모든 제약, 특히 공정의 안전한 운전을 위한 제약도 파악해 "
+"둡니다. 요인 실험(완전 요인 설계 또는 부분 요인 설계)을 완전히 무작위화하여 수행합니다. 실험 결과로 시스템의 선형 모형을 추정합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Far from the optimum the main effects are usually larger than the two-factor interactions. When "
+"that holds, the interaction terms are small enough to leave out of the direction calculation in "
+"the next step. Check it rather than assume it: if an interaction is comparable to or larger than "
+"the main effects, the simple gradient step below does not apply (see the note after this list). "
+"Any main effects that are not significant may be dropped for future iterations."
+msgstr ""
+"최적점에서 멀리 떨어져 있으면 보통 주효과가 두 요인 교호작용보다 큽니다. 그럴 때는 교호작용 항이 작으므로 다음 단계의 방향 계산에서 제외할 수 있습니다. 이를 가정하지 말고"
+" 확인하십시오. 교호작용이 주효과와 비슷하거나 더 크면 아래의 간단한 기울기 단계를 적용할 수 없습니다(이 목록 뒤의 설명을 참고하십시오). 유의하지 않은 주효과는 이후의 "
+"반복에서 제외할 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Use the model to estimate the path of steepest ascent (or descent if minimizing :math:`y`):"
+msgstr "모형을 사용하여 최대 경사 상승 경로(:math:`y`\\ 를 최소화할 때는 하강 경로)를 추정합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a "
+"certain amount, :math:`\\Delta x_A`. Then move the other factors: :math:`\\Delta x_i = "
+"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`\\Delta x_C` is moved by "
+":math:`\\frac{b_C}{b_A} \\Delta x_A`."
+msgstr ""
+"최대 경사 상승 경로를 따라 올라갑니다. 요인 가운데 하나, 예를 들어 :math:`x_A`\\ 를 일정한 크기 :math:`\\Delta x_A`\\ 만큼 움직입니다. 그런 "
+"다음 나머지 요인을 :math:`\\Delta x_i = \\frac{b_i}{b_A} \\Delta x_A`\\ 만큼 움직입니다. 예를 들어 :math:`\\Delta "
+"x_C`\\ 는 :math:`\\frac{b_C}{b_A} \\Delta x_A`\\ 입니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"This simple ratio is the gradient of the *first-order* (planar) part of the model, so it is a "
+"useful direction to climb while the main effects are large compared with the two-factor "
+"interactions, the curvature and the noise. If the two-factor interactions are similar to, or "
+"larger than, the main effects, the fitted surface is a twisted plane rather than a flat one, and "
+"the direction of steepest ascent turns as you move. In that case, do not follow the linear "
+"gradient blindly: draw the contour plot of the fitted model and read the next point off the "
+"surface, or move to a second-order design (:ref:`central composite design "
+"<DOE_central_composite_designs>`) that can describe the curvature."
+msgstr ""
+"이 간단한 비는 모형에서 **일차**\\ (평면) 부분의 기울기이므로, 주효과가 두 요인 교호작용, 곡률, 잡음에 비해 클 때 올라가기에 유용한 방향입니다. 두 요인 교호작용이"
+" 주효과와 비슷하거나 더 크면 적합된 표면은 평평한 평면이 아니라 비틀린 평면이며, 이동함에 따라 최대 경사 상승 방향이 바뀝니다. 그럴 때는 선형 기울기를 그대로 따라가지 "
+"마십시오. 적합된 모형의 등고선 그림을 그려 표면에서 다음 점을 읽거나, 곡률을 설명할 수 있는 이차 설계(:ref:`중심 합성 설계 "
+"<DOE_central_composite_designs>`)로 넘어가십시오."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"If any of the :math:`\\Delta x_i` values are too large to safely implement, then take a smaller "
+"proportional step in all factors. Recall that these are coded units, so unscale them to obtain the"
+" move amount in real-world units. The direction itself depends on the factor ranges chosen for the"
+" coding, as shown for the bioreactor in the :ref:`two-variable example <DOE-RSM-coding-and-path>`."
+msgstr ""
+":math:`\\Delta x_i` 값 가운데 어느 하나라도 너무 커서 안전하게 적용할 수 없다면, 모든 요인에서 같은 비율로 더 작은 걸음을 사용하십시오. 이 값들은 코드화 "
+"단위이므로, 척도를 되돌려 실제 단위의 이동량을 구합니다. 생물반응기에 대한 :ref:`두 변수 예제 <DOE-RSM-coding-and-path>`\\ 에서 보았듯이, 방향 "
+"자체는 코드화에 사용한 요인 범위에 따라 달라집니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"One can make several sequential steps until the response starts to level off, or if you become "
+"certain you have entered a different operating mode of the process."
+msgstr "반응이 더 이상 높아지지 않기 시작할 때까지, 또는 공정이 다른 운전 방식에 들어섰다고 확신할 때까지 순차적인 걸음을 여러 번 이동할 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"At this point you repeat the factorial experiment from step 1, making the last best response value"
+" your new baseline. This is also a good point to reintroduce factors that you may have omitted "
+"earlier. Also, if you have a binary factor; investigate the effect of alternating its sign at this"
+" point. These additional factorial experiments should also include center points."
+msgstr ""
+"이때 마지막으로 가장 좋았던 반응값을 새로운 기준점으로 하여 1단계부터 요인 실험을 반복합니다. 이때는 앞에서 제외했을 수 있는 요인을 다시 포함하기에도 좋은 시점입니다. 또한"
+" 두 값만 가지는 요인이 있으면 이 시점에서 그 부호를 바꾸는 효과를 조사하십시오. 이런 추가 요인 실험에는 중심점도 포함해야 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Repeat steps 1 through 5 until the linear model estimate starts to show evidence of curvature, or "
+"that the interaction terms start to dominate the main effects. This indicates that a plane no "
+"longer describes the surface, as happens near an optimum, and also on a ridge or near a saddle."
+msgstr ""
+"선형 모형의 추정에서 곡률의 증거가 나타나기 시작하거나 교호작용 항이 주효과보다 커지기 시작할 때까지 1단계부터 5단계까지 반복합니다. 이는 평면이 더 이상 표면을 설명하지 "
+"못한다는 것을 나타내며, 최적점 근처뿐 아니라 능선 위나 안장점 근처에서도 일어납니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Curvature can be assessed by comparing the predicted center point, i.e. the model's intercept = "
+":math:`b_0`, against the actual center point response(s). The difference between the factorial "
+"average and the centre average estimates the sum of the pure quadratic coefficients; a difference "
+"that is large compared with its standard error, :math:`s\\sqrt{1/n_F + 1/n_C}`, indicates the "
+"response surface is curved."
+msgstr ""
+"곡률은 예측된 중심점, 즉 모형의 절편 = :math:`b_0`\\ 을 실제 중심점의 반응과 비교하여 평가할 수 있습니다. 요인 설계의 평균과 중심점의 평균 사이의 차이는 순수"
+" 제곱항 계수의 합을 추정합니다. 이 차이가 그 표준오차 :math:`s\\sqrt{1/n_F + 1/n_C}`\\ 에 비해 크면 반응 표면이 휘어 있다는 것을 나타냅니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"If there is curvature, add axial points to expand the factorial into a central composite design. "
+"Now estimate a quadratic model of the form:"
+msgstr "곡률이 있으면 축점을 추가하여 요인 설계를 중심 합성 설계로 확장합니다. 그리고 다음 형태의 이차 모형을 추정합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Draw contour plots of this estimated response surface (all data analysis software packages have "
+"contour plotting functions) and determine where to place your sequential experiments. You can also"
+" find the model's :ref:`stationary point <DOE-RSM-canonical-analysis>` analytically by taking "
+"derivatives of the model function. It can be a maximum, a minimum or a saddle point, and canonical"
+" analysis tells which."
+msgstr ""
+"이 추정된 반응 표면의 등고선 그림을 그리고(모든 데이터 분석 소프트웨어 패키지에는 등고선 그리기 기능이 있습니다) 순차 실험을 어디에 배치할지 결정합니다. 모형 함수를 "
+"미분하여 모형의 :ref:`정상점 <DOE-RSM-canonical-analysis>`\\ 을 해석적으로 찾을 수도 있습니다. 정상점은 최댓점, 최솟점, 안장점 가운데 하나일 "
+"수 있으며, 어느 것인지는 정준 분석으로 알 수 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "What is the response variable when optimizing more than one outcome?"
+msgstr "둘 이상의 결과를 최적화할 때 반응 변수는 무엇인가?"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Response surface methods consider optimization of a single outcome, or response variable, called "
+":math:`y`. In many instances we are interested in just a single response, but more often we are "
+"interested in a multi-objective response, i.e. there are trade-offs. For example we can achieve a "
+"higher production rate, but it is at the expense of more energy."
+msgstr ""
+"반응 표면 방법은 :math:`y`\\ 라고 부르는 하나의 결과, 즉 하나의 반응 변수의 최적화를 다룹니다. 하나의 반응에만 관심이 있는 경우도 많지만, 여러 목적이 있는 "
+"반응, 즉 절충이 있는 경우에 관심이 있을 때가 더 많습니다. 예를 들어 생산 속도를 높일 수 있지만 그 대가로 에너지를 더 많이 쓰게 됩니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"One way to balance all competing objectives is to rephrase the :math:`y` variable in terms of "
+"total costs, or better still, net profit. This makes calculating the :math:`y` value more complex,"
+" as we have to know the various costs and their relative weightings to calculate the profit. Now "
+"you have a single :math:`y` to work with. That is the route taken in the bioreactor example "
+"throughout this section."
+msgstr ""
+"경쟁하는 모든 목적의 균형을 맞추는 한 가지 방법은 :math:`y` 변수를 총비용으로, 더 좋게는 순이익으로 바꾸어 나타내는 것입니다. 이익을 계산하려면 여러 비용과 그 "
+"상대적인 가중치를 알아야 하므로 :math:`y` 값의 계산은 더 복잡해집니다. 그러나 이제 하나의 :math:`y`\\ 만 다루면 됩니다. 이 절 전체의 생물반응기 예제에서는"
+" 이 방법을 택했습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Another way is to superimpose the response surfaces of two or more :math:`y`-variables. This is "
+"tremendously helpful when discussing and evaluating alternate operating points, because plant "
+"managers and operators can then visually see the trade-offs."
+msgstr ""
+"또 다른 방법은 둘 이상의 :math:`y`-변수의 반응 표면을 겹쳐 그리는 것입니다. 공장 관리자와 작업자가 절충을 눈으로 볼 수 있으므로, 여러 운전 조건을 논의하고 평가할"
+" 때 매우 유용합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Both routes, and a third that grades each response and optimizes the combination, are covered in "
+"the section on :ref:`multi-response optimization <DOE-multi-response-optimization>`, which "
+"continues this same bioreactor example with a second response measured alongside profit."
+msgstr ""
+"이 두 방법과, 각 반응에 점수를 매기고 그 결합을 최적화하는 세 번째 방법은 :ref:`여러 반응의 최적화 <DOE-multi-response-optimization>` "
+"절에서 다룹니다. 그 절에서는 바로 이 생물반응기 예제를, 이익과 함께 두 번째 반응을 측정하여 이어 갑니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Summary"
+msgstr "요약"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"In the previous sections we used factorials and fractional factorials for screening the important "
+"factors. When we move to process optimization,  we are assuming that we have already identified "
+"the important variables. In fact, we might find that variables that were previously important, "
+"appear unimportant as we approach the optimum. Conversely, variables that might have been dropped "
+"out earlier, become important at the optimum."
+msgstr ""
+"앞의 절들에서는 요인 설계와 부분 요인 설계를 사용하여 중요한 요인을 선별했습니다. 공정 최적화로 넘어갈 때는 중요한 변수를 이미 찾았다고 가정합니다. 실제로는 이전에 중요했던"
+" 변수가 최적점에 가까워지면서 중요하지 않게 보일 수 있습니다. 반대로 앞에서 제외했을 수 있는 변수가 최적점에서 중요해지기도 합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Response surface methods generally work best when the variables we adjust are numerically "
+"continuous. Categorical variables (yes/no, catalyst A or B) are handled by fixing them at one or "
+"the other value, and then performing the optimization conditional on those selected values. It is "
+"always worth investigating the alternative values once the optimum has been reached."
+msgstr ""
+"반응 표면 방법은 일반적으로 조정하는 변수가 연속적인 수치일 때 가장 잘 작동합니다. 범주형 변수(예/아니요, 촉매 A 또는 B)는 한 값에 고정한 다음, 선택한 그 값을 "
+"조건으로 하여 최적화를 수행합니다. 최적점에 도달한 뒤에는 항상 다른 값도 조사해 볼 가치가 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Many software packages provide tools that help with an RSM study. The ``process_improve`` package "
+"used in this section is one: ``analyze_experiment`` fits a model and tests for curvature, and "
+"``optimize_responses`` finds the stationary point of a fitted quadratic model and classifies it."
+msgstr ""
+"많은 소프트웨어 패키지가 RSM 연구에 도움이 되는 도구를 제공합니다. 이 절에서 사용한 ``process_improve`` 패키지도 그 가운데 하나입니다. "
+"``analyze_experiment``\\ 는 모형을 적합하고 곡률을 검정하며, ``optimize_responses``\\ 는 적합된 이차 모형의 정상점을 찾아 분류합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Evolutionary operation"
+msgstr "진화적 조업"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Evolutionary operation (EVOP) is a tool to help maintain a full-scale process at its optimum. "
+"Since the process is not constant, the optimum will gradually move away from its current operating"
+" point. Chemical processes drift due to things such as heat-exchanger fouling, build-up inside "
+"reactors and tubing, catalyst deactivation, and other slowly varying disturbances in the system."
+msgstr ""
+"진화적 조업(EVOP, *evolutionary operation*)은 실제 생산 규모의 공정을 최적점에 유지하는 데 도움이 되는 도구입니다. 공정은 일정하지 않으므로 최적점은"
+" 현재 운전 조건에서 서서히 멀어집니다. 화학 공정은 열교환기의 오염, 반응기와 배관 내부의 침적물, 촉매의 비활성화, 그 밖에 시스템에서 천천히 변하는 외란 때문에 드리프트가"
+" 생깁니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"EVOP is an iterative hunt for the process optimum by making small perturbations to the system. "
+"Similar to response surface methods, once every iteration is completed, the process is moved "
+"towards the optimum. The model used to determine the move direction and levels of next operation "
+"are from full or fractional factorials, or designs that estimate curvature, like the central "
+"composite design."
+msgstr ""
+"EVOP는 시스템에 작은 변화를 주면서 공정의 최적점을 반복하여 찾는 방법입니다. 반응 표면 방법과 비슷하게, 한 번의 반복이 끝날 때마다 공정을 최적점 쪽으로 옮깁니다. 이동"
+" 방향과 다음 운전의 수준을 정하는 모형은 완전 요인 설계나 부분 요인 설계, 또는 중심 합성 설계처럼 곡률을 추정하는 설계에서 얻습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"Because every experimental run is a run that is expected to produce saleable product (we don't "
+"want off-specification product), the range over which each factor is varied must be small. "
+"Replicate runs are also made to separate the signal from noise, because the optimum region is "
+"usually flat."
+msgstr ""
+"모든 실험에서 판매할 수 있는 제품이 나와야 하므로(규격을 벗어난 제품은 원하지 않습니다), 각 요인을 바꾸는 범위는 작아야 합니다. 최적점이 있는 영역은 보통 평평하므로, "
+"신호를 잡음과 구별하기 위해 반복실험도 수행합니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Some examples of the success of EVOP and a review paper are in these readings:"
+msgstr "EVOP의 성공 사례와 개관 논문은 다음 읽을거리에 있습니다."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"George Box: \"`Evolutionary Operation: A Method for Increasing Industrial Productivity "
+"<https://www.jstor.org/stable/2985505>`_\", *Journal of the Royal Statistical Society* (Applied "
+"Statistics), **6**, 81 - 101, 1957."
+msgstr ""
+"George Box: \"`Evolutionary Operation: A Method for Increasing Industrial Productivity "
+"<https://www.jstor.org/stable/2985505>`__\", *Journal of the Royal Statistical Society* (Applied "
+"Statistics), **6**, 81 - 101, 1957."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"William G. Hunter and J. R. Kittrell, \"`Evolutionary Operation: A Review "
+"<https://www.jstor.org/stable/1266686>`_\", *Technometrics*, **8**, 389-397, 1966."
+msgstr ""
+"William G. Hunter, J. R. Kittrell, \"`Evolutionary Operation: A Review "
+"<https://www.jstor.org/stable/1266686>`__\", *Technometrics*, **8**, 389-397, 1966."
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid "Current-day examples of EVOP do not appear much in the scientific literature."
+msgstr "최근의 EVOP 사례는 과학 문헌에 그리 많이 나오지 않습니다."
