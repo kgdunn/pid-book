@@ -1,0 +1,1022 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "A worked OMARS study: four factors on a fed-batch bioreactor"
+msgstr "OMARS 研究示例：补料分批生物反应器中的四个因子"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The :ref:`OMARS trade-off table <DOE-omars-trade-off-table>` says what each run count makes "
+"estimable, and the :ref:`staged analysis <DOE-analysing-economical-designs>` says how to fit the "
+"result. Neither says what the runs are worth. This section runs a study end to end on a process "
+"whose true behaviour is known, so the answer can be given in the units a team budgets in: grams "
+"per litre of product, and weeks of bioreactor time."
+msgstr ""
+":ref:`OMARS 权衡表 <DOE-omars-trade-off-table>`\\ 说明每种实验次数能够估计什么，\\ :ref:`分阶段分析 <DOE-analysing-"
+"economical-designs>`\\ "
+"说明如何拟合得到的结果，但两者都没有说明这些实验值多少。本节在一个真实行为已知的过程上完整地做一项研究，因此可以用团队做预算时所用的单位来给出答案：每升多少克产品，以及占用生物反应器多少周。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The process is a cell-culture bioreactor like the one met in :ref:`Fractional factorial designs "
+"<DOE-fractional-factorials>`, where a run takes ten days and a full factorial in five factors "
+"\"would take almost a year ... if parallel reactors are not available\". Parallel reactors are now"
+" the normal way such studies are run. A multi-parallel mini-bioreactor system such as the "
+"Sartorius Ambr 250 high throughput holds 12 or 24 single-use vessels of 100 to 250 mL under "
+"individual control. The batches inoculated and run together on such a system form one *parallel "
+"run*. On a 24-vessel system, thirty batches need two parallel runs: about three and a half weeks "
+"of bioreactor time, or six to seven weeks from thawing the cell bank to the last titer result once"
+" the seed train and the assays are counted. That is the calendar the run counts below are measured"
+" against."
+msgstr ""
+"这个过程是一个细胞培养生物反应器，与\\ :ref:`部分析因设计 <DOE-fractional-factorials>`\\ "
+"中遇到的那个类似；那里一次实验需要十天，而五个因子的完全析因设计“几乎需要一年时间……如果没有可并行使用的反应器”。如今，这类研究通常都使用并行反应器。像 Sartorius Ambr 250 "
+"high throughput 这样的多联平行微型生物反应器系统，配有 12 个或 24 个容积为 100 到 250 mL "
+"的一次性容器，每个容器单独控制。在这样的系统上一起接种、一起运行的各个批次构成一个\\ **并行批次**\\ （\\ *parallel run*\\ ）。在 24 "
+"个容器的系统上，三十个批次需要两个并行批次：大约占用生物反应器三周半；如果把种子扩增和分析检测也计算在内，从复苏细胞库到得到最后一个滴度结果需要六到七周。下面的实验次数就是对照这个时间表来衡量的。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator is ``process_improve.simulation.batch``, a ten-day fed-batch bioreactor with growth "
+"following the cardinal temperature and pH model of Rosso et al. (1995), production following "
+"Luedeking and Piret (1959), an oxygen-transfer ceiling, hypothermic growth arrest, and substrate-"
+"coupled production. Its kinetics are fixed and documented, so the true optimum is computable and "
+"every recovered result can be scored against it. The noise the study faces is the simulator's own,"
+" with its within-batch disturbance set to 0.7 of the default."
+msgstr ""
+"模拟器为 ``process_improve.simulation.batch``\\ ，它模拟一个为期十天的补料分批（\\ *fed-batch*\\ ）生物反应器：生长遵循 Rosso "
+"等人（1995）的基数温度和 pH 模型（\\ *cardinal temperature and pH model*\\ ），产物生成遵循 Luedeking 和 "
+"Piret（1959）的模型，并包括氧传递上限、低温引起的生长停滞，以及与底物相关联的产物生成。它的动力学是固定的，并有文档说明，因此可以计算出真实的最优点，并据此为每个得到的结果打分。研究所面对的噪声就是模拟器自身的噪声，其中批次内干扰设为默认值的"
+" 0.7 倍。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The process and the question"
+msgstr "过程与问题"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe grows the culture at 36.8 °C, starts a temperature downshift on day 2.75 that "
+"takes 1.5 days to reach a production hold at 30 °C, holds pH at 7.1 throughout, and feeds at a "
+"constant 0.055 L/day per litre of starting volume. The downshift is a programmed ramp; many "
+"processes step the setpoint instead. The feed runs from inoculation, so over ten days it adds 40% "
+"to 70% of the starting volume across the range studied; vessels started at 140 mL finish at no "
+"more than 238 mL, within the 250 mL working limit. Titer, the product concentration at harvest, "
+"runs 7 to 8 g/L, which is typical of an intensified fed-batch process seeded at a high cell "
+"density. The team wants to know whether the hold temperature, the timing of the downshift, the pH "
+"and the feed rate should move, and by how much."
+msgstr ""
+"当前的配方在 36.8 °C 下培养细胞，从第 2.75 天开始降温，用 1.5 天降到 30 °C 的生产保持温度；pH 始终保持在 7.1，并以每升起始体积 0.055 "
+"L/天的恒定速率补料。降温按程序逐渐进行；许多过程则是让设定值一步改变到位。补料从接种时开始，因此在所研究的范围内，十天内加入的料液为起始体积的 40% 到 70%；起始体积为 140 mL "
+"的容器，结束时不超过 238 mL，在 250 mL 的工作上限之内。滴度，即收获时的产物浓度，为 7 到 8 "
+"g/L，这对于以高细胞密度接种的强化补料分批过程来说是典型的数值。团队想知道保持温度、降温的时间、pH 和进料速率是否应当改变，以及改变多少。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Four factors, one response. Their ranges are what a process engineer would choose around a running"
+" recipe, and the centre of each is the current setting:"
+msgstr "四个因子，一个响应。因子的范围是过程工程师围绕正在使用的配方会选择的范围，每个范围的中心就是当前的设置："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Low"
+msgstr "低"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Centre"
+msgstr "中心"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "High"
+msgstr "高"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Production hold temperature, °C"
+msgstr "生产保持温度，°C"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Temperature downshift, day"
+msgstr "降温日，天"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "pH setpoint"
+msgstr "pH 设定值"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, L/day per litre"
+msgstr "进料速率，每升 L/天"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Every figure in this section is reproducible with ``process_improve``. Each block imports what it "
+"needs and reuses variables from the blocks before it, so paste them in order."
+msgstr "本节的每一幅图都可以用 ``process_improve`` 重现。每个代码块都会导入自己所需的内容，并重复使用前面代码块中的变量，因此请按顺序粘贴。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of 0.2308 "
+"g/L, a coefficient of variation of 3.1%. That is the noise every effect below is measured against."
+" It is measured at the current recipe only: the least squares fits below, and the power "
+"calculation that closes this section, take it to be the same at every setting in the region. The "
+"response is analysed as log titer, because the kinetics are multiplicative: a change that scales "
+"titer by a fixed fraction becomes a fixed difference on the log scale."
+msgstr ""
+"在当前配方下的二十个重复批次，平均滴度为 7.477 g/L，标准差为 0.2308 g/L，变异系数为 "
+"3.1%。下面的每个效应都要与这个噪声相比较。这个噪声只在当前配方下测得：下面的最小二乘拟合，以及本节最后的功效计算，都假设区域内每个设置下的噪声相同。分析的响应是滴度的对数，因为动力学是乘性的：使滴度按固定比例变化的改变，在对数尺度上就成为一个固定的差值。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots side by side. Left, the temperature setpoint through a ten-day batch for the current "
+"recipe and all four combinations of the low and high hold temperature and downshift day. Right, "
+"for twenty replicate batches at the current recipe, the titer minus that of the same batch with no"
+" disturbance, against day."
+msgstr "两幅并排的图。左图为当前配方以及低、高保持温度与低、高降温日的全部四种组合在十天批次中的温度设定值。右图为当前配方下二十个重复批次的滴度减去无干扰的同一批次的滴度，随天数的变化。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe, and what one run of it gives. Left: the temperature setpoint through the ten-"
+"day batch, with all four combinations of the low and high hold temperature and downshift day in "
+"grey; pH is held at 7.1 throughout. Right: for each of the twenty replicate batches, each with its"
+" own disturbance draw, the titer minus that of the same batch with no disturbance. The departures "
+"build through the growth phase and the ramp, and their spread at harvest is the 0.2308 g/L "
+"standard deviation the study measures its effects against."
+msgstr ""
+"当前配方，以及按该配方做一次实验所得到的结果。左：十天批次中的温度设定值，灰色为低、高保持温度与低、高降温日的全部四种组合；pH 始终保持在 "
+"7.1。右：二十个重复批次各有自己随机生成的干扰，图中为每个批次的滴度减去无干扰的同一批次的滴度。偏离在生长阶段和降温阶段逐渐累积，收获时的离散程度就是 0.2308 g/L "
+"的标准差，研究用它来衡量各个效应。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Choosing the run count"
+msgstr "选择实验次数"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the :ref:`trade-off table <DOE-omars-trade-off-table>` offers ``Quad`` "
+"from 10 runs and ``Full`` from 21, with the Box-Behnken design at 27. The team has no reason to "
+"expect the interactions to be absent, and the downshift timing and hold temperature are the sort "
+"of pair that plausibly interact, so the study needs ``Full``: every two-factor interaction in the "
+"model. That leaves any size from 21 runs, the frontier, upwards. The upcoming section :ref:`What "
+"the run count buys <DOE-omars-study-fewer-runs>` compares sizes from 13 to 31 runs. For now we "
+"study 27 runs, the size of the Box-Behnken design, and add three centre runs, for thirty batches "
+"in two parallel runs."
+msgstr ""
+"在\\ :ref:`权衡表 <DOE-omars-trade-off-table>`\\ 的四因子一列中，从 10 次实验起为 ``Quad``\\ ，从 21 次起为 ``Full``\\ "
+"，Box-Behnken 设计位于 27 次。团队没有理由认为交互作用不存在，而降温时间和保持温度正是很可能有交互作用的一对因子，因此这项研究需要 ``Full``\\ "
+"：模型中包含每一个二因子交互作用。这样，从可估性边界 21 次实验往上的任何规模都可以选用。后面的\\ :ref:`实验次数能换来什么 <DOE-omars-study-fewer-"
+"runs>`\\ 一节比较了从 13 次到 31 次的各种规模。现在我们研究 27 次实验，即 Box-Behnken 设计的规模，并增加三次中心点实验，共三十个批次，分为两个并行批次。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table drawn as a row of cells from 9 to 31 runs: "
+"Satd at 9, Quad from 11 to 19, Full from 21, the Box-Behnken design at 27, and blank cells beyond "
+"it."
+msgstr ""
+"OMARS 权衡表的四因子一列，画成从 9 到 31 次实验的一排单元格：9 次为 Satd，11 到 19 次为 Quad，从 21 次起为 Full，27 次处为 Box-Behnken "
+"设计，其后为空白单元格。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table, at every odd run count from the nine-run "
+"definitive screening design to 31 runs. Each cell names the largest model that run count makes "
+"estimable and the error degrees of freedom left to test it. The outlined cell at 21 runs is the "
+"estimability frontier, the first at which every two-factor interaction can be estimated. The Box-"
+"Behnken design at 27 runs closes the column, since every larger run count repeats ``Full`` with "
+"more degrees of freedom."
+msgstr ""
+"OMARS 权衡表的四因子一列，包括从九次实验的确定性筛选设计到 31 次实验的每个奇数实验次数。每个单元格给出该实验次数能够估计的最大模型，以及留下来用于检验该模型的误差自由度。21 "
+"次实验处带边框的单元格是可估性边界，从这里开始可以估计每一个二因子交互作用。27 次实验的 Box-Behnken 设计是这一列的终点，因为更大的实验次数都只是重复 ``Full``\\ "
+"，只是自由度更多。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Building the campaign"
+msgstr "安排整轮实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The 27 runs are thirteen half-rows, their thirteen sign-flipped copies, and one centre run. The "
+"two parallel runs are weeks apart, so anything that differs between them, a new lot of feed medium"
+" in this study, moves the titer of every batch in the second parallel run. Each parallel run is "
+"therefore a *block*, a group of runs that share conditions the study does not control, and the "
+"design is run in two blocks. The shift between them must not be confused with a factor effect, and"
+" a foldover makes that easy to arrange: keep each half-row with its sign-flipped copy in the same "
+"block, and every main effect sums to zero within each block, whichever way the pairs are divided."
+msgstr ""
+"这 27 "
+"次实验由半设计的十三行、它们的十三个符号翻转副本和一次中心点实验组成。两个并行批次相隔数周，因此，两者之间的任何差别，在这项研究中是新的一批补料培养基，都会使第二个并行批次中每个批次的滴度发生变化。所以，每个并行批次就是一个\\"
+" **区组**\\ "
+"，即一组共同处于某些条件之下的实验，而这些条件不受研究控制；设计分两个区组进行。两个区组之间的偏移不能与因子效应混淆，而折叠使这一点很容易做到：把半设计的每一行与它的符号翻转副本放在同一个区组中，那么无论各对如何划分，每个主效应在每个区组内的总和都为零。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second-order columns do not sum to zero within a block, so the split of the thirteen pairs "
+"into seven and six is chosen to keep the block indicator as nearly uncorrelated with the "
+"quadratics and interactions as it can be. There are 1716 ways to choose seven pairs from thirteen;"
+" all are tried."
+msgstr "二阶项列在区组内的总和不为零，因此，把十三对分成七对和六对时，要选择使区组指示变量与二次项和交互作用的相关性尽可能小的分法。从十三对中选出七对共有 1716 种方式，全部都试过。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Three centre runs are added so that each parallel run carries two, placed about a third and two "
+"thirds of the way through its run order rather than together. The run order within a parallel run "
+"is otherwise random."
+msgstr "增加三次中心点实验，使每个并行批次各有两次中心点实验，并把它们放在实验顺序中大约三分之一和三分之二的位置，而不是放在一起。除此之外，每个并行批次内的实验顺序是随机的。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The first parallel run holds sixteen batches and the second fourteen. Both fit a 24-vessel system "
+"with room to spare."
+msgstr "第一个并行批次有十六个批次，第二个有十四个。两者都能放入 24 个容器的系统，而且还有余量。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A grid of thirty columns and four rows, one column per batch in run order and one row per factor, "
+"each cell coloured by the factor's level. A heavy line separates the sixteen batches of the first "
+"parallel run from the fourteen of the second, and runs 6, 12, 22 and 26 are outlined as the centre"
+" runs."
+msgstr ""
+"一个三十列四行的网格，每列为一个批次，按实验顺序排列，每行为一个因子，每个单元格按该因子的水平着色。一条粗线把第一个并行批次的十六个批次与第二个并行批次的十四个批次分开，第 6、12、22 和 "
+"26 次实验带有边框，表示它们是中心点实验。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The thirty batches in run order, one column each, with the level of every factor as its fill. The "
+"heavy line is the change from the first parallel run to the second, and with it the change of "
+"feed-medium lot. The outlined columns, runs 6, 12, 22 and 26, are the centre runs, two in each "
+"parallel run and spread through its order. The pair split keeps each foldover pair in one parallel"
+" run, which the grid does not show."
+msgstr ""
+"按实验顺序排列的三十个批次，每个批次一列，填充颜色表示每个因子的水平。粗线是从第一个并行批次到第二个并行批次的转换处，补料培养基也在这里换批。带边框的各列，即第 6、12、22 和 26 "
+"次实验，是中心点实验，每个并行批次两次，分散在实验顺序中。各对的划分使每个折叠对都在同一个并行批次内，这一点在网格中没有显示。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Running it"
+msgstr "进行实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run draws on a new lot of feed medium. It passed release testing, but it "
+"supports lower productivity, as trace-element differences between lots can. The simulator "
+"represents this as 12% less substrate in the feed, which is larger than typical lot-to-lot "
+"variation, so that the shift is clear. Nothing else changes between the parallel runs. Each batch "
+"gets its own disturbance draw."
+msgstr ""
+"第二个并行批次使用新的一批补料培养基。这批培养基通过了放行检验，但它所支持的生产能力较低，不同批的培养基之间微量元素的差异就可能造成这种情况。模拟器用补料中的底物减少 12% "
+"来表示这一点，这大于培养基批与批之间的典型变异，目的是使偏移清楚可见。两个并行批次之间没有其他变化。每个批次都有自己随机生成的干扰。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The titer ranges from 4.056 to 9.085 g/L across the thirty batches, against 7.477 g/L at the "
+"current recipe: the region is wide enough that some settings are clearly worse and some clearly "
+"better than what the team runs today. The four centre points, at runs 6, 12, 22 and 26, average "
+"7.536 g/L in the first parallel run and 6.716 g/L in the second."
+msgstr ""
+"三十个批次的滴度在 4.056 到 9.085 g/L 之间，而当前配方为 7.477 g/L：区域足够宽，有些设置明显差于团队目前所用的设置，有些则明显更好。四个中心点，即第 6、12、22 和"
+" 26 次实验，在第一个并行批次中平均为 7.536 g/L，在第二个并行批次中平均为 6.716 g/L。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against feed rate, one plot per parallel run, the first in blue and the second in"
+" orange, with the mean at each feed level as a short bar and the centre runs drawn as stars."
+msgstr "收获时的滴度对进料速率的图，每个并行批次一幅，第一个为蓝色，第二个为橙色；短横线为每个进料水平下的平均值，中心点实验用星号表示。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against the feed rate, one plot per parallel run. The short bars are the mean of "
+"the design runs at each feed level; the other three factors vary within each group, which is most "
+"of the scatter around the bars. The centre runs, drawn as stars, are the only batches at identical"
+" settings in both parallel runs, and their means differ by 0.820 g/L. The grey line is the mean of"
+" the twenty replicate batches at the current recipe, 7.477 g/L."
+msgstr ""
+"收获时的滴度对进料速率的图，每个并行批次一幅。短横线是每个进料水平下设计实验的平均值；每一组内其他三个因子都在变化，短横线周围的离散大部分由此而来。用星号表示的中心点实验，是两个并行批次中仅有的设置完全相同的批次，它们的平均值相差"
+" 0.820 g/L。灰线是当前配方下二十个重复批次的平均值 7.477 g/L。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The shift between the parallel runs"
+msgstr "两个并行批次之间的偏移"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The centre points suggest the second parallel run gave lower titers, but four points on two "
+"degrees of freedom cannot say so with any confidence. The design as a whole can. A least-squares "
+"fit of log titer on a parallel-run indicator and the four main effects estimates the shift from "
+"all thirty runs, and because whole foldover pairs were kept together, the main effects and the "
+"parallel-run indicator are exactly orthogonal, so neither steals from the other."
+msgstr ""
+"中心点提示第二个并行批次的滴度较低，但只有两个自由度的四个点无法有把握地得出这个结论。整个设计则可以。用并行批次指示变量和四个主效应对滴度的对数进行最小二乘拟合，就能利用全部三十次实验来估计这个偏移；而且，由于每个折叠对都完整地放在一起，主效应与并行批次指示变量完全正交，因此两者的估计互不影响。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run gave titers 0.1470 log units lower, a titer 13.7% below the first, with a "
+"standard error of 0.06611: a *t* of 2.223 on 24 degrees of freedom. The four centre points on "
+"their own give a similar *t*, 2.587, and a *p*-value of 0.12, because they have two degrees of "
+"freedom to judge it on. The *t* ratio is of similar size in both; only the thirty-run fit has the "
+"degrees of freedom to call it. The shift is subtracted from the second parallel run's responses, "
+"and the rest of the analysis works on the adjusted values."
+msgstr ""
+"第二个并行批次的滴度低 0.1470 个对数单位，即比第一个低 13.7%，标准误为 0.06611：在 24 个自由度上，\\ *t* 为 2.223。仅用四个中心点得到的 *t* 与此相近，为"
+" 2.587，但 *p* 值为 0.12，因为只有两个自由度可供判断。两种情况下 *t* "
+"比值的大小相近，只有用三十次实验的拟合才有足够的自由度作出判定。从第二个并行批次的响应中减去这个偏移，其余的分析都使用调整后的数值。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This two-step adjustment is an approximation, in two ways. The shift is estimated from a model "
+"with no second-order terms, and the parallel-run indicator, although orthogonal to the main "
+"effects, is correlated with those terms (0.22 at most), so the estimate takes up part of them. The"
+" adjustment also uses one degree of freedom that the fits of the adjusted values do not count. "
+"Fitting the indicator as a sixteenth term of the full second-order model gives a shift of 0.1340 "
+"and 14 degrees of freedom for error, one fewer than the :ref:`staged analysis <DOE-omars-study-"
+"staged-analysis>` below counts at each step. In the one-step fit below, the same five coefficients"
+" have intervals that exclude zero with the indicator in the model."
+msgstr ""
+"这种两步调整是一种近似，原因有两个。第一，偏移是用不含二阶项的模型估计的，而并行批次指示变量虽然与主效应正交，却与二阶项相关（最大为 "
+"0.22），因此估计值中包含了它们的一部分。第二，这种调整还用掉了一个自由度，而对调整后数值的拟合没有把它计算在内。如果把指示变量作为完整二阶模型的第十六项来拟合，得到的偏移为 "
+"0.1340，误差自由度为 14，比下面的\\ :ref:`分阶段分析 <DOE-omars-study-staged-analysis>`\\ "
+"在每一步所计的少一个。在下面的一步拟合中，把指示变量放入模型后，置信区间不包含零的仍然是同样的五个系数。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Subtracting one number treats the lot change as the same at every setting. The simulator, with "
+"every disturbance switched off, shows what it really was at each of the thirty settings:"
+msgstr "减去同一个数，就是认为培养基换批在每个设置下的影响都相同。关闭所有干扰后，模拟器显示出在三十个设置中的每一个设置下，这种影响实际上是多少："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The weaker lot lowered log titer by between 0.007656 and 0.1302, depending on the settings. The "
+"estimate of 0.1470 is within one standard error of the average of 0.09574, and the part of the lot"
+" effect that varies with the settings stays in the residuals of the analysis."
+msgstr ""
+"较弱的那批培养基使滴度的对数降低了 0.007656 到 0.1302，具体取决于设置。估计值 0.1470 与平均值 0.09574 "
+"相差不到一个标准误，而培养基换批的影响中随设置变化的那一部分，则留在分析的残差中。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This is the practical reason to build a block into a design rather than to hope a few replicates "
+"will reveal one afterwards. Keeping each foldover pair within one block is the scheme Jones and "
+"Nachtsheim (2016) proposed for definitive screening designs, and it makes the blocks orthogonal to"
+" the main effects. Núñez Ares and Goos (2023), cited in :ref:`the introduction to OMARS designs "
+"<DOE-omars-designs>`, do not keep every pair together: they arrange the blocks to be orthogonal to"
+" the main effects and as close as possible to orthogonal to the quadratics and interactions, so "
+"those effects are estimated more precisely."
+msgstr ""
+"正因为如此，在实践中应当把区组纳入设计，而不是寄希望于事后用几次重复实验来发现它的影响。把每个折叠对放在同一个区组内，是 Jones 和 "
+"Nachtsheim（2016）为确定性筛选设计提出的方案，它使区组与主效应正交。\\ :ref:`OMARS 设计的介绍 <DOE-omars-designs>`\\ 中引用的 Núñez "
+"Ares 和 Goos（2023）并不把每一对都放在一起：他们对区组的安排，是使区组与主效应正交，并且与二次项和交互作用尽可能接近正交，从而更精确地估计这些效应。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The staged analysis"
+msgstr "分阶段分析"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"At thirty runs the full second-order model, fifteen terms, can be fitted in one step, with fifteen"
+" degrees of freedom for error (fourteen once the estimated shift is counted). The :ref:`staged "
+"analysis <DOE-analysing-economical-designs>` takes a route that also works at the sizes where the "
+"full model cannot be fitted at all, and it pools the inactive terms into the error estimate as it "
+"goes, which gives it more degrees of freedom to test the second-order terms with."
+msgstr ""
+"有三十次实验时，十五项的完整二阶模型可以一步拟合，误差自由度为十五（如果把估计的偏移计算在内，则为十四）。\\ :ref:`分阶段分析 <DOE-analysing-economical-"
+"designs>`\\ 采用的途径，在完整模型根本无法拟合的实验规模下也同样适用；并且它在分析过程中把不活跃的项合并到误差估计值中，因此有更多的自由度来检验二阶项。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"One main effect is declared active, the feed rate. The hold temperature's linear effect has a "
+"*p*-value of 0.3976, not because the hold temperature does not matter, but because the region "
+"straddles its optimum, so the response goes up and then down across the range and the linear term "
+"is small. pH, which has no linear effect in this process, has a *p*-value of 0.7741. The three "
+"inactive main effects are pooled into the error, which rises from fifteen to eighteen degrees of "
+"freedom."
+msgstr ""
+"有一个主效应被判定为活跃，即进料速率。保持温度的线性效应的 *p* 值为 0.3976，这并不是因为保持温度不重要，而是因为区域跨越了它的最优点两侧，所以响应在整个范围内先升后降，线性项很小。pH"
+" 在这个过程中没有线性效应，其 *p* 值为 0.7741。三个不活跃的主效应被合并到误差中，误差自由度由十五增加到十八。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The gate on the second-order terms then opens, *p* = 0.00039, and the search selects three of the "
+"ten: the hold-temperature quadratic and the interactions of hold temperature with the downshift "
+"day and the feed rate."
+msgstr "随后，二阶项的总体检验显著，\\ *p* = 0.00039，于是可以继续搜索，并从十项中选出三项：保持温度的二次项，以及保持温度分别与降温日和进料速率的交互作用。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Fourteen coefficients of the full second-order model on log titer, drawn as points with 95% "
+"intervals, grouped as main effects, quadratics and two-factor interactions. Four are filled, the "
+"terms the staged analysis selects: feed rate, the hold-temperature quadratic and the interactions "
+"of hold temperature with downshift day and feed rate."
+msgstr ""
+"滴度对数的完整二阶模型的十四个系数，画成带 95% "
+"区间的点，分为主效应、二次项和二因子交互作用三组。其中四个点是实心的，即分阶段分析选出的项：进料速率、保持温度的二次项，以及保持温度分别与降温日和进料速率的交互作用。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The full second-order model fitted in one step to the thirty adjusted log titers: the fourteen "
+"coefficients besides the intercept, with their 95% intervals on fifteen residual degrees of "
+"freedom. The filled terms are the four the staged analysis selects, and all four have intervals "
+"that exclude zero. A fifth interval also excludes zero, the downshift-day by feed-rate "
+"interaction, which the staged analysis does not select; the process does have that interaction, as"
+" :ref:`the model that generated the data <DOE-omars-study-true-model>` lists."
+msgstr ""
+"对三十个调整后的滴度对数一步拟合的完整二阶模型：除截距以外的十四个系数，以及基于十五个残差自由度的 95% "
+"区间。实心的项是分阶段分析选出的四项，这四项的区间都不包含零。还有第五个区间也不包含零，即降温日与进料速率的交互作用，分阶段分析没有选出它；而该过程确实有这个交互作用，见\\ "
+":ref:`生成数据的模型 <DOE-omars-study-true-model>`\\ 中的列表。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The heredity option changes the result here."
+msgstr "在这里，遗传性选项会改变结果。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Strong heredity admits a second-order term only if its parent main effects are active. Only the "
+"feed rate qualifies, so it offers the feed-rate quadratic alone, and discards the hold-temperature"
+" quadratic and both hold-temperature interactions. The search then declares the feed-rate "
+"quadratic active, although the one-step fit gives it no support (*p* = 0.79): its column is "
+"correlated at 0.66 with the hold-temperature quadratic's, so it takes up part of that curvature."
+msgstr ""
+"强遗传性只有在二阶项的父主效应活跃时才允许该项进入模型。只有进料速率符合条件，因此它只提供进料速率的二次项，而舍弃了保持温度的二次项和两个含保持温度的交互作用。于是搜索判定进料速率的二次项活跃，尽管一步拟合并不支持它（\\"
+" *p* = 0.79）：它所在的列与保持温度二次项的列的相关系数为 0.66，因此它吸收了那部分弯曲。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The hold temperature's optimum lies near the centre of its range, so its linear effect is small "
+"and the rule discards the terms that locate the optimum. Goos et al. (2026) report the opposite "
+"case, in which the search without heredity admitted an interaction the process engineers judged "
+"spurious, so the :ref:`staged workflow <DOE-analysing-economical-designs>` can be run under both "
+"settings and the models compared."
+msgstr ""
+"保持温度的最优点靠近其范围的中心，因此它的线性效应很小，而这条规则舍弃了确定最优点位置的那些项。Goos "
+"等人（2026）报告了相反的情形：不要求遗传性的搜索纳入了一个交互作用，而过程工程师判断它是虚假的。因此，可以在两种设置下分别进行\\ :ref:`分阶段的流程 <DOE-analysing-"
+"economical-designs>`\\ ，再比较得到的模型。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The recommended recipe, against the truth"
+msgstr "推荐的配方与真实情况的比较"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The selected model has five terms: the intercept, one main effect, one quadratic and two "
+"interactions. It is refitted, and its maximum found over the region by refining the best point of "
+"a grid, moving only the factors the model mentions: the hold temperature, the downshift day and "
+"the feed rate. pH, which the model does not mention, stays at 7.1."
+msgstr ""
+"选出的模型有五项：截距、一个主效应、一个二次项和两个交互作用。重新拟合该模型后，在区域内寻找其最大值，做法是从网格中的最佳点出发进一步细化，并且只改变模型中出现的因子：保持温度、降温日和进料速率。模型中没有出现的"
+" pH 保持在 7.1。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The model recommends a hold at 30.64 °C, the downshift starting on day 2.0, pH left at 7.1 and the"
+" feed at 0.070 L/day per litre, and predicts 8.872 g/L there. Two of the three settings it moves "
+"are at the edge of the region. The feed rate at its top is what the data say, a strong positive "
+"main effect with no feed-rate curvature in the selected model. The downshift day reaches its lower"
+" edge through its interaction with hold temperature, with no downshift-day curvature in the model "
+"to stop it. A recommendation on a boundary means the fitted model has no turning point in that "
+"direction inside the region; it does not show that the process has none."
+msgstr ""
+"模型推荐保持温度为 30.64 °C，降温从第 2.0 天开始，pH 保持 7.1，进料速率为每升 0.070 L/天，并预测在该处滴度为 8.872 "
+"g/L。它所改变的三个设置中，有两个位于区域的边界上。进料速率取最高值，这正是数据所表明的：它有很强的正的主效应，而选出的模型中没有进料速率的弯曲。降温日则是通过它与保持温度的交互作用到达其下边界的，因为模型中没有降温日的弯曲来阻止它。推荐值位于边界上，意味着拟合模型在区域内沿该方向没有转折点；这并不说明过程本身没有转折点。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That the selected model has no feed-rate curvature is partly a property of the simulator. From "
+"about day 4 its culture runs short of substrate:"
+msgstr "选出的模型没有进料速率的弯曲，部分原因在于模拟器的性质。大约从第 4 天起，模拟器中的培养物就缺乏底物："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That is against 5.000 g/L at inoculation, so within this range more feed raises the titer. A "
+"process whose glucose is controlled at a setpoint would usually show curvature in the feed rate."
+msgstr "相比之下，接种时为 5.000 g/L，因此在这个范围内，增加进料会提高滴度。如果过程把葡萄糖控制在某个设定值，通常会在进料速率上表现出弯曲。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator settles what the data could not. With every disturbance switched off, the true titer"
+" at any recipe is a single number."
+msgstr "数据无法回答的问题，可以由模拟器来回答。关闭所有干扰后，任何配方下的真实滴度都是一个确定的数。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recipe"
+msgstr "配方"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True titer, g/L"
+msgstr "真实滴度，g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Gain over current"
+msgstr "相对于当前配方的增量"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Current"
+msgstr "当前配方"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recommended by the study"
+msgstr "研究推荐的配方"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True best in the region"
+msgstr "区域内真正的最佳配方"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The study captured 1.169 g/L of the 2.006 g/L that was available, 58%. The feed rate and pH are "
+"right. The downshift day moved in the right direction, earlier than today's 2.75, but past the "
+"true optimum at 2.62 to the edge of the region, and the hold is about 1.1 °C warmer than the best."
+" Raising the feed rate alone, from today's recipe, gives 8.635 g/L, so the moves in hold "
+"temperature and downshift day add nothing to the gain."
+msgstr ""
+"可以获得的增量为 2.006 g/L，这项研究获得了其中的 1.169 g/L，即 58%。进料速率和 pH 是正确的。降温日移动的方向正确，比目前的 2.75 提前，但越过了 2.62 "
+"处的真实最优点，到了区域的边界；保持温度比最佳值高约 1.1 °C。如果在目前的配方上只提高进料速率，可得到 8.635 g/L，因此，改变保持温度和降温日并没有使增量提高。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The shortfall comes from the hold temperature and the downshift day together, not from either one."
+" Moving only the downshift day to its best value lowers the titer to 8.007 g/L, and moving only "
+"the hold temperature lowers it to 7.149 g/L: an early downshift suits a warm hold, so the "
+"recommendation sits at the early end of the ridge the interaction draws. The model places it there"
+" because it has no downshift-day curvature to say where along the ridge the peak lies."
+msgstr ""
+"这一差距来自保持温度和降温日两者的共同作用，而不是其中任何一个。如果只把降温日改到其最佳值，滴度降到 8.007 g/L；如果只改变保持温度，滴度降到 7.149 "
+"g/L：较早的降温适合较高的保持温度，因此推荐的配方位于交互作用所形成的山脊的较早一端。模型之所以把它放在那里，是因为模型中没有降温日的弯曲，无法说明峰值在山脊上的什么位置。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The recommended hold is also warmer than the crest of that ridge. With the downshift on day 2.0, "
+"the true titer peaks at a hold of 30.22 °C, at 9.157 g/L, and falls away more steeply below that "
+"hold than above it, as the contour maps below show. A quadratic is symmetric about its peak, so "
+"fitted to that lopsided shape it places the peak on the side where the response falls slowly."
+msgstr ""
+"推荐的保持温度也高于这条山脊的脊顶。当降温从第 2.0 天开始时，真实滴度在保持温度为 30.22 °C 处达到峰值，为 9.157 "
+"g/L；低于该温度时下降得比高于该温度时更陡，如下面的等高线图所示。二次函数关于其峰值是对称的，因此，用它拟合这种不对称的形状时，它会把峰值放在响应下降较慢的一侧。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos et al. (2026) refit a selected model with the main effect of every factor that appears in one"
+" of its second-order terms, a convention called model marginality. Here that adds the hold-"
+"temperature and downshift-day main effects to the five terms:"
+msgstr ""
+"Goos 等人（2026）在重新拟合选出的模型时，会加入其二阶项中出现的每个因子的主效应，这种约定称为模型边际性（\\ *model marginality*\\ "
+"）。在这里，这样做会在原来的五项之外加入保持温度和降温日的主效应："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two models agree on the feed rate and pH. They disagree on the downshift day, and with it the "
+"hold: the marginal model sends the downshift to the late edge, day 3.5, with the cooler hold a "
+"late downshift suits, 29.80 °C, and the true titer there is 8.097 g/L. Neither model has the "
+"downshift-day curvature, so the small downshift-day main effect, which the staged analysis did not"
+" find significant, decides which edge the recommendation takes. The models agree on the settings "
+"the data determine and disagree on the one setting the study did not resolve."
+msgstr ""
+"两个模型在进料速率和 pH 上一致。它们在降温日上不一致，因而在保持温度上也不一致：满足边际性的模型把降温推到较晚的边界，即第 3.5 天，并采用与较晚降温相适应的较低保持温度 29.80 "
+"°C，该处的真实滴度为 8.097 "
+"g/L。两个模型都没有降温日的弯曲，因此，推荐值到达哪一侧边界，取决于很小的降温日主效应，而分阶段分析并未发现该主效应显著。对于数据能够确定的设置，两个模型是一致的；对于这项研究没有解决的那一个设置，两者不一致。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two contour maps of titer over hold temperature and downshift day at pH 7.1 and a feed rate of "
+"0.070 litres per day per litre of starting volume. Left, the five-term fitted model. Right, the "
+"true response with no disturbance. Both mark the current recipe, the recommended recipe and the "
+"true best."
+msgstr ""
+"两幅滴度随保持温度和降温日变化的等高线图，pH 为 7.1，进料速率为每升起始体积每天 0.070 "
+"升。左图为五项的拟合模型，右图为无干扰时的真实响应。两幅图都标出了当前配方、推荐配方和真正的最佳配方。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer over hold temperature and downshift day, with pH at 7.1 and the feed rate at 0.070 L/day per"
+" litre, which is where the recommendation puts both. Left: the five-term model the staged analysis"
+" selected, back-transformed from log titer. Right: the simulator with every disturbance switched "
+"off. The circle is the current recipe, the square the recipe the study recommends, and the star "
+"the true best in the region. The fitted model has no downshift-day curvature, so its best "
+"downshift day sits on the edge of the region; the true response has an interior optimum at day "
+"2.62. Along the bottom edge, day 2.0, the true titer rises steeply to its crest near 30.2 °C and "
+"falls slowly beyond it, and the square sits on the slow side."
+msgstr ""
+"滴度随保持温度和降温日的变化，pH 为 7.1，进料速率为每升 0.070 "
+"L/天，这正是推荐配方中两者的取值。左：分阶段分析选出的五项模型，由滴度的对数反变换得到。右：关闭所有干扰时的模拟器。圆圈为当前配方，方块为研究推荐的配方，星号为区域内真正的最佳配方。拟合模型没有降温日的弯曲，因此它的最佳降温日位于区域的边界上；真实响应的最优点则在区域内部，位于第"
+" 2.62 天。沿着底部边界，即第 2.0 天，真实滴度陡峭地上升到 30.2 °C 附近的脊顶，越过脊顶后缓慢下降，方块就位于下降缓慢的一侧。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four centre points supply a pure-error estimate and a test of whether the five-term model is "
+"adequate."
+msgstr "四个中心点提供了纯误差的估计值，并可以检验五项模型是否足够。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The lack-of-fit *F* is 5.568, with a *p*-value of 0.1632: not significant at 5%, on two degrees of"
+" freedom of pure error, one within each parallel run, although the model does leave out real "
+"effects, as :ref:`the model that generated the data <DOE-omars-study-true-model>` lists. A team "
+"that wanted this test to be more sensitive would run more centre points, or accept, as here, that "
+"it is a check rather than a verdict."
+msgstr ""
+"失拟的 *F* 为 5.568，\\ *p* 值为 0.1632：在 5% 水平上不显著。纯误差只有两个自由度，每个并行批次内各一个。然而，模型确实遗漏了一些真实的效应，见\\ "
+":ref:`生成数据的模型 <DOE-omars-study-true-model>`\\ "
+"中的列表。如果希望这个检验更灵敏，团队就要做更多的中心点实验；或者像这里一样，接受它只是一项检查，而不是最终结论。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How close the study came to the true process"
+msgstr "研究结果与真实过程有多接近"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each setting's distance from the true optimum in its own units, and the titer's, then the fit set "
+"against the best second-order approximation of the undisturbed process:"
+msgstr "先列出每个设置与真实最优点之间的距离（采用各自的单位）以及滴度的差距，再把拟合结果与无干扰过程的最佳二阶近似进行比较："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Feed rate and pH are exact, the hold is 1.11 °C too warm and the downshift 0.62 day too early; the"
+" titer ends 0.84 g/L short of the best, 8.9%. All ten real terms get the right sign, and the five "
+"whose intervals exclude zero in the effects figure are all real, so the study declared nothing the"
+" process does not have. The miss that moves the recipe is the downshift-day curvature, estimated "
+"at an eighth of its size, which sends the downshift to the edge of the region."
+msgstr ""
+"进料速率和 pH 完全准确，保持温度高了 1.11 °C，降温早了 0.62 天；最终滴度比最佳值低 0.84 g/L，即低 "
+"8.9%。全部十个真实存在的项，符号都正确；在效应图中区间不包含零的五项也都是真实的，因此，这项研究没有判定出任何过程中不存在的效应。影响配方的失误在于降温日的弯曲，它的估计值只有真实大小的八分之一，这使降温时间移到了区域的边界。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Estimating that curvature correctly would not have closed the gap. The best second-order "
+"approximation has every term at its true size, yet the recipe at its maximum captures 52% of the "
+"gain available, less than the study's 58%. Within this region the true peak is too narrow and "
+"lopsided for a quadratic to place, so the form of the model, more than the data, limits the "
+"recommendation."
+msgstr ""
+"即使正确地估计了这个弯曲，也无法消除差距。最佳二阶近似的每一项都具有真实的大小，但其最大值处的配方只获得了可获增量的 52%，低于这项研究的 "
+"58%。在这个区域内，真实的峰太窄，而且不对称，二次模型无法确定它的位置。因此，限制推荐结果的主要是模型的形式，而不是数据。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "What the run count buys"
+msgstr "实验次数能换来什么"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Thirty batches in six to seven weeks is a real cost, and the question a team will ask is whether "
+"seventeen, or thirteen, would have done, and whether a few more runs would have paid for "
+"themselves. The simulator can answer it, because a study can be rerun at every size with fresh "
+"disturbance draws, and each rerun scored the same way: follow the recipe the fitted model "
+"recommends, and read the true titer there. A campaign that declares no effect active keeps the "
+"current recipe and gains nothing."
+msgstr ""
+"用六到七周完成三十个批次，代价不小。团队会问：十七次或十三次实验是否就足够了？多做几次实验是否值得？模拟器可以回答这个问题，因为可以用新生成的随机干扰，在每种规模下重新进行研究，并用同样的方法为每次重做的研究打分：采用拟合模型推荐的配方，读取该处的真实滴度。如果某一轮实验没有判定任何效应活跃，就保持当前的配方，增量为零。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"These campaigns are simpler than the study above. Each design is run as generated, without blocks "
+"and without added centre runs: the OMARS designs hold one centre run, and the two classical "
+"designs hold three. The designs of 13 and 17 runs are generated for a model with main effects and "
+"quadratics, because an OMARS design in four factors needs 21 runs to estimate the full second-"
+"order model; the larger ones are generated for that model."
+msgstr ""
+"这里的各轮实验比上面的研究简单。每个设计都按生成的样子进行，不划分区组，也不增加中心点实验：OMARS 设计含一次中心点实验，两个经典设计各含三次。13 次和 17 "
+"次实验的设计是针对含主效应和二次项的模型生成的，因为四个因子的 OMARS 设计需要 21 次实验才能估计完整的二阶模型；较大的设计则是针对完整二阶模型生成的。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots, one above the other, sharing a run-count axis. Upper: titer gained over the current "
+"recipe for OMARS designs of 13 to 31 runs and for the 27-run Box-Behnken and central composite "
+"designs, showing the median, the 10th to 90th percentile band and the worst case over two hundred "
+"campaigns each. Lower: the percentage of those campaigns in which the feed-rate main effect, the "
+"hold-temperature by downshift-day interaction and the hold-temperature quadratic were declared "
+"active."
+msgstr ""
+"上下两幅图，共用实验次数轴。上图：13 到 31 次实验的 OMARS 设计，以及 27 次实验的 Box-Behnken "
+"设计和中心复合设计，相对于当前配方的滴度增量，显示每个设计两百轮实验的中位数、第 10 到第 90 "
+"百分位数的带和最坏情况。下图：在这些轮次中，进料速率主效应、保持温度与降温日的交互作用以及保持温度的二次项被判定为活跃的百分比。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"What each design size buys, over two hundred simulated campaigns per design. Upper plot: the line "
+"is the median gain in titer at the recipe each campaign recommends, the band runs from the 10th to"
+" the 90th percentile, and the marks below are the worst campaign of the two hundred. The dashed "
+"line is the 2.006 g/L that was available. Lower plot: the percentage of the same campaigns in "
+"which the staged analysis declared each of three of the real effects active. The Box-Behnken and "
+"face-centred central composite designs, both 27 runs, are placed beside the 27-run OMARS in both "
+"plots."
+msgstr ""
+"每种设计规模能换来什么，每个设计模拟两百轮实验。上图：曲线是在每轮实验所推荐的配方下滴度增量的中位数，带的范围从第 10 百分位数到第 90 "
+"百分位数，下方的标记是两百轮中最差的一轮。虚线是可以获得的 2.006 g/L。下图：在同样这些轮次中，分阶段分析把三个真实效应分别判定为活跃的百分比。Box-Behnken "
+"设计和面心中心复合设计都有 27 次实验，在两幅图中都画在 27 次实验的 OMARS 设计旁边。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Gain in titer over the current recipe at each campaign's recommended recipe, and how often three "
+"real effects were declared, over two hundred campaigns per design."
+msgstr "在每轮实验所推荐的配方下，滴度相对于当前配方的增量，以及三个真实效应被判定为活跃的频率，每个设计两百轮实验。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Design"
+msgstr "设计"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Median gain, g/L"
+msgstr "增量中位数，g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "10th percentile, g/L"
+msgstr "第 10 百分位数，g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Worst, g/L"
+msgstr "最差，g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, %"
+msgstr "进料速率，%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold x downshift, %"
+msgstr "保持温度 × 降温日，%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold curvature, %"
+msgstr "保持温度的弯曲，%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 13 runs"
+msgstr "OMARS，13 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 17 runs"
+msgstr "OMARS，17 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 21 runs"
+msgstr "OMARS，21 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 27 runs"
+msgstr "OMARS，27 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 31 runs"
+msgstr "OMARS，31 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Box-Behnken, 27 runs"
+msgstr "Box-Behnken，27 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Face-centred central composite, 27 runs"
+msgstr "面心中心复合设计，27 次实验"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**13 and 17 runs**, and the 27-run Box-Behnken design, lose the most in their worst campaign. At "
+"13 runs the feed rate is seldom found, so the median campaign gains nothing, and a campaign that "
+"finds only interactions follows them to an edge of the region. At 17 runs the feed rate is found, "
+"but a design that finds it without the hold-temperature curvature sends the hold to an edge of the"
+" region."
+msgstr ""
+"**13 次和 17 次实验**\\ 的设计，以及 27 次实验的 Box-Behnken 设计，在最差的一轮中损失最大。13 "
+"次实验时，很少能发现进料速率的效应，因此中位的一轮没有增量，而只发现了交互作用的那些轮次，会随着交互作用走到区域的边界。17 "
+"次实验时能发现进料速率，但如果只发现了它而没有发现保持温度的弯曲，就会把保持温度推到区域的边界。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The feed rate** is declared more often at 17 runs than at 21 or 27. The main effects are tested "
+"against an error estimate that is about half as large at 17 runs, so the same effect stands out "
+"more."
+msgstr "**进料速率**\\ 在 17 次实验时被判定为活跃的频率高于 21 次或 27 次。主效应是对照误差估计值来检验的，而 17 次实验时的误差估计值大约只有一半，因此同样的效应更加突出。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**21 runs**, the frontier, fits the full model but finds the hold-temperature curvature in only "
+"half of the campaigns; its variance factor for that term is the largest of the three ``Full`` "
+"sizes. Without the curvature, the interaction pairs a cold hold with a late downshift, which gains"
+" nearly as much as the median campaign at 27 runs."
+msgstr ""
+"**21 次实验**\\ ，即可估性边界，可以拟合完整的模型，但只在一半的轮次中发现了保持温度的弯曲；在三种 ``Full`` "
+"规模中，它在这一项上的方差乘数最大。没有这个弯曲时，交互作用会把较低的保持温度与较晚的降温搭配起来，得到的增量与 27 次实验时中位的一轮相差不多。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**27 and 31 runs** find all three effects in 85% of campaigns or more; the four extra runs raise "
+"the lower tail but not the median, which the form of the model limits."
+msgstr "**27 次和 31 次实验**\\ 在 85% 或更多的轮次中发现了每一个效应；多出的四次实验提高了分布的下尾，但没有提高中位数，因为中位数受模型形式的限制。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The campaign of the worked study** gained 1.169 g/L, more than nine out of ten of the 27-run "
+"campaigns here. The median 27-run campaign gains 46% of what was available, not 58%."
+msgstr "**本节所示研究的那一轮实验**\\ 获得了 1.169 g/L 的增量，高于这里 27 次实验的九成以上轮次。27 次实验的中位的一轮获得了可获增量的 46%，而不是 58%。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Box-Behnken** has the highest median but finds the interaction in 41% of campaigns; missing it "
+"leaves the hold and the downshift at today's settings, so the median campaign raises only the feed"
+" rate, which here does better than moving them. Its 10th percentile is the lowest of the three "
+"27-run designs."
+msgstr ""
+"**Box-Behnken** 设计的中位数最高，但只在 41% "
+"的轮次中发现了交互作用；没有发现它时，保持温度和降温日就保持目前的设置，因此中位的一轮只提高进料速率，而在这里，这比改变它们的效果更好。它的第 10 百分位数是三个 27 次实验设计中最低的。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Face-centred central composite** is close to the 27-run OMARS design throughout."
+msgstr "**面心中心复合设计**\\ 在各方面都与 27 次实验的 OMARS 设计接近。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The variance factor of the hold-temperature quadratic, the diagonal entry of "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` for that term, at the three ``Full`` sizes:"
+msgstr "保持温度二次项的方差乘数，即该项在 :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` 中的对角元素，在三种 ``Full`` 规模下的数值为："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The model that generated the data"
+msgstr "生成数据的模型"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator's kinetics are documented in ``process_improve.simulation.batch``. Three features "
+"shaped this study:"
+msgstr "模拟器的动力学在 ``process_improve.simulation.batch`` 中有说明。有三个特点影响了这项研究："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Hold temperature:** an optimum near 29.5 °C. A warmer hold spends feed on residual growth; a "
+"colder one arrests growth before enough biomass is built. Industrial processes more often settle "
+"between 31 and 33 °C."
+msgstr ""
+"**保持温度：**\\ 最优点在 29.5 °C 附近。保持温度较高时，补料消耗在残余的生长上；较低时，细胞量还没有积累到足够的程度，生长就停滞了。工业过程更常采用 31 到 33 °C。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Downshift day:** interacts with the hold. A cold hold favours a late downshift, a warm hold an "
+"early one."
+msgstr "**降温日：**\\ 与保持温度有交互作用。较低的保持温度适合较晚的降温，较高的保持温度适合较早的降温。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**pH:** symmetric about 7.1, so no linear effect and no linear-by-linear interaction; its "
+"curvature depends on the other factors."
+msgstr "**pH：**\\ 关于 7.1 对称，因此没有线性效应，也没有线性与线性的交互作用；它的弯曲取决于其他因子。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each batch's disturbance is an autocorrelated multiplier on growth and production, at 0.7 of the "
+"simulator's default, and the lot change is a 12% cut in feed substrate. From thirty batches the "
+"analysis:"
+msgstr "每个批次的干扰是作用于生长和产物生成的自相关乘数，为模拟器默认值的 0.7 倍；培养基换批则表现为补料底物减少 12%。根据三十个批次，分析："
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**found** the feed rate, the hold-temperature curvature, and the hold temperature's interactions "
+"with the downshift day and the feed rate;"
+msgstr "**发现了**\\ 进料速率、保持温度的弯曲，以及保持温度分别与降温日和进料速率的交互作用；"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**correctly declared** no pH main effect;"
+msgstr "**正确判定** pH 没有主效应；"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**missed** the downshift-day curvature, which sent the downshift to the edge of the region, the "
+"downshift-day by feed-rate interaction, and four smaller terms: the hold-temperature and "
+"downshift-day main effects and the curvature in pH and in the feed rate."
+msgstr "**遗漏了**\\ 降温日的弯曲（这使降温时间移到了区域的边界）、降温日与进料速率的交互作用，以及四个较小的项：保持温度和降温日的主效应，以及 pH 和进料速率的弯曲。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How each result traces back to the OMARS properties"
+msgstr "每个结果如何追溯到 OMARS 的性质"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each result of this study follows from a property set out in :ref:`OMARS designs <DOE-omars-"
+"designs>`, and the miss that moved the recipe follows from the model rather than the design. Two "
+"checks make that concrete: the feed-rate estimate in the one-step, staged and marginal fits, and "
+"the power of a 5% *F*-test in the one-step fit to detect the true downshift-day curvature, against"
+" the error the analysis measures and against the replicate noise alone. The staged analysis tests "
+"the second-order terms differently, at 20% on a pooled error, so this power describes the one-step"
+" fit and not the procedure that missed the term."
+msgstr ""
+"这项研究的每个结果都来自 :ref:`OMARS 设计 <DOE-omars-designs>`\\ "
+"一节中说明的某个性质，而影响配方的那个失误则来自模型，而不是设计。有两项核对可以具体说明这一点：一是在一步拟合、分阶段拟合和满足边际性的拟合中进料速率的估计值；二是在一步拟合中，用 5% 的 "
+"*F* 检验检出真实的降温日弯曲的功效，分别以分析所测得的误差和仅由重复实验得到的噪声为依据。分阶段分析检验二阶项的方式不同，它以 20% "
+"的水平对照合并后的误差进行检验，因此，这个功效描述的是一步拟合，而不是遗漏该项的那个分析步骤。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "In this study"
+msgstr "在这项研究中"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The property, from :ref:`OMARS designs <DOE-omars-designs>`"
+msgstr "来自 :ref:`OMARS 设计 <DOE-omars-designs>`\\ 一节的性质"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "27 runs fit all fifteen terms with 12 error degrees of freedom"
+msgstr "27 次实验可以拟合全部十五项，并有 12 个误差自由度"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A foldover with one centre run fits the full model from :math:`k^2 + k + 1 = 21` runs; 27 runs is "
+"the ``Full df=12`` cell (:ref:`estimability frontier <DOE-omars-estimability-frontier>`)"
+msgstr ""
+"含一次中心点实验的折叠设计，从 :math:`k^2 + k + 1 = 21` 次实验起就能拟合完整的模型；27 次实验对应于 ``Full df=12`` 单元格（\\ :ref:`可估性边界"
+" <DOE-omars-estimability-frontier>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Foldover pairs kept in one block leave the block orthogonal to every main effect"
+msgstr "把折叠对放在同一个区组内，区组就与每个主效应正交"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two runs of a foldover pair differ only in sign (:ref:`foldover pairs <DOE-omars-estimability-"
+"frontier>`)"
+msgstr "折叠对中的两次实验只有符号不同（\\ :ref:`折叠对 <DOE-omars-estimability-frontier>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The feed-rate estimate is the same, 0.1018, in all three fits"
+msgstr "进料速率的估计值在三种拟合中都相同，为 0.1018"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Main effects are orthogonal to every second-order term (:ref:`OMARS designs <DOE-omars-designs>`)"
+msgstr "主效应与每个二阶项正交（\\ :ref:`OMARS 设计 <DOE-omars-designs>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Strong heredity drops the hold-temperature terms"
+msgstr "强遗传性舍弃了含保持温度的项"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Heredity can drop the terms that locate an optimum (:ref:`analysis <DOE-analysing-economical-"
+"designs>`)"
+msgstr "遗传性可能舍弃确定最优点位置的项（\\ :ref:`分析 <DOE-analysing-economical-designs>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The 13- and 17-run designs find the hold x downshift interaction less often"
+msgstr "13 次和 17 次实验的设计较少发现保持温度与降温日的交互作用"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"In a ``Quad`` cell only :math:`h - k` interactions, two and four here, can join the model "
+"(:ref:`reading the table <DOE-omars-reading-the-table>`)"
+msgstr ""
+"在 ``Quad`` 单元格中，只有 :math:`h - k` 个交互作用可以进入模型，在这里分别为两个和四个（\\ :ref:`如何阅读该表 <DOE-omars-reading-the-"
+"table>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The downshift-day curvature is missed"
+msgstr "遗漏了降温日的弯曲"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Power for a stated effect size (:ref:`nine measures <DOE-omars-metric-choice>`)"
+msgstr "针对给定效应量的功效（\\ :ref:`九种度量 <DOE-omars-metric-choice>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The miss that moved the recipe comes from the model, not the design. A second-order model cannot "
+"follow the simulator exactly, so the error the analysis measures, 0.1030 on the log scale, is more"
+" than three times the replicate noise, 0.03070. That lowers the power of the one-step test to find"
+" the downshift-day curvature from 0.997 to 0.290."
+msgstr ""
+"影响配方的那个失误来自模型，而不是设计。二阶模型无法精确地跟随模拟器，因此分析所测得的误差在对数尺度上为 0.1030，是重复实验噪声 0.03070 "
+"的三倍以上。这使一步拟合中的检验发现降温日弯曲的功效从 0.997 降到 0.290。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Readings**"
+msgstr "**阅读材料**"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+msgstr ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+msgstr ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+msgstr ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."
+msgstr ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."
