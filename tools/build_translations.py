@@ -21,6 +21,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,23 @@ TO_TOP = re.compile(r'(?<=data-content_root=")([./]*)(?=")')
 #: The one script Sphinx makes per language: the words of its own search page, which no edition has.
 SEARCH_WORDS = re.compile(r'\s*<script src="[^"]*_static/translations\.js[^"]*"></script>')
 
+#: Editions that load MathJax from the book: jsDelivr, where the others get it, is unreliable in
+#: mainland China. It stays with jsDelivr elsewhere, which has a server near most readers.
+HOSTED_MATHJAX = ("zh_CN",)
+MATHJAX = "mathjax@3.2.2"
+MATHJAX_FILES = ("es5/tex-mml-chtml.js", "es5/output/chtml/fonts/woff-v2/", "LICENSE")
+
+
+def host_mathjax(static: Path) -> None:
+    """Put MathJax and its fonts, from npm, in the book's own ``static`` folder."""
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run(["npm", "pack", "--silent", MATHJAX], check=True, cwd=folder)
+        with tarfile.open(next(Path(folder).glob("*.tgz"))) as package:
+            for member in package.getmembers():
+                member.name = member.name.removeprefix("package/")
+                if member.name.startswith(MATHJAX_FILES):
+                    package.extract(member, static / "mathjax", filter="data")
+
 
 def build(language: str, pages: set[str], target: Path) -> None:
     """Build the ``pages`` of one edition into ``target``, and nothing else."""
@@ -44,6 +63,11 @@ def build(language: str, pages: set[str], target: Path) -> None:
         *("sphinx-build", "-q", "-E", "-j", "auto", "-b", "html"),
         *("-d", str(ROOT / "_build" / f"doctrees-{language}")),
         *("-D", f"language={language}", "-D", "html_copy_source=0", "-D", "html_use_index=0"),
+        *(
+            ("-D", "mathjax_path=mathjax/es5/tex-mml-chtml.js")
+            if language in HOSTED_MATHJAX
+            else ()
+        ),
         *(str(ROOT), str(target)),
         *(str(ROOT / f"{page}.rst") for page in sorted(pages)),
     ]
@@ -81,6 +105,8 @@ def main() -> None:
     for language, edition in translations.EDITIONS.items():
         pages = translations.pages_of(ROOT, language)
         if pages:
+            if language in HOSTED_MATHJAX:
+                host_mathjax(output / "_static")
             print(f"{edition.name}: {len(pages)} page(s) in {edition.folder}", flush=True)
             build(language, pages, output / edition.folder)
 
