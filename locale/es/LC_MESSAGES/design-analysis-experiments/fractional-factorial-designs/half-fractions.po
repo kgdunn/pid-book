@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Half fractions"
+msgstr "Medias fracciones"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"A half fraction has :math:`\\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the runs do we omit?"
+" Let's use an example of a :math:`2^3` full factorial which has 8 experiments. The half-fraction "
+"would have 4 runs. Since 4 runs can be represented by a :math:`2^2` factorial, we start by writing"
+" down the usual :math:`2^2` factorial for any 2 factors (we will use **A** and **B** in this "
+"example, but you can use any 2 factors). Now create the :math:`3^\\text{rd}` factor as the product"
+" of the first two, **C** = **AB**."
+msgstr ""
+"Una media fracción tiene :math:`\\frac{1}{2}2^k = 2^{k-1}` ensayos. Pero ¿qué mitad de los ensayos"
+" omitimos? Usemos como ejemplo un diseño factorial completo :math:`2^3`, que tiene 8 experimentos."
+" La media fracción tendría 4 ensayos. Como 4 ensayos se pueden representar con un diseño factorial"
+" :math:`2^2`, empezamos por escribir el diseño factorial :math:`2^2` habitual para 2 factores "
+"cualesquiera (en este ejemplo usaremos **A** y **B**, pero se pueden usar 2 factores "
+"cualesquiera). Ahora cree el :math:`3^\\text{rd}` factor como el producto de los dos primeros, "
+"**C** = **AB**."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Experiment"
+msgstr "Experimento"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments"
+" as shown by the open points in the figure. The experiments given by the solid points are not run."
+msgstr ""
+"Este es, pues, nuestro experimento diseñado de media fracción con 3 factores, que solo requiere 4 "
+"experimentos, los puntos huecos de la figura. Los experimentos de los puntos rellenos no se "
+"realizan."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Cube showing the four runs of a half-fraction in three factors"
+msgstr "Cubo que muestra los cuatro ensayos de una media fracción con tres factores"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"What have we lost by running only half of the full factorial? Let's write out the full design and "
+"matrix of all interactions, then construct the :math:`\\mathbf{X}` matrix for the least squares "
+"model."
+msgstr ""
+"¿Qué hemos perdido al realizar solo la mitad del diseño factorial completo? Escribamos el diseño "
+"completo y la matriz de todas las interacciones, y después construyamos la matriz "
+":math:`\\mathbf{X}` del modelo de mínimos cuadrados."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Intercept"
+msgstr "Intercepto"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Before even constructing the :math:`\\mathbf{X}`-matrix, you can see that **A=BC**, and that "
+"**B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**."
+msgstr ""
+"Incluso antes de construir la matriz :math:`\\mathbf{X}`, se ve que **A=BC**, que **B=AC** y "
+"**C=AB** (esta última asociación fue intencional), y que el intercepto es **I=ABC**."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "The least squares model would be:"
+msgstr "El modelo de mínimos cuadrados sería:"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"The :math:`\\mathbf{X}` matrix is not :ref:`orthogonal <DOE_orthogonality>` anymore, because one "
+"or more columns are exactly identical to another column, also known as :index:`collinearity`. "
+"Notice that 4 of the columns are the same as the other 4: we have perfect collinearity between 4 "
+"pairs of columns. Also note this system is underdetermined as there are more unknowns than "
+"equations."
+msgstr ""
+"La matriz :math:`\\mathbf{X}` ya no es :ref:`ortogonal <DOE_orthogonality>`, porque una o más "
+"columnas son exactamente idénticas a otra columna, lo que también se conoce como "
+":index:`colinealidad <collinearity>`. Observe que 4 de las columnas son iguales a las otras 4: "
+"tenemos colinealidad perfecta entre 4 pares de columnas. Observe también que este sistema está "
+"subdeterminado, pues hay más incógnitas que ecuaciones."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"For these reasons the least squares model cannot be solved by inverting the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix. Prove it to yourself by using this code:"
+msgstr ""
+"Por estas razones, el modelo de mínimos cuadrados no se puede resolver invirtiendo la matriz "
+":math:`\\mathbf{X}^T\\mathbf{X}`. Compruébelo usando este código:"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"To resolve this problem we can reformulate the model to obtain independent columns, grouping "
+"together the columns which are identical. There are now 4 equations and 4 unknowns:"
+msgstr ""
+"Para resolver este problema podemos reformular el modelo y obtener columnas independientes, "
+"agrupando las columnas que son idénticas. Ahora hay 4 ecuaciones y 4 incógnitas:"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Writing it this way clearly shows how the main effects and two-factor interactions are "
+"*confounded*."
+msgstr ""
+"Escribirlo así muestra claramente cómo los efectos principales y las interacciones de dos factores"
+" están *confundidos*."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC** : this implies the fitted "
+"coefficient :math:`\\widehat{\\beta}_A` estimates the sum of the **A** main effect and the **BC** "
+"interaction"
+msgstr ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC** : esto implica que el "
+"coeficiente ajustado :math:`\\widehat{\\beta}_A` estima la suma del efecto principal **A** y la "
+"interacción **BC**"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"It means we cannot separate, for example, the effect of the **BC** interaction from the main "
+"effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the "
+"other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor "
+"interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with "
+"**AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the "
+"3-factor interaction **ABC**."
+msgstr ""
+"Esto significa que no podemos separar, por ejemplo, el efecto de la interacción **BC** del efecto "
+"principal de **A**: el coeficiente de mínimos cuadrados es la suma de ambos efectos. Lo mismo "
+"ocurre con los demás pares. Por eso decimos que el factor **A** está :index:`confundido "
+"<confounded>` con la interacción de dos factores **BC**. El factor **B** está confundido con "
+"**AC**, y el factor **C** está confundido con **AB**. Además, el intercepto no es una estimación "
+"pura del intercepto: está confundido con la interacción de 3 factores **ABC**."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is "
+"paid by the price of confounding within the factors we estimate."
+msgstr ""
+"Esto es lo que hemos perdido al realizar una media fracción: la ventaja de hacer menos "
+"experimentos se paga con la confusión entre los factores que estimamos."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for "
+"**BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these "
+"aliased effects."
+msgstr ""
+"Introducimos la terminología de que **A** es un :index:`alias <pair: aliasing; experiments>` de "
+"**BC**, y de igual modo **B** es un alias de **AC**, *etc.*, porque no podemos separar estos "
+"efectos que son alias entre sí."
