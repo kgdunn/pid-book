@@ -1,0 +1,577 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr ""
+"Een uitgewerkt onderzoek, eerst screenen en dan optimaliseren: zes factoren bij een reactor met "
+"een warmtegrens"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"Screenen en optimaliseren stellen verschillende vragen over een proces. Een onderzoek dat beide "
+"doet, kan daarom elke fase ontwerpen voor de vraag van die fase. De screening moet met zo weinig "
+"mogelijk proeven de paar factoren die ertoe doen scheiden van de factoren die er niet toe doen. De"
+" optimalisatie moet goed voorspellen overal waar de beste instellingen kunnen liggen, en dat "
+"gebied is niet altijd de kubus die een klassiek ontwerp vult: een grens waaraan het proces zich "
+"moet houden, kan er een hoek van afsnijden."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr ""
+"In dit gedeelte worden beide fasen uitgevoerd op een gesimuleerde reactor waarvan het ware gedrag "
+"bekend is, zodat de aanbevolen instellingen kunnen worden vergeleken met de beste die er zijn. Het"
+" onderzoek gebruikt 36 proeven in drie stappen:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"een :ref:`definitief screeningsontwerp <DOE-definitive-screening-designs>` van 17 proeven met zes "
+"factoren, geanalyseerd met de :ref:`gefaseerde analyse <DOE-analysing-economical-designs>`;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr ""
+"een :ref:`optimaal ontwerp <DOE-optimal-designs>` van 16 proeven met de drie factoren die ertoe "
+"doen, opgesteld binnen een grens voor de vrijkomende warmte;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr ""
+"drie bevestigingsproeven bij de instellingen met de hoogste :ref:`totale wenselijkheid <DOE-"
+"desirability>`."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "Het proces en de vraag"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr ""
+"Een katalytische reactie wordt batchgewijs uitgevoerd in een geroerde reactor met koelmantel. De "
+"opbrengst aan product moet zo hoog mogelijk zijn, en de verontreiniging moet onder 2,0% blijven, "
+"de waarde waarbij een batch wordt afgekeurd. Zes factoren kunnen van belang zijn:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "Factor"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "Laag"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "Hoog"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "Temperatuur :math:`T`, °C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "Reactietijd :math:`t`, min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "Katalysatorbelading :math:`C`, mol%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "0.5"
+msgstr "0,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "2.0"
+msgstr "2,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "Druk :math:`P`, bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "Roersnelheid :math:`S`, tpm"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "Molverhouding van de voeding :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.0"
+msgstr "1,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.5"
+msgstr "1,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"De screeningsproeven worden uitgevoerd in een laboratoriumreactor en de optimalisatieproeven in de"
+" pilotreactor, waar nog een grens geldt. De warmte die bij een batch vrijkomt, neemt toe met het "
+"volume van de reagerende massa, terwijl de warmte die de koelmantel afvoert, toeneemt met het "
+"oppervlak van de mantel; en bij vaten van dezelfde vorm wordt het oppervlak per volume-eenheid "
+"kleiner naarmate het vat groter wordt. Een recept dat in de laboratoriumreactor gemakkelijk te "
+"koelen is, kan daardoor sneller warmte laten vrijkomen dan de mantel van de pilotreactor kan "
+"afvoeren."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr ""
+"De vrijkomende warmte stijgt met zowel de temperatuur als de katalysatorbelading. In de hoek van "
+"de factorbereiken waar die warmte de capaciteit van de mantel overschrijdt, benaderen de "
+"procestechnologen van de fabriek de grens met een rechte lijn,"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"met :math:`T` in °C en :math:`C` in mol%. Bij 200 °C mag de katalysatorbelading niet hoger zijn "
+"dan 1,5 mol%, terwijl bij 187,5 °C en lager elke belading binnen het bereik is toegestaan."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "Een simulator in plaats van de reactor"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"De ware modellen van de simulator staan in de onderstaande code, in gecodeerde eenheden, waarbij "
+"elke factor loopt van :math:`-1` bij de lage instelling tot :math:`+1` bij de hoge instelling. "
+"Alleen temperatuur, reactietijd en katalysatorbelading beïnvloeden de responsen; druk, "
+"roersnelheid en molverhouding van de voeding niet. Bij elke batch komt er ruis bij, met een "
+"standaardafwijking van 0,5 procentpunt op de opbrengst en 0,05 procentpunt op de verontreiniging. "
+"De simulator gebruikt voor beide reactoren dezelfde chemie, zodat de warmtegrens het enige "
+"verschil ertussen is."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"De analyse ziet alleen de gesimuleerde metingen; de ware modellen worden één keer gebruikt, aan "
+"het eind, om het antwoord te beoordelen. Elke figuur in dit gedeelte is te reproduceren met "
+"``process_improve``. Elk codeblok importeert wat het nodig heeft en gebruikt variabelen uit de "
+"voorgaande blokken opnieuw, dus plak ze in de juiste volgorde."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "De factoren vinden die ertoe doen, in zeventien proeven"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"Een definitief screeningsontwerp met schijnfactoren toetst elk hoofdeffect aan een foutschatting "
+"waarin geen enkel kwadratisch effect of interactie-effect een systematische fout kan veroorzaken. "
+"Het kleinste definitieve screeningsontwerp voor zes factoren heeft 13 proeven: een "
+"conferentiematrix van orde 6, de kopie daarvan met omgekeerde tekens en een centrumproef. Er "
+"blijft dan geen kolom over voor een schijnfactor. Wie om 17 proeven vraagt, krijgt een ontwerp dat"
+" is opgebouwd uit een conferentiematrix van orde 8, en de twee kolommen waaraan geen factor is "
+"toegewezen, zijn de *schijnfactoren*. Door de spiegeling is elke kolom van een hoofdeffect, ook "
+"die van de schijnfactoren, orthogonaal met elke kwadratische kolom en elke interactiekolom. Als er"
+" geen effecten van de derde orde zijn, vangen de schijnfactoren dus alleen ruis op. Ze geven de "
+"analyse 2 vrijheidsgraden voor de fout, nog voordat er iets wordt aangenomen over welke effecten "
+"actief zijn."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"De gefaseerde analyse toetst eerst de hoofdeffecten aan de foutschatting uit de schijnfactoren. "
+"Daarna voegt ze de niet-actieve hoofdeffecten toe aan die schatting en zoekt ze naar "
+"tweedeordetermen. Bij sterke overerving, de instelling die hier wordt gebruikt, is dat zoeken "
+"beperkt tot de factoren waarvan het hoofdeffect actief is: een kwadratische term of een interactie"
+" mag alleen worden opgenomen als de hoofdeffecten van de betrokken factoren actief zijn. Beide "
+"responsen worden geanalyseerd, omdat het tweede experiment beide moet modelleren."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"Beide responsen scheiden de factoren op dezelfde manier. Temperatuur, reactietijd en "
+"katalysatorbelading hebben p-waarden onder 0,003; druk, roersnelheid en molverhouding van de "
+"voeding hebben p-waarden van 0,11 of hoger. De gekozen tweedeordetermen zijn precies die uit de "
+"modellen van de simulator, een controle die alleen bij een simulatie mogelijk is."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr ""
+"Dat resultaat hangt af van de instelling voor overerving. Sterke overerving past bij deze "
+"screening: er zijn zes kandidaatfactoren, slechts 17 proeven en drie hoofdeffecten die groot zijn."
+" Dezelfde gegevens zonder overerving:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr ""
+"Voor de opbrengst kiest de zoekprocedure nu twee termen met de roersnelheid, die niet in de "
+"simulator voorkomen, en mist ze de kromming in de reactietijd en in de katalysatorbelading. Het "
+"model voor de verontreiniging is hetzelfde."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr ""
+"Voor het team betekent dit dat het tweede experiment drie factoren nodig heeft in plaats van zes, "
+"en dat druk, roersnelheid en molverhouding van de voeding constant kunnen worden gehouden op de "
+"waarden die het beste uitkomen."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr ""
+"In dat experiment wordt het volledige kwadratische model in de drie actieve factoren gefit, met 10"
+" coëfficiënten, en niet alleen de termen die de screening heeft gekozen. De screening had weinig "
+"proeven over voor tweedeordetermen, en het modelleren van de kromming is juist het doel van het "
+"tweede experiment."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "Het tweede ontwerp opstellen binnen de warmtegrens"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"Als een grens een hoek van het gebied afsnijdt, plaatst een klassiek ontwerp voor "
+"responsoppervlakken dat over de volledige kubus is uitgezet, proeven waar het proces niet kan "
+"komen, of laat het, als het wordt verkleind tot het past, een deel van het toegestane gebied "
+"ononderzocht. Een optimaal ontwerp wordt voor het opgegeven model opgesteld binnen het gebied dat "
+"overblijft, zoals het :ref:`voorbeeld met twee factoren en een beperking <DOE-constrained-optimal-"
+"example>` liet zien. Een vlakgecentreerd centraal samengesteld ontwerp (CCD, Engels *central "
+"composite design*) houdt elke proef binnen de factorbereiken, maar twee van de hoekpunten van de "
+"kubus liggen voorbij de warmtegrens."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr ""
+"Ook drie van de zeventien screeningsproeven liggen voorbij de grens, wat in de laboratoriumreactor"
+" aanvaardbaar was."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+"Er worden drie ontwerpen van 16 proeven opgesteld voor het kwadratische model in :math:`T`, "
+":math:`t` en :math:`C`, elk door een ander criterium te optimaliseren; met 16 proeven blijven er 6"
+" vrijheidsgraden over voor de fout. Twee van de criteria gebruiken de *voorspellingsvariantie*: de"
+" variantie van de voorspelling van het gefitte model in een punt, in eenheden van de ruisvariantie"
+" (:ref:`voorspellingsvariantie <DOE-judging-and-comparing-designs>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"**D-optimaal** maakt het gezamenlijke betrouwbaarheidsgebied van de 10 coëfficiënten zo klein "
+"mogelijk. De bijbehorende maat, de D-efficiëntie, is "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` voor :math:`p` coëfficiënten en :math:`N` "
+"proeven; hoger is beter."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr ""
+"**I-optimaal** maakt de voorspellingsvariantie, gemiddeld over het gebied, zo klein mogelijk."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "**G-optimaal** maakt de grootste voorspellingsvariantie in het gebied zo klein mogelijk."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"Elk ontwerp wordt beoordeeld over het gebied waarin het is opgesteld; ``evaluate_design`` leest "
+"dat gebied uit het ontwerp. Alle drie hebben 16 proeven, dus hun voorspellingsvarianties zijn "
+"direct te vergelijken, zonder te schalen met het aantal proeven."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"Elk ontwerp is het beste op de maat die het eigen criterium optimaliseert, en geen enkel ontwerp "
+"is het beste op alle drie. De keuze hangt dus af van waar het ontwerp voor dient. Hier wordt met "
+"de gefitte modellen in het hele gebied naar de beste instellingen gezocht, dus gaat het erom hoe "
+"goed ze gemiddeld over het gebied voorspellen. Dat is de maat die het I-optimale ontwerp "
+"minimaliseert, en dat is het ontwerp dat het team uitvoert. Een team dat de slechtste voorspelling"
+" in het hele gebied moet begrenzen, zou in plaats daarvan het G-optimale ontwerp uitvoeren, en een"
+" team dat de coëfficiënten zelf wil weten het D-optimale ontwerp."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ""
+"De :ref:`grafiek van de fractie van de ontwerpruimte (FDS-grafiek) <DOE-fds-plot>` laat zien hoe "
+"de voorspellingsvariantie van elk ontwerp over het gebied is verdeeld, en niet alleen het "
+"gemiddelde en het maximum ervan."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"Krommen van de fractie van de ontwerpruimte voor het D-, het I- en het G-optimale ontwerp. De "
+"kromme van het I-optimale ontwerp is vanaf het linkeruiteinde de laagste, tot helemaal rechts, "
+"waar ze boven de andere twee uitkomt. De krommen van het D- en het G-optimale ontwerp vallen bijna"
+" samen tot de laatste procenten van het gebied."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"Krommen van de fractie van de ontwerpruimte voor de drie ontwerpen van 16 proeven, elk beoordeeld "
+"over het gebied binnen de warmtegrens. De kromme van het I-optimale ontwerp is overal de laagste, "
+"behalve helemaal rechts, waar ze boven de andere twee uitkomt en het grootste maximum bereikt: dit"
+" ontwerp accepteert een hogere ongunstigste waarde, in een klein deel van het gebied, in ruil voor"
+" een lagere voorspellingsvariantie in de rest van het gebied. De krommen van het D- en het "
+"G-optimale ontwerp vallen bijna samen tot de laatste procenten van het gebied, waar het G-optimale"
+" ontwerp het laagste maximum houdt."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr ""
+"De onderstaande grafiek zet het vlakgecentreerde CCD naast het I-optimale ontwerp, in het vlak van"
+" temperatuur en katalysatorbelading."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr ""
+"Twee grafieken van de katalysatorbelading tegen de temperatuur. Links de 17 proeven van een "
+"vlakgecentreerd centraal samengesteld ontwerp, waarvan twee in de gearceerde hoek voorbij de "
+"warmtegrens. Rechts de 16 proeven van het I-optimale ontwerp, geen enkele voorbij de grens en drie"
+" erop."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"Het vlakgecentreerde CCD (links) en het I-optimale ontwerp (rechts) in het vlak van temperatuur en"
+" katalysatorbelading; de vorm van de markering geeft de reactietijd aan. Twee van de hoekpunten "
+"van de kubus van het CCD liggen voorbij de warmtegrens (vermiljoen). Het I-optimale ontwerp houdt "
+"elke proef binnen de grens en plaatst er drie op, waar het volgende deel van het onderzoek de "
+"beste instellingen vindt. Proeven bij dezelfde temperatuur en belading zijn naast elkaar getekend,"
+" met de kortste reactietijd links, en bij proeven die meer dan eens zijn uitgevoerd staat het "
+"aantal boven de markering."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "De instellingen kiezen binnen de grens, en ze bevestigen"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"Als een respons verbetert in de richting van de hoek die door een grens wordt afgesneden, liggen "
+"de beste toegestane instellingen op de grens zelf, en een optimalisatiealgoritme dat tot het "
+"toegestane gebied is beperkt, vindt ze daar. De reactor wordt bedreven bij de 16 instellingen van "
+"het I-optimale ontwerp, en voor elke respons wordt een kwadratisch model gefit."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr ""
+"De standaardafwijkingen van de residuen liggen dicht bij de ruis van de simulator, 0,5 en 0,05 "
+"procentpunt, dus beide kwadratische modellen passen zo goed als de ruis toelaat. In een echt "
+"onderzoek zou dezelfde vergelijking worden gemaakt met de spreiding van replicaten."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"De twee doelen worden beoordeeld met hellingen van de wenselijkheid tussen 0 en 1: de opbrengst "
+"van 0 bij 70% tot 1 bij 80%, en de verontreiniging van 1 bij 1,6% tot 0 bij de afkeurgrens van "
+"2,0%. De totale wenselijkheid is het meetkundig gemiddelde van de twee beoordelingen, dus "
+"instellingen waarvoor wordt voorspeld dat ze de afkeurgrens bereiken, krijgen de score nul, "
+"ongeacht hun opbrengst. Door het gebied van het I-optimale ontwerp aan het optimalisatiealgoritme "
+"door te geven, blijft de zoektocht binnen de warmtegrens."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr ""
+"De aanbevolen instellingen liggen op de warmtegrens, en de onderstaande figuur laat zien waarom."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"Links een contourgrafiek van de opbrengst volgens het gefitte model tegen temperatuur en "
+"katalysatorbelading, die stijgt in de richting van de grijze hoek voorbij de warmtegrens, met een "
+"ster op de grenslijn. Rechts de wenselijkheid van de opbrengst, die van de verontreiniging en de "
+"totale wenselijkheid tegen de reactietijd; de totale wenselijkheid heeft haar maximum bij 20,4 "
+"min."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"Waarom het onderzoek deze instellingen aanbeveelt. Links: de opbrengst volgens het gefitte model "
+"bij de aanbevolen reactietijd, getekend waar de warmtegrens het toelaat. De opbrengst stijgt in de"
+" richting van de grijze hoek voorbij de grens, dus de beste toegestane instellingen, de ster, "
+"liggen op de grens. Rechts: langs de reactietijd, bij de aanbevolen temperatuur en belading, "
+"verhoogt een langere reactie de wenselijkheid van de opbrengst en verlaagt ze die van de "
+"verontreiniging. Hun meetkundig gemiddelde, de totale wenselijkheid, is het hoogst waar die twee "
+"in evenwicht zijn."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"Een aanbevolen instelling is een voorspelling, en bevestigingsproeven toetsen die op de plaats "
+"waar ze zal worden gebruikt. Er worden drie batches uitgevoerd bij de aanbevolen instellingen, en "
+"elke waarneming wordt vergeleken met het 95%-voorspellingsinterval voor één nieuwe proef: het "
+"interval dat betrekking heeft op één toekomstige batch en niet op het gemiddelde op lange termijn "
+"(:ref:`Hoe goed is het optimum bekend? <DOE-uncertainty-at-the-optimum>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr ""
+"Alle zes waarnemingen vallen binnen hun interval, dus de modellen voorspellen batches bij de "
+"aanbevolen instellingen zo goed als hun fit op de 16 proeven deed verwachten."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "Hoe dicht het onderzoek bij de beste instellingen komt"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"Met de 36 proeven zijn instellingen gevonden die 99,2% halen van de beste totale wenselijkheid die"
+" de reactor binnen de warmtegrens toelaat. De beste instellingen worden gevonden door de ware "
+"modellen van de simulator, in plaats van de gefitte, aan hetzelfde optimalisatiealgoritme te "
+"geven, met dezelfde doelen en hetzelfde gebied; beide stellen instellingen worden daarna "
+"beoordeeld op de ware responsen."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr ""
+"Beide stellen instellingen liggen op de warmtegrens, enkele graden van elkaar langs die grens, en "
+"de ware opbrengsten en verontreinigingen die ze geven, verschillen veel minder dan de ruis van "
+"batch tot batch. Voor wie de reactor bedient, zijn de twee recepten op basis van een handvol "
+"batches niet van elkaar te onderscheiden."
