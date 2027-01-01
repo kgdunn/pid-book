@@ -409,36 +409,33 @@ def test_prediction_agrees_with_statsmodels(tmp_path_factory):
     assert round(got[2][1]["proper"], 2) == 2.92
 
 
-def test_plane_agrees_with_statsmodels_at_every_correlation(tmp_path_factory):
+def test_plane_agrees_with_statsmodels_without_every_point(tmp_path_factory):
     sm = pytest.importorskip("statsmodels.api")
     got = run(
         tmp_path_factory,
         "plane",
-        """import * as plot from "./tools/plot.js";
-        const all = Array.from({ length: 4000 }, ((u) => () => tool.errors(u))(plot.seeded(3)));
-        console.log(JSON.stringify({ true: tool.TRUE, s2: tool.S2E, cases: [tool.R, -0.5, 0].map((r) => { const x = tool.settings(r);
-          return { r, x, printed: tool.shown(r), one: tool.experiment(x, all[0]), slopes: all.map((e) => tool.experiment(x, e).slopes) }; }) }));""",
+        """console.log(JSON.stringify([tool.R, -0.5, 0].map((r) =>
+          ({ r, data: tool.data(r), all: tool.fit(tool.data(r)), refits: tool.refits(r) }))));""",
     )
-    rows = np.array([[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2]], dtype=float).T
-    text = sm.OLS([3, 5, 6, 8, 7, 10], sm.add_constant(rows)).fit()
-    np.testing.assert_allclose(got["true"], text.params[1:])
-    assert got["s2"] == pytest.approx(text.mse_resid)
-    np.testing.assert_allclose(
-        np.array(got["cases"][0]["x"]).T, rows - rows.mean(axis=0), atol=1e-9
-    )
-    for case in got["cases"]:
-        x = np.array(case["x"]).T
-        assert np.corrcoef(x.T)[0, 1] == pytest.approx(case["r"], abs=1e-9)
+    rows = np.array([[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2], [3, 5, 6, 8, 7, 10]], dtype=float)
+    np.testing.assert_allclose(got[0]["data"], rows - rows.mean(axis=1, keepdims=True), atol=1e-9)
+    for case in got:
+        x1, x2, y = np.array(case["data"])
+        assert np.corrcoef(x1, x2)[0, 1] == pytest.approx(case["r"], abs=1e-9)
+        np.testing.assert_allclose([x1 @ x1, x2 @ x2], [55.5, 62])  # only the correlation changes
+        design = sm.add_constant(np.column_stack([x1, x2]))
+        for out, mine in enumerate([*case["refits"], case["all"]]):
+            keep = np.arange(6) != out  # the last one keeps every point
+            fitted = sm.OLS(y[keep], design[keep]).fit()
+            np.testing.assert_allclose(
+                [mine["level"], mine["b1"], mine["b2"]], fitted.params, atol=1e-9
+            )
         np.testing.assert_allclose(
-            np.linalg.norm(x, axis=0) ** 2, [55.5, 62]
-        )  # only the correlation changes
-        fitted = sm.OLS(case["one"]["y"], sm.add_constant(x)).fit()
-        np.testing.assert_allclose(
-            [case["one"]["level"], *case["one"]["slopes"]], fitted.params, atol=1e-9
+            [case["all"]["b1"], case["all"]["b2"]], [got[0]["all"][b] for b in ("b1", "b2")]
         )
-        # The formula of the chapter, in the rounded numbers that the tool prints, and the spread of its experiments.
-        variance = text.mse_resid * np.linalg.inv(x.T @ x)
-        assert case["printed"]["variance"] == pytest.approx(variance[0, 0], rel=0.002)
-        np.testing.assert_allclose(
-            np.cov(np.array(case["slopes"]).T), variance, atol=0.06 * variance[0, 0]
-        )
+    # The ranges that the alternative text of the figure quotes.
+    b1 = [[fit["b1"] for fit in case["refits"]] for case in got]
+    assert [(round(min(b), 2), round(max(b), 2)) for b in (b1[0], b1[2])] == [
+        (0.66, 2.50),
+        (0.93, 1.28),
+    ]

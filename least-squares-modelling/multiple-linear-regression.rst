@@ -155,14 +155,14 @@ For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship
 where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so :math:`r^2_{12}` is its square. What happens as the correlation between the two variables increases?
 
 .. interactive:: plane
-	:ask: What happens to the plane as x₁ and x₂ become more correlated?
+	:ask: Leave out one point at a time and refit. When does the plane move the most?
 
 	.. figure:: ../figures/least-squares/correlated-predictors.png
 		:width: 800px
 		:align: center
-		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: six points whose settings form almost a line on the floor, and the planes of ten repeated experiments, which tilt in very different ways about that line; below it, the two slopes of 200 experiments, a long narrow cloud from the lower left to the upper right, with the path through the first ten. Right column, for a correlation of 0: the settings are spread over the floor and the ten planes lie close together; below it, the slopes are a small round cloud around the true slopes.
+		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: six settings that form almost a line on the floor, and six planes, each fitted without one of the points, which fan out; the plane without point 2 is far steeper than the others. Below it, the two slopes of each refit: b1 runs from 0.66 to 2.50. Right column, for a correlation of 0: the settings are spread over the floor and the six planes lie close together. Below it, the slopes are close together too: b1 runs from 0.93 to 1.28.
 
-		The same experiment, repeated: each new set of :math:`y` values gives another plane. When :math:`x_1` and :math:`x_2` are strongly correlated the points lie almost on a line, and the plane tumbles about that line. When they are not, the points hold the plane in place.
+		Each plane is fitted without one of the six points. When :math:`x_1` and :math:`x_2` are strongly correlated the points lie almost on a line, and leaving out a single point can tilt the plane about that line. When they are not, the other five points hold the plane in place.
 
 .. _MLR_joint_confidence_region:
 

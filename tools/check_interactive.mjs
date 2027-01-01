@@ -244,19 +244,19 @@ const TOOLS = {
   },
 
   async plane(at) {
-    const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), variance = () => text('[data-meter="variance"] output');
-    for (const [strength, value] of [[0.97, "0.523"], [0.5, "0.039"], [0, "0.029"]]) {
+    const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), rest = () => page.waitForTimeout(1300);
+    const range = () => text('[data-meter="range"] output');
+    for (const [strength, slopes, factor, without2] of [[0.97, "0.66 to 2.50", "17.9", "b₁ = 2.50, b₂ = 1.96"], [0, "0.93 to 1.28", "1.0", "b₁ = 0.93, b₂ = 0.79"]]) {
       await slide(tool, "plane-r", strength);
-      same(await variance(), value, `the variance of b1 at ${strength}`);
-      const [, one, size, s2, ss] = (await text(".sum")).match(/[\d.]+/g).map(Number);  // the square is no digit
-      same(((1 / (one - size ** 2)) * s2 / ss).toFixed(3), value, `its printed sum at ${strength}`);
+      await choose(at, '[data-out="1"]');
+      await rest();
+      same([await range(), await text("output.factor"), await text(".now")], [slopes, factor, `Without point 2: ${without2}`], `a correlation of ${strength}`);
+      const [, one, size] = (await text(".sum")).match(/[\d.]+/g).map(Number);
+      same((1 / (one - size ** 2)).toFixed(1), factor, `its printed sum at ${strength}`);
     }
-    check(await moves(page, tool, 1500), "the slider does not set off new experiments");
-    await page.waitForTimeout(8800);
-    check(!(await moves(page, tool, 1500)), "the plane does not come to rest");
-    await tool.locator('[data-times="1"]').click();
-    check(await moves(page, tool, 1000), "no new experiment at the button");
-    await page.waitForTimeout(900);
+    await choose(at, '[data-out="-1"]');
+    await rest();
+    same(await text(".now"), "All six points: b₁ = 1.10, b₂ = 0.43", "the fit of the text");
     const before = await pixels(space);
     await space.press("ArrowLeft");
     check((await pixels(space)) !== before, "the arrow keys do not turn the view");

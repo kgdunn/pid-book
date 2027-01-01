@@ -149,6 +149,15 @@ html[data-theme="dark"] .pid-interactive {
 	margin: 0 0 0.75rem;
 }
 
+.pid-tool__buttons.numbers {
+	align-items: center;
+}
+
+.pid-tool__buttons.numbers button {  /* wide enough for a finger */
+	min-width: 2.3rem;
+	padding-inline: 0.3rem;
+}
+
 @container (max-width: 24rem) {
 	.pid-tool__buttons.choice button {
 		padding: 0.25rem 0.18rem;
