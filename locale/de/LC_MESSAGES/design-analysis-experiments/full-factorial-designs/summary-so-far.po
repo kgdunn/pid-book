@@ -1,0 +1,126 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Summary so far"
+msgstr "Zwischenfazit"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"The factorial experimental design is intentionally constructed so that each factor is independent "
+"of the others. There are :math:`2^k` experiments for :math:`k` factors."
+msgstr ""
+"Der faktorielle Versuchsplan ist bewusst so aufgebaut, dass jeder Faktor von den anderen "
+"unabhängig ist. Für :math:`k` Faktoren gibt es :math:`2^k` Versuche."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"This implies the :math:`\\mathbf{X}^T\\mathbf{X}` matrix is easily constructed (a diagonal matrix,"
+" with a value of :math:`2^k` for each diagonal entry)."
+msgstr ""
+"Daraus folgt, dass sich die Matrix :math:`\\mathbf{X}^T\\mathbf{X}` leicht aufstellen lässt (eine "
+"Diagonalmatrix mit dem Wert :math:`2^k` in jedem Diagonalelement)."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For a given number of runs, and with every factor kept between its low and high level, these "
+"coefficients have the lowest variance possible: :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`."
+msgstr ""
+"Bei gegebener Anzahl der Versuchsläufe, und wenn jeder Faktor zwischen seiner niedrigen und seiner"
+" hohen Stufe bleibt, haben diese Koeffizienten die kleinstmögliche Varianz: "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the"
+" value of the coefficient is unrelated to the other values."
+msgstr ""
+"Die Schätzungen der Steigungskoeffizienten im Modell sind unkorreliert. Das heißt, wir können "
+"sicher sein, dass der Wert eines Koeffizienten nicht mit den anderen Werten zusammenhängt."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"However, we still need to take the usual care in *interpreting* the coefficients. The usual "
+"precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect"
+" of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant."
+" That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is "
+"significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`."
+msgstr ""
+"Beim *Interpretieren* der Koeffizienten ist jedoch weiterhin die übliche Sorgfalt nötig. Am "
+"folgenden Beispiel heißt das: Der Temperaturkoeffizient :math:`b_T` ist der Effekt einer Änderung "
+"der kodierten Temperatur :math:`x_T` um eine Einheit, wenn alle anderen Variablen konstant "
+"gehalten werden. Das ist nicht möglich, wenn :math:`b_{TS}`, die Wechselwirkung zwischen :math:`T`"
+" und :math:`S`, signifikant ist: Wir können den Term :math:`TS` nicht konstant halten, während wir"
+" :math:`x_T` ändern."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+msgstr "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"*We cannot interpret the main effects separately from the interaction effects* when we have "
+"significant interaction terms in the model.  Also, if you conclude the interaction term is "
+"significant, then you must also include all main factors that make up that interaction term in the"
+" model."
+msgstr ""
+"*Wir können die Haupteffekte nicht getrennt von den Wechselwirkungseffekten interpretieren*, wenn "
+"das Modell signifikante Wechselwirkungsterme enthält. Wenn Sie zu dem Schluss kommen, dass der "
+"Wechselwirkungsterm signifikant ist, müssen Sie außerdem alle Hauptfaktoren, aus denen dieser "
+"Wechselwirkungsterm besteht, in das Modell aufnehmen."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page"
+" 185."
+msgstr ""
+"Ein weiteres Beispiel mit einer Interpretation finden Sie bei Box, Hunter und Hunter (2. Auflage),"
+" Seite 185."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"Factorial designs use the collected data much more efficiently than one-at-a-time experimentation."
+" As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, for two factors, the"
+" four runs of a factorial give each main effect with half the variance that the three runs of a "
+"COST approach give, and they give the interaction as well. The COST approach needs six runs, each "
+"of its three conditions run twice, to match that variance."
+msgstr ""
+"Faktorielle Versuchspläne nutzen die erhobenen Daten viel effizienter als Versuche, bei denen nur "
+"ein Faktor auf einmal geändert wird. Wie :ref:`im vorigen Abschnitt <DOE-COST-vs-factorial-"
+"efficiency>` gezeigt, liefern bei zwei Faktoren die vier Läufe eines faktoriellen Versuchsplans "
+"jeden Haupteffekt mit der halben Varianz, die die drei Läufe eines COST-Vorgehens liefern, und "
+"dazu noch die Wechselwirkung. Das COST-Vorgehen braucht sechs Läufe, wobei jede seiner drei "
+"Bedingungen zweimal ausgeführt wird, um dieselbe Varianz zu erreichen."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"A small or zero main effect from an :math:`x` variable that is also in no important interaction "
+"implies the :math:`y` response variable is insensitive to that :math:`x`, over the range that was "
+"studied. This is desirable in some situations. It means we can adjust that :math:`x` without "
+"affecting :math:`y`, sometimes stated as \"the :math:`y` is robust to changes in :math:`x`\"."
+msgstr ""
+"Ist der Haupteffekt einer Variable :math:`x` klein oder null und ist sie auch an keiner wichtigen "
+"Wechselwirkung beteiligt, so reagiert die Zielgröße :math:`y` im untersuchten Bereich nicht "
+"empfindlich auf dieses :math:`x`. In manchen Situationen ist das erwünscht. Es bedeutet, dass wir "
+"dieses :math:`x` anpassen können, ohne :math:`y` zu beeinflussen; manchmal sagt man dazu: "
+"\":math:`y` ist robust gegenüber Änderungen von :math:`x`\"."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Example: analysis of systems with 4 factors"
+msgstr "Beispiel: Analyse von Systemen mit 4 Faktoren"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"In the prior sections you have seen how to analyze experiments with 2 factors and 3 factors. The "
+"logic to analyze systems with 4 or more factors proceeds in exactly the same way. The video here "
+"shows how to go about this."
+msgstr ""
+"In den vorigen Abschnitten haben Sie gesehen, wie man Versuche mit 2 Faktoren und mit 3 Faktoren "
+"auswertet. Bei der Auswertung von Systemen mit 4 oder mehr Faktoren geht man nach genau derselben "
+"Logik vor. Das Video hier zeigt, wie das geht."
