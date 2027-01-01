@@ -19,7 +19,7 @@ msgid ""
 "on."
 msgstr ""
 ":math:`2^k` 요인 설계의 절반 부분 설계를 수행하는 것이 실험 횟수를 줄이는 유일한 방법은 아닙니다. 일반적으로 :math:`2^{k-p}` 부분 요인 설계를 수행할 "
-"수 있습니다. 실험이 :math:`2^{k-1}`\\ 개인 시스템을 **절반 부분 설계**, :math:`2^{k-2}` 설계를 사분의 일 부분 설계라고 하며, 그다음도 이런 "
+"수 있습니다. 실험이 :math:`2^{k-1}`\\ 회인 시스템을 **절반 부분 설계**, :math:`2^{k-2}` 설계를 사분의 일 부분 설계라고 하며, 그다음도 이런 "
 "식으로 부릅니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
@@ -31,7 +31,7 @@ msgid ""
 "then our options are to run a:"
 msgstr ""
 "부분화된 설계의 목적은 예산이나 시간이 부족하여 완전 요인 설계를 끝까지 수행할 수 없을 때 실험 횟수를 줄이는 것입니다. 또한 완전 요인 설계가 필요하지 않은 경우도 "
-"많습니다. 특히 :math:`k`\\ 가 약 4보다 크면 고차 교호작용 항은 거의 항상 유의하지 않습니다. 예산이나 시간이 실험 8개를 할 만큼만 있다면 다음 가운데 하나를 "
+"많습니다. 특히 :math:`k`\\ 가 약 4보다 크면 고차 교호작용 항은 거의 항상 유의하지 않습니다. 예산이나 시간이 실험 8회를 할 만큼만 있다면 다음 가운데 하나를 "
 "선택할 수 있습니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
@@ -78,7 +78,7 @@ msgstr ""
 msgid ""
 "So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` "
 "runs to a highly fractionated factorial, :math:`2^{k-p}`."
-msgstr "따라서 이 절에서는 실험이 :math:`2^k`\\ 개인 완전 요인 설계에서 고도로 부분화된 :math:`2^{k-p}` 요인 설계로 갈 때의 절충을 다룹니다."
+msgstr "따라서 이 절에서는 실험이 :math:`2^k`\\ 회인 완전 요인 설계에서 고도로 부분화된 :math:`2^{k-p}` 요인 설계로 갈 때의 절충을 다룹니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "*Example 1*"
@@ -105,7 +105,7 @@ msgstr ""
 msgid ""
 "What would be the generators and defining relation for this :math:`2^{7-4} = 8` run experiment and"
 " what is the aliasing structure?"
-msgstr "실험이 :math:`2^{7-4} = 8`\\ 개인 이 설계의 생성자와 정의 관계는 무엇이며, 별칭 구조는 어떻습니까?"
+msgstr "실험이 :math:`2^{7-4} = 8`\\ 회인 이 설계의 생성자와 정의 관계는 무엇이며, 별칭 구조는 어떻습니까?"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid ""
@@ -113,8 +113,8 @@ msgid ""
 " the first 3 factors, **A**, **B**, and **C**, in the usual full factorial layout for these "
 ":math:`2^3 = 8` runs."
 msgstr ""
-"7개의 요인 이름을 **A**, **B**, ... **G**\\ 로 정합니다. 실험이 8개이므로, 먼저 처음 3개의 요인 **A**, **B**, **C**\\ 를 이 "
-":math:`2^3 = 8`\\ 개의 실험에 대한 일반적인 완전 요인 설계로 적습니다."
+"7개의 요인 이름을 **A**, **B**, ... **G**\\ 로 정합니다. 실험이 8회이므로, 먼저 처음 3개의 요인 **A**, **B**, **C**\\ 를 이 "
+":math:`2^3 = 8`\\ 회의 실험에 대한 일반적인 완전 요인 설계로 적습니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid ""
@@ -217,7 +217,7 @@ msgid ""
 "confounded here with the **BD**, **CE** and **FG** two-factor interactions. Any 3 and higher-order"
 " interaction confounding is usually not of interest."
 msgstr ""
-"따라서 전체 :math:`2^7`\\ 개 대신 8개의 실험만 수행하면, 주효과는 많은 2요인 이상의 교호작용 항과 교락됩니다. 특히 **A**\\ 의 주효과는 여기서 두 요인 "
+"따라서 전체 :math:`2^7`\\ 개 대신 8회의 실험만 수행하면, 주효과는 많은 2요인 이상의 교호작용 항과 교락됩니다. 특히 **A**\\ 의 주효과는 여기서 두 요인 "
 "교호작용 **BD**, **CE**, **FG**\\ 와 교락됩니다. 3요인 이상의 고차 교호작용과의 교락은 보통 관심 대상이 아닙니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
@@ -256,8 +256,8 @@ msgid ""
 "8` runs are not sufficient to estimate the intercept and 8 main effects)."
 msgstr ""
 "인과 분석, 흐름도, 브레인스토밍, 전문가의 의견, 작업자의 의견, 공급업체의 정보를 통해 중요한 반응 변수에 영향을 줄 수 있는 요인이 8개라고 판단했다고 합시다. "
-":math:`2^8 = 256`\\ 개의 실험 대신 :math:`2^{8-4} = 16`\\ 개의 실험을 수행할 수 있습니다. (참고: 실험을 이보다 더 줄일 수는 없습니다. "
-":math:`2^{8-5} = 8`\\ 개의 실험으로는 절편과 8개의 주효과를 추정하기에 부족합니다.)"
+":math:`2^8 = 256`\\ 회의 실험 대신 :math:`2^{8-4} = 16`\\ 회의 실험을 수행할 수 있습니다. (참고: 실험을 이보다 더 줄일 수는 없습니다. "
+":math:`2^{8-5} = 8`\\ 회의 실험으로는 절편과 8개의 주효과를 추정하기에 부족합니다.)"
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid ""
@@ -265,8 +265,8 @@ msgid ""
 "**B**, **C** and **D** in the usual full factorial manner to create these 16 runs, then assign the"
 " remaining 4 factors to the three-factor interactions:"
 msgstr ""
-"따라서 :math:`2^{8-4}` 요인 설계의 실험은 :math:`2^4`\\ 개입니다. 처음 4개의 요인을 일반적인 완전 요인 설계 방식으로 **A**, **B**, "
-"**C**, **D**\\ 에 배정하여 이 16개의 실험을 만든 다음, 나머지 4개의 요인을 세 요인 교호작용에 배정합니다."
+"따라서 :math:`2^{8-4}` 요인 설계의 실험은 :math:`2^4`\\ 회입니다. 처음 4개의 요인을 일반적인 완전 요인 설계 방식으로 **A**, **B**, "
+"**C**, **D**\\ 에 배정하여 이 16회의 실험을 만든 다음, 나머지 4개의 요인을 세 요인 교호작용에 배정합니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
 msgid "**E** = **ABC**, or **I = ABCE**"
