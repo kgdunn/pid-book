@@ -32,6 +32,7 @@ async function open({ path, name }, { offline, ...options }, use, before = () =>
   const page = await context.newPage();
   const check = (ok, what) => ok || problems.push(`${name}: ${what}`);
   page.on("pageerror", (e) => check(e.message.includes("PagefindUI") || !e.stack?.includes(base), `page error: ${e.message}`));  // not those of an embedded video
+  page.on("request", (r) => check(!/\/js\/interactive\/[\w-]+\.js$/.test(r.url()), `${r.url().split("/").pop()} is asked for without its version, so a cache can give an old one`));
   page.on("console", (m) => check(offline || !m.text().startsWith("interactive:"), m.text()));
   await before(page);
   await page.goto(`${base}/${path}`, { waitUntil: "load" });
@@ -47,6 +48,8 @@ const words = (tool) => tool.evaluate((t) => t.textContent.replace(/[▶❚]/g, 
 const moves = async (page, tool, ms, was = null) => {  // does anything change by itself in that time?
   return page.waitForFunction(([t, w]) => t.textContent.replace(/[▶❚]/g, "") !== w, [await tool.elementHandle(), was ?? (await words(tool))], { timeout: ms }).then(() => true, () => false);
 };
+/** Does a picture change by itself? The rows of the heat map slide for a while before its words change. */
+const draws = async (page, canvas) => { const was = await pixels(canvas); await page.waitForTimeout(400); return (await pixels(canvas)) !== was; };
 /** A finger on the page: down at the first place, along the others, and up. */
 async function swipe(page, places) {
   const finger = await page.context().newCDPSession(page);
@@ -433,6 +436,36 @@ const TOOLS = {
     await choose(at, '[data-known="1"]');
     check((await missed()) > 3 * own, `with 1.96 and n = 3, ${await missed()} of 1000 miss, and ${own} with the t-distribution`);
   },
+
+  async heatmap(at) {
+    const { page, tool, check } = at, { same, text } = says(at), map = tool.locator("canvas.map"), pair = tool.locator("canvas.pair"), rest = () => page.waitForTimeout(1900);
+    await map.scrollIntoViewIfNeeded();
+    const { width } = await map.boundingBox(), cell = (0.81 * width) / 27, place = (row, column) => ({ x: 0.19 * width + (column + 0.5) * cell, y: (row + 0.5) * cell });
+    await choose(at, '[data-order="1"]');
+    await rest();
+    for (const [row, column, names, r] of [[0, 23, "InvPressure1 (up) and PressureC1 (across)", "−0.998"], [3, 4, "VapourPressure (up) and InvTemp3 (across)", "0.927"], [7, 7, "FlowC2 with itself", "1.000"]]) {  // the pairs of the caption
+      await map.click({ position: place(row, column) });
+      same([await text(".names"), await text("output.r")], [names, r], `the cell in row ${row + 1} and column ${column + 1}`);
+    }
+    // The chosen pair stays as the rows slide, and the raw data follow a drag over the cells.
+    const before = await pixels(map), chosen = await text(".names");
+    await choose(at, '[data-order="0"]');
+    await page.waitForTimeout(700);
+    const halfway = await pixels(map);
+    await rest();
+    check(before !== halfway && halfway !== (await pixels(map)), "the rows do not slide to their new order");
+    same(await text(".names"), chosen, "the chosen pair, after another order");
+    await map.scrollIntoViewIfNeeded();
+    const { x, y } = await map.boundingBox(), [from, to] = [place(1, 1), place(1, 12)], seen = new Set();
+    await page.mouse.move(x + from.x, y + from.y); await page.mouse.down();
+    for (let k = 1; k <= 11; k++) { await page.mouse.move(x + from.x + (k / 11) * (to.x - from.x), y + from.y); seen.add(await pixels(pair)); }
+    await page.mouse.up();
+    check(seen.size >= 9, `a drag over eleven cells showed ${seen.size} scatter plots`);
+    await choose(at, '[data-order="3"]');
+    await rest();
+    await map.click({ position: place(0, 1) });
+    same([await text(".names"), await text("output.r")], ["VapourPressure (up) and InvTemp3 (across)", "0.927"], "the first pair, by r with VapourPressure");
+  },
 };
 
 // ------------------------------------------------------------ every tool
@@ -449,7 +482,8 @@ const jobs = found.flatMap((where) => [
     const canvas = tool.locator((await tool.locator("[data-main]").count()) ? "[data-main]" : "canvas").first();
     await canvas.scrollIntoViewIfNeeded();
     const button = tool.locator(".pid-tool__play"), playing = async () => (await button.getAttribute("aria-label")) === "Pause";
-    check((await playing()) && (await moves(page, tool, 2000)), "does not play by itself at once");
+    const either = (...tries) => Promise.any(tries.map((t) => t.then((ok) => ok || Promise.reject()))).then(() => true, () => false);
+    check((await playing()) && (await either(moves(page, tool, 2000), draws(page, canvas))), "does not play by itself at once");
     const { x, y } = await canvas.boundingBox(), from = await scrolled(page);
     await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: x + 60, y: y + 130 - 10 * k })));
     check((await scrolled(page)) > from + 20, "a swipe over the plot does not scroll the page");

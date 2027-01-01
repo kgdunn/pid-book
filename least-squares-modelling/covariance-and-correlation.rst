@@ -432,24 +432,27 @@ name and by frequency.
 	correlation_heatmap(distill, size=800,
 	                    order=cluster_order(distill.corr())).show()
 
-.. _LS_distillation_heatmap:
+.. interactive:: heatmap
+	:ask: The same 351 correlations, in four orders. Which groups of variables do you see in each?
 
-.. figure:: ../figures/least-squares/distillation-tower-correlation-heatmap.png
-	:width: 800px
-	:align: center
-	:alt: Clustered correlation heat map of the 27 distillation column variables
+	.. _LS_distillation_heatmap:
 
-	The 27 distillation column variables, with rows and columns reordered by hierarchical
-	clustering. The nine temperatures from ``Temp8`` through to ``Temp2`` form the dark red
-	core, correlated at :math:`0.65` and above with each other. ``VapourPressure`` sits with the
-	three ``InvTemp`` columns in a group of its own, correlated at :math:`0.87` and above
-	internally and between :math:`-0.65` and :math:`-0.998` against those nine temperatures: this
-	is the block of dark blue in the upper right. The five variables from ``FlowC1`` to
-	``FlowC4`` (three flows, with ``TempC9`` and ``Temp11``) are correlated at :math:`0.70` and above among themselves and more loosely with the
-	temperature core, reaching :math:`0.75` at most. ``Temp1``, ``TempC3`` and ``Temp4`` form a
-	small group correlated :math:`0.84` and above with each other but no more than :math:`0.14`
-	with anything else in the data set. ``FlowC2`` joins nothing: its strongest correlation
-	anywhere is :math:`0.41`.
+	.. figure:: ../figures/least-squares/distillation-tower-correlation-heatmap.png
+		:width: 800px
+		:align: center
+		:alt: Clustered correlation heat map of the 27 distillation column variables
+
+		The 27 distillation column variables, with rows and columns reordered by hierarchical
+		clustering. The nine temperatures from ``Temp8`` through to ``Temp2`` form the dark red
+		core, correlated at :math:`0.65` and above with each other. ``VapourPressure`` sits with the
+		three ``InvTemp`` columns in a group of its own, correlated at :math:`0.87` and above
+		internally and between :math:`-0.65` and :math:`-0.998` against those nine temperatures: this
+		is the block of dark blue in the upper right. The five variables from ``FlowC1`` to
+		``FlowC4`` (three flows, with ``TempC9`` and ``Temp11``) are correlated at :math:`0.70` and above among themselves and more loosely with the
+		temperature core, reaching :math:`0.75` at most. ``Temp1``, ``TempC3`` and ``Temp4`` form a
+		small group correlated :math:`0.84` and above with each other but no more than :math:`0.14`
+		with anything else in the data set. ``FlowC2`` joins nothing: its strongest correlation
+		anywhere is :math:`0.41`.
 
 Because the distance is :math:`1 - r`, a pair that moves exactly opposite is treated as the
 furthest apart two variables can be, so a strongly negative pair ends up at opposite ends of the
@@ -467,6 +470,15 @@ relate to each other; and an order chosen to separate variables that belong toge
 clear structure look like noise. None of these is wrong, and none can be checked from the picture
 alone, so state which ordering a heat map uses whenever it is not the order the variables appear
 in the data set.
+
+.. only:: latex
+
+	.. figure:: ../figures/least-squares/distillation-tower-heatmap-orders.png
+		:width: 900px
+		:align: center
+		:alt: Four heat maps of the same correlations between 27 variables. In the order of the file the dark cells lie scattered. In clusters by 1 - r, and by 1 - |r|, they form blocks along the diagonal, and by 1 - |r| the largest block also holds the variables with strong negative correlations. By r with VapourPressure the map has dark red corners at the top left and the bottom right, and dark blue ones in the other two corners.
+
+		The same 351 correlations of the distillation column in four orders.
 
 The flotation cell heat map was left in the order the variables appear in the file. With five
 variables there is little for a reordering to reveal, and the labels are easier to find when they

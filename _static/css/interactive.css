@@ -652,3 +652,18 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__table td {
 	font-weight: 700;
 }
+
+/* The color scale of a heat map, with its two ends. */
+.pid-tool .pid-tool__ramp {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0.5rem 0 0 19%;
+	font-size: 0.85rem;
+}
+
+.pid-tool__ramp i {
+	flex: 1;
+	height: 0.6rem;
+	border-radius: 0.15rem;
+}

@@ -6,6 +6,7 @@ its data must be those of the script that draws the static figure. What only a b
 is in ``tools/check_interactive.mjs``.
 """
 
+import hashlib
 import importlib
 import importlib.util
 import json
@@ -97,6 +98,20 @@ def test_only_a_page_with_a_tool_loads_the_scripts(built):
     for asset in ("js/interactive/loader.js", "css/interactive.css"):
         assert asset in built["html"]
         assert asset not in built["plain"]
+
+
+def test_every_shared_file_has_an_address_with_its_hash(built):
+    page = built["html"]
+    start = page.index('<script type="importmap">')
+    assert start < page.index("js/interactive/loader.js")  # a map after the first module is ignored
+    imports = json.loads(page[page.index("{", start) : page.index("</script>", start)])["imports"]
+    used = {
+        n for f in TOOLS.glob("*.js") for n in re.findall(r'from "\./([\w-]+\.js)"', f.read_text())
+    }
+    assert {Path(key).name for key in imports} == used
+    for key, address in imports.items():
+        digest = hashlib.sha256((TOOLS / Path(key).name).read_bytes()).hexdigest()
+        assert address == f"{key}?v={digest[:8]}"
 
 
 def test_a_tool_without_a_script_is_a_warning(source, tmp_path):
@@ -443,6 +458,46 @@ def test_plane_agrees_with_statsmodels_without_every_point(tmp_path_factory):
         "0.73 to 1.66",
         "1.04 to 1.25",
     ]
+
+
+@pytest.fixture(scope="module")
+def distillation():
+    """The data of the distillation column, as the chapter reads them."""
+    pd = pytest.importorskip("pandas")
+    name = "distillation-tower.csv"
+    local = ROOT / ".cache" / "openmv" / name
+    try:
+        return pd.read_csv(
+            local if local.is_file() else f"https://openmv.net/file/{name}", index_col=0
+        )
+    except OSError:
+        pytest.skip("openmv.net cannot be reached")
+
+
+def test_heatmap_has_the_correlations_and_the_orders_of_the_text(tmp_path_factory, distillation):
+    pytest.importorskip("scipy")
+    got = run(
+        tmp_path_factory,
+        "heatmap",
+        """const all = tool.ORDERS[0][1];
+        console.log(JSON.stringify({ orders: tool.ORDERS.map(([, order]) => order),
+          r: all.map((i) => all.map((j) => tool.correlation(i, j))), values: all.map((i) => tool.values(i)) }));""",
+    )
+    r, x = distillation.corr().to_numpy(), distillation.to_numpy()
+    np.testing.assert_allclose(got["r"], r, atol=6e-7)
+    scaled = (x - x.min(axis=0)) / (x.max(axis=0) - x.min(axis=0)) * 255
+    np.testing.assert_allclose(np.transpose(got["values"]), scaled, atol=0.5001)
+
+    names = np.array(distillation.columns)
+    script = importlib.import_module("heatmap_data")
+    assert got["orders"][0] == list(range(27))
+    assert got["orders"][1:3] == [script.cluster_order(1 - r), script.cluster_order(1 - abs(r))]
+    clustered = list(names[got["orders"][1]])  # what the caption of the figure says
+    assert (clustered[0], clustered[23]) == ("InvPressure1", "PressureC1")
+    assert set(clustered[3:7]) == {"VapourPressure", "InvTemp1", "InvTemp2", "InvTemp3"}
+    outcome = r[list(names).index("VapourPressure")]
+    assert np.all(np.diff(outcome[got["orders"][3]]) <= 0)
+    assert script.OUT.read_text() == script.module(distillation)
 
 
 # The chapter on process monitoring.
