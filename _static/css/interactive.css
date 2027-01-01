@@ -71,13 +71,39 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__buttons {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
+	gap: 0.4rem;
 	margin-top: 0.6rem;
+}
+
+/* A tool that plays by itself (play.js): an invitation over the plot, and a button to pause or play. */
+.pid-tool__plot {
+	position: relative;
+}
+
+.pid-tool .pid-tool__invite {
+	position: absolute;
+	right: 14px;  /* the lower right of a plot, above its axis */
+	bottom: 44px;
+	width: 7.9rem;
+	padding: 0.2rem 0.5rem;
+	border-radius: 0.25rem;
+	background: var(--fg);
+	color: var(--card);
+	font-size: 0.8rem;
+	line-height: 1.35;
+	pointer-events: none;
+}
+
+.pid-tool .pid-tool__play {
+	width: 2.75rem;
+	margin-left: auto;
+	padding: 0;
+	font-size: 0.85rem;
 }
 
 .pid-tool button {
 	min-height: 2.5rem;
-	padding: 0.25rem 0.9rem;
+	padding: 0.25rem 0.6rem;
 	border: 1px solid var(--accent);
 	border-radius: 0.25rem;
 	background: none;

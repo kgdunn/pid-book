@@ -3,7 +3,12 @@
 // places. Here the reader drags that point. Each of the three quantities has one colour, on the plot
 // and on its bar: leverage is the distance to the mean of x, discrepancy the distance to the line
 // fitted without the point, and influence the gap between the two lines.
+//
+// Until the reader takes over, the point goes round the four combinations of low and high leverage and
+// discrepancy by itself. It starts at the mean of the 25 points, where it has neither. Two of the four
+// legs change one thing only: up to A and up to C, x stays the same, and so does the leverage.
 
+import { autoplay } from "./play.js";
 import { clamp, drag, fit, frame, redrawOn } from "./plot.js";
 
 // From anscombe_outlier_figures.py in kgdunn/figures, which draws the static figures; a test compares them.
@@ -12,6 +17,7 @@ export const X = [10.5029, 9.4716, 12.5617, 10.4196, 7.8573, 11.4464, 15.216, 13
 export const Y = [38.6454, 31.9041, 44.0122, 36.6489, 28.1513, 39.1943, 56.9588, 51.2994, 26.3348, 15.9943, 27.1095, 35.0187,
   -3.9462, 35.0623, 20.1584, 20.4625, 31.8907, 35.1441, 45.385, 54.1247, 33.2515, 62.9761, 31.2309, 47.4632, 55.0119];
 export const MODELS = { A: [9.7063, 65.9795], B: [25, 35.9795], C: [25, 100.5445] };
+const TOUR = [[9.7063, 35.9795], MODELS.A, MODELS.B, MODELS.C], MOVE = 2200, HOLD = 2800;  // ms
 
 // The lines with and without point i, and the three quantities for that point, as the book defines them.
 export function calculate(x, y, i) {
@@ -32,7 +38,10 @@ const ROWS = [  // name, statistic, what it is on the plot, decimals, and how lo
   ["discrepancy", "Discrepancy", "studentized residual", "distance from the dashed line", 2, (v) => Math.abs(v) / 30],
   ["influence", "Influence", "Cook’s D", "gap between the lines (√ scale)", 2, (v) => Math.sqrt(v / 14)],
 ];
-const signed = (v, digits) => v.toFixed(digits).replace("-", "−");
+function written(v, digits, plus) {  // with a true minus sign, and no sign for zero
+  const text = v.toFixed(digits), sign = Number(text);
+  return (sign > 0 && plus ? "+" : sign < 0 ? "−" : "") + text.replace("-", "");
+}
 
 // What the two causes add up to: [high leverage, high discrepancy].
 function verdict(leverage, discrepancy) {
@@ -46,10 +55,12 @@ export default function (stage) {
   stage.className = "pid-influence";
   stage.innerHTML = `
     <div class="pid-influence__plot">
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
       <canvas tabindex="0" role="application" aria-label="Scatter plot with a square point to move. The arrow keys move it.
-        Page Up and Page Down read the other points."></canvas>
+        Page Up and Page Down read the other points."></canvas></div>
       <p class="pid-influence__key"><span class="with">all points</span> <span class="without">without the <span class="which">square</span> point</span></p>
-      <div class="pid-tool__buttons">${Object.keys(MODELS).map((m) => `<button type="button" data-model="${m}">Model ${m}</button>`).join("")}</div>
+      <div class="pid-tool__buttons">${Object.keys(MODELS).map((m) => `<button type="button" data-model="${m}">Model ${m}</button>`).join("")}
+        <button type="button" class="pid-tool__play"></button></div>
     </div>
     <div class="pid-influence__side">
       ${ROWS.map(([key, name, statistic, meaning]) => `
@@ -58,8 +69,8 @@ export default function (stage) {
       <p class="pid-influence__note" aria-live="polite"></p>
       <p class="pid-influence__hint">Drag the square point, or tap another point to read its three values. The mark on each bar is the cut-off used in the text.</p>
     </div>`;
-  const canvas = stage.querySelector("canvas"), buttons = [...stage.querySelectorAll("button")];
-  const square = [...MODELS.A];
+  const canvas = stage.querySelector("canvas"), buttons = [...stage.querySelectorAll("[data-model]")];
+  const square = [...TOUR[0]];
   let chosen = SQUARE, glide = 0, plot;
 
   function draw() {
@@ -85,7 +96,7 @@ export default function (stage) {
 
     for (const [key, , , , digits, length] of ROWS) {
       const row = stage.querySelector(`.${key}`), limit = m.limits[key];
-      row.querySelector("output").textContent = (key === "discrepancy" && m[key] > 0 ? "+" : "") + signed(m[key], digits);
+      row.querySelector("output").textContent = written(m[key], digits, key === "discrepancy");
       row.querySelector("i").style.width = `${100 * clamp(length(m[key]), 0.004, 1)}%`;
       row.querySelector("u").style.left = `${100 * length(limit)}%`;
     }
@@ -102,13 +113,19 @@ export default function (stage) {
     draw();
   }
 
+  // The square point on its way from one place to another, at a fraction t of the time it takes.
+  function between(from, to, t) {
+    const s = t * t * (3 - 2 * t);
+    t < 1 ? put(from[0] + s * (to[0] - from[0]), from[1] + s * (to[1] - from[1])) : put(...to);
+  }
+
   // A button moves the point there, so that the reader sees that only one point differs between the models.
   for (const button of buttons) button.addEventListener("click", () => {
-    const from = [...square], to = MODELS[button.dataset.model], start = performance.now();
+    const from = [...square], start = performance.now();
     cancelAnimationFrame(glide);
     (function step(now) {
-      const t = clamp((now - start) / 600, 0, 1), s = t * t * (3 - 2 * t);
-      t < 1 ? put(from[0] + s * (to[0] - from[0]), from[1] + s * (to[1] - from[1])) : put(...to);
+      const t = clamp((now - start) / 600, 0, 1);
+      between(from, MODELS[button.dataset.model], t);
       if (t < 1) glide = requestAnimationFrame(step);
     })(start);
   });
@@ -120,6 +137,7 @@ export default function (stage) {
   drag(canvas, {
     grab: (px, py) => (Math.hypot(px - plot.px(square[0]), py - plot.py(square[1])) < 26 ? "square" : null),
     move(_, px, py) {
+      play.stop();
       cancelAnimationFrame(glide);
       from ??= { px, py, x: plot.px(square[0]), y: plot.py(square[1]) };
       const aside = px - from.px;
@@ -145,6 +163,18 @@ export default function (stage) {
     draw();
   });
 
+  let leg = { from: TOUR[0], next: 0, time: MOVE };  // it rests at the first place before it leaves
+  const play = autoplay(stage, {
+    begin() {
+      cancelAnimationFrame(glide);
+      if (chosen !== SQUARE || TOUR[leg.next].some((v, i) => v !== square[i])) leg = { ...leg, from: [...square], time: 0 };
+    },
+    step(ms) {
+      leg.time += ms;
+      if (leg.time > MOVE + HOLD) leg = { from: TOUR[leg.next], next: (leg.next + 1) % TOUR.length, time: 0 };
+      between(leg.from, TOUR[leg.next], clamp(leg.time / MOVE, 0, 1));
+    },
+  });
   draw();
   redrawOn(canvas, draw);
 }

@@ -239,7 +239,8 @@ a browser without JavaScript show the static figure, so that figure must make se
 1. Write `_static/js/interactive/<name>.js`. It exports `calculate()`, which returns the numbers and
    touches no page, and a default function that draws the tool in the element it is given. Import the
    scales, the least squares fit and the dragging from `plot.js` beside it. That file is the same in
-   kgdunn/learnche-site (`static/js/plot.js`): a change to one copy goes to the other.
+   kgdunn/learnche-site (`static/js/plot.js`): a change to one copy goes to the other. A tool plays by
+   itself until the reader's first touch, click or key: `autoplay()` in `play.js` does that.
 2. Put its styles in `_static/css/interactive.css`, in the theme's colours.
 3. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
    tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`.

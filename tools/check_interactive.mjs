@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Use every interactive tool of the built book in headless Chromium, as a reader would, and
-// fail when one does not start, cannot be used from the keyboard, is wider than a phone,
+// fail when one does not start, does not play by itself or goes on after the reader has taken over,
+// cannot be used from the keyboard, is wider than a phone,
 // keeps the old colours after a switch to dark mode, asks another site for anything, or
 // leaves a reader without JavaScript, or with a printed page, without the static figure.
 // TOOLS below adds what each tool must do. Its numbers are checked in tests/test_interactive.py.
@@ -42,6 +43,19 @@ const arrive = async ({ page, box }) => {
   await box.scrollIntoViewIfNeeded();
   await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
 };
+const moves = async (page, tool, ms) => {  // does anything change by itself in that time?
+  const was = await tool.textContent();
+  return page.waitForFunction(([t, w]) => t.textContent !== w, [await tool.elementHandle(), was], { timeout: ms }).then(() => true, () => false);
+};
+/** A finger on the page: down at the first place, along the others, and up. */
+async function swipe(page, places) {
+  const finger = await page.context().newCDPSession(page);
+  const touch = (type, touchPoints) => finger.send("Input.dispatchTouchEvent", { type, touchPoints });
+  await touch("touchStart", [places[0]]);
+  for (const place of places.slice(1)) await touch("touchMove", [place]).then(() => page.waitForTimeout(16));
+  await touch("touchEnd", []);
+}
+const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
 
 // ------------------------------------------------------------ what each tool must do
@@ -55,7 +69,8 @@ const TOOLS = {
       return read();
     };
     const same = (got, want, what) => check(String(got) === String(want), `${what}: ${got}, not ${want}`);
-    same(await read(), ["0.038", "+10.07", "0.39"], "at the start, which is model A");
+    same(await read(), ["0.038", "0.00", "0.00"], "at the start, the mean of the points");
+    same(await press("A"), ["0.038", "+10.07", "0.39"], "model A");
     same(await press("C"), ["0.456", "+0.36", "0.06"], "model C");
     same(await press("B"), ["0.456", "−15.94", "9.24"], "model B");
 
@@ -67,15 +82,16 @@ const TOOLS = {
     await canvas.scrollIntoViewIfNeeded();
     const at = await canvas.boundingBox(), px = (x) => at.x + 34 + (x / 28) * (at.width - 44);
     const py = (y) => at.y + at.height - 26 - ((y + 10) / 120) * (at.height - 36);
-    const scrolled = () => page.evaluate(() => scrollY), before = await scrolled();
-    const finger = await page.context().newCDPSession(page);
-    const touch = (type, x, y) => finger.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
-    await touch("touchStart", px(25), py(35.98));
-    for (let k = 1; k <= 10; k++) await touch("touchMove", px(25) + k, py(35.98) - 10 * k);  // a finger is never quite straight
-    await touch("touchEnd");
+    const before = await scrolled(page);
+    await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: px(25) + k, y: py(35.98) - 10 * k })));  // a finger is never quite straight
     const dragged = await read();
     check(dragged[0] === "0.456" && dragged[2] !== "9.24", `a finger's drag straight up gave ${dragged}`);
-    check((await scrolled()) === before, "the page scrolled while a finger dragged the point");
+    check((await scrolled(page)) === before, "the page scrolled while a finger dragged the point");
+
+    await tool.locator(".pid-tool__play").click();  // a finger that takes the point takes over
+    await page.waitForFunction((t) => t.querySelector("output").textContent === "0.038" && t.querySelectorAll("output")[2].textContent === "0.00", await tool.elementHandle(), { timeout: 20000 });
+    await swipe(page, Array.from({ length: 6 }, (_, k) => ({ x: px(9.71), y: py(35.98) + 6 * k })));
+    check((await tool.locator(".pid-tool__play").getAttribute("aria-label")) === "Play", "a drag of the point does not stop the play");
 
     await press("C");
     await canvas.click({ position: { x: px(0.7) - at.x, y: py(-3.95) - at.y } });
@@ -93,7 +109,26 @@ const jobs = pages.flatMap((path) => [
     await arrive(at);
     check(await tool.isVisible(), `${name}: not visible`);
     check(!(await box.locator("img").first().isVisible()), `${name}: the static figure is still there`);
-    const canvas = tool.locator("canvas").first(), text = await tool.textContent();
+    const canvas = tool.locator("canvas").first();
+    const button = tool.locator(".pid-tool__play"), playing = async () => (await button.getAttribute("aria-label")) === "Pause";
+    check((await playing()) && (await moves(page, tool, 8000)), `${name}: does not play by itself`);
+    const { x, y } = await canvas.boundingBox(), from = await scrolled(page);
+    await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: x + 60, y: y + 130 - 10 * k })));
+    check((await scrolled(page)) > from + 20, `${name}: a swipe over the plot does not scroll the page`);
+    check(await playing(), `${name}: a swipe that scrolls past stops the play`);
+    await canvas.tap({ position: { x: 60, y: 60 } });
+    check(!(await playing()) && !(await moves(page, tool, 4000)), `${name}: goes on after a touch`);
+    await button.click();
+    check((await playing()) && (await moves(page, tool, 8000)), `${name}: does not play again at its button`);
+    await canvas.click({ position: { x: 60, y: 60 } });
+    check(!(await playing()), `${name}: goes on after a click`);
+    await button.click();
+    await canvas.focus();
+    await page.keyboard.press("Tab");
+    check(await playing(), `${name}: moving the focus stops the play`);
+    await canvas.press("ArrowUp");
+    check(!(await playing()), `${name}: goes on after an arrow key`);
+    const text = await tool.textContent();
     await canvas.press("ArrowUp");
     check((await tool.textContent()) !== text, `${name}: the arrow keys change nothing`);
     await canvas.press("ArrowDown");
