@@ -1,0 +1,563 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr "Um estudo completo de triagem e otimização: seis fatores em um reator com um limite térmico"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"A triagem e a otimização fazem perguntas diferentes sobre um processo, portanto um estudo que faz "
+"as duas coisas pode planejar cada etapa para a sua própria pergunta. A triagem precisa separar os "
+"poucos fatores que importam dos que não importam, com o menor número possível de ensaios. A "
+"otimização precisa fazer boas predições onde quer que os melhores valores possam estar, e essa "
+"região nem sempre é o cubo que um planejamento clássico preenche: um limite que o processo precisa"
+" respeitar pode cortar um canto dele."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr ""
+"Esta seção executa as duas etapas em um reator simulado cujo comportamento verdadeiro é conhecido,"
+" de modo que os valores recomendados podem ser avaliados em comparação com os melhores "
+"disponíveis. Ela usa 36 ensaios em três passos:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"um :ref:`planejamento de triagem definitiva <DOE-definitive-screening-designs>` de 17 ensaios em "
+"seis fatores, analisado com a :ref:`análise por etapas <DOE-analysing-economical-designs>`;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr ""
+"um :ref:`planejamento ótimo <DOE-optimal-designs>` de 16 ensaios nos três fatores que importam, "
+"construído dentro de um limite de liberação de calor;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr ""
+"três ensaios de confirmação nos valores com a maior :ref:`desejabilidade <DOE-desirability>` "
+"global."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "O processo e a pergunta"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr ""
+"Uma reação catalítica é realizada em bateladas em um reator agitado e encamisado. O rendimento do "
+"produto deve ser o mais alto possível, e a impureza deve ficar abaixo de 2,0%, o nível em que uma "
+"batelada é rejeitada. Seis fatores podem importar:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "Fator"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "Baixo"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "Alto"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "Temperatura :math:`T`, °C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "Tempo de reação :math:`t`, min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "Carga de catalisador :math:`C`, mol%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "0.5"
+msgstr "0,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "2.0"
+msgstr "2,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "Pressão :math:`P`, bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "Velocidade do agitador :math:`S`, rpm"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "Razão molar da alimentação :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.0"
+msgstr "1,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.5"
+msgstr "1,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"Os ensaios de triagem são feitos em um reator de laboratório e os de otimização, no reator piloto,"
+" onde se aplica mais um limite. O calor que uma batelada libera cresce com o volume da massa em "
+"reação, enquanto o calor que a camisa de resfriamento remove cresce com a área da camisa e, para "
+"vasos da mesma forma, a área por unidade de volume diminui à medida que o vaso fica maior. Assim, "
+"uma receita que o reator de laboratório resfria com facilidade pode liberar calor mais depressa do"
+" que a camisa do reator piloto consegue removê-lo."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr ""
+"O calor liberado aumenta tanto com a temperatura quanto com a carga de catalisador. No canto dos "
+"intervalos dos fatores em que ele excede a capacidade da camisa, os engenheiros da planta "
+"aproximam o limite por uma linha reta,"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"com :math:`T` em °C e :math:`C` em mol%. A 200 °C, a carga de catalisador não pode passar de 1,5 "
+"mol%, enquanto a 187,5 °C ou menos toda carga do intervalo é permitida."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "Um simulador no lugar do reator"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"Os modelos verdadeiros do simulador estão escritos no código abaixo, em unidades codificadas, em "
+"que cada fator vai de :math:`-1` no seu valor baixo a :math:`+1` no seu valor alto. Apenas a "
+"temperatura, o tempo de reação e a carga de catalisador afetam as respostas; a pressão, a "
+"velocidade do agitador e a razão da alimentação não afetam. Cada batelada acrescenta ruído com um "
+"desvio padrão de 0,5 ponto percentual no rendimento e de 0,05 ponto percentual na impureza. O "
+"simulador dá aos dois reatores a mesma química, de modo que o limite térmico é a única diferença "
+"entre eles."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"A análise vê apenas as medições simuladas; os modelos verdadeiros são usados uma única vez, no "
+"final, para avaliar a resposta obtida. Todas as figuras desta seção podem ser reproduzidas com "
+"``process_improve``. Cada bloco importa o que precisa e reutiliza variáveis dos blocos anteriores,"
+" portanto cole-os em ordem."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "Encontrar os fatores que importam, em dezessete ensaios"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"Um planejamento de triagem definitiva com fatores fictícios testa cada efeito principal em relação"
+" a uma estimativa do erro que nenhum efeito quadrático ou de interação pode enviesar. O menor "
+"planejamento de triagem definitiva para seis fatores tem 13 ensaios, uma matriz de conferência de "
+"ordem 6, a sua cópia com os sinais invertidos e um ensaio central, e não deixa nenhuma coluna para"
+" um fator fictício. Pedir 17 ensaios faz com que o planejamento seja construído a partir de uma "
+"matriz de conferência de ordem 8, e as duas colunas às quais nenhum fator é atribuído são os "
+"*fatores fictícios*. O dobramento torna cada coluna de efeito principal, inclusive as fictícias, "
+"ortogonal a todas as colunas quadráticas e de interação, de modo que, na ausência de efeitos de "
+"terceira ordem, os fatores fictícios captam apenas ruído. Eles dão à análise 2 graus de liberdade "
+"para o erro antes que se suponha qualquer coisa sobre quais efeitos são ativos."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"A análise por etapas testa primeiro os efeitos principais, em relação à estimativa do erro dada "
+"pelos fatores fictícios. Em seguida, ela incorpora os efeitos principais inativos a essa "
+"estimativa e procura termos de segunda ordem. Com a hereditariedade forte, a opção usada aqui, "
+"essa busca se restringe aos fatores cujos efeitos principais são ativos: um termo quadrático ou "
+"uma interação só pode entrar se os efeitos principais dos seus fatores forem ativos. As duas "
+"respostas são analisadas, já que o segundo experimento precisa modelar ambas."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"As duas respostas separam os fatores da mesma forma. A temperatura, o tempo de reação e a carga de"
+" catalisador têm valores-p abaixo de 0,003, e a pressão, a velocidade do agitador e a razão da "
+"alimentação têm valores-p de 0,11 ou mais. Os termos de segunda ordem selecionados são exatamente "
+"os dos modelos do simulador, uma verificação que só uma simulação permite."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr ""
+"Esse resultado depende da opção de hereditariedade. A hereditariedade forte é adequada a esta "
+"triagem: ela tem seis fatores candidatos, apenas 17 ensaios e três efeitos principais que são "
+"grandes. Os mesmos dados sem hereditariedade:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr ""
+"Para o rendimento, a busca agora escolhe dois termos com a velocidade do agitador, que o simulador"
+" não tem, e deixa de encontrar a curvatura no tempo de reação e na carga de catalisador. O modelo "
+"da impureza é o mesmo."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr ""
+"Para a equipe, o segundo experimento precisa de três fatores em vez de seis, e a pressão, a "
+"velocidade do agitador e a razão da alimentação podem ser mantidas nos valores que forem mais "
+"convenientes."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr ""
+"Esse experimento ajusta o modelo quadrático completo nos três fatores ativos, com 10 coeficientes,"
+" em vez de apenas os termos que a triagem selecionou. A triagem tinha poucos ensaios de sobra para"
+" os termos de segunda ordem, e modelar a curvatura é a finalidade do segundo experimento."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "Construir o segundo planejamento dentro do limite térmico"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"Quando um limite corta um canto da região, um planejamento de superfície de resposta clássico "
+"disposto no cubo completo ou coloca ensaios onde o processo não pode ir ou, se for reduzido até "
+"caber, deixa parte da região permitida sem explorar. Um planejamento ótimo é construído para o "
+"modelo declarado dentro da região que resta, como mostrou o :ref:`exemplo de dois fatores com "
+"restrição <DOE-constrained-optimal-example>`. Um planejamento composto central de face centrada "
+"(CCD) mantém todos os ensaios dentro dos intervalos dos fatores, mas dois dos vértices do seu cubo"
+" ficam além do limite térmico."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr ""
+"Três dos dezessete ensaios de triagem também ficam além do limite, o que era aceitável no reator "
+"de laboratório."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+"Três planejamentos de 16 ensaios são construídos para o modelo quadrático em :math:`T`, :math:`t` "
+"e :math:`C`, cada um otimizando um critério diferente, e 16 ensaios deixam 6 graus de liberdade "
+"para o erro. Dois dos critérios usam a *variância de predição*: a variância da predição do modelo "
+"ajustado em um ponto, em unidades da variância do ruído (:ref:`variância de predição <DOE-judging-"
+"and-comparing-designs>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"O **D-ótimo** torna a região de confiança conjunta dos 10 coeficientes a menor possível. A sua "
+"medida, a D-eficiência, é :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` para :math:`p` "
+"coeficientes e :math:`N` ensaios; quanto maior, melhor."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr "O **I-ótimo** torna a média da variância de predição na região a menor possível."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "O **G-ótimo** torna a maior variância de predição na região a menor possível."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"Cada planejamento é avaliado na região em que foi construído, que ``evaluate_design`` lê a partir "
+"do planejamento. Os três têm 16 ensaios, de modo que as suas variâncias de predição podem ser "
+"comparadas diretamente, sem escalonar pelo número de ensaios."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"Cada planejamento é o melhor na medida que o seu próprio critério otimiza, e nenhum é o melhor nas"
+" três, portanto a escolha depende da finalidade do planejamento. Aqui, os melhores valores serão "
+"procurados em toda a região com os modelos ajustados, de modo que o que importa é a qualidade "
+"média das suas predições na região. Essa é a medida que o planejamento I-ótimo minimiza, e é esse "
+"o planejamento que a equipe executa. Uma equipe que precisasse limitar a pior predição em qualquer"
+" ponto da região executaria o planejamento G-ótimo, e uma que quisesse os próprios coeficientes, o"
+" planejamento D-ótimo."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ""
+"O :ref:`gráfico da fração do espaço de planejamento <DOE-fds-plot>` mostra como a variância de "
+"predição de cada planejamento se distribui na região, e não apenas a sua média e o seu máximo."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"Curvas da fração do espaço de planejamento para os planejamentos D-ótimo, I-ótimo e G-ótimo. A "
+"curva do I-ótimo é a mais baixa desde a extremidade esquerda até o extremo direito, onde sobe "
+"acima das outras duas. As curvas do D-ótimo e do G-ótimo quase coincidem até os últimos pontos "
+"percentuais da região."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"Curvas da fração do espaço de planejamento dos três planejamentos de 16 ensaios, cada um avaliado "
+"na região dentro do limite térmico. A curva do I-ótimo é a mais baixa em toda parte, exceto no "
+"extremo direito, onde sobe acima das outras duas até o maior dos máximos: o planejamento aceita um"
+" pior caso maior, em uma pequena parte da região, em troca de uma variância de predição menor em "
+"todo o restante. As curvas do D-ótimo e do G-ótimo quase coincidem até os últimos pontos "
+"percentuais da região, onde o planejamento G-ótimo mantém o seu máximo mais baixo que os dos "
+"outros."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr ""
+"O gráfico abaixo mostra o CCD de face centrada ao lado do planejamento I-ótimo, no plano da "
+"temperatura e da carga de catalisador."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr ""
+"Dois gráficos da carga de catalisador em função da temperatura. À esquerda, os 17 ensaios de um "
+"planejamento composto central de face centrada, dois deles no canto sombreado além do limite "
+"térmico. À direita, os 16 ensaios do planejamento I-ótimo, nenhum além do limite e três sobre ele."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"O CCD de face centrada (à esquerda) e o planejamento I-ótimo (à direita) no plano da temperatura e"
+" da carga de catalisador, com o tempo de reação indicado pela forma do marcador. Dois dos vértices"
+" do cubo do CCD ficam além do limite térmico (em vermelhão). O planejamento I-ótimo mantém todos "
+"os ensaios dentro do limite e coloca três sobre ele, onde a próxima parte do estudo encontra os "
+"melhores valores. Os ensaios com a mesma temperatura e a mesma carga são desenhados lado a lado, "
+"com o menor tempo de reação à esquerda, e o número de ensaios repetidos é indicado acima do "
+"marcador."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "Escolher os valores dentro do limite e confirmá-los"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"Quando uma resposta melhora em direção ao canto que um limite remove, os melhores valores "
+"permitidos ficam no próprio limite, e um otimizador confinado à região permitida os encontra ali. "
+"O reator é operado nas 16 combinações de valores do planejamento I-ótimo, e um modelo quadrático é"
+" ajustado a cada resposta."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr ""
+"Os desvios padrão residuais estão próximos do ruído do simulador, 0,5 e 0,05 ponto percentual, de "
+"modo que os dois modelos quadráticos se ajustam tão bem quanto o ruído permite. Um estudo real "
+"faria a mesma comparação com a dispersão dos ensaios replicados."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"Os dois objetivos recebem uma nota por meio de rampas de desejabilidade de 0 a 1: o rendimento, de"
+" 0 em 70% a 1 em 80%, e a impureza, de 1 em 1,6% a 0 no nível de rejeição de 2,0%. A "
+"desejabilidade global é a média geométrica das duas notas, de modo que valores para os quais se "
+"prediz que o nível de rejeição será atingido recebem pontuação zero, qualquer que seja o "
+"rendimento. Passar a região do planejamento I-ótimo ao otimizador mantém a busca dentro do limite "
+"térmico."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr "Os valores recomendados ficam no limite térmico, e a figura abaixo mostra por quê."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"À esquerda, um gráfico de contorno do rendimento ajustado em função da temperatura e da carga de "
+"catalisador, que aumenta em direção ao canto cinza além do limite térmico, com uma estrela sobre a"
+" linha do limite. À direita, as desejabilidades do rendimento, da impureza e global em função do "
+"tempo de reação; a desejabilidade global atinge o máximo em 20,4 min."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"Por que o estudo recomenda esses valores. À esquerda: o rendimento ajustado no tempo de reação "
+"recomendado, desenhado onde o limite térmico permite. Ele aumenta em direção ao canto cinza além "
+"do limite, de modo que os melhores valores permitidos, a estrela, ficam no limite. À direita: ao "
+"longo do tempo de reação, na temperatura e na carga recomendadas, uma reação mais longa aumenta a "
+"desejabilidade do rendimento e diminui a desejabilidade da impureza. A média geométrica das duas, "
+"a desejabilidade global, atinge o máximo onde elas se equilibram."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"Um ponto recomendado é uma predição, e os ensaios de confirmação o testam onde ele será usado. "
+"Três bateladas são realizadas nos valores recomendados, e cada observação é comparada com o "
+"intervalo de predição de 95% para um único ensaio novo: o intervalo que cobre uma batelada futura,"
+" e não a média a longo prazo (:ref:`Com que precisão se conhece o ótimo? <DOE-uncertainty-at-the-"
+"optimum>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr ""
+"As seis observações caem dentro dos seus intervalos, de modo que os modelos predizem as bateladas "
+"nos valores recomendados tão bem quanto indicava o seu ajuste aos 16 ensaios."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "Quão perto o estudo chega dos melhores valores"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"Os 36 ensaios encontraram valores com 99,2% da melhor desejabilidade global que o reator permite "
+"dentro do limite térmico. Os melhores valores são obtidos fornecendo os modelos verdadeiros do "
+"simulador, e não os ajustados, ao mesmo otimizador, com os mesmos objetivos e a mesma região; os "
+"dois conjuntos de valores são então avaliados com as respostas verdadeiras."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr ""
+"Os dois conjuntos de valores ficam no limite térmico, separados por alguns graus ao longo dele, e "
+"os rendimentos e impurezas verdadeiros que eles produzem diferem muito menos do que o ruído entre "
+"bateladas. Para quem opera o reator, não seria possível distinguir as duas receitas a partir de um"
+" punhado de bateladas."
