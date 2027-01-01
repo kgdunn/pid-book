@@ -285,8 +285,9 @@ committing:**
 
 1. `CITATION.cff` `version:` to today as `YYYY.MM.DD`.
 2. `CITATION.cff` `date-released:` to today as `YYYY-MM-DD`.
-3. The trailing year of the year range in the README's suggested attribution
-   line (e.g. `2010-2026`), if it is not already current.
+3. The trailing year of the year range in the suggested attribution line (e.g.
+   `2010-2026`), if it is not already current: in the README, and in the same line in
+   `preface/index.rst`.
 
 Skip this and the citation button keeps showing a stale revision.
 

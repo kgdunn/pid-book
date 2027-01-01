@@ -341,7 +341,7 @@
    "book_anchor": "kg-disturbance",
    "chapter": 5,
    "level": 2,
-   "order": 119,
+   "order": 118,
    "also": [
     "reviewed_text_2"
    ]
@@ -362,7 +362,7 @@
    "book_anchor": "kg-controlled-disturbance",
    "chapter": 5,
    "level": 2,
-   "order": 122,
+   "order": 121,
    "also": [
     "reviewed_text_2"
    ]
@@ -383,7 +383,7 @@
    "book_anchor": "kg-time-effect",
    "chapter": 5,
    "level": 2,
-   "order": 120,
+   "order": 119,
    "also": []
   },
   {
@@ -925,7 +925,7 @@
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
    "book_anchor": "kg-least-squares-model",
    "chapter": 5,
-   "order": 233,
+   "order": 232,
    "also": [
     "reviewed_text_2"
    ]
@@ -949,7 +949,7 @@
    "book_file": "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst",
    "book_anchor": "kg-model-matrix",
    "chapter": 5,
-   "order": 174,
+   "order": 173,
    "also": [
     "reviewed_text_2"
    ]
@@ -1038,7 +1038,7 @@
    "book_anchor": "kg-hierarchy-rule",
    "chapter": 5,
    "level": 1,
-   "order": 83,
+   "order": 82,
    "also": [
     "reviewed_text_2"
    ]
@@ -1057,7 +1057,7 @@
    "book_anchor": "kg-interpret-with-interaction",
    "chapter": 5,
    "level": 1,
-   "order": 84,
+   "order": 83,
    "also": []
   },
   {
@@ -1074,7 +1074,7 @@
    "book_anchor": "kg-robustness",
    "chapter": 5,
    "level": 1,
-   "order": 85,
+   "order": 84,
    "also": [
     "reviewed_text_2"
    ]
@@ -1086,14 +1086,14 @@
    "definition": "Independent values in a sum of squares. With $n$ runs, $p$ parameters and $m$ distinct factor combinations ($i$-th run $n_i$ times): residual $n - p$ = pure error $\\sum_i (n_i - 1)$ + lack of fit $m - p$.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
    "quote": "If there are more experiments than parameters to be estimated, then we have extra degrees of freedom.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-degrees-of-freedom",
    "chapter": 5,
    "level": 1,
-   "order": 75,
+   "order": 74,
    "also": [
     "reviewed_text_2"
    ]
@@ -1152,14 +1152,14 @@
     "center run"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:271",
    "quote": "Note that the center point runs do not change the orthogonality of",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-center-point",
    "chapter": 5,
    "level": 1,
-   "order": 77,
+   "order": 76,
    "also": [
     "reviewed_text_2"
    ]
@@ -1171,14 +1171,14 @@
    "definition": "The spread of an estimate such as a coefficient: its estimated standard deviation. In a coded orthogonal design, $S_E(b) = \\sqrt{S_E^2 / \\sum x^2}$, with $S_E$ the estimated noise standard deviation.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224",
    "quote": "the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-standard-error",
    "chapter": 5,
    "level": 1,
-   "order": 76,
+   "order": 75,
    "also": [
     "reviewed_text_2"
    ]
@@ -1226,14 +1226,14 @@
    "definition": "Report each effect with its standard error; it is significant when $\\text{effect} \\pm c_t \\times \\text{SE}$ excludes zero.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:279",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275",
    "quote": "However, it is customary to just report the standard error next to the coefficients, so that users can apply their own level of confidence.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-se-significance",
    "chapter": 5,
    "level": 1,
-   "order": 78,
+   "order": 77,
    "also": []
   },
   {
@@ -1245,14 +1245,14 @@
     "model reduction"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:291",
    "quote": "After having established which effects are significant, we can exclude the nonsignificant effects and increase the degrees of freedom.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-refit",
    "chapter": 5,
    "level": 1,
-   "order": 79,
+   "order": 78,
    "also": []
   },
   {
@@ -1268,13 +1268,13 @@
     "plot of residuals"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:291",
    "quote": "Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment tools from earlier are used, as usual.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-residual-analysis",
    "chapter": 5,
    "level": 1,
-   "order": 80,
+   "order": 79,
    "also": [
     "reviewed_text_2"
    ]
@@ -1286,14 +1286,14 @@
    "definition": "A factorial halves a main effect's variance versus COST, partly by using more runs; those same runs also estimate the other effects and interactions at no additional cost.",
    "aliases": [],
    "book_label": "DOE-COST-vs-factorial-efficiency",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:336",
    "quote": "whereas the COST comparison uses only two, which accounts for the whole of this variance reduction.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-factorial-efficiency",
    "chapter": 5,
    "level": 1,
-   "order": 82,
+   "order": 81,
    "also": []
   },
   {
@@ -1313,7 +1313,7 @@
    "book_anchor": "kg-missing-values",
    "chapter": 5,
    "level": 3,
-   "order": 232,
+   "order": 231,
    "also": [
     "reviewed_text_2"
    ]
@@ -1332,7 +1332,7 @@
    "book_anchor": "kg-off-target-run",
    "chapter": 5,
    "level": 3,
-   "order": 231,
+   "order": 230,
    "also": []
   },
   {
@@ -1354,7 +1354,7 @@
    "book_anchor": "kg-fractional-factorial",
    "chapter": 5,
    "level": 2,
-   "order": 88,
+   "order": 87,
    "also": [
     "reviewed_text_2"
    ]
@@ -1375,7 +1375,7 @@
    "book_anchor": "kg-half-fraction",
    "chapter": 5,
    "level": 2,
-   "order": 86,
+   "order": 85,
    "also": [
     "reviewed_text_2"
    ]
@@ -1396,7 +1396,7 @@
    "book_anchor": "kg-quarter-fraction",
    "chapter": 5,
    "level": 2,
-   "order": 87,
+   "order": 86,
    "also": [
     "reviewed_text_2"
    ]
@@ -1417,7 +1417,7 @@
    "book_anchor": "kg-complementary-fraction",
    "chapter": 5,
    "level": 2,
-   "order": 98,
+   "order": 97,
    "also": [
     "reviewed_text_2"
    ]
@@ -1436,7 +1436,7 @@
    "book_anchor": "kg-saturated-design",
    "chapter": 5,
    "level": 2,
-   "order": 110,
+   "order": 109,
    "also": [
     "reviewed_text_2"
    ]
@@ -1458,7 +1458,7 @@
    "book_anchor": "kg-plackett-burman",
    "chapter": 5,
    "level": 2,
-   "order": 112,
+   "order": 111,
    "also": [
     "reviewed_text_2"
    ]
@@ -1483,7 +1483,7 @@
    "book_anchor": "kg-confounding",
    "chapter": 5,
    "level": 2,
-   "order": 92,
+   "order": 91,
    "also": [
     "reviewed_text_2"
    ]
@@ -1507,7 +1507,7 @@
    "book_anchor": "kg-alias-structure",
    "chapter": 5,
    "level": 2,
-   "order": 93,
+   "order": 92,
    "also": [
     "reviewed_text_2"
    ]
@@ -1526,7 +1526,7 @@
    "book_anchor": "kg-collinearity",
    "chapter": 5,
    "level": 2,
-   "order": 91,
+   "order": 90,
    "also": []
   },
   {
@@ -1547,7 +1547,7 @@
    "book_anchor": "kg-generator",
    "chapter": 5,
    "level": 2,
-   "order": 94,
+   "order": 93,
    "also": [
     "reviewed_text_2"
    ]
@@ -1566,7 +1566,7 @@
    "book_anchor": "kg-word",
    "chapter": 5,
    "level": 2,
-   "order": 102,
+   "order": 101,
    "also": [
     "reviewed_text_2"
    ]
@@ -1587,7 +1587,7 @@
    "book_anchor": "kg-defining-relation",
    "chapter": 5,
    "level": 2,
-   "order": 96,
+   "order": 95,
    "also": [
     "reviewed_text_2"
    ]
@@ -1608,7 +1608,7 @@
    "book_anchor": "kg-identity-column",
    "chapter": 5,
    "level": 2,
-   "order": 95,
+   "order": 94,
    "also": [
     "reviewed_text_2"
    ]
@@ -1627,7 +1627,7 @@
    "book_anchor": "kg-alias-calculation",
    "chapter": 5,
    "level": 2,
-   "order": 97,
+   "order": 96,
    "also": []
   },
   {
@@ -1644,7 +1644,7 @@
    "book_anchor": "kg-reassign-letters",
    "chapter": 5,
    "level": 2,
-   "order": 103,
+   "order": 102,
    "also": []
   },
   {
@@ -1663,7 +1663,7 @@
    "book_anchor": "kg-resolution",
    "chapter": 5,
    "level": 2,
-   "order": 104,
+   "order": 103,
    "also": [
     "reviewed_text_2"
    ]
@@ -1682,7 +1682,7 @@
    "book_anchor": "kg-resolution-iii",
    "chapter": 5,
    "level": 2,
-   "order": 106,
+   "order": 105,
    "also": [
     "reviewed_text_2"
    ]
@@ -1701,7 +1701,7 @@
    "book_anchor": "kg-resolution-iv",
    "chapter": 5,
    "level": 2,
-   "order": 107,
+   "order": 106,
    "also": [
     "reviewed_text_2"
    ]
@@ -1720,7 +1720,7 @@
    "book_anchor": "kg-resolution-v",
    "chapter": 5,
    "level": 2,
-   "order": 108,
+   "order": 107,
    "also": [
     "reviewed_text_2"
    ]
@@ -1739,7 +1739,7 @@
    "book_anchor": "kg-trade-off-table",
    "chapter": 5,
    "level": 2,
-   "order": 109,
+   "order": 108,
    "also": []
   },
   {
@@ -1759,7 +1759,7 @@
    "book_anchor": "kg-projectivity",
    "chapter": 5,
    "level": 2,
-   "order": 118,
+   "order": 117,
    "also": []
   },
   {
@@ -1778,7 +1778,7 @@
    "book_anchor": "kg-foldover",
    "chapter": 5,
    "level": 2,
-   "order": 114,
+   "order": 113,
    "also": [
     "reviewed_text_2"
    ]
@@ -1801,7 +1801,7 @@
    "book_anchor": "kg-single-factor-foldover",
    "chapter": 5,
    "level": 2,
-   "order": 116,
+   "order": 115,
    "also": [
     "reviewed_text_2"
    ]
@@ -1824,7 +1824,7 @@
    "book_anchor": "kg-full-foldover",
    "chapter": 5,
    "level": 2,
-   "order": 117,
+   "order": 116,
    "also": [
     "reviewed_text_2"
    ]
@@ -1845,7 +1845,7 @@
    "book_anchor": "kg-sequential-experimentation",
    "chapter": 5,
    "level": 2,
-   "order": 115,
+   "order": 114,
    "also": [
     "reviewed_text_2"
    ]
@@ -1864,7 +1864,7 @@
    "book_anchor": "kg-screening",
    "chapter": 5,
    "level": 2,
-   "order": 90,
+   "order": 89,
    "also": [
     "reviewed_text_2"
    ]
@@ -1903,7 +1903,7 @@
    "book_anchor": "kg-blocking",
    "chapter": 5,
    "level": 2,
-   "order": 121,
+   "order": 120,
    "also": [
     "reviewed_text_2"
    ]
@@ -1922,7 +1922,7 @@
    "book_anchor": "kg-block",
    "chapter": 5,
    "level": 2,
-   "order": 124,
+   "order": 123,
    "also": [
     "reviewed_text_2"
    ]
@@ -1941,7 +1941,7 @@
    "book_anchor": "kg-block-generator",
    "chapter": 5,
    "level": 2,
-   "order": 99,
+   "order": 98,
    "also": []
   },
   {
@@ -1958,7 +1958,7 @@
    "book_anchor": "kg-block-on-highest",
    "chapter": 5,
    "level": 2,
-   "order": 100,
+   "order": 99,
    "also": []
   },
   {
@@ -1978,7 +1978,7 @@
    "book_anchor": "kg-rsm",
    "chapter": 5,
    "level": 2,
-   "order": 130,
+   "order": 129,
    "also": [
     "reviewed_text_2"
    ]
@@ -1999,7 +1999,7 @@
    "book_anchor": "kg-response-surface",
    "chapter": 5,
    "level": 2,
-   "order": 129,
+   "order": 128,
    "also": [
     "reviewed_text_2"
    ]
@@ -2021,7 +2021,7 @@
    "book_anchor": "kg-steepest-ascent",
    "chapter": 5,
    "level": 2,
-   "order": 127,
+   "order": 126,
    "also": [
     "reviewed_text_2"
    ]
@@ -2040,7 +2040,7 @@
    "book_anchor": "kg-step-size",
    "chapter": 5,
    "level": 2,
-   "order": 132,
+   "order": 131,
    "also": []
   },
   {
@@ -2057,7 +2057,7 @@
    "book_anchor": "kg-last-best-point",
    "chapter": 5,
    "level": 2,
-   "order": 133,
+   "order": 132,
    "also": []
   },
   {
@@ -2076,7 +2076,7 @@
    "book_anchor": "kg-curvature",
    "chapter": 5,
    "level": 2,
-   "order": 138,
+   "order": 137,
    "also": [
     "reviewed_text_2"
    ]
@@ -2100,7 +2100,7 @@
    "book_anchor": "kg-curvature-check",
    "chapter": 5,
    "level": 2,
-   "order": 154,
+   "order": 153,
    "also": [
     "reviewed_text_2"
    ]
@@ -2125,7 +2125,7 @@
    "book_file": "design-analysis-experiments/response-surface-methods.rst",
    "book_anchor": "kg-quadratic-model",
    "chapter": 5,
-   "order": 216,
+   "order": 215,
    "also": [
     "reviewed_text_2"
    ]
@@ -2147,7 +2147,7 @@
    "book_anchor": "kg-ccd",
    "chapter": 5,
    "level": 2,
-   "order": 140,
+   "order": 139,
    "also": [
     "reviewed_text_2"
    ]
@@ -2169,7 +2169,7 @@
    "book_anchor": "kg-axial-point",
    "chapter": 5,
    "level": 2,
-   "order": 141,
+   "order": 140,
    "also": [
     "reviewed_text_2"
    ]
@@ -2188,7 +2188,7 @@
    "book_anchor": "kg-box-behnken",
    "chapter": 5,
    "level": 2,
-   "order": 151,
+   "order": 150,
    "also": [
     "reviewed_text_2"
    ]
@@ -2209,7 +2209,7 @@
    "book_anchor": "kg-contour-plot",
    "chapter": 5,
    "level": 2,
-   "order": 128,
+   "order": 127,
    "also": [
     "reviewed_text_2"
    ]
@@ -2228,7 +2228,7 @@
    "book_anchor": "kg-optimum",
    "chapter": 5,
    "level": 2,
-   "order": 134,
+   "order": 133,
    "also": []
   },
   {
@@ -2247,7 +2247,7 @@
    "book_anchor": "kg-plateau",
    "chapter": 5,
    "level": 2,
-   "order": 135,
+   "order": 134,
    "also": []
   },
   {
@@ -2264,7 +2264,7 @@
    "book_anchor": "kg-overshoot",
    "chapter": 5,
    "level": 2,
-   "order": 136,
+   "order": 135,
    "also": []
   },
   {
@@ -2281,7 +2281,7 @@
    "book_anchor": "kg-big-interactions",
    "chapter": 5,
    "level": 2,
-   "order": 137,
+   "order": 136,
    "also": []
   },
   {
@@ -2298,7 +2298,7 @@
    "book_anchor": "kg-center-mismatch",
    "chapter": 5,
    "level": 2,
-   "order": 153,
+   "order": 152,
    "also": []
   },
   {
@@ -2315,7 +2315,7 @@
    "book_anchor": "kg-near-optimum",
    "chapter": 5,
    "level": 2,
-   "order": 139,
+   "order": 138,
    "also": []
   },
   {
@@ -2336,7 +2336,7 @@
    "book_anchor": "kg-multiple-responses",
    "chapter": 5,
    "level": 2,
-   "order": 155,
+   "order": 154,
    "also": [
     "reviewed_text_2"
    ]
@@ -2355,7 +2355,7 @@
    "book_anchor": "kg-single-combined-response",
    "chapter": 5,
    "level": 2,
-   "order": 156,
+   "order": 155,
    "also": []
   },
   {
@@ -2374,7 +2374,7 @@
    "book_anchor": "kg-overlay-surfaces",
    "chapter": 5,
    "level": 2,
-   "order": 157,
+   "order": 156,
    "also": [
     "reviewed_text_2"
    ]
@@ -2393,7 +2393,7 @@
    "book_anchor": "kg-categorical-in-rsm",
    "chapter": 5,
    "level": 2,
-   "order": 158,
+   "order": 157,
    "also": []
   },
   {
@@ -2412,7 +2412,7 @@
    "book_anchor": "kg-evop",
    "chapter": 5,
    "level": 3,
-   "order": 160,
+   "order": 159,
    "also": [
     "reviewed_text_2"
    ]
@@ -2431,7 +2431,7 @@
    "book_anchor": "kg-process-drift",
    "chapter": 5,
    "level": 3,
-   "order": 159,
+   "order": 158,
    "also": []
   },
   {
@@ -2448,7 +2448,7 @@
    "book_anchor": "kg-phase-screening",
    "chapter": 5,
    "level": 3,
-   "order": 227,
+   "order": 226,
    "also": []
   },
   {
@@ -2465,7 +2465,7 @@
    "book_anchor": "kg-phase-sequential",
    "chapter": 5,
    "level": 3,
-   "order": 228,
+   "order": 227,
    "also": []
   },
   {
@@ -2484,7 +2484,7 @@
    "book_anchor": "kg-phase-optimize",
    "chapter": 5,
    "level": 3,
-   "order": 229,
+   "order": 228,
    "also": [
     "reviewed_text_2"
    ]
@@ -2503,7 +2503,7 @@
    "book_anchor": "kg-phase-maintain",
    "chapter": 5,
    "level": 3,
-   "order": 230,
+   "order": 229,
    "also": []
   },
   {
@@ -2520,7 +2520,7 @@
    "book_anchor": "kg-budget-rule",
    "chapter": 5,
    "level": 3,
-   "order": 224,
+   "order": 223,
    "also": []
   },
   {
@@ -2537,7 +2537,7 @@
    "book_anchor": "kg-after-the-experiment",
    "chapter": 5,
    "level": 3,
-   "order": 223,
+   "order": 222,
    "also": []
   },
   {
@@ -2554,7 +2554,7 @@
    "book_anchor": "kg-first-run-center",
    "chapter": 5,
    "level": 3,
-   "order": 226,
+   "order": 225,
    "also": []
   },
   {
@@ -2573,7 +2573,7 @@
    "book_file": "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst",
    "book_anchor": "kg-constraint",
    "chapter": 5,
-   "order": 215,
+   "order": 214,
    "also": [
     "reviewed_text_2"
    ]
@@ -2592,7 +2592,7 @@
    "book_anchor": "kg-lost-orthogonality",
    "chapter": 5,
    "level": 3,
-   "order": 234,
+   "order": 233,
    "also": []
   },
   {
@@ -2614,7 +2614,7 @@
    "book_anchor": "kg-optimal-design",
    "chapter": 5,
    "level": 3,
-   "order": 166,
+   "order": 165,
    "also": [
     "reviewed_text_2"
    ]
@@ -2635,7 +2635,7 @@
    "book_anchor": "kg-candidate-set",
    "chapter": 5,
    "level": 3,
-   "order": 168,
+   "order": 167,
    "also": [
     "reviewed_text_2"
    ]
@@ -2658,7 +2658,7 @@
    "book_anchor": "kg-exchange-algorithm",
    "chapter": 5,
    "level": 3,
-   "order": 181,
+   "order": 180,
    "also": [
     "reviewed_text_2"
    ]
@@ -2679,7 +2679,7 @@
    "book_anchor": "kg-optimality-criterion",
    "chapter": 5,
    "level": 3,
-   "order": 173,
+   "order": 172,
    "also": [
     "reviewed_text_2"
    ]
@@ -2701,7 +2701,7 @@
    "book_anchor": "kg-d-optimal",
    "chapter": 5,
    "level": 3,
-   "order": 175,
+   "order": 174,
    "also": [
     "reviewed_text_2"
    ]
@@ -2722,7 +2722,7 @@
    "book_anchor": "kg-a-optimal",
    "chapter": 5,
    "level": 3,
-   "order": 176,
+   "order": 175,
    "also": [
     "reviewed_text_2"
    ]
@@ -2743,7 +2743,7 @@
    "book_anchor": "kg-g-optimal",
    "chapter": 5,
    "level": 3,
-   "order": 178,
+   "order": 177,
    "also": [
     "reviewed_text_2"
    ]
@@ -2762,7 +2762,7 @@
    "book_anchor": "kg-v-optimal",
    "chapter": 5,
    "level": 3,
-   "order": 180,
+   "order": 179,
    "also": [
     "reviewed_text_2"
    ]
@@ -2781,7 +2781,7 @@
    "book_anchor": "kg-specify-model",
    "chapter": 5,
    "level": 3,
-   "order": 171,
+   "order": 170,
    "also": []
   },
   {
@@ -2800,7 +2800,7 @@
    "book_anchor": "kg-augmentation",
    "chapter": 5,
    "level": 3,
-   "order": 170,
+   "order": 169,
    "also": []
   },
   {
@@ -2819,7 +2819,7 @@
    "book_anchor": "kg-dsd",
    "chapter": 5,
    "level": 3,
-   "order": 183,
+   "order": 182,
    "also": [
     "reviewed_text_2"
    ]
@@ -2840,7 +2840,7 @@
    "book_anchor": "kg-mixture-design",
    "chapter": 5,
    "level": 3,
-   "order": 212,
+   "order": 211,
    "also": [
     "reviewed_text_2"
    ]
@@ -2862,7 +2862,7 @@
    "book_anchor": "kg-mixture-constraint",
    "chapter": 5,
    "level": 3,
-   "order": 213,
+   "order": 212,
    "also": []
   },
   {
@@ -2881,18 +2881,18 @@
    "book_anchor": "kg-simplex",
    "chapter": 5,
    "level": 3,
-   "order": 214,
+   "order": 213,
    "also": []
   },
   {
    "id": "ex_cost_bioreactor",
-   "name": "Bioreactor by COST",
+   "name": "Reactor by COST",
    "type": "Example",
-   "definition": "Changing temperature, then substrate concentration, one at a time over eight runs raises yield from 63% to 69.7%, but stops at a suboptimal point.",
+   "definition": "Changing temperature, then substrate concentration, one at a time over eight runs raises conversion from 63% to 69.7%, but stops at a suboptimal point.",
    "aliases": [],
    "book_label": "DOE-COST-approach",
    "evidence": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:48",
-   "quote": "We're proud of ourselves because we have boosted our yield from 63% to 67%, and then from 67% to 69.7%.",
+   "quote": "We're proud of ourselves because we have boosted our conversion from 63% to 67%, and then from 67% to 69.7%.",
    "found_as": [],
    "book_file": "design-analysis-experiments/changing-one-single-variable-at-a-time.rst",
    "book_anchor": "kg-ex-cost-bioreactor",
@@ -3017,7 +3017,7 @@
    "book_anchor": "kg-ex-7-factor-screen",
    "chapter": 5,
    "level": 2,
-   "order": 111,
+   "order": 110,
    "also": []
   },
   {
@@ -3034,7 +3034,7 @@
    "book_anchor": "kg-ex-8-factor",
    "chapter": 5,
    "level": 2,
-   "order": 105,
+   "order": 104,
    "also": []
   },
   {
@@ -3051,7 +3051,7 @@
    "book_anchor": "kg-ex-raw-material-blocks",
    "chapter": 5,
    "level": 2,
-   "order": 123,
+   "order": 122,
    "also": []
   },
   {
@@ -3068,7 +3068,7 @@
    "book_anchor": "kg-ex-rsm-profit",
    "chapter": 5,
    "level": 2,
-   "order": 142,
+   "order": 141,
    "also": []
   },
   {
@@ -3085,7 +3085,7 @@
    "book_anchor": "kg-ex-fruit-punch",
    "chapter": 5,
    "level": 3,
-   "order": 221,
+   "order": 220,
    "also": []
   },
   {
@@ -3102,7 +3102,7 @@
    "book_anchor": "kg-ex-cell-culture",
    "chapter": 5,
    "level": 2,
-   "order": 89,
+   "order": 88,
    "also": []
   },
   {
@@ -3257,7 +3257,7 @@
    "book_anchor": "kg-ref-box-1957",
    "chapter": 5,
    "level": 3,
-   "order": 161,
+   "order": 160,
    "also": []
   },
   {
@@ -3274,7 +3274,7 @@
    "book_anchor": "kg-ref-st-john-draper",
    "chapter": 5,
    "level": 3,
-   "order": 172,
+   "order": 171,
    "also": []
   },
   {
@@ -3291,7 +3291,7 @@
    "book_anchor": "kg-ref-jones-2011",
    "chapter": 5,
    "level": 3,
-   "order": 184,
+   "order": 183,
    "also": []
   },
   {
@@ -3308,7 +3308,7 @@
    "book_anchor": "kg-omars-design",
    "chapter": 5,
    "level": 3,
-   "order": 186,
+   "order": 185,
    "also": []
   },
   {
@@ -3325,7 +3325,7 @@
    "book_anchor": "kg-conference-matrix",
    "chapter": 5,
    "level": 3,
-   "order": 185,
+   "order": 184,
    "also": [
     "reviewed_text_2"
    ]
@@ -3347,7 +3347,7 @@
    "book_anchor": "kg-mirror-image-pair",
    "chapter": 5,
    "level": 3,
-   "order": 187,
+   "order": 186,
    "also": []
   },
   {
@@ -3364,7 +3364,7 @@
    "book_anchor": "kg-estimability-frontier",
    "chapter": 5,
    "level": 3,
-   "order": 189,
+   "order": 188,
    "also": []
   },
   {
@@ -3381,7 +3381,7 @@
    "book_anchor": "kg-omars-trade-off-table",
    "chapter": 5,
    "level": 3,
-   "order": 190,
+   "order": 189,
    "also": []
   },
   {
@@ -3398,7 +3398,7 @@
    "book_anchor": "kg-information-matrix",
    "chapter": 5,
    "level": 3,
-   "order": 167,
+   "order": 166,
    "also": []
   },
   {
@@ -3415,7 +3415,7 @@
    "book_anchor": "kg-e-optimality",
    "chapter": 5,
    "level": 3,
-   "order": 177,
+   "order": 176,
    "also": []
   },
   {
@@ -3434,7 +3434,7 @@
    "book_anchor": "kg-coordinate-exchange-algorithm",
    "chapter": 5,
    "level": 3,
-   "order": 169,
+   "order": 168,
    "also": [
     "reviewed_text_2"
    ]
@@ -3453,7 +3453,7 @@
    "book_anchor": "kg-effects-coding",
    "chapter": 5,
    "level": 3,
-   "order": 182,
+   "order": 181,
    "also": [
     "reviewed_text_2"
    ]
@@ -3472,7 +3472,7 @@
    "book_anchor": "kg-prediction-variance",
    "chapter": 5,
    "level": 3,
-   "order": 196,
+   "order": 195,
    "also": [
     "reviewed_text_2"
    ]
@@ -3493,7 +3493,7 @@
    "book_anchor": "kg-scaled-prediction-variance",
    "chapter": 5,
    "level": 3,
-   "order": 197,
+   "order": 196,
    "also": [
     "reviewed_text_2"
    ]
@@ -3514,7 +3514,7 @@
    "book_anchor": "kg-fraction-of-design-space-plot",
    "chapter": 5,
    "level": 3,
-   "order": 200,
+   "order": 199,
    "also": []
   },
   {
@@ -3531,7 +3531,7 @@
    "book_anchor": "kg-judge-separability-and-precision-separately",
    "chapter": 5,
    "level": 3,
-   "order": 198,
+   "order": 197,
    "also": []
   },
   {
@@ -3548,7 +3548,7 @@
    "book_anchor": "kg-maximum-absolute-correlation-between-model-terms",
    "chapter": 5,
    "level": 3,
-   "order": 201,
+   "order": 200,
    "also": []
   },
   {
@@ -3565,7 +3565,7 @@
    "book_anchor": "kg-variance-inflation-factor",
    "chapter": 5,
    "level": 3,
-   "order": 202,
+   "order": 201,
    "also": []
   },
   {
@@ -3584,7 +3584,7 @@
    "book_anchor": "kg-alias-matrix",
    "chapter": 5,
    "level": 3,
-   "order": 203,
+   "order": 202,
    "also": [
     "reviewed_text_2"
    ]
@@ -3605,7 +3605,7 @@
    "book_anchor": "kg-statistical-power",
    "chapter": 5,
    "level": 3,
-   "order": 205,
+   "order": 204,
    "also": [
     "reviewed_text_2"
    ]
@@ -3624,7 +3624,7 @@
    "book_anchor": "kg-effect-size",
    "chapter": 5,
    "level": 3,
-   "order": 192,
+   "order": 191,
    "also": []
   },
   {
@@ -3643,7 +3643,7 @@
    "book_anchor": "kg-d-efficiency",
    "chapter": 5,
    "level": 3,
-   "order": 206,
+   "order": 205,
    "also": [
     "reviewed_text_2"
    ]
@@ -3662,7 +3662,7 @@
    "book_anchor": "kg-d-for-estimation-i-for-prediction",
    "chapter": 5,
    "level": 3,
-   "order": 207,
+   "order": 206,
    "also": []
   },
   {
@@ -3679,7 +3679,7 @@
    "book_anchor": "kg-compare-d-efficiency-only-at-equal-run-counts",
    "chapter": 5,
    "level": 3,
-   "order": 208,
+   "order": 207,
    "also": []
   },
   {
@@ -3699,7 +3699,7 @@
    "book_anchor": "kg-face-centred-central-composite-design",
    "chapter": 5,
    "level": 3,
-   "order": 211,
+   "order": 210,
    "also": [
     "reviewed_text_2"
    ]
@@ -3720,7 +3720,7 @@
    "book_anchor": "kg-rotatability",
    "chapter": 5,
    "level": 2,
-   "order": 152,
+   "order": 151,
    "also": [
     "reviewed_text_2"
    ]
@@ -3739,7 +3739,7 @@
    "book_anchor": "kg-design-based-staged-analysis",
    "chapter": 5,
    "level": 3,
-   "order": 193,
+   "order": 192,
    "also": []
   },
   {
@@ -3758,7 +3758,7 @@
    "book_anchor": "kg-effect-heredity",
    "chapter": 5,
    "level": 3,
-   "order": 194,
+   "order": 193,
    "also": [
     "reviewed_text_2"
    ]
@@ -3777,7 +3777,7 @@
    "book_anchor": "kg-fake-factor",
    "chapter": 5,
    "level": 3,
-   "order": 210,
+   "order": 209,
    "also": []
   },
   {
@@ -3794,7 +3794,7 @@
    "book_anchor": "kg-keep-mirror-pairs-in-one-block",
    "chapter": 5,
    "level": 3,
-   "order": 195,
+   "order": 194,
    "also": []
   },
   {
@@ -3811,7 +3811,7 @@
    "book_anchor": "kg-judge-estimability-from-the-rank-of-the-model-matrix",
    "chapter": 5,
    "level": 3,
-   "order": 188,
+   "order": 187,
    "also": []
   },
   {
@@ -3828,7 +3828,7 @@
    "book_anchor": "kg-minimum-aberration",
    "chapter": 5,
    "level": 3,
-   "order": 191,
+   "order": 190,
    "also": [
     "reviewed_text_2"
    ]
@@ -3911,7 +3911,7 @@
    "book_anchor": "kg-pure-error",
    "chapter": 5,
    "level": 2,
-   "order": 148,
+   "order": 147,
    "also": [
     "reviewed_text_2"
    ]
@@ -3932,7 +3932,7 @@
    "book_anchor": "kg-lack-of-fit-test",
    "chapter": 5,
    "level": 2,
-   "order": 147,
+   "order": 146,
    "also": [
     "reviewed_text_2"
    ]
@@ -3951,7 +3951,7 @@
    "book_anchor": "kg-sweet-spot",
    "chapter": 5,
    "level": 2,
-   "order": 162,
+   "order": 161,
    "also": []
   },
   {
@@ -3970,7 +3970,7 @@
    "book_anchor": "kg-individual-desirability",
    "chapter": 5,
    "level": 2,
-   "order": 164,
+   "order": 163,
    "also": [
     "reviewed_text_2"
    ]
@@ -3991,7 +3991,7 @@
    "book_anchor": "kg-overall-desirability",
    "chapter": 5,
    "level": 2,
-   "order": 163,
+   "order": 162,
    "also": [
     "reviewed_text_2"
    ]
@@ -4017,7 +4017,7 @@
    "book_anchor": "kg-confirm-the-prediction",
    "chapter": 5,
    "level": 2,
-   "order": 165,
+   "order": 164,
    "also": [
     "reviewed_text_2"
    ]
@@ -4040,7 +4040,7 @@
    "book_anchor": "kg-scheffe-model",
    "chapter": 5,
    "level": 3,
-   "order": 217,
+   "order": 216,
    "also": [
     "reviewed_text_2"
    ]
@@ -4062,7 +4062,7 @@
    "book_anchor": "kg-pseudocomponent",
    "chapter": 5,
    "level": 3,
-   "order": 220,
+   "order": 219,
    "also": [
     "reviewed_text_2"
    ]
@@ -4081,7 +4081,7 @@
    "book_anchor": "kg-mixture-process-variable-experiment",
    "chapter": 5,
    "level": 3,
-   "order": 222,
+   "order": 221,
    "also": []
   },
   {
@@ -4098,7 +4098,7 @@
    "book_anchor": "kg-screen-then-optimise-reactor-study",
    "chapter": 5,
    "level": 3,
-   "order": 209,
+   "order": 208,
    "also": []
   },
   {
@@ -4191,7 +4191,7 @@
    "book_anchor": "kg-blocking-into-more-than-two-blocks",
    "chapter": 5,
    "level": 2,
-   "order": 101,
+   "order": 100,
    "also": []
   },
   {
@@ -4210,7 +4210,7 @@
    "book_anchor": "kg-randomization-replication-and-blocking",
    "chapter": 5,
    "level": 3,
-   "order": 225,
+   "order": 224,
    "also": [
     "reviewed_text_2"
    ]
@@ -4231,7 +4231,7 @@
    "book_anchor": "kg-split-plot-design",
    "chapter": 7,
    "level": 3,
-   "order": 235,
+   "order": 234,
    "also": []
   },
   {
@@ -4248,7 +4248,7 @@
    "book_anchor": "kg-coding-schemes-for-a-categorical-factor",
    "chapter": 7,
    "level": 3,
-   "order": 236,
+   "order": 235,
    "also": []
   },
   {
@@ -4265,7 +4265,7 @@
    "book_anchor": "kg-joint-f-test-of-a-categorical-interaction",
    "chapter": 7,
    "level": 3,
-   "order": 237,
+   "order": 236,
    "also": []
   },
   {
@@ -4289,7 +4289,7 @@
    "book_anchor": "kg-region-of-interest",
    "chapter": 5,
    "level": 2,
-   "order": 131,
+   "order": 130,
    "also": [
     "reviewed_text_2"
    ]
@@ -4311,7 +4311,7 @@
    "book_anchor": "kg-analysis-of-variance",
    "chapter": 5,
    "level": 2,
-   "order": 149,
+   "order": 148,
    "also": [
     "reviewed_text_2"
    ]
@@ -4335,7 +4335,7 @@
    "book_anchor": "kg-extra-sum-of-squares-test",
    "chapter": 5,
    "level": 2,
-   "order": 150,
+   "order": 149,
    "also": [
     "reviewed_text_2"
    ]
@@ -4353,13 +4353,13 @@
     "data transformation"
    ],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:302",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:298",
    "quote": "fitting the model to a function of the response, such as :math:`\\log y`, instead of :math:`y`.",
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-response-transformation",
    "chapter": 5,
    "level": 1,
-   "order": 81,
+   "order": 80,
    "also": [
     "reviewed_text_2"
    ]
@@ -4403,7 +4403,7 @@
    "book_anchor": "kg-bias-error",
    "chapter": 5,
    "level": 3,
-   "order": 204,
+   "order": 203,
    "also": []
   },
   {
@@ -4420,7 +4420,7 @@
    "book_anchor": "kg-stationary-point",
    "chapter": 5,
    "level": 3,
-   "order": 144,
+   "order": 143,
    "also": [
     "reviewed_text_2"
    ]
@@ -4439,7 +4439,7 @@
    "book_anchor": "kg-canonical-analysis",
    "chapter": 5,
    "level": 3,
-   "order": 143,
+   "order": 142,
    "also": [
     "reviewed_text_2"
    ]
@@ -4458,7 +4458,7 @@
    "book_anchor": "kg-ridge-analysis",
    "chapter": 5,
    "level": 3,
-   "order": 145,
+   "order": 144,
    "also": []
   },
   {
@@ -4480,7 +4480,7 @@
    "book_anchor": "kg-additive-block-effect",
    "chapter": 5,
    "level": 2,
-   "order": 126,
+   "order": 125,
    "also": []
   },
   {
@@ -4499,7 +4499,7 @@
    "book_anchor": "kg-scale-sensitivity-of-optimality-criteria",
    "chapter": 5,
    "level": 3,
-   "order": 199,
+   "order": 198,
    "also": []
   },
   {
@@ -4516,7 +4516,7 @@
    "book_anchor": "kg-effect-hierarchy",
    "chapter": 5,
    "level": 2,
-   "order": 113,
+   "order": 112,
    "also": []
   },
   {
@@ -4540,7 +4540,7 @@
    "book_anchor": "kg-i-optimal",
    "chapter": 5,
    "level": 3,
-   "order": 179,
+   "order": 178,
    "also": [
     "reviewed_text_2"
    ]
@@ -4559,27 +4559,10 @@
    "book_anchor": "kg-contrast",
    "chapter": 5,
    "level": 2,
-   "order": 125,
+   "order": 124,
    "also": [
     "reviewed_text_2"
    ]
-  },
-  {
-   "id": "conditional_inference_chart",
-   "name": "Conditional inference chart",
-   "type": "Plot",
-   "definition": "For an unreplicated two-level design: limits of plus and minus two standard errors, drawn for a range of assumed noise standard deviations, showing which effects would be significant at each.",
-   "aliases": [],
-   "book_label": "DOE-lenth-method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200",
-   "quote": "the chart draws limits at plus and minus two standard errors for a range of such values",
-   "found_as": [],
-   "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
-   "book_anchor": "kg-conditional-inference-chart",
-   "chapter": 5,
-   "level": 1,
-   "order": 73,
-   "also": []
   },
   {
    "id": "dispersion_effect",
@@ -4588,14 +4571,14 @@
    "definition": "The change a factor makes to the spread of the response, not its average; with replicated runs it shows as more scatter at one level than at the other.",
    "aliases": [],
    "book_label": "DOE-replicate_points",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
    "quote": "A factor can change the spread of the response and not only its average.",
    "found_as": [],
    "book_file": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst",
    "book_anchor": "kg-dispersion-effect",
    "chapter": 5,
    "level": 1,
-   "order": 74,
+   "order": 73,
    "also": [
     "reviewed_text_2"
    ]
@@ -4614,7 +4597,7 @@
    "book_anchor": "kg-orthogonal-blocking",
    "chapter": 5,
    "level": 2,
-   "order": 146,
+   "order": 145,
    "also": [
     "reviewed_text_2"
    ]
@@ -4633,7 +4616,7 @@
    "book_anchor": "kg-simplex-lattice-design",
    "chapter": 5,
    "level": 3,
-   "order": 218,
+   "order": 217,
    "also": []
   },
   {
@@ -4650,7 +4633,7 @@
    "book_anchor": "kg-simplex-centroid-design",
    "chapter": 5,
    "level": 3,
-   "order": 219,
+   "order": 218,
    "also": []
   }
  ],
@@ -4984,7 +4967,7 @@
    "source": "cost",
    "type": "CANNOT_SHOW",
    "target": "interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:338",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:334",
    "also": [
     "reviewed_text_2"
    ]
@@ -5010,7 +4993,7 @@
    "source": "factorial_efficiency",
    "type": "CONTRASTS_WITH",
    "target": "cost",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:322",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:318",
    "also": []
   },
   {
@@ -5026,7 +5009,7 @@
    "source": "full_factorial",
    "type": "HAS_PROPERTY",
    "target": "factorial_efficiency",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:336",
    "also": []
   },
   {
@@ -5231,7 +5214,7 @@
    "source": "center_point",
    "type": "KEEPS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:271",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5264,14 +5247,14 @@
    "source": "se_significance",
    "type": "USES",
    "target": "confidence_interval",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
    "also": []
   },
   {
    "source": "se_significance",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:277",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:273",
    "also": []
   },
   {
@@ -5299,14 +5282,14 @@
    "source": "refit",
    "type": "CAUSES",
    "target": "degrees_of_freedom",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289",
    "also": []
   },
   {
    "source": "refit",
    "type": "PRECEDES",
    "target": "residual_analysis",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289",
    "also": []
   },
   {
@@ -7937,7 +7920,7 @@
    "source": "standard_error",
    "type": "REQUIRES",
    "target": "noise_standard_deviation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224",
    "also": []
   },
   {
@@ -8035,7 +8018,7 @@
    "source": "coefficient",
    "type": "HAS_PROPERTY",
    "target": "standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:230",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:226",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -8190,7 +8173,7 @@
    "source": "residual_analysis",
    "type": "INDICATES",
    "target": "response_transformation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
    "also": [
     "reviewed_text_2"
    ]
@@ -8199,7 +8182,7 @@
    "source": "response_transformation",
    "type": "APPLIES_TO",
    "target": "response",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:300",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:296",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -8424,24 +8407,10 @@
    "also": []
   },
   {
-   "source": "conditional_inference_chart",
-   "type": "COMPLEMENTS",
-   "target": "lenth_method",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200",
-   "also": []
-  },
-  {
-   "source": "conditional_inference_chart",
-   "type": "USES",
-   "target": "noise_standard_deviation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200",
-   "also": []
-  },
-  {
    "source": "factor",
    "type": "MAY_HAVE",
    "target": "dispersion_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
    "also": [
     "reviewed_text_2"
    ]
@@ -8450,7 +8419,7 @@
    "source": "dispersion_effect",
    "type": "USES",
    "target": "replicate",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
    "also": []
   },
   {

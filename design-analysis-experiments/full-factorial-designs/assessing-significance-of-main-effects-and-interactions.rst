@@ -195,10 +195,6 @@ The same result is available directly from ``process_improve``. Note that ``anal
 
 The pseudo-standard-error cutoff is from :index:`Lenth <single: Lenth, Russell>` (1989), "`Quick and Easy Analysis of Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`_", *Technometrics*, **31**, 469-473. The half-normal plot of effects is due to :index:`Daniel <single: Daniel, Cuthbert>` (1959), "`Use of Half-Normal Plots in Interpreting Factorial Two-Level Experiments <https://doi.org/10.1080/00401706.1959.10489866>`_", *Technometrics*, **1**, 311-341.
 
-.. _kg-conditional-inference-chart:
-
-A :index:`conditional inference chart <pair: conditional inference chart; experiments>` is a further aid for an unreplicated two-level design, beside the Pareto plot and Lenth's method (Bisgaard, "`Conditional inference chart for small unreplicated two-level factorial experiments <https://doi.org/10.1080/08982119808919238>`_", *Quality Engineering*, **11** (2), 267-271, 1998). Each assumed value of the noise standard deviation fixes the standard error of the effects, and the chart draws limits at plus and minus two standard errors for a range of such values. The effect estimates outside the limits at one assumed value would be judged significant there, so the chart shows how the conclusion depends on that value.
-
 Standard errors of the effects, from replicate runs or an external dataset
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

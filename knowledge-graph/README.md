@@ -3,7 +3,7 @@
 A graph of the design and analysis of experiments in *Process Improvement using Data*, for the
 factorial app: chapter 5, plus three design terms from chapter 7's mixed-level profile case study
 (split-plot design, coding schemes for a categorical factor, the joint F-test of a categorical
-interaction). 237 terms and 490 links of 35 kinds, grouped into 13 topics by consensus Louvain
+interaction). 236 terms and 488 links of 35 kinds, grouped into 14 topics by consensus Louvain
 clustering, three of which open into 14 sub-topics.
 
 Chapter 7's multivariate sections (batch and multivariate monitoring, soft sensors, image
@@ -166,6 +166,6 @@ curvature; and folding the link verbs had turned the book's "a word equals I" in
 
 ## Known limits
 
-- USES still carries 97 of the 490 links; some could be sharper.
+- USES still carries 95 of the 488 links; some could be sharper.
 - A quote must sit on one source line for the mechanical check, so some are sentence fragments.
 - The chapter exercises are not covered.

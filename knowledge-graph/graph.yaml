@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: 4f72618af3fa8f5ce1a5f93e0e46b71879dee15c
+checked_against: 4d654191b92069d38ed71a6a3ca069468143121a
 
 nodes:
 - id: experiment
@@ -544,7 +544,7 @@ nodes:
   definition: 'Independent values in a sum of squares. With $n$ runs, $p$ parameters and $m$ distinct factor combinations ($i$-th run $n_i$ times): residual $n - p$ = pure error $\sum_i (n_i - 1)$ + lack of fit $m - p$.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220
   quote: "If there are more experiments than parameters to be estimated, then we have extra degrees of freedom."
 - id: replicate
   name: Replicate
@@ -579,7 +579,7 @@ nodes:
   - baseline run
   - center run
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:271
   quote: Note that the center point runs do not change the orthogonality of
 - id: standard_error
   name: Standard error
@@ -587,7 +587,7 @@ nodes:
   definition: 'The spread of an estimate such as a coefficient: its estimated standard deviation. In a coded orthogonal design, $S_E(b) = \sqrt{S_E^2 / \sum x^2}$, with $S_E$ the estimated noise standard deviation.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224
   quote: "the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = \\sqrt{\\mathcal{V}\\left(b_i\\right)}
     = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`"
 - id: noise_standard_deviation
@@ -617,7 +617,7 @@ nodes:
   definition: 'Report each effect with its standard error; it is significant when $\text{effect} \pm c_t \times \text{SE}$ excludes zero.'
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:279
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275
   quote: However, it is customary to just report the standard error next to the coefficients, so that users can
     apply their own level of confidence.
 - id: refit
@@ -627,7 +627,7 @@ nodes:
   aliases:
   - model reduction
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:291
   quote: After having established which effects are significant, we can exclude the nonsignificant effects and increase
     the degrees of freedom.
 - id: residual_analysis
@@ -640,7 +640,7 @@ nodes:
   - analysis of residuals
   - plot of residuals
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:295
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:291
   quote: Plots of the residuals in experimental order, against fitted values, q-q plots and all the other assessment
     tools from earlier are used, as usual.
 - id: factorial_efficiency
@@ -650,7 +650,7 @@ nodes:
     also estimate the other effects and interactions at no additional cost.
   aliases: []
   book_label: DOE-COST-vs-factorial-efficiency
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:336
   quote: whereas the COST comparison uses only two, which accounts for the whole of this variance reduction.
 - id: missing_values
   name: Missing values
@@ -2165,7 +2165,7 @@ nodes:
   found_as:
   - data transformation
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:302
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:298
   quote: "fitting the model to a function of the response, such as :math:`\\log y`, instead of :math:`y`."
 - id: normal_probability_plot_of_effects
   name: Normal probability plot of effects
@@ -2262,21 +2262,13 @@ nodes:
   book_label: DOE-Blocking-and-confounding
   evidence: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99
   quote: "is a weighted sum of the responses in which the weights add to zero"
-- id: conditional_inference_chart
-  name: Conditional inference chart
-  type: Plot
-  definition: "For an unreplicated two-level design: limits of plus and minus two standard errors, drawn for a range of assumed noise standard deviations, showing which effects would be significant at each."
-  aliases: []
-  book_label: DOE-lenth-method
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200
-  quote: "the chart draws limits at plus and minus two standard errors for a range of such values"
 - id: dispersion_effect
   name: Dispersion effect
   type: Concept
   definition: "The change a factor makes to the spread of the response, not its average; with replicated runs it shows as more scatter at one level than at the other."
   aliases: []
   book_label: DOE-replicate_points
-  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220
+  evidence: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216
   quote: "A factor can change the spread of the response and not only its average."
 - id: orthogonal_blocking
   name: Orthogonal blocking
@@ -2343,12 +2335,12 @@ edges:
 - [practical_significance, USES, confidence_interval, "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst:41"]
 - [cost, CAUSES, false_optimum, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:52"]
 - [cost, CAUSES, order_dependence, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:56"]
-- [cost, CANNOT_SHOW, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:338"]
+- [cost, CANNOT_SHOW, interaction, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:334"]
 - [cost, CONTRASTS_WITH, designed_experiment, "design-analysis-experiments/changing-one-single-variable-at-a-time.rst:62"]
 - [full_factorial, IS_A, designed_experiment, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:4"]
-- [factorial_efficiency, CONTRASTS_WITH, cost, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:322"]
+- [factorial_efficiency, CONTRASTS_WITH, cost, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:318"]
 - [full_factorial, HAS_PROPERTY, orthogonality, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:96"]
-- [full_factorial, HAS_PROPERTY, factorial_efficiency, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:340"]
+- [full_factorial, HAS_PROPERTY, factorial_efficiency, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:336"]
 - [full_factorial, USES, coding, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:30"]
 - [full_factorial, USES, standard_order, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:29"]
 - [full_factorial, USES, randomization, "design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst:62"]
@@ -2371,17 +2363,17 @@ edges:
 - [robustness, APPLIES_TO, main_effect, "design-analysis-experiments/full-factorial-designs/summary-so-far.rst:27"]
 - [replicate, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst:44"]
 - [center_point, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:275"]
+- [center_point, KEEPS, orthogonality, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:271"]
 - [repeat_measurement, CONTRASTS_WITH, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:14"]
 - [noise_standard_deviation, REQUIRES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:8"]
 - [se_significance, REQUIRES, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [se_significance, USES, confidence_interval, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224"]
-- [se_significance, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:277"]
+- [se_significance, USES, confidence_interval, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
+- [se_significance, USES, t_distribution, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:273"]
 - [pareto_plot, REQUIRES, coding, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:33"]
 - [pareto_plot, SHOWS, coefficient, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:36"]
 - [pareto_plot, CONTRASTS_WITH, se_significance, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:20"]
-- [refit, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293"]
-- [refit, PRECEDES, residual_analysis, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293"]
+- [refit, CAUSES, degrees_of_freedom, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289"]
+- [refit, PRECEDES, residual_analysis, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289"]
 - [missing_values, REMEDIED_BY, least_squares_model, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:30"]
 - [off_target_run, REMEDIED_BY, least_squares_model, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20"]
 - [off_target_run, LIMITS, orthogonality, "design-analysis-experiments/extended-topics-related-to-designed-experiments.rst:20"]
@@ -2716,7 +2708,7 @@ edges:
 - [joint_f_test_of_a_categorical_interaction, TESTS, interaction, "product-development-product-improvement/mixed-level-profile-case-study.rst:566"]
 - [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:563"]
 - [joint_f_test_of_a_categorical_interaction, REQUIRES, degrees_of_freedom, "product-development-product-improvement/mixed-level-profile-case-study.rst:568"]
-- [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:228"]
+- [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224"]
 - [pure_error, ESTIMATES, noise_standard_deviation, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, LIMITS, pure_error, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:727"]
@@ -2727,7 +2719,7 @@ edges:
 - [orthogonality, PREVENTS, correlation, "design-analysis-experiments/judging-and-comparing-designs.rst:611"]
 - [screening, USES, projectivity, "design-analysis-experiments/general-approach-for-experimentation.rst:45"]
 - [factor, CAUSES, response, "design-analysis-experiments/design-analysis-experiments.rst:304"]
-- [coefficient, HAS_PROPERTY, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:230"]
+- [coefficient, HAS_PROPERTY, standard_error, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:226"]
 - [fractional_factorial, SUITED_TO, screening, "design-analysis-experiments/response-surface-methods.rst:919"]
 - [experiment, TESTS, conjecture, "design-analysis-experiments/why-learning-about-systems-is-important.rst:20"]
 - [generator, IS_A, word, "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst:69"]
@@ -2744,8 +2736,8 @@ edges:
 - [extra_sum_of_squares_test, GENERALIZES, lack_of_fit_test, "design-analysis-experiments/response-surface-methods.rst:653"]
 - [extra_sum_of_squares_test, GENERALIZES, joint_f_test_of_a_categorical_interaction, "design-analysis-experiments/response-surface-methods.rst:656"]
 - [design_based_staged_analysis, USES, extra_sum_of_squares_test, "design-analysis-experiments/omars-designs.rst:831"]
-- [residual_analysis, INDICATES, response_transformation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:297"]
-- [response_transformation, APPLIES_TO, response, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:300"]
+- [residual_analysis, INDICATES, response_transformation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293"]
+- [response_transformation, APPLIES_TO, response, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:296"]
 - [normal_probability_plot_of_effects, ALTERNATIVE_TO, half_normal_plot, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:160"]
 - [normal_probability_plot_of_effects, USES, effect_sparsity, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:159"]
 - [bias_error, USES, alias_matrix, "design-analysis-experiments/judging-and-comparing-designs.rst:681"]
@@ -2773,10 +2765,8 @@ edges:
 - [constraint, LIMITS, region_of_interest, "design-analysis-experiments/response-surface-methods.rst:32"]
 - [contrast, ESTIMATES, main_effect, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
 - [contrast, USES, model_matrix, "design-analysis-experiments/blocking-and-confounding-for-disturbances.rst:99"]
-- [conditional_inference_chart, COMPLEMENTS, lenth_method, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200"]
-- [conditional_inference_chart, USES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:200"]
-- [factor, MAY_HAVE, dispersion_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
-- [dispersion_effect, USES, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
+- [factor, MAY_HAVE, dispersion_effect, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216"]
+- [dispersion_effect, USES, replicate, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216"]
 - [orthogonal_blocking, IS_A, blocking, "design-analysis-experiments/response-surface-methods.rst:513"]
 - [ccd, MAY_HAVE, orthogonal_blocking, "design-analysis-experiments/response-surface-methods.rst:513"]
 - [simplex_lattice_design, IS_A, mixture_design, "design-analysis-experiments/mixture-experiments.rst:122"]
