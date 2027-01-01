@@ -69,6 +69,16 @@ def test_a_line_that_differs_between_two_runs_is_not_held() -> None:
     assert merge_runs(first, second)["k"]["output"] == ["fixed 1", VARIES]
 
 
+def test_a_block_with_random_output_only_may_change_its_number_of_lines() -> None:
+    assert recorded_changes([VARIES, VARIES], ["0.1 0.2 0.3"]) == []
+
+
+def test_a_progress_bar_is_not_output(tmp_path: Path) -> None:
+    source = "import sys\nprint('13%| 8/60', file=sys.stderr)\nprint('done')"
+    block = Block(path=tmp_path / "page.rst", line=1, kind="code-block", source=source)
+    assert run_block(block, {}, strict_output=True).stdout == "done\n"
+
+
 def test_a_changed_result_fails_the_block(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     page = tmp_path / "chapter" / "page.rst"
     block = Block(path=page, line=1, kind="code-block", source="print('RMSEP', 8.0)")

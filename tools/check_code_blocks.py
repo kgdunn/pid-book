@@ -589,6 +589,8 @@ def recorded_changes(recorded: list[str] | None, lines: list[str]) -> list[str]:
     """What differs between the recorded copy of a block's output and what it printed now."""
     if recorded is None:
         return [f"not recorded: {line}" for line in lines]
+    if set(recorded) == {VARIES}:  # random output: even the number of lines may differ
+        return []
     if len(recorded) != len(lines):
         return [f"{len(recorded)} lines recorded, {len(lines)} printed"]
     return [f"recorded: {a}\n  printed:  {b}" for a, b in zip(recorded, lines, strict=True) if not _same_line(a, b)]
@@ -673,7 +675,8 @@ def run_block(block: Block, namespace: dict, *, strict_output: bool = False) -> 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
-            with workdir as tmp, contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+            # stderr holds progress bars, whose lines differ from run to run: it is not a printed result.
+            with workdir as tmp, contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(io.StringIO()):
                 cwd = contextlib.chdir(tmp) if tmp else contextlib.nullcontext()
                 with cwd:
                     code = compile(source, filename, "exec")

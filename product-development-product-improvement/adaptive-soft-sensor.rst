@@ -732,10 +732,10 @@ adaptation rate, and keeps the others at their chosen values:
 	fig = make_subplots(rows=1, cols=3, shared_yaxes=True, subplot_titles=list(sweeps))
 	for col, (name, values) in enumerate(sweeps.items(), start=1):
 	    rmsep = [score(run_adaptive(**{name: v})[1], before)[0] for v in values]
-	    print(name, dict(zip(values, rmsep)))
 	    fig.add_trace(go.Scatter(x=values, y=rmsep, mode="lines+markers",
 	        line=dict(color=DARK_BLUE)), row=1, col=col)
 	    fig.add_vline(x=settings[name], line_color=ORANGE, line_dash="dot", row=1, col=col)
+	    print(name, dict(zip(values, rmsep)))
 	# lambda_center {0.0003: 6.0, 0.001: 5.6, 0.003: 5.6, 0.01: 6.0}
 	# lambda_center_y {0.06: 7.5, 0.12: 6.0, 0.25: 5.6, 0.5: 5.7}
 	# forgetting_factor {0.001: 5.5, 0.01: 5.6, 0.1: 5.5}
