@@ -1,0 +1,355 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Example: design and analysis of a three-factor experiment"
+msgstr "Ejemplo: diseño y análisis de un experimento de tres factores"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"This example should be done by yourself. It is based on Question 19 in the exercises for Chapter 5"
+" in Box, Hunter and Hunter (2nd edition)."
+msgstr ""
+"Este ejemplo debería hacerlo usted mismo. Se basa en la pregunta 19 de los ejercicios del capítulo"
+" 5 de Box, Hunter y Hunter (2.ª edición)."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The data are from a plastics molding factory that must treat its waste before discharge. The "
+":math:`y`-variable represents the average amount of pollutant discharged (lb per day), while the "
+"three factors that were varied were"
+msgstr ""
+"Los datos provienen de una fábrica de moldeo de plásticos que debe tratar sus residuos antes de "
+"verterlos. La variable :math:`y` representa la cantidad promedio de contaminante vertido (lb por "
+"día), y los tres factores que se variaron fueron"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`C` = the chemical compound added (choose either chemical P or chemical Q)"
+msgstr ""
+":math:`C` = el compuesto químico añadido (elija el producto químico P o el producto químico Q)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T` = the treatment temperature (72 °F or 100 °F)"
+msgstr ":math:`T` = la temperatura de tratamiento (72 °F o 100 °F)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` = the stirring speed (200 rpm or 400 rpm)"
+msgstr ":math:`S` = la velocidad de agitación (200 rpm o 400 rpm)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` = the amount of pollutant discharged (lb per day)"
+msgstr ":math:`y` = la cantidad de contaminante vertido (lb por día)"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Experiment"
+msgstr "Experimento"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Order"
+msgstr "Orden"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` [rpm]"
+msgstr ":math:`S` [rpm]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` [lb/day]"
+msgstr ":math:`y` [lb/día]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice P"
+msgstr "Opción P"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice Q"
+msgstr "Opción Q"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens "
+"these eight runs with their results."
+msgstr ""
+"Puede comprobar sus respuestas con :factorial:`pollutant`, la aplicación de diseño de "
+"experimentos, que abre estos ocho ensayos con sus resultados."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Draw a geometric figure that illustrates the data from this experiment."
+msgstr "Dibuje una figura geométrica que ilustre los datos de este experimento."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the main effect for each factor by hand."
+msgstr "Calcule a mano el efecto principal de cada factor."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **C effect**, there are four estimates of :math:`C`:"
+msgstr "Para el **efecto C**, hay cuatro estimaciones de :math:`C`:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **T effect**, there are four estimates of :math:`T`:"
+msgstr "Para el **efecto T**, hay cuatro estimaciones de :math:`T`:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **S effect**, there are four estimates of :math:`S`:"
+msgstr "Para el **efecto S**, hay cuatro estimaciones de :math:`S`:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as "
+"the half difference, high minus low."
+msgstr ""
+"Calcule a mano las 3 interacciones de dos factores (2fi, del inglés *two-factor interaction*), "
+"recordando que las interacciones se definen como la mitad de la diferencia, nivel alto menos nivel"
+" bajo."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are "
+"calculated as the half difference, high minus low. Consider the change in :math:`C` when"
+msgstr ""
+"Para la **interacción CT**, hay dos estimaciones de :math:`CT`. Recuerde que las interacciones se "
+"calculan como la mitad de la diferencia, nivel alto menos nivel bajo. Considere el cambio en "
+":math:`C` cuando"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`T_\\text{high}` (con :math:`S` alta) = :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` high) = :math:`3 - 4 = -1`"
+msgstr ":math:`T_\\text{low}` (con :math:`S` alta) = :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (-1)]/2 = 0`. Similarly,"
+msgstr "Esto da una primera estimación de :math:`[(-1) - (-1)]/2 = 0`. Del mismo modo,"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` low) = :math:`33 - 6 = +27`"
+msgstr ":math:`T_\\text{high}` (con :math:`S` baja) = :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`T_\\text{low}` (con :math:`S` baja) = :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(+27) - (+25)]/2 = +1`."
+msgstr "da una segunda estimación de :math:`[(+27) - (+25)]/2 = +1`."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CT** interaction  is therefore :math:`(0 + 1)/2 = \\mathbf{0.5}`. You can "
+"interchange :math:`C` and :math:`T` and still get the same result."
+msgstr ""
+"Por lo tanto, la interacción **CT** promedio es :math:`(0 + 1)/2 = \\mathbf{0.5}`. Puede "
+"intercambiar :math:`C` y :math:`T` y obtendrá el mismo resultado."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CS interaction**, there are two estimates of :math:`CS`.  Consider the change in "
+":math:`C` when"
+msgstr ""
+"Para la **interacción CS**, hay dos estimaciones de :math:`CS`. Considere el cambio en :math:`C` "
+"cuando"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`S_\\text{high}` (con :math:`T` alta) = :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` high) = :math:`33 - 6 = +27`"
+msgstr ":math:`S_\\text{low}` (con :math:`T` alta) = :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (+27)]/2 = -14`. Similarly,"
+msgstr "Esto da una primera estimación de :math:`[(-1) - (+27)]/2 = -14`. Del mismo modo,"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` low) = :math:`3 - 4 = -1`"
+msgstr ":math:`S_\\text{high}` (con :math:`T` baja) = :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`S_\\text{low}` (con :math:`T` baja) = :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(-1) - (+25)]/2 = -13`."
+msgstr "da una segunda estimación de :math:`[(-1) - (+25)]/2 = -13`."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CS** interaction is therefore :math:`(-13 - 14)/2 = \\mathbf{-13.5}`. You can "
+"interchange :math:`C` and :math:`S` and still get the same result."
+msgstr ""
+"Por lo tanto, la interacción **CS** promedio es :math:`(-13 - 14)/2 = \\mathbf{-13.5}`. Puede "
+"intercambiar :math:`C` y :math:`S` y obtendrá el mismo resultado."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **ST interaction**, there are two estimates of :math:`ST`: :math:`(-1 + 0)/2 = "
+"\\mathbf{-0.5}`. Calculate in the same way as above."
+msgstr ""
+"Para la **interacción ST**, hay dos estimaciones de :math:`ST`: :math:`(-1 + 0)/2 = "
+"\\mathbf{-0.5}`. Calcúlela de la misma manera que las anteriores."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the single three-factor interaction (3fi)."
+msgstr "Calcule la única interacción de tres factores (3fi, del inglés *three-factor interaction*)."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"There is only a single estimate of :math:`CTS`. The :math:`CT` effect at high :math:`S` is 0, and "
+"the :math:`CT` effect at low :math:`S` is :math:`+1`. The :math:`CTS` interaction is then "
+":math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`."
+msgstr ""
+"Hay una sola estimación de :math:`CTS`. El efecto :math:`CT` con :math:`S` alta es 0, y el efecto "
+":math:`CT` con :math:`S` baja es :math:`+1`. La interacción :math:`CTS` es entonces :math:`[(0) - "
+"(+1)] / 2 = \\mathbf{-0.5}`."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can also calculate this by considering the :math:`CS` effect at the two levels of :math:`T`, "
+"or by considering the :math:`ST` effect at the two levels of :math:`C`. All three approaches give "
+"the same result."
+msgstr ""
+"También puede calcularla considerando el efecto :math:`CS` en los dos niveles de :math:`T`, o "
+"considerando el efecto :math:`ST` en los dos niveles de :math:`C`. Las tres formas dan el mismo "
+"resultado."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Compute the main effects and interactions using matrix algebra and a least squares model."
+msgstr ""
+"Calcule los efectos principales y las interacciones con álgebra matricial y un modelo de mínimos "
+"cuadrados."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Use computer software to build the following model and verify that:"
+msgstr "Use un programa de computadora para construir el modelo siguiente y verifique que:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Notice that each least-squares coefficient is exactly half the corresponding by-hand effect above:"
+" the :math:`C` effect of :math:`12.5` appears as :math:`b_C = 6.25`, and the :math:`CS` effect of "
+":math:`-13.5` appears as :math:`b_{CS} = -6.75`. The reason is that the coefficient measures the "
+"change over *half* the range of the coded factor, from :math:`0` to :math:`+1`, whereas the effect"
+" measures the change over the *full* range, from :math:`-1` to :math:`+1`. This convention is "
+"discussed in the note below."
+msgstr ""
+"Observe que cada coeficiente de mínimos cuadrados es exactamente la mitad del efecto "
+"correspondiente calculado antes a mano: el efecto :math:`C` de :math:`12.5` aparece como "
+":math:`b_C = 6.25`, y el efecto :math:`CS` de :math:`-13.5` aparece como :math:`b_{CS} = -6.75`. "
+"La razón es que el coeficiente mide el cambio en la *mitad* del intervalo del factor codificado, "
+"de :math:`0` a :math:`+1`, mientras que el efecto mide el cambio en el intervalo *completo*, de "
+":math:`-1` a :math:`+1`. Esta convención se comenta en la nota que aparece más abajo."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Learning notes:"
+msgstr "Notas de aprendizaje:"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) "
+"or (chemical P = :math:`+1`, chemical Q = :math:`-1`). Swapping the coding reverses the sign of "
+"the :math:`x_C` coefficient and of every interaction that contains :math:`C`; the conclusion about"
+" the two chemicals is the same, regardless of the coding."
+msgstr ""
+"El compuesto químico podría codificarse como (producto químico P = :math:`-1`, producto químico Q "
+"= :math:`+1`) o como (producto químico P = :math:`+1`, producto químico Q = :math:`-1`). Al "
+"intercambiar la codificación se invierte el signo del coeficiente de :math:`x_C` y de todas las "
+"interacciones que contienen :math:`C`; la conclusión sobre los dos productos químicos es la misma,"
+" sea cual sea la codificación."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the "
+"factors are varied independently, each effect is estimated separately from the others. The effects"
+" cannot all be interpreted separately here, because the chemical compound and the stirring speed "
+"interact strongly: the discharge is high (30 and 33) only for chemical Q at 200 rpm, and at 400 "
+"rpm the choice of chemical makes almost no difference. This is the **chemical** :math:`\\times` "
+"**speed** interaction. You can see this last interpretation by writing out the full model matrix "
+":math:`\\mathbf{X}` and comparing the bold column, associated with the :math:`b_\\text{CS}` term, "
+"with the :math:`y` column."
+msgstr ""
+"La simple tabulación de los datos brutos ya nos permite interpretar en parte los resultados. ¿Por "
+"qué? Como los factores se varían de forma independiente, cada efecto se estima por separado de los"
+" demás. Aquí no todos los efectos pueden interpretarse por separado, porque el compuesto químico y"
+" la velocidad de agitación interactúan fuertemente: el vertido es alto (30 y 33) solo con el "
+"producto químico Q a 200 rpm, y a 400 rpm la elección del producto químico apenas influye. Esta es"
+" la interacción **producto químico** :math:`\\times` **velocidad**. Puede ver esta última "
+"interpretación si escribe la matriz del modelo completa :math:`\\mathbf{X}` y compara la columna "
+"en negrita, asociada al término :math:`b_\\text{CS}`, con la columna :math:`y`."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "A note about magnitude of effects"
+msgstr "Una nota sobre la magnitud de los efectos"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The least squares coefficients in this text quantify an effect as the change in response over "
+"*half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 "
+"K and the upper level is 425 K, then a coefficient of ``\"-5\"`` represents a reduction in "
+":math:`y` of 5 units for every increase of 25 K in :math:`x`. The effects calculated by hand "
+"earlier in this section are twice the coefficients: the change from the lower level to the upper "
+"level."
+msgstr ""
+"En este texto, los coeficientes de mínimos cuadrados cuantifican un efecto como el cambio en la "
+"respuesta en *la mitad del intervalo* del factor. Por ejemplo, si el punto central es 400 K, el "
+"nivel bajo es 375 K y el nivel alto es 425 K, entonces un coeficiente de ``\"-5\"`` representa una"
+" reducción de :math:`y` de 5 unidades por cada aumento de 25 K en :math:`x`. Los efectos "
+"calculados a mano anteriormente en esta sección son el doble de los coeficientes: el cambio del "
+"nivel bajo al nivel alto."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"We use this representation because it corresponds with the results calculated from least-squares "
+"software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as "
+":math:`\\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can "
+"calculate these coefficients as :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`."
+msgstr ""
+"Usamos esta representación porque corresponde a los resultados que calcula el software de mínimos "
+"cuadrados. Si introduce en el software la matriz de valores :math:`-1` y :math:`+1` como "
+":math:`\\mathbf{X}`, junto con el vector correspondiente de respuestas, :math:`y`, puede calcular "
+"estos coeficientes como :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Box, Hunter and Hunter, like the hand calculations in this section, report effects that are double"
+" the coefficients. This is because they consider the effect to be the change from the lower level "
+"to the upper level (double the distance). The advantage of their representation is that binary "
+"factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas a coefficient is"
+" a little harder to describe (simply double it!)."
+msgstr ""
+"Box, Hunter y Hunter, al igual que los cálculos a mano de esta sección, dan efectos que son el "
+"doble de los coeficientes. Esto se debe a que consideran que el efecto es el cambio del nivel bajo"
+" al nivel alto (el doble de la distancia). La ventaja de su representación es que los factores "
+"binarios (catalizador A o B; agitador encendido o apagado) se interpretan fácilmente, mientras que"
+" un coeficiente es un poco más difícil de describir (¡basta con duplicarlo!)."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The advantage of working with coefficients, though, is that they are what a least squares fit "
+"returns, together with their standard errors, also in the case of duplicate runs and experiments "
+"with center points. Software written for designed experiments often reports the effect, twice the "
+"coefficient, as well; ``analyze_experiment`` in ``process_improve`` does."
+msgstr ""
+"La ventaja de trabajar con coeficientes, sin embargo, es que son lo que devuelve un ajuste por "
+"mínimos cuadrados, junto con sus errores estándar, también en el caso de ensayos duplicados y de "
+"experimentos con puntos centrales. El software escrito para experimentos diseñados a menudo "
+"también da el efecto, el doble del coeficiente; así lo hace ``analyze_experiment`` en "
+"``process_improve``."
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Remember: the coefficients are half the effects reported in Box, Hunter and Hunter, and in some "
+"other textbooks; their standard errors are also half. The conclusions drawn will always be the "
+"same, as long as one is consistent."
+msgstr ""
+"Recuerde: los coeficientes son la mitad de los efectos que dan Box, Hunter y Hunter, y algunos "
+"otros libros de texto; sus errores estándar también son la mitad. Las conclusiones serán siempre "
+"las mismas mientras se proceda con coherencia."
