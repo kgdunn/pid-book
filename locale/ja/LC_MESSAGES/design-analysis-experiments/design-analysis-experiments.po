@@ -33,8 +33,8 @@ msgid ""
 " covered in the MOOC. You can also initially skip the section on "
 ":ref:`DOE_learning_about_systems`, but make sure you come back and read it."
 msgstr ""
-":ref:`DOE_expts_with_single_variable` の節は、読み飛ばしてかまいません。この節は MOOC では扱っていません。\\ "
-":ref:`DOE_learning_about_systems` の節も、最初は飛ばしてかまいませんが、必ず後で戻って読んでください。"
+":ref:`DOE_expts_with_single_variable`\\ の節は、読み飛ばしてかまいません。この節は MOOC では扱っていません。\\ "
+":ref:`DOE_learning_about_systems`\\ の節も、最初は飛ばしてかまいませんが、必ず後で戻って読んでください。"
 
 #: design-analysis-experiments/design-analysis-experiments.rst
 msgid "Design and analysis of experiments in context"
@@ -69,7 +69,7 @@ msgid ""
 msgstr ""
 "この章では、システムについてより多くを学ぶために、システムを意図的に乱す最もよい方法を学びます。前の各章で説明した、\\ :ref:`最小二乗モデリング <SECTION-least-"
 "squares-modelling>`\\ 、\\ :ref:`可視化 <SECTION-data-visualization>`\\ 、\\ :ref:`一変量統計 <SECTION-"
-"univariate-review>` の手法の一部を使います。必要に応じて、それらの節を参照します。"
+"univariate-review>`\\ の手法の一部を使います。必要に応じて、それらの節を参照します。"
 
 #: design-analysis-experiments/design-analysis-experiments.rst
 msgid "Terminology"
