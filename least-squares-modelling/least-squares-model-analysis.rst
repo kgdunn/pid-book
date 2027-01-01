@@ -45,15 +45,11 @@ Using the accompanying figure, we see that geometrically, at any fixed value of 
 
 In the last step the cross term sums to zero, because :math:`\sum_i{(\hat{y}_i e_i)} = 0` and :math:`\sum_i{e_i} = 0` for a least squares model with an intercept.
 
-.. interactive:: variance
-	:ask: RegSS and RSS add up to TSS at only two slopes. Can you find both?
-	:keep:
-
-	.. image:: ../figures/least-squares/ANOVA-graphically.png
-		:width: 900px
-		:align: center
-		:scale: 45
-		:alt: Geometric breakdown of the distance from y to the mean of y into a model component and a residual component
+.. image:: ../figures/least-squares/ANOVA-graphically.png
+	:width: 900px
+	:align: center
+	:scale: 45
+	:alt: Geometric breakdown of the distance from y to the mean of y into a model component and a residual component
 
 The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This is broken down into two components: the sum of squares due to regression, :math:`\sum \left(\hat{y}_i - \overline{y}\right)^2`, called RegSS, and the sum of squares of the residuals (RSS), :math:`\sum e_i^2 = e^T e`.
 

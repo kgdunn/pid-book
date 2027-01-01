@@ -273,20 +273,6 @@ def test_correlation_has_the_data_of_the_static_figure(correlation):
         np.testing.assert_allclose(m["y"], y, atol=6e-4)
 
 
-def test_the_two_parts_of_the_variance_add_up_at_two_slopes_only(tmp_path_factory):
-    slopes = [-0.15, 0, 0.3, 0.5000909090909091, 0.7]
-    code = f"console.log(JSON.stringify({slopes}.map((s) => tool.calculate(s))));"
-    got = run(tmp_path_factory, "variance", code)
-    for slope, m in zip(slopes, got, strict=True):
-        line = Y11.mean() + slope * (X11 - X11.mean())
-        assert m["regss"] == pytest.approx(np.sum((line - Y11.mean()) ** 2), abs=1e-9)
-        assert m["rss"] == pytest.approx(np.sum((Y11 - line) ** 2))
-        assert m["tss"] == pytest.approx(41.27, abs=0.005)
-        assert m["best"] == pytest.approx(np.polyfit(X11, Y11, 1)[0])
-    gaps = [m["regss"] + m["rss"] - m["tss"] for m in got]
-    assert [abs(gap) < 1e-6 for gap in gaps] == [False, True, False, True, False]
-
-
 def test_r_squared_moves_with_the_spread_and_the_standard_error_does_not(tmp_path_factory):
     got = run(
         tmp_path_factory,

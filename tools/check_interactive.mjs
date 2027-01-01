@@ -146,17 +146,6 @@ const TOOLS = {
     }
   },
 
-  async variance(at) {
-    const { page, tool, check } = at, { same, text } = says(at);
-    await tool.locator(".best").click();
-    await page.waitForTimeout(900);
-    same([await text(".both"), await text(".pid-tool__note")], ["41.27", "Slope 0.50: the two parts add up to TSS."], "the least squares line");
-    for (let k = 0; k < 10; k++) await tool.locator("canvas").press("ArrowDown");
-    same([await text(".both"), await text(".pid-tool__note")], ["41.27", "Slope 0.00: the two parts add up to TSS."], "ten steps down");
-    await tool.locator("canvas").press("ArrowDown");
-    check(!(await text(".pid-tool__note")).includes("add up"), "the parts still add up at a slope of -0.05");
-  },
-
   async "r-squared"(at) {
     const { tool, check } = at, { same, read } = says(at);
     await tool.locator("canvas").press("ArrowUp");  // stops the play
