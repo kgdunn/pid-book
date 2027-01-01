@@ -244,18 +244,22 @@ const TOOLS = {
   },
 
   async plane(at) {
-    const { tool, check } = at, { same, text } = says(at), ss = '[data-meter="ss"] output', space = tool.locator("canvas.space");
-    for (const [pair, sum] of [["best", "4.86"], ["A", "163.50"], ["B", "31.50"]]) {
-      await choose(at, `[data-pair=${pair}]`);
-      same(await text(ss), sum, `pair ${pair}`);
+    const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), variance = () => text('[data-meter="variance"] output');
+    for (const [strength, value] of [[0.97, "0.523"], [0.5, "0.039"], [0, "0.029"]]) {
+      await slide(tool, "plane-r", strength);
+      same(await variance(), value, `the variance of b1 at ${strength}`);
+      const [, one, size, s2, ss] = (await text(".sum")).match(/[\d.]+/g).map(Number);  // the square is no digit
+      same(((1 / (one - size ** 2)) * s2 / ss).toFixed(3), value, `its printed sum at ${strength}`);
     }
-    same(await text(".inflation"), "× 17.9", "the book's six rows");
+    check(await moves(page, tool, 1500), "the slider does not set off new experiments");
+    await page.waitForTimeout(8800);
+    check(!(await moves(page, tool, 1500)), "the plane does not come to rest");
+    await tool.locator('[data-times="1"]').click();
+    check(await moves(page, tool, 1000), "no new experiment at the button");
+    await page.waitForTimeout(900);
     const before = await pixels(space);
     await space.press("ArrowLeft");
     check((await pixels(space)) !== before, "the arrow keys do not turn the view");
-    await slide(tool, "plane-r", 0);
-    same(await text(".inflation"), "× 1.0", "no correlation");
-    check(Number(await text(ss)) > 800, `without correlation pair B has a sum of squares of ${await text(ss)}`);
   },
 };
 
@@ -295,9 +299,9 @@ const jobs = found.flatMap((where) => [
     await canvas.press("ArrowUp");
     check(!(await playing()), "goes on after an arrow key");
     await page.waitForTimeout(800);
-    const text = await tool.textContent();
+    const state = async () => (await tool.textContent()) + (await pixels(canvas)), was = await state();  // at rest by now
     await canvas.press("ArrowUp");
-    check((await tool.textContent()) !== text, "the arrow keys change nothing");
+    check((await state()) !== was, "the arrow keys change nothing");
     const light = await pixels(canvas);
     await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
     await page.waitForTimeout(200);

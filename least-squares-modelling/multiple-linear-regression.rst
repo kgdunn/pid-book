@@ -154,6 +154,16 @@ For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship
 
 where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so :math:`r^2_{12}` is its square. What happens as the correlation between the two variables increases?
 
+.. interactive:: plane
+	:ask: What happens to the plane as x₁ and x₂ become more correlated?
+
+	.. figure:: ../figures/least-squares/correlated-predictors.png
+		:width: 800px
+		:align: center
+		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: six points whose settings form almost a line on the floor, and the planes of ten repeated experiments, which tilt in very different ways about that line; below it, the two slopes of 200 experiments, a long narrow cloud from the lower left to the upper right, with the path through the first ten. Right column, for a correlation of 0: the settings are spread over the floor and the ten planes lie close together; below it, the slopes are a small round cloud around the true slopes.
+
+		The same experiment, repeated: each new set of :math:`y` values gives another plane. When :math:`x_1` and :math:`x_2` are strongly correlated the points lie almost on a line, and the plane tumbles about that line. When they are not, the points hold the plane in place.
+
 .. _MLR_joint_confidence_region:
 
 .. index::
@@ -242,16 +252,6 @@ is visible in the standard errors: that of the difference, :math:`b_1 - b_2`, is
 that of either coefficient. To estimate the two coefficients separately, use observations in which the
 variables do not move together, for example from a :ref:`designed experiment
 <SECTION-design-analysis-experiments>`.
-
-.. interactive:: plane
-	:ask: Pair A is inside both separate intervals, and pair B is outside both. Which plane fits the data better?
-
-	.. figure:: ../figures/least-squares/correlated-predictors.png
-		:width: 800px
-		:align: center
-		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: the six points in three dimensions, whose shadow on the floor is almost a line, with the best plane and plane B, which has a very different tilt and passes close to the points too; below it, the joint region, a long narrow ellipse that holds both planes. Right column, for a correlation of 0: the shadow of the points is spread over the floor, and plane B passes far from several points; below it, the joint region, a small circle that holds only the best plane.
-
-		When :math:`x_1` and :math:`x_2` move together, the points lie almost on a line, and a plane that is tilted about that line still passes close to them: the joint region is long. When they do not, the points hold the plane in place, and the region is small.
 
 
 Interpretation of the model coefficients

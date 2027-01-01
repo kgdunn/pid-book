@@ -411,33 +411,34 @@ def test_prediction_agrees_with_statsmodels(tmp_path_factory):
 
 def test_plane_agrees_with_statsmodels_at_every_correlation(tmp_path_factory):
     sm = pytest.importorskip("statsmodels.api")
-    stats = pytest.importorskip("scipy.stats")
     got = run(
         tmp_path_factory,
         "plane",
-        """console.log(JSON.stringify([tool.R, -0.5, 0, 0.9].map((r) => { const m = tool.calculate(r);
-          return { ...m, asked: r, A: m.ss(tool.PAIRS.A), B: m.ss(tool.PAIRS.B) }; })));""",
+        """import * as plot from "./tools/plot.js";
+        const all = Array.from({ length: 4000 }, ((u) => () => tool.errors(u))(plot.seeded(3)));
+        console.log(JSON.stringify({ true: tool.TRUE, s2: tool.S2E, cases: [tool.R, -0.5, 0].map((r) => { const x = tool.settings(r);
+          return { r, x, printed: tool.shown(r), one: tool.experiment(x, all[0]), slopes: all.map((e) => tool.experiment(x, e).slopes) }; }) }));""",
     )
-    book = got[0]
-    np.testing.assert_allclose(np.array(book["x1"]) + 5.5, [1, 3, 4, 7, 9, 9])
-    np.testing.assert_allclose(np.array(book["x2"]) + 5, [9, 9, 6, 3, 1, 2])
-    np.testing.assert_allclose(np.array(book["y"]) + 6.5, [3, 5, 6, 8, 7, 10])
-    for m in got:
-        x = np.column_stack([m["x1"], m["x2"]])
-        assert np.corrcoef(x.T)[0, 1] == pytest.approx(m["asked"], abs=1e-9)
-        fitted = sm.OLS(m["y"], sm.add_constant(x)).fit()
-        np.testing.assert_allclose(m["best"], fitted.params[1:], rtol=1e-9)
-        np.testing.assert_allclose(m["se"], fitted.bse[1:], rtol=1e-9)
-        interval = fitted.conf_int()[1:]
-        np.testing.assert_allclose(m["half"], (interval[:, 1] - interval[:, 0]) / 2, rtol=1e-5)
-        edge = fitted.ssr + 2 * fitted.mse_resid * stats.f.ppf(0.95, 2, 3)
-        assert m["region"] == pytest.approx(edge, rel=1e-5)
-        # Only the correlation changes: the spread of x2, the slopes and the errors stay.
-        assert np.linalg.norm(m["x2"]) == pytest.approx(np.sqrt(62))
-        np.testing.assert_allclose(m["best"], book["best"], rtol=1e-9)
-        assert m["lowest"] == pytest.approx(book["lowest"])
-        ratio = (m["se"][0] / got[2]["se"][0]) ** 2
-        assert m["inflation"] == pytest.approx(ratio)
-    # Pair A is outside the joint region and pair B inside it, as the text says.
-    assert [round(book[pair], 2) for pair in "AB"] == [163.5, 31.5]
-    assert book["B"] < book["region"] < book["A"]
+    rows = np.array([[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2]], dtype=float).T
+    text = sm.OLS([3, 5, 6, 8, 7, 10], sm.add_constant(rows)).fit()
+    np.testing.assert_allclose(got["true"], text.params[1:])
+    assert got["s2"] == pytest.approx(text.mse_resid)
+    np.testing.assert_allclose(
+        np.array(got["cases"][0]["x"]).T, rows - rows.mean(axis=0), atol=1e-9
+    )
+    for case in got["cases"]:
+        x = np.array(case["x"]).T
+        assert np.corrcoef(x.T)[0, 1] == pytest.approx(case["r"], abs=1e-9)
+        np.testing.assert_allclose(
+            np.linalg.norm(x, axis=0) ** 2, [55.5, 62]
+        )  # only the correlation changes
+        fitted = sm.OLS(case["one"]["y"], sm.add_constant(x)).fit()
+        np.testing.assert_allclose(
+            [case["one"]["level"], *case["one"]["slopes"]], fitted.params, atol=1e-9
+        )
+        # The formula of the chapter, in the rounded numbers that the tool prints, and the spread of its experiments.
+        variance = text.mse_resid * np.linalg.inv(x.T @ x)
+        assert case["printed"]["variance"] == pytest.approx(variance[0, 0], rel=0.002)
+        np.testing.assert_allclose(
+            np.cov(np.array(case["slopes"]).T), variance, atol=0.06 * variance[0, 0]
+        )
