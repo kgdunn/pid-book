@@ -87,7 +87,7 @@ Because this is a predominantly electronic book, we resort to many hyperlinks in
 
 The textbook was used in an online course from July to August 2014, `Experimentation for Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was relaunched, and is still active. All videos created for that, as well as videos created for the Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the web version of this book, or if reading it from a PDF, watch for a QR code in the margin with the icon shown in its middle: click on it, or scan it from a printed copy. The code below opens the playlist with all of these videos.
 
-.. image:: video-playlist-qr.*
+.. figure:: video-playlist-qr.*
    :alt: A QR code with a play button in its middle. It opens the YouTube playlist of the videos of this book.
    :target: https://www.youtube.com/playlist?list=PLHUnYbefLmeOPRuT1sukKmRyOVd4WSxJE
    :width: 160px
