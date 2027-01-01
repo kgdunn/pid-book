@@ -1,0 +1,199 @@
+/* Interactive tools in the place of a static figure.
+
+   Markup from my-extensions/interactive.py and _static/js/interactive/. Colours are the
+   theme's --pst-color-* properties with a literal light-mode fallback, for the reason given
+   at the top of code-collapse.css. plot.js reads the short names below from the canvas. */
+
+.pid-interactive {
+	--fg: var(--pst-color-text-base, #222832);
+	--muted: var(--pst-color-text-muted, #48566b);
+	--line: var(--pst-color-border, #d1d5da);
+	--card: var(--pst-color-background, #ffffff);
+	--accent: #0072b2;
+	--accent-soft: #0072b233;
+	--ochre: #d55e00;
+	margin: 1.5rem 0;
+}
+
+html[data-theme="dark"] .pid-interactive {
+	--accent: #56b4e9;
+	--accent-soft: #56b4e933;
+	--ochre: #f08a3c;
+}
+
+/* The tool takes the figure's place on a screen, and never on paper. */
+@media screen {
+	.pid-interactive:not([data-ready]) > .pid-tool,
+	.pid-interactive[data-ready] > :not(.pid-tool) {
+		display: none;
+	}
+}
+
+@media print {
+	.pid-tool {
+		display: none;
+	}
+}
+
+.pid-tool {
+	container-type: inline-size;
+	padding: 1rem;
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+	background: var(--card);
+	font-size: 0.95rem;
+}
+
+.pid-tool p {
+	margin: 0;
+}
+
+.pid-tool .pid-tool__ask {
+	margin-bottom: 0.75rem;
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+
+.pid-tool canvas {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	-webkit-user-select: none;  /* a long press holds the point, and selects no text */
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.pid-tool canvas:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.pid-tool__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.6rem;
+}
+
+.pid-tool button {
+	min-height: 2.5rem;
+	padding: 0.25rem 0.9rem;
+	border: 1px solid var(--accent);
+	border-radius: 0.25rem;
+	background: none;
+	color: var(--accent);
+	font: inherit;
+	cursor: pointer;
+}
+
+.pid-tool button[aria-pressed="true"] {
+	background: var(--accent);
+	color: var(--card);
+}
+
+/* influence.js: one point, three models */
+
+.pid-influence {
+	--leverage: var(--accent);
+	--discrepancy: var(--ochre);
+	--influence: #009e73;
+	display: grid;
+	gap: 1rem 1.5rem;
+}
+
+html[data-theme="dark"] .pid-influence {
+	--influence: #2fc79a;
+}
+
+@container (min-width: 34rem) {
+	.pid-influence {
+		grid-template-columns: 3fr 2fr;
+		align-items: start;
+	}
+}
+
+.pid-influence .pid-influence__key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+	margin-top: 0.4rem;
+	color: var(--muted);
+}
+
+.pid-influence__key > span::before {
+	content: "";
+	display: inline-block;
+	width: 1.9rem;
+	margin-right: 0.45rem;
+	border-top: 2px solid var(--fg);
+	vertical-align: middle;
+}
+
+.pid-influence__key > .without::before {
+	border-top-style: dashed;
+}
+
+.pid-influence__side {
+	display: grid;
+	gap: 0.6rem;
+}
+
+.pid-influence .meter {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: baseline;
+}
+
+.pid-influence .meter.leverage { --own: var(--leverage); }
+.pid-influence .meter.discrepancy { --own: var(--discrepancy); }
+.pid-influence .meter.influence { --own: var(--influence); }
+
+.pid-influence .meter output {
+	font-size: 1.15rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.pid-influence .meter small {
+	grid-column: 1 / -1;
+	color: var(--muted);
+	line-height: 1.35;
+}
+
+.pid-influence .track {
+	position: relative;
+	grid-column: 1 / -1;
+	height: 0.8rem;
+	margin: 0.15rem 0 0.25rem;
+	border-radius: 0.2rem;
+	background: var(--line);
+}
+
+.pid-influence .track i {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: inherit;
+	background: var(--own);
+}
+
+.pid-influence .track u {  /* the cut-off */
+	position: absolute;
+	top: -0.2rem;
+	bottom: -0.2rem;
+	width: 2px;
+	background: var(--fg);
+}
+
+/* Room for the longest sentence, so that the page below does not move as the sentence changes. */
+.pid-influence .pid-influence__note {
+	min-height: 6em;
+	margin-top: 0.25rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.pid-influence .pid-influence__hint {
+	color: var(--muted);
+	font-size: 0.85rem;
+	line-height: 1.45;
+}

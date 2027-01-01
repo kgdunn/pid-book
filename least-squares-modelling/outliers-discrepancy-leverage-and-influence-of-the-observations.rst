@@ -11,11 +11,14 @@ Outliers are in many cases the most interesting data in a data table. They indic
 Background
 ~~~~~~~~~~~~~~
 
-.. image:: ../figures/least-squares/influence-of-outliers.png
-	:width: 900px
-	:scale: 70
-	:align: center
-	:alt: Three least squares models showing a discrepant point, an influential point, and a high-leverage point
+.. interactive:: influence
+	:ask: Where must the square point go to move the line most?
+
+	.. image:: ../figures/least-squares/influence-of-outliers.png
+		:width: 900px
+		:scale: 70
+		:align: center
+		:alt: Three least squares models showing a discrepant point, an influential point, and a high-leverage point
 
 A discrepancy is a data point that is unusual *in the context of the least squares model*, as shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the square point is not unusual. But it is unusual in the context of the least squares model. When that square point is removed, the updated least squares line (dashed line) is obtained. The line changes only slightly when this square point is removed, even though the point is discrepant.
 
