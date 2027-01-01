@@ -1,7 +1,7 @@
 Summary
 ==========
 
-Montgomery and Runger list 5 reasons why monitoring charts are widely used. After this section of the book you should understand the following about the charts and process monitoring:
+Montgomery and Runger (*Applied Statistics and Probability for Engineers*, 7th edition, Wiley, 2018, section 15.2) list 5 reasons why monitoring charts are widely used. After this section of the book you should understand the following about the charts and process monitoring:
 
 	#.	These tools are proven to improve productivity (i.e. to reduce scrap and rework, as described above), and to increase process throughput.
 	#.	They help prevent defective production, by keeping the process in control, consistent with the concept of "doing it right the first time", a mantra that you will increasingly hear in the manufacturing workplace.

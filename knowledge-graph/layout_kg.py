@@ -30,6 +30,7 @@ NAMES = {
     "omars_design": ("DSD and OMARS", "Definitive screening and OMARS designs"),
     "statistical_significance": ("Significance tests", "Comparing two groups: significance, intervals and power"),
     "coefficient": ("Coefficients", "Coefficients, standard errors and Lenth's method"),
+    "least_squares_model": ("Fitting the model", "Fitting a least squares model to the runs, with runs that are missing"),
     "factor": ("Factors and coding", "Factors, levels and coding, with categorical factors"),
     "quadratic_model": ("Second-order models", "Second-order models, steepest ascent and the stationary point"),
     "ccd": ("Composite designs", "Central composite and Box-Behnken designs"),

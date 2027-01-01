@@ -111,8 +111,7 @@ Thanks also to instructors at other universities who have used these notes and s
 	*	**commercialize** - you *are allowed* to create commercial applications based on this work.
 	*	**attribute** - but you must attribute the work, name the license, and say if you changed the material. Attribute it as follows:
 
-		*	*Using selected portions*: "Portions of this work are the copyright of Kevin Dunn."
-		*	*Or if used in its entirety*: "This work is the copyright of Kevin Dunn."
+		Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. https://doi.org/10.5281/zenodo.20284934
 
 	OMARS® is a registered trademark of KU Leuven Research & Development. The book uses the name
 	only for the class of designs defined by Núñez Ares and Goos (2020), and is not affiliated with,

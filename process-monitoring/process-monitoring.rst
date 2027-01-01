@@ -79,7 +79,7 @@ References and readings
 
 #.	**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005, Chapter 14.
 
-#.	**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*.
+#.	**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, 2018, chapter 15.
 
 #.	Hunter, J.S. "`The Exponentially Weighted Moving Average <https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`_", *Journal of Quality Technology*, **18** (4) p 203 - 210, 1986.
 
