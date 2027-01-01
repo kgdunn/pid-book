@@ -43,9 +43,9 @@ const arrive = async ({ page, box }) => {
   await box.scrollIntoViewIfNeeded();
   await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
 };
-const moves = async (page, tool, ms) => {  // does anything change by itself in that time?
-  const was = await tool.textContent();
-  return page.waitForFunction(([t, w]) => t.textContent !== w, [await tool.elementHandle(), was], { timeout: ms }).then(() => true, () => false);
+const words = (tool) => tool.evaluate((t) => t.textContent.replace(/[▶❚]/g, ""));  // all but the sign on the play button
+const moves = async (page, tool, ms, was = null) => {  // does anything change by itself in that time?
+  return page.waitForFunction(([t, w]) => t.textContent.replace(/[▶❚]/g, "") !== w, [await tool.elementHandle(), was ?? (await words(tool))], { timeout: ms }).then(() => true, () => false);
 };
 /** A finger on the page: down at the first place, along the others, and up. */
 async function swipe(page, places) {
@@ -361,8 +361,9 @@ const jobs = found.flatMap((where) => [
     await canvas.tap({ position: { x: 60, y: 60 } });
     await page.waitForTimeout(800);  // a tap may move something there first
     check(!(await playing()) && !(await moves(page, tool, 3000)), "goes on after a touch");
+    const rested = await words(tool);  // before the button: a play can rest again soon after it begins
     await button.click();
-    check((await playing()) && (await moves(page, tool, 2000)), "does not play again at once at its button");
+    check((await playing()) && (await moves(page, tool, 2000, rested)), "does not play again at once at its button");
     await canvas.click({ position: { x: 60, y: 60 } });
     check(!(await playing()), "goes on after a click");
     await button.click();
