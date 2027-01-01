@@ -179,11 +179,16 @@ So returning back to our example of the gas cylinder, the correlation between te
 
 Note that correlation is the same whether we measure temperature in Celsius or Kelvin. Study the plots here to get a feeling for the correlation value and its interpretation:
 
-.. image:: ../figures/least-squares/correlation-calculation.png
-	:width: 900px
-	:align: center
-	:scale: 65
-	:alt: Example scatter plots with their correlation values
+The rectangles show what makes these values differ. The correlation is the blue area minus the orange area, as in the covariance, divided by :math:`\sqrt{\sum{(x - \overline{x})^2}\,\sum{(y - \overline{y})^2}}`. That divisor is the largest area possible with this spread in :math:`x` and in :math:`y`: the area when all points lie on a straight line. So :math:`r(x,y)` is a fraction, without units. It is close to zero when the blue and the orange areas balance, and that can happen in a clear pattern too, as in the curve.
+
+.. interactive:: correlation
+	:ask: Can you halve the third plot's correlation of 0.52 by moving only one point?
+
+	.. image:: ../figures/least-squares/correlation-calculation.png
+		:width: 900px
+		:align: center
+		:scale: 65
+		:alt: Four scatter plots with their correlation values: -0.912, -0.144, 0.523 and -0.050, the last one a curve. A rectangle joins each point to the mean point, blue where it adds to the correlation and orange where it subtracts. The first plot is almost all orange and the third mostly blue; in the second and the fourth the two colours balance.
 
 
 .. _LS_scatterplot_matrix:
