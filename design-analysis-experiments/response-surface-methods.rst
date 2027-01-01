@@ -190,7 +190,7 @@ So we run the next experiment at these conditions. The daily profit is :math:`y_
 
 The path of steepest ascent is steepest only in the coded units chosen, and different factor
 ranges give a different path. In real units, a planar surface rises by :math:`g_T` per kelvin and
-:math:`g_S` per g/L. A half-range of :math:`h_T` then gives the coded coefficient
+:math:`g_S` per g/L. A half-range of :math:`h_T = \Delta_T/2` then gives the coded coefficient
 :math:`b_T = g_T h_T`, and similarly :math:`b_S = g_S h_S`. Moving :math:`\Delta x_S / \Delta x_T =
 b_S / b_T` in coded units is a real move of
 
@@ -384,8 +384,10 @@ alone. For a model with :math:`p` terms fitted to :math:`n` runs, the variance o
 averaged over the runs is :math:`p\sigma^2/n`, whatever the design, because the variance at run
 :math:`i` is :math:`h_i \sigma^2` and the :doc:`leverages
 <../least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations>`
-:math:`h_i` sum to :math:`p`. The check due to Box and Wetz compares the change in :math:`\hat{y}`
-over the region with the square root of this average. The bioreactor has no replicated runs, so
+:math:`h_i` sum to :math:`p`. The check due to Box and Wetz (Technical Report 9, Statistics Department,
+University of Wisconsin, 1973) compares the change in :math:`\hat{y}` over the region with the square
+root of this average. A ratio above 4 is the usual requirement (Draper and Smith, *Applied Regression
+Analysis*, 3rd edition, Wiley, 1998, chapter 11). The bioreactor has no replicated runs, so
 :math:`s`, the square root of the residual mean square of the quadratic fit, takes the place of
 :math:`\sigma`.
 
@@ -529,7 +531,9 @@ away from the runs. For a first-order model that path is the path of steepest as
 The axial runs of a composite design are often made days after the factorial, so the two sets of
 runs form two :ref:`blocks <DOE_blocking_section>`, and the axial distance decides whether a shift between
 them biases the quadratic coefficients. The block effect is orthogonal to every term of the
-quadratic model when
+quadratic model (Box and Hunter, "`Multi-factor experimental designs for exploring response surfaces
+<https://doi.org/10.1214/aoms/1177707047>`_", *The Annals of Mathematical Statistics*, **28** (1),
+195-241, 1957) when
 
 .. math::
 

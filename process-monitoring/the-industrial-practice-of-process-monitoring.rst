@@ -79,7 +79,7 @@ The computer screenshot shows the monitoring system, called Caster SOS (Stable O
 	:scale: 70
 	:alt: Screenshot of the Caster SOS operator screen: two stability-index charts with warning and action limits above a display of the mould level and a grid of numbered readings
 
-The economics of monitoring charts cannot be overstated. The ArcelorMittal example above was introduced around 1997. The calculations required by this system are complex - however the computer system performs them in near real-time, allowing the operators to take corrective action within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with permission of Dr. John MacGregor*).
+A monitoring system can have a large economic value. The ArcelorMittal example above was introduced around 1997. The calculations required by this system are complex - however the computer system performs them in near real-time, allowing the operators to take corrective action within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with permission of Dr. John MacGregor*).
 
 .. image:: ../figures/examples/Dofasco/breakouts-dofasco-economics.png
 	:width: 750px
