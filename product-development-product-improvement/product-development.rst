@@ -279,9 +279,34 @@ How the four tables fit together
 
 	*	:math:`\mathbf{F}`, :math:`\mathbf{Z}` and :math:`\mathbf{Y}` share rows. Row :math:`i` of each describes the same experiment. :math:`\mathbf{F}` and :math:`\mathbf{Z}` are the predictor blocks, and :math:`\mathbf{Y}` the response, of a :ref:`PLS <SECTION_PLS>` model; because the three share rows, :math:`\mathbf{F}` and :math:`\mathbf{Z}` can be used side by side as two blocks of a multiblock PLS. Standard :ref:`preprocessing <LVM_preprocessing>` (mean-centring, scaling, optional block scaling) applies before the model is built.
 
-	*	The forward model :math:`(\mathbf{F}, \mathbf{Z}) \rightarrow \mathbf{Y}` is augmented by the property information in :math:`\mathbf{D}`, so that the model is expressed in terms of *what the materials do* (their physical and chemical properties), not just *which materials were chosen*. This is what allows the model to generalize to new ingredients: the inductive property asked for in :ref:`an ideal framework <APPS_ideal_framework>`.
+	*	The forward model :math:`(\mathbf{F}, \mathbf{Z}) \rightarrow \mathbf{Y}` is augmented by the property information in :math:`\mathbf{D}`, in one of :ref:`two ways <APPS_properties_enter_model>`, so that the model is expressed in terms of *what the materials do* (their physical and chemical properties), not just *which materials were chosen*. This is what allows the model to generalize to new ingredients: the inductive property asked for in :ref:`an ideal framework <APPS_ideal_framework>`.
 
 	*	Inversion of this model is generally underdetermined: there are typically more inputs than outputs, so a target :math:`\mathbf{y}_\text{new}` corresponds to a *region* of feasible :math:`(\mathbf{f}_\text{new}, \mathbf{z}_\text{new})` rather than a single point. In a latent variable model with :math:`A` components, the set of solutions has dimension :math:`A` minus the rank of the response, provided the target is attainable; the :ref:`PLS inversion example <LVM-PLS-model-inversion>` works one such null space. The sum-to-one constraint on the recipe and the bounds on each variable then cut that set down, and the directions that remain are the operating window asked for in :ref:`an ideal framework <APPS_ideal_framework>`.
+
+.. _APPS_properties_enter_model:
+
+How the ingredient properties enter the model
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+There are two ways to use :math:`\mathbf{D}`, and they differ in what they assume about blending.
+
+*	**Calculate the properties of each blend.** The product :math:`\mathbf{F}\mathbf{D}^T` has one
+	row per experiment and one column per property. Each entry is the average of the ingredients'
+	values, weighted by their mass fractions. This block then joins :math:`\mathbf{Z}` as a predictor
+	in a PLS model, as in Muteki, MacGregor and Ueda (2007). It assumes that the property blends
+	linearly. A content per unit mass, such as fat or protein, does; viscosity and melting point in
+	general do not. For those, measure the blend, or use a mixing rule that you have checked. The
+	calculation also needs a value of the property for every ingredient in the recipe.
+
+*	**Keep the properties as a block of their own.** An L-shaped PLS model relates
+	:math:`\mathbf{D}` to :math:`\mathbf{Y}` through the recipes in :math:`\mathbf{F}`, and a
+	T-shaped one adds the process conditions in :math:`\mathbf{Z}` (García-Muñoz, 2014). No blend
+	property is calculated, so missing values in :math:`\mathbf{D}` can stay missing. The model is
+	still linear in the mass fractions. The ``TPLS`` class of ``process-improve`` fits the T-shaped
+	model.
+
+The first way extends directly to a new ingredient: add its column of properties to
+:math:`\mathbf{D}`, and calculate the blend properties of any recipe that contains it.
 
 .. _APPS_optimizing_new_product:
 

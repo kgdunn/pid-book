@@ -432,7 +432,7 @@ Exercises
 	Your group is developing a new product, but have been struggling to get the product's stability, measured in days, to the level required. You are aiming for a stability value of 50 days or more. Four factors have been considered:
 
 	*	**A** = monomer concentration:	30% or 50%
-	*	**B** = acid concentration: low or high
+	*	**B** = acid concentration: 4% or 8%
 	*	**C** = catalyst level:	2% or 3%
 	*	**D** = temperature: 393K or 423K
 
@@ -464,6 +464,49 @@ Exercises
 
 	Where would you run the next experiment to get the stability to 50 days or more?
 
+.. admonition:: Solution
+
+	The eight runs are a half fraction with **D** = **ABC**. Each main effect is therefore confounded
+	with a three-factor interaction, and the two-factor interactions are confounded in pairs.
+
+	.. code-block:: python
+
+		import numpy as np
+
+		A = np.array([-1, 1] * 4)
+		B = np.array([-1, -1, 1, 1] * 2)
+		C = np.array([-1] * 4 + [1] * 4)
+		D = A * B * C
+		stability = np.array([40, 27, 35, 21, 39, 27, 27, 20])
+
+		X = np.column_stack([np.ones(8), A, B, C, D, A * B, A * C, A * D])
+		b = np.linalg.solve(X.T @ X, X.T @ stability)
+		print(b.round(2).tolist())          # intercept, A, B, C, D, AB, AC, AD
+		# [29.5, -5.75, -3.75, -1.25, 0.75, 0.5, 1.0, -1.0]
+
+		# The path of steepest ascent, in steps of one coded unit of A
+		centre = np.array([40, 6, 2.5, 408])
+		half_range = np.array([10, 2, 0.5, 15])
+		direction = b[1:5] / abs(b[1])
+		for step in (1, 1.5, 2, 2.4):
+		    setting = centre + half_range * step * direction
+		    predicted = b[0] + b[1:5] @ (step * direction)
+		    print(step, setting.round(1).tolist(), f"{predicted:.1f}")
+		# 1 [30.0, 4.7, 2.4, 410.0] 38.1
+		# 1.5 [25.0, 4.0, 2.3, 410.9] 42.3
+		# 2 [20.0, 3.4, 2.3, 411.9] 46.6
+		# 2.4 [16.0, 2.9, 2.2, 412.7] 50.1
+
+	The monomer and the acid concentration have the largest effects, and both are negative. The
+	:ref:`path of steepest ascent <DOE-RSM-coding-and-path>` lowers them together, lowers the catalyst
+	a little, and hardly changes the temperature.
+
+	The model reaches 50 days at 2.4 coded units from the centre, well outside the region of the eight
+	runs, so that prediction is an extrapolation. Run the next experiment part of the way there, for
+	example at 25% monomer, 4.0% acid, 2.3% catalyst and 411 K, where the model predicts 42 days. If
+	the result agrees, take the next step along the path. If it is clearly lower, the surface is
+	curved, and a new set of runs around the best point shows in which direction to continue.
+
 .. _DOE-exercise-central-composite:
 
 .. admonition:: Question
@@ -493,6 +536,95 @@ Exercises
 	create the grid of points for a surface plot. The code in the solution to the
 	:ref:`chemical reaction exercise <DOE-exercise-chemical-reaction>` shows how to draw the contours
 	of a fitted model.
+
+.. admonition:: Solution
+
+	The model is :math:`y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2`.
+
+	.. code-block:: python
+
+		import numpy as np
+		import plotly.graph_objects as go
+		from process_improve.experiments import optimize_responses
+
+		# The corners, the four runs at the centre, then the axial runs
+		s = np.sqrt(2)
+		A = np.array([-1, 1, -1, 1, 0, 0, 0, 0, 0, s, 0, -s])
+		B = np.array([-1, -1, 1, 1, 0, 0, 0, 0, -s, 0, s, 0])
+		y = np.array([234, 252, 273, 231, 261, 258, 267, 258, 243, 243, 240, 249])
+
+		X = np.column_stack([np.ones(12), A, B, A * B, A**2, B**2])
+		print(X.round(2))
+		# [[ 1.   -1.   -1.    1.    1.    1.  ]
+		#  [ 1.    1.   -1.   -1.    1.    1.  ]
+		#  [ 1.   -1.    1.   -1.    1.    1.  ]
+		#  [ 1.    1.    1.    1.    1.    1.  ]
+		#  [ 1.    0.    0.    0.    0.    0.  ]
+		#  [ 1.    0.    0.    0.    0.    0.  ]
+		#  [ 1.    0.    0.    0.    0.    0.  ]
+		#  [ 1.    0.    0.    0.    0.    0.  ]
+		#  [ 1.    0.   -1.41 -0.    0.    2.  ]
+		#  [ 1.    1.41  0.    0.    2.    0.  ]
+		#  [ 1.    0.    1.41  0.    0.    2.  ]
+		#  [ 1.   -1.41  0.   -0.    2.    0.  ]]
+		b = np.linalg.solve(X.T @ X, X.T @ y)
+		print(b.round(2).tolist())          # intercept, A, B, AB, AA, BB
+		# [261.0, -4.06, 1.72, -15.0, -6.56, -8.81]
+		residual_sd = np.sqrt(np.sum((y - X @ b) ** 2) / (12 - 6))
+		print(f"{residual_sd:.1f}")
+		# 5.4
+
+		# The shape of the surface
+		names = ["Intercept", "A", "B", "A:B", "I(A ** 2)", "I(B ** 2)"]
+		terms = [{"term": t, "coefficient": float(v)} for t, v in zip(names, b)]
+		shape = optimize_responses(
+		    [{"response_name": "y", "coefficients": terms, "factor_names": ["A", "B"]}],
+		    method="canonical_analysis",
+		)
+		canonical = shape["canonical_analysis"]
+		print([round(v, 2) for v in canonical["eigenvalues"]])
+		# [-15.27, -0.1]
+		print({k: round(v, 1) for k, v in shape["stationary_point"]["stationary_point_coded"].items()})
+		# {'A': -15.4, 'B': 13.2}
+
+		# Steps along the ridge, in coded units from the centre
+		ridge = np.array(canonical["eigenvectors"][1])
+		for step in (1, 2, 3):
+		    a, t = step * ridge
+		    predicted = b @ [1, a, t, a * t, a**2, t**2]
+		    print(f"{step}: A {a:.2f}, B {t:.2f}, or {270 + 70 * a:.0f} rpm "
+		          f"and {35 + 5 * t:.0f} minutes: {predicted:.0f}")
+		# 1: A -0.76, B 0.65, or 217 rpm and 38 minutes: 265
+		# 2: A -1.52, B 1.31, or 164 rpm and 42 minutes: 269
+		# 3: A -2.27, B 1.96, or 111 rpm and 45 minutes: 273
+
+		# The surface over a range wider than that of the runs
+		grid = np.linspace(-3, 3, 61)
+		gA, gB = np.meshgrid(grid, grid)
+		surface = (b[0] + b[1] * gA + b[2] * gB + b[3] * gA * gB
+		           + b[4] * gA**2 + b[5] * gB**2)
+		fig = go.Figure(go.Contour(x=grid, y=grid, z=surface, contours_coloring="lines",
+		                           contours_showlabels=True, showscale=False))
+		fig.add_scatter(x=A, y=B, mode="markers", marker_color="black", name="runs")
+		fig.add_scatter(x=[0, 3 * ridge[0]], y=[0, 3 * ridge[1]], name="along the ridge")
+		fig.update_layout(xaxis_title_text="A, stirrer speed [coded]",
+		                  yaxis_title_text="B, stirring time [coded]")
+		fig.show()
+
+	.. image:: ../figures/doe/central-composite-question-solution.png
+		:align: center
+		:width: 560px
+		:alt: A contour plot of the fitted response over A, stirrer speed, and B, stirring time, both from minus 3 to plus 3 in coded units. The contours are long and narrow, and run from the lower right to the upper left. The twelve runs are marked around the centre. An arrow from the centre runs along the ridge to the upper left, to A at minus 2.3 and B at plus 2.0, and the predicted response rises slowly along it, from 261 to 273.
+
+	The surface is a :ref:`rising ridge <DOE-RSM-canonical-analysis>`: one eigenvalue is close to zero,
+	and the stationary point is far outside the region of the runs. There is no best setting to read
+	off. Instead, move along the ridge: lower the stirrer speed and lengthen the stirring time
+	*together*. Changing either one alone by a coded unit leaves the ridge, and the model then predicts a
+	lower response than at the centre.
+
+	A next run two coded units along the ridge is at 164 rpm and 42 minutes. The predicted gain over
+	the centre is 8 units, against a residual standard deviation of 5.4, so replicate that run before
+	you conclude that the move helped.
 
 
 .. admonition:: Question
