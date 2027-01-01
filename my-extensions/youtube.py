@@ -24,6 +24,20 @@ def css(d):
     return "; ".join(sorted("{}: {}".format(*kv) for kv in d.items()))
 
 
+def video_id(url):
+    """Return the id of the video in a "https://www.youtube.com/watch?v=..." address."""
+    match = re.search(r"[?&]v=([\w-]{11})(?![\w-])", url)
+    if not match:
+        raise ValueError(f"no YouTube video id in {url!r}")
+    return match[1]
+
+
+def embed_url(url):
+    """Return the address of the player of a video, in its playlist when the address names one."""
+    playlist = "&".join(re.findall(r"(?:list|index)=[\w-]+", url))
+    return f"https://www.youtube.com/embed/{video_id(url)}" + (f"?{playlist}" if playlist else "")
+
+
 class youtube(nodes.General, nodes.Element):
     pass
 
@@ -33,14 +47,41 @@ def visit_youtube_node_text(self, node):
     self.states[-1].append((-1, text_to_add))
 
 
+# The video in the PDF's margin: a QR code to scan from paper, with a play button in its middle, and a
+# caption. #1 is the video's id, and #2 the address that the link around both opens.
+# Level Q restores up to a quarter of the code, and the button's white ring covers about 9% of it. Scan
+# the codes again after changing either. The code holds the short address, without the playlist, because
+# a longer one makes it denser.
+# It is placed from the edge of the page, so a video in an indented box or list is in the margin too.
+# #3 is the number of videos right before it, and moves it below theirs instead of on top of them.
+LATEX_MACROS = r"""
+\newsavebox{\pidvideobox}
+\newcommand{\pidvideo}[3]{%
+  \sbox{\pidvideobox}{\parbox[t]{16mm}{\vspace{0pt}\raggedright\href{#2}{%
+    \begin{tikzpicture}[x=15mm,y=15mm]
+      \node[inner sep=0pt] {\color{accent}\qrcode[height=15mm,level=Q,nolink]{https://youtu.be/#1}};
+      \fill[white] (0,0) circle (.165);
+      \fill[accent] (0,0) circle (.13);
+      \fill[white] (-.04,-.065) -- (-.04,.065) -- (.075,0) -- cycle;
+    \end{tikzpicture}\\[0.6ex]
+    {\footnotesize\color{accent}Watch the video}}}}%
+  \begin{textblock*}{0mm}(0mm,-1cm)
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north west,inner sep=0pt] at ([xshift=13mm]current page.west |- 0,{-#3*30mm}) {\usebox{\pidvideobox}};
+    \end{tikzpicture}%
+  \end{textblock*}}
+"""
+
+
 def visit_youtube_node_latex(self, node):
-    url = node["id"]  # "https://www.youtube.com/embed/%s" %
-    text = f"""
-    \\begin{{textblock*}}{{15mm}}(-1.75cm,-1cm)
-    \n\\href{{{url}}}{{\\scalebox{{0.025}}{{\\includegraphics{{1024px-High-contrast-camera-video.png}}}}\n {{\\footnotesize Video for this section}}}}\n
-    \\end{{textblock*}}
-    """
-    self.body.append(text)
+    url = node["id"]
+    before = 0
+    for sibling in reversed(node.parent[: node.parent.index(node)]):
+        if isinstance(sibling, youtube):
+            before += 1
+        elif not isinstance(sibling, (nodes.comment, nodes.target)):
+            break
+    self.body.append(f"\n\n\\pidvideo{{{video_id(url)}}}{{{url}}}{{{before}}}\n\n")
 
 
 def visit_youtube_node_html(self, node):
@@ -68,7 +109,7 @@ def visit_youtube_node_html(self, node):
             "border": "0",
         }
         attrs = {
-            "src": "https://www.youtube.com/embed/{}".format(node["id"]),
+            "src": embed_url(node["id"]),
             "style": css(style),
         }
         self.body.append(self.starttag(youtube(), "iframe", **attrs))
@@ -87,7 +128,7 @@ def visit_youtube_node_html(self, node):
             "border": "0",
         }
         attrs = {
-            "src": "https://www.youtube.com/embed/{}".format(node["id"]),
+            "src": embed_url(node["id"]),
             "style": css(style),
         }
         # A browser does not parse what is written inside an iframe, where starttag would put every label but the
@@ -126,6 +167,10 @@ class YouTube(Directive):
         return [youtube(id=self.arguments[0], aspect=aspect, width=width, height=height)]
 
 
+def add_latex_macros(app, config):
+    config.latex_elements["preamble"] = config.latex_elements.get("preamble", "") + LATEX_MACROS
+
+
 def setup(app):
     app.add_node(
         youtube,
@@ -134,5 +179,8 @@ def setup(app):
         latex=(visit_youtube_node_latex, depart_youtube_node),
     )
     app.add_directive("youtube", YouTube)
+    app.add_latex_package("tikz")
+    app.add_latex_package("qrcode")
+    app.connect("config-inited", add_latex_macros)
 
     return {"parallel_read_safe": True}
