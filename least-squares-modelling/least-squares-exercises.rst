@@ -1263,10 +1263,16 @@ Exercises
 		             facet_col="variable", facet_col_wrap=5
 		             ).update_xaxes(matches=None).show()
 
-		# Two bimodal variables, in time order, and their
-		# medians in two periods (hours, from the start)
+		# Two bimodal variables and two that are roughly normal,
+		# in time order, with the histogram on the same y axis
 		heaters = ["Lower-HeatT-3", "Upper-HeatT-3"]
-		px.line(digester[heaters]).show()
+		for name in heaters + ["WeakLiquorF", "ChipMoisture-4"]:
+		    fig = px.scatter(digester, y=name, marginal_y="histogram",
+		                     labels={"index": "Hours from the start"})
+		    fig.update_traces(mode="lines", selector={"type": "scatter"})
+		    fig.show()
+
+		# The medians of the two bimodal variables in two periods
 		print(digester.loc[40:180, heaters].median().tolist())
 		# [321.387, 296.514]
 		print(digester.loc[210:, heaters].median().tolist())
@@ -1306,6 +1312,11 @@ Exercises
 		from pandas.plotting import scatter_matrix
 		scatter_matrix(subset, alpha=0.4,
 		               figsize=(12, 12), diagonal="kde")
+
+	.. image:: ../figures/least-squares/kamyr-digester-time-and-histogram.png
+		:align: center
+		:width: 700px
+		:alt: Four rows, one per variable. Each row has the variable in time order over 301 hours, and at its right end a histogram on its side, on the same vertical axis. The lower and the upper heating temperature are high for about 30 hours, low until about hour 185, and high again until the end, and their histograms have two separate peaks at those two levels. The weak liquor flow and the chip moisture vary around one level, and their histograms have one broad peak.
 
 	For part 1, ``Lower-HeatT-3`` and ``Upper-HeatT-3`` each have two clear peaks, while
 	``WeakLiquorF`` and ``ChipMoisture-4`` are roughly normal.
