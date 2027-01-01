@@ -1,0 +1,132 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Half fractions"
+msgstr "절반 부분 설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"A half fraction has :math:`\\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the runs do we omit?"
+" Let's use an example of a :math:`2^3` full factorial which has 8 experiments. The half-fraction "
+"would have 4 runs. Since 4 runs can be represented by a :math:`2^2` factorial, we start by writing"
+" down the usual :math:`2^2` factorial for any 2 factors (we will use **A** and **B** in this "
+"example, but you can use any 2 factors). Now create the :math:`3^\\text{rd}` factor as the product"
+" of the first two, **C** = **AB**."
+msgstr ""
+"절반 부분 설계의 실험은 :math:`\\frac{1}{2}2^k = 2^{k-1}`\\ 개입니다. 그런데 어느 쪽 절반의 실험을 생략해야 할까요? 실험이 8개인 "
+":math:`2^3` 완전 요인 설계를 예로 들어 봅시다. 절반 부분 설계의 실험은 4개입니다. 4개의 실험은 :math:`2^2` 요인 설계로 나타낼 수 있으므로, 먼저 "
+"임의의 2개 요인에 대해 일반적인 :math:`2^2` 요인 설계를 적습니다(이 예에서는 **A**\\ 와 **B**\\ 를 사용하지만 어떤 2개 요인이든 사용할 수 "
+"있습니다). 이제 처음 두 요인의 곱 **C** = **AB**\\ 로 세 번째(:math:`3^\\text{rd}`) 요인을 만듭니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments"
+" as shown by the open points in the figure. The experiments given by the solid points are not run."
+msgstr "이것이 요인이 3개인 절반 부분 설계이며, 그림에서 속이 빈 점으로 표시한 4개의 실험만 필요합니다. 속이 찬 점으로 표시한 실험은 수행하지 않습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Cube showing the four runs of a half-fraction in three factors"
+msgstr "요인이 세 개인 절반 부분 설계의 네 실험을 보여 주는 정육면체"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"What have we lost by running only half of the full factorial? Let's write out the full design and "
+"matrix of all interactions, then construct the :math:`\\mathbf{X}` matrix for the least squares "
+"model."
+msgstr ""
+"완전 요인 설계의 절반만 실험하면 무엇을 잃을까요? 전체 설계와 모든 교호작용의 행렬을 적은 다음, 최소제곱 모형의 행렬 :math:`\\mathbf{X}`\\ 를 만들어 "
+"봅시다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Intercept"
+msgstr "절편"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Before even constructing the :math:`\\mathbf{X}`-matrix, you can see that **A=BC**, and that "
+"**B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**."
+msgstr ""
+"행렬 :math:`\\mathbf{X}`\\ 를 만들기도 전에 **A=BC**, **B=AC**, **C=AB**\\ 이고(이 마지막 관계는 의도한 것입니다) 절편은 "
+"**I=ABC**\\ 임을 알 수 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "The least squares model would be:"
+msgstr "최소제곱 모형은 다음과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"The :math:`\\mathbf{X}` matrix is not :ref:`orthogonal <DOE_orthogonality>` anymore, because one "
+"or more columns are exactly identical to another column, also known as :index:`collinearity`. "
+"Notice that 4 of the columns are the same as the other 4: we have perfect collinearity between 4 "
+"pairs of columns. Also note this system is underdetermined as there are more unknowns than "
+"equations."
+msgstr ""
+"하나 이상의 열이 다른 열과 완전히 똑같으므로 행렬 :math:`\\mathbf{X}`\\ 는 더 이상 :ref:`직교 <DOE_orthogonality>`\\ 하지 않습니다."
+" 열이 이렇게 똑같은 것을 :index:`공선성 <collinearity>`\\ 이라고도 합니다. 열 가운데 4개가 나머지 4개와 같다는 점에 주목하십시오. 4쌍의 열 사이에 "
+"완전한 공선성이 있습니다. 또한 미지수가 방정식보다 많으므로 이 시스템은 과소결정 시스템입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"For these reasons the least squares model cannot be solved by inverting the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix. Prove it to yourself by using this code:"
+msgstr "이러한 이유로 :math:`\\mathbf{X}^T\\mathbf{X}` 행렬의 역행렬을 구하여 최소제곱 모형을 풀 수 없습니다. 다음 코드로 직접 확인해 보십시오."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"To resolve this problem we can reformulate the model to obtain independent columns, grouping "
+"together the columns which are identical. There are now 4 equations and 4 unknowns:"
+msgstr "이 문제를 해결하려면 똑같은 열을 하나로 묶어 열들이 독립이 되도록 모형을 다시 쓰면 됩니다. 이제 방정식은 4개이고 미지수도 4개입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Writing it this way clearly shows how the main effects and two-factor interactions are "
+"*confounded*."
+msgstr "이렇게 쓰면 주효과와 두 요인 교호작용이 어떻게 **교락**\\ 되는지 분명하게 볼 수 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC** : this implies the fitted "
+"coefficient :math:`\\widehat{\\beta}_A` estimates the sum of the **A** main effect and the **BC** "
+"interaction"
+msgstr ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC**: 적합된 계수 "
+":math:`\\widehat{\\beta}_A`\\ 는 **A** 주효과와 **BC** 교호작용의 합을 추정한다는 뜻입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"It means we cannot separate, for example, the effect of the **BC** interaction from the main "
+"effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the "
+"other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor "
+"interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with "
+"**AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the "
+"3-factor interaction **ABC**."
+msgstr ""
+"이는 예를 들어 **BC** 교호작용의 효과를 **A**\\ 의 주효과와 분리할 수 없다는 뜻입니다. 최소제곱 계수는 이 두 효과의 합입니다. 다른 쌍도 마찬가지입니다. 그래서"
+" 요인 **A**\\ 가 두 요인 교호작용 **BC**\\ 와 :index:`교락 <confounded>`\\ 되어 있다고 말합니다. 요인 **B**\\ 는 **AC**\\ "
+"와, 요인 **C**\\ 는 **AB**\\ 와 교락되어 있습니다. 절편도 순수한 절편의 추정치가 아니며, 3요인 교호작용 **ABC**\\ 와 교락되어 있습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is "
+"paid by the price of confounding within the factors we estimate."
+msgstr "이것이 절반 부분 설계를 수행하여 잃은 것입니다. 실험을 더 적게 하는 이점의 대가는 추정하는 요인들 사이의 교락입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for "
+"**BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these "
+"aliased effects."
+msgstr ""
+"이 별칭 효과들은 서로 분리할 수 없으므로, **A**\\ 를 **BC**\\ 의 :index:`별칭 <pair: aliasing; experiments>`\\ 이라고 "
+"부릅니다. 마찬가지로 **B**\\ 는 **AC**\\ 의 별칭이며, 나머지도 같습니다."
