@@ -53,9 +53,10 @@ def visit_youtube_node_text(self, node):
 # the codes again after changing either. The code holds the short address, without the playlist, because
 # a longer one makes it denser.
 # It is placed from the edge of the page, so a video in an indented box or list is in the margin too.
+# #3 is the number of videos right before it, and moves it below theirs instead of on top of them.
 LATEX_MACROS = r"""
 \newsavebox{\pidvideobox}
-\newcommand{\pidvideo}[2]{%
+\newcommand{\pidvideo}[3]{%
   \sbox{\pidvideobox}{\parbox[t]{16mm}{\vspace{0pt}\raggedright\href{#2}{%
     \begin{tikzpicture}[x=15mm,y=15mm]
       \node[inner sep=0pt] {\color{accent}\qrcode[height=15mm,level=Q,nolink]{https://youtu.be/#1}};
@@ -66,7 +67,7 @@ LATEX_MACROS = r"""
     {\footnotesize\color{accent}Watch the video}}}}%
   \begin{textblock*}{0mm}(0mm,-1cm)
     \begin{tikzpicture}[remember picture,overlay]
-      \node[anchor=north west,inner sep=0pt] at ([xshift=13mm]current page.west |- 0,0) {\usebox{\pidvideobox}};
+      \node[anchor=north west,inner sep=0pt] at ([xshift=13mm]current page.west |- 0,{-#3*26mm}) {\usebox{\pidvideobox}};
     \end{tikzpicture}%
   \end{textblock*}}
 """
@@ -74,7 +75,13 @@ LATEX_MACROS = r"""
 
 def visit_youtube_node_latex(self, node):
     url = node["id"]
-    self.body.append(f"\n\n\\pidvideo{{{video_id(url)}}}{{{url}}}\n\n")
+    before = 0
+    for sibling in reversed(node.parent[: node.parent.index(node)]):
+        if isinstance(sibling, youtube):
+            before += 1
+        elif not isinstance(sibling, (nodes.comment, nodes.target)):
+            break
+    self.body.append(f"\n\n\\pidvideo{{{video_id(url)}}}{{{url}}}{{{before}}}\n\n")
 
 
 def visit_youtube_node_html(self, node):
