@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Highly fractionated designs: beyond half-fractions"
+msgstr "高度部分析因设计：超越半分式"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of "
+"runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}`"
+" runs is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so "
+"on."
+msgstr ""
+"对 :math:`2^k` 析因设计采用半分式，并不是减少实验次数的唯一方法。一般来说，可以采用 :math:`2^{k-p}` 部分析因设计。有 :math:`2^{k-1}` "
+"次实验的系统称为\\ **半分式**\\ ，而 :math:`2^{k-2}` 设计是四分之一分式，依此类推。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The purpose of a fractionated design is to reduce the number of experiments when your budget - or "
+"time - does not allow you to complete a full factorial. Also, the full factorial is often not "
+"required, especially when :math:`k` is greater than about 4, since the higher-order interaction "
+"terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, "
+"then our options are to run a:"
+msgstr ""
+"部分析因设计的目的是，在预算（或时间）不允许完成完全析因设计时，减少实验次数。而且，完全析因设计往往并不是必需的，尤其是当 :math:`k` 大于 4 "
+"左右时，因为高阶交互作用项几乎总是不显著的。如果预算（或时间）只够 8 次实验，那么我们可以选择："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^3` full factorial on **3 factors**"
+msgstr "研究 **3 个因子**\\ 的 :math:`2^3` 完全析因设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{4-1}` half fraction, investigating **4 factors**"
+msgstr "研究 **4 个因子**\\ 的 :math:`2^{4-1}` 半分式设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{5-2}` quarter fraction looking at the effects of **5 factors**"
+msgstr "考察 **5 个因子**\\ 效应的 :math:`2^{5-2}` 四分之一分式设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{6-3}` fractional factorial with **6 factors**, or a"
+msgstr "含 **6 个因子**\\ 的 :math:`2^{6-3}` 部分析因设计，或"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{7-4}` fractional factorial with **7 factors**."
+msgstr "含 **7 个因子**\\ 的 :math:`2^{7-4}` 部分析因设计。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"At the early stages of our work we might prefer to screen many factors, :math:`k = "
+"6~\\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which "
+"factors actually affect our response. Later, as we are optimizing our process, particularly as we "
+"approach an optimum, the two-factor interactions and the curvature (squared) terms become "
+"comparable in size with the main effects. These must then be estimated free of aliasing: the "
+"interactions with a full factorial, or with a fraction that keeps the main effects and two-factor "
+"interactions clear of one another (a resolution V design, defined in the section on :ref:`design "
+"resolution <DOE-design-resolution>`), and the curvature with a :ref:`response surface design "
+"<DOE_central_composite_designs>`. But by then we have hopefully identified much fewer factors "
+":math:`k` than what we started off with."
+msgstr ""
+"在工作的早期阶段，我们可能更愿意筛选许多因子，即 :math:`k = 6~\\text{or}~7`\\ "
+"，并接受非常复杂的混杂模式，因为我们还不确定哪些因子真正影响响应。之后，在优化过程时，特别是接近最优点时，二因子交互作用和弯曲项（平方项）的大小会变得与主效应相当。这时必须在没有别名的情况下估计它们：对于交互作用，使用完全析因设计，或者使用主效应与二因子交互作用互不混杂的分式设计（即分辨度为"
+" V 的设计，其定义见\\ :ref:`设计的分辨度 <DOE-design-resolution>`\\ 一节）；对于弯曲，使用\\ :ref:`响应曲面设计 "
+"<DOE_central_composite_designs>`\\ 。不过，到那时，我们希望已经确定的因子个数 :math:`k` 比开始时少得多。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` "
+"runs to a highly fractionated factorial, :math:`2^{k-p}`."
+msgstr "因此，本节关注的是，从 :math:`2^k` 次实验的完全析因设计转到高度部分析因设计 :math:`2^{k-p}` 时所涉及的权衡。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 1*"
+msgstr "**示例 1**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "You have identified 7 factors that affect your response."
+msgstr "您已经确定了 7 个影响响应的因子。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "What is the smallest number of runs that can be performed to screen for the main effects?"
+msgstr "为了筛选主效应，最少需要进行多少次实验？"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"A :math:`2^{7-p}` fractional factorial would have 64 (:math:`p=1`), 32 (:math:`p=2`), 16 "
+"(:math:`p=3`), or 8 (:math:`p=4`) runs. The last case is the smallest number that can be used to "
+"estimate the intercept and 7 main effects (8 data points, 8 unknowns)."
+msgstr ""
+":math:`2^{7-p}` 部分析因设计有 64 次（\\ :math:`p=1`\\ ）、32 次（\\ :math:`p=2`\\ ）、16 次（\\ :math:`p=3`\\ ）或 8"
+" 次（\\ :math:`p=4`\\ ）实验。最后一种情况是可以用来估计截距和 7 个主效应的最少实验次数（8 个数据点，8 个未知数）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"What would be the generators and defining relation for this :math:`2^{7-4} = 8` run experiment and"
+" what is the aliasing structure?"
+msgstr "这个 :math:`2^{7-4} = 8` 次实验的生成元和定义关系是什么？它的别名结构是怎样的？"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Assign **A**, **B**, ... **G** as the 7 factor names. Since there are 8 runs, start by writing out"
+" the first 3 factors, **A**, **B**, and **C**, in the usual full factorial layout for these "
+":math:`2^3 = 8` runs."
+msgstr ""
+"用 **A**\\ 、\\ **B**\\ 、……、\\ **G** 表示这 7 个因子的名称。由于有 8 次实验，先按通常的完全析因布局，为这 :math:`2^3 = 8` 次实验写出前 3 "
+"个因子 **A**\\ 、\\ **B** 和 **C**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we assign the remaining factors to the highest-possible interaction terms from these 3 "
+"factors. Since we've already assigned **A**, **B** and **C** we only have to assign the other 4 "
+"factors, **D**, **E**, **F**, and **G**. Pick the 4 interaction terms that we are least interested"
+" in. In this particular example, we have to use all (saturate) the interaction terms."
+msgstr ""
+"接下来，把其余因子分配给由这 3 个因子构成的最高阶的交互作用项。由于已经分配了 **A**\\ 、\\ **B** 和 **C**\\ ，只需再分配另外 4 个因子，即 **D**\\ 、\\ "
+"**E**\\ 、\\ **F** 和 **G**\\ 。选取我们最不感兴趣的 4 个交互作用项。在这个例子中，必须用尽所有的交互作用项（即达到饱和）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Record the experimental results for :math:`y` in the last column."
+msgstr "在最后一列中记录 :math:`y` 的实验结果。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I ="
+" ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called "
+"*\"words\"*."
+msgstr ""
+"因此，我们用来构造（即生成）这个实验设计的 4 个生成元是 **I = ABD**\\ 、\\ **I = ACE**\\ 、\\ **I = BCF** 和 **I = ABCG**\\ 。\\"
+" **ABD** 和 **ACE** 这样的生成元项称为\\ **字**\\ （\\ *word*\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The *defining relationship* is a sequence of :index:`words <pair: words; experiments>` which are "
+"all equal to **I**. The :index:`defining relation <pair: defining relationship; experiments>` is "
+"found from the product of all possible generator combinations, and then simplified to be written "
+"as **I = ....**."
+msgstr ""
+"**定义关系**\\ 是一串都等于 **I** 的\\ :index:`字 <pair: words; experiments>`\\ 。\\ :index:`定义关系 <pair: "
+"defining relationship; experiments>`\\ 由生成元的所有可能组合的乘积求得，再化简写成 **I = ....** 的形式。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The rule is that a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words. So in this example there are :math:`p = 4` generators "
+"and :math:`2^p = 2^4 = 16` words in our defining relation. They are:"
+msgstr ""
+"规则是：\\ :math:`2^{k-p}` 析因设计由 :math:`p` 个生成元产生，其定义关系有 :math:`2^p` 个字。因此，在本例中有 :math:`p = 4` "
+"个生成元，定义关系中有 :math:`2^p = 2^4 = 16` 个字。它们是："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Intercept:      **I** [1]"
+msgstr "截距： **I** [1]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Each generator combined with **I**:      **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+msgstr "每个生成元与 **I** 组合： **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Two combinations of generators: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]"
+msgstr "两个生成元的组合： **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 至 11]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three combinations of generators:       **I = DEF = ADEG = CEFG = BDFG** [12 to 15]"
+msgstr "三个生成元的组合： **I = DEF = ADEG = CEFG = BDFG** [12 至 15]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Four combinations of generators: **I = ABCDEFG** [16]"
+msgstr "四个生成元的组合： **I = ABCDEFG** [16]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The 16 words in the defining relationship are written as: **I = ABD = ACE = BCF = ABCG = BCDE = "
+"ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG = CEFG = BDFG = ABCDEFG**. The shortest length word, "
+"not counting the intercept, has 3 letters. We will refer to this later as the :ref:`design's "
+"resolution <DOE-design-resolution>`."
+msgstr ""
+"定义关系中的 16 个字写作：\\ **I = ABD = ACE = BCF = ABCG = BCDE = ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG"
+" = CEFG = BDFG = ABCDEFG**\\ 。不计截距，最短的字有 3 个字母。后面我们将把这一长度称为\\ :ref:`设计的分辨度 <DOE-design-"
+"resolution>`\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The aliasing or confounding pattern for any desired effect can be calculated by multiplying the "
+"defining relationship by that effect. Let's take **A** as an example, below, and multiply it by "
+"the 16 words in the defining relation:"
+msgstr "任何一个效应的别名模式（即混杂模式），都可以用定义关系乘以该效应来计算。下面以 **A** 为例，用它乘以定义关系中的 16 个字："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate "
+"of:"
+msgstr ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**\\ 。因此，因子 **A** 的估计值不仅仅反映因子 **A**\\ ，它同时也是以下各项的合并估计值："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by performing 8 runs instead of the full :math:`2^7`, we confound the main effects with a large"
+" number of 2-factor and higher interaction terms. In particular, the main effect of **A** is "
+"confounded here with the **BD**, **CE** and **FG** two-factor interactions. Any 3 and higher-order"
+" interaction confounding is usually not of interest."
+msgstr ""
+"因此，只进行 8 次实验而不是全部 :math:`2^7` 次实验，就会使主效应与大量 2 因子及更高阶的交互作用项混杂。具体来说，这里 **A** 的主效应与 **BD**\\ 、\\ "
+"**CE** 和 **FG** 这几个二因子交互作用混杂。与 3 因子及更高阶交互作用的混杂，通常不必关心。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Listed below are all the aliases for the main effects, reporting only the two-factor interactions."
+" The bold words indicate the confounding that was intentionally created when we set up the design."
+msgstr "下面列出主效应的所有别名，只列出其中的二因子交互作用。粗体的字表示我们在建立设计时有意造成的混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+":math:`\\widehat{\\beta}_0 \\rightarrow` I + all 15 words of the defining relation, none of them a"
+" two-factor interaction"
+msgstr ":math:`\\widehat{\\beta}_0 \\rightarrow` I + 定义关系中的全部 15 个字，其中没有二因子交互作用"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"If this confounding pattern is not suitable, for example, if you expect interaction **BG** to be "
+"important but also main effect **E**, then choose a different set of generators before running the"
+" experiment. Or more simply, reassign your variables (temperature, pressure, pH, agitation, *etc*)"
+" to different letters of **A**, **B**, *etc* to obtain another, hopefully more desirable, "
+"confounding relationship."
+msgstr ""
+"如果这种混杂模式不合适，例如，您预期交互作用 **BG** 很重要，同时主效应 **E** "
+"也很重要，那么请在进行实验之前选择另一组生成元。或者，更简单的做法是，把您的变量（温度、压力、pH、搅拌等）重新分配给 **A**\\ 、\\ **B** "
+"等不同的字母，从而得到另一种可能更理想的混杂关系。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 2*"
+msgstr "**示例 2**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"From a cause-and-effect analysis, flowcharts, brainstorming session, expert opinions, operator "
+"opinions, and information from suppliers you might determine that there are 8 factors that could "
+"impact an important response variable. Rather than running :math:`2^8 = 256` experiments, you can "
+"run :math:`2^{8-4} = 16` experiments. (Note: you cannot have fewer experiments: :math:`2^{8-5} = "
+"8` runs are not sufficient to estimate the intercept and 8 main effects)."
+msgstr ""
+"通过因果分析、流程图、头脑风暴会议、专家意见、操作人员的意见以及供应商提供的信息，您可能会确定有 8 个因子会影响某个重要的响应变量。您不必进行 :math:`2^8 = 256` "
+"次实验，而可以只进行 :math:`2^{8-4} = 16` 次实验。（注意：实验次数不能再少了，因为 :math:`2^{8-5} = 8` 次实验不足以估计截距和 8 个主效应。）"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the :math:`2^{8-4}` factorial will have :math:`2^4` runs. Assign the first 4 factors to **A**, "
+"**B**, **C** and **D** in the usual full factorial manner to create these 16 runs, then assign the"
+" remaining 4 factors to the three-factor interactions:"
+msgstr ""
+"因此，这个 :math:`2^{8-4}` 析因设计有 :math:`2^4` 次实验。按通常的完全析因方式，把前 4 个因子分配给 **A**\\ 、\\ **B**\\ 、\\ **C** 和"
+" **D**\\ ，得到这 16 次实验，然后把其余 4 个因子分配给三因子交互作用："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**E** = **ABC**, or **I = ABCE**"
+msgstr "**E** = **ABC**\\ ，即 **I = ABCE**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**F** = **ABD**, or **I = ABDF**"
+msgstr "**F** = **ABD**\\ ，即 **I = ABDF**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**G** = **BCD**, or **I = BCDG**"
+msgstr "**G** = **BCD**\\ ，即 **I = BCDG**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**H** = **ACD**, or **I = ACDH**"
+msgstr "**H** = **ACD**\\ ，即 **I = ACDH**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by multiplying all combinations of the words we obtain the complete defining relationship. We "
+"expect :math:`p=4` generators and :math:`2^p=16` words in the defining relationship."
+msgstr "把这些字的所有组合相乘，就得到完整的定义关系。预期有 :math:`p=4` 个生成元，定义关系中有 :math:`2^p=16` 个字。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Two at a time: **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG ="
+" ADEG**, *etc*"
+msgstr ""
+"每次取两个：\\ **I = ABCE** :math:`\\times` **ABDF = CDEF**\\ ，\\ **I = ABCE** :math:`\\times` **BCDG = "
+"ADEG**\\ ，等等"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**, *etc*"
+msgstr "每次取三个：\\ **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**\\ ，等等"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Four at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` "
+"**ACDH = ABCDEFGH**."
+msgstr ""
+"每次取四个：\\ **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` **ACDH = "
+"ABCDEFGH**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The defining relationship is **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**, and"
+" the shortest word, not counting the intercept, has 4 characters. We will refer to this later as "
+"the :ref:`design's resolution <DOE-design-resolution>`."
+msgstr ""
+"定义关系为 **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**\\ ；不计截距，最短的字有 4 "
+"个字母。后面我们将把这一长度称为\\ :ref:`设计的分辨度 <DOE-design-resolution>`\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we can calculate all aliases of the main effects. So for **A = IA = BCE = BDF = ABCDG = CDH ="
+" ACDEF = DEG = ... = BCDEFGH**, indicating that A will be confounded with **BCE + BDF + ABCDG + "
+"...**. In this example none of the main effects have been aliased with two-factor interactions. "
+"The aliasing is only with 3-factor and higher interaction terms."
+msgstr ""
+"接下来可以计算主效应的所有别名。对于 **A**\\ ，有 **A = IA = BCE = BDF = ABCDG = CDH = ACDEF = DEG = ... = BCDEFGH**\\"
+" ，这表明 A 将与 **BCE + BDF + ABCDG + ...** 混杂。在本例中，没有任何主效应与二因子交互作用互为别名，只与 3 因子及更高阶的交互作用项互为别名。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Summary"
+msgstr "小结"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"It is tedious and error prone to calculate the aliasing structure by hand, so computer software is"
+" useful in this case. For the :math:`2^{7-4}` system of Example 1, this code prints the generators"
+" and the alias chains that were derived there by hand:"
+msgstr "手工计算别名结构既繁琐又容易出错，因此在这种情况下计算机软件很有用。对于示例 1 的 :math:`2^{7-4}` 系统，以下代码会打印出生成元，以及前面手工推导出的各条别名链："
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what "
+"the function reports."
+msgstr ":ref:`生成权衡表 <DOE-trade-off-table-in-code>`\\ 一节说明了该函数所报告的内容。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The choice of generators is not unique and other choices may lead to a different, more preferable "
+"confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just "
+"reassign the factors to the letters to achieve the \"least-worst\" confounding for your situation."
+msgstr ""
+"生成元的选择并不是唯一的，其他选择可能会得到不同的、更理想的混杂模式。但通常更容易的做法是，使用字母 **A, B, C** "
+"等，然后只需重新把因子分配给这些字母，就能得到对您的情况而言“最不坏”的混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words."
+msgstr "一般来说，\\ :math:`2^{k-p}` 析因设计由 :math:`p` 个生成元产生，其定义关系有 :math:`2^p` 个字。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without "
+"having to go through the process shown in this section. This is described next when we look at "
+":ref:`design resolution <DOE-design-resolution>`."
+msgstr ""
+"有一种快速的方法，可以判断主效应是与 2fi（二因子交互作用）还是与 3fi（三因子交互作用）混杂，而不必经过本节所示的过程。接下来在讨论\\ :ref:`设计的分辨度 <DOE-design-"
+"resolution>`\\ 时会加以介绍。"

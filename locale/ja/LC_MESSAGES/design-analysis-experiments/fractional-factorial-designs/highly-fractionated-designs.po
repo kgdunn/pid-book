@@ -1,0 +1,372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Highly fractionated designs: beyond half-fractions"
+msgstr "実施割合の小さい一部実施要因計画：半分の一部実施を超えて"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of "
+"runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}`"
+" runs is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so "
+"on."
+msgstr ""
+":math:`2^k` 要因計画の半分の一部実施は、実験回数を減らす唯一の方法ではありません。一般に、\\ :math:`2^{k-p}` の一部実施要因計画を実施できます。\\ "
+":math:`2^{k-1}` 回の実験からなるものは\\ **半分の一部実施**\\ と呼ばれ、\\ :math:`2^{k-2}` 計画は四分の一の一部実施です。以下同様に続きます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The purpose of a fractionated design is to reduce the number of experiments when your budget - or "
+"time - does not allow you to complete a full factorial. Also, the full factorial is often not "
+"required, especially when :math:`k` is greater than about 4, since the higher-order interaction "
+"terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, "
+"then our options are to run a:"
+msgstr ""
+"一部実施計画の目的は、予算または時間の制約で完全要因計画を完了できないときに、実験回数を減らすことです。また、高次の交互作用の項はほとんどの場合有意でないので、特に :math:`k` がおよそ "
+"4 より大きいときには、完全要因計画が必要でないことも多くあります。予算または時間の制約で 8 回しか実験できない場合、次のような選択肢があります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^3` full factorial on **3 factors**"
+msgstr "**3 因子**\\ の :math:`2^3` 完全要因計画"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{4-1}` half fraction, investigating **4 factors**"
+msgstr "**4 因子**\\ を調べる :math:`2^{4-1}` の半分の一部実施"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{5-2}` quarter fraction looking at the effects of **5 factors**"
+msgstr "**5 因子**\\ の効果を調べる :math:`2^{5-2}` の四分の一の一部実施"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{6-3}` fractional factorial with **6 factors**, or a"
+msgstr "**6 因子**\\ の :math:`2^{6-3}` 一部実施要因計画、または"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{7-4}` fractional factorial with **7 factors**."
+msgstr "**7 因子**\\ の :math:`2^{7-4}` 一部実施要因計画。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"At the early stages of our work we might prefer to screen many factors, :math:`k = "
+"6~\\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which "
+"factors actually affect our response. Later, as we are optimizing our process, particularly as we "
+"approach an optimum, the two-factor interactions and the curvature (squared) terms become "
+"comparable in size with the main effects. These must then be estimated free of aliasing: the "
+"interactions with a full factorial, or with a fraction that keeps the main effects and two-factor "
+"interactions clear of one another (a resolution V design, defined in the section on :ref:`design "
+"resolution <DOE-design-resolution>`), and the curvature with a :ref:`response surface design "
+"<DOE_central_composite_designs>`. But by then we have hopefully identified much fewer factors "
+":math:`k` than what we started off with."
+msgstr ""
+"作業の初期の段階では、どの因子が実際に応答に影響するかがはっきりしないので、非常に複雑な交絡パターンを受け入れて、多くの因子（\\ :math:`k = 6~\\text{or}~7`\\ "
+"）をスクリーニングするほうがよい場合があります。その後、プロセスを最適化する段階になり、とりわけ最適点に近づくと、二因子交互作用と曲率の項（二乗項）の大きさは、主効果と同程度になります。そのときは、これらを別名関係のない状態で推定しなければなりません。交互作用については、完全要因計画、または主効果と二因子交互作用が互いに交絡しない一部実施（分解能"
+" V の計画。\\ :ref:`計画の分解能 <DOE-design-resolution>`\\ の節で定義します）を使います。曲率については、\\ :ref:`応答曲面計画 "
+"<DOE_central_composite_designs>`\\ を使います。ただし、その頃までには、因子の数 :math:`k` が最初よりずっと少なく絞り込まれていることが期待されます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` "
+"runs to a highly fractionated factorial, :math:`2^{k-p}`."
+msgstr "そこで、この節では、\\ :math:`2^k` 回の実験からなる完全要因計画から、実施割合の小さい一部実施要因計画 :math:`2^{k-p}` に移るときのトレードオフを扱います。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 1*"
+msgstr "**例 1**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "You have identified 7 factors that affect your response."
+msgstr "応答に影響する因子を 7 個特定しました。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "What is the smallest number of runs that can be performed to screen for the main effects?"
+msgstr "主効果をスクリーニングするために必要な実験回数は、最も少なくて何回でしょうか。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"A :math:`2^{7-p}` fractional factorial would have 64 (:math:`p=1`), 32 (:math:`p=2`), 16 "
+"(:math:`p=3`), or 8 (:math:`p=4`) runs. The last case is the smallest number that can be used to "
+"estimate the intercept and 7 main effects (8 data points, 8 unknowns)."
+msgstr ""
+":math:`2^{7-p}` 一部実施要因計画の実験回数は、64 回（\\ :math:`p=1`\\ ）、32 回（\\ :math:`p=2`\\ ）、16 回（\\ "
+":math:`p=3`\\ ）、または 8 回（\\ :math:`p=4`\\ ）です。最後の場合が、切片と 7 個の主効果を推定できる最小の実験回数です（8 個のデータ点に対して、未知数は 8"
+" 個）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"What would be the generators and defining relation for this :math:`2^{7-4} = 8` run experiment and"
+" what is the aliasing structure?"
+msgstr "この :math:`2^{7-4} = 8` 回の実験の生成子と定義関係は何でしょうか。また、別名の構造はどうなるでしょうか。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Assign **A**, **B**, ... **G** as the 7 factor names. Since there are 8 runs, start by writing out"
+" the first 3 factors, **A**, **B**, and **C**, in the usual full factorial layout for these "
+":math:`2^3 = 8` runs."
+msgstr ""
+"7 個の因子の名前を **A**\\ 、\\ **B**\\ 、…、\\ **G** とします。実験は 8 回なので、まず、この :math:`2^3 = 8` 回の実験について、最初の 3 因子"
+" **A**\\ 、\\ **B**\\ 、\\ **C** を通常の完全要因計画の配置で書き出します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we assign the remaining factors to the highest-possible interaction terms from these 3 "
+"factors. Since we've already assigned **A**, **B** and **C** we only have to assign the other 4 "
+"factors, **D**, **E**, **F**, and **G**. Pick the 4 interaction terms that we are least interested"
+" in. In this particular example, we have to use all (saturate) the interaction terms."
+msgstr ""
+"次に、残りの因子を、この 3 因子から得られる、できるだけ高次の交互作用の項に割り当てます。\\ **A**\\ 、\\ **B**\\ 、\\ **C** はすでに割り当てたので、ほかの 4 "
+"因子 **D**\\ 、\\ **E**\\ 、\\ **F**\\ 、\\ **G** だけを割り当てればよいことになります。最も関心の低い 4 "
+"個の交互作用の項を選びます。この例では、交互作用の項をすべて使い切る（飽和させる）必要があります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Record the experimental results for :math:`y` in the last column."
+msgstr "最後の列に、\\ :math:`y` の実験結果を記録します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I ="
+" ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called "
+"*\"words\"*."
+msgstr ""
+"したがって、この実験計画を作る（生成する）ために使った 4 個の生成子は、\\ **I = ABD**\\ 、\\ **I = ACE**\\ 、\\ **I = BCF**\\ 、\\ **I "
+"= ABCG** です。\\ **ABD** や **ACE** のような生成子の項は、\\ **語**\\ （\\ *word*\\ ）と呼ばれます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The *defining relationship* is a sequence of :index:`words <pair: words; experiments>` which are "
+"all equal to **I**. The :index:`defining relation <pair: defining relationship; experiments>` is "
+"found from the product of all possible generator combinations, and then simplified to be written "
+"as **I = ....**."
+msgstr ""
+"**定義関係**\\ とは、すべて **I** に等しい\\ :index:`語 <pair: words; experiments>`\\ を並べたものです。\\ :index:`定義関係 "
+"<pair: defining relationship; experiments>`\\ は、生成子のあらゆる組み合わせの積から求め、簡単にして **I = ....** の形で書きます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The rule is that a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words. So in this example there are :math:`p = 4` generators "
+"and :math:`2^p = 2^4 = 16` words in our defining relation. They are:"
+msgstr ""
+"規則として、\\ :math:`2^{k-p}` 要因計画は :math:`p` 個の生成子から作られ、その定義関係は :math:`2^p` 個の語からなります。したがって、この例では生成子が "
+":math:`p = 4` 個あり、定義関係には :math:`2^p = 2^4 = 16` 個の語があります。次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Intercept:      **I** [1]"
+msgstr "切片： **I** [1]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Each generator combined with **I**:      **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+msgstr "各生成子と **I** の組み合わせ： **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Two combinations of generators: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]"
+msgstr "生成子二つの組み合わせ： **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 から 11]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three combinations of generators:       **I = DEF = ADEG = CEFG = BDFG** [12 to 15]"
+msgstr "生成子三つの組み合わせ： **I = DEF = ADEG = CEFG = BDFG** [12 から 15]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Four combinations of generators: **I = ABCDEFG** [16]"
+msgstr "生成子四つの組み合わせ： **I = ABCDEFG** [16]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The 16 words in the defining relationship are written as: **I = ABD = ACE = BCF = ABCG = BCDE = "
+"ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG = CEFG = BDFG = ABCDEFG**. The shortest length word, "
+"not counting the intercept, has 3 letters. We will refer to this later as the :ref:`design's "
+"resolution <DOE-design-resolution>`."
+msgstr ""
+"定義関係の 16 個の語は、次のように書きます。\\ **I = ABD = ACE = BCF = ABCG = BCDE = ACDF = CDG = ABEF = BEG = AFG = "
+"DEF = ADEG = CEFG = BDFG = ABCDEFG**\\ 。最も短い語は、切片を数えなければ 3 文字です。後で、この長さを\\ :ref:`計画の分解能 <DOE-"
+"design-resolution>`\\ と呼びます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The aliasing or confounding pattern for any desired effect can be calculated by multiplying the "
+"defining relationship by that effect. Let's take **A** as an example, below, and multiply it by "
+"the 16 words in the defining relation:"
+msgstr "ある効果の別名のパターン（交絡パターン）は、定義関係にその効果を掛けて計算できます。例として、以下では **A** を、定義関係の 16 個の語に掛けてみます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate "
+"of:"
+msgstr ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**\\ 。したがって、因子 **A** の推定値は、因子 **A** だけのものではなく、次のすべてを合わせた推定値でもあります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by performing 8 runs instead of the full :math:`2^7`, we confound the main effects with a large"
+" number of 2-factor and higher interaction terms. In particular, the main effect of **A** is "
+"confounded here with the **BD**, **CE** and **FG** two-factor interactions. Any 3 and higher-order"
+" interaction confounding is usually not of interest."
+msgstr ""
+"つまり、\\ :math:`2^7` 回すべてではなく 8 回だけ実験を行うと、主効果が、2 因子以上の多数の交互作用の項と交絡します。特に、ここでは **A** の主効果が、\\ "
+"**BD**\\ 、\\ **CE**\\ 、\\ **FG** の二因子交互作用と交絡しています。3 因子以上の交互作用との交絡には、普通は関心がありません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Listed below are all the aliases for the main effects, reporting only the two-factor interactions."
+" The bold words indicate the confounding that was intentionally created when we set up the design."
+msgstr "以下に、主効果のすべての別名を、二因子交互作用だけについて示します。太字の語は、計画を作るときに意図的に生じさせた交絡を示します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+":math:`\\widehat{\\beta}_0 \\rightarrow` I + all 15 words of the defining relation, none of them a"
+" two-factor interaction"
+msgstr ":math:`\\widehat{\\beta}_0 \\rightarrow` I + 定義関係の 15 個の語すべて（二因子交互作用は一つも含まれない）"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"If this confounding pattern is not suitable, for example, if you expect interaction **BG** to be "
+"important but also main effect **E**, then choose a different set of generators before running the"
+" experiment. Or more simply, reassign your variables (temperature, pressure, pH, agitation, *etc*)"
+" to different letters of **A**, **B**, *etc* to obtain another, hopefully more desirable, "
+"confounding relationship."
+msgstr ""
+"この交絡パターンが適切でない場合、たとえば、交互作用 **BG** が重要で、しかも主効果 **E** "
+"も重要だと予想される場合は、実験を行う前に別の生成子の組を選びます。もっと簡単な方法として、変数（温度、圧力、pH、撹拌など）を **A**\\ 、\\ **B** "
+"などの別の文字に割り当て直せば、別の、できればより望ましい交絡の関係が得られます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 2*"
+msgstr "**例 2**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"From a cause-and-effect analysis, flowcharts, brainstorming session, expert opinions, operator "
+"opinions, and information from suppliers you might determine that there are 8 factors that could "
+"impact an important response variable. Rather than running :math:`2^8 = 256` experiments, you can "
+"run :math:`2^{8-4} = 16` experiments. (Note: you cannot have fewer experiments: :math:`2^{8-5} = "
+"8` runs are not sufficient to estimate the intercept and 8 main effects)."
+msgstr ""
+"特性要因分析、フローチャート、ブレインストーミング、専門家の意見、操作者の意見、供給業者からの情報によって、重要な応答変数に影響する可能性のある因子が 8 個あると判断したとします。\\ "
+":math:`2^8 = 256` 回の実験を行う代わりに、\\ :math:`2^{8-4} = 16` "
+"回の実験で済ませることができます。（注：実験回数をこれより少なくすることはできません。\\ :math:`2^{8-5} = 8` 回では、切片と 8 個の主効果を推定するのに足りないからです。）"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the :math:`2^{8-4}` factorial will have :math:`2^4` runs. Assign the first 4 factors to **A**, "
+"**B**, **C** and **D** in the usual full factorial manner to create these 16 runs, then assign the"
+" remaining 4 factors to the three-factor interactions:"
+msgstr ""
+"したがって、\\ :math:`2^{8-4}` 要因計画は :math:`2^4` 回の実験からなります。最初の 4 因子を、通常の完全要因計画の方法で **A**\\ 、\\ **B**\\ "
+"、\\ **C**\\ 、\\ **D** に割り当てて、この 16 回の実験を作ります。次に、残りの 4 因子を三因子交互作用に割り当てます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**E** = **ABC**, or **I = ABCE**"
+msgstr "**E** = **ABC**\\ 、すなわち **I = ABCE**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**F** = **ABD**, or **I = ABDF**"
+msgstr "**F** = **ABD**\\ 、すなわち **I = ABDF**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**G** = **BCD**, or **I = BCDG**"
+msgstr "**G** = **BCD**\\ 、すなわち **I = BCDG**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**H** = **ACD**, or **I = ACDH**"
+msgstr "**H** = **ACD**\\ 、すなわち **I = ACDH**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by multiplying all combinations of the words we obtain the complete defining relationship. We "
+"expect :math:`p=4` generators and :math:`2^p=16` words in the defining relationship."
+msgstr "これらの語のすべての組み合わせを掛け合わせると、完全な定義関係が得られます。生成子は :math:`p=4` 個、定義関係の語は :math:`2^p=16` 個になるはずです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Two at a time: **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG ="
+" ADEG**, *etc*"
+msgstr ""
+"二つずつ：\\ **I = ABCE** :math:`\\times` **ABDF = CDEF**\\ 、\\ **I = ABCE** :math:`\\times` **BCDG = "
+"ADEG** など"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**, *etc*"
+msgstr "三つずつ：\\ **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG** など"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Four at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` "
+"**ACDH = ABCDEFGH**."
+msgstr ""
+"四つずつ：\\ **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` **ACDH = "
+"ABCDEFGH**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The defining relationship is **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**, and"
+" the shortest word, not counting the intercept, has 4 characters. We will refer to this later as "
+"the :ref:`design's resolution <DOE-design-resolution>`."
+msgstr ""
+"定義関係は **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH** で、最も短い語は、切片を数えなければ 4 "
+"文字です。後で、この長さを\\ :ref:`計画の分解能 <DOE-design-resolution>`\\ と呼びます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we can calculate all aliases of the main effects. So for **A = IA = BCE = BDF = ABCDG = CDH ="
+" ACDEF = DEG = ... = BCDEFGH**, indicating that A will be confounded with **BCE + BDF + ABCDG + "
+"...**. In this example none of the main effects have been aliased with two-factor interactions. "
+"The aliasing is only with 3-factor and higher interaction terms."
+msgstr ""
+"次に、主効果のすべての別名を計算できます。\\ **A** については **A = IA = BCE = BDF = ABCDG = CDH = ACDEF = DEG = ... = "
+"BCDEFGH** となり、A は **BCE + BDF + ABCDG + ...** "
+"と交絡することが分かります。この例では、二因子交互作用と別名関係にある主効果は一つもありません。別名関係にあるのは、3 因子以上の交互作用の項だけです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Summary"
+msgstr "まとめ"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"It is tedious and error prone to calculate the aliasing structure by hand, so computer software is"
+" useful in this case. For the :math:`2^{7-4}` system of Example 1, this code prints the generators"
+" and the alias chains that were derived there by hand:"
+msgstr ""
+"別名の構造を手で計算するのは手間がかかり、間違いやすいので、このような場合にはソフトウェアが役立ちます。例 1 の :math:`2^{7-4}` "
+"のシステムについて、次のコードは、生成子と、先ほど手計算で求めた別名の連なりを出力します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what "
+"the function reports."
+msgstr "この関数が報告する内容は、\\ :ref:`トレードオフ表の作成 <DOE-trade-off-table-in-code>`\\ の節で説明しています。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The choice of generators is not unique and other choices may lead to a different, more preferable "
+"confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just "
+"reassign the factors to the letters to achieve the \"least-worst\" confounding for your situation."
+msgstr ""
+"生成子の選び方は一つではなく、別の選び方をすると、より望ましい別の交絡パターンが得られることがあります。しかし、多くの場合、\\ **A, B, C** "
+"などの文字を使い、因子をそれらの文字に割り当て直して、自分の状況にとって「最も悪くない」交絡にするほうが簡単です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words."
+msgstr "一般に、\\ :math:`2^{k-p}` 要因計画は :math:`p` 個の生成子から作られ、その定義関係は :math:`2^p` 個の語からなります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without "
+"having to go through the process shown in this section. This is described next when we look at "
+":ref:`design resolution <DOE-design-resolution>`."
+msgstr ""
+"主効果が 2fi（二因子交互作用）と交絡するのか、3fi（三因子交互作用）と交絡するのかを、この節で示した手順を踏まずにすばやく調べる方法があります。次に、\\ :ref:`計画の分解能 "
+"<DOE-design-resolution>`\\ のところで説明します。"
