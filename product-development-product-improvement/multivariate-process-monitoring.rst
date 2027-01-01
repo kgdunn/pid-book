@@ -146,7 +146,8 @@ tags are recorded about every 30 seconds:
 
 The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours
 (the evening of 15 December 2004 and most of 16 December), with one gap of 28
-minutes that falls inside one phase-1 subgroup. The first 479 observations (all of 15 December 2004 and the first sample
+minutes that falls inside one phase-1 subgroup (the charts below flag the same phase-2 points
+without that subgroup). The first 479 observations (all of 15 December 2004 and the first sample
 of 16 December) were visibly unsettled and make a poor in-control reference,
 so we discard them entirely. Phase 1 is the next 1000 observations (125
 4-minute subgroups of 8 samples, plenty for fitting a 2-component PCA model
