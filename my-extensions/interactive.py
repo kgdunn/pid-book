@@ -3,7 +3,7 @@
 .. code-block:: rst
 
     .. interactive:: influence
-        :ask: Where must the square point go to move the line most?
+        :ask: Can you move the line even more than model B does?
 
         .. figure:: ../figures/least-squares/influence-of-outliers.png
             :alt: ...
