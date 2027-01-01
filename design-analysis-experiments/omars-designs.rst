@@ -547,9 +547,10 @@ designs, not of any particular measure, stand in the way:
   between design points and replicates of the centre point. The same twelve design points in three
   factors, with one, three or five centre runs added, give a largest absolute correlation between
   second-order terms of :math:`0.300`, :math:`0.07143` and :math:`0.05556`.
-* **A measure scaled by the run count can get worse as runs are added.** The best value of that
-  same correlation, over any number of centre runs, is :math:`0.05556` at seventeen runs and :math:`0.1364` at nineteen.
-* **A measure not scaled by the run count mostly restates it.** The alphabetic optimality criteria
+* **A normalized measure can get worse as runs are added.** The best value of that same
+  correlation, over any number of centre runs, is :math:`0.05556` at seventeen runs and
+  :math:`0.1364` at nineteen: each centre run shifts the means of the squared columns.
+* **A measure that is not normalized mostly restates the run count.** The alphabetic optimality criteria
   never worsen when a run is added, but they fall at close to the rate :math:`1/N`, as
   :ref:`DOE-omars-metric-choice` below shows.
 

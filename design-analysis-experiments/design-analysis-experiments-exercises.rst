@@ -919,7 +919,7 @@ Exercises
 	#.	A cube plot for the data from these 8 runs is:
 
 		.. image:: ../figures/doe/chemical-reaction-cube-plot-3-factor-system.png
-			:alt: A cube plot with one response value at each of its 8 corners. On the front face: 72 at the bottom left, 73 at the bottom right, 66 at the top left and 87 at the top right. On the back face: 70 at the bottom left, 73 at the bottom right, 67 at the top left and 87 at the top right.
+			:alt: A cube plot with one response value at each of its 8 corners. The axes are temperature, 140 to 160 °C from left to right, pH, 7 to 8 from bottom to top, and agitation rate, 45 to 55 rpm from front to back. On the front face: 72 at the bottom left, 73 at the bottom right, 66 at the top left and 87 at the top right. On the back face: 70 at the bottom left, 73 at the bottom right, 67 at the top left and 87 at the top right.
 			:scale: 44
 			:align: center
 

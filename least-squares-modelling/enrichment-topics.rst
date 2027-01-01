@@ -132,7 +132,7 @@ There are many practical cases in engineering modelling where our |y|-variable i
 
 We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail) and build our least squares model as usual, using the |x| variables. While a seemingly plausible approach, the problems are that:
 
-	-	The predictions when using the model are not dichotomous (0 or 1), which is not too much of a problem if we interpret our prediction more as a probability. That is, our prediction is the probability of success or failure, according to how we coded it originally. However the predictions often lie outside the range :math:`[0, 1]`.  We can attempt to compensate for this by clamping the output to zero or one, but this non-linearity causes instability in the estimation algorithms.
+	-	The predictions when using the model are not dichotomous (0 or 1), which is not too much of a problem if we interpret our prediction more as a probability. That is, our prediction is the probability of success or failure, according to how we coded it originally. However the predictions often lie outside the range :math:`[0, 1]`.  We could build the limits into the model, as a line that is cut off at 0 and at 1, but the corners in that line make the model difficult to fit, and they are not realistic either.
 
 	-	The errors are not normally distributed.
 

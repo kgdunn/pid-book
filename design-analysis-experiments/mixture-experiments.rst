@@ -87,8 +87,8 @@ Scheffé models
 
 .. _kg-scheffe-model:
 
-The standard models for a mixture response are the *Scheffé* models, which build in the removals
-above. In :math:`q` ingredients, the first-order model is
+The standard models for a mixture response are the *Scheffé* models (Scheffé, 1958, in the references
+below), which build in the removals above. In :math:`q` ingredients, the first-order model is
 
 .. math::
 
@@ -144,11 +144,13 @@ support of the seven-term special-cubic model, whose :math:`\beta_{123}` needs t
 	fig = go.Figure()
 	fig.add_trace(go.Scatterternary(
 	    a=[p[0] for p in support], b=[p[1] for p in support], c=[p[2] for p in support],
-	    mode="markers", marker=dict(size=12), name="support points"))
+	    mode="markers+text", text=["", "", "", "binary blend", "", ""],
+	    textposition="middle left", marker=dict(size=12),
+	    cliponaxis=False, name="support points"))     # draw the points on the edges whole
 	fig.add_trace(go.Scatterternary(
 	    a=[p[0] for p in centroid], b=[p[1] for p in centroid], c=[p[2] for p in centroid],
-	    mode="markers", marker=dict(size=12, symbol="circle-open"),
-	    name="centroid (check run)"))
+	    mode="markers+text", text=["centroid (check run)"], textposition="bottom center",
+	    marker=dict(size=12, symbol="circle-open"), name="centroid (check run)"))
 	fig.update_layout(ternary=dict(aaxis_title="x1", baxis_title="x2", caxis_title="x3"))
 	fig.show()
 
@@ -276,7 +278,10 @@ line from the :math:`x_1` vertex through the current point, shown dashed below.
 	    mode="lines", line=dict(dash="dash"), name="Cox direction"))
 	fig.add_trace(go.Scatterternary(
 	    a=[start[0], moved[0]], b=[start[1], moved[1]], c=[start[2], moved[2]],
-	    mode="markers", marker=dict(size=12), name="x1 raised from 0.30 to 0.50"))
+	    mode="lines+markers+text", text=["(0.30, 0.30, 0.40)", "(0.50, 0.214, 0.286)"],
+	    textposition=["bottom right", "middle right"], cliponaxis=False,
+	    marker=dict(size=[0, 16], symbol="arrow", angleref="previous"),   # the arrow head
+	    name="x1 raised from 0.30 to 0.50"))
 	fig.update_layout(ternary=dict(aaxis_title="x1", baxis_title="x2", caxis_title="x3"))
 	fig.show()
 
@@ -308,6 +313,12 @@ References
 - Greg F. Piepel, Scott K. Cooley and Bradley Jones, "`Construction of a 21-component layered
   mixture experiment design using a new mixture coordinate-exchange algorithm
   <https://doi.org/10.1080/08982110500225364>`_", *Quality Engineering*, **17** (4), 579-594, 2005.
+- Henry Scheffé, "`Experiments with mixtures
+  <https://doi.org/10.1111/j.2517-6161.1958.tb00299.x>`_", *Journal of the Royal Statistical Society:
+  Series B*, **20** (2), 344-360, 1958.
+- Henry Scheffé, "`The simplex-centroid design for experiments with mixtures
+  <https://doi.org/10.1111/j.2517-6161.1963.tb00506.x>`_", *Journal of the Royal Statistical Society:
+  Series B*, **25** (2), 235-251, 1963.
 - Gregory F. Piepel, "Programs for generating extreme vertices and centroids of linearly
   constrained experimental regions", *Journal of Quality Technology*, **20**, 125-139, 1988.
 - Koji Muteki and John F. MacGregor, "`Sequential design of mixture experiments for the

@@ -189,7 +189,7 @@ In summary:
 
 	*	It is used by chemometrics software, and by other packages when data are missing.
 
-	*	Of interest: it is well known that the early versions of Google's search engine used this algorithm to rank web pages, in a calculation `called PageRank <https://ilpubs.stanford.edu:8090/422/>`_.
+	*	Of interest: the early version of Google's search engine ranked web pages with the closely related power method, in a calculation called PageRank (Brin and Page, "`The anatomy of a large-scale hypertextual web search engine <https://doi.org/10.1016/S0169-7552(98)00110-X>`_", *Computer Networks and ISDN Systems*, **30**, 107-117, 1998).
 
 .. Kernel methods for PCA
 .. ^^^^^^^^^^^^^^^^^^^^^^

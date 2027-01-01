@@ -6,7 +6,7 @@ CUSUM charts
 .. index::
 	see: cumulative sum; CUSUM
 
-We :ref:`showed earlier <monitoring_sluggish_shewhart_chart>` that the Shewhart chart is not too sensitive to detecting shifts in the mean. Depending on the subgroup size, :math:`n`, we showed that it can take several consecutive samples before a warning or action limit is triggered. The cumulative sum chart, or :index:`CUSUM chart <pair: CUSUM; process monitoring>`, allows more rapid detection of these shifts away from a target value, :math:`T`.
+We :ref:`showed earlier <monitoring_sluggish_shewhart_chart>` that the Shewhart chart is not too sensitive to detecting shifts in the mean. Depending on the subgroup size, :math:`n`, we showed that it can take several consecutive samples before a warning or action limit is triggered. The cumulative sum chart, or :index:`CUSUM chart <pair: CUSUM; process monitoring>` (E. S. Page, "`Continuous inspection schemes <https://doi.org/10.1093/biomet/41.1-2.100>`_", *Biometrika*, **41**, 100-115, 1954), allows more rapid detection of these shifts away from a target value, :math:`T`.
 
 The following equation shows how this chart works.
 

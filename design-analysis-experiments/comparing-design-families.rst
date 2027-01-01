@@ -351,7 +351,7 @@ omitted interactions, so a present interaction leaves the fitted coefficients un
 definitive screening and OMARS designs instead protect the main effects, whose alias is
 zero, but let a present interaction shift a quadratic by up to :math:`0.77` times the
 interaction's coefficient here for the OMARS design and :math:`1.09` times for the definitive
-screening design.
+screening design, and the intercept by up to :math:`0.70` and :math:`0.43` times.
 Whether that matters is a question about the system rather than the design: it is the price of
 setting the interactions aside, and it is why a follow-up design is run once a screening study
 has flagged the active factors.
@@ -395,8 +395,8 @@ interactions across the columns:
     Absolute alias matrix :math:`|\mathbf{A}|` for the four designs (rows: the eleven fitted terms;
     columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold
     every entry at zero on this model; the OMARS and definitive screening designs keep the
-    main-effect rows at zero and carry the bias on the quadratic rows, up to :math:`0.77` and
-    :math:`1.09` respectively.
+    main-effect rows at zero and carry the bias on the intercept and quadratic rows, up to
+    :math:`0.77` and :math:`1.09` respectively, both on a quadratic.
 
 The same entanglement can also be shown as a correlation, which has no direction. The figure below shows the
 absolute correlation among the twenty model-effect columns, in three blocks separated by lines: the

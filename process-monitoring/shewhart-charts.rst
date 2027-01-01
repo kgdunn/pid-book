@@ -14,7 +14,7 @@ Shewhart charts
 .. index::
 	single: Shewhart, Walter
 
-A :index:`Shewhart chart <pair: Shewhart chart; process monitoring>`, named after Walter Shewhart from Bell Telephone and Western Electric, monitors that a process variable remains on target and within given upper and lower limits. It is a monitoring chart for *location*. It answers the question whether the variable's :index:`location <single: location (process monitoring)>` is stable over time. It does not track anything else about the measurement, such as its standard deviation. Looking ahead: :ref:`we show later <monitoring_shewart_chart_slugishness>` that a pure Shewhart chart needs extra rules to help monitor the location of a variable effectively.
+A :index:`Shewhart chart <pair: Shewhart chart; process monitoring>`, named after Walter Shewhart from Bell Telephone and Western Electric, who sketched the first one in 1924 and described it in his book *Economic Control of Quality of Manufactured Product* (Van Nostrand, 1931), monitors that a process variable remains on target and within given upper and lower limits. It is a monitoring chart for *location*. It answers the question whether the variable's :index:`location <single: location (process monitoring)>` is stable over time. It does not track anything else about the measurement, such as its standard deviation. Looking ahead: :ref:`we show later <monitoring_shewart_chart_slugishness>` that a pure Shewhart chart needs extra rules to help monitor the location of a variable effectively.
 
 The defining characteristics of a Shewhart chart are: a target, upper and lower control limits (:index:`UCL <single: upper control limit>` and :index:`LCL <single: lower control limit>`). These action limits are defined so that no action is required as long as the variable plotted remains within the limits. In other words a special cause is not likely present if the points remain within the UCL and LCL.
 
@@ -367,7 +367,7 @@ The :index:`Western Electric rules`: we saw above how sluggish the Shewhart char
 #. Four out of 5 consecutive points lie beyond :math:`1\sigma_{\overline{X}}` on the same side of the centre line
 #. Eight successive points lie on the same side of the center line
 
-However, an alternative chart, the CUSUM chart is more effective at detecting a small, sustained shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370, meaning more frequent false alarms. Adding still more rules continues this trade-off.
+However, an alternative chart, the CUSUM chart is more effective at detecting a small, sustained shift in the mean. Notice also that each extra rule is another way to signal, so the rules raise sensitivity but shorten the in-control ARL: the four rules together give :math:`\text{ARL}_0 \approx 92` rather than 370 (calculated as in Champ and Woodall, "`Exact results for Shewhart control charts with supplementary runs rules <https://doi.org/10.1080/00401706.1987.10488266>`_", *Technometrics*, **29** (4), 393-399, 1987), meaning more frequent false alarms. Adding still more rules continues this trade-off.
 
 **Adding robustness**: the phase 1 derivation of a monitoring chart is iterative. If you find a point that violates the LCL and UCL limits, then the approach is to remove that point, and recompute the LCL and UCL values. That is because the LCL and UCL limits would have been biased up or down by these unusual :math:`\overline{x}_k` points.
 
