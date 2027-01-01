@@ -47,9 +47,10 @@ msgid ""
 "effect instead of contaminating the factor effects. Replicates that fall in different blocks also "
 "differ by the block effect, so pure error comes only from replicates within the same block."
 msgstr ""
-"任何实验的设计都以三条原则为基础：随机化、重复实验和划分区组。\\ :ref:`随机化 <DOE-randomization>` "
-"是指按随机顺序进行实验，这样，未测量的干扰就会表现为噪声，而不会使某个特定因子产生偏差。重复实验是指把一个或多个因子水平组合再做一遍，由此得到一个\\ **不依赖于模型**\\ 的噪声估计值（即 "
-":ref:`纯误差 <DOE-lack-of-fit>`\\ ），它与任何拟合模型的残差是分开的。\\ :ref:`划分区组 <DOE_blocking_section>` "
+"任何实验的设计都以三条原则为基础：随机化、重复实验和划分区组。\\ :ref:`随机化 <DOE-randomization>`\\ "
+"是指按随机顺序进行实验，这样，未测量的干扰就会表现为噪声，而不会使某个特定因子产生偏差。重复实验是指把一个或多个因子水平组合再做一遍，由此得到一个\\ **不依赖于模型**\\ "
+"的噪声估计值（即\\ :ref:`纯误差 <DOE-lack-of-fit>`\\ ），它与任何拟合模型的残差是分开的。\\ :ref:`划分区组 "
+"<DOE_blocking_section>`\\ "
 "是指把各次实验分组，使已知但并非研究对象的变异来源（例如原料批次的更换或时间的推移）被区组效应吸收，而不会混入因子效应。落在不同区组中的重复实验之间还相差一个区组效应，因此纯误差只能由同一区组内的重复实验得到。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
@@ -98,8 +99,8 @@ msgid ""
 " is an alternative: it screens at three levels and keeps the main effects unaliased with the two-"
 "factor interactions, for more runs."
 msgstr ""
-"如果预计少数几个活跃因子之间存在弯曲或交互作用，可以改用 :ref:`确定性筛选设计 <DOE-definitive-screening-designs>` 或 :ref:`OMARS 设计 "
-"<DOE-omars-designs>`\\ ：它在三个水平上进行筛选，并使主效应不与二因子交互作用互为别名，代价是需要更多次实验。"
+"如果预计少数几个活跃因子之间存在弯曲或交互作用，可以改用\\ :ref:`确定性筛选设计 <DOE-definitive-screening-designs>`\\ 或 :ref:`OMARS "
+"设计 <DOE-omars-designs>`\\ ：它在三个水平上进行筛选，并使主效应不与二因子交互作用互为别名，代价是需要更多次实验。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
 msgid "The **second phase** is to add *sequential experiments* to the previous experiments."
@@ -127,7 +128,7 @@ msgstr "转向分辨度更高的四分之一分式和半分式设计，以便更
 msgid ""
 "Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones"
 " already made."
-msgstr "或者让 :ref:`最优设计 <DOE-optimal-designs>` 算法选择要在已完成的实验上追加哪些实验。"
+msgstr "或者让\\ :ref:`最优设计 <DOE-optimal-designs>`\\ 算法选择要在已完成的实验上追加哪些实验。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
 msgid ""

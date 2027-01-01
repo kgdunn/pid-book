@@ -49,10 +49,10 @@ msgid ""
 "effect instead of contaminating the factor effects. Replicates that fall in different blocks also "
 "differ by the block effect, so pure error comes only from replicates within the same block."
 msgstr ""
-"どのような実験の計画も、三つの原則に支えられています。ランダム化、反復、ブロック化です。\\ :ref:`ランダム化 <DOE-randomization>` "
+"どのような実験の計画も、三つの原則に支えられています。ランダム化、反復、ブロック化です。\\ :ref:`ランダム化 <DOE-randomization>`\\ "
 "では、ランダムな順序で実験を行います。こうすると、測定されていない外乱は、特定の因子を偏らせるのではなく、ノイズとして現れます。反復では、一つ以上の因子水準の組み合わせをもう一度実施します。これにより、当てはめたモデルの残差とは別に、\\"
 " **モデルに依存しない**\\ ノイズの推定値（\\ :ref:`純誤差 <DOE-lack-of-fit>`\\ ）が得られます。\\ :ref:`ブロック化 "
-"<DOE_blocking_section>` "
+"<DOE_blocking_section>`\\ "
 "では、実験をいくつかの組に分けます。こうすると、原料バッチの切り替えや時間の経過のように、既知ではあるが調べる対象ではない変動要因が、因子の効果に混ざらず、ブロック効果に吸収されます。異なるブロックに入った反復どうしには、ブロック効果による差も含まれます。そのため、純誤差は同じブロック内の反復からしか得られません。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
@@ -101,8 +101,8 @@ msgid ""
 " is an alternative: it screens at three levels and keeps the main effects unaliased with the two-"
 "factor interactions, for more runs."
 msgstr ""
-"少数の有効な因子の間に曲率や交互作用が予想される場合は、\\ :ref:`決定的スクリーニング計画 <DOE-definitive-screening-designs>` または "
-":ref:`OMARS 計画 <DOE-omars-designs>` "
+"少数の有効な因子の間に曲率や交互作用が予想される場合は、\\ :ref:`決定的スクリーニング計画 <DOE-definitive-screening-designs>`\\ または "
+":ref:`OMARS 計画 <DOE-omars-designs>`\\ "
 "という選択肢もあります。実験回数は多くなりますが、三水準でスクリーニングを行い、主効果が二因子交互作用と別名の関係にならないようにできます。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
@@ -131,7 +131,7 @@ msgstr "主効果と 2 因子交互作用をよりよく理解するために、
 msgid ""
 "Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones"
 " already made."
-msgstr "あるいは、すでに行った実験に追加する実験を、\\ :ref:`最適計画 <DOE-optimal-designs>` のアルゴリズムに選ばせます。"
+msgstr "あるいは、すでに行った実験に追加する実験を、\\ :ref:`最適計画 <DOE-optimal-designs>`\\ のアルゴリズムに選ばせます。"
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
 msgid ""
