@@ -311,21 +311,72 @@ def test_r_squared_moves_with_the_spread_and_the_standard_error_does_not(tmp_pat
     assert narrow < wide and noisy < wide
 
 
-def test_bowl_agrees_with_statsmodels(tmp_path_factory):
+def bowl_value(objective: str, b0, b1, y):
+    """The book's objective functions, for grids of b0 and b1."""
+    errors = y[:, None, None] - b0 - b1 * X11[:, None, None]
+    return {
+        "squares": np.sum(errors**2, axis=0),
+        "quartic": np.sum(errors**4, axis=0),
+        "perpendicular": np.sum(np.abs(errors), axis=0) / np.sqrt(1 + b1**2),
+        "absolute": np.sum(np.abs(errors), axis=0),
+        "median": np.median(errors**2, axis=0),
+    }[objective]
+
+
+@pytest.fixture(scope="module")
+def bowl(tmp_path_factory) -> dict:
+    """Each objective's best line and its value, for the data of the book and for one large outlier each way."""
+    code = """const moved = (i, to) => tool.Y.map((v, k) => (k === i ? to : v));
+    const sets = { book: tool.Y, low: moved(2, 2), lever: moved(5, 2), high: moved(7, 15) };
+    console.log(JSON.stringify(Object.fromEntries(Object.entries(sets).map(([name, y]) =>
+      [name, { y, best: Object.fromEntries(Object.keys(tool.OBJECTIVES).map((o) => {
+        const line = tool.best(o, y); return [o, [...line, tool.value(o, ...line, y)]]; })) }]))));"""
+    return run(tmp_path_factory, "bowl", code)
+
+
+def test_every_best_line_of_the_bowl_is_the_lowest(bowl):
     sm = pytest.importorskip("statsmodels.api")
-    code = """console.log(JSON.stringify([0, 9].map((c) => [tool.calculate(3, 0.25, c),
-      tool.calculate(5.25, 0.25, c)])));"""
-    raw, centred = run(tmp_path_factory, "bowl", code)
-    for m, x in ((raw[0], X11), (centred[0], X11 - X11.mean())):
-        fitted = sm.OLS(Y11, sm.add_constant(x)).fit()
-        np.testing.assert_allclose(m["best"], fitted.params, rtol=1e-9)
-        assert m["lowest"] == pytest.approx(fitted.ssr)
-        covariance = fitted.cov_params()
-        expected = covariance[0, 1] / np.sqrt(covariance[0, 0] * covariance[1, 1])
-        assert m["r"] == pytest.approx(expected, abs=1e-9)
-    assert raw[0]["r"] == pytest.approx(-0.943, abs=0.0005)
-    for m, intercept in zip(raw, (3, 5.25), strict=True):  # the two other lines of the figure
-        assert m["ss"] == pytest.approx(np.sum((Y11 - intercept - 0.25 * X11) ** 2))
+    optimize = pytest.importorskip("scipy.optimize")
+    b0, b1 = np.meshgrid(np.linspace(-15, 25, 401), np.linspace(-1.5, 2, 351))
+    design = sm.add_constant(X11)
+    for name, case in bowl.items():
+        y = np.array(case["y"])
+        np.testing.assert_allclose(case["best"]["squares"][:2], sm.OLS(y, design).fit().params)
+        absolute = sm.QuantReg(y, design).fit(0.5).params
+        lowest = np.sum(np.abs(y - design @ absolute))
+        assert case["best"]["absolute"][2] == pytest.approx(lowest, abs=1e-4), name
+        for objective, (a, b, value) in case["best"].items():
+            grid = bowl_value(objective, b0, b1, y)
+            assert value == pytest.approx(
+                bowl_value(objective, np.array([[a]]), np.array([[b]]), y)[0, 0]
+            )
+            assert value <= grid.min() + 1e-9, (name, objective)
+            # The lowest places of the grid, polished, do not get below it either.
+            for k in np.argsort(grid, axis=None)[:20:4]:
+                start = [b0.flat[k], b1.flat[k]]
+                polished = optimize.minimize(
+                    lambda p, o=objective, y=y: bowl_value(o, p[0], np.array([[p[1]]]), y)[0, 0],
+                    start,
+                    method="Nelder-Mead",
+                )
+                assert value <= polished.fun + 1e-9, (name, objective)
+
+
+def test_the_outlier_button_moves_the_lines_of_the_two_sums_of_powers(bowl):
+    """The question above the tool: which best lines move?"""
+
+    def move(name, objective):
+        line, other = (
+            np.polyval(bowl[k]["best"][objective][1::-1], [4, 14]) for k in ("book", name)
+        )
+        return np.max(np.abs(line - other))
+
+    assert move("low", "quartic") > move("low", "squares") > 1.5
+    assert [move("low", o) for o in ("perpendicular", "absolute", "median")] == pytest.approx(
+        [0, 0, 0]
+    )
+    # It depends on the point: at x = 14, in the half of the data that it fits, the median moves too.
+    assert move("lever", "median") > 1.5
 
 
 def test_repeated_experiments_have_the_coverage_and_the_spread_of_theory(tmp_path_factory):

@@ -13,6 +13,8 @@
 	--accent-soft: #0072b233;
 	--ochre: #d55e00;
 	--third: #009e73;
+	--box: #f6b27a40;  /* an error drawn as a square */
+	--box-edge: #e89a5b;
 	margin: 1.5rem 0;
 }
 
@@ -21,6 +23,8 @@ html[data-theme="dark"] .pid-interactive {
 	--accent-soft: #56b4e933;
 	--ochre: #f08a3c;
 	--third: #2fc79a;
+	--box: #ffc79a59;
+	--box-edge: #ffbd8a;
 }
 
 /* On a screen the tool takes the place of the static image, above its caption. With :keep: the image
@@ -137,6 +141,24 @@ html[data-theme="dark"] .pid-interactive {
 
 .pid-tool__group {
 	display: inline-flex;
+	flex-wrap: wrap;
+}
+
+.pid-tool__buttons.choice {
+	align-items: center;
+	margin: 0 0 0.75rem;
+}
+
+@container (max-width: 24rem) {
+	.pid-tool__buttons.choice button {
+		padding: 0.25rem 0.18rem;
+		font-size: 0.76rem;
+	}
+}
+
+/* Room for two lines, so that the page below stays still when the reader changes the objective. */
+.pid-tool__under .meter[data-meter="value"] small {
+	min-height: 2.7em;
 }
 
 .pid-tool__group button:not(:first-child) {

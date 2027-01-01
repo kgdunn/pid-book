@@ -170,16 +170,34 @@ const TOOLS = {
   },
 
   async bowl(at) {
-    const { page, tool, check } = at, { same, text } = says(at), ss = '[data-meter="ss"] output';
-    await tool.locator(".best").click();
-    await page.waitForTimeout(900);
-    same(await text(ss), "13.76", "the least squares line");
+    const { page, tool, check } = at, { same, text } = says(at), shown = () => text('[data-meter="value"] output'), rest = () => page.waitForTimeout(950);
+    const lowest = { squares: "13.76", quartic: "38.44", perpendicular: "8.20", absolute: "9.15", median: "0.18" }, bowl = tool.locator("canvas.bowl");
+    await choose(at, "button.best");
+    await rest();
+    const pictures = new Set();
+    for (const [objective, value] of Object.entries(lowest)) {  // the line keeps to the best one
+      await choose(at, `[data-objective=${objective}]`);
+      await rest();
+      same(await shown(), value, `the best line for ${objective}`);
+      pictures.add(await pixels(bowl));
+    }
+    check(pictures.size === 5, "the contours do not change with the objective");
+    await choose(at, ".outlier");
+    await rest();
+    same(await shown(), "0.18", "the median, with the outlier");
+    await choose(at, "[data-objective=squares]");
+    await rest();
+    same([await shown(), await text(".outlier")], ["58.98", "Put the data back"], "least squares, with the outlier");
+    await tool.locator(".outlier").click();
     await choose(at, ".centre");
-    await page.waitForTimeout(900);
-    same(await text(ss), "13.76", "the same line, with x from its mean");
-    const bowl = tool.locator("canvas.bowl"), { width, height } = await bowl.boundingBox();  // drag the point, now in the middle
+    await rest();
+    same(await shown(), "13.76", "the data put back, and x from its mean");
+    const { width, height } = await bowl.boundingBox();  // drag the ring, now in the middle
     await bowl.dragTo(bowl, { sourcePosition: { x: 34 + (width - 44) / 2, y: 10 + (height - 36) / 2 }, targetPosition: { x: width * 0.8, y: height / 2 } });
-    check(Number(await text(ss)) > 30, `dragging the point up the side of the bowl gave ${await text(ss)}`);
+    check(Number(await shown()) > 30, `dragging the ring up the side of the bowl gave ${await shown()}`);
+    const line = tool.locator("canvas.line"), box = await line.boundingBox(), at9 = { x: 34 + (7 / 14) * (box.width - 44), y: 10 + ((15.4 - 8.81) / 14.4) * (box.height - 36) };
+    await line.dragTo(line, { sourcePosition: at9, targetPosition: { x: at9.x, y: 40 } });
+    same(await text(".outlier"), "Put the data back", "a data point that the reader dragged");
   },
 
   async repeats(at) {

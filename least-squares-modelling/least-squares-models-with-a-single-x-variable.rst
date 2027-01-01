@@ -51,6 +51,8 @@ We develop **the least squares method** to estimate these parameters; these esti
 
 Presuming we have calculated estimates |b0| and |b1| we can use the model with a new x-observation, :math:`x_i`, and predict its corresponding :math:`\hat{y}_i`. The error value, :math:`e_i`, is generally non-zero, indicating our prediction estimate of :math:`\hat{y}_i` is not exact. All this new nomenclature is illustrated in the figure.
 
+.. _LS_objective_functions:
+
 Minimizing errors as an objective
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -132,14 +134,14 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 
 
 .. interactive:: bowl
-	:ask: Set the line by hand. Can you bring the sum of squares below 14?
+	:ask: Try to find the smallest value of the objective function. Then add an outlier: which best lines move?
 
 	.. figure:: ../figures/least-squares/least-squares-bowl.png
 		:width: 900px
 		:align: center
-		:alt: Left: 11 points with three lines: the least squares line, a line with half its slope and the same intercept, which runs below most points, and a line with half its slope and a higher intercept, which runs through the middle of the points. Right: contours of the sum of squares against the intercept and the slope, a long valley from the upper left to the lower right, with the three lines marked as points. The least squares line is at the lowest point, the second line is on the side of the valley, and the third is on its floor.
+		:alt: Top left: 11 points with three lines: the least squares line, a line with half its slope and the same intercept, which runs below most points, and a line with half its slope and a higher intercept, which runs through the middle of the points. Top right: contours of the sum of squares against the intercept and the slope, a long valley from the upper left to the lower right, with the three lines marked as points. The least squares line is at the lowest point, the second line is on the side of the valley, and the third is on its floor. Bottom: the same contours for the sum of the fourth powers of the errors, the sum of the perpendicular distances, the sum of the absolute errors and the median of the squared errors. The first is a smooth valley, as for the sum of squares; the next two are valleys whose contours have corners; the last has many separate low points. The best line of each lies close to the least squares line.
 
-		Every line on the left is one point on the right, where the contours show the bowl from above. The bowl is a long valley. Halving the slope alone goes up its side; halving the slope and raising the intercept stays near its floor, and fits almost as well as the least squares line.
+		Every line is one point on the bowl, which is seen from above: darker is lower. The bowl is a long valley. Halving the slope alone goes up its side; halving the slope and raising the intercept stays near its floor, and fits almost as well as the least squares line. The other :ref:`objective functions <LS_objective_functions>` have a bowl of another shape, and another best line. That of the median has many separate low points, so a small change in the data can move its best line far.
 
 **Verify for yourself that**:
 
