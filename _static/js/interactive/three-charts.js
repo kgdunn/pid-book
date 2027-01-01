@@ -1,8 +1,9 @@
 // Three charts of the same samples: Shewhart, EWMA and CUSUM. The reader sets when the mean shifts and by how much, and
-// each chart marks its first signal after that. The slider for the time of the shift lies along the axis of the charts,
+// each chart stops at its first signal after that. The slider for the time of the shift lies along the axis of the charts,
 // and the line of the shift can be dragged on each of them. Above each chart stands how it uses the newest sample:
 // Shewhart that sample alone, EWMA a part of it and the rest of its own last value, and CUSUM the sum of all
-// deviations beyond K, which starts again at zero after a signal. The mean of 20 and the sigma of 3 are those of the text; K is half a sigma and H five.
+// deviations beyond K. The shift is always up, so only C+ is drawn. The mean of 20 and the sigma of 3 are those of the
+// text; K is half a sigma and H five.
 // One run is chance, so the average run lengths stand beside it.
 
 import { arrows, between, notches } from "./parts.js";
@@ -36,7 +37,7 @@ export default function (stage) {
       <label class="pid-tool__slider along"><span>The mean shifts after sample</span><output for="three-when"></output>
         <input type="range" id="three-when" min="0" max="${COUNT + 1}" step="any"></label>
       ${row("shewhart", "Shewhart")}${row("ewma", "EWMA")}${row("cusum", "CUSUM")}</div>
-    <p class="pid-tool__key"><span class="plain">Green: the mean of the process, and when it shifts. Orange: outside the limits, which is a false alarm if it comes before the shift</span></p>
+    <p class="pid-tool__key"><span class="plain">Pink: the mean of the process, and when it shifts. Orange: the signal, where the chart stops. An orange point before the shift is a false alarm</span></p>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
         ${notches("three-shift", "Size of the shift", SIZES.map((v) => (v % 0.25 ? "" : v)), 15)}
@@ -47,7 +48,7 @@ export default function (stage) {
         <table class="pid-tool__table"><caption>Samples until a signal, on average</caption>
           <thead><tr><th></th><th>after the shift</th><th>false alarm every</th></tr></thead>
           <tbody>${["Shewhart", "EWMA", "CUSUM"].map((v) => `<tr class="${v.toLowerCase()}"><th>${v}</th><td></td><td></td></tr>`).join("")}</tbody></table>
-        <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, C⁺ above zero and C⁻ below it, with K = 0.5σ and H = 5σ. After a signal it starts again at zero.</p>
+        <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, with K = 0.5σ and H = 5σ. The chart shows C⁺, for a shift up. The averages also count C⁻, for a shift down.</p>
       </div>
     </div>`;
   const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), uniform = seeded(119);  // its first run is close to the averages in the table
@@ -55,7 +56,7 @@ export default function (stage) {
   let when = 20, size = 0.75, lambda = 0.1, noise = [], request = 0, last = 0, wait = 0, plot, signals = {}, known = "";
 
   const samples = () => noise.map((z, i) => measured(z + (i >= when ? size : 0)));
-  const outside = (x, m) => ({ shewhart: x.map((v) => Math.abs(v - MU) > 3 * SD), ewma: m.ewma.map((v) => Math.abs(v - MU) > m.half), cusum: m.cusum.map(([a, b]) => a > H || b > H) });
+  const outside = (x, m) => ({ shewhart: x.map((v) => Math.abs(v - MU) > 3 * SD), ewma: m.ewma.map((v) => Math.abs(v - MU) > m.half), cusum: m.cusum.map(([up]) => up > H) });
   const over = () => noise.length >= COUNT || Object.values(signals).every((v) => v !== null);
   /** New samples up to the shift, without a false alarm among them: the others follow one by one. */
   function restart() {
@@ -71,23 +72,24 @@ export default function (stage) {
   function draw() {
     const x = samples(), m = calculate(x, lambda), t = x.length, at = when + 0.5, by = size * SD;
     signals = Object.fromEntries(Object.entries(outside(x, m)).map(([key, out]) => { const i = out.findIndex((v, k) => k >= when && v); return [key, i < 0 ? null : i + 1 - Math.round(when)]; }));
+    const upTo = Object.fromEntries(Object.entries(signals).map(([key, s]) => [key, s === null ? t : Math.round(when) + s]));  // a chart stops at its signal
     const common = { count: COUNT, every: 20, radius: clamp(canvases[0].clientWidth / 280, 1.3, 2.6) }, tall = Math.max(1.75 * m.half, 1.45 * SD);
-    plot = chart(canvases[0], { ...common, values: x, shift: { at, by }, y: [MU - 4.4 * SD, MU + 4.4 * SD], center: MU, limits: [MU - 3 * SD, MU + 3 * SD], yTicks: [11, 20, 29] });
-    const second = chart(canvases[1], { ...common, values: m.ewma, shift: { at, by }, y: [MU - tall, MU + tall], center: MU, limits: [MU - m.half, MU + m.half], yTicks: [MU - m.half, MU, MU + m.half].map((v) => [v, v.toFixed(1)]) });
-    const sums = [0, 1].map((k) => m.cusum.map((v) => (k ? -v[k] : v[k]) || 0));
-    const third = chart(canvases[2], { ...common, values: sums, shift: { at, by: null }, y: [-1.75 * H, 1.75 * H], center: 0, limits: [-H, H], names: ["−H", "H"], yTicks: [-H, 0, H] });
+    plot = chart(canvases[0], { ...common, values: x.slice(0, upTo.shewhart), shift: { at, by }, y: [MU - 4.4 * SD, MU + 4.4 * SD], center: MU, limits: [MU - 3 * SD, MU + 3 * SD], yTicks: [11, 20, 29] });
+    const second = chart(canvases[1], { ...common, values: m.ewma.slice(0, upTo.ewma), shift: { at, by }, y: [MU - tall, MU + tall], center: MU, limits: [MU - m.half, MU + m.half], yTicks: [MU - m.half, MU, MU + m.half].map((v) => [v, v.toFixed(1)]) });
+    const third = chart(canvases[2], { ...common, values: m.cusum.slice(0, upTo.cusum).map(([up]) => up), shift: { at, by: null }, y: [-0.25 * H, 1.75 * H], center: 0, limits: [0, H], names: ["", "H"], yTicks: [0, H] });
     for (const [p, key] of [[plot, "shewhart"], [second, "ewma"], [third, "cusum"]]) {
-      const { ctx, c } = p, first = signals[key], [low, high] = [p.iy(p.h - 26), p.iy(10)], out = find(`.${key} output`);
-      if (first !== null) { ctx.globalAlpha = 0.18; p.area([[when + first - 0.5, low], [t + 0.5, low], [t + 0.5, high], [when + first - 0.5, high]], c.ochre); ctx.globalAlpha = 1; }
-      p.ring(at, key === "cusum" ? 0 : MU, getComputedStyle(stage).getPropertyValue("--third").trim(), 6);
+      const first = signals[key], out = find(`.${key} output`), end = upTo[key], own = { shewhart: x, ewma: m.ewma, cusum: m.cusum.map(([up]) => up) }[key];
+      if (first !== null) p.dot(end, own[end - 1], p.c.ochre, 6);
+      p.ring(at, key === "cusum" ? 0 : MU, getComputedStyle(canvases[0]).getPropertyValue("--mean").trim(), 6);
       out.textContent = first === null ? `no signal${t < COUNT ? " yet" : ""}` : size ? `signal after ${first}` : "false alarm";
       out.classList.toggle("signal", first !== null);
     }
-    // How each chart uses the newest sample, in the symbols of the text.
-    const v = x.at(-1).toFixed(1), rest = Number((1 - lambda).toFixed(2)), before = (t > 1 ? m.ewma[t - 2] : MU).toFixed(2), [up] = m.cusum[t - 1], was = t > 1 && m.cusum[t - 2][0] <= H ? m.cusum[t - 2][0] : 0;
-    find(".shewhart .sum").textContent = `x = ${v}`;
-    find(".ewma .sum").textContent = `${lambda} × ${v} + ${rest} × ${before} = ${(lambda * v + rest * before).toFixed(2)}`;
-    find(".cusum .sum").textContent = `C⁺ = ${was.toFixed(1)} + (${v} − 20) − 1.5${up > 0 ? ` = ${up.toFixed(1)}` : " < 0, so 0"}`;
+    // How each chart uses its newest sample, in the symbols of the text.
+    const v = (key) => x[upTo[key] - 1].toFixed(1), rest = Number((1 - lambda).toFixed(2)), before = (upTo.ewma > 1 ? m.ewma[upTo.ewma - 2] : MU).toFixed(2);
+    const [[up], [last]] = [m.cusum[upTo.cusum - 1], m.cusum[upTo.cusum - 2] ?? [0]], was = last > H ? 0 : last;
+    find(".shewhart .sum").textContent = `x = ${v("shewhart")}`;
+    find(".ewma .sum").textContent = `${lambda} × ${v("ewma")} + ${rest} × ${before} = ${(lambda * v("ewma") + rest * before).toFixed(2)}`;
+    find(".cusum .sum").textContent = `C⁺ = ${was.toFixed(1)} + (${v("cusum")} − 20) − 1.5${up > 0 ? ` = ${up.toFixed(1)}` : " < 0, so 0"}`;
     placing.value = at;
     placing.setAttribute("aria-valuetext", Math.round(when));
     find('[for="three-when"]').textContent = Math.round(when);

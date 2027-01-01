@@ -313,11 +313,12 @@ const TOOLS = {
     same(await when(), "35", "the line of the shift, dragged on the CUSUM chart");
     await tool.locator("canvas.shewhart").press("ArrowRight");
     same(await when(), "36", "the time of the shift, after an arrow key");
-    // Repeat the calculations of the newest sample from the numbers on the screen.
+    // Each chart stops at its signal: repeat its calculation there from the numbers on the screen.
     const numbers = async (key) => (await text(`.${key} .sum`)).replace("C⁺", "").match(/[\d.]+/g).map(Number), [weight, x, rest, last, estimate] = await numbers("ewma");
     same((weight * x + rest * last).toFixed(2), estimate.toFixed(2), "the EWMA's printed sum");
-    const [was, again, , , now = 0] = await numbers("cusum");
-    same([again, Math.max(0, was + x - 20 - 1.5).toFixed(1)], [x, now.toFixed(1)], "the CUSUM's printed sum");
+    const [was, newest, , , now = 0] = await numbers("cusum"), signalled = (await signals()).map((s) => s.startsWith("signal after"));
+    same(Math.max(0, was + newest - 20 - 1.5).toFixed(1), now.toFixed(1), "the CUSUM's printed sum");
+    same([estimate > 22.06, now > 15], signalled.slice(1), `outside the limits, for an EWMA of ${estimate} and a CUSUM of ${now}`);
     await slide(tool, "three-lambda", 7);  // the same samples: with lambda = 1 the EWMA is the Shewhart chart
     same([(await signals())[1], (await averages()).slice(2, 4)], [(await signals())[0], (await averages()).slice(0, 2)], "λ = 1");
     await tool.locator(".again").click();

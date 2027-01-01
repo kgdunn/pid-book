@@ -13,6 +13,7 @@
 	--accent-soft: #0072b233;
 	--ochre: #d55e00;
 	--third: #009e73;
+	--mean: #c2188a;  /* the mean of a process: distinct from the blue of its samples and the orange of a signal */
 	--thumb: 1.25rem;  /* of a slider */
 	--box: #f6b27a40;  /* an error drawn as a square */
 	--box-edge: #e89a5b;
@@ -24,6 +25,7 @@ html[data-theme="dark"] .pid-interactive {
 	--accent-soft: #56b4e933;
 	--ochre: #f08a3c;
 	--third: #2fc79a;
+	--mean: #ff4d9d;
 	--box: #ffc79a59;
 	--box-edge: #ffbd8a;
 }
@@ -418,7 +420,7 @@ html[data-theme="dark"] .pid-interactive {
    34px at its left and 10px at its right (scales in plot.js). */
 .pid-tool__slider.along {
 	margin-bottom: 0.25rem;
-	--accent: var(--third);
+	--accent: var(--mean);
 }
 
 .pid-tool .pid-tool__slider.along input[type="range"] {

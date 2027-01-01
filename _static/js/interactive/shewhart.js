@@ -1,7 +1,7 @@
 // The run length of a Shewhart chart. Ten subgroups are on target, and then the mean shifts by so many sigma. Each new
 // subgroup mean is a draw from the shifted distribution, which lies on its side at the right on the same axis: inside
 // the limits with probability beta, and outside them, a signal, with 1 - beta. The run length is the number of draws
-// until the first one outside. A green step shows the mean of the process, and where it shifts. The axis is in units of sigma of the raw data, so a larger subgroup pulls the limits in.
+// until the first one outside. A pink step shows the mean of the process, and where it shifts. The axis is in units of sigma of the raw data, so a larger subgroup pulls the limits in.
 // By itself the tool runs one shift after another; a reader's own shift runs until the chart signals.
 
 import { arrows, meter, notches, result, slider } from "./parts.js";
@@ -26,7 +26,7 @@ export default function (stage) {
   stage.style = "--beta: var(--accent)";
   stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
       <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.2)" aria-label="A Shewhart chart of subgroup means, and at its right the distribution that each new mean comes from. The arrow keys change the shift."></canvas>
-      <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. Green: the mean of the process, which shifts after subgroup 10. At the right: the distribution of the subgroup means after the shift</span></p>
+      <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. Pink: the mean of the process, which shifts after subgroup 10. At the right: the distribution of the subgroup means after the shift</span></p>
       ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
