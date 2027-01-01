@@ -10,6 +10,9 @@ from docutils.parsers.rst import Directive, directives
 
 CONTROL_HEIGHT = 30
 
+# YouTube refuses to play (error 153) when the browser does not tell it which site the player is on.
+REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 
 def get_size(d, key):
     if key not in d:
@@ -110,6 +113,7 @@ def visit_youtube_node_html(self, node):
         }
         attrs = {
             "src": embed_url(node["id"]),
+            "referrerpolicy": REFERRER_POLICY,
             "style": css(style),
         }
         self.body.append(self.starttag(youtube(), "iframe", **attrs))
@@ -129,6 +133,7 @@ def visit_youtube_node_html(self, node):
         }
         attrs = {
             "src": embed_url(node["id"]),
+            "referrerpolicy": REFERRER_POLICY,
             "style": css(style),
         }
         # A browser does not parse what is written inside an iframe, where starttag would put every label but the
