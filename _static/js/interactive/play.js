@@ -5,7 +5,8 @@
 //   autoplay(stage, { begin, step, end })
 //     begin()   the play starts, or starts again: move at once, from where the reader left the tool
 //     step(ms)  that much time has passed; returns { x, y, above }: where the thing that moves is now,
-//               in px on the plot, and whether the plot is free above it (or else below it)
+//               in px on the plot, and whether the plot is free above it (or else below it). For a slider
+//               that moves, return atThumb(slider): the invitation then lies on its track, beside the thumb
 //     end()     the reader takes over (optional): finish what was half done
 //   In the stage: a button with the class pid-tool__play, and, in the element that holds the plot, one
 //   with the class pid-tool__invite. It is shown while the tool plays, and travels with what moves.
@@ -23,13 +24,13 @@ export function autoplay(stage, { begin, step, end = () => {} }) {
 
   // Above the point the invitation leans to the left, and below it to the right, always on the plot. To change
   // sides it fades out and in again, since on its way it would pass over the point.
-  function follow({ x, y, above }, ms) {
-    const { offsetWidth: w, offsetHeight: h } = invite, room = invite.parentNode, want = above && y - APART - h > 0;
+  function follow({ x, y, above, beside = 0 }, ms) {
+    const { offsetWidth: w, offsetHeight: h } = invite, room = invite.parentNode, want = above && (beside > 0 || y - APART - h > 0);
     side ??= want;
     shown = Math.min(1, shown + (want === side ? ms : -ms) / FADE);
     if (shown <= 0) [side, shown] = [want, 0];
-    const left = Math.min(Math.max(side ? x + ASIDE - w : x - ASIDE, 0), room.clientWidth - w);
-    invite.style.transform = `translate(${left}px, ${side ? y - APART - h : y + APART}px)`;
+    const reach = beside ? -beside : ASIDE, left = Math.min(Math.max(side ? x + reach - w : x - reach, 0), room.clientWidth - w);
+    invite.style.transform = `translate(${left}px, ${beside ? y - h / 2 : side ? y - APART - h : y + APART}px)`;
     invite.style.opacity = shown;
   }
 
@@ -75,6 +76,14 @@ export function autoplay(stage, { begin, step, end = () => {} }) {
   button.addEventListener("click", () => set(!playing));
   set(true);
   return { stop: () => playing && set(false) };  // for a drag that a finger has begun
+}
+
+/** The place for the invitation beside the thumb of a slider, on the side where the track is longer. The slider is in
+ *  the element that holds the plot, and the invitation has the class `line`. */
+export function atThumb(slider) {
+  const own = slider.getBoundingClientRect(), plot = slider.closest(".pid-tool__plot").getBoundingClientRect();
+  const thumb = 1.25 * parseFloat(getComputedStyle(document.documentElement).fontSize), along = (slider.value - slider.min) / (slider.max - slider.min);
+  return { x: own.left - plot.left + thumb / 2 + along * (own.width - thumb), y: own.top - plot.top + own.height / 2, above: along > 0.5, beside: thumb / 2 + 8 };
 }
 
 /** A play that goes round `stops`, each a list of numbers, and rests at each of them.
