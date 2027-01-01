@@ -1,0 +1,461 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Mixture experiments"
+msgstr "혼합물 실험"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Mixture experiments are used to optimize recipes: the factors being varied are the proportions of "
+"the ingredients that make up a blend. They arise constantly in fine chemicals, pharmaceuticals, "
+"food manufacturing, and polymer processing. As with factorial systems, there are screening and "
+"optimization designs for mixtures, but the analysis differs in an important way, because the "
+"ingredient proportions are not free to move independently."
+msgstr ""
+"혼합물 실험은 레시피를 최적화하는 데 사용합니다. 바꾸는 요인은 혼합물을 이루는 원료의 비율입니다. 혼합물 실험은 정밀화학, 제약, 식품 제조, 고분자 가공에서 끊임없이 "
+"나타납니다. 요인 설계와 마찬가지로 혼합물에도 선별 설계와 최적화 설계가 있습니다. 그러나 원료의 비율을 서로 독립적으로 바꿀 수 없으므로 분석 방법에는 중요한 차이가 "
+"있습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "The mixture constraint"
+msgstr "혼합물 제약"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The defining feature of a mixture experiment is the *mixture constraint*. If :math:`x_1, x_2, "
+"\\ldots, x_q` are the proportions of the :math:`q` ingredients, they must sum to a constant:"
+msgstr ""
+"혼합물 실험의 결정적인 특징은 **혼합물 제약**\\ 입니다. :math:`x_1, x_2, \\ldots, x_q`\\ 가 :math:`q`\\ 개 원료의 비율이라면, 그 "
+"합은 일정해야 합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"(the right-hand side is :math:`100` if you prefer percentages, or any positive constant if you mix"
+" by weight or volume). The key assumption is that the response depends only on the *proportions* "
+"of the ingredients, not on the total amount of mixture made."
+msgstr ""
+"(백분율을 선호하면 우변은 :math:`100`\\ 이고, 무게나 부피로 혼합하면 임의의 양의 상수입니다). 핵심 가정은 반응이 원료의 **비율**\\ 에만 의존하고, 만든 "
+"혼합물의 총량에는 의존하지 않는다는 것입니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The constraint has one immediate consequence: you cannot change a single ingredient proportion on "
+"its own. If you raise :math:`x_i`, then at least one other proportion :math:`x_j` must fall to "
+"keep the sum at one. The ingredient proportions therefore cannot be made orthogonal, and their "
+"effects cannot be estimated independently, unlike the factors of a :ref:`factorial design <DOE-"
+"two-level-factorials>`."
+msgstr ""
+"이 제약에서 바로 나오는 결과가 하나 있습니다. 원료 하나의 비율만 따로 바꿀 수 없다는 것입니다. :math:`x_i`\\ 를 높이면 합을 일(*one*)로 유지하기 위해 "
+"적어도 하나의 다른 비율 :math:`x_j`\\ 가 낮아져야 합니다. 따라서 :ref:`요인 설계 <DOE-two-level-factorials>`\\ 의 요인과 달리, "
+"원료의 비율은 서로 직교하게 만들 수 없고 그 효과를 독립적으로 추정할 수도 없습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle, "
+"usually drawn as a :index:`ternary plot`: each vertex is a pure component, each edge is a two-"
+"ingredient blend, and the interior holds the full three-ingredient blends. Constraints such as "
+"lower or upper bounds on an ingredient cut the simplex down to a smaller region inside it."
+msgstr ""
+"기하학적으로 허용되는 설정은 **심플렉스**\\ 를 이룹니다. 원료가 세 개이면 심플렉스는 삼각형이며, 보통 :index:`삼각 그림 <ternary plot>`\\ 으로 "
+"그립니다. 각 꼭짓점은 순수 성분이고, 각 변은 두 원료의 혼합물이며, 내부는 세 원료가 모두 들어간 혼합물입니다. 원료의 하한이나 상한과 같은 제약은 심플렉스를 그 안의 더 "
+"작은 영역으로 줄입니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "How the constraint changes the model"
+msgstr "제약에 따라 모형이 달라지는 방식"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The mixture constraint removes three kinds of term that appear in ordinary response-surface "
+"models. Each removal is a case of :ref:`perfect collinearity <DOE-categorical-factors>`: a column "
+"of the model matrix :math:`\\mathbf{X}` equals a linear combination of other columns, so "
+":math:`\\mathbf{X}^T\\mathbf{X}` is singular, cannot be inverted, and the least squares "
+"coefficients are not unique."
+msgstr ""
+"혼합물 제약이 있으면 일반적인 반응 표면 모형에 나타나는 세 종류의 항이 없어집니다. 각 항이 없어지는 것은 모두 :ref:`완전한 공선성 <DOE-categorical-"
+"factors>`\\ 의 경우입니다. 모형 행렬 :math:`\\mathbf{X}`\\ 의 한 열이 다른 열들의 선형 결합과 같으므로, "
+":math:`\\mathbf{X}^T\\mathbf{X}`\\ 는 특이 행렬이 되어 역행렬을 구할 수 없고 최소제곱 계수는 유일하지 않습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"*No intercept.* If the model has one term per ingredient, those :math:`q` columns sum to a column "
+"of ones in every row, which is the intercept column. The intercept is therefore redundant and is "
+"dropped. This is the same singularity met when a :ref:`categorical factor is given one dummy per "
+"level <DOE-categorical-factors>` alongside an intercept."
+msgstr ""
+"**절편이 없습니다.** 모형에 원료마다 항이 하나씩 있으면, 이 :math:`q`\\ 개 열의 합은 모든 행에서 일이 되며, 이는 절편 열과 같습니다. 따라서 절편은 "
+"불필요하므로 제외합니다. 이것은 절편이 있는 모형에서 :ref:`범주형 요인의 수준마다 더미 변수를 하나씩 둘 때 <DOE-categorical-factors>` 나타나는 "
+"특이성과 같습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "*No pure quadratic terms.* Using the constraint, :math:`x_i = 1 - \\sum_{j \\ne i} x_j`, so"
+msgstr "**순수 제곱항이 없습니다.** 제약 :math:`x_i = 1 - \\sum_{j \\ne i} x_j`\\ 를 사용하면 다음과 같습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"A pure quadratic :math:`x_i^2` is thus a linear combination of the ingredient's own linear term "
+"and its cross-products with the other ingredients. Once the linear and two-factor terms are in the"
+" model, the pure quadratics add nothing and must be left out."
+msgstr ""
+"따라서 순수 제곱항 :math:`x_i^2`\\ 은 그 원료 자신의 선형 항과, 그 원료와 다른 원료의 교차곱의 선형 결합입니다. 선형 항과 두 요인 항이 모형에 있으면 순수 "
+"제곱항은 아무것도 더하지 않으므로 제외해야 합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"*No process-variable main effects (when the process variable is crossed with every ingredient's "
+"linear term).* If a process variable :math:`z` (an ordinary factor such as temperature) is crossed"
+" with every ingredient, then :math:`z x_1 + z x_2 + \\cdots + z x_q = z\\,(x_1 + \\cdots + x_q) = "
+"z`, so the main effect of :math:`z` is redundant with its interactions and is dropped."
+msgstr ""
+"**공정 변수의 주효과가 없습니다(공정 변수를 모든 원료의 선형 항과 교차시킬 때).** 공정 변수 :math:`z`\\ (온도와 같은 일반적인 요인)를 모든 원료와 교차시키면"
+" :math:`z x_1 + z x_2 + \\cdots + z x_q = z\\,(x_1 + \\cdots + x_q) = z`\\ 이므로, :math:`z`\\ 의 주효과는"
+" 그 교호작용들과 중복되어 제외합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Scheffé models"
+msgstr "Scheffé 모형"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The standard models for a mixture response are the *Scheffé* models (Scheffé, 1958, in the "
+"references below), which build in the removals above. In :math:`q` ingredients, the first-order "
+"model is"
+msgstr ""
+"혼합물 반응의 표준 모형은 **Scheffé** 모형(Scheffé, 1958, 아래 참고 문헌)이며, 위에서 설명한 항들이 처음부터 빠져 있습니다. 원료가 "
+":math:`q`\\ 개일 때 일차 모형은 다음과 같습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "the second-order model adds the two-ingredient blends,"
+msgstr "이차 모형에는 두 원료의 혼합 항이 추가됩니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "and the special-cubic model adds the three-ingredient blends,"
+msgstr "특수 삼차 모형에는 세 원료의 혼합 항이 추가됩니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"None of these has an intercept or a pure quadratic term. The linear coefficient :math:`\\beta_i` "
+"is the response at the pure component :math:`x_i = 1`; a positive :math:`\\beta_{ij}` means a "
+"blend of the two ingredients gives a response above the linear-blending value :math:`\\beta_i x_i "
+"+ \\beta_j x_j` (synergistic blending), and a negative one a response below it (antagonistic "
+"blending). The departure is :math:`\\beta_{ij} x_i x_j`, largest at the 50:50 blend, where it "
+"equals :math:`\\beta_{ij}/4`. Whether a response above or below linear blending is wanted depends "
+"on the response. These readings hold in the Scheffé form: rewriting the model through the mixture "
+"constraint gives the same fitted surface with different coefficients."
+msgstr ""
+"이 모형들에는 모두 절편이나 순수 제곱항이 없습니다. 선형 계수 :math:`\\beta_i`\\ 는 순수 성분 :math:`x_i = 1`\\ 에서의 반응입니다. "
+":math:`\\beta_{ij}`\\ 가 양수이면 두 원료의 혼합물에서 반응이 선형 혼합값 :math:`\\beta_i x_i + \\beta_j x_j`\\ 보다 "
+"높고(상승적 혼합), 음수이면 그보다 낮습니다(길항적 혼합). 그 차이는 :math:`\\beta_{ij} x_i x_j`\\ 이며, 50:50 혼합물에서 가장 크고 그 값은 "
+":math:`\\beta_{ij}/4`\\ 입니다. 선형 혼합보다 높은 반응이 바람직한지 낮은 반응이 바람직한지는 반응에 따라 다릅니다. 이러한 해석은 Scheffé 형태에서 "
+"성립합니다. 혼합물 제약을 사용하여 모형을 다시 쓰면 적합된 표면은 같지만 계수는 달라집니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The support points of these models sit at recognisable places on the simplex. A second-order "
+"Scheffé model in three ingredients has six terms (three linear, three blends), and its natural "
+"runs are the three pure-component vertices and the three edge midpoints. These six runs are the "
+":index:`simplex-lattice design` for a second-order model in three ingredients. The overall "
+"centroid is a common extra run, held back to check the fit. Adding it gives seven runs, the "
+":index:`simplex-centroid design` in three ingredients. In general, a :math:`\\{q, m\\}` simplex-"
+"lattice design takes every blend of :math:`q` ingredients whose proportions are multiples of "
+":math:`1/m`, which is :math:`(q+m-1)!/(m!\\,(q-1)!)` runs, and a simplex-centroid design takes the"
+" :math:`2^q - 1` blends of one, two, and so on up to all :math:`q` ingredients in equal "
+"proportions. For three ingredients the seven runs of the simplex-centroid design are also the "
+"support of the seven-term special-cubic model, whose :math:`\\beta_{123}` needs the centroid."
+msgstr ""
+"이 모형들의 지지점은 심플렉스에서 쉽게 알아볼 수 있는 위치에 있습니다. 원료가 세 개인 이차 Scheffé 모형에는 여섯 개의 항(선형 세 개, 혼합 세 개)이 있으며, "
+"여기에 자연스러운 실험은 세 순수 성분 꼭짓점과 세 변의 중점입니다. 이 여섯 번의 실험이 원료가 세 개인 이차 모형의 :index:`심플렉스 격자 설계 <simplex-"
+"lattice design>`\\ 입니다. 흔히 전체 중심을 추가 실험으로 수행하며, 이 실험은 적합에 사용하지 않고 남겨 두었다가 적합을 확인하는 데 사용합니다. 이를 더하면"
+" 실험은 일곱 번이 되며, 이것이 원료가 세 개인 :index:`심플렉스 중심 설계 <simplex-centroid design>`\\ 입니다. 일반적으로 "
+":math:`\\{q, m\\}` 심플렉스 격자 설계는 비율이 :math:`1/m`\\ 의 배수인 :math:`q`\\ 개 원료의 모든 혼합물을 사용하며, 실험은 "
+":math:`(q+m-1)!/(m!\\,(q-1)!)`\\ 개입니다. 심플렉스 중심 설계는 원료 한 개, 두 개, 그리고 :math:`q`\\ 개 전부에 이르기까지 원료를 같은"
+" 비율로 섞은 :math:`2^q - 1`\\ 개의 혼합물을 사용합니다. 원료가 세 개일 때 심플렉스 중심 설계의 일곱 실험은 항이 일곱 개인 특수 삼차 모형의 지지점이기도 "
+"하며, 이 모형의 :math:`\\beta_{123}`\\ 에는 중심이 필요합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"A triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom "
+"left and x3 = 1 at the bottom right. Six closed points mark the three corners and the middle of "
+"each of the three sides; one of the middle points is labelled binary blend. An open point at the "
+"centre of the triangle is labelled centroid (check run)."
+msgstr ""
+"꼭짓점이 세 가지 순수 원료인 삼각형. x1 = 1은 위쪽, x2 = 1은 왼쪽 아래, x3 = 1은 오른쪽 아래에 있습니다. 여섯 개의 속이 찬 점이 세 꼭짓점과 세 변의 "
+"가운데를 표시하며, 변의 가운데에 있는 점 하나에 binary blend(두 원료 혼합물)라고 적혀 있습니다. 삼각형 중심의 속이 빈 점에는 centroid (check "
+"run)(중심, 확인용 실험)이라고 적혀 있습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Support points of a second-order Scheffé model in three ingredients: the three pure-component "
+"vertices and the three binary-blend edge midpoints, with the overall centroid as an optional check"
+" run."
+msgstr "원료가 세 개인 이차 Scheffé 모형의 지지점: 세 순수 성분 꼭짓점과, 두 원료 혼합물인 세 변의 중점. 전체 중심은 선택적인 확인용 실험입니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Lower bounds and pseudocomponents"
+msgstr "하한과 의사 성분"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Ingredients often carry lower bounds: a recipe may need at least some of each component. In this "
+"subsection only, :math:`a_i` stands for the actual proportion of ingredient :math:`i`, and "
+":math:`x_i` for its pseudocomponent, defined below. Suppose three ingredients :math:`a_1, a_2, "
+"a_3` obey :math:`0.2 \\le a_1 \\le 0.8`, :math:`0.2 \\le a_2 \\le 0.8`, and :math:`0.0 \\le a_3 "
+"\\le 0.6`. Each lower bound removes a strip along the edge opposite that ingredient's vertex. The "
+"region that remains is still a simplex, a smaller triangle of the same shape and orientation as "
+"the original, here with vertices :math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)` and :math:`(0.2, "
+"0.2, 0.6)`. The upper bounds quoted here are the values the lower bounds imply, :math:`U_i = L_i +"
+" 1 - \\sum_j L_j`, so they remove nothing further. The same kind of design is then optimal for the"
+" constrained region as for the full one, once we work in *pseudocomponents*:"
+msgstr ""
+"원료에는 하한이 있는 경우가 많습니다. 레시피에 각 성분이 적어도 어느 정도는 필요할 수 있기 때문입니다. 이 소절에서만 :math:`a_i`\\ 는 원료 :math:`i`\\"
+" 의 실제 비율을, :math:`x_i`\\ 는 아래에서 정의하는 그 의사 성분을 나타냅니다. 세 원료 :math:`a_1, a_2, a_3`\\ 이 :math:`0.2 "
+"\\le a_1 \\le 0.8`, :math:`0.2 \\le a_2 \\le 0.8`, :math:`0.0 \\le a_3 \\le 0.6`\\ 을 만족한다고 합시다. 각 "
+"하한은 그 원료의 꼭짓점과 마주 보는 변을 따라 띠 모양의 부분을 잘라 냅니다. 남는 영역은 여전히 심플렉스이며, 원래의 삼각형과 모양과 방향이 같은 더 작은 삼각형입니다. "
+"여기서 그 꼭짓점은 :math:`(0.8, 0.2, 0)`, :math:`(0.2, 0.8, 0)`, :math:`(0.2, 0.2, 0.6)`\\ 입니다. 여기에 제시한 "
+"상한은 하한에서 유도되는 값 :math:`U_i = L_i + 1 - \\sum_j L_j`\\ 이므로 더 잘라 내는 것이 없습니다. 이때 **의사 성분**\\ 을 사용하면, "
+"전체 영역에서 최적인 것과 같은 종류의 설계가 제약이 있는 영역에서도 최적입니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponents lie between "
+"zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 1` does not mean a pure "
+"first ingredient: with :math:`\\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = "
+"0.2`, and :math:`a_3 = 0.0`. An upper bound tighter than the implied one, or a constraint on "
+"several ingredients together, leaves a region that is not a simplex, as in the fruit-punch example"
+" of the next figure. Its design is then built from the extreme vertices of the region (Piepel, "
+"1988, in the readings below) or by an optimal-design algorithm."
+msgstr ""
+"여기서 :math:`L_i`\\ 는 원료 :math:`i`\\ 의 하한입니다. 의사 성분은 영과 일 사이에 있으며 혼합물 제약을 만족합니다. :math:`x_1 = 1`\\ 인"
+" 실험은 순수한 첫 번째 원료를 뜻하지 않습니다. 여기서는 :math:`\\sum L_i = 0.4`\\ 이므로 :math:`a_1 = 0.8`, :math:`a_2 = "
+"0.2`, :math:`a_3 = 0.0`\\ 을 뜻합니다. 상한이 유도된 값보다 더 엄격하거나 여러 원료에 함께 적용되는 제약이 있으면, 다음 그림의 과일 펀치 예에서처럼 "
+"심플렉스가 아닌 영역이 남습니다. 이때는 영역의 극단 꼭짓점으로(Piepel, 1988, 아래 읽을거리) 또는 최적 설계 알고리즘으로 설계를 만듭니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Two drawings under the title How a mixture design is just a constraint in an ordinary factorial. "
+"On the left is a cube with one axis for each of pineapple, orange and watermelon, from 0% to 100%;"
+" a triangular plane cuts through the cube and joins the three corners where one ingredient is at "
+"100%. On the right is the same triangle seen face on, with orange at the top, watermelon at the "
+"bottom left and pineapple at the bottom right. Dashed lines from each corner to the middle of the "
+"opposite side meet at the centre, labelled as the (33%, 33%, 33%) blend. A shaded area at the "
+"orange corner, which continues as a band along the side from orange to pineapple, is labelled "
+"Infeasible region."
+msgstr ""
+"제목이 How a mixture design is just a constraint in an ordinary factorial(혼합물 설계는 일반적인 요인 설계에 제약을 더한 "
+"것일 뿐이다)인 두 개의 그림. 왼쪽은 파인애플, 오렌지, 수박을 각각 축으로 하고 0%에서 100%까지 표시한 정육면체이며, 삼각형 평면이 정육면체를 자르면서 한 원료가 "
+"100%인 세 꼭짓점을 잇습니다. 오른쪽은 같은 삼각형을 정면에서 본 것으로, 오렌지는 위쪽, 수박은 왼쪽 아래, 파인애플은 오른쪽 아래에 있습니다. 각 꼭짓점에서 마주 보는 "
+"변의 가운데로 그은 파선들은 중심에서 만나며, 중심에는 (33%, 33%, 33%) 혼합물이라고 표시되어 있습니다. 오렌지 꼭짓점에 있는 음영 영역은 오렌지에서 파인애플로 가는"
+" 변을 따라 띠 모양으로 이어지며, Infeasible region(실행할 수 없는 영역)이라고 표시되어 있습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The simplex of three ingredients drawn as a plane inside the cube of three ordinary factors "
+"(left), and the same simplex seen face on (right). The shaded area is infeasible, so the runs are "
+"placed in the part that remains. The example finds a lowest-cost fruit-punch recipe that still "
+"meets a taste target, with the shaded region ruling out combinations that are too acidic."
+msgstr ""
+"세 개의 일반적인 요인으로 이루어진 정육면체 안의 평면으로 그린 세 원료의 심플렉스(왼쪽)와 같은 심플렉스를 정면에서 본 그림(오른쪽). 음영 영역은 실행할 수 없으므로 남은 "
+"부분에 실험을 배치합니다. 이 예에서는 맛의 목표를 만족하면서 비용이 가장 낮은 과일 펀치 레시피를 찾으며, 음영 영역은 산도가 너무 높은 조합을 제외합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Mixture experiments with process variables"
+msgstr "공정 변수가 있는 혼합물 실험"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"In practice the ingredients are rarely the only factors of interest. Ordinary *process variables*,"
+" such as temperature or mixing speed, often matter too. Such a study is a *mixture-process "
+"variable* experiment, and its model is built by crossing a Scheffé model in the ingredients with a"
+" response-surface model in the process variables. Following the removals above, the combined model"
+" has no intercept and no process-variable main effects."
+msgstr ""
+"실제로는 원료만 관심 있는 요인인 경우가 드뭅니다. 온도나 혼합 속도와 같은 일반적인 **공정 변수**\\ 도 중요한 경우가 많습니다. 이런 연구를 **혼합물-공정 변수** "
+"실험이라고 하며, 그 모형은 원료의 Scheffé 모형을 공정 변수의 반응 표면 모형과 교차시켜 만듭니다. 위에서 항들을 제외한 것에 따라, 결합된 모형에는 절편도 공정 변수의"
+" 주효과도 없습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The number of parameters grows quickly. For :math:`q` ingredients and :math:`m` process variables,"
+" crossing the quadratic mixture model with a process model of main effects and two-factor "
+"interactions needs"
+msgstr ""
+"모수의 수는 빠르게 늘어납니다. 원료가 :math:`q`\\ 개이고 공정 변수가 :math:`m`\\ 개일 때, 이차 혼합물 모형을 주효과와 두 요인 교호작용으로 이루어진 공정"
+" 모형과 교차시키려면 다음과 같은 수의"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"parameters, and at least that many runs. For three ingredients and two process variables this is "
+"already :math:`6 \\times 4 = 24`. Kowalski, Cornell, and Vining (2000) proposed a more "
+"parsimonious second-order model that drops the interactions between the process variables and the "
+"non-linear blending terms, which keeps the run count manageable."
+msgstr ""
+"모수가 필요하며, 실험도 적어도 그만큼 필요합니다. 원료가 세 개이고 공정 변수가 두 개이면 이미 :math:`6 \\times 4 = 24`\\ 개입니다. Kowalski, "
+"Cornell, Vining(2000)은 공정 변수와 비선형 혼합 항 사이의 교호작용을 제외한 더 간결한 이차 모형을 제안했으며, 이 모형을 사용하면 실험 횟수를 감당할 수 "
+"있는 수준으로 유지할 수 있습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"One caution: because process variables are often harder to change than a recipe, mixture-process "
+"experiments are frequently not fully randomized, but run in a *split-plot* structure. That changes"
+" both the design and the analysis. Split-plot designs are beyond the scope of this chapter; see "
+"Kowalski, Cornell and Vining (2002) in the references below."
+msgstr ""
+"한 가지 주의할 점이 있습니다. 공정 변수는 레시피보다 바꾸기 어려운 경우가 많으므로, 혼합물-공정 실험은 완전히 무작위화하지 않고 분할구(*split-plot*) 구조로 "
+"수행하는 경우가 흔합니다. 그러면 설계와 분석이 모두 달라집니다. 분할구 설계는 이 장의 범위를 벗어나므로, 아래 참고 문헌의 Kowalski, Cornell, "
+"Vining(2002)을 참고하십시오."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Constructing the design on the simplex"
+msgstr "심플렉스에서 설계 만들기"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The :ref:`coordinate-exchange algorithm <DOE-exchange-algorithms>` for ordinary optimal designs "
+"changes one coordinate at a time, holding the others fixed. That cannot work on a simplex, because"
+" changing one proportion forces the others to move. The mixture version, due to Piepel, Cooley and"
+" Jones (2005), moves each point along the *Cox-effect direction*: it changes one ingredient while "
+"rescaling the others so their pairwise ratios stay fixed and the sum stays at one. When ingredient"
+" :math:`i` is changed by :math:`\\delta`, each other proportion is updated as"
+msgstr ""
+"일반적인 최적 설계를 위한 :ref:`좌표 교환 알고리즘 <DOE-exchange-algorithms>`\\ 은 다른 좌표를 고정한 채 한 번에 한 좌표만 바꿉니다. "
+"심플렉스에서는 한 비율을 바꾸면 다른 비율도 바뀔 수밖에 없으므로 이 방법을 쓸 수 없습니다. Piepel, Cooley, Jones(2005)가 제안한 혼합물용 알고리즘은 각"
+" 점을 **Cox 효과 방향**\\ 을 따라 옮깁니다. 즉, 한 원료를 바꾸면서 다른 원료들의 크기를 조정하여 그 원료들 사이의 비를 그대로 유지하고 합은 일로 유지합니다. "
+"원료 :math:`i`\\ 를 :math:`\\delta`\\ 만큼 바꾸면 다른 각 비율은 다음과 같이 바뀝니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The update needs :math:`x_i < 1`: at the vertex of pure ingredient :math:`i` the other proportions"
+" are all zero and have no ratios to keep."
+msgstr "이 식에는 :math:`x_i < 1`\\ 이라는 조건이 필요합니다. 순수 원료 :math:`i`\\ 의 꼭짓점에서는 다른 비율이 모두 영이므로 유지할 비가 없습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"For example, raising :math:`x_1` from :math:`0.30` to :math:`0.50` in the blend :math:`(0.30, "
+"0.30, 0.40)` rescales the other two to :math:`0.214` and :math:`0.286`, which keep the ratio "
+":math:`x_2 / x_3 = 0.75` and still sum to one. Geometrically the point slides along the line from "
+"the :math:`x_1` vertex through the current point, shown dashed below."
+msgstr ""
+"예를 들어 혼합물 :math:`(0.30, 0.30, 0.40)`\\ 에서 :math:`x_1`\\ 을 :math:`0.30`\\ 에서 :math:`0.50`\\ 으로 높이면 "
+"나머지 두 비율은 :math:`0.214`\\ 와 :math:`0.286`\\ 으로 조정됩니다. 이때 비 :math:`x_2 / x_3 = 0.75`\\ 가 유지되고 합도 "
+"여전히 일입니다. 기하학적으로 이 점은 :math:`x_1` 꼭짓점에서 현재 점을 지나는 직선을 따라 움직입니다. 아래 그림에서는 이 직선을 파선으로 나타냈습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"A triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom "
+"left and x3 = 1 at the bottom right. A dashed line runs from the top corner to the bottom side. On"
+" that line an arrow points towards the top corner, from the point (0.30, 0.30, 0.40) to the point "
+"(0.50, 0.214, 0.286)."
+msgstr ""
+"꼭짓점이 세 가지 순수 원료인 삼각형. x1 = 1은 위쪽, x2 = 1은 왼쪽 아래, x3 = 1은 오른쪽 아래에 있습니다. 파선이 위쪽 꼭짓점에서 아래쪽 변까지 이어집니다."
+" 이 선 위의 화살표는 점 (0.30, 0.30, 0.40)에서 점 (0.50, 0.214, 0.286)으로, 위쪽 꼭짓점을 향합니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Moving along the Cox-effect direction for ingredient 1, from :math:`(0.30, 0.30, 0.40)` to "
+":math:`(0.50, 0.214, 0.286)`. The other two proportions shrink but keep their ratio, so the point "
+"stays on the line from the :math:`x_1` vertex to the opposite edge."
+msgstr ""
+"원료 1의 Cox 효과 방향을 따라 :math:`(0.30, 0.30, 0.40)`\\ 에서 :math:`(0.50, 0.214, 0.286)`\\ 으로 이동합니다. 나머지 두"
+" 비율은 줄어들지만 그 비는 유지되므로, 점은 :math:`x_1` 꼭짓점에서 마주 보는 변으로 가는 직선 위에 머무릅니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"The mixture coordinate-exchange algorithm evaluates the optimality criterion at several points "
+"along this direction, within the feasible range set by the bounds and any other constraints, and "
+"keeps the best. It repeats over every ingredient of every run until no change improves the design,"
+" just as the standard :ref:`coordinate-exchange <DOE-exchange-algorithms>` does off the simplex."
+msgstr ""
+"혼합물 좌표 교환 알고리즘은 상한, 하한과 그 밖의 제약으로 정해지는 실행 가능한 범위 안에서 이 방향을 따라 여러 점의 최적성 기준을 계산하고, 가장 좋은 점을 선택합니다. "
+"어떤 변경도 설계를 개선하지 못할 때까지 모든 실험의 모든 원료에 대해 이 과정을 반복합니다. 이는 심플렉스가 아닌 곳에서 표준적인 :ref:`좌표 교환 <DOE-"
+"exchange-algorithms>`\\ 이 하는 것과 같습니다."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "References"
+msgstr "참고 문헌"
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"John A. Cornell, *Experiments with Mixtures*, 3rd edition, Wiley, 2002. ISBN 978-0-471-39367-3."
+msgstr "John A. Cornell, *Experiments with Mixtures*, 3판, Wiley, 2002. ISBN 978-0-471-39367-3."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid "Wendell F. Smith, *Experimental Design for Formulation*, SIAM, 2005. ISBN 978-0-898715-80-7."
+msgstr ""
+"Wendell F. Smith, *Experimental Design for Formulation*, SIAM, 2005. ISBN 978-0-898715-80-7."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Scott M. Kowalski, John A. Cornell and G. Geoffrey Vining, \"A new model and class of designs for "
+"mixture experiments with process variables\", *Communications in Statistics: Theory and Methods*, "
+"**29**, 2255-2280, 2000."
+msgstr ""
+"Scott M. Kowalski, John A. Cornell, G. Geoffrey Vining, \"A new model and class of designs for "
+"mixture experiments with process variables\", *Communications in Statistics: Theory and Methods*, "
+"**29**, 2255-2280, 2000."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Scott M. Kowalski, John A. Cornell and G. Geoffrey Vining, \"`Split-plot designs and estimation "
+"methods for mixture experiments with process variables "
+"<https://doi.org/10.1198/004017002753398344>`_\", *Technometrics*, **44** (1), 72-79, 2002."
+msgstr ""
+"Scott M. Kowalski, John A. Cornell, G. Geoffrey Vining, \"`Split-plot designs and estimation "
+"methods for mixture experiments with process variables "
+"<https://doi.org/10.1198/004017002753398344>`__\", *Technometrics*, **44** (1), 72-79, 2002."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Greg F. Piepel, Scott K. Cooley and Bradley Jones, \"`Construction of a 21-component layered "
+"mixture experiment design using a new mixture coordinate-exchange algorithm "
+"<https://doi.org/10.1080/08982110500225364>`_\", *Quality Engineering*, **17** (4), 579-594, 2005."
+msgstr ""
+"Greg F. Piepel, Scott K. Cooley, Bradley Jones, \"`Construction of a 21-component layered mixture "
+"experiment design using a new mixture coordinate-exchange algorithm "
+"<https://doi.org/10.1080/08982110500225364>`__\", *Quality Engineering*, **17** (4), 579-594, "
+"2005."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Henry Scheffé, \"`Experiments with mixtures "
+"<https://doi.org/10.1111/j.2517-6161.1958.tb00299.x>`_\", *Journal of the Royal Statistical "
+"Society: Series B*, **20** (2), 344-360, 1958."
+msgstr ""
+"Henry Scheffé, \"`Experiments with mixtures "
+"<https://doi.org/10.1111/j.2517-6161.1958.tb00299.x>`__\", *Journal of the Royal Statistical "
+"Society: Series B*, **20** (2), 344-360, 1958."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Henry Scheffé, \"`The simplex-centroid design for experiments with mixtures "
+"<https://doi.org/10.1111/j.2517-6161.1963.tb00506.x>`_\", *Journal of the Royal Statistical "
+"Society: Series B*, **25** (2), 235-251, 1963."
+msgstr ""
+"Henry Scheffé, \"`The simplex-centroid design for experiments with mixtures "
+"<https://doi.org/10.1111/j.2517-6161.1963.tb00506.x>`__\", *Journal of the Royal Statistical "
+"Society: Series B*, **25** (2), 235-251, 1963."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Gregory F. Piepel, \"Programs for generating extreme vertices and centroids of linearly "
+"constrained experimental regions\", *Journal of Quality Technology*, **20**, 125-139, 1988."
+msgstr ""
+"Gregory F. Piepel, \"Programs for generating extreme vertices and centroids of linearly "
+"constrained experimental regions\", *Journal of Quality Technology*, **20**, 125-139, 1988."
+
+#: design-analysis-experiments/mixture-experiments.rst
+msgid ""
+"Koji Muteki and John F. MacGregor, \"`Sequential design of mixture experiments for the development"
+" of new products <https://literature.learnche.org/item/170/sequential-design-of-mixture-"
+"experiments-for-the-development-of-new-products>`_\", *Journal of Chemometrics*, **21**, 496-505, "
+"2007."
+msgstr ""
+"Koji Muteki, John F. MacGregor, \"`Sequential design of mixture experiments for the development of"
+" new products <https://literature.learnche.org/item/170/sequential-design-of-mixture-experiments-"
+"for-the-development-of-new-products>`__\", *Journal of Chemometrics*, **21**, 496-505, 2007."
