@@ -67,7 +67,7 @@ LATEX_MACROS = r"""
     {\footnotesize\color{accent}Watch the video}}}}%
   \begin{textblock*}{0mm}(0mm,-1cm)
     \begin{tikzpicture}[remember picture,overlay]
-      \node[anchor=north west,inner sep=0pt] at ([xshift=13mm]current page.west |- 0,{-#3*26mm}) {\usebox{\pidvideobox}};
+      \node[anchor=north west,inner sep=0pt] at ([xshift=13mm]current page.west |- 0,{-#3*30mm}) {\usebox{\pidvideobox}};
     \end{tikzpicture}%
   \end{textblock*}}
 """
