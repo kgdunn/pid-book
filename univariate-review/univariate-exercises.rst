@@ -1894,4 +1894,113 @@ Exercises
 
 	Your manager has asked you to describe the flow rate characteristics of the overhead stream leaving the top of the `distillation column <https://en.wikipedia.org/wiki/Fractionating_column>`_ at your plant. You are able to download one month of data, `available from this website <https://openmv.net/info/distillate-flow>`_, from 1 March to 31 March, taken at one minute intervals to answer this question.
 
-.. answer: use Ghassan Marjaba's solution (permission given by email in February 2014).
+	#.	Plot the flow in time order, with its histogram on the same vertical axis. What does the time
+		order show that the histogram alone does not?
+
+	#.	Calculate the mean and the standard deviation, and then the :ref:`median and the MAD
+		<univariate-median>`. Why do the two pairs differ?
+
+	#.	For how many hours was the flow at zero, and for how many hours was it above 400? What would
+		you ask the operators before you use these values?
+
+	#.	Calculate the median of each day. Does one number describe the month?
+
+	#.	What do you report to your manager?
+
+.. admonition:: Solution
+
+	#.	The flow did not run at one level. The level changes from day to day, the flow is at zero for
+		long periods, and there are short, high peaks. The histogram shows many low values and a long
+		tail, but not that they come from different periods.
+
+		.. code-block:: python
+
+			import numpy as np
+			import pandas as pd
+			import plotly.express as px
+
+			data = pd.read_csv(
+			    "https://openmv.net/file/distillate-flow.csv"
+			)
+			flow = data["Flow"]
+			# One value per minute, from the start of 1 March
+			data["Day of March"] = 1 + np.arange(len(flow)) / (24 * 60)
+			fig = px.scatter(data, x="Day of March", y="Flow",
+			                 marginal_y="histogram")
+			fig.update_traces(mode="lines",
+			                  selector={"type": "scattergl"})
+			fig.show()
+
+		.. image:: ../figures/univariate/distillate-flow.png
+			:align: center
+			:width: 750px
+			:alt: The flow against the day of March, at every minute, with the median of each day drawn as steps, and at the right end a histogram on its side, on the same vertical axis. The flow is near 200 for most of the first three days, and then changes between almost zero and 150 from day to day, with eight narrow peaks between about 670 and 1000. From 15 March it falls slowly from about 150, to zero on 25 and 26 March. The histogram has its highest bar just above zero and a long tail up to about 250.
+
+	#.	The values have a long tail to the right. The high flows in that tail raise the mean and the
+		standard deviation, and change the median and the MAD much less.
+
+		.. code-block:: python
+
+			centre = flow.median()
+			mad = 1.4826 * (flow - centre).abs().median()
+			print(f"mean {flow.mean():.1f}, "
+			      f"standard deviation {flow.std():.1f}")
+			# mean 75.7, standard deviation 89.4
+			print(f"median {centre:.1f}, MAD {mad:.1f}")
+			# median 49.6, MAD 61.7
+
+			# Without the peaks, which are 1% of the month
+			low = flow[flow <= 400]
+			mad_low = 1.4826 * (low - low.median()).abs().median()
+			print(f"standard deviation {low.std():.1f}, "
+			      f"MAD {mad_low:.1f}")
+			# standard deviation 71.9, MAD 60.2
+
+		The mean minus one standard deviation is negative, which a flow cannot be. Neither pair
+		describes a bell-shaped distribution around one level, because there is no such level.
+
+	#.	The flow was at zero for 59 hours, almost all of them between 24 and 28 March, and above 400
+		for 6 hours.
+
+		.. code-block:: python
+
+			print(f"at zero: {(flow == 0).sum() / 60:.0f} hours")
+			# at zero: 59 hours
+			print(f"above 400: {(flow > 400).sum() / 60:.0f} hours")
+			# above 400: 6 hours
+			print(f"at exactly {flow.max():.0f}: "
+			      f"{(flow == flow.max()).sum()} minutes")
+			# at exactly 1000: 6 minutes
+
+		Ask whether the column was stopped when the flow was zero, or whether the flow meter had
+		failed. Ask also whether the peaks are real. Two of them reach exactly 1000, which could be the
+		upper limit of the meter, and the true flow was then higher.
+
+	#.	No. The median of a day lies anywhere between 0 and 217, and the flow was within 10 units of
+		the median of the month for only 9% of the time.
+
+		.. code-block:: python
+
+			day = data["Day of March"].astype(int)
+			daily = flow.groupby(day).median()
+			print(f"daily medians from {daily.min():.0f} "
+			      f"to {daily.max():.0f}")
+			# daily medians from 0 to 217
+			near = ((flow - centre).abs() < 10).mean()
+			print(f"within 10 of the median: {near:.0%}")
+			# within 10 of the median: 9%
+
+	#.	Report the plot, with the level of each period, the stops and the peaks. If your manager needs
+		one number for the month, it depends on the purpose. The mean multiplied by the time is the
+		total amount that left the column, as long as the peaks are real. The median is the flow that
+		was exceeded for half of the time.
+
+		Do not add a confidence interval for the mean that treats the 44,640 values as independent.
+		Each value is almost the same as the one before it, so the data hold far less information than
+		that number suggests.
+
+		.. code-block:: python
+
+			print(f"{len(flow)} values; correlation with the value "
+			      f"before: {flow.autocorr(1):.2f}")
+			# 44640 values; correlation with the value before: 0.99
