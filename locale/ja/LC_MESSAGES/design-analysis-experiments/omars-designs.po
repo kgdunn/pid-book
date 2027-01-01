@@ -247,7 +247,7 @@ msgstr ""
 msgid ""
 "What varies with the run count is the model: how much of the second-order model can be fitted at "
 "all. That is not the count the parameters suggest."
-msgstr "実験回数によって変わるのはモデルです。つまり、二次モデルのどこまでを当てはめられるかです。これは、パラメーターの数から予想される回数では決まりません。"
+msgstr "実験回数によって変わるのはモデルです。つまり、二次モデルのどこまでを当てはめられるかです。どこまで当てはめられるかは、パラメーターの数から予想されるとおりにはなりません。"
 
 #: design-analysis-experiments/omars-designs.rst
 msgid "How many runs a second-order model needs"

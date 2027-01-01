@@ -243,7 +243,7 @@ msgstr ""
 msgid ""
 "What varies with the run count is the model: how much of the second-order model can be fitted at "
 "all. That is not the count the parameters suggest."
-msgstr "随实验次数变化的是模型：二阶模型究竟有多少部分能够拟合。这并不取决于参数个数所提示的那个数目。"
+msgstr "随实验次数变化的是模型：二阶模型究竟有多少部分能够拟合。能够拟合多少，并不像参数个数所提示的那样。"
 
 #: design-analysis-experiments/omars-designs.rst
 msgid "How many runs a second-order model needs"
