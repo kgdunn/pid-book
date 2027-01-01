@@ -100,7 +100,7 @@ are noisy in every batch.
 
 .. figure:: ../figures/batch/batch-case-dupont-raw-trajectories.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Four tags of the 55 batches overlaid in grey with batch 49 in orange and batch 54 in aqua; the cooling-medium temperature of batch 49 turns down before the others and falls more gradually, sitting below them over samples 56 to 65, and the pressure step of batch 54 comes later than in the other batches.
+	:alt: Four tags of the 55 batches overlaid in grey with batch 49 in orange and batch 54 in aqua; the cooling-medium temperature of batch 49 turns down before the others and falls more gradually, sitting below them over samples 56 to 65, and the pressure step of batch 54 comes about 20 samples later than in most batches; batches 50 to 55 all have a late step.
 	:width: 900px
 	:scale: 80
 	:align: center
@@ -108,9 +108,9 @@ are noisy in every batch.
 	Four of the ten tags for all 55 batches (grey), with batch 49 (orange) and batch 54
 	(aqua) drawn on top. The cooling-medium temperature of batch 49 turns down before the
 	other batches and falls more gradually, so it sits below them over samples 56 to 65
-	before rejoining. The pressure step of batch 54 in ``Press-1`` comes later than in the
-	other batches, and its reactor temperature ``TempR-1`` runs slightly below them over the
-	first 20 samples.
+	before rejoining. The pressure step of batch 54 in ``Press-1`` comes about 20 samples later
+	than in most batches, a late step that batches 50 to 55 share. Its reactor temperature
+	``TempR-1`` runs slightly below that of the other batches over the first 20 samples.
 
 A first model on all 55 batches
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -364,6 +364,28 @@ The results from this section were achieved by only using the 20 experimental ru
 
 	-	Each sample, A and B, is assumed to be normally distributed.
 
+If the variances are not comparable, do not pool them. Use the variance of each sample in the denominator,
+:math:`\sqrt{s_A^2/n_A + s_B^2/n_B}`, and a :math:`t`-distribution with these degrees of freedom:
+
+.. math::
+
+	\nu = \frac{\left(s_A^2/n_A + s_B^2/n_B\right)^2}{\dfrac{(s_A^2/n_A)^2}{n_A - 1} + \dfrac{(s_B^2/n_B)^2}{n_B - 1}}
+
+This is the :index:`Welch test <single: Welch test>`. For the two systems it gives the same result as the
+pooled test, because the samples have the same size and almost the same variance:
+
+.. code-block:: python
+
+	from scipy.stats import ttest_ind
+
+	welch = ttest_ind(B, A, equal_var=False, alternative="greater")
+	print(f"z = {welch.statistic:.2f}, degrees of freedom = {welch.df:.2f}, "
+	      f"probability by chance: {100 * welch.pvalue:.1f}%")
+	# z = 1.01, degrees of freedom = 17.99, probability by chance: 16.4%
+
+The Welch test does not need comparable variances, so you can also use it when you do not know whether they
+are, without testing that first.
+
 Summary and comparison of methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
