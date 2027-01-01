@@ -23,7 +23,15 @@ ROLE = re.compile(r":([\w+.-]+):`([^`<]*?)(?:<([^>]+)>)?`")
 SUBSTITUTION = re.compile(r"\|[\w+-]+\|")
 
 #: How each edition writes a number: its decimal mark, and its thousands separator.
-NUMBERS = {"en": ".,", "es": ".\u00a0", "de": ",.", "fr": ",\u00a0", "pt_BR": ",."}
+NUMBERS = {
+    "en": ".,",
+    "es": ".\u00a0",
+    "de": ",.",
+    "fr": ",\u00a0",
+    "pt_BR": ",.",
+    "it": ",.",
+    "nl": ",.",
+}
 DECADES = {"20 世纪 20 年代": "1920"}  # Chinese counts a decade within its century
 
 
@@ -103,6 +111,19 @@ def test_a_link_to_a_page_without_a_translation_goes_to_the_english_page():
     translations.link_to_english(builder, {"a/translated"})
     assert builder.get_target_uri("a/translated") == "a/translated"
     assert builder.get_target_uri("b/english-only") == "../b/english-only"
+
+
+def test_an_edition_keeps_only_the_images_that_differ_from_the_english_book(tmp_path):
+    for folder, label in (("english", "Yield"), ("own", "Rendimiento")):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "same.png").write_text("plot")
+        (tmp_path / folder / "labels.png").write_text(label)
+    shared = build_translations.shared_images(tmp_path / "own", tmp_path / "english")
+    assert shared == {"same.png"}
+    page = '<img src="../_images/same.png" /><img src="../_images/labels.png" />'
+    assert build_translations.use_shared(page, shared) == (
+        '<img src="../../_images/same.png" /><img src="../_images/labels.png" />'
+    )
 
 
 def test_an_edition_uses_the_styles_of_the_english_book_and_its_own_images():

@@ -8,13 +8,14 @@ served at ``/pid/es/``. See ``my-extensions/translations.py`` for how an edition
 
 Sphinx reads the whole book for each language, which keeps the numbering and the cross-references
 those of the English book, and writes only the pages named on its command line with the pages that
-list them in a table of contents. What is not a translated page, or an image on one, is removed
-again: no English page is published twice, and an edition uses the styles and scripts of the English
-book rather than a copy of its own.
+list them in a table of contents. What is not a translated page is removed again: no English page is
+published twice, and an edition uses the styles, scripts and images of the English book rather than a
+copy of its own. An edition keeps only an image that differs, such as a figure with translated labels.
 """
 
 from __future__ import annotations
 
+import filecmp
 import importlib
 import re
 import shutil
@@ -30,6 +31,8 @@ translations = importlib.import_module("my-extensions.translations")
 SHARED = ("_static", "_downloads")
 #: A page's way to one of those folders, and to the top of its edition, as Sphinx writes them.
 TO_SHARED = re.compile(rf"""(?<=["'(])((?:\.\./)*)(?=(?:{"|".join(SHARED)})/)""")
+#: A page's way to one image: up to the top of its edition, the folder, and the image's name.
+TO_IMAGE = re.compile(r"""(?<=["'(])((?:\.\./)*)(_images/)([^"')]+)""")
 TO_TOP = re.compile(r'(?<=data-content_root=")([./]*)(?=")')
 #: The one script Sphinx makes per language: the words of its own search page, which no edition has.
 SEARCH_WORDS = re.compile(r'\s*<script src="[^"]*_static/translations\.js[^"]*"></script>')
@@ -47,17 +50,29 @@ def build(language: str, pages: set[str], target: Path) -> None:
     subprocess.run(command, check=True, cwd=ROOT)
     for folder in SHARED:
         shutil.rmtree(target / folder, ignore_errors=True)
+    images = shared_images(target / "_images", target.parent / "_images")
     for path in [path for path in target.rglob("*") if path.is_file()]:
         name = path.relative_to(target)
         if name.as_posix() in pages:
-            path.write_text(use_shared(path.read_text(encoding="utf-8")), encoding="utf-8")
-        elif name.parts[0] != "_images":
+            path.write_text(use_shared(path.read_text(encoding="utf-8"), images), encoding="utf-8")
+        elif name.parts[0] != "_images" or name.name in images:
             path.unlink()
 
 
-def use_shared(page: str) -> str:
-    """Point a built page to the shared folders, one folder further up than its edition."""
+def shared_images(own: Path, english: Path) -> set[str]:
+    """The names of the images in ``own`` that are the same file in the English book."""
+    return {
+        image.name
+        for image in own.glob("*")
+        if (english / image.name).is_file()
+        and filecmp.cmp(image, english / image.name, shallow=False)
+    }
+
+
+def use_shared(page: str, images: set[str] = frozenset()) -> str:
+    """Point a built page to the shared folders and images, one folder further up than its edition."""
     page = TO_SHARED.sub(r"../\1", SEARCH_WORDS.sub("", page))
+    page = TO_IMAGE.sub(lambda way: "../" * (way[3] in images) + way[1] + way[2] + way[3], page)
     return TO_TOP.sub(lambda top: "../" + top[1].removeprefix("./"), page)
 
 

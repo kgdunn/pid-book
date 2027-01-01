@@ -60,6 +60,20 @@ EDITIONS = {
         'Tradução experimental da <a href="{english}">página em inglês</a>, feita com inteligência '
         "artificial e ainda não revisada por um falante nativo. As figuras e os vídeos estão em inglês.",
     ),
+    "it": Edition(
+        "it/",
+        "Italiano",
+        'Traduzione di prova della <a href="{english}">pagina in inglese</a>, fatta con l\'intelligenza '
+        "artificiale e non ancora rivista da una persona di madrelingua italiana. Le figure e i video "
+        "sono in inglese.",
+    ),
+    "nl": Edition(
+        "nl/",
+        "Nederlands",
+        'Proefvertaling van de <a href="{english}">Engelse pagina</a>, gemaakt met kunstmatige '
+        "intelligentie en nog niet nagekeken door een moedertaalspreker. De figuren en video's zijn in "
+        "het Engels.",
+    ),
     "zh_CN": Edition(
         "zh-cn/",
         "简体中文",
