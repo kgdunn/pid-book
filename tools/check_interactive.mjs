@@ -6,19 +6,20 @@
 // leaves a reader without JavaScript, or with a printed page, without the static figure.
 // TOOLS below adds what each tool must do. Its numbers are checked in tests/test_interactive.py.
 //
-// Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html]
+// Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html] [<tool> ...]
 // Needs Playwright and its Chromium: see tools/check_browser.mjs.
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { launch, serve } from "./site.mjs";
 
-const { values: args } = parseArgs({ options: { site: { type: "string", default: "_build/html" } } });
+const { values: args, positionals: only } = parseArgs({ allowPositionals: true, options: { site: { type: "string", default: "_build/html" } } });
 const SITE = resolve(args.site);
 const found = readdirSync(SITE, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && !extname(f.name))
   .map((f) => relative(SITE, join(f.parentPath, f.name)))
-  .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })));
+  .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })))
+  .filter(({ name }) => !only.length || only.includes(name));
 if (!found.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
 
 const { server, base } = await serve(SITE);
@@ -262,6 +263,66 @@ const TOOLS = {
     await space.press("ArrowLeft");
     check((await pixels(space)) !== before, "the arrow keys do not turn the view");
   },
+
+  async shewhart(at) {
+    const { page, tool, check } = at, { same, text } = says(at), calculated = async () => [await text('[data-meter="beta"] output'), await text("output.length")];
+    for (const [place, n, beta, length] of [[4, 4, "0.8413", "6.3"], [3, 4, "0.9332", "15"], [6, 4, "0.5000", "2.0"], [0, 4, "0.9973", "370"], [4, 9, "0.5000", "2.0"]]) {
+      await slide(tool, "shewhart-shift", place); await slide(tool, "shewhart-n", n);
+      same(await calculated(), [beta, length], `place ${place} of the shift, n = ${n}`);
+    }
+    for (const sign of ["Signal after", "Last runs:"]) check((await page.waitForFunction(([t, s]) => t.querySelector(".now").textContent.includes(s), [await tool.elementHandle(), sign], { timeout: 15000 })) !== null, sign);
+    await slide(tool, "shewhart-shift", 0);
+    check((await text(".now")).includes("a signal is a false alarm"), "without a shift, a signal is not called a false alarm");
+  },
+
+  async capability(at) {
+    const { tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), go = async (m, s) => { await slide(tool, "cap-mean", m); await slide(tool, "cap-sigma", s); };
+    for (const [m, s, pcr, cpk, outside] of [[80, 10, "0.50", "0.50", "13.4%"], [80, 2.5, "2.00", "2.00", "0.002 ppm"], [83.75, 2.5, "2.00", "1.50", "3.4 ppm"], [87, 5, "1.00", "0.53", "5.5%"]]) {
+      await go(m, s);
+      same([await text(".pcr output"), await text("output.cpk"), await text("output.outside")], [pcr, cpk, outside], `mean ${m}, sigma ${s}`);
+      for (const key of ["lower", "pcr", "upper"]) {
+        const [a, b, below] = (await text(`.${key} .sum`)).match(/[\d.]+/g).map(Number);
+        same(((a - b) / below).toFixed(2), await text(`.${key} output`), `the printed sum of ${key} at mean ${m}, sigma ${s}`);
+      }
+    }
+    const { width, height } = await canvas.boundingBox(), px = (v) => 34 + ((v - 48) / 64) * (width - 44);
+    await canvas.dragTo(canvas, { sourcePosition: { x: px(87), y: height / 2 }, targetPosition: { x: px(75), y: height / 2 } });
+    check(Math.abs(Number.parseFloat(await text('[for="cap-mean"]')) - 75) < 0.6, `a drag of the curve to 75 gave ${await text('[for="cap-mean"]')}`);
+    await tool.locator(".center").click();
+    await at.page.waitForTimeout(900);
+    same(await text('[for="cap-mean"]'), "80 cP", "the button that centers the mean");
+  },
+
+  async "three-charts"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), averages = () => tool.locator("tbody td").allTextContents();
+    await slide(tool, "three-lambda", 1);
+    for (const [place, want, best] of [[4, ["44", "370", "11", "842", "10", "465"], 2], [7, ["2.0", "370", "3.0", "842", "2.6", "465"], 0]]) {
+      await slide(tool, "three-shift", place);
+      same(await averages(), want, `the averages at place ${place} of the shift`);
+      check((await tool.locator("tbody tr").nth(best).locator(".best").count()) === 1, `the shortest delay at place ${place} is not marked`);
+    }
+    await page.waitForFunction((t) => t.querySelectorAll("output.signal").length === 3, await tool.elementHandle(), { timeout: 20000 });
+    // Repeat the calculations of the newest sample from the numbers on the screen.
+    const numbers = async (key) => (await text(`.${key} .sum`)).replace("C⁺", "").match(/[\d.]+/g).map(Number), [weight, x, rest, last, estimate] = await numbers("ewma");
+    same((weight * x + rest * last).toFixed(2), estimate.toFixed(2), "the EWMA's printed sum");
+    const [was, again, , , now = 0] = await numbers("cusum");
+    same([again, Math.max(0, was + x - 20 - 1.5).toFixed(1)], [x, now.toFixed(1)], "the CUSUM's printed sum");
+    await slide(tool, "three-lambda", 7);  // the same samples: with lambda = 1 the EWMA is the Shewhart chart
+    same([await text(".ewma output"), (await averages()).slice(2, 4)], [await text(".shewhart output"), (await averages()).slice(0, 2)], "λ = 1");
+  },
+
+  async autocorrelation(at) {
+    const { page, tool, check } = at, { same, text } = says(at);
+    for (const [phi, outside] of [[0, "0.3%"], [0.5, "10%"], [0.9, "54%"]]) {
+      await slide(tool, "auto-phi", phi);
+      await page.waitForTimeout(900);
+      same(await text('[data-meter="outside"] output'), outside, `outside at φ = ${phi}`);
+      const [within, , n] = (await text(".assumed-sum")).match(/[\d.]+/g).map(Number);
+      same((within / (0.94 * Math.sqrt(n))).toFixed(2), await text('[data-meter="assumed"] output'), `the printed sum at φ = ${phi}`);
+      const here = Number((await text(".count")).match(/here (\d+) of 60/)[1]);
+      check(Math.abs(here / 60 - Number.parseFloat(outside) / 100) < 0.12, `${here} of the 60 means shown are outside at φ = ${phi}`);
+    }
+  },
 };
 
 // ------------------------------------------------------------ every tool
@@ -363,6 +424,7 @@ const jobs = found.flatMap((where) => [
     return open(where, {}, async ({ page, box, check }) => {
       const text = box.locator("xpath=following::p[1]"), top = () => text.evaluate((p) => Math.round(p.getBoundingClientRect().top));
       await page.waitForTimeout(1500);  // the equations have their height
+      await page.evaluate(() => (document.body.style.paddingBottom = "2000px"));  // room to scroll past a figure near the end of its page
       await text.evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 100, behavior: "instant" }));
       const was = await top(), height = (await box.boundingBox()).height;
       check(!(await box.evaluate((b) => "ready" in b.dataset)), `this check did not hold the tool back`);

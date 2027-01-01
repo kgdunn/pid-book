@@ -443,3 +443,117 @@ def test_plane_agrees_with_statsmodels_without_every_point(tmp_path_factory):
         "0.73 to 1.66",
         "1.04 to 1.25",
     ]
+
+
+# The chapter on process monitoring.
+
+
+def test_shewhart_run_lengths_are_those_of_the_text(tmp_path_factory):
+    norm = pytest.importorskip("scipy.stats").norm
+    got = run(
+        tmp_path_factory,
+        "shewhart",
+        """import { below } from "./tools/monitoring.js";
+        import { mean, seeded } from "./tools/plot.js";
+        const uniform = seeded(1), runs = (d) => Array.from({ length: 20000 }, () => tool.run(d, 4, uniform));
+        console.log(JSON.stringify({
+          area: [-8, -4.5, -3, -1, 0, 0.3, 2, 5].map((z) => [z, below(z)]),
+          table: [0.25, 0.5, 0.75, 1, 1.5, 2].map((d) => tool.calculate(d, 4)),
+          target: tool.calculate(0, 4), other: tool.calculate(0.5, 9), averages: [1, 1.5].map((d) => mean(runs(d))) }));""",
+    )
+    for z, area in got["area"]:
+        assert area == pytest.approx(norm.cdf(z), rel=3e-7)
+    table = [f"{case['printed']:.4f}" for case in got["table"]]
+    assert table == "0.9936 0.9772 0.9332 0.8413 0.5000 0.1587".split()  # the text's table
+    assert [round(got["table"][i]["length"]) for i in (2, 3)] == [15, 6]  # and its ARL1 values
+    assert got["target"]["length"] == pytest.approx(370, abs=1)
+    assert got["other"]["beta"] == pytest.approx(norm.cdf(1.5) - norm.cdf(-4.5), abs=1e-6)
+    np.testing.assert_allclose(got["averages"], [1 / 0.1587, 2], rtol=0.03)
+
+
+def test_capability_agrees_with_the_text(tmp_path_factory):
+    norm = pytest.importorskip("scipy.stats").norm
+    places = [[80, 10], [80, 2.5], [83.75, 2.5], [87, 5], [70, 4]]
+    got = run(
+        tmp_path_factory,
+        "capability",
+        f"""console.log(JSON.stringify({places}.map(([m, s]) => {{
+          const c = tool.calculate(m, s); return {{ ...c, rate: tool.rate(c.outside) }}; }})));""",
+    )
+    for (mean, sigma), case in zip(places, got, strict=True):
+        assert case["pcr"] == pytest.approx((95 - 65) / (6 * sigma))
+        assert case["pcr"] == pytest.approx((case["upper"] + case["lower"]) / 2)
+        assert case["cpk"] == pytest.approx(min(95 - mean, mean - 65) / (3 * sigma))
+        outside = norm.cdf(65, mean, sigma) + norm.sf(95, mean, sigma)
+        assert case["outside"] == pytest.approx(outside, rel=1e-5)
+    assert [case["rate"] for case in got[:4]] == [
+        "13.4%",
+        "0.002 ppm",
+        "3.4 ppm",
+        "5.5%",
+    ]
+    assert (got[2]["pcr"], got[2]["cpk"]) == (2, 1.5)
+
+
+def ewma_run_length(shift: float, lam: float) -> float:
+    """The integral equation of the average run length, solved with Gauss-Legendre quadrature."""
+    norm = pytest.importorskip("scipy.stats").norm
+    nodes, weights = np.polynomial.legendre.leggauss(160)
+    limit = 3 * np.sqrt(lam / (2 - lam))
+    x, w = limit * nodes, limit * weights
+
+    def kernel(start):
+        return norm.pdf((x - (1 - lam) * start) / lam - shift) / lam * w
+
+    lengths = np.linalg.solve(np.eye(160) - np.array([kernel(s) for s in x]), np.ones(160))
+    return 1 + kernel(0) @ lengths
+
+
+def test_three_charts_plot_and_signal_as_the_text_says(tmp_path_factory):
+    shifts, lambdas = [0, 0.5, 1, 3], [0.05, 0.1, 0.4, 0.8]
+    x = np.random.default_rng(3).normal(20.5, 3, 80).round(1)
+    got = run(
+        tmp_path_factory,
+        "three-charts",
+        f"""import {{ runLength }} from "./tools/monitoring.js";
+        console.log(JSON.stringify({{ charts: tool.calculate({x.tolist()}, 0.3),
+          ewma: {lambdas}.map((l) => {shifts}.map((d) => runLength.ewma(d, l))),
+          cusum: [[0.5, 5], [0.2, 5], [0.2, 10]].map(([k, h]) => [0, 0.4].map((d) => runLength.cusum(d, k, h))),
+          same: [runLength.ewma(1, 1), runLength.shewhart(1)] }}));""",
+    )
+    value, up, down, ewma, cusum = 20, 0, 0, [], []
+    for new in x:
+        value = 0.3 * new + 0.7 * value
+        up, down = max(0, up + (new - 20) - 1.5), max(0, down - (new - 20) - 1.5)
+        ewma.append(value)
+        cusum.append([up, down])
+    np.testing.assert_allclose(got["charts"]["ewma"], ewma)
+    np.testing.assert_allclose(got["charts"]["cusum"], cusum, atol=1e-9)
+    assert got["charts"]["half"] == pytest.approx(9 * np.sqrt(0.3 / 1.7))
+    exact = [[ewma_run_length(d, lam) for d in shifts] for lam in lambdas]
+    np.testing.assert_allclose(got["ewma"], exact, rtol=1e-3)
+    # The text simulates these with 2000 sequences, so to about 1 / sqrt(2000) = 2%.
+    np.testing.assert_allclose(got["cusum"], [[468, 61], [52, 19], [494, 43]], rtol=0.05)
+    assert got["same"][0] == got["same"][1]
+
+
+def test_autocorrelation_agrees_with_a_simulation(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "autocorrelation",
+        """import { normal, seeded } from "./tools/plot.js";
+        const uniform = seeded(31), shocks = Array.from({ length: 100000 }, () => normal(uniform));
+        console.log(JSON.stringify([0, 0.5, 0.9].map((phi) => tool.longRun(shocks, phi))));""",
+    )
+    z = np.random.default_rng(1).normal(size=(4000, 5 + 100))  # 4000 short series
+    for phi, case in zip((0, 0.5, 0.9), got, strict=True):
+        y = z[:, :1]
+        for shock in z.T[1:]:
+            y = np.column_stack([y, phi * y[:, -1] + np.sqrt(1 - phi**2) * shock])
+        groups = 20 + 3 * y.reshape(-1, 5)
+        means, half = groups.mean(axis=1), 3 * groups.std(axis=1, ddof=1).mean() / (0.94 * 5**0.5)
+        assert case["actual"] == pytest.approx(means.std(), rel=0.02)
+        assert case["half"] == pytest.approx(half, rel=0.01)
+        assert case["outside"] == pytest.approx(np.mean(abs(means - 20) > half), abs=0.006)
+    # The text finds 0.2%, 9.1% and 53.6% in one series of 20 000 samples.
+    np.testing.assert_allclose([c["outside"] for c in got], [0.002, 0.091, 0.536], atol=0.01)

@@ -354,6 +354,18 @@ The :index:`average run length` (ARL) is defined as the average number of sequen
 
 The complementary quantity is the *out-of-control* ARL, :math:`\text{ARL}_1 = \frac{1}{1-\beta}`, the average number of subgroups needed to detect a shift that is genuinely present. For the :math:`0.75\sigma` shift discussed above (:math:`n=4`, :math:`\beta = 0.9332`), :math:`\text{ARL}_1 = 1/(1-0.9332) \approx 15` subgroups; for a :math:`1\sigma` shift it is :math:`1/(1-0.8413) \approx 6`. So the single-subgroup :math:`\beta` overstates how blind the chart is: each new subgroup is another chance to detect, and detection compounds over successive samples. A good chart has a large :math:`\text{ARL}_0` (rare false alarms) and a small :math:`\text{ARL}_1` (fast detection); the two are traded off against each other.
 
+Each new subgroup mean is a draw from the shifted distribution. It lies inside the limits with probability :math:`\beta`, and outside them with probability :math:`1 - \beta`. The run length is the number of draws up to the first one outside, so it differs from run to run, and :math:`\text{ARL}_1` is its average.
+
+.. interactive:: shewhart
+	:ask: How many subgroups go by before the chart signals the shift?
+
+	.. figure:: ../figures/monitoring/shewhart-run-length.png
+		:width: 900px
+		:align: center
+		:alt: A Shewhart chart of 16 subgroup means of four samples each, in units of sigma from the target, between limits at -1.5 and 1.5. The mean shifts up by one sigma after subgroup 10. Subgroups 11 to 15 lie inside the limits, and subgroup 16 lies above the upper limit: a signal after 6 subgroups. At the right, on the same axis, is the distribution of the subgroup means after the shift, centered at 1: the part inside the limits, beta, is 0.8413, and the part above the upper limit is 0.1587. The average run length is 1 / (1 - 0.8413) = 6.3.
+
+		The mean shifts after subgroup 10. The distribution at the right is that of the subgroup means after the shift, on the same axis: the blue part lies inside the limits, and the orange part is the chance that the next subgroup gives a signal.
+
 
 Extensions to the basic Shewhart chart to help monitor stability of the location
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -185,11 +185,15 @@ The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`wel
 	fig.update_layout(height=1200, showlegend=False)
 	fig.show()
 
-.. figure:: ../figures/monitoring/explain-EWMA.png
-	:alt: Five time-series plots of the same 200 time steps, one below the other, each with a dashed vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; limits at 3 sigma), varies around 20 between limits at about 11 and 29; after step 150 the values lie higher, and one point crosses the upper limit near step 190. The next three are EWMA charts with lambda = 0.8, 0.4 and 0.1: the smaller lambda is, the smoother the line and the closer together the limits. With lambda = 0.8 one point crosses the upper limit, near step 190. With lambda = 0.4 the line crosses the upper limit several times after step 150. With lambda = 0.1 the line crosses the upper limit shortly after step 150 and lies above it for most of the remaining steps. The last plot, titled CUSUM, has no limits: the line drifts down to about -50, then rises steadily from about step 140 to about 130 at step 200.
-	:width: 750px
-	:align: center
-	:scale: 80
+.. interactive:: three-charts
+	:ask: Which chart signals the shift first? Try a small shift, and then a large one.
+	:keep:
+
+	.. figure:: ../figures/monitoring/explain-EWMA.png
+		:alt: Five time-series plots of the same 200 time steps, one below the other, each with a dashed vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; limits at 3 sigma), varies around 20 between limits at about 11 and 29; after step 150 the values lie higher, and one point crosses the upper limit near step 190. The next three are EWMA charts with lambda = 0.8, 0.4 and 0.1: the smaller lambda is, the smoother the line and the closer together the limits. With lambda = 0.8 one point crosses the upper limit, near step 190. With lambda = 0.4 the line crosses the upper limit several times after step 150. With lambda = 0.1 the line crosses the upper limit shortly after step 150 and lies above it for most of the remaining steps. The last plot, titled CUSUM, has no limits: the line drifts down to about -50, then rises steadily from about step 140 to about 130 at step 200.
+		:width: 750px
+		:align: center
+		:scale: 80
 
 An interesting implementation can be to show both the Shewhart and EWMA plot on the same chart, with both sets of limits. The EWMA value plotted, :math:`\hat{x}_t`, also serves as the one-step ahead prediction of the next :math:`x`-value, which can be informative for slow-moving processes.
 
@@ -335,14 +339,18 @@ Three remedies follow, and each has a cost:
 	fig.update_layout(showlegend=False, height=750)
 	fig.show()
 
-.. figure:: ../figures/monitoring/autocorrelated-data.png
-	:source: monitoring/autocorrelated-data.py
-	:alt: Three monitoring charts of the same 300 samples, one below the other, each with a shaded band between its two limits and with the points outside the limits in orange. Top, the means of subgroups of 5: about half of the 60 points lie outside the limits, almost all of them below. Middle, the EWMA with lambda = 0.1: a smooth line that wanders between 16 and 21, and lies below the lower limit from about sample 140 to 165 and from about sample 225 to 295. Bottom, the prediction errors of the EWMA with lambda = 0.9: the points scatter around zero without a pattern, between limits at -4 and 4, and one point lies outside.
-	:width: 750px
-	:align: center
+.. interactive:: autocorrelation
+	:ask: Nothing changes in this process. Why does the chart signal more often as φ increases?
+	:keep:
 
-	One process that does not change, with :math:`\phi = 0.9`, on three charts. The first two show what
-	looks like a shift to a lower level after sample 220. The prediction errors do not.
+	.. figure:: ../figures/monitoring/autocorrelated-data.png
+		:source: monitoring/autocorrelated-data.py
+		:alt: Three monitoring charts of the same 300 samples, one below the other, each with a shaded band between its two limits and with the points outside the limits in orange. Top, the means of subgroups of 5: about half of the 60 points lie outside the limits, almost all of them below. Middle, the EWMA with lambda = 0.1: a smooth line that wanders between 16 and 21, and lies below the lower limit from about sample 140 to 165 and from about sample 225 to 295. Bottom, the prediction errors of the EWMA with lambda = 0.9: the points scatter around zero without a pattern, between limits at -4 and 4, and one point lies outside.
+		:width: 750px
+		:align: center
+
+		One process that does not change, with :math:`\phi = 0.9`, on three charts. The first two show what
+		looks like a shift to a lower level after sample 220. The prediction errors do not.
 
 The :ref:`gas furnace question <monitoring_gas_furnace_question>` in the exercises has the same
 problem in measured data.

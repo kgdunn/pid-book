@@ -142,4 +142,16 @@ It is the |Cpk| value that is requested by your customer. Values of 1.33 are usu
 
 You can calculate that a shift of :math:`1.5\sigma` from process center will introduce only 3.4 :index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5.
 
+Both terms of |Cpk| are a distance, from the mean to one of the specification limits, measured in steps of :math:`3\sigma`. If the mean moves, one distance grows by as much as the other shrinks. Their average stays the same, and that average is the PCR. |Cpk| is the smaller of the two, so it falls.
+
+.. interactive:: capability
+	:ask: Move the mean away from the middle. Which of PCR and Cpk changes, and why?
+
+	.. figure:: ../figures/monitoring/capability-uncentered.png
+		:width: 900px
+		:align: center
+		:alt: Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 = 1.00, so PCR and Cpk are both 1.00, and 0.3% of the production lies outside the limits. Right, the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = 0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit.
+
+		The same spread, :math:`\sigma = 5`, with the mean in the middle and at 87. Each step of a ruler is :math:`3\sigma`. The PCR is 1.0 in both cases, while |Cpk| falls from 1.0 to 0.53.
+
 .. Note:: It must be emphasized that |Cpk| and C\ :sub:`p` numbers are only useful for a process which is stable. Furthermore the assumption of normally distributed samples is also required to interpret the |Cpk| value.
