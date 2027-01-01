@@ -230,11 +230,13 @@
     );
   }
 
-  // The top of the scale. Normally the peak; but when a few days (at most
-  // 2% of them, and at least one) sit far above Tukey's outer fence
-  // (Q3 + 3 IQR), the top is the highest of the other days, and those few
-  // are drawn off the scale. A trend that rises steadily has no outliers
-  // by this test, so its peak stays on the chart.
+  // The top of the scale. Normally the peak; but days far above the rest
+  // are drawn off the scale, and the top is the highest of the other days.
+  // Far above is over Tukey's outer fence (Q3 + 3 IQR) when that is a few
+  // days (at most 2% of them, and at least one). More days than that may be
+  // a real change in traffic, so then only the days over 10 times the fence
+  // count: a burst of bots that lasts several days. A trend that rises
+  // steadily has no outliers by either test, so its peak stays on the chart.
   function scaleTop(values) {
     var sorted = values.slice().sort(function (a, b) {
       return a - b;
@@ -244,13 +246,14 @@
     var q1 = sorted[Math.floor(n / 4)];
     var q3 = sorted[Math.floor((3 * n) / 4)];
     var fence = q3 + 3 * (q3 - q1);
-    var regular = sorted.filter(function (v) {
-      return v <= fence;
-    });
-    var off = n - regular.length;
-    var normalTop = regular[regular.length - 1] || 0;
-    if (!off || !normalTop || off >Math.max(1, Math.floor(n * 0.02)) || peak < 2 * normalTop) return peak;
-    return normalTop;
+    function upTo(limit) {
+      return sorted.filter(function (v) {
+        return v <= limit;
+      });
+    }
+    var few = n - upTo(fence).length <= Math.max(1, Math.floor(n * 0.02));
+    var normalTop = upTo(few ? fence : 10 * fence).pop() || 0;
+    return normalTop && peak >= 2 * normalTop ? normalTop : peak;
   }
   function sparkSvg(nDays, inner) {
     return (

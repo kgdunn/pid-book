@@ -353,12 +353,21 @@ stats page shares:
   as a fraction of `top`, so the drawing lives in a box that is
   `days - 1` wide and 1 high. A day above `top` is cut at the top
   edge and marked with a dot (`.pid-spark-off`).
-* `scaleTop(values)` picks `top`. It is the peak, unless at most 2% of
-  the days (and at least one) lie above Tukey's outer fence,
-  Q3 + 3 IQR, and the peak is at least twice the highest other day.
-  Then `top` is that highest other day, and the outliers are drawn off
-  the scale, so one burst of traffic does not flatten the trend. The
-  stats page lists those days and their reads under its chart; hover
+* `scaleTop(values)` picks `top`. It is the peak, unless some days are
+  far above the rest and the peak is at least twice the highest other
+  day. Then `top` is that highest other day, and the outliers are drawn
+  off the scale, so one burst of traffic does not flatten the trend.
+  "Far above" depends on how many days lie above Tukey's outer fence,
+  Q3 + 3 IQR:
+  * at most 2% of the days (and at least one): all of them;
+  * more: only the days above 10 times the fence. So many days can be a
+    real change in traffic, which keeps its true peak, but not when they
+    are that high. Added for the bots that fetched
+    `histograms-and-probability-distributions` from about 1,000 and 1,300
+    addresses on 21 and 22 July 2026: with the quieter days around them that
+    was 6 days above the fence, and the limit is 3 of 180.
+
+  The stats page lists those days and their reads under its chart; hover
   shows the real count everywhere.
 * `sparkSvg(nDays, inner)` wraps them in an `<svg>` whose `viewBox` is
   that box, with `preserveAspectRatio="none"`. CSS (`.pid-spark` in
