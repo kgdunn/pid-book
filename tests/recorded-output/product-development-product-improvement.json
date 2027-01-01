@@ -25,11 +25,10 @@
    "R^2 cumulative (3 components): [0.36335101 0.65842102 0.80505782]"
   ]
  },
- "product-development-product-improvement/multivariate-process-monitoring.rst e6a49c8412ec": {
+ "product-development-product-improvement/multivariate-process-monitoring.rst 16947a59741e": {
   "starts": "result = model.diagnose(scaler.transform(p2_sub))",
   "output": [
    "95% T^2 limit: 6.24",
-   "95% SPE limit: 2.26",
    "first T^2 alarm at phase-2 subgroup 3",
    "first SPE alarm at phase-2 subgroup 0"
   ]
