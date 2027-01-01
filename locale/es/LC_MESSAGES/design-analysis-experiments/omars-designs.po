@@ -193,7 +193,7 @@ msgid ""
 "designs in the middle and central composite and Box-Behnken designs at the right."
 msgstr ""
 "Un eje horizontal de pocos a muchos ensayos, con los diseños de cribado definitivo a la izquierda,"
-" los diseños OMARS en el medio y los diseños central compuesto y de Box-Behnken a la derecha."
+" los diseños OMARS en el medio y los diseños centrales compuestos y de Box-Behnken a la derecha."
 
 #: design-analysis-experiments/omars-designs.rst
 msgid ""
@@ -310,9 +310,9 @@ msgid ""
 "The central composite and Box-Behnken designs have enough runs that the count derived below does "
 "not limit them. For a foldover with a run count near :math:`p` it does."
 msgstr ""
-"Los diseños central compuesto y de Box-Behnken tienen suficientes ensayos para que el recuento que"
-" se deduce a continuación no los limite. En un diseño plegado con un número de ensayos cercano a "
-":math:`p`, sí lo hace."
+"Los diseños centrales compuestos y de Box-Behnken tienen suficientes ensayos para que el recuento "
+"que se deduce a continuación no los limite. En un diseño plegado con un número de ensayos cercano "
+"a :math:`p`, sí lo hace."
 
 #: design-analysis-experiments/omars-designs.rst
 msgid ""

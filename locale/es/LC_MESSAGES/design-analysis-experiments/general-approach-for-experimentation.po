@@ -158,7 +158,7 @@ msgid ""
 "Move to quarter and half-fractions of higher resolution, to better understand the main effects and"
 " 2-factor interactions."
 msgstr ""
-"Pase a cuartos de fracción y medias fracciones de mayor resolución, para comprender mejor los "
+"Pase a fracciones de un cuarto y medias fracciones de mayor resolución, para comprender mejor los "
 "efectos principales y las interacciones de 2 factores."
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst

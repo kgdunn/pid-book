@@ -2372,8 +2372,8 @@ msgstr "¿Cuántos experimentos se habrían necesitado para un experimento facto
 msgid ""
 "What type of fractional factorial is this (i.e. is it a half fraction, quarter fraction ...)?"
 msgstr ""
-"¿Qué tipo de diseño factorial fraccionado es este (es decir, ¿es una media fracción, un cuarto de "
-"fracción...)?"
+"¿Qué tipo de diseño factorial fraccionado es este (es decir, ¿es una media fracción, una fracción "
+"de un cuarto...)?"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""

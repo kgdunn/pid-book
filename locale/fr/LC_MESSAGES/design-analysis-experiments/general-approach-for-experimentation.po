@@ -162,8 +162,8 @@ msgid ""
 "Move to quarter and half-fractions of higher resolution, to better understand the main effects and"
 " 2-factor interactions."
 msgstr ""
-"Passez à des quarts de fraction et à des demi-fractions de résolution plus élevée, afin de mieux "
-"comprendre les effets principaux et les interactions à 2 facteurs."
+"Passez à des fractions d'un quart et à des demi-fractions de résolution plus élevée, afin de mieux"
+" comprendre les effets principaux et les interactions à 2 facteurs."
 
 #: design-analysis-experiments/general-approach-for-experimentation.rst
 msgid ""

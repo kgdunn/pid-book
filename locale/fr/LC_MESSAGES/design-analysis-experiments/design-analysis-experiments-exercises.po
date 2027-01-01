@@ -2426,8 +2426,8 @@ msgstr "Combien d'expériences aurait-il fallu pour une expérience factorielle 
 msgid ""
 "What type of fractional factorial is this (i.e. is it a half fraction, quarter fraction ...)?"
 msgstr ""
-"De quel type de plan factoriel fractionnaire s'agit-il (c'est-à-dire, est-ce une demi-fraction, un"
-" quart de fraction...) ?"
+"De quel type de plan factoriel fractionnaire s'agit-il (c'est-à-dire, est-ce une demi-fraction, "
+"une fraction d'un quart...) ?"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""
