@@ -2,18 +2,21 @@
 // screen, and stops for good at the reader's first touch, click or key: what moves then is theirs.
 // The button gives the control back, and also pauses the play for a reader who finds it in the way.
 //
-//   autoplay(stage, { begin, step })
+//   autoplay(stage, { begin, step, end })
 //     begin()   the play starts, or starts again: move at once, from where the reader left the tool
 //     step(ms)  that much time has passed; returns { x, y, above }: where the thing that moves is now,
 //               in px on the plot, and whether the plot is free above it (or else below it)
+//     end()     the reader takes over (optional): finish what was half done
 //   In the stage: a button with the class pid-tool__play, and, in the element that holds the plot, one
 //   with the class pid-tool__invite. It is shown while the tool plays, and travels with what moves.
+
+import { between } from "./parts.js";
 
 const LONGEST = 50;  // ms: after a pause of the page, the play goes on from where it was
 const APART = 12, ASIDE = 4;  // px: between the invitation and the point, and how far it reaches past it
 const FADE = 140;  // ms
 
-export function autoplay(stage, { begin, step }) {
+export function autoplay(stage, { begin, step, end = () => {} }) {
   const button = stage.querySelector(".pid-tool__play"), invite = stage.querySelector(".pid-tool__invite");
   const spoken = stage.querySelector("[aria-live]");
   let playing = false, visible = false, last = 0, request = 0, side = null, shown = 0;
@@ -45,6 +48,7 @@ export function autoplay(stage, { begin, step }) {
   }
   function set(on) {
     if (on && !playing) begin();
+    if (!on && playing) end();
     playing = on;
     invite.hidden = !on;
     invite.style.opacity = shown = 0;  // not before it has its place
@@ -66,8 +70,31 @@ export function autoplay(stage, { begin, step }) {
   // then ends its touch with pointercancel: so a finger takes over when it lifts, or when it drags (below).
   stage.addEventListener("pointerdown", (event) => event.pointerType !== "touch" && takeOver(event), true);
   stage.addEventListener("pointerup", takeOver, true);
+  for (const type of ["click", "input"]) stage.addEventListener(type, takeOver, true);  // from assistive software, which sends no pointer
   stage.addEventListener("keydown", (event) => /^(Arrow|Page|Home|End|Enter| )/.test(event.key) && takeOver(event), true);
   button.addEventListener("click", () => set(!playing));
   set(true);
   return { stop: () => playing && set(false) };  // for a drag that a finger has begun
+}
+
+/** A play that goes round `stops`, each a list of numbers, and rests at each of them.
+ *    now()         the numbers where the tool is, which the reader may have changed
+ *    put(numbers)  draw the tool there; `where()` then says where the invitation goes, as step() above
+ */
+export function tour(stage, stops, { now, put, where, end, move = 2200, hold = 2800 }) {
+  let from = stops[0], next = 1, time = 0;
+  const onwards = (stop) => ([from, next, time] = [now(), stop % stops.length, 0]);
+  return autoplay(stage, {
+    begin() {  // it never begins with a rest: where it already is at the next stop, it goes to the one after
+      const here = now(), there = stops[next].every((v, i) => Math.abs(v - here[i]) < 1e-9);
+      onwards(there ? next + 1 : next);
+    },
+    step(ms) {
+      time += ms;
+      if (time > move + hold) onwards(next + 1);
+      put(between(from, stops[next], Math.min(time / move, 1)));
+      return where();
+    },
+    end: () => end?.(stops[next]),
+  });
 }

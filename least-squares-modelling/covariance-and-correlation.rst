@@ -90,6 +90,16 @@ Use this to calculate the covariance between temperature and pressure by breakin
 
 	-	More specifically, we should provide the units as well:  the covariance between temperature and pressure is 6780 [K.kPa] in this example. Similarly the covariance between temperature and humidity is 35.4 [K.%].
 
+.. interactive:: covariance
+	:ask: Change the temperature from K to °F. Which of the two results changes, and which does not?
+
+	.. figure:: ../figures/least-squares/covariance-rectangles.png
+		:width: 900px
+		:align: center
+		:alt: Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed lines through the means. A rectangle joins each point to the mean point. For pressure all ten rectangles are blue. For humidity six are blue and four are orange.
+
+		Each product is the area of a rectangle between a point and the mean point: blue if the product is positive, orange if it is negative. The covariance is the blue area minus the orange area, divided by :math:`N-1`.
+
 In your own time calculate a rough numeric value and give the units of covariance for these cases:
 
 	========================================================== ===================================================
@@ -163,11 +173,14 @@ So returning back to our example of the gas cylinder, the correlation between te
 
 Note that correlation is the same whether we measure temperature in Celsius or Kelvin. Study the plots here to get a feeling for the correlation value and its interpretation:
 
-.. image:: ../figures/least-squares/correlation-calculation.png
-	:width: 900px
-	:align: center
-	:scale: 65
-	:alt: Example scatter plots with their correlation values
+.. interactive:: correlation
+	:ask: Can you halve the third plot's correlation of 0.52 by moving only one point?
+
+	.. image:: ../figures/least-squares/correlation-calculation.png
+		:width: 900px
+		:align: center
+		:scale: 65
+		:alt: Four scatter plots with their correlation values: -0.912, -0.144, 0.523 and -0.050, the last one a curve. A rectangle joins each point to the mean point, blue where it adds to the correlation and orange where it subtracts. The first plot is almost all orange and the third mostly blue; in the second and the fourth the two colours balance.
 
 
 .. _LS_scatterplot_matrix:

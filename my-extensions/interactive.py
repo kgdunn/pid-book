@@ -12,11 +12,12 @@
 
 The argument names the script, ``_static/js/interactive/influence.js``. ``:ask:`` is the
 question the reader answers before moving anything. The content is the static figure, an
-ordinary ``image`` or ``figure`` directive.
+ordinary ``image`` or ``figure`` directive. With ``:keep:`` the figure stays in HTML too, above
+the tool: for a figure whose parts the text refers to ("the two shaded panels").
 
 * In HTML the content sits in a ``<div class="pid-interactive">``. When the reader gets near
-  it, ``loader.js`` puts the question and the tool in the figure's place. Without JavaScript,
-  in print, or when a script cannot be loaded, the figure stays.
+  it, ``loader.js`` puts the question and the tool in the image's place, above its caption.
+  Without JavaScript, in print, or when a script cannot be loaded, the image stays.
 * LaTeX, text and epub get the content alone. The question is left out, since there is
   nothing to move.
 
@@ -49,11 +50,13 @@ class Interactive(SphinxDirective):
 
     required_arguments = 1
     has_content = True
-    option_spec = {"ask": directives.unchanged_required}
+    option_spec = {"ask": directives.unchanged_required, "keep": directives.flag}
 
     def run(self) -> list[nodes.Node]:
         self.assert_has_content()
-        node = interactive(tool=self.arguments[0], ask=self.options.get("ask", ""))
+        node = interactive(
+            tool=self.arguments[0], ask=self.options.get("ask", ""), keep="keep" in self.options
+        )
         self.set_source_info(node)
         self.state.nested_parse(self.content, self.content_offset, node)
         if not (TOOLS / f"{node['tool']}.js").is_file():
@@ -69,6 +72,8 @@ def script(name: str) -> str:
 
 def visit_html(self: Any, node: interactive) -> None:
     data = {"data-tool": node["tool"], "data-script": script(node["tool"]), "data-ask": node["ask"]}
+    if node["keep"]:
+        data["data-keep"] = ""
     self.body.append(self.starttag(node, "div", CLASS="pid-interactive", **data))
 
 

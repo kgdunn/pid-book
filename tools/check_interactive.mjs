@@ -15,28 +15,27 @@ import { launch, serve } from "./site.mjs";
 
 const { values: args } = parseArgs({ options: { site: { type: "string", default: "_build/html" } } });
 const SITE = resolve(args.site);
-const pages = readdirSync(SITE, { recursive: true, withFileTypes: true })
+const found = readdirSync(SITE, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && !extname(f.name))
   .map((f) => relative(SITE, join(f.parentPath, f.name)))
-  .filter((path) => readFileSync(join(SITE, path), "utf-8").includes('class="pid-interactive"'));
-if (!pages.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
+  .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })));
+if (!found.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
 
 const { server, base } = await serve(SITE);
 const browser = await launch();
 const problems = [];
 
-/** Open a page; `use` gets it with each tool on it, once the reader is there. */
-async function open(path, { offline, ...options }, use, before = () => {}) {
+/** Open the page of a tool, and let `use` work with both. */
+async function open({ path, name }, { offline, ...options }, use, before = () => {}) {
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, ...options });
   const page = await context.newPage();
-  const check = (ok, what) => ok || problems.push(`${path}: ${what}`);
+  const check = (ok, what) => ok || problems.push(`${name}: ${what}`);
   page.on("pageerror", (e) => check(e.message.includes("PagefindUI"), `page error: ${e.message}`));
   page.on("console", (m) => check(offline || !m.text().startsWith("interactive:"), m.text()));
   await before(page);
   await page.goto(`${base}/${path}`, { waitUntil: "load" });
-  for (const box of await page.locator(".pid-interactive").all()) {
-    await use({ page, box, check, name: await box.getAttribute("data-tool"), tool: box.locator(".pid-tool") });
-  }
+  const box = page.locator(`.pid-interactive[data-tool="${name}"]`);
+  await use({ page, box, check, name, tool: box.locator(".pid-tool"), keep: (await box.getAttribute("data-keep")) !== null });
   await context.close();
 }
 const arrive = async ({ page, box }) => {
@@ -59,16 +58,23 @@ const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
 
 // ------------------------------------------------------------ what each tool must do
+const says = ({ tool, check }) => ({
+  read: () => tool.locator("output").allTextContents(),
+  text: (selector) => tool.locator(selector).first().textContent(),
+  same: (got, want, what) => check(String(got) === String(want), `${what}: ${got}, not ${want}`),
+});
+/** Press a button that shows its own state, and wait until the tool has got there. */
+async function choose({ page, tool }, selector) {
+  const button = tool.locator(selector);
+  await button.click();
+  await page.waitForFunction((b) => b.getAttribute("aria-pressed") === "true", await button.elementHandle(), { timeout: 5000 });
+}
+/** Set a slider as a reader's hand does. */
+const slide = (tool, id, value) => tool.locator(`#${id}`).evaluate((s, v) => { s.value = v; s.dispatchEvent(new Event("input", { bubbles: true })); }, value);
 const TOOLS = {
-  async influence({ page, tool, check }) {
-    const canvas = tool.locator("canvas");
-    const read = () => tool.locator("output").allTextContents();
-    const press = async (model) => {
-      await tool.locator(`[data-model=${model}]`).click();
-      await page.waitForFunction((b) => b.getAttribute("aria-pressed") === "true", await tool.locator(`[data-model=${model}]`).elementHandle());
-      return read();
-    };
-    const same = (got, want, what) => check(String(got) === String(want), `${what}: ${got}, not ${want}`);
+  async influence(at) {
+    const { page, tool, check } = at, { same, read } = says(at), canvas = tool.locator("canvas");
+    const press = (model) => choose(at, `[data-model=${model}]`).then(read);
     same(await press("A"), ["0.038", "+10.07", "0.39"], "model A");
     same(await press("C"), ["0.456", "+0.36", "0.06"], "model C");
     same(await press("B"), ["0.456", "−15.94", "9.24"], "model B");
@@ -79,8 +85,8 @@ const TOOLS = {
 
     await press("B");
     await canvas.scrollIntoViewIfNeeded();
-    const at = await canvas.boundingBox(), px = (x) => at.x + 34 + (x / 28) * (at.width - 44);
-    const py = (y) => at.y + at.height - 26 - ((y + 10) / 120) * (at.height - 36);
+    const plot = await canvas.boundingBox(), px = (x) => plot.x + 34 + (x / 28) * (plot.width - 44);
+    const py = (y) => plot.y + plot.height - 26 - ((y + 10) / 120) * (plot.height - 36);
     const before = await scrolled(page);
     await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: px(25) + k, y: py(35.98) - 10 * k })));  // a finger is never quite straight
     const dragged = await read();
@@ -95,98 +101,201 @@ const TOOLS = {
       const box = await tool.locator(".pid-tool__invite").boundingBox(), dx = Math.max(box.x - px(x), px(x) - box.x - box.width, 0);
       const dy = Math.max(box.y - py(y), py(y) - box.y - box.height, 0), apart = Math.hypot(dx, dy);
       check(apart > 8 && apart < 24, `at model ${model} the invitation is ${apart.toFixed(0)} px from the point`);
-      check(box.x >= at.x - 1 && box.x + box.width <= at.x + at.width + 1 && box.y >= at.y - 1, `at model ${model} the invitation leaves the plot`);
+      check(box.x >= plot.x - 1 && box.x + box.width <= plot.x + plot.width + 1 && box.y >= plot.y - 1, `at model ${model} the invitation leaves the plot`);
     }
     await swipe(page, Array.from({ length: 6 }, (_, k) => ({ x: px(25), y: py(100.54) + 6 * k })));
     check((await tool.locator(".pid-tool__play").getAttribute("aria-label")) === "Play", "a drag of the point does not stop the play");
 
     await press("C");
-    await canvas.click({ position: { x: px(0.7) - at.x, y: py(-3.95) - at.y } });
+    await canvas.click({ position: { x: px(0.7) - plot.x, y: py(-3.95) - plot.y } });
     same((await read())[2], "0.12", "the other point of model C, at x = 0.70");
     check((await tool.locator("[aria-live]").textContent()).startsWith("The point at x = 0.70."), "the note does not name the point that was tapped");
+  },
+
+  async covariance(at) {
+    const { tool } = at, { same, text } = says(at), results = async () => [await text(".covariance"), await text(".r")];
+    await choose(at, "[data-set=pressure]");
+    same(await results(), ["7\u202f533 K·kPa", "0.997"], "pressure, in K");
+    await choose(at, '[data-unit="°F"]');
+    same(await results(), ["13\u202f560 °F·kPa", "0.997"], "pressure, in °F");
+    await choose(at, '[data-unit="°C"]');
+    same(await results(), ["7\u202f533 °C·kPa", "0.997"], "pressure, in °C");
+    await choose(at, "[data-set=humidity]");
+    same(await text(".r"), "0.380", "humidity");
+  },
+
+  async correlation(at) {
+    const { same, text } = says(at);
+    for (const [i, r] of ["−0.912", "−0.144", "0.523", "−0.050"].entries()) {
+      await choose(at, `[data-set="${i}"]`);
+      same(await text(".r"), r, `plot ${i + 1}`);
+    }
+  },
+
+  async variance(at) {
+    const { page, tool, check } = at, { same, text } = says(at);
+    await tool.locator(".best").click();
+    await page.waitForTimeout(900);
+    same([await text(".both"), await text(".pid-tool__note")], ["41.27", "Slope 0.50: the two parts add up to TSS."], "the least squares line");
+    for (let k = 0; k < 10; k++) await tool.locator("canvas").press("ArrowDown");
+    same([await text(".both"), await text(".pid-tool__note")], ["41.27", "Slope 0.00: the two parts add up to TSS."], "ten steps down");
+    await tool.locator("canvas").press("ArrowDown");
+    check(!(await text(".pid-tool__note")).includes("add up"), "the parts still add up at a slope of -0.05");
+  },
+
+  async "r-squared"(at) {
+    const { tool, check } = at, { same, read } = says(at);
+    await tool.locator("canvas").press("ArrowUp");  // stops the play
+    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1);
+    same((await read()).slice(2), ["0.97", "1.00 kg"], "the first panel of the book");
+    await slide(tool, "r2-half", 5.3);
+    const closer = (await read()).slice(2);
+    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1.9);
+    const noisier = (await read()).slice(2);
+    check(closer[0] === "0.90" && closer[1] === "1.00 kg" && noisier[0] === "0.90" && noisier[1] === "1.90 kg", `two ways to 0.90: ${closer} and ${noisier}`);
+  },
+
+  async bowl(at) {
+    const { page, tool, check } = at, { same, text } = says(at), ss = '[data-meter="ss"] output';
+    await tool.locator(".best").click();
+    await page.waitForTimeout(900);
+    same(await text(ss), "13.76", "the least squares line");
+    await choose(at, ".centre");
+    await page.waitForTimeout(900);
+    same(await text(ss), "13.76", "the same line, with x from its mean");
+    const bowl = tool.locator("canvas.bowl"), { width, height } = await bowl.boundingBox();  // drag the point, now in the middle
+    await bowl.dragTo(bowl, { sourcePosition: { x: 34 + (width - 44) / 2, y: 10 + (height - 36) / 2 }, targetPosition: { x: width * 0.8, y: height / 2 } });
+    check(Number(await text(ss)) > 30, `dragging the point up the side of the bowl gave ${await text(ss)}`);
+  },
+
+  async repeats(at) {
+    const { tool, check } = at, { text } = says(at);
+    const counted = async () => (await text('[data-meter="held"] output')).split(" of ").map(Number), width = async () => Number((await text('[data-meter="width"] output')).slice(2));
+    await slide(tool, "repeat-n", 11);  // 100 experiments of a new plan
+    const wide = await width();
+    for (let k = 0; k < 9; k++) await tool.locator('[data-times="100"]').click();
+    const [held, all] = await counted();
+    check(all === 1000 && Math.abs(held / all - 0.95) < 0.03, `${held} of ${all} intervals hold the true slope`);
+    await slide(tool, "repeat-n", 40);
+    check((await width()) < 0.7 * wide, `40 points give a half-width of ${await width()}, and 11 points ${wide}`);
+  },
+
+  async prediction(at) {
+    const { page, tool } = at, { same, text } = says(at), canvas = tool.locator("canvas");
+    const inside = async () => [await text('[data-meter="proper"] output'), await text('[data-meter="naive"] output')];
+    const go = async (x) => { for (let k = 0; k < 45; k++) await canvas.press("ArrowLeft"); for (let k = 0; k < 2 * x - 1; k++) await canvas.press("ArrowRight"); };
+    await go(9);
+    same([await text(".where"), ...(await inside())], ["At x = 9.0: 7.50 ± 2.92, from 4.58 to 10.42", "95%", "91%"], "at the mean");
+    await go(19);
+    same([...(await inside()), await text(".tilt-text")], ["95%", "81%", "0.91"], "at x = 19");
+    await page.waitForTimeout(50);
+  },
+
+  async plane(at) {
+    const { tool, check } = at, { same, text } = says(at), ss = '[data-meter="ss"] output', space = tool.locator("canvas.space");
+    for (const [pair, sum] of [["best", "4.86"], ["A", "163.50"], ["B", "31.50"]]) {
+      await choose(at, `[data-pair=${pair}]`);
+      same(await text(ss), sum, `pair ${pair}`);
+    }
+    same(await text(".inflation"), "× 17.9", "the book's six rows");
+    const before = await pixels(space);
+    await space.press("ArrowLeft");
+    check((await pixels(space)) !== before, "the arrow keys do not turn the view");
+    await slide(tool, "plane-r", 0);
+    same(await text(".inflation"), "× 1.0", "no correlation");
+    check(Number(await text(ss)) > 800, `without correlation pair B has a sum of squares of ${await text(ss)}`);
   },
 };
 
 // ------------------------------------------------------------ every tool
-const jobs = pages.flatMap((path) => [
-  open(path, { hasTouch: true }, async (at) => {
-    const { page, tool, check, name, box } = at, outside = [];
+const jobs = found.flatMap((where) => [
+  () => open(where, { hasTouch: true }, async (at) => {
+    const { page, tool, check, name, box, keep } = at, outside = [], image = box.locator("img").first();
     await page.waitForTimeout(1000);  // the page's own requests are over (MathJax comes from a CDN)
-    page.on("request", (r) => r.url().startsWith(base) || /^(data|blob):/.test(r.url()) || outside.push(r.url()));
+    page.on("request", (r) => {  // of the page itself: a video embedded in the text makes its own
+      if (r.frame() === page.mainFrame() && !r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) outside.push(r.url());
+    });
     await arrive(at);
-    check(await tool.isVisible(), `${name}: not visible`);
-    check(!(await box.locator("img").first().isVisible()), `${name}: the static figure is still there`);
-    const canvas = tool.locator("canvas").first();
+    check(await tool.isVisible(), "not visible");
+    check((await image.isVisible()) === keep, keep ? "the static figure is gone, though :keep: asks for it" : "the static figure is still there");
+    const canvas = tool.locator((await tool.locator("[data-main]").count()) ? "[data-main]" : "canvas").first();
+    await canvas.scrollIntoViewIfNeeded();
     const button = tool.locator(".pid-tool__play"), playing = async () => (await button.getAttribute("aria-label")) === "Pause";
-    check((await playing()) && (await moves(page, tool, 1000)), `${name}: does not play by itself at once`);
+    check((await playing()) && (await moves(page, tool, 2000)), "does not play by itself at once");
     const { x, y } = await canvas.boundingBox(), from = await scrolled(page);
     await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: x + 60, y: y + 130 - 10 * k })));
-    check((await scrolled(page)) > from + 20, `${name}: a swipe over the plot does not scroll the page`);
-    check(await playing(), `${name}: a swipe that scrolls past stops the play`);
+    check((await scrolled(page)) > from + 20, "a swipe over the plot does not scroll the page");
+    check(await playing(), "a swipe that scrolls past stops the play");
     await canvas.tap({ position: { x: 60, y: 60 } });
-    check(!(await playing()) && !(await moves(page, tool, 4000)), `${name}: goes on after a touch`);
+    await page.waitForTimeout(800);  // a tap may move something there first
+    check(!(await playing()) && !(await moves(page, tool, 3000)), "goes on after a touch");
     await button.click();
-    check((await playing()) && (await moves(page, tool, 1000)), `${name}: does not play again at once at its button`);
+    check((await playing()) && (await moves(page, tool, 2000)), "does not play again at once at its button");
     await canvas.click({ position: { x: 60, y: 60 } });
-    check(!(await playing()), `${name}: goes on after a click`);
+    check(!(await playing()), "goes on after a click");
     await button.click();
+    await tool.locator("button, input").first().evaluate((b) => b.click());  // assistive software sends no pointer
+    check(!(await playing()), "goes on after a click without a pointer");
+    if (!(await playing())) await button.click();
     await canvas.focus();
     await page.keyboard.press("Tab");
-    check(await playing(), `${name}: moving the focus stops the play`);
+    check(await playing(), "moving the focus stops the play");
     await canvas.press("ArrowUp");
-    check(!(await playing()), `${name}: goes on after an arrow key`);
+    check(!(await playing()), "goes on after an arrow key");
+    await page.waitForTimeout(800);
     const text = await tool.textContent();
     await canvas.press("ArrowUp");
-    check((await tool.textContent()) !== text, `${name}: the arrow keys change nothing`);
-    await canvas.press("ArrowDown");
+    check((await tool.textContent()) !== text, "the arrow keys change nothing");
     const light = await pixels(canvas);
     await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
     await page.waitForTimeout(200);
-    check((await pixels(canvas)) !== light, `${name}: not drawn again in dark mode`);
+    check((await pixels(canvas)) !== light, "not drawn again in dark mode");
     await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
     await page.emulateMedia({ media: "print" });
-    check((await box.locator("img").first().isVisible()) && !(await tool.isVisible()), `${name}: a printed page does not show the static figure`);
+    check((await image.isVisible()) && !(await tool.isVisible()), "a printed page does not show the static figure");
     await page.emulateMedia({ media: "screen" });
-    check(!outside.length, `${name}: asked another site for ${outside}`);
+    check(!outside.length, `asked another site for ${outside}`);
     if (TOOLS[name]) await page.reload().then(() => arrive(at)).then(() => TOOLS[name](at));
-    else check(false, `${name}: TOOLS in tools/check_interactive.mjs does not say what it must do`);
+    else check(false, "TOOLS in tools/check_interactive.mjs does not say what it must do");
   }),
-  open(path, { viewport: { width: 375, height: 700 } }, async (at) => {
+  () => open(where, { viewport: { width: 375, height: 700 } }, async (at) => {
     await arrive(at);
     const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.className || e.tagName));
-    at.check(!wide.length, `${at.name}: wider than a 375 px phone: ${wide}`);
+    at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
-  open(path, { javaScriptEnabled: false }, async ({ box, tool, check, name }) => {
-    check((await box.locator("img").first().isVisible()) && !(await tool.count()), `${name}: without JavaScript the static figure is not shown`);
+  () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
+    check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");
   }),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
-  open(path, { offline: "tool" }, async ({ page, box, tool, check, name }) => {
+  () => open(where, { offline: "tool" }, async ({ page, box, tool, check }) => {
     await box.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
-    check((await box.locator("img").first().isVisible()) && !(await tool.count()), `${name}: a failed download does not leave the static figure`);
+    check((await box.locator("img").first().isVisible()) && !(await tool.count()), "a failed download does not leave the static figure");
   }, (page) => page.route(/\/js\/interactive\/(?!loader)/, (route) => route.abort())),
   // On a slow connection a tool can come after the reader has passed its figure: the text must not move.
-  (() => {
+  () => {
     let release;
     const passed = new Promise((ok) => (release = ok));
     const slow = (page) => page.route(/\/js\/interactive\/(?!loader)/, (route) => passed.then(() => route.continue()));
-    return open(path, {}, async ({ page, box, check, name }) => {
+    return open(where, {}, async ({ page, box, check }) => {
       const text = box.locator("xpath=following::p[1]"), top = () => text.evaluate((p) => Math.round(p.getBoundingClientRect().top));
       await page.waitForTimeout(1500);  // the equations have their height
       await text.evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 100, behavior: "instant" }));
       const was = await top(), height = (await box.boundingBox()).height;
-      check(!(await box.evaluate((b) => "ready" in b.dataset)), `${name}: this check did not hold the tool back`);
+      check(!(await box.evaluate((b) => "ready" in b.dataset)), `this check did not hold the tool back`);
       release();
       await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
       await page.waitForTimeout(300);
-      check((await box.boundingBox()).height !== height, `${name}: the heights are equal, so this check shows nothing`);
-      check(Math.abs((await top()) - was) <= 2, `${name}: the text below moved from ${was} to ${await top()} px when the tool came`);
+      check((await box.boundingBox()).height !== height, `the heights are equal, so this check shows nothing`);
+      check(Math.abs((await top()) - was) <= 2, `the text below moved from ${was} to ${await top()} px when the tool came`);
     }, slow);
-  })(),
-]);
-await Promise.all(jobs.map((job) => job.catch((e) => problems.push(String(e).slice(0, 400)))));
+  },
+].map((job) => () => job().catch((e) => problems.push(`${where.name}: ${String(e).slice(0, 400)}`))));
+await Promise.all(Array.from({ length: 5 }, async () => {  // a few at a time, so that timing means something
+  for (let job = jobs.shift(); job; job = jobs.shift()) await job();
+}));
 await browser.close();
 server.close();
 for (const problem of problems) console.log(`FAIL ${problem}`);
-console.log(`${pages.length} page(s) with interactive tools, ${problems.length} problem(s)`);
+console.log(`${found.length} interactive tools (${found.map((f) => f.name).join(", ")}), ${problems.length} problem(s)`);
 process.exit(problems.length ? 1 : 0);

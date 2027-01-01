@@ -131,6 +131,16 @@ Now divide the first line through by :math:`n` (the number of data pairs we are 
 	b_1 &= \dfrac{ \sum_i{\left(x_i - \overline{\mathrm{x}}\right)\left(y_i - \overline{\mathrm{y}}\right) } }{ \sum_i{\left( x_i - \overline{\mathrm{x}}\right)^2} }
 
 
+.. interactive:: bowl
+	:ask: Set the line by hand. Can you bring the sum of squares below 14?
+
+	.. figure:: ../figures/least-squares/least-squares-bowl.png
+		:width: 900px
+		:align: center
+		:alt: Left: 11 points with three lines: the least squares line, a line with half its slope and the same intercept, which runs below most points, and a line with half its slope and a higher intercept, which runs through the middle of the points. Right: contours of the sum of squares against the intercept and the slope, a long valley from the upper left to the lower right, with the three lines marked as points. The least squares line is at the lowest point, the second line is on the side of the valley, and the third is on its floor.
+
+		Every line on the left is one point on the right, where the contours show the bowl from above. The bowl is a long valley. Halving the slope alone goes up its side; halving the slope and raising the intercept stays near its floor, and fits almost as well as the least squares line.
+
 **Verify for yourself that**:
 
 #.	The first part of equation :eq:`define-2-LS-b0-b1-partials` shows :math:`\sum_i{e_i} = 0`, also implying the average error is zero.
