@@ -1,0 +1,419 @@
+{
+ "least-squares-modelling/covariance-and-correlation.rst 59d2df27d3d7": {
+  "starts": "import numpy as np",
+  "output": [
+   "Covariance of temperature and pressure is = 7533.33",
+   "Covariance with itself is = 1320.0",
+   "while the variance = 1320.0"
+  ]
+ },
+ "least-squares-modelling/covariance-and-correlation.rst 3b4c6ee93bed": {
+  "starts": "# How each variable correlates with the outcome",
+  "output": [
+   "Temp5 -0.909",
+   "Temp12 -0.904",
+   "Temp6 -0.902",
+   "Temp3 -0.900",
+   "TempC2 -0.900",
+   "InvTemp2 0.891",
+   "Temp2 -0.887",
+   "Temp10 -0.862",
+   "Temp8 -0.756",
+   "Temp7 -0.454",
+   "FlowC4 -0.366",
+   "FlowC3 -0.356",
+   "FlowC2 -0.354",
+   "OC1 0.329",
+   "TempC1 0.233",
+   "TempC9 -0.196",
+   "FlowC1 -0.194",
+   "Temp11 -0.102",
+   "Temp1 -0.039",
+   "Temp4 -0.020",
+   "Name: VapourPressure, dtype: float64"
+  ]
+ },
+ "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst 3056c41a1d6f": {
+  "starts": "import numpy as np",
+  "output": [
+   "Dep. Variable: y R-squared: 0.667",
+   "Model: OLS Adj. R-squared: 0.629",
+   "Method: Least Squares F-statistic: 17.99",
+   "Date: <volatile> Prob (F-statistic): 0.00217",
+   "Time: <volatile> Log-Likelihood: -16.841",
+   "No. Observations: 11 AIC: 37.68",
+   "Df Residuals: 9 BIC: 38.48",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 3.0001 1.125 2.667 0.026 0.456 5.544",
+   "x1 0.5001 0.118 4.241 0.002 0.233 0.767",
+   "Omnibus: 0.082 Durbin-Watson: 3.212",
+   "Prob(Omnibus): 0.960 Jarque-Bera (JB): 0.289",
+   "Skew: -0.122 Prob(JB): 0.865",
+   "Kurtosis: 2.244 Cond. No. 29.1",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "Given a new x value of 5.5 the predicted y = 5.751"
+  ]
+ },
+ "least-squares-modelling/least-squares-models-with-a-single-x-variable.rst a8f20abdb851": {
+  "starts": "from process_improve.regression import OLS",
+  "output": [
+   "Intercept = -126.82, slope = 75.34",
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: VapourPressure ~ InvTemp3",
+   "Min 1Q Median 3Q Max",
+   "-9.76403 -0.66368 0.59806 1.34010 9.91508",
+   "(Intercept) -126.81746 7.05456 -17.97666 4.803e-39 ***",
+   "InvTemp3 75.33982 3.28224 22.95381 1.276e-50 ***",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 2.939 on 148 degrees of freedom",
+   "Multiple R-squared: 0.7807, Adjusted R-squared: 0.7792",
+   "F-statistic: 526.9 on 1 and 148 DF, p-value: 1.276e-50"
+  ]
+ },
+ "least-squares-modelling/least-squares-model-analysis.rst 32855c87e758": {
+  "starts": "import numpy as np",
+  "output": [
+   "0.6665 0.6665",
+   "0.6665"
+  ]
+ },
+ "least-squares-modelling/least-squares-model-analysis.rst 5aafc8ae6177": {
+  "starts": "import numpy as np",
+  "output": [
+   "Dep. Variable: y R-squared: 0.667",
+   "Model: OLS Adj. R-squared: 0.629",
+   "Method: Least Squares F-statistic: 17.99",
+   "Date: <volatile> Prob (F-statistic): 0.00217",
+   "Time: <volatile> Log-Likelihood: -16.841",
+   "No. Observations: 11 AIC: 37.68",
+   "Df Residuals: 9 BIC: 38.48",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 3.0001 1.125 2.667 0.026 0.456 5.544",
+   "x1 0.5001 0.118 4.241 0.002 0.233 0.767",
+   "Omnibus: 0.082 Durbin-Watson: 3.212",
+   "Prob(Omnibus): 0.960 Jarque-Bera (JB): 0.289",
+   "Skew: -0.122 Prob(JB): 0.865",
+   "Kurtosis: 2.244 Cond. No. 29.1",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "Standard error SE = 1.237"
+  ]
+ },
+ "least-squares-modelling/least-squares-model-analysis.rst 76fbfd2b13d8": {
+  "starts": "import numpy as np",
+  "output": [
+   "Dep. Variable: y R-squared: 0.667",
+   "Model: OLS Adj. R-squared: 0.629",
+   "Method: Least Squares F-statistic: 17.99",
+   "Date: <volatile> Prob (F-statistic): 0.00217",
+   "Time: <volatile> Log-Likelihood: -16.841",
+   "No. Observations: 11 AIC: 37.68",
+   "Df Residuals: 9 BIC: 38.48",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 3.0001 1.125 2.667 0.026 0.456 5.544",
+   "x1 0.5001 0.118 4.241 0.002 0.233 0.767",
+   "Omnibus: 0.082 Durbin-Watson: 3.212",
+   "Prob(Omnibus): 0.960 Jarque-Bera (JB): 0.289",
+   "Skew: -0.122 Prob(JB): 0.865",
+   "Kurtosis: 2.244 Cond. No. 29.1",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "Standard error = 1.236603322726321"
+  ]
+ },
+ "least-squares-modelling/least-squares-model-analysis.rst b9fe62d1faa4": {
+  "starts": "# Predictions and residuals on the building data:",
+  "output": [
+   "Average absolute error = 2.002, std. dev. of residuals = 2.919"
+  ]
+ },
+ "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst d45e1416880e": {
+  "starts": "from process_improve.regression import OLS",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: VapourPressure ~ InvTemp3",
+   "Min 1Q Median 3Q Max",
+   "-9.76403 -0.66368 0.59806 1.34010 9.91508",
+   "(Intercept) -126.81746 7.05456 -17.97666 4.803e-39 ***",
+   "InvTemp3 75.33982 3.28224 22.95381 1.276e-50 ***",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 2.939 on 148 degrees of freedom",
+   "Multiple R-squared: 0.7807, Adjusted R-squared: 0.7792",
+   "F-statistic: 526.9 on 1 and 148 DF, p-value: 1.276e-50",
+   "[-140.75814018 -112.87678894] [[68.85371811 81.82591885]]"
+  ]
+ },
+ "least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst ccdf914009f3": {
+  "starts": "blender.head()",
+  "output": [
+   "RangeIndex: 18 entries, 0 to 17",
+   "Data columns (total 5 columns):",
+   "0 ParticleSize 18 non-null int64",
+   "1 MixerDiameter 18 non-null int64",
+   "2 MixerRotation 18 non-null int64",
+   "3 BlendingTime 18 non-null int64",
+   "4 BlendingEfficiency 18 non-null float64",
+   "dtypes: float64(1), int64(4)",
+   "memory usage: 852.0 bytes"
+  ]
+ },
+ "least-squares-modelling/multiple-linear-regression.rst 653bf7547242": {
+  "starts": "import pandas as pd",
+  "output": [
+   "MLR building-data average absolute error = 0.958"
+  ]
+ },
+ "least-squares-modelling/multiple-linear-regression.rst eb93784b5bc2": {
+  "starts": "import numpy as np",
+  "output": [
+   "0.781 0.938"
+  ]
+ },
+ "least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst a1db5b54c03c": {
+  "starts": "import numpy as np",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: y ~ x1",
+   "Min 1Q Median 3Q Max",
+   "-1.92127 -0.45577 -0.04136 0.70941 1.83882",
+   "(Intercept) 3.00009 1.12475 2.66735 0.02573 *",
+   "x1 0.50009 0.11791 4.24146 0.00217 **",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 1.237 on 9 degrees of freedom",
+   "Multiple R-squared: 0.6665, Adjusted R-squared: 0.6295",
+   "F-statistic: 17.99 on 1 and 9 DF, p-value: 0.00217"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 49f1dac420c1": {
+  "starts": "import pandas as pd",
+  "output": [
+   "Dep. Variable: y R-squared: 0.810",
+   "Model: OLS Adj. R-squared: 0.809",
+   "Method: Least Squares F-statistic: 1069.",
+   "Date: <volatile> Prob (F-statistic): 1.92e-92",
+   "Time: <volatile> Log-Likelihood: -635.04",
+   "No. Observations: 253 AIC: 1274.",
+   "Df Residuals: 251 BIC: 1281.",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 195.9614 4.877 40.183 0.000 186.357 205.566",
+   "x1 -0.3313 0.010 -32.692 0.000 -0.351 -0.311",
+   "Omnibus: 28.838 Durbin-Watson: 0.559",
+   "Prob(Omnibus): 0.000 Jarque-Bera (JB): 41.681",
+   "Skew: 0.719 Prob(JB): 8.90e-10",
+   "Kurtosis: 4.374 Cond. No. 1.25e+04",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "[2] The condition number is large, 1.25e+04. This might indicate that there are",
+   "Dep. Variable: y R-squared: 0.810",
+   "Model: OLS Adj. R-squared: 0.809",
+   "Method: Least Squares F-statistic: 1069.",
+   "Date: <volatile> Prob (F-statistic): 1.92e-92",
+   "Time: <volatile> Log-Likelihood: -635.04",
+   "No. Observations: 253 AIC: 1274.",
+   "Df Residuals: 251 BIC: 1281.",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 36.6493 0.188 195.007 0.000 36.279 37.019",
+   "x1 -0.3313 0.010 -32.692 0.000 -0.351 -0.311",
+   "Omnibus: 28.838 Durbin-Watson: 0.559",
+   "Prob(Omnibus): 0.000 Jarque-Bera (JB): 41.681",
+   "Skew: 0.719 Prob(JB): 8.90e-10",
+   "Kurtosis: 4.374 Cond. No. 18.5",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "Dep. Variable: y R-squared: 0.810",
+   "Model: OLS Adj. R-squared: 0.809",
+   "Method: Least Squares F-statistic: 1069.",
+   "Date: <volatile> Prob (F-statistic): 1.92e-92",
+   "Time: <volatile> Log-Likelihood: -635.04",
+   "No. Observations: 253 AIC: 1274.",
+   "Df Residuals: 251 BIC: 1281.",
+   "Df Model: 1",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const -1.748e-14 0.188 -9.3e-14 1.000 -0.370 0.370",
+   "x1 -0.3313 0.010 -32.692 0.000 -0.351 -0.311",
+   "Omnibus: 28.838 Durbin-Watson: 0.559",
+   "Prob(Omnibus): 0.000 Jarque-Bera (JB): 41.681",
+   "Skew: 0.719 Prob(JB): 8.90e-10",
+   "Kurtosis: 4.374 Cond. No. 18.5",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified."
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 5d75b8de252a": {
+  "starts": "# Prediction intervals at three new temperatures.",
+  "output": [
+   "T = 430: 53.49, 95% PI 47.50 to 59.47",
+   "T = 480: 36.92, 95% PI 31.02 to 42.82",
+   "T = 520: 23.67, 95% PI 17.72 to 29.62"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 6a9c9f3d7980": {
+  "starts": "# `tower` is from the prediction interval solution.",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: VapourPressure ~ InvTempC2",
+   "Min 1Q Median 3Q Max",
+   "-5.35815 -2.27855 -0.08518 1.95057 13.38436",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 2.88 on 251 degrees of freedom",
+   "Multiple R-squared: 0.8235, Adjusted R-squared: 0.8228",
+   "F-statistic: 1171 on 1 and 251 DF, p-value: 1.671e-96"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 9e30ee7397ef": {
+  "starts": "# How far apart must samples be before they stop being correlated?",
+  "output": [
+   "raw: lag-1 autocorrelation 0.404",
+   "every 5th value: lag-1 autocorrelation 0.009"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst a62da4549199": {
+  "starts": "import pandas as pd",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst b05973997e45": {
+  "starts": "import pandas as pd",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: VapourPressure ~ TempC2",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 63f7de57cb47": {
+  "starts": "# Least squares by hand, and with a library, on the distillation data.",
+  "output": [
+   "VapourPressure = 196.0 -0.3313 TempC2",
+   "S_E = 2.989, SE(b0) = 4.88, SE(b1) = 0.01013",
+   "b0 in 183.3 to 208.6",
+   "b1 in -0.3576 to -0.3050",
+   "TSS = 11794, RSS = 2243, R2 = 0.810"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 8f91f5e65c7e": {
+  "starts": "import plotly.express as px",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Min 1Q Median 3Q Max",
+   "-15.55123 -2.26543 0.29221 3.87049 13.39173",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 7.716 on 12 degrees of freedom",
+   "Multiple R-squared: 0.557, Adjusted R-squared: 0.5201",
+   "F-statistic: 15.09 on 1 and 12 DF, p-value: 0.002169",
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Min 1Q Median 3Q Max",
+   "-20.64084 -6.74622 0.74099 7.91031 11.41031",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 9.725 on 12 degrees of freedom",
+   "Multiple R-squared: 0.2964, Adjusted R-squared: 0.2377",
+   "F-statistic: 5.054 on 1 and 12 DF, p-value: 0.04414",
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Min 1Q Median 3Q Max",
+   "-12.87500 -5.37500 1.97917 4.87500 10.83333",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 7.392 on 12 degrees of freedom",
+   "Multiple R-squared: 0.5934, Adjusted R-squared: 0.5596",
+   "F-statistic: 17.52 on 1 and 12 DF, p-value: 0.001265"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 96720bf7add9": {
+  "starts": "import numpy as np",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: CO2 ~ InputGasRate",
+   "Min 1Q Median 3Q Max",
+   "-6.21392 -2.06422 0.09536 2.27432 6.57496",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 2.806 on 294 degrees of freedom",
+   "F-statistic: 90.16 on 1 and 294 DF, p-value: 7.968e-19"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst a763e2905052": {
+  "starts": "\"\"\"Thermocouple calibration: temperature against voltage, by least squares.",
+  "output": [
+   "Temperature = 278.6 + 135.3 x voltage",
+   "R2 = 0.9963, standard error = 3.9 K"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 53455e726367": {
+  "starts": "import pandas as pd",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst e84ac185142c": {
+  "starts": "# Correlation among the cheese predictors, and what it does to a model.",
+  "output": [
+   "Acetic H2S Lactic Taste",
+   "Acetic 1.00 0.62 0.60 0.55",
+   "H2S 0.62 1.00 0.64 0.76",
+   "Lactic 0.60 0.64 1.00 0.70",
+   "Taste 0.55 0.76 0.70 1.00",
+   "[15.64814491 -61.50035563]",
+   "[1.56481449e+01 8.54458551e-15]",
+   "Taste = -28.85 + 0.31 + 3.92 + 19.67"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 84231d163e2c": {
+  "starts": "import pandas as pd",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: Taste ~ Acetic + H2S + Lactic",
+   "Min 1Q Median 3Q Max",
+   "-17.40841 -6.62698 -1.01246 4.90873 25.44328",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 10.13 on 26 degrees of freedom",
+   "Multiple R-squared: 0.6516, Adjusted R-squared: 0.6114",
+   "F-statistic: 16.21 on 3 and 26 DF, p-value: 3.839e-06",
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Min 1Q Median 3Q Max",
+   "-16.28097 -6.97729 -1.82483 7.09609 23.21679",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 10.35 on 28 degrees of freedom",
+   "Multiple R-squared: 0.6089, Adjusted R-squared: 0.5949",
+   "F-statistic: 43.59 on 1 and 28 DF, p-value: 3.677e-07"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 105cb681eccd": {
+  "starts": "import numpy as np",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "Min 1Q Median 3Q Max",
+   "-5.55212 -3.25428 -0.43561 2.29530 8.15190",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 4.651 on 10 degrees of freedom",
+   "Multiple R-squared: 0.8659, Adjusted R-squared: 0.8256",
+   "F-statistic: 21.52 on 3 and 10 DF, p-value: 0.0001108"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst 23bfcd356c6d": {
+  "starts": "import numpy as np",
+  "output": [
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: SCB ~ z2",
+   "Min 1Q Median 3Q Max",
+   "-0.23484 -0.09704 0.00236 0.07890 0.23965",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 0.1146 on 52 degrees of freedom",
+   "Multiple R-squared: 0.4927, Adjusted R-squared: 0.4829",
+   "F-statistic: 50.5 on 1 and 52 DF, p-value: 3.351e-09"
+  ]
+ },
+ "least-squares-modelling/least-squares-exercises.rst ee9b6b95093d": {
+  "starts": "from plotly.subplots import make_subplots",
+  "output": [
+   "dtype: float64",
+   "OLS(fit_intercept=True, na_rm=True, conflevel=0.95)",
+   "formula: SCB ~ z1 + z2 + Tmax1 + Tmax2",
+   "Min 1Q Median 3Q Max",
+   "-0.06893 -0.02228 7.2454e-04 0.01828 0.09389",
+   "Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+   "Residual standard error: 0.03411 on 49 degrees of freedom",
+   "Multiple R-squared: 0.9576, Adjusted R-squared: 0.9542",
+   "F-statistic: 276.8 on 4 and 49 DF, p-value: 5.653e-33"
+  ]
+ }
+}

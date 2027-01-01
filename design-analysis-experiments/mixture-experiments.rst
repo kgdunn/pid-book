@@ -186,9 +186,9 @@ where :math:`L_i` is the lower bound on ingredient :math:`i`. The pseudocomponen
 zero and one and satisfy the mixture constraint. A run at :math:`x_1 = 1` does not mean a pure
 first ingredient: with :math:`\sum L_i = 0.4` here, it means :math:`a_1 = 0.8`, :math:`a_2 = 0.2`,
 and :math:`a_3 = 0.0`. An upper bound tighter than the implied one, or a constraint on several
-ingredients together, leaves a region that is not a simplex; its design is then built from the
-extreme vertices of the region (Piepel, 1988, in the readings below) or by an optimal-design
-algorithm.
+ingredients together, leaves a region that is not a simplex, as in the fruit-punch example of the
+next figure. Its design is then built from the extreme vertices of the region (Piepel, 1988, in the
+readings below) or by an optimal-design algorithm.
 
 .. _kg-ex-fruit-punch:
 
@@ -196,11 +196,11 @@ algorithm.
 	:align: center
 	:scale: 60
 	:width: 900px
-	:alt: Two drawings under the title How a mixture design is just a constraint in an ordinary factorial. On the left is a cube with one axis for each of pineapple, orange and watermelon, from 0% to 100%; a triangular plane cuts through the cube and joins the three corners where one ingredient is at 100%. On the right is the same triangle seen face on, with orange at the top, watermelon at the bottom left and pineapple at the bottom right. Dashed lines from each corner to the middle of the opposite side meet at the centre, labelled as the (33%, 33%, 33%) blend. A shaded band along the side from orange to pineapple is labelled Constrained region.
+	:alt: Two drawings under the title How a mixture design is just a constraint in an ordinary factorial. On the left is a cube with one axis for each of pineapple, orange and watermelon, from 0% to 100%; a triangular plane cuts through the cube and joins the three corners where one ingredient is at 100%. On the right is the same triangle seen face on, with orange at the top, watermelon at the bottom left and pineapple at the bottom right. Dashed lines from each corner to the middle of the opposite side meet at the centre, labelled as the (33%, 33%, 33%) blend. A shaded area at the orange corner, which continues as a band along the side from orange to pineapple, is labelled Infeasible region.
 
 	The simplex of three ingredients drawn as a plane inside the cube of three ordinary factors
-	(left), and the same simplex seen face on (right). The shaded area, labelled "Constrained
-	region" in the figure, is infeasible. A D-optimal algorithm places the runs within the remaining region. The example
+	(left), and the same simplex seen face on (right). The shaded area is infeasible, so the runs
+	are placed in the part that remains. The example
 	finds a lowest-cost fruit-punch recipe that still meets a taste target, with the shaded region
 	ruling out combinations that are too acidic.
 

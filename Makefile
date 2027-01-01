@@ -15,7 +15,7 @@ PAPEROPT_letter = -D latex_paper_size=letter
 ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 ALLRELAXEDOPTS  =  -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(RELAXOPTS) .
 
-.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run check-code check-code-chapter check-code-file check-run-deps check-browser check-factorial-links
+.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run check-code check-code-chapter check-code-file record-output check-run-deps check-browser check-factorial-links
 
 .DEFAULT_GOAL := latexpdf
 
@@ -90,6 +90,9 @@ check-code-chapter:	## One chapter, verbose: make check-code-chapter CHAPTER=lea
 
 check-code-file:	## One RST file, run after the files that precede it in its chapter
 	$(CHECK_RUN) python tools/check_code_blocks.py --file $(FILE) --strict-output -v
+
+record-output:	## Record the printed numbers that no comment echoes: make record-output CHAPTER=process-monitoring
+	$(CHECK_RUN) python tools/check_code_blocks.py --record $(if $(CHAPTER),--chapter $(CHAPTER),)
 
 check-run-deps:	## Each Run in browser plan leaves its example as the whole chapter does
 	$(CHECK_RUN) python tools/check_run_deps.py $(if $(CHAPTER),--chapter $(CHAPTER),)

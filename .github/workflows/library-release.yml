@@ -1,0 +1,106 @@
+# Runs every Python case in the book when a new release of process-improve
+# reaches PyPI.
+#
+# Readers install the newest release, so a release can change a result in the
+# book on a day on which nothing changes here. check-code.yml would show that
+# only on the next pull request. This workflow looks at PyPI every day, and
+# runs the same check (`make check-code`) once for each release. It fails when
+# a printed number no longer agrees with the page, or with the recorded output
+# in tests/recorded-output.
+#
+# A release that passed is remembered as a cache key. One that failed is not,
+# so the run fails every day until the book is corrected.
+#
+# A failed scheduled run is emailed by GitHub to the user who created the
+# workflow (see stats-health.yml).
+name: New library release
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 05:17 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/library-release.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-release-${{ github.ref }}
+
+jobs:
+  look:
+    name: Look for a release that was not checked yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.pypi.outputs.version }}
+      checked: ${{ steps.marker.outputs.cache-hit }}
+    steps:
+      - name: Read the newest version on PyPI
+        id: pypi
+        run: |
+          version=$(curl -fsS --retry 3 https://pypi.org/pypi/process-improve/json | jq -er .info.version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "process-improve $version" >> "$GITHUB_STEP_SUMMARY"
+      - name: Look for its marker
+        id: marker
+        uses: actions/cache/restore@v4
+        with:
+          path: checked-release.txt
+          key: checked-process-improve-${{ steps.pypi.outputs.version }}
+          lookup-only: true
+
+  check:
+    name: The book against the new release
+    needs: look
+    # A pull request that edits this file tries the job above only.
+    if: github.event_name != 'pull_request' && needs.look.outputs.checked != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pid-book
+        uses: actions/checkout@v4
+
+      - name: Checkout figures repo
+        uses: actions/checkout@v4
+        with:
+          repository: kgdunn/figures
+          path: figures-src
+
+      - name: Symlink figures into the source tree
+        run: ln -s "$PWD/figures-src" figures
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - name: Restore the openmv.net data cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/openmv
+          key: openmv-${{ hashFiles('**/*.rst') }}
+          restore-keys: openmv-
+
+      - name: Run every Python case in the book
+        env:
+          VERSION: ${{ needs.look.outputs.version }}
+        run: make check-code CHECK_WITH="process-improve[all]==$VERSION"
+
+      - name: Write the marker
+        run: date -u > checked-release.txt
+      - name: Remember that this release passed
+        uses: actions/cache/save@v4
+        with:
+          path: checked-release.txt
+          key: checked-process-improve-${{ needs.look.outputs.version }}
