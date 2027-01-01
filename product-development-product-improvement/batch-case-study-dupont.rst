@@ -579,8 +579,8 @@ Model C is fitted on the 40 batches left once batch 49, batches 50 to 55 and the
 removed. The 15 removed batches are then projected onto it: unfolded and pre-processed with model
 C's centring and scaling vectors, scores computed, :math:`T^2` and SPE compared with the 95%
 limits computed from the 40 model building batches. The 15 are new batches to model C, so their
-:math:`T^2` is judged by the wider limit for new rows, while model C's own 40 are judged by the
-limit for the rows it was fitted to (:ref:`which observations a limit judges
+:math:`T^2` and SPE are judged by the wider limits for new rows, while model C's own 40 are judged
+by the limits for the rows it was fitted to (:ref:`which observations a limit judges
 <LVM-Hotellings-T2-judged-rows>`).
 
 The two limits assume different things. The :math:`T^2` limit takes the scores of the 40 as normally
@@ -612,14 +612,17 @@ residuals, so it is itself estimated from 40 numbers.
 	             for ids in left_out.values() for b in ids}
 	outside = pd.DataFrame({b: (float(r.hotellings_t2), float(r.spe))
 	                        for b, r in projected.items()}, index=["T2", "SPE"]).T
-	# model C's own batches against the limit for fitted rows, the 15 against the one
+	# model C's own batches against the limits for fitted rows, the 15 against the ones
 	# for new rows
-	t2_limit_fitted, t2_limit_new, spe_limit = (
+	t2_limit_fitted, t2_limit_new, spe_limit_fitted, spe_limit_new = (
 	    model_c.hotellings_t2_limit(conf_level=0.95, judged_rows="fitted"),
 	    model_c.hotellings_t2_limit(conf_level=0.95, judged_rows="new"),
-	    model_c.spe_limit(conf_level=0.95))
+	    model_c.spe_limit(conf_level=0.95, judged_rows="fitted"),
+	    model_c.spe_limit(conf_level=0.95, judged_rows="new"))
 	fig = influence_plot(model_c, highlight={}, labels=[])
 	fig.add_vline(x=t2_limit_new, line_dash="dot", line_color=GREY,
+	              annotation_text="new batches")
+	fig.add_hline(y=spe_limit_new, line_dash="dot", line_color=GREY,
 	              annotation_text="new batches")
 	for label, ids in left_out.items():
 	    colour, symbol = styles[label]
@@ -631,7 +634,7 @@ residuals, so it is itself estimated from 40 numbers.
 	fig.update_xaxes(type="log").update_yaxes(type="log")
 	fig.show()
 	print("left-out batches above the SPE limit:",
-	      sorted(outside.index[outside["SPE"] > spe_limit]))
+	      sorted(outside.index[outside["SPE"] > spe_limit_new]))
 	# left-out batches above the SPE limit: [37, 39, 43, 44, 45, 46, 47, 48, 49, 50,
 	# 51, 52, 53, 54, 55]
 	print("left-out batches above the T2 limit:",
@@ -639,17 +642,18 @@ residuals, so it is itself estimated from 40 numbers.
 	# left-out batches above the T2 limit: [37, 50, 51, 52, 53, 54, 55]
 	print("batches 38, 40, 41 and 42 inside both limits:",
 	      bool((model_c.hotellings_t2_.loc[poor_quality].iloc[:, -1] < t2_limit_fitted).all()
-	           and (model_c.spe_.loc[poor_quality].iloc[:, -1] < spe_limit).all()))
+	           and (model_c.spe_.loc[poor_quality].iloc[:, -1] < spe_limit_fitted).all()))
 	# batches 38, 40, 41 and 42 inside both limits: True
 	# A training batch sits closer to the plane than a batch the model has not seen, so the
-	# limit is tight for a new one. Refitting without each of the 40 in turn and projecting
-	# the batch left out puts both sides of the comparison on the same footing.
+	# limit for fitted rows is tight for a new one. Refitting without each of the 40 in turn
+	# and projecting the batch left out puts both sides of the comparison on the same footing.
 	held_out, held_out_t2 = {}, {}
 	for batch_id in kept_c:
 	    rest = {b: x for b, x in kept_c.items() if b != batch_id}
 	    model_wo = BatchPCA(n_components=3).fit(rest)
 	    result = model_wo.predict_online(batches[batch_id], upto_k=model_wo.n_timesteps_)
-	    held_out[batch_id] = float(result.spe) / model_wo.spe_limit(conf_level=0.95)
+	    held_out[batch_id] = (float(result.spe)
+	                          / model_wo.spe_limit(conf_level=0.95, judged_rows="new"))
 	    held_out_t2[batch_id] = (float(result.hotellings_t2)
 	                             / model_wo.hotellings_t2_limit(conf_level=0.95,
 	                                                            judged_rows="new"))
@@ -657,24 +661,24 @@ residuals, so it is itself estimated from 40 numbers.
 	print(f"held out: median {held_out.median():.2f}, "
 	      f"up to {held_out.max():.2f} times the limit,",
 	      f"{(held_out > 1).mean():.0%} above it")
-	# held out: median 0.94, up to 1.37 times the limit, 38% above it
+	# held out: median 0.84, up to 1.25 times the limit, 10% above it
 	print("the four poor-quality batches held out:",
 	      held_out.loc[poor_quality].round(2).tolist())
-	# the four poor-quality batches held out: [0.94, 0.88, 0.78, 1.03]
+	# the four poor-quality batches held out: [0.83, 0.78, 0.7, 0.92]
 	print("their T2 over the limit for new batches:",
 	      held_out_t2.loc[poor_quality].round(2).tolist())
 	# their T2 over the limit for new batches: [0.35, 0.06, 0.02, 0.01]
 	print("left out, SPE over the limit: second group",
-	      (outside.loc[second_group, "SPE"] / spe_limit).round(1)
+	      (outside.loc[second_group, "SPE"] / spe_limit_new).round(1)
 	      .agg(["min", "max"]).tolist(),
-	      "batch 49", round(float(outside.loc[49, "SPE"] / spe_limit), 1),
-	      "batches 50 to 55 over", int((outside.loc[50:55, "SPE"] / spe_limit).min()))
-	# left out, SPE over the limit: second group [2.8, 4.5] batch 49 5.1
-	# batches 50 to 55 over 128
+	      "batch 49", round(float(outside.loc[49, "SPE"] / spe_limit_new), 1),
+	      "batches 50 to 55 over", int((outside.loc[50:55, "SPE"] / spe_limit_new).min()))
+	# left out, SPE over the limit: second group [2.5, 4.0] batch 49 4.5
+	# batches 50 to 55 over 115
 
 .. figure:: ../figures/batch/batch-case-dupont-model-c.png
 	:source: batch/batch-case-dupont-figures.py
-	:alt: Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside their T2 limit and all but two inside the SPE limit, with the same four marked again low in that cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well.
+	:alt: Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside their T2 limit and all but two inside their SPE limit, with the same four marked again low in that cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well.
 	:width: 1000px
 	:scale: 80
 	:align: center
@@ -684,8 +688,8 @@ residuals, so it is itself estimated from 40 numbers.
 	(blue) and of the 15 left-out batches projected onto model C: batch 49 (orange), batches
 	50 to 55 (aqua circles) and the second group (purple triangles). The same four diamonds
 	are marked in the right panel, where they sit inside the training cloud on both statistics,
-	which is the comparison the next paragraphs make. The dashed :math:`T^2` limit judges model C's
-	own 40 batches, the dotted one, wider, the 15 left out.
+	which is the comparison the next paragraphs make. The dashed limits judge model C's own
+	40 batches, the dotted ones, wider, the 15 left out.
 
 The fair comparison is with the 40 model building batches, each projected onto a model fitted
 without it. All 15 left-out batches sit beyond the range those 40 cover, batches 50 to 55 by
@@ -694,8 +698,8 @@ more than a hundred times the SPE limit, and those six and batch 37 are above th
 
 Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four
 stayed in the training set. Projected the same way, each onto a model fitted without it, they sit
-where the normal batches sit: at 0.78 to 1.03 times the SPE limit, where the median of all 40 is
-0.94, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also
+where the normal batches sit: at 0.70 to 0.92 times the SPE limit, where the median of all 40 is
+0.84, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also
 left these four out of their reference set, holding that a reference set should carry only
 batches with acceptable operation *and* acceptable product. They are
 kept here so that this check can be made.

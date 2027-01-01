@@ -291,8 +291,8 @@ without them for questions 3 to 9, then the train-and-test variant for questions
 
 Wafers 38 and 39, two of the four excluded in question 3, are among the first 100. They are left out of the training set for question 10
 as well, so that they do not bias that model or its limits, and are still projected onto it with all the other wafers. The 98 wafers
-the model was fitted to are judged by the |T2| limit for those observations, and the other 86 by the wider limit for new observations
-(:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`).
+the model was fitted to are judged by the |T2| and SPE limits for those observations, and the other 86 by the wider limits for new
+observations (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`).
 
 .. code-block:: python
 
@@ -363,7 +363,9 @@ the model was fitted to are judged by the |T2| limit for those observations, and
 		index=t2.index)
 	t2_limit.loc[train.index] = float(model_t.hotellings_t2_limit(conf_level=0.95,
 		judged_rows="fitted"))
-	spe_limit = float(model_t.spe_limit(conf_level=0.95))
+	spe_limit = pd.Series(float(model_t.spe_limit(conf_level=0.95, judged_rows="new")),
+		index=spe.index)
+	spe_limit.loc[train.index] = float(model_t.spe_limit(conf_level=0.95, judged_rows="fitted"))
 
 	fig = go.Figure()
 	fig.add_trace(go.Scatter(x=t2.index, y=t2.values, mode="lines",
@@ -379,8 +381,8 @@ the model was fitted to are judged by the |T2| limit for those observations, and
 	fig = go.Figure()
 	fig.add_trace(go.Scatter(x=spe.index, y=spe.values, mode="lines",
 		name="SPE"))
-	fig.add_hline(y=spe_limit, line_color="red", line_dash="dash",
-		annotation_text="95% limit")
+	fig.add_trace(go.Scatter(x=spe_limit.index, y=spe_limit.values, mode="lines",
+		line=dict(color="red", dash="dash", shape="hv"), name="95% limit"))
 	fig.add_vline(x=99.5, line_color="grey", line_dash="dot",
 		annotation_text="train / test boundary")
 	fig.update_layout(xaxis_title="Sample (wafer index)",
@@ -393,11 +395,11 @@ the model was fitted to are judged by the |T2| limit for those observations, and
 	print("Flagged by T^2:", flagged_t2)
 	# Flagged by T^2: [8, 20, 25, 38, 39, 40, 44, 47, 56, 61, 65, 84, 110, 112, 117, 120, 121, 152, 154]
 	print("Flagged by SPE:", flagged_spe)
-	# Flagged by SPE: [20, 22, 48, 66, 107, 110, 136, 145, 154, 160, 176]
+	# Flagged by SPE: [20, 22, 48, 66, 145, 154, 160, 176]
 
 	# Of the 84 held-out wafers, how many are above each limit? 5% of 84 is about 4.
 	print(sum(i >= 100 for i in flagged_t2), sum(i >= 100 for i in flagged_spe))
-	# 7 7
+	# 7 4
 
 	# The contribution of each grid location, for the four wafers excluded in question 3
 	t2_contributions = model_t.t2_contributions(scaler_t.transform(wafer)).loc[unusual]

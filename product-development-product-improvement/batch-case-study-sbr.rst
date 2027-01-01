@@ -1015,8 +1015,8 @@ mean does vary.
 
 	normal = {b: t for b, t in trajectories.items() if b not in (34, 37)}
 	reference = BatchPLS(n_components=2).fit(normal, quality.loc[list(normal)])
-	monitor = BatchMonitor(reference, conf_level=0.99,
-	                       spe_statistic="instantaneous").fit(normal)
+	monitor = BatchMonitor(reference, conf_level=0.99, spe_statistic="instantaneous",
+	                       spe_judged_rows="fitted").fit(normal)
 	# sd of the estimates, per sample
 	spread = np.sqrt(np.diagonal(monitor.score_covariance_over_time_, axis1=1, axis2=2))
 	# relative to the final scores
@@ -1187,7 +1187,7 @@ the largest of them.
 .. code-block:: python
 
 	pooled = BatchMonitor(reference, conf_level=0.99, spe_statistic="instantaneous",
-	                      spe_window=2).fit(normal)
+	                      spe_window=2, spe_judged_rows="fitted").fit(normal)
 	pooled_traced = [pooled.monitor(t) for t in normal.values()]
 	pooled_rate = np.mean([r.spe_alarm.mean() for r in pooled_traced])
 	pooled_count = sum(first_sustained(r.spe_alarm) is not None for r in pooled_traced)
@@ -1198,14 +1198,14 @@ the largest of them.
 	# limit pooled over five samples: 1.16% of the reference SPE values above it;
 	# 13 of 51 batches with a three-sample run; batch 34 flagged after 105 samples
 	# the SPE over every sample observed so far
-	cumulative = BatchMonitor(reference, conf_level=0.99).fit(normal)
+	cumulative = BatchMonitor(reference, conf_level=0.99, spe_judged_rows="fitted").fit(normal)
 	# reference batches with an alarm; batch 34
 	print([sum(first_sustained(cumulative.monitor(t).spe_alarm) is not None
 	           for t in normal.values()),
 	       first_sustained(cumulative.monitor(trajectories[34]).spe_alarm)])
 	# [2, 112]
-	tight = BatchMonitor(reference, conf_level=0.999,
-	                     spe_statistic="instantaneous").fit(normal)   # the 99.9% limit
+	tight = BatchMonitor(reference, conf_level=0.999, spe_statistic="instantaneous",
+	                     spe_judged_rows="fitted").fit(normal)   # the 99.9% limit
 	# reference batches with an alarm; batch 34
 	print([sum(first_sustained(tight.monitor(t).spe_alarm) is not None
 	           for t in normal.values()),
