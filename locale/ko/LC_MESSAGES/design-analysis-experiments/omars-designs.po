@@ -1,0 +1,1298 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "OMARS designs: orthogonal minimally aliased response surface designs"
+msgstr "OMARS 설계: 직교하며 별칭이 최소인 반응 표면 설계"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A :ref:`definitive screening design <DOE-definitive-screening-designs>` is economical but rigid: "
+"for a given number of factors it is essentially one design, of one size, with one fixed compromise"
+" on interactions. :index:`OMARS designs <pair: OMARS design; experiments>` (Orthogonal Minimally "
+"Aliased Response Surface designs, Núñez Ares and Goos, 2020) fill the range between a DSD and a "
+"central composite design, for when a few more runs can buy better estimates of the interactions."
+msgstr ""
+":ref:`확정 선별 설계 <DOE-definitive-screening-designs>`\\ 는 경제적이지만 융통성이 없습니다. 요인의 수가 정해지면 사실상 하나의 크기로 된"
+" 하나의 설계뿐이며, 교호작용에 대한 타협도 하나로 고정되어 있습니다. :index:`OMARS 설계 <pair: OMARS design; experiments>`\\ "
+"(*Orthogonal Minimally Aliased Response Surface*, Núñez Ares와 Goos, 2020)는 DSD와 중심 합성 설계 사이의 범위를 "
+"채우며, 실험을 몇 번 더 하여 교호작용을 더 잘 추정할 수 있을 때 사용합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The defining property generalises the one that makes the DSD work: the main effects are orthogonal"
+" to one another *and* to every second-order effect, quadratics and two-factor interactions alike. "
+"The name records this: **o**\\ rthogonal (main effects clean of each other), **m**\\ inimally "
+"**a**\\ liased (main effects clean of the second-order effects), **r**\\ esponse **s**\\ urface (a"
+" full second-order model is the target)."
+msgstr ""
+"이 설계를 정의하는 성질은 DSD를 가능하게 하는 성질을 일반화한 것입니다. 주효과들은 서로 직교하며, **또한** 제곱항이든 두 요인 교호작용이든 모든 이차 효과와도 "
+"직교합니다. 이름에 이 성질이 나타나 있습니다. *orthogonal*\\ 은 직교(주효과들이 서로 섞이지 않음), *minimally aliased*\\ 는 별칭이 "
+"최소인(주효과가 이차 효과와 섞이지 않음), *response surface*\\ 는 반응 표면(완전한 이차 모형이 목표)을 뜻합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"*Minimally aliased* means zero, not small. The two alias matrices that carry bias into the main "
+"effects, one from the interactions and one from the quadratics, are zero by construction; in "
+":ref:`Judging and comparing designs <DOE-judging-and-comparing-designs>` this appears as main-"
+"effect rows of the alias matrix that are exactly zero. Aliasing *among the second-order effects* "
+"remains and varies widely between designs, so choosing the size and choosing within a size are "
+"separate questions."
+msgstr ""
+"**별칭이 최소인**\\ 이라는 표현은 별칭이 작다는 뜻이 아니라 영이라는 뜻입니다. 주효과에 편향을 일으키는 두 별칭 행렬, 즉 교호작용에서 오는 것과 제곱항에서 오는 것은 "
+"구성 방법에 따라 영입니다. :ref:`설계의 평가와 비교 <DOE-judging-and-comparing-designs>`\\ 에서는 이것이 별칭 행렬에서 정확히 영인 주효과"
+" 행으로 나타납니다. **이차 효과들 사이의** 별칭은 남아 있으며 설계마다 크게 다릅니다. 따라서 크기를 선택하는 것과 같은 크기 안에서 설계를 선택하는 것은 별개의 "
+"질문입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"OMARS is a *catalogue*, not a single design. Núñez Ares and Goos (2020) enumerated it for three to"
+" seven factors by integer programming: 7,933 basic designs (their Table 2), or 55,531 with zero to"
+" six centre runs added. The enumeration is complete for three factors (8 to 14 runs), four factors"
+" (8 to 24 runs) and five factors (12 to 24 runs), and partial for six and seven factors. A basic "
+"design has no replicated runs and visits the middle level of every factor equally often, so every "
+"main effect is estimated with the same precision; Goos (2025) calls these *uniform-precision* "
+"designs. The :ref:`spectrum below <DOE-design-spectrum>` places them between the DSD and the "
+"classical response surface designs."
+msgstr ""
+"OMARS는 하나의 설계가 아니라 **카탈로그**\\ 입니다. Núñez Ares와 Goos(2020)는 정수 계획법으로 요인이 세 개에서 일곱 개인 경우를 열거했습니다. 기본"
+" 설계는 7,933개(그들의 Table 2)이며, 중심점 실험을 영 번에서 여섯 번까지 더한 것을 포함하면 55,531개입니다. 열거는 세 요인(8~14회), 네 "
+"요인(8~24회), 다섯 요인(12~24회)에서 완전하고, 여섯 요인과 일곱 요인에서는 부분적입니다. 기본 설계에는 반복실험이 없고 모든 요인의 중간 수준에서 똑같은 횟수로 "
+"실험하므로, 모든 주효과가 같은 정밀도로 추정됩니다. Goos(2025)는 이를 **균일 정밀도** 설계라고 부릅니다. :ref:`아래의 스펙트럼 <DOE-design-"
+"spectrum>`\\ 은 이 설계들을 DSD와 고전적 반응 표면 설계 사이에 놓습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Most of the catalogue is foldover designs, built like the DSD by stacking a base matrix on its "
+"sign-flipped copy. Folding over makes the main effects orthogonal to every second-order effect; "
+"for the main effects to be orthogonal to one another, the columns of the base matrix must be "
+"orthogonal too. A foldover is not necessary for either property: what is required is that all odd "
+"design moments through order three are zero. The non-foldover members therefore have main effects "
+"with the same two properties, and can estimate more two-factor interactions jointly than a "
+"foldover of the same size (Goos, 2025). Centre runs can be added to any member without disturbing "
+"these properties."
+msgstr ""
+"카탈로그의 대부분은 접기 설계이며, DSD처럼 기본 행렬과 그 부호를 뒤집은 사본을 쌓아 만듭니다. 접기는 주효과를 모든 이차 효과와 직교하게 합니다. 주효과들이 서로도 "
+"직교하려면 기본 행렬의 열들도 직교해야 합니다. 이 두 성질에 접기가 꼭 필요한 것은 아닙니다. 필요한 조건은 삼차까지의 모든 홀수 차수 설계 적률이 영이라는 것입니다. 따라서"
+" 접기가 아닌 설계의 주효과도 같은 두 성질을 가지며, 같은 크기의 접기 설계보다 더 많은 두 요인 교호작용을 함께 추정할 수 있습니다(Goos, 2025). 카탈로그의 어떤 "
+"설계에도 이 성질들을 해치지 않고 중심점 실험을 추가할 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The family has been extended to mixed-level designs, with three-level quantitative and two-level "
+"categorical factors (Núñez Ares, Schoen and Goos, 2023), and to orthogonally blocked designs "
+"(Núñez Ares and Goos, 2023)."
+msgstr ""
+"이 계열은 세 수준의 수치형 요인과 두 수준의 범주형 요인이 함께 있는 혼합 수준 설계(Núñez Ares, Schoen, Goos, 2023)와, 직교하게 블록화한 "
+"설계(Núñez Ares와 Goos, 2023)로 확장되었습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "**Readings**"
+msgstr "**읽을거리**"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Kiefer, J. and Wolfowitz, J.: \"The equivalence of two extremum problems\", *Canadian Journal of "
+"Mathematics*, **12**, 363--366, 1960."
+msgstr ""
+"Kiefer, J., Wolfowitz, J.: \"The equivalence of two extremum problems\", *Canadian Journal of "
+"Mathematics*, **12**, 363--366, 1960."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Núñez Ares, J. and Goos, P.: \"Enumeration and Multicriteria Selection of Orthogonal Minimally "
+"Aliased Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020. "
+"`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__"
+msgstr ""
+"Núñez Ares, J., Goos, P.: \"Enumeration and Multicriteria Selection of Orthogonal Minimally "
+"Aliased Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020. "
+"`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Goos, P.: \"OMARS designs for factor screening and response surface experimentation in one step: A"
+" review\", *WIREs Computational Statistics*, **17**, e70018, 2025. `doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__"
+msgstr ""
+"Goos, P.: \"OMARS designs for factor screening and response surface experimentation in one step: A"
+" review\", *WIREs Computational Statistics*, **17**, e70018, 2025. `doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Núñez Ares, J., Schoen, E.D. and Goos, P.: \"Orthogonal minimally aliased response surface designs"
+" for three-level quantitative factors and two-level categorical factors\", *Statistica Sinica*, "
+"**33**, 107--126, 2023."
+msgstr ""
+"Núñez Ares, J., Schoen, E.D., Goos, P.: \"Orthogonal minimally aliased response surface designs "
+"for three-level quantitative factors and two-level categorical factors\", *Statistica Sinica*, "
+"**33**, 107--126, 2023."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Núñez Ares, J. and Goos, P.: \"Blocking OMARS designs and definitive screening designs\", *Journal"
+" of Quality Technology*, **55**, 489--509, 2023. `doi:10.1080/00224065.2023.2196035 "
+"<https://doi.org/10.1080/00224065.2023.2196035>`__"
+msgstr ""
+"Núñez Ares, J., Goos, P.: \"Blocking OMARS designs and definitive screening designs\", *Journal of"
+" Quality Technology*, **55**, 489--509, 2023. `doi:10.1080/00224065.2023.2196035 "
+"<https://doi.org/10.1080/00224065.2023.2196035>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "A spectrum from screening to response surface"
+msgstr "선별에서 반응 표면까지의 스펙트럼"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The three families lie on one line. At the economical end, the definitive screening design: the "
+"fewest runs, every main effect clean, curvature detectable, the interactions tangled together. In "
+"the middle, the larger OMARS designs: more estimable second-order effects, lower correlation among"
+" them, and more power. At the rich end, the :ref:`central composite "
+"<DOE_central_composite_designs>` and :ref:`Box-Behnken <DOE-box-behnken-designs>` designs, which "
+"estimate the full second-order model with little or no aliasing, often with near-rotatable "
+"prediction variance. The face-centred central composite and the Box-Behnken designs are themselves"
+" among the largest OMARS designs, so the line is one continuous family."
+msgstr ""
+"세 계열은 하나의 선 위에 놓입니다. 경제적인 쪽 끝에는 확정 선별 설계가 있습니다. 실험이 가장 적고, 모든 주효과가 다른 효과와 섞이지 않으며, 곡률을 탐지할 수 있지만, "
+"교호작용들은 서로 얽혀 있습니다. 가운데에는 더 큰 OMARS 설계가 있습니다. 추정할 수 있는 이차 효과가 더 많고, 그 효과들 사이의 상관이 더 낮으며, 검정력이 더 "
+"높습니다. 실험이 많은 쪽 끝에는 :ref:`중심 합성 설계 <DOE_central_composite_designs>`\\ 와 :ref:`Box-Behnken 설계 <DOE-"
+"box-behnken-designs>`\\ 가 있습니다. 이들은 별칭이 거의 또는 전혀 없이 완전한 이차 모형을 추정하며, 예측 분산이 회전 가능에 가까운 경우가 많습니다. 면"
+" 중심 중심 합성 설계와 Box-Behnken 설계는 그 자체가 가장 큰 OMARS 설계에 속하므로, 이 선은 연속된 하나의 계열입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A horizontal axis from few runs to many, with definitive screening designs at the left, OMARS "
+"designs in the middle and central composite and Box-Behnken designs at the right."
+msgstr ""
+"실험이 적은 쪽에서 많은 쪽으로 가는 가로축으로, 왼쪽에 확정 선별 설계, 가운데에 OMARS 설계, 오른쪽에 중심 합성 설계와 Box-Behnken 설계가 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The three design families on a single axis. Moving from left to right spends more runs and reduces"
+" the aliasing among the second-order effects."
+msgstr "하나의 축 위에 놓은 세 설계 계열. 왼쪽에서 오른쪽으로 갈수록 실험을 더 많이 쓰고 이차 효과들 사이의 별칭이 줄어듭니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "This suggests a first choice:"
+msgstr "이로부터 첫 번째 선택을 다음과 같이 할 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Many factors, a tight budget, and a reasonable belief that only a few will matter**: a "
+"definitive screening design. Screen and glimpse curvature in one economical step."
+msgstr ""
+"**요인이 많고, 예산이 빠듯하며, 소수의 요인만 중요할 것이라고 볼 합리적인 근거가 있을 때**: 확정 선별 설계. 하나의 경제적인 단계에서 선별하면서 곡률도 살펴봅니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**A handful of factors, and a wish to estimate some interactions and curvature without committing "
+"to a full response surface design**: a mid-sized OMARS design."
+msgstr "**요인이 소수이고, 완전한 반응 표면 설계까지 하지는 않으면서 일부 교호작용과 곡률을 추정하려 할 때**: 중간 크기의 OMARS 설계."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Few factors and a genuine response-surface goal, predicting and optimizing over the region**: a "
+"central composite or Box-Behnken design, or one of the largest OMARS designs."
+msgstr ""
+"**요인이 적고, 영역 전체에서 예측하고 최적화하는 것이 실제 목표일 때**: 중심 합성 설계나 Box-Behnken 설계, 또는 가장 큰 OMARS 설계 가운데 하나."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Choosing a specific design, even at a fixed budget, uses the measures of :ref:`Judging and "
+"comparing designs <DOE-judging-and-comparing-designs>`: the information matrix, the prediction "
+"variance and its fraction-of-design-space plot, the correlations among the effects, and power."
+msgstr ""
+"예산이 정해져 있더라도, 구체적인 설계를 선택할 때는 :ref:`설계의 평가와 비교 <DOE-judging-and-comparing-designs>`\\ 에서 다루는 척도를 "
+"사용합니다. 정보 행렬, 예측 분산과 그 설계 공간 비율 그림, 효과들 사이의 상관, 검정력입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The whole spectrum targets the second-order polynomial. It is the simplest model that can place a "
+"maximum, minimum or saddle inside the region; it is linear in its coefficients; and it needs only "
+"three levels per factor. Higher-degree polynomials need more levels and tend to oscillate near the"
+" edges, so when a quadratic does not fit it is more common to transform the response or fit a "
+"different type of model."
+msgstr ""
+"이 스펙트럼 전체가 목표로 하는 것은 이차 다항식입니다. 이차 다항식은 영역 안에 최댓점, 최솟점, 안장점을 둘 수 있는 가장 단순한 모형이고, 계수에 대해 선형이며, 요인마다"
+" 세 수준만 필요합니다. 차수가 더 높은 다항식은 더 많은 수준이 필요하고 영역의 경계 근처에서 진동하는 경향이 있습니다. 그래서 이차 모형이 맞지 않을 때는 반응을 변환하거나"
+" 다른 유형의 모형을 적합하는 것이 더 일반적입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "A trade-off table for OMARS designs"
+msgstr "OMARS 설계의 절충표"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The :ref:`two-level trade-off table <DOE_design_trade_off_BHH_272>` maps a budget of factors and "
+"runs onto :ref:`resolution <DOE-design-resolution>` III, IV or V, the ability to tell main effects"
+" apart from interactions."
+msgstr ""
+":ref:`두 수준 설계의 절충표 <DOE_design_trade_off_BHH_272>`\\ 는 요인과 실험의 예산을 :ref:`해상도 <DOE-design-"
+"resolution>` III, IV, V, 즉 주효과를 교호작용과 구별하는 능력과 연결합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"It is natural to want the same table for OMARS designs, but it is not possible. An OMARS design "
+"has its main effects orthogonal to each other *and* to every second-order term at every size, "
+"which is what \"orthogonal\" and \"minimally aliased\" in the name record, so resolution is "
+"constant and cannot be what the table reports."
+msgstr ""
+"OMARS 설계에도 같은 표가 있었으면 하는 것은 자연스럽지만, 이는 가능하지 않습니다. OMARS 설계에서는 어떤 크기에서든 주효과들이 서로 직교하고 **또한** 모든 이차 "
+"항과도 직교합니다. 이름에 있는 \"직교\"와 \"별칭이 최소인\"이 나타내는 것이 바로 이것입니다. 따라서 해상도는 일정하며, 표에 표시할 대상이 될 수 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"What varies with the run count is the model: how much of the second-order model can be fitted at "
+"all. That is not the count the parameters suggest."
+msgstr "실험 횟수에 따라 달라지는 것은 모형, 즉 이차 모형을 어디까지 적합할 수 있는가입니다. 여기에 필요한 횟수는 매개변수의 수에서 짐작되는 횟수와 다릅니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "How many runs a second-order model needs"
+msgstr "이차 모형에는 몇 번의 실험이 필요한가"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The full second-order model in :math:`k` factors has an intercept, :math:`k` main effects, "
+":math:`k` pure quadratics and :math:`k(k-1)/2` two-factor interactions:"
+msgstr ""
+"요인이 :math:`k`\\ 개인 완전한 이차 모형에는 절편 하나, 주효과 :math:`k`\\ 개, 순수 제곱항 :math:`k`\\ 개, 두 요인 교호작용 "
+":math:`k(k-1)/2`\\ 개가 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The central composite and Box-Behnken designs have enough runs that the count derived below does "
+"not limit them. For a foldover with a run count near :math:`p` it does."
+msgstr ""
+"중심 합성 설계와 Box-Behnken 설계는 실험이 충분히 많으므로, 아래에서 구하는 횟수에 제한을 받지 않습니다. 실험 횟수가 :math:`p`\\ 에 가까운 접기 설계는 "
+"제한을 받습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A foldover stacks a half-design :math:`\\mathbf{H}` of :math:`h` runs on its own sign-flipped "
+"copy, then adds a centre run:"
+msgstr "접기는 실험이 :math:`h`\\ 번인 절반 설계 :math:`\\mathbf{H}`\\ 와 그 부호를 뒤집은 사본을 쌓은 다음, 중심점 실험 한 번을 더합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A row of :math:`\\mathbf{H}` and its sign-flipped copy are a :index:`foldover pair <pair: foldover"
+" pair; experiments>`. This construction is behind most of the OMARS catalogue and the "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, where :math:`\\mathbf{H}` "
+"is a conference matrix."
+msgstr ""
+":math:`\\mathbf{H}`\\ 의 한 행과 그 부호를 뒤집은 사본이 :index:`접기 쌍 <pair: foldover pair; experiments>`\\ 입니다."
+" OMARS 카탈로그의 대부분과 :ref:`확정 선별 설계 <DOE-definitive-screening-designs>`\\ 는 이 구성을 바탕으로 하며, 확정 선별 "
+"설계에서는 :math:`\\mathbf{H}`\\ 가 콘퍼런스 행렬입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A foldover pair gives *identical* values in every second-order column, since :math:`(-x_i)^2 = "
+"x_i^2` and :math:`(-x_i)(-x_j) = x_i x_j`. Five runs in two factors show it:"
+msgstr ""
+":math:`(-x_i)^2 = x_i^2`\\ 이고 :math:`(-x_i)(-x_j) = x_i x_j`\\ 이므로, 접기 쌍은 모든 이차 항 열에서 **똑같은** 값을 "
+"줍니다. 두 요인에 대한 다섯 번의 실험으로 이를 볼 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Runs 3 and 4 flip sign in the main-effect columns, which is what estimates the main effects, but "
+"repeat runs 1 and 2 in the other columns. Those columns therefore see only :math:`h + 1` distinct "
+"rows, however many runs the foldover contains, and :math:`h + 1` rows can separate at most "
+":math:`h + 1` terms. Here there are three rows for four columns, and :math:`x_1^2` and "
+":math:`x_2^2` are the same column."
+msgstr ""
+"실험 3과 4는 주효과 열에서 부호가 바뀌며, 이것이 주효과를 추정하게 해 줍니다. 그러나 나머지 열에서는 실험 1과 2를 반복합니다. 따라서 접기 설계에 실험이 아무리 많아도"
+" 그 열들에는 서로 다른 행이 :math:`h + 1`\\ 개뿐이며, :math:`h + 1`\\ 개의 행으로는 최대 :math:`h + 1`\\ 개의 항을 구별할 수 "
+"있습니다. 여기서는 네 개의 열에 대해 행이 세 개이며, :math:`x_1^2`\\ 과 :math:`x_2^2`\\ 은 같은 열입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"That one count sets the frontier. The intercept, :math:`k` quadratics and :math:`k(k-1)/2` "
+"interactions are :math:`1 + k(k+1)/2` terms, so the full model needs :math:`h + 1 \\ge 1 + "
+"k(k+1)/2`, that is"
+msgstr ""
+"이 하나의 수가 경계를 정합니다. 절편, 제곱항 :math:`k`\\ 개, 교호작용 :math:`k(k-1)/2`\\ 개를 더하면 항은 :math:`1 + k(k+1)/2`\\"
+" 개이므로, 완전한 모형에는 :math:`h + 1 \\ge 1 + k(k+1)/2`\\ 가 필요합니다. 즉 다음과 같습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The distinct rows must also be linearly independent. A two-level design never manages it, since "
+"every non-centre run has :math:`x_i^2 = 1`; a three-level foldover built for the full model does."
+msgstr ""
+"서로 다른 행들은 또한 선형 독립이어야 합니다. 두 수준 설계에서는 중심점이 아닌 모든 실험에서 :math:`x_i^2 = 1`\\ 이므로 이것이 결코 성립하지 않으며, 완전한"
+" 모형에 대해 만든 세 수준 접기 설계에서는 성립합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"We call this threshold, which has no established name, the **estimability frontier**: the smallest"
+" foldover in which all :math:`p` coefficients of the full second-order model can be estimated "
+"jointly."
+msgstr ""
+"이 문턱값에는 정해진 이름이 없으므로 여기서는 **추정 가능성 경계**\\ 라고 부릅니다. 완전한 이차 모형의 계수 :math:`p`\\ 개를 모두 함께 추정할 수 있는 가장 "
+"작은 접기 설계입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"With no centre run or two, :math:`N` is even and there are :math:`N/2` distinct rows, so an even "
+"run count supports the same model as the odd count one below it, with one more spare run. This "
+"section assumes one centre run, which reaches each threshold with the fewest runs."
+msgstr ""
+"중심점 실험이 없거나 두 번이면 :math:`N`\\ 은 짝수이고 서로 다른 행은 :math:`N/2`\\ 개입니다. 따라서 짝수 실험 횟수로 적합할 수 있는 모형은 그보다 "
+"하나 적은 홀수 실험 횟수와 같으며, 여분의 실험이 한 번 더 있을 뿐입니다. 이 절에서는 중심점 실험이 한 번이라고 가정하며, 이때 각 문턱값에 가장 적은 실험으로 "
+"도달합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "The estimability frontier, against the parameter count it has to clear."
+msgstr "추정 가능성 경계와, 경계가 넘어야 하는 매개변수의 수."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Factors, :math:`k`"
+msgstr "요인의 수, :math:`k`"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Parameters, :math:`p`"
+msgstr "매개변수의 수, :math:`p`"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Frontier, :math:`k^2+k+1`"
+msgstr "경계, :math:`k^2+k+1`"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Shortfall, :math:`k(k-1)/2`"
+msgstr "부족분, :math:`k(k-1)/2`"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Error df at the frontier"
+msgstr "경계에서의 오차 자유도"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The last two columns hold the same number: the frontier exceeds :math:`p` by :math:`k(k-1)/2`, "
+"exactly the number of two-factor interactions. So for a foldover, more runs than parameters does "
+"not make the model estimable; and the smallest design that does, at the frontier, has "
+":math:`k(k-1)/2` error degrees of freedom to test it. The four-factor case at nineteen and twenty-"
+"one runs:"
+msgstr ""
+"마지막 두 열의 수는 같습니다. 경계는 :math:`p`\\ 보다 :math:`k(k-1)/2`\\ 만큼 크며, 이는 정확히 두 요인 교호작용의 수입니다. 따라서 접기 "
+"설계에서는 실험이 매개변수보다 많다고 해서 모형을 추정할 수 있는 것은 아닙니다. 그리고 모형을 추정할 수 있는 가장 작은 설계, 즉 경계에 있는 설계에는 모형을 검정할 오차 "
+"자유도가 :math:`k(k-1)/2`\\ 개 있습니다. 요인이 네 개일 때 실험이 열아홉 번인 경우와 스물한 번인 경우는 다음과 같습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"At nineteen runs the rank falls two short of the fifteen columns, so the model cannot be fitted "
+"despite four spare runs. No foldover rescues it: nineteen runs give ten distinct rows against the "
+"eleven intercept and second-order terms, so the rank is fourteen at most (this design reaches "
+"thirteen), and ``generate_omars`` refuses to build one for the full model. Judge estimability from"
+" the rank of the model matrix, not from the determinant of the information matrix."
+msgstr ""
+"실험이 열아홉 번이면 랭크가 열다섯 개의 열보다 두 개 부족하므로, 여분의 실험이 네 번 있는데도 모형을 적합할 수 없습니다. 어떤 접기 설계를 쓰더라도 마찬가지입니다. 열아홉"
+" 번의 실험은 서로 다른 행 열 개를 주지만 절편과 이차 항은 열한 개이므로, 랭크는 최대 열넷이며(이 설계는 열셋), ``generate_omars``\\ 는 완전한 모형에 "
+"대해 그런 설계를 만들지 않고 거부합니다. 추정 가능성은 정보 행렬의 행렬식이 아니라 모형 행렬의 랭크로 판단하십시오."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The frontier is a property of the foldover construction, not of OMARS designs as such. The "
+"nineteen-run design below, found by computer search, is not a foldover (only six of its eighteen "
+"non-centre runs form foldover pairs), yet its main effects are orthogonal to each other and to "
+"every second-order column, and it estimates the full model. It visits the middle levels of its "
+"factors unequally often, which makes it what Goos (2025) calls a *non-uniform-precision* OMARS "
+"design: its main effects are estimated with different precision."
+msgstr ""
+"이 경계는 접기라는 구성의 성질이지 OMARS 설계 자체의 성질이 아닙니다. 컴퓨터 탐색으로 찾은 아래의 실험 열아홉 번의 설계는 접기가 아닙니다(중심점이 아닌 열여덟 번의 "
+"실험 가운데 여섯 번만 접기 쌍을 이룹니다). 그런데도 주효과들은 서로 직교하고 모든 이차 항 열과도 직교하며, 이 설계는 완전한 모형을 추정합니다. 이 설계에서는 요인마다 "
+"중간 수준에서 실험하는 횟수가 다르므로, Goos(2025)가 **비균일 정밀도** OMARS 설계라고 부르는 것에 해당합니다. 즉 주효과들이 서로 다른 정밀도로 추정됩니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"It pays for the two runs it saves: its largest variance factors (the diagonal entries of "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}`, which multiply :math:`\\sigma^2` to give a coefficient's "
+"variance) are more than ten times the twenty-one-run foldover's, for quadratics and interactions "
+"alike. The frontier, and the trade-off table built on it, therefore describe foldover designs, "
+"which is how ``generate_omars`` builds them."
+msgstr ""
+"이 설계는 실험 두 번을 줄인 대가를 치릅니다. 가장 큰 분산 인자(:math:`(\\mathbf{X}^T\\mathbf{X})^{-1}`\\ 의 대각 성분으로, "
+":math:`\\sigma^2`\\ 을 곱하면 계수의 분산이 됨)가 제곱항과 교호작용 모두에서 실험 스물한 번인 접기 설계의 열 배보다 큽니다. 따라서 이 경계와, 이를 "
+"바탕으로 만든 절충표는 접기 설계에 대한 것이며, ``generate_omars``\\ 도 접기로 설계를 만듭니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Run count against number of factors from three to seven: the estimability frontier, the parameter "
+"count of the full second-order model and the definitive screening design size, with the band "
+"between the frontier and the parameter count shaded."
+msgstr ""
+"요인의 수 세 개에서 일곱 개까지에 대한 실험 횟수: 추정 가능성 경계, 완전한 이차 모형의 매개변수 수, 확정 선별 설계의 크기를 나타내며, 경계와 매개변수 수 사이의 띠에 "
+"음영이 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The estimability frontier :math:`N = k^2 + k + 1` for a foldover, against the parameter count of "
+"the full second-order model and the size of a definitive screening design. In the shaded band, "
+":math:`k(k-1)/2` runs deep, a design has more runs than the model has parameters and still cannot "
+"estimate it. The marked point is the four-factor case checked in the code."
+msgstr ""
+"접기 설계의 추정 가능성 경계 :math:`N = k^2 + k + 1`\\ 을 완전한 이차 모형의 매개변수 수 및 확정 선별 설계의 크기와 비교한 것입니다. 폭이 실험 "
+":math:`k(k-1)/2`\\ 번인 음영 띠 안에서는, 설계의 실험이 모형의 매개변수보다 많지만 그래도 모형을 추정할 수 없습니다. 표시된 점은 코드에서 확인한 네 요인의 "
+"경우입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Reading the table"
+msgstr "표 읽기"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "The frontier defines three capability classes, each tagged with four characters:"
+msgstr "이 경계에 따라 세 개의 추정 능력 등급이 정해지며, 각 등급에는 네 글자로 된 표지가 붙습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`N \\ge k^2 + k + 1`, the estimability frontier. Main effects, pure quadratics and every "
+"two-factor interaction are estimable jointly, so one design fits a response surface."
+msgstr ""
+":math:`N \\ge k^2 + k + 1`, 즉 추정 가능성 경계. 주효과, 순수 제곱항, 모든 두 요인 교호작용을 함께 추정할 수 있으므로, 하나의 설계로 반응 표면을 "
+"적합합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`N \\ge 2k + 2`. Main effects and pure quadratics are estimable, with degrees of freedom "
+"left over to test them. The two-factor interactions are in the *design*, still orthogonal to the "
+"main effects, but not in the fitted *model*."
+msgstr ""
+":math:`N \\ge 2k + 2`. 주효과와 순수 제곱항을 추정할 수 있고, 이를 검정할 자유도가 남습니다. 두 요인 교호작용은 여전히 주효과와 직교하면서 **설계** "
+"안에는 있지만, 적합된 **모형** 안에는 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`N = 2k + 1`. Saturated: the main-effects-plus-quadratics model can be estimated, but "
+"nothing is left to estimate :math:`\\sigma^2`, so there are point estimates and no standard "
+"errors, tests or power."
+msgstr ""
+":math:`N = 2k + 1`. 포화: 주효과와 제곱항의 모형을 추정할 수 있지만 :math:`\\sigma^2`\\ 을 추정할 것이 남지 않습니다. 따라서 점 추정치는 "
+"있지만 표준오차, 검정, 검정력은 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The smallest ``Quad`` design has :math:`2k + 2` runs: the saturated design with a second centre "
+"run, which adds one error degree of freedom and no new distinct row."
+msgstr ""
+"가장 작은 ``Quad`` 설계는 실험이 :math:`2k + 2`\\ 회입니다. 포화 설계에 두 번째 중심점 실험을 더한 것으로, 오차 자유도가 하나 늘어나지만 서로 다른 "
+"행은 늘어나지 않습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"In a ``Quad`` design the interactions cannot all enter the model, but some can. The same count "
+"gives an upper limit on how many: of the :math:`h + 1` distinct rows the intercept and quadratics "
+"use :math:`1 + k`, leaving"
+msgstr ""
+"``Quad`` 설계에서는 교호작용이 모두 모형에 들어갈 수는 없지만 일부는 들어갈 수 있습니다. 같은 수에서 그 상한이 나옵니다. 서로 다른 행 :math:`h + 1`\\ "
+"개 가운데 절편과 제곱항이 :math:`1 + k`\\ 개를 사용하므로 남는 수는 다음과 같습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"for an odd :math:`N`, and the same for the even count one run above it. A seventeen-run design in "
+"four factors can carry at most four of its six interactions, a thirteen-run one at most two. A "
+"given design reaches the limit only if its half-rows allow it, so check the rank of the model "
+"matrix of the design in hand: the nineteen-run design above carries four where the limit is five. "
+"The staged analysis of :ref:`Analysing data from these designs <DOE-analysing-economical-designs>`"
+" decides which to bring in, and those left out still bias those that come in. Setting :math:`h - k"
+" \\ge k(k-1)/2` recovers the frontier, so ``Full`` is exactly where every interaction fits at "
+"once."
+msgstr ""
+"이것은 :math:`N`\\ 이 홀수일 때이며, 그보다 하나 많은 짝수에서도 같습니다. 요인이 네 개이고 실험이 열일곱 번인 설계에는 여섯 개의 교호작용 가운데 최대 네 개, "
+"열세 번인 설계에는 최대 두 개가 들어갈 수 있습니다. 주어진 설계는 절반 설계의 행이 허용할 때만 이 상한에 도달하므로, 사용하려는 설계의 모형 행렬에서 랭크를 확인하십시오."
+" 위의 실험 열아홉 번인 설계에는 상한이 다섯 개인데 네 개가 들어갑니다. 어느 것을 넣을지는 :ref:`이러한 설계에서 얻은 데이터의 분석 <DOE-analysing-"
+"economical-designs>`\\ 에서 다루는 단계별 분석으로 결정하며, 빠진 교호작용은 들어간 교호작용을 여전히 편향시킵니다. :math:`h - k \\ge "
+"k(k-1)/2`\\ 로 놓으면 경계가 다시 나오므로, ``Full``\\ 은 정확히 모든 교호작용이 한꺼번에 들어가는 곳입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The tags sort alphabetically in decreasing order of capability. The table and the single-cell "
+"report come from ``process_improve``:"
+msgstr "표지를 알파벳순으로 정렬하면 추정 능력이 높은 것부터 낮은 것의 순서가 됩니다. 표와 한 칸에 대한 보고는 ``process_improve``\\ 에서 얻습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The OMARS trade-off table as a grid of coloured cells, run count down the side and three to seven "
+"factors across, each cell labelled Full, Quad or Satd with its error degrees of freedom, the "
+"frontier cells outlined and the DSD and Box-Behnken cells marked."
+msgstr ""
+"색칠된 칸의 격자로 나타낸 OMARS 절충표. 세로는 실험 횟수, 가로는 요인의 수 세 개에서 일곱 개까지이며, 각 칸에는 Full, Quad, Satd 가운데 하나와 오차 "
+"자유도가 적혀 있습니다. 경계에 있는 칸에는 테두리가 있고, DSD와 Box-Behnken 칸이 표시되어 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The OMARS trade-off table as a capability staircase. Each cell gives the largest model the run "
+"budget makes estimable and the error degrees of freedom left to test it. Outlined cells are the "
+"estimability frontier, the first ``Full`` cell in each column. ``DSD`` marks the definitive "
+"screening design and ``BBD``, in green, the Box-Behnken design, each on the row of its run count; "
+"the Box-Behnken cell closes its column."
+msgstr ""
+"추정 능력의 계단으로 나타낸 OMARS 절충표. 각 칸은 그 실험 예산으로 추정할 수 있는 가장 큰 모형과, 그 모형을 검정하는 데 남는 오차 자유도를 나타냅니다. 테두리가 "
+"있는 칸은 추정 가능성 경계로, 각 열의 첫 번째 ``Full`` 칸입니다. ``DSD``\\ 는 확정 선별 설계를, 초록색의 ``BBD``\\ 는 Box-Behnken 설계를"
+" 그 실험 횟수의 행에 표시하며, 각 열은 Box-Behnken 칸에서 끝납니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The error degrees of freedom are the spare runs left after fitting, which estimate the run-to-run "
+"noise :math:`\\sigma^2` and on which every test and confidence interval rests. Six points to read "
+"off the table:"
+msgstr ""
+"오차 자유도는 적합한 뒤에 남는 여분의 실험입니다. 이것으로 실험 간 잡음 :math:`\\sigma^2`\\ 을 추정하며, 모든 검정과 신뢰구간은 이를 바탕으로 합니다. "
+"표에서 읽을 수 있는 점은 여섯 가지입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**A column runs from about its DSD mark to its BBD mark**: the definitive screening design sits at"
+" or near the smallest size listed, and the Box-Behnken design is the standard response surface "
+"design that closes the column. Below the ``BBD`` cell a column is blank, because every further row"
+" would say ``Full`` again on more runs."
+msgstr ""
+"**각 열은 대략 DSD 표시에서 BBD 표시까지입니다**. 확정 선별 설계는 표에 있는 가장 작은 크기이거나 그 근처이고, 표준적인 반응 표면 설계인 Box-Behnken "
+"설계에서 열이 끝납니다. ``BBD`` 칸 아래의 열은 빈칸입니다. 그 아래의 모든 행은 실험만 많아질 뿐 다시 ``Full``\\ 이기 때문입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Down a column capability only improves, and across a row it only worsens**, so the boundary "
+"between the classes is a staircase."
+msgstr "**열을 따라 내려가면 추정 능력은 높아지기만 하고, 행을 따라 옆으로 가면 낮아지기만 합니다**. 그래서 등급 사이의 경계는 계단 모양입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The step up to** ``Full`` **in each column is the estimability frontier**: 13, 21, 31, 43 and 57"
+" runs for three to seven factors."
+msgstr "**각 열에서** ``Full``\\ **로 올라가는 단이 추정 가능성 경계입니다**. 요인 세 개에서 일곱 개까지에 대해 13, 21, 31, 43, 57회입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**A blank above the** ``BBD`` **mark is a budget below** :math:`2k + 1`, which cannot hold the "
+"main effects and the quadratics. The default rows are odd, foldovers with one centre run. The 46-,"
+" 54- and 62-run rows, added for the Box-Behnken designs, show how an even budget reads: the model "
+"of the odd budget one run below, with one more error degree of freedom."
+msgstr ""
+"``BBD`` **표시 위의 빈칸은** :math:`2k + 1`\\ **보다 적은 예산입니다**. 이 예산으로는 주효과와 제곱항을 모두 넣을 수 없습니다. 기본 행은 중심점 "
+"실험이 한 번인 접기 설계의 홀수 횟수입니다. Box-Behnken 설계 때문에 추가한 46, 54, 62회의 행은 짝수 예산을 어떻게 읽는지 보여 줍니다. 모형은 하나 적은 "
+"홀수 예산과 같고 오차 자유도는 하나 더 많습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Error degrees of freedom only compare between cells with the same tag**, since the tag is what "
+"fixes the model being fitted. At 43 runs, six factors show ``Full df=15`` and seven factors show "
+"``Quad df=28``: the seven-factor cell has more spare runs because ``Quad`` fits the smaller model,"
+" not because it is the better design."
+msgstr ""
+"**오차 자유도는 같은 표지가 있는 칸끼리만 비교할 수 있습니다**. 적합하는 모형을 정하는 것이 표지이기 때문입니다. 43회에서 요인 여섯 개는 ``Full df=15``, "
+"요인 일곱 개는 ``Quad df=28``\\ 입니다. 요인 일곱 개인 칸에 여분의 실험이 더 많은 것은 ``Quad``\\ 가 더 작은 모형을 적합하기 때문이지, 더 좋은 "
+"설계이기 때문이 아닙니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The two marks show what the standard designs cost.** For an even number of factors a DSD has "
+":math:`2k+1` runs and lands in ``Satd``. For an odd number the conference-matrix construction "
+"needs :math:`2k+3` runs, so the three-, five- and seven-factor DSDs arrive with two spare degrees "
+"of freedom and land in ``Quad df=2``. Every Box-Behnken design is past the frontier and so "
+"``Full``. With its usual centre runs none is the smallest design that is: at five factors it takes"
+" 46 runs where 31 reach ``Full``. In three factors the same twelve points with one centre run are "
+"a 13-run design, which sits on the frontier."
+msgstr ""
+"**두 표시는 표준적인 설계에 드는 비용을 보여 줍니다.** 요인의 수가 짝수이면 DSD의 실험은 :math:`2k+1`\\ 회이고 ``Satd``\\ 에 놓입니다. 홀수이면 "
+"콘퍼런스 행렬을 이용한 구성에 :math:`2k+3`\\ 회가 필요하므로, 요인이 세 개, 다섯 개, 일곱 개인 DSD에는 여분의 자유도가 두 개 있어 ``Quad "
+"df=2``\\ 에 놓입니다. 모든 Box-Behnken 설계는 경계를 지나 있으므로 ``Full``\\ 입니다. 일반적으로 사용하는 중심점 실험 횟수에서는 어느 것도 그런 "
+"설계 가운데 가장 작지 않습니다. 요인이 다섯 개일 때는 31회로 ``Full``\\ 에 도달하지만 이 설계는 46회를 사용합니다. 요인이 세 개일 때, 같은 열두 개의 점에 "
+"중심점 실험을 한 번 더하면 실험이 13회인 설계가 되며 이는 경계 위에 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"For a single budget the same information is reported in words, with the neighbouring thresholds:"
+msgstr "하나의 예산에 대해서는 같은 정보를 이웃한 문턱값과 함께 말로 보고합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The table carries no quality metrics. D-efficiency, the largest correlation among the second-order"
+" effects and the projection properties describe a particular design rather than a size, so they "
+"belong to ``generate_omars`` and to :ref:`Judging and comparing designs <DOE-judging-and-"
+"comparing-designs>`."
+msgstr ""
+"이 표에는 품질 지표가 없습니다. D-효율, 이차 효과들 사이의 가장 큰 상관, 투영의 성질은 크기가 아니라 특정 설계를 설명하는 것이므로, "
+"``generate_omars``\\ 와 :ref:`설계의 평가와 비교 <DOE-judging-and-comparing-designs>`\\ 에서 다룹니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"With no run count given, ``generate_omars`` sizes the design at the frontier for the model it is "
+"asked for:"
+msgstr "실험 횟수를 지정하지 않으면 ``generate_omars``\\ 는 요청받은 모형의 경계에 맞추어 설계의 크기를 정합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Three worked examples"
+msgstr "세 가지 예제"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Three budgets, read from the table while the design is still a plan. :ref:`A worked OMARS study "
+"<DOE-omars-worked-study>` then runs one design from plan to recommended recipe."
+msgstr ""
+"설계가 아직 계획 단계일 때 표에서 읽은 세 가지 예산입니다. 이어서 :ref:`OMARS 연구의 예제 <DOE-omars-worked-study>`\\ 에서는 하나의 설계를 "
+"계획부터 권장 레시피까지 수행합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Six factors in seventeen runs.** The cell is ``Quad df=4``: all six main effects and quadratics "
+"are estimable, with four degrees of freedom to test them, so curvature can be judged factor by "
+"factor. Estimating every interaction jointly takes 43 runs; below that, the staged analysis of "
+":ref:`Analysing data from these designs <DOE-analysing-economical-designs>` selects among them."
+msgstr ""
+"**열일곱 번의 실험으로 여섯 요인.** 칸은 ``Quad df=4``\\ 입니다. 여섯 개의 주효과와 제곱항을 모두 추정할 수 있고 이를 검정할 자유도가 네 개 있으므로, "
+"곡률을 요인별로 판단할 수 있습니다. 모든 교호작용을 함께 추정하려면 43회의 실험이 필요합니다. 그보다 적으면 :ref:`이러한 설계에서 얻은 데이터의 분석 <DOE-"
+"analysing-economical-designs>`\\ 에서 다루는 단계별 분석으로 교호작용을 선택합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Five factors, with a budget that might stretch.** Thirteen runs give ``Quad df=2``: estimable "
+"and testable, but with two degrees of freedom a 95% confidence interval reaches 4.303 standard "
+"errors either side of the estimate. Seventeen runs give ``Quad df=6``, the same model with the "
+"multiplier down to 2.447. Thirty-one runs give ``Full df=10``, with every two-factor interaction "
+"estimable."
+msgstr ""
+"**다섯 요인, 그리고 늘릴 수도 있는 예산.** 열세 번의 실험은 ``Quad df=2``\\ 입니다. 추정하고 검정할 수 있지만, 자유도가 두 개이면 95% 신뢰구간이 "
+"추정치의 양쪽으로 표준오차의 4.303배까지 벌어집니다. 열일곱 번의 실험은 ``Quad df=6``\\ 으로, 모형은 같고 배수는 2.447로 낮아집니다. 서른한 번의 실험은"
+" ``Full df=10``\\ 이며 모든 두 요인 교호작용을 추정할 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Four factors in nineteen runs, inside the band.** That is four runs more than the fifteen "
+"parameters of the full second-order model and two short of the frontier. Some quadratics are "
+"confounded with interactions, so the full model cannot be fitted; nineteen runs support main "
+"effects and pure quadratics, nine parameters with ten error degrees of freedom. None of the data "
+"is wasted: the shortfall shows only at the analysis stage."
+msgstr ""
+"**열아홉 번의 실험으로 네 요인, 즉 띠의 안쪽.** 이는 완전한 이차 모형의 매개변수 열다섯 개보다 네 번 많고 경계보다 두 번 적습니다. 일부 제곱항이 교호작용과 "
+"교락되므로 완전한 모형은 적합할 수 없습니다. 열아홉 번의 실험으로는 주효과와 순수 제곱항, 즉 매개변수 아홉 개를 오차 자유도 열 개로 적합할 수 있습니다. 낭비되는 데이터는"
+" 없으며, 부족한 점은 분석 단계에서만 나타납니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"At twenty-one runs all six interactions join the model, fifteen parameters with six degrees of "
+"freedom to test them. Both are sound experiments, so the choice is a budget one: at nineteen runs "
+"an interaction that matters has to be found by the staged analysis and confirmed in a follow-up; "
+"at twenty-one it arrives with the first design."
+msgstr ""
+"실험이 스물한 번이면 여섯 개의 교호작용이 모두 모형에 들어가, 매개변수 열다섯 개와 이를 검정할 자유도 여섯 개가 됩니다. 둘 다 타당한 실험이므로 선택은 예산의 문제입니다."
+" 열아홉 번에서는 중요한 교호작용을 단계별 분석으로 찾아 후속 실험으로 확인해야 하고, 스물한 번에서는 첫 번째 설계에서 바로 얻습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "What a cell in either table reports"
+msgstr "두 표의 칸이 보고하는 것"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "This section and the next explain the cell contents; the table can be used without them."
+msgstr "이 소절과 다음 소절에서는 칸의 내용을 설명합니다. 이를 읽지 않아도 표를 사용할 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A cell of the :ref:`two-level table <DOE_design_trade_off_BHH_272>` gives the best resolution "
+"available at its size, not that of every design of that size. Counting every choice of generators "
+"gives, for three cells, the number of designs, the best resolution, and how many of the best "
+"designs have each number of shortest words in their defining relation:"
+msgstr ""
+":ref:`두 수준 설계의 표 <DOE_design_trade_off_BHH_272>`\\ 의 한 칸은 그 크기의 모든 설계의 해상도가 아니라 그 크기에서 얻을 수 있는 가장 "
+"좋은 해상도를 나타냅니다. 세 개의 칸에 대해 가능한 모든 생성자 선택을 세면, 설계의 수, 가장 좋은 해상도, 그리고 가장 좋은 설계 가운데 정의 관계에 가장 짧은 단어가 몇"
+" 개씩 있는 것이 각각 몇 개인지를 알 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"With eight runs and four factors there are four designs, and only one, :math:`D = ABC`, reaches "
+"resolution IV. Of the 165 sixteen-run, seven-factor designs, four reach resolution IV; with seven "
+"four-letter words each, they are one design with the factors relabelled. At 32 runs and seven "
+"factors resolution alone does not decide: 95 designs reach resolution IV, and the table prints one"
+" with *minimum aberration*, the fewest four-letter words (:ref:`DOE-trade-off-table-in-code`). A "
+"cell is one design chosen from those that fit the same budget."
+msgstr ""
+"실험이 여덟 번이고 요인이 네 개이면 설계는 네 개이며, 그 가운데 :math:`D = ABC` 하나만 해상도 IV에 도달합니다. 실험 열여섯 번, 요인 일곱 개인 설계 "
+"165개 가운데 네 개가 해상도 IV에 도달합니다. 각각 네 글자 단어가 일곱 개이며, 이들은 요인의 이름만 바꾼 하나의 설계입니다. 실험이 32회이고 요인이 일곱 개이면 "
+"해상도만으로는 결정되지 않습니다. 95개의 설계가 해상도 IV에 도달하며, 표에는 그 가운데 **최소 수차**, 즉 네 글자 단어가 가장 적은 설계 하나가 적혀 "
+"있습니다(:ref:`DOE-trade-off-table-in-code`). 한 칸은 같은 예산에 맞는 설계들 가운데 선택된 하나의 설계입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The OMARS analogue would be the best quality obtainable at each size. Three properties of the "
+"designs, not of any particular measure, stand in the way:"
+msgstr ""
+"OMARS에서 이에 해당하는 것은 각 크기에서 얻을 수 있는 가장 좋은 품질일 것입니다. 그러나 특정 척도가 아니라 설계 자체의 세 가지 성질 때문에 이렇게 할 수 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The run count does not fix the design.** An OMARS design of :math:`N` runs splits its budget "
+"between design points and replicates of the centre point. The same twelve design points in three "
+"factors, with one, three or five centre runs added, give a largest absolute correlation between "
+"second-order terms of :math:`0.300`, :math:`0.07143` and :math:`0.05556`."
+msgstr ""
+"**실험 횟수만으로는 설계가 정해지지 않습니다.** 실험이 :math:`N`\\ 번인 OMARS 설계는 예산을 설계점과 중심점의 반복실험으로 나눕니다. 세 요인에서 같은 설계점"
+" 열두 개에 중심점 실험을 한 번, 세 번, 다섯 번 더하면, 이차 항들 사이의 가장 큰 상관의 절댓값은 :math:`0.300`, :math:`0.07143`, "
+":math:`0.05556`\\ 입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**A normalized measure can get worse as runs are added.** The best value of that same correlation,"
+" over any number of centre runs, is :math:`0.05556` at seventeen runs and :math:`0.1364` at "
+"nineteen: each centre run shifts the means of the squared columns."
+msgstr ""
+"**정규화한 척도는 실험을 추가할 때 나빠질 수 있습니다.** 중심점 실험 횟수를 어떻게 하든 같은 상관의 가장 좋은 값은 열일곱 번의 실험에서 :math:`0.05556`\\"
+" 이고 열아홉 번의 실험에서 :math:`0.1364`\\ 입니다. 중심점 실험 한 번마다 제곱한 열의 평균이 이동하기 때문입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**A measure that is not normalized mostly restates the run count.** The alphabetic optimality "
+"criteria never worsen when a run is added, but they fall at close to the rate :math:`1/N`, as "
+":ref:`DOE-omars-metric-choice` below shows."
+msgstr ""
+"**정규화하지 않은 척도는 대체로 실험 횟수를 다시 말할 뿐입니다.** 알파벳 최적성 기준은 실험을 추가할 때 결코 나빠지지 않지만, 아래의 :ref:`DOE-omars-"
+"metric-choice`\\ 에서 보듯이 :math:`1/N`\\ 에 가까운 비율로 작아집니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Resolution avoids all three: it is a statement of which effects are confounded with which, not a "
+"magnitude, and two-level fractions nest, so extra runs can only break confounding. Neither holds "
+"for OMARS designs."
+msgstr ""
+"해상도에는 이 세 가지 문제가 모두 없습니다. 해상도는 크기가 아니라 어떤 효과가 어떤 효과와 교락되는지에 대한 진술입니다. 또한 작은 두 수준 부분 설계는 큰 부분 설계에 "
+"포함되므로, 실험을 추가하면 교락은 해소되기만 합니다. OMARS 설계에서는 둘 다 성립하지 않습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Their cells therefore report a capability class and the error degrees of freedom: statements about"
+" *estimability*, like resolution, and monotone in the run count."
+msgstr ""
+"그래서 OMARS 절충표의 칸은 추정 능력 등급과 오차 자유도를 보고합니다. 이들은 해상도처럼 **추정 가능성**\\ 에 대한 진술이며, 실험 횟수에 대해 단조롭게 변합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"An OMARS cell stands for many more designs than a two-level one: in three factors at twenty-one "
+"runs with one centre run there are 1859 OMARS foldovers, or 161 when designs that differ only in "
+"the labelling or the signs of the factors are counted once. The cell says what that budget can "
+"estimate; which of the designs to run is a separate choice, made with quality metrics as in "
+":ref:`DOE-omnibus-comparison` and :ref:`DOE-omars-metric-choice`."
+msgstr ""
+"OMARS 절충표의 한 칸은 두 수준 표의 한 칸보다 훨씬 많은 설계를 대표합니다. 요인이 세 개이고 중심점 실험 한 번을 포함하여 실험이 스물한 번이면 OMARS 접기 설계는"
+" 1859개이며, 요인의 이름이나 부호만 다른 설계를 하나로 세면 161개입니다. 칸은 그 예산으로 무엇을 추정할 수 있는지를 알려 줍니다. 그 설계들 가운데 어느 것을 "
+"수행할지는 별개의 선택이며, :ref:`DOE-omnibus-comparison`\\ 과 :ref:`DOE-omars-metric-choice`\\ 에서처럼 품질 지표로 "
+"선택합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Nine measures down one column"
+msgstr "한 열을 따라 본 아홉 가지 척도"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Could a quality measure be the number in each cell instead? To test this, follow the three-factor "
+"column of the OMARS trade-off table down its run counts, plotting at each size the best score any "
+"OMARS foldover of that size reaches: the value a cell would have to report. In three factors every"
+" OMARS foldover of each size can be scored, so these best values are exact over the foldovers. The"
+" non-foldover members are not scored, and a non-foldover design can score better than the best "
+"foldover of its size."
+msgstr ""
+"대신 품질 척도를 각 칸의 수치로 쓸 수 있을까요? 이를 확인하기 위해, OMARS 절충표에서 요인이 세 개인 열을 실험 횟수를 따라 내려가며 각 크기에서 그 크기의 OMARS"
+" 접기 설계가 도달하는 가장 좋은 점수를 그립니다. 이것이 칸이 보고해야 할 값입니다. 요인이 세 개일 때는 각 크기의 모든 OMARS 접기 설계에 점수를 매길 수 있으므로, "
+"이 가장 좋은 값은 접기 설계 안에서는 정확합니다. 접기가 아닌 설계에는 점수를 매기지 않았으며, 그런 설계가 같은 크기의 가장 좋은 접기 설계보다 좋은 점수를 받을 수도 "
+"있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Write :math:`\\mathbf{M} = \\mathbf{X}^T\\mathbf{X}` for the main-effects-and-quadratics model, "
+"with :math:`p = 2k + 1` terms, and :math:`\\mathbf{f}(\\mathbf{x})` for that model's row at a "
+"point :math:`\\mathbf{x}` of the region. Six of the nine measures score this model at every run "
+"count; five of them are the *alphabetic optimality criteria*, each a single summary of "
+":math:`\\mathbf{M}`:"
+msgstr ""
+"항이 :math:`p = 2k + 1`\\ 개인 주효과 및 제곱항 모형에 대해 :math:`\\mathbf{M} = \\mathbf{X}^T\\mathbf{X}`\\ 라고 "
+"쓰고, 영역의 점 :math:`\\mathbf{x}`\\ 에서 그 모형의 행을 :math:`\\mathbf{f}(\\mathbf{x})`\\ 라고 씁시다. 아홉 가지 척도 "
+"가운데 여섯 가지는 모든 실험 횟수에서 이 모형에 점수를 매깁니다. 그 가운데 다섯 가지는 **알파벳 최적성 기준**\\ 으로, 각각 :math:`\\mathbf{M}`\\ 을"
+" 하나의 수치로 요약합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`A/p`, the average coefficient variance. Each fitted coefficient has a variance, the square "
+"of the standard error a regression package prints beside it; :math:`A = "
+"\\mathrm{tr}(\\mathbf{M}^{-1})` sums those variances and :math:`A/p` averages them."
+msgstr ""
+":math:`A/p`, 평균 계수 분산. 적합된 각 계수에는 분산이 있으며, 이는 회귀 분석 패키지가 계수 옆에 출력하는 표준오차의 제곱입니다. :math:`A = "
+"\\mathrm{tr}(\\mathbf{M}^{-1})`\\ 은 이 분산들의 합이고 :math:`A/p`\\ 는 그 평균입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`D = |\\mathbf{M}|^{1/p}`, the joint precision of all :math:`p` coefficients at once. The "
+"volume of their joint confidence region is proportional to :math:`|\\mathbf{M}|^{-1/2}`, so a "
+"larger :math:`D` means a smaller region."
+msgstr ""
+":math:`D = |\\mathbf{M}|^{1/p}`, 계수 :math:`p`\\ 개 모두를 한꺼번에 본 결합 정밀도. 계수들의 결합 신뢰영역의 부피는 "
+":math:`|\\mathbf{M}|^{-1/2}`\\ 에 비례하므로, :math:`D`\\ 가 클수록 그 영역이 작습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`E = \\lambda_{\\min}(\\mathbf{M})`, the smallest eigenvalue of :math:`\\mathbf{M}`. Some "
+"combinations of the coefficients are estimated precisely and others poorly; the worst one has "
+"variance :math:`1/E`, so :math:`E` is the worst case matching the average :math:`A/p` reports."
+msgstr ""
+":math:`E = \\lambda_{\\min}(\\mathbf{M})`, :math:`\\mathbf{M}`\\ 의 가장 작은 고윳값. 계수들의 어떤 결합은 정밀하게, 어떤"
+" 결합은 부정확하게 추정됩니다. 가장 나쁜 결합의 분산이 :math:`1/E`\\ 이므로, :math:`E`\\ 는 :math:`A/p`\\ 가 보고하는 평균에 대응하는 최악의"
+" 경우입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`I = \\mathrm{tr}(\\mathbf{M}^{-1}\\mathbf{B})`, the average prediction variance. A "
+"prediction at a setting :math:`\\mathbf{x}` has variance "
+":math:`\\mathbf{f}^T\\mathbf{M}^{-1}\\mathbf{f}`, the quantity behind the error band around a "
+"fitted curve; :math:`I` averages it over the region, with :math:`\\mathbf{B}` holding the averages"
+" of the products of the model terms there."
+msgstr ""
+":math:`I = \\mathrm{tr}(\\mathbf{M}^{-1}\\mathbf{B})`, 평균 예측 분산. 설정 :math:`\\mathbf{x}`\\ 에서의 예측은 "
+"분산이 :math:`\\mathbf{f}^T\\mathbf{M}^{-1}\\mathbf{f}`\\ 이며, 이는 적합된 곡선 주위에 그리는 오차 띠의 바탕이 되는 수량입니다. "
+":math:`I`\\ 는 이를 영역 전체에서 평균한 것이고, :math:`\\mathbf{B}`\\ 에는 영역에서 모형 항들의 곱을 평균한 값이 들어 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`G = \\max_{\\mathbf{x}}\\, \\mathbf{f}(\\mathbf{x})^T "
+"\\mathbf{M}^{-1}\\mathbf{f}(\\mathbf{x})`, the same prediction variance at its worst point in the "
+"region, so the worst case matching :math:`I`."
+msgstr ""
+":math:`G = \\max_{\\mathbf{x}}\\, \\mathbf{f}(\\mathbf{x})^T "
+"\\mathbf{M}^{-1}\\mathbf{f}(\\mathbf{x})`, 영역에서 가장 나쁜 점의 같은 예측 분산. 즉 :math:`I`\\ 에 대응하는 최악의 경우입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"These are in units of the run-to-run noise: multiplied by :math:`\\sigma^2`, each of :math:`A/p`, "
+":math:`I` and :math:`G` is a variance, and its square root is a standard error."
+msgstr ""
+"이 척도들의 단위는 실험 간 잡음입니다. :math:`\\sigma^2`\\ 을 곱하면 :math:`A/p`, :math:`I`, :math:`G`\\ 는 각각 분산이 되고, "
+"그 제곱근은 표준오차입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The sixth, max :math:`|r|`, is not an optimality criterion: it is the largest absolute correlation"
+" between any two of the six second-order terms, read off the design's correlation map."
+msgstr ""
+"여섯 번째인 최대 :math:`|r|`\\ 은 최적성 기준이 아닙니다. 여섯 개의 이차 항 가운데 어느 두 항 사이의 상관의 절댓값 중 가장 큰 것으로, 설계의 상관 그림에서 "
+"읽습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The remaining three are *power*: the probability that the test on one coefficient is significant "
+"when the coefficient really has a given size. It needs two inputs the six above do not: the effect"
+" size :math:`|\\beta|/\\sigma`, the coefficient in units of the run-to-run noise, and the "
+"significance level :math:`\\alpha`. With coded levels from :math:`-1` to :math:`+1`, "
+":math:`|\\beta|/\\sigma = 1` means a low-to-high change of twice the noise standard deviation. "
+"Power also differs by type of term, so each type gets its own plot."
+msgstr ""
+"나머지 세 가지는 **검정력**, 즉 계수가 실제로 어떤 크기일 때 그 계수 하나에 대한 검정이 유의할 확률입니다. 검정력에는 위의 여섯 가지에는 필요 없는 입력이 두 개 "
+"필요합니다. 하나는 실험 간 잡음의 단위로 나타낸 계수인 효과 크기 :math:`|\\beta|/\\sigma`\\ 이고, 다른 하나는 유의수준 :math:`\\alpha`\\"
+" 입니다. 코드화된 수준이 :math:`-1`\\ 에서 :math:`+1`\\ 까지일 때, :math:`|\\beta|/\\sigma = 1`\\ 은 낮은 수준에서 높은 "
+"수준으로 갈 때의 변화가 잡음 표준편차의 두 배라는 뜻입니다. 검정력은 항의 유형에 따라서도 다르므로 유형마다 따로 그림을 그립니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"These three plots score the *full* second-order model, :math:`p = 1 + 2k + k(k-1)/2` terms, which "
+"the interaction plot needs. So the third row of the figure below starts at thirteen runs, the "
+":ref:`estimability frontier <DOE-omars-estimability-frontier>`, while the rows above start at "
+"seven or nine."
+msgstr ""
+"이 세 그림은 항이 :math:`p = 1 + 2k + k(k-1)/2`\\ 개인 **완전한** 이차 모형에 점수를 매기며, 교호작용의 그림에는 이 모형이 필요합니다. 그래서 "
+"아래 그림의 세 번째 줄은 :ref:`추정 가능성 경계 <DOE-omars-estimability-frontier>`\\ 인 열세 번의 실험에서 시작하고, 위의 줄들은 일곱 "
+"번이나 아홉 번에서 시작합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"For a coefficient with variance :math:`\\sigma^2 c`, where :math:`c` is its diagonal entry of "
+":math:`\\mathbf{M}^{-1}`, the test statistic follows a non-central :math:`F` distribution with "
+":math:`1` and :math:`N - p` degrees of freedom and non-centrality :math:`\\lambda = "
+"(|\\beta|/\\sigma)^2 / c`. For example, at nineteen runs with one centre run the best attainable "
+":math:`c` for a quadratic in a foldover is 0.2619, so a one-sigma curvature sits "
+":math:`1/\\sqrt{0.2619} = 1.954` standard errors from zero, against a critical :math:`t` of 2.262 "
+"at nine degrees of freedom. The test falls short more often than not: the power is 0.4154."
+msgstr ""
+"계수의 분산이 :math:`\\sigma^2 c`\\ 이고 :math:`c`\\ 가 :math:`\\mathbf{M}^{-1}`\\ 에서 그 계수의 대각 성분이면, 검정 "
+"통계량은 자유도가 :math:`1`\\ 과 :math:`N - p`\\ 이고 비중심도가 :math:`\\lambda = (|\\beta|/\\sigma)^2 / c`\\ 인 "
+"비중심 :math:`F` 분포를 따릅니다. 예를 들어 중심점 실험 한 번을 포함하여 실험이 열아홉 번일 때, 접기 설계에서 제곱항에 대해 얻을 수 있는 가장 좋은 "
+":math:`c`\\ 는 0.2619입니다. 따라서 크기가 시그마 하나인 곡률은 영에서 표준오차의 :math:`1/\\sqrt{0.2619} = 1.954`\\ 배만큼 떨어져 "
+"있고, 자유도 아홉 개에서 :math:`t`\\ 의 임계값은 2.262입니다. 절반이 넘는 경우에 검정 통계량이 임계값에 이르지 못하며, 검정력은 0.4154입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Power is computed from the same design, against the full second-order model:"
+msgstr "검정력은 같은 설계에서 완전한 이차 모형을 기준으로 계산합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, computes the same nine measures"
+" in the browser, for factors a reader enters and every design the app can generate for them."
+msgstr ""
+"실험계획 앱인 `Factorial <https://factori.al/>`__\\ 은 독자가 입력한 요인과, 그 요인에 대해 앱이 생성할 수 있는 모든 설계에 대해 같은 아홉 "
+"가지 척도를 브라우저에서 계산합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Running ``criteria`` and ``power`` on every OMARS foldover of every size in three factors, and "
+"keeping the best value of each measure at each size, gives the nine curves below."
+msgstr ""
+"요인이 세 개인 모든 크기의 모든 OMARS 접기 설계에 ``criteria``\\ 와 ``power``\\ 를 실행하고 각 크기에서 각 척도의 가장 좋은 값을 남기면, 아래의"
+" 아홉 곡선을 얻습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Nine small plots of design measures against run count for three factors: A/p, I, D, E, G and max "
+"|r| in the first two rows and power for a main effect, an interaction and a quadratic in the "
+"third, with correlation-map insets."
+msgstr ""
+"요인이 세 개일 때 실험 횟수에 대한 설계 척도를 나타낸 작은 그림 아홉 개: 처음 두 줄에는 A/p, I, D, E, G, 최대 |r|, 세 번째 줄에는 주효과, 교호작용, "
+"제곱항의 검정력이 있으며, 상관 그림이 삽입되어 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Nine candidate measures down the three-factor column of the OMARS trade-off table, each point the "
+"best value attainable at that run count over every OMARS foldover of the size. In the first two "
+"rows the left pair of plots averages, the middle pair takes the worst case of the same two "
+"quantities, and the right pair does neither. The insets are correlation maps of five plotted "
+"designs, rows and columns the three quadratics then the three interactions, darker squares for "
+"higher correlation on a common scale from zero to one; each is outlined in its series' colour, and"
+" the three on the left are the smallest design at each centre-run count. The third row is power "
+"for each type of term, scoring the full second-order model. The nine-run definitive screening "
+"design is an orange circle and the fifteen-run Box-Behnken design a green star, the colours they "
+"carry in the trade-off table."
+msgstr ""
+"OMARS 절충표에서 요인이 세 개인 열을 따라 나타낸 아홉 가지 후보 척도. 각 점은 그 크기의 모든 OMARS 접기 설계 가운데 그 실험 횟수에서 얻을 수 있는 가장 좋은 "
+"값입니다. 처음 두 줄에서 왼쪽 두 그림은 평균이고, 가운데 두 그림은 같은 두 수량의 최악의 경우이며, 오른쪽 두 그림은 어느 쪽도 아닙니다. 삽입된 그림은 표시한 설계 "
+"가운데 다섯 개의 상관 그림으로, 행과 열은 세 제곱항과 그다음의 세 교호작용이며, 영에서 일까지의 공통 척도에서 상관이 높을수록 칸이 어둡습니다. 각각의 테두리는 그 계열의 "
+"색이며, 왼쪽의 세 개는 중심점 실험 횟수마다 가장 작은 설계입니다. 세 번째 줄은 완전한 이차 모형에 점수를 매긴, 항의 유형별 검정력입니다. 실험이 아홉 번인 확정 선별 "
+"설계는 주황색 원으로, 열다섯 번인 Box-Behnken 설계는 초록색 별로 나타냈으며, 이는 절충표에서의 색과 같습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Read together, the plots make these points:"
+msgstr "그림들을 함께 읽으면 다음과 같은 점을 알 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`A/p`, :math:`I` **and** :math:`D` **restate the run count.** :math:`A/p` and :math:`I` fall"
+" at close to the rate :math:`1/N`, so the product :math:`N \\times A/p` is nearly constant down "
+"the column. :math:`D` rises almost in a straight line, and the three centre-run series nearly "
+"coincide."
+msgstr ""
+":math:`A/p`, :math:`I`, :math:`D`\\ **는 실험 횟수를 다시 말합니다.** :math:`A/p`\\ 와 :math:`I`\\ 는 "
+":math:`1/N`\\ 에 가까운 비율로 작아지므로, 곱 :math:`N \\times A/p`\\ 는 열을 따라 거의 일정합니다. :math:`D`\\ 는 거의 직선으로 "
+"올라가며, 중심점 실험 횟수가 다른 세 계열은 거의 일치합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`E` **rises as a staircase with flat treads.** Along a tread, the extra runs do not improve "
+"the combination of coefficients the data estimate worst."
+msgstr ""
+":math:`E`\\ **는 평평한 단이 있는 계단처럼 올라갑니다.** 한 단을 따라가는 동안에는 실험을 추가해도 데이터가 가장 나쁘게 추정하는 계수 결합이 나아지지 않습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+":math:`G` **has a floor that no design can beat.** Kiefer and Wolfowitz (1960) noted that the "
+"prediction variance averaged over the :math:`N` runs of a design is :math:`p/N`, so no design of "
+":math:`N` runs has :math:`G` below :math:`p/N`, and the best three-factor designs touch that floor"
+" at a few sizes."
+msgstr ""
+":math:`G`\\ **에는 어떤 설계도 넘을 수 없는 하한이 있습니다.** Kiefer와 Wolfowitz(1960)는 설계의 실험 :math:`N`\\ 번에서 평균한 예측"
+" 분산이 :math:`p/N`\\ 임을 지적했습니다. 따라서 실험이 :math:`N`\\ 번인 어떤 설계도 :math:`G`\\ 가 :math:`p/N`\\ 보다 작을 수 "
+"없으며, 요인이 세 개인 가장 좋은 설계는 몇몇 크기에서 이 하한에 닿습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Max** :math:`|r|` **can get worse as runs are added**, and it separates the centre-run series "
+"widely. The three insets on the left show why: the same design points with more centre runs have a"
+" lower correlation between a quadratic and an interaction, but a higher one between two "
+"quadratics. Among the designs in the figure, it reaches zero only for the full three-level "
+"factorial at twenty-seven runs; the same twelve points with four centre runs reach it at sixteen."
+msgstr ""
+"**최대** :math:`|r|`\\ **은 실험을 추가할 때 나빠질 수 있으며**, 중심점 실험 횟수가 다른 계열 사이의 차이가 큽니다. 왼쪽의 삽입된 그림 세 개가 그 "
+"이유를 보여 줍니다. 같은 설계점에 중심점 실험이 더 많으면 제곱항과 교호작용 사이의 상관은 낮아지지만 두 제곱항 사이의 상관은 높아집니다. 그림에 있는 설계 가운데 이 값이 "
+"영이 되는 것은 실험이 스물일곱 번인 완전 세 수준 요인 설계뿐입니다. 같은 열두 개의 점에 중심점 실험을 네 번 더하면 열여섯 번에서 영이 됩니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Power rises steadily with the run count**, like the alphabetic criteria, and it ranks the types "
+"of term. Main effects need the fewest runs, interactions a few more, and quadratics far more. An "
+"interaction column, like a main effect, is balanced about zero, while a quadratic column takes "
+"only zero and one and overlaps the intercept. The quadratics therefore set the run count."
+msgstr ""
+"**검정력은 알파벳 기준처럼 실험 횟수와 함께 꾸준히 높아지며**, 항의 유형에 순위를 매깁니다. 주효과에 가장 적은 실험이, 교호작용에 조금 더 많은 실험이, 제곱항에 훨씬 "
+"더 많은 실험이 필요합니다. 교호작용 열은 주효과 열처럼 영을 중심으로 균형을 이루지만, 제곱항 열은 영과 일만 가지며 절편과 겹칩니다. 따라서 실험 횟수를 결정하는 것은 "
+"제곱항입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Centre runs trade one kind of power for another.** They lower main-effect and interaction power "
+"and raise quadratic power, up to about twenty-five runs."
+msgstr ""
+"**중심점 실험은 한 종류의 검정력을 다른 종류의 검정력과 맞바꿉니다.** 실험이 약 스물다섯 번이 될 때까지, 중심점 실험은 주효과와 교호작용의 검정력을 낮추고 제곱항의 "
+"검정력을 높입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The nine-run definitive screening design is the best design of its size** on all six measures of"
+" the first two rows. It has nine runs rather than :math:`2k + 1 = 7` because its conference matrix"
+" needs an even order, so three factors use one of order four and drop a column."
+msgstr ""
+"**실험이 아홉 번인 확정 선별 설계는** 처음 두 줄의 여섯 척도 모두에서 **그 크기의 가장 좋은 설계입니다.** 실험이 :math:`2k + 1 = 7`\\ 회가 아니라 "
+"아홉 번인 것은, 콘퍼런스 행렬의 차수가 짝수여야 하므로 세 요인에 차수가 사인 행렬을 사용하고 열 하나를 빼기 때문입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The fifteen-run Box-Behnken design reaches the best value among fifteen-run designs with three "
+"centre runs for five measures and falls short of it for four.** Its runs sit on the edges of the "
+"cube rather than the corners, which favours curvature over main effects, interactions and the "
+"worst-case measures :math:`E` and :math:`G`."
+msgstr ""
+"**실험이 열다섯 번인 Box-Behnken 설계는 실험이 열다섯 번이고 중심점 실험이 세 번인 설계들 가운데 다섯 척도에서 가장 좋은 값에 도달하고, 네 척도에서는 이에 "
+"미치지 못합니다.** 이 설계의 실험은 정육면체의 꼭짓점이 아니라 모서리에 있으며, 이는 주효과, 교호작용, 그리고 최악의 경우를 나타내는 척도인 :math:`E`\\ 와 "
+":math:`G`\\ 보다 곡률에 유리합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**The measures disagree about which design is best.** At twenty-one runs with one centre run there"
+" are 1859 OMARS foldovers, and the six measures of the first two rows pick four different ones. A "
+"single number in a cell would have to say which measure it is."
+msgstr ""
+"**어느 설계가 가장 좋은지는 척도마다 다릅니다.** 중심점 실험 한 번을 포함하여 실험이 스물한 번일 때 OMARS 접기 설계는 1859개이며, 처음 두 줄의 여섯 척도는 그"
+" 가운데 서로 다른 네 개를 고릅니다. 칸에 수치 하나를 적는다면 그것이 어느 척도인지 밝혀야 할 것입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Power is not a single number either.** It needs an effect size and a significance level, gives a"
+" separate value for each type of term, and changes with the model being scored."
+msgstr "**검정력도 하나의 수치가 아닙니다.** 검정력에는 효과 크기와 유의수준이 필요하고, 항의 유형마다 별도의 값이 나오며, 점수를 매기는 모형에 따라 달라집니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The two tools therefore divide the work. The trade-off table sets the run count from capability "
+"and error degrees of freedom; at that run count, candidate designs are compared on the measure "
+"that matches the aim of the study: :math:`A` or :math:`E` for precise coefficients, :math:`I` or "
+":math:`G` for prediction over the region, max :math:`|r|` for keeping the second-order effects "
+"apart, or power for detecting an effect of a stated size."
+msgstr ""
+"따라서 두 도구는 역할을 나누어 맡습니다. 절충표는 추정 능력과 오차 자유도로 실험 횟수를 정합니다. 그 실험 횟수에서 후보 설계들은 연구의 목적에 맞는 척도로 비교합니다. "
+"정밀한 계수에는 :math:`A`\\ 나 :math:`E`, 영역 전체의 예측에는 :math:`I`\\ 나 :math:`G`, 이차 효과들을 서로 구별하는 데는 최대 "
+":math:`|r|`, 지정한 크기의 효과를 탐지하는 데는 검정력을 사용합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "The same measures with four factors"
+msgstr "요인이 네 개일 때의 같은 척도"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"These conclusions do not depend on there being three factors. The four-factor column, drawn the "
+"same way in the figure below, reads the same: the alphabetic criteria never get worse as runs are "
+"added, the best attainable max :math:`|r|` still can, and the power row cannot start, for a "
+"foldover, before the :ref:`estimability frontier <DOE-omars-estimability-frontier>` at 21 runs."
+msgstr ""
+"이 결론은 요인이 세 개라는 점에 의존하지 않습니다. 아래 그림에서 같은 방법으로 그린 네 요인의 열도 똑같이 읽힙니다. 알파벳 기준은 실험을 추가할 때 결코 나빠지지 않고, "
+"얻을 수 있는 가장 좋은 최대 :math:`|r|`\\ 은 여전히 나빠질 수 있으며, 접기 설계의 경우 검정력의 줄은 21회인 :ref:`추정 가능성 경계 <DOE-omars-"
+"estimability-frontier>` 전에는 시작할 수 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Every four-factor design up to 21 runs, a ten-row half-design folded over plus a centre run, was "
+"scored (up to 22 and 23 runs with two and three centre runs). Beyond that there are too many "
+"designs of each size to score them all, so those points are the best design a search found, a "
+"bound on what is attainable rather than the best value itself. On the sizes where both are "
+"available, the search found the exact best every time."
+msgstr ""
+"행이 열 개인 절반 설계를 접고 중심점 실험 한 번을 더한, 21회까지의 모든 네 요인 설계에 점수를 매겼습니다(중심점 실험이 두 번과 세 번이면 22회와 23회까지). 그보다"
+" 크면 각 크기의 설계가 너무 많아 모두 점수를 매길 수 없습니다. 그래서 그 점들은 탐색으로 찾은 가장 좋은 설계이며, 가장 좋은 값 자체가 아니라 얻을 수 있는 값에 대한 "
+"한계입니다. 둘 다 구할 수 있는 크기에서는, 탐색이 매번 정확한 가장 좋은 값을 찾았습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The nine plots of design measures against run count, as in the three-factor figure, for four "
+"factors, with filled markers for exact values and open markers for values found by search."
+msgstr ""
+"세 요인의 그림에서처럼 실험 횟수에 대한 설계 척도를 나타낸 아홉 개의 그림으로, 요인이 네 개인 경우입니다. 채워진 표식은 정확한 값, 빈 표식은 탐색으로 찾은 값입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The nine measures of the three-factor figure, for the four-factor column of the OMARS trade-off "
+"table. Filled markers are the best value over every OMARS foldover of that size; open markers, for"
+" the larger designs, are the best design found by search. The nine-run definitive screening design"
+" is an orange circle and the 27-run Box-Behnken design a green star."
+msgstr ""
+"세 요인 그림의 아홉 가지 척도를 OMARS 절충표에서 요인이 네 개인 열에 대해 나타낸 것입니다. 채워진 표식은 그 크기의 모든 OMARS 접기 설계 가운데 가장 좋은 "
+"값이고, 더 큰 설계의 빈 표식은 탐색으로 찾은 가장 좋은 설계입니다. 실험이 아홉 번인 확정 선별 설계는 주황색 원, 27회인 Box-Behnken 설계는 초록색 별입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Analysing data from these designs"
+msgstr "이러한 설계에서 얻은 데이터의 분석"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Data from these designs call for an analysis that uses their structure, rather than a least-"
+"squares fit of the full second-order model or a generic search over all its terms."
+msgstr "이러한 설계에서 얻은 데이터에는, 완전한 이차 모형의 최소제곱 적합이나 모든 항에 대한 일반적인 탐색이 아니라, 설계의 구조를 이용하는 분석이 필요합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The full model is often not estimable. In four factors it has :math:`1 + 4 + 4 + 6 = 15` terms, "
+"more than a nine-run DSD or a thirteen-run OMARS design provides, and as :ref:`the estimability "
+"frontier <DOE-omars-estimability-frontier>` shows, a nineteen-run foldover cannot estimate them "
+"either."
+msgstr ""
+"완전한 모형은 추정할 수 없는 경우가 많습니다. 요인이 네 개이면 이 모형의 항은 :math:`1 + 4 + 4 + 6 = 15`\\ 개이며, 이는 실험이 아홉 번인 DSD나 "
+"열세 번인 OMARS 설계로 추정할 수 있는 것보다 많습니다. 또한 :ref:`추정 가능성 경계 <DOE-omars-estimability-frontier>`\\ 에서 보듯이,"
+" 실험이 열아홉 번인 접기 설계로도 이를 추정할 수 없습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A generic stepwise regression leaves the main effects free of bias from omitted second-order "
+"terms, since the design makes them orthogonal to every second-order column, but it searches all "
+"the columns together. Its error estimate absorbs any active second-order effect it leaves out, and"
+" it treats correlated second-order terms as though they were not. In simulations by Hameed, Núñez "
+"Ares and Goos (2023), the staged analysis below detected active effects more often than stepwise "
+"regression, the Dantzig selector and hierNet, while keeping false detections under control."
+msgstr ""
+"일반적인 단계적 회귀를 사용해도, 이 설계에서는 주효과가 모든 이차 항 열과 직교하므로 주효과는 빠진 이차 항 때문에 편향되지 않습니다. 그러나 단계적 회귀는 모든 열을 "
+"한꺼번에 탐색합니다. 빠뜨린 활성 이차 효과는 오차 추정치에 흡수되고, 서로 상관된 이차 항을 상관이 없는 것처럼 다룹니다. Hameed, Núñez Ares, "
+"Goos(2023)의 시뮬레이션에서 아래의 단계별 분석은 단계적 회귀, Dantzig selector, hierNet보다 활성 효과를 더 자주 탐지하면서도 잘못된 탐지를 "
+"억제했습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"This *design-based* analysis works in stages: estimate the main effects, which the design keeps "
+"clean; pool the inactive ones into the error estimate; then test for, and select among, the "
+"second-order effects in their own subspace, limited by how few can be told apart:"
+msgstr ""
+"이 **설계에 기초한** 분석은 단계별로 이루어집니다. 설계에서 다른 효과와 섞이지 않는 주효과를 추정하고, 비활성인 주효과를 오차 추정치에 합친 다음, 이차 효과를 그들만의 "
+"부분 공간에서 검정하고 선택합니다. 이때 서로 구별할 수 있는 이차 효과의 수가 적다는 제한을 받습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "Steps 0 and 4 need explanation; step 1 rests on the orthogonality the design guarantees."
+msgstr "단계 0과 4에는 설명이 필요합니다. 단계 1은 설계가 보장하는 직교성을 바탕으로 합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Step 0** checks that the analysis can start. The model that must be estimable is the main-"
+"effects model, and the check is on the rank of its model matrix, not the run count. The full "
+"second-order model need not be estimable: in a foldover below the :ref:`estimability frontier "
+"<DOE-omars-estimability-frontier>` its coefficients have no unique solution, and the later steps "
+"allow for that."
+msgstr ""
+"**단계 0**\\ 은 분석을 시작할 수 있는지 확인합니다. 추정할 수 있어야 하는 모형은 주효과 모형이며, 확인하는 것은 실험 횟수가 아니라 그 모형 행렬의 랭크입니다. "
+"완전한 이차 모형까지 추정할 수 있을 필요는 없습니다. :ref:`추정 가능성 경계 <DOE-omars-estimability-frontier>`\\ 보다 작은 접기 설계에서는"
+" 그 계수에 유일한 해가 없으며, 뒤의 단계들은 이를 고려합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"A *saturated* design leaves nothing to estimate :math:`\\sigma^2`, so step 2 has no :math:`t`-test"
+" of each main effect. The analysis does not stop there: under effect sparsity the main effects are"
+" judged by their size, largest first, which is what ``analyze_omars`` does."
+msgstr ""
+"**포화** 설계에는 :math:`\\sigma^2`\\ 을 추정할 것이 남지 않으므로, 단계 2에서 각 주효과에 대한 :math:`t`-검정을 할 수 없습니다. 분석이 거기서"
+" 멈추지는 않습니다. 효과 희소성을 바탕으로 주효과를 큰 것부터 크기로 판단하며, ``analyze_omars``\\ 가 이렇게 합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"**Step 4** manages the design's one weakness: the second-order effects are correlated among "
+"themselves, so only a limited number can be estimated together."
+msgstr "**단계 4**\\ 는 이 설계의 유일한 약점을 다룹니다. 이차 효과들은 서로 상관되어 있으므로, 제한된 수의 효과만 함께 추정할 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"The procedure is that of Jones and Nachtsheim (2017) for definitive screening designs, extended to"
+" OMARS designs by Hameed, Núñez Ares and Goos (2023). In ``process_improve`` it is "
+"``analyze_omars()``, which accepts any design in two- or three-level quantitative factors, though "
+"its stages assume the main effects are orthogonal to the second-order terms. It tests the main "
+"effects at 5% and the second-order terms at 20%, the levels Hameed et al. use, and returns the "
+"result of each stage."
+msgstr ""
+"이 절차는 Jones와 Nachtsheim(2017)이 확정 선별 설계에 대해 제시한 것을 Hameed, Núñez Ares, Goos(2023)가 OMARS 설계로 확장한 "
+"것입니다. ``process_improve``\\ 에서는 ``analyze_omars()``\\ 이며, 두 수준 또는 세 수준의 수치형 요인으로 된 어떤 설계도 받아들이지만, "
+"각 단계는 주효과가 이차 항과 직교한다고 가정합니다. 이 함수는 Hameed 등이 사용한 수준인 주효과 5%, 이차 항 20%에서 검정하고 각 단계의 결과를 돌려줍니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Heredity in step 4 is an option, not the default. With ``interaction_heredity=\"none\"`` and "
+"``quadratic_heredity=\"none\"`` every quadratic and interaction is a candidate, and a best-subset "
+"search adds terms until the remaining second-order variation is no longer significant. The other "
+"settings are:"
+msgstr ""
+"단계 4의 유전성은 기본값이 아니라 선택 사항입니다. ``interaction_heredity=\"none\"``\\ 과 "
+"``quadratic_heredity=\"none\"``\\ 을 지정하면 모든 제곱항과 교호작용이 후보가 되며, 최적 부분 집합 탐색은 남은 이차 변동이 더 이상 유의하지 않을"
+" 때까지 항을 추가합니다. 다른 설정은 다음과 같습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"``interaction_heredity=\"strong\"``, the rule in the diagram: an interaction is admitted only if "
+"both of its parent main effects are active."
+msgstr "``interaction_heredity=\"strong\"``: 도표에 있는 규칙으로, 교호작용은 상위 주효과 두 개가 모두 활성일 때만 받아들입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid "``interaction_heredity=\"weak\"``: at least one parent main effect must be active."
+msgstr "``interaction_heredity=\"weak\"``: 적어도 하나의 상위 주효과가 활성이어야 합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"``quadratic_heredity=\"strong\"``: a quadratic is admitted only if its own main effect is active."
+msgstr "``quadratic_heredity=\"strong\"``: 제곱항은 그 요인의 주효과가 활성일 때만 받아들입니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Heredity can mislead in either direction. When a factor's optimum lies near the centre of its "
+"range its linear effect is small, so strong heredity can drop the terms that locate the optimum, "
+"as :ref:`A worked OMARS study <DOE-omars-worked-study>` shows on a simulated bioreactor. Without "
+"heredity, the search can admit an interaction that knowledge of the process rules out, as Goos, "
+"Núñez Ares, Hameed and Lanzerath (2026) report for a polymerization experiment. Comparing the "
+"models under each setting shows which conclusions depend on the choice."
+msgstr ""
+"유전성은 어느 방향으로든 잘못된 결론을 줄 수 있습니다. 요인의 최적점이 범위의 중심 근처에 있으면 일차 효과가 작으므로, 강한 유전성은 최적점의 위치를 정하는 항들을 버릴 수"
+" 있습니다. :ref:`OMARS 연구의 예제 <DOE-omars-worked-study>`\\ 가 모의 생물반응기에서 이를 보여 줍니다. 유전성이 없으면 탐색이 공정에 대한 "
+"지식으로 볼 때 있을 수 없는 교호작용을 받아들일 수 있으며, Goos, Núñez Ares, Hameed, Lanzerath(2026)는 중합 실험에서 이런 사례를 "
+"보고합니다. 각 설정에서 얻은 모형을 비교하면 어떤 결론이 이 선택에 좌우되는지 알 수 있습니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Goos et al. (2026) also refit each selected model with the main effect of every factor in its "
+"second-order terms, a convention called model marginality. All-subset regression by mixed-integer "
+"optimisation (Vazquez, Schoen and Goos, 2021) takes a different route, listing many well-fitting "
+"models and comparing the terms they share in a raster plot."
+msgstr ""
+"Goos 등(2026)은 또한 선택된 각 모형에, 이차 항에 나오는 모든 요인의 주효과를 넣어 다시 적합합니다. 이 관례를 모형의 주변성(*model "
+"marginality*)이라고 합니다. 혼합 정수 최적화를 이용한 모든 부분 집합 회귀(Vazquez, Schoen, Goos, 2021)는 다른 방법을 택합니다. 잘 적합되는"
+" 많은 모형을 나열하고, 이 모형들에 공통된 항을 래스터 그림에서 비교합니다."
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Jones, B. and Nachtsheim, C.J.: \"Effective Design-Based Model Selection for Definitive Screening "
+"Designs\", *Technometrics*, **59**, 319--329, 2017. `doi:10.1080/00401706.2016.1234979 "
+"<https://doi.org/10.1080/00401706.2016.1234979>`__"
+msgstr ""
+"Jones, B., Nachtsheim, C.J.: \"Effective Design-Based Model Selection for Definitive Screening "
+"Designs\", *Technometrics*, **59**, 319--329, 2017. `doi:10.1080/00401706.2016.1234979 "
+"<https://doi.org/10.1080/00401706.2016.1234979>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Hameed, M.S.I., Núñez Ares, J. and Goos, P.: \"Analysis of data from orthogonal minimally aliased "
+"response surface designs\", *Journal of Quality Technology*, **55**, 366--384, 2023. "
+"`doi:10.1080/00224065.2022.2151530 <https://doi.org/10.1080/00224065.2022.2151530>`__"
+msgstr ""
+"Hameed, M.S.I., Núñez Ares, J., Goos, P.: \"Analysis of data from orthogonal minimally aliased "
+"response surface designs\", *Journal of Quality Technology*, **55**, 366--384, 2023. "
+"`doi:10.1080/00224065.2022.2151530 <https://doi.org/10.1080/00224065.2022.2151530>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+msgstr ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I., Lanzerath, M.: \"An application of a mixed-level OMARS "
+"design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+
+#: design-analysis-experiments/omars-designs.rst
+msgid ""
+"Vazquez, A.R., Schoen, E.D. and Goos, P.: \"A mixed integer optimization approach for model "
+"selection in screening experiments\", *Journal of Quality Technology*, **53**, 243--266, 2021. "
+"`doi:10.1080/00224065.2020.1712275 <https://doi.org/10.1080/00224065.2020.1712275>`__"
+msgstr ""
+"Vazquez, A.R., Schoen, E.D., Goos, P.: \"A mixed integer optimization approach for model selection"
+" in screening experiments\", *Journal of Quality Technology*, **53**, 243--266, 2021. "
+"`doi:10.1080/00224065.2020.1712275 <https://doi.org/10.1080/00224065.2020.1712275>`__"
