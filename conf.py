@@ -32,6 +32,7 @@ extensions = [
     "my-extensions.run_in_browser",
     "my-extensions.social_meta",
     "my-extensions.factorial_link",
+    "my-extensions.interactive",
 ]
 
 # Chapters whose Python examples get a "Run in browser" button (Pyodide). The

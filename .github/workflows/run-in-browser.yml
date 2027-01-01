@@ -6,6 +6,10 @@ name: Run in browser
 # browser shows: a package Pyodide does not ship, a worker the browser will not start, a
 # Pyodide scipy that finds a different design than the one the book prints.
 #
+# It also uses every interactive tool, the figures a reader can move, as a reader would
+# (tools/check_interactive.mjs): with a finger, from the keyboard, on a phone's width, in
+# dark mode, in print and without JavaScript.
+#
 # The `pinned` run is the gate, on the Pyodide release conf.py pins. On a pull request it
 # clicks through the chapters the PR touches, or every chapter when the runner itself
 # changes. Each Monday it clicks through every chapter: process-improve and plotly reach
@@ -110,6 +114,10 @@ jobs:
         env:
           VERSION: ${{ steps.pyodide.outputs.version }}
         run: uv run sphinx-build -b html -d _build/doctrees -j auto -q . _build/html -D "run_in_browser_pyodide=$VERSION"
+
+      - name: Use every interactive tool
+        if: steps.pyodide.outputs.skip != 'true'
+        run: node tools/check_interactive.mjs
 
       - name: Click every button
         id: click

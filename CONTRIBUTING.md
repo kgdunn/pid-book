@@ -221,6 +221,35 @@ add a `:source:` option with the path inside the figures repository:
 An explicit `:source:` always beats the scan. Keep `:alt:` for what it is
 for: a description of the image for anyone who cannot see it.
 
+### Interactive tools
+
+A figure can carry a tool that the reader moves in the HTML edition. The PDF, a printed page and
+a browser without JavaScript show the static figure, so that figure must make sense alone:
+
+```rst
+.. interactive:: influence
+    :ask: Where must the square point go to move the line most?
+
+    .. figure:: ../figures/least-squares/influence-of-outliers.png
+        :alt: ...
+```
+
+`influence` is `_static/js/interactive/influence.js`. To add a tool:
+
+1. Write `_static/js/interactive/<name>.js`. It exports `calculate()`, which returns the numbers and
+   touches no page, and a default function that draws the tool in the element it is given. Import the
+   scales, the least squares fit and the dragging from `plot.js` beside it. That file is the same in
+   kgdunn/learnche-site (`static/js/plot.js`): a change to one copy goes to the other. A tool plays by
+   itself until the reader's first touch, click or key: `autoplay()` in `play.js` does that.
+2. Put its styles in `_static/css/interactive.css`, in the theme's colours.
+3. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
+   tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`.
+4. Run `make html`, then `make check-interactive`.
+
+Every drag also works with the arrow keys, a tool fits a 375 px phone, and it loads nothing from
+another site. The plan, with the test that decides whether a tool is worth building, is
+[issue 543](https://github.com/kgdunn/pid-book/issues/543).
+
 ## RST style notes
 
 * Source files are reStructuredText (`.rst`), processed by Sphinx.
