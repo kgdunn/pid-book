@@ -177,10 +177,28 @@ const TOOLS = {
     await choose(at, "[data-objective=squares]");
     await rest();
     same([await shown(), await text(".outlier")], ["58.98", "Put the data back"], "least squares, with the outlier");
-    await tool.locator(".outlier").click();
+    // The least squares line in deviation form goes through the origin, also with the outlier; the others need not.
+    const equation = () => text(".pid-tool__equation");
+    await choose(at, ".level");
     await choose(at, ".centre");
     await rest();
-    same(await shown(), "13.76", "the data put back, and x from its mean");
+    same([await shown(), await equation()], ["58.98", "y − ȳ = 0.00 + 0.30 (x − x̄)"], "both deviation forms, with the outlier");
+    await tool.locator(".outlier").click();
+    await rest();
+    same([await shown(), await equation()], ["13.76", "y − ȳ = 0.00 + 0.50 (x − x̄)"], "both deviation forms");
+    await choose(at, "[data-objective=median]");
+    await rest();
+    same(await equation(), "y − ȳ = 0.03 + 0.57 (x − x̄)", "the median in both deviation forms");
+    await choose(at, "[data-objective=squares]");
+    await tool.locator(".centre").click();
+    await rest();
+    same(await equation(), "y − ȳ = −4.50 + 0.50 x", "y alone in deviation form");
+    await tool.locator(".level").click();
+    await rest();
+    same(await equation(), "y = 3.00 + 0.50 x", "neither");
+    await choose(at, ".centre");
+    await rest();
+    same([await shown(), await equation()], ["13.76", "y = 7.50 + 0.50 (x − x̄)"], "x alone in deviation form");
     const { width, height } = await bowl.boundingBox();  // drag the ring, now in the middle
     await bowl.dragTo(bowl, { sourcePosition: { x: 34 + (width - 44) / 2, y: 10 + (height - 36) / 2 }, targetPosition: { x: width * 0.8, y: height / 2 } });
     check(Number(await shown()) > 30, `dragging the ring up the side of the bowl gave ${await shown()}`);

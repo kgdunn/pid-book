@@ -287,6 +287,12 @@ html[data-theme="dark"] .pid-interactive {
 	white-space: nowrap;
 }
 
+.pid-tool .pid-tool__equation {
+	margin: 0.6rem 0 0;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
 /* A result without a bar. */
 .pid-tool .result {
 	display: grid;

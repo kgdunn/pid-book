@@ -4,11 +4,12 @@
 // squares line, and the line of the fourth powers further still. The least median line stays where it is if the outlier is not in the half of the points that it fits,
 // and else jumps to another line, but no further however large the outlier is: so it is insensitive, and unstable.
 //
-// The bowl is a long tilted valley, which is why b0 and b1 are correlated; measured from the mean of x, it stands
-// upright. By itself the tool halves the slope (up the side of the valley), then raises the intercept as well (down to
+// The bowl is a long tilted valley, which is why b0 and b1 are correlated; with x in deviation form it stands upright.
+// With y in deviation form as well, the intercept of the least squares line is zero, for any data: it goes through the
+// mean point. The data and the line stay where they are, and the axes slide. By itself the tool halves the slope (up the side of the valley), then raises the intercept as well (down to
 // its floor), and does the same with a steeper line. It goes round the lowest point, which it leaves to the reader.
 
-import { arrows, between, glide, measure, meter } from "./parts.js";
+import { arrows, between, glide, measure, meter, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, fit, frame, mean, redrawOn, sum } from "./plot.js";
 
@@ -59,6 +60,8 @@ const BATLOW = ["#011959", "#0e355e", "#134a61", "#1e5c62", "#33695a", "#50744b"
 const LEFT = { x: [2, 16], y: [1, 15.4] };  // the same scale on both axes of a square plot, so that a right angle looks like one
 const ENDS = [4, 14], MEAN = mean(X), SLOPES = [-0.35, 1.35];
 const span = (centre) => between([-5.5, 11.5], [2.5, 12.5], centre / MEAN);  // the range of the intercept
+// The even numbers from `low` to `high` as ticks, for an axis that counts from `zero`.
+const even = (low, high, zero) => Array.from({ length: 1 + Math.floor((high - zero) / 2) - Math.ceil((low - zero) / 2) }, (_, i) => 2 * (Math.ceil((low - zero) / 2) + i)).map((v) => [v + zero, v]);
 
 // The bowl from above as a picture of w by h pixels, in bands of batlow from the lowest value to the highest.
 function paint(objective, y, centre, w, h) {
@@ -110,23 +113,24 @@ export default function (stage) {
         <p class="pid-tool__key"><span class="plain">The same line on the bowl, from above: darker is lower</span></p></div>
     </div>
     <div class="pid-tool__under">
-      ${meter("value", "", " ")}
+      <div>${meter("value", "", " ")}<p class="pid-tool__equation"></p></div>
       <div><div class="pid-tool__buttons"><button type="button" class="best" aria-pressed="false">Best line</button>
         <button type="button" class="outlier" aria-pressed="false">Add an outlier</button>
-        <button type="button" class="centre" aria-pressed="false">Use x in deviation form</button><button type="button" class="pid-tool__play"></button></div>
+        <button type="button" class="centre" aria-pressed="false">Use x in deviation form</button>
+        <button type="button" class="level" aria-pressed="false">Use y in deviation form</button><button type="button" class="pid-tool__play"></button></div>
       <p class="pid-tool__hint">Drag a handle of the line, the ring on the bowl, or any data point up or down. The mark on the bar is the lowest value possible.</p></div>
     </div>`;
   const [left, right] = ["canvas.line", "canvas.bowl"].map((s) => stage.querySelector(s)), button = (name) => stage.querySelector(`.${name}`);
-  let objective = "squares", y = [...Y], ends = [4, 6.5], centre = 0, trail = [], a, b;  // ends: the line's y at x = 4 and 14
-  let stop = () => {}, turning = () => {}, moving = () => {}, picture = {}, later = 0;
+  let objective = "squares", y = [...Y], ends = [4, 6.5], centre = 0, level = 0, trail = [], a, b;  // ends: the line's y at x = 4 and 14; level: 1 for y in deviation form
+  let stop = () => {}, turning = () => {}, sliding = () => {}, moving = () => {}, picture = {}, later = 0;
   let asked = false, follow = false;  // the reader has asked for the best line; and the line keeps to it until it is dragged
   const slope = () => (ends[1] - ends[0]) / (ENDS[1] - ENDS[0]), intercept = () => ends[0] - slope() * ENDS[0];
-  const place = ([b0, b1]) => [b0 + b1 * centre, b1];  // of a line on the bowl
+  const place = ([b0, b1]) => [b0 + b1 * centre, b1], zero = () => level * mean(y);  // of a line on the bowl; where y counts from
   const changed = () => y.some((v, i) => Math.abs(v - Y[i]) > 1e-9), moved = () => changed() && fitted(y).some((v, i) => Math.abs(v - fitted(Y)[i]) > 0.02);
   const fitted = (data) => { const [b0, b1] = best(objective, data); return ENDS.map((v) => b0 + b1 * v); };
 
   function drawLine() {
-    a = frame(left, { ...LEFT, xTicks: [4, 6, 8, 10, 12, 14].map((v) => [v, Math.round(v - centre)]), yTicks: [2, 4, 6, 8, 10, 12, 14], xLabel: centre ? "x − mean" : "x", yLabel: "y" });
+    a = frame(left, { ...LEFT, xTicks: even(3, 15, centre), yTicks: even(1.5, 14.4, zero()), xLabel: centre ? "x − x̄" : "x", yLabel: level ? "y − ȳ" : "y" });
     const { c, ctx, px, py } = a, css = getComputedStyle(left), box = css.getPropertyValue("--box").trim(), edge = css.getPropertyValue("--box-edge").trim();
     const m = slope(), at = (v) => ends[0] + m * (v - ENDS[0]), errors = y.map((v, i) => v - at(X[i])), half = middle(errors.map((v) => v * v));
     ctx.save();
@@ -148,6 +152,8 @@ export default function (stage) {
       a.line(LEFT.x.map((v) => [v, b0 + b1 * v]), c.fg, 1.75, [7, 5]);
       a.text(LEFT.x[0], b0 + b1 * LEFT.x[0], "before", c.fg, "left", [6, 20]);
     }
+    if (centre) a.line([[centre, LEFT.y[0]], [centre, LEFT.y[1]]], c.muted, 1.5, [2, 4]);  // the axes of the deviations
+    if (level) a.line([[LEFT.x[0], zero()], [LEFT.x[1], zero()]], c.muted, 1.5, [2, 4]);
     a.line(LEFT.x.map((v) => [v, at(v)]), c.accent, 4.5);
     ctx.restore();
     X.forEach((v, i) => a.dot(v, y[i], c.fg, Math.abs(y[i] - Y[i]) > 0.01 ? 6.5 : 4));
@@ -156,7 +162,7 @@ export default function (stage) {
 
   function drawBowl(rough) {
     const x = span(centre);
-    b = frame(right, { x, y: SLOPES, xTicks: [-4, -2, 0, 2, 4, 6, 8, 10, 12].filter((v) => v > x[0] + 0.5 && v < x[1] - 0.5), yTicks: [0, 0.5, 1] });
+    b = frame(right, { x, y: SLOPES, xTicks: even(x[0] + 0.5, x[1] - 0.5, zero()), yTicks: [0, 0.5, 1] });
     const { ctx, px, py } = b, [x0, y0, w, h] = [px(x[0]), py(SLOPES[1]), px(x[1]) - px(x[0]), py(SLOPES[0]) - py(SLOPES[1])];
     const scale = rough ? 0.34 : devicePixelRatio || 1, size = [Math.round(w * scale), Math.round(h * scale)], key = [objective, centre, ...y, ...size].join();
     if (size[0] < 1) return;
@@ -174,7 +180,7 @@ export default function (stage) {
       b.dot(p, q, "#000", 6); b.dot(p, q, words === "best" ? "#fff" : "#bbb", 4.5);
       write(p, q, words, align, offset);
     }
-    write(x[1], SLOPES[0], centre ? "y at the mean of x" : "intercept, b₀", "right", [-5, -7]);
+    write(x[1], SLOPES[0], "intercept, b₀", "right", [-5, -7]);
     write(x[0], SLOPES[1], "slope, b₁", "left", [6, 15]);
     ctx.restore();
     const [p, q] = place([intercept(), slope()]), at = [px(clamp(p, ...x)), py(clamp(q, ...SLOPES))];
@@ -190,6 +196,8 @@ export default function (stage) {
     stage.querySelector('[data-meter="value"] b').textContent = o.name;
     stage.querySelector('[data-meter="value"] small').textContent = o.means;
     measure(stage, "value", now.toFixed(2), o.even(now) / o.even(o.full), o.even(least) / o.even(o.full));
+    const [b0, b1] = place([intercept(), slope()]);
+    stage.querySelector(".pid-tool__equation").textContent = `${level ? "y − ȳ" : "y"} = ${written(b0 - zero())} ${b1 < 0 ? "−" : "+"} ${Math.abs(b1).toFixed(2)} ${centre ? "(x − x̄)" : "x"}`;
     for (const k of stage.querySelectorAll("[data-objective]")) k.setAttribute("aria-pressed", k.dataset.objective === objective);
     button("best").setAttribute("aria-pressed", follow);
     button("outlier").setAttribute("aria-pressed", changed());
@@ -215,11 +223,16 @@ export default function (stage) {
   });
   button("best").addEventListener("click", () => { asked = follow = true; keep(); });
   button("outlier").addEventListener("click", () => { moving(); stop(); moving = glide([...y], changed() ? Y : OUTLIER, data); });
+  const toggle = (key) => { const on = key.getAttribute("aria-pressed") !== "true"; key.setAttribute("aria-pressed", on); return on; };
   button("centre").addEventListener("click", ({ currentTarget }) => {
-    const on = currentTarget.getAttribute("aria-pressed") !== "true";
-    currentTarget.setAttribute("aria-pressed", on);
+    const on = toggle(currentTarget);
     turning();
     turning = glide([centre], [on ? MEAN : 0], ([v]) => { centre = v; trail = []; draw(true); });
+  });
+  button("level").addEventListener("click", ({ currentTarget }) => {
+    const on = toggle(currentTarget);
+    sliding();
+    sliding = glide([level], [on ? 1 : 0], ([v]) => { level = v; draw(); });
   });
   const taken = () => { play.stop(); stop(); }, line = (v) => { taken(); follow = false; put(v); };
   drag(left, {
