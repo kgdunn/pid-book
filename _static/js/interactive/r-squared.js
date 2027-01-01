@@ -32,13 +32,13 @@ export default function (stage) {
       <button type="button" class="pid-tool__play"></button>
     </div>
     <div class="pid-tool__side">
-      ${slider("r2-half", "x sampled over", { min: HALF[0], max: HALF[1], step: 0.1, value: 10 })}
+      ${slider("r2-range", "x sampled over a range of", { min: 2 * HALF[0], max: 2 * HALF[1], step: 0.2, value: 20 })}
       ${slider("r2-error", "Size of the error", { min: ERROR[0], max: ERROR[1], step: 0.05, value: 1 })}
       ${meter("r2", "R²")}
       ${meter("se", "S<sub>E</sub>", "typical size of a prediction error")}
       <p class="pid-tool__hint">The band is two standard errors on each side of the line: most new points would fall in it.</p>
     </div>`;
-  const canvas = stage.querySelector("canvas"), [half, error] = ["#r2-half", "#r2-error"].map((s) => stage.querySelector(s));
+  const canvas = stage.querySelector("canvas"), [range, error] = ["#r2-range", "#r2-error"].map((s) => stage.querySelector(s));
   let now = [10, 1], plot, shown;
 
   function draw() {
@@ -50,15 +50,15 @@ export default function (stage) {
     ctx.globalAlpha = 1;
     plot.line(side(0), c.accent, 2.5);
     m.x.forEach((v, i) => plot.dot(v, m.y[i], c.fg, 3.2));
-    half.value = now[0];
+    range.value = 2 * now[0];
     error.value = now[1];
-    stage.querySelector('[for="r2-half"]').textContent = `${(10 - now[0]).toFixed(1)} to ${(10 + now[0]).toFixed(1)}`;
+    stage.querySelector('[for="r2-range"]').textContent = (2 * now[0]).toFixed(1);
     stage.querySelector('[for="r2-error"]').textContent = `${now[1].toFixed(2)} kg`;
     measure(stage, "r2", m.r2.toFixed(2), m.r2);
     measure(stage, "se", `${m.se.toFixed(2)} kg`, m.se / ERROR[1]);
   }
   function put(v) { now = [clamp(v[0], ...HALF), clamp(v[1], ...ERROR)]; draw(); }
-  for (const s of [half, error]) s.addEventListener("input", () => put([Number(half.value), Number(error.value)]));
+  for (const s of [range, error]) s.addEventListener("input", () => put([Number(range.value) / 2, Number(error.value)]));
   arrows(canvas, (dx, dy) => put([now[0] + 0.5 * dx, now[1] + 0.1 * dy]));
   tour(stage, [[10, 1], [3, 1], [10, 1], [10, 2.8]], {
     now: () => [...now], put,

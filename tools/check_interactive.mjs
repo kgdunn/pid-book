@@ -149,11 +149,13 @@ const TOOLS = {
   async "r-squared"(at) {
     const { tool, check } = at, { same, read } = says(at);
     await tool.locator("canvas").press("ArrowUp");  // stops the play
-    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1);
+    await slide(tool, "r2-range", 20); await slide(tool, "r2-error", 1);
     same((await read()).slice(2), ["0.97", "1.00 kg"], "the first panel of the book");
-    await slide(tool, "r2-half", 5.3);
+    await slide(tool, "r2-range", 10.8);
+    same((await read())[0], "10.8", "the range of x");
+    await slide(tool, "r2-range", 10.6);
     const closer = (await read()).slice(2);
-    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1.9);
+    await slide(tool, "r2-range", 20); await slide(tool, "r2-error", 1.9);
     const noisier = (await read()).slice(2);
     check(closer[0] === "0.90" && closer[1] === "1.00 kg" && noisier[0] === "0.90" && noisier[1] === "1.90 kg", `two ways to 0.90: ${closer} and ${noisier}`);
   },
