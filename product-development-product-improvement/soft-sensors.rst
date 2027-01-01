@@ -9,9 +9,11 @@ Soft sensors and inferential sensors
 	pair: soft sensors; applications
 
 A soft sensor (also called an inferential sensor) infers a hard-to-measure quality variable from
-cheap, real-time process measurements that are already on the data historian. The use of PLS for
-exactly this purpose was introduced by `Kresta, Marlin and MacGregor (1994)
-<https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`_.
+cheap, real-time process measurements that are already on the data historian. PLS has been used for
+this purpose since at least `Mejdell and Skogestad (1991) <https://doi.org/10.1021/ie00060a007>`_, who
+estimated distillation compositions from temperatures. `Kresta, Marlin and MacGregor (1994)
+<https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`_
+describe how to build such models.
 The next subsection outlines what these sensors are and how they are built; the rest of this
 section is a worked example: predicting the Kappa number on a continuous Kamyr pulp digester,
 where the Kappa number is reported less often, and with more delay, than the process tags
@@ -29,16 +31,16 @@ soft sensors.
 
 Consider a distillation column where various automatic measurements are used to predict the
 vapour pressure. The actual vapour pressure is a lab measurement, usually taken 3 or 4 times per
-week, and takes several hours to complete. The soft sensor can predict the lab value from the
-real-time process measurements with sufficient accuracy. This is a common soft sensor on
-distillation columns. The lab values are used to build (train) the software sensor and to update
-in periodically.
+week, and the result is reported several hours after the sample is drawn. The soft sensor can
+predict the lab value from the real-time process measurements with sufficient accuracy. This is a
+common soft sensor on distillation columns. The lab values are used to build (train) the software
+sensor and to update it periodically.
 
 Other interesting examples use camera images to predict hard-to-measure values. In the paper by
 `Honglu Yu, John MacGregor, Gabe Haarsma and Wilfred Bourg
 <https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-industrial-snack-food-processes>`_
 (*Ind. Eng. Chem. Res.*, **42**, 3036–3044, 2003), the authors describe how machine vision is
-used to predict, in real-time, the seasoning of various snack-food products. This sensors uses
+used to predict, in real-time, the seasoning of various snack-food products. This sensor uses
 the colour information of the snacks to infer the amount of seasoning dispensed onto them. The
 dispenser is controlled via a feedback loop to ensure the seasoning is at target.
 
@@ -52,8 +54,9 @@ for consistency with the model before a prediction is made. Contribution plots a
 diagnose unusual observations.
 
 It is an indication that the predictive models need to be updated if the SPE and/or |T2| values
-are consistently above the limits. This is a real advantage over using an MLR-based model, which
-has no such consistency checks.
+are consistently above the limits. An MLR-based model has one such check, the :ref:`leverage
+<LS_leverage>` of the new observation. Leverage puts an unusual but consistent observation and a
+broken correlation in the same number, where a PLS model shows them separately, as |T2| and SPE.
 
 .. _APPS_soft_sensors_monitoring_recap:
 
@@ -69,20 +72,20 @@ that follow an alarm are infrequent, manual, and made only when a special cause 
 identified.
 
 This procedure has a practical requirement: the variable being charted must be available in
-real-time. A temperature, a flow rate, a pressure or an on-line composition analyser update every
-few seconds and present no difficulty. The case that does not fit is the lab measurement: a final
-quality property that is sampled at intervals of an hour or more, and -- depending on whether the
-mill has an on-line analyser or a wet-chemistry titration in a busy lab -- reported with a
-turnaround of anywhere from a minute to a couple of hours. Even when the chemistry itself is
-fast, the sampling interval is enough to leave a chart that updates only a few times per shift,
-which is too sparse to react to disturbances before the off-spec material has moved downstream.
+real-time. A temperature, a flow rate or a pressure updates every few seconds and presents no
+difficulty. An on-line composition analyser is slower; a chromatograph, for example, reports once
+in every analysis cycle of several minutes. The case that fits least is the lab measurement: a final
+quality property that is sampled at intervals of an hour or more, and reported one or more hours
+after that. Such a chart is always behind the process, and the off-specification material may
+have moved downstream before a disturbance shows on it.
 
 A soft sensor solves this problem by inferring the lab value in real-time from the process tags
 that are available at that moment. The model is built on historical data where both the process
 tags and the lab values were collected; once it has been validated the prediction is used in
 place of the lab value on the monitoring chart, on the on-line trend, or in a feedback loop. The
-phase 1 and phase 2 requirements still apply: the model is fit on a representative stretch of
-data, then tested on data it has not seen before it is deployed. For a step-by-step procedure
+two phases still apply: the model is fitted on a representative stretch of historical data and
+tested on data it has not seen (both are part of phase 1) before it is used on-line (phase 2). For a
+step-by-step procedure
 that covers the engineering choices along the way, see `Lin, Recke, Knudsen and Jørgensen (2007)
 <https://literature.learnche.org/item/107/a-systematic-approach-for-soft-sensor-development>`_.
 
@@ -101,10 +104,10 @@ The Kappa number is conventionally a wet-chemistry lab measurement defined by th
 titration method, which is itself about 30 minutes of bench work; once sampling, transport,
 sample preparation, lab queueing and reporting are added, the practical turnaround on a busy
 mill is typically one to two hours, and the sampling frequency is usually no faster than that.
-Modern installations also offer on-line NIR analysers that can return a Kappa-equivalent value
-in under a minute, calibrated against ISO 302, but these are still far from universal; on mills
-that do not have one the fastest information about the digester is the existing process
-historian, which is what a soft sensor lets us turn into a real-time Kappa estimate. `Dayal,
+Many mills also have an on-line Kappa analyser, an optical instrument that samples the pulp
+automatically and is calibrated against the laboratory method. Where there is none, the fastest
+information about the digester is the existing process historian, which is what a soft sensor
+lets us turn into a real-time Kappa estimate. `Dayal,
 MacGregor, Taylor, Kildaw and Marcikic (1994)
 <https://literature.learnche.org/item/124/application-of-feedforward-neural-networks-and-partial-least-squares-regression-to-modelling-kappa-number-in-a-continuous-kamyr-digester>`_
 demonstrated PLS and neural networks side by side on exactly this problem and on the same data
@@ -119,16 +122,16 @@ drop them, leaving 19 process tags in :math:`\mathbf{X}`.
 
 Several of the tags have already been pre-aligned in time: a column name that ends in a digit
 indicates how many hours that tag has been shifted to line up with the Kappa number it eventually
-produces. For example, ``ChipLevel4`` is the chip level lagged 4 hours, ``BlackFlow-2`` is the
+produces. Going by their names, ``ChipLevel4`` is the chip level lagged 4 hours, ``BlackFlow-2`` is the
 black-liquor flow lagged 2 hours, ``SteamHeatF-3`` is the steam-heater flow lagged 3 hours. The
-unlagged tags (``ChipRate``, ``BF-CMratio``, ``BlowFlow``, ``UCZAA``, ``WeakLiquorF``,
-``WeakWashF``) measure quantities that affect the pulp downstream of the digester or that change
-slowly enough that the lag is negligible. The residence-time estimates were provided by the mill
-along with the data.
+data set does not say why the other six tags (``ChipRate``, ``BF-CMratio``, ``BlowFlow``, ``UCZAA``,
+``WeakLiquorF``, ``WeakWashF``) have no lag.
 
-We load the file, drop the timestamp and the two mostly-missing columns, and median-impute the
-remaining gaps. The same ``digester`` dataframe is reused throughout this section, so the
-plotting and modelling blocks below can be pasted in order to reproduce every figure:
+We load the file, and drop the timestamp and the two mostly-missing columns. The first 70% of the
+rows are for training, and the last 30% for testing. The remaining gaps are filled with the median
+of the *training* rows, because a sensor in use does not know the median of the future. The same
+``digester`` dataframe is reused throughout this section, so the plotting and modelling blocks
+below can be pasted in order to reproduce every figure:
 
 .. code-block:: python
 
@@ -141,7 +144,10 @@ plotting and modelling blocks below can be pasted in order to reproduce every fi
 	digester = pd.read_csv("https://openmv.net/file/kamyr-digester.csv")
 	digester.columns = [c.strip() for c in digester.columns]
 	digester = digester.drop(columns=["Observation", "AAWhiteSt-4", "SulphidityL-4"])
-	digester = digester.fillna(digester.median(numeric_only=True))
+	n_train = int(round(0.70 * len(digester)))
+	digester = digester.fillna(digester.iloc[:n_train].median())
+	print(f"{n_train} rows for training, {len(digester) - n_train} for testing")
+	# 211 rows for training, 90 for testing
 
 	sample = np.arange(len(digester))
 	fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.05)
@@ -198,12 +204,11 @@ each latent variable is added:
 .. code-block:: python
 
 	print(model.r2_cumulative_.round(3).to_list())
-	# [0.35, 0.503]
+	# [0.351, 0.505]
 
 The first component picks up 35% of the Kappa variability, and the second adds another 15%, for a
-cumulative 50%. This is not a high-:math:`R^2_Y` model in absolute terms, but for a soft sensor
-on a continuous process it is enough to be useful, as we will see when we evaluate it on held-out
-data below.
+cumulative of about 50%. We use two components to keep the example simple; choose their number for a real
+sensor by :ref:`cross-validation <LVM_number_of_components>` on the training rows.
 
 The regression coefficients show which tags drive the model:
 
@@ -227,25 +232,23 @@ The regression coefficients show which tags drive the model:
 	directly comparable. ``BF-CMratio``, ``ChipLevel4``, ``SteamHeatF-3``, ``ChipRate``,
 	``SteamFlow-4`` and ``WhiteFlow-4`` carry most of the relationship to ``Y-Kappa``.
 
-The signs match what is known about the chemistry of the cook. A higher ``SteamHeatF-3``,
+Some of the signs match what is known about the chemistry of the cook. A higher ``SteamHeatF-3``,
 ``SteamFlow-4`` or ``WhiteFlow-4`` puts more heat or active alkali into the digester, increases
-the rate of delignification, and pulls the Kappa number down -- their coefficients are negative.
-A higher ``ChipRate`` or ``ChipLevel4`` moves more wood through the digester for the same heat
-and alkali, leaves more residual lignin, and pushes the Kappa number up. The coefficients are a
-correlation, not a causation, but they agree with what a process engineer would predict from
-first principles.
+the rate of delignification, and pulls the Kappa number down: their coefficients are negative.
+A higher ``ChipRate`` moves more wood through the digester for the same heat and alkali, leaves
+more residual lignin, and pushes the Kappa number up. Other coefficients, such as those of
+``BF-CMratio``, the largest, and ``ChipLevel4``, have no such simple explanation. They may reflect
+how the mill is operated: the coefficients are a correlation, not a causation.
 
 The cumulative :math:`R^2_Y` reports the fit on the data we trained on. To know whether the model
 will be useful as a live soft sensor we have to evaluate it on data it has never seen. We split
-the 301 rows in time order: the first 70% (211 rows) for training, the last 30% (90 rows) as a
-held-out test set, and we report the root-mean-square error of prediction (RMSEP) on the test
-set:
+the 301 rows in time order, as above: the first 211 rows for training and the last 90 as a held-out
+test set. We report the root-mean-square error of prediction (RMSEP) on the test set:
 
 .. code-block:: python
 
-	def evaluate_split(df, x_cols, y_col, frac=0.70):
-		n_train = int(round(frac * len(df)))
-		train, test = df.iloc[:n_train], df.iloc[n_train:]
+	def evaluate_split(df, x_cols, y_col):
+		train, test = df.iloc[:n_train].dropna(), df.iloc[n_train:]
 		sx = MCUVScaler().fit(train[x_cols])
 		sy = MCUVScaler().fit(train[[y_col]])
 		m = PLS(n_components=2, scale=False).fit(sx.transform(train[x_cols]),
@@ -261,6 +264,7 @@ set:
 	x_cols = list(X.columns)
 	rmsep_base, y_obs_base, y_hat_base = evaluate_split(digester, x_cols, "Y-Kappa")
 	print(f"RMSEP (process tags only): {rmsep_base:.2f} Kappa units")
+	# RMSEP (process tags only): 1.96 Kappa units
 
 The same predicted-vs-observed scatter is reused below for the lag-augmented model, so we
 define it once as a helper:
@@ -292,38 +296,65 @@ define it once as a helper:
 	Predicted *vs* observed Kappa number on the held-out test set, using only the 19 process tags.
 	The RMSEP is 1.96 Kappa units.
 
-The held-out RMSEP is 1.96 Kappa units, on a Kappa number that varies between 12 and 28 in this
-dataset (standard deviation about 3 units). A soft sensor that is within 2 Kappa of the lab value
-is already useful, and a common refinement makes it a fair bit better: include the previous Kappa
-value as another predictor. Each time the lab returns a value we keep it as a one-step memory and
-feed it back into :math:`\mathbf{X}` until the next lab value arrives. We add a column
-``Kappa_lag1`` to the data, drop the first row (which has no previous Kappa), and re-fit:
+Is an RMSEP of 1.96 good? The number means little until it stands beside what you would use without
+the model. One alternative is the average of the training rows. Another is the most recent lab
+value, and how good that is depends on how old it is. We compare the alternatives for a lab value
+that is one hour old, and for one that is two hours old:
 
 .. code-block:: python
 
-	df_lag = digester.copy()
-	df_lag["Kappa_lag1"] = df_lag["Y-Kappa"].shift(1)
-	df_lag = df_lag.dropna(subset=["Kappa_lag1"]).reset_index(drop=True)
+	def rmse(y_hat):
+		return float(np.sqrt(np.mean((digester["Y-Kappa"].iloc[n_train:] - y_hat) ** 2)))
 
-	rmsep_lag, y_obs_lag, y_hat_lag = evaluate_split(df_lag, x_cols + ["Kappa_lag1"],
-	                                                 "Y-Kappa")
-	print(f"RMSEP (with one-step Kappa lag): {rmsep_lag:.2f} Kappa units")
+	average = digester["Y-Kappa"].iloc[:n_train].mean()
+	print(f"average of the training rows: {rmse(average):.2f}")
+	# average of the training rows: 2.30
 
-	plot_obs_pred(y_obs_lag, y_hat_lag,
-	              "Soft sensor predictions: process tags + 1-step Kappa lag")
+	for hours in (1, 2):
+		lagged = digester.copy()
+		lagged["last_lab"] = lagged["Y-Kappa"].shift(hours)
+		tags_and_lab, _, y_hat = evaluate_split(lagged, x_cols + ["last_lab"], "Y-Kappa")
+		if hours == 1:
+			y_hat_lag = y_hat
+		rows = lagged.iloc[:n_train].dropna()
+		slope, intercept = np.polyfit(rows["last_lab"], rows["Y-Kappa"], 1)
+		last_lab = lagged["last_lab"].iloc[n_train:]
+		print(f"lab value of {hours} h ago: repeated {rmse(last_lab):.2f}, regression on it "
+		      f"{rmse(intercept + slope * last_lab):.2f}, with the tags {tags_and_lab:.2f}")
+	# lab value of 1 h ago: repeated 1.87, regression on it 1.72, with the tags 1.72
+	# lab value of 2 h ago: repeated 2.26, regression on it 1.98, with the tags 1.95
 
-.. figure:: ../figures/monitoring/Kappa-soft-sensor-obs-pred-lagged.png
-	:alt: Predicted vs observed Kappa with one-step Kappa lag in X.
-	:width: 600px
-	:scale: 80
-	:align: center
+.. list-table:: RMSEP of the Kappa number on the 90 test rows, by what is available at the time of prediction.
+	:header-rows: 1
+	:widths: 46 27 27
 
-	Adding the previous Kappa value as a twentieth predictor reduces the RMSEP from 1.96 to 1.73
-	Kappa units, an improvement of about 12% on the same underlying data.
+	* - Predicted from
+	  - Lab value is 1 hour old
+	  - Lab value is 2 hours old
+	* - The average of the training rows
+	  - 2.30
+	  - 2.30
+	* - The last lab value, repeated
+	  - 1.87
+	  - 2.26
+	* - A regression on the last lab value
+	  - 1.72
+	  - 1.98
+	* - The process tags (the soft sensor)
+	  - 1.96
+	  - 1.96
+	* - The process tags and the last lab value
+	  - 1.72
+	  - 1.95
 
-The scatter plots tell us how close the predictions are on average, but they hide *where* the
-soft sensor disagrees with the lab. Plotting the two test-set predictions and the lab value
-against time shows both stories on one figure:
+The delay of the lab decides what the soft sensor is worth here. The Kappa number is strongly
+related to its value one hour earlier. If the lab reports within the hour, a straight line through the
+last value predicts better than the 19 process tags, and adding the tags to it does not help. With the
+one to two hours that a lab usually needs, that advantage is gone: the process tags do as well as
+the last lab value, and they are available immediately, also when no sample was taken.
+
+The table gives the error on average, and hides *where* the soft sensor disagrees with the lab.
+Plotting the predictions against time shows that as well:
 
 .. code-block:: python
 
@@ -334,9 +365,9 @@ against time shows both stories on one figure:
 	fig.add_trace(go.Scatter(x=sample, y=y_hat_base, mode="lines+markers",
 		line=dict(color="#1f77b4", dash="dash"), marker=dict(symbol="circle", size=6),
 		name="Soft sensor: process tags only"))
-	fig.add_trace(go.Scatter(x=sample[-len(y_hat_lag):], y=y_hat_lag, mode="lines+markers",
+	fig.add_trace(go.Scatter(x=sample, y=y_hat_lag, mode="lines+markers",
 		line=dict(color="#d62728", dash="dot"), marker=dict(symbol="square", size=6),
-		name="Soft sensor: process tags + Kappa lag"))
+		name="Process tags + lab value of 1 hour ago"))
 	fig.update_layout(xaxis_title="Test sample index (1 hour spacing)",
 		yaxis_title="Kappa number", height=440)
 	fig.show()
@@ -349,9 +380,10 @@ against time shows both stories on one figure:
 
 	Held-out test predictions over time. The actual lab Kappa is the solid black line; the
 	process-tags-only prediction is the blue dashed line with round markers; the lag-augmented
-	prediction is the red dotted line with square markers. Both soft sensors track the slow
-	upward drift in the second half, but the lag-augmented model stays closer to the lab values
-	on sample-to-sample swings, which is what drives the RMSEP down from 1.96 to 1.73.
+	prediction, which uses the lab value of one hour ago, is the red dotted line with square
+	markers. Both follow the large changes of the first 30 hours, and after hour 70 both predict
+	too high for several hours at a time. The lag-augmented prediction stays closer to the lab
+	value, through the lab value itself.
 
 .. note::
 
@@ -362,21 +394,21 @@ against time shows both stories on one figure:
 This soft sensor can now be deployed in the same way as any other monitoring artefact: the model
 is fit on a representative stretch of historical operation, tested on a held-out tail, and once
 the RMSEP is small enough compared to the Kappa specification limits, the prediction is wired
-into the same chart that would have been used for the lab value. The chart now updates every hour
-rather than once per shift. `Tzovla and Mehta (2002)
+into the same chart that would have been used for the lab value. The chart now shows an estimate as
+soon as the process tags are read, before the lab value of the same pulp is reported. `Tzovla and
+Mehta (2002)
 <https://literature.learnche.org/item/103/creating-intelligence-automating-the-approach-to-development-and-online-operation-of-soft-sensors>`_
 describe how this build-test-deploy loop can be automated for soft sensors inside commercial
 control systems.
 
-Two refinements are worth noting. First, the relationship between :math:`\mathbf{X}` and the
-Kappa number changes over time, with chip species, mill upsets and seasonal raw-material
-variation. A soft sensor that is never re-fit will gradually lose accuracy. The standard practice
-is to re-fit the model on a rolling window of the most recent lab values; `Kadlec, Grbić and
-Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-sensors>`_
-review the variations on this adaptation theme. Second, the Kappa number is autocorrelated in
-time: we exploited this with a single one-step lag of :math:`y` above, but adding lags of two or
-three hours, and lags on the most influential :math:`x` variables, typically reduces the
-prediction error further.
+The relationship between :math:`\mathbf{X}` and the Kappa number changes over time, with chip
+species, mill upsets and seasonal raw-material variation. A soft sensor that is never updated will
+gradually lose accuracy. A simple and widely used remedy is a *bias update*: each new lab value
+corrects an offset that is added to the prediction. When the relationship itself changes, the model
+is re-fitted on a moving window or updated recursively; `Kadlec, Grbić and Gabrys (2011)
+<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-sensors>`_
+review these. The section on :ref:`an adaptive soft sensor <APPS_adaptive_soft_sensor>` compares a bias
+update with a recursive model on plant data.
 
 Further reading
 ~~~~~~~~~~~~~~~~
@@ -393,8 +425,8 @@ Further reading
 
 * Hector M. Budman, Chris Webb, Tyler R. Holcomb and Manfred Morari,
   "`Robust inferential control for a packed-bed reactor <https://literature.learnche.org/item/22/robust-inferential-control-for-a-packed-bed-reactor>`_",
-  *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, 1992. An early industrial
-  application of inferential control, on a packed-bed reactor rather than a digester.
+  *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, 1992. An early experimental
+  study of inferential control, with a PLS estimator, on a laboratory reactor.
 
 * Steven D. Roney,
   `Development of inferential sensors for chemical processes using partial least squares <https://literature.learnche.org/item/143/development-of-inferential-sensors-for-chemical-processes-using-partial-least-squares>`_,

@@ -29,6 +29,8 @@ Can we quantify how much *influence* these *discrepancies* have on the model; an
 
 		\text{Leverage} \times \text{Discrepancy}  = \text{Influence on the model}
 
+.. _LS_leverage:
+
 Leverage
 ~~~~~~~~~~~~~~
 
