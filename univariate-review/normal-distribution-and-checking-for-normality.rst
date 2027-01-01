@@ -68,7 +68,9 @@ The assumption of :index:`independence` is widely used in statistical work and i
 
 .. note:: Two observations are independent when knowing the value of one tells us nothing about the value of the other. Taking the samples *at random* from the population is the usual way to make this true.
 
-We frequently violate this assumption of independence in engineering applications. Think about these examples for a while:
+We frequently violate this assumption of independence in engineering applications. Think about these
+examples for a while. They are adapted from Henrik Dahl, "`Teaching Independence
+<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`_", *Teaching Statistics*, **16** (2), 34-37, 1994.
 
 -	A questionnaire is given to a group of people. What happens if they discuss the questionnaire in sub-groups prior to handing it in?
 

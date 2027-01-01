@@ -1,0 +1,76 @@
+{
+ "univariate-review/some-terminology.rst 4f90e3a6e64e": {
+  "starts": "# A vector of 50 normally distributed",
+  "output": [
+   "<differs from run to run>"
+  ]
+ },
+ "univariate-review/some-terminology.rst c0c3ae5c07de": {
+  "starts": "# A vector of 50 normally distributed",
+  "output": [
+   "<differs from run to run>",
+   "<differs from run to run>",
+   "<differs from run to run>"
+  ]
+ },
+ "univariate-review/some-terminology.rst 2f59d00f8be2": {
+  "starts": "# A vector of 500 normally distributed",
+  "output": [
+   "<differs from run to run>",
+   "<differs from run to run>",
+   "<differs from run to run>",
+   "<differs from run to run>"
+  ]
+ },
+ "univariate-review/uniform-distribution.rst 958cd3b631b6": {
+  "starts": "import numpy as np",
+  "output": [
+   "<differs from run to run>",
+   "<differs from run to run>",
+   "<differs from run to run>"
+  ]
+ },
+ "univariate-review/t-distribution.rst a2e6ad746200": {
+  "starts": "import numpy as np",
+  "output": [
+   "The 95% confidence interval is:"
+  ]
+ },
+ "univariate-review/confidence-intervals.rst 3209ad9edb09": {
+  "starts": "import numpy as np",
+  "output": [
+   "The 90% confidence interval is:"
+  ]
+ },
+ "univariate-review/univariate-exercises.rst 90920c01fcab": {
+  "starts": "# Sodium content, mg per 15 mL serving, for 13 soy sauces.",
+  "output": [
+   "mean = 813.1",
+   "median = 890",
+   "sd = 202.1",
+   "MAD = 192.7",
+   "IQR = 240",
+   "mean = 7845",
+   "median = 910",
+   "sd = 25268",
+   "MAD = 222.4"
+  ]
+ },
+ "univariate-review/univariate-exercises.rst 9b04c4d7d987": {
+  "starts": "# Properties of a powder: plot each variable in sequence order and",
+  "output": [
+   "size1 ['X54272']",
+   "size2 []",
+   "size3 ['X12558', 'X24055', 'X54272']",
+   "density1 []",
+   "density2 ['X12558']",
+   "density3 ['X54272']"
+  ]
+ },
+ "univariate-review/univariate-exercises.rst 6ae8ac82e3ff": {
+  "starts": "# Do the daily website visits follow a normal distribution?",
+  "output": [
+   "P(10 < visits < 30) = 0.753"
+  ]
+ }
+}

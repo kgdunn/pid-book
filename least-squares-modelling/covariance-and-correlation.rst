@@ -576,7 +576,7 @@ is the fastest way to develop a calibrated visual sense of what a correlation co
 means.
 
 
-.. TODO See article by Brillinger: John Tukey and the correlation coefficient (included as a PDF in the repo)
+.. TODO See article by Brillinger: John Tukey and the correlation coefficient, https://www.stat.berkeley.edu/~brill/Papers/jwtint4.pdf
 
 Some definitions
 ================

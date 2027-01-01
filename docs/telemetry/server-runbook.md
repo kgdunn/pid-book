@@ -350,10 +350,8 @@ cat >/etc/cron.d/pid-book-stats <<'EOF'
 # error silently freeze sparklines.json for ~10 days.)
 #
 # check-stats-fresh.sh runs last. Its stdout (the OK line) goes to the
-# log; its stderr (MISSING / STALE) is deliberately NOT redirected, so a
-# cron MAILTO mails the alert. Set MAILTO at the top of the file to
-# receive it.
-MAILTO=Kevin.Dunn@learnche.org
+# log; its stderr (MISSING / STALE) is deliberately NOT redirected, so
+# cron would mail it if the server could send mail.
 17 4 * * *  root  { /usr/local/bin/run-goaccess.sh; /usr/local/bin/build-sparklines.py; } >> /var/log/pid-book-stats.log 2>&1; /usr/local/bin/check-stats-fresh.sh >> /var/log/pid-book-stats.log
 EOF
 chmod 644 /etc/cron.d/pid-book-stats
@@ -362,6 +360,11 @@ chmod 644 /etc/cron.d/pid-book-stats
 `04:17 UTC` was chosen to avoid the top-of-the-hour cron jam and to
 fall during low-traffic hours (Hetzner is in Germany, so this is the
 European pre-dawn).
+
+There is no `MAILTO` line, because no mail server is set up on the
+server: a mail from cron would not arrive. Stale or missing data is
+reported by GitHub instead, which emails a failed run of the daily
+`stats-health` workflow (see [`operations.md`](operations.md)).
 
 **Log path is configured once.** Both `build-sparklines.py` and
 `run-goaccess.sh` read the `logs =` line from
@@ -607,10 +610,9 @@ If the output looks empty:
 ls -lh /var/www/learnche.org/_stats/index.html
 ```
 
-### Inspect the cron mail
+### Inspect the last runs
 
-If `MAILTO` is set in `/etc/crontab`, errors arrive by email. To see
-recent runs without mail:
+Cron sends no mail on this server, so look in the log:
 
 ```sh
 tail -200 /var/log/pid-book-stats.log
