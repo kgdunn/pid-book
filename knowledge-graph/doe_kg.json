@@ -4967,7 +4967,7 @@
    "source": "cost",
    "type": "CANNOT_SHOW",
    "target": "interaction",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:334",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:330",
    "also": [
     "reviewed_text_2"
    ]
@@ -4993,7 +4993,7 @@
    "source": "factorial_efficiency",
    "type": "CONTRASTS_WITH",
    "target": "cost",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:318",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:314",
    "also": []
   },
   {
@@ -5009,7 +5009,7 @@
    "source": "full_factorial",
    "type": "HAS_PROPERTY",
    "target": "factorial_efficiency",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:336",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:332",
    "also": []
   },
   {
@@ -5214,7 +5214,7 @@
    "source": "center_point",
    "type": "KEEPS",
    "target": "orthogonality",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:271",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:267",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -5247,14 +5247,14 @@
    "source": "se_significance",
    "type": "USES",
    "target": "confidence_interval",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
    "also": []
   },
   {
    "source": "se_significance",
    "type": "USES",
    "target": "t_distribution",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:273",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:269",
    "also": []
   },
   {
@@ -5282,14 +5282,14 @@
    "source": "refit",
    "type": "CAUSES",
    "target": "degrees_of_freedom",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:285",
    "also": []
   },
   {
    "source": "refit",
    "type": "PRECEDES",
    "target": "residual_analysis",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:285",
    "also": []
   },
   {
@@ -7920,7 +7920,7 @@
    "source": "standard_error",
    "type": "REQUIRES",
    "target": "noise_standard_deviation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:224",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220",
    "also": []
   },
   {
@@ -8018,7 +8018,7 @@
    "source": "coefficient",
    "type": "HAS_PROPERTY",
    "target": "standard_error",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:226",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:222",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -8173,7 +8173,7 @@
    "source": "residual_analysis",
    "type": "INDICATES",
    "target": "response_transformation",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:293",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:289",
    "also": [
     "reviewed_text_2"
    ]
@@ -8182,7 +8182,7 @@
    "source": "response_transformation",
    "type": "APPLIES_TO",
    "target": "response",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:296",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:292",
    "also": [
     "reviewed_text_1",
     "reviewed_text_2"
@@ -8410,7 +8410,7 @@
    "source": "factor",
    "type": "MAY_HAVE",
    "target": "dispersion_effect",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:212",
    "also": [
     "reviewed_text_2"
    ]
@@ -8419,7 +8419,7 @@
    "source": "dispersion_effect",
    "type": "USES",
    "target": "replicate",
-   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:216",
+   "evidence": "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:212",
    "also": []
   },
   {
