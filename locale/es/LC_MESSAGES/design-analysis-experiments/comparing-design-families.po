@@ -465,8 +465,8 @@ msgid ""
 " the cube, where neither the sample nor the vertices land."
 msgstr ""
 "Las dos filas de varianza máxima son máximos sobre todo el cubo, buscados como en la "
-":ref:`comparación recurrente <DOE-worst-case-search>`: en tres de estos diseños el máximo está en "
-"el interior de una cara del cubo, donde no caen ni la muestra ni los vértices."
+":ref:`comparación desarrollada paso a paso <DOE-worst-case-search>`: en tres de estos diseños el "
+"máximo está en el interior de una cara del cubo, donde no caen ni la muestra ni los vértices."
 
 #: design-analysis-experiments/comparing-design-families.rst
 msgid ""
