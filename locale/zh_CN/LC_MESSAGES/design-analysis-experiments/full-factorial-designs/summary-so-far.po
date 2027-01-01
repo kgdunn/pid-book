@@ -1,0 +1,98 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Summary so far"
+msgstr "到目前为止的小结"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"The factorial experimental design is intentionally constructed so that each factor is independent "
+"of the others. There are :math:`2^k` experiments for :math:`k` factors."
+msgstr "析因实验设计是有意这样构造的，使每个因子都独立于其他因子。\\ :math:`k` 个因子共有 :math:`2^k` 次实验。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"This implies the :math:`\\mathbf{X}^T\\mathbf{X}` matrix is easily constructed (a diagonal matrix,"
+" with a value of :math:`2^k` for each diagonal entry)."
+msgstr "这意味着 :math:`\\mathbf{X}^T\\mathbf{X}` 矩阵很容易构造（它是一个对角矩阵，每个对角元素的值都是 :math:`2^k`\\ ）。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For a given number of runs, and with every factor kept between its low and high level, these "
+"coefficients have the lowest variance possible: :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`."
+msgstr "在给定的实验次数下，并且每个因子都保持在其低水平与高水平之间时，这些系数具有可能达到的最小方差：\\ :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the"
+" value of the coefficient is unrelated to the other values."
+msgstr "模型中各斜率系数的估计值互不相关。也就是说，可以确信一个系数的值与其他系数的值无关。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"However, we still need to take the usual care in *interpreting* the coefficients. The usual "
+"precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect"
+" of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant."
+" That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is "
+"significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`."
+msgstr ""
+"不过，在\\ **解释**\\ 这些系数时，仍然需要像平常一样谨慎。以下面的例子来说，通常要注意的是：温度系数 :math:`b_T` 是在所有其他变量保持不变的情况下，编码温度 "
+":math:`x_T` 改变一个单位所产生的效应。如果 :math:`T` 与 :math:`S` 之间的交互作用 :math:`b_{TS}` 是显著的，这就无法做到：在改变 "
+":math:`x_T` 的同时，不可能让 :math:`TS` 项保持不变。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+msgstr "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"*We cannot interpret the main effects separately from the interaction effects* when we have "
+"significant interaction terms in the model.  Also, if you conclude the interaction term is "
+"significant, then you must also include all main factors that make up that interaction term in the"
+" model."
+msgstr "当模型中有显著的交互作用项时，\\ **不能脱离交互作用效应而单独解释主效应**\\ 。此外，如果您断定某个交互作用项是显著的，那么构成该交互作用项的所有主因子也必须纳入模型。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page"
+" 185."
+msgstr "另一个带有解释的例子，请参阅 Box、Hunter 和 Hunter（第 2 版）第 185 页。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"Factorial designs use the collected data much more efficiently than one-at-a-time experimentation."
+" As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, for two factors, the"
+" four runs of a factorial give each main effect with half the variance that the three runs of a "
+"COST approach give, and they give the interaction as well. The COST approach needs six runs, each "
+"of its three conditions run twice, to match that variance."
+msgstr ""
+"与一次只改变一个变量的实验相比，析因设计对所收集数据的利用要高效得多。如 :ref:`前一节 <DOE-COST-vs-factorial-efficiency>` "
+"所示，对于两个因子，析因设计的四次实验给出的每个主效应，其方差是 COST 方法三次实验所给出方差的一半，而且还能给出交互作用。COST 方法需要六次实验，即三个条件各做两次，才能达到同样的方差。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"A small or zero main effect from an :math:`x` variable that is also in no important interaction "
+"implies the :math:`y` response variable is insensitive to that :math:`x`, over the range that was "
+"studied. This is desirable in some situations. It means we can adjust that :math:`x` without "
+"affecting :math:`y`, sometimes stated as \"the :math:`y` is robust to changes in :math:`x`\"."
+msgstr ""
+"如果某个 :math:`x` 变量的主效应很小或为零，并且它也不参与任何重要的交互作用，就意味着在所研究的范围内，响应变量 :math:`y` 对该 :math:`x` "
+"不敏感。在某些情况下，这正是我们所希望的。它意味着可以调整该 :math:`x` 而不影响 :math:`y`\\ ，有时也说成“:math:`y` 对 :math:`x` 的变化是稳健的”。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Example: analysis of systems with 4 factors"
+msgstr "示例：4 个因子的系统的分析"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"In the prior sections you have seen how to analyze experiments with 2 factors and 3 factors. The "
+"logic to analyze systems with 4 or more factors proceeds in exactly the same way. The video here "
+"shows how to go about this."
+msgstr "在前面几节中，您已经看到如何分析含 2 个因子和 3 个因子的实验。分析含 4 个或更多因子的系统，其思路完全相同。这里的视频展示了具体做法。"

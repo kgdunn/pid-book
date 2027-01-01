@@ -1,0 +1,104 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Summary so far"
+msgstr "ここまでのまとめ"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"The factorial experimental design is intentionally constructed so that each factor is independent "
+"of the others. There are :math:`2^k` experiments for :math:`k` factors."
+msgstr "要因計画は、各因子がほかの因子から独立になるように意図して作られています。\\ :math:`k` 個の因子に対して、実験は :math:`2^k` 回です。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"This implies the :math:`\\mathbf{X}^T\\mathbf{X}` matrix is easily constructed (a diagonal matrix,"
+" with a value of :math:`2^k` for each diagonal entry)."
+msgstr "そのため、行列 :math:`\\mathbf{X}^T\\mathbf{X}` は簡単に作ることができます（対角行列で、対角要素の値はすべて :math:`2^k` です）。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For a given number of runs, and with every factor kept between its low and high level, these "
+"coefficients have the lowest variance possible: :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`."
+msgstr ""
+"実験回数が決まっていて、どの因子も低水準と高水準の間に保つ場合、これらの係数の分散は、とりうる最小の値になります。すなわち "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2` です。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the"
+" value of the coefficient is unrelated to the other values."
+msgstr "モデルの傾きの係数について、互いに相関のない推定値が得られます。つまり、ある係数の値はほかの係数の値と無関係であると確信できます。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"However, we still need to take the usual care in *interpreting* the coefficients. The usual "
+"precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect"
+" of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant."
+" That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is "
+"significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`."
+msgstr ""
+"ただし、係数を\\ **解釈する**\\ ときには、いつもどおりの注意が必要です。下の例でいえば、温度の係数 :math:`b_T` は、ほかの変数をすべて一定に保ったまま、コード化した温度 "
+":math:`x_T` を一単位だけ変えたときの効果です。\\ :math:`T` と :math:`S` の交互作用 :math:`b_{TS}` が有意な場合、これは不可能です。\\ "
+":math:`x_T` を変えながら :math:`TS` の項を一定に保つことはできないからです。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+msgstr "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"*We cannot interpret the main effects separately from the interaction effects* when we have "
+"significant interaction terms in the model.  Also, if you conclude the interaction term is "
+"significant, then you must also include all main factors that make up that interaction term in the"
+" model."
+msgstr ""
+"モデルに有意な交互作用項があるときは、\\ **主効果を交互作用効果と切り離して解釈することはできません**\\ "
+"。また、ある交互作用項が有意であると結論した場合は、その交互作用項を構成する主因子もすべてモデルに含めなければなりません。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page"
+" 185."
+msgstr "解釈を含む別の例については、Box、Hunter、Hunter の著書（第 2 版）の 185 ページを参照してください。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"Factorial designs use the collected data much more efficiently than one-at-a-time experimentation."
+" As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, for two factors, the"
+" four runs of a factorial give each main effect with half the variance that the three runs of a "
+"COST approach give, and they give the interaction as well. The COST approach needs six runs, each "
+"of its three conditions run twice, to match that variance."
+msgstr ""
+"要因計画は、一度に一つずつ変える実験よりも、集めたデータをはるかに効率よく利用します。\\ :ref:`前の節 <DOE-COST-vs-factorial-efficiency>` "
+"で示したように、二因子の場合、要因計画の四回の実験から得られる各主効果の分散は、COST の三回の実験から得られる場合の半分です。さらに、交互作用も得られます。COST "
+"で同じ分散にするには、三つの条件をそれぞれ二回ずつ、合計六回の実験が必要です。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"A small or zero main effect from an :math:`x` variable that is also in no important interaction "
+"implies the :math:`y` response variable is insensitive to that :math:`x`, over the range that was "
+"studied. This is desirable in some situations. It means we can adjust that :math:`x` without "
+"affecting :math:`y`, sometimes stated as \"the :math:`y` is robust to changes in :math:`x`\"."
+msgstr ""
+"ある変数 :math:`x` の主効果が小さいかゼロで、しかもその変数が重要な交互作用のどれにも含まれていない場合、調べた範囲では、応答変数 :math:`y` はその :math:`x` "
+"に対して鈍感であることになります。これが望ましい場合もあります。\\ :math:`y` に影響を与えずにその :math:`x` を調整できるからで、「\\ :math:`y` は "
+":math:`x` の変化に対して頑健である」と表現することもあります。"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Example: analysis of systems with 4 factors"
+msgstr "例：4 因子のシステムの解析"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"In the prior sections you have seen how to analyze experiments with 2 factors and 3 factors. The "
+"logic to analyze systems with 4 or more factors proceeds in exactly the same way. The video here "
+"shows how to go about this."
+msgstr "これまでの節では、2 因子と 3 因子の実験を解析する方法を見てきました。因子が 4 個以上のシステムも、まったく同じ考え方で解析できます。ここにある動画で、その進め方を説明します。"
