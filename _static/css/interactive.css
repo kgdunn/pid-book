@@ -75,22 +75,23 @@ html[data-theme="dark"] .pid-interactive {
 	margin-top: 0.6rem;
 }
 
-/* A tool that plays by itself (play.js): an invitation over the plot, and a button to pause or play. */
+/* A tool that plays by itself (play.js): an invitation that travels with the point, and a button to
+   pause or play. */
 .pid-tool__plot {
 	position: relative;
 }
 
 .pid-tool .pid-tool__invite {
 	position: absolute;
-	right: 14px;  /* the lower right of a plot, above its axis */
-	bottom: 44px;
-	width: 7.9rem;
-	padding: 0.2rem 0.5rem;
+	top: 0;
+	left: 0;
+	width: 5.2rem;
+	padding: 0.15rem 0.5rem;
 	border-radius: 0.25rem;
 	background: var(--fg);
 	color: var(--card);
 	font-size: 0.8rem;
-	line-height: 1.35;
+	line-height: 1.2;
 	pointer-events: none;
 }
 
@@ -132,6 +133,10 @@ html[data-theme="dark"] .pid-influence {
 }
 
 @container (min-width: 34rem) {
+	.pid-tool .pid-tool__invite {
+		width: 6.9rem;
+	}
+
 	.pid-influence {
 		grid-template-columns: 3fr 2fr;
 		align-items: start;

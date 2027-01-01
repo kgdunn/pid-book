@@ -69,7 +69,6 @@ const TOOLS = {
       return read();
     };
     const same = (got, want, what) => check(String(got) === String(want), `${what}: ${got}, not ${want}`);
-    same(await read(), ["0.038", "0.00", "0.00"], "at the start, the mean of the points");
     same(await press("A"), ["0.038", "+10.07", "0.39"], "model A");
     same(await press("C"), ["0.456", "+0.36", "0.06"], "model C");
     same(await press("B"), ["0.456", "−15.94", "9.24"], "model B");
@@ -88,9 +87,17 @@ const TOOLS = {
     check(dragged[0] === "0.456" && dragged[2] !== "9.24", `a finger's drag straight up gave ${dragged}`);
     check((await scrolled(page)) === before, "the page scrolled while a finger dragged the point");
 
-    await tool.locator(".pid-tool__play").click();  // a finger that takes the point takes over
-    await page.waitForFunction((t) => t.querySelector("output").textContent === "0.038" && t.querySelectorAll("output")[2].textContent === "0.00", await tool.elementHandle(), { timeout: 20000 });
-    await swipe(page, Array.from({ length: 6 }, (_, k) => ({ x: px(9.71), y: py(35.98) + 6 * k })));
+    // The invitation travels beside the point and never lies on it; a finger that takes the point takes over.
+    await tool.locator(".pid-tool__play").click();
+    for (const [model, x, y] of [["A", 9.71, 65.98], ["B", 25, 35.98], ["C", 25, 100.54]]) {
+      await page.waitForFunction((t) => t.getAttribute("aria-pressed") === "true", await tool.locator(`[data-model=${model}]`).elementHandle(), { timeout: 8000 });
+      await page.waitForTimeout(500);
+      const box = await tool.locator(".pid-tool__invite").boundingBox(), dx = Math.max(box.x - px(x), px(x) - box.x - box.width, 0);
+      const dy = Math.max(box.y - py(y), py(y) - box.y - box.height, 0), apart = Math.hypot(dx, dy);
+      check(apart > 8 && apart < 24, `at model ${model} the invitation is ${apart.toFixed(0)} px from the point`);
+      check(box.x >= at.x - 1 && box.x + box.width <= at.x + at.width + 1 && box.y >= at.y - 1, `at model ${model} the invitation leaves the plot`);
+    }
+    await swipe(page, Array.from({ length: 6 }, (_, k) => ({ x: px(25), y: py(100.54) + 6 * k })));
     check((await tool.locator(".pid-tool__play").getAttribute("aria-label")) === "Play", "a drag of the point does not stop the play");
 
     await press("C");
@@ -111,7 +118,7 @@ const jobs = pages.flatMap((path) => [
     check(!(await box.locator("img").first().isVisible()), `${name}: the static figure is still there`);
     const canvas = tool.locator("canvas").first();
     const button = tool.locator(".pid-tool__play"), playing = async () => (await button.getAttribute("aria-label")) === "Pause";
-    check((await playing()) && (await moves(page, tool, 8000)), `${name}: does not play by itself`);
+    check((await playing()) && (await moves(page, tool, 1000)), `${name}: does not play by itself at once`);
     const { x, y } = await canvas.boundingBox(), from = await scrolled(page);
     await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: x + 60, y: y + 130 - 10 * k })));
     check((await scrolled(page)) > from + 20, `${name}: a swipe over the plot does not scroll the page`);
@@ -119,7 +126,7 @@ const jobs = pages.flatMap((path) => [
     await canvas.tap({ position: { x: 60, y: 60 } });
     check(!(await playing()) && !(await moves(page, tool, 4000)), `${name}: goes on after a touch`);
     await button.click();
-    check((await playing()) && (await moves(page, tool, 8000)), `${name}: does not play again at its button`);
+    check((await playing()) && (await moves(page, tool, 1000)), `${name}: does not play again at once at its button`);
     await canvas.click({ position: { x: 60, y: 60 } });
     check(!(await playing()), `${name}: goes on after a click`);
     await button.click();

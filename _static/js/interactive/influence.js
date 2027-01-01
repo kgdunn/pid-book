@@ -5,7 +5,7 @@
 // fitted without the point, and influence the gap between the two lines.
 //
 // Until the reader takes over, the point goes round the four combinations of low and high leverage and
-// discrepancy by itself. It starts at the mean of the 25 points, where it has neither. Two of the four
+// discrepancy by itself. It sets off at the mean of the 25 points, where it has neither. Two of the four
 // legs change one thing only: up to A and up to C, x stays the same, and so does the leverage.
 
 import { autoplay } from "./play.js";
@@ -71,10 +71,10 @@ export default function (stage) {
     </div>`;
   const canvas = stage.querySelector("canvas"), buttons = [...stage.querySelectorAll("[data-model]")];
   const square = [...TOUR[0]];
-  let chosen = SQUARE, glide = 0, plot;
+  let chosen = SQUARE, glide = 0, plot, shown;
 
   function draw() {
-    const x = [...X, square[0]], y = [...Y, square[1]], m = calculate(x, y, chosen);
+    const x = [...X, square[0]], y = [...Y, square[1]], m = (shown = calculate(x, y, chosen));
     plot = frame(canvas, { ...RANGE, xTicks: [0, 5, 10, 15, 20, 25], yTicks: [0, 20, 40, 60, 80, 100], xLabel: "x", yLabel: "y" });
     const { c } = plot, css = getComputedStyle(canvas), [blue, orange, green] = ROWS.map(([key]) => css.getPropertyValue(`--${key}`).trim());
     const [low, high] = RANGE.x, at = [x[chosen], y[chosen]], foot = RANGE.y[0] + 3;
@@ -163,16 +163,20 @@ export default function (stage) {
     draw();
   });
 
-  let leg = { from: TOUR[0], next: 0, time: MOVE };  // it rests at the first place before it leaves
+  let leg = { from: TOUR[0], next: 1, time: 0 }, above = true;
+  const onwards = (next) => (leg = { from: [...square], next: next % TOUR.length, time: 0 });
   const play = autoplay(stage, {
     begin() {
       cancelAnimationFrame(glide);
-      if (chosen !== SQUARE || TOUR[leg.next].some((v, i) => v !== square[i])) leg = { ...leg, from: [...square], time: 0 };
+      onwards(leg.time < MOVE ? leg.next : leg.next + 1);  // it never begins with a rest
     },
     step(ms) {
       leg.time += ms;
-      if (leg.time > MOVE + HOLD) leg = { from: TOUR[leg.next], next: (leg.next + 1) % TOUR.length, time: 0 };
+      if (leg.time > MOVE + HOLD) onwards(leg.next + 1);
       between(leg.from, TOUR[leg.next], clamp(leg.time / MOVE, 0, 1));
+      const gap = square[1] - shown.without.at(square[0]);  // the orange line is on the other side
+      if (Math.abs(gap) > 6) above = gap > 0;
+      return { x: plot.px(square[0]), y: plot.py(square[1]), above };
     },
   });
   draw();
