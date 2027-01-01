@@ -1,7 +1,7 @@
 <div class="pid-sidebar-extra">
   <hr/>
   <p>
-    <a href="{{ pathto('', 1) }}PID.pdf?{{ release }}">
+    <a href="{{ pathto(pid_to_book, 1) }}PID.pdf?{{ release }}">
       <img style="width:28px; vertical-align:middle; margin-right:6px"
            src="{{ pathto('_static/media/512px-Document-pdf.svg.png', 1) }}"
            alt="PDF icon" />Download PDF of entire book
@@ -35,7 +35,7 @@
         style="float:right; font-variant-numeric:tabular-nums"></span>
     </p>
     <div id="pid-sparkline" style="width:100%; height:38px"
-         data-page="{{ pagename }}"></div>
+         data-page="{{ pid_folder }}{{ pagename }}"></div>
   </div>
   {% endif %}
   <hr/>

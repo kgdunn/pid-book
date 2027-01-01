@@ -1,0 +1,185 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Changing one single variable at a time (COST)"
+msgstr "한 번에 한 변수만 바꾸기(COST)"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"How do we go about running our experiments when there is more than one variable present that "
+"affects our outcome, :math:`y`?  In this section we describe **how not to do it**."
+msgstr "결과값 :math:`y`\\ 에 영향을 주는 변수가 둘 이상일 때 실험을 어떻게 진행해야 할까요? 이 절에서는 **하지 말아야 할 방법**\\ 을 설명합니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"You will certainly have seen the recommendation that we must **c**\\ hange **o**\\ ne **s**\\ "
+"ingle variable at a **t**\\ ime (COST):"
+msgstr ""
+"한 번에 한 변수만 바꿔야 한다는 권고를 틀림없이 본 적이 있을 것입니다(COST는 영어 *change one single variable at a time*\\ 의 "
+"약자입니다)."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Something goes wrong with a recipe: for example, the pancakes are not as fluffy as normal, or the "
+"muffins don't rise as much as they should. You are convinced it is the new brand of all-purpose "
+"flour you recently bought. You change only the flour the next time you make pancakes to check your"
+" hypothesis."
+msgstr ""
+"요리가 잘못되는 경우입니다. 예를 들어 팬케이크가 평소처럼 폭신하지 않거나 머핀이 제대로 부풀지 않습니다. 여러분은 최근에 산 새 브랜드의 밀가루 때문이라고 확신합니다. 그래서"
+" 다음번에 팬케이크를 만들 때 밀가루만 바꾸어 가설을 확인합니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"University labs are notorious for asking you to change one variable at a time. The reason is that "
+"these labs intend for you to learn what the effect of a single variable is on some other variable "
+"(e.g. change temperature in a distillation column to improve product purity). The labs teach you "
+"that this is good scientific procedure, and it does isolate the effect of one variable when "
+"nothing else changes. It does not show how the variables act together."
+msgstr ""
+"대학 실험 수업은 한 번에 한 변수만 바꾸라고 하는 것으로 잘 알려져 있습니다. 이런 수업의 목적은 한 변수가 다른 변수에 미치는 효과를 배우게 하는 것이기 때문입니다(예: "
+"제품 순도를 높이기 위해 증류탑의 온도를 바꾸는 것). 수업에서는 이것이 올바른 과학적 절차라고 가르치며, 다른 조건이 변하지 않을 때 한 변수의 효과를 분리해 주는 것은 "
+"사실입니다. 그러나 변수들이 함께 어떻게 작용하는지는 보여 주지 못합니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"However, when you want to *optimize and improve* a process, then a different style of experiments "
+"is required, where multiple factors are changed simultaneously."
+msgstr "하지만 공정을 **최적화하고 개선**\\ 하려면 여러 요인을 동시에 바꾸는 다른 방식의 실험이 필요합니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have known since the 1920s, due to the work by :ref:`R. A. Fisher <DOE_references>` (his 1926 "
+"paper, `The arrangement of field experiments <https://doi.org/10.23637/rothamsted.8v61q>`_, "
+"already makes the case), that changing **o**\\ ne **f**\\ actor **a**\\ t a **t**\\ ime (OFAT) is "
+"not an efficient way for experimentation. Note that OFAT is an alternative name for COST, and an "
+"example of OFAT is illustrated in the figure."
+msgstr ""
+"한 번에 한 요인씩 바꾸는 방법(OFAT, *one factor at a time*)이 효율적인 실험 방법이 아니라는 사실은 :ref:`R. A. Fisher "
+"<DOE_references>`\\ 의 연구 덕분에 1920년대부터 알려져 있습니다(그의 1926년 논문 `The arrangement of field experiments "
+"<https://doi.org/10.23637/rothamsted.8v61q>`__\\ 가 이미 이 점을 주장합니다). OFAT는 COST의 다른 이름이며, 그림에 OFAT의 "
+"예가 나와 있습니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Consider a catalytic reactor that converts a substrate to our product. The conversion, our outcome"
+" variable, is known to be affected by these six variables: dissolved oxygen level, agitation rate,"
+" reaction duration, feed substrate concentration, substrate type and reactor temperature. For "
+"illustration purposes, let's assume that temperature and feed substrate concentration are chosen, "
+"as they have the greatest effect on the conversion. The goal would be to maximize the conversion."
+msgstr ""
+"기질을 제품으로 전환하는 촉매 반응기를 생각해 봅시다. 결과 변수인 전환율은 다음 여섯 가지 변수의 영향을 받는 것으로 알려져 있습니다. 용존 산소 농도, 교반 속도, 반응 "
+"시간, 공급 기질 농도, 기질 종류, 반응기 온도입니다. 설명을 위해 전환율에 가장 큰 영향을 주는 온도와 공급 기질 농도를 선택했다고 가정합시다. 목표는 전환율을 최대화하는 "
+"것입니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The base operating point is 346 K with a feed substrate concentration of 1.5 g/L, marked with a "
+"circle in the figure below. At these conditions, we report a conversion of approximately 63%."
+msgstr "기준 운전 조건은 온도 346 K, 공급 기질 농도 1.5 g/L이며, 아래 그림에 원으로 표시되어 있습니다. 이 조건에서 전환율은 약 63%입니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Contour plot illustrating the one-factor-at-a-time search path"
+msgstr "한 번에 한 요인씩 바꿀 때의 탐색 경로를 보여 주는 등고선 그림"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"At this point, we start to investigate the effect of temperature. We decide to move up by 8 K to "
+"354 K, marked as point 1. After running the experiment, we record a lower conversion than at our "
+"starting point. So we go in the other direction and try temperatures at 338 K, 330 K and 322 K. We"
+" are happy that the conversion is increasing, but experiment 4 shows a slightly lower value. So we"
+" figure that we've reached a plateau in terms of the temperature variable. Our manager is pretty "
+"satisfied because we've boosted the conversion from 63% to around 67%. These four runs have cost "
+"us around $10,000 in equipment time and manpower costs so far."
+msgstr ""
+"이제 온도의 효과부터 조사합니다. 온도를 8 K 올려 354 K로 하기로 하며, 이는 점 1로 표시되어 있습니다. 실험 결과 전환율은 출발점보다 낮았습니다. 그래서 반대 "
+"방향으로 가서 338 K, 330 K, 322 K를 시도합니다. 전환율이 높아져 기쁘지만, 실험 4에서는 값이 약간 낮아집니다. 따라서 온도에 대해서는 더 이상 좋아지지 않는 "
+"지점에 도달했다고 판단합니다. 전환율을 63%에서 약 67%로 높였으므로 관리자는 꽤 만족합니다. 지금까지 이 네 번의 실험에 장비 사용 시간과 인건비로 약 10,000달러가 "
+"들었습니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We now get approval to run four more experiments, and we decide to change the substrate feed "
+"concentration. But we're going to do this at the best temperature found so far, 330 K, at run 3. "
+"Our intuition tells us that higher feed concentrations should boost the conversion, so we try 1.75"
+" g/L. Surprisingly, that experiment lowers the conversion. There's likely something we don't "
+"understand about the reaction mechanism. Anyhow, we try the other direction, down to 1.25 g/L, and"
+" we see an increase. We decide to keep going, down to 1.0 g/L, and finally to 0.75 g/L. We see "
+"very little change between these last two runs, and we believe we have reached another plateau. "
+"Also, our budget of eight experimental runs is exhausted."
+msgstr ""
+"이제 네 번의 실험을 더 승인받아 공급 기질 농도를 바꾸기로 합니다. 다만 지금까지 찾은 가장 좋은 온도인 실험 3의 330 K에서 진행합니다. 직관적으로는 공급 농도가 "
+"높을수록 전환율이 높아질 것 같아 1.75 g/L를 시도합니다. 뜻밖에도 이 실험에서는 전환율이 낮아집니다. 반응 메커니즘에 대해 우리가 이해하지 못한 것이 있는 듯합니다. "
+"어쨌든 반대 방향인 1.25 g/L로 낮추어 보니 전환율이 높아집니다. 계속해서 1.0 g/L로, 마지막으로 0.75 g/L까지 낮춥니다. 마지막 두 실험 사이에는 변화가 거의"
+" 없어, 또 한 번 더 이상 좋아지지 않는 지점에 도달했다고 생각합니다. 게다가 여덟 번의 실험 예산도 모두 썼습니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Our final operating point chosen is marked on the plot with a hexagon, at 330 K and 0.75 g/L. "
+"We're proud of ourselves because we have boosted our conversion from 63% to 67%, and then from 67%"
+" to 69.7%. We have also learned something interesting about our process: the temperature appears "
+"to be negatively correlated with the conversion, and the substrate concentration is negatively "
+"correlated with the conversion. An unexpected observation!"
+msgstr ""
+"최종적으로 선택한 운전 조건은 330 K, 0.75 g/L이며 그림에 육각형으로 표시되어 있습니다. 전환율을 63%에서 67%로, 다시 67%에서 69.7%로 높였으니 "
+"뿌듯합니다. 공정에 대해 흥미로운 점도 알게 되었습니다. 온도는 전환율과 음의 상관관계가 있는 것으로 보이고, 기질 농도도 전환율과 음의 상관관계가 있습니다. 예상하지 못한 "
+"관찰 결과입니다!"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The problem with this approach is that it leaves undiscovered values behind. Changing one single "
+"variable at a time leads you into thinking you've reached the optimum, when all you've done in "
+"fact is trap yourself at a suboptimal solution."
+msgstr ""
+"이 방법의 문제는 발견하지 못한 값을 남겨 둔다는 것입니다. 한 번에 한 변수만 바꾸면 최적점에 도달했다고 생각하게 되지만, 실제로는 차선의 해에 갇힌 것일 뿐입니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The cause is that the two factors interact: the temperature that gives the best conversion depends"
+" on the substrate concentration, so the ridge in the figure runs diagonally. Changing one factor "
+"with the other held fixed cannot show this; :ref:`interaction effects <DOE-two-level-factorials-"
+"interaction-effects>` are taken up with the factorial designs."
+msgstr ""
+"원인은 두 요인 사이의 교호작용(상호작용)에 있습니다. 가장 높은 전환율을 주는 온도가 기질 농도에 따라 달라지므로, 그림의 능선은 대각선 방향으로 뻗어 있습니다. 한 요인을 "
+"고정한 채 다른 요인만 바꾸어서는 이것을 알 수 없습니다. :ref:`교호작용 효과 <DOE-two-level-factorials-interaction-effects>`\\ 는"
+" 요인 설계에서 다룹니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Furthermore, notice that we would have got a completely different outcome had we decided to first "
+"change substrate concentration, :math:`S`, and then temperature, :math:`T`. We would have likely "
+"landed closer to the optimum. This is very unsatisfactory: we cannot use methods to optimize our "
+"processes that depend on the order of experiments!"
+msgstr ""
+"또한 기질 농도 :math:`S`\\ 를 먼저 바꾸고 그다음에 온도 :math:`T`\\ 를 바꾸었다면 전혀 다른 결과를 얻었을 것이라는 점에 유의하십시오. 아마도 최적점에 더"
+" 가까이 갔을 것입니다. 이것은 매우 불만족스럽습니다. 실험 순서에 따라 결과가 달라지는 방법으로 공정을 최적화할 수는 없습니다!"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have not yet even considered the effect of the other four variables of dissolved oxygen level, "
+"agitation rate, reaction duration and substrate type. We have suboptimally optimized the system in"
+" two dimensions, but there are in fact six dimensions. Although the OFAT (or COST) approach can "
+"get you close to the optimum in two variables, you have little to no hope of using this approach "
+"successfully with multiple factors."
+msgstr ""
+"나머지 네 변수인 용존 산소 농도, 교반 속도, 반응 시간, 기질 종류의 효과는 아직 고려조차 하지 않았습니다. 우리는 두 차원에서 차선의 최적화를 했을 뿐이며, 실제로는 여섯"
+" 차원이 있습니다. OFAT(또는 COST) 방법은 변수가 두 개일 때는 최적점 가까이 갈 수 있게 해 주지만, 요인이 여러 개일 때 이 방법으로 성공할 가능성은 거의 "
+"없습니다."
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Designed experiments, on the other hand, provide an efficient mechanism to learn about a system, "
+"often in fewer runs than the COST approach, and avoid misleading conclusions that might be drawn "
+"from the COST approach. The runs of a designed experiment are chosen before any of them is made, "
+"and they are run in random order, as we will presently see. The conclusions then do not depend on "
+"which factor we chose to investigate first."
+msgstr ""
+"반면 계획된 실험은 시스템에 대해 배울 수 있는 효율적인 방법으로, COST 방법보다 적은 횟수의 실험으로 충분한 경우가 많고, COST 방법에서 나올 수 있는 잘못된 결론을 "
+"피하게 해 줍니다. 계획된 실험에서는 첫 실험을 하기 전에 모든 실험 조건을 정하고, 곧 보게 되듯이 무작위 순서로 실험을 진행합니다. 그러면 어떤 요인을 먼저 조사했는지에 "
+"따라 결론이 달라지지 않습니다."

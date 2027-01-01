@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Changing one single variable at a time (COST)"
+msgstr "一度に一つの変数だけを変える方法（COST）"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"How do we go about running our experiments when there is more than one variable present that "
+"affects our outcome, :math:`y`?  In this section we describe **how not to do it**."
+msgstr "応答 :math:`y` に影響する変数が二つ以上あるとき、実験はどのように進めればよいでしょうか。この節では、\\ **避けるべき進め方**\\ を説明します。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"You will certainly have seen the recommendation that we must **c**\\ hange **o**\\ ne **s**\\ "
+"ingle variable at a **t**\\ ime (COST):"
+msgstr "一度に一つの変数だけを変えるべきだ、という助言を目にしたことがあるはずです（COST は *change one single variable at a time* の略）。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Something goes wrong with a recipe: for example, the pancakes are not as fluffy as normal, or the "
+"muffins don't rise as much as they should. You are convinced it is the new brand of all-purpose "
+"flour you recently bought. You change only the flour the next time you make pancakes to check your"
+" hypothesis."
+msgstr ""
+"レシピがうまくいかない場合を考えます。たとえば、パンケーキがいつものようにふっくらしない、あるいはマフィンが思ったほど膨らまない、といった場合です。あなたは、最近買った新しい銘柄の小麦粉が原因だと確信しています。そこで、次にパンケーキを作るときは小麦粉だけを変えて、その仮説を確かめます。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"University labs are notorious for asking you to change one variable at a time. The reason is that "
+"these labs intend for you to learn what the effect of a single variable is on some other variable "
+"(e.g. change temperature in a distillation column to improve product purity). The labs teach you "
+"that this is good scientific procedure, and it does isolate the effect of one variable when "
+"nothing else changes. It does not show how the variables act together."
+msgstr ""
+"大学の実験実習では、一度に一つの変数だけを変えるよう求められることがよく知られています。一つの変数が別の変数にどう影響するかを学ばせることが、実習の目的だからです（例：製品の純度を上げるために蒸留塔の温度を変える）。実習では、これが優れた科学的手順であると教わります。実際、ほかに何も変わらなければ、一つの変数の影響を切り分けることができます。しかし、変数どうしがどのように作用し合うかは分かりません。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"However, when you want to *optimize and improve* a process, then a different style of experiments "
+"is required, where multiple factors are changed simultaneously."
+msgstr "一方、プロセスを\\ **最適化し改善したい**\\ ときには、複数の因子を同時に変える、別の形の実験が必要です。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have known since the 1920s, due to the work by :ref:`R. A. Fisher <DOE_references>` (his 1926 "
+"paper, `The arrangement of field experiments <https://doi.org/10.23637/rothamsted.8v61q>`_, "
+"already makes the case), that changing **o**\\ ne **f**\\ actor **a**\\ t a **t**\\ ime (OFAT) is "
+"not an efficient way for experimentation. Note that OFAT is an alternative name for COST, and an "
+"example of OFAT is illustrated in the figure."
+msgstr ""
+"一度に一因子ずつ変える方法（OFAT、*one factor at a time*）が効率のよい実験方法ではないことは、\\ :ref:`R. A. Fisher "
+"<DOE_references>` の研究によって 1920 年代から知られています（1926 年の論文 `The arrangement of field experiments "
+"<https://doi.org/10.23637/rothamsted.8v61q>`__ がすでにこの点を論じています）。OFAT は COST の別名です。図に OFAT の例を示します。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Consider a catalytic reactor that converts a substrate to our product. The conversion, our outcome"
+" variable, is known to be affected by these six variables: dissolved oxygen level, agitation rate,"
+" reaction duration, feed substrate concentration, substrate type and reactor temperature. For "
+"illustration purposes, let's assume that temperature and feed substrate concentration are chosen, "
+"as they have the greatest effect on the conversion. The goal would be to maximize the conversion."
+msgstr ""
+"基質を製品に転化する触媒反応器を考えます。応答変数である転化率は、次の六つの変数の影響を受けることが分かっています。溶存酸素濃度、撹拌速度、反応時間、供給基質濃度、基質の種類、反応器温度です。ここでは説明のため、転化率への影響が最も大きい温度と供給基質濃度を選んだとします。目標は転化率を最大にすることです。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The base operating point is 346 K with a feed substrate concentration of 1.5 g/L, marked with a "
+"circle in the figure below. At these conditions, we report a conversion of approximately 63%."
+msgstr "出発点の操作条件は 346 K、供給基質濃度 1.5 g/L で、下の図では丸印で示しています。この条件での転化率は約 63% です。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Contour plot illustrating the one-factor-at-a-time search path"
+msgstr "一度に一因子ずつ変えたときの探索経路を示す等高線図"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"At this point, we start to investigate the effect of temperature. We decide to move up by 8 K to "
+"354 K, marked as point 1. After running the experiment, we record a lower conversion than at our "
+"starting point. So we go in the other direction and try temperatures at 338 K, 330 K and 322 K. We"
+" are happy that the conversion is increasing, but experiment 4 shows a slightly lower value. So we"
+" figure that we've reached a plateau in terms of the temperature variable. Our manager is pretty "
+"satisfied because we've boosted the conversion from 63% to around 67%. These four runs have cost "
+"us around $10,000 in equipment time and manpower costs so far."
+msgstr ""
+"まず、温度の影響を調べ始めます。8 K 上げて 354 K とすることにしました（点 1）。実験の結果、転化率は出発点より低くなりました。そこで逆方向に進み、338 K、330 K、322 K "
+"を試します。転化率が上がっていくので喜びますが、実験 4 では値がわずかに下がりました。そこで、温度については頭打ちになったと考えます。転化率を 63% から約 67% "
+"に上げたので、上司はかなり満足しています。ここまでの四回の実験には、装置の使用時間と人件費を合わせて約 10,000 ドルかかりました。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We now get approval to run four more experiments, and we decide to change the substrate feed "
+"concentration. But we're going to do this at the best temperature found so far, 330 K, at run 3. "
+"Our intuition tells us that higher feed concentrations should boost the conversion, so we try 1.75"
+" g/L. Surprisingly, that experiment lowers the conversion. There's likely something we don't "
+"understand about the reaction mechanism. Anyhow, we try the other direction, down to 1.25 g/L, and"
+" we see an increase. We decide to keep going, down to 1.0 g/L, and finally to 0.75 g/L. We see "
+"very little change between these last two runs, and we believe we have reached another plateau. "
+"Also, our budget of eight experimental runs is exhausted."
+msgstr ""
+"さらに四回の実験が認められたので、今度は供給基質濃度を変えることにします。ただし、これまでに見つかった最良の温度、すなわち実験 3 の 330 K "
+"で行います。直感では、供給濃度を高くすれば転化率は上がるはずなので、1.75 g/L "
+"を試します。ところが意外なことに、この実験では転化率が下がりました。反応機構について、まだ理解できていないことがありそうです。ともかく逆方向の 1.25 g/L "
+"を試すと、転化率は上がりました。さらに続けて 1.0 g/L、最後に 0.75 g/L "
+"まで下げます。最後の二つの実験の間にはほとんど変化がなく、ここでも頭打ちになったと考えます。また、八回分の実験予算も使い切りました。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Our final operating point chosen is marked on the plot with a hexagon, at 330 K and 0.75 g/L. "
+"We're proud of ourselves because we have boosted our conversion from 63% to 67%, and then from 67%"
+" to 69.7%. We have also learned something interesting about our process: the temperature appears "
+"to be negatively correlated with the conversion, and the substrate concentration is negatively "
+"correlated with the conversion. An unexpected observation!"
+msgstr ""
+"最終的に選んだ操作条件は 330 K、0.75 g/L で、図では六角形で示しています。転化率を 63% から 67% へ、さらに 67% から 69.7% "
+"へと上げたので、誇らしく思います。また、このプロセスについて興味深いことも分かりました。温度は転化率と負の相関があるように見え、基質濃度も転化率と負の相関があります。予想外の発見です！"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The problem with this approach is that it leaves undiscovered values behind. Changing one single "
+"variable at a time leads you into thinking you've reached the optimum, when all you've done in "
+"fact is trap yourself at a suboptimal solution."
+msgstr "この方法の問題は、見つからないままの値を残してしまうことです。一度に一つの変数だけを変えると、最適点に到達したと思い込みますが、実際には準最適な解に閉じ込められているにすぎません。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The cause is that the two factors interact: the temperature that gives the best conversion depends"
+" on the substrate concentration, so the ridge in the figure runs diagonally. Changing one factor "
+"with the other held fixed cannot show this; :ref:`interaction effects <DOE-two-level-factorials-"
+"interaction-effects>` are taken up with the factorial designs."
+msgstr ""
+"その原因は、二つの因子の間に交互作用があることです。転化率が最も高くなる温度は基質濃度によって変わるため、図の尾根は斜めに伸びています。一方の因子を固定してもう一方だけを変えても、このことは分かりません。\\"
+" :ref:`交互作用効果 <DOE-two-level-factorials-interaction-effects>`\\ については、要因計画のところで扱います。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Furthermore, notice that we would have got a completely different outcome had we decided to first "
+"change substrate concentration, :math:`S`, and then temperature, :math:`T`. We would have likely "
+"landed closer to the optimum. This is very unsatisfactory: we cannot use methods to optimize our "
+"processes that depend on the order of experiments!"
+msgstr ""
+"さらに、先に基質濃度 :math:`S` を変え、次に温度 :math:`T` "
+"を変えていたら、まったく異なる結果になっていたことに注意してください。おそらく、最適点にもっと近づいていたでしょう。これは非常に不満足なことです。実験の順序に左右される方法でプロセスを最適化するわけにはいきません！"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have not yet even considered the effect of the other four variables of dissolved oxygen level, "
+"agitation rate, reaction duration and substrate type. We have suboptimally optimized the system in"
+" two dimensions, but there are in fact six dimensions. Although the OFAT (or COST) approach can "
+"get you close to the optimum in two variables, you have little to no hope of using this approach "
+"successfully with multiple factors."
+msgstr ""
+"しかも、残る四つの変数、すなわち溶存酸素濃度、撹拌速度、反応時間、基質の種類の影響は、まだ検討すらしていません。二次元で準最適な最適化をしただけで、実際には六つの次元があります。OFAT（または "
+"COST）でも、二変数であれば最適点の近くまで到達できることがありますが、因子が多い場合にこの方法でうまくいく見込みはほとんどありません。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Designed experiments, on the other hand, provide an efficient mechanism to learn about a system, "
+"often in fewer runs than the COST approach, and avoid misleading conclusions that might be drawn "
+"from the COST approach. The runs of a designed experiment are chosen before any of them is made, "
+"and they are run in random order, as we will presently see. The conclusions then do not depend on "
+"which factor we chose to investigate first."
+msgstr ""
+"これに対して、計画された実験は、システムについて学ぶための効率のよい方法です。多くの場合、COST より少ない実験回数で済み、COST "
+"から導かれかねない誤った結論を避けられます。計画された実験では、すべての実験条件を最初の実験の前に決め、このあと見るように、ランダムな順序で実施します。そのため、どの因子を最初に調べるかによって結論が変わることはありません。"

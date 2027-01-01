@@ -1,0 +1,169 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Changing one single variable at a time (COST)"
+msgstr "一次只改变一个变量（COST）"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"How do we go about running our experiments when there is more than one variable present that "
+"affects our outcome, :math:`y`?  In this section we describe **how not to do it**."
+msgstr "当影响响应 :math:`y` 的变量不止一个时，应该如何进行实验？本节介绍的是\\ **不应采用的做法**。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"You will certainly have seen the recommendation that we must **c**\\ hange **o**\\ ne **s**\\ "
+"ingle variable at a **t**\\ ime (COST):"
+msgstr "您一定见过这样的建议：一次只能改变一个变量（COST，即英文 *change one single variable at a time* 的缩写）。例如："
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Something goes wrong with a recipe: for example, the pancakes are not as fluffy as normal, or the "
+"muffins don't rise as much as they should. You are convinced it is the new brand of all-purpose "
+"flour you recently bought. You change only the flour the next time you make pancakes to check your"
+" hypothesis."
+msgstr "某个食谱出了问题：松饼不像平时那样松软，或者玛芬蛋糕没有发到应有的高度。您确信原因是最近新买的那个牌子的中筋面粉。下次做松饼时，您只更换面粉，以检验自己的假设。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"University labs are notorious for asking you to change one variable at a time. The reason is that "
+"these labs intend for you to learn what the effect of a single variable is on some other variable "
+"(e.g. change temperature in a distillation column to improve product purity). The labs teach you "
+"that this is good scientific procedure, and it does isolate the effect of one variable when "
+"nothing else changes. It does not show how the variables act together."
+msgstr ""
+"大学实验课常常要求学生一次只改变一个变量，这一点是出了名的。原因在于，这些实验课希望您了解单个变量对另一个变量的影响（例如，改变精馏塔的温度以提高产品纯度）。实验课告诉您这是良好的科学方法；在其他条件都不变时，它确实能分离出一个变量的影响，但它不能说明各变量如何共同起作用。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"However, when you want to *optimize and improve* a process, then a different style of experiments "
+"is required, where multiple factors are changed simultaneously."
+msgstr "然而，当您想要\\ **优化和改进**\\ 一个过程时，就需要另一种实验方式，即同时改变多个因子。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have known since the 1920s, due to the work by :ref:`R. A. Fisher <DOE_references>` (his 1926 "
+"paper, `The arrangement of field experiments <https://doi.org/10.23637/rothamsted.8v61q>`_, "
+"already makes the case), that changing **o**\\ ne **f**\\ actor **a**\\ t a **t**\\ ime (OFAT) is "
+"not an efficient way for experimentation. Note that OFAT is an alternative name for COST, and an "
+"example of OFAT is illustrated in the figure."
+msgstr ""
+"自 20 世纪 20 年代以来，得益于 :ref:`R. A. Fisher <DOE_references>` 的工作（他 1926 年的论文 `The arrangement of field"
+" experiments <https://doi.org/10.23637/rothamsted.8v61q>`__ 已经论证了这一点），我们知道一次只改变一个因子（OFAT，即 *one "
+"factor at a time*）并不是高效的实验方法。OFAT 是 COST 的另一个名称，图中展示了一个 OFAT 的例子。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Consider a catalytic reactor that converts a substrate to our product. The conversion, our outcome"
+" variable, is known to be affected by these six variables: dissolved oxygen level, agitation rate,"
+" reaction duration, feed substrate concentration, substrate type and reactor temperature. For "
+"illustration purposes, let's assume that temperature and feed substrate concentration are chosen, "
+"as they have the greatest effect on the conversion. The goal would be to maximize the conversion."
+msgstr ""
+"考虑一个将底物转化为产品的催化反应器。已知转化率（即我们的响应变量）受以下六个变量影响：溶解氧水平、搅拌速率、反应时间、进料底物浓度、底物类型和反应器温度。为便于说明，假设选择了温度和进料底物浓度，因为它们对转化率的影响最大。目标是使转化率最大化。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The base operating point is 346 K with a feed substrate concentration of 1.5 g/L, marked with a "
+"circle in the figure below. At these conditions, we report a conversion of approximately 63%."
+msgstr "基准操作点为 346 K，进料底物浓度为 1.5 g/L，在下图中用圆圈标出。在这些条件下，转化率约为 63%。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid "Contour plot illustrating the one-factor-at-a-time search path"
+msgstr "等高线图，显示一次改变一个因子时的搜索路径"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"At this point, we start to investigate the effect of temperature. We decide to move up by 8 K to "
+"354 K, marked as point 1. After running the experiment, we record a lower conversion than at our "
+"starting point. So we go in the other direction and try temperatures at 338 K, 330 K and 322 K. We"
+" are happy that the conversion is increasing, but experiment 4 shows a slightly lower value. So we"
+" figure that we've reached a plateau in terms of the temperature variable. Our manager is pretty "
+"satisfied because we've boosted the conversion from 63% to around 67%. These four runs have cost "
+"us around $10,000 in equipment time and manpower costs so far."
+msgstr ""
+"此时，我们开始研究温度的影响。我们决定将温度提高 8 K，达到 354 K，即图中的点 1。完成实验后，记录到的转化率低于起始点。于是我们朝另一个方向尝试，温度分别取 338 K、330 K 和 "
+"322 K。转化率不断上升，令人高兴，但实验 4 的值略有下降。因此我们认为，就温度而言已经达到了平台。经理相当满意，因为我们把转化率从 63% 提高到了约 "
+"67%。到目前为止，这四次实验在设备时间和人工方面花费了约 10,000 美元。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We now get approval to run four more experiments, and we decide to change the substrate feed "
+"concentration. But we're going to do this at the best temperature found so far, 330 K, at run 3. "
+"Our intuition tells us that higher feed concentrations should boost the conversion, so we try 1.75"
+" g/L. Surprisingly, that experiment lowers the conversion. There's likely something we don't "
+"understand about the reaction mechanism. Anyhow, we try the other direction, down to 1.25 g/L, and"
+" we see an increase. We decide to keep going, down to 1.0 g/L, and finally to 0.75 g/L. We see "
+"very little change between these last two runs, and we believe we have reached another plateau. "
+"Also, our budget of eight experimental runs is exhausted."
+msgstr ""
+"现在我们获准再做四次实验，并决定改变进料底物浓度。不过，我们将在目前找到的最佳温度下进行，即实验 3 的 330 K。直觉告诉我们，较高的进料浓度应当能提高转化率，因此我们尝试 1.75 "
+"g/L。出乎意料的是，这次实验使转化率下降了。反应机理中很可能有我们尚未理解的地方。无论如何，我们尝试另一个方向，降到 1.25 g/L，结果转化率上升。我们决定继续，降到 1.0 "
+"g/L，最后降到 0.75 g/L。最后这两次实验之间变化很小，我们认为又达到了一个平台。此外，八次实验的预算也已用完。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Our final operating point chosen is marked on the plot with a hexagon, at 330 K and 0.75 g/L. "
+"We're proud of ourselves because we have boosted our conversion from 63% to 67%, and then from 67%"
+" to 69.7%. We have also learned something interesting about our process: the temperature appears "
+"to be negatively correlated with the conversion, and the substrate concentration is negatively "
+"correlated with the conversion. An unexpected observation!"
+msgstr ""
+"最终选定的操作点在图中用六边形标出，位于 330 K 和 0.75 g/L。我们为自己感到自豪，因为我们先把转化率从 63% 提高到 67%，又从 67% 提高到 "
+"69.7%。我们还了解到这个过程的一些有趣之处：温度似乎与转化率呈负相关，底物浓度也与转化率呈负相关。这是一个意料之外的发现！"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The problem with this approach is that it leaves undiscovered values behind. Changing one single "
+"variable at a time leads you into thinking you've reached the optimum, when all you've done in "
+"fact is trap yourself at a suboptimal solution."
+msgstr "这种方法的问题在于，它会遗漏一些未被发现的值。一次只改变一个变量，会让您以为已经达到最优，而实际上只是让自己困在了一个次优解上。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"The cause is that the two factors interact: the temperature that gives the best conversion depends"
+" on the substrate concentration, so the ridge in the figure runs diagonally. Changing one factor "
+"with the other held fixed cannot show this; :ref:`interaction effects <DOE-two-level-factorials-"
+"interaction-effects>` are taken up with the factorial designs."
+msgstr ""
+"原因在于这两个因子之间存在交互作用：使转化率最高的温度取决于底物浓度，因此图中的山脊沿对角线方向延伸。固定一个因子而只改变另一个因子，无法揭示这一点；\\ :ref:`交互作用效应 <DOE-"
+"two-level-factorials-interaction-effects>`\\ 将在析因设计部分讨论。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Furthermore, notice that we would have got a completely different outcome had we decided to first "
+"change substrate concentration, :math:`S`, and then temperature, :math:`T`. We would have likely "
+"landed closer to the optimum. This is very unsatisfactory: we cannot use methods to optimize our "
+"processes that depend on the order of experiments!"
+msgstr ""
+"此外请注意，如果我们先改变底物浓度 :math:`S`，再改变温度 "
+":math:`T`，就会得到完全不同的结果，而且很可能更接近最优点。这非常不能令人满意：我们不能用依赖于实验顺序的方法来优化过程！"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"We have not yet even considered the effect of the other four variables of dissolved oxygen level, "
+"agitation rate, reaction duration and substrate type. We have suboptimally optimized the system in"
+" two dimensions, but there are in fact six dimensions. Although the OFAT (or COST) approach can "
+"get you close to the optimum in two variables, you have little to no hope of using this approach "
+"successfully with multiple factors."
+msgstr ""
+"我们甚至还没有考虑其他四个变量的影响：溶解氧水平、搅拌速率、反应时间和底物类型。我们只是在两个维度上对系统做了次优的优化，而实际上有六个维度。虽然 OFAT（或 "
+"COST）方法在只有两个变量时可以让您接近最优点，但在有多个因子时，几乎没有希望用这种方法取得成功。"
+
+#: design-analysis-experiments/changing-one-single-variable-at-a-time.rst
+msgid ""
+"Designed experiments, on the other hand, provide an efficient mechanism to learn about a system, "
+"often in fewer runs than the COST approach, and avoid misleading conclusions that might be drawn "
+"from the COST approach. The runs of a designed experiment are chosen before any of them is made, "
+"and they are run in random order, as we will presently see. The conclusions then do not depend on "
+"which factor we chose to investigate first."
+msgstr ""
+"相比之下，经过设计的实验提供了一种了解系统的高效途径，所需的实验次数往往少于 COST 方法，并且可以避免由 COST "
+"方法得出误导性的结论。设计实验中的各次实验在开始之前就已全部选定，并按随机顺序进行，我们很快就会看到这一点。这样，结论就不取决于我们首先选择研究哪个因子。"

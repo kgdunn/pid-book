@@ -1,0 +1,183 @@
+"""Editions of the book in other languages, built from the same pages as the English one.
+
+A translated page is a catalogue: ``locale/es/LC_MESSAGES/<page>.po`` holds the paragraphs of
+``<page>.rst``, each in English and in Spanish. Equations, code, figures and labels stay in the one
+RST file. A paragraph whose English changes no longer matches its translation, so the edition shows
+it in English until the catalogue has the new text: a page is never silently out of date.
+
+``tools/build_translations.py`` builds each edition with Sphinx's ``language`` set, and keeps only
+the pages that have a catalogue, in ``/pid/es/`` and so on. In an edition, this extension
+
+- sends each link to a page that is not translated to the English page;
+- says at the top of every page that it is a trial translation, with a link to the English.
+
+A page that exists in more than one language lists the others, in the English book too: as links
+for readers, and as ``hreflang`` tags, by which a search engine offers each reader the page in their
+own language. Nothing here runs in the reader's browser, and no reader is redirected.
+"""
+
+from __future__ import annotations
+
+import html
+from pathlib import Path
+from typing import NamedTuple
+
+
+class Edition(NamedTuple):
+    """One language of the book."""
+
+    folder: str  # where its pages are, under the book's address; the English book has no folder
+    name: str  # the language, in the language itself
+    notice: str  # said at the top of each translated page; {english} is the English page's address
+
+
+#: Every edition by Sphinx's code for its language, in the order the links are shown.
+EDITIONS = {
+    "en": Edition("", "English", ""),
+    "es": Edition(
+        "es/",
+        "Español",
+        'Traducción de prueba de la <a href="{english}">página en inglés</a>, hecha con inteligencia '
+        "artificial y aún no revisada por un hablante nativo. Las figuras y los videos están en inglés.",
+    ),
+    "de": Edition(
+        "de/",
+        "Deutsch",
+        'Probeübersetzung der <a href="{english}">englischen Seite</a>, mit künstlicher Intelligenz '
+        "erstellt und noch nicht von einer muttersprachlichen Person geprüft. Abbildungen und Videos "
+        "sind auf Englisch.",
+    ),
+    "fr": Edition(
+        "fr/",
+        "Français",
+        'Traduction d\'essai de la <a href="{english}">page en anglais</a>, faite par intelligence '
+        "artificielle et pas encore relue par une personne de langue maternelle française. Les figures "
+        "et les vidéos sont en anglais.",
+    ),
+    "pt_BR": Edition(
+        "pt-br/",
+        "Português",
+        'Tradução experimental da <a href="{english}">página em inglês</a>, feita com inteligência '
+        "artificial e ainda não revisada por um falante nativo. As figuras e os vídeos estão em inglês.",
+    ),
+    "zh_CN": Edition(
+        "zh-cn/",
+        "简体中文",
+        '本页是<a href="{english}">英文页面</a>的试译版，由人工智能翻译，尚未经母语人士审校。图和视频为英文。',
+    ),
+    "ja": Edition(
+        "ja/",
+        "日本語",
+        'このページは<a href="{english}">英語のページ</a>の試訳です。AI による翻訳で、まだ母語話者の確認を受けていません。'
+        "図と動画は英語です。",
+    ),
+    "ko": Edition(
+        "ko/",
+        "한국어",
+        '이 페이지는 <a href="{english}">영어 페이지</a>의 시험 번역입니다. 인공지능으로 번역했으며 아직 원어민의 검토를 '
+        "받지 않았습니다. 그림과 동영상은 영어로 되어 있습니다.",
+    ),
+}
+
+
+def pages_of(root: Path, language: str) -> set[str]:
+    """The pages of an edition: those with a catalogue, by their path in the book."""
+    catalogues = Path(root, "locale", language, "LC_MESSAGES")
+    return {
+        path.relative_to(catalogues).with_suffix("").as_posix() for path in catalogues.rglob("*.po")
+    }
+
+
+def translated_pages(root: Path) -> list[str]:
+    """Every translated page of every edition, by its path under the book's address."""
+    return sorted(
+        edition.folder + page
+        for language, edition in EDITIONS.items()
+        for page in pages_of(root, language)
+    )
+
+
+def link_to_english(builder, pages: set[str]) -> None:
+    """Make ``builder`` link to the English edition, one folder up, for a page not in ``pages``."""
+    own = builder.get_target_uri
+
+    def target(docname: str, typ: str | None = None) -> str:
+        uri = own(docname, typ)
+        return uri if docname in pages else f"../{uri}"
+
+    builder.get_target_uri = target
+
+
+def tag(language: str) -> str:
+    """The language tag HTML uses for Sphinx's code: ``pt-BR`` for ``pt_BR``."""
+    return language.replace("_", "-")
+
+
+def language_links(page: str, current: str, languages: list[str]) -> str:
+    """The row of links between the editions of one page; the edition being read is not a link."""
+    to_book = "../" * (EDITIONS[current].folder + page).count("/")
+    items = []
+    for language in languages:
+        edition, lang = EDITIONS[language], tag(language)
+        if language == current:
+            items.append(f'<span lang="{lang}" aria-current="true">{edition.name}</span>')
+        else:
+            address = html.escape(f"{to_book}{edition.folder}{page}")
+            items.append(f'<a lang="{lang}" hreflang="{lang}" href="{address}">{edition.name}</a>')
+    return (
+        '<nav class="pid-languages d-print-none" aria-label="Languages" data-pagefind-ignore>'
+        + " ".join(items)
+        + "</nav>\n"
+    )
+
+
+def hreflang_tags(page: str, languages: list[str], book: str) -> str:
+    """The ``<link>`` tags that name each edition of a page; ``book`` is the book's address."""
+    versions = [(tag(language), EDITIONS[language].folder) for language in languages]
+    versions.append(("x-default", ""))
+    return "".join(
+        f'<link rel="alternate" hreflang="{lang}" href="{html.escape(book + folder + page)}" />\n'
+        for lang, folder in versions
+    )
+
+
+def notice(page: str, language: str) -> str:
+    """What a translated page says first: that it is a trial, and where the English page is."""
+    english = html.escape("../" * (EDITIONS[language].folder + page).count("/") + page)
+    text = EDITIONS[language].notice.format(english=english)
+    return f'<p class="pid-translation-notice" data-pagefind-ignore>{text}</p>\n'
+
+
+def _prepare(app) -> None:
+    """Read which pages each edition has; in an edition, set its address and its links."""
+    language = app.config.language
+    app.pid_editions = {code: pages_of(app.srcdir, code) for code in EDITIONS}
+    app.pid_book = app.config.html_baseurl
+    if language != "en" and app.builder.format == "html":
+        app.config.html_baseurl += EDITIONS[language].folder
+        app.builder.search = False  # Pagefind indexes every edition; Sphinx's own index is English
+        link_to_english(app.builder, app.pid_editions[language])
+
+
+def _add_links(app, pagename: str, templatename: str, context: dict, doctree) -> None:
+    current = app.config.language
+    # For the templates: the way from this edition to the files only the English book holds
+    # (the search index, the PDF), and the name the readership data has for this page.
+    context["pid_to_book"] = "../" if current != "en" else ""
+    context["pid_folder"] = EDITIONS[current].folder
+    languages = [code for code in EDITIONS if code == "en" or pagename in app.pid_editions[code]]
+    if doctree is None or len(languages) == 1:
+        return
+    top = language_links(pagename, current, languages)
+    if current != "en":
+        top += notice(pagename, current)
+    context["body"] = top + context["body"]
+    if app.pid_book:
+        tags = hreflang_tags(pagename, languages, app.pid_book)
+        context["metatags"] = context.get("metatags", "") + tags
+
+
+def setup(app):
+    app.connect("builder-inited", _prepare)
+    app.connect("html-page-context", _add_links)
+    return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}
