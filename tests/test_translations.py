@@ -8,6 +8,7 @@ compare every translated paragraph with its English, and pin how the editions li
 import importlib
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -34,6 +35,14 @@ NUMBERS = {
     "nl": ",.",
 }
 DECADES = {"20 世纪 20 年代": "1920"}  # Chinese counts a decade within its century
+#: Languages that write the months, and many numbers that English spells out, in digits.
+DIGITS_FOR_WORDS = ("zh_CN", "ja", "ko")
+WORDS = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty"
+).split()
+ORDINALS = "zeroth first second third fourth fifth sixth seventh eighth ninth tenth".split()
+MONTHS = "- jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
 def messages(path: Path) -> list[tuple[str, str]]:
@@ -69,6 +78,26 @@ def numbers(text: str, language: str) -> list[str]:
     )
 
 
+def spelled_out(english: str) -> set[str]:
+    """The numbers a paragraph has as words, in digits: "9" for nine or ninth, "1" for January."""
+    words = re.findall(r"[a-z]+", english.lower())
+    return {
+        str(names.index(word))
+        for word in words
+        for names, word in ((WORDS, word), (ORDINALS, word), (MONTHS, word[:3]))
+        if word in names
+    }
+
+
+def same_numbers(english: str, text: str, language: str) -> bool:
+    """Whether a translation has the numbers of the English, written as its language writes them."""
+    expected, got = Counter(numbers(english, "en")), Counter(numbers(text, language))
+    if language in DIGITS_FOR_WORDS:
+        allowed = spelled_out(english)
+        got -= Counter({n: count for n, count in (got - expected).items() if n in allowed})
+    return got == expected
+
+
 CATALOGUES = [
     pytest.param(language, path, id=f"{language}:{path.stem}")
     for language in translations.EDITIONS
@@ -82,7 +111,7 @@ def test_a_translation_keeps_the_equations_links_and_numbers(language, path):
     assert pairs
     for english, text in pairs:
         assert marks(text) == marks(english), english[:60]
-        assert numbers(text, language) == numbers(english, "en"), english[:60]
+        assert same_numbers(english, text, language), english[:60]
 
 
 @pytest.mark.parametrize(("language", "path"), CATALOGUES)
@@ -96,6 +125,15 @@ def test_code_in_a_paragraph_is_compared_as_code_and_not_as_numbers():
     assert numbers("Il limite, ``ppf(0.975, df=11)``, vale 2,2.", "it") == numbers(english, "en")
     assert marks("Il limite, ``ppf(0.975, df=11)``, vale 2,2.") == marks(english)
     assert marks("Il limite, ``ppf(0,975, df=11)``, vale 2,2.") != marks(english)
+
+
+def test_a_number_that_english_spells_out_may_be_in_digits_where_that_is_usual():
+    english = "The nine runs of 05 January 2010 gave 63%."
+    assert same_numbers(english, "2010년 1월 05일의 실험 9회에서 63%를 얻었습니다.", "ko")
+    assert same_numbers(english, "2010년 일월 05일의 실험 아홉 번에서 63%를 얻었습니다.", "ko")
+    assert not same_numbers(english, "2010년 1월 05일의 실험 8회에서 63%를 얻었습니다.", "ko")
+    assert not same_numbers(english, "2010년 1월 05일의 실험 9회에서 얻었습니다.", "ko")
+    assert not same_numbers(english, "Die 9 Läufe vom 05. Januar 2010 ergaben 63 %.", "de")
 
 
 def test_the_row_of_links_leads_from_each_edition_to_the_others():
