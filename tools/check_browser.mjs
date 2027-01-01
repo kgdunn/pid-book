@@ -21,13 +21,11 @@
 // Needs Playwright and its Chromium: npm install -g playwright && npx playwright install
 // chromium. CHROMIUM_PATH points it at another Chromium; HTTPS_PROXY, when set, is used
 // for everything but the local server.
-import { execSync } from "node:child_process";
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { createServer } from "node:http";
-import { createRequire } from "node:module";
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { extname, join, resolve, sep } from "node:path";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { launch, serve } from "./site.mjs";
 
 const { values: args } = parseArgs({
   options: {
@@ -45,7 +43,7 @@ const SITE = resolve(args.site);
 const RUNNER = [
   ".github/workflows/run-in-browser.yml", "_static/css/run-in-browser", "_static/js/run-in-browser",
   "conf.py", "my-extensions/block_deps.py", "my-extensions/run_in_browser.py",
-  "tools/check_browser.mjs", "tools/check_code_blocks.py",
+  "tools/check_browser.mjs", "tools/check_code_blocks.py", "tools/site.mjs",
 ];
 const WARNING = /\b([A-Z]\w*Warning): (.*)/;
 
@@ -77,42 +75,9 @@ const pages = manifests.flatMap((m) =>
   [...new Set(m.blocks.filter((b) => !b.skip).map((b) => b.doc))].map((doc) => ({ chapter: m.chapter, doc, m })),
 );
 
-// ------------------------------------------------------------ the site, served locally
-// Pages are extensionless (conf.py: html_file_suffix = ""), so they go out as HTML.
-const TYPES = {
-  "": "text/html", ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
-  ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml",
-  ".csv": "text/csv", ".txt": "text/plain", ".woff2": "font/woff2", ".wasm": "application/wasm",
-};
-const server = createServer((req, res) => {
-  const path = join(SITE, decodeURIComponent(new URL(req.url, "http://x").pathname));
-  if (!(path + sep).startsWith(SITE + sep) || !existsSync(path) || statSync(path).isDirectory()) {
-    res.writeHead(404).end();
-    return;
-  }
-  res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream" });
-  res.end(readFileSync(path));
-});
-await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-const BASE = `http://127.0.0.1:${server.address().port}`;
-
-// ------------------------------------------------------------ the browser
-function playwright() {
-  // A local install, else a global one (npm install -g playwright).
-  for (const from of [import.meta.url, `${execSync("npm root -g").toString().trim()}/`]) {
-    try {
-      return createRequire(from)("playwright");
-    } catch {}
-  }
-  throw new Error("Playwright is not installed: npm install -g playwright && npx playwright install chromium");
-}
-const browser = await playwright().chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
-  // Chromium sends even 127.0.0.1 to a proxy unless the bypass names it.
-  proxy: process.env.HTTPS_PROXY
-    ? { server: process.env.HTTPS_PROXY, bypass: "<-loopback>,localhost,127.0.0.1" }
-    : undefined,
-});
+// ------------------------------------------------------------ the site and the browser
+const { server, base: BASE } = await serve(SITE);
+const browser = await launch();
 // One context: the pages share the browser's HTTP cache, so Pyodide downloads once.
 const context = await browser.newContext();
 

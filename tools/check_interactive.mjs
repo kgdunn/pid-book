@@ -1,0 +1,150 @@
+#!/usr/bin/env node
+// Use every interactive tool of the built book in headless Chromium, as a reader would, and
+// fail when one does not start, cannot be used from the keyboard, is wider than a phone,
+// keeps the old colours after a switch to dark mode, asks another site for anything, or
+// leaves a reader without JavaScript, or with a printed page, without the static figure.
+// TOOLS below adds what each tool must do. Its numbers are checked in tests/test_interactive.py.
+//
+// Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html]
+// Needs Playwright and its Chromium: see tools/check_browser.mjs.
+import { readdirSync, readFileSync } from "node:fs";
+import { extname, join, relative, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { launch, serve } from "./site.mjs";
+
+const { values: args } = parseArgs({ options: { site: { type: "string", default: "_build/html" } } });
+const SITE = resolve(args.site);
+const pages = readdirSync(SITE, { recursive: true, withFileTypes: true })
+  .filter((f) => f.isFile() && !extname(f.name))
+  .map((f) => relative(SITE, join(f.parentPath, f.name)))
+  .filter((path) => readFileSync(join(SITE, path), "utf-8").includes('class="pid-interactive"'));
+if (!pages.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
+
+const { server, base } = await serve(SITE);
+const browser = await launch();
+const problems = [];
+
+/** Open a page; `use` gets it with each tool on it, once the reader is there. */
+async function open(path, { offline, ...options }, use, before = () => {}) {
+  const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, ...options });
+  const page = await context.newPage();
+  const check = (ok, what) => ok || problems.push(`${path}: ${what}`);
+  page.on("pageerror", (e) => check(e.message.includes("PagefindUI"), `page error: ${e.message}`));
+  page.on("console", (m) => check(offline || !m.text().startsWith("interactive:"), m.text()));
+  await before(page);
+  await page.goto(`${base}/${path}`, { waitUntil: "load" });
+  for (const box of await page.locator(".pid-interactive").all()) {
+    await use({ page, box, check, name: await box.getAttribute("data-tool"), tool: box.locator(".pid-tool") });
+  }
+  await context.close();
+}
+const arrive = async ({ page, box }) => {
+  await box.scrollIntoViewIfNeeded();
+  await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
+};
+const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
+
+// ------------------------------------------------------------ what each tool must do
+const TOOLS = {
+  async influence({ page, tool, check }) {
+    const canvas = tool.locator("canvas");
+    const read = () => tool.locator("output").allTextContents();
+    const press = async (model) => {
+      await tool.locator(`[data-model=${model}]`).click();
+      await page.waitForFunction((b) => b.getAttribute("aria-pressed") === "true", await tool.locator(`[data-model=${model}]`).elementHandle());
+      return read();
+    };
+    const same = (got, want, what) => check(String(got) === String(want), `${what}: ${got}, not ${want}`);
+    same(await read(), ["0.038", "+10.07", "0.39"], "at the start, which is model A");
+    same(await press("C"), ["0.456", "+0.36", "0.06"], "model C");
+    same(await press("B"), ["0.456", "−15.94", "9.24"], "model B");
+
+    await canvas.press("ArrowUp");  // y alone changes, so the leverage does not
+    const [leverage, discrepancy] = await read();
+    check(leverage === "0.456" && discrepancy !== "−15.94", `an arrow up gave leverage ${leverage}, discrepancy ${discrepancy}`);
+
+    await press("B");
+    await canvas.scrollIntoViewIfNeeded();
+    const at = await canvas.boundingBox(), px = (x) => at.x + 34 + (x / 28) * (at.width - 44);
+    const py = (y) => at.y + at.height - 26 - ((y + 10) / 120) * (at.height - 36);
+    const scrolled = () => page.evaluate(() => scrollY), before = await scrolled();
+    const finger = await page.context().newCDPSession(page);
+    const touch = (type, x, y) => finger.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+    await touch("touchStart", px(25), py(35.98));
+    for (let k = 1; k <= 10; k++) await touch("touchMove", px(25) + k, py(35.98) - 10 * k);  // a finger is never quite straight
+    await touch("touchEnd");
+    const dragged = await read();
+    check(dragged[0] === "0.456" && dragged[2] !== "9.24", `a finger's drag straight up gave ${dragged}`);
+    check((await scrolled()) === before, "the page scrolled while a finger dragged the point");
+
+    await press("C");
+    await canvas.click({ position: { x: px(0.7) - at.x, y: py(-3.95) - at.y } });
+    same((await read())[2], "0.12", "the other point of model C, at x = 0.70");
+    check((await tool.locator("[aria-live]").textContent()).startsWith("The point at x = 0.70."), "the note does not name the point that was tapped");
+  },
+};
+
+// ------------------------------------------------------------ every tool
+const jobs = pages.flatMap((path) => [
+  open(path, { hasTouch: true }, async (at) => {
+    const { page, tool, check, name, box } = at, outside = [];
+    await page.waitForTimeout(1000);  // the page's own requests are over (MathJax comes from a CDN)
+    page.on("request", (r) => r.url().startsWith(base) || /^(data|blob):/.test(r.url()) || outside.push(r.url()));
+    await arrive(at);
+    check(await tool.isVisible(), `${name}: not visible`);
+    check(!(await box.locator("img").first().isVisible()), `${name}: the static figure is still there`);
+    const canvas = tool.locator("canvas").first(), text = await tool.textContent();
+    await canvas.press("ArrowUp");
+    check((await tool.textContent()) !== text, `${name}: the arrow keys change nothing`);
+    await canvas.press("ArrowDown");
+    const light = await pixels(canvas);
+    await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+    await page.waitForTimeout(200);
+    check((await pixels(canvas)) !== light, `${name}: not drawn again in dark mode`);
+    await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+    await page.emulateMedia({ media: "print" });
+    check((await box.locator("img").first().isVisible()) && !(await tool.isVisible()), `${name}: a printed page does not show the static figure`);
+    await page.emulateMedia({ media: "screen" });
+    check(!outside.length, `${name}: asked another site for ${outside}`);
+    if (TOOLS[name]) await page.reload().then(() => arrive(at)).then(() => TOOLS[name](at));
+    else check(false, `${name}: TOOLS in tools/check_interactive.mjs does not say what it must do`);
+  }),
+  open(path, { viewport: { width: 375, height: 700 } }, async (at) => {
+    await arrive(at);
+    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.className || e.tagName));
+    at.check(!wide.length, `${at.name}: wider than a 375 px phone: ${wide}`);
+  }),
+  open(path, { javaScriptEnabled: false }, async ({ box, tool, check, name }) => {
+    check((await box.locator("img").first().isVisible()) && !(await tool.count()), `${name}: without JavaScript the static figure is not shown`);
+  }),
+  // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
+  open(path, { offline: "tool" }, async ({ page, box, tool, check, name }) => {
+    await box.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    check((await box.locator("img").first().isVisible()) && !(await tool.count()), `${name}: a failed download does not leave the static figure`);
+  }, (page) => page.route(/\/js\/interactive\/(?!loader)/, (route) => route.abort())),
+  // On a slow connection a tool can come after the reader has passed its figure: the text must not move.
+  (() => {
+    let release;
+    const passed = new Promise((ok) => (release = ok));
+    const slow = (page) => page.route(/\/js\/interactive\/(?!loader)/, (route) => passed.then(() => route.continue()));
+    return open(path, {}, async ({ page, box, check, name }) => {
+      const text = box.locator("xpath=following::p[1]"), top = () => text.evaluate((p) => Math.round(p.getBoundingClientRect().top));
+      await page.waitForTimeout(1500);  // the equations have their height
+      await text.evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 100, behavior: "instant" }));
+      const was = await top(), height = (await box.boundingBox()).height;
+      check(!(await box.evaluate((b) => "ready" in b.dataset)), `${name}: this check did not hold the tool back`);
+      release();
+      await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
+      await page.waitForTimeout(300);
+      check((await box.boundingBox()).height !== height, `${name}: the heights are equal, so this check shows nothing`);
+      check(Math.abs((await top()) - was) <= 2, `${name}: the text below moved from ${was} to ${await top()} px when the tool came`);
+    }, slow);
+  })(),
+]);
+await Promise.all(jobs.map((job) => job.catch((e) => problems.push(String(e).slice(0, 400)))));
+await browser.close();
+server.close();
+for (const problem of problems) console.log(`FAIL ${problem}`);
+console.log(`${pages.length} page(s) with interactive tools, ${problems.length} problem(s)`);
+process.exit(problems.length ? 1 : 0);

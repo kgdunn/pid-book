@@ -15,7 +15,7 @@ PAPEROPT_letter = -D latex_paper_size=letter
 ALLSPHINXOPTS   = -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
 ALLRELAXEDOPTS  =  -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(RELAXOPTS) .
 
-.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run check-code check-code-chapter check-code-file check-run-deps check-browser check-factorial-links
+.PHONY: help setup clean clean-all html dirhtml singlehtml pickle json htmlhelp epub latex latexpdf text gettext linkcheck serve pre-commit-install pre-commit-run check-code check-code-chapter check-code-file check-run-deps check-browser check-interactive check-factorial-links
 
 .DEFAULT_GOAL := latexpdf
 
@@ -40,6 +40,7 @@ help:
 	@echo "  check-code-file     One RST file (after the files before it): make check-code-file FILE=path.rst"
 	@echo "  check-run-deps      Prove the Run in browser plans: CHAPTER=... for one chapter"
 	@echo "  check-browser       Click every Run in browser button in headless Chromium (after make html)"
+	@echo "  check-interactive   Use every interactive tool in headless Chromium (after make html)"
 	@echo "  clean               Remove build artifacts"
 	@echo "  clean-all           Also remove the venv and lockfile"
 	@echo
@@ -95,6 +96,9 @@ check-run-deps:	## Each Run in browser plan leaves its example as the whole chap
 
 check-browser:	## Click every Run in browser button in headless Chromium: needs make html, Playwright
 	node tools/check_browser.mjs $(if $(CHAPTER),--chapter $(CHAPTER),)
+
+check-interactive:	## Use every interactive tool in headless Chromium: needs make html, Playwright
+	node tools/check_interactive.mjs
 
 check-factorial-links:	## Each :factorial: link names an example factori.al publishes, linking back to its page
 	uv run python tools/check_factorial_links.py $(if $(INDEX),--index $(INDEX),)
