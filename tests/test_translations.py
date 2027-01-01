@@ -21,6 +21,7 @@ build_translations = importlib.import_module("build_translations")
 PAGE = "design-analysis-experiments/changing-one-single-variable-at-a-time"
 ROLE = re.compile(r":([\w+.-]+):`([^`<]*?)(?:<([^>]+)>)?`")
 SUBSTITUTION = re.compile(r"\|[\w+-]+\|")
+LITERAL = re.compile(r"``[^`]+``")
 
 #: How each edition writes a number: its decimal mark, and its thousands separator.
 NUMBERS = {
@@ -51,17 +52,17 @@ def messages(path: Path) -> list[tuple[str, str]]:
 
 
 def marks(text: str) -> list[str]:
-    """The equations, link targets and substitutions of a paragraph, in no particular order."""
+    """The equations, link targets, substitutions and code of a paragraph, in no particular order."""
     roles = [f"{role}:{(target or body).strip()}" for role, body, target in ROLE.findall(text)]
-    return sorted(roles + SUBSTITUTION.findall(text))
+    return sorted(roles + SUBSTITUTION.findall(text) + LITERAL.findall(text))
 
 
 def numbers(text: str, language: str) -> list[str]:
-    """The numbers of a paragraph as English writes them, outside its roles and links."""
+    """The numbers of a paragraph as English writes them, outside its roles, links and code."""
     decimal, thousands = NUMBERS.get(language, ".,")
     for decade, digits in DECADES.items():
         text = text.replace(decade, digits)
-    text = re.sub(r"`[^`]*`", "", text)
+    text = re.sub(r"`[^`]*`", "", LITERAL.sub("", text))
     text = re.sub(rf"(?<=\d){re.escape(thousands)}(?=\d{{3}}(?!\d))", "", text)
     return sorted(
         re.findall(r"\d+(?:\.\d+)?", text.replace(decimal, ".") if decimal != "." else text)
@@ -88,6 +89,13 @@ def test_a_translation_keeps_the_equations_links_and_numbers(language, path):
 def test_a_catalogue_belongs_to_a_page_of_the_book(language, path):
     page = path.relative_to(ROOT / "locale" / language / "LC_MESSAGES").with_suffix(".rst")
     assert (ROOT / page).is_file()
+
+
+def test_code_in_a_paragraph_is_compared_as_code_and_not_as_numbers():
+    english = "The cutoff, ``ppf(0.975, df=11)``, is 2.2."
+    assert numbers("Il limite, ``ppf(0.975, df=11)``, vale 2,2.", "it") == numbers(english, "en")
+    assert marks("Il limite, ``ppf(0.975, df=11)``, vale 2,2.") == marks(english)
+    assert marks("Il limite, ``ppf(0,975, df=11)``, vale 2,2.") != marks(english)
 
 
 def test_the_row_of_links_leads_from_each_edition_to_the_others():
