@@ -10,16 +10,16 @@ General approach for experimentation
 
 .. Reference: p 251 of BHH2, and personal experience
 
-We complete this section with some guidance for experimentation in general. The main point is that experiments are never run in one go. You will always have more questions after the first round. Box, Hunter and Hunter provide two pieces of guidance on this:
+We complete this section with some guidance for experimentation in general. The main point is that experiments are never run in one go. You will always have more questions after the first round. Box, Hunter and Hunter (*Statistics for Experimenters*, 2nd edition, Wiley, 2005) provide two pieces of guidance on this:
 
 	#.	.. _kg-after-the-experiment:
 
-		The best time to run an experiment is after the experiment. You will discover things from the previous experiment that you wish you had considered the first time around.
+		"The best time to plan an experiment is after you've done it", a remark that they credit to R. A. Fisher. You will discover things from the previous experiment that you wish you had considered the first time around.
 	#.	.. _kg-budget-rule:
 
 		.. _kg-randomization-replication-and-blocking:
 
-		For the above reason, do not spend more than 20% to 25% of your time and budget on your first group of experiments. Keep some time aside to add more experiments and learn more about the system.
+		For the above reason, and as a rough rule, spend only about 25% of your time and budget on your first group of experiments. Keep some time aside to add more experiments and learn more about the system.
 
 Three principles underpin the design of any experiment: randomization, replication, and blocking. :ref:`Randomization <DOE-randomization>` runs the experiments in random order, so that unmeasured disturbances show up as noise rather than biasing a particular factor. Replication repeats one or more factor-level combinations, which gives a *model-independent* estimate of the noise (the :ref:`pure error <DOE-lack-of-fit>`), separate from the residuals of any fitted model. :ref:`Blocking <DOE_blocking_section>` groups the runs so that a known nuisance source of variation, such as a change of raw-material batch or a passage of time, is absorbed by a block effect instead of contaminating the factor effects. Replicates that fall in different blocks also differ by the block effect, so pure error comes only from replicates within the same block.
 

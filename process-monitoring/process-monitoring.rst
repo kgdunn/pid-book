@@ -77,7 +77,7 @@ References and readings
 .. index::
 	pair: references and readings; process monitoring
 
-#.	**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, Chapter 14 (2nd edition)
+#.	**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005, Chapter 14.
 
 #.	**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*.
 

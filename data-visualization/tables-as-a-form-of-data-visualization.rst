@@ -40,8 +40,7 @@ Three common pitfalls to avoid:
 #.	*Avoid using* :index:`pie charts <pair: pie chart; visualization>` *when tables will do.*
 
 	Pie charts are tempting when we want to graphically break down a quantity into components. I
-	have used them erroneously myself (here is an example on a website that I helped with:
-	https://www.macc.mcmaster.ca/gradstudies.php). We won't go into details here, but I strongly
+	have used them erroneously myself. We won't go into details here, but I strongly
 	suggest you read the convincing evidence of :index:`Stephen Few <single: Few, Stephen>` in:
 	`"Save the pies for dessert" <https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The key
 	problem is that the human eye decodes angles less accurately than it judges positions on a

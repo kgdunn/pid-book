@@ -284,9 +284,9 @@ unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data.
 
 Batch 20, chosen for the overlay, is one to keep in mind; the plant classed it good. Its dryer
 temperature averaged 33.8 °C over the solvent-collection phase against 23.7 °C for the other
-batches. The original study gives the temperatures in degrees Celsius, the collector level in
-percent fill and the agitator speed in RPM; the units of the pressures and the sampling interval
-are not given, and are written as units on this page.
+batches. The original study gives the temperatures in degrees Celsius, the dryer pressure in mmHg, the
+collector level in percent fill and the agitator speed in RPM. It does not give the unit of the
+differential pressure or the sampling interval; these are written as units on this page.
 
 Product quality on its own
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -700,7 +700,9 @@ components leave in the chemistry block's residual is not examined here.
 The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to
 4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out
 value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks
-together buy: a prediction that is still weak, but higher than either block gives alone.
+together buy: a prediction that is still weak, but higher than either block gives alone. With only 46
+batches, the standard error of each of these held-out values is at least as large as the value
+itself, so none of the three is clearly above zero.
 
 .. table:: Quality explained, as a cumulative percentage, with the chemistry and
    operating-condition blocks used together, added to the earlier table. The multiblock row
@@ -930,7 +932,7 @@ tags by :math:`K = 325` samples.
 	most of it lies in the solvent-collection phase.
 
 The squared residual of batch 20 belongs to the dryer pressure (49%), most of it in the first
-phase (58% of the total). Its dryer pressure sat at 85 units against 37 for the average batch
+phase (58% of the total). Its dryer pressure sat at 85 mmHg against 37 for the average batch
 through solvent collection, where its dryer temperature also ran hot in the :ref:`raw trajectory
 overlay <APPS_batch_case_fmc_overlay>`. The temperatures, power and torque share the rest.
 

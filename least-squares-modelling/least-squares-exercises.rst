@@ -498,7 +498,7 @@ Exercises
 
 	The production of low density polyethylene is carried out in long, thin pipes at high temperature and pressure (1.5 kilometres long, 50mm in diameter, 500 K, 2500 atmospheres). One quality measurement of the LDPE is its melt index. Laboratory measurements of the melt index can take between 2 to 4 hours. Being able to predict this melt index, in real time, allows for faster adjustment to process upsets, reducing the product's variability. There are many variables that are predictive of the melt index, but in this example we only use a temperature measurement that is measured along the reactor's length.
 
-	These are the data of temperature (K) and melt index (units of melt index are "grams per 10 minutes").
+	These are the data of temperature (K) and melt index (units of melt index are "grams per 10 minutes"), made up for this exercise. A higher temperature gives shorter polymer chains, and so a higher melt index.
 
 	.. Previous table
 		======================= ======================
@@ -506,24 +506,24 @@ Exercises
 		----------------------- ----------------------
 		(Kelvin)       			(g per 10 mins)
 		======================= ======================
-		     441       			  9.3
-		     453       			  6.6
-		     461       			  6.6
-		     470       			  7.0
-		     478       			  6.1
-		     481       			  3.5
-		     483       			  2.2
-		     485       			  3.6
-		     499       			  2.9
-		     500       			  3.6
-		     506       			  4.2
-		     516       			  3.5
+		     441       			  0.6
+		     453       			  3.3
+		     461       			  3.3
+		     470       			  2.9
+		     478       			  3.8
+		     481       			  6.4
+		     483       			  7.7
+		     485       			  6.3
+		     499       			  7.0
+		     500       			  6.3
+		     506       			  5.7
+		     516       			  6.4
 		======================= ======================
 
 	=============================================  === === === === === === === === === === === ===
 	**Temperature** = :math:`T` [Kelvin]           441 453 461 470 478 481 483 485 499 500 506 516
 	---------------------------------------------  --- --- --- --- --- --- --- --- --- --- --- ---
-	**Melt index** = :math:`m`  [g per 10 mins]    9.3 6.6 6.6 7.0 6.1 3.5 2.2 3.6 2.9 3.6 4.2 3.5
+	**Melt index** = :math:`m`  [g per 10 mins]    0.6 3.3 3.3 2.9 3.8 6.4 7.7 6.3 7.0 6.3 5.7 6.4
 	=============================================  === === === === === === === === === === === ===
 
 
@@ -531,8 +531,8 @@ Exercises
 
 		* Number of samples, :math:`n = 12`
 		* Average temperature = :math:`\overline{T} = 481` K
-		* Average melt index, :math:`\overline{m} = 4.925` g per 10 minutes.
-		* The summed product, :math:`\sum_i{\left(T_i-\overline{T}\right)\left(m_i - \overline{m}\right)} = -422.1`
+		* Average melt index, :math:`\overline{m} = 4.975` g per 10 minutes.
+		* The summed product, :math:`\sum_i{\left(T_i-\overline{T}\right)\left(m_i - \overline{m}\right)} = 422.1`
 		* The sum of squares, :math:`\sum_i{\left(T_i-\overline{T}\right)^2} = 5469.0`
 
 	#.	Use this information to build a predictive linear model for melt index from the reactor temperature.
@@ -546,12 +546,12 @@ Exercises
 
 			Residuals:
 			       Min         1Q     Median         3Q        Max
-			  -2.57706   -0.73723    0.12997    1.20355    1.28112
+			  -1.28112   -1.20355   -0.12997    0.73723    2.57706
 
 			Coefficients:
 			               Estimate  Std. Error   t value    Pr(>|t|)
-			(Intercept)    --------     8.60936   4.88515     0.00064
-			Temperature    --------     0.01788  -4.31734     0.00152
+			(Intercept)    --------     8.60936  -3.73524     0.00388
+			Temperature    --------     0.01788   4.31734     0.00152
 
 			Residual standard error: 1.322 on 10 degrees of freedom
 			Multiple R-squared:  0.6508,	Adjusted R-squared:  0.6159
@@ -572,10 +572,10 @@ Exercises
 
 	.. math::
 
-		b_1 &= \dfrac{ -422.1 }{ 5469.0 } = - 0.0772 \frac{\text{g per 10 minutes}}{K}\\
-		b_0 &= 4.925 + 0.0772 \times 481 = 42.1 \text{g per 10 minutes}
+		b_1 &= \dfrac{ 422.1 }{ 5469.0 } = 0.0772 \frac{\text{g per 10 minutes}}{K}\\
+		b_0 &= 4.975 - 0.0772 \times 481 = -32.2 \text{ g per 10 minutes}
 
-	A predictive model of melt flow is: :math:`\hat{m} = 42.1 - 0.0772 \times T`
+	A predictive model of melt flow is: :math:`\hat{m} = -32.2 + 0.0772 \times T`
 
 	#.	The standard error, :math:`S_E` can be read directly from the software output as 1.322 g per 10 minutes. If you like, you could also have calculated it by hand, using the above predictive model, calculating residuals (:math:`e_i = m_i - \hat{m}_i`), from which the standard error is :math:`\sqrt{\dfrac{\sum_i^n{e_i^2}}{n-k}}`, where :math:`n=12` and :math:`k=2` (there are 2 parameters in the model). However I recommend you always use the software output and avoid these tedious hand calculations.
 
@@ -590,8 +590,8 @@ Exercises
 		\begin{array}{rcccl}
 			- c_t                			&\leq& \dfrac{b_1 - \beta_1}{S_E(b_1)} &\leq &  +c_t\\
 			b_1 - c_t S_E(b_1)   			&\leq& \beta_1                         &\leq&	b_1 + c_t S_E(b_1) \\
-			-0.0772 - 2.23 \times 0.01788	&\leq& \beta_1                         &\leq&	-0.0772 + 2.23 \times 0.01788 \\
-			-0.117							&\leq& \beta_1                         &\leq&	-0.037
+			0.0772 - 2.23 \times 0.01788	&\leq& \beta_1                         &\leq&	0.0772 + 2.23 \times 0.01788 \\
+			0.037							&\leq& \beta_1                         &\leq&	0.117
 		\end{array}
 
 	You may also have chosen to answer at the 99% confidence level:
@@ -600,8 +600,8 @@ Exercises
 
 		\begin{array}{rcccl}
 			b_1 - c_t S_E(b_1)   			&\leq& \beta_1                         &\leq&	b_1 + c_t S_E(b_1) \\
-			-0.0772 - 3.17 \times 0.01788	&\leq& \beta_1                         &\leq&	-0.0772 + 3.17 \times 0.01788 \\
-			-0.134							&\leq& \beta_1                         &\leq&	-0.0205
+			0.0772 - 3.17 \times 0.01788	&\leq& \beta_1                         &\leq&	0.0772 + 3.17 \times 0.01788 \\
+			0.0205							&\leq& \beta_1                         &\leq&	0.134
 		\end{array}
 
 	This shows, at which ever confidence level (95% or 99%), the range within which we can expect to find the true slope coefficient. This slope represents the magnitude by which the melt index changes, on average, for a one degree change in temperature. If we plan to manipulate the melt index using temperature, then this range will help us estimate an upper and lower bound for the effort required to adjust the melt index.

@@ -197,6 +197,23 @@ have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-val
 more. The second-order terms selected are exactly those in the simulator's models, a check that
 only a simulation allows.
 
+That result depends on the heredity setting. Strong heredity suits this screen: it has six candidate
+factors, only 17 runs, and three main effects that are large. The same data without heredity:
+
+.. code-block:: python
+
+	for response in ["yield", "impurity"]:
+	    free = analyze_omars(screen.design[names], screen_obs[response],
+	                         quadratic_heredity="none", interaction_heredity="none")
+	    terms = free.active_main_effects + free.active_quadratics + free.active_interactions
+	    print(f"{response}: {terms}")
+	# yield: ['T', 't', 'C', 'T^2', 'S^2', 'T:C', 't:S']
+	# impurity: ['T', 't', 'C', 't^2']
+
+For the yield, the search now picks two terms in the stirrer speed, which the simulator does not
+have, and misses the curvature in reaction time and in catalyst loading. The impurity model is
+the same.
+
 For the team, the second experiment needs three factors instead of six, and pressure, stirrer
 speed and feed ratio can be held wherever is most convenient.
 
