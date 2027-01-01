@@ -1,0 +1,12 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/index.rst
+msgid "Design and Analysis of Experiments"
+msgstr "Plans d'expériences et analyse des résultats"
