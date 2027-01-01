@@ -723,9 +723,16 @@ What the run count buys
 
 Thirty batches in six to seven weeks is a real cost, and the question a team will ask is whether
 seventeen, or thirteen, would have done, and whether a few more runs would have paid for
-themselves. The simulator can answer it, because the same study
-can be rerun at every size with fresh disturbance draws, and each rerun scored the same way:
-follow the recipe the fitted model recommends, and read the true titer there.
+themselves. The simulator can answer it, because a study can be rerun at every size with fresh
+disturbance draws, and each rerun scored the same way: follow the recipe the fitted model
+recommends, and read the true titer there. A campaign that declares no effect active keeps the
+current recipe and gains nothing.
+
+These campaigns are simpler than the study above. Each design is run as generated, without blocks
+and without added centre runs: the OMARS designs hold one centre run, and the two classical designs
+hold three. The designs of 13 and 17 runs are generated for a model with main effects and
+quadratics, because an OMARS design in four factors needs 21 runs to estimate the full second-order
+model; the larger ones are generated for that model.
 
 .. figure:: ../figures/doe/omars-worked-study-tradeoff.png
 	:source: doe/omars-worked-study-tradeoff.py
@@ -808,6 +815,9 @@ follow the recipe the fitted model recommends, and read the true titer there.
   found, so the median campaign gains nothing, and a campaign that finds only interactions follows
   them to an edge of the region. At 17 runs the feed rate is found, but a design that finds it
   without the hold-temperature curvature sends the hold to an edge of the region.
+* **The feed rate** is declared more often at 17 runs than at 21 or 27. The main effects are tested
+  against an error estimate that is about half as large at 17 runs, so the same effect stands out
+  more.
 * **21 runs**, the frontier, fits the full model but finds the hold-temperature curvature in only
   half of the campaigns; its variance factor for that term is the largest of the three ``Full``
   sizes.
@@ -815,6 +825,8 @@ follow the recipe the fitted model recommends, and read the true titer there.
   nearly as much as the median campaign at 27 runs.
 * **27 and 31 runs** find all three effects in 85% of campaigns or more; the four extra runs raise
   the lower tail but not the median, which the form of the model limits.
+* **The campaign of the worked study** gained 1.169 g/L, more than nine out of ten of the 27-run
+  campaigns here. The median 27-run campaign gains 46% of what was available, not 58%.
 * **Box-Behnken** has the highest median but finds the interaction in 41% of campaigns; missing it
   leaves the hold and the downshift at today's settings, so the median campaign raises only the
   feed rate, which here does better than moving them. Its 10th percentile is the lowest of the

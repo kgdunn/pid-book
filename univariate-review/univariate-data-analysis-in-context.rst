@@ -53,7 +53,7 @@ References and readings
 
 Any standard statistics text book will cover the topics from this part of the book in much greater depth than this book. Some that you might refer to:
 
-#. **Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, Chapter 2.
-#. Hodges and Lehmann, *Basic Concepts of Probability and Statistics*.
-#. Hogg and Ledolter, *Engineering Statistics*.
+#. **Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005, Chapter 2.
+#. Hodges and Lehmann, *Basic Concepts of Probability and Statistics*, 2nd edition, SIAM, 2005.
+#. Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, Pearson, 2010.
 #. Montgomery and Runger, *Applied Statistics and Probability for Engineers*.

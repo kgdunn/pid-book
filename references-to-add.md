@@ -46,7 +46,7 @@ upgraded from plain text or external link to a catalogue hyperlink.
   Cited as recommended reading in `univariate-review/univariate-data-analysis-in-context.rst` and again in `univariate-review/t-distribution.rst:56` ("From Box, Hunter and Hunter, 1st edition, p 50-51"). Major standard reference for both this chapter and Chapter 5 (DOE).
 - **Hodges and Lehmann**, *Basic Concepts of Probability and Statistics*.
   Cited in `univariate-review/univariate-data-analysis-in-context.rst` references list.
-- **Hogg and Ledolter**, *Engineering Statistics*.
+- **Hogg and Ledolter (2010)**, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, Pearson.
   Cited in `univariate-review/univariate-data-analysis-in-context.rst` references list.
 - **Montgomery and Runger**, *Applied Statistics and Probability for Engineers*. Wiley.
   Cited in `univariate-review/univariate-data-analysis-in-context.rst` references list. Also cited in Chapter 3 (`process-monitoring/process-monitoring.rst`) and Chapter 4 (`least-squares-modelling/least-squares-modelling.rst`) reference lists.

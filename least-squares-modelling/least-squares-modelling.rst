@@ -92,13 +92,13 @@ References and readings
 
 This section is only a simple review of the least squares model. More details may be found in these references.
 
--	**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, Sage.
+-	**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3rd edition, Sage, 2016.
 
 -	**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, 3rd edition, Wiley, 1998.
 
 -	Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd edition), Wiley, 2005.
 
--	Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, Prentice Hall.
+-	Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, Pearson, 2010.
 
 -	Montgomery and Runger, *Applied Statistics and Probability for Engineers*, Wiley.
 

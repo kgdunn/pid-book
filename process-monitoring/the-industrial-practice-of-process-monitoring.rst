@@ -87,7 +87,7 @@ A monitoring system can have a large economic value. The ArcelorMittal example a
 	:scale: 80
 	:alt: Breakouts per year from 1988 to 2006: between 8 and 23 a year before multivariate monitoring began in 1997, and 9 or fewer a year from then on
 
-The economic savings and increased productivity is in the millions of dollars per year, as each breakout costs around $200,000 to $500,000 due to process shutdowns and/or equipment damage.
+By the company's own figures, given in a conference presentation, each breakout costs around $200,000 to $500,000 in process shutdowns and equipment damage. The savings are therefore in the millions of dollars per year.
 
 .. FUTURE: Agnico-Eagle monitoring
 .. FUTURE: show how a scatter plot can be used

@@ -16,7 +16,8 @@ figure below tries to convince you:
 	:alt: Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50 kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413 degrees. The right plot shows the bone mineral density, in grams per square centimetre, against the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs to about 0.75 near 800 hairs, with more scatter than in the left plot.
 
 The left-hand plot shows measurements from a distillation column: the vapour pressure of the product
-falls as a temperature in the column rises, because of a real physical mechanism. The right-hand
+falls as a temperature in the column rises, because of a real physical mechanism. (The data set does
+not state the unit of the vapour pressure; we take it to be kPa.) The right-hand
 plot shows (simulated) data of the number of white hairs on a person's scalp against their bone
 mineral density. The negative correlation is just as clear, yet neither variable causes the other:
 both change with a third variable that is not on the plot, the person's age. Such a hidden third

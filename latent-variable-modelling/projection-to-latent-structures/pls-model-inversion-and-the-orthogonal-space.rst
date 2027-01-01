@@ -1084,6 +1084,12 @@ described. `Paris and co-workers (2021)
 do exactly this, constraining the region by the 95% :math:`T^2` limit so it stays inside the space the
 data support.
 
+When the target cannot be reached exactly, or the inputs have limits of their own, the choice of a
+point is usually written as a constrained optimization: minimize the distance to the target, subject
+to limits on :math:`T^2`, on the SPE and on the inputs (García-Muñoz and co-workers, `2006
+<https://doi.org/10.1021/ie060314g>`__ and `2008 <https://doi.org/10.1021/ie071437j>`__; Tomba,
+Barolo and García-Muñoz, `2012 <https://doi.org/10.1021/ie301214c>`__).
+
 The idea is as old as the method. Jaeckle and MacGregor called the result a *window of process operating
 conditions*: they moved along the null space over a range that kept the conditions within those seen in
 the past, then applied engineering judgement to pick a point in that window, such as the most economical
