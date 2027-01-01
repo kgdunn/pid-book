@@ -1423,14 +1423,14 @@ nodes:
   evidence: design-analysis-experiments/mixture-experiments.rst:48
   quote: "Geometrically, the allowed settings form a *simplex*. For three ingredients this is a triangle,"
 - id: ex_cost_bioreactor
-  name: Bioreactor by COST
+  name: Reactor by COST
   type: Example
-  definition: Changing temperature, then substrate concentration, one at a time over eight runs raises yield from
+  definition: Changing temperature, then substrate concentration, one at a time over eight runs raises conversion from
     63% to 69.7%, but stops at a suboptimal point.
   aliases: []
   book_label: DOE-COST-approach
   evidence: design-analysis-experiments/changing-one-single-variable-at-a-time.rst:48
-  quote: We're proud of ourselves because we have boosted our yield from 63% to 67%, and then from 67% to 69.7%.
+  quote: We're proud of ourselves because we have boosted our conversion from 63% to 67%, and then from 67% to 69.7%.
 - id: ex_tea
   name: The lady tasting tea
   type: Example

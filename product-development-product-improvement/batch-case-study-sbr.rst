@@ -54,9 +54,8 @@ noise the simulation adds and nothing that differs between batches. Scaled to un
 would weigh as much as the informative ones, so the model uses the six trajectories of the reactor
 itself, which ``load_sbr`` reads from the workbook.
 
-Two numberings of the samples appear on this page. An onset, an alarm and "after :math:`k` samples"
-count the samples from one; the horizontal axis of an overlay, departure or forecast figure numbers
-them from zero, so an onset reported as 104 sits at 103 on such an axis.
+The samples are numbered from one on this page, in the text and in the figures, so an onset reported
+as 104 sits at 104 on the axis.
 
 .. code-block:: python
 
@@ -89,16 +88,18 @@ them from zero, so an onset reported as 104 sits at 103 on such an axis.
 	# figure colours
 	GREY, ORANGE, AQUA, BLUE, PURPLE = "#c8c8c8", "#c55a11", "#1baf7a", "#1f3d7a", "#6f42c1"
 
+	sample_number = np.arange(1, 201)          # every batch is aligned to 200 samples
+
 	def overlay(batches, tag, highlight):
 	    """One tag for every batch in grey, with the batches in `highlight` (id -> colour)
 	    drawn on top."""
 	    fig = go.Figure()
 	    for batch_id, batch in batches.items():
 	        if batch_id not in highlight:
-	            fig.add_trace(go.Scatter(y=batch[tag], mode="lines",
+	            fig.add_trace(go.Scatter(x=sample_number, y=batch[tag], mode="lines",
 	                                     line=dict(color=GREY, width=1), showlegend=False))
 	    for batch_id, colour in highlight.items():
-	        fig.add_trace(go.Scatter(y=batches[batch_id][tag], mode="lines",
+	        fig.add_trace(go.Scatter(x=sample_number, y=batches[batch_id][tag], mode="lines",
 	                                 name=f"batch {batch_id}",
 	                                 line=dict(color=colour, width=3)))
 	    fig.update_layout(title=tag, xaxis_title="Sample [aligned time]", height=320)
@@ -548,12 +549,12 @@ to look, not that there is a fault.
 	    for col in range(6):
 	        # signed distances, not their absolute value: the sign says whether the tag
 	        # ran above or below the others
-	        fig.add_trace(go.Scatter(y=z_robust[batch_id][:, col], mode="lines",
+	        fig.add_trace(go.Scatter(x=sample_number, y=z_robust[batch_id][:, col], mode="lines",
 	                                 name=f"batch {batch_id}, robust",
 	                                 line=dict(color=colour, width=1.5),
 	                                 showlegend=(col == 0)),
 	                      row=row, col=col + 1)
-	        fig.add_trace(go.Scatter(y=z[batch_id][:, col], mode="lines",
+	        fig.add_trace(go.Scatter(x=sample_number, y=z[batch_id][:, col], mode="lines",
 	                                 name=f"batch {batch_id}, mean and sd",
 	                                 line=dict(color=colour, width=1, dash="dash"),
 	                                 showlegend=(col == 0)),
@@ -1255,13 +1256,13 @@ against the zero line.
 	    # each sample.
 	    spread = np.stack([z_form(t)[tag].to_numpy() for t in normal.values()])
 	    lo, hi = np.percentile(spread, 5, axis=0), np.percentile(spread, 95, axis=0)
-	    fig = go.Figure([go.Scatter(x=[*range(len(lo)), *reversed(range(len(hi)))],
+	    fig = go.Figure([go.Scatter(x=[*sample_number, *reversed(sample_number)],
 	                                y=[*lo, *reversed(hi)], fill="toself",
 	                                fillcolor="rgba(200, 200, 200, 0.45)", line_width=0,
 	                                name="normal batches, middle 90%")])
 	    fig.update_layout(title=tag, xaxis_title="Sample [aligned time]", height=320)
 	    z_actual = z_form(trajectories[batch_id])[tag]
-	    fig.add_trace(go.Scatter(y=z_actual, mode="lines",
+	    fig.add_trace(go.Scatter(x=sample_number, y=z_actual, mode="lines",
 	                             name=f"batch {batch_id}, what happened",
 	                             line=dict(color=colour, width=1), opacity=0.4))
 	    # the later one apart
@@ -1269,16 +1270,16 @@ against the zero line.
 	                                           (colour, BLUE), (2, 3)):
 	        forecast = z_form(reference.predict_online(trajectories[batch_id],
 	                                                   upto_k=k).forecast)[tag]
-	        fig.add_trace(go.Scatter(x=forecast.index[k:], y=forecast.iloc[k:],
+	        fig.add_trace(go.Scatter(x=sample_number[k:], y=forecast.iloc[k:],
 	                                 mode="lines", name=f"forecast from sample {k}",
 	                                 line=dict(color=line_colour, width=width, dash=dash)))
 	        # the jump from the data used
-	        fig.add_trace(go.Scatter(x=[k - 1, k - 1],
+	        fig.add_trace(go.Scatter(x=[k, k],
 	                                 y=[z_actual.iloc[k - 1], forecast.iloc[k]],
 	                                 mode="lines",
 	                                 line=dict(color=line_colour, width=1.5),
 	                                 showlegend=False))
-	    fig.add_trace(go.Scatter(y=z_actual.iloc[:from_samples[0]], mode="lines",
+	    fig.add_trace(go.Scatter(x=sample_number, y=z_actual.iloc[:from_samples[0]], mode="lines",
 	                             name=f"batch {batch_id}, observed",
 	                             line=dict(color=colour, width=3)))
 	    fig.add_hline(y=0, line_color=GREY)

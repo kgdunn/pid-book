@@ -100,7 +100,7 @@ This section is only a simple review of the least squares model. More details ma
 
 -	Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, Pearson, 2010.
 
--	Montgomery and Runger, *Applied Statistics and Probability for Engineers*, Wiley.
+-	Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, 2018.
 
 ..	Efron, Hastie, Johnstone and Tibshirani, `Least Angle Regression <https://www.jstor.org/stable/3448465>`_, *The Annals of Statistics*, **32**, p 407-451, 2004.
 

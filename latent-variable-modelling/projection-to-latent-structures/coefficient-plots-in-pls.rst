@@ -12,11 +12,11 @@ There are models where the number of components is of moderate size, around |A| 
 .. sidebar:: Caution using the coefficients
 	:class:	caution
 
-	It is not recommended that PLS be implemented in practice as described here. In other words, do not try to make PLS like multiple linear regression and go directly from the |X|'s to the |Y|'s using :math:`\widehat{\mathbf{y}}'_\text{new} = \mathbf{x}'_\text{new} \beta`.
+	The coefficients turn PLS into something like multiple linear regression: they go directly from the |X|'s to the |Y|'s, using :math:`\widehat{\mathbf{y}}'_\text{new} = \mathbf{x}'_\text{new} \beta`. The prediction is the same as the one through the scores, but the checks on the way are lost.
 
-	Instead, one of the major benefits of a PLS model is that we first calculate the scores, then verify |T2| and SPE are below their critical limits, e.g. 95% limits. If so, then we go ahead and calculate the predictions of |Y|. Direct calculation of |Y| bypasses this helpful information. Furthermore, using the :math:`\beta` coefficients directly means that we cannot handle missing data.
+	One of the major benefits of a PLS model is that we first calculate the scores, then verify |T2| and SPE are below their critical limits, e.g. 95% limits. If so, then we go ahead and calculate the predictions of |Y|. Direct calculation of |Y| bypasses this helpful information. Furthermore, using the :math:`\beta` coefficients directly means that we cannot handle missing data.
 
-	*Only use the coefficients to learn about your system*. Do not use them for prediction.
+	*Use the coefficients to learn about your system*, and predict through the scores.
 
 The coefficient plot is derived as follows. First preprocess the new observation, :math:`\mathbf{x}_\text{new,raw}`, to obtain :math:`\mathbf{x}_\text{new}`.
 
