@@ -113,7 +113,7 @@ export default function (stage) {
       ${meter("value", "", " ")}
       <div><div class="pid-tool__buttons"><button type="button" class="best" aria-pressed="false">Best line</button>
         <button type="button" class="outlier" aria-pressed="false">Add an outlier</button>
-        <button type="button" class="centre" aria-pressed="false">Measure x from its mean</button><button type="button" class="pid-tool__play"></button></div>
+        <button type="button" class="centre" aria-pressed="false">Use x in deviation form</button><button type="button" class="pid-tool__play"></button></div>
       <p class="pid-tool__hint">Drag a handle of the line, the ring on the bowl, or any data point up or down. The mark on the bar is the lowest value possible.</p></div>
     </div>`;
   const [left, right] = ["canvas.line", "canvas.bowl"].map((s) => stage.querySelector(s)), button = (name) => stage.querySelector(`.${name}`);
