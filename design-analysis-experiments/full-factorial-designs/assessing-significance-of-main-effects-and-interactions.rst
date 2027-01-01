@@ -72,6 +72,9 @@ The example below is from a :math:`2^4` full factorial (four factors, sixteen ru
 	colours = [orange if coefficients[name] > 0 else blue for name in ordered]
 	fig = go.Figure(go.Bar(x=[abs(coefficients[name]) for name in ordered],
 	                       y=ordered, orientation="h", marker_color=colours))
+	# Lenth's two margins of error; the next section shows how to calculate them.
+	fig.add_vline(x=3.37, line_dash="dash", annotation_text="ME")
+	fig.add_vline(x=6.85, line_dash="dot", annotation_text="SME")
 	fig.update_layout(xaxis_title_text="|coefficient|", yaxis_title_text="Term",
 	                  showlegend=False)
 	fig.show()
@@ -80,7 +83,7 @@ The example below is from a :math:`2^4` full factorial (four factors, sixteen ru
 	:align: left
 	:scale: 30
 	:width: 900px
-	:alt: Pareto plot of effect magnitudes from a full factorial
+	:alt: A Pareto plot of the 15 terms of a two-level factorial in four factors, as horizontal bars of the size of each coefficient. From large to small: A, AC, AD, D and C, between 10.8 and 4.9, and then ten terms below 2.1. AC and four of the small terms are negative. A dashed line at 3.37 marks the margin of error, ME, and a dotted line at 6.85 the simultaneous margin of error, SME. A, AC, AD and D lie beyond both lines, and C lies between them.
 
 Each bar is coloured by the *sign* of its effect: orange for a positive coefficient and blue for a negative one (the colourblind-safe Okabe-Ito pair), so the bar length shows the magnitude while its colour shows the direction. The two dashed and dotted vertical lines in the figure are the Lenth margins of error introduced in the :ref:`next section <DOE-lenth-method>`; they, not the colour, mark where significance begins.
 
