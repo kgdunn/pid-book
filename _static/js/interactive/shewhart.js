@@ -65,7 +65,7 @@ export default function (stage) {
     const v = values.at(-1), i = values.length;
     if (i > START && v < Y[1] && v > Y[0]) plot.line([[i, v], [base + reach * density((v - shift) / sd), v]], signal ? c.ochre : c.accent, 1.25, [2, 3]);
 
-    find(".now").textContent = (signal === null ? `${Math.max(values.length - START, 0)} subgroups after the shift, and no signal yet.` : `Signal after ${signal} subgroup${signal > 1 ? "s" : ""}.`)
+    find(".now").textContent = (signal === null ? `${Math.max(values.length - START, 0)} subgroups after the shift, and no signal yet.` : `Signal detected after ${signal} subgroup${signal > 1 ? "s" : ""}.`)
       + (shift ? "" : " There is no shift: a signal is a false alarm.") + (lengths.length ? ` Last runs: ${lengths.join(", ")}.` : "");
     stage.querySelector('[data-meter="beta"] output').textContent = printed.toFixed(4);
     stage.querySelector('[data-meter="beta"] i').style.width = `${100 * beta}%`;

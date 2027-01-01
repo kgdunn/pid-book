@@ -51,7 +51,7 @@ export default function (stage) {
         <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, with K = 0.5σ and H = 5σ. The chart shows C⁺, for a shift up. The averages also count C⁻, for a shift down.</p>
       </div>
     </div>`;
-  const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), uniform = seeded(119);  // its first run is close to the averages in the table
+  const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), uniform = seeded(314);  // the three runs of the play are then close to the averages in the table
   const [placing, sizing, weighing] = ["#three-when", "#three-shift", "#three-lambda"].map(find);
   let when = 20, size = 0.75, lambda = 0.1, noise = [], request = 0, last = 0, wait = 0, plot, signals = {}, known = "";
 
@@ -81,7 +81,7 @@ export default function (stage) {
       const first = signals[key], out = find(`.${key} output`), end = upTo[key], own = { shewhart: x, ewma: m.ewma, cusum: m.cusum.map(([up]) => up) }[key];
       if (first !== null) p.dot(end, own[end - 1], p.c.ochre, 6);
       p.ring(at, key === "cusum" ? 0 : MU, getComputedStyle(canvases[0]).getPropertyValue("--mean").trim(), 6);
-      out.textContent = first === null ? `no signal${t < COUNT ? " yet" : ""}` : size ? `signal after ${first}` : "false alarm";
+      out.textContent = first === null ? `no signal${t < COUNT ? " yet" : ""}` : size ? `signal detected after ${first}` : "false alarm";
       out.classList.toggle("signal", first !== null);
     }
     // How each chart uses its newest sample, in the symbols of the text.

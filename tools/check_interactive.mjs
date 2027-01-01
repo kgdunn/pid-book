@@ -270,7 +270,7 @@ const TOOLS = {
       await slide(tool, "shewhart-shift", place); await slide(tool, "shewhart-n", n);
       same(await calculated(), [beta, length], `place ${place} of the shift, n = ${n}`);
     }
-    for (const sign of ["Signal after", "Last runs:"]) check((await page.waitForFunction(([t, s]) => t.querySelector(".now").textContent.includes(s), [await tool.elementHandle(), sign], { timeout: 15000 })) !== null, sign);
+    for (const sign of ["Signal detected after", "Last runs:"]) check((await page.waitForFunction(([t, s]) => t.querySelector(".now").textContent.includes(s), [await tool.elementHandle(), sign], { timeout: 15000 })) !== null, sign);
     await slide(tool, "shewhart-shift", 0);
     check((await text(".now")).includes("a signal is a false alarm"), "without a shift, a signal is not called a false alarm");
   },
@@ -316,7 +316,7 @@ const TOOLS = {
     // Each chart stops at its signal: repeat its calculation there from the numbers on the screen.
     const numbers = async (key) => (await text(`.${key} .sum`)).replace("C⁺", "").match(/[\d.]+/g).map(Number), [weight, x, rest, last, estimate] = await numbers("ewma");
     same((weight * x + rest * last).toFixed(2), estimate.toFixed(2), "the EWMA's printed sum");
-    const [was, newest, , , now = 0] = await numbers("cusum"), signalled = (await signals()).map((s) => s.startsWith("signal after"));
+    const [was, newest, , , now = 0] = await numbers("cusum"), signalled = (await signals()).map((s) => s.startsWith("signal detected after"));
     same(Math.max(0, was + newest - 20 - 1.5).toFixed(1), now.toFixed(1), "the CUSUM's printed sum");
     same([estimate > 22.06, now > 15], signalled.slice(1), `outside the limits, for an EWMA of ${estimate} and a CUSUM of ${now}`);
     await slide(tool, "three-lambda", 7);  // the same samples: with lambda = 1 the EWMA is the Shewhart chart
