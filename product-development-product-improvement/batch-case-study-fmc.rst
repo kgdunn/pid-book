@@ -700,7 +700,9 @@ components leave in the chemistry block's residual is not examined here.
 The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to
 4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out
 value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks
-together buy: a prediction that is still weak, but higher than either block gives alone.
+together buy: a prediction that is still weak, but higher than either block gives alone. With only 46
+batches, the standard error of each of these held-out values is at least as large as the value
+itself, so none of the three is clearly above zero.
 
 .. table:: Quality explained, as a cumulative percentage, with the chemistry and
    operating-condition blocks used together, added to the earlier table. The multiblock row
