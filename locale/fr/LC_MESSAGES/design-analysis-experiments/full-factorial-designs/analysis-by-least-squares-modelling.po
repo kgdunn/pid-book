@@ -55,8 +55,8 @@ msgid ""
 "form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
 "following values:"
 msgstr ""
-"Il est d'usage de représenter les données des plans d'expériences sous une forme centrée et "
-"réduite : :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}` (*center "
+"Il est d'usage de représenter les données des plans d'expériences sous une forme centrée et mise à"
+" l'échelle : :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}` (*center "
 "point* est le point central et *range*, la plage). Cela donne les valeurs suivantes :"
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
