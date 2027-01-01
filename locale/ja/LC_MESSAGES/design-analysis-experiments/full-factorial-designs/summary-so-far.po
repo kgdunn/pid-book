@@ -77,7 +77,7 @@ msgid ""
 "COST approach give, and they give the interaction as well. The COST approach needs six runs, each "
 "of its three conditions run twice, to match that variance."
 msgstr ""
-"要因計画は、一度に一つずつ変える実験よりも、集めたデータをはるかに効率よく利用します。\\ :ref:`前の節 <DOE-COST-vs-factorial-efficiency>` "
+"要因計画は、一度に一つずつ変える実験よりも、集めたデータをはるかに効率よく利用します。\\ :ref:`前の節 <DOE-COST-vs-factorial-efficiency>`\\ "
 "で示したように、二因子の場合、要因計画の四回の実験から得られる各主効果の分散は、COST の三回の実験から得られる場合の半分です。さらに、交互作用も得られます。COST "
 "で同じ分散にするには、三つの条件をそれぞれ二回ずつ、合計六回の実験が必要です。"
 
