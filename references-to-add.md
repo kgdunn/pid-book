@@ -50,6 +50,8 @@ upgraded from plain text or external link to a catalogue hyperlink.
   Cited in `univariate-review/univariate-data-analysis-in-context.rst` references list.
 - **Montgomery and Runger**, *Applied Statistics and Probability for Engineers*. Wiley.
   Cited in `univariate-review/univariate-data-analysis-in-context.rst` references list. Also cited in Chapter 3 (`process-monitoring/process-monitoring.rst`) and Chapter 4 (`least-squares-modelling/least-squares-modelling.rst`) reference lists.
+- **Henrik Dahl (1994)**, *Teaching Independence*, Teaching Statistics, 16 (2), 34-37. DOI: 10.1111/j.1467-9639.1994.tb00682.x.
+  Cited in `univariate-review/normal-distribution-and-checking-for-normality.rst`, section "Independence".
 
 ### Chapter 3 — Process Monitoring
 
