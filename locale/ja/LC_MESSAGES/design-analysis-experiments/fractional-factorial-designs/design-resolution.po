@@ -1,0 +1,261 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Design resolution"
+msgstr "計画の分解能"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :index:`resolution <pair: design resolution; experiments>` of a design is given by the length "
+"of the shortest word in the defining relation. We normally write the resolution as a subscript to "
+"the factorial design using Roman numerals. Some examples:"
+msgstr ""
+"計画の\\ :index:`分解能 <pair: design resolution; experiments>`\\ "
+"は、定義関係の中で最も短い語の長さで決まります。分解能は普通、要因計画の下付き文字としてローマ数字で書きます。いくつか例を挙げます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{7-4}` *example 1* in the previous section had  the shortest word of 3 characters, so"
+" this would be called a :math:`2^{7-4}_\\text{III}` design. Main effects were confounded with "
+"2-factor interactions in that example."
+msgstr ""
+"前の節の\\ **例 1** の :math:`2^{7-4}` 計画では、最も短い語が 3 文字だったので、これは :math:`2^{7-4}_\\text{III}` "
+"計画と呼ばれます。その例では、主効果は 2 因子交互作用と交絡していました。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{8-4}` *example 2* had the shortest word of 4 characters, so this would be a "
+":math:`2^{8-4}_\\text{IV}` design. Main effects were confounded with 3-factor interactions."
+msgstr ""
+"**例 2** の :math:`2^{8-4}` 計画では、最も短い語が 4 文字だったので、これは :math:`2^{8-4}_\\text{IV}` 計画です。主効果は 3 "
+"因子交互作用と交絡していました。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Finally, imagine the case of :math:`2^{5-1}`, in other words a half-fraction design. The first "
+"four factors are written in the standard factorial way, but the fifth factor is generated from **E"
+" = ABCD**. So its defining relation is  **I = ABCDE**, where the shortest word, not counting the "
+"intercept, is 5 characters - it is a :math:`2^{5-1}_{\\text{V}}` design. You can verify for "
+"yourself that main effects will be confounded with 4-factor interactions in this design."
+msgstr ""
+"最後に、\\ :math:`2^{5-1}`\\ 、つまり半分の一部実施の場合を考えます。最初の四つの因子は標準的な要因計画の形で書きますが、五番目の因子は **E = ABCD** "
+"から生成します。したがって、定義関係は **I = ABCDE** です。最も短い語は、切片を数えなければ 5 文字なので、これは :math:`2^{5-1}_{\\text{V}}` "
+"計画です。この計画では主効果が 4 因子交互作用と交絡することを、自分で確かめてみてください。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can consider the resolution of a design to be an indication of how clearly the effects can be "
+"separated in a design. The higher the resolution, the lower the degree of confounding: this is "
+"desirable. Within reason, always aim for a higher resolution design given your experimental "
+"budget, but also accept a lower resolution, at least initially, in order to test for more factors."
+" We will discuss this further in the section on :ref:`screening designs <DOE-saturated-screening-"
+"designs>`."
+msgstr ""
+"計画の分解能は、その計画で効果をどれだけはっきり分離できるかを示す指標と考えることができます。分解能が高いほど交絡の程度は低く、これは望ましいことです。無理のない範囲で、実験の予算に応じて、つねにより高い分解能の計画を目指してください。ただし、より多くの因子を調べるために、少なくとも最初のうちは、低い分解能も受け入れてください。この点については、\\"
+" :ref:`スクリーニング計画 <DOE-saturated-screening-designs>`\\ の節でさらに説明します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can interpret the resolution index as follows: let main effects = 1, two-factor interactions ="
+" 2, three-factor interactions = 3, *etc*. Then subtract this number from the resolution index to "
+"show how that effect is aliased. Consider a resolution IV design, since :math:`4-1=3`, it "
+"indicates that main effects are aliased with 3fi, but not with two-factor interactions; and "
+":math:`4-2 = 2` indicates that 2fi are aliased with each other. Here is a summary:"
+msgstr ""
+"分解能の数値は、次のように解釈できます。主効果 = 1、二因子交互作用 = 2、三因子交互作用 = 3 "
+"などとします。この数を分解能の数値から引くと、その効果がどの種類の効果と別名関係にあるかが分かります。分解能 IV の計画を考えましょう。\\ :math:`4-1=3` なので、主効果は "
+"3fi（三因子交互作用）と別名関係にありますが、二因子交互作用とは別名関係にありません。また、\\ :math:`4-2 = 2` "
+"は、2fi（二因子交互作用）どうしが別名関係にあることを示します。まとめると、次のようになります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution III designs: are good for screening"
+msgstr "分解能 III の計画：スクリーニングに適している"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Are excellent for initial screening: to separate out the important factors from the many potential"
+" factors. To identify important variables that can be studied in the next experiments."
+msgstr "最初のスクリーニング、すなわち、候補となる多くの因子から重要な因子を選び出し、次の実験で調べるべき重要な変数を特定するのに非常に適しています。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not confounded with each other."
+msgstr "主効果どうしは交絡しません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with two-factor interactions (:math:`3 - 1 = 2`)."
+msgstr "主効果は二因子交互作用と別名関係にあります（\\ :math:`3 - 1 = 2`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are aliased with main effects (:math:`3 - 2 = 1`)."
+msgstr "二因子交互作用は主効果と別名関係にあります（\\ :math:`3 - 2 = 1`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution IV designs: are good for characterizing"
+msgstr "分解能 IV の計画：特性の把握に適している"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Most useful for characterizing (learning about and understanding) a system, both the main effects "
+"and the interactions, since:"
+msgstr "主効果と交互作用の両方について、システムの特性を把握する（学び、理解する）のに最も役立ちます。理由は次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Interactions are very interesting in many systems, since they go beyond just the main effects and "
+"can improve your process even more (or sometimes take away from it too!)."
+msgstr "多くのシステムで、交互作用は非常に興味深いものです。主効果だけでは得られない改善をプロセスにもたらすことがあるからです（逆に悪くすることもあります！）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions either (:math:`4-1=3`)."
+msgstr "主効果は、二因子交互作用とも別名関係にありません（\\ :math:`4-1=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with three-factor interactions though (:math:`4-1=3`)."
+msgstr "ただし、主効果は三因子交互作用と別名関係にあります（\\ :math:`4-1=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are still aliased with each other though (:math:`4-2=2`)."
+msgstr "ただし、二因子交互作用どうしは依然として別名関係にあります（\\ :math:`4-2=2`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution V designs: are good for optimizing"
+msgstr "分解能 V の計画：最適化に適している"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"For optimizing a process, learning about complex effects, and developing high-accuracy predictive "
+"models, since:"
+msgstr "プロセスの最適化、複雑な効果の理解、精度の高い予測モデルの構築に使います。理由は次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions."
+msgstr "主効果は二因子交互作用と別名関係にありません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are not aliased with each other either."
+msgstr "二因子交互作用どうしも別名関係にありません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`)."
+msgstr "しかし、二因子交互作用は三因子交互作用と別名関係にあります（\\ :math:`5-2=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The above guidance about using resolution IV and V designs for characterization and optimization "
+"is fairly general - there are many cases where a satisfactory optimization can be performed with a"
+" resolution IV experiment. A two-level design of any resolution cannot estimate the squared terms,"
+" so locating an optimum on a curved surface needs the second-order designs of the :ref:`response "
+"surface section <DOE_central_composite_designs>`."
+msgstr ""
+"分解能 IV と V の計画を特性の把握と最適化に使うという上の指針は、かなり一般的なものです。分解能 IV "
+"の実験で満足のいく最適化ができる場合も多くあります。二水準の計画では、分解能がいくつであっても二乗項を推定できません。したがって、曲がった曲面上で最適点を見つけるには、\\ "
+":ref:`応答曲面の節 <DOE_central_composite_designs>`\\ で扱う二次の計画が必要です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+":ref:`Plackett-Burman designs <kg-plackett-burman>` are another two-level screening family. "
+":ref:`Definitive screening designs <DOE-definitive-screening-designs>` use three levels, so they "
+"screen and also detect curvature. The :ref:`central composite <DOE_central_composite_designs>` and"
+" :ref:`Box-Behnken <DOE-box-behnken-designs>` designs, which fit the full quadratic model, are "
+"covered with response surface methods."
+msgstr ""
+":ref:`Plackett-Burman 計画 <kg-plackett-burman>`\\ は、二水準のスクリーニング計画のもう一つの種類です。\\ :ref:`決定的スクリーニング計画 "
+"<DOE-definitive-screening-designs>`\\ は三つの水準を使うので、スクリーニングと同時に曲率も検出できます。完全な二次モデルを当てはめる\\ "
+":ref:`中心複合計画 <DOE_central_composite_designs>`\\ と :ref:`Box-Behnken 計画 <DOE-box-behnken-"
+"designs>`\\ は、応答曲面法とともに説明します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can use the following table to visualize the trade-off between design resolution, the number "
+"of factors (:math:`k`), the number of runs required, and the aliasing pattern. The table is "
+"adapted from the text by  Box, Hunter and Hunter (2nd edition, p 272), and (1st edition, p 410)."
+msgstr ""
+"次の表を使うと、計画の分解能、因子の数（\\ :math:`k`\\ ）、必要な実験回数、別名のパターンの間のトレードオフを見渡すことができます。この表は、Box、Hunter、Hunter "
+"の本（第 2 版 272 ページ、第 1 版 410 ページ）をもとに作成したものです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"A table of two-level designs, with the number of factors, k, from 3 to 9 in the columns and the "
+"number of runs, 4, 8, 16, 32 and 64, in the rows. Arrows mark increasing cost down the rows, and "
+"increasing information about additional factors, with lower resolution and greater aliasing, along"
+" the columns. With 4 runs: 3 factors in a resolution III half fraction, C = AB. With 8 runs: 3 "
+"factors in a full factorial; 4 factors at resolution IV, D = ABC; 5 factors at resolution III, D ="
+" AB and E = AC; 6 factors at resolution III, adding F = BC; 7 factors at resolution III, adding G "
+"= ABC. With 16 runs: 3 factors twice over; 4 factors in a full factorial; 5 factors at resolution "
+"V, E = ABCD; 6 factors at resolution IV, E = ABC and F = ABD; 7 factors at resolution IV, adding G"
+" = ACD; 8 factors at resolution IV, adding H = BCD; 9 factors at resolution III. With 32 runs: 5 "
+"factors in a full factorial; 6 factors at resolution VI, F = ABCDE; 7 factors at resolution IV, F "
+"= ABC and G = ABDE; 8 factors at resolution IV, F = ABC, G = ABD and H = ACDE; 9 factors at "
+"resolution IV. With 64 runs: 6 factors in a full factorial; 7 factors at resolution VII, G = "
+"ABCDEF; 8 factors at resolution V, G = ABCD and H = ABEF; 9 factors at resolution IV. Each "
+"generator can take a plus or a minus sign."
+msgstr ""
+"二水準の計画の表。列は因子の数 k（3 から "
+"9）、行は実験回数（4、8、16、32、64）を示す。矢印は、行を下に進むほど費用が増えること、列を横に進むほど、より多くの因子についての情報が得られる一方で、分解能が下がり別名が増えることを示す。4"
+" 回の実験では、3 因子で分解能 III の半分の一部実施、C = AB。8 回の実験では、3 因子で完全要因計画。4 因子で分解能 IV、D = ABC。5 因子で分解能 III、D = AB "
+"と E = AC。6 因子で分解能 III、F = BC を追加。7 因子で分解能 III、G = ABC を追加。16 回の実験では、3 因子は計画全体を二度実施。4 因子で完全要因計画。5 "
+"因子で分解能 V、E = ABCD。6 因子で分解能 IV、E = ABC と F = ABD。7 因子で分解能 IV、G = ACD を追加。8 因子で分解能 IV、H = BCD を追加。9 "
+"因子で分解能 III。32 回の実験では、5 因子で完全要因計画。6 因子で分解能 VI、F = ABCDE。7 因子で分解能 IV、F = ABC と G = ABDE。8 因子で分解能 "
+"IV、F = ABC、G = ABD、H = ACDE。9 因子で分解能 IV。64 回の実験では、6 因子で完全要因計画。7 因子で分解能 VII、G = ABCDEF。8 因子で分解能 V、G"
+" = ABCD と H = ABEF。9 因子で分解能 IV。各生成子には、プラスとマイナスのどちらの符号も使える。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off "
+"for up to 50 factors in 64 or 128 runs. From 256 runs up, a cell with 12 factors or more shows "
+"``?``, because the minimum-aberration generators for it are not stored."
+msgstr ""
+":ref:`下のコード <DOE-trade-off-table-in-code>`\\ を使うと、\\ ``process_improve`` は、64 回または 128 回の実験で最大 50 "
+"因子までのトレードオフを示します。256 回以上の実験では、12 因子以上のセルに ``?`` が表示されます。そのセルに対応する最小収差（\\ *minimum aberration*\\ "
+"）の生成子が保存されていないためです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Generating the trade-off table"
+msgstr "トレードオフ表の作成"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The table is also computed, rather than read off the page, by ``process_improve``. The generators "
+"in each cell are those of the *minimum-aberration* design: for each candidate set of generators "
+"the defining relation is worked out, the lengths of its words are counted, and the set that has "
+"the fewest short words is kept. Where there are too many candidate sets to score, the design comes"
+" from a stored table, checked against the published minimum-aberration designs. The cells agree "
+"with :ref:`the printed table <DOE_design_trade_off_BHH_272>`."
+msgstr ""
+"この表は、ページから読み取るだけでなく、\\ ``process_improve`` で計算することもできます。各セルの生成子は、\\ **最小収差**\\ "
+"計画のものです。生成子の候補の組ごとに定義関係を求め、その中の語の長さを数え、短い語が最も少ない組を残します。候補の組が多すぎて評価しきれない場合は、保存された表から計画を取り出します。この表は、発表されている最小収差計画と照合済みです。各セルは\\"
+" :ref:`印刷された表 <DOE_design_trade_off_BHH_272>`\\ と一致します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Two things follow from having the table as code rather than as an image. The first is that it can "
+"be widened past the edge of a printed page: ``trade_off_table(runs=(8, 16, 32), factors=range(3, "
+"12))`` carries it out to eleven factors. The second is that a single cell can be asked for its "
+"details, which the image can only summarise as a resolution:"
+msgstr ""
+"表が画像ではなくコードになっていることから、二つのことが可能になります。第一に、印刷されたページの端を越えて表を広げることができます。\\ ``trade_off_table(runs=(8, "
+"16, 32), factors=range(3, 12))`` "
+"とすると、十一因子まで広がります。第二に、一つのセルについて詳しい情報を求めることができます。画像では、分解能として要約することしかできません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Read those two alias chains against the resolution. This is a :math:`2^{7-3}_\\text{IV}` design, "
+"so :math:`4 - 1 = 3` says the main effect **A** is aliased with three-factor interactions and not "
+"with any two-factor interaction, which is what the report prints; and :math:`4 - 2 = 2` says the "
+"two-factor interactions are aliased with each other, which is why the chain for **AB** opens with "
+"**CE** and **DF**. Passing ``display=False`` returns the same information as an object whose "
+"fields (``label``, ``resolution``, ``generators``, ``defining_relation``, ``aliases``) can be read"
+" in code."
+msgstr ""
+"この二つの別名の連なりを、分解能と照らし合わせて読んでみましょう。これは :math:`2^{7-3}_\\text{IV}` 計画です。したがって、\\ :math:`4 - 1 = 3` "
+"から、主効果 **A** は三因子交互作用と別名関係にあり、どの二因子交互作用とも別名関係にないことが分かります。これは、レポートに出力されている内容と同じです。また、\\ :math:`4 - "
+"2 = 2` から、二因子交互作用どうしが別名関係にあることが分かります。\\ **AB** の別名の連なりが **CE** と **DF** で始まるのはそのためです。\\ "
+"``display=False`` を渡すと、同じ情報がオブジェクトとして返されます。そのフィールド（\\ ``label``\\ 、\\ ``resolution``\\ 、\\ "
+"``generators``\\ 、\\ ``defining_relation``\\ 、\\ ``aliases``\\ ）は、コードの中で読み取ることができます。"
