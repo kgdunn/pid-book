@@ -1,20 +1,20 @@
-// Correlated predictors: leave out one of the six points at a time, and fit the plane again. On the left the plane and
+// Correlated predictors: leave out one of the ten points at a time, and fit the plane again. On the left the plane and
 // the points; on the right the two slopes of every refit. The slider changes the correlation alone: the spread of x1
-// and of x2, the slopes with all six points and the errors stay as they are, and at -0.97 the data are the book's six
-// rows. If x1 and x2 are correlated, the points lie almost on a line, and one point can tilt the plane about it.
+// and of x2, the slopes with all ten points and the errors stay as they are. At -0.97 the first six points are the rows
+// of the text, and four more follow the same line. If x1 and x2 are correlated, the points lie almost on a line, and one point can tilt the plane about it.
 //
 // The weight of a point goes from 1 to 0 as it is left out, so the plane glides from one fit to the next. On its way it
 // leaves a blur: the same plane a little earlier, several times, each fainter. By itself the tool leaves out every point
 // in turn, strongly correlated and then uncorrelated.
 
-import { arrows, between, measure, meter, result, slider, written } from "./parts.js";
+import { arrows, between, measure, meter, notches, result, slider, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, frame, redrawOn, sum, turnable } from "./plot.js";
 
 const dot = (p, q) => sum(p.map((v, i) => v * q[i])), centred = (v) => v.map((a) => a - sum(v) / v.length);
-const X1 = centred([1, 3, 4, 7, 9, 9]), X2 = centred([9, 9, 6, 3, 1, 2]), Y = centred([3, 5, 6, 8, 7, 10]);
+const X1 = centred([1, 3, 4, 7, 9, 9, 1, 5, 8, 10]), X2 = centred([9, 9, 6, 3, 1, 2, 10, 6, 4, 2]), Y = centred([3, 5, 6, 8, 7, 10, 5, 9, 7, 12]);
 const S1 = Math.sqrt(dot(X1, X1)), S2 = Math.sqrt(dot(X2, X2)), ALL = X1.map(() => 1);
-export const R = dot(X1, X2) / (S1 * S2);  // -0.972, in the book's data
+export const R = dot(X1, X2) / (S1 * S2);  // -0.9657
 const ALONG = X1.map((v) => v / S1), ACROSS = X2.map((v, i) => (v / S2 - R * ALONG[i]) / Math.sqrt(1 - R * R));  // at right angles, length 1
 
 /** The plane by least squares, each point with its own weight: its height in the middle, and both slopes. */
@@ -27,43 +27,42 @@ export function fit([x1, x2, y], weights = ALL) {
 }
 const BEST = fit([X1, X2, Y]), ERRORS = Y.map((v, i) => v - BEST.b1 * X1[i] - BEST.b2 * X2[i]);
 
-/** The six points at correlation r. */
+/** The ten points at correlation r. */
 export function data(r) {
   const x2 = ALONG.map((v, i) => S2 * (r * v + Math.sqrt(1 - r * r) * ACROSS[i]));
   return [X1, x2, X1.map((v, i) => BEST.b1 * v + BEST.b2 * x2[i] + ERRORS[i])];
 }
 const without = (k) => ALL.map((_, i) => (i === k ? 0 : 1));  // the weights; k = -1 keeps every point
-/** The six refits at correlation r, each without one point. */
+/** The ten refits at correlation r, each without one point. */
 export const refits = (r) => ALL.map((_, k) => fit(data(r), without(k)));
 
-const SIDE = 6, FLOOR = [5, 6.8], TALL = 10, RANGE = { x: [-0.3, 3.1], y: [-0.7, 2.7] };
-const MOVE = 700, HOLD = 1300, SLIDE = 2000, BLUR = 320, SAMPLES = 9;  // ms, and how many earlier planes make the blur
+const SIDE = 6, FLOOR = [5, 6.2], TALL = 10, RANGE = { x: [0.3, 2.1], y: [-0.5, 1.3] };
+const MOVE = 700, HOLD = 800, SLIDE = 2000, BLUR = 320, SAMPLES = 9;  // ms, and how many earlier planes make the blur
 const range = (fits) => [Math.min(...fits.map((f) => f.b1)), Math.max(...fits.map((f) => f.b1))];
 
 export default function (stage) {
   stage.style = "--range: var(--ochre)";
   stage.innerHTML = `<div class="pid-tool__pair">
-      <div><canvas class="space" data-main tabindex="0" role="application" aria-label="Six points and the plane through them in three dimensions, with the six planes that leave out one point each. They fan out if x1 and x2 are correlated, and lie in a stack if they are not. The arrow keys turn the view." style="touch-action: pan-y pinch-zoom; cursor: grab"></canvas>
+      <div><canvas class="space" data-main tabindex="0" role="application" aria-label="Ten points and the plane through them in three dimensions, with the ten planes that leave out one point each. They fan out if x1 and x2 are correlated, and lie in a stack if they are not. The arrow keys turn the view." style="touch-action: pan-y pinch-zoom; cursor: grab"></canvas>
         <p class="pid-tool__key"><span class="plain">The plane without one point, and the settings of x₁ and x₂ on the floor</span></p></div>
       <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="slopes" role="img" aria-label="The two slopes of the plane with all six points, and without each of them."></canvas></div>
-        <p class="pid-tool__key"><span class="plain">Its two slopes, without point 1 to 6</span></p></div>
+        <canvas class="slopes" role="img" aria-label="The two slopes of the plane with all ten points, and without each of them."></canvas></div>
+        <p class="pid-tool__key"><span class="plain">Its two slopes, without each point in turn</span></p></div>
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("plane-r", "Correlation of x₁ and x₂", { min: 0, max: 0.98, step: 0.01, value: 0.97 })}
-        <div class="pid-tool__buttons numbers"><span>Leave out:</span>
-          <span class="pid-tool__group" role="group" aria-label="Leave out a point">${[-1, ...ALL.keys()].map((k) => `<button type="button" data-out="${k}"${k < 0 ? "" : ` aria-label="Point ${k + 1}"`}>${k < 0 ? "none" : k + 1}</button>`).join("")}</span>
-          <button type="button" class="pid-tool__play"></button></div>
+        ${slider("plane-r", "Correlation of x₁ and x₂", { min: 0, max: 0.97, step: 0.01, value: 0.97 })}
+        ${notches("plane-out", "Leave out", [...ALL.keys()].map((k) => k + 1).concat("None"), 0)}
+        <button type="button" class="pid-tool__play"></button>
       </div>
       <div class="pid-tool__side">
-        ${meter("range", "Slope b₁ over the six refits", '<span class="now"></span>')}
+        ${meter("range", "Slope b₁ over the ten refits", '<span class="now"></span>')}
         ${result("factor", "1 / (1 − r²) in the variance of b₁", '<span class="sum"></span>')}
-        <p class="pid-tool__hint">The mark on the bar is the range without correlation. At −0.97 these are the six rows of the text. Drag the left plot to turn it.</p>
+        <p class="pid-tool__hint">The mark on the bar is the range without correlation. At −0.97 the points 1 to 6 are the rows of the text, and 7 to 10 are added. Drag the left plot to turn it.</p>
       </div>
     </div>`;
-  const [space, slopes] = ["canvas.space", "canvas.slopes"].map((s) => stage.querySelector(s)), correlation = stage.querySelector("#plane-r");
-  let r = R, points = data(r), six = refits(r), view = [-0.62, 0.42], out = -1;
+  const [space, slopes] = ["canvas.space", "canvas.slopes"].map((s) => stage.querySelector(s)), correlation = stage.querySelector("#plane-r"), leaving = stage.querySelector("#plane-out");
+  let r = R, points = data(r), fits = refits(r), view = [-0.62, 0.42], out = -1;
   let weights = ALL, from = ALL, passed = MOVE, clock = 0, trace = [], request = 0, last = 0, places = [];  // trace: [clock, weights] of the last moments
 
   // The weights a little earlier, the oldest first, for the blur. None once the plane rests.
@@ -101,7 +100,7 @@ export default function (stage) {
     ctx.fillText("x₁", ...at(0, -TALL, B * 1.18)); ctx.fillText("x₂", ...at(A * 1.25, -TALL, 0)); ctx.fillText("y", ...at(-A, TALL * 1.1, -B));
     x1.forEach((v, i) => { const [p, q] = at(v, -TALL, x2[i]); ctx.beginPath(); ctx.arc(p, q, 3, 0, 2 * Math.PI); ctx.fillStyle = c.muted; ctx.fill(); });
 
-    for (const f of six) stroke(ring(sheet(f)), c.accent, 1, 0.35);  // where the plane goes without each point
+    for (const f of fits) stroke(ring(sheet(f)), c.accent, 1, 0.35);  // where the plane goes without each point
     blur.forEach((old, k) => shade(sheet(fit(points, old)), c.accent, 0.03 + (0.07 * k) / SAMPLES));
     const m = fit(points, weights), now = sheet(m), moving = blur.length / SAMPLES;
     shade(now, c.accent, 0.3 - 0.14 * moving);
@@ -115,16 +114,15 @@ export default function (stage) {
       ctx.fillStyle = c.card; ctx.fill();
       ctx.globalAlpha = keep; ctx.fillStyle = c.fg; ctx.fill(); ctx.globalAlpha = 1;
       ctx.strokeStyle = keep > 0.5 ? c.fg : c.ochre; ctx.lineWidth = 2; ctx.stroke();
-      const crowded = places.some(([a, b], k) => k !== i && a > p && a - p < 24 && Math.abs(b - q) < 18);  // by a point to the right
-      ctx.fillStyle = keep > 0.5 ? c.fg : c.ochre; ctx.textAlign = crowded ? "right" : "left"; ctx.fillText(i + 1, p + (crowded ? -9 : 9), q - 5);
+      if (i === out) { ctx.fillStyle = c.ochre; ctx.textAlign = "left"; ctx.fillText(i + 1, p + 10, q - 5); }
     });
   }
 
   let right;
   function drawSlopes(blur) {
-    right = frame(slopes, { ...RANGE, xTicks: [0, 1, 2, 3], yTicks: [0, 1, 2], xLabel: "slope b₁", yLabel: "slope b₂" });
+    right = frame(slopes, { ...RANGE, xTicks: [0.5, 1, 1.5, 2], yTicks: [0, 0.5, 1], xLabel: "slope b₁", yLabel: "slope b₂" });
     const { c, ctx } = right, all = fit(points);
-    six.forEach((f, i) => {
+    fits.forEach((f) => {
       ctx.globalAlpha = 0.5; right.line([[all.b1, all.b2], [f.b1, f.b2]], c.accent, 1.25); ctx.globalAlpha = 1;
       right.dot(f.b1, f.b2, c.accent, 4.5);
     });
@@ -132,26 +130,28 @@ export default function (stage) {
     blur.forEach((old, k) => { const f = fit(points, old); ctx.globalAlpha = 0.05 + (0.2 * k) / SAMPLES; right.dot(f.b1, f.b2, c.ochre, 9); ctx.globalAlpha = 1; });
     const m = fit(points, weights);
     ctx.beginPath(); ctx.arc(right.px(m.b1), right.py(m.b2), 9, 0, 2 * Math.PI); ctx.strokeStyle = c.ochre; ctx.lineWidth = 2.5; ctx.stroke();
-    const [here, words] = out < 0 ? [all, "all six"] : [six[out], `without ${out + 1}`], side = here.b1 > 2 ? -1 : 1;
+    const [here, words] = out < 0 ? [all, "all ten"] : [fits[out], `without ${out + 1}`], side = here.b1 > 1.6 ? -1 : 1;
     right.text(here.b1, here.b2, words, c.fg, side < 0 ? "right" : "left", [13 * side, 5]);
   }
 
   function draw() {
-    const blur = earlier(), m = fit(points, weights), [low, high] = range(six), still = range(refits(0)), size = Number(Math.abs(r).toFixed(4));
+    const blur = earlier(), m = fit(points, weights), [low, high] = range(fits), still = range(refits(0)), size = Number(Math.abs(r).toFixed(4));
     drawSpace(blur);
     drawSlopes(blur);
-    measure(stage, "range", `${written(low)} to ${written(high)}`, (high - low) / 2.4, (still[1] - still[0]) / 2.4);
-    stage.querySelector(".now").textContent = `${out < 0 ? "All six points" : `Without point ${out + 1}`}: b₁ = ${written(m.b1)}, b₂ = ${written(m.b2)}`;
+    measure(stage, "range", `${written(low)} to ${written(high)}`, high - low, still[1] - still[0]);
+    stage.querySelector(".now").textContent = `${out < 0 ? "All ten points" : `Without point ${out + 1}`}: b₁ = ${written(m.b1)}, b₂ = ${written(m.b2)}`;
     stage.querySelector("output.factor").textContent = (1 / (1 - size * size)).toFixed(1);
     stage.querySelector(".sum").textContent = `1 / (1 − ${size}²)`;
     stage.querySelector('[for="plane-r"]').textContent = written(r);
     correlation.value = -r;
-    for (const b of stage.querySelectorAll("[data-out]")) b.setAttribute("aria-pressed", Number(b.dataset.out) === out);
+    stage.querySelector('[for="plane-out"]').textContent = out < 0 ? "none" : `point ${out + 1}`;
+    leaving.value = out < 0 ? ALL.length : out;
+    leaving.setAttribute("aria-valuetext", out < 0 ? "none" : `point ${out + 1}`);
   }
 
   function correlate(strength) {
-    r = Math.abs(strength + R) < 0.006 ? R : -strength;
-    [points, six] = [data(r), refits(r)];
+    r = strength > 0.965 ? R : -strength;  // the last place of the slider is the data as they are
+    [points, fits] = [data(r), refits(r)];
   }
   function leave(k) { [out, from, passed] = [k, weights, 0]; }
   function pass(ms) {  // the time that the plane takes to its next place, and its blur to fade
@@ -175,7 +175,7 @@ export default function (stage) {
 
   const spin = (dx, dy) => { view = [view[0] + dx, clamp(view[1] + dy, 0.08, 1.3)]; draw(); };
   correlation.addEventListener("input", () => { correlate(Number(correlation.value)); draw(); });
-  for (const b of stage.querySelectorAll("[data-out]")) b.addEventListener("click", () => { leave(Number(b.dataset.out)); start(); });
+  leaving.addEventListener("input", () => { leave(Number(leaving.value) === ALL.length ? -1 : Number(leaving.value)); start(); });
   turnable(space, { by: (dx, dy) => spin(-0.011 * dx, 0.009 * dy) });
   arrows(space, (dx, dy) => spin(-0.1 * dx, 0.08 * dy));
   draw();
@@ -186,14 +186,14 @@ export default function (stage) {
   let item, spent, began;
   const turn = (to) => { [item, spent, began] = [to % plan.length, 0, -r]; leave(plan[item].k); };
   autoplay(stage, {
-    begin() { cancelAnimationFrame(request); request = 0; turn(-r > 0.5 ? 0 : 7); },
+    begin() { cancelAnimationFrame(request); request = 0; turn(-r > 0.5 ? 0 : ALL.length + 1); },
     step(ms) {
       spent += ms;
       if (spent > plan[item].time) turn(item + 1);
       if (Math.abs(-r - plan[item].strength) > 1e-6) correlate(between([began], [plan[item].strength], Math.min(spent / SLIDE, 1))[0]);
       pass(ms);
       draw();
-      return { x: right.px(1.45), y: right.py(0.2), above: false };  // where no slopes come
+      return { x: right.px(1.35), y: right.py(0.1), above: false };  // where no slopes come
     },
     end: start,  // finish the move that it was at
   });

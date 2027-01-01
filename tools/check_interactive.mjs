@@ -246,17 +246,18 @@ const TOOLS = {
   async plane(at) {
     const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), rest = () => page.waitForTimeout(1300);
     const range = () => text('[data-meter="range"] output');
-    for (const [strength, slopes, factor, without2] of [[0.97, "0.66 to 2.50", "17.9", "b₁ = 2.50, b₂ = 1.96"], [0, "0.93 to 1.28", "1.0", "b₁ = 0.93, b₂ = 0.79"]]) {
+    for (const [strength, slopes, factor, without] of [[0.97, "0.73 to 1.66", "14.8", "b₁ = 1.66, b₂ = 0.99"], [0, "1.04 to 1.25", "1.0", "b₁ = 1.22, b₂ = 0.65"]]) {
       await slide(tool, "plane-r", strength);
-      await choose(at, '[data-out="1"]');
+      await slide(tool, "plane-out", 8);
       await rest();
-      same([await range(), await text("output.factor"), await text(".now")], [slopes, factor, `Without point 2: ${without2}`], `a correlation of ${strength}`);
+      same([await range(), await text("output.factor"), await text(".now")], [slopes, factor, `Without point 9: ${without}`], `a correlation of ${strength}`);
       const [, one, size] = (await text(".sum")).match(/[\d.]+/g).map(Number);
       same((1 / (one - size ** 2)).toFixed(1), factor, `its printed sum at ${strength}`);
     }
-    await choose(at, '[data-out="-1"]');
+    await slide(tool, "plane-out", 10);
+    same(await text('[for="plane-out"]'), "none", "the last notch");
     await rest();
-    same(await text(".now"), "All six points: b₁ = 1.10, b₂ = 0.43", "the fit of the text");
+    same(await text(".now"), "All ten points: b₁ = 1.15, b₂ = 0.53", "the fit with every point");
     const before = await pixels(space);
     await space.press("ArrowLeft");
     check((await pixels(space)) !== before, "the arrow keys do not turn the view");
@@ -316,7 +317,7 @@ const jobs = found.flatMap((where) => [
   }),
   () => open(where, { viewport: { width: 375, height: 700 } }, async (at) => {
     await arrive(at);
-    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.className || e.tagName));
+    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => !e.closest(".pid-tool__notches") && (e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")).map((e) => e.className || e.tagName));
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
   // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.

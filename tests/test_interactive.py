@@ -417,15 +417,19 @@ def test_plane_agrees_with_statsmodels_without_every_point(tmp_path_factory):
         """console.log(JSON.stringify([tool.R, -0.5, 0].map((r) =>
           ({ r, data: tool.data(r), all: tool.fit(tool.data(r)), refits: tool.refits(r) }))));""",
     )
-    rows = np.array([[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2], [3, 5, 6, 8, 7, 10]], dtype=float)
+    text = [[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2], [3, 5, 6, 8, 7, 10]]
+    added = [[1, 5, 8, 10], [10, 6, 4, 2], [5, 9, 7, 12]]
+    rows = np.hstack([text, added]).astype(float)
     np.testing.assert_allclose(got[0]["data"], rows - rows.mean(axis=1, keepdims=True), atol=1e-9)
     for case in got:
         x1, x2, y = np.array(case["data"])
         assert np.corrcoef(x1, x2)[0, 1] == pytest.approx(case["r"], abs=1e-9)
-        np.testing.assert_allclose([x1 @ x1, x2 @ x2], [55.5, 62])  # only the correlation changes
+        np.testing.assert_allclose(
+            [x1 @ x1, x2 @ x2], 10 * rows[:2].var(axis=1)
+        )  # only the correlation changes
         design = sm.add_constant(np.column_stack([x1, x2]))
         for out, mine in enumerate([*case["refits"], case["all"]]):
-            keep = np.arange(6) != out  # the last one keeps every point
+            keep = np.arange(10) != out  # the last one keeps every point
             fitted = sm.OLS(y[keep], design[keep]).fit()
             np.testing.assert_allclose(
                 [mine["level"], mine["b1"], mine["b2"]], fitted.params, atol=1e-9
@@ -435,7 +439,7 @@ def test_plane_agrees_with_statsmodels_without_every_point(tmp_path_factory):
         )
     # The ranges that the alternative text of the figure quotes.
     b1 = [[fit["b1"] for fit in case["refits"]] for case in got]
-    assert [(round(min(b), 2), round(max(b), 2)) for b in (b1[0], b1[2])] == [
-        (0.66, 2.50),
-        (0.93, 1.28),
+    assert [f"{min(b):.2f} to {max(b):.2f}" for b in (b1[0], b1[2])] == [
+        "0.73 to 1.66",
+        "1.04 to 1.25",
     ]

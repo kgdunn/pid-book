@@ -13,6 +13,7 @@
 	--accent-soft: #0072b233;
 	--ochre: #d55e00;
 	--third: #009e73;
+	--thumb: 1.25rem;  /* of a slider */
 	--box: #f6b27a40;  /* an error drawn as a square */
 	--box-edge: #e89a5b;
 	margin: 1.5rem 0;
@@ -147,15 +148,6 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__buttons.choice {
 	align-items: center;
 	margin: 0 0 0.75rem;
-}
-
-.pid-tool__buttons.numbers {
-	align-items: center;
-}
-
-.pid-tool__buttons.numbers button {  /* wide enough for a finger */
-	min-width: 2.3rem;
-	padding-inline: 0.3rem;
 }
 
 @container (max-width: 24rem) {
@@ -337,9 +329,108 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__slider input {
 	grid-column: 1 / -1;
 	width: 100%;
+}
+
+/* A slider is drawn here, not by the system, so that every browser shows the same one: a thin track and a round thumb,
+   as on learnche.org. Each engine names the two parts its own way, and a rule that lists both names is void in both. */
+.pid-tool input[type="range"] {
+	--halo: 0rem;
+	--ring: 0px;
+	-webkit-appearance: none;
+	appearance: none;
 	height: 2rem;
 	margin: 0;
-	accent-color: var(--accent);
+	background: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.pid-tool input[type="range"]::-webkit-slider-runnable-track {
+	height: 0.4rem;
+	border-radius: 99px;
+	background: var(--line);
+}
+
+.pid-tool input[type="range"]::-moz-range-track {
+	height: 0.4rem;
+	border-radius: 99px;
+	background: var(--line);
+}
+
+.pid-tool input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: var(--thumb);
+	height: var(--thumb);
+	margin-top: calc((0.4rem - var(--thumb)) / 2);  /* this engine does not center it */
+	border: 0;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 var(--halo) color-mix(in srgb, var(--accent) 25%, transparent);
+	outline: var(--ring) solid var(--ochre);
+	outline-offset: 2px;
+}
+
+.pid-tool input[type="range"]::-moz-range-thumb {
+	width: var(--thumb);
+	height: var(--thumb);
+	border: 0;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 var(--halo) color-mix(in srgb, var(--accent) 25%, transparent);
+	outline: var(--ring) solid var(--ochre);
+	outline-offset: 2px;
+}
+
+.pid-tool input[type="range"]:active {
+	--halo: 0.45rem;
+}
+
+.pid-tool input[type="range"]:focus-visible {
+	outline: none;
+	--ring: 3px;
+}
+
+@media (forced-colors: active) {
+	.pid-tool input[type="range"] {
+		--line: GrayText;
+		--accent: ButtonText;
+	}
+}
+
+/* The names of the places where a slider stops, each below its notch: the middle of the thumb, when it is there. */
+.pid-tool__slider.notched {
+	padding-right: 0.6rem;
+}
+
+.pid-tool__notches {
+	grid-column: 1 / -1;
+	display: flex;
+	justify-content: space-between;
+	margin-top: -0.35rem;
+	padding-inline: calc(var(--thumb) / 2);
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.pid-tool__notches i {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 0;
+	font-style: normal;
+	line-height: 1.3;
+}
+
+.pid-tool__notches i::before {
+	content: "";
+	flex: none;
+	width: 2px;
+	height: 0.4rem;
+	background: var(--muted);
+}
+
+.pid-tool__notches i:last-child::before {  /* a word stands one line lower than the numbers */
+	height: 1.9rem;
 }
 
 /* Room for the longest sentence, so that the page below does not move as the sentence changes. */
