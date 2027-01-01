@@ -1,0 +1,204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Analysis by least squares modelling"
+msgstr "最小二乗モデリングによる解析"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-"
+"factorials>` and analyze the experimental data using a least squares model. We represent the "
+"original data here, with the baseline conditions:"
+msgstr ""
+":ref:`最初のシステム（交互作用が小さいほう） <DOE-two-level-factorials>`\\ "
+"に戻り、実験データを最小二乗モデルで解析しましょう。元のデータを、基準点の条件とともに改めて示します。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Baseline"
+msgstr "基準点"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"and fits this least squares model to them."
+msgstr "実験計画アプリ :factorial:`conversion` を開くと、これら四回の実験とその結果が表示され、この最小二乗モデルが当てはめられます。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"It is standard practice to represent the data from designed experiments in a centered and scaled "
+"form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
+"following values:"
+msgstr ""
+"計画された実験のデータは、中心化してスケーリングした形 :math:`\\dfrac{\\text{variable} - \\text{center "
+"point}}{\\text{range}/2}`\\ （変数から中心点を引き、範囲の半分で割ったもの）で表すのが標準的な方法です。これにより、次の値が得られます。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, :math:`T_{+} = +1` and :math:`S_{+} = +1`, while the center points (baseline "
+"experiment) would be :math:`T_{0} = 0` and :math:`S_{0} = 0`."
+msgstr ""
+"同様に、\\ :math:`T_{+} = +1`\\ 、\\ :math:`S_{+} = +1` であり、中心点（基準点の実験）は :math:`T_{0} = 0`\\ 、\\ "
+":math:`S_{0} = 0` となります。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "We will propose a least squares model that describes this system:"
+msgstr "このシステムを記述する最小二乗モデルとして、次の式を考えます。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"We have four parameters to estimate and four data points. This means when we fit the model to the "
+"data, we will have no residual error, because there are no degrees of freedom left. If we had "
+"replicate experiments, we would have degrees of freedom to estimate the error, but more on that "
+"later. Writing the above equation for each observation,"
+msgstr ""
+"推定するパラメータは四つ、データ点も四つです。つまり、モデルをデータに当てはめると自由度が残らないため、残差の誤差はありません。反復実験があれば、誤差を推定するための自由度が得られますが、これについては後で詳しく述べます。上の式を各観測値について書くと、次のようになります。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Where the last line is a more compact representation. Notice then that the :ref:`matrices from "
+"linear regression <LS_multiple_X_MLR>` are:"
+msgstr "最後の行は、より簡潔な表し方です。したがって、\\ :ref:`線形回帰の行列 <LS_multiple_X_MLR>`\\ は次のようになります。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\\mathbf{X}` and "
+"(2) the interpretation of these coefficients."
+msgstr "注目すべき点は、（1）\\ :math:`\\mathbf{X}` の列の\\ :index:`直交性 <orthogonality>`\\ と、（2）これらの係数の解釈です。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Note how the :math:`\\mathbf{X}^T\\mathbf{X}` matrix has only zeros on the off-diagonals: it "
+"indicates that the columns of :math:`\\mathbf{X}` are orthogonal to each other and confirms, "
+"algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was "
+"independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
+"separately calculate *and interpret* the slope coefficients in the model."
+msgstr ""
+"行列 :math:`\\mathbf{X}^T\\mathbf{X}` の非対角要素がすべてゼロであることに注目してください。これは :math:`\\mathbf{X}` "
+"の列が互いに直交していることを示し、直感的に分かっていたことを代数的に裏づけています。温度 :math:`T` の変化は、基質濃度 :math:`S` "
+"の変化とは独立でした。そのため、モデルの傾きの係数を別々に計算し、\\ **しかも別々に解釈する**\\ ことができます。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on "
+":ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of"
+" increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been "
+"normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, "
+"which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K "
+"increase in temperature. It equally well represents the effect of changing :math:`x_T` from "
+":math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%. Because the model has an"
+" interaction term, this holds at the baseline substrate level, :math:`x_S = 0`; at another "
+"substrate level the slope is :math:`b_T + b_{TS}x_S`."
+msgstr ""
+"たとえば、\\ :math:`b_T = -5` はどう解釈すればよいでしょうか。\\ :ref:`線形回帰の解釈 <MLR_coefficient_interpretation>`\\ "
+"の節で述べたように、これは温度を **1 単位**\\ 上げたときの効果です。ここでは変数 :math:`x_T` が正規化されているので、この傾きの係数は :math:`x_T` を 0 から "
+"1 に変えたときの効果を表します。元の単位では 346 K から 354 K への変化、すなわち 8 K の温度上昇です。この係数は、\\ :math:`x_T` を :math:`-1` から "
+"0 に変えたときの効果も同じように表します。つまり、338 K から 346 K に変えると、転化率は 5% 下がります。モデルには交互作用項があるため、これが成り立つのは基質が基準点の水準 "
+":math:`x_S = 0` にあるときです。基質が別の水準にあるときの傾きは :math:`b_T + b_{TS}x_S` です。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in "
+"conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L."
+msgstr "同様に、傾きの係数 :math:`b_S = -3` は、\\ :math:`S` を 1.50 g/L から 1.75 g/L に上げたときに予想される転化率の低下を表します。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-"
+"level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful "
+"to interpret them as the change over **half the range**."
+msgstr ""
+"次に、これらの数値を、\\ :ref:`前に行った図による解析 <DOE-two-level-factorials-main-effects>`\\ （下に再掲）の数値と比べてください。\\ "
+"**範囲の半分**\\ での変化として解釈するよう注意すれば、両者は同じです。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"各頂点に転化率を記した正方形。横軸は温度 T（338 K と 354 K）、縦軸は基質濃度 S（1.25 g/L と 1.75 g/L）。T が低く S が低いとき 69、T が高く S "
+"が低いとき 60、T が低く S が高いとき 64、T が高く S が高いとき 53。二つの楕円がそれぞれの温度での値を結び、注記が基質濃度の効果を示す。53 - 60 = -7 と 64 - "
+"69 = -5 で、平均は 0.5 g/L あたり -6%、すなわち 0.25 g/L あたり -3% である。別の二つの楕円がそれぞれの濃度での値を結び、注記が温度の効果を示す。53 - 64 "
+"= -11 と 60 - 69 = -9 で、平均は 16 K あたり -10%、すなわち 8 K あたり -5% である。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The 61.5 term in the least squares model is the expected conversion at the baseline conditions. "
+"Notice from the least squares equations how it is just the average of the four experimental "
+"values: no run at the center is among the values the model was fitted to. The baseline itself was "
+"run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a "
+"single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface "
+"plotted in the previous section, but does not establish it."
+msgstr ""
+"最小二乗モデルの 61.5 "
+"という項は、基準点の条件で予想される転化率です。最小二乗の式から、これが四つの実験値の平均にすぎないことに注目してください。モデルの当てはめに使った値の中に、中心点での実験は含まれていません。基準点そのものの実験は\\"
+" :ref:`一度に一つずつ変える例 <DOE-COST-approach>`\\ で行っており、転化率は約 63% でした。基準点の実験は一回だけなので、この 1.5 "
+"の差は、前の節で図示した曲面のわずかな曲率と矛盾しませんが、曲率があることを立証するものではありません。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-"
+"effects>` where the four outcome values in standard order were 77, 79, 81 and 89. Looking back, "
+"the baseline operation was :math:`T` = 395 K and :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L; "
+"you should prove to yourself that the least squares model is"
+msgstr ""
+"ここで、\\ :ref:`交互作用が大きいシステム <DOE-two-level-factorials-interaction-effects>`\\ に戻りましょう。四つの応答の値は、標準順序で"
+" 77、79、81、89 でした。振り返ると、基準点の操作条件は :math:`T` = 395 K、\\ :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 "
+"g/L でした。最小二乗モデルが次のようになることを、ご自身で確かめてください。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The interaction term can now be readily interpreted: it adds 1.5 units of conversion when "
+"temperature and substrate concentration are at the same level (both high or both low), and "
+"subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated "
+"by hand in the previous section, because a coefficient is the change over half the range. If "
+":math:`T` is at the high level and :math:`S` is at the low level, then the least squares model "
+"shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has"
+" *decreased* conversion by 1.5 units."
+msgstr ""
+"これで、交互作用項は容易に解釈できます。温度と基質濃度が同じ水準にある（ともに高い、またはともに低い）ときは転化率に 1.5 単位を加え、反対の水準にあるときは 1.5 "
+"単位を差し引きます。係数は範囲の半分での変化なので、前の節で手計算した交互作用 3 の半分になっています。\\ :math:`T` が高水準で :math:`S` "
+"が低水準のとき、最小二乗モデルから予想される転化率は :math:`81.5 + 2.5 - 3.5 - 1.5 = 79` です。交互作用項によって、転化率が 1.5 単位だけ\\ "
+"**下がりました**\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Nonlinear response surface with the fitted least-squares surface below it"
+msgstr "非線形の応答曲面と、その下にある、当てはめた最小二乗の曲面"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Finally, out of interest, the nonlinear surface that was used to generate the experimental data "
+"for the interacting system is shaded in the illustration. In practice we never know what this "
+"surface looks like, but we estimate it with the least squares surface, which appears as the grid "
+"below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction "
+"term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at"
+" which we ran the factorial experiments."
+msgstr ""
+"最後に、参考までに、この交互作用のあるシステムの実験データを生成するのに使った非線形の曲面を、図に網掛けで示します。実際には、この曲面がどのような形なのかを知ることは決してできませんが、最小二乗の曲面で推定します。これは、非線形の曲面の下に格子として示されています（図の凡例では平面、plane"
+" と呼んでいます）。交互作用項があるため、この当てはめた曲面は平面ではなく、ねじれています。箱の角は、要因計画の実験を行った外側の水準です。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The fitted surface passes exactly through the four corner values, because we have used the four "
+"values to estimate four model parameters. There are no degrees of freedom left, and the model's "
+"residuals are therefore zero. Obviously, the linear model will be less accurate away from the "
+"corner points when the true system is nonlinear, but it is a useful model over the region in which"
+" we will use it later in the :ref:`section on response surface methods <DOE-RSM>`."
+msgstr ""
+"四つの値を使って四つのモデルパラメータを推定したので、当てはめた曲面は四つの頂点の値をちょうど通ります。自由度は残っておらず、したがってモデルの残差はゼロです。真のシステムが非線形のとき、頂点から離れたところで線形モデルの精度が下がるのは明らかです。それでも、後で\\"
+" :ref:`応答曲面法の節 <DOE-RSM>`\\ で使う領域では、有用なモデルです。"
