@@ -1178,9 +1178,9 @@ Exercises
 .. admonition:: Question
 
 	Each of 26 runs was made at one set of conditions: a temperature, a pH, a mixing time and a
-	mixer type. Two measurement methods were applied to the same runs: a gentle shake
-	(``Y1GentleShake``) and a mechanical shake (``Y2MechanicalShake``). The code below loads the
-	data.
+	mixer type. The same property of every run was then measured with two methods: a gentle shake
+	(``Y1GentleShake``) and a mechanical shake (``Y2MechanicalShake``). Both give their result in the
+	same units. The code below loads the data.
 
 	#.	Is a paired analysis appropriate for comparing the two methods? Explain why.
 	#.	Calculate the 95% confidence interval for the mean difference between the two methods, and
@@ -1235,8 +1235,9 @@ Exercises
 
 	#.	The gentle shake reads higher than the mechanical shake: the 95% confidence interval for
 		the mean difference, :math:`0.83 \leq \mu_w \leq 2.09`, lies entirely above zero, and the
-		difference is positive in all 26 runs. The differences are skewed to the right, with one of
-		6.50, so the interval is approximate. It is from the
+		difference is positive in all 26 runs. The mean difference, 1.46, is about half of the average
+		mechanical-shake value of 2.87, so it is large compared with what is measured. The differences
+		are skewed to the right, with one of 6.50, so the interval is approximate. It is from the
 		:ref:`paired test <univariate_paired_tests>`, with :math:`c_t` from the :math:`t`-distribution with :math:`n - 1 = 25` degrees of freedom.
 
 		.. code-block:: python
@@ -1260,6 +1261,8 @@ Exercises
 			# Paired: 0.83 to 2.09
 			print(f"Positive differences: {(w > 0).sum()} of {n}")
 			# Positive differences: 26 of 26
+			print(f"Average mechanical shake: {y2.mean():.2f}")
+			# Average mechanical shake: 2.87
 
 		Pairing does not narrow the interval here. An unpaired analysis, with a pooled variance and
 		:math:`2n - 2 = 50` degrees of freedom, gives the same interval to two decimals. Pairing
