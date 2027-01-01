@@ -1,0 +1,216 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Coursera students"
+msgstr "Coursera の受講者へ"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive "
+"open online course), then we wish to welcome you and want to let you know that this chapter is one"
+" part of a larger book. The cross-references in this chapter will point you to the other chapters,"
+" where background knowledge is provided."
+msgstr ""
+"`Coursera の MOOC <https://yint.org/experiments>`__\\ "
+"（大規模公開オンライン講座）と合わせてこの章をお使いの方を歓迎します。この章は、より大きな本の一部であることをお知らせしておきます。この章にある相互参照は、背景となる知識を説明しているほかの章へのリンクです。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter was written for engineers originally, but you will see the examples are very general "
+"and can be applied to any other systems."
+msgstr "この章はもともと技術者のために書かれたものですが、例はごく一般的で、ほかのどのようなシステムにも応用できることがお分かりいただけるでしょう。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"You can safely skip over the section on :ref:`DOE_expts_with_single_variable`; that section is not"
+" covered in the MOOC. You can also initially skip the section on "
+":ref:`DOE_learning_about_systems`, but make sure you come back and read it."
+msgstr ""
+":ref:`DOE_expts_with_single_variable` の節は、読み飛ばしてかまいません。この節は MOOC では扱っていません。\\ "
+":ref:`DOE_learning_about_systems` の節も、最初は飛ばしてかまいませんが、必ず後で戻って読んでください。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Design and analysis of experiments in context"
+msgstr "実験の計画と解析の位置づけ"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter will take a totally different approach to learning about and understanding systems in"
+" general, not only (chemical) engineering systems. The systems we could apply this to could be as "
+"straightforward as growing plants or perfecting your favourite recipe at home. Or they may be as "
+"complex as the entire production line in a large factory producing multiple products and shipping "
+"them to customers."
+msgstr ""
+"この章では、（化学）工学のシステムに限らず、システム一般について学び、理解するために、まったく異なる方法をとります。対象となるシステムは、植物を育てることや、家庭でお気に入りのレシピを仕上げることのように、単純なものでもかまいません。あるいは、複数の製品を製造して顧客に出荷する大きな工場の生産ライン全体のように、複雑なものでもかまいません。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In order to learn about a system, we have to disturb it and change it. This is to ensure cause and"
+" effect. If we do not intentionally change the system, we are only guessing, or using our "
+"intuition. To disturb the system, we change several factors. When we make these changes, we say "
+"that we have \"run an experiment\"."
+msgstr ""
+"システムについて学ぶには、システムを乱し、変化させなければなりません。原因と結果の関係を確かなものにするためです。意図的にシステムを変えないのであれば、推測しているか、直感に頼っているにすぎません。システムを乱すために、いくつかの因子を変えます。このような変更を行うことを、「実験を行った」と言います。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In this chapter we learn the best way to intentionally disturb the system to learn more about it. "
+"We will use some of the tools of :ref:`least squares modelling <SECTION-least-squares-modelling>`,"
+" :ref:`visualization <SECTION-data-visualization>` and :ref:`univariate statistics <SECTION-"
+"univariate-review>` that were described in earlier chapters. Where necessary, we will refer back "
+"to those earlier sections."
+msgstr ""
+"この章では、システムについてより多くを学ぶために、システムを意図的に乱す最もよい方法を学びます。前の各章で説明した、\\ :ref:`最小二乗モデリング <SECTION-least-"
+"squares-modelling>`\\ 、\\ :ref:`可視化 <SECTION-data-visualization>`\\ 、\\ :ref:`一変量統計 <SECTION-"
+"univariate-review>` の手法の一部を使います。必要に応じて、それらの節を参照します。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Terminology"
+msgstr "用語"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The area of designed experiments uses specific terminology."
+msgstr "計画された実験の分野では、特有の用語を使います。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Every experiment has these two components:"
+msgstr "どの実験にも、次の二つの構成要素があります。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "An *outcome*: the result or the *response* from an experiment."
+msgstr "**応答**\\ （\\ *response*\\ 、または *outcome*\\ ）：実験から得られる結果。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are "
+"also called *variables*."
+msgstr "一つ以上の因子：\\ **因子**\\ （\\ *factor*\\ ）とは、応答に影響を与えるために変えることができるものです。因子は\\ **変数**\\ （\\ *variable*\\ ）とも呼ばれます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An important aspect about the outcome is that it is always measurable--in some way. In other "
+"words, after you finish the experiment, you must have some measurement."
+msgstr "応答について大切なのは、何らかの方法で必ず測定できるという点です。言い換えると、実験が終わった後には、何らかの測定値がなければなりません。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Let's use an example of growing plants. The outcome of growing a plant might be the height of the "
+"plant, or the average width of the leaves, or the number of flowers on the plant. These are "
+"numeric measurements, also called quantitative measurements. Qualitative measurements are also "
+"possible. For example, perhaps the outcome is the colour of the flower: light red, red, or dark "
+"red. A qualitative outcome might also be a description of what happened, for example, *pass* or "
+"*fail*."
+msgstr ""
+"植物を育てる例で考えましょう。植物を育てたときの応答は、植物の高さ、葉の平均の幅、あるいは花の数かもしれません。これらは数値による測定で、量的な測定とも呼ばれます。質的な測定も可能です。たとえば、応答は花の色（薄い赤、赤、濃い赤）かもしれません。質的な応答は、起こったことの記述でもかまいません。たとえば、\\"
+" **合格**\\ か\\ **不合格**\\ か、です。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An experiment can have an *objective*, which combines an outcome and the need to adjust that "
+"outcome. For example, you may want to maximize the height of the plant. Most often you want to "
+"maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be "
+"*the same* even though you are changing factors. For example, you might want to change a recipe "
+"for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. "
+"Your outcome is taste, and your objective is \"the same\"."
+msgstr ""
+"実験には\\ **目的**\\ （\\ *objective*\\ "
+"）を設定できます。目的とは、応答と、その応答を調整する必要性とを組み合わせたものです。たとえば、植物の高さを最大にしたい場合があります。最も多いのは、応答を最大または最小にすることを目的とする場合です。しかし、因子を変えても応答は\\"
+" **同じまま**\\ "
+"にしたいこともあります。たとえば、お気に入りの焼き菓子のレシピをグルテンフリーに変えながら、味は元のレシピと同じに保ちたい場合です。このとき、応答は味であり、目的は「同じであること」です。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Every experiment always has an outcome. Not every experiment has to have an objective, but usually"
+" we have an objective in our mind."
+msgstr "どの実験にも必ず応答があります。すべての実験に目的が必要なわけではありませんが、普通は何らかの目的を念頭に置いています。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Another term we will use is factors. In the plant example, you could have changed three factors:"
+msgstr "もう一つの用語は因子です。植物の例では、次の三つの因子を変えることが考えられます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of water that you give the plant each day"
+msgstr "毎日植物に与える水の量"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of fertilizer that you give the plant each week"
+msgstr "毎週植物に与える肥料の量"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The type of soil you use, A or B"
+msgstr "使用する土の種類（A または B）"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"All experiments must have at least one factor that is changed. We distinguish between two types of"
+" factors: *numeric factors* and *categorical factors*."
+msgstr ""
+"どの実験にも、変化させる因子が少なくとも一つ必要です。因子は、\\ **数値因子**\\ （\\ *numeric factor*\\ ）と\\ **カテゴリー因子**\\ （\\ "
+"*categorical factor*\\ ）の二種類に分けられます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to "
+"the plant each day. An important point about numerical variables is that there is some order to "
+"them. 15 mL of water is less than 30 mL of water. Another name for this type of factor is a "
+"quantitative factor."
+msgstr ""
+"数値因子は、測定によって量として表されます。たとえば、植物に毎日 15 mL または 30 mL の水を与える場合です。数値変数で重要なのは、順序があるという点です。15 mL の水は 30 mL"
+" の水より少量です。この種の因子は、量的因子とも呼ばれます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Categorical factors usually take on a limited number of values. For example, soil type A or soil "
+"type B could be used to grow the plants. Categorical variables have no implicit ordering. You "
+"could have switched the names of soil A and soil B around. Categorical variables and qualitative "
+"variables can be used as synonyms."
+msgstr ""
+"カテゴリー因子がとる値の数は、普通は限られています。たとえば、植物を育てるのに、種類 A の土または種類 B の土を使う場合です。カテゴリー変数には、もともと順序がありません。土 A と土 B "
+"の名前を入れ替えてもかまいません。カテゴリー変数と質的変数は、同義語として使うことができます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Some categorical factors can be replaced by a numeric factor, when one underlying quantity "
+"explains the difference between the categories. For example: no water vs some water (categorical) "
+"can be converted to 0 mL and 40 mL (now it is numeric). In the case of soil A vs soil B it might "
+"be that soil A contains a higher level of nutrients in total than soil B, so a numeric version of "
+"this factor could be measured as nutrient load."
+msgstr ""
+"カテゴリーの違いを、その背後にある一つの量で説明できる場合には、カテゴリー因子を数値因子に置き換えられることがあります。たとえば、水を与えないか、いくらか与えるか（カテゴリー）は、0 mL と "
+"40 mL に置き換えられます（これで数値になります）。土 A と土 B の場合は、土 A のほうが土 B "
+"より養分の総量が多いのかもしれません。そうであれば、この因子の数値版は、養分の量として測定できます。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you were working in the area of marketing, you might try three different colours of background "
+"in your advertising poster. Background colour is then a single categorical factor that takes three"
+" values: the three colours."
+msgstr "マーケティングの分野であれば、広告ポスターの背景に三種類の色を試すことがあるでしょう。この場合、背景色は三つの値、すなわち三つの色をとる一つのカテゴリー因子です。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Experiments often have both numeric and categorical factors."
+msgstr "実験には、数値因子とカテゴリー因子の両方が含まれることがよくあります。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"When we perform an experiment, we call it a run. If we perform eight experiments, we can say "
+"\"there are eight runs\" in the set of experiments."
+msgstr ""
+"実施する一回一回の実験を、英語では *run* と呼びます。八つの実験を行った場合、その一連の実験は「八回の実験からなる」（\\ *there are eight runs*\\ ）と言います。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"A *level* is one of the values, or categories, at which a factor is set in the experiment: a two-"
+"level factor is run at two values or two categories. An *effect* is the change in the outcome when"
+" a factor is moved from one of its levels to the other."
+msgstr ""
+"**水準**\\ （\\ *level*\\ ）とは、実験で因子を設定する値またはカテゴリーの一つです。二水準の因子は、二つの値または二つのカテゴリーで実験します。\\ **効果**\\ （\\ "
+"*effect*\\ ）とは、因子をある水準から別の水準に変えたときの応答の変化です。"
