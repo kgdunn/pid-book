@@ -972,17 +972,121 @@ component, which this plot does not show.
     the time points from ``t1`` onward sit together at high component 1; along component 2 the
     concentration sits opposite the pH, the co-solvent and the compound-by-temperature terms.
 
-A related route to a curve response takes a different order of operations. Functional data analysis,
-as offered in JMP Pro's Functional Data Explorer and its functional design of experiments, first
-fits each measured curve with a basis expansion (B-splines, P-splines, a Fourier basis, or
-wavelets), then reduces the fitted curves to a few *functional principal components*: orthogonal
-shape functions whose per-curve scores are uncorrelated and summarise the profile. Those scores
-are modelled against the design factors, and because the components reconstruct the curve,
-predicting the scores predicts the whole profile. PLS reaches the profile in one step, finding
-latent directions that are at once predictable from the factors and descriptive of the response. The
-functional-data route separates the two steps: describe the curve shape first from the responses
-alone, then relate that description to the factors. Which is more convenient depends on the study;
-both return a model that maps the factors to a predicted curve.
+.. _profile-functional-route:
+
+Modelling the curve one shape at a time
+---------------------------------------
+
+The curves can also be modelled in two steps: describe, from the curves alone, the few shapes in
+which they differ, then model how much of each shape every run carries. Each shape then has an
+analysis of variance of its own, which shows the terms that shape needs, and the shapes together
+rebuild the predicted curve, with a band around it. PLS takes one step instead, finding directions
+that are at once predictable from the factors and descriptive of the curves.
+
+Functional principal component analysis (FPCA) describes the shapes. It smooths each run's ten
+readings with a penalised spline, then finds the shape functions, the *eigenfunctions*, whose
+weighted sum, added to the mean curve, rebuilds every smoothed curve; a run's weight on a shape is
+its *score*.
+``analyze_functional_experiment`` keeps the shapes that carry 99% of the curves' variance, and any
+later one whose score the factors explain, and fits the model used so far to each score:
+
+.. code-block:: python
+
+    from process_improve.experiments import analyze_functional_experiment
+
+    profile = curves.set_axis(time_points, axis=1)  # each column is the time of a reading
+    run_settings = adf[["compound", *cont]]
+    fda = analyze_functional_experiment(run_settings, profile, model=rhs)
+    kept = fda.components.loc[fda.components["kept"], "variance_ratio"]
+    print(", ".join(f"{name} {share:.1%}" for name, share in kept.items()))
+    # FPC 1 97.8%, FPC 2 2.0%
+
+The first shape is the height of the curve. The second sets the late readings against the earlier
+ones: a curve scores high on it when it keeps rising after the plateau. That late drift differs by
+chromogen.
+
+The fit treats the 60 runs as independent, and the simulated curves carry no whole-plot error. For
+measured split-plot data, add the ``WholePlot`` column to the settings: the function then tests the
+hard-to-change factors against the whole-plot error, and resamples the runs of a whole plot together
+when it builds the band.
+
+A shape's own analysis of variance can test a term the model lacks. In the ground truth the drift
+is a shape of each chromogen multiplied by the curve's height, so the concentration changes the
+drift by a different amount for each chromogen: a compound-by-concentration interaction, which the
+model fitted so far leaves out. Without a ground truth, a plot of each score's residuals against
+the concentration, one chromogen at a time, points to the same term. Added to the model, the term is
+significant on both scores, since the first shape is also non-zero over the late readings, and the
+curves predicted at the 60 runs' settings come closer to the true ones, by their root-mean-square
+gap in units of the measurement noise:
+
+.. code-block:: python
+
+    wider = rhs + " + C(compound, Sum):concentration"
+    fda_wider = analyze_functional_experiment(run_settings, profile, model=wider)
+    for name in ("FPC 1", "FPC 2"):  # the height score, then the drift score
+        table = pd.DataFrame(fda_wider.scores[name]["anova_table"]).set_index("source")
+        term = table.loc["C(compound, Sum):concentration"]
+        print(f"{name}: F = {term['F']:.0f}, p = {term['p_value']:.0e}")
+        # FPC 1: F = 32, p = 4e-11
+        # FPC 2: F = 33, p = 3e-11
+
+    def true_profile(r):  # the ground truth the curves were simulated from, at one run's settings
+        drift, s_co, s_ph, s_tp = truth[r["compound"]]
+        amp = max(1.0 + 0.35 * r["concentration"] + s_co * r["co_solvent"]
+                  + s_ph * r["pH"] + s_tp * r["temperature"], 0.05)
+        return amp * np.clip(ref + drift * tail, 0, None)
+
+    true_profiles = np.vstack([true_profile(r) for _, r in run_settings.iterrows()])
+    for name, fitted in [("model so far", fda), ("with the interaction", fda_wider)]:
+        gap = fitted.predict(run_settings, random_state=1)["curve"].to_numpy() - true_profiles
+        print(f"{name}: {np.sqrt(np.mean(gap ** 2)) / noise_sd:.2f}")
+        # model so far: 0.87
+        # with the interaction: 0.48
+
+The gap is largest for the chromogens whose drift is furthest from the average of the six: F, which
+drifts down, and E and D, which drift up the most. For chromogen D at high concentration, with the
+other factors centred, the curve predicted without the interaction ends more than twice the
+measurement noise below the true one, and its 95% band is three times as wide there:
+
+.. code-block:: python
+
+    at = pd.DataFrame([{"compound": "D", "concentration": 1.0, "co_solvent": 0.0, "pH": 0.0,
+                        "temperature": 0.0}])
+    true_d = true_profile(at.iloc[0])
+    fig = make_subplots(rows=1, cols=2, subplot_titles=("shapes", "chromogen D, high concentration"))
+    for name, shape in fda.fpca.eigenfunctions_.iloc[:, :2].items():
+        fig.add_scatter(x=time_points, y=shape, mode="lines+markers", name=name, row=1, col=1)
+    fig.add_scatter(x=time_points, y=true_d, mode="lines+markers", name="true curve", row=1, col=2)
+    for name, fitted in [("model so far", fda), ("with the interaction", fda_wider)]:
+        band = fitted.predict(at, random_state=1)
+        curve, high, low = (band[key].iloc[0] for key in ("curve", "pointwise_high", "pointwise_low"))
+        end, half = curve.iloc[-1] - true_d[-1], high.iloc[-1] - curve.iloc[-1]
+        print(f"{name}: ends {end:+.3f}, band +/- {half:.3f}")
+        # model so far: ends -0.068, band +/- 0.063
+        # with the interaction: ends +0.001, band +/- 0.021
+        fig.add_scatter(x=time_points, y=curve, mode="lines", name=name, row=1, col=2)
+        fig.add_scatter(x=time_points, y=high, mode="lines", line=dict(width=0), showlegend=False,
+                        row=1, col=2)
+        fig.add_scatter(x=time_points, y=low, mode="lines", line=dict(width=0), fill="tonexty",
+                        name=f"95% band, {name}", row=1, col=2)
+    fig.show()
+
+.. figure:: ../figures/doe/colour-fpca-shapes-and-bands.png
+    :align: center
+    :width: 780px
+    :alt: colour-fpca-shapes-and-bands.py
+
+    Left: the two shapes the 60 runs' curves differ in, each with its share of the curves' variance
+    in square brackets: the height of the curve and the late drift. Right: chromogen D at high
+    concentration, the other factors centred. Without the compound-by-concentration term the
+    predicted curve (dashed) falls below the true curve from the fifth time point on, and its 95%
+    band (shaded) widens over the late time points; with the term, the predicted curve lies on the
+    true one from the third time point on.
+
+The band shows how much the fitted curve would move with new noise. It does not allow for a term the
+model lacks: without the interaction, the true curve of chromogen D ends outside the band.
+
+The sections that follow keep the model fitted so far, without the compound-by-concentration term.
 
 .. _profile-model-diagnostics:
 
