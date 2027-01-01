@@ -217,6 +217,15 @@ The contract, which any new or edited code must satisfy:
   then quotes. Print the value in the shape the comment claims: a dict repr drops
   a trailing zero, and a Series or array repr carries full precision, so
   `print(f"{value:.2f}")` beats `print(value)` when the prose quotes two decimals.
+- **Every other printed number is recorded.** A printed line with a number that no comment
+  echoes (a model summary, a value at full precision) is compared with a copy in
+  `tests/recorded-output/<chapter>.json`, and a difference fails, so a release of the library
+  cannot change a result unnoticed. When such a check fails after a release, first correct the
+  text, captions and figures that depend on the number, and then run
+  `make record-output CHAPTER=<dir>`. A new block that prints a number needs the same command,
+  or an echo. A number that the prose or a caption quotes always gets an echo: a recorded copy
+  shows that it changed, and not where the text quotes it. `library-release.yml` runs the check
+  once for every new release on PyPI, without waiting for a pull request.
 - **Markers are the exception, not the rule.** An RST comment on the line before
   the directive (blank lines between are fine):
 

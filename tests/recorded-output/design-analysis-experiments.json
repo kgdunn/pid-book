@@ -1,0 +1,184 @@
+{
+ "design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst d2cf664cd3a1": {
+  "starts": "import pandas as pd",
+  "output": [
+   "0 1 11 1.090909 30.555556",
+   "1 2 10 0.600000 55.555556",
+   "2 3 9 0.444444 75.000000",
+   "3 4 8 0.375000 88.888889",
+   "4 5 7 0.342857 97.222222",
+   "5 6 6 0.333333 100.000000",
+   "6 7 5 0.342857 97.222222",
+   "7 8 4 0.375000 88.888889",
+   "8 9 3 0.444444 75.000000",
+   "9 10 2 0.600000 55.555556",
+   "10 11 1 1.090909 30.555556",
+   "0 1 11 1.818182 73.333333",
+   "1 2 10 1.400000 95.238095",
+   "2 3 9 1.333333 100.000000",
+   "3 4 8 1.375000 96.969697",
+   "4 5 7 1.485714 89.743590",
+   "5 6 6 1.666667 80.000000",
+   "6 7 5 1.942857 68.627451",
+   "7 8 4 2.375000 56.140351",
+   "8 9 3 3.111111 42.857143",
+   "9 10 2 4.600000 28.985507",
+   "10 11 1 9.090909 14.666667",
+   "0 1 22 1.045455 23.229814",
+   "1 2 20 0.550000 44.155844",
+   "2 3 18 0.388889 62.448980",
+   "3 4 16 0.312500 77.714286",
+   "4 5 14 0.271429 89.473684",
+   "5 6 12 0.250000 97.142857",
+   "6 7 10 0.242857 100.000000",
+   "7 8 8 0.250000 97.142857",
+   "8 9 6 0.277778 87.428571",
+   "9 10 4 0.350000 69.387755",
+   "10 11 2 0.590909 41.098901"
+  ]
+ },
+ "design-analysis-experiments/fractional-factorial-designs/half-fractions.rst b6c2d7d8b5ae": {
+  "starts": "import numpy as np",
+  "output": [
+   "[[4. 0. 0. 0. 0. 0. 0. 4.]",
+   "[0. 4. 0. 0. 0. 0. 4. 0.]",
+   "[0. 0. 4. 0. 0. 4. 0. 0.]",
+   "[0. 0. 0. 4. 4. 0. 0. 0.]",
+   "[0. 0. 0. 4. 4. 0. 0. 0.]",
+   "[0. 0. 4. 0. 0. 4. 0. 0.]",
+   "[0. 4. 0. 0. 0. 0. 4. 0.]",
+   "[4. 0. 0. 0. 0. 0. 0. 4.]]"
+  ]
+ },
+ "design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst 5f8bd0461ca9": {
+  "starts": "from process_improve.experiments import get_trade_off_table_entry",
+  "output": [
+   "With 8 experiments, and 7 factors:",
+   "Design: 2^(7-4) III",
+   "Aliasing (main effects and 2-factor interactions only):"
+  ]
+ },
+ "design-analysis-experiments/fractional-factorial-designs/design-resolution.rst f732ddf3128e": {
+  "starts": "from process_improve.experiments import get_trade_off_table_entry, trade_off_table",
+  "output": [
+   "factors 3 4 5 6 7 8 9",
+   "4 2^(3-1) III",
+   "8 2^3 (full) 2^(4-1) IV 2^(5-2) III 2^(6-3) III 2^(7-4) III",
+   "16 2^3 (twice) 2^4 (full) 2^(5-1) V 2^(6-2) IV 2^(7-3) IV 2^(8-4) IV 2^(9-5) III",
+   "32 2^3 (4 times) 2^4 (twice) 2^5 (full) 2^(6-1) VI 2^(7-2) IV 2^(8-3) IV 2^(9-4) IV",
+   "64 2^3 (8 times) 2^4 (4 times) 2^5 (twice) 2^6 (full) 2^(7-1) VII 2^(8-2) V 2^(9-3) IV",
+   "With 16 experiments, and 7 factors:",
+   "Design: 2^(7-3) IV",
+   "Aliasing (main effects and 2-factor interactions only):",
+   "Main effects are not aliased with 2-factor interactions."
+  ]
+ },
+ "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 6ddf1e35bc56": {
+  "starts": "import itertools",
+  "output": [
+   "Dep. Variable: y R-squared: 1.000",
+   "Time: <volatile> Log-Likelihood: 239.82",
+   "No. Observations: 8 AIC: -463.6",
+   "Df Residuals: 0 BIC: -463.0",
+   "Df Model: 7",
+   "coef std err t P>|t| [0.025 0.975]",
+   "const 70.7000 inf 0 nan nan nan",
+   "x1 -2.3000 inf 0 nan nan nan",
+   "x2 0.1000 inf 0 nan nan nan",
+   "x3 -2.8000 inf 0 nan nan nan",
+   "x4 -0.4000 inf 0 nan nan nan",
+   "x5 0.5000 inf 0 nan nan nan",
+   "x6 -0.4000 inf 0 nan nan nan",
+   "x7 -1.7000 inf 0 nan nan nan",
+   "Omnibus: 5.859 Durbin-Watson: 1.000",
+   "Prob(Omnibus): 0.053 Jarque-Bera (JB): 1.622",
+   "Skew: 1.049 Prob(JB): 0.444",
+   "Kurtosis: 3.684 Cond. No. 1.00",
+   "[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.",
+   "[[8. 0. 0. 0. 0. 0. 0. 0.]",
+   "[0. 8. 0. 0. 0. 0. 0. 0.]",
+   "[0. 0. 8. 0. 0. 0. 0. 0.]",
+   "[0. 0. 0. 8. 0. 0. 0. 0.]",
+   "[0. 0. 0. 0. 8. 0. 0. 0.]",
+   "[0. 0. 0. 0. 0. 8. 0. 0.]",
+   "[0. 0. 0. 0. 0. 0. 8. 0.]",
+   "[0. 0. 0. 0. 0. 0. 0. 8.]]"
+  ]
+ },
+ "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst 1c928a07ef52": {
+  "starts": "from scipy import stats",
+  "output": [
+   "A -2.3 True",
+   "B 0.1 False",
+   "C -2.8 True",
+   "D -0.4 False",
+   "E 0.5 False",
+   "F -0.4 False",
+   "G -1.7 False"
+  ]
+ },
+ "design-analysis-experiments/omars-designs.rst 7bfc1499567d": {
+  "starts": "import itertools",
+  "output": [
+   "19 (19, 15) 13",
+   "21 (21, 15) 15"
+  ]
+ },
+ "design-analysis-experiments/omars-designs.rst 8b9da8ffed15": {
+  "starts": "from process_improve.experiments import (",
+  "output": [
+   "runs k=3 k=4 k=5 k=6 k=7",
+   "9 Quad df=2 | DSD Satd df=0 | DSD",
+   "13 Full 3 Quad 4 Quad df=2 | DSD Satd df=0 | DSD",
+   "15 Full 5 | BBD Quad 6 Quad 4 Quad 2 Satd df=0",
+   "17 Quad 8 Quad 6 Quad 4 Quad 2 | DSD",
+   "21 Full 6 Quad 10 Quad 8 Quad 6",
+   "25 Full 10 Quad 14 Quad 12 Quad 10",
+   "27 Full 12 | BBD Quad 16 Quad 14 Quad 12",
+   "31 Full 10 Quad 18 Quad 16",
+   "37 Full 16 Quad 24 Quad 22",
+   "43 Full 22 Full 15 Quad 28",
+   "46 Full 25 | BBD Full 18 Quad 31",
+   "54 Full 26 | BBD Quad 39",
+   "57 Full 21",
+   "62 Full 26 | BBD",
+   "OMARS: 17 runs, 4 factors",
+   "Model: main_quadratic (9 parameters), 8 error df",
+   "Thresholds for 4 factors: Satd 9, Quad 10, Full 21 runs.",
+   "4 more runs would reach Full (all two-factor interactions estimable)."
+  ]
+ },
+ "design-analysis-experiments/omars-designs.rst fc7659eb6724": {
+  "starts": "import functools",
+  "output": [
+   "8 4 4 4 {1: 1}",
+   "16 7 165 4 {7: 4}",
+   "32 7 325 4 {1: 40, 2: 25, 3: 30}"
+  ]
+ },
+ "design-analysis-experiments/omars-designs.rst bf4c82a6b08e": {
+  "starts": "def moment_matrix(k):",
+  "output": [
+   "N = 13 A/p = 0.3839 D = 5.384 E = 0.5626 I = 0.5125 G = 1.000 max |r| = 0.3000",
+   "N = 15 A/p = 0.2173 D = 6.298 E = 1.635 I = 0.3014 G = 0.6458 max |r| = 0.07143",
+   "N = 17 A/p = 0.1839 D = 6.775 E = 2.635 I = 0.2592 G = 0.6125 max |r| = 0.05556"
+  ]
+ },
+ "design-analysis-experiments/omars-designs.rst d1ce4f423cda": {
+  "starts": "from scipy import stats",
+  "output": [
+   "main effect 0.6228",
+   "interaction 0.3682",
+   "quadratic 0.3450"
+  ]
+ },
+ "design-analysis-experiments/omars-worked-study.rst d8fa8ea5ab4a": {
+  "starts": "lot = {1: config, 2: dataclasses.replace(config, feed_substrate=0.88 * config.feed_substrate)}",
+  "output": [
+   "6 1 7.804948",
+   "12 1 7.267075",
+   "22 2 6.538538",
+   "26 2 6.893483"
+  ]
+ }
+}

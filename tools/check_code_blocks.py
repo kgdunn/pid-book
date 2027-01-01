@@ -38,8 +38,13 @@ Execution model
   of its own line, is compared with the captured output.
 * A result in a comment that no ``print`` produces (``norm.pdf(0)  # 0.3989``, or an
   array under a bare expression) is reported: a script prints nothing there, so no
-  run can check the number. Both findings are advisory unless ``--strict-output``
-  is given.
+  run can check the number.
+* A printed line that holds a number and that no comment echoes is compared with a
+  recorded copy in ``tests/recorded-output/<chapter>.json``, so that a new release of
+  the library cannot change a result without a failure. ``make record-output`` writes
+  the copy. It runs the chapter twice, and leaves out a line that differs between the
+  two runs (an unseeded random number).
+* These three findings are advisory unless ``--strict-output`` is given.
 
 Markers
 -------
@@ -64,6 +69,7 @@ Usage
     python tools/check_code_blocks.py --file least-squares-modelling/enrichment-topics.rst
     python tools/check_code_blocks.py --list
     python tools/check_code_blocks.py --strict-output -v
+    python tools/check_code_blocks.py --record --chapter least-squares-modelling
 
 Exit status is 1 when any block fails. ``tests/test_book_code.py`` wraps the
 same runner for pytest (one test per chapter, so ``pytest -n auto`` runs the
@@ -76,8 +82,11 @@ import argparse
 import ast
 import contextlib
 import dataclasses
+import hashlib
 import importlib.util
 import io
+import json
+import math
 import os
 import re
 import sys
@@ -150,6 +159,7 @@ class Outcome:
     notices: list[str] = dataclasses.field(default_factory=list)
     output_mismatches: list[str] = dataclasses.field(default_factory=list)
     unprinted: list[str] = dataclasses.field(default_factory=list)
+    unrecorded: list[str] = dataclasses.field(default_factory=list)
 
 
 def _relative(path: Path) -> str:
@@ -538,6 +548,76 @@ def output_mismatches(source: str, stdout: str) -> list[str]:
     return [exp for exp in expected_output_lines(source) if _normalise(exp) not in printed]
 
 
+# --------------------------------------------------------------------------- recorded output
+# An echo holds a number that the page shows. Everything else a block prints (a model
+# summary, a value at full precision) is held by a recorded copy instead, which keeps the
+# page short and still fails the check when a release of the library changes a result.
+RECORDED = ROOT / "tests" / "recorded-output"
+VARIES = "<differs from run to run>"
+# The date and time that a statsmodels summary prints, and an object's address in memory.
+VOLATILE_RE = re.compile(
+    r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} \w{3} \d{4}\b|\b\d{2}:\d{2}:\d{2}\b|0x[0-9a-fA-F]+"
+)
+FLOAT_RE = re.compile(r"[-+]?\d+\.?\d*(?:[eE][-+]?\d+)?")
+
+
+def unechoed_lines(source: str, stdout: str) -> list[str]:
+    """The printed lines that hold a number and that no comment of the block echoes."""
+    echoed = _normalise(" ".join(_comments(source)[0]))
+    lines = (_normalise(VOLATILE_RE.sub("<volatile>", line)) for line in stdout.splitlines())
+    return [line for line in lines if re.search(r"\d", line) and line not in echoed]
+
+
+def block_key(source: str) -> str:
+    """Identify a block by its code alone, so that moving it or editing a comment changes nothing."""
+    with contextlib.suppress(SyntaxError):
+        source = ast.dump(ast.parse(source))
+    return hashlib.sha256(source.encode()).hexdigest()[:12]
+
+
+def _same_line(recorded: str, printed: str) -> bool:
+    """Equal text, and numbers equal to six figures: the rest is rounding of the machine."""
+    if recorded == VARIES:
+        return True
+    if FLOAT_RE.sub("#", recorded) != FLOAT_RE.sub("#", printed):
+        return False
+    pairs = zip(FLOAT_RE.findall(recorded), FLOAT_RE.findall(printed), strict=True)
+    return all(math.isclose(float(a), float(b), rel_tol=1e-6, abs_tol=1e-9) for a, b in pairs)
+
+
+def recorded_changes(recorded: list[str] | None, lines: list[str]) -> list[str]:
+    """What differs between the recorded copy of a block's output and what it printed now."""
+    if recorded is None:
+        return [f"not recorded: {line}" for line in lines]
+    if len(recorded) != len(lines):
+        return [f"{len(recorded)} lines recorded, {len(lines)} printed"]
+    return [f"recorded: {a}\n  printed:  {b}" for a, b in zip(recorded, lines, strict=True) if not _same_line(a, b)]
+
+
+def _recorded_file(path: Path) -> Path:
+    return RECORDED / f"{path.resolve().relative_to(ROOT.resolve()).parts[0]}.json"
+
+
+def recorded_output(block: Block, source: str) -> list[str] | None:
+    """The recorded lines of a block of the book, or None when it has none."""
+    try:
+        records = json.loads(_recorded_file(block.path).read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):  # ValueError: a block outside the book, in a test
+        return None
+    return records.get(f"{_relative(block.path)} {block_key(source)}", {}).get("output")
+
+
+def merge_runs(first: dict, second: dict) -> dict:
+    """The output of two runs of a chapter, with the lines that differ marked as such."""
+    merged = {}
+    for key, entry in first.items():
+        a, b = entry["output"], second[key]["output"]
+        same_length = len(a) == len(b)
+        output = [x if same_length and _same_line(x, b[i]) else VARIES for i, x in enumerate(a)]
+        merged[key] = {"starts": entry["starts"], "output": output}
+    return merged
+
+
 # --------------------------------------------------------------------------- running
 def _format_exception(exc: BaseException) -> str:
     frames = [f for f in traceback.extract_tb(exc.__traceback__) if f.filename != __file__]
@@ -609,6 +689,8 @@ def run_block(block: Block, namespace: dict, *, strict_output: bool = False) -> 
         return Outcome(block, "failed", detail, buffer.getvalue(), elapsed, notices)
     mismatches = output_mismatches(source, buffer.getvalue())
     unprinted = unprinted_results(source)
+    lines = unechoed_lines(source, buffer.getvalue())
+    unrecorded = recorded_changes(recorded_output(block, source), lines) if lines else []
     problems = []
     if mismatches:
         problems.append("expected output not found in what the block printed:\n  " + "\n  ".join(mismatches))
@@ -617,11 +699,17 @@ def run_block(block: Block, namespace: dict, *, strict_output: bool = False) -> 
             "a result in a comment that no print produces, so nothing checks it "
             "(print the value and echo its output on the next line):\n  " + "\n  ".join(unprinted)
         )
+    if unrecorded:
+        problems.append(
+            "printed numbers that no comment echoes, and that differ from the recorded copy.\n"
+            "If a result changed: correct the text, captions and figures that depend on it. Then run\n"
+            f"`make record-output CHAPTER={_relative(block.path).partition('/')[0]}`. A number that the text quotes\n"
+            "belongs in an echo:\n  " + "\n  ".join(unrecorded)
+        )
     failed = bool(problems) and strict_output
     detail = "\n".join(problems) if failed else ""
-    return Outcome(
-        block, "failed" if failed else "passed", detail, buffer.getvalue(), elapsed, notices, mismatches, unprinted
-    )
+    status = "failed" if failed else "passed"
+    return Outcome(block, status, detail, buffer.getvalue(), elapsed, notices, mismatches, unprinted, unrecorded)
 
 
 def run_unit(unit: Unit, *, strict_output: bool = False, verbose: bool = False) -> list[Outcome]:
@@ -674,6 +762,8 @@ def format_report(unit: Unit, outcomes: list[Outcome], *, only_failures: bool = 
                 lines.append(f"OUTPUT? {o.block.label}: expected but not printed: {o.output_mismatches}")
             if o.unprinted:
                 lines.append(f"OUTPUT? {o.block.label}: a result that no print produces: {o.unprinted}")
+            if o.unrecorded:
+                lines.append(f"OUTPUT? {o.block.label}: differs from the recorded output: {o.unrecorded}")
             for notice in o.notices:
                 lines.append(f"NOTICE  {o.block.label}: {notice}")
     return "\n".join(lines)
@@ -733,6 +823,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="fail when an echoed result does not match, or no print produces it",
     )
+    parser.add_argument(
+        "--record", action="store_true", help="write the printed numbers that no comment echoes to tests/recorded-output"
+    )
+    parser.add_argument("--dump", help=argparse.SUPPRESS)  # where a child process writes its unechoed lines
     parser.add_argument("-v", "--verbose", action="store_true", help="print one line per block as it runs")
     parser.add_argument("--in-process", action="store_true", help=argparse.SUPPRESS)  # set by the parent process
     args = parser.parse_args(argv)
@@ -745,6 +839,10 @@ def main(argv: list[str] | None = None) -> int:
                 flag = f"  [{block.marker} {block.marker_arg}]".rstrip() if block.marker else ""
                 print(f"    {block.kind:14s} {block.label}{flag}")
         return 0
+
+    if args.record:
+        _preflight()
+        return _record(units)
 
     # Whole chapters run in a child process each, so nothing leaks between them.
     # A single file (or an explicit --in-process) runs here.
@@ -759,6 +857,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.verbose:
             print(f"\n== {unit.name} ==", flush=True)
         outcomes = run_unit(unit, strict_output=args.strict_output, verbose=args.verbose)
+        if args.dump:
+            Path(args.dump).write_text(json.dumps(_unechoed_by_block(outcomes)), encoding="utf-8")
         print(format_report(unit, outcomes), flush=True)
         print()
         failed_total += sum(1 for o in outcomes if o.status == "failed")
@@ -766,6 +866,48 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{failed_total} block(s) failed.")
         return 1
     print("All blocks passed.")
+    return 0
+
+
+def _unechoed_by_block(outcomes: list[Outcome]) -> dict:
+    """The unechoed lines of every block that ran, keyed as in the recorded files."""
+    records = {}
+    for o in outcomes:
+        source = o.block.include.read_text(encoding="utf-8") if o.block.include else o.block.source
+        lines = [] if o.status == "skipped" else unechoed_lines(source, o.stdout)
+        if lines:
+            starts = next((line.strip() for line in source.splitlines() if line.strip()), "")
+            records[f"{_relative(o.block.path)} {block_key(source)}"] = {"starts": starts, "output": lines}
+    return records
+
+
+def _record(units: list[Unit]) -> int:
+    """Run each chapter twice, in processes of their own, and write what it prints without an echo."""
+    import subprocess
+
+    RECORDED.mkdir(exist_ok=True)
+    for unit in (u for u in units if u.blocks):
+        with tempfile.TemporaryDirectory() as folder:
+            dumps = [Path(folder) / f"{run}.json" for run in (1, 2)]
+            runs = [
+                subprocess.Popen(  # noqa: S603 (arguments are our own)
+                    [sys.executable, __file__, "--chapter", unit.name, "--in-process", "--dump", str(dump)],
+                    cwd=ROOT,
+                    stdout=subprocess.DEVNULL,
+                )
+                for dump in dumps
+            ]
+            if any(run.wait() for run in runs):
+                print(f"{unit.name}: a block fails; nothing recorded. Run make check-code-chapter first.")
+                return 1
+            records = merge_runs(*(json.loads(dump.read_text(encoding="utf-8")) for dump in dumps))
+        target = _recorded_file(unit.files[0])
+        target.unlink(missing_ok=True)
+        if records:
+            target.write_text(json.dumps(records, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        varying = sum(line == VARIES for r in records.values() for line in r["output"])
+        lines = sum(len(r["output"]) for r in records.values())
+        print(f"{unit.name}: {lines} lines of {len(records)} blocks recorded, {varying} of them vary", flush=True)
     return 0
 
 

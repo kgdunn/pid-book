@@ -1,0 +1,71 @@
+{
+ "latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst 6aaeec32017c": {
+  "starts": "import numpy as np",
+  "output": [
+   "scores t, loadings p: cosine of the angle between oil and hardness -0.47",
+   "scores t/s, loadings s*p: cosine of the angle between oil and hardness -0.20"
+  ]
+ },
+ "latent-variable-modelling/principal-component-analysis/pca-exercises.rst 3b4d69caa8dd": {
+  "starts": "import numpy as np",
+  "output": [
+   "B758 B694",
+   "Oil 1.15 -0.49",
+   "Density 1.11 -1.03",
+   "Crispy 0.74 -1.34",
+   "Fracture 0.72 -1.11",
+   "Hardness -0.11 -0.17"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst a3d3b3e218da": {
+  "starts": "scaler = MCUVScaler().fit(X)",
+  "output": [
+   "Actual [5.16, 5.04, 1.53] T2 = 0.21, SPE = 0.68, deviation = 0.00",
+   "Predicted at step -1 [4.95, 6.1, 1.33] T2 = 1.63, SPE = 0.00, deviation = 0.82",
+   "Predicted at step 0 [5.52, 5.56, 1.4] T2 = 0.06, SPE = 0.00, deviation = 0.66",
+   "Predicted at step +1 [6.09, 5.02, 1.46] T2 = 2.44, SPE = 0.00, deviation = 2.66"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst f5fd7d7e5cfc": {
+  "starts": "sf = pls.scaling_factor_for_scores_.to_numpy()   # one standard deviation per score",
+  "output": [
+   "-0.10305304215481255"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst a132db8a4aac": {
+  "starts": "rng = np.random.default_rng(0)",
+  "output": [
+   "0.153"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst 024e2bf5ed13": {
+  "starts": "y_centred = (Y - Y.mean()).to_numpy().ravel()",
+  "output": [
+   "0.6720611573954687"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst 62eda0505dbe": {
+  "starts": "rows = []",
+  "output": [
+   "Taste T2 design T2 cheese Input dev",
+   "0 12.3 1.07 4.08 4.50",
+   "1 20.9 0.06 0.21 0.66",
+   "2 39.0 1.93 0.02 2.65",
+   "3 47.9 4.82 0.94 1.57"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst 8b65705b5d21": {
+  "starts": "import numpy as np",
+  "output": [
+   "Least squares SE = 10.13",
+   "Least squares R^2 = 65.16%"
+  ]
+ },
+ "latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst 60fa9845c065": {
+  "starts": "import numpy as np",
+  "output": [
+   "SE for PCR with 1 component: 10.45",
+   "SE for PCR with 2 components: 10.07"
+  ]
+ }
+}
