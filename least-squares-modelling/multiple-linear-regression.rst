@@ -154,6 +154,16 @@ For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship
 
 where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so :math:`r^2_{12}` is its square. What happens as the correlation between the two variables increases?
 
+.. interactive:: plane
+	:ask: Leave out one point at a time and refit. When does the plane move the most?
+
+	.. figure:: ../figures/least-squares/correlated-predictors.png
+		:width: 800px
+		:align: center
+		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: ten points that lie almost on a line, each with a thin line down to its settings on the floor, and ten planes, each fitted without one of the points, which fan out and tilt in both directions. Below it, the two slopes of each refit: b1 runs from 0.73 to 1.66. Right column, for a correlation of 0: the points are spread out and the ten planes lie close together. Below it, the slopes are close together too: b1 runs from 1.04 to 1.25.
+
+		Each plane is fitted without one of ten points: the six observations above, and four more that follow the same pattern. When :math:`x_1` and :math:`x_2` are strongly correlated the points lie almost on a line, and leaving out a single point can tilt the plane about that line. When they are not, the other points hold the plane in place.
+
 .. _MLR_joint_confidence_region:
 
 .. index::
