@@ -1,0 +1,662 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Multi-response optimization: the sweet spot and desirability"
+msgstr "多応答の最適化：適合領域と満足度"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` optimized a single number. That number was profit, "
+"and choosing it settled the trade-offs in advance: energy costs, raw material costs and product "
+"value were folded into one figure before any modelling began. Working with one response is what "
+"makes the contour plots and the path of steepest ascent straightforward."
+msgstr ""
+":ref:`応答曲面の節 <DOE-RSM>`\\ "
+"では、一つの数値を最適化しました。その数値は利益で、これを選んだことで、トレードオフはあらかじめ決まっていました。モデリングを始める前に、エネルギーの費用、原料の費用、製品の価値が一つの数字にまとめられていたのです。応答が一つだからこそ、等高線図や最急上昇経路が分かりやすくなります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Sometimes that folding is not available. The costs may not be known well enough to combine the "
+"outcomes credibly, or a response may be a specification to be met rather than a quantity to be "
+"traded, such as a purity that a customer contract fixes at 90%. In those cases the responses are "
+"carried separately, each with its own model, and the settings are chosen with all of them in view "
+"at once."
+msgstr ""
+"このようにまとめることができない場合もあります。費用が十分に分かっていないため、複数の結果を信頼できる形で組み合わせられないことがあります。また、ある応答が、ほかと引き換えにできる量ではなく、満たすべき規格であることもあります。たとえば、顧客との契約で純度が"
+" 90% と定められている場合です。そのような場合は、応答を別々に扱い、それぞれにモデルを作り、すべての応答を同時に見ながら設定を選びます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This section covers three ways of doing that. The first is to find the region of factor space "
+"where every response meets its specification, which is commonly called the *sweet spot*. The "
+"second is to convert each response to a score between 0 and 1 and combine those scores into a "
+"single quantity that can be optimized, which is the *desirability* approach. The third optimizes "
+"one principal response with the others held within their limits. They answer different questions, "
+"and the last part of this section compares them against the fold-into-one-number approach the "
+"response surface section used."
+msgstr ""
+"この節では、そのための三つの方法を説明します。第一の方法は、因子空間の中で、すべての応答が規格を満たす領域を見つけることです。この領域は一般に\\ **適合領域**\\ （\\ *sweet "
+"spot*\\ ）と呼ばれます。第二の方法は、各応答を 0 から 1 までの得点に変換し、それらの得点を、最適化できる一つの量にまとめることです。これが\\ **満足度**\\ （\\ "
+"*desirability*\\ "
+"）による方法です。第三の方法では、ほかの応答を限度内に保ちながら、一つの主要な応答を最適化します。これらの方法は、それぞれ異なる問いに答えるものです。この節の最後では、これらを、応答曲面の節で使った、一つの数値にまとめる方法と比較します。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Continuing the bioreactor example"
+msgstr "バイオリアクターの例の続き"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` finished by identifying :math:`T` = 343 K and "
+":math:`S` = 1.60 g/L as the place to run the next experiments. We take that as the centre of a new"
+" central composite design, with the same half-ranges as before, 4 K in temperature and 0.2 g/L in "
+"substrate concentration, and axial points :math:`\\sqrt{2} = 1.41` coded units out."
+msgstr ""
+":ref:`応答曲面の節 <DOE-RSM>`\\ の最後では、次の実験を行う場所を :math:`T` = 343 K、\\ :math:`S` = 1.60 g/L "
+"としました。これを新しい中心複合計画の中心とします。半範囲は前と同じで、温度が 4 K、基質濃度が 0.2 g/L です。軸点は、中心からコード化単位で :math:`\\sqrt{2} = "
+"1.41` 離れた位置にあります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This time a second response is recorded alongside profit: the purity of the product stream, as a "
+"percentage. Purity was being traded away inside the profit calculation; measuring it separately "
+"makes that trade explicit. The nine runs, in coded and actual units:"
+msgstr ""
+"今回は、利益に加えて、二つ目の応答として、製品の流れの純度をパーセントで記録します。利益の計算では、純度は暗黙のうちにほかと引き換えにされていました。これを別に測定することで、そのトレードオフが明確になります。九回の実験を、コード化単位と実単位で示します。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "T (actual)"
+msgstr "T（実際の値）"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "S (actual)"
+msgstr "S（実際の値）"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Profit [$/day]"
+msgstr "利益 [ドル/日]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Purity [%]"
+msgstr "純度 [%]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Factorial, the designed-experiments app, opens these nine runs with their :factorial:`profit "
+"<multi-response-profit>` or their :factorial:`purity <multi-response-purity>` results, one "
+"response at a time."
+msgstr ""
+"実験計画アプリ Factorial を開くと、これら九回の実験が、\\ :factorial:`利益 <multi-response-profit>`\\ の結果、または\\ "
+":factorial:`純度 <multi-response-purity>`\\ の結果とともに、一度に一つの応答ずつ表示されます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Every figure in this section is reproducible with `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``). Each block"
+" imports what it needs and reuses variables defined in the blocks before it, so paste them in "
+"order."
+msgstr ""
+"この節の図はすべて、\\ `process_improve <https://github.com/kgdunn/process-improve>`__\\ （\\ ``pip install "
+"'process-improve[all]'``\\ ）で再現できます。各ブロックは必要なものをインポートし、それより前のブロックで定義した変数を再利用するので、順番どおりに貼り付けてください。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Each response gets its own model, and there is no requirement that the two models contain the same"
+" terms. Fitting them on the coded factors keeps the coefficients comparable within a model, for "
+"the reasons given in the section on :ref:`least squares analysis of a factorial <DOE-analysis-by-"
+"least-squares>`:"
+msgstr ""
+"応答ごとに別々のモデルを作ります。二つのモデルが同じ項を含む必要はありません。コード化した因子に当てはめると、一つのモデルの中で係数を比較できます。その理由は、\\ "
+":ref:`要因計画の最小二乗による解析 <DOE-analysis-by-least-squares>`\\ の節で説明しています。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The signs on :math:`x_T` are opposite. Profit rises with temperature; purity falls with it, "
+"because the product degrades thermally. That is what makes this a trade-off rather than a matter "
+"of reading two plots and finding they agree."
+msgstr ""
+":math:`x_T` "
+"の符号は逆です。温度が上がると利益は増えますが、製品が熱で分解するため、純度は下がります。だからこそ、これは、二つの図を読み取って両者が一致していることを確かめれば済む問題ではなく、トレードオフの問題なのです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two contour plots over the same axes, temperature from about 337 to 349 K and substrate "
+"concentration from about 1.3 to 1.9 g/L, each with the nine experimental runs marked: four corner "
+"points, four axial points and a centre point. In the left plot, titled Profit [dollars per day], "
+"the contours are closed curves from 705 to 740, with the highest contour near 346.5 K and 1.57 "
+"g/L. In the right plot, titled Purity [%], the contours run from 95.0 at the left to 80.0 at the "
+"lower right: the purity decreases as the temperature increases."
+msgstr ""
+"同じ軸の二つの等高線図。温度は約 337 から 349 K、基質濃度は約 1.3 から 1.9 g/L。どちらにも九回の実験が示されている。四つの頂点、四つの軸点、一つの中心点である。左の図の題は"
+" \"Profit [dollars per day]\"（利益 [ドル/日]）で、等高線は 705 から 740 までの閉じた曲線であり、最も高い等高線は 346.5 K、1.57 g/L "
+"の近くにある。右の図の題は \"Purity [%]\"（純度 [%]）で、等高線は左側の 95.0 から右下の 80.0 まであり、温度が上がると純度は下がる。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The two fitted response surfaces over the same factor space, with the nine experimental runs "
+"marked. Profit is highest towards the middle and right of the temperature range; purity is highest"
+" at the left. The two surfaces disagree about where to operate."
+msgstr ""
+"同じ因子空間の上の、当てはめた二つの応答曲面。九回の実験を示してある。利益は温度の範囲の中央から右側にかけて最も高く、純度は左側で最も高い。どこで操作すべきかについて、二つの曲面は一致しない。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Optimizing either response on its own makes the conflict concrete."
+msgstr "どちらかの応答だけを最適化してみると、この対立が具体的に分かります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Within the region studied, profit is highest at :math:`T` = 346.7 K and :math:`S` = 1.56 g/L, "
+"reaching $740 per day. At that setting the fitted purity is 85.5%. Purity is highest at :math:`T` "
+"= 339.0 K and :math:`S` = 1.80 g/L, reaching 95.2%, where the fitted profit is $720 per day."
+msgstr ""
+"調べた領域の中で、利益は :math:`T` = 346.7 K、\\ :math:`S` = 1.56 g/L で最も高く、一日あたり 740 ドルになります。この設定での純度の当てはめ値は "
+"85.5% です。純度は :math:`T` = 339.0 K、\\ :math:`S` = 1.80 g/L で最も高く、95.2% になります。ここでの利益の当てはめ値は、一日あたり 720"
+" ドルです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"So each response, optimized alone, lands on a setting the other one would reject. Neither single-"
+"response answer is usable."
+msgstr "このように、各応答を単独で最適化すると、もう一方の応答から見て受け入れられない設定になります。一つの応答だけから得た答えは、どちらも使えません。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The sweet spot"
+msgstr "適合領域"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Suppose the requirements are that profit must be at least $725 per day for the unit to be worth "
+"running, and purity must be at least 90% to meet the customer specification. Each requirement "
+"divides the factor space in two: the settings that meet it, and those that do not. The region "
+"where every requirement is met at once is the :index:`sweet spot`."
+msgstr ""
+"装置を運転する価値があるためには、利益が一日あたり 725 ドル以上でなければならず、顧客の規格を満たすためには、純度が 90% "
+"以上でなければならないとします。それぞれの要求は、因子空間を、要求を満たす設定と満たさない設定の二つに分けます。すべての要求が同時に満たされる領域が、\\ :index:`適合領域 <sweet "
+"spot>`\\ です。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Drawing it is a matter of putting both boundaries on the same axes and shading the intersection."
+msgstr "これを描くには、両方の境界を同じ軸の上に引き、共通部分を網掛けにするだけです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A contour plot titled The sweet spot: where both specifications are met at once, over temperature "
+"from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. Faint contours of the two "
+"responses lie under two heavy lines: profit = 725 dollars per day and purity = 90%. The region "
+"where both specifications are met is shaded: it lies on the left of the plot, bounded by the "
+"purity line on its right and by the profit line above and below. A star near 339.8 K and 1.64 g/L,"
+" inside the shaded region, is labelled highest overall desirability."
+msgstr ""
+"\"The sweet spot: where both specifications are met at once\"（適合領域：両方の規格が同時に満たされるところ）という題の等高線図。温度は"
+" 339 から 347 K、基質濃度は 1.40 から 1.80 g/L。二つの応答の薄い等高線の上に、二本の太い線が引かれている。利益 = 725 ドル/日の線と、純度 = 90% "
+"の線である。両方の規格が満たされる領域は網掛けになっている。この領域は図の左側にあり、右側は純度の線、上側と下側は利益の線で区切られている。網掛けの領域の中、339.8 K、1.64 g/L "
+"の近くにある星印には、\"highest overall desirability\"（総合満足度が最も高い）と記されている。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot. The two heavy lines are the specification limits, one per response, and the shaded"
+" region is where both are satisfied. The star marks the setting of highest overall desirability, "
+"defined in the next subsection."
+msgstr "適合領域。二本の太い線は各応答の規格限界で、網掛けの領域では両方が満たされる。星印は、総合満足度（次の小節で定義する）が最も高い設定を示す。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"About 40% of the region studied satisfies both requirements. That is the useful output here: not a"
+" single point, but a set of settings among which the operator can choose on other grounds, such as"
+" which is easiest to hold steady, which is furthest from a safety limit, or which the unit happens"
+" to be running at already."
+msgstr ""
+"調べた領域の約 40% "
+"が、両方の要求を満たします。ここで役に立つ結果はこれです。得られるのは一つの点ではなく、設定の集まりであり、操作者はその中から、ほかの理由に基づいて選ぶことができます。たとえば、最も安定に保ちやすい設定、安全限界から最も遠い設定、あるいは装置がたまたま今運転している設定などです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two properties of the sweet spot are worth stating plainly. It does not rank the settings inside "
+"it: every point in the shaded region meets both specifications, and the plot says nothing about "
+"which is preferable. And it can be empty. Tightening the requirements to a profit of at least $735"
+" per day and a purity of at least 94% leaves no region at all:"
+msgstr ""
+"適合領域の二つの性質を、はっきり述べておきます。第一に、適合領域は、その中の設定に順位を付けません。網掛けの領域のどの点も両方の規格を満たしており、どの点が望ましいかについて、図は何も示しません。第二に、適合領域は空になることがあります。要求を厳しくして、利益を一日あたり"
+" 735 ドル以上、純度を 94% 以上とすると、領域はまったく残りません。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"An empty sweet spot is an answer, not a failure of the method. It says that within the region "
+"studied the requirements cannot be met together, and the next step is a decision rather than a "
+"calculation: relax one of the requirements, or widen the factor ranges and run more experiments, "
+"or change something about the process that the current factors do not describe."
+msgstr ""
+"適合領域が空であることは、一つの答えであって、方法の失敗ではありません。これは、調べた領域の中では、要求を同時に満たすことができないことを示しています。次に必要なのは、計算ではなく決定です。要求の一つを緩めるか、因子の範囲を広げてさらに実験を行うか、あるいは、現在の因子では表されていないプロセスの何かを変えるかを決めます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Desirability"
+msgstr "満足度"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot treats each requirement as pass or fail. Desirability instead grades how well a "
+"response does, on a scale from 0 to 1, and then combines the grades. The approach originates with "
+"Harrington (1965). The functions used here are those of :index:`Derringer <single: Derringer, "
+"George>` and :index:`Suich <single: Suich, Ronald>` (1980), who modified his."
+msgstr ""
+"適合領域では、各要求を合格か不合格かで扱います。これに対して満足度では、応答がどの程度よいかを 0 から 1 までの尺度で評価し、その評価点を組み合わせます。この方法は "
+"Harrington（1965）に始まります。ここで使う関数は、Harrington の関数を修正した :index:`Derringer <single: Derringer, George>`"
+" と :index:`Suich <single: Suich, Ronald>`\\ （1980）のものです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For a response to be maximized, pick the value below which the result is of no use, and the value "
+"at or above which nothing further is gained. Call them :math:`L` and :math:`U`. The *individual "
+"desirability* :math:`d` is then 0 below :math:`L`, 1 above :math:`U`, and ramps between them:"
+msgstr ""
+"最大化したい応答については、それより低いと結果が役に立たなくなる値と、それ以上になってもさらに得るものがない値を選びます。これらを :math:`L` と :math:`U` とします。\\ "
+"**個別の満足度** :math:`d` は、\\ :math:`L` より下では 0、\\ :math:`U` より上では 1 で、その間では次のように傾斜します。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponent :math:`w` is the :index:`weight <pair: weight; desirability>`. At :math:`w = 1` the "
+"ramp is a straight line. Above 1 the ramp is pushed towards the top end, so only values close to "
+":math:`U` score well. Below 1 the ramp rises steeply near :math:`L`, so a response only part of "
+"the way into the range already scores well. A response to be minimized uses the same expression "
+"with the ends exchanged. A response with a target value uses two ramps back to back, rising from "
+":math:`L` to the target and falling from the target to :math:`U`, and can carry a different weight"
+" on each side."
+msgstr ""
+"指数 :math:`w` は\\ :index:`重み <pair: weight; desirability>`\\ です。\\ :math:`w = 1` のとき、傾斜は直線です。1 "
+"より大きいと、傾斜は上端のほうに寄り、\\ :math:`U` に近い値だけが高い得点になります。1 より小さいと、\\ :math:`L` "
+"の近くで急に立ち上がるので、範囲の途中までしか達していない応答でも、すでに高い得点になります。最小化したい応答には、両端を入れ替えた同じ式を使います。目標値のある応答には、背中合わせの二つの傾斜を使います。\\"
+" :math:`L` から目標値まで上昇し、目標値から :math:`U` まで下降するもので、両側で異なる重みを使うことができます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Three plots of the desirability, d, from 0 to 1, against the purity in percent. In the plot titled"
+" Maximize the desirability is 0 up to a purity of 90%, rises in a straight line to 1 at 96%, and "
+"stays at 1 above that. In the plot titled Target, at 93% the desirability is 0 up to 90%, rises in"
+" a straight line to 1 at 93%, falls in a straight line to 0 at 96%, and stays at 0 above that. The"
+" plot titled Effect of the weight repeats the first plot for three weights: with a weight of 1 the"
+" rise is a straight line, with a weight of 0.3 the curve rises steeply just above 90% and then "
+"levels off, and with a weight of 3 the curve stays low at first and rises steeply just below 96%."
+msgstr ""
+"満足度 d（0 から 1）を純度（パーセント）に対して示した三つの図。\"Maximize\"（最大化）という題の図では、満足度は純度 90% までは 0 で、そこから直線的に上昇して 96% で"
+" 1 になり、それより上では 1 のままである。\"Target, at 93%\"（目標値）という題の図では、満足度は 90% までは 0 で、直線的に上昇して 93% で 1 "
+"になり、直線的に下降して 96% で 0 になり、それより上では 0 のままである。\"Effect of the "
+"weight\"（重みの影響）という題の図は、最初の図を三つの重みについて繰り返したものである。重みが 1 のときは直線的に上昇する。重みが 0.3 のときは、90% "
+"のすぐ上で急に上昇し、その後は緩やかになる。重みが 3 のときは、最初は低いままで、96% のすぐ下で急に上昇する。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability for purity. Left: a maximize goal, scoring 0 at or below 90% and 1 at or "
+"above 96%. Middle: a target goal at 93%. Right: the effect of the weight on a maximize goal, at "
+":math:`w` = 0.3, 1 and 3."
+msgstr ""
+"純度の個別の満足度。左：最大化の目標。90% 以下で 0、96% 以上で 1 となる。中央：93% を目標値とする場合。右：最大化の目標に対する重みの影響。\\ :math:`w` = "
+"0.3、1、3 の場合。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For this example the ramps run from each specification limit to a round value near the best the "
+"region can deliver: profit from $725 to $740 per day, purity from 90% to 96%. Setting :math:`L` at"
+" the specification limit means a setting that misses the specification scores zero, which ties the"
+" desirability to the sweet-spot boundary already drawn."
+msgstr ""
+"この例では、傾斜は、各規格限界から、この領域で得られる最良の値に近い、切りのよい値までとします。利益は一日あたり 725 ドルから 740 ドルまで、純度は 90% から 96% までです。\\ "
+":math:`L` を規格限界に置くと、規格を満たさない設定の得点はゼロになります。これにより、満足度は、先に描いた適合領域の境界と結び付きます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The individual desirabilities are combined into an *overall desirability* :math:`D`, the geometric"
+" mean of the individual values:"
+msgstr "個別の満足度は、それらの幾何平均である\\ **総合満足度** :math:`D` にまとめられます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponents :math:`r_i` are the :index:`importances <pair: importance; desirability>`, and they "
+"set how much each response counts relative to the others. With all of them equal, :math:`D` is the"
+" unweighted geometric mean that Derringer and Suich use. The weight :math:`w` and the importance "
+":math:`r` are easy to confuse, so it is worth separating them: the weight shapes one response's "
+"own ramp, and the importance sets how heavily that response's grade counts when the grades are "
+"combined."
+msgstr ""
+"指数 :math:`r_i` は\\ :index:`重要度 <pair: importance; desirability>`\\ "
+"で、ほかの応答に比べて各応答をどの程度重視するかを決めます。すべて等しいとき、\\ :math:`D` は、Derringer と Suich が使っている重みなしの幾何平均になります。重み "
+":math:`w` と重要度 :math:`r` "
+"は混同しやすいので、区別しておきましょう。重みは、一つの応答の傾斜の形を決めます。重要度は、評価点を組み合わせるときに、その応答の評価点をどの程度重視するかを決めます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The geometric mean has a consequence that is the whole reason for using it rather than an average."
+" If any single :math:`d_i` is zero, :math:`D` is zero, whatever the others are. A setting that "
+"misses one specification outright cannot be compensated for by doing well elsewhere. An arithmetic"
+" mean would allow exactly that compensation."
+msgstr ""
+"幾何平均には、算術平均ではなく幾何平均を使う理由のすべてとなる性質があります。一つでも :math:`d_i` がゼロであれば、ほかの値にかかわらず :math:`D` "
+"はゼロになります。ある規格をまったく満たさない設定は、ほかの面がどれほどよくても埋め合わせることができません。算術平均では、まさにそのような埋め合わせができてしまいます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The overall desirability is highest at :math:`T` = 339.8 K and :math:`S` = 1.64 g/L, where the "
+"fitted profit is $732 per day and the fitted purity is 93.5%. Neither response is at its own best "
+"there. Profit could reach $740 and purity could reach 95.2%, but not at the same setting, and this"
+" is the compromise the chosen ramps and importances imply."
+msgstr ""
+"総合満足度は :math:`T` = 339.8 K、\\ :math:`S` = 1.64 g/L で最も高くなります。ここでの利益の当てはめ値は一日あたり 732 ドル、純度の当てはめ値は "
+"93.5% です。どちらの応答も、それぞれの最良の値にはなっていません。利益は 740 ドルに、純度は 95.2% "
+"に達することができますが、同じ設定で両方に達することはできません。これが、選んだ傾斜と重要度から導かれる妥協点です。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"One detail about the region being searched. The search runs over the coded cube, from :math:`-1` "
+"to :math:`+1` on each factor, which is the region the four corner runs span. The axial runs of "
+"this central composite design sit further out, at 1.41 coded units, so the experiment covers a "
+"little more ground than the cube. Passing ``search_bounds=(-alpha, alpha)`` searches that wider "
+"region instead. For this optimum it makes no difference, because it is already inside the cube, "
+"but it matters for an optimum that sits on the cube face."
+msgstr ""
+"探索する領域について、細かい点を一つ補足します。探索は、コード化した立方体、すなわち各因子について :math:`-1` から :math:`+1` "
+"までの範囲で行います。これは、頂点の四回の実験が張る領域です。この中心複合計画の軸点の実験は、コード化単位で 1.41 と、さらに外側にあるので、実験は立方体より少し広い範囲を覆っています。\\ "
+"``search_bounds=(-alpha, alpha)`` "
+"を渡すと、この広いほうの領域を探索します。ここでの最適点はもともと立方体の内部にあるので、違いはありません。しかし、最適点が立方体の面上にある場合には違いが出ます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A filled contour plot titled Overall desirability, and the setting that maximizes it, over "
+"temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. The overall "
+"desirability, D, is above zero only in a region at the left of the plot, below about 344 K and "
+"between about 1.43 and 1.80 g/L. It rises towards a star near 339.8 K and 1.64 g/L, where it is "
+"about 0.5. Over the rest of the plot it is zero."
+msgstr ""
+"\"Overall desirability, and the setting that maximizes it\"（総合満足度と、それを最大にする設定）という題の塗りつぶした等高線図。温度は "
+"339 から 347 K、基質濃度は 1.40 から 1.80 g/L。総合満足度 D がゼロより大きいのは、図の左側の、約 344 K より下、約 1.43 から 1.80 g/L "
+"の間の領域だけである。339.8 K、1.64 g/L の近くにある星印に向かって上昇し、そこでは約 0.5 になる。図の残りの部分ではゼロである。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Overall desirability across the region. The flat pale area is where at least one response misses "
+"its specification, so :math:`D` = 0. The star marks the maximum. Compare the boundary of the "
+"coloured area with the sweet spot drawn earlier: they are the same boundary, because each ramp was"
+" started at its specification limit."
+msgstr ""
+"領域全体にわたる総合満足度。平坦な淡い色の部分では、少なくとも一つの応答が規格を満たさないので、\\ :math:`D` = 0 "
+"である。星印は最大値を示す。色の付いた部分の境界を、先に描いた適合領域と比べてみると、同じ境界であることが分かる。各傾斜を規格限界から始めたためである。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Because the ramps and importances are choices, it is worth seeing how much the answer depends on "
+"them. Counting profit three times as heavily as purity, and then the reverse:"
+msgstr "傾斜と重要度は人が選ぶものなので、答えがそれらにどの程度左右されるかを見ておく価値があります。利益を純度の三倍重視した場合と、その逆の場合を示します。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both answers stay inside the sweet spot, and both move in the direction the importance would "
+"suggest: favouring profit raises the temperature and gives up purity, and favouring purity does "
+"the reverse. The spread between the two, about 2 K in temperature, is a measure of how much the "
+"choice of importances matters here. The purity-weighted answer lies on the face of the cube that "
+"was searched, so the search bound limits it: searched out to the axial runs, it moves to 338.5 K "
+"and the spread becomes 2.6 K. Note that the value of :math:`D` cannot be compared across different"
+" importance settings, since the exponents that define it have changed."
+msgstr ""
+"どちらの答えも適合領域の中にとどまり、重要度から予想される方向に動きます。利益を重視すると、温度が上がって純度が犠牲になり、純度を重視するとその逆になります。二つの答えの差は温度で約 2 K "
+"で、これは、重要度の選び方がここでどの程度影響するかを示す目安です。純度を重視した答えは、探索した立方体の面上にあるので、探索の境界によって制限されています。軸点の実験の位置まで探索すると、答えは"
+" 338.5 K に移り、差は 2.6 K になります。重要度の設定が異なる場合、\\ :math:`D` の値どうしは比較できないことに注意してください。定義に使う指数が変わっているからです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "One principal response, the others as constraints"
+msgstr "一つの主要な応答と、制約としてのほかの応答"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A third route optimizes one response, the principal one, and treats each of the others as a "
+"constraint that must stay within its limit. On the overlaid contour plot of the :ref:`sweet spot "
+"<DOE-sweet-spot>` this is the setting inside the purity boundary with the highest profit contour. "
+"Unlike the sweet spot it returns one setting, and unlike desirability it needs no ramps or "
+"importances, only a choice of which response leads."
+msgstr ""
+"第三の方法では、一つの応答、すなわち主要な応答を最適化し、ほかの各応答を、限度内に保たなければならない制約として扱います。\\ :ref:`適合領域 <DOE-sweet-spot>`\\ "
+"の重ね合わせ等高線図でいえば、これは、純度の境界の内側で利益の等高線が最も高くなる設定です。適合領域とは異なり、一つの設定が得られます。また、満足度とは異なり、傾斜も重要度も必要なく、どの応答を主とするかを選ぶだけで済みます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"With profit as the principal response and purity held at 90% or more, the answer is :math:`T` = "
+"342.9 K and :math:`S` = 1.61 g/L, with a fitted profit of $738 per day. The fitted purity sits "
+"exactly on its limit, because the best profit setting breaks that limit (its fitted purity is "
+"85.5%), so the optimizer raises profit until the purity constraint stops it. The chosen setting "
+"therefore has no margin: about half of single runs there would be expected to fall below 90%. "
+"Stating the limit with a margin, for example by requiring the lower prediction bound for purity to"
+" be at least 90%, keeps the setting inside it. The desirability optimum, by comparison, gave up "
+"$5.5 per day of profit for a fitted purity of 93.5%, 3.5 points above the 90% limit."
+msgstr ""
+"利益を主要な応答とし、純度を 90% 以上に保つと、答えは :math:`T` = 342.9 K、\\ :math:`S` = 1.61 g/L で、利益の当てはめ値は一日あたり 738 "
+"ドルです。純度の当てはめ値は、ちょうど限度の上にあります。利益が最良になる設定ではこの限度を下回る（純度の当てはめ値は "
+"85.5%）ため、純度の制約で止められるまで、最適化によって利益が引き上げられるからです。したがって、選ばれた設定には余裕がありません。ここで一回ずつ実験を行えば、約半分は 90% "
+"を下回ると予想されます。限度に余裕をもたせて、たとえば、純度の予測下限が 90% 以上であることを求めれば、設定は限度の内側に保たれます。これに対して、満足度による最適点では、一日あたり 5.5 "
+"ドルの利益を犠牲にして、90% の限度を 3.5 ポイント上回る 93.5% という純度の当てはめ値が得られていました。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "How well is the optimum known?"
+msgstr "最適点はどの程度正確に分かっているか"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The settings above come from fitted models, and the fitted values at those settings carry the same"
+" uncertainty as any other prediction from a least squares model. The :ref:`prediction interval "
+"<LS-prediction-interval>` at the optimum is the relevant quantity, since it covers a future single"
+" run rather than the long-run mean."
+msgstr ""
+"上の設定は、当てはめたモデルから得られたものです。その設定での当てはめ値には、最小二乗モデルによるほかの予測と同じ不確かさがあります。ここで見るべきなのは、最適点での\\ :ref:`予測区間 "
+"<LS-prediction-interval>`\\ です。予測区間は、長期的な平均ではなく、将来の一回の実験を対象とするからです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both prediction intervals stay on the acceptable side of their specifications, so the optimum is "
+"not merely predicted to pass but is expected to pass on a single future run. Each is a separate "
+"interval, from a fit with 3 residual degrees of freedom, so the confidence that both responses "
+"fall inside their intervals on the same run is below that of either interval alone. The profit "
+"interval is the tighter case: its lower bound of $727 per day sits only about $2 above the $725 "
+"specification. A setting whose interval straddled a specification limit would be predicted to meet"
+" it while being quite capable of missing it in practice, which is a different situation from the "
+"point estimate alone."
+msgstr ""
+"どちらの予測区間も、規格を満たす側に収まっています。したがって、この最適点は、単に当てはめ値が合格であるだけでなく、将来の一回の実験でも合格すると予想されます。それぞれは、残差自由度が 3 "
+"の当てはめから得た別々の区間です。そのため、同じ実験で両方の応答がそれぞれの区間に入ることの信頼度は、どちらか一方だけの区間の信頼度より低くなります。余裕が小さいのは利益の区間です。下限は一日あたり"
+" 727 ドルで、規格の 725 ドルを約 2 "
+"ドル上回るだけです。区間が規格限界をまたぐ設定では、規格を満たすと予測されても、実際には満たさないことが十分にありえます。これは、点推定値だけを見たときとは異なる状況です。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"As with any response surface result, the optimum is a prediction and the :ref:`next step is to run"
+" it <DOE-general-approach>`. A confirmation run at the chosen settings, compared against these "
+"intervals, is what turns the prediction into a result."
+msgstr ""
+"ほかの応答曲面の結果と同じように、最適点は予測であり、\\ :ref:`次の段階は、それを実際に実験すること <DOE-general-approach>`\\ "
+"です。選んだ設定で確認実験を行い、これらの区間と比べることで、予測が結果に変わります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Comparing the four approaches"
+msgstr "四つの方法の比較"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Four ways of handling several responses have now appeared in this chapter."
+msgstr "この章では、複数の応答を扱う方法が、これで四つ出てきました。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Approach"
+msgstr "方法"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it needs"
+msgstr "必要なもの"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it gives back"
+msgstr "得られるもの"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Combine into one response, such as profit"
+msgstr "利益などの一つの応答にまとめる"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The relative value of each outcome, in common units, known before the analysis"
+msgstr "各結果の相対的な価値。共通の単位で表され、解析の前に分かっていること"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A single response, so the ordinary tools apply unchanged: contours, steepest ascent, a single "
+"optimum"
+msgstr "一つの応答。したがって、等高線、最急上昇、一つの最適点といった通常の手法をそのまま使える"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Sweet spot"
+msgstr "適合領域"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A specification limit for each response"
+msgstr "応答ごとの規格限界"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A region of acceptable settings, with no ranking inside it; can be empty"
+msgstr "受け入れられる設定の領域。その中での順位付けはない。空になることもある"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A ramp for each response, and an importance for each"
+msgstr "応答ごとの傾斜と、応答ごとの重要度"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, and a surface that ranks every point in the region"
+msgstr "一つの設定と、領域内のすべての点に順位を付ける曲面"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Principal response with constraints"
+msgstr "制約付きの主要な応答"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A choice of which response leads, and a limit for each of the others"
+msgstr "どの応答を主とするかの選択と、ほかの各応答の限度"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, which can sit exactly on a limit, with no margin"
+msgstr "一つの設定。ちょうど限度の上にあって、余裕がないこともある"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The four differ in where the judgement is placed rather than in how much of it is required. "
+"Combining into one response puts the judgement in the cost model, before any data are seen. The "
+"sweet spot puts it in the specification limits, and then stops, leaving the final choice within "
+"the region to the operator. Desirability puts it in the ramps and importances, and carries it "
+"through to a single recommended setting. A principal response with constraints puts it in the "
+"choice of which response leads."
+msgstr ""
+"四つの方法の違いは、どれだけの判断が必要かではなく、判断をどこに置くかにあります。一つの応答にまとめる方法では、データを見る前に、費用のモデルに判断を置きます。適合領域では、規格限界に判断を置き、そこで終わります。領域内での最終的な選択は、操作者に委ねられます。満足度では、傾斜と重要度に判断を置き、それを一つの推奨設定が得られるまで反映させます。制約付きの主要な応答では、どの応答を主とするかの選択に判断を置きます。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Which fits depends on what is available and on what is wanted. When the costs are genuinely known,"
+" combining into one response uses that knowledge and keeps the analysis simple. When the "
+"requirements are contractual limits rather than values to be traded, the sweet spot matches the "
+"question being asked. When a single recommendation is needed and the relative priorities can be "
+"stated, desirability provides one, at the cost of making those priorities explicit and, as shown "
+"above, of an answer that moves when they change. When one response clearly matters most and the "
+"others only need to stay within limits, optimizing the principal response under those limits "
+"matches that ranking, though the setting can sit exactly on one of the limits."
+msgstr ""
+"どれが適しているかは、何が利用できるか、何を求めているかによって決まります。費用が本当に分かっている場合は、一つの応答にまとめれば、その知識を生かすことができ、解析も簡単です。要求が、ほかと引き換えにできる値ではなく契約上の限度である場合は、適合領域が問いに合っています。一つの推奨設定が必要で、相対的な優先順位を示せる場合は、満足度によって推奨設定が得られます。ただし、その優先順位を明示する必要があり、上で示したように、優先順位が変われば答えも動きます。一つの応答が明らかに最も重要で、ほかの応答は限度内にあればよい場合は、その限度のもとで主要な応答を最適化する方法が、その順位に合っています。ただし、設定がちょうどどれかの限度の上にくることがあります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Nothing prevents using more than one. Drawing the sweet spot before running the optimizer costs "
+"one plot and shows whether a compromise exists at all, which is worth knowing before interpreting "
+"any single recommended setting."
+msgstr ""
+"複数の方法を使ってもかまいません。最適化を実行する前に適合領域を描いておけば、図を一つ描く手間だけで、そもそも妥協点が存在するかどうかが分かります。これは、どのような推奨設定であれ、それを解釈する前に知っておく価値があります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "References and readings"
+msgstr "参考文献と読み物"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`_\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. The paper that introduced the desirability functions used here."
+msgstr ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`__\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980。ここで使った満足度関数を発表した論文です。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
+"place of the ramps."
+msgstr ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965。満足度による方法を発表した論文で、傾斜の代わりに指数関数を使っています。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. A later, less formal account by the same author, with guidance on choosing "
+"the weights and importances."
+msgstr ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994。同じ著者による、後年のより平易な解説で、重みと重要度の選び方についての指針があります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology*, the"
+" chapter on multiple response optimization, which covers both the overlaid contour and "
+"desirability approaches, and the constrained-optimization alternative."
+msgstr ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology* "
+"の、多応答の最適化に関する章。重ね合わせ等高線による方法と満足度による方法の両方と、それらに代わる制約付き最適化を扱っています。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Summary"
+msgstr "まとめ"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Several responses can be handled by folding them into one number, by finding the region where all "
+"of them meet specification, by grading each one and optimizing the combined grade, or by "
+"optimizing one principal response with the others as constraints. Each moves the judgement to a "
+"different place; none removes it."
+msgstr ""
+"複数の応答を扱うには、一つの数値にまとめる、すべての応答が規格を満たす領域を見つける、各応答を評価して組み合わせた評価点を最適化する、ほかの応答を制約として一つの主要な応答を最適化する、という方法があります。どの方法も判断を別の場所に移すだけで、判断をなくすものではありません。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot is the set of settings meeting every specification at once. It ranks nothing inside"
+" it, and it can be empty, which is a useful finding rather than a failure."
+msgstr "適合領域は、すべての規格を同時に満たす設定の集合です。その中での順位付けはなく、空になることもあります。空であることは、失敗ではなく、役に立つ発見です。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability grades one response from 0 to 1 between a pair of limits, with a weight "
+"controlling the shape of the ramp. Overall desirability is the geometric mean of the individual "
+"grades, weighted by importances, so that a single failed specification drives the overall value to"
+" zero."
+msgstr ""
+"個別の満足度は、一つの応答を、二つの限界の間で 0 から 1 "
+"までの値で評価します。傾斜の形は重みで調整します。総合満足度は、個別の評価点を重要度で重み付けした幾何平均なので、規格を一つでも満たさないと、全体の値はゼロになります。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The weight shapes one response's own ramp; the importance sets how heavily that response counts "
+"against the others. They are different parameters."
+msgstr "重みは、一つの応答の傾斜の形を決めます。重要度は、ほかの応答に対してその応答をどの程度重視するかを決めます。両者は別のパラメータです。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The recommended setting is a prediction. Report the prediction interval for each response at that "
+"setting, and confirm it with a run before treating it as established."
+msgstr "推奨された設定は予測です。その設定での各応答の予測区間を報告し、確定したものとして扱う前に、実験で確認してください。"

@@ -1,0 +1,647 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Multi-response optimization: the sweet spot and desirability"
+msgstr "多响应优化：合格区域与合意性"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` optimized a single number. That number was profit, "
+"and choosing it settled the trade-offs in advance: energy costs, raw material costs and product "
+"value were folded into one figure before any modelling began. Working with one response is what "
+"makes the contour plots and the path of steepest ascent straightforward."
+msgstr ""
+":ref:`响应曲面一节 <DOE-RSM>`\\ "
+"优化的是单一的数值。这个数值就是利润，选择它就等于事先确定了各种权衡：在开始建模之前，能源成本、原料成本和产品价值已经合并为一个数字。正是因为只处理一个响应，等高线图和最陡上升路径才简单明了。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Sometimes that folding is not available. The costs may not be known well enough to combine the "
+"outcomes credibly, or a response may be a specification to be met rather than a quantity to be "
+"traded, such as a purity that a customer contract fixes at 90%. In those cases the responses are "
+"carried separately, each with its own model, and the settings are chosen with all of them in view "
+"at once."
+msgstr ""
+"有时无法这样合并。可能是成本不够清楚，无法可信地把各个结果合并起来；也可能某个响应是必须满足的规格，而不是可以权衡取舍的量，例如客户合同规定纯度为 "
+"90%。在这些情况下，各个响应要分开处理，每个响应有自己的模型，并且在选择设置时同时考虑所有响应。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This section covers three ways of doing that. The first is to find the region of factor space "
+"where every response meets its specification, which is commonly called the *sweet spot*. The "
+"second is to convert each response to a score between 0 and 1 and combine those scores into a "
+"single quantity that can be optimized, which is the *desirability* approach. The third optimizes "
+"one principal response with the others held within their limits. They answer different questions, "
+"and the last part of this section compares them against the fold-into-one-number approach the "
+"response surface section used."
+msgstr ""
+"本节介绍三种做法。第一种是找出因子空间中每个响应都满足其规格的区域，通常称为\\ **合格区域**\\ （\\ *sweet spot*\\ ）。第二种是把每个响应转换为 0 到 1 "
+"之间的分数，再把这些分数合并成一个可以优化的量，这就是\\ **合意性**\\ （\\ *desirability*\\ "
+"）方法。第三种是优化一个主要响应，同时把其他响应保持在各自的限度之内。它们回答的是不同的问题；本节最后一部分将把它们与响应曲面一节所用的合并为一个数值的方法进行比较。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Continuing the bioreactor example"
+msgstr "继续生物反应器的例子"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` finished by identifying :math:`T` = 343 K and "
+":math:`S` = 1.60 g/L as the place to run the next experiments. We take that as the centre of a new"
+" central composite design, with the same half-ranges as before, 4 K in temperature and 0.2 g/L in "
+"substrate concentration, and axial points :math:`\\sqrt{2} = 1.41` coded units out."
+msgstr ""
+":ref:`响应曲面一节 <DOE-RSM>`\\ 最后确定，下一批实验应在 :math:`T` = 343 K、\\ :math:`S` = 1.60 g/L "
+"处进行。我们以此作为一个新的中心复合设计的中心，半范围与之前相同，即温度 4 K，底物浓度 0.2 g/L，轴向点位于距中心 :math:`\\sqrt{2} = 1.41` 个编码单位处。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This time a second response is recorded alongside profit: the purity of the product stream, as a "
+"percentage. Purity was being traded away inside the profit calculation; measuring it separately "
+"makes that trade explicit. The nine runs, in coded and actual units:"
+msgstr ""
+"这一次，除利润之外还记录了第二个响应：产品流的纯度，以百分比表示。在利润的计算中，纯度其实已被用来作取舍；把它单独测量出来，这种取舍就变得明确了。以编码单位和实际单位表示的九次实验如下："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "T (actual)"
+msgstr "T（实际值）"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "S (actual)"
+msgstr "S（实际值）"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Profit [$/day]"
+msgstr "利润 [美元/天]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Purity [%]"
+msgstr "纯度 [%]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Factorial, the designed-experiments app, opens these nine runs with their :factorial:`profit "
+"<multi-response-profit>` or their :factorial:`purity <multi-response-purity>` results, one "
+"response at a time."
+msgstr ""
+"实验设计应用 Factorial 会打开这九次实验，并显示其\\ :factorial:`利润 <multi-response-profit>`\\ 结果或\\ :factorial:`纯度 "
+"<multi-response-purity>`\\ 结果，每次一个响应。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Every figure in this section is reproducible with `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``). Each block"
+" imports what it needs and reuses variables defined in the blocks before it, so paste them in "
+"order."
+msgstr ""
+"本节的每一幅图都可以用 `process_improve <https://github.com/kgdunn/process-improve>`__\\ （\\ ``pip install "
+"'process-improve[all]'``\\ ）重现。每个代码块都会导入自己所需的内容，并重复使用前面代码块中定义的变量，因此请按顺序粘贴。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Each response gets its own model, and there is no requirement that the two models contain the same"
+" terms. Fitting them on the coded factors keeps the coefficients comparable within a model, for "
+"the reasons given in the section on :ref:`least squares analysis of a factorial <DOE-analysis-by-"
+"least-squares>`:"
+msgstr ""
+"每个响应都有自己的模型，并不要求两个模型包含相同的项。用编码因子来拟合，可以使同一模型内的各系数具有可比性，原因见\\ :ref:`析因设计的最小二乘分析 <DOE-analysis-by-"
+"least-squares>`\\ 一节："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The signs on :math:`x_T` are opposite. Profit rises with temperature; purity falls with it, "
+"because the product degrades thermally. That is what makes this a trade-off rather than a matter "
+"of reading two plots and finding they agree."
+msgstr ""
+":math:`x_T` 的符号相反。利润随温度升高而增加，纯度则随温度升高而下降，因为产品会发生热降解。正因为如此，这是一个需要权衡的问题，而不是只要查看两幅图并发现它们一致就行的问题。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two contour plots over the same axes, temperature from about 337 to 349 K and substrate "
+"concentration from about 1.3 to 1.9 g/L, each with the nine experimental runs marked: four corner "
+"points, four axial points and a centre point. In the left plot, titled Profit [dollars per day], "
+"the contours are closed curves from 705 to 740, with the highest contour near 346.5 K and 1.57 "
+"g/L. In the right plot, titled Purity [%], the contours run from 95.0 at the left to 80.0 at the "
+"lower right: the purity decreases as the temperature increases."
+msgstr ""
+"两幅坐标轴相同的等高线图，温度约为 337 至 349 K，底物浓度约为 1.3 至 1.9 g/L，每幅图都标出了九次实验：四个顶点、四个轴向点和一个中心点。左图标题为 \"Profit "
+"[dollars per day]\"（利润 [美元/天]），等高线是从 705 到 740 的闭合曲线，最高的等高线在 346.5 K 和 1.57 g/L 附近。右图标题为 \"Purity "
+"[%]\"（纯度 [%]），等高线从左侧的 95.0 变化到右下方的 80.0：温度升高时，纯度下降。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The two fitted response surfaces over the same factor space, with the nine experimental runs "
+"marked. Profit is highest towards the middle and right of the temperature range; purity is highest"
+" at the left. The two surfaces disagree about where to operate."
+msgstr "同一因子空间上的两个拟合响应曲面，并标出九次实验。利润在温度范围的中部和右侧最高，纯度在左侧最高。对于应在哪里操作，两个曲面给出的答案不一致。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Optimizing either response on its own makes the conflict concrete."
+msgstr "分别单独优化每个响应，可以具体地看出这种冲突。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Within the region studied, profit is highest at :math:`T` = 346.7 K and :math:`S` = 1.56 g/L, "
+"reaching $740 per day. At that setting the fitted purity is 85.5%. Purity is highest at :math:`T` "
+"= 339.0 K and :math:`S` = 1.80 g/L, reaching 95.2%, where the fitted profit is $720 per day."
+msgstr ""
+"在所研究的区域内，利润在 :math:`T` = 346.7 K、\\ :math:`S` = 1.56 g/L 处最高，达到每天 740 美元。在该设置下，拟合的纯度为 85.5%。纯度在 "
+":math:`T` = 339.0 K、\\ :math:`S` = 1.80 g/L 处最高，达到 95.2%，此处拟合的利润为每天 720 美元。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"So each response, optimized alone, lands on a setting the other one would reject. Neither single-"
+"response answer is usable."
+msgstr "因此，单独优化每个响应时，得到的设置都是另一个响应所不能接受的。这两个单响应的答案都不能用。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The sweet spot"
+msgstr "合格区域"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Suppose the requirements are that profit must be at least $725 per day for the unit to be worth "
+"running, and purity must be at least 90% to meet the customer specification. Each requirement "
+"divides the factor space in two: the settings that meet it, and those that do not. The region "
+"where every requirement is met at once is the :index:`sweet spot`."
+msgstr ""
+"假设要求是：利润必须至少为每天 725 美元，装置才值得运行；纯度必须至少为 "
+"90%，才能满足客户的规格。每项要求都把因子空间分成两部分：满足该要求的设置和不满足该要求的设置。同时满足所有要求的区域就是\\ :index:`合格区域 <sweet spot>`\\ 。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Drawing it is a matter of putting both boundaries on the same axes and shading the intersection."
+msgstr "要画出它，只需把两条边界画在同一坐标系中，并给它们的交集涂上阴影。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A contour plot titled The sweet spot: where both specifications are met at once, over temperature "
+"from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. Faint contours of the two "
+"responses lie under two heavy lines: profit = 725 dollars per day and purity = 90%. The region "
+"where both specifications are met is shaded: it lies on the left of the plot, bounded by the "
+"purity line on its right and by the profit line above and below. A star near 339.8 K and 1.64 g/L,"
+" inside the shaded region, is labelled highest overall desirability."
+msgstr ""
+"标题为 \"The sweet spot: where both specifications are met at once\"（合格区域：同时满足两项规格之处）的等高线图，温度从 339 到 "
+"347 K，底物浓度从 1.40 到 1.80 g/L。两个响应的淡色等高线位于两条粗线之下：利润 = 725 美元/天和纯度 = "
+"90%。同时满足两项规格的区域涂有阴影：它位于图的左侧，右边以纯度线为界，上方和下方以利润线为界。阴影区域内 339.8 K 和 1.64 g/L 附近有一颗星，标有 \"highest "
+"overall desirability\"（总合意性最高）。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot. The two heavy lines are the specification limits, one per response, and the shaded"
+" region is where both are satisfied. The star marks the setting of highest overall desirability, "
+"defined in the next subsection."
+msgstr "合格区域。两条粗线是规格限，每个响应一条；阴影区域是两者都得到满足的部分。星号标出总合意性最高的设置，其定义见下一小节。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"About 40% of the region studied satisfies both requirements. That is the useful output here: not a"
+" single point, but a set of settings among which the operator can choose on other grounds, such as"
+" which is easiest to hold steady, which is furthest from a safety limit, or which the unit happens"
+" to be running at already."
+msgstr ""
+"在所研究的区域中，约有 40% "
+"同时满足两项要求。这就是这里有用的结果：它不是单独一个点，而是一组设置，操作人员可以根据其他理由从中选择，例如哪个最容易保持稳定，哪个离安全限最远，或者装置目前恰好在哪个设置下运行。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two properties of the sweet spot are worth stating plainly. It does not rank the settings inside "
+"it: every point in the shaded region meets both specifications, and the plot says nothing about "
+"which is preferable. And it can be empty. Tightening the requirements to a profit of at least $735"
+" per day and a purity of at least 94% leaves no region at all:"
+msgstr ""
+"合格区域有两个性质值得明确说明。第一，它不对内部的设置进行排序：阴影区域中的每个点都满足两项规格，而图中并没有说明哪一点更可取。第二，它可能是空的。如果把要求收紧为利润至少每天 735 "
+"美元、纯度至少 94%，就没有任何区域剩下："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"An empty sweet spot is an answer, not a failure of the method. It says that within the region "
+"studied the requirements cannot be met together, and the next step is a decision rather than a "
+"calculation: relax one of the requirements, or widen the factor ranges and run more experiments, "
+"or change something about the process that the current factors do not describe."
+msgstr ""
+"合格区域为空是一个答案，而不是方法失败。它说明，在所研究的区域内，这些要求无法同时满足，下一步需要的是决策而不是计算：放宽其中一项要求，或者扩大因子的范围并进行更多实验，或者改变过程中当前因子没有描述的某些方面。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Desirability"
+msgstr "合意性"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot treats each requirement as pass or fail. Desirability instead grades how well a "
+"response does, on a scale from 0 to 1, and then combines the grades. The approach originates with "
+"Harrington (1965). The functions used here are those of :index:`Derringer <single: Derringer, "
+"George>` and :index:`Suich <single: Suich, Ronald>` (1980), who modified his."
+msgstr ""
+"合格区域把每项要求都当作合格或不合格来处理。合意性则是在 0 到 1 的尺度上给响应的表现评分，然后把这些评分合并起来。这种方法源于 Harrington（1965）。这里使用的函数来自 "
+":index:`Derringer <single: Derringer, George>` 和 :index:`Suich <single: Suich, Ronald>`\\ "
+"（1980），他们修改了 Harrington 的函数。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For a response to be maximized, pick the value below which the result is of no use, and the value "
+"at or above which nothing further is gained. Call them :math:`L` and :math:`U`. The *individual "
+"desirability* :math:`d` is then 0 below :math:`L`, 1 above :math:`U`, and ramps between them:"
+msgstr ""
+"对于要最大化的响应，选定两个值：低于第一个值时，结果没有用处；达到或超过第二个值时，不会再有更多收益。把它们记为 :math:`L` 和 :math:`U`\\ 。这样，\\ **单个合意性** "
+":math:`d` 在 :math:`L` 以下为 0，在 :math:`U` 以上为 1，在两者之间则沿斜坡上升："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponent :math:`w` is the :index:`weight <pair: weight; desirability>`. At :math:`w = 1` the "
+"ramp is a straight line. Above 1 the ramp is pushed towards the top end, so only values close to "
+":math:`U` score well. Below 1 the ramp rises steeply near :math:`L`, so a response only part of "
+"the way into the range already scores well. A response to be minimized uses the same expression "
+"with the ends exchanged. A response with a target value uses two ramps back to back, rising from "
+":math:`L` to the target and falling from the target to :math:`U`, and can carry a different weight"
+" on each side."
+msgstr ""
+"指数 :math:`w` 称为\\ :index:`权重 <pair: weight; desirability>`\\ 。当 :math:`w = 1` 时，斜坡是一条直线。权重大于 1 "
+"时，斜坡向上端靠拢，只有接近 :math:`U` 的值才能得到高分。权重小于 1 时，斜坡在 :math:`L` "
+"附近急剧上升，因此只进入范围一部分的响应也已经得到高分。对于要最小化的响应，使用相同的表达式，只是把两端对调。对于有目标值的响应，使用两段背靠背的斜坡，从 :math:`L` "
+"上升到目标值，再从目标值下降到 :math:`U`\\ ，两侧可以使用不同的权重。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Three plots of the desirability, d, from 0 to 1, against the purity in percent. In the plot titled"
+" Maximize the desirability is 0 up to a purity of 90%, rises in a straight line to 1 at 96%, and "
+"stays at 1 above that. In the plot titled Target, at 93% the desirability is 0 up to 90%, rises in"
+" a straight line to 1 at 93%, falls in a straight line to 0 at 96%, and stays at 0 above that. The"
+" plot titled Effect of the weight repeats the first plot for three weights: with a weight of 1 the"
+" rise is a straight line, with a weight of 0.3 the curve rises steeply just above 90% and then "
+"levels off, and with a weight of 3 the curve stays low at first and rises steeply just below 96%."
+msgstr ""
+"三幅图，显示合意性 d（从 0 到 1）与纯度（百分比）的关系。在标题为 \"Maximize\"（最大化）的图中，纯度在 90% 以下时合意性为 0，然后沿直线上升，到 96% 时为 "
+"1，此后保持为 1。在标题为 \"Target, at 93%\"（目标值）的图中，纯度在 90% 以下时合意性为 0，沿直线上升，到 93% 时为 1，再沿直线下降，到 96% 时为 "
+"0，此后保持为 0。标题为 \"Effect of the weight\"（权重的影响）的图针对三个权重重复了第一幅图：权重为 1 时，上升段是一条直线；权重为 0.3 时，曲线在刚超过 90%"
+" 处急剧上升，然后趋于平缓；权重为 3 时，曲线起初保持在较低的位置，在接近 96% 处急剧上升。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability for purity. Left: a maximize goal, scoring 0 at or below 90% and 1 at or "
+"above 96%. Middle: a target goal at 93%. Right: the effect of the weight on a maximize goal, at "
+":math:`w` = 0.3, 1 and 3."
+msgstr ""
+"纯度的单个合意性。左：最大化目标，在 90% 及以下得分为 0，在 96% 及以上得分为 1。中：目标值为 93%。右：权重对最大化目标的影响，\\ :math:`w` = 0.3、1 和 3。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For this example the ramps run from each specification limit to a round value near the best the "
+"region can deliver: profit from $725 to $740 per day, purity from 90% to 96%. Setting :math:`L` at"
+" the specification limit means a setting that misses the specification scores zero, which ties the"
+" desirability to the sweet-spot boundary already drawn."
+msgstr ""
+"在本例中，每段斜坡都从规格限开始，到接近该区域所能达到的最佳值的一个整数为止：利润从每天 725 美元到 740 美元，纯度从 90% 到 96%。把 :math:`L` "
+"设在规格限处，意味着不满足规格的设置得分为零，这就把合意性与前面画出的合格区域边界联系了起来。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The individual desirabilities are combined into an *overall desirability* :math:`D`, the geometric"
+" mean of the individual values:"
+msgstr "各个单个合意性合并成\\ **总合意性** :math:`D`\\ ，即各单个值的几何平均值："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponents :math:`r_i` are the :index:`importances <pair: importance; desirability>`, and they "
+"set how much each response counts relative to the others. With all of them equal, :math:`D` is the"
+" unweighted geometric mean that Derringer and Suich use. The weight :math:`w` and the importance "
+":math:`r` are easy to confuse, so it is worth separating them: the weight shapes one response's "
+"own ramp, and the importance sets how heavily that response's grade counts when the grades are "
+"combined."
+msgstr ""
+"指数 :math:`r_i` 称为\\ :index:`重要度 <pair: importance; desirability>`\\ "
+"，它们决定每个响应相对于其他响应所占的分量。当所有重要度都相等时，\\ :math:`D` 就是 Derringer 和 Suich 使用的未加权几何平均值。权重 :math:`w` 和重要度 "
+":math:`r` 很容易混淆，因此有必要加以区分：权重决定一个响应自身斜坡的形状，而重要度决定在合并评分时该响应的评分所占的分量。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The geometric mean has a consequence that is the whole reason for using it rather than an average."
+" If any single :math:`d_i` is zero, :math:`D` is zero, whatever the others are. A setting that "
+"misses one specification outright cannot be compensated for by doing well elsewhere. An arithmetic"
+" mean would allow exactly that compensation."
+msgstr ""
+"几何平均值有一个性质，这正是使用它而不使用算术平均值的全部理由：只要有任何一个 :math:`d_i` 为零，无论其他值是多少，\\ :math:`D` "
+"都为零。如果某个设置完全没有达到某项规格，那么在其他方面表现再好也无法弥补。而算术平均值恰恰会允许这种弥补。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The overall desirability is highest at :math:`T` = 339.8 K and :math:`S` = 1.64 g/L, where the "
+"fitted profit is $732 per day and the fitted purity is 93.5%. Neither response is at its own best "
+"there. Profit could reach $740 and purity could reach 95.2%, but not at the same setting, and this"
+" is the compromise the chosen ramps and importances imply."
+msgstr ""
+"总合意性在 :math:`T` = 339.8 K、\\ :math:`S` = 1.64 g/L 处最高，此处拟合的利润为每天 732 美元，拟合的纯度为 "
+"93.5%。在这里，两个响应都没有达到各自的最佳值。利润可以达到 740 美元，纯度可以达到 95.2%，但不能在同一设置下达到；这就是所选的斜坡和重要度所对应的折中。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"One detail about the region being searched. The search runs over the coded cube, from :math:`-1` "
+"to :math:`+1` on each factor, which is the region the four corner runs span. The axial runs of "
+"this central composite design sit further out, at 1.41 coded units, so the experiment covers a "
+"little more ground than the cube. Passing ``search_bounds=(-alpha, alpha)`` searches that wider "
+"region instead. For this optimum it makes no difference, because it is already inside the cube, "
+"but it matters for an optimum that sits on the cube face."
+msgstr ""
+"关于搜索区域，有一个细节。搜索是在编码立方体上进行的，即每个因子从 :math:`-1` 到 :math:`+1`\\ "
+"，也就是四次顶点实验所覆盖的区域。这个中心复合设计的轴向实验位于更远的地方，距中心 1.41 个编码单位，因此实验所覆盖的范围比立方体略大一些。传入 "
+"``search_bounds=(-alpha, alpha)``\\ "
+"，就会改为搜索这个更大的区域。对于这里的最优点，这没有区别，因为它已经在立方体内部；但如果最优点位于立方体的面上，就会有影响。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A filled contour plot titled Overall desirability, and the setting that maximizes it, over "
+"temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. The overall "
+"desirability, D, is above zero only in a region at the left of the plot, below about 344 K and "
+"between about 1.43 and 1.80 g/L. It rises towards a star near 339.8 K and 1.64 g/L, where it is "
+"about 0.5. Over the rest of the plot it is zero."
+msgstr ""
+"标题为 \"Overall desirability, and the setting that maximizes it\"（总合意性，以及使其最大的设置）的填色等高线图，温度从 339 到 "
+"347 K，底物浓度从 1.40 到 1.80 g/L。总合意性 D 只在图左侧的一个区域内大于零，该区域约在 344 K 以下，浓度约在 1.43 与 1.80 g/L 之间。它朝着 339.8"
+" K 和 1.64 g/L 附近的一颗星上升，在那里约为 0.5。在图的其余部分，它为零。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Overall desirability across the region. The flat pale area is where at least one response misses "
+"its specification, so :math:`D` = 0. The star marks the maximum. Compare the boundary of the "
+"coloured area with the sweet spot drawn earlier: they are the same boundary, because each ramp was"
+" started at its specification limit."
+msgstr ""
+"整个区域上的总合意性。平坦的浅色部分是至少有一个响应不满足其规格的地方，因此 :math:`D` = "
+"0。星号标出最大值。请将有颜色部分的边界与前面画出的合格区域进行比较：它们是同一条边界，因为每段斜坡都从规格限开始。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Because the ramps and importances are choices, it is worth seeing how much the answer depends on "
+"them. Counting profit three times as heavily as purity, and then the reverse:"
+msgstr "由于斜坡和重要度都是人为选择的，有必要看看答案在多大程度上取决于它们。先让利润的重要度为纯度的三倍，再反过来："
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both answers stay inside the sweet spot, and both move in the direction the importance would "
+"suggest: favouring profit raises the temperature and gives up purity, and favouring purity does "
+"the reverse. The spread between the two, about 2 K in temperature, is a measure of how much the "
+"choice of importances matters here. The purity-weighted answer lies on the face of the cube that "
+"was searched, so the search bound limits it: searched out to the axial runs, it moves to 338.5 K "
+"and the spread becomes 2.6 K. Note that the value of :math:`D` cannot be compared across different"
+" importance settings, since the exponents that define it have changed."
+msgstr ""
+"两个答案都仍在合格区域之内，并且都朝着重要度所提示的方向移动：偏重利润会提高温度，牺牲纯度；偏重纯度则相反。两者之间在温度上相差约 2 "
+"K，这衡量了重要度的选择在这里有多大影响。偏重纯度的答案位于所搜索立方体的面上，因此受到搜索边界的限制：如果一直搜索到轴向实验处，它会移到 338.5 K，两者的差距变为 2.6 "
+"K。请注意，不同重要度设置下的 :math:`D` 值不能相互比较，因为定义它的指数已经改变。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "One principal response, the others as constraints"
+msgstr "一个主要响应，其他响应作为约束"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A third route optimizes one response, the principal one, and treats each of the others as a "
+"constraint that must stay within its limit. On the overlaid contour plot of the :ref:`sweet spot "
+"<DOE-sweet-spot>` this is the setting inside the purity boundary with the highest profit contour. "
+"Unlike the sweet spot it returns one setting, and unlike desirability it needs no ramps or "
+"importances, only a choice of which response leads."
+msgstr ""
+"第三种途径是优化其中一个响应，即主要响应，并把其他每个响应都当作必须保持在限度之内的约束。在\\ :ref:`合格区域 <DOE-sweet-spot>`\\ "
+"的重叠等高线图上，这就是纯度边界之内利润等高线最高的那个设置。与合格区域不同，它给出单独一个设置；与合意性不同，它不需要斜坡或重要度，只需选择以哪个响应为主。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"With profit as the principal response and purity held at 90% or more, the answer is :math:`T` = "
+"342.9 K and :math:`S` = 1.61 g/L, with a fitted profit of $738 per day. The fitted purity sits "
+"exactly on its limit, because the best profit setting breaks that limit (its fitted purity is "
+"85.5%), so the optimizer raises profit until the purity constraint stops it. The chosen setting "
+"therefore has no margin: about half of single runs there would be expected to fall below 90%. "
+"Stating the limit with a margin, for example by requiring the lower prediction bound for purity to"
+" be at least 90%, keeps the setting inside it. The desirability optimum, by comparison, gave up "
+"$5.5 per day of profit for a fitted purity of 93.5%, 3.5 points above the 90% limit."
+msgstr ""
+"以利润为主要响应，并要求纯度保持在 90% 或以上，答案是 :math:`T` = 342.9 K、\\ :math:`S` = 1.61 g/L，拟合的利润为每天 738 "
+"美元。拟合的纯度恰好落在限值上，因为利润最佳的设置会突破该限值（其拟合纯度为 "
+"85.5%），所以优化程序会不断提高利润，直到被纯度约束阻止为止。因此，所选的设置没有余量：在该处进行的单次实验，预计约有一半会低于 90%。在规定限值时留出余量，例如要求纯度的预测下限至少为 "
+"90%，可以使设置保持在限值之内。相比之下，合意性的最优点每天少得 5.5 美元的利润，换来 93.5% 的拟合纯度，比 90% 的限值高 3.5 个百分点。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "How well is the optimum known?"
+msgstr "对最优点的了解有多准确？"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The settings above come from fitted models, and the fitted values at those settings carry the same"
+" uncertainty as any other prediction from a least squares model. The :ref:`prediction interval "
+"<LS-prediction-interval>` at the optimum is the relevant quantity, since it covers a future single"
+" run rather than the long-run mean."
+msgstr ""
+"上面的设置来自拟合模型，这些设置下的拟合值与最小二乘模型的任何其他预测一样，具有不确定性。最优点处的\\ :ref:`预测区间 <LS-prediction-interval>`\\ "
+"才是相关的量，因为它针对的是未来的单次实验，而不是长期平均值。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both prediction intervals stay on the acceptable side of their specifications, so the optimum is "
+"not merely predicted to pass but is expected to pass on a single future run. Each is a separate "
+"interval, from a fit with 3 residual degrees of freedom, so the confidence that both responses "
+"fall inside their intervals on the same run is below that of either interval alone. The profit "
+"interval is the tighter case: its lower bound of $727 per day sits only about $2 above the $725 "
+"specification. A setting whose interval straddled a specification limit would be predicted to meet"
+" it while being quite capable of missing it in practice, which is a different situation from the "
+"point estimate alone."
+msgstr ""
+"两个预测区间都位于各自规格的合格一侧，因此，这个最优点不仅拟合值合格，而且预计未来的单次实验也会合格。每个区间都是单独的区间，来自残差自由度为 3 "
+"的拟合，因此，在同一次实验中两个响应都落在各自区间内的置信度，低于其中任何一个区间单独的置信度。利润区间的余量较小：它的下限为每天 727 美元，只比 725 美元的规格高约 2 "
+"美元。如果某个设置的区间跨越了规格限，那么预测它会满足规格，但在实践中它完全有可能不满足，这与只看点估计值时的情形是不同的。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"As with any response surface result, the optimum is a prediction and the :ref:`next step is to run"
+" it <DOE-general-approach>`. A confirmation run at the chosen settings, compared against these "
+"intervals, is what turns the prediction into a result."
+msgstr ""
+"与任何响应曲面的结果一样，最优点只是一个预测，\\ :ref:`下一步是实际进行这次实验 <DOE-general-approach>`\\ "
+"。在所选设置下进行一次验证实验，并与这些区间进行比较，才能把预测变为结果。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Comparing the four approaches"
+msgstr "四种方法的比较"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Four ways of handling several responses have now appeared in this chapter."
+msgstr "到目前为止，本章已经介绍了处理多个响应的四种方法。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Approach"
+msgstr "方法"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it needs"
+msgstr "需要什么"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it gives back"
+msgstr "得到什么"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Combine into one response, such as profit"
+msgstr "合并为一个响应，例如利润"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The relative value of each outcome, in common units, known before the analysis"
+msgstr "每个结果的相对价值，以共同的单位表示，并且在分析之前已知"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A single response, so the ordinary tools apply unchanged: contours, steepest ascent, a single "
+"optimum"
+msgstr "一个响应，因此普通的工具可以照常使用：等高线、最陡上升、一个最优点"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Sweet spot"
+msgstr "合格区域"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A specification limit for each response"
+msgstr "每个响应的规格限"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A region of acceptable settings, with no ranking inside it; can be empty"
+msgstr "由可接受的设置构成的区域，内部没有排序；可能为空"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A ramp for each response, and an importance for each"
+msgstr "每个响应的斜坡，以及每个响应的重要度"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, and a surface that ranks every point in the region"
+msgstr "一个设置，以及一个对区域内每个点进行排序的曲面"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Principal response with constraints"
+msgstr "带约束的主要响应"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A choice of which response leads, and a limit for each of the others"
+msgstr "选择以哪个响应为主，以及其他每个响应的限值"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, which can sit exactly on a limit, with no margin"
+msgstr "一个设置，它可能恰好落在限值上，没有余量"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The four differ in where the judgement is placed rather than in how much of it is required. "
+"Combining into one response puts the judgement in the cost model, before any data are seen. The "
+"sweet spot puts it in the specification limits, and then stops, leaving the final choice within "
+"the region to the operator. Desirability puts it in the ramps and importances, and carries it "
+"through to a single recommended setting. A principal response with constraints puts it in the "
+"choice of which response leads."
+msgstr ""
+"这四种方法的区别在于判断放在哪里，而不在于需要多少判断。合并为一个响应，是把判断放在成本模型中，在看到任何数据之前就已作出。合格区域把判断放在规格限中，然后就此停止，把区域内的最终选择留给操作人员。合意性把判断放在斜坡和重要度中，并一直贯彻到给出单独一个推荐设置。带约束的主要响应则把判断放在以哪个响应为主的选择上。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Which fits depends on what is available and on what is wanted. When the costs are genuinely known,"
+" combining into one response uses that knowledge and keeps the analysis simple. When the "
+"requirements are contractual limits rather than values to be traded, the sweet spot matches the "
+"question being asked. When a single recommendation is needed and the relative priorities can be "
+"stated, desirability provides one, at the cost of making those priorities explicit and, as shown "
+"above, of an answer that moves when they change. When one response clearly matters most and the "
+"others only need to stay within limits, optimizing the principal response under those limits "
+"matches that ranking, though the setting can sit exactly on one of the limits."
+msgstr ""
+"哪种方法合适，取决于有哪些信息以及想要得到什么。如果确实知道成本，合并为一个响应就能利用这些信息，并使分析保持简单。如果要求是合同规定的限值，而不是可以权衡取舍的数值，那么合格区域与所提的问题相符。如果需要单独一个推荐设置，并且能够说明各响应的相对优先程度，合意性就能给出这样的设置，代价是必须明确说明这些优先程度，并且如上所示，优先程度改变时答案也会随之移动。如果有一个响应显然最重要，而其他响应只需保持在限值之内，那么在这些限值下优化主要响应就符合这种排序，不过所得的设置可能恰好落在某个限值上。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Nothing prevents using more than one. Drawing the sweet spot before running the optimizer costs "
+"one plot and shows whether a compromise exists at all, which is worth knowing before interpreting "
+"any single recommended setting."
+msgstr "可以同时使用不止一种方法。在运行优化程序之前先画出合格区域，只需多画一幅图，就能看出究竟是否存在折中方案；在解释任何单独的推荐设置之前，这一点值得了解。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "References and readings"
+msgstr "参考文献与阅读材料"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`_\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. The paper that introduced the desirability functions used here."
+msgstr ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`__\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980。该论文提出了这里所用的合意性函数。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
+"place of the ramps."
+msgstr ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965。该论文提出了合意性方法，使用的是指数函数而不是斜坡。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. A later, less formal account by the same author, with guidance on choosing "
+"the weights and importances."
+msgstr ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994。同一作者后来写的一篇不那么正式的介绍，其中有关于选择权重和重要度的指导。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology*, the"
+" chapter on multiple response optimization, which covers both the overlaid contour and "
+"desirability approaches, and the constrained-optimization alternative."
+msgstr ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology*\\ "
+"，其中关于多响应优化的一章，既介绍了重叠等高线方法和合意性方法，也介绍了作为替代的约束优化。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Summary"
+msgstr "小结"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Several responses can be handled by folding them into one number, by finding the region where all "
+"of them meet specification, by grading each one and optimizing the combined grade, or by "
+"optimizing one principal response with the others as constraints. Each moves the judgement to a "
+"different place; none removes it."
+msgstr ""
+"处理多个响应，可以把它们合并为一个数值，可以找出所有响应都满足规格的区域，可以给每个响应评分并优化合并后的评分，也可以优化一个主要响应并把其他响应作为约束。每种方法都把判断移到不同的地方；没有一种方法能够免去判断。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot is the set of settings meeting every specification at once. It ranks nothing inside"
+" it, and it can be empty, which is a useful finding rather than a failure."
+msgstr "合格区域是同时满足每项规格的设置的集合。它不对内部的设置进行排序，并且可能为空；这是一个有用的发现，而不是失败。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability grades one response from 0 to 1 between a pair of limits, with a weight "
+"controlling the shape of the ramp. Overall desirability is the geometric mean of the individual "
+"grades, weighted by importances, so that a single failed specification drives the overall value to"
+" zero."
+msgstr "单个合意性在两个限值之间给一个响应从 0 到 1 评分，由权重控制斜坡的形状。总合意性是各单个评分按重要度加权的几何平均值，因此只要有一项规格不满足，总值就为零。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The weight shapes one response's own ramp; the importance sets how heavily that response counts "
+"against the others. They are different parameters."
+msgstr "权重决定一个响应自身斜坡的形状；重要度决定该响应相对于其他响应所占的分量。它们是不同的参数。"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The recommended setting is a prediction. Report the prediction interval for each response at that "
+"setting, and confirm it with a run before treating it as established."
+msgstr "推荐的设置是一个预测。请报告每个响应在该设置下的预测区间，并在把它当作已经确定的结论之前，用一次实验加以验证。"
