@@ -605,7 +605,7 @@ That last form of expressing :math:`b_1` shows that every data point contributes
 Up to this point :math:`b_1` is a single number, computed from the data in hand. To describe how precise that number is, we change how we read the :math:`y_i`. We now treat each :math:`y_i` as one realisation of a random variable, drawn from :math:`y_i \sim \mathcal{N}(\beta_0 + \beta_1 x_i, \sigma_\epsilon^2)` (assumptions 1 to 3). Imagine repeating the experiment: hold every :math:`x_i` at exactly the same setting, take a fresh measurement of each :math:`y_i`, and recompute :math:`b_1`. Each repeat gives a slightly different :math:`b_1`. The expectation :math:`\mathcal{E}\{b_1\}` and variance :math:`\mathcal{V}\{b_1\}` below describe the distribution of :math:`b_1` over those hypothetical repeats. Because the :math:`x_i` are held fixed, the weights :math:`m_i` are constants that carry no error, and the only randomness enters through the :math:`y_i`.
 
 .. interactive:: repeats
-	:ask: Make the intervals narrower with the two sliders. Do more of them then miss the true slope?
+	:ask: Make the intervals narrower with the two sliders. How often do the intervals miss the true slope?
 
 	.. figure:: ../figures/least-squares/repeated-experiments.png
 		:width: 900px

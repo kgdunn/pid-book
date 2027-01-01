@@ -36,12 +36,12 @@ export default function (stage) {
       </div>
       <div class="pid-tool__side">
         ${slider("repeat-n", "Points in each experiment", { min: 5, max: 40, step: 1, value: 11 })}
-        ${slider("repeat-half", "Their x values", { min: 2, max: 7.5, step: 0.5, value: 5 })}
+        ${slider("repeat-range", "x sampled over a range of", { min: 4, max: 15, step: 1, value: 10 })}
         <div class="pid-tool__buttons"><button type="button" data-times="1">Repeat once</button><button type="button" data-times="100">100 times</button>
           <button type="button" class="pid-tool__play"></button></div>
       </div>
     </div>`;
-  const [left, right] = ["canvas.lines", "canvas.intervals"].map((s) => stage.querySelector(s)), [n, half] = ["#repeat-n", "#repeat-half"].map((s) => stage.querySelector(s));
+  const [left, right] = ["canvas.lines", "canvas.intervals"].map((s) => stage.querySelector(s)), [n, range] = ["#repeat-n", "#repeat-range"].map((s) => stage.querySelector(s));
   const uniform = seeded(20);
   let done = [], held = 0, width = 0, count = 0, a, time = 0;
 
@@ -66,10 +66,10 @@ export default function (stage) {
     measure(stage, "held", count ? `${held} of ${count}` : "none yet", count && held / count, 0.95);
     measure(stage, "width", count ? `± ${(width / count).toFixed(2)}` : "", count && width / count);
     stage.querySelector('[for="repeat-n"]').textContent = n.value;
-    stage.querySelector('[for="repeat-half"]').textContent = `${9 - half.value} to ${9 + Number(half.value)}`;
+    stage.querySelector('[for="repeat-range"]').textContent = range.value;
   }
   function repeat(times) {
-    const x = places(Number(n.value), Number(half.value));
+    const x = places(Number(n.value), Number(range.value) / 2);
     for (let k = 0; k < times; k++) {
       const m = calculate(x, uniform);
       done.push(m);
@@ -81,7 +81,7 @@ export default function (stage) {
   function restart() { done = []; held = width = count = 0; repeat(1); }
 
   for (const button of stage.querySelectorAll("[data-times]")) button.addEventListener("click", () => repeat(Number(button.dataset.times)));
-  for (const s of [n, half]) s.addEventListener("input", () => { restart(); repeat(99); });  // the same plan for all of them
+  for (const s of [n, range]) s.addEventListener("input", () => { restart(); repeat(99); });  // the same plan for all of them
   left.addEventListener("keydown", (event) => { if (event.key === "ArrowUp") { event.preventDefault(); repeat(1); } });
   repeat(1);
   autoplay(stage, {

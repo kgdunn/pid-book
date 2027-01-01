@@ -219,6 +219,9 @@ const TOOLS = {
     check(all === 1000 && Math.abs(held / all - 0.95) < 0.03, `${held} of ${all} intervals hold the true slope`);
     await slide(tool, "repeat-n", 40);
     check((await width()) < 0.7 * wide, `40 points give a half-width of ${await width()}, and 11 points ${wide}`);
+    const ten = await width();
+    await slide(tool, "repeat-range", 15);
+    check((await width()) < 0.8 * ten && (await text('[for="repeat-range"]')) === "15", `a range of 15 gives a half-width of ${await width()}, and a range of 10 ${ten}`);
   },
 
   async prediction(at) {
