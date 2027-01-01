@@ -266,7 +266,7 @@ const TOOLS = {
 
   async shewhart(at) {
     const { page, tool, check } = at, { same, text } = says(at), calculated = async () => [await text('[data-meter="beta"] output'), await text("output.length")];
-    for (const [place, n, beta, length] of [[4, 4, "0.8413", "6.3"], [3, 4, "0.9332", "15"], [6, 4, "0.5000", "2.0"], [0, 4, "0.9973", "370"], [4, 9, "0.5000", "2.0"]]) {
+    for (const [place, n, beta, length] of [[20, 4, "0.8413", "6.3"], [15, 4, "0.9332", "15"], [10, 4, "0.9772", "44"], [5, 4, "0.9936", "156"], [0, 4, "0.9973", "370"], [20, 9, "0.5000", "2.0"]]) {
       await slide(tool, "shewhart-shift", place); await slide(tool, "shewhart-n", n);
       same(await calculated(), [beta, length], `place ${place} of the shift, n = ${n}`);
     }

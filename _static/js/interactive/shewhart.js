@@ -9,7 +9,7 @@ import { autoplay } from "./play.js";
 import { chart, density, missed } from "./monitoring.js";
 import { clamp, normal, redrawOn, seeded } from "./plot.js";
 
-const START = 10, WINDOW = 30, ROOM = 13, Y = [-3.6, 3.6], SHIFTS = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+const START = 10, WINDOW = 30, ROOM = 13, Y = [-3.6, 3.6], SHIFTS = Array.from({ length: 21 }, (_, i) => i / 20);  // a larger shift signals almost at once
 
 /** Beta and the average run length, from the rounded numbers that the tool prints, so that a reader can repeat them. */
 export function calculate(shift, n) {
@@ -29,7 +29,7 @@ export default function (stage) {
     <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. At the right: the distribution they come from, after the shift</span></p>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.5 ? "" : v)), 4)}
+        ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}
         ${slider("shewhart-n", "Subgroup size, n", { min: 1, max: 10, step: 1, value: 4 })}
         <div class="pid-tool__buttons"><button type="button" class="again">Run again</button><button type="button" class="pid-tool__play"></button></div>
       </div>
@@ -41,7 +41,7 @@ export default function (stage) {
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), [shifting, size] = ["#shewhart-shift", "#shewhart-n"].map(find), uniform = seeded(8);
-  let shift = 1, n = 4, values = [], signal = null, lengths = [], request = 0, last = 0, wait = 0, plot;
+  let shift = 0.75, n = 4, values = [], signal = null, lengths = [], request = 0, last = 0, wait = 0, plot;
 
   function restart() { values = Array.from({ length: START }, () => clamp(normal(uniform), -2.7, 2.7) / Math.sqrt(n)); signal = null; wait = 500; }
   function sample() {
@@ -102,7 +102,7 @@ export default function (stage) {
   find(".again").addEventListener("click", start);
   arrows(canvas, (dx, dy) => change(SHIFTS[clamp(SHIFTS.indexOf(shift) + dx + dy, 0, SHIFTS.length - 1)], n));
   restart();
-  const plan = [[1, 4], [1, 4], [1.5, 4], [0.5, 4]];
+  const plan = [[0.75, 4], [1, 4], [1, 4], [0.5, 4]];
   let item = 0;
   autoplay(stage, {
     begin() { cancelAnimationFrame(request); request = 0; lengths = []; restart(); wait = 0; },
