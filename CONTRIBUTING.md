@@ -228,19 +228,24 @@ a browser without JavaScript show the static figure, so that figure must make se
 
 ```rst
 .. interactive:: influence
-    :ask: Where must the square point go to move the line most?
+    :ask: Can you move the line even more than model B does?
 
     .. figure:: ../figures/least-squares/influence-of-outliers.png
         :alt: ...
 ```
 
-`influence` is `_static/js/interactive/influence.js`. To add a tool:
+`influence` is `_static/js/interactive/influence.js`. The tool takes the place of the image, above its
+caption, so the caption must suit both. Add `:keep:` where the text refers to parts of the figure
+("the two shaded panels"): the image then stays, with the tool below it. Put a figure's label inside
+the directive, just before the figure, or the PDF loses it. To add a tool:
 
 1. Write `_static/js/interactive/<name>.js`. It exports `calculate()`, which returns the numbers and
    touches no page, and a default function that draws the tool in the element it is given. Import the
    scales, the least squares fit and the dragging from `plot.js` beside it. That file is the same in
    kgdunn/learnche-site (`static/js/plot.js`): a change to one copy goes to the other. A tool plays by
-   itself until the reader's first touch, click or key: `autoplay()` in `play.js` does that.
+   itself until the reader's first touch, click or key: `tour()` and `autoplay()` in `play.js` do that,
+   and the question must ask for something that the play does not show. Bars, sliders and keys are in
+   `parts.js`.
 2. Put its styles in `_static/css/interactive.css`, in the theme's colours.
 3. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
    tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`.

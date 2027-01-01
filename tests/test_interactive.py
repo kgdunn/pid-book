@@ -203,3 +203,127 @@ def test_the_text_finds_the_most_influential_point_of_model_c(influence):
     assert largest != len(points) - 1
     assert influence["C"]["x"][largest] == pytest.approx(0.70, abs=0.005)
     assert points[largest]["influence"] == pytest.approx(0.12, abs=0.005)
+
+
+def run(tmp_path_factory, name: str, code: str):
+    return node(
+        tmp_path_factory.mktemp(name), f'import * as tool from "./tools/{name}.js";\n{code}'
+    )
+
+
+T = np.array([273, 285, 297, 309, 321, 333, 345, 357, 369, 381], dtype=float)
+CYLINDER = {
+    "pressure": [1600, 1670, 1730, 1830, 1880, 1920, 2000, 2100, 2170, 2200],
+    "humidity": [42, 48, 45, 49, 41, 46, 48, 48, 45, 49],
+}
+X11 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], dtype=float)
+Y11 = np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68])
+
+
+def test_covariance_agrees_with_numpy_in_every_unit(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "covariance",
+        """console.log(JSON.stringify(Object.fromEntries(Object.entries(tool.SETS).map(([s, { y }]) =>
+          [s, { y, units: Object.fromEntries(Object.entries(tool.UNITS).map(([u, { per, of }]) =>
+            [u, { x: tool.T.map(of), per, ...tool.calculate(tool.T, y) }])) }]))));""",
+    )
+    for name, y in CYLINDER.items():
+        assert got[name]["y"] == y
+        for unit, m in got[name]["units"].items():
+            # The tool keeps its points in K and multiplies the areas by K per unit.
+            assert m["covariance"] * m["per"] == pytest.approx(np.cov(m["x"], y)[0, 1]), unit
+            assert m["r"] == pytest.approx(np.corrcoef(m["x"], y)[0, 1]), unit
+            assert (m["blue"] - m["orange"]) / m["most"] == pytest.approx(m["r"])
+    assert got["pressure"]["units"]["K"]["covariance"] == pytest.approx(7533.33, abs=0.005)
+    assert got["pressure"]["units"]["K"]["orange"] == 0
+
+
+def bowl_value(objective: str, b0, b1, y):
+    """The book's objective functions, for grids of b0 and b1."""
+    errors = y[:, None, None] - b0 - b1 * X11[:, None, None]
+    return {
+        "squares": np.sum(errors**2, axis=0),
+        "quartic": np.sum(errors**4, axis=0),
+        "perpendicular": np.sum(np.abs(errors), axis=0) / np.sqrt(1 + b1**2),
+        "absolute": np.sum(np.abs(errors), axis=0),
+        "median": np.median(errors**2, axis=0),
+    }[objective]
+
+
+@pytest.fixture(scope="module")
+def bowl(tmp_path_factory) -> dict:
+    """Each objective's best line and its value, for the data of the book and for one large outlier each way."""
+    code = """const moved = (i, to) => tool.Y.map((v, k) => (k === i ? to : v));
+    const sets = { book: tool.Y, low: moved(2, 2), lever: moved(5, 2), high: moved(7, 15) };
+    console.log(JSON.stringify(Object.fromEntries(Object.entries(sets).map(([name, y]) =>
+      [name, { y, best: Object.fromEntries(Object.keys(tool.OBJECTIVES).map((o) => {
+        const line = tool.best(o, y); return [o, [...line, tool.value(o, ...line, y)]]; })) }]))));"""
+    return run(tmp_path_factory, "bowl", code)
+
+
+def test_every_best_line_of_the_bowl_is_the_lowest(bowl):
+    sm = pytest.importorskip("statsmodels.api")
+    optimize = pytest.importorskip("scipy.optimize")
+    b0, b1 = np.meshgrid(np.linspace(-15, 25, 401), np.linspace(-1.5, 2, 351))
+    design = sm.add_constant(X11)
+    for name, case in bowl.items():
+        y = np.array(case["y"])
+        np.testing.assert_allclose(case["best"]["squares"][:2], sm.OLS(y, design).fit().params)
+        absolute = sm.QuantReg(y, design).fit(0.5).params
+        lowest = np.sum(np.abs(y - design @ absolute))
+        assert case["best"]["absolute"][2] == pytest.approx(lowest, abs=1e-4), name
+        for objective, (a, b, value) in case["best"].items():
+            grid = bowl_value(objective, b0, b1, y)
+            assert value == pytest.approx(
+                bowl_value(objective, np.array([[a]]), np.array([[b]]), y)[0, 0]
+            )
+            assert value <= grid.min() + 1e-9, (name, objective)
+            # The lowest places of the grid, polished, do not get below it either.
+            for k in np.argsort(grid, axis=None)[:20:4]:
+                start = [b0.flat[k], b1.flat[k]]
+                polished = optimize.minimize(
+                    lambda p, o=objective, y=y: bowl_value(o, p[0], np.array([[p[1]]]), y)[0, 0],
+                    start,
+                    method="Nelder-Mead",
+                )
+                assert value <= polished.fun + 1e-9, (name, objective)
+
+
+def test_the_outlier_button_moves_the_lines_of_the_two_sums_of_powers(bowl):
+    """The question above the tool: which best lines move?"""
+
+    def move(name, objective):
+        line, other = (
+            np.polyval(bowl[k]["best"][objective][1::-1], [4, 14]) for k in ("book", name)
+        )
+        return np.max(np.abs(line - other))
+
+    assert move("low", "quartic") > move("low", "squares") > 1.5
+    assert [move("low", o) for o in ("perpendicular", "absolute", "median")] == pytest.approx(
+        [0, 0, 0]
+    )
+    # It depends on the point: at x = 14, in the half of the data that it fits, the median moves too.
+    assert move("lever", "median") > 1.5
+
+
+def test_prediction_agrees_with_statsmodels(tmp_path_factory):
+    sm = pytest.importorskip("statsmodels.api")
+    places = [0.5, 4, 9, 14, 17.1, 19.5]
+    code = f"console.log(JSON.stringify({places}.map((x) => [tool.calculate(x), tool.shown(x)])));"
+    got = run(tmp_path_factory, "prediction", code)
+    fitted = sm.OLS(Y11, sm.add_constant(X11)).fit()
+    low, high = fitted.get_prediction(np.column_stack([np.ones(6), places])).conf_int(obs=True).T
+    for (m, shown), lo, hi in zip(got, low, high, strict=True):
+        assert m["predicted"] - m["proper"] == pytest.approx(lo, abs=0.002)
+        assert m["predicted"] + m["proper"] == pytest.approx(hi, abs=0.002)
+        # What the tool prints is calculated from rounded numbers, so that a reader can repeat it.
+        assert shown["proper"] == pytest.approx(m["proper"], abs=0.004)
+        # Two of the three terms, and the naive interval, are the same at every x.
+        assert (m["own"], m["level"]) == (1, pytest.approx(1 / 11))
+        assert m["naive"] == pytest.approx(2 * np.sqrt(fitted.mse_resid))
+    assert got[2][0]["tilt"] == 0  # at the mean of x
+    # The numbers of the chapter, calculated by hand at the mean of x.
+    assert round(got[2][1]["proper"], 2) == 2.92
+
+
