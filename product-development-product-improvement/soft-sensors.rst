@@ -85,8 +85,8 @@ tags and the lab values were collected; once it has been validated the predictio
 place of the lab value on the monitoring chart, on the on-line trend, or in a feedback loop. The
 two phases still apply: the model is fitted on a representative stretch of historical data and
 tested on data it has not seen (both are part of phase 1) before it is used on-line (phase 2). For a
-step-by-step procedure
-that covers the engineering choices along the way, see `Lin, Recke, Knudsen and Jørgensen (2007)
+step-by-step procedure that covers the engineering choices along the way, see `Lin, Recke, Knudsen
+and Jørgensen (2007)
 <https://literature.learnche.org/item/107/a-systematic-approach-for-soft-sensor-development>`_.
 
 .. _APPS_soft_sensors_case_kamyr:
@@ -247,11 +247,11 @@ test set. We report the root-mean-square error of prediction (RMSEP) on the test
 
 .. code-block:: python
 
-	def evaluate_split(df, x_cols, y_col):
+	def evaluate_split(df, x_cols, y_col, n_components=2):
 		train, test = df.iloc[:n_train].dropna(), df.iloc[n_train:]
 		sx = MCUVScaler().fit(train[x_cols])
 		sy = MCUVScaler().fit(train[[y_col]])
-		m = PLS(n_components=2, scale=False).fit(sx.transform(train[x_cols]),
+		m = PLS(n_components=n_components, scale=False).fit(sx.transform(train[x_cols]),
 			sy.transform(train[[y_col]]))
 		y_hat_scaled = pd.DataFrame(
 			np.asarray(m.predict(sx.transform(test[x_cols]))),
@@ -315,7 +315,7 @@ that is one hour old, and for one that is two hours old:
 		lagged["last_lab"] = lagged["Y-Kappa"].shift(hours)
 		tags_and_lab, _, y_hat = evaluate_split(lagged, x_cols + ["last_lab"], "Y-Kappa")
 		if hours == 1:
-			y_hat_lag = y_hat
+			y_hat_lag, with_lab = y_hat, lagged
 		rows = lagged.iloc[:n_train].dropna()
 		slope, intercept = np.polyfit(rows["last_lab"], rows["Y-Kappa"], 1)
 		last_lab = lagged["last_lab"].iloc[n_train:]
@@ -324,7 +324,7 @@ that is one hour old, and for one that is two hours old:
 	# lab value of 1 h ago: repeated 1.87, regression on it 1.72, with the tags 1.72
 	# lab value of 2 h ago: repeated 2.26, regression on it 1.98, with the tags 1.95
 
-.. list-table:: RMSEP of the Kappa number on the 90 test rows, by what is available at the time of prediction.
+.. list-table:: RMSEP of the Kappa number on the 90 test rows, by what is available at the time of prediction. The PLS models have two components.
 	:header-rows: 1
 	:widths: 46 27 27
 
@@ -349,9 +349,29 @@ that is one hour old, and for one that is two hours old:
 
 The delay of the lab decides what the soft sensor is worth here. The Kappa number is strongly
 related to its value one hour earlier. If the lab reports within the hour, a straight line through the
-last value predicts better than the 19 process tags, and adding the tags to it does not help. With the
-one to two hours that a lab usually needs, that advantage is gone: the process tags do as well as
-the last lab value, and they are available immediately, also when no sample was taken.
+last value predicts better than this two-component soft sensor. With the one to two hours that a lab
+usually needs, that advantage is gone: the process tags do as well as the last lab value, and they
+are available immediately, also when no sample was taken.
+
+In the table, the tags seem to add nothing to the last lab value. That is an effect of the two
+components. With more of them, the tags do contribute:
+
+.. code-block:: python
+
+	for a in range(2, 7):
+		tags_only = evaluate_split(digester, x_cols, "Y-Kappa", a)[0]
+		tags_and_lab = evaluate_split(with_lab, x_cols + ["last_lab"], "Y-Kappa", a)[0]
+		print(f"{a} components: tags {tags_only:.2f}, tags and lab value {tags_and_lab:.2f}")
+	# 2 components: tags 1.96, tags and lab value 1.72
+	# 3 components: tags 1.89, tags and lab value 1.60
+	# 4 components: tags 1.69, tags and lab value 1.48
+	# 5 components: tags 1.80, tags and lab value 1.46
+	# 6 components: tags 2.00, tags and lab value 1.51
+
+From three components on, the tags together with a lab value of one hour ago predict better than
+that lab value alone, which has an RMSEP of 1.72. These are the errors on the test rows. They show
+that two components are too few, but the number itself is chosen on the training rows, by
+cross-validation.
 
 The table gives the error on average, and hides *where* the soft sensor disagrees with the lab.
 Plotting the predictions against time shows that as well:
