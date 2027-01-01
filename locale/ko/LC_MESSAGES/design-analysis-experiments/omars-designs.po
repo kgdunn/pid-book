@@ -775,7 +775,7 @@ msgid ""
 msgstr ""
 "OMARS 절충표의 한 칸은 두 수준 표의 한 칸보다 훨씬 많은 설계를 대표합니다. 요인이 세 개이고 중심점 실험 한 번을 포함하여 실험이 스물한 번이면 OMARS 접기 설계는"
 " 1859개이며, 요인의 이름이나 부호만 다른 설계를 하나로 세면 161개입니다. 칸은 그 예산으로 무엇을 추정할 수 있는지를 알려 줍니다. 그 설계들 가운데 어느 것을 "
-"수행할지는 별개의 선택이며, :ref:`DOE-omnibus-comparison`\\ 과 :ref:`DOE-omars-metric-choice`\\ 에서처럼 품질 지표로 "
+"수행할지는 별개의 선택이며, :ref:`DOE-omnibus-comparison`\\ 와 :ref:`DOE-omars-metric-choice`\\ 에서처럼 품질 지표로 "
 "선택합니다."
 
 #: design-analysis-experiments/omars-designs.rst
