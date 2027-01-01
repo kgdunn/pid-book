@@ -1,0 +1,440 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Using two levels for two or more factors"
+msgstr "二つ以上の因子に二水準を使う"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's take a look at the mechanics of factorial designs by using our previous example where the "
+"conversion, :math:`y`, is affected by two factors: temperature, :math:`T`, and substrate "
+"concentration, :math:`S`."
+msgstr ""
+"前に使った例で、要因計画の仕組みを見てみましょう。この例では、転化率 :math:`y` が、温度 :math:`T` と基質濃度 :math:`S` という二つの因子の影響を受けます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The range over which they will be varied is given in the table. This range was identified by the "
+"process operators as being sufficient to actually show a difference in the conversion, but not so "
+"large as to move the system to a totally different operating regime (that's because we will fit a "
+"linear model to the data)."
+msgstr ""
+"これらの因子を変える範囲を表に示します。この範囲は、転化率の違いが実際に現れるのに十分な大きさであり、しかもシステムがまったく異なる操作状態に移ってしまうほど大きくはないものとして、プロセスの操作者が決めました（データに線形モデルを当てはめるためです）。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Low level, |-|"
+msgstr "低水準、\\ |-|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "High level, |+|"
+msgstr "高水準、\\ |+|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Temperature, :math:`T`"
+msgstr "温度、\\ :math:`T`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Substrate level, :math:`S`"
+msgstr "基質の水準、\\ :math:`S`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Write down the factors that will be varied: :math:`T` and :math:`S`."
+msgstr "変化させる因子 :math:`T` と :math:`S` を書き出します。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Write down the coded runs in standard order, also called :index:`Yates order`, which alternates "
+"the sign of the first variable the fastest and the last variable the slowest. By convention we "
+"start all runs at their low levels and finish off with all factors at their high levels. There "
+"will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the "
+":math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` "
+"experiments (runs). **We perform the actual experiments in random order**, but always write the "
+"table in this standard order."
+msgstr ""
+"コード化した実験を標準順序で書き出します。標準順序は :index:`Yates 順序 <Yates order>`\\ "
+"とも呼ばれ、最初の変数の符号が最も速く、最後の変数の符号が最も遅く入れ替わります。慣例として、すべての因子が低水準の実験から始め、すべての因子が高水準の実験で終わります。実験は "
+":math:`2^k` 回になります。ここで、\\ :math:`k` は計画に含まれる変数の数、\\ :math:`2` は各因子の水準の数です。この場合は :math:`2^2 = 4` "
+"回の実験です。\\ **実際の実験はランダムな順序で行います**\\ が、表は必ずこの標準順序で書きます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Add an additional column to the table for the response variable. The response variable is a "
+"quantitative value, :math:`y`, which in this case is the conversion measured as a percentage."
+msgstr "応答変数のための列を表に追加します。応答変数は量的な値 :math:`y` で、ここではパーセントで測定した転化率です。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Order"
+msgstr "順序"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Experiments were performed in random order; in this case, we happened to run experiment 4 first "
+"and experiment 3 last."
+msgstr "実験はランダムな順序で行いました。この場合は、たまたま実験 4 を最初に、実験 3 を最後に行いました。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"in the order they were run."
+msgstr "実験計画アプリ :factorial:`conversion` を開くと、これら四回の実験とその結果が、実施した順に表示されます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"For simple systems you can visualize the design and results :ref:`as shown in the following figure"
+" <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`."
+msgstr ""
+"簡単なシステムであれば、\\ :ref:`次の図に示すように <DOE-fig-Cube-plot>`\\ 、計画と結果を視覚化できます。これは\\ :index:`立方体プロット <cube "
+"plot>`\\ と呼ばれます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Cube plot of a two-factor, two-level factorial design"
+msgstr "二因子二水準の要因計画の立方体プロット"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: main effects"
+msgstr "要因計画の解析：主効果"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The first step is to calculate the :index:`main effect` of each variable. By convention, an effect"
+" is the outcome at the high level minus the outcome at the low level. So the interpretation of a "
+"main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable."
+msgstr ""
+"最初のステップは、各変数の\\ :index:`主効果 <main effect>`\\ "
+"を計算することです。慣例として、効果は、高水準での応答から低水準での応答を引いたものです。したがって、主効果とは、その変数を変えたときに応答 :math:`y` がどれだけ変わるかを表します。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the two runs where :math:`S` is at the |-| level for both experiments 1 and 2. The only "
+"change between these two runs is the **temperature**, so the temperature effect is :math:`\\Delta "
+"y_{T \\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}`, that is, a "
+":math:`-9\\%` change in the conversion outcome per :math:`+16~\\text{K}` change in the "
+"temperature. The subscript names the factor that was changed and the level at which the other "
+"factor was held, and the change is in percentage points of conversion (from 69% to 60%), here and "
+"in the rest of this section."
+msgstr ""
+":math:`S` がともに |-| の水準にある二つの実験、すなわち実験 1 と実験 2 を考えます。この二つの実験の間で変わるのは\\ **温度**\\ だけなので、温度の効果は "
+":math:`\\Delta y_{T \\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}` "
+"です。つまり、温度の :math:`+16~\\text{K}` の変化あたり、転化率が :math:`-9\\%` "
+"変化します。添え字は、変えた因子と、もう一方の因子を保った水準を示します。変化量は、ここでもこの節の残りの部分でも、転化率のパーセントポイントで表します（69% から 60% へ）。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Runs 3 and 4 both have :math:`S` at the |+| level. Again, the only change is in the "
+"**temperature**: :math:`\\Delta y_{T \\mid S+} = 53-64 = -11\\%` per :math:`+16~\\text{K}`. So we "
+"now have two temperature effects, and the average of them is a :math:`-10\\%` change in conversion"
+" per :math:`+16~\\text{K}` change in temperature."
+msgstr ""
+"実験 3 と実験 4 では、\\ :math:`S` はともに |+| の水準にあります。ここでも、変わるのは\\ **温度**\\ だけです。効果は、\\ "
+":math:`+16~\\text{K}` あたり :math:`\\Delta y_{T \\mid S+} = 53-64 = -11\\%` "
+"です。これで温度の効果が二つ得られました。その平均は、温度の :math:`+16~\\text{K}` の変化あたり、転化率の :math:`-10\\%` の変化です。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can perform a similar calculation for the main effect of substrate concentration, :math:`S`, by"
+" comparing experiments 1 and 3: :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`, while experiments 2 and 4 give :math:`\\Delta y_{S"
+" \\mid T+} = 53-60 = -7\\%` per :math:`0.5\\,\\text{g/L}`. So the average main effect for "
+":math:`S` is a :math:`-6\\%` change in conversion for every :math:`0.5\\,\\text{g/L}` change in "
+"substrate concentration. You should use the following :ref:`graphical method <DOE-fig-Calculate-"
+"main-effects>` when calculating main effects from a cube plot by hand."
+msgstr ""
+"基質濃度 :math:`S` の主効果も、同じように計算できます。実験 1 と実験 3 を比べると :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`\\ 、実験 2 と実験 4 を比べると :math:`0.5\\,\\text{g/L}` あたり "
+":math:`\\Delta y_{S \\mid T+} = 53-60 = -7\\%` となります。したがって、\\ :math:`S` の平均の主効果は、基質濃度の "
+":math:`0.5\\,\\text{g/L}` の変化あたり、転化率の :math:`-6\\%` の変化です。立方体プロットから主効果を手計算するときは、次の\\ :ref:`図による方法 "
+"<DOE-fig-Calculate-main-effects>`\\ を使ってください。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"各頂点に転化率を記した正方形。横軸は温度 T（338 K と 354 K）、縦軸は基質濃度 S（1.25 g/L と 1.75 g/L）。T が低く S が低いとき 69、T が高く S "
+"が低いとき 60、T が低く S が高いとき 64、T が高く S が高いとき 53。二つの楕円がそれぞれの温度での値を結び、注記が基質濃度の効果を示す。53 - 60 = -7 と 64 - "
+"69 = -5 で、平均は 0.5 g/L あたり -6%、すなわち 0.25 g/L あたり -3% である。別の二つの楕円がそれぞれの濃度での値を結び、注記が温度の効果を示す。53 - 64 "
+"= -11 と 60 - 69 = -9 で、平均は 16 K あたり -10%、すなわち 8 K あたり -5% である。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This visual summary is a very effective method of seeing how the system responds to the two "
+"variables. We can see the gradients in the system and the likely region where we can perform the "
+"next experiments to improve the reactor's conversion."
+msgstr ""
+"このように図にまとめるのは、システムが二つの変数にどう応答するかを見るのに非常に有効な方法です。システムの勾配と、反応器の転化率を高めるために次の実験を行うとよさそうな領域が分かります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The following surface plot illustrates the true, but unknown, surface from which our measurements "
+"are taken. Notice the slight curvature on the edges of each face. The main effects estimated above"
+" are a linear approximation of the conversion over the region spanned by the factorial."
+msgstr ""
+"次の曲面図は、真の、しかし未知の曲面を示しています。測定値はこの曲面から得られます。各面の縁に、わずかな曲率があることに注目してください。上で推定した主効果は、要因計画が覆う領域での転化率の線形近似です。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "True response surface with slight curvature over the factorial region"
+msgstr "要因計画の領域での、わずかな曲率をもつ真の応答曲面"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An :index:`interaction plot` is an :ref:`alternative way to visualize these main effects <DOE-fig-"
+"Interaction-plot-example>`. Use this method when you don't have computer software to draw the "
+"surfaces. We will discuss interaction plots more in the next section. Here is an illustration of "
+"one such plot for a system with little interaction."
+msgstr ""
+":index:`交互作用プロット <interaction plot>`\\ は、\\ :ref:`これらの主効果を視覚化するもう一つの方法 <DOE-fig-Interaction-plot-"
+"example>`\\ です。曲面を描くソフトウェアがないときは、この方法を使ってください。交互作用プロットについては、次の節でさらに説明します。ここでは、交互作用が小さいシステムの例を示します。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line falls from 69 at "
+"experiment 1 to 60 at experiment 2, and the other falls from 64 at experiment 3 to 53 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line falls from 69 at experiment 1 to 64 at experiment 3, and the other falls from 60 at "
+"experiment 2 to 53 at experiment 4. In each panel the two lines are nearly parallel."
+msgstr ""
+"Effect on conversion（転化率への効果）という題名の交互作用プロット。二つの図からなる。左の図では、転化率を温度の低水準から高水準に対して描いている。一本の線は実験 1 の 69"
+" から実験 2 の 60 へ下がり、もう一本は実験 3 の 64 から実験 4 の 53 へ下がる。右の図では、転化率を基質濃度に対して描いている。一本の線は実験 1 の 69 から実験 3 の "
+"64 へ下がり、もう一本は実験 2 の 60 から実験 4 の 53 へ下がる。どちらの図でも、二本の線はほぼ平行である。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: interaction effects"
+msgstr "要因計画の解析：交互作用効果"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We expect in many real systems that the effect of temperature, :math:`T`, for example, is "
+"different at other levels of substrate concentration, :math:`S`. It is quite plausible for a "
+"catalytic reactor that the temperature effect on conversion is much greater if the substrate "
+"concentration, :math:`S`, is also high, while at low values of :math:`S`, the temperature effect "
+"is smaller."
+msgstr ""
+"現実の多くのシステムでは、たとえば温度 :math:`T` の効果は、基質濃度 :math:`S` の水準が違えば異なると予想されます。触媒反応器では、基質濃度 :math:`S` "
+"も高いと転化率への温度の効果がずっと大きくなり、\\ :math:`S` の値が低いと温度の効果が小さくなる、ということは十分に考えられます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We call this result an *interaction*, when the effect of one factor is different at different "
+"levels of the other factors. Let's give a practical, everyday example: assume your hands are "
+"covered with dirt or oil. We know that if you wash your hands with cold water, it will take longer"
+" to clean them than washing with hot water. So let factor **A** be the temperature of the water; "
+"factor **A** has a significant effect on the time taken to clean your hands."
+msgstr ""
+"ある因子の効果が、ほかの因子の水準によって異なるとき、この結果を\\ **交互作用**\\ "
+"と呼びます。身近で実用的な例を挙げましょう。手が泥や油で汚れているとします。冷たい水で手を洗うと、お湯で洗うよりも、きれいにするのに時間がかかることは分かっています。そこで、水の温度を因子 "
+"**A** とします。因子 **A** は、手をきれいにするのにかかる時間に有意な効果があります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the case when washing your hands with cold water. If you use soap with cold water, it "
+"will take less time to clean your hands than if you did not use soap. It is clear that factor "
+"**B**, the categorical factor of using no soap vs some soap, will reduce the time to clean your "
+"hands."
+msgstr ""
+"冷たい水で手を洗う場合を考えます。冷たい水でも石けんを使えば、使わない場合より短い時間で手がきれいになります。因子 **B**\\ "
+"、すなわち石けんを使わないか使うかというカテゴリー因子が、手をきれいにする時間を短くすることは明らかです。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Now consider the case when washing your hands with hot water. Suppose that soap saves 20 seconds "
+"with cold water but 40 seconds with hot water. The effect of soap then depends on the temperature "
+"of the water, and we say there is an interaction between using soap and the temperature of the "
+"water. Had soap saved 20 seconds at both temperatures there would be no interaction, even though "
+"hot water with soap would still be the fastest combination. This is an example of an interaction "
+"that works to help us reach the objective faster."
+msgstr ""
+"次に、お湯で手を洗う場合を考えます。石けんを使うと、冷たい水では 20 秒、お湯では 40 "
+"秒短縮できるとします。この場合、石けんの効果は水の温度によって変わるので、石けんの使用と水の温度の間に交互作用があると言います。もし石けんによる短縮がどちらの温度でも 20 "
+"秒であれば、交互作用はありません。その場合でも、お湯と石けんの組み合わせが最も速いことに変わりはありません。これは、目的により早く到達するのに役立つ交互作用の例です。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by"
+" using hot water. So symmetry means that if soap interacts with water temperature, then we also "
+"know that water temperature interacts with soap."
+msgstr ""
+"お湯の効果は、石けんの効果を高めます。逆に言えば、石けんの効果は、お湯を使うことによって高まります。したがって、対称性により、石けんが水の温度と交互作用するなら、水の温度も石けんと交互作用することが分かります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"In summary, interaction means the effect of one factor depends on the level of the other factor. "
+"In this example, that implies the effect of soap is different, depending on if we use cold water "
+"or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by hot water, and "
+"the hot water’s effect is enhanced by soap."
+msgstr ""
+"まとめると、交互作用とは、ある因子の効果がもう一方の因子の水準に依存することです。この例では、冷たい水を使うかお湯を使うかによって、石けんの効果が異なることを意味します。また、交互作用は対称です。石けんの効果はお湯によって高まり、お湯の効果は石けんによって高まります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-example-contour-plot>` "
+"interaction effects, but still using :math:`T` and :math:`S` as the variables being changed and "
+"keeping the response variable, :math:`y`, as the conversion, shown by the contour lines."
+msgstr ""
+"ここで、\\ :ref:`別のシステムを使って <DOE-fig-interaction-example-contour-plot>`\\ 交互作用効果を説明します。変化させる変数は引き続き "
+":math:`T` と :math:`S` で、応答変数 :math:`y` も同じく転化率です。転化率は等高線で示しています。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Contour plot of a two-factor system that shows interaction"
+msgstr "交互作用を示す二因子システムの等高線図"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion-interaction`, the designed-experiments app, opens these four runs with "
+"their results."
+msgstr "実験計画アプリ :factorial:`conversion-interaction` を開くと、これら四回の実験とその結果が表示されます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The effect of temperature for this system, at each level of :math:`S`, is"
+msgstr "このシステムの温度の効果は、\\ :math:`S` の各水準で次のようになります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%` per 10 K"
+msgstr "10 K あたり :math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%` per 10 K"
+msgstr "10 K あたり :math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "which means that the temperature main effect, the average of the two, is 5% per 10 K."
+msgstr "つまり、温度の主効果は、この二つの平均で、10 K あたり 5% です。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Notice how different the temperature effect is at the low and high levels of :math:`S`. So their "
+"average, the main effect, is an incomplete description of the system. There is some other aspect "
+"to the system that we have not captured."
+msgstr ""
+":math:`S` "
+"の低水準と高水準で、温度の効果が大きく異なることに注目してください。そのため、その平均である主効果は、システムを完全には表していません。システムには、まだ捉えられていない別の側面があります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Similarly, the effect of substrate concentration, at each level of :math:`T`, is"
+msgstr "同様に、基質濃度の効果は、\\ :math:`T` の各水準で次のようになります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%` per 0.75 g/L"
+msgstr "0.75 g/L あたり :math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%` per 0.75 g/L"
+msgstr "0.75 g/L あたり :math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"which gives the substrate concentration main effect, the average of the two, as 7% per 0.75 g/L."
+msgstr "これにより、基質濃度の主効果は、この二つの平均で、0.75 g/L あたり 7% となります。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-"
+"interaction>` here, showing a higher degree of interaction."
+msgstr ""
+"このデータは、\\ :ref:`交互作用プロット <DOE-fig-interaction-plot-with-interaction>`\\ "
+"を使って視覚化することもできます。ここでは、交互作用の程度がより大きくなっています。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line rises from 77 at "
+"experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at "
+"experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line "
+"is steeper."
+msgstr ""
+"Effect on conversion（転化率への効果）という題名の交互作用プロット。二つの図からなる。左の図では、転化率を温度の低水準から高水準に対して描いている。一本の線は実験 1 の 77"
+" から実験 2 の 79 へ上がり、もう一本は実験 3 の 81 から実験 4 の 89 へ上がる。右の図では、転化率を基質濃度に対して描いている。一本の線は実験 1 の 77 から実験 3 の "
+"81 へ上がり、もう一本は実験 2 の 79 から実験 4 の 89 へ上がる。どちらの図でも二本の線は平行ではなく、二本目の線のほうが急である。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The lack of parallel lines is a clear indication of interaction. The temperature effect is "
+"stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at"
+" high levels of temperature. What is missing is an interaction term, given by the product of "
+"temperature and substrate. We represent this as  :math:`T \\times S` and call it the temperature-"
+"substrate interaction term."
+msgstr ""
+"線が平行でないことは、交互作用があることをはっきりと示しています。温度の効果は :math:`S` の高水準でより強く、転化率への :math:`S` "
+"の効果も、温度の高水準でより大きくなります。欠けているのは、温度と基質の積で与えられる交互作用項です。これを :math:`T \\times S` と表し、温度と基質の交互作用項と呼びます。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This interaction term should be zero for systems with no interaction, which implies the lines are "
+"parallel in the interaction plot. Such systems will have roughly the same effect of :math:`T` at "
+"both low and high values of :math:`S` (and in between). So then, a good way to quantify "
+"interaction is by how different the effect of one factor is at the high and low levels of the "
+"other factor in the interaction. The interaction *must* also be symmetrical: if :math:`T` "
+"interacts with :math:`S`, then :math:`S` interacts with :math:`T` by the same amount."
+msgstr ""
+"交互作用がないシステムでは、この交互作用項はゼロになるはずです。これは、交互作用プロットの線が平行になることを意味します。このようなシステムでは、\\ :math:`S` "
+"の値が低くても高くても（その中間でも）、\\ :math:`T` "
+"の効果はほぼ同じです。そこで、交互作用を定量化するよい方法は、交互作用に関わる一方の因子の効果が、もう一方の因子の高水準と低水準でどれだけ異なるかを見ることです。また、交互作用は対称で\\ "
+"**なければなりません**\\ 。\\ :math:`T` が :math:`S` と交互作用するなら、\\ :math:`S` も :math:`T` と同じ大きさで交互作用します。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can quantify the interaction of our current example in this way. For the :math:`T` interaction "
+"with :math:`S`:"
+msgstr "この方法で、いま考えている例の交互作用を定量化できます。\\ :math:`T` と :math:`S` の交互作用は次のとおりです。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at high :math:`S`: :math:`89 - 81 = +8`"
+msgstr ":math:`S` が高水準のとき、\\ :math:`T` による転化率の変化：\\ :math:`89 - 81 = +8`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at low :math:`S`: :math:`79 - 77 = +2`"
+msgstr ":math:`S` が低水準のとき、\\ :math:`T` による転化率の変化：\\ :math:`79 - 77 = +2`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+8 - (+2)]/2 = \\bf{3}`"
+msgstr "差の半分：\\ :math:`[+8 - (+2)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "For the :math:`S` interaction with :math:`T`,"
+msgstr ":math:`S` と :math:`T` の交互作用は次のとおりです。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at high :math:`T`: :math:`89 - 79 = +10`"
+msgstr ":math:`T` が高水準のとき、\\ :math:`S` による転化率の変化：\\ :math:`89 - 79 = +10`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at low :math:`T`: :math:`81 - 77 = +4`"
+msgstr ":math:`T` が低水準のとき、\\ :math:`S` による転化率の変化：\\ :math:`81 - 77 = +4`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+10 - (+4)]/2 = \\bf{3}`"
+msgstr "差の半分：\\ :math:`[+10 - (+4)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A large, positive interaction term indicates that each factor increases conversion by a greater "
+"amount when the other factor is at its high level."
+msgstr "交互作用項が大きな正の値であることは、もう一方の因子が高水準にあるとき、それぞれの因子が転化率をより大きく増加させることを示しています。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We will get an improved appreciation for interpreting main effects and the interaction effect when"
+" we consider the analysis in the form of a linear, least squares model."
+msgstr "線形の最小二乗モデルの形で解析を考えると、主効果と交互作用効果の解釈をさらによく理解できるようになります。"
