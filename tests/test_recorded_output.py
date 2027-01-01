@@ -73,6 +73,11 @@ def test_a_line_that_differs_between_two_runs_is_not_held() -> None:
     assert merge_runs(first, second)["k"]["output"] == ["fixed 1", VARIES]
 
 
+def test_a_number_that_depends_on_the_processor_is_not_held() -> None:
+    runs = [{"k": {"starts": "", "output": ["slope 1.5", f"AIC {aic}"]}} for aic in (-463.6, -463.7, -463.6)]
+    assert merge_runs(*runs)["k"]["output"] == ["slope 1.5", VARIES]
+
+
 def test_a_block_with_random_output_only_may_change_its_number_of_lines() -> None:
     assert recorded_changes([VARIES, VARIES], ["0.1 0.2 0.3"]) == []
 

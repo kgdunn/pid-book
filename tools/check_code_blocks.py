@@ -554,6 +554,10 @@ def output_mismatches(source: str, stdout: str) -> list[str]:
 # page short and still fails the check when a release of the library changes a result.
 RECORDED = ROOT / "tests" / "recorded-output"
 VARIES = "<differs from run to run>"
+# Processors round differently in the last digit. That is invisible in most results, but not in a
+# statistic of residuals that are zero apart from rounding. Recording under the arithmetic of this
+# machine and of two older processor types finds those numbers, before CI runs on another machine.
+PROCESSORS = ("", "Haswell", "Prescott")  # values of OPENBLAS_CORETYPE; "" is this machine
 # The date and time that a statsmodels summary prints, and an object's address in memory.
 VOLATILE_RE = re.compile(
     r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} \w{3} \d{4}\b|\b\d{2}:\d{2}:\d{2}\b|0x[0-9a-fA-F]+"
@@ -617,13 +621,16 @@ def recorded_output(block: Block, source: str) -> list[str] | None:
     return records.get(f"{_relative(block.path)} {block_key(source)}", {}).get("output")
 
 
-def merge_runs(first: dict, second: dict) -> dict:
-    """The output of two runs of a chapter, with the lines that differ marked as such."""
+def merge_runs(first: dict, *others: dict) -> dict:
+    """The output of several runs of a chapter, with the lines that differ marked as such."""
     merged = {}
     for key, entry in first.items():
-        a, b = entry["output"], second[key]["output"]
-        same_length = len(a) == len(b)
-        output = [x if same_length and _same_line(x, b[i]) else VARIES for i, x in enumerate(a)]
+        lines, rest = entry["output"], [other[key]["output"] for other in others]
+        same_length = all(len(run) == len(lines) for run in rest)
+        output = [
+            line if same_length and all(_same_line(line, run[i]) for run in rest) else VARIES
+            for i, line in enumerate(lines)
+        ]
         merged[key] = {"starts": entry["starts"], "output": output}
     return merged
 
@@ -893,22 +900,24 @@ def _unechoed_by_block(outcomes: list[Outcome]) -> dict:
 
 
 def _record(units: list[Unit]) -> int:
-    """Run each chapter twice, in processes of their own, and write what it prints without an echo."""
+    """Run each chapter once for every processor type, and write what it prints without an echo."""
     import subprocess
 
     RECORDED.mkdir(exist_ok=True)
     for unit in (u for u in units if u.blocks):
         with tempfile.TemporaryDirectory() as folder:
-            dumps = [Path(folder) / f"{run}.json" for run in (1, 2)]
+            dumps = [Path(folder) / f"run{processor}.json" for processor in PROCESSORS]
             runs = [
                 subprocess.Popen(  # noqa: S603 (arguments are our own)
                     [sys.executable, __file__, "--chapter", unit.name, "--in-process", "--dump", str(dump)],
                     cwd=ROOT,
+                    env=os.environ | {"OPENBLAS_CORETYPE": processor},
                     stdout=subprocess.DEVNULL,
                 )
-                for dump in dumps
+                for dump, processor in zip(dumps, PROCESSORS, strict=True)
             ]
-            if any(run.wait() for run in runs):
+            exit_codes = [run.wait() for run in runs]
+            if any(exit_codes):
                 print(f"{unit.name}: a block fails; nothing recorded. Run make check-code-chapter first.")
                 return 1
             records = merge_runs(*(json.loads(dump.read_text(encoding="utf-8")) for dump in dumps))
