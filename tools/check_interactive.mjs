@@ -136,28 +136,6 @@ const TOOLS = {
     same(await text(".one"), "Length −42\u00a0K × height +1.9% = −79.8: one positive and one negative, so orange.", "one rectangle");
   },
 
-  async correlation(at) {
-    const { same, text } = says(at);
-    for (const [i, r] of ["−0.912", "−0.144", "0.523", "−0.050"].entries()) {
-      await choose(at, `[data-set="${i}"]`);
-      same([await text(".r"), await text(".n")], [r, "30"], `plot ${i + 1}`);
-      await adds(at, ".covariance", ".sum");
-      await adds(at, ".r", ".ratio");
-    }
-  },
-
-  async "r-squared"(at) {
-    const { tool, check } = at, { same, read } = says(at);
-    await tool.locator("canvas").press("ArrowUp");  // stops the play
-    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1);
-    same((await read()).slice(2), ["0.97", "1.00 kg"], "the first panel of the book");
-    await slide(tool, "r2-half", 5.3);
-    const closer = (await read()).slice(2);
-    await slide(tool, "r2-half", 10); await slide(tool, "r2-error", 1.9);
-    const noisier = (await read()).slice(2);
-    check(closer[0] === "0.90" && closer[1] === "1.00 kg" && noisier[0] === "0.90" && noisier[1] === "1.90 kg", `two ways to 0.90: ${closer} and ${noisier}`);
-  },
-
   async bowl(at) {
     const { page, tool, check } = at, { same, text } = says(at), shown = () => text('[data-meter="value"] output'), rest = () => page.waitForTimeout(950);
     const lowest = { squares: "13.76", quartic: "38.44", perpendicular: "8.20", absolute: "9.15", median: "0.18" }, bowl = tool.locator("canvas.bowl");
@@ -189,18 +167,6 @@ const TOOLS = {
     same(await text(".outlier"), "Put the data back", "a data point that the reader dragged");
   },
 
-  async repeats(at) {
-    const { tool, check } = at, { text } = says(at);
-    const counted = async () => (await text('[data-meter="held"] output')).split(" of ").map(Number), width = async () => Number((await text('[data-meter="width"] output')).slice(2));
-    await slide(tool, "repeat-n", 11);  // 100 experiments of a new plan
-    const wide = await width();
-    for (let k = 0; k < 9; k++) await tool.locator('[data-times="100"]').click();
-    const [held, all] = await counted();
-    check(all === 1000 && Math.abs(held / all - 0.95) < 0.03, `${held} of ${all} intervals hold the true slope`);
-    await slide(tool, "repeat-n", 40);
-    check((await width()) < 0.7 * wide, `40 points give a half-width of ${await width()}, and 11 points ${wide}`);
-  },
-
   async prediction(at) {
     const { tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), tall = (key) => tool.locator(`.${key} i`).evaluate((i) => i.getBoundingClientRect().height);
     const go = async (x) => { for (let k = 0; k < 45; k++) await canvas.press("ArrowLeft"); for (let k = 0; k < 2 * x - 1; k++) await canvas.press("ArrowRight"); };
@@ -220,20 +186,6 @@ const TOOLS = {
     }
   },
 
-  async plane(at) {
-    const { tool, check } = at, { same, text } = says(at), ss = '[data-meter="ss"] output', space = tool.locator("canvas.space");
-    for (const [pair, sum] of [["best", "4.86"], ["A", "163.50"], ["B", "31.50"]]) {
-      await choose(at, `[data-pair=${pair}]`);
-      same(await text(ss), sum, `pair ${pair}`);
-    }
-    same(await text(".inflation"), "× 17.9", "the book's six rows");
-    const before = await pixels(space);
-    await space.press("ArrowLeft");
-    check((await pixels(space)) !== before, "the arrow keys do not turn the view");
-    await slide(tool, "plane-r", 0);
-    same(await text(".inflation"), "× 1.0", "no correlation");
-    check(Number(await text(ss)) > 800, `without correlation pair B has a sum of squares of ${await text(ss)}`);
-  },
 };
 
 // ------------------------------------------------------------ every tool

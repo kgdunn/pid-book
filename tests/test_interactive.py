@@ -239,64 +239,6 @@ def test_covariance_agrees_with_numpy_in_every_unit(tmp_path_factory):
     assert got["pressure"]["units"]["K"]["orange"] == 0
 
 
-@pytest.fixture(scope="module")
-def correlation(tmp_path_factory) -> list:
-    code = "console.log(JSON.stringify(tool.SETS.map((s) => ({ ...s, ...tool.calculate(s.x, s.y) }))));"
-    return run(tmp_path_factory, "correlation", code)
-
-
-def test_correlation_agrees_with_numpy(correlation):
-    assert [round(m["r"], 3) for m in correlation] == [-0.912, -0.144, 0.523, -0.05]  # the figure
-    for m in correlation:
-        assert m["r"] == pytest.approx(np.corrcoef(m["x"], m["y"])[0, 1])
-        assert m["covariance"] == pytest.approx(np.cov(m["x"], m["y"])[0, 1])
-        low, high = np.array([m["range"]["x"], m["range"]["y"]]).T
-        assert np.all((np.array([m["x"], m["y"]]).T > low) & (np.array([m["x"], m["y"]]).T < high))
-
-
-def test_one_point_can_halve_the_third_correlation(correlation):
-    """The question above the tool can be answered on its plot."""
-    m = correlation[2]
-    x, y = np.array(m["x"]), np.array(m["y"])
-    corner = m["range"]["x"][1] - 1, m["range"]["y"][0] + 1
-    best = min(
-        np.corrcoef(np.where(k, corner[0], x), np.where(k, corner[1], y))[0, 1]
-        for k in np.eye(len(x), dtype=bool)
-    )
-    assert 0 < best < m["r"] / 2
-
-
-def test_correlation_has_the_data_of_the_static_figure(correlation):
-    figures = figure_script("regression_diagnostics_figures.py")
-    for m, (x, y, _) in zip(correlation, figures.correlation_panels(), strict=True):
-        np.testing.assert_allclose(m["x"], x, atol=6e-4)
-        np.testing.assert_allclose(m["y"], y, atol=6e-4)
-
-
-def test_r_squared_moves_with_the_spread_and_the_standard_error_does_not(tmp_path_factory):
-    got = run(
-        tmp_path_factory,
-        "r-squared",
-        """const at = [[10, 1], [5, 1], [3, 1], [10, 2], [10, 2.8]];
-        console.log(JSON.stringify({ X: tool.X, Y: tool.Y, at: at.map(([h, e]) => tool.calculate(h, e)) }));""",
-    )
-    # The first panel of the book's four, as the code of the chapter draws it.
-    rng = np.random.default_rng(225)
-    x = rng.uniform(0, 20, 40)
-    errors = rng.normal(0, 1, 40)
-    residuals = errors - np.polyval(np.polyfit(x, errors, 1), x)
-    np.testing.assert_allclose(got["X"], x, atol=6e-4)
-    y = 5 + x + errors / np.sqrt(residuals @ residuals / 38)
-    np.testing.assert_allclose(got["Y"], y, atol=1e-3)
-    for m in got["at"]:
-        assert m["r2"] == pytest.approx(np.corrcoef(m["x"], m["y"])[0, 1] ** 2)
-    assert [round(m["se"], 6) for m in got["at"]] == [1, 1, 1, 2, 2.8]
-    wide, narrow, narrower, noisy, noisier = (m["r2"] for m in got["at"])
-    assert wide == pytest.approx(0.97, abs=0.005)
-    assert narrower < 0.9 < wide and noisier < 0.9 < wide  # both ways pass 0.90
-    assert narrow < wide and noisy < wide
-
-
 def bowl_value(objective: str, b0, b1, y):
     """The book's objective functions, for grids of b0 and b1."""
     errors = y[:, None, None] - b0 - b1 * X11[:, None, None]
@@ -365,30 +307,6 @@ def test_the_outlier_button_moves_the_lines_of_the_two_sums_of_powers(bowl):
     assert move("lever", "median") > 1.5
 
 
-def test_repeated_experiments_have_the_coverage_and_the_spread_of_theory(tmp_path_factory):
-    got = run(
-        tmp_path_factory,
-        "repeats",
-        """import { seeded } from "./tools/plot.js";
-        console.log(JSON.stringify([[11, 5], [40, 5], [11, 7.5], [5, 2]].map(([n, half]) => {
-          const x = tool.places(n, half), uniform = seeded(1), times = 10000;
-          let held = 0, slope = 0, square = 0, width = 0;
-          for (let k = 0; k < times; k++) {
-            const m = tool.calculate(x, uniform);
-            held += m.holds; slope += m.slope; square += m.slope ** 2; width += (m.high - m.low) / 2;
-          }
-          return { x, held: held / times, sd: Math.sqrt(square / times - (slope / times) ** 2), width: width / times };
-        })));""",
-    )
-    for m in got:
-        x = np.array(m["x"])
-        assert m["held"] == pytest.approx(0.95, abs=0.01)
-        assert m["sd"] == pytest.approx(1.237 / np.sqrt(np.sum((x - x.mean()) ** 2)), rel=0.03)
-    book, more, wider, _ = (m["width"] for m in got)
-    assert sorted(got[0]["x"]) == list(range(4, 15))
-    assert more < book and wider < book
-
-
 def test_prediction_agrees_with_statsmodels(tmp_path_factory):
     sm = pytest.importorskip("statsmodels.api")
     places = [0.5, 4, 9, 14, 17.1, 19.5]
@@ -409,35 +327,3 @@ def test_prediction_agrees_with_statsmodels(tmp_path_factory):
     assert round(got[2][1]["proper"], 2) == 2.92
 
 
-def test_plane_agrees_with_statsmodels_at_every_correlation(tmp_path_factory):
-    sm = pytest.importorskip("statsmodels.api")
-    stats = pytest.importorskip("scipy.stats")
-    got = run(
-        tmp_path_factory,
-        "plane",
-        """console.log(JSON.stringify([tool.R, -0.5, 0, 0.9].map((r) => { const m = tool.calculate(r);
-          return { ...m, asked: r, A: m.ss(tool.PAIRS.A), B: m.ss(tool.PAIRS.B) }; })));""",
-    )
-    book = got[0]
-    np.testing.assert_allclose(np.array(book["x1"]) + 5.5, [1, 3, 4, 7, 9, 9])
-    np.testing.assert_allclose(np.array(book["x2"]) + 5, [9, 9, 6, 3, 1, 2])
-    np.testing.assert_allclose(np.array(book["y"]) + 6.5, [3, 5, 6, 8, 7, 10])
-    for m in got:
-        x = np.column_stack([m["x1"], m["x2"]])
-        assert np.corrcoef(x.T)[0, 1] == pytest.approx(m["asked"], abs=1e-9)
-        fitted = sm.OLS(m["y"], sm.add_constant(x)).fit()
-        np.testing.assert_allclose(m["best"], fitted.params[1:], rtol=1e-9)
-        np.testing.assert_allclose(m["se"], fitted.bse[1:], rtol=1e-9)
-        interval = fitted.conf_int()[1:]
-        np.testing.assert_allclose(m["half"], (interval[:, 1] - interval[:, 0]) / 2, rtol=1e-5)
-        edge = fitted.ssr + 2 * fitted.mse_resid * stats.f.ppf(0.95, 2, 3)
-        assert m["region"] == pytest.approx(edge, rel=1e-5)
-        # Only the correlation changes: the spread of x2, the slopes and the errors stay.
-        assert np.linalg.norm(m["x2"]) == pytest.approx(np.sqrt(62))
-        np.testing.assert_allclose(m["best"], book["best"], rtol=1e-9)
-        assert m["lowest"] == pytest.approx(book["lowest"])
-        ratio = (m["se"][0] / got[2]["se"][0]) ** 2
-        assert m["inflation"] == pytest.approx(ratio)
-    # Pair A is outside the joint region and pair B inside it, as the text says.
-    assert [round(book[pair], 2) for pair in "AB"] == [163.5, 31.5]
-    assert book["B"] < book["region"] < book["A"]

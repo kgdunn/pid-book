@@ -243,16 +243,6 @@ that of either coefficient. To estimate the two coefficients separately, use obs
 variables do not move together, for example from a :ref:`designed experiment
 <SECTION-design-analysis-experiments>`.
 
-.. interactive:: plane
-	:ask: Pair A is inside both separate intervals, and pair B is outside both. Which plane fits the data better?
-
-	.. figure:: ../figures/least-squares/correlated-predictors.png
-		:width: 800px
-		:align: center
-		:alt: Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: the six points in three dimensions, whose shadow on the floor is almost a line, with the best plane and plane B, which has a very different tilt and passes close to the points too; below it, the joint region, a long narrow ellipse that holds both planes. Right column, for a correlation of 0: the shadow of the points is spread over the floor, and plane B passes far from several points; below it, the joint region, a small circle that holds only the best plane.
-
-		When :math:`x_1` and :math:`x_2` move together, the points lie almost on a line, and a plane that is tilted about that line still passes close to them: the joint region is long. When they do not, the points hold the plane in place, and the region is small.
-
 
 Interpretation of the model coefficients
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
