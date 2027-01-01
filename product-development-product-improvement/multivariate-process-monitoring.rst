@@ -134,15 +134,14 @@ below. Hydrophobic particles (the valuable mineral) attach to the rising
 bubbles and concentrate in the froth at the surface; hydrophilic particles
 (the gangue) stay in the pulp and leave through the tailings stream. The product is the
 froth that overflows. The data come from a zinc-lead flotation cell, where five process
-tags are recorded about every 30 seconds:
+tags are recorded about every 30 seconds. The data set gives their names but not their units:
 
-* ``Feed rate`` -- slurry feed into the cell (tonnes per hour),
-* ``Upstream pH`` -- pH of the upstream conditioner where collector dosing
-  happens,
-* ``CuSO4 added`` -- copper sulphate dose, an activator used to make the
-  target mineral more responsive to the collector,
-* ``Pulp level`` -- froth-pulp interface depth inside the cell,
-* ``Air flow rate`` -- aeration rate into the bottom of the cell.
+* ``Feed rate``: the slurry feed into the cell,
+* ``Upstream pH``: the pH at a point before the cell,
+* ``CuSO4 added``: the copper sulphate dose, an activator used to make the zinc
+  mineral more responsive to the collector,
+* ``Pulp level``: the level of the pulp, where the froth begins,
+* ``Air flow rate``: the aeration of the cell.
 
 The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours
 (the evening of 15 December 2004 and most of 16 December), with one gap of 28
@@ -190,9 +189,8 @@ This gives 1000 raw phase-1 observations and 1443 raw phase-2 observations.
 Univariate Shewhart chart on the pulp level
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For the univariate side of the comparison we pick the ``Pulp level`` tag --
-the froth-pulp interface depth inside the cell, which is the variable an
-operator most directly tunes to control the residence time and recovery.
+For the univariate side of the comparison we pick the ``Pulp level`` tag. An operator
+adjusts this level to control the residence time and the recovery.
 Before fixing a subgroup size we look at how autocorrelated the raw
 30-second observations are; Shewhart limits assume the underlying noise is
 independent between samples, and an inflated false-alarm rate from

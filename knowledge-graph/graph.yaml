@@ -1242,20 +1242,20 @@ nodes:
 - id: budget_rule
   name: Spend 25% first
   type: Guideline
-  definition: Spend no more than 20% to 25% of time and budget on the first group of experiments.
+  definition: As a rough rule, spend only about 25% of time and budget on the first group of experiments.
   aliases: []
   book_label: DOE-general-approach
   evidence: design-analysis-experiments/general-approach-for-experimentation.rst:22
-  quote: do not spend more than 20% to 25% of your time and budget on your first group of experiments.
+  quote: spend only about 25% of your time and budget on your first group of experiments.
 - id: after_the_experiment
-  name: The best time to run an experiment
+  name: The best time to plan an experiment
   type: Guideline
-  definition: 'The best time to run an experiment is after the experiment: you always learn what you wish you had
+  definition: 'The best time to plan an experiment is after you have done it: you always learn what you wish you had
     done.'
   aliases: []
   book_label: DOE-general-approach
   evidence: design-analysis-experiments/general-approach-for-experimentation.rst:17
-  quote: The best time to run an experiment is after the experiment.
+  quote: The best time to plan an experiment is after you've done it
 - id: first_run_center
   name: Run the center point first
   type: Guideline
