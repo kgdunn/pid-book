@@ -1,0 +1,304 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Example: design and analysis of a three-factor experiment"
+msgstr "示例：三因子实验的设计与分析"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"This example should be done by yourself. It is based on Question 19 in the exercises for Chapter 5"
+" in Box, Hunter and Hunter (2nd edition)."
+msgstr "本例应由您自己完成。它取自 Box、Hunter 和 Hunter（第 2 版）第 5 章习题中的第 19 题。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The data are from a plastics molding factory that must treat its waste before discharge. The "
+":math:`y`-variable represents the average amount of pollutant discharged (lb per day), while the "
+"three factors that were varied were"
+msgstr "数据来自一家塑料成型工厂，该厂的废水在排放前必须经过处理。变量 :math:`y` 表示污染物的平均排放量（lb/day，磅/天），所改变的三个因子是："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`C` = the chemical compound added (choose either chemical P or chemical Q)"
+msgstr ":math:`C` = 所加入的化学品（选择化学品 P 或化学品 Q）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T` = the treatment temperature (72 °F or 100 °F)"
+msgstr ":math:`T` = 处理温度（72 °F 或 100 °F）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` = the stirring speed (200 rpm or 400 rpm)"
+msgstr ":math:`S` = 搅拌速度（200 rpm 或 400 rpm）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` = the amount of pollutant discharged (lb per day)"
+msgstr ":math:`y` = 污染物排放量（lb/day）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Order"
+msgstr "顺序"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` [rpm]"
+msgstr ":math:`S` [rpm]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` [lb/day]"
+msgstr ":math:`y` [lb/day]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice P"
+msgstr "选择 P"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice Q"
+msgstr "选择 Q"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens "
+"these eight runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`pollutant` 核对答案，它会打开这八次实验及其结果。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Draw a geometric figure that illustrates the data from this experiment."
+msgstr "画一个几何图形，表示这个实验的数据。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the main effect for each factor by hand."
+msgstr "手工计算每个因子的主效应。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **C effect**, there are four estimates of :math:`C`:"
+msgstr "对于 **C 效应**\\ ，\\ :math:`C` 有四个估计值："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **T effect**, there are four estimates of :math:`T`:"
+msgstr "对于 **T 效应**\\ ，\\ :math:`T` 有四个估计值："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **S effect**, there are four estimates of :math:`S`:"
+msgstr "对于 **S 效应**\\ ，\\ :math:`S` 有四个估计值："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as "
+"the half difference, high minus low."
+msgstr "手工计算 3 个二因子交互作用（2fi，即 *two-factor interaction*\\ ）。回想一下，交互作用定义为差值的一半，差值是高水平减去低水平。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are "
+"calculated as the half difference, high minus low. Consider the change in :math:`C` when"
+msgstr "对于 **CT 交互作用**\\ ，\\ :math:`CT` 有两个估计值。回想一下，交互作用按差值的一半计算，差值是高水平减去低水平。考虑在下列情况下 :math:`C` 的变化："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`T_\\text{high}`\\ （\\ :math:`S` 为高水平）= :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` high) = :math:`3 - 4 = -1`"
+msgstr ":math:`T_\\text{low}`\\ （\\ :math:`S` 为高水平）= :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (-1)]/2 = 0`. Similarly,"
+msgstr "由此得到第一个估计值 :math:`[(-1) - (-1)]/2 = 0`\\ 。同样，"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` low) = :math:`33 - 6 = +27`"
+msgstr ":math:`T_\\text{high}`\\ （\\ :math:`S` 为低水平）= :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`T_\\text{low}`\\ （\\ :math:`S` 为低水平）= :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(+27) - (+25)]/2 = +1`."
+msgstr "得到第二个估计值 :math:`[(+27) - (+25)]/2 = +1`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CT** interaction  is therefore :math:`(0 + 1)/2 = \\mathbf{0.5}`. You can "
+"interchange :math:`C` and :math:`T` and still get the same result."
+msgstr "因此，平均的 **CT** 交互作用为 :math:`(0 + 1)/2 = \\mathbf{0.5}`\\ 。把 :math:`C` 和 :math:`T` 互换，仍会得到相同的结果。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CS interaction**, there are two estimates of :math:`CS`.  Consider the change in "
+":math:`C` when"
+msgstr "对于 **CS 交互作用**\\ ，\\ :math:`CS` 有两个估计值。考虑在下列情况下 :math:`C` 的变化："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`S_\\text{high}`\\ （\\ :math:`T` 为高水平）= :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` high) = :math:`33 - 6 = +27`"
+msgstr ":math:`S_\\text{low}`\\ （\\ :math:`T` 为高水平）= :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (+27)]/2 = -14`. Similarly,"
+msgstr "由此得到第一个估计值 :math:`[(-1) - (+27)]/2 = -14`\\ 。同样，"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` low) = :math:`3 - 4 = -1`"
+msgstr ":math:`S_\\text{high}`\\ （\\ :math:`T` 为低水平）= :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`S_\\text{low}`\\ （\\ :math:`T` 为低水平）= :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(-1) - (+25)]/2 = -13`."
+msgstr "得到第二个估计值 :math:`[(-1) - (+25)]/2 = -13`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CS** interaction is therefore :math:`(-13 - 14)/2 = \\mathbf{-13.5}`. You can "
+"interchange :math:`C` and :math:`S` and still get the same result."
+msgstr ""
+"因此，平均的 **CS** 交互作用为 :math:`(-13 - 14)/2 = \\mathbf{-13.5}`\\ 。把 :math:`C` 和 :math:`S` "
+"互换，仍会得到相同的结果。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **ST interaction**, there are two estimates of :math:`ST`: :math:`(-1 + 0)/2 = "
+"\\mathbf{-0.5}`. Calculate in the same way as above."
+msgstr "对于 **ST 交互作用**\\ ，\\ :math:`ST` 有两个估计值：\\ :math:`(-1 + 0)/2 = \\mathbf{-0.5}`\\ 。计算方法与上面相同。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the single three-factor interaction (3fi)."
+msgstr "计算唯一的三因子交互作用（3fi，即 *three-factor interaction*\\ ）。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"There is only a single estimate of :math:`CTS`. The :math:`CT` effect at high :math:`S` is 0, and "
+"the :math:`CT` effect at low :math:`S` is :math:`+1`. The :math:`CTS` interaction is then "
+":math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`."
+msgstr ""
+":math:`CTS` 只有一个估计值。\\ :math:`S` 为高水平时，\\ :math:`CT` 效应为 0；\\ :math:`S` 为低水平时，\\ :math:`CT` 效应为 "
+":math:`+1`\\ 。因此，\\ :math:`CTS` 交互作用为 :math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can also calculate this by considering the :math:`CS` effect at the two levels of :math:`T`, "
+"or by considering the :math:`ST` effect at the two levels of :math:`C`. All three approaches give "
+"the same result."
+msgstr "也可以考虑 :math:`T` 的两个水平下的 :math:`CS` 效应，或者考虑 :math:`C` 的两个水平下的 :math:`ST` 效应来计算。这三种方法得到的结果相同。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Compute the main effects and interactions using matrix algebra and a least squares model."
+msgstr "用矩阵代数和最小二乘模型计算主效应和交互作用。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Use computer software to build the following model and verify that:"
+msgstr "用计算机软件建立下面的模型，并验证："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Notice that each least-squares coefficient is exactly half the corresponding by-hand effect above:"
+" the :math:`C` effect of :math:`12.5` appears as :math:`b_C = 6.25`, and the :math:`CS` effect of "
+":math:`-13.5` appears as :math:`b_{CS} = -6.75`. The reason is that the coefficient measures the "
+"change over *half* the range of the coded factor, from :math:`0` to :math:`+1`, whereas the effect"
+" measures the change over the *full* range, from :math:`-1` to :math:`+1`. This convention is "
+"discussed in the note below."
+msgstr ""
+"请注意，每个最小二乘系数都恰好是上面手工计算的相应效应的一半：\\ :math:`C` 效应 :math:`12.5` 对应 :math:`b_C = 6.25`\\ ，\\ :math:`CS`"
+" 效应 :math:`-13.5` 对应 :math:`b_{CS} = -6.75`\\ 。原因在于，系数衡量的是编码因子在\\ **一半**\\ 范围内（从 :math:`0` 到 "
+":math:`+1`\\ ）的变化，而效应衡量的是在\\ **整个**\\ 范围内（从 :math:`-1` 到 :math:`+1`\\ ）的变化。这一约定将在下面的说明中讨论。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Learning notes:"
+msgstr "学习要点："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) "
+"or (chemical P = :math:`+1`, chemical Q = :math:`-1`). Swapping the coding reverses the sign of "
+"the :math:`x_C` coefficient and of every interaction that contains :math:`C`; the conclusion about"
+" the two chemicals is the same, regardless of the coding."
+msgstr ""
+"化学品既可以编码为（化学品 P = :math:`-1`\\ ，化学品 Q = :math:`+1`\\ ），也可以编码为（化学品 P = :math:`+1`\\ ，化学品 Q = "
+":math:`-1`\\ ）。对调编码会使 :math:`x_C` 的系数以及每个含有 :math:`C` 的交互作用的符号反转；无论采用哪种编码，关于这两种化学品的结论都相同。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the "
+"factors are varied independently, each effect is estimated separately from the others. The effects"
+" cannot all be interpreted separately here, because the chemical compound and the stirring speed "
+"interact strongly: the discharge is high (30 and 33) only for chemical Q at 200 rpm, and at 400 "
+"rpm the choice of chemical makes almost no difference. This is the **chemical** :math:`\\times` "
+"**speed** interaction. You can see this last interpretation by writing out the full model matrix "
+":math:`\\mathbf{X}` and comparing the bold column, associated with the :math:`b_\\text{CS}` term, "
+"with the :math:`y` column."
+msgstr ""
+"仅仅把原始数据列成表格，就能对结果做出一些解释。为什么？因为各因子是相互独立地改变的，所以每个效应都与其他效应分开估计。但在这里，并不是所有效应都能单独解释，因为化学品与搅拌速度之间有很强的交互作用：只有在"
+" 200 rpm 下使用化学品 Q 时，排放量才高（30 和 33），而在 400 rpm 下，选用哪种化学品几乎没有差别。这就是\\ **化学品** :math:`\\times` "
+"**速度**\\ 交互作用。写出完整的模型矩阵 :math:`\\mathbf{X}`\\ ，把与 :math:`b_\\text{CS}` 项对应的粗体列同 :math:`y` "
+"列进行比较，就能看出最后这一解释。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "A note about magnitude of effects"
+msgstr "关于效应大小的说明"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The least squares coefficients in this text quantify an effect as the change in response over "
+"*half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 "
+"K and the upper level is 425 K, then a coefficient of ``\"-5\"`` represents a reduction in "
+":math:`y` of 5 units for every increase of 25 K in :math:`x`. The effects calculated by hand "
+"earlier in this section are twice the coefficients: the change from the lower level to the upper "
+"level."
+msgstr ""
+"本书中的最小二乘系数，把效应量化为因子在\\ **一半范围**\\ 内变化时响应的变化。例如，如果中心点为 400 K，低水平为 375 K，高水平为 425 K，那么系数 ``\"-5\"`` "
+"表示 :math:`x` 每增加 25 K，\\ :math:`y` 就减少 5 个单位。本节前面手工计算的效应是系数的两倍，即从低水平到高水平的变化。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"We use this representation because it corresponds with the results calculated from least-squares "
+"software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as "
+":math:`\\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can "
+"calculate these coefficients as :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`."
+msgstr ""
+"我们采用这种表示方式，是因为它与最小二乘软件的计算结果一致。把由 :math:`-1` 和 :math:`+1` 组成的矩阵作为 :math:`\\mathbf{X}`\\ ，连同相应的响应向量 "
+":math:`y` 一起输入软件，就可以按 :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` 计算出这些系数。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Box, Hunter and Hunter, like the hand calculations in this section, report effects that are double"
+" the coefficients. This is because they consider the effect to be the change from the lower level "
+"to the upper level (double the distance). The advantage of their representation is that binary "
+"factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas a coefficient is"
+" a little harder to describe (simply double it!)."
+msgstr ""
+"与本节中的手工计算一样，Box、Hunter 和 Hunter 给出的效应是系数的两倍。这是因为他们把效应看作从低水平到高水平的变化（距离加倍）。他们的表示方式的优点是，二值因子（催化剂 A 或 "
+"B；搅拌器开或关）容易解释，而系数描述起来则稍微困难一些（只需把它乘以二！）。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The advantage of working with coefficients, though, is that they are what a least squares fit "
+"returns, together with their standard errors, also in the case of duplicate runs and experiments "
+"with center points. Software written for designed experiments often reports the effect, twice the "
+"coefficient, as well; ``analyze_experiment`` in ``process_improve`` does."
+msgstr ""
+"不过，使用系数的优点是，最小二乘拟合直接给出系数及其标准误，在有重复实验以及含中心点的实验中也是如此。为设计实验编写的软件往往也会给出效应，即系数的两倍；\\ "
+"``process_improve`` 中的 ``analyze_experiment`` 就是这样。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Remember: the coefficients are half the effects reported in Box, Hunter and Hunter, and in some "
+"other textbooks; their standard errors are also half. The conclusions drawn will always be the "
+"same, as long as one is consistent."
+msgstr "请记住：系数是 Box、Hunter 和 Hunter 以及其他一些教科书中所给效应的一半；它们的标准误也是一半。只要前后一致，得出的结论总是相同的。"

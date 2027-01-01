@@ -1,0 +1,323 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Example: design and analysis of a three-factor experiment"
+msgstr "例：三因子実験の計画と解析"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"This example should be done by yourself. It is based on Question 19 in the exercises for Chapter 5"
+" in Box, Hunter and Hunter (2nd edition)."
+msgstr "この例は、ご自身で解いてみてください。Box、Hunter、Hunter の著書（第 2 版）の第 5 章にある演習問題 19 に基づいています。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The data are from a plastics molding factory that must treat its waste before discharge. The "
+":math:`y`-variable represents the average amount of pollutant discharged (lb per day), while the "
+"three factors that were varied were"
+msgstr ""
+"データは、排水を放流する前に処理しなければならないプラスチック成形工場のものです。変数 :math:`y` "
+"は汚染物質の平均排出量（lb/day、一日あたりのポンド数）を表し、変化させた三つの因子は次のとおりです。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`C` = the chemical compound added (choose either chemical P or chemical Q)"
+msgstr ":math:`C` = 加える化学薬品（薬品 P または薬品 Q を選択）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T` = the treatment temperature (72 °F or 100 °F)"
+msgstr ":math:`T` = 処理温度（72 °F または 100 °F）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` = the stirring speed (200 rpm or 400 rpm)"
+msgstr ":math:`S` = 撹拌速度（200 rpm または 400 rpm）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` = the amount of pollutant discharged (lb per day)"
+msgstr ":math:`y` = 汚染物質の排出量（lb/day）"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Order"
+msgstr "順序"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S` [rpm]"
+msgstr ":math:`S` [rpm]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`y` [lb/day]"
+msgstr ":math:`y` [lb/day]"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice P"
+msgstr "P を選択"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Choice Q"
+msgstr "Q を選択"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can check your answers with :factorial:`pollutant`, the designed-experiments app, which opens "
+"these eight runs with their results."
+msgstr "答えは、実験計画アプリ :factorial:`pollutant` で確認できます。アプリを開くと、これら八回の実験とその結果が表示されます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Draw a geometric figure that illustrates the data from this experiment."
+msgstr "この実験のデータを表す幾何学的な図を描いてください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the main effect for each factor by hand."
+msgstr "各因子の主効果を手計算で求めてください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **C effect**, there are four estimates of :math:`C`:"
+msgstr "**C の効果**\\ については、\\ :math:`C` の推定値が四つあります。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **T effect**, there are four estimates of :math:`T`:"
+msgstr "**T の効果**\\ については、\\ :math:`T` の推定値が四つあります。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "For the **S effect**, there are four estimates of :math:`S`:"
+msgstr "**S の効果**\\ については、\\ :math:`S` の推定値が四つあります。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Calculate the 3 two-factor interactions (2fi) by hand, recalling that interactions are defined as "
+"the half difference, high minus low."
+msgstr ""
+"3 つの二因子交互作用（2fi、\\ *two-factor interaction*\\ "
+"）を手計算で求めてください。交互作用は、高水準から低水準を引いた差の半分と定義されることを思い出してください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CT interaction**, there are two estimates of :math:`CT`. Recall that interactions are "
+"calculated as the half difference, high minus low. Consider the change in :math:`C` when"
+msgstr ""
+"**CT 交互作用**\\ については、\\ :math:`CT` "
+"の推定値が二つあります。交互作用は、高水準から低水準を引いた差の半分として計算することを思い出してください。次のそれぞれの場合について、\\ :math:`C` を変えたときの変化を考えます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`T_\\text{high}`\\ （\\ :math:`S` は高水準）= :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` high) = :math:`3 - 4 = -1`"
+msgstr ":math:`T_\\text{low}`\\ （\\ :math:`S` は高水準）= :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (-1)]/2 = 0`. Similarly,"
+msgstr "これにより、第一の推定値 :math:`[(-1) - (-1)]/2 = 0` が得られます。同様に、"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{high}` (at :math:`S` low) = :math:`33 - 6 = +27`"
+msgstr ":math:`T_\\text{high}`\\ （\\ :math:`S` は低水準）= :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`T_\\text{low}` (at :math:`S` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`T_\\text{low}`\\ （\\ :math:`S` は低水準）= :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(+27) - (+25)]/2 = +1`."
+msgstr "から、第二の推定値 :math:`[(+27) - (+25)]/2 = +1` が得られます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CT** interaction  is therefore :math:`(0 + 1)/2 = \\mathbf{0.5}`. You can "
+"interchange :math:`C` and :math:`T` and still get the same result."
+msgstr ""
+"したがって、\\ **CT** 交互作用の平均は :math:`(0 + 1)/2 = \\mathbf{0.5}` です。\\ :math:`C` と :math:`T` "
+"を入れ替えても、同じ結果が得られます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **CS interaction**, there are two estimates of :math:`CS`.  Consider the change in "
+":math:`C` when"
+msgstr "**CS 交互作用**\\ については、\\ :math:`CS` の推定値が二つあります。次のそれぞれの場合について、\\ :math:`C` を変えたときの変化を考えます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` high) = :math:`4 - 5 = -1`"
+msgstr ":math:`S_\\text{high}`\\ （\\ :math:`T` は高水準）= :math:`4 - 5 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` high) = :math:`33 - 6 = +27`"
+msgstr ":math:`S_\\text{low}`\\ （\\ :math:`T` は高水準）= :math:`33 - 6 = +27`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "This gives a first estimate of :math:`[(-1) - (+27)]/2 = -14`. Similarly,"
+msgstr "これにより、第一の推定値 :math:`[(-1) - (+27)]/2 = -14` が得られます。同様に、"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{high}` (at :math:`T` low) = :math:`3 - 4 = -1`"
+msgstr ":math:`S_\\text{high}`\\ （\\ :math:`T` は低水準）= :math:`3 - 4 = -1`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ":math:`S_\\text{low}` (at :math:`T` low) = :math:`30 - 5 = +25`"
+msgstr ":math:`S_\\text{low}`\\ （\\ :math:`T` は低水準）= :math:`30 - 5 = +25`"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "gives a second estimate of :math:`[(-1) - (+25)]/2 = -13`."
+msgstr "から、第二の推定値 :math:`[(-1) - (+25)]/2 = -13` が得られます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The average **CS** interaction is therefore :math:`(-13 - 14)/2 = \\mathbf{-13.5}`. You can "
+"interchange :math:`C` and :math:`S` and still get the same result."
+msgstr ""
+"したがって、\\ **CS** 交互作用の平均は :math:`(-13 - 14)/2 = \\mathbf{-13.5}` です。\\ :math:`C` と :math:`S` "
+"を入れ替えても、同じ結果が得られます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"For the **ST interaction**, there are two estimates of :math:`ST`: :math:`(-1 + 0)/2 = "
+"\\mathbf{-0.5}`. Calculate in the same way as above."
+msgstr ""
+"**ST 交互作用**\\ については、\\ :math:`ST` の推定値が二つあり、\\ :math:`(-1 + 0)/2 = \\mathbf{-0.5}` "
+"となります。上と同じ方法で計算します。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Calculate the single three-factor interaction (3fi)."
+msgstr "ただ一つの三因子交互作用（3fi、\\ *three-factor interaction*\\ ）を求めてください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"There is only a single estimate of :math:`CTS`. The :math:`CT` effect at high :math:`S` is 0, and "
+"the :math:`CT` effect at low :math:`S` is :math:`+1`. The :math:`CTS` interaction is then "
+":math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`."
+msgstr ""
+":math:`CTS` の推定値は一つしかありません。\\ :math:`S` が高水準のときの :math:`CT` の効果は 0 で、\\ :math:`S` が低水準のときの "
+":math:`CT` の効果は :math:`+1` です。したがって、\\ :math:`CTS` 交互作用は :math:`[(0) - (+1)] / 2 = \\mathbf{-0.5}`"
+" です。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"You can also calculate this by considering the :math:`CS` effect at the two levels of :math:`T`, "
+"or by considering the :math:`ST` effect at the two levels of :math:`C`. All three approaches give "
+"the same result."
+msgstr ""
+":math:`T` の二つの水準での :math:`CS` の効果、あるいは :math:`C` の二つの水準での :math:`ST` "
+"の効果を考えて計算することもできます。三つの方法はどれも同じ結果になります。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Compute the main effects and interactions using matrix algebra and a least squares model."
+msgstr "行列代数と最小二乗モデルを使って、主効果と交互作用を計算してください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Use computer software to build the following model and verify that:"
+msgstr "コンピュータソフトウェアを使って次のモデルを作り、以下を確かめてください。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Notice that each least-squares coefficient is exactly half the corresponding by-hand effect above:"
+" the :math:`C` effect of :math:`12.5` appears as :math:`b_C = 6.25`, and the :math:`CS` effect of "
+":math:`-13.5` appears as :math:`b_{CS} = -6.75`. The reason is that the coefficient measures the "
+"change over *half* the range of the coded factor, from :math:`0` to :math:`+1`, whereas the effect"
+" measures the change over the *full* range, from :math:`-1` to :math:`+1`. This convention is "
+"discussed in the note below."
+msgstr ""
+"最小二乗の係数はどれも、上で手計算した対応する効果のちょうど半分であることに注意してください。\\ :math:`C` の効果 :math:`12.5` は :math:`b_C = 6.25` "
+"として、\\ :math:`CS` の効果 :math:`-13.5` は :math:`b_{CS} = -6.75` として現れています。その理由は、係数がコード化した因子の範囲の\\ "
+"**半分**\\ （\\ :math:`0` から :math:`+1` まで）での変化を表すのに対し、効果は範囲の\\ **全体**\\ （\\ :math:`-1` から :math:`+1`"
+" まで）での変化を表すからです。この慣例については、下の注記で説明します。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "Learning notes:"
+msgstr "学習のポイント："
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The chemical compound could be coded either as (chemical P = :math:`-1`, chemical Q = :math:`+1`) "
+"or (chemical P = :math:`+1`, chemical Q = :math:`-1`). Swapping the coding reverses the sign of "
+"the :math:`x_C` coefficient and of every interaction that contains :math:`C`; the conclusion about"
+" the two chemicals is the same, regardless of the coding."
+msgstr ""
+"化学薬品は、（薬品 P = :math:`-1`\\ 、薬品 Q = :math:`+1`\\ ）とも（薬品 P = :math:`+1`\\ 、薬品 Q = :math:`-1`\\ "
+"）ともコード化できます。コード化を入れ替えると、\\ :math:`x_C` の係数と、\\ :math:`C` "
+"を含むすべての交互作用の符号が逆になります。二つの薬品についての結論は、どちらのコード化でも同じです。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Just the tabulation of the raw data gives us some interpretation of the results. Why?  Since the "
+"factors are varied independently, each effect is estimated separately from the others. The effects"
+" cannot all be interpreted separately here, because the chemical compound and the stirring speed "
+"interact strongly: the discharge is high (30 and 33) only for chemical Q at 200 rpm, and at 400 "
+"rpm the choice of chemical makes almost no difference. This is the **chemical** :math:`\\times` "
+"**speed** interaction. You can see this last interpretation by writing out the full model matrix "
+":math:`\\mathbf{X}` and comparing the bold column, associated with the :math:`b_\\text{CS}` term, "
+"with the :math:`y` column."
+msgstr ""
+"生データを表にするだけでも、結果をある程度解釈できます。なぜでしょうか。各因子を独立に変えているので、それぞれの効果がほかの効果とは別に推定されるからです。ただし、ここではすべての効果を別々に解釈することはできません。化学薬品と撹拌速度の間に強い交互作用があるからです。排出量が多い（30"
+" と 33）のは 200 rpm で薬品 Q を使ったときだけで、400 rpm ではどちらの薬品を選んでもほとんど差がありません。これが\\ **薬品** :math:`\\times` "
+"**速度**\\ の交互作用です。この最後の解釈は、完全なモデル行列 :math:`\\mathbf{X}` を書き出し、\\ :math:`b_\\text{CS}` の項に対応する太字の列を "
+":math:`y` の列と比べると分かります。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid "A note about magnitude of effects"
+msgstr "効果の大きさについての注記"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The least squares coefficients in this text quantify an effect as the change in response over "
+"*half the range* of the factor. For example, if the center point is 400 K, the lower level is 375 "
+"K and the upper level is 425 K, then a coefficient of ``\"-5\"`` represents a reduction in "
+":math:`y` of 5 units for every increase of 25 K in :math:`x`. The effects calculated by hand "
+"earlier in this section are twice the coefficients: the change from the lower level to the upper "
+"level."
+msgstr ""
+"本書の最小二乗の係数は、因子を\\ **範囲の半分**\\ だけ変えたときの応答の変化として効果を表します。たとえば、中心点が 400 K、低水準が 375 K、高水準が 425 K の場合、係数"
+" ``\"-5\"`` は、\\ :math:`x` が 25 K 増えるごとに :math:`y` が 5 "
+"単位減ることを表します。この節の前半で手計算した効果は係数の二倍で、低水準から高水準までの変化です。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"We use this representation because it corresponds with the results calculated from least-squares "
+"software. Putting the matrix of :math:`-1` and :math:`+1` entries into the software as "
+":math:`\\mathbf{X}`, along with the corresponding vector of responses, :math:`y`, you can "
+"calculate these coefficients as :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`."
+msgstr ""
+"この表し方を使うのは、最小二乗のソフトウェアで計算した結果と一致するからです。\\ :math:`-1` と :math:`+1` からなる行列を :math:`\\mathbf{X}` "
+"として、対応する応答のベクトル :math:`y` とともにソフトウェアに入力すると、これらの係数を :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` として計算できます。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Box, Hunter and Hunter, like the hand calculations in this section, report effects that are double"
+" the coefficients. This is because they consider the effect to be the change from the lower level "
+"to the upper level (double the distance). The advantage of their representation is that binary "
+"factors (catalyst A or B; agitator on or off) can be readily interpreted, whereas a coefficient is"
+" a little harder to describe (simply double it!)."
+msgstr ""
+"Box、Hunter、Hunter "
+"は、この節の手計算と同じように、係数の二倍にあたる効果を報告しています。効果を、低水準から高水準までの変化（二倍の距離）と考えるからです。この表し方の利点は、二値の因子（触媒 A か B "
+"か、撹拌機のオンかオフか）を容易に解釈できることです。一方、係数は説明が少し難しくなります（単に二倍すればよいのですが）。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"The advantage of working with coefficients, though, is that they are what a least squares fit "
+"returns, together with their standard errors, also in the case of duplicate runs and experiments "
+"with center points. Software written for designed experiments often reports the effect, twice the "
+"coefficient, as well; ``analyze_experiment`` in ``process_improve`` does."
+msgstr ""
+"しかし、係数を使うことにも利点があります。最小二乗の当てはめから、標準誤差とともに得られるのは係数だからです。これは、反復実験がある場合や、中心点を含む実験の場合も同じです。計画された実験のために書かれたソフトウェアは、係数の二倍である効果も報告することがよくあります。\\"
+" ``process_improve`` の ``analyze_experiment`` もその一つです。"
+
+#: design-analysis-experiments/full-factorial-designs/example-design-and-analysis-of-a-three-factor-experiment.rst
+msgid ""
+"Remember: the coefficients are half the effects reported in Box, Hunter and Hunter, and in some "
+"other textbooks; their standard errors are also half. The conclusions drawn will always be the "
+"same, as long as one is consistent."
+msgstr ""
+"係数は、Box、Hunter、Hunter "
+"の著書やほかのいくつかの教科書で報告されている効果の半分であり、標準誤差も半分であることを覚えておいてください。一貫して使う限り、得られる結論は常に同じです。"
