@@ -544,10 +544,10 @@ def test_autocorrelation_agrees_with_a_simulation(tmp_path_factory):
         "autocorrelation",
         """import { normal, seeded } from "./tools/plot.js";
         const uniform = seeded(31), shocks = Array.from({ length: 100000 }, () => normal(uniform));
-        console.log(JSON.stringify([0, 0.5, 0.9].map((phi) => tool.longRun(shocks, phi))));""",
+        console.log(JSON.stringify([0, 0.5, 0.9, -0.5, -0.9].map((phi) => tool.longRun(shocks, phi))));""",
     )
     z = np.random.default_rng(1).normal(size=(4000, 5 + 100))  # 4000 short series
-    for phi, case in zip((0, 0.5, 0.9), got, strict=True):
+    for phi, case in zip((0, 0.5, 0.9, -0.5, -0.9), got, strict=True):
         y = z[:, :1]
         for shock in z.T[1:]:
             y = np.column_stack([y, phi * y[:, -1] + np.sqrt(1 - phi**2) * shock])
@@ -557,4 +557,4 @@ def test_autocorrelation_agrees_with_a_simulation(tmp_path_factory):
         assert case["half"] == pytest.approx(half, rel=0.01)
         assert case["outside"] == pytest.approx(np.mean(abs(means - 20) > half), abs=0.006)
     # The text finds 0.2%, 9.1% and 53.6% in one series of 20 000 samples.
-    np.testing.assert_allclose([c["outside"] for c in got], [0.002, 0.091, 0.536], atol=0.01)
+    np.testing.assert_allclose([c["outside"] for c in got[:3]], [0.002, 0.091, 0.536], atol=0.01)

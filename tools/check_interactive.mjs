@@ -327,10 +327,10 @@ const TOOLS = {
   },
 
   async autocorrelation(at) {
-    const { page, tool, check } = at, { same, text } = says(at);
-    for (const [phi, outside] of [[0, "0.3%"], [0.5, "10%"], [0.9, "54%"]]) {
-      await slide(tool, "auto-phi", phi);
-      await page.waitForTimeout(900);
+    const { tool, check } = at, { same, text } = says(at);
+    for (const [phi, outside] of [[0, "0.3%"], [0.5, "10%"], [0.9, "54%"], [-0.5, "0.0%"], [-0.9, "0.0%"]]) {
+      await slide(tool, "auto-phi", 18 + 20 * phi);
+      same(await text('[for="auto-phi"]'), String(phi).replace("-", "−"), "φ");
       same(await text('[data-meter="outside"] output'), outside, `outside at φ = ${phi}`);
       const [within, , n] = (await text(".assumed-sum")).match(/[\d.]+/g).map(Number);
       same((within / (0.94 * Math.sqrt(n))).toFixed(2), await text('[data-meter="assumed"] output'), `the printed sum at φ = ${phi}`);
@@ -425,6 +425,24 @@ const jobs = found.flatMap((where) => [
   })),
   () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
     check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");
+  }),
+  // Every slider follows a drag: its thumb is under the pointer at each step, and nothing puts it back.
+  () => open(where, {}, async (at) => {
+    const { page, tool, check } = at;
+    await arrive(at);
+    for (const slider of await tool.locator("input[type=range]").all()) {
+      await slider.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = await slider.boundingBox(), { id, low, range, start } = await slider.evaluate((s) => ({ id: s.id, low: Number(s.min), range: s.max - s.min, start: (s.value - s.min) / (s.max - s.min) }));
+      const go = (part, steps) => page.mouse.move(x + 10 + part * (width - 20), y + height / 2, { steps });
+      await go(start, 1);
+      await page.mouse.down();
+      for (const part of [0.25, 0.7, 0.45]) {
+        await go(part, 4);
+        const now = (Number(await slider.inputValue()) - low) / range, step = await slider.evaluate((s) => (s.step === "any" ? 1 : Number(s.step)) / (s.max - s.min));
+        check(Math.abs(now - part) < Math.max(0.03, 0.55 * step), `#${id}: dragged to ${part} of its track, the thumb is at ${now.toFixed(2)}`);
+      }
+      await page.mouse.up();
+    }
   }),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
   () => open(where, { offline: "tool" }, async ({ page, box, tool, check }) => {

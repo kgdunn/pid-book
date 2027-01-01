@@ -340,7 +340,7 @@ Three remedies follow, and each has a cost:
 	fig.show()
 
 .. interactive:: autocorrelation
-	:ask: Nothing changes in this process. Why does the chart signal more often as φ increases?
+	:ask: Nothing changes in this process. Why does the number of false alarms depend on φ?
 	:keep:
 
 	.. figure:: ../figures/monitoring/autocorrelated-data.png
