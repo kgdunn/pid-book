@@ -1,0 +1,182 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Extended topics related to designed experiments"
+msgstr "与设计实验有关的扩展主题"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"This section is just an overview  of some interesting topics, together with references to guide "
+"you to more information."
+msgstr "本节只是概述一些有意思的主题，并给出参考文献，方便您查找更多信息。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Experiments with mistakes, missing values, or belatedly discovered constraints"
+msgstr "有错误、有缺失值或事后才发现约束的实验"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Many real experiments do not go smoothly. Once the experimenter has established their :math:`-1` "
+"and :math:`+1` levels for each variable, they back that out to real units. For example, if "
+"temperature was scaled as :math:`T = \\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}`, then "
+":math:`T = -1` corresponds to 425K and :math:`T= +1` corresponds to 475K."
+msgstr ""
+"许多实际的实验并不顺利。实验者确定了每个变量的 :math:`-1` 水平和 :math:`+1` 水平之后，会把它们换算回实际单位。例如，如果温度按 :math:`T = "
+"\\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}` 进行标度，那么 :math:`T = -1` 对应 425 K，\\ "
+":math:`T= +1` 对应 475 K。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"But if the operator mistakenly sets the temperature to :math:`T_\\text{actual} = 465K`, then it "
+"doesn't quite reach the +1 level required. This is not a wasted experiment. Simply code this as "
+":math:`T = \\dfrac{465 - 450}{25} = 0.6`, and enter that value in the least squares model for "
+"matrix :math:`\\mathbf{X}`. Then proceed to calculate the model parameters using the standard "
+"least squares equations. Note that the columns in the X-matrix will not be orthogonal anymore, so "
+":math:`\\mathbf{X}^T\\mathbf{X}` will not be a diagonal matrix, but it will be almost diagonal."
+msgstr ""
+"但是，如果操作人员误把温度设为 :math:`T_\\text{actual} = 465K`\\ ，就没有完全达到所要求的 +1 水平。这次实验并没有白做。只需将其编码为 :math:`T = "
+"\\dfrac{465 - 450}{25} = 0.6`\\ ，并在最小二乘模型的矩阵 :math:`\\mathbf{X}` 中填入这个值，然后用标准的最小二乘公式计算模型参数。请注意，X "
+"矩阵的各列将不再正交，因此 :math:`\\mathbf{X}^T\\mathbf{X}` 不再是对角矩阵，但会接近对角矩阵。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Similarly, it might be discovered that temperature cannot be set to 475K when the other factor, "
+"for example concentration, is also at its high level. This might be due to physical or safety "
+"constraints. On the other hand, :math:`T=475K` can be used when concentration is at its low level."
+" This case is the same as described above: set the temperature to the closest possible value for "
+"that experiment, and then analyze the data using a least squares model. The case when the "
+"constraint is known ahead of time is :ref:`dealt with later on <DOE-handling-constraints>`, but in"
+" this case, the constraint was discovered just as the run was to be performed."
+msgstr ""
+"同样，也可能会发现，当另一个因子（例如浓度）也处于高水平时，温度无法设到 475 K。这可能是由于物理约束或安全约束。另一方面，当浓度处于低水平时，可以使用 :math:`T=475K`\\ "
+"。这种情况与上面所述的相同：在该次实验中，把温度设为尽可能接近的值，然后用最小二乘模型分析数据。事先已知约束的情况\\ :ref:`将在后面讨论 <DOE-handling-"
+"constraints>`\\ ，而在这里，约束是在即将进行实验时才发现的。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Also see the section on :ref:`optimal designs <DOE-optimal-designs>` for how one can add one or "
+"more additional experiments to fix an existing bad set of experiments."
+msgstr "另请参阅\\ :ref:`最优设计 <DOE-optimal-designs>`\\ 一节，了解如何追加一次或多次实验，以弥补已有的一组不理想的实验。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The other case that happens occasionally is that samples are lost, or the final response value is "
+"missing for some reason. Not everything is lost: recall the main effects for a full :math:`2^k` "
+"factorial are estimated :math:`2^{k-1}` times, once at :ref:`each combination of the other factors"
+" <DOE-COST-vs-factorial-efficiency>`."
+msgstr ""
+"偶尔还会出现另一种情况：样品丢失，或者由于某种原因缺少最终的响应值。这时并非前功尽弃：回想一下，完全 :math:`2^k` 析因设计的主效应被估计了 :math:`2^{k-1}` 次，在\\ "
+":ref:`其他因子的每一种组合 <DOE-COST-vs-factorial-efficiency>`\\ 下各估计一次。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"If one or more experiments have missing :math:`y` values, you can still estimate these main "
+"effects, and sometimes the interaction parameters by hand. A main effect calculated by hand from "
+"the remaining pairs of runs is a main effect only if the interactions that involve that factor can"
+" be assumed negligible; otherwise each remaining difference is the effect of the factor at one "
+"particular setting of the other factors. Furthermore, if the least squares model was saturated, it"
+" becomes an underdetermined system: more unknowns than equations. You could choose to drop out "
+"higher-order interaction terms to reduce the equations to a square system: as many unknowns as "
+"equations. Then proceed to analyze the results from the least squares model as usual. There are "
+"actually slightly more sophisticated ways of dealing with this problem, as described by "
+":index:`Norman Draper <single: Draper, Norman>` in \"`Missing Values in Response Surface Designs "
+"<https://www.jstor.org/stable/1266729>`_\", *Technometrics*, **3**, 389-398, 1961."
+msgstr ""
+"如果有一次或多次实验缺少 :math:`y` "
+"值，您仍然可以手工估计这些主效应，有时还可以估计交互作用参数。用其余的成对实验手工计算出的主效应，只有在涉及该因子的交互作用可以假定为忽略不计时，才是真正的主效应；否则，其余的每个差值都只是该因子在其他因子的某一特定设置下的效应。此外，如果最小二乘模型原本是饱和的，它就会变成欠定方程组，即未知数多于方程。您可以选择去掉高阶交互作用项，把方程组化为方形方程组，即未知数与方程一样多。然后照常分析最小二乘模型的结果。实际上，还有一些稍微更复杂的方法可以处理这个问题，见"
+" :index:`Norman Draper <single: Draper, Norman>` 的论文 \"`Missing Values in Response Surface Designs"
+" <https://www.jstor.org/stable/1266729>`__\", *Technometrics*, **3**, 389-398, 1961。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The above discussion illustrates clearly our preference for using the least squares model: whether"
+" the experimental design was executed accurately or not: the least squares model still works, as "
+"long as the runs available can support the terms in the model, whereas the :ref:`short cut tools "
+"<DOE-two-level-factorials>` developed for perfectly executed experiments will fail."
+msgstr ""
+"上面的讨论清楚地说明了我们为什么偏好使用最小二乘模型：无论实验设计是否得到准确执行，只要已有的各次实验能够支持模型中的各项，最小二乘模型就仍然有效；而为完全按计划执行的实验开发的\\ "
+":ref:`简便工具 <DOE-two-level-factorials>`\\ 则会失效。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Handling of constraints"
+msgstr "约束的处理"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Most engineering systems have limits of performance, either by design or from a safety standpoint."
+" It is also common that optimum production levels are found close to these constraints. The "
+"factorials we use in our experiments must, by necessity, span a wide range of operation so that we"
+" see systematic change in our response variables, and not merely measure noise. These large ranges"
+" that we choose for the factors often run up against constraints."
+msgstr ""
+"大多数工程系统的性能都有限度，这可能是设计使然，也可能是出于安全考虑。最优的生产水平也常常就在这些约束附近。实验中使用的析因设计必须覆盖较宽的操作范围，这样才能看到响应变量的系统性变化，而不只是测量噪声。我们为因子选择的这些较大范围，常常会碰到约束。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A simple reactor example for 2 factors is shown: at high temperatures and high substrate "
+"concentrations we risk activating a different, undesirable side-reaction. The shaded region "
+"represents the constraint where we may not operate. We could for example replace the "
+":math:`(T_{+}, C_{+})` experiment with two others, and then analyze these 5 runs using least "
+"squares."
+msgstr ""
+"图中给出了一个含 2 个因子的简单反应器例子：在高温和高底物浓度下，有可能引发另一个不希望发生的副反应。阴影区域表示约束，即不可操作的部分。例如，我们可以用另外两次实验代替 "
+":math:`(T_{+}, C_{+})` 处的实验，然后用最小二乘法分析这 5 次实验。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A square with temperature on the horizontal axis, from 425 K to 475 K, and concentration on the "
+"vertical axis, from low to high. A shaded triangle labelled Constraint covers the corner at high "
+"temperature and high concentration, and the run at that corner is crossed out. Five runs are "
+"marked: the other three corners, a point about half way along the top edge and a point about two "
+"thirds of the way up the right edge."
+msgstr ""
+"一个正方形，横轴为温度，从 425 K 到 475 K；纵轴为浓度，从低到高。标有 "
+"Constraint（约束）的阴影三角形覆盖了高温、高浓度的那个角，该角上的实验被划掉。图中标出了五次实验：其他三个角、上边大约一半处的一个点，以及右边从下往上大约三分之二处的一个点。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Unfortunately, the columns of :math:`\\mathbf{X}` for these 5 runs are no longer orthogonal, so "
+"the coefficient estimates are correlated. We have lost orthogonality. We have also reduced the "
+"space (or volume when we have 3 or more factors) spanned by the factorial design."
+msgstr ""
+"遗憾的是，对于这 5 次实验，\\ :math:`\\mathbf{X}` 的各列不再正交，因此各系数的估计值是相关的。我们失去了正交性。析因设计所覆盖的空间（有 3 "
+"个或更多因子时为体积）也减小了。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"It is easy to find experiments that obey the constraints for 2-factor cases: run them on the "
+"corner points. But for 3 or more factors the constraints form planes that cut through a cube. We "
+"then use :ref:`optimal designs <DOE-optimal-designs>` to determine where to place our experiments."
+" A D-optimal design works well for constraint-handling because it places the experiments, within "
+"the constraints, so that the model's coefficients are estimated as precisely as possible, jointly."
+" It does this by maximizing the determinant of :math:`\\mathbf{X}^T\\mathbf{X}`, which is why it "
+"is called D-optimal."
+msgstr ""
+"对于 2 因子的情形，很容易找到满足约束的实验：在各个顶点上进行实验即可。但对于 3 个或更多因子，约束会形成切过立方体的平面。这时，我们使用\\ :ref:`最优设计 <DOE-optimal-"
+"designs>`\\ 来确定实验应该放在哪里。D-最优设计很适合处理约束，因为它在约束范围之内安排实验，使模型的各个系数在联合估计时尽可能精确。它通过使 "
+":math:`\\mathbf{X}^T\\mathbf{X}` 的行列式（determinant）最大化来做到这一点，因此称为 D-最优。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"These designs are generated by a computer, using iterative algorithms. See the D-optimal reference"
+" in the :ref:`section on optimal designs <DOE-optimal-designs>` for more information."
+msgstr "这类设计由计算机使用迭代算法生成。更多信息请参阅\\ :ref:`最优设计一节 <DOE-optimal-designs>`\\ 中有关 D-最优的参考文献。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Mixture designs"
+msgstr "混料设计"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Recipe experiments, where the factors are ingredient proportions that must sum to a constant, need"
+" their own designs and models. This topic has its own section: see :ref:`mixture experiments <DOE-"
+"mixture-experiments>`."
+msgstr ""
+"在配方实验中，因子是各成分的比例，它们之和必须为一个常数，因此需要专门的设计和模型。这一主题有单独的一节：见\\ :ref:`混料实验 <DOE-mixture-experiments>`\\ 。"
