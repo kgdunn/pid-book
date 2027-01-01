@@ -221,3 +221,89 @@ Check your answers against the centered and scaled data, where 0 is the average 
 	# B488  1.2     -0.8     1.4      -2.0       0.4
 	# B727 -0.8      0.3     0.3       0.0       2.1
 	# B869 -0.3      0.1     0.3      -0.2      -0.2
+
+.. _LVM_biplot:
+
+The biplot: scores and loadings on one plot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. index::
+	pair: biplot; latent variable modelling
+
+A biplot draws the two plots on one pair of axes: a point for the scores of each observation, and an
+arrow from the origin for the loadings of each variable. An observation that lies far out in the
+direction of an arrow is high in that variable, and one that lies far out in the opposite direction is
+low. Observation 33 lies in the direction of the arrows for density and fracture, and opposite to those
+for oil and crispy, as the two separate plots showed.
+
+The product of a score and a loading does not change if the score is divided by a number and the
+loading is multiplied by the same number. A biplot can therefore be scaled in more than one way, and
+the scaling decides what its distances and angles mean (Gabriel, 1971). Two scalings are common:
+
+*	**The scores and loadings as they are**, :math:`t_{i,a}` and :math:`p_{k,a}`. The distance between
+	two points approximates the distance between those two observations in the centered and scaled data.
+
+*	**The scores divided by their standard deviation**, :math:`t_{i,a}/s_a`, **and the loadings
+	multiplied by it**, :math:`s_a\,p_{k,a}`. The cosine of the angle between two arrows approximates the
+	correlation between those two variables: a small angle is a strong positive correlation, 180 degrees
+	a strong negative one, and 90 degrees no correlation.
+
+Both approximations are good only for the observations and variables that the two components describe
+well: a low SPE, or a high :ref:`R2 value <LVM_PCA_R2_values>`. In both scalings, all the arrows may be
+made longer by the same factor, so that they can be seen among the points, and the two axes must have
+the same scale.
+
+.. code-block:: python
+
+	import numpy as np
+	from plotly.subplots import make_subplots
+
+	correlation = food["Oil"].corr(food["Hardness"])
+	print(f"correlation between oil and hardness: {correlation:.2f}")
+	# correlation between oil and hardness: -0.10
+
+	s_a = model_pca.scores_.std()  # the standard deviation of each score
+	# For each scaling: the points, the arrows, and the factor that makes the arrows longer.
+	scalings = {
+	    "scores t, loadings p": (model_pca.scores_, model_pca.loadings_, 5),
+	    "scores t/s, loadings s*p": (model_pca.scores_ / s_a, model_pca.loadings_ * s_a, 2),
+	}
+	fig = make_subplots(rows=1, cols=2, subplot_titles=list(scalings))
+	for col, (name, (points, arrows, factor)) in enumerate(scalings.items(), start=1):
+	    oil, hardness = arrows.loc["Oil"], arrows.loc["Hardness"]
+	    cosine = (oil @ hardness) / (np.linalg.norm(oil) * np.linalg.norm(hardness))
+	    print(f"{name}: cosine of the angle between oil and hardness {cosine:.2f}")
+
+	    fig.add_scatter(x=points[1], y=points[2], mode="markers", marker_color="#0072B2",
+	                    text=list(range(1, len(points) + 1)), row=1, col=col)
+	    for variable, (x, y) in (arrows * factor).iterrows():
+	        fig.add_scatter(x=[0, x], y=[0, y], mode="lines+markers+text", text=["", variable],
+	                        textposition="top center", line_color="#D55E00", row=1, col=col,
+	                        marker={"symbol": "arrow", "size": [0, 14], "angleref": "previous"})
+	# scores t, loadings p: cosine of the angle between oil and hardness -0.47
+	# scores t/s, loadings s*p: cosine of the angle between oil and hardness -0.20
+
+	explained = model_pca.r2_per_component_
+	fig.update_xaxes(title_text=f"Component 1 [{explained[1]:.0%}]")
+	fig.update_yaxes(title_text=f"Component 2 [{explained[2]:.0%}]")
+	# The same scale on both axes of a panel, so that its angles and distances can be read.
+	fig.update_yaxes(scaleanchor="x", row=1, col=1)
+	fig.update_yaxes(scaleanchor="x2", row=1, col=2)
+	fig.update_layout(showlegend=False, height=500)
+	fig.show()
+
+.. figure:: ../../figures/examples/food-texture/pca-on-food-texture-biplot.png
+	:alt: Two biplots of the food texture model, each with 50 points for the observations and five arrows for the variables. The axes are component 1, 61%, and component 2, 26%. In both, crispy points to the right and fracture to the opposite side, oil points to the lower right and density to the opposite side, and hardness points up. Observation 33 is the point furthest to the left, between the arrows for fracture and density. In the left panel the angle between oil and hardness is about 118 degrees; in the right panel it is about 102 degrees.
+	:width: 850px
+	:align: center
+
+	The same model in two scalings. Read the distances between the points from the left panel, and the
+	angles between the arrows from the right panel.
+
+The two panels hold the same model, and lead to different readings. Oil and hardness are almost
+uncorrelated. The angle between their arrows in the right panel agrees with that, while the angle in
+the left panel suggests a clear negative correlation. Before you read a distance or an angle from a
+biplot that someone else drew, find out which scaling it uses.
+
+A biplot of a :ref:`company's product and that of its competitor <APPS_competitor_biplot>` shows how
+much can be learned from one.

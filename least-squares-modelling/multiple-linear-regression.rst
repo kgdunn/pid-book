@@ -154,7 +154,94 @@ For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship
 
 where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so :math:`r^2_{12}` is its square. What happens as the correlation between the two variables increases?
 
-.. We won't go into details here, but these lead to oval-shaped confidence intervals. Show picture and illustrate the marginal vs elliptical CI; see BHH,v2, page 370
+.. _MLR_joint_confidence_region:
+
+.. index::
+	pair: joint confidence region; least squares
+
+A value for :math:`b_1` and a value for :math:`b_2` can each be plausible on its own, while the two
+together are not. A *separate* 95% confidence interval, also called a marginal interval, gives the
+plausible values of one coefficient, whatever the value of the other. The *joint* 95% confidence
+region gives the plausible *pairs*: all the pairs :math:`\mathbf{\beta} = [\beta_1, \beta_2]` for which
+
+.. math::
+
+	\left(\mathbf{\beta} - \mathbf{b}\right)^T \mathbf{X}^T\mathbf{X} \left(\mathbf{\beta} - \mathbf{b}\right) \leq k \, S_E^2 \, F_{0.95}(k, n-k-1)
+
+where :math:`F_{0.95}` is the 95th percentile of the :math:`F` distribution, and :math:`k=2` and
+:math:`n=6` in this example. For two coefficients the region is an ellipse.
+
+.. code-block:: python
+
+	import numpy as np
+	import plotly.graph_objects as go
+	from scipy import stats
+
+	x_mc = np.array([[1, 3, 4, 7, 9, 9], [9, 9, 6, 3, 1, 2]]).T
+	y_mc = np.array([3, 5, 6, 8, 7, 10])
+	x_mc, y_mc = x_mc - x_mc.mean(axis=0), y_mc - y_mc.mean()
+	n, k = x_mc.shape
+	XtX = x_mc.T @ x_mc
+	XtX_inv = np.linalg.inv(XtX)
+	b = XtX_inv @ x_mc.T @ y_mc
+	S_E = np.sqrt(np.sum((y_mc - x_mc @ b) ** 2) / (n - k - 1))
+
+	# The separate intervals: b plus and minus these half-widths.
+	std_error = S_E * np.sqrt(np.diag(XtX_inv))
+	half = stats.t.ppf(0.975, n - k - 1) * std_error
+	for name, value, width in zip(("b1", "b2"), b, half):
+	    print(f"{name} = {value:.2f}, from {value - width:.2f} to {value + width:.2f}")
+	# b1 = 1.10, from -1.20 to 3.40
+	# b2 = 0.43, from -1.75 to 2.61
+
+	# The joint region: is a pair inside it?
+	bound = k * S_E**2 * stats.f.ppf(0.95, k, n - k - 1)
+	pairs = {"A": np.array([0, 1]), "B": np.array([4, 3])}
+	for name, pair in pairs.items():
+	    separate = bool(np.all(np.abs(pair - b) < half))
+	    joint = bool((pair - b) @ XtX @ (pair - b) < bound)
+	    print(f"{name}: in both separate intervals {separate}, in the joint region {joint}")
+	# A: in both separate intervals True, in the joint region False
+	# B: in both separate intervals False, in the joint region True
+
+	# The standard error of each coefficient, and of their difference.
+	difference = np.array([1, -1])
+	print(f"b1: {std_error[0]:.2f}, b2: {std_error[1]:.2f}, "
+	      f"b1 - b2: {S_E * np.sqrt(difference @ XtX_inv @ difference):.2f}")
+	# b1: 0.72, b2: 0.68, b1 - b2: 0.17
+
+	# The edge of the region: a circle, which the Cholesky factor of the inverse of X'X stretches.
+	angle = np.linspace(0, 2 * np.pi, 200)
+	circle = np.array([np.cos(angle), np.sin(angle)])
+	edge = b[:, None] + np.sqrt(bound) * np.linalg.cholesky(XtX_inv) @ circle
+	fig = go.Figure(go.Scatter(x=edge[0], y=edge[1], fill="toself", mode="lines",
+	                           name="joint 95% region"))
+	fig.add_shape(type="rect", x0=b[0] - half[0], x1=b[0] + half[0], y0=b[1] - half[1],
+	              y1=b[1] + half[1], line={"color": "#D55E00", "dash": "dash"},
+	              name="both separate 95% intervals", showlegend=True)
+	fig.add_scatter(x=[b[0], 0, 4], y=[b[1], 1, 3], text=["estimate", "A", "B"],
+	                mode="markers+text", textposition="top left", marker_color="black",
+	                showlegend=False)
+	fig.update_layout(xaxis_title_text="b1", yaxis_title_text="b2", width=650, height=600)
+	fig.update_yaxes(scaleanchor="x")
+	fig.show()
+
+.. figure:: ../figures/least-squares/joint-confidence-region.png
+	:alt: A plot of b2 against b1. A black point marks the estimate, at 1.1 and 0.4. A dashed rectangle around it holds both separate 95% intervals: b1 from -1.2 to 3.4, and b2 from -1.8 to 2.6. The joint 95% region is a long, narrow ellipse that runs from the lower left to the upper right; it crosses the rectangle near those two corners and extends beyond both. Pair A, at 0 and 1, is inside the rectangle and outside the ellipse. Pair B, at 4 and 3, is inside the ellipse and outside the rectangle.
+	:width: 550px
+	:align: center
+
+	The pairs inside both separate intervals (rectangle), and the joint confidence region (ellipse).
+	Each coefficient of pair A is inside its own interval, but the data do not support the pair. Pair B
+	is the reverse.
+
+The ellipse is long and narrow because the two estimates are strongly correlated. In these six
+observations :math:`x_2` falls when :math:`x_1` rises, so the data show what happens when one rises
+*and* the other falls. They contain little information about changing one of the two on its own. This
+is visible in the standard errors: that of the difference, :math:`b_1 - b_2`, is about a quarter of
+that of either coefficient. To estimate the two coefficients separately, use observations in which the
+variables do not move together, for example from a :ref:`designed experiment
+<SECTION-design-analysis-experiments>`.
 
 
 Interpretation of the model coefficients

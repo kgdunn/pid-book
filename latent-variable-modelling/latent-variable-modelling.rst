@@ -54,13 +54,10 @@
 
 	Enhance the support on the other correlated illustration. Show numerically how small changes in highly correlated X's can lead to a rotated plane (and illustrate it: add the slope coefficient to the illustration)
 
-	.. TODO: contribution plot here: add text
-
 	Mark points, in black, in pastry example which are used in the notes (e.g. 33, 36, 44)
 	.. TODO lagging picture here
 	.. PLOTS OF T2 with limit; plots of an ellipse.
 	Re-export the competitor model
-	SPE section: show contribution plot to SPE
 
 	Image unfolding
 
@@ -327,6 +324,12 @@ PCA
 * Svante Wold, Kim Esbensen, Paul Geladi: "`Principal Component Analysis <https://literature.learnche.org/item/13/principal-component-analysis>`_", *Chemometrics and Intelligent Laboratory Systems*, **2**, 37-52, 1987.
 
 * \J. Edward Jackson, `A User's Guide to Principal Components <https://literature.learnche.org/item/38/a-users-guide-to-principal-components>`_, Wiley, 1991.
+
+* \K. R. Gabriel, "`The Biplot Graphic Display of Matrices with Application to Principal Component Analysis <https://doi.org/10.1093/biomet/58.3.453>`_", *Biometrika*, **58**, 453-467, 1971.
+
+* \K. R. Gabriel and C. L. Odoroff, "`Biplots in Biomedical Research <https://doi.org/10.1002/sim.4780090502>`_", *Statistics in Medicine*, **9**, 469-485, 1990.
+
+* \J. C. Gower and D. J. Hand, *Biplots*, Monographs on Statistics and Applied Probability 54, Chapman and Hall, 1996.
 
 PLS
 ~~~

@@ -60,8 +60,28 @@ The SPE is the square root of the sum of the squares of these :math:`K` terms, s
 
 Looking back at the :ref:`room-temperature example <LVM_room_temperature_example>`: if we fit a model with one component, then the residual distance, shown with the 95% limit, appears as follows:
 
+.. code-block:: python
+
+	rooms = pd.read_csv("https://openmv.net/file/room-temperature.csv").drop(columns="Date")
+	rooms.index = range(1, len(rooms) + 1)  # count the observations from 1, as the figure does
+	rooms_mcuv = MCUVScaler().fit_transform(rooms)
+	rooms_pca = PCA(n_components=1).fit(rooms_mcuv)
+
+	rooms_spe = rooms_pca.spe_.iloc[:, -1]
+	rooms_limit = rooms_pca.spe_limit(0.95)
+	print(f"95% limit: {rooms_limit:.2f}")
+	# 95% limit: 2.09
+	print(f"largest SPE: {rooms_spe.max():.2f}, observation {rooms_spe.idxmax()}")
+	# largest SPE: 3.44, observation 51
+
+	fig = go.Figure(go.Scatter(x=rooms_spe.index, y=rooms_spe, mode="lines+markers"))
+	fig.add_hline(y=rooms_limit, line_color="#D55E00")
+	fig.update_layout(xaxis_title_text="Time order", yaxis_title_text="SPE after 1 component")
+	fig.update_yaxes(rangemode="tozero")
+	fig.show()
+
 .. image:: ../../figures/examples/room-temperature/temperatures-SPE-after-one-PC.png
-	:alt: Squared prediction error per observation, with the 95% limit, showing a run of high values
+	:alt: The SPE of each of the 144 observations, with the 95% limit at 2.09. Most values lie between 0 and 1.5. Observations 51 to 60 lie above the limit, or just below it, and the largest, 3.4, is labelled observation 51. Observation 131 is the only other one above the limit.
 	:scale: 80
 	:width: 750px
 	:align: center
@@ -73,6 +93,54 @@ Using the `raw data for this example <https://openmv.net/info/room-temperature>`
 	:scale: 90
 	:width: 700px
 	:align: center
+
+A contribution plot and the raw data answer this question together: the contributions show which
+variables no longer agree with each other, and the raw data show which of them changed. Take
+observation 51, which has the largest SPE.
+
+.. code-block:: python
+
+	from plotly.subplots import make_subplots
+
+	obs_51 = rooms_pca.spe_contributions(rooms_mcuv).loc[51]
+	print("contributions:", obs_51.round(1).to_dict())
+	# contributions: {'FrontLeft': -2.0, 'FrontRight': -1.4, 'BackLeft': 1.7, 'BackRight': 1.7}
+	print("change from observation 50 [K]:", (rooms.loc[51] - rooms.loc[50]).round(1).to_dict())
+	# change from observation 50 [K]: {'FrontLeft': -3.2, 'FrontRight': -2.9,
+	#                                   'BackLeft': 0.5, 'BackRight': -0.5}
+
+	# Blue for the front corners, orange for the back; a solid line for the left ones.
+	colours = ["#0072B2", "#0072B2", "#D55E00", "#D55E00"]
+	dashes = ["solid", "dash", "solid", "dash"]
+	around = rooms.loc[39:68]
+	fig = make_subplots(rows=1, cols=2, subplot_titles=("Contribution to SPE, observation 51",
+	                                                    "Raw temperatures [K]"))
+	fig.add_bar(x=obs_51.index, y=obs_51, marker_color=colours, showlegend=False, row=1, col=1)
+	for corner, colour, dash in zip(rooms.columns, colours, dashes):
+	    fig.add_scatter(x=around.index, y=around[corner], name=corner,
+	                    line={"color": colour, "dash": dash}, row=1, col=2)
+	fig.add_vline(x=51, line_dash="dot", row=1, col=2)
+	fig.update_xaxes(title_text="Time order", row=1, col=2)
+	fig.show()
+
+.. figure:: ../../figures/examples/room-temperature/temperatures-SPE-contributions.png
+	:alt: Two panels. Left, a bar plot of the SPE contributions of observation 51: front left -2.0, front right -1.4, back left 1.7 and back right 1.7. Right, the raw temperatures of observations 39 to 68, with a dotted line at observation 51. All four lie between 293 and 297 kelvin at first. The two front corners then drop to about 290 to 291 kelvin at observation 51, stay near 292 to 293 kelvin, and return to the back corners at observation 61. The two back corners stay between 296 and 298 kelvin throughout that period.
+	:width: 750px
+	:align: center
+
+	The contributions to the SPE of observation 51 (left), and the raw temperatures around it (right;
+	solid lines for the left corners, dashed for the right). All four contributions are large, but
+	only the front of the room changed.
+
+The front corners lie below the values that the model predicts, and the back corners above them: the
+front and the back of the room no longer agree. The raw data show why. From observation 50 to 51 the
+front corners fell by about 3 K, while the back corners changed by 0.5 K.
+
+The back corners have large contributions although nothing unusual happened there, because the model
+has one score for the whole room. The cold front pulls that score down, so the model predicts a colder back
+than was measured. In general, a variable that did not change can have a large contribution when the
+variables it is correlated with did. Use the contribution plot to find which variables to look at,
+and the raw data to find which of them changed.
 
 Finally, the SPE value summarizes the size of the residual vector in one number. As such, it is sometimes used to colour-code  score plots, as can be done with any third variable (see the section on :ref:`score plots <LVM_interpreting_scores>`).  Another interesting way people sometimes display SPE is to plot a 3D data cloud, with :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete picture of the major dimensions in the model: the explained variation on-the-plane, given by :math:`\mathbf{t}_1` and :math:`\mathbf{t}_2`, and the residual distance off-the-plane, summarized by SPE.
 
