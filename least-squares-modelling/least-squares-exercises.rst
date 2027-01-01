@@ -1241,7 +1241,7 @@ Exercises
 
 .. admonition:: Solution
 
-	Starter code for the exploration, which also answers part 3:
+	The code answers parts 1 to 3:
 
 	.. code-block:: python
 
@@ -1255,12 +1255,22 @@ Exercises
 		# a measurement; drop it before any arithmetic. The
 		# rows stay in time order.
 		digester = digester.drop(columns="Observation")
+		digester.columns = digester.columns.str.strip()
 
 		# A histogram per column, one panel each.
 		# Adjust nbins to taste:
 		px.histogram(digester.melt(), x="value", nbins=30,
 		             facet_col="variable", facet_col_wrap=5
 		             ).update_xaxes(matches=None).show()
+
+		# Two bimodal variables, in time order, and their
+		# medians in two periods (hours, from the start)
+		heaters = ["Lower-HeatT-3", "Upper-HeatT-3"]
+		px.line(digester[heaters]).show()
+		print(digester.loc[40:180, heaters].median().tolist())
+		# [321.387, 296.514]
+		print(digester.loc[210:, heaters].median().tolist())
+		# [330.348, 305.116]
 
 		# Correlation matrix.
 		# Sort by the column we care about,
@@ -1285,7 +1295,7 @@ Exercises
 		)
 		subset = digester[positives + negatives + ["Y-Kappa"]]
 		for name in positives + negatives:
-		    print(f"{name.strip()}: {correlations[name]:.2f}")
+		    print(f"{name}: {correlations[name]:.2f}")
 		# ChipLevel4: 0.42
 		# T-Top-Chips-4: 0.31
 		# BlackFlow-2: 0.20
@@ -1296,6 +1306,14 @@ Exercises
 		from pandas.plotting import scatter_matrix
 		scatter_matrix(subset, alpha=0.4,
 		               figsize=(12, 12), diagonal="kde")
+
+	For part 1, ``Lower-HeatT-3`` and ``Upper-HeatT-3`` each have two clear peaks, while
+	``WeakLiquorF`` and ``ChipMoisture-4`` are roughly normal.
+
+	For part 2, the time order explains the two peaks. The rows are one hour apart, and both
+	temperatures are low from about hour 35 to hour 185, and high before and after that. Each peak is
+	a period of operation, so the mean of such a variable falls between the peaks, at a temperature
+	where the digester seldom ran.
 
 	For part 4, these correlations suggest raising the three positively correlated variables and
 	lowering the three negatively correlated ones to increase the Kappa number. They are correlations

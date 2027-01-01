@@ -154,6 +154,11 @@ For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship
 
 where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so :math:`r^2_{12}` is its square. What happens as the correlation between the two variables increases?
 
+The first factor, :math:`1/(1-r^2_{12})`, is the *variance inflation factor*. It is 1 for
+uncorrelated variables, and grows without bound as the correlation approaches :math:`+1` or
+:math:`-1`. In this example it is 17.9, so each standard error is about 4 times what it would be if
+:math:`x_1` and :math:`x_2` were uncorrelated.
+
 .. _MLR_joint_confidence_region:
 
 .. index::
@@ -210,6 +215,12 @@ where :math:`F_{0.95}` is the 95th percentile of the :math:`F` distribution, and
 	      f"b1 - b2: {S_E * np.sqrt(difference @ XtX_inv @ difference):.2f}")
 	# b1: 0.72, b2: 0.68, b1 - b2: 0.17
 
+	# The variance inflation factor, and the slope of y on each variable alone.
+	print(f"{1 / (1 - np.corrcoef(x_mc.T)[0, 1] ** 2):.1f}")
+	# 17.9
+	print((x_mc.T @ y_mc / np.diag(XtX)).round(2).tolist())
+	# [0.66, -0.58]
+
 	# The edge of the region: a circle, which the Cholesky factor of the inverse of X'X stretches.
 	angle = np.linspace(0, 2 * np.pi, 200)
 	circle = np.array([np.cos(angle), np.sin(angle)])
@@ -259,7 +270,7 @@ Let's take a look at the case where :math:`y = b_1x_1 + b_2x_2`. We can plot thi
 	:scale: 40
 	:alt: Regression plane fitted through points plotted in three dimensions
 
-The points are used to fit the plane by minimizing the sum of square distances shown by vertical lines from each point to the plane. The interpretation of the slope coefficients for :math:`b_1` and :math:`b_2` is **not the same** as for the case with just a single |x| variable.
+The points are used to fit the plane by minimizing the sum of square distances shown by vertical lines from each point to the plane. The interpretation of the slope coefficients for :math:`b_1` and :math:`b_2` is **not the same** as for the case with just a single |x| variable. In the six observations of the previous example, the slope of :math:`y` on :math:`x_2` alone is :math:`-0.58`, while :math:`b_2 = +0.43` in the model with both variables: on its own, :math:`x_2` also carries the effect of :math:`x_1`, which rises when :math:`x_2` falls.
 
 When we have multiple |x| variables, then the value of coefficient :math:`b_1` is the average change we would expect in :math:`\mathbf{y}` for a one unit change in :math:`{x}_1` provided we hold :math:`{x}_2` fixed. It is the last part that is new:  we must assume that other |x| variables are fixed.
 
