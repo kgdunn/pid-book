@@ -194,7 +194,158 @@ The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`wel
 An interesting implementation can be to show both the Shewhart and EWMA plot on the same chart, with both sets of limits. The EWMA value plotted, :math:`\hat{x}_t`, also serves as the one-step ahead prediction of the next :math:`x`-value, which can be informative for slow-moving processes.
 
 .. EWMA can detect both changes in level and changes in variance
-.. TODO: After introducing concept, show why Shewhart fails with heavy autocorr. Have to increase Shewhart N, or widen the limits.
+
+.. _monitoring_autocorrelated_data:
+
+Autocorrelated data
+~~~~~~~~~~~~~~~~~~~~
+
+.. index::
+	pair: autocorrelation; process monitoring
+
+When each value is strongly related to the value before it, the usual limits are too narrow: the
+chart alarms often on a process that has not changed. A slow process that is sampled at a high rate
+gives such data.
+
+The code below simulates this, because in a simulation the process is known to be unchanged, so that
+every alarm is a false one. Each deviation from the mean is a fraction, :math:`\phi`, of the
+deviation before it, plus a random shock, :math:`a_t`:
+
+.. math::
+
+	x_t - \mu = \phi \left(x_{t-1} - \mu\right) + a_t
+
+With :math:`\phi = 0` the values are independent. Every series has the same mean, :math:`\mu = 20`,
+and the same standard deviation, :math:`\sigma = 3`, as the example in the previous section.
+
+.. code-block:: python
+
+	from scipy.special import gamma
+
+	def autocorrelated(phi, n, seed):
+	    """n values: each deviation from mu is phi times the one before it, plus a shock."""
+	    # Shocks of this size give every series the same standard deviation, sigma.
+	    shocks = np.random.default_rng(seed).normal(0, sigma * np.sqrt(1 - phi**2), n)
+	    y = np.full(n, float(mu))
+	    for t in range(1, n):
+	        y[t] = mu + phi * (y[t - 1] - mu) + shocks[t]
+	    return y
+
+	def subgroup_chart(y, n):
+	    """The means of subgroups of n values, and the half-width of their usual limits."""
+	    groups = y.reshape(-1, n)
+	    a_n = np.sqrt(2) * gamma(n / 2) / (np.sqrt(n - 1) * gamma((n - 1) / 2))
+	    S_bar = groups.std(axis=1, ddof=1).mean()
+	    return groups.mean(axis=1), 3 * S_bar / (a_n * np.sqrt(n))
+
+	lam = 0.1
+	ewma_half = 3 * sigma * np.sqrt(lam / (2 - lam))
+	print("Points outside the usual limits")
+	for phi in (0, 0.5, 0.9):
+	    y = autocorrelated(phi, 20_000, seed=1)
+	    alarms = {}
+	    for n in (5, 20):
+	        means, half = subgroup_chart(y, n)
+	        alarms[f"subgroups of {n}"] = np.mean(np.abs(means - mu) > half)
+	    alarms["EWMA"] = np.mean(np.abs(ewma(y, lam, target=mu) - mu) > ewma_half)
+	    print(f"phi = {phi}:", ", ".join(f"{k} {v:.1%}" for k, v in alarms.items()))
+	# Points outside the usual limits
+	# phi = 0: subgroups of 5 0.2%, subgroups of 20 0.1%, EWMA 0.3%
+	# phi = 0.5: subgroups of 5 9.1%, subgroups of 20 8.6%, EWMA 5.8%
+	# phi = 0.9: subgroups of 5 53.6%, subgroups of 20 53.0%, EWMA 31.9%
+
+With independent data the charts alarm rarely, at close to the expected 3 points in 1000. With
+:math:`\phi = 0.9` more than half of the subgroup means lie outside their limits, and a larger
+subgroup does not help. The values inside a subgroup resemble each other, so their standard deviation
+understates :math:`\sigma`, and averaging them does not remove the slow movement that they share.
+
+The EWMA chart, with its usual limits, does not solve the problem either, even though the limits here
+use the correct :math:`\sigma`. Equation :eq:`ewma-limits` assumes that averaging cancels the
+variation from sample to sample, and a slow movement does not cancel. For these data the standard
+deviation of :math:`\hat{x}_t` is larger than the equation assumes, by a factor of
+
+.. math::
+
+	\sqrt{\dfrac{1 + \phi(1-\lambda)}{1 - \phi(1-\lambda)}}
+
+which is 3.1 when :math:`\phi = 0.9` and :math:`\lambda = 0.1`: limits drawn at three standard
+deviations are then at about one.
+
+Three remedies follow, and each has a cost:
+
+*	**Wider limits.** Calculate the limits from the spread of the plotted values themselves, over a
+	period of stable operation, and not from the spread inside the subgroups. The :ref:`flotation cell
+	example <APPS_multivariate_monitoring_univariate>` does this. The false alarms return to the
+	expected rate, but the wider limits take longer to detect a change.
+
+*	**Fewer samples.** Use only every :math:`k^\text{th}` value, with :math:`k` large enough that the
+	values are nearly unrelated. The correlation between values that are :math:`k` samples apart is
+	:math:`\phi^k`, so for :math:`\phi = 0.9` it falls below 0.1 only at :math:`k = 22`. A change can
+	then go unseen for that many samples.
+
+*	**Monitor the prediction errors.** The EWMA value :math:`\hat{x}_{t-1}` is a forecast of
+	:math:`x_t`, so plot the error, :math:`x_t - \hat{x}_{t-1}`, with limits at three times the
+	standard deviation of the errors. Use the :math:`\lambda` that gives the smallest errors. The errors
+	are nearly unrelated to each other, even though the data are not. The cost is that the forecast
+	catches up with a change: after a step of size :math:`\Delta` the errors shift by :math:`\Delta`,
+	then by :math:`\Delta(1-\lambda)`, then by :math:`\Delta(1-\lambda)^2`. The signal lasts for only a
+	few samples, so investigate even a single point outside the limits. `Montgomery and Mastrangelo
+	(1991) <https://doi.org/10.1080/00224065.1991.11979321>`_ describe this chart.
+
+.. code-block:: python
+
+	# The last series of the previous block, phi = 0.9: find the lambda with the smallest errors.
+	errors = {k: y[1:] - ewma(y, k, target=mu)[:-1] for k in np.linspace(0.1, 1, 10)}
+	best = min(errors, key=lambda k: np.mean(errors[k] ** 2))
+	error = errors[best]
+	error_half = 3 * error.std()
+	print(f"lambda = {best:.1f}, outside the limits: {np.mean(np.abs(error) > error_half):.1%}")
+	# lambda = 0.9, outside the limits: 0.3%
+
+	# The correlation between each value and the next, in the data and in the errors.
+	for name, series in (("data", y), ("errors", error)):
+	    print(f"{name}: {np.corrcoef(series[:-1], series[1:])[0, 1]:.2f}")
+	# data: 0.90
+	# errors: 0.03
+
+	# The factor by which the EWMA varies more than its limits assume.
+	r = 0.9 * (1 - lam)
+	print(f"{np.sqrt((1 + r) / (1 - r)):.1f}")
+	# 3.1
+
+	# Three charts of the first 300 samples: when each point is drawn, the points, the centre
+	# and the half-width of the limits.
+	means, half = subgroup_chart(y, 5)
+	when = np.arange(1, len(y) + 1)
+	charts = {
+	    "Means of subgroups of 5, usual limits": (when[4::5], means, mu, half),
+	    "EWMA with lambda = 0.1, usual limits": (when, ewma(y, lam, target=mu), mu, ewma_half),
+	    "Prediction errors of the EWMA": (when[1:], error, 0, error_half),
+	}
+	fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.08,
+	                    subplot_titles=list(charts))
+	for row, (sample, value, centre, width) in enumerate(charts.values(), start=1):
+	    shown = sample <= 300
+	    outside = np.abs(value[shown] - centre) > width
+	    fig.add_scatter(x=sample[shown], y=value[shown], mode="lines+markers", line_color="black",
+	                    marker_color=np.where(outside, "#D55E00", "black"), row=row, col=1)
+	    fig.add_hline(y=centre - width, line_dash="dash", row=row, col=1)
+	    fig.add_hline(y=centre + width, line_dash="dash", row=row, col=1)
+	fig.update_xaxes(title_text="Sample", row=3, col=1)
+	fig.update_layout(showlegend=False, height=750)
+	fig.show()
+
+.. figure:: ../figures/monitoring/autocorrelated-data.png
+	:source: monitoring/autocorrelated-data.py
+	:alt: Three monitoring charts of the same 300 samples, one below the other, each with a shaded band between its two limits and with the points outside the limits in orange. Top, the means of subgroups of 5: about half of the 60 points lie outside the limits, almost all of them below. Middle, the EWMA with lambda = 0.1: a smooth line that wanders between 16 and 21, and lies below the lower limit from about sample 140 to 165 and from about sample 225 to 295. Bottom, the prediction errors of the EWMA with lambda = 0.9: the points scatter around zero without a pattern, between limits at -4 and 4, and one point lies outside.
+	:width: 750px
+	:align: center
+
+	One process that does not change, with :math:`\phi = 0.9`, on three charts. The first two show what
+	looks like a shift to a lower level after sample 220. The prediction errors do not.
+
+The :ref:`gas furnace question <monitoring_gas_furnace_question>` in the exercises has the same
+problem in measured data.
 
 Worked example
 ~~~~~~~~~~~~~~~
