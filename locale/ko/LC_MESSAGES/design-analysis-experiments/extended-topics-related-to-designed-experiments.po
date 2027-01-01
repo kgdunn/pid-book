@@ -1,0 +1,196 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Extended topics related to designed experiments"
+msgstr "계획된 실험과 관련된 추가 주제"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"This section is just an overview  of some interesting topics, together with references to guide "
+"you to more information."
+msgstr "이 절에서는 몇 가지 흥미로운 주제를 간략히 소개하고, 더 많은 정보를 찾을 수 있는 참고 문헌을 안내합니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Experiments with mistakes, missing values, or belatedly discovered constraints"
+msgstr "실수, 결측값 또는 뒤늦게 발견한 제약이 있는 실험"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Many real experiments do not go smoothly. Once the experimenter has established their :math:`-1` "
+"and :math:`+1` levels for each variable, they back that out to real units. For example, if "
+"temperature was scaled as :math:`T = \\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}`, then "
+":math:`T = -1` corresponds to 425K and :math:`T= +1` corresponds to 475K."
+msgstr ""
+"실제 실험은 순조롭게 진행되지 않는 경우가 많습니다. 실험자는 각 변수의 :math:`-1` 수준과 :math:`+1` 수준을 정한 다음 이를 실제 단위로 환산합니다. 예를 "
+"들어 온도를 :math:`T = \\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}`\\ 로 척도화했다면, :math:`T = "
+"-1`\\ 은 425K에 해당하고 :math:`T= +1`\\ 은 475K에 해당합니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"But if the operator mistakenly sets the temperature to :math:`T_\\text{actual} = 465K`, then it "
+"doesn't quite reach the +1 level required. This is not a wasted experiment. Simply code this as "
+":math:`T = \\dfrac{465 - 450}{25} = 0.6`, and enter that value in the least squares model for "
+"matrix :math:`\\mathbf{X}`. Then proceed to calculate the model parameters using the standard "
+"least squares equations. Note that the columns in the X-matrix will not be orthogonal anymore, so "
+":math:`\\mathbf{X}^T\\mathbf{X}` will not be a diagonal matrix, but it will be almost diagonal."
+msgstr ""
+"그런데 작업자가 실수로 온도를 :math:`T_\\text{actual} = 465K`\\ 로 설정하면 필요한 +1 수준에 조금 못 미칩니다. 이 실험은 헛된 실험이 아닙니다."
+" 이 값을 :math:`T = \\dfrac{465 - 450}{25} = 0.6`\\ 으로 코드화하여 최소제곱 모형의 행렬 :math:`\\mathbf{X}`\\ 에 입력하면"
+" 됩니다. 그런 다음 일반적인 최소제곱 식으로 모형의 모수를 계산합니다. 이때 X 행렬의 열은 더 이상 직교하지 않으므로 "
+":math:`\\mathbf{X}^T\\mathbf{X}`\\ 는 대각 행렬이 아니지만, 대각 행렬에 가깝습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Similarly, it might be discovered that temperature cannot be set to 475K when the other factor, "
+"for example concentration, is also at its high level. This might be due to physical or safety "
+"constraints. On the other hand, :math:`T=475K` can be used when concentration is at its low level."
+" This case is the same as described above: set the temperature to the closest possible value for "
+"that experiment, and then analyze the data using a least squares model. The case when the "
+"constraint is known ahead of time is :ref:`dealt with later on <DOE-handling-constraints>`, but in"
+" this case, the constraint was discovered just as the run was to be performed."
+msgstr ""
+"마찬가지로, 다른 요인(예: 농도)도 높은 수준일 때는 온도를 475K로 설정할 수 없다는 것을 알게 될 수도 있습니다. 이는 물리적 제약이나 안전상의 제약 때문일 수 "
+"있습니다. 반면 농도가 낮은 수준일 때는 :math:`T=475K`\\ 를 사용할 수 있습니다. 이 경우는 위에서 설명한 경우와 같습니다. 그 실험에서는 온도를 가능한 한 "
+"가까운 값으로 설정하고, 최소제곱 모형으로 데이터를 분석합니다. 제약을 미리 알고 있는 경우는 :ref:`뒤에서 다루며 <DOE-handling-constraints>`, "
+"여기서는 실험을 수행하려는 순간에 제약을 발견한 경우입니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Also see the section on :ref:`optimal designs <DOE-optimal-designs>` for how one can add one or "
+"more additional experiments to fix an existing bad set of experiments."
+msgstr "기존의 좋지 않은 실험 묶음을 보완하기 위해 하나 이상의 실험을 추가하는 방법은 :ref:`최적 설계 <DOE-optimal-designs>` 절도 참고하십시오."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The other case that happens occasionally is that samples are lost, or the final response value is "
+"missing for some reason. Not everything is lost: recall the main effects for a full :math:`2^k` "
+"factorial are estimated :math:`2^{k-1}` times, once at :ref:`each combination of the other factors"
+" <DOE-COST-vs-factorial-efficiency>`."
+msgstr ""
+"가끔 발생하는 또 다른 경우는 시료를 잃어버리거나 어떤 이유로 최종 반응값이 없는 경우입니다. 그렇다고 모든 것을 잃는 것은 아닙니다. 완전 :math:`2^k` 요인 설계의 "
+"주효과는 :ref:`다른 요인들의 각 조합 <DOE-COST-vs-factorial-efficiency>`\\ 에서 한 번씩, 모두 :math:`2^{k-1}`\\ 번 "
+"추정된다는 점을 떠올려 보십시오."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"If one or more experiments have missing :math:`y` values, you can still estimate these main "
+"effects, and sometimes the interaction parameters by hand. A main effect calculated by hand from "
+"the remaining pairs of runs is a main effect only if the interactions that involve that factor can"
+" be assumed negligible; otherwise each remaining difference is the effect of the factor at one "
+"particular setting of the other factors. Furthermore, if the least squares model was saturated, it"
+" becomes an underdetermined system: more unknowns than equations. You could choose to drop out "
+"higher-order interaction terms to reduce the equations to a square system: as many unknowns as "
+"equations. Then proceed to analyze the results from the least squares model as usual. There are "
+"actually slightly more sophisticated ways of dealing with this problem, as described by "
+":index:`Norman Draper <single: Draper, Norman>` in \"`Missing Values in Response Surface Designs "
+"<https://www.jstor.org/stable/1266729>`_\", *Technometrics*, **3**, 389-398, 1961."
+msgstr ""
+"하나 이상의 실험에서 :math:`y` 값이 없어도 이 주효과는 여전히 추정할 수 있으며, 때로는 교호작용 모수도 손으로 계산하여 추정할 수 있습니다. 남은 실험 쌍에서 손으로"
+" 계산한 주효과는, 그 요인이 포함된 교호작용을 무시할 수 있다고 가정할 수 있을 때에만 주효과입니다. 그렇지 않으면 남아 있는 각 차이는 다른 요인들이 특정한 설정에 있을 "
+"때의 그 요인의 효과입니다. 또한 최소제곱 모형이 포화 상태였다면, 미지수가 방정식보다 많은 과소결정 시스템이 됩니다. 이때 고차 교호작용 항을 제외하여 미지수의 수와 방정식의"
+" 수가 같은 시스템으로 줄일 수 있습니다. 그런 다음 평소처럼 최소제곱 모형의 결과를 분석합니다. 이 문제를 다루는 조금 더 정교한 방법도 있으며, :index:`Norman "
+"Draper <single: Draper, Norman>`\\ 가 \"`Missing Values in Response Surface Designs "
+"<https://www.jstor.org/stable/1266729>`__\", *Technometrics*, **3**, 389-398, 1961에서 설명합니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The above discussion illustrates clearly our preference for using the least squares model: whether"
+" the experimental design was executed accurately or not: the least squares model still works, as "
+"long as the runs available can support the terms in the model, whereas the :ref:`short cut tools "
+"<DOE-two-level-factorials>` developed for perfectly executed experiments will fail."
+msgstr ""
+"위의 논의는 우리가 최소제곱 모형을 선호하는 이유를 분명하게 보여 줍니다. 실험 설계를 정확하게 수행했든 그렇지 않든, 사용할 수 있는 실험으로 모형의 항을 추정할 수 있는 한"
+" 최소제곱 모형은 여전히 쓸 수 있습니다. 반면 완벽하게 수행한 실험을 위해 만든 :ref:`간편 계산 방법 <DOE-two-level-factorials>`\\ 은 쓸 수 "
+"없습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Handling of constraints"
+msgstr "제약의 처리"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Most engineering systems have limits of performance, either by design or from a safety standpoint."
+" It is also common that optimum production levels are found close to these constraints. The "
+"factorials we use in our experiments must, by necessity, span a wide range of operation so that we"
+" see systematic change in our response variables, and not merely measure noise. These large ranges"
+" that we choose for the factors often run up against constraints."
+msgstr ""
+"대부분의 공학 시스템에는 설계상의 이유나 안전상의 이유로 성능의 한계가 있습니다. 또한 최적의 생산 수준은 이러한 제약 가까이에 있는 경우가 흔합니다. 실험에 사용하는 요인 "
+"설계는 단순히 잡음을 측정하는 것이 아니라 반응 변수의 체계적인 변화를 볼 수 있도록 반드시 넓은 운전 범위에 걸쳐 있어야 합니다. 이렇게 요인의 범위를 넓게 선택하면 제약에 "
+"부딪히는 경우가 많습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A simple reactor example for 2 factors is shown: at high temperatures and high substrate "
+"concentrations we risk activating a different, undesirable side-reaction. The shaded region "
+"represents the constraint where we may not operate. We could for example replace the "
+":math:`(T_{+}, C_{+})` experiment with two others, and then analyze these 5 runs using least "
+"squares."
+msgstr ""
+"요인이 2개인 간단한 반응기의 예가 그림에 나와 있습니다. 온도가 높고 기질 농도도 높으면 원하지 않는 다른 부반응이 활성화될 위험이 있습니다. 음영으로 표시된 영역은 "
+"운전해서는 안 되는 제약을 나타냅니다. 예를 들어 :math:`(T_{+}, C_{+})` 실험을 다른 두 실험으로 대체한 다음, 이 5회의 실험을 최소제곱으로 분석할 수 "
+"있습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A square with temperature on the horizontal axis, from 425 K to 475 K, and concentration on the "
+"vertical axis, from low to high. A shaded triangle labelled Constraint covers the corner at high "
+"temperature and high concentration, and the run at that corner is crossed out. Five runs are "
+"marked: the other three corners, a point about half way along the top edge and a point about two "
+"thirds of the way up the right edge."
+msgstr ""
+"가로축은 425 K에서 475 K까지의 온도이고 세로축은 낮은 농도에서 높은 농도까지의 농도인 정사각형. Constraint(제약)라고 표시된 음영 삼각형이 온도와 농도가 모두"
+" 높은 꼭짓점을 덮고 있으며, 그 꼭짓점의 실험에는 X 표시가 되어 있습니다. 다섯 번의 실험이 표시되어 있는데, 나머지 세 꼭짓점, 위쪽 변의 중간쯤에 있는 점, 오른쪽 "
+"변에서 아래로부터 삼분의 이쯤 올라간 곳에 있는 점입니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Unfortunately, the columns of :math:`\\mathbf{X}` for these 5 runs are no longer orthogonal, so "
+"the coefficient estimates are correlated. We have lost orthogonality. We have also reduced the "
+"space (or volume when we have 3 or more factors) spanned by the factorial design."
+msgstr ""
+"이 5회의 실험에 대한 :math:`\\mathbf{X}`\\ 의 열은 아쉽게도 더 이상 직교하지 않으므로 계수 추정치는 서로 상관이 있습니다. 직교성을 잃은 것입니다. 또한 "
+"요인 설계가 차지하는 공간(요인이 3개 이상이면 부피)도 줄었습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"It is easy to find experiments that obey the constraints for 2-factor cases: run them on the "
+"corner points. But for 3 or more factors the constraints form planes that cut through a cube. We "
+"then use :ref:`optimal designs <DOE-optimal-designs>` to determine where to place our experiments."
+" A D-optimal design works well for constraint-handling because it places the experiments, within "
+"the constraints, so that the model's coefficients are estimated as precisely as possible, jointly."
+" It does this by maximizing the determinant of :math:`\\mathbf{X}^T\\mathbf{X}`, which is why it "
+"is called D-optimal."
+msgstr ""
+"요인이 2개인 경우에는 제약을 지키는 실험을 쉽게 찾을 수 있습니다. 꼭짓점에서 실험하면 됩니다. 그러나 요인이 3개 이상이면 제약은 정육면체를 자르는 평면이 됩니다. 이때는 "
+":ref:`최적 설계 <DOE-optimal-designs>`\\ 를 사용하여 실험의 위치를 정합니다. D-최적 설계는 제약을 처리하는 데 적합합니다. 제약을 지키면서 모형의 "
+"모든 계수를 동시에 가능한 한 정밀하게 추정할 수 있도록 실험을 배치하기 때문입니다. 이를 위해 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 "
+"행렬식(*determinant*)을 최대화하며, D-최적이라는 이름도 여기에서 나왔습니다."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"These designs are generated by a computer, using iterative algorithms. See the D-optimal reference"
+" in the :ref:`section on optimal designs <DOE-optimal-designs>` for more information."
+msgstr ""
+"이러한 설계는 컴퓨터가 반복 알고리즘을 사용하여 만듭니다. 자세한 내용은 :ref:`최적 설계 절 <DOE-optimal-designs>`\\ 에 있는 D-최적 관련 참고 "
+"문헌을 참고하십시오."
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Mixture designs"
+msgstr "혼합물 설계"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Recipe experiments, where the factors are ingredient proportions that must sum to a constant, need"
+" their own designs and models. This topic has its own section: see :ref:`mixture experiments <DOE-"
+"mixture-experiments>`."
+msgstr ""
+"레시피 실험에서는 요인이 원료의 비율이고 그 합이 일정해야 하므로, 고유한 설계와 모형이 필요합니다. 이 주제는 별도의 절에서 다룹니다. :ref:`혼합물 실험 <DOE-"
+"mixture-experiments>`\\ 을 참고하십시오."
