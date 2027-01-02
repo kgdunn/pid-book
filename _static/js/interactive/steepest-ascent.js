@@ -88,14 +88,13 @@ export default function (stage) {
     const reach = place.axial ? 2.6 : 1.5, [x, y] = [[T - reach * hT, T + reach * hT], [S - reach * hS, S + reach * hS]], own = (t, s) => model((t - T) / hT, (s - S) / hS);
     const ends = runs.map((r) => r.y), low = Math.min(...ends), step = [5, 10, 20, 50, 100].find((v) => (Math.max(...ends) - low) / v < 7) ?? 200;
     plot.ctx.save(); plot.ctx.beginPath(); plot.ctx.rect(px(X[0]), py(Y[1]), px(X[1]) - px(X[0]), py(Y[0]) - py(Y[1])); plot.ctx.clip();
-    plot.ctx.globalAlpha = 0.6;  // what the experimenter did before, in light gray
+    const violet = getComputedStyle(map).getPropertyValue("--past").trim();  // what the experimenter did before
     for (const [name, taken] of before) {
       const was = PLACES[name], { runs: made, arrow: way } = analyse(was);
-      square(was, c.muted, 1.5); arrow([was.T, was.S], along(was, way, taken), c.muted, 1.5);
-      for (const r of made) plot.dot(r.T, r.S, c.muted, 4);
-      for (let k = 0; k <= taken; k++) plot.dot(...along(was, way, k), c.muted, 4);
+      square(was, violet, 2); arrow([was.T, was.S], along(was, way, taken), violet, 2);
+      for (const r of made) plot.dot(r.T, r.S, violet, 4.5);
+      for (let k = 0; k <= taken; k++) plot.dot(...along(was, way, k), violet, 4.5);
     }
-    plot.ctx.globalAlpha = 1;
     drawContours(plot, contours(own, Array.from({ length: 30 }, (_, i) => (Math.floor(low / step) - 4 + i) * step), x, y, 30), c.accent, { width: 1.25, where: (line) => line.reduce((p, q) => (q[0] < p[0] ? q : p)) });
     square(place, c.fg, 2);
     for (const r of runs) plot.dot(r.T, r.S, r.t && r.s ? c.fg : c.ochre, 5);
@@ -103,10 +102,10 @@ export default function (stage) {
     if (far > 0) arrow(at(0), at(far), pink, 2.5);
     for (let k = 1; k <= steps + 1e-9; k++) plot.dot(...at(k), pink, 5);
     plot.ctx.restore();
-    if (top && inside(at(2))) {
-      const words = t("top of the model"), [x, y] = at(2).map((v, i) => (i ? py(v) : px(v))), half = plot.ctx.measureText(words).width / 2 + 3;
-      plot.ctx.fillStyle = c.card; plot.ctx.fillRect(x - 46 - half, y + 16, 2 * half, 16);
-      plot.text(...at(2), words, pink, "center", [-46, 28]);
+    if (top && inside(at(2))) {  // below the end of the arrow, at the right edge: clear of the runs before it
+      const words = t("top of the model"), y = py(at(far)[1]) + 24, wide = plot.ctx.measureText(words).width + 6;
+      plot.ctx.fillStyle = c.card; plot.ctx.fillRect(px(X[1]) - wide, y - 12, wide, 16);
+      plot.text(X[1], at(far)[1], words, pink, "right", [-3, 24]);
     }
     plot.ring(...here, pink, 7);
     plot.text(X[0], Y[1], t("Substrate concentration [g/L]"), c.fg, "left", [8, 14]);
