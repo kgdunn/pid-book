@@ -91,7 +91,7 @@ msgstr "총매출"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "05 January 2010"
-msgstr "2010년 일월 05일"
+msgstr "2010년 1월 05일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "Yes"
@@ -99,7 +99,7 @@ msgstr "예"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "12 January 2010"
-msgstr "2010년 일월 12일"
+msgstr "2010년 1월 12일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "No"
@@ -107,27 +107,27 @@ msgstr "아니요"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "19 January 2010"
-msgstr "2010년 일월 19일"
+msgstr "2010년 1월 19일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "26 January 2010"
-msgstr "2010년 일월 26일"
+msgstr "2010년 1월 26일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "02 February 2010"
-msgstr "2010년 이월 02일"
+msgstr "2010년 2월 02일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "09 February 2010"
-msgstr "2010년 이월 09일"
+msgstr "2010년 2월 09일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "16 February 2010"
-msgstr "2010년 이월 16일"
+msgstr "2010년 2월 16일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "23 February 2010"
-msgstr "2010년 이월 23일"
+msgstr "2010년 2월 23일"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""
@@ -652,7 +652,7 @@ msgid ""
 "twice its coefficient, so its standard error is :math:`2 \\times 0.78 = 1.57` and its interval is "
 "twice as wide."
 msgstr ""
-"다섯 계수의 신뢰구간은 아래와 같습니다. 어느 구간에도 영이 포함되지 않습니다. 효과는 계수의 두 배이므로, 효과의 표준오차는 :math:`2 \\times 0.78 = "
+"다섯 계수의 신뢰구간은 아래와 같습니다. 어느 구간에도 0이 포함되지 않습니다. 효과는 계수의 두 배이므로, 효과의 표준오차는 :math:`2 \\times 0.78 = "
 "1.57`\\ 이고 그 구간의 너비도 두 배입니다."
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
@@ -1007,7 +1007,7 @@ msgid ""
 "*together*. Changing either one alone by a coded unit leaves the ridge, and the model then "
 "predicts a lower response than at the centre."
 msgstr ""
-"이 표면은 :ref:`상승 능선 <DOE-RSM-canonical-analysis>`\\ 입니다. 고윳값 하나가 영에 가깝고, 정상점은 실험 영역에서 훨씬 벗어나 있습니다. "
+"이 표면은 :ref:`상승 능선 <DOE-RSM-canonical-analysis>`\\ 입니다. 고윳값 하나가 0에 가깝고, 정상점은 실험 영역에서 훨씬 벗어나 있습니다. "
 "바로 읽어 낼 수 있는 가장 좋은 설정은 없습니다. 그 대신 능선을 따라 움직이십시오. 교반 속도를 낮추는 것과 **동시에** 교반 시간을 늘리는 것입니다. 둘 중 하나만 한 "
 "코드화 단위만큼 바꾸면 능선에서 벗어나며, 그러면 모형은 중심보다 낮은 반응을 예측합니다."
 
@@ -2296,7 +2296,7 @@ msgid ""
 "zero *two factor* interaction term affects taste, and whether the interaction term reinforces the "
 "taste response variable, or counteracts it, when the settings you identified in part 2 are used."
 msgstr ""
-"앞 문항의 답은 위의 모형 식과 일치합니까? 특히 영이 아닌 **두 요인** 교호작용 항이 맛에 어떤 영향을 주는지, 그리고 2번에서 찾은 설정을 사용할 때 교호작용 항이 맛 "
+"앞 문항의 답은 위의 모형 식과 일치합니까? 특히 0이 아닌 **두 요인** 교호작용 항이 맛에 어떤 영향을 주는지, 그리고 2번에서 찾은 설정을 사용할 때 교호작용 항이 맛 "
 "반응 변수를 강화하는지 아니면 약화하는지 설명하십시오."
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
@@ -2359,7 +2359,7 @@ msgid ""
 msgstr ""
 "**P = DR**\\ 로 하면 네 번의 실험은 완전 요인 설계의 실험 5, 2, 3, 8입니다. **D**\\ 와 **R**\\ 의 표준 순서로 :math:`y = 3, 9,"
 " 3, 7`\\ 이며, 모형은 :math:`y = 5.5 + 2.5 x_D - 0.5 x_R - 0.5 x_P`\\ 입니다. 정의 관계 **I = DRP**\\ 에 따라 각 "
-"계수는 전체 모형의 다른 항과 별칭이 됩니다. **D**\\ 와 **R**\\ 의 계수는 그 별칭인 **RP**\\ 와 **DP**\\ 가 영이므로 변하지 않습니다. "
+"계수는 전체 모형의 다른 항과 별칭이 됩니다. **D**\\ 와 **R**\\ 의 계수는 그 별칭인 **RP**\\ 와 **DP**\\ 가 0이므로 변하지 않습니다. "
 "**P**\\ 의 계수는 **P**:math:`_\\text{original}` + **DR**:math:`_\\text{original}` :math:`= +0.25 - "
 "0.75 = -0.5`\\ 이고, 절편은 :math:`b_{0,\\text{original}}` + **DRP**:math:`_\\text{original}` :math:`= "
 "5.75 - 0.25 = 5.5`\\ 입니다."
@@ -2860,6 +2860,6 @@ msgid ""
 "that cannot be sold at that cost."
 msgstr ""
 ":math:`P`\\ 에서 비용 58달러/kg은 한계 56달러/kg보다 높으므로 :math:`d_2 = 0`\\ 이고, 따라서 수율이 얼마이든 :math:`D = "
-"\\sqrt{d_1 \\times 0} = 0`\\ 입니다. :math:`P`\\ 는 적합 영역 바깥에 있으며, 종합 만족도는 이를 낮은 점수가 아니라 영으로 나타냅니다. 이 "
+"\\sqrt{d_1 \\times 0} = 0`\\ 입니다. :math:`P`\\ 는 적합 영역 바깥에 있으며, 종합 만족도는 이를 낮은 점수가 아니라 0으로 나타냅니다. 이 "
 "성질 때문에 여기서는 보통 기하평균을 선택합니다. 산술평균이라면 :math:`P`\\ 의 점수는 :math:`(0.333 + 0)/2 = 0.167`\\ 이 되어, 그 "
 "비용으로는 팔 수 없는 제품이 좋은 수율로 일부 보완되었을 것입니다."
