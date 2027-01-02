@@ -7,7 +7,7 @@
 // leaves a blur: the same plane a little earlier, several times, each fainter. By itself the tool leaves out every point
 // in turn, strongly correlated and then uncorrelated.
 
-import { arrows, between, measure, meter, notches, result, slider, written } from "./parts.js";
+import { arrows, between, measure, meter, notches, result, slider, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, frame, redrawOn, sum, turnable } from "./plot.js";
 
@@ -43,22 +43,22 @@ const range = (fits) => [Math.min(...fits.map((f) => f.b1)), Math.max(...fits.ma
 export default function (stage) {
   stage.style = "--range: var(--ochre)";
   stage.innerHTML = `<div class="pid-tool__pair">
-      <div><canvas class="space" data-main tabindex="0" role="application" aria-label="Ten points and the plane through them in three dimensions, with the ten planes that leave out one point each. They fan out if x1 and x2 are correlated, and lie in a stack if they are not. The arrow keys turn the view." style="touch-action: pan-y pinch-zoom; cursor: grab"></canvas>
-        <p class="pid-tool__key"><span class="plain">The plane without one point, and the settings of x₁ and x₂ on the floor</span></p></div>
-      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="slopes" role="img" aria-label="The two slopes of the plane with all ten points, and without each of them."></canvas></div>
-        <p class="pid-tool__key"><span class="plain">Its two slopes, without each point in turn</span></p></div>
+      <div><canvas class="space" data-main tabindex="0" role="application" aria-label="${t("Ten points and the plane through them in three dimensions, with the ten planes that leave out one point each. They fan out if x1 and x2 are correlated, and lie in a stack if they are not. The arrow keys turn the view.")}" style="touch-action: pan-y pinch-zoom; cursor: grab"></canvas>
+        <p class="pid-tool__key"><span class="plain">${t("The plane without one point, and the settings of x₁ and x₂ on the floor")}</span></p></div>
+      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="slopes" role="img" aria-label="${t("The two slopes of the plane with all ten points, and without each of them.")}"></canvas></div>
+        <p class="pid-tool__key"><span class="plain">${t("Its two slopes, without each point in turn")}</span></p></div>
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("plane-r", "Correlation of x₁ and x₂", { min: 0, max: 0.97, step: 0.01, value: 0.97 })}
-        ${notches("plane-out", "Leave out", [...ALL.keys()].map((k) => k + 1).concat("None"), 0)}
+        ${slider("plane-r", t("Correlation of x₁ and x₂"), { min: 0, max: 0.97, step: 0.01, value: 0.97 })}
+        ${notches("plane-out", t("Leave out"), [...ALL.keys()].map((k) => k + 1).concat(t("None")), 0)}
         <button type="button" class="pid-tool__play"></button>
       </div>
       <div class="pid-tool__side">
-        ${meter("range", "Slope b₁ over the ten refits", '<span class="now"></span>')}
-        ${result("factor", "1 / (1 − r²) in the variance of b₁", '<span class="sum"></span>')}
-        <p class="pid-tool__hint">The mark on the bar is the range without correlation. At −0.97 the points 1 to 6 are the rows of the text, and 7 to 10 are added. Drag the left plot to turn it.</p>
+        ${meter("range", t("Slope b₁ over the ten refits"), '<span class="now"></span>')}
+        ${result("factor", t("1 / (1 − r²) in the variance of b₁"), '<span class="sum"></span>')}
+        <p class="pid-tool__hint">${t("The mark on the bar is the range without correlation. At −0.97 the points 1 to 6 are the rows of the text, and 7 to 10 are added. Drag the left plot to turn it.")}</p>
       </div>
     </div>`;
   const [space, slopes] = ["canvas.space", "canvas.slopes"].map((s) => stage.querySelector(s)), correlation = stage.querySelector("#plane-r"), leaving = stage.querySelector("#plane-out");
@@ -68,7 +68,7 @@ export default function (stage) {
   // The weights a little earlier, the oldest first, for the blur. None once the plane rests.
   function earlier() {
     return Array.from({ length: SAMPLES }, (_, k) => clock - (BLUR * (SAMPLES - k)) / SAMPLES)
-      .map((t) => trace.findLast(([at]) => at <= t)?.[1]).filter((w) => w && w.some((v, i) => Math.abs(v - weights[i]) > 0.004));
+      .map((then) => trace.findLast(([at]) => at <= then)?.[1]).filter((w) => w && w.some((v, i) => Math.abs(v - weights[i]) > 0.004));
   }
 
   function drawSpace(blur) {
@@ -120,7 +120,7 @@ export default function (stage) {
 
   let right;
   function drawSlopes(blur) {
-    right = frame(slopes, { ...RANGE, xTicks: [0.5, 1, 1.5, 2], yTicks: [0, 0.5, 1], xLabel: "slope b₁", yLabel: "slope b₂" });
+    right = frame(slopes, { ...RANGE, xTicks: [0.5, 1, 1.5, 2], yTicks: [0, 0.5, 1], xLabel: t("slope b₁"), yLabel: t("slope b₂") });
     const { c, ctx } = right, all = fit(points);
     fits.forEach((f) => {
       ctx.globalAlpha = 0.5; right.line([[all.b1, all.b2], [f.b1, f.b2]], c.accent, 1.25); ctx.globalAlpha = 1;
@@ -130,7 +130,7 @@ export default function (stage) {
     blur.forEach((old, k) => { const f = fit(points, old); ctx.globalAlpha = 0.05 + (0.2 * k) / SAMPLES; right.dot(f.b1, f.b2, c.ochre, 9); ctx.globalAlpha = 1; });
     const m = fit(points, weights);
     ctx.beginPath(); ctx.arc(right.px(m.b1), right.py(m.b2), 9, 0, 2 * Math.PI); ctx.strokeStyle = c.ochre; ctx.lineWidth = 2.5; ctx.stroke();
-    const [here, words] = out < 0 ? [all, "all ten"] : [fits[out], `without ${out + 1}`], side = here.b1 > 1.6 ? -1 : 1;
+    const [here, words] = out < 0 ? [all, t("all ten")] : [fits[out], t("without {0}", out + 1)], side = here.b1 > 1.6 ? -1 : 1;
     right.text(here.b1, here.b2, words, c.fg, side < 0 ? "right" : "left", [13 * side, 5]);
   }
 
@@ -138,15 +138,16 @@ export default function (stage) {
     const blur = earlier(), m = fit(points, weights), [low, high] = range(fits), still = range(refits(0)), size = Number(Math.abs(r).toFixed(4));
     drawSpace(blur);
     drawSlopes(blur);
-    measure(stage, "range", `${written(low)} to ${written(high)}`, high - low, still[1] - still[0]);
-    stage.querySelector(".now").textContent = `${out < 0 ? "All ten points" : `Without point ${out + 1}`}: b₁ = ${written(m.b1)}, b₂ = ${written(m.b2)}`;
+    measure(stage, "range", t("{0} to {1}", written(low), written(high)), high - low, still[1] - still[0]);
+    stage.querySelector(".now").textContent = out < 0 ? t("All ten points: b₁ = {0}, b₂ = {1}", written(m.b1), written(m.b2))
+      : t("Without point {0}: b₁ = {1}, b₂ = {2}", out + 1, written(m.b1), written(m.b2));
     stage.querySelector("output.factor").textContent = (1 / (1 - size * size)).toFixed(1);
     stage.querySelector(".sum").textContent = `1 / (1 − ${size}²)`;
     stage.querySelector('[for="plane-r"]').textContent = written(r);
     correlation.value = -r;
-    stage.querySelector('[for="plane-out"]').textContent = out < 0 ? "none" : `point ${out + 1}`;
+    stage.querySelector('[for="plane-out"]').textContent = out < 0 ? t("none") : t("point {0}", out + 1);
     leaving.value = out < 0 ? ALL.length : out;
-    leaving.setAttribute("aria-valuetext", out < 0 ? "none" : `point ${out + 1}`);
+    leaving.setAttribute("aria-valuetext", out < 0 ? t("none") : t("point {0}", out + 1));
   }
 
   function correlate(strength) {

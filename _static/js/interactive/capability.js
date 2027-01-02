@@ -3,7 +3,7 @@
 // and 95 cP, and the spreads, are those of the text. By itself the tool moves the mean away and back, then narrows the
 // spread: 1.5 sigma off the center at PCR = 2 gives the 3.4 defects per million of the text.
 
-import { arrows, glide, result, slider, written } from "./parts.js";
+import { arrows, glide, result, slider, t, written } from "./parts.js";
 import { tour } from "./play.js";
 import { below, density } from "./probability.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
@@ -21,22 +21,22 @@ export const rate = (f) => (f >= 0.0005 ? `${(100 * f).toFixed(f < 0.01 ? 2 : 1)
 
 export default function (stage) {
   const term = (key, name, over) => `<div class="${key}"><div class="bar"><output></output><i></i></div><b><span class="fraction"><span>${over}</span><span>${key === "pcr" ? "6σ" : "3σ"}</span></span></b><small class="sum"></small><small><b class="kind"></b></small><small>${name}</small></div>`;
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.4); cursor: ew-resize" aria-label="The distribution of the viscosity between the two specification limits. The left and right arrow keys move the mean, up and down change the spread."></canvas></div>
-    <p class="pid-tool__key"><span class="plain">Viscosity [cP]. Orange: outside the specification limits. Each step of the rulers is 3σ</span></p>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.4); cursor: ew-resize" aria-label="${t("The distribution of the viscosity between the two specification limits. The left and right arrow keys move the mean, up and down change the spread.")}"></canvas></div>
+    <p class="pid-tool__key"><span class="plain">${t("Viscosity [cP]. Orange: outside the specification limits. Each step of the rulers is 3σ")}</span></p>
     <div class="pid-tool__terms">
-      ${term("lower", "from the lower limit to the mean", "x̿ − LSL")}${term("pcr", "does not depend on the mean", "USL − LSL")}${term("upper", "from the mean to the upper limit", "USL − x̿")}
+      ${term("lower", t("from the lower limit to the mean"), "x̿ − LSL")}${term("pcr", t("does not depend on the mean"), "USL − LSL")}${term("upper", t("from the mean to the upper limit"), "USL − x̿")}
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("cap-mean", "Mean, x̿", { min: MEAN[0], max: MEAN[1], step: 0.25, value: 80 })}
-        ${slider("cap-sigma", "Standard deviation, σ", { min: SIGMA[0], max: SIGMA[1], step: 0.25, value: 5 })}
-        <div class="pid-tool__buttons"><button type="button" class="center">Center the mean</button><button type="button" class="pid-tool__play"></button></div>
+        ${slider("cap-mean", t("Mean, x̿"), { min: MEAN[0], max: MEAN[1], step: 0.25, value: 80 })}
+        ${slider("cap-sigma", t("Standard deviation, σ"), { min: SIGMA[0], max: SIGMA[1], step: 0.25, value: 5 })}
+        <div class="pid-tool__buttons"><button type="button" class="center">${t("Center the mean")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
         ${result("cpk", "C<sub>pk</sub>", '<span class="cpk-sum"></span>')}
-        ${result("outside", "Outside the limits", '<span class="outside-sum"></span>')}
-        <p class="pid-tool__hint">Drag the curve to move the mean. ppm: parts per million. Customers usually ask for a C<sub>pk</sub> of at least 1.33.</p>
+        ${result("outside", t("Outside the limits"), '<span class="outside-sum"></span>')}
+        <p class="pid-tool__hint">${t("Drag the curve to move the mean. ppm: parts per million. Customers usually ask for a C<sub>pk</sub> of at least 1.33.")}</p>
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), [meaning, spreading] = ["#cap-mean", "#cap-sigma"].map(find);
@@ -67,10 +67,10 @@ export default function (stage) {
       find(`.${key} output`).textContent = two(value);
       find(`.${key} .sum`).textContent = sum;
       find(`.${key} i`).style.cssText = `height: ${TALL * clamp(value, 0, TOP)}rem; background: var(--${own ? "ochre" : key === "pcr" ? "muted" : "accent"})`;
-      find(`.${key} .kind`).textContent = key === "pcr" ? "PCR: average" : same ? "equal" : own ? "smaller: Cpk" : "larger";
+      find(`.${key} .kind`).textContent = key === "pcr" ? t("PCR: average") : same ? t("equal") : own ? t("smaller: Cpk") : t("larger");
     }
     find("output.cpk").textContent = two(m.cpk);
-    find(".cpk-sum").textContent = `the smaller of ${two(m.lower)} and ${two(m.upper)}`;
+    find(".cpk-sum").textContent = t("the smaller of {0} and {1}", two(m.lower), two(m.upper));
     find("output.outside").textContent = rate(m.outside);
     find(".outside-sum").textContent = `Φ(${written((LSL - mean) / sigma)}) + 1 − Φ(${written((USL - mean) / sigma)})`;
     find('[for="cap-mean"]').textContent = `${mean.toFixed(2).replace(/\.?0+$/, "")} cP`;

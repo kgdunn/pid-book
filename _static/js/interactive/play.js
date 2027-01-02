@@ -11,7 +11,7 @@
 //   In the stage: a button with the class pid-tool__play, and, in the element that holds the plot, one
 //   with the class pid-tool__invite. It is shown while the tool plays, and travels with what moves.
 
-import { between } from "./parts.js";
+import { between, t } from "./parts.js";
 import { clamp } from "./plot.js";
 
 const LONGEST = 50;  // ms: after a pause of the page, the play goes on from where it was
@@ -101,7 +101,7 @@ export function autoplay(stage, { begin, step, end = () => {} }) {
     invite.style.opacity = shown = 0;  // not before it has its place
     side = null;
     button.textContent = on ? "❚❚" : "▶";
-    button.title = on ? "Pause" : "Play";
+    button.title = on ? t("Pause") : t("Play");
     button.setAttribute("aria-label", button.title);
     spoken?.setAttribute("aria-live", on ? "off" : "polite");  // a screen reader hears only what its reader did
     go();

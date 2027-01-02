@@ -248,10 +248,15 @@ the directive, just before the figure, or the PDF loses it. To add a tool:
    and the question must ask for something that the play does not show. Bars, sliders and keys are in
    `parts.js`. Import such a file as `./parts.js`: the page then asks for it with its hash, so that no
    cache can pair a new tool with an old copy.
-2. Put its styles in `_static/css/interactive.css`, in the theme's colours.
-3. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
-   tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`.
-4. Run `make html`, then `make check-interactive`.
+2. Write its texts in English only, each as `t("The mean shifts after sample {0}.", when)`, with `t` from
+   `parts.js`: a whole sentence, in double quotes, on one line. The weekly translation collects them from
+   the script into `locale/tools.csv` and translates them, and the question of `:ask:` as well. Until
+   then a translated page shows them in English.
+3. Put its styles in `_static/css/interactive.css`, in the theme's colours.
+4. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
+   tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`. That check also finds a text
+   that does not go through `t()`.
+5. Run `make html`, then `make check-interactive`.
 
 Every drag also works with the arrow keys, a tool fits a 375 px phone, and it loads nothing from
 another site. The plan, with the test that decides whether a tool is worth building, is

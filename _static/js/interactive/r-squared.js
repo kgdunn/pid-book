@@ -2,7 +2,7 @@
 // the book's four panels. One slider brings the same 40 points closer together in x, the other makes the
 // same 40 errors larger. Only the second changes S_E. By itself the tool moves one of the two at a time.
 
-import { arrows, measure, meter, slider } from "./parts.js";
+import { arrows, measure, meter, slider, t } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, fit, frame, redrawOn } from "./plot.js";
 
@@ -27,16 +27,16 @@ export default function (stage) {
   stage.className = "pid-tool__grid";
   stage.style = "--r2: var(--accent); --se: var(--ochre)";
   stage.innerHTML = `<div>
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas tabindex="0" role="application" aria-label="Scatter plot of 40 points with the fitted line. The left and right arrow keys change the spread of x, up and down the size of the error."></canvas></div>
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas tabindex="0" role="application" aria-label="${t("Scatter plot of 40 points with the fitted line. The left and right arrow keys change the spread of x, up and down the size of the error.")}"></canvas></div>
       <button type="button" class="pid-tool__play"></button>
     </div>
     <div class="pid-tool__side">
-      ${slider("r2-range", "Range of x", { min: 2 * HALF[0], max: 2 * HALF[1], step: 0.2, value: 20 })}
-      ${slider("r2-error", "Size of the error", { min: ERROR[0], max: ERROR[1], step: 0.05, value: 1 })}
+      ${slider("r2-range", t("Range of x"), { min: 2 * HALF[0], max: 2 * HALF[1], step: 0.2, value: 20 })}
+      ${slider("r2-error", t("Size of the error"), { min: ERROR[0], max: ERROR[1], step: 0.05, value: 1 })}
       ${meter("r2", "R²")}
-      ${meter("se", "S<sub>E</sub>", "typical size of a prediction error")}
-      <p class="pid-tool__hint">The band is two standard errors on each side of the line: most new points would fall in it.</p>
+      ${meter("se", "S<sub>E</sub>", t("typical size of a prediction error"))}
+      <p class="pid-tool__hint">${t("The band is two standard errors on each side of the line: most new points would fall in it.")}</p>
     </div>`;
   const canvas = stage.querySelector("canvas"), [range, error] = ["#r2-range", "#r2-error"].map((s) => stage.querySelector(s));
   let now = [10, 1], plot, shown;

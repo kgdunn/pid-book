@@ -1,6 +1,10 @@
 // The parts that the tools beside this file share: numbers, bars, sliders, and the keys that move a point.
 import { clamp } from "./plot.js";
 
+/** A text that the reader sees, in the language of the page; {0}, {1} stand for the values. In an edition the page
+ *  brings its texts (locale/tools.csv). Every text goes through here: tools/check_interactive.mjs looks for others. */
+export const t = (text, ...values) => (globalThis.PID_TEXT?.[text] ?? text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+
 /** A number with a true minus sign, and no sign for zero; `plus` also writes the sign of a positive one. */
 export function written(v, digits = 2, plus = false) {
   const text = v.toFixed(digits), sign = Number(text);

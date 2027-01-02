@@ -3,7 +3,8 @@
 // fail when one does not start, does not play by itself or goes on after the reader has taken over,
 // cannot be used from the keyboard, is wider than a phone,
 // keeps the old colours after a switch to dark mode, asks another site for anything, or
-// leaves a reader without JavaScript, or with a printed page, without the static figure.
+// leaves a reader without JavaScript, or with a printed page, without the static figure, or
+// shows a text that cannot be translated, because it does not go through t() of parts.js.
 // TOOLS below adds what each tool must do. Its numbers are checked in tests/test_interactive.py.
 //
 // Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html] [<tool> ...]
@@ -60,6 +61,8 @@ async function swipe(page, places) {
   for (const place of places.slice(1)) await touch("touchMove", [place]).then(() => page.waitForTimeout(16));
   await touch("touchEnd", []);
 }
+/** Names, units and the columns of a data file, which are the same in every language. */
+const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|cP|ppm|kPa|kg|min|log)\b/g;
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
 
@@ -613,6 +616,32 @@ const jobs = found.flatMap((where) => [
       await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), from);
     }
   }),
+  // With every text of t() in brackets, no word stays outside them: not on the page, nor on a canvas.
+  () => open(where, {}, async (at) => {
+    const { page, tool, check } = at, seen = new Set();
+    const look = async () => {
+      for (const text of await tool.evaluate((t) => {
+        const found = [...drawn], walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+        for (const one of t.querySelectorAll("*")) for (const name of ["aria-label", "aria-valuetext", "title", "alt"]) if (one.hasAttribute(name)) found.push(one.getAttribute(name));
+        while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(".pid-tool__ask, style")) found.push(walk.currentNode.data);
+        return found;
+      })) seen.add(text);
+    };
+    await arrive(at);
+    for (let k = 0; k < 12; k++) await look().then(() => page.waitForTimeout(400));  // as it plays
+    for (const button of await tool.locator("button").all()) if (await button.isVisible()) await button.click().then(() => page.waitForTimeout(700)).then(look);
+    for (const slider of await tool.locator("input[type=range]").all()) {
+      const id = await slider.getAttribute("id"), [low, high] = await slider.evaluate((i) => [Number(i.min), Number(i.max)]);
+      for (const part of [0, 0.3, 0.7, 1]) await slide(tool, id, low + part * (high - low)).then(() => page.waitForTimeout(150)).then(look);
+    }
+    const left = [...seen].map((text) => text.replace(/⟦[^⟧]*⟧/g, " ").replace(NAMES, " ").trim()).filter((text) => /[A-Za-z]{2,}/.test(text));
+    check(!left.length, `these texts do not go through t(): ${[...new Set(left)].slice(0, 40).map((text) => JSON.stringify(text.slice(0, 90))).join(", ")}`);
+  }, (page) => page.addInitScript(() => {
+    window.PID_TEXT = new Proxy({}, { get: (_, text) => `⟦${String(text).replace(/<[^>]*>/g, "⟧$&⟦").replace(/\{\d\}/g, "⟧$&⟦")}⟧` });
+    window.drawn = new Set();
+    const fill = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...place) { drawn.add(String(text)); return fill.call(this, text, ...place); };
+  })),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
   () => open(where, { offline: "tool" }, async ({ page, box, tool, check }) => {
     await box.scrollIntoViewIfNeeded();

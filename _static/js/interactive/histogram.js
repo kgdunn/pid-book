@@ -3,7 +3,7 @@
 // between, line B shows two peaks. The density is a bar's count, divided by the 500 packages and by the width of the bin,
 // so the area of all bars stays 1. By itself the tool goes through the widths.
 
-import { arrows, notches, result } from "./parts.js";
+import { arrows, notches, result, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { clamp, frame, normal, redrawOn, seeded } from "./plot.js";
 
@@ -23,20 +23,20 @@ export function bins(values, width) {
 }
 
 export default function (stage) {
-  const panel = (k) => `<div><canvas ${k ? 'role="img"' : 'data-main tabindex="0" role="application"'} data-line="${k}" aria-label="Histogram of the mass of 500 packages of line ${"AB"[k]}.${k ? "" : " The left and right arrow keys change the width of the bins."}"></canvas></div>`;
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+  const panel = (k) => `<div><canvas ${k ? 'role="img"' : 'data-main tabindex="0" role="application"'} data-line="${k}" aria-label="${t("Histogram of the mass of 500 packages of line {0}.", "AB"[k])}${k ? "" : ` ${t("The left and right arrow keys change the width of the bins.")}`}"></canvas></div>`;
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
       <div class="pid-tool__pair">${panel(0)}${panel(1)}</div>
-      <p class="pid-tool__key"><span class="plain">Density, against the mass in grams. Below the axis: each of the 500 packages</span></p>
-      ${notches("bin-width", "Width of the bins", WIDTHS, 12)}</div>
+      <p class="pid-tool__key"><span class="plain">${t("Density, against the mass in grams. Below the axis: each of the 500 packages")}</span></p>
+      ${notches("bin-width", t("Width of the bins"), WIDTHS, 12)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${result("count", "Packages in the orange bar", '<span class="where"></span>')}
-        <p class="pid-tool__hint">Tap a bar to choose it. The counts of all bars add up to 500.</p>
+        ${result("count", t("Packages in the orange bar"), '<span class="where"></span>')}
+        <p class="pid-tool__hint">${t("Tap a bar to choose it. The counts of all bars add up to 500.")}</p>
         <button type="button" class="pid-tool__play"></button>
       </div>
       <div class="pid-tool__side">
-        ${result("relative", "Relative frequency", '<span class="relative-sum"></span>')}
-        ${result("density", "Density, per gram", '<span class="density-sum"></span>')}
+        ${result("relative", t("Relative frequency"), '<span class="relative-sum"></span>')}
+        ${result("density", t("Density, per gram"), '<span class="density-sum"></span>')}
       </div>
     </div>`;
   const find = (s) => stage.querySelector(s), canvases = [...stage.querySelectorAll("canvas")], sliding = find("#bin-width"), data = packages();
@@ -55,12 +55,12 @@ export default function (stage) {
       ctx.globalAlpha = 0.35;
       for (const v of data[k]) plot.line([[v, -0.0003], [v, -0.001]], c.fg, 1);
       ctx.globalAlpha = 1;
-      plot.text(X[0], Y[1], `Line ${"AB"[k]}`, c.fg, "left", [8, 28]);
+      plot.text(X[0], Y[1], t("Line {0}", "AB"[k]), c.fg, "left", [8, 28]);
       return plot;
     });
     const from = Math.floor(chosen[1] / width) * width, count = bins(data[chosen[0]], width).find(([v]) => v === from)?.[1] ?? 0, relative = count / N;
     find("output.count").textContent = count;
-    find(".where").textContent = `line ${"AB"[chosen[0]]}, from ${from} up to ${from + width} g`;
+    find(".where").textContent = t("line {0}, from {1} up to {2} g", "AB"[chosen[0]], from, from + width);
     find("output.relative").textContent = relative.toFixed(3);
     find(".relative-sum").textContent = `${count} / ${N}`;
     find("output.density").textContent = (relative / width).toFixed(4);

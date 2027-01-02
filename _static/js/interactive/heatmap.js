@@ -3,7 +3,7 @@
 // after another, and the raw data of that pair stand beside the map. By itself the tool goes from order to order, and
 // from cell to cell. The figure "Heatmap" of learnche.org/articles/how-to-visualize-similarity works the same way.
 
-import { arrows, result, written } from "./parts.js";
+import { arrows, result, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, frame, redrawOn, turnable } from "./plot.js";
 import { CLUSTERS, ENDS, NAMES, PAIRS, STEPS } from "./distillation.js";
@@ -21,27 +21,27 @@ export function correlation(i, j) {
 const outcome = NAMES.indexOf("VapourPressure"), every = NAMES.map((_, i) => i);
 /** The four orders of the text, each with its name and with what it puts side by side. */
 export const ORDERS = [
-  ["Reset", every, "The variables stand as the data set has them."],
-  ["By 1 − r", CLUSTERS.signed, "Variables that move together stand side by side."],
-  ["By 1 − |r|", CLUSTERS.absolute, "Variables that move together, or opposite to each other, stand side by side."],
-  ["Correlated with vapor pressure", [...every].sort((i, j) => correlation(outcome, j) - correlation(outcome, i)), "From the largest correlation with VapourPressure to the smallest."],
+  [t("Reset"), every, t("The variables stand as the data set has them.")],
+  [t("By 1 − r"), CLUSTERS.signed, t("Variables that move together stand side by side.")],
+  [t("By 1 − |r|"), CLUSTERS.absolute, t("Variables that move together, or opposite to each other, stand side by side.")],
+  [t("Correlated with vapor pressure"), [...every].sort((i, j) => correlation(outcome, j) - correlation(outcome, i)), t("From the largest correlation with VapourPressure to the smallest.")],
 ];
 /** The values of a variable in 256 steps, one for each day. */
 export const values = (i) => { const all = atob(STEPS), days = all.length / N; return Array.from({ length: days }, (_, k) => all.charCodeAt(i * days + k)); };
 
 const rgb = RAMP.map((c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)));
 const colour = (r) => { const at = clamp((r + 1) * 5, 0, 9.999), k = Math.floor(at); return `rgb(${rgb[k].map((v, c) => Math.round(v + (at - k) * (rgb[k + 1][c] - v)))})`; };
-const ease = (t) => { const u = clamp(t, 0, 1); return u * u * (3 - 2 * u); };
+const ease = (part) => { const u = clamp(part, 0, 1); return u * u * (3 - 2 * u); };
 
 export default function (stage) {
   stage.innerHTML = `<div class="pid-tool__buttons" style="margin-bottom: 0.75rem">${ORDERS.map(([name], k) => `<button type="button" class="choice" data-order="${k}">${name}</button>`).join("")}<button type="button" class="pid-tool__play"></button></div>
     <div class="pid-tool__grid">
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="map" data-main tabindex="0" role="application" style="aspect-ratio: ${1 / (1 - LABELS)}; touch-action: pan-y pinch-zoom; cursor: crosshair" aria-label="Heat map of the correlations between 27 variables of a distillation column. The arrow keys go from cell to cell."></canvas>
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="map" data-main tabindex="0" role="application" style="aspect-ratio: ${1 / (1 - LABELS)}; touch-action: pan-y pinch-zoom; cursor: crosshair" aria-label="${t("Heat map of the correlations between 27 variables of a distillation column. The arrow keys go from cell to cell.")}"></canvas>
         <p class="pid-tool__ramp"><i style="background: linear-gradient(90deg, ${RAMP.join()})"></i><span>−1</span><span>0</span><span>+1</span></p></div>
       <div class="pid-tool__side">
-        <canvas class="pair" role="img" style="aspect-ratio: 1.15" aria-label="Scatter plot of the raw data of the chosen pair."></canvas>
-        ${result("r", "Correlation, r", '<span class="names"></span>')}
+        <canvas class="pair" role="img" style="aspect-ratio: 1.15" aria-label="${t("Scatter plot of the raw data of the chosen pair.")}"></canvas>
+        ${result("r", t("Correlation, r"), '<span class="names"></span>')}
       </div>
     </div>
     <p class="pid-tool__note one says" style="min-height: 3em; margin-top: 0.6rem" aria-live="polite"></p>`;
@@ -52,8 +52,8 @@ export default function (stage) {
   const places = (now) => from.map((v, i) => v + (to[i] - v) * ease((now - started - (to[i] / N) * SPREAD) / MOVE));
   /** The place of the ring: on its way to the chosen cell, and with that cell when the rows slide. */
   function ring(now) {
-    const p = places(now), goal = pair.map((i) => p[i]), t = ease((now - moved) / 600);
-    return spot ? goal.map((v, k) => spot[k] + (v - spot[k]) * t) : goal;
+    const p = places(now), goal = pair.map((i) => p[i]), part = ease((now - moved) / 600);
+    return spot ? goal.map((v, k) => spot[k] + (v - spot[k]) * part) : goal;
   }
   function draw(now = performance.now()) {
     const ratio = devicePixelRatio || 1, w = map.clientWidth, h = map.clientHeight, ctx = map.getContext("2d"), css = getComputedStyle(map), token = (name) => css.getPropertyValue(`--${name}`).trim();
@@ -94,8 +94,8 @@ export default function (stage) {
     ctx.save(); ctx.translate(plot.px(0), plot.h - 7); axis(j, plot.px(255) - plot.px(0)); ctx.restore();
     ctx.save(); ctx.translate(24, plot.py(0)); ctx.rotate(-Math.PI / 2); axis(i, plot.py(0) - plot.py(255)); ctx.restore();
     find("output.r").textContent = written(r, 3);
-    find(".names").textContent = i === j ? `${NAMES[i]} with itself` : `${NAMES[i]} (up) and ${NAMES[j]} (across)`;
-    find(".says").textContent = ORDERS[order][2] + (touch && taken ? " To scroll the page, swipe beside the map." : "");
+    find(".names").textContent = i === j ? t("{0} with itself", NAMES[i]) : t("{0} (up) and {1} (across)", NAMES[i], NAMES[j]);
+    find(".says").textContent = ORDERS[order][2] + (touch && taken ? ` ${t("To scroll the page, swipe beside the map.")}` : "");
     for (const b of stage.querySelectorAll("[data-order]")) b.setAttribute("aria-pressed", Number(b.dataset.order) === order);
     draw();
   }

@@ -5,7 +5,7 @@
 // The correlation divides by the largest area that this spread in x and in y allows, when all points lie on a
 // straight line: the square root of (sum of squares of x) times (sum of squares of y).
 
-import { arrows, measure, meter, result, written } from "./parts.js";
+import { arrows, measure, meter, result, t, written } from "./parts.js";
 import { clamp, drag, frame, mean, redrawOn, sum } from "./plot.js";
 
 // The areas and what follows from them; `upto` counts only the first so many points.
@@ -25,16 +25,17 @@ export function area(v) {
 // The results, each with its formula and the numbers in it, so that a reader can redo the calculation. N does not
 // change. `last` adds the correlation, which the text defines after the covariance.
 const deviation = (v) => written(v, Math.abs(v) < 99.95 && Math.abs(v - Math.round(v)) > 0.05 ? 1 : 0, true);
-const signs = (a, b) => (a * b > 0 ? `both ${a > 0 ? "positive" : "negative"}, so blue` : "one positive and one negative, so orange");
+const reading = (a, b, ...values) => a * b <= 0 ? t("Length {0} × height {1} = {2}: one positive and one negative, so orange.", ...values)
+  : a > 0 ? t("Length {0} × height {1} = {2}: both positive, so blue.", ...values) : t("Length {0} × height {1} = {2}: both negative, so blue.", ...values);
 
 export const panel = (note, last = false) => `
   <div class="pid-tool__side">
     <p class="pid-tool__note one" aria-live="polite"></p>
-    ${meter("blue", "Blue area", "deviations with the same sign")}
-    ${meter("orange", "Orange area", "deviations with opposite signs")}
-    ${result("n", "Number of points, N", '<span class="freedom"></span>')}
-    ${result("covariance", "Covariance", '(blue − orange) / (N − 1)<br><span class="sum"></span>')}
-    ${last ? result("r", "Correlation", '(blue − orange) / largest area possible<br><span class="ratio"></span>') : ""}
+    ${meter("blue", t("Blue area"), t("deviations with the same sign"))}
+    ${meter("orange", t("Orange area"), t("deviations with opposite signs"))}
+    ${result("n", t("Number of points, N"), '<span class="freedom"></span>')}
+    ${result("covariance", t("Covariance"), `${t("(blue − orange) / (N − 1)")}<br><span class="sum"></span>`)}
+    ${last ? result("r", t("Correlation"), `${t("(blue − orange) / largest area possible")}<br><span class="ratio"></span>`) : ""}
     <p class="pid-tool__hint">${note}</p>
   </div>`;
 
@@ -73,13 +74,13 @@ export function board(stage, state, { taken }) {
     stage.querySelector(".covariance").textContent = area(m.covariance * per) + of(ux && `${ux}·${uy}`);
     stage.querySelector(".sum").textContent = `= (${area(blue)} − ${area(orange)}) / ${n - 1}`;
     stage.querySelector(".n").textContent = n;
-    stage.querySelector(".freedom").textContent = `so N − 1 = ${n - 1}`;
+    stage.querySelector(".freedom").textContent = t("so N − 1 = {0}", n - 1);
     if (stage.querySelector(".r")) {
       stage.querySelector(".r").textContent = written(m.r, 3);
       stage.querySelector(".ratio").textContent = `= (${area(blue)} − ${area(orange)}) / ${area(m.most * per)}`;
     }
-    stage.querySelector(".one").textContent = one === null ? "Tap a point to read its rectangle."
-      : `Length ${deviation((x[one] - m.mx) * per)}${of(ux)} × height ${deviation(y[one] - m.my)}${of(uy)} = ${area(m.products[one] * per)}: ${signs(x[one] - m.mx, y[one] - m.my)}.`;
+    stage.querySelector(".one").textContent = one === null ? t("Tap a point to read its rectangle.")
+      : reading(x[one] - m.mx, y[one] - m.my, deviation((x[one] - m.mx) * per) + of(ux), deviation(y[one] - m.my) + of(uy), area(m.products[one] * per));
     return m;
   }
 
@@ -112,5 +113,5 @@ export function board(stage, state, { taken }) {
   return { draw, plot: () => plot, choose: (i) => (chosen = i) };
 }
 
-export const canvas = (label) => `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-  <canvas tabindex="0" role="application" aria-label="${label} Page Up and Page Down choose a point, and the arrow keys move it."></canvas></div>`;
+export const canvas = (label) => `<div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+  <canvas tabindex="0" role="application" aria-label="${label} ${t("Page Up and Page Down choose a point, and the arrow keys move it.")}"></canvas></div>`;

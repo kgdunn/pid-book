@@ -17,6 +17,13 @@ def book(tmp_path, monkeypatch):
     """A folder with one page, of which the first paragraph is translated into German."""
     monkeypatch.setattr(translate, "ROOT", tmp_path)
     monkeypatch.setattr(translate, "image_texts", lambda page: set())
+    scripts = tmp_path / "_static" / "js" / "interactive"
+    scripts.mkdir(parents=True)
+    (scripts / "chart.js").write_text('x = t("Signal after {0} runs.", n) + t("Play");', "utf-8")
+    (scripts / "play.js").write_text('t("Play"); start("no text of a tool");', "utf-8")
+    header = ",".join(["Where", "English", *translate.COLUMNS.values()])
+    (tmp_path / "locale").mkdir()
+    (tmp_path / translate.TOOLS).write_text(f"{header}\nold,Gone,x,x,x,x,x,x,x,x,x\n", "utf-8")
     translate.write("de", PAGE, ENGLISH[:1], {ENGLISH[0]: "Die Grenze ist :math:`3\\sigma`."})
     return {PAGE: ENGLISH}
 
@@ -202,3 +209,26 @@ def test_a_slip_in_the_english_is_listed_once_with_the_number_of_readers(
     assert found.count("No verb.") == 1
     translate.write_slips([], book)
     assert not (tmp_path / "_build" / "english.md").exists()
+
+
+def test_the_texts_of_the_tools_are_collected_from_their_scripts(book):
+    rows = translate.table(translate.TOOLS)
+    assert [(row["English"], row["Where"]) for row in rows] == [
+        ("Signal after {0} runs.", "chart"),
+        ("Play", "chart play"),
+    ]
+
+
+def test_a_text_of_a_tool_is_translated_in_its_column(book, monkeypatch):
+    texts = [row["English"] for row in translate.table(translate.TOOLS)]
+    wrong, right = "Signal nach Läufen.", "Signal nach {0} Läufen."
+    sent = claude(monkeypatch, {0: wrong, 1: "Abspielen"}, {0: right}, {})
+    translate.translate_language(None, [], {translate.TOOLS: texts}, "de", 60_000)
+    assert 'number="0" of="chart"' in sent[0][0]["text"]
+    assert "places for values" in sent[1]
+    assert translate.translated("de", translate.TOOLS) == dict(
+        zip(texts, (right, "Abspielen"), strict=True)
+    )
+    assert translate.translated("nl", translate.TOOLS) == {}
+    gap = translate.Gap(translate.TOOLS, 1, "Play")
+    assert "double quote" in translate.problems(gap, 'Das "Spiel"', "de")[0]

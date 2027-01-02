@@ -24,6 +24,10 @@ A paragraph that still fails stays in English, and the report names it. A page t
 language is written only when all of it is translated. ``.github/workflows/translations.yml`` runs
 this every week.
 
+The same goes for two tables of short texts, which count as a page each: ``locale/interface.csv``, the
+words around the pages, and ``locale/tools.csv``, the texts of the interactive tools. The second one is
+collected from the scripts: every ``t("...")`` in ``_static/js/interactive`` has a row.
+
 Both readers also name the slips that they notice in the English. ``_build/english.md`` lists them;
 nothing changes the English by itself.
 
@@ -42,6 +46,7 @@ import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 from typing import NamedTuple
 
 import anthropic
@@ -64,6 +69,9 @@ COLUMNS = {
     "ja": "Japanese",
     "ko": "Korean",
 }
+TOOLS = "locale/tools.csv"
+TABLES = ("locale/interface.csv", TOOLS)
+WRITING = Lock()  # the languages are translated side by side, and share the tables
 GROUP = 8_000  # English characters to translate in one request
 REVIEW = 24_000  # and to read: most pages in one request, since each request holds the whole page
 NO_BREAK = "\u00a0"
@@ -137,10 +145,46 @@ def has_words(english: str) -> bool:
 
 
 def catalogue(language: str, page: str) -> Path:
-    return ROOT / "locale" / language / "LC_MESSAGES" / f"{page}.po"
+    return ROOT / (page if page in TABLES else f"locale/{language}/LC_MESSAGES/{page}.po")
+
+
+def table(page: str) -> list[dict[str, str]]:
+    """The rows of a table of texts; those of the tools are what their scripts say today."""
+    with (ROOT / page).open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    if page != TOOLS:
+        return rows
+    have = {row["English"]: row for row in rows}
+    found: dict[str, list[str]] = defaultdict(list)
+    for script in sorted((ROOT / "_static" / "js" / "interactive").glob("*.js")):
+        for text in dict.fromkeys(
+            re.findall(r'\bt\("([^"]+)"', script.read_text(encoding="utf-8"))
+        ):
+            found[text].append(script.stem)
+    empty = dict.fromkeys(COLUMNS.values(), "")
+    return [
+        empty | have.get(text, {}) | {"Where": " ".join(scripts), "English": text}
+        for text, scripts in found.items()
+    ]
+
+
+def write_table(page: str, language: str, new: dict[str, str]) -> None:
+    with WRITING:
+        rows = table(page)
+        for row in rows:
+            row[COLUMNS[language]] = new.get(row["English"], row[COLUMNS[language]])
+        with (ROOT / page).open("w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(
+                file, ["Where", "English", *COLUMNS.values()], lineterminator="\n"
+            )
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 def translated(language: str, page: str) -> dict[str, str]:
+    if page in TABLES:
+        column = COLUMNS[language]
+        return {row["English"]: row[column] for row in table(page) if row[column]}
     path = catalogue(language, page)
     return {e.msgid: e.msgstr for e in polib.pofile(str(path)) if e.msgstr} if path.exists() else {}
 
@@ -155,7 +199,7 @@ def english_pages() -> dict[str, list[str]]:
     }
     if not pages:
         sys.exit("No English text in _build/locale: run `make gettext` first.")
-    return pages
+    return pages | {page: [row["English"] for row in table(page)] for page in TABLES}
 
 
 def find_gaps(pages: dict[str, list[str]], language: str) -> list[Gap]:
@@ -172,8 +216,11 @@ def find_gaps(pages: dict[str, list[str]], language: str) -> list[Gap]:
 
 def as_context(page: str, messages: list[str], texts: dict[str, str]) -> str:
     """A whole page for Claude: each paragraph in English, with its translation where there is one."""
+    where = (
+        {row["English"]: f' of="{row["Where"]}"' for row in table(page)} if page in TABLES else {}
+    )
     paragraphs = [
-        f'<paragraph number="{number}">\n<english>{message}</english>\n'
+        f'<paragraph number="{number}"{where.get(message, "")}>\n<english>{message}</english>\n'
         + (f"<translation>{texts[message]}</translation>\n" if message in texts else "")
         + "</paragraph>"
         for number, message in enumerate(messages)
@@ -202,6 +249,8 @@ def with_marks(english: str, language: str) -> str:
 
 def write(language: str, page: str, messages: list[str], new: dict[str, str]) -> None:
     """Write a page's catalogue: what it had, with the new texts, and without texts the page lost."""
+    if page in TABLES:
+        return write_table(page, language, new)
     path = catalogue(language, page)
     cells = {m: with_marks(m, language) for m in messages if not has_words(m)}
     texts = {m: text for m, text in cells.items() if text != m} | translated(language, page) | new
@@ -222,18 +271,17 @@ def write(language: str, page: str, messages: list[str], new: dict[str, str]) ->
     file.save(str(path))
 
 
-def is_image_text(gap: Gap) -> bool:
-    return " ".join(gap.english.split()) in image_texts(gap.page)
+def is_plain(gap: Gap) -> bool:
+    """Whether the text has no markup: an image description, or a text of a table."""
+    return gap.page in TABLES or " ".join(gap.english.split()) in image_texts(gap.page)
 
 
 def tidy(text: str, language: str, *, plain: bool = False) -> str:
     """Set the no-break spaces of the language, and the ``\\ `` that markup needs beside a letter.
 
-    ``plain`` is for an image description, which has no markup.
+    ``plain`` is for a text without markup.
     """
-    text = re.sub(
-        r"(<(?:https?|mailto)[^>`]+>`)_(?!_)", r"\1__", " ".join(text.split("\n")).strip()
-    )
+    text = re.sub(r"(<(?:https?|mailto)[^>`]+>`)_(?!_)", r"\1__", " ".join(text.split("\n")))
 
     def spaces(part: str) -> str:
         if language in ("es", "fr"):
@@ -247,6 +295,7 @@ def tidy(text: str, language: str, *, plain: bool = False) -> str:
     text = "".join(p if i % 2 else spaces(p) for i, p in enumerate(CODE.split(text)))
     if plain:
         return text
+    text = text.strip()
     parts = INLINE.split(text)
     for i in range(1, len(parts), 2):
         if re.search(r"[\w\u3000-\u303f\uff00-\uffef)\]}.,;!?%…]$", parts[i - 1]):
@@ -266,6 +315,11 @@ def problems(gap: Gap, text: str, language: str) -> list[str]:
         found.append(
             f"roles, targets or code differ: lost {[*(lost - new)]}, new {[*(new - lost)]}"
         )
+    places = r"\{\d\}|<[a-z/][^>]*>" if gap.page in TABLES else r"\{\d\}"
+    if sorted(re.findall(places, text)) != sorted(re.findall(places, gap.english)):
+        found.append("the places for values, such as {0}, or the tags differ")
+    if gap.page == TOOLS and '"' in text:
+        found.append("a straight double quote, which ends an attribute in the script")
     if not same_numbers(gap.english, text, language):
         found.append("the digits differ from the English")
     if sorted(re.findall(r"<(https?[^>]+)>", text)) != sorted(
@@ -277,8 +331,8 @@ def problems(gap: Gap, text: str, language: str) -> list[str]:
             found.append(f"an unpaired {sign}")
     if "\u2014" in text or ("\u2013" in text and "\u2013" not in gap.english):
         found.append("a dash used as punctuation")
-    if is_image_text(gap) and MARKUP.search(text) and not MARKUP.search(gap.english):
-        found.append("markup in an image description, where it prints as plain characters")
+    if is_plain(gap) and MARKUP.search(text) and not MARKUP.search(gap.english):
+        found.append("markup where it prints as plain characters")
     return found
 
 
@@ -324,7 +378,7 @@ class Translator:
         self.slips += [(group[0].page, slip) for slip in reply.parsed_output.english]
         gaps = {gap.number: gap for gap in group}
         texts = {
-            p.number: tidy(p.text, self.language, plain=is_image_text(gaps[p.number]))
+            p.number: tidy(p.text, self.language, plain=is_plain(gaps[p.number]))
             for p in reply.parsed_output.paragraphs
             if p.number in gaps
         }
@@ -339,7 +393,9 @@ class Translator:
         numbers = ", ".join(str(gap.number) for gap in group)
         request = (
             f"This page is partly translated into {COLUMNS[self.language]}. Translate these paragraphs "
-            f"of it: {numbers}. Use the words that the rest of the page uses. Return each translation "
+            f"of it: {numbers}. Use the words that the rest of the page uses. In a table of short texts, "
+            "`of` names the tool or the place that shows the text, and {0} stands for a value: put it "
+            "where the language wants it, and keep a label short. Return each translation "
             f"with the number of its paragraph, and write backslashes as the English has them.{SLIPS}"
         )
         texts, messages = self.ask(group, [self.question(context, request)])
@@ -559,7 +615,7 @@ def review(
             if gap is None:
                 continue
             old = translated(language, gap.page)[gap.english]
-            better = tidy(correction.text, language, plain=is_image_text(gap))
+            better = tidy(correction.text, language, plain=is_plain(gap))
             wrong = problems(gap, better, language)
             if better == old:
                 continue
@@ -653,7 +709,7 @@ def main() -> None:
         return
     client = anthropic.Anthropic()
     models = newest(client, "opus")
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(len(languages)) as pool:
         work = [
             pool.submit(translate_language, client, models, pages, language, chosen.limit)
             for language in languages

@@ -3,7 +3,7 @@
 // distribution of the same mean and standard deviation over it. By itself the tool raises the number of throws, for one
 // die after another.
 
-import { arrows, notches, result } from "./parts.js";
+import { arrows, notches, result, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { density } from "./probability.js";
 import { clamp, drag, frame, redrawOn, seeded, sum } from "./plot.js";
@@ -33,23 +33,23 @@ export function bias(die, face, p) {
 }
 
 export default function (stage) {
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
       <div class="pid-tool__pair">
-        <div><canvas class="die" data-main tabindex="0" role="application" aria-label="The probability of each face of the die, as six bars that can be dragged. The left and right arrow keys choose a face, up and down change its probability."></canvas>
-          <p class="pid-tool__key"><span class="plain">One throw: drag a bar to bias the die</span></p></div>
-        <div><canvas class="average" role="img" aria-label="The distribution of the average of the throws, with a normal distribution over it."></canvas>
-          <p class="pid-tool__key"><span class="solid">normal distribution</span> <span class="plain now"></span></p></div>
+        <div><canvas class="die" data-main tabindex="0" role="application" aria-label="${t("The probability of each face of the die, as six bars that can be dragged. The left and right arrow keys choose a face, up and down change its probability.")}"></canvas>
+          <p class="pid-tool__key"><span class="plain">${t("One throw: drag a bar to bias the die")}</span></p></div>
+        <div><canvas class="average" role="img" aria-label="${t("The distribution of the average of the throws, with a normal distribution over it.")}"></canvas>
+          <p class="pid-tool__key"><span class="solid">${t("normal distribution")}</span> <span class="plain now"></span></p></div>
       </div>
-      ${notches("clt-throws", "Throws in each average, n", THROWS, 0)}</div>
+      ${notches("clt-throws", t("Throws in each average, n"), THROWS, 0)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        <div class="pid-tool__buttons"><button type="button" class="choice" data-die="fair">Fair die</button><button type="button" class="choice" data-die="low">Mostly 1</button><button type="button" class="choice" data-die="two">Only 1 and 4</button></div>
-        ${result("one", "One average of n throws", '<span class="one-sum"></span>')}
-        <div class="pid-tool__buttons"><button type="button" class="again">Throw again</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons"><button type="button" class="choice" data-die="fair">${t("Fair die")}</button><button type="button" class="choice" data-die="low">${t("Mostly 1")}</button><button type="button" class="choice" data-die="two">${t("Only 1 and 4")}</button></div>
+        ${result("one", t("One average of n throws"), '<span class="one-sum"></span>')}
+        <div class="pid-tool__buttons"><button type="button" class="again">${t("Throw again")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
-        ${result("mean", "Mean μ, of a throw and of an average", '<span class="mean-sum"></span>')}
-        ${result("sd", "Standard deviation of an average", '<span class="sd-sum"></span>')}
+        ${result("mean", t("Mean μ, of a throw and of an average"), '<span class="mean-sum"></span>')}
+        ${result("sd", t("Standard deviation of an average"), '<span class="sd-sum"></span>')}
       </div>
     </div>`;
   const find = (s) => stage.querySelector(s), [left, right] = ["canvas.die", "canvas.average"].map(find), sliding = find("#clt-throws"), uniform = seeded(12);
@@ -60,7 +60,7 @@ export default function (stage) {
   }
   function draw() {
     const n = THROWS[place], m = calculate(die, n), all = totals(die, n), average = sum(faces) / n;
-    one = frame(left, { x: [0.4, 6.6], y: [0, HIGH], xTicks: [1, 2, 3, 4, 5, 6], yTicks: [0, 0.2, 0.4, 0.6, 0.8], yLabel: "probability" });
+    one = frame(left, { x: [0.4, 6.6], y: [0, HIGH], xTicks: [1, 2, 3, 4, 5, 6], yTicks: [0, 0.2, 0.4, 0.6, 0.8], yLabel: t("probability") });
     die.forEach((p, i) => {
       one.area([[i + 0.65, 0], [i + 0.65, p], [i + 1.35, p], [i + 1.35, 0]], one.c.accent);
       one.line([[i + 0.65, p], [i + 1.35, p]], i === face && document.activeElement === left ? one.c.ochre : one.c.fg, 3);  // the edge to take hold of
@@ -75,9 +75,9 @@ export default function (stage) {
 
     find(".now").textContent = `n = ${n}`;
     find("output.one").textContent = average.toFixed(2);
-    find(".one-sum").textContent = n === 1 ? `a single throw: ${faces[0]}` : `${n <= 6 ? `(${faces.join(" + ")})` : `a total of ${sum(faces)}`} / ${n}, the orange dot`;
+    find(".one-sum").textContent = n === 1 ? t("a single throw: {0}", faces[0]) : n <= 6 ? t("({0}) / {1}, the orange dot", faces.join(" + "), n) : t("a total of {0} / {1}, the orange dot", sum(faces), n);
     find("output.mean").textContent = m.mean.toFixed(2);
-    find(".mean-sum").textContent = "the same for every n";
+    find(".mean-sum").textContent = t("the same for every n");
     find("output.sd").textContent = m.average.toFixed(2);
     find(".sd-sum").textContent = `σ / √n = ${m.sd.toFixed(2)} / √${n}`;
     find('[for="clt-throws"]').textContent = n;

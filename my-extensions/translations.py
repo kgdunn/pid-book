@@ -22,6 +22,7 @@ import csv
 import html
 import json
 import re
+from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -126,6 +127,7 @@ COLUMNS = {
     "ja": "Japanese",
     "ko": "Korean",
 }
+TOOLS = Path(__file__).resolve().parents[1] / "_static" / "js" / "interactive"
 #: How a language separates thousands, where that is not with a comma.
 THOUSANDS = {
     **dict.fromkeys(("es", "fr"), "\u00a0"),
@@ -150,6 +152,9 @@ class Interface:
     changes, such as a number. Its first column says where a text is: ``page`` around the article,
     ``text`` also inside it, ``script`` when a script writes it, ``part`` for a piece of the
     tooltip with the reading time, and ``style`` for the tooltip of the copy button.
+
+    ``locale/tools.csv`` does the same for the interactive tools. Its first column names the scripts
+    in ``_static/js/interactive`` that write the text, and a page brings the texts of its own tools only.
     """
 
     def __init__(self, root: Path, language: str) -> None:
@@ -164,6 +169,11 @@ class Interface:
         self.parts = [(pattern(english), to) for english, to in having("part")]
         self.script, self.style = dict(having("script")), dict(having("style"))
         self.thousands = THOUSANDS.get(language, ",")
+        self.tools: dict[str, dict[str, str]] = {}
+        with Path(root, "locale", "tools.csv").open(encoding="utf-8", newline="") as file:
+            for r in csv.DictReader(file):
+                for script in r["Where"].split() if r[COLUMNS[language]] else []:
+                    self.tools.setdefault(script, {})[r["English"]] = r[COLUMNS[language]]
 
     def translate(self, text: str, table: list[tuple[re.Pattern, str]]) -> str:
         """One text of a page, as HTML writes it; unchanged when it is not one of the interface."""
@@ -194,17 +204,33 @@ class Interface:
                 pieces[i] = ATTRIBUTE.sub(
                     lambda found, t=table: found[1] + self.translate(found[2], t), piece
                 )
-        return "".join(pieces).replace("</head>", self.head() + "</head>", 1)
+        texts = self.script.copy()
+        for tool in set(re.findall(r'<div class="pid-interactive"[^>]*data-tool="([\w-]+)"', page)):
+            for script in scripts_of(tool):
+                texts |= self.tools.get(script, {})
+        return "".join(pieces).replace("</head>", self.head(texts) + "</head>", 1)
 
-    def head(self) -> str:
+    def head(self, texts: dict[str, str]) -> str:
         """What a page needs in its head: the texts of the scripts, and of the copy button."""
-        texts = json.dumps(self.script, ensure_ascii=False).replace("</", "<\\/")
+        texts = json.dumps(texts, ensure_ascii=False).replace("</", "<\\/")
         copy, copied = self.style["Copy"], self.style["Copied!"]
         return (
             f"<script>window.PID_TEXT={texts}</script>\n"
             f'<style>.copybtn::after{{content:"{copy}"!important}}'
             f'.copybtn.success::after{{content:"{copied}"!important}}</style>\n'
         )
+
+
+@cache
+def scripts_of(tool: str) -> frozenset[str]:
+    """A tool's script and every script that it imports, by name."""
+    found, waiting = set(), [tool]
+    while waiting:
+        name = waiting.pop()
+        found.add(name)
+        source = (TOOLS / f"{name}.js").read_text(encoding="utf-8")
+        waiting += set(re.findall(r'from "\./([\w-]+)\.js"', source)) - found
+    return frozenset(found)
 
 
 def pattern(english: str) -> re.Pattern:
