@@ -831,7 +831,7 @@ msgstr ""
 " :math:`|r| = 0.707` 并不矛盾：那个相关系数涉及二因子交互作用，而该模型不包含它们。仅就主效应和二次项而言，这个九次实验的 DSD "
 "是正交的。这一点只适用于四因子、九次实验的情形：较大的 DSD 的二次项列彼此相关，\\ :ref:`下一页 <DOE-omnibus-comparison>`\\ 上十三次实验的 DSD 的 "
 "VIF 就说明了这一点。）十三次实验的 OMARS 设计的最大 VIF 为 :math:`1.18`\\ ，平均值为 :math:`1.08`\\ ，这只使最差的标准误膨胀到 "
-":math:`\\sqrt{1.18} \\approx 1.09` 倍，即增大约百分之九。相对于多出的实验所提供的残差自由度和交互作用估计值，这个代价很小，完全可以接受。"
+":math:`\\sqrt{1.18} \\approx 1.09` 倍，即增大约 9%。相对于多出的实验所提供的残差自由度和交互作用估计值，这个代价很小，完全可以接受。"
 
 #: design-analysis-experiments/judging-and-comparing-designs.rst
 msgid "Bias from the terms left out: the alias matrix"
@@ -868,8 +868,8 @@ msgid ""
 "describes, turned outward. The VIF measures overlap among the terms in the model; the alias matrix"
 " measures overlap between those terms and the terms the model omits."
 msgstr ""
-"别名矩阵 :math:`\\mathbf{A}` 的每个元素，是一个省略的交互作用使一个拟合系数发生的偏移量：元素为零，该系数不受影响；元素为一，该系数就加上一整个单位的该交互作用。这与 VIF "
-"所描述的是同一种纠缠，只是转向了模型之外。VIF 衡量模型中各项之间的重叠；别名矩阵衡量这些项与模型所省略的项之间的重叠。"
+"别名矩阵 :math:`\\mathbf{A}` 的每个元素，是一个省略的交互作用使一个拟合系数发生的偏移量：元素为 0，该系数不受影响；元素为 1，该系数就加上一整个单位的该交互作用。这与 "
+"VIF 所描述的是同一种纠缠，只是转向了模型之外。VIF 衡量模型中各项之间的重叠；别名矩阵衡量这些项与模型所省略的项之间的重叠。"
 
 #: design-analysis-experiments/judging-and-comparing-designs.rst
 msgid ""
@@ -883,9 +883,9 @@ msgid ""
 " against."
 msgstr ""
 "这两个面向筛选的设计，其构造方式就是为了控制 :math:`\\mathbf{A}` 中最重要的各行。确定性筛选设计和 OMARS 设计使每个主效应与每个二阶项正交，因此 "
-":math:`\\mathbf{A}` 的主效应行恰好为零：存在但被省略的交互作用不会使主效应的估计值产生偏差。\\ **别名最少**\\ "
-"这一名称指的就是这一点。代价由二次项承担，它们的行不为零。\\ :ref:`综合比较 <DOE-omnibus-comparison>`\\ 报告了每个设计的 "
-":math:`\\mathbf{A}` 中绝对值最大的元素，因此这种偏差与它所权衡的方差列在同一张表中。"
+":math:`\\mathbf{A}` 的主效应行恰好为 0：存在但被省略的交互作用不会使主效应的估计值产生偏差。\\ **别名最少**\\ 这一名称指的就是这一点。代价由二次项承担，它们的行不为"
+" 0。\\ :ref:`综合比较 <DOE-omnibus-comparison>`\\ 报告了每个设计的 :math:`\\mathbf{A}` "
+"中绝对值最大的元素，因此这种偏差与它所权衡的方差列在同一张表中。"
 
 #: design-analysis-experiments/judging-and-comparing-designs.rst
 msgid ""
