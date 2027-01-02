@@ -46,7 +46,7 @@ The disadvantage of the paired test is that we lose degrees of freedom. Let's se
 
 	#.	Calculate the :math:`n` differences: :math:`w_1 = x_{B,1} - x_{A,1}; w_2 = x_{B,2} - x_{A,2}, \ldots` to create the sample of values :math:`\mathbf{w} = [w_1, w_2, \ldots, w_n]`
 
-	#.	Assume these values, :math:`w_i`, are independent, because they are taken on independent objects (people, base packages, sheets of paper, *etc*)
+	#.	Assume these values, :math:`w_i`, are independent, because they are taken on independent objects (people, base mixtures, sheets of paper, *etc*)
 
 	#.	Calculate the mean, :math:`\overline{w}` and the standard deviation, :math:`s_w`, of these :math:`n` difference values.
 

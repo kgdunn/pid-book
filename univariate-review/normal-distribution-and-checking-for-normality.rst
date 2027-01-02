@@ -281,7 +281,7 @@ Checking for normality: using a q-q plot
 
 Often we are not sure if a sample of data can be assumed to be normally distributed. This section shows you how to test whether the data are normally distributed, or not.
 
-Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the distribution function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we can use the ``norm.cdf()`` function to verify that.
+Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative distribution` function (inverse CDF). Recall the **cumulative distribution** is the area underneath the density function, :math:`p(z)`, which goes from :math:`-\infty` to :math:`z`. For example, the area from :math:`-\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we can use the ``norm.cdf()`` function to verify that.
 
 .. index:: inverse cumulative distribution
 

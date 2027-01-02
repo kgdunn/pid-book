@@ -885,7 +885,7 @@ The general approach for response surface modelling
 
 		\dfrac{\partial \hat{y}}{\partial x_1} = b_1  \qquad\qquad \dfrac{\partial \hat{y}}{\partial x_2} = b_2 \qquad \ldots
 
-	The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a certain amount, :math:`\Delta x_A`. Then move the other factors: :math:`\Delta x_i = \frac{b_i}{b_A} \Delta x_A`. For example, :math:`\Delta x_C` is moved by :math:`\frac{b_C}{b_A} \Delta x_A`.
+	The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a certain amount, :math:`\Delta x_A`. Then move the other factors: :math:`\Delta x_i = \frac{b_i}{b_A} \Delta x_A`. For example, :math:`x_C` is moved by :math:`\frac{b_C}{b_A} \Delta x_A`.
 
 	.. _kg-steepest-ascent:
 
