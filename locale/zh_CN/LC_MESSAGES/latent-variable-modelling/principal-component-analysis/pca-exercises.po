@@ -482,8 +482,8 @@ msgstr "识别异常值；去除它们，并重新拟合模型。"
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for"
-" each component show which part of the variability in the system is due the particular phenomenon "
-"modelled by that component."
+" each component show which part of the variability in the system is due to the particular "
+"phenomenon modelled by that component."
 msgstr "过程中的变异往往可以得到解释。每个成分的 :math:`R^2` 值和 :math:`Q^2` 值表明，系统的变异中有哪一部分是由该成分所建模的特定现象引起的。"
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst

@@ -93,7 +93,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "Die Zentrierung entfernt konstante Verschiebungen (englisch *bias*) aus den Daten, indem von jeder"
-" Spalte der Matrix |X| ihr Mittelwert abgezogen wird. Für die :math:`k^\\text{th}` Spalte:"
+" Spalte der Matrix |X| ihr Mittelwert abgezogen wird. Für die :math:`k`-te Spalte:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

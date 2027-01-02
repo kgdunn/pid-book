@@ -92,20 +92,20 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"따라서 :math:`t_{i,1}`\\ 은 첫 번째 성분에 대한 :math:`i^\\text{th}`\\ 번째 관측값의 스코어 값이며, 데이터의 "
-":math:`i^\\text{th}`\\ 번째 행 :math:`\\mathbf{x}_i`\\ 와 방향 벡터 |p1|\\ 의 선형결합입니다. 선형결합에는 :math:`K`\\ "
-"개의 항이 있다는 점에 주목하십시오. 즉 :math:`K`\\ 개의 변수 각각이 전체 스코어에 **기여합니다**."
+"따라서 :math:`t_{i,1}`\\ 은 첫 번째 성분에 대한 :math:`i`\\ 번째 관측값의 스코어 값이며, 데이터의 :math:`i`\\ 번째 행 "
+":math:`\\mathbf{x}_i`\\ 와 방향 벡터 |p1|\\ 의 선형결합입니다. 선형결합에는 :math:`K`\\ 개의 항이 있다는 점에 주목하십시오. 즉 "
+":math:`K`\\ 개의 변수 각각이 전체 스코어에 **기여합니다**."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
-msgstr ":math:`i^\\text{th}`\\ 번째 관측값의 두 번째 스코어 값도 비슷한 방법으로 계산할 수 있습니다."
+msgstr ":math:`i`\\ 번째 관측값의 두 번째 스코어 값도 비슷한 방법으로 계산할 수 있습니다."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "And so on, for the third and subsequent components. We can compactly write in matrix form for the "
 ":math:`i^\\text{th}` observation that:"
-msgstr "세 번째와 그 뒤의 성분도 마찬가지입니다. :math:`i^\\text{th}`\\ 번째 관측값에 대해 행렬 형태로 간결하게 쓰면 다음과 같습니다."
+msgstr "세 번째와 그 뒤의 성분도 마찬가지입니다. :math:`i`\\ 번째 관측값에 대해 행렬 형태로 간결하게 쓰면 다음과 같습니다."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

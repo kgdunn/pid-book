@@ -1282,10 +1282,9 @@ msgid ""
 "relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond "
 "about the 17th lag."
 msgstr ""
-"解决这个问题的一种方法是对数据进行二次抽样，即只把每第 :math:`k^\\text{th}` 个数据点用作原始数据，其中 :math:`k` "
-"要足够大，使抽取的值不再相关，然后由抽取的数据构成子组。使用\\ `自相关函数 <https://en.wikipedia.org/wiki/Autocorrelation>`__\\ "
-"来验证相关的程度，下面的代码用 ``statsmodels`` 中的 ``plot_acf(...)`` 画出它。\\ ``plot_acf(CO2)`` 表明，在大约第 17 "
-"个滞后之后，原始数据中的自相关就很小了。"
+"解决这个问题的一种方法是对数据进行二次抽样，即只把每第 :math:`k` 个数据点用作原始数据，其中 :math:`k` 要足够大，使抽取的值不再相关，然后由抽取的数据构成子组。使用\\ "
+"`自相关函数 <https://en.wikipedia.org/wiki/Autocorrelation>`__\\ 来验证相关的程度，下面的代码用 ``statsmodels`` 中的 "
+"``plot_acf(...)`` 画出它。\\ ``plot_acf(CO2)`` 表明，在大约第 17 个滞后之后，原始数据中的自相关就很小了。"
 
 #: process-monitoring/process-monitoring-exercises.rst
 msgid ""

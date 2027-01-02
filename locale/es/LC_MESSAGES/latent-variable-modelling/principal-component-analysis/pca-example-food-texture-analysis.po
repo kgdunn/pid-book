@@ -96,7 +96,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "El centrado elimina de los datos los términos de sesgo, restando el valor medio a cada columna de "
-"la matriz |X|. Para la columna :math:`k^\\text{th}`:"
+"la matriz |X|. Para la columna :math:`k`:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

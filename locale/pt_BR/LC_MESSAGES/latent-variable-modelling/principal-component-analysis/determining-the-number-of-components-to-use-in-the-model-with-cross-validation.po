@@ -102,7 +102,7 @@ msgstr ""
 "grupo 1, a linha 2 vai para o grupo 2, e assim por diante. Podemos reunir as linhas que pertencem "
 "ao primeiro grupo em uma nova matriz chamada :math:`\\mathbf{X}_{(1)}` e deixar para trás todas as"
 " outras linhas, de todos os outros grupos, que chamaremos de grupo :math:`\\mathbf{X}_{(-1)}`. "
-"Assim, em geral, para o :math:`g^\\text{th}` grupo, podemos dividir a matriz |X| em "
+"Assim, em geral, para o :math:`g`-ésimo grupo, podemos dividir a matriz |X| em "
 ":math:`\\mathbf{X}_{(g)}` e :math:`\\mathbf{X}_{(-g)}`."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst

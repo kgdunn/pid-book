@@ -56,7 +56,7 @@ This first principal component is fixed and we now add a second component to the
 	:scale: 70
 	:align: center
 
-What that means is that once we have settled on a direction for the second component, we calculate the scores values by perpendicularly projecting each observation towards this second direction vector. The score values for the second component are the locations along this line. As before, there will be some positive and some negative score values. This completes our second component:
+What that means is that once we have settled on a direction for the second component, we calculate the score values by perpendicularly projecting each observation towards this second direction vector. The score values for the second component are the locations along this line. As before, there will be some positive and some negative score values. This completes our second component:
 
 	* This second direction vector, called :math:`\mathbf{p}_2`, is also a :math:`K \times 1` vector. It is a unit vector that points in the direction of next-greatest variation.
 

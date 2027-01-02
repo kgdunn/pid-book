@@ -19,7 +19,7 @@ msgid ""
 "the :math:`i^\\text{th}` observation is defined as:"
 msgstr ""
 "PCA 模型中我们需要考虑的最后一个量，称为 Hotelling |T2| 值。有些 PCA 模型的成分数 :math:`A` 很多，用得分散点图对这些成分作初步筛查，就需要查看 "
-":math:`A(A-1)/2` 幅散点图。第 :math:`i^\\text{th}` 个观测的 |T2| 值定义为："
+":math:`A(A-1)/2` 幅散点图。第 :math:`i` 个观测的 |T2| 值定义为："
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -28,8 +28,8 @@ msgid ""
 "with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
-"其中各个 :math:`s_a^2` 值是常数：\\ :math:`s_a^2` 是第 :math:`a^\\text{th}` 个得分的方差，由用于建立模型的 :math:`N` "
-"个观测计算，分母为 :math:`N-1`\\ 。最简单的解释是，\\ |T2| 是一个标量，它概括了所有的得分值。\\ |T2| 还有以下一些性质："
+"其中各个 :math:`s_a^2` 值是常数：\\ :math:`s_a^2` 是第 :math:`a` 个得分的方差，由用于建立模型的 :math:`N` 个观测计算，分母为 "
+":math:`N-1`\\ 。最简单的解释是，\\ |T2| 是一个标量，它概括了所有的得分值。\\ |T2| 还有以下一些性质："
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "It is a positive number, greater than or equal to zero."

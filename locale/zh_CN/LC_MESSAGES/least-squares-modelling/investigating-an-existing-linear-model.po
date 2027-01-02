@@ -421,7 +421,7 @@ msgid ""
 msgstr ""
 "第一个回归的 p 值是无法解释的：它的推导假设误差相互独立，而 Durbin-Watson 统计量表明这一假设在这里不成立。对于类似随机游走的信号，恢复独立性的方法是对序列作差分。\\ "
 ":ref:`本节所述的 <LS-autocorrelation-test>`\\ 二次抽样方法，只有当自相关在若干个滞后之后逐渐消失时才有帮助。对于随机游走则没有帮助：取随机游走中每第 "
-":math:`k^\\text{th}` 个值，得到的仍然是随机游走，因此二次抽样后的序列与原来的序列具有同样强的自相关。"
+":math:`k` 个值，得到的仍然是随机游走，因此二次抽样后的序列与原来的序列具有同样强的自相关。"
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

@@ -514,8 +514,8 @@ msgstr ""
 "recuperar la independencia en una señal parecida a un paseo aleatorio. El submuestreo "
 ":ref:`descrito en esta sección <LS-autocorrelation-test>` solo ayuda cuando la autocorrelación "
 "desaparece después de un número de retardos. En un paseo aleatorio no desaparece: los valores "
-":math:`k^\\text{th}` (cada k-ésimo valor) de un paseo aleatorio forman de nuevo un paseo "
-"aleatorio, así que las series submuestreadas están tan autocorrelacionadas como las originales."
+":math:`k`-ésimos (cada k-ésimo valor) de un paseo aleatorio forman de nuevo un paseo aleatorio, "
+"así que las series submuestreadas están tan autocorrelacionadas como las originales."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

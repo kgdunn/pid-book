@@ -21,7 +21,7 @@ msgstr ""
 "La última cantidad de un modelo PCA que debemos considerar es el valor |T2| de Hotelling. Algunos "
 "modelos PCA tienen muchos componentes, :math:`A`, así que un primer examen de estos componentes "
 "con gráficos de dispersión de las puntuaciones (*scores*) exige revisar :math:`A(A-1)/2` gráficos."
-" El valor |T2| de la observación :math:`i^\\text{th}` se define como:"
+" El valor |T2| de la observación :math:`i` se define como:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -31,9 +31,9 @@ msgid ""
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
 "donde los valores :math:`s_a^2` son constantes: :math:`s_a^2` es la varianza de la puntuación "
-":math:`a^\\text{th}`, calculada con las :math:`N` observaciones usadas para construir el modelo, "
-"con :math:`N-1` en el denominador. La interpretación más sencilla es que |T2| es un número escalar"
-" que resume todas las puntuaciones. Otras propiedades de |T2|:"
+":math:`a`, calculada con las :math:`N` observaciones usadas para construir el modelo, con "
+":math:`N-1` en el denominador. La interpretación más sencilla es que |T2| es un número escalar que"
+" resume todas las puntuaciones. Otras propiedades de |T2|:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "It is a positive number, greater than or equal to zero."

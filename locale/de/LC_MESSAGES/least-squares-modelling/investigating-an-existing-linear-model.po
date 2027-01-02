@@ -518,9 +518,9 @@ msgstr ""
 "her, indem man die Differenzen aufeinanderfolgender Werte bildet (englisch *differencing*). Das "
 "Vorgehen, nur eine Teilmenge der Werte zu verwenden, das :ref:`in diesem Abschnitt beschrieben "
 "<LS-autocorrelation-test>` ist, hilft nur, wenn die Autokorrelation nach einigen Verzögerungen "
-"abklingt. Bei einem Random Walk ist das nicht der Fall: Nimmt man nur jeden :math:`k^\\text{th}` "
-"Wert eines Random Walks, so erhält man wieder einen Random Walk. Die so verkürzten Reihen sind "
-"also ebenso stark autokorreliert wie die ursprünglichen."
+"abklingt. Bei einem Random Walk ist das nicht der Fall: Nimmt man nur jeden :math:`k`-ten Wert "
+"eines Random Walks, so erhält man wieder einen Random Walk. Die so verkürzten Reihen sind also "
+"ebenso stark autokorreliert wie die ursprünglichen."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

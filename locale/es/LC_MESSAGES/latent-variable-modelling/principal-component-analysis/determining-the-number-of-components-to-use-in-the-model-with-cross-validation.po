@@ -102,8 +102,8 @@ msgstr ""
 "seleccionarse al azar, pero a menudo se seleccionan en orden: la fila 1 va al grupo 1, la fila 2 "
 "va al grupo 2, y así sucesivamente. Podemos reunir las filas del primer grupo en una nueva matriz "
 "llamada :math:`\\mathbf{X}_{(1)}` y dejar las filas de todos los demás grupos, que llamaremos "
-"grupo :math:`\\mathbf{X}_{(-1)}`. Así, en general, para el grupo :math:`g^\\text{th}`, podemos "
-"dividir la matriz |X| en :math:`\\mathbf{X}_{(g)}` y :math:`\\mathbf{X}_{(-g)}`."
+"grupo :math:`\\mathbf{X}_{(-1)}`. Así, en general, para el grupo :math:`g`, podemos dividir la "
+"matriz |X| en :math:`\\mathbf{X}_{(g)}` y :math:`\\mathbf{X}_{(-g)}`."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst
 msgid ""

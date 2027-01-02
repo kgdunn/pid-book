@@ -25,8 +25,8 @@ msgstr ""
 "8 Versuchen. Die Halbfraktion hätte 4 Läufe. Da sich 4 Läufe durch einen faktoriellen "
 ":math:`2^2`-Versuchsplan darstellen lassen, schreiben wir zunächst den üblichen faktoriellen "
 ":math:`2^2`-Versuchsplan für 2 beliebige Faktoren auf (in diesem Beispiel verwenden wir **A** und "
-"**B**, es können aber 2 beliebige Faktoren sein). Nun bilden Sie den :math:`3^\\text{rd}` Faktor "
-"als Produkt der ersten beiden, **C** = **AB**."
+"**B**, es können aber 2 beliebige Faktoren sein). Nun bilden Sie den :math:`3`. Faktor als Produkt"
+" der ersten beiden, **C** = **AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

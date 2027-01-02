@@ -103,7 +103,7 @@ msgstr ""
 " 2, e così via. Si possono raccogliere le righe che appartengono al primo gruppo in una nuova "
 "matrice, chiamata :math:`\\mathbf{X}_{(1)}`, e lasciare indietro tutte le altre righe di tutti gli"
 " altri gruppi, che chiameremo gruppo :math:`\\mathbf{X}_{(-1)}`. In generale, quindi, per il "
-":math:`g^\\text{th}` gruppo si può dividere la matrice |X| in :math:`\\mathbf{X}_{(g)}` e "
+":math:`g`-esimo gruppo si può dividere la matrice |X| in :math:`\\mathbf{X}_{(g)}` e "
 ":math:`\\mathbf{X}_{(-g)}`."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst

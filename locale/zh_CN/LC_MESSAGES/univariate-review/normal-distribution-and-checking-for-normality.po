@@ -548,8 +548,8 @@ msgid ""
 msgstr ""
 "对于这个真正的正态分布，排序后位于中间的数据点在标准化尺度上的 :math:`z` 值必定为 0.0（可以用 ``norm.ppf(0.5)`` 来验证）。根据定义，50% "
 "的数据应位于这个中点以下。第一个数据点位于 ``norm.ppf(1/N)``\\ ，第二个位于 ``norm.ppf(2/N)``\\ ，中间的数据点位于 ``norm.ppf(0.5)``\\"
-" ，以此类推。一般地，排序后的第 :math:`i^\\text{th}` 个点应位于 ``norm.ppf((i-0.5)/N)``\\ ，其中 :math:`i = 1, 2, "
-"\\ldots, N`\\ 。按照惯例减去 0.5，是因为 ``norm.ppf(1.0) = inf``\\ 。这样，我们就由逆累积分布函数构造出这个理论预期量的向量。"
+" ，以此类推。一般地，排序后的第 :math:`i` 个点应位于 ``norm.ppf((i-0.5)/N)``\\ ，其中 :math:`i = 1, 2, \\ldots, N`\\ "
+"。按照惯例减去 0.5，是因为 ``norm.ppf(1.0) = inf``\\ 。这样，我们就由逆累积分布函数构造出这个理论预期量的向量。"
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""

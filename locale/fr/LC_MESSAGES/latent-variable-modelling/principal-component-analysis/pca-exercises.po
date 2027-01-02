@@ -594,8 +594,8 @@ msgstr "Repérer les valeurs aberrantes, les retirer et ajuster de nouveau le mo
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for"
-" each component show which part of the variability in the system is due the particular phenomenon "
-"modelled by that component."
+" each component show which part of the variability in the system is due to the particular "
+"phenomenon modelled by that component."
 msgstr ""
 "La variabilité d'un procédé peut très souvent être interprétée. Les valeurs de :math:`R^2` et de "
 ":math:`Q^2` de chaque composante montrent quelle part de la variabilité du système est due au "

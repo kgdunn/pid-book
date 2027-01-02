@@ -75,12 +75,17 @@ def is_equation(message: str) -> bool:
     )
 
 
+# The "th" of "the i-th row". A translation writes it after the equation, in its own way, or not at all.
+ORDINAL = re.compile(r"\^(\{)?\\text\{(?:th|st|nd|rd)\}(?(1)\})")
+
+
 def split_equation(equation: str) -> tuple[str, list[str]]:
     """An equation without its words, and the words: those that a reader reads as text.
 
     A subscript, a symbol, a unit and an abbreviation are part of the equation. What stands under a
-    horizontal brace is written as a subscript, but it is read as text.
+    horizontal brace is written as a subscript, but it is read as text. An ordinal is left out.
     """
+    equation = ORDINAL.sub("", equation)
     frame, words, braces, i = "", [], [], 0
     labelled = -1  # where the last horizontal brace ends
     while i < len(equation):

@@ -439,8 +439,8 @@ msgid ""
 msgstr ""
 "첫 번째 회귀에서 얻은 p-값은 해석할 수 없습니다. p-값을 유도할 때 오차가 독립이라고 가정했는데, Durbin-Watson 통계량을 보면 여기서는 그 가정이 성립하지 않기"
 " 때문입니다. 확률보행과 비슷한 신호에서 독립성을 되찾는 방법은 계열의 차분을 구하는 것입니다. :ref:`이 절에서 설명한 <LS-autocorrelation-test>` "
-"부분 추출 방법은 일정한 수의 시차가 지나면 자기상관이 사라질 때에만 도움이 됩니다. 확률보행에서는 사라지지 않습니다. 확률보행에서 :math:`k^\\text{th}`\\ "
-"번째마다 하나씩 뽑은 값들도 다시 확률보행이므로, 부분 추출한 계열에는 원래의 계열만큼 강한 자기상관이 있습니다."
+"부분 추출 방법은 일정한 수의 시차가 지나면 자기상관이 사라질 때에만 도움이 됩니다. 확률보행에서는 사라지지 않습니다. 확률보행에서 :math:`k`\\ 번째마다 하나씩 뽑은 "
+"값들도 다시 확률보행이므로, 부분 추출한 계열에는 원래의 계열만큼 강한 자기상관이 있습니다."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

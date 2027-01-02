@@ -20,7 +20,7 @@ msgstr "这里总结 PCA 模型的各种性质，其中大多数已在前面各�
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
 "The model is defined by the direction vectors, or loadings vectors, called :math:`\\mathbf{p}_1, "
-"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each are a :math:`K \\times 1` vector, and can be "
+"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each is a :math:`K \\times 1` vector, and they can be "
 "collected into a single matrix, :math:`\\mathbf{P}`, a :math:`K \\times A` loadings matrix."
 msgstr ""
 "模型由方向向量（即载荷向量）\\ :math:`\\mathbf{p}_1, \\mathbf{p}_2, \\ldots, \\mathbf{p}_A` 定义；每一个都是 :math:`K "
@@ -29,7 +29,7 @@ msgstr ""
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
 "These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or "
-"more components. This line, plane or hyperplane define the latent variable model."
+"more components. This line, plane or hyperplane defines the latent variable model."
 msgstr "这些向量在只有一个成分时构成一条直线，有 2 个成分时构成一个平面，有 3 个或更多成分时构成一个超平面。这条直线、这个平面或超平面定义了潜变量模型。"
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
@@ -126,7 +126,7 @@ msgid ""
 " deviation of the :math:`a^\\text{th}` score."
 msgstr ""
 "向量 :math:`\\mathbf{t}_1` 的方差至少与向量 :math:`\\mathbf{t}_2` 的方差一样大。这是因为我们有意以这种方式求各个成分。用我们的记号表示：\\ "
-":math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ ，其中 :math:`s_a` 是第 :math:`a^\\text{th}` 个得分的标准差。"
+":math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ ，其中 :math:`s_a` 是第 :math:`a` 个得分的标准差。"
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

@@ -19,7 +19,7 @@ To choose which variables go in each block, you may use the rule of thumb that s
 
 PLS can be used for process monitoring and for optimizing the performance of a process. It is also widely used for new product development, or for improving existing products. In all these cases the |Y| block most often contains the outcome, or quality properties.
 
-However, PLS is most commonly used for prediction. And this is also a good way to introduce PLS. In (chemical) engineering processes we use it to develop software sensors (also known as inferential sensors) that predict time-consuming lab measurement in real-time, using the on-line data from our processes. In laboratories we use spectral data (e.g. NIR spectra) to predict the composition of a liquid; this is known as the :index:`calibration problem <single: multivariate calibration>`; once calibrated with samples of known composition we can predict the composition of future samples.
+However, PLS is most commonly used for prediction. And this is also a good way to introduce PLS. In (chemical) engineering processes we use it to develop software sensors (also known as inferential sensors) that predict time-consuming lab measurements in real-time, using the on-line data from our processes. In laboratories we use spectral data (e.g. NIR spectra) to predict the composition of a liquid; this is known as the :index:`calibration problem <single: multivariate calibration>`; once calibrated with samples of known composition we can predict the composition of future samples.
 
 But why use the PLS method at all?
 

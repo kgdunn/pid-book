@@ -102,16 +102,15 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"Así, :math:`t_{i,1}` es la puntuación de la observación :math:`i^\\text{th}` a lo largo del primer"
-" componente, y es una combinación lineal de la fila :math:`i^\\text{th}` de datos, "
-":math:`\\mathbf{x}_i`, y del vector de dirección |p1|. Observe que hay :math:`K` términos en la "
-"combinación lineal: cada una de las :math:`K` variables *contribuye* a la puntuación total."
+"Así, :math:`t_{i,1}` es la puntuación de la observación :math:`i` a lo largo del primer "
+"componente, y es una combinación lineal de la fila :math:`i` de datos, :math:`\\mathbf{x}_i`, y "
+"del vector de dirección |p1|. Observe que hay :math:`K` términos en la combinación lineal: cada "
+"una de las :math:`K` variables *contribuye* a la puntuación total."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
-msgstr ""
-"Podemos calcular de manera similar la segunda puntuación de la observación :math:`i^\\text{th}`:"
+msgstr "Podemos calcular de manera similar la segunda puntuación de la observación :math:`i`:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
@@ -119,7 +118,7 @@ msgid ""
 ":math:`i^\\text{th}` observation that:"
 msgstr ""
 "Y así sucesivamente para el tercer componente y los siguientes. En forma matricial, podemos "
-"escribir de manera compacta para la observación :math:`i^\\text{th}`:"
+"escribir de manera compacta para la observación :math:`i`:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

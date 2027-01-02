@@ -49,7 +49,7 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid "What would the loadings look like?"
-msgstr "Hoe zouden de ladingen eruitzien?"
+msgstr "Hoe zouden de ladingen (*loadings*) eruitzien?"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid "Build a PCA model now to verify your answers."
@@ -152,8 +152,8 @@ msgid ""
 "The data are from the :ref:`plastic pellets troubleshooting example <LVM-process-troubleshooting-"
 "plastic-pellets>`."
 msgstr ""
-"De gegevens komen uit het :ref:`voorbeeld over het opsporen van problemen met kunststofkorrels "
-"<LVM-process-troubleshooting-plastic-pellets>`."
+"De gegevens komen uit het :ref:`voorbeeld over probleemoplossing bij kunststofkorrels <LVM-"
+"process-troubleshooting-plastic-pellets>`."
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid ":math:`K = 6 + 1` designation of process outcome"

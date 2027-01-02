@@ -399,7 +399,7 @@ msgid ""
 ":math:`\\phi^k`, so for :math:`\\phi = 0.9` it falls below 0.1 only at :math:`k = 22`. A change "
 "can then go unseen for that many samples."
 msgstr ""
-"**减少样本。** 只使用每第 :math:`k^\\text{th}` 个值，其中 :math:`k` 要足够大，使这些值几乎互不相关。相隔 :math:`k` 个样本的值之间的相关系数为 "
+"**减少样本。** 只使用每第 :math:`k` 个值，其中 :math:`k` 要足够大，使这些值几乎互不相关。相隔 :math:`k` 个样本的值之间的相关系数为 "
 ":math:`\\phi^k`\\ ，因此当 :math:`\\phi = 0.9` 时，要到 :math:`k = 22` 才降到 0.1 以下。这样，变化可能在那么多个样本的时间内都不被发现。"
 
 #: process-monitoring/ewma-charts.rst

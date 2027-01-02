@@ -423,9 +423,9 @@ msgid ""
 ":math:`\\phi^k`, so for :math:`\\phi = 0.9` it falls below 0.1 only at :math:`k = 22`. A change "
 "can then go unseen for that many samples."
 msgstr ""
-"**더 적은 표본.** 매 :math:`k^\\text{th}`\\ 번째 값만 사용합니다. 이때 값들이 서로 거의 관련이 없도록 :math:`k`\\ 를 충분히 크게 합니다. "
-"표본 :math:`k`\\ 개만큼 떨어진 값 사이의 상관은 :math:`\\phi^k`\\ 이므로, :math:`\\phi = 0.9`\\ 이면 :math:`k = 22`\\ "
-"가 되어야 비로소 0.1 아래로 내려갑니다. 그러면 그만큼의 표본이 지나는 동안 변화를 보지 못할 수 있습니다."
+"**더 적은 표본.** 매 :math:`k`\\ 번째 값만 사용합니다. 이때 값들이 서로 거의 관련이 없도록 :math:`k`\\ 를 충분히 크게 합니다. 표본 "
+":math:`k`\\ 개만큼 떨어진 값 사이의 상관은 :math:`\\phi^k`\\ 이므로, :math:`\\phi = 0.9`\\ 이면 :math:`k = 22`\\ 가 "
+"되어야 비로소 0.1 아래로 내려갑니다. 그러면 그만큼의 표본이 지나는 동안 변화를 보지 못할 수 있습니다."
 
 #: process-monitoring/ewma-charts.rst
 msgid ""

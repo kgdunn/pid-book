@@ -27,8 +27,8 @@ msgstr ""
 "laten zien hoe u waarde uit deze gegevens kunt halen. Maar eerst introduceren we het begrip "
 "latente variabele, en in het bijzonder het model van de hoofdcomponentenanalyse (PCA, Engels "
 "*principal component analysis*), de basis van alle latentevariabelenmodellen. Daarna bekijken we "
-"verschillende manieren om onze databases te gebruiken voor interessante toepassingen, zoals het "
-"opsporen van problemen, softsensoren, procesbewaking en de ontwikkeling van nieuwe producten."
+"verschillende manieren om onze databases te gebruiken voor interessante toepassingen, zoals "
+"probleemoplossing, softsensoren, procesbewaking en de ontwikkeling van nieuwe producten."
 
 #: latent-variable-modelling/latent-variable-modelling.rst
 msgid "What we will cover"
@@ -62,7 +62,7 @@ msgstr "Algemeen"
 
 #: latent-variable-modelling/latent-variable-modelling.rst
 msgid ""
-"A collection of important latent variable publications are collected at "
+"A collection of important latent variable publications is available at "
 "https://literature.learnche.org"
 msgstr ""
 "Een verzameling belangrijke publicaties over latente variabelen is te vinden op "
