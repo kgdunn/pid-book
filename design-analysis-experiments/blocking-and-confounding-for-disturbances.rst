@@ -47,7 +47,7 @@ It is common for known, or controllable or measurable factors to have an effect 
 
 	-	*Known, but not measurable nor controlled*: There is not enough material to perform all :math:`2^3` runs, there is only enough for 4 runs. The impurity in either the first batch (batch 1) for 4 experiments, or the second batch (batch 2) for the other 4 runs will be different, and might either increase or decrease the response variable (we don't know the effect it will have).
 
-	-	*Known, measurable and controlled*: Reactor vessel A and B have a known, measurable effect on the output, :math:`y`. To control for this effect we perform all experiments in either reactor A or B, to prevent the reactor effect from :index:`confounding` (confusing) our results.
+	-	*Known, measurable and controlled*: Reactor vessels A and B have a known, measurable effect on the output, :math:`y`. To control for this effect we perform all experiments in either reactor A or B, to prevent the reactor effect from :index:`confounding` (confusing) our results.
 
 .. image:: ../figures/doe/blocking-factorial-3-factors.png
 	:align: left
@@ -61,7 +61,7 @@ In this section then we will deal with disturbances that are known, but their ef
 
 For example, if we don't have enough material for all :math:`2^3` runs, but only enough for 4 runs, the question is how to arrange the 2 sets of 4 runs so that the known, but unmeasurable disturbance from the impurity has the least effect on our results and interpretation of the 3 factors.
 
-Our approach is to intentionally *confound*  the effect of the disturbance with an effect that is expected to be the least significant. The :math:`A \times B \times C` interaction term is almost always going to be small for many systems, so we will split the runs that the first 4 are run at the low level of :math:`ABC` and the other four at the high level, as illustrated.
+Our approach is to intentionally *confound*  the effect of the disturbance with an effect that is expected to be the least significant. The :math:`A \times B \times C` interaction term is almost always going to be small for many systems, so we will split the runs so that the first 4 are run at the low level of :math:`ABC` and the other four at the high level, as illustrated.
 
 .. _kg-block:
 
@@ -92,7 +92,7 @@ Each group of 4 runs is called a *block* and the process of creating these 2 blo
 
 If the raw material has a significant effect on the response variable, then we will not be able to tell whether it was due to the :math:`A \times B \times C` interaction, or due to the raw material, since :math:`\hat{\beta}_{ABC} \rightarrow \underbrace{\text{ABC interaction}}_{\text{expected to be small}} + \text{raw material effect}`.
 
-In return for the small loss due to this confusion of effects, we can still estimate the main effects and two-factor interactions without bias, provided the effect of the disturbance is constant. Let's see how we get this result by denoting :math:`\widetilde{y}_i` as a :math:`y` response from the first batch of materials and let :math:`\mathring{y}_i` denote a response from the second batch.
+In return for the small loss due to this confusion of effects, we can still estimate the main effects and two-factor interactions without bias, provided the effect of the disturbance is constant. Let's see how we get this result by denoting :math:`\widetilde{y}_i` as a :math:`y` response from the first batch of materials and :math:`\mathring{y}_i` as a response from the second batch.
 
 .. _kg-contrast:
 

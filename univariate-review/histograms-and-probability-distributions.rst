@@ -47,7 +47,7 @@ Try creating a fictitious histogram for each of the following situations:
 
 In preparing the above histograms, what have you implicitly inferred about time-scales? These histograms show the long-term distribution (probabilities) of the system being considered. This is why *concepts of chance and random phenomena* can be used to describe systems and processes. Probabilities can be used to describe our long-term expectations. Let us contrast some long-term and short-term expectations next:
 
--	The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant mother would not know the sex.
+-	A long-term sex ratio at birth of 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant mother would not know the sex.
 -	The long-term data from a process shows an 85% output yield from our batch reactor; but tomorrow it could be 59% and the day after that 86%.
 -	We know that a fair die has a 16.67% chance of showing a 4 when thrown, but we cannot predict the value of the next throw.
 
@@ -71,12 +71,12 @@ Steps to creating a frequency distribution, illustrated with 4 examples, labelle
 
 	#.	Report the number of observations in the sample or population that fall within each bin (resolution step):
 
-		A.	number of metal pieces with appearance level "acceptable" and "unacceptable" are added up
-		B.	number of pieces with defect level 1, 2, 3, 4 are counted
-		C.	number of batches with yield inside each bin level are calculated
-		D.	number of temperature values inside each bin level are computed
+		A.	the numbers of metal pieces with appearance level "acceptable" and "unacceptable" are added up
+		B.	the number of pieces with each defect level (1, 2, 3, 4) is counted
+		C.	the number of batches with yield inside each bin level is calculated
+		D.	the number of temperature values inside each bin level is computed
 
-	#.	Plot the number of observations in category as a bar plot. If you plot the number of observations divided by the total number of observations, :math:`N`, then you are plotting the **relative frequency**.
+	#.	Plot the number of observations in each category as a bar plot. If you plot the number of observations divided by the total number of observations, :math:`N`, then you are plotting the **relative frequency**.
 
 The four cases are shown below. Notice how the resolution chosen in step 2 sets what the
 plot can show: A has two bars and can only report a proportion, B has four ordered grades,
