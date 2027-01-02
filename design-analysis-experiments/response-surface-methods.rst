@@ -248,10 +248,13 @@ model fits it less well and a second-order design is needed sooner.
 	:ask: Follow the arrow from the factorial. How far can you trust the model?
 	:keep:
 
-	.. figure:: ../figures/doe/RSM-base-case-combined.png
+	.. figure:: ../figures/doe/steepest-ascent-three-stages.png
 		:align: center
-		:scale: 100
-		:alt: Two contour plots titled Contours of profit per day ($), over temperature from 315 to 350 K and substrate concentration from about 0.3 to 2.7 g/L. Dotted contours show the profit rising from 0 at the lower left to a peak above 725 near 347 K and 1.55 g/L. The left plot shows the first factorial, points 1 to 4 around the baseline at 325 K and 0.75 g/L, and arrows from the baseline through point 5, near 330 K and 1.36 g/L, and point 6, near 335 K and 1.97 g/L, to point 7, near 340 K and 2.58 g/L. The right plot adds a second factorial, points 8 to 11, around point 6; four axial points, 13 to 16; an arrow from point 6 down and to the right to point 12, near 339 K and 1.38 g/L; and the contours of a second model, from 575 to 735, which are closed curves around a peak near 343 K and 1.6 g/L.
+		:width: 900px
+		:alt: Three contour plots of profit over temperature, from 315 to 352 K, and substrate concentration, from 0.25 to 2.75 g/L, and below each the profit along its arrow. Dotted contours show the true profit, with a top of 740 near 347 K and 1.57 g/L. First factorial, in green: runs 1 to 4 around the baseline at 325 K and 0.75 g/L, and an arrow through runs 5 and 6 to run 7, near 340 K and 2.58 g/L. Second factorial, in violet: runs 8 to 11 around run 6, and an arrow down and to the right through run 12, near 339 K and 1.38 g/L. With axial runs, in orange: runs 13 to 16 added to that square, and the closed contours of a model whose top is near 343 K and 1.6 g/L. In the lower plots the first two models are straight lines that leave the true profit after about one step; the third is a curve that stays close to it up to its top.
+
+		The three stages, each with its runs, the contours of its model and the direction of steepest
+		ascent. Dotted lines are the true profit, which is unknown in practice.
 
 A least squares model from the 4 factorial points (experiments 8, 9, 10, 11, run in random order), seems to show that the promising direction now is to increase temperature but decrease the substrate concentration.
 

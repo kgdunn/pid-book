@@ -132,8 +132,8 @@ export default function (stage) {
     find(".promised-sum").innerHTML = t("at x<sub>T</sub> = {0} and x<sub>S</sub> = {1}", written(steps * now.arrow[0], 2), written(steps * now.arrow[1], 2));
     find(".gives-at").textContent = t("at {0} K and {1} g/L", here[0].toFixed(here[0] % 1 > 0.01 ? 1 : 0), here[1].toFixed(2));
     const names = ["", "x_T", "x_S", "x_T x_S", "x_T^2", "x_S^2"];
-    writeModel(find(".model"), b.map((v, i) => [v, names[i]]), ["888.8", "888.88"], [1, 2]);
-    writeModel(find(".longest"), names.map((name) => [0, name]), ["888.8", "888.88"], [1, 2]);  // unseen: its room is there from the start
+    writeModel(find(".model"), b.map((v, i) => [v, names[i]]), ["888.88", "888.88"]);
+    writeModel(find(".longest"), names.map((name) => [0, name]), ["888.88", "888.88"]);  // unseen: its room is there from the start
     for (const part of [find(".model"), sliding.closest("label")]) part.style.setProperty("--accent", `var(${COLORS[latest]})`);
     find(".reveal").setAttribute("aria-pressed", open);
     for (const e of stage.querySelectorAll("[data-place]")) e.setAttribute("aria-pressed", e.dataset.place === key);

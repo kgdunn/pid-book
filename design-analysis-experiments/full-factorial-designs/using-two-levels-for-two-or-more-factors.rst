@@ -200,10 +200,13 @@ The data may also be visualized using an :ref:`interaction plot <DOE-fig-interac
 	:ask: Drag a point up or down. When does the effect of temperature depend on the substrate concentration?
 
 	.. _DOE-fig-interaction-plot-with-interaction:
-	.. image:: ../../figures/doe/factorial-two-level-line-plot-with-interaction.png
-		:alt: An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion is plotted against temperature, from its low to its high level: one line rises from 77 at experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at experiment 4. In the right panel the conversion is plotted against substrate concentration: one line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line is steeper.
+	.. figure:: ../../figures/doe/interaction-three-systems.png
 		:align: center
-		:scale: 100
+		:width: 900px
+		:alt: Three systems side by side, with no interaction, an interaction of 3% and one of 6%. In the upper row, interaction plots of the conversion at low and high temperature, with one line for low and one for high substrate concentration. Without interaction the lines are parallel: 76 to 81, and 83 to 88. With 3%: 77 to 79, and 81 to 89. With 6%: 78 to 77, and 79 to 90. In the lower row, the same four values at the corners of a square with the contours of the conversion: straight without interaction, and more curved the larger the interaction. Below each square stand the two effects of temperature and the equation of the system.
+
+		The four runs of the table have the interaction of 3%. The other two systems have the same main
+		effects, and differ only in their interaction.
 
 The lack of parallel lines is a clear indication of interaction. The temperature effect is stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at high levels of temperature. What is missing is an interaction term, given by the product of temperature and substrate. We represent this as  :math:`T \times S` and call it the temperature-substrate interaction term.
 
