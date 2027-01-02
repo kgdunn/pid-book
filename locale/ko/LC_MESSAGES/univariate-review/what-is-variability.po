@@ -1,0 +1,333 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/what-is-variability.rst
+msgid "What is variability?"
+msgstr "변동이란 무엇입니까?"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Life is pretty boring without :index:`variability`, and this book, and almost all the field of "
+"statistics would be unnecessary if things did not naturally vary."
+msgstr ""
+":index:`변동 <variability>`\\ (*variability*)이 없다면 삶은 꽤 지루할 것입니다. 그리고 만물이 자연적으로 변하지 않는다면 이 책도, 통계학 "
+"분야의 거의 전부도 필요 없을 것입니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled No variability: the thickness of 500 boards, in mils, against the board number is a "
+"horizontal line at 1680 mils."
+msgstr "제목이 No variability(변동 없음)인 그림: 판재 500개의 두께를 밀(mil) 단위로 판재 번호에 대해 나타냈으며, 1680밀에 있는 수평선입니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Fortunately, we have plenty of variability in the recorded data from our processes and systems:"
+msgstr "다행히 우리의 공정과 시스템에서 기록한 데이터에는 변동이 얼마든지 있습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "Raw material properties are not constant."
+msgstr "원료의 물성은 일정하지 않습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Unknown sources, often called \"*error*\" (note that the word :index:`error <single: error; "
+"statistical>` in statistics does not have the usual negative connotation from English). These "
+"errors are all sources of variation which our imperfect knowledge of the process cannot account "
+"for."
+msgstr ""
+"원인을 모르는 변동이 있으며, 흔히 \"**오차**\"(*error*)라고 부릅니다(통계학에서 쓰는 영어 단어 :index:`error <single: error; "
+"statistical>`\\ 에는 일상 영어에서와 같은 '잘못'이라는 부정적인 의미가 없다는 점에 유의하십시오). 이러한 오차는 모두 공정에 대한 우리의 불완전한 지식으로는 "
+"설명할 수 없는 변동의 원인입니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled Some variation: the thickness of 500 boards, in mils, against the board number. The "
+"values scatter randomly about a dashed line at 1680 mils, most of them between 1640 and 1720 mils."
+msgstr ""
+"제목이 Some variation(약간의 변동)인 그림: 판재 500개의 두께를 밀 단위로 판재 번호에 대해 나타냈습니다. 값들은 1680밀에 있는 파선 주위에 무작위로 흩어져"
+" 있으며, 대부분 1640밀과 1720밀 사이에 있습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Measurement and sampling variability: sensor drift, spikes, noise, recalibration shifts, errors in"
+" our sample analysis and laboratory equipment."
+msgstr "측정과 시료 채취에서 생기는 변동: 센서의 드리프트, 스파이크, 잡음, 재교정에 따른 이동, 시료 분석과 실험실 장비의 오차."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled A bit more variation: the thickness of 500 boards, in mils, against the board "
+"number, with a dashed line at 1680 mils. The values drift slowly between about 1657 and 1693 mils:"
+" they lie below the line for most of the boards from 20 to 410, and are lowest near board 400."
+msgstr ""
+"제목이 A bit more variation(조금 더 많은 변동)인 그림: 판재 500개의 두께를 밀 단위로 판재 번호에 대해 나타냈으며, 1680밀에 파선이 있습니다. 값들은"
+" 약 1657밀과 1693밀 사이에서 천천히 드리프트합니다. 20번부터 410번까지의 판재 대부분에서 파선보다 아래에 있으며, 400번 판재 근처에서 가장 낮습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "Production disturbances:"
+msgstr "생산 과정의 외란:"
+
+#: univariate-review/what-is-variability.rst
+msgid "external conditions change, such as ambient temperature, or humidity, and"
+msgstr "주변 온도나 습도와 같은 외부 조건이 변합니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "pieces of plant equipment break down, wear out and are replaced."
+msgstr "공장의 장비가 고장 나고, 마모되고, 교체됩니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled More variation, spikes and other real phenomena: the thickness of 500 boards, in "
+"mils, against the board number, with a dashed line at 1680 mils. The line has a gap from about "
+"board 175 to board 225, a spike up to about 1730 mils near board 315, and sudden drops to between "
+"1600 and 1640 mils near boards 245, 380, 445 and 470, each followed by a slow return to the dashed"
+" line."
+msgstr ""
+"제목이 More variation, spikes and other real phenomena(더 많은 변동, 스파이크, 그 밖의 실제 현상)인 그림: 판재 500개의 두께를 밀"
+" 단위로 판재 번호에 대해 나타냈으며, 1680밀에 파선이 있습니다. 선은 약 175번 판재부터 225번 판재까지 끊겨 있고, 315번 판재 근처에서 약 1730밀까지 올라가는"
+" 스파이크가 있습니다. 245번, 380번, 445번, 470번 판재 근처에서는 1600밀에서 1640밀 사이까지 갑자기 떨어지며, 그때마다 파선으로 천천히 돌아옵니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+":index:`Feedback control <single: feedback control>` systems introduce variability in your "
+"process, in order to reduce variability in another part of the process. Think of what a "
+":ref:`feedback control system <univariate_feedback_and_variability>` does. See page 222 or page "
+"879 of the freely available `textbook by Dr. Thomas Marlin <http://pc-textbook.mcmaster.ca>`_ for "
+"visual illustrations."
+msgstr ""
+":index:`되먹임 제어 <single: feedback control>` 시스템은 공정의 한 부분에서 변동을 줄이기 위해 다른 부분에 변동을 일으킵니다. :ref:`되먹임 "
+"제어 시스템 <univariate_feedback_and_variability>`\\ 이 무엇을 하는지 생각해 보십시오. 그림으로 된 설명은 무료로 볼 수 있는 `Dr. "
+"Thomas Marlin의 교과서 <http://pc-textbook.mcmaster.ca>`__ 222쪽이나 879쪽을 참조하십시오."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Operating staff: introduce variability into a process in feedback manner (i.e. they react to "
+"process upsets) or in a feed-forward manner, for example, to preemptively act on the process to "
+"counteract a known disturbance. By doing so they introduce variability into a process."
+msgstr ""
+"운전 담당자: 되먹임 방식(즉 공정의 이상에 대응함)이나 앞먹임 방식(예를 들어 알려진 외란을 상쇄하기 위해 공정에 미리 조치함)으로 공정에 변동을 일으킵니다. 이런 조치를 할"
+" 때마다 공정에 변동이 생깁니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"All this variability, although a good opportunity to keep many of us employed, comes at a price as"
+" described next."
+msgstr "이 모든 변동은 많은 사람에게 일자리를 주는 좋은 기회이기도 하지만, 다음에 설명하는 것처럼 대가가 따릅니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your final product"
+msgstr "최종 제품의 변동에 따르는 높은 비용"
+
+#: univariate-review/what-is-variability.rst
+msgid "**Assertion**"
+msgstr "**주장**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Customers expect both uniformity and low cost when they buy your product. Variability defeats both"
+" objectives."
+msgstr "고객은 제품을 살 때 균일성과 낮은 비용을 모두 기대합니다. 변동은 두 가지 목적을 모두 방해합니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "Three broad outcomes are possible when you sell a highly variable product:"
+msgstr "변동이 큰 제품을 판매하면 크게 세 가지 결과가 생길 수 있습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The customer may be totally unable to use your product for the intended purpose. Imagine a food "
+"ingredient such as fresh milk, or a polymer with viscosity that is too high, or a motor oil with "
+"unsuitable properties that causes engine failure."
+msgstr ""
+"고객이 제품을 원래의 용도로 전혀 사용할 수 없게 될 수 있습니다. 신선한 우유와 같은 식품 원료, 점도가 너무 높은 고분자, 물성이 적합하지 않아 엔진 고장을 일으키는 엔진 "
+"오일을 생각해 보십시오."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your product leads to poor performance.  The user must compensate for the poor properties through "
+"additional cost: more energy will be required to work with a polymer whose melting point is higher"
+" than expected, longer reaction times will be required if the catalyst purity is not at "
+"specification."
+msgstr ""
+"제품 때문에 성능이 나빠집니다. 사용자는 추가 비용을 들여 나쁜 물성을 보완해야 합니다. 녹는점이 예상보다 높은 고분자를 다루려면 에너지가 더 많이 들고, 촉매의 순도가 규격에"
+" 맞지 않으면 반응 시간이 더 길어야 합니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your brand is diminished: your products, even though acceptable will be considered with suspicion "
+"in the future."
+msgstr "브랜드의 가치가 떨어집니다. 제품이 받아들일 만하더라도 앞으로는 의심을 받게 됩니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"An extreme example was the food poisoning and deaths that occurred due to the listeriosis outbreak"
+" at Maple Leaf Foods, Canada in 2008. The ready-to-eat meats were contaminated with *Listeria "
+"monocytogenes*; in foods of this kind, in which the bacterium can grow, Health Canada treats its "
+"detection as a potential health risk."
+msgstr ""
+"극단적인 예는 2008년 캐나다 Maple Leaf Foods에서 발생한 리스테리아증 집단 발병으로 인한 식중독과 사망입니다. 바로 먹을 수 있는 육가공품이 *Listeria "
+"monocytogenes*\\ 에 오염되었습니다. 이 세균이 증식할 수 있는 이런 종류의 식품에서 이 균이 검출되면, 캐나다 보건부(Health Canada)는 이를 잠재적인 "
+"건강 위험으로 취급합니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Another example was the unintended acceleration reported in some Toyota car models, which led to "
+"the recall of nearly 8 million vehicles in the United States. Investigators attributed the "
+"incidents to accelerator pedals that stuck, floor mats that trapped the pedal, and drivers "
+"pressing the wrong pedal."
+msgstr ""
+"또 다른 예는 일부 Toyota 자동차 모델에서 보고된 의도하지 않은 가속으로, 이 때문에 미국에서 거의 800만 대의 차량이 리콜되었습니다. 조사관들은 이 사고의 원인이 눌린"
+" 채 돌아오지 않은 가속 페달, 페달을 걸리게 한 바닥 매트, 그리고 페달을 잘못 밟은 운전자라고 보았습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"In addition to the risk of decreasing your market share (see the above 3 points), variability in "
+"your product also has these costs:"
+msgstr "시장 점유율이 낮아질 위험(위의 3가지 사항 참조) 외에도, 제품의 변동에는 다음과 같은 비용이 따릅니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Inspection costs: to mitigate the above risks you must inspect your product before you ship it to "
+"your customers. It is prohibitively expensive and inefficient to test every product (known as "
+"\"*inspecting quality into your product*\"). A production line with low variability on the other "
+"hand, requires less inspection of every product."
+msgstr ""
+"검사 비용: 위의 위험을 줄이려면 고객에게 보내기 전에 제품을 검사해야 합니다. 모든 제품을 시험하는 것(\"**검사로 제품의 품질을 확보하기**\"라고 합니다)은 비용이 "
+"지나치게 많이 들고 비효율적입니다. 반면 변동이 작은 생산 라인에서는 제품마다 해야 하는 검사가 줄어듭니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The pharmaceutical industry is well known to be inefficient in this respect, with terms such as "
+"\"100% inspection\" and even \"200% inspection\". Furthermore, some types of inspection are "
+"destructive, and therefore 100% inspection is not feasible."
+msgstr ""
+"제약 산업은 이 점에서 비효율적인 것으로 잘 알려져 있으며, \"100% 검사\"나 심지어 \"200% 검사\"와 같은 용어도 있습니다. 또한 일부 검사는 제품을 파괴하므로 "
+"100% 검사가 가능하지 않습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Off-specification products: must be reworked, disposed of, or sold at a loss or much lower profit."
+" These costs either reduce your profit, or you pass them on to your customers in a higher price, "
+"which makes your product less competitive."
+msgstr ""
+"규격을 벗어난 제품: 재작업하거나, 폐기하거나, 손해를 보거나 훨씬 적은 이익으로 팔아야 합니다. 이 비용은 여러분의 이익을 줄이거나, 더 높은 가격으로 고객에게 전가되어 "
+"제품의 경쟁력을 떨어뜨립니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Note: the above discussion assumes that you are able to quantify product quality with one or more "
+"univariate quality metrics and that these metrics are independent of each other. Quality is almost"
+" always a multivariate attribute of the product. We will :ref:`discuss the use of multivariate "
+"methods <SECTION_latent_variable_modelling>` to judge product quality later."
+msgstr ""
+"참고: 위의 논의는 하나 이상의 일변량 품질 척도로 제품 품질을 정량화할 수 있고, 이 척도들이 서로 독립이라고 가정합니다. 품질은 거의 항상 제품의 다변량 속성입니다. "
+":ref:`다변량 방법을 사용하여 <SECTION_latent_variable_modelling>` 제품 품질을 판단하는 것은 나중에 설명합니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your raw materials"
+msgstr "원료의 변동에 따르는 높은 비용"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Turning the above discussion around, with you on the receiving end of a highly variable raw "
+"material:"
+msgstr "이제 위의 논의를 뒤집어서, 여러분이 변동이 큰 원료를 받는 쪽이라고 생각해 봅시다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"If you do not implement any sort of process control system, then any variability in these raw "
+"materials that you receive and process is manifest as variability in your final product. This "
+"usually shows up in proportion: higher variability in the inputs results in higher variability in "
+"the product quality."
+msgstr ""
+"공정 제어 시스템을 전혀 갖추지 않으면, 받아서 가공하는 원료의 모든 변동이 최종 제품의 변동으로 나타납니다. 이는 대개 비례하여 나타납니다. 즉 입력의 변동이 클수록 제품 "
+"품질의 변동도 커집니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-"
+"loop process, and the quality targets that leave it have a distribution just as wide. In the lower"
+" diagram the process has a feedback control loop, from its outlet back to the process, and a "
+"feedforward control path, from the raw material stream to the top of the process. The same wide "
+"distribution of raw materials gives a narrow distribution of the quality targets, and a wide "
+"distribution is drawn under the feedback loop."
+msgstr ""
+"두 개의 블록 선도. 위쪽 선도에서는 분포가 넓은 원료가 개루프 공정에 들어가고, 공정에서 나오는 품질 목표값의 분포도 똑같이 넓습니다. 아래쪽 선도의 공정에는 출구에서 "
+"공정으로 되돌아오는 되먹임 제어 루프와, 원료 흐름에서 공정의 윗부분으로 가는 앞먹임 제어 경로가 있습니다. 똑같이 분포가 넓은 원료에서 품질 목표값의 좁은 분포를 얻으며, "
+"되먹임 루프 아래에는 넓은 분포가 그려져 있습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Even if you do take feedback or feed-forward corrective control: you have to incur additional "
+"cost, since you have to process materials that are not to specification: this will require energy "
+"and/or time, reducing your profit due to the supplier's raw material variability."
+msgstr ""
+"되먹임이나 앞먹임 제어로 보정하더라도 추가 비용이 듭니다. 규격에 맞지 않는 원료를 가공해야 하기 때문입니다. 여기에는 에너지나 시간, 또는 둘 다가 필요하며, 공급업체 원료의"
+" 변동 때문에 여러분의 이익이 줄어듭니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"*Note*: Feedback control around a given set point can be seen as *introducing* additional "
+"variation into a process to counteract other sources of variation (called *disturbances* in the "
+"process control lingo). This is done with the hope of reducing the output variability."
+msgstr ""
+"**참고**: 주어진 설정값을 중심으로 하는 되먹임 제어는 다른 변동의 원인(공정 제어 용어로는 **외란**\\ 이라고 합니다)을 상쇄하기 위해 공정에 추가 변동을 "
+"**일으키는** 것으로 볼 수 있습니다. 이는 출력의 변동을 줄이려는 목적으로 하는 것입니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "Dealing with variability"
+msgstr "변동을 다루는 방법"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"So, how do we make progress despite this variability?  This whole book, and all of statistical "
+"data analysis, is about variability:"
+msgstr "그렇다면 이러한 변동이 있는데도 어떻게 앞으로 나아갈 수 있을까요? 이 책 전체와 통계적 데이터 분석 전체가 변동에 관한 것입니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the :ref:`data visualization section <SECTION-data-visualization>` we gave some hints how to "
+"plot graphics that **show the variability** in our process clearly"
+msgstr ""
+":ref:`데이터 시각화 장 <SECTION-data-visualization>`\\ 에서는 공정의 **변동을 분명하게 보여 주는** 그림을 그리는 방법에 대해 몇 가지 조언을"
+" 했습니다."
+
+#: univariate-review/what-is-variability.rst
+msgid "in this chapter we learn how to **quantify variability** and then **compare variability**"
+msgstr "이 장에서는 **변동을 정량화**\\ 한 다음 **변동을 비교**\\ 하는 방법을 배웁니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"later we consider how to :ref:`construct monitoring charts <SECTION-process-monitoring>` to "
+"**track variability**"
+msgstr "뒤에서는 **변동을 추적**\\ 하기 위해 :ref:`관리도를 만드는 <SECTION-process-monitoring>` 방법을 살펴봅니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the section on :ref:`least squares modelling <SECTION-least-squares-modelling>` we learn how "
+"**variation in one variable might affect another variable**"
+msgstr ""
+":ref:`최소제곱 모형화 <SECTION-least-squares-modelling>`\\ 에 대한 장에서는 **한 변수의 변동이 다른 변수에 어떤 영향을 줄 수 있는지** "
+"배웁니다."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"with :ref:`designed experiments <SECTION-design-analysis-experiments>` we intentionally "
+"**introduce variation** into our process to learn more about the process (e.g. so that we can "
+"optimize our process for improved profitability); and"
+msgstr ""
+":ref:`계획된 실험 <SECTION-design-analysis-experiments>`\\ 에서는 공정에 대해 더 많이 배우기 위해(예를 들어 공정을 최적화하여 수익성을 "
+"높일 수 있도록) 의도적으로 공정에 **변동을 일으킵니다**."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"and in the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section we learn "
+"how to deal with **multiple variables**, simultaneously extracting information from the data to "
+"understand how variability affects the process."
+msgstr ""
+"그리고 :ref:`잠재변수 모형화 <SECTION_latent_variable_modelling>` 장에서는 **여러 변수**\\ 를 다루는 방법을 배웁니다. 데이터에서 정보를"
+" 동시에 추출하여 변동이 공정에 어떤 영향을 주는지 이해합니다."

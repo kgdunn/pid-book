@@ -1,0 +1,1313 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Exercises"
+msgstr "연습 문제"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Question"
+msgstr "문제"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data shown here are the number of visits to a university website for a particular statistics "
+"course. There are 90 students in the class."
+msgstr "여기에 나타낸 데이터는 어떤 통계학 과목의 대학 웹사이트 방문 횟수입니다. 이 수업의 학생은 90명입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two plots of the number of visits to a course website on each day. In the left plot the visits, on"
+" an axis from 0 to 180, are drawn against the date from 4 January to early February, as dots "
+"joined by a line: they vary between about 35 and 150, with peaks near 11, 18 and 25 January and "
+"higher values in February. The right plot is small and has no axes: it is a line that ends in a "
+"marked point labelled 108."
+msgstr ""
+"날짜별 과목 웹사이트 방문 횟수를 나타낸 그림 두 개. 왼쪽 그림에서는 0에서 180까지의 축에 방문 횟수를 나타내고, 1월 4일부터 2월 초까지의 날짜에 대해 선으로 이은 "
+"점으로 그렸습니다. 방문 횟수는 약 35에서 150 사이에서 변하며, 1월 11일, 18일, 25일 근처에 봉우리가 있고 2월에는 값이 더 높습니다. 오른쪽 그림은 작고 축이 "
+"없습니다. 선 하나가 108이라고 적힌 점에서 끝납니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names (type) of the 2 plots shown?"
+msgstr "여기에 나타낸 2개의 그림의 이름(종류)은 무엇입니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "List any 2 interesting features in these data."
+msgstr "이 데이터에서 흥미로운 특징 2가지를 드십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Solution"
+msgstr "풀이"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The plots are a time-series plot and a sparkline. The sparkline shows exactly the same data, just "
+"a more compact form (without the labelling on the axes)."
+msgstr "두 그림은 시계열 그림과 스파크라인입니다. 스파크라인은 정확히 같은 데이터를 더 간결한 형태로(축의 레이블 없이) 보여 줍니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Features shown in the data are:"
+msgstr "데이터에서 볼 수 있는 특징은 다음과 같습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A noticeable weekly cycle; probably assignments are due the next day!"
+msgstr "주 단위의 주기가 뚜렷합니다. 아마 다음 날이 과제 마감일일 것입니다!"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sustained, high level of traffic in the first week of February - maybe a midterm test."
+msgstr "2월 첫째 주에 방문이 많은 상태가 계속됩니다. 중간시험이 있었을 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Some days have more than 90 visits, indicating that students visit the site more than once per "
+"day, or due to external visitors to the site."
+msgstr "방문 횟수가 90회를 넘는 날이 있습니다. 이는 학생들이 하루에 두 번 이상 웹사이트를 방문했거나, 외부 방문자가 있었다는 것을 나타냅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names of the axes on a bar plot?"
+msgstr "막대그래프의 두 축은 각각 무엇이라고 합니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The category axis and value axis."
+msgstr "범주 축과 값 축입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which types of features can the human eye easily pick out of a time-series plot?"
+msgstr "시계열 그림에서 사람의 눈이 쉽게 찾아낼 수 있는 특징에는 어떤 종류가 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Features such as sinusoids, spikes, gaps (missing values), upward and downward trends are quickly "
+"picked out by the human eye, even in a poorly drawn plot."
+msgstr "사인파, 스파이크, 빈틈(결측값), 상승 추세와 하강 추세 같은 특징은 그림이 잘 그려지지 않았더라도 사람의 눈으로 빠르게 찾아낼 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Why is the principle of maximizing the data-ink ratio (removing ink that carries no data) so "
+"important in an effective visualization? Give a scientific or engineering example of why this is "
+"important."
+msgstr ""
+"효과적인 시각화에서 데이터-잉크 비율(*data-ink ratio*)을 최대화하는 원칙, 즉 데이터를 나타내지 않는 잉크를 없애는 원칙이 왜 그렇게 중요합니까? 이것이 중요한 "
+"이유를 보여 주는 과학이나 공학의 예를 하나 드십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"It reduces the time or work to interpret that plot, by eliminating elements that are non-essential"
+" to the plot's interpretation. Situations which are time or safety critical are examples, for "
+"example in an operator control room, or medical facility (operating room)."
+msgstr ""
+"그림의 해석에 꼭 필요하지 않은 요소를 없애므로, 그림을 해석하는 데 드는 시간이나 노력이 줄어듭니다. 시간이나 안전이 매우 중요한 상황이 그 예이며, 작업자가 있는 제어실이나"
+" 의료 시설(수술실)을 들 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: "
+"histogram; visualization>` are. The histogram is introduced in the :doc:`next chapter "
+"<../univariate-review/histograms-and-probability-distributions>`."
+msgstr ""
+":index:`막대그래프 <bar chart>`\\ 와 :index:`히스토그램 <pair: histogram; visualization>`\\ 의 주된 차이를 설명하십시오. "
+"히스토그램은 :doc:`다음 장 <../univariate-review/histograms-and-probability-distributions>`\\ 에서 소개합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A histogram shows the distribution of one quantitative variable; a bar chart compares a value "
+"across categories."
+msgstr "히스토그램은 정량적인 변수 하나의 분포를 보여 주고, 막대그래프는 여러 범주의 값을 비교합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The horizontal axis of a histogram is a numeric scale divided into bins, so the order of its bars "
+"is fixed. The category axis of a bar chart has no numeric scale, and its bars may be reordered."
+msgstr "히스토그램의 가로축은 계급으로 나눈 숫자 척도이므로 막대의 순서가 정해져 있습니다. 막대그래프의 범주 축에는 숫자 척도가 없으므로 막대의 순서를 바꿀 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars of a histogram touch, because the bins cover the scale without gaps; an empty bin shows "
+"as a bar of zero height. The bars of a bar chart are separated by spaces."
+msgstr ""
+"히스토그램의 막대는 서로 붙어 있습니다. 계급들이 빈틈 없이 척도를 덮고 있기 때문이며, 비어 있는 계급은 높이가 영인 막대로 나타납니다. 막대그래프의 막대들 사이에는 간격이 "
+"있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bins of a histogram need not have the same width, in which case the area of a bar, not its "
+"height, represents the count or the percentage. The bars of a bar chart have the same width, and "
+"the length of a bar represents the value."
+msgstr ""
+"히스토그램의 계급은 너비가 모두 같을 필요는 없습니다. 너비가 다를 때는 막대의 높이가 아니라 면적이 개수나 백분율을 나타냅니다. 막대그래프의 막대는 너비가 같으며, 막대의 "
+"길이가 값을 나타냅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Further reading: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`_, "
+"*Forbes*, 4 January 2012."
+msgstr ""
+"더 읽을거리: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`__, "
+"*Forbes*, 2012년 1월 4일."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Write out a list of any features that can turn a plot into a poor visualization. Think carefully "
+"about plots you encountered in textbooks and scientific publications, or the lab reports you might"
+" have recently created for a university or college course."
+msgstr ""
+"그림을 좋지 않은 시각화로 만들 수 있는 특징들의 목록을 적으십시오. 교과서와 과학 논문에서 본 그림이나, 최근에 대학 과목에서 작성한 실험 보고서의 그림을 잘 생각해 "
+"보십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The following graphics, titled \"The save trade\", were shown in the print issue of *The "
+"Economist* of 28 November 2009, page 85. The article attempts to argue that there are enough "
+"similarities between Japan's stagnant economic experience in the 1990s (known as \"Japan's Lost "
+"Decade\"), and the current experience in the \"rich world\" western countries to give their "
+"policymakers pause for concern. What problems do you notice with the graphics?"
+msgstr ""
+"\"The save trade\"라는 제목의 다음 그림은 *The Economist* 2009년 11월 28일자 인쇄판 85쪽에 실렸습니다. 이 기사는 1990년대 일본의 경기"
+" 침체(일본의 \"잃어버린 십 년\"으로 알려져 있습니다)와 현재 \"부유한\" 서구 국가들의 상황 사이에 충분히 비슷한 점이 많아서, 이 나라들의 정책 입안자들이 우려할 "
+"만하다고 주장합니다. 이 그림에서 어떤 문제점을 찾을 수 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A graphic from The Economist titled \"The save trade\": financial balances as a percentage of GDP,"
+" in three panels of stacked bars with one bar for each year, on an axis from -15 to 15. Each bar "
+"stacks the general government balance, the net capital inflow and the private financial balance. "
+"The panel for Japan covers 1990 to 2009: from about 1994 the private financial balance is "
+"positive, between 5 and 12, and the general government balance is negative. The panels for Britain"
+" and for the United States cover 2000 to 2009: the bars stay within about 6 of zero until 2008, "
+"and in the forecast for 2009 the private financial balance reaches about 12 above zero and the "
+"general government balance about 12 below. The source named is the IMF."
+msgstr ""
+"The Economist에 실린, 제목이 \"The save trade\"인 그림. GDP에 대한 백분율로 나타낸 재정 수지를, 연도마다 막대가 하나씩 있는 누적 막대로 "
+"-15에서 15까지의 축에 나타낸 패널 세 개입니다. 각 막대는 일반 정부 수지, 순자본 유입, 민간 재정 수지를 쌓아 올린 것입니다. 일본 패널은 1990년부터 "
+"2009년까지입니다. 약 1994년부터 민간 재정 수지는 5에서 12 사이의 양수이고 일반 정부 수지는 음수입니다. 영국과 미국의 패널은 2000년부터 2009년까지입니다. "
+"막대들은 2008년까지 영에서 약 6 이내에 머물지만, 2009년의 예측에서는 민간 재정 수지가 영보다 약 12 높고 일반 정부 수지가 약 12 낮습니다. 출처로 IMF가 적혀"
+" 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There are several problems with this graphical comparison, but the main concerns are with showing "
+"time trends as bar plots, and the alignment of the time trends."
+msgstr "이 그림으로 비교하는 방법에는 여러 가지 문제가 있지만, 주된 문제는 시간에 따른 추세를 막대그래프로 나타낸 것과 시간 추세를 나란히 맞추지 않은 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The purpose of the plot is to show the similarities between Japan in the 1990s to the current "
+"trends (2000s) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in"
+" this case."
+msgstr ""
+"이 그림의 목적은 1990년대의 일본과 현재(2000년대) 영국 및 미국의 추세가 비슷하다는 것을 보여 주는 것입니다. 따라서 일본의 2000년 이후 데이터는 여기에서 관련이 "
+"없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The data are time-based: a bar-plot is a poor choice to show time-based trends."
+msgstr "데이터는 시간에 따른 것이며, 막대그래프는 시간에 따른 추세를 나타내기에 좋은 선택이 아닙니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Notice the symmetry above and below the zero line: the three balances add up to zero in every year"
+" (private financial balance + general government balance + net capital inflow = 0). Given this "
+"constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea"
+" which 2 of the 3 would be most relevant."
+msgstr ""
+"영을 나타내는 선의 위와 아래가 대칭이라는 점에 주목하십시오. 모든 연도에서 세 수지의 합은 영입니다(민간 재정 수지 + 일반 정부 수지 + 순자본 유입 = 0). 이런 제약이"
+" 있으므로 3개의 변수 가운데 2개만 필요합니다. 저는 경제학 전문가가 아니므로 3개 가운데 어느 2개가 가장 관련이 깊은지는 모릅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data for Japan from the 1990s should be shown on the same plot for USA and Britain for the "
+"2000s, since that was the purpose - to show a comparison between Japan's experience and the "
+"USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each "
+"of Japan, Britain and USA for \"General government balance\". Then have a second plot, similar to "
+"the first, showing the \"Private financial balance\"."
+msgstr ""
+"목적이 일본의 경험과 미국 및 영국의 경험을 비교하여 보여 주는 것이므로, 일본의 1990년대 데이터를 미국과 영국의 2000년대 데이터와 같은 그림에 나타내야 합니다. 한 "
+"가지 방법은 시계열 그림에 선 세 개를 그리는 것입니다. \"일반 정부 수지\"(*General government balance*)에 대해 일본, 영국, 미국의 선을 하나씩 "
+"그립니다. 그런 다음 첫 번째 그림과 비슷한 두 번째 그림에 \"민간 재정 수지\"(*Private financial balance*)를 나타냅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Minor problems are:"
+msgstr "사소한 문제는 다음과 같습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The colour scheme is poor: four different shades of blue are used (two background shades, and two "
+"of the time-based parameters)"
+msgstr "색의 선택이 좋지 않습니다. 서로 다른 파란색 네 가지를 사용했습니다(배경에 두 가지, 시간에 따른 변수에 두 가지)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental "
+"amounts, unless they know the subject matter or read the accompanying text, and judges every "
+"segment that does not start at the zero line :ref:`by its length "
+"<visualization_ranking_of_judgements>`."
+msgstr ""
+"막대가 쌓여 있습니다. 독자는 주제를 잘 알거나 함께 실린 글을 읽지 않으면, 막대가 누적된 양을 나타내는지 증가한 양을 나타내는지 알 수 없습니다. 또한 영을 나타내는 선에서"
+" 시작하지 않는 부분은 모두 :ref:`길이로 <visualization_ranking_of_judgements>` 판단하게 됩니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This figure is a screenshot from a Toronto Star article about mortgage payments as a function of "
+"the interest rate. Redraw the same information in a more suitable form."
+msgstr "이 그림은 이자율에 따른 주택 담보 대출 상환액에 대한 Toronto Star 기사의 화면 캡처입니다. 같은 정보를 더 적절한 형태로 다시 그리십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A screenshot of part of an article in the Toronto Star, with a graphic titled \"If credit costs "
+"increase\". The graphic combines a photograph of a house, a sign that reads $400,000 home, a "
+"drawing of a bank note marked down payment $20,000, and the mortgage amount of $391,970, which "
+"includes insurance. Beside these, a red arrow lists four mortgage rates, amortized over 35 years, "
+"and a black horizontal bar gives the monthly payment at each rate: $2,027 at 5.25%, $1,786 at "
+"4.25%, $1,559 at 3.25% and $1,347 at 2.25%. The text of the article surrounds the graphic."
+msgstr ""
+"Toronto Star 기사 일부의 화면 캡처로, 제목이 \"If credit costs increase\"(대출 비용이 오르면)인 그림이 있습니다. 이 그림은 집의 사진, "
+"$400,000 home(집의 가격)이라고 적힌 팻말, down payment $20,000(계약금)이라고 적힌 지폐 그림, 그리고 보험을 포함한 대출 금액 391,970달러를"
+" 결합한 것입니다. 그 옆에서 빨간색 화살표는 상환 기간을 35년으로 한 네 가지 대출 금리를 나열하고, 검은색 가로 막대는 각 금리에서의 월 상환액을 보여 줍니다. "
+"5.25%에서 2,027달러, 4.25%에서 1,786달러, 3.25%에서 1,559달러, 2.25%에서 1,347달러입니다. 그림 주위에는 기사의 글이 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data from this article are needlessly embellished with a picture of a house, a $20,000 bill "
+"and a stake in the ground."
+msgstr "이 기사의 데이터는 집의 사진, 20,000달러짜리 지폐, 땅에 박은 말뚝으로 불필요하게 장식되어 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A simple annotated table will show the data well enough. A bar chart, horizontally or vertically "
+"aligned is not suitable."
+msgstr "주석을 단 간단한 표로도 데이터를 충분히 잘 보여 줄 수 있습니다. 막대그래프는 가로 방향이든 세로 방향이든 적합하지 않습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A table with two columns, the interest rate in percent and the monthly payment: $1,347 at 2.25, "
+"$1,559 at 3.25, $1,786 at 4.25 and $2,027 at 5.25. Two assumptions are listed under the table: a "
+"mortgage amount of $391,970 and an amortization of 35 years."
+msgstr ""
+"이자율(퍼센트)과 월 상환액의 두 열이 있는 표: 2.25에서 1,347달러, 3.25에서 1,559달러, 4.25에서 1,786달러, 5.25에서 2,027달러. 표 아래에는"
+" 두 가지 가정이 적혀 있습니다. 대출 금액은 391,970달러이고 상환 기간은 35년입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of the monthly payment against the interest rate also works. Over this range the "
+"points lie close to a straight line, although the payment formula is curved: each extra percentage"
+" point costs a little more than the one before. The advantage of that plot is that you can "
+"visually *interpolate* the monthly payment for any interest rate between 2.25 and 5.25%."
+msgstr ""
+"이자율에 대한 월 상환액의 산점도도 좋습니다. 상환액의 식은 곡선이지만, 이 범위에서는 점들이 거의 직선 위에 있습니다. 금리가 일 퍼센트포인트씩 오를 때 추가되는 금액은 그 "
+"앞의 경우보다 조금씩 더 커집니다. 이 그림의 장점은 2.25에서 5.25% 사이의 어떤 이자율에서든 월 상환액을 눈으로 **보간**\\ 할 수 있다는 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A key point though: the mortgage amount and the amortization period must be shown with the plot or"
+" table. The cost of the house and the downpayment are actually irrelevant. You are paying interest"
+" on the mortgage amount, where :math:`\\text{mortgage amount} = \\text{cost of the house} + "
+"\\text{mortgage insurance} - \\text{downpayment}`. The table or the plot will change if either of "
+"those two variables change. Your monthly payment is higher for shorter amortization periods, and "
+"for larger mortgage amounts."
+msgstr ""
+"그러나 중요한 점이 있습니다. 대출 금액과 상환 기간을 그림이나 표와 함께 표시해야 합니다. 집의 가격과 계약금은 사실 관련이 없습니다. 이자는 대출 금액에 대해 내는 것이며,"
+" :math:`\\text{mortgage amount} = \\text{cost of the house} + \\text{mortgage insurance} - "
+"\\text{downpayment}`\\ 입니다(대출 금액 = 집의 가격 + 대출 보험료 - 계약금). 이 두 변수 가운데 하나라도 바뀌면 표나 그림이 달라집니다. 상환 기간이"
+" 짧을수록, 대출 금액이 클수록 월 상환액이 많아집니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This question is an extension to visualizing more than 3 variables. Investigate on your own the "
+"term \":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`\", and draw one for "
+"the `Food texture data set <https://openmv.net/info/food-texture>`_. In Python, the "
+"``scatter_matrix`` function of ``plotly.express`` draws a scatterplot matrix. List some bullet-"
+"points that interpret the plot."
+msgstr ""
+"이 문제는 변수가 3개보다 많은 경우의 시각화로 확장한 것입니다. \":index:`산점도 행렬 <pair: scatterplot matrix; "
+"visualization>`\"(*scatterplot matrix*)이라는 용어를 스스로 조사하고, `식품 조직감 데이터 집합 "
+"<https://openmv.net/info/food-texture>`__\\ 에 대한 산점도 행렬을 그리십시오. Python에서는 ``plotly.express``\\ 의 "
+"``scatter_matrix`` 함수가 산점도 행렬을 그립니다. 그림을 해석하는 내용을 몇 가지 항목으로 적으십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatterplot matrix of the five variables of the food texture data: Oil, Density, Crispy, "
+"Fracture and Hardness. Each panel off the diagonal is a scatter plot of two variables with a "
+"fitted line, and each panel on the diagonal shows the distribution of one variable. Density falls "
+"as Oil rises, Fracture falls as Crispy rises, and Hardness shows little relationship with the "
+"other four variables."
+msgstr ""
+"식품 조직감 데이터의 다섯 변수 Oil(기름 함량), Density(밀도), Crispy(바삭함), Fracture(파단 각도), Hardness(경도)의 산점도 행렬. 대각선"
+" 밖의 각 패널은 적합된 직선이 있는 두 변수의 산점도이고, 대각선의 각 패널은 한 변수의 분포를 보여 줍니다. Oil이 커지면 Density가 작아지고, Crispy가 커지면"
+" Fracture가 작아지며, Hardness는 다른 네 변수와 관계가 거의 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plotly plots each variable against itself on the diagonal, giving a straight line. The figure "
+"above instead puts the distribution of each variable there, and adds a regression line to each "
+"scatter plot."
+msgstr ""
+"Plotly는 대각선에 각 변수를 그 자신에 대해 그리므로 직선이 나타납니다. 위의 그림에서는 그 대신 대각선에 각 변수의 분포를 놓고, 각 산점도에 회귀선을 추가했습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth "
+"density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot "
+"is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) "
+"shows the linear regression between the two variables. Each panel below the diagonal shows the "
+"same pair of variables as its partner above the diagonal, with the two axes swapped (a mirror "
+"image about the diagonal). Some software packages will just draw either the upper or lower part."
+msgstr ""
+"이 그림에서는 대각선에 있는 5개의 일변량 분포를 볼 수 있습니다. 각 분포는 러그 위에 그린 평활한 밀도 곡선이며, 러그는 기록된 값마다 그린 짧은 세로 눈금입니다. 대각선 "
+"밖의 각 그림은 두 변수의 한 조합에 대한 이변량 산점도입니다. 추세선(주황색 실선)은 두 변수 사이의 선형 회귀를 나타냅니다. 대각선 아래의 각 패널은 대각선 위에 있는 짝과"
+" 같은 변수 쌍을 두 축을 바꾸어 보여 줍니다(대각선에 대한 거울상). 위쪽이나 아래쪽 가운데 한쪽만 그리는 소프트웨어 패키지도 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "From these plots we quickly gain an insight into the data:"
+msgstr "이 그림들에서 데이터에 대해 다음을 빠르게 알 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Most of the 5 variables have a normal-like distribution, except for ``Crispy``, but notice the "
+"ticks in the rug below the middle curve: they are equally spaced, indicating the variable is not "
+"continuous; it is `quantized <https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`_. "
+"The ``Fracture`` variable also displays this quantization. The density curve on its own would "
+"smooth this over, which is why the rug is drawn as well."
+msgstr ""
+"5개의 변수는 ``Crispy``\\ 를 제외하고 대부분 정규분포와 비슷한 분포를 가집니다. 그러나 가운데 곡선 아래에 있는 러그의 눈금을 보십시오. 눈금의 간격이 같으며, "
+"이는 이 변수가 연속이 아니라 `양자화 <https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`__\\ 되어 있음을"
+" 나타냅니다. ``Fracture`` 변수도 이렇게 양자화되어 있습니다. 밀도 곡선만으로는 이것이 평활화되어 보이지 않으므로 러그도 함께 그립니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a strong negative correlation with oiliness and density: oilier pastries are less dense "
+"(to be expected)."
+msgstr "기름 함량과 밀도 사이에는 강한 음의 상관이 있습니다. 기름이 많은 페이스트리일수록 밀도가 낮습니다(예상할 수 있는 결과입니다)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation with oiliness and crispiness: oilier pastries are more crisp (to "
+"be expected)."
+msgstr "기름 함량과 바삭함 사이에는 양의 상관이 있습니다. 기름이 많은 페이스트리일수록 더 바삭합니다(예상할 수 있는 결과입니다)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "There is no relationship between the oiliness and hardness of the pastry."
+msgstr "페이스트리의 기름 함량과 경도 사이에는 관계가 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a negative correlation between density and crispiness (consistent with the prior "
+"relationships with ``Oil``): less dense pastries (e.g. more air in them) are crispier."
+msgstr ""
+"밀도와 바삭함 사이에는 음의 상관이 있습니다(``Oil``\\ 과의 앞의 관계들과 일치합니다). 밀도가 낮은 페이스트리(예: 공기가 더 많이 들어 있는 것)일수록 더 "
+"바삭합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation between ``Density`` and ``Fracture``. As described in the dataset "
+"file, ``Fracture`` is the angle by which the pastry can be bent, before it breaks; more dense "
+"pastries have a higher fracture angle."
+msgstr ""
+"``Density``\\ 와 ``Fracture`` 사이에는 양의 상관이 있습니다. 데이터 집합 파일에 설명되어 있듯이 ``Fracture``\\ 는 페이스트리가 부러지기 "
+"전까지 구부릴 수 있는 각도입니다. 밀도가 높은 페이스트리일수록 파단 각도가 큽니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Similarly, a very strong negative correlation between ``Crispy`` and ``Fracture``, indicating the "
+"expected effect that very crispy pastries have a low fracture angle."
+msgstr ""
+"마찬가지로 ``Crispy``\\ 와 ``Fracture`` 사이에는 매우 강한 음의 상관이 있습니다. 이는 매우 바삭한 페이스트리의 파단 각도가 작다는, 예상한 효과를 "
+"나타냅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The pastry's hardness is uncorrelated with ``Oil`` and ``Density``. Harder pastries tend to be "
+"crispier (:math:`r = 0.41`) and to have a lower fracture angle (:math:`r = -0.37`); these two "
+"relationships are weaker than those among the other 4 variables, as the correlations printed by "
+"the code show."
+msgstr ""
+"페이스트리의 경도는 ``Oil`` 및 ``Density``\\ 와 상관이 없습니다. 더 단단한 페이스트리는 더 바삭하고(:math:`r = 0.41`) 파단 각도가 더 "
+"작은(:math:`r = -0.37`) 경향이 있습니다. 코드가 출력하는 상관계수에서 볼 수 있듯이, 이 두 관계는 다른 4개의 변수 사이의 관계보다 약합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Using the `Website traffic data set <https://openmv.net/info/website-traffic>`_"
+msgstr "`웹사이트 방문 데이터 집합 <https://openmv.net/info/website-traffic>`__\\ 을 사용하여 다음에 답하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Create a chart that shows the *variability* in website traffic for each day of the week."
+msgstr "요일별 웹사이트 방문 횟수의 **변동**\\ 을 보여 주는 그림을 그리십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Use the same data set to describe any time-based trends that are apparent."
+msgstr "같은 데이터 집합을 사용하여, 눈에 띄는 시간적 추세를 설명하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A suitable chart for displaying variability on a per-day basis is the boxplot, one box for each "
+"day of the week. This allows you to see *between-day* variation when comparing the boxes side by "
+"side, and to get an impression of the variability *within* each day, by examining how each box's "
+"horizontal lines are spread out (the 25th, 50th and 75th percentiles)."
+msgstr ""
+"요일별 변동을 나타내기에 알맞은 그림은 요일마다 상자가 하나씩 있는 상자 그림입니다. 상자들을 나란히 놓고 비교하면 요일 **사이의** 변동을 볼 수 있고, 각 상자의 "
+"가로선들이 얼마나 퍼져 있는지(25번째, 50번째, 75번째 백분위수)를 살펴보면 각 요일 **안의** 변동에 대한 인상을 얻을 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Seven box plots of the number of visits to the website in a day, one for each day of the week from"
+" Saturday to Friday. The median is about 15 visits on Saturday and on Sunday, rises to about 27 on"
+" Wednesday and falls to 20 on Friday. Saturday and Sunday have the lowest boxes."
+msgstr ""
+"토요일부터 금요일까지 요일마다 하나씩 그린, 하루 동안의 웹사이트 방문 횟수의 상자 그림 일곱 개. 중앙값은 토요일과 일요일에 약 15회이고, 수요일에 약 27회까지 올라갔다가"
+" 금요일에 20회로 내려갑니다. 토요일과 일요일의 상자가 가장 낮습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The box plot shows:"
+msgstr "상자 그림은 다음을 보여 줍니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Much less website traffic on Saturdays and Sundays, especially Sunday which has less spread than "
+"Saturday."
+msgstr "토요일과 일요일에는 웹사이트 방문이 훨씬 적습니다. 특히 일요일은 토요일보다 퍼짐이 작습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Visits increase during the weekday, peaking on Wednesday and then dropping down by Friday."
+msgstr "주중에는 방문이 늘어나 수요일에 가장 많고, 그 뒤 금요일까지 줄어듭니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All week days have about the same level of spread."
+msgstr "주중의 모든 요일은 퍼짐의 정도가 거의 같습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "This is a website of academic interest, so these trends are expected."
+msgstr "이 웹사이트는 학술적인 내용을 다루므로 이런 추세는 예상할 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the data shows increased visits in September and October, and declining "
+"visits in November and December. This coincides with the phases of the academic term. A plot of "
+"the total number of visits within each month will show this effect clearly. The lowest number of "
+"visits were recorded in late June and July."
+msgstr ""
+"데이터의 시계열 그림을 보면 9월과 10월에는 방문이 늘고 11월과 12월에는 줄어듭니다. 이는 학기의 시기와 일치합니다. 월별 총 방문 횟수를 그리면 이 효과가 뚜렷이 보일 "
+"것입니다. 방문이 가장 적었던 시기는 6월 말과 7월입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from June to December. The "
+"visits vary between about 3 and 48 in a day. They are highest in September and October and decline"
+" in November and December."
+msgstr ""
+"6월부터 12월까지의 날짜별 웹사이트 방문 횟수의 시계열 그림. 하루 방문 횟수는 약 3회에서 48회 사이에서 변합니다. 9월과 10월에 가장 많고 11월과 12월에 "
+"줄어듭니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A better plot uses time-based labelling on the x-axis, as in the :ref:`time-series section "
+"<visualization_time_series>`: convert the column to a real date with ``pd.to_datetime`` and plot "
+"against that. The code below draws the plot both ways, against the sequence order and against a "
+"date axis:"
+msgstr ""
+"더 나은 그림은 :ref:`시계열 그림의 절 <visualization_time_series>`\\ 에서처럼 x-축에 시간 레이블을 사용하는 것입니다. "
+"``pd.to_datetime``\\ 으로 열을 실제 날짜로 변환하고, 그 날짜에 대해 그립니다. 아래 코드는 순서에 대한 그림과 날짜 축에 대한 그림의 두 가지를 모두 "
+"그립니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot titled \"Talked down\", for Colombia, redrawn from The Economist of 17 December 2009. Two "
+"lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from "
+"0 to 10. The kidnappings per 100,000 residents, on the left axis and in blue, rise from 4 in 1996 "
+"to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the "
+"right axis and in orange, stay below 1 until 2002 and rise to about 7 in 2007. Each axis is named "
+"in the colour of its line, and there is no legend. The sources named are CEDE, the Ministry of "
+"Communications, the National Police and Dane."
+msgstr ""
+"The Economist 2009년 12월 17일자의 그림을 다시 그린, 제목이 \"Talked down\"(통화로 줄어들다)인 콜롬비아에 대한 그림. 1996년부터 "
+"2008년까지의 연도에 대해 선 두 개를 그렸으며, 각 선에는 0에서 10까지의 자체 세로축이 있습니다. 왼쪽 축에 파란색으로 나타낸 주민 100,000명당 납치 건수는 "
+"1996년의 4에서 2000년의 거의 9까지 올라갔다가 2008년에는 약 1로 내려갑니다. 오른쪽 축에 주황색으로 나타낸 휴대전화 안테나의 수(천 개 단위)는 2002년까지 "
+"1보다 작다가 2007년에는 약 7까지 올라갑니다. 각 축의 이름은 해당하는 선과 같은 색으로 적혀 있고 범례는 없습니다. 출처로 CEDE, 통신부, 경찰청, Dane이 적혀 "
+"있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Redrawn from *The Economist*, 17 December 2009."
+msgstr "*The Economist* 2009년 12월 17일자의 그림을 다시 그린 것."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What "
+"does each step find?"
+msgstr ":ref:`그림을 읽는 여섯 단계 <visualization_reading_a_plot>`\\ 에 따라 이 그림을 읽으십시오. 각 단계에서 무엇을 알 수 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What type of plot is shown here?"
+msgstr "여기에 나타낸 그림의 종류는 무엇입니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Describe the two phenomena displayed."
+msgstr "그림에 나타난 두 가지 현상을 설명하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which plot type shows the relationship between the two variables directly?"
+msgstr "두 변수 사이의 관계를 직접 보여 주는 그림의 종류는 무엇입니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use rough values from the given plot to construct an approximate example of the plot you proposed "
+"in part 4."
+msgstr "주어진 그림에서 읽은 대략적인 값을 사용하여, 4번에서 제안한 그림의 대략적인 예를 만드십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What advantage is there to the plot given here, over the type in your answer to part 4?"
+msgstr "4번의 답에 있는 종류의 그림과 비교하여, 여기에 주어진 그림에는 어떤 장점이 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The six steps find the following."
+msgstr "여섯 단계에서 다음을 알 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Title and caption*: the plot is for Colombia, and its sources are named below it. The title, "
+"\"Talked down\", gives the conclusion that the plot's author wants the reader to draw."
+msgstr ""
+"**제목과 캡션**: 이 그림은 콜롬비아에 대한 것이며, 출처가 그림 아래에 적혀 있습니다. 제목 \"Talked down\"(통화로 줄어들다)은 그림을 그린 사람이 독자가 "
+"내리기를 바라는 결론을 나타냅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Axes*: the years 1996 to 2008 on the horizontal axis, and two vertical axes with different units:"
+" kidnappings per 100,000 residents on the left, and mobile-phone antennae in thousands on the "
+"right. Both vertical axes run from 0 to 10."
+msgstr ""
+"**축**: 가로축은 1996년부터 2008년까지의 연도이고, 단위가 서로 다른 세로축이 두 개 있습니다. 왼쪽은 주민 100,000명당 납치 건수이고 오른쪽은 휴대전화 "
+"안테나의 수(천 개 단위)입니다. 두 세로축 모두 0에서 10까지입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Legend and notes*: the plot has no legend. Each line has the colour of the label of its axis."
+msgstr "**범례와 주석**: 그림에는 범례가 없습니다. 각 선의 색은 해당하는 축 레이블의 색과 같습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Pattern*: one line falls while the other rises. Part 3 describes both."
+msgstr "**패턴**: 한 선이 올라가는 동안 다른 선은 내려갑니다. 3번에서 둘 다 설명합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in 2002, "
+"and the line of the antennae ends one year before the line of the kidnappings."
+msgstr ""
+"**다시 보기**: 납치 건수는 안테나가 늘어나기 시작하는 2002년보다 이 년 앞선 2000년에 가장 많고, 안테나의 선은 납치 건수의 선보다 일 년 먼저 끝납니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Data or drawing*: the two lines cross in 2004. The crossing comes from the two scales and not "
+"from the data, as the comment below explains."
+msgstr "**데이터인가 그림인가**: 두 선은 2004년에 교차합니다. 이 교차점은 데이터가 아니라 두 척도에서 생긴 것이며, 아래의 설명에서 이를 다룹니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A time-series plot."
+msgstr "시계열 그림입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of cellphone usage (expected to be proportional to number of mobile phone antennae) has "
+"increased in Colombia, especially since 2002. Likely this is the usual case where the price comes "
+"down, leading to greater use. Though some other political or economic change may have taken place "
+"in 2002 leading to increased phone use."
+msgstr ""
+"콜롬비아의 휴대전화 사용률(휴대전화 안테나의 수에 비례할 것으로 예상됩니다)은 특히 2002년 이후로 높아졌습니다. 가격이 내려가면서 사용이 늘어나는 일반적인 경우일 가능성이 "
+"큽니다. 다만 2002년에 다른 정치적 또는 경제적 변화가 있어서 전화 사용이 늘었을 수도 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of kidnappings peaked in 2000, at a rate of close to 9 per 100,000 residents, and has "
+"steadily decreased since that peak."
+msgstr "납치율은 2000년에 주민 100,000명당 거의 9건으로 가장 높았으며, 그 뒤로 꾸준히 낮아졌습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A scatter plot."
+msgstr "산점도입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot, from approximate values on the plot, is generated by the following code (you may "
+"use any software to construct your plot)"
+msgstr "그림에서 읽은 대략적인 값으로 만든 산점도는 다음 코드로 그릴 수 있습니다(그림을 그리는 데는 어떤 소프트웨어를 사용해도 됩니다)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of kidnappings per 100,000 residents against the number of mobile phone antennae, "
+"in thousands, with one point for each year from 1996 to 2007; the first and the last year are "
+"labelled. The kidnappings rise from 4 to almost 9 while the antennae stay below 1 thousand, and "
+"then fall to just above 1 as the antennae increase to more than 7 thousand."
+msgstr ""
+"휴대전화 안테나의 수(천 개 단위)에 대한 주민 100,000명당 납치 건수의 산점도. 1996년부터 2007년까지 연도마다 점이 하나씩 있으며, 첫해와 마지막 해에 레이블이 "
+"있습니다. 안테나의 수가 1천 개보다 적은 동안 납치 건수는 4에서 거의 9까지 올라가고, 그 뒤 안테나의 수가 7천 개를 넘을 때까지 늘어나는 동안 납치 건수는 1을 조금 "
+"넘는 값까지 내려갑니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The advantage of the time-series plot is that you are able to clearly see any time-based trends - "
+"those are lost in the scatter plot (though you can recover some time-based information when you "
+"connect the dots in time order)."
+msgstr ""
+"시계열 그림의 장점은 시간에 따른 추세를 뚜렷하게 볼 수 있다는 것입니다. 산점도에서는 이것이 사라집니다(다만 점들을 시간 순서대로 이으면 시간에 대한 정보를 일부 되살릴 수 "
+"있습니다)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "**Comment**:"
+msgstr "**설명**:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The general negative correlation in the scatter plot, and the trends observed in the time-series "
+"plots ask you to infer a relationship between the two trajectories. In this case the plot's author"
+" would like you to infer that increased cellphone penetration in the population has been (partly) "
+"responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes "
+"with different units, so the year in which the lines cross, and how closely one line mirrors the "
+"other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second "
+"axis <visualization-second-axis>`)."
+msgstr ""
+"산점도에 나타난 전반적인 음의 상관과 시계열 그림에서 관찰되는 추세를 보면, 두 궤적 사이에 관계가 있다고 추론하게 됩니다. 이 경우 그림을 그린 사람은 휴대전화 보급률이 "
+"높아진 것이 납치가 줄어든 데에 (부분적으로) 영향을 주었다고 독자가 추론하기를 바랍니다. 두 궤적은 단위가 서로 다른 두 세로축에 그린 것이므로, 선들이 교차하는 연도와 한 "
+"선이 다른 선의 거울상에 얼마나 가까운지는 두 척도에 따라 달라지며 데이터의 성질이 아닙니다(:ref:`두 번째 축에 대한 조언 <visualization-second-"
+"axis>` 참조)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This relationship may, or may not be, causal in nature. The most reliable way to ascertain "
+"causality would be to do an experiment: in this case, you would remove cellphone antennae and see "
+"if kidnappings increased again. This example outlines the problem with trends and data observed "
+"from society - without an experiment we cannot be confident the phenomena are causal:"
+msgstr ""
+"이 관계는 인과관계일 수도 있고 아닐 수도 있습니다. 인과관계를 확인하는 가장 신뢰할 수 있는 방법은 실험을 하는 것입니다. 이 경우에는 휴대전화 안테나를 제거하고 납치가 다시"
+" 늘어나는지 볼 것입니다. 이 예는 사회에서 관측한 추세와 데이터의 문제를 잘 보여 줍니다. 실험 없이는 현상들 사이에 인과관계가 있다고 확신할 수 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "firstly we couldn't possibly perform that experiment of removing cell towers, and"
+msgstr "첫째, 휴대전화 기지국을 제거하는 그런 실험은 할 수 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"even if we could, the time scales are too long to control the experimental conditions: something "
+"else would change while we were doing the experiment."
+msgstr "둘째, 할 수 있다고 해도 시간 척도가 너무 길어 실험 조건을 제어할 수 없습니다. 실험을 하는 동안 다른 무언가가 변할 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"To compensate for that, social science studies compare similar countries - for example the "
+"original article in *The Economist* of 17 December 2009, which reports a `working paper by "
+"Montenegro and Pedraza <https://doi.org/10.2139/ssrn.1544475>`_, shows how the same data from "
+"Mexico and Venezuela were compared to Colombia's data. The article also shows how much of the "
+"trend was due to political changes in the country that were happening at the same time: in "
+"particular a 3rd factor not shown in the plots was largely responsible for the decrease in "
+"kidnappings. Kidnappings would probably have remained at the same level if it were not also for "
+"the increase in the number of police officers, who are able to respond to citizens' cellphone "
+"calls."
+msgstr ""
+"이를 보완하기 위해 사회과학 연구에서는 비슷한 나라들을 비교합니다. 예를 들어 `Montenegro와 Pedraza의 연구 보고서 "
+"<https://doi.org/10.2139/ssrn.1544475>`__\\ 를 소개한 *The Economist* 2009년 12월 17일자의 원래 기사는, 멕시코와 "
+"베네수엘라의 같은 데이터를 콜롬비아의 데이터와 어떻게 비교했는지 보여 줍니다. 이 기사는 또한 추세의 얼마만큼이 같은 시기에 그 나라에서 일어나고 있던 정치적 변화 "
+"때문이었는지도 보여 줍니다. 특히 그림에 나타나지 않은 3번째 요인이 납치가 줄어든 주된 원인이었습니다. 시민들의 휴대전화 신고에 대응할 수 있는 경찰관의 수가 늘어나지 "
+"않았다면, 납치는 아마 같은 수준에 머물렀을 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Fortunately in engineering situations we deal with much shorter time scales, and are able to "
+"better control our experiments. However the case of an uncertain 3rd factor is prevalent and must "
+"be guarded against - we'll learn about this in the section on design of experiments."
+msgstr ""
+"다행히 공학에서는 훨씬 짧은 시간 척도를 다루며 실험을 더 잘 제어할 수 있습니다. 그러나 불확실한 3번째 요인이 있는 경우는 흔하며 이를 경계해야 합니다. 이에 대해서는 "
+"실험계획법에 대한 절에서 배웁니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into Python, "
+"MATLAB, or whichever software tool you prefer to plot with."
+msgstr ""
+"`실내 온도 <https://openmv.net/info/room-temperature>`__ 데이터 집합을 Python, MATLAB 또는 그림을 그리는 데 사용하는 다른 "
+"소프트웨어로 불러오십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot the 4 trajectories, ``FrontLeft``, ``FrontRight``, ``BackLeft`` and ``BackRight`` on the same"
+" plot."
+msgstr "4개의 궤적 ``FrontLeft``, ``FrontRight``, ``BackLeft``, ``BackRight``\\ 를 하나의 그림에 그리십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Comment on any features you observe in your plot."
+msgstr "그림에서 관찰되는 특징을 설명하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Be specific and describe how sparklines of these same data would improve the message the data is "
+"showing."
+msgstr "같은 데이터를 스파크라인으로 나타내면 데이터가 보여 주는 내용이 어떻게 더 잘 전달되는지 구체적으로 설명하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "You could use the following code to plot the data:"
+msgstr "다음 코드를 사용하여 데이터를 그릴 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of four room temperatures, in kelvin, against the sequence order of about 144 samples: "
+"front left, front right, back left and back right, each with its own line style. The four "
+"temperatures move together between about 291 K and 299 K, in a cycle of roughly 48 samples. Near "
+"samples 50 to 60 the two front temperatures drop below the two back temperatures, and the back "
+"left temperature has a spike near sample 130."
+msgstr ""
+"약 144개 표본의 순서에 대해 켈빈 단위로 나타낸 네 가지 실내 온도의 그림: 앞 왼쪽, 앞 오른쪽, 뒤 왼쪽, 뒤 오른쪽이며 각각 선의 모양이 다릅니다. 네 온도는 약 "
+"291 K에서 299 K 사이에서 함께 움직이며, 대략 표본 48개를 주기로 변합니다. 표본 50에서 60 근처에서 앞쪽의 두 온도가 뒤쪽의 두 온도보다 낮아지고, 뒤 왼쪽의 "
+"온도에는 표본 130 근처에 스파이크가 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sequence plot of the data is good enough, though a time-based plot is better."
+msgstr "데이터의 순서 그림으로도 충분하지만, 시간을 축으로 한 그림이 더 좋습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Oscillations, with a period of roughly 48 to 50 samples (corresponding to 24 hours), show a daily "
+"cycle in the temperature."
+msgstr "주기가 대략 표본 48개에서 50개(24시간에 해당)인 진동은 온도의 하루 주기를 보여 줍니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All 4 temperatures are correlated (move together)."
+msgstr "4개의 온도는 모두 상관되어 있습니다(함께 움직입니다)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a break in the correlation around samples 50 to 60 on the front temperatures (maybe a "
+"door or window was left open?). Notice that the oscillatory trend still continues within the "
+"offset region - just shifted lower."
+msgstr ""
+"앞쪽의 온도에서는 표본 50에서 60 근처에 상관이 깨져 있습니다(문이나 창문이 열려 있었을 수도 있습니다). 어긋난 이 구간에서도 진동하는 추세는 계속되며, 아래로 이동했을 "
+"뿐이라는 점에 주목하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A spike up in the room's back left temperature, around sample 130."
+msgstr "표본 130 근처에서 방의 뒤 왼쪽 온도에 위로 솟은 스파이크가 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The above plot was requested to be on one axis, which leads to some clutter in the presentation. "
+"Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features "
+"would still be observed when the 4 tiny plots are stacked one on top of each other."
+msgstr ""
+"위의 그림은 축 하나에 그리도록 요구했기 때문에 다소 어수선합니다. 스파크라인은 각 궤적을 자체 축에 나타내므로 덜 어수선하며, 작은 그림 4개를 위아래로 쌓아도 같은 특징을 "
+"볼 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Four sparklines stacked one above the other, one for each room temperature: front left, front "
+"right, back left and back right. Every strip covers the same range, 290 to 300 K, and has no axes."
+" The four lines rise and fall together, the two front lines dip a little more than a third of the "
+"way along, and the back left line has a spike near its end."
+msgstr ""
+"위아래로 쌓은 스파크라인 네 개. 앞 왼쪽, 앞 오른쪽, 뒤 왼쪽, 뒤 오른쪽의 실내 온도마다 하나씩입니다. 모든 띠는 290에서 300 K까지의 같은 범위를 나타내며 축이 "
+"없습니다. 네 선은 함께 오르내리고, 앞쪽의 두 선은 전체의 삼분의 일을 조금 지난 곳에서 약간 내려가며, 뒤 왼쪽의 선에는 끝 부근에 스파이크가 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This code draws the sparklines: one small line plot for each trajectory, with the axes hidden and "
+"the same range, 290 to 300 K, on every strip."
+msgstr "이 코드는 스파크라인을 그립니다. 궤적마다 작은 선 그림을 하나씩 그리고, 축을 숨기며, 모든 띠에 290에서 300 K까지의 같은 범위를 사용합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Both panels of this figure show the same line on the same axes: the ``FrontLeft`` temperature of "
+"the `room temperature <https://openmv.net/info/room-temperature>`_ dataset. Only the title "
+"differs."
+msgstr ""
+"이 그림의 두 패널은 같은 축에 같은 선을 나타냅니다. `실내 온도 <https://openmv.net/info/room-temperature>`__ 데이터 집합의 "
+"``FrontLeft`` 온도입니다. 다른 것은 제목뿐입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels with the same line: the temperature at the front left of a room, in kelvin, from 11 to "
+"14 April 2010, which rises and falls between about 290 K and 298 K. The title of the left panel is"
+" The temperature of the room varied by almost 8 K in three days. The title of the right panel is "
+"The temperature of the room stayed within 2% of 295 K."
+msgstr ""
+"같은 선을 나타낸 두 패널: 2010년 4월 11일부터 14일까지 방 앞 왼쪽의 온도를 켈빈 단위로 나타냈으며, 약 290 K과 298 K 사이에서 오르내립니다. 왼쪽 패널의 "
+"제목은 The temperature of the room varied by almost 8 K in three days(방의 온도는 사흘 동안 거의 팔 켈빈 변했다)입니다. "
+"오른쪽 패널의 제목은 The temperature of the room stayed within 2% of 295 K(방의 온도는 이 값에서 이 퍼센트 이내에 머물렀다)입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read only the title of the left panel. Is the temperature of this room well controlled? Answer "
+"again after you read only the title of the right panel."
+msgstr "왼쪽 패널의 제목만 읽으십시오. 이 방의 온도는 잘 제어되고 있습니까? 오른쪽 패널의 제목만 읽은 다음 다시 답하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Check each title against the plot. Is either title false?"
+msgstr "각 제목을 그림과 비교하여 확인하십시오. 틀린 제목이 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Name a purpose for which each title suits the reader. Then write one title that the reader can "
+"check against the plot."
+msgstr "각 제목이 독자에게 적합한 목적을 하나씩 드십시오. 그런 다음 독자가 그림과 비교하여 확인할 수 있는 제목을 하나 쓰십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The left title leads to the answer \"no\" and the right title to the answer \"yes\". The line is "
+"the same in both panels."
+msgstr "왼쪽 제목은 \"아니요\"라는 답으로, 오른쪽 제목은 \"예\"라는 답으로 이끕니다. 두 패널의 선은 같습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Both titles are true. The code prints the numbers behind them, then draws the plot twice."
+msgstr "두 제목은 모두 맞습니다. 코드는 그 바탕이 되는 숫자를 출력한 다음 그림을 두 번 그립니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For the comfort of the people in the room, a change of 8 K is large, and the left title suits. In "
+"a calculation that uses the absolute temperature, such as the volume of a gas at constant "
+"pressure, a change of 2% is small, and the right title suits. A title that gives the numbers "
+"leaves that judgement to the reader: \"The temperature at the front left of the room ranged from "
+"290 K to 298 K over three days\"."
+msgstr ""
+"방에 있는 사람들의 쾌적함을 생각하면 8 K의 변화는 크며, 왼쪽 제목이 적합합니다. 일정한 압력에서의 기체의 부피처럼 절대온도를 사용하는 계산에서는 2%의 변화가 작으며, "
+"오른쪽 제목이 적합합니다. 숫자를 제시하는 제목은 그 판단을 독자에게 맡깁니다. 예를 들면 \"방 앞 왼쪽의 온도는 사흘 동안 290 K에서 298 K까지의 범위에 "
+"있었다\"입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset."
+msgstr "`여섯 지점의 판재 두께 <https://openmv.net/info/six-point-board-thickness>`__ 데이터 집합을 불러오십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot a boxplot of the first 100 rows of data to match the figure :ref:`in the box plots section "
+"<visualization_boxplot_example>`"
+msgstr "데이터의 처음 100행으로 :ref:`상자 그림의 절 <visualization_boxplot_example>`\\ 에 있는 그림과 같은 상자 그림을 그리십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Explain why the thick center line in the box plot is not symmetrical with the outer edges of the "
+"box."
+msgstr "상자 그림에서 가운데의 굵은 선이 상자의 바깥쪽 두 변에 대해 대칭이 아닌 이유를 설명하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The following code will load the data, and plot a boxplot for the first 100 rows:"
+msgstr "다음 코드는 데이터를 불러와 처음 100행의 상자 그림을 그립니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"처음 100개 판재의 두께를 밀 단위로 나타낸, 나란히 놓인 상자 그림 여섯 개. 판재의 여섯 위치마다 하나씩입니다. 여섯 중앙값은 모두 1675밀 근처에 있고, 각 상자의 "
+"높이는 약 30에서 40밀입니다. 모든 위치에 이상치가 있으며, 가장 낮은 것은 위치 4의 1450밀 근처에 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The thick center line on each boxplot is the median (50th percentile) of that variable. The bottom"
+" and top edges of the box are at the 25th and 75th percentiles, respectively. If the data are from"
+" a symmetric distribution, such as the :math:`t` or normal distribution, then the median should be"
+" approximately centered between those 2 percentiles. The fact that it is not, especially for "
+"position 1, indicates the data are *skewed*: either to the left (median closer to the upper edge) "
+"or to the right (median closer to the lower edge)."
+msgstr ""
+"각 상자 그림의 가운데에 있는 굵은 선은 그 변수의 중앙값(50번째 백분위수)입니다. 상자의 아래쪽 변과 위쪽 변은 각각 25번째와 75번째 백분위수에 있습니다. 데이터가 "
+":math:`t`-분포나 정규분포처럼 대칭인 분포에서 나온 것이라면, 중앙값은 이 2개의 백분위수의 거의 가운데에 있어야 합니다. 특히 위치 1에서 그렇지 않다는 것은 데이터가"
+" **치우쳐** 있다는 것을 나타냅니다. 왼쪽으로 치우친 경우에는 중앙값이 위쪽 변에 더 가깝고, 오른쪽으로 치우친 경우에는 중앙값이 아래쪽 변에 더 가깝습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Consider this plot from the Economist article regarding `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`_"
+msgstr ""
+"`\"Working hours\" <https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`__\\ (노동 "
+"시간)에 대한 Economist 기사에 실린 이 그림을 살펴보십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot titled \"Relationship between hours worked and productivity\", for OECD countries "
+"from 1990 to 2012: the GDP per hour worked, in US dollars at 2005 purchasing power parity, on an "
+"axis from 0 to 80, against the hours worked per person engaged, on an axis from 1200 to 2800. "
+"Several hundred diamond markers form a band that falls from between 35 and 65 dollars near 1400 "
+"hours to about 10 dollars near 2650 hours, and a thin curved line through the band falls in the "
+"same way. Most of the markers lie between 1400 and 2100 hours."
+msgstr ""
+"제목이 \"Relationship between hours worked and productivity\"(노동 시간과 생산성의 관계)인, 1990년부터 2012년까지의 OECD"
+" 국가에 대한 산점도. 취업자 일인당 노동 시간을 1200에서 2800까지의 축에 놓고, 그에 대한 노동 시간당 GDP(2005년 구매력 평가 기준 미국 달러)를 0에서 "
+"80까지의 축에 나타냈습니다. 마름모 표식 수백 개가 띠를 이루며, 이 띠는 1400시간 근처의 35에서 65달러 사이에서 2650시간 근처의 약 10달러까지 내려갑니다. 띠를"
+" 지나는 가는 곡선도 같은 모양으로 내려갑니다. 대부분의 표식은 1400시간과 2100시간 사이에 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What is the plot's author trying to convey with this scatter plot?"
+msgstr "그림을 그린 사람은 이 산점도로 무엇을 전달하려고 합니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Do you believe this is an effective and complete message (i.e. could you improve it somehow?)"
+msgstr "이것이 효과적이고 완전한 메시지라고 생각합니까(즉 어떤 방법으로든 개선할 수 있습니까)?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Is there a causal mechanism at play between the two variables?"
+msgstr "두 변수 사이에 인과적 메커니즘이 작용하고 있습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "How would you confirm or disprove the message the plot's author is making?"
+msgstr "그림을 그린 사람이 전하는 메시지를 어떻게 확인하거나 반증하겠습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The message is that longer working hours go with lower productivity: the output per hour worked "
+"(the GDP per hour, on the y-axis) is *lower* where the annual hours worked are higher (we say: "
+"\"there's a negative correlation between working hours and productivity\"). The y-axis has been "
+"scaled to account for purchasing power."
+msgstr ""
+"메시지는 노동 시간이 길수록 생산성이 낮다는 것입니다. 연간 노동 시간이 더 긴 곳에서 노동 시간당 산출(y-축에 있는 시간당 GDP)이 **더 낮습니다**\\ (이를 \"노동"
+" 시간과 생산성 사이에 음의 상관이 있다\"고 말합니다). y-축은 구매력을 고려하여 척도를 조정한 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As the original article alludes, there are differences between countries; and given the large "
+"number of points on the plot (well over 200) it is safe to assume that there are several points "
+"per country, showing the shifts over time. As a result, colour coding, or using different markers "
+"to show each country's shift and change over time will provide some additional insight. For "
+"example, the line of points stretching from 2200 to 2600 on the x-axis: is that due to one country"
+" and in which direction is it moving over time (left or right)?"
+msgstr ""
+"원래 기사에서 언급하듯이 나라마다 차이가 있습니다. 그림에 있는 점의 수가 많으므로(200개를 훨씬 넘습니다), 나라마다 점이 여러 개 있고 시간에 따른 이동을 보여 준다고 "
+"보아도 될 것입니다. 따라서 색을 다르게 하거나 서로 다른 표식을 사용하여 시간에 따른 각 나라의 이동과 변화를 보여 주면 추가로 알 수 있는 것이 있습니다. 예를 들어 "
+"x-축의 2200에서 2600까지 뻗어 있는 점들의 줄은 한 나라의 것입니까? 그리고 시간에 따라 어느 방향(왼쪽 또는 오른쪽)으로 이동합니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Policy shifts occurred during this period; some countries joined the EU, and that may have led to "
+"a change in the plots. So the picture is by no means complete. However, the picture is almost "
+"never complete for any data set."
+msgstr ""
+"이 기간에 정책의 변화가 있었습니다. 몇몇 나라가 EU에 가입했고, 그 때문에 그림이 달라졌을 수 있습니다. 따라서 이 그림은 결코 완전하지 않습니다. 그러나 어떤 데이터 "
+"집합이든 그림이 완전한 경우는 거의 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This is a tough one to answer. A tight relationship is not evidence of causality: recall the "
+":ref:`white hairs example <visualization_scatter_plots>`. Note also that hours appear on both axes"
+" (GDP per hour is GDP per worker divided by hours), so the plot would slope downward even if the "
+"output per worker did not depend on the hours worked. As before, colour or shape codes for each "
+"country will give a better idea of cause and effect. I suspect this plot shows a strong "
+"correlation simply because there are small clusters for each country that are close together, but "
+"the negative trend simply comes from a country-to-country difference."
+msgstr ""
+"이것은 답하기 어려운 질문입니다. 관계가 밀접하다고 해서 인과관계의 증거가 되는 것은 아닙니다. :ref:`흰머리의 예 "
+"<visualization_scatter_plots>`\\ 를 떠올려 보십시오. 또한 두 축에 모두 시간이 들어 있다는 점에 유의하십시오(시간당 GDP는 근로자당 GDP를 "
+"시간으로 나눈 것입니다). 따라서 근로자당 산출이 노동 시간과 관계가 없더라도 그림은 아래로 기울 것입니다. 앞에서와 마찬가지로 나라마다 색이나 모양을 다르게 하면 원인과 "
+"결과를 더 잘 파악할 수 있습니다. 이 그림이 강한 상관을 보이는 이유는 단지 나라마다 작은 군집이 있고 그 군집들이 서로 가까이 있기 때문이며, 음의 추세는 나라 사이의 "
+"차이에서 나온 것일 뿐이라고 추측합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As emphasized before in this book, the most reliable way to tell causality is by doing an "
+"experiment. Here there are no major ethical objections, however it is unlikely that you would be "
+"able to convince companies to enforce short vs long working hours so you can observe productivity."
+" The time before the change takes effect is also likely to be very long."
+msgstr ""
+"이 책에서 앞서 강조했듯이, 인과관계를 알아내는 가장 신뢰할 수 있는 방법은 실험을 하는 것입니다. 여기서는 큰 윤리적 문제가 없지만, 생산성을 관찰할 수 있도록 짧은 노동 "
+"시간과 긴 노동 시간을 시행하라고 회사들을 설득하기는 어려울 것입니다. 또한 변화의 효과가 나타나기까지의 시간도 매우 길 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard "
+"that people whose work-life balance is better are more productive), but we cannot test it "
+"explicitly."
+msgstr ""
+"따라서 답은 \"예\"입니다. 여기에는 그럴듯한 인과적 메커니즘이 있을 수 있습니다(일과 생활의 균형이 더 좋은 사람이 더 생산적이라는 말을 자주 듣습니다). 그러나 이를 "
+"명시적으로 검정할 수는 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Also see the prior answer: it would require experiments over a broad range of employment types and"
+" regions, using shorter and longer working hours, and measuring the corresponding output per hour."
+msgstr "앞의 답도 보십시오. 다양한 고용 형태와 지역에 걸쳐 더 짧은 노동 시간과 더 긴 노동 시간을 적용하고, 각각의 시간당 산출을 측정하는 실험이 필요할 것입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the short, clearly written article by Stephen Few on the pitfalls of :index:`pie charts "
+"<pair: pie chart; visualization>`: `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The article presents an easy-to-read "
+"argument against pie charts that will hopefully convince you."
+msgstr ""
+":index:`원그래프 <pair: pie chart; visualization>`\\ 의 문제점에 대해 Stephen Few가 짧고 명확하게 쓴 글 `Save the pies"
+" for dessert, https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__\\ 를 읽으십시오. 이 글은 원그래프에 반대하는 이유를 읽기 쉽게 "
+"제시하며, 여러분도 이에 동의하게 되기를 바랍니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Here's a `great example that proves his point <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`_ "
+"from the Canada Revenue Agency."
+msgstr ""
+"캐나다 국세청의 이 자료는 `그의 주장을 잘 보여 주는 예 <https://www.canada.ca/en/revenue-agency/corporate/about-canada-"
+"revenue-agency-cra/individual-income-tax-return-statistics.html>`__\\ 입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and "
+"McGill (1984), listed in the :ref:`references <visualization_references>`, tested the first three "
+"on groups of readers. This question tests all four on you."
+msgstr ""
+"막대, 막대의 한 부분, 원그래프의 조각, 원에서 값을 얼마나 정확하게 읽을 수 있습니까? :ref:`참고 문헌 <visualization_references>`\\ 에 있는 "
+"Cleveland and McGill (1984)은 처음 세 가지를 독자 집단을 대상으로 시험했습니다. 이 문제에서는 네 가지 모두를 직접 시험해 봅니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Each of the twelve charts below shows five values, and two of them are lettered A and B. For each "
+"chart, write down which of A and B is the smaller, and what percentage you judge it to be of the "
+"larger. Judge by eye, without measuring."
+msgstr ""
+"아래의 작은 그림 열두 개에는 각각 값이 다섯 개 있으며, 그 가운데 두 개에 A와 B라는 글자가 있습니다. 각 그림에 대해 A와 B 가운데 어느 것이 더 작은지, 그리고 "
+"그것이 더 큰 값의 몇 퍼센트라고 판단하는지 적으십시오. 자로 재지 말고 눈으로 판단하십시오."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble "
+"plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A "
+"and B. No axis carries a number."
+msgstr ""
+"세 개씩 네 줄로 놓인 작은 그림 열두 개: 막대그래프, 누적 막대그래프, 원그래프, 거품 그림입니다. 각 그림에는 회색과 파란색으로 나타낸 값 다섯 개가 있고, 파란색 값 두"
+" 개에는 A와 B라는 글자가 있습니다. 어느 축에도 숫자가 없습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Each row asks for a different visual judgement, which is named under the chart type."
+msgstr "줄마다 서로 다른 시각적 판단이 필요하며, 그 이름은 그림 종류 아래에 적혀 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The values come from a seeded random number generator, so the code can print the answers. The rows"
+" and columns below are those of the figure."
+msgstr "값들은 시드를 정해 둔 난수 생성기에서 나온 것이므로 코드로 답을 출력할 수 있습니다. 아래의 행과 열은 그림의 행과 열입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For each chart, take the difference between your percentage and the true one, and ignore its sign."
+" Then average the three differences in each row. Cleveland and McGill :ref:`ordered these "
+"judgements <visualization_ranking_of_judgements>` from most to least accurate: position on a "
+"common scale, then length and angle, then area. Compare the order of your four averages with "
+"theirs. With only three charts in a row, your order can differ from theirs."
+msgstr ""
+"각 그림에 대해 여러분이 적은 백분율과 참값의 차이를 구하고, 부호는 무시하십시오. 그런 다음 각 줄에 있는 세 차이의 평균을 구하십시오. Cleveland와 McGill은 "
+":ref:`이 판단들의 순위 <visualization_ranking_of_judgements>`\\ 를 가장 정확한 것부터 가장 부정확한 것까지 공통 척도 위의 위치, 그다음"
+" 길이와 각도, 그다음 면적의 순서로 매겼습니다. 여러분이 구한 평균 네 개의 순서를 이들의 순서와 비교하십시오. 한 줄에 그림이 세 개뿐이므로 여러분의 순서는 이들의 순서와 "
+"다를 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a "
+"bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the "
+"impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch."
+msgstr ""
+"`생물반응기 수율 <https://openmv.net/info/bioreactor-yields>`__ 데이터 집합에는 생물반응기에서 수행한 실험 14회가 들어 있습니다. 각 "
+"실험에는 온도 [°C], 지속 시간 [분], 임펠러의 속도 [RPM], 반응기에 방해판(*baffles*)이 있었는지 여부, 배치가 끝났을 때의 수율 [%]이 기록되어 "
+"있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Draw the yield against the temperature. What does the plot say about the temperature?"
+msgstr "온도에 대해 수율을 그리십시오. 이 그림은 온도에 대해 무엇을 알려 줍니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Show the baffles in the same plot, by the colour and the shape of the marker. What changes in your"
+" answer?"
+msgstr "같은 그림에 표식의 색과 모양으로 방해판의 유무를 나타내십시오. 답에서 무엇이 달라집니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees "
+"Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls"
+" from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right "
+"plot the runs without baffles are blue circles and the runs with baffles are orange squares: the "
+"squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the "
+"circles in that range."
+msgstr ""
+"같은 14회의 실험에서, 섭씨 60도에서 101도까지의 온도에 대한 수율(퍼센트)을 나타낸 산점도 두 개. 왼쪽 그림에서는 모든 실험의 표식이 같으며, 수율은 60도에서의 약 "
+"60퍼센트에서 90도 근처에서의 28에서 40퍼센트 사이까지 내려갑니다. 오른쪽 그림에서는 방해판이 없는 실험은 파란색 원, 방해판이 있는 실험은 주황색 정사각형입니다. "
+"정사각형은 음영으로 표시한 78도에서 92도 사이의 범위에 있으며, 그 범위에서 대부분 원보다 아래에 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The same 14 runs with one marker (left), and with the marker showing the baffles (right). The runs"
+" with baffles were made at the higher temperatures and have the lower yields."
+msgstr ""
+"표식을 한 가지만 사용하여 나타낸 14회의 실험(왼쪽)과, 같은 실험의 방해판 유무를 표식으로 나타낸 것(오른쪽). 방해판이 있는 실험은 더 높은 온도에서 수행했으며 수율이 더"
+" 낮습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The yield falls as the temperature rises, so the plot suggests running at a lower temperature."
+msgstr "온도가 올라가면 수율이 내려가므로, 이 그림은 더 낮은 온도에서 운전하는 것이 좋다고 시사합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is 38.2%,"
+" against 53.0% for the runs without baffles. The fall in the first plot therefore comes from two "
+"things that changed together, the temperature and the baffles, and a scatter plot cannot separate "
+"them: the baffles act here as the :ref:`lurking variable <visualization_scatter_plots>` of the "
+"first plot. The speed of the impeller also changes from run to run and is on neither plot. A "
+":ref:`model with an indicator variable <LS-dummy-variables>` estimates the two effects from these "
+"runs."
+msgstr ""
+"방해판이 있는 실험은 모두 78 °C와 92 °C 사이에서 수행했습니다. 그 범위에서 방해판이 있는 실험의 평균 수율은 38.2%이고, 방해판이 없는 실험의 평균 수율은 "
+"53.0%입니다. 따라서 첫 번째 그림에서 수율이 내려가는 것은 함께 변한 두 가지, 즉 온도와 방해판에서 나온 것이며, 산점도로는 둘을 구별할 수 없습니다. 여기서 방해판은 "
+"첫 번째 그림의 :ref:`잠복변수 <visualization_scatter_plots>`\\ 로 작용합니다. 임펠러의 속도도 실험마다 달라지는데, 어느 그림에도 나타나 있지 "
+"않습니다. :ref:`지시 변수가 있는 모형 <LS-dummy-variables>`\\ 을 사용하면 이 실험들에서 두 효과를 추정할 수 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `tablet spectra <https://openmv.net/info/tablet-spectra>`_ data set holds the spectra of 460 "
+"pharmaceutical tablets. Each spectrum is the absorbance at 650 wavelengths, from 600 to 1898 nm."
+msgstr ""
+"`정제 스펙트럼 <https://openmv.net/info/tablet-spectra>`__ 데이터 집합에는 의약품 정제 460개의 스펙트럼이 들어 있습니다. 각 스펙트럼은 "
+"600에서 1898 nm까지의 650개 파장에서 측정한 흡광도입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Show all :math:`460 \\times 650` values in one display. What does the display show?"
+msgstr ":math:`460 \\times 650`\\ 개의 값을 모두 한 화면에 나타내십시오. 이 그림은 무엇을 보여 줍니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The differences between the tablets use a small part of that display. Change the display so that "
+"they fill the vertical axis. What does it show that the first display does not?"
+msgstr "정제 사이의 차이는 이 그림의 작은 부분만 차지합니다. 그 차이가 세로축을 채우도록 그림을 바꾸십시오. 첫 번째 그림이 보여 주지 않는 무엇을 보여 줍니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels on one wavelength axis, from 600 to 1900 nanometres, each with one thin line for each "
+"of the 460 tablets. Top panel: the absorbance, between about 2.4 and 6.6. All the lines follow one"
+" shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they turn jagged above 1800 "
+"nanometres. Bottom panel: the same spectra minus the mean spectrum. Most lines lie within 0.5 of "
+"zero. A group of lines lies between about 0.3 and 1.0 above zero from 1100 to 1700 nanometres, and"
+" a label reads 46 tablets lie above the others. The wavelengths from 1450 to 1650 nanometres are "
+"shaded."
+msgstr ""
+"600에서 1900나노미터까지의 파장 축을 함께 쓰는 두 패널. 각 패널에는 정제 460개마다 가는 선이 하나씩 있습니다. 위쪽 패널은 약 2.4에서 6.6 사이의 "
+"흡광도입니다. 모든 선은 같은 모양을 따르며, 1200, 1400, 1580, 1680나노미터 근처에 봉우리가 있고 1800나노미터를 넘으면 들쭉날쭉해집니다. 아래쪽 패널은 "
+"같은 스펙트럼에서 평균 스펙트럼을 뺀 것입니다. 대부분의 선은 영에서 0.5 이내에 있습니다. 한 무리의 선은 1100에서 1700나노미터까지 영보다 약 0.3에서 1.0 높은"
+" 곳에 있으며, 46 tablets lie above the others(정제 마흔여섯 개가 나머지보다 위에 있다)라는 레이블이 있습니다. 1450에서 1650나노미터까지의 "
+"파장은 음영으로 표시되어 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Every spectrum as a line (top), and the same spectra minus the mean spectrum (bottom). The top "
+"panel shows the shape that the tablets share. The bottom panel shows how the tablets differ, and a"
+" second group of tablets stands apart from the others."
+msgstr ""
+"각 스펙트럼을 선으로 나타낸 것(위)과, 같은 스펙트럼에서 평균 스펙트럼을 뺀 것(아래). 위쪽 패널은 정제들에 공통된 모양을 보여 줍니다. 아래쪽 패널은 정제들이 어떻게 "
+"다른지 보여 주며, 두 번째 무리의 정제들이 나머지와 떨어져 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"One line for each tablet, drawn against the wavelength, shows every value. The lines are "
+"transparent, so the display is darker where many spectra lie. It shows what the tablets share: the"
+" same peaks at the same wavelengths, and noise above about 1800 nm, where the lines are jagged. "
+"That shared shape uses most of the vertical axis: at a typical wavelength the middle 90% of the "
+"tablets span 0.20 of the range of the mean spectrum."
+msgstr ""
+"파장에 대해 정제마다 선을 하나씩 그리면 모든 값을 나타낼 수 있습니다. 선은 투명하므로 스펙트럼이 많이 겹치는 곳일수록 더 어둡습니다. 이 그림은 정제들의 공통점을 보여 "
+"줍니다. 같은 파장에 같은 봉우리가 있고, 약 1800 nm를 넘으면 잡음이 있어 선이 들쭉날쭉합니다. 이 공통된 모양이 세로축의 대부분을 차지합니다. 전형적인 파장에서 정제의"
+" 가운데 90%가 차지하는 폭은 평균 스펙트럼의 범위의 0.20입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Subtract the mean spectrum from every spectrum, so that the vertical axis shows only how each "
+"tablet differs from the mean. A second group then stands apart: 46 tablets lie above the others "
+"from about 1100 to 1700 nm. The first display draws them as a faint band above the main one. A "
+"group like this is worth explaining before a model is fitted to the spectra. The :ref:`PCA example"
+" on these spectra <lvm_spectral_data_example>` starts with the same subtraction, when it centres "
+"the data."
+msgstr ""
+"모든 스펙트럼에서 평균 스펙트럼을 빼면, 세로축은 각 정제가 평균과 얼마나 다른지만 보여 줍니다. 그러면 두 번째 무리가 떨어져 보입니다. 정제 46개가 약 1100에서 "
+"1700 nm까지 나머지보다 위에 있습니다. 첫 번째 그림에서는 이 무리가 주된 띠 위쪽의 흐릿한 띠로 나타납니다. 스펙트럼에 모형을 적합하기 전에 이러한 무리가 생긴 이유를 "
+"밝혀 볼 가치가 있습니다. :ref:`이 스펙트럼에 대한 PCA 예제 <lvm_spectral_data_example>`\\ 도 데이터를 중심화할 때 같은 뺄셈으로 시작합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the "
+"polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other "
+"batches did, except for about ten samples."
+msgstr ""
+":ref:`배치의 예 <visualization-batch-panels-in-context>`\\ 에서는 중합 데이터의 배치 54를 나머지 54개 배치의 앞에 겹쳐 그렸습니다."
+" 같은 데이터의 배치 49는 약 열 개의 표본을 제외하면 다른 배치들과 같이 운전되었습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use the ``panels`` function of that example to draw batch 49 in front of the other batches. At "
+"which samples does batch 49 leave the other batches, and in which tags?"
+msgstr "그 예의 ``panels`` 함수를 사용하여 배치 49를 다른 배치들 앞에 그리십시오. 배치 49는 어느 표본에서, 어느 태그에서 다른 배치들을 벗어납니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which parts of your answer could you not give from a plot of batch 49 on its own?"
+msgstr "배치 49만 그린 그림으로는 답의 어느 부분을 말할 수 없습니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in "
+"grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to "
+"fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside "
+"the shaded samples it runs inside the grey lines."
+msgstr ""
+"태그마다 하나씩 있는 패널 열 개. 배치 49는 굵은 주황색 선으로 나머지 54개 배치의 회색 선 앞에 그려져 있고, 모든 패널에서 표본 57에서 66까지가 음영으로 표시되어 "
+"있습니다. 음영으로 표시한 표본에서, TempH-1, TempC-1, Press-2, Press-3, Flow-2 패널의 주황색 선은 회색 선들보다 먼저 내려가기 시작합니다. "
+"음영 밖의 표본에서는 회색 선들 안에 있습니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples batch 49"
+" starts to fall before the other batches in five of the tags."
+msgstr ""
+"나머지 54개 배치 앞에 그린 배치 49. 표본 57에서 66까지를 음영으로 표시했습니다. 이 표본들에서 배치 49는 태그 다섯 개에서 다른 배치들보다 먼저 내려가기 "
+"시작합니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time: "
+"``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts to "
+"fall at sample 57, about five samples before the other batches, and falls more slowly."
+msgstr ""
+"배치 49는 표본 57과 66 사이에서 태그 다섯 개 ``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3``, ``Flow-2``\\ 가 "
+"동시에 다른 배치들을 벗어납니다. 각 태그에서 이 배치는 다른 배치들보다 표본 약 다섯 개만큼 이른 표본 57에서 내려가기 시작하며, 더 천천히 내려갑니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall came "
+"early needs the other batches behind it, and that five tags moved at the same samples needs the "
+"panels on one time axis. The :ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to "
+"this batch. It numbers the samples from 0, so samples 57 to 66 here are samples 56 to 65 there."
+msgstr ""
+"배치 49만 그린 그림에서는 이 태그들이 각각 내려간다는 것만 알 수 있습니다. 일찍 내려갔다는 것을 알려면 그 뒤에 다른 배치들이 있어야 하고, 태그 다섯 개가 같은 표본에서"
+" 움직였다는 것을 알려면 패널들이 하나의 시간 축을 함께 써야 합니다. :ref:`배치 사례 연구 <APPS_batch_case_dupont_overlay>`\\ 에서 이 "
+"배치를 다시 다룹니다. 그곳에서는 표본 번호를 0부터 매기므로, 여기의 표본 57에서 66까지는 그곳의 표본 56에서 65까지입니다."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Enrichment*:"
+msgstr "**심화 학습**:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Watch `this 20 minute video "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`_ that shows how a "
+"2-dimensional plot comes alive to show 5 dimensions of data. What are the 5 dimensions?"
+msgstr ""
+"2차원 그림이 살아 움직이며 5개의 데이터 차원을 보여 주는 `이 20분짜리 동영상 "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`__\\ 을 보십시오. 이 5개의 차원은 "
+"무엇입니까?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A condensed version from this, `4 minute YouTube video "
+"<https://www.youtube.com/watch?v=jbkSRLYSojo>`_ shows Hans Rosling giving a new perspective on the"
+" same data. This `Economist article <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`_ has some interesting background on Dr. Rosling, as does "
+"this page, `giving a selection of his work <https://www.economist.com/babbage/2010/12/09/hans-"
+"roslings-greatest-hits>`_."
+msgstr ""
+"이 내용을 줄인 `4분짜리 YouTube 동영상 <https://www.youtube.com/watch?v=jbkSRLYSojo>`__\\ 에서 Hans Rosling은 같은 "
+"데이터를 새로운 관점에서 보여 줍니다. 이 `Economist 기사 <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`__\\ 에는 Rosling 박사에 대한 흥미로운 배경 이야기가 있으며, `그의 작업 가운데 일부를 "
+"소개하는 페이지 <https://www.economist.com/babbage/2010/12/09/hans-roslings-greatest-hits>`__\\ 에도 있습니다."

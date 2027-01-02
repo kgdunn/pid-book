@@ -1,0 +1,345 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/some-terminology.rst
+msgid "Some terminology"
+msgstr "Um pouco de terminologia"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This section defines the terms used in the rest of the chapter. If unfamiliar, please type the "
+"word or concept in a search engine for more background."
+msgstr ""
+"Esta seção define os termos usados no restante do capítulo. Se algum deles não for familiar, "
+"digite a palavra ou o conceito em um buscador para saber mais."
+
+#: univariate-review/some-terminology.rst
+msgid "**Population**"
+msgstr "**População**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A large collection of observations that *might* occur; a set of *potential* measurements. Some "
+"texts consider an infinite collection of observations, but a large number of observations is good "
+"enough."
+msgstr ""
+"Um grande conjunto de observações que *podem* ocorrer; um conjunto de medições *potenciais*. "
+"Alguns textos consideram um conjunto infinito de observações, mas um grande número de observações "
+"é suficiente."
+
+#: univariate-review/some-terminology.rst
+msgid "**Sample**"
+msgstr "**Amostra**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A collection of observations that have *actually* occurred; a set of *existing* measurements that "
+"we have recorded in some way, usually electronically."
+msgstr ""
+"Um conjunto de observações que *de fato* ocorreram; um conjunto de medições *existentes* que "
+"registramos de alguma forma, geralmente em formato eletrônico."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in "
+"centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The "
+"viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend."
+msgstr ""
+"Um gráfico de séries temporais com o título Batch viscosity for the past 5 years (viscosidade das "
+"bateladas nos últimos cinco anos): a viscosidade de um óleo de motor, em centipoise, em função do "
+"número da batelada, de 0 a cerca de 1825, com cerca de uma batelada por dia. A viscosidade varia "
+"em torno de 84 centipoise, entre cerca de 72 e 94, e não mostra nenhuma tendência."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"In engineering applications where we have plenty of data, we can characterize the population from "
+"all available data. The figure here shows the viscosity of a motor oil, from all batches produced "
+"in the last 5 years (about 1 batch per day). These 1825 data points, though technically a *sample*"
+" are an excellent surrogate for the *population* viscosity because they come from such a long "
+"duration. Once we have characterized these samples, future viscosity values will likely follow "
+"that same distribution, provided the process continues to operate in a similar manner."
+msgstr ""
+"Nas aplicações de engenharia em que temos muitos dados, podemos caracterizar a população a partir "
+"de todos os dados disponíveis. A figura aqui mostra a viscosidade de um óleo de motor em todas as "
+"bateladas produzidas nos últimos 5 anos (cerca de 1 batelada por dia). Esses 1825 dados, embora "
+"sejam tecnicamente uma *amostra*, são um excelente substituto da viscosidade da *população*, "
+"porque vêm de um período muito longo. Depois de caracterizarmos essas amostras, os valores futuros"
+" da viscosidade provavelmente seguirão essa mesma distribuição, desde que o processo continue "
+"operando de maneira semelhante."
+
+#: univariate-review/some-terminology.rst
+msgid "**Distribution**"
+msgstr "**Distribuição**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Distributions are used to summarize, in a compact way, a much larger collection of data points. "
+"Histograms, just discussed above, are one way of visualizing a distribution. We can also express "
+"distributions by a few numerical parameters. See below."
+msgstr ""
+"As distribuições são usadas para resumir, de forma compacta, um conjunto muito maior de dados. Os "
+"histogramas, que acabamos de discutir acima, são uma forma de visualizar uma distribuição. Também "
+"podemos expressar as distribuições com alguns parâmetros numéricos. Veja abaixo."
+
+#: univariate-review/some-terminology.rst
+msgid "**Probability**"
+msgstr "**Probabilidade**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The area under a plot of relative frequency distribution is equal to 1. :index:`Probability "
+"<single: probability>` is then the fraction of the area under the frequency distribution curve "
+"(also called density curve)."
+msgstr ""
+"A área sob o gráfico de uma distribuição de frequência relativa é igual a 1. A "
+":index:`probabilidade <single: probability>` é, então, a fração da área sob a curva da "
+"distribuição de frequência (também chamada de curva de densidade)."
+
+#: univariate-review/some-terminology.rst
+msgid "Superimpose a vertical line on your fictitious histograms you drew earlier to indicate:"
+msgstr ""
+"Acrescente uma linha vertical aos histogramas fictícios que você desenhou antes, para indicar:"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of a test grades less than 80%;"
+msgstr "a probabilidade de a nota de uma prova ser menor que 80%;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability that the number thrown from a 6-sided die is less than or equal to 2;"
+msgstr "a probabilidade de o número obtido ao lançar um dado de 6 faces ser menor ou igual a 2;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of someone's income exceeding $60000;"
+msgstr "a probabilidade de a renda de alguém ser maior que US$ 60.000;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of the measurement exceeding a certain critical value."
+msgstr "a probabilidade de a medição ser maior que um determinado valor crítico."
+
+#: univariate-review/some-terminology.rst
+msgid "**Parameter**"
+msgstr "**Parâmetro**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A parameter is a value that describes the population's **distribution** in some way. For example, "
+"the population mean."
+msgstr ""
+"Um parâmetro é um valor que descreve de alguma forma a **distribuição** da população. Por exemplo,"
+" a média da população."
+
+#: univariate-review/some-terminology.rst
+msgid "**Statistic**"
+msgstr "**Estatística**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic"
+" that is used to estimate a population parameter is called an estimate of that parameter."
+msgstr ""
+"Uma :index:`estatística <statistic>` é qualquer valor calculado a partir da amostra, como a média "
+"da amostra. Uma estatística usada para estimar um parâmetro da população é chamada de estimativa "
+"desse parâmetro."
+
+#: univariate-review/some-terminology.rst
+msgid "**Mean (location)**"
+msgstr "**Média (posição)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The"
+" population mean is also called the :index:`expected value`, written as "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+msgstr ""
+"A :index:`média <mean>`, ou :index:`média aritmética <average>`, é uma medida da :index:`posição "
+"<location>` da distribuição. A média da população também é chamada de :index:`valor esperado "
+"<expected value>`, escrito como :math:`\\mathcal{E}\\left\\{x\\right\\}`."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
+" number of samples measured from the population. The subscript keeps the population size apart "
+"from :math:`N`, which elsewhere in the book counts the observations in a data set."
+msgstr ""
+"em que :math:`N_\\text{pop}` é o número de valores em toda a população e :math:`n` é o número de "
+"amostras medidas da população. O subscrito distingue o tamanho da população de :math:`N`, que em "
+"outras partes do livro é o número de observações de um conjunto de dados."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This is only one of several statistics that describes your data: if you told your customer that "
+"the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might"
+" assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our "
+"earlier discussion <univariate-about-variability>` that there will be variation. We need "
+"information, in addition to the mean, to quantify the distribution of values: *the spread*."
+msgstr ""
+"Essa é apenas uma das várias estatísticas que descrevem os seus dados: se você dissesse ao seu "
+"cliente que a densidade média do seu produto líquido é 1,421 g/mL, e nada mais, o cliente poderia "
+"supor que todos os lotes do mesmo produto têm uma densidade de 1,421 g/mL. Mas sabemos, pela "
+":ref:`nossa discussão anterior <univariate-about-variability>`, que haverá variação. Além da "
+"média, precisamos de informação para quantificar a distribuição dos valores: *a dispersão*."
+
+#: univariate-review/some-terminology.rst
+msgid "**Variance (spread)**"
+msgstr "**Variância (dispersão)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
+"distribution."
+msgstr ""
+"Uma medida da :index:`dispersão <spread>`, ou :index:`variância <variance>`, também é essencial "
+"para quantificar a sua distribuição."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Dividing by :math:`n-1` makes the variance statistic, :math:`s^2`, an :index:`unbiased estimator` "
+"of the population variance, :math:`\\sigma^2`. However, in many data sets our value for :math:`n` "
+"is large, so using a divisor of :math:`n`, which you might come across in computer software or "
+"other texts, rather than :math:`n-1` as shown here, leads to little difference."
+msgstr ""
+"Dividir por :math:`n-1` faz da estatística da variância, :math:`s^2`, um :index:`estimador não "
+"viesado <unbiased estimator>` da variância da população, :math:`\\sigma^2`. No entanto, em muitos "
+"conjuntos de dados o valor de :math:`n` é grande; por isso, usar :math:`n` como divisor, o que "
+"você pode encontrar em programas de computador ou em outros textos, em vez de :math:`n-1`, como "
+"mostrado aqui, faz pouca diferença."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The square root of variance, called the :index:`standard deviation` is a more useful measure of "
+"spread: it is easier to visualize on a histogram and has the advantage of being in the same units "
+"of measurement as the variable itself."
+msgstr ""
+"A raiz quadrada da variância, chamada de :index:`desvio padrão <standard deviation>`, é uma medida"
+" mais útil da dispersão: é mais fácil de visualizar em um histograma e tem a vantagem de estar nas"
+" mesmas unidades de medida da própria variável."
+
+#: univariate-review/some-terminology.rst
+msgid "**Degrees of freedom**"
+msgstr "**Graus de liberdade**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of "
+"freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that "
+"the sum of the deviations around :math:`\\overline{x}` must add up to zero. This constraint is "
+"from the definition of the mean. However, if we knew the population mean, :math:`\\mu`, without "
+"having to estimate it from the sample, then we could subtract :math:`\\mu` from each :math:`x_i`, "
+"and our degrees of freedom would be :math:`n`."
+msgstr ""
+"O denominador no cálculo da variância da amostra, :math:`n-1`, é chamado de :index:`graus de "
+"liberdade <degrees of freedom>`. Temos um grau de liberdade a menos do que :math:`n`, porque há "
+"uma restrição: a soma dos desvios em torno de :math:`\\overline{x}` deve ser zero. Essa restrição "
+"vem da definição da média. Porém, se conhecêssemos a média da população, :math:`\\mu`, sem "
+"precisar estimá-la a partir da amostra, poderíamos subtrair :math:`\\mu` de cada :math:`x_i`, e os"
+" nossos graus de liberdade seriam :math:`n`."
+
+#: univariate-review/some-terminology.rst
+msgid "**Outliers**"
+msgstr "**Valores atípicos**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Outliers are hard to define precisely, but an acceptable definition is that an :index:`outlier` is"
+" a point that is unusual, given the context of the surrounding data. Another definition which is "
+"less useful, but nevertheless points out the problem of concretely defining what an outlier is, is"
+" this: \"*An outlier - I know it when I see it!*\""
+msgstr ""
+"É difícil definir com precisão o que são valores atípicos, mas uma definição aceitável é que um "
+":index:`valor atípico <outlier>` é um ponto incomum no contexto dos dados ao seu redor. Outra "
+"definição, menos útil, mas que mostra a dificuldade de definir concretamente o que é um valor "
+"atípico, é esta: \"*Um valor atípico: eu sei o que é quando vejo um!*\""
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The following 2 sequences of numbers show the number **4024** that appears in the first sequence, "
+"has become an outlier in the second sequence. It is an outlier based on the surrounding context."
+msgstr ""
+"As 2 sequências de números a seguir mostram que o número **4024**, que aparece na primeira "
+"sequência, se tornou um valor atípico na segunda. Ele é um valor atípico por causa do contexto ao "
+"seu redor."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median (robust measure of location)**"
+msgstr "**Mediana (medida robusta de posição)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`median` is an alternative measure of :index:`location`. The sample median is computed "
+"by sorting the data and taking the middle value (or the average of the middle 2 values, for even "
+":math:`n`); it estimates the population median, the value below which half of the distribution "
+"lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the "
+"data."
+msgstr ""
+"A :index:`mediana <median>` é uma medida alternativa de :index:`posição <location>`. A mediana da "
+"amostra é calculada ordenando-se os dados e tomando-se o valor do meio (ou a média dos 2 valores "
+"do meio, quando :math:`n` é par); ela estima a mediana da população, o valor abaixo do qual está "
+"metade da distribuição. Ela também é chamada de estatística robusta, porque é insensível (robusta)"
+" a valores atípicos nos dados."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The median is the most robust estimator of the sample location: it has a breakdown point of 50%, "
+"which means that the median stays a suitable estimate as long as fewer than half of the data are "
+"replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as "
+"only one of the data points needs to be unusual to cause the mean to be a poor estimate. To "
+"compute the median of a vector ``x``, use ``np.median(x)``."
+msgstr ""
+"A mediana é o estimador mais robusto da posição da amostra: ela tem um ponto de ruptura "
+"(*breakdown point*) de 50%, o que significa que a mediana continua sendo uma estimativa adequada "
+"enquanto menos da metade dos dados for substituída por valores incomuns. A média, por sua vez, tem"
+" um ponto de ruptura de :math:`1/n`, pois basta que um único dado seja incomum para que a média "
+"seja uma estimativa ruim. Para calcular a mediana de um vetor ``x``, use ``np.median(x)``."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Governments will report the median income, rather than the mean, to avoid influencing the value "
+"with the few very high earners and the many low earners. The median income per person is a more "
+"fair measure of location in this case."
+msgstr ""
+"Os governos divulgam a renda mediana, em vez da média, para evitar que o valor seja influenciado "
+"pelas poucas pessoas com renda muito alta e pelas muitas com renda baixa. Nesse caso, a renda "
+"mediana por pessoa é uma medida de posição mais justa."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median absolute deviation, MAD (robust measure of spread)**"
+msgstr "**Desvio absoluto mediano, MAD (medida robusta de dispersão)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A robust measure of :index:`spread` is the :index:`MAD`, the :index:`median absolute deviation "
+"<see: median absolute deviation; MAD>`.  The name is descriptive of how the MAD is computed:"
+msgstr ""
+"Uma medida robusta da :index:`dispersão <spread>` é o :index:`MAD`, o :index:`desvio absoluto "
+"mediano <see: median absolute deviation; MAD>` (em inglês, *median absolute deviation*). O nome "
+"descreve como o MAD é calculado:"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The constant :math:`c` makes the MAD consistent with the standard deviation when the observations "
+":math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like "
+"the median, we can replace just under half the data with outliers before the MAD estimate becomes "
+"unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale=\"normal\")``"
+" from ``scipy.stats``."
+msgstr ""
+"A constante :math:`c` torna o MAD consistente com o desvio padrão quando as observações "
+":math:`x_i` têm distribuição normal. O MAD tem um :index:`ponto de ruptura <breakdown point>` de "
+"50%, porque, assim como no caso da mediana, podemos substituir quase metade dos dados por valores "
+"atípicos antes que a estimativa do MAD deixe de ter limite. Para calcular o MAD de um vetor ``x``,"
+" use ``median_abs_deviation(x, scale=\"normal\")`` de ``scipy.stats``."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Enrichment reading: read pages *1 to 8* of \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"Leitura complementar: leia as páginas *1 a 8* de \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."

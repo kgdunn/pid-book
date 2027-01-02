@@ -1,0 +1,258 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/bar-plots.rst
+msgid "Bar plots"
+msgstr "棒グラフ"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The :index:`bar plot <pair: bar plot; visualization>` is another univariate plot on a two-"
+"dimensional axis. The two axes are not called *x*- or *y*-axes. Instead, one axis is called the "
+":index:`category axis <pair: category axis; bar plot>` showing the category name, while the other,"
+" the :index:`value axis <pair: value axis; bar plot>`, shows the numeric value of that category, "
+"given by the length of the bar."
+msgstr ""
+":index:`棒グラフ <pair: bar plot; visualization>`\\ も、二次元の軸の上に描く単変量のプロットです。二つの軸は、\\ *x* 軸や *y* "
+"軸とは呼びません。一方は\\ :index:`カテゴリー軸 <pair: category axis; bar plot>`\\ と呼ばれ、カテゴリーの名前を示します。もう一方は\\ "
+":index:`数値軸 <pair: value axis; bar plot>`\\ と呼ばれ、そのカテゴリーの数値を棒の長さで示します。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A horizontal bar plot of eleven categories of expenses in 2009, in dollars, sorted from the "
+"largest, house expenses at more than 10000 dollars, to the smallest, insurance. One arrow marks "
+"the axis that names the categories as the category axis, and another marks the axis of amounts as "
+"the value axis."
+msgstr ""
+"2009 年の支出を十一のカテゴリーに分けた横棒グラフ。単位はドルで、大きい順に並んでいる。最大は住居費で 10000 "
+"ドルを超え、最小は保険である。一つの矢印は、カテゴリーの名前を示す軸をカテゴリー軸として示し、もう一つの矢印は、金額の軸を数値軸として示している。"
+
+#: data-visualization/bar-plots.rst
+msgid "Here is some advice for bar plots:"
+msgstr "棒グラフについての助言をいくつか挙げます。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use a bar plot when there are many categories and interpretation of the plot does not differ if "
+"the category axis is reshuffled. (It might be easier to interpret the plot with a particular "
+"ordering; however, the interpretation won't be different with a different ordering of the "
+"categories.)"
+msgstr ""
+"カテゴリーが多く、カテゴリー軸の順序を入れ替えてもプロットの解釈が変わらないときに、棒グラフを使います。（特定の順序に並べるとプロットが読み取りやすくなることはありますが、カテゴリーの順序が違っても、解釈は変わりません。）"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Order the bars by their values, unless the categories have an order of their own, such as age "
+"groups: the reader then also sees how the categories rank. The same advice holds for the "
+":ref:`rows of a table <visualization_table_row_order>`."
+msgstr ""
+"年齢層のようにカテゴリー自体に順序がある場合を除き、棒を値の順に並べます。そうすれば、読み手はカテゴリーの順位も知ることができます。\\ :ref:`表の行 "
+"<visualization_table_row_order>`\\ についても、同じことが言えます。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the "
+"categories, because usually you want to imply some sort of trend with time-ordered data. Therefore"
+" do not use a bar plot for time trends, rather use a time-series plot."
+msgstr ""
+"カテゴリーに時間の順序があるときは、棒グラフより時系列プロットのほうが適切です。時間の順に並んだデータでは、普通、何らかの傾向を示したいからです。したがって、時間に沿った傾向を示すには、棒グラフではなく時系列プロットを使います。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, "
+"104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them "
+"as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, "
+"which shows the change from each quarter to the next."
+msgstr ""
+"同じ八つの四半期利益を示す二つのパネル。単位は千ドルで、2008 年の最初の四半期から 2009 "
+"年の最後の四半期まで、85、72、107、63、82、96、104、132。左のパネルは、ゼロから始まる棒で示す。右のパネルは、60 から 130 "
+"までの軸の上で値を線で結び、四半期ごとの変化を示す。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same eight quarterly profits as bars and as a line. The bars start at zero, so their heights "
+"are in proportion to the profits: the bar of the lowest profit, 63, is about half as tall as the "
+"bar of the highest, 132. The axis of the line starts at 60, so the changes from quarter to quarter"
+" fill the panel, and the lowest profit lies near the bottom of it."
+msgstr ""
+"同じ八つの四半期利益を、棒と線で示したもの。棒はゼロから始まるので、高さは利益に比例する。最も低い利益 63 の棒の高さは、最も高い利益 132 の棒の約半分である。線の軸は 60 "
+"から始まるので、四半期ごとの変化がパネル全体に広がり、最も低い利益はパネルの下端の近くにある。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits the "
+"axis of the line to the values, as in the figure:"
+msgstr "次の Python コードを使って、この図を描くことができます。図と同じように、Plotly は棒の軸をゼロから始め、線の軸を値に合わせます。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Bar plots can be wasteful as each data point is repeated several times. For a vertical bar with "
+"its number printed above it:"
+msgstr "棒グラフには無駄が多いことがあります。一つのデータ点が何度も繰り返し示されるからです。上に数値を記した縦棒の場合は、次のとおりです。"
+
+#: data-visualization/bar-plots.rst
+msgid "Left edge (line) of each bar"
+msgstr "それぞれの棒の左端（線）"
+
+#: data-visualization/bar-plots.rst
+msgid "Right edge (line) of each bar"
+msgstr "それぞれの棒の右端（線）"
+
+#: data-visualization/bar-plots.rst
+msgid "The height of the colour in the bar"
+msgstr "棒の色の部分の高さ"
+
+#: data-visualization/bar-plots.rst
+msgid "The number's position along the value axis"
+msgstr "数値軸に沿った、数値の位置"
+
+#: data-visualization/bar-plots.rst
+msgid "The top edge of each bar, just below the number"
+msgstr "数値のすぐ下にある、それぞれの棒の上端"
+
+#: data-visualization/bar-plots.rst
+msgid "The number itself"
+msgstr "数値そのもの"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"To this end, :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ defines"
+" the :index:`data-ink ratio <pair: data-ink ratio; visualization>` as:"
+msgstr ""
+"このため、\\ :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__ は、\\ "
+":index:`データインク比 <pair: data-ink ratio; visualization>`\\ （\\ *data-ink ratio*\\ ）を次のように定義しています。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
+"data."
+msgstr "経験則は、インク（ピクセル）をデータのためだけに使うことによって、この比をできるだけ大きくすることです。"
+
+#: data-visualization/bar-plots.rst
+msgid "Rather use a table than a bar plot for a handful of data points."
+msgstr "データ点が数個しかない場合は、棒グラフではなく表を使います。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A table beside a bar plot of the same six values, the profit of six regions in thousands of "
+"dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 and British Columbia "
+"82. The table takes less space than the bar plot and gives each value exactly."
+msgstr ""
+"同じ六つの値を示す表と、その横の棒グラフ。六つの地域の利益で、単位は千ドル。Ontario 562、Manitoba 423、Quebec 231、Nova Scotia 181、Alberta "
+"90、British Columbia 82。表は棒グラフより場所を取らず、それぞれの値を正確に示す。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"For more values than a table shows well, a :index:`dot plot <pair: dot plot; visualization>` uses "
+"less ink than a bar plot: one mark for each value, placed by its position on the value axis. The "
+"reader judges position and not length, so the value axis of a dot plot does not have to start at "
+"zero."
+msgstr ""
+"表ではうまく示せないほど値が多い場合は、\\ :index:`ドットプロット <pair: dot plot; visualization>`\\ "
+"を使うと、棒グラフよりインクが少なくて済みます。一つの値に一つの印を使い、数値軸の上の位置に置きます。読み手が判断するのは長さではなく位置なので、ドットプロットの数値軸はゼロから始まる必要はありません。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels that show the same measurement for 24 lots of plastic pellets, sorted from the largest "
+"value at the top to the smallest at the bottom. On the left, 24 horizontal bars start at zero and "
+"end between 17.5 and 19.6, so they differ little in length. On the right, 24 dots lie on an axis "
+"from 17.4 to 19.8 and spread across the whole panel, each joined to its lot name by a light line."
+msgstr ""
+"プラスチックペレットの 24 ロットについて、同じ測定値を示す二つのパネル。上端の最大値から下端の最小値まで、順に並んでいる。左では、24 本の横棒がゼロから始まり、17.5 から 19.6 "
+"の間で終わるので、長さの違いはわずかである。右では、24 個の点が 17.4 から 19.8 までの軸の上にあり、パネル全体に広がっている。それぞれの点は、薄い線でロットの名前と結ばれている。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same 24 values as bars and as dots. The values lie between 17.5 and 19.6, so bars that start "
+"at zero differ little in length. The dots use the whole width of the panel for that range and show"
+" which lots share a value. The axis of the dot plot starts at 17.4, so the reader compares the "
+"positions of the dots and not their distances from the left edge."
+msgstr ""
+"同じ 24 個の値を、棒と点で示したもの。値は 17.5 から 19.6 "
+"の間にあるので、ゼロから始まる棒では、長さの違いはわずかである。点のほうは、この範囲にパネルの幅全体を使っており、どのロットが同じ値であるかも分かる。ドットプロットの軸は 17.4 "
+"から始まるので、読み手は、左端からの距離ではなく、点の位置を比較する。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting "
+"visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the "
+"viewer nothing new about the data, :index:`chartjunk`."
+msgstr ""
+"プロットには、クロスハッチング、模様、特殊な網掛けを使わないでください。見る人の気を散らす、視覚的なちらつきが生じます。Tufte（2001）は、プロットを飾るだけで、データについて新しいことを何も伝えないこの種のインクを、\\"
+" :index:`チャートジャンク <chartjunk>`\\ （\\ *chartjunk*\\ ）と呼んでいます。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five "
+"bars stand side by side: rural males, rural females, urban males and urban females, with one bar "
+"per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: "
+"diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the "
+"chapter's example of hatching that distracts from the data."
+msgstr ""
+"1940 年の Virginia 州の死亡率の棒グラフ。単位は、年間の人口 1000 "
+"人あたりの死亡数。五本の棒からなるグループが四つ並んでいる。農村の男性、農村の女性、都市の男性、都市の女性で、50-54 歳から 70-74 "
+"歳までの年齢層ごとに一本の棒がある。年齢層ごとに異なる白黒のハッチングが使われている。二つの方向の斜線、斜めの格子、横線、正方形の格子である。この図は、ハッチングがデータから注意をそらすことを示す、この章の例である。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides "
+"into parts. Only the lowest segment starts at the axis, so the reader judges every other segment "
+"by its length, which is :ref:`less accurate than a position on a common scale "
+"<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment "
+"shows its own amount or the running total."
+msgstr ""
+":index:`積み上げ棒グラフ <pair: stacked bar plot; visualization>`\\ "
+"は、それぞれの合計がどのような部分に分かれるかを示します。軸から始まるのは一番下の部分だけなので、読み手はそれ以外の部分を長さで判断することになります。これは、\\ "
+":ref:`共通の目盛りの上の位置による判断ほど正確ではありません <visualization_ranking_of_judgements>`\\ "
+"。それぞれの部分が示すのがその部分だけの量なのか、累計なのかを、プロットの上か図の説明に書いてください。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"When each category has two values, such as before and after a change, the bars can be drawn side "
+"by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A "
+":ref:`slopegraph <visualization_slopegraph>` is an alternative: it joins the two values of each "
+"category with a line, and the slope of the line shows the change."
+msgstr ""
+"変更の前と後のように、カテゴリーごとに二つの値がある場合は、棒を横に並べて描くことができます。これを\\ :index:`集合棒グラフ <pair: grouped bar plot; "
+"visualization>`\\ と呼びます。代わりに\\ :ref:`スロープグラフ <visualization_slopegraph>`\\ "
+"を使うこともできます。スロープグラフでは、カテゴリーごとに二つの値を線で結び、線の傾きで変化を示します。"
+
+#: data-visualization/bar-plots.rst
+msgid "Use :index:`horizontal bars <pair: horizontal bar chart; visualization>` if"
+msgstr "次の場合は、\\ :index:`横棒 <pair: horizontal bar chart; visualization>`\\ を使います。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"there is some ordering to the categories (it is often easier to read the category labels from top-"
+"to-bottom), or"
+msgstr "カテゴリーに何らかの順序がある場合（カテゴリーのラベルは、上から下へ並んでいるほうが読みやすいことが多い）、または"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"if the labels do not fit side-by-side: don't make the reader have to rotate the page to interpret "
+"the plot; rotate the plot for the reader."
+msgstr "ラベルが横に並べて収まらない場合。プロットを読み取るために、読み手にページを回転させてはいけません。読み手のために、プロットのほうを回転させます。"
+
+#: data-visualization/bar-plots.rst
+msgid "You can place the labels inside the bars."
+msgstr "ラベルを棒の中に置くこともできます。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Start the value axis at zero: the reader judges each category by the length of its bar, so bars "
+"that start at a nonzero value distort the comparison. For values that lie far from zero, a "
+":ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at "
+"zero: the reader of a dot plot judges positions on a common scale, the :ref:`most accurate of the "
+"judgements <visualization_ranking_of_judgements>`."
+msgstr ""
+"数値軸はゼロから始めます。読み手は棒の長さによってそれぞれのカテゴリーを判断するので、ゼロ以外の値から始まる棒は、比較をゆがめます。ゼロから遠く離れた値の場合は、\\ :ref:`ドットプロット "
+"<visualization_dot_plot>`\\ を使うと、ゼロから始まらない軸の上で違いを示すことができます。ドットプロットの読み手は、共通の目盛りの上の位置を判断しますが、これは\\ "
+":ref:`最も正確な判断 <visualization_ranking_of_judgements>`\\ だからです。"

@@ -1,0 +1,149 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Other types of confidence intervals"
+msgstr "Autres types d'intervalles de confiance"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"There are several other confidence intervals that you might come across in your career. We merely "
+"mention them here and don't cover their derivation. What is important is that you understand *how*"
+" to interpret a confidence interval.  Hopefully the previous discussion achieved that."
+msgstr ""
+"Il existe plusieurs autres intervalles de confiance que vous pourriez rencontrer au cours de votre"
+" carrière. Nous ne faisons que les mentionner ici, sans traiter de la façon dont on les établit. "
+"L'important est que vous compreniez *comment* interpréter un intervalle de confiance. Nous "
+"espérons que les explications précédentes l'ont permis."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the variance"
+msgstr "Intervalle de confiance de la variance"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"This confidence interval finds a region in which the normal distribution's variance parameter, "
+":math:`\\sigma^2`, lies. The range is positive, since variance is a positive quantity. For "
+"reference, this range is:"
+msgstr ""
+"Cet intervalle de confiance détermine une région dans laquelle se trouve le paramètre de variance "
+"de la loi normale, :math:`\\sigma^2`. L'intervalle est positif, puisque la variance est une "
+"quantité positive. Pour référence, cet intervalle est :"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`n` is the number of samples"
+msgstr ":math:`n` est le nombre d'échantillons"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`S^2` is the sample variance"
+msgstr ":math:`S^2` est la variance de l'échantillon"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` and :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}` are the values from "
+"the :math:`\\chi^2` distribution with :math:`n-1` degrees of freedom, having a cumulative area of "
+":math:`\\alpha/2` and :math:`1-\\alpha/2` respectively to their left. The smaller critical value, "
+":math:`\\chi^2_{n-1,\\, \\alpha/2}`, appears in the denominator of the upper bound."
+msgstr ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` et :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}` sont les valeurs de "
+"la loi du :math:`\\chi^2` à :math:`n-1` degrés de liberté qui ont à leur gauche une aire cumulée "
+"de :math:`\\alpha/2` et de :math:`1-\\alpha/2`, respectivement. La plus petite valeur critique, "
+":math:`\\chi^2_{n-1,\\, \\alpha/2}`, apparaît au dénominateur de la borne supérieure."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`1-\\alpha`: is the level of confidence, usually 95%, so :math:`\\alpha = 0.05` in that "
+"case."
+msgstr ""
+":math:`1-\\alpha` est le niveau de confiance, généralement 95 %, donc :math:`\\alpha = 0.05` dans "
+"ce cas."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the ratio of two variances"
+msgstr "Intervalle de confiance du rapport de deux variances"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"One way to test whether we can pool (combine) two variances, taken from two different normal "
+"distributions, is to construct the ratio: :math:`\\dfrac{s^2_2}{s^2_1}`. We can construct a "
+"confidence interval for the ratio of the two population variances, and if this interval contains "
+"the value of 1.0, then the data give no evidence that the variances differ. With small samples "
+"this interval is wide, and it relies heavily on both samples being normally distributed."
+msgstr ""
+"Une façon de vérifier si l'on peut regrouper (combiner) deux variances, issues de deux lois "
+"normales différentes, est de former le rapport :math:`\\dfrac{s^2_2}{s^2_1}`. Nous pouvons "
+"construire un intervalle de confiance pour le rapport des variances des deux populations, et si "
+"cet intervalle contient la valeur 1,0, les données n'apportent aucune preuve que les variances "
+"diffèrent. Avec de petits échantillons, cet intervalle est large, et il repose fortement sur "
+"l'hypothèse que les deux échantillons suivent une loi normale."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"where we use :math:`F_{\\alpha/2, \\nu_1, \\nu_2}` to mean the point along the cumulative "
+":math:`F`-distribution which has area of :math:`\\alpha/2` using :math:`\\nu_1` degrees of freedom"
+" for estimating :math:`s_1` and :math:`\\nu_2` degrees of freedom for estimating :math:`s_2`. For "
+"example, the value of :math:`F_{0.05/2, 10, 20}` can be found from ``f.ppf(0.025, dfn=10, "
+"dfd=20)`` in ``scipy.stats`` as 0.2925. The point along the cumulative :math:`F`-distribution "
+"which has area of :math:`1-\\alpha/2` is denoted as :math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`,  and "
+":math:`1-\\alpha` is the level of confidence; :math:`\\alpha = 0.05` gives a 95% confidence level."
+msgstr ""
+"où :math:`F_{\\alpha/2, \\nu_1, \\nu_2}` désigne le point de la loi :math:`F` cumulée qui "
+"correspond à une aire de :math:`\\alpha/2`, avec :math:`\\nu_1` degrés de liberté pour estimer "
+":math:`s_1` et :math:`\\nu_2` degrés de liberté pour estimer :math:`s_2`. Par exemple, la valeur "
+"de :math:`F_{0.05/2, 10, 20}` s'obtient avec ``f.ppf(0.025, dfn=10, dfd=20)`` dans ``scipy.stats``"
+" et vaut 0,2925. Le point de la loi :math:`F` cumulée qui correspond à une aire de "
+":math:`1-\\alpha/2` est noté :math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`, et :math:`1-\\alpha` est le "
+"niveau de confiance ; :math:`\\alpha = 0.05` donne un niveau de confiance de 95 %."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for proportions: the binomial proportion confidence interval"
+msgstr ""
+"Intervalle de confiance des proportions : l'intervalle de confiance d'une proportion binomiale"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Sometimes we measure the proportion of successes (passes). For example, if we take a sample of "
+":math:`n` independent items from our production line, and with an inspection system we can judge "
+"pass or failure. The proportion of passes is what is important, and we wish to construct a "
+"confidence region for the population *proportion*. This allows one to say the population "
+"proportion of passes lies between the given range. As in *the proportion of packaged pizzas with "
+"20 or more pepperoni slices is between 86 and 92\\%*."
+msgstr ""
+"Nous mesurons parfois la proportion de succès (d'articles acceptés). Par exemple, nous pouvons "
+"prélever un échantillon de :math:`n` articles indépendants sur notre ligne de production et, avec "
+"un système d'inspection, décider si chacun est accepté ou refusé. C'est la proportion d'articles "
+"acceptés qui est importante, et nous voulons construire une région de confiance pour la "
+"*proportion* dans la population. Cela permet de dire que la proportion d'articles acceptés dans la"
+" population se trouve dans l'intervalle donné. Par exemple : *la proportion de pizzas emballées "
+"ayant 20 tranches de pepperoni ou plus est comprise entre 86 et 92\\%*."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Incidentally, it is this confidence interval that is used in polls to judge the proportion of "
+"people that prefer a political party. One can run this confidence interval backwards and ask: how "
+"many independent people do I need to poll to achieve a population proportion that lies within a "
+"range of :math:`\\pm 2\\%`, 19 times out of 20?  The answer actually is function of the poll "
+"result!  But the worst case scenario is a split-poll, and that requires 2400 respondents. Both "
+"statements use the large-sample interval for a proportion, :math:`\\hat{p} \\pm c_n "
+"\\sqrt{\\hat{p}(1-\\hat{p})/n}`, where :math:`\\hat{p}` is the proportion in the sample of "
+":math:`n` and :math:`c_n = 1.96` at the 95% level. A half-width of :math:`E` then needs :math:`n ="
+" c_n^2\\,\\hat{p}(1-\\hat{p})/E^2` respondents, which is largest at :math:`\\hat{p} = 0.5`: "
+":math:`1.96^2 \\times 0.25 / 0.02^2 = 2401`."
+msgstr ""
+"Au passage, c'est cet intervalle de confiance qui sert dans les sondages à estimer la proportion "
+"de personnes qui préfèrent un parti politique. On peut utiliser cet intervalle de confiance en "
+"sens inverse et demander : combien de personnes indépendantes dois-je interroger pour obtenir une "
+"proportion dans la population qui se situe dans une marge de :math:`\\pm 2\\%`, 19 fois sur 20 ? "
+"En réalité, la réponse dépend du résultat du sondage ! Mais le cas le plus défavorable est un "
+"sondage partagé à parts égales, qui demande 2400 répondants. Les deux affirmations utilisent "
+"l'intervalle d'une proportion pour de grands échantillons, :math:`\\hat{p} \\pm c_n "
+"\\sqrt{\\hat{p}(1-\\hat{p})/n}`, où :math:`\\hat{p}` est la proportion dans l'échantillon de "
+"taille :math:`n` et :math:`c_n = 1.96` au niveau de 95 %. Une demi-largeur de :math:`E` demande "
+"alors :math:`n = c_n^2\\,\\hat{p}(1-\\hat{p})/E^2` répondants, un nombre qui est maximal pour "
+":math:`\\hat{p} = 0.5`\\  : :math:`1.96^2 \\times 0.25 / 0.02^2 = 2401`."

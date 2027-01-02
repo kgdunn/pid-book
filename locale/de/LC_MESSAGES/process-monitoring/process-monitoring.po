@@ -1,0 +1,236 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Process monitoring in context"
+msgstr "Prozessüberwachung im Kontext"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"In the first section we learned about :ref:`visualizing data <SECTION-data-visualization>`, then "
+"we moved on to reviewing :ref:`univariate statistics <SECTION-univariate-review>`. This section "
+"now combines both topics, showing how to create a system that monitors a single, univariate, value"
+" from any process. These monitoring systems are easily implemented online, and generate great "
+"value for companies that use them in day-to-day production. This is one of their greatest "
+"advantages: the visualization is quick to read, although training operators to act on it takes "
+"time, and secondly the human eye can quickly pick up any patterns or trends in the plots; both "
+"expected and unexpected patterns."
+msgstr ""
+"Im ersten Kapitel haben wir die :ref:`Datenvisualisierung <SECTION-data-visualization>` "
+"kennengelernt, dann haben wir die :ref:`univariate Statistik <SECTION-univariate-review>` "
+"wiederholt. Dieses Kapitel verbindet nun beide Themen und zeigt, wie man ein System aufbaut, das "
+"einen einzelnen, univariaten Wert eines beliebigen Prozesses überwacht. Solche Überwachungssysteme"
+" lassen sich leicht online umsetzen und bringen Unternehmen, die sie in der täglichen Produktion "
+"einsetzen, großen Nutzen. Darin liegt einer ihrer größten Vorteile: Die Darstellung ist schnell zu"
+" lesen, auch wenn es Zeit braucht, das Bedienpersonal darin zu schulen, entsprechend zu handeln. "
+"Außerdem erkennt das menschliche Auge Muster oder Trends in den Diagrammen schnell, erwartete "
+"ebenso wie unerwartete."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Monitoring charts are a graphical tool, enabling anyone to rapidly detect a problem by visual "
+"analysis. The next logical step after detection of a problem is to diagnose it, but we will cover "
+"diagnosis in the section on :ref:`latent variable models <SECTION_latent_variable_modelling>`."
+msgstr ""
+"Regelkarten sind ein grafisches Werkzeug, mit dem jede Person ein Problem durch Betrachten schnell"
+" erkennen kann. Der nächste logische Schritt nach dem Erkennen eines Problems ist, seine Ursache "
+"zu finden; das behandeln wir jedoch im Kapitel über :ref:`Modelle mit latenten Variablen "
+"<SECTION_latent_variable_modelling>`."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"This section is the last section where we deal with univariate data; after this section we start "
+"to use and deal with 2 or more variables."
+msgstr ""
+"Dies ist das letzte Kapitel, in dem wir uns mit univariaten Daten befassen; nach diesem Kapitel "
+"arbeiten wir mit 2 oder mehr Variablen."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Usage examples"
+msgstr "Anwendungsbeispiele"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"The material in this section is used whenever you need to rapidly detect problems. It has tangible"
+" application in many areas - in fact, you have likely watched a display for unusual behaviour over"
+" time in areas such as a hospital (monitoring a patient's heart beat), stock market charts (for "
+"intraday trading), or in a processing/manufacturing facility (control room computer screens). A "
+"monitoring chart adds a target and statistically derived limits to such a display."
+msgstr ""
+"Den Stoff dieses Kapitels verwenden Sie immer dann, wenn Sie Probleme schnell erkennen müssen. Er "
+"hat in vielen Bereichen eine konkrete Anwendung. Wahrscheinlich haben Sie selbst schon eine "
+"Anzeige auf ungewöhnliches zeitliches Verhalten hin beobachtet, etwa im Krankenhaus (Überwachung "
+"des Herzschlags), bei Börsenkursen (für den Handel innerhalb eines Tages) oder in einem "
+"Verarbeitungs- oder Produktionsbetrieb (Bildschirme in der Leitwarte). Eine Regelkarte ergänzt "
+"eine solche Anzeige um einen Zielwert und um statistisch hergeleitete Grenzen."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Co-worker*: We need a system to ensure an important dimension on our product is stable and "
+"consistent over the entire shift."
+msgstr ""
+"*Aus dem Kollegenkreis*: Wir brauchen ein System, das sicherstellt, dass ein wichtiges Maß an "
+"unserem Produkt über die ganze Schicht stabil und gleichmäßig ist."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Yourself*: We know that as the position of a manufacturing robot moves out of alignment that our "
+"product starts becoming inconsistent; more variable. How can we quickly detect this slow drift in "
+"alignment and predict when to stop the process and perform preventative maintenance?"
+msgstr ""
+"*Von Ihnen selbst*: Wir wissen, dass unser Produkt ungleichmäßiger wird, also stärker schwankt, "
+"wenn sich die Position eines Fertigungsroboters aus der richtigen Ausrichtung verschiebt. Wie "
+"können wir diese langsame Drift der Ausrichtung schnell erkennen und vorhersagen, wann wir den "
+"Prozess anhalten und eine vorbeugende Wartung durchführen müssen?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Manager*: the hourly average profit, and process throughput is important to the head-office; can "
+"we create a system for them to track that?"
+msgstr ""
+"*Von Ihrer Führungskraft*: Der mittlere Gewinn pro Stunde und der Durchsatz des Prozesses sind für"
+" die Zentrale wichtig. Können wir ein System aufbauen, mit dem sie diese Werte verfolgen kann?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Potential customer*: what is your process capability - we are looking for a new supplier that can"
+" provide a low-variability raw material for us with |Cpk| of at least 1.6, preferably higher."
+msgstr ""
+"*Aus einem Unternehmen, das bei Ihnen kaufen möchte*: Wie hoch ist Ihre Prozessfähigkeit? Wir "
+"suchen einen neuen Lieferanten, der uns einen Rohstoff mit geringer Variabilität liefern kann, mit"
+" |Cpk| von mindestens 1,6, möglichst höher."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Note**: process monitoring is mostly *reactive* and not *proactive*. So it is suited to "
+"*incremental* process improvement, which is typical of most improvements. However, using the "
+"monitoring charts to make proactive changes to avoid a bigger problem later in time is certainly "
+"possible by adding additional rules and calculations to the plots. For example, rules to forecast "
+"a few steps ahead, with prediction intervals, can be easily added."
+msgstr ""
+"**Hinweis**: Die Prozessüberwachung ist meist *reaktiv* und nicht *proaktiv*. Sie eignet sich "
+"daher für eine *schrittweise* Prozessverbesserung, und so verlaufen die meisten Verbesserungen. Es"
+" ist aber durchaus möglich, die Regelkarten für proaktive Änderungen zu nutzen, um ein späteres, "
+"größeres Problem zu vermeiden, indem man die Diagramme um zusätzliche Regeln und Berechnungen "
+"ergänzt. Zum Beispiel lassen sich leicht Regeln hinzufügen, die einige Schritte im Voraus "
+"vorhersagen, mit Vorhersageintervallen."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We point out in the :ref:`next section <monitoring_is_not_feedback_control>` that process "
+"monitoring is not a feedback control system. So that section should be read in the context of "
+"thinking reactively and proactively (in a feed forward anticipatory manner)."
+msgstr ""
+"Im :ref:`nächsten Abschnitt <monitoring_is_not_feedback_control>` weisen wir darauf hin, dass die "
+"Prozessüberwachung kein Regelungssystem ist. Lesen Sie jenen Abschnitt daher mit dem Gedanken an "
+"reaktives und proaktives Handeln (vorausschauend, im Sinne einer Störgrößenaufschaltung, englisch "
+"*feed-forward*)."
+
+#: process-monitoring/process-monitoring.rst
+msgid "What we will cover"
+msgstr "Was wir behandeln werden"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM "
+"charts and EWMA (exponentially weighted moving average) charts. The EWMA chart has an adjustable "
+"parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights "
+"past observations almost equally, as a CUSUM chart does. A combination of both is possible by "
+"setting this parameter on a sliding scale."
+msgstr ""
+"Nach der Einführung einiger Grundbegriffe betrachten wir die 3 wichtigsten Karten: Shewhart-"
+"Karten, CUSUM-Karten und EWMA-Karten (exponentiell gewichteter gleitender Mittelwert, englisch "
+"*exponentially weighted moving average*). Die EWMA-Karte hat einen einstellbaren Parameter: Am "
+"einen Ende ist die Karte eine Shewhart-Karte, und zum anderen Ende hin gewichtet sie vergangene "
+"Beobachtungen fast gleich, wie es eine CUSUM-Karte tut. Eine Kombination beider ist möglich, indem"
+" man diesen Parameter stufenlos zwischen den beiden Enden einstellt."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts"
+msgstr "Begriffe"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts and acronyms that you must be familiar with by the end of this section:"
+msgstr "Begriffe und Abkürzungen, mit denen Sie am Ende dieses Kapitels vertraut sein müssen:"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Shewhart chart, CUSUM chart and EWMA chart"
+msgstr "Shewhart-Karte, CUSUM-Karte und EWMA-Karte"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Phase 1 and phase 2 when building a monitoring system"
+msgstr "Phase 1 und Phase 2 beim Aufbau eines Überwachungssystems"
+
+#: process-monitoring/process-monitoring.rst
+msgid "False alarms"
+msgstr "Fehlalarme"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Type I and type II errors"
+msgstr "Fehler erster Art (Typ I) und Fehler zweiter Art (Typ II)"
+
+#: process-monitoring/process-monitoring.rst
+msgid "LCL and UCL"
+msgstr "LCL und UCL"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Target"
+msgstr "Zielwert"
+
+#: process-monitoring/process-monitoring.rst
+msgid "C\\ :sub:`p` and |Cpk|"
+msgstr "C\\ :sub:`p` und |Cpk|"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Outliers"
+msgstr "Ausreißer"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Real-time implementation of monitoring systems"
+msgstr "Umsetzung von Überwachungssystemen in Echtzeit"
+
+#: process-monitoring/process-monitoring.rst
+msgid "References and readings"
+msgstr "Literatur und weiterführende Lektüre"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005,"
+" Chapter 14."
+msgstr ""
+"**Empfohlen**: Box, Hunter und Hunter, *Statistics for Experimenters*, 2. Auflage, Wiley, 2005, "
+"Kapitel 14."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th "
+"edition, Wiley, 2018, chapter 15."
+msgstr ""
+"**Empfohlen**: Montgomery und Runger, *Applied Statistics and Probability for Engineers*, 7. "
+"Auflage, Wiley, 2018, Kapitel 15."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`_\", *Journal"
+" of Quality Technology*, **18** (4) p 203 - 210, 1986."
+msgstr ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`__\", "
+"*Journal of Quality Technology*, **18** (4), S. 203 - 210, 1986."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`__\", *International Statistical Review*, **65**, S. 309-323, 1997."

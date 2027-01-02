@@ -1,0 +1,288 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "The industrial practice of process monitoring"
+msgstr "産業現場でのプロセス監視"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The preceding sections of the book are only intended to give an overview of the concepts of "
+"process monitoring. As you move into an industrial environment you will find there are many such "
+"systems already in place. Higher levels of management track statistics from a different point of "
+"view, often summarizing data from an entire plant, geographic region, or country. The techniques "
+"learned in this book, while focusing mainly on unit operations, are equally applicable though to "
+"data from a plant, region, or country."
+msgstr ""
+"本書のこれまでの節は、プロセス監視の考え方の概要を示すことだけを目的としていました。産業の現場に入ると、このようなシステムがすでに数多く使われていることが分かります。上位の管理職は、異なる視点から統計を追跡し、工場全体、ある地域、あるいは国全体のデータを要約することがよくあります。本書で学ぶ手法は、主に単位操作を対象としていますが、工場、地域、国のデータにも同じように適用できます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You may come across systems called dashboards, which are often part of :index:`enterprise resource"
+" planning` (ERP) systems. These dashboards are supposed to monitor the pulse of a company and are "
+"tracked like any other monitoring chart discussed above. Another area is called :index:`business "
+"intelligence` (BI) systems. These typically track sales and other financial information."
+msgstr ""
+"ダッシュボードと呼ばれるシステムを目にすることがあるかもしれません。これは、\\ :index:`企業資源計画 <enterprise resource planning>`\\ （ERP、\\ "
+"*enterprise resource planning*\\ "
+"）システムの一部であることがよくあります。ダッシュボードは会社の状態を監視するためのもので、これまでに説明した管理図と同じように追跡します。もう一つの分野は、\\ "
+":index:`ビジネスインテリジェンス <business intelligence>`\\ （BI、\\ *business intelligence*\\ "
+"）システムです。これは普通、売上やその他の財務情報を追跡します。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Yet another acronym is the :index:`KPI <see: KPI; key performance indicator>`, :index:`key "
+"performance indicator`, which is a summary variable, such as profit per hour, or energy cost per "
+"unit of production. These are often monitored and acted on by site managers on a daily or weekly "
+"basis. Sites in a global company with the worst KPIs receive the greatest scrutiny."
+msgstr ""
+"さらに、\\ :index:`KPI <see: KPI; key performance indicator>` という略語もあります。これは\\ :index:`重要業績評価指標 <key "
+"performance indicator>`\\ （\\ *key performance indicator*\\ "
+"）のことで、一時間当たりの利益や、生産量の一単位当たりのエネルギーコストのような、要約のための変数です。KPI "
+"は、事業所の管理者が毎日または毎週監視し、それに基づいて対応することがよくあります。世界各地に事業所をもつ会社では、KPI が最も悪い事業所が、最も厳しく調べられます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"But at the unit operation and plant level, you will likely find the hardest part of getting a "
+"monitoring chart implemented is the part where you need access to the data. Getting data out of "
+"most database systems is not easy."
+msgstr ""
+"しかし、単位操作や工場の水準で管理図を導入するときに最も難しいのは、おそらく、データにアクセスするところでしょう。ほとんどのデータベースシステムからデータを取り出すのは、簡単ではありません。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"It is critical that your monitoring chart display the quantity as close to real-time as possible. "
+"It is almost as if the monetary value of the information in a monitoring chart decays "
+"exponentially from the time an event occurs. It is hard to diagnose and correct a problem detected"
+" yesterday, and harder still if the problem occurred last week or month."
+msgstr ""
+"管理図には、対象の量をできるだけリアルタイムに近い形で表示することが非常に重要です。管理図にある情報の金銭的な価値は、出来事が起きた時点から指数関数的に減っていくと言ってもよいほどです。昨日検出された問題を診断して修正するのは難しく、問題が起きたのが先週や先月であれば、さらに難しくなります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You will also realize that good operator training to interpret and act on the monitoring chart is "
+"time-consuming; operators are often cycled between different units or plants, so frequent re-"
+"training is required. Concepts from the :ref:`data visualization <SECTION-data-visualization>` "
+"section are helpful to minimize training effort - make sure the online plots contain the right "
+"level of information, without clutter, so they can be acted on accurately."
+msgstr ""
+"管理図を解釈し、それに基づいて対応できるように操作者を十分に訓練するには、時間がかかることも分かるでしょう。操作者は異なる装置や工場の間を交代で移ることが多いので、頻繁に再訓練が必要です。\\ "
+":ref:`データの可視化 <SECTION-data-visualization>`\\ "
+"の章で学んだ考え方は、訓練の手間をできるだけ減らすのに役立ちます。オンラインのプロットには、適切な量の情報を、込み入らない形で示し、操作者が正確に対応できるようにしてください。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Another side effect of large quantities of data is that you will have to work with IT groups to "
+"manipulate large chunks of data on dedicated networks, separate from the rest of the plant. The "
+"last thing you want to be responsible for is clogging the company network with your traffic. Many "
+"plants have a \"production\" network running in parallel to the \"corporate\" network. The "
+"production network carries real-time data, images from cameras and so forth, while the company "
+"network carries office email and web traffic."
+msgstr ""
+"データが大量にあることのもう一つの影響は、工場のほかの部分から切り離した専用のネットワークで大量のデータを扱うために、IT "
+"部門と協力しなければならなくなることです。自分のデータの通信で会社のネットワークを混雑させるという事態は、ぜひとも避けたいものです。多くの工場では、「生産用」のネットワークが「社内用」のネットワークと並行して動いています。生産用のネットワークは、リアルタイムのデータやカメラの画像などを運び、社内用のネットワークは、業務の電子メールやウェブの通信を運びます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Approach to implement a monitoring chart in an industrial setting"
+msgstr "産業の現場で管理図を導入する手順"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Here is some general guidance; feel free to adjust the steps as required for your unique "
+"situation."
+msgstr "ここでは、一般的な指針を示します。それぞれの状況に合わせて、必要に応じて手順を調整してください。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Identify the variable(s) to monitor. Make sure each variable shows different, uncorrelated "
+"phenomena to avoid redundancy. If unsure which variables to select, use a :ref:`multivariate "
+"monitoring system <LVM_monitoring>`."
+msgstr ""
+"監視する変数を決めます。重複を避けるため、それぞれの変数が、互いに相関のない異なる現象を示すようにします。どの変数を選べばよいか分からない場合は、\\ :ref:`多変量の監視システム "
+"<LVM_monitoring>`\\ を使います。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Retrieve historical data from your computer systems, or lab data, or paper records."
+msgstr "コンピューターシステム、実験室のデータ、または紙の記録から、過去のデータを取り出します。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Import the data and just plot it. Do you see any time trends, outliers, spikes, missing data gaps?"
+" Investigate these (to learn more about your process), but then remove them to create the phase 1 "
+"data set."
+msgstr ""
+"データを取り込み、まずそのままプロットします。時間的な傾向、外れ値、スパイク、欠測によるすき間が見られるでしょうか。これらを調べ（プロセスについてさらに学ぶためです）、その後で取り除いて、フェーズ"
+" 1 のデータセットを作ります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Locate any regions of data which are from generally stable operation. Remove spikes and outliers "
+"that will bias your control limits calculations. In other words, find regions of common-cause "
+"operation."
+msgstr "おおむね安定した運転から得られたデータの区間を探します。管理限界の計算に偏りを生じさせるスパイクや外れ値は取り除きます。言い換えると、偶然原因だけによる運転の区間を見つけます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Split your phase 1 data into say a 60% and 40% split. Set aside 40% of the cleaned portion to use "
+"as phase 1 testing data later on. Keep the data from outliers, spikes and unstable process "
+"operation aside as another testing data set (to ensure that these problems are actually "
+"detectable)."
+msgstr ""
+"フェーズ 1 のデータを、たとえば 60% と 40% に分割します。異常な部分を取り除いたデータの 40% を、後でフェーズ 1 "
+"のテストデータとして使うために取っておきます。外れ値、スパイク、不安定なプロセスの運転のデータは、別のテストデータセットとして残しておきます（これらの問題を実際に検出できることを確かめるためです）。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Using the cleaned 60% portion, estimate limits that you would expect to contain this stable region"
+" of operation just by looking at the plots."
+msgstr "異常な部分を取り除いた 60% のデータを使い、プロットを見るだけで、この安定した運転の区間が収まると思われる限界を見積もります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"On the 60% portion, calculate preliminary control limits (UCL, LCL), using the formulas shown in "
+"this section. They should agree with limits in the previous step."
+msgstr "この 60% のデータについて、この節で示した式を使い、仮の管理限界（UCL、LCL）を計算します。これは、前の段階の限界と一致するはずです。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"How does your chart work? Test your chart on the 40% cleaned portion. These testing data should "
+"not raise many alarms. Any alarms raised will be type I errors, so you can quantify your type I "
+"error rate from the fraction of false alarms raised."
+msgstr ""
+"管理図はうまく機能するでしょうか。異常な部分を取り除いた 40% のデータで、管理図をテストします。このテストデータでは、警報があまり多く出ないはずです。出た警報はすべてタイプ I "
+"の誤りなので、誤報の割合から、タイプ I の誤りの率を数値で表すことができます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test your chart on the unusual data you found earlier. You can quantify the type II error by "
+"counting the fraction of this bad data that went undetected by your chart."
+msgstr "前に見つけた異常なデータで、管理図をテストします。この異常なデータのうち、管理図で検出されなかったものの割合を数えると、タイプ II の誤りを数値で表すことができます。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Adjust the limits and monitoring chart parameters (e.g. :math:`\\lambda`) if necessary, to achieve"
+" the required type I and type II balance that is acceptable to your operation staff.  You may even"
+" have to resort to using a different chart, or monitoring based on a different variable."
+msgstr ""
+"必要であれば、限界と管理図のパラメーター（例：\\ :math:`\\lambda`\\ ）を調整し、運転の担当者が受け入れられる、タイプ I の誤りとタイプ II "
+"の誤りの釣り合いを実現します。別の種類の管理図を使うか、別の変数に基づいて監視しなければならないこともあります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test the chart on your desktop computer for a couple of days. When you detect an unusual event, go"
+" and check with the process operators and verify the event. Would they have reacted to it, had "
+"they known about it?  Or, would this have been a false alarm?  You may need to refine your limits,"
+" or the value you are plotting again."
+msgstr ""
+"自分のデスクトップコンピューターで、管理図を数日間テストします。通常と異なる出来事を検出したら、プロセスの操作者のところへ行き、その出来事を確認します。操作者がそれを知っていたら、対応したでしょうか。それとも、これは誤報だったのでしょうか。限界や、プロットする値を、もう一度改善する必要があるかもしれません。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Remember that this form of charting is not an expert system - it will not diagnose problems: you "
+"have to use your engineering knowledge by looking at patterns in the chart, and use knowledge of "
+"other process events."
+msgstr ""
+"このような管理図はエキスパートシステムではなく、問題を診断してはくれないことを忘れないでください。図の中のパターンを見て工学の知識を使い、プロセスのほかの出来事についての知識も使う必要があります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Demonstrate the system to your colleagues and manager. But show them economic estimates of the "
+"value of early detection. They are usually not interested in the plots alone, so convert the "
+"statistics into monetary values. For example, dollars saved if we had detected that problem in "
+"real-time, rather than waiting till later."
+msgstr ""
+"同僚や上司にシステムを実演してください。ただし、早期に検出することの価値を、経済的な見積もりで示します。プロットだけには関心をもってもらえないのが普通なので、統計を金額に換算してください。たとえば、その問題を後になってからではなく、リアルタイムで検出していたら、何ドル節約できたかを示します。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Installation and operator training will take time. This assumes that you have real-time data "
+"acquisition systems and real-time processing systems in place - most companies do. You will have "
+"to work with your company's IT staff to get this implemented."
+msgstr ""
+"設置と操作者の訓練には時間がかかります。ここでは、リアルタイムのデータ収集システムと、リアルタイムの処理システムがすでにあることを前提としています。ほとんどの会社にはあります。導入するには、会社の"
+" IT の担当者と協力する必要があります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Listen to your operators for what they want to see. Use principles of :ref:`good data "
+"visualization <SECTION-data-visualization>` to reduce unnecessary information. Make your plots "
+"interactive - if you click on an unusual point it should \"drill-down\" and give you more details "
+"and historical context."
+msgstr ""
+"操作者が何を見たいのか、話を聞いてください。\\ :ref:`優れたデータの可視化 <SECTION-data-visualization>`\\ "
+"の原則を使って、不必要な情報を減らします。プロットは対話的に操作できるようにします。通常と異なる点をクリックすると、「ドリルダウン」して、さらに詳しい情報と過去の経緯が表示されるようにします。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Future monitoring charts are easier to get going, once the first system is in place."
+msgstr "最初のシステムができれば、その後の管理図は導入しやすくなります。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Industrial case study"
+msgstr "産業での事例研究"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"ArcelorMittal Dofasco's steel mill in Hamilton, Ontario has used multivariate process monitoring "
+"tools in many areas of their plant for decades now. One of their most successful applications is "
+"that applied to their casting operation. In this section we only focus on the application; the "
+"sort of multivariate calculations used by this system are discussed :ref:`later on "
+"<SECTION_latent_variable_modelling>`."
+msgstr ""
+"オンタリオ州ハミルトンにある ArcelorMittal Dofasco "
+"の製鉄所では、数十年にわたり、工場の多くの区域で多変量プロセス監視の手法を使ってきました。最も成功した応用の一つが、連続鋳造の工程への応用です。この節では、応用だけを取り上げます。このシステムで使われている種類の多変量の計算については、\\"
+" :ref:`後の章 <SECTION_latent_variable_modelling>`\\ で説明します。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The computer screenshot shows the monitoring system, called Caster SOS (Stable Operation "
+"Supervisor), which is followed by the operators. There are several charts on the screen: two "
+"charts, called \"Stability Index 1\" and \"Stability Index 2\", are one-sided monitoring charts. "
+"Notice the warning limits and the action limits. In the middle is a two-sided chart. A wealth of "
+"information is presented on the screen - their design was heavily influenced and iterated on "
+"several times, working with the *operators*. The screen shot is used with permission of Dr. John "
+"MacGregor."
+msgstr ""
+"このコンピューターの画面の画像は、操作者が使う、Caster SOS（Stable Operation "
+"Supervisor、安定運転の監督システム）と呼ばれる監視システムを示しています。画面にはいくつかの図があります。\"Stability Index 1\" と \"Stability "
+"Index "
+"2\"（安定性指数）という二つの図は、片側の管理図です。警戒限界と処置限界があることに注目してください。中央にあるのは両側の管理図です。画面には豊富な情報が表示されています。その設計は\\ "
+"**操作者**\\ と協力して行われ、操作者の意見を大きく反映し、何度も改良されました。画面の画像は、Dr. John MacGregor の許可を得て使用しています。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Screenshot of the Caster SOS operator screen: two stability-index charts with warning and action "
+"limits above a display of the mould level and a grid of numbered readings"
+msgstr "Caster SOS の操作者用の画面の画像。警戒限界と処置限界のある二つの安定性指数の図があり、その下に、モールドの湯面レベルの表示と、番号の付いた測定値の一覧がある"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"A monitoring system can have a large economic value. The ArcelorMittal example above was "
+"introduced around 1997. The calculations required by this system are complex - however the "
+"computer system performs them in near real-time, allowing the operators to take corrective action "
+"within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with "
+"permission of Dr. John MacGregor*)."
+msgstr ""
+"監視システムは、大きな経済的価値をもつことがあります。上の ArcelorMittal の例は、1997 "
+"年ごろに導入されました。このシステムに必要な計算は複雑ですが、コンピューターシステムがほぼリアルタイムで計算を行うので、操作者は数秒以内に是正の処置をとることができます。データは、1997 "
+"年以降、ブレークアウト（\\ *breakout*\\ ）が大幅に減ったことを示しています（\\ **Dr. John MacGregor の許可を得て使用**\\ ）。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Breakouts per year from 1988 to 2006: between 8 and 23 a year before multivariate monitoring began"
+" in 1997, and 9 or fewer a year from then on"
+msgstr "1988 年から 2006 年までの、一年当たりのブレークアウトの件数。1997 年に多変量の監視が始まる前は年に 8 件から 23 件、それ以降は年に 9 件以下"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"By the company's own figures, given in a conference presentation, each breakout costs around "
+"$200,000 to $500,000 in process shutdowns and equipment damage. The savings are therefore in the "
+"millions of dollars per year."
+msgstr ""
+"会議での発表で示された同社自身の数値によると、ブレークアウト一件につき、プロセスの停止と設備の損傷によって約 200,000 ドルから 500,000 "
+"ドルの費用がかかります。したがって、節約できる額は年間数百万ドルになります。"

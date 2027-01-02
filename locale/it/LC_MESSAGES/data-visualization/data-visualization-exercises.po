@@ -1,0 +1,1568 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Exercises"
+msgstr "Esercizi"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Question"
+msgstr "Domanda"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data shown here are the number of visits to a university website for a particular statistics "
+"course. There are 90 students in the class."
+msgstr ""
+"I dati mostrati qui sono il numero di visite al sito web di un'università per un determinato corso"
+" di statistica. Nella classe ci sono 90 studenti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two plots of the number of visits to a course website on each day. In the left plot the visits, on"
+" an axis from 0 to 180, are drawn against the date from 4 January to early February, as dots "
+"joined by a line: they vary between about 35 and 150, with peaks near 11, 18 and 25 January and "
+"higher values in February. The right plot is small and has no axes: it is a line that ends in a "
+"marked point labelled 108."
+msgstr ""
+"Due grafici del numero di visite giornaliere al sito web di un corso. Nel grafico a sinistra le "
+"visite, su un asse da 0 a 180, sono rappresentate in funzione della data, dal 4 gennaio all'inizio"
+" di febbraio, come punti uniti da una linea: variano tra circa 35 e 150, con picchi vicino all'11,"
+" al 18 e al 25 gennaio e valori più alti in febbraio. Il grafico a destra è piccolo e non ha assi:"
+" è una linea che termina in un punto contrassegnato con l'etichetta 108."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names (type) of the 2 plots shown?"
+msgstr "Quali sono i nomi (tipi) dei 2 grafici mostrati?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "List any 2 interesting features in these data."
+msgstr "Elencare 2 caratteristiche interessanti di questi dati."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Solution"
+msgstr "Soluzione"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The plots are a time-series plot and a sparkline. The sparkline shows exactly the same data, just "
+"a more compact form (without the labelling on the axes)."
+msgstr ""
+"I grafici sono un grafico di serie temporali e una sparkline. La sparkline mostra esattamente gli "
+"stessi dati, soltanto in una forma più compatta (senza le etichette sugli assi)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Features shown in the data are:"
+msgstr "Le caratteristiche visibili nei dati sono:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A noticeable weekly cycle; probably assignments are due the next day!"
+msgstr "Un ciclo settimanale evidente; probabilmente il giorno dopo ci sono compiti da consegnare!"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sustained, high level of traffic in the first week of February - maybe a midterm test."
+msgstr ""
+"Un livello di traffico alto e sostenuto nella prima settimana di febbraio; forse una prova di metà"
+" semestre."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Some days have more than 90 visits, indicating that students visit the site more than once per "
+"day, or due to external visitors to the site."
+msgstr ""
+"Alcuni giorni hanno più di 90 visite, il che indica che gli studenti visitano il sito più di una "
+"volta al giorno, oppure è dovuto a visitatori esterni."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names of the axes on a bar plot?"
+msgstr "Quali sono i nomi degli assi in un grafico a barre?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The category axis and value axis."
+msgstr "L'asse delle categorie e l'asse dei valori."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which types of features can the human eye easily pick out of a time-series plot?"
+msgstr ""
+"Quali tipi di caratteristiche può individuare facilmente l'occhio umano in un grafico di serie "
+"temporali?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Features such as sinusoids, spikes, gaps (missing values), upward and downward trends are quickly "
+"picked out by the human eye, even in a poorly drawn plot."
+msgstr ""
+"Caratteristiche come sinusoidi, picchi, lacune (valori mancanti) e andamenti crescenti e "
+"decrescenti sono individuate rapidamente dall'occhio umano, anche in un grafico mal disegnato."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Why is the principle of maximizing the data-ink ratio (removing ink that carries no data) so "
+"important in an effective visualization? Give a scientific or engineering example of why this is "
+"important."
+msgstr ""
+"Perché il principio di massimizzare il rapporto dati-inchiostro (in inglese, *data-ink ratio*), "
+"cioè di eliminare l'inchiostro che non trasmette dati, è così importante in una visualizzazione "
+"efficace? Fornire un esempio, scientifico o ingegneristico, del perché è importante."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"It reduces the time or work to interpret that plot, by eliminating elements that are non-essential"
+" to the plot's interpretation. Situations which are time or safety critical are examples, for "
+"example in an operator control room, or medical facility (operating room)."
+msgstr ""
+"Riduce il tempo o il lavoro necessario per interpretare il grafico, eliminando gli elementi che "
+"non sono essenziali alla sua interpretazione. Ne sono un esempio le situazioni in cui il tempo o "
+"la sicurezza sono critici, come in una sala di controllo degli operatori o in una struttura medica"
+" (sala operatoria)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: "
+"histogram; visualization>` are. The histogram is introduced in the :doc:`next chapter "
+"<../univariate-review/histograms-and-probability-distributions>`."
+msgstr ""
+"Descrivere quale sia la differenza principale (o quali siano le differenze principali) tra un "
+":index:`grafico a barre <bar chart>` e un :index:`istogramma <pair: histogram; visualization>`. "
+"L'istogramma è introdotto nel :doc:`capitolo successivo <../univariate-review/histograms-and-"
+"probability-distributions>`."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A histogram shows the distribution of one quantitative variable; a bar chart compares a value "
+"across categories."
+msgstr ""
+"Un istogramma mostra la distribuzione di una variabile quantitativa; un grafico a barre confronta "
+"un valore tra categorie."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The horizontal axis of a histogram is a numeric scale divided into bins, so the order of its bars "
+"is fixed. The category axis of a bar chart has no numeric scale, and its bars may be reordered."
+msgstr ""
+"L'asse orizzontale di un istogramma è una scala numerica divisa in classi, quindi l'ordine delle "
+"sue barre è fisso. L'asse delle categorie di un grafico a barre non ha una scala numerica, e le "
+"sue barre si possono riordinare."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars of a histogram touch, because the bins cover the scale without gaps; an empty bin shows "
+"as a bar of zero height. The bars of a bar chart are separated by spaces."
+msgstr ""
+"Le barre di un istogramma si toccano, perché le classi coprono la scala senza lacune; una classe "
+"vuota appare come una barra di altezza zero. Le barre di un grafico a barre sono separate da "
+"spazi."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bins of a histogram need not have the same width, in which case the area of a bar, not its "
+"height, represents the count or the percentage. The bars of a bar chart have the same width, and "
+"the length of a bar represents the value."
+msgstr ""
+"Le classi di un istogramma non devono avere per forza la stessa larghezza; in tal caso è l'area di"
+" una barra, e non la sua altezza, a rappresentare il conteggio o la percentuale. Le barre di un "
+"grafico a barre hanno la stessa larghezza, e la lunghezza di una barra rappresenta il valore."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Further reading: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`_, "
+"*Forbes*, 4 January 2012."
+msgstr ""
+"Per approfondire: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`__, "
+"*Forbes*, 4 gennaio 2012."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Write out a list of any features that can turn a plot into a poor visualization. Think carefully "
+"about plots you encountered in textbooks and scientific publications, or the lab reports you might"
+" have recently created for a university or college course."
+msgstr ""
+"Scrivere un elenco delle caratteristiche che possono trasformare un grafico in una cattiva "
+"visualizzazione. Pensare con attenzione ai grafici incontrati nei libri di testo e nelle "
+"pubblicazioni scientifiche, o nelle relazioni di laboratorio preparate di recente per un corso "
+"universitario."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The following graphics, titled \"The save trade\", were shown in the print issue of *The "
+"Economist* of 28 November 2009, page 85. The article attempts to argue that there are enough "
+"similarities between Japan's stagnant economic experience in the 1990s (known as \"Japan's Lost "
+"Decade\"), and the current experience in the \"rich world\" western countries to give their "
+"policymakers pause for concern. What problems do you notice with the graphics?"
+msgstr ""
+"I grafici seguenti, intitolati \"The save trade\", sono apparsi nell'edizione stampata di *The "
+"Economist* del 28 novembre 2009, a pagina 85. L'articolo cerca di sostenere che tra la stagnazione"
+" economica vissuta dal Giappone negli anni 1990 (nota come il \"decennio perduto del Giappone\") e"
+" l'esperienza attuale dei Paesi occidentali del \"mondo ricco\" ci sono somiglianze sufficienti a "
+"preoccupare i responsabili politici di questi ultimi. Quali problemi si notano in questi grafici?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A graphic from The Economist titled \"The save trade\": financial balances as a percentage of GDP,"
+" in three panels of stacked bars with one bar for each year, on an axis from -15 to 15. Each bar "
+"stacks the general government balance, the net capital inflow and the private financial balance. "
+"The panel for Japan covers 1990 to 2009: from about 1994 the private financial balance is "
+"positive, between 5 and 12, and the general government balance is negative. The panels for Britain"
+" and for the United States cover 2000 to 2009: the bars stay within about 6 of zero until 2008, "
+"and in the forecast for 2009 the private financial balance reaches about 12 above zero and the "
+"general government balance about 12 below. The source named is the IMF."
+msgstr ""
+"Un grafico di The Economist intitolato \"The save trade\": i saldi finanziari in percentuale del "
+"PIL, in tre riquadri di barre impilate con una barra per ogni anno, su un asse da -15 a 15. Ogni "
+"barra impila il saldo delle amministrazioni pubbliche, l'afflusso netto di capitali e il saldo "
+"finanziario privato. Il riquadro del Giappone copre il periodo dal 1990 al 2009: a partire dal "
+"1994 circa il saldo finanziario privato è positivo, tra 5 e 12, e il saldo delle amministrazioni "
+"pubbliche è negativo. I riquadri della Gran Bretagna e degli Stati Uniti coprono il periodo dal "
+"2000 al 2009: le barre restano entro circa 6 dallo zero fino al 2008, e nella previsione per il "
+"2009 il saldo finanziario privato arriva a circa 12 sopra lo zero e il saldo delle amministrazioni"
+" pubbliche a circa 12 sotto. La fonte indicata è l'FMI."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There are several problems with this graphical comparison, but the main concerns are with showing "
+"time trends as bar plots, and the alignment of the time trends."
+msgstr ""
+"Questo confronto grafico presenta diversi problemi, ma i principali sono la rappresentazione degli"
+" andamenti nel tempo con grafici a barre e l'allineamento di questi andamenti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The purpose of the plot is to show the similarities between Japan in the 1990s to the current "
+"trends (2000s) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in"
+" this case."
+msgstr ""
+"Lo scopo del grafico è mostrare le somiglianze tra il Giappone negli anni 1990 e gli andamenti "
+"attuali (anni 2000) in Gran Bretagna e negli Stati Uniti. I dati del Giappone dal 2000 in poi sono"
+" quindi irrilevanti in questo caso."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The data are time-based: a bar-plot is a poor choice to show time-based trends."
+msgstr ""
+"I dati sono temporali: un grafico a barre è una scelta inadatta per mostrare andamenti nel tempo."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Notice the symmetry above and below the zero line: the three balances add up to zero in every year"
+" (private financial balance + general government balance + net capital inflow = 0). Given this "
+"constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea"
+" which 2 of the 3 would be most relevant."
+msgstr ""
+"Si noti la simmetria sopra e sotto la linea dello zero: la somma dei tre saldi è zero in ogni anno"
+" (saldo finanziario privato + saldo delle amministrazioni pubbliche + afflusso netto di capitali ="
+" 0). Dato questo vincolo, bastano 2 delle 3 variabili. Poiché non sono un esperto di economia, non"
+" so quali 2 delle 3 sarebbero le più rilevanti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data for Japan from the 1990s should be shown on the same plot for USA and Britain for the "
+"2000s, since that was the purpose - to show a comparison between Japan's experience and the "
+"USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each "
+"of Japan, Britain and USA for \"General government balance\". Then have a second plot, similar to "
+"the first, showing the \"Private financial balance\"."
+msgstr ""
+"I dati del Giappone negli anni 1990 dovrebbero essere mostrati nello stesso grafico di quelli "
+"degli Stati Uniti e della Gran Bretagna negli anni 2000, perché lo scopo era questo: confrontare "
+"l'esperienza del Giappone con quella degli Stati Uniti e della Gran Bretagna. Un modo per farlo: "
+"tracciare tre linee in un grafico di serie temporali, una per ciascun Paese (Giappone, Gran "
+"Bretagna e Stati Uniti), per \"General government balance\" (saldo delle amministrazioni "
+"pubbliche). Poi preparare un secondo grafico, simile al primo, per \"Private financial balance\" "
+"(saldo finanziario privato)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Minor problems are:"
+msgstr "I problemi minori sono:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The colour scheme is poor: four different shades of blue are used (two background shades, and two "
+"of the time-based parameters)"
+msgstr ""
+"Lo schema dei colori è inadatto: si usano quattro tonalità diverse di blu (due tonalità per lo "
+"sfondo e due per i parametri che variano nel tempo)"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental "
+"amounts, unless they know the subject matter or read the accompanying text, and judges every "
+"segment that does not start at the zero line :ref:`by its length "
+"<visualization_ranking_of_judgements>`."
+msgstr ""
+"Le barre sono impilate: il lettore non può capire se mostrano valori cumulati o incrementali, a "
+"meno che non conosca l'argomento o legga il testo di accompagnamento, e giudica :ref:`in base alla"
+" lunghezza <visualization_ranking_of_judgements>` ogni segmento che non parte dalla linea dello "
+"zero."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This figure is a screenshot from a Toronto Star article about mortgage payments as a function of "
+"the interest rate. Redraw the same information in a more suitable form."
+msgstr ""
+"Questa figura è una schermata di un articolo del Toronto Star sulle rate del mutuo in funzione del"
+" tasso d'interesse. Ridisegnare le stesse informazioni in una forma più adatta."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A screenshot of part of an article in the Toronto Star, with a graphic titled \"If credit costs "
+"increase\". The graphic combines a photograph of a house, a sign that reads $400,000 home, a "
+"drawing of a bank note marked down payment $20,000, and the mortgage amount of $391,970, which "
+"includes insurance. Beside these, a red arrow lists four mortgage rates, amortized over 35 years, "
+"and a black horizontal bar gives the monthly payment at each rate: $2,027 at 5.25%, $1,786 at "
+"4.25%, $1,559 at 3.25% and $1,347 at 2.25%. The text of the article surrounds the graphic."
+msgstr ""
+"Una schermata di una parte di un articolo del Toronto Star, con un grafico intitolato \"If credit "
+"costs increase\" (se il costo del credito aumenta). Il grafico combina la fotografia di una casa, "
+"un cartello che indica una casa da 400.000 dollari, il disegno di una banconota con l'indicazione "
+"di un anticipo di 20.000 dollari e l'importo del mutuo, 391.970 dollari, che comprende "
+"l'assicurazione. Accanto, una freccia rossa elenca quattro tassi del mutuo, con ammortamento in 35"
+" anni, e una barra orizzontale nera indica la rata mensile per ogni tasso: 2.027 dollari al 5,25%,"
+" 1.786 dollari al 4,25%, 1.559 dollari al 3,25% e 1.347 dollari al 2,25%. Il testo dell'articolo "
+"circonda il grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data from this article are needlessly embellished with a picture of a house, a $20,000 bill "
+"and a stake in the ground."
+msgstr ""
+"I dati di questo articolo sono abbelliti inutilmente con l'immagine di una casa, una banconota da "
+"20.000 dollari e un cartello piantato nel terreno."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A simple annotated table will show the data well enough. A bar chart, horizontally or vertically "
+"aligned is not suitable."
+msgstr ""
+"Una semplice tabella con annotazioni mostra i dati in modo sufficiente. Un grafico a barre, "
+"orizzontale o verticale, non è adatto."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A table with two columns, the interest rate in percent and the monthly payment: $1,347 at 2.25, "
+"$1,559 at 3.25, $1,786 at 4.25 and $2,027 at 5.25. Two assumptions are listed under the table: a "
+"mortgage amount of $391,970 and an amortization of 35 years."
+msgstr ""
+"Una tabella con due colonne, il tasso d'interesse in percentuale e la rata mensile: 1.347 dollari "
+"a 2,25, 1.559 dollari a 3,25, 1.786 dollari a 4,25 e 2.027 dollari a 5,25. Sotto la tabella sono "
+"elencate due ipotesi: un importo del mutuo di 391.970 dollari e un ammortamento in 35 anni."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of the monthly payment against the interest rate also works. Over this range the "
+"points lie close to a straight line, although the payment formula is curved: each extra percentage"
+" point costs a little more than the one before. The advantage of that plot is that you can "
+"visually *interpolate* the monthly payment for any interest rate between 2.25 and 5.25%."
+msgstr ""
+"Va bene anche un grafico a dispersione della rata mensile in funzione del tasso d'interesse. In "
+"questo intervallo i punti sono vicini a una retta, anche se la formula della rata è curva: ogni "
+"punto percentuale in più costa un po' più del precedente. Il vantaggio di questo grafico è che si "
+"può *interpolare* visivamente la rata mensile per qualsiasi tasso d'interesse tra 2,25 e 5,25%."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A key point though: the mortgage amount and the amortization period must be shown with the plot or"
+" table. The cost of the house and the downpayment are actually irrelevant. You are paying interest"
+" on the mortgage amount, where :math:`\\text{mortgage amount} = \\text{cost of the house} + "
+"\\text{mortgage insurance} - \\text{downpayment}`. The table or the plot will change if either of "
+"those two variables change. Your monthly payment is higher for shorter amortization periods, and "
+"for larger mortgage amounts."
+msgstr ""
+"C'è però un punto essenziale: l'importo del mutuo e la durata dell'ammortamento vanno mostrati "
+"insieme al grafico o alla tabella. Il costo della casa e l'anticipo sono in realtà irrilevanti. "
+"Gli interessi si pagano sull'importo del mutuo, dove :math:`\\text{mortgage amount} = \\text{cost "
+"of the house} + \\text{mortgage insurance} - \\text{downpayment}` (importo del mutuo = costo della"
+" casa + assicurazione del mutuo - anticipo). La tabella o il grafico cambia se cambia una di "
+"queste due variabili. La rata mensile è più alta per durate di ammortamento più brevi e per "
+"importi del mutuo più elevati."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This question is an extension to visualizing more than 3 variables. Investigate on your own the "
+"term \":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`\", and draw one for "
+"the `Food texture data set <https://openmv.net/info/food-texture>`_. In Python, the "
+"``scatter_matrix`` function of ``plotly.express`` draws a scatterplot matrix. List some bullet-"
+"points that interpret the plot."
+msgstr ""
+"Questa domanda è un'estensione alla visualizzazione di più di 3 variabili. Cercare per conto "
+"proprio informazioni sul termine \":index:`matrice di grafici a dispersione <pair: scatterplot "
+"matrix; visualization>`\" (in inglese, *scatterplot matrix*) e disegnarne una per l'`insieme di "
+"dati sulla consistenza degli alimenti <https://openmv.net/info/food-texture>`__. In Python, la "
+"funzione ``scatter_matrix`` di ``plotly.express`` disegna una matrice di grafici a dispersione. "
+"Elencare alcuni punti che interpretino il grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatterplot matrix of the five variables of the food texture data: Oil, Density, Crispy, "
+"Fracture and Hardness. Each panel off the diagonal is a scatter plot of two variables with a "
+"fitted line, and each panel on the diagonal shows the distribution of one variable. Density falls "
+"as Oil rises, Fracture falls as Crispy rises, and Hardness shows little relationship with the "
+"other four variables."
+msgstr ""
+"Una matrice di grafici a dispersione delle cinque variabili dei dati sulla consistenza degli "
+"alimenti: Oil (olio), Density (densità), Crispy (croccantezza), Fracture (frattura) e Hardness "
+"(durezza). Ogni riquadro fuori dalla diagonale è un grafico a dispersione di due variabili con una"
+" retta adattata, e ogni riquadro sulla diagonale mostra la distribuzione di una variabile. Density"
+" diminuisce quando Oil aumenta, Fracture diminuisce quando Crispy aumenta, e Hardness mostra poca "
+"relazione con le altre quattro variabili."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plotly plots each variable against itself on the diagonal, giving a straight line. The figure "
+"above instead puts the distribution of each variable there, and adds a regression line to each "
+"scatter plot."
+msgstr ""
+"Sulla diagonale Plotly rappresenta ogni variabile in funzione di sé stessa, il che dà una retta. "
+"La figura precedente, invece, mette in quella posizione la distribuzione di ogni variabile e "
+"aggiunge una retta di regressione a ogni grafico a dispersione."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth "
+"density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot "
+"is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) "
+"shows the linear regression between the two variables. Each panel below the diagonal shows the "
+"same pair of variables as its partner above the diagonal, with the two axes swapped (a mirror "
+"image about the diagonal). Some software packages will just draw either the upper or lower part."
+msgstr ""
+"In questo grafico si vedono sulla diagonale le 5 distribuzioni univariate, ciascuna disegnata come"
+" una curva di densità liscia sopra una fila di trattini (in inglese, *rug*): un breve trattino "
+"verticale per ogni valore registrato. Ogni grafico fuori dalla diagonale è un grafico a "
+"dispersione bivariato di una combinazione di due variabili. La linea di tendenza (arancione, "
+"continua) mostra la regressione lineare tra le due variabili. Ogni riquadro sotto la diagonale "
+"mostra la stessa coppia di variabili del riquadro corrispondente sopra la diagonale, con i due "
+"assi scambiati (un'immagine speculare rispetto alla diagonale). Alcuni programmi disegnano "
+"soltanto la parte superiore o quella inferiore."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "From these plots we quickly gain an insight into the data:"
+msgstr "Questi grafici permettono di comprendere rapidamente i dati:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Most of the 5 variables have a normal-like distribution, except for ``Crispy``, but notice the "
+"ticks in the rug below the middle curve: they are equally spaced, indicating the variable is not "
+"continuous; it is `quantized <https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`_. "
+"The ``Fracture`` variable also displays this quantization. The density curve on its own would "
+"smooth this over, which is why the rug is drawn as well."
+msgstr ""
+"La maggior parte delle 5 variabili ha una distribuzione simile a quella normale, tranne "
+"``Crispy``, ma si notino i trattini sotto la curva centrale: sono equidistanti, il che indica che "
+"la variabile non è continua; è `quantizzata "
+"<https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`__. Anche la variabile "
+"``Fracture`` presenta questa quantizzazione. La curva di densità da sola la nasconderebbe con il "
+"lisciamento; per questo si disegna anche la fila di trattini."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a strong negative correlation with oiliness and density: oilier pastries are less dense "
+"(to be expected)."
+msgstr ""
+"C'è una forte correlazione negativa tra il contenuto di olio e la densità: i pasticcini con più "
+"olio sono meno densi (come ci si aspetta)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation with oiliness and crispiness: oilier pastries are more crisp (to "
+"be expected)."
+msgstr ""
+"C'è una correlazione positiva tra il contenuto di olio e la croccantezza: i pasticcini con più "
+"olio sono più croccanti (come ci si aspetta)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "There is no relationship between the oiliness and hardness of the pastry."
+msgstr "Non c'è alcuna relazione tra il contenuto di olio e la durezza del pasticcino."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a negative correlation between density and crispiness (consistent with the prior "
+"relationships with ``Oil``): less dense pastries (e.g. more air in them) are crispier."
+msgstr ""
+"C'è una correlazione negativa tra densità e croccantezza (coerente con le relazioni precedenti con"
+" ``Oil``): i pasticcini meno densi (per esempio, con più aria) sono più croccanti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation between ``Density`` and ``Fracture``. As described in the dataset "
+"file, ``Fracture`` is the angle by which the pastry can be bent, before it breaks; more dense "
+"pastries have a higher fracture angle."
+msgstr ""
+"C'è una correlazione positiva tra ``Density`` e ``Fracture``. Come descritto nel file dell'insieme"
+" di dati, ``Fracture`` è l'angolo fino al quale il pasticcino si può piegare prima che si rompa; i"
+" pasticcini più densi hanno un angolo di frattura maggiore."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Similarly, a very strong negative correlation between ``Crispy`` and ``Fracture``, indicating the "
+"expected effect that very crispy pastries have a low fracture angle."
+msgstr ""
+"Allo stesso modo, c'è una correlazione negativa molto forte tra ``Crispy`` e ``Fracture``, che "
+"indica l'effetto atteso: i pasticcini molto croccanti hanno un angolo di frattura basso."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The pastry's hardness is uncorrelated with ``Oil`` and ``Density``. Harder pastries tend to be "
+"crispier (:math:`r = 0.41`) and to have a lower fracture angle (:math:`r = -0.37`); these two "
+"relationships are weaker than those among the other 4 variables, as the correlations printed by "
+"the code show."
+msgstr ""
+"La durezza del pasticcino non è correlata con ``Oil`` né con ``Density``. I pasticcini più duri "
+"tendono a essere più croccanti (:math:`r = 0.41`) e ad avere un angolo di frattura più basso "
+"(:math:`r = -0.37`); queste due relazioni sono più deboli di quelle tra le altre 4 variabili, come"
+" mostrano le correlazioni stampate dal codice."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Using the `Website traffic data set <https://openmv.net/info/website-traffic>`_"
+msgstr ""
+"Con l'`insieme di dati sul traffico di un sito web <https://openmv.net/info/website-traffic>`__:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Create a chart that shows the *variability* in website traffic for each day of the week."
+msgstr ""
+"Creare un grafico che mostri la *variabilità* del traffico del sito web per ogni giorno della "
+"settimana."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Use the same data set to describe any time-based trends that are apparent."
+msgstr "Usare lo stesso insieme di dati per descrivere gli eventuali andamenti nel tempo visibili."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A suitable chart for displaying variability on a per-day basis is the boxplot, one box for each "
+"day of the week. This allows you to see *between-day* variation when comparing the boxes side by "
+"side, and to get an impression of the variability *within* each day, by examining how each box's "
+"horizontal lines are spread out (the 25th, 50th and 75th percentiles)."
+msgstr ""
+"Un grafico adatto a mostrare la variabilità giorno per giorno è il diagramma a scatola (*box "
+"plot*), con una scatola per ogni giorno della settimana. Permette di vedere la variazione *tra i "
+"giorni*, confrontando le scatole affiancate, e di avere un'impressione della variabilità "
+"*all'interno* di ogni giorno, esaminando quanto sono distanti le linee orizzontali di ogni scatola"
+" (il 25°, il 50° e il 75° percentile)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Seven box plots of the number of visits to the website in a day, one for each day of the week from"
+" Saturday to Friday. The median is about 15 visits on Saturday and on Sunday, rises to about 27 on"
+" Wednesday and falls to 20 on Friday. Saturday and Sunday have the lowest boxes."
+msgstr ""
+"Sette diagrammi a scatola del numero di visite giornaliere al sito web, uno per ogni giorno della "
+"settimana, da sabato a venerdì. La mediana è di circa 15 visite il sabato e la domenica, sale a "
+"circa 27 il mercoledì e scende a 20 il venerdì. Sabato e domenica hanno le scatole più basse."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The box plot shows:"
+msgstr "Il diagramma a scatola mostra:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Much less website traffic on Saturdays and Sundays, especially Sunday which has less spread than "
+"Saturday."
+msgstr ""
+"Molto meno traffico sul sito web il sabato e la domenica, soprattutto la domenica, che ha una "
+"dispersione minore del sabato."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Visits increase during the weekday, peaking on Wednesday and then dropping down by Friday."
+msgstr ""
+"Le visite aumentano nel corso dei giorni feriali, raggiungono il massimo il mercoledì e poi calano"
+" fino al venerdì."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All week days have about the same level of spread."
+msgstr "Tutti i giorni feriali hanno all'incirca lo stesso livello di dispersione."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "This is a website of academic interest, so these trends are expected."
+msgstr "Questo è un sito web di interesse accademico, quindi questi andamenti sono attesi."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the data shows increased visits in September and October, and declining "
+"visits in November and December. This coincides with the phases of the academic term. A plot of "
+"the total number of visits within each month will show this effect clearly. The lowest number of "
+"visits were recorded in late June and July."
+msgstr ""
+"Un grafico di serie temporali dei dati mostra un aumento delle visite in settembre e ottobre e un "
+"calo in novembre e dicembre. Questo coincide con le fasi del periodo accademico. Un grafico del "
+"numero totale di visite in ogni mese mostra chiaramente questo effetto. Il numero più basso di "
+"visite è stato registrato alla fine di giugno e in luglio."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from June to December. The "
+"visits vary between about 3 and 48 in a day. They are highest in September and October and decline"
+" in November and December."
+msgstr ""
+"Un grafico di serie temporali del numero di visite giornaliere al sito web da giugno a dicembre. "
+"Le visite variano tra circa 3 e 48 al giorno. Sono più numerose in settembre e ottobre e calano in"
+" novembre e dicembre."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A better plot uses time-based labelling on the x-axis, as in the :ref:`time-series section "
+"<visualization_time_series>`: convert the column to a real date with ``pd.to_datetime`` and plot "
+"against that. The code below draws the plot both ways, against the sequence order and against a "
+"date axis:"
+msgstr ""
+"Un grafico migliore usa etichette temporali sull'asse x, come nella :ref:`sezione sulle serie "
+"temporali <visualization_time_series>`: convertire la colonna in una vera data con "
+"``pd.to_datetime`` e tracciare il grafico in funzione di quella. Il codice seguente disegna il "
+"grafico in entrambi i modi, in funzione dell'ordine della sequenza e su un asse di date:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot titled \"Talked down\", for Colombia, redrawn from The Economist of 17 December 2009. Two "
+"lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from "
+"0 to 10. The kidnappings per 100,000 residents, on the left axis and in blue, rise from 4 in 1996 "
+"to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the "
+"right axis and in orange, stay below 1 until 2002 and rise to about 7 in 2007. Each axis is named "
+"in the colour of its line, and there is no legend. The sources named are CEDE, the Ministry of "
+"Communications, the National Police and Dane."
+msgstr ""
+"Un grafico intitolato \"Talked down\", relativo alla Colombia, ridisegnato da The Economist del 17"
+" dicembre 2009. Due linee sono tracciate in funzione dell'anno, dal 1996 al 2008, e ogni linea ha "
+"il proprio asse verticale da 0 a 10. I rapimenti per 100.000 abitanti, sull'asse sinistro e in "
+"blu, salgono da 4 nel 1996 a quasi 9 nel 2000 e scendono a circa 1 nel 2008. Le antenne di "
+"telefonia mobile, in migliaia, sull'asse destro e in arancione, restano sotto 1 fino al 2002 e "
+"salgono a circa 7 nel 2007. Ogni asse è denominato nel colore della sua linea, e non c'è legenda. "
+"Le fonti indicate sono il CEDE, il Ministero delle Comunicazioni, la Polizia nazionale e il Dane."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Redrawn from *The Economist*, 17 December 2009."
+msgstr "Ridisegnato da *The Economist*, 17 dicembre 2009."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What "
+"does each step find?"
+msgstr ""
+"Leggere il grafico con i :ref:`sei passi per leggere un grafico <visualization_reading_a_plot>`. "
+"Che cosa rivela ogni passo?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What type of plot is shown here?"
+msgstr "Che tipo di grafico è mostrato qui?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Describe the two phenomena displayed."
+msgstr "Descrivere i due fenomeni rappresentati."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which plot type shows the relationship between the two variables directly?"
+msgstr "Quale tipo di grafico mostra direttamente la relazione tra le due variabili?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use rough values from the given plot to construct an approximate example of the plot you proposed "
+"in part 4."
+msgstr ""
+"Usare valori approssimativi letti dal grafico dato per costruire un esempio approssimativo del "
+"grafico proposto nella parte 4."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What advantage is there to the plot given here, over the type in your answer to part 4?"
+msgstr ""
+"Quale vantaggio ha il grafico dato qui rispetto al tipo indicato nella risposta alla parte 4?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The six steps find the following."
+msgstr "I sei passi rivelano quanto segue."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Title and caption*: the plot is for Colombia, and its sources are named below it. The title, "
+"\"Talked down\", gives the conclusion that the plot's author wants the reader to draw."
+msgstr ""
+"*Titolo e didascalia*: il grafico riguarda la Colombia, e le sue fonti sono indicate sotto. Il "
+"titolo, \"Talked down\" (ridotti grazie alle conversazioni), dà la conclusione che l'autore del "
+"grafico vuole che il lettore tragga."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Axes*: the years 1996 to 2008 on the horizontal axis, and two vertical axes with different units:"
+" kidnappings per 100,000 residents on the left, and mobile-phone antennae in thousands on the "
+"right. Both vertical axes run from 0 to 10."
+msgstr ""
+"*Assi*: gli anni dal 1996 al 2008 sull'asse orizzontale e due assi verticali con unità diverse: i "
+"rapimenti per 100.000 abitanti a sinistra e le antenne di telefonia mobile, in migliaia, a destra."
+" Entrambi gli assi verticali vanno da 0 a 10."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Legend and notes*: the plot has no legend. Each line has the colour of the label of its axis."
+msgstr ""
+"*Legenda e note*: il grafico non ha una legenda. Ogni linea ha il colore dell'etichetta del suo "
+"asse."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Pattern*: one line falls while the other rises. Part 3 describes both."
+msgstr "*Andamento*: una linea scende mentre l'altra sale. La parte 3 le descrive entrambe."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in 2002, "
+"and the line of the antennae ends one year before the line of the kidnappings."
+msgstr ""
+"*Secondo sguardo*: i rapimenti raggiungono il massimo nel 2000, due anni prima che le antenne "
+"comincino ad aumentare, nel 2002, e la linea delle antenne termina un anno prima della linea dei "
+"rapimenti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Data or drawing*: the two lines cross in 2004. The crossing comes from the two scales and not "
+"from the data, as the comment below explains."
+msgstr ""
+"*Dati o disegno*: le due linee si incrociano nel 2004. L'incrocio deriva dalle due scale e non dai"
+" dati, come spiega il commento più sotto."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A time-series plot."
+msgstr "Un grafico di serie temporali."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of cellphone usage (expected to be proportional to number of mobile phone antennae) has "
+"increased in Colombia, especially since 2002. Likely this is the usual case where the price comes "
+"down, leading to greater use. Though some other political or economic change may have taken place "
+"in 2002 leading to increased phone use."
+msgstr ""
+"Il tasso di utilizzo dei telefoni cellulari (che ci si aspetta proporzionale al numero di antenne "
+"di telefonia mobile) è aumentato in Colombia, soprattutto dal 2002. Probabilmente si tratta del "
+"caso consueto in cui il prezzo scende e l'utilizzo aumenta. Nel 2002 potrebbe però essere avvenuto"
+" anche qualche altro cambiamento politico o economico che ha portato a un maggiore uso dei "
+"telefoni."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of kidnappings peaked in 2000, at a rate of close to 9 per 100,000 residents, and has "
+"steadily decreased since that peak."
+msgstr ""
+"Il tasso di rapimenti ha raggiunto il massimo nel 2000, con un valore vicino a 9 per 100.000 "
+"abitanti, e da quel massimo è diminuito costantemente."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A scatter plot."
+msgstr "Un grafico a dispersione."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot, from approximate values on the plot, is generated by the following code (you may "
+"use any software to construct your plot)"
+msgstr ""
+"Il codice seguente genera un grafico a dispersione da valori approssimativi letti dal grafico (per"
+" costruire il grafico si può usare qualsiasi programma)"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of kidnappings per 100,000 residents against the number of mobile phone antennae, "
+"in thousands, with one point for each year from 1996 to 2007; the first and the last year are "
+"labelled. The kidnappings rise from 4 to almost 9 while the antennae stay below 1 thousand, and "
+"then fall to just above 1 as the antennae increase to more than 7 thousand."
+msgstr ""
+"Un grafico a dispersione dei rapimenti per 100.000 abitanti in funzione del numero di antenne di "
+"telefonia mobile, in migliaia, con un punto per ogni anno dal 1996 al 2007; il primo e l'ultimo "
+"anno sono etichettati. I rapimenti salgono da 4 a quasi 9 mentre le antenne restano sotto 1 "
+"migliaio, e poi scendono appena sopra 1 mentre le antenne aumentano fino a più di 7 migliaia."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The advantage of the time-series plot is that you are able to clearly see any time-based trends - "
+"those are lost in the scatter plot (though you can recover some time-based information when you "
+"connect the dots in time order)."
+msgstr ""
+"Il vantaggio del grafico di serie temporali è che si vede chiaramente qualsiasi andamento nel "
+"tempo; nel grafico a dispersione questi andamenti si perdono (anche se si può recuperare qualche "
+"informazione temporale collegando i punti in ordine cronologico)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "**Comment**:"
+msgstr "**Commento**:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The general negative correlation in the scatter plot, and the trends observed in the time-series "
+"plots ask you to infer a relationship between the two trajectories. In this case the plot's author"
+" would like you to infer that increased cellphone penetration in the population has been (partly) "
+"responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes "
+"with different units, so the year in which the lines cross, and how closely one line mirrors the "
+"other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second "
+"axis <visualization-second-axis>`)."
+msgstr ""
+"La correlazione negativa complessiva nel grafico a dispersione e gli andamenti osservati nei "
+"grafici di serie temporali invitano a dedurre una relazione tra le due traiettorie. In questo caso"
+" l'autore del grafico vorrebbe far dedurre che la maggiore diffusione dei cellulari nella "
+"popolazione sia stata (in parte) responsabile della riduzione dei rapimenti. Le due traiettorie "
+"sono disegnate su due assi verticali con unità diverse, quindi l'anno in cui le linee si "
+"incrociano, e quanto una linea rispecchia l'altra, dipendono dalle due scale e non sono una "
+"proprietà dei dati (si veda il :ref:`suggerimento su un secondo asse <visualization-second-"
+"axis>`)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This relationship may, or may not be, causal in nature. The most reliable way to ascertain "
+"causality would be to do an experiment: in this case, you would remove cellphone antennae and see "
+"if kidnappings increased again. This example outlines the problem with trends and data observed "
+"from society - without an experiment we cannot be confident the phenomena are causal:"
+msgstr ""
+"Questa relazione può essere di natura causale oppure no. Il modo più affidabile di accertare la "
+"causalità sarebbe fare un esperimento: in questo caso, si dovrebbero rimuovere le antenne dei "
+"cellulari e vedere se i rapimenti tornano ad aumentare. Questo esempio illustra il problema degli "
+"andamenti e dei dati osservati nella società: senza un esperimento non si può essere certi che i "
+"fenomeni siano causali:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "firstly we couldn't possibly perform that experiment of removing cell towers, and"
+msgstr ""
+"in primo luogo, non sarebbe possibile eseguire questo esperimento di rimozione dei ripetitori dei "
+"cellulari, e"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"even if we could, the time scales are too long to control the experimental conditions: something "
+"else would change while we were doing the experiment."
+msgstr ""
+"anche se fosse possibile, le scale temporali sono troppo lunghe per controllare le condizioni "
+"sperimentali: qualcos'altro cambierebbe durante l'esperimento."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"To compensate for that, social science studies compare similar countries - for example the "
+"original article in *The Economist* of 17 December 2009, which reports a `working paper by "
+"Montenegro and Pedraza <https://doi.org/10.2139/ssrn.1544475>`_, shows how the same data from "
+"Mexico and Venezuela were compared to Colombia's data. The article also shows how much of the "
+"trend was due to political changes in the country that were happening at the same time: in "
+"particular a 3rd factor not shown in the plots was largely responsible for the decrease in "
+"kidnappings. Kidnappings would probably have remained at the same level if it were not also for "
+"the increase in the number of police officers, who are able to respond to citizens' cellphone "
+"calls."
+msgstr ""
+"Per compensare questo limite, gli studi di scienze sociali confrontano Paesi simili. Per esempio, "
+"l'articolo originale di *The Economist* del 17 dicembre 2009, che riferisce di un `documento di "
+"lavoro di Montenegro e Pedraza <https://doi.org/10.2139/ssrn.1544475>`__, mostra come gli stessi "
+"dati del Messico e del Venezuela siano stati confrontati con quelli della Colombia. L'articolo "
+"mostra anche quanta parte dell'andamento fosse dovuta ai cambiamenti politici che avvenivano nel "
+"Paese nello stesso periodo: in particolare, un 3° fattore, non mostrato nei grafici, è stato in "
+"gran parte responsabile della diminuzione dei rapimenti. I rapimenti sarebbero probabilmente "
+"rimasti allo stesso livello se non fosse stato anche per l'aumento del numero di agenti di "
+"polizia, in grado di rispondere alle chiamate fatte dai cittadini con i cellulari."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Fortunately in engineering situations we deal with much shorter time scales, and are able to "
+"better control our experiments. However the case of an uncertain 3rd factor is prevalent and must "
+"be guarded against - we'll learn about this in the section on design of experiments."
+msgstr ""
+"Fortunatamente, nelle situazioni ingegneristiche si ha a che fare con scale temporali molto più "
+"brevi e si possono controllare meglio gli esperimenti. Tuttavia il caso di un 3° fattore incerto è"
+" frequente, e bisogna tutelarsi; lo si vedrà nella sezione sulla pianificazione degli esperimenti."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into Python, "
+"MATLAB, or whichever software tool you prefer to plot with."
+msgstr ""
+"Caricare l'insieme di dati sulla `temperatura della stanza <https://openmv.net/info/room-"
+"temperature>`__ in Python, in MATLAB o in qualsiasi altro programma si preferisca per i grafici."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot the 4 trajectories, ``FrontLeft``, ``FrontRight``, ``BackLeft`` and ``BackRight`` on the same"
+" plot."
+msgstr ""
+"Rappresentare le 4 traiettorie, ``FrontLeft``, ``FrontRight``, ``BackLeft`` e ``BackRight``, nello"
+" stesso grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Comment on any features you observe in your plot."
+msgstr "Commentare le caratteristiche che si osservano nel grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Be specific and describe how sparklines of these same data would improve the message the data is "
+"showing."
+msgstr ""
+"Descrivere in modo specifico come le sparkline di questi stessi dati migliorerebbero il messaggio "
+"che i dati mostrano."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "You could use the following code to plot the data:"
+msgstr "Per tracciare il grafico dei dati si può usare il codice seguente:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of four room temperatures, in kelvin, against the sequence order of about 144 samples: "
+"front left, front right, back left and back right, each with its own line style. The four "
+"temperatures move together between about 291 K and 299 K, in a cycle of roughly 48 samples. Near "
+"samples 50 to 60 the two front temperatures drop below the two back temperatures, and the back "
+"left temperature has a spike near sample 130."
+msgstr ""
+"Un grafico di quattro temperature della stanza, in kelvin, in funzione dell'ordine della sequenza "
+"di circa 144 campioni: davanti a sinistra, davanti a destra, in fondo a sinistra e in fondo a "
+"destra, ciascuna con il proprio stile di linea. Le quattro temperature si muovono insieme tra "
+"circa 291 K e 299 K, con un ciclo di circa 48 campioni. Vicino ai campioni da 50 a 60 le due "
+"temperature davanti scendono sotto le due temperature in fondo, e la temperatura in fondo a "
+"sinistra ha un picco vicino al campione 130."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sequence plot of the data is good enough, though a time-based plot is better."
+msgstr ""
+"Un grafico dei dati nell'ordine della sequenza è sufficiente, anche se un grafico in funzione del "
+"tempo è migliore."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Oscillations, with a period of roughly 48 to 50 samples (corresponding to 24 hours), show a daily "
+"cycle in the temperature."
+msgstr ""
+"Le oscillazioni, con un periodo di circa 48-50 campioni (che corrispondono a 24 ore), mostrano un "
+"ciclo giornaliero della temperatura."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All 4 temperatures are correlated (move together)."
+msgstr "Tutte e 4 le temperature sono correlate (si muovono insieme)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a break in the correlation around samples 50 to 60 on the front temperatures (maybe a "
+"door or window was left open?). Notice that the oscillatory trend still continues within the "
+"offset region - just shifted lower."
+msgstr ""
+"Intorno ai campioni da 50 a 60 la correlazione si interrompe per le temperature davanti (forse è "
+"stata lasciata aperta una porta o una finestra?). Si noti che l'andamento oscillatorio continua "
+"anche nel tratto spostato, soltanto a un livello più basso."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A spike up in the room's back left temperature, around sample 130."
+msgstr ""
+"Un picco verso l'alto nella temperatura in fondo a sinistra della stanza, intorno al campione 130."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The above plot was requested to be on one axis, which leads to some clutter in the presentation. "
+"Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features "
+"would still be observed when the 4 tiny plots are stacked one on top of each other."
+msgstr ""
+"Si chiedeva di tracciare il grafico precedente su un solo asse, e questo rende la presentazione un"
+" po' affollata. Le sparkline mostrano ogni traiettoria sul proprio asse, quindi la presentazione è"
+" meno affollata, ma le stesse caratteristiche si osserverebbero ancora con i 4 piccoli grafici "
+"sovrapposti uno sopra l'altro."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Four sparklines stacked one above the other, one for each room temperature: front left, front "
+"right, back left and back right. Every strip covers the same range, 290 to 300 K, and has no axes."
+" The four lines rise and fall together, the two front lines dip a little more than a third of the "
+"way along, and the back left line has a spike near its end."
+msgstr ""
+"Quattro sparkline disposte una sopra l'altra, una per ogni temperatura della stanza: davanti a "
+"sinistra, davanti a destra, in fondo a sinistra e in fondo a destra. Ogni striscia copre lo stesso"
+" intervallo, da 290 a 300 K, e non ha assi. Le quattro linee salgono e scendono insieme, le due "
+"linee delle temperature davanti presentano un calo poco dopo un terzo del percorso, e la linea in "
+"fondo a sinistra ha un picco vicino alla fine."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This code draws the sparklines: one small line plot for each trajectory, with the axes hidden and "
+"the same range, 290 to 300 K, on every strip."
+msgstr ""
+"Questo codice disegna le sparkline: un piccolo grafico a linee per ogni traiettoria, con gli assi "
+"nascosti e lo stesso intervallo, da 290 a 300 K, in ogni striscia."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Both panels of this figure show the same line on the same axes: the ``FrontLeft`` temperature of "
+"the `room temperature <https://openmv.net/info/room-temperature>`_ dataset. Only the title "
+"differs."
+msgstr ""
+"Entrambi i riquadri di questa figura mostrano la stessa linea sugli stessi assi: la temperatura "
+"``FrontLeft`` dell'insieme di dati sulla `temperatura della stanza <https://openmv.net/info/room-"
+"temperature>`__. Soltanto il titolo è diverso."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels with the same line: the temperature at the front left of a room, in kelvin, from 11 to "
+"14 April 2010, which rises and falls between about 290 K and 298 K. The title of the left panel is"
+" The temperature of the room varied by almost 8 K in three days. The title of the right panel is "
+"The temperature of the room stayed within 2% of 295 K."
+msgstr ""
+"Due riquadri con la stessa linea: la temperatura davanti a sinistra in una stanza, in kelvin, "
+"dall'11 al 14 aprile 2010, che sale e scende tra circa 290 K e 298 K. Il titolo del riquadro "
+"sinistro è \"The temperature of the room varied by almost 8 K in three days\" (la temperatura "
+"della stanza è variata di quasi otto kelvin in tre giorni). Il titolo del riquadro destro è \"The "
+"temperature of the room stayed within 2% of 295 K\" (la temperatura della stanza non si è scostata"
+" di più del due per cento da questo valore)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read only the title of the left panel. Is the temperature of this room well controlled? Answer "
+"again after you read only the title of the right panel."
+msgstr ""
+"Leggere soltanto il titolo del riquadro sinistro. La temperatura di questa stanza è ben "
+"controllata? Rispondere di nuovo dopo aver letto soltanto il titolo del riquadro destro."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Check each title against the plot. Is either title false?"
+msgstr "Verificare ogni titolo sul grafico. Uno dei due titoli è falso?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Name a purpose for which each title suits the reader. Then write one title that the reader can "
+"check against the plot."
+msgstr ""
+"Indicare uno scopo per il quale ciascun titolo è adatto al lettore. Poi scrivere un titolo che il "
+"lettore possa verificare sul grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The left title leads to the answer \"no\" and the right title to the answer \"yes\". The line is "
+"the same in both panels."
+msgstr ""
+"Il titolo di sinistra porta alla risposta \"no\" e il titolo di destra alla risposta \"sì\". La "
+"linea è la stessa in entrambi i riquadri."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Both titles are true. The code prints the numbers behind them, then draws the plot twice."
+msgstr ""
+"Entrambi i titoli sono veri. Il codice stampa i numeri su cui si basano, poi disegna il grafico "
+"due volte."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For the comfort of the people in the room, a change of 8 K is large, and the left title suits. In "
+"a calculation that uses the absolute temperature, such as the volume of a gas at constant "
+"pressure, a change of 2% is small, and the right title suits. A title that gives the numbers "
+"leaves that judgement to the reader: \"The temperature at the front left of the room ranged from "
+"290 K to 298 K over three days\"."
+msgstr ""
+"Per il comfort delle persone nella stanza, una variazione di 8 K è grande, e il titolo di sinistra"
+" è adatto. In un calcolo che usa la temperatura assoluta, come quello del volume di un gas a "
+"pressione costante, una variazione del 2% è piccola, e il titolo di destra è adatto. Un titolo che"
+" dà i numeri lascia questo giudizio al lettore: \"La temperatura davanti a sinistra nella stanza è"
+" variata da 290 K a 298 K nell'arco di tre giorni\"."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset."
+msgstr ""
+"Caricare l'insieme di dati sullo `spessore delle tavole in sei punti <https://openmv.net/info/six-"
+"point-board-thickness>`__."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot a boxplot of the first 100 rows of data to match the figure :ref:`in the box plots section "
+"<visualization_boxplot_example>`"
+msgstr ""
+"Tracciare un diagramma a scatola delle prime 100 righe di dati, uguale alla figura :ref:`della "
+"sezione sui diagrammi a scatola <visualization_boxplot_example>`"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Explain why the thick center line in the box plot is not symmetrical with the outer edges of the "
+"box."
+msgstr ""
+"Spiegare perché la linea centrale spessa del diagramma a scatola non è simmetrica rispetto ai "
+"bordi esterni della scatola."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The following code will load the data, and plot a boxplot for the first 100 rows:"
+msgstr "Il codice seguente carica i dati e traccia un diagramma a scatola per le prime 100 righe:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"Sei diagrammi a scatola affiancati dello spessore, in millesimi di pollice, delle prime 100 "
+"tavole, un diagramma a scatola per ciascuna delle sei posizioni su una tavola. Tutte e sei le "
+"mediane sono vicine a 1675 millesimi di pollice, e ogni scatola è alta da circa 30 a 40 millesimi "
+"di pollice. Ogni posizione ha valori anomali, e il più basso è vicino a 1450 millesimi di pollice,"
+" alla posizione 4."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The thick center line on each boxplot is the median (50th percentile) of that variable. The bottom"
+" and top edges of the box are at the 25th and 75th percentiles, respectively. If the data are from"
+" a symmetric distribution, such as the :math:`t` or normal distribution, then the median should be"
+" approximately centered between those 2 percentiles. The fact that it is not, especially for "
+"position 1, indicates the data are *skewed*: either to the left (median closer to the upper edge) "
+"or to the right (median closer to the lower edge)."
+msgstr ""
+"La linea centrale spessa in ogni diagramma a scatola è la mediana (50° percentile) di quella "
+"variabile. I bordi inferiore e superiore della scatola si trovano rispettivamente al 25° e al 75° "
+"percentile. Se i dati provengono da una distribuzione simmetrica, come la distribuzione :math:`t` "
+"o quella normale, la mediana dovrebbe trovarsi all'incirca al centro tra questi 2 percentili. Il "
+"fatto che non lo sia, soprattutto per la posizione 1, indica che i dati sono *asimmetrici*: a "
+"sinistra (mediana più vicina al bordo superiore) o a destra (mediana più vicina al bordo "
+"inferiore)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Consider this plot from the Economist article regarding `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`_"
+msgstr ""
+"Si consideri questo grafico dell'articolo dell'Economist su `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`__ (orario di lavoro)"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot titled \"Relationship between hours worked and productivity\", for OECD countries "
+"from 1990 to 2012: the GDP per hour worked, in US dollars at 2005 purchasing power parity, on an "
+"axis from 0 to 80, against the hours worked per person engaged, on an axis from 1200 to 2800. "
+"Several hundred diamond markers form a band that falls from between 35 and 65 dollars near 1400 "
+"hours to about 10 dollars near 2650 hours, and a thin curved line through the band falls in the "
+"same way. Most of the markers lie between 1400 and 2100 hours."
+msgstr ""
+"Un grafico a dispersione intitolato \"Relationship between hours worked and productivity\" "
+"(relazione tra ore lavorate e produttività), per i Paesi dell'OCSE dal 1990 al 2012: il PIL per "
+"ora lavorata, in dollari statunitensi a parità di potere d'acquisto del 2005, su un asse da 0 a "
+"80, in funzione delle ore lavorate per persona occupata, su un asse da 1200 a 2800. Diverse "
+"centinaia di simboli a rombo formano una fascia che scende da valori tra 35 e 65 dollari, vicino a"
+" 1400 ore, a circa 10 dollari, vicino a 2650 ore, e una sottile linea curva attraverso la fascia "
+"scende allo stesso modo. La maggior parte dei simboli si trova tra 1400 e 2100 ore."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What is the plot's author trying to convey with this scatter plot?"
+msgstr "Che cosa cerca di comunicare l'autore del grafico con questo grafico a dispersione?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Do you believe this is an effective and complete message (i.e. could you improve it somehow?)"
+msgstr "Questo messaggio è efficace e completo (cioè, si potrebbe migliorare in qualche modo)?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Is there a causal mechanism at play between the two variables?"
+msgstr "È in gioco un meccanismo causale tra le due variabili?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "How would you confirm or disprove the message the plot's author is making?"
+msgstr "Come si potrebbe confermare o confutare il messaggio dell'autore del grafico?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The message is that longer working hours go with lower productivity: the output per hour worked "
+"(the GDP per hour, on the y-axis) is *lower* where the annual hours worked are higher (we say: "
+"\"there's a negative correlation between working hours and productivity\"). The y-axis has been "
+"scaled to account for purchasing power."
+msgstr ""
+"Il messaggio è che a orari di lavoro più lunghi si accompagna una produttività più bassa: la "
+"produzione per ora lavorata (il PIL per ora, sull'asse y) è *più bassa* dove le ore lavorate in un"
+" anno sono di più (si dice: \"c'è una correlazione negativa tra ore di lavoro e produttività\"). "
+"L'asse y è stato corretto per tenere conto del potere d'acquisto."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As the original article alludes, there are differences between countries; and given the large "
+"number of points on the plot (well over 200) it is safe to assume that there are several points "
+"per country, showing the shifts over time. As a result, colour coding, or using different markers "
+"to show each country's shift and change over time will provide some additional insight. For "
+"example, the line of points stretching from 2200 to 2600 on the x-axis: is that due to one country"
+" and in which direction is it moving over time (left or right)?"
+msgstr ""
+"Come accenna l'articolo originale, ci sono differenze tra i Paesi; e, dato il gran numero di punti"
+" nel grafico (ben più di 200), si può supporre con sicurezza che ci siano più punti per Paese, che"
+" mostrano gli spostamenti nel tempo. Di conseguenza, usare colori o simboli diversi per mostrare "
+"lo spostamento e il cambiamento di ogni Paese nel tempo fornirebbe ulteriori informazioni. Per "
+"esempio, la linea di punti che va da 2200 a 2600 sull'asse x: è dovuta a un solo Paese, e in quale"
+" direzione si muove nel tempo (sinistra o destra)?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Policy shifts occurred during this period; some countries joined the EU, and that may have led to "
+"a change in the plots. So the picture is by no means complete. However, the picture is almost "
+"never complete for any data set."
+msgstr ""
+"In questo periodo ci sono stati cambiamenti nelle politiche; alcuni Paesi sono entrati nell'Unione"
+" europea, e questo può aver portato a un cambiamento nei grafici. Il quadro, quindi, non è affatto"
+" completo. Tuttavia il quadro non è quasi mai completo per nessun insieme di dati."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This is a tough one to answer. A tight relationship is not evidence of causality: recall the "
+":ref:`white hairs example <visualization_scatter_plots>`. Note also that hours appear on both axes"
+" (GDP per hour is GDP per worker divided by hours), so the plot would slope downward even if the "
+"output per worker did not depend on the hours worked. As before, colour or shape codes for each "
+"country will give a better idea of cause and effect. I suspect this plot shows a strong "
+"correlation simply because there are small clusters for each country that are close together, but "
+"the negative trend simply comes from a country-to-country difference."
+msgstr ""
+"A questa domanda è difficile rispondere. Una relazione stretta non è una prova di causalità: si "
+"ricordi l':ref:`esempio dei capelli bianchi <visualization_scatter_plots>`. Si noti anche che le "
+"ore compaiono su entrambi gli assi (il PIL per ora è il PIL per lavoratore diviso per le ore), "
+"quindi il grafico avrebbe una pendenza verso il basso anche se la produzione per lavoratore non "
+"dipendesse dalle ore lavorate. Come prima, codici di colore o di forma per ogni Paese darebbero "
+"un'idea migliore di causa ed effetto. Sospetto che questo grafico mostri una forte correlazione "
+"semplicemente perché i punti di ogni Paese formano piccoli gruppi ravvicinati, mentre l'andamento "
+"negativo deriva soltanto dalle differenze tra un Paese e l'altro."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As emphasized before in this book, the most reliable way to tell causality is by doing an "
+"experiment. Here there are no major ethical objections, however it is unlikely that you would be "
+"able to convince companies to enforce short vs long working hours so you can observe productivity."
+" The time before the change takes effect is also likely to be very long."
+msgstr ""
+"Come già sottolineato in questo libro, il modo più affidabile di stabilire la causalità è eseguire"
+" un esperimento. Qui non ci sono grandi obiezioni etiche, ma è improbabile riuscire a convincere "
+"le aziende a imporre orari di lavoro brevi e lunghi per poter osservare la produttività. È "
+"probabile, inoltre, che il tempo necessario perché il cambiamento abbia effetto sia molto lungo."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard "
+"that people whose work-life balance is better are more productive), but we cannot test it "
+"explicitly."
+msgstr ""
+"La risposta è quindi sì, forse qui c'è un meccanismo causale plausibile (si sente dire spesso che "
+"le persone con un migliore equilibrio tra lavoro e vita privata sono più produttive), ma non si "
+"può verificarlo esplicitamente."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Also see the prior answer: it would require experiments over a broad range of employment types and"
+" regions, using shorter and longer working hours, and measuring the corresponding output per hour."
+msgstr ""
+"Si veda anche la risposta precedente: servirebbero esperimenti su un'ampia gamma di tipi di "
+"impiego e di regioni, con orari di lavoro più brevi e più lunghi, misurando la corrispondente "
+"produzione per ora."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the short, clearly written article by Stephen Few on the pitfalls of :index:`pie charts "
+"<pair: pie chart; visualization>`: `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The article presents an easy-to-read "
+"argument against pie charts that will hopefully convince you."
+msgstr ""
+"Leggere l'articolo breve e chiaro di Stephen Few sui problemi dei :index:`grafici a torta <pair: "
+"pie chart; visualization>`: `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__. L'articolo presenta un'argomentazione "
+"di facile lettura contro i grafici a torta, che si spera risulti convincente."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Here's a `great example that proves his point <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`_ "
+"from the Canada Revenue Agency."
+msgstr ""
+"Ecco un `ottimo esempio che conferma la sua tesi <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`__,"
+" tratto dal sito della Canada Revenue Agency (l'agenzia delle entrate canadese)."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and "
+"McGill (1984), listed in the :ref:`references <visualization_references>`, tested the first three "
+"on groups of readers. This question tests all four on you."
+msgstr ""
+"Con quanta accuratezza si legge un valore da una barra, da un segmento, da una fetta o da un "
+"cerchio? Cleveland e McGill (1984), elencati nei :ref:`riferimenti <visualization_references>`, "
+"hanno sottoposto i primi tre compiti a gruppi di lettori. Questa domanda li sottopone tutti e "
+"quattro a chi legge."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Each of the twelve charts below shows five values, and two of them are lettered A and B. For each "
+"chart, write down which of A and B is the smaller, and what percentage you judge it to be of the "
+"larger. Judge by eye, without measuring."
+msgstr ""
+"Ciascuno dei dodici grafici seguenti mostra cinque valori, due dei quali sono contrassegnati con "
+"le lettere A e B. Per ogni grafico, annotare quale tra A e B è il più piccolo e quale percentuale "
+"del più grande si ritiene che rappresenti. Giudicare a occhio, senza misurare."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble "
+"plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A "
+"and B. No axis carries a number."
+msgstr ""
+"Dodici piccoli grafici in quattro righe da tre: grafici a barre, grafici a barre impilate, grafici"
+" a torta e grafici a bolle. Ogni grafico mostra cinque valori in grigio e blu, e i due valori in "
+"blu portano le lettere A e B. Nessun asse riporta numeri."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Each row asks for a different visual judgement, which is named under the chart type."
+msgstr "Ogni riga richiede un giudizio visivo diverso, indicato sotto il tipo di grafico."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The values come from a seeded random number generator, so the code can print the answers. The rows"
+" and columns below are those of the figure."
+msgstr ""
+"I valori provengono da un generatore di numeri casuali con un seme fissato, quindi il codice può "
+"stampare le risposte. Le righe e le colonne qui sotto sono quelle della figura."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For each chart, take the difference between your percentage and the true one, and ignore its sign."
+" Then average the three differences in each row. Cleveland and McGill :ref:`ordered these "
+"judgements <visualization_ranking_of_judgements>` from most to least accurate: position on a "
+"common scale, then length and angle, then area. Compare the order of your four averages with "
+"theirs. With only three charts in a row, your order can differ from theirs."
+msgstr ""
+"Per ogni grafico, calcolare la differenza tra la propria percentuale e quella vera, ignorandone il"
+" segno. Poi calcolare la media delle tre differenze di ogni riga. Cleveland e McGill :ref:`hanno "
+"ordinato questi giudizi <visualization_ranking_of_judgements>` dal più accurato al meno accurato: "
+"posizione su una scala comune, poi lunghezza e angolo, poi area. Confrontare l'ordine delle "
+"proprie quattro medie con il loro. Con soli tre grafici per riga, il proprio ordine può essere "
+"diverso dal loro."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a "
+"bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the "
+"impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch."
+msgstr ""
+"L'insieme di dati sulle `rese di un bioreattore <https://openmv.net/info/bioreactor-yields>`__ "
+"contiene 14 prove di un bioreattore. Per ogni prova sono registrati la temperatura [°C], la durata"
+" [minuti], la velocità della girante [RPM], la presenza o l'assenza di frangiflutti (*baffles*) "
+"nel reattore e la resa [%] alla fine del lotto."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Draw the yield against the temperature. What does the plot say about the temperature?"
+msgstr ""
+"Disegnare la resa in funzione della temperatura. Che cosa dice il grafico sulla temperatura?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Show the baffles in the same plot, by the colour and the shape of the marker. What changes in your"
+" answer?"
+msgstr ""
+"Mostrare i frangiflutti nello stesso grafico, con il colore e la forma del simbolo. Che cosa "
+"cambia nella risposta?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees "
+"Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls"
+" from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right "
+"plot the runs without baffles are blue circles and the runs with baffles are orange squares: the "
+"squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the "
+"circles in that range."
+msgstr ""
+"Due grafici a dispersione della resa, in percentuale, in funzione della temperatura, da 60 a 101 "
+"gradi Celsius, per le stesse 14 prove. Nel grafico a sinistra ogni prova ha lo stesso simbolo, e "
+"la resa scende da circa il 60 per cento a 60 gradi a valori tra il 28 e il 40 per cento vicino a "
+"90 gradi. Nel grafico a destra le prove senza frangiflutti sono cerchi blu e le prove con "
+"frangiflutti sono quadrati arancioni: i quadrati si trovano tra 78 e 92 gradi, un intervallo che è"
+" ombreggiato, e la maggior parte di essi si trova sotto i cerchi di quell'intervallo."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The same 14 runs with one marker (left), and with the marker showing the baffles (right). The runs"
+" with baffles were made at the higher temperatures and have the lower yields."
+msgstr ""
+"Le stesse 14 prove con un unico simbolo (a sinistra) e con il simbolo che mostra i frangiflutti (a"
+" destra). Le prove con frangiflutti sono state eseguite alle temperature più alte e hanno le rese "
+"più basse."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The yield falls as the temperature rises, so the plot suggests running at a lower temperature."
+msgstr ""
+"La resa scende all'aumentare della temperatura, quindi il grafico suggerisce di operare a una "
+"temperatura più bassa."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is 38.2%,"
+" against 53.0% for the runs without baffles. The fall in the first plot therefore comes from two "
+"things that changed together, the temperature and the baffles, and a scatter plot cannot separate "
+"them: the baffles act here as the :ref:`lurking variable <visualization_scatter_plots>` of the "
+"first plot. The speed of the impeller also changes from run to run and is on neither plot. A "
+":ref:`model with an indicator variable <LS-dummy-variables>` estimates the two effects from these "
+"runs."
+msgstr ""
+"Le prove con frangiflutti sono state eseguite tutte tra 78 e 92 °C. In quell'intervallo la loro "
+"resa media è del 38,2%, contro il 53,0% delle prove senza frangiflutti. Il calo nel primo grafico "
+"deriva quindi da due cose che sono cambiate insieme, la temperatura e i frangiflutti, e un grafico"
+" a dispersione non può separarle: i frangiflutti sono qui la :ref:`variabile nascosta "
+"<visualization_scatter_plots>` (*lurking variable*) del primo grafico. Anche la velocità della "
+"girante cambia da una prova all'altra e non compare in nessuno dei due grafici. Un :ref:`modello "
+"con una variabile indicatrice <LS-dummy-variables>` stima i due effetti da queste prove."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `tablet spectra <https://openmv.net/info/tablet-spectra>`_ data set holds the spectra of 460 "
+"pharmaceutical tablets. Each spectrum is the absorbance at 650 wavelengths, from 600 to 1898 nm."
+msgstr ""
+"L'insieme di dati sugli `spettri di compresse <https://openmv.net/info/tablet-spectra>`__ contiene"
+" gli spettri di 460 compresse farmaceutiche. Ogni spettro è l'assorbanza a 650 lunghezze d'onda, "
+"da 600 a 1898 nm."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Show all :math:`460 \\times 650` values in one display. What does the display show?"
+msgstr ""
+"Mostrare tutti i :math:`460 \\times 650` valori in un solo grafico. Che cosa mostra il grafico?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The differences between the tablets use a small part of that display. Change the display so that "
+"they fill the vertical axis. What does it show that the first display does not?"
+msgstr ""
+"Le differenze tra le compresse usano una piccola parte di quel grafico. Modificare il grafico in "
+"modo che riempiano l'asse verticale. Che cosa mostra che il primo grafico non mostra?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels on one wavelength axis, from 600 to 1900 nanometres, each with one thin line for each "
+"of the 460 tablets. Top panel: the absorbance, between about 2.4 and 6.6. All the lines follow one"
+" shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they turn jagged above 1800 "
+"nanometres. Bottom panel: the same spectra minus the mean spectrum. Most lines lie within 0.5 of "
+"zero. A group of lines lies between about 0.3 and 1.0 above zero from 1100 to 1700 nanometres, and"
+" a label reads 46 tablets lie above the others. The wavelengths from 1450 to 1650 nanometres are "
+"shaded."
+msgstr ""
+"Due riquadri su un unico asse delle lunghezze d'onda, da 600 a 1900 nanometri, ciascuno con una "
+"linea sottile per ognuna delle 460 compresse. Riquadro superiore: l'assorbanza, tra circa 2,4 e "
+"6,6. Tutte le linee seguono una stessa forma, con picchi vicino a 1200, 1400, 1580 e 1680 "
+"nanometri, e diventano frastagliate oltre 1800 nanometri. Riquadro inferiore: gli stessi spettri "
+"meno lo spettro medio. La maggior parte delle linee si trova entro 0,5 dallo zero. Un gruppo di "
+"linee si trova tra circa 0,3 e 1,0 sopra lo zero, da 1100 a 1700 nanometri, e un'etichetta riporta"
+" \"46 tablets lie above the others\" (queste compresse si trovano sopra le altre). Le lunghezze "
+"d'onda da 1450 a 1650 nanometri sono ombreggiate."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Every spectrum as a line (top), and the same spectra minus the mean spectrum (bottom). The top "
+"panel shows the shape that the tablets share. The bottom panel shows how the tablets differ, and a"
+" second group of tablets stands apart from the others."
+msgstr ""
+"Ogni spettro come una linea (in alto) e gli stessi spettri meno lo spettro medio (in basso). Il "
+"riquadro superiore mostra la forma che le compresse hanno in comune. Il riquadro inferiore mostra "
+"in che cosa le compresse differiscono, e un secondo gruppo di compresse si distingue dalle altre."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"One line for each tablet, drawn against the wavelength, shows every value. The lines are "
+"transparent, so the display is darker where many spectra lie. It shows what the tablets share: the"
+" same peaks at the same wavelengths, and noise above about 1800 nm, where the lines are jagged. "
+"That shared shape uses most of the vertical axis: at a typical wavelength the middle 90% of the "
+"tablets span 0.20 of the range of the mean spectrum."
+msgstr ""
+"Una linea per ogni compressa, disegnata in funzione della lunghezza d'onda, mostra tutti i valori."
+" Le linee sono trasparenti, quindi il grafico è più scuro dove si trovano molti spettri. Mostra "
+"ciò che le compresse hanno in comune: gli stessi picchi alle stesse lunghezze d'onda, e rumore "
+"oltre circa 1800 nm, dove le linee sono frastagliate. Questa forma comune usa la maggior parte "
+"dell'asse verticale: a una lunghezza d'onda tipica, il 90% centrale delle compresse copre 0,20 del"
+" campo di variazione dello spettro medio."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Subtract the mean spectrum from every spectrum, so that the vertical axis shows only how each "
+"tablet differs from the mean. A second group then stands apart: 46 tablets lie above the others "
+"from about 1100 to 1700 nm. The first display draws them as a faint band above the main one. A "
+"group like this is worth explaining before a model is fitted to the spectra. The :ref:`PCA example"
+" on these spectra <lvm_spectral_data_example>` starts with the same subtraction, when it centres "
+"the data."
+msgstr ""
+"Sottrarre lo spettro medio da ogni spettro, in modo che l'asse verticale mostri soltanto di quanto"
+" ogni compressa si scosta dalla media. Si distingue allora un secondo gruppo: 46 compresse si "
+"trovano sopra le altre da circa 1100 a 1700 nm. Il primo grafico le disegna come una debole banda "
+"sopra quella principale. Vale la pena spiegare un gruppo come questo prima di adattare un modello "
+"agli spettri. L':ref:`esempio di PCA su questi spettri <lvm_spectral_data_example>` comincia con "
+"la stessa sottrazione, quando centra i dati."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the "
+"polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other "
+"batches did, except for about ten samples."
+msgstr ""
+"L':ref:`esempio del lotto <visualization-batch-panels-in-context>` disegnava il lotto 54 dei dati "
+"di polimerizzazione davanti agli altri 54 lotti. Il lotto 49 degli stessi dati si è svolto come "
+"gli altri, tranne che per circa dieci campioni."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use the ``panels`` function of that example to draw batch 49 in front of the other batches. At "
+"which samples does batch 49 leave the other batches, and in which tags?"
+msgstr ""
+"Usare la funzione ``panels`` di quell'esempio per disegnare il lotto 49 davanti agli altri lotti. "
+"A quali campioni il lotto 49 si allontana dagli altri lotti, e in quali *tag* (variabili misurate "
+"del processo)?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which parts of your answer could you not give from a plot of batch 49 on its own?"
+msgstr "Quali parti della risposta non si potrebbero ricavare da un grafico del solo lotto 49?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in "
+"grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to "
+"fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside "
+"the shaded samples it runs inside the grey lines."
+msgstr ""
+"Dieci riquadri, uno per ogni tag, con il lotto 49 come linea arancione spessa davanti agli altri "
+"54 lotti in grigio, e i campioni da 57 a 66 ombreggiati in ogni riquadro. Nei campioni ombreggiati"
+" la linea arancione comincia a scendere prima delle linee grigie nei riquadri TempH-1, TempC-1, "
+"Press-2, Press-3 e Flow-2. Fuori dai campioni ombreggiati passa tra le linee grigie."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples batch 49"
+" starts to fall before the other batches in five of the tags."
+msgstr ""
+"Il lotto 49 davanti agli altri 54 lotti, con i campioni da 57 a 66 ombreggiati. In quei campioni "
+"il lotto 49 comincia a scendere prima degli altri lotti in cinque dei *tag*."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time: "
+"``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts to "
+"fall at sample 57, about five samples before the other batches, and falls more slowly."
+msgstr ""
+"Il lotto 49 si allontana dagli altri lotti tra i campioni 57 e 66, in cinque *tag* "
+"contemporaneamente: ``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` e ``Flow-2``. In ciascuno "
+"di essi comincia a scendere al campione 57, circa cinque campioni prima degli altri lotti, e "
+"scende più lentamente."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall came "
+"early needs the other batches behind it, and that five tags moved at the same samples needs the "
+"panels on one time axis. The :ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to "
+"this batch. It numbers the samples from 0, so samples 57 to 66 here are samples 56 to 65 there."
+msgstr ""
+"Un grafico del solo lotto 49 mostra un calo in ciascuno di questi *tag*, e nient'altro. Per vedere"
+" che il calo è avvenuto in anticipo servono gli altri lotti dietro di esso, e per vedere che "
+"cinque *tag* si sono mossi agli stessi campioni servono i riquadri su un unico asse del tempo. Il "
+":ref:`caso di studio sui lotti <APPS_batch_case_dupont_overlay>` ritorna su questo lotto. Numera i"
+" campioni a partire da 0, quindi i campioni da 57 a 66 di questa pagina sono i campioni da 56 a 65"
+" in quel caso di studio."
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Enrichment*:"
+msgstr "*Approfondimento*:"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Watch `this 20 minute video "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`_ that shows how a "
+"2-dimensional plot comes alive to show 5 dimensions of data. What are the 5 dimensions?"
+msgstr ""
+"Guardare `questo video di 20 minuti "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`__, che mostra come un "
+"grafico a 2 dimensioni prenda vita per mostrare 5 dimensioni dei dati. Quali sono le 5 dimensioni?"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A condensed version from this, `4 minute YouTube video "
+"<https://www.youtube.com/watch?v=jbkSRLYSojo>`_ shows Hans Rosling giving a new perspective on the"
+" same data. This `Economist article <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`_ has some interesting background on Dr. Rosling, as does "
+"this page, `giving a selection of his work <https://www.economist.com/babbage/2010/12/09/hans-"
+"roslings-greatest-hits>`_."
+msgstr ""
+"Una versione condensata, `un video di YouTube di 4 minuti "
+"<https://www.youtube.com/watch?v=jbkSRLYSojo>`__, mostra Hans Rosling che offre una nuova "
+"prospettiva sugli stessi dati. Questo `articolo dell'Economist "
+"<https://www.economist.com/technology-quarterly/2010/12/11/making-data-dance>`__ contiene "
+"interessanti informazioni sul Dr. Rosling, così come questa pagina, `che presenta una selezione "
+"del suo lavoro <https://www.economist.com/babbage/2010/12/09/hans-roslings-greatest-hits>`__."

@@ -1,0 +1,367 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence intervals"
+msgstr "Intervalli di confidenza"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"So far we have calculated point estimates of parameters, such as the sample mean. In the "
+":ref:`section on the t-distribution <univariate_confidence_interval_t_distribution>` we already "
+"calculated a confidence interval. In this section we formalize the idea, starting with an example."
+msgstr ""
+"Finora abbiamo calcolato stime puntuali di parametri, come la media del campione. Nella "
+":ref:`sezione sulla distribuzione t <univariate_confidence_interval_t_distribution>` abbiamo già "
+"calcolato un intervallo di confidenza. In questa sezione formalizziamo l'idea, cominciando con un "
+"esempio."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"*Example*: a new customer is evaluating your product, they would like a confidence interval for "
+"the impurity level in your sulphuric acid. You can tell them: \"*the range from 497 ppm to 605 ppm"
+" contains the true mean impurity level with 95% confidence*\". This is a compact representation of"
+" the mean impurity level. You could have told your potential customer that"
+msgstr ""
+"*Esempio*: un nuovo cliente sta valutando un prodotto e vorrebbe un intervallo di confidenza per "
+"il livello di impurezze nell'acido solforico. Gli si può dire: \"*l'intervallo da 497 ppm a 605 "
+"ppm contiene il vero livello medio di impurezze con una confidenza del 95%*\". Questa è una "
+"rappresentazione compatta del livello medio di impurezze. Al potenziale cliente si sarebbe potuto "
+"dire che"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample mean from the last 16 lots is 551 ppm"
+msgstr "la media del campione degli ultimi 16 lotti è 551 ppm"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample standard deviation from the last 16 lots is 102 ppm"
+msgstr "la deviazione standard del campione degli ultimi 16 lotti è 102 ppm"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the values from the last 16 lots are normally distributed"
+msgstr "i valori degli ultimi 16 lotti hanno una distribuzione normale"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"But a confidence interval combines these in one statement about the mean impurity level and the "
+"uncertainty in it. The spread from one lot to the next is described by the standard deviation, not"
+" by the interval."
+msgstr ""
+"Un intervallo di confidenza, invece, combina tutto questo in un'unica affermazione sul livello "
+"medio di impurezze e sulla sua incertezza. La dispersione da un lotto all'altro è descritta dalla "
+"deviazione standard, non dall'intervallo."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Let's return to the previous viscosity example, where we had the 9 viscosity measurements ``23, "
+"19, 17, 18, 24, 26, 21, 14, 18``. The sample average was :math:`\\overline{x} = 20.0` and the "
+"standard deviation was :math:`s = 3.81`. The :math:`z`-value is: :math:`z = \\dfrac{\\overline{x} "
+"- \\mu}{s/\\sqrt{n}}`. And we showed this was distributed according to the :math:`t`-distribution "
+"with 8 degrees of freedom."
+msgstr ""
+"Torniamo all'esempio precedente della viscosità, in cui avevamo le 9 misure di viscosità ``23, 19,"
+" 17, 18, 24, 26, 21, 14, 18``. La media del campione era :math:`\\overline{x} = 20.0` e la "
+"deviazione standard era :math:`s = 3.81`. Il valore :math:`z` è: :math:`z = \\dfrac{\\overline{x} "
+"- \\mu}{s/\\sqrt{n}}`. E abbiamo mostrato che segue la distribuzione :math:`t` con 8 gradi di "
+"libertà."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Calculating a confidence interval requires we find a range within which that :math:`z`-value "
+"occurs. Most often we are interested in symmetrical confidence intervals, so the procedure uses "
+":index:`critical values <single: critical value>` from the relevant distribution:"
+msgstr ""
+"Per calcolare un intervallo di confidenza occorre trovare un intervallo entro il quale si trovi "
+"quel valore :math:`z`. Nella maggior parte dei casi interessano intervalli di confidenza "
+"simmetrici, quindi il procedimento usa i :index:`valori critici <single: critical value>` della "
+"distribuzione pertinente:"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The critical values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` when we used the 95%"
+" confidence interval (2.5% in each tail). We calculated that LB = 20.0 - 2.93 = 17.1 and that UB ="
+" 20.0 + 2.93 = 22.9."
+msgstr ""
+"I valori critici di :math:`c_t` sono ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` quando si usa "
+"l'intervallo di confidenza del 95% (2,5% in ciascuna coda). Abbiamo calcolato che LB = 20,0 - 2,93"
+" = 17,1 e che UB = 20,0 + 2,93 = 22,9."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Interpreting the confidence interval"
+msgstr "Interpretazione dell'intervallo di confidenza"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` should not be interpreted to mean that "
+"the viscosity is 20 units and lies inside the LB (lower-bound) to UB (upper-bound) range of 17.1 "
+"to 22.9 with a 95% probability. In fact, the sample mean lies exactly at the mid-point of the "
+"range with 100% certainty - that is how the range was calculated."
+msgstr ""
+"L'espressione in :eq:`CI-mean-variance-unknown-repeated` non va interpretata nel senso che la "
+"viscosità è di 20 unità e si trova nell'intervallo da LB (limite inferiore, in inglese *lower "
+"bound*) a UB (limite superiore, in inglese *upper bound*), da 17,1 a 22,9, con una probabilità del"
+" 95%. In realtà la media del campione si trova esattamente nel punto medio dell'intervallo, con il"
+" 100% di certezza: è così che l'intervallo è stato calcolato."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` **is a statement about** :math:`\\mu`: "
+"the confidence interval is a range of plausible values for :math:`\\mu`, not for "
+":math:`\\overline{x}`. Confidence intervals are for parameters, not for statistics."
+msgstr ""
+"L'espressione in :eq:`CI-mean-variance-unknown-repeated` **è un'affermazione su** :math:`\\mu`: "
+"l'intervallo di confidenza è un intervallo di valori plausibili per :math:`\\mu`, non per "
+":math:`\\overline{x}`. Gli intervalli di confidenza riguardano i parametri, non le statistiche."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Notice that the upper and lower bounds are a function of the data sample used to calculate "
+":math:`\\overline{x}` and the number of points, :math:`n`. If we take a different sample of data, "
+"we will get different upper and lower bounds."
+msgstr ""
+"Si noti che i limiti superiore e inferiore sono funzione del campione di dati usato per calcolare "
+":math:`\\overline{x}` e del numero di punti, :math:`n`. Se si prende un campione di dati diverso, "
+"si ottengono limiti superiore e inferiore diversi."
+
+#: univariate-review/confidence-intervals.rst
+msgid "What does the level of confidence mean?"
+msgstr "Che cosa significa il livello di confidenza?"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The level of confidence describes how often the method succeeds, not the probability that "
+":math:`\\mu` is in one calculated range. If we repeatedly collected sets of :math:`n` samples and "
+"calculated a 95% confidence interval from each set, about 95% of those intervals *would contain* "
+"the true mean, :math:`\\mu`, and about 5% *would not*: on average, 1 interval in 20 misses. Any "
+"one calculated interval, such as 17.1 to 22.9, either contains :math:`\\mu` or does not."
+msgstr ""
+"Il livello di confidenza descrive con quale frequenza il metodo ha successo, non la probabilità "
+"che :math:`\\mu` si trovi in un determinato intervallo calcolato. Se si raccogliessero "
+"ripetutamente insiemi di :math:`n` campioni e da ogni insieme si calcolasse un intervallo di "
+"confidenza del 95%, circa il 95% di quegli intervalli *conterrebbe* la vera media, :math:`\\mu`, e"
+" circa il 5% *non la conterrebbe*: in media, 1 intervallo su 20 la manca. Ogni singolo intervallo "
+"calcolato, come quello da 17,1 a 22,9, contiene :math:`\\mu` oppure non la contiene."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
+" 90%, 95%, 99%."
+msgstr ""
+"Che cosa succede se il livello di confidenza cambia? Calcolare gli intervalli di confidenza della "
+"viscosità per il 90%, il 95% e il 99%."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence"
+msgstr "Confidenza"
+
+#: univariate-review/confidence-intervals.rst
+msgid "17.6"
+msgstr "17,6"
+
+#: univariate-review/confidence-intervals.rst
+msgid "22.4"
+msgstr "22,4"
+
+#: univariate-review/confidence-intervals.rst
+msgid "17.1"
+msgstr "17,1"
+
+#: univariate-review/confidence-intervals.rst
+msgid "22.9"
+msgstr "22,9"
+
+#: univariate-review/confidence-intervals.rst
+msgid "15.7"
+msgstr "15,7"
+
+#: univariate-review/confidence-intervals.rst
+msgid "24.3"
+msgstr "24,3"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As the confidence level is *increased*, our interval widens, indicating that we have a more "
+"reliable region, but it is less precise. With a wider interval we have greater confidence that the"
+" true parameter will be inside that region."
+msgstr ""
+"Quando il livello di confidenza *aumenta*, l'intervallo si allarga, il che indica che si ha una "
+"regione più affidabile, ma meno precisa. Con un intervallo più ampio si ha una maggiore confidenza"
+" che il vero parametro si trovi all'interno di quella regione."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Try it out:"
+msgstr "Per provare:"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if the level of confidence is 100%?"
+msgstr "Che cosa succede se il livello di confidenza è il 100%?"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The confidence interval is then infinite. We are 100% certain this infinite range contains the "
+"population mean, however this is not a useful interval. Test it out in the code above; also try "
+"creating an interval with 99.9% confidence, and then 99.99% confidence."
+msgstr ""
+"L'intervallo di confidenza è allora infinito. Si è certi al 100% che questo intervallo infinito "
+"contenga la media della popolazione, ma non è un intervallo utile. Verificarlo nel codice "
+"precedente; provare anche a creare un intervallo con una confidenza del 99,9% e poi del 99,99%."
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if we increase the value of :math:`n`?"
+msgstr "Che cosa succede se si aumenta il valore di :math:`n`?"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As intuitively expected, as the value of :math:`n` increases, the confidence interval decreases in"
+" width."
+msgstr ""
+"Come ci si aspetta intuitivamente, all'aumentare del valore di :math:`n` l'ampiezza "
+"dell'intervallo di confidenza diminuisce."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Returning to the case above, where at the 95% level we found the confidence interval was "
+":math:`[17.1; 22.9]` for the cube's viscosity. Suppose we could analyze the entire cube and found "
+"the true viscosity to be 23.2, which lies just outside our interval. Is that surprising?"
+msgstr ""
+"Torniamo al caso precedente, in cui al livello del 95% l'intervallo di confidenza per la viscosità"
+" del cubo era :math:`[17.1; 22.9]`. Supponiamo di poter analizzare l'intero cubo e di scoprire che"
+" la vera viscosità è 23,2, cioè appena fuori dall'intervallo. È sorprendente?"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Not particularly. An interval constructed this way fails to bracket the true mean about 5% of the "
+"time, so a true value landing outside a single 95% interval is the kind of infrequent outcome we "
+"expect roughly 1 time in 20. This is also a reminder that the interval is a statement about the "
+"range of plausible values for :math:`\\mu`, not a probability attached to any single value."
+msgstr ""
+"Non particolarmente. Un intervallo costruito in questo modo non racchiude la vera media circa il "
+"5% delle volte, quindi un valore vero che cade fuori da un singolo intervallo del 95% è il tipo di"
+" esito poco frequente che ci si aspetta all'incirca 1 volta su 20. Questo ricorda anche che "
+"l'intervallo è un'affermazione sull'insieme dei valori plausibili per :math:`\\mu`, non una "
+"probabilità associata a un singolo valore."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence interval for the mean from a normal distribution"
+msgstr "Intervallo di confidenza per la media di una distribuzione normale"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The aim here is to formalize the calculation of the confidence interval for the population mean, "
+":math:`\\mu`, given a sample of :math:`n`"
+msgstr ""
+"Lo scopo qui è formalizzare il calcolo dell'intervallo di confidenza per la media della "
+"popolazione, :math:`\\mu`, dato un campione di :math:`n`"
+
+#: univariate-review/confidence-intervals.rst
+msgid "independent points, taken from"
+msgstr "punti indipendenti, provenienti"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the normal distribution."
+msgstr "dalla distribuzione normale."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Be sure to check those two assumptions before going ahead."
+msgstr "Verificare queste due ipotesi prima di procedere."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"There are 2 cases: one where you know the population standard deviation (unlikely), and one where "
+"you do not (the usual case). It is safer to use the confidence interval for the case when you do "
+"not know the standard deviation, as it is a more conservative (i.e. wider) interval."
+msgstr ""
+"Ci sono 2 casi: uno in cui la deviazione standard della popolazione è nota (improbabile) e uno in "
+"cui non lo è (il caso abituale). È più sicuro usare l'intervallo di confidenza per il caso in cui "
+"la deviazione standard non è nota, perché è un intervallo più conservativo (cioè più ampio)."
+
+#: univariate-review/confidence-intervals.rst
+msgid "The detailed derivation for the two cases was covered in earlier sections."
+msgstr "La derivazione dettagliata dei due casi è stata trattata nelle sezioni precedenti."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case A. Variance is known"
+msgstr "Caso A. La varianza è nota"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"When the variance is known, the confidence interval is given by :eq:`CI-mean-variance-known-again`"
+" below, derived from this :math:`z`-deviate:  :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}` back in the :ref:`section on the normal distribution <univariate_eqn_CI-"
+"mean-variance-known>`."
+msgstr ""
+"Quando la varianza è nota, l'intervallo di confidenza è dato da :eq:`CI-mean-variance-known-again`"
+" qui sotto, derivata da questo scarto :math:`z`: :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}`, visto nella :ref:`sezione sulla distribuzione normale "
+"<univariate_eqn_CI-mean-variance-known>`."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_n` are ``norm.ppf(1 - 0.05/2) = 1.96`` when we happen to use the 95% "
+"confidence interval (2.5% in each tail)."
+msgstr ""
+"I valori di :math:`c_n` sono ``norm.ppf(1 - 0.05/2) = 1.96`` quando si usa l'intervallo di "
+"confidenza del 95% (2,5% in ciascuna coda)."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case B. Variance is unknown"
+msgstr "Caso B. La varianza è ignota"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"In the more realistic case when the variance is unknown we use the equation :ref:`derived in the "
+"section on the t-distribution <univariate_eqn_CI-mean-variance-unknown>`, and repeated here below."
+" This is derived from the :math:`z`-deviate: :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`:"
+msgstr ""
+"Nel caso più realistico in cui la varianza è ignota si usa l'equazione :ref:`derivata nella "
+"sezione sulla distribuzione t <univariate_eqn_CI-mean-variance-unknown>` e ripetuta qui sotto. È "
+"derivata dallo scarto :math:`z`: :math:`z = \\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}`:"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=...)`` when we use the 95% confidence "
+"interval (2.5% in each tail). This :math:`z`-deviate is distributed according to the "
+":math:`t`-distribution, since we have additional uncertainty when using the standard deviation "
+"estimate, :math:`s`, instead of the population standard deviation, :math:`\\sigma`."
+msgstr ""
+"I valori di :math:`c_t` sono ``t.ppf(1 - 0.05/2, df=...)`` quando si usa l'intervallo di "
+"confidenza del 95% (2,5% in ciascuna coda). Questo scarto :math:`z` segue la distribuzione "
+":math:`t`, perché c'è un'incertezza aggiuntiva quando si usa la stima della deviazione standard, "
+":math:`s`, al posto della deviazione standard della popolazione, :math:`\\sigma`."
+
+#: univariate-review/confidence-intervals.rst
+msgid "Comparison"
+msgstr "Confronto"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"If we have the fortunate case where our estimated variance, :math:`s^2`, is equal to the "
+"population variance, :math:`\\sigma^2`, then we can compare the 2 intervals in equations :eq:`CI-"
+"mean-variance-known-again` and :eq:`CI-mean-variance-unknown-again`. The only difference would be "
+"the value of the :math:`c_n` from the normal distribution and :math:`c_t` from the "
+":math:`t`-distribution. For typical values used as confidence levels, 90% to 99.9%, values of "
+":math:`c_t > c_n` for any degrees of freedom."
+msgstr ""
+"Nel caso fortunato in cui la varianza stimata, :math:`s^2`, è uguale alla varianza della "
+"popolazione, :math:`\\sigma^2`, si possono confrontare i 2 intervalli delle equazioni :eq:`CI-"
+"mean-variance-known-again` e :eq:`CI-mean-variance-unknown-again`. L'unica differenza sarebbe il "
+"valore di :math:`c_n` dalla distribuzione normale e di :math:`c_t` dalla distribuzione :math:`t`. "
+"Per i valori tipici del livello di confidenza, dal 90% al 99,9%, si ha :math:`c_t > c_n` per "
+"qualsiasi numero di gradi di libertà."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"This implies the confidence limits are wider for the case when the standard deviation is unknown, "
+"leading to more conservative results, reflecting our uncertainty of the standard deviation "
+"parameter, :math:`\\sigma`."
+msgstr ""
+"Ne consegue che i limiti di confidenza sono più ampi quando la deviazione standard è ignota, il "
+"che porta a risultati più conservativi, che riflettono l'incertezza sul parametro della deviazione"
+" standard, :math:`\\sigma`."

@@ -1,0 +1,332 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Relational graphs: scatter plots"
+msgstr "Diagramme für Beziehungen: Streudiagramme"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This is a plot many people are comfortable using. It helps you understand the relationship between"
+" two variables - a :index:`bivariate plot <pair: bivariate plot; visualization>` - as opposed to "
+"the previous charts that are univariate. A :index:`scatter plot <pair: scatter plot; "
+"visualization>` is a collection of points shown inside a box formed by two axes at 90 degrees to "
+"each other. The marker's position is located at the intersection of the values shown on the "
+"horizontal (*x*) axis and vertical (*y*) axis."
+msgstr ""
+"Dieses Diagramm ist vielen Menschen vertraut. Es hilft Ihnen, die Beziehung zwischen zwei "
+"Variablen zu verstehen (ein :index:`bivariates Diagramm <pair: bivariate plot; visualization>`), "
+"im Gegensatz zu den bisherigen Diagrammen, die univariat sind. Ein :index:`Streudiagramm <pair: "
+"scatter plot; visualization>` ist eine Menge von Punkten in einem Rahmen, der von zwei Achsen im "
+"Winkel von 90 Grad gebildet wird. Die Markierung liegt am Schnittpunkt der Werte auf der "
+"waagerechten Achse (*x*) und der senkrechten Achse (*y*)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The unspoken intention of a scatter plot is usually to ask the reader to draw a causal "
+"relationship between the two variables. However, not all scatter plots actually show causal "
+"phenomena, as the figure below tries to convince you:"
+msgstr ""
+"Die unausgesprochene Absicht eines Streudiagramms ist es meist, eine ursächliche Beziehung "
+"zwischen den beiden Variablen nahezulegen. Allerdings zeigen nicht alle Streudiagramme tatsächlich"
+" ursächliche Zusammenhänge, wie die folgende Abbildung deutlich machen soll:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a "
+"temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50"
+" kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413"
+" degrees. The right plot shows the bone mineral density, in grams per square centimetre, against "
+"the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs "
+"to about 0.75 near 800 hairs, with more scatter than in the left plot."
+msgstr ""
+"Zwei Streudiagramme nebeneinander. Das linke Diagramm zeigt den Dampfdruck in kPa über einer "
+"Temperatur in Grad Fahrenheit: Etwa 250 Punkte liegen in einem schmalen Band, das von etwa 50 kPa "
+"bei 425 Grad auf 25 kPa bei 497 Grad fällt, und vier Punkte liegen über 60 kPa zwischen 400 und "
+"413 Grad. Das rechte Diagramm zeigt die Knochenmineraldichte in Gramm pro Quadratzentimeter über "
+"der Anzahl weißer Haare pro Quadratzoll Kopfhaut: 50 Punkte fallen von etwa 1,05 nahe 250 Haaren "
+"auf etwa 0,75 nahe 800 Haaren, mit mehr Streuung als im linken Diagramm."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The left-hand plot shows measurements from a distillation column: the vapour pressure of the "
+"product falls as a temperature in the column rises, because of a real physical mechanism. (The "
+"data set does not state the unit of the vapour pressure; we take it to be kPa.) The right-hand "
+"plot shows (simulated) data of the number of white hairs on a person's scalp against their bone "
+"mineral density. The negative correlation is just as clear, yet neither variable causes the other:"
+" both change with a third variable that is not on the plot, the person's age. Such a hidden third "
+"variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter "
+"plot shows the association between two variables; it cannot, on its own, tell you whether that "
+"association is causal. The most reliable way to establish causality is to deliberately change one "
+"variable, in randomized order, and observe the response, which is the subject of the chapter on "
+":ref:`designed experiments <SECTION-design-analysis-experiments>`."
+msgstr ""
+"Das linke Diagramm zeigt Messungen an einer Destillationskolonne: Der Dampfdruck des Produkts "
+"sinkt, wenn eine Temperatur in der Kolonne steigt, und dahinter steht ein realer physikalischer "
+"Mechanismus. (Der Datensatz nennt die Einheit des Dampfdrucks nicht; wir nehmen an, dass es kPa "
+"ist.) Das rechte Diagramm zeigt (simulierte) Daten zur Anzahl weißer Haare auf der Kopfhaut einer "
+"Person und zu ihrer Knochenmineraldichte. Die negative Korrelation ist genauso deutlich, aber "
+"keine der beiden Variablen verursacht die andere: Beide ändern sich mit einer dritten Variable, "
+"die nicht im Diagramm steht, dem Alter der Person. Eine solche versteckte dritte Variable heißt "
+":index:`verborgene Variable <pair: lurking variable; scatter plot>` (englisch *lurking variable*)."
+" Ein Streudiagramm zeigt den Zusammenhang zwischen zwei Variablen; ob dieser Zusammenhang "
+"ursächlich ist, kann es allein nicht sagen. Der zuverlässigste Weg, Ursächlichkeit nachzuweisen, "
+"ist es, eine Variable absichtlich in zufälliger Reihenfolge zu ändern und die Zielgröße zu "
+"beobachten. Das ist das Thema des Kapitels über :ref:`geplante Versuche <SECTION-design-analysis-"
+"experiments>`."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This source code generates similar, but not identical, figures to those shown here in the text."
+msgstr ""
+"Dieser Quellcode erzeugt ähnliche, aber nicht identische Abbildungen wie die hier im Text "
+"gezeigten."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "When you read a scatter plot, look for:"
+msgstr "Achten Sie beim Lesen eines Streudiagramms auf:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the direction of the association: whether the points rise or fall together;"
+msgstr "die Richtung des Zusammenhangs: ob die Punkte gemeinsam steigen oder fallen;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "its shape and strength: a line or a curve, and how closely the points follow it;"
+msgstr "seine Form und Stärke: eine Gerade oder eine Kurve, und wie eng die Punkte ihr folgen;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the spread of the points: whether it stays the same along the horizontal axis;"
+msgstr "die Streuung der Punkte: ob sie entlang der waagerechten Achse gleich bleibt;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "groups: clusters of points with space between them;"
+msgstr "Gruppen: Cluster von Punkten mit Abstand dazwischen;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "points that lie far from a group or from the trend;"
+msgstr "Punkte, die weit von einer Gruppe oder vom Trend entfernt liegen;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"a third variable, when the colour or the size of a marker shows one: whether it changes along the "
+"trend or from one group to the next."
+msgstr ""
+"eine dritte Variable, wenn die Farbe oder die Größe einer Markierung eine zeigt: ob sie sich "
+"entlang des Trends oder von einer Gruppe zur nächsten ändert."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and"
+" for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>` "
+"for a curve and for a spread that changes."
+msgstr ""
+"Spätere Kapitel bauen darauf auf. In einem :ref:`Score-Diagramm <LVM_interpreting_scores>` sucht "
+"man nach Gruppen und nach Punkten, die weit von ihnen entfernt liegen, und in einem "
+":ref:`Residuendiagramm <LS-investigating-an-existing-linear-model>` nach einer Kurve und nach "
+"einer Streuung, die sich ändert."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Strive for graphical excellence by doing the following:"
+msgstr "Streben Sie nach hervorragenden Grafiken, indem Sie Folgendes tun:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data "
+"have, small or large, so the tick labels are what show the size of the variation (see the "
+":ref:`tips on axes and frames <visualization_axes_and_frames>`)."
+msgstr ""
+"Wählen Sie jede Achse so eng wie möglich. Eine enge Achse füllt das Diagramm mit der Schwankung "
+"der Daten, ob klein oder groß; wie groß die Schwankung ist, zeigen daher die Achsenbeschriftungen "
+"(siehe die :ref:`Tipps zu Achsen und Rahmen <visualization_axes_and_frames>`)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Avoid heavy grid lines."
+msgstr "Vermeiden Sie kräftige Gitterlinien."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Use the least amount of ink."
+msgstr "Verwenden Sie so wenig Druckfarbe wie möglich."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Do not distort the axes."
+msgstr "Verzerren Sie die Achsen nicht."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that "
+"relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a "
+"sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, "
+"despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled "
+"the share was 1.7% to 9.3%."
+msgstr ""
+"Es gibt die unbegründete Befürchtung, dass andere Ihr 2D-Streudiagramm nicht verstehen. "
+":index:`Tufte <single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-"
+"visual-display-of-quantitative-information>`__ (*Visual Display of Quantitative Information*, S. "
+"83) zeigt, dass Grafiken für Beziehungen, etwa Streudiagramme, in einer Stichprobe (1974 bis 1980)"
+" US-amerikanischer, deutscher und britischer Tageszeitungen höchstens 0,5 % der statistischen "
+"Grafiken ausmachten, und in vier der fünf Zeitungen gab es keine einzige. Dabei ist belegt, dass "
+"12-Jährige diese Darstellung verstehen: In den drei untersuchten japanischen Tageszeitungen betrug"
+" der Anteil 1,7 % bis 9,3 %."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"You will see this in industrial settings as well. The next time you go into an industrial control "
+"room (or look carefully at some screens in online videos), try finding any scatter plots. The "
+"audience is not to blame: it is the producers of these charts who assume the audience is incapable"
+" of interpreting them."
+msgstr ""
+"Das werden Sie auch in der Industrie sehen. Wenn Sie das nächste Mal in eine industrielle "
+"Leitwarte kommen (oder sich in Onlinevideos einige Bildschirme genau ansehen), versuchen Sie, dort"
+" Streudiagramme zu finden. Das Publikum trifft keine Schuld: Wer diese Diagramme erstellt, nimmt "
+"an, das Publikum könne sie nicht interpretieren."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Assume that if you can understand the plot, so will your audience, provided the plot tells them "
+"what you already know: the quantity and the unit on each axis, and what each marker stands for "
+"(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`)."
+msgstr ""
+"Gehen Sie davon aus, dass Ihr Publikum das Diagramm versteht, wenn Sie es verstehen, sofern das "
+"Diagramm ihm mitteilt, was Sie bereits wissen: die Größe und die Einheit auf jeder Achse und wofür"
+" jede Markierung steht (siehe die :ref:`Schritte zum Lesen eines Diagramms "
+"<visualization_reading_a_plot>`)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Further improvements can be made to your scatter plots. For example, extend the frames only as far"
+" as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where "
+"appropriate:"
+msgstr ""
+"Ihre Streudiagramme lassen sich weiter verbessern. Ziehen Sie zum Beispiel die Rahmenlinien nur so"
+" weit, wie Ihre Daten reichen, und fügen Sie, wo es passt, eine :index:`Regressionsgerade <pair: "
+"regression line; scatter plot>` hinzu:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The same two scatter plots, of vapour pressure against temperature and of bone mineral density "
+"against the number of white hairs, each with three additions: a straight regression line through "
+"the points, axis lines that extend only over the range of the data, and a box plot of each "
+"variable in the margin, above the plot for the horizontal variable and to the right of the plot "
+"for the vertical variable. The box plots of the left plot mark the points at the lowest "
+"temperatures and at the highest pressures as outliers."
+msgstr ""
+"Dieselben beiden Streudiagramme, Dampfdruck über Temperatur und Knochenmineraldichte über der "
+"Anzahl weißer Haare, jeweils mit drei Ergänzungen: einer Regressionsgeraden durch die Punkte, "
+"Achsenlinien, die nur über die Spannweite der Daten reichen, und einem Boxplot jeder Variable am "
+"Rand, über dem Diagramm für die waagerechte Variable und rechts neben dem Diagramm für die "
+"senkrechte Variable. Die Boxplots des linken Diagramms kennzeichnen die Punkte bei den niedrigsten"
+" Temperaturen und bei den höchsten Drücken als Ausreißer."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "You can add box plots and histograms to the side of the axes to aid interpretation:"
+msgstr ""
+"Neben den Achsen können Sie Boxplots und Histogramme ergänzen, um die Interpretation zu "
+"erleichtern:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on"
+" axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 "
+"mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are "
+"drawn along the top and along the right side of the scatter plot."
+msgstr ""
+"Ein Streudiagramm der Dicke an Position 2 über der Dicke an Position 1, beide in mil auf Achsen "
+"von 1450 bis 1850, mit einem Punkt für jedes Brett. Die Punkte bilden eine dichte Wolke nahe 1680 "
+"mil auf beiden Achsen, und die Wolke steigt nach rechts an. Ein Histogramm und ein Boxplot jeder "
+"Variable sind am oberen und am rechten Rand des Streudiagramms gezeichnet."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; "
+"scatter plot>`, and add a fourth variable with the use of colour. A reader judges the area of a "
+"marker :ref:`less accurately than its position <visualization_ranking_of_judgements>`, so the two "
+"axes carry the variables that are read most accurately:"
+msgstr ""
+"Fügen Sie dem Diagramm eine dritte Variable hinzu, indem Sie die :index:`Größe der Markierungen "
+"<single: marker size; scatter plot>` anpassen, und eine vierte Variable mithilfe von Farbe. Die "
+"Fläche einer Markierung wird :ref:`weniger genau beurteilt als ihre Position "
+"<visualization_ranking_of_judgements>`, daher gehören auf die beiden Achsen die Variablen, die am "
+"genauesten abgelesen werden sollen:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its "
+"children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on"
+" logarithmic axes. The size of a circle shows the population of the country, and its colour shows "
+"the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher "
+"income have fewer children per woman and a higher life expectancy."
+msgstr ""
+"Ein Bildschirmfoto des Diagramms GapMinder World für 2007. Jedes Land ist ein Kreis, dessen Lage "
+"durch die Kinder pro Frau, von 1 bis 7, und das Einkommen pro Person, von 200 bis 40.000 US-"
+"Dollar, bestimmt ist, beide auf logarithmischen Achsen. Die Größe eines Kreises zeigt die "
+"Bevölkerung des Landes, und seine Farbe zeigt die Lebenserwartung bei der Geburt auf einer "
+"Regenbogenskala von 20 bis 80 Jahren. Länder mit höherem Einkommen haben weniger Kinder pro Frau "
+"und eine höhere Lebenserwartung."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`_), shows data until 2007 for:"
+msgstr ""
+"Dieses Beispiel von :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`__) zeigt Daten bis 2007 für:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "income per person (*x*-axis, logarithmic);"
+msgstr "das Einkommen pro Person (*x*-Achse, logarithmisch);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "against fertility, in children per woman (*y*-axis, logarithmic);"
+msgstr "über dem die Fertilität aufgetragen ist, in Kindern pro Frau (*y*-Achse, logarithmisch);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the size of each data point is proportional to the country's population;"
+msgstr "die Größe jedes Datenpunkts ist proportional zur Bevölkerung des Landes;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the marker colour shows life expectancy at birth (years);"
+msgstr "die Farbe der Markierung zeigt die Lebenserwartung bei der Geburt (Jahre);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"and the GapMinder website allows you to \"play\" the graph over time, effectively adding a fifth "
+"dimension to the 2D plot."
+msgstr ""
+"und auf der GapMinder-Website können Sie das Diagramm über die Zeit \"abspielen\", was dem "
+"2D-Diagramm praktisch eine fünfte Dimension hinzufügt."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is"
+" as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how"
+" the numbers along it progress."
+msgstr ""
+"Auf einer logarithmischen Achse stehen gleiche Abstände für gleiche Verhältnisse: Der Schritt von "
+"400 auf 4000 US-Dollar ist so lang wie der Schritt von 4000 auf 40.000 US-Dollar. Prüfen Sie, wie "
+"die Zahlen entlang einer Achse zunehmen, bevor Sie Positionen daran ablesen."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such "
+"as a virtual-reality display, using the third spatial dimension to show another variable from the "
+"data set."
+msgstr ""
+"Auf einer 2D-Fläche werden also 5 Dimensionen gezeigt. Eine 6. Dimension ließe sich mit einer "
+"Technik wie einer Virtual-Reality-Anzeige hinzufügen, bei der die dritte räumliche Dimension eine "
+"weitere Variable aus dem Datensatz zeigt."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Use the hyperlink above to see how countries move towards higher income and lower fertility over "
+"time."
+msgstr ""
+"Über den Link oben können Sie sehen, wie sich Länder im Lauf der Zeit zu höherem Einkommen und "
+"niedrigerer Fertilität bewegen."

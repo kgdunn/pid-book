@@ -1,0 +1,492 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/ewma-charts.rst
+msgid "EWMA charts"
+msgstr "EWMA 管理図"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The two previous charts highlight 2 extremes of monitoring charts. On the one hand, each point on "
+"a Shewhart chart is calculated from the current subgroup alone: the chart has no \"memory\" of "
+"earlier points. On the other hand, a CUSUM chart has an infinite memory, all the way back to the "
+"time the chart was started or reset at :math:`t=0` (see the :ref:`equation in the prior section "
+"<monitoring_eqn_CUSUM-derivation>`). The limits of all three charts in this chapter are derived "
+"for independent observations."
+msgstr ""
+"これまでの二つの管理図は、管理図の 2 つの極端な形を示しています。一方のシューハート管理図では、各点はそのときの群だけから計算され、管理図はそれ以前の点の「記憶」をもちません。もう一方の "
+"CUSUM 管理図は、管理図を開始した時点、またはリセットした時点である :math:`t=0` までさかのぼる、無限の記憶をもちます（\\ :ref:`前の節の式 "
+"<monitoring_eqn_CUSUM-derivation>`\\ を参照）。この章の三つの管理図の限界は、いずれも互いに独立な観測について導かれたものです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"We will see that the EWMA (exponentially weighted moving average) chart (S. W. Roberts, \"`Control"
+" chart tests based on geometric moving averages "
+"<https://doi.org/10.1080/00401706.1959.10489860>`_\", *Technometrics*, **1** (3), 239-250, 1959) "
+"spans these two extremes through a single adjustable weight, :math:`\\lambda`, chosen between 0 "
+"and 1. As :math:`\\lambda \\rightarrow 1`, the EWMA chart behaves more as a Shewhart chart, giving"
+" only weight to the most recent observation. As :math:`\\lambda \\rightarrow 0`, the EWMA gives "
+"nearly equal weight to all past observations, as a CUSUM chart does. Depending on the weight "
+":math:`\\lambda`, the user can pick where between these two extremes to operate. The rest of this "
+"section derives the chart, shows how :math:`\\lambda` sets the weight given to past data, and "
+"gives the control limits."
+msgstr ""
+"EWMA（指数加重移動平均、\\ *exponentially weighted moving average*\\ ）管理図（S. W. Roberts, \"`Control chart "
+"tests based on geometric moving averages <https://doi.org/10.1080/00401706.1959.10489860>`__\", "
+"*Technometrics*, **1** (3), 239-250, 1959）は、0 と 1 の間で選ぶ一つの調整可能な重み :math:`\\lambda` "
+"によって、この二つの極端の間をつなぎます。\\ :math:`\\lambda \\rightarrow 1` とすると、EWMA "
+"管理図はシューハート管理図に近い振る舞いをし、最も新しい観測だけに重みを与えます。\\ :math:`\\lambda \\rightarrow 0` とすると、EWMA は CUSUM "
+"管理図と同じように、過去のすべての観測にほぼ等しい重みを与えます。重み :math:`\\lambda` "
+"によって、この二つの極端の間のどこで使うかを選べます。この節では、以下でこの管理図を導き、過去のデータに与える重みを :math:`\\lambda` "
+"がどのように決めるかを示し、管理限界を示します。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "From the moving average to the EWMA"
+msgstr "移動平均から EWMA へ"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"As a stepping stone to the EWMA chart, consider first the simple :index:`moving average` (MA) "
+"chart. This chart is used just like a Shewhart chart, except the samples that make up each "
+"subgroup are calculated using a moving window of width :math:`n`. The case of :math:`n=5` is shown"
+" below."
+msgstr ""
+"EWMA 管理図に進む前の段階として、まず、単純な\\ :index:`移動平均 <moving average>`\\ "
+"（MA）管理図を考えます。この管理図の使い方はシューハート管理図と同じですが、それぞれの群を構成するサンプルを、幅 :math:`n` の移動する窓を使って選ぶ点が異なります。下に "
+":math:`n=5` の場合を示します。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"A sequence of raw values with overlapping windows of five; each window gives one moving average "
+"and is one sample later than the window before it"
+msgstr "生の値の列と、五つずつの値を含む重なり合った窓。それぞれの窓から一つの移動平均が得られ、窓は一つ前の窓より 1 サンプルだけ後ろにずれている"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The MA chart plots values of :math:`\\overline{x}_t`, calculated from groups of size :math:`n`, "
+"using equal weight for each of the :math:`n` most recent raw data."
+msgstr ""
+"MA 管理図には、大きさ :math:`n` の群から計算した :math:`\\overline{x}_t` の値を描きます。最も新しい :math:`n` "
+"個の生データのそれぞれに、等しい重みを使います。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The EWMA chart is similar to the MA chart, but uses different weights; heavier weights for more "
+"recent observations, tailing off exponentially to very small weights further back in history. "
+"Let's take a look at a derivation."
+msgstr ""
+"EWMA 管理図は MA 管理図に似ていますが、使う重みが異なります。新しい観測ほど重みが大きく、過去にさかのぼるにつれて指数関数的に減り、非常に小さくなります。導出を見てみましょう。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Define the process target as :math:`T` and define :math:`x_t` as a new data measurement arriving "
+"now. We then try to *create an estimate of that incoming value, giving some weight*, "
+":math:`\\lambda`, *to the actual measured value, and the rest of the weight*, :math:`1-\\lambda`, "
+"*to the prior estimate*."
+msgstr ""
+"プロセスの目標値を :math:`T` とし、いま届いた新しい測定データを :math:`x_t` とします。ここで、\\ **実際の測定値に、ある重み** :math:`\\lambda` "
+"**を与え、残りの重み** :math:`1-\\lambda` **を一つ前の推定値に与えて、届いた値の推定値を作る**\\ ことを考えます。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Let us write this estimate as :math:`\\hat{x}_t`, with the :math:`\\wedge` mark above the "
+":math:`x_t` to indicate that it is the EWMA estimate of the level at time :math:`t`: a smoothed "
+"value that blends the latest measurement with the running history. The prior estimate is therefore"
+" written as :math:`\\hat{x}_{t-1}`. As shown below, this same smoothed value also serves as the "
+"one-step-ahead forecast of the next measurement."
+msgstr ""
+"この推定値を :math:`\\hat{x}_t` と書きます。\\ :math:`x_t` の上の :math:`\\wedge` の記号は、これが時点 :math:`t` における水準の "
+"EWMA 推定値であることを示します。つまり、最も新しい測定値と、それまでの履歴とを混ぜ合わせた、平滑化した値です。したがって、一つ前の推定値は :math:`\\hat{x}_{t-1}` "
+"と書きます。以下で示すように、この同じ平滑化した値は、次の測定値に対する一つ先の予測としても使えます。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"So putting into equation form that \"an estimate of that incoming value, is given by some weight, "
+":math:`\\lambda` and the rest of the weight, :math:`1-\\lambda`, to the prior estimate\":"
+msgstr ""
+"そこで、「届いた値の推定値は、その値にある重み :math:`\\lambda` を与え、残りの重み :math:`1-\\lambda` "
+"を一つ前の推定値に与えたものである」ということを式の形で表すと、次のようになります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"To start the EWMA sequence we define the value for :math:`\\hat{x}_0 = T` and :math:`\\hat{x}_1 = "
+"\\lambda x_1 + T \\left(1-\\lambda \\right)`. A worked example is given further on in this "
+"section."
+msgstr ""
+"EWMA の系列を始めるために、\\ :math:`\\hat{x}_0 = T`\\ 、\\ :math:`\\hat{x}_1 = \\lambda x_1 + T "
+"\\left(1-\\lambda \\right)` と値を定義します。計算例は、この節の後のほうに示します。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The first line in the equation group above shows that the estimate at time :math:`t` is a weighted"
+" sum of two components: the current measured value, :math:`x_t`, and secondly the prior estimate, "
+":math:`\\hat{x}_{t-1}`, with the weights summing up to 1. Because :math:`\\hat{x}_t` also serves "
+"as the forecast of the next measurement, this gives a way to experimentally find a suitable "
+":math:`\\lambda` value from historical data: adjust it up and down until the differences between "
+":math:`\\hat{x}_{t}` and the actual measured values of :math:`x_{t+1}` are small."
+msgstr ""
+"上の式のまとまりの最初の行は、時点 :math:`t` での推定値が二つの部分の重み付き和であることを示しています。一つは現在の測定値 :math:`x_t`\\ 、もう一つは一つ前の推定値 "
+":math:`\\hat{x}_{t-1}` で、重みの合計は 1 です。\\ :math:`\\hat{x}_t` は次の測定値の予測としても使えるので、過去のデータから適切な "
+":math:`\\lambda` の値を実験的に見つけることができます。すなわち、\\ :math:`\\hat{x}_{t}` と実際の測定値 :math:`x_{t+1}` "
+"との差が小さくなるまで、値を上下に調整します。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"To see why :math:`\\hat{x}_{t}` represents historical data, you can recursively substitute and "
+"show that:"
+msgstr ":math:`\\hat{x}_{t}` が過去のデータを表している理由は、再帰的に代入して次の式を示せば分かります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"which emphasizes that the estimate is a weighted sum of the raw measurements and the starting "
+"value :math:`\\hat{x}_0 = T`, with weights declining in time."
+msgstr "この式は、推定値が、生の測定値と開始値 :math:`\\hat{x}_0 = T` との重み付き和であり、過去にさかのぼるほど重みが小さくなることをはっきり示しています。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"As a small example, take :math:`\\lambda=0.5` and :math:`t=7`. The weight on each of the seven "
+"measurements :math:`x_1` to :math:`x_7` is :math:`w_i = \\lambda(1-\\lambda)^{t-i} = 0.5 \\times "
+"0.5^{\\,7-i}`, so each weight is half the next more recent one:"
+msgstr ""
+"小さな例として、\\ :math:`\\lambda=0.5`\\ 、\\ :math:`t=7` とします。\\ :math:`x_1` から :math:`x_7` "
+"までの七つの測定値のそれぞれの重みは :math:`w_i = \\lambda(1-\\lambda)^{t-i} = 0.5 \\times 0.5^{\\,7-i}` "
+"なので、どの重みも、一つ新しい測定値の重みの半分になります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"These seven weights sum to 0.9922; the remaining 0.0078 is the weight :math:`(1-\\lambda)^{t} = "
+"0.5^{7}` carried by the starting value :math:`\\hat{x}_0 = T`, so the weights total 1."
+msgstr ""
+"この七つの重みの合計は 0.9922 です。残りの 0.0078 は、開始値 :math:`\\hat{x}_0 = T` がもつ重み :math:`(1-\\lambda)^{t} = "
+"0.5^{7}` なので、重みの合計は 1 になります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The code here shows one way of calculating the EWMA values for a vector of data. Once you have "
+"defined the function, use it as ``ewma(x, lam=..., target=...)``. It is reused below, both to "
+"generate the comparison figures and in the worked example at the end of this section."
+msgstr ""
+"ここに示すコードは、データのベクトルに対して EWMA の値を計算する方法の一つです。関数を定義したら、\\ ``ewma(x, lam=..., target=...)`` "
+"のように使います。この関数は以下でも、比較のための図を作るときと、この節の最後の計算例で再び使います。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "The EWMA weights"
+msgstr "EWMA の重み"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The next figure compares the weights each chart gives to past observations, for the four charts "
+"studied so far. There are 12 data points used in the example, so the CUSUM 'weight' is drawn as "
+"one twelfth, or :math:`\\approx 0.0833`, spread equally over all points. The CUSUM itself is a sum"
+" in which every deviation has a weight of 1; the weights are scaled here to add up to 1, so the "
+"four charts can be compared. The EWMA weights (here with :math:`\\lambda=0.4`) decay "
+"geometrically, while the Shewhart chart places all its weight on the single most recent point. The"
+" figure makes concrete the trade-off previewed at the start of this section: :math:`\\lambda` "
+"slides the EWMA between the Shewhart and CUSUM extremes."
+msgstr ""
+"次の図は、これまでに学んだ四つの管理図について、それぞれが過去の観測に与える重みを比較したものです。この例ではデータ点を 12 個使っているので、CUSUM の「重み」は十二分の一、すなわち "
+":math:`\\approx 0.0833` とし、すべての点に等しく割り当てて描いています。CUSUM そのものは、すべての偏差の重みが 1 "
+"である和です。ここでは、四つの管理図を比較できるように、合計が 1 になるように重みをスケーリングしてあります。EWMA の重み（ここでは :math:`\\lambda=0.4`\\ "
+"）は幾何級数的に減衰し、シューハート管理図はすべての重みを最も新しい一つの点に置きます。この図は、この節の初めに触れたトレードオフを具体的に示しています。\\ :math:`\\lambda` "
+"によって、EWMA はシューハートと CUSUM という二つの極端の間を移動します。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Four panels that show the weight each monitoring chart gives to the most recent observation, at "
+"lag 0, and to the eleven observations before it. Shewhart: a weight of 1 at lag 0 and of zero at "
+"every other lag. Moving average with n = 5: a weight of 0.2 at lags 0 to 4. EWMA with lambda = "
+"0.4: a weight of 0.4 at lag 0 that decays to almost zero by lag 8. CUSUM: the same weight, 0.0833,"
+" at all twelve lags."
+msgstr ""
+"四つの図。それぞれの管理図が、最も新しい観測（ラグ 0）と、その前の十一個の観測に与える重みを示す。シューハート：ラグ 0 の重みが 1 で、ほかのすべてのラグではゼロ。n = 5 "
+"の移動平均：ラグ 0 から 4 までの重みが 0.2。lambda = 0.4 の EWMA：ラグ 0 の重みが 0.4 で、ラグ 8 "
+"までにほぼゼロに減衰する。CUSUM：十二個のラグすべてで同じ重み 0.0833。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Control limits for the EWMA chart"
+msgstr "EWMA 管理図の管理限界"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The upper and lower control limits for the EWMA plot are plotted in the same way as the Shewhart "
+"limits, but calculated differently:"
+msgstr "EWMA のプロットの上方管理限界と下方管理限界は、シューハート管理図の限界と同じように描きますが、計算方法は異なります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"where :math:`T` is the target at which the recursion was started (the phase 1 grand mean, |xdb|, "
+"when no other target is set) and :math:`\\sigma_{\\overline{X}}` is the standard deviation of the "
+"value plotted on the Shewhart chart: :math:`\\sigma/\\sqrt{n}` for subgroups of size :math:`n`, "
+"and for individual observations (subgroup size 1, as in the example below) simply the process "
+"standard deviation :math:`\\sigma`. The multiplier :math:`L` is usually a value of 3, similar to "
+"the 3 standard deviations used in a Shewhart chart, but can of course be set to any level that "
+"balances the type I (false alarms) and type II errors (not detecting a deviation which is present "
+"already). We write :math:`L` rather than :math:`K` to avoid a clash with the CUSUM reference value"
+" :math:`K` of the :ref:`previous section <monitoring_CUSUM_charts>`."
+msgstr ""
+"ここで :math:`T` は、再帰計算を開始したときの目標値です（ほかの目標値を設定していない場合は、フェーズ 1 の総平均 |xdb|\\ ）。\\ "
+":math:`\\sigma_{\\overline{X}}` は、シューハート管理図に描かれる値の標準偏差です。大きさ :math:`n` の群では "
+":math:`\\sigma/\\sqrt{n}`\\ 、個々の観測（下の例のように群の大きさが 1 の場合）では、単にプロセスの標準偏差 :math:`\\sigma` です。倍率 "
+":math:`L` は普通 3 で、シューハート管理図で使う 3 標準偏差と同様ですが、もちろん、タイプ I の誤り（誤報）とタイプ II "
+"の誤り（すでに存在するずれを検出しないこと）の釣り合いがとれるような、任意の値に設定できます。\\ :math:`K` ではなく :math:`L` と書くのは、\\ :ref:`前の節 "
+"<monitoring_CUSUM_charts>`\\ の CUSUM の参照値 :math:`K` との混同を避けるためです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The limits in equation :eq:`ewma-limits` are the steady-state limits. For the first few points the"
+" exact standard deviation of :math:`\\hat{x}_t` is smaller, by the factor "
+":math:`\\sqrt{1-(1-\\lambda)^{2t}}`, so many software packages draw limits that start narrower and"
+" widen to the steady-state value: within a few samples for a large :math:`\\lambda`, and over "
+"about 20 samples for :math:`\\lambda = 0.1`."
+msgstr ""
+"式 :eq:`ewma-limits` の限界は、定常状態での限界です。最初のいくつかの点では、\\ :math:`\\hat{x}_t` の正確な標準偏差は、係数 "
+":math:`\\sqrt{1-(1-\\lambda)^{2t}}` "
+"の分だけ小さくなります。そのため、多くのソフトウェアパッケージは、初めは狭く、定常状態の値まで広がっていく限界を描きます。\\ :math:`\\lambda` "
+"が大きいときは数サンプルのうちに、\\ :math:`\\lambda = 0.1` のときは約 20 サンプルかけて広がります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The next plot shows visually what happens as the weight of :math:`\\lambda` is changed. In this "
+"example a shift of :math:`\\Delta = 1\\sigma = 3` units occurs abruptly at :math:`t=150`. This is "
+"of course not known in practice, but the purpose here is to illustrate the effects of choosing "
+":math:`\\lambda`. Prior to that change the process mean is :math:`\\mu=20` and the raw data has "
+":math:`\\sigma = 3`."
+msgstr ""
+"次のプロットは、重み :math:`\\lambda` を変えると何が起こるかを視覚的に示しています。この例では、\\ :math:`t=150` で :math:`\\Delta = "
+"1\\sigma = 3` 単位のずれが急に生じます。もちろん、実際にはこのことは分かりませんが、ここでの目的は、\\ :math:`\\lambda` "
+"の選び方の影響を示すことです。この変化の前のプロセスの平均は :math:`\\mu=20` で、生データは :math:`\\sigma = 3` です。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The first chart is the raw data and also a Shewhart chart with subgroup size of 1; the control "
+"limits are at :math:`\\pm 3` times the standard deviation, so at 11.0 and 29.0 units. This control"
+" chart barely picks up the shift, as was explained in a :ref:`prior section "
+"<monitoring_shewart_chart_slugishness>`."
+msgstr ""
+"最初の図は生データであり、同時に、群の大きさが 1 のシューハート管理図でもあります。管理限界は標準偏差の :math:`\\pm 3` 倍のところ、すなわち 11.0 単位と 29.0 "
+"単位にあります。\\ :ref:`前の節 <monitoring_shewart_chart_slugishness>`\\ で説明したように、この管理図はずれをほとんど検出しません。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The second, third and fourth charts are EWMA charts with different values of :math:`\\lambda`; the"
+" line is the value on the left-hand side of equation :eq:`ewma-derivation-2`, in other words it is"
+" :math:`\\hat{x}_{t}`, the EWMA value at time :math:`t`. We see that as :math:`\\lambda` "
+"decreases, the charts are smoother, since the averaging effect is greater: more and more weight is"
+" given to the history, :math:`\\hat{x}_{t}`, and less weight to the current data point, "
+":math:`x_t`. The control limits also become narrower as :math:`\\lambda` decreases: the half-width"
+" in equation :eq:`ewma-limits` above is proportional to :math:`\\sqrt{\\lambda/(2-\\lambda)}`, "
+"which shrinks as :math:`\\lambda \\rightarrow 0`."
+msgstr ""
+"二番目、三番目、四番目の図は、\\ :math:`\\lambda` の値が異なる EWMA 管理図です。線は式 :eq:`ewma-derivation-2` の左辺の値、すなわち、時点 "
+":math:`t` における EWMA の値 :math:`\\hat{x}_{t}` です。\\ :math:`\\lambda` "
+"が小さくなるほど、平均する効果が大きくなるので、線は滑らかになります。つまり、履歴 :math:`\\hat{x}_{t}` に与える重みが次第に大きくなり、現在のデータ点 :math:`x_t`"
+" に与える重みが小さくなります。\\ :math:`\\lambda` が小さくなると、管理限界も狭くなります。上の式 :eq:`ewma-limits` の限界の幅の半分は "
+":math:`\\sqrt{\\lambda/(2-\\lambda)}` に比例し、\\ :math:`\\lambda \\rightarrow 0` のとき縮まっていくからです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The final chart of the sequence of 5 charts is a CUSUM chart, which is :ref:`well suited "
+"<monitoring_CUSUM_charts>` to picking up a small, sustained shift in the level such as this one."
+msgstr ""
+"5 つの図の最後は CUSUM 管理図です。この管理図は、この例のような、水準の小さく持続的なずれを検出するのに\\ :ref:`適しています "
+"<monitoring_CUSUM_charts>`\\ 。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Five time-series plots of the same 200 time steps, one below the other, each with a dashed "
+"vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; "
+"limits at 3 sigma), varies around 20 between limits at about 11 and 29; after step 150 the values "
+"lie higher, and one point crosses the upper limit near step 190. The next three are EWMA charts "
+"with lambda = 0.8, 0.4 and 0.1: the smaller lambda is, the smoother the line and the closer "
+"together the limits. With lambda = 0.8 one point crosses the upper limit, near step 190. With "
+"lambda = 0.4 the line crosses the upper limit several times after step 150. With lambda = 0.1 the "
+"line crosses the upper limit shortly after step 150 and lies above it for most of the remaining "
+"steps. The last plot, titled CUSUM, has no limits: the line drifts down to about -50, then rises "
+"steadily from about step 140 to about 130 at step 200."
+msgstr ""
+"同じ 200 の時間ステップを示す五つの時系列プロットを、上下に並べたもの。どれもステップ 150 に縦の破線がある。最初のプロットの表題は Raw data (and also a "
+"Shewhart monitoring chart; limits at 3 sigma)（生データ。シューハート管理図でもあり、限界は 3 シグマ）で、約 11 と 29 の限界の間で 20 "
+"の前後を変動している。ステップ 150 の後は値が高くなり、ステップ 190 の近くで一つの点が上方の限界を超える。次の三つは lambda = 0.8、0.4、0.1 の EWMA "
+"管理図で、lambda が小さいほど線は滑らかになり、限界の間隔は狭くなる。lambda = 0.8 では、ステップ 190 の近くで一つの点が上方の限界を超える。lambda = 0.4 "
+"では、ステップ 150 の後、線が上方の限界を何度か超える。lambda = 0.1 では、線はステップ 150 "
+"の少し後に上方の限界を超え、残りのステップのほとんどで限界より上にある。最後のプロットの表題は CUSUM で、限界はない。線は約 -50 までゆっくり下がり、その後、およそステップ 140 "
+"から一定の調子で上がって、ステップ 200 で約 130 になる。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"An interesting implementation can be to show both the Shewhart and EWMA plot on the same chart, "
+"with both sets of limits. The EWMA value plotted, :math:`\\hat{x}_t`, also serves as the one-step "
+"ahead prediction of the next :math:`x`-value, which can be informative for slow-moving processes."
+msgstr ""
+"興味深い使い方として、シューハート管理図と EWMA のプロットを、両方の限界とともに同じ図に示すことができます。描かれる EWMA の値 :math:`\\hat{x}_t` は、次の "
+":math:`x` の値に対する一つ先の予測でもあるので、ゆっくり変化するプロセスでは有用な情報になります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Autocorrelated data"
+msgstr "自己相関のあるデータ"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"When each value is strongly related to the value before it, the usual limits are too narrow: the "
+"chart alarms often on a process that has not changed. A slow process that is sampled at a high "
+"rate gives such data."
+msgstr ""
+"それぞれの値がその前の値と強く関係しているとき、通常の限界では狭すぎます。プロセスが変化していなくても、管理図が頻繁に警報を出します。変化の遅いプロセスから高い頻度でサンプルを取ると、このようなデータになります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The code below simulates this, because in a simulation the process is known to be unchanged, so "
+"that every alarm is a false one. Each deviation from the mean is a fraction, :math:`\\phi`, of the"
+" deviation before it, plus a random shock, :math:`a_t`:"
+msgstr ""
+"下のコードは、この状況をシミュレーションします。シミュレーションでは、プロセスが変化していないことが分かっているので、どの警報も誤報だと言えるからです。平均からのそれぞれの偏差は、一つ前の偏差に割合"
+" :math:`\\phi` を掛けたものに、ランダムなショック :math:`a_t` を加えたものです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"With :math:`\\phi = 0` the values are independent. Every series has the same mean, :math:`\\mu = "
+"20`, and the same standard deviation, :math:`\\sigma = 3`, as the example in the previous section."
+msgstr ""
+":math:`\\phi = 0` のとき、値は互いに独立です。どの系列も、平均は :math:`\\mu = 20`\\ 、標準偏差は :math:`\\sigma = 3` "
+"で、前の項の例と同じです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"With independent data the charts alarm rarely, at close to the expected 3 points in 1000. With "
+":math:`\\phi = 0.9` more than half of the subgroup means lie outside their limits, and a larger "
+"subgroup does not help. The values inside a subgroup resemble each other, so their standard "
+"deviation understates :math:`\\sigma`, and averaging them does not remove the slow movement that "
+"they share."
+msgstr ""
+"独立なデータでは、管理図が警報を出すことはまれで、期待される 1000 点中 3 点に近い頻度です。\\ :math:`\\phi = 0.9` "
+"では、群の平均の半分以上が限界の外に出て、群を大きくしても改善しません。一つの群の中の値は互いに似ているので、その標準偏差は :math:`\\sigma` "
+"を過小に見積もります。また、それらの値を平均しても、共通にもっているゆっくりした動きは取り除けません。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The EWMA chart, with its usual limits, does not solve the problem either, even though the limits "
+"here use the correct :math:`\\sigma`. Equation :eq:`ewma-limits` assumes that averaging cancels "
+"the variation from sample to sample, and a slow movement does not cancel. For these data the "
+"standard deviation of :math:`\\hat{x}_t` is larger than the equation assumes, by a factor of"
+msgstr ""
+"通常の限界を使った EWMA 管理図でも、この問題は解決しません。ここでの限界には正しい :math:`\\sigma` を使っているにもかかわらず、そうなります。式 :eq:`ewma-"
+"limits` は、平均することでサンプル間の変動が打ち消し合うと仮定していますが、ゆっくりした動きは打ち消されません。このデータでは、\\ :math:`\\hat{x}_t` "
+"の標準偏差は式が仮定する値より大きく、その倍率は次のとおりです。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"which is 3.1 when :math:`\\phi = 0.9` and :math:`\\lambda = 0.1`: limits drawn at three standard "
+"deviations are then at about one."
+msgstr ""
+":math:`\\phi = 0.9`\\ 、\\ :math:`\\lambda = 0.1` のとき、この倍率は 3.1 "
+"です。このとき、三標準偏差の位置に引いた限界は、実際には約一標準偏差の位置にあることになります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Three remedies follow, and each has a cost:"
+msgstr "対策は次の三つで、それぞれに代償があります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"**Wider limits.** Calculate the limits from the spread of the plotted values themselves, over a "
+"period of stable operation, and not from the spread inside the subgroups. The :ref:`flotation cell"
+" example <APPS_multivariate_monitoring_univariate>` does this. The false alarms return to the "
+"expected rate, but the wider limits take longer to detect a change."
+msgstr ""
+"**限界を広げる。** 限界を、群の中の広がりからではなく、安定した運転の期間に描かれた値そのものの広がりから計算します。\\ :ref:`浮選セルの例 "
+"<APPS_multivariate_monitoring_univariate>`\\ "
+"では、この方法を使っています。誤報は期待される頻度に戻りますが、限界が広くなるので、変化を検出するまでの時間が長くなります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"**Fewer samples.** Use only every :math:`k^\\text{th}` value, with :math:`k` large enough that the"
+" values are nearly unrelated. The correlation between values that are :math:`k` samples apart is "
+":math:`\\phi^k`, so for :math:`\\phi = 0.9` it falls below 0.1 only at :math:`k = 22`. A change "
+"can then go unseen for that many samples."
+msgstr ""
+"**サンプルを減らす。** :math:`k^\\text{th}` 番目ごとの値だけを使います。ここで :math:`k` は、値が互いにほぼ無関係になるくらい大きくします。\\ "
+":math:`k` サンプル離れた値どうしの相関は :math:`\\phi^k` なので、\\ :math:`\\phi = 0.9` では、\\ :math:`k = 22` になって初めて "
+"0.1 を下回ります。そのため、それだけの数のサンプルの間、変化に気づかない可能性があります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"**Monitor the prediction errors.** The EWMA value :math:`\\hat{x}_{t-1}` is a forecast of "
+":math:`x_t`, so plot the error, :math:`x_t - \\hat{x}_{t-1}`, with limits at three times the "
+"standard deviation of the errors. Use the :math:`\\lambda` that gives the smallest errors. The "
+"errors are nearly unrelated to each other, even though the data are not. The cost is that the "
+"forecast catches up with a change: after a step of size :math:`\\Delta` the errors shift by "
+":math:`\\Delta`, then by :math:`\\Delta(1-\\lambda)`, then by :math:`\\Delta(1-\\lambda)^2`. The "
+"signal lasts for only a few samples, so investigate even a single point outside the limits. "
+"`Montgomery and Mastrangelo (1991) <https://doi.org/10.1080/00224065.1991.11979321>`_ describe "
+"this chart."
+msgstr ""
+"**予測誤差を監視する。** EWMA の値 :math:`\\hat{x}_{t-1}` は :math:`x_t` の予測なので、誤差 :math:`x_t - \\hat{x}_{t-1}`"
+" を描き、誤差の標準偏差の三倍のところに限界を引きます。\\ :math:`\\lambda` "
+"には、誤差が最も小さくなる値を使います。データどうしには関係があっても、誤差どうしはほぼ無関係になります。代償は、予測が変化に追いついてしまうことです。大きさ :math:`\\Delta` "
+"のステップ状の変化の後、誤差は :math:`\\Delta`\\ 、次に :math:`\\Delta(1-\\lambda)`\\ 、その次に "
+":math:`\\Delta(1-\\lambda)^2` だけずれます。信号は数サンプルしか続かないので、限界の外に出た点が一つだけでも調査してください。この管理図は `Montgomery "
+"and Mastrangelo (1991) <https://doi.org/10.1080/00224065.1991.11979321>`__ で説明されています。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Three monitoring charts of the same 300 samples, one below the other, each with a shaded band "
+"between its two limits and with the points outside the limits in orange. Top, the means of "
+"subgroups of 5: about half of the 60 points lie outside the limits, almost all of them below. "
+"Middle, the EWMA with lambda = 0.1: a smooth line that wanders between 16 and 21, and lies below "
+"the lower limit from about sample 140 to 165 and from about sample 225 to 295. Bottom, the "
+"prediction errors of the EWMA with lambda = 0.9: the points scatter around zero without a pattern,"
+" between limits at -4 and 4, and one point lies outside."
+msgstr ""
+"同じ 300 個のサンプルの三つの管理図を、上下に並べたもの。どれも、二つの限界の間が帯状に塗られ、限界の外の点はオレンジ色で示されている。上は、5 個ずつの群の平均。60 "
+"個の点の約半分が限界の外にあり、そのほとんどは下側にある。中央は lambda = 0.1 の EWMA。滑らかな線が 16 と 21 の間をゆっくり動き、およそサンプル 140 から 165 "
+"までと、およそサンプル 225 から 295 まで、下方の限界より下にある。下は lambda = 0.9 の EWMA の予測誤差。点はゼロの周りに規則性なく散らばり、限界は -4 と 4 "
+"で、一つの点が外に出ている。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"One process that does not change, with :math:`\\phi = 0.9`, on three charts. The first two show "
+"what looks like a shift to a lower level after sample 220. The prediction errors do not."
+msgstr ""
+"変化していない一つのプロセス（\\ :math:`\\phi = 0.9`\\ ）を三つの管理図に示したもの。最初の二つでは、サンプル 220 "
+"の後に、低い水準へずれたように見える。予測誤差にはそのような変化は見られない。"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"The :ref:`gas furnace question <monitoring_gas_furnace_question>` in the exercises has the same "
+"problem in measured data."
+msgstr "練習問題にある\\ :ref:`ガス炉の問題 <monitoring_gas_furnace_question>`\\ では、測定したデータに同じ問題があります。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Worked example"
+msgstr "計算例"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
+"Here is a worked example, starting with the assumption the process is at the target value of "
+":math:`T = 200` units, and :math:`\\lambda=0.3`. We intentionally show what happens if the new "
+"value stays fixed at 190: you see the value plotted gets only a weight of 0.3, while the 0.7 "
+"weight is for the prior historical value. Slowly the value plotted catches up, but there is always"
+" a lag. The value plotted on the chart is from the first equation in the set of :eq:`ewma-"
+"derivation-2`, namely :math:`\\hat{x}_t = \\lambda x_t + (1-\\lambda)\\hat{x}_{t-1}`."
+msgstr ""
+"ここで計算例を示します。初めに、プロセスが目標値 :math:`T = 200` 単位にあり、\\ :math:`\\lambda=0.3` であると仮定します。新しい値が 190 "
+"のまま変わらない場合に何が起こるかを、意図的に示しています。描かれる値では、新しい値には 0.3 の重みしか与えられず、0.7 "
+"の重みは一つ前の過去の値に与えられることが分かります。描かれる値はゆっくりと追いついていきますが、常に遅れがあります。管理図に描かれる値は、式のまとまり :eq:`ewma-"
+"derivation-2` の最初の式、すなわち :math:`\\hat{x}_t = \\lambda x_t + (1-\\lambda)\\hat{x}_{t-1}` から得られます。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Sample number"
+msgstr "サンプル番号"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Raw data :math:`x_t`"
+msgstr "生データ :math:`x_t`"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Value plotted on chart: :math:`\\hat{x}_t`"
+msgstr "管理図に描く値：\\ :math:`\\hat{x}_t`"

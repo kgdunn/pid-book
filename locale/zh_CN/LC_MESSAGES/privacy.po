@@ -1,0 +1,118 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: privacy.rst
+msgid "Privacy"
+msgstr "隐私"
+
+#: privacy.rst
+msgid ""
+"This site collects the bare minimum needed to know which sections are read and which searches are "
+"useful — no more."
+msgstr "本网站只收集最少的必要数据，用来了解哪些章节有人阅读、哪些搜索有用，仅此而已。"
+
+#: privacy.rst
+msgid "What is collected"
+msgstr "收集哪些数据"
+
+#: privacy.rst
+msgid ""
+"**Aggregate pageviews** via `GoatCounter <https://www.goatcounter.com>`_, loaded as a small "
+"cookieless script on every HTML page. No cookies are set, no IP address is stored, no third-party "
+"trackers are loaded, and no cross-site identifiers exist."
+msgstr ""
+"通过 `GoatCounter <https://www.goatcounter.com>`__ 收集\\ **汇总的页面浏览量**\\ ，它是每个 HTML 页面上加载的一段不使用 cookie"
+" 的小脚本。不设置 cookie，不存储 IP 地址，不加载第三方跟踪程序，也不存在跨网站的标识符。"
+
+#: privacy.rst
+msgid ""
+"**In-book search queries** — what you type into the sidebar search box — are sent the same way. "
+"Queries are debounced, queries longer than 80 characters are dropped, and anything that looks like"
+" an email address is dropped client-side before sending."
+msgstr ""
+"**书内搜索词**\\ ，即您在侧边栏搜索框中输入的内容，也以同样的方式发送。停止输入片刻之后才会发送搜索词；超过 80 "
+"个字符的搜索词会被丢弃；任何看起来像电子邮件地址的内容，在发送之前就会在您的浏览器中被丢弃。"
+
+#: privacy.rst
+msgid ""
+"**Server access logs**, processed locally with `GoAccess <https://goaccess.io>`_. IPs are "
+"anonymised in the published reports, and the per-page counts are daily unique-IP totals from which"
+" the IPs are discarded after aggregation. The raw logs themselves are rotated by the webserver and"
+" retained for up to 5 years, so that the readership history survives; they are never published, "
+"and nothing derived from them identifies a reader."
+msgstr ""
+"**服务器访问日志**\\ ，在本地用 `GoAccess <https://goaccess.io>`__ 处理。在公布的报告中，IP 地址经过匿名化处理；每个页面的计数是每天的独立 IP "
+"总数，汇总之后 IP 地址即被丢弃。原始日志本身由网络服务器轮换，最多保留 5 年，以便保存阅读量的历史记录；它们从不公布，由它们得出的任何内容也不会识别出读者的身份。"
+
+#: privacy.rst
+msgid ""
+"The resulting aggregates (top pages, the 180-day per-page sparklines you see in the sidebar, "
+"search queries, and an overview report) are **public** at `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`_, in keeping with the open spirit of this CC BY-SA 4.0 book. The "
+"same numbers are also surfaced inside the book itself on the :ref:`stats` page, and as the 180-day"
+" reader count next to the sparkline in the sidebar of every page. Every figure covers complete "
+"days only, so the most recent day shown is yesterday."
+msgstr ""
+"由此得到的汇总数据（访问最多的页面、您在侧边栏中看到的每个页面 180 天的迷你图（\\ *sparkline*\\ ）、搜索词，以及一份概览报告）\\ **公开**\\ 发布在 "
+"`learnche.org/_stats/ <https://learnche.org/_stats/>`__\\ ，这符合本书采用 CC BY-SA 4.0 "
+"许可协议的开放精神。同样的数字也显示在本书的 :ref:`stats` 页面上，并以 180 "
+"天读者数的形式显示在每个页面侧边栏中迷你图的旁边。所有数字都只涵盖完整的日期，因此所显示的最近日期是昨天。"
+
+#: privacy.rst
+msgid "Kept in your browser"
+msgstr "保存在您的浏览器中的内容"
+
+#: privacy.rst
+msgid ""
+"One preference is stored in your browser's ``localStorage``, under the key ``pid:code-blocks:v1``."
+" It records whether you asked for the code blocks on a page to be shown or hidden, so that the "
+"choice carries to the next page you read. The value is the single word ``expanded`` or "
+"``collapsed``, it is never sent anywhere, and clearing your browser's site data removes it. "
+"Nothing else is stored on your device: no cookies, and no other keys."
+msgstr ""
+"有一项偏好设置存储在您的浏览器的 ``localStorage`` 中，键名为 ``pid:code-blocks:v1``\\ "
+"。它记录您要求显示还是隐藏页面上的代码块，使这一选择在您阅读下一个页面时仍然有效。它的值是一个单词，即 ``expanded``\\ （展开）或 ``collapsed``\\ "
+"（折叠）；它从不发送到任何地方，清除浏览器的网站数据就会将其删除。您的设备上不存储任何其他内容：没有 cookie，也没有其他键。"
+
+#: privacy.rst
+msgid "Running the examples in your browser"
+msgstr "在您的浏览器中运行示例"
+
+#: privacy.rst
+msgid ""
+"Some pages have a **Run in browser** button under their Python examples. Nothing is loaded until "
+"you click it. The first click downloads Python and the packages the example imports, compiled for "
+"the browser by `Pyodide <https://pyodide.org>`_, from the public CDN ``cdn.jsdelivr.net``; a plot "
+"also loads Plotly from there. Your browser then asks that CDN, and ``pypi.org`` for a few "
+"packages, for those files, and ``openmv.net`` for any data set the example reads, so those "
+"services see the request as they would for any file they serve. The code runs inside your browser "
+"tab: no code, data or output is sent anywhere, and the downloaded files stay only in your "
+"browser's ordinary cache."
+msgstr ""
+"有些页面的 Python 示例下方有一个 **在浏览器中运行** 按钮。在您点击它之前，不会加载任何内容。第一次点击时，会从公共 CDN ``cdn.jsdelivr.net`` 下载 "
+"Python 和示例所导入的软件包，它们由 `Pyodide <https://pyodide.org>`__ 编译为可在浏览器中运行的形式；绘图时还会从那里加载 Plotly。您的浏览器向该 "
+"CDN 请求这些文件，少数软件包则向 ``pypi.org`` 请求，并向 ``openmv.net`` "
+"请求示例所读取的数据集；因此，这些服务会看到该请求，与它们提供任何其他文件时一样。代码在您的浏览器标签页中运行：代码、数据或输出都不会发送到任何地方，下载的文件只保留在浏览器的普通缓存中。"
+
+#: privacy.rst
+msgid "Opt out"
+msgstr "选择退出"
+
+#: privacy.rst
+msgid ""
+"The pixel honours your browser's *Do Not Track* setting: enable DNT and no event of any kind is "
+"sent. Self-hosted copies of this book do not phone home — the script short-circuits on "
+"``localhost``, ``127.0.0.1``, and ``file://`` URLs."
+msgstr ""
+"统计脚本遵循浏览器的 *Do Not Track*\\ （请勿跟踪，DNT）设置：启用 DNT 后，不会发送任何类型的事件。自行托管的本书副本不会向我们发送数据：当网址为 "
+"``localhost``\\ 、\\ ``127.0.0.1`` 或 ``file://`` 时，脚本会直接退出。"
+
+#: privacy.rst
+msgid "Questions or concerns: please open an issue at https://github.com/kgdunn/pid-book/issues."
+msgstr "如有疑问或顾虑，请在 https://github.com/kgdunn/pid-book/issues 提交 issue。"

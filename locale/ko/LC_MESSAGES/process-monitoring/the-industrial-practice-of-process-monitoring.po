@@ -1,0 +1,297 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "The industrial practice of process monitoring"
+msgstr "산업 현장의 공정 모니터링"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The preceding sections of the book are only intended to give an overview of the concepts of "
+"process monitoring. As you move into an industrial environment you will find there are many such "
+"systems already in place. Higher levels of management track statistics from a different point of "
+"view, often summarizing data from an entire plant, geographic region, or country. The techniques "
+"learned in this book, while focusing mainly on unit operations, are equally applicable though to "
+"data from a plant, region, or country."
+msgstr ""
+"이 책의 앞 절들은 공정 모니터링의 개념을 개관하기 위한 것일 뿐입니다. 산업 현장에 들어가면 이러한 시스템이 이미 많이 갖추어져 있는 것을 보게 됩니다. 상위 관리층은 다른 "
+"관점에서 통계량을 추적하며, 공장 전체나 지역 또는 국가의 데이터를 요약하는 경우가 많습니다. 이 책에서 배우는 기법은 주로 단위조작에 중점을 두지만, 공장, 지역, 국가의 "
+"데이터에도 똑같이 적용할 수 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You may come across systems called dashboards, which are often part of :index:`enterprise resource"
+" planning` (ERP) systems. These dashboards are supposed to monitor the pulse of a company and are "
+"tracked like any other monitoring chart discussed above. Another area is called :index:`business "
+"intelligence` (BI) systems. These typically track sales and other financial information."
+msgstr ""
+"대시보드라고 부르는 시스템을 접할 수 있습니다. 대시보드는 :index:`전사적 자원 관리 <enterprise resource planning>`\\ (ERP, "
+"*enterprise resource planning*) 시스템의 일부인 경우가 많습니다. 이런 대시보드는 회사의 현재 상태를 모니터링하기 위한 것이며, 위에서 설명한 다른 "
+"관리도와 마찬가지로 추적합니다. 또 다른 분야로는 :index:`비즈니스 인텔리전스 <business intelligence>`\\ (BI, *business "
+"intelligence*) 시스템이 있습니다. 이 시스템은 보통 매출과 그 밖의 재무 정보를 추적합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Yet another acronym is the :index:`KPI <see: KPI; key performance indicator>`, :index:`key "
+"performance indicator`, which is a summary variable, such as profit per hour, or energy cost per "
+"unit of production. These are often monitored and acted on by site managers on a daily or weekly "
+"basis. Sites in a global company with the worst KPIs receive the greatest scrutiny."
+msgstr ""
+"또 다른 약어로 :index:`KPI <see: KPI; key performance indicator>`, 즉 :index:`핵심 성과 지표 <key performance "
+"indicator>`\\ (*key performance indicator*)가 있습니다. 이는 시간당 이익이나 생산 단위당 에너지 비용과 같은 요약 변수입니다. 사업장 "
+"관리자는 흔히 매일 또는 매주 KPI를 모니터링하고 그에 따라 조치합니다. 글로벌 회사에서는 KPI가 가장 나쁜 사업장이 가장 엄격한 점검을 받습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"But at the unit operation and plant level, you will likely find the hardest part of getting a "
+"monitoring chart implemented is the part where you need access to the data. Getting data out of "
+"most database systems is not easy."
+msgstr ""
+"그러나 단위조작과 공장 수준에서는, 관리도를 구현할 때 가장 어려운 부분이 데이터에 접근하는 일인 경우가 많습니다. 대부분의 데이터베이스 시스템에서 데이터를 꺼내는 것은 쉽지 "
+"않습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"It is critical that your monitoring chart display the quantity as close to real-time as possible. "
+"It is almost as if the monetary value of the information in a monitoring chart decays "
+"exponentially from the time an event occurs. It is hard to diagnose and correct a problem detected"
+" yesterday, and harder still if the problem occurred last week or month."
+msgstr ""
+"관리도가 대상이 되는 양을 가능한 한 실시간에 가깝게 표시하는 것이 매우 중요합니다. 관리도에 담긴 정보의 금전적 가치는 마치 사건이 일어난 시점부터 지수적으로 줄어드는 것과 "
+"같습니다. 어제 탐지한 문제를 진단하고 바로잡기는 어려우며, 문제가 지난주나 지난달에 일어났다면 더욱 어렵습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You will also realize that good operator training to interpret and act on the monitoring chart is "
+"time-consuming; operators are often cycled between different units or plants, so frequent re-"
+"training is required. Concepts from the :ref:`data visualization <SECTION-data-visualization>` "
+"section are helpful to minimize training effort - make sure the online plots contain the right "
+"level of information, without clutter, so they can be acted on accurately."
+msgstr ""
+"또한 관리도를 해석하고 그에 따라 조치할 수 있도록 작업자를 제대로 교육하는 데 시간이 많이 걸린다는 것을 알게 될 것입니다. 작업자는 서로 다른 단위 공정이나 공장을 돌아가며"
+" 일하는 경우가 많으므로 자주 다시 교육해야 합니다. :ref:`데이터 시각화 <SECTION-data-visualization>` 장의 개념은 교육에 드는 노력을 줄이는 데 "
+"도움이 됩니다. 온라인 그림에 알맞은 수준의 정보를 불필요한 요소 없이 담아, 작업자가 그에 따라 정확하게 조치할 수 있게 하십시오."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Another side effect of large quantities of data is that you will have to work with IT groups to "
+"manipulate large chunks of data on dedicated networks, separate from the rest of the plant. The "
+"last thing you want to be responsible for is clogging the company network with your traffic. Many "
+"plants have a \"production\" network running in parallel to the \"corporate\" network. The "
+"production network carries real-time data, images from cameras and so forth, while the company "
+"network carries office email and web traffic."
+msgstr ""
+"데이터의 양이 많을 때 생기는 또 다른 부수적인 결과는, 공장의 나머지 부분과 분리된 전용 네트워크에서 큰 데이터 덩어리를 다루기 위해 IT 부서와 함께 일해야 한다는 "
+"것입니다. 여러분이 만든 트래픽 때문에 회사 네트워크가 막히는 일은 없어야 합니다. 많은 공장에는 \"사내\" 네트워크와 나란히 운영하는 \"생산\" 네트워크가 있습니다. 생산"
+" 네트워크는 실시간 데이터와 카메라 영상 등을 전송하고, 사내 네트워크는 사무용 이메일과 웹 트래픽을 전송합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Approach to implement a monitoring chart in an industrial setting"
+msgstr "산업 현장에서 관리도를 구현하는 방법"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Here is some general guidance; feel free to adjust the steps as required for your unique "
+"situation."
+msgstr "다음은 일반적인 지침입니다. 각자의 상황에 맞게 단계를 조정해도 됩니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Identify the variable(s) to monitor. Make sure each variable shows different, uncorrelated "
+"phenomena to avoid redundancy. If unsure which variables to select, use a :ref:`multivariate "
+"monitoring system <LVM_monitoring>`."
+msgstr ""
+"모니터링할 변수를 정합니다. 중복을 피하기 위해, 각 변수가 서로 상관되지 않은 다른 현상을 나타내는지 확인합니다. 어느 변수를 선택해야 할지 확실하지 않으면 :ref:`다변량"
+" 모니터링 시스템 <LVM_monitoring>`\\ 을 사용합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Retrieve historical data from your computer systems, or lab data, or paper records."
+msgstr "컴퓨터 시스템, 실험실 데이터 또는 종이 기록에서 과거 데이터를 가져옵니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Import the data and just plot it. Do you see any time trends, outliers, spikes, missing data gaps?"
+" Investigate these (to learn more about your process), but then remove them to create the phase 1 "
+"data set."
+msgstr ""
+"데이터를 불러와 우선 그림으로 그립니다. 시간적 추세, 이상치, 스파이크, 결측 데이터로 생긴 빈틈이 보입니까? 이들을 조사하여 공정에 대해 더 많이 배운 다음, 이들을 "
+"제거하여 1단계 데이터 집합을 만듭니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Locate any regions of data which are from generally stable operation. Remove spikes and outliers "
+"that will bias your control limits calculations. In other words, find regions of common-cause "
+"operation."
+msgstr ""
+"전반적으로 안정한 운전에서 얻은 데이터 구간을 찾습니다. 관리한계의 계산을 편향시킬 스파이크와 이상치를 제거합니다. 다시 말해 우연원인만 있는 운전 구간을 찾습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Split your phase 1 data into say a 60% and 40% split. Set aside 40% of the cleaned portion to use "
+"as phase 1 testing data later on. Keep the data from outliers, spikes and unstable process "
+"operation aside as another testing data set (to ensure that these problems are actually "
+"detectable)."
+msgstr ""
+"1단계 데이터를 예를 들어 60%와 40%로 나눕니다. 정리한 데이터의 40%는 나중에 1단계 시험 데이터로 사용하기 위해 따로 둡니다. 이상치, 스파이크, 불안정한 공정 "
+"운전에서 나온 데이터는 (이런 문제를 실제로 탐지할 수 있는지 확인하기 위한) 또 다른 시험 데이터 집합으로 따로 보관합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Using the cleaned 60% portion, estimate limits that you would expect to contain this stable region"
+" of operation just by looking at the plots."
+msgstr "정리한 60%의 데이터를 그린 그림만 보고, 이 안정한 운전 구간을 포함할 것으로 예상되는 한계를 추정합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"On the 60% portion, calculate preliminary control limits (UCL, LCL), using the formulas shown in "
+"this section. They should agree with limits in the previous step."
+msgstr "60%의 데이터에서, 이 절에 나온 식을 사용하여 예비 관리한계(UCL, LCL)를 계산합니다. 이 한계는 앞 단계에서 구한 한계와 일치해야 합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"How does your chart work? Test your chart on the 40% cleaned portion. These testing data should "
+"not raise many alarms. Any alarms raised will be type I errors, so you can quantify your type I "
+"error rate from the fraction of false alarms raised."
+msgstr ""
+"관리도가 잘 작동합니까? 정리한 40%의 데이터로 관리도를 시험합니다. 이 시험 데이터에서는 경보가 많이 울리지 않아야 합니다. 울린 경보는 모두 I형 오류이므로, 거짓 경보가"
+" 울린 비율에서 I형 오류율을 정량화할 수 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test your chart on the unusual data you found earlier. You can quantify the type II error by "
+"counting the fraction of this bad data that went undetected by your chart."
+msgstr "앞에서 찾은 특이한 데이터로 관리도를 시험합니다. 이 나쁜 데이터 가운데 관리도가 탐지하지 못한 비율을 구하여 II형 오류를 정량화할 수 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Adjust the limits and monitoring chart parameters (e.g. :math:`\\lambda`) if necessary, to achieve"
+" the required type I and type II balance that is acceptable to your operation staff.  You may even"
+" have to resort to using a different chart, or monitoring based on a different variable."
+msgstr ""
+"필요하면 관리한계와 관리도의 모수(예: :math:`\\lambda`)를 조정하여, 운전 담당자가 받아들일 수 있는 I형 오류와 II형 오류 사이의 균형을 맞춥니다. 다른 "
+"관리도를 사용하거나 다른 변수를 모니터링해야 할 수도 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test the chart on your desktop computer for a couple of days. When you detect an unusual event, go"
+" and check with the process operators and verify the event. Would they have reacted to it, had "
+"they known about it?  Or, would this have been a false alarm?  You may need to refine your limits,"
+" or the value you are plotting again."
+msgstr ""
+"며칠 동안 자신의 컴퓨터에서 관리도를 시험합니다. 특이한 사건을 탐지하면 공정 작업자에게 가서 그 사건을 확인합니다. 작업자가 그것을 알았다면 대응했을까요? 아니면 거짓 "
+"경보였을까요? 한계나 그림에 표시하는 값을 다시 다듬어야 할 수도 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Remember that this form of charting is not an expert system - it will not diagnose problems: you "
+"have to use your engineering knowledge by looking at patterns in the chart, and use knowledge of "
+"other process events."
+msgstr ""
+"이런 형태의 관리도는 전문가 시스템이 아니며 문제를 진단해 주지 않는다는 점을 기억하십시오. 관리도의 패턴을 살펴보면서 공학 지식을 사용하고, 공정에서 일어난 다른 사건에 대한"
+" 지식도 사용해야 합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Demonstrate the system to your colleagues and manager. But show them economic estimates of the "
+"value of early detection. They are usually not interested in the plots alone, so convert the "
+"statistics into monetary values. For example, dollars saved if we had detected that problem in "
+"real-time, rather than waiting till later."
+msgstr ""
+"동료와 관리자에게 시스템을 시연합니다. 이때 조기 탐지의 가치를 경제적으로 추정하여 보여 주십시오. 이들은 보통 그림만으로는 관심을 보이지 않으므로, 통계량을 금전적 가치로 "
+"바꿉니다. 예를 들어 나중까지 기다리지 않고 그 문제를 실시간으로 탐지했다면 절약했을 금액을 달러로 보여 줍니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Installation and operator training will take time. This assumes that you have real-time data "
+"acquisition systems and real-time processing systems in place - most companies do. You will have "
+"to work with your company's IT staff to get this implemented."
+msgstr ""
+"설치와 작업자 교육에는 시간이 걸립니다. 이는 실시간 데이터 수집 시스템과 실시간 처리 시스템이 갖추어져 있다고 가정한 것이며, 대부분의 회사에는 이런 시스템이 있습니다. 이를"
+" 구현하려면 회사의 IT 담당자와 함께 일해야 합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Listen to your operators for what they want to see. Use principles of :ref:`good data "
+"visualization <SECTION-data-visualization>` to reduce unnecessary information. Make your plots "
+"interactive - if you click on an unusual point it should \"drill-down\" and give you more details "
+"and historical context."
+msgstr ""
+"작업자가 무엇을 보고 싶어 하는지 귀를 기울이십시오. :ref:`좋은 데이터 시각화 <SECTION-data-visualization>`\\ 의 원칙을 사용하여 불필요한 정보를"
+" 줄입니다. 그림은 상호작용이 가능하게 만듭니다. 특이한 점을 클릭하면 \"드릴다운\"(*drill-down*)하여 더 자세한 정보와 과거의 맥락을 보여 주어야 합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Future monitoring charts are easier to get going, once the first system is in place."
+msgstr "첫 번째 시스템이 자리를 잡으면 이후의 관리도는 더 쉽게 시작할 수 있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Industrial case study"
+msgstr "산업 사례 연구"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"ArcelorMittal Dofasco's steel mill in Hamilton, Ontario has used multivariate process monitoring "
+"tools in many areas of their plant for decades now. One of their most successful applications is "
+"that applied to their casting operation. In this section we only focus on the application; the "
+"sort of multivariate calculations used by this system are discussed :ref:`later on "
+"<SECTION_latent_variable_modelling>`."
+msgstr ""
+"Ontario주 Hamilton에 있는 ArcelorMittal Dofasco의 제철소는 수십 년 동안 공장의 여러 부분에서 다변량 공정 모니터링 도구를 사용해 왔습니다. 가장"
+" 성공적인 응용 가운데 하나는 주조 공정에 적용한 것입니다. 이 절에서는 응용만을 다루며, 이 시스템에서 사용하는 종류의 다변량 계산은 :ref:`뒤에서 "
+"<SECTION_latent_variable_modelling>` 설명합니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The computer screenshot shows the monitoring system, called Caster SOS (Stable Operation "
+"Supervisor), which is followed by the operators. There are several charts on the screen: two "
+"charts, called \"Stability Index 1\" and \"Stability Index 2\", are one-sided monitoring charts. "
+"Notice the warning limits and the action limits. In the middle is a two-sided chart. A wealth of "
+"information is presented on the screen - their design was heavily influenced and iterated on "
+"several times, working with the *operators*. The screen shot is used with permission of Dr. John "
+"MacGregor."
+msgstr ""
+"컴퓨터 화면 캡처는 작업자들이 지켜보는, Caster SOS(*Stable Operation Supervisor*)라는 모니터링 시스템을 보여 줍니다. 화면에는 여러 개의 "
+"관리도가 있습니다. \"Stability Index 1\"(안정성 지수)과 \"Stability Index 2\"라고 부르는 두 관리도는 한쪽 관리도입니다. 경고한계와 "
+"조치한계에 주목하십시오. 가운데에는 양쪽 관리도가 있습니다. 화면에는 많은 정보가 나타나 있습니다. 이 화면의 설계는 **작업자들**\\ 의 의견에 크게 영향을 받았고, "
+"작업자들과 함께 여러 차례 반복하여 수정되었습니다. 화면 캡처는 Dr. John MacGregor의 허락을 받아 사용했습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Screenshot of the Caster SOS operator screen: two stability-index charts with warning and action "
+"limits above a display of the mould level and a grid of numbered readings"
+msgstr ""
+"Caster SOS 작업자 화면의 캡처: 경고한계와 조치한계가 있는 안정성 지수 관리도 두 개가 있고, 그 아래에 몰드의 용강 레벨 표시와 번호가 붙은 측정값의 격자가 "
+"있습니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"A monitoring system can have a large economic value. The ArcelorMittal example above was "
+"introduced around 1997. The calculations required by this system are complex - however the "
+"computer system performs them in near real-time, allowing the operators to take corrective action "
+"within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with "
+"permission of Dr. John MacGregor*)."
+msgstr ""
+"모니터링 시스템은 경제적 가치가 클 수 있습니다. 위의 ArcelorMittal 예는 1997년경에 도입되었습니다. 이 시스템에 필요한 계산은 복잡하지만, 컴퓨터 시스템이 거의"
+" 실시간으로 수행하므로 작업자는 몇 초 안에 시정 조치를 할 수 있습니다. 데이터는 1997년 이후 브레이크아웃(*breakout*, 용강 유출 사고)이 크게 줄었음을 보여 "
+"줍니다(*Dr. John MacGregor의 허락을 받아 사용함*)."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Breakouts per year from 1988 to 2006: between 8 and 23 a year before multivariate monitoring began"
+" in 1997, and 9 or fewer a year from then on"
+msgstr ""
+"1988년부터 2006년까지의 연간 브레이크아웃 횟수: 다변량 모니터링을 시작한 1997년 이전에는 한 해에 8회에서 23회였고, 그 뒤로는 한 해에 9회 이하입니다."
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"By the company's own figures, given in a conference presentation, each breakout costs around "
+"$200,000 to $500,000 in process shutdowns and equipment damage. The savings are therefore in the "
+"millions of dollars per year."
+msgstr ""
+"이 회사가 학회 발표에서 제시한 자체 수치에 따르면, 브레이크아웃이 한 번 일어날 때마다 공정 중단과 장비 손상으로 약 200,000달러에서 500,000달러의 비용이 듭니다."
+" 따라서 절감액은 연간 수백만 달러에 이릅니다."

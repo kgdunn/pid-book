@@ -1,0 +1,142 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: stats.rst
+msgid "Readership statistics"
+msgstr "阅读统计"
+
+#: stats.rst
+msgid ""
+"This page shows aggregated, anonymous readership for the HTML edition of the book. The numbers "
+"come from the server access logs, so they include readers who block JavaScript trackers, and are "
+"bucketed into daily unique-IP counts per page. The IPs are discarded after aggregation; only the "
+"daily counts survive. The same dataset feeds the small sparkline you see in the sidebar of every "
+"page."
+msgstr ""
+"本页显示本书 HTML 版本经过汇总的匿名阅读统计。这些数字来自服务器的访问日志，因此也包括屏蔽 JavaScript 跟踪程序的读者，并按每个页面每天的独立 IP 数进行统计。汇总之后，IP "
+"地址就会被丢弃，只保留每天的计数。每个页面侧边栏中的小迷你图（\\ *sparkline*\\ ）也使用同一数据集。"
+
+#: stats.rst
+msgid "See :ref:`privacy` for what is and isn't collected."
+msgstr "关于收集哪些数据、不收集哪些数据，见 :ref:`privacy`\\ 。"
+
+#: stats.rst
+msgid ""
+"Only the pages of the current edition of the book are counted. The data also records addresses "
+"that are not pages, such as a mistyped link, and pages that have since been removed. Those are "
+"left out of every figure on this page."
+msgstr "只统计本书当前版本的页面。数据中也记录了并非页面的地址（例如输入错误的链接），以及后来已被删除的页面。本页的所有数字都不包括这些内容。"
+
+#: stats.rst
+msgid ""
+"All the figures count **complete days only**. The nightly aggregator runs in the small hours, so "
+"the current day is still being logged when it runs; publishing it would put a partial count at the"
+" right-hand edge of every chart. The most recent day shown is therefore yesterday."
+msgstr "所有数字都\\ **只统计完整的日期**\\ 。夜间汇总程序在凌晨运行，运行时当天的数据仍在记录之中；如果公布当天的数据，每幅图的右端就会出现一个不完整的计数。因此，所显示的最近日期是昨天。"
+
+#: stats.rst
+msgid "Daily reads, and the window of days to look at"
+msgstr "每日阅读次数，以及要查看的时间窗口"
+
+#: stats.rst
+msgid ""
+"Total reads per day across the whole book, for the last 180 days. Each daily bucket de-duplicates "
+"by IP, so two visits from the same reader on the same day count once."
+msgstr "最近 180 天内，全书每天的总阅读次数。每天的计数按 IP 去除重复，因此，同一位读者在同一天访问两次只计为一次。"
+
+#: stats.rst
+msgid ""
+"Drag the two handles on the horizontal axis, or use the buttons, to select a window of days. The "
+"window is shaded in the chart, and the summary and the three tables below the chart describe that "
+"window."
+msgstr "拖动横轴上的两个滑块，或使用按钮，可以选择一个时间窗口。该窗口在图中用阴影标出，图下方的概要和三个表格描述的就是该窗口。"
+
+#: stats.rst
+msgid "Summary of the window"
+msgstr "时间窗口概要"
+
+#: stats.rst
+msgid "Pages that changed most in the window"
+msgstr "时间窗口内变化最大的页面"
+
+#: stats.rst
+msgid ""
+"When the reads in the window are higher or lower than on the other days, this table shows which "
+"pages account for the difference."
+msgstr "当时间窗口内的阅读次数高于或低于其他日期时，此表显示这一差异来自哪些页面。"
+
+#: stats.rst
+msgid ""
+"For each page, the reads in the window are compared with the reads that the page would have had "
+"there at the daily rate it had on the other days of the 180. The *change* is the difference "
+"between the two, in reads and as a percentage. The changes of all the pages add up to the change "
+"for the whole book, so the table lists the 10 pages that contribute most to it, in either "
+"direction."
+msgstr ""
+"对每个页面，把它在时间窗口内的阅读次数，与按它在 180 天中其他日期的每日阅读次数推算、在该窗口内应有的阅读次数进行比较。\\ **变化**\\ "
+"是两者之差，以阅读次数和百分比表示。所有页面的变化之和等于全书的变化，因此，此表列出对全书变化贡献最大的 10 个页面，无论是增加还是减少。"
+
+#: stats.rst
+msgid ""
+"A rise that is spread over the whole book gives every page about the same percentage. A page whose"
+" percentage is far from that of the other pages has a cause of its own, such as a new link to it "
+"from another site."
+msgstr "如果阅读次数的上升分布在全书各处，那么每个页面的百分比大致相同。如果某个页面的百分比与其他页面相差很大，则说明它有自身的原因，例如另一个网站新增了指向它的链接。"
+
+#: stats.rst
+msgid "Most-read pages in the window"
+msgstr "时间窗口内阅读次数最多的页面"
+
+#: stats.rst
+msgid ""
+"The 20 pages with the most reads in the window. Page names are the Sphinx page identifiers (e.g. "
+"``data-visualization/box-plots``); click through to read them. The small chart in each row is that"
+" page's daily reads over the 180 days, with the window shaded."
+msgstr ""
+"时间窗口内阅读次数最多的 20 个页面。页面名称是 Sphinx 的页面标识符（例如 ``data-visualization/box-plots``\\ "
+"）；点击即可阅读这些页面。每一行中的小图是该页面 180 天内的每日阅读次数，时间窗口用阴影标出。"
+
+#: stats.rst
+msgid "Least-read pages in the window"
+msgstr "时间窗口内阅读次数最少的页面"
+
+#: stats.rst
+msgid ""
+"The 10 pages with the *fewest* reads in the window, lowest first. Pages with the same number of "
+"reads in the window are ordered by their reads over the 180 days. Useful for spotting sections "
+"that may need clearer links, better discoverability, or a refresh."
+msgstr ""
+"时间窗口内阅读次数\\ **最少**\\ 的 10 个页面，从最低的开始排列。时间窗口内阅读次数相同的页面，按 180 "
+"天内的阅读次数排序。这有助于找出可能需要更清晰的链接、更容易被发现或需要更新的章节。"
+
+#: stats.rst
+msgid ""
+"Pages with **zero** hits in the 180 days do not appear in ``sparklines.json`` and therefore never "
+"reach this table. So this is \"least-read pages that got at least one reader\", not \"unread "
+"pages\". To find truly unread pages, diff the Sphinx page list against the JSON keys (see "
+"``docs/telemetry/operations.md``)."
+msgstr ""
+"在 180 天内访问次数为\\ **零**\\ 的页面不会出现在 ``sparklines.json`` "
+"中，因此也不会进入此表。所以，这里列出的是“至少有一位读者的页面中阅读次数最少的页面”，而不是“无人阅读的页面”。要找出真正无人阅读的页面，请把 Sphinx 的页面列表与 JSON "
+"的键进行对比（见 ``docs/telemetry/operations.md``\\ ）。"
+
+#: stats.rst
+msgid "Raw data"
+msgstr "原始数据"
+
+#: stats.rst
+msgid ""
+"Every number on this page comes from a single public JSON file: "
+"`learnche.org/_stats/sparklines.json <https://learnche.org/_stats/sparklines.json>`_. The wider "
+"GoAccess dashboard (`learnche.org/_stats/ <https://learnche.org/_stats/>`_) shows the same "
+"pageviews plus referrers, devices, and country breakdowns."
+msgstr ""
+"本页的所有数字都来自同一个公开的 JSON 文件：\\ `learnche.org/_stats/sparklines.json "
+"<https://learnche.org/_stats/sparklines.json>`__\\ 。内容更广泛的 GoAccess 仪表板（\\ `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`__\\ ）显示同样的页面浏览量，以及来源网站、设备和国家的细分数据。"

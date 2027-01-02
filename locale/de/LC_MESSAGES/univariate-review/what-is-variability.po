@@ -1,0 +1,392 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/what-is-variability.rst
+msgid "What is variability?"
+msgstr "Was ist Variabilität?"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Life is pretty boring without :index:`variability`, and this book, and almost all the field of "
+"statistics would be unnecessary if things did not naturally vary."
+msgstr ""
+"Ohne :index:`Variabilität <variability>` ist das Leben ziemlich langweilig, und dieses Buch und "
+"fast das gesamte Gebiet der Statistik wären überflüssig, wenn die Dinge nicht von Natur aus "
+"schwanken würden."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled No variability: the thickness of 500 boards, in mils, against the board number is a "
+"horizontal line at 1680 mils."
+msgstr ""
+"Ein Diagramm mit dem Titel No variability (keine Variabilität): Die Dicke von 500 Brettern, in "
+"Mil, über der Brettnummer ist eine waagerechte Linie bei 1680 Mil."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Fortunately, we have plenty of variability in the recorded data from our processes and systems:"
+msgstr ""
+"Zum Glück gibt es in den aufgezeichneten Daten unserer Prozesse und Systeme reichlich "
+"Variabilität:"
+
+#: univariate-review/what-is-variability.rst
+msgid "Raw material properties are not constant."
+msgstr "Die Eigenschaften der Rohstoffe sind nicht konstant."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Unknown sources, often called \"*error*\" (note that the word :index:`error <single: error; "
+"statistical>` in statistics does not have the usual negative connotation from English). These "
+"errors are all sources of variation which our imperfect knowledge of the process cannot account "
+"for."
+msgstr ""
+"Unbekannte Quellen, oft \"*Fehler*\" genannt (beachten Sie, dass das Wort :index:`Fehler <single: "
+"error; statistical>` in der Statistik nicht die übliche negative Bedeutung der Alltagssprache "
+"hat). Diese Fehler sind alle Quellen von Schwankungen, die wir mit unserer unvollständigen "
+"Kenntnis des Prozesses nicht erklären können."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled Some variation: the thickness of 500 boards, in mils, against the board number. The "
+"values scatter randomly about a dashed line at 1680 mils, most of them between 1640 and 1720 mils."
+msgstr ""
+"Ein Diagramm mit dem Titel Some variation (etwas Schwankung): die Dicke von 500 Brettern, in Mil, "
+"über der Brettnummer. Die Werte streuen zufällig um eine gestrichelte Linie bei 1680 Mil, die "
+"meisten liegen zwischen 1640 und 1720 Mil."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Measurement and sampling variability: sensor drift, spikes, noise, recalibration shifts, errors in"
+" our sample analysis and laboratory equipment."
+msgstr ""
+"Variabilität durch Messung und Probenahme: Sensordrift, Spitzen, Rauschen, Sprünge nach einer "
+"Neukalibrierung, Fehler bei der Analyse unserer Proben und in den Laborgeräten."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled A bit more variation: the thickness of 500 boards, in mils, against the board "
+"number, with a dashed line at 1680 mils. The values drift slowly between about 1657 and 1693 mils:"
+" they lie below the line for most of the boards from 20 to 410, and are lowest near board 400."
+msgstr ""
+"Ein Diagramm mit dem Titel A bit more variation (etwas mehr Schwankung): die Dicke von 500 "
+"Brettern, in Mil, über der Brettnummer, mit einer gestrichelten Linie bei 1680 Mil. Die Werte "
+"driften langsam zwischen etwa 1657 und 1693 Mil: Für die meisten Bretter von 20 bis 410 liegen sie"
+" unter der Linie, und am niedrigsten sind sie in der Nähe von Brett 400."
+
+#: univariate-review/what-is-variability.rst
+msgid "Production disturbances:"
+msgstr "Störungen in der Produktion:"
+
+#: univariate-review/what-is-variability.rst
+msgid "external conditions change, such as ambient temperature, or humidity, and"
+msgstr "äußere Bedingungen ändern sich, etwa Umgebungstemperatur oder Luftfeuchtigkeit, und"
+
+#: univariate-review/what-is-variability.rst
+msgid "pieces of plant equipment break down, wear out and are replaced."
+msgstr "Teile der Anlage fallen aus, verschleißen und werden ersetzt."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled More variation, spikes and other real phenomena: the thickness of 500 boards, in "
+"mils, against the board number, with a dashed line at 1680 mils. The line has a gap from about "
+"board 175 to board 225, a spike up to about 1730 mils near board 315, and sudden drops to between "
+"1600 and 1640 mils near boards 245, 380, 445 and 470, each followed by a slow return to the dashed"
+" line."
+msgstr ""
+"Ein Diagramm mit dem Titel More variation, spikes and other real phenomena (mehr Schwankung, "
+"Spitzen und andere reale Erscheinungen): die Dicke von 500 Brettern, in Mil, über der Brettnummer,"
+" mit einer gestrichelten Linie bei 1680 Mil. Die Linie hat eine Lücke von etwa Brett 175 bis Brett"
+" 225, eine Spitze bis etwa 1730 Mil in der Nähe von Brett 315 und plötzliche Abfälle auf Werte "
+"zwischen 1600 und 1640 Mil in der Nähe der Bretter 245, 380, 445 und 470, jeweils gefolgt von "
+"einer langsamen Rückkehr zur gestrichelten Linie."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+":index:`Feedback control <single: feedback control>` systems introduce variability in your "
+"process, in order to reduce variability in another part of the process. Think of what a "
+":ref:`feedback control system <univariate_feedback_and_variability>` does. See page 222 or page "
+"879 of the freely available `textbook by Dr. Thomas Marlin <http://pc-textbook.mcmaster.ca>`_ for "
+"visual illustrations."
+msgstr ""
+":index:`Regelungssysteme <single: feedback control>` (englisch *feedback control*) bringen "
+"Variabilität in Ihren Prozess, um die Variabilität in einem anderen Teil des Prozesses zu "
+"verringern. Überlegen Sie, was ein :ref:`Regelungssystem <univariate_feedback_and_variability>` "
+"tut. Anschauliche Abbildungen finden Sie auf Seite 222 oder Seite 879 des frei verfügbaren "
+"`Lehrbuchs von Dr. Thomas Marlin <http://pc-textbook.mcmaster.ca>`__."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Operating staff: introduce variability into a process in feedback manner (i.e. they react to "
+"process upsets) or in a feed-forward manner, for example, to preemptively act on the process to "
+"counteract a known disturbance. By doing so they introduce variability into a process."
+msgstr ""
+"Bedienpersonal: Es bringt Variabilität in einen Prozess, entweder rückkoppelnd (es reagiert also "
+"auf Störungen des Prozesses) oder vorausschauend, zum Beispiel indem es vorbeugend in den Prozess "
+"eingreift, um einer bekannten Störgröße entgegenzuwirken. Dadurch gelangt Variabilität in den "
+"Prozess."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"All this variability, although a good opportunity to keep many of us employed, comes at a price as"
+" described next."
+msgstr ""
+"All diese Variabilität sorgt zwar dafür, dass viele von uns Arbeit haben, sie hat aber ihren "
+"Preis, wie im Folgenden beschrieben."
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your final product"
+msgstr "Die hohen Kosten der Variabilität in Ihrem Endprodukt"
+
+#: univariate-review/what-is-variability.rst
+msgid "**Assertion**"
+msgstr "**Behauptung**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Customers expect both uniformity and low cost when they buy your product. Variability defeats both"
+" objectives."
+msgstr ""
+"Wer Ihr Produkt kauft, erwartet sowohl Gleichmäßigkeit als auch niedrige Kosten. Variabilität "
+"steht beiden Zielen entgegen."
+
+#: univariate-review/what-is-variability.rst
+msgid "Three broad outcomes are possible when you sell a highly variable product:"
+msgstr ""
+"Wenn Sie ein stark schwankendes Produkt verkaufen, sind im Wesentlichen drei Folgen möglich:"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The customer may be totally unable to use your product for the intended purpose. Imagine a food "
+"ingredient such as fresh milk, or a polymer with viscosity that is too high, or a motor oil with "
+"unsuitable properties that causes engine failure."
+msgstr ""
+"Ihre Kunden können das Produkt möglicherweise überhaupt nicht für den vorgesehenen Zweck "
+"verwenden. Denken Sie an eine Lebensmittelzutat wie frische Milch, an ein Polymer mit zu hoher "
+"Viskosität oder an ein Motoröl mit ungeeigneten Eigenschaften, das einen Motorschaden verursacht."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your product leads to poor performance.  The user must compensate for the poor properties through "
+"additional cost: more energy will be required to work with a polymer whose melting point is higher"
+" than expected, longer reaction times will be required if the catalyst purity is not at "
+"specification."
+msgstr ""
+"Ihr Produkt führt zu schlechten Ergebnissen. Wer es verwendet, muss die schlechten Eigenschaften "
+"durch zusätzliche Kosten ausgleichen: Für die Verarbeitung eines Polymers, dessen Schmelzpunkt "
+"höher ist als erwartet, wird mehr Energie benötigt, und es sind längere Reaktionszeiten nötig, "
+"wenn die Reinheit des Katalysators nicht der Spezifikation entspricht."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your brand is diminished: your products, even though acceptable will be considered with suspicion "
+"in the future."
+msgstr ""
+"Ihre Marke verliert an Ansehen: Ihre Produkte werden künftig mit Misstrauen betrachtet, auch wenn "
+"sie akzeptabel sind."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"An extreme example was the food poisoning and deaths that occurred due to the listeriosis outbreak"
+" at Maple Leaf Foods, Canada in 2008. The ready-to-eat meats were contaminated with *Listeria "
+"monocytogenes*; in foods of this kind, in which the bacterium can grow, Health Canada treats its "
+"detection as a potential health risk."
+msgstr ""
+"Ein extremes Beispiel waren die Lebensmittelvergiftungen und Todesfälle durch den Listeriose-"
+"Ausbruch bei Maple Leaf Foods in Kanada im Jahr 2008. Die verzehrfertigen Fleischwaren waren mit "
+"*Listeria monocytogenes* verunreinigt; bei Lebensmitteln dieser Art, in denen sich das Bakterium "
+"vermehren kann, behandelt Health Canada dessen Nachweis als mögliches Gesundheitsrisiko."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Another example was the unintended acceleration reported in some Toyota car models, which led to "
+"the recall of nearly 8 million vehicles in the United States. Investigators attributed the "
+"incidents to accelerator pedals that stuck, floor mats that trapped the pedal, and drivers "
+"pressing the wrong pedal."
+msgstr ""
+"Ein weiteres Beispiel war die ungewollte Beschleunigung, die bei einigen Automodellen von Toyota "
+"gemeldet wurde und zum Rückruf von fast 8 Millionen Fahrzeugen in den Vereinigten Staaten führte. "
+"Die Untersuchungen führten die Vorfälle auf klemmende Gaspedale, auf Fußmatten, die das Pedal "
+"einklemmten, und auf das Betätigen des falschen Pedals zurück."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"In addition to the risk of decreasing your market share (see the above 3 points), variability in "
+"your product also has these costs:"
+msgstr ""
+"Neben dem Risiko, Marktanteile zu verlieren (siehe die obigen 3 Punkte), verursacht die "
+"Variabilität Ihres Produkts auch die folgenden Kosten:"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Inspection costs: to mitigate the above risks you must inspect your product before you ship it to "
+"your customers. It is prohibitively expensive and inefficient to test every product (known as "
+"\"*inspecting quality into your product*\"). A production line with low variability on the other "
+"hand, requires less inspection of every product."
+msgstr ""
+"Prüfkosten: Um die oben genannten Risiken zu verringern, müssen Sie Ihr Produkt prüfen, bevor Sie "
+"es ausliefern. Jedes einzelne Produkt zu prüfen ist unerschwinglich teuer und ineffizient (bekannt"
+" als \"*Qualität in das Produkt hineinprüfen*\"). Eine Produktionslinie mit geringer Variabilität "
+"erfordert dagegen weniger Prüfung der einzelnen Produkte."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The pharmaceutical industry is well known to be inefficient in this respect, with terms such as "
+"\"100% inspection\" and even \"200% inspection\". Furthermore, some types of inspection are "
+"destructive, and therefore 100% inspection is not feasible."
+msgstr ""
+"Die pharmazeutische Industrie ist dafür bekannt, in dieser Hinsicht ineffizient zu sein; dort gibt"
+" es Begriffe wie \"100-%-Prüfung\" und sogar \"200-%-Prüfung\". Außerdem sind manche Arten der "
+"Prüfung zerstörend, sodass eine 100-%-Prüfung nicht möglich ist."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Off-specification products: must be reworked, disposed of, or sold at a loss or much lower profit."
+" These costs either reduce your profit, or you pass them on to your customers in a higher price, "
+"which makes your product less competitive."
+msgstr ""
+"Produkte außerhalb der Spezifikation: Sie müssen nachbearbeitet, entsorgt oder mit Verlust oder "
+"viel geringerem Gewinn verkauft werden. Diese Kosten verringern entweder Ihren Gewinn, oder Sie "
+"geben sie mit einem höheren Preis weiter, was Ihr Produkt weniger wettbewerbsfähig macht."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Note: the above discussion assumes that you are able to quantify product quality with one or more "
+"univariate quality metrics and that these metrics are independent of each other. Quality is almost"
+" always a multivariate attribute of the product. We will :ref:`discuss the use of multivariate "
+"methods <SECTION_latent_variable_modelling>` to judge product quality later."
+msgstr ""
+"Hinweis: Die obigen Überlegungen setzen voraus, dass Sie die Produktqualität mit einer oder "
+"mehreren univariaten Qualitätskennzahlen quantifizieren können und dass diese Kennzahlen "
+"voneinander unabhängig sind. Qualität ist fast immer eine multivariate Eigenschaft des Produkts. "
+"Die :ref:`Verwendung multivariater Methoden <SECTION_latent_variable_modelling>` zur Beurteilung "
+"der Produktqualität behandeln wir später."
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your raw materials"
+msgstr "Die hohen Kosten der Variabilität in Ihren Rohstoffen"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Turning the above discussion around, with you on the receiving end of a highly variable raw "
+"material:"
+msgstr ""
+"Drehen wir die obige Überlegung um, sodass Sie nun selbst einen stark schwankenden Rohstoff "
+"erhalten:"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"If you do not implement any sort of process control system, then any variability in these raw "
+"materials that you receive and process is manifest as variability in your final product. This "
+"usually shows up in proportion: higher variability in the inputs results in higher variability in "
+"the product quality."
+msgstr ""
+"Wenn Sie keinerlei Prozessregelung einsetzen, zeigt sich jede Variabilität in den Rohstoffen, die "
+"Sie erhalten und verarbeiten, als Variabilität in Ihrem Endprodukt. Meist geschieht das "
+"proportional: Eine höhere Variabilität der Eingangsstoffe führt zu einer höheren Variabilität der "
+"Produktqualität."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-"
+"loop process, and the quality targets that leave it have a distribution just as wide. In the lower"
+" diagram the process has a feedback control loop, from its outlet back to the process, and a "
+"feedforward control path, from the raw material stream to the top of the process. The same wide "
+"distribution of raw materials gives a narrow distribution of the quality targets, and a wide "
+"distribution is drawn under the feedback loop."
+msgstr ""
+"Zwei Blockdiagramme. Im oberen Diagramm gelangen Rohstoffe mit einer breiten Verteilung in einen "
+"Prozess ohne Regelung, und die Qualitätszielwerte am Ausgang haben eine ebenso breite Verteilung. "
+"Im unteren Diagramm hat der Prozess einen Regelkreis mit Rückkopplung, von seinem Auslass zurück "
+"zum Prozess, und einen Pfad zur Störgrößenaufschaltung, vom Rohstoffstrom zur Oberseite des "
+"Prozesses. Dieselbe breite Verteilung der Rohstoffe ergibt eine schmale Verteilung der "
+"Qualitätszielwerte, und unter dem Regelkreis ist eine breite Verteilung gezeichnet."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Even if you do take feedback or feed-forward corrective control: you have to incur additional "
+"cost, since you have to process materials that are not to specification: this will require energy "
+"and/or time, reducing your profit due to the supplier's raw material variability."
+msgstr ""
+"Selbst wenn Sie korrigierend eingreifen, durch Regelung oder Störgrößenaufschaltung, entstehen "
+"Ihnen zusätzliche Kosten, denn Sie müssen Stoffe verarbeiten, die nicht der Spezifikation "
+"entsprechen: Das erfordert Energie und/oder Zeit und verringert Ihren Gewinn, weil die Rohstoffe "
+"des Lieferanten schwanken."
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"*Note*: Feedback control around a given set point can be seen as *introducing* additional "
+"variation into a process to counteract other sources of variation (called *disturbances* in the "
+"process control lingo). This is done with the hope of reducing the output variability."
+msgstr ""
+"*Hinweis*: Die Regelung um einen gegebenen Sollwert kann man so verstehen, dass sie zusätzliche "
+"Schwankungen in einen Prozess *einbringt*, um anderen Schwankungsquellen entgegenzuwirken (in der "
+"Fachsprache der Prozessregelung *Störgrößen* genannt). Dies geschieht in der Hoffnung, die "
+"Variabilität am Ausgang zu verringern."
+
+#: univariate-review/what-is-variability.rst
+msgid "Dealing with variability"
+msgstr "Umgang mit Variabilität"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"So, how do we make progress despite this variability?  This whole book, and all of statistical "
+"data analysis, is about variability:"
+msgstr ""
+"Wie kommen wir also trotz dieser Variabilität voran? In diesem ganzen Buch und in der gesamten "
+"statistischen Datenanalyse geht es um Variabilität:"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the :ref:`data visualization section <SECTION-data-visualization>` we gave some hints how to "
+"plot graphics that **show the variability** in our process clearly"
+msgstr ""
+"im :ref:`Kapitel über Datenvisualisierung <SECTION-data-visualization>` haben wir einige Hinweise "
+"gegeben, wie man Grafiken zeichnet, die **die Variabilität** in unserem Prozess klar **zeigen**"
+
+#: univariate-review/what-is-variability.rst
+msgid "in this chapter we learn how to **quantify variability** and then **compare variability**"
+msgstr ""
+"in diesem Kapitel lernen wir, **Variabilität zu quantifizieren** und dann **Variabilität zu "
+"vergleichen**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"later we consider how to :ref:`construct monitoring charts <SECTION-process-monitoring>` to "
+"**track variability**"
+msgstr ""
+"später betrachten wir, wie man :ref:`Regelkarten erstellt <SECTION-process-monitoring>`, um "
+"**Variabilität zu verfolgen**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the section on :ref:`least squares modelling <SECTION-least-squares-modelling>` we learn how "
+"**variation in one variable might affect another variable**"
+msgstr ""
+"im Kapitel über :ref:`Kleinste-Quadrate-Modellierung <SECTION-least-squares-modelling>` lernen "
+"wir, wie sich **Schwankungen einer Variable auf eine andere Variable auswirken können**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"with :ref:`designed experiments <SECTION-design-analysis-experiments>` we intentionally "
+"**introduce variation** into our process to learn more about the process (e.g. so that we can "
+"optimize our process for improved profitability); and"
+msgstr ""
+"mit :ref:`geplanten Versuchen <SECTION-design-analysis-experiments>` **bringen wir gezielt "
+"Variation** in unseren Prozess, um mehr über ihn zu lernen (z. B. um ihn zu optimieren und "
+"rentabler zu machen); und"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"and in the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section we learn "
+"how to deal with **multiple variables**, simultaneously extracting information from the data to "
+"understand how variability affects the process."
+msgstr ""
+"im Kapitel über :ref:`Modellierung mit latenten Variablen <SECTION_latent_variable_modelling>` "
+"lernen wir, mit **mehreren Variablen** umzugehen und gleichzeitig Informationen aus den Daten zu "
+"gewinnen, um zu verstehen, wie sich Variabilität auf den Prozess auswirkt."

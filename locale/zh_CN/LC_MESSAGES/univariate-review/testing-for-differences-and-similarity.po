@@ -1,0 +1,809 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for differences and similarity"
+msgstr "差异性与相似性的检验"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "These sort of questions often arise in data analysis:"
+msgstr "在数据分析中经常会出现下面这类问题："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We want to change to a cheaper material, B. Does it work as well as A?"
+msgstr "我们想改用一种更便宜的材料 B。它的效果和 A 一样好吗？"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We want to introduce a new catalyst B. Does it improve our product properties over the current "
+"catalyst A?"
+msgstr "我们想引入一种新的催化剂 B。与目前的催化剂 A 相比，它能改善产品的性质吗？"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Either we want to check that the data are consistent with no change, or to show that there has "
+"been a change. Notice that in both the above cases we are testing the population mean (location). "
+"Has the mean shifted or is it the same?  There are also tests for changes in variance (spread), "
+"which we will cover. We will work with an example throughout this section."
+msgstr ""
+"我们要么想检查数据是否与“没有变化”相符，要么想证明已经发生了变化。请注意，在上面两种情况中，我们检验的都是总体平均值（位置）。平均值是偏移了，还是保持不变？还有用于检验方差（散布）变化的方法，我们也会介绍。本节将始终围绕一个例子展开。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Example*: A process operator needs to verify that a new form of feedback control on the batch "
+"reactor leads to improved yields. Yields under the current control system, A, are compared with "
+"yields under the new system, B. The last ten runs with system A are compared to the next 10 "
+"sequential runs with system B. The data are shown in the table, and shown in graphical form as "
+"well. (Note that the box plot uses the median, while the plots on the right show the mean.)"
+msgstr ""
+"**例**\\ ：一位过程操作人员需要验证，间歇反应器采用一种新形式的反馈控制之后，收率是否会提高。我们把当前控制系统 A 下的收率与新系统 B 下的收率进行比较。用系统 A "
+"进行的最后十次实验，与接下来用系统 B 连续进行的 10 次实验相比较。数据在表中给出，并用图形表示。（请注意，箱线图使用中位数，而右边的图显示的是平均值。）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Three panels of the batch yield, in percent, for two trials. The left panel has a box plot for "
+"system A and one for system B. For A the median is 80.5, the box runs from 75 to 82, the whiskers "
+"from 69 to 87, and one outlier lies at 93. For B the median is 83, the box runs from 80 to 86 and "
+"the whiskers from 72 to 93. The middle panel shows the ten yields of A against the run order, with"
+" a horizontal line at their mean of 79.89. The right panel shows the ten yields of B in the same "
+"way, with a line at their mean of 82.93."
+msgstr ""
+"两次试验的批次收率（单位为百分比）的三个分图。左侧分图中，系统 A 和系统 B 各有一个箱线图。A 的中位数为 80.5，箱体从 75 到 82，须从 69 到 87，在 93 处有一个异常值。B"
+" 的中位数为 83，箱体从 80 到 86，须从 72 到 93。中间的分图显示 A 的十个收率对实验顺序作图，并在其平均值 79.89 处有一条水平线。右侧分图以同样的方式显示 B "
+"的十个收率，在其平均值 82.93 处有一条线。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A table of 20 experiments, with the experiment number, the feedback system and the yield. "
+"Experiments 1 to 10 used system A, with yields of 92.7, 73.3, 80.5, 81.2, 87.1, 69.2, 81.9, 73.9, "
+"78.6 and 80.5: a mean of 79.89 and a standard deviation of 6.81. Experiments 11 to 20 used system "
+"B, with yields of 83.5, 78.9, 82.7, 93.2, 86.3, 74.7, 81.6, 92.4, 83.6 and 72.4: a mean of 82.93 "
+"and a standard deviation of 6.70."
+msgstr ""
+"包含 20 次实验的表格，列出实验编号、反馈系统和收率。实验 1 至 10 使用系统 A，收率为 92.7、73.3、80.5、81.2、87.1、69.2、81.9、73.9、78.6 和 "
+"80.5：平均值为 79.89，标准差为 6.81。实验 11 至 20 使用系统 B，收率为 83.5、78.9、82.7、93.2、86.3、74.7、81.6、92.4、83.6 和 "
+"72.4：平均值为 82.93，标准差为 6.70。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We address the question of whether or not there was a *significant difference* between system A "
+"and B. A significant difference means that when system B is compared to a suitable reference, that"
+" the data give strong evidence that the long run implementation of B will lead, in general, to a "
+"different yield (%). We want to be sure that any change in the 10 runs under system B were not "
+"*only due to chance*, because system B will cost us $100,000 to install, and $20,000 in annual "
+"software license fees."
+msgstr ""
+"我们要回答的问题是，系统 A 与系统 B 之间是否存在\\ **显著差异**\\ 。显著差异是指：把系统 B 与一个合适的参考进行比较时，数据提供了有力的证据，说明长期采用 B "
+"一般会得到不同的收率（%）。我们希望确定，在系统 B 下进行的 10 次实验中出现的任何变化都不是\\ **仅由偶然造成的**\\ ，因为安装系统 B 需要花费 100,000 "
+"美元，每年的软件许可费为 20,000 美元。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Note*: those with a traditional statistical background will recognize the yield example as a "
+":index:`one-sided <single: hypothesis test; one-sided>` :index:`hypothesis test <single: "
+"hypothesis test>`, because it asks only whether system B gives a significant increase. Rather than"
+" casting the calculation as a formal hypothesis test with a fixed cut-off, we report the "
+"probability of seeing a difference at least as large as the observed one when system B has no "
+"effect; the underlying calculation is the same. That probability lets you weigh the risk against "
+"the cost of the change, instead of returning a clear-cut yes/no answer. The two-sided question, "
+"whether B changes the result in either direction, is answered with a confidence interval :ref:`at "
+"the end of this section <univariate-difference-confidence-interval>`."
+msgstr ""
+"**注意**\\ ：具有传统统计学背景的读者会看出，这个收率例子是一个\\ :index:`单侧 <single: hypothesis test; one-sided>`:index:`假设检验"
+" <single: hypothesis test>`\\ ，因为它只问系统 B 是否使收率显著提高。我们没有把这一计算写成带有固定界限的正式假设检验，而是报告在系统 B "
+"没有效应的情况下，出现至少与观测到的差异一样大的差异的概率；两者背后的计算是相同的。这个概率使您能够在风险与变更成本之间进行权衡，而不是只得到一个截然分明的“是/否”答案。双侧的问题，即 B "
+"是否使结果向任一方向变化，则在\\ :ref:`本节末尾 <univariate-difference-confidence-interval>`\\ 用置信区间来回答。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "There are two main ways to test for a significant increase or significant decrease."
+msgstr "检验是否有显著提高或显著降低，主要有两种方法。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison to a long-term reference set"
+msgstr "与长期参考集进行比较"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Continuing the above example we can compare the past 10 runs from system B with the 10 runs from "
+"system A. The average difference between these runs is :math:`\\overline{x}_B - \\overline{x}_A = "
+"82.93 - 79.89 = 3.04` units of improved yield. Now, if we have a long-term reference data set "
+"available, we can compare if any 10 historical, sequential runs from system A, followed by another"
+" 10 historical, sequential runs under system A had a difference that was this great. If not, then "
+"the difference seen with system B is unlikely to be caused by chance alone."
+msgstr ""
+"继续上面的例子，我们可以把最近用系统 B 进行的 10 次实验与用系统 A 进行的 10 次实验进行比较。这些实验的平均差值为 :math:`\\overline{x}_B - "
+"\\overline{x}_A = 82.93 - 79.89 = 3.04` 个单位的收率提高。如果有长期的参考数据集，就可以考察：历史上用系统 A 连续进行的任意 10 "
+"次实验，与紧接着仍用系统 A 连续进行的另外 10 次实验相比，差值是否曾经这么大。如果没有，那么系统 B 所表现出的差异就不太可能仅由偶然造成。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Here's the procedure:"
+msgstr "步骤如下："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Imagine that we have 300 historical data points from this system, tabulated in time order: yield "
+"from batch 1, 2, 3 ... (the data are available on the `website <https://openmv.net/info/batch-"
+"yields>`_)."
+msgstr ""
+"假设我们有来自该系统的 300 个历史数据点，按时间顺序列成表格：批次 1、2、3……的收率（数据可从\\ `网站 <https://openmv.net/info/batch-"
+"yields>`__\\ 获取）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Calculate the average yields from batches 1 to 10. Then calculate the average yield from batches "
+"11 to 20. Notice that this is exactly like the experiment we performed when we acquired data for "
+"system B: two groups of 10 batches, with the groups formed from sequential batches."
+msgstr "计算批次 1 至 10 的平均收率，然后计算批次 11 至 20 的平均收率。请注意，这与我们获取系统 B 的数据时所做的实验完全一样：两组各 10 个批次，每组由相继的批次组成。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now subtract these two averages: (group average 11 to 20) minus (group average 1 to 10)."
+msgstr "将这两个平均值相减：（批次 11 至 20 的组平均值）减去（批次 1 至 10 的组平均值）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Repeat steps 2 and 3, but use batches 2 to 11 and 12 to 21. Repeat until all historical batch data"
+" are used up, i.e. batches 281 to 290 and 291 to 300. The plot below can be drawn, one point for "
+"each of these difference values."
+msgstr ""
+"重复步骤 2 和 3，但使用批次 2 至 11 和批次 12 至 21。如此重复，直到用完所有的历史批次数据，即批次 281 至 290 和批次 291 至 "
+"300。每个差值对应一个点，就可以画出下图。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, "
+"on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical "
+"line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of"
+" 281 differences are at 3.04 or beyond (11%)."
+msgstr ""
+"281 个值的点图，每个值是两个相邻的组（每组 10 个批次）的平均值之差，坐标轴从 -10 到 10。各点堆积在 0 附近，大约位于 -6 与 9 之间。在 3.04 "
+"处有一条竖直线，位于这条线上或超过它的点用另一种颜色绘制。图中注明：“31 of 281 differences are at 3.04 or beyond "
+"(11%)”，即达到或超过这条线的差值的个数和比例。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The vertical line at 3.04 is the difference value recorded between system B and system A.  From "
+"this we can see that historically, 31 out of the 281 differences, about 11%, had a value of 3.04 "
+"or greater, in comparisons where nothing had been changed. So a difference as large as the one we "
+"saw for system B is not unusual for the unchanged process. The 11% is not the probability that "
+"system B is no better than system A. Given this information, we can now judge, if the improved "
+"control system will be economically viable and judge, based on internal company criteria, if this "
+"is a suitable investment, also considering that an unchanged process produces a difference this "
+"large about 1 time in 9."
+msgstr ""
+"3.04 处的竖直线是所记录的系统 B 与系统 A 之间的差值。由此可以看出，在没有作任何改变的历史比较中，281 个差值中有 31 个（约 11%）的值大于或等于 "
+"3.04。因此，对于没有改变的过程来说，像系统 B 所表现出的这样大的差异并不罕见。这个 11% 并不是系统 B 不优于系统 A "
+"的概率。根据这些信息，我们现在可以判断改进后的控制系统在经济上是否可行，并根据公司内部的准则判断这是否是一项合适的投资，同时还要考虑到，没有改变的过程大约每 9 次就有 1 次产生这么大的差异。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Notice that no assumption of independence or any form of distributions was required for this work!"
+" The only assumption made is that the historical data are relevant. We might know this if, for "
+"example, no substantial modification was made to the batch system for the duration over which the "
+"300 samples were acquired. If however, a different batch recipe were used for sample 200 onwards, "
+"then we may have to discard those first 200 samples: it is not fair to judge control system B to "
+"the first 200 samples under system A, when a different operating procedure was in use."
+msgstr ""
+"请注意，这项工作既不需要独立性假设，也不需要任何形式的分布假设！唯一的假设是，历史数据适合作为参考。例如，如果在获取这 300 "
+"个样本的整个期间，间歇系统没有进行过重大改动，我们就可以知道这一点成立。但是，如果从第 200 个样本起使用了不同的批次配方，那么可能必须舍弃前 200 "
+"个样本：如果当时采用的是不同的操作程序，那么用系统 A 下的前 200 个样本来评判控制系统 B 就不公平。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to summarize: we can use a historical data set if it is relevant. And there are no assumptions "
+"of independence or shape of the distribution, e.g. a normal distribution."
+msgstr "总结一下：如果历史数据集适合作为参考，就可以使用它。而且不需要对独立性或分布的形状（例如正态分布）作任何假设。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"In fact, for this example, the data were not independent, they were autocorrelated. There was a "
+"relationship from one batch to the next: :math:`x[k] = \\phi x[k-1] + a[k]`, where :math:`x[k]` is"
+" the deviation of the yield of batch :math:`k` from the long-term mean of 79.9, with :math:`\\phi "
+"= -0.3`, and  :math:`a[k] \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)`. As an aside "
+"you can simulate your own set of autocorrelated data using this code:"
+msgstr ""
+"事实上，在这个例子中，数据并不独立，而是自相关的。相继的批次之间存在如下关系：\\ :math:`x[k] = \\phi x[k-1] + a[k]`\\ ，其中 :math:`x[k]` "
+"是批次 :math:`k` 的收率与长期平均值 79.9 的偏离，\\ :math:`\\phi = -0.3`\\ ，\\ :math:`a[k] \\sim "
+"\\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)`\\ 。顺便说一下，您可以用下面的代码模拟自己的一组自相关数据："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We can visualize this :index:`autocorrelation` by plotting the values of :math:`x[k]` against "
+":math:`x[k+1]`:"
+msgstr "把 :math:`x[k]` 的值对 :math:`x[k+1]` 作图，就可以看到这种\\ :index:`自相关 <autocorrelation>`\\ ："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A scatter plot titled Autocorrelation between successive batch yields: the yield of batch k + 1 "
+"against the yield of batch k, both in percent on axes from 60 to 100. A LOWESS trend line slopes "
+"downwards, from about 87% at the left to about 74% at the right."
+msgstr ""
+"标题为 Autocorrelation between successive batch yields（相继批次收率之间的自相关）的散点图：批次 k + 1 的收率对批次 k "
+"的收率作图，两者的单位都是百分比，坐标轴从 60 到 100。LOWESS 趋势线向下倾斜，从左侧的约 87% 降到右侧的约 74%。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We can immediately see the data are **not independent**, because the slope is non-zero."
+msgstr "由于斜率不为零，可以立即看出这些数据\\ **不是独立的**\\ 。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison when a reference set is not available"
+msgstr "没有参考集时的比较"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A reference data set may not always be available; we may only have the data from the 20 "
+"experimental runs (10 from system A and 10 from B) and nothing else. We can proceed to compare the"
+" data, but we will require a strong assumption of random sampling (independence), which is often "
+"not valid in engineering data sets. Fortunately, engineering data sets are usually large - we are "
+"good at collecting data - so the methodology in the preceding section on using a reference set, is"
+" greatly preferred, when possible."
+msgstr ""
+"参考数据集并不总是可用的；我们可能只有 20 次实验的数据（系统 A 10 次，系统 B 10 "
+"次），除此之外什么也没有。我们仍然可以对数据进行比较，但需要一个很强的假设，即随机抽样（独立性），而这个假设对工程数据集往往不成立。幸运的是，工程数据集通常很大，因为我们善于收集数据。因此，只要有可能，上一节中使用参考集的方法要可取得多。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"How could the assumption of independence (random sampling) be made more realistically?  How is the"
+" :index:`lack of independence <single: independence; lack of>` detrimental?  We show below that "
+"the assumption of independence is made twice: the samples within group A and B must be "
+"independent; furthermore, the samples between the groups should be independent. But first we have "
+"to understand why the assumption of independence is required, by understanding the usual approach "
+"for estimating if differences are significant or not."
+msgstr ""
+"怎样才能使独立性（随机抽样）假设更符合实际？\\ :index:`缺乏独立性 <single: independence; lack of>`\\ "
+"有什么害处？我们在下面说明，独立性假设用了两次：A 组和 B "
+"组各自内部的样本必须是独立的；此外，两组之间的样本也应当是独立的。但首先必须理解为什么需要独立性假设，为此要了解估计差异是否显著的常用方法。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual approach for assessing if the difference between :math:`\\overline{x}_B - "
+"\\overline{x}_A` is significant follows this approach:"
+msgstr "评估 :math:`\\overline{x}_B - \\overline{x}_A` 这一差异是否显著的常用方法如下："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have been independently sampled from their respective "
+"populations."
+msgstr "假设样本 A 和样本 B 的数据是从各自的总体中独立抽取的。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have the same population variance, :math:`\\sigma_A = "
+"\\sigma_B = \\sigma` (there is a :ref:`test for this <univariate_pooled_variance>`)."
+msgstr ""
+"假设样本 A 和样本 B 的数据具有相同的总体方差，\\ :math:`\\sigma_A = \\sigma_B = \\sigma`\\ （有一种\\ :ref:`针对这一点的检验 "
+"<univariate_pooled_variance>`\\ ）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let sample A come from a population with mean :math:`\\mu_A` and sample B from a population with "
+"mean :math:`\\mu_B`."
+msgstr "设样本 A 来自平均值为 :math:`\\mu_A` 的总体，样本 B 来自平均值为 :math:`\\mu_B` 的总体。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Because the samples within each group are independent, the variance of each average is:"
+msgstr "由于每组内的样本是独立的，所以每个平均值的方差为："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assuming independence again, but this time between groups, this implies the average of each sample"
+" group is independent, i.e. :math:`\\overline{x}_A` and :math:`\\overline{x}_B` are independent of"
+" each other. This allows us to write:"
+msgstr ""
+"再次假设独立性，但这次是指两组之间的独立性，这意味着各组样本的平均值是独立的，即 :math:`\\overline{x}_A` 与 :math:`\\overline{x}_B` "
+"相互独立。由此可以写出："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the central limit theorem, even if the samples in A and the samples in B are non-normal, the"
+" sample averages :math:`\\overline{x}_A` and :math:`\\overline{x}_B` will be more normal as the "
+"sample size becomes progressively larger. So the difference between these means will also be more "
+"normal: :math:`\\overline{x}_B - \\overline{x}_A`. Now express this difference in the form of a "
+":math:`z`-deviate (:index:`standard form`):"
+msgstr ""
+"根据中心极限定理，即使 A 中的样本和 B 中的样本不服从正态分布，随着样本大小逐渐增大，样本平均值 :math:`\\overline{x}_A` 和 "
+":math:`\\overline{x}_B` 也会更接近正态分布。因此，这两个平均值之差 :math:`\\overline{x}_B - \\overline{x}_A` "
+"也会更接近正态分布。现在把这个差值表示为 :math:`z` 离差的形式（\\ :index:`标准形式 <standard form>`\\ ）："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We could ask, what is the probability of seeing a :math:`z` value from equation :eq:`zvalue-for-"
+"difference` of that magnitude?  Recall that this :math:`z`-value is the equivalent of "
+":math:`\\overline{x}_B - \\overline{x}_A`, expressed in deviation form, and we are interested if "
+"this difference is due to chance. So we should ask, what is the probability of getting a value of "
+":math:`z` **greater** than this, or **smaller** that this, depending on the case?"
+msgstr ""
+"我们可以问：从公式 :eq:`zvalue-for-difference` 得到这样大小的 :math:`z` 值的概率是多少？回想一下，这个 :math:`z` 值就是以离差形式表示的 "
+":math:`\\overline{x}_B - \\overline{x}_A`\\ ，而我们关心的是这一差异是否由偶然造成。因此应当问：得到\\ **大于**\\ 该值或者\\ "
+"**小于**\\ 该值（视具体情况而定）的 :math:`z` 值的概率是多少？"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The only question that remains is what is a suitable value for :math:`\\sigma`?  As we have seen "
+"before, when we have a large enough reference set, then we can use the value of :math:`\\sigma` "
+"from the historical data, called an *external estimate*. Or we can use an *internal estimate* of "
+"spread; both approaches are discussed below."
+msgstr ""
+"剩下的唯一问题是，\\ :math:`\\sigma` 取什么值合适？如前所述，如果有足够大的参考集，就可以使用由历史数据得到的 :math:`\\sigma` 值，称为\\ "
+"**外部估计值**\\ 。也可以使用散布的\\ **内部估计值**\\ ；下面讨论这两种方法。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Now we know the approach required, using the above 6 steps, to determine if there was a "
+"significant difference. And we know the assumptions that are required: normally distributed and "
+"independent samples. But how can we be sure our data are independent?  This is the most critical "
+"aspect, so let's look at a few cases and discuss, then we will return to our example and calculate"
+" the :math:`z`-values with both an *external* and *internal* estimate of spread."
+msgstr ""
+"现在我们知道了如何用上面的 6 "
+"个步骤来判断是否存在显著差异，也知道了所需的假设：样本服从正态分布并且独立。但怎样才能确定数据是独立的呢？这是最关键的方面，所以我们先看几个例子并加以讨论，然后再回到原来的例子，分别用散布的\\ "
+"**外部**\\ 估计值和\\ **内部**\\ 估计值计算 :math:`z` 值。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Discuss whether these experiments would lead to :index:`independent data <single: independence>` "
+"or not, and how we might improve the situation."
+msgstr "请讨论这些实验能否得到\\ :index:`独立的数据 <single: independence>`\\ ，以及可以如何改进。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing a new coating to repel moisture. The coating is applied to packaging sheets that "
+"are already hydrophobic, however this coating enhances the moisture barrier property of the sheet."
+" In the lab, we take a large packaging sheet and divide it into 16 blocks. We coat the sheet as "
+"shown in the figure and then use the :math:`n_A=8` and :math:`n_B=8` values of hydrophobicity to "
+"judge if coating B is better than coating A."
+msgstr ""
+"我们正在测试一种用来防潮的新涂层。该涂层涂在本来就具有疏水性的包装片材上，不过它可以增强片材的阻湿性能。在实验室中，我们取一张大的包装片材，把它分成 16 个方块。按图中所示对片材进行涂覆，然后用"
+" :math:`n_A=8` 和 :math:`n_B=8` 个疏水性的值来判断涂层 B 是否优于涂层 A。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A square sheet divided into a grid of four rows and four columns. The eight squares in the top two"
+" rows are labelled A, and the eight squares in the bottom two rows are labelled B."
+msgstr "一张正方形片材，划分成四行四列的网格。上面两行的八个方块标为 A，下面两行的八个方块标为 B。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Some problems with this approach:"
+msgstr "这种做法存在一些问题："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The packaging sheet to which the new coating is applied may not be uniform. The sheet is already "
+"hydrophobic, but the hydrophobicity is probably not evenly spread over the sheet, nor are any of "
+"the other physical properties of the sheet. When we measure the moisture repelling property with "
+"the different coatings applied, we will not have an accurate measure of whether coating A or B "
+"worked better. We must randomly assign blocks A and B on the packaging sheet."
+msgstr ""
+"涂覆新涂层的包装片材可能并不均匀。片材本来就具有疏水性，但疏水性很可能并不是均匀分布在整张片材上的，片材的其他物理性质也是如此。当我们测量涂有不同涂层的片材的防潮性能时，就无法准确衡量涂层 A "
+"和涂层 B 哪一个效果更好。我们必须把 A 和 B 随机分配给包装片材上的各个方块。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Even so, this may still be inadequate, because what if the packaging sheet selected has overly "
+"high or low hydrophobicity (i.e. it is not representative of regular packaging sheets). What "
+"should be done is that random packaging sheets should be selected, and they should be selected "
+"across different lots from the sheet supplier (sheets within one lot are likely to be more similar"
+" than between lots). Then on each sheet we apply coatings A and B, in a random order on each "
+"sheet."
+msgstr ""
+"即便如此，这可能仍然不够，因为所选的包装片材的疏水性可能过高或过低（即它不能代表普通的包装片材）。应当做的是随机选取包装片材，并且要从片材供应商的不同批号中选取（同一批号内的片材彼此之间可能比不同批号的片材更相似）。然后，在每一张片材上都涂覆涂层"
+" A 和 B，并且在每张片材上采用随机的顺序。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is tempting to apply coating A and B to one half of the various sheets and measure the "
+"*difference* between the moisture repelling values from each half. It is tempting because this "
+"approach would cancel out any base variation between different sheets, as long as that variation "
+"is present across the entire sheet. Then we can go on to assess if this difference is significant."
+msgstr ""
+"人们很容易想到这样的做法：在多张片材上，把涂层 A 和 B 各涂在片材的一半上，然后测量两半的防潮性能值之间的\\ **差值**\\ "
+"。这种做法之所以吸引人，是因为它可以消除不同片材之间的基础变异，只要这种变异存在于整张片材上。然后就可以评估这一差值是否显著。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"There is nothing wrong with this methodology, however, there is a different, specific test for "
+"paired data, covered in a :ref:`later section <univariate_paired_tests>`. If you use the above "
+"test, you violate the assumption in step 5, which requires that :math:`\\overline{x}_A` and "
+":math:`\\overline{x}_B` be independent. Values within group A and B are independent, but not their"
+" sample averages, because the two halves of a sheet share that sheet's properties."
+msgstr ""
+"这种方法没有什么不对，但是对于配对数据，有一种不同的专用检验，将在\\ :ref:`后面的一节 <univariate_paired_tests>`\\ 中介绍。如果使用上面的检验，就违反了步骤 "
+"5 中的假设，该假设要求 :math:`\\overline{x}_A` 与 :math:`\\overline{x}_B` 相互独立。A 组和 B "
+"组各自内部的值是独立的，但两组的样本平均值不是独立的，因为一张片材的两半具有这张片材共同的性质。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing an alternative, cheaper raw material in our process, but want to be sure our "
+"product's final properties are unaffected. Our raw material dispensing system will need to be "
+"modified to dispense material B. This requires the production line to be shut down for 15 hours "
+"while the new dispenser, lent from the supplier, is installed. The new supplier has given us 8 "
+"representative batches of their new material to test, and each test will take 3 hours. We are "
+"inclined to run these 8 batches over the weekend: set up the dispenser on Friday night (15 hours),"
+" run the tests from Saturday noon to Sunday noon, then return the line back to normal for Monday's"
+" shift. How might we violate the assumptions required by the data analysis steps above when we "
+"compare 8 batches of material A (collected on Thursday and Friday) to the 8 batches from material "
+"B (from the weekend)?  What might we do to avoid these problems?"
+msgstr ""
+"我们正在过程中测试一种更便宜的替代原材料，但希望确保产品的最终性质不受影响。为了输送材料 B，需要对原材料输送系统进行改造。这要求生产线停产 15 "
+"小时，以便安装从供应商借来的新输送装置。新供应商给了我们 8 个有代表性的批次的新材料用于测试，每次测试需要 3 小时。我们倾向于在周末测试这 8 个批次：星期五晚上安装输送装置（15 "
+"小时），从星期六中午到星期日中午进行测试，然后把生产线恢复正常，供星期一的班次使用。当我们把材料 A 的 8 个批次（在星期四和星期五收集）与材料 B 的 8 "
+"个批次（来自周末）进行比较时，可能会怎样违反上述数据分析步骤所需的假设？可以采取什么措施来避免这些问题？"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The 8 tests are run sequentially, so **any changes** in conditions between these 8 runs and the 8 "
+"runs from material A will be :index:`confounded <single: confounding>` (confused) in the results. "
+"List some actual scenarios how confounding between the weekday and weekend experiments occur:"
+msgstr ""
+"这 8 次测试是依次进行的，因此，这 8 次实验与材料 A 的 8 次实验之间在条件上的\\ **任何变化**\\ ，都会在结果中\\ :index:`混杂 <single: "
+"confounding>`\\ （混淆）在一起。请列出一些实际的情形，说明工作日实验与周末实验之间的混杂是如何发生的："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"For example, the staff running the equipment on the weekend are likely not the same staff that run"
+" the equipment on weekdays."
+msgstr "例如，周末操作设备的人员，很可能不是工作日操作设备的那些人员。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The change in the dispenser may have inadvertently modified other parts of the process, and in "
+"fact the dispenser itself might be related to product quality."
+msgstr "更换输送装置时，可能无意中改动了过程的其他部分；事实上，输送装置本身也可能与产品质量有关。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The samples from the tests will be collected and only analyzed in the lab on Monday, whereas the "
+"samples from material A are usually analyzed on the same day: that waiting period may degrade the "
+"sample."
+msgstr "测试所得的样品收集之后，要到星期一才在实验室进行分析，而材料 A 的样品通常当天就进行分析：这段等待时间可能会使样品变质。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This confounding with all these other, potential factors means that we will not be able to "
+"determine whether material B caused a true difference, or whether it was due to the other "
+"conditions."
+msgstr "与所有这些其他潜在因素的混杂意味着，我们无法确定真实的差异是由材料 B 造成的，还是由其他条件造成的。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is certainly expensive and impractical to randomize the runs in this case. "
+":index:`Randomization` would mean we randomly run the 16 tests, with the A and B chosen in random "
+"order, e.g. ``A B A B A A B B A A B B B A B A``. This particular randomization sequence would "
+"require changing the dispenser 10 times."
+msgstr ""
+"在这种情况下，对各次实验进行随机化无疑既昂贵又不切实际。\\ :index:`随机化 <Randomization>`\\ 意味着随机地进行 16 次测试，以随机顺序选择 A 和 B，例如 ``A"
+" B A B A A B B A A B B B A B A``\\ 。这一随机化顺序需要更换输送装置 10 次。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"One suboptimal sequence of running the system is ``A A A A B B B B A A A A B B B B``. This "
+"requires changing the dispenser 4 times (one extra change to get the system back to material A). "
+"We run each (``A A A A B B B B``) sequence on two different weekends, changing the operating staff"
+" between the two groups of 8 runs, making sure the sample analysis follows the usual protocols: so"
+"  we reduce the chance of confounding the results."
+msgstr ""
+"一种次优的实验顺序是 ``A A A A B B B B A A A A B B B B``\\ 。这需要更换输送装置 4 次（其中额外的一次是为了把系统恢复到材料 "
+"A）。我们在两个不同的周末各运行一次这样的顺序（\\ ``A A A A B B B B``\\ ），在两组各 8 "
+"次的实验之间更换操作人员，并确保样品分析遵循通常的规程：这样就降低了结果发生混杂的可能性。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Randomization might be expensive and time-consuming in some studies, but it is the insurance we "
+"require to avoid being misled. These two examples demonstrate this principle: **block what you can"
+" and randomize what you cannot** (see :index:`blocking <single: blocking; in experimental "
+"design>`). We will review these concepts again in the :ref:`design and analysis of experiments "
+"section <SECTION-design-analysis-experiments>`. If the change being tested is expected to improve "
+"the process, then we must follow these precautions to avoid a process upgrade/modification  that "
+"does not lead to the expected improvement; or the converse - a missed opportunity of implementing "
+"a change for the better."
+msgstr ""
+"在某些研究中，随机化可能既昂贵又耗时，但它是避免被误导所需要的保险。这两个例子说明了如下原则：\\ **能划分区组的就划分区组，不能划分区组的就随机化**\\ （见\\ :index:`划分区组 "
+"<single: blocking; in experimental design>`\\ ）。我们将在\\ :ref:`实验设计与分析 <SECTION-design-analysis-"
+"experiments>`\\ "
+"部分再次讨论这些概念。如果预期所测试的改变会改进过程，就必须遵循这些预防措施，以免对过程进行升级或改造之后却没有得到预期的改进；或者相反，错过实施一项有益改变的机会。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "External and internal estimates of spread"
+msgstr "散布的外部估计值和内部估计值"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to recap the progress so far, we are aiming to test if there is a *significant, long-term "
+"difference* between two systems: A and B. We showed the most reliable way to test this difference "
+"is to compare it with a body of historical data, with the comparison made in the same way as when "
+"the data from system A and B were acquired; this requires no additional assumptions, and even "
+"allows one to run experiments for system B in a **non-independent** way."
+msgstr ""
+"回顾一下到目前为止的进展：我们的目标是检验两个系统 A 与 B 之间是否存在\\ **显著的长期差异**\\ "
+"。我们已经说明，检验这种差异最可靠的方法是把它与大量历史数据进行比较，并且比较的方式与获取系统 A 和系统 B 的数据时的方式相同；这不需要额外的假设，甚至允许以\\ **不独立的**\\ "
+"方式进行系统 B 的实验。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"But, because we do not always have a large and relevant body of data available, we can calculate "
+"the difference between A and B and test if this difference could have occurred by chance alone. "
+"For that we use equation :eq:`zvalue-for-difference`, but we need an estimate of the spread, "
+":math:`\\sigma`."
+msgstr ""
+"但是，由于我们并不总是拥有大量适用的数据，所以可以计算 A 与 B 之间的差异，并检验这一差异是否可能仅由偶然产生。为此，我们使用公式 :eq:`zvalue-for-difference`\\ "
+"，但需要一个散布的估计值 :math:`\\sigma`\\ 。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**External estimate of spread**"
+msgstr "**散布的外部估计值**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The question we turn to now is what value to use for :math:`\\sigma`  in equation :eq:`zvalue-for-"
+"difference`. We got to that equation by assuming we have no historical, external data. But what if"
+" we did have some external data?  We could at least estimate :math:`\\sigma` from that.  For "
+"example, the 300 historical batch yields has :math:`\\sigma = 6.61`."
+msgstr ""
+"现在要讨论的问题是，公式 :eq:`zvalue-for-difference` 中的 :math:`\\sigma` "
+"应该用什么值。我们在推导该公式时，假设没有历史的外部数据。但如果有一些外部数据呢？那么至少可以由这些数据估计 :math:`\\sigma`\\ 。例如，300 个历史批次收率的 "
+":math:`\\sigma = 6.61`\\ 。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-difference` by using the"
+" hypothesis that the value :math:`\\mu_B - \\mu_A = 0`. In other words we are making a statement, "
+"or a test of significance. Then we calculate this :math:`z`-value and its associated *cumulative "
+"probability*:"
+msgstr ""
+"利用 :math:`\\mu_B - \\mu_A = 0` 这一假设，检查得到 :eq:`zvalue-for-difference` 中的 :math:`z` "
+"值的概率。换句话说，我们作出一个陈述，即进行一次显著性检验。然后计算这个 :math:`z` 值及其相应的\\ **累积概率**\\ ："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of seeing a :math:`z`-value from :math:`-\\infty` up to 1.03 is 84.8% (use "
+"``norm.cdf(1.03)`` from ``scipy.stats``). But we are interested in the probability of obtaining a "
+":math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a "
+"value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of "
+"obtaining a :math:`z`-value of 1.03 or larger?  It is (100-84.8)% = 15.2%, which means that a "
+"difference at least as large as system B's occurs in 15.2% of cases when system B has no effect."
+msgstr ""
+"得到从 :math:`-\\infty` 到 1.03 之间的 :math:`z` 值的概率为 84.8%（使用 ``scipy.stats`` 中的 ``norm.cdf(1.03)``\\ "
+"）。但我们关心的是得到\\ **大于**\\ 该值的 :math:`z` 值的概率。为什么？因为 :math:`z=0` 表示没有改进，而 :math:`z<0` 表示系统 B 比系统 A "
+"差。那么，得到 1.03 或更大的 :math:`z` 值的可能性有多大？是 (100-84.8)% = 15.2%，这意味着在系统 B 没有效应的情况下，有 15.2% 的情况会出现至少与系统 "
+"B 的差异一样大的差异。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We interpret this number of \"15.2%\" in the summary section, but let's finally look at what "
+"happens if we have no historical data - then we generate an *internal* estimate of :math:`\\sigma`"
+" from the 20 experimental runs alone."
+msgstr "我们将在总结部分解释“15.2%”这个数字。最后再来看看没有历史数据时该怎么办：这时，我们仅由 20 次实验得到 :math:`\\sigma` 的\\ **内部**\\ 估计值。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**Internal estimate of spread**"
+msgstr "**散布的内部估计值**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The sample variance from each system was :math:`s_A^2 = 6.81^2` and :math:`s_B^2 = 6.70^2`, and in"
+" this case it happened that :math:`n_A = n_B = 10`, although the sample sizes do not necessarily "
+"have to be the same."
+msgstr ""
+"两个系统的样本方差分别为 :math:`s_A^2 = 6.81^2` 和 :math:`s_B^2 = 6.70^2`\\ 。在这个例子中恰好有 :math:`n_A = n_B = 10`\\"
+" ，不过两个样本的大小不一定要相同。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are comparable (there is a :ref:`test for that below "
+"<univariate_pooled_variance>`), then we can calculate a :index:`pooled variance`, :math:`s_P^2`, "
+"which is a weighted average of the sampled variances:"
+msgstr ""
+"如果两个方差相近（下面有\\ :ref:`针对这一点的检验 <univariate_pooled_variance>`\\ ），就可以计算\\ :index:`合并方差 <pooled "
+"variance>` :math:`s_P^2`\\ ，它是各样本方差的加权平均值："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now using this value of :math:`s_P` instead of :math:`\\sigma` in :eq:`zvalue-for-difference`:"
+msgstr "现在，在 :eq:`zvalue-for-difference` 中用这个 :math:`s_P` 值代替 :math:`\\sigma`\\ ："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using "
+"the :math:`t`-distribution with 18 degrees of freedom (use ``1 - t.cdf(z, df=18)`` with the "
+"unrounded :math:`z`, as the code below does). We use a :math:`t`-distribution because an estimate "
+"of the variance is used, :math:`s_p^2`, not a population variance, :math:`\\sigma^2`."
+msgstr ""
+"利用自由度为 18 的 :math:`t` 分布，可以算出得到大于该值的 :math:`z` 值的概率为 16.4%（使用 ``1 - t.cdf(z, df=18)``\\ ，其中 "
+":math:`z` 不进行舍入，如下面的代码所示）。我们使用 :math:`t` 分布，是因为使用的是方差的估计值 :math:`s_p^2`\\ ，而不是总体方差 "
+":math:`\\sigma^2`\\ 。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"As an aside: we used a normal distribution for the external :math:`\\sigma` and a "
+":math:`t`-distribution for the internal :math:`s`. Both cases had a similar value for :math:`z` "
+"(compare :math:`z = 1.01` to :math:`z = 1.03`). Note however that the probabilities are higher in "
+"the :math:`t`-distribution's tails, which means that even though we have similar :math:`z`-values,"
+" the probability is greater: 16.4% against 15.2%. While this difference is not much from a "
+"practical point of view, it illustrates the difference between the :math:`t`-distribution and the "
+"normal distribution."
+msgstr ""
+"顺便说一下：对于外部的 :math:`\\sigma`\\ ，我们使用正态分布；对于内部的 :math:`s`\\ ，我们使用 :math:`t` 分布。两种情况下的 :math:`z` "
+"值相近（比较 :math:`z = 1.01` 与 :math:`z = 1.03`\\ ）。但请注意，\\ :math:`t` 分布尾部的概率较高，这意味着尽管 :math:`z` "
+"值相近，概率却更大：16.4%，而不是 15.2%。虽然从实用的角度来看这一差别不大，但它说明了 :math:`t` 分布与正态分布之间的差别。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The results from this section were achieved by only using the 20 experimental runs, no external "
+"data. However, it made some strong assumptions:"
+msgstr "本节的结果只使用了 20 次实验的数据，没有使用外部数据。但是，它作了一些很强的假设："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The variances of the two samples are comparable, and can :ref:`therefore be pooled "
+"<univariate_pooled_variance>` to provide an estimate of :math:`\\sigma`."
+msgstr "两个样本的方差相近，\\ :ref:`因此可以合并 <univariate_pooled_variance>`\\ ，从而给出 :math:`\\sigma` 的估计值。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual assumption of independence within each sample is made (which we know not to be true for "
+"many practical engineering cases)."
+msgstr "作了通常的假设，即每个样本内部是独立的（我们知道，在许多实际的工程问题中这并不成立）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The assumption of independence between the samples is also made (this is more likely to be true in"
+" this example, because the first runs to acquire data for A are not likely to affect the runs for "
+"system B)."
+msgstr "还假设两个样本之间是独立的（在这个例子中，这一假设更有可能成立，因为先进行的、用于获取 A 的数据的实验不太可能影响系统 B 的实验）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Each sample, A and B, is assumed to be normally distributed."
+msgstr "假设样本 A 和样本 B 都服从正态分布。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are not comparable, do not pool them. Use the variance of each sample in the "
+"denominator, :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}`, and a :math:`t`-distribution with these "
+"degrees of freedom:"
+msgstr ""
+"如果两个方差不相近，就不要合并它们。在分母中使用每个样本各自的方差，即 :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}`\\ ，并使用具有如下自由度的 :math:`t`"
+" 分布："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This is the :index:`Welch test <single: Welch test>`. For the two systems it gives the same result"
+" as the pooled test, because the samples have the same size and almost the same variance:"
+msgstr "这就是 :index:`Welch 检验 <single: Welch test>`\\ 。对于这两个系统，它给出的结果与合并方差的检验相同，因为两个样本的大小相同，方差也几乎相同："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The Welch test does not need comparable variances, so you can also use it when you do not know "
+"whether they are, without testing that first."
+msgstr "Welch 检验不要求方差相近，因此，当您不知道它们是否相近时，也可以使用它，而不必先对此进行检验。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Summary and comparison of methods"
+msgstr "各种方法的总结与比较"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let's compare the 3 estimates. Recall our aim is to convince ourself/someone that system B will "
+"have better long-term performance than the current system A."
+msgstr "下面比较这 3 个估计值。请回想一下，我们的目标是使自己或他人相信，系统 B 的长期表现会优于当前的系统 A。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If we play devil's advocate, our :index:`null hypothesis` is that system B has no effect. Then it "
+"is up to us to prove, convincingly, that the change from A to B has a systematic, permanent "
+"effect. Each calculated probability is the chance of seeing a difference at least as large as ours"
+" if system B really has no effect. A small value means the data are hard to explain without a real"
+" effect; it is not the probability that system B is no better."
+msgstr ""
+"如果站在反对者的立场上，我们的\\ :index:`原假设 <null hypothesis>`\\ 就是系统 B 没有效应。于是，要由我们来令人信服地证明，从 A 改为 B "
+"具有系统性的、持久的效应。每个计算出的概率，都是在系统 B 确实没有效应的情况下，出现至少与我们的差异一样大的差异的可能性。这个值很小，说明如果没有真实的效应就很难解释这些数据；它并不是系统 B "
+"不优于系统 A 的概率。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using only reference data: 11% (about 1 in 10)"
+msgstr "只使用参考数据：11%（约每 10 次有 1 次）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the 20 experimental runs, but an external estimate of :math:`\\sigma`: 15.2% (about 1 in 7)"
+msgstr "使用 20 次实验，但采用 :math:`\\sigma` 的外部估计值：15.2%（约每 7 次有 1 次）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using the 20 experimental runs only, no external data: 16.4% (about 1 in 6)"
+msgstr "只使用 20 次实验，没有外部数据：16.4%（约每 6 次有 1 次）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The reference data method shows that 11% of the comparisons within the historical data, where "
+"nothing was changed, gave a difference at least as large as the one from the trial with system B. "
+"A risk-averse company may want this number to be around 5%, or as low as 1% (1 in 100), before "
+"accepting that the new system performs better; the size of the improvement must then still be "
+"weighed against the cost."
+msgstr ""
+"参考数据的方法表明，在没有作任何改变的历史数据内部进行的比较中，有 11% 得到的差异至少与系统 B 试验中的差异一样大。规避风险的公司在承认新系统表现更好之前，可能希望这个数字在 5% "
+"左右，或者低至 1%（100 次中有 1 次）；之后仍须在改进的大小与成本之间进行权衡。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"When constructing the reference set, we have to be sure the reference data are appropriate. Were "
+"the reference data acquired under conditions that were similar to the time in which data from "
+"system B were acquired?  In this example, they were, but in practice, careful inspection of plant "
+"records must be made to verify this."
+msgstr "在构造参考集时，必须确保参考数据是合适的。获取参考数据时的条件，是否与获取系统 B 的数据时的条件相似？在这个例子中是相似的，但在实践中，必须仔细检查工厂的记录来核实这一点。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The other two methods mainly use the experimental data, and provide essentially the same answer "
+"*in this case study*, though that is not always the case. The main point here is that our "
+"experimental data are usually not independent. However, by careful planning, and expense, we can "
+"meet the requirement of independence by randomizing the order in which we acquire the data. "
+"Randomization is the insurance (cost) we pay so that we do not have to rely on a large body of "
+"prior reference data. But in some cases it is not possible to randomize, so blocking is required. "
+"More on blocking in the :ref:`design of experiments section <DOE_blocking_section>`."
+msgstr ""
+"另外两种方法主要使用实验数据，并且\\ **在这个案例中**\\ "
+"给出的答案基本相同，不过情况并不总是如此。这里的要点是，我们的实验数据通常不是独立的。但是，通过仔细的规划并付出一定的费用，可以对获取数据的顺序进行随机化，从而满足独立性的要求。随机化是我们付出的保险（成本），使我们不必依赖大量先前的参考数据。但在某些情况下无法进行随机化，这时就需要划分区组。关于划分区组的更多内容，见\\"
+" :ref:`实验设计部分 <DOE_blocking_section>`\\ 。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for no difference with a confidence interval"
+msgstr "用置信区间检验是否没有差异"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A question such as \"does a cheaper material B work as well as material A?\" is two-sided: a "
+"change in either direction matters, and a two-sided :ref:`confidence interval "
+"<univariate_confidence_intervals>` for :math:`\\mu_B - \\mu_A` answers it. If the interval spans "
+"zero, the data show no evidence of a difference at that confidence level. The width of the "
+"interval shows how large a difference, in either direction, the data cannot rule out. To claim "
+"that B works as well as A, first state the largest difference that would not matter in practice; "
+"the claim is supported only if the whole interval lies inside that margin."
+msgstr ""
+"像“更便宜的材料 B 是否和材料 A 一样好？”这样的问题是双侧的：向任一方向的变化都很重要，可以用 :math:`\\mu_B - \\mu_A` 的双侧\\ :ref:`置信区间 "
+"<univariate_confidence_intervals>`\\ "
+"来回答。如果区间跨越零，那么在该置信水平下，数据没有显示出存在差异的证据。区间的宽度说明，数据无法排除的任一方向上的差异有多大。要声称 B 和 A "
+"一样好，首先要说明在实际应用中无关紧要的最大差异是多少；只有当整个区间都位于这一界限之内时，这一说法才得到支持。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval bounds the :math:`z`-value of :eq:`zvalue-for-difference` between the critical values"
+" :math:`-c_t` and :math:`+c_t`, with the :ref:`pooled variance <univariate_eqn_pooled_variance>`, "
+":math:`s_P^2`, in place of :math:`\\sigma^2`, and then rearranges for :math:`\\mu_B - \\mu_A`:"
+msgstr ""
+"该区间把 :eq:`zvalue-for-difference` 的 :math:`z` 值限制在临界值 :math:`-c_t` 与 :math:`+c_t` 之间，其中用\\ "
+":ref:`合并方差 <univariate_eqn_pooled_variance>` :math:`s_P^2` 代替 :math:`\\sigma^2`\\ ，然后对 "
+":math:`\\mu_B - \\mu_A` 进行移项整理："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The critical value :math:`c_t` comes from the :math:`t`-distribution with :math:`n_A + n_B - 2` "
+"degrees of freedom. Because that distribution is symmetric, and the excluded area is split equally"
+" between its two tails (2.5% in each for a 95% interval), the interval is symmetric about "
+":math:`\\overline{x}_B - \\overline{x}_A`: it treats a decrease and an increase alike. With an "
+"external :math:`\\sigma` in place of :math:`s_P`, the critical value :math:`c_n` comes from the "
+"normal distribution instead."
+msgstr ""
+"临界值 :math:`c_t` 来自自由度为 :math:`n_A + n_B - 2` 的 :math:`t` 分布。由于该分布是对称的，并且被排除的面积平均分配到两侧尾部（对于 95% "
+"的区间，每侧为 2.5%），所以该区间关于 :math:`\\overline{x}_B - \\overline{x}_A` 对称：它对降低和提高同等看待。如果用外部的 "
+":math:`\\sigma` 代替 :math:`s_P`\\ ，那么临界值 :math:`c_n` 就来自正态分布。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Suppose the question for the yield example were whether system B changes the yield in either "
+"direction. With the pooled variance and the 18 degrees of freedom of the internal estimate, the 20"
+" runs give the 95% interval :math:`-3.31 \\leq \\mu_B - \\mu_A \\leq 9.39`:"
+msgstr ""
+"假设收率例子的问题是，系统 B 是否使收率向任一方向发生变化。利用合并方差以及内部估计值的 18 个自由度，由这 20 次实验得到 95% 的区间 :math:`-3.31 \\leq "
+"\\mu_B - \\mu_A \\leq 9.39`\\ ："
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval spans zero, so the 20 runs show no evidence, at the 95% level, that system B changes "
+"the yield. The interval is also wide: these runs cannot rule out a long-term change in yield "
+"anywhere from a loss of 3.31 to a gain of 9.39 percentage points."
+msgstr ""
+"该区间跨越零，因此在 95% 的水平下，这 20 次实验没有显示出系统 B 使收率发生变化的证据。该区间也很宽：从收率损失 3.31 个百分点到增加 9.39 "
+"个百分点，这些实验都无法排除收率发生这样的长期变化。"

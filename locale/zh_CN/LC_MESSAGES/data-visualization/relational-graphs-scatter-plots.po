@@ -1,0 +1,273 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Relational graphs: scatter plots"
+msgstr "关系图：散点图"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This is a plot many people are comfortable using. It helps you understand the relationship between"
+" two variables - a :index:`bivariate plot <pair: bivariate plot; visualization>` - as opposed to "
+"the previous charts that are univariate. A :index:`scatter plot <pair: scatter plot; "
+"visualization>` is a collection of points shown inside a box formed by two axes at 90 degrees to "
+"each other. The marker's position is located at the intersection of the values shown on the "
+"horizontal (*x*) axis and vertical (*y*) axis."
+msgstr ""
+"这是许多人都习惯使用的一种图。它帮助您了解两个变量之间的关系，是一种\\ :index:`双变量图 <pair: bivariate plot; visualization>`\\ "
+"，而前面的图都是单变量图。\\ :index:`散点图 <pair: scatter plot; visualization>`\\ 是一组点，显示在由两条互成 90 "
+"度的坐标轴构成的方框之内。标记的位置是横轴（\\ *x* 轴）与纵轴（\\ *y* 轴）上所示数值的交点。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The unspoken intention of a scatter plot is usually to ask the reader to draw a causal "
+"relationship between the two variables. However, not all scatter plots actually show causal "
+"phenomena, as the figure below tries to convince you:"
+msgstr "散点图未明说的意图，通常是让读者得出两个变量之间存在因果关系的结论。然而，并非所有散点图都真正显示因果现象，下图就试图说明这一点："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a "
+"temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50"
+" kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413"
+" degrees. The right plot shows the bone mineral density, in grams per square centimetre, against "
+"the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs "
+"to about 0.75 near 800 hairs, with more scatter than in the left plot."
+msgstr ""
+"两幅并排的散点图。左图显示蒸气压（单位为 kPa）对温度（单位为华氏度）：大约 250 个点位于一条窄带中，从 425 度时的约 50 kPa 下降到 497 度时的 25 kPa，另有四个点在 "
+"400 到 413 度之间，高于 60 kPa。右图显示骨密度（单位为克每平方厘米）对头皮每平方英寸的白发根数：50 个点从接近 250 根时的约 1.05 下降到接近 800 根时的约 "
+"0.75，比左图更分散。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The left-hand plot shows measurements from a distillation column: the vapour pressure of the "
+"product falls as a temperature in the column rises, because of a real physical mechanism. (The "
+"data set does not state the unit of the vapour pressure; we take it to be kPa.) The right-hand "
+"plot shows (simulated) data of the number of white hairs on a person's scalp against their bone "
+"mineral density. The negative correlation is just as clear, yet neither variable causes the other:"
+" both change with a third variable that is not on the plot, the person's age. Such a hidden third "
+"variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter "
+"plot shows the association between two variables; it cannot, on its own, tell you whether that "
+"association is causal. The most reliable way to establish causality is to deliberately change one "
+"variable, in randomized order, and observe the response, which is the subject of the chapter on "
+":ref:`designed experiments <SECTION-design-analysis-experiments>`."
+msgstr ""
+"左图显示一座精馏塔的测量值：由于真实的物理机理，产品的蒸气压随塔内某处温度的升高而下降。（该数据集没有说明蒸气压的单位，这里假设为 "
+"kPa。）右图显示（模拟的）数据，即一个人头皮上的白发根数与其骨密度。负相关同样明显，但两个变量都不是另一个变量的原因：两者都随图中没有显示的第三个变量（人的年龄）而变化。这种隐藏的第三个变量称为\\"
+" :index:`潜伏变量 <pair: lurking variable; scatter plot>`\\ （\\ *lurking variable*\\ "
+"）。散点图显示两个变量之间的关联，但仅凭散点图本身，无法判断这种关联是不是因果关系。确定因果关系最可靠的方法，是按随机化的顺序有意地改变一个变量，并观察响应，这就是\\ :ref:`设计实验 "
+"<SECTION-design-analysis-experiments>`\\ 一章的主题。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This source code generates similar, but not identical, figures to those shown here in the text."
+msgstr "这段源代码生成的图与本书中显示的图相似，但不完全相同。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "When you read a scatter plot, look for:"
+msgstr "阅读散点图时，请注意以下几点："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the direction of the association: whether the points rise or fall together;"
+msgstr "关联的方向：各点是一起上升，还是一起下降；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "its shape and strength: a line or a curve, and how closely the points follow it;"
+msgstr "关联的形状和强度：是直线还是曲线，各点与它的贴近程度如何；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the spread of the points: whether it stays the same along the horizontal axis;"
+msgstr "各点的离散程度：沿横轴是否保持不变；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "groups: clusters of points with space between them;"
+msgstr "群组：彼此之间有间隔的点的聚类；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "points that lie far from a group or from the trend;"
+msgstr "远离某个群组或远离趋势的点；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"a third variable, when the colour or the size of a marker shows one: whether it changes along the "
+"trend or from one group to the next."
+msgstr "用标记的颜色或大小来表示的第三个变量（如果有）：它是沿趋势变化，还是在不同群组之间变化。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and"
+" for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>` "
+"for a curve and for a spread that changes."
+msgstr ""
+"后面各章要用到这些内容。阅读\\ :ref:`得分图 <LVM_interpreting_scores>`\\ 时，要寻找群组以及远离群组的点；阅读\\ :ref:`残差图 <LS-"
+"investigating-an-existing-linear-model>`\\ 时，要寻找曲线形状以及发生变化的离散程度。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Strive for graphical excellence by doing the following:"
+msgstr "请通过以下做法，力求作出优秀的图形："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data "
+"have, small or large, so the tick labels are what show the size of the variation (see the "
+":ref:`tips on axes and frames <visualization_axes_and_frames>`)."
+msgstr ""
+"使每条坐标轴的范围尽可能紧凑。紧凑的坐标轴会使数据的变异填满整幅图，无论这种变异是大是小，因此只有刻度标签才能显示变异的大小（见\\ :ref:`关于坐标轴和边框的建议 "
+"<visualization_axes_and_frames>`\\ ）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Avoid heavy grid lines."
+msgstr "避免使用粗重的网格线。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Use the least amount of ink."
+msgstr "使用最少的着墨量。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Do not distort the axes."
+msgstr "不要使坐标轴失真。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that "
+"relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a "
+"sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, "
+"despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled "
+"the share was 1.7% to 9.3%."
+msgstr ""
+"有人担心别人看不懂自己的 2D 散点图，这种担心是没有根据的。\\ :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__\\ （\\ "
+"*Visual Display of Quantitative Information*\\ ，第 83 页）指出，在美国、德国和英国日报的一个样本（1974 年至 1980 "
+"年）中，散点图这类关系图只占统计图形的 0.5% 或更少，在五份日报中有四份根本没有；尽管有证据表明 12 岁的儿童就能理解这种图。在抽样的三份日本日报中，这一比例为 1.7% 到 9.3%。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"You will see this in industrial settings as well. The next time you go into an industrial control "
+"room (or look carefully at some screens in online videos), try finding any scatter plots. The "
+"audience is not to blame: it is the producers of these charts who assume the audience is incapable"
+" of interpreting them."
+msgstr ""
+"在工业环境中也会看到这种情况。下次进入工业控制室时（或者仔细观看在线视频中的一些屏幕时），试着找一找有没有散点图。问题不在于看图的人，而在于制作这些图的人，他们认为看图的人没有能力解读散点图。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Assume that if you can understand the plot, so will your audience, provided the plot tells them "
+"what you already know: the quantity and the unit on each axis, and what each marker stands for "
+"(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`)."
+msgstr ""
+"可以认为，如果您能看懂这幅图，您的读者也能看懂，前提是图中说明了您已经知道的内容：每条坐标轴上的量和单位，以及每种标记表示什么（见\\ :ref:`阅读图的步骤 "
+"<visualization_reading_a_plot>`\\ ）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Further improvements can be made to your scatter plots. For example, extend the frames only as far"
+" as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where "
+"appropriate:"
+msgstr ""
+"散点图还可以作进一步的改进。例如，让边框只延伸到数据所及的范围，并在适当时加上\\ :index:`回归直线 <pair: regression line; scatter plot>`\\ ："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The same two scatter plots, of vapour pressure against temperature and of bone mineral density "
+"against the number of white hairs, each with three additions: a straight regression line through "
+"the points, axis lines that extend only over the range of the data, and a box plot of each "
+"variable in the margin, above the plot for the horizontal variable and to the right of the plot "
+"for the vertical variable. The box plots of the left plot mark the points at the lowest "
+"temperatures and at the highest pressures as outliers."
+msgstr ""
+"同样的两幅散点图，分别显示蒸气压对温度、骨密度对白发根数，每幅图都增加了三项内容：一条穿过各点的回归直线；只在数据范围内延伸的坐标轴线；以及位于图边缘的每个变量的箱线图，横轴变量的箱线图在图的上方，纵轴变量的箱线图在图的右侧。左图的箱线图把温度最低和压力最高的点标为异常值。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "You can add box plots and histograms to the side of the axes to aid interpretation:"
+msgstr "可以在坐标轴的旁边加上箱线图和直方图，以帮助解读："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on"
+" axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 "
+"mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are "
+"drawn along the top and along the right side of the scatter plot."
+msgstr ""
+"位置 2 的厚度对位置 1 的厚度的散点图，单位均为密耳，坐标轴从 1450 到 1850，每块板材一个点。各点在两条坐标轴的 1680 "
+"密耳附近形成密集的点云，点云向上倾斜。散点图的上方和右侧画有每个变量的直方图和箱线图。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; "
+"scatter plot>`, and add a fourth variable with the use of colour. A reader judges the area of a "
+"marker :ref:`less accurately than its position <visualization_ranking_of_judgements>`, so the two "
+"axes carry the variables that are read most accurately:"
+msgstr ""
+"通过调整\\ :index:`标记的大小 <single: marker size; scatter plot>`\\ "
+"，可以在图中加入第三个变量；使用颜色，可以加入第四个变量。读者判断标记的面积\\ :ref:`不如判断其位置准确 <visualization_ranking_of_judgements>`\\ "
+"，因此应由两条坐标轴来表示需要最准确地读取的变量："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its "
+"children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on"
+" logarithmic axes. The size of a circle shows the population of the country, and its colour shows "
+"the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher "
+"income have fewer children per woman and a higher life expectancy."
+msgstr ""
+"2007 年 GapMinder World 图的屏幕截图。每个国家用一个圆表示，其位置由每名妇女的子女数（从 1 到 7）对人均收入（从 200 到 40000 "
+"美元）确定，两条轴都是对数坐标。圆的大小表示该国的人口，颜色用彩虹色标表示出生时的预期寿命，从 20 岁到 80 岁。收入较高的国家，每名妇女的子女数较少，预期寿命较长。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`_), shows data until 2007 for:"
+msgstr ""
+"这个例子来自 :index:`GapMinder <single: GapMinder>`\\ （\\ `https://gapminder.org "
+"<https://yint.org/gapminder-example>`__\\ ），显示截至 2007 年的以下数据："
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "income per person (*x*-axis, logarithmic);"
+msgstr "人均收入（\\ *x* 轴，对数坐标）；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "against fertility, in children per woman (*y*-axis, logarithmic);"
+msgstr "与之相对的是生育率，以每名妇女的子女数表示（\\ *y* 轴，对数坐标）；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the size of each data point is proportional to the country's population;"
+msgstr "每个数据点的大小与该国的人口成正比；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the marker colour shows life expectancy at birth (years);"
+msgstr "标记的颜色表示出生时的预期寿命（岁）；"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"and the GapMinder website allows you to \"play\" the graph over time, effectively adding a fifth "
+"dimension to the 2D plot."
+msgstr "GapMinder 网站还可以随时间“播放”这幅图，实际上为 2D 图增加了第五个维度。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is"
+" as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how"
+" the numbers along it progress."
+msgstr ""
+"在对数坐标轴上，相等的距离表示相等的比值：从 400 美元到 4000 美元的一步，与从 4000 美元到 40000 美元的一步一样长。在从坐标轴读取位置之前，请先检查轴上的数字是如何递增的。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such "
+"as a virtual-reality display, using the third spatial dimension to show another variable from the "
+"data set."
+msgstr "这样，在 2D 平面上显示了 5 个维度。利用虚拟现实显示器之类的技术，还可以增加第 6 个维度，即用第三个空间维度来显示数据集中的另一个变量。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Use the hyperlink above to see how countries move towards higher income and lower fertility over "
+"time."
+msgstr "使用上面的超链接，可以看到各国如何随时间向更高的收入和更低的生育率移动。"

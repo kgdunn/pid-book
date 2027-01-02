@@ -1,0 +1,152 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/poisson-distribution.rst
+msgid "Poisson distribution"
+msgstr "Loi de Poisson"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The :index:`Poisson distribution` is useful to characterize rare events (number of cell divisions "
+"in a small time unit), system failures and breakdowns, or number of flaws on a product "
+"(contaminations per cubic millimetre). These are events that have a very small probability of "
+"occurring within a given time interval or unit area (e.g. pump failure probability per minute = "
+"0.000002), but there are many opportunities for the event to possibly occur (e.g. the pump runs "
+"continuously). A key assumption is that the events must be independent, and occur at a constant "
+"average rate over the interval. If one pump breaks down, then the other pumps must not be "
+"affected; if one flaw is produced per unit area of the product, then other flaws that appear on "
+"the product must be independent of the first flaw."
+msgstr ""
+"La :index:`loi de Poisson <Poisson distribution>` est utile pour caractériser des événements rares"
+" (le nombre de divisions cellulaires dans une petite unité de temps), des défaillances et des "
+"pannes de systèmes, ou le nombre de défauts sur un produit (contaminations par millimètre cube). "
+"Ce sont des événements qui ont une très faible probabilité de se produire dans un intervalle de "
+"temps ou une unité de surface donnés (par exemple, la probabilité de défaillance d'une pompe par "
+"minute = 0,000002), mais qui ont de nombreuses occasions de se produire (par exemple, la pompe "
+"fonctionne en continu). Une hypothèse essentielle est que les événements doivent être indépendants"
+" et se produire à un taux moyen constant sur l'intervalle. Si une pompe tombe en panne, les autres"
+" pompes ne doivent pas en être affectées ; si un défaut se produit par unité de surface du "
+"produit, les autres défauts qui apparaissent sur le produit doivent être indépendants du premier."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Let :math:`n` = number of opportunities for the event to occur. If this is a time-based system, "
+"then it would be the number of minutes the pump is running. If it were an area/volume based "
+"system, then it might be the number of square inches or cubic millimetres of the product. Let "
+":math:`p` = probability of the event occurring: e.g. :math:`p = 0.000002` chance per minute of "
+"failure, or :math:`p = 0.002` of a flaw being produced per square inch.  The :index:`rate "
+"parameter <single: rate parameter; Poisson distribution>` at which the event occurs is then given "
+"by :math:`\\eta = np` and is a count of events per unit time or per unit area. A value for "
+":math:`p` can be found using long-term, historical data."
+msgstr ""
+"Soit :math:`n` = le nombre d'occasions pour que l'événement se produise. S'il s'agit d'un système "
+"lié au temps, ce serait le nombre de minutes pendant lesquelles la pompe fonctionne. S'il "
+"s'agissait d'un système lié à une surface ou à un volume, ce pourrait être le nombre de pouces "
+"carrés ou de millimètres cubes du produit. Soit :math:`p` = la probabilité que l'événement se "
+"produise : par exemple, une probabilité de défaillance par minute de :math:`p = 0.000002`, ou une "
+"probabilité de :math:`p = 0.002` qu'un défaut soit produit par pouce carré. Le :index:`paramètre "
+"d'intensité <single: rate parameter; Poisson distribution>`, c'est-à-dire le taux auquel "
+"l'événement se produit, est alors donné par :math:`\\eta = np`\\  ; c'est un nombre d'événements "
+"par unité de temps ou par unité de surface. On peut trouver une valeur de :math:`p` à l'aide de "
+"données historiques à long terme."
+
+#: univariate-review/poisson-distribution.rst
+msgid "There are two important properties:"
+msgstr "Il y a deux propriétés importantes :"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The mean of the distribution, the expected number of events in the interval, is the rate at which "
+"unusual events occur = :math:`\\eta = np`"
+msgstr ""
+"La moyenne de la distribution, c'est-à-dire le nombre attendu d'événements dans l'intervalle, est "
+"le taux auquel les événements inhabituels se produisent = :math:`\\eta = np`"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The variance of the distribution is also :math:`\\eta`. This property is particularly interesting "
+"- state in your own words what this implies."
+msgstr ""
+"La variance de la distribution est aussi :math:`\\eta`. Cette propriété est particulièrement "
+"intéressante : expliquez avec vos propres mots ce qu'elle implique."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Formally, the Poisson distribution can be written as :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, for :math:`x = 0, 1, 2, \\ldots`, with a plot as shown for "
+":math:`\\eta = 4`. Please note the lines are only guides, the probability is only defined at the "
+"integer values marked with a circle."
+msgstr ""
+"Formellement, la loi de Poisson peut s'écrire :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, pour :math:`x = 0, 1, 2, \\ldots`\\  ; le graphique montre le "
+"cas de :math:`\\eta = 4`. Veuillez noter que les lignes ne sont que des guides ; la probabilité "
+"n'est définie qu'aux valeurs entières marquées d'un cercle."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from "
+"0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is "
+"highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line"
+" joins the dots as a guide."
+msgstr ""
+"La loi de Poisson avec eta = 4 : la probabilité p(x) en fonction du nombre d'événements, x, de 0 à"
+" 15, représentée par un point au sommet d'une ligne verticale à chaque nombre entier. La "
+"probabilité est maximale, juste au-dessous de 0,20, en x = 3 et en x = 4, et elle est proche de "
+"zéro à partir de x = 11. Un trait léger relie les points à titre de guide."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an "
+"integer) of this rare event in the same interval of time or unit area as :math:`\\eta` was "
+"measured."
+msgstr ""
+":math:`p(x)` exprime la probabilité qu'il y ait :math:`x` occurrences (ce doit être un entier) de "
+"cet événement rare dans le même intervalle de temps ou la même unité de surface que ceux où "
+":math:`\\eta` a été mesuré."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"*Example*: Equipment in a chemical plant can and will fail. Since it is a rare event, let's use "
+"the Poisson distribution to model the failure rates. Historical records on a plant show that a "
+"particular supplier's pumps are, on average, prone to failure in a month with probability :math:`p"
+" = 0.01` (1 in 100 chance of failure each month). There are 50 such pumps in use throughout the "
+"plant. *What is the probability that* either 0, 1, 3, 6, 10, or 15 *pumps will fail this year?* "
+"(Create a table)"
+msgstr ""
+"*Exemple*\\  : les équipements d'une usine chimique peuvent tomber en panne, et cela arrivera. "
+"Comme il s'agit d'un événement rare, utilisons la loi de Poisson pour modéliser les taux de "
+"défaillance. L'historique d'une usine montre que les pompes d'un certain fournisseur sont, en "
+"moyenne, sujettes à une défaillance au cours d'un mois avec une probabilité :math:`p = 0.01` (1 "
+"chance sur 100 de défaillance chaque mois). Il y a 50 pompes de ce type en service dans l'ensemble"
+" de l'usine. *Quelle est la probabilité que* 0, 1, 3, 6, 10 ou 15 *pompes tombent en panne cette "
+"année ?* (Créez un tableau)"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.25% chance"
+msgstr "0,25 % de probabilité"
+
+#: univariate-review/poisson-distribution.rst
+msgid "1.5%"
+msgstr "1,5 %"
+
+#: univariate-review/poisson-distribution.rst
+msgid "8.9%"
+msgstr "8,9 %"
+
+#: univariate-review/poisson-distribution.rst
+msgid "16%"
+msgstr "16 %"
+
+#: univariate-review/poisson-distribution.rst
+msgid "4.1%"
+msgstr "4,1 %"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.089%"
+msgstr "0,089 %"

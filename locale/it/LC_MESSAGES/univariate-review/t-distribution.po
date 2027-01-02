@@ -1,0 +1,398 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/t-distribution.rst
+msgid "The t-distribution"
+msgstr "La distribuzione t"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. In the preceding "
+"section we started to answer the useful and important question:"
+msgstr ""
+"Supponiamo di avere una quantità di interesse di un processo, come il profitto giornaliero. Nella "
+"sezione precedente abbiamo cominciato a rispondere a questa domanda utile e importante:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"What is the range within which the true average value lies?  E.g. the range for the true, but "
+"unknown, daily profit."
+msgstr ""
+"Qual è l'intervallo entro cui si trova il vero valore medio? Per esempio, l'intervallo per il "
+"profitto giornaliero vero, ma ignoto."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"But we got stuck, because the lower and upper bounds we calculated for the true average, "
+":math:`\\mu` were a function of the unknown population standard deviation, :math:`\\sigma`. "
+"Repeating :ref:`the prior equation for confidence interval <univariate_eqn_CI-mean-variance-"
+"known>` where we know the variance:"
+msgstr ""
+"Non siamo però riusciti ad andare avanti, perché i limiti inferiore e superiore calcolati per la "
+"vera media, :math:`\\mu`, erano funzione della deviazione standard ignota della popolazione, "
+":math:`\\sigma`. Ripetiamo qui :ref:`l'equazione precedente dell'intervallo di confidenza "
+"<univariate_eqn_CI-mean-variance-known>` per il caso in cui la varianza è nota:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"which we derived by using the fact that :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"is normally distributed."
+msgstr ""
+"che abbiamo derivato usando il fatto che :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"ha una distribuzione normale."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"An obvious way out of our dilemma is to replace :math:`\\sigma` by the sample standard deviation, "
+":math:`s`, which is exactly what we will do, however, the quantity :math:`\\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` is not normally distributed, but is :math:`t`-distributed. Before we look at "
+"the details, it is helpful to see how similar in appearance the :math:`t` and normal distribution "
+"are: the :math:`t`-distribution peaks slightly lower than the normal distribution, but it has "
+"broader tails. The total area under both curves illustrated here is 1.0."
+msgstr ""
+"Un modo ovvio per uscire da questo dilemma è sostituire :math:`\\sigma` con la deviazione standard"
+" del campione, :math:`s`, ed è proprio quello che faremo; tuttavia, la quantità "
+":math:`\\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}` non ha una distribuzione normale, ma una "
+"distribuzione :math:`t`. Prima di esaminare i dettagli, è utile vedere quanto si assomigliano la "
+"distribuzione :math:`t` e la distribuzione normale: la distribuzione :math:`t` ha un picco "
+"leggermente più basso di quello della distribuzione normale, ma ha code più larghe. L'area totale "
+"sotto ciascuna delle due curve illustrate qui è 1,0."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The curves of the normal distribution and of the t-distribution with 8 degrees of freedom: p(z) "
+"against z, from -4 to 4. The t-distribution has a lower peak at z = 0 and heavier tails. An inset,"
+" titled Zoom of the right tail, shows z from 2 to 4, where the curve of the t-distribution lies "
+"above the curve of the normal distribution."
+msgstr ""
+"Curve della distribuzione normale e della distribuzione t con 8 gradi di libertà: p(z) in funzione"
+" di z, da -4 a 4. La distribuzione t ha un picco più basso in z = 0 e code più pesanti. Un "
+"riquadro, intitolato Zoom of the right tail (ingrandimento della coda destra), mostra z da 2 a 4, "
+"dove la curva della distribuzione t si trova sopra la curva della distribuzione normale."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the "
+"values that we sample, :math:`x_i` must come from a normal distribution. In the previous section "
+"the requirement was weaker: the average of values from another distribution is still approximately"
+" normally distributed, and the approximation improves as :math:`n` increases. The "
+":math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, "
+"an interval built from it contains :math:`\\mu` less often than its stated level of confidence. "
+"The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a "
+"strong departure from this requirement. Another requirement, which we had before, was that we must"
+" be sure these measurements, :math:`x_i`, are independent."
+msgstr ""
+"C'è un altro requisito da garantire per usare la distribuzione :math:`t`: i valori campionati, "
+":math:`x_i`, devono provenire da una distribuzione normale. Nella sezione precedente il requisito "
+"era più debole: la media di valori provenienti da un'altra distribuzione ha comunque una "
+"distribuzione approssimativamente normale, e l'approssimazione migliora all'aumentare di "
+":math:`n`. La distribuzione :math:`t` dipende di più dalla normalità: con un campione piccolo di "
+"una distribuzione asimmetrica, un intervallo costruito a partire da esso contiene :math:`\\mu` "
+"meno spesso di quanto indichi il livello di confidenza dichiarato. Il :ref:`metodo del grafico q-q"
+" descritto in precedenza <univariate_check_for_normality_qqplot>` può mostrare un forte "
+"scostamento da questo requisito. Un altro requisito, già presente in precedenza, è che occorre "
+"essere sicuri che queste misure, :math:`x_i`, siano indipendenti."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: normal distribution, N(mu, sigma "
+"squared). The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 "
+"up to xn. The second arrow, labelled calculate the mean, leads to the symbol for the mean, x-bar."
+msgstr ""
+"Diagramma di tre passaggi collegati da due frecce. Un riquadro riporta: distribuzione normale, "
+"N(mu, sigma al quadrato). La prima freccia, con la scritta prendere campioni indipendenti, porta "
+"ai valori x1, x2, x3, x4 fino a xn. La seconda freccia, con la scritta calcolare la media, porta "
+"al simbolo della media, x soprassegnato."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So given our :math:`n` samples, which are independent, and from a normal distribution, we can now "
+"say:"
+msgstr ""
+"Dati quindi i nostri :math:`n` campioni, che sono indipendenti e provengono da una distribuzione "
+"normale, possiamo ora dire:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Compare this to the previous case where our :math:`n` samples are independent, and we happen to "
+"know, by some unusual way, what the population standard deviation is, :math:`\\sigma`:"
+msgstr ""
+"Si confronti questo con il caso precedente, in cui i nostri :math:`n` campioni sono indipendenti e"
+" si conosce, per qualche via insolita, la deviazione standard della popolazione, :math:`\\sigma`:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So the more practical and useful case where :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} "
+"\\sim t_{n-1}` can now be used to construct an interval for :math:`\\mu`. This standardized "
+"quantity follows the :math:`t`-distribution with :math:`n-1` degrees of freedom, where the degrees"
+" of freedom come from calculating the *estimated* standard deviation, :math:`s`."
+msgstr ""
+"Il caso più pratico e utile, in cui :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} \\sim "
+"t_{n-1}`, può quindi essere usato ora per costruire un intervallo per :math:`\\mu`. Questa "
+"quantità standardizzata segue la distribuzione :math:`t` con :math:`n-1` gradi di libertà, dove i "
+"gradi di libertà derivano dal calcolo della deviazione standard *stimata*, :math:`s`."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It helps to be explicit about the notation, because two different distributions are now in play. "
+"When the population standard deviation :math:`\\sigma` is known, the standardized quantity "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` follows the standard normal distribution,"
+" and we called it a :math:`z`-deviate. When :math:`\\sigma` is replaced by its estimate :math:`s`,"
+" the standardized quantity :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` follows the "
+":math:`t`-distribution instead; some texts write it as a :math:`t`-value. This book keeps calling "
+"any such standardized quantity a :math:`z`-deviate, but which distribution applies depends on "
+"whether the standard deviation is known (the normal) or estimated (the :math:`t`-distribution)."
+msgstr ""
+"Conviene essere espliciti sulla notazione, perché ora sono in gioco due distribuzioni diverse. "
+"Quando la deviazione standard della popolazione, :math:`\\sigma`, è nota, la quantità "
+"standardizzata :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` segue la distribuzione "
+"normale standard, e l'abbiamo chiamata scarto :math:`z`. Quando :math:`\\sigma` è sostituita dalla"
+" sua stima :math:`s`, la quantità standardizzata :math:`\\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` segue invece la distribuzione :math:`t`; alcuni testi la scrivono come valore "
+":math:`t`. Questo libro continua a chiamare scarto :math:`z` qualsiasi quantità standardizzata di "
+"questo tipo, ma la distribuzione da applicare dipende dal fatto che la deviazione standard sia "
+"nota (la normale) oppure stimata (la distribuzione :math:`t`)."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Note that this standardized quantity only requires we know the population mean (:math:`\\mu`), not"
+" the population standard deviation; we use our estimate :math:`s/\\sqrt{n}` of the standard error "
+"in place of the population value."
+msgstr ""
+"Si noti che questa quantità standardizzata richiede soltanto di conoscere la media della "
+"popolazione (:math:`\\mu`), non la deviazione standard della popolazione; al posto del valore "
+"della popolazione si usa la stima :math:`s/\\sqrt{n}` dell'errore standard."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will come back to :eq:`distribution-for-sample-average` in a minute; let's first look at how we"
+" can calculate values from the :math:`t`-distribution in computer software."
+msgstr ""
+"Torneremo tra poco a :eq:`distribution-for-sample-average`; vediamo prima come si possono "
+"calcolare i valori della distribuzione :math:`t` con un software."
+
+#: univariate-review/t-distribution.rst
+msgid "Calculating the t-distribution"
+msgstr "Calcolo della distribuzione t"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the "
+"probability density, :math:`p(x)`, of the :math:`t`-distribution (compare this to the "
+"``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution)."
+msgstr ""
+"Si usa la funzione ``t.pdf(x=..., df=...)`` di ``scipy.stats`` per ottenere i valori della densità"
+" di probabilità, :math:`p(x)`, della distribuzione :math:`t` (la si confronti con la funzione "
+"``norm.pdf(x, loc=..., scale=...)`` per la distribuzione normale)."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The cumulative area from :math:`-\\infty` to :math:`x` under the probability density curve gives "
+"us the probability that values less than or equal to :math:`x` could be observed. It is calculated"
+" using ``t.cdf(x=..., df=...)``. For example, ``t.cdf(1.0, df=8)`` is 0.8267. Compare this to the "
+"function for the standard normal distribution: ``norm.cdf(1.0, loc=0, scale=1)`` which returns "
+"0.8413."
+msgstr ""
+"L'area cumulata da :math:`-\\infty` a :math:`x` sotto la curva di densità di probabilità dà la "
+"probabilità di osservare valori minori o uguali a :math:`x`. Si calcola con ``t.cdf(x=..., "
+"df=...)``. Per esempio, ``t.cdf(1.0, df=8)`` è 0,8267. Si confronti con la funzione per la "
+"distribuzione normale standard: ``norm.cdf(1.0, loc=0, scale=1)``, che restituisce 0,8413."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a "
+"given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, "
+"close enough to 1.0, which is the inverse of the previous example."
+msgstr ""
+"In modo analogo alla funzione ``norm.ppf``, che restituisce il valore sull'asse orizzontale per "
+"una data area sotto la distribuzione normale, la funzione ``t.ppf(0.8267, df=8)`` restituisce "
+"0,9999857, abbastanza vicino a 1,0, che è l'inverso dell'esempio precedente."
+
+#: univariate-review/t-distribution.rst
+msgid "Using the t-distribution to calculate our confidence interval"
+msgstr "Uso della distribuzione t per calcolare l'intervallo di confidenza"
+
+#: univariate-review/t-distribution.rst
+msgid "Returning back to :eq:`distribution-for-sample-average` we stated that"
+msgstr "Tornando a :eq:`distribution-for-sample-average`, abbiamo affermato che"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We can plot the :math:`t`-distribution for a given value of :math:`n-1`, the degrees of freedom. "
+"Then we can locate vertical lines on the :math:`x`-axis at :math:`-c_t` and :math:`+c_t` so that "
+"the area between the verticals covers say 95% of the total distribution's area. The subscript "
+":math:`t` refers to the fact that these are critical values from the :math:`t`-distribution."
+msgstr ""
+"Si può rappresentare la distribuzione :math:`t` per un dato valore di :math:`n-1`, i gradi di "
+"libertà. Poi si possono collocare delle linee verticali sull'asse :math:`x` in :math:`-c_t` e "
+":math:`+c_t`, in modo che l'area compresa tra di esse copra, per esempio, il 95% dell'area totale "
+"della distribuzione. Il pedice :math:`t` indica che questi sono valori critici della distribuzione"
+" :math:`t`."
+
+#: univariate-review/t-distribution.rst
+msgid "Then we write:"
+msgstr "Si scrive quindi:"
+
+#: univariate-review/t-distribution.rst
+msgid "Now all the terms in the lower and upper bound are known, or easily calculated."
+msgstr ""
+"Ora tutti i termini dei limiti inferiore e superiore sono noti, oppure si calcolano facilmente."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So we finish this section off with an example. We produce large cubes of polymer product on our "
+"process. We would like to estimate the cube's average viscosity, but measuring the viscosity is a "
+"destructive laboratory test. So using 9 independent samples taken from this polymer cube, we get "
+"the 9 lab values of viscosity: ``23, 19, 17, 18, 24, 26, 21, 14, 18``."
+msgstr ""
+"Concludiamo questa sezione con un esempio. Con il nostro processo produciamo grandi cubi di un "
+"prodotto polimerico. Vorremmo stimare la viscosità media del cubo, ma la misura della viscosità è "
+"una prova di laboratorio distruttiva. Usando quindi 9 campioni indipendenti prelevati da questo "
+"cubo di polimero, otteniamo i 9 valori di viscosità del laboratorio: ``23, 19, 17, 18, 24, 26, 21,"
+" 14, 18``."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"If we repeat this process with a different set of 9 samples we will get a different average "
+"viscosity. So we recognize the average of a sample of data, is itself just a single estimate of "
+"the population's average. What is more helpful is to have **a range**, given by a lower and upper "
+"bound, that we can say the true population mean lies within."
+msgstr ""
+"Se si ripete questo procedimento con un insieme diverso di 9 campioni, si ottiene una viscosità "
+"media diversa. Si riconosce quindi che la media di un campione di dati è essa stessa soltanto una "
+"singola stima della media della popolazione. È più utile avere **un intervallo**, dato da un "
+"limite inferiore e da un limite superiore, entro cui si possa dire che si trova la vera media "
+"della popolazione."
+
+#: univariate-review/t-distribution.rst
+msgid "The average of these nine values is :math:`\\overline{x} = 20` units."
+msgstr "La media di questi nove valori è :math:`\\overline{x} = 20` unità."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Using the Central limit theorem, from what distribution does :math:`\\overline{x}` come, and what "
+"are its parameters?"
+msgstr ""
+"Usando il teorema del limite centrale, da quale distribuzione proviene :math:`\\overline{x}`, e "
+"quali sono i suoi parametri?"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, approximately, "
+"requiring that the samples are independent estimates of the population viscosity."
+msgstr ""
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, in modo approssimato, a"
+" condizione che i campioni siano stime indipendenti della viscosità della popolazione."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The Central limit theorem gives us this normality of :math:`\\overline{x}` approximately, and "
+"better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. "
+"To use the :math:`t`-distribution in the steps that follow, however, we will additionally require "
+"the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot"
+" in the step below."
+msgstr ""
+"Il teorema del limite centrale fornisce questa normalità di :math:`\\overline{x}` in modo "
+"approssimato, e sempre meglio all'aumentare di :math:`n`, anche quando i singoli :math:`x_i` non "
+"hanno una distribuzione normale. Per usare la distribuzione :math:`t` nei passaggi seguenti, "
+"tuttavia, si richiederà anche che gli stessi :math:`x_i` abbiano una distribuzione normale; questo"
+" requisito si verifica con un grafico q-q nel passaggio più sotto."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Assume, for some hypothetical reason, that we know the population viscosity standard deviation is "
+":math:`\\sigma=3.5` units. Calculate a lower and upper bound for :math:`\\mu`:"
+msgstr ""
+"Si supponga, per qualche motivo ipotetico, di sapere che la deviazione standard della viscosità "
+"della popolazione è :math:`\\sigma=3.5` unità. Calcolare un limite inferiore e un limite superiore"
+" per :math:`\\mu`:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The interval is calculated from an :ref:`earlier equation when discussing the normal distribution "
+"<univariate_eqn_CI-mean-variance-known>`:"
+msgstr ""
+"L'intervallo si calcola da un':ref:`equazione vista quando si è trattata la distribuzione normale "
+"<univariate_eqn_CI-mean-variance-known>`:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but"
+" you can use the code below to generate the plot). With so few points the plot can reveal only a "
+"strong departure. This is an important requirement to use the :math:`t`-distribution, next."
+msgstr ""
+"Un grafico q-q di questi 9 valori non mostra alcuno scostamento evidente dalla distribuzione "
+"normale (non è riportato, ma si può usare il codice seguente per generarlo). Con così pochi punti "
+"il grafico può rivelare soltanto uno scostamento forte. Questo è un requisito importante per usare"
+" la distribuzione :math:`t`, come si fa di seguito."
+
+#: univariate-review/t-distribution.rst
+msgid "Calculate an estimate of the standard deviation."
+msgstr "Calcolare una stima della deviazione standard."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Now construct the standardized quantity for the sample average, and from what distribution does it"
+" come?"
+msgstr ""
+"Costruire ora la quantità standardizzata per la media del campione. Da quale distribuzione "
+"proviene?"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It comes from the :math:`t`-distribution with :math:`n-1 = 8` degrees of freedom, and is given by "
+":math:`\\displaystyle \\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+msgstr ""
+"Proviene dalla distribuzione :math:`t` con :math:`n-1 = 8` gradi di libertà, ed è data da "
+":math:`\\displaystyle \\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Construct an interval, symbolically, that will contain the population mean of the viscosity. Also "
+"calculate the lower and upper bounds of the interval assuming the interval spans 95\\% of the area"
+" of this distribution."
+msgstr ""
+"Costruire, in forma simbolica, un intervallo che conterrà la media della popolazione della "
+"viscosità. Calcolare anche i limiti inferiore e superiore dell'intervallo, supponendo che copra il"
+" 95\\% dell'area di questa distribuzione."
+
+#: univariate-review/t-distribution.rst
+msgid "The interval is calculated using :eq:`CI-mean-variance-unknown`:"
+msgstr "L'intervallo si calcola con :eq:`CI-mean-variance-unknown`:"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"using ``t.ppf(0.975, df=8)``, which gives ``2.306004``; ``t.ppf(0.025, df=8)`` gives "
+"``-2.306004``."
+msgstr ""
+"usando ``t.ppf(0.975, df=8)``, che dà ``2.306004``; ``t.ppf(0.025, df=8)`` dà ``-2.306004``."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence,"
+" is wider when we have to estimate the standard deviation. This makes sense: the standard "
+"deviation is an estimate (meaning there is error in that estimate) of the true standard deviation."
+" That uncertainty must propagate, leading on average to a wider interval for the true population "
+"viscosity, :math:`\\mu`, because the critical value is larger (2.306 against 1.960). In this "
+"sample the estimate :math:`s = 3.81` is also larger than :math:`\\sigma = 3.5`."
+msgstr ""
+"Confrontando le risposte dei punti 3 e 7 si vede che l'intervallo, per lo stesso livello di "
+"confidenza del 95%, è più ampio quando occorre stimare la deviazione standard. Questo è logico: la"
+" deviazione standard è una stima (cioè contiene un errore) della vera deviazione standard. Questa "
+"incertezza deve propagarsi, e porta in media a un intervallo più ampio per la vera viscosità della"
+" popolazione, :math:`\\mu`, perché il valore critico è maggiore (2,306 contro 1,960). In questo "
+"campione anche la stima :math:`s = 3.81` è maggiore di :math:`\\sigma = 3.5`."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will interpret confidence intervals in more detail a :ref:`little later on "
+"<univariate_confidence_intervals>`."
+msgstr ""
+"Interpreteremo gli intervalli di confidenza in modo più dettagliato :ref:`un po' più avanti "
+"<univariate_confidence_intervals>`."

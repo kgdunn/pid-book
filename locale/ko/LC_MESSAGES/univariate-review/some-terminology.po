@@ -1,0 +1,305 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/some-terminology.rst
+msgid "Some terminology"
+msgstr "몇 가지 용어"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This section defines the terms used in the rest of the chapter. If unfamiliar, please type the "
+"word or concept in a search engine for more background."
+msgstr "이 절에서는 이 장의 나머지 부분에서 사용하는 용어를 정의합니다. 익숙하지 않은 단어나 개념이 있으면 검색 엔진에 입력하여 더 많은 배경 지식을 찾아보십시오."
+
+#: univariate-review/some-terminology.rst
+msgid "**Population**"
+msgstr "**모집단**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A large collection of observations that *might* occur; a set of *potential* measurements. Some "
+"texts consider an infinite collection of observations, but a large number of observations is good "
+"enough."
+msgstr ""
+"일어날 **수도 있는** 관측값들의 큰 집합으로, **잠재적인** 측정값의 집합입니다. 관측값의 무한한 집합을 생각하는 책도 있지만, 관측값의 수가 많으면 충분합니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Sample**"
+msgstr "**표본**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A collection of observations that have *actually* occurred; a set of *existing* measurements that "
+"we have recorded in some way, usually electronically."
+msgstr "**실제로** 일어난 관측값들의 집합으로, 어떤 방식으로든(보통은 전자적으로) 기록한 **기존의** 측정값의 집합입니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in "
+"centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The "
+"viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend."
+msgstr ""
+"제목이 Batch viscosity for the past 5 years(과거의 배치 점도)인 시계열 그림. 하루에 약 한 배치씩, 0에서 약 1825까지의 배치 번호에 대해 "
+"모터오일의 점도를 센티푸아즈 단위로 나타냈습니다. 점도는 84센티푸아즈 주변에서 약 72와 94 사이로 변동하며 추세는 보이지 않습니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"In engineering applications where we have plenty of data, we can characterize the population from "
+"all available data. The figure here shows the viscosity of a motor oil, from all batches produced "
+"in the last 5 years (about 1 batch per day). These 1825 data points, though technically a *sample*"
+" are an excellent surrogate for the *population* viscosity because they come from such a long "
+"duration. Once we have characterized these samples, future viscosity values will likely follow "
+"that same distribution, provided the process continues to operate in a similar manner."
+msgstr ""
+"데이터가 많은 공학 응용에서는 사용할 수 있는 모든 데이터로 모집단의 특징을 나타낼 수 있습니다. 여기 있는 그림은 지난 5년 동안 생산한 모든 배치(하루에 약 1배치)에서 "
+"얻은 모터오일의 점도를 보여 줍니다. 이 1825개의 데이터 점은 엄밀히 말하면 **표본**\\ 이지만, 매우 긴 기간에서 얻은 것이므로 **모집단**\\ 의 점도를 훌륭하게 "
+"대신합니다. 이 표본들의 특징을 알고 나면, 공정이 비슷한 방식으로 계속 운전되는 한 앞으로의 점도 값도 같은 분포를 따를 가능성이 높습니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Distribution**"
+msgstr "**분포**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Distributions are used to summarize, in a compact way, a much larger collection of data points. "
+"Histograms, just discussed above, are one way of visualizing a distribution. We can also express "
+"distributions by a few numerical parameters. See below."
+msgstr ""
+"분포는 훨씬 더 많은 데이터 점을 간결하게 요약하는 데 사용합니다. 바로 위에서 설명한 히스토그램은 분포를 시각화하는 한 가지 방법입니다. 분포는 몇 개의 수치 모수로도 나타낼"
+" 수 있습니다. 아래를 참조하십시오."
+
+#: univariate-review/some-terminology.rst
+msgid "**Probability**"
+msgstr "**확률**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The area under a plot of relative frequency distribution is equal to 1. :index:`Probability "
+"<single: probability>` is then the fraction of the area under the frequency distribution curve "
+"(also called density curve)."
+msgstr ""
+"상대도수 분포의 그림 아래의 면적은 1입니다. 이때 :index:`확률 <single: probability>`\\ 은 도수분포 곡선(밀도 곡선이라고도 합니다) 아래의 면적 "
+"가운데 해당 부분이 차지하는 비율입니다."
+
+#: univariate-review/some-terminology.rst
+msgid "Superimpose a vertical line on your fictitious histograms you drew earlier to indicate:"
+msgstr "앞에서 그린 가상의 히스토그램 위에 세로선을 겹쳐 그려 다음을 나타내십시오."
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of a test grades less than 80%;"
+msgstr "시험 점수가 80%보다 낮을 확률"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability that the number thrown from a 6-sided die is less than or equal to 2;"
+msgstr "6면 주사위를 던져 나온 수가 2보다 작거나 같을 확률"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of someone's income exceeding $60000;"
+msgstr "어떤 사람의 소득이 60000달러를 넘을 확률"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of the measurement exceeding a certain critical value."
+msgstr "측정값이 어떤 임계값을 넘을 확률"
+
+#: univariate-review/some-terminology.rst
+msgid "**Parameter**"
+msgstr "**모수**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A parameter is a value that describes the population's **distribution** in some way. For example, "
+"the population mean."
+msgstr "모수(*parameter*)는 모집단의 **분포**\\ 를 어떤 방식으로든 나타내는 값입니다. 예를 들면 모평균이 있습니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Statistic**"
+msgstr "**통계량**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic"
+" that is used to estimate a population parameter is called an estimate of that parameter."
+msgstr ""
+":index:`통계량 <statistic>`\\ (*statistic*)은 표본 평균과 같이 표본에서 계산한 모든 값입니다. 모집단의 모수를 추정하는 데 사용하는 통계량을 그 "
+"모수의 추정치라고 합니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Mean (location)**"
+msgstr "**평균(위치)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The"
+" population mean is also called the :index:`expected value`, written as "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+msgstr ""
+":index:`평균 <mean>`\\ (*mean*), 즉 :index:`평균값 <average>`\\ (*average*)은 분포의 :index:`위치 "
+"<location>`\\ 를 나타내는 척도입니다. 모평균은 :index:`기댓값 <expected value>`\\ 이라고도 하며 "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`\\ 로 씁니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
+" number of samples measured from the population. The subscript keeps the population size apart "
+"from :math:`N`, which elsewhere in the book counts the observations in a data set."
+msgstr ""
+"여기서 :math:`N_\\text{pop}`\\ 은 모집단 전체에 있는 값의 개수이고, :math:`n`\\ 은 모집단에서 측정한 표본의 개수입니다. 아래 첨자는 모집단의 "
+"크기를, 이 책의 다른 곳에서 데이터 집합에 있는 관측값의 수를 나타내는 :math:`N`\\ 과 구별하기 위한 것입니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This is only one of several statistics that describes your data: if you told your customer that "
+"the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might"
+" assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our "
+"earlier discussion <univariate-about-variability>` that there will be variation. We need "
+"information, in addition to the mean, to quantify the distribution of values: *the spread*."
+msgstr ""
+"평균은 데이터를 나타내는 여러 통계량 가운데 하나일 뿐입니다. 고객에게 액체 제품의 평균 밀도가 1.421 g/mL라고만 말하고 더 이상 설명하지 않으면, 고객은 같은 제품의 "
+"모든 로트의 밀도가 1.421 g/mL라고 생각할 수도 있습니다. 그러나 :ref:`앞의 설명 <univariate-about-variability>`\\ 에서 변동이 있다는 "
+"것을 알고 있습니다. 값들의 분포를 정량화하려면 평균 외에 다른 정보, 즉 **퍼짐**\\ 이 필요합니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Variance (spread)**"
+msgstr "**분산(퍼짐)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
+"distribution."
+msgstr "분포를 정량화하려면 :index:`퍼짐 <spread>`, 즉 :index:`분산 <variance>`\\ 의 척도도 반드시 필요합니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Dividing by :math:`n-1` makes the variance statistic, :math:`s^2`, an :index:`unbiased estimator` "
+"of the population variance, :math:`\\sigma^2`. However, in many data sets our value for :math:`n` "
+"is large, so using a divisor of :math:`n`, which you might come across in computer software or "
+"other texts, rather than :math:`n-1` as shown here, leads to little difference."
+msgstr ""
+":math:`n-1`\\ 로 나누면 분산 통계량 :math:`s^2`\\ 은 모분산 :math:`\\sigma^2`\\ 의 :index:`불편추정량 <unbiased "
+"estimator>`\\ 이 됩니다. 그러나 많은 데이터 집합에서는 :math:`n`\\ 의 값이 크므로, 컴퓨터 소프트웨어나 다른 책에서 볼 수 있듯이 여기에 나온 "
+":math:`n-1` 대신 :math:`n`\\ 으로 나누더라도 차이가 거의 없습니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The square root of variance, called the :index:`standard deviation` is a more useful measure of "
+"spread: it is easier to visualize on a histogram and has the advantage of being in the same units "
+"of measurement as the variable itself."
+msgstr ""
+"분산의 제곱근인 :index:`표준편차 <standard deviation>`\\ 는 퍼짐을 나타내는 더 유용한 척도입니다. 히스토그램에서 시각화하기가 더 쉽고, 변수 자체와 "
+"측정 단위가 같다는 장점이 있습니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Degrees of freedom**"
+msgstr "**자유도**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of "
+"freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that "
+"the sum of the deviations around :math:`\\overline{x}` must add up to zero. This constraint is "
+"from the definition of the mean. However, if we knew the population mean, :math:`\\mu`, without "
+"having to estimate it from the sample, then we could subtract :math:`\\mu` from each :math:`x_i`, "
+"and our degrees of freedom would be :math:`n`."
+msgstr ""
+"표본 분산을 계산할 때의 분모 :math:`n-1`\\ 을 :index:`자유도 <degrees of freedom>`\\ (*degrees of freedom*)라고 합니다."
+" 자유도는 :math:`n`\\ 보다 하나 작습니다. :math:`\\overline{x}`\\ 로부터의 편차를 모두 더하면 영이 되어야 한다는 제약이 있기 때문입니다. 이 "
+"제약은 평균의 정의에서 나옵니다. 그러나 모평균 :math:`\\mu`\\ 를 표본에서 추정하지 않고 이미 알고 있다면, 각 :math:`x_i`\\ 에서 "
+":math:`\\mu`\\ 를 뺄 수 있고 자유도는 :math:`n`\\ 이 됩니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Outliers**"
+msgstr "**이상치**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Outliers are hard to define precisely, but an acceptable definition is that an :index:`outlier` is"
+" a point that is unusual, given the context of the surrounding data. Another definition which is "
+"less useful, but nevertheless points out the problem of concretely defining what an outlier is, is"
+" this: \"*An outlier - I know it when I see it!*\""
+msgstr ""
+"이상치를 정확히 정의하기는 어렵지만, :index:`이상치 <outlier>`\\ 란 주변 데이터의 맥락에서 볼 때 특이한 점이라는 정의는 받아들일 만합니다. 덜 유용하지만, "
+"이상치가 무엇인지 구체적으로 정의하기 어렵다는 문제를 잘 보여 주는 다른 정의는 다음과 같습니다: \"**이상치란 보면 아는 것이다!**\""
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The following 2 sequences of numbers show the number **4024** that appears in the first sequence, "
+"has become an outlier in the second sequence. It is an outlier based on the surrounding context."
+msgstr ""
+"다음 2개의 수열은, 첫 번째 수열에 나오는 수 **4024**\\ 가 두 번째 수열에서는 이상치가 되는 것을 보여 줍니다. 이 수가 이상치인 것은 주변의 맥락 때문입니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median (robust measure of location)**"
+msgstr "**중앙값(위치의 강건한 척도)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`median` is an alternative measure of :index:`location`. The sample median is computed "
+"by sorting the data and taking the middle value (or the average of the middle 2 values, for even "
+":math:`n`); it estimates the population median, the value below which half of the distribution "
+"lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the "
+"data."
+msgstr ""
+":index:`중앙값 <median>`\\ 은 :index:`위치 <location>`\\ 를 나타내는 다른 척도입니다. 표본 중앙값은 데이터를 정렬한 다음 가운데 값을 취하여"
+" 구합니다(:math:`n`\\ 이 짝수이면 가운데 2개 값의 평균). 표본 중앙값은 모집단의 중앙값, 즉 분포의 절반이 그보다 아래에 있는 값을 추정합니다. 중앙값은 데이터에"
+" 있는 이상치에 민감하지 않으므로(강건하므로) 강건한 통계량이라고도 합니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The median is the most robust estimator of the sample location: it has a breakdown point of 50%, "
+"which means that the median stays a suitable estimate as long as fewer than half of the data are "
+"replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as "
+"only one of the data points needs to be unusual to cause the mean to be a poor estimate. To "
+"compute the median of a vector ``x``, use ``np.median(x)``."
+msgstr ""
+"중앙값은 표본의 위치에 대한 가장 강건한 추정량입니다. 붕괴점(*breakdown point*)이 50%이기 때문입니다. 이는 특이한 값으로 바뀐 데이터가 절반보다 적은 한 "
+"중앙값이 적절한 추정치로 남는다는 뜻입니다. 반면 평균의 붕괴점은 :math:`1/n`\\ 입니다. 데이터 점 가운데 하나만 특이해도 평균이 나쁜 추정치가 될 수 있기 "
+"때문입니다. 벡터 ``x``\\ 의 중앙값을 계산하려면 ``np.median(x)``\\ 를 사용하십시오."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Governments will report the median income, rather than the mean, to avoid influencing the value "
+"with the few very high earners and the many low earners. The median income per person is a more "
+"fair measure of location in this case."
+msgstr ""
+"정부는 소수의 매우 높은 소득자와 다수의 낮은 소득자가 값에 영향을 주는 것을 피하기 위해 평균 소득이 아니라 중앙값 소득을 발표합니다. 이 경우에는 개인당 소득의 중앙값이 "
+"위치를 더 공정하게 나타내는 척도입니다."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median absolute deviation, MAD (robust measure of spread)**"
+msgstr "**중앙값 절대편차, MAD(퍼짐의 강건한 척도)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A robust measure of :index:`spread` is the :index:`MAD`, the :index:`median absolute deviation "
+"<see: median absolute deviation; MAD>`.  The name is descriptive of how the MAD is computed:"
+msgstr ""
+":index:`퍼짐 <spread>`\\ 의 강건한 척도는 :index:`MAD`, 즉 :index:`중앙값 절대편차 <see: median absolute deviation;"
+" MAD>`\\ (*median absolute deviation*)입니다. 이 이름은 MAD를 계산하는 방법을 그대로 나타냅니다."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The constant :math:`c` makes the MAD consistent with the standard deviation when the observations "
+":math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like "
+"the median, we can replace just under half the data with outliers before the MAD estimate becomes "
+"unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale=\"normal\")``"
+" from ``scipy.stats``."
+msgstr ""
+"상수 :math:`c`\\ 는 관측값 :math:`x_i`\\ 가 정규분포를 따를 때 MAD가 표준편차와 일치하게 합니다. MAD의 :index:`붕괴점 <breakdown "
+"point>`\\ 은 50%입니다. 중앙값과 마찬가지로, 데이터의 절반에 조금 못 미치는 부분까지 이상치로 바꾸어도 MAD 추정치가 한없이 커지지 않기 때문입니다. 벡터 "
+"``x``\\ 의 MAD를 계산하려면 ``scipy.stats``\\ 의 ``median_abs_deviation(x, scale=\"normal\")``\\ 을 사용하십시오."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Enrichment reading: read pages *1 to 8* of \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"심화 읽을거리: \"`Tutorial to Robust Statistics <https://literature.learnche.org/item/173/tutorial-to-"
+"robust-statistics>`__\", PJ Rousseeuw, *Journal of Chemometrics*, **5**, 1-20, 1991의 **1쪽에서 "
+"8쪽까지**\\ 를 읽으십시오."

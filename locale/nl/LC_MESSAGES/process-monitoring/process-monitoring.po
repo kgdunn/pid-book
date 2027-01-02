@@ -1,0 +1,233 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Process monitoring in context"
+msgstr "Procesbewaking in context"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"In the first section we learned about :ref:`visualizing data <SECTION-data-visualization>`, then "
+"we moved on to reviewing :ref:`univariate statistics <SECTION-univariate-review>`. This section "
+"now combines both topics, showing how to create a system that monitors a single, univariate, value"
+" from any process. These monitoring systems are easily implemented online, and generate great "
+"value for companies that use them in day-to-day production. This is one of their greatest "
+"advantages: the visualization is quick to read, although training operators to act on it takes "
+"time, and secondly the human eye can quickly pick up any patterns or trends in the plots; both "
+"expected and unexpected patterns."
+msgstr ""
+"In het eerste hoofdstuk maakten we kennis met :ref:`datavisualisatie <SECTION-data-"
+"visualization>`, daarna hebben we de :ref:`univariate statistiek <SECTION-univariate-review>` "
+"herhaald. Dit hoofdstuk combineert nu beide onderwerpen en laat zien hoe u een systeem opzet dat "
+"één enkele, univariate waarde van een willekeurig proces bewaakt. Deze bewakingssystemen zijn "
+"gemakkelijk online in te voeren en leveren veel waarde op voor bedrijven die ze in de dagelijkse "
+"productie gebruiken. Dit is een van hun grootste voordelen: de weergave is snel te lezen, al kost "
+"het tijd om operators te leren ernaar te handelen. Bovendien ziet het menselijk oog patronen of "
+"trends in de grafieken snel, zowel verwachte als onverwachte."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Monitoring charts are a graphical tool, enabling anyone to rapidly detect a problem by visual "
+"analysis. The next logical step after detection of a problem is to diagnose it, but we will cover "
+"diagnosis in the section on :ref:`latent variable models <SECTION_latent_variable_modelling>`."
+msgstr ""
+"Regelkaarten zijn een grafisch hulpmiddel waarmee iedereen een probleem snel kan ontdekken door te"
+" kijken. De volgende logische stap na het ontdekken van een probleem is de oorzaak vaststellen, "
+"maar dat behandelen we in het hoofdstuk over :ref:`latentevariabelenmodellen "
+"<SECTION_latent_variable_modelling>`."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"This section is the last section where we deal with univariate data; after this section we start "
+"to use and deal with 2 or more variables."
+msgstr ""
+"Dit is het laatste hoofdstuk waarin we met univariate gegevens werken; na dit hoofdstuk gaan we "
+"werken met 2 of meer variabelen."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Usage examples"
+msgstr "Voorbeelden van gebruik"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"The material in this section is used whenever you need to rapidly detect problems. It has tangible"
+" application in many areas - in fact, you have likely watched a display for unusual behaviour over"
+" time in areas such as a hospital (monitoring a patient's heart beat), stock market charts (for "
+"intraday trading), or in a processing/manufacturing facility (control room computer screens). A "
+"monitoring chart adds a target and statistically derived limits to such a display."
+msgstr ""
+"U gebruikt de stof in dit hoofdstuk telkens wanneer u problemen snel moet ontdekken. Ze heeft op "
+"veel gebieden een concrete toepassing. Waarschijnlijk hebt u zelf weleens op een scherm gekeken of"
+" er in de loop van de tijd iets ongewoons gebeurde, bijvoorbeeld in een ziekenhuis (bewaking van "
+"de hartslag van een patiënt), bij beurskoersen (voor de handel binnen één dag) of in een "
+"verwerkings- of productiebedrijf (computerschermen in de controlekamer). Een regelkaart voegt aan "
+"zo'n weergave een streefwaarde en statistisch afgeleide grenzen toe."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Co-worker*: We need a system to ensure an important dimension on our product is stable and "
+"consistent over the entire shift."
+msgstr ""
+"*Een collega*: We hebben een systeem nodig dat ervoor zorgt dat een belangrijke maat van ons "
+"product gedurende de hele dienst stabiel en constant is."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Yourself*: We know that as the position of a manufacturing robot moves out of alignment that our "
+"product starts becoming inconsistent; more variable. How can we quickly detect this slow drift in "
+"alignment and predict when to stop the process and perform preventative maintenance?"
+msgstr ""
+"*Uzelf*: We weten dat ons product minder constant wordt, dus meer gaat variëren, als de positie "
+"van een productierobot uit de juiste uitlijning raakt. Hoe kunnen we deze langzame drift in de "
+"uitlijning snel ontdekken en voorspellen wanneer we het proces moeten stoppen voor preventief "
+"onderhoud?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Manager*: the hourly average profit, and process throughput is important to the head-office; can "
+"we create a system for them to track that?"
+msgstr ""
+"*Uw leidinggevende*: De gemiddelde winst per uur en de doorvoer van het proces zijn belangrijk "
+"voor het hoofdkantoor. Kunnen we een systeem maken waarmee zij die kunnen volgen?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Potential customer*: what is your process capability - we are looking for a new supplier that can"
+" provide a low-variability raw material for us with |Cpk| of at least 1.6, preferably higher."
+msgstr ""
+"*Een mogelijke klant*: Wat is uw procescapabiliteit? We zoeken een nieuwe leverancier die ons een "
+"grondstof met weinig variabiliteit kan leveren, met een |Cpk| van ten minste 1,6, en liefst hoger."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Note**: process monitoring is mostly *reactive* and not *proactive*. So it is suited to "
+"*incremental* process improvement, which is typical of most improvements. However, using the "
+"monitoring charts to make proactive changes to avoid a bigger problem later in time is certainly "
+"possible by adding additional rules and calculations to the plots. For example, rules to forecast "
+"a few steps ahead, with prediction intervals, can be easily added."
+msgstr ""
+"**Let op**: procesbewaking is meestal *reactief* en niet *proactief*. Ze is dus geschikt voor "
+"*stapsgewijze* procesverbetering, en zo verlopen de meeste verbeteringen. Toch is het zeker "
+"mogelijk om de regelkaarten te gebruiken voor proactieve veranderingen waarmee u later een groter "
+"probleem voorkomt, door extra regels en berekeningen aan de grafieken toe te voegen. Zo kunt u "
+"gemakkelijk regels toevoegen die enkele stappen vooruit voorspellen, met voorspellingsintervallen."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We point out in the :ref:`next section <monitoring_is_not_feedback_control>` that process "
+"monitoring is not a feedback control system. So that section should be read in the context of "
+"thinking reactively and proactively (in a feed forward anticipatory manner)."
+msgstr ""
+"In de :ref:`volgende paragraaf <monitoring_is_not_feedback_control>` wijzen we erop dat "
+"procesbewaking geen regelsysteem met terugkoppeling is. Lees die paragraaf dus met het idee van "
+"reactief en proactief denken in gedachten (vooruitkijkend, in de zin van voorwaartsregeling, "
+"Engels *feed-forward*)."
+
+#: process-monitoring/process-monitoring.rst
+msgid "What we will cover"
+msgstr "Wat we zullen behandelen"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM "
+"charts and EWMA (exponentially weighted moving average) charts. The EWMA chart has an adjustable "
+"parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights "
+"past observations almost equally, as a CUSUM chart does. A combination of both is possible by "
+"setting this parameter on a sliding scale."
+msgstr ""
+"Na de invoering van enkele basisbegrippen bekijken we de 3 belangrijkste kaarten: Shewhart-"
+"kaarten, CUSUM-kaarten en EWMA-kaarten (exponentieel gewogen voortschrijdend gemiddelde, Engels "
+"*exponentially weighted moving average*). De EWMA-kaart heeft een instelbare parameter: aan het "
+"ene uiterste is de kaart een Shewhart-kaart, en in de richting van het andere uiterste weegt ze "
+"eerdere waarnemingen bijna even zwaar, zoals een CUSUM-kaart dat doet. Een combinatie van beide is"
+" mogelijk door deze parameter traploos tussen de twee uitersten in te stellen."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts"
+msgstr "Begrippen"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts and acronyms that you must be familiar with by the end of this section:"
+msgstr "Begrippen en afkortingen waarmee u aan het eind van dit hoofdstuk vertrouwd moet zijn:"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Shewhart chart, CUSUM chart and EWMA chart"
+msgstr "Shewhart-kaart, CUSUM-kaart en EWMA-kaart"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Phase 1 and phase 2 when building a monitoring system"
+msgstr "Fase 1 en fase 2 bij het opzetten van een bewakingssysteem"
+
+#: process-monitoring/process-monitoring.rst
+msgid "False alarms"
+msgstr "Valse alarmen"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Type I and type II errors"
+msgstr "Fouten van type I en type II"
+
+#: process-monitoring/process-monitoring.rst
+msgid "LCL and UCL"
+msgstr "LCL en UCL"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Target"
+msgstr "Streefwaarde"
+
+#: process-monitoring/process-monitoring.rst
+msgid "C\\ :sub:`p` and |Cpk|"
+msgstr "C\\ :sub:`p` en |Cpk|"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Outliers"
+msgstr "Uitschieters"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Real-time implementation of monitoring systems"
+msgstr "Invoering van bewakingssystemen in real time"
+
+#: process-monitoring/process-monitoring.rst
+msgid "References and readings"
+msgstr "Literatuur en leesmateriaal"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005,"
+" Chapter 14."
+msgstr ""
+"**Aanbevolen**: Box, Hunter en Hunter, *Statistics for Experimenters*, 2e editie, Wiley, 2005, "
+"hoofdstuk 14."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th "
+"edition, Wiley, 2018, chapter 15."
+msgstr ""
+"**Aanbevolen**: Montgomery en Runger, *Applied Statistics and Probability for Engineers*, 7e "
+"editie, Wiley, 2018, hoofdstuk 15."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`_\", *Journal"
+" of Quality Technology*, **18** (4) p 203 - 210, 1986."
+msgstr ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`__\", "
+"*Journal of Quality Technology*, **18** (4), p. 203 - 210, 1986."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`__\", *International Statistical Review*, **65**, p. 309-323, 1997."

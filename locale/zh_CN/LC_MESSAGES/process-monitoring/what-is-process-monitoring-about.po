@@ -1,0 +1,318 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What is process monitoring about?"
+msgstr "过程监控是什么？"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Most industries have now realized that product quality is not an option. There was historical "
+"thinking that quality is the equivalent of \"gold-plating\" your product, but that has mostly "
+"fallen away. Product quality is not always a cost-benefit trade-off: it is beneficial to you in "
+"the long-term to improve your :index:`product quality`, and for your customers as well."
+msgstr ""
+"如今，大多数行业已经认识到，产品质量不是可有可无的。过去有人认为，提高质量等于对产品进行不必要的过度加工，但这种想法已经基本消失。产品质量并不总是成本与收益之间的权衡：从长远来看，提高\\ "
+":index:`产品质量 <product quality>`\\ 对您有利，对您的客户也有利。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As we spoke about in the :ref:`univariate review section <SECTION-univariate-review>`, good "
+"quality products (low variability) actually boost your profits by lowering costs in the long term."
+" You have lower costs when you *do not* have to scrap off-specification product, or have to rework"
+" bad product. You have increased long-term sales with more loyal customers and improved brand "
+"reputation as a reliable and consistent supplier."
+msgstr ""
+"正如在\\ :ref:`单变量数据分析一章 <SECTION-univariate-review>`\\ 中所说，质量好的产品（变异小）实际上会通过降低长期成本来增加您的利润。如果您\\ "
+"**不必**\\ 报废不合规格的产品，也不必对不良产品进行返工，成本就会降低。客户更忠诚，您作为可靠而稳定的供应商的品牌声誉也会提高，长期销售额因此增加。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"An example that most people in North America can relate to is the rise in Asian car manufacturers'"
+" market share, at the expense of American manufacturers' market share. The market has the "
+"perception that Asian cars are more reliable than American cars and resale values reflect that. "
+"That is an illustration of how lack of variability in your product can benefit you."
+msgstr ""
+"北美的大多数人都熟悉的一个例子是：亚洲汽车制造商的市场份额上升，而美国制造商的市场份额随之下降。市场普遍认为亚洲汽车比美国汽车更可靠，转售价格也反映了这一点。这说明产品变异小能给您带来怎样的好处。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In order to achieve this high level of final product quality, our systems should be producing low "
+"variability product at every step of the manufacturing process. Rather than wait till the end of "
+"the process to *discover* poor quality product, we should be monitoring, in real-time, the "
+"purchased raw materials and also the intermediate steps in our process. When we discover unusual "
+"variability the lofty aim is to make (permanent) process adjustments to avoid that variability "
+"from ever occurring again."
+msgstr ""
+"为了使最终产品达到这样高的质量水平，我们的系统应当在制造过程的每一步都生产出变异小的产品。与其等到过程结束时才\\ **发现**\\ "
+"质量差的产品，不如实时监控采购的原材料以及过程的中间步骤。当发现异常的变异时，更高的目标是对过程作出（永久性的）调整，使这种变异不再发生。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Notice here that process monitoring is not intended to be automatic feedback control. It has the "
+"same principles of quantifying unusual operation (errors) and reacting to them in some way, but "
+"the intention with *process monitoring* is:"
+msgstr "请注意，过程监控的目的不是自动反馈控制。两者的原理相同，都是量化异常的运行（误差），并以某种方式对其作出反应，但\\ **过程监控**\\ 的意图是："
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"that any process adjustments are **infrequent** [not frequently on a set cycle, as feedback "
+"control does],"
+msgstr "对过程的任何调整都是\\ **不频繁的**\\ ［不像反馈控制那样按固定周期频繁进行］，"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "these adjustments are made **manually** [not automatically with actuators],"
+msgstr "这些调整是\\ **手动**\\ 进行的［不是由执行器自动进行］，"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"and take place due to **special causes** [not due to regularly occurring process disturbances]."
+msgstr "并且是由于\\ **特殊原因**\\ 而进行的［不是由于经常发生的过程干扰］。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As seen by the items in square brackets above, automatic :index:`feedback control` is applied "
+"continuously by computer systems and makes short-term, temporary changes to the system to keep it "
+"at the desired target (called the setpoint) in the face of process disturbances. Process "
+"monitoring is very different therefore to feedback control."
+msgstr ""
+"从上面方括号中的内容可以看出，自动\\ :index:`反馈控制 <feedback control>`\\ "
+"由计算机系统持续施加，对系统作出短期的、临时的改变，使其在存在过程干扰时仍保持在期望的目标值（称为设定值）。因此，过程监控与反馈控制有很大的不同。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that process monitoring is often called :index:`statistical process control` (SPC). This can "
+"lead to unnecessary confusion with process control, i.e. the design and implementation of feedback"
+" control, feed-forward control and other automated control systems. We will not use the term SPC, "
+"rather we will use the term *process monitoring*. The names \"control limits\" and \"control "
+"chart\" are kept where they appear, because they are the established names for these limits and "
+"charts."
+msgstr ""
+"请注意，过程监控常被称为\\ :index:`统计过程控制 <statistical process control>`\\ （SPC，\\ *statistical process "
+"control*\\ ）。这可能会造成不必要的混淆，使人误以为是过程控制，即反馈控制、前馈控制和其他自动控制系统的设计与实施。我们不使用 SPC 这一术语，而使用\\ **过程监控**\\ "
+"这一术语。“控制限”和“控制图”这两个名称在出现的地方予以保留，因为它们是这些限值和图的既定名称。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts"
+msgstr "控制图"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"We use :index:`monitoring charts`, also called :index:`control charts`, to display and detect this"
+" unusual variability. A monitoring chart is a display of one value (variable), against time, or in"
+" sequence order. These time-based plots also show some additional information: usually a target "
+"value, and one or more limits lines are superimposed on the plot. The plots are most useful when "
+"displayed in real-time, or close to real-time. There are various technical ways to express what a "
+"monitoring chart does exactly, but a general definition is that a monitoring chart helps you "
+"detect outliers and other unusual time-based behaviour."
+msgstr ""
+"我们使用\\ :index:`控制图 <monitoring charts>`\\ （英文为 *monitoring charts*\\ ，也称为 :index:`control "
+"charts`\\ "
+"）来显示和检测这种异常的变异。控制图显示一个值（变量）随时间或按顺序的变化。这种基于时间的图还显示一些附加信息：通常在图上叠加一个目标值，以及一条或多条限值线。实时或接近实时地显示时，这种图最有用。关于控制图究竟起什么作用，有各种技术性的表述，但一般的定义是：控制图帮助您检测异常值以及其他随时间出现的异常行为。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "The key points are that a monitoring chart:"
+msgstr "要点是，控制图："
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "is most often a time-series plot, or some sort of sequence plot,"
+msgstr "通常是时间序列图，或某种按顺序绘制的图，"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "a target value (center line) may be shown,"
+msgstr "可以显示目标值（中心线），"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"one or more limit lines are shown, such as the UCL (upper control limit) or LCL (lower control "
+"limit),"
+msgstr "显示一条或多条限值线，例如 UCL（控制上限）或 LCL（控制下限），"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"they are displayed and updated in real-time, or as close to real-time as possible, so that the "
+"chart appears to move from right to left."
+msgstr "实时地显示和更新，或者尽可能接近实时，因此图看起来像是从右向左移动。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Here is an example that shows these properties."
+msgstr "下面的例子展示了这些特性。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the "
+"time of day, from 06:00 to 22:35, one sample every 5 minutes, with a dotted target line at 10, an "
+"upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Until about 18:30 the "
+"temperature varies around the target, between about 6.5 and 13. After that it rises, and four "
+"points lie above the upper control limit, the first at 21:35."
+msgstr ""
+"一张控制图，标题为 Tank temperature, TC241 [degC]（储罐温度）。图中绘制温度随一天中时刻的变化，从 06:00 到 22:35，每 5 分钟一个样本，目标值 10 "
+"处有一条点线，控制上限 UCL 为 14.5，控制下限 LCL 为 5.5。在约 18:30 之前，温度在目标值附近变动，大约在 6.5 与 13 "
+"之间。此后温度上升，有四个点高于控制上限，第一个点出现在 21:35。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "General approach"
+msgstr "一般方法"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts are developed in 2 phases. You will see the terminology of:"
+msgstr "控制图的建立分为 2 个阶段。您会见到以下术语："
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 1**: building and testing the chart from historical data that you have collected. This "
+"phase is performed off-line, it is very iterative, and you will spend most of your time here. The "
+"primary purpose of this phase is to"
+msgstr "**阶段 1**\\ ：用已经收集的历史数据建立并测试控制图。这个阶段离线进行，需要多次反复，您的大部分时间都会花在这里。这个阶段的主要目的是："
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "find portions of the data that are from stable operation"
+msgstr "找出数据中来自稳定运行的部分"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "use these stable portions to calculate suitable control chart limits"
+msgstr "利用这些稳定的部分计算合适的控制限"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "ensure that your chart works as expected based on historical data"
+msgstr "根据历史数据，确保控制图按预期工作"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 2**: We use the monitoring chart on new, fresh data from the process. This phase is "
+"implemented with computer hardware and software for real-time display of the charts. This phase is"
+" skipped if the phase 1 testing is not successful (e.g. too many false alarms). We discuss reasons"
+" for failure in the section on :ref:`judging the chart's performance "
+"<monitoring_judging_performance>`."
+msgstr ""
+"**阶段 2**\\ ：把控制图用于过程中的最新数据。这个阶段用计算机硬件和软件来实现，以便实时显示控制图。如果阶段 1 的测试不成功（例如误报太多），就不进入这个阶段。失败的原因将在\\ "
+":ref:`评价控制图性能 <monitoring_judging_performance>`\\ 一节中讨论。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What should we monitor?"
+msgstr "应当监控什么？"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Any variable can be monitored. However, the purpose of process monitoring is so that you can "
+"**react early** to bad, or unusual operation. This implies we should monitor variables as soon as "
+"they become available, preferably in real-time. They are more suitable than variables that take a "
+"long time to acquire (e.g. laboratory measurements). We should not have to wait to the end of the "
+"production line to find our process was out of statistical control."
+msgstr ""
+"任何变量都可以监控。不过，过程监控的目的是使您能够对不良的或异常的运行\\ **及早作出反应**\\ "
+"。这意味着，我们应当在变量可以获得时就立即对其进行监控，最好是实时监控。这样的变量比需要很长时间才能获得的变量（例如实验室测量值）更合适。不应当等到生产线的末端，才发现过程已经脱离统计受控状态。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Data/measurements available at the start of your process, such as raw material data from your "
+"supplier should also be monitored as soon as it is available, e.g. when received by your company, "
+"or even earlier - before the supplier ships it to you."
+msgstr "过程开始时就可以获得的数据或测量值，例如供应商提供的原材料数据，也应当在可以获得时立即监控，例如在贵公司收到时，甚至更早，即在供应商发货之前。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Intermediate variables measured from sensors at all points along the production process are (a) "
+"available much more frequently and without delay, (b) are more precise, (c) are usually more "
+"meaningful to the operating staff than final quality variables from the lab, and (d) contain the "
+"\"fingerprint\" of the fault, helping the engineers with diagnosis of what the problem is and "
+"point to which part(s) of the process need adjustment (see `MacGregor (1997) "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_)."
+msgstr ""
+"由生产过程各处的传感器测量的中间变量：(a) 获得的频率高得多，而且没有延迟；(b) 更精确；(c) 对操作人员来说，通常比实验室测得的最终质量变量更有意义；(d) "
+"含有故障的“指纹”，帮助工程师诊断问题所在，并指出过程的哪些部分需要调整（见 `MacGregor (1997) "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`__\\ ）。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that we do not have to monitor variables that are measured only from on-line sensors. The "
+"variable could be a calculation made from the on-line measurements."
+msgstr "请注意，不必只监控由在线传感器测量的变量。所监控的变量也可以是由在线测量值计算出来的量。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For example, an energy balance could be calculated from various thermocouples on the process and "
+"the degree of mismatch in the energy balance could be critical to quality. For example, the "
+"mismatch could indicate an unexpected source of heat into or out of the process - so monitor that "
+"mismatch, rather than the raw temperature data. Similarly, a mass balance can be monitored in "
+"real-time, such as a total mass balance, or a carbon (or other elemental) balance. This is common "
+"in the mining industry and bio-processing industries."
+msgstr ""
+"例如，可以用过程中的各个热电偶计算能量衡算，而能量衡算的不平衡程度可能对质量至关重要。例如，不平衡可能表明有意外的热量进入或离开过程，因此应监控这种不平衡，而不是原始的温度数据。类似地，也可以实时监控质量衡算，例如总质量衡算，或碳（或其他元素）的衡算。这在采矿业和生物加工行业中很常见。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Discuss one of these unit operations with your colleague. Which variables would you monitor?"
+msgstr "与您的同事讨论下列单元操作中的一个。您会监控哪些变量？"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Waste water treatment process"
+msgstr "废水处理过程"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Tablet/pharmaceutical manufacturing"
+msgstr "片剂/药品制造"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Oil and gas (e.g. a distillation column)"
+msgstr "石油和天然气（例如精馏塔）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Food-processing or bio-engineering (e.g. fermentation) unit"
+msgstr "食品加工或生物工程（例如发酵）单元"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Mineral processing plant (e.g. a flotation cell)"
+msgstr "矿物加工厂（例如浮选槽）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Plastics processing (e.g. a twin-screw extruder)"
+msgstr "塑料加工（例如双螺杆挤出机）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For a worked case study on a flotation cell -- starting with a univariate Shewhart chart on the "
+"pulp-level tag and progressing to multivariate PCA-based :math:`T^2` and SPE monitoring on the "
+"full set of five process tags -- see :ref:`APPS_multivariate_monitoring`."
+msgstr ""
+"关于浮选槽的完整案例研究，见 :ref:`APPS_multivariate_monitoring`\\ ：先对矿浆液位这一个变量使用单变量 Shewhart "
+"控制图，再进一步对全部五个过程变量进行基于 PCA 的 :math:`T^2` 和 SPE 多变量监控。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "In-control vs out-of-control"
+msgstr "受控与失控"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Every book on quality control gives a slightly different viewpoint, or uses different terminology "
+"for these terms."
+msgstr "每一本关于质量控制的书对这些术语的看法都略有不同，或者使用不同的术语。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In this book we will take \"in-control\" to mean that the behaviour of the process is stable over "
+"time. Note though, that in-control *does not* mean the variable of interest meets the "
+"specifications required by the customer, or set by the plant personnel. All that \"in control\" "
+"means is that there are no **special causes** in the data, i.e. the process is stable. A "
+":index:`special cause`, or an :index:`assignable cause` is an event that occurs to move the "
+"process, or destabilize it. Process monitoring charts aim to detect such events. The opposite of "
+"\"special cause\" operation is :index:`common cause` operation, or stable process operation."
+msgstr ""
+"在本书中，“受控”是指过程的行为随时间保持稳定。但请注意，受控\\ **并不**\\ 意味着所关注的变量符合客户要求的规格或工厂人员设定的规格。“受控”仅仅意味着数据中没有\\ "
+"**特殊原因**\\ ，即过程是稳定的。\\ :index:`特殊原因 <special cause>`\\ ，也称\\ :index:`可查明原因 <assignable cause>`\\ "
+"，是使过程发生移动或变得不稳定的事件。过程控制图的目的就是检测这类事件。与存在“特殊原因”的运行相反的是只有\\ :index:`普通原因 <common cause>`\\ "
+"的运行，即稳定的过程运行。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Our objective: quickly detect abnormal variation, and fix it by finding the root cause. In this "
+"section we look at the \"detection\" problem. Diagnosis and process adjustment are two separate "
+"steps that follow detection."
+msgstr "我们的目标是：快速检测出异常的变异，并通过找出根本原因来解决它。本节讨论的是“检测”问题。诊断和过程调整是检测之后的两个独立步骤。"

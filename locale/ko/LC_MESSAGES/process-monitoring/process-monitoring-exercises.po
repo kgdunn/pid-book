@@ -1,0 +1,1483 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Exercises"
+msgstr "연습 문제"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Question"
+msgstr "문제"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Is it fair to say that a monitoring chart is like an online version of a :ref:`confidence interval"
+" <univariate_confidence_intervals>`?  Explain your answer."
+msgstr "관리도가 :ref:`신뢰구간 <univariate_confidence_intervals>`\\ 의 온라인 버전과 같다고 말해도 됩니까? 답을 설명하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Solution"
+msgstr "풀이"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"This question is likely to generate a wide range of answers. No surprise, since there are strong "
+"feelings on this point in the `quality control literature "
+"<https://doi.org/10.1080/00224065.2000.11980013>`_ as well. The confusion stems from the fact that"
+" if you are in phase 1, then no, a monitoring chart is not a confidence interval, but in phase 2, "
+"then you can argue that confidence intervals have many similarities to monitoring charts."
+msgstr ""
+"이 질문에는 매우 다양한 답이 나올 수 있습니다. `품질관리 문헌 <https://doi.org/10.1080/00224065.2000.11980013>`__\\ 에서도 이 "
+"점에 대한 의견이 강하게 갈리므로 놀라운 일은 아닙니다. 혼란은 단계에 따라 답이 달라지는 데에서 생깁니다. 1단계에서는 관리도가 신뢰구간이 아니지만, 2단계에서는 신뢰구간이 "
+"관리도와 비슷한 점이 많다고 주장할 수 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"But, in general, I feel the above statement is incorrect. Even in phase 2 a monitoring chart is "
+"not really like an on-line confidence interval. Mainly because a monitoring chart is intended to "
+"check for *system stability*, and to alarm quickly if the system moves away from the assumed "
+"distribution (usually a normal distribution). The monitoring limits are calculated to provide the "
+"required alarm level (the ARL). A confidence interval, on the other hand, defines the limits "
+"within which we expect to find the true population mean with a certain degree of confidence when "
+"we use a given sample of data."
+msgstr ""
+"그러나 제 생각에는 일반적으로 위의 말은 옳지 않습니다. 2단계에서도 관리도는 온라인 신뢰구간과 그다지 비슷하지 않습니다. 가장 큰 이유는 관리도의 목적이 **시스템의 "
+"안정성**\\ 을 확인하고, 시스템이 가정한 분포(보통 정규분포)에서 벗어나면 빠르게 경보를 울리는 것이기 때문입니다. 관리도의 한계는 필요한 경보 수준(ARL)이 되도록 "
+"계산합니다. 반면 신뢰구간은 주어진 데이터 표본을 사용할 때, 어느 정도의 신뢰를 가지고 참된 모평균이 있을 것으로 예상하는 한계를 정합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The similarity comes from the way the monitoring chart's limits are calculated: by using the "
+"concept of a confidence interval. But a monitoring chart's limits can and *should be adjusted* up "
+"or down to improve your type I and II error levels, while for a confidence interval, the only way "
+"to alter the limits is to take a different sample size, take a new sample of data, or choose a "
+"different level of confidence. But doing this, will still only find you bounds within which you "
+"expect the population mean to lie. A monitoring chart's bounds are only there to signal when "
+"things are not the same any more."
+msgstr ""
+"비슷한 점은 관리도의 한계를 계산하는 방법에서 나옵니다. 신뢰구간의 개념을 사용하기 때문입니다. 그러나 관리도의 한계는 I형 오류와 II형 오류의 수준을 개선하기 위해 올리거나"
+" 내릴 수 있고, 또 **그렇게 조정해야 합니다**. 반면 신뢰구간의 한계를 바꾸는 방법은 표본 크기를 다르게 하거나, 새로운 데이터 표본을 얻거나, 다른 신뢰수준을 선택하는 "
+"것뿐입니다. 그렇게 하더라도 여전히 모평균이 있을 것으로 예상하는 범위를 구할 뿐입니다. 관리도의 한계는 오직 상태가 더 이상 이전과 같지 않다는 신호를 주기 위한 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the `batch yields data <https://openmv.net/info/batch-yields>`_ and construct a monitoring "
+"chart using the 300 yield values. Use a subgroup of size 5. Report your target value, lower "
+"control limit and upper control limit, showing the calculations you made. I recommend that you "
+"write your code so that you can reuse it for other questions."
+msgstr ""
+"`배치 수율 데이터 <https://openmv.net/info/batch-yields>`__\\ 의 수율 값 300개를 사용하여 관리도를 만드십시오. 부분군 크기는 5로 "
+"하십시오. 목표값, 관리하한, 관리상한을 계산 과정과 함께 보고하십시오. 다른 문제에도 다시 사용할 수 있도록 코드를 작성할 것을 권합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Please see the code below. The Shewhart chart's parameters are as below."
+msgstr "아래의 코드를 보십시오. 슈하트 관리도의 모수는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 80.4"
+msgstr "목표값 = 80.4"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Lower control limit at 3 standard deviations = 71.1"
+msgstr "표준편차의 3배 거리에 있는 관리하한 = 71.1"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Upper control limit at 3 standard deviations = 89.6"
+msgstr "표준편차의 3배 거리에 있는 관리상한 = 89.6"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of 60 subgroup means against the subgroup number, with a line at the target, "
+"80.4, and at the control limits, 71.1 and 89.6. All 60 points lie inside the control limits, "
+"between about 74.5 and 85."
+msgstr ""
+"부분군 평균 60개를 부분군 번호에 대해 그린 슈하트 관리도. 목표값 80.4와 관리한계 71.1 및 89.6에 선이 있습니다. 60개의 점은 모두 관리한계 안에 있으며 약 "
+"74.5와 85 사이에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Try it yourself:"
+msgstr "직접 해 보십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The `boards data <https://openmv.net/info/six-point-board-thickness>`_ on the website are from a "
+"line which cuts spruce, pine and fir (SPF) to produce general quality lumber that you could "
+"purchase at Rona, Home Depot, etc. The price that a saw mill receives for its lumber is strongly "
+"dependent on how accurate the cut is made. Use the data for the 2 by 6 boards (each row is one "
+"board) and develop a monitoring system using these steps. Each board has six thickness "
+"measurements, in mils (thousandths of an inch); use their median as the thickness of the board."
+msgstr ""
+"웹사이트에 있는 `판재 데이터 <https://openmv.net/info/six-point-board-thickness>`__\\ 는 가문비나무, 소나무, 전나무(SPF, "
+"*spruce, pine, fir*)를 켜서 Rona, Home Depot 등에서 살 수 있는 일반 품질의 목재를 생산하는 라인에서 얻은 것입니다. 제재소가 목재를 팔아 받는 "
+"가격은 얼마나 정확하게 켰는지에 크게 좌우됩니다. 2 x 6 판재의 데이터(각 행이 판재 하나)를 사용하여 다음 순서로 모니터링 시스템을 만드십시오. 판재마다 두께 측정값이 "
+"여섯 개 있으며 단위는 밀(mil, 천분의 일 인치)입니다. 이들의 중앙값을 그 판재의 두께로 사용하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Plot all the data."
+msgstr "모든 데이터를 그림으로 나타내십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Now assume that boards 1 to 500 are the phase 1 data; identify any boards in this subset that "
+"appear to be unusual (where the board thickness is not consistent with most of the other "
+"operation)"
+msgstr "이제 판재 1부터 500까지를 1단계 데이터라고 가정합니다. 이 부분에서 특이해 보이는 판재(판재의 두께가 나머지 대부분의 운전과 일관되지 않은 것)를 찾으십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Remove those unusual boards from the phase 1 data. Calculate the Shewhart monitoring limits and "
+"show the phase 1 data with these limits. Note: choose a subgroup size of 7 boards."
+msgstr ""
+"특이한 판재를 1단계 데이터에서 제거하십시오. 슈하트 관리한계를 계산하고, 이 한계와 함께 1단계 데이터를 나타내십시오. 참고: 부분군 크기는 판재 7개로 하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Test the Shewhart chart on boards 501 to 2000, the phase 2 data. Show the plot and calculate the "
+"type I error rate (:math:`\\alpha`) from the phase 2 data; assuming, of course, that all the phase"
+" 2 data are from in-control operation."
+msgstr ""
+"2단계 데이터인 판재 501부터 2000까지로 슈하트 관리도를 시험하십시오. 그림을 제시하고, 2단계 데이터에서 I형 오류율(:math:`\\alpha`)을 계산하십시오. 물론"
+" 이때 2단계 데이터가 모두 관리상태의 운전에서 나왔다고 가정합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the ARL and look at the chart to see if the number looks about right. Use the time "
+"information in the raw data and your ARL value to calculate how many minutes between a false "
+"alarm. Will the operators be happy with this?"
+msgstr ""
+"ARL을 계산하고, 관리도를 보면서 그 값이 대략 맞아 보이는지 확인하십시오. 원자료의 시간 정보와 ARL 값을 사용하여 거짓 경보가 몇 분 간격으로 나타나는지 계산하십시오. "
+"작업자들이 이 결과에 만족하겠습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Describe how you might calculate the consumer's risk (:math:`\\beta`)."
+msgstr "소비자 위험(:math:`\\beta`)을 어떻게 계산할 수 있는지 설명하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "How would you monitor if the saws are slowly going out of alignment?"
+msgstr "톱의 정렬이 서서히 어긋나는지를 어떻게 모니터링하겠습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The answers to this question are derived in the code at the end."
+msgstr "이 문제의 답은 끝에 있는 코드에서 구합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "A plot of the raw data:"
+msgstr "원자료의 그림은 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Thickness: all data. The board thickness, the median of 6 positions, is "
+"plotted against the board number, from 1 to 5000. Most of the points lie between about 1620 and "
+"1750, around 1680. The band of points becomes wider as the board number increases, and a few "
+"points lie below 1600."
+msgstr ""
+"제목이 Thickness: all data(두께: 모든 데이터)인 산점도. 6개 위치의 중앙값인 판재 두께를 1부터 5000까지의 판재 번호에 대해 그렸습니다. 대부분의 점은 "
+"1680 주변의 약 1620과 1750 사이에 있습니다. 판재 번호가 커질수록 점들의 띠가 넓어지며, 1600보다 아래에 있는 점도 몇 개 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A plot of just the phase 1 data shows no particular outliers. This is a subjective test: you may "
+"have marked a few boards, and if this were a process you were responsible for, then you would know"
+" more clearly what an outlier was."
+msgstr ""
+"1단계 데이터만 그린 그림에는 눈에 띄는 이상치가 없습니다. 이것은 주관적인 판단입니다. 여러분은 판재 몇 개를 표시했을 수도 있습니다. 또 여러분이 담당하는 공정이라면 무엇이"
+" 이상치인지 더 분명하게 알 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Phase 1 raw data (boards 1 to 500): the board thickness against the board "
+"number. The points lie between about 1617 and 1762, around 1680, with no trend. One point, near "
+"board 372, lies at about 1762, above all the others."
+msgstr ""
+"제목이 Phase 1 raw data (boards 1 to 500)(1단계 원자료)인 산점도로, 판재 두께를 판재 번호에 대해 그렸습니다. 점들은 1680 주변의 약 "
+"1617과 1762 사이에 있으며 추세는 없습니다. 판재 372 근처의 점 하나는 약 1762로 다른 모든 점보다 위에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The thickness of each board is the median of its six measurements. The initial Shewhart parameters"
+" found, in mils, were:"
+msgstr "각 판재의 두께는 측정값 여섯 개의 중앙값입니다. 처음에 구한 슈하트 모수는 밀 단위로 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 1677"
+msgstr "목표값 = 1677"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"When plotting these limits on the phase 1 data, there was only one subgroup that was found outside"
+" the limits (the first subgroup). This subgroup is removed and the limits recalculated. (For this "
+"case there was only one, very moderate, subgroup outside the limits - the new limits are basically"
+" the same). The new limits"
+msgstr ""
+"이 한계를 1단계 데이터에 그리면 한계를 벗어난 부분군은 하나뿐입니다(첫 번째 부분군). 이 부분군을 제거하고 한계를 다시 계산합니다. (이 경우에는 한계를 벗어난 부분군이 "
+"하나뿐이고 벗어난 정도도 매우 작으므로, 새로운 한계는 사실상 같습니다.) 새로운 한계는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 1676"
+msgstr "목표값 = 1676"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of all the phase 1 data (including outliers, to highlight them) is shown here. "
+"The limits were the final limits, after iteratively removing the first unusual subgroup. The code "
+"contains all the calculation steps."
+msgstr ""
+"여기에 1단계 데이터 전체의 슈하트 관리도를 나타냈습니다(이상치가 드러나도록 이상치도 포함했습니다). 한계는 첫 번째의 특이한 부분군을 반복 과정에서 제거한 뒤에 얻은 최종 "
+"한계입니다. 코드에는 모든 계산 단계가 들어 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart titled Shewhart chart for phase I: training data. The subgroup mean is plotted "
+"against the subgroup number, from 1 to 71, with a target line at about 1676 and control limits at "
+"about 1654 and 1699. The first subgroup, at about 1701, lies above the upper limit. All the other "
+"subgroup means lie inside the limits."
+msgstr ""
+"제목이 Shewhart chart for phase I: training data(I단계의 슈하트 관리도: 훈련 데이터)인 슈하트 관리도. 부분군 평균을 1부터 71까지의 "
+"부분군 번호에 대해 그렸으며, 목표선은 약 1676에, 관리한계는 약 1654와 1699에 있습니다. 첫 번째 부분군은 약 1701로 관리상한보다 위에 있습니다. 다른 부분군 "
+"평균은 모두 한계 안에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Using these parameters on the phase 2 data generates the following plot:"
+msgstr "이 모수를 2단계 데이터에 사용하면 다음 그림을 얻습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart titled Shewhart chart for phase II: testing data. The subgroup mean is plotted "
+"against the subgroup number, from 72 to 285, with a target line at about 1676 and control limits "
+"at about 1654 and 1699. A few subgroup means lie outside the limits, most of them above the upper "
+"limit; the highest, about 1713, is near subgroup 158. From about subgroup 255 most of the means "
+"lie above the target line."
+msgstr ""
+"제목이 Shewhart chart for phase II: testing data(II단계의 슈하트 관리도: 시험 데이터)인 슈하트 관리도. 부분군 평균을 72부터 285까지의"
+" 부분군 번호에 대해 그렸으며, 목표선은 약 1676에, 관리한계는 약 1654와 1699에 있습니다. 부분군 평균 몇 개가 한계를 벗어나며, 그 대부분은 관리상한보다 위에 "
+"있습니다. 가장 높은 값은 약 1713으로 부분군 158 근처에 있습니다. 약 부분군 255부터는 대부분의 평균이 목표선보다 위에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming the subgroups in phase 2 are all in control, the :math:`\\alpha` value is sum of the "
+"points outside the limits, divided by the total number of subgroups in phase 2 = 6/214 = 2.8%. "
+"This is much greater than the theoretically expected :math:`\\alpha` of 0.27%."
+msgstr ""
+"2단계의 부분군이 모두 관리상태에 있다고 가정하면, :math:`\\alpha` 값은 한계를 벗어난 점의 개수를 2단계의 전체 부분군 수로 나눈 값으로 6/214 = "
+"2.8%입니다. 이는 이론적으로 예상되는 :math:`\\alpha`\\ 인 0.27%보다 훨씬 큽니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Notice though there is a group of points all on one side of the target line. According to the "
+"Western Electric rules, eight or more successive points on one side of the target line are highly "
+"improbable and an alarm should be raised. This indicates that these phase 2 testing data are "
+"likely not from in-control operation."
+msgstr ""
+"그러나 목표선의 한쪽에만 몰려 있는 점들이 있다는 점에 주목하십시오. Western Electric 규칙에 따르면 여덟 개 이상의 연속된 점이 목표선의 한쪽에 있을 가능성은 "
+"매우 낮으므로 경보를 울려야 합니다. 이는 이 2단계 시험 데이터가 관리상태의 운전에서 나온 것이 아닐 가능성이 높다는 것을 나타냅니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The ARL = :math:`1/\\alpha = 1/0.028` = 35.7; i.e. 1 subgroup in every 36 will lie outside the "
+"control limits, even if that subgroup is from in-control operation. That number looks about right "
+"from the above phase 2 chart, although, most of the outliers seem to occur in the last half of the"
+" chart (see answer to part 4). The time stamps in the raw data show that boards 1 to 2000 span "
+"about 5 hours and 24 minutes (324 minutes) of operation; during this time there were 285 subgroups"
+" that would have been shown on a real Shewhart chart. With an ARL of 36 subgroups, there would be "
+"about 8 (285/36) false alarms over these 324 minutes. In other words a false alarm about once "
+"every 41 minutes. This is still too high for practical use. Either the limits must be made wider, "
+"or this data really is not from in-control operation."
+msgstr ""
+"ARL = :math:`1/\\alpha = 1/0.028` = 35.7입니다. 즉 부분군이 관리상태의 운전에서 나왔더라도 36개마다 1개는 관리한계를 벗어납니다. 위의 2단계"
+" 관리도를 보면 이 값은 대략 맞아 보이지만, 이상치의 대부분은 관리도의 후반부에서 나타나는 것 같습니다(4번의 답 참조). 원자료의 시간 기록을 보면 판재 1부터 "
+"2000까지는 약 5시간 24분(324분)의 운전에 해당합니다. 이 시간 동안 실제 슈하트 관리도에는 285개의 부분군이 표시되었을 것입니다. ARL이 부분군 36개이면 이 "
+"324분 동안 거짓 경보가 약 8번(285/36) 있습니다. 다시 말해 약 41분마다 한 번씩 거짓 경보가 울립니다. 이는 실제로 사용하기에는 여전히 너무 잦습니다. 한계를 더"
+" 넓혀야 하거나, 아니면 이 데이터가 실제로 관리상태의 운전에서 나온 것이 아닙니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To calculate the consumer's risk (:math:`\\beta`) we require a period of data where we know the "
+"blades have shifted, so that the board thickness has been increased or decreased to a new level "
+"(mean operating point). Using that out of control, or unstable data, we calculate Shewhart "
+"subgroups as usual, and count the number of data points falling within the current LCL and UCL. A "
+"count of those in control subgroups divided by the total number of these out of control subgroups "
+"would be an estimate of :math:`\\beta`."
+msgstr ""
+"소비자 위험(:math:`\\beta`)을 계산하려면, 톱날이 이동하여 판재의 두께가 새로운 수준(평균 운전 조건)으로 커지거나 작아졌다는 것을 알고 있는 기간의 데이터가 "
+"필요합니다. 이러한 관리이탈 데이터, 즉 불안정한 데이터로 평소와 같이 슈하트 부분군을 계산하고, 현재의 LCL과 UCL 안에 있는 데이터 점의 개수를 셉니다. 한계 안에 있는"
+" 부분군의 개수를 이 관리이탈 부분군의 전체 개수로 나누면 :math:`\\beta`\\ 의 추정치가 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"As the blades go out of alignment, the variability in the thickness values increases. Two ways to "
+"monitor this are"
+msgstr "톱날의 정렬이 어긋날수록 두께 값의 변동이 커집니다. 이를 모니터링하는 방법은 두 가지입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To plot the subgroup standard deviation over time. I have added the nonparametric regression lines"
+" against time on the plot to highlight how the variability increases over time. This indicates to "
+"me that this data probably was not from in control operation. This is the reality in most "
+"processes: we are never sure that the data are from in-control operation; it is always trial and "
+"error."
+msgstr ""
+"시간에 따른 부분군 표준편차를 그립니다. 변동이 시간에 따라 어떻게 커지는지 강조하기 위해, 시간에 대한 비모수 회귀선을 그림에 추가했습니다. 이것을 보면 이 데이터는 "
+"관리상태의 운전에서 나온 것이 아니었을 가능성이 높다고 생각됩니다. 대부분의 공정에서 현실은 이렇습니다. 데이터가 관리상태의 운전에서 나왔는지 결코 확신할 수 없으며, 항상 "
+"시행착오를 거치게 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Use a CUSUM chart."
+msgstr "CUSUM 관리도를 사용합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A more sensitive monitoring chart for this would be the exponentially weighted moving variance: "
+"MacGregor, J.F. and Harris, T.J., \"The Exponentially Weighted Moving Variance\", *Journal of "
+"Quality Technology*, **25**, p 106-118, 1993."
+msgstr ""
+"이를 위한 더 민감한 관리도로 지수가중이동분산(*exponentially weighted moving variance*) 관리도가 있습니다: MacGregor, J.F. and"
+" Harris, T.J., \"The Exponentially Weighted Moving Variance\", *Journal of Quality Technology*, "
+"**25**, p 106-118, 1993."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Slow increase in subgroup variability over the day. The subgroup standard "
+"deviation, between about 8 and 46, is plotted against the subgroup number, from 1 to 285. A smooth"
+" line through the points rises from about 17 at the first subgroup to about 23 at the last."
+msgstr ""
+"제목이 Slow increase in subgroup variability over the day(하루 동안 서서히 커지는 부분군의 변동)인 산점도. 약 8과 46 사이에 있는"
+" 부분군 표준편차를 1부터 285까지의 부분군 번호에 대해 그렸습니다. 점들을 지나는 매끄러운 선은 첫 번째 부분군에서 약 17이고, 마지막 부분군에서는 약 23까지 "
+"올라갑니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The calculation steps, in Python:"
+msgstr "계산 단계를 Python으로 나타내면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Your process with Cpk of 2.0 experiences a drift of :math:`1.5\\sigma` away from the current "
+"process operating point towards the closest specification limit. What is the new Cpk value; how "
+"many defects per million items did you have before the drift?  And after the drift?"
+msgstr ""
+"Cpk가 2.0인 공정이 현재의 운전 조건에서 가장 가까운 규격한계 쪽으로 :math:`1.5\\sigma`\\ 만큼 이동하는 드리프트를 겪습니다. 새로운 Cpk 값은 "
+"얼마입니까? 드리프트 이전에는 제품 백만 개당 불량품이 몇 개였습니까? 드리프트 이후에는 몇 개입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The new Cpk value is 1.5. The number of defects per million items at Cpk = 2.0 is 0.00099 "
+"(essentially no defects), while at Cpk = 1.5 it is 3.4 defects per million items. Only one side of"
+" the distribution is considered here, because Cpk fixes the distance to the closest specification "
+"limit only. The value before the drift is therefore a lower bound: a centered process, with the "
+"other specification limit equally far away, has twice as many defects (0.002 per million)."
+msgstr ""
+"새로운 Cpk 값은 1.5입니다. 제품 백만 개당 불량품 수는 Cpk = 2.0일 때 0.00099개(사실상 불량품이 없음)이고, Cpk = 1.5일 때는 3.4개입니다. "
+"Cpk는 가장 가까운 규격한계까지의 거리만 정하므로, 여기서는 분포의 한쪽만 고려합니다. 따라서 드리프트 이전의 값은 하한입니다. 중심이 맞아서 다른 쪽 규격한계도 같은 거리에"
+" 있는 공정에서는 불량품이 두 배입니다(백만 개당 0.002개)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Which type of monitoring chart would be appropriate to detect unusual spikes (outliers) in your "
+"production process?"
+msgstr "생산 공정에서 비정상적인 스파이크(이상치)를 탐지하는 데에는 어떤 종류의 관리도가 적합합니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart has no memory, and is suited to detecting unusual spikes in your production. "
+"CUSUM and EWMA charts have memory, which makes them much less appropriate: an EWMA chart with a "
+"small :math:`\\lambda` down-weights a single point and may not flag the spike at all, while a "
+"cumulative sum carries the spike forward in every later value."
+msgstr ""
+"슈하트 관리도는 기억이 없으며, 생산에서 비정상적인 스파이크를 탐지하는 데 적합합니다. CUSUM 관리도와 EWMA 관리도에는 기억이 있어서 이 목적에는 훨씬 덜 적합합니다. "
+":math:`\\lambda`\\ 가 작은 EWMA 관리도는 점 하나의 가중치를 줄이므로 스파이크를 전혀 표시하지 않을 수도 있고, 누적합은 스파이크를 그 뒤의 모든 값에 계속"
+" 남깁니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A tank uses small air bubbles to keep solid particles in suspension. If too much air is blown into"
+" the tank, then excessive foaming and loss of valuable solid product occurs; if too little air is "
+"blown into the tank the particles sink and drop out of suspension."
+msgstr ""
+"어떤 탱크에서는 작은 공기 방울을 사용하여 고체 입자를 떠 있는 상태로 유지합니다. 탱크에 공기를 너무 많이 불어 넣으면 거품이 지나치게 생기고 가치 있는 고체 제품이 "
+"손실됩니다. 공기를 너무 적게 불어 넣으면 입자가 떠 있지 못하고 가라앉습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A drawing of a tank filled with liquid. A vertical tube runs down the centre of the tank: air "
+"enters the tube at the top and leaves near the bottom as bubbles, which rise among small solid "
+"particles. An arrow labelled Foam leaves over the edge of the tank at the top right."
+msgstr ""
+"액체가 채워진 탱크의 그림. 수직 관 하나가 탱크의 중심을 따라 내려갑니다. 공기는 관의 위쪽으로 들어가 바닥 근처에서 공기 방울로 나오며, 이 방울들은 작은 고체 입자 사이로"
+" 올라갑니다. Foam(거품)이라고 표시된 화살표가 오른쪽 위에서 탱크의 가장자리를 넘어 밖으로 나갑니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Which monitoring chart would you use to ensure the airflow is always near target?"
+msgstr "공기 유량이 항상 목표값 근처에 있도록 하려면 어떤 관리도를 사용하겠습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the `aeration rate dataset <https://openmv.net/info/aeration-rate>`_ from the website and plot"
+" the raw data (total litres of air added in a 1 minute period). Are you able to detect any "
+"problems?"
+msgstr ""
+"웹사이트에 있는 `공기 공급 속도 데이터 집합 <https://openmv.net/info/aeration-rate>`__\\ 을 사용하여 원자료(1분 동안 공급한 공기의 총 "
+"리터 수)를 그림으로 나타내십시오. 문제를 탐지할 수 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Construct the chart you described in part 1, and show its performance on all the data. Make any "
+"necessary assumptions to construct the chart."
+msgstr "1번에서 답한 관리도를 만들고, 모든 데이터에 대해 그 성능을 보이십시오. 관리도를 만드는 데 필요한 가정은 무엇이든 하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "At what point in time are you able to detect the problem, using this chart?"
+msgstr "이 관리도를 사용하면 어느 시점에 문제를 탐지할 수 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Construct a Shewhart chart, choosing appropriate data for phase 1, and calculate the Shewhart "
+"limits. Then use the entire dataset as if it were phase 2 data."
+msgstr "1단계에 적절한 데이터를 선택하여 슈하트 관리도를 만들고 슈하트 한계를 계산하십시오. 그런 다음 전체 데이터 집합을 2단계 데이터인 것처럼 사용하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Show this phase 2 Shewhart chart."
+msgstr "이 2단계 슈하트 관리도를 제시하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Compare the Shewhart chart's performance to the chart in part 3 of this question."
+msgstr "슈하트 관리도의 성능을 이 문제의 3번에 나온 관리도와 비교하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "*Solution based on work by Ryan and Stuart (2011 class)*"
+msgstr "*Ryan과 Stuart(2011년 수업)의 풀이를 바탕으로 작성함*"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A CUSUM chart would be a suitable chart to monitor that the airflow is near target. While a "
+"Shewhart chart is also intended to monitor the location of a variable, it has a much larger run "
+"length for detecting small shifts. An EWMA chart with small :math:`\\lambda` (long memory) would "
+"approximate a CUSUM chart, and so would also be suitable"
+msgstr ""
+"공기 유량이 목표값 근처에 있는지 모니터링하는 데에는 CUSUM 관리도가 적합합니다. 슈하트 관리도도 변수의 위치를 모니터링하기 위한 것이지만, 작은 이동을 탐지할 때의 런 "
+"길이가 훨씬 더 깁니다. :math:`\\lambda`\\ 가 작은(기억이 긴) EWMA 관리도는 CUSUM 관리도와 비슷하게 작동하므로 역시 적합합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The aeration rate dataset is depicted below:"
+msgstr "공기 공급 속도 데이터 집합은 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A time-series plot of the aeration rate, in litres per minute, against time, from 0 to about 575 "
+"minutes. The rate varies around 24 L/min, between about 20.5 and 28 L/min, and no shift is "
+"obvious."
+msgstr ""
+"분당 리터 단위의 공기 공급 속도를 0분부터 약 575분까지의 시간에 대해 그린 시계열 그림. 속도는 24 L/min 주변에서 약 20.5와 28 L/min 사이로 변동하며, "
+"뚜렷한 이동은 보이지 않습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"It is very difficult to assess problems from the raw data plot. There might be a slight upward "
+"shift around 300 and 500 minutes."
+msgstr "원자료의 그림에서는 문제를 판단하기가 매우 어렵습니다. 300분과 500분 무렵에 위쪽으로 약간 이동했을 수도 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Assumptions for the CUSUM chart:"
+msgstr "CUSUM 관리도에 대한 가정은 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "We will plot the CUSUM chart on raw data, though you could use subgroups if you wanted to."
+msgstr "CUSUM 관리도는 원자료로 그립니다. 다만 원한다면 부분군을 사용할 수도 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The target value can be the mean (24.18) of all the data, or more robustly, use the median (24.1),"
+" especially if we expect problems with the raw data (true of almost every real data set)."
+msgstr ""
+"목표값은 모든 데이터의 평균(24.18)으로 할 수 있습니다. 더 강건하게는 중앙값(24.1)을 사용합니다. 원자료에 문제가 있을 것으로 예상될 때는 특히 그렇습니다(거의 모든"
+" 실제 데이터 집합이 여기에 해당합니다)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The CUSUM chart, using the median as target value showed a problem starting to occur around "
+":math:`t=300`. So we recalculated the median, using only data from 0 to :math:`t=200`, to avoid "
+"biasing the target value. Using this median instead, 23.95, we get the following CUSUM chart:"
+msgstr ""
+"중앙값을 목표값으로 사용한 CUSUM 관리도에서는 :math:`t=300` 무렵에 문제가 생기기 시작하는 것으로 나타났습니다. 그래서 목표값이 편향되지 않도록 0부터 "
+":math:`t=200`\\ 까지의 데이터만 사용하여 중앙값을 다시 계산했습니다. 이렇게 구한 중앙값 23.95를 사용하면 다음의 CUSUM 관리도를 얻습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A CUSUM chart: the cumulative deviations of the aeration rate against time, in minutes. The line "
+"stays near zero until about 250 minutes, climbs steeply to about 75 by 400 minutes, rises slowly "
+"until about 500 minutes and then climbs again, to about 130 at the end."
+msgstr ""
+"공기 공급 속도의 누적 편차를 분 단위의 시간에 대해 그린 CUSUM 관리도. 선은 약 250분까지 영 근처에 머물다가 400분까지 약 75로 가파르게 올라가고, 약 "
+"500분까지는 천천히 올라간 다음, 다시 올라가서 끝에서는 약 130이 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The revised CUSUM chart suggests that the error occurs around 275 min, as evidenced by the steep "
+"positive slope thereafter. It should be noted that the CUSUM chart begins to bear a positive slope"
+" around 200 min, but this initial increase in the cumulative error would likely not be diagnosable"
+" (i.e. using a V-mask)."
+msgstr ""
+"수정한 CUSUM 관리도에서는 그 뒤로 가파른 양의 기울기가 이어지는 것으로 보아, 오차가 275분 무렵에 발생한 것으로 보입니다. CUSUM 관리도의 기울기는 200분 "
+"무렵부터 양이 되기 시작하지만, 누적 오차의 이러한 초기 증가는 (예를 들어 V-마스크를 사용해도) 아마 진단할 수 없을 것이라는 점에 유의해야 합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "For the Shewhart chart, with the limits calculated in the code below, we used"
+msgstr "슈하트 관리도에서는 아래의 코드로 한계를 계산하며, 다음을 사용했습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Phase I was taken far enough away from the suspected error: 0 - 200 min"
+msgstr "I단계는 오차가 의심되는 시점에서 충분히 떨어진 0분부터 200분까지로 했습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Subgroup size of :math:`n=5`"
+msgstr "부분군 크기는 :math:`n=5`\\ 로 했습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Shewhart chart applied to the entire dataset is shown below. In contrast to the CUSUM chart, "
+"the Shewhart chart does not detect the problem in the aeration rate. The subgroup means stay "
+"inside the control limits, so the chart raises no alarm, although the level has shifted: the shift"
+" is small compared with the width of the limits, and, unlike the CUSUM chart, the Shewhart chart "
+"has no memory with which to accumulate it."
+msgstr ""
+"전체 데이터 집합에 적용한 슈하트 관리도는 다음과 같습니다. CUSUM 관리도와 달리 슈하트 관리도는 공기 공급 속도의 문제를 탐지하지 못합니다. 수준이 이동했는데도 부분군 "
+"평균이 관리한계 안에 머물러 있어서 관리도는 경보를 울리지 않습니다. 이동이 한계의 폭에 비해 작고, CUSUM 관리도와 달리 슈하트 관리도에는 이 이동을 누적할 기억이 없기 "
+"때문입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase II subgroups against the time order, from 0 to about 565, with a "
+"target line at about 23.9 and control limits at about 22.1 and 25.8. All the subgroup means lie "
+"inside the limits; the last one lies at the upper limit. A vertical line at 275 carries the note: "
+"CUSUM detected the problem at t = 275. After that line more of the subgroup means lie above the "
+"target than below it."
+msgstr ""
+"II단계의 부분군을 0부터 약 565까지의 시간 순서에 대해 그린 슈하트 관리도로, 목표선은 약 23.9에, 관리한계는 약 22.1과 25.8에 있습니다. 모든 부분군 평균이 "
+"한계 안에 있으며, 마지막 것은 관리상한에 있습니다. 275에 있는 세로선에는 CUSUM detected the problem at t = 275(CUSUM이 문제를 탐지한 "
+"시점)라는 설명이 있습니다. 그 선 뒤로는 목표값보다 위에 있는 부분군 평균이 아래에 있는 것보다 많습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If you used the Western Electric rules, in addition to the Shewhart chart limits, you would have "
+"picked up a consecutive sequence of 8 points on one side of the target around :math:`t=350`."
+msgstr ""
+"슈하트 관리도의 한계에 더하여 Western Electric 규칙을 사용했다면, :math:`t=350` 무렵에 목표값의 한쪽에 연속으로 있는 8개의 점을 찾아냈을 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The full solution in Python:"
+msgstr "전체 풀이를 Python으로 나타내면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Do you think a Shewhart chart would be suitable for monitoring the closing price of a stock on the"
+" stock market?  Please explain your answer if you agree, or describe an alternative if you "
+"disagree."
+msgstr "주식 시장에서 한 주식의 종가를 모니터링하는 데 슈하트 관리도가 적합하다고 생각합니까? 동의한다면 답을 설명하고, 동의하지 않는다면 대안을 설명하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"No, a Shewhart chart is not suitable for monitoring stock prices. Stock prices are volatile "
+"variables (not stable), so there is no sense in monitoring their location. Hopefully the stock is "
+"moving up, which it should on average, but the point is that stock prices are not stable. Nor are "
+"stock prices independent day-to-day."
+msgstr ""
+"아닙니다. 슈하트 관리도는 주가를 모니터링하는 데 적합하지 않습니다. 주가는 변동이 심한(안정하지 않은) 변수이므로 그 위치를 모니터링하는 것은 의미가 없습니다. 주가는 "
+"평균적으로는 올라야 하고 또 오르기를 바라지만, 핵심은 주가가 안정하지 않다는 것입니다. 또한 주가는 날마다 서로 독립인 것도 아닙니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"So what aspect of a stock price is stable?  The day-to-day change in the price (better, the "
+"percentage change) has a roughly constant average and can be monitored. Its variability is not "
+"constant over time, though, so limits set in a calm period will alarm often in a turbulent one. "
+"Any other *stable* substitute for the price can be monitored too: another alternative is to remove"
+" the linear up or down trend from a stock price and monitor the residuals."
+msgstr ""
+"그렇다면 주가의 어떤 면이 안정합니까? 가격의 하루하루 변화(더 좋게는 백분율 변화)는 평균이 대략 일정하므로 모니터링할 수 있습니다. 다만 그 변동은 시간에 따라 일정하지 "
+"않으므로, 변동이 작은 기간에 정한 한계는 변동이 심한 기간에 자주 경보를 울립니다. 주가 대신 사용할 수 있는 다른 **안정한** 값도 모니터링할 수 있습니다. 또 다른 "
+"방법은 주가에서 위나 아래로 향하는 선형 추세를 제거하고 잔차를 모니터링하는 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"There are many alternatives; if this sort of thing interests you, you might find the area called "
+"`technical analysis <https://en.wikipedia.org/wiki/Technical_analysis>`_ worth investigating. An "
+"EWMA chart is widely used in this sort of analysis."
+msgstr ""
+"대안은 많습니다. 이런 주제에 관심이 있다면 `기술적 분석 <https://en.wikipedia.org/wiki/Technical_analysis>`__\\ 이라는 분야를 "
+"살펴볼 만합니다. 이런 종류의 분석에서는 EWMA 관리도를 널리 사용합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Describe how a monitoring chart could be used to prevent :index:`over-control` of a batch-to-batch"
+" process. (A batch-to-batch process is one where a batch of materials is processed, followed by "
+"another batch, and so on)."
+msgstr ""
+"배치가 이어지는 공정에서 :index:`과잉 제어 <over-control>`\\ (*over-control*)를 막기 위해 관리도를 어떻게 사용할 수 있는지 설명하십시오. "
+"(배치가 이어지는 공정이란 한 배치의 원료를 처리하고, 이어서 또 한 배치를 처리하는 식으로 진행되는 공정입니다.)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Over-control of any process takes place when too much corrective action is applied. Using the "
+"language of feedback control, your gain is the right sign, but the magnitude is too large. Batch "
+"processes are often subject to this phenomenon: e.g. the operator reduces the set-point "
+"temperature for the next batch, because the current batch produced product with a viscosity that "
+"was too high. But then the next batch has a viscosity that is too low, so the operator increases "
+"the temperature set-point for the following batch. This constant switching is known as over-"
+"control (the operator is the feedback controller and his/her gain is too high, i.e. they are over-"
+"reacting)."
+msgstr ""
+"어떤 공정이든 시정 조치를 지나치게 많이 하면 과잉 제어가 일어납니다. 되먹임 제어의 용어로 말하면, 이득(*gain*)의 부호는 맞지만 크기가 너무 큰 것입니다. 배치 "
+"공정에서는 이런 현상이 자주 일어납니다. 예를 들어 현재 배치에서 점도가 너무 높은 제품이 나왔기 때문에 작업자가 다음 배치의 온도 설정값을 낮춥니다. 그런데 다음 배치에서는 "
+"점도가 너무 낮아서, 작업자가 그다음 배치의 온도 설정값을 높입니다. 이렇게 끊임없이 바꾸는 것을 과잉 제어라고 합니다(작업자가 되먹임 제어기이며, 그 이득이 너무 큽니다. 즉"
+" 과잉 반응을 하고 있습니다)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A monitoring chart such as a Shewhart chart would help the operator: if the previous batch was "
+"within the limits, then s/he should not take any corrective action. Only take action when the "
+"viscosity value is outside the limits. An EWMA chart would additionally provide a one-step ahead "
+"prediction, which is an advantage."
+msgstr ""
+"슈하트 관리도와 같은 관리도가 작업자에게 도움이 됩니다. 이전 배치가 한계 안에 있었다면 작업자는 시정 조치를 하지 않아야 합니다. 점도 값이 한계를 벗어날 때에만 조치를 "
+"취하십시오. EWMA 관리도는 여기에 더하여 한 단계 앞의 예측값을 제공한다는 장점이 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You need to construct a Shewhart chart. You go to your company's database and extract data from 10"
+" periods of time lasting 6 hours each. Each time period is taken approximately 1 month apart so "
+"that you get a representative data set that covers roughly 1 year of process operation. You choose"
+" these time periods so that you are confident each one was from in control operation. Putting "
+"these 10 periods of data together, you get one long vector that now represents your phase 1 data."
+msgstr ""
+"슈하트 관리도를 만들어야 합니다. 회사의 데이터베이스에서 각각 6시간 동안 이어지는 10개 기간의 데이터를 추출합니다. 약 1년의 공정 운전을 포함하는 대표성 있는 데이터 "
+"집합을 얻기 위해, 기간들은 약 1개월 간격으로 선택합니다. 또한 각 기간이 관리상태의 운전에서 나왔다고 확신할 수 있도록 선택합니다. 이 10개 기간의 데이터를 합치면 1단계"
+" 데이터를 나타내는 긴 벡터 하나가 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "There are 8900 samples of data in this phase 1 data vector."
+msgstr "이 1단계 데이터 벡터에는 표본이 8900개 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "You form subgroups: there are 4 samples per subgroup and 2225 subgroups."
+msgstr "부분군을 만듭니다. 부분군마다 표본이 4개 있으며, 부분군은 2225개입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You calculate the mean within each subgroup (i.e. 2225 means). The mean of those 2225 means is "
+"714."
+msgstr "각 부분군의 평균을 계산합니다(즉 평균이 2225개입니다). 이 2225개 평균의 평균은 714입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The standard deviation within each subgroup is calculated; the mean of those 2225 standard "
+"deviations is 98."
+msgstr "각 부분군의 표준편차를 계산합니다. 이 2225개 표준편차의 평균은 98입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Give an unbiased estimate of the process standard deviation?"
+msgstr "공정의 표준편차에 대한 불편추정치를 구하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the lower and upper control limits at 3 standard deviations of the subgroup mean from "
+"the target. These are called the action limits."
+msgstr "목표값에서 부분군 평균의 표준편차 3개만큼 떨어진 관리하한과 관리상한을 계산하십시오. 이를 조치한계라고 합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Operators like warning limits on their charts, so they don't have to wait until an action limit "
+"alarm occurs. Discussions with the operators indicate that lines at 590 and 820 might be good "
+"warning limits. What percentage of in control operation will lie inside the proposed warning limit"
+" region?"
+msgstr ""
+"작업자들은 조치한계의 경보가 울릴 때까지 기다리지 않아도 되도록 관리도에 경고한계가 있는 것을 좋아합니다. 작업자들과 논의한 결과 590과 820에 있는 선이 적절한 경고한계가"
+" 될 것 같습니다. 관리상태 운전의 몇 퍼센트가 제안된 경고한계 안에 있겠습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An unbiased estimate of the process standard deviation is :math:`\\hat{\\sigma} = "
+"\\frac{\\overline{S}}{a_n} = \\frac{98}{0.921} = \\mathrm{106.4}`, since the subgroup size is "
+":math:`n=4`."
+msgstr ""
+"부분군 크기가 :math:`n=4`\\ 이므로, 공정의 표준편차에 대한 불편추정치는 :math:`\\hat{\\sigma} = \\frac{\\overline{S}}{a_n} "
+"= \\frac{98}{0.921} = \\mathrm{106.4}`\\ 입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Using the data provided in the question:"
+msgstr "문제에 주어진 데이터를 사용하면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Since Shewhart charts assume a normal distribution in their derivation, we can use the same "
+"principle to calculate a :math:`z`-value, and the fraction of the area under the distribution. But"
+" you have to be careful here: which standard deviation do you use to calculate the "
+":math:`z`-value?   You should use the standard deviation of the subgroup means, "
+":math:`\\sigma/\\sqrt{n}`, not the process standard deviation, :math:`\\sigma`. The Shewhart chart"
+" shows the subgroup averages, so the values of 590 and 820 refer to the subgroup values."
+msgstr ""
+"슈하트 관리도는 정규분포를 가정하여 유도하므로, 같은 원리로 :math:`z`-값과 분포 아래의 면적 비율을 계산할 수 있습니다. 그러나 여기서 주의해야 합니다. "
+":math:`z`-값을 계산할 때 어느 표준편차를 사용합니까? 공정의 표준편차 :math:`\\sigma`\\ 가 아니라 부분군 평균의 표준편차 "
+":math:`\\sigma/\\sqrt{n}`\\ 을 사용해야 합니다. 슈하트 관리도는 부분군 평균을 나타내므로, 590과 820이라는 값은 부분군의 값을 가리킵니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If that explanation doesn't make sense, think of the central limit theorem: the mean of a group of"
+" samples, :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, where "
+":math:`\\sigma^2` is the process variance, and :math:`\\sigma^2/n` is the variance of the subgroup"
+" mean, :math:`\\overline{x}`."
+msgstr ""
+"이 설명이 이해되지 않으면 중심극한정리를 생각해 보십시오. 표본 묶음의 평균은 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`\\ 입니다. 여기서 :math:`\\sigma^2`\\ 은 공정의 분산이고, :math:`\\sigma^2/n`\\ 은 부분군 평균 "
+":math:`\\overline{x}`\\ 의 분산입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The area below -2.33 is ``norm.cdf(-2.33) = 0.009903076`` (with ``norm`` from ``scipy.stats``), or"
+" about 1%. The area below +2.00 is 97.72%. So the total amount of normal operation within the "
+"warning limits is 97.72-1.00 = **96.7%**."
+msgstr ""
+"-2.33 아래의 면적은 ``norm.cdf(-2.33) = 0.009903076``\\ (``norm``\\ 은 ``scipy.stats``\\ 에서 가져온 것)으로 약 "
+"1%입니다. +2.00 아래의 면적은 97.72%입니다. 따라서 경고한계 안에 있는 정상 운전은 모두 97.72-1.00 = **96.7%**\\ 입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The asymmetry in their chosen warning limits might be because a violation of the lower bound is "
+"more serious than the upper bound."
+msgstr "선택한 경고한계가 비대칭인 것은 하한을 벗어나는 것이 상한을 벗어나는 것보다 더 심각하기 때문일 수 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If an exponentially weighted moving average (EWMA) chart can be made to approximate either a CUSUM"
+" or a Shewhart chart by adjusting the value of :math:`\\lambda`, what is an advantage of the EWMA "
+"chart over the other two?  Describe a specific situation where you can benefit from this."
+msgstr ""
+"지수가중이동평균(EWMA) 관리도에서 :math:`\\lambda`\\ 의 값을 조정하여 CUSUM 관리도나 슈하트 관리도와 비슷하게 만들 수 있다면, 다른 두 관리도에 비해 "
+"EWMA 관리도의 장점은 무엇입니까? 이 장점을 활용할 수 있는 구체적인 상황을 설명하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The EWMA chart not only provides control limits for monitoring a process, it also provides a one-"
+"step-ahead prediction of the variable being monitored. This is particularly beneficial as the EWMA"
+" chart's prediction can be used to adjust process conditions, should the prediction show the "
+"process heading towards, or outside, the control limits. This means that changes to the process "
+"are only made if they are required. This is extremely important on slow-moving processes, which "
+"are prone to overly aggressive control."
+msgstr ""
+"EWMA 관리도는 공정을 모니터링하기 위한 관리한계뿐만 아니라, 모니터링하는 변수에 대한 한 단계 앞의 예측값도 제공합니다. 공정이 관리한계 쪽으로 가고 있거나 한계를 벗어날 "
+"것으로 예측되면, EWMA 관리도의 예측값을 사용하여 공정 조건을 조정할 수 있으므로 특히 유용합니다. 즉 필요할 때에만 공정을 변경합니다. 이는 지나치게 공격적으로 제어하기 "
+"쉬운, 느리게 움직이는 공정에서 매우 중요합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The most recent estimate of the process capability ratio for an uncentered process, "
+":math:`\\text{PCR}_\\text{k}` (Cpk), for a key quality variable was 1.30, and the average quality "
+"value was 64.0. Your process operates closer to the lower specification limit of 56.0. The upper "
+"specification limit is 93.0."
+msgstr ""
+"핵심 품질 변수 하나에 대해, 중심이 맞지 않은 공정의 공정능력지수 :math:`\\text{PCR}_\\text{k}`\\ (Cpk)의 가장 최근 추정치는 1.30이고, 평균"
+" 품질 값은 64.0이었습니다. 공정은 규격하한인 56.0에 더 가까운 곳에서 운전됩니다. 규격상한은 93.0입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"What are the two parameters of the system you could adjust, and by how much, to achieve a "
+":math:`\\text{PCR}_\\text{k}` of 1.67, required by recent safety regulations. Assume you can "
+"adjust these parameters independently."
+msgstr ""
+"최근의 안전 규정에서 요구하는 :math:`\\text{PCR}_\\text{k}` 1.67을 달성하려면, 시스템의 어떤 모수 두 개를 얼마나 조정할 수 있습니까? 이 모수들을"
+" 서로 독립적으로 조정할 수 있다고 가정하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The process capability ratio for an uncentered process, :math:`\\text{PCR}_\\text{k}`, is given "
+"by:"
+msgstr "중심이 맞지 않은 공정의 공정능력지수 :math:`\\text{PCR}_\\text{k}`\\ 는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The two adjustable parameters are :math:`\\overline{\\overline{x}}`, the process target (operating"
+" point) and :math:`\\sigma`, the process standard deviation. The current process standard "
+"deviation is:"
+msgstr ""
+"조정할 수 있는 두 모수는 공정의 목표값(운전 조건)인 :math:`\\overline{\\overline{x}}`\\ 와 공정의 표준편차인 :math:`\\sigma`\\ "
+"입니다. 현재 공정의 표준편차는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Adjusting the *operating point* (we would expect to move the operating point away from the LSL):"
+msgstr "**운전 조건**\\ 의 조정(운전 조건을 LSL에서 멀어지는 쪽으로 옮길 것으로 예상합니다):"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "So the operating point increases from 64.0 to 66.3 to obtain a higher capability ratio."
+msgstr "따라서 더 높은 공정능력지수를 얻으려면 운전 조건을 64.0에서 66.3으로 높입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Adjusting the *process standard deviation* (we would have to assume we can decrease the standard "
+"deviation, keeping the operating point fixed):"
+msgstr "**공정의 표준편차**\\ 의 조정(운전 조건을 고정한 채 표준편차를 줄일 수 있다고 가정해야 합니다):"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Decrease the process standard deviation from 2.05 to 1.60."
+msgstr "공정의 표준편차를 2.05에서 1.60으로 줄입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A bagging system fills bags with a target weight of 37.4 grams and the lower specification limit "
+"is 35.0 grams. Assume the bagging system fills the bags with a standard deviation of 0.8 grams:"
+msgstr "어떤 포장 시스템이 목표 무게 37.4그램으로 봉지를 채우며, 규격하한은 35.0그램입니다. 이 시스템이 봉지를 채울 때의 표준편차는 0.8그램이라고 가정합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is the current Cpk of the process?"
+msgstr "현재 공정의 Cpk는 얼마입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "To what target weight would you have to set the bagging system to obtain Cpk=1.3?"
+msgstr "Cpk=1.3을 얻으려면 포장 시스템의 목표 무게를 얼마로 설정해야 합니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"How can you adjust the Cpk to 1.3 without adjusting the target weight (i.e. keep the target weight"
+" at 37.4 grams)?"
+msgstr "목표 무게를 조정하지 않고(즉 목표 무게를 37.4그램으로 유지하면서) 어떻게 Cpk를 1.3으로 조정할 수 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Recall the Cpk is defined relative to the closest specification limit. So in this case it must be "
+"due to the lower limit. Cpk = :math:`\\frac{\\overline{\\overline{x}} - LSL}{3\\sigma} = "
+"\\frac{37.4 - 35.0}{3 \\times 0.8} = \\mathrm{1.0}`"
+msgstr ""
+"Cpk는 가장 가까운 규격한계를 기준으로 정의한다는 점을 기억하십시오. 따라서 이 경우에는 규격하한을 기준으로 해야 합니다. Cpk = "
+":math:`\\frac{\\overline{\\overline{x}} - LSL}{3\\sigma} = \\frac{37.4 - 35.0}{3 \\times 0.8} = "
+"\\mathrm{1.0}`"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To obtain Cpk = 1.3 we solve the above equation for :math:`\\overline{\\overline{x}} = 1.3 \\times"
+" 3 \\times 0.8 + 35.0 = \\mathrm{38.12}` grams."
+msgstr ""
+"Cpk = 1.3을 얻기 위해 위의 식을 풀면 :math:`\\overline{\\overline{x}} = 1.3 \\times 3 \\times 0.8 + 35.0 = "
+"\\mathrm{38.12}`\\ 그램입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Changing the lower specification limit is not an option to raise Cpk: a specification limit is set"
+" by what the customer requires, so changing it is in general an artificial way of changing Cpk. "
+"The only practical way to improve Cpk is to decrease the process variance (e.g. using better "
+"equipment with tighter control). The new :math:`\\sigma = \\frac{37.4 - 35.0}{3 \\times 1.3} = "
+"\\mathrm{0.615}` grams."
+msgstr ""
+"규격하한을 바꾸는 것은 Cpk를 높이는 방법이 될 수 없습니다. 규격한계는 고객이 요구하는 바에 따라 정해지므로, 이를 바꾸는 것은 일반적으로 Cpk를 인위적으로 바꾸는 "
+"방법입니다. Cpk를 개선하는 실질적인 방법은 공정의 분산을 줄이는 것뿐입니다(예: 더 엄격하게 제어되는 더 좋은 장비 사용). 새로운 값은 :math:`\\sigma = "
+"\\frac{37.4 - 35.0}{3 \\times 1.3} = \\mathrm{0.615}`\\ 그램입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Plastic sheets are manufactured on your blown film line. The Cp value is 1.7. You sell the plastic"
+" sheets to your customers with specification of 2 mm :math:`\\pm` 0.4 mm."
+msgstr ""
+"여러분의 블로운 필름(*blown film*) 생산 라인에서 플라스틱 시트를 제조합니다. Cp 값은 1.7입니다. 규격이 2 mm :math:`\\pm` 0.4 mm인 플라스틱"
+" 시트를 고객에게 판매합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "List three important assumptions you must make to interpret the Cp value."
+msgstr "Cp 값을 해석하기 위해 해야 하는 중요한 가정 세 가지를 쓰십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is the theoretical process standard deviation, :math:`\\sigma`?"
+msgstr "공정의 이론적 표준편차 :math:`\\sigma`\\ 는 얼마입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What would be the Shewhart chart limits for this system using subgroups of size :math:`n=4`?"
+msgstr "크기가 :math:`n=4`\\ 인 부분군을 사용하면 이 시스템의 슈하트 관리도 한계는 얼마입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Illustrate your answer from part 2 and 3 of this question on a diagram of the normal distribution."
+msgstr "이 문제의 2번과 3번의 답을 정규분포 그림에 나타내십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Cp values require us to assume that (a) the process values follow a normal distribution, (b) the "
+"process was centered when the data were collected, and (c) that the process was stable (use a "
+"monitoring chart to verify this last assumption)."
+msgstr ""
+"Cp 값을 사용하려면 (a) 공정의 값이 정규분포를 따르고, (b) 데이터를 모을 때 공정의 중심이 맞아 있었으며, (c) 공정이 안정했다고 가정해야 합니다(마지막 가정은 "
+"관리도를 사용하여 확인하십시오)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The range from the lower to the upper specification limit is 0.8 mm, which spans 6 standard "
+"deviations. Given the Cp value of 1.7, the process standard deviation must have been "
+":math:`\\sigma = \\frac{0.8}{1.7 \\times 6} = \\mathrm{0.0784}` mm."
+msgstr ""
+"규격하한에서 규격상한까지의 범위는 0.8 mm이며, 표준편차 6개에 걸쳐 있습니다. Cp 값이 1.7이므로 공정의 표준편차는 :math:`\\sigma = "
+"\\frac{0.8}{1.7 \\times 6} = \\mathrm{0.0784}` mm였을 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"This time we have the process standard deviation, so there is no need to estimate it from "
+"historical phase 1 data (remember the assumption that Cp and Cpk value are calculated from stable "
+"process operation?). The Shewhart control limits would be: :math:`\\overline{\\overline{x}} \\pm 3"
+" \\times \\frac{\\sigma}{\\sqrt{n}} = 2 \\pm 3 \\times 0.0784 / 2`. The LCL = 1.88 mm and the UCL "
+"= 2.12 mm."
+msgstr ""
+"이번에는 공정의 표준편차를 알고 있으므로 과거의 1단계 데이터에서 추정할 필요가 없습니다(Cp와 Cpk 값은 안정한 공정 운전에서 계산한다는 가정을 기억합니까?). 슈하트 "
+"관리한계는 :math:`\\overline{\\overline{x}} \\pm 3 \\times \\frac{\\sigma}{\\sqrt{n}} = 2 \\pm 3 "
+"\\times 0.0784 / 2`\\ 입니다. LCL = 1.88 mm이고 UCL = 2.12 mm입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An illustration is shown here with the USL, LSL, LCL and UCL, and target values. It is enough to "
+"show the LCL and UCL within the LSL and USL on a normal distribution curve. The diagram also shows"
+" the distribution for the Shewhart chart (thicker line) and the distribution for the raw process "
+"data (thinner line)."
+msgstr ""
+"USL, LSL, LCL, UCL과 목표값을 표시한 그림을 여기에 나타냈습니다. 정규분포 곡선에 LCL과 UCL이 LSL과 USL 안에 있도록 나타내면 충분합니다. 이 그림은 "
+"슈하트 관리도의 분포(굵은 선)와 공정 원자료의 분포(가는 선)도 보여 줍니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Two normal distribution curves on one axis, x from 1.6 to 2.4, both centred at the target, mu = "
+"2.0. The wider, lower curve is the distribution of a single measurement, with its standard "
+"deviation marked as sigma. The narrower, taller curve is the distribution of the subgroup mean, "
+"with its standard deviation marked as sigma divided by the square root of n. Vertical lines mark "
+"the lower and upper specification limits, LSL at 1.6 and USL at 2.4, and inside them the lower and"
+" upper control limits, LCL at about 1.88 and UCL at about 2.12."
+msgstr ""
+"x가 1.6에서 2.4까지인 하나의 축 위에 있는 두 정규분포 곡선으로, 둘 다 중심이 목표값 mu = 2.0에 있습니다. 더 넓고 낮은 곡선은 측정값 하나의 분포이며, "
+"표준편차가 시그마로 표시되어 있습니다. 더 좁고 높은 곡선은 부분군 평균의 분포이며, 표준편차가 시그마를 n의 제곱근으로 나눈 값으로 표시되어 있습니다. 세로선은 규격하한 "
+"LSL = 1.6과 규격상한 USL = 2.4를 나타내고, 그 안쪽에 관리하한 LCL이 약 1.88에, 관리상한 UCL이 약 2.12에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The numbers in parts 2 and 3, in Python:"
+msgstr "2번과 3번의 수치를 Python으로 계산하면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The diagram for part 4, drawn from the same values:"
+msgstr "같은 값으로 그린 4번의 그림은 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The following charts show the weight of feed entering your reactor. The variation in product "
+"quality leaving the reactor was unacceptably high during this period of time."
+msgstr "다음 그림들은 반응기로 들어가는 공급물의 무게를 보여 줍니다. 이 기간에 반응기에서 나오는 제품의 품질 변동은 받아들일 수 없을 만큼 컸습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Two charts of the weight of feed entering the reactor. The upper chart, titled Raw data, shows 100"
+" time-ordered samples, in kg/s, that rise and fall in a repeating pattern between about 0.6 and "
+"3.5, with a peak about every six samples. The lower chart, a Shewhart chart, shows 20 subgroup "
+"means: they all lie between the lower control limit, 0.99, and the upper control limit, 2.83, near"
+" the centre line at 1.91."
+msgstr ""
+"반응기로 들어가는 공급물의 무게를 나타낸 두 개의 그림. 제목이 Raw data(원자료)인 위쪽 그림은 시간 순서로 얻은 표본 100개를 kg/s 단위로 보여 주며, 약 "
+"0.6과 3.5 사이에서 반복되는 패턴으로 오르내리고 약 여섯 표본마다 봉우리가 있습니다. 아래쪽 그림은 슈하트 관리도로 부분군 평균 20개를 보여 줍니다. 모두 관리하한 "
+"0.99와 관리상한 2.83 사이에 있으며, 1.91에 있는 중심선에 가깝습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"What can your group of process engineers learn about the problem, using the time-series plot (100 "
+"consecutive measurements, taken 1 minute apart)."
+msgstr "시계열 그림(1분 간격으로 얻은 연속된 측정값 100개)을 사용하면, 여러분의 공정 엔지니어 팀은 이 문제에 대해 무엇을 알 수 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Why is this variability not seen in the Shewhart chart?"
+msgstr "슈하트 관리도에서는 왜 이 변동이 보이지 않습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Using concepts described elsewhere in this book, why might this sort of input to the reactor have "
+"an effect on the quality of the product leaving the reactor?"
+msgstr "이 책의 다른 곳에서 설명한 개념을 사용하여, 반응기로 들어가는 이런 종류의 입력이 왜 반응기에서 나오는 제품의 품질에 영향을 줄 수 있는지 설명하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The time-series plot shows a cyclical, almost saw-tooth, pattern in the weight of feed entering. I"
+" would investigate the feeding equipment to see what is leading to these fluctuations in the feed "
+"weight. Perhaps some rotary device is responsible for the periodic variation."
+msgstr ""
+"시계열 그림은 들어가는 공급물의 무게에 거의 톱니 모양에 가까운 주기적 패턴이 있음을 보여 줍니다. 저라면 공급물 무게의 이러한 변동이 무엇 때문인지 알아보기 위해 공급 장비를"
+" 조사하겠습니다. 어떤 회전 장치가 이 주기적인 변동의 원인일 수도 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The variability is not seen in the Shewhart monitoring chart. The Shewhart chart used subgroups of"
+" size 5 (20 Shewhart samples for 100 time-series samples). Each subgroup spans about one cycle, so"
+" these fluctuations cancel out of the subgroup means (a limitation of the Shewhart chart). The "
+"cycle is also inside every subgroup, which inflates the subgroup standard deviations and so widens"
+" the limits."
+msgstr ""
+"이 변동은 슈하트 관리도에서는 보이지 않습니다. 이 슈하트 관리도는 크기가 5인 부분군을 사용했습니다(시계열 표본 100개에 대해 슈하트 표본 20개). 각 부분군이 약 한 "
+"주기에 걸쳐 있으므로, 이러한 오르내림은 부분군 평균에서 상쇄됩니다(슈하트 관리도의 한계점입니다). 또한 주기가 모든 부분군 안에 들어 있으므로 부분군 표준편차가 커지고, "
+"따라서 관리한계가 넓어집니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"As engineers we are aiming for stability in our processes; stability in the raw material "
+"characteristics, stability in how we operate the process over time and minimizing as many "
+"disturbances as possible. If we can do this, it will lead to greatly improved consistency in our "
+"products (low output variability). Having this sort of input to the reactor means we have to apply"
+" (feedback) control to counteract it. In this case the feedback control may not have been "
+"effective to eliminate the feed variation, or the feedback control itself caused other disruptions"
+" to the process quality."
+msgstr ""
+"엔지니어는 공정의 안정성을 목표로 합니다. 즉 원료 특성의 안정성, 시간에 따른 공정 운전 방식의 안정성을 추구하며, 외란을 가능한 한 많이 줄이려고 합니다. 이렇게 할 수 "
+"있으면 제품의 일관성이 크게 좋아집니다(출력의 변동이 작아집니다). 반응기에 이런 종류의 입력이 들어오면 이에 대응하기 위해 (되먹임) 제어를 적용해야 합니다. 이 경우에는 "
+"되먹임 제어가 공급물의 변동을 없애는 데 효과적이지 않았거나, 되먹임 제어 자체가 공정의 품질에 다른 교란을 일으켰을 수도 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You will come across these terms in the workplace. Investigate one of these topics, using the "
+"Wikipedia link below to kick-start your research. Write a paragraph that (a) describes what your "
+"topic is and (b) how it can be used when you start working in a company after you graduate, or how"
+" you can use it now if you are currently working."
+msgstr ""
+"직장에서 다음 용어들을 만나게 될 것입니다. 아래의 Wikipedia 링크에서 시작하여 이 가운데 한 가지 주제를 조사하십시오. (a) 그 주제가 무엇인지, (b) 졸업한 뒤 "
+"회사에서 일하기 시작할 때 어떻게 사용할 수 있는지, 또는 지금 일하고 있다면 현재 어떻게 사용할 수 있는지를 설명하는 한 단락을 쓰십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "`Lean manufacturing <https://en.wikipedia.org/wiki/Lean_manufacturing>`_"
+msgstr "`린 생산(Lean manufacturing) <https://en.wikipedia.org/wiki/Lean_manufacturing>`__"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Six sigma <https://en.wikipedia.org/wiki/Six_Sigma>`_ and the DMAIC cycle. See the `list of "
+"companies <https://en.wikipedia.org/wiki/List_of_Six_Sigma_companies>`_ that use six sigma tools."
+msgstr ""
+"`식스 시그마(Six sigma) <https://en.wikipedia.org/wiki/Six_Sigma>`__\\ 와 DMAIC 주기. 식스 시그마 도구를 사용하는 `회사 "
+"목록 <https://en.wikipedia.org/wiki/List_of_Six_Sigma_companies>`__\\ 을 참조하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Kaizen <https://en.wikipedia.org/wiki/Kaizen>`_ (a component of `The Toyota Way "
+"<https://en.wikipedia.org/wiki/The_Toyota_Way>`_)"
+msgstr ""
+"`카이젠(Kaizen) <https://en.wikipedia.org/wiki/Kaizen>`__\\ (`도요타 웨이(The Toyota Way) "
+"<https://en.wikipedia.org/wiki/The_Toyota_Way>`__\\ 의 구성 요소)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Genchi Genbutsu <https://en.wikipedia.org/wiki/Genchi_Genbutsu>`_  (also a component of `The "
+"Toyota Way <https://en.wikipedia.org/wiki/The_Toyota_Way>`_)"
+msgstr ""
+"`겐치 겐부쓰(Genchi Genbutsu) <https://en.wikipedia.org/wiki/Genchi_Genbutsu>`__\\ (이것도 `도요타 웨이(The "
+"Toyota Way) <https://en.wikipedia.org/wiki/The_Toyota_Way>`__\\ 의 구성 요소)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"In early 2010 Toyota received some of its worst press coverage on this topic; see `this article "
+"from February 2010 <https://www.reuters.com/article/us-toyota-us-manufacturers-analysis/toyota-"
+"stumbles-but-its-kaizen-cult-endures-idUSTRE6161RV20100207>`_."
+msgstr ""
+"2010년 초에는 이 주제와 관련하여 도요타에 대한 언론 보도 가운데 가장 부정적인 축에 드는 보도들이 나왔습니다. `2010년 2월의 이 기사 "
+"<https://www.reuters.com/article/us-toyota-us-manufacturers-analysis/toyota-stumbles-but-its-"
+"kaizen-cult-endures-idUSTRE6161RV20100207>`__\\ 를 보십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Kappa number is a widely used measurement in the pulp and paper industry. It can be measured "
+"on-line, and indicates the severity of chemical treatment that must be applied to a wood pulp to "
+"obtain a given level of whiteness (i.e. the pulp's bleachability). Data on the `website "
+"<https://openmv.net/info/kappa-number>`_ contain the Kappa values from a pulp mill. Use the first "
+"2000 data points to construct a Shewhart monitoring chart for the Kappa number. You may use any "
+"subgroup size you like. Then use the remaining data as your phase 2 (testing) data. Does the chart"
+" perform as expected?"
+msgstr ""
+"카파값(*Kappa number*)은 펄프와 제지 산업에서 널리 사용하는 측정값입니다. 온라인으로 측정할 수 있으며, 주어진 수준의 백색도를 얻기 위해 목재 펄프에 적용해야 "
+"하는 화학 처리의 강도(즉 펄프의 표백성)를 나타냅니다. `웹사이트 <https://openmv.net/info/kappa-number>`__\\ 의 데이터에는 한 펄프 "
+"공장에서 얻은 카파값이 들어 있습니다. 처음 2000개의 데이터 점을 사용하여 카파값에 대한 슈하트 관리도를 만드십시오. 부분군 크기는 원하는 대로 정해도 됩니다. 그런 다음 "
+"나머지 데이터를 2단계(시험) 데이터로 사용하십시오. 관리도가 예상대로 작동합니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The intention of this question is for you to experience the process of iteratively calculating "
+"limits from phase 1 data and applying them to phase 2 data."
+msgstr "이 문제의 목적은 1단계 데이터에서 한계를 반복해서 계산하고, 이를 2단계 데이터에 적용하는 과정을 직접 경험해 보는 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The raw data for the entire data set looks as follows. There are already regions in the phase 2 "
+"data that we expect to not be from normal operation (around 2500 and 2900)"
+msgstr "전체 데이터 집합의 원자료는 다음과 같습니다. 2단계 데이터에는 정상 운전에서 나오지 않은 것으로 예상되는 구간이 이미 보입니다(2500과 2900 무렵)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot of the Kappa number raw data against the sequence order, from 0 to about 4450. The "
+"values lie between about 10 and 37, around 22. A vertical line at 2000 separates the phase I data,"
+" to its left, from the phase II data, to its right. In the phase II data the values lie higher "
+"than usual for a short time near 2450 and near 2900."
+msgstr ""
+"카파값의 원자료를 0부터 약 4450까지의 순서에 대해 그린 산점도. 값들은 22 주변의 약 10과 37 사이에 있습니다. 2000에 있는 세로선은 왼쪽의 I단계 데이터와 "
+"오른쪽의 II단계 데이터를 나눕니다. II단계 데이터에서는 2450 근처와 2900 근처에서 짧은 시간 동안 값이 평소보다 높습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"I used subgroups of size 6 for the figures in this answer, however, the code below is very "
+"general, and you can regenerate the plots if you chose a different subgroup size. Just change one "
+"of the lines near the top."
+msgstr ""
+"이 답에 있는 그림에는 크기가 6인 부분군을 사용했습니다. 그러나 아래의 코드는 매우 일반적이므로, 다른 부분군 크기를 선택했다면 그림을 다시 만들 수 있습니다. 위쪽에 있는 "
+"줄 가운데 하나만 바꾸면 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The upper and lower control limits are calculated, and with a subgroup size of :math:`n=6`, there "
+"are 333 subgroups and the limits are: LCL = 18.26, target = 21.73, and UCL = 25.21. This is "
+"illustrated on the phase 1 data here:"
+msgstr ""
+"관리상한과 관리하한을 계산합니다. 부분군 크기가 :math:`n=6`\\ 이면 부분군은 333개이고, 한계는 LCL = 18.26, 목표값 = 21.73, UCL = "
+"25.21입니다. 이를 1단계 데이터에 나타내면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 333, "
+"with a target line at about 21.7 and control limits at about 18.3 and 25.2. A number of subgroup "
+"means lie outside the limits, some above the upper limit and some below the lower limit."
+msgstr ""
+"I단계 부분군의 1회차 슈하트 관리도로, 1부터 333까지의 순서에 대해 그렸으며, 목표선은 약 21.7에, 관리한계는 약 18.3과 25.2에 있습니다. 여러 개의 부분군 "
+"평균이 한계를 벗어나며, 일부는 관리상한보다 위에, 일부는 관리하한보다 아래에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Next we remove the subgroups which lie outside the limits. Please try using the code to see how to"
+" do it automatically. The new limits, after removing the subgroups beyond the limits from the "
+"first round are: LCL = 18.24, target = 21.71 and UCL = 25.19. They barely changed. But the updated"
+" plot with subgroups removed is now shown below. There is no need to perform another round of "
+"pruning. With a subgroup size of 4 or smaller you would need to do a third round. You could also "
+"have just shifted the limits to a different level, for example, to :math:`\\pm 4` standard "
+"deviations. We can do this if we have enough process knowledge to understand the implication of "
+"it, in terms of profit."
+msgstr ""
+"다음으로 한계를 벗어난 부분군을 제거합니다. 코드를 사용하여 이를 자동으로 하는 방법을 알아보십시오. 첫 번째 회차의 한계를 벗어난 부분군을 제거한 뒤의 새로운 한계는 LCL "
+"= 18.24, 목표값 = 21.71, UCL = 25.19입니다. 한계는 거의 변하지 않았습니다. 부분군을 제거하고 갱신한 그림은 다음과 같습니다. 제거를 한 번 더 할 "
+"필요는 없습니다. 부분군 크기가 4 이하이면 세 번째 회차가 필요합니다. 또는 단순히 한계를 다른 수준, 예를 들어 표준편차의 :math:`\\pm 4`\\ 배로 옮길 수도 "
+"있습니다. 그것이 이익 면에서 어떤 의미인지 이해할 만큼 공정에 대한 지식이 충분하면 그렇게 할 수 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to about "
+"307, with a target line at about 21.7 and control limits at about 18.2 and 25.2. All the subgroup "
+"means lie inside or at the limits."
+msgstr ""
+"I단계 부분군의 2회차 슈하트 관리도로, 1부터 약 307까지의 순서에 대해 그렸으며, 목표선은 약 21.7에, 관리한계는 약 18.2와 25.2에 있습니다. 모든 부분군 "
+"평균이 한계 안에 있거나 한계에 닿아 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Now apply these control limits to the phase 2 data. The plot is shown below:"
+msgstr "이제 이 관리한계를 2단계 데이터에 적용합니다. 그림은 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase II subgroups, the testing data, against the sequence order, from 1 "
+"to about 410, with a target line at about 21.7 and control limits at about 18.2 and 25.2. The "
+"subgroup means lie above the upper limit for a run of subgroups between about 70 and 85, reaching "
+"about 28, and again between about 140 and 150. Single subgroup means lie outside the limits at "
+"other places, the lowest at about 14.5 near subgroup 42."
+msgstr ""
+"시험 데이터인 II단계 부분군의 슈하트 관리도로, 1부터 약 410까지의 순서에 대해 그렸으며, 목표선은 약 21.7에, 관리한계는 약 18.2와 25.2에 있습니다. 약 "
+"70과 85 사이에서 이어지는 부분군들의 평균이 관리상한보다 위에 있고 약 28까지 올라가며, 약 140과 150 사이에서도 다시 관리상한보다 위에 있습니다. 다른 곳에서도 "
+"부분군 평균이 하나씩 한계를 벗어나며, 가장 낮은 것은 부분군 42 근처의 약 14.5입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The limits identify 2 prolonged periods of unusual operation at sequence point 80 and 140. If we "
+"apply the Western Electric rules, we see a third unusual region around sequence step 220. A few "
+"other alarms are scattered in the phase 2 data. About 7% of the subgroups lie outside these "
+"control limits, so these phase 2 data are definitely not from in-control operation; which we "
+"expected from the raw data plot at the start of this question."
+msgstr ""
+"이 한계로 순서 80과 140에서 비정상 운전이 오래 이어진 기간 2개를 찾을 수 있습니다. Western Electric 규칙을 적용하면 순서 220 무렵에 세 번째 비정상 "
+"구간이 보입니다. 2단계 데이터에는 다른 경보도 몇 개 흩어져 있습니다. 부분군의 약 7%가 이 관리한계를 벗어나므로, 이 2단계 데이터는 분명히 관리상태의 운전에서 나온 것이"
+" 아닙니다. 이는 이 문제의 처음에 나온 원자료 그림에서 예상한 것과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The code for all the calculation steps is provided here in Python:"
+msgstr "모든 계산 단계의 코드를 Python으로 나타내면 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"In this section we showed how one can monitor any variable in a process. Modern instrumentation, "
+"though, captures a wider variety of data. It is common to measure point values, e.g. temperature, "
+"pressure or concentration. But it is increasingly common to measure spectral data. These spectral "
+"data are a vector of numbers instead of a single number."
+msgstr ""
+"이 장에서는 공정의 어떤 변수든 모니터링하는 방법을 보았습니다. 그런데 현대의 계측 장비는 더 다양한 데이터를 수집합니다. 온도, 압력, 농도와 같이 한 지점의 값을 측정하는 "
+"것이 일반적이지만, 스펙트럼 데이터를 측정하는 경우도 점점 많아지고 있습니다. 이 스펙트럼 데이터는 숫자 하나가 아니라 숫자들의 벡터입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Below is an example from a pharmaceutical process: a complete spectrum can be acquired many times "
+"per minute, and it gives a complete chemical fingerprint or signature of the system. There are 460"
+" spectra in figure below; they could have come, for example, from a process where they are "
+"measured 5 seconds apart. It is common to find fibre optic probes embedded into pipelines and "
+"reactors to monitor the progress of a reaction or mixing."
+msgstr ""
+"다음은 제약 공정의 예입니다. 완전한 스펙트럼을 분당 여러 번 얻을 수 있으며, 스펙트럼은 시스템의 완전한 화학적 지문, 즉 고유한 특징을 나타냅니다. 아래 그림에는 스펙트럼이"
+" 460개 있습니다. 이 스펙트럼들은 예를 들어 5초 간격으로 측정하는 공정에서 나왔을 수 있습니다. 배관과 반응기에 광섬유 탐침을 설치하여 반응이나 혼합의 진행을 모니터링하는"
+" 것은 흔한 일입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Write a few bullet points how you might monitor a process where a spectrum (a vector) is your data"
+" source, and not a \"traditional\" single point measurement, like a temperature value."
+msgstr "온도 값과 같은 \"전통적인\" 단일 지점 측정값이 아니라 스펙트럼(벡터)이 데이터인 공정을 어떻게 모니터링할 수 있는지 몇 가지 항목으로 쓰십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A plot of many spectra, drawn over each other in different colours: the absorbance, between about "
+"2.4 and 6.6, against the wavelength, from 600 to 1900 nanometres. All the spectra have the same "
+"shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they differ mainly by a vertical "
+"offset. Above 1800 nanometres the spectra are noisy, with many sharp spikes."
+msgstr ""
+"여러 스펙트럼을 서로 다른 색으로 겹쳐 그린 그림으로, 약 2.4와 6.6 사이의 흡광도를 600에서 1900 나노미터까지의 파장에 대해 나타냈습니다. 모든 스펙트럼은 모양이 "
+"같고 1200, 1400, 1580, 1680 나노미터 근처에 봉우리가 있으며, 주로 세로 방향의 오프셋이 서로 다릅니다. 1800 나노미터를 넘으면 스펙트럼에 잡음이 많고 "
+"날카로운 스파이크가 많습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A complete spectrum (vector) of values is obtained with every observation. To monitor a process "
+"using one of the charts learned about so far (Shewhart, CUSUM, or EWMA chart) we have to reduce "
+"this vector down to a single number. Any of these methods will do:"
+msgstr ""
+"관측할 때마다 값들의 완전한 스펙트럼(벡터)을 얻습니다. 지금까지 배운 관리도(슈하트, CUSUM, EWMA 관리도) 가운데 하나로 공정을 모니터링하려면 이 벡터를 숫자 하나로"
+" 줄여야 합니다. 다음 방법 가운데 어느 것을 사용해도 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use a single point at a particular wavelength in the spectrum (e.g. the peak at 1200 nm or 1675 "
+"nm)."
+msgstr "스펙트럼에서 특정 파장의 점 하나를 사용합니다(예: 1200 nm 또는 1675 nm의 봉우리)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use a weighted sum of a region of the spectrum, or the integrated area under a region in the "
+"spectrum (these 2 approaches are similar/equivalent)"
+msgstr "스펙트럼의 한 영역의 가중합이나, 스펙트럼의 한 영역 아래의 적분 면적을 사용합니다(이 2가지 방법은 비슷하거나 동등합니다)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the spectrum to predict a certain property of interest, and then monitor that property "
+"instead. For example: use the spectrum to predict the colour of cookies (i.e. how well baked they "
+"are) and monitor the \"well-bakedness\" characteristic."
+msgstr ""
+"스펙트럼을 사용하여 관심 있는 특성을 예측한 다음, 그 특성을 대신 모니터링합니다. 예를 들어 스펙트럼을 사용하여 쿠키의 색(즉 쿠키가 얼마나 잘 구워졌는지)을 예측하고, "
+"\"잘 구워진 정도\"라는 특성을 모니터링합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Later on we will learn about :ref:`multivariate monitoring methods <LVM_monitoring>`."
+msgstr "뒤에서 :ref:`다변량 모니터링 방법 <LVM_monitoring>`\\ 에 대해 배우게 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The carbon dioxide measurement is available from a `gas-fired furnace "
+"<https://openmv.net/info/gas-furnace>`_. These data are from phase 1 operation."
+msgstr ""
+"`가스로 <https://openmv.net/info/gas-furnace>`__\\ 에서 측정한 이산화탄소 데이터가 있습니다. 이 데이터는 1단계 운전에서 얻은 것입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the Shewhart chart upper and lower control limits that you would use during phase 2 with"
+" a subgroup size of :math:`n=6`."
+msgstr "부분군 크기 :math:`n=6`\\ 을 사용하여, 2단계에서 사용할 슈하트 관리도의 관리상한과 관리하한을 계산하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Is this a useful monitoring chart? What is going in this data?"
+msgstr "이것은 쓸모 있는 관리도입니까? 이 데이터에서는 무슨 일이 일어나고 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "How can you fix the problem?"
+msgstr "이 문제를 어떻게 해결할 수 있습니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "First a plot of the raw data will be useful:"
+msgstr "먼저 원자료를 그림으로 나타내는 것이 도움이 됩니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot of the carbon dioxide raw data, between about 45.5 and 60.5, against the sequence "
+"order, from 1 to about 296. The points move in slow waves: each value lies close to the one before"
+" it, and the series rises and falls by several units over 20 to 40 points."
+msgstr ""
+"약 45.5와 60.5 사이에 있는 이산화탄소의 원자료를 1부터 약 296까지의 순서에 대해 그린 산점도. 점들은 느린 물결 모양으로 움직입니다. 각 값은 바로 앞의 값에 "
+"가까우며, 20개에서 40개의 점에 걸쳐 몇 단위씩 오르내립니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming that the CO\\ :sub:`2` data set is from phase 1 operation, the control limits were "
+"calculated as follows:"
+msgstr "CO\\ :sub:`2` 데이터 집합이 1단계 운전에서 나온 것이라고 가정하여 다음과 같이 관리한계를 계산했습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Assume subgroups are independent"
+msgstr "부분군들이 서로 독립이라고 가정합니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Shewhart chart using a subgroup of size 6 is not a useful monitoring chart. There are too many"
+" false alarms, which will cause the operators to just ignore the chart. The problem is that the "
+"first assumption of independence is not correct and has a detrimental effect, as shown in :ref:`a "
+"previous question <lack_of_independence_question>`."
+msgstr ""
+"크기가 6인 부분군을 사용한 슈하트 관리도는 쓸모 있는 관리도가 아닙니다. 거짓 경보가 너무 많아서 작업자들이 관리도를 무시하게 됩니다. 문제는 독립이라는 첫 번째 가정이 옳지"
+" 않으며, :ref:`앞의 문제 <lack_of_independence_question>`\\ 에서 보았듯이 이것이 나쁜 영향을 준다는 점입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 49, with"
+" a target line at 53.5 and control limits at 52.1 and 54.9. More than half of the subgroup means "
+"lie outside the limits, on both sides, and they move in slow waves between about 47 and 60."
+msgstr ""
+"I단계 부분군의 1회차 슈하트 관리도로, 1부터 49까지의 순서에 대해 그렸으며, 목표선은 53.5에, 관리한계는 52.1과 54.9에 있습니다. 절반이 넘는 부분군 평균이 "
+"양쪽으로 한계를 벗어나며, 약 47과 60 사이에서 느린 물결 모양으로 움직입니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"One approach to fixing the problem is to subsample the data, i.e. only use every "
+":math:`k^\\text{th}` data point as the raw data, with :math:`k` large enough that the sampled "
+"values are no longer correlated, and then form subgroups from that sampled data. Use the "
+"`autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, which "
+"``plot_acf(...)`` from ``statsmodels`` draws in the code below, to verify the degree of "
+"relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond "
+"about the 17th lag."
+msgstr ""
+"이 문제를 해결하는 한 가지 방법은 데이터를 솎아 내는 것입니다. 즉 :math:`k^\\text{th}`\\ 번째 데이터 점마다 하나씩만 원자료로 사용하되, 뽑아낸 값들이 더"
+" 이상 상관되지 않을 만큼 :math:`k`\\ 를 크게 하고, 이렇게 뽑아낸 데이터로 부분군을 만듭니다. `자기상관함수 "
+"<https://en.wikipedia.org/wiki/Autocorrelation>`__\\ 를 사용하여 관계의 정도를 확인하십시오. 아래의 코드에서는 "
+"``statsmodels``\\ 의 ``plot_acf(...)``\\ 가 이 함수를 그립니다. ``plot_acf(CO2)``\\ 는 원자료의 자기상관이 약 17번째 시차를 "
+"넘으면 작다는 것을 보여 줍니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A larger subgroup of consecutive values does not fix the problem. The limits use "
+":math:`\\overline{S}/(a_n\\sqrt{n})`, which assumes the values inside a subgroup are independent; "
+"for autocorrelated data the standard deviation inside a subgroup understates :math:`\\sigma`, so "
+"the limits are too narrow at any subgroup size. With subgroups of size 17 the Shewhart chart still"
+" shows frequent violations, though fewer than before."
+msgstr ""
+"연속한 값들로 이루어진 부분군을 더 크게 해도 문제는 해결되지 않습니다. 한계에는 부분군 안의 값들이 독립이라고 가정하는 "
+":math:`\\overline{S}/(a_n\\sqrt{n})`\\ 을 사용합니다. 자기상관이 있는 데이터에서는 부분군 내 표준편차가 :math:`\\sigma`\\ 를 "
+"과소평가하므로, 어떤 부분군 크기에서도 한계가 너무 좁습니다. 크기가 17인 부분군을 사용하면 한계를 벗어나는 경우가 이전보다 줄어들지만, 슈하트 관리도는 여전히 자주 한계를 "
+"벗어납니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An EWMA chart with its usual limits does not fix it either: those limits are found from the "
+"assumption that the subgroup means (or raw data, if subgroup size is 1), are independent. What "
+"does take the :index:`autocorrelation` into account is to monitor the one-step-ahead prediction "
+"errors, and the EWMA can supply that prediction: see the section on :ref:`autocorrelated data "
+"<monitoring_autocorrelated_data>`."
+msgstr ""
+"통상적인 한계를 사용하는 EWMA 관리도도 문제를 해결하지 못합니다. 그 한계도 부분군 평균(부분군 크기가 1이면 원자료)이 독립이라는 가정에서 구한 것이기 때문입니다. "
+":index:`자기상관 <autocorrelation>`\\ 을 고려하는 방법은 한 단계 앞의 예측오차를 모니터링하는 것이며, 그 예측값은 EWMA로 구할 수 있습니다. "
+":ref:`자기상관이 있는 데이터 <monitoring_autocorrelated_data>`\\ 에 관한 절을 참조하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"So we are finally left with the conclusion that perhaps these data really are not from in control "
+"operation, or, if they are, we must manually adjust the limits to be wider."
+msgstr ""
+"따라서 결국 이 데이터는 실제로 관리상태의 운전에서 나온 것이 아닐 수 있으며, 만약 관리상태의 운전에서 나온 것이라면 한계를 직접 더 넓게 조정해야 한다는 결론에 이릅니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The percentage yield from a batch reactor, and the purity of the feedstock are available as the "
+"`Batch yield and purity <https://openmv.net/info/batch-yield-and-purity>`_ data set. Assume these "
+"data are from phase 1 operation and calculate the Shewhart chart upper and lower control limits "
+"that you would use during phase 2. Use a subgroup size of :math:`n=3`."
+msgstr ""
+"배치 반응기의 수율(백분율)과 공급 원료의 순도는 `배치 수율과 순도 <https://openmv.net/info/batch-yield-and-purity>`__ 데이터 집합에"
+" 있습니다. 이 데이터가 1단계 운전에서 나온 것이라고 가정하고, 2단계에서 사용할 슈하트 관리도의 관리상한과 관리하한을 계산하십시오. 부분군 크기는 :math:`n=3`\\ "
+"으로 하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is phase 1?"
+msgstr "1단계란 무엇입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is phase 2?"
+msgstr "2단계란 무엇입니까?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Show your calculations for the upper and lower control limits for the Shewhart chart on the *yield"
+" value*."
+msgstr "**수율 값**\\ 에 대한 슈하트 관리도의 관리상한과 관리하한의 계산 과정을 보이십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Show a plot of the Shewhart chart on these phase 1 data."
+msgstr "이 1단계 데이터에 대한 슈하트 관리도의 그림을 제시하십시오."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "*Solution based on work by Ryan McBride, Stuart Young, and Mudassir Rashid (2011 class)*"
+msgstr "*Ryan McBride, Stuart Young, Mudassir Rashid(2011년 수업)의 풀이를 바탕으로 작성함*"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Phase 1 is the period from which historical data is taken that is known to be \"in control\". From"
+" this data, upper and lower control limits can be established for the monitored variable that "
+"contain a specified percent of all in control data."
+msgstr ""
+"1단계는 \"관리상태\"라고 알려진 과거 데이터를 얻은 기간입니다. 이 데이터에서 모니터링하는 변수의 관리상한과 관리하한을 정할 수 있으며, 이 한계 안에는 관리상태의 모든 "
+"데이터 가운데 지정한 백분율이 들어갑니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Phase 2 is the period during which new, unseen data is collected by process monitoring in real-"
+"time. This data can be compared with the limits calculated from the \"in control\" data."
+msgstr ""
+"2단계는 공정을 실시간으로 모니터링하면서 이전에 본 적이 없는 새로운 데이터를 모으는 기간입니다. 이 데이터를 \"관리상태\"의 데이터에서 계산한 한계와 비교할 수 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming the dataset was derived from phase 1 operation, the batch yield data was grouped into "
+"subgroups of size 3. However, since the total number of data points (N=241) is not a multiple of "
+"three, the data set was truncated to the closest multiple of 3, i.e. :math:`N_{new} = 240`, by "
+"removing the last data point. Subsequently, the mean and standard deviation were calculated for "
+"each of the 80 subgroups. From this data, the lower and upper control limits were calculated as "
+"follows:"
+msgstr ""
+"데이터 집합이 1단계 운전에서 나온 것이라고 가정하고, 배치 수율 데이터를 크기가 3인 부분군으로 묶었습니다. 그러나 전체 데이터 점의 수(N=241)가 3의 배수가 아니므로,"
+" 마지막 데이터 점을 제거하여 데이터 집합을 가장 가까운 3의 배수인 :math:`N_{new} = 240`\\ 개로 줄였습니다. 그런 다음 80개의 부분군 각각에 대해 평균과"
+" 표준편차를 계산했습니다. 이 데이터에서 관리하한과 관리상한을 다음과 같이 계산했습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Noticing that the mean for subgroup 42, :math:`\\overline{x}_{42}=63.3`, falls below this LCL, the"
+" control limits were recalculated excluding this subgroup from phase 1 data (see the code below). "
+"Following this adjustment, the new control limits were calculated to be:"
+msgstr ""
+"부분군 42의 평균인 :math:`\\overline{x}_{42}=63.3`\\ 이 이 LCL보다 작으므로, 이 부분군을 1단계 데이터에서 제외하고 관리한계를 다시 "
+"계산했습니다(아래의 코드 참조). 이렇게 조정한 뒤의 새로운 관리한계는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Shewhart charts for both rounds of the yield data (before and after removing the outlier):"
+msgstr "수율 데이터에 대한 두 회차(이상치를 제거하기 전과 후)의 슈하트 관리도는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 80, with"
+" a target line at 75.3 and control limits at 64.9 and 85.7. One subgroup mean, 63.3 at subgroup "
+"42, lies below the lower limit. All the others lie inside the limits."
+msgstr ""
+"I단계 부분군의 1회차 슈하트 관리도로, 1부터 80까지의 순서에 대해 그렸으며, 목표선은 75.3에, 관리한계는 64.9와 85.7에 있습니다. 부분군 42의 평균 63.3 "
+"하나가 관리하한보다 아래에 있습니다. 나머지는 모두 한계 안에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to 79, with"
+" a target line at about 75.4 and control limits at 65.0 and 85.8. All the subgroup means lie "
+"inside the limits."
+msgstr ""
+"I단계 부분군의 2회차 슈하트 관리도로, 1부터 79까지의 순서에 대해 그렸으며, 목표선은 약 75.4에, 관리한계는 65.0과 85.8에 있습니다. 모든 부분군 평균이 한계 "
+"안에 있습니다."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You will hear about 6-sigma processes frequently in your career. What does it mean exactly that a "
+"process is \"6-sigma capable\"? Draw a diagram to help illustrate your answer."
+msgstr ""
+"직장 생활에서 6-시그마 공정이라는 말을 자주 듣게 될 것입니다. 공정에 \"6-시그마 능력이 있다\"는 것은 정확히 무슨 뜻입니까? 답을 설명하는 데 도움이 되는 그림을 "
+"그리십시오."

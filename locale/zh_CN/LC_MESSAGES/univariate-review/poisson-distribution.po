@@ -1,0 +1,105 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/poisson-distribution.rst
+msgid "Poisson distribution"
+msgstr "泊松分布"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The :index:`Poisson distribution` is useful to characterize rare events (number of cell divisions "
+"in a small time unit), system failures and breakdowns, or number of flaws on a product "
+"(contaminations per cubic millimetre). These are events that have a very small probability of "
+"occurring within a given time interval or unit area (e.g. pump failure probability per minute = "
+"0.000002), but there are many opportunities for the event to possibly occur (e.g. the pump runs "
+"continuously). A key assumption is that the events must be independent, and occur at a constant "
+"average rate over the interval. If one pump breaks down, then the other pumps must not be "
+"affected; if one flaw is produced per unit area of the product, then other flaws that appear on "
+"the product must be independent of the first flaw."
+msgstr ""
+":index:`泊松分布 <Poisson distribution>`\\ "
+"适合描述稀有事件（一小段时间内细胞分裂的次数）、系统的失效和故障，或者产品上瑕疵的数量（每立方毫米中的污染物数）。这些事件在给定的时间区间或单位面积内发生的概率非常小（例如，泵每分钟发生故障的概率"
+" = "
+"0.000002），但事件有许多可能发生的机会（例如，泵连续运行）。一个关键的假设是，这些事件必须相互独立，并且在整个区间内以恒定的平均速率发生。如果一台泵发生故障，其他泵不应受到影响；如果产品的单位面积上产生了一个瑕疵，那么产品上出现的其他瑕疵必须与第一个瑕疵无关。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Let :math:`n` = number of opportunities for the event to occur. If this is a time-based system, "
+"then it would be the number of minutes the pump is running. If it were an area/volume based "
+"system, then it might be the number of square inches or cubic millimetres of the product. Let "
+":math:`p` = probability of the event occurring: e.g. :math:`p = 0.000002` chance per minute of "
+"failure, or :math:`p = 0.002` of a flaw being produced per square inch.  The :index:`rate "
+"parameter <single: rate parameter; Poisson distribution>` at which the event occurs is then given "
+"by :math:`\\eta = np` and is a count of events per unit time or per unit area. A value for "
+":math:`p` can be found using long-term, historical data."
+msgstr ""
+"设 :math:`n` = 事件可能发生的机会数。对于以时间为基础的系统，它就是泵运行的分钟数。对于以面积或体积为基础的系统，它可以是产品的平方英寸数或立方毫米数。设 :math:`p` = "
+"事件发生的概率：例如，每分钟发生故障的概率为 :math:`p = 0.000002`\\ ，或者每平方英寸产生一个瑕疵的概率为 :math:`p = 0.002`\\ 。于是，事件发生的\\ "
+":index:`速率参数 <single: rate parameter; Poisson distribution>`\\ 为 :math:`\\eta = np`\\ "
+"，它是单位时间或单位面积内的事件计数。\\ :math:`p` 的值可以由长期的历史数据求得。"
+
+#: univariate-review/poisson-distribution.rst
+msgid "There are two important properties:"
+msgstr "泊松分布有两个重要的性质："
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The mean of the distribution, the expected number of events in the interval, is the rate at which "
+"unusual events occur = :math:`\\eta = np`"
+msgstr "分布的平均值，即区间内事件的期望数，就是异常事件发生的速率 = :math:`\\eta = np`"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The variance of the distribution is also :math:`\\eta`. This property is particularly interesting "
+"- state in your own words what this implies."
+msgstr "分布的方差也是 :math:`\\eta`\\ 。这个性质特别有意思：请用您自己的话说明它意味着什么。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Formally, the Poisson distribution can be written as :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, for :math:`x = 0, 1, 2, \\ldots`, with a plot as shown for "
+":math:`\\eta = 4`. Please note the lines are only guides, the probability is only defined at the "
+"integer values marked with a circle."
+msgstr ""
+"泊松分布的正式写法为 :math:`\\displaystyle p(x) = \\frac{e^{-\\eta}\\eta^{x}}{x!}`\\ ，其中 :math:`x = 0, 1, 2,"
+" \\ldots`\\ ，\\ :math:`\\eta = 4` 时的图如下所示。请注意，图中的线只起引导作用，概率只在用圆点标出的整数值处有定义。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from "
+"0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is "
+"highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line"
+" joins the dots as a guide."
+msgstr ""
+"eta = 4 的泊松分布：概率 p(x) 对事件数 x 作图，x 从 0 到 15，在每个整数处画一条竖直线，顶端有一个圆点。概率在 x = 3 和 x = 4 处最高，略低于 0.20；从 x"
+" = 11 起接近于零。一条浅色的线把各圆点连接起来，起引导作用。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an "
+"integer) of this rare event in the same interval of time or unit area as :math:`\\eta` was "
+"measured."
+msgstr ":math:`p(x)` 表示在与测定 :math:`\\eta` 时相同的时间区间或单位面积内，这种稀有事件发生 :math:`x` 次（必须为整数）的概率。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"*Example*: Equipment in a chemical plant can and will fail. Since it is a rare event, let's use "
+"the Poisson distribution to model the failure rates. Historical records on a plant show that a "
+"particular supplier's pumps are, on average, prone to failure in a month with probability :math:`p"
+" = 0.01` (1 in 100 chance of failure each month). There are 50 such pumps in use throughout the "
+"plant. *What is the probability that* either 0, 1, 3, 6, 10, or 15 *pumps will fail this year?* "
+"(Create a table)"
+msgstr ""
+"**例**\\ ：化工厂的设备可能会发生故障，而且终究会发生故障。由于这是稀有事件，我们用泊松分布为故障率建立模型。一家工厂的历史记录显示，某供应商的泵平均每个月发生故障的概率为 :math:`p"
+" = 0.01`\\ （每个月发生故障的机会为 1/100）。整个工厂共使用 50 台这种泵。今年有 0、1、3、6、10 或 15 台泵发生故障的\\ **概率分别是多少？**\\ "
+"（制作一个表）"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.25% chance"
+msgstr "0.25% 的概率"

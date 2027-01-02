@@ -1,0 +1,338 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/t-distribution.rst
+msgid "The t-distribution"
+msgstr "t-분포"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. In the preceding "
+"section we started to answer the useful and important question:"
+msgstr "일일 이익과 같이 공정에서 관심 있는 양이 있다고 합시다. 앞 절에서 다음과 같은 유용하고 중요한 질문에 답하기 시작했습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"What is the range within which the true average value lies?  E.g. the range for the true, but "
+"unknown, daily profit."
+msgstr "참 평균의 값은 어느 범위 안에 있습니까? 예를 들어 알려지지 않은 참 일일 이익의 범위는 얼마입니까?"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"But we got stuck, because the lower and upper bounds we calculated for the true average, "
+":math:`\\mu` were a function of the unknown population standard deviation, :math:`\\sigma`. "
+"Repeating :ref:`the prior equation for confidence interval <univariate_eqn_CI-mean-variance-"
+"known>` where we know the variance:"
+msgstr ""
+"그러나 참 평균 :math:`\\mu`\\ 에 대해 계산한 하한과 상한이 알려지지 않은 모집단 표준편차 :math:`\\sigma`\\ 의 함수였기 때문에 더 나아갈 수 "
+"없었습니다. 분산을 아는 경우의 :ref:`앞에 나온 신뢰구간 식 <univariate_eqn_CI-mean-variance-known>`\\ 을 다시 쓰면 다음과 같습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"which we derived by using the fact that :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"is normally distributed."
+msgstr "이 식은 :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}`\\ 가 정규분포를 따른다는 사실을 사용하여 유도했습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"An obvious way out of our dilemma is to replace :math:`\\sigma` by the sample standard deviation, "
+":math:`s`, which is exactly what we will do, however, the quantity :math:`\\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` is not normally distributed, but is :math:`t`-distributed. Before we look at "
+"the details, it is helpful to see how similar in appearance the :math:`t` and normal distribution "
+"are: the :math:`t`-distribution peaks slightly lower than the normal distribution, but it has "
+"broader tails. The total area under both curves illustrated here is 1.0."
+msgstr ""
+"이 문제를 해결하는 분명한 방법은 :math:`\\sigma`\\ 를 표본 표준편차 :math:`s`\\ 로 바꾸는 것이며, 바로 그렇게 할 것입니다. 그러나 "
+":math:`\\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`\\ 라는 양은 정규분포가 아니라 :math:`t`-분포를 따릅니다. 자세한 내용을 "
+"살펴보기 전에, :math:`t`-분포와 정규분포의 모양이 얼마나 비슷한지 보는 것이 도움이 됩니다. :math:`t`-분포는 봉우리가 정규분포보다 약간 낮지만 꼬리는 더 "
+"넓습니다. 여기에 나타낸 두 곡선 아래의 전체 면적은 모두 1.0입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The curves of the normal distribution and of the t-distribution with 8 degrees of freedom: p(z) "
+"against z, from -4 to 4. The t-distribution has a lower peak at z = 0 and heavier tails. An inset,"
+" titled Zoom of the right tail, shows z from 2 to 4, where the curve of the t-distribution lies "
+"above the curve of the normal distribution."
+msgstr ""
+"정규분포의 곡선과 자유도가 8인 t-분포의 곡선: -4에서 4까지의 z에 대한 p(z). t-분포는 z = 0에서 봉우리가 더 낮고 꼬리는 더 두껍습니다. 제목이 Zoom of"
+" the right tail(오른쪽 꼬리의 확대)인 작은 삽입 그림은 2에서 4까지의 z를 보여 주며, 여기서는 t-분포의 곡선이 정규분포의 곡선보다 위에 있습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the "
+"values that we sample, :math:`x_i` must come from a normal distribution. In the previous section "
+"the requirement was weaker: the average of values from another distribution is still approximately"
+" normally distributed, and the approximation improves as :math:`n` increases. The "
+":math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, "
+"an interval built from it contains :math:`\\mu` less often than its stated level of confidence. "
+"The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a "
+"strong departure from this requirement. Another requirement, which we had before, was that we must"
+" be sure these measurements, :math:`x_i`, are independent."
+msgstr ""
+":math:`t`-분포를 사용하려면 만족시켜야 할 요구 조건이 하나 더 있습니다. 표본으로 얻은 값 :math:`x_i`\\ 가 정규분포에서 나온 것이어야 합니다. 앞 절에서는"
+" 요구 조건이 더 약했습니다. 다른 분포에서 나온 값들의 평균도 근사적으로 정규분포를 따르며, 그 근사는 :math:`n`\\ 이 커질수록 좋아지기 때문입니다. "
+":math:`t`-분포는 정규성에 더 많이 의존합니다. 치우친 분포에서 얻은 작은 표본의 경우, 이 분포로 만든 구간이 :math:`\\mu`\\ 를 포함하는 빈도는 명시한 "
+"신뢰수준보다 낮습니다. :ref:`앞에서 설명한 q-q 그림 방법 <univariate_check_for_normality_qqplot>`\\ 을 사용하면 이 요구 조건에서 "
+"크게 벗어나는 것을 알아볼 수 있습니다. 앞에서도 있었던 또 하나의 요구 조건은 이 측정값 :math:`x_i`\\ 가 서로 독립임을 확신할 수 있어야 한다는 것입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: normal distribution, N(mu, sigma "
+"squared). The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 "
+"up to xn. The second arrow, labelled calculate the mean, leads to the symbol for the mean, x-bar."
+msgstr ""
+"화살표 두 개로 연결된 세 단계의 도식. 상자에는 normal distribution, N(mu, sigma squared)(정규분포)라고 적혀 있습니다. take "
+"independent samples(독립인 표본을 취함)라는 첫 번째 화살표는 값 x1, x2, x3, x4부터 xn까지로 이어집니다. calculate the mean(평균을"
+" 계산함)이라는 두 번째 화살표는 평균을 나타내는 기호 x-bar로 이어집니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So given our :math:`n` samples, which are independent, and from a normal distribution, we can now "
+"say:"
+msgstr "따라서 서로 독립이고 정규분포에서 나온 표본 :math:`n`\\ 개가 주어지면 이제 다음과 같이 말할 수 있습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Compare this to the previous case where our :math:`n` samples are independent, and we happen to "
+"know, by some unusual way, what the population standard deviation is, :math:`\\sigma`:"
+msgstr "이를, 표본 :math:`n`\\ 개가 서로 독립이고 어떤 특별한 방법으로 모집단 표준편차 :math:`\\sigma`\\ 를 알고 있는 앞의 경우와 비교해 보십시오."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So the more practical and useful case where :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} "
+"\\sim t_{n-1}` can now be used to construct an interval for :math:`\\mu`. This standardized "
+"quantity follows the :math:`t`-distribution with :math:`n-1` degrees of freedom, where the degrees"
+" of freedom come from calculating the *estimated* standard deviation, :math:`s`."
+msgstr ""
+"이제 더 실용적이고 유용한 경우인 :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} \\sim t_{n-1}`\\ 을 사용하여 "
+":math:`\\mu`\\ 에 대한 구간을 만들 수 있습니다. 이 표준화한 양은 자유도가 :math:`n-1`\\ 인 :math:`t`-분포를 따르며, 자유도는 **추정한** "
+"표준편차 :math:`s`\\ 를 계산하는 데에서 나온 것입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It helps to be explicit about the notation, because two different distributions are now in play. "
+"When the population standard deviation :math:`\\sigma` is known, the standardized quantity "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` follows the standard normal distribution,"
+" and we called it a :math:`z`-deviate. When :math:`\\sigma` is replaced by its estimate :math:`s`,"
+" the standardized quantity :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` follows the "
+":math:`t`-distribution instead; some texts write it as a :math:`t`-value. This book keeps calling "
+"any such standardized quantity a :math:`z`-deviate, but which distribution applies depends on "
+"whether the standard deviation is known (the normal) or estimated (the :math:`t`-distribution)."
+msgstr ""
+"이제 서로 다른 두 분포를 사용하므로 표기를 분명히 하는 것이 좋습니다. 모집단 표준편차 :math:`\\sigma`\\ 를 알면, 표준화한 양 "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}`\\ 는 표준정규분포를 따르며, 이를 :math:`z`-편차라고 불렀습니다."
+" :math:`\\sigma`\\ 를 그 추정치 :math:`s`\\ 로 바꾸면, 표준화한 양 :math:`\\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`\\ 는 대신 :math:`t`-분포를 따릅니다. 일부 교과서에서는 이를 :math:`t`-값이라고 씁니다. 이 책에서는 이러한 표준화한 양을"
+" 모두 계속 :math:`z`-편차라고 부르지만, 어느 분포를 적용하는지는 표준편차를 알고 있는지(정규분포) 아니면 추정한 것인지(:math:`t`-분포)에 따라 달라집니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Note that this standardized quantity only requires we know the population mean (:math:`\\mu`), not"
+" the population standard deviation; we use our estimate :math:`s/\\sqrt{n}` of the standard error "
+"in place of the population value."
+msgstr ""
+"이 표준화한 양을 구하는 데에는 모집단 평균(:math:`\\mu`)만 알면 되고 모집단 표준편차는 알 필요가 없다는 점에 유의하십시오. 모집단의 값 대신 표준오차의 추정치 "
+":math:`s/\\sqrt{n}`\\ 을 사용합니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will come back to :eq:`distribution-for-sample-average` in a minute; let's first look at how we"
+" can calculate values from the :math:`t`-distribution in computer software."
+msgstr ""
+"식 :eq:`distribution-for-sample-average`\\ 에 대해서는 잠시 뒤에 다시 다루겠습니다. 먼저 컴퓨터 소프트웨어에서 :math:`t`-분포의 값을 "
+"계산하는 방법을 살펴봅시다."
+
+#: univariate-review/t-distribution.rst
+msgid "Calculating the t-distribution"
+msgstr "t-분포의 계산"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the "
+"probability density, :math:`p(x)`, of the :math:`t`-distribution (compare this to the "
+"``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution)."
+msgstr ""
+"``scipy.stats``\\ 의 ``t.pdf(x=..., df=...)`` 함수를 사용하면 :math:`t`-분포의 확률밀도 :math:`p(x)`\\ 의 값을 얻을 수 "
+"있습니다(정규분포의 ``norm.pdf(x, loc=..., scale=...)`` 함수와 비교해 보십시오)."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The cumulative area from :math:`-\\infty` to :math:`x` under the probability density curve gives "
+"us the probability that values less than or equal to :math:`x` could be observed. It is calculated"
+" using ``t.cdf(x=..., df=...)``. For example, ``t.cdf(1.0, df=8)`` is 0.8267. Compare this to the "
+"function for the standard normal distribution: ``norm.cdf(1.0, loc=0, scale=1)`` which returns "
+"0.8413."
+msgstr ""
+"확률밀도 곡선 아래에서 :math:`-\\infty`\\ 부터 :math:`x`\\ 까지의 누적 면적은 :math:`x` 이하의 값이 관측될 확률입니다. 이는 "
+"``t.cdf(x=..., df=...)``\\ 로 계산합니다. 예를 들어 ``t.cdf(1.0, df=8)``\\ 은 0.8267입니다. 이를 표준정규분포의 함수와 비교해 "
+"보십시오. ``norm.cdf(1.0, loc=0, scale=1)``\\ 은 0.8413을 돌려줍니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a "
+"given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, "
+"close enough to 1.0, which is the inverse of the previous example."
+msgstr ""
+"정규분포 아래의 주어진 면적에 해당하는 가로축의 값을 돌려주는 ``norm.ppf`` 함수와 마찬가지로, ``t.ppf(0.8267, df=8)`` 함수는 1.0에 충분히 "
+"가까운 0.9999857을 돌려줍니다. 이는 앞의 예를 거꾸로 계산한 것입니다."
+
+#: univariate-review/t-distribution.rst
+msgid "Using the t-distribution to calculate our confidence interval"
+msgstr "t-분포를 사용한 신뢰구간의 계산"
+
+#: univariate-review/t-distribution.rst
+msgid "Returning back to :eq:`distribution-for-sample-average` we stated that"
+msgstr "식 :eq:`distribution-for-sample-average`\\ 로 돌아가면, 다음과 같이 나타냈습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We can plot the :math:`t`-distribution for a given value of :math:`n-1`, the degrees of freedom. "
+"Then we can locate vertical lines on the :math:`x`-axis at :math:`-c_t` and :math:`+c_t` so that "
+"the area between the verticals covers say 95% of the total distribution's area. The subscript "
+":math:`t` refers to the fact that these are critical values from the :math:`t`-distribution."
+msgstr ""
+"주어진 자유도 :math:`n-1`\\ 의 값에 대해 :math:`t`-분포를 그릴 수 있습니다. 그다음 :math:`x`-축의 :math:`-c_t`\\ 와 "
+":math:`+c_t`\\ 에 세로선을 놓되, 두 세로선 사이의 면적이 분포 전체 면적의 예를 들어 95%가 되도록 합니다. 아래 첨자 :math:`t`\\ 는 이 값들이 "
+":math:`t`-분포에서 나온 임계값임을 나타냅니다."
+
+#: univariate-review/t-distribution.rst
+msgid "Then we write:"
+msgstr "그러면 다음과 같이 쓸 수 있습니다."
+
+#: univariate-review/t-distribution.rst
+msgid "Now all the terms in the lower and upper bound are known, or easily calculated."
+msgstr "이제 하한과 상한에 있는 모든 항은 알고 있거나 쉽게 계산할 수 있습니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So we finish this section off with an example. We produce large cubes of polymer product on our "
+"process. We would like to estimate the cube's average viscosity, but measuring the viscosity is a "
+"destructive laboratory test. So using 9 independent samples taken from this polymer cube, we get "
+"the 9 lab values of viscosity: ``23, 19, 17, 18, 24, 26, 21, 14, 18``."
+msgstr ""
+"예를 하나 들어 이 절을 마무리하겠습니다. 우리의 공정에서는 고분자 제품의 큰 정육면체를 생산합니다. 정육면체의 평균 점도를 추정하려고 하지만, 점도 측정은 시료를 파괴하는 "
+"실험실 시험입니다. 그래서 이 고분자 정육면체에서 서로 독립인 시료 9개를 채취하여 실험실에서 점도 값 9개를 얻었습니다: ``23, 19, 17, 18, 24, 26, 21,"
+" 14, 18``."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"If we repeat this process with a different set of 9 samples we will get a different average "
+"viscosity. So we recognize the average of a sample of data, is itself just a single estimate of "
+"the population's average. What is more helpful is to have **a range**, given by a lower and upper "
+"bound, that we can say the true population mean lies within."
+msgstr ""
+"다른 시료 9개로 이 과정을 반복하면 다른 평균 점도를 얻을 것입니다. 따라서 데이터 표본의 평균은 그 자체가 모집단 평균에 대한 하나의 추정치일 뿐임을 알 수 있습니다. 더 "
+"유용한 것은 모집단의 참 평균이 그 안에 있다고 말할 수 있는, 하한과 상한으로 나타낸 **범위**\\ 입니다."
+
+#: univariate-review/t-distribution.rst
+msgid "The average of these nine values is :math:`\\overline{x} = 20` units."
+msgstr "이 아홉 개 값의 평균은 :math:`\\overline{x} = 20` 단위입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Using the Central limit theorem, from what distribution does :math:`\\overline{x}` come, and what "
+"are its parameters?"
+msgstr "중심극한정리를 사용하면, :math:`\\overline{x}`\\ 는 어떤 분포에서 나오며 그 모수는 무엇입니까?"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, approximately, "
+"requiring that the samples are independent estimates of the population viscosity."
+msgstr ""
+"근사적으로 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`\\ 입니다. 이를 위해서는 각 "
+"시료의 값이 모집단 점도에 대한 서로 독립인 추정치여야 합니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The Central limit theorem gives us this normality of :math:`\\overline{x}` approximately, and "
+"better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. "
+"To use the :math:`t`-distribution in the steps that follow, however, we will additionally require "
+"the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot"
+" in the step below."
+msgstr ""
+"중심극한정리에 따르면, 개별 값 :math:`x_i`\\ 가 정규분포를 따르지 않더라도 :math:`\\overline{x}`\\ 는 근사적으로 정규분포를 따르며, 그 근사는 "
+":math:`n`\\ 이 커질수록 좋아집니다. 그러나 다음 단계들에서 :math:`t`-분포를 사용하려면 :math:`x_i` 자체도 정규분포를 따라야 합니다. 이 요구 조건은"
+" 아래의 단계에서 q-q 그림으로 확인합니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Assume, for some hypothetical reason, that we know the population viscosity standard deviation is "
+":math:`\\sigma=3.5` units. Calculate a lower and upper bound for :math:`\\mu`:"
+msgstr "어떤 가상의 이유로 모집단의 점도 표준편차가 :math:`\\sigma=3.5` 단위임을 안다고 가정합시다. :math:`\\mu`\\ 의 하한과 상한을 계산하십시오."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The interval is calculated from an :ref:`earlier equation when discussing the normal distribution "
+"<univariate_eqn_CI-mean-variance-known>`:"
+msgstr "구간은 :ref:`정규분포를 설명할 때 나온 식 <univariate_eqn_CI-mean-variance-known>`\\ 으로 계산합니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but"
+" you can use the code below to generate the plot). With so few points the plot can reveal only a "
+"strong departure. This is an important requirement to use the :math:`t`-distribution, next."
+msgstr ""
+"이 9개 값의 q-q 그림에서는 정규분포에서 뚜렷하게 벗어나는 점이 보이지 않습니다(그림은 싣지 않았지만 아래 코드를 사용하여 그릴 수 있습니다). 점이 이렇게 적으면 "
+"그림으로는 크게 벗어나는 경우만 알아볼 수 있습니다. 이것은 다음에 :math:`t`-분포를 사용하기 위한 중요한 요구 조건입니다."
+
+#: univariate-review/t-distribution.rst
+msgid "Calculate an estimate of the standard deviation."
+msgstr "표준편차의 추정치를 계산하십시오."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Now construct the standardized quantity for the sample average, and from what distribution does it"
+" come?"
+msgstr "이제 표본 평균에 대한 표준화한 양을 만드십시오. 이것은 어떤 분포에서 나옵니까?"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It comes from the :math:`t`-distribution with :math:`n-1 = 8` degrees of freedom, and is given by "
+":math:`\\displaystyle \\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+msgstr ""
+"자유도가 :math:`n-1 = 8`\\ 인 :math:`t`-분포에서 나오며, :math:`\\displaystyle \\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`\\ 입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Construct an interval, symbolically, that will contain the population mean of the viscosity. Also "
+"calculate the lower and upper bounds of the interval assuming the interval spans 95\\% of the area"
+" of this distribution."
+msgstr "점도의 모집단 평균을 포함하는 구간을 기호로 나타내십시오. 또한 구간이 이 분포의 면적의 95\\%에 걸쳐 있다고 가정하여 구간의 하한과 상한을 계산하십시오."
+
+#: univariate-review/t-distribution.rst
+msgid "The interval is calculated using :eq:`CI-mean-variance-unknown`:"
+msgstr "구간은 식 :eq:`CI-mean-variance-unknown`\\ 을 사용하여 계산합니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"using ``t.ppf(0.975, df=8)``, which gives ``2.306004``; ``t.ppf(0.025, df=8)`` gives "
+"``-2.306004``."
+msgstr ""
+"여기서 ``t.ppf(0.975, df=8)``\\ 을 사용하며, 그 값은 ``2.306004``\\ 입니다. ``t.ppf(0.025, df=8)``\\ 의 값은 "
+"``-2.306004``\\ 입니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence,"
+" is wider when we have to estimate the standard deviation. This makes sense: the standard "
+"deviation is an estimate (meaning there is error in that estimate) of the true standard deviation."
+" That uncertainty must propagate, leading on average to a wider interval for the true population "
+"viscosity, :math:`\\mu`, because the critical value is larger (2.306 against 1.960). In this "
+"sample the estimate :math:`s = 3.81` is also larger than :math:`\\sigma = 3.5`."
+msgstr ""
+"3번과 7번의 답을 비교하면, 신뢰수준이 95%로 같더라도 표준편차를 추정해야 할 때 구간이 더 넓다는 것을 알 수 있습니다. 이는 이치에 맞습니다. 표준편차는 참 표준편차의 "
+"추정치이기 때문입니다(즉 그 추정치에는 오차가 있습니다). 그 불확실성은 전파되어야 하며, 임계값이 더 크므로(1.960에 비해 2.306) 평균적으로 모집단의 참 점도 "
+":math:`\\mu`\\ 에 대한 구간이 더 넓어집니다. 이 표본에서는 추정치 :math:`s = 3.81`\\ 도 :math:`\\sigma = 3.5`\\ 보다 큽니다."
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will interpret confidence intervals in more detail a :ref:`little later on "
+"<univariate_confidence_intervals>`."
+msgstr "신뢰구간의 해석은 :ref:`조금 뒤에서 <univariate_confidence_intervals>` 더 자세히 설명합니다."

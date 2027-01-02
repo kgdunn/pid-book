@@ -1,0 +1,699 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Batch process monitoring and improvement"
+msgstr "批次过程监控与改进"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"A batch makes its product over one run of finite length and is then emptied, so what it leaves "
+"behind is not a row of numbers but a table: every recorded tag, at every sample of the batch. "
+"Stack the tables of many batches and the data set is a three-way array of batches by tags by time."
+msgstr ""
+"一个批次在一次长度有限的运行中生产出产品，然后被清空，因此它留下的不是一行数字，而是一张表：每个记录的变量（\\ *tag*\\ "
+"）在该批次每个样本处的值。把许多批次的表叠放在一起，数据集就是一个由批次、变量和时间构成的三维数组。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Every model of the trajectories in this section reaches that array the same way. The table of one "
+"batch is flattened into a single long row, so the array becomes an ordinary matrix with one row "
+"per batch and one column per (tag, time) pair, and the tools of the preceding sections apply to it"
+" unchanged. This is batchwise unfolding, the multi-way PCA of Wold, Geladi, Esbensen and Öhman "
+"(1987), which `Nomikos and MacGregor (1994) <https://literature.learnche.org/item/30/monitoring-"
+"batch-processes-using-multiway-principal-component-analysis>`_ applied to batch monitoring and "
+"carried to PLS in their `multi-way partial least squares paper "
+"<https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-batch-"
+"processes>`_ the following year. A component is then a weight on every (tag, time) cell, which "
+"says both which tags matter and when in the batch they matter. `Westerhuis, Kourti and MacGregor "
+"(1999) <https://literature.learnche.org/item/162/comparing-alternative-approaches-for-"
+"multivariate-statistical-analysis-of-batch-process-data>`_ compare it with the other ways of "
+"arranging the same array."
+msgstr ""
+"本节中所有关于轨迹的模型，都以同样的方式处理这个数组。把一个批次的表展平成一个长行，数组就变成一个普通的矩阵，每个批次一行，每个（变量，时间）对一列，前面各节的工具可以不加改变地应用于它。这就是按批次展开（\\"
+" *batchwise unfolding*\\ ），即 Wold、Geladi、Esbensen 和 Öhman（1987）的多向 PCA（\\ *multi-way PCA*\\ ）；\\ "
+"`Nomikos 和 MacGregor（1994） <https://literature.learnche.org/item/30/monitoring-batch-processes-"
+"using-multiway-principal-component-analysis>`__ 把它应用于批次监控，并在第二年的\\ `多向偏最小二乘论文 "
+"<https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-batch-"
+"processes>`__\\ 中把它推广到 PLS。这样，一个成分就是对每个（变量，时间）单元的权重，它既说明哪些变量重要，也说明它们在批次的什么时候重要。\\ "
+"`Westerhuis、Kourti 和 MacGregor（1999） <https://literature.learnche.org/item/162/comparing-"
+"alternative-approaches-for-multivariate-statistical-analysis-of-batch-process-data>`__ "
+"把它与排列同一数组的其他方式作了比较。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"**What such a model can be asked is fixed by what it is given.** That single choice, and not the "
+"choice of method, decides what each of the three case studies below can and cannot say."
+msgstr "**能够向这样的模型提出什么问题，取决于给了它什么数据。**\\ 下面三个案例研究各自能说明什么、不能说明什么，是由这一个选择决定的，而不是由方法的选择决定的。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Three worked case studies accompany this page. Each is built on a dataset that can be downloaded "
+"and on models that can be reproduced with the code shown on the page:"
+msgstr "本页附有三个完整的案例研究。每个案例所用的数据集都可以下载，所用的模型都可以用该页上显示的代码重现："
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+":ref:`APPS_batch_case_dupont`: a batch PCA model of the trajectories of an industrial "
+"polymerization reactor, used to find and diagnose unusual batches, and to show what the "
+"trajectories cannot reveal."
+msgstr ":ref:`APPS_batch_case_dupont`\\ ：针对一个工业聚合反应器的轨迹建立的批次 PCA 模型，用来发现和诊断不寻常的批次，并说明轨迹不能揭示什么。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+":ref:`APPS_batch_case_sbr`: a batch PLS model from the trajectories of a simulated rubber reactor "
+"to the final latex quality, with the same kind of known fault, an impurity in the butadiene feed, "
+"injected at two different levels and two different times."
+msgstr ""
+":ref:`APPS_batch_case_sbr`\\ ：从一个模拟橡胶反应器的轨迹到最终胶乳质量的批次 PLS "
+"模型，其中有同一类已知的故障，即丁二烯进料中的杂质，以两种不同的水平、在两个不同的时间引入。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+":ref:`APPS_batch_case_fmc`: a multiblock batch PLS model of an industrial batch dryer, from the "
+"initial chemistry, the operating conditions and the trajectories to the final product quality."
+msgstr ""
+":ref:`APPS_batch_case_fmc`\\ ：针对一个工业批次干燥器的多块（\\ *multiblock*\\ ）批次 PLS "
+"模型，从初始的化学性质、操作条件和轨迹到最终的产品质量。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What each model can be asked"
+msgstr "可以向每个模型提出什么问题"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Each study gives its model one more thing than the study before it, and each addition buys an "
+"answer the previous model could not give."
+msgstr "每个案例研究给模型的数据，都比前一个案例多一种；而每增加一种数据，就能得到前一个模型无法给出的一个答案。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What each case study's model is given, and what that buys."
+msgstr "每个案例研究给了模型什么数据，由此得到了什么。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Study"
+msgstr "案例研究"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What the model is given"
+msgstr "给模型的数据"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What the model answers"
+msgstr "模型能回答的问题"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What it cannot see"
+msgstr "模型看不到的内容"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "DuPont reactor"
+msgstr "DuPont 反应器"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Ten trajectories"
+msgstr "十条轨迹"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Which batches differ from the rest, in which tags, and at which samples"
+msgstr "哪些批次与其余批次不同，体现在哪些变量上，以及在哪些样本处"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Anything whose cause leaves no trace in those ten tags"
+msgstr "原因没有在这十个变量中留下痕迹的任何情况"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "SBR reactor"
+msgstr "SBR 反应器"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Six trajectories and five quality attributes"
+msgstr "六条轨迹和五个质量属性"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "What the quality will be, from part of a batch, and whether a running batch is departing"
+msgstr "根据批次的一部分数据，质量将会如何；正在运行的批次是否正在偏离"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "A quality attribute the trajectories do not drive"
+msgstr "不受这些轨迹影响的质量属性"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "FMC dryer"
+msgstr "FMC 干燥器"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Eleven charge-chemistry measurements, nine operating conditions, eleven trajectories and eight "
+"quality attributes"
+msgstr "十一个投料化学性质测量值、九个操作条件、十一条轨迹和八个质量属性"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"In which of the three input blocks a batch is unusual, and how much each block has to do with "
+"quality"
+msgstr "一个批次在三个输入数据块中的哪一个不寻常，以及每个数据块与质量的关系有多大"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "A cause in none of the three input blocks"
+msgstr "不在三个输入数据块中任何一个之内的原因"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Read the last column. A model is silent about whatever it was not given, and that silence is not "
+"visible from inside the model. Three DuPont batches with poor product, and a fourth at the quality"
+" limit, sit among the normal batches on both statistics the ten trajectories support. The "
+":ref:`first case study <APPS_batch_case_dupont>` ends on that point: the condition of a batch has "
+"to be observable through the measurements before any model of them can report on it."
+msgstr ""
+"请看最后一列。凡是没有给模型的数据，模型都不会提供任何信息，而从模型内部无法看出这种缺失。在十条轨迹所能给出的两个统计量上，三个产品质量差的 DuPont "
+"批次，以及处于质量限值上的第四个批次，都位于正常批次之中。\\ :ref:`第一个案例研究 <APPS_batch_case_dupont>`\\ "
+"最后得出的正是这一点：批次的状况必须能够通过测量值观察到，基于这些测量值的任何模型才能报告它。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Adding a block is therefore a measurement decision before it is a modelling one. It also costs "
+"something: in the :ref:`third case study <APPS_batch_case_fmc>` the chemistry block keeps under a "
+"quarter of its own variation over the two components of the multiblock model, against half over "
+"the two components of a PLS on that block alone, because the shared direction is chosen for what "
+"predicts quality across all three blocks."
+msgstr ""
+"因此，增加一个数据块，首先是关于测量的决定，其次才是关于建模的决定。它也有代价：在\\ :ref:`第三个案例研究 <APPS_batch_case_fmc>`\\ "
+"中，化学性质数据块在多块模型的两个成分中只保留了自身变异的不到四分之一，而在仅用该数据块建立的 PLS 的两个成分中则保留了一半，因为共同的方向是为了利用全部三个数据块预测质量而选择的。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "The two numbers every one of these models reports"
+msgstr "所有这些模型都报告的两个数值"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Whatever the model was given, a batch is judged on two distances, and they carry the same meaning "
+"in all three studies."
+msgstr "无论给了模型什么数据，都用两个距离来判断一个批次，它们在三个案例研究中的含义相同。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Hotelling's :math:`T^2` is how far the batch lies **along** the model's components, compared with "
+"the reference batches. A large value is a batch doing more of what the reference batches did."
+msgstr "Hotelling :math:`T^2` 表示与参考批次相比，该批次\\ **沿着**\\ 模型的成分方向有多远。数值大，表示该批次所做的与参考批次相同，只是程度更大。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"The squared prediction error, SPE, is how far it lies **off** them. A large value is a batch doing"
+" something the reference batches never did."
+msgstr "平方预测误差 SPE 表示该批次\\ **偏离**\\ 这些成分有多远。数值大，表示该批次的行为是参考批次从未有过的。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Which of the two is large says what kind of departure it is, and that changes what can be done "
+"next. A departure along the components can be extrapolated: in the :ref:`second case study "
+"<APPS_batch_case_sbr_online>` the model forecasts the remainder of such a batch in the right "
+"direction, and more closely the later the forecast is made. A departure off the components can be "
+"flagged, and the tags and samples carrying the residual can be named, but not forecast, because "
+"nothing in the reference set describes where it is going."
+msgstr ""
+"两者中哪一个大，说明了这是哪一种偏离，也决定了接下来可以做什么。沿着成分方向的偏离可以外推：在\\ :ref:`第二个案例研究 <APPS_batch_case_sbr_online>`\\ "
+"中，模型对这样的批次的其余部分作出了方向正确的预报，而且作出预报的时间越晚，预报越接近实际。偏离这些成分的情况可以标示出来，也可以指出残差出现在哪些变量和哪些样本上，但不能预报，因为参考集中没有任何内容描述它将走向何处。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"`Nomikos and MacGregor (1995) <https://literature.learnche.org/item/34/multivariate-spc-charts-"
+"for-monitoring-batch-processes>`_ give the charts and the limits for both statistics, and `Nomikos"
+" (1996) <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-batch-"
+"operations-based-on-multi-way-principal-component-analysis>`_ the contribution plots that name the"
+" tags behind a large value. How well such a chart detects a fault of a given size is assessed by "
+"`Ramaker and co-workers (2006) <https://literature.learnche.org/item/164/performance-assessment-"
+"and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`_."
+msgstr ""
+"`Nomikos 和 MacGregor（1995） <https://literature.learnche.org/item/34/multivariate-spc-charts-for-"
+"monitoring-batch-processes>`__ 给出了这两个统计量的控制图和限值，\\ `Nomikos（1996） "
+"<https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-batch-operations-"
+"based-on-multi-way-principal-component-analysis>`__ 给出了贡献图，用来指出造成较大数值的变量。\\ `Ramaker 及合著者（2006） "
+"<https://literature.learnche.org/item/164/performance-assessment-and-improvement-of-control-"
+"charts-for-statistical-batch-process-monitoring>`__ 评估了这样的控制图检测给定大小的故障的能力。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Two decisions taken before the model"
+msgstr "建立模型之前要作的两个决定"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"The first is alignment. Unfolding assumes that sample :math:`k` means the same stage of the batch "
+"in every row, so the batches have to be put on one time axis before any of this. Batches that run "
+"to different lengths are aligned within each phase against a maturity variable, a measured "
+"quantity that moves in one direction through that phase and, taken as a fraction of its own range "
+"where the batches differ, starts and ends at the same value in every batch, as the :ref:`third "
+"case study <APPS_batch_case_fmc>` does with the collector level and the dryer temperature. "
+"Kassidas, MacGregor and Taylor (1998) introduced dynamic time warping for batch data, which aligns"
+" the raw trajectories instead, and `González-Martínez, Ferrer and Westerhuis (2011) "
+"<https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-for-on-"
+"line-multivariate-statistical-process-control-using-dynamic-time-warping>`_ adapt it to a batch "
+"that is still running."
+msgstr ""
+"第一个决定是对齐。展开时假设，在每一行中样本 :math:`k` "
+"都表示批次的同一阶段，因此在做上述任何工作之前，必须先把各批次放到同一时间轴上。对于长度不同的批次，在每个阶段内对照成熟度变量（\\ *maturity variable*\\ "
+"）进行对齐；这是一个测量得到的量，它在该阶段内沿一个方向变化，并且在各批次不同时，把它表示为自身范围的比例，使它在每个批次中都从同一个值开始，并在同一个值结束。\\ :ref:`第三个案例研究 "
+"<APPS_batch_case_fmc>`\\ 用收集罐液位和干燥器温度就是这样做的。Kassidas、MacGregor 和 Taylor（1998）把动态时间规整（\\ *dynamic "
+"time warping*\\ ）引入批次数据，它直接对齐原始轨迹；\\ `González-Martínez、Ferrer 和 Westerhuis（2011） "
+"<https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-for-on-"
+"line-multivariate-statistical-process-control-using-dynamic-time-warping>`__ 把它改造为适用于仍在运行的批次。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Alignment discards the durations, so a process where the duration itself carries information keeps"
+" it as a column, which is what the eleventh trajectory of the batch dryer does."
+msgstr "对齐会丢弃持续时间。因此，如果持续时间本身携带信息，就把它保留为一列；批次干燥器的第十一条轨迹就是这样。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"The second decision is which batches count as normal. A monitoring model reports how far a batch "
+"is from its reference set, so that set defines what \"unusual\" means, and the `rule Nomikos and "
+"MacGregor give for it <https://literature.learnche.org/item/34/multivariate-spc-charts-for-"
+"monitoring-batch-processes>`_ is that it carries only batches with acceptable operation **and** "
+"acceptable product. A model built to understand what happened rather than to judge a new batch is "
+"under no such constraint, and `Kosanovich, Dahl and Piovoso (1996) "
+"<https://literature.learnche.org/item/156/improved-process-understanding-using-multiway-principal-"
+"component-analysis>`_ use one that way. The :ref:`first case study <APPS_batch_case_dupont>` keeps"
+" its poor batches in the model on purpose, to show what the trajectories do and do not separate; "
+"the :ref:`second <APPS_batch_case_sbr_online>` fits its on-line model on the normal batches alone,"
+" because it is judging a running batch against them. Where normal operation is itself moving, as "
+"in a startup or a grade transition, `Duchesne, Kourti and MacGregor (2002) "
+"<https://literature.learnche.org/item/91/multivariate-spc-for-startups-and-grade-transitions>`_ "
+"show how the reference set is built."
+msgstr ""
+"第二个决定是哪些批次算作正常批次。监控模型报告的是一个批次离参考集有多远，因此参考集定义了什么是“不寻常”。\\ `Nomikos 和 MacGregor 为此给出的规则 "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\\ 是，参考集只包含操作可以接受\\ **并且**\\ 产品也可以接受的批次。如果建立模型是为了了解发生了什么，而不是为了判断新的批次，就不受这种限制，\\ "
+"`Kosanovich、Dahl 和 Piovoso（1996） <https://literature.learnche.org/item/156/improved-process-"
+"understanding-using-multiway-principal-component-analysis>`__ 就是这样使用模型的。\\ :ref:`第一个案例研究 "
+"<APPS_batch_case_dupont>`\\ 有意把质量差的批次保留在模型中，以说明轨迹能区分什么、不能区分什么；\\ :ref:`第二个案例研究 "
+"<APPS_batch_case_sbr_online>`\\ 只用正常批次拟合在线模型，因为它要对照正常批次来判断正在运行的批次。如果正常操作本身就在变化，例如在开车或牌号切换期间，\\ "
+"`Duchesne、Kourti 和 MacGregor（2002） <https://literature.learnche.org/item/91/multivariate-spc-for-"
+"startups-and-grade-transitions>`__ 说明了如何建立参考集。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Beyond monitoring: changing the batch"
+msgstr "监控之外：改变批次"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"A model that says which trajectory shape goes with good product can also be read backwards, to ask"
+" what shape to run. `Duchesne and MacGregor (2000) "
+"<https://literature.learnche.org/item/92/multivariate-analysis-and-optimization-of-process-"
+"variable-trajectories-for-batch-processes>`_ optimize the trajectories themselves this way, and "
+"`Flores-Cerrillo and MacGregor (2004) <https://literature.learnche.org/item/39/control-of-batch-"
+"product-quality-by-trajectory-manipulation-using-latent-variable-models>`_ recompute the remaining"
+" trajectories of a running batch so that it reaches a quality target (control by trajectory "
+"manipulation, which generalises the single mid-course correction), while their `batch-to-batch "
+"paper <https://literature.learnche.org/item/163/multivariate-monitoring-of-batch-processes-using-"
+"batch-to-batch-information>`_ carries information from one batch to the next, for a process that "
+"repeats the same recipe. The :ref:`second case study <APPS_batch_case_sbr_online>` watches a "
+"running batch without adjusting it."
+msgstr ""
+"如果模型能说明什么形状的轨迹对应好的产品，也可以反过来使用它，以确定应当按什么形状运行。\\ `Duchesne 和 MacGregor（2000） "
+"<https://literature.learnche.org/item/92/multivariate-analysis-and-optimization-of-process-"
+"variable-trajectories-for-batch-processes>`__ 用这种方法对轨迹本身进行优化；\\ `Flores-Cerrillo 和 MacGregor（2004）"
+" <https://literature.learnche.org/item/39/control-of-batch-product-quality-by-trajectory-"
+"manipulation-using-latent-variable-models>`__ "
+"则重新计算正在运行的批次的其余轨迹，使它达到质量目标（通过操纵轨迹进行控制，这是对单次中途修正的推广）；他们的\\ `批次间论文 "
+"<https://literature.learnche.org/item/163/multivariate-monitoring-of-batch-processes-using-batch-"
+"to-batch-information>`__\\ 针对重复使用同一配方的过程，把信息从一个批次传递到下一个批次。\\ :ref:`第二个案例研究 "
+"<APPS_batch_case_sbr_online>`\\ 只监视正在运行的批次，而不对它进行调整。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Estimating the scores of a batch observed so far is a :ref:`missing-data problem "
+"<APPS_batch_missing_data>`. `García-Muñoz, Kourti and MacGregor (2004) "
+"<https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-processes>`_ carry"
+" that estimate through a running batch and set the limits it is judged against, which is what the "
+"on-line section of the :ref:`second case study <APPS_batch_case_sbr_online>` builds. `García-Muñoz"
+" and co-workers (2003) <https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-"
+"batch-process-using-multivariate-methods>`_ are the source of the batch dryer, and `Wold and co-"
+"workers (2009) <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_ model "
+"the same dryer with landmark features in place of the raw trajectories."
+msgstr ""
+"对于到目前为止只观测到一部分的批次，估计其得分是一个\\ :ref:`缺失数据问题 <APPS_batch_missing_data>`\\ 。\\ `García-Muñoz、Kourti 和 "
+"MacGregor（2004） <https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-"
+"processes>`__ 在批次运行的整个过程中进行这种估计，并设定用来判断它的限值，\\ :ref:`第二个案例研究 <APPS_batch_case_sbr_online>`\\ "
+"中关于在线使用的一节就是这样做的。批次干燥器的数据来自 `García-Muñoz 及合著者（2003） "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\\ ，而 `Wold 及合著者（2009） <https://literature.learnche.org/item/155/batch-"
+"process-modeling-and-mspc>`__ 用特征点（\\ *landmark features*\\ ）代替原始轨迹，为同一台干燥器建立了模型。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Two theses carry the derivations and the fuller case studies behind these papers: `Nomikos (1995) "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_ for "
+"the charts and their limits, and `García-Muñoz (2004) "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-methods>`_"
+" for the batch dryer and the score estimate of a running batch."
+msgstr ""
+"有两篇学位论文给出了这些论文背后的推导和更完整的案例研究：\\ `Nomikos（1995） "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__ "
+"讨论控制图及其限值，\\ `García-Muñoz（2004） <https://literature.learnche.org/item/3/batch-process-"
+"improvement-using-latent-variable-methods>`__ 讨论批次干燥器和正在运行的批次的得分估计。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"The columns need not be process tags alone. `Gurden, Westerhuis and Smilde (2002) "
+"<https://literature.learnche.org/item/140/monitoring-of-batch-processes-using-spectroscopy>`_ take"
+" a spectrum at every sample, so each wavelength is a trajectory, and `Kourti, Nomikos and "
+"MacGregor (1995) <https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-"
+"of-batch-processes-using-multiblock-and-multiway-pls>`_ group the columns into blocks, which is "
+"what the :ref:`third case study <APPS_batch_case_fmc>` builds on."
+msgstr ""
+"各列不必只是过程变量。\\ `Gurden、Westerhuis 和 Smilde（2002） "
+"<https://literature.learnche.org/item/140/monitoring-of-batch-processes-using-spectroscopy>`__ "
+"在每个样本处采集一条光谱，因此每个波长就是一条轨迹；\\ `Kourti、Nomikos 和 MacGregor（1995） "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__ 把各列分组为数据块，\\ :ref:`第三个案例研究 "
+"<APPS_batch_case_fmc>`\\ 就是以此为基础的。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "References"
+msgstr "参考文献"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Foundational multiway PCA / PLS for batches"
+msgstr "用于批次的多向 PCA / PLS 的基础文献"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Svante Wold, Paul Geladi, Kim Esbensen and Jerker Öhman, \"Multi-way principal components- and "
+"PLS-analysis\", *Journal of Chemometrics*, **1**, 41-56, 1987."
+msgstr ""
+"Svante Wold, Paul Geladi, Kim Esbensen and Jerker Öhman, \"Multi-way principal components- and "
+"PLS-analysis\", *Journal of Chemometrics*, **1**, 41-56, 1987."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`_\", *AIChE Journal*, **40**, 1361-1375, 1994."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`__\", *AIChE Journal*, **40**, 1361-1375, 1994."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multi-way partial least squares in monitoring batch "
+"processes <https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-"
+"batch-processes>`_\", *Chemometrics and Intelligent Laboratory Systems*, **30**, 97-108, 1995."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multi-way partial least squares in monitoring batch "
+"processes <https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-"
+"batch-processes>`__\", *Chemometrics and Intelligent Laboratory Systems*, **30**, 97-108, 1995."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`_\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+msgstr ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`_\", *ISA Transactions*, **35**,"
+" 259-266, 1996."
+msgstr ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`__\", *ISA Transactions*, "
+"**35**, 259-266, 1996."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Karlene A. Kosanovich, Kenneth S. Dahl and Michael J. Piovoso, \"`Improved process understanding "
+"using multiway principal component analysis <https://literature.learnche.org/item/156/improved-"
+"process-understanding-using-multiway-principal-component-analysis>`_\", *Industrial and "
+"Engineering Chemistry Research*, **35**, 138-146, 1996."
+msgstr ""
+"Karlene A. Kosanovich, Kenneth S. Dahl and Michael J. Piovoso, \"`Improved process understanding "
+"using multiway principal component analysis <https://literature.learnche.org/item/156/improved-"
+"process-understanding-using-multiway-principal-component-analysis>`__\", *Industrial and "
+"Engineering Chemistry Research*, **35**, 138-146, 1996."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`_\", *Journal of Chemometrics*, **13**, 397-413, 1999."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`__\", *Journal of Chemometrics*, **13**, 397-413, "
+"1999."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Control, optimization and product quality"
+msgstr "控制、优化与产品质量"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Carl Duchesne and John F. MacGregor, \"`Multivariate analysis and optimization of process variable"
+" trajectories for batch processes <https://literature.learnche.org/item/92/multivariate-analysis-"
+"and-optimization-of-process-variable-trajectories-for-batch-processes>`_\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **51**, 125-137, 2000."
+msgstr ""
+"Carl Duchesne and John F. MacGregor, \"`Multivariate analysis and optimization of process variable"
+" trajectories for batch processes <https://literature.learnche.org/item/92/multivariate-analysis-"
+"and-optimization-of-process-variable-trajectories-for-batch-processes>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **51**, 125-137, 2000."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Carl Duchesne, Theodora Kourti and John F. MacGregor, \"`Multivariate SPC for startups and grade "
+"transitions <https://literature.learnche.org/item/91/multivariate-spc-for-startups-and-grade-"
+"transitions>`_\", *AIChE Journal*, **48**, 2890-2901, 2002."
+msgstr ""
+"Carl Duchesne, Theodora Kourti and John F. MacGregor, \"`Multivariate SPC for startups and grade "
+"transitions <https://literature.learnche.org/item/91/multivariate-spc-for-startups-and-grade-"
+"transitions>`__\", *AIChE Journal*, **48**, 2890-2901, 2002."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Jesus Flores-Cerrillo and John F. MacGregor, \"`Control of batch product quality by trajectory "
+"manipulation using latent variable models <https://literature.learnche.org/item/39/control-of-"
+"batch-product-quality-by-trajectory-manipulation-using-latent-variable-models>`_\", *Journal of "
+"Process Control*, **14**, 539-553, 2004."
+msgstr ""
+"Jesus Flores-Cerrillo and John F. MacGregor, \"`Control of batch product quality by trajectory "
+"manipulation using latent variable models <https://literature.learnche.org/item/39/control-of-"
+"batch-product-quality-by-trajectory-manipulation-using-latent-variable-models>`__\", *Journal of "
+"Process Control*, **14**, 539-553, 2004."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Jesus Flores-Cerrillo and John F. MacGregor, \"`Multivariate monitoring of batch processes using "
+"batch-to-batch information <https://literature.learnche.org/item/163/multivariate-monitoring-of-"
+"batch-processes-using-batch-to-batch-information>`_\", *AIChE Journal*, **50**, 1219-1228, 2004."
+msgstr ""
+"Jesus Flores-Cerrillo and John F. MacGregor, \"`Multivariate monitoring of batch processes using "
+"batch-to-batch information <https://literature.learnche.org/item/163/multivariate-monitoring-of-"
+"batch-processes-using-batch-to-batch-information>`__\", *AIChE Journal*, **50**, 1219-1228, 2004."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti and John F. MacGregor, \"`Model predictive monitoring for "
+"batch processes <https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-"
+"processes>`_\", *Industrial and Engineering Chemistry Research*, **43**, 5929-5941, 2004."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti and John F. MacGregor, \"`Model predictive monitoring for "
+"batch processes <https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-"
+"processes>`__\", *Industrial and Engineering Chemistry Research*, **43**, 5929-5941, 2004."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Performance, alignment, and spectroscopy"
+msgstr "性能、对齐与光谱"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Stephen P. Gurden, Johan A. Westerhuis and Age K. Smilde, \"`Monitoring of batch processes using "
+"spectroscopy <https://literature.learnche.org/item/140/monitoring-of-batch-processes-using-"
+"spectroscopy>`_\", *AIChE Journal*, **48**, 2283-2297, 2002."
+msgstr ""
+"Stephen P. Gurden, Johan A. Westerhuis and Age K. Smilde, \"`Monitoring of batch processes using "
+"spectroscopy <https://literature.learnche.org/item/140/monitoring-of-batch-processes-using-"
+"spectroscopy>`__\", *AIChE Journal*, **48**, 2283-2297, 2002."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Henk-Jan Ramaker, Eric N. M. Van Sprang, Johan A. Westerhuis, Stephen P. Gurden, Age K. Smilde and"
+" Frank H. Van Der Meulen, \"`Performance assessment and improvement of control charts for "
+"statistical batch process monitoring <https://literature.learnche.org/item/164/performance-"
+"assessment-and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`_\", "
+"*Statistica Neerlandica*, **60**, 339-360, 2006."
+msgstr ""
+"Henk-Jan Ramaker, Eric N. M. Van Sprang, Johan A. Westerhuis, Stephen P. Gurden, Age K. Smilde and"
+" Frank H. Van Der Meulen, \"`Performance assessment and improvement of control charts for "
+"statistical batch process monitoring <https://literature.learnche.org/item/164/performance-"
+"assessment-and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`__\", "
+"*Statistica Neerlandica*, **60**, 339-360, 2006."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Athanassios Kassidas, John F. MacGregor and Paul A. Taylor, \"Synchronization of batch "
+"trajectories using dynamic time warping\", *AIChE Journal*, **44**, 864-875, 1998."
+msgstr ""
+"Athanassios Kassidas, John F. MacGregor and Paul A. Taylor, \"Synchronization of batch "
+"trajectories using dynamic time warping\", *AIChE Journal*, **44**, 864-875, 1998."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"José M. González-Martínez, Alberto J. Ferrer and Johan A. Westerhuis, \"`Real-time synchronization"
+" of batch trajectories for on-line multivariate statistical process control using Dynamic Time "
+"Warping <https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-"
+"for-on-line-multivariate-statistical-process-control-using-dynamic-time-warping>`_\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **105**, 195-206, 2011."
+msgstr ""
+"José M. González-Martínez, Alberto J. Ferrer and Johan A. Westerhuis, \"`Real-time synchronization"
+" of batch trajectories for on-line multivariate statistical process control using Dynamic Time "
+"Warping <https://literature.learnche.org/item/158/real-time-synchronization-of-batch-trajectories-"
+"for-on-line-multivariate-statistical-process-control-using-dynamic-time-warping>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **105**, 195-206, 2011."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Missing data and the scores of a batch so far"
+msgstr "缺失数据与批次到目前为止的得分"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"A batch that is still running is a row whose later cells are not yet measured. Nomikos and "
+"MacGregor (1995, *Technometrics*, listed above) compared three ways to fill those cells, and one "
+"of them treats them as missing data; the case studies take that route, estimating the scores from "
+"the observed cells alone. The estimators themselves, single-component projection, projection to "
+"the model plane and trimmed score regression, are set out in:"
+msgstr ""
+"仍在运行的批次，是后面的单元尚未测量的一行。Nomikos 和 MacGregor（1995，\\ *Technometrics*\\ "
+"，见上面的列表）比较了填充这些单元的三种方法，其中一种把它们当作缺失数据处理；这里的案例研究采用这种方法，只根据已观测到的单元估计得分。这些估计方法本身，即单成分投影、投影到模型平面以及截断得分回归（\\"
+" *trimmed score regression*\\ ），见："
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Philip R. C. Nelson, Paul A. Taylor and John F. MacGregor, \"`Missing data methods in PCA and PLS:"
+" score calculations with incomplete observations <https://literature.learnche.org/item/68/missing-"
+"data-methods-in-pca-and-pls-score-calculations-with-incomplete-observations>`_\", *Chemometrics "
+"and Intelligent Laboratory Systems*, **35**, 45-65, 1996."
+msgstr ""
+"Philip R. C. Nelson, Paul A. Taylor and John F. MacGregor, \"`Missing data methods in PCA and PLS:"
+" score calculations with incomplete observations <https://literature.learnche.org/item/68/missing-"
+"data-methods-in-pca-and-pls-score-calculations-with-incomplete-observations>`__\", *Chemometrics "
+"and Intelligent Laboratory Systems*, **35**, 45-65, 1996."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Francisco Arteaga and Alberto Ferrer, \"`Dealing with missing data in MSPC: several methods, "
+"different interpretations, some examples <https://literature.learnche.org/item/20/dealing-with-"
+"missing-data-in-mspc-several-methods-different-interpretations-some-examples>`_\", *Journal of "
+"Chemometrics*, **16**, 408-418, 2002."
+msgstr ""
+"Francisco Arteaga and Alberto Ferrer, \"`Dealing with missing data in MSPC: several methods, "
+"different interpretations, some examples <https://literature.learnche.org/item/20/dealing-with-"
+"missing-data-in-mspc-several-methods-different-interpretations-some-examples>`__\", *Journal of "
+"Chemometrics*, **16**, 408-418, 2002."
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid "Theses (McMaster University)"
+msgstr "学位论文（McMaster University）"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_, Ph.D "
+"thesis, 1995."
+msgstr ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__\\ "
+"，博士论文，1995。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Christiane M. Jaeckle, `Product and process improvement using latent variable methods "
+"<https://literature.learnche.org/item/167/product-and-process-improvement-using-latent-variable-"
+"methods>`_, Ph.D thesis, 1998."
+msgstr ""
+"Christiane M. Jaeckle, `Product and process improvement using latent variable methods "
+"<https://literature.learnche.org/item/167/product-and-process-improvement-using-latent-variable-"
+"methods>`__\\ ，博士论文，1998。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Jesus Flores-Cerrillo, `Quality control for batch processes using multivariate latent variable "
+"methods <https://literature.learnche.org/item/51/quality-control-for-batch-processes-using-"
+"multivariate-latent-variable-methods>`_, Ph.D thesis, 2003."
+msgstr ""
+"Jesus Flores-Cerrillo, `Quality control for batch processes using multivariate latent variable "
+"methods <https://literature.learnche.org/item/51/quality-control-for-batch-processes-using-"
+"multivariate-latent-variable-methods>`__\\ ，博士论文，2003。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`_, Ph.D thesis, 2004."
+msgstr ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`__\\ ，博士论文，2004。"
+
+#: product-development-product-improvement/batch-process-monitoring.rst
+msgid ""
+"Cecilia Pereira Rodrigues, `Industrial batch data analysis using latent variable methods "
+"<https://literature.learnche.org/item/161/industrial-batch-data-analysis-using-latent-variable-"
+"methods>`_, Masters thesis, 2006."
+msgstr ""
+"Cecilia Pereira Rodrigues, `Industrial batch data analysis using latent variable methods "
+"<https://literature.learnche.org/item/161/industrial-batch-data-analysis-using-latent-variable-"
+"methods>`__\\ ，硕士论文，2006。"

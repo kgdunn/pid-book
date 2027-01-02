@@ -1,0 +1,524 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares models with a single x-variable"
+msgstr "x-변수가 하나인 최소제곱 모형"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The general linear least squares model is a very useful tool (in the right circumstances), and it "
+"is the workhorse for a number of algorithms in data analysis."
+msgstr "일반 선형 최소제곱 모형은 (적절한 상황에서는) 매우 유용한 도구이며, 데이터 분석의 여러 알고리즘에서 중심적인 역할을 합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This part covers the relationship between two variables only: :math:`x` and :math:`y`. In a "
+":ref:`later part on general least squares <LS_multiple_X_MLR>` we will consider more than two "
+"variables and use matrix notation. But we start off slowly here, looking first at the details for "
+"relating two variables."
+msgstr ""
+"여기서는 두 변수 :math:`x`\\ 와 :math:`y` 사이의 관계만 다룹니다. :ref:`뒤에 나오는 일반 최소제곱에 대한 부분 <LS_multiple_X_MLR>`\\"
+" 에서는 변수가 둘보다 많은 경우를 다루고 행렬 표기를 사용합니다. 그러나 여기서는 천천히 시작하여, 먼저 두 변수를 관련짓는 방법을 자세히 살펴봅니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "We will follow these steps:"
+msgstr "다음 단계를 따릅니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Model definition (this subsection)"
+msgstr "모형의 정의(이 부분)"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Building the model"
+msgstr "모형 만들기"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Interpretation of the model parameters and model outputs (coefficients, :math:`R^2`, and standard "
+"error :math:`S_E`)"
+msgstr "모형 모수와 모형 출력(계수, :math:`R^2`, 표준오차 :math:`S_E`)의 해석"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Consider the effect of unusual and influential data"
+msgstr "특이한 데이터와 영향이 큰 데이터의 영향 검토"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Assessment of model residuals"
+msgstr "모형 잔차의 평가"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The least squares model postulates that there is a linear relationship between measurements in "
+"vector :math:`x` and vector :math:`y` of the form:"
+msgstr "최소제곱 모형은 벡터 :math:`x`\\ 의 측정값과 벡터 :math:`y`\\ 의 측정값 사이에 다음과 같은 형태의 선형 관계가 있다고 가정합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
+"(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
+"term is a random error, different for every observation; its variance is a third unknown "
+"parameter. The :math:`\\epsilon` term represents any unmodelled components of the linear model, "
+"measurement error, and is simply called *the error* term. Notice that the error is not due to "
+":math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on "
+":ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between "
+":math:`x` and :math:`y` then :math:`\\beta_1 = 0`."
+msgstr ""
+":math:`\\beta_0` 항과 :math:`\\beta_1` 항은 **모집단** 모수이며, 그 값은 알려져 있지 않습니다(:ref:`일변량 통계에 대한 절 "
+"<univariate-population>` 참조). :math:`\\epsilon` 항은 관측값마다 다른 무작위 오차이며, 그 분산이 알려지지 않은 세 번째 모수입니다. "
+":math:`\\epsilon` 항은 선형 모형에서 모형화되지 않은 성분과 측정오차를 나타내며, 간단히 **오차** 항이라고 부릅니다. 이 오차는 :math:`x`\\ 에서 "
+"생기는 것이 아니라 :math:`y`\\ 를 적합할 때의 오차라는 점에 유의하십시오. 이 점은 :ref:`최소제곱의 가정 <LS-assumptions>`\\ 에 대한 부분에서 "
+"다시 다룹니다. 또한 :math:`x`\\ 와 :math:`y` 사이에 관계가 없으면 :math:`\\beta_1 = 0`\\ 입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We develop **the least squares method** to estimate these parameters; these estimates are defined "
+"as :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = \\hat{\\beta_1}` and :math:`e = \\hat{\\epsilon}`. "
+"Using this new nomenclature we can write, for a given observation :math:`i`:"
+msgstr ""
+"이 모수들을 추정하기 위해 **최소제곱법**\\ 을 유도합니다. 추정치는 :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = "
+"\\hat{\\beta_1}`, :math:`e = \\hat{\\epsilon}`\\ 으로 정의합니다. 이 새로운 표기를 사용하면, 주어진 관측값 :math:`i`\\ 에 "
+"대해 다음과 같이 쓸 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A least squares line with an observed value, its fitted value and the residual labelled"
+msgstr "최소제곱 직선. 관측된 값, 그 적합값, 잔차가 표시되어 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Presuming we have calculated estimates |b0| and |b1| we can use the model with a new "
+"x-observation, :math:`x_i`, and predict its corresponding :math:`\\hat{y}_i`. The error value, "
+":math:`e_i`, is generally non-zero, indicating our prediction estimate of :math:`\\hat{y}_i` is "
+"not exact. All this new nomenclature is illustrated in the figure."
+msgstr ""
+"추정치 |b0|\\ 과 |b1|\\ 을 계산했다고 하면, 새로운 x-관측값 :math:`x_i`\\ 에 모형을 사용하여 그에 대응하는 :math:`\\hat{y}_i`\\ 를 "
+"예측할 수 있습니다. 오차의 값 :math:`e_i`\\ 는 일반적으로 0이 아니며, 이는 :math:`\\hat{y}_i`\\ 의 예측 추정치가 정확하지 않음을 나타냅니다. "
+"이 새로운 표기는 모두 그림에 나와 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Minimizing errors as an objective"
+msgstr "목적으로서의 오차 최소화"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Our immediate aim however is to calculate the |b0| and |b1| estimates from the :math:`n` pairs of "
+"data collected: :math:`(x_i, y_i)`."
+msgstr "그러나 당장의 목표는 수집한 :math:`n`\\ 쌍의 데이터 :math:`(x_i, y_i)`\\ 에서 추정치 |b0|\\ 과 |b1|\\ 을 계산하는 것입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Here are some valid approaches, usually called objective functions for making the :math:`e_i\\,` "
+"values small. One could use:"
+msgstr ":math:`e_i\\,` 값을 작게 만드는 데 사용할 수 있는 타당한 방법이 몇 가지 있으며, 이를 보통 목적 함수라고 합니다. 다음을 사용할 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ":math:`\\sum_{i=1}^{n}{(e_i)^2}`, which leads to the least squares model"
+msgstr ":math:`\\sum_{i=1}^{n}{(e_i)^2}`. 이를 사용하면 최소제곱 모형을 얻습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "sum of perpendicular distances to the line :math:`y = b_0 + b_1 x`"
+msgstr "직선 :math:`y = b_0 + b_1 x`\\ 까지 직각 방향으로 잰 거리의 합"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+":math:`\\sum_{i=1}^{n}{|e_i|}`, known as the least absolute deviations model, or the :math:`l`-1 "
+"norm problem"
+msgstr ":math:`\\sum_{i=1}^{n}{|e_i|}`. 최소 절대편차 모형 또는 :math:`l`-1 노름 문제로 알려져 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"*least median of squared error* model, which is a robust form of least squares that is far less "
+"sensitive to outliers."
+msgstr "**제곱오차의 중앙값을 최소화하는**\\ (*least median of squared error*) 모형. 최소제곱의 강건한 형태로, 이상치에 훨씬 덜 민감합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The traditional least squares model, the first objective function listed, has the lowest variance "
+"for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, "
+"provided the errors have a mean of zero, the same variance at every :math:`x`, and are "
+"uncorrelated with each other (this result is known as the Gauss-Markov theorem; of the "
+":ref:`assumptions listed later <LS-assumptions>`, it does not need the errors to be normally "
+"distributed). The low variance of these parameter estimates is very desirable, for both model "
+"interpretation and using the model. The other objective functions are good alternatives and may be"
+" useful in many situations, particularly the last alternative."
+msgstr ""
+"첫 번째 목적 함수인 전통적인 최소제곱 모형은, :math:`y`-값에 대해 선형이고 불편인 모든 추정량 가운데 |b0|\\ 과 |b1|\\ 의 분산이 가장 작습니다. 다만 "
+"오차의 평균이 0이고, 모든 :math:`x`\\ 에서 분산이 같으며, 오차들이 서로 상관되지 않아야 합니다(이 결과는 가우스-마르코프 정리로 알려져 있습니다. :ref:`뒤에"
+" 나오는 가정 <LS-assumptions>` 가운데 오차가 정규분포를 따른다는 가정은 필요하지 않습니다). 이 모수 추정치의 분산이 작다는 것은 모형을 해석할 때나 모형을 "
+"사용할 때나 매우 바람직합니다. 다른 목적 함수들도 좋은 대안이며 많은 상황에서 유용할 수 있습니다. 마지막 대안이 특히 그렇습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Other reasons for so much focus on the least squares alternative is because it is computationally "
+"tractable by hand and very fast on computers, and it is easy to prove various mathematical "
+"properties. The other forms take much longer to calculate, almost always have to be done on a "
+"computer, may have multiple solutions, the solutions can change dramatically given small "
+"deviations in the data (unstable, high variance solutions), and the mathematical proofs are "
+"difficult. Also the interpretation of the least squares objective function is suitable in many "
+"situations: it penalizes deviations quadratically; i.e. large deviations much more than the "
+"smaller deviations."
+msgstr ""
+"최소제곱에 이렇게 중점을 두는 다른 이유는, 손으로도 계산할 수 있고 컴퓨터에서 매우 빠르며 여러 가지 수학적 성질을 증명하기 쉽기 때문입니다. 다른 형태들은 계산하는 데 훨씬"
+" 오래 걸리고, 거의 항상 컴퓨터로 계산해야 하며, 해가 여러 개일 수 있습니다. 또한 데이터가 조금만 달라져도 해가 크게 변할 수 있고(불안정하고 분산이 큰 해), 수학적 "
+"증명이 어렵습니다. 그리고 최소제곱 목적 함수의 해석은 많은 상황에 적합합니다. 편차에 제곱으로 벌점을 주기 때문입니다. 즉 큰 편차에는 작은 편차보다 훨씬 큰 벌점을 줍니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can read more about least squares alternatives in the book by Birkes and Dodge: \"Alternative "
+"Methods of Regression\" (Wiley, 1993)."
+msgstr ""
+"최소제곱의 대안에 대한 더 자세한 내용은 Birkes와 Dodge의 책 \"Alternative Methods of Regression\"(Wiley, 1993)에서 읽을 수 "
+"있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Solving the least squares problem and interpreting the model"
+msgstr "최소제곱 문제의 풀이와 모형의 해석"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Having settled on the least squares objective function, let's construct the problem as an "
+"optimization problem and understand its characteristics."
+msgstr "최소제곱 목적 함수를 사용하기로 했으므로, 이 문제를 최적화 문제로 만들고 그 특성을 알아봅시다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The least squares problem can be posed as an :index:`unconstrained optimization` problem:"
+msgstr "최소제곱 문제는 다음과 같은 :index:`제약이 없는 최적화 <unconstrained optimization>` 문제로 쓸 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Returning to our example of the gas cylinder. In this case we know that :math:`\\beta_0 = 0` from "
+"theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect "
+":math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`, where :math:`n` in "
+"this one expression is the amount of gas, 14.1 mol, and not the number of data pairs. So construct"
+" equally spaced points of :math:`5.3 \\leq b_1 \\leq 6.4`, set :math:`b_0 = 0`. Then calculate the"
+" objective function using the :math:`(x_i, y_i)` data points recorded earlier using "
+":eq:`define-2-LS-optimization`."
+msgstr ""
+"가스 실린더의 예로 돌아가겠습니다. 이 경우에는 이론적 원리에서 :math:`\\beta_0 = 0`\\ 임을 알고 있습니다. 따라서 |b1|\\ 에 대한 시행착오로 위의 "
+"문제를 풀 수 있습니다. :math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`\\ 일 것으로 예상합니다. 이 식에서만"
+" :math:`n`\\ 은 데이터 쌍의 수가 아니라 기체의 양인 14.1 mol입니다. 그러므로 :math:`5.3 \\leq b_1 \\leq 6.4`\\ 에서 같은 간격으로"
+" 떨어진 점들을 만들고 :math:`b_0 = 0`\\ 으로 둡니다. 그런 다음 앞에서 기록한 데이터 점 :math:`(x_i, y_i)`\\ 와 식 "
+":eq:`define-2-LS-optimization`\\ 을 사용하여 목적 함수를 계산합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares objective function values from a grid search over the slope coefficient"
+msgstr "기울기 계수에 대한 격자 탐색에서 얻은 최소제곱 목적 함수의 값"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid search, which is close "
+"to the theoretically expected value of 5.86 kPa/K."
+msgstr ":math:`b_1`\\ 의 가장 좋은 추정치는 격자 탐색의 최솟값인 5.84이며, 이는 이론적으로 예상되는 값인 5.86 kPa/K에 가깝습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the "
+"objective function values at all points on the grid. The least squares objective function is "
+"shaped like a bowl for these cases, and a unique minimum will be found as long as there is "
+"variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex "
+"optimization; least squares>`."
+msgstr ""
+"|b0|\\ 과 |b1|\\ 이 모두 변하는 경우에는 격자를 만들고 격자의 모든 점에서 목적 함수의 값을 표로 정리할 수 있습니다. 이런 경우 최소제곱 목적 함수는 그릇과 같은"
+" 모양입니다. 목적 함수가 :index:`볼록 <pair: convex optimization; least squares>` 함수이므로, :math:`x`-데이터에 변동이 있는"
+" 한 유일한 최솟값을 찾을 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A three-dimensional plot of a surface in the shape of a bowl, drawn as coloured contour lines. The"
+" two horizontal axes are labelled b0 and b1, and the height of the surface is the value of the "
+"objective function. The surface has one lowest point and rises in every direction away from it."
+msgstr ""
+"그릇 모양의 표면을 색이 있는 등고선으로 나타낸 3차원 그림. 두 가로축에는 b0과 b1이라고 적혀 있으며, 표면의 높이는 목적 함수의 값입니다. 표면에는 가장 낮은 점이 하나"
+" 있고, 거기에서 어느 방향으로 멀어지든 높아집니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The above figure shows the general nature of the :index:`least-squares objective function <pair: "
+"objective function; least squares>` where the two horizontal axes are for |b0| and |b1|, while the"
+" vertical axis represents the least squares objective function :math:`f(b_0, b_1)`."
+msgstr ""
+"위의 그림은 :index:`최소제곱 목적 함수 <pair: objective function; least squares>`\\ 의 일반적인 성질을 보여 줍니다. 두 가로축은 "
+"|b0|\\ 과 |b1|\\ 이고, 세로축은 최소제곱 목적 함수 :math:`f(b_0, b_1)`\\ 을 나타냅니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The illustration highlights the quadratic nature of the objective function. To find the minimum "
+"analytically we start with equation :eq:`define-2-LS-optimization` and take partial derivatives "
+"with respect to :math:`b_0` and :math:`b_1`, and set those equations to zero. This is a required "
+"condition at any optimal point (see a reference on optimization theory), and leads to 2 equations "
+"in 2 unknowns."
+msgstr ""
+"이 그림은 목적 함수가 이차 함수임을 잘 보여 줍니다. 최솟값을 해석적으로 구하려면 식 :eq:`define-2-LS-optimization`\\ 에서 시작하여 "
+":math:`b_0`\\ 과 :math:`b_1`\\ 에 대한 편미분을 구하고, 그 식들을 0으로 둡니다. 이는 모든 최적점에서 성립해야 하는 조건이며(최적화 이론에 대한 참고"
+" 자료를 보십시오), 미지수가 2개인 식 2개를 얻습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now divide the first line through by :math:`n` (the number of data pairs we are using to estimate "
+"the parameters) and solve that equation for |b0|. Then substitute that into the second line to "
+"solve for |b1|. From this we obtain the parameters that provide the least squares optimum for "
+":math:`f(b_0, b_1)`:"
+msgstr ""
+"이제 첫 번째 줄을 :math:`n`\\ (모수를 추정하는 데 사용하는 데이터 쌍의 수)으로 나누고, 그 식을 |b0|\\ 에 대해 풉니다. 그런 다음 이를 두 번째 줄에 "
+"대입하여 |b1|\\ 에 대해 풉니다. 이렇게 하면 :math:`f(b_0, b_1)`\\ 의 최소제곱 최적점을 주는 모수를 얻습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Top left: 11 points with three lines: the least squares line, a line with half its slope and the "
+"same intercept, which runs below most points, and a line with half its slope and a higher "
+"intercept, which runs through the middle of the points. Top right: contours of the sum of squares "
+"against the intercept and the slope, a long valley from the upper left to the lower right, with "
+"the three lines marked as points. The least squares line is at the lowest point, the second line "
+"is on the side of the valley, and the third is on its floor. Bottom: the same contours for the sum"
+" of the fourth powers of the errors, the sum of the perpendicular distances, the sum of the "
+"absolute errors and the median of the squared errors. The first is a smooth valley, as for the sum"
+" of squares; the next two are valleys whose contours have corners; the last has many separate low "
+"points. The best line of each lies close to the least squares line."
+msgstr ""
+"왼쪽 위: 점 11개와 세 직선. 최소제곱 직선, 기울기가 그 절반이고 절편은 같아서 대부분의 점보다 아래를 지나는 직선, 그리고 기울기가 절반이고 절편이 더 높아서 점들의 "
+"가운데를 지나는 직선입니다. 오른쪽 위: 절편과 기울기에 대한 제곱합의 등고선. 왼쪽 위에서 오른쪽 아래로 뻗은 긴 골짜기이며, 세 직선이 점으로 표시되어 있습니다. 최소제곱 "
+"직선은 가장 낮은 점에 있고, 두 번째 직선은 골짜기의 비탈에, 세 번째 직선은 골짜기의 바닥에 있습니다. 아래: 오차의 네제곱의 합, 직각 방향으로 잰 거리의 합, 절대오차의"
+" 합, 제곱오차의 중앙값에 대한 같은 등고선. 첫 번째는 제곱합의 경우처럼 매끄러운 골짜기이고, 다음 두 개는 등고선에 모난 부분이 있는 골짜기이며, 마지막에는 서로 떨어진 "
+"낮은 점이 많이 있습니다. 각각의 가장 좋은 직선은 최소제곱 직선에 가깝습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Every line is one point on the bowl, which is seen from above: darker is lower. The bowl is a long"
+" valley. Halving the slope alone goes up its side; halving the slope and raising the intercept "
+"stays near its floor, and fits almost as well as the least squares line. The other :ref:`objective"
+" functions <LS_objective_functions>` have a bowl of another shape, and another best line. That of "
+"the median has many separate low points, so a small change in the data can move its best line far."
+msgstr ""
+"모든 직선은 그릇 위의 한 점이며, 그릇은 위에서 내려다본 모습입니다. 색이 어두울수록 낮습니다. 그릇은 긴 골짜기 모양입니다. 기울기만 절반으로 줄이면 골짜기의 비탈을 "
+"올라갑니다. 기울기를 절반으로 줄이고 절편을 높이면 골짜기의 바닥 가까이에 머물며, 최소제곱 직선과 거의 비슷하게 잘 맞습니다. 다른 :ref:`목적 함수들 "
+"<LS_objective_functions>`\\ 은 그릇의 모양이 다르고 가장 좋은 직선도 다릅니다. 중앙값의 그릇에는 서로 떨어진 낮은 점이 많으므로, 데이터가 조금만 "
+"달라져도 가장 좋은 직선이 크게 움직일 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Verify for yourself that**:"
+msgstr "**다음을 직접 확인해 보십시오**:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-partials` shows :math:`\\sum_i{e_i} = 0`, also "
+"implying the average error is zero."
+msgstr ""
+"식 :eq:`define-2-LS-b0-b1-partials`\\ 의 첫 번째 부분은 :math:`\\sum_i{e_i} = 0`\\ 임을 보여 주며, 이는 오차의 평균이 "
+"0이라는 뜻이기도 합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-result` shows that the straight line equation "
+"passes through the mean of the data :math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` "
+"without error."
+msgstr ""
+"식 :eq:`define-2-LS-b0-b1-result`\\ 의 첫 번째 부분은 직선의 식이 데이터의 평균 :math:`(\\overline{\\mathrm{x}}, "
+"\\overline{\\mathrm{y}})`\\ 를 오차 없이 지난다는 것을 보여 줍니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"From second part of equation :eq:`define-2-LS-b0-b1-partials` prove to yourself that "
+":math:`\\sum_i{(x_i e_i)} = 0`, just another way of saying the dot product of the :math:`x`-data "
+"and the error, :math:`x^Te`, is zero."
+msgstr ""
+"식 :eq:`define-2-LS-b0-b1-partials`\\ 의 두 번째 부분에서 :math:`\\sum_i{(x_i e_i)} = 0`\\ 임을 직접 증명해 보십시오. "
+"이는 :math:`x`-데이터와 오차의 내적 :math:`x^Te`\\ 가 0이라는 말과 같습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Also prove and *interpret* that :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`, the dot product of the "
+"predictions and the errors is zero."
+msgstr "또한 :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`, 즉 예측값과 오차의 내적이 0임을 증명하고 그 의미를 **해석**\\ 해 보십시오."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are"
+" correlated - you cannot estimate them independently. This holds whenever the mean of the "
+":math:`x`-data is not zero: :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`, so centering the :math:`x`-data "
+"removes the correlation."
+msgstr ""
+"|b0|\\ 의 모수 추정치가 |b1|\\ 의 값에 따라 달라진다는 점에 유의하십시오. 이때 추정치들이 상관되어 있다고 하며, 두 추정치를 서로 독립적으로 구할 수 없습니다. "
+"이는 :math:`x`-데이터의 평균이 0이 아닐 때면 언제나 성립합니다. :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`\\ 이므로, :math:`x`-데이터를 중심화하면 이 상관이 "
+"없어집니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can also compute the second derivative of the objective function to confirm that the optimum "
+"is indeed a minimum."
+msgstr "목적 함수의 이차 미분을 계산하여 최적점이 실제로 최솟값임을 확인할 수도 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Remarks**:"
+msgstr "**참고**:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What units does parameter estimate :math:`b_1` have?"
+msgstr "모수 추정치 :math:`b_1`\\ 의 단위는 무엇입니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The units of :math:`y` divided by the units of :math:`x`."
+msgstr ":math:`y`\\ 의 단위를 :math:`x`\\ 의 단위로 나눈 것입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Recall the :ref:`temperature and pressure example <LS_covariance>`: let  :math:`\\hat{p}_i = b_0 +"
+" b_1 T_i`:"
+msgstr ":ref:`온도와 압력의 예 <LS_covariance>`\\ 를 떠올려 보십시오. :math:`\\hat{p}_i = b_0 + b_1 T_i`\\ 라고 합시다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_1`?"
+msgstr "계수 :math:`b_1`\\ 은 어떻게 해석합니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A one Kelvin increase in temperature is associated, on average, with an increase of :math:`b_1` "
+"kPa in pressure."
+msgstr "온도가 1켈빈 올라가면 압력이 평균적으로 :math:`b_1` kPa만큼 올라가는 관계가 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_0`?"
+msgstr "계수 :math:`b_0`\\ 은 어떻게 해석합니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"It is the expected pressure when temperature is zero. Note: often the data used to build the model"
+" are not close to zero, so this interpretation may have no meaning."
+msgstr "온도가 0일 때 예상되는 압력입니다. 참고: 모형을 만드는 데 사용한 데이터가 0에 가깝지 않은 경우가 많으므로, 이 해석은 의미가 없을 수도 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(x_i e_i)} = x^T e = 0` (i.e. the dot product is zero):"
+msgstr ":math:`\\sum_i{(x_i e_i)} = x^T e = 0`\\ (즉 내적이 0)이라는 것은 무엇을 뜻합니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The residuals are uncorrelated with the input variables, :math:`x`: no linear relationship with "
+":math:`x` is left in the residuals. Curvature or a changing spread can remain, which is why the "
+"residuals are plotted against :math:`x` when the model is :ref:`investigated <LS-model-"
+"linearity>`."
+msgstr ""
+"잔차가 입력 변수 :math:`x`\\ 와 상관되지 않는다는 뜻입니다. 잔차에는 :math:`x`\\ 와의 선형 관계가 남아 있지 않습니다. 그러나 곡률이나 달라지는 퍼짐은 "
+"남아 있을 수 있습니다. 그래서 모형을 :ref:`조사 <LS-model-linearity>`\\ 할 때 :math:`x`\\ 에 대해 잔차를 그려 봅니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`"
+msgstr ":math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`\\ 은 무엇을 뜻합니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :index:`fitted values <pair: fitted value; least squares>` are uncorrelated with the "
+"residuals."
+msgstr ":index:`적합값 <pair: fitted value; least squares>`\\ 이 잔차와 상관되지 않는다는 뜻입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "How could the denominator term for :math:`b_1` equal zero?  And what would that mean?"
+msgstr ":math:`b_1`\\ 의 분모 항이 어떻게 0이 될 수 있습니까? 그것은 무엇을 뜻합니까?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This shows that as long as there is variation in the :math:`x`-data that we will obtain a "
+"solution. With no variation in the :math:`x`-data there is no unique solution: every line through "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` fits equally well."
+msgstr ""
+"이는 :math:`x`-데이터에 변동이 있는 한 해를 얻을 수 있음을 보여 줍니다. :math:`x`-데이터에 변동이 없으면 유일한 해가 없습니다. "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})`\\ 를 지나는 모든 직선이 똑같이 잘 맞기 때문입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Example"
+msgstr "예"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will refer back to the following example several times. The data are the first of the four data"
+" sets in F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`_\", *The American Statistician*, **27** (1), "
+"17-21, 1973. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the "
+"given data. Also calculate the predicted value of :math:`\\hat{y}_i` when :math:`x_i = 5.5`"
+msgstr ""
+"다음 예는 앞으로 여러 번 다시 사용합니다. 이 데이터는 F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`__\", *The American Statistician*, **27** (1), "
+"17-21, 1973에 나오는 네 데이터 집합 가운데 첫 번째입니다. 주어진 데이터에서 모형 :math:`y = b_0 + b_1 x`\\ 의 최소제곱 추정치를 계산하십시오. "
+"또한 :math:`x_i = 5.5`\\ 일 때 :math:`\\hat{y}_i`\\ 의 예측값을 계산하십시오."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Scatter plot of the 11-point example data"
+msgstr "점 11개짜리 예의 데이터를 나타낸 산점도"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "To calculate the least squares model:"
+msgstr "최소제곱 모형은 다음과 같이 계산합니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "When :math:`x_i = 5.5`, then :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+msgstr ":math:`x_i = 5.5`\\ 일 때 :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`\\ 입니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A larger example: predicting vapour pressure"
+msgstr "더 큰 예: 증기압의 예측"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For larger data sets, the ``OLS`` class from the `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book) "
+"provides a convenient API that fits naturally with Pandas data frames. It follows the scikit-learn"
+" estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_`` "
+"attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are "
+"specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses "
+"``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression`` "
+"does not provide. We will use it again on the `distillation tower "
+"<https://openmv.net/info/distillation-tower>`_ data set introduced in the :ref:`prior section "
+"<LS_correlation_matrix_in_python>`."
+msgstr ""
+"더 큰 데이터 집합에는 `process_improve <https://github.com/kgdunn/process-improve>`__ 패키지(이 책과 함께 제공되는 "
+"Python 라이브러리)의 ``OLS`` 클래스가 Pandas 데이터 프레임과 자연스럽게 맞는 편리한 API를 제공합니다. 이 클래스는 scikit-learn 추정기의 관례를 "
+"따릅니다. ``fit``, ``predict``, ``score`` 메서드와 ``intercept_`` 속성은 scikit-learn의 ``LinearRegression`` "
+"클래스에서와 같은 방식으로 작동합니다. 두 가지는 ``OLS``\\ 에만 해당합니다. 적합된 계수는 ``coefficients_``\\ 에 저장되며(scikit-learn에서는"
+" ``coef_``), 적합된 모형을 출력하면 적합 결과의 요약이 표시됩니다(``LinearRegression``\\ 에는 이 기능이 없습니다). 이 클래스를 :ref:`앞 절"
+" <LS_correlation_matrix_in_python>`\\ 에서 소개한 `증류탑 <https://openmv.net/info/distillation-tower>`__ "
+"데이터 집합에 다시 사용하겠습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Good statistical practice is to split the data: build the model on one part, then test it on "
+"unseen data. Otherwise we get an inflated sense of how well the model performs. The ``.iloc`` "
+"accessor in Pandas selects rows by position, so we use it to split the 253 observations into a "
+"\"build\" partition (the first 150 rows) and a \"test\" partition (the remaining rows):"
+msgstr ""
+"데이터를 나누는 것이 좋은 통계적 관행입니다. 한 부분으로 모형을 만든 다음, 모형이 본 적이 없는 데이터로 시험합니다. 그렇게 하지 않으면 모형의 성능을 실제보다 좋게 "
+"생각하게 됩니다. Pandas의 ``.iloc`` 접근자는 위치로 행을 선택하므로, 이를 사용하여 253개의 관측값을 모형을 만드는 \"build\" 부분(처음 150행)과 "
+"모형을 시험하는 \"test\" 부분(나머지 행)으로 나눕니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now fit a single-variable least squares model that uses ``InvTemp3`` (1000 divided by the "
+"temperature ``Temp9``, which is in degrees Fahrenheit) to predict ``VapourPressure``. The double-"
+"bracket idiom ``build[[\"InvTemp3\"]]`` returns a one-column data frame (a 2-D :math:`n \\times 1`"
+" table). ``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one "
+"column itself, but the 2-D form is the one scikit-learn requires for the predictor matrix "
+":math:`\\mathbf{X}`, and it is the form used for the predictor matrix in the rest of this chapter."
+" Passing the data frame, rather than its ``.values`` array, lets ``OLS`` keep the column names and"
+" use them in its printed summary:"
+msgstr ""
+"이제 ``InvTemp3``\\ (1000을 화씨온도 ``Temp9``\\ 로 나눈 값)을 사용하여 ``VapourPressure``\\ 를 예측하는, 변수가 하나인 최소제곱 "
+"모형을 적합합니다. 대괄호를 두 번 쓰는 표기 ``build[[\"InvTemp3\"]]``\\ 은 열이 하나인 데이터 프레임(2차원 :math:`n \\times 1` 표)을"
+" 돌려줍니다. ``OLS.fit``\\ 은 예측변수가 하나일 때 1차원 시리즈도 받아들여 스스로 한 열짜리로 바꿉니다. 그러나 scikit-learn이 예측변수 행렬 "
+":math:`\\mathbf{X}`\\ 에 요구하는 것은 2차원 형태이며, 이 장의 나머지 부분에서도 예측변수 행렬에 이 형태를 사용합니다. ``.values`` 배열 대신 "
+"데이터 프레임을 넘기면, ``OLS``\\ 가 열 이름을 보존하여 출력하는 요약에 사용할 수 있습니다."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will return to this model in the :ref:`next section <standard-error-section>` to inspect its "
+"residuals, its standard error, and its :math:`R^2` value, and again in the section on "
+":ref:`multiple linear regression <LS_multiple_X_MLR>` to extend it with a second predictor."
+msgstr ""
+":ref:`다음 절 <standard-error-section>`\\ 에서 이 모형으로 돌아와 잔차, 표준오차, :math:`R^2` 값을 살펴보고, :ref:`다중선형회귀 "
+"<LS_multiple_X_MLR>`\\ 에 대한 절에서 다시 이 모형에 두 번째 예측변수를 추가합니다."

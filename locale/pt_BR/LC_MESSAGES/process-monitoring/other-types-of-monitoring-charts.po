@@ -1,0 +1,68 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "Other types of monitoring charts"
+msgstr "Outros tipos de cartas de controle"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "You may encounter other charts in practice:"
+msgstr "Na prática, você pode encontrar outras cartas:"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *S chart* is for monitoring the subgroup's standard deviation. Take the group of :math:`n` "
+"samples and show their standard deviation on a Shewhart-type chart. The limits for the chart are "
+"calculated using similar correction factors as were used in the derivation for the "
+":math:`\\overline{x}` Shewhart chart. This chart has a LCL :math:`\\geq 0`."
+msgstr ""
+"A *carta S* serve para monitorar o desvio padrão do subgrupo. Toma-se o grupo de :math:`n` "
+"amostras e mostra-se o seu desvio padrão em uma carta do tipo Shewhart. Os limites da carta são "
+"calculados com fatores de correção semelhantes aos usados na dedução da carta de Shewhart para "
+":math:`\\overline{x}`. Essa carta tem um LCL :math:`\\geq 0`."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *R chart* was a precursor for the *S chart*, where the *R* stands for range, the subgroup's "
+"maximum minus minimum. It was used when charting was done manually, as standard deviations were "
+"tedious to calculate by hand."
+msgstr ""
+"A *carta R* foi uma precursora da *carta S*; o *R* vem do inglês *range* (amplitude), o máximo do "
+"subgrupo menos o mínimo. Ela era usada quando as cartas eram feitas à mão, pois era trabalhoso "
+"calcular manualmente os desvios padrão."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *np chart* and *p chart* are used when monitoring the proportion of defective items using a "
+"pass/fail criterion. The *np chart* plots the number of defective items in samples of a constant "
+"size :math:`n`; the *p chart* plots the fraction of defective items, and allows the sample size to"
+" vary. Both charts are derived using the binomial distribution."
+msgstr ""
+"A *carta np* e a *carta p* são usadas para monitorar a proporção de itens defeituosos com um "
+"critério aprovado/reprovado. A *carta np* representa o número de itens defeituosos em amostras de "
+"tamanho constante :math:`n`; a *carta p* representa a fração de itens defeituosos e permite que o "
+"tamanho da amostra varie. As duas cartas são deduzidas com a distribuição binomial."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *exponentially weighted moving variance* (EWMV) chart is an excellent chart for monitoring for"
+" an increase in product variability. Like the :math:`\\lambda` from an EWMA chart, the EWMV also "
+"has a sliding parameter that can balance current information and historical information to trade-"
+"off sensitivity. More information is available in the paper by J.F. MacGregor, and T.J. Harris, "
+"\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`_\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."
+msgstr ""
+"A carta da *variância móvel ponderada exponencialmente* (EWMV, do inglês *exponentially weighted "
+"moving variance*) é uma excelente carta para monitorar um aumento na variabilidade do produto. "
+"Assim como o :math:`\\lambda` de uma carta EWMA, a EWMV também tem um parâmetro ajustável que "
+"equilibra a informação atual e a informação histórica, como um compromisso na sensibilidade. Há "
+"mais informações no artigo de J.F. MacGregor e T.J. Harris, \"`The Exponentially Weighted Moving "
+"Variance <https://doi.org/10.1080/00224065.1993.11979433>`__\", *Journal of Quality Technology*, "
+"**25**, p 106-118, 1993."

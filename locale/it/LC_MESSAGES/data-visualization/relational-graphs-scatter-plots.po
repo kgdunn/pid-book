@@ -1,0 +1,332 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Relational graphs: scatter plots"
+msgstr "Grafici relazionali: grafici a dispersione"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This is a plot many people are comfortable using. It helps you understand the relationship between"
+" two variables - a :index:`bivariate plot <pair: bivariate plot; visualization>` - as opposed to "
+"the previous charts that are univariate. A :index:`scatter plot <pair: scatter plot; "
+"visualization>` is a collection of points shown inside a box formed by two axes at 90 degrees to "
+"each other. The marker's position is located at the intersection of the values shown on the "
+"horizontal (*x*) axis and vertical (*y*) axis."
+msgstr ""
+"Questo è un grafico che molte persone usano con facilità. Aiuta a capire la relazione tra due "
+"variabili, è cioè un :index:`grafico bivariato <pair: bivariate plot; visualization>`, a "
+"differenza dei grafici precedenti, che sono univariati. Un :index:`grafico a dispersione <pair: "
+"scatter plot; visualization>` è un insieme di punti mostrati all'interno di un riquadro formato da"
+" due assi a 90 gradi l'uno rispetto all'altro. La posizione di ogni simbolo è all'intersezione dei"
+" valori mostrati sull'asse orizzontale (*x*) e sull'asse verticale (*y*)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The unspoken intention of a scatter plot is usually to ask the reader to draw a causal "
+"relationship between the two variables. However, not all scatter plots actually show causal "
+"phenomena, as the figure below tries to convince you:"
+msgstr ""
+"L'intenzione implicita di un grafico a dispersione è di solito chiedere al lettore di stabilire "
+"una relazione causale tra le due variabili. Tuttavia, non tutti i grafici a dispersione mostrano "
+"davvero fenomeni causali, come la figura seguente cerca di chiarire:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a "
+"temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50"
+" kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413"
+" degrees. The right plot shows the bone mineral density, in grams per square centimetre, against "
+"the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs "
+"to about 0.75 near 800 hairs, with more scatter than in the left plot."
+msgstr ""
+"Due grafici a dispersione affiancati. Il grafico a sinistra mostra la pressione di vapore, in kPa,"
+" in funzione di una temperatura, in gradi Fahrenheit: circa 250 punti si trovano in una fascia "
+"stretta che scende da circa 50 kPa a 425 gradi fino a 25 kPa a 497 gradi, e quattro punti si "
+"trovano sopra 60 kPa, tra 400 e 413 gradi. Il grafico a destra mostra la densità minerale ossea, "
+"in grammi per centimetro quadrato, in funzione del numero di capelli bianchi per pollice quadrato "
+"di cuoio capelluto: 50 punti scendono da circa 1,05, vicino a 250 capelli, fino a circa 0,75, "
+"vicino a 800 capelli, con più dispersione che nel grafico a sinistra."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The left-hand plot shows measurements from a distillation column: the vapour pressure of the "
+"product falls as a temperature in the column rises, because of a real physical mechanism. (The "
+"data set does not state the unit of the vapour pressure; we take it to be kPa.) The right-hand "
+"plot shows (simulated) data of the number of white hairs on a person's scalp against their bone "
+"mineral density. The negative correlation is just as clear, yet neither variable causes the other:"
+" both change with a third variable that is not on the plot, the person's age. Such a hidden third "
+"variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter "
+"plot shows the association between two variables; it cannot, on its own, tell you whether that "
+"association is causal. The most reliable way to establish causality is to deliberately change one "
+"variable, in randomized order, and observe the response, which is the subject of the chapter on "
+":ref:`designed experiments <SECTION-design-analysis-experiments>`."
+msgstr ""
+"Il grafico a sinistra mostra misure di una colonna di distillazione: la pressione di vapore del "
+"prodotto diminuisce quando una temperatura nella colonna aumenta, a causa di un meccanismo fisico "
+"reale. (L'insieme di dati non indica l'unità della pressione di vapore; supponiamo che sia kPa.) "
+"Il grafico a destra mostra dati (simulati) del numero di capelli bianchi sul cuoio capelluto di "
+"una persona in funzione della sua densità minerale ossea. La correlazione negativa è altrettanto "
+"chiara, eppure nessuna delle due variabili causa l'altra: entrambe cambiano con una terza "
+"variabile che non è nel grafico, l'età della persona. Una terza variabile non visibile come questa"
+" è detta :index:`variabile nascosta <pair: lurking variable; scatter plot>` (*lurking variable*). "
+"Un grafico a dispersione mostra l'associazione tra due variabili; da solo non può dire se "
+"quell'associazione sia causale. Il modo più affidabile per stabilire la causalità è cambiare "
+"deliberatamente una variabile, in ordine randomizzato, e osservare la risposta, che è l'argomento "
+"del capitolo sugli :ref:`esperimenti pianificati <SECTION-design-analysis-experiments>`."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This source code generates similar, but not identical, figures to those shown here in the text."
+msgstr ""
+"Questo codice sorgente genera figure simili, ma non identiche, a quelle mostrate qui nel testo."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "When you read a scatter plot, look for:"
+msgstr "Quando si legge un grafico a dispersione, cercare:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the direction of the association: whether the points rise or fall together;"
+msgstr "la direzione dell'associazione: se i punti salgono o scendono insieme;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "its shape and strength: a line or a curve, and how closely the points follow it;"
+msgstr "la sua forma e la sua forza: una retta o una curva, e quanto da vicino i punti la seguono;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the spread of the points: whether it stays the same along the horizontal axis;"
+msgstr "la dispersione dei punti: se rimane uguale lungo l'asse orizzontale;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "groups: clusters of points with space between them;"
+msgstr "i gruppi: insiemi di punti con spazio tra l'uno e l'altro;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "points that lie far from a group or from the trend;"
+msgstr "i punti che si trovano lontano da un gruppo o dall'andamento;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"a third variable, when the colour or the size of a marker shows one: whether it changes along the "
+"trend or from one group to the next."
+msgstr ""
+"una terza variabile, quando il colore o la dimensione di un simbolo ne mostra una: se cambia lungo"
+" l'andamento o da un gruppo all'altro."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and"
+" for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>` "
+"for a curve and for a spread that changes."
+msgstr ""
+"I capitoli successivi si basano su queste letture. In un :ref:`grafico degli score "
+"<LVM_interpreting_scores>` si cercano i gruppi e i punti lontani da essi; in un :ref:`grafico dei "
+"residui <LS-investigating-an-existing-linear-model>`, una curva e una dispersione che cambia."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Strive for graphical excellence by doing the following:"
+msgstr "Per puntare all'eccellenza grafica, procedere come segue:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data "
+"have, small or large, so the tick labels are what show the size of the variation (see the "
+":ref:`tips on axes and frames <visualization_axes_and_frames>`)."
+msgstr ""
+"Porre i limiti di ogni asse il più vicino possibile ai dati. Un asse di questo tipo fa sì che la "
+"variazione dei dati, piccola o grande che sia, riempia il grafico, quindi sono le etichette "
+"dell'asse a mostrare l'entità della variazione (si vedano i :ref:`suggerimenti su assi e cornici "
+"<visualization_axes_and_frames>`)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Avoid heavy grid lines."
+msgstr "Evitare linee della griglia spesse."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Use the least amount of ink."
+msgstr "Usare la minor quantità possibile di inchiostro."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Do not distort the axes."
+msgstr "Non distorcere gli assi."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that "
+"relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a "
+"sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, "
+"despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled "
+"the share was 1.7% to 9.3%."
+msgstr ""
+"C'è un timore infondato che gli altri non capiscano un grafico a dispersione 2D. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`__ (*Visual Display of Quantitative Information*, p. 83) mostra che i "
+"grafici relazionali, come quelli a dispersione, costituivano lo 0,5% o meno dei grafici statistici"
+" in un campione (dal 1974 al 1980) di quotidiani statunitensi, tedeschi e britannici, e che in "
+"quattro dei cinque non ce n'era nessuno, nonostante le prove che i ragazzi di 12 anni capiscono "
+"questo tipo di grafico: nei tre quotidiani giapponesi del campione la proporzione andava dall'1,7%"
+" al 9,3%."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"You will see this in industrial settings as well. The next time you go into an industrial control "
+"room (or look carefully at some screens in online videos), try finding any scatter plots. The "
+"audience is not to blame: it is the producers of these charts who assume the audience is incapable"
+" of interpreting them."
+msgstr ""
+"Lo stesso si osserva anche negli ambienti industriali. La prossima volta che si entra in una sala "
+"di controllo industriale (o che si osservano con attenzione alcuni schermi nei video online), si "
+"provi a trovare qualche grafico a dispersione. La colpa non è del pubblico: sono gli autori di "
+"questi grafici a supporre che il pubblico non sia in grado di interpretarli."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Assume that if you can understand the plot, so will your audience, provided the plot tells them "
+"what you already know: the quantity and the unit on each axis, and what each marker stands for "
+"(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`)."
+msgstr ""
+"Si può supporre che, se il grafico è comprensibile per chi lo ha fatto, lo sarà anche per il "
+"pubblico, purché il grafico dica al pubblico ciò che l'autore sa già: la grandezza e l'unità su "
+"ogni asse, e che cosa rappresenta ogni simbolo (si vedano i :ref:`passaggi per leggere un grafico "
+"<visualization_reading_a_plot>`)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Further improvements can be made to your scatter plots. For example, extend the frames only as far"
+" as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where "
+"appropriate:"
+msgstr ""
+"I grafici a dispersione si possono migliorare ancora. Per esempio, estendere le cornici soltanto "
+"fin dove arrivano i dati e aggiungere una :index:`retta di regressione <pair: regression line; "
+"scatter plot>` dove è appropriato:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The same two scatter plots, of vapour pressure against temperature and of bone mineral density "
+"against the number of white hairs, each with three additions: a straight regression line through "
+"the points, axis lines that extend only over the range of the data, and a box plot of each "
+"variable in the margin, above the plot for the horizontal variable and to the right of the plot "
+"for the vertical variable. The box plots of the left plot mark the points at the lowest "
+"temperatures and at the highest pressures as outliers."
+msgstr ""
+"Gli stessi due grafici a dispersione, della pressione di vapore in funzione della temperatura e "
+"della densità minerale ossea in funzione del numero di capelli bianchi, ciascuno con tre aggiunte:"
+" una retta di regressione attraverso i punti, linee degli assi che si estendono soltanto per "
+"l'intervallo dei dati e un diagramma a scatola di ogni variabile nel margine, sopra il grafico per"
+" la variabile orizzontale e a destra del grafico per la variabile verticale. I diagrammi a scatola"
+" del grafico a sinistra segnalano come valori anomali i punti alle temperature più basse e alle "
+"pressioni più alte."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "You can add box plots and histograms to the side of the axes to aid interpretation:"
+msgstr ""
+"Per facilitare l'interpretazione si possono aggiungere diagrammi a scatola (*box plot*) e "
+"istogrammi a lato degli assi:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on"
+" axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 "
+"mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are "
+"drawn along the top and along the right side of the scatter plot."
+msgstr ""
+"Un grafico a dispersione dello spessore nella posizione 2 in funzione dello spessore nella "
+"posizione 1, entrambi in millesimi di pollice su assi da 1450 a 1850, con un punto per ogni "
+"tavola. I punti formano una nuvola densa vicino a 1680 millesimi di pollice su entrambi gli assi, "
+"e la nuvola è inclinata verso l'alto. Un istogramma e un diagramma a scatola di ogni variabile "
+"sono disegnati lungo il lato superiore e lungo il lato destro del grafico a dispersione."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; "
+"scatter plot>`, and add a fourth variable with the use of colour. A reader judges the area of a "
+"marker :ref:`less accurately than its position <visualization_ranking_of_judgements>`, so the two "
+"axes carry the variables that are read most accurately:"
+msgstr ""
+"Aggiungere una terza variabile al grafico regolando la :index:`dimensione dei simboli <single: "
+"marker size; scatter plot>`, e una quarta variabile con l'uso del colore. Un lettore giudica "
+"l'area di un simbolo :ref:`con meno accuratezza della sua posizione "
+"<visualization_ranking_of_judgements>`, quindi i due assi portano le variabili che si leggono con "
+"più accuratezza:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its "
+"children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on"
+" logarithmic axes. The size of a circle shows the population of the country, and its colour shows "
+"the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher "
+"income have fewer children per woman and a higher life expectancy."
+msgstr ""
+"Una schermata del grafico GapMinder World per il 2007. Ogni Paese è un cerchio, collocato in base "
+"ai figli per donna, da 1 a 7, in funzione del reddito per persona, da 200 a 40.000 dollari, "
+"entrambi su assi logaritmici. La dimensione di un cerchio mostra la popolazione del Paese, e il "
+"colore mostra l'aspettativa di vita alla nascita su una scala arcobaleno da 20 a 80 anni. I Paesi "
+"con un reddito più alto hanno meno figli per donna e un'aspettativa di vita più alta."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`_), shows data until 2007 for:"
+msgstr ""
+"Questo esempio, tratto da :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`__), mostra dati fino al 2007 per:"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "income per person (*x*-axis, logarithmic);"
+msgstr "il reddito per persona (asse *x*, logaritmico);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "against fertility, in children per woman (*y*-axis, logarithmic);"
+msgstr "rispetto alla fecondità, in figli per donna (asse *y*, logaritmico);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the size of each data point is proportional to the country's population;"
+msgstr "la dimensione di ogni punto è proporzionale alla popolazione del Paese;"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the marker colour shows life expectancy at birth (years);"
+msgstr "il colore del simbolo mostra l'aspettativa di vita alla nascita (anni);"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"and the GapMinder website allows you to \"play\" the graph over time, effectively adding a fifth "
+"dimension to the 2D plot."
+msgstr ""
+"e il sito web di GapMinder permette di \"riprodurre\" il grafico nel tempo, il che di fatto "
+"aggiunge una quinta dimensione al grafico 2D."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is"
+" as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how"
+" the numbers along it progress."
+msgstr ""
+"Su un asse logaritmico distanze uguali rappresentano rapporti uguali: il passo da 400 a 4000 "
+"dollari è lungo quanto il passo da 4000 a 40.000 dollari. Prima di leggere le posizioni su un "
+"asse, verificare come procedono i numeri lungo di esso."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such "
+"as a virtual-reality display, using the third spatial dimension to show another variable from the "
+"data set."
+msgstr ""
+"Si mostrano quindi 5 dimensioni su una superficie 2D. Una 6ª dimensione si potrebbe aggiungere con"
+" una tecnologia come un visore di realtà virtuale, usando la terza dimensione spaziale per "
+"mostrare un'altra variabile dell'insieme di dati."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Use the hyperlink above to see how countries move towards higher income and lower fertility over "
+"time."
+msgstr ""
+"Usare il collegamento qui sopra per vedere come i Paesi si spostano, nel tempo, verso un reddito "
+"più alto e una fecondità più bassa."

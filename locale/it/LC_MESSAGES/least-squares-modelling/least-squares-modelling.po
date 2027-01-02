@@ -1,0 +1,148 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Least squares modelling in context"
+msgstr "La modellazione ai minimi quadrati nel suo contesto"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section begins a new part: we start considering more than one variable at a time. However, "
+"you will see the tools of confidence intervals and visualization from the previous sections coming"
+" into play so that we can interpret our least squares models both analytically and visually."
+msgstr ""
+"Questa sezione apre una nuova parte: si comincia a considerare più di una variabile alla volta. Si"
+" ritroveranno però gli strumenti delle sezioni precedenti, gli intervalli di confidenza e la "
+"visualizzazione, che permettono di interpretare i modelli ai minimi quadrati sia per via analitica"
+" sia visivamente."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The following sections, on design and analysis of experiments and latent variable models, will "
+"build on the least squares model we learn about here."
+msgstr ""
+"Le sezioni seguenti, sulla pianificazione e l'analisi degli esperimenti e sui modelli a variabili "
+"latenti, si basano sul modello ai minimi quadrati presentato qui."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Usage examples"
+msgstr "Esempi d'uso"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The material in this section is used whenever you need to interpret and quantify the relationship "
+"between two or more variables."
+msgstr ""
+"Il materiale di questa sezione serve ogni volta che occorre interpretare e quantificare la "
+"relazione tra due o più variabili."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Colleague*: How is the yield from our lactic acid batch fermentation related to the purity of the"
+" sucrose substrate?"
+msgstr ""
+"*Collega*: Che relazione c'è tra la resa della nostra fermentazione lattica in lotti e la purezza "
+"del substrato di saccarosio?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: The yield can be predicted from sucrose purity with an error of plus/minus 8%"
+msgstr ""
+"*Risposta*: La resa si può prevedere dalla purezza del saccarosio con un errore di più o meno l'8%"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*Colleague*: And how about the relationship between yield and glucose purity?"
+msgstr "*Collega*: E la relazione tra la resa e la purezza del glucosio?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: Over the range of our historical data, there is no discernible relationship."
+msgstr "*Risposta*: Nell'intervallo dei nostri dati storici non c'è alcuna relazione riconoscibile."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 1*: The theoretical equation for the melt index is non-linearly related to the viscosity"
+msgstr ""
+"*Ingegnere 1*: L'equazione teorica dell'indice di fluidità ha una relazione non lineare con la "
+"viscosità"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 2*: The linear model does not show any evidence of that, but the model's prediction "
+"ability does improve slightly when we use a non-linear transformation in the least squares model."
+msgstr ""
+"*Ingegnere 2*: Il modello lineare non ne mostra alcuna evidenza, ma la capacità di previsione del "
+"modello migliora leggermente quando si usa una trasformazione non lineare nel modello ai minimi "
+"quadrati."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*HR manager*: We use a least squares regression model to graduate personnel through our pay "
+"grades. The model is a function of education level and  number of years of experience. What do the"
+" model coefficients mean?"
+msgstr ""
+"*Responsabile delle risorse umane*: Usiamo un modello di regressione ai minimi quadrati per far "
+"avanzare il personale nelle nostre fasce retributive. Il modello è funzione del livello di "
+"istruzione e del numero di anni di esperienza. Che cosa significano i coefficienti del modello?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "What you will be able to do after this section"
+msgstr "Che cosa si saprà fare dopo questa sezione"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Map of the least squares section"
+msgstr "Mappa della sezione sui minimi quadrati"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "References and readings"
+msgstr "Riferimenti e letture"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section is only a simple review of the least squares model. More details may be found in "
+"these references."
+msgstr ""
+"Questa sezione è soltanto un semplice ripasso del modello ai minimi quadrati. Maggiori dettagli si"
+" trovano in questi riferimenti."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3rd "
+"edition, Sage, 2016."
+msgstr ""
+"**Consigliato**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3ª "
+"edizione, Sage, 2016."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, 3rd edition, Wiley, "
+"1998."
+msgstr ""
+"**Consigliato**: N.R. Draper e H. Smith, *Applied Regression Analysis*, 3ª edizione, Wiley, 1998."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd "
+"edition), Wiley, 2005."
+msgstr ""
+"Box, Hunter e Hunter, *Statistics for Experimenters*, parti scelte del Capitolo 10 (2ª edizione), "
+"Wiley, 2005."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, "
+"Pearson, 2010."
+msgstr ""
+"Hogg e Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3ª edizione, Pearson,"
+" 2010."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, "
+"2018."
+msgstr ""
+"Montgomery e Runger, *Applied Statistics and Probability for Engineers*, 7ª edizione, Wiley, 2018."

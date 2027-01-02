@@ -586,7 +586,7 @@ msgid ""
 "494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
 "place of the ramps."
 msgstr ""
-"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"E\\. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
 "494-498, 1965。该论文提出了合意性方法，使用的是指数函数而不是斜坡。"
 
 #: design-analysis-experiments/multi-response-optimization.rst

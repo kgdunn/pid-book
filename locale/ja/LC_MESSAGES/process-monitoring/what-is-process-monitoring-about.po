@@ -1,0 +1,330 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What is process monitoring about?"
+msgstr "プロセス監視とは何か"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Most industries have now realized that product quality is not an option. There was historical "
+"thinking that quality is the equivalent of \"gold-plating\" your product, but that has mostly "
+"fallen away. Product quality is not always a cost-benefit trade-off: it is beneficial to you in "
+"the long-term to improve your :index:`product quality`, and for your customers as well."
+msgstr ""
+"現在では、ほとんどの産業が、製品の品質はあってもなくてもよいものではないと認識しています。かつては、品質を高めることは製品を必要以上に作り込むことだ、という考え方がありましたが、それはほぼなくなりました。製品の品質は、必ずしも費用と便益のトレードオフではありません。\\"
+" :index:`製品の品質 <product quality>`\\ を改善することは、長期的に見て、あなたにとっても顧客にとっても有益です。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As we spoke about in the :ref:`univariate review section <SECTION-univariate-review>`, good "
+"quality products (low variability) actually boost your profits by lowering costs in the long term."
+" You have lower costs when you *do not* have to scrap off-specification product, or have to rework"
+" bad product. You have increased long-term sales with more loyal customers and improved brand "
+"reputation as a reliable and consistent supplier."
+msgstr ""
+":ref:`単変量データ解析の章 <SECTION-univariate-review>`\\ "
+"で述べたように、品質の良い（ばらつきの小さい）製品は、長期的にはコストを下げ、利益を増やします。規格外の製品を廃棄したり、不良品を手直ししたりする必要が\\ **なければ**\\ "
+"、コストは下がります。また、顧客のロイヤルティが高まり、信頼できる安定した供給業者としてブランドの評判も高まるので、長期的な売上が増えます。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"An example that most people in North America can relate to is the rise in Asian car manufacturers'"
+" market share, at the expense of American manufacturers' market share. The market has the "
+"perception that Asian cars are more reliable than American cars and resale values reflect that. "
+"That is an illustration of how lack of variability in your product can benefit you."
+msgstr ""
+"北米の多くの人に身近な例は、アジアの自動車メーカーの市場シェアが伸び、その分、アメリカのメーカーの市場シェアが減ったことです。市場では、アジアの車はアメリカの車より信頼性が高いと受け止められていて、中古車の価格にもそれが表れています。これは、製品のばらつきが小さいことがどのように利益をもたらすかを示す例です。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In order to achieve this high level of final product quality, our systems should be producing low "
+"variability product at every step of the manufacturing process. Rather than wait till the end of "
+"the process to *discover* poor quality product, we should be monitoring, in real-time, the "
+"purchased raw materials and also the intermediate steps in our process. When we discover unusual "
+"variability the lofty aim is to make (permanent) process adjustments to avoid that variability "
+"from ever occurring again."
+msgstr ""
+"最終製品でこのような高い品質を達成するには、製造プロセスのすべての段階で、ばらつきの小さい製品を作るシステムが必要です。プロセスの終わりまで待ってから質の悪い製品を\\ **発見する**\\ "
+"のではなく、購入した原材料と、プロセスの中間の段階とを、リアルタイムで監視すべきです。異常なばらつきを見つけたときの高い目標は、プロセスに（恒久的な）調整を加えて、そのばらつきが二度と起こらないようにすることです。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Notice here that process monitoring is not intended to be automatic feedback control. It has the "
+"same principles of quantifying unusual operation (errors) and reacting to them in some way, but "
+"the intention with *process monitoring* is:"
+msgstr ""
+"ここで、プロセス監視は自動的なフィードバック制御を意図したものではないことに注意してください。異常な運転（誤差）を数量化し、それに何らかの形で対応するという原理は同じですが、\\ "
+"**プロセス監視**\\ の意図は次のとおりです。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"that any process adjustments are **infrequent** [not frequently on a set cycle, as feedback "
+"control does],"
+msgstr "プロセスの調整は\\ **たまにしか行わない**\\ ［フィードバック制御のように、決まった周期で頻繁に行うのではない］。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "these adjustments are made **manually** [not automatically with actuators],"
+msgstr "調整は\\ **手動で**\\ 行う［アクチュエーターで自動的に行うのではない］。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"and take place due to **special causes** [not due to regularly occurring process disturbances]."
+msgstr "調整は\\ **異常原因**\\ があるときに行う［普段から生じているプロセスの外乱のために行うのではない］。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As seen by the items in square brackets above, automatic :index:`feedback control` is applied "
+"continuously by computer systems and makes short-term, temporary changes to the system to keep it "
+"at the desired target (called the setpoint) in the face of process disturbances. Process "
+"monitoring is very different therefore to feedback control."
+msgstr ""
+"上の角括弧の中の項目から分かるように、自動的な\\ :index:`フィードバック制御 <feedback control>`\\ "
+"は、コンピューターシステムによって連続的に適用されます。プロセスに外乱があっても、システムを望ましい目標値（設定値と呼びます）に保つために、短期的で一時的な変更をシステムに加えます。したがって、プロセス監視はフィードバック制御とは大きく異なります。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that process monitoring is often called :index:`statistical process control` (SPC). This can "
+"lead to unnecessary confusion with process control, i.e. the design and implementation of feedback"
+" control, feed-forward control and other automated control systems. We will not use the term SPC, "
+"rather we will use the term *process monitoring*. The names \"control limits\" and \"control "
+"chart\" are kept where they appear, because they are the established names for these limits and "
+"charts."
+msgstr ""
+"プロセス監視は、\\ :index:`統計的プロセス管理 <statistical process control>`\\ （SPC、\\ *statistical process "
+"control*\\ ）と呼ばれることがよくあります。この呼び方は、プロセス制御（\\ *process control*\\ "
+"）、すなわち、フィードバック制御やフィードフォワード制御などの自動制御システムの設計と実装との、不必要な混同を招くことがあります。本書では SPC という用語は使わず、\\ "
+"**プロセス監視**\\ という用語を使います。「管理限界」と「管理図」という名称は、これらの限界と図の定着した名称なので、出てくるところではそのまま使います。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts"
+msgstr "管理図"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"We use :index:`monitoring charts`, also called :index:`control charts`, to display and detect this"
+" unusual variability. A monitoring chart is a display of one value (variable), against time, or in"
+" sequence order. These time-based plots also show some additional information: usually a target "
+"value, and one or more limits lines are superimposed on the plot. The plots are most useful when "
+"displayed in real-time, or close to real-time. There are various technical ways to express what a "
+"monitoring chart does exactly, but a general definition is that a monitoring chart helps you "
+"detect outliers and other unusual time-based behaviour."
+msgstr ""
+"この異常なばらつきを表示し、検出するために、\\ :index:`管理図 <monitoring charts>`\\ （英語では *monitoring charts*\\ 、または "
+":index:`control charts`\\ "
+"）を使います。管理図とは、一つの値（変数）を、時間に対して、または順序に沿って表示したものです。この時間に基づくプロットには、追加の情報も示されます。普通は、目標値と、一つ以上の限界線を、プロットに重ねて描きます。このプロットは、リアルタイムで、またはリアルタイムに近い形で表示したときに、最も役立ちます。管理図が正確に何をするものかを表す専門的な言い方はいろいろありますが、一般的な定義は、外れ値や、そのほかの時間に伴う異常な振る舞いを検出するのに役立つ図、というものです。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "The key points are that a monitoring chart:"
+msgstr "管理図の要点は次のとおりです。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "is most often a time-series plot, or some sort of sequence plot,"
+msgstr "多くの場合、時系列プロット、または何らかの順序に沿ったプロットである。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "a target value (center line) may be shown,"
+msgstr "目標値（中心線）を示すことがある。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"one or more limit lines are shown, such as the UCL (upper control limit) or LCL (lower control "
+"limit),"
+msgstr "UCL（上方管理限界）や LCL（下方管理限界）などの、一つ以上の限界線を示す。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"they are displayed and updated in real-time, or as close to real-time as possible, so that the "
+"chart appears to move from right to left."
+msgstr "リアルタイムで、またはできるだけリアルタイムに近い形で表示し、更新する。そのため、図は右から左へ動いているように見える。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Here is an example that shows these properties."
+msgstr "これらの性質を示す例を次に示します。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the "
+"time of day, from 06:00 to 22:35, one sample every 5 minutes, with a dotted target line at 10, an "
+"upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Until about 18:30 the "
+"temperature varies around the target, between about 6.5 and 13. After that it rises, and four "
+"points lie above the upper control limit, the first at 21:35."
+msgstr ""
+"Tank temperature, TC241 [degC]（タンクの温度）という表題の管理図。06:00 から 22:35 までの時刻に対して温度を描いてあり、サンプルは 5 "
+"分ごとに一つ。目標値の 10 に点線があり、上方管理限界 UCL は 14.5、下方管理限界 LCL は 5.5。18:30 ごろまでは、温度は目標値の前後、およそ 6.5 と 13 "
+"の間で変動する。その後は上昇し、四つの点が上方管理限界を超える。最初の点は 21:35 に現れる。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "General approach"
+msgstr "一般的な進め方"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts are developed in 2 phases. You will see the terminology of:"
+msgstr "管理図は 2 つのフェーズで作ります。次の用語が使われます。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 1**: building and testing the chart from historical data that you have collected. This "
+"phase is performed off-line, it is very iterative, and you will spend most of your time here. The "
+"primary purpose of this phase is to"
+msgstr ""
+"**フェーズ 1**\\ "
+"：集めた過去のデータから管理図を作り、テストします。このフェーズはオフラインで行い、何度も繰り返すので、ほとんどの時間をここで使うことになります。このフェーズの主な目的は次のとおりです。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "find portions of the data that are from stable operation"
+msgstr "データの中で、安定した運転のものである部分を見つける"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "use these stable portions to calculate suitable control chart limits"
+msgstr "その安定した部分を使って、適切な管理限界を計算する"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "ensure that your chart works as expected based on historical data"
+msgstr "過去のデータに基づいて、管理図が期待どおりに機能することを確かめる"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 2**: We use the monitoring chart on new, fresh data from the process. This phase is "
+"implemented with computer hardware and software for real-time display of the charts. This phase is"
+" skipped if the phase 1 testing is not successful (e.g. too many false alarms). We discuss reasons"
+" for failure in the section on :ref:`judging the chart's performance "
+"<monitoring_judging_performance>`."
+msgstr ""
+"**フェーズ 2**\\ "
+"：プロセスから得られる新しいデータに対して管理図を使います。このフェーズでは、コンピューターのハードウェアとソフトウェアを使って、管理図をリアルタイムで表示します。フェーズ 1 "
+"のテストがうまくいかない場合（例：誤報が多すぎる）は、このフェーズには進みません。うまくいかない理由については、\\ :ref:`管理図の性能の評価 "
+"<monitoring_judging_performance>`\\ の節で説明します。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What should we monitor?"
+msgstr "何を監視すべきか"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Any variable can be monitored. However, the purpose of process monitoring is so that you can "
+"**react early** to bad, or unusual operation. This implies we should monitor variables as soon as "
+"they become available, preferably in real-time. They are more suitable than variables that take a "
+"long time to acquire (e.g. laboratory measurements). We should not have to wait to the end of the "
+"production line to find our process was out of statistical control."
+msgstr ""
+"どの変数でも監視できます。しかし、プロセス監視の目的は、悪い運転や異常な運転に\\ **早く対応**\\ "
+"できるようにすることです。したがって、変数は利用できるようになったらすぐに、できればリアルタイムで監視すべきです。そのような変数は、得るまでに長い時間がかかる変数（例：実験室での測定値）よりも適しています。プロセスが統計的管理状態から外れていたことを、生産ラインの最後まで待ってから知る、ということがあってはなりません。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Data/measurements available at the start of your process, such as raw material data from your "
+"supplier should also be monitored as soon as it is available, e.g. when received by your company, "
+"or even earlier - before the supplier ships it to you."
+msgstr ""
+"プロセスの最初の段階で利用できるデータや測定値、たとえば供給業者からの原材料のデータも、利用できるようになったらすぐに監視すべきです。たとえば、あなたの会社が受け取ったとき、あるいはもっと早く、供給業者が出荷する前です。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Intermediate variables measured from sensors at all points along the production process are (a) "
+"available much more frequently and without delay, (b) are more precise, (c) are usually more "
+"meaningful to the operating staff than final quality variables from the lab, and (d) contain the "
+"\"fingerprint\" of the fault, helping the engineers with diagnosis of what the problem is and "
+"point to which part(s) of the process need adjustment (see `MacGregor (1997) "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_)."
+msgstr ""
+"生産プロセスのあらゆる場所のセンサーで測定される中間の変数は、(a) はるかに高い頻度で、遅れなしに利用でき、(b) より精密であり、(c) "
+"普通、実験室で測った最終的な品質変数よりも、運転に当たる人たちにとって意味が分かりやすく、(d) "
+"異常の「指紋」を含んでいるので、問題が何であるかを技術者が診断する助けになり、プロセスのどの部分に調整が必要かを示します（\\ `MacGregor (1997) "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`__ を参照）。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that we do not have to monitor variables that are measured only from on-line sensors. The "
+"variable could be a calculation made from the on-line measurements."
+msgstr "監視するのは、オンラインのセンサーで測定される変数だけである必要はありません。オンラインの測定値から計算した変数でもかまいません。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For example, an energy balance could be calculated from various thermocouples on the process and "
+"the degree of mismatch in the energy balance could be critical to quality. For example, the "
+"mismatch could indicate an unexpected source of heat into or out of the process - so monitor that "
+"mismatch, rather than the raw temperature data. Similarly, a mass balance can be monitored in "
+"real-time, such as a total mass balance, or a carbon (or other elemental) balance. This is common "
+"in the mining industry and bio-processing industries."
+msgstr ""
+"たとえば、プロセスに取り付けたいくつかの熱電対からエネルギー収支を計算できます。そして、エネルギー収支の不一致の度合いが、品質にとって非常に重要な場合があります。たとえば、不一致は、プロセスへの、またはプロセスからの、予期しない熱の出入りを示しているかもしれません。その場合は、生の温度データではなく、その不一致を監視します。同様に、全体の物質収支や、炭素（またはほかの元素）の収支などの物質収支も、リアルタイムで監視できます。これは、鉱業やバイオプロセス産業では一般的です。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Discuss one of these unit operations with your colleague. Which variables would you monitor?"
+msgstr "次の単位操作の一つについて、同僚と話し合ってください。どの変数を監視しますか。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Waste water treatment process"
+msgstr "排水処理プロセス"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Tablet/pharmaceutical manufacturing"
+msgstr "錠剤・医薬品の製造"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Oil and gas (e.g. a distillation column)"
+msgstr "石油とガス（例：蒸留塔）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Food-processing or bio-engineering (e.g. fermentation) unit"
+msgstr "食品加工または生物工学（例：発酵）の装置"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Mineral processing plant (e.g. a flotation cell)"
+msgstr "選鉱プラント（例：浮選セル）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Plastics processing (e.g. a twin-screw extruder)"
+msgstr "プラスチック加工（例：二軸押出機）"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For a worked case study on a flotation cell -- starting with a univariate Shewhart chart on the "
+"pulp-level tag and progressing to multivariate PCA-based :math:`T^2` and SPE monitoring on the "
+"full set of five process tags -- see :ref:`APPS_multivariate_monitoring`."
+msgstr ""
+"浮選セルについての詳しい事例は、\\ :ref:`APPS_multivariate_monitoring` "
+"を参照してください。この事例では、パルプ液位の変数一つに対する単変量のシューハート管理図から始め、五つのプロセス変数すべてに対する、PCA に基づく多変量の :math:`T^2` と SPE "
+"による監視へと進みます。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "In-control vs out-of-control"
+msgstr "管理状態と管理外れの状態"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Every book on quality control gives a slightly different viewpoint, or uses different terminology "
+"for these terms."
+msgstr "品質管理の本は、どれも、これらの用語について少しずつ異なる見方を示すか、異なる用語を使っています。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In this book we will take \"in-control\" to mean that the behaviour of the process is stable over "
+"time. Note though, that in-control *does not* mean the variable of interest meets the "
+"specifications required by the customer, or set by the plant personnel. All that \"in control\" "
+"means is that there are no **special causes** in the data, i.e. the process is stable. A "
+":index:`special cause`, or an :index:`assignable cause` is an event that occurs to move the "
+"process, or destabilize it. Process monitoring charts aim to detect such events. The opposite of "
+"\"special cause\" operation is :index:`common cause` operation, or stable process operation."
+msgstr ""
+"本書では、「管理状態」とは、プロセスの振る舞いが時間を通じて安定していることを意味します。ただし、管理状態にあることは、対象の変数が、顧客が求める規格や、工場の担当者が定めた規格を満たすことを意味する\\"
+" **わけではありません**\\ 。「管理状態」が意味するのは、データに\\ **異常原因**\\ がないこと、すなわちプロセスが安定していることだけです。\\ :index:`異常原因 "
+"<special cause>`\\ 、または\\ :index:`突き止められる原因 <assignable cause>`\\ "
+"とは、プロセスを動かしたり、不安定にしたりする出来事のことです。プロセスの管理図は、このような出来事を検出することを目的としています。「異常原因」のある運転の反対が、\\ :index:`偶然原因"
+" <common cause>`\\ だけによる運転、すなわち安定したプロセスの運転です。"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Our objective: quickly detect abnormal variation, and fix it by finding the root cause. In this "
+"section we look at the \"detection\" problem. Diagnosis and process adjustment are two separate "
+"steps that follow detection."
+msgstr "目的は、異常な変動をすばやく検出し、根本原因を見つけて解決することです。この節では「検出」の問題を扱います。診断とプロセスの調整は、検出の後に続く二つの別々の段階です。"

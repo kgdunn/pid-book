@@ -1,0 +1,70 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "Other types of monitoring charts"
+msgstr "Autres types de cartes de contrôle"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "You may encounter other charts in practice:"
+msgstr "Dans la pratique, vous pouvez rencontrer d'autres cartes :"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *S chart* is for monitoring the subgroup's standard deviation. Take the group of :math:`n` "
+"samples and show their standard deviation on a Shewhart-type chart. The limits for the chart are "
+"calculated using similar correction factors as were used in the derivation for the "
+":math:`\\overline{x}` Shewhart chart. This chart has a LCL :math:`\\geq 0`."
+msgstr ""
+"La *carte S* sert à surveiller l'écart type du sous-groupe. Prenez le groupe de :math:`n` "
+"échantillons et représentez leur écart type sur une carte de type Shewhart. Les limites de la "
+"carte se calculent avec des facteurs de correction semblables à ceux utilisés pour établir la "
+"carte de Shewhart de :math:`\\overline{x}`. La LCL de cette carte est :math:`\\geq 0`."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *R chart* was a precursor for the *S chart*, where the *R* stands for range, the subgroup's "
+"maximum minus minimum. It was used when charting was done manually, as standard deviations were "
+"tedious to calculate by hand."
+msgstr ""
+"La *carte R* a précédé la *carte S*\\  ; le *R* vient du mot anglais *range* (étendue), le maximum"
+" du sous-groupe moins son minimum. On l'utilisait à l'époque où les cartes étaient tracées à la "
+"main, car les écarts types étaient fastidieux à calculer manuellement."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *np chart* and *p chart* are used when monitoring the proportion of defective items using a "
+"pass/fail criterion. The *np chart* plots the number of defective items in samples of a constant "
+"size :math:`n`; the *p chart* plots the fraction of defective items, and allows the sample size to"
+" vary. Both charts are derived using the binomial distribution."
+msgstr ""
+"La *carte np* et la *carte p* servent à surveiller la proportion d'articles défectueux selon un "
+"critère conforme/non conforme. La *carte np* représente le nombre d'articles défectueux dans des "
+"échantillons de taille constante :math:`n`\\  ; la *carte p* représente la fraction d'articles "
+"défectueux et permet à la taille de l'échantillon de varier. Les deux cartes sont établies à "
+"partir de la loi binomiale."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *exponentially weighted moving variance* (EWMV) chart is an excellent chart for monitoring for"
+" an increase in product variability. Like the :math:`\\lambda` from an EWMA chart, the EWMV also "
+"has a sliding parameter that can balance current information and historical information to trade-"
+"off sensitivity. More information is available in the paper by J.F. MacGregor, and T.J. Harris, "
+"\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`_\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."
+msgstr ""
+"La carte de la *variance mobile à pondération exponentielle* (EWMV, de l'anglais *exponentially "
+"weighted moving variance*) est une excellente carte pour détecter une augmentation de la "
+"variabilité du produit. Comme le :math:`\\lambda` d'une carte EWMA, l'EWMV possède aussi un "
+"paramètre réglable qui permet d'équilibrer l'information actuelle et l'information historique afin"
+" de régler la sensibilité. Vous trouverez plus d'informations dans l'article de J.F. MacGregor et "
+"T.J. Harris, \"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`__\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."

@@ -1,0 +1,160 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Summary of steps to build and investigate a linear model"
+msgstr "建立和考察线性模型的步骤小结"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the data to assess model structure and degree of correlation between the |x| and |y| "
+"variable."
+msgstr "绘制数据图，以评估模型的结构，以及 |x| 变量与 |y| 变量之间的相关程度。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"The code for these steps uses the distillation data from the :ref:`single-x section "
+"<LS_single_x_sklearn_distillation>`: ``InvTemp3`` as |x| and ``VapourPressure`` as |y|, on the "
+"first 150 rows (``build``)."
+msgstr ""
+"这些步骤的代码使用\\ :ref:`单个 x 变量一节 <LS_single_x_sklearn_distillation>`\\ 中的精馏数据：以 ``InvTemp3`` 作为 |x|\\ "
+"，以 ``VapourPressure`` 作为 |y|\\ ，取前 150 行（\\ ``build``\\ ）。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Fit the model and examine the printed output."
+msgstr "拟合模型，并查看打印出的输出。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Investigate the model's standard error, how does it compare to the range of the |y| variable?"
+msgstr "考察模型的标准误：与 |y| 变量的范围相比，它有多大？"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Calculate confidence intervals for the model parameters and interpret them."
+msgstr "计算模型参数的置信区间，并对其作出解释。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Visualize the model's predictions in the context of the model building data."
+msgstr "把模型的预测值与建模数据画在一起进行可视化。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot a normal probability plot, or a q-q plot, of the residuals. Are they normally distributed?  "
+"If not, investigate if a transformation of the |y| variable might improve them. But also see the "
+"additional plots on checking for non-linearity and consider adding extra explanatory variables."
+msgstr "绘制残差的正态概率图，或 q-q 图。残差是否服从正态分布？如果不是，考察对 |y| 变量进行变换能否改善残差。但也要参看检查非线性的其他图，并考虑加入更多的解释变量。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the |x|-values. We expect to see no particular structure. If you see "
+"trends in the data, it indicates that a transformation of the |x| variable might be appropriate, "
+"or that there are unmodelled phenomena in the |y| variable - we might need an additional |x| "
+"variable."
+msgstr ""
+"绘制残差对 |x| 值的图。我们预期看不到特别的结构。如果在数据中看到趋势，就表明对 |x| 变量进行变换可能是合适的，或者 |y| 变量中存在模型没有描述的现象，这时可能需要再增加一个 |x| "
+"变量。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If"
+" there are patterns in the plot, assess whether the residuals are autocorrelated (use the "
+"``autocorrelation`` function in ``process_improve.univariate`` on ``model.residuals_``). If so, "
+"you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your "
+"model."
+msgstr ""
+"按时间（先后）顺序绘制残差。我们预期在数据中看不到特别的趋势。如果图中有规律可循，就要评估残差是否存在自相关（对 ``model.residuals_`` 使用 "
+"``process_improve.univariate`` 中的 ``autocorrelation`` "
+"函数）。如果存在自相关，您可能需要对数据进行二次抽样，或者采用专门的时间序列分析工具来拟合模型。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the fitted-values. By definition of the least-squares model, the "
+"covariance between the residuals and the fitted values is zero. You can verify that "
+":math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0`. A fan-shape to the residuals indicates the "
+"residual variance is not constant over the range of data: if the fan shape is pronounced, use "
+"weighted least squares or a transformation of the |y| variable to counteract that (see the section"
+" on :ref:`non-constant error variance <LS-non-constant-error-variance>`). It is better to use "
+":ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since "
+"the actual residuals can show non-constant variance even though the errors have constant variance."
+msgstr ""
+"绘制残差对拟合值的图。根据最小二乘模型的定义，残差与拟合值之间的协方差为零。您可以验证 :math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0`\\ "
+"。如果残差呈扇形，就表明残差的方差在数据范围内不恒定：扇形明显时，可使用加权最小二乘，或对 |y| 变量进行变换来加以抵消（参见\\ :ref:`误差方差不恒定 <LS-non-constant-"
+"error-variance>`\\ 一节）。最好使用\\ :ref:`学生化残差 <LS-studentized-residuals>`\\ "
+"，而不是实际残差，因为即使误差的方差恒定，实际残差也可能显示出不恒定的方差。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the predictions of |y| against the actual values of |y|. We expect the data to fall around a "
+"45 degree line."
+msgstr "绘制 |y| 的预测值对 |y| 的实际值的图。我们预期数据落在 45 度线附近。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "A worked example of the workflow in Python"
+msgstr "用 Python 完成整个流程的示例"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"A data analysis project usually follows six steps: define the objective, get the data, explore, "
+"clean, calculate and communicate. The steps above, which are specific to least squares, belong to "
+"the calculation step. We illustrate the six steps, up to the point where a model is fitted, on the"
+" `blender efficiency <https://openmv.net/info/blender-efficiency>`_ data set, which records the "
+"result of designed experiments where four factors were varied to study blending efficiency: "
+"``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, and ``BlendingTime``."
+msgstr ""
+"一个数据分析项目通常遵循六个步骤：定义目标、获取数据、探索、清理、计算和沟通。上面的步骤是最小二乘法特有的，属于计算这一步。我们用\\ `搅拌机效率 "
+"<https://openmv.net/info/blender-efficiency>`__\\ "
+"数据集来说明这六个步骤，直到拟合模型之前为止。该数据集记录了设计实验的结果，实验中改变了四个因子，以研究混合效率：\\ ``ParticleSize``\\ （粒度）、\\ "
+"``MixerDiameter``\\ （搅拌器直径）、\\ ``MixerRotation``\\ （搅拌器转速）和 ``BlendingTime``\\ （混合时间）。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "The six-step workflow on these data:"
+msgstr "在这些数据上的六步流程："
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Define the objective**: understand which factors drive ``BlendingEfficiency``."
+msgstr "**定义目标**\\ ：了解哪些因子决定 ``BlendingEfficiency``\\ （混合效率）。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Get the data**:"
+msgstr "**获取数据**\\ ："
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Explore**: look at a few rows, the column types, and a numeric summary."
+msgstr "**探索**\\ ：查看若干行数据、各列的类型以及数值概括。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Clean**: in this case the data are pre-cleaned, so we move on."
+msgstr "**清理**\\ ：在本例中，数据已经预先清理过，因此直接进入下一步。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Calculate**: a correlation matrix and scatter-plot matrix highlight which factors are most "
+"related to the outcome variable."
+msgstr "**计算**\\ ：相关矩阵和散点图矩阵可以突出显示哪些因子与响应变量的关系最密切。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Filtering and grouping are part of the daily work of anyone working with data, and Pandas makes "
+"both very compact:"
+msgstr "筛选和分组是任何处理数据的人日常工作的一部分，Pandas 使这两种操作都非常简洁："
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Communicate**: create a separate plot per particle size, so each subgroup can be inspected on "
+"its own axes:"
+msgstr "**沟通**\\ ：为每种粒度分别绘制一幅图，这样就可以在各自的坐标轴上查看每个子组："
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Once the patterns are clear, you can fit a least squares model using :ref:`process_improve "
+"<LS_single_x_sklearn_distillation>` or :ref:`statsmodels <LS-class-example>` and continue with the"
+" residual diagnostics outlined in the steps above."
+msgstr ""
+"一旦规律清楚了，就可以用 :ref:`process_improve <LS_single_x_sklearn_distillation>` 或 :ref:`statsmodels <LS-"
+"class-example>` 拟合最小二乘模型，并继续进行上述步骤中列出的残差诊断。"

@@ -1,0 +1,3222 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Exercises"
+msgstr "习题"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Question"
+msgstr "问题"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall that :math:`\\mu = \\mathcal{E}(x) = \\dfrac{1}{N_\\text{pop}}\\sum{x}` and "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\dfrac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`."
+msgstr ""
+"请回想一下，\\ :math:`\\mu = \\mathcal{E}(x) = \\dfrac{1}{N_\\text{pop}}\\sum{x}`\\ ，并且 "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\dfrac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected value thrown of a fair 6-sided die? (Note: plural of die is dice)"
+msgstr "掷一个均匀的 6 面骰子，点数的期望值是多少？（说明：英文中 *die* 是单数，\\ *dice* 是复数，都指骰子）"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected variance of a fair 6-sided die?"
+msgstr "掷一个均匀的 6 面骰子，点数的期望方差是多少？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Solution"
+msgstr "解答"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Often the mean and standard deviation of a uniform distribution are not actual values from the "
+"distribution, however the definitions for them hold:"
+msgstr "均匀分布的平均值和标准差往往不是该分布中实际出现的值，但它们的定义仍然成立："
+
+#: univariate-review/univariate-exercises.rst
+msgid "If you're feeling adventurous, you can simulate random dice rolls and verify your answers:"
+msgstr "如果有兴趣，您可以模拟随机掷骰子，以验证您的答案："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Characterizing a distribution: Compute the mean, median, standard deviation and MAD for the sodium"
+" content of the various soy sauces in a report that compared brands, as described in the article "
+"from the `Globe and Mail <https://www.theglobeandmail.com/incoming/salt-variation-between-brands-"
+"raises-call-for-cuts/article4287171/>`_ on 24 September 2009. Plot a box plot of the data and "
+"report the interquartile range (IQR). Comment on the 3 measures of spread you have calculated: "
+"standard deviation, MAD, and interquartile range."
+msgstr ""
+"描述一个分布的特征：计算各种酱油钠含量的平均值、中位数、标准差和 MAD。数据来自一份比较不同品牌的报告，见 2009 年 9 月 24 日 `Globe and Mail "
+"<https://www.theglobeandmail.com/incoming/salt-variation-between-brands-raises-call-for-"
+"cuts/article4287171/>`__ 的文章。画出数据的箱线图，并报告四分位距（IQR）。对您计算的 3 种散布度量（标准差、MAD 和四分位距）加以评论。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The raw data are given below in units of milligrams of sodium per 15 mL serving::"
+msgstr "原始数据如下，单位为每份 15 mL 中钠的毫克数::"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A box plot of the sodium content, in mg per 15 mL serving. The median is at 890, the box runs from"
+" 700 to 940, and the whiskers reach 460 and 1100."
+msgstr "钠含量的箱线图，单位为每份 15 mL 中的毫克数。中位数为 890，箱体从 700 到 940，须延伸到 460 和 1100。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The values are sodium contents (the script calls the variable ``salt``). Note that the units of "
+"spread are the same as the variable being quantified. The IQR is 240 mg sodium/15 mL serving. The "
+"standard deviation (202 mg sodium/15 mL serving), and MAD (193 mg sodium/15 mL serving), are 2 "
+"other ways to quantify the spread of the data.  Note that the IQR, for normally distributed data, "
+"will only be consistent if you divide the result by 1.349. The ``scale=\"normal\"`` option of "
+"``scipy.stats.iqr`` does this division. Note from the code how the IQR is a *distance* between two"
+" points."
+msgstr ""
+"这些数值是钠含量（程序中的变量名为 ``salt``\\ ，意思是盐）。请注意，散布的单位与所量化的变量的单位相同。IQR 为每份 15 mL 中 240 mg 钠。标准差（每份 15 mL 中 "
+"202 mg 钠）和 MAD（每份 15 mL 中 193 mg 钠）是量化数据散布的另外 2 种方法。请注意，对于服从正态分布的数据，只有把 IQR 的结果除以 "
+"1.349，它才与标准差一致。\\ ``scipy.stats.iqr`` 的选项 ``scale=\"normal\"`` 会进行这一除法。从代码中可以看出，IQR 是两个点之间的\\ "
+"**距离**\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this example the three comparable numbers (178, 193 and 202) are mostly in agreement, because "
+"there are no major outliers. The MAD and IQR are two robust methods of quantifying spread, while "
+"the standard deviation is extremely sensitive to outliers - due to the squaring of residuals about"
+" the mean.  You can verify this by replacing one of the values and recalculating the numbers."
+msgstr ""
+"在这个例子中，三个可以相互比较的数值（178、193 和 202）基本一致，因为没有大的异常值。MAD 和 IQR "
+"是量化散布的两种稳健方法，而标准差对异常值极为敏感，原因是要对各值与平均值之间的残差取平方。您可以替换其中一个值并重新计算，来验证这一点。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Give a reason why Statistics Canada reports the median income when reporting income by geographic "
+"area. Where would you expect the mean to lie, relative to the median?  Use Statistics Canada's "
+"`Table 11-10-0009-01 <https://doi.org/10.25318/1110000901-eng>`_ to look up the median total "
+"income of all families in Hamilton. How does it compare to Toronto?  And all of Canada?"
+msgstr ""
+"加拿大统计局（Statistics Canada）在按地理区域报告收入时，报告的是收入的中位数。请说明这样做的一个理由。您预期平均值相对于中位数位于哪里？使用加拿大统计局的 `Table "
+"11-10-0009-01 <https://doi.org/10.25318/1110000901-eng>`__\\ ，查找 Hamilton 所有家庭总收入的中位数。它与 Toronto "
+"相比如何？与整个加拿大相比又如何？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We described how easily the :ref:`mean is influenced by unusual data points <univariate-median>`. "
+"Take any group of people anywhere in the world, and there will always be a few who earn lots of "
+"money (not everyone can be the CEO, especially of a bank!). Also, since no one earns negative "
+"income, the distribution piles up at the left, with fewer people on the right. This implies that "
+"the mean will lie above the median, since 50% of the histogram area must lie below the median, by "
+"definition. Low income earners are also less likely to file tax returns, so they are "
+"underrepresented in the data."
+msgstr ""
+"我们曾经说明，\\ :ref:`平均值很容易受到不寻常数据点的影响 <univariate-median>`\\ "
+"。在世界上任何地方任取一群人，其中总会有少数人收入很高（不可能每个人都是首席执行官，尤其是银行的首席执行官！）。此外，由于没有人的收入是负数，分布会在左侧堆积，右侧的人较少。这意味着平均值会位于中位数之上，因为按照定义，直方图面积的"
+" 50% 必定位于中位数之下。低收入者提交纳税申报表的可能性也较小，因此他们在数据中的代表性不足。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Even though the median is a more fair way of reporting income, and :index:`robust <single: "
+"robustness; example>` to unusual earners (many low income earners, very few super-rich), I would "
+"prefer if Statistics Canada released a histogram - that would tell a lot more - even just the MAD,"
+" or IQR would be informative. It was surprising that Hamilton showed higher median earnings per "
+"family than Toronto. In 2023 the median total income of all families was $115,460 in Hamilton, "
+"$102,570 in Toronto and $105,370 in all of Canada, and Hamilton's median was the highest of the "
+"three in every year from 2000 to 2023. A higher median says only that the middle family in "
+"Hamilton earned more: a larger fraction of the families in Toronto earn below Hamilton's median. "
+"Without the histograms it is hard to say more."
+msgstr ""
+"尽管用中位数来报告收入更为合理，而且它对收入不寻常的人（许多低收入者、极少数超级富豪）是\\ :index:`稳健的 <single: robustness; example>`\\ "
+"，但我更希望加拿大统计局公布直方图，那样可以说明更多的情况；即使只公布 MAD 或 IQR，也会提供有用的信息。令人意外的是，Hamilton 每个家庭收入的中位数高于 Toronto。2023 "
+"年，所有家庭总收入的中位数在 Hamilton 为 115,460 加元，在 Toronto 为 102,570 加元，在整个加拿大为 105,370 加元；从 2000 年到 2023 "
+"年的每一年，Hamilton 的中位数都是三者中最高的。较高的中位数只说明，在 Hamilton 处于中间位置的家庭收入较高：在 Toronto，收入低于 Hamilton "
+"中位数的家庭所占比例更大。没有直方图，很难再说明更多的情况。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Statistics Canada does not count a single person as a family: a census family is a couple, with or"
+" without children, or a lone parent with children. The same table reports everyone else "
+"separately, as persons not in census families, and their median total income was also higher in "
+"Hamilton than in Toronto ($38,750 against $33,440 in 2023). The median total income *per person* "
+"with income, also in the table, puts the three areas in the same order."
+msgstr ""
+"加拿大统计局不把单身者算作一个家庭：人口普查家庭是指有子女或没有子女的夫妇或伴侣，或者带有子女的单亲。同一张表把所有其他人单独列为不属于人口普查家庭的人，他们的总收入中位数也是 Hamilton "
+"高于 Toronto（2023 年分别为 38,750 加元和 33,440 加元）。表中还有有收入者的\\ **人均**\\ 总收入中位数，按它排列，三个地区的顺序相同。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use the data set on `raw materials <https://openmv.net/info/raw-material-properties>`_."
+msgstr "使用\\ `原材料 <https://openmv.net/info/raw-material-properties>`__\\ 的数据集。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "How many variables in the data set?"
+msgstr "数据集中有多少个变量？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "How many observations?"
+msgstr "有多少个观测？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data are properties of a powder. Plot each variable, one at a time, and locate any outliers."
+msgstr "这些数据是一种粉末的性质。每次绘制一个变量，并找出所有异常值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data set has 36 observations (rows) of 6 variables: three particle sizes and three particle "
+"densities. The seventh column is the label of the sample. One value is missing in each size column"
+" and 10 values are missing in each density column."
+msgstr "该数据集有 36 个观测（行），6 个变量：三个颗粒尺寸和三个颗粒密度。第七列是样本的标签。每个尺寸列中缺失一个值，每个密度列中缺失 10 个值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"See the code below that generates the plots.  Outliers were identified by visual inspection of "
+"these plots. Recall an outlier is an unusual/interesting point, and a function of the surrounding "
+"data. You can use a box plot to locate *preliminary* outliers, but recognize that you are leaving "
+"the computer to determine what is unusual. Automated outlier detection systems work moderately "
+"well, but there is no substitute (yet!) for visual inspection of the data."
+msgstr ""
+"生成这些图的代码见下文。异常值是通过目视检查这些图来识别的。请回想一下，异常值是不寻常的、值得关注的点，并且取决于它周围的数据。您可以用箱线图找出\\ **初步的**\\ "
+"异常值，但要认识到，这是让计算机来决定什么是不寻常的。自动的异常值检测系统效果尚可，但（目前！）还没有什么可以代替对数据的目视检查。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The same few samples are unusual in more than one variable. The code lists the samples beyond the "
+"1.5 IQR fences of a box plot: ``X54272`` in ``size1``, ``size3`` and ``density3``, ``X12558`` in "
+"``size3`` and ``density2``, and ``X24055`` in ``size3``."
+msgstr ""
+"同样的几个样本在不止一个变量中是不寻常的。代码列出了箱线图中超出 1.5 IQR 界限的样本：\\ ``X54272`` 在 ``size1``\\ 、\\ ``size3`` 和 "
+"``density3`` 中，\\ ``X12558`` 在 ``size3`` 和 ``density2`` 中，\\ ``X24055`` 在 ``size3`` 中。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 1 against the index of the sample, from 1 to 36. Most values "
+"lie between 0.50 and 0.78. Two points are marked and labelled with their sample names: X15468 at "
+"0.84 and X54272 at 0.96."
+msgstr ""
+"水平 1 的颗粒尺寸对样本序号（从 1 到 36）的图。大多数值在 0.50 与 0.78 之间。有两个点作了标记，并标有样本名称：X15468 为 0.84，X54272 为 0.96。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 2 against the index of the sample, from 1 to 36. Most values "
+"lie between 2.05 and 2.66. Four points are marked and labelled with their sample names: X12558 at "
+"2.69, X24055 at 2.81, X15468 at 2.85 and X54272 at 2.96."
+msgstr ""
+"水平 2 的颗粒尺寸对样本序号（从 1 到 36）的图。大多数值在 2.05 与 2.66 之间。有四个点作了标记，并标有样本名称：X12558 为 2.69，X24055 为 "
+"2.81，X15468 为 2.85，X54272 为 2.96。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 3 against the index of the sample, from 1 to 36. Most values "
+"lie between 4.2 and 5.6. Five points are marked and labelled with their sample names: X61888 at "
+"5.8, X40503 at 6.0, X24055 and X12558 near 6.4, and X54272 at 7.4."
+msgstr ""
+"水平 3 的颗粒尺寸对样本序号（从 1 到 36）的图。大多数值在 4.2 与 5.6 之间。有五个点作了标记，并标有样本名称：X61888 为 5.8，X40503 为 6.0，X24055 和"
+" X12558 接近 6.4，X54272 为 7.4。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 1 against the index of the sample, from 1 to 36. Most "
+"values lie between 34.2 and 38.8. Four points are marked and labelled with their sample names: "
+"X72736 at 39.6, X56952 at 40.1, X24905 at 41.3 and X12558 at 41.8."
+msgstr ""
+"水平 1 的颗粒密度对样本序号（从 1 到 36）的图。大多数值在 34.2 与 38.8 之间。有四个点作了标记，并标有样本名称：X72736 为 39.6，X56952 为 "
+"40.1，X24905 为 41.3，X12558 为 41.8。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 2 against the index of the sample, from 1 to 36. Most "
+"values lie between 10.5 and 14.9. Four points are marked and labelled with their sample names: "
+"X72736 at 15.5, X56952 at 15.7, X24905 at 16.7 and X12558 at 17.2."
+msgstr ""
+"水平 2 的颗粒密度对样本序号（从 1 到 36）的图。大多数值在 10.5 与 14.9 之间。有四个点作了标记，并标有样本名称：X72736 为 15.5，X56952 为 "
+"15.7，X24905 为 16.7，X12558 为 17.2。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 3 against the index of the sample, from 1 to 36. Most "
+"values lie between 3.86 and 4.02. Two points are marked and labelled with their sample names: "
+"X53925 at 3.78 and X54272 at 4.20."
+msgstr ""
+"水平 3 的颗粒密度对样本序号（从 1 到 36）的图。大多数值在 3.86 与 4.02 之间。有两个点作了标记，并标有样本名称：X53925 为 3.78，X54272 为 4.20。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Write a few notes on the purpose of feedback control, and its effect on variability of process "
+"quality."
+msgstr "简要写出反馈控制的目的，以及它对过程质量变异的影响。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Purpose is to keep the process close to a desired set point (or mean)."
+msgstr "目的是使过程保持在接近所需设定值（或平均值）的位置。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Sometimes used to maintain the process variability within a desired tolerance limit (or standard "
+"deviation)."
+msgstr "有时用来使过程的变异保持在所需的容许限（或标准差）之内。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Lowers the variability of the process outputs (i.e., narrow the distribution) by actually "
+"introducing *greater* variability into the process, to counteract external variation in the "
+"process inputs. For example, variation from the raw materials, or ambient conditions, such as "
+"seasonal temperature are process inputs."
+msgstr ""
+"降低过程输出的变异（即使其分布变窄），方法实际上是在过程中引入\\ **更大的**\\ 变异，以抵消过程输入的外部变异。例如，原材料的变异，或者环境条件（如季节性气温）的变异，都是过程的输入。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because feedback control narrows the distribution of the output, the set point can be moved closer"
+" to a constraint or specification limit without a higher chance of exceeding it. (In the next "
+"section on process monitoring we will learn how to track and quantify this)."
+msgstr "由于反馈控制使输出的分布变窄，可以把设定值移到更接近约束或规格限的位置，而不会增大超出它的可能性。（在接下来关于过程监控的部分中，我们将学习如何跟踪和量化这一点。）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use the section on `Historical data <https://climate.weather.gc.ca/index_e.html>`_ from the "
+"website of Environment and Climate Change Canada and use the ``Customized Search`` option to "
+"obtain data for the ``HAMILTON A`` station from 2000 to 2008. Use the settings as ``Year=2000``, "
+"and ``Data interval=Monthly`` and request the data for 2000, then click ``Next year`` to go to "
+"2001 and so on."
+msgstr ""
+"使用加拿大环境与气候变化部（Environment and Climate Change Canada）网站上的 `Historical data "
+"<https://climate.weather.gc.ca/index_e.html>`__\\ （历史数据）部分，用 ``Customized Search`` 选项获取 ``HAMILTON"
+" A`` 气象站 2000 年至 2008 年的数据。设置 ``Year=2000`` 和 ``Data interval=Monthly``\\ ，请求 2000 年的数据，然后点击 "
+"``Next year`` 转到 2001 年，依此类推。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For each year from 2000 to 2008, get the total snowfall and the average of the ``Mean temp`` over "
+"the whole year (the sums and averages are reported at the bottom of the table)."
+msgstr "对于 2000 年至 2008 年的每一年，获取全年的总降雪量和 ``Mean temp``\\ （平均气温）的平均值（总和与平均值在表格底部给出）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Plot these 2 variables against time"
+msgstr "画出这 2 个变量随时间变化的图"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now retrieve the long-term averages for these data `from a different section of their website "
+"<https://climate.weather.gc.ca/climate_normals/index_e.html>`_ (use the same location, ``HAMILTON "
+"A``, and select the 1971 to 2000 normals). Superimpose the long-term average as a horizontal line "
+"on your previous plot."
+msgstr ""
+"现在\\ `从该网站的另一个部分 <https://climate.weather.gc.ca/climate_normals/index_e.html>`__\\ "
+"获取这些数据的长期平均值（使用同一地点 ``HAMILTON A``\\ ，并选择 1971 年至 2000 年的气候标准值）。把长期平均值作为水平线叠加在前面的图上。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"**Note**: the purpose of this exercise is more for you to become comfortable with web-based data "
+"retrieval, which is common in most companies."
+msgstr "**说明**\\ ：这个练习的目的更多是让您熟悉从网络上获取数据，这在大多数公司中很常见。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Note**: please use any other city for this question if you prefer."
+msgstr "**说明**\\ ：如果您愿意，也可以用任何其他城市来完成这道题。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"These are the data, and the code to plot the results. In most of these nine years the temperature "
+"was higher than the average for the prior 3 decades, 1971 to 2000. The snowfall scatters about its"
+" long-term average, with no visible trend."
+msgstr "以下是数据，以及绘制结果的代码。在这九年中的大多数年份，气温高于之前 3 个十年（1971 年至 2000 年）的平均值。降雪量分布在其长期平均值的两侧，没有明显的趋势。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the snowfall, in cm, in each year from 2000 to 2008, with a horizontal line "
+"at 162 cm, the total annual snowfall averaged over 1971 to 2000. The snowfall varies between 57 "
+"cm, in 2006, and 243 cm, in 2008. It is above the line in six of the nine years and below it in "
+"three."
+msgstr ""
+"2000 年至 2008 年每年降雪量（单位为 cm）的时间序列图，在 162 cm 处有一条水平线，它是 1971 年至 2000 年年总降雪量的平均值。降雪量在 2006 年的 57 cm 与"
+" 2008 年的 243 cm 之间变动。九年中有六年高于这条线，三年低于这条线。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the average annual temperature, in degrees Celsius, in each year from 2000 "
+"to 2008, with a horizontal line at 7.6, the average over 1971 to 2000. The temperature is above "
+"the line in seven of the nine years, and highest, at 9.1, in 2006. It is on the line in 2000 and "
+"below it, at 7.3, in 2003."
+msgstr ""
+"2000 年至 2008 年每年的年平均气温（单位为摄氏度）的时间序列图，在 7.6 处有一条水平线，它是 1971 年至 2000 年的平均值。九年中有七年气温高于这条线，其中 2006 "
+"年最高，为 9.1。2000 年恰好在线上，2003 年低于这条线，为 7.3。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Does the number of visits in the `website traffic <https://openmv.net/info/website-traffic>`_ data"
+" set follow a normal distribution?  If so, what are the parameters for the distribution?  What is "
+"the probability that a day has between 10 and 30 visits to the website?"
+msgstr ""
+"`网站访问量 <https://openmv.net/info/website-traffic>`__\\ 数据集中的访问次数是否服从正态分布？如果是，该分布的参数是什么？某一天的网站访问次数在 "
+"10 与 30 之间的概率是多少？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The above source code was used to generate these plots to answer the question. The data do appear "
+"to follow a normal distribution. This means we can calculate the mean and standard deviation from "
+"the data."
+msgstr "上面的源代码用来生成这些图，以回答这个问题。数据看起来确实服从正态分布。这意味着，我们可以由数据计算平均值和标准差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Mean number of visits = 22 visits"
+msgstr "平均访问次数 = 22 次访问"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Standard deviation of the number of visits = 8.3 visits"
+msgstr "访问次数的标准差 = 8.3 次访问"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Probability that there are between 10 and 30 visits to the site on a given day: 75.3%. The number "
+"of visits is a whole number, and this calculation treats it as a continuous variable."
+msgstr "某一天的网站访问次数在 10 与 30 之间的概率：75.3%。访问次数是整数，而这一计算把它当作连续变量处理。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The mean and standard deviation are estimates, which adds uncertainty to this probability. With "
+"this many observations (214) the added uncertainty is negligible."
+msgstr "平均值和标准差都是估计值，这给该概率增加了不确定性。在观测数这么多（214 个）的情况下，增加的不确定性可以忽略不计。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The ammonia concentration in your wastewater treatment plant is measured every 6 hours. The data "
+"for one year are available from the `dataset website <https://openmv.net/info/ammonia>`_."
+msgstr "您的污水处理厂每 6 小时测量一次氨浓度。一年的数据可以从\\ `数据集网站 <https://openmv.net/info/ammonia>`__\\ 获取。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use a visualization plot to hypothesize from which distribution the data might come. Which "
+"distribution do you think is most likely? Once you've decided on a distribution, use a qq-plot to "
+"test your decision."
+msgstr "用可视化的图来推测数据可能来自哪种分布。您认为哪种分布最有可能？选定一种分布后，用 q-q 图检验您的判断。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Estimate location and spread statistics assuming the data are from a normal distribution. You can "
+"investigate using the ``scipy.stats.norm.fit`` function."
+msgstr "假设数据来自正态分布，估计位置和散布的统计量。可以使用 ``scipy.stats.norm.fit`` 函数进行研究。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What if you were told the measured values are not independent. How does it affect your answer?"
+msgstr "如果您得知这些测量值并不独立，会怎样？这对您的答案有什么影响？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the probability of having an ammonia concentration greater than 40 mg/L when:"
+msgstr "在下列情况下，氨浓度大于 40 mg/L 的概率是多少："
+
+#: univariate-review/univariate-exercises.rst
+msgid "you may use only the data (do not use *any* estimated statistics)"
+msgstr "只能使用数据（不使用\\ **任何**\\ 估计的统计量）"
+
+#: univariate-review/univariate-exercises.rst
+msgid "you use the estimated statistics for the distribution?"
+msgstr "使用该分布的估计统计量？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"**Note**: Answer this entire question using computer software to calculate values from the normal "
+"distribution. But also make sure you can answer the last part of the question by hand, (when given"
+" the mean and variance), and using a table of normal distributions."
+msgstr "**说明**\\ ：回答整道题时，使用计算机软件计算正态分布的值。但也要确保您能够在给定平均值和方差时，使用正态分布表手工回答本题的最后一部分。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When plotting a histogram, it seems that an appropriate distribution might be the normal "
+"distribution. A qq-plot shows it is mostly normal, apart from the right hand side tail (upper "
+"tail), where the points fall below the line: the largest values are smaller than would be found on"
+" the normal distribution."
+msgstr "画出直方图后，看来合适的分布可能是正态分布。q-q 图显示，数据大体上服从正态分布，只有右侧尾部（上尾）除外，那里的点位于直线下方：最大的那些值比正态分布中应有的值小。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the data are normal, we can calculate the distribution's parameters as "
+":math:`\\overline{x} = \\hat{\\mu} = 36.1` and :math:`s= \\hat{\\sigma} = 8.52`."
+msgstr ""
+"假设数据服从正态分布，可以计算出该分布的参数为 :math:`\\overline{x} = \\hat{\\mu} = 36.1` 和 :math:`s= \\hat{\\sigma} = "
+"8.52`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The estimates of the distribution's parameters (the mean and standard deviation), and the "
+"probability in part 4, do not need independence. One way to see this: if I randomly reorder the "
+"data, I will still get the same value for the mean and standard deviation. The uncertainty of "
+"those estimates does need independence: a confidence interval for the mean would be too narrow for"
+" these autocorrelated data."
+msgstr ""
+"分布参数（平均值和标准差）的估计值，以及第 4 "
+"部分中的概率，并不需要独立性。可以这样来理解：如果把数据随机重新排序，得到的平均值和标准差仍然相同。但这些估计值的不确定性则需要独立性：对于这些自相关的数据，平均值的置信区间会过窄。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The probability of having an ammonia concentration greater than 40 mg/L:"
+msgstr "氨浓度大于 40 mg/L 的概率："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When counting the fraction of the samples greater than 40 mg/L (i.e. we only use the data "
+"themselves): **34.4%** (see code)"
+msgstr "计算大于 40 mg/L 的样本所占的比例（即只使用数据本身）：\\ **34.4%**\\ （见代码）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When using the estimated values of the mean and standard deviation from the normal distribution, "
+"we can calculate a :math:`z`-value, then find the area under the normal distribution corresponding"
+" to this :math:`z`: **32.3%** (see code)"
+msgstr "使用正态分布的平均值和标准差的估计值时，可以计算一个 :math:`z` 值，然后求出正态分布下与这个 :math:`z` 对应的面积：\\ **32.3%**\\ （见代码）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Note*: The mean and variance used to calculate :math:`z` are estimates, which adds uncertainty to"
+" this probability. With 1440 values that added uncertainty is negligible: the code shows that the "
+":math:`t`-distribution with :math:`n-1 = 1439` degrees of freedom gives the same answer."
+msgstr ""
+"**说明**\\ ：计算 :math:`z` 所用的平均值和方差是估计值，这给该概率增加了不确定性。有 1440 个值时，增加的不确定性可以忽略不计：代码显示，使用自由度为 :math:`n-1 "
+"= 1439` 的 :math:`t` 分布得到的答案相同。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We take a large bale of polymer composite from our production line and using good sampling "
+"techniques, we take 9 samples from the bale and measure the viscosity in the lab for each sample. "
+"These samples are independent estimates of the population (bale) viscosity. We will believe these "
+"samples follow a normal distribution (we could confirm this in practice by running tests and "
+"verifying that samples from any bale are normally distributed). Here are 9 sampled values: ``23, "
+"19, 17, 18, 24, 26, 21, 14, 18``. Calculate, or answer:"
+msgstr ""
+"我们从生产线上取一大包聚合物复合材料，采用良好的抽样方法，从中取 9 "
+"个样本，并在实验室中测量每个样本的黏度。这些样本是总体（整包材料）黏度的独立估计值。我们认为这些样本服从正态分布（在实践中，可以通过测试并验证来自任何一包的样本都服从正态分布来确认这一点）。以下是"
+" 9 个抽样值：\\ ``23, 19, 17, 18, 24, 26, 21, 14, 18``\\ 。请计算或回答："
+
+#: univariate-review/univariate-exercises.rst
+msgid "The sample average"
+msgstr "样本平均值"
+
+#: univariate-review/univariate-exercises.rst
+msgid "An estimate of the standard deviation"
+msgstr "标准差的估计值"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the distribution of the sample average, :math:`\\overline{x}`? What are the parameters of "
+"that distribution?"
+msgstr "样本平均值 :math:`\\overline{x}` 服从什么分布？该分布的参数是什么？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: I use a group of samples and calculate the mean, :math:`\\overline{x}`, "
+"then I take another group of samples and calculate another :math:`\\overline{x}`, and so on. Those"
+" values of :math:`\\overline{x}` are not going to be the same, but they should be similar. In "
+"other words, the :math:`\\overline{x}` also has a distribution. So this question asks what that "
+"distribution is, and what its parameters are."
+msgstr ""
+"**补充信息**\\ ：我用一组样本计算平均值 :math:`\\overline{x}`\\ ，然后取另一组样本，计算另一个 :math:`\\overline{x}`\\ ，依此类推。这些 "
+":math:`\\overline{x}` 的值不会相同，但应当相近。换句话说，\\ :math:`\\overline{x}` 也有一个分布。因此，本题问的是这个分布是什么，以及它的参数是什么。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Construct an interval, symbolically, from a procedure that contains the population mean of the "
+"viscosity in 95% of repeated samples."
+msgstr "用符号形式构造一个区间，所用的方法应使区间在 95% 的重复抽样中包含黏度的总体平均值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: To answer this part, you should move everything to :math:`z`-coordinates"
+" first. Then you need to find the points :math:`-c` and :math:`+c` in the following diagram that "
+"mark the boundary for a 95% of the total area under the distribution. This region gives the "
+"interval for the population mean of the viscosity, :math:`\\mu`. Write your answer in form: "
+":math:`\\text{LB} < \\mu < \\text{UB}`."
+msgstr ""
+"**补充信息**\\ ：要回答这一部分，应当先把所有内容转换到 :math:`z` 坐标。然后需要在下图中找出点 :math:`-c` 和 :math:`+c`\\ ，它们标出分布下总面积的 "
+"95% 的边界。这个区域给出黏度总体平均值 :math:`\\mu` 的区间。请把答案写成 :math:`\\text{LB} < \\mu < \\text{UB}` 的形式。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The bell-shaped curve of a distribution, p(z) against z, with a peak of 0.40 at its centre. Two "
+"vertical lines stand at equal distances on either side of the centre, marked -c and +c on the "
+"axis, and the area under the curve between the two lines is shaded."
+msgstr "一个分布的钟形曲线，即 p(z) 对 z 的图，中心处的峰值为 0.40。中心两侧等距离处各有一条竖直线，在坐标轴上标为 -c 和 +c，曲线下两条线之间的面积涂有阴影。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now assume that for some hypothetical reason we know the standard deviation of the bale's "
+"viscosity is :math:`\\sigma=3.5` units, calculate the population mean's interval numerically."
+msgstr "现在假设由于某种原因，我们知道这包材料黏度的标准差为 :math:`\\sigma=3.5` 个单位，请用数值计算总体平均值的区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: In this part you are just finding the values of :math:`\\text{LB}` and "
+":math:`\\text{UB}`"
+msgstr "**补充信息**\\ ：在这一部分中，您只需求出 :math:`\\text{LB}` 和 :math:`\\text{UB}` 的值"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Sample average = 20"
+msgstr "样本平均值 = 20"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Sample standard deviation = 3.81"
+msgstr "样本标准差 = 3.81"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because the samples are independent and normally distributed, the mean, :math:`\\overline{x} \\sim"
+" \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`. For samples from other distributions this holds "
+"approximately, by the central limit theorem."
+msgstr ""
+"由于样本是独立的并且服从正态分布，平均值 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`\\ "
+"。对于来自其他分布的样本，根据中心极限定理，这一点近似成立。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The z-value for :math:`\\overline{x}` can be constructed as :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}`. The 95% confidence interval for :math:`\\mu` is given below, where "
+":math:`c_n` is found from the normal distribution: ``scipy.stats.norm.ppf(0.975) = 1.959964``, "
+"approximately 1.96."
+msgstr ""
+":math:`\\overline{x}` 的 z 值可以构造为 :math:`z = \\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}`\\ "
+"。\\ :math:`\\mu` 的 95% 置信区间如下，其中 :math:`c_n` 由正态分布求得：\\ ``scipy.stats.norm.ppf(0.975) = "
+"1.959964``\\ ，约为 1.96。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The 95% confidence interval for :math:`\\mu` is from 17.7 to 22.3."
+msgstr ":math:`\\mu` 的 95% 置信区间为 17.7 到 22.3。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are responsible for the quality of maple syrup produced at your plant. Historical data show "
+"that the standard deviation of the syrup viscosity is 40 cP. How many lab samples of syrup must "
+"you measure so that an estimate of the syrup's long-term average viscosity is inside a **range** "
+"of 60 cP, 95% of the time? This question is like the previous one: except this time you are given "
+"the range of the interval :math:`\\text{UB}\\,-\\,\\text{LB}`, and you need to find :math:`n`."
+msgstr ""
+"您负责工厂所生产的枫糖浆的质量。历史数据显示，糖浆黏度的标准差为 40 cP。要使糖浆长期平均黏度的估计值在 95% 的情况下位于 60 cP 的\\ **范围**\\ "
+"之内，必须测量多少个糖浆的实验室样本？这道题与前一道题类似，只是这次给出的是区间的范围 :math:`\\text{UB}\\,-\\,\\text{LB}`\\ ，需要求的是 "
+":math:`n`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "We can write the range symbolically as:"
+msgstr "可以把范围用符号表示为："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Subtracting and setting equal to 60 cP:"
+msgstr "相减并令其等于 60 cP："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your manager is asking for the average viscosity of a product that you produce in a batch process."
+" Recorded below are the 12 most recent values, taken from consecutive batches. State any "
+"assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
+"interval for the mean. Interpret that confidence interval for your manager, who is not sure what a"
+" confidence interval is."
+msgstr ""
+"您的经理想知道您用批次过程生产的一种产品的平均黏度。下面记录的是最近 12 个值，取自连续的批次。请说明所作的假设，并清楚地写出估计平均值的 95% "
+"置信区间所需的计算。您的经理不太清楚什么是置信区间，请向他解释这个置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure you can also complete the question by hand, using statistical tables."
+msgstr "还要确保您能使用统计表手工完成这道题。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval for a mean requires the assumption that the individual numbers are taken "
+"from a normal distribution, and they are sampled independently (no sample has an effect on the "
+"others). Under these assumptions we can calculate a :math:`z`-value for the sampled mean, "
+":math:`\\overline{x}`, and construct upper and lower bounds reflecting the probability of sampling"
+" that :math:`z`-value."
+msgstr ""
+"平均值的置信区间要求假设：各个数值取自正态分布，并且是独立抽取的（没有哪个样本对其他样本有影响）。在这些假设下，可以为样本平均值 :math:`\\overline{x}` 计算一个 "
+":math:`z` 值，并构造上界和下界，以反映抽到该 :math:`z` 值的概率。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Since we don't know the value of :math:`\\sigma`, we use the sampled value, :math:`s=1.16`. But "
+"this means our :math:`z`-value is no longer normally distributed, rather it is "
+":math:`t`-distributed. The limits, :math:`\\pm c_t` that contain 95% of the area under the "
+":math:`t`-distribution, with 11 degrees of freedom, are 2.20 (or any close approximation from the "
+"tables provided). From this we get the confidence interval:"
+msgstr ""
+"由于不知道 :math:`\\sigma` 的值，我们使用由样本得到的值 :math:`s=1.16`\\ 。但这意味着 :math:`z` 值不再服从正态分布，而是服从 :math:`t` "
+"分布。自由度为 11 时，包含 :math:`t` 分布下 95% 面积的界限 :math:`\\pm c_t` 为 2.20（或者由所提供的表得到的任何相近的近似值）。由此得到置信区间："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval means that we have 95% confidence that the true average viscosity lies "
+"within these bounds. If we took 100 groups of 12 samples, then the limits calculated from 95 of "
+"those groups are expected to contain the true mean. It is **incorrect** to say that there is 95% "
+"probability the true mean lies within these bounds; the true mean is fixed, there is no "
+"probability associated with it."
+msgstr ""
+"这个置信区间表示，我们以 95% 的置信度认为真实的平均黏度位于这些界限之内。如果取 100 组样本，每组 12 个，那么预期由其中 95 组计算出的界限包含真实平均值。如果说真实平均值有 95%"
+" 的概率位于这些界限之内，那是\\ **不正确的**\\ ；真实平均值是固定的，没有与之相关的概率。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A new wastewater treatment plant is being commissioned and part of the commissioning report "
+"requires a statement of the confidence interval of the `biochemical oxygen demand (BOD) "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`_. How many samples must you send to the"
+" lab to be sure the true BOD is within a range of 2 mg/L, centered about the sample average?  If "
+"there isn't enough information given here, specify your own numbers and assumptions and work with "
+"them to answer the question."
+msgstr ""
+"一座新的污水处理厂正在调试，调试报告的一部分要求给出\\ `生化需氧量（BOD） "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`__\\ 的置信区间。您必须向实验室送多少个样本，才能确信真实的 BOD "
+"位于以样本平均值为中心、宽度为 2 mg/L 的范围内？如果这里给出的信息不够，请自行设定数值和假设，并据此回答问题。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The objective is to calculate :math:`n`, the number of samples. Let :math:`\\overline{x}` be the "
+"average of these :math:`n` samples, and this average will be distributed according to the normal "
+"distribution with mean and standard deviation as shown below, if the samples are taken "
+"independently (which may not be possible in practice!):"
+msgstr ""
+"目标是计算样本个数 :math:`n`\\ 。设 :math:`\\overline{x}` 为这 :math:`n` "
+"个样本的平均值；如果样本是独立抽取的（这在实践中可能做不到！），那么这个平均值服从正态分布，其平均值和标准差如下："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The value of :math:`z` lies between :math:`-c_n` and :math:`+c_n` with 95% probability, which "
+"rearranges to the confidence interval for :math:`\\mu_{\\text{BOD}}`:"
+msgstr ":math:`z` 的值以 95% 的概率位于 :math:`-c_n` 与 :math:`+c_n` 之间，整理后得到 :math:`\\mu_{\\text{BOD}}` 的置信区间："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At this point all we know is that UB - LB = 2 mg/L. These are the rest of the assumptions we have "
+"to make:"
+msgstr "到目前为止，我们只知道 UB - LB = 2 mg/L。其余必须作出的假设如下："
+
+#: univariate-review/univariate-exercises.rst
+msgid "assume a standard deviation of :math:`\\hat{\\sigma}_{\\text{BOD}}` = 4 mg/L"
+msgstr "假设标准差为 :math:`\\hat{\\sigma}_{\\text{BOD}}` = 4 mg/L"
+
+#: univariate-review/univariate-exercises.rst
+msgid "use 95% confidence intervals"
+msgstr "使用 95% 置信区间"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"assume we know the population standard deviation, so we use the normal distribution to calculate "
+":math:`c_n` as ``scipy.stats.norm.ppf(1-0.05/2)``."
+msgstr "假设我们知道总体标准差，因此使用正态分布计算 :math:`c_n`\\ ，即 ``scipy.stats.norm.ppf(1-0.05/2)``\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Solving for :math:`n` at these values gives: :math:`n = "
+"\\left(\\dfrac{2(1.96)(\\hat{\\sigma}_{\\text{BOD}})}{2}\\right)^2 = (1.96 \\times 4)^2 \\sim 62`."
+" This large number of samples makes sense: compare the range (2 mg/L) to the standard deviation of"
+" 4 mg/L: you have to take a large number of samples to get your precision up when you have so much"
+" noise in your signal."
+msgstr ""
+"用这些值求解 :math:`n`\\ ，得到：\\ :math:`n = "
+"\\left(\\dfrac{2(1.96)(\\hat{\\sigma}_{\\text{BOD}})}{2}\\right)^2 = (1.96 \\times 4)^2 \\sim "
+"62`\\ 。需要这么多样本是合理的：把范围（2 mg/L）与标准差 4 mg/L 比较一下，当信号中有这么多噪声时，必须取大量的样本才能提高精确度。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A question like this one was posed at the start of this chapter: `here are the yields from a batch"
+" bioreactor system <https://openmv.net/info/batch-yields>`_  for the last 3 years (300 data "
+"points; we run a new batch about every 3 to 4 days)."
+msgstr ""
+"本章开头提出过一个类似的问题：\\ `这里是一个批次生物反应器系统的收率 <https://openmv.net/info/batch-yields>`__\\ ，包括最近 3 年的数据（300 "
+"个数据点；我们大约每 3 到 4 天进行一个新批次）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What sort of distribution do the yield data have?"
+msgstr "收率数据服从哪种分布？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A recorded yield value was less than 60%, what are the chances of that occurring?  Express your "
+"answer as: *there's a 1 in n chance* of it occurring."
+msgstr "记录到了一个低于 60% 的收率值，出现这种情况的机会有多大？请把答案表示为：出现这种情况的\\ **机会是 n 分之 1**\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Which assumptions do you have to make for the second part of this question?"
+msgstr "对于本题的第二部分，您必须作出哪些假设？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assume the 300 data points represent an entire population. Plot a qq-plot of the data:"
+msgstr "假设这 300 个数据点代表整个总体。画出数据的 q-q 图："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A quantile-quantile plot of the batch yields, in percent, against the quantiles of the normal "
+"distribution, with a straight reference line and a dashed 95% pointwise envelope. The points "
+"follow the line, from a yield of about 62% to about 99%."
+msgstr "批次收率（单位为百分比）对正态分布分位数的分位数-分位数图，图中有一条直的参考线和虚线表示的 95% 逐点包络线。从收率约 62% 到约 99%，各点都沿着参考线分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The data appear to follow a normal distribution, based on the visual test of this qq-plot."
+msgstr "根据对这幅 q-q 图的目视检验，数据看起来服从正态分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We need to find the probability that the yield, :math:`Y`, is less than or equal to 60, stated as "
+":math:`P(Y\\le 60)`. If we assume :math:`Y \\sim \\mathcal{N}(\\mu,\\sigma^{2})` then we first "
+"need to find the :math:`z`-value bound corresponding to 60, and then find the probability of "
+"finding values below, or equal to that bound."
+msgstr ""
+"需要求出收率 :math:`Y` 小于或等于 60 的概率，写为 :math:`P(Y\\le 60)`\\ 。如果假设 :math:`Y \\sim "
+"\\mathcal{N}(\\mu,\\sigma^{2})`\\ ，那么首先要求出与 60 对应的 :math:`z` 值界限，然后求出数值低于或等于该界限的概率。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this data set of 300 numbers there are zero entries below this limit. But using the "
+"distribution's fit, we can calculate the probability as ``scipy.stats.norm.cdf(-3.085)``, which is"
+" :math:`\\approx 0.001`. This is equivalent to saying that there is a *1 in 1000 chance* of "
+"achieving a yield less than 60\\%."
+msgstr ""
+"在这个由 300 个数值组成的数据集中，没有任何值低于这个界限。但利用分布的拟合，可以用 ``scipy.stats.norm.cdf(-3.085)`` 计算出该概率 "
+":math:`\\approx 0.001`\\ 。这相当于说，收率低于 60% 的\\ **机会是 1000 分之 1**\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We only had to assume the data are normally distributed - we did not need the data to be "
+"independent - in order to use the estimated parameters from the distribution to calculate the "
+"probability."
+msgstr "我们只需假设数据服从正态分布（并不需要数据是独立的），就可以用估计的分布参数来计算概率。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One aspect of your job responsibility is to reduce energy consumption on the plant floor. You ask "
+"the electrical supplier for the energy requirements (W.h) for running a particular light fixture "
+"for 24 hours. They won't give you the raw data, only their histogram when they tested randomly "
+"selected bulbs (see the data and code below)."
+msgstr ""
+"您的工作职责之一是降低工厂车间的能耗。您向电气设备供应商询问某种灯具运行 24 "
+"小时所需的能量（W.h）。他们不愿提供原始数据，只提供了对随机选取的灯泡进行测试时得到的直方图（见下面的数据和代码）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A bar plot of the number of bulbs, 50 in total, against the energy required over 24 hours, in W.h,"
+" in eight bins. The counts are 4 at 4025, 19 at 4075, 14 at 4125, 5 at 4175, 4 at 4225, 1 at 4275,"
+" 2 at 4325 and 1 at 4375 W.h."
+msgstr ""
+"灯泡个数（共 50 个）对 24 小时所需能量（单位为 W.h）的条形图，分为八个组。各组的计数为：4025 处 4 个，4075 处 19 个，4125 处 14 个，4175 处 5 "
+"个，4225 处 4 个，4275 处 1 个，4325 处 2 个，4375 W.h 处 1 个。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate an estimate of the mean and standard deviation, even though you don't have the original "
+"data."
+msgstr "虽然没有原始数据，仍请计算平均值和标准差的估计值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the 95% confidence interval for the mean? State and test any assumptions you need to make."
+msgstr "平均值的 95% 置信区间是多少？说明并检验您需要作出的假设。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The mean and standard deviation can be estimated as shown in the code below. The estimates are: "
+"the mean energy usage is **4127 W.hours**, and the standard deviation is **79 W.hours**. This "
+"corresponds very closely to the raw data I used to generate this question (mean of actual data = "
+"4125, sd of actual data = 77.2)."
+msgstr ""
+"可以按下面的代码估计平均值和标准差。估计值为：平均能耗为 **4127 W.hours**\\ （瓦时），标准差为 **79 W.hours**\\ "
+"。这与我生成本题所用的原始数据非常接近（实际数据的平均值 = 4125，实际数据的标准差 = 77.2）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data are not normally distributed: there is a heavy tail to the right hand side. Why does that"
+" matter?  To create the confidence interval we have to use an estimate of the standard deviation, "
+"and then use the :math:`t`-distribution to estimate the confidence interval bounds. The "
+":math:`t`-distribution is exact when the raw data come from a normal distribution and approximate "
+"otherwise. The approximation improves as :math:`n` grows, because the sample mean becomes more "
+"nearly normal, and it is adequate here with :math:`n = 50` and this amount of skew. We also assume"
+" the bulbs were tested independently."
+msgstr ""
+"数据不服从正态分布：右侧有一条重尾。这为什么重要？要构造置信区间，必须使用标准差的估计值，然后用 :math:`t` 分布估计置信区间的界限。当原始数据来自正态分布时，\\ :math:`t` "
+"分布是精确的，否则是近似的。\\ :math:`n` 越大，近似程度越好，因为样本平均值越来越接近正态分布；对于这里的 :math:`n = 50` "
+"和这样的偏斜程度，近似已经足够好。我们还假设各个灯泡是独立测试的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use the :math:`t`-distribution with 2.5% of the area in each tail, with 50 - 1 = 49 degrees of "
+"freedom. ``scipy.stats.t.ppf(0.025, df=49)`` gives :math:`-c_t = -2.009575`. Using our estimates "
+"of :math:`s=79` and :math:`\\overline{x} = 4127`"
+msgstr ""
+"我们使用 :math:`t` 分布，每侧尾部的面积为 2.5%，自由度为 50 - 1 = 49。\\ ``scipy.stats.t.ppf(0.025, df=49)`` 给出 "
+":math:`-c_t = -2.009575`\\ 。使用估计值 :math:`s=79` 和 :math:`\\overline{x} = 4127`"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Look at this answer and compare it to the original histogram; does it make sense to you?"
+msgstr "看看这个答案，并与原来的直方图进行比较；您觉得它合理吗？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval for the population mean takes one of two forms below, depending on whether"
+" we know the variance or not. At the 90% confidence level, for a sample size of 13, compare and "
+"comment on the upper and lower bounds for the two cases. Assume that :math:`s = \\sigma = 3.72`."
+msgstr ""
+"根据是否知道方差，总体平均值的置信区间取下面两种形式之一。在 90% 置信水平下，样本大小为 13 时，比较这两种情况的上界和下界，并加以评论。假设 :math:`s = \\sigma = "
+"3.72`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more "
+"broad)** than the normal distribution. The 90% region spanned by the :math:`t`-distribution with "
+"12 degrees of freedom has upper and lower limits at ``scipy.stats.t.ppf((1-0.9)/2, df=12)``, i.e. "
+"from **-1.782** to **1.782**. The equivalent 90% region spanned by the normal distribution is "
+"``scipy.stats.norm.ppf((1-0.9)/2)``, spanning from **z=-1.64** to **z=1.64**. Everything else in "
+"the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and "
+":math:`c_n`."
+msgstr ""
+"本题的目的是让您自行证明，\\ :math:`t` 分布比正态分布\\ **更宽**\\ 。自由度为 12 的 :math:`t` 分布所覆盖的 90% 区域，其上限和下限由 "
+"``scipy.stats.t.ppf((1-0.9)/2, df=12)`` 给出，即从 **-1.782** 到 **1.782**\\ 。正态分布所覆盖的相应 90% 区域由 "
+"``scipy.stats.norm.ppf((1-0.9)/2)`` 给出，从 **z=-1.64** 到 **z=1.64**\\ 。这 2 个不等式中间的其他一切都相同，因此只需比较 "
+":math:`c_t` 和 :math:`c_n`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A major aim of many engineers is/will be to reduce the carbon footprint of their company's high-"
+"profile products. Next week your boss wants you to evaluate a new raw material that requires 2.6 "
+":math:`\\dfrac{\\text{kg CO}_2}{\\text{kg product}}` less than the current material, but the final"
+" product's brittleness must be the same as achieved with the current raw material. This is a large"
+" reduction in :math:`\\text{CO}_2`, given your current production capacity of 51,700 kg of product"
+" per year. Manpower and physical constraints prevent you from running a randomized test; you don't"
+" have a suitable database of historical data either."
+msgstr ""
+"许多工程师现在或将来的一个主要目标，是减少公司重点产品的碳足迹。下周，您的上司希望您评估一种新的原材料，它比现用的材料少排放 2.6 :math:`\\dfrac{\\text{kg "
+"CO}_2}{\\text{kg product}}`\\ ，但最终产品的脆性必须与使用现用原材料时相同。考虑到您目前每年 51,700 kg 产品的生产能力，这是 "
+":math:`\\text{CO}_2` 的大幅减少。由于人力和实际条件的限制，您无法进行随机化的试验；您也没有合适的历史数据库。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One idea you come up with is to use to your advantage the fact that your production line has three"
+" parallel reactors, TK104, TK105, and TK107. They were installed at the same time, they have the "
+"same geometry, the same instrumentation, *etc*; you have pretty much thought about every factor "
+"that might vary between them, and are confident the 3 reactors are identical. Typical production "
+"schedules split the raw material between the 3 reactors. Data `on the website "
+"<https://openmv.net/info/brittleness-index>`_ contain the brittleness values from the three "
+"reactors for the past few runs on the current raw material."
+msgstr ""
+"您想到的一个办法，是利用生产线上有三个并联反应器（TK104、TK105 和 TK107）这一条件。它们同时安装，几何形状相同，仪表也相同，等等；您几乎考虑了它们之间可能不同的每一个因素，并确信这"
+" 3 个反应器是相同的。通常的生产安排是把原材料分配到这 3 个反应器中。\\ `网站上的数据 <https://openmv.net/info/brittleness-index>`__\\ "
+"包含最近几次使用现用原材料的实验中，三个反应器所得产品的脆性值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Which two reactors would you pick to run your comparative trial on next week?"
+msgstr "您会选择哪两个反应器来进行下周的比较试验？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Repeat your calculations assuming pairing."
+msgstr "假设数据是配对的，重复您的计算。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The purpose of this question is to compare two systems. There are two ways: either compare one "
+"group to another group, or to have paired tests. We could consider this a paired test, because the"
+" material is run in both reactors at the same conditions. In this answer we compare reactor I to "
+"reactor J as groups. Our answer will be to run experiments in the reactors that show the smallest "
+"difference."
+msgstr ""
+"本题的目的是比较两个系统。有两种方法：要么把一组与另一组进行比较，要么进行配对检验。可以把这里看作配对检验，因为材料是在相同的条件下在两个反应器中使用的。在这个答案中，我们把反应器 I 与反应器 "
+"J 作为两组进行比较。我们的答案是，在差异最小的反应器中进行实验。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question also has missing data, which pandas reads as ``NaN``. Most real data sets that you "
+"deal with will have missing data and the questions will expect to deal with them. For example, the"
+" degrees of freedom will be reduced because of the missing data. Use this solution to see how to "
+"write code that deals with missing values."
+msgstr ""
+"本题中还有缺失数据，pandas 把它读作 ``NaN``\\ "
+"。您所处理的大多数实际数据集都有缺失数据，各道题也要求您对其进行处理。例如，由于有缺失数据，自由度会减少。请通过这个解答了解如何编写处理缺失值的代码。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We can start by looking at the data. A box plot is a reasonable way to compare both the location "
+"and spread of the brittleness values from each reactor."
+msgstr "可以从查看数据开始。箱线图是比较各反应器脆性值的位置和散布的一种合理方法。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Three box plots of the brittleness index, one for each reactor. For TK104 the median is about 425,"
+" the box runs from 370 to 480 and the whiskers from 254 to 544, with one outlier near 190 and one "
+"near 700. For TK105 the median is 460, the box runs from 370 to 550 and the whiskers from 223 to "
+"709. For TK107 the median is about 480, the box runs from 425 to 550 and the whiskers from 240 to "
+"733."
+msgstr ""
+"脆性指数的三个箱线图，每个反应器一个。对于 TK104，中位数约为 425，箱体从 370 到 480，须从 254 到 544，有一个异常值接近 190，另一个接近 700。对于 "
+"TK105，中位数为 460，箱体从 370 到 550，须从 223 到 709。对于 TK107，中位数约为 480，箱体从 425 到 550，须从 240 到 733。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The standard way to test for differences between two groups of samples is given by equation "
+":eq:`zvalue-for-difference` - it is derived as coming from the normal distribution with mean of "
+":math:`\\mu_B - \\mu_A` and the standard deviation as shown in the denominator."
+msgstr ""
+"检验两组样本之间差异的标准方法由公式 :eq:`zvalue-for-difference` 给出，它是由平均值为 :math:`\\mu_B - \\mu_A`\\ "
+"、标准差如分母所示的正态分布推导出来的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the two *population* means are identical, the :math:`z`-value is the observed difference "
+"between the two sample means, in units of its standard deviation. A :math:`z`-value around zero is"
+" consistent with that assumption; a :math:`z`-value far from zero, in either direction, is "
+"evidence against it."
+msgstr ""
+"假设两个\\ **总体**\\ 平均值相同，\\ :math:`z` 值就是两个样本平均值之间的观测差异，以其标准差为单位。\\ :math:`z` 值在零附近，与该假设一致；\\ "
+":math:`z` 值在任一方向上远离零，则是否定该假设的证据。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So we can calculate the :math:`z`-value, and the corresponding probability for each pair of "
+"reactor differences using the code below."
+msgstr "因此，可以用下面的代码，对每对反应器之间的差异计算 :math:`z` 值和相应的概率。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But the next problem we face is that we don't know the value of :math:`\\sigma`. We can estimate "
+"it however, by pooling the variances of the two groups. Strictly speaking we should do a check for"
+" comparable variances before pooling them - described :ref:`in a previous section "
+"<univariate_pooled_variance>`."
+msgstr ""
+"但接下来面临的问题是，我们不知道 :math:`\\sigma` 的值。不过，可以通过合并两组的方差来估计它。严格来说，在合并之前应当检查两个方差是否相近，其方法见\\ :ref:`前面的一节 "
+"<univariate_pooled_variance>`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When we use the pooled variance now, then the assumption that the :math:`z`-value follows the "
+"normal distribution is not correct anymore; it follows the :math:`t`-distribution, with the pooled"
+" number of degrees of freedom. Once we have the :math:`z`-value we can calculate the probability "
+"of a :math:`z`-value at least that far from zero, in either direction: the area in the two tails "
+"of the :math:`t`-distribution. This tail area is the chance of seeing a difference at least as "
+"large as ours if the two reactors really had the same mean."
+msgstr ""
+"现在使用合并方差时，\\ :math:`z` 值服从正态分布这一假设就不再正确；它服从 :math:`t` 分布，自由度为合并后的自由度。有了 :math:`z` 值，就可以计算 "
+":math:`z` 值在任一方向上至少离零这么远的概率，即 :math:`t` 分布两侧尾部的面积。这一尾部面积，就是当两个反应器的平均值确实相同时，看到至少像我们观测到的这样大的差异的机会。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We can also expand the :math:`z` value into a confidence interval at a given confidence level. We "
+"do this in the code at the 95% level (see ``LB`` and ``UB`` terms)."
+msgstr "还可以在给定的置信水平下，把 :math:`z` 值展开为置信区间。在代码中，这是在 95% 的水平下进行的（见 ``LB`` 和 ``UB`` 项）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{105} - \\mu_{104}`: :math:`z` = 1.25; tail area: 22%; CI: :math:`-31.4 \\leq "
+"\\mu_{105} - \\mu_{104} \\leq 134`"
+msgstr ""
+":math:`\\mu_{105} - \\mu_{104}`\\ ：\\ :math:`z` = 1.25；尾部面积：22%；CI：\\ :math:`-31.4 \\leq "
+"\\mu_{105} - \\mu_{104} \\leq 134`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{107} - \\mu_{104}`: :math:`z` = 1.41; tail area: 17%; CI: :math:`-21.4 \\leq "
+"\\mu_{107} - \\mu_{104} \\leq 120`"
+msgstr ""
+":math:`\\mu_{107} - \\mu_{104}`\\ ：\\ :math:`z` = 1.41；尾部面积：17%；CI：\\ :math:`-21.4 \\leq "
+"\\mu_{107} - \\mu_{104} \\leq 120`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{107} - \\mu_{105}`: :math:`z` = -0.0533; tail area: 96%; CI: :math:`-81.8 \\leq "
+"\\mu_{107} - \\mu_{105} \\leq 77.6`"
+msgstr ""
+":math:`\\mu_{107} - \\mu_{105}`\\ ：\\ :math:`z` = -0.0533；尾部面积：96%；CI：\\ :math:`-81.8 \\leq "
+"\\mu_{107} - \\mu_{105} \\leq 77.6`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"All three confidence intervals span zero, so these data do not show a difference between any two "
+"of the reactors at the 95% level. The width of each interval shows how large a difference the data"
+" cannot rule out. **Reactors TK105 and TK107 have the smallest difference between their means.** "
+"Contrast this to using a hypothesis test. A hypothesis test just tells you  \"yes\" or \"no\"; a "
+"confidence interval also shows the size of the difference."
+msgstr ""
+"三个置信区间都包含零，因此在 95% 的水平下，这些数据没有显示出任何两个反应器之间存在差异。每个区间的宽度表明，数据无法排除多大的差异。\\ **反应器 TK105 和 TK107 "
+"的平均值之间的差异最小。**\\ 把这种方法与假设检验作一对比：假设检验只告诉您“是”或“否”，而置信区间还显示差异的大小。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "A full solution to this question reports the :math:`z`-values and their tail areas."
+msgstr "本题的完整解答要报告各 :math:`z` 值及其尾部面积。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Using a paired test**"
+msgstr "**使用配对检验**"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing assumes that each reactor was run with the same material, except that the material was "
+"split into thirds: one third for each reactor. As described in the :ref:`section on paired tests "
+"<univariate_paired_tests>` we rely on calculating the difference in brittleness, then calculating "
+"the :math:`z`-value of the average difference. Contrast this to the unpaired tests, where we "
+"calculated the difference of the averages."
+msgstr ""
+"配对时假设每个反应器使用相同的材料，只是把材料分成了三份，每个反应器一份。如\\ :ref:`关于配对检验的一节 <univariate_paired_tests>`\\ "
+"所述，要先计算脆性的差值，然后计算平均差值的 :math:`z` 值。与此对比，在非配对检验中，我们计算的是平均值之差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The code below shows how the paired differences are evaluated for each of the 3 combinations. As "
+"in the unpaired test, the mean difference between TK105 and TK107 is the closest to zero. However "
+"the paired test shows much more clearly how different tanks TK104 and TK105 are, and especially "
+"TK104 and TK107."
+msgstr ""
+"下面的代码说明如何对 3 种组合中的每一种计算配对差值。与非配对检验一样，TK105 与 TK107 之间的平均差值最接近零。不过，配对检验更清楚地显示出 TK104 与 TK105 之间，尤其是"
+" TK104 与 TK107 之间的差异有多大。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two criteria point to different pairs of reactors. TK105 and TK107 have the smallest average "
+"offset, but their differences vary the most from run to run (:math:`s_w = 87.4`). TK104 and TK107 "
+"differ by a steady amount (:math:`s_w = 21.8`), so a trial on that pair, analysed as a paired "
+"comparison with the usual offset subtracted, would detect a smaller change in brittleness. Which "
+"pair to pick depends on how next week's trial will be analysed."
+msgstr ""
+"这两个标准指向不同的反应器对。TK105 与 TK107 的平均偏移最小，但它们的差值在各次实验之间变化最大（\\ :math:`s_w = 87.4`\\ ）。TK104 与 TK107 "
+"之间的差异很稳定（\\ :math:`s_w = 21.8`\\ "
+"），因此，如果在这一对反应器上进行试验，并减去通常的偏移后按配对比较来分析，就能检测到脆性的更小变化。选择哪一对，取决于如何分析下周的试验。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In the case of TK104 and TK105 the difference might seem surprising - take a look back at the box "
+"plots and how much they overlap.  However a paired test cannot be judged by a box plot, because it"
+" looks at the case-by-case difference, not the overall between group difference. A better plot "
+"with which to confirm the really large :math:`z`-value for the TK104 and TK107 difference is the "
+"plot of the differences."
+msgstr ""
+"TK104 与 TK105 之间的差异可能令人意外：请回头看看箱线图，以及它们重叠的程度。但是，不能根据箱线图来判断配对检验，因为配对检验考察的是逐个情况的差值，而不是两组之间的总体差异。要确认 "
+"TK104 与 TK107 之间差异的 :math:`z` 值确实很大，更好的图是差值图。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The confidence intervals are:"
+msgstr "置信区间为："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Also look at how the reduction in degrees of freedom affects this test, and contrast the results "
+"to those from the unpaired test."
+msgstr "还请注意自由度的减少如何影响这一检验，并把结果与非配对检验的结果进行对比。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use the `website traffic data <https://openmv.net/info/website-traffic>`_ from the dataset "
+"website:"
+msgstr "使用数据集网站上的\\ `网站访问量数据 <https://openmv.net/info/website-traffic>`__\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Write down, symbolically, the z-value for the difference in average visits on a Friday and "
+"Saturday."
+msgstr "用符号写出星期五与星期六平均访问次数之差的 z 值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Estimate a suitable value for the variance and justify your choice."
+msgstr "估计一个合适的方差值，并说明您的选择为什么合理。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the probability of obtaining a z-value of this magnitude or smaller?  Would you say the "
+"difference is significant?"
+msgstr "得到这样大小或更小的 z 值的概率是多少？您认为这一差异是显著的吗？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Pick any other 2 days that you would find interesting to compare and repeat your analysis."
+msgstr "任选另外 2 天您有兴趣比较的日子，重复您的分析。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from 1 June to the end of "
+"December. The visits vary between about 3 and 48 in a day."
+msgstr "从 6 月 1 日到 12 月底，网站每天访问次数的时间序列图。每天的访问次数约在 3 与 48 之间变动。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Let our variable of interest be the difference between the average of the 2 groups: "
+":math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}`. This variable will be "
+"distributed normally (see the :ref:`section on testing for differences <univariate-group-to-group-"
+"differences-no-reference-set>`) according to :math:`\\overline{x}_{\\text{Fri}} - "
+"\\overline{x}_{\\text{Sat}} \\sim \\mathcal{N}\\left(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}, "
+"\\sigma^2_{\\text{diff}}\\right)`. So the z-value for this variable is: :math:`z = "
+"\\dfrac{(\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}) - "
+"(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}) }{\\sigma_{\\text{diff}}}`"
+msgstr ""
+"设我们关心的变量是 2 组平均值之差：\\ :math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}`\\ "
+"。这个变量服从正态分布（见\\ :ref:`检验差异的一节 <univariate-group-to-group-differences-no-reference-set>`\\ ），即 "
+":math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}} \\sim "
+"\\mathcal{N}\\left(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}, \\sigma^2_{\\text{diff}}\\right)`\\ "
+"。因此，这个变量的 z 值为：\\ :math:`z = \\dfrac{(\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}) -"
+" (\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}) }{\\sigma_{\\text{diff}}}`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The variance of the difference, :math:`\\sigma^2_{\\text{diff}} = "
+"\\sigma^2\\left(\\dfrac{1}{n_{\\text{Fri}}} + \\dfrac{1}{n_{\\text{Sat}}} \\right)`, where "
+":math:`\\sigma^2` is the variance of the number of visits to the website on Friday and Saturday. "
+"Since we don't know that value, we can estimate it from pooling the 2 variances of each group. We "
+"should calculate first that these variances are comparable (they are; but you :ref:`should confirm"
+" this yourself <univariate_pooled_variance>`)."
+msgstr ""
+"差值的方差为 :math:`\\sigma^2_{\\text{diff}} = \\sigma^2\\left(\\dfrac{1}{n_{\\text{Fri}}} + "
+"\\dfrac{1}{n_{\\text{Sat}}} \\right)`\\ ，其中 :math:`\\sigma^2` "
+"是星期五和星期六网站访问次数的方差。由于不知道这个值，可以通过合并两组各自的 2 个方差来估计它。应当先计算并确认这两个方差相近（它们是相近的，但\\ :ref:`您应当自行确认这一点 "
+"<univariate_pooled_variance>`\\ ）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The z-value calculated from this pooled variance is:"
+msgstr "由这个合并方差计算出的 z 值为："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But since we used an estimated variance, we cannot say that :math:`z` comes from the normal "
+"distribution anymore. It now follows the :math:`t`-distribution with 58 degrees of freedom (which "
+"is still comparable to the normal distribution - see :ref:`this question <univariate-t-vs-normal-"
+"question>`). The corresponding probability that :math:`z<3.1` is 99.85%, using the "
+":math:`t`-distribution with 58 degrees of freedom. If the two days had the same mean, a "
+":math:`z`-value this large or larger would occur in only 0.15% of cases, so the data are strong "
+"evidence of a real difference between Fridays and Saturdays."
+msgstr ""
+"但是，由于使用了估计的方差，就不能再说 :math:`z` 来自正态分布。它现在服从自由度为 58 的 :math:`t` 分布（它仍然与正态分布相近，见\\ :ref:`这道题 "
+"<univariate-t-vs-normal-question>`\\ ）。使用自由度为 58 的 :math:`t` 分布，相应的 :math:`z<3.1` 的概率为 "
+"99.85%。如果这两天的平均值相同，那么只有在 0.15% 的情况下才会出现这样大或更大的 :math:`z` 值，因此数据提供了有力的证据，表明星期五与星期六之间确实存在差异。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The code below also calculates the z-value for every pair of days, with the ``group_difference`` "
+"function from the solution to the :ref:`brittleness question <univariate-CO2-question>`. Each "
+"printed value is for the day at the top of its column minus the day at the start of its row. The "
+"largest difference is between Saturday and Wednesday, and the smallest difference is between "
+"Monday and Tuesday."
+msgstr ""
+"下面的代码还用\\ :ref:`脆性问题 <univariate-CO2-question>`\\ 解答中的 ``group_difference`` 函数，计算每两天之间的 z "
+"值。打印出的每个值，是该列顶部那一天减去该行开头那一天的结果。差异最大的是星期六与星期三，差异最小的是星期一与星期二。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You plan to run a series of 22 experiments to measure the economic advantage, if any, of switching"
+" to a corn-based raw material, rather than using your current sugar-based material. You can only "
+"run one experiment per day, and there is a high cost to change between raw material dispensing "
+"systems. Describe two important precautions you would implement when running these experiments, so"
+" you can be certain your results will be accurate."
+msgstr ""
+"您计划进行一组共 22 "
+"次实验，以衡量从现用的糖基原材料改为玉米基原材料是否有经济上的优势，以及优势有多大。每天只能进行一次实验，并且更换原材料输送系统的成本很高。请描述进行这些实验时应采取的两项重要预防措施，以便确信结果是准确的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Some important precautions one has to take are:"
+msgstr "必须采取的一些重要预防措施有："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Keep all disturbance factors as constant as possible: e.g. use the same staff for all experiments "
+"(*Corn* and *Sugar*), keep other variables on the process as constant as possible."
+msgstr "使所有干扰因素尽可能保持恒定：例如，所有实验（\\ **玉米**\\ 和\\ **糖**\\ ）都由同样的人员进行，并使过程的其他变量尽可能保持恒定。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomize the **order** of the experiments, despite the cost, to obtain independent experimental "
+"measurements. For example, if you cannot use the same staff for all experiments, then the "
+"experiment order must be randomized. Do not, for example, use group A staff to run the *Corn* "
+"experiments and group B staff to run the *Sugar* experiments."
+msgstr ""
+"尽管有成本，仍要对实验的\\ **顺序**\\ 进行随机化，以得到独立的实验测量值。例如，如果不能由同样的人员进行所有实验，就必须对实验顺序进行随机化。例如，不要让 A 组人员进行\\ "
+"**玉米**\\ 实验，而让 B 组人员进行\\ **糖**\\ 实验。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomization is expensive and inconvenient, but is the insurance we pay to ensure the results are"
+" not confounded by unmeasured disturbances."
+msgstr "随机化既昂贵又不方便，但它是我们支付的保险，用来确保结果不与未测量的干扰相混杂。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use representative lots of corn- and sugar-based materials. You don't want to run all your "
+"experiments on one batch of corn or sugar. What if the batch of corn-based material was unusual in"
+" some way and showed no difference, when really there is a long-term difference? Or the opposite "
+"could have occurred as well."
+msgstr "使用有代表性的玉米基和糖基材料批号。不应当只用一批玉米或一批糖来进行所有实验。如果那批玉米基材料在某方面不寻常，没有显示出差异，而实际上存在长期差异，那会怎样？相反的情况也可能发生。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"There are two analytical techniques for measuring `biochemical oxygen demand (BOD) "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`_. You wish to evaluate the two testing "
+"procedures, so that you can select the test which has lower cost, and fastest turn-around time, "
+"but without a compromise in accuracy. The table contains the results of each test: each of the 11 "
+"samples was split in half, and one half was measured by each method."
+msgstr ""
+"测量\\ `生化需氧量（BOD） <https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`__\\ "
+"有两种分析技术。您希望评价这两种测试方法，以便选择成本较低、得到结果最快但又不降低准确度的测试。下表是每种测试的结果：11 个样本中的每一个都分成两半，每种方法测量其中一半。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Is there a *statistically* significant systematic difference between the results of the two "
+"methods?"
+msgstr "这两种方法的结果之间，是否存在\\ **统计上**\\ 显著的系统差异？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Review the raw data and answer whether the difference matters in practice."
+msgstr "查看原始数据，并回答这一差异在实际中是否重要。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Dilution method"
+msgstr "稀释法"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Manometric method"
+msgstr "测压法"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The temptation is to jump into the code and calculate the :math:`t`-values and averages "
+"differences (:math:`\\overline{x}_D = 16.4`, and :math:`\\overline{x}_M = 22.6`). But start with a"
+" plot of the data, specifically a plot of the differences between the two methods. The immediate "
+"problem you see is that the average difference of 6.3 between the methods is strongly influenced "
+"by a single observation (the second one). In 9 of the 11 samples the dilution method gave the "
+"smaller result."
+msgstr ""
+"人们很容易直接去编写代码，计算 :math:`t` 值和平均值的差异（\\ :math:`\\overline{x}_D = 16.4`\\ ，\\ :math:`\\overline{x}_M "
+"= 22.6`\\ ）。但应当先画出数据的图，具体来说，是两种方法之间差值的图。您马上就会看到的问题是，两种方法之间 6.3 的平均差值受到单个观测（第二个）的强烈影响。在 11 个样本中，有 9"
+" 个样本的稀释法结果较小。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the difference between the two methods, dilution minus manometric, against the sample "
+"number, for 11 samples, with a horizontal line at zero. Ten of the differences lie between -20 and"
+" 0. The difference of sample 2 is 23, and its point is drawn in another colour."
+msgstr "11 个样本的两种方法之差（稀释法减去测压法）对样本序号的图，零处有一条水平线。十个差值在 -20 与 0 之间。样本 2 的差值为 23，它的点用另一种颜色画出。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now let's look at the analytical answer. Each sample was split in half and measured by both "
+"methods, so the two columns are not independent groups, and the :ref:`paired test "
+"<univariate_paired_tests>` applies. It works with the 11 differences, :math:`w_i`: the dilution "
+"result minus the manometric result of sample :math:`i`, as plotted. The differences are assumed to"
+" be independent and normally distributed."
+msgstr ""
+"现在来看分析得到的答案。每个样本都分成两半，并用两种方法测量，因此这两列不是独立的组，应当使用\\ :ref:`配对检验 <univariate_paired_tests>`\\ 。它处理的是 "
+"11 个差值 :math:`w_i`\\ ：样本 :math:`i` 的稀释法结果减去测压法结果，如图所示。假设这些差值是独立的并且服从正态分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With all 11 samples, :math:`\\overline{w} = -6.27` and :math:`s_w = 11.77`, so :math:`z = -1.77`. "
+"If the two methods had the same mean, a :math:`z`-value at least this far from zero would occur in"
+" 10.7% of cases, using the :math:`t`-distribution with 10 degrees of freedom. The 95% confidence "
+"interval is :math:`-14.2 \\leq \\mu_w \\leq 1.6`, where :math:`\\mu_w = \\mu_{\\text{D}} - "
+"\\mu_{\\text{M}}`."
+msgstr ""
+"使用全部 11 个样本时，\\ :math:`\\overline{w} = -6.27`\\ ，\\ :math:`s_w = 11.77`\\ ，因此 :math:`z = -1.77`\\ "
+"。如果两种方法的平均值相同，那么使用自由度为 10 的 :math:`t` 分布时，至少离零这么远的 :math:`z` 值会在 10.7% 的情况下出现。95% 置信区间为 "
+":math:`-14.2 \\leq \\mu_w \\leq 1.6`\\ ，其中 :math:`\\mu_w = \\mu_{\\text{D}} - \\mu_{\\text{M}}`\\ "
+"。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The second sample is the only one where the dilution result is much larger than the manometric "
+"result (26 against 3), which points to a recording or laboratory error that should be "
+"investigated. Omitting the second sample and repeating the analysis gives :math:`\\overline{w} = "
+"-9.20`, :math:`s_w = 7.00` and :math:`z = -4.15`, with the confidence interval :math:`-14.2 \\leq "
+"\\mu_w \\leq -4.2`; this is a result that is much more aligned with the plotted data."
+msgstr ""
+"第二个样本是唯一一个稀释法结果远大于测压法结果的样本（26 对 3），这说明可能存在记录错误或实验室错误，应当进行调查。省略第二个样本并重复分析，得到 :math:`\\overline{w} ="
+" -9.20`\\ ，\\ :math:`s_w = 7.00`\\ ，\\ :math:`z = -4.15`\\ ，置信区间为 :math:`-14.2 \\leq \\mu_w \\leq "
+"-4.2`\\ ；这一结果与所画的数据一致得多。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The answers to the two parts of the question:"
+msgstr "本题两个部分的答案："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With all 11 samples the interval includes zero, so the data do not show a systematic difference "
+"between the two methods at the 95% level. Without the second sample the interval excludes zero: "
+"the dilution method reads lower than the manometric method."
+msgstr "使用全部 11 个样本时，区间包含零，因此在 95% 的水平下，数据没有显示出两种方法之间存在系统差异。去掉第二个样本后，区间不包含零：稀释法的读数低于测压法。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Without the second sample the dilution method reads lower by about 9 units (between 4 and 14 "
+"units), which is large beside results that range from 8 to 33. A difference of that size matters "
+"in practice."
+msgstr "去掉第二个样本后，稀释法的读数低约 9 个单位（在 4 与 14 个单位之间），而各结果的范围为 8 到 33，相比之下这一差异很大。这样大小的差异在实际中是重要的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You may have discovered/used the ``scipy.stats.ttest_rel(...)`` function, which does a paired "
+"test. If you know what you are doing with this function, you are welcome to use it; however I'm "
+"reluctant to advocate its use at this point, because these exercises are all about understanding "
+"what is going on with confidence intervals and calculating them yourself."
+msgstr ""
+"您可能已经发现或使用了 ``scipy.stats.ttest_rel(...)`` "
+"函数，它可以进行配对检验。如果您清楚这个函数的作用，可以使用它；但我目前不太愿意提倡使用它，因为这些练习的目的，就是理解置信区间的含义并自行计算它们。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Plot the cumulative probability function for the normal distribution and the "
+":math:`t`-distribution on the same plot."
+msgstr "在同一幅图中画出正态分布和 :math:`t` 分布的累积概率函数。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use 6 degrees of freedom for :math:`t`-distribution."
+msgstr ":math:`t` 分布使用 6 个自由度。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Repeat the plot for a larger number of degrees of freedom."
+msgstr "用较大的自由度重复绘图。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "At which point is the :math:`t`-distribution indistinguishable from the normal distribution?"
+msgstr "从哪一点开始，\\ :math:`t` 分布与正态分布无法区分？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the practical implication of this result?"
+msgstr "这一结果有什么实际意义？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Two panels of the cumulative probability against z, from -5 to 5, each with the normal "
+"distribution as dots and a t-distribution as a line. In the left panel, with 6 degrees of freedom,"
+" the line lies above the dots in the lower tail and below them in the upper tail. In the right "
+"panel, with 35 degrees of freedom, the line passes through the dots."
+msgstr ""
+"累积概率对 z（从 -5 到 5）的两个子图，每个子图都用圆点表示正态分布，用线表示 t 分布。在左侧子图中，自由度为 6，线在下尾处位于圆点上方，在上尾处位于圆点下方。在右侧子图中，自由度为 "
+"35，线穿过各圆点。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The above source code and figure output show that the :math:`t`-distribution is hard to tell apart"
+" from the normal distribution above about 40 degrees of freedom, where its 95% critical value, "
+":math:`c_t`, is within about 3% of the normal distribution's :math:`c_n = 1.96`. This means that "
+"when we deal with large sample sizes (over about 40 samples), then we can use critical values from"
+" the normal distribution rather than the :math:`t`-distribution. Furthermore, it indicates that "
+"our estimate of the variance is a pretty good estimate of the population variance for largish "
+"sample sizes."
+msgstr ""
+"上面的源代码和图形输出显示，自由度约大于 40 时，\\ :math:`t` 分布与正态分布很难区分，这时它的 95% 临界值 :math:`c_t` 与正态分布的 :math:`c_n = "
+"1.96` 相差约在 3% 以内。这意味着，当样本较大（约超过 40 个样本）时，可以使用正态分布的临界值，而不必使用 :math:`t` "
+"分布的临界值。此外，这还表明，对于较大的样本，方差的估计值是总体方差的相当好的估计。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Explain why tests of differences are insensitive to unit changes. If this were not the case, then "
+"one could show a significant difference for a weight-loss supplement when measuring waist size in "
+"millimetres, yet show no significant difference when measuring in inches!"
+msgstr "解释为什么差异检验不受单位改变的影响。如果不是这样，那么以毫米为单位测量腰围时，可以显示某种减肥补充剂有显著差异，而以英寸为单位测量时却没有显著差异！"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A food production facility fills bags with potato chips. The advertised bag weight is 35.0 grams."
+"  But, the current bagging system is set to fill bags with a mean weight of 37.4 grams, and this "
+"done so that only 1% of bags have a weight of 35.0 grams or less."
+msgstr "一家食品生产厂把薯片装入袋中。标示的每袋重量为 35.0 克。但是，目前的装袋系统设定为平均每袋装 37.4 克，这样做是为了使只有 1% 的袋子的重量为 35.0 克或更轻。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Back-calculate the standard deviation of the bag weights, assuming a normal distribution."
+msgstr "假设服从正态分布，反算出袋重的标准差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Out of 1000 customers, how many are lucky enough to get 40.0 grams or more of potato chips in "
+"their bags?"
+msgstr "在 1000 名顾客中，有多少人足够幸运，能得到装有 40.0 克或更多薯片的袋子？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Find the :math:`z`-value below which 1% of the area under the normal distribution lies. From the "
+"tables this is -2.326."
+msgstr "求出正态分布下其左侧面积为 1% 的 :math:`z` 值。由表可查得该值为 -2.326。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Then solve for :math:`\\sigma`:"
+msgstr "然后求解 :math:`\\sigma`\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
+msgstr "重量为 40.0 克或更多的概率，是相应 :math:`z` 值右侧的面积："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The exact answer is ``(1 - scipy.stats.norm.cdf(2.52))*1000 = 5.87``, though using tables you "
+"could use the value corresponding to :math:`z=2.5`, which is 99.38%, which is the area below that "
+"z-value. The area above it is 0.62%, corresponding to 6.2 people. The answer is 5, 6 or 7 people, "
+"depending on the rounding."
+msgstr ""
+"准确的答案是 ``(1 - scipy.stats.norm.cdf(2.52))*1000 = 5.87``\\ ；不过，如果查表，可以使用 :math:`z=2.5` 对应的值 "
+"99.38%，即该 z 值左侧的面积。它右侧的面积为 0.62%，相当于 6.2 人。答案是 5、6 或 7 人，取决于如何舍入。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A food production facility fills bags with potato chips with an advertised bag weight of 50.0 "
+"grams."
+msgstr "一家食品生产厂把薯片装入袋中，标示的每袋重量为 50.0 克。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Suppose regulations require that at most 1.5% of customers may receive a bag containing less than "
+"the advertised weight. At what setting should you put the target fill weight to meet this "
+"requirement exactly? The check-weigher on the bagging system shows the long-term standard "
+"deviation for weight is about 2.8 grams."
+msgstr "假设法规要求，最多只能有 1.5% 的顾客收到重量低于标示重量的袋子。应当把目标装填重量设为多少，才能恰好满足这一要求？装袋系统上的检重秤显示，重量的长期标准差约为 2.8 克。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Out of 100 customers, how many are lucky enough to get 55.0 grams or more of potato chips in their"
+" bags?"
+msgstr "在 100 名顾客中，有多少人足够幸运，能得到装有 55.0 克或更多薯片的袋子？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Given that it is a long-term standard deviation, we have :math:`\\sigma = 2.8\\,\\text{grams}`. "
+"Find the :math:`z`-value below which 1.5% of the area under the normal distribution lies. From the"
+" tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
+msgstr ""
+"由于这是长期标准差，所以 :math:`\\sigma = 2.8\\,\\text{grams}`\\ 。求出正态分布下其左侧面积为 1.5% 的 :math:`z` 值。由表可查得 "
+":math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Then solve for :math:`\\mu`:"
+msgstr "然后求解 :math:`\\mu`\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid "The target fill weight should be set at 56.08 grams."
+msgstr "目标装填重量应当设为 56.08 克。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"From the prior answer, we can see many customers will receive a bag with 55.0 grams or more. The "
+"probability of 55.0 grams or more is the area above the corresponding :math:`z`-value:"
+msgstr "由前面的答案可知，许多顾客会收到装有 55.0 克或更多的袋子。重量为 55.0 克或更多的概率，是相应 :math:`z` 值右侧的面积："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The exact answer is ``(1 - scipy.stats.norm.cdf(-0.385))*100 = 64.99``, so around 65 customers out"
+" of every 100 (you might have a slightly different number if you used tables to answer your "
+"question - make sure you can use the statistical tables to answer this problem too.)"
+msgstr ""
+"准确的答案是 ``(1 - scipy.stats.norm.cdf(-0.385))*100 = 64.99``\\ ，因此每 100 名顾客中约有 65 "
+"名（如果您查表回答这个问题，得到的数值可能略有不同；请确保您也能使用统计表来回答这个问题）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The following confidence interval is reported by our company for the amount of sulphur dioxide "
+"measured in parts per billion (ppb) that we send into the atmosphere."
+msgstr "我们公司对排放到大气中的二氧化硫的量（以十亿分率 ppb 计）报告了以下置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Only :math:`n=21` raw data points (one data point measured per day) were used to calculate that "
+"90% confidence interval. A :math:`z`-value would have been calculated as an intermediate step to "
+"get the final confidence interval, where :math:`z = \\displaystyle \\frac{\\overline{x} - \\mu}{s "
+"/ \\sqrt{n}}`."
+msgstr ""
+"计算该 90% 置信区间时，只使用了 :math:`n=21` 个原始数据点（每天测量一个数据点）。得到最终置信区间的中间步骤中，会计算一个 :math:`z` 值，其中 :math:`z = "
+"\\displaystyle \\frac{\\overline{x} - \\mu}{s / \\sqrt{n}}`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What assumptions were made about those 21 raw data points to compute the above confidence "
+"interval?"
+msgstr "为了计算上面的置信区间，对这 21 个原始数据点作了哪些假设？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Which lower and upper critical values would have been used for :math:`z`? That is, which critical "
+"values are used before unpacking the final confidence interval as shown above."
+msgstr ":math:`z` 所用的下临界值和上临界值是多少？也就是说，在展开得到上面所示的最终置信区间之前，使用的是哪些临界值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the standard deviation, :math:`s`, of the raw data?"
+msgstr "原始数据的标准差 :math:`s` 是多少？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Today's sulphur dioxide reading is 460 ppb and your manager wants to know what's going on; you can"
+" quickly calculate the probability of seeing a value of 460 ppb, or greater, to help judge the "
+"severity of the pollution. How many days in a 365 calendar-day year are expected to show a sulphur"
+" dioxide value of 460 ppb or higher?"
+msgstr ""
+"今天二氧化硫的读数为 460 ppb，您的经理想知道发生了什么情况；您可以快速计算出现 460 ppb 或更高值的概率，以帮助判断污染的严重程度。在 365 "
+"天的日历年中，预期有多少天的二氧化硫值为 460 ppb 或更高？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Explain clearly why a wide confidence interval is not desirable, from an environmental "
+"perspective."
+msgstr "从环境的角度，清楚地解释为什么宽的置信区间是不理想的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 21 data points are independent, and either come from a normal distribution or are numerous "
+"enough for their mean to be close to normally distributed. With skewed data and :math:`n = 21` the"
+" 90% level is approximate."
+msgstr "这 21 个数据点是独立的，并且它们要么来自正态分布，要么数量足够多，使其平均值接近正态分布。对于偏斜的数据，当 :math:`n = 21` 时，90% 的水平是近似的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"From the :math:`t`-distribution at 20 degrees of freedom, with 5% in each tail: :math:`c_t = 1.72`"
+" = ``scipy.stats.t.ppf(0.95, df=20)``. The :math:`t`-distribution is used because the standard "
+"deviation is estimated, rather than being a population deviation."
+msgstr ""
+"由自由度为 20、每侧尾部为 5% 的 :math:`t` 分布，得到：\\ :math:`c_t = 1.72` = ``scipy.stats.t.ppf(0.95, df=20)``\\ "
+"。使用 :math:`t` 分布，是因为标准差是估计值，而不是总体标准差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The standard deviation may be calculated from:"
+msgstr "标准差可以由下式计算："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Note the very large standard deviation relative to the confidence interval range. This is the "
+"reason why so many data points were taken (21), to calculate the average, because the raw data "
+"comes from a distribution with such a large variation."
+msgstr "请注意，相对于置信区间的范围，标准差非常大。这就是计算平均值时要取这么多数据点（21 个）的原因，因为原始数据来自变异如此大的分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A standard deviation this large, beside the sample mean of 181.9 ppb found in the next part, shows"
+" that the readings cannot be normally distributed: a normal distribution with this mean and "
+"standard deviation would put about 12% of the readings below zero, which is physically impossible."
+" The readings come from a right-skewed distribution, such as the log-normal."
+msgstr ""
+"与下一部分求得的样本平均值 181.9 ppb 相比，这样大的标准差表明，这些读数不可能服从正态分布：具有这一平均值和标准差的正态分布，约有 12% "
+"的读数会低于零，而这在物理上是不可能的。这些读数来自右偏的分布，例如对数正态分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability calculation requires a mean value. Our best guess for the mean is the midpoint of "
+"the confidence interval, which is always symmetric about the estimated process mean, "
+":math:`\\overline{x} = \\displaystyle \\frac{240.2-123.6}{2} + 123.6 = 181.9`. Note that this is "
+"not the value for :math:`\\mu`, since :math:`\\mu` is unknown. A single new reading scatters about"
+" :math:`\\overline{x}` with a standard deviation of :math:`s\\sqrt{1 + 1/n}`, which is slightly "
+"more than :math:`s` because :math:`\\overline{x}` is itself an estimate."
+msgstr ""
+"计算概率需要一个平均值。对平均值的最佳猜测是置信区间的中点，而置信区间总是关于过程平均值的估计值对称的：\\ :math:`\\overline{x} = \\displaystyle "
+"\\frac{240.2-123.6}{2} + 123.6 = 181.9`\\ 。请注意，这并不是 :math:`\\mu` 的值，因为 :math:`\\mu` 是未知的。单个新读数分布在 "
+":math:`\\overline{x}` 的周围，标准差为 :math:`s\\sqrt{1 + 1/n}`\\ ，它略大于 :math:`s`\\ ，因为 "
+":math:`\\overline{x}` 本身也是估计值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If the daily readings were normally distributed, the probability would be ``1 - "
+"scipy.stats.t.cdf(1.75, df=20)``, which is 4.7%, or about 17 days in the year (some variation is "
+"expected, if you have used a statistical table). Because the readings are right-skewed, this is a "
+"rough figure."
+msgstr ""
+"如果每日读数服从正态分布，该概率为 ``1 - scipy.stats.t.cdf(1.75, df=20)``\\ ，即 4.7%，相当于一年中约 17 "
+"天（如果您使用了统计表，预计会有一些差别）。由于读数是右偏的，这只是一个粗略的数字。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A wide confidence interval implies that our sulphur dioxide emissions are extremely variable (the "
+"confidence interval bounds are a strong function of the process standard deviation). Some days we "
+"are putting more pollution up into the air and balancing it out with lower pollution on other "
+"days. Those days with high pollution are more environmentally detrimental."
+msgstr ""
+"宽的置信区间意味着我们的二氧化硫排放变化极大（置信区间的界限在很大程度上取决于过程的标准差）。有些日子我们向空气中排放较多的污染物，而在另一些日子用较低的污染来平衡。污染高的那些日子对环境的危害更大。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A common unit operation in the pharmaceutical area is to uniformly blend powders for tablets. One "
+"such unit is illustrated below (figure `taken from Wikipedia "
+"<https://en.wikipedia.org/wiki/Industrial_mixer>`_). In this question we consider blending a "
+"lubricant (magnesium stearate, an inactive excipient), a binder, and the active ingredient. The "
+"mixing process is tracked using a wireless near infrared (NIR) probe embedded in a V-blender. The "
+"mixer is stopped when the NIR spectra become stable. A new supplier of magnesium stearate is being"
+" considered that will save $ 294,000 per year."
+msgstr ""
+"制药领域中一种常见的单元操作，是把用于制造片剂的粉末混合均匀。下面给出了一种这样的设备（图片\\ `取自 Wikipedia "
+"<https://en.wikipedia.org/wiki/Industrial_mixer>`__\\ ）。在这道题中，我们考虑混合润滑剂（硬脂酸镁，一种非活性辅料）、黏合剂和活性成分。用嵌入"
+" V 型混合机中的无线近红外（NIR）探头来跟踪混合过程。当 NIR 光谱变得稳定时，就停止混合机。目前正在考虑硬脂酸镁的一家新供应商，这样每年可以节省 294,000 美元。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A drawing of a V-blender: a V-shaped vessel that holds small spheres of three colours, mounted on "
+"a horizontal axis between two supports. A curved arrow shows that the vessel rotates about that "
+"axis."
+msgstr "V 型混合机的图：一个 V 形容器，内装三种颜色的小球，安装在两个支架之间的水平轴上。一个弯曲的箭头表示容器绕该轴旋转。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 15 most recent runs with the current magnesium stearate supplier had an average mixing time of"
+" 2715 seconds, and a standard deviation of 390 seconds. So far you have run 6 batches from the new"
+" supplier, and the average mixing time of these runs is 3115 seconds with a standard deviation of "
+"452 seconds. Your manager is not happy with these results so far - this extra mixing time will "
+"actually cost you more money via lost production."
+msgstr ""
+"使用现有硬脂酸镁供应商的最近 15 次实验，平均混合时间为 2715 秒，标准差为 390 秒。到目前为止，您已经用新供应商的材料进行了 6 个批次，这些批次的平均混合时间为 3115 "
+"秒，标准差为 452 秒。您的经理对目前的结果不满意：由于生产损失，这些额外的混合时间实际上会使您花费更多的钱。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The manager wants to revert back to the original supplier, but is leaving the decision up to you; "
+"what would be your advice?  Show all calculations and describe any additional assumptions, if "
+"required."
+msgstr "经理希望恢复使用原来的供应商，但把决定权交给了您；您的建议是什么？请写出所有计算，如有需要，说明任何附加的假设。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question, similar to most real statistical problems, is open-ended. This problem considers "
+"whether a significant difference has occurred. And in many cases, even though there is significant"
+" difference, it has to be weighed up whether there is a *practical* difference as well, together "
+"with the potential of saving money (increased profit)."
+msgstr ""
+"与大多数实际的统计问题一样，这道题是开放式的。本题考察的是是否出现了显著差异。在许多情况下，即使有显著差异，也还必须权衡是否也有\\ **实际上的**\\ "
+"差异，同时考虑节省资金（增加利润）的可能性。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You should always state any assumptions you make, compute a confidence interval for the difference"
+" and interpret it."
+msgstr "您应当始终说明所作的假设，计算差异的置信区间，并对它作出解释。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The decision is one of whether the new material leads to a significant difference in the mixing "
+"time. It is desirable, from a production point of view, that the new mixing time is shorter, or at"
+" least the same. Some notation:"
+msgstr "需要决定的是，新材料是否使混合时间出现显著差异。从生产的角度来看，希望新的混合时间更短，或者至少相同。一些记号："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assumptions required to compare the two groups:"
+msgstr "比较两组所需的假设："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The individual samples within each group were taken independently, so that the central limit "
+"theorem applies to the two group means."
+msgstr "每组内的各个样本是独立抽取的，因此中心极限定理适用于两组的平均值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assume the individual samples within each group are from a normal distribution as well."
+msgstr "还要假设每组内的各个样本来自正态分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the two populations have the same variance, so that the two estimates, :math:`s_B^2` and "
+":math:`s_A^2`, can be pooled."
+msgstr "假设两个总体的方差相同，因此可以把两个估计值 :math:`s_B^2` 和 :math:`s_A^2` 合并。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using the pooled variance implies that the :math:`z`-value follows the :math:`t`-distribution."
+msgstr "使用合并方差意味着 :math:`z` 值服从 :math:`t` 分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The mean of each group (before and after) is independent of the other (very likely true)."
+msgstr "两组（改变前和改变后）的平均值相互独立（很可能成立）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"No other factors were changed, other than the raw material (we can only hope, though in practice "
+"this is often not true, and a paired test would eliminate any differences like this)."
+msgstr "除原材料外，没有改变任何其他因素（我们只能希望如此，但在实践中往往并非如此，而配对检验可以消除任何这样的差异）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Calculating the pooled variance:"
+msgstr "计算合并方差："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Computing the z-value for this difference:"
+msgstr "计算这一差异的 z 值："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability of a :math:`z`-value this low, or lower, can be found using the "
+":math:`t`-distribution at 6 + 15 - 2 = 19 degrees of freedom (because the standard deviation is an"
+" estimate, not a population value). Using tables, a value between 0.025 and 0.05 is found (the "
+"exact value is ``scipy.stats.t.cdf(-2.03, df=19) = 0.0283``, or 2.83%). This is a one-sided "
+"reading, for the question \"is the new material slower?\": if the two materials had the same mean "
+"mixing time, a difference at least this large in that direction would occur in 2.8% of cases. "
+"Factors such as operators, and other process conditions could have affected the 6 new runs."
+msgstr ""
+"使用自由度为 6 + 15 - 2 = 19 的 :math:`t` 分布（因为标准差是估计值，而不是总体的值），可以求出 :math:`z` 值这样低或更低的概率。查表可得到 0.025 与 "
+"0.05 之间的一个值（准确值为 ``scipy.stats.t.cdf(-2.03, df=19) = 0.0283``\\ ，即 "
+"2.83%）。这是对“新材料是否更慢？”这一问题的单侧解读：如果两种材料的平均混合时间相同，那么在这个方向上至少这样大的差异，会在 2.8% "
+"的情况下出现。操作人员和其他过程条件等因素，可能影响了这 6 次新的实验。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Alternatively, and this is the way I prefer to look at these sort of questions, is to create a "
+"confidence interval. At the 95% level, the value of :math:`c_t` in the equation below, using 19 "
+"degrees of freedom is ``scipy.stats.t.ppf(0.975, df=19) = 2.09`` (any value close to this from the"
+" tables is acceptable):"
+msgstr ""
+"另一种方法，也是我在考察这类问题时更喜欢的方法，是构造置信区间。在 95% 的水平下，自由度为 19 时，下面公式中 :math:`c_t` 的值为 "
+"``scipy.stats.t.ppf(0.975, df=19) = 2.09``\\ （由表得到的任何相近的值都可以接受）："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This interval is two-sided, and it spans zero: at the 95% level the data do not show a difference "
+"between the current and new magnesium stearate in either direction. The one-sided 2.8% corresponds"
+" to a two-sided tail area of 5.7%, just above the 5% that a 95% interval leaves out, so the two "
+"readings describe the same borderline evidence that the new material mixes more slowly."
+msgstr ""
+"这个区间是双侧的，并且包含零：在 95% 的水平下，数据没有显示出现有硬脂酸镁与新硬脂酸镁之间在任一方向上存在差异。单侧的 2.8% 对应于 5.7% 的双侧尾部面积，刚好高于 95% "
+"区间所排除的 5%，因此，这两种解读描述的是同样的临界证据，即新材料混合得较慢。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Zero lies close to one end of the interval, so a small change in the data would exclude it, and "
+"that should give you pause from a practical point of view (this is why I prefer the confidence "
+"interval - you get a better interpretation of the result). The 12 seconds by which the interval "
+"extends beyond zero is short when compared to average mixing times of around 3000 seconds, with "
+"standard deviations of 400 seconds, while the other end of the interval allows the new material to"
+" be slower by as much as 812 seconds. The practical recommendation is that the new excipient has "
+"longer mixing times, so \"*revert to using the previous excipient*\"."
+msgstr ""
+"零靠近区间的一端，因此数据的微小变化就会使区间不包含零；从实际的角度来看，这一点应当引起您的慎重考虑（这就是我更喜欢置信区间的原因：可以对结果作出更好的解释）。与约 3000 秒的平均混合时间和 "
+"400 秒的标准差相比，区间超出零的 12 秒是很短的，而区间的另一端则表明，新材料最多可能慢 812 秒。实际的建议是，新辅料的混合时间更长，因此“\\ **恢复使用原来的辅料**”。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One other aspect of this problem that might bother you is the low number of runs (batches) used. "
+"Let's take a look at how sensitive the confidence interval is to that. Assume that we perform one "
+"extra run with the new excipient (:math:`n_A = 7` now), and assume the pooled variance, "
+":math:`s_p^2 = 165838` remains the same with this new run. The new confidence interval is:"
+msgstr ""
+"这个问题中可能使您不安的另一个方面，是所用的实验次数（批次数）很少。下面来看置信区间对此有多敏感。假设我们用新辅料再进行一次实验（现在 :math:`n_A = 7`\\ ），并假设合并方差 "
+":math:`s_p^2 = 165838` 在加入这次新实验后保持不变。新的置信区间为："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So comparing this :math:`\\pm 390` with 7 runs, to the :math:`\\pm 412` with 6 runs, shows that "
+"the confidence interval shrinks in quite a bit, much more than the 12 seconds by which the "
+"interval extends beyond zero. Of course we don't know what the new :math:`\\overline{x}_B - "
+"\\overline{x}_A` will be with 7 runs, so my recommendation would be to perform at least one more "
+"run with the new excipient, but I suspect that the new run would show there to be a significant "
+"difference, and statistically confirm that we should \"*revert to using the previous excipient*\"."
+msgstr ""
+"因此，把 7 次实验时的 :math:`\\pm 390` 与 6 次实验时的 :math:`\\pm 412` 进行比较，可以看出置信区间缩小了不少，远多于区间超出零的 12 "
+"秒。当然，我们不知道 7 次实验时新的 :math:`\\overline{x}_B - \\overline{x}_A` "
+"会是多少，所以我的建议是，用新辅料至少再进行一次实验；但我猜想，新的实验会显示出显著差异，并在统计上确认我们应当“\\ **恢复使用原来的辅料**”。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"List an advantage of using a paired test over an unpaired test. Give an example, not from this "
+"book, that illustrates your answer."
+msgstr "列出使用配对检验而不是非配对检验的一个优点。举一个本书以外的例子来说明您的答案。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One primary advantage of pairing is that anything which affects both members of a pair equally is "
+"eliminated, even when it differs from one pair to the next. For example, a bias in the measurement"
+" of a pair will cancel out when calculating the difference of that pair. Any example is suitable "
+"as an answer: e.g. laboratory miscalibration; an offset in an on-line sensor, *etc*."
+msgstr ""
+"配对的一个主要优点是，凡是对一对中的两个成员产生同等影响的因素都会被消除，即使它在各对之间并不相同。例如，在计算一对的差值时，该对测量中的偏差会相互抵消。任何合适的例子都可以作为答案：例如实验室的校准错误、在线传感器的偏移，等等。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Other advantages are that the raw data do not need to be normally distributed, only the paired "
+"differences."
+msgstr "其他优点是，原始数据不需要服从正态分布，只有配对差值需要服从正态分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing also replaces the randomization over all the trials of the unpaired case (often a costly "
+"extra expense) with a randomization inside each pair: the order, or position, of A and B is chosen"
+" at random. The pairs must be independent of each other (that's much easier to assume, and often "
+"true). For example testing drug A and B on a person, some time apart and in a random order. The "
+"pairs are run on the same person, but each person in the drug trial is independent of the other."
+msgstr ""
+"配对还用每一对内部的随机化，代替了非配对情况下对全部试验的随机化（后者往往需要额外付出高昂的费用）：A 和 B "
+"的顺序或位置是随机选择的。各对之间必须相互独立（这一点容易假设得多，而且往往成立）。例如，在一个人身上测试药物 A 和 "
+"B，两者间隔一段时间，并采用随机的顺序。一对测试在同一个人身上进行，但药物试验中的每个人与其他人相互独立。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"An *unpaired* test to distinguish between group A and group B was performed with 18 runs: 9 "
+"samples for group A and 9 samples for group B. The pooled variance was 86 units."
+msgstr "为了区分 A 组和 B 组，用 18 次实验进行了一次\\ **非配对**\\ 检验：A 组 9 个样本，B 组 9 个样本。合并方差为 86 个单位。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Also, a *paired* test on group A and group B was performed with 9 runs. After calculating the "
+"paired differences, the variance of these differences was found to be 79 units."
+msgstr "此外，还用 9 次实验对 A 组和 B 组进行了一次\\ **配对**\\ 检验。计算配对差值之后，得到这些差值的方差为 79 个单位。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Discuss, in the context of this example, an advantage of paired tests over unpaired tests. Assume "
+"95% confidence intervals, and that the true result was one of \"no significant difference between "
+"method A and method B\". Give numeric values from this example to substantiate your answer."
+msgstr "结合这个例子，讨论配对检验相对于非配对检验的一个优点。假设使用 95% 置信区间，并且真实的结果是“方法 A 与方法 B 之间没有显著差异”。用这个例子中的数值来支持您的答案。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One advantage of the paired test is that it often gives a more sensitive result from the same "
+"number of measurements than two distinct, unpaired groups do: the 9 pairs here are 18 "
+"measurements, as many as in the unpaired case."
+msgstr "配对检验的一个优点是，在测量次数相同的情况下，它给出的结果往往比两个不同的、非配对的组更灵敏：这里的 9 对就是 18 个测量值，与非配对情况下一样多。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Construct the confidence interval for both cases, substitute in these values and then compare the "
+"confidence intervals. The equations for both confidence intervals are derived directly from the "
+":math:`z`-value."
+msgstr "为两种情况构造置信区间，代入这些数值，然后比较置信区间。两个置信区间的公式都直接由 :math:`z` 值推导得到。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Unpaired case**:"
+msgstr "**非配对情况**\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`c_t` value for the unpaired case is from the :math:`t`-distribution with 16 degrees of "
+"freedom, a value of around 2.12."
+msgstr "非配对情况下，\\ :math:`c_t` 的值来自自由度为 16 的 :math:`t` 分布，约为 2.12。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Paired case**:"
+msgstr "**配对情况**\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this case the vector of differences is :math:`w`, and by the central limit theorem its mean is "
+"distributed as :math:`\\overline{w} \\sim \\mathcal{N}\\left( \\mu_w , \\sigma_w^2/n \\right)`, "
+"where :math:`\\mu_w = \\mu_B - \\mu_A`, but we use the estimated variance, :math:`s_w^2` instead."
+msgstr ""
+"在这种情况下，差值向量为 :math:`w`\\ ，根据中心极限定理，它的平均值服从分布 :math:`\\overline{w} \\sim \\mathcal{N}\\left( \\mu_w"
+" , \\sigma_w^2/n \\right)`\\ ，其中 :math:`\\mu_w = \\mu_B - \\mu_A`\\ ，但我们改用估计的方差 :math:`s_w^2`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`c_t` value for the paired case is from the :math:`t`-distribution with 8 degrees of "
+"freedom, a value of around 2.3."
+msgstr "配对情况下，\\ :math:`c_t` 的值来自自由度为 8 的 :math:`t` 分布，约为 2.3。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The key result of this question is that the confidence interval for the paired case is tighter "
+"(narrower) than the confidence interval from the unpaired case. Given that the true result was one"
+" of no significant difference, it implies that :math:`\\mu_A = \\mu_B` and that :math:`\\mu_w = "
+"0`. The tighter confidence interval comes from the fact that the standard deviation used for the "
+"paired case is smaller, :math:`\\sqrt{\\dfrac{79}{9}}` *vs* the :math:`\\sqrt{86 "
+"\\left(\\dfrac{1}{9} + \\dfrac{1}{9}\\right)}` from the unpaired case."
+msgstr ""
+"本题的关键结果是，配对情况的置信区间比非配对情况的置信区间更窄。由于真实的结果是没有显著差异，这意味着 :math:`\\mu_A = \\mu_B`\\ ，并且 :math:`\\mu_w = "
+"0`\\ 。置信区间较窄，是因为配对情况所用的标准差较小：\\ :math:`\\sqrt{\\dfrac{79}{9}}`\\ ，而非配对情况为 :math:`\\sqrt{86 "
+"\\left(\\dfrac{1}{9} + \\dfrac{1}{9}\\right)}`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two variances cannot be compared directly: 86 is the variance of one measurement, and 79 is "
+"the variance of a difference of two measurements. An unpaired difference of two measurements has a"
+" variance of :math:`2 s_P^2 = 172`. The paired differences have a variance of 79, less than half "
+"of that, because the variation from one unit to the next is common to both members of a pair and "
+"cancels."
+msgstr ""
+"这两个方差不能直接比较：86 是一个测量值的方差，而 79 是两个测量值之差的方差。两个测量值的非配对差值的方差为 :math:`2 s_P^2 = 172`\\ 。配对差值的方差为 "
+"79，不到它的一半，因为各单元之间的变异为一对中的两个成员所共有，从而相互抵消。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"That reduction outweighs the larger :math:`c_t` value for the paired case (2.3 against 2.12, due "
+"to the fewer degrees of freedom), so the paired confidence interval is narrower than the unpaired "
+"confidence interval. This result holds for most cases of paired and unpaired studies, though not "
+"always."
+msgstr ""
+"这种减小超过了配对情况下 :math:`c_t` 值较大所带来的影响（2.3 对 "
+"2.12，原因是自由度较少），因此配对的置信区间比非配对的置信区间更窄。对于大多数配对和非配对的研究，这一结果都成立，但并非总是如此。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Each of 26 runs was made at one set of conditions: a temperature, a pH, a mixing time and a mixer "
+"type. The same property of every run was then measured with two methods: a gentle shake "
+"(``Y1GentleShake``) and a mechanical shake (``Y2MechanicalShake``). Both give their result in the "
+"same units. The code below loads the data."
+msgstr ""
+"26 次实验中的每一次都在一组条件下进行：温度、pH、混合时间和混合器类型。然后用两种方法测量每次实验的同一性质：轻柔振荡（\\ ``Y1GentleShake``\\ ）和机械振荡（\\ "
+"``Y2MechanicalShake``\\ ）。两者给出的结果单位相同。下面的代码载入数据。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Is a paired analysis appropriate for comparing the two methods? Explain why."
+msgstr "用配对分析来比较这两种方法是否合适？请说明原因。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate the 95% confidence interval for the mean difference between the two methods, and compare"
+" it with the 95% confidence interval from an unpaired analysis. Does pairing narrow the interval "
+"here?"
+msgstr "计算两种方法之间平均差值的 95% 置信区间，并与非配对分析的 95% 置信区间进行比较。在这里，配对是否使区间变窄？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate the mean difference separately for each mixer. What does the single mean difference from"
+" part 2 summarise?"
+msgstr "分别计算每种混合器的平均差值。第 2 部分中的单一平均差值概括的是什么？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Yes. Both values in a row come from the same run, so the run-to-run variation that the two "
+"measurements share cancels in the difference :math:`w_i = y_{1,i} - y_{2,i}` (the gentle-shake "
+"value minus the mechanical-shake value of run :math:`i`). The paired analysis works with these 26 "
+"differences. An unpaired analysis treats the two columns as independent groups, which two "
+"measurements of the same 26 runs are not."
+msgstr ""
+"合适。每一行中的两个值都来自同一次实验，因此两个测量值所共有的各次实验之间的变异，在差值 :math:`w_i = y_{1,i} - y_{2,i}`\\ （实验 :math:`i` "
+"的轻柔振荡值减去机械振荡值）中相互抵消。配对分析处理的是这 26 个差值。非配对分析把两列当作独立的组，而对同样 26 次实验的两次测量并不是独立的组。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The gentle shake reads higher than the mechanical shake: the 95% confidence interval for the mean "
+"difference, :math:`0.83 \\leq \\mu_w \\leq 2.09`, lies entirely above zero, and the difference is "
+"positive in all 26 runs. The mean difference, 1.46, is about half of the average mechanical-shake "
+"value of 2.87, so it is large compared with what is measured. The differences are skewed to the "
+"right, with one of 6.50, so the interval is approximate. It is from the :ref:`paired test "
+"<univariate_paired_tests>`, with :math:`c_t` from the :math:`t`-distribution with :math:`n - 1 = "
+"25` degrees of freedom."
+msgstr ""
+"轻柔振荡的读数高于机械振荡：平均差值的 95% 置信区间 :math:`0.83 \\leq \\mu_w \\leq 2.09` 完全位于零以上，并且全部 26 次实验的差值都为正。平均差值 "
+"1.46 约为机械振荡平均值 2.87 的一半，因此与所测量的值相比，它是很大的。差值向右偏斜，其中有一个为 6.50，因此该区间是近似的。它来自\\ :ref:`配对检验 "
+"<univariate_paired_tests>`\\ ，\\ :math:`c_t` 取自自由度为 :math:`n - 1 = 25` 的 :math:`t` 分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing does not narrow the interval here. An unpaired analysis, with a pooled variance and "
+":math:`2n - 2 = 50` degrees of freedom, gives the same interval to two decimals. Pairing cancels "
+"only the variation that the two measurements share, and the mechanical shake has very little "
+"variation to share. Its standard deviation is 0.0585, against 1.60 for the gentle shake, so the "
+"differences (:math:`s_w = 1.57`) vary almost as much as the gentle-shake values do."
+msgstr ""
+"在这里，配对并没有使区间变窄。使用合并方差和 :math:`2n - 2 = 50` "
+"个自由度的非配对分析，给出的区间在保留两位小数时相同。配对只能抵消两个测量值所共有的变异，而机械振荡几乎没有可以共有的变异。它的标准差为 0.0585，而轻柔振荡的标准差为 "
+"1.60，因此差值（\\ :math:`s_w = 1.57`\\ ）的变化几乎与轻柔振荡值的变化一样大。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two intervals agree, but the unpaired one rests on an assumption these data do not meet. "
+"Pooling the variances assumes the two methods have :ref:`comparable spread "
+"<univariate_pooled_variance>`, and the gentle shake's standard deviation is 27 times that of the "
+"mechanical shake. The paired interval uses only the differences, so it does not need that "
+"assumption."
+msgstr ""
+"两个区间一致，但非配对的区间所依据的假设，这些数据并不满足。合并方差时，假设两种方法的\\ :ref:`散布相近 <univariate_pooled_variance>`\\ "
+"，而轻柔振荡的标准差是机械振荡的 27 倍。配对的区间只使用差值，因此不需要这个假设。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The difference between the two methods is not constant: it is larger in the propeller runs than in"
+" the Polytron runs, and the 95% confidence intervals for the two mixers do not overlap."
+msgstr "两种方法之间的差值并不是恒定的：使用 propeller（螺旋桨式）混合器的实验中的差值，大于使用 Polytron 混合器的实验，并且两种混合器的 95% 置信区间没有重叠。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The paired interval treats the 26 differences as one sample with a single mean, :math:`\\mu_w`. "
+"Here that mean differs between the two mixers, so the interval :math:`0.83 \\leq \\mu_w \\leq "
+"2.09` from part 2 describes the average over the 14 Polytron and 12 propeller runs in this data "
+"set, and neither mixer on its own. Subtracting one constant therefore does not convert a gentle-"
+"shake result into a mechanical-shake result: the average offset is 0.54 for a Polytron run and "
+"2.54 for a propeller run."
+msgstr ""
+"配对的区间把 26 个差值当作具有单一平均值 :math:`\\mu_w` 的一个样本。在这里，该平均值在两种混合器之间是不同的，因此，第 2 部分的区间 :math:`0.83 \\leq "
+"\\mu_w \\leq 2.09` 描述的是这个数据集中 14 次 Polytron 实验和 12 次 propeller "
+"实验的平均情况，而不是任何一种混合器单独的情况。因此，减去一个常数，并不能把轻柔振荡的结果转换为机械振荡的结果：Polytron 实验的平均偏移为 0.54，而 propeller "
+"实验的平均偏移为 2.54。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are convinced that a different impeller (mixing blade) shape for your tank will lead to "
+"faster, i.e. shorter, mixing times. The choices are either an axial blade or a radial blade, as "
+"shown in this figure `from Wikipedia <https://en.wikipedia.org/wiki/Impeller>`_."
+msgstr ""
+"您确信，为混合罐选用另一种形状的叶轮（搅拌桨叶），可以加快混合，即缩短混合时间。可以选择轴向桨叶或径向桨叶，如这幅\\ `来自 Wikipedia "
+"<https://en.wikipedia.org/wiki/Impeller>`__\\ 的图所示。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Two drawings of a stirred tank with baffles, each with its flow pattern in dashed lines. On the "
+"left, with an axial impeller, the liquid flows down along the shaft, through the impeller, and "
+"back up along the walls. On the right, with a radial impeller, the liquid flows from the impeller "
+"out to the walls, where it splits into a loop above the impeller and a loop below it."
+msgstr ""
+"两幅带挡板的搅拌罐的图，每幅图都用虚线画出流动形态。左图使用轴向叶轮，液体沿轴向下流动，穿过叶轮，再沿罐壁向上返回。右图使用径向叶轮，液体从叶轮向外流向罐壁，在那里分成叶轮上方和下方的两个循环。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Before obtaining approval to run some experiments, your team wants you to explain how you will "
+"interpret the experimental data. Your reply is that you will calculate the average mixing time "
+"from each blade type and then calculate a confidence interval for the difference. A team member "
+"asks you what the following 95% confidence intervals would mean:"
+msgstr ""
+"在获准进行一些实验之前，您的团队希望您说明将如何解释实验数据。您的回答是，先计算每种桨叶类型的平均混合时间，然后计算两者之差的置信区间。一位团队成员问您，以下 95% 置信区间分别表示什么："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For both cases (a) explain what the confidence interval means in the context of this experiment, "
+"and (b) whether the recommendation would be to use radial or axial impellers to get the shortest "
+"mixing time."
+msgstr "对于这两种情况，(a) 结合这个实验说明置信区间的含义；(b) 说明为了得到最短的混合时间，应建议使用径向叶轮还是轴向叶轮。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\3. Now assume the result from your experimental test was :math:`-21 \\text{~seconds} \\leq "
+"\\mu_{\\text{Axial}} - \\mu_{\\text{Radial}} \\leq 187 \\text{~seconds}`; how can you make the "
+"confidence interval narrower?"
+msgstr ""
+"\\3. 现在假设实验测试的结果为 :math:`-21 \\text{~seconds} \\leq \\mu_{\\text{Axial}} - \\mu_{\\text{Radial}} "
+"\\leq 187 \\text{~seconds}`\\ ；怎样才能使置信区间变窄？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval spans zero, with zero near its middle, so the data would not show a "
+"difference between the impellers at the 95% level. The interval is also wide: the data cannot rule"
+" out a long-term difference in mixing time anywhere from 453 seconds in favour of the axial "
+"impeller to 390 seconds in favour of the radial impeller. The trial is therefore inconclusive, and"
+" gives no reason to prefer either impeller: use the cheaper one, or run more experiments if a "
+"difference of this size matters. Note that the procedure used to calculate a 95% confidence "
+"interval gives an interval that misses the true difference in 5% of repeated experiments."
+msgstr ""
+"这个置信区间包含零，并且零靠近它的中间，因此在 95% 的水平下，数据没有显示出两种叶轮之间存在差异。区间也很宽：从轴向叶轮占优 453 秒到径向叶轮占优 390 "
+"秒，混合时间的这样的长期差异，数据都无法排除。因此，试验没有得出结论，也没有给出优先选择任何一种叶轮的理由：使用较便宜的那种，或者，如果这样大小的差异是重要的，就进行更多的实验。请注意，用来计算 "
+"95% 置信区间的方法，在 5% 的重复实验中给出的区间不包含真实的差异。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval also spans zero, so the data do not show a **statistical difference** "
+"between the two impellers at the 95% level. However, zero lies close to one end of the interval, "
+"so a small change in the data would exclude it. That makes me much less comfortable recommending "
+"that there is no **practical difference** between the impellers. It often happens in these cases "
+"that by removing a single data point that the confidence interval does not span zero anymore. In "
+"this case I would recommend either impeller, but if there is no cost difference, I would prefer "
+"the radial impeller, as it might have shorter mixing times, especially if the confidence interval "
+"quoted here is only due to one observation. A careful review of the raw data would be useful in "
+"this case."
+msgstr ""
+"这个置信区间也包含零，因此在 95% 的水平下，数据没有显示出两种叶轮之间存在\\ **统计上的差异**\\ "
+"。不过，零靠近区间的一端，因此数据的微小变化就会使区间不包含零。这使我很难放心地说两种叶轮之间没有\\ **实际上的差异**\\ "
+"。在这类情况下，常常只要去掉一个数据点，置信区间就不再包含零。在这种情况下，两种叶轮我都可以建议；但如果成本没有差别，我会优先选择径向叶轮，因为它的混合时间可能更短，尤其是当这里给出的置信区间只是由一个观测造成时。在这种情况下，仔细查看原始数据会有帮助。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval can be made narrower in 2 ways (as long as the sample mean and sample "
+"standard deviation remain stable):"
+msgstr "可以用 2 种方法使置信区间变窄（前提是样本平均值和样本标准差保持稳定）："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use more data points, :math:`n` in both groups."
+msgstr "在两组中都使用更多的数据点 :math:`n`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Choose a lower degree of confidence, e.g. 90%  instead of 95%, which is really just an artificial "
+"reduction of the interval."
+msgstr "选择较低的置信水平，例如用 90% 代替 95%，这其实只是人为地缩小区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One can also reduce the interval by shrinking the standard deviation, but that's usually not a "
+"practical possibility. A paired test, which can also narrow the interval, is possible only if each"
+" pair of runs shares something, such as the same lot of material split between the two impellers."
+msgstr "也可以通过减小标准差来缩小区间，但这在实践中通常做不到。配对检验也可以使区间变窄，但只有当每一对实验具有某种共同之处时才可行，例如把同一批材料分给两种叶轮使用。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Interpreting confidence intervals"
+msgstr "解释置信区间"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall the definition of the confidence interval is subtle: it says 95% of the time, the upper and"
+" lower bounds of the confidence interval contain the true value of the parameter; it does *not* "
+"say there is a 95% probability the true value of the parameter lies inside the bounds. That last "
+"part is incorrect because it implies the true value of the parameter can vary, which it can't: the"
+" true parameter value is fixed, only the bounds change."
+msgstr ""
+"请回想一下，置信区间的定义很微妙：它说的是，在 95% 的情况下，置信区间的上界和下界包含参数的真实值；它\\ **并不是**\\ 说参数的真实值有 95% "
+"的概率位于界限之内。后一种说法是不正确的，因为它意味着参数的真实值可以变化，而这是不可能的：参数的真实值是固定的，变化的只是界限。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The paper by PJ Rousseeuw, \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991 discusses the breakdown point of a statistic."
+msgstr ""
+"PJ Rousseeuw 的论文 \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991 讨论了统计量的崩溃点（\\ *breakdown point*\\ ）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Describe what the breakdown point is, and give two examples: one with a low breakdown point, and "
+"one with a high breakdown point. Use a vector of numbers to help illustrate your answer."
+msgstr "说明什么是崩溃点，并给出两个例子：一个崩溃点低，一个崩溃点高。用一个由数值组成的向量来帮助说明您的答案。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is an advantage of using robust methods over their \"classical\" counterparts?"
+msgstr "与“经典”方法相比，使用稳健方法有什么优点？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"PJ Rousseeuw defines the breakdown point on page 3 of his paper as \"... the smallest fraction of "
+"the observations that have to be replaced to make the estimator unbounded. In this definition one "
+"can choose which observations are replaced, as well as the magnitude of the outliers, in the least"
+" favourable way\"."
+msgstr "PJ Rousseeuw 在论文的第 3 页把崩溃点定义为：“……为使估计量无界而必须替换的观测的最小比例。在这个定义中，可以以最不利的方式选择替换哪些观测，以及异常值的大小”。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A statistic with a low breakdown point is the mean, of the :math:`n` values used to calculate the "
+"mean, only 1 needs to be replaced to make the estimator unbounded; i.e. its breakdown point is "
+":math:`1/n`. The median though has a breakdown point of 50%, as one would have to replace 50% of "
+"the :math:`n` data points in the vector before the estimator becomes unbounded."
+msgstr ""
+"平均值是崩溃点低的统计量：在用来计算平均值的 :math:`n` 个值中，只需替换 1 个，就会使估计量无界；也就是说，它的崩溃点为 :math:`1/n`\\ 。而中位数的崩溃点为 "
+"50%，因为必须替换向量中 :math:`n` 个数据点的 50%，估计量才会变得无界。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use this vector of data as an example: :math:`[2, 6, 1, 9151616, -4, 2]`. The mean is 1525270.5, "
+"while the median is 2."
+msgstr "以这个数据向量为例：\\ :math:`[2, 6, 1, 9151616, -4, 2]`\\ 。平均值为 1525270.5，而中位数为 2。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Robust methods are insensitive to outliers, which is useful when we need a measure of location or "
+"spread that is calculated in an automated way. It is increasingly prevalent to skip out the "
+"\"human\" step that might have detected the outlier, but our data sets are getting so large that "
+"we can't possibly visualize or look for outliers manually anymore."
+msgstr ""
+"稳健方法对异常值不敏感，当我们需要以自动的方式计算位置或散布的度量时，这一点很有用。人们越来越普遍地省去原本可能发现异常值的“人工”步骤，而数据集变得如此之大，以至于我们不再可能手工进行可视化或寻找异常值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"As described in the above paper by Rousseeuw, robust methods also emphasize outliers: a robust "
+"estimate is not drawn toward the outliers, so the outliers show up clearly as large deviations "
+"from it, which helps to find them."
+msgstr "如 Rousseeuw 的上述论文所说，稳健方法还能突出异常值：稳健的估计值不会被拉向异常值，因此异常值会清楚地表现为与它的较大偏离，这有助于找出它们。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Why are robust statistics, such as the median or MAD, important in the analysis of modern data "
+"sets? Explain, using an example, if necessary."
+msgstr "为什么中位数或 MAD 等稳健统计量在分析现代数据集时很重要？请加以解释，必要时举例说明。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is meant by the break-down point of a robust statistic? Give an example to explain your "
+"answer."
+msgstr "稳健统计量的崩溃点是什么意思？举一个例子来解释您的答案。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Data sets you will have to deal with in the workplace are getting larger and larger (lengthwise), "
+"and processing them by trimming outliers manually is almost impossible. Robust statistics are a "
+"way to summarize such data sets without point-by-point investigation."
+msgstr "您在工作中必须处理的数据集（在长度上）越来越大，要手工去除异常值来处理它们几乎是不可能的。稳健统计量是概括这类数据集的一种方法，不需要逐点进行检查。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This is especially true for automatic systems that you will build that need to (a) acquire and (b)"
+" process the data to then (c) produce meaningful output. These systems have to be capable of "
+"dealing with outliers and missing values."
+msgstr "对于您将要建立的自动系统尤其如此，这些系统需要 (a) 采集数据，(b) 处理数据，然后 (c) 产生有意义的输出。这些系统必须能够处理异常值和缺失值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The breakdown point is the smallest fraction of the data that must be contaminated before a "
+"statistic (estimator) can be made arbitrarily large, i.e. useless. For example, the mean requires "
+"only 1 contaminating value, a fraction of :math:`1/n`, while the median requires about 50% of the "
+"data points to be contaminated before it becomes useless."
+msgstr ""
+"崩溃点是指，使一个统计量（估计量）可以变得任意大（即变得没有用处）时，必须被污染的数据的最小比例。例如，平均值只需要 1 个被污染的值，即比例为 :math:`1/n`\\ ；而中位数需要约 "
+"50% 的数据点被污染，才会变得没有用处。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Consider the sequence :math:`[2, 6, 1, 91511, -4, 2]`. The mean is 15253, while the median is 2, "
+"which is a far more useful estimate of the central tendency in the data."
+msgstr "考虑序列 :math:`[2, 6, 1, 91511, -4, 2]`\\ 。平均值为 15253，而中位数为 2，后者是数据集中趋势的有用得多的估计值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall that :math:`\\mu = \\mathcal{E}(x) = \\frac{1}{N_\\text{pop}}\\sum{x}` and "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`."
+msgstr ""
+"请回想一下，\\ :math:`\\mu = \\mathcal{E}(x) = \\frac{1}{N_\\text{pop}}\\sum{x}`\\ ，并且 "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected value thrown of a fair, 12-sided die?"
+msgstr "掷一个均匀的 12 面骰子，点数的期望值是多少？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected variance of a fair, 12-sided die?"
+msgstr "掷一个均匀的 12 面骰子，点数的期望方差是多少？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Simulate 10,000 throws in a software package from this die and see if your answers match those "
+"above. Record the average value from the 10,000 throws, call that average :math:`\\overline{x}`."
+msgstr "用软件包模拟掷这个骰子 10,000 次，看看结果是否与上面的答案一致。记录这 10,000 次的平均值，记为 :math:`\\overline{x}`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeat the simulation 10 times, calculating the average value of all the dice throws. Calculate "
+"the mean and standard deviation of the 10 :math:`\\overline{x}` values and *comment* whether the "
+"results match the theoretically expected values."
+msgstr "重复该模拟 10 次，计算所有掷骰子结果的平均值。计算这 10 个 :math:`\\overline{x}` 值的平均值和标准差，并\\ **说明**\\ 结果是否与理论上的期望值一致。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The objective of this question is to recall basic probability rules."
+msgstr "本题的目的是回顾基本的概率规则。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Each value on the die is equally probable, so the expected value thrown will be:"
+msgstr "骰子的每个值出现的概率相等，因此掷出点数的期望值为："
+
+#: univariate-review/univariate-exercises.rst
+msgid "This value is the population mean, :math:`\\mu`."
+msgstr "这个值是总体平均值 :math:`\\mu`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Continuing the notation from the above question we can derive the expected variance as,"
+msgstr "沿用上一题的记号，可以推导出期望方差为："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Simulating 10,000 throws corresponds to 10,000 independent random events, each with 12 mutually "
+"exclusive outcomes, from 1 to 12. The sample mean and variance from my sample was calculated using"
+" this code:"
+msgstr "模拟掷 10,000 次，相当于 10,000 个独立的随机事件，每个事件有 12 种互斥的结果，从 1 到 12。我的样本的平均值和方差是用以下代码计算的："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeating the above simulation 10 times (i.e. 10 independent experiments) produces 10 different "
+"estimates of :math:`\\mu` and :math:`\\sigma^2`. Note, your answer will be slightly different when"
+" you use another seed."
+msgstr ""
+"把上面的模拟重复 10 次（即 10 个独立的实验），得到 :math:`\\mu` 和 :math:`\\sigma^2` 的 10 "
+"个不同的估计值。请注意，使用另一个随机种子时，您的答案会略有不同。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Note that each :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, where "
+":math:`n = 10000`. We know what :math:`\\sigma^2` is in this case: it is our theoretical value of "
+"**11.92**, calculated earlier, and for :math:`n=10000` samples, our theoretical expectation is "
+"that :math:`\\overline{x} \\sim \\mathcal{N}\\left(6.5, 0.00119167\\right)`."
+msgstr ""
+"请注意，每个 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`\\ ，其中 :math:`n = "
+"10000`\\ 。在这里，我们知道 :math:`\\sigma^2` 是多少：它就是前面计算的理论值 **11.92**\\ ；当样本个数为 :math:`n=10000` 时，理论上预期 "
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(6.5, 0.00119167\\right)`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculating the average of those 10 means, let's call that :math:`\\overline{\\overline{x}}`, "
+"shows a value close to 6.5, the theoretical mean."
+msgstr "计算这 10 个平均值的平均值，记为 :math:`\\overline{\\overline{x}}`\\ ，得到的值接近理论平均值 6.5。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculating the variance of those 10 means gives 0.00089 here, against the theoretical 0.00119. A "
+"variance estimated from only 10 values is rough: other seeds give values on both sides of 0.00119."
+msgstr ""
+"计算这 10 个平均值的方差，在这里得到 0.00089，而理论值为 0.00119。只用 10 个值估计的方差是粗略的：使用其他随机种子时，得到的值有的高于、有的低于 0.00119。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At the 95% confidence level, for a sample size of 7, compare and comment on the upper and lower "
+"bounds of the confidence interval that you would calculate if:"
+msgstr "在 95% 置信水平下，样本大小为 7 时，比较在下列情况下计算出的置信区间的上界和下界，并加以评论："
+
+#: univariate-review/univariate-exercises.rst
+msgid "you know the population standard deviation"
+msgstr "已知总体标准差"
+
+#: univariate-review/univariate-exercises.rst
+msgid "you have to estimate it for the sample."
+msgstr "必须由样本估计标准差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume that the calculated standard deviation from the sample, :math:`s` matches the population "
+":math:`\\sigma = 4.19`."
+msgstr "假设由样本计算出的标准差 :math:`s` 与总体的 :math:`\\sigma = 4.19` 相同。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"As a follow up, overlay the probability distribution curves for the normal and "
+":math:`t`-distribution that you would use for a sample of data of size :math:`n=7`."
+msgstr "接下来，把用于大小为 :math:`n=7` 的数据样本的正态分布和 :math:`t` 分布的概率分布曲线叠加在一起。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeat part of this question, using larger sample sizes. At which point does the difference "
+"between the :math:`t`- and normal distributions become *practically* indistinguishable?"
+msgstr "用较大的样本重复本题的一部分。从哪一点开始，\\ :math:`t` 分布与正态分布之间的差异在\\ **实际上**\\ 变得无法区分？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the implication of this?"
+msgstr "这意味着什么？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more "
+"broad)** than the normal distribution, and as a result, the confidence interval is wider as well. "
+"This is because we are less certain of the data's spread when using the estimated variance."
+msgstr "本题的目的是让您自行证明，\\ :math:`t` 分布比正态分布\\ **更宽**\\ ，因此置信区间也更宽。这是因为使用估计的方差时，我们对数据的散布不那么确定。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 95% region spanned by the :math:`t`-distribution with 6 degrees of freedom has upper and lower"
+" limits at :math:`c_t = \\pm` ``scipy.stats.t.ppf((1-0.95)/2, df=6)``, i.e. from **-2.45** to "
+"**2.45**. The equivalent 95% region spanned by the normal distribution is :math:`c_n = \\pm` "
+"``scipy.stats.norm.ppf((1-0.95)/2)``, spanning from **z=-1.96** to **z=1.96**. Everything else in "
+"the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and "
+":math:`c_n`."
+msgstr ""
+"自由度为 6 的 :math:`t` 分布所覆盖的 95% 区域，其上限和下限为 :math:`c_t = \\pm` ``scipy.stats.t.ppf((1-0.95)/2, "
+"df=6)``\\ ，即从 **-2.45** 到 **2.45**\\ 。正态分布所覆盖的相应 95% 区域为 :math:`c_n = \\pm` "
+"``scipy.stats.norm.ppf((1-0.95)/2)``\\ ，从 **z=-1.96** 到 **z=1.96**\\ 。这 2 个不等式中间的其他一切都相同，因此只需比较 "
+":math:`c_t` 和 :math:`c_n`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The question asked to overlay the probability distributions (not cumulative probability "
+"distributions):"
+msgstr "题目要求把概率分布（而不是累积概率分布）叠加在一起："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability density of the normal distribution, as a solid line, and of the t-distribution "
+"with 6 degrees of freedom, as a dashed line, against z from -5 to 5. The t-distribution has a "
+"lower peak, about 0.38 against 0.40, and heavier tails."
+msgstr "正态分布（实线）和自由度为 6 的 t 分布（虚线）的概率密度对 z（从 -5 到 5）的图。t 分布的峰较低，约为 0.38，而正态分布约为 0.40；t 分布的尾部较重。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "where the above figure was generated with this code:"
+msgstr "上图由以下代码生成："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeated use of the above code, but changing :math:`n`, shows that the difference between the "
+"distributions shrinks as :math:`n` grows. Above about 40 degrees of freedom there is little "
+"*practical* difference between them: the 95% critical value of the :math:`t`-distribution is "
+"within about 3% of 1.96, as shown in :ref:`an earlier question <univariate-t-vs-normal-question>`."
+msgstr ""
+"改变 :math:`n` 并反复使用上面的代码，可以看出，\\ :math:`n` 越大，两种分布之间的差异越小。自由度约大于 40 时，它们之间几乎没有\\ **实际上的**\\ 差异：如\\ "
+":ref:`前面的一道题 <univariate-t-vs-normal-question>`\\ 所示，\\ :math:`t` 分布的 95% 临界值与 1.96 相差约在 3% 以内。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This implies that when we do any analysis of large samples of data, say :math:`n>40`, and if those"
+" data are independently sampled, then we can just use the normal distribution's critical value "
+"(e.g. the :math:`\\pm 1.96` value for 95% confidence, which you now know from memory), instead of "
+"looking up the :math:`t`-distribution's values."
+msgstr ""
+"这意味着，当我们分析大的数据样本（例如 :math:`n>40`\\ ）时，如果这些数据是独立抽取的，就可以直接使用正态分布的临界值（例如 95% 置信水平下的 :math:`\\pm "
+"1.96`\\ ，您现在已经记住了这个值），而不必查找 :math:`t` 分布的值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Since the wider values from the :math:`t`-distribution reflect our uncertainty in using an "
+"*estimate of the variance*, rather than the population variance, this result indicates that our "
+"estimated variances are a good estimate of the population variance for largish sample sizes."
+msgstr "由于 :math:`t` 分布的较宽的值反映了使用\\ **方差的估计值**\\ 而不是总体方差所带来的不确定性，这一结果表明，对于较大的样本，估计的方差是总体方差的良好估计。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Engineering data often violate the assumption of independence. In this question you will create "
+"(simulate) sequences of autocorrelated data, i.e. data that lack independence, and investigate how"
+" lack of independence affects our results."
+msgstr "工程数据常常违反独立性假设。在本题中，您将生成（模拟）自相关的数据序列，即缺乏独立性的数据，并研究缺乏独立性如何影响结果。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The simplest form of autocorrelation is what is called lag-1 autocorrelation, when each value, "
+":math:`x_k`, depends directly on the value 1 step back in time, :math:`x_{k-1}` (its correlation "
+"with a value :math:`j` steps back then decays as :math:`\\phi^j`):"
+msgstr ""
+"自相关最简单的形式是所谓的滞后 1 自相关，即每个值 :math:`x_k` 直接取决于时间上前 1 步的值 :math:`x_{k-1}`\\ （它与前 :math:`j` "
+"步的值之间的相关系数按 :math:`\\phi^j` 衰减）："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`a_k` value is a random error and for this question let :math:`a_k \\sim "
+"\\mathcal{N}\\left(\\mu=0, \\sigma^2 = 25.0 \\right)`."
+msgstr ":math:`a_k` 的值是随机误差；在本题中，设 :math:`a_k \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2 = 25.0 \\right)`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Create 3 sequences of autocorrelated data with:"
+msgstr "生成 3 个自相关数据序列，分别为："
+
+#: univariate-review/univariate-exercises.rst
+msgid "A:      :math:`\\qquad \\phi = +0.7` (positively correlated)"
+msgstr "A：      :math:`\\qquad \\phi = +0.7`\\ （正相关）"
+
+#: univariate-review/univariate-exercises.rst
+msgid "B:      :math:`\\qquad \\phi = 0.0` (uncorrelated data)"
+msgstr "B：      :math:`\\qquad \\phi = 0.0`\\ （不相关的数据）"
+
+#: univariate-review/univariate-exercises.rst
+msgid "C:      :math:`\\qquad \\phi = -0.6` (negatively correlated)"
+msgstr "C：      :math:`\\qquad \\phi = -0.6`\\ （负相关）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For case A, B and C perform the following analysis. Repeat the following 1000 times (let :math:`i "
+"= 1, 2, \\ldots, 1000`):"
+msgstr "对于情况 A、B 和 C，进行以下分析。把以下步骤重复 1000 次（设 :math:`i = 1, 2, \\ldots, 1000`\\ ）："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Create a vector of 100 autocorrelated :math:`x` values using the above formula, using the current "
+"level of :math:`\\phi`"
+msgstr "用上面的公式和当前的 :math:`\\phi` 值，生成由 100 个自相关的 :math:`x` 值组成的向量"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Calculate the mean of these 100 values, call it :math:`\\overline{x}_i` and store the result"
+msgstr "计算这 100 个值的平均值，记为 :math:`\\overline{x}_i`\\ ，并保存结果"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At this point you have 1000 :math:`\\overline{x}_i` values for case A, another 1000 "
+":math:`\\overline{x}_i` values for case B, and similarly for case C. Now answer these questions:"
+msgstr ""
+"这时，情况 A 有 1000 个 :math:`\\overline{x}_i` 值，情况 B 有另外 1000 个 :math:`\\overline{x}_i` 值，情况 C "
+"也同样如此。现在回答以下问题："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming independence, which is obviously not correct for 2 of the 3 cases, nevertheless, from "
+"which population should :math:`\\overline{x}` be from, and what are the 2 parameters of that "
+"population?"
+msgstr "假设数据是独立的（显然，对于 3 种情况中的 2 种，这并不正确），那么 :math:`\\overline{x}` 应当来自哪个总体？该总体的 2 个参数是什么？"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Now, using your 1000 simulated means, estimate those two population parameters."
+msgstr "现在，利用您的 1000 个模拟平均值，估计这两个总体参数。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Compare your estimates to the theoretical values."
+msgstr "把您的估计值与理论值进行比较。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Comment on the results, and the implication of this regarding tests of significance (i.e. "
+"statistical tests to see if a significant change occurred or not)."
+msgstr "对结果加以评论，并说明这对显著性检验（即判断是否发生了显著变化的统计检验）有什么影响。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We expect that case B should match the theoretical case the closest, since data from case B are "
+"truly independent, since the autocorrelation parameter is zero. We expect case A and C datasets, "
+"which violate that assumption of independence, to be biased one way or another. This question aims"
+" to see **how** they are biased."
+msgstr ""
+"我们预期情况 B 与理论情况最接近，因为情况 B 的自相关参数为零，其数据是真正独立的。我们预期情况 A 和 C 的数据集由于违反了独立性假设，会以某种方式产生偏差。本题的目的是了解它们\\ "
+"**如何**\\ 产生偏差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You should be able to reproduce the results printed by the code above, because the code seeds its "
+"random number generator, ``np.random.default_rng(37)``, which draws the same random numbers on my "
+"computer as on yours (as long as we all use the same version of NumPy)."
+msgstr ""
+"您应当能够重现上面代码打印的结果，因为代码为随机数生成器设定了种子 ``np.random.default_rng(37)``\\ "
+"，它在我的计算机上和在您的计算机上产生相同的随机数（只要我们使用相同版本的 NumPy）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The first value printed for each case is the standard deviation expected, when independence is "
+"assumed, for the distribution from which the :math:`\\overline{x}_i` values come: "
+":math:`\\overline{x}_i \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/N \\right)`, where :math:`N=100`, "
+"the number of points in the autocorrelated sequence. This result comes from the central limit "
+"theorem, which tells us that :math:`\\overline{x}_i` should be normally distributed, with the same"
+" mean as our individual :math:`x`-values, but have smaller variance. That variance is "
+":math:`\\sigma^2/N`, where :math:`\\sigma^2` is the variance of the distribution from which we "
+"took the raw :math:`x` values."
+msgstr ""
+"每种情况打印的第一个值，是在假设独立的条件下，\\ :math:`\\overline{x}_i` 值所来自的分布的预期标准差：\\ :math:`\\overline{x}_i \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/N \\right)`\\ ，其中 :math:`N=100`\\ "
+"，即自相关序列中的点数。这一结果来自中心极限定理，它告诉我们，\\ :math:`\\overline{x}_i` 应当服从正态分布，其平均值与各个 :math:`x` "
+"值的平均值相同，但方差较小。该方差为 :math:`\\sigma^2/N`\\ ，其中 :math:`\\sigma^2` 是原始 :math:`x` 值所来自的分布的方差。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For this model the raw :math:`x` values have a variance of :math:`25/(1 - \\phi^2)`, which equals "
+"the 25 of the random error only when :math:`\\phi = 0`. The expected standard deviation of the "
+"mean is therefore 0.70 for case A, :math:`\\sqrt{25/100} = \\bf{0.50}` for case B, and 0.62 for "
+"case C."
+msgstr ""
+"对于这个模型，原始 :math:`x` 值的方差为 :math:`25/(1 - \\phi^2)`\\ ，只有当 :math:`\\phi = 0` 时，它才等于随机误差的方差 "
+"25。因此，平均值的预期标准差在情况 A 中为 0.70，在情况 B 中为 :math:`\\sqrt{25/100} = \\bf{0.50}`\\ ，在情况 C 中为 0.62。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But the variance :math:`\\sigma^2/N` of the mean relies on one *crucial* assumption: that those "
+"raw :math:`x` values are independent. We intentionally violated this assumption for case A and C."
+msgstr "但是，平均值的方差 :math:`\\sigma^2/N` 依赖于一个\\ **关键的**\\ 假设：这些原始 :math:`x` 值是独立的。在情况 A 和 C 中，我们有意违反了这个假设。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use the 1000 simulated values of :math:`\\overline{x}_i` and calculate the average of the 1000 "
+":math:`\\overline{x}_i` values and the standard deviation of the 1000 :math:`\\overline{x}_i` "
+"values. Those are the other two values printed for each case."
+msgstr ""
+"我们使用 1000 个模拟的 :math:`\\overline{x}_i` 值，计算这 1000 个 :math:`\\overline{x}_i` 值的平均值，以及这 1000 个 "
+":math:`\\overline{x}_i` 值的标准差。它们就是每种情况打印的另外两个值。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We see in all cases that the mean of the 1000 values nearly matches 0.0. If you run the "
+"simulations again, with a different seed, you will see it above zero, and sometimes below zero for"
+" all 3 cases. So we can conclude that lack of independence *does not* affect the estimated mean."
+msgstr ""
+"可以看到，在所有情况下，这 1000 个值的平均值都几乎等于 0.0。如果用不同的种子再次进行模拟，在全部 3 种情况下，它有时会高于零，有时会低于零。因此可以得出结论：缺乏独立性\\ "
+"**不会**\\ 影响平均值的估计。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The major disagreement is in the variance though. Case B matches the expected value; data that are"
+" positively correlated have an inflated standard deviation, 1.65 against the expected 0.70; data "
+"that are negatively correlated have a deflated standard deviation, 0.32 against the expected 0.62 "
+"when :math:`\\phi=-0.6`."
+msgstr ""
+"不过，主要的不一致在于方差。情况 B 与预期值相符；正相关的数据的标准差偏大，为 1.65，而预期为 0.70；负相关的数据的标准差偏小，\\ :math:`\\phi=-0.6` 时为 "
+"0.32，而预期为 0.62。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This is problematic for the following reason. When doing a test of significance, we construct a "
+"confidence interval:"
+msgstr "这会带来问题，原因如下。进行显著性检验时，我们构造置信区间："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use an estimated standard deviation, :math:`s`, whether that is found from pooling the "
+"variances or found separately (it doesn't really matter), but the main problem is that "
+":math:`s/\\sqrt{n}` does not describe the spread of the mean when the data are not independent:"
+msgstr ""
+"我们使用估计的标准差 :math:`s`\\ ，它可以通过合并方差得到，也可以单独求得（这其实并不重要）；但主要的问题是，当数据不独立时，\\ :math:`s/\\sqrt{n}` "
+"不能描述平均值的散布："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For positive correlations (quite common in industrial data): the mean varies more than "
+":math:`s/\\sqrt{n}` indicates, so our calculated confidence interval will be too narrow. It "
+"excludes zero too often, indicating a statistical difference when there is none."
+msgstr ""
+"对于正相关（在工业数据中相当常见）：平均值的变化大于 :math:`s/\\sqrt{n}` 所表示的程度，因此计算出的置信区间会过窄。它过于频繁地不包含零，从而在没有差异时显示出统计上的差异。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For negative correlations (less common, but still seen in practice): our calculated confidence "
+"interval will be too wide, more likely to span zero, indicating no statistical difference, when in"
+" fact there might be one."
+msgstr "对于负相关（较少见，但在实践中仍会出现）：计算出的置信区间会过宽，更容易包含零，从而在可能存在差异时显示没有统计上的差异。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The main purpose of this question is for you to see what happens when a key assumption is "
+"violated. There are cases when an assumption is violated, but it doesn't affect the result too "
+"much."
+msgstr "本题的主要目的，是让您看到违反一个关键假设时会发生什么。有些情况下，即使违反了某个假设，对结果的影响也不太大。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this particular example there is a known theoretical relationship between :math:`\\phi` and the"
+" inflated/deflated variance that can be derived (with some difficulty). But in most situations the"
+" effect of violating assumptions is too difficult to derive mathematically, so we use computer "
+"power to do the work for us: but then we still have to spend time thinking and interpreting the "
+"results."
+msgstr ""
+"在这个例子中，\\ :math:`\\phi` "
+"与方差的增大或减小之间存在已知的理论关系，可以推导出来（有一定难度）。但在大多数情况下，违反假设的影响太难用数学方法推导，因此我们利用计算机来完成这项工作：不过，我们仍然必须花时间思考和解释结果。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Sulphur dioxide is a byproduct from ore smelting, coal-fired power stations, and other sources."
+msgstr "二氧化硫是矿石冶炼、燃煤发电站和其他来源产生的副产物。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"These 11 samples of sulphur dioxide, SO\\ :sub:`2`, measured in parts per billion [ppb], were "
+"taken from our plant.  Environmental regulations require us to report the 90% confidence interval "
+"for the mean SO\\ :sub:`2` value."
+msgstr "以下 11 个二氧化硫 SO\\ :sub:`2` 样本取自我们的工厂，单位为十亿分率 [ppb]。环境法规要求我们报告 SO\\ :sub:`2` 平均值的 90% 置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the confidence interval that must be reported, given that the sample average of these 11 "
+"points is 181.9 ppb and the sample standard deviation is 106.8 ppb?"
+msgstr "已知这 11 个点的样本平均值为 181.9 ppb，样本标准差为 106.8 ppb，必须报告的置信区间是什么？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Why might Environment and Climate Change Canada require you to report the confidence interval "
+"instead of the mean?"
+msgstr "加拿大环境与气候变化部（Environment and Climate Change Canada）为什么可能要求您报告置信区间，而不是平均值？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the 11 values are independent and normally distributed, the mean SO\\ :sub:`2` value, "
+":math:`\\overline{x} \\sim \\mathcal{N}\\left\\{\\mu, \\sigma^2/n \\right\\}`, where :math:`\\mu` "
+"and :math:`\\sigma^2` are the mean and variance of the distribution from which the raw values "
+"come. The central limit theorem cannot be relied on with only 11 values, and these values are "
+"right-skewed, so the 90% level is approximate."
+msgstr ""
+"假设这 11 个值是独立的并且服从正态分布，则 SO\\ :sub:`2` 平均值 :math:`\\overline{x} \\sim \\mathcal{N}\\left\\{\\mu, "
+"\\sigma^2/n \\right\\}`\\ ，其中 :math:`\\mu` 和 :math:`\\sigma^2` 是原始值所来自的分布的平均值和方差。只有 11 "
+"个值时，不能依靠中心极限定理，而且这些值是右偏的，因此 90% 的水平是近似的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using the estimate :math:`s = 106.8` for :math:`\\sigma` we can construct the :math:`z`-value and "
+"confidence interval.  :math:`z` will be :math:`t`-distributed with :math:`n-1 = 10` degrees of "
+"freedom, so :math:`c_t = 1.81`  At the 90% confidence level we can then write:"
+msgstr ""
+"用估计值 :math:`s = 106.8` 代替 :math:`\\sigma`\\ ，可以构造 :math:`z` 值和置信区间。\\ :math:`z` 服从自由度为 :math:`n-1 "
+"= 10` 的 :math:`t` 分布，因此 :math:`c_t = 1.81`\\ 。于是，在 90% 置信水平下可以写出："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Environment and Climate Change Canada may require the confidence interval since in addition to "
+"providing an estimate of the mean (just the midpoint of the CI), it also provides an *estimate of "
+"the spread* -- variability in your process -- if :math:`n` is known, without requiring access to "
+"the raw data."
+msgstr ""
+"加拿大环境与气候变化部可能要求提供置信区间，因为它除了给出平均值的估计值（即置信区间的中点）之外，在已知 :math:`n` 时，还给出\\ **散布的估计值**\\ "
+"，即过程的变异，而不需要查看原始数据。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A wide CI gives an indication that you might in fact be polluting too much on some days, and "
+"compensating on others, which is not desirable.  The confidence interval's width can also be "
+"compared between plants to find the most variable polluters."
+msgstr "宽的置信区间表明，您实际上可能在某些日子污染过多，而在另一些日子加以补偿，这是不理想的。还可以比较各工厂的置信区间的宽度，以找出排放变化最大的污染者。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude,"
+" but quick test often used to measure the effect of polymer additives that are mixed with the "
+"concrete to improve workability."
+msgstr "混凝土坍落度试验用来检验混凝土的流动性，即和易性。这种试验比较粗略，但速度快，常用来测量与混凝土混合以改善和易性的聚合物添加剂的效果。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped "
+"mold, in layers, until it is full. The mold is then lifted vertically off the concrete. The height"
+" of the mold minus the height of the remaining concrete pile is called the \"slump\", as shown in "
+"this `figure from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_."
+msgstr ""
+"混凝土混合料在配制时加入聚合物添加剂。把混合料分层装入锥形模具，直到装满。然后把模具从混凝土上垂直提起。模具的高度减去剩下的混凝土堆的高度，称为“坍落度”（\\ *slump*\\ ），如这幅\\"
+" `来自 Wikipedia 的图 <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`__\\ 所示。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed "
+"outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the "
+"slump as the vertical distance from the top of the mould to the top of the pile. In the drawing "
+"labelled Collapse the pile has spread out and the slump is more than half the height of the mould."
+" In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled"
+" True slump the pile keeps its shape and the slump is small."
+msgstr ""
+"三幅显示坍落度试验结果的图。每幅图用虚线轮廓表示锥形模具，用实线轮廓表示提起模具后剩下的混凝土堆，用模具顶部到混凝土堆顶部的竖直距离表示坍落度。在标为 "
+"Collapse（崩塌）的图中，混凝土堆已经摊开，坍落度大于模具高度的一半。在标为 Shear（剪切）的图中，混凝土堆的顶部沿一侧滑落。在标为 True "
+"slump（真实坍落）的图中，混凝土堆保持其形状，坍落度较小。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your company provides the polymer additive, and you are developing an improved polymer "
+"formulation, call it B, that hopefully provides the same slump values as your existing polymer, "
+"call it A. Formulation B costs less money than A, but you don't want to upset, or lose, customers "
+"by varying the slump value too much."
+msgstr ""
+"贵公司供应这种聚合物添加剂，您正在开发一种改进的聚合物配方，称为 B，希望它能得到与现有聚合物（称为 A）相同的坍落度。配方 B 的成本低于 "
+"A，但您不希望因为坍落度变化太大而使客户不满或失去客户。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You have a single day to run your tests (experiments). Preparation, mixing times, measurement and "
+"clean up take 1 hour, only allowing you to run 10 experiments. Describe all precautions, and why "
+"you take these precautions, when planning and executing your experiment. Be very specific in your "
+"answer (use bullet points)."
+msgstr ""
+"您只有一天时间进行试验（实验）。准备、混合、测量和清理共需 1 小时，因此只能进行 10 "
+"次实验。说明在计划和进行实验时要采取的所有预防措施，以及采取这些措施的原因。回答要非常具体（使用要点的形式）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "The following slump values were recorded over the course of the day:"
+msgstr "一天之中记录了以下坍落度："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Additive"
+msgstr "添加剂"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm]"
+msgstr "坍落度 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is your conclusion on the performance of the new polymer formulation (system B)?  Your "
+"conclusion must either be \"send the polymer engineers back to the lab\" or \"let's start making "
+"formulation B for our customers\". Explain your choice clearly."
+msgstr "对于新聚合物配方（系统 B）的性能，您的结论是什么？您的结论必须是“让聚合物工程师回实验室去”或“开始为客户生产配方 B”二者之一。请清楚地解释您的选择。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To help you, :math:`\\overline{x}_A = 4.6` and :math:`s_A = 0.97`. For system B: "
+":math:`\\overline{x}_B = 5.62` and :math:`s_B = 0.69`."
+msgstr ""
+"供您参考：\\ :math:`\\overline{x}_A = 4.6`\\ ，\\ :math:`s_A = 0.97`\\ 。对于系统 B：\\ :math:`\\overline{x}_B"
+" = 5.62`\\ ，\\ :math:`s_B = 0.69`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Note*: In your answer you must be clear on which assumptions you are using and, where necessary, "
+"why you need to make those assumptions."
+msgstr "**说明**\\ ：在答案中，您必须清楚地说明使用了哪些假设，并在必要时说明为什么需要作出这些假设。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Describe the circumstances under which you would rather use a paired test for differences between "
+"polymer A and B."
+msgstr "说明在什么情况下，您宁愿使用配对检验来判断聚合物 A 与 B 之间的差异。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What are the advantage(s) of the paired test over the unpaired test?"
+msgstr "与非配对检验相比，配对检验有哪些优点？"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Clearly explain which assumptions are used for paired tests, and why they are likely to be true in"
+" this case?"
+msgstr "清楚地解释配对检验使用了哪些假设，以及为什么这些假设在这种情况下很可能成立。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The slump tests were actually performed in a paired manner, where pairing was performed based on "
+"the cement supplier. Five different cement suppliers were used:"
+msgstr "坍落度试验实际上是以配对的方式进行的，按水泥供应商配对。使用了五家不同的水泥供应商："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Supplier"
+msgstr "供应商"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm] from A"
+msgstr "A 的坍落度 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm] from B"
+msgstr "B 的坍落度 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use these data, and provide, if necessary, an updated recommendation to your manager."
+msgstr "使用这些数据，必要时向您的经理提出更新后的建议。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The basic rule is to control what you can and randomize against what you cannot. Some of these "
+"items are:"
+msgstr "基本规则是：能控制的就加以控制，不能控制的就进行随机化。其中的一些项目有："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Control: clean equipment thoroughly between runs."
+msgstr "控制：在各次实验之间彻底清洗设备。"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Control: other factors that might affect the slump: temperature, humidity."
+msgstr "控制：可能影响坍落度的其他因素：温度、湿度。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Control: ensure the same person prepares all mixtures, or randomize the allocation of people if "
+"you have to use more than 1 person. Don't let person 1 prepare all the A mixtures and person 2 the"
+" B mixtures."
+msgstr "控制：确保由同一个人配制所有混合料；如果必须使用 1 个以上的人，则对人员的分配进行随机化。不要让第 1 个人配制所有 A 混合料，而让第 2 个人配制所有 B 混合料。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Control: mixing times and how the mixture is created could have an effect. This should ideally be "
+"done by the same person."
+msgstr "控制：混合时间以及混合料的配制方式可能有影响。理想情况下，这项工作应由同一个人完成。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomize the order of all the A and B experiments: don't run all the A's, then all the B's, as "
+"that will confound with other factors. For example, even though temperature might vary during the "
+"day, if we randomize the run order, then we prevent temperature from affecting the results."
+msgstr ""
+"对所有 A 和 B 实验的顺序进行随机化：不要先进行所有 A 实验，再进行所有 B "
+"实验，因为那样会与其他因素混杂。例如，尽管温度可能在一天中有变化，但如果对实验顺序进行随机化，就可以防止温度影响结果。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use raw materials (cement, binder, other ingredients) from all possible suppliers. And the "
+"supplier raw materials should be representative."
+msgstr "使用来自所有可能的供应商的原材料（水泥、粘结剂、其他成分）。而且供应商的原材料应当具有代表性。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We will initially assume that :math:`\\mu_A = \\mu_B`, in other words, the outcome is \"let's "
+"start making formulation B for our customers\". We will construct a confidence interval for the "
+"difference, :math:`\\mu_B - \\mu_A` and interpret that CI."
+msgstr ""
+"我们首先假设 :math:`\\mu_A = \\mu_B`\\ ，换句话说，结论是“开始为客户生产配方 B”。我们将构造差异 :math:`\\mu_B - \\mu_A` "
+"的置信区间，并解释这个置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the slump values within each group are independent, which will be true if we take the "
+"precautions above."
+msgstr "假设每组内的坍落度值是独立的；如果采取上述预防措施，这一点就成立。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With only five values per group we also assume the slump values are normally distributed; the "
+"central limit theorem cannot be relied on at this sample size. Then :math:`\\overline{x}_A \\sim "
+"\\mathcal{N}\\left(\\mu_A, \\sigma_A^2/n_A \\right)` and :math:`\\overline{x}_B \\sim "
+"\\mathcal{N}\\left(\\mu_B, \\sigma_B^2/n_B \\right)`."
+msgstr ""
+"由于每组只有五个值，还要假设坍落度值服从正态分布；在这样的样本大小下，不能依靠中心极限定理。于是 :math:`\\overline{x}_A \\sim "
+"\\mathcal{N}\\left(\\mu_A, \\sigma_A^2/n_A \\right)`\\ ，\\ :math:`\\overline{x}_B \\sim "
+"\\mathcal{N}\\left(\\mu_B, \\sigma_B^2/n_B \\right)`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the variances are the same: :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`: this is required"
+" to simplify the next step."
+msgstr "假设方差相同：\\ :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`\\ ：这是简化下一步所需要的。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the :math:`\\overline{x}_A` and :math:`\\overline{x}_B` means are independent. This allows "
+"us to calculate a variance value, :math:`\\mathcal{V} \\left\\{\\overline{x}_B - \\overline{x}_A "
+"\\right\\}` from which we can create a :math:`z`-value for :math:`\\mu_B - \\mu_A`:"
+msgstr ""
+"假设平均值 :math:`\\overline{x}_A` 和 :math:`\\overline{x}_B` 相互独立。这样就可以计算方差 :math:`\\mathcal{V} "
+"\\left\\{\\overline{x}_B - \\overline{x}_A \\right\\}`\\ ，并由此得到 :math:`\\mu_B - \\mu_A` 的 "
+":math:`z` 值："
+
+#: univariate-review/univariate-exercises.rst
+msgid "That denominator variance can be written as:"
+msgstr "分母中的方差可以写为："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"using our previous assumption that the variances are equal. We can verify this with an "
+":math:`F`-test, but won't do it here."
+msgstr "这里用到了前面关于方差相等的假设。可以用 :math:`F` 检验来验证这一点，但这里不做。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because we do not have an external estimate of the variance, :math:`\\sigma^2`, available, we must"
+" assume a good estimate for it can be found by  pooling the estimated variances of the group A and"
+" B samples (which requires our equal variance assumption from earlier)."
+msgstr "由于没有方差 :math:`\\sigma^2` 的外部估计值，我们必须假设，合并 A 组和 B 组样本的估计方差可以得到它的良好估计（这需要前面的方差相等假设）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This pooling also gives us 8 degrees of freedom for the :math:`t`-distribution, which is how the "
+":math:`z`-value is distributed."
+msgstr "这种合并还使 :math:`t` 分布有 8 个自由度，\\ :math:`z` 值就服从这个分布。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using that :math:`z`-value and filling our assumed difference of zero for the true means, we can "
+"construct a 95% confidence interval:"
+msgstr "使用这个 :math:`z` 值，并代入真实平均值之差为零的假设，可以构造 95% 置信区间："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The statistical conclusion is that these data **do not show a difference between formulation A and"
+" B** at the 95% level, since the CI spans zero. However, the practical interpretation is that zero"
+" lies close to one end of the CI, and the CI is wide: the data cannot rule out a slump that is as "
+"much as 2.2 cm higher with formulation B. This should cause us to stop, and really consider the "
+"risk of the statistical conclusion."
+msgstr ""
+"统计上的结论是，由于置信区间包含零，在 95% 的水平下，这些数据\\ **没有显示出配方 A 与 B 之间存在差异**\\ "
+"。不过，实际的解释是，零靠近置信区间的一端，而且置信区间很宽：数据无法排除配方 B 的坍落度高出多达 2.2 cm 的可能性。这应当使我们停下来，认真考虑这个统计结论的风险。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If one of the data points were in error just slightly, or if we ran a single additional "
+"experiment, it is quite possible the CI will *not span zero* anymore. In my mind, this risk is too"
+" great, and we risk upsetting the customers."
+msgstr "如果其中一个数据点稍有误差，或者再多进行一次实验，置信区间很可能就\\ **不再包含零**\\ 。在我看来，这一风险太大，可能会使客户不满。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So my conclusion would be to \"send the polymer engineers back to the lab\" and have them improve "
+"their formulation until the whole CI lies inside the range of slump differences that customers "
+"would not notice."
+msgstr "因此，我的结论是“让聚合物工程师回实验室去”，请他们改进配方，直到整个置信区间都位于客户不会察觉的坍落度差异范围之内。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A paired test should be used when there is something in common *within* pairs of samples in group "
+"A and B, but that commonality does not extend between the pairs. Some examples:"
+msgstr "当 A 组和 B 组的样本在每一对\\ **之内**\\ 具有某种共同之处，而这种共同之处不延伸到各对之间时，应当使用配对检验。一些例子："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing is appropriate: person 1 mixes polymer for test A and B; person 2 mixes polymer for test A"
+" and B (but with different time and agitation level than person 1); person 3 mixes ... *etc*"
+msgstr "适合配对：第 1 个人为试验 A 和 B 混合聚合物；第 2 个人为试验 A 和 B 混合聚合物（但时间和搅拌程度与第 1 个人不同）；第 3 个人混合……，等等"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing *not* appropriate: person 1 mixes all the polymer A samples; person 2 mixes all the "
+"polymer B samples (pairing won't fix this, and even the unpaired results will be inaccurate - see "
+"precautions mentioned above)."
+msgstr "\\ **不**\\ 适合配对：第 1 个人混合所有聚合物 A 的样本；第 2 个人混合所有聚合物 B 的样本（配对不能解决这个问题，即使是非配对的结果也不准确，见上面提到的预防措施）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing appropriate: you only have enough cement and raw materials to create the concrete mixture "
+"for 2 samples: one for A and one for B. You repeat this 5 times, each time using a different "
+"supplier's raw materials."
+msgstr "适合配对：您的水泥和原材料只够配制 2 个样本的混凝土混合料：一个用于 A，一个用于 B。您把这个过程重复 5 次，每次使用不同供应商的原材料。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In other words, pairing applies when each A result has a partner B result that shares the same "
+"conditions (the person, the raw materials)."
+msgstr "换句话说，当每个 A 结果都有一个条件（人员、原材料）相同的 B 结果与之对应时，就适合配对。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The one advantage of the paired test is that it will cancel out any effect that is common between "
+"the pairs (whether that effect actually affects the slump value or not). Pairing is a way to guard"
+" against *potential effect*."
+msgstr "配对检验的一个优点是，它会抵消每一对所共有的任何影响（无论这种影响是否真的改变坍落度）。配对是防范\\ **潜在影响**\\ 的一种方法。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This makes the test more sensitive to the difference actually being tested for (formulation A vs "
+"B) and prevents confounding from the effect we are not testing for (suppliers' raw material)."
+msgstr "这使检验对真正要检验的差异（配方 A 对 B）更灵敏，并防止与我们不打算检验的影响（供应商的原材料）混杂。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Unpaired tests, but with randomization will only prevent us from being misled, however that "
+"supplier effect is still present in the 10 experimental values. The 5 difference values used in "
+"the paired tests will be free from that effect."
+msgstr "非配对检验如果进行随机化，只能防止我们被误导，但供应商的影响仍然存在于 10 个实验值中。配对检验所用的 5 个差值则不受这种影响。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing requires/assumes that the paired objects have something in common (e.g. a common bias due "
+"to the cement raw material). This common bias will be cancelled out once we calculate the "
+"difference in measurements."
+msgstr "配对要求（假设）配对的对象具有某种共同之处（例如水泥原材料造成的共同偏差）。一旦计算测量值之差，这种共同偏差就会被抵消。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The difference values calculated, :math:`w_i`, are assumed to be independent. This is likely true "
+"in this case because each raw material supplier is different (unrelated) to the other."
+msgstr "假设计算出的差值 :math:`w_i` 是独立的。在这种情况下，这很可能成立，因为各原材料供应商互不相同（互不相关）。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With only 5 differences, the :math:`w_i` values are also assumed to be normally distributed, so "
+"that the average of these differences, :math:`\\overline{w} \\sim \\mathcal{N}\\left(\\mu_w, "
+"\\sigma_w^2/n \\right)`; the central limit theorem cannot be relied on at this sample size."
+msgstr ""
+"由于只有 5 个差值，还要假设 :math:`w_i` 的值服从正态分布，这样，这些差值的平均值 :math:`\\overline{w} \\sim "
+"\\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)`\\ ；在这样的样本大小下，不能依靠中心极限定理。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 5 difference values are :math:`w_i = \\left[ 0.6,\\,\\, 1.2,\\,\\, 1.4,\\,\\, -0.3, \\,\\, 2.2"
+"  \\right]` and the average difference value is :math:`\\overline{w} = 1.02` and its estimated "
+"variance is :math:`s_w^2 = 0.872`."
+msgstr ""
+"5 个差值为 :math:`w_i = \\left[ 0.6,\\,\\, 1.2,\\,\\, 1.4,\\,\\, -0.3, \\,\\, 2.2  \\right]`\\ ，平均差值为 "
+":math:`\\overline{w} = 1.02`\\ ，其方差的估计值为 :math:`s_w^2 = 0.872`\\ 。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Create the :math:`z`-value against the :math:`t`-distribution with 4 degrees of freedom "
+"(:math:`c_t = 2.78`), at the 95% confidence level, and unpack it into a confidence interval."
+msgstr "在 95% 置信水平下，根据自由度为 4 的 :math:`t` 分布（\\ :math:`c_t = 2.78`\\ ）构造 :math:`z` 值，并把它展开为置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The interpretation is that the true difference in slump, :math:`\\mu_w`, when accounting for "
+"variation from the cement raw material, is again not statistically significant, at the 95% "
+"confidence level."
+msgstr "其解释是，在考虑了水泥原材料的变异之后，坍落度的真实差异 :math:`\\mu_w` 在 95% 置信水平下仍然不具有统计显著性。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Practically though, there is a bit of a risk, because zero lies close to one end of the confidence"
+" interval. I would be reluctant to hinge my company's profitability on this result, especially "
+"with the fact that there are only 5 pairs.  So my personal conclusion would be to still \"send the"
+" polymer engineers back to the lab\"."
+msgstr "不过在实际中仍有一点风险，因为零靠近置信区间的一端。我不愿意让公司的盈利取决于这一结果，尤其是考虑到只有 5 对数据。所以，我个人的结论仍然是“让聚合物工程师回实验室去”。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are planning a series of experiments to test alternative conditions in a store and see which "
+"conditions lead to higher sales."
+msgstr "您正在计划一系列实验，以测试商店中的不同条件，并了解哪些条件能带来更高的销售额。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Which practical steps would you take to ensure independence in the experimental data, when "
+"investigating:"
+msgstr "在研究以下内容时，您会采取哪些实际步骤来确保实验数据的独立性："
+
+#: univariate-review/univariate-exercises.rst
+msgid "adjustable halogen lighting: **A** = soft and dim lighting and **B** = brighter lighting"
+msgstr "可调节的卤素灯照明：\\ **A** = 柔和、昏暗的照明，\\ **B** = 较明亮的照明"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"alternative shelving: **A** = solid white metal shelves and **B** = commercial stainless steel "
+"racking"
+msgstr "不同的货架：\\ **A** = 实心的白色金属货架，\\ **B** = 商用不锈钢架"
+
+#: univariate-review/univariate-exercises.rst
+msgid "*By Cameron DiPietro and Andrew Haines*"
+msgstr "*By Cameron DiPietro and Andrew Haines*\\ （作者：Cameron DiPietro 和 Andrew Haines）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomization is expensive and inconvenient; however, the high cost is to ensure that the results "
+"attained in each study are not affected by unmeasured disturbances. We also have to take care to "
+"control measured disturbances as far as possible."
+msgstr "随机化既昂贵又不方便；但付出这样高的代价，是为了确保每项研究得到的结果不受未测量的干扰的影响。我们还必须注意尽可能控制已测量的干扰。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To ensure independence when investigating adjustable halogen lighting: A = soft and dim lighting "
+"and B = brighter lighting, the following experiments and conditions may be run:"
+msgstr "在研究可调节的卤素灯照明（A = 柔和、昏暗的照明，B = 较明亮的照明）时，为了确保独立性，可以采用以下实验和条件："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"All light fixtures are changed correctly during the swap from A to B and the same scenario from B "
+"to A"
+msgstr "从 A 换到 B 时，正确更换所有灯具；从 B 换到 A 时也一样"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep prices of all products the same during days with A lighting and days with B lighting"
+msgstr "在使用 A 照明的日子和使用 B 照明的日子，所有产品的价格保持相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Do not inform customers of A to B swap or B to A swap in lighting"
+msgstr "不要告知顾客照明从 A 换到 B 或从 B 换到 A"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure product quality"
+msgstr "确保产品质量"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use the same amount of voltage throughout the store for each lighting arrangement"
+msgstr "对于每种照明布置，整个商店使用相同的电压"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep the store stocked the same for everyday during experiment"
+msgstr "在实验期间，商店每天的库存保持相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use random days for each light fixture"
+msgstr "随机选择使用每种灯具的日子"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Maintain the same advertisements for the store during the study"
+msgstr "在研究期间，商店的广告保持不变"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Do not inform employees of lighting swaps to ensure identical employee to customer relationships"
+msgstr "不要告知员工照明的更换，以确保员工与顾客的关系保持一致"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Compensate for any holiday or unexpected short days of store hours"
+msgstr "对节假日或意外缩短营业时间的日子进行补偿"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Have employees work randomized shifts to ensure no patterns in employees moods during light "
+"fixture swaps"
+msgstr "让员工按随机安排的班次工作，以确保更换灯具期间员工的情绪没有规律性的变化"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Employees have the same mindset to customers (if a retail business) during both A and B lighting "
+"arrangements"
+msgstr "在 A 和 B 两种照明布置下，员工对顾客的态度相同（如果是零售商店）"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If lighting A and B are installed simultaneously, then it might be possible to even run different "
+"tests during the day, randomly allocated."
+msgstr "如果同时安装了照明 A 和 B，那么甚至可以在一天之中进行随机分配的不同试验。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To ensure independence when investigating alternative shelving: A = solid white metal shelves and "
+"B = commercial stainless steel racking, the following experiments and conditions may be run:"
+msgstr "在研究不同的货架（A = 实心的白色金属货架，B = 商用不锈钢架）时，为了确保独立性，可以采用以下实验和条件："
+
+#: univariate-review/univariate-exercises.rst
+msgid "Shelving size remains the same and in the same location"
+msgstr "货架的尺寸保持不变，并位于相同的位置"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Identical product placement on both shelves A and B, if possible"
+msgstr "如有可能，在货架 A 和 B 上以相同的方式摆放产品"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Being able to control everything other than the variable being studied of shelves"
+msgstr "能够控制除所研究的货架变量之外的一切"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Distances between shelves identical"
+msgstr "货架之间的距离相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure employees have the same mindset during each customer visit"
+msgstr "确保员工在每位顾客来店时的态度相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Identical number of items per shelf"
+msgstr "每个货架上的商品数量相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Same shelf distances from checkout"
+msgstr "货架到收银台的距离相同"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Clean each shelf in the same manner for both A and B"
+msgstr "对 A 和 B，以相同的方式清洁每个货架"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep prices and sales the same throughout the study period"
+msgstr "在整个研究期间，价格和促销活动保持不变"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Clearly the shelf study cannot be easily implemented, since the logistics of unstocking, removing "
+"shelf A, replacing with shelf B and restocking them is extremely costly."
+msgstr "显然，货架研究不容易实施，因为清空货架、拆除货架 A、换上货架 B 并重新上货的后勤成本极高。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One thing to consider in such cases is to run the experiments in two separate stores that are as "
+"similar as possible in all other respects (e.g. built in the area with similar profiles of "
+"customers, similar store layout, etc.). With one store for each type of shelving, the shelving is "
+"confounded with every other difference between the two stores, so the stores should swap their "
+"shelving part-way through the study, or several stores should be used for each type of shelving."
+msgstr ""
+"在这种情况下，可以考虑在两家分开的商店中进行实验，这两家商店在所有其他方面都应尽可能相似（例如位于顾客构成相似的地区、店面布局相似等）。如果每种货架只用一家商店，货架就与两家商店之间的所有其他差异相混杂，因此，两家商店应当在研究进行到中途时互换货架，或者每种货架都使用多家商店。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question gives you exposure to analyzing a larger data set than seen in the preceding "
+"questions."
+msgstr "这道题让您有机会分析一个比前面各题更大的数据集。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your manager has asked you to describe the flow rate characteristics of the overhead stream "
+"leaving the top of the `distillation column <https://en.wikipedia.org/wiki/Fractionating_column>`_"
+" at your plant. You are able to download one month of data, `available from this website "
+"<https://openmv.net/info/distillate-flow>`_, from 1 March to 31 March, taken at one minute "
+"intervals to answer this question."
+msgstr ""
+"您的经理要求您描述工厂中\\ `精馏塔 <https://en.wikipedia.org/wiki/Fractionating_column>`__\\ "
+"塔顶流出的物流的流量特性。您可以下载一个月的数据（\\ `可从这个网站获取 <https://openmv.net/info/distillate-flow>`__\\ ），从 3 月 1 日到 "
+"3 月 31 日，每隔一分钟采集一次，用来回答这个问题。"

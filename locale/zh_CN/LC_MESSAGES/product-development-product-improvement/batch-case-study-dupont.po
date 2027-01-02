@@ -1,0 +1,736 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Learning from batch trajectories: the DuPont polymerization reactor"
+msgstr "从批次轨迹中学习：DuPont 聚合反应器"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This is the first of three case studies on batch data. A principal component model of the "
+"trajectories finds which batches differ from the rest, names the variables and the times at which "
+"they differ, and shows what such a model cannot detect."
+msgstr "这是关于批次数据的三个案例研究中的第一个。对轨迹建立的主成分模型可以找出哪些批次与其余批次不同，指出差异所在的变量和时间，并说明这样的模型不能检测到什么。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`second <APPS_batch_case_sbr>` adds final quality and uses PLS. The :ref:`third "
+"<APPS_batch_case_fmc>` joins several blocks in a multiblock model. All three plot the raw "
+"trajectories, fit a few components, examine the batches singled out, and confirm each finding in "
+"the raw data."
+msgstr ""
+":ref:`第二个案例 <APPS_batch_case_sbr>`\\ 加入最终质量，并使用 PLS。\\ :ref:`第三个案例 <APPS_batch_case_fmc>`\\ "
+"在一个多块模型中把多个数据块结合起来。三个案例都绘制原始轨迹，拟合少数几个成分，检查被挑出的批次，并在原始数据中确认每一项发现。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nylon is made in two stages in an industrial batch reactor: an hour of charging and solvent "
+"removal, then a controlled pressure and temperature ramp to the final polymer."
+msgstr "尼龙在工业批次反应器中分两个阶段制造：先用一个小时进行投料和脱除溶剂，然后按受控的压力和温度变化过程得到最终的聚合物。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The critical quality property is measured in the laboratory 12 hours or more after the batch ends."
+" The laboratory result arrives too late to correct the batch it belongs to, and only after the "
+"next few batches have started."
+msgstr "关键的质量属性在批次结束 12 小时或更长时间之后在实验室测量。实验室结果来得太迟，无法修正它所属的批次，而且这时后面的几个批次已经开始。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Ten trajectories are recorded per batch: three reactor temperatures, three pressures, two flow "
+"rates, and two temperatures of the heating medium, which the tag names split into a heating and a "
+"cooling one."
+msgstr "每个批次记录十条轨迹：三个反应器温度、三个压力、两个流量，以及加热介质的两个温度；变量（\\ *tag*\\ ）的名称把这两个温度分为加热介质温度和冷却介质温度。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches of "
+"100 time intervals, supplied scaled. The process is well automated, so the original authors only "
+"discarded a few observations before the start and after the end of each batch, and warped no time "
+"axis. Every batch has the same length, and a step that came early or late remains visible in the "
+"trajectories."
+msgstr ""
+"这是 Nomikos 和 MacGregor（1995）所用的示例，数据由 DuPont 提供：55 个批次，每个批次 100 "
+"个时间间隔，提供时已经过缩放。该过程自动化程度很高，因此原作者只舍弃了每个批次开始之前和结束之后的少数几个观测，没有对任何时间轴进行规整。每个批次的长度都相同，来得早或来得晚的步骤在轨迹中仍然可以看到。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"From the laboratory records, batches 40, 41, 42, 50, 51, 53, 54 and 55 were well outside the "
+"quality limit, and batches 38, 45, 46, 49 and 52 above or close to it. The models never use that "
+"list: each is a PCA of the trajectories alone, poor batches included, and the list is compared "
+"afterwards with what the trajectories reveal."
+msgstr ""
+"根据实验室记录，批次 40、41、42、50、51、53、54 和 55 远远超出质量限值，批次 38、45、46、49 和 52 "
+"高于或接近该限值。模型从不使用这份名单：每个模型都只是对轨迹（包括质量差的批次）所作的 PCA，之后再把名单与轨迹所揭示的内容进行比较。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The data"
+msgstr "数据"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The `polymerization dataset <https://openmv.net/info/polymerization>`_ is one table of 5500 rows, "
+"one per sample, with a batch identifier and a time index. ``load_dupont``, in the `process_improve"
+" <https://github.com/kgdunn/process-improve>`_ package, downloads it and splits it into one data "
+"frame per batch, 100 samples by 10 tags."
+msgstr ""
+"`polymerization 数据集 <https://openmv.net/info/polymerization>`__ 是一张 5500 行的表，每个样本一行，带有批次标识和时间序号。\\"
+" `process_improve <https://github.com/kgdunn/process-improve>`__ 软件包中的 ``load_dupont`` "
+"下载该数据集，并把它拆分为每个批次一个数据框，每个数据框为 100 个样本乘 10 个变量。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Samples are numbered from 0 on this page, as the rows of those data frames are. The time column of"
+" the file and the source papers number the same samples from 1, so sample 56 on this page is time "
+"period 57 there."
+msgstr "本页的样本从 0 开始编号，与这些数据框中的行一致。文件中的时间列和原始论文则把同样的样本从 1 开始编号，因此本页的样本 56 就是那里的时间段 57。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Plotting one tag for every batch, a few of them in colour, is the first check. The trajectories "
+"overlay well with no alignment applied, and a few batches are visibly unusual in the cooling-"
+"medium temperature ``TempC-1`` and in ``Press-1``, while the two flow rates are noisy in every "
+"batch."
+msgstr ""
+"第一项检查是绘制所有批次的同一个变量，并把其中少数几个批次用彩色表示。不作任何对齐，各条轨迹也重叠得很好；少数几个批次在冷却介质温度 ``TempC-1`` 和 ``Press-1`` "
+"上明显不寻常，而两个流量在每个批次中都有很大的噪声。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags of the 55 batches overlaid in grey with batch 49 in orange and batch 54 in aqua; the "
+"cooling-medium temperature of batch 49 turns down before the others and falls more gradually, "
+"sitting below them over samples 56 to 65, and the pressure step of batch 54 comes about 20 samples"
+" later than in most batches; batches 50 to 55 all have a late step."
+msgstr ""
+"55 个批次的四个变量，以灰色叠加显示，批次 49 为橙色，批次 54 为青绿色；批次 49 的冷却介质温度比其他批次更早开始下降，并且下降得更平缓，在样本 56 到 65 之间低于其他批次；批次"
+" 54 的压力阶跃比大多数批次晚约 20 个样本；批次 50 到 55 的阶跃都较晚。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four of the ten tags for all 55 batches (grey), with batch 49 (orange) and batch 54 (aqua) drawn "
+"on top. The cooling-medium temperature of batch 49 turns down before the other batches and falls "
+"more gradually, so it sits below them over samples 56 to 65 before rejoining. The pressure step of"
+" batch 54 in ``Press-1`` comes about 20 samples later than in most batches, a late step that "
+"batches 50 to 55 share. Its reactor temperature ``TempR-1`` runs slightly below that of the other "
+"batches over the first 20 samples."
+msgstr ""
+"十个变量中的四个，显示全部 55 个批次（灰色），并在上面画出批次 49（橙色）和批次 54（青绿色）。批次 49 的冷却介质温度比其他批次更早开始下降，并且下降得更平缓，因此在样本 56 到 "
+"65 之间低于其他批次，之后再与它们重合。批次 54 在 ``Press-1`` 中的压力阶跃比大多数批次晚约 20 个样本，批次 50 到 55 都有这种较晚的阶跃。在前 20 "
+"个样本中，它的反应器温度 ``TempR-1`` 略低于其他批次。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "A first model on all 55 batches"
+msgstr "用全部 55 个批次建立的第一个模型"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`_ unfolds batchwise: each batch becomes"
+" one row of 10 tags by 100 samples, 1000 columns. Every column is centred and, where it varies "
+"between batches, scaled to unit variance, the usual :ref:`preprocessing <LVM_preprocessing>` for a"
+" PCA of dissimilar variables."
+msgstr ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`__ 按批次展开：每个批次成为一行，由 10 个变量乘 100 个样本构成，共"
+" 1000 列。对每一列进行中心化，并在该列的值因批次而异时把它缩放为单位方差；对由不同种类的变量进行的 PCA 来说，这是通常的\\ :ref:`预处理 "
+"<LVM_preprocessing>`\\ 。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Centring removes each tag's average trajectory; scaling gives every varying cell the same "
+"variance. The components therefore describe how batches deviate from the average batch, not the "
+"shape of the recipe they all follow, which is known before any model is fitted."
+msgstr ""
+"中心化去掉了每个变量的平均轨迹；缩放使每个有变化的单元具有相同的方差。因此，各成分描述的是各批次与平均批次之间的偏离，而不是所有批次都遵循的配方的形状，后者在拟合任何模型之前就已知道。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model A, our first of three, uses two components to explore the dataset. It is fitted on all 55 "
+"batches, to see which of them stand out."
+msgstr "模型 A 是我们三个模型中的第一个，它用两个成分来探索数据集。它用全部 55 个批次拟合，以了解哪些批次突出。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The alternative, observation-wise unfolding, has one row per sample of every batch (5500 rows "
+"here) and one column per tag, so its components describe the shape of the trajectories rather than"
+" the differences between batches. Comparing batches then needs a second model of its scores (Wold "
+"and co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor, "
+"1999). It suits trajectories varied on purpose, as in a designed experiment."
+msgstr ""
+"另一种做法是按观测展开，每个批次的每个样本一行（这里为 5500 "
+"行），每个变量一列，因此它的成分描述的是轨迹的形状，而不是批次之间的差异。这样，要比较各批次，就需要对它的得分再建立第二个模型（Wold "
+"及合著者，2009），而且在这里三个成分就够的地方需要六个成分（Westerhuis、Kourti 和 MacGregor，1999）。它适合有意改变轨迹的情况，例如在设计实验中。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two components together explain 55.9% of the variance in the unfolded matrix. Two plots are "
+"enough to find the batches that differ most."
+msgstr "两个成分合起来解释了展开后的矩阵中 55.9% 的方差。用两幅图就足以找出差别最大的批次。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A with the 95% confidence ellipse; batches 50, 52, 53, 54 and 55 lie outside "
+"the ellipse, while batches 49 and 51 sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them."
+msgstr ""
+"模型 A 的得分图，带有 95% 置信椭圆；批次 50、52、53、54 和 55 位于椭圆之外，批次 49 和 51 位于椭圆之内，其中批次 49 在其他批次之中，批次 51 在它们的右侧。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A. Batches 50, 52, 53, 54 and 55 (aqua) lie outside the 95% confidence "
+"ellipse. Batches 49 and 51 (orange) sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them; the figure below shows what separates them."
+msgstr ""
+"模型 A 的得分图。批次 50、52、53、54 和 55（青绿色）位于 95% 置信椭圆之外。批次 49 和 51（橙色）位于椭圆之内，批次 49 在其他批次之中，批次 51 "
+"在它们的右侧；下面的图显示了是什么把它们区分开来。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`score plot <LVM_interpreting_scores>` shows the last six batches away from the rest, "
+"five outside the 95% confidence ellipse, which is drawn for the batches the model was fitted to "
+"(:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`). Batches this far out "
+"pull the components towards themselves, so the model is rebuilt without them once they have been "
+"examined."
+msgstr ""
+":ref:`得分图 <LVM_interpreting_scores>`\\ 显示，最后六个批次远离其余批次，其中五个位于 95% 置信椭圆之外；该椭圆是针对用来拟合模型的批次画出的（\\ "
+":ref:`限值用来判断哪些观测 <LVM-Hotellings-T2-judged-rows>`\\ ）。离得这么远的批次会把成分拉向自己，因此在检查完这些批次之后，要去掉它们并重新建立模型。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The score plot says how far a batch sits *along* the directions the model found. The :ref:`SPE "
+"<LVM-interpreting-SPE-residuals>` says how far it sits *off* them. Drawing :math:`T^2` "
+"(:ref:`Hotelling's statistic <LVM-Hotellings-T2>`) against the SPE puts both in one figure, each "
+"95% limit dividing it into quadrants."
+msgstr ""
+"得分图说明一个批次\\ **沿着**\\ 模型所找到的方向有多远。\\ :ref:`SPE <LVM-interpreting-SPE-residuals>` 说明它\\ **偏离**\\ "
+"这些方向有多远。把 :math:`T^2`\\ （\\ :ref:`Hotelling 统计量 <LVM-Hotellings-T2>`\\ ）对 SPE 作图，就把两者放在同一幅图中，两个 "
+"95% 限值把图分为四个象限。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's T2 against SPE for the 55 batches, with both 95% limits; batches 49 and 51 are in the "
+"upper left with large SPE and small T2, and batches 50, 52, 53, 54 and 55 are in the lower right "
+"with large T2 and ordinary SPE."
+msgstr ""
+"55 个批次的 Hotelling T2 对 SPE 的图，带有两个 95% 限值；批次 49 和 51 位于左上方，SPE 大而 T2 小；批次 50、52、53、54 和 55 "
+"位于右下方，T2 大而 SPE 正常。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's :math:`T^2` against the SPE for every batch, with both 95% limits. Batches 49 and 51 "
+"(orange) are above the SPE limit and inside the :math:`T^2` limit; batches 50, 52, 53, 54 and 55 "
+"(aqua) are the other way round. Colour marks which of the two limits the batch exceeds."
+msgstr ""
+"每个批次的 Hotelling :math:`T^2` 对 SPE 的图，带有两个 95% 限值。批次 49 和 51（橙色）高于 SPE 限值，而在 :math:`T^2` 限值之内；批次 "
+"50、52、53、54 和 55（青绿色）则相反。颜色表示该批次超出的是两个限值中的哪一个。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 49 and 51 sit in the upper left: inside the :math:`T^2` limit, extreme away from the "
+"components. That is a break in the correlation structure, not a large deviation along it."
+msgstr "批次 49 和 51 位于左上方：在 :math:`T^2` 限值之内，但极端地偏离各成分。这是相关结构被破坏，而不是沿着该结构的大偏离。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The other five of the last six sit in the lower right, extreme along the components with ordinary "
+"residuals. One statistic alone would have missed a group."
+msgstr "最后六个批次中的另外五个位于右下方，沿各成分方向很极端，而残差正常。如果只用一个统计量，就会漏掉其中一组。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Two batches above a 95% limit among 55 is what chance gives. The SPE of batches 49 and 51 is a "
+"reason to look, not a verdict."
+msgstr "在 55 个批次中有两个超过 95% 限值，仅由于偶然也会如此。批次 49 和 51 的 SPE 是进一步查看的理由，而不是定论。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Batch 49: which variables, and when"
+msgstr "批次 49：哪些变量，什么时候"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw data are ambiguous about batch 49: ``Flow-1`` looks suspicious in the overlay, but it is a"
+" noisy tag in every batch. The SPE :ref:`contributions <LVM_contribution_plots>` settle the "
+"question."
+msgstr ""
+"仅从原始数据看，批次 49 的情况并不明确：在叠加图中，\\ ``Flow-1`` 看起来可疑，但这个变量在每个批次中都有很大的噪声。SPE 的\\ :ref:`贡献 "
+"<LVM_contribution_plots>`\\ 可以解决这个问题。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution vector has one entry per (tag, time) cell, 1000 here, holding that cell's "
+"residual after the two-component reconstruction. The SPE is the length of that vector, so each "
+"squared residual divided by the total is the share of the squared SPE the cell carries. Those "
+"shares can be folded up, or aggregated, in two ways:"
+msgstr ""
+"贡献向量对每个（变量，时间）单元有一个元素，这里共 1000 个，它保存的是用两个成分重建之后该单元的残差。SPE 是该向量的长度，因此每个残差的平方除以总和，就是该单元在 SPE "
+"平方中所占的比例。可以用两种方式把这些比例汇总起来："
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per tag, which ranks the variables;"
+msgstr "按变量汇总，由此对各变量排序；"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per time sample, which locates the event in the batch."
+msgstr "按时间样本汇总，由此确定事件在批次中的位置。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``unfolded_contribution_plot`` draws the full vector of 1000 bars, grouped by tag or summed per "
+"tag."
+msgstr "``unfolded_contribution_plot`` 画出由 1000 个条形构成的完整向量，可以按变量分组，也可以按变量求和。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded "
+"cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the "
+"shares summed per sample, a single narrow peak between samples 56 and 65."
+msgstr ""
+"批次 49 的三个子图：1000 个展开后的单元各自在 SPE 平方中所占的比例，按变量分组；按变量求和的比例，最大的是 TempC-1、Flow-2 和 Press-2；按样本求和的比例，在样本"
+" 56 到 65 之间有一个窄峰。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Top: the share of the squared SPE of batch 49 carried by each (tag, time) cell. Middle: the same "
+"shares summed per tag. Bottom: summed per sample. The residual is concentrated in a single window,"
+" samples 56 to 65, and in the heating- and cooling-medium temperatures, ``Press-2``, ``Press-3`` "
+"and ``Flow-2``."
+msgstr ""
+"上：每个（变量，时间）单元在批次 49 的 SPE 平方中所占的比例。中：同样的比例按变量求和。下：按样本求和。残差集中在一个窗口，即样本 56 到 65，并集中在加热介质温度和冷却介质温度、\\"
+" ``Press-2``\\ 、\\ ``Press-3`` 以及 ``Flow-2`` 上。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``Flow-1`` carries almost none of the residual. It belongs to the two medium temperatures, "
+"``Flow-2``, ``Press-2`` and ``Press-3``, and 80% falls in the ten samples from 56 to 65."
+msgstr ""
+"``Flow-1`` 几乎不占残差。残差属于两个介质温度、\\ ``Flow-2``\\ 、\\ ``Press-2`` 和 ``Press-3``\\ ，其中 80% 落在从 56 到 65 "
+"的十个样本中。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw record of those tags shows what happened. The deviation is large between batches but small"
+" against the full range of a trajectory, so the panels are zoomed to samples 40 to 80. Batch 54 is"
+" drawn alongside for contrast: it is far out on the score plot, but its residual is inside the "
+"limit."
+msgstr ""
+"这些变量的原始记录显示了发生的情况。这一偏离相对于批次之间的差异来说很大，但相对于轨迹的整个范围来说很小，因此把各子图放大到样本 40 到 80。作为对比，同时画出批次 "
+"54：它在得分图上离得很远，但残差在限值之内。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in "
+"aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches "
+"hold a plateau until about sample 61 and then fall steeply, while the record of batch 49 leaves "
+"the plateau at sample 56 and runs in a straight line to sample 65; batch 54 stays with the others."
+" Dashed rules mark samples 56 and 65."
+msgstr ""
+"四个变量在样本 40 到 80 之间的情况，全部 55 个批次为灰色，批次 49 为橙色，批次 54 为青绿色：冷却介质温度、加热介质温度、Press-2 和 "
+"Flow-2。在每个子图中，其他批次保持在平台上，直到大约样本 61 才急剧下降，而批次 49 的记录在样本 56 离开平台，并沿一条直线到达样本 65；批次 54 "
+"与其他批次保持一致。虚线标出样本 56 和 65。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The four tags carrying most of batch 49's residual, over samples 40 to 80: all 55 batches (grey) "
+"with batch 49 (orange) and batch 54 (aqua), and dashed rules at the window holding 80% of batch "
+"49's squared SPE. The other batches hold their plateau to sample 60 or 61 and then turn down "
+"sharply; the record of batch 49 leaves at 56 and runs in a straight line to sample 65 in each of "
+"the four tags. Batch 54 leaves the plateau with the others and reaches zero flow with them, and "
+"departs only after sample 65, outside the window."
+msgstr ""
+"携带批次 49 大部分残差的四个变量，在样本 40 到 80 之间的情况：全部 55 个批次（灰色），以及批次 49（橙色）和批次 54（青绿色），虚线标出包含批次 49 的 SPE 平方 80%"
+" 的窗口。其他批次在平台上保持到样本 60 或 61，然后急剧下降；在四个变量中，批次 49 的记录都在样本 56 离开平台，并沿一条直线到达样本 65。批次 54 "
+"与其他批次一起离开平台，也与它们一起达到零流量，只在样本 65 之后，即在窗口之外，才偏离它们。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The ``Flow-2`` share needs a qualifier. Most of it comes from samples 62 to 65, where every other "
+"batch has already reached zero flow and the record of batch 49 alone has not. Batch 49 therefore "
+"sets the spread of those four columns by itself, and its scaled value there is the same whatever "
+"the raw deviation was."
+msgstr ""
+"对 ``Flow-2`` 所占的比例需要加以说明。它的大部分来自样本 62 到 65，在那里其他每个批次都已达到零流量，只有批次 49 的记录没有。因此，批次 49 "
+"独自决定了这四列的离散程度，无论原始偏离是多少，它在那里的缩放值都相同。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Over samples 56 to 65 the record of batch 49 is a straight line in every one of the ten tags, "
+"``Flow-1`` included, which is what a gap in the record bridged by linear interpolation would look "
+"like. The contributions therefore locate the window in which the logged values of batch 49 do not "
+"follow the other batches; they do not show how the reactor moved inside it."
+msgstr ""
+"在样本 56 到 65 之间，批次 49 的记录在全部十个变量中都是一条直线，\\ ``Flow-1`` "
+"也包括在内；如果记录中有一段空缺，并用线性插值把它连接起来，看上去就会是这样。因此，这些贡献确定的是批次 49 的记录值不跟随其他批次的那个窗口；它们并不显示反应器在这个窗口内是如何变化的。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nomikos (1996) attributes the disturbance over these samples to a failure in the heating system, "
+"and Wold and co-workers (2009) reach the same event from a different model."
+msgstr "Nomikos（1996）把这些样本处的干扰归因于加热系统的故障，Wold 及合著者（2009）则从另一个模型得到了同一事件。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The final quality of batch 49 was barely acceptable. Its cooling-medium temperature does drop "
+"below the others from sample 56 and rejoin them by sample 65, a change easy to miss until the "
+"contributions point at it. Batch 51's residual, by contrast, is spread over the whole batch: no "
+"sample carries more than 2.4% of it, and samples 56 to 65 carry 13% against batch 49's 80%."
+msgstr ""
+"批次 49 的最终质量勉强可以接受。它的冷却介质温度确实从样本 56 起降到其他批次以下，并在样本 65 之前重新与它们重合；在贡献指出这一变化之前，很容易忽略它。相比之下，批次 51 "
+"的残差分散在整个批次中：没有一个样本占到 2.4% 以上，样本 56 到 65 占 13%，而批次 49 为 80%。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The score outliers: batches 50, 52, 53, 54 and 55"
+msgstr "得分异常的批次：50、52、53、54 和 55"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 50, 52, 53, 54 and 55 are far out along the components, so the tool for them is the score "
+"contribution: how much every (tag, time) cell contributes to :math:`t_1` or :math:`t_2`."
+msgstr "批次 50、52、53、54 和 55 沿各成分方向离得很远，因此用于它们的工具是得分贡献：每个（变量，时间）单元对 :math:`t_1` 或 :math:`t_2` 贡献多少。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A score sums the scaled value times the loading over all 1000 cells, :math:`t_{i,1} = "
+"\\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, p_{jk,1}`, for batch :math:`i` over the :math:`J = 10` "
+"tags and :math:`K = 100` samples. A cell contributes strongly when it is far from average in the "
+"direction of the loading. ``time_varying_loading_plot`` draws the 1000-entry :ref:`loading "
+"<LVM_interpreting_loadings>` :math:`\\mathbf{p}_1` as ten curves."
+msgstr ""
+"得分是全部 1000 个单元的缩放值与载荷乘积之和：对于批次 :math:`i`\\ ，在 :math:`J = 10` 个变量和 :math:`K = 100` 个样本上，\\ "
+":math:`t_{i,1} = \\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, p_{jk,1}`\\ "
+"。如果一个单元在载荷的方向上远离平均值，它的贡献就大。\\ ``time_varying_loading_plot`` 把有 1000 个元素的\\ :ref:`载荷 "
+"<LVM_interpreting_loadings>` :math:`\\mathbf{p}_1` 画成十条曲线。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The first loading of model A drawn over the batch, one panel per tag; most tags have loadings of "
+"both signs within the batch."
+msgstr "模型 A 的第一个载荷沿批次进程画出，每个变量一个子图；大多数变量的载荷在批次之内既有正值也有负值。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of model A over the batch, one panel per tag. Most tags have "
+"loadings of both signs within the batch, so the component describes a change in the shape of the "
+"trajectories rather than a uniform offset."
+msgstr ""
+"模型 A 的载荷 :math:`\\mathbf{p}_1` 沿批次进程的变化，每个变量一个子图。大多数变量的载荷在批次之内既有正值也有负值，因此该成分描述的是轨迹形状的变化，而不是均匀的偏移。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 54: contributions to t1 of each unfolded cell, positive almost everywhere "
+"with a few small negative ones; the sum per tag, between 4.6 and 8.7 for every tag; and the sum "
+"per sample, positive over the whole batch."
+msgstr "批次 54 的三个子图：每个展开后的单元对 t1 的贡献，几乎处处为正，只有少数很小的负值；按变量求和，每个变量都在 4.6 到 8.7 之间；按样本求和，在整个批次中都为正。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score contributions to :math:`t_1` of batch 54: every tag contributes in the same direction, and "
+"the contribution per sample stays positive over the whole batch."
+msgstr "批次 54 对 :math:`t_1` 的得分贡献：每个变量都向同一方向贡献，每个样本的贡献在整个批次中都保持为正。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batch 54 has a high :math:`t_1` because every tag contributes in the same direction over the whole"
+" batch. It deviates from the average batch at every sample, in the direction the loading "
+"describes, as the :ref:`raw trajectory overlay <APPS_batch_case_dupont_overlay>` confirms. Batches"
+" 50 and 52 are read the same way, and batches 53 and 55, the two highest in :math:`t_2`, stand out"
+" through ``Press-3``, ``Press-2`` and ``TempC-1``."
+msgstr ""
+"批次 54 的 :math:`t_1` 较高，是因为在整个批次中每个变量都向同一方向贡献。它在每个样本处都沿载荷所描述的方向偏离平均批次，\\ :ref:`原始轨迹的叠加图 "
+"<APPS_batch_case_dupont_overlay>`\\ 证实了这一点。批次 50 和 52 可以同样解读；批次 53 和 55 是 :math:`t_2` 最高的两个批次，它们由于"
+" ``Press-3``\\ 、\\ ``Press-2`` 和 ``TempC-1`` 而突出。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Exclude and rebuild: a second group of batches"
+msgstr "去掉并重新建立模型：第二组批次"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A reference model must describe normal operation, so batches 49 to 55 are removed and model B is "
+"fitted to the remaining 48 with three components, the count Nomikos and MacGregor (1995) used for "
+"these batches, and the number that gives the plane in which the second group separates. Removing "
+"batches changes the model, so the plots are examined again."
+msgstr ""
+"参考模型必须描述正常操作，因此去掉批次 49 到 55，用其余 48 个批次拟合模型 B。该模型有三个成分，这是 Nomikos 和 "
+"MacGregor（1995）对这些批次所用的个数，也是能给出使第二组批次分离开来的平面的个数。去掉批次会改变模型，因此要重新检查各幅图。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3; batches 37, 39 and 43 to 48 form a group at the top "
+"right, away from the main cloud, and a thick arrow labelled contribution direction runs from the "
+"model centre out to the group's average point."
+msgstr ""
+"模型 B 在成分 2 和成分 3 上的得分；批次 37、39 以及 43 到 48 在右上方形成一组，远离主要的点云，一条标有 contribution "
+"direction（贡献方向）的粗箭头从模型中心指向该组的平均点。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3. Batches 37, 39 and 43 to 48 (purple triangles) form a "
+"group at the top right of the plot, away from the main cloud of batches. The arrow runs from the "
+"model centre, the average of the 48 batches, out to the group's average point (square); that is "
+"the direction along which the group's contributions below are computed."
+msgstr ""
+"模型 B 在成分 2 和成分 3 上的得分。批次 37、39 以及 43 到 48（紫色三角形）在图的右上方形成一组，远离主要的批次点云。箭头从模型中心（48 "
+"个批次的平均值）指向该组的平均点（方块）；下面该组的贡献就是沿这个方向计算的。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"With the extreme batches gone, a second group separates in the plane of :math:`t_2` and "
+":math:`t_3`: batches 37, 39 and 43 to 48, the same group Nomikos and MacGregor (1995) single out "
+"in the same plane of a three-component model of these 48 batches. Every member is inside model B's"
+" SPE limit, though most lie outside its 95% ellipse; the group is removed below as a distinct mode"
+" of operation, not as a set of outliers."
+msgstr ""
+"去掉极端的批次之后，第二组批次在 :math:`t_2` 和 :math:`t_3` 的平面上分离出来：批次 37、39 以及 43 到 48，与 Nomikos 和 "
+"MacGregor（1995）在这 48 个批次的三成分模型的同一平面上所指出的一组相同。该组的每个成员都在模型 B 的 SPE 限值之内，不过大多数位于其 95% "
+"椭圆之外；下面把该组去掉，是因为它是一种不同的操作方式，而不是因为它是一组异常值。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A contribution is the weighted difference between two points, each either an actual batch or a "
+"synthetic one such as the model centre or a group average. Here the eight are compared against the"
+" model centre, the average of the 48 batches, drawn as the arrow's origin in the score plot. Their"
+" mean row is the displacement from it, and its contributions add up to their mean score."
+msgstr ""
+"贡献是两个点之间的加权差，每个点可以是实际的批次，也可以是人为构造的批次，例如模型中心或一组批次的平均值。这里把这八个批次与模型中心（48 "
+"个批次的平均值）进行比较，在得分图中模型中心画为箭头的起点。这八个批次的平均行就是相对于模型中心的位移，其各项贡献之和等于它们的平均得分。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the group's contribution to t2 and t3 summed per tag with each of the eight members as a "
+"dot; right, four panels of raw trajectories over samples 0 to 30 for TempC-1, Press-3, Press-2 and"
+" Flow-2, the eight group batches in purple and the other 40 in light grey."
+msgstr ""
+"左，该组对 t2 和 t3 的贡献按变量求和，八个成员各用一个点表示；右，四个子图显示 TempC-1、Press-3、Press-2 和 Flow-2 在样本 0 到 30 "
+"之间的原始轨迹，该组的八个批次为紫色，其他 40 个批次为浅灰色。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution of the eight-batch group to :math:`t_2` and :math:`t_3`, summed per tag with each"
+" member as a dot (left). Dots help show how consistent each batch in the cluster is with the "
+"group. Right: the raw trajectories over the first 30 samples of the three tags with the largest "
+"contributions, and of ``Flow-2``: the eight batches of the group (purple) and the other 40 batches"
+" of model B (light grey)."
+msgstr ""
+"八个批次的这一组对 :math:`t_2` 和 :math:`t_3` 的贡献，按变量求和，每个成员用一个点表示（左）。这些点有助于显示该聚类中每个批次与整组的一致程度。右：贡献最大的三个变量以及"
+" ``Flow-2`` 在前 30 个样本中的原始轨迹：该组的八个批次（紫色）和模型 B 的其他 40 个批次（浅灰色）。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``TempC-1``, ``Press-2`` and ``Press-3`` carry most of the displacement, every member in the same "
+"direction on ``TempC-1`` and ``Press-3``, most of it from samples 0 to 25. Not every member "
+"agrees. ``TempH-1`` takes both signs across the eight, so its group mean rests on a few. A group "
+"contribution is a starting point, checked member by member."
+msgstr ""
+"``TempC-1``\\ 、\\ ``Press-2`` 和 ``Press-3`` 携带了大部分位移，在 ``TempC-1`` 和 ``Press-3`` "
+"上每个成员的方向都相同，而且位移大部分来自样本 0 到 25。并不是每个成员都一致。在八个批次中，\\ ``TempH-1`` "
+"既有正值也有负值，因此它的组平均值只取决于少数几个批次。一组批次的贡献是一个起点，还要逐个成员地检查。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw trajectories agree: the eight run above the average of the other 40 in ``TempC-1`` and "
+"``Press-3`` over samples 0 to 25, and only slightly above in ``Press-2`` and ``Flow-2``."
+msgstr ""
+"原始轨迹与此一致：在样本 0 到 25 之间，这八个批次的 ``TempC-1`` 和 ``Press-3`` 高于其他 40 个批次的平均值，而 ``Press-2`` 和 ``Flow-2``"
+" 只是略高。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Only batches 45 and 46 are on the poor or borderline list. The other six produced acceptable "
+"product. The record shows them run higher in ``TempC-1`` and ``Press-3`` over samples 0 to 25; "
+"whether that was a choice or a disturbance the ten tags cannot say. A model of normal operation "
+"can include enough of them to describe that mode or leave them out. The third model leaves them "
+"out."
+msgstr ""
+"只有批次 45 和 46 在质量差或接近限值的名单上。另外六个批次得到了可以接受的产品。记录显示，它们在样本 0 到 25 之间以较高的 ``TempC-1`` 和 ``Press-3`` "
+"运行；这是有意的选择还是干扰所致，这十个变量无法说明。描述正常操作的模型可以包含足够多的这类批次来描述这种操作方式，也可以把它们排除在外。第三个模型把它们排除在外。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The final model, used to verify the unusual batches detected above"
+msgstr "最终模型，用来核实上面检测到的不寻常批次"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model C is fitted on the 40 batches left once batch 49, batches 50 to 55 and the second group are "
+"removed. The 15 removed batches are then projected onto it: unfolded and pre-processed with model "
+"C's centring and scaling vectors, scores computed, :math:`T^2` and SPE compared with the 95% "
+"limits computed from the 40 model building batches. The 15 are new batches to model C, so their "
+":math:`T^2` and SPE are judged by the wider limits for new rows, while model C's own 40 are judged"
+" by the limits for the rows it was fitted to (:ref:`which observations a limit judges <LVM-"
+"Hotellings-T2-judged-rows>`)."
+msgstr ""
+"去掉批次 49、批次 50 到 55 以及第二组批次后，剩下 40 个批次，用它们拟合模型 C。然后把去掉的 15 个批次投影到该模型上：用模型 C "
+"的中心化向量和缩放向量对它们进行展开和预处理，计算得分，并把 :math:`T^2` 和 SPE 与由 40 个建模批次算出的 95% 限值进行比较。对模型 C 来说，这 15 "
+"个批次是新批次，因此用针对新行的较宽限值来判断它们的 :math:`T^2` 和 SPE，而模型 C 自己的 40 个批次则用针对拟合所用各行的限值来判断（\\ :ref:`限值用来判断哪些观测 "
+"<LVM-Hotellings-T2-judged-rows>`\\ ）。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two limits assume different things. The :math:`T^2` limit takes the scores of the 40 as "
+"normally distributed. The SPE limit is a scaled chi-square matched to the mean and variance of "
+"their 40 residuals, so it is itself estimated from 40 numbers."
+msgstr ""
+"这两个限值所作的假设不同。\\ :math:`T^2` 限值假设这 40 个批次的得分服从正态分布。SPE 限值是一个经过缩放的卡方分布，与这 40 个残差的平均值和方差相匹配，因此它本身也是由 "
+"40 个数值估计出来的。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, "
+"Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside "
+"their T2 limit and all but two inside their SPE limit, with the same four marked again low in that"
+" cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well."
+msgstr ""
+"左，模型 C 的 40 个批次的得分，其中标出了椭圆之内的 38、40、41 和 42；右，对数坐标轴上的 Hotelling T2 对 SPE 的图，40 个训练批次中除一个外都在 T2 "
+"限值之内，除两个外都在 SPE 限值之内，同样的四个批次再次标出，位于该点云的较低处；15 个排除在外的批次都高于 SPE 限值，其中七个也高于 T2 限值。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left: scores of model C, with batches 38, 40, 41 and 42 (magenta diamonds) marked. Right: "
+"Hotelling's :math:`T^2` against the SPE, on logarithmic axes, of the 40 training batches (blue) "
+"and of the 15 left-out batches projected onto model C: batch 49 (orange), batches 50 to 55 (aqua "
+"circles) and the second group (purple triangles). The same four diamonds are marked in the right "
+"panel, where they sit inside the training cloud on both statistics, which is the comparison the "
+"next paragraphs make. The dashed limits judge model C's own 40 batches, the dotted ones, wider, "
+"the 15 left out."
+msgstr ""
+"左：模型 C 的得分，标出了批次 38、40、41 和 42（品红色菱形）。右：对数坐标轴上的 Hotelling :math:`T^2` 对 SPE 的图，包括 40 "
+"个训练批次（蓝色），以及投影到模型 C 上的 15 个排除在外的批次：批次 49（橙色）、批次 50 到 "
+"55（青绿色圆形）和第二组批次（紫色三角形）。右侧子图中标出了同样的四个菱形，它们在两个统计量上都位于训练批次的点云之内，接下来的几段就作这种比较。虚线限值用来判断模型 C 自己的 40 "
+"个批次，较宽的点线限值用来判断 15 个排除在外的批次。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The fair comparison is with the 40 model building batches, each projected onto a model fitted "
+"without it. All 15 left-out batches sit beyond the range those 40 cover, batches 50 to 55 by more "
+"than a hundred times the SPE limit, and those six and batch 37 are above the :math:`T^2` limit for"
+" new batches as well."
+msgstr ""
+"公平的比较是与 40 个建模批次进行比较，并且把其中每个批次投影到拟合时不含该批次的模型上。全部 15 个排除在外的批次都超出了这 40 个批次所覆盖的范围，批次 50 到 55 达到 SPE "
+"限值的一百倍以上，而且这六个批次和批次 37 也高于针对新批次的 :math:`T^2` 限值。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four"
+" stayed in the training set. Projected the same way, each onto a model fitted without it, they sit"
+" where the normal batches sit: at 0.70 to 0.92 times the SPE limit, where the median of all 40 is "
+"0.84, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also left"
+" these four out of their reference set, holding that a reference set should carry only batches "
+"with acceptable operation *and* acceptable product. They are kept here so that this check can be "
+"made."
+msgstr ""
+"批次 40、41 和 42 的产品质量差，批次 38 接近质量限值，这四个批次都保留在训练集中。用同样的方法，把它们各自投影到拟合时不含该批次的模型上，它们所处的位置与正常批次相同：SPE "
+"为其限值的 0.70 到 0.92 倍，而全部 40 个批次的中位数为 0.84 倍；\\ :math:`T^2` 不超过其限值的 0.35 倍。Nomikos 和 "
+"MacGregor（1995）也把这四个批次排除在参考集之外，他们认为参考集应当只包含操作可以接受\\ **并且**\\ 产品也可以接受的批次。这里保留它们，是为了能够进行这项检查。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This model of the ten trajectories does not separate those four from the batches that produced "
+"good product. That is the lesson of the case study. A model detects only what the measurements "
+"contain, so if the cause leaves no trace in them, because the trajectory that matters is not "
+"recorded or because the cause lies in the raw materials, no modelling of these ten tags will "
+"reveal it."
+msgstr ""
+"这个针对十条轨迹的模型，不能把这四个批次与得到好产品的批次区分开来。这就是本案例研究的教训。模型只能检测到测量值中所包含的内容，因此，如果原因没有在测量值中留下痕迹，无论是因为起作用的轨迹没有被记录，还是因为原因在于原料，那么对这十个变量进行的任何建模都不能揭示它。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"In control engineering the condition of the batch must be *observable* through the measurements. "
+"The remedy is to measure something else, such as the raw material properties, and the :ref:`third "
+"case study <APPS_batch_case_fmc>` shows how such blocks are added."
+msgstr ""
+"用控制工程的术语来说，批次的状况通过测量值必须是\\ **可观测的**\\ 。解决办法是测量其他内容，例如原料的性质，\\ :ref:`第三个案例研究 "
+"<APPS_batch_case_fmc>`\\ 说明了如何加入这样的数据块。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`SBR case study <APPS_batch_case_sbr_online>` runs the same check sample by sample, "
+"comparing each statistic with its limit at every sample, so a faulty batch is flagged while it "
+"still runs."
+msgstr ""
+":ref:`SBR 案例研究 <APPS_batch_case_sbr_online>`\\ "
+"逐个样本地进行同样的检查，在每个样本处把每个统计量与其限值进行比较，因此有故障的批次在仍在运行时就会被标示出来。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "References and readings"
+msgstr "参考文献与阅读材料"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr "关于批次数据的完整阅读清单见\\ :ref:`批次过程监控页面 <APPS_batch_readings>`\\ ；本页列出它所依据的文献。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. The source of the data and of the list of "
+"batches with poor final quality."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995。数据以及最终质量差的批次名单的来源。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`_\", *AIChE Journal*, **40**, 1361-1375, 1994. The "
+"batchwise unfolding used on this page."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`__\", *AIChE Journal*, **40**, 1361-1375, 1994。本页所用的按批次展开。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`_\", *ISA Transactions*, **35**,"
+" 259-266, 1996. The contribution plots of batch 49 and the cause found for its event."
+msgstr ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`__\", *ISA Transactions*, "
+"**35**, 259-266, 1996。批次 49 的贡献图，以及所找到的该事件的原因。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_, Ph.D "
+"thesis, McMaster University, 1995."
+msgstr ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__\\ "
+"，博士论文，McMaster University，1995。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Sets out the two unfolding "
+"layouts, and analyses batch 49 of this dataset on-line."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009。阐述了两种展开方式，并在线分析了本数据集的批次 49。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`_\", *Journal of Chemometrics*, **13**, 397-413, 1999."
+" Sets out the six ways of unfolding a three-way batch array, and compares them on these data and "
+"on the SBR data."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`__\", *Journal of Chemometrics*, **13**, 397-413, "
+"1999。阐述了展开三维批次数组的六种方式，并用本数据和 SBR 数据对它们进行了比较。"

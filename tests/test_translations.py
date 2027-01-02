@@ -40,6 +40,13 @@ def test_a_translation_keeps_the_equations_links_and_numbers(language, path):
 
 
 @pytest.mark.parametrize(("language", "path"), CATALOGUES)
+def test_no_translation_reads_as_a_list(language, path):
+    """Sphinx drops a text such as "2. Zweitens" or "E. Box": it needs a backslash, "E\\. Box"."""
+    for _, text in messages(path):
+        assert not re.match(r"(\d+|[A-Za-z])[.)] |[-+*] ", text), text[:60]
+
+
+@pytest.mark.parametrize(("language", "path"), CATALOGUES)
 def test_a_catalogue_belongs_to_a_page_of_the_book(language, path):
     page = path.relative_to(ROOT / "locale" / language / "LC_MESSAGES").with_suffix(".rst")
     assert (ROOT / page).is_file()

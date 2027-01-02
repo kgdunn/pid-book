@@ -1,0 +1,738 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "More than one variable: multiple linear regression (MLR)"
+msgstr "二つ以上の変数：重回帰（MLR）"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We now move to including more than one explanatory |x| variable in the linear model. We will:"
+msgstr "ここからは、線形モデルに二つ以上の説明変数 |x| を含めます。次のことを行います。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "introduce some matrix notation for this section"
+msgstr "この節で使う行列の記法を紹介する"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "show how the optimization problem is solved to estimate the model parameters"
+msgstr "モデルのパラメーターを推定するために、最適化問題をどのように解くかを示す"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "show how to interpret the model coefficients"
+msgstr "モデルの係数をどのように解釈するかを示す"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "extend our tools from the previous section to analyze the MLR model"
+msgstr "前の節の道具を拡張して、MLR モデルを分析する"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "use integer (yes/no *or* on/off) variables in our model."
+msgstr "モデルの中で整数の変数（はい/いいえ、\\ **または**\\ オン/オフ）を使う。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "First some motivating examples:"
+msgstr "まず、動機となる例をいくつか挙げます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"A relationship exists between :math:`x_1` = reactant concentration and :math:`x_2` = temperature "
+"with respect to :math:`y` = reaction rate. We already have a linear model between :math:`y = b_0 +"
+" b_1x_1`, but we want to improve our understanding of the system by learning about the temperature"
+" effect, :math:`x_2`."
+msgstr ""
+":math:`x_1` = 反応物の濃度、\\ :math:`x_2` = 温度と、\\ :math:`y` = 反応速度との間には関係があります。線形モデル :math:`y = b_0 + "
+"b_1x_1` はすでにありますが、温度 :math:`x_2` の影響を知ることによって、システムについての理解を深めたいと考えています。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We want to predict melt index in our reactor from the reactor temperature, but we know that the "
+"feed flow and pressure are also good explanatory variables for melt index. How do these additional"
+" variables improve the predictions?"
+msgstr ""
+"反応器の温度から反応器でのメルトインデックスを予測したいのですが、供給流量と圧力も、メルトインデックスの良い説明変数であることが分かっています。これらの変数を加えると、予測はどのように良くなるでしょうか。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We know that the quality of our plastic product is a function of the mixing time, and also the "
+"mixing tank in which the raw materials are blended. How do we incorporate the concept of a mixing "
+"tank indicator in our model?"
+msgstr ""
+"プラスチック製品の品質は、混合時間によって変わり、原料を混ぜる混合槽によっても変わることが分かっています。どの混合槽かを示す指示変数という考え方を、モデルにどのように組み込めばよいでしょうか。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Multiple linear regression: notation"
+msgstr "重回帰：記法"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"To help the discussion below it is useful to omit the least squares model's intercept term. We do "
+"this by first centering the data."
+msgstr "以下の説明を分かりやすくするために、最小二乗モデルの切片の項を省くと便利です。そのために、まずデータを中心化します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
+"centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
+"\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
+"\\text{mean}\\left(y_\\text{original} \\right)`, then we still estimate the same slope for "
+":math:`b_1`, but the intercept term is zero. All we gain from this is simplification of the "
+"subsequent analysis. Of course, if you need to know what :math:`b_0` was, you can use the fact "
+"that :math:`b_0 = \\overline{y} - b_1 \\overline{x}`. Nothing else changes: the :math:`R^2, S_E, "
+"S_E(b_1)` and all other model interpretations remain the same. You can easily prove this for "
+"yourself."
+msgstr ""
+"これは、次のことを示しています。ベクトル |x| と |y| を先に\\ :index:`平均で中心化 <pair: mean-centering; least squares>`\\ "
+"してモデルを当てはめると、つまり :math:`x = x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)`\\"
+" 、\\ :math:`y = y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)` とすると、傾き "
+":math:`b_1` の推定値は同じままで、切片の項はゼロになります。これによって得られるのは、その後の分析が簡単になることだけです。もちろん、\\ :math:`b_0` "
+"の値を知りたい場合は、\\ :math:`b_0 = \\overline{y} - b_1 \\overline{x}` であることを使えます。ほかには何も変わりません。\\ "
+":math:`R^2, S_E, S_E(b_1)` も、モデルのほかの解釈も、すべて同じままです。このことは自分で簡単に証明できます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"So in the rest of this section we will omit the model's intercept term, since it can always be "
+"recovered afterwards."
+msgstr "したがって、この節の残りの部分では、モデルの切片の項を省きます。切片は、後でいつでも求められるからです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "The general linear model is given by:"
+msgstr "一般の線形モデルは、次の式で表されます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"And writing the last equation |n| times over for each observation in the data, and replacing the "
+"unknown :math:`\\beta` and :math:`\\epsilon` with their estimates :math:`\\mathbf{b}` and the "
+"residuals :math:`\\mathbf{e}`:"
+msgstr ""
+"データの観測ごとに最後の式を書き、全部で |n| 回書きます。そして、未知の :math:`\\beta` と :math:`\\epsilon` を、推定値 "
+":math:`\\mathbf{b}` と残差 :math:`\\mathbf{e}` で置き換えます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "where:"
+msgstr "ここで、"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Estimating the model parameters via optimization"
+msgstr "最適化によってモデルのパラメーターを推定する"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"As with the simple least squares model, :math:`y = b_0 + b_1 x`, we aim to minimize the sum of "
+"squares of the errors in vector :math:`\\mathbf{e}`. This least squares objective function can be "
+"written compactly as:"
+msgstr ""
+"単純な最小二乗モデル :math:`y = b_0 + b_1 x` と同じように、ベクトル :math:`\\mathbf{e}` "
+"の誤差の平方和を最小にすることを目指します。この最小二乗の目的関数は、次のように簡潔に書けます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Taking partial derivatives with respect to the entries in :math:`\\mathbf{b}` and setting the "
+"result equal to a vector of zeros, you can prove to yourself that :math:`\\mathbf{b} = \\left( "
+"\\mathbf{X}^T\\mathbf{X} \\right)^{-1}\\mathbf{X}^T\\mathbf{y}`. You might find the `Matrix "
+"Cookbook <https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html>`_ (K. B. Petersen and M. S. Pedersen,"
+" Technical University of Denmark, version of 15 November 2012) useful in solving these equations "
+"and optimization problems."
+msgstr ""
+":math:`\\mathbf{b}` の各要素について偏微分をとり、その結果をゼロベクトルに等しいとおくと、\\ :math:`\\mathbf{b} = \\left( "
+"\\mathbf{X}^T\\mathbf{X} \\right)^{-1}\\mathbf{X}^T\\mathbf{y}` "
+"となることを自分で証明できます。これらの式や最適化問題を解くときには、\\ `Matrix Cookbook "
+"<https://www2.imm.dtu.dk/pubdb/pubs/3274-full.html>`__\\ （K. B. Petersen and M. S. Pedersen, "
+"Technical University of Denmark、2012 年 11 月 15 日版）が役に立つかもしれません。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Three important relationships are now noted:"
+msgstr "ここで、三つの重要な関係を挙げます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+":math:`\\mathcal{E}\\{\\mathbf{b}\\} = \\mathbf{\\beta}`, provided the postulated linear model "
+"form is correct"
+msgstr ":math:`\\mathcal{E}\\{\\mathbf{b}\\} = \\mathbf{\\beta}`\\ 。ただし、仮定した線形モデルの形が正しい場合"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+":math:`\\mathcal{V}\\{\\mathbf{b}\\} = \\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} "
+"\\sigma_\\epsilon^2`, which we estimate as :math:`\\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} "
+"S_E^2`"
+msgstr ""
+":math:`\\mathcal{V}\\{\\mathbf{b}\\} = \\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} "
+"\\sigma_\\epsilon^2`\\ 。これを :math:`\\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} S_E^2` と推定する"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"An estimate of the standard error is given by: :math:`\\sigma_\\epsilon \\approx S_E = "
+"\\sqrt{\\dfrac{\\mathbf{e}^T\\mathbf{e}}{n-k-1}}`, where :math:`n` is the number of observations "
+"and :math:`k` is the number of slope coefficients, the columns of the centered :math:`\\mathbf{X}`"
+" of this section. The 1 counts the mean used for the centering, which was also estimated from the "
+"data. In the rest of the chapter :math:`k` counts every estimated parameter, the intercept "
+"included, and the same denominator is written :math:`n-k`."
+msgstr ""
+"標準誤差の推定値は :math:`\\sigma_\\epsilon \\approx S_E = "
+"\\sqrt{\\dfrac{\\mathbf{e}^T\\mathbf{e}}{n-k-1}}` である。ここで、\\ :math:`n` は観測の数、\\ :math:`k` "
+"は傾きの係数の数、つまりこの節の中心化した :math:`\\mathbf{X}` の列の数である。1 "
+"は、中心化に使った平均の分で、これもデータから推定したものである。この章のほかの部分では、\\ :math:`k` は切片も含めて推定したすべてのパラメーターを数えるので、同じ分母を "
+":math:`n-k` と書く。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"These relationships imply that our estimates of the model parameters are unbiased (the first "
+"line), and that the variability of our parameters is related to the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix and the model's standard error, :math:`S_E`."
+msgstr ""
+"これらの関係から、モデルのパラメーターの推定値が不偏であること（一行目）と、パラメーターのばらつきが、行列 :math:`\\mathbf{X}^T\\mathbf{X}` とモデルの標準誤差 "
+":math:`S_E` に関係していることが分かります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Going back to the single variable case we showed in the section where we derived :ref:`confidence "
+"intervals <LS-CI-for-model-parameters>` for :math:`b_0` and :math:`b_1`  that:"
+msgstr ""
+"変数が一つの場合に戻ると、\\ :math:`b_0` と :math:`b_1` の\\ :ref:`信頼区間 <LS-CI-for-model-parameters>`\\ "
+"を導いた節で、次のことを示しました。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Notice that the estimated matrix form, :math:`\\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} "
+"S_E^2`, gives exactly the same result, remembering the |x| variables have already been centered in"
+" the matrix form. Also recall that the variability of these estimated parameters can be reduced by"
+" (a) taking more samples, thereby increasing the denominator size, and (b) by including "
+"observations further away from the center of the model."
+msgstr ""
+"推定した行列の形 :math:`\\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} S_E^2` "
+"からも、まったく同じ結果が得られることに注意してください。行列の形では、変数 |x| "
+"はすでに中心化してあることを思い出してください。また、これらのパラメーターの推定値のばらつきは、次の方法で減らせることも思い出してください。(a) サンプルを増やして分母を大きくする。(b) "
+"モデルの中心からもっと離れた観測を含める。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Example"
+msgstr "例"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Let :math:`x_1 = [1, 3, 4, 7, 9, 9]`, and :math:`x_2 = [9, 9, 6, 3, 1, 2]`, and :math:`y = [3, 5, "
+"6, 8, 7, 10]`. By inspection, the :math:`x_1` and :math:`x_2` variables are negatively correlated,"
+" and the :math:`x_1` and :math:`y` variables are positively correlated (also positive covariance)."
+" Refer to the definition of covariance in :ref:`an equation from the prior section "
+"<LS_eqn_definition-covariance>`."
+msgstr ""
+":math:`x_1 = [1, 3, 4, 7, 9, 9]`\\ 、\\ :math:`x_2 = [9, 9, 6, 3, 1, 2]`\\ 、\\ :math:`y = [3, 5, 6,"
+" 8, 7, 10]` とします。数値を見ると、変数 :math:`x_1` と :math:`x_2` には負の相関があり、変数 :math:`x_1` と :math:`y` "
+"には正の相関がある（共分散も正である）ことが分かります。共分散の定義については、\\ :ref:`前の節の式 <LS_eqn_definition-covariance>`\\ "
+"を参照してください。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"After mean centering the data we have that :math:`x_1 = [-4.5, -2.5, -1.5 , 1.5 , 3.5,  3.5]`, and"
+" :math:`x_2 = [4,  4,  1, -2, -4, -3]` and :math:`y = [-3.5, -1.5, -0.5,  1.5,  0.5,  3.5]`. So in"
+" matrix form:"
+msgstr ""
+"データを平均で中心化すると、\\ :math:`x_1 = [-4.5, -2.5, -1.5 , 1.5 , 3.5,  3.5]`\\ 、\\ :math:`x_2 = [4,  4,  1,"
+" -2, -4, -3]`\\ 、\\ :math:`y = [-3.5, -1.5, -0.5,  1.5,  0.5,  3.5]` となります。行列の形で書くと、次のようになります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices can then be "
+"calculated as:"
+msgstr "すると、行列 :math:`\\mathbf{X}^T\\mathbf{X}` と :math:`\\mathbf{X}^T\\mathbf{y}` は、次のように計算できます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Notice what these matrices imply (remembering that the vectors in the matrices have been "
+"centered). The :math:`\\mathbf{X}^T\\mathbf{X}` matrix is a scaled version of the covariance "
+"matrix of :math:`\\mathbf{X}`. Each diagonal term is the sum of squares of a centered variable, "
+"proportional to that variable's variance, and always a positive number. The off-diagonal terms are"
+" symmetrical, and represent the strength of the relationship between, in this case, :math:`x_1` "
+"and :math:`x_2`. The off-diagonal terms for two uncorrelated variables would be a number close to,"
+" or equal to zero."
+msgstr ""
+"これらの行列が何を意味するかに注目してください（行列の中のベクトルは中心化してあることを思い出してください）。行列 :math:`\\mathbf{X}^T\\mathbf{X}` は、\\ "
+":math:`\\mathbf{X}` "
+"の共分散行列をスケーリングしたものです。それぞれの対角要素は、中心化した変数の平方和で、その変数の分散に比例し、必ず正の数になります。非対角要素は対称で、変数の間、この場合は "
+":math:`x_1` と :math:`x_2` の間の関係の強さを表します。二つの変数に相関がなければ、非対角要素はゼロか、ゼロに近い数になります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The inverse of the :math:`\\mathbf{X}^T\\mathbf{X}` matrix is particularly important - it is "
+"related to the standard error for the model parameters - as in the estimate :math:`\\left( "
+"\\mathbf{X}^T\\mathbf{X} \\right)^{-1} S_E^2` of :math:`\\mathcal{V}\\{\\mathbf{b}\\}`."
+msgstr ""
+"行列 :math:`\\mathbf{X}^T\\mathbf{X}` の逆行列は特に重要です。\\ :math:`\\mathcal{V}\\{\\mathbf{b}\\}` の推定値 "
+":math:`\\left( \\mathbf{X}^T\\mathbf{X} \\right)^{-1} S_E^2` に見られるように、モデルのパラメーターの標準誤差に関係しているからです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Multiplied by :math:`S_E^2`, this matrix is the covariance matrix of the estimates: the diagonal "
+"holds :math:`\\mathcal{V}\\left(b_1\\right)` and :math:`\\mathcal{V}\\left(b_2\\right)`, and the "
+"off-diagonal holds the covariance between :math:`b_1` and :math:`b_2`. A non-zero off-diagonal "
+"element means the two estimates are correlated. Here it is positive, so an estimate of :math:`b_1`"
+" that is too high tends to come with an estimate of :math:`b_2` that is too high as well. This "
+"result is true for most regression models, indicating we can't accurately interpret each "
+"regression coefficient's confidence interval on its own."
+msgstr ""
+"この行列に :math:`S_E^2` を掛けると、推定値の共分散行列になります。対角線上には :math:`\\mathcal{V}\\left(b_1\\right)` と "
+":math:`\\mathcal{V}\\left(b_2\\right)` が、対角線以外には :math:`b_1` と :math:`b_2` "
+"の共分散があります。非対角要素がゼロでないことは、二つの推定値に相関があることを意味します。ここでは正なので、\\ :math:`b_1` の推定値が高すぎるときは、\\ :math:`b_2` "
+"の推定値も高すぎる傾向があります。この結果はほとんどの回帰モデルに当てはまり、それぞれの回帰係数の信頼区間を単独で正確に解釈することはできないことを示しています。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "For the two variable case, :math:`y = b_1x_1 + b_2x_2`, the general relationship is that:"
+msgstr "変数が二つの場合 :math:`y = b_1x_1 + b_2x_2` では、一般に次の関係があります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"where :math:`r_{12}` is the correlation between variable :math:`x_1` and :math:`x_2`, so "
+":math:`r^2_{12}` is its square. What happens as the correlation between the two variables "
+"increases?"
+msgstr ""
+"ここで、\\ :math:`r_{12}` は変数 :math:`x_1` と :math:`x_2` の相関係数なので、\\ :math:`r^2_{12}` "
+"はその二乗です。二つの変数の相関が強くなると、どうなるでしょうか。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The first factor, :math:`1/(1-r^2_{12})`, is the *variance inflation factor*. It is 1 for "
+"uncorrelated variables, and grows without bound as the correlation approaches :math:`+1` or "
+":math:`-1`. For the six observations above it is 17.9, so each standard error is about 4 times "
+"what it would be if :math:`x_1` and :math:`x_2` were uncorrelated."
+msgstr ""
+"最初の因数 :math:`1/(1-r^2_{12})` は、\\ **分散拡大係数**\\ （\\ *variance inflation factor*\\ ）です。相関のない変数では 1 "
+"で、相関係数が :math:`+1` または :math:`-1` に近づくにつれて、限りなく大きくなります。上の六つの観測では 17.9 なので、それぞれの標準誤差は、\\ "
+":math:`x_1` と :math:`x_2` に相関がない場合の約 4 倍になります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Four panels in two columns. Left column, for a correlation of -0.97 between x1 and x2: ten points "
+"that lie almost on a line, each with a thin line down to its settings on the floor, and ten "
+"planes, each fitted without one of the points, which fan out and tilt in both directions. Below "
+"it, the two slopes of each refit: b1 runs from 0.73 to 1.66. Right column, for a correlation of 0:"
+" the points are spread out and the ten planes lie close together. Below it, the slopes are close "
+"together too: b1 runs from 1.04 to 1.25."
+msgstr ""
+"二列に並べた四つのパネル。左の列は x1 と x2 の相関係数が -0.97 "
+"の場合。十個の点がほぼ一直線上にあり、それぞれの点から、底面にあるその点の設定まで細い線が下ろしてある。十枚の平面は、それぞれ点を一つ除いて当てはめたもので、扇のように広がり、両方向に傾いている。その下は、それぞれの当てはめ直しでの二つの傾きで、b1"
+" は 0.73 から 1.66 まである。右の列は相関係数が 0 の場合。点は広く散らばり、十枚の平面は互いに近い。その下の傾きも互いに近く、b1 は 1.04 から 1.25 までである。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Each plane is fitted without one of ten points: the six observations above, and four more that "
+"follow the same pattern. When :math:`x_1` and :math:`x_2` are strongly correlated the points lie "
+"almost on a line, and leaving out a single point can tilt the plane about that line. When they are"
+" not, the other points hold the plane in place."
+msgstr ""
+"それぞれの平面は、十個の点のうち一つを除いて当てはめたものである。十個の点は、上の六つの観測と、同じパターンに従うもう四つの観測である。\\ :math:`x_1` と :math:`x_2` "
+"に強い相関があると、点はほぼ一直線上に並び、点を一つ除くだけで、平面がその直線を軸にして傾くことがある。相関がなければ、ほかの点が平面をその位置に保つ。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"A value for :math:`b_1` and a value for :math:`b_2` can each be plausible on its own, while the "
+"two together are not. A *separate* 95% confidence interval, also called a marginal interval, gives"
+" the plausible values of one coefficient, whatever the value of the other. The *joint* 95% "
+"confidence region gives the plausible *pairs*: all the pairs :math:`\\mathbf{\\beta} = [\\beta_1, "
+"\\beta_2]` for which"
+msgstr ""
+":math:`b_1` のある値と :math:`b_2` のある値が、それぞれ単独ではもっともらしくても、二つを合わせるとそうではないことがあります。\\ **個別の** 95% "
+"信頼区間（周辺区間とも呼ばれます）は、もう一方の係数の値が何であっても、一つの係数のもっともらしい値を示します。\\ **同時** 95% 信頼領域は、もっともらしい\\ **組**\\ "
+"、つまり、次の式を満たすすべての組 :math:`\\mathbf{\\beta} = [\\beta_1, \\beta_2]` を示します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"where :math:`F_{0.95}` is the 95th percentile of the :math:`F` distribution, and :math:`k=2` and "
+":math:`n=6` in this example. For two coefficients the region is an ellipse."
+msgstr ""
+"ここで、\\ :math:`F_{0.95}` は :math:`F` 分布の 95 パーセンタイルで、この例では :math:`k=2`\\ 、\\ :math:`n=6` "
+"です。係数が二つの場合、この領域は楕円になります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"A plot of b2 against b1. A black point marks the estimate, at 1.1 and 0.4. A dashed rectangle "
+"around it holds both separate 95% intervals: b1 from -1.2 to 3.4, and b2 from -1.8 to 2.6. The "
+"joint 95% region is a long, narrow ellipse that runs from the lower left to the upper right; it "
+"crosses the rectangle near those two corners and extends beyond both. Pair A, at 0 and 1, is "
+"inside the rectangle and outside the ellipse. Pair B, at 4 and 3, is inside the ellipse and "
+"outside the rectangle."
+msgstr ""
+"b1 に対する b2 のプロット。黒い点は推定値で、1.1 と 0.4 にある。その周りの破線の長方形には、個別の 95% 区間が両方とも含まれ、b1 は -1.2 から 3.4 まで、b2 は "
+"-1.8 から 2.6 までである。同時 95% 領域は、左下から右上に伸びる細長い楕円で、長方形のその二つの角の近くで長方形と交わり、どちらの角でも長方形の外まで広がっている。組 A は 0 と"
+" 1 にあり、長方形の内側で楕円の外側である。組 B は 4 と 3 にあり、楕円の内側で長方形の外側である。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The pairs inside both separate intervals (rectangle), and the joint confidence region (ellipse). "
+"Each coefficient of pair A is inside its own interval, but the data do not support the pair. Pair "
+"B is the reverse."
+msgstr "両方の個別の区間に入る組（長方形）と、同時信頼領域（楕円）。組 A のそれぞれの係数は、それぞれの区間に入っているが、データはこの組を支持しない。組 B はその逆である。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The ellipse is long and narrow because the two estimates are strongly correlated. In these six "
+"observations :math:`x_2` falls when :math:`x_1` rises, so the data show what happens when one "
+"rises *and* the other falls. They contain little information about changing one of the two on its "
+"own. This is visible in the standard errors: that of the difference, :math:`b_1 - b_2`, is about a"
+" quarter of that of either coefficient. To estimate the two coefficients separately, use "
+"observations in which the variables do not move together, for example from a :ref:`designed "
+"experiment <SECTION-design-analysis-experiments>`."
+msgstr ""
+"楕円が細長いのは、二つの推定値に強い相関があるからです。この六つの観測では、\\ :math:`x_1` が上がると :math:`x_2` "
+"は下がります。したがって、このデータが示しているのは、一方が上がり、\\ **かつ**\\ "
+"もう一方が下がるときに何が起こるかです。二つのうちの一方だけを変えることについては、ほとんど情報がありません。このことは標準誤差に表れています。差 :math:`b_1 - b_2` "
+"の標準誤差は、どちらの係数の標準誤差と比べても約四分の一です。二つの係数を別々に推定するには、変数が一緒に動かない観測、たとえば\\ :ref:`計画された実験 <SECTION-design-"
+"analysis-experiments>`\\ から得た観測を使います。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Interpretation of the model coefficients"
+msgstr "モデルの係数の解釈"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Let's take a look at the case where :math:`y = b_1x_1 + b_2x_2`. We can plot this on a 3D plot, "
+"with axes of :math:`x_1`, :math:`x_2` and :math:`y`:"
+msgstr ""
+":math:`y = b_1x_1 + b_2x_2` の場合を見てみましょう。これは、\\ :math:`x_1`\\ 、\\ :math:`x_2`\\ 、\\ :math:`y` を軸とする"
+" 3 次元のプロットに描けます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Regression plane fitted through points plotted in three dimensions"
+msgstr "三次元にプロットした点に当てはめた回帰平面"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The points are used to fit the plane by minimizing the sum of square distances shown by vertical "
+"lines from each point to the plane. The interpretation of the slope coefficients for :math:`b_1` "
+"and :math:`b_2` is **not the same** as for the case with just a single |x| variable. In the six "
+"observations of the previous example, the slope of :math:`y` on :math:`x_2` alone is "
+":math:`-0.58`, while :math:`b_2 = +0.43` in the model with both variables: on its own, :math:`x_2`"
+" also carries the effect of :math:`x_1`, which rises when :math:`x_2` falls."
+msgstr ""
+"平面は、それぞれの点から平面までの縦の線で示した距離の二乗和を最小にするように、これらの点に当てはめます。傾きの係数 :math:`b_1` と :math:`b_2` の解釈は、変数 |x| "
+"が一つだけの場合とは\\ **同じではありません**\\ 。前の例の六つの観測では、\\ :math:`y` を :math:`x_2` だけに回帰したときの傾きは :math:`-0.58` "
+"ですが、両方の変数を含むモデルでは :math:`b_2 = +0.43` です。単独で使った :math:`x_2` は、\\ :math:`x_2` が下がるときに上がる "
+":math:`x_1` の影響も担っているのです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"When we have multiple |x| variables, then the value of coefficient :math:`b_1` is the average "
+"change we would expect in :math:`\\mathbf{y}` for a one unit change in :math:`{x}_1` provided we "
+"hold :math:`{x}_2` fixed. It is the last part that is new:  we must assume that other |x| "
+"variables are fixed."
+msgstr ""
+"変数 |x| が複数ある場合、係数 :math:`b_1` の値は、\\ :math:`{x}_2` を固定したまま :math:`{x}_1` を一単位変えたときに予想される、\\ "
+":math:`\\mathbf{y}` の平均的な変化です。新しいのは、固定するという部分です。ほかの変数 |x| は固定されていると仮定しなければなりません。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"For example, let :math:`y = b_T T + b_S S = -0.52 T + 3.2 S`, where :math:`T` is reactor "
+"temperature in Kelvin, and :math:`S` is substrate concentration in g/L, and :math:`y` is yield in "
+":math:`\\mu\\text{g}`, for a bioreactor system; all three variables are mean-centered. The "
+":math:`b_T = -0.52 \\mu\\text{g}/\\text{K}` coefficient is the decrease in yield for every 1 "
+"Kelvin increase in temperature, holding the substrate concentration fixed."
+msgstr ""
+"たとえば、あるバイオリアクターのシステムで、\\ :math:`y = b_T T + b_S S = -0.52 T + 3.2 S` とします。\\ :math:`T` "
+"はケルビン単位の反応器温度、\\ :math:`S` は g/L 単位の基質濃度、\\ :math:`y` は :math:`\\mu\\text{g}` "
+"単位の収率で、三つの変数はすべて平均で中心化してあります。係数 :math:`b_T = -0.52 \\mu\\text{g}/\\text{K}` は、基質濃度を固定したまま、温度が 1 "
+"ケルビン上がるごとに収率がどれだけ減るかを表します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"This is a good point to introduce some terminology you might come across.  Imagine you have a "
+"model where :math:`{y}` is the used vehicle price and :math:`{x}_1` is the mileage on the odometer"
+" (we expect that :math:`b_1` will be negative) and :math:`{x}_2` is the number of doors on the "
+"car. You might hear the phrase: \"the effect of the number of doors, controlling for mileage, is "
+"not significant\". The part \"controlling for ...\" indicates that the controlled variable has "
+"been added to regression model, and its effect is accounted for. In other words, for two vehicles "
+"with the same mileage, the coefficient :math:`b_2` indicates whether the second hand price "
+"increases or decreases as the number of doors on the car changes (e.g. a 2-door vs a 4-door car)."
+msgstr ""
+"ここで、目にすることのある用語を紹介しておきます。\\ :math:`{y}` を中古車の価格、\\ :math:`{x}_1` を走行距離計が示す走行距離（\\ :math:`b_1` "
+"は負になると予想されます）、\\ :math:`{x}_2` "
+"を車のドアの数とするモデルを考えてください。「走行距離を統制すると、ドアの数の影響は有意ではない」という言い方を聞くことがあるかもしれません。「〜を統制すると」という部分は、統制した変数が回帰モデルに加えられ、その影響が考慮されていることを示します。言い換えると、係数"
+" :math:`b_2` は、走行距離が同じ二台の車について、ドアの数が変わると（たとえば 2 ドアと 4 ドアの車）、中古の価格が上がるか下がるかを示します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"In the prior example, we could say: the effect of substrate concentration on yield, "
+":index:`controlling <single: controlling for another variable>` for temperature, is to increase "
+"the yield by 3.2 :math:`\\mu\\text{g}` for every increase in 1 g/L of substrate concentration."
+msgstr ""
+"前の例では、次のように言えます。温度を\\ :index:`統制 <single: controlling for another variable>`\\ "
+"すると、基質濃度が収率に与える影響は、基質濃度が 1 g/L 増えるごとに収率が 3.2 :math:`\\mu\\text{g}` 増えるというものです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Fitting an MLR model in Python"
+msgstr "MLR モデルを Python で当てはめる"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"In the :ref:`single-x section <LS_single_x_sklearn_distillation>` we built a model on the "
+"distillation tower data using only ``InvTemp3`` as a predictor of ``VapourPressure``. We now "
+"extend that model by adding a second predictor, ``InvPressure1`` (the inverse of a pressure "
+"measurement). The ``OLS`` class requires almost no change: we simply pass a list of column names "
+"instead of a single one."
+msgstr ""
+":ref:`変数 x が一つの場合の節 <LS_single_x_sklearn_distillation>`\\ では、蒸留塔のデータについて、\\ ``VapourPressure`` "
+"の予測変数として ``InvTemp3`` だけを使うモデルを作りました。ここでは、二つ目の予測変数 ``InvPressure1``\\ "
+"（圧力の測定値の逆数）を加えて、そのモデルを拡張します。\\ ``OLS`` クラスの使い方はほとんど変わりません。一つの列名の代わりに、列名のリストを渡すだけです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The same model is then assessed on the held-out test partition. Compare the average absolute error"
+" and standard deviation against the values reported in the :ref:`single-predictor case "
+"<LS_test_set_predictions_with_sklearn>`: a useful additional predictor should reduce both numbers,"
+" *and* leave the residual time series free of obvious drift or structure."
+msgstr ""
+"次に、取り置いたテスト用の部分で同じモデルを評価します。平均絶対誤差と標準偏差を、\\ :ref:`予測変数が一つの場合 "
+"<LS_test_set_predictions_with_sklearn>`\\ に報告した値と比べてください。役に立つ予測変数を加えれば、二つの数値はどちらも小さくなり、\\ "
+"**さらに**\\ 、残差の時系列に目立つドリフトや構造が見られなくなるはずです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ":math:`R^2` never decreases as terms are added"
+msgstr "項を加えても :math:`R^2` は減らない"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The discussion of :math:`R^2` in the :ref:`model analysis section <LS-ANOVA-table>` cautioned that"
+" :math:`R^2` can be increased simply by adding terms to the model. On the building data, "
+":math:`R^2` cannot decrease when a term is added: the optimization is free to set the new "
+"coefficient to zero and keep the previous fit, so the fit can only stay the same or improve. On "
+"the distillation data the second predictor is a useful one:"
+msgstr ""
+":ref:`モデルの分析の節 <LS-ANOVA-table>`\\ で :math:`R^2` について説明したとき、モデルに項を加えるだけで :math:`R^2` "
+"を大きくできると注意しました。モデル構築データに対しては、項を加えたときに :math:`R^2` "
+"が減ることはありません。最適化では、新しい係数をゼロにして前の当てはめをそのまま使うこともできるので、当てはまりは同じままか、良くなるかのどちらかです。蒸留のデータでは、二つ目の予測変数は役に立つものです。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Adding ``InvPressure1`` raises :math:`R^2` from 0.781 to 0.938 and also improves the testing-data "
+"error: that predictor carries real information. A *useless* term also raises :math:`R^2`. To see "
+"by how much, append one column of random noise to the two real predictors as a third \"predictor\""
+" and refit:"
+msgstr ""
+"``InvPressure1`` を加えると、\\ :math:`R^2` は 0.781 から 0.938 "
+"に上がり、テストデータでの誤差も良くなります。この予測変数は本物の情報をもっています。\\ **役に立たない**\\ 項でも :math:`R^2` "
+"は上がります。どれだけ上がるかを見るために、二つの本物の予測変数に、ランダムなノイズの列を一つ、三つ目の「予測変数」として加え、モデルを当てはめ直します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"On these 150 building rows the noise column raises :math:`R^2` from 0.93831 to 0.93847; the size "
+"of the increase varies with the random seed, and its expected value for a column that carries no "
+"information is :math:`(1 - R^2)/(n - k) = (1 - 0.93831)/(150 - 3) = 0.00042`, where :math:`n` is "
+"the number of observations and :math:`k` is the number of parameters (intercept included) already "
+"in the model. With many observations, one junk column can only absorb a small share of the "
+"variance. The fewer the observations relative to the number of parameters, the larger the share a "
+"useless term can absorb. The 14 runs of the `bioreactor yields "
+"<https://openmv.net/info/bioreactor-yields>`_ data set (used again in the :ref:`exercises <LS-"
+"exercises>`) make the effect plainly visible:"
+msgstr ""
+"モデル構築用のこの 150 行では、ノイズの列によって :math:`R^2` が 0.93831 から 0.93847 "
+"に上がります。どれだけ上がるかは乱数のシードによって変わり、情報をまったくもたない列についての期待値は :math:`(1 - R^2)/(n - k) = (1 - 0.93831)/(150 "
+"- 3) = 0.00042` です。ここで、\\ :math:`n` は観測の数、\\ :math:`k` "
+"はすでにモデルに含まれているパラメーターの数（切片を含む）です。観測が多ければ、役に立たない列が一つあっても、分散のわずかな割合しか吸収できません。パラメーターの数に比べて観測が少ないほど、役に立たない項が吸収できる割合は大きくなります。\\"
+" `バイオリアクターの収率 <https://openmv.net/info/bioreactor-yields>`__\\ のデータセット（\\ :ref:`練習問題 <LS-"
+"exercises>`\\ でも使います）の 14 回の実験では、この影響がはっきり見えます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"With this random seed each noise column raises :math:`R^2` by roughly 0.01, from 0.866 with the "
+"three real predictors to 0.894 with three junk columns added, even though the junk columns carry "
+"no information about the yield. Kept up, this reaches :math:`R^2 = 1.0` exactly when the parameter"
+" count reaches the number of runs: with all 10 noise columns, 3 real predictors and the intercept,"
+" 14 parameters fit the 14 runs perfectly. The adjusted :math:`R^2`, which divides each sum of "
+"squares by its degrees of freedom, moves in the opposite direction with this seed, falling from "
+"0.826 to 0.802. It does not fall for every added term: the adjusted :math:`R^2` rises when the "
+":math:`t`-value of the added coefficient is larger than 1 in magnitude, which a column of noise "
+"achieves about one time in three here. This is why :math:`R^2` on the building data cannot tell "
+"you whether a new term earns its place in the model. Two other checks were introduced earlier: the"
+" adjusted :math:`R^2`, which corrects for the added term only in part, and the prediction error on"
+" :ref:`testing data <LS_test_set_predictions_with_sklearn>`, which a noise column will generally "
+"make *worse*."
+msgstr ""
+"この乱数のシードでは、ノイズの列を一つ加えるごとに :math:`R^2` が約 0.01 上がります。本物の予測変数が三つのときの 0.866 から、役に立たない列を三つ加えたときの 0.894"
+" まで上がりますが、役に立たない列は収率についての情報をまったくもっていません。これを続けると、パラメーターの数が実験回数に達したところで、ちょうど :math:`R^2 = 1.0` "
+"になります。10 個のノイズの列すべてと、3 個の本物の予測変数と、切片を使うと、14 個のパラメーターが 14 回の実験に完全に当てはまります。自由度調整済み :math:`R^2` "
+"は、それぞれの平方和をその自由度で割ったもので、このシードでは逆の方向に動き、0.826 から 0.802 に下がります。項を加えるたびに必ず下がるわけではありません。自由度調整済み "
+":math:`R^2` は、加えた係数の :math:`t` 値の絶対値が 1 より大きいときには上がります。ここでは、ノイズの列でも約三回に一回はそうなります。そのため、モデル構築データに対する"
+" :math:`R^2` からは、新しい項をモデルに残す価値があるかどうかは分かりません。これを調べる方法は、前にほかに二つ紹介しました。一つは自由度調整済み :math:`R^2` "
+"ですが、加えた項の分を部分的にしか修正しません。もう一つは\\ :ref:`テストデータ <LS_test_set_predictions_with_sklearn>`\\ "
+"での予測誤差で、ノイズの列を加えると一般に\\ **悪く**\\ なります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Integer (dummy, indicator) variables in the model"
+msgstr "モデルの中の整数の変数（ダミー変数、指示変数）"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Now that we have introduced multiple linear regression to expand our models, we also consider "
+"these sort of cases:"
+msgstr "重回帰を導入してモデルを拡張できるようになったので、次のような場合も考えます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We want to predict yield, but want to indicate whether a radial or axial impeller was used in the "
+"reactor and learn whether it has any effect on yield."
+msgstr "収率を予測したいが、反応器で放射流型のインペラー（撹拌翼）と軸流型のインペラーのどちらを使ったかも示し、それが収率に影響するかどうかを知りたい。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Is there an important difference when we add the catalyst first and then the reactants, or the "
+"reactants followed by the catalyst?"
+msgstr "触媒を先に加えてから反応物を加える場合と、反応物を先に加えてから触媒を加える場合とで、重要な違いはあるか。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Use an indicator variable to show if the raw material came from the supplier in Spain, India, or "
+"Vietnam and interpret the effect of supplier on yield."
+msgstr "原料の供給業者がスペイン、インド、ベトナムのどこの業者かを指示変数で表し、供給業者が収率に与える影響を解釈する。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Axial and radial impeller flow patterns in a mixing tank"
+msgstr "混合槽の中での、軸流型と放射流型のインペラーによる流れのパターン"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Axial and radial blades; figure from `Wikipedia <https://en.wikipedia.org/wiki/Impeller>`_"
+msgstr "軸流型と放射流型の翼。図の出典は `Wikipedia <https://en.wikipedia.org/wiki/Impeller>`__"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We will start with the simplest case, using the example of the radial or axial impeller. We wish "
+"to understand the effect on yield, :math:`y [\\mu\\text{g}]`, as a function of the impeller type, "
+"and impeller speed, :math:`x`."
+msgstr ""
+"最も簡単な場合として、放射流型または軸流型のインペラーの例から始めます。収率 :math:`y [\\mu\\text{g}]` が、インペラーの種類とインペラーの回転速度 :math:`x` "
+"によってどう変わるかを理解したいとします。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"where :math:`d_i = 0` if an axial impeller was used, or :math:`d_i = 1` if a radial impeller was "
+"used. All other least squares assumptions hold, particularly that the variance of :math:`y_i` is "
+"unrelated to the value of :math:`d_i`. For the initial discussion let's assume that "
+":math:`\\beta_1 = 0`, then geometrically, what is happening here is:"
+msgstr ""
+"ここで、軸流型のインペラーを使った場合は :math:`d_i = 0`\\ 、放射流型のインペラーを使った場合は :math:`d_i = 1` "
+"です。最小二乗のほかの仮定はすべて成り立ち、特に、\\ :math:`y_i` の分散は :math:`d_i` の値に関係しないとします。最初の説明では :math:`\\beta_1 = 0`"
+" と仮定します。すると、幾何学的には次のようになります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Two parallel regression lines shifted vertically by the indicator variable coefficient"
+msgstr "指示変数の係数の分だけ縦にずれた、二本の平行な回帰直線"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The :math:`\\gamma` parameter, estimated by :math:`g`, is the difference in intercept when using a"
+" different impeller type. Note that the lines are parallel."
+msgstr "パラメーター :math:`\\gamma`\\ （推定値は :math:`g`\\ ）は、インペラーの種類を変えたときの切片の差です。二本の直線が平行であることに注意してください。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
+"tilted, but still parallel to each other. They are parallel because the model assumes the same "
+"slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
+"Nothing else is new here, other than the representation of the variable used for :math:`d_i`. The "
+"interpretation of its coefficient, :math:`g`, is the same as with any other least squares "
+"coefficient. In this particular example, had :math:`g = -5.5 \\mu\\text{g}`, it would indicate "
+"that the average decrease in yield is 5.5 :math:`\\mu\\text{g}` when using a radial impeller."
+msgstr ""
+":math:`\\beta_1 \\neq 0` の場合は、\\ :math:`x` に対する :math:`y` "
+"のプロットの上で二本の直線は傾きますが、互いに平行なままです。平行なのは、どちらのインペラーでも傾きは同じだとモデルが仮定しているからです。\\ :math:`x d` "
+"の項を加えれば、インペラーごとに別の傾きをもたせることができます。\\ :math:`d_i` に使う変数の表し方を除けば、ここに新しいことは何もありません。その係数 :math:`g` "
+"の解釈は、ほかの最小二乗の係数と同じです。この例で、もし :math:`g = -5.5 \\mu\\text{g}` であったなら、放射流型のインペラーを使うと収率が平均して 5.5 "
+":math:`\\mu\\text{g}` 減ることを示します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"The rest of the analysis tools for least squares models can be used quite powerfully. For example,"
+" a 95% confidence interval for the impeller variable might have been:"
+msgstr "最小二乗モデルのほかの分析の道具も、大いに役立てることができます。たとえば、インペラーの変数の 95% 信頼区間が、次のようになったとします。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"which would indicate the impeller type has no significant effect on the yield amount, the "
+":math:`y`-variable."
+msgstr "これは、インペラーの種類が、収率の量、つまり変数 :math:`y` に有意な影響を与えないことを示します。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"Integer variables are also called dummy variables or indicator variables. Really what is happening"
+" here is the same concept as for multiple linear regression, the equation of a plane is being "
+"estimated. We only use the equation of the plane at integer values of :math:`d`, but "
+"mathematically the underlying plane is actually continuous."
+msgstr ""
+"整数の変数は、ダミー変数または指示変数とも呼ばれます。ここで行っていることは、実際には重回帰と同じ考え方で、平面の式を推定しています。平面の式は :math:`d` "
+"が整数の値のところでしか使いませんが、数学的には、その元になる平面は連続しています。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Regression plane for a model with one continuous and one integer variable"
+msgstr "連続変数一つと整数の変数一つをもつモデルの回帰平面"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"We have to introduce additional terms into the model if we have integer variables with more than 2"
+" levels. In general, if there are :math:`p`-levels, then we must include :math:`p-1` terms. For "
+"example, if we wish to test the effect of :math:`y` = yield achieved from the raw material "
+"supplier in Spain, India, or Vietnam, we could code:"
+msgstr ""
+"整数の変数の水準が 2 個より多い場合は、モデルにさらに項を加えなければなりません。一般に、水準が :math:`p` 個あれば、\\ :math:`p-1` "
+"個の項を含める必要があります。たとえば、スペイン、インド、ベトナムの原料の供給業者が、\\ :math:`y` = 得られた収率に与える影響を検定したい場合は、次のようにコード化できます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Spain: :math:`d_{i1} = 0` and :math:`d_{i2} = 0`"
+msgstr "スペイン：\\ :math:`d_{i1} = 0`\\ 、\\ :math:`d_{i2} = 0`"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "India: :math:`d_{i1} = 1` and :math:`d_{i2} = 0`"
+msgstr "インド：\\ :math:`d_{i1} = 1`\\ 、\\ :math:`d_{i2} = 0`"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Vietnam: :math:`d_{i1} = 0` and :math:`d_{i2} = 1`."
+msgstr "ベトナム：\\ :math:`d_{i1} = 0`\\ 、\\ :math:`d_{i2} = 1`\\ 。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"and solve for the least squares model: :math:`y = \\beta_0 + \\beta_1x_1 + \\ldots + \\beta_k x_k "
+"+ \\gamma_1 d_1 + \\gamma_2 d_2 + \\epsilon`, where :math:`\\gamma_1` is the effect of the Indian "
+"supplier, holding all other terms constant (i.e. it is the incremental effect of India relative to"
+" Spain);  :math:`\\gamma_2` is the incremental effect of the Vietnamese supplier relative to the "
+"base case of the Spanish supplier. Because of this somewhat confusing interpretation of the "
+"coefficients, sometimes people will assume they can sacrifice an extra degree of freedom, but "
+"introduce :math:`p` new terms for the :math:`p` levels of the integer variable, instead of "
+":math:`p-1` terms."
+msgstr ""
+"そして、最小二乗モデル :math:`y = \\beta_0 + \\beta_1x_1 + \\ldots + \\beta_k x_k + \\gamma_1 d_1 + \\gamma_2"
+" d_2 + \\epsilon` を解きます。ここで、\\ :math:`\\gamma_1` "
+"は、ほかのすべての項を一定に保ったときのインドの供給業者の影響（つまり、スペインを基準としたときのインドによる増分）です。\\ :math:`\\gamma_2` "
+"は、基準であるスペインの供給業者に対する、ベトナムの供給業者による増分です。係数のこの解釈は少し分かりにくいので、自由度を一つ余分に犠牲にして、整数の変数の :math:`p` "
+"個の水準に対し、\\ :math:`p-1` 個ではなく :math:`p` 個の新しい項を加えてもよいと考える人もいます。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Spain: :math:`d_{i1} = 1` and :math:`d_{i2} = 0` and :math:`d_{i3} = 0`"
+msgstr "スペイン：\\ :math:`d_{i1} = 1`\\ 、\\ :math:`d_{i2} = 0`\\ 、\\ :math:`d_{i3} = 0`"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "India: :math:`d_{i1} = 0` and :math:`d_{i2} = 1` and :math:`d_{i3} = 0`"
+msgstr "インド：\\ :math:`d_{i1} = 0`\\ 、\\ :math:`d_{i2} = 1`\\ 、\\ :math:`d_{i3} = 0`"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Vietnam: :math:`d_{i1} = 0` and :math:`d_{i2} = 0` and :math:`d_{i3} = 1`"
+msgstr "ベトナム：\\ :math:`d_{i1} = 0`\\ 、\\ :math:`d_{i2} = 0`\\ 、\\ :math:`d_{i3} = 1`"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
+"and :math:`y = \\beta_0 + \\beta_1x_1 + \\ldots + \\beta_k x_k + \\gamma_1 d_1 + \\gamma_2 d_2 + "
+"\\gamma_3 d_3 + \\epsilon`, where the coefficients :math:`\\gamma_1, \\gamma_2` and "
+":math:`\\gamma_3` are assumed to be more easily interpreted. However, the three columns add up to "
+"the intercept column, a built-in perfect linear combination, so the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix is not invertible and the coefficients are not unique. "
+"Depending on the software, the calculation stops with an error, drops a column, or returns one of "
+"the many solutions, with or without a warning that the design matrix is rank-deficient. Use "
+":math:`p-1` columns with an intercept, or :math:`p` columns and no intercept."
+msgstr ""
+"そして :math:`y = \\beta_0 + \\beta_1x_1 + \\ldots + \\beta_k x_k + \\gamma_1 d_1 + \\gamma_2 d_2 + "
+"\\gamma_3 d_3 + \\epsilon` とします。このほうが、係数 :math:`\\gamma_1, \\gamma_2` と :math:`\\gamma_3` "
+"を解釈しやすいと考えるのです。しかし、この三つの列を足し合わせると切片の列になり、初めから完全な線形結合が含まれています。そのため、行列 "
+":math:`\\mathbf{X}^T\\mathbf{X}` "
+"は逆行列をもたず、係数は一つに定まりません。ソフトウェアによって、計算がエラーで止まる場合、列を一つ取り除く場合、多くの解のうちの一つを返す場合があり、計画行列の階数が足りない（ランク落ち）という警告は、出ることも出ないこともあります。\\"
+" :math:`p-1` 個の列と切片を使うか、または :math:`p` 個の列を使って切片を使わないようにしてください。"

@@ -1,0 +1,117 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "Improved process understanding"
+msgstr "加深对过程的理解"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+":ref:`Interpreting the loadings plot <LVM_interpreting_loadings>` from a model is well worth the "
+"time spent. At the very least, one will confirm what you already know about the process, but "
+"sometimes there are unexpected insights that are revealed. Guide your interpretation of the "
+"loadings plot with contributions in the scores, and cross-referencing with the raw data, to verify"
+" your interpretation."
+msgstr ""
+"花时间\\ :ref:`解释模型的载荷图 <LVM_interpreting_loadings>`\\ "
+"是很值得的。至少可以证实您对过程已有的认识，但有时也会揭示出意料之外的认识。解释载荷图时，请结合得分中的贡献，并与原始数据相互对照，以验证您的解释。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"There are :math:`A` loading vectors and :math:`A` score vectors. In many cases this is far fewer "
+"than the :math:`K` number of original variables. Furthermore, these :math:`A` variables have a "
+"much higher signal and lower noise than the original data. They can also be calculated if there "
+"are missing data present in the original variables."
+msgstr ""
+"共有 :math:`A` 个载荷向量和 :math:`A` 个得分向量。在许多情况下，这远少于原始变量的个数 :math:`K`\\ 。此外，与原始数据相比，这 :math:`A` "
+"个变量的信号强得多，噪声低得多。即使原始变量中存在缺失数据，也可以计算它们。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"In the example shown here the company was interested in how their product performed against that "
+"of their competitor. Six variables called A to F were measured on all the product samples, (codes "
+"are used, because the actual variables measured are proprietary). The loadings for these 6 "
+"variables are labelled below, while the remaining points are the scores. The scores have been "
+"scaled and superimposed on the loadings plot, to create what is called a :index:`biplot` (see "
+":ref:`how to read one <LVM_biplot>`). The square, green points were the competitor's product, "
+"while the smaller purple squares were their own product."
+msgstr ""
+"在这里所示的例子中，该公司想了解他们的产品与竞争对手的产品相比表现如何。对所有产品样品测量了称为 A 到 F 的六个变量（使用代号，是因为实际测量的变量属于商业机密）。下图中标出了这 6 "
+"个变量的载荷，其余的点是得分。得分经过缩放，并叠加在载荷图上，构成所谓的\\ :index:`双标图 <biplot>`\\ （参见\\ :ref:`如何解读双标图 <LVM_biplot>`\\"
+" ）。绿色的方形点是竞争对手的产品，较小的紫色方形点是他们自己的产品。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"A biplot of component 2 against component 1. Six triangles labelled A to F are the loadings: D, E "
+"and F lie near each other at the right, A and B at the top left, and C at the lower right. The "
+"small squares are the scores: those of the company's own product are spread over a wide area, and "
+"those of the competitor's product, each outlined, lie close together to the left of the centre."
+msgstr ""
+"成分 2 对成分 1 的双标图。标为 A 到 F 的六个三角形是载荷：D、E 和 F 在右侧彼此靠近，A 和 B 在左上方，C "
+"在右下方。小方块是得分：该公司自己产品的得分散布在较大的范围内；竞争对手产品的得分带有轮廓线，紧密地聚集在中心的左侧。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "From this single figure the company learned that:"
+msgstr "从这一幅图中，该公司了解到："
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Most of the variation in the six quality characteristics of this material lies in two dimensions, "
+"not six. This means that based on the data used to create this model, there is no apparent way to "
+"independently manipulate the 6 quality variables. Products produced in the past land up on a "
+"2-dimensional latent variable plane, rather than a 6-dimensional space."
+msgstr ""
+"这种材料的六个质量特性的大部分变异位于两个维度中，而不是六个维度。这意味着，根据用来建立该模型的数据，看不出有什么办法可以独立地操纵这 6 个质量变量。过去生产的产品都落在一个 2 "
+"维的潜变量平面上，而不是分布在 6 维空间中。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Variables D, E and F in particular are very highly correlated, while variable C is somewhat "
+"correlated with F, less so with E, and hardly at all with D. Variable A and C are negatively "
+"correlated, as are variables B and C. Variables A and B are positively correlated with each other."
+msgstr ""
+"变量 D、E 和 F 之间的相关性尤其高；变量 C 与 F 有一定的相关，与 E 的相关较弱，与 D 几乎不相关。变量 A 与 C 呈负相关，变量 B 与 C 也是如此。变量 A 与 B "
+"彼此呈正相关。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"This company's competitor was able to manufacture the product with much lower variability than "
+"they were: there is greater spread in their own product, while the competitor's product is tightly"
+" clustered."
+msgstr "该公司的竞争对手能够以比他们低得多的变异生产这种产品：他们自己的产品较为分散，而竞争对手的产品紧密地聚集在一起。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The competitor's product is characterized as having lower values of D, E, and F, while the values "
+"of A, B and C are around the average."
+msgstr "竞争对手产品的特点是 D、E 和 F 的值较低，而 A、B 和 C 的值在平均值附近。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The company had produced product similar to their competitor's only very infrequently, but since "
+"their product is spread around the competitor's, it indicates that they could manufacture product "
+"of similar characteristics to their competitor. They could look up the samples whose scores are "
+"close to those of the competitor and, using their company records, locate the machine and other "
+"process settings in use at that time."
+msgstr ""
+"该公司只是偶尔生产出与竞争对手相似的产品，但由于他们的产品分布在竞争对手产品的周围，这表明他们能够生产出与竞争对手的产品特性相似的产品。他们可以找出得分接近竞争对手得分的那些样品，并利用公司的记录，查到当时所用的机器设置和其他过程设置。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"However, it might not just be *how* they operate the process, but also which raw materials and "
+"their consistency, and the control of outside disturbances on the process. These all factor into "
+"the final product's variability."
+msgstr "然而，原因可能不只在于他们\\ **如何**\\ 操作过程，还在于使用哪些原材料、原材料的一致性，以及对过程外部干扰的控制。所有这些都会影响最终产品的变异。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"It is not shown here, but the competitor's product points are close to the model plane (low SPE "
+"values), so this comparison is valid. This analysis was tremendously insightful, and easier to "
+"complete on this single plot, rather than using plots of the original variables."
+msgstr "这里没有显示出来，但竞争对手产品的点接近模型平面（SPE 值低），因此这种比较是有效的。这一分析使他们获得了很多认识，而且在这一幅图上进行分析，比使用原始变量的各种图更容易。"

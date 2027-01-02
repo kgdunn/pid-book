@@ -1,0 +1,299 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/bar-plots.rst
+msgid "Bar plots"
+msgstr "Staafdiagrammen"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The :index:`bar plot <pair: bar plot; visualization>` is another univariate plot on a two-"
+"dimensional axis. The two axes are not called *x*- or *y*-axes. Instead, one axis is called the "
+":index:`category axis <pair: category axis; bar plot>` showing the category name, while the other,"
+" the :index:`value axis <pair: value axis; bar plot>`, shows the numeric value of that category, "
+"given by the length of the bar."
+msgstr ""
+"Het :index:`staafdiagram <pair: bar plot; visualization>` is nog een univariate grafiek met een "
+"tweedimensionaal assenstelsel. De twee assen heten geen *x*- of *y*-as. In plaats daarvan heet de "
+"ene as de :index:`categorieas <pair: category axis; bar plot>`, die de naam van de categorie "
+"toont, terwijl de andere, de :index:`waardeas <pair: value axis; bar plot>`, de numerieke waarde "
+"van die categorie toont, weergegeven door de lengte van de staaf."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A horizontal bar plot of eleven categories of expenses in 2009, in dollars, sorted from the "
+"largest, house expenses at more than 10000 dollars, to the smallest, insurance. One arrow marks "
+"the axis that names the categories as the category axis, and another marks the axis of amounts as "
+"the value axis."
+msgstr ""
+"Een horizontaal staafdiagram van elf categorieën uitgaven in 2009, in dollars, gesorteerd van de "
+"grootste, uitgaven voor het huis met meer dan 10.000 dollar, tot de kleinste, verzekeringen. Eén "
+"pijl geeft aan dat de as met de namen van de categorieën de categorieas is, en een andere dat de "
+"as met de bedragen de waardeas is."
+
+#: data-visualization/bar-plots.rst
+msgid "Here is some advice for bar plots:"
+msgstr "Hier volgen enkele adviezen voor staafdiagrammen:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use a bar plot when there are many categories and interpretation of the plot does not differ if "
+"the category axis is reshuffled. (It might be easier to interpret the plot with a particular "
+"ordering; however, the interpretation won't be different with a different ordering of the "
+"categories.)"
+msgstr ""
+"Gebruik een staafdiagram als er veel categorieën zijn en de interpretatie van de grafiek niet "
+"verandert als de categorieas in een andere volgorde wordt gezet. (Met een bepaalde volgorde is de "
+"grafiek misschien gemakkelijker te interpreteren, maar de interpretatie zelf is niet anders bij "
+"een andere volgorde van de categorieën.)"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Order the bars by their values, unless the categories have an order of their own, such as age "
+"groups: the reader then also sees how the categories rank. The same advice holds for the "
+":ref:`rows of a table <visualization_table_row_order>`."
+msgstr ""
+"Zet de staven op volgorde van hun waarden, tenzij de categorieën een eigen volgorde hebben, zoals "
+"leeftijdsgroepen: de lezer ziet dan ook de rangorde van de categorieën. Hetzelfde advies geldt "
+"voor de :ref:`rijen van een tabel <visualization_table_row_order>`."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the "
+"categories, because usually you want to imply some sort of trend with time-ordered data. Therefore"
+" do not use a bar plot for time trends, rather use a time-series plot."
+msgstr ""
+"Een tijdreeksgrafiek is geschikter dan een staafdiagram als de categorieën een volgorde in de tijd"
+" hebben, omdat u met gegevens in tijdsvolgorde meestal een bepaalde trend wilt aangeven. Gebruik "
+"voor trends in de tijd daarom geen staafdiagram, maar een tijdreeksgrafiek."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, "
+"104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them "
+"as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, "
+"which shows the change from each quarter to the next."
+msgstr ""
+"Twee deelgrafieken van dezelfde acht kwartaalwinsten, in duizenden dollars: 85, 72, 107, 63, 82, "
+"96, 104 en 132, van het eerste kwartaal van 2008 tot het laatste kwartaal van 2009. De linker "
+"deelgrafiek toont ze als staven die bij nul beginnen. De rechter deelgrafiek verbindt ze met een "
+"lijn op een as van 60 tot 130, die de verandering van elk kwartaal naar het volgende laat zien."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same eight quarterly profits as bars and as a line. The bars start at zero, so their heights "
+"are in proportion to the profits: the bar of the lowest profit, 63, is about half as tall as the "
+"bar of the highest, 132. The axis of the line starts at 60, so the changes from quarter to quarter"
+" fill the panel, and the lowest profit lies near the bottom of it."
+msgstr ""
+"Dezelfde acht kwartaalwinsten als staven en als lijn. De staven beginnen bij nul, dus hun hoogten "
+"zijn evenredig met de winsten: de staaf van de laagste winst, 63, is ongeveer half zo hoog als de "
+"staaf van de hoogste, 132. De as van de lijn begint bij 60, zodat de veranderingen van kwartaal "
+"tot kwartaal de deelgrafiek vullen en de laagste winst dicht bij de onderkant ligt."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits the "
+"axis of the line to the values, as in the figure:"
+msgstr ""
+"Met deze Python-code tekent u de figuren. Plotly laat de as van de staven bij nul beginnen en past"
+" de as van de lijn aan de waarden aan, zoals in de figuur:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Bar plots can be wasteful as each data point is repeated several times. For a vertical bar with "
+"its number printed above it:"
+msgstr ""
+"Staafdiagrammen kunnen verspillend zijn, omdat elk datapunt meerdere keren wordt herhaald. Bij een"
+" verticale staaf met het getal erboven zijn dat:"
+
+#: data-visualization/bar-plots.rst
+msgid "Left edge (line) of each bar"
+msgstr "De linkerrand (lijn) van elke staaf"
+
+#: data-visualization/bar-plots.rst
+msgid "Right edge (line) of each bar"
+msgstr "De rechterrand (lijn) van elke staaf"
+
+#: data-visualization/bar-plots.rst
+msgid "The height of the colour in the bar"
+msgstr "De hoogte van het gekleurde vlak in de staaf"
+
+#: data-visualization/bar-plots.rst
+msgid "The number's position along the value axis"
+msgstr "De positie van het getal langs de waardeas"
+
+#: data-visualization/bar-plots.rst
+msgid "The top edge of each bar, just below the number"
+msgstr "De bovenrand van elke staaf, net onder het getal"
+
+#: data-visualization/bar-plots.rst
+msgid "The number itself"
+msgstr "Het getal zelf"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"To this end, :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ defines"
+" the :index:`data-ink ratio <pair: data-ink ratio; visualization>` as:"
+msgstr ""
+"In dit verband definieert :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__ de "
+":index:`data-inktverhouding <pair: data-ink ratio; visualization>` (Engels *data-ink ratio*) als:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
+"data."
+msgstr ""
+"De vuistregel is deze verhouding zo veel mogelijk te maximaliseren door de inkt (de pixels) alleen"
+" voor de gegevens te gebruiken."
+
+#: data-visualization/bar-plots.rst
+msgid "Rather use a table than a bar plot for a handful of data points."
+msgstr "Gebruik voor een handvol datapunten liever een tabel dan een staafdiagram."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A table beside a bar plot of the same six values, the profit of six regions in thousands of "
+"dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 and British Columbia "
+"82. The table takes less space than the bar plot and gives each value exactly."
+msgstr ""
+"Een tabel naast een staafdiagram van dezelfde zes waarden, de winst van zes regio's in duizenden "
+"dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 en British Columbia "
+"82. De tabel neemt minder ruimte in dan het staafdiagram en geeft elke waarde exact."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"For more values than a table shows well, a :index:`dot plot <pair: dot plot; visualization>` uses "
+"less ink than a bar plot: one mark for each value, placed by its position on the value axis. The "
+"reader judges position and not length, so the value axis of a dot plot does not have to start at "
+"zero."
+msgstr ""
+"Voor meer waarden dan een tabel goed kan tonen, gebruikt een :index:`puntengrafiek <pair: dot "
+"plot; visualization>` minder inkt dan een staafdiagram: één markering per waarde, geplaatst naar "
+"de positie op de waardeas. De lezer beoordeelt de positie en niet de lengte, dus de waardeas van "
+"een puntengrafiek hoeft niet bij nul te beginnen."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels that show the same measurement for 24 lots of plastic pellets, sorted from the largest "
+"value at the top to the smallest at the bottom. On the left, 24 horizontal bars start at zero and "
+"end between 17.5 and 19.6, so they differ little in length. On the right, 24 dots lie on an axis "
+"from 17.4 to 19.8 and spread across the whole panel, each joined to its lot name by a light line."
+msgstr ""
+"Twee deelgrafieken die dezelfde meting tonen voor 24 partijen kunststofkorrels, gesorteerd van de "
+"grootste waarde bovenaan tot de kleinste onderaan. Links beginnen 24 horizontale staven bij nul en"
+" ze eindigen tussen 17,5 en 19,6, zodat ze weinig in lengte verschillen. Rechts liggen 24 punten "
+"op een as van 17,4 tot 19,8, verspreid over de hele deelgrafiek, elk met een lichte lijn verbonden"
+" met de naam van de partij."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same 24 values as bars and as dots. The values lie between 17.5 and 19.6, so bars that start "
+"at zero differ little in length. The dots use the whole width of the panel for that range and show"
+" which lots share a value. The axis of the dot plot starts at 17.4, so the reader compares the "
+"positions of the dots and not their distances from the left edge."
+msgstr ""
+"Dezelfde 24 waarden als staven en als punten. De waarden liggen tussen 17,5 en 19,6, dus staven "
+"die bij nul beginnen, verschillen weinig in lengte. De punten gebruiken voor dat bereik de hele "
+"breedte van de deelgrafiek en laten zien welke partijen dezelfde waarde hebben. De as van de "
+"puntengrafiek begint bij 17,4, dus de lezer vergelijkt de posities van de punten en niet hun "
+"afstanden tot de linkerrand."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting "
+"visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the "
+"viewer nothing new about the data, :index:`chartjunk`."
+msgstr ""
+"Gebruik geen arceringen, texturen of ongebruikelijke schakeringen in de grafieken. Het patroon "
+"lijkt dan te trillen, en dat leidt af. Tufte (2001) noemt inkt van deze soort, die de grafiek "
+"versiert en de kijker niets nieuws over de gegevens vertelt, :index:`chartjunk <chartjunk>` (vrij "
+"vertaald: grafiekrommel)."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five "
+"bars stand side by side: rural males, rural females, urban males and urban females, with one bar "
+"per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: "
+"diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the "
+"chapter's example of hatching that distracts from the data."
+msgstr ""
+"Een staafdiagram van sterftecijfers in Virginia in 1940, per 1000 inwoners per jaar. Vier groepen "
+"van vijf staven staan naast elkaar: mannen op het platteland, vrouwen op het platteland, mannen in"
+" de stad en vrouwen in de stad, met één staaf per leeftijdsgroep van 50-54 tot 70-74. Elke "
+"leeftijdsgroep heeft een eigen arceerpatroon in zwart-wit: diagonale lijnen in twee richtingen, "
+"een diagonaal raster, horizontale lijnen en een vierkant raster. Het is het voorbeeld in dit "
+"hoofdstuk van arceringen die van de gegevens afleiden."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides "
+"into parts. Only the lowest segment starts at the axis, so the reader judges every other segment "
+"by its length, which is :ref:`less accurate than a position on a common scale "
+"<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment "
+"shows its own amount or the running total."
+msgstr ""
+"Een :index:`gestapeld staafdiagram <pair: stacked bar plot; visualization>` laat zien hoe elk "
+"totaal in delen is opgesplitst. Alleen het onderste segment begint bij de as, dus de lezer "
+"beoordeelt elk ander segment op zijn lengte, wat :ref:`minder nauwkeurig is dan een positie op een"
+" gemeenschappelijke schaal <visualization_ranking_of_judgements>`. Vermeld in de grafiek of in het"
+" bijschrift of een segment zijn eigen hoeveelheid toont of het lopende totaal."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"When each category has two values, such as before and after a change, the bars can be drawn side "
+"by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A "
+":ref:`slopegraph <visualization_slopegraph>` is an alternative: it joins the two values of each "
+"category with a line, and the slope of the line shows the change."
+msgstr ""
+"Als elke categorie twee waarden heeft, zoals voor en na een verandering, kunnen de staven naast "
+"elkaar worden getekend, als :index:`gegroepeerd staafdiagram <pair: grouped bar plot; "
+"visualization>`. Een :ref:`slopegraph <visualization_slopegraph>` is een alternatief: die verbindt"
+" de twee waarden van elke categorie met een lijn, en de helling van de lijn toont de verandering."
+
+#: data-visualization/bar-plots.rst
+msgid "Use :index:`horizontal bars <pair: horizontal bar chart; visualization>` if"
+msgstr "Gebruik :index:`horizontale staven <pair: horizontal bar chart; visualization>` als"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"there is some ordering to the categories (it is often easier to read the category labels from top-"
+"to-bottom), or"
+msgstr ""
+"de categorieën een bepaalde volgorde hebben (labels van categorieën zijn van boven naar beneden "
+"vaak gemakkelijker te lezen), of"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"if the labels do not fit side-by-side: don't make the reader have to rotate the page to interpret "
+"the plot; rotate the plot for the reader."
+msgstr ""
+"als de labels niet naast elkaar passen: laat de lezer de pagina niet draaien om de grafiek te "
+"interpreteren, maar draai de grafiek voor de lezer."
+
+#: data-visualization/bar-plots.rst
+msgid "You can place the labels inside the bars."
+msgstr "U kunt de labels in de staven zetten."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Start the value axis at zero: the reader judges each category by the length of its bar, so bars "
+"that start at a nonzero value distort the comparison. For values that lie far from zero, a "
+":ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at "
+"zero: the reader of a dot plot judges positions on a common scale, the :ref:`most accurate of the "
+"judgements <visualization_ranking_of_judgements>`."
+msgstr ""
+"Laat de waardeas bij nul beginnen: de lezer beoordeelt elke categorie op de lengte van de staaf, "
+"dus staven die bij een andere waarde dan nul beginnen, vertekenen de vergelijking. Voor waarden "
+"die ver van nul liggen, toont een :ref:`puntengrafiek <visualization_dot_plot>` de verschillen op "
+"een as die niet bij nul begint: de lezer van een puntengrafiek beoordeelt posities op een "
+"gemeenschappelijke schaal, het :ref:`nauwkeurigste van de oordelen "
+"<visualization_ranking_of_judgements>`."

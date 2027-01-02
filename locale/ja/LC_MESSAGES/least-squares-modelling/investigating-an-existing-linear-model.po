@@ -1,0 +1,617 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Investigating an existing linear model"
+msgstr "既存の線形モデルを調べる"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Summary so far"
+msgstr "これまでのまとめ"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We have introduced the linear model, :math:`y = \\beta_0 + \\beta_1 x + \\epsilon` and shown how "
+"to estimate the 2 model parameters, :math:`b_0 = \\hat{\\beta}_0` and :math:`b_1 = "
+"\\hat{\\beta}_1`. This can be done on any data set without any additional assumptions. But, in "
+"order to calculate confidence intervals so we can better understand our model's performance, we "
+"must make several assumptions of the data. In the next sections we will learn how to interpret "
+"various plots that indicate when these assumptions are violated."
+msgstr ""
+"ここまで、線形モデル :math:`y = \\beta_0 + \\beta_1 x + \\epsilon` を紹介し、モデルの 2 つのパラメーター :math:`b_0 = "
+"\\hat{\\beta}_0` と :math:`b_1 = \\hat{\\beta}_1` "
+"を推定する方法を示しました。この推定は、追加の仮定なしに、どのようなデータセットに対しても行えます。しかし、信頼区間を計算してモデルの性能をよりよく理解するには、データについていくつかの仮定を置かなければなりません。この後の節では、これらの仮定が成り立たないことを示すさまざまなプロットの読み方を学びます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Along the way, while investigating these assumptions, we will introduce some new topics:"
+msgstr "これらの仮定を調べながら、次のような新しい話題も紹介します。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Transformations of the raw data to better meet our assumptions"
+msgstr "仮定をよりよく満たすようにするための、生データの変換"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Leverage, outliers, influence and discrepancy of the observations"
+msgstr "観測のてこ比、外れ値、影響、乖離"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Inclusion of additional terms in the linear model (multiple linear regression, MLR)"
+msgstr "線形モデルへの項の追加（重回帰、MLR）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The use of training and testing data"
+msgstr "訓練データとテストデータの使い方"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is a common theme in any modelling work that the most informative plots are those of the "
+"residuals - the unmodelled component of our data.  We expect to see no structure in the residuals,"
+" and since the human eye is excellent at spotting patterns in plots, it is no surprise that "
+"various types of :index:`residual plots` are used to diagnose problems with our model."
+msgstr ""
+"どのようなモデリングの仕事でも、最も情報の多いプロットは残差のプロットです。残差とは、データのうちモデル化されていない成分のことです。残差には、何の構造も見られないはずです。人の目はプロットの中のパターンを見つけるのが非常に得意なので、モデルの問題を診断するためにさまざまな種類の\\"
+" :index:`残差プロット <residual plots>`\\ が使われるのは、当然のことです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Testing the model on unseen data"
+msgstr "見ていないデータでモデルをテストする"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The residual statistics on the building data give one view of the model. A more demanding "
+"assessment is the residuals on data that the model has **never seen**. Continuing the "
+":ref:`distillation example <LS_single_x_sklearn_distillation>`, where we held out the rows from "
+"index 150 onward as the testing partition, we can call ``.predict(...)`` again, but on the test "
+"set:"
+msgstr ""
+"モデル構築データに対する残差の統計量は、モデルについての一つの見方を示します。より厳しい評価は、モデルが\\ **一度も見ていない**\\ データに対する残差です。\\ :ref:`蒸留の例 "
+"<LS_single_x_sklearn_distillation>`\\ を続けましょう。そこでは、インデックスが 150 以降の行をテスト用の部分として取り置きました。\\ "
+"``.predict(...)`` をもう一度、今度はテスト用のデータに対して呼び出すことができます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If the testing-data error is much larger than the building-data error, or if the residual time "
+"series shows an obvious drift, then the model has not generalized: there is structure in the data "
+"that is not captured by ``InvTemp3`` alone. The remedy is to add more explanatory variables, which"
+" is the topic of the :ref:`section on multiple linear regression <LS_multiple_X_MLR>`."
+msgstr ""
+"テストデータの誤差がモデル構築データの誤差よりはるかに大きい場合や、残差の時系列に明らかなずれが見られる場合、モデルは新しいデータに一般化できていません。\\ ``InvTemp3`` "
+"だけでは捉えられない構造がデータにあるということです。対処法は説明変数を増やすことで、これは\\ :ref:`重回帰の節 <LS_multiple_X_MLR>`\\ の話題です。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here the testing-data error is no larger than the building-data error: the root mean square error "
+"of the testing residuals is 2.01 kPa, against a standard deviation of 2.92 kPa for the building "
+"residuals. The testing residuals are offset, though: their average is :math:`-0.78` kPa, so the "
+"model over-predicts on the later rows."
+msgstr ""
+"この例では、テストデータの誤差はモデル構築データの誤差より大きくありません。テストデータの残差の二乗平均平方根誤差は 2.01 kPa で、モデル構築データの残差の標準偏差は 2.92 kPa "
+"です。ただし、テストデータの残差は、ゼロから一方にずれています。平均は :math:`-0.78` kPa なので、後のほうの行では、モデルの予測が高めになっています。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The assumption of normally distributed errors"
+msgstr "誤差が正規分布に従うという仮定"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We look for normally distributed errors because the confidence intervals derived earlier rely on "
+"the :math:`t`-distribution, which assumes the errors are normal. Non-normal errors, most often a "
+"few large residuals in the tails, inflate the standard error :math:`S_E` and the other variances "
+"that depend on :math:`S_E`, such as :math:`\\mathcal{V}(b_1)`, and put their interpretation in "
+"doubt. This might, for example, lead us to infer that a slope coefficient is not important when it"
+" actually is."
+msgstr ""
+"誤差が正規分布に従うかどうかを調べるのは、先に導いた信頼区間が :math:`t` "
+"分布に基づいており、この分布では誤差が正規分布に従うと仮定しているからです。誤差が正規分布でない場合（最も多いのは、裾に大きな残差がいくつかある場合です）、標準誤差 :math:`S_E` "
+"と、\\ :math:`\\mathcal{V}(b_1)` のように :math:`S_E` "
+"に依存するほかの分散が大きくなり、それらの解釈が疑わしくなります。その結果、たとえば、ある傾きの係数が実際には重要なのに、重要でないと推論してしまうことがあります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This is one of the easiest assumptions to verify: use a :index:`q-q plot <pair: q-q plot; "
+"residuals>` (see the :ref:`univariate review <univariate_check_for_normality_qqplot>`) to assess "
+"the distribution of the residuals. Do *not* plot the residuals in sequence or some other order to "
+"verify normality - it is extremely difficult to see that. A q-q plot highlights very clearly when "
+"tails from the residuals are too heavy. A histogram may also be used, but for real data sets, the "
+"choice of bin width can dramatically distort the interpretation - rather use a q-q plot. The code "
+"below draws one for the residuals of the distillation model; the :ref:`studentized residuals <LS-"
+"studentized-residuals>` can be used in place of the raw residuals."
+msgstr ""
+"これは、最も確かめやすい仮定の一つです。\\ :index:`q-q プロット <pair: q-q plot; residuals>`\\ （\\ :ref:`単変量の復習 "
+"<univariate_check_for_normality_qqplot>`\\ "
+"を参照）を使って、残差の分布を評価します。正規性を確かめるために、残差を順番どおりに、あるいはほかの順序でプロットしては\\ **いけません**\\ "
+"。それでは、正規分布かどうかを見分けるのが非常に難しいからです。q-q "
+"プロットを使うと、残差の裾が重すぎることが、とてもはっきり分かります。ヒストグラムを使うこともできますが、実際のデータセットでは、階級の幅の選び方によって解釈が大きくゆがむことがあるので、q-q "
+"プロットを使うほうがよいでしょう。下のコードは、蒸留のモデルの残差について q-q プロットを描きます。生の残差の代わりに、\\ :ref:`スチューデント化残差 <LS-studentized-"
+"residuals>`\\ を使うこともできます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "If the residuals appear non-normal, then attempt the following:"
+msgstr "残差が正規分布に従っていないように見える場合は、次のことを試してください。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Remove the outlying observation(s) in the tails, but only after careful investigation whether that"
+" :index:`outlier` really was unusual"
+msgstr "裾にある外れた観測を取り除く。ただし、その\\ :index:`外れ値 <outlier>`\\ が本当に通常と異なるものだったかどうかを、注意深く調べてからにする"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Use a suitable transformation of the y-variable"
+msgstr "変数 y に適切な変換を使う"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Add :ref:`additional terms to the least squares model <LS_multiple_X_MLR>`"
+msgstr ":ref:`最小二乗モデルに項を追加する <LS_multiple_X_MLR>`"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The simple example shown here builds a model that predicts the price of a used vehicle using only "
+"the mileage as an explanatory variable. The data are from Shonda Kuiper, \"`Introduction to "
+"Multiple Regression: How Much Is Your Car Worth? "
+"<https://doi.org/10.1080/10691898.2008.11889579>`_\", *Journal of Statistics Education*, **16** "
+"(3), 2008."
+msgstr ""
+"ここに示す簡単な例では、走行距離だけを説明変数として、中古車の価格を予測するモデルを作ります。データの出典は、Shonda Kuiper, \"`Introduction to Multiple "
+"Regression: How Much Is Your Car Worth? <https://doi.org/10.1080/10691898.2008.11889579>`__\", "
+"*Journal of Statistics Education*, **16** (3), 2008 です。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots for the used vehicle model, before and after removing the outlying cars"
+msgstr "中古車のモデルの残差の q-q プロット。外れ値の車を取り除く前と後"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The group of outliers were due to 10 observations of a certain class of vehicle (Cadillac "
+"convertibles) that distorted the model. We removed these observations, which now limits our model "
+"to be useful only for other vehicle types, but we gain a smaller standard error and a tighter "
+"confidence interval. These residuals are still very non-normal though."
+msgstr ""
+"この外れ値のグループは、ある種類の車（Cadillac のオープンカー）の 10 "
+"個の観測によるもので、モデルをゆがめていました。これらの観測を取り除いたので、このモデルはほかの車種にしか使えなくなりましたが、標準誤差は小さくなり、信頼区間も狭くなりました。それでも、残差はまだ正規分布からかなり離れています。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The slope coefficient (*interpretation*: each extra mile on the odometer reduces the sale price on"
+" average by 15 to 17 cents) has a tighter confidence interval after removing those unusual "
+"observations."
+msgstr ""
+"通常と異なるこれらの観測を取り除くと、傾きの係数の信頼区間が狭くなります（\\ **解釈**\\ ：走行距離計の値が一マイル増えるごとに、販売価格は平均で 15 から 17 セント下がります）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Removing the Cadillac cars from our model indicates that there is more than just mileage that "
+"affect their resale value. In fact, the lack of normality, and structure in the residuals leads us"
+" to ask which other explanatory variables can be included in the model."
+msgstr ""
+"Cadillac "
+"の車をモデルから取り除いたことは、中古車の価格に影響するのが走行距離だけではないことを示しています。実際、残差が正規分布に従わず、構造も見られることから、モデルにほかのどのような説明変数を含められるか、という問いが生まれます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In the next fictitious example the |y|-variable is non-linearly related to the |x|-variable. This "
+"non-linearity in the |y| shows up as non-normality in the residuals if only a linear model is "
+"used. The residuals become more normally distributed when using a square root transformation of "
+"the |y| before building the linear model."
+msgstr ""
+"次の架空の例では、変数 |y| は変数 |x| と非線形の関係にあります。線形モデルだけを使うと、\\ |y| のこの非線形性は、残差の非正規性として現れます。線形モデルを作る前に |y| "
+"の平方根をとる変換をすると、残差は正規分布に近づきます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots before and after a square root transformation of y"
+msgstr "y の平方根をとる変換の前と後の、残差の q-q プロット"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"More discussion about transformations of the data is given in the section on :ref:`model linearity"
+" <LS-model-linearity>`."
+msgstr "データの変換については、\\ :ref:`モデルの線形性 <LS-model-linearity>`\\ の節でさらに説明します。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Non-constant error variance"
+msgstr "誤差分散が一定でない場合"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is common in many situations that the variability in |y| increases or decreases as |y| is "
+"increased (e.g. certain properties are more consistently measured at low levels than at high "
+"levels). Similarly, variability in |y| increases or decreases as |x| is increased (e.g. as "
+"temperature, |x|, increases the variability of a particular |y| increases)."
+msgstr ""
+"多くの場合、\\ |y| が大きくなるにつれて |y| のばらつきが大きくなったり小さくなったりします（例：ある種の特性は、高い水準よりも低い水準のほうが一貫して測定できる）。同様に、\\ |x|"
+" が大きくなるにつれて、\\ |y| のばらつきが大きくなったり小さくなったりすることもあります（例：温度 |x| が上がると、ある |y| のばらつきが大きくなる）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When the assumption of constant error variance is violated (i.e. having :index:`non-constant error"
+" variance`), the :index:`standard error`, :math:`S_E`, is only an average of the differing "
+"variances. The formulas for the confidence intervals of the coefficients and for the prediction "
+"interval, which depend on the standard error, then no longer hold: the intervals can be too narrow"
+" or too wide. The coefficient estimates themselves remain unbiased. Fortunately, it is only "
+"problematic if the non-constant variance is extreme, so we can tolerate minor violations of this "
+"assumption."
+msgstr ""
+"誤差分散一定の仮定が成り立たないとき（すなわち\\ :index:`誤差分散が一定でない <non-constant error variance>`\\ とき）、\\ :index:`標準誤差 "
+"<standard error>` :math:`S_E` "
+"は、異なる分散を平均したものにすぎません。そうなると、標準誤差に依存する、係数の信頼区間の式と予測区間の式は成り立たなくなり、区間が狭すぎることも広すぎることもあります。係数の推定値そのものは、不偏のままです。幸い、問題になるのは分散の違いが極端な場合だけなので、この仮定からの小さなずれは許容できます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "To detect this problem you should plot:"
+msgstr "この問題を検出するには、次のプロットを描きます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the predicted values of |y| (on the x-axis) against the residuals (y-axis)"
+msgstr "|y| の予測値（x 軸）に対する残差（y 軸）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the |x| values against the residuals (y-axis)"
+msgstr "|x| の値に対する残差（y 軸）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This problem reveals itself by showing a fan shape across the plot; an example is shown in the "
+"figure."
+msgstr "この問題があると、プロット全体が扇形になります。図に例を示します。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Fan-shaped residuals indicating non-constant error variance"
+msgstr "誤差分散が一定でないことを示す、扇形の残差"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"To counteract this problem one can use :index:`weighted least squares <pair: weighted least "
+"squares; WLS>`, with smaller weights on the high-variance observations. Weighted least squares "
+"minimizes :math:`f(\\mathrm{b}) = \\sum_i^n{w_ie_i^2}`, with a different weight :math:`w_i` for "
+"each error term; choosing each weight inversely proportional to the error variance of that "
+"observation, :math:`w_i \\propto 1/\\sigma_i^2`, gives every weighted error term the same "
+"variance, so the constant-variance assumption holds for the weighted problem, and the noisier "
+"observations count for less. More on this topic can be found in the book by Draper and Smith (p "
+"224 to 229, 3rd edition)."
+msgstr ""
+"この問題に対処するには、分散の大きい観測に小さい重みを与える\\ :index:`重み付き最小二乗法 <pair: weighted least squares; WLS>`\\ "
+"を使うことができます。重み付き最小二乗法では、誤差の項ごとに異なる重み :math:`w_i` を使って、\\ :math:`f(\\mathrm{b}) = "
+"\\sum_i^n{w_ie_i^2}` を最小にします。それぞれの重みを、その観測の誤差分散に反比例するように選ぶと（\\ :math:`w_i \\propto "
+"1/\\sigma_i^2`\\ "
+"）、重みを付けた誤差の項はすべて同じ分散をもつので、重み付きの問題では分散一定の仮定が成り立ち、ノイズの大きい観測ほど影響が小さくなります。この話題については、Draper と Smith "
+"の本（第 3 版、224 から 229 ページ）に詳しい説明があります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Lack of independence in the data"
+msgstr "データの独立性の欠如"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The assumption of :index:`independence <single: independence in least squares>` in the data "
+"requires that values in the |y| variable are independent. Given that we have assumed the |x| "
+"variable to be fixed, this implies that the errors, :math:`\\epsilon_i`, are independent of each "
+"other; we check this on the residuals, :math:`e_i`. Independence was required in the derivation of"
+" the standard errors: it is what allowed the variance of a sum to be written as the sum of the "
+"variances, with no covariance terms."
+msgstr ""
+"データの\\ :index:`独立性 <single: independence in least squares>`\\ の仮定は、変数 |y| の値が互いに独立であることを求めます。変数 "
+"|x| は固定されていると仮定しているので、これは、誤差 :math:`\\epsilon_i` が互いに独立であることを意味します。このことは、残差 :math:`e_i` "
+"を使って確かめます。独立性は、標準誤差の導出で必要でした。共分散の項なしに、和の分散を分散の和として書くことができたのは、独立性のためです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Data are not independent when they are correlated with each other. This is common on slow moving "
+"processes: for example, measurements taken from a large reactor are unlikely to change much from "
+"one minute to the next."
+msgstr "互いに相関のあるデータは、独立ではありません。これは、変化の遅いプロセスではよくあることです。たとえば、大きな反応器での測定値が、一分間で大きく変わることは、ほとんどありません。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Treating this problem properly comes under the topic of time-series analysis, for which a number "
+"of excellent textbooks exist, in particular the one by Box and Jenkins. But we will show how to "
+"detect autocorrelation, and provide a make-shift solution to avoid it."
+msgstr ""
+"この問題を正しく扱うのは、時系列分析の話題になります。これについては優れた教科書がいくつもあり、特に Box と Jenkins "
+"の本が挙げられます。ここでは、自己相関を検出する方法を示し、それを避けるための応急的な方法を紹介します。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If you suspect that there may be lack of independence, use plots of the residuals in time order. "
+"Look for patterns such as slow drifts, or rapid criss-crossing of the zero axis."
+msgstr "独立性が欠けている疑いがある場合は、残差を時間の順にプロットします。ゆっくりとしたずれや、ゼロの軸を頻繁に横切る動きなどのパターンを探してください。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residuals plotted in time order showing unmodelled dynamics"
+msgstr "時間の順にプロットした残差。モデル化されていない動的な振る舞いを示す"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"One way around the autocorrelation is to subsample - keep one sample and skip the next :math:`k`, "
+"where :math:`k` is the gap between the points that are kept. How do we know how large a gap to "
+"leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ of the"
+" residuals to determine how many samples. You can use the ``autocorrelation(...)`` function in "
+"``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with "
+"its approximate standard error: a lag is significant when its autocorrelation is more than about "
+"two standard errors from zero. Calculating the autocorrelation accurately requires a large data "
+"set, which is a requirement anyway if you need to subsample your data to obtain independence."
+msgstr ""
+"自己相関を避ける一つの方法は、データを間引くことです。一つのサンプルを残し、続く :math:`k` 個を飛ばします。ここで :math:`k` "
+"は、残す点の間の間隔です。どのくらいの間隔をあければよいかは、どうすれば分かるでしょうか。残差の\\ `自己相関関数 "
+"<https://en.wikipedia.org/wiki/Autocorrelation>`__\\ を使って、サンプルの個数を決めます。\\ "
+"``process_improve.univariate`` の ``autocorrelation(...)`` "
+"関数を使うことができます。この関数は、指定したそれぞれのラグでの自己相関と、その近似的な標準誤差を返します。自己相関とゼロとの差が標準誤差の約二倍を超えていれば、そのラグは有意です。自己相関を正確に計算するには大きなデータセットが必要ですが、独立性を得るためにデータを間引く場合には、いずれにしても大きなデータセットが必要です。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the "
+"first case you would have to leave at least 16 samples between each sub-sample, while the second "
+"and third cases require a gap of 1 sample, i.e. use only every second data point. The number of "
+"significant lags is a lower bound on the gap. The significance band narrows as more observations "
+"are used, so a longer series from the same process shows more significant lags; the aim is a gap "
+"at which the autocorrelation is close to zero."
+msgstr ""
+"自己相関プロットの例をいくつか示します。どれも 100 個の観測から計算したものです。一つ目の例では、残すサンプルの間に少なくとも 16 "
+"個のサンプルをあける必要があります。二つ目と三つ目の例で必要な間隔は 1 "
+"サンプルです。つまり、データ点を一つおきに使います。有意なラグの数は、間隔の下限です。使う観測が多いほど有意性の帯は狭くなるので、同じプロセスのより長い系列では、有意なラグが多くなります。目標は、自己相関がゼロに近くなる間隔を見つけることです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Three examples of autocorrelation function plots with different lag structures"
+msgstr "ラグの構造が異なる、自己相関関数のプロットの三つの例"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin-Watson test; "
+"autocorrelation>`. For more on this test see the book by Draper and Smith (Chapter 7, 3rd "
+"edition). Its statistic is :math:`d = \\dfrac{\\sum_t{(e_t - e_{t-1})^2}}{\\sum_t{e_t^2}}`, which "
+"is approximately :math:`2(1 - r_1)`, where :math:`r_1` is the correlation between each residual "
+"and the one before it: near 2 for independent residuals, towards 0 for positive autocorrelation "
+"and towards 4 for negative autocorrelation. The ``statsmodels`` library calculates it with "
+"``sm.stats.durbin_watson(residuals)``. Try generating autocorrelation of varying strength "
+"(positive, e.g. ``phi_long = 0.80`` and negative, e.g. ``phi_long = -0.75``) in the code below. "
+"Inspect the plots which are generated as a result, especially the time order plot: get a feeling "
+"for what a strong and weak positive/negative correlation looks like in the time order."
+msgstr ""
+"自己相関のもう一つの検定は、\\ :index:`Durbin-Watson 検定 <pair: Durbin-Watson test; autocorrelation>`\\ "
+"です。この検定について詳しくは、Draper と Smith の本（第 3 版、第 7 章）を参照してください。その統計量は :math:`d = \\dfrac{\\sum_t{(e_t - "
+"e_{t-1})^2}}{\\sum_t{e_t^2}}` で、近似的に :math:`2(1 - r_1)` に等しくなります。\\ :math:`r_1` "
+"は、それぞれの残差とその一つ前の残差との相関係数です。統計量は、残差が独立であれば 2 に近く、正の自己相関があれば 0 に近づき、負の自己相関があれば 4 に近づきます。\\ "
+"``statsmodels`` ライブラリでは、\\ ``sm.stats.durbin_watson(residuals)`` で計算できます。下のコードで、さまざまな強さの自己相関（正の場合は"
+" ``phi_long = 0.80`` など、負の場合は ``phi_long = -0.75`` "
+"など）を発生させてみてください。その結果できるプロット、特に時間の順のプロットを調べ、強い、または弱い正や負の相関が、時間の順ではどのように見えるかをつかんでください。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Two autocorrelated series can appear strongly related"
+msgstr "自己相関のある二つの系列は、強く関係しているように見えることがある"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The consequences of ignoring the independence assumption can be severe. A well-known case is the "
+"paper by Coen, Gomme and Kendall (*Lagged relationships in economic forecasting*, Journal of the "
+"Royal Statistical Society A, **132**, 133-163, 1969), which reported least squares models that "
+"appeared to forecast the Financial Times share index from lagged economic series such as car "
+"production. Box and Newbold (*Some comments on a paper of Coen, Gomme and Kendall*, same journal, "
+"**134**, 229-240, 1971) showed that the apparently significant relationships were an artifact of "
+"the assumed error structure: each series was strongly autocorrelated, and once that "
+"autocorrelation was modelled, the evidence for a relationship disappeared."
+msgstr ""
+"独立性の仮定を無視すると、重大な結果になることがあります。よく知られた例は、Coen、Gomme、Kendall の論文（\\ *Lagged relationships in economic "
+"forecasting*, Journal of the Royal Statistical Society A, **132**, 133-163, "
+"1969）です。この論文は、自動車の生産台数など、時間を遅らせた経済の系列から、Financial Times の株価指数を予測できるように見える最小二乗モデルを報告しました。Box と "
+"Newbold（\\ *Some comments on a paper of Coen, Gomme and Kendall*\\ 、同じ学術誌、\\ **134**, 229-240, "
+"1971）は、有意に見えた関係が、仮定した誤差の構造によって生じた見かけのものであることを示しました。それぞれの系列には強い自己相関があり、その自己相関をモデル化すると、関係があるという証拠は消えたのです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The effect is straightforward to reproduce. Consider two *independent* random walks: each value is"
+" the previous value plus fresh random noise, so each series is strongly autocorrelated, like many "
+"slow-moving process measurements. Regressing one on the other produces what looks like a strong "
+"model:"
+msgstr ""
+"この現象は簡単に再現できます。二つの\\ **独立な**\\ "
+"ランダムウォークを考えます。それぞれの値は、一つ前の値に新しいランダムなノイズを加えたものなので、どちらの系列にも強い自己相関があります。これは、変化の遅いプロセスの多くの測定値と同じです。一方をもう一方に回帰すると、強いモデルのように見えるものが得られます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The p-value from the first regression is not interpretable: its derivation assumed independent "
+"errors, and the Durbin-Watson statistic shows that assumption fails here. Differencing the series "
+"is the way to restore independence for a random-walk-like signal. The subsampling approach "
+":ref:`described in this section <LS-autocorrelation-test>` helps only when the autocorrelation "
+"dies out after a number of lags. For a random walk it does not: every :math:`k^\\text{th}` value "
+"of a random walk is again a random walk, so the subsampled series are as strongly autocorrelated "
+"as the original ones."
+msgstr ""
+"最初の回帰の p 値は、解釈できません。その導出では誤差が独立であると仮定していますが、ここではその仮定が成り立たないことを、Durbin-Watson "
+"統計量が示しています。ランダムウォークのような信号で独立性を取り戻す方法は、系列の差分をとることです。\\ :ref:`この節で説明した <LS-autocorrelation-test>`\\ "
+"データを間引く方法が役立つのは、いくつかのラグの後に自己相関が消える場合だけです。ランダムウォークでは消えません。ランダムウォークの値を :math:`k^\\text{th}` "
+"番目ごとに取ったものは、やはりランダムウォークなので、間引いた系列にも、元の系列と同じ強さの自己相関があります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Linearity of the model (incorrect model specification)"
+msgstr "モデルの線形性（モデルの定式化の誤り）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Recall that the linear model is just a tool to either learn more about our data, or to make "
+"predictions. Many cases of practical interest are from systems where the general theory is either "
+"unknown, or too complex, or known to be non-linear."
+msgstr ""
+"線形モデルは、データについてさらに学ぶため、または予測を行うための道具にすぎないことを思い出してください。実用上関心のある例の多くは、一般的な理論が分かっていないか、複雑すぎるか、非線形であることが分かっているシステムのものです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Certain cases of non-linearity can be dealt with by simple transformations of the raw data: use a "
+"**non-linear transformation** of the raw data and then build a *linear model* as usual. An "
+"alternative method which fits the non-linear function, using concepts of optimization, by "
+"minimizing the sum of squares is called non-linear regression, and is not covered in this book. "
+"Again the book by Draper and Smith (Chapter 24, 3rd edition), may be consulted if this topic is of"
+" further interest to you. Let's take a look at a few examples."
+msgstr ""
+"非線形性の中には、生データの簡単な変換で対処できるものがあります。生データに\\ **非線形の変換**\\ を行い、その後、いつものように\\ **線形モデル**\\ "
+"を作ります。もう一つの方法は、最適化の考え方を使い、平方和を最小にすることによって非線形の関数を当てはめるもので、非線形回帰と呼ばれます。本書では扱いません。この話題にさらに関心があれば、これについても"
+" Draper と Smith の本（第 3 版、第 24 章）を参照してください。いくつかの例を見てみましょう。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We saw earlier a case where a square-root transformation of the |y| variable made the residuals "
+"more normally distributed. There is in fact a sequence of transformations that can be tried to "
+"modify the distribution of a single variable: :math:`x_\\text{transformed} \\leftarrow "
+"x^p_\\text{original}`."
+msgstr ""
+"変数 |y| の平方根をとる変換によって、残差が正規分布に近づく例を先に見ました。実際には、一つの変数の分布を変えるために試すことのできる、一連の変換があります。\\ "
+":math:`x_\\text{transformed} \\leftarrow x^p_\\text{original}` です。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes from 1 and higher, say 1.5, 1.75, 2.0, *etc*, it compresses small values of "
+":math:`x` and inflates larger values."
+msgstr ":math:`p` を 1 から大きくして、たとえば 1.5、1.75、2.0 などとすると、\\ :math:`x` の小さい値は圧縮され、大きい値は引き伸ばされます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes down from 1, 0.5 (:math:`\\sqrt{x}`), 0.25, -0.5, -1.0 (:math:`1/x`), -1.5, "
+"-2.0, *etc*, it compresses large values of :math:`x` and inflates smaller values. These powers "
+"need positive values of :math:`x`. A negative :math:`p` also reverses the order of the values, so "
+"the largest :math:`x` becomes the smallest; using :math:`-x^p` keeps the order."
+msgstr ""
+":math:`p` を 1 から小さくして、0.5（\\ :math:`\\sqrt{x}`\\ ）、0.25、-0.5、-1.0（\\ :math:`1/x`\\ ）、-1.5、-2.0 "
+"などとすると、\\ :math:`x` の大きい値は圧縮され、小さい値は引き伸ばされます。これらのべき乗を使うには、\\ :math:`x` が正の値でなければなりません。また、\\ "
+":math:`p` が負の場合は値の順序が逆になるので、最大の :math:`x` が最小になります。\\ :math:`-x^p` を使えば、順序が保たれます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The case of :math:`\\log(x)` approximates :math:`p=0` in terms of the severity of the "
+"transformation."
+msgstr "変換の強さという点では、\\ :math:`\\log(x)` は :math:`p=0` の場合に近いものです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In other instances we may know from first-principles theory, or some other means, what the "
+"expected non-linear relationship is between an |x| and |y| variable."
+msgstr "そのほかに、変数 |x| と変数 |y| の間に予想される非線形の関係が、第一原理に基づく理論や、別の方法によって分かっている場合もあります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The logarithm of the vapour pressure of a liquid, :math:`P`, is linearly related to the reciprocal"
+" of the absolute temperature, :math:`1/T` with :math:`T` in kelvin (the Clausius-Clapeyron "
+"relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \\leftarrow 1/T` and "
+"where :math:`y \\leftarrow \\log(P)`. The slope coefficient will have a different interpretation "
+"and a different set of units as compared to the case when predicting vapour pressure directly from"
+" temperature."
+msgstr ""
+"液体の蒸気圧 :math:`P` の対数は、絶対温度の逆数 :math:`1/T`\\ （\\ :math:`T` の単位はケルビン）と線形の関係にあります（Clausius-Clapeyron "
+"の関係）。そこで、\\ :math:`x \\leftarrow 1/T`\\ 、\\ :math:`y \\leftarrow \\log(P)` として、線形モデル :math:`y = "
+"b_0 + b_1x` を当てはめます。傾きの係数の解釈と単位は、温度から蒸気圧を直接予測する場合とは異なります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = p \\times q^x`, then we can take logs and estimate this linear model: "
+":math:`\\log(y) = \\log(p) + x \\log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the "
+"slope coefficient will be an estimate of :math:`\\log(q)`."
+msgstr ""
+":math:`y = p \\times q^x` の場合は、対数をとって、線形モデル :math:`\\log(y) = \\log(p) + x \\log(q)` を推定できます。これは "
+":math:`y = b_0 + b_1 x` の形です。したがって、傾きの係数は :math:`\\log(q)` の推定値になります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = \\dfrac{1}{p+qx}`, then invert both sides and estimate the model :math:`y = b_0 + "
+"b_1 x` where :math:`b_0 \\leftarrow p`, :math:`b_1 \\leftarrow q` and :math:`y\\leftarrow 1/y`."
+msgstr ""
+":math:`y = \\dfrac{1}{p+qx}` の場合は、両辺の逆数をとり、モデル :math:`y = b_0 + b_1 x` を推定します。ここで、\\ :math:`b_0 "
+"\\leftarrow p`\\ 、\\ :math:`b_1 \\leftarrow q`\\ 、\\ :math:`y\\leftarrow 1/y` です。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"There are plenty of other examples, some classic cases being the non-linear models that arise "
+"during reactor design and biological growth rate models. With some ingenuity (taking logs, "
+"inverting the equation), these can often be simplified into linear models."
+msgstr ""
+"ほかにも多くの例があります。よく知られているのは、反応器の設計で現れる非線形モデルや、生物の増殖速度のモデルです。少し工夫すれば（対数をとる、式の逆数をとるなど）、これらは線形モデルに簡単にできることがよくあります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"These transformations also change the error term: the fit minimizes the squared error in "
+":math:`\\log(y)` or :math:`1/y`, not in :math:`y`. Check the residuals on the transformed scale "
+"for constant variance; if the error has constant variance on the original scale, the non-linear "
+"equation is fitted directly, as in the next point."
+msgstr ""
+"これらの変換によって、誤差の項も変わります。当てはめで最小にするのは、\\ :math:`y` ではなく、\\ :math:`\\log(y)` または :math:`1/y` "
+"の二乗誤差です。変換したスケールで残差を調べ、分散が一定かどうかを確かめてください。元のスケールで誤差の分散が一定であれば、次の項目で説明するように、非線形の式を直接当てはめます。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Some cases cannot be linearized and are best estimated by non-linear least squares methods. "
+"However, a make-shift approach which works quite well for simple cases is to perform a grid "
+"search. For example imagine the equation to fit is :math:`y = \\beta_1\\left(1-e^{-\\beta_2 x} "
+"\\right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of"
+" trial values :math:`\\beta_1 = [10, 20, 30, 40, 50]` and :math:`\\beta_2 = [0.0, 0.2, 0.4, 0.8]`."
+" Build up a grid for each combination of :math:`\\beta_1` and :math:`\\beta_2` and calculate the "
+"sum of squares objective function for each point in the grid. By trial-and-error you can converge "
+"to an approximate value of :math:`\\beta_1` and :math:`\\beta_2` that best fit the data. You can "
+"then calculate :math:`S_E`. The confidence interval formulas for a linear model do not apply to "
+":math:`\\beta_1` and :math:`\\beta_2`, but the grid points whose sum of squares is close to the "
+"minimum show roughly how well each parameter is determined."
+msgstr ""
+"線形にできない場合もあり、そのときは非線形最小二乗法で推定するのが最もよい方法です。しかし、簡単な場合にかなりうまくいく応急的な方法として、格子探索があります。たとえば、当てはめる式が "
+":math:`y = \\beta_1\\left(1-e^{-\\beta_2 x} \\right)` で、データの組 :math:`(x_i, y_i)` "
+"がいくつか与えられているとします。このとき、たとえば、試す値の組を :math:`\\beta_1 = [10, 20, 30, 40, 50]` と :math:`\\beta_2 = "
+"[0.0, 0.2, 0.4, 0.8]` とします。\\ :math:`\\beta_1` と :math:`\\beta_2` "
+"のすべての組み合わせからなる格子を作り、格子の各点で平方和の目的関数を計算します。試行錯誤によって、データに最もよく当てはまる :math:`\\beta_1` と "
+":math:`\\beta_2` の近似値に近づくことができます。その後、\\ :math:`S_E` を計算できます。線形モデルの信頼区間の式は :math:`\\beta_1` と "
+":math:`\\beta_2` には使えませんが、平方和が最小値に近い格子点を見ると、それぞれのパラメーターがどの程度よく決まっているかが、おおよそ分かります。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Before launching into various :index:`transformations` or non-linear least squares models, bear in"
+" mind that the linear model may be useful over the region of interest. In the figure we might only"
+" be concerned with using the model over the region shown, even though the system under observation"
+" is known to behave non-linearly over a wider region of operation."
+msgstr ""
+"さまざまな\\ :index:`変換 <transformations>`\\ "
+"や非線形最小二乗モデルに取りかかる前に、関心のある領域では線形モデルが役立つかもしれないことを覚えておいてください。この図の場合、対象のシステムがより広い運転領域では非線形に振る舞うと分かっていても、モデルを使いたいのは、図に示した領域だけかもしれません。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "A nonlinear system with an approximately linear subregion highlighted"
+msgstr "非線形のシステム。ほぼ線形とみなせる部分領域を強調してある"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"How can we detect when the linear model is not sufficient anymore?  While a q-q plot might hint at"
+" problems, better plots are the same two plots for detecting :ref:`non-constant error variance "
+"<LS-non-constant-error-variance>`:"
+msgstr ""
+"線形モデルではもう不十分であることを、どのようにして検出できるでしょうか。q-q プロットから問題に気づくこともありますが、より良いのは、\\ :ref:`誤差分散が一定でない <LS-non-"
+"constant-error-variance>`\\ ことを検出するためのものと同じ、二つのプロットです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here we show both plots for the example just prior (where we used a linear model for a smaller "
+"sub-region). The last two plots look the same, because the predicted :math:`\\hat{\\mathrm{y}}` "
+"values, :math:`\\hat{\\mathrm{y}} = b_0 + b_1 x`, are just a linear transformation of the |x| "
+"values."
+msgstr ""
+"ここに、すぐ前の例（狭い部分領域に線形モデルを使った例）について、両方のプロットを示します。最後の二つのプロットは同じように見えます。予測値 "
+":math:`\\hat{\\mathrm{y}}`\\ 、すなわち :math:`\\hat{\\mathrm{y}} = b_0 + b_1 x` は、\\ |x| "
+"の値を線形変換したものにすぎないからです。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual plots that reveal nonlinearity remaining in the linear model"
+msgstr "線形モデルに非線形性が残っていることを示す残差プロット"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Transformations are considered successful once the residuals appear to have no more structure in "
+"them. Also bear in mind that structure in the residuals might indicate the model is missing an "
+"additional explanatory variable (see the section on :ref:`multiple linear regression "
+"<LS_multiple_X_MLR>`)."
+msgstr ""
+"残差に構造がもう見られなくなれば、変換は成功したと考えます。また、残差の構造は、モデルに説明変数が欠けていることを示す場合もあることを、覚えておいてください（\\ :ref:`重回帰 "
+"<LS_multiple_X_MLR>`\\ の節を参照）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another type of plot to diagnose non-linearity present in the linear model is called a *component-"
+"plus-residual plot* or a *partial-residual plot*. This is an advanced topic not covered here, but "
+"well covered in the :ref:`Fox reference <LS_references>`."
+msgstr ""
+"線形モデルの中の非線形性を診断するためのプロットには、\\ **成分残差プロット**\\ （\\ *component-plus-residual plot*\\ ）または\\ "
+"**偏残差プロット**\\ （\\ *partial-residual plot*\\ ）と呼ばれるものもあります。これは発展的な話題なのでここでは扱いませんが、\\ :ref:`Fox "
+"の参考文献 <LS_references>`\\ で詳しく説明されています。"

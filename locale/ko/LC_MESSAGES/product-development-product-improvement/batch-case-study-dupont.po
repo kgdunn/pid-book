@@ -1,0 +1,776 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Learning from batch trajectories: the DuPont polymerization reactor"
+msgstr "배치 궤적에서 배우기: DuPont 중합 반응기"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This is the first of three case studies on batch data. A principal component model of the "
+"trajectories finds which batches differ from the rest, names the variables and the times at which "
+"they differ, and shows what such a model cannot detect."
+msgstr ""
+"이것은 배치 데이터에 대한 세 가지 사례 연구 가운데 첫 번째입니다. 궤적의 주성분 모형으로 어느 배치가 나머지와 다른지 찾고, 어떤 변수가 어느 시점에서 다른지 지목하며, "
+"이런 모형이 탐지할 수 없는 것이 무엇인지 보여 줍니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`second <APPS_batch_case_sbr>` adds final quality and uses PLS. The :ref:`third "
+"<APPS_batch_case_fmc>` joins several blocks in a multiblock model. All three plot the raw "
+"trajectories, fit a few components, examine the batches singled out, and confirm each finding in "
+"the raw data."
+msgstr ""
+":ref:`두 번째 <APPS_batch_case_sbr>` 사례 연구는 최종 품질을 추가하고 PLS를 사용합니다. :ref:`세 번째 "
+"<APPS_batch_case_fmc>`\\ 는 여러 블록을 하나의 다중블록 모형으로 연결합니다. 세 연구 모두 원래의 궤적을 그리고, 몇 개의 성분을 적합하고, 두드러진 "
+"배치를 살펴본 다음, 발견한 것을 모두 원자료에서 확인합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nylon is made in two stages in an industrial batch reactor: an hour of charging and solvent "
+"removal, then a controlled pressure and temperature ramp to the final polymer."
+msgstr ""
+"나일론은 산업용 배치 반응기에서 두 단계로 만듭니다. 먼저 한 시간 동안 원료를 투입하고 용매를 제거한 다음, 압력과 온도를 제어하면서 변화시켜 최종 고분자에 이릅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The critical quality property is measured in the laboratory 12 hours or more after the batch ends."
+" The laboratory result arrives too late to correct the batch it belongs to, and only after the "
+"next few batches have started."
+msgstr ""
+"가장 중요한 품질 특성은 배치가 끝난 뒤 12시간 이상 지나서 실험실에서 측정합니다. 실험실 결과는 해당 배치를 바로잡기에는 너무 늦게 나오며, 그때는 이미 다음 배치 몇 개가"
+" 시작된 뒤입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Ten trajectories are recorded per batch: three reactor temperatures, three pressures, two flow "
+"rates, and two temperatures of the heating medium, which the tag names split into a heating and a "
+"cooling one."
+msgstr ""
+"배치마다 열 개의 궤적을 기록합니다. 반응기 온도 세 개, 압력 세 개, 유량 두 개, 그리고 열매체의 온도 두 개입니다. 태그 이름에서는 열매체의 온도를 가열 매체와 냉각 "
+"매체로 구분합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches of "
+"100 time intervals, supplied scaled. The process is well automated, so the original authors only "
+"discarded a few observations before the start and after the end of each batch, and warped no time "
+"axis. Every batch has the same length, and a step that came early or late remains visible in the "
+"trajectories."
+msgstr ""
+"이 데이터는 Nomikos와 MacGregor(1995)의 풀이 예제에 사용된 것으로, DuPont이 제공했습니다. 100개의 시간 간격으로 된 배치 55개이며, 척도화한 "
+"상태로 제공되었습니다. 이 공정은 자동화가 잘 되어 있으므로, 원래의 저자들은 각 배치의 시작 전과 종료 후의 관측값 몇 개만 버렸고 시간 축은 워핑하지 않았습니다. 모든 "
+"배치의 길이가 같으며, 일찍 또는 늦게 일어난 단계 변화는 궤적에 그대로 나타납니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"From the laboratory records, batches 40, 41, 42, 50, 51, 53, 54 and 55 were well outside the "
+"quality limit, and batches 38, 45, 46, 49 and 52 above or close to it. The models never use that "
+"list: each is a PCA of the trajectories alone, poor batches included, and the list is compared "
+"afterwards with what the trajectories reveal."
+msgstr ""
+"실험실 기록에 따르면 배치 40, 41, 42, 50, 51, 53, 54, 55는 품질 한계를 크게 벗어났고, 배치 38, 45, 46, 49, 52는 한계를 넘거나 한계에 "
+"가까웠습니다. 모형에는 이 목록을 전혀 사용하지 않습니다. 각 모형은 나쁜 배치를 포함하여 궤적만으로 만든 PCA이며, 그 뒤에 이 목록을 궤적이 드러내는 것과 비교합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The data"
+msgstr "데이터"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The `polymerization dataset <https://openmv.net/info/polymerization>`_ is one table of 5500 rows, "
+"one per sample, with a batch identifier and a time index. ``load_dupont``, in the `process_improve"
+" <https://github.com/kgdunn/process-improve>`_ package, downloads it and splits it into one data "
+"frame per batch, 100 samples by 10 tags."
+msgstr ""
+"`중합 데이터 집합 <https://openmv.net/info/polymerization>`__\\ 은 표본마다 행이 하나씩 모두 5500개의 행을 가진 표 하나이며, 배치 "
+"식별자와 시간 색인이 있습니다. `process_improve <https://github.com/kgdunn/process-improve>`__ 패키지의 "
+"``load_dupont``\\ 은 이 데이터를 내려받아 배치마다 하나씩, 표본 100개와 태그 10개로 된 데이터 프레임으로 나눕니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Samples are numbered from 0 on this page, as the rows of those data frames are. The time column of"
+" the file and the source papers number the same samples from 1, so sample 56 on this page is time "
+"period 57 there."
+msgstr ""
+"이 페이지에서는 이 데이터 프레임의 행과 마찬가지로 표본에 0부터 번호를 매깁니다. 파일의 시간 열과 원래의 논문들에서는 같은 표본에 1부터 번호를 매기므로, 이 페이지의 표본"
+" 56은 그곳의 시점 57입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Plotting one tag for every batch, a few of them in colour, is the first check. The trajectories "
+"overlay well with no alignment applied, and a few batches are visibly unusual in the cooling-"
+"medium temperature ``TempC-1`` and in ``Press-1``, while the two flow rates are noisy in every "
+"batch."
+msgstr ""
+"첫 번째 확인 작업으로, 태그 하나를 모든 배치에 대해 그린 다음 그 가운데 배치 몇 개를 색으로 표시합니다. 정렬하지 않았는데도 궤적들은 잘 겹칩니다. 몇몇 배치는 냉각 "
+"매체의 온도 ``TempC-1``\\ 과 ``Press-1``\\ 에서 눈에 띄게 특이하며, 두 유량은 모든 배치에서 잡음이 많습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags of the 55 batches overlaid in grey with batch 49 in orange and batch 54 in aqua; the "
+"cooling-medium temperature of batch 49 turns down before the others and falls more gradually, "
+"sitting below them over samples 56 to 65, and the pressure step of batch 54 comes about 20 samples"
+" later than in most batches; batches 50 to 55 all have a late step."
+msgstr ""
+"배치 55개의 태그 네 개를 회색으로 겹쳐 그리고 배치 49는 주황색, 배치 54는 청록색으로 나타낸 그림. 배치 49의 냉각 매체 온도는 다른 배치보다 먼저 내려가기 시작하여"
+" 더 완만하게 떨어지며, 표본 56에서 65까지 다른 배치들보다 아래에 있습니다. 배치 54의 압력 단계 변화는 대부분의 배치보다 표본 약 20개만큼 늦습니다. 배치 50에서 "
+"55는 모두 단계 변화가 늦습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four of the ten tags for all 55 batches (grey), with batch 49 (orange) and batch 54 (aqua) drawn "
+"on top. The cooling-medium temperature of batch 49 turns down before the other batches and falls "
+"more gradually, so it sits below them over samples 56 to 65 before rejoining. The pressure step of"
+" batch 54 in ``Press-1`` comes about 20 samples later than in most batches, a late step that "
+"batches 50 to 55 share. Its reactor temperature ``TempR-1`` runs slightly below that of the other "
+"batches over the first 20 samples."
+msgstr ""
+"배치 55개 모두(회색)의 태그 열 개 가운데 네 개. 배치 49(주황색)와 배치 54(청록색)를 그 위에 그렸습니다. 배치 49의 냉각 매체 온도는 다른 배치보다 먼저 "
+"내려가기 시작하여 더 완만하게 떨어지므로, 표본 56에서 65까지 다른 배치들보다 아래에 있다가 다시 합쳐집니다. ``Press-1``\\ 에서 배치 54의 압력 단계 변화는 "
+"대부분의 배치보다 표본 약 20개만큼 늦습니다(배치 50에서 55까지 모두 이렇게 늦습니다). 그 반응기 온도 ``TempR-1``\\ 은 처음 20개의 표본 동안 다른 "
+"배치들보다 조금 낮습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "A first model on all 55 batches"
+msgstr "배치 55개 모두로 만든 첫 번째 모형"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`_ unfolds batchwise: each batch becomes"
+" one row of 10 tags by 100 samples, 1000 columns. Every column is centred and, where it varies "
+"between batches, scaled to unit variance, the usual :ref:`preprocessing <LVM_preprocessing>` for a"
+" PCA of dissimilar variables."
+msgstr ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`__\\ 는 배치별로 전개합니다. 각 배치는 태그 10개와 표본 "
+"100개, 즉 1000개의 열을 가진 행 하나가 됩니다. 모든 열을 중심화하고, 배치마다 값이 다른 열은 단위 분산으로 척도화합니다. 이것은 서로 다른 종류의 변수에 PCA를 "
+"할 때 보통 사용하는 :ref:`전처리 <LVM_preprocessing>`\\ 입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Centring removes each tag's average trajectory; scaling gives every varying cell the same "
+"variance. The components therefore describe how batches deviate from the average batch, not the "
+"shape of the recipe they all follow, which is known before any model is fitted."
+msgstr ""
+"중심화는 각 태그의 평균 궤적을 제거하고, 척도화는 값이 변하는 모든 칸에 같은 분산을 줍니다. 따라서 성분들은 모든 배치가 따르는 레시피의 모양이 아니라, 배치들이 평균 "
+"배치에서 어떻게 벗어나는지를 나타냅니다. 레시피의 모양은 모형을 적합하기 전에 이미 알고 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model A, our first of three, uses two components to explore the dataset. It is fitted on all 55 "
+"batches, to see which of them stand out."
+msgstr "세 모형 가운데 첫 번째인 모형 A는 성분 두 개를 사용하여 데이터 집합을 탐색합니다. 어느 배치가 두드러지는지 보기 위해 배치 55개 모두에 적합합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The alternative, observation-wise unfolding, has one row per sample of every batch (5500 rows "
+"here) and one column per tag, so its components describe the shape of the trajectories rather than"
+" the differences between batches. Comparing batches then needs a second model of its scores (Wold "
+"and co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor, "
+"1999). It suits trajectories varied on purpose, as in a designed experiment."
+msgstr ""
+"다른 방법인 관측값별 전개(*observation-wise unfolding*)에서는 모든 배치의 표본마다 행이 하나씩(여기서는 5500개) 있고 태그마다 열이 하나씩 "
+"있습니다. 따라서 성분들은 배치 사이의 차이가 아니라 궤적의 모양을 나타냅니다. 그러면 배치를 비교하기 위해 그 스코어에 대한 두 번째 모형이 필요하며(Wold와 공저자들, "
+"2009), 여기서는 성분 세 개면 되는 것이 그 방법에서는 여섯 개가 필요합니다(Westerhuis, Kourti, MacGregor, 1999). 이 방법은 계획된 "
+"실험에서처럼 궤적을 의도적으로 바꾼 경우에 알맞습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two components together explain 55.9% of the variance in the unfolded matrix. Two plots are "
+"enough to find the batches that differ most."
+msgstr "두 성분은 함께 전개한 행렬의 분산 가운데 55.9%를 설명합니다. 가장 많이 다른 배치를 찾는 데에는 그림 두 개면 충분합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A with the 95% confidence ellipse; batches 50, 52, 53, 54 and 55 lie outside "
+"the ellipse, while batches 49 and 51 sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them."
+msgstr ""
+"모형 A의 스코어 그림과 95% 신뢰 타원. 배치 50, 52, 53, 54, 55는 타원 밖에 있고, 배치 49와 51은 타원 안에 있습니다. 배치 49는 다른 배치들 "
+"사이에, 배치 51은 그 오른쪽에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A. Batches 50, 52, 53, 54 and 55 (aqua) lie outside the 95% confidence "
+"ellipse. Batches 49 and 51 (orange) sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them; the figure below shows what separates them."
+msgstr ""
+"모형 A의 스코어 그림. 배치 50, 52, 53, 54, 55(청록색)는 95% 신뢰 타원 밖에 있습니다. 배치 49와 51(주황색)은 타원 안에 있으며, 배치 49는 다른 "
+"배치들 사이에, 배치 51은 그 오른쪽에 있습니다. 이 둘이 무엇에서 다른지는 아래의 그림에 나타납니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`score plot <LVM_interpreting_scores>` shows the last six batches away from the rest, "
+"five outside the 95% confidence ellipse, which is drawn for the batches the model was fitted to "
+"(:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`). Batches this far out "
+"pull the components towards themselves, so the model is rebuilt without them once they have been "
+"examined."
+msgstr ""
+":ref:`스코어 그림 <LVM_interpreting_scores>`\\ 에서는 마지막 여섯 배치가 나머지에서 떨어져 있으며, 그 가운데 다섯 개는 95% 신뢰 타원 밖에 "
+"있습니다. 이 타원은 모형을 적합한 배치들에 대해 그린 것입니다(:ref:`한계가 어떤 관측값을 판정하는가 <LVM-Hotellings-T2-judged-rows>`). 이렇게"
+" 멀리 떨어진 배치는 성분을 자기 쪽으로 끌어당기므로, 이 배치들을 살펴본 다음 이들을 빼고 모형을 다시 만듭니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The score plot says how far a batch sits *along* the directions the model found. The :ref:`SPE "
+"<LVM-interpreting-SPE-residuals>` says how far it sits *off* them. Drawing :math:`T^2` "
+"(:ref:`Hotelling's statistic <LVM-Hotellings-T2>`) against the SPE puts both in one figure, each "
+"95% limit dividing it into quadrants."
+msgstr ""
+"스코어 그림은 배치가 모형이 찾은 방향을 **따라** 얼마나 멀리 있는지 알려 줍니다. :ref:`SPE <LVM-interpreting-SPE-residuals>`\\ 는 "
+"배치가 그 방향에서 얼마나 **벗어나** 있는지 알려 줍니다. :math:`T^2`\\ (:ref:`호텔링의 통계량 <LVM-Hotellings-T2>`)과 SPE를 두 축으로"
+" 하여 그리면 그림 하나에서 둘을 함께 볼 수 있으며, 두 95% 한계가 그림을 사분면으로 나눕니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's T2 against SPE for the 55 batches, with both 95% limits; batches 49 and 51 are in the "
+"upper left with large SPE and small T2, and batches 50, 52, 53, 54 and 55 are in the lower right "
+"with large T2 and ordinary SPE."
+msgstr ""
+"배치 55개에 대한 호텔링의 T2와 SPE, 그리고 두 95% 한계. 배치 49와 51은 왼쪽 위에 있으며 SPE가 크고 T2가 작습니다. 배치 50, 52, 53, 54, "
+"55는 오른쪽 아래에 있으며 T2가 크고 SPE는 보통입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's :math:`T^2` against the SPE for every batch, with both 95% limits. Batches 49 and 51 "
+"(orange) are above the SPE limit and inside the :math:`T^2` limit; batches 50, 52, 53, 54 and 55 "
+"(aqua) are the other way round. Colour marks which of the two limits the batch exceeds."
+msgstr ""
+"모든 배치에 대한 호텔링의 :math:`T^2`\\ 과 SPE, 그리고 두 95% 한계. 배치 49와 51(주황색)은 SPE 한계보다 위에 있고 :math:`T^2` 한계 안에"
+" 있습니다. 배치 50, 52, 53, 54, 55(청록색)는 그 반대입니다. 색은 배치가 두 한계 가운데 어느 것을 넘었는지를 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 49 and 51 sit in the upper left: inside the :math:`T^2` limit, extreme away from the "
+"components. That is a break in the correlation structure, not a large deviation along it."
+msgstr ""
+"배치 49와 51은 왼쪽 위에 있습니다. :math:`T^2` 한계 안에 있지만 성분에서 벗어난 정도가 매우 큽니다. 이것은 상관 구조를 따라 크게 벗어난 것이 아니라 상관 "
+"구조가 깨진 것입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The other five of the last six sit in the lower right, extreme along the components with ordinary "
+"residuals. One statistic alone would have missed a group."
+msgstr ""
+"마지막 여섯 배치 가운데 나머지 다섯 개는 오른쪽 아래에 있습니다. 성분을 따라서는 극단적이지만 잔차는 보통입니다. 통계량 하나만 사용했다면 두 무리 가운데 하나를 놓쳤을 "
+"것입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Two batches above a 95% limit among 55 is what chance gives. The SPE of batches 49 and 51 is a "
+"reason to look, not a verdict."
+msgstr "배치 55개 가운데 두 개가 95% 한계를 넘는 것은 우연으로도 생길 수 있는 정도입니다. 배치 49와 51의 SPE는 살펴볼 이유이지 판정이 아닙니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Batch 49: which variables, and when"
+msgstr "배치 49: 어떤 변수가, 언제"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw data are ambiguous about batch 49: ``Flow-1`` looks suspicious in the overlay, but it is a"
+" noisy tag in every batch. The SPE :ref:`contributions <LVM_contribution_plots>` settle the "
+"question."
+msgstr ""
+"원자료만 보아서는 배치 49에 대해 분명하지 않습니다. 겹쳐 그린 그림에서는 ``Flow-1``\\ 이 의심스러워 보이지만, 이 태그는 모든 배치에서 잡음이 많습니다. SPE "
+":ref:`기여도 <LVM_contribution_plots>`\\ 가 이 문제를 해결해 줍니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution vector has one entry per (tag, time) cell, 1000 here, holding that cell's "
+"residual after the two-component reconstruction. The SPE is the length of that vector, so each "
+"squared residual divided by the total is the share of the squared SPE the cell carries. Those "
+"shares can be folded up, or aggregated, in two ways:"
+msgstr ""
+"기여도 벡터에는 (태그, 시간) 칸마다 값이 하나씩, 여기서는 1000개가 있으며, 각 값은 두 성분으로 재구성한 뒤 그 칸에 남은 잔차입니다. SPE는 이 벡터의 길이이므로,"
+" 각 잔차의 제곱을 그 합으로 나누면 SPE의 제곱에서 그 칸이 차지하는 비율이 됩니다. 이 비율들은 두 가지 방법으로 모을 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per tag, which ranks the variables;"
+msgstr "태그별로 모으면 변수의 순위를 매길 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per time sample, which locates the event in the batch."
+msgstr "시간 표본별로 모으면 배치의 어느 시점에서 사건이 일어났는지 알 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``unfolded_contribution_plot`` draws the full vector of 1000 bars, grouped by tag or summed per "
+"tag."
+msgstr "``unfolded_contribution_plot``\\ 은 막대 1000개로 된 벡터 전체를 태그별로 묶어서 그리거나, 태그별로 합하여 그립니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded "
+"cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the "
+"shares summed per sample, a single narrow peak between samples 56 and 65."
+msgstr ""
+"배치 49에 대한 세 개의 패널: 전개한 1000개의 칸 각각이 SPE의 제곱에서 차지하는 비율을 태그별로 묶은 것, 그 비율을 태그별로 합한 것(TempC-1, Flow-2,"
+" Press-2의 순으로 큼), 그리고 표본별로 합한 것(표본 56과 65 사이에 좁은 봉우리가 하나 있음)."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Top: the share of the squared SPE of batch 49 carried by each (tag, time) cell. Middle: the same "
+"shares summed per tag. Bottom: summed per sample. The residual is concentrated in a single window,"
+" samples 56 to 65, and in the heating- and cooling-medium temperatures, ``Press-2``, ``Press-3`` "
+"and ``Flow-2``."
+msgstr ""
+"위: 배치 49의 SPE의 제곱에서 각 (태그, 시간) 칸이 차지하는 비율. 가운데: 같은 비율을 태그별로 합한 것. 아래: 표본별로 합한 것. 잔차는 표본 56에서 65까지의"
+" 한 구간, 그리고 가열 매체와 냉각 매체의 온도, ``Press-2``, ``Press-3``, ``Flow-2``\\ 에 집중되어 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``Flow-1`` carries almost none of the residual. It belongs to the two medium temperatures, "
+"``Flow-2``, ``Press-2`` and ``Press-3``, and 80% falls in the ten samples from 56 to 65."
+msgstr ""
+"``Flow-1``\\ 에는 잔차가 거의 없습니다. 잔차는 두 매체 온도, ``Flow-2``, ``Press-2``, ``Press-3``\\ 에 있으며, 80%가 표본 "
+"56에서 65까지 열 개의 표본에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw record of those tags shows what happened. The deviation is large between batches but small"
+" against the full range of a trajectory, so the panels are zoomed to samples 40 to 80. Batch 54 is"
+" drawn alongside for contrast: it is far out on the score plot, but its residual is inside the "
+"limit."
+msgstr ""
+"무슨 일이 일어났는지는 이 태그들의 원래 기록에 나타납니다. 이 편차는 배치들 사이에서는 크지만 궤적의 전체 범위에 비하면 작으므로, 패널을 표본 40에서 80까지로 "
+"확대했습니다. 비교를 위해 배치 54도 함께 그렸습니다. 이 배치는 스코어 그림에서 멀리 떨어져 있지만 잔차는 한계 안에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in "
+"aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches "
+"hold a plateau until about sample 61 and then fall steeply, while the record of batch 49 leaves "
+"the plateau at sample 56 and runs in a straight line to sample 65; batch 54 stays with the others."
+" Dashed rules mark samples 56 and 65."
+msgstr ""
+"표본 40에서 80까지의 태그 네 개. 배치 55개 모두를 회색으로, 배치 49를 주황색으로, 배치 54를 청록색으로 나타냈습니다. 태그는 냉각 매체와 가열 매체의 온도, "
+"Press-2, Flow-2입니다. 각 태그에서 다른 배치들은 표본 61 무렵까지 평탄하게 유지되다가 가파르게 떨어지지만, 배치 49의 기록은 표본 56에서 평탄 구간을 벗어나"
+" 표본 65까지 직선으로 이어집니다. 배치 54는 다른 배치들과 함께 움직입니다. 파선은 표본 56과 65를 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The four tags carrying most of batch 49's residual, over samples 40 to 80: all 55 batches (grey) "
+"with batch 49 (orange) and batch 54 (aqua), and dashed rules at the window holding 80% of batch "
+"49's squared SPE. The other batches hold their plateau to sample 60 or 61 and then turn down "
+"sharply; the record of batch 49 leaves at 56 and runs in a straight line to sample 65 in each of "
+"the four tags. Batch 54 leaves the plateau with the others and reaches zero flow with them, and "
+"departs only after sample 65, outside the window."
+msgstr ""
+"배치 49의 잔차 대부분이 들어 있는 태그 네 개를 표본 40에서 80까지 나타낸 것. 배치 55개 모두(회색)와 배치 49(주황색), 배치 54(청록색)이며, 파선은 배치 "
+"49의 SPE의 제곱 가운데 80%가 들어 있는 구간을 나타냅니다. 다른 배치들은 표본 60이나 61까지 평탄하게 유지되다가 급격히 내려갑니다. 배치 49의 기록은 네 태그 "
+"모두에서 표본 56에 평탄 구간을 벗어나 표본 65까지 직선으로 이어집니다. 배치 54는 다른 배치들과 함께 평탄 구간을 벗어나고 함께 유량 0에 이르며, 이 구간을 지난 표본"
+" 65 이후에야 다른 배치들에서 벗어납니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The ``Flow-2`` share needs a qualifier. Most of it comes from samples 62 to 65, where every other "
+"batch has already reached zero flow and the record of batch 49 alone has not. Batch 49 therefore "
+"sets the spread of those four columns by itself, and its scaled value there is the same whatever "
+"the raw deviation was."
+msgstr ""
+"``Flow-2``\\ 의 비율은 주의해서 읽어야 합니다. 이 비율의 대부분은 표본 62에서 65까지에서 나오는데, 이때 다른 모든 배치는 이미 유량이 0이 되었고 배치 49의"
+" 기록만 그렇지 않습니다. 따라서 이 네 열의 퍼짐은 배치 49가 혼자서 정하며, 원래의 편차가 얼마였든 척도화한 값은 같습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Over samples 56 to 65 the record of batch 49 is a straight line in every one of the ten tags, "
+"``Flow-1`` included, which is what a gap in the record bridged by linear interpolation would look "
+"like. The contributions therefore locate the window in which the logged values of batch 49 do not "
+"follow the other batches; they do not show how the reactor moved inside it."
+msgstr ""
+"표본 56에서 65까지 배치 49의 기록은 ``Flow-1``\\ 을 포함한 열 개의 태그 모두에서 직선입니다. 기록의 빈 구간을 선형 보간으로 이었다면 이런 모습일 것입니다."
+" 따라서 기여도는 배치 49의 기록값이 다른 배치들을 따르지 않는 구간이 어디인지 알려 줄 뿐, 그 구간 안에서 반응기가 어떻게 움직였는지는 보여 주지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nomikos (1996) attributes the disturbance over these samples to a failure in the heating system, "
+"and Wold and co-workers (2009) reach the same event from a different model."
+msgstr "Nomikos(1996)는 이 표본들에서 나타난 외란의 원인을 가열 시스템의 고장으로 보며, Wold와 공저자들(2009)은 다른 모형으로 같은 사건을 찾아냅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The final quality of batch 49 was barely acceptable. Its cooling-medium temperature does drop "
+"below the others from sample 56 and rejoin them by sample 65, a change easy to miss until the "
+"contributions point at it. Batch 51's residual, by contrast, is spread over the whole batch: no "
+"sample carries more than 2.4% of it, and samples 56 to 65 carry 13% against batch 49's 80%."
+msgstr ""
+"배치 49의 최종 품질은 간신히 합격이었습니다. 이 배치의 냉각 매체 온도는 실제로 표본 56부터 다른 배치들보다 낮아졌다가 표본 65에서 다시 합쳐집니다. 기여도가 가리켜 "
+"주기 전에는 놓치기 쉬운 변화입니다. 반면 배치 51의 잔차는 배치 전체에 퍼져 있습니다. 잔차의 2.4%보다 많이 차지하는 표본은 하나도 없으며, 표본 56에서 65까지가 "
+"차지하는 비율은 13%로 배치 49의 80%보다 훨씬 작습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The score outliers: batches 50, 52, 53, 54 and 55"
+msgstr "스코어의 이상치: 배치 50, 52, 53, 54, 55"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 50, 52, 53, 54 and 55 are far out along the components, so the tool for them is the score "
+"contribution: how much every (tag, time) cell contributes to :math:`t_1` or :math:`t_2`."
+msgstr ""
+"배치 50, 52, 53, 54, 55는 성분을 따라 멀리 떨어져 있습니다. 따라서 여기에 맞는 도구는 스코어 기여도, 즉 각 (태그, 시간) 칸이 :math:`t_1`\\ "
+"이나 :math:`t_2`\\ 에 얼마나 기여하는지입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A score sums the scaled value times the loading over all 1000 cells, :math:`t_{i,1} = "
+"\\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, p_{jk,1}`, for batch :math:`i` over the :math:`J = 10` "
+"tags and :math:`K = 100` samples. A cell contributes strongly when it is far from average in the "
+"direction of the loading. ``time_varying_loading_plot`` draws the 1000-entry :ref:`loading "
+"<LVM_interpreting_loadings>` :math:`\\mathbf{p}_1` as ten curves."
+msgstr ""
+"스코어는 척도화한 값에 로딩을 곱하여 1000개의 칸 전체에 대해 더한 것입니다. 배치 :math:`i`\\ 에 대해 :math:`J = 10`\\ 개의 태그와 :math:`K"
+" = 100`\\ 개의 표본에 걸쳐 :math:`t_{i,1} = \\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, p_{jk,1}`\\ 입니다. "
+"어떤 칸이 로딩의 방향으로 평균에서 멀리 떨어져 있으면 그 칸은 크게 기여합니다. ``time_varying_loading_plot``\\ 은 값이 1000개인 :ref:`로딩"
+" <LVM_interpreting_loadings>` :math:`\\mathbf{p}_1`\\ 을 곡선 열 개로 그립니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The first loading of model A drawn over the batch, one panel per tag; most tags have loadings of "
+"both signs within the batch."
+msgstr "배치의 진행에 따라 그린 모형 A의 첫 번째 로딩. 태그마다 패널이 하나씩 있으며, 대부분의 태그에서 로딩은 배치 안에서 양수와 음수를 모두 가집니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of model A over the batch, one panel per tag. Most tags have "
+"loadings of both signs within the batch, so the component describes a change in the shape of the "
+"trajectories rather than a uniform offset."
+msgstr ""
+"배치의 진행에 따라 그린 모형 A의 로딩 :math:`\\mathbf{p}_1`. 태그마다 패널이 하나씩 있습니다. 대부분의 태그에서 로딩은 배치 안에서 양수와 음수를 모두 "
+"가지므로, 이 성분은 궤적이 일정하게 어긋난 것이 아니라 궤적의 모양이 변하는 것을 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 54: contributions to t1 of each unfolded cell, positive almost everywhere "
+"with a few small negative ones; the sum per tag, between 4.6 and 8.7 for every tag; and the sum "
+"per sample, positive over the whole batch."
+msgstr ""
+"배치 54에 대한 세 개의 패널: 전개한 각 칸이 t1에 기여하는 정도(거의 모든 곳에서 양수이고 작은 음수가 몇 개 있음), 태그별 합(모든 태그에서 4.6과 8.7 사이),"
+" 표본별 합(배치 전체에서 양수)."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score contributions to :math:`t_1` of batch 54: every tag contributes in the same direction, and "
+"the contribution per sample stays positive over the whole batch."
+msgstr "배치 54의 :math:`t_1`\\ 에 대한 스코어 기여도. 모든 태그가 같은 방향으로 기여하며, 표본별 기여도는 배치 전체에서 양수입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batch 54 has a high :math:`t_1` because every tag contributes in the same direction over the whole"
+" batch. It deviates from the average batch at every sample, in the direction the loading "
+"describes, as the :ref:`raw trajectory overlay <APPS_batch_case_dupont_overlay>` confirms. Batches"
+" 50 and 52 are read the same way, and batches 53 and 55, the two highest in :math:`t_2`, stand out"
+" through ``Press-3``, ``Press-2`` and ``TempC-1``."
+msgstr ""
+"배치 54의 :math:`t_1`\\ 이 높은 이유는 배치 전체에 걸쳐 모든 태그가 같은 방향으로 기여하기 때문입니다. :ref:`원래의 궤적을 겹쳐 그린 그림 "
+"<APPS_batch_case_dupont_overlay>`\\ 에서 확인할 수 있듯이, 이 배치는 모든 표본에서 로딩이 나타내는 방향으로 평균 배치에서 벗어나 있습니다. 배치"
+" 50과 52도 같은 방법으로 해석합니다. :math:`t_2`\\ 가 가장 높은 두 배치인 53과 55는 ``Press-3``, ``Press-2``, "
+"``TempC-1``\\ 에서 두드러집니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Exclude and rebuild: a second group of batches"
+msgstr "제외하고 다시 만들기: 두 번째 배치 그룹"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A reference model must describe normal operation, so batches 49 to 55 are removed and model B is "
+"fitted to the remaining 48 with three components, the count Nomikos and MacGregor (1995) used for "
+"these batches, and the number that gives the plane in which the second group separates. Removing "
+"batches changes the model, so the plots are examined again."
+msgstr ""
+"기준 모형은 정상 운전을 나타내야 하므로, 배치 49에서 55까지를 제거하고 나머지 48개에 성분이 세 개인 모형 B를 적합합니다. 세 개는 Nomikos와 "
+"MacGregor(1995)가 이 배치들에 사용한 성분의 수이며, 두 번째 그룹이 따로 나누어지는 평면을 얻을 수 있는 수이기도 합니다. 배치를 제거하면 모형이 바뀌므로 그림을"
+" 다시 살펴봅니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3; batches 37, 39 and 43 to 48 form a group at the top "
+"right, away from the main cloud, and a thick arrow labelled contribution direction runs from the "
+"model centre out to the group's average point."
+msgstr ""
+"성분 2와 3에 대한 모형 B의 스코어. 배치 37, 39, 43에서 48까지가 주된 점 무리에서 떨어져 오른쪽 위에 그룹을 이루며, contribution "
+"direction(기여도의 방향)이라고 표시된 굵은 화살표가 모형의 중심에서 그 그룹의 평균점까지 이어집니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3. Batches 37, 39 and 43 to 48 (purple triangles) form a "
+"group at the top right of the plot, away from the main cloud of batches. The arrow runs from the "
+"model centre, the average of the 48 batches, out to the group's average point (square); that is "
+"the direction along which the group's contributions below are computed."
+msgstr ""
+"성분 2와 3에 대한 모형 B의 스코어. 배치 37, 39, 43에서 48까지(보라색 삼각형)가 그림의 오른쪽 위에, 배치들의 주된 점 무리에서 떨어져 그룹을 이룹니다. "
+"화살표는 배치 48개의 평균인 모형의 중심에서 이 그룹의 평균점(정사각형)까지 이어집니다. 아래에서 이 그룹의 기여도를 계산하는 방향이 바로 이것입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"With the extreme batches gone, a second group separates in the plane of :math:`t_2` and "
+":math:`t_3`: batches 37, 39 and 43 to 48, the same group Nomikos and MacGregor (1995) single out "
+"in the same plane of a three-component model of these 48 batches. Every member is inside model B's"
+" SPE limit, though most lie outside its 95% ellipse; the group is removed below as a distinct mode"
+" of operation, not as a set of outliers."
+msgstr ""
+"극단적인 배치들을 빼고 나면 :math:`t_2`\\ 와 :math:`t_3`\\ 의 평면에서 두 번째 그룹이 따로 나누어집니다. 배치 37, 39, 43에서 48까지이며, "
+"Nomikos와 MacGregor(1995)가 이 48개의 배치에 대한 성분이 세 개인 모형의 같은 평면에서 가려낸 그룹과 같습니다. 이 그룹의 배치는 모두 모형 B의 SPE "
+"한계 안에 있지만, 대부분은 95% 타원 밖에 있습니다. 아래에서 이 그룹을 제거하는 것은 이상치의 집합이어서가 아니라 별개의 운전 방식이기 때문입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A contribution is the weighted difference between two points, each either an actual batch or a "
+"synthetic one such as the model centre or a group average. Here the eight are compared against the"
+" model centre, the average of the 48 batches, drawn as the arrow's origin in the score plot. Their"
+" mean row is the displacement from it, and its contributions add up to their mean score."
+msgstr ""
+"기여도는 두 점 사이의 가중된 차이입니다. 각 점은 실제 배치일 수도 있고, 모형의 중심이나 그룹의 평균처럼 만들어 낸 점일 수도 있습니다. 여기서는 여덟 개의 배치를, 스코어"
+" 그림에서 화살표의 시작점으로 나타낸 모형의 중심, 즉 배치 48개의 평균과 비교합니다. 이 배치들의 평균 행은 중심에서 벗어난 양이며, 그 기여도를 모두 더하면 이들의 평균 "
+"스코어가 됩니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the group's contribution to t2 and t3 summed per tag with each of the eight members as a "
+"dot; right, four panels of raw trajectories over samples 0 to 30 for TempC-1, Press-3, Press-2 and"
+" Flow-2, the eight group batches in purple and the other 40 in light grey."
+msgstr ""
+"왼쪽: 이 그룹이 t2와 t3에 기여하는 정도를 태그별로 합한 것으로, 여덟 개의 배치를 각각 점으로 나타냈습니다. 오른쪽: 표본 0에서 30까지 TempC-1, "
+"Press-3, Press-2, Flow-2의 원래 궤적을 나타낸 네 개의 패널. 그룹의 배치 여덟 개는 보라색, 나머지 40개는 옅은 회색입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution of the eight-batch group to :math:`t_2` and :math:`t_3`, summed per tag with each"
+" member as a dot (left). Dots help show how consistent each batch in the cluster is with the "
+"group. Right: the raw trajectories over the first 30 samples of the three tags with the largest "
+"contributions, and of ``Flow-2``: the eight batches of the group (purple) and the other 40 batches"
+" of model B (light grey)."
+msgstr ""
+"여덟 배치로 된 그룹이 :math:`t_2`\\ 와 :math:`t_3`\\ 에 기여하는 정도를 태그별로 합하고, 각 배치를 점으로 나타낸 것(왼쪽). 점들은 군집의 각 배치가"
+" 그룹과 얼마나 일관되는지 보여 줍니다. 오른쪽: 기여도가 가장 큰 세 태그와 ``Flow-2``\\ 의, 처음 30개 표본 동안의 원래 궤적. 그룹의 배치 여덟 개(보라색)와"
+" 모형 B의 나머지 배치 40개(옅은 회색)입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``TempC-1``, ``Press-2`` and ``Press-3`` carry most of the displacement, every member in the same "
+"direction on ``TempC-1`` and ``Press-3``, most of it from samples 0 to 25. Not every member "
+"agrees. ``TempH-1`` takes both signs across the eight, so its group mean rests on a few. A group "
+"contribution is a starting point, checked member by member."
+msgstr ""
+"벗어난 양의 대부분은 ``TempC-1``, ``Press-2``, ``Press-3``\\ 에 있습니다. ``TempC-1``\\ 과 ``Press-3``\\ 에서는 모든 "
+"배치가 같은 방향으로 벗어나며, 그 대부분은 표본 0에서 25까지에서 나옵니다. 모든 배치가 일치하는 것은 아닙니다. ``TempH-1``\\ 은 여덟 배치에서 양수와 음수가 "
+"모두 나타나므로, 그룹의 평균은 몇 개의 배치로 정해진 것입니다. 그룹 기여도는 출발점이며, 배치마다 하나씩 확인해야 합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw trajectories agree: the eight run above the average of the other 40 in ``TempC-1`` and "
+"``Press-3`` over samples 0 to 25, and only slightly above in ``Press-2`` and ``Flow-2``."
+msgstr ""
+"원래의 궤적도 이와 일치합니다. 표본 0에서 25까지 여덟 배치는 ``TempC-1``\\ 과 ``Press-3``\\ 에서 나머지 40개의 평균보다 높고, "
+"``Press-2``\\ 와 ``Flow-2``\\ 에서는 조금만 높습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Only batches 45 and 46 are on the poor or borderline list. The other six produced acceptable "
+"product. The record shows them run higher in ``TempC-1`` and ``Press-3`` over samples 0 to 25; "
+"whether that was a choice or a disturbance the ten tags cannot say. A model of normal operation "
+"can include enough of them to describe that mode or leave them out. The third model leaves them "
+"out."
+msgstr ""
+"품질이 나쁘거나 한계에 가까운 배치의 목록에 있는 것은 배치 45와 46뿐입니다. 나머지 여섯 개는 합격한 제품을 생산했습니다. 기록에 따르면 이 배치들은 표본 0에서 25까지"
+" ``TempC-1``\\ 과 ``Press-3``\\ 이 더 높게 운전되었습니다. 이것이 선택이었는지 외란이었는지는 열 개의 태그로 알 수 없습니다. 정상 운전의 모형에는 이"
+" 운전 방식을 나타낼 만큼 이런 배치를 충분히 포함할 수도 있고, 이들을 뺄 수도 있습니다. 세 번째 모형에서는 뺍니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The final model, used to verify the unusual batches detected above"
+msgstr "위에서 찾은 특이한 배치를 검증하는 데 사용하는 최종 모형"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model C is fitted on the 40 batches left once batch 49, batches 50 to 55 and the second group are "
+"removed. The 15 removed batches are then projected onto it: unfolded and pre-processed with model "
+"C's centring and scaling vectors, scores computed, :math:`T^2` and SPE compared with the 95% "
+"limits computed from the 40 model building batches. The 15 are new batches to model C, so their "
+":math:`T^2` and SPE are judged by the wider limits for new rows, while model C's own 40 are judged"
+" by the limits for the rows it was fitted to (:ref:`which observations a limit judges <LVM-"
+"Hotellings-T2-judged-rows>`)."
+msgstr ""
+"모형 C는 배치 49, 배치 50에서 55까지, 그리고 두 번째 그룹을 제거하고 남은 배치 40개에 적합합니다. 그런 다음 제거한 배치 15개를 이 모형에 투영합니다. 즉 "
+"전개하고, 모형 C의 중심화 벡터와 척도화 벡터로 전처리하고, 스코어를 계산한 다음, :math:`T^2`\\ 과 SPE를 모형 구축에 사용한 배치 40개로 계산한 95% "
+"한계와 비교합니다. 이 15개는 모형 C에 대해 새로운 배치이므로 :math:`T^2`\\ 과 SPE를 새로운 행에 대한 더 넓은 한계로 판정하고, 모형 C 자체의 배치 "
+"40개는 모형을 적합한 행에 대한 한계로 판정합니다(:ref:`한계가 어떤 관측값을 판정하는가 <LVM-Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two limits assume different things. The :math:`T^2` limit takes the scores of the 40 as "
+"normally distributed. The SPE limit is a scaled chi-square matched to the mean and variance of "
+"their 40 residuals, so it is itself estimated from 40 numbers."
+msgstr ""
+"두 한계는 서로 다른 가정을 합니다. :math:`T^2` 한계는 배치 40개의 스코어가 정규분포를 따른다고 봅니다. SPE 한계는 이 배치들의 잔차 40개의 평균과 분산에 "
+"맞춘, 척도화한 카이제곱 분포입니다. 따라서 한계 자체도 40개의 수로 추정한 것입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, "
+"Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside "
+"their T2 limit and all but two inside their SPE limit, with the same four marked again low in that"
+" cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well."
+msgstr ""
+"왼쪽: 모형 C의 배치 40개의 스코어. 타원 안에 있는 38, 40, 41, 42를 표시했습니다. 오른쪽: 로그 축에 나타낸 호텔링의 T2와 SPE. 훈련에 사용한 배치 "
+"40개는 하나를 제외하고 모두 자체의 T2 한계 안에 있고, 두 개를 제외하고 모두 자체의 SPE 한계 안에 있습니다. 같은 네 배치를 다시 표시했으며, 그 점 무리의 낮은 "
+"곳에 있습니다. 제외한 배치 15개는 SPE 한계보다 위에 있고, 그 가운데 일곱 개는 T2 한계보다도 위에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left: scores of model C, with batches 38, 40, 41 and 42 (magenta diamonds) marked. Right: "
+"Hotelling's :math:`T^2` against the SPE, on logarithmic axes, of the 40 training batches (blue) "
+"and of the 15 left-out batches projected onto model C: batch 49 (orange), batches 50 to 55 (aqua "
+"circles) and the second group (purple triangles). The same four diamonds are marked in the right "
+"panel, where they sit inside the training cloud on both statistics, which is the comparison the "
+"next paragraphs make. The dashed limits judge model C's own 40 batches, the dotted ones, wider, "
+"the 15 left out."
+msgstr ""
+"왼쪽: 모형 C의 스코어. 배치 38, 40, 41, 42(자홍색 마름모)를 표시했습니다. 오른쪽: 로그 축에 나타낸 호텔링의 :math:`T^2`\\ 과 SPE. 훈련에 "
+"사용한 배치 40개(파란색)와, 모형 C에 투영한 제외된 배치 15개, 즉 배치 49(주황색), 배치 50에서 55까지(청록색 원), 두 번째 그룹(보라색 삼각형)입니다. "
+"오른쪽 패널에도 같은 네 배치를 마름모로 표시했으며, 두 통계량 모두에서 훈련 배치의 점 무리 안에 있습니다. 다음 단락에서 하는 비교가 이것입니다. 파선 한계는 모형 C "
+"자체의 배치 40개를, 그보다 넓은 점선 한계는 제외된 15개를 판정합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The fair comparison is with the 40 model building batches, each projected onto a model fitted "
+"without it. All 15 left-out batches sit beyond the range those 40 cover, batches 50 to 55 by more "
+"than a hundred times the SPE limit, and those six and batch 37 are above the :math:`T^2` limit for"
+" new batches as well."
+msgstr ""
+"공정하게 비교하려면 모형 구축에 사용한 배치 40개를, 그 배치 없이 적합한 모형에 각각 투영하여 비교해야 합니다. 제외한 배치 15개는 모두 이 40개가 차지하는 범위를 "
+"벗어나며, 배치 50에서 55까지는 SPE 한계의 백 배 넘게 벗어납니다. 이 여섯 배치와 배치 37은 새로운 배치에 대한 :math:`T^2` 한계도 넘습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four"
+" stayed in the training set. Projected the same way, each onto a model fitted without it, they sit"
+" where the normal batches sit: at 0.70 to 0.92 times the SPE limit, where the median of all 40 is "
+"0.84, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also left"
+" these four out of their reference set, holding that a reference set should carry only batches "
+"with acceptable operation *and* acceptable product. They are kept here so that this check can be "
+"made."
+msgstr ""
+"배치 40, 41, 42는 나쁜 제품을 생산했고 배치 38은 품질 한계에 가까웠으며, 네 배치는 모두 훈련 집합에 그대로 있었습니다. 같은 방법으로 각각을 그 배치 없이 적합한"
+" 모형에 투영하면, 이들은 정상 배치들이 있는 곳에 있습니다. SPE 한계의 0.70배에서 0.92배에 있고(배치 40개 전체의 중앙값은 0.84배), :math:`T^2` "
+"한계의 0.35배를 넘지 않습니다. Nomikos와 MacGregor(1995)도 이 네 배치를 기준 집합에서 뺐습니다. 기준 집합에는 운전이 적합하고 **또한** 제품도 "
+"적합한 배치만 넣어야 한다고 보았기 때문입니다. 여기서는 이 확인을 할 수 있도록 남겨 두었습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This model of the ten trajectories does not separate those four from the batches that produced "
+"good product. That is the lesson of the case study. A model detects only what the measurements "
+"contain, so if the cause leaves no trace in them, because the trajectory that matters is not "
+"recorded or because the cause lies in the raw materials, no modelling of these ten tags will "
+"reveal it."
+msgstr ""
+"열 개의 궤적으로 만든 이 모형은 이 네 배치를 좋은 제품을 생산한 배치들과 구별하지 못합니다. 이것이 이 사례 연구의 교훈입니다. 모형은 측정값에 들어 있는 것만 탐지합니다."
+" 따라서 중요한 궤적을 기록하지 않았거나 원인이 원료에 있어서 측정값에 흔적이 남지 않는다면, 이 열 개의 태그를 어떻게 모형화하더라도 그 원인은 드러나지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"In control engineering the condition of the batch must be *observable* through the measurements. "
+"The remedy is to measure something else, such as the raw material properties, and the :ref:`third "
+"case study <APPS_batch_case_fmc>` shows how such blocks are added."
+msgstr ""
+"제어 공학의 용어로 말하면, 배치의 상태는 측정값을 통해 **관측 가능**\\ (*observable*)해야 합니다. 해결책은 원료의 물성과 같은 다른 것을 측정하는 것이며, "
+":ref:`세 번째 사례 연구 <APPS_batch_case_fmc>`\\ 에서는 그런 블록을 추가하는 방법을 보여 줍니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`SBR case study <APPS_batch_case_sbr_online>` runs the same check sample by sample, "
+"comparing each statistic with its limit at every sample, so a faulty batch is flagged while it "
+"still runs."
+msgstr ""
+":ref:`SBR 사례 연구 <APPS_batch_case_sbr_online>`\\ 에서는 같은 확인을 표본마다 합니다. 모든 표본에서 각 통계량을 그 한계와 비교하므로, "
+"이상이 있는 배치를 아직 진행 중일 때 표시할 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "References and readings"
+msgstr "참고 문헌과 읽을거리"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr ""
+"배치 데이터에 대한 읽을거리의 전체 목록은 :ref:`배치 공정 모니터링 페이지 <APPS_batch_readings>`\\ 에 있으며, 여기에는 이 페이지가 바탕으로 삼은 "
+"문헌을 나열합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. The source of the data and of the list of "
+"batches with poor final quality."
+msgstr ""
+"Paul Nomikos, John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995. 이 데이터와, 최종 품질이 나쁜 배치 목록의 출처입니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`_\", *AIChE Journal*, **40**, 1361-1375, 1994. The "
+"batchwise unfolding used on this page."
+msgstr ""
+"Paul Nomikos, John F. MacGregor, \"`Monitoring batch processes using multiway principal component "
+"analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-multiway-"
+"principal-component-analysis>`__\", *AIChE Journal*, **40**, 1361-1375, 1994. 이 페이지에서 사용한 배치별 전개를 "
+"설명합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`_\", *ISA Transactions*, **35**,"
+" 259-266, 1996. The contribution plots of batch 49 and the cause found for its event."
+msgstr ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`__\", *ISA Transactions*, "
+"**35**, 259-266, 1996. 배치 49의 기여도 그림과, 그 사건의 밝혀진 원인이 나와 있습니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_, Ph.D "
+"thesis, McMaster University, 1995."
+msgstr ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__, "
+"박사학위논문, McMaster University, 1995."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Sets out the two unfolding "
+"layouts, and analyses batch 49 of this dataset on-line."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor, Kevin G. Dunn, \"`Batch process modeling and "
+"MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, 2.10장, 163-197, 2009. 두 가지 전개 방식을 설명하고, 이 데이터 집합의 배치 49를 "
+"온라인으로 분석합니다."
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`_\", *Journal of Chemometrics*, **13**, 397-413, 1999."
+" Sets out the six ways of unfolding a three-way batch array, and compares them on these data and "
+"on the SBR data."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti, John F. MacGregor, \"`Comparing alternative approaches for "
+"multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`__\", *Journal of Chemometrics*, **13**, 397-413, "
+"1999. 세 방향을 가진 배치 배열을 전개하는 여섯 가지 방법을 설명하고, 이를 이 데이터와 SBR 데이터에서 비교합니다."

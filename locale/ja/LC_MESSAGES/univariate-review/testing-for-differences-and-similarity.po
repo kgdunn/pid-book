@@ -1,0 +1,835 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for differences and similarity"
+msgstr "差と類似性の検定"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "These sort of questions often arise in data analysis:"
+msgstr "データ解析では、次のような問いがよく生じます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We want to change to a cheaper material, B. Does it work as well as A?"
+msgstr "より安価な材料 B に切り替えたいと考えています。B は A と同じようにうまく機能するでしょうか。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We want to introduce a new catalyst B. Does it improve our product properties over the current "
+"catalyst A?"
+msgstr "新しい触媒 B を導入したいと考えています。現在の触媒 A と比べて、製品の性質は改善するでしょうか。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Either we want to check that the data are consistent with no change, or to show that there has "
+"been a change. Notice that in both the above cases we are testing the population mean (location). "
+"Has the mean shifted or is it the same?  There are also tests for changes in variance (spread), "
+"which we will cover. We will work with an example throughout this section."
+msgstr ""
+"調べたいのは、データが「変化なし」と矛盾しないかどうか、あるいは変化があったことを示せるかどうかです。上のどちらの場合も、検定しているのは母平均（位置）であることに注意してください。平均はずれたのでしょうか、それとも同じでしょうか。分散（ばらつき）の変化についての検定もあり、それも後で扱います。この節では、全体を通して一つの例を使います。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Example*: A process operator needs to verify that a new form of feedback control on the batch "
+"reactor leads to improved yields. Yields under the current control system, A, are compared with "
+"yields under the new system, B. The last ten runs with system A are compared to the next 10 "
+"sequential runs with system B. The data are shown in the table, and shown in graphical form as "
+"well. (Note that the box plot uses the median, while the plots on the right show the mean.)"
+msgstr ""
+"**例**\\ ：あるプロセスの操作者は、バッチ反応器の新しい形のフィードバック制御によって収率が向上することを確かめる必要があります。現在の制御システム A での収率を、新しいシステム B "
+"での収率と比較します。システム A による最後の十回の実験を、それに続けてシステム B で行った 10 "
+"回の実験と比べます。データは表に示し、グラフにも表しています。（箱ひげ図では中央値を使っていますが、右側の図では平均を示していることに注意してください。）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Three panels of the batch yield, in percent, for two trials. The left panel has a box plot for "
+"system A and one for system B. For A the median is 80.5, the box runs from 75 to 82, the whiskers "
+"from 69 to 87, and one outlier lies at 93. For B the median is 83, the box runs from 80 to 86 and "
+"the whiskers from 72 to 93. The middle panel shows the ten yields of A against the run order, with"
+" a horizontal line at their mean of 79.89. The right panel shows the ten yields of B in the same "
+"way, with a line at their mean of 82.93."
+msgstr ""
+"二つの試行のバッチの収率（パーセント）を示す三つの図。左の図には、システム A とシステム B の箱ひげ図が一つずつある。A では、中央値が 80.5、箱は 75 から 82 まで、ひげは 69 "
+"から 87 までで、93 に外れ値が一つある。B では、中央値が 83、箱は 80 から 86 まで、ひげは 72 から 93 までである。中央の図は、A "
+"の十個の収率を実験の順序に対して示し、平均の 79.89 に水平線がある。右の図は、B の十個の収率を同じように示し、平均の 82.93 に線がある。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A table of 20 experiments, with the experiment number, the feedback system and the yield. "
+"Experiments 1 to 10 used system A, with yields of 92.7, 73.3, 80.5, 81.2, 87.1, 69.2, 81.9, 73.9, "
+"78.6 and 80.5: a mean of 79.89 and a standard deviation of 6.81. Experiments 11 to 20 used system "
+"B, with yields of 83.5, 78.9, 82.7, 93.2, 86.3, 74.7, 81.6, 92.4, 83.6 and 72.4: a mean of 82.93 "
+"and a standard deviation of 6.70."
+msgstr ""
+"20 回の実験の表で、実験番号、フィードバックのシステム、収率を示す。実験 1 から 10 はシステム A を使い、収率は "
+"92.7、73.3、80.5、81.2、87.1、69.2、81.9、73.9、78.6、80.5 で、平均は 79.89、標準偏差は 6.81。実験 11 から 20 はシステム B "
+"を使い、収率は 83.5、78.9、82.7、93.2、86.3、74.7、81.6、92.4、83.6、72.4 で、平均は 82.93、標準偏差は 6.70。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We address the question of whether or not there was a *significant difference* between system A "
+"and B. A significant difference means that when system B is compared to a suitable reference, that"
+" the data give strong evidence that the long run implementation of B will lead, in general, to a "
+"different yield (%). We want to be sure that any change in the 10 runs under system B were not "
+"*only due to chance*, because system B will cost us $100,000 to install, and $20,000 in annual "
+"software license fees."
+msgstr ""
+"ここで取り上げる問いは、システム A と B の間に\\ **有意差**\\ があったかどうかです。有意差があるとは、システム B を適切な基準と比べたとき、B "
+"を長期にわたって導入すると一般に収率（%）が異なるという強い証拠を、データが示していることを意味します。システム B で行った 10 回の実験での変化が、\\ "
+"**偶然だけによるものではない**\\ ことを確かめたいのです。システム B の導入には 100,000 ドル、ソフトウェアのライセンス料として年間 20,000 ドルの費用がかかるからです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Note*: those with a traditional statistical background will recognize the yield example as a "
+":index:`one-sided <single: hypothesis test; one-sided>` :index:`hypothesis test <single: "
+"hypothesis test>`, because it asks only whether system B gives a significant increase. Rather than"
+" casting the calculation as a formal hypothesis test with a fixed cut-off, we report the "
+"probability of seeing a difference at least as large as the observed one when system B has no "
+"effect; the underlying calculation is the same. That probability lets you weigh the risk against "
+"the cost of the change, instead of returning a clear-cut yes/no answer. The two-sided question, "
+"whether B changes the result in either direction, is answered with a confidence interval :ref:`at "
+"the end of this section <univariate-difference-confidence-interval>`."
+msgstr ""
+"**注**\\ ：従来の統計学を学んだ人は、この収率の例が\\ :index:`片側 <single: hypothesis test; one-sided>`\\ の\\ "
+":index:`仮説検定 <single: hypothesis test>`\\ であることに気づくでしょう。システム B "
+"によって収率が有意に増加するかどうかだけを問うているからです。ここでは、固定した境界を使う正式な仮説検定の形にはせず、システム B "
+"に効果がない場合に、観測された差以上に大きな差が現れる確率を報告します。基になる計算は同じです。この確率を使うと、はい/いいえの二者択一の答えを得るのではなく、リスクと変更のコストとを比べて検討できます。両側の問い、すなわち"
+" B によって結果がどちらかの方向に変わるかどうかには、\\ :ref:`この節の終わり <univariate-difference-confidence-interval>`\\ "
+"で、信頼区間を使って答えます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "There are two main ways to test for a significant increase or significant decrease."
+msgstr "有意な増加または有意な減少を検定する方法は、主に二つあります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison to a long-term reference set"
+msgstr "長期の参照集合との比較"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Continuing the above example we can compare the past 10 runs from system B with the 10 runs from "
+"system A. The average difference between these runs is :math:`\\overline{x}_B - \\overline{x}_A = "
+"82.93 - 79.89 = 3.04` units of improved yield. Now, if we have a long-term reference data set "
+"available, we can compare if any 10 historical, sequential runs from system A, followed by another"
+" 10 historical, sequential runs under system A had a difference that was this great. If not, then "
+"the difference seen with system B is unlikely to be caused by chance alone."
+msgstr ""
+"上の例を続けます。システム B による最近の 10 回の実験を、システム A による 10 回の実験と比べることができます。これらの実験の平均の差は :math:`\\overline{x}_B "
+"- \\overline{x}_A = 82.93 - 79.89 = 3.04` 単位で、収率が向上しています。ここで、長期の参照データセットがあれば、次の比較ができます。過去にシステム A "
+"で連続して行った任意の 10 回の実験と、それに続けて同じシステム A で連続して行った別の 10 回の実験との間に、これほど大きな差があったかどうかです。なかったとすれば、システム B "
+"で見られた差が偶然だけによって生じた可能性は低いといえます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Here's the procedure:"
+msgstr "手順は次のとおりです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Imagine that we have 300 historical data points from this system, tabulated in time order: yield "
+"from batch 1, 2, 3 ... (the data are available on the `website <https://openmv.net/info/batch-"
+"yields>`_)."
+msgstr ""
+"このシステムの過去のデータ点が 300 個あり、時間の順に表になっているとします。バッチ 1、2、3 ... の収率です（データは\\ `ウェブサイト "
+"<https://openmv.net/info/batch-yields>`__\\ にあります）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Calculate the average yields from batches 1 to 10. Then calculate the average yield from batches "
+"11 to 20. Notice that this is exactly like the experiment we performed when we acquired data for "
+"system B: two groups of 10 batches, with the groups formed from sequential batches."
+msgstr ""
+"バッチ 1 から 10 までの平均収率を計算します。次に、バッチ 11 から 20 までの平均収率を計算します。これは、システム B "
+"のデータを得たときの実験とまったく同じ形であることに注目してください。それぞれ 10 バッチの群が二つあり、どちらの群も連続するバッチからなります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now subtract these two averages: (group average 11 to 20) minus (group average 1 to 10)."
+msgstr "この二つの平均の差を計算します：（バッチ 11 から 20 までの群の平均）引く（バッチ 1 から 10 までの群の平均）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Repeat steps 2 and 3, but use batches 2 to 11 and 12 to 21. Repeat until all historical batch data"
+" are used up, i.e. batches 281 to 290 and 291 to 300. The plot below can be drawn, one point for "
+"each of these difference values."
+msgstr ""
+"手順 2 と 3 を、バッチ 2 から 11 までと、バッチ 12 から 21 までを使って繰り返します。過去のバッチのデータをすべて使い終わるまで、すなわちバッチ 281 から 290 "
+"までと、バッチ 291 から 300 までになるまで繰り返します。それぞれの差の値を一つの点で表すと、下の図を描くことができます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, "
+"on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical "
+"line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of"
+" 281 differences are at 3.04 or beyond (11%)."
+msgstr ""
+"281 個の値のドットプロット。それぞれの値は、隣り合う 10 バッチずつの二つの群の平均の差で、軸は -10 から 10 まで。点は 0 の周りに積み重なり、約 -6 から 9 "
+"の間にある。3.04 に縦線があり、その線上またはそれを超える点は別の色で描かれている。図には「31 of 281 differences are at 3.04 or beyond "
+"(11%)」（この線以上の差の個数と割合）という注がある。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The vertical line at 3.04 is the difference value recorded between system B and system A.  From "
+"this we can see that historically, 31 out of the 281 differences, about 11%, had a value of 3.04 "
+"or greater, in comparisons where nothing had been changed. So a difference as large as the one we "
+"saw for system B is not unusual for the unchanged process. The 11% is not the probability that "
+"system B is no better than system A. Given this information, we can now judge, if the improved "
+"control system will be economically viable and judge, based on internal company criteria, if this "
+"is a suitable investment, also considering that an unchanged process produces a difference this "
+"large about 1 time in 9."
+msgstr ""
+"3.04 の縦線は、システム B とシステム A の間で記録された差の値です。この図から、過去のデータで何も変更していない比較では、281 個の差のうち 31 個、約 11% が 3.04 "
+"以上の値であったことが分かります。したがって、システム B で見られたような大きさの差は、変更していないプロセスでも珍しいものではありません。この 11% は、システム B がシステム A "
+"より優れていない確率ではありません。この情報を基に、改善した制御システムが経済的に成り立つかどうか、また、社内の基準に照らして適切な投資であるかどうかを判断できます。その際、変更していないプロセスでも、約"
+" 9 回に 1 回はこれほど大きな差が生じることも考慮します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Notice that no assumption of independence or any form of distributions was required for this work!"
+" The only assumption made is that the historical data are relevant. We might know this if, for "
+"example, no substantial modification was made to the batch system for the duration over which the "
+"300 samples were acquired. If however, a different batch recipe were used for sample 200 onwards, "
+"then we may have to discard those first 200 samples: it is not fair to judge control system B to "
+"the first 200 samples under system A, when a different operating procedure was in use."
+msgstr ""
+"この作業では、独立性の仮定も、分布の形についての仮定も、まったく必要なかったことに注目してください！置いた仮定は、過去のデータが比較の対象として適切であるということだけです。たとえば、300 "
+"個のサンプルを得た期間中に、バッチシステムに大きな変更がなかったのであれば、そのことが分かります。しかし、200 番目のサンプル以降で別のバッチのレシピを使っていたとしたら、最初の 200 "
+"個のサンプルは除かなければならないかもしれません。異なる操作手順を使っていたときの、システム A による最初の 200 個のサンプルと比べて制御システム B を評価するのは、公平ではないからです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to summarize: we can use a historical data set if it is relevant. And there are no assumptions "
+"of independence or shape of the distribution, e.g. a normal distribution."
+msgstr "まとめると、過去のデータセットは、比較の対象として適切であれば使うことができます。そして、独立性や、正規分布などの分布の形についての仮定は必要ありません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"In fact, for this example, the data were not independent, they were autocorrelated. There was a "
+"relationship from one batch to the next: :math:`x[k] = \\phi x[k-1] + a[k]`, where :math:`x[k]` is"
+" the deviation of the yield of batch :math:`k` from the long-term mean of 79.9, with :math:`\\phi "
+"= -0.3`, and  :math:`a[k] \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)`. As an aside "
+"you can simulate your own set of autocorrelated data using this code:"
+msgstr ""
+"実際には、この例のデータは独立ではなく、自己相関がありました。あるバッチと次のバッチの間には、\\ :math:`x[k] = \\phi x[k-1] + a[k]` "
+"という関係がありました。ここで、\\ :math:`x[k]` はバッチ :math:`k` の収率の、長期の平均 79.9 からの偏差で、\\ :math:`\\phi = -0.3`\\ "
+"、\\ :math:`a[k] \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)` "
+"です。なお、次のコードを使うと、自己相関のあるデータを自分でシミュレーションできます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We can visualize this :index:`autocorrelation` by plotting the values of :math:`x[k]` against "
+":math:`x[k+1]`:"
+msgstr ""
+":math:`x[k]` の値を :math:`x[k+1]` に対してプロットすると、この\\ :index:`自己相関 <autocorrelation>`\\ を目で見ることができます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A scatter plot titled Autocorrelation between successive batch yields: the yield of batch k + 1 "
+"against the yield of batch k, both in percent on axes from 60 to 100. A LOWESS trend line slopes "
+"downwards, from about 87% at the left to about 74% at the right."
+msgstr ""
+"Autocorrelation between successive batch yields（連続するバッチの収率の間の自己相関）という題の散布図。バッチ k の収率に対するバッチ k + 1 "
+"の収率を示す。どちらもパーセントで、軸は 60 から 100 まで。LOWESS の傾向線は右下がりで、左端の約 87% から右端の約 74% まで下がる。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We can immediately see the data are **not independent**, because the slope is non-zero."
+msgstr "傾きがゼロではないので、データが\\ **独立ではない**\\ ことがすぐに分かります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison when a reference set is not available"
+msgstr "参照集合がない場合の比較"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A reference data set may not always be available; we may only have the data from the 20 "
+"experimental runs (10 from system A and 10 from B) and nothing else. We can proceed to compare the"
+" data, but we will require a strong assumption of random sampling (independence), which is often "
+"not valid in engineering data sets. Fortunately, engineering data sets are usually large - we are "
+"good at collecting data - so the methodology in the preceding section on using a reference set, is"
+" greatly preferred, when possible."
+msgstr ""
+"参照データセットがいつもあるとは限りません。20 回の実験のデータ（システム A が 10 回、B が 10 "
+"回）しかないこともあります。その場合もデータの比較はできますが、ランダム抽出（独立性）という強い仮定が必要で、これは工学のデータセットでは成り立たないことがよくあります。幸い、私たちはデータを集めるのが得意なので、工学のデータセットは普通は大きなものです。そのため、可能な場合には、参照集合を使う前の節の方法のほうがずっと望ましいといえます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"How could the assumption of independence (random sampling) be made more realistically?  How is the"
+" :index:`lack of independence <single: independence; lack of>` detrimental?  We show below that "
+"the assumption of independence is made twice: the samples within group A and B must be "
+"independent; furthermore, the samples between the groups should be independent. But first we have "
+"to understand why the assumption of independence is required, by understanding the usual approach "
+"for estimating if differences are significant or not."
+msgstr ""
+"独立性（ランダム抽出）の仮定を、もっと現実に合ったものにするには、どうすればよいでしょうか。\\ :index:`独立性の欠如 <single: independence; lack of>`\\"
+" には、どのような害があるでしょうか。以下では、独立性の仮定を二度使うことを示します。群 A と群 B "
+"のそれぞれの中のサンプルは独立でなければならず、さらに、二つの群の間でもサンプルは独立であるべきです。しかし、まず、差が有意かどうかを推定する通常の方法を理解することで、独立性の仮定がなぜ必要なのかを理解しなければなりません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual approach for assessing if the difference between :math:`\\overline{x}_B - "
+"\\overline{x}_A` is significant follows this approach:"
+msgstr ":math:`\\overline{x}_B - \\overline{x}_A` の差が有意かどうかを評価する通常の方法は、次のとおりです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have been independently sampled from their respective "
+"populations."
+msgstr "標本 A と標本 B のデータは、それぞれの母集団から独立に抽出されたと仮定します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have the same population variance, :math:`\\sigma_A = "
+"\\sigma_B = \\sigma` (there is a :ref:`test for this <univariate_pooled_variance>`)."
+msgstr ""
+"標本 A と標本 B のデータは、同じ母分散をもつと仮定します。\\ :math:`\\sigma_A = \\sigma_B = \\sigma`\\ （\\ :ref:`これを調べる検定 "
+"<univariate_pooled_variance>`\\ があります）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let sample A come from a population with mean :math:`\\mu_A` and sample B from a population with "
+"mean :math:`\\mu_B`."
+msgstr "標本 A は平均 :math:`\\mu_A` の母集団から、標本 B は平均 :math:`\\mu_B` の母集団から得られたものとします。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Because the samples within each group are independent, the variance of each average is:"
+msgstr "それぞれの群の中のサンプルは独立なので、それぞれの平均の分散は次のようになります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assuming independence again, but this time between groups, this implies the average of each sample"
+" group is independent, i.e. :math:`\\overline{x}_A` and :math:`\\overline{x}_B` are independent of"
+" each other. This allows us to write:"
+msgstr ""
+"ここでも独立性を仮定しますが、今度は群の間の独立性です。これは、それぞれの群の標本平均が独立であること、すなわち :math:`\\overline{x}_A` と "
+":math:`\\overline{x}_B` が互いに独立であることを意味します。これにより、次のように書けます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the central limit theorem, even if the samples in A and the samples in B are non-normal, the"
+" sample averages :math:`\\overline{x}_A` and :math:`\\overline{x}_B` will be more normal as the "
+"sample size becomes progressively larger. So the difference between these means will also be more "
+"normal: :math:`\\overline{x}_B - \\overline{x}_A`. Now express this difference in the form of a "
+":math:`z`-deviate (:index:`standard form`):"
+msgstr ""
+"中心極限定理を使うと、A のサンプルと B のサンプルが正規分布に従わない場合でも、標本の大きさが大きくなるにつれて、標本平均 :math:`\\overline{x}_A` と "
+":math:`\\overline{x}_B` は正規分布に近づきます。したがって、これらの平均の差 :math:`\\overline{x}_B - \\overline{x}_A` "
+"も正規分布に近づきます。次に、この差を :math:`z` 偏差の形（\\ :index:`標準形 <standard form>`\\ ）で表します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We could ask, what is the probability of seeing a :math:`z` value from equation :eq:`zvalue-for-"
+"difference` of that magnitude?  Recall that this :math:`z`-value is the equivalent of "
+":math:`\\overline{x}_B - \\overline{x}_A`, expressed in deviation form, and we are interested if "
+"this difference is due to chance. So we should ask, what is the probability of getting a value of "
+":math:`z` **greater** than this, or **smaller** that this, depending on the case?"
+msgstr ""
+"式 :eq:`zvalue-for-difference` から、これほどの大きさの :math:`z` 値が得られる確率はいくらか、と問うことができます。この :math:`z` 値は、\\ "
+":math:`\\overline{x}_B - \\overline{x}_A` "
+"を偏差の形で表したものであること、そして、私たちの関心は、この差が偶然によるものかどうかにあることを思い出してください。したがって、問うべきなのは、これより\\ **大きい**\\ "
+"、あるいは場合によってはこれより\\ **小さい** :math:`z` の値が得られる確率はいくらか、ということです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The only question that remains is what is a suitable value for :math:`\\sigma`?  As we have seen "
+"before, when we have a large enough reference set, then we can use the value of :math:`\\sigma` "
+"from the historical data, called an *external estimate*. Or we can use an *internal estimate* of "
+"spread; both approaches are discussed below."
+msgstr ""
+"残る問題は、\\ :math:`\\sigma` にどのような値を使うのが適切か、ということだけです。前に見たように、十分に大きな参照集合がある場合は、過去のデータから得た "
+":math:`\\sigma` の値を使うことができます。これを\\ **外部推定値**\\ と呼びます。あるいは、ばらつきの\\ **内部推定値**\\ "
+"を使うこともできます。どちらの方法についても、以下で説明します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Now we know the approach required, using the above 6 steps, to determine if there was a "
+"significant difference. And we know the assumptions that are required: normally distributed and "
+"independent samples. But how can we be sure our data are independent?  This is the most critical "
+"aspect, so let's look at a few cases and discuss, then we will return to our example and calculate"
+" the :math:`z`-values with both an *external* and *internal* estimate of spread."
+msgstr ""
+"これで、上の 6 "
+"つの手順を使って有意差があったかどうかを判断する方法が分かりました。また、必要な仮定、すなわちサンプルが正規分布に従い、独立であることも分かりました。しかし、データが独立であることは、どうすれば確かめられるでしょうか。これは最も重要な点なので、いくつかの例を見て検討します。その後で元の例に戻り、ばらつきの\\"
+" **外部**\\ 推定値と\\ **内部**\\ 推定値の両方を使って :math:`z` 値を計算します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Discuss whether these experiments would lead to :index:`independent data <single: independence>` "
+"or not, and how we might improve the situation."
+msgstr "次の実験で\\ :index:`独立なデータ <single: independence>`\\ が得られるかどうか、また、状況をどのように改善できるかを検討してください。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing a new coating to repel moisture. The coating is applied to packaging sheets that "
+"are already hydrophobic, however this coating enhances the moisture barrier property of the sheet."
+" In the lab, we take a large packaging sheet and divide it into 16 blocks. We coat the sheet as "
+"shown in the figure and then use the :math:`n_A=8` and :math:`n_B=8` values of hydrophobicity to "
+"judge if coating B is better than coating A."
+msgstr ""
+"湿気をはじく新しいコーティングを試験しています。このコーティングは、もともと疎水性のある包装用シートに塗布しますが、シートの防湿性をさらに高めるものです。実験室で、大きな包装用シートを一枚取り、16"
+" 個の区画に分けます。図のようにシートをコーティングし、\\ :math:`n_A=8` 個と :math:`n_B=8` 個の疎水性の値を使って、コーティング B がコーティング A "
+"より優れているかどうかを判断します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A square sheet divided into a grid of four rows and four columns. The eight squares in the top two"
+" rows are labelled A, and the eight squares in the bottom two rows are labelled B."
+msgstr "四行四列の格子に分けた正方形のシート。上の二行の八つの正方形には A、下の二行の八つの正方形には B と記されている。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Some problems with this approach:"
+msgstr "この方法には、いくつかの問題があります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The packaging sheet to which the new coating is applied may not be uniform. The sheet is already "
+"hydrophobic, but the hydrophobicity is probably not evenly spread over the sheet, nor are any of "
+"the other physical properties of the sheet. When we measure the moisture repelling property with "
+"the different coatings applied, we will not have an accurate measure of whether coating A or B "
+"worked better. We must randomly assign blocks A and B on the packaging sheet."
+msgstr ""
+"新しいコーティングを塗布する包装用シートは、均一ではないかもしれません。シートにはもともと疎水性がありますが、その疎水性はおそらくシート全体に均等に分布しておらず、シートのほかの物理的性質も同様です。異なるコーティングを塗布して湿気をはじく性質を測定しても、コーティング"
+" A と B のどちらの効果が高かったかを正確に測ることはできません。包装用シートの区画に、A と B をランダムに割り付けなければなりません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Even so, this may still be inadequate, because what if the packaging sheet selected has overly "
+"high or low hydrophobicity (i.e. it is not representative of regular packaging sheets). What "
+"should be done is that random packaging sheets should be selected, and they should be selected "
+"across different lots from the sheet supplier (sheets within one lot are likely to be more similar"
+" than between lots). Then on each sheet we apply coatings A and B, in a random order on each "
+"sheet."
+msgstr ""
+"それでも、まだ不十分かもしれません。選んだ包装用シートの疎水性が高すぎたり低すぎたりする（つまり、通常の包装用シートを代表していない）可能性があるからです。そこで、包装用シートをランダムに選び、しかもシートの供給業者の異なるロットから選ぶべきです（同じロットのシートどうしは、異なるロットのシートよりも似ている可能性が高いため）。そのうえで、それぞれのシートにコーティング"
+" A と B の両方を、シートごとにランダムな順序で塗布します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is tempting to apply coating A and B to one half of the various sheets and measure the "
+"*difference* between the moisture repelling values from each half. It is tempting because this "
+"approach would cancel out any base variation between different sheets, as long as that variation "
+"is present across the entire sheet. Then we can go on to assess if this difference is significant."
+msgstr ""
+"何枚かのシートについて、コーティング A と B をそれぞれ半分ずつに塗布し、二つの半分の間で湿気をはじく性質の値の\\ **差**\\ "
+"を測定する、という方法をとりたくなります。この方法に魅力があるのは、シートごとの基本的なばらつきが、シート全体に一様に存在するかぎり、打ち消されるからです。その後、この差が有意かどうかを評価できます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"There is nothing wrong with this methodology, however, there is a different, specific test for "
+"paired data, covered in a :ref:`later section <univariate_paired_tests>`. If you use the above "
+"test, you violate the assumption in step 5, which requires that :math:`\\overline{x}_A` and "
+":math:`\\overline{x}_B` be independent. Values within group A and B are independent, but not their"
+" sample averages, because the two halves of a sheet share that sheet's properties."
+msgstr ""
+"この方法に問題はありませんが、対応のあるデータには、別の専用の検定があり、\\ :ref:`後の節 <univariate_paired_tests>`\\ で扱います。上の検定を使うと、\\ "
+":math:`\\overline{x}_A` と :math:`\\overline{x}_B` が独立であることを求める、手順 5 の仮定に反することになります。群 A と群 B "
+"の中の値はそれぞれ独立ですが、一枚のシートの二つの半分はそのシートの性質を共有しているので、標本平均は独立ではありません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing an alternative, cheaper raw material in our process, but want to be sure our "
+"product's final properties are unaffected. Our raw material dispensing system will need to be "
+"modified to dispense material B. This requires the production line to be shut down for 15 hours "
+"while the new dispenser, lent from the supplier, is installed. The new supplier has given us 8 "
+"representative batches of their new material to test, and each test will take 3 hours. We are "
+"inclined to run these 8 batches over the weekend: set up the dispenser on Friday night (15 hours),"
+" run the tests from Saturday noon to Sunday noon, then return the line back to normal for Monday's"
+" shift. How might we violate the assumptions required by the data analysis steps above when we "
+"compare 8 batches of material A (collected on Thursday and Friday) to the 8 batches from material "
+"B (from the weekend)?  What might we do to avoid these problems?"
+msgstr ""
+"プロセスで、より安価な代わりの原材料を試験していますが、製品の最終的な性質に影響がないことを確かめたいと考えています。材料 B "
+"を供給するには、原材料の供給システムを改造する必要があります。そのためには、供給業者から借りた新しい供給装置を設置する間、生産ラインを 15 "
+"時間停止しなければなりません。新しい供給業者は、試験のために、代表的な新材料を 8 バッチ分提供してくれました。一回の試験には 3 時間かかります。この 8 "
+"バッチの試験は週末に行おうと考えています。金曜日の夜に供給装置を設置し（15 時間）、土曜日の正午から日曜日の正午まで試験を行い、月曜日のシフトのためにラインを通常の状態に戻します。材料 A の "
+"8 バッチ（木曜日と金曜日に収集）を、材料 B の 8 "
+"バッチ（週末に収集）と比べるとき、上に示したデータ解析の手順に必要な仮定に、どのような点で反する可能性があるでしょうか。これらの問題を避けるには、どうすればよいでしょうか。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The 8 tests are run sequentially, so **any changes** in conditions between these 8 runs and the 8 "
+"runs from material A will be :index:`confounded <single: confounding>` (confused) in the results. "
+"List some actual scenarios how confounding between the weekday and weekend experiments occur:"
+msgstr ""
+"8 回の試験は続けて行うので、この 8 回の実験と材料 A の 8 回の実験の間に生じた条件の\\ **どのような変化**\\ も、結果の中で\\ :index:`交絡 <single: "
+"confounding>`\\ （混同）します。平日の実験と週末の実験の間で交絡が起こる実際の状況を、いくつか挙げてください。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"For example, the staff running the equipment on the weekend are likely not the same staff that run"
+" the equipment on weekdays."
+msgstr "たとえば、週末に装置を運転する担当者は、おそらく平日に装置を運転する担当者と同じではありません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The change in the dispenser may have inadvertently modified other parts of the process, and in "
+"fact the dispenser itself might be related to product quality."
+msgstr "供給装置の変更によって、意図せずプロセスのほかの部分が変わった可能性があります。また、供給装置そのものが、製品の品質に関係しているかもしれません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The samples from the tests will be collected and only analyzed in the lab on Monday, whereas the "
+"samples from material A are usually analyzed on the same day: that waiting period may degrade the "
+"sample."
+msgstr "試験で得た試料は、収集しておいて月曜日に初めて実験室で分析しますが、材料 A の試料は通常、その日のうちに分析します。この待ち時間の間に、試料が劣化するかもしれません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This confounding with all these other, potential factors means that we will not be able to "
+"determine whether material B caused a true difference, or whether it was due to the other "
+"conditions."
+msgstr "このように、考えられるほかのすべての因子と交絡しているため、材料 B が本当の差を生んだのか、それともほかの条件によるものだったのかを判断できません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is certainly expensive and impractical to randomize the runs in this case. "
+":index:`Randomization` would mean we randomly run the 16 tests, with the A and B chosen in random "
+"order, e.g. ``A B A B A A B B A A B B B A B A``. This particular randomization sequence would "
+"require changing the dispenser 10 times."
+msgstr ""
+"この場合、実験をランダム化するのは、確かに費用がかかり、現実的ではありません。\\ :index:`ランダム化 <Randomization>`\\ するとは、A と B "
+"をランダムな順序で選びながら、16 回の試験をランダムに行うことです。例：\\ ``A B A B A A B B A A B B B A B A``\\ 。このランダム化した順序では、供給装置を"
+" 10 回変更する必要があります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"One suboptimal sequence of running the system is ``A A A A B B B B A A A A B B B B``. This "
+"requires changing the dispenser 4 times (one extra change to get the system back to material A). "
+"We run each (``A A A A B B B B``) sequence on two different weekends, changing the operating staff"
+" between the two groups of 8 runs, making sure the sample analysis follows the usual protocols: so"
+"  we reduce the chance of confounding the results."
+msgstr ""
+"準最適な実験の順序の一つは ``A A A A B B B B A A A A B B B B`` です。この順序では、供給装置を 4 回変更する必要があります（システムを材料 A "
+"に戻すための追加の一回を含みます）。それぞれの順序（\\ ``A A A A B B B B``\\ ）を別々の週末に行い、8 "
+"回ずつの二つの群の間で操作の担当者を交代させ、試料の分析は必ず通常の手順に従って行います。こうすると、結果が交絡する可能性を減らすことができます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Randomization might be expensive and time-consuming in some studies, but it is the insurance we "
+"require to avoid being misled. These two examples demonstrate this principle: **block what you can"
+" and randomize what you cannot** (see :index:`blocking <single: blocking; in experimental "
+"design>`). We will review these concepts again in the :ref:`design and analysis of experiments "
+"section <SECTION-design-analysis-experiments>`. If the change being tested is expected to improve "
+"the process, then we must follow these precautions to avoid a process upgrade/modification  that "
+"does not lead to the expected improvement; or the converse - a missed opportunity of implementing "
+"a change for the better."
+msgstr ""
+"研究によっては、ランダム化に費用と時間がかかることがありますが、ランダム化は、誤った結論に導かれるのを避けるために必要な保険です。この二つの例は、次の原則を示しています。\\ "
+"**ブロック化できるものはブロック化し、できないものはランダム化する**\\ （\\ :index:`ブロック化 <single: blocking; in experimental "
+"design>`\\ を参照）。これらの概念は、\\ :ref:`実験の計画と解析の章 <SECTION-design-analysis-experiments>`\\ "
+"でもう一度取り上げます。試験している変更によってプロセスの改善が見込まれる場合は、これらの注意を守らなければなりません。そうすれば、プロセスを更新または改造したのに期待した改善が得られないことや、逆に、よい変更を実施する機会を逃すことを避けられます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "External and internal estimates of spread"
+msgstr "ばらつきの外部推定値と内部推定値"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to recap the progress so far, we are aiming to test if there is a *significant, long-term "
+"difference* between two systems: A and B. We showed the most reliable way to test this difference "
+"is to compare it with a body of historical data, with the comparison made in the same way as when "
+"the data from system A and B were acquired; this requires no additional assumptions, and even "
+"allows one to run experiments for system B in a **non-independent** way."
+msgstr ""
+"ここまでの内容をまとめます。目的は、二つのシステム A と B の間に\\ **有意な長期的な差**\\ "
+"があるかどうかを検定することです。この差を検定する最も信頼できる方法は、過去の大量のデータと比べることであり、その比較は、システム A と B "
+"のデータを得たときと同じ方法で行う、ということを示しました。この方法には追加の仮定が必要なく、システム B の実験を\\ **独立でない**\\ やり方で行うことさえできます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"But, because we do not always have a large and relevant body of data available, we can calculate "
+"the difference between A and B and test if this difference could have occurred by chance alone. "
+"For that we use equation :eq:`zvalue-for-difference`, but we need an estimate of the spread, "
+":math:`\\sigma`."
+msgstr ""
+"しかし、適切な大量のデータがいつもあるとは限らないので、A と B の差を計算し、この差が偶然だけによって生じた可能性があるかどうかを検定することもできます。そのためには式 "
+":eq:`zvalue-for-difference` を使いますが、ばらつきの推定値 :math:`\\sigma` が必要です。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**External estimate of spread**"
+msgstr "**ばらつきの外部推定値**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The question we turn to now is what value to use for :math:`\\sigma`  in equation :eq:`zvalue-for-"
+"difference`. We got to that equation by assuming we have no historical, external data. But what if"
+" we did have some external data?  We could at least estimate :math:`\\sigma` from that.  For "
+"example, the 300 historical batch yields has :math:`\\sigma = 6.61`."
+msgstr ""
+"次の問題は、式 :eq:`zvalue-for-difference` の :math:`\\sigma` "
+"にどのような値を使うかです。この式は、過去の外部のデータがないと仮定して導きました。しかし、外部のデータがいくらかあったとしたらどうでしょうか。少なくとも、そのデータから "
+":math:`\\sigma` を推定できます。たとえば、過去の 300 バッチの収率では :math:`\\sigma = 6.61` です。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-difference` by using the"
+" hypothesis that the value :math:`\\mu_B - \\mu_A = 0`. In other words we are making a statement, "
+"or a test of significance. Then we calculate this :math:`z`-value and its associated *cumulative "
+"probability*:"
+msgstr ""
+":math:`\\mu_B - \\mu_A = 0` という仮説を使って、\\ :eq:`zvalue-for-difference` の :math:`z` "
+"値が得られる確率を調べます。言い換えると、一つの主張を立てて、有意性の検定を行います。次に、この :math:`z` 値と、それに対応する\\ **累積確率**\\ を計算します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of seeing a :math:`z`-value from :math:`-\\infty` up to 1.03 is 84.8% (use "
+"``norm.cdf(1.03)`` from ``scipy.stats``). But we are interested in the probability of obtaining a "
+":math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a "
+"value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of "
+"obtaining a :math:`z`-value of 1.03 or larger?  It is (100-84.8)% = 15.2%, which means that a "
+"difference at least as large as system B's occurs in 15.2% of cases when system B has no effect."
+msgstr ""
+":math:`-\\infty` から 1.03 までの :math:`z` 値が得られる確率は 84.8% です（\\ ``scipy.stats`` の ``norm.cdf(1.03)`` "
+"を使います）。しかし、知りたいのは、これより\\ **大きい** :math:`z` 値が得られる確率です。なぜでしょうか。\\ :math:`z=0` は改善がないことを表し、\\ "
+":math:`z<0` の値は、システム B がシステム A より劣ることを意味するからです。では、1.03 以上の :math:`z` 値が得られる可能性はどれくらいでしょうか。それは "
+"(100-84.8)% = 15.2% です。つまり、システム B に効果がない場合でも、システム B で見られた差以上の差が 15.2% の割合で生じるということです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We interpret this number of \"15.2%\" in the summary section, but let's finally look at what "
+"happens if we have no historical data - then we generate an *internal* estimate of :math:`\\sigma`"
+" from the 20 experimental runs alone."
+msgstr ""
+"この「15.2%」という数値の解釈は、まとめのところで行います。その前に、過去のデータがない場合にどうなるかを見ておきましょう。その場合は、20 回の実験だけから :math:`\\sigma` "
+"の\\ **内部**\\ 推定値を求めます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**Internal estimate of spread**"
+msgstr "**ばらつきの内部推定値**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The sample variance from each system was :math:`s_A^2 = 6.81^2` and :math:`s_B^2 = 6.70^2`, and in"
+" this case it happened that :math:`n_A = n_B = 10`, although the sample sizes do not necessarily "
+"have to be the same."
+msgstr ""
+"それぞれのシステムの標本分散は :math:`s_A^2 = 6.81^2` と :math:`s_B^2 = 6.70^2` でした。この例ではたまたま :math:`n_A = n_B = "
+"10` でしたが、標本の大きさは必ずしも同じである必要はありません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are comparable (there is a :ref:`test for that below "
+"<univariate_pooled_variance>`), then we can calculate a :index:`pooled variance`, :math:`s_P^2`, "
+"which is a weighted average of the sampled variances:"
+msgstr ""
+"分散が同程度であれば（下に\\ :ref:`これを調べる検定 <univariate_pooled_variance>`\\ があります）、\\ :index:`プールした分散 <pooled "
+"variance>` :math:`s_P^2` を計算できます。これは、標本分散の重みつき平均です。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now using this value of :math:`s_P` instead of :math:`\\sigma` in :eq:`zvalue-for-difference`:"
+msgstr "次に、\\ :eq:`zvalue-for-difference` の :math:`\\sigma` の代わりに、この :math:`s_P` の値を使います。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using "
+"the :math:`t`-distribution with 18 degrees of freedom (use ``1 - t.cdf(z, df=18)`` with the "
+"unrounded :math:`z`, as the code below does). We use a :math:`t`-distribution because an estimate "
+"of the variance is used, :math:`s_p^2`, not a population variance, :math:`\\sigma^2`."
+msgstr ""
+"これより大きい :math:`z` 値が得られる確率は、自由度 18 の :math:`t` 分布を使って計算すると 16.4% になります（下のコードのように、丸めていない :math:`z` "
+"で ``1 - t.cdf(z, df=18)`` を使います）。\\ :math:`t` 分布を使うのは、母分散 :math:`\\sigma^2` ではなく、分散の推定値 "
+":math:`s_p^2` を使っているからです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"As an aside: we used a normal distribution for the external :math:`\\sigma` and a "
+":math:`t`-distribution for the internal :math:`s`. Both cases had a similar value for :math:`z` "
+"(compare :math:`z = 1.01` to :math:`z = 1.03`). Note however that the probabilities are higher in "
+"the :math:`t`-distribution's tails, which means that even though we have similar :math:`z`-values,"
+" the probability is greater: 16.4% against 15.2%. While this difference is not much from a "
+"practical point of view, it illustrates the difference between the :math:`t`-distribution and the "
+"normal distribution."
+msgstr ""
+"補足すると、外部の :math:`\\sigma` には正規分布を、内部の :math:`s` には :math:`t` 分布を使いました。どちらの場合も、\\ :math:`z` "
+"の値は似ています（\\ :math:`z = 1.01` と :math:`z = 1.03` を比べてください）。ただし、\\ :math:`t` "
+"分布の裾のほうが確率が高いことに注意してください。つまり、\\ :math:`z` 値が似ていても、確率は大きくなり、15.2% に対して 16.4% "
+"になります。実用上はこの違いは大きくありませんが、\\ :math:`t` 分布と正規分布の違いをよく表しています。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The results from this section were achieved by only using the 20 experimental runs, no external "
+"data. However, it made some strong assumptions:"
+msgstr "この節の結果は、20 回の実験だけを使い、外部のデータを使わずに得たものです。しかし、いくつかの強い仮定を置いています。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The variances of the two samples are comparable, and can :ref:`therefore be pooled "
+"<univariate_pooled_variance>` to provide an estimate of :math:`\\sigma`."
+msgstr ""
+"二つの標本の分散は同程度であり、\\ :ref:`したがってプールして <univariate_pooled_variance>`\\ 、\\ :math:`\\sigma` "
+"の推定値を求めることができる。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual assumption of independence within each sample is made (which we know not to be true for "
+"many practical engineering cases)."
+msgstr "それぞれの標本の中での独立性という、通常の仮定を置いている（工学の実際の多くの場面では、これが成り立たないことが分かっている）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The assumption of independence between the samples is also made (this is more likely to be true in"
+" this example, because the first runs to acquire data for A are not likely to affect the runs for "
+"system B)."
+msgstr "標本の間の独立性も仮定している（この例では、これが成り立つ可能性は比較的高い。先に行った A のデータを得るための実験が、システム B の実験に影響する可能性は低いからである）。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Each sample, A and B, is assumed to be normally distributed."
+msgstr "標本 A と B は、それぞれ正規分布に従うと仮定している。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are not comparable, do not pool them. Use the variance of each sample in the "
+"denominator, :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}`, and a :math:`t`-distribution with these "
+"degrees of freedom:"
+msgstr ""
+"分散が同程度でなければ、プールしないでください。分母にはそれぞれの標本の分散を使って :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}` とし、次の自由度をもつ "
+":math:`t` 分布を使います。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This is the :index:`Welch test <single: Welch test>`. For the two systems it gives the same result"
+" as the pooled test, because the samples have the same size and almost the same variance:"
+msgstr ""
+"これは :index:`Welch の検定 <single: Welch test>`\\ "
+"です。この二つのシステムでは、標本の大きさが同じで、分散もほとんど同じなので、プールした分散による検定と同じ結果になります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The Welch test does not need comparable variances, so you can also use it when you do not know "
+"whether they are, without testing that first."
+msgstr "Welch の検定では、分散が同程度である必要はありません。そのため、同程度かどうか分からない場合でも、先にそれを検定することなく使うことができます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Summary and comparison of methods"
+msgstr "方法のまとめと比較"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let's compare the 3 estimates. Recall our aim is to convince ourself/someone that system B will "
+"have better long-term performance than the current system A."
+msgstr "3 つの推定値を比べてみましょう。目的は、システム B の長期的な性能が現在のシステム A より優れていると、自分自身やほかの人を納得させることであったのを思い出してください。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If we play devil's advocate, our :index:`null hypothesis` is that system B has no effect. Then it "
+"is up to us to prove, convincingly, that the change from A to B has a systematic, permanent "
+"effect. Each calculated probability is the chance of seeing a difference at least as large as ours"
+" if system B really has no effect. A small value means the data are hard to explain without a real"
+" effect; it is not the probability that system B is no better."
+msgstr ""
+"あえて反対の立場に立つと、\\ :index:`帰無仮説 <null hypothesis>`\\ は、システム B には効果がないというものです。そうすると、A から B "
+"への変更に系統的で恒久的な効果があることを、説得力をもって示すのは私たちの役割になります。計算したそれぞれの確率は、システム B "
+"に本当に効果がない場合に、私たちが得た差以上の差が現れる確率です。この値が小さければ、本当の効果がないとするとデータを説明しにくいことを意味します。システム B がシステム A "
+"より優れていない確率ではありません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using only reference data: 11% (about 1 in 10)"
+msgstr "参照データだけを使う場合：11%（約 10 回に 1 回）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the 20 experimental runs, but an external estimate of :math:`\\sigma`: 15.2% (about 1 in 7)"
+msgstr "20 回の実験を使い、\\ :math:`\\sigma` には外部推定値を使う場合：15.2%（約 7 回に 1 回）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using the 20 experimental runs only, no external data: 16.4% (about 1 in 6)"
+msgstr "20 回の実験だけを使い、外部のデータを使わない場合：16.4%（約 6 回に 1 回）"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The reference data method shows that 11% of the comparisons within the historical data, where "
+"nothing was changed, gave a difference at least as large as the one from the trial with system B. "
+"A risk-averse company may want this number to be around 5%, or as low as 1% (1 in 100), before "
+"accepting that the new system performs better; the size of the improvement must then still be "
+"weighed against the cost."
+msgstr ""
+"参照データの方法によると、何も変更していない過去のデータの中での比較の 11% で、システム B "
+"の試行で得られた差以上の差が生じていました。リスクを避けたい会社であれば、新しいシステムの性能が優れていると認める前に、この数値が 5% 程度、あるいは 1%（100 回に 1 "
+"回）まで低いことを求めるかもしれません。その場合でも、改善の大きさとコストとを比べて検討する必要があります。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"When constructing the reference set, we have to be sure the reference data are appropriate. Were "
+"the reference data acquired under conditions that were similar to the time in which data from "
+"system B were acquired?  In this example, they were, but in practice, careful inspection of plant "
+"records must be made to verify this."
+msgstr ""
+"参照集合を作るときは、参照データが適切であることを確かめなければなりません。参照データは、システム B "
+"のデータを得たときと似た条件で得られたものでしょうか。この例ではそうでしたが、実際には、プラントの記録を注意深く調べて確認しなければなりません。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The other two methods mainly use the experimental data, and provide essentially the same answer "
+"*in this case study*, though that is not always the case. The main point here is that our "
+"experimental data are usually not independent. However, by careful planning, and expense, we can "
+"meet the requirement of independence by randomizing the order in which we acquire the data. "
+"Randomization is the insurance (cost) we pay so that we do not have to rely on a large body of "
+"prior reference data. But in some cases it is not possible to randomize, so blocking is required. "
+"More on blocking in the :ref:`design of experiments section <DOE_blocking_section>`."
+msgstr ""
+"ほかの二つの方法は、主に実験のデータを使い、\\ **この事例では**\\ "
+"本質的に同じ答えになりますが、いつもそうなるとは限りません。ここでの要点は、実験のデータは普通は独立ではないということです。しかし、注意深く計画し、費用をかければ、データを得る順序をランダム化することで、独立性の条件を満たすことができます。ランダム化は、過去の大量の参照データに頼らなくて済むように支払う保険（コスト）です。ただし、ランダム化できない場合もあり、そのときはブロック化が必要です。ブロック化については、\\"
+" :ref:`実験計画法の節 <DOE_blocking_section>`\\ でさらに説明します。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for no difference with a confidence interval"
+msgstr "信頼区間を使って、差がないかどうかを調べる"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A question such as \"does a cheaper material B work as well as material A?\" is two-sided: a "
+"change in either direction matters, and a two-sided :ref:`confidence interval "
+"<univariate_confidence_intervals>` for :math:`\\mu_B - \\mu_A` answers it. If the interval spans "
+"zero, the data show no evidence of a difference at that confidence level. The width of the "
+"interval shows how large a difference, in either direction, the data cannot rule out. To claim "
+"that B works as well as A, first state the largest difference that would not matter in practice; "
+"the claim is supported only if the whole interval lies inside that margin."
+msgstr ""
+"「より安価な材料 B は、材料 A と同じようにうまく機能するか」のような問いは、両側の問いです。どちらの方向への変化も重要であり、\\ :math:`\\mu_B - \\mu_A` "
+"の両側の\\ :ref:`信頼区間 <univariate_confidence_intervals>`\\ "
+"によって答えることができます。区間がゼロを含む場合、その信頼水準では、データは差があるという証拠を示していません。区間の幅は、どちらの方向についても、どれほど大きな差までデータから否定できないかを示します。B"
+" が A と同じようにうまく機能すると主張するには、まず、実用上問題にならない差の最大値を示します。この主張が裏づけられるのは、区間全体がその許容幅の内側にある場合だけです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval bounds the :math:`z`-value of :eq:`zvalue-for-difference` between the critical values"
+" :math:`-c_t` and :math:`+c_t`, with the :ref:`pooled variance <univariate_eqn_pooled_variance>`, "
+":math:`s_P^2`, in place of :math:`\\sigma^2`, and then rearranges for :math:`\\mu_B - \\mu_A`:"
+msgstr ""
+"この区間は、\\ :eq:`zvalue-for-difference` の :math:`z` 値を臨界値 :math:`-c_t` と :math:`+c_t` の間に制限し（\\ "
+":math:`\\sigma^2` の代わりに\\ :ref:`プールした分散 <univariate_eqn_pooled_variance>` :math:`s_P^2` を使います）、それを"
+" :math:`\\mu_B - \\mu_A` について整理したものです。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The critical value :math:`c_t` comes from the :math:`t`-distribution with :math:`n_A + n_B - 2` "
+"degrees of freedom. Because that distribution is symmetric, and the excluded area is split equally"
+" between its two tails (2.5% in each for a 95% interval), the interval is symmetric about "
+":math:`\\overline{x}_B - \\overline{x}_A`: it treats a decrease and an increase alike. With an "
+"external :math:`\\sigma` in place of :math:`s_P`, the critical value :math:`c_n` comes from the "
+"normal distribution instead."
+msgstr ""
+"臨界値 :math:`c_t` は、自由度 :math:`n_A + n_B - 2` の :math:`t` 分布から求めます。この分布は対称で、除かれる面積は二つの裾に等しく分けられる（95%"
+" の区間ではそれぞれ 2.5%）ので、区間は :math:`\\overline{x}_B - \\overline{x}_A` について対称です。つまり、減少と増加を同じように扱います。\\ "
+":math:`s_P` の代わりに外部の :math:`\\sigma` を使う場合は、代わりに正規分布から臨界値 :math:`c_n` を求めます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Suppose the question for the yield example were whether system B changes the yield in either "
+"direction. With the pooled variance and the 18 degrees of freedom of the internal estimate, the 20"
+" runs give the 95% interval :math:`-3.31 \\leq \\mu_B - \\mu_A \\leq 9.39`:"
+msgstr ""
+"収率の例での問いが、システム B によって収率がどちらかの方向に変わるかどうか、であったとします。プールした分散と、内部推定値の自由度 18 を使うと、20 回の実験から 95% の区間 "
+":math:`-3.31 \\leq \\mu_B - \\mu_A \\leq 9.39` が得られます。"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval spans zero, so the 20 runs show no evidence, at the 95% level, that system B changes "
+"the yield. The interval is also wide: these runs cannot rule out a long-term change in yield "
+"anywhere from a loss of 3.31 to a gain of 9.39 percentage points."
+msgstr ""
+"この区間はゼロを含むので、20 回の実験は、95% の水準では、システム B によって収率が変わるという証拠を示していません。また、この区間は広く、これらの実験からは、3.31 "
+"パーセントポイントの低下から 9.39 パーセントポイントの増加までの、どのような長期的な収率の変化も否定できません。"

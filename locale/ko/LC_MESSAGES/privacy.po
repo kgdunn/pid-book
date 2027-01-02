@@ -1,0 +1,121 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: privacy.rst
+msgid "Privacy"
+msgstr "개인정보 보호"
+
+#: privacy.rst
+msgid ""
+"This site collects the bare minimum needed to know which sections are read and which searches are "
+"useful — no more."
+msgstr "이 사이트는 어느 절이 읽히는지, 어떤 검색이 유용한지 아는 데 필요한 최소한의 정보만 수집하며, 그 이상은 수집하지 않습니다."
+
+#: privacy.rst
+msgid "What is collected"
+msgstr "수집하는 정보"
+
+#: privacy.rst
+msgid ""
+"**Aggregate pageviews** via `GoatCounter <https://www.goatcounter.com>`_, loaded as a small "
+"cookieless script on every HTML page. No cookies are set, no IP address is stored, no third-party "
+"trackers are loaded, and no cross-site identifiers exist."
+msgstr ""
+"**집계된 페이지 조회수**: `GoatCounter <https://www.goatcounter.com>`__\\ 를 사용하며, 쿠키를 사용하지 않는 작은 스크립트로 모든 "
+"HTML 페이지에서 불러옵니다. 쿠키를 설정하지 않고, IP 주소를 저장하지 않으며, 제3자의 추적기를 불러오지 않고, 여러 사이트에 걸쳐 사용하는 식별자도 없습니다."
+
+#: privacy.rst
+msgid ""
+"**In-book search queries** — what you type into the sidebar search box — are sent the same way. "
+"Queries are debounced, queries longer than 80 characters are dropped, and anything that looks like"
+" an email address is dropped client-side before sending."
+msgstr ""
+"**책 안에서의 검색어**: 사이드바의 검색 상자에 입력한 내용을 같은 방법으로 전송합니다. 검색어는 입력이 잠시 멈춘 뒤에만 전송하며, 80자가 넘는 검색어는 버립니다. "
+"이메일 주소처럼 보이는 것은 모두 전송하기 전에 독자의 브라우저에서 버립니다."
+
+#: privacy.rst
+msgid ""
+"**Server access logs**, processed locally with `GoAccess <https://goaccess.io>`_. IPs are "
+"anonymised in the published reports, and the per-page counts are daily unique-IP totals from which"
+" the IPs are discarded after aggregation. The raw logs themselves are rotated by the webserver and"
+" retained for up to 5 years, so that the readership history survives; they are never published, "
+"and nothing derived from them identifies a reader."
+msgstr ""
+"**서버 접속 로그**: `GoAccess <https://goaccess.io>`__\\ 를 사용하여 로컬에서 처리합니다. 공개하는 보고서에서는 IP를 익명으로 처리합니다. "
+"페이지별 수치는 하루 동안의 고유 IP 수의 합계이며, 집계한 뒤에는 IP를 폐기합니다. 원래의 로그 자체는 웹 서버가 주기적으로 새 파일로 바꾸며, 독자 통계의 이력이 남도록"
+" 최대 5년 동안 보관합니다. 로그는 절대로 공개하지 않으며, 로그에서 얻은 어떤 것도 독자를 식별하지 않습니다."
+
+#: privacy.rst
+msgid ""
+"The resulting aggregates (top pages, the 180-day per-page sparklines you see in the sidebar, "
+"search queries, and an overview report) are **public** at `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`_, in keeping with the open spirit of this CC BY-SA 4.0 book. The "
+"same numbers are also surfaced inside the book itself on the :ref:`stats` page, and as the 180-day"
+" reader count next to the sparkline in the sidebar of every page. Every figure covers complete "
+"days only, so the most recent day shown is yesterday."
+msgstr ""
+"이렇게 얻은 집계(가장 많이 읽힌 페이지, 사이드바에 보이는 180일 동안의 페이지별 스파크라인, 검색어, 개요 보고서)는 `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`__\\ 에 **공개**\\ 되어 있습니다. 이는 CC BY-SA 4.0으로 제공하는 이 책의 개방 정신에 따른 "
+"것입니다. 같은 수치는 이 책의 :ref:`stats` 페이지에도 나오고, 모든 페이지의 사이드바에 있는 스파크라인 옆에도 180일 동안의 독자 수로 표시됩니다. 모든 수치는 "
+"완료된 날만 집계하므로, 표시되는 가장 최근 날짜는 어제입니다."
+
+#: privacy.rst
+msgid "Kept in your browser"
+msgstr "브라우저에 보관하는 정보"
+
+#: privacy.rst
+msgid ""
+"One preference is stored in your browser's ``localStorage``, under the key ``pid:code-blocks:v1``."
+" It records whether you asked for the code blocks on a page to be shown or hidden, so that the "
+"choice carries to the next page you read. The value is the single word ``expanded`` or "
+"``collapsed``, it is never sent anywhere, and clearing your browser's site data removes it. "
+"Nothing else is stored on your device: no cookies, and no other keys."
+msgstr ""
+"설정 하나가 브라우저의 ``localStorage``\\ 에 ``pid:code-blocks:v1``\\ 이라는 키로 저장됩니다. 이 설정은 페이지의 코드 블록을 보이게 했는지"
+" 숨기게 했는지를 기록하여, 다음에 읽는 페이지에서도 그 선택이 유지되게 합니다. 값은 ``expanded``\\ (펼침) 또는 ``collapsed``\\ (접힘)라는 단어 "
+"하나이고, 어디로도 전송하지 않으며, 브라우저의 사이트 데이터를 지우면 삭제됩니다. 기기에는 그 밖의 어떤 것도 저장하지 않습니다. 쿠키도 없고 다른 키도 없습니다."
+
+#: privacy.rst
+msgid "Running the examples in your browser"
+msgstr "브라우저에서 예제 실행하기"
+
+#: privacy.rst
+msgid ""
+"Some pages have a **Run in browser** button under their Python examples. Nothing is loaded until "
+"you click it. The first click downloads Python and the packages the example imports, compiled for "
+"the browser by `Pyodide <https://pyodide.org>`_, from the public CDN ``cdn.jsdelivr.net``; a plot "
+"also loads Plotly from there. Your browser then asks that CDN, and ``pypi.org`` for a few "
+"packages, for those files, and ``openmv.net`` for any data set the example reads, so those "
+"services see the request as they would for any file they serve. The code runs inside your browser "
+"tab: no code, data or output is sent anywhere, and the downloaded files stay only in your "
+"browser's ordinary cache."
+msgstr ""
+"일부 페이지에는 Python 예제 아래에 **브라우저에서 실행** 버튼이 있습니다. 이 버튼을 클릭하기 전에는 아무것도 불러오지 않습니다. 처음 클릭하면 Python과 예제에서"
+" 가져오는 패키지를 공개 CDN인 ``cdn.jsdelivr.net``\\ 에서 내려받습니다. 이들은 `Pyodide <https://pyodide.org>`__\\ 가 "
+"브라우저용으로 컴파일한 것입니다. 그림이 있으면 Plotly도 같은 곳에서 불러옵니다. 그러면 브라우저는 이 파일들을 그 CDN에 요청하고, 몇몇 패키지는 "
+"``pypi.org``\\ 에, 예제에서 읽는 데이터 집합은 ``openmv.net``\\ 에 요청합니다. 따라서 이 서비스들은 자신이 제공하는 다른 모든 파일의 경우와 "
+"마찬가지로 그 요청을 보게 됩니다. 코드는 브라우저 탭 안에서 실행됩니다. 코드, 데이터, 출력은 어디로도 전송하지 않으며, 내려받은 파일은 브라우저의 일반 캐시에만 남습니다."
+
+#: privacy.rst
+msgid "Opt out"
+msgstr "수집 거부"
+
+#: privacy.rst
+msgid ""
+"The pixel honours your browser's *Do Not Track* setting: enable DNT and no event of any kind is "
+"sent. Self-hosted copies of this book do not phone home — the script short-circuits on "
+"``localhost``, ``127.0.0.1``, and ``file://`` URLs."
+msgstr ""
+"이 추적 픽셀은 브라우저의 *Do Not Track*\\ (추적 안 함) 설정을 따릅니다. DNT를 켜면 어떤 종류의 이벤트도 전송하지 않습니다. 다른 사람이 직접 호스팅하는 "
+"이 책의 사본은 이 사이트로 정보를 보내지 않습니다. ``localhost``, ``127.0.0.1``, ``file://`` URL에서는 스크립트가 바로 종료되기 "
+"때문입니다."
+
+#: privacy.rst
+msgid "Questions or concerns: please open an issue at https://github.com/kgdunn/pid-book/issues."
+msgstr "질문이나 우려 사항이 있으면 https://github.com/kgdunn/pid-book/issues 에 이슈를 등록해 주십시오."

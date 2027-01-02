@@ -1,0 +1,321 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Tables as a form of data visualization"
+msgstr "Les tableaux comme forme de visualisation des données"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A data table, or a spreadsheet, is an efficient format for comparative data analysis on "
+"categorical objects. Usually, the items being compared are placed in a column, while the "
+"categorical objects are in the rows.  The quantitative value is then placed at the intersection of"
+" the row and column, called the *cell*. The following examples demonstrate data tables."
+msgstr ""
+"Un tableau de données, ou une feuille de calcul, est un format efficace pour l'analyse comparative"
+" de données portant sur des objets catégoriels. En général, les éléments comparés sont placés dans"
+" une colonne, et les objets catégoriels dans les lignes. La valeur quantitative est alors placée à"
+" l'intersection de la ligne et de la colonne, appelée *cellule*. Les exemples suivants présentent "
+"des tableaux de données."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"This table compares monthly payments for buying or leasing various cars (categories). The first "
+"two columns are being compared; the other columns contain additional, secondary information."
+msgstr ""
+"Ce tableau compare les mensualités pour l'achat ou la location de différentes voitures "
+"(catégories). Ce sont les deux premières colonnes que l'on compare ; les autres colonnes "
+"contiennent des informations supplémentaires, secondaires."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A table that compares five cars, one in each row: Ford Fusion, Honda Civic, Mazda 3, Toyota Yaris "
+"and VW Golf. The first two columns of numbers are the monthly payment on a bank loan (552, 538, "
+"506, 435 and 596) and the monthly lease payment (395, 424, 478, 490 and 550). A heavy vertical "
+"line separates them from three more columns: the minimum downpayment for a lease (0, 0, 1,000, "
+"1,000 and 2,500), the total interest paid over 48 months (2,529, 2,466, 2,318, 1,992 and 2,730) "
+"and the monthly insurance payment (180, 236, 251, 198 and 244)."
+msgstr ""
+"Un tableau qui compare cinq voitures, une par ligne : Ford Fusion, Honda Civic, Mazda 3, Toyota "
+"Yaris et VW Golf. Les deux premières colonnes de nombres sont la mensualité d'un prêt bancaire "
+"(552, 538, 506, 435 et 596) et la mensualité de la location (395, 424, 478, 490 et 550). Un trait "
+"vertical épais les sépare de trois autres colonnes : l'apport initial minimal pour une location "
+"(0, 0, 1 000, 1 000 et 2 500), le total des intérêts payés sur 48 mois (2 529, 2 466, 2 318, 1 992"
+" et 2 730) et la mensualité de l'assurance (180, 236, 251, 198 et 244)."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"The next table compares defect types (number of defects) for different product grades "
+"(categories)."
+msgstr ""
+"Le tableau suivant compare les types de défauts (nombre de défauts) pour différents grades de "
+"produit (catégories)."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A table of the number of defects for ten product grades, one grade in each row. The columns are "
+"the total defects and the five defect types, A to E. The rows are sorted by the total, from 131 "
+"defects for grade A4636 (37 of type A, 21 of B, 28 of C, none of D and 45 of E) to 39 defects for "
+"grade A2610. The last row gives the totals: 728 defects, of which 151 are of type A, 171 of type "
+"B, 162 of type C, 7 of type D and 237 of type E. A cell with no defects is left empty."
+msgstr ""
+"Un tableau du nombre de défauts pour dix grades de produit, un grade par ligne. Les colonnes sont "
+"le total des défauts et les cinq types de défauts, de A à E. Les lignes sont triées selon le "
+"total, de 131 défauts pour le grade A4636 (37 de type A, 21 de type B, 28 de type C, aucun de type"
+" D et 45 de type E) à 39 défauts pour le grade A2610. La dernière ligne donne les totaux : 728 "
+"défauts, dont 151 de type A, 171 de type B, 162 de type C, 7 de type D et 237 de type E. Une "
+"cellule sans défaut est laissée vide."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "This particular table raises more questions:"
+msgstr "Ce tableau soulève d'autres questions :"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Which defects cost us the most money?"
+msgstr "Quels défauts nous coûtent le plus cher ?"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Which defects occur most frequently?  The table does not contain any information about production "
+"rate. For example, if there were 1850 lots of grade A4636 (first row) produced, then defect A "
+"occurs at a rate of 37/1850 = 1/50. And if 250 lots of grade A2610 (last row) were produced, then,"
+" again, defect A occurs at a rate of 1/50. Redrawing the table on a production-rate basis would be"
+" useful if we are making changes to the process and want to target the most problematic defect."
+msgstr ""
+"Quels défauts se produisent le plus souvent ? Le tableau ne contient aucune information sur le "
+"taux de production. Par exemple, si 1850 lots du grade A4636 (première ligne) ont été produits, le"
+" défaut A se produit à un taux de 37/1850 = 1/50. Et si 250 lots du grade A2610 (dernière ligne) "
+"ont été produits, le défaut A se produit là encore à un taux de 1/50. Refaire le tableau en tenant"
+" compte du taux de production serait utile si nous apportons des changements au procédé et voulons"
+" nous attaquer au défaut le plus problématique."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"If we are comparing a type of defect over different grades, then we are now comparing down the "
+"table, instead of across the table. In this case, the fraction of defects for each grade would be "
+"a more useful quantity to display."
+msgstr ""
+"Si nous comparons un type de défaut entre différents grades, nous comparons le long des colonnes "
+"du tableau, et non le long des lignes. Dans ce cas, la fraction de défauts pour chaque grade "
+"serait une grandeur plus utile à afficher."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"If we are comparing defects within a grade, then we are comparing across the table. Here again, "
+"the fraction of each defect type, weighted according to the cost of that defect, would be more "
+"appropriate."
+msgstr ""
+"Si nous comparons les défauts au sein d'un même grade, nous comparons le long des lignes du "
+"tableau. Là encore, la fraction de chaque type de défaut, pondérée par le coût de ce défaut, "
+"serait plus appropriée."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Three common pitfalls to avoid:"
+msgstr "Trois erreurs courantes à éviter :"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "*Avoid using* :index:`pie charts <pair: pie chart; visualization>` *when tables will do.*"
+msgstr ""
+"*Évitez d'utiliser des* :index:`diagrammes circulaires <pair: pie chart; visualization>` "
+"*lorsqu'un tableau suffit.*"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Pie charts are tempting when we want to graphically break down a quantity into components. I have "
+"used them erroneously myself. We won't go into details here, but I strongly suggest you read the "
+"convincing evidence of :index:`Stephen Few <single: Few, Stephen>` in: `\"Save the pies for "
+"dessert\" <https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The key problem is that the "
+"human eye decodes angles less accurately than it judges positions on a common scale: see :ref:`the"
+" ranking of these judgements <visualization_ranking_of_judgements>`. The :ref:`self-test in the "
+"exercises <visualization_perception_self_test>` lets you try these judgements yourself."
+msgstr ""
+"Les diagrammes circulaires sont tentants lorsque nous voulons décomposer graphiquement une "
+"grandeur en ses composantes. Je les ai moi-même utilisés à tort. Nous n'entrerons pas ici dans les"
+" détails, mais je vous recommande vivement de lire les preuves convaincantes de :index:`Stephen "
+"Few <single: Few, Stephen>` dans : `\"Save the pies for dessert\" "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__. Le problème principal est que l'œil "
+"humain interprète les angles avec moins d'exactitude que les positions sur une échelle commune : "
+"voir :ref:`le classement de ces jugements <visualization_ranking_of_judgements>`. L':ref:`autotest"
+" des exercices <visualization_perception_self_test>` vous permet d'essayer vous-même ces "
+"jugements."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*"
+msgstr ""
+"*Évitez un ordre arbitraire dans la première colonne ; classez les lignes selon un critère "
+"d'intérêt.*"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Listing the car types alphabetically is trivial, and time order is only meaningful when the rows "
+"are events. Instead, list the rows by another criterion of interest: perhaps minimum down payment "
+"required, typical lease duration, or total amount of interest paid on the loan. That way you get "
+"some extra context from the table for free."
+msgstr ""
+"Énumérer les types de voitures par ordre alphabétique est trivial, et l'ordre chronologique n'a de"
+" sens que lorsque les lignes sont des événements. Classez plutôt les lignes selon un autre critère"
+" d'intérêt : par exemple l'apport initial minimal exigé, la durée habituelle de la location ou le "
+"total des intérêts payés sur le prêt. Le tableau apporte ainsi un peu plus de contexte sans effort"
+" supplémentaire."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "*Avoid using excessive grid lines.*"
+msgstr "*Évitez d'utiliser trop de lignes de quadrillage.*"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Tabular data should avoid vertical grid lines, except when the columns are so close that mistakes "
+"will be made. The human eye will use the visual white space between the numbers to create its own "
+"columns."
+msgstr ""
+"Les données en tableau ne devraient pas comporter de lignes de quadrillage verticales, sauf si les"
+" colonnes sont si proches que l'on ferait des erreurs. L'œil humain se sert de l'espace blanc "
+"entre les nombres pour créer ses propres colonnes."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"The table of defects for ten product grades, shown twice, side by side. The left version separates"
+" the rows with faint horizontal lines and has no vertical lines between the columns of the defect "
+"types. The right version has a line around every cell and a heavy frame around the whole table."
+msgstr ""
+"Le tableau des défauts pour dix grades de produit, présenté deux fois, côte à côte. La version de "
+"gauche sépare les lignes par de fins traits horizontaux et n'a pas de traits verticaux entre les "
+"colonnes des types de défauts. La version de droite a un trait autour de chaque cellule et un "
+"cadre épais autour du tableau entier."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"To wrap up this section is a demonstration of tabular data in a different format, based on an idea"
+" of `Tufte (2001) <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-"
+"information>`_ in *The Visual Display of Quantitative Information*, p. 158. Here we compare the "
+"corrosion resistance and roughness of a steel surface for two different types of coatings, A and "
+"B."
+msgstr ""
+"Pour conclure cette section, voici des données de tableau présentées dans un format différent, "
+"d'après une idée de `Tufte (2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`__ dans *The Visual Display of Quantitative Information*, p. 158. Nous "
+"comparons ici la résistance à la corrosion et la rugosité d'une surface d'acier pour deux types de"
+" revêtements différents, A et B."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "A layout that you expect to see in a standard engineering report:"
+msgstr "Une présentation telle qu'on l'attend dans un rapport d'ingénierie classique :"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Product"
+msgstr "Produit"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Corrosion   resistance"
+msgstr "Résistance à   la corrosion"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Surface    roughness"
+msgstr "Rugosité de    la surface"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Coating A"
+msgstr "Revêtement A"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Coating B"
+msgstr "Revêtement B"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.30"
+msgstr "0,30"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.22"
+msgstr "0,22"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.45"
+msgstr "0,45"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.39"
+msgstr "0,39"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.24"
+msgstr "0,24"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.40"
+msgstr "0,40"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.44"
+msgstr "0,44"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.56"
+msgstr "0,56"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.36"
+msgstr "0,36"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.76"
+msgstr "0,76"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "0.51"
+msgstr "0,51"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"And the layout advocated by Tufte, called a :index:`slopegraph <pair: slopegraph; visualization>` "
+"or :index:`slope chart <pair: slope chart; visualization>`:"
+msgstr ""
+"Et la présentation préconisée par Tufte, appelée :index:`graphique de pentes <pair: slopegraph; "
+"visualization>` (*slopegraph*) ou :index:`diagramme de pentes <pair: slope chart; visualization>` "
+"(*slope chart*) :"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Two slopegraphs side by side, one titled Corrosion Resistance and one titled Surface roughness. In"
+" each, the names of the six products are written in a column for coating A on the left and again "
+"in a column for coating B on the right, at heights given by their values, and a straight line "
+"joins the two positions of each product. The lines are coloured by the first letter of the product"
+" name: K, P or S. For corrosion resistance the values run from 0.76 for S567 down to 0.22 for P271"
+" with coating A, and from 0.51 for S567 down to 0.22 for K135 with coating B; the lines for S567 "
+"and S561 fall the most. For surface roughness the line for K136 falls from 86, the highest value "
+"with coating A, to 31, the lowest with coating B, and the line for P271 rises from 24 to 73. Some "
+"product names overlap where two values are close."
+msgstr ""
+"Deux graphiques de pentes côte à côte, l'un intitulé Corrosion Resistance (résistance à la "
+"corrosion) et l'autre Surface roughness (rugosité de la surface). Dans chacun, les noms des six "
+"produits sont écrits dans une colonne pour le revêtement A, à gauche, et de nouveau dans une "
+"colonne pour le revêtement B, à droite, à des hauteurs données par leurs valeurs, et une ligne "
+"droite relie les deux positions de chaque produit. Les lignes sont colorées selon la première "
+"lettre du nom du produit : K, P ou S. Pour la résistance à la corrosion, les valeurs vont de 0,76 "
+"pour S567 à 0,22 pour P271 avec le revêtement A, et de 0,51 pour S567 à 0,22 pour K135 avec le "
+"revêtement B ; les lignes de S567 et de S561 sont celles qui descendent le plus. Pour la rugosité "
+"de la surface, la ligne de K136 descend de 86, la valeur la plus élevée avec le revêtement A, à "
+"31, la plus faible avec le revêtement B, et la ligne de P271 monte de 24 à 73. Certains noms de "
+"produits se chevauchent là où deux valeurs sont proches."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A slopegraph suits paired values: two numbers for each item, here one for each coating. Note how "
+"the slopes carry the information about the effect of changing the coating type. The rearranged row"
+" ordering shows these changes as well. This idea is effective for two treatments but could be "
+"extended to three or four treatments by adding extra \"columns\". Only the extremes are numbered, "
+"but every point could be numbered if the values are also required by the readers."
+msgstr ""
+"Un graphique de pentes convient aux valeurs appariées : deux nombres pour chaque élément, ici un "
+"pour chaque revêtement. Remarquez comment les pentes portent l'information sur l'effet du "
+"changement de type de revêtement. Le nouvel ordre des lignes montre aussi ces changements. Cette "
+"idée est efficace pour deux traitements, mais on pourrait l'étendre à trois ou quatre traitements "
+"en ajoutant des \"colonnes\". Seuls les extrêmes sont chiffrés, mais on pourrait chiffrer chaque "
+"point si les lecteurs ont aussi besoin des valeurs."

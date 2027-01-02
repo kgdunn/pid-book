@@ -1,0 +1,165 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Summary of steps to build and investigate a linear model"
+msgstr "線形モデルを作って調べる手順のまとめ"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the data to assess model structure and degree of correlation between the |x| and |y| "
+"variable."
+msgstr "データをプロットして、モデルの構造と、変数 |x| と変数 |y| の相関の程度を評価します。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"The code for these steps uses the distillation data from the :ref:`single-x section "
+"<LS_single_x_sklearn_distillation>`: ``InvTemp3`` as |x| and ``VapourPressure`` as |y|, on the "
+"first 150 rows (``build``)."
+msgstr ""
+"以下の手順のコードでは、\\ :ref:`変数 x が一つの場合の節 <LS_single_x_sklearn_distillation>`\\ の蒸留データを使います。\\ |x| は "
+"``InvTemp3``\\ 、\\ |y| は ``VapourPressure`` で、最初の 150 行（\\ ``build``\\ ）を使います。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Fit the model and examine the printed output."
+msgstr "モデルを当てはめ、表示された出力を調べます。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Investigate the model's standard error, how does it compare to the range of the |y| variable?"
+msgstr "モデルの標準誤差を調べます。変数 |y| の範囲と比べて、どの程度の大きさでしょうか。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Calculate confidence intervals for the model parameters and interpret them."
+msgstr "モデルのパラメーターの信頼区間を計算し、解釈します。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Visualize the model's predictions in the context of the model building data."
+msgstr "モデルの予測値を、モデル構築データと一緒に可視化します。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot a normal probability plot, or a q-q plot, of the residuals. Are they normally distributed?  "
+"If not, investigate if a transformation of the |y| variable might improve them. But also see the "
+"additional plots on checking for non-linearity and consider adding extra explanatory variables."
+msgstr ""
+"残差の正規確率プロット、または q-q プロットを描きます。残差は正規分布に従っているでしょうか。従っていない場合は、変数 |y| "
+"を変換すると残差が改善するかどうかを調べます。ただし、非線形性を確かめるためのほかのプロットも見て、説明変数を追加することも検討してください。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the |x|-values. We expect to see no particular structure. If you see "
+"trends in the data, it indicates that a transformation of the |x| variable might be appropriate, "
+"or that there are unmodelled phenomena in the |y| variable - we might need an additional |x| "
+"variable."
+msgstr ""
+"残差を |x| の値に対してプロットします。特別な構造は見られないはずです。データに傾向が見られる場合は、変数 |x| の変換が適切かもしれないこと、または変数 |y| "
+"にモデル化されていない現象があることを示しています。後者の場合は、変数 |x| をもう一つ加える必要があるかもしれません。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If"
+" there are patterns in the plot, assess whether the residuals are autocorrelated (use the "
+"``autocorrelation`` function in ``process_improve.univariate`` on ``model.residuals_``). If so, "
+"you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your "
+"model."
+msgstr ""
+"残差を時間（順序）の順にプロットします。データに特別な傾向は見られないはずです。プロットにパターンがある場合は、残差に自己相関があるかどうかを評価します（\\ "
+"``process_improve.univariate`` の ``autocorrelation`` 関数を ``model.residuals_`` "
+"に使います）。自己相関があれば、データを間引くか、時系列分析のための専用の道具を使ってモデルを当てはめる必要があるかもしれません。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the fitted-values. By definition of the least-squares model, the "
+"covariance between the residuals and the fitted values is zero. You can verify that "
+":math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0`. A fan-shape to the residuals indicates the "
+"residual variance is not constant over the range of data: if the fan shape is pronounced, use "
+"weighted least squares or a transformation of the |y| variable to counteract that (see the section"
+" on :ref:`non-constant error variance <LS-non-constant-error-variance>`). It is better to use "
+":ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since "
+"the actual residuals can show non-constant variance even though the errors have constant variance."
+msgstr ""
+"残差を当てはめ値に対してプロットします。最小二乗モデルの定義から、残差と当てはめ値の共分散はゼロです。\\ :math:`e^T\\hat{y} = "
+"\\sum_i^n{e_i\\hat{y}_i} = 0` "
+"となることを確かめることができます。残差が扇形になっている場合は、データの範囲で残差の分散が一定でないことを示しています。扇形がはっきりしているときは、重み付き最小二乗法か、変数 |y| "
+"の変換を使って対処します（\\ :ref:`誤差分散が一定でない場合 <LS-non-constant-error-variance>`\\ の節を参照）。元の残差よりも、\\ "
+":ref:`スチューデント化残差 <LS-studentized-residuals>`\\ "
+"を使うほうがよいでしょう。誤差の分散が一定であっても、元の残差では分散が一定でないように見えることがあるからです。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the predictions of |y| against the actual values of |y|. We expect the data to fall around a "
+"45 degree line."
+msgstr "|y| の予測値を |y| の実際の値に対してプロットします。データは 45 度の直線の周りに並ぶはずです。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "A worked example of the workflow in Python"
+msgstr "Python による一連の手順の実例"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"A data analysis project usually follows six steps: define the objective, get the data, explore, "
+"clean, calculate and communicate. The steps above, which are specific to least squares, belong to "
+"the calculation step. We illustrate the six steps, up to the point where a model is fitted, on the"
+" `blender efficiency <https://openmv.net/info/blender-efficiency>`_ data set, which records the "
+"result of designed experiments where four factors were varied to study blending efficiency: "
+"``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, and ``BlendingTime``."
+msgstr ""
+"データ分析のプロジェクトは、普通、六つの段階に沿って進みます。目的を定める、データを入手する、探索する、クリーニングする、計算する、伝える、の六つです。上の手順は最小二乗法に特有のもので、計算の段階に含まれます。ここでは、この六つの段階を、モデルを当てはめる手前まで、\\"
+" `ブレンダーの効率 <https://openmv.net/info/blender-efficiency>`__\\ "
+"のデータセットを使って示します。このデータセットは、混合の効率を調べるために四つの因子を変えた、計画された実験の結果を記録したものです。因子は ``ParticleSize``\\ "
+"（粒子径）、\\ ``MixerDiameter``\\ （撹拌機の直径）、\\ ``MixerRotation``\\ （撹拌機の回転速度）、\\ ``BlendingTime``\\ "
+"（混合時間）です。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "The six-step workflow on these data:"
+msgstr "このデータについての六つの段階は、次のとおりです。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Define the objective**: understand which factors drive ``BlendingEfficiency``."
+msgstr "**目的を定める**\\ ：どの因子が ``BlendingEfficiency``\\ （混合の効率）を左右するかを理解する。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Get the data**:"
+msgstr "**データを入手する**\\ ："
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Explore**: look at a few rows, the column types, and a numeric summary."
+msgstr "**探索する**\\ ：いくつかの行、列の型、数値の要約を見る。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Clean**: in this case the data are pre-cleaned, so we move on."
+msgstr "**クリーニングする**\\ ：この例のデータはあらかじめクリーニングされているので、次に進む。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Calculate**: a correlation matrix and scatter-plot matrix highlight which factors are most "
+"related to the outcome variable."
+msgstr "**計算する**\\ ：相関行列と散布図行列を見ると、どの因子が応答変数と最も強く関係しているかが分かる。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Filtering and grouping are part of the daily work of anyone working with data, and Pandas makes "
+"both very compact:"
+msgstr "絞り込みとグループ化は、データを扱う人なら誰でも日常的に行う作業です。Pandas を使うと、どちらもとても簡潔に書けます。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Communicate**: create a separate plot per particle size, so each subgroup can be inspected on "
+"its own axes:"
+msgstr "**伝える**\\ ：粒子径ごとに別々のプロットを作り、それぞれのグループを個別の軸で調べられるようにする。"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Once the patterns are clear, you can fit a least squares model using :ref:`process_improve "
+"<LS_single_x_sklearn_distillation>` or :ref:`statsmodels <LS-class-example>` and continue with the"
+" residual diagnostics outlined in the steps above."
+msgstr ""
+"パターンがはっきりしたら、\\ :ref:`process_improve <LS_single_x_sklearn_distillation>` または :ref:`statsmodels "
+"<LS-class-example>` を使って最小二乗モデルを当てはめ、上の手順で示した残差の診断に進むことができます。"

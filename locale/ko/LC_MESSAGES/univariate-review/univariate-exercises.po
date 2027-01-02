@@ -1,0 +1,3421 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Exercises"
+msgstr "연습 문제"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Question"
+msgstr "문제"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall that :math:`\\mu = \\mathcal{E}(x) = \\dfrac{1}{N_\\text{pop}}\\sum{x}` and "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\dfrac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`."
+msgstr ""
+":math:`\\mu = \\mathcal{E}(x) = \\dfrac{1}{N_\\text{pop}}\\sum{x}`\\ 이고 "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\dfrac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`\\ 임을 떠올리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected value thrown of a fair 6-sided die? (Note: plural of die is dice)"
+msgstr "공정한 6면 주사위를 던져 나오는 값의 기댓값은 얼마입니까? (참고: 영어로 주사위 한 개는 *die*, 여러 개는 *dice*\\ 입니다.)"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected variance of a fair 6-sided die?"
+msgstr "공정한 6면 주사위의 분산의 기댓값은 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Solution"
+msgstr "풀이"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Often the mean and standard deviation of a uniform distribution are not actual values from the "
+"distribution, however the definitions for them hold:"
+msgstr "균등분포의 평균과 표준편차는 그 분포에서 실제로 나오는 값이 아닌 경우가 많습니다. 그러나 그 정의는 그대로 성립합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "If you're feeling adventurous, you can simulate random dice rolls and verify your answers:"
+msgstr "더 해 보고 싶으면 주사위를 무작위로 던지는 것을 시뮬레이션하여 답을 확인해 볼 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Characterizing a distribution: Compute the mean, median, standard deviation and MAD for the sodium"
+" content of the various soy sauces in a report that compared brands, as described in the article "
+"from the `Globe and Mail <https://www.theglobeandmail.com/incoming/salt-variation-between-brands-"
+"raises-call-for-cuts/article4287171/>`_ on 24 September 2009. Plot a box plot of the data and "
+"report the interquartile range (IQR). Comment on the 3 measures of spread you have calculated: "
+"standard deviation, MAD, and interquartile range."
+msgstr ""
+"분포의 특성 파악: `Globe and Mail <https://www.theglobeandmail.com/incoming/salt-variation-between-"
+"brands-raises-call-for-cuts/article4287171/>`__\\ 의 2009년 9월 24일 자 기사는 여러 상표를 비교한 보고서를 소개합니다. 이 "
+"보고서에 나온 여러 간장의 나트륨 함량에 대해 평균, 중앙값, 표준편차, 중앙값 절대편차(MAD, *median absolute deviation*)를 계산하십시오. 데이터의 "
+"상자 그림을 그리고 사분위범위(IQR)를 보고하십시오. 계산한 퍼짐의 척도 3가지, 즉 표준편차, MAD, 사분위범위에 대해 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The raw data are given below in units of milligrams of sodium per 15 mL serving::"
+msgstr "원자료는 다음과 같으며, 단위는 제공량 15 mL당 나트륨의 밀리그램입니다::"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A box plot of the sodium content, in mg per 15 mL serving. The median is at 890, the box runs from"
+" 700 to 940, and the whiskers reach 460 and 1100."
+msgstr "나트륨 함량을 제공량 15 mL당 mg 단위로 나타낸 상자 그림. 중앙값은 890이고, 상자는 700에서 940까지이며, 수염은 460과 1100까지 이어집니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The values are sodium contents (the script calls the variable ``salt``). Note that the units of "
+"spread are the same as the variable being quantified. The IQR is 240 mg sodium/15 mL serving. The "
+"standard deviation (202 mg sodium/15 mL serving), and MAD (193 mg sodium/15 mL serving), are 2 "
+"other ways to quantify the spread of the data.  Note that the IQR, for normally distributed data, "
+"will only be consistent if you divide the result by 1.349. The ``scale=\"normal\"`` option of "
+"``scipy.stats.iqr`` does this division. Note from the code how the IQR is a *distance* between two"
+" points."
+msgstr ""
+"이 값들은 나트륨 함량입니다(코드에서는 변수의 이름이 ``salt``\\ 입니다). 퍼짐의 단위는 측정하는 변수의 단위와 같다는 점에 유의하십시오. IQR은 제공량 15 mL당"
+" 나트륨 240 mg입니다. 표준편차(제공량 15 mL당 나트륨 202 mg)와 MAD(제공량 15 mL당 나트륨 193 mg)는 데이터의 퍼짐을 정량화하는 다른 2가지 "
+"방법입니다. 정규분포를 따르는 데이터에서는 IQR을 1.349로 나누어야만 표준편차와 일치한다는 점에 유의하십시오. ``scipy.stats.iqr``\\ 의 "
+"``scale=\"normal\"`` 옵션을 사용하면 이 나눗셈이 이루어집니다. 코드에서 IQR이 두 점 사이의 **거리**\\ 라는 점에 주목하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this example the three comparable numbers (178, 193 and 202) are mostly in agreement, because "
+"there are no major outliers. The MAD and IQR are two robust methods of quantifying spread, while "
+"the standard deviation is extremely sensitive to outliers - due to the squaring of residuals about"
+" the mean.  You can verify this by replacing one of the values and recalculating the numbers."
+msgstr ""
+"이 예에서는 비교할 수 있는 세 숫자(178, 193, 202)가 대체로 일치합니다. 크게 벗어난 이상치가 없기 때문입니다. MAD와 IQR은 퍼짐을 정량화하는 강건한 "
+"방법입니다. 반면 표준편차는 평균에 대한 잔차를 제곱하므로 이상치에 매우 민감합니다. 값 하나를 다른 값으로 바꾸고 이 숫자들을 다시 계산하면 이를 확인할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Give a reason why Statistics Canada reports the median income when reporting income by geographic "
+"area. Where would you expect the mean to lie, relative to the median?  Use Statistics Canada's "
+"`Table 11-10-0009-01 <https://doi.org/10.25318/1110000901-eng>`_ to look up the median total "
+"income of all families in Hamilton. How does it compare to Toronto?  And all of Canada?"
+msgstr ""
+"캐나다 통계청(Statistics Canada)이 지역별 소득을 보고할 때 소득의 중앙값을 보고하는 이유를 하나 제시하십시오. 평균은 중앙값에 비해 어디에 있을 것으로 "
+"예상합니까? 캐나다 통계청의 `Table 11-10-0009-01 <https://doi.org/10.25318/1110000901-eng>`__\\ 을 사용하여 "
+"해밀턴(Hamilton)에 사는 모든 가족의 총소득의 중앙값을 찾으십시오. 토론토와 비교하면 어떻습니까? 캐나다 전체와 비교하면 어떻습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We described how easily the :ref:`mean is influenced by unusual data points <univariate-median>`. "
+"Take any group of people anywhere in the world, and there will always be a few who earn lots of "
+"money (not everyone can be the CEO, especially of a bank!). Also, since no one earns negative "
+"income, the distribution piles up at the left, with fewer people on the right. This implies that "
+"the mean will lie above the median, since 50% of the histogram area must lie below the median, by "
+"definition. Low income earners are also less likely to file tax returns, so they are "
+"underrepresented in the data."
+msgstr ""
+":ref:`평균이 특이한 데이터 점의 영향을 얼마나 쉽게 받는지 <univariate-median>` 앞에서 설명했습니다. 세계 어느 곳에서 어떤 집단을 살펴보더라도 돈을 매우"
+" 많이 버는 사람이 몇 명은 있습니다(모든 사람이 최고경영자가 될 수는 없으며, 은행의 최고경영자는 더욱 그렇습니다!). 또한 소득이 음수인 사람은 없으므로, 분포는 왼쪽에 "
+"몰려 있고 오른쪽에는 사람이 더 적습니다. 정의에 따라 히스토그램 면적의 50%는 중앙값보다 아래에 있어야 하므로, 이는 평균이 중앙값보다 위에 있을 것임을 뜻합니다. 또한 "
+"소득이 낮은 사람은 소득세 신고를 할 가능성이 더 낮으므로, 데이터에서 실제보다 적게 나타납니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Even though the median is a more fair way of reporting income, and :index:`robust <single: "
+"robustness; example>` to unusual earners (many low income earners, very few super-rich), I would "
+"prefer if Statistics Canada released a histogram - that would tell a lot more - even just the MAD,"
+" or IQR would be informative. It was surprising that Hamilton showed higher median earnings per "
+"family than Toronto. In 2023 the median total income of all families was $115,460 in Hamilton, "
+"$102,570 in Toronto and $105,370 in all of Canada, and Hamilton's median was the highest of the "
+"three in every year from 2000 to 2023. A higher median says only that the middle family in "
+"Hamilton earned more: a larger fraction of the families in Toronto earn below Hamilton's median. "
+"Without the histograms it is hard to say more."
+msgstr ""
+"중앙값은 소득을 보고하는 더 공정한 방법이고, 특이하게 많이 버는 사람의 영향에 :index:`강건 <single: robustness; example>`\\ 합니다(소득이 "
+"낮은 사람은 많고 엄청난 부자는 매우 적습니다). 그렇지만 저는 캐나다 통계청이 히스토그램을 공개하면 더 좋겠다고 생각합니다. 그러면 훨씬 많은 것을 알 수 있을 것입니다. "
+"MAD나 IQR만 공개해도 유익할 것입니다. 가족당 소득의 중앙값이 토론토보다 해밀턴에서 더 높다는 것은 뜻밖이었습니다. 2023년에 모든 가족의 총소득의 중앙값은 해밀턴에서 "
+"115,460달러, 토론토에서 102,570달러, 캐나다 전체에서 105,370달러였으며, 2000년부터 2023년까지 매년 해밀턴의 중앙값이 셋 가운데 가장 높았습니다. "
+"중앙값이 더 높다는 것은 소득 순서로 한가운데에 있는 해밀턴의 가족이 더 많이 벌었다는 뜻일 뿐입니다. 즉 토론토에서는 더 큰 비율의 가족이 해밀턴의 중앙값보다 적게 법니다. "
+"히스토그램이 없으면 그 이상을 말하기는 어렵습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Statistics Canada does not count a single person as a family: a census family is a couple, with or"
+" without children, or a lone parent with children. The same table reports everyone else "
+"separately, as persons not in census families, and their median total income was also higher in "
+"Hamilton than in Toronto ($38,750 against $33,440 in 2023). The median total income *per person* "
+"with income, also in the table, puts the three areas in the same order."
+msgstr ""
+"캐나다 통계청은 한 사람만 있는 경우를 가족으로 세지 않습니다. 센서스 가족(*census family*)이란 자녀가 있거나 없는 부부, 또는 자녀가 있는 한부모를 말합니다. "
+"같은 표는 그 밖의 모든 사람을 센서스 가족에 속하지 않는 사람으로 따로 보고하며, 이들의 총소득의 중앙값도 토론토보다 해밀턴에서 더 높았습니다(2023년에 33,440달러에 "
+"비해 38,750달러). 이 표에는 소득이 있는 사람 **한 명당** 총소득의 중앙값도 나와 있으며, 세 지역의 순서는 이때에도 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use the data set on `raw materials <https://openmv.net/info/raw-material-properties>`_."
+msgstr "`원료 <https://openmv.net/info/raw-material-properties>`__ 데이터 집합을 사용하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "How many variables in the data set?"
+msgstr "데이터 집합에 변수가 몇 개 있습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "How many observations?"
+msgstr "관측값은 몇 개입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data are properties of a powder. Plot each variable, one at a time, and locate any outliers."
+msgstr "이 데이터는 분말의 물성입니다. 각 변수를 하나씩 그림으로 그리고 이상치를 찾으십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data set has 36 observations (rows) of 6 variables: three particle sizes and three particle "
+"densities. The seventh column is the label of the sample. One value is missing in each size column"
+" and 10 values are missing in each density column."
+msgstr ""
+"이 데이터 집합에는 변수 6개에 대한 관측값(행) 36개가 있습니다. 변수는 입자 크기 세 개와 입자 밀도 세 개입니다. 일곱 번째 열은 표본의 이름입니다. 크기의 각 열에는 "
+"결측값이 하나씩 있고, 밀도의 각 열에는 결측값이 10개씩 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"See the code below that generates the plots.  Outliers were identified by visual inspection of "
+"these plots. Recall an outlier is an unusual/interesting point, and a function of the surrounding "
+"data. You can use a box plot to locate *preliminary* outliers, but recognize that you are leaving "
+"the computer to determine what is unusual. Automated outlier detection systems work moderately "
+"well, but there is no substitute (yet!) for visual inspection of the data."
+msgstr ""
+"그림을 만드는 코드는 아래를 참조하십시오. 이상치는 이 그림들을 눈으로 살펴보고 찾았습니다. 이상치는 특이하거나 흥미로운 점이며, 주위의 데이터에 따라 결정된다는 점을 "
+"떠올리십시오. 상자 그림을 사용하여 이상치의 **예비** 후보를 찾을 수 있지만, 이는 무엇이 특이한지를 컴퓨터가 판단하도록 맡기는 것임을 알아야 합니다. 자동 이상치 탐지 "
+"시스템은 어느 정도 잘 작동하지만, 데이터를 눈으로 살펴보는 것을 (아직은!) 대신할 수 없습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The same few samples are unusual in more than one variable. The code lists the samples beyond the "
+"1.5 IQR fences of a box plot: ``X54272`` in ``size1``, ``size3`` and ``density3``, ``X12558`` in "
+"``size3`` and ``density2``, and ``X24055`` in ``size3``."
+msgstr ""
+"같은 몇 개의 표본이 둘 이상의 변수에서 특이합니다. 코드는 상자 그림에서 IQR의 1.5배인 울타리를 벗어난 표본의 목록을 출력합니다. ``X54272``\\ 는 "
+"``size1``, ``size3``, ``density3``\\ 에서, ``X12558``\\ 은 ``size3``\\ 과 ``density2``\\ 에서, "
+"``X24055``\\ 는 ``size3``\\ 에서 벗어납니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 1 against the index of the sample, from 1 to 36. Most values "
+"lie between 0.50 and 0.78. Two points are marked and labelled with their sample names: X15468 at "
+"0.84 and X54272 at 0.96."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 1의 입자 크기를 나타낸 그림. 대부분의 값은 0.50과 0.78 사이에 있습니다. 두 점은 표시되어 있고 표본 이름이 붙어 있습니다:"
+" 0.84에 있는 X15468과 0.96에 있는 X54272."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 2 against the index of the sample, from 1 to 36. Most values "
+"lie between 2.05 and 2.66. Four points are marked and labelled with their sample names: X12558 at "
+"2.69, X24055 at 2.81, X15468 at 2.85 and X54272 at 2.96."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 2의 입자 크기를 나타낸 그림. 대부분의 값은 2.05와 2.66 사이에 있습니다. 네 점은 표시되어 있고 표본 이름이 붙어 있습니다:"
+" 2.69에 있는 X12558, 2.81에 있는 X24055, 2.85에 있는 X15468, 2.96에 있는 X54272."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle size at level 3 against the index of the sample, from 1 to 36. Most values "
+"lie between 4.2 and 5.6. Five points are marked and labelled with their sample names: X61888 at "
+"5.8, X40503 at 6.0, X24055 and X12558 near 6.4, and X54272 at 7.4."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 3의 입자 크기를 나타낸 그림. 대부분의 값은 4.2와 5.6 사이에 있습니다. 다섯 점은 표시되어 있고 표본 이름이 붙어 있습니다: "
+"5.8에 있는 X61888, 6.0에 있는 X40503, 6.4 근처에 있는 X24055와 X12558, 7.4에 있는 X54272."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 1 against the index of the sample, from 1 to 36. Most "
+"values lie between 34.2 and 38.8. Four points are marked and labelled with their sample names: "
+"X72736 at 39.6, X56952 at 40.1, X24905 at 41.3 and X12558 at 41.8."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 1의 입자 밀도를 나타낸 그림. 대부분의 값은 34.2와 38.8 사이에 있습니다. 네 점은 표시되어 있고 표본 이름이 붙어 있습니다:"
+" 39.6에 있는 X72736, 40.1에 있는 X56952, 41.3에 있는 X24905, 41.8에 있는 X12558."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 2 against the index of the sample, from 1 to 36. Most "
+"values lie between 10.5 and 14.9. Four points are marked and labelled with their sample names: "
+"X72736 at 15.5, X56952 at 15.7, X24905 at 16.7 and X12558 at 17.2."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 2의 입자 밀도를 나타낸 그림. 대부분의 값은 10.5와 14.9 사이에 있습니다. 네 점은 표시되어 있고 표본 이름이 붙어 있습니다:"
+" 15.5에 있는 X72736, 15.7에 있는 X56952, 16.7에 있는 X24905, 17.2에 있는 X12558."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the particle density at level 3 against the index of the sample, from 1 to 36. Most "
+"values lie between 3.86 and 4.02. Two points are marked and labelled with their sample names: "
+"X53925 at 3.78 and X54272 at 4.20."
+msgstr ""
+"1에서 36까지의 표본 색인에 대해 수준 3의 입자 밀도를 나타낸 그림. 대부분의 값은 3.86과 4.02 사이에 있습니다. 두 점은 표시되어 있고 표본 이름이 붙어 있습니다:"
+" 3.78에 있는 X53925와 4.20에 있는 X54272."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Write a few notes on the purpose of feedback control, and its effect on variability of process "
+"quality."
+msgstr "되먹임 제어의 목적과, 되먹임 제어가 공정 품질의 변동에 미치는 영향을 간단히 정리하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Purpose is to keep the process close to a desired set point (or mean)."
+msgstr "목적은 공정을 원하는 설정값(또는 평균) 가까이에 유지하는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Sometimes used to maintain the process variability within a desired tolerance limit (or standard "
+"deviation)."
+msgstr "공정의 변동을 원하는 허용 한계(또는 표준편차) 안에 유지하는 데 사용하기도 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Lowers the variability of the process outputs (i.e., narrow the distribution) by actually "
+"introducing *greater* variability into the process, to counteract external variation in the "
+"process inputs. For example, variation from the raw materials, or ambient conditions, such as "
+"seasonal temperature are process inputs."
+msgstr ""
+"공정 입력의 외부 변동을 상쇄하기 위해 실제로는 공정에 **더 큰** 변동을 줌으로써, 공정 출력의 변동을 줄입니다(즉 분포를 좁힙니다). 예를 들어 원료의 변동이나 계절에 "
+"따른 기온과 같은 주위 조건은 공정 입력입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because feedback control narrows the distribution of the output, the set point can be moved closer"
+" to a constraint or specification limit without a higher chance of exceeding it. (In the next "
+"section on process monitoring we will learn how to track and quantify this)."
+msgstr ""
+"되먹임 제어는 출력의 분포를 좁히므로, 제약이나 규격한계를 넘을 가능성을 높이지 않고도 설정값을 그 한계에 더 가깝게 옮길 수 있습니다. (공정 모니터링을 다루는 다음 장에서 "
+"이를 추적하고 정량화하는 방법을 배웁니다.)"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use the section on `Historical data <https://climate.weather.gc.ca/index_e.html>`_ from the "
+"website of Environment and Climate Change Canada and use the ``Customized Search`` option to "
+"obtain data for the ``HAMILTON A`` station from 2000 to 2008. Use the settings as ``Year=2000``, "
+"and ``Data interval=Monthly`` and request the data for 2000, then click ``Next year`` to go to "
+"2001 and so on."
+msgstr ""
+"캐나다 환경기후변화부(Environment and Climate Change Canada) 웹사이트의 `과거 데이터 "
+"<https://climate.weather.gc.ca/index_e.html>`__ 부분에서 ``Customized Search`` 옵션을 사용하여 ``HAMILTON A``"
+" 관측소의 2000년부터 2008년까지의 데이터를 구하십시오. 설정은 ``Year=2000``\\ 과 ``Data interval=Monthly``\\ 로 하여 2000년의 "
+"데이터를 요청한 다음, ``Next year``\\ 를 눌러 2001년으로 넘어가며, 이후도 마찬가지입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For each year from 2000 to 2008, get the total snowfall and the average of the ``Mean temp`` over "
+"the whole year (the sums and averages are reported at the bottom of the table)."
+msgstr ""
+"2000년부터 2008년까지 각 해에 대해 총강설량과, 한 해 전체의 ``Mean temp``\\ (평균 기온)의 평균을 구하십시오(합계와 평균은 표의 맨 아래에 나와 "
+"있습니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Plot these 2 variables against time"
+msgstr "이 2개의 변수를 시간에 대해 그리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now retrieve the long-term averages for these data `from a different section of their website "
+"<https://climate.weather.gc.ca/climate_normals/index_e.html>`_ (use the same location, ``HAMILTON "
+"A``, and select the 1971 to 2000 normals). Superimpose the long-term average as a horizontal line "
+"on your previous plot."
+msgstr ""
+"이제 `같은 웹사이트의 다른 부분 <https://climate.weather.gc.ca/climate_normals/index_e.html>`__\\ 에서 이 데이터의 장기 "
+"평균을 구하십시오(같은 장소인 ``HAMILTON A``\\ 를 사용하고 1971년부터 2000년까지의 평년값을 선택하십시오). 앞의 그림에 장기 평균을 가로선으로 겹쳐 "
+"그리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"**Note**: the purpose of this exercise is more for you to become comfortable with web-based data "
+"retrieval, which is common in most companies."
+msgstr "**참고**: 이 연습 문제의 목적은 대부분의 회사에서 흔히 하는, 웹에서 데이터를 가져오는 작업에 익숙해지는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Note**: please use any other city for this question if you prefer."
+msgstr "**참고**: 원한다면 이 문제에 다른 도시를 사용해도 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"These are the data, and the code to plot the results. In most of these nine years the temperature "
+"was higher than the average for the prior 3 decades, 1971 to 2000. The snowfall scatters about its"
+" long-term average, with no visible trend."
+msgstr ""
+"다음은 데이터와 그 결과를 그리는 코드입니다. 이 아홉 해의 대부분에서 기온은 그 이전 3개 연대, 즉 1971년부터 2000년까지의 평균보다 높았습니다. 강설량은 장기 평균 "
+"주위에 흩어져 있으며 눈에 보이는 추세가 없습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the snowfall, in cm, in each year from 2000 to 2008, with a horizontal line "
+"at 162 cm, the total annual snowfall averaged over 1971 to 2000. The snowfall varies between 57 "
+"cm, in 2006, and 243 cm, in 2008. It is above the line in six of the nine years and below it in "
+"three."
+msgstr ""
+"2000년부터 2008년까지 각 해의 강설량을 cm 단위로 나타낸 시계열 그림. 1971년부터 2000년까지의 연간 총강설량의 평균인 162 cm에 가로선이 있습니다. 강설량은"
+" 2006년의 57 cm와 2008년의 243 cm 사이에서 변합니다. 아홉 해 가운데 여섯 해에는 선보다 위에 있고 세 해에는 아래에 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the average annual temperature, in degrees Celsius, in each year from 2000 "
+"to 2008, with a horizontal line at 7.6, the average over 1971 to 2000. The temperature is above "
+"the line in seven of the nine years, and highest, at 9.1, in 2006. It is on the line in 2000 and "
+"below it, at 7.3, in 2003."
+msgstr ""
+"2000년부터 2008년까지 각 해의 연평균 기온을 섭씨로 나타낸 시계열 그림. 1971년부터 2000년까지의 평균인 7.6에 가로선이 있습니다. 기온은 아홉 해 가운데 일곱 "
+"해에 선보다 위에 있으며, 2006년에 9.1로 가장 높습니다. 2000년에는 선 위에 놓여 있고, 2003년에는 7.3으로 선보다 아래에 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Does the number of visits in the `website traffic <https://openmv.net/info/website-traffic>`_ data"
+" set follow a normal distribution?  If so, what are the parameters for the distribution?  What is "
+"the probability that a day has between 10 and 30 visits to the website?"
+msgstr ""
+"`웹사이트 방문 <https://openmv.net/info/website-traffic>`__ 데이터 집합의 방문 수는 정규분포를 따릅니까? 그렇다면 그 분포의 모수는 "
+"무엇입니까? 하루의 웹사이트 방문 수가 10회와 30회 사이일 확률은 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The above source code was used to generate these plots to answer the question. The data do appear "
+"to follow a normal distribution. This means we can calculate the mean and standard deviation from "
+"the data."
+msgstr ""
+"위의 소스 코드를 사용하여 이 문제에 답하기 위한 그림들을 그렸습니다. 데이터는 정규분포를 따르는 것으로 보입니다. 따라서 데이터에서 평균과 표준편차를 계산할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Mean number of visits = 22 visits"
+msgstr "방문 수의 평균 = 22회"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Standard deviation of the number of visits = 8.3 visits"
+msgstr "방문 수의 표준편차 = 8.3회"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Probability that there are between 10 and 30 visits to the site on a given day: 75.3%. The number "
+"of visits is a whole number, and this calculation treats it as a continuous variable."
+msgstr "주어진 날의 방문 수가 10회와 30회 사이일 확률: 75.3%. 방문 수는 정수이지만, 이 계산에서는 연속형 변수로 다룹니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The mean and standard deviation are estimates, which adds uncertainty to this probability. With "
+"this many observations (214) the added uncertainty is negligible."
+msgstr "평균과 표준편차는 추정치이므로, 이 확률에는 불확실성이 더해집니다. 관측값이 이만큼 많으면(214개) 더해지는 불확실성은 무시할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The ammonia concentration in your wastewater treatment plant is measured every 6 hours. The data "
+"for one year are available from the `dataset website <https://openmv.net/info/ammonia>`_."
+msgstr ""
+"여러분의 폐수 처리장에서는 암모니아 농도를 6시간마다 측정합니다. 한 해 동안의 데이터는 `데이터 집합 웹사이트 "
+"<https://openmv.net/info/ammonia>`__\\ 에서 구할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use a visualization plot to hypothesize from which distribution the data might come. Which "
+"distribution do you think is most likely? Once you've decided on a distribution, use a qq-plot to "
+"test your decision."
+msgstr ""
+"시각화 그림을 사용하여 데이터가 어느 분포에서 나왔을지 가설을 세우십시오. 어느 분포일 가능성이 가장 높다고 생각합니까? 분포를 정한 다음에는 q-q 그림을 사용하여 그 판단을"
+" 검토하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Estimate location and spread statistics assuming the data are from a normal distribution. You can "
+"investigate using the ``scipy.stats.norm.fit`` function."
+msgstr "데이터가 정규분포에서 나왔다고 가정하고 위치와 퍼짐의 통계량을 추정하십시오. ``scipy.stats.norm.fit`` 함수를 사용하여 조사할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What if you were told the measured values are not independent. How does it affect your answer?"
+msgstr "측정값들이 서로 독립이 아니라는 말을 들었다면 어떻게 됩니까? 이는 답에 어떤 영향을 줍니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the probability of having an ammonia concentration greater than 40 mg/L when:"
+msgstr "암모니아 농도가 40 mg/L보다 높을 확률은 다음의 각 경우에 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "you may use only the data (do not use *any* estimated statistics)"
+msgstr "데이터만 사용할 수 있는 경우(추정한 통계량은 **하나도** 사용하지 않음)"
+
+#: univariate-review/univariate-exercises.rst
+msgid "you use the estimated statistics for the distribution?"
+msgstr "분포에 대해 추정한 통계량을 사용하는 경우"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"**Note**: Answer this entire question using computer software to calculate values from the normal "
+"distribution. But also make sure you can answer the last part of the question by hand, (when given"
+" the mean and variance), and using a table of normal distributions."
+msgstr ""
+"**참고**: 이 문제는 모두 컴퓨터 소프트웨어로 정규분포의 값을 계산하여 답하십시오. 그러나 (평균과 분산이 주어졌을 때) 정규분포표를 사용하여 이 문제의 마지막 부분에 "
+"손으로도 답할 수 있어야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When plotting a histogram, it seems that an appropriate distribution might be the normal "
+"distribution. A qq-plot shows it is mostly normal, apart from the right hand side tail (upper "
+"tail), where the points fall below the line: the largest values are smaller than would be found on"
+" the normal distribution."
+msgstr ""
+"히스토그램을 그려 보면 정규분포가 적절한 분포일 수 있을 것 같습니다. q-q 그림을 보면 오른쪽 꼬리(위쪽 꼬리)를 제외하고는 대체로 정규분포를 따릅니다. 오른쪽 꼬리에서는 "
+"점들이 직선보다 아래에 있습니다. 즉 가장 큰 값들이 정규분포에서 나올 값보다 작습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the data are normal, we can calculate the distribution's parameters as "
+":math:`\\overline{x} = \\hat{\\mu} = 36.1` and :math:`s= \\hat{\\sigma} = 8.52`."
+msgstr ""
+"데이터가 정규분포를 따른다고 가정하면, 분포의 모수를 :math:`\\overline{x} = \\hat{\\mu} = 36.1`\\ 과 :math:`s= "
+"\\hat{\\sigma} = 8.52`\\ 로 계산할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The estimates of the distribution's parameters (the mean and standard deviation), and the "
+"probability in part 4, do not need independence. One way to see this: if I randomly reorder the "
+"data, I will still get the same value for the mean and standard deviation. The uncertainty of "
+"those estimates does need independence: a confidence interval for the mean would be too narrow for"
+" these autocorrelated data."
+msgstr ""
+"분포의 모수(평균과 표준편차)의 추정치와 4번의 확률에는 독립성이 필요하지 않습니다. 이를 이해하는 한 가지 방법은 데이터의 순서를 무작위로 바꾸어 보는 것입니다. 그래도 "
+"평균과 표준편차는 같은 값이 됩니다. 그러나 이 추정치들의 불확실성에는 독립성이 필요합니다. 자기상관이 있는 이 데이터에서는 평균의 신뢰구간이 너무 좁게 나올 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The probability of having an ammonia concentration greater than 40 mg/L:"
+msgstr "암모니아 농도가 40 mg/L보다 높을 확률:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When counting the fraction of the samples greater than 40 mg/L (i.e. we only use the data "
+"themselves): **34.4%** (see code)"
+msgstr "40 mg/L보다 높은 표본의 비율을 세는 경우(즉 데이터 자체만 사용하는 경우): **34.4%**\\ (코드 참조)"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When using the estimated values of the mean and standard deviation from the normal distribution, "
+"we can calculate a :math:`z`-value, then find the area under the normal distribution corresponding"
+" to this :math:`z`: **32.3%** (see code)"
+msgstr ""
+"정규분포의 평균과 표준편차의 추정치를 사용하는 경우에는 :math:`z`-값을 계산한 다음, 이 :math:`z`\\ 에 해당하는 정규분포 아래의 면적을 찾을 수 있습니다: "
+"**32.3%**\\ (코드 참조)"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Note*: The mean and variance used to calculate :math:`z` are estimates, which adds uncertainty to"
+" this probability. With 1440 values that added uncertainty is negligible: the code shows that the "
+":math:`t`-distribution with :math:`n-1 = 1439` degrees of freedom gives the same answer."
+msgstr ""
+"**참고**: :math:`z`\\ 를 계산하는 데 사용한 평균과 분산은 추정치이므로, 이 확률에는 불확실성이 더해집니다. 값이 1440개이면 더해지는 불확실성은 무시할 수 "
+"있습니다. 코드를 보면 자유도가 :math:`n-1 = 1439`\\ 인 :math:`t`-분포에서도 같은 답이 나옵니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We take a large bale of polymer composite from our production line and using good sampling "
+"techniques, we take 9 samples from the bale and measure the viscosity in the lab for each sample. "
+"These samples are independent estimates of the population (bale) viscosity. We will believe these "
+"samples follow a normal distribution (we could confirm this in practice by running tests and "
+"verifying that samples from any bale are normally distributed). Here are 9 sampled values: ``23, "
+"19, 17, 18, 24, 26, 21, 14, 18``. Calculate, or answer:"
+msgstr ""
+"생산 라인에서 고분자 복합재의 큰 꾸러미(*bale*) 하나를 가져와, 올바른 시료 채취 방법을 사용하여 꾸러미에서 시료 9개를 채취하고 실험실에서 각 시료의 점도를 "
+"측정합니다. 이 시료들은 모집단(꾸러미)의 점도에 대한 서로 독립인 추정치입니다. 이 시료들이 정규분포를 따른다고 생각합니다(실제로는 시험을 하여 어느 꾸러미에서 채취한 시료든"
+" 정규분포를 따른다는 것을 확인할 수 있습니다). 표본으로 얻은 값 9개는 다음과 같습니다: ``23, 19, 17, 18, 24, 26, 21, 14, 18``. 다음을 "
+"계산하거나 답하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The sample average"
+msgstr "표본 평균"
+
+#: univariate-review/univariate-exercises.rst
+msgid "An estimate of the standard deviation"
+msgstr "표준편차의 추정치"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the distribution of the sample average, :math:`\\overline{x}`? What are the parameters of "
+"that distribution?"
+msgstr "표본 평균 :math:`\\overline{x}`\\ 의 분포는 무엇입니까? 그 분포의 모수는 무엇입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: I use a group of samples and calculate the mean, :math:`\\overline{x}`, "
+"then I take another group of samples and calculate another :math:`\\overline{x}`, and so on. Those"
+" values of :math:`\\overline{x}` are not going to be the same, but they should be similar. In "
+"other words, the :math:`\\overline{x}` also has a distribution. So this question asks what that "
+"distribution is, and what its parameters are."
+msgstr ""
+"**추가 정보**: 시료 한 그룹을 사용하여 평균 :math:`\\overline{x}`\\ 를 계산하고, 다른 시료 그룹을 취하여 또 다른 "
+":math:`\\overline{x}`\\ 를 계산하는 일을 되풀이한다고 합시다. 그 :math:`\\overline{x}` 값들은 서로 같지 않겠지만 비슷할 것입니다. 다시 "
+"말해 :math:`\\overline{x}`\\ 도 분포를 가집니다. 그러므로 이 문제는 그 분포가 무엇이고 그 모수가 무엇인지 묻는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Construct an interval, symbolically, from a procedure that contains the population mean of the "
+"viscosity in 95% of repeated samples."
+msgstr "표본을 되풀이하여 추출할 때 95%의 표본에서 점도의 모집단 평균을 포함하게 되는 절차를 사용하여, 구간을 기호로 나타내십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: To answer this part, you should move everything to :math:`z`-coordinates"
+" first. Then you need to find the points :math:`-c` and :math:`+c` in the following diagram that "
+"mark the boundary for a 95% of the total area under the distribution. This region gives the "
+"interval for the population mean of the viscosity, :math:`\\mu`. Write your answer in form: "
+":math:`\\text{LB} < \\mu < \\text{UB}`."
+msgstr ""
+"**추가 정보**: 이 부분에 답하려면 먼저 모든 것을 :math:`z`-좌표로 옮겨야 합니다. 그런 다음 아래 그림에서 분포 아래 전체 면적의 95%가 되는 경계를 표시하는 "
+"점 :math:`-c`\\ 와 :math:`+c`\\ 를 찾아야 합니다. 이 영역에서 점도의 모집단 평균 :math:`\\mu`\\ 에 대한 구간을 얻습니다. 답을 다음 형태로"
+" 쓰십시오: :math:`\\text{LB} < \\mu < \\text{UB}`."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The bell-shaped curve of a distribution, p(z) against z, with a peak of 0.40 at its centre. Two "
+"vertical lines stand at equal distances on either side of the centre, marked -c and +c on the "
+"axis, and the area under the curve between the two lines is shaded."
+msgstr ""
+"z에 대해 p(z)를 나타낸 종 모양의 분포 곡선. 중심에 높이 0.40의 봉우리가 있습니다. 중심의 양쪽으로 같은 거리에 세로선이 하나씩 있고 축에 -c와 +c로 표시되어 "
+"있으며, 두 선 사이의 곡선 아래 면적은 음영으로 나타나 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now assume that for some hypothetical reason we know the standard deviation of the bale's "
+"viscosity is :math:`\\sigma=3.5` units, calculate the population mean's interval numerically."
+msgstr "이제 어떤 가상의 이유로 꾸러미의 점도의 표준편차가 :math:`\\sigma=3.5` 단위임을 안다고 가정하고, 모집단 평균의 구간을 수치로 계산하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Additional information*: In this part you are just finding the values of :math:`\\text{LB}` and "
+":math:`\\text{UB}`"
+msgstr "**추가 정보**: 이 부분에서는 :math:`\\text{LB}`\\ 와 :math:`\\text{UB}`\\ 의 값만 찾으면 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Sample average = 20"
+msgstr "표본 평균 = 20"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Sample standard deviation = 3.81"
+msgstr "표본 표준편차 = 3.81"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because the samples are independent and normally distributed, the mean, :math:`\\overline{x} \\sim"
+" \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`. For samples from other distributions this holds "
+"approximately, by the central limit theorem."
+msgstr ""
+"시료들이 서로 독립이고 정규분포를 따르므로 평균은 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`\\ 입니다. 다른 분포에서 얻은 표본에서는 중심극한정리에 따라 이것이 근사적으로 성립합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The z-value for :math:`\\overline{x}` can be constructed as :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}`. The 95% confidence interval for :math:`\\mu` is given below, where "
+":math:`c_n` is found from the normal distribution: ``scipy.stats.norm.ppf(0.975) = 1.959964``, "
+"approximately 1.96."
+msgstr ""
+":math:`\\overline{x}`\\ 의 z-값은 :math:`z = \\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}`\\ 로 만들"
+" 수 있습니다. :math:`\\mu`\\ 의 95% 신뢰구간은 아래와 같습니다. 여기서 :math:`c_n`\\ 은 정규분포에서 구하며, "
+"``scipy.stats.norm.ppf(0.975) = 1.959964``, 즉 약 1.96입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The 95% confidence interval for :math:`\\mu` is from 17.7 to 22.3."
+msgstr ":math:`\\mu`\\ 의 95% 신뢰구간은 17.7에서 22.3까지입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are responsible for the quality of maple syrup produced at your plant. Historical data show "
+"that the standard deviation of the syrup viscosity is 40 cP. How many lab samples of syrup must "
+"you measure so that an estimate of the syrup's long-term average viscosity is inside a **range** "
+"of 60 cP, 95% of the time? This question is like the previous one: except this time you are given "
+"the range of the interval :math:`\\text{UB}\\,-\\,\\text{LB}`, and you need to find :math:`n`."
+msgstr ""
+"여러분은 공장에서 생산하는 메이플 시럽의 품질을 책임지고 있습니다. 과거 데이터에 따르면 시럽 점도의 표준편차는 40 cP입니다. 시럽의 장기 평균 점도의 추정치가 95%의 "
+"경우에 60 cP의 **범위** 안에 있도록 하려면, 실험실에서 시럽 시료를 몇 개 측정해야 합니까? 이 문제는 앞의 문제와 비슷합니다. 다만 이번에는 구간의 범위 "
+":math:`\\text{UB}\\,-\\,\\text{LB}`\\ 가 주어지고 :math:`n`\\ 을 구해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "We can write the range symbolically as:"
+msgstr "범위는 다음과 같이 기호로 쓸 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Subtracting and setting equal to 60 cP:"
+msgstr "빼고 나서 60 cP와 같게 놓으면 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your manager is asking for the average viscosity of a product that you produce in a batch process."
+" Recorded below are the 12 most recent values, taken from consecutive batches. State any "
+"assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
+"interval for the mean. Interpret that confidence interval for your manager, who is not sure what a"
+" confidence interval is."
+msgstr ""
+"여러분의 관리자가 배치 공정에서 생산하는 제품의 평균 점도를 묻고 있습니다. 아래에는 연속된 배치에서 얻은 가장 최근의 값 12개가 기록되어 있습니다. 필요한 가정을 모두 "
+"밝히고, 평균의 95% 신뢰구간을 추정하는 데 필요한 계산을 명확하게 보이십시오. 관리자는 신뢰구간이 무엇인지 잘 모릅니다. 관리자를 위해 그 신뢰구간을 해석하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure you can also complete the question by hand, using statistical tables."
+msgstr "통계표를 사용하여 이 문제를 손으로도 풀 수 있어야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval for a mean requires the assumption that the individual numbers are taken "
+"from a normal distribution, and they are sampled independently (no sample has an effect on the "
+"others). Under these assumptions we can calculate a :math:`z`-value for the sampled mean, "
+":math:`\\overline{x}`, and construct upper and lower bounds reflecting the probability of sampling"
+" that :math:`z`-value."
+msgstr ""
+"평균의 신뢰구간을 구하려면 개별 값들이 정규분포에서 나왔고 서로 독립적으로 추출되었다고(어느 표본도 다른 표본에 영향을 주지 않는다고) 가정해야 합니다. 이 가정 아래에서 표본"
+" 평균 :math:`\\overline{x}`\\ 의 :math:`z`-값을 계산하고, 그 :math:`z`-값을 얻을 확률을 반영하는 상한과 하한을 만들 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Since we don't know the value of :math:`\\sigma`, we use the sampled value, :math:`s=1.16`. But "
+"this means our :math:`z`-value is no longer normally distributed, rather it is "
+":math:`t`-distributed. The limits, :math:`\\pm c_t` that contain 95% of the area under the "
+":math:`t`-distribution, with 11 degrees of freedom, are 2.20 (or any close approximation from the "
+"tables provided). From this we get the confidence interval:"
+msgstr ""
+":math:`\\sigma`\\ 의 값을 모르므로 표본에서 얻은 값 :math:`s=1.16`\\ 을 사용합니다. 그러나 이렇게 하면 :math:`z`-값은 더 이상 정규분포가"
+" 아니라 :math:`t`-분포를 따릅니다. 자유도가 11인 :math:`t`-분포 아래 면적의 95%를 포함하는 한계 :math:`\\pm c_t`\\ 는 2.20입니다(또는"
+" 제공된 표에서 얻은 이에 가까운 값). 이로부터 다음 신뢰구간을 얻습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval means that we have 95% confidence that the true average viscosity lies "
+"within these bounds. If we took 100 groups of 12 samples, then the limits calculated from 95 of "
+"those groups are expected to contain the true mean. It is **incorrect** to say that there is 95% "
+"probability the true mean lies within these bounds; the true mean is fixed, there is no "
+"probability associated with it."
+msgstr ""
+"이 신뢰구간은 참 평균 점도가 이 한계 안에 있다는 것을 95% 신뢰한다는 뜻입니다. 표본 12개로 이루어진 그룹을 100개 취하면, 그 가운데 95개 그룹에서 계산한 한계가 "
+"참 평균을 포함할 것으로 예상됩니다. 참 평균이 이 한계 안에 있을 확률이 95%라고 말하는 것은 **옳지 않습니다**. 참 평균은 고정되어 있으므로 확률이 부여되지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A new wastewater treatment plant is being commissioned and part of the commissioning report "
+"requires a statement of the confidence interval of the `biochemical oxygen demand (BOD) "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`_. How many samples must you send to the"
+" lab to be sure the true BOD is within a range of 2 mg/L, centered about the sample average?  If "
+"there isn't enough information given here, specify your own numbers and assumptions and work with "
+"them to answer the question."
+msgstr ""
+"새로운 폐수 처리장이 시운전 중이며, 시운전 보고서에는 `생화학적 산소 요구량(BOD) "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`__\\ 의 신뢰구간을 제시해야 합니다. 참 BOD가 표본 평균을 "
+"중심으로 2 mg/L의 범위 안에 있다는 것을 확신하려면 실험실에 시료를 몇 개 보내야 합니까? 여기에 주어진 정보가 충분하지 않으면, 숫자와 가정을 직접 정하고 이를 사용하여"
+" 답하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The objective is to calculate :math:`n`, the number of samples. Let :math:`\\overline{x}` be the "
+"average of these :math:`n` samples, and this average will be distributed according to the normal "
+"distribution with mean and standard deviation as shown below, if the samples are taken "
+"independently (which may not be possible in practice!):"
+msgstr ""
+"목적은 시료의 수 :math:`n`\\ 을 계산하는 것입니다. :math:`\\overline{x}`\\ 를 이 :math:`n`\\ 개 시료의 평균이라고 합시다. 시료를 서로"
+" 독립적으로 취한다면(실제로는 불가능할 수도 있습니다!), 이 평균은 아래에 나타낸 평균과 표준편차를 가지는 정규분포를 따릅니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The value of :math:`z` lies between :math:`-c_n` and :math:`+c_n` with 95% probability, which "
+"rearranges to the confidence interval for :math:`\\mu_{\\text{BOD}}`:"
+msgstr ""
+":math:`z`\\ 의 값은 95%의 확률로 :math:`-c_n`\\ 과 :math:`+c_n` 사이에 있습니다. 이를 정리하면 "
+":math:`\\mu_{\\text{BOD}}`\\ 의 신뢰구간이 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At this point all we know is that UB - LB = 2 mg/L. These are the rest of the assumptions we have "
+"to make:"
+msgstr "이 시점에서 아는 것은 UB - LB = 2 mg/L뿐입니다. 나머지는 다음과 같이 가정해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "assume a standard deviation of :math:`\\hat{\\sigma}_{\\text{BOD}}` = 4 mg/L"
+msgstr "표준편차를 :math:`\\hat{\\sigma}_{\\text{BOD}}` = 4 mg/L로 가정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "use 95% confidence intervals"
+msgstr "95% 신뢰구간을 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"assume we know the population standard deviation, so we use the normal distribution to calculate "
+":math:`c_n` as ``scipy.stats.norm.ppf(1-0.05/2)``."
+msgstr ""
+"모집단 표준편차를 안다고 가정합니다. 따라서 정규분포를 사용하여 :math:`c_n`\\ 을 ``scipy.stats.norm.ppf(1-0.05/2)``\\ 로 계산합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Solving for :math:`n` at these values gives: :math:`n = "
+"\\left(\\dfrac{2(1.96)(\\hat{\\sigma}_{\\text{BOD}})}{2}\\right)^2 = (1.96 \\times 4)^2 \\sim 62`."
+" This large number of samples makes sense: compare the range (2 mg/L) to the standard deviation of"
+" 4 mg/L: you have to take a large number of samples to get your precision up when you have so much"
+" noise in your signal."
+msgstr ""
+"이 값들을 사용하여 :math:`n`\\ 에 대해 풀면 :math:`n = "
+"\\left(\\dfrac{2(1.96)(\\hat{\\sigma}_{\\text{BOD}})}{2}\\right)^2 = (1.96 \\times 4)^2 \\sim "
+"62`\\ 입니다. 시료의 수가 이렇게 많은 것은 이치에 맞습니다. 범위(2 mg/L)를 표준편차 4 mg/L와 비교해 보십시오. 신호에 잡음이 이렇게 많을 때 정밀도를 "
+"높이려면 많은 수의 시료를 취해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A question like this one was posed at the start of this chapter: `here are the yields from a batch"
+" bioreactor system <https://openmv.net/info/batch-yields>`_  for the last 3 years (300 data "
+"points; we run a new batch about every 3 to 4 days)."
+msgstr ""
+"이 장을 시작할 때 이와 같은 질문을 했습니다: 다음은 지난 3년 동안 `배치 생물반응기 시스템에서 얻은 수율 <https://openmv.net/info/batch-"
+"yields>`__\\ 입니다(데이터 점 300개이며, 약 3일에서 4일마다 새로운 배치를 생산합니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid "What sort of distribution do the yield data have?"
+msgstr "수율 데이터는 어떤 종류의 분포를 가집니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A recorded yield value was less than 60%, what are the chances of that occurring?  Express your "
+"answer as: *there's a 1 in n chance* of it occurring."
+msgstr "기록된 수율 값 하나가 60%보다 낮았습니다. 이런 일이 일어날 확률은 얼마입니까? 답을 다음과 같이 나타내십시오: \"이런 일은 **n번에 1번꼴로** 일어납니다.\""
+
+#: univariate-review/univariate-exercises.rst
+msgid "Which assumptions do you have to make for the second part of this question?"
+msgstr "이 문제의 두 번째 부분을 위해 어떤 가정을 해야 합니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assume the 300 data points represent an entire population. Plot a qq-plot of the data:"
+msgstr "데이터 점 300개가 모집단 전체를 나타낸다고 가정합니다. 데이터의 q-q 그림을 그립니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A quantile-quantile plot of the batch yields, in percent, against the quantiles of the normal "
+"distribution, with a straight reference line and a dashed 95% pointwise envelope. The points "
+"follow the line, from a yield of about 62% to about 99%."
+msgstr ""
+"정규분포의 분위수에 대해 배치 수율을 퍼센트로 나타낸 분위수-분위수 그림. 기준 직선과 파선으로 그린 95% 점별 신뢰대가 있습니다. 점들은 수율 약 62%에서 약 99%까지 "
+"직선을 따라갑니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The data appear to follow a normal distribution, based on the visual test of this qq-plot."
+msgstr "이 q-q 그림을 눈으로 살펴보면 데이터는 정규분포를 따르는 것으로 보입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We need to find the probability that the yield, :math:`Y`, is less than or equal to 60, stated as "
+":math:`P(Y\\le 60)`. If we assume :math:`Y \\sim \\mathcal{N}(\\mu,\\sigma^{2})` then we first "
+"need to find the :math:`z`-value bound corresponding to 60, and then find the probability of "
+"finding values below, or equal to that bound."
+msgstr ""
+"수율 :math:`Y`\\ 가 60 이하일 확률 :math:`P(Y\\le 60)`\\ 을 구해야 합니다. :math:`Y \\sim "
+"\\mathcal{N}(\\mu,\\sigma^{2})`\\ 라고 가정하면, 먼저 60에 해당하는 :math:`z`-값을 구한 다음, 그 값 이하의 값이 나올 확률을 구해야 "
+"합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this data set of 300 numbers there are zero entries below this limit. But using the "
+"distribution's fit, we can calculate the probability as ``scipy.stats.norm.cdf(-3.085)``, which is"
+" :math:`\\approx 0.001`. This is equivalent to saying that there is a *1 in 1000 chance* of "
+"achieving a yield less than 60\\%."
+msgstr ""
+"300개의 숫자로 이루어진 이 데이터 집합에는 이 한계보다 작은 값이 하나도 없습니다. 그러나 적합한 분포를 사용하면 확률을 "
+"``scipy.stats.norm.cdf(-3.085)``\\ 로 계산할 수 있으며, 그 값은 :math:`\\approx 0.001`\\ 입니다. 이는 60\\%보다 낮은 "
+"수율이 **1000번에 1번꼴로** 나온다고 말하는 것과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We only had to assume the data are normally distributed - we did not need the data to be "
+"independent - in order to use the estimated parameters from the distribution to calculate the "
+"probability."
+msgstr "분포에서 추정한 모수를 사용하여 확률을 계산하기 위해서는 데이터가 정규분포를 따른다고 가정하기만 하면 되었습니다. 데이터가 서로 독립일 필요는 없었습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One aspect of your job responsibility is to reduce energy consumption on the plant floor. You ask "
+"the electrical supplier for the energy requirements (W.h) for running a particular light fixture "
+"for 24 hours. They won't give you the raw data, only their histogram when they tested randomly "
+"selected bulbs (see the data and code below)."
+msgstr ""
+"여러분의 업무 가운데 하나는 생산 현장의 에너지 소비를 줄이는 것입니다. 전기 공급업체에 특정한 조명 기구를 24시간 동안 켜는 데 필요한 에너지(W.h)를 물었습니다. "
+"공급업체는 원자료는 주지 않고, 무작위로 고른 전구를 시험했을 때의 히스토그램만 주었습니다(아래의 데이터와 코드를 참조하십시오)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A bar plot of the number of bulbs, 50 in total, against the energy required over 24 hours, in W.h,"
+" in eight bins. The counts are 4 at 4025, 19 at 4075, 14 at 4125, 5 at 4175, 4 at 4225, 1 at 4275,"
+" 2 at 4325 and 1 at 4375 W.h."
+msgstr ""
+"24시간 동안 필요한 에너지(W.h)에 대해 전체 50개 전구의 개수를 여덟 계급으로 나타낸 막대그래프. 개수는 4025에서 4, 4075에서 19, 4125에서 14, "
+"4175에서 5, 4225에서 4, 4275에서 1, 4325에서 2, 4375 W.h에서 1입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate an estimate of the mean and standard deviation, even though you don't have the original "
+"data."
+msgstr "원래의 데이터는 없지만 평균과 표준편차의 추정치를 계산하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the 95% confidence interval for the mean? State and test any assumptions you need to make."
+msgstr "평균의 95% 신뢰구간은 얼마입니까? 필요한 가정을 모두 밝히고, 그 가정이 성립하는지 확인하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The mean and standard deviation can be estimated as shown in the code below. The estimates are: "
+"the mean energy usage is **4127 W.hours**, and the standard deviation is **79 W.hours**. This "
+"corresponds very closely to the raw data I used to generate this question (mean of actual data = "
+"4125, sd of actual data = 77.2)."
+msgstr ""
+"평균과 표준편차는 아래의 코드와 같이 추정할 수 있습니다. 추정치는 다음과 같습니다. 에너지 사용량의 평균은 **4127 W.hours**\\ 이고 표준편차는 **79 "
+"W.hours**\\ 입니다. 이는 이 문제를 만드는 데 사용한 원자료와 매우 가깝습니다(실제 데이터의 평균 = 4125, 실제 데이터의 표준편차 = 77.2)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The data are not normally distributed: there is a heavy tail to the right hand side. Why does that"
+" matter?  To create the confidence interval we have to use an estimate of the standard deviation, "
+"and then use the :math:`t`-distribution to estimate the confidence interval bounds. The "
+":math:`t`-distribution is exact when the raw data come from a normal distribution and approximate "
+"otherwise. The approximation improves as :math:`n` grows, because the sample mean becomes more "
+"nearly normal, and it is adequate here with :math:`n = 50` and this amount of skew. We also assume"
+" the bulbs were tested independently."
+msgstr ""
+"데이터는 정규분포를 따르지 않습니다. 오른쪽에 두꺼운 꼬리가 있습니다. 이것이 왜 중요합니까? 신뢰구간을 만들려면 표준편차의 추정치를 사용하고, :math:`t`-분포를 "
+"사용하여 신뢰구간의 한계를 추정해야 합니다. :math:`t`-분포는 원자료가 정규분포에서 나왔을 때에는 정확하고, 그렇지 않으면 근사적입니다. :math:`n`\\ 이 "
+"커질수록 표본 평균이 정규분포에 더 가까워지므로 이 근사는 더 좋아지며, 여기처럼 :math:`n = 50`\\ 이고 이 정도로 치우쳐 있으면 충분합니다. 또한 전구들을 서로 "
+"독립적으로 시험했다고 가정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use the :math:`t`-distribution with 2.5% of the area in each tail, with 50 - 1 = 49 degrees of "
+"freedom. ``scipy.stats.t.ppf(0.025, df=49)`` gives :math:`-c_t = -2.009575`. Using our estimates "
+"of :math:`s=79` and :math:`\\overline{x} = 4127`"
+msgstr ""
+"각 꼬리에 면적의 2.5%가 있고 자유도가 50 - 1 = 49인 :math:`t`-분포를 사용합니다. ``scipy.stats.t.ppf(0.025, df=49)``\\ 의 "
+"값은 :math:`-c_t = -2.009575`\\ 입니다. 추정치 :math:`s=79`\\ 와 :math:`\\overline{x} = 4127`\\ 을 사용하면 다음과 "
+"같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Look at this answer and compare it to the original histogram; does it make sense to you?"
+msgstr "이 답을 원래의 히스토그램과 비교해 보십시오. 이치에 맞아 보입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval for the population mean takes one of two forms below, depending on whether"
+" we know the variance or not. At the 90% confidence level, for a sample size of 13, compare and "
+"comment on the upper and lower bounds for the two cases. Assume that :math:`s = \\sigma = 3.72`."
+msgstr ""
+"모집단 평균의 신뢰구간은 분산을 아는지 모르는지에 따라 아래의 두 가지 형태 가운데 하나입니다. 90% 신뢰수준이고 표본 크기가 13일 때, 두 경우의 상한과 하한을 비교하고 "
+"설명하십시오. :math:`s = \\sigma = 3.72`\\ 라고 가정하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more "
+"broad)** than the normal distribution. The 90% region spanned by the :math:`t`-distribution with "
+"12 degrees of freedom has upper and lower limits at ``scipy.stats.t.ppf((1-0.9)/2, df=12)``, i.e. "
+"from **-1.782** to **1.782**. The equivalent 90% region spanned by the normal distribution is "
+"``scipy.stats.norm.ppf((1-0.9)/2)``, spanning from **z=-1.64** to **z=1.64**. Everything else in "
+"the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and "
+":math:`c_n`."
+msgstr ""
+"이 문제의 목적은 :math:`t`-분포가 정규분포보다 **더 넓다는** 것을 직접 확인하는 것입니다. 자유도가 12인 :math:`t`-분포에서 90% 영역의 하한과 상한은 "
+"``scipy.stats.t.ppf((1-0.9)/2, df=12)``, 즉 **-1.782**\\ 에서 **1.782**\\ 까지입니다. 이에 해당하는 정규분포의 90% "
+"영역은 ``scipy.stats.norm.ppf((1-0.9)/2)``\\ 이며, **z=-1.64**\\ 에서 **z=1.64**\\ 까지입니다. 2개의 부등식에서 가운데에 "
+"있는 나머지는 모두 같으므로, :math:`c_t`\\ 와 :math:`c_n`\\ 만 비교하면 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A major aim of many engineers is/will be to reduce the carbon footprint of their company's high-"
+"profile products. Next week your boss wants you to evaluate a new raw material that requires 2.6 "
+":math:`\\dfrac{\\text{kg CO}_2}{\\text{kg product}}` less than the current material, but the final"
+" product's brittleness must be the same as achieved with the current raw material. This is a large"
+" reduction in :math:`\\text{CO}_2`, given your current production capacity of 51,700 kg of product"
+" per year. Manpower and physical constraints prevent you from running a randomized test; you don't"
+" have a suitable database of historical data either."
+msgstr ""
+"많은 엔지니어의 주요 목표는 회사의 주력 제품이 남기는 탄소 발자국을 줄이는 것이며, 앞으로도 그럴 것입니다. 다음 주에 여러분의 상사는 현재의 원료보다 2.6 "
+":math:`\\dfrac{\\text{kg CO}_2}{\\text{kg product}}` 적게 드는 새로운 원료를 평가하기를 원합니다. 그러나 최종 제품의 취성은 현재의 "
+"원료로 얻는 것과 같아야 합니다. 연간 제품 51,700 kg이라는 현재의 생산 능력을 생각하면 이는 :math:`\\text{CO}_2`\\ 가 크게 줄어드는 것입니다. "
+"인력과 물리적인 제약 때문에 무작위화한 시험은 할 수 없으며, 적절한 과거 데이터의 데이터베이스도 없습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One idea you come up with is to use to your advantage the fact that your production line has three"
+" parallel reactors, TK104, TK105, and TK107. They were installed at the same time, they have the "
+"same geometry, the same instrumentation, *etc*; you have pretty much thought about every factor "
+"that might vary between them, and are confident the 3 reactors are identical. Typical production "
+"schedules split the raw material between the 3 reactors. Data `on the website "
+"<https://openmv.net/info/brittleness-index>`_ contain the brittleness values from the three "
+"reactors for the past few runs on the current raw material."
+msgstr ""
+"한 가지 방법은 생산 라인에 병렬 반응기 세 개 TK104, TK105, TK107이 있다는 사실을 이용하는 것입니다. 이 반응기들은 동시에 설치되었고, 형상도 같고, 계측 "
+"장치 등도 같습니다. 반응기 사이에 다를 수 있는 요인을 거의 모두 생각해 보았으며, 3개의 반응기가 동일하다고 확신합니다. 일반적인 생산 일정에서는 원료를 3개의 반응기에 "
+"나누어 넣습니다. `웹사이트에 있는 <https://openmv.net/info/brittleness-index>`__ 데이터에는 현재의 원료를 사용한 최근의 여러 실험에서 "
+"얻은 세 반응기의 취성 값이 들어 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Which two reactors would you pick to run your comparative trial on next week?"
+msgstr "다음 주에 비교 시험을 한다면 어느 두 반응기를 고르겠습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Repeat your calculations assuming pairing."
+msgstr "짝짓기를 가정하고 계산을 되풀이하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The purpose of this question is to compare two systems. There are two ways: either compare one "
+"group to another group, or to have paired tests. We could consider this a paired test, because the"
+" material is run in both reactors at the same conditions. In this answer we compare reactor I to "
+"reactor J as groups. Our answer will be to run experiments in the reactors that show the smallest "
+"difference."
+msgstr ""
+"이 문제의 목적은 두 시스템을 비교하는 것입니다. 방법은 두 가지입니다. 한 그룹을 다른 그룹과 비교하거나 대응 검정을 하는 것입니다. 같은 재료를 같은 조건으로 두 반응기에서"
+" 사용하므로 대응 검정으로 볼 수도 있습니다. 이 풀이에서는 반응기 I와 반응기 J를 그룹으로 비교합니다. 답은 차이가 가장 작은 반응기들에서 실험하는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question also has missing data, which pandas reads as ``NaN``. Most real data sets that you "
+"deal with will have missing data and the questions will expect to deal with them. For example, the"
+" degrees of freedom will be reduced because of the missing data. Use this solution to see how to "
+"write code that deals with missing values."
+msgstr ""
+"이 문제에는 결측 데이터도 있으며, pandas는 이를 ``NaN``\\ 으로 읽습니다. 실제로 다루게 될 데이터 집합에는 대부분 결측 데이터가 있으며, 문제에서도 이를 처리할"
+" 것을 요구합니다. 예를 들어 결측 데이터 때문에 자유도가 줄어듭니다. 이 풀이를 참고하여 결측값을 처리하는 코드를 어떻게 작성하는지 확인하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We can start by looking at the data. A box plot is a reasonable way to compare both the location "
+"and spread of the brittleness values from each reactor."
+msgstr "먼저 데이터를 살펴봅니다. 상자 그림은 각 반응기에서 얻은 취성 값의 위치와 퍼짐을 모두 비교하는 적절한 방법입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Three box plots of the brittleness index, one for each reactor. For TK104 the median is about 425,"
+" the box runs from 370 to 480 and the whiskers from 254 to 544, with one outlier near 190 and one "
+"near 700. For TK105 the median is 460, the box runs from 370 to 550 and the whiskers from 223 to "
+"709. For TK107 the median is about 480, the box runs from 425 to 550 and the whiskers from 240 to "
+"733."
+msgstr ""
+"반응기마다 하나씩, 취성 지수를 나타낸 상자 그림 세 개. TK104는 중앙값이 약 425이고, 상자는 370에서 480까지, 수염은 254에서 544까지이며, 이상치가 190"
+" 근처에 하나, 700 근처에 하나 있습니다. TK105는 중앙값이 460이고, 상자는 370에서 550까지, 수염은 223에서 709까지입니다. TK107은 중앙값이 약 "
+"480이고, 상자는 425에서 550까지, 수염은 240에서 733까지입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The standard way to test for differences between two groups of samples is given by equation "
+":eq:`zvalue-for-difference` - it is derived as coming from the normal distribution with mean of "
+":math:`\\mu_B - \\mu_A` and the standard deviation as shown in the denominator."
+msgstr ""
+"두 표본 그룹 사이의 차이를 검정하는 표준적인 방법은 식 :eq:`zvalue-for-difference`\\ 입니다. 이 식은 평균이 :math:`\\mu_B - "
+"\\mu_A`\\ 이고 표준편차가 분모에 나타낸 것과 같은 정규분포에서 유도한 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the two *population* means are identical, the :math:`z`-value is the observed difference "
+"between the two sample means, in units of its standard deviation. A :math:`z`-value around zero is"
+" consistent with that assumption; a :math:`z`-value far from zero, in either direction, is "
+"evidence against it."
+msgstr ""
+"두 **모집단** 평균이 같다고 가정하면, :math:`z`-값은 관측된 두 표본 평균의 차이를 그 표준편차의 단위로 나타낸 것입니다. 0에 가까운 :math:`z`-값은 이 "
+"가정과 모순되지 않습니다. 어느 방향으로든 0에서 멀리 떨어진 :math:`z`-값은 이 가정에 반하는 증거입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So we can calculate the :math:`z`-value, and the corresponding probability for each pair of "
+"reactor differences using the code below."
+msgstr "따라서 아래의 코드를 사용하여 반응기의 각 쌍의 차이에 대해 :math:`z`-값과 그에 해당하는 확률을 계산할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But the next problem we face is that we don't know the value of :math:`\\sigma`. We can estimate "
+"it however, by pooling the variances of the two groups. Strictly speaking we should do a check for"
+" comparable variances before pooling them - described :ref:`in a previous section "
+"<univariate_pooled_variance>`."
+msgstr ""
+"그러나 다음 문제는 :math:`\\sigma`\\ 의 값을 모른다는 것입니다. 그렇지만 두 그룹의 분산을 합동하여 추정할 수 있습니다. 엄밀하게 말하면 합동하기 전에 분산이 "
+"비슷한지 확인해야 하며, 이는 :ref:`앞의 절 <univariate_pooled_variance>`\\ 에서 설명했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"When we use the pooled variance now, then the assumption that the :math:`z`-value follows the "
+"normal distribution is not correct anymore; it follows the :math:`t`-distribution, with the pooled"
+" number of degrees of freedom. Once we have the :math:`z`-value we can calculate the probability "
+"of a :math:`z`-value at least that far from zero, in either direction: the area in the two tails "
+"of the :math:`t`-distribution. This tail area is the chance of seeing a difference at least as "
+"large as ours if the two reactors really had the same mean."
+msgstr ""
+"이제 합동 분산을 사용하면 :math:`z`-값이 정규분포를 따른다는 가정은 더 이상 맞지 않습니다. 이 값은 합동한 자유도를 가지는 :math:`t`-분포를 따릅니다. "
+":math:`z`-값을 구하고 나면, 어느 방향으로든 적어도 그만큼 0에서 떨어진 :math:`z`-값이 나올 확률을 계산할 수 있습니다. 이것은 :math:`t`-분포의 두 "
+"꼬리의 면적입니다. 이 꼬리 면적은 두 반응기의 평균이 실제로 같을 때, 적어도 우리가 본 것만큼 큰 차이를 보게 될 확률입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We can also expand the :math:`z` value into a confidence interval at a given confidence level. We "
+"do this in the code at the 95% level (see ``LB`` and ``UB`` terms)."
+msgstr ""
+"또한 주어진 신뢰수준에서 :math:`z` 값을 신뢰구간으로 풀어 쓸 수도 있습니다. 코드에서는 95% 수준에서 이를 계산합니다(``LB`` 항과 ``UB`` 항 참조)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{105} - \\mu_{104}`: :math:`z` = 1.25; tail area: 22%; CI: :math:`-31.4 \\leq "
+"\\mu_{105} - \\mu_{104} \\leq 134`"
+msgstr ""
+":math:`\\mu_{105} - \\mu_{104}`: :math:`z` = 1.25, 꼬리 면적: 22%, 신뢰구간: :math:`-31.4 \\leq \\mu_{105}"
+" - \\mu_{104} \\leq 134`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{107} - \\mu_{104}`: :math:`z` = 1.41; tail area: 17%; CI: :math:`-21.4 \\leq "
+"\\mu_{107} - \\mu_{104} \\leq 120`"
+msgstr ""
+":math:`\\mu_{107} - \\mu_{104}`: :math:`z` = 1.41, 꼬리 면적: 17%, 신뢰구간: :math:`-21.4 \\leq \\mu_{107}"
+" - \\mu_{104} \\leq 120`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+":math:`\\mu_{107} - \\mu_{105}`: :math:`z` = -0.0533; tail area: 96%; CI: :math:`-81.8 \\leq "
+"\\mu_{107} - \\mu_{105} \\leq 77.6`"
+msgstr ""
+":math:`\\mu_{107} - \\mu_{105}`: :math:`z` = -0.0533, 꼬리 면적: 96%, 신뢰구간: :math:`-81.8 \\leq "
+"\\mu_{107} - \\mu_{105} \\leq 77.6`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"All three confidence intervals span zero, so these data do not show a difference between any two "
+"of the reactors at the 95% level. The width of each interval shows how large a difference the data"
+" cannot rule out. **Reactors TK105 and TK107 have the smallest difference between their means.** "
+"Contrast this to using a hypothesis test. A hypothesis test just tells you  \"yes\" or \"no\"; a "
+"confidence interval also shows the size of the difference."
+msgstr ""
+"세 신뢰구간은 모두 0을 포함하므로, 이 데이터는 95% 수준에서 어느 두 반응기 사이에서도 차이를 보이지 않습니다. 각 구간의 너비는 이 데이터로 배제할 수 없는 차이가 "
+"얼마나 큰지를 보여 줍니다. **평균의 차이가 가장 작은 것은 반응기 TK105와 TK107입니다.** 이를 가설검정을 사용하는 것과 비교해 보십시오. 가설검정은 \"예\" "
+"또는 \"아니요\"만 알려 주지만, 신뢰구간은 차이의 크기도 보여 줍니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "A full solution to this question reports the :math:`z`-values and their tail areas."
+msgstr "이 문제를 완전하게 풀려면 :math:`z`-값들과 그 꼬리 면적을 보고해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Using a paired test**"
+msgstr "**대응 검정의 사용**"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing assumes that each reactor was run with the same material, except that the material was "
+"split into thirds: one third for each reactor. As described in the :ref:`section on paired tests "
+"<univariate_paired_tests>` we rely on calculating the difference in brittleness, then calculating "
+"the :math:`z`-value of the average difference. Contrast this to the unpaired tests, where we "
+"calculated the difference of the averages."
+msgstr ""
+"짝짓기에서는 각 반응기에 같은 재료를 사용했다고 가정합니다. 다만 그 재료를 삼등분하여 반응기마다 삼분의 일씩 넣은 것입니다. :ref:`대응 검정에 대한 절 "
+"<univariate_paired_tests>`\\ 에서 설명한 것처럼, 취성의 차이를 계산한 다음 그 차이의 평균에 대한 :math:`z`-값을 계산합니다. 이를 평균들의 "
+"차이를 계산했던 비대응 검정과 비교해 보십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The code below shows how the paired differences are evaluated for each of the 3 combinations. As "
+"in the unpaired test, the mean difference between TK105 and TK107 is the closest to zero. However "
+"the paired test shows much more clearly how different tanks TK104 and TK105 are, and especially "
+"TK104 and TK107."
+msgstr ""
+"아래의 코드는 3가지 조합 각각에서 짝을 이룬 차이를 어떻게 평가하는지 보여 줍니다. 비대응 검정에서와 마찬가지로, TK105와 TK107 사이의 평균 차이가 0에 가장 "
+"가깝습니다. 그러나 대응 검정은 탱크 TK104와 TK105가, 특히 TK104와 TK107이 얼마나 다른지를 훨씬 더 분명하게 보여 줍니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two criteria point to different pairs of reactors. TK105 and TK107 have the smallest average "
+"offset, but their differences vary the most from run to run (:math:`s_w = 87.4`). TK104 and TK107 "
+"differ by a steady amount (:math:`s_w = 21.8`), so a trial on that pair, analysed as a paired "
+"comparison with the usual offset subtracted, would detect a smaller change in brittleness. Which "
+"pair to pick depends on how next week's trial will be analysed."
+msgstr ""
+"두 기준은 서로 다른 반응기 쌍을 가리킵니다. TK105와 TK107은 평균적인 차이가 가장 작지만, 그 차이가 실험마다 가장 크게 변합니다(:math:`s_w = "
+"87.4`). TK104와 TK107의 차이는 일정한 편입니다(:math:`s_w = 21.8`). 따라서 이 쌍에서 시험하고, 평소의 차이를 뺀 다음 짝을 이룬 비교로 "
+"분석하면, 취성의 더 작은 변화도 알아낼 수 있을 것입니다. 어느 쌍을 고를지는 다음 주의 시험을 어떻게 분석할 것인지에 따라 달라집니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In the case of TK104 and TK105 the difference might seem surprising - take a look back at the box "
+"plots and how much they overlap.  However a paired test cannot be judged by a box plot, because it"
+" looks at the case-by-case difference, not the overall between group difference. A better plot "
+"with which to confirm the really large :math:`z`-value for the TK104 and TK107 difference is the "
+"plot of the differences."
+msgstr ""
+"TK104와 TK105의 경우에는 이 차이가 뜻밖일 수 있습니다. 상자 그림으로 돌아가 둘이 얼마나 겹치는지 보십시오. 그러나 대응 검정은 상자 그림으로 판단할 수 없습니다. "
+"대응 검정은 그룹 사이의 전체적인 차이가 아니라 경우별 차이를 보기 때문입니다. TK104와 TK107의 차이에 대한 매우 큰 :math:`z`-값을 확인하는 데는 차이들을 "
+"나타낸 그림이 더 적절합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The confidence intervals are:"
+msgstr "신뢰구간은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Also look at how the reduction in degrees of freedom affects this test, and contrast the results "
+"to those from the unpaired test."
+msgstr "자유도의 감소가 이 검정에 어떤 영향을 주는지도 살펴보고, 결과를 비대응 검정의 결과와 비교해 보십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use the `website traffic data <https://openmv.net/info/website-traffic>`_ from the dataset "
+"website:"
+msgstr "데이터 집합 웹사이트의 `웹사이트 방문 데이터 <https://openmv.net/info/website-traffic>`__\\ 를 사용하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Write down, symbolically, the z-value for the difference in average visits on a Friday and "
+"Saturday."
+msgstr "금요일과 토요일의 평균 방문 수의 차이에 대한 z-값을 기호로 쓰십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Estimate a suitable value for the variance and justify your choice."
+msgstr "분산의 적절한 값을 추정하고, 그렇게 선택한 이유를 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the probability of obtaining a z-value of this magnitude or smaller?  Would you say the "
+"difference is significant?"
+msgstr "z-값이 이 크기이거나 이보다 작을 확률은 얼마입니까? 이 차이가 유의하다고 말하겠습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Pick any other 2 days that you would find interesting to compare and repeat your analysis."
+msgstr "비교해 보고 싶은 다른 2개의 요일을 골라 분석을 되풀이하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from 1 June to the end of "
+"December. The visits vary between about 3 and 48 in a day."
+msgstr "6월 1일부터 12월 말까지 매일의 웹사이트 방문 수를 나타낸 시계열 그림. 하루의 방문 수는 약 3회와 48회 사이에서 변합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Let our variable of interest be the difference between the average of the 2 groups: "
+":math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}`. This variable will be "
+"distributed normally (see the :ref:`section on testing for differences <univariate-group-to-group-"
+"differences-no-reference-set>`) according to :math:`\\overline{x}_{\\text{Fri}} - "
+"\\overline{x}_{\\text{Sat}} \\sim \\mathcal{N}\\left(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}, "
+"\\sigma^2_{\\text{diff}}\\right)`. So the z-value for this variable is: :math:`z = "
+"\\dfrac{(\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}) - "
+"(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}) }{\\sigma_{\\text{diff}}}`"
+msgstr ""
+"관심 있는 변수를 2개 그룹의 평균의 차이 :math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}`\\ 라고 "
+"합시다. 이 변수는 정규분포 :math:`\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}} \\sim "
+"\\mathcal{N}\\left(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}, \\sigma^2_{\\text{diff}}\\right)`\\ 를 "
+"따릅니다(:ref:`차이의 검정에 대한 절 <univariate-group-to-group-differences-no-reference-set>` 참조). 따라서 이 변수의 "
+"z-값은 다음과 같습니다: :math:`z = \\dfrac{(\\overline{x}_{\\text{Fri}} - \\overline{x}_{\\text{Sat}}) - "
+"(\\mu_{\\text{Fri}}-\\mu_{\\text{Sat}}) }{\\sigma_{\\text{diff}}}`"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The variance of the difference, :math:`\\sigma^2_{\\text{diff}} = "
+"\\sigma^2\\left(\\dfrac{1}{n_{\\text{Fri}}} + \\dfrac{1}{n_{\\text{Sat}}} \\right)`, where "
+":math:`\\sigma^2` is the variance of the number of visits to the website on Friday and Saturday. "
+"Since we don't know that value, we can estimate it from pooling the 2 variances of each group. We "
+"should calculate first that these variances are comparable (they are; but you :ref:`should confirm"
+" this yourself <univariate_pooled_variance>`)."
+msgstr ""
+"차이의 분산은 :math:`\\sigma^2_{\\text{diff}} = \\sigma^2\\left(\\dfrac{1}{n_{\\text{Fri}}} + "
+"\\dfrac{1}{n_{\\text{Sat}}} \\right)`\\ 이며, 여기서 :math:`\\sigma^2`\\ 은 금요일과 토요일의 웹사이트 방문 수의 분산입니다. "
+"이 값을 모르므로 각 그룹의 분산 2개를 합동하여 추정할 수 있습니다. 먼저 이 분산들이 비슷한지 계산해야 합니다(비슷합니다. 그러나 :ref:`직접 확인해 보아야 합니다 "
+"<univariate_pooled_variance>`)."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The z-value calculated from this pooled variance is:"
+msgstr "이 합동 분산에서 계산한 z-값은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But since we used an estimated variance, we cannot say that :math:`z` comes from the normal "
+"distribution anymore. It now follows the :math:`t`-distribution with 58 degrees of freedom (which "
+"is still comparable to the normal distribution - see :ref:`this question <univariate-t-vs-normal-"
+"question>`). The corresponding probability that :math:`z<3.1` is 99.85%, using the "
+":math:`t`-distribution with 58 degrees of freedom. If the two days had the same mean, a "
+":math:`z`-value this large or larger would occur in only 0.15% of cases, so the data are strong "
+"evidence of a real difference between Fridays and Saturdays."
+msgstr ""
+"그러나 추정한 분산을 사용했으므로 :math:`z`\\ 가 정규분포에서 나온다고 더 이상 말할 수 없습니다. 이제 자유도가 58인 :math:`t`-분포를 따릅니다(그래도 "
+"정규분포와 비슷합니다. :ref:`이 문제 <univariate-t-vs-normal-question>`\\ 를 참조하십시오). 자유도가 58인 :math:`t`-분포를 "
+"사용하면 :math:`z<3.1`\\ 일 확률은 99.85%입니다. 두 요일의 평균이 같다면 이만큼 크거나 더 큰 :math:`z`-값은 0.15%의 경우에만 나타날 것입니다."
+" 따라서 이 데이터는 금요일과 토요일 사이에 실제로 차이가 있다는 강한 증거입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The code below also calculates the z-value for every pair of days, with the ``group_difference`` "
+"function from the solution to the :ref:`brittleness question <univariate-CO2-question>`. Each "
+"printed value is for the day at the top of its column minus the day at the start of its row. The "
+"largest difference is between Saturday and Wednesday, and the smallest difference is between "
+"Monday and Tuesday."
+msgstr ""
+"아래의 코드는 :ref:`취성 문제 <univariate-CO2-question>`\\ 의 풀이에 있는 ``group_difference`` 함수를 사용하여 요일의 모든 쌍에 "
+"대해서도 z-값을 계산합니다. 출력된 각 값은 열의 맨 위에 있는 요일에서 행의 맨 앞에 있는 요일을 뺀 것에 대한 값입니다. 차이는 토요일과 수요일 사이에서 가장 크고, "
+"월요일과 화요일 사이에서 가장 작습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You plan to run a series of 22 experiments to measure the economic advantage, if any, of switching"
+" to a corn-based raw material, rather than using your current sugar-based material. You can only "
+"run one experiment per day, and there is a high cost to change between raw material dispensing "
+"systems. Describe two important precautions you would implement when running these experiments, so"
+" you can be certain your results will be accurate."
+msgstr ""
+"현재의 설탕 기반 원료 대신 옥수수 기반 원료로 바꾸면 경제적 이점이 있는지, 있다면 얼마나 되는지 측정하기 위해 22회의 연속된 실험을 계획하고 있습니다. 하루에 한 번만 "
+"실험할 수 있으며, 원료 투입 시스템을 바꾸는 데는 비용이 많이 듭니다. 결과가 정확하다고 확신할 수 있도록, 이 실험을 할 때 취할 중요한 주의 사항 두 가지를 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Some important precautions one has to take are:"
+msgstr "취해야 할 중요한 주의 사항은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Keep all disturbance factors as constant as possible: e.g. use the same staff for all experiments "
+"(*Corn* and *Sugar*), keep other variables on the process as constant as possible."
+msgstr ""
+"모든 외란 요인을 가능한 한 일정하게 유지합니다. 예를 들어 모든 실험(**옥수수** 실험과 **설탕** 실험)을 같은 직원이 하게 하고, 공정의 다른 변수도 가능한 한 "
+"일정하게 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomize the **order** of the experiments, despite the cost, to obtain independent experimental "
+"measurements. For example, if you cannot use the same staff for all experiments, then the "
+"experiment order must be randomized. Do not, for example, use group A staff to run the *Corn* "
+"experiments and group B staff to run the *Sugar* experiments."
+msgstr ""
+"비용이 들더라도 실험의 **순서**\\ 를 무작위화하여 서로 독립인 실험 측정값을 얻습니다. 예를 들어 모든 실험을 같은 직원이 할 수 없다면 실험 순서를 반드시 무작위화해야 "
+"합니다. 이를테면 A조 직원이 **옥수수** 실험을, B조 직원이 **설탕** 실험을 하게 해서는 안 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomization is expensive and inconvenient, but is the insurance we pay to ensure the results are"
+" not confounded by unmeasured disturbances."
+msgstr "무작위화는 비용이 많이 들고 불편합니다. 그러나 측정하지 않은 외란이 결과와 교락되지 않도록 하기 위해 지불하는 보험료입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use representative lots of corn- and sugar-based materials. You don't want to run all your "
+"experiments on one batch of corn or sugar. What if the batch of corn-based material was unusual in"
+" some way and showed no difference, when really there is a long-term difference? Or the opposite "
+"could have occurred as well."
+msgstr ""
+"옥수수 기반 원료와 설탕 기반 원료의 대표적인 로트를 사용합니다. 모든 실험을 옥수수나 설탕의 한 배치로만 하는 것은 바람직하지 않습니다. 그 옥수수 기반 원료의 배치가 어떤 "
+"면에서 특이하여, 실제로는 장기적인 차이가 있는데도 차이가 없는 것으로 나타나면 어떻게 되겠습니까? 그 반대의 일도 일어날 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"There are two analytical techniques for measuring `biochemical oxygen demand (BOD) "
+"<https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`_. You wish to evaluate the two testing "
+"procedures, so that you can select the test which has lower cost, and fastest turn-around time, "
+"but without a compromise in accuracy. The table contains the results of each test: each of the 11 "
+"samples was split in half, and one half was measured by each method."
+msgstr ""
+"`생화학적 산소 요구량(BOD) <https://en.wikipedia.org/wiki/Biochemical_oxygen_demand>`__\\ 을 측정하는 분석 방법은 두 "
+"가지가 있습니다. 두 시험 방법을 평가하여, 정확도를 떨어뜨리지 않으면서 비용이 적고 결과가 가장 빨리 나오는 방법을 선택하고자 합니다. 표에는 각 시험의 결과가 있습니다. "
+"11개 시료를 각각 반으로 나누어, 절반씩 두 방법으로 측정했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Is there a *statistically* significant systematic difference between the results of the two "
+"methods?"
+msgstr "두 방법의 결과 사이에 **통계적으로** 유의한 체계적 차이가 있습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Review the raw data and answer whether the difference matters in practice."
+msgstr "원자료를 검토하고, 그 차이가 실무에서 중요한지 답하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Dilution method"
+msgstr "희석법"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Manometric method"
+msgstr "압력 측정법"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The temptation is to jump into the code and calculate the :math:`t`-values and averages "
+"differences (:math:`\\overline{x}_D = 16.4`, and :math:`\\overline{x}_M = 22.6`). But start with a"
+" plot of the data, specifically a plot of the differences between the two methods. The immediate "
+"problem you see is that the average difference of 6.3 between the methods is strongly influenced "
+"by a single observation (the second one). In 9 of the 11 samples the dilution method gave the "
+"smaller result."
+msgstr ""
+"곧바로 코드로 들어가 :math:`t`-값과 평균들의 차이(:math:`\\overline{x}_D = 16.4`\\ 와 :math:`\\overline{x}_M = "
+"22.6`)를 계산하고 싶을 수 있습니다. 그러나 데이터의 그림, 구체적으로는 두 방법 사이의 차이를 나타낸 그림부터 시작하십시오. 바로 보이는 문제는, 두 방법 사이의 평균 "
+"차이 6.3이 관측값 하나(두 번째 관측값)의 영향을 크게 받는다는 것입니다. 11개 시료 가운데 9개에서 희석법의 결과가 더 작았습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A plot of the difference between the two methods, dilution minus manometric, against the sample "
+"number, for 11 samples, with a horizontal line at zero. Ten of the differences lie between -20 and"
+" 0. The difference of sample 2 is 23, and its point is drawn in another colour."
+msgstr ""
+"시료 11개의 시료 번호에 대해 두 방법의 차이(희석법 빼기 압력 측정법)를 나타낸 그림이며, 0에 가로선이 있습니다. 차이 가운데 열 개는 -20과 0 사이에 있습니다. 시료"
+" 2의 차이는 23이며, 그 점은 다른 색으로 그려져 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Now let's look at the analytical answer. Each sample was split in half and measured by both "
+"methods, so the two columns are not independent groups, and the :ref:`paired test "
+"<univariate_paired_tests>` applies. It works with the 11 differences, :math:`w_i`: the dilution "
+"result minus the manometric result of sample :math:`i`, as plotted. The differences are assumed to"
+" be independent and normally distributed."
+msgstr ""
+"이제 분석적인 답을 살펴봅시다. 각 시료를 반으로 나누어 두 방법으로 측정했으므로 두 열은 서로 독립인 그룹이 아니며, :ref:`대응 검정 "
+"<univariate_paired_tests>`\\ 이 적합합니다. 대응 검정은 11개의 차이 :math:`w_i`\\ 를 사용합니다. 이는 그림에 나타낸 것처럼 시료 "
+":math:`i`\\ 의 희석법 결과에서 압력 측정법 결과를 뺀 값입니다. 차이들은 서로 독립이고 정규분포를 따른다고 가정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With all 11 samples, :math:`\\overline{w} = -6.27` and :math:`s_w = 11.77`, so :math:`z = -1.77`. "
+"If the two methods had the same mean, a :math:`z`-value at least this far from zero would occur in"
+" 10.7% of cases, using the :math:`t`-distribution with 10 degrees of freedom. The 95% confidence "
+"interval is :math:`-14.2 \\leq \\mu_w \\leq 1.6`, where :math:`\\mu_w = \\mu_{\\text{D}} - "
+"\\mu_{\\text{M}}`."
+msgstr ""
+"11개 시료를 모두 사용하면 :math:`\\overline{w} = -6.27`\\ 이고 :math:`s_w = 11.77`\\ 이므로 :math:`z = -1.77`\\ "
+"입니다. 두 방법의 평균이 같다면, 적어도 이만큼 0에서 떨어진 :math:`z`-값은 자유도가 10인 :math:`t`-분포를 사용할 때 10.7%의 경우에 나타날 것입니다."
+" 95% 신뢰구간은 :math:`-14.2 \\leq \\mu_w \\leq 1.6`\\ 이며, 여기서 :math:`\\mu_w = \\mu_{\\text{D}} - "
+"\\mu_{\\text{M}}`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The second sample is the only one where the dilution result is much larger than the manometric "
+"result (26 against 3), which points to a recording or laboratory error that should be "
+"investigated. Omitting the second sample and repeating the analysis gives :math:`\\overline{w} = "
+"-9.20`, :math:`s_w = 7.00` and :math:`z = -4.15`, with the confidence interval :math:`-14.2 \\leq "
+"\\mu_w \\leq -4.2`; this is a result that is much more aligned with the plotted data."
+msgstr ""
+"두 번째 시료는 희석법의 결과가 압력 측정법의 결과보다 훨씬 큰(3에 비해 26) 유일한 시료입니다. 이는 기록 오류나 실험실 오류가 있었을 가능성을 나타내므로 조사해야 "
+"합니다. 두 번째 시료를 제외하고 분석을 되풀이하면 :math:`\\overline{w} = -9.20`, :math:`s_w = 7.00`, :math:`z = "
+"-4.15`\\ 이고, 신뢰구간은 :math:`-14.2 \\leq \\mu_w \\leq -4.2`\\ 입니다. 이 결과는 그림으로 나타낸 데이터와 훨씬 더 잘 맞습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The answers to the two parts of the question:"
+msgstr "이 문제의 두 부분에 대한 답은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With all 11 samples the interval includes zero, so the data do not show a systematic difference "
+"between the two methods at the 95% level. Without the second sample the interval excludes zero: "
+"the dilution method reads lower than the manometric method."
+msgstr ""
+"11개 시료를 모두 사용하면 구간이 0을 포함하므로, 이 데이터는 95% 수준에서 두 방법 사이의 체계적 차이를 보이지 않습니다. 두 번째 시료를 빼면 구간은 0을 포함하지 "
+"않습니다. 즉 희석법의 측정값이 압력 측정법의 측정값보다 낮습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Without the second sample the dilution method reads lower by about 9 units (between 4 and 14 "
+"units), which is large beside results that range from 8 to 33. A difference of that size matters "
+"in practice."
+msgstr ""
+"두 번째 시료를 빼면 희석법의 측정값은 약 9단위(4단위와 14단위 사이) 낮습니다. 결과의 범위가 8에서 33까지라는 점에 비추어 보면 이는 큰 차이입니다. 이 정도 크기의 "
+"차이는 실무에서 중요합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You may have discovered/used the ``scipy.stats.ttest_rel(...)`` function, which does a paired "
+"test. If you know what you are doing with this function, you are welcome to use it; however I'm "
+"reluctant to advocate its use at this point, because these exercises are all about understanding "
+"what is going on with confidence intervals and calculating them yourself."
+msgstr ""
+"대응 검정을 하는 ``scipy.stats.ttest_rel(...)`` 함수를 발견했거나 사용했을 수도 있습니다. 이 함수로 무엇을 하는지 알고 있다면 사용해도 됩니다. "
+"그러나 지금 단계에서는 이 함수의 사용을 권하고 싶지 않습니다. 이 연습 문제들의 목적은 신뢰구간이 어떻게 작용하는지 이해하고 직접 계산해 보는 것이기 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Plot the cumulative probability function for the normal distribution and the "
+":math:`t`-distribution on the same plot."
+msgstr "정규분포와 :math:`t`-분포의 누적확률 함수를 같은 그림에 그리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use 6 degrees of freedom for :math:`t`-distribution."
+msgstr ":math:`t`-분포의 자유도는 6을 사용하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Repeat the plot for a larger number of degrees of freedom."
+msgstr "더 큰 자유도에 대해 그림을 다시 그리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "At which point is the :math:`t`-distribution indistinguishable from the normal distribution?"
+msgstr "어느 시점에서 :math:`t`-분포를 정규분포와 구별할 수 없게 됩니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the practical implication of this result?"
+msgstr "이 결과는 실무에서 무엇을 뜻합니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Two panels of the cumulative probability against z, from -5 to 5, each with the normal "
+"distribution as dots and a t-distribution as a line. In the left panel, with 6 degrees of freedom,"
+" the line lies above the dots in the lower tail and below them in the upper tail. In the right "
+"panel, with 35 degrees of freedom, the line passes through the dots."
+msgstr ""
+"-5에서 5까지의 z에 대해 누적확률을 나타낸 두 개의 패널. 각각 정규분포를 점으로, t-분포를 선으로 나타냅니다. 자유도가 6인 왼쪽 패널에서는 선이 아래쪽 꼬리에서는 "
+"점들보다 위에 있고 위쪽 꼬리에서는 점들보다 아래에 있습니다. 자유도가 35인 오른쪽 패널에서는 선이 점들을 지나갑니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The above source code and figure output show that the :math:`t`-distribution is hard to tell apart"
+" from the normal distribution above about 40 degrees of freedom, where its 95% critical value, "
+":math:`c_t`, is within about 3% of the normal distribution's :math:`c_n = 1.96`. This means that "
+"when we deal with large sample sizes (over about 40 samples), then we can use critical values from"
+" the normal distribution rather than the :math:`t`-distribution. Furthermore, it indicates that "
+"our estimate of the variance is a pretty good estimate of the population variance for largish "
+"sample sizes."
+msgstr ""
+"위의 소스 코드와 출력된 그림은, 자유도가 약 40을 넘으면 :math:`t`-분포를 정규분포와 구별하기 어렵다는 것을 보여 줍니다. 이때 그 95% 임계값 "
+":math:`c_t`\\ 와 정규분포의 :math:`c_n = 1.96`\\ 의 차이는 약 3% 이내입니다. 이는 표본 크기가 클 때(표본 약 40개 이상)에는 "
+":math:`t`-분포의 임계값 대신 정규분포의 임계값을 사용할 수 있다는 뜻입니다. 또한 표본 크기가 꽤 크면 분산의 추정치가 모집단 분산을 상당히 잘 추정한다는 것도 "
+"나타냅니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Explain why tests of differences are insensitive to unit changes. If this were not the case, then "
+"one could show a significant difference for a weight-loss supplement when measuring waist size in "
+"millimetres, yet show no significant difference when measuring in inches!"
+msgstr ""
+"차이의 검정이 단위의 변경에 영향을 받지 않는 이유를 설명하십시오. 그렇지 않다면 체중 감량 보조제에 대해, 허리둘레를 밀리미터로 측정하면 유의한 차이를 보이고 인치로 측정하면"
+" 유의한 차이를 보이지 않을 수도 있을 것입니다!"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A food production facility fills bags with potato chips. The advertised bag weight is 35.0 grams."
+"  But, the current bagging system is set to fill bags with a mean weight of 37.4 grams, and this "
+"done so that only 1% of bags have a weight of 35.0 grams or less."
+msgstr ""
+"한 식품 생산 시설에서 봉지에 감자칩을 채웁니다. 표시된 봉지 중량은 35.0그램입니다. 그러나 현재의 포장 시스템은 평균 중량이 37.4그램이 되도록 설정되어 있습니다. 이는"
+" 중량이 35.0그램 이하인 봉지가 1%만 나오도록 하기 위한 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Back-calculate the standard deviation of the bag weights, assuming a normal distribution."
+msgstr "정규분포를 가정하고, 봉지 중량의 표준편차를 거꾸로 계산하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Out of 1000 customers, how many are lucky enough to get 40.0 grams or more of potato chips in "
+"their bags?"
+msgstr "고객 1000명 가운데 운 좋게 감자칩이 40.0그램 이상 들어 있는 봉지를 받는 사람은 몇 명입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Find the :math:`z`-value below which 1% of the area under the normal distribution lies. From the "
+"tables this is -2.326."
+msgstr "정규분포 아래 면적의 1%가 그보다 아래에 있게 되는 :math:`z`-값을 찾습니다. 표에서 이 값은 -2.326입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Then solve for :math:`\\sigma`:"
+msgstr "그런 다음 :math:`\\sigma`\\ 에 대해 풉니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
+msgstr "40.0그램 이상일 확률은 해당하는 :math:`z`-값보다 위쪽의 면적입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The exact answer is ``(1 - scipy.stats.norm.cdf(2.52))*1000 = 5.87``, though using tables you "
+"could use the value corresponding to :math:`z=2.5`, which is 99.38%, which is the area below that "
+"z-value. The area above it is 0.62%, corresponding to 6.2 people. The answer is 5, 6 or 7 people, "
+"depending on the rounding."
+msgstr ""
+"정확한 답은 ``(1 - scipy.stats.norm.cdf(2.52))*1000 = 5.87``\\ 입니다. 표를 사용한다면 :math:`z=2.5`\\ 에 해당하는 값인 "
+"99.38%를 사용할 수도 있으며, 이는 그 z-값보다 아래쪽의 면적입니다. 그 위쪽의 면적은 0.62%이며, 이는 6.2명에 해당합니다. 반올림에 따라 답은 5명, 6명 또는"
+" 7명입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A food production facility fills bags with potato chips with an advertised bag weight of 50.0 "
+"grams."
+msgstr "한 식품 생산 시설에서 표시된 봉지 중량이 50.0그램인 봉지에 감자칩을 채웁니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Suppose regulations require that at most 1.5% of customers may receive a bag containing less than "
+"the advertised weight. At what setting should you put the target fill weight to meet this "
+"requirement exactly? The check-weigher on the bagging system shows the long-term standard "
+"deviation for weight is about 2.8 grams."
+msgstr ""
+"규정에 따라 표시된 중량보다 적게 들어 있는 봉지를 받는 고객이 최대 1.5%여야 한다고 합시다. 이 요구 조건을 정확히 만족시키려면 목표 충전 중량을 얼마로 설정해야 합니까?"
+" 포장 시스템의 중량 검사기에 따르면 중량의 장기 표준편차는 약 2.8그램입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Out of 100 customers, how many are lucky enough to get 55.0 grams or more of potato chips in their"
+" bags?"
+msgstr "고객 100명 가운데 운 좋게 감자칩이 55.0그램 이상 들어 있는 봉지를 받는 사람은 몇 명입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Given that it is a long-term standard deviation, we have :math:`\\sigma = 2.8\\,\\text{grams}`. "
+"Find the :math:`z`-value below which 1.5% of the area under the normal distribution lies. From the"
+" tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
+msgstr ""
+"장기 표준편차가 주어졌으므로 :math:`\\sigma = 2.8\\,\\text{grams}`\\ 입니다. 정규분포 아래 면적의 1.5%가 그보다 아래에 있게 되는 "
+":math:`z`-값을 찾습니다. 표에서 이 값은 :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Then solve for :math:`\\mu`:"
+msgstr "그런 다음 :math:`\\mu`\\ 에 대해 풉니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The target fill weight should be set at 56.08 grams."
+msgstr "목표 충전 중량은 56.08그램으로 설정해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"From the prior answer, we can see many customers will receive a bag with 55.0 grams or more. The "
+"probability of 55.0 grams or more is the area above the corresponding :math:`z`-value:"
+msgstr ""
+"앞의 답에서 많은 고객이 55.0그램 이상 들어 있는 봉지를 받게 된다는 것을 알 수 있습니다. 55.0그램 이상일 확률은 해당하는 :math:`z`-값보다 위쪽의 면적입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The exact answer is ``(1 - scipy.stats.norm.cdf(-0.385))*100 = 64.99``, so around 65 customers out"
+" of every 100 (you might have a slightly different number if you used tables to answer your "
+"question - make sure you can use the statistical tables to answer this problem too.)"
+msgstr ""
+"정확한 답은 ``(1 - scipy.stats.norm.cdf(-0.385))*100 = 64.99``\\ 이므로, 고객 100명 가운데 약 65명입니다(표를 사용하여 답했다면"
+" 숫자가 조금 다를 수 있습니다. 통계표를 사용하여 이 문제를 풀 수도 있어야 합니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The following confidence interval is reported by our company for the amount of sulphur dioxide "
+"measured in parts per billion (ppb) that we send into the atmosphere."
+msgstr "우리 회사는 대기로 내보내는 이산화황의 양을 십억분율(ppb) 단위로 측정하여 다음과 같은 신뢰구간을 보고합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Only :math:`n=21` raw data points (one data point measured per day) were used to calculate that "
+"90% confidence interval. A :math:`z`-value would have been calculated as an intermediate step to "
+"get the final confidence interval, where :math:`z = \\displaystyle \\frac{\\overline{x} - \\mu}{s "
+"/ \\sqrt{n}}`."
+msgstr ""
+"이 90% 신뢰구간을 계산하는 데는 원자료의 데이터 점 :math:`n=21`\\ 개만 사용했습니다(하루에 한 번 측정). 최종 신뢰구간을 얻기 위한 중간 단계에서 "
+":math:`z`-값을 계산했을 것이며, 여기서 :math:`z = \\displaystyle \\frac{\\overline{x} - \\mu}{s / "
+"\\sqrt{n}}`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What assumptions were made about those 21 raw data points to compute the above confidence "
+"interval?"
+msgstr "위의 신뢰구간을 계산하기 위해 이 원자료의 데이터 점 21개에 대해 어떤 가정을 했습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Which lower and upper critical values would have been used for :math:`z`? That is, which critical "
+"values are used before unpacking the final confidence interval as shown above."
+msgstr ":math:`z`\\ 의 하한 임계값과 상한 임계값으로 어떤 값을 사용했겠습니까? 즉 위에 나타낸 최종 신뢰구간으로 풀어 쓰기 전에 사용하는 임계값은 무엇입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the standard deviation, :math:`s`, of the raw data?"
+msgstr "원자료의 표준편차 :math:`s`\\ 는 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Today's sulphur dioxide reading is 460 ppb and your manager wants to know what's going on; you can"
+" quickly calculate the probability of seeing a value of 460 ppb, or greater, to help judge the "
+"severity of the pollution. How many days in a 365 calendar-day year are expected to show a sulphur"
+" dioxide value of 460 ppb or higher?"
+msgstr ""
+"오늘의 이산화황 측정값은 460 ppb이며, 관리자는 무슨 일이 일어나고 있는지 알고 싶어 합니다. 오염이 얼마나 심각한지 판단하는 데 도움이 되도록, 460 ppb 이상의 "
+"값이 나올 확률을 빠르게 계산할 수 있습니다. 365일로 이루어진 한 해 동안 이산화황 값이 460 ppb 이상일 것으로 예상되는 날은 며칠입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Explain clearly why a wide confidence interval is not desirable, from an environmental "
+"perspective."
+msgstr "환경의 관점에서 넓은 신뢰구간이 바람직하지 않은 이유를 명확하게 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 21 data points are independent, and either come from a normal distribution or are numerous "
+"enough for their mean to be close to normally distributed. With skewed data and :math:`n = 21` the"
+" 90% level is approximate."
+msgstr ""
+"데이터 점 21개는 서로 독립이며, 정규분포에서 나왔거나, 그 평균이 정규분포에 가까울 만큼 개수가 많습니다. 데이터가 치우쳐 있고 :math:`n = 21`\\ 이면 90% "
+"수준은 근사적입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"From the :math:`t`-distribution at 20 degrees of freedom, with 5% in each tail: :math:`c_t = 1.72`"
+" = ``scipy.stats.t.ppf(0.95, df=20)``. The :math:`t`-distribution is used because the standard "
+"deviation is estimated, rather than being a population deviation."
+msgstr ""
+"자유도가 20이고 각 꼬리에 5%가 있는 :math:`t`-분포에서 :math:`c_t = 1.72` = ``scipy.stats.t.ppf(0.95, df=20)``\\ "
+"입니다. 표준편차가 모집단의 표준편차가 아니라 추정한 값이므로 :math:`t`-분포를 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The standard deviation may be calculated from:"
+msgstr "표준편차는 다음에서 계산할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Note the very large standard deviation relative to the confidence interval range. This is the "
+"reason why so many data points were taken (21), to calculate the average, because the raw data "
+"comes from a distribution with such a large variation."
+msgstr ""
+"신뢰구간의 범위에 비해 표준편차가 매우 크다는 점에 유의하십시오. 원자료가 이렇게 변동이 큰 분포에서 나오기 때문에, 평균을 계산하는 데 이렇게 많은 데이터 점(21개)을 취한"
+" 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A standard deviation this large, beside the sample mean of 181.9 ppb found in the next part, shows"
+" that the readings cannot be normally distributed: a normal distribution with this mean and "
+"standard deviation would put about 12% of the readings below zero, which is physically impossible."
+" The readings come from a right-skewed distribution, such as the log-normal."
+msgstr ""
+"다음 부분에서 구하는 표본 평균 181.9 ppb에 비추어 이렇게 큰 표준편차는, 측정값이 정규분포를 따를 수 없다는 것을 보여 줍니다. 평균과 표준편차가 이와 같은 "
+"정규분포에서는 측정값의 약 12%가 0보다 작을 텐데, 이는 물리적으로 불가능합니다. 측정값은 로그정규분포와 같이 오른쪽으로 치우친 분포에서 나옵니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability calculation requires a mean value. Our best guess for the mean is the midpoint of "
+"the confidence interval, which is always symmetric about the estimated process mean, "
+":math:`\\overline{x} = \\displaystyle \\frac{240.2-123.6}{2} + 123.6 = 181.9`. Note that this is "
+"not the value for :math:`\\mu`, since :math:`\\mu` is unknown. A single new reading scatters about"
+" :math:`\\overline{x}` with a standard deviation of :math:`s\\sqrt{1 + 1/n}`, which is slightly "
+"more than :math:`s` because :math:`\\overline{x}` is itself an estimate."
+msgstr ""
+"확률을 계산하려면 평균값이 필요합니다. 평균에 대한 가장 좋은 추정값은 신뢰구간의 중점입니다. 신뢰구간은 항상 추정한 공정 평균에 대해 대칭이므로 "
+":math:`\\overline{x} = \\displaystyle \\frac{240.2-123.6}{2} + 123.6 = 181.9`\\ 입니다. "
+":math:`\\mu`\\ 는 알 수 없으므로, 이것은 :math:`\\mu`\\ 의 값이 아니라는 점에 유의하십시오. 새로운 측정값 하나는 "
+":math:`\\overline{x}` 주위에 :math:`s\\sqrt{1 + 1/n}`\\ 의 표준편차로 흩어집니다. 이 값은 :math:`s`\\ 보다 조금 크며, 이는 "
+":math:`\\overline{x}` 자체가 추정치이기 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If the daily readings were normally distributed, the probability would be ``1 - "
+"scipy.stats.t.cdf(1.75, df=20)``, which is 4.7%, or about 17 days in the year (some variation is "
+"expected, if you have used a statistical table). Because the readings are right-skewed, this is a "
+"rough figure."
+msgstr ""
+"매일의 측정값이 정규분포를 따른다면 확률은 ``1 - scipy.stats.t.cdf(1.75, df=20)``\\ 이며, 이는 4.7%, 즉 한 해에 약 17일입니다(통계표를"
+" 사용했다면 답이 조금 다를 수 있습니다). 측정값이 오른쪽으로 치우쳐 있으므로 이는 대략적인 수치입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A wide confidence interval implies that our sulphur dioxide emissions are extremely variable (the "
+"confidence interval bounds are a strong function of the process standard deviation). Some days we "
+"are putting more pollution up into the air and balancing it out with lower pollution on other "
+"days. Those days with high pollution are more environmentally detrimental."
+msgstr ""
+"신뢰구간이 넓다는 것은 이산화황 배출량의 변동이 매우 크다는 것을 뜻합니다(신뢰구간의 한계는 공정의 표준편차에 크게 좌우됩니다). 어떤 날에는 대기로 더 많은 오염 물질을 "
+"내보내고, 다른 날에는 오염이 적어 균형이 맞습니다. 오염이 심한 그런 날들이 환경에 더 해롭습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A common unit operation in the pharmaceutical area is to uniformly blend powders for tablets. One "
+"such unit is illustrated below (figure `taken from Wikipedia "
+"<https://en.wikipedia.org/wiki/Industrial_mixer>`_). In this question we consider blending a "
+"lubricant (magnesium stearate, an inactive excipient), a binder, and the active ingredient. The "
+"mixing process is tracked using a wireless near infrared (NIR) probe embedded in a V-blender. The "
+"mixer is stopped when the NIR spectra become stable. A new supplier of magnesium stearate is being"
+" considered that will save $ 294,000 per year."
+msgstr ""
+"제약 분야에서 흔한 단위 조작 가운데 하나는 정제를 만들기 위해 분말을 균일하게 혼합하는 것입니다. 그런 장치 하나를 아래에 나타냈습니다(그림 `출처: Wikipedia "
+"<https://en.wikipedia.org/wiki/Industrial_mixer>`__). 이 문제에서는 활택제(스테아르산 마그네슘, 비활성 부형제), 결합제, 유효 "
+"성분의 혼합을 살펴봅니다. 혼합 과정은 V형 혼합기에 내장한 무선 근적외선(NIR) 프로브로 추적합니다. NIR 스펙트럼이 안정되면 혼합기를 멈춥니다. 연간 294,000달러를"
+" 절약할 수 있는 스테아르산 마그네슘의 새로운 공급업체를 검토하고 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A drawing of a V-blender: a V-shaped vessel that holds small spheres of three colours, mounted on "
+"a horizontal axis between two supports. A curved arrow shows that the vessel rotates about that "
+"axis."
+msgstr ""
+"V형 혼합기를 나타낸 그림. 세 가지 색의 작은 구가 들어 있는 V자 모양의 용기가 두 지지대 사이의 수평축에 설치되어 있습니다. 굽은 화살표는 용기가 그 축을 중심으로 "
+"회전한다는 것을 보여 줍니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 15 most recent runs with the current magnesium stearate supplier had an average mixing time of"
+" 2715 seconds, and a standard deviation of 390 seconds. So far you have run 6 batches from the new"
+" supplier, and the average mixing time of these runs is 3115 seconds with a standard deviation of "
+"452 seconds. Your manager is not happy with these results so far - this extra mixing time will "
+"actually cost you more money via lost production."
+msgstr ""
+"스테아르산 마그네슘의 현재 공급업체를 사용한 가장 최근의 15회 실험에서는 평균 혼합 시간이 2715초이고 표준편차가 390초였습니다. 지금까지 새로운 공급업체로 6개 배치를 "
+"생산했으며, 이 실험들의 평균 혼합 시간은 3115초이고 표준편차는 452초입니다. 관리자는 지금까지의 이 결과에 만족하지 않습니다. 혼합 시간이 늘어나면 생산 손실로 실제로는"
+" 비용이 더 들기 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The manager wants to revert back to the original supplier, but is leaving the decision up to you; "
+"what would be your advice?  Show all calculations and describe any additional assumptions, if "
+"required."
+msgstr ""
+"관리자는 원래의 공급업체로 되돌아가기를 원하지만, 결정은 여러분에게 맡기고 있습니다. 여러분은 어떻게 조언하겠습니까? 모든 계산을 보이고, 필요하면 추가 가정도 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question, similar to most real statistical problems, is open-ended. This problem considers "
+"whether a significant difference has occurred. And in many cases, even though there is significant"
+" difference, it has to be weighed up whether there is a *practical* difference as well, together "
+"with the potential of saving money (increased profit)."
+msgstr ""
+"이 문제는 대부분의 실제 통계 문제와 마찬가지로 정답이 하나로 정해져 있지 않습니다. 이 문제에서는 유의한 차이가 생겼는지를 살펴봅니다. 그리고 많은 경우에 유의한 차이가 "
+"있더라도, **실용적인** 차이도 있는지를 비용 절감(이익 증가)의 가능성과 함께 따져 보아야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You should always state any assumptions you make, compute a confidence interval for the difference"
+" and interpret it."
+msgstr "항상 모든 가정을 밝히고, 차이의 신뢰구간을 계산하여 해석해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The decision is one of whether the new material leads to a significant difference in the mixing "
+"time. It is desirable, from a production point of view, that the new mixing time is shorter, or at"
+" least the same. Some notation:"
+msgstr ""
+"결정해야 할 것은 새로운 재료가 혼합 시간에 유의한 차이를 가져오는지 여부입니다. 생산의 관점에서는 새로운 혼합 시간이 더 짧거나 적어도 같은 것이 바람직합니다. 표기는 다음과"
+" 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assumptions required to compare the two groups:"
+msgstr "두 그룹을 비교하는 데 필요한 가정:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The individual samples within each group were taken independently, so that the central limit "
+"theorem applies to the two group means."
+msgstr "각 그룹 안의 개별 표본은 서로 독립적으로 취했으며, 따라서 두 그룹의 평균에 중심극한정리를 적용할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Assume the individual samples within each group are from a normal distribution as well."
+msgstr "각 그룹 안의 개별 표본은 정규분포에서 나온 것이라고도 가정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the two populations have the same variance, so that the two estimates, :math:`s_B^2` and "
+":math:`s_A^2`, can be pooled."
+msgstr "두 모집단의 분산이 같다고 가정합니다. 그래야 두 추정치 :math:`s_B^2`\\ 과 :math:`s_A^2`\\ 을 합동할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using the pooled variance implies that the :math:`z`-value follows the :math:`t`-distribution."
+msgstr "합동 분산을 사용한다는 것은 :math:`z`-값이 :math:`t`-분포를 따른다는 것을 뜻합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The mean of each group (before and after) is independent of the other (very likely true)."
+msgstr "(변경 전과 변경 후의) 각 그룹의 평균은 서로 독립입니다(사실일 가능성이 매우 높습니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"No other factors were changed, other than the raw material (we can only hope, though in practice "
+"this is often not true, and a paired test would eliminate any differences like this)."
+msgstr ""
+"원료 외에는 다른 요인을 바꾸지 않았습니다(이는 기대할 수 있을 뿐이며, 실제로는 사실이 아닌 경우가 많습니다. 대응 검정을 사용하면 이런 차이를 없앨 수 있습니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Calculating the pooled variance:"
+msgstr "합동 분산을 계산하면 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Computing the z-value for this difference:"
+msgstr "이 차이의 z-값을 계산하면 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability of a :math:`z`-value this low, or lower, can be found using the "
+":math:`t`-distribution at 6 + 15 - 2 = 19 degrees of freedom (because the standard deviation is an"
+" estimate, not a population value). Using tables, a value between 0.025 and 0.05 is found (the "
+"exact value is ``scipy.stats.t.cdf(-2.03, df=19) = 0.0283``, or 2.83%). This is a one-sided "
+"reading, for the question \"is the new material slower?\": if the two materials had the same mean "
+"mixing time, a difference at least this large in that direction would occur in 2.8% of cases. "
+"Factors such as operators, and other process conditions could have affected the 6 new runs."
+msgstr ""
+":math:`z`-값이 이만큼 낮거나 더 낮을 확률은 자유도가 6 + 15 - 2 = 19인 :math:`t`-분포를 사용하여 구할 수 있습니다(표준편차가 모집단 값이 아니라 "
+"추정치이기 때문입니다). 표를 사용하면 0.025와 0.05 사이의 값을 얻습니다(정확한 값은 ``scipy.stats.t.cdf(-2.03, df=19) = 0.0283``,"
+" 즉 2.83%입니다). 이는 \"새로운 재료가 더 느립니까?\"라는 질문에 대한 단측 해석입니다. 즉 두 재료의 평균 혼합 시간이 같다면, 그 방향으로 적어도 이만큼 큰 "
+"차이는 2.8%의 경우에 나타날 것입니다. 작업자나 다른 공정 조건과 같은 요인이 새로운 6회의 실험에 영향을 주었을 수도 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Alternatively, and this is the way I prefer to look at these sort of questions, is to create a "
+"confidence interval. At the 95% level, the value of :math:`c_t` in the equation below, using 19 "
+"degrees of freedom is ``scipy.stats.t.ppf(0.975, df=19) = 2.09`` (any value close to this from the"
+" tables is acceptable):"
+msgstr ""
+"다른 방법은 신뢰구간을 만드는 것이며, 저는 이런 종류의 문제를 이 방법으로 보는 것을 선호합니다. 95% 수준에서 자유도 19를 사용하면 아래 식의 :math:`c_t` 값은"
+" ``scipy.stats.t.ppf(0.975, df=19) = 2.09``\\ 입니다(표에서 얻은 이에 가까운 값이면 무엇이든 괜찮습니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This interval is two-sided, and it spans zero: at the 95% level the data do not show a difference "
+"between the current and new magnesium stearate in either direction. The one-sided 2.8% corresponds"
+" to a two-sided tail area of 5.7%, just above the 5% that a 95% interval leaves out, so the two "
+"readings describe the same borderline evidence that the new material mixes more slowly."
+msgstr ""
+"이 구간은 양측 구간이며 0을 포함합니다. 즉 95% 수준에서 이 데이터는 현재의 스테아르산 마그네슘과 새로운 스테아르산 마그네슘 사이에 어느 방향으로도 차이를 보이지 "
+"않습니다. 단측 2.8%는 양측 꼬리 면적 5.7%에 해당하며, 이는 95% 구간이 남겨 두는 5%를 조금 넘습니다. 따라서 두 해석은 새로운 재료가 더 느리게 혼합된다는, "
+"경계에 있는 같은 증거를 나타냅니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Zero lies close to one end of the interval, so a small change in the data would exclude it, and "
+"that should give you pause from a practical point of view (this is why I prefer the confidence "
+"interval - you get a better interpretation of the result). The 12 seconds by which the interval "
+"extends beyond zero is short when compared to average mixing times of around 3000 seconds, with "
+"standard deviations of 400 seconds, while the other end of the interval allows the new material to"
+" be slower by as much as 812 seconds. The practical recommendation is that the new excipient has "
+"longer mixing times, so \"*revert to using the previous excipient*\"."
+msgstr ""
+"0은 구간의 한쪽 끝에 가까우므로 데이터가 조금만 달라져도 구간이 0을 포함하지 않게 됩니다. 실용적인 관점에서는 이 점을 신중하게 생각해 보아야 합니다(그래서 저는 신뢰구간을"
+" 선호합니다. 결과를 더 잘 해석할 수 있기 때문입니다). 구간이 0을 넘어 이어지는 12초는, 표준편차가 400초이고 평균 혼합 시간이 약 3000초라는 점에 비추어 보면 "
+"짧습니다. 반면 구간의 다른 쪽 끝에 따르면 새로운 재료가 최대 812초까지 더 느릴 수 있습니다. 실용적인 권고는, 새로운 부형제는 혼합 시간이 더 길므로 \"**이전의 "
+"부형제로 되돌아가십시오**\"입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One other aspect of this problem that might bother you is the low number of runs (batches) used. "
+"Let's take a look at how sensitive the confidence interval is to that. Assume that we perform one "
+"extra run with the new excipient (:math:`n_A = 7` now), and assume the pooled variance, "
+":math:`s_p^2 = 165838` remains the same with this new run. The new confidence interval is:"
+msgstr ""
+"이 문제에서 마음에 걸릴 수 있는 또 하나의 점은 실험(배치)의 횟수가 적다는 것입니다. 신뢰구간이 이에 얼마나 민감한지 살펴봅시다. 새로운 부형제로 실험을 한 번 더 한다고 "
+"가정하고(이제 :math:`n_A = 7`), 이 새로운 실험을 해도 합동 분산 :math:`s_p^2 = 165838`\\ 은 그대로라고 가정합시다. 새로운 신뢰구간은 다음과"
+" 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So comparing this :math:`\\pm 390` with 7 runs, to the :math:`\\pm 412` with 6 runs, shows that "
+"the confidence interval shrinks in quite a bit, much more than the 12 seconds by which the "
+"interval extends beyond zero. Of course we don't know what the new :math:`\\overline{x}_B - "
+"\\overline{x}_A` will be with 7 runs, so my recommendation would be to perform at least one more "
+"run with the new excipient, but I suspect that the new run would show there to be a significant "
+"difference, and statistically confirm that we should \"*revert to using the previous excipient*\"."
+msgstr ""
+"실험이 7회일 때의 :math:`\\pm 390`\\ 을 6회일 때의 :math:`\\pm 412`\\ 와 비교하면, 신뢰구간이 상당히 줄어든다는 것을 알 수 있습니다. "
+"줄어드는 폭은 구간이 0을 넘어 이어지는 12초보다 훨씬 큽니다. 물론 실험이 7회일 때 새로운 :math:`\\overline{x}_B - \\overline{x}_A`\\ "
+"가 얼마일지는 알 수 없습니다. 따라서 저는 새로운 부형제로 적어도 한 번 더 실험하기를 권합니다. 그러나 새로운 실험을 하면 유의한 차이가 있는 것으로 나타나, \"**이전의"
+" 부형제로 되돌아가야**\" 한다는 것이 통계적으로 확인되리라고 짐작합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"List an advantage of using a paired test over an unpaired test. Give an example, not from this "
+"book, that illustrates your answer."
+msgstr "비대응 검정에 비해 대응 검정을 사용할 때의 장점을 하나 드십시오. 이 책에 나오지 않는 예를 사용하여 답을 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One primary advantage of pairing is that anything which affects both members of a pair equally is "
+"eliminated, even when it differs from one pair to the next. For example, a bias in the measurement"
+" of a pair will cancel out when calculating the difference of that pair. Any example is suitable "
+"as an answer: e.g. laboratory miscalibration; an offset in an on-line sensor, *etc*."
+msgstr ""
+"짝짓기의 주된 장점 가운데 하나는, 한 쌍의 두 구성원에 똑같이 영향을 주는 것은 쌍마다 다르더라도 모두 제거된다는 것입니다. 예를 들어 한 쌍의 측정에 있는 편향은 그 쌍의 "
+"차이를 계산할 때 상쇄됩니다. 적절한 예라면 무엇이든 답이 될 수 있습니다. 예를 들면 실험실의 교정 오류나 온라인 센서의 오프셋 등입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Other advantages are that the raw data do not need to be normally distributed, only the paired "
+"differences."
+msgstr "다른 장점은 원자료가 정규분포를 따를 필요가 없고, 짝을 이룬 차이만 정규분포를 따르면 된다는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing also replaces the randomization over all the trials of the unpaired case (often a costly "
+"extra expense) with a randomization inside each pair: the order, or position, of A and B is chosen"
+" at random. The pairs must be independent of each other (that's much easier to assume, and often "
+"true). For example testing drug A and B on a person, some time apart and in a random order. The "
+"pairs are run on the same person, but each person in the drug trial is independent of the other."
+msgstr ""
+"또한 짝짓기를 사용하면, 비대응 검정에서 모든 시험에 대해 하는 무작위화(추가 비용이 많이 드는 경우가 많습니다)가 각 쌍 안에서의 무작위화로 바뀝니다. 즉 A와 B의 순서나 "
+"위치를 무작위로 정합니다. 쌍들은 서로 독립이어야 합니다(이는 훨씬 더 쉽게 가정할 수 있으며, 사실인 경우가 많습니다). 예를 들어 한 사람에게 약 A와 약 B를 시간 간격을"
+" 두고 무작위 순서로 시험하는 경우입니다. 한 쌍은 같은 사람에게서 얻지만, 약물 시험에 참여하는 각 사람은 서로 독립입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"An *unpaired* test to distinguish between group A and group B was performed with 18 runs: 9 "
+"samples for group A and 9 samples for group B. The pooled variance was 86 units."
+msgstr ""
+"그룹 A와 그룹 B를 구별하기 위한 **비대응** 검정을 18회의 실험으로 수행했습니다. 표본은 그룹 A에 9개, 그룹 B에 9개입니다. 합동 분산은 86단위였습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Also, a *paired* test on group A and group B was performed with 9 runs. After calculating the "
+"paired differences, the variance of these differences was found to be 79 units."
+msgstr "또한 그룹 A와 그룹 B에 대해 9회의 실험으로 **대응** 검정도 수행했습니다. 짝을 이룬 차이를 계산한 결과, 이 차이들의 분산은 79단위였습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Discuss, in the context of this example, an advantage of paired tests over unpaired tests. Assume "
+"95% confidence intervals, and that the true result was one of \"no significant difference between "
+"method A and method B\". Give numeric values from this example to substantiate your answer."
+msgstr ""
+"이 예에 비추어, 비대응 검정에 비해 대응 검정이 가지는 장점을 논의하십시오. 95% 신뢰구간을 사용하고, 참 결과는 \"방법 A와 방법 B 사이에 유의한 차이가 "
+"없음\"이었다고 가정하십시오. 이 예의 수치를 들어 답을 뒷받침하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One advantage of the paired test is that it often gives a more sensitive result from the same "
+"number of measurements than two distinct, unpaired groups do: the 9 pairs here are 18 "
+"measurements, as many as in the unpaired case."
+msgstr ""
+"대응 검정의 한 가지 장점은, 측정 횟수가 같을 때 서로 다른 두 비대응 그룹보다 더 민감한 결과를 주는 경우가 많다는 것입니다. 여기서 9개의 쌍은 측정값 18개이며, "
+"비대응의 경우와 개수가 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Construct the confidence interval for both cases, substitute in these values and then compare the "
+"confidence intervals. The equations for both confidence intervals are derived directly from the "
+":math:`z`-value."
+msgstr "두 경우의 신뢰구간을 만들고, 이 값들을 대입한 다음, 신뢰구간을 비교하십시오. 두 신뢰구간의 식은 :math:`z`-값에서 직접 유도됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Unpaired case**:"
+msgstr "**비대응의 경우**:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`c_t` value for the unpaired case is from the :math:`t`-distribution with 16 degrees of "
+"freedom, a value of around 2.12."
+msgstr "비대응의 경우 :math:`c_t` 값은 자유도가 16인 :math:`t`-분포에서 구하며, 약 2.12입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "**Paired case**:"
+msgstr "**대응의 경우**:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this case the vector of differences is :math:`w`, and by the central limit theorem its mean is "
+"distributed as :math:`\\overline{w} \\sim \\mathcal{N}\\left( \\mu_w , \\sigma_w^2/n \\right)`, "
+"where :math:`\\mu_w = \\mu_B - \\mu_A`, but we use the estimated variance, :math:`s_w^2` instead."
+msgstr ""
+"이 경우 차이의 벡터는 :math:`w`\\ 이며, 중심극한정리에 따라 그 평균은 :math:`\\overline{w} \\sim \\mathcal{N}\\left( "
+"\\mu_w , \\sigma_w^2/n \\right)`\\ 을 따릅니다. 여기서 :math:`\\mu_w = \\mu_B - \\mu_A`\\ 입니다. 그러나 대신 추정한 "
+"분산 :math:`s_w^2`\\ 을 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`c_t` value for the paired case is from the :math:`t`-distribution with 8 degrees of "
+"freedom, a value of around 2.3."
+msgstr "대응의 경우 :math:`c_t` 값은 자유도가 8인 :math:`t`-분포에서 구하며, 약 2.3입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The key result of this question is that the confidence interval for the paired case is tighter "
+"(narrower) than the confidence interval from the unpaired case. Given that the true result was one"
+" of no significant difference, it implies that :math:`\\mu_A = \\mu_B` and that :math:`\\mu_w = "
+"0`. The tighter confidence interval comes from the fact that the standard deviation used for the "
+"paired case is smaller, :math:`\\sqrt{\\dfrac{79}{9}}` *vs* the :math:`\\sqrt{86 "
+"\\left(\\dfrac{1}{9} + \\dfrac{1}{9}\\right)}` from the unpaired case."
+msgstr ""
+"이 문제의 핵심 결과는 대응의 경우의 신뢰구간이 비대응의 경우의 신뢰구간보다 좁다는 것입니다. 참 결과가 유의한 차이가 없다는 것이었으므로, 이는 :math:`\\mu_A = "
+"\\mu_B`\\ 이고 :math:`\\mu_w = 0`\\ 이라는 것을 뜻합니다. 신뢰구간이 더 좁은 것은 대응의 경우에 사용하는 표준편차가 더 작기 때문입니다. 비대응의 "
+"경우에는 :math:`\\sqrt{86 \\left(\\dfrac{1}{9} + \\dfrac{1}{9}\\right)}`\\ 인 데 비해 대응의 경우에는 "
+":math:`\\sqrt{\\dfrac{79}{9}}`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two variances cannot be compared directly: 86 is the variance of one measurement, and 79 is "
+"the variance of a difference of two measurements. An unpaired difference of two measurements has a"
+" variance of :math:`2 s_P^2 = 172`. The paired differences have a variance of 79, less than half "
+"of that, because the variation from one unit to the next is common to both members of a pair and "
+"cancels."
+msgstr ""
+"두 분산은 직접 비교할 수 없습니다. 86은 측정값 하나의 분산이고, 79는 두 측정값의 차이의 분산이기 때문입니다. 짝을 이루지 않은 두 측정값의 차이의 분산은 "
+":math:`2 s_P^2 = 172`\\ 입니다. 짝을 이룬 차이의 분산은 79로, 그 절반보다 작습니다. 실험 단위마다 다른 변동은 한 쌍의 두 구성원에 공통이므로 상쇄되기"
+" 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"That reduction outweighs the larger :math:`c_t` value for the paired case (2.3 against 2.12, due "
+"to the fewer degrees of freedom), so the paired confidence interval is narrower than the unpaired "
+"confidence interval. This result holds for most cases of paired and unpaired studies, though not "
+"always."
+msgstr ""
+"이렇게 줄어드는 효과는 대응의 경우에 :math:`c_t` 값이 더 큰 것(자유도가 더 작기 때문에 2.12에 비해 2.3)보다 더 크므로, 대응의 신뢰구간은 비대응의 "
+"신뢰구간보다 좁습니다. 이 결과는 항상은 아니지만 대부분의 대응 연구와 비대응 연구에서 성립합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Each of 26 runs was made at one set of conditions: a temperature, a pH, a mixing time and a mixer "
+"type. The same property of every run was then measured with two methods: a gentle shake "
+"(``Y1GentleShake``) and a mechanical shake (``Y2MechanicalShake``). Both give their result in the "
+"same units. The code below loads the data."
+msgstr ""
+"26회의 실험을 각각 한 가지 조건의 조합, 즉 온도, pH, 혼합 시간, 혼합기 종류에서 했습니다. 그런 다음 모든 실험에서 같은 물성을 두 가지 방법으로 측정했습니다. "
+"하나는 가볍게 흔드는 방법(``Y1GentleShake``)이고 다른 하나는 기계로 흔드는 방법(``Y2MechanicalShake``)입니다. 두 방법의 결과는 단위가 "
+"같습니다. 아래의 코드는 데이터를 불러옵니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Is a paired analysis appropriate for comparing the two methods? Explain why."
+msgstr "두 방법을 비교하는 데 대응 분석이 적절합니까? 이유를 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate the 95% confidence interval for the mean difference between the two methods, and compare"
+" it with the 95% confidence interval from an unpaired analysis. Does pairing narrow the interval "
+"here?"
+msgstr "두 방법 사이의 평균 차이에 대한 95% 신뢰구간을 계산하고, 비대응 분석에서 얻은 95% 신뢰구간과 비교하십시오. 여기서 짝짓기를 하면 구간이 좁아집니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculate the mean difference separately for each mixer. What does the single mean difference from"
+" part 2 summarise?"
+msgstr "혼합기별로 평균 차이를 따로 계산하십시오. 2번에서 구한 하나의 평균 차이는 무엇을 요약합니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Yes. Both values in a row come from the same run, so the run-to-run variation that the two "
+"measurements share cancels in the difference :math:`w_i = y_{1,i} - y_{2,i}` (the gentle-shake "
+"value minus the mechanical-shake value of run :math:`i`). The paired analysis works with these 26 "
+"differences. An unpaired analysis treats the two columns as independent groups, which two "
+"measurements of the same 26 runs are not."
+msgstr ""
+"그렇습니다. 한 행의 두 값은 같은 실험에서 나온 것이므로, 두 측정값에 공통인 실험 간 변동은 차이 :math:`w_i = y_{1,i} - y_{2,i}`\\ 에서 "
+"상쇄됩니다(실험 :math:`i`\\ 의 가볍게 흔드는 방법의 값에서 기계로 흔드는 방법의 값을 뺀 것). 대응 분석은 이 26개의 차이를 사용합니다. 비대응 분석은 두 열을 "
+"서로 독립인 그룹으로 다룹니다. 그러나 같은 26회의 실험을 두 번 측정한 값은 서로 독립인 그룹이 아닙니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The gentle shake reads higher than the mechanical shake: the 95% confidence interval for the mean "
+"difference, :math:`0.83 \\leq \\mu_w \\leq 2.09`, lies entirely above zero, and the difference is "
+"positive in all 26 runs. The mean difference, 1.46, is about half of the average mechanical-shake "
+"value of 2.87, so it is large compared with what is measured. The differences are skewed to the "
+"right, with one of 6.50, so the interval is approximate. It is from the :ref:`paired test "
+"<univariate_paired_tests>`, with :math:`c_t` from the :math:`t`-distribution with :math:`n - 1 = "
+"25` degrees of freedom."
+msgstr ""
+"가볍게 흔드는 방법의 측정값은 기계로 흔드는 방법의 측정값보다 높습니다. 평균 차이의 95% 신뢰구간 :math:`0.83 \\leq \\mu_w \\leq 2.09`\\ 는 "
+"전부 0보다 위에 있고, 26회의 모든 실험에서 차이가 양수입니다. 평균 차이 1.46은 기계로 흔드는 방법의 평균값 2.87의 약 절반이므로, 측정하는 값에 비해 큽니다. "
+"차이들은 오른쪽으로 치우쳐 있고 그 가운데 하나는 6.50이므로, 이 구간은 근사적입니다. 이 구간은 :ref:`대응 검정 <univariate_paired_tests>`\\ "
+"에서 얻은 것이며, :math:`c_t`\\ 는 자유도가 :math:`n - 1 = 25`\\ 인 :math:`t`-분포에서 구했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing does not narrow the interval here. An unpaired analysis, with a pooled variance and "
+":math:`2n - 2 = 50` degrees of freedom, gives the same interval to two decimals. Pairing cancels "
+"only the variation that the two measurements share, and the mechanical shake has very little "
+"variation to share. Its standard deviation is 0.0585, against 1.60 for the gentle shake, so the "
+"differences (:math:`s_w = 1.57`) vary almost as much as the gentle-shake values do."
+msgstr ""
+"여기서는 짝짓기를 해도 구간이 좁아지지 않습니다. 합동 분산과 :math:`2n - 2 = 50`\\ 의 자유도를 사용하는 비대응 분석에서도 소수점 아래 두 자리까지 같은 "
+"구간을 얻습니다. 짝짓기는 두 측정값에 공통인 변동만 상쇄하는데, 기계로 흔드는 방법에는 공통일 수 있는 변동이 거의 없습니다. 그 표준편차는 0.0585이고, 가볍게 흔드는 "
+"방법의 표준편차는 1.60입니다. 따라서 차이들(:math:`s_w = 1.57`)은 가볍게 흔드는 방법의 값과 거의 같은 정도로 변합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The two intervals agree, but the unpaired one rests on an assumption these data do not meet. "
+"Pooling the variances assumes the two methods have :ref:`comparable spread "
+"<univariate_pooled_variance>`, and the gentle shake's standard deviation is 27 times that of the "
+"mechanical shake. The paired interval uses only the differences, so it does not need that "
+"assumption."
+msgstr ""
+"두 구간은 서로 일치하지만, 비대응 구간은 이 데이터가 만족하지 않는 가정에 바탕을 두고 있습니다. 분산을 합동할 때는 두 방법의 :ref:`퍼짐이 비슷하다고 "
+"<univariate_pooled_variance>` 가정하지만, 가볍게 흔드는 방법의 표준편차는 기계로 흔드는 방법의 27배입니다. 대응 구간은 차이만 사용하므로 그 가정이 "
+"필요하지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The difference between the two methods is not constant: it is larger in the propeller runs than in"
+" the Polytron runs, and the 95% confidence intervals for the two mixers do not overlap."
+msgstr ""
+"두 방법 사이의 차이는 일정하지 않습니다. 프로펠러를 사용한 실험에서 Polytron을 사용한 실험에서보다 더 크며, 두 혼합기의 95% 신뢰구간은 서로 겹치지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The paired interval treats the 26 differences as one sample with a single mean, :math:`\\mu_w`. "
+"Here that mean differs between the two mixers, so the interval :math:`0.83 \\leq \\mu_w \\leq "
+"2.09` from part 2 describes the average over the 14 Polytron and 12 propeller runs in this data "
+"set, and neither mixer on its own. Subtracting one constant therefore does not convert a gentle-"
+"shake result into a mechanical-shake result: the average offset is 0.54 for a Polytron run and "
+"2.54 for a propeller run."
+msgstr ""
+"대응 구간은 26개의 차이를 평균이 :math:`\\mu_w` 하나인 한 표본으로 다룹니다. 여기서는 그 평균이 두 혼합기에서 서로 다릅니다. 따라서 2번에서 구한 구간 "
+":math:`0.83 \\leq \\mu_w \\leq 2.09`\\ 는 이 데이터 집합에 있는 Polytron 실험 14회와 프로펠러 실험 12회에 대한 평균을 나타낼 뿐, "
+"어느 한 혼합기를 나타내지 않습니다. 그러므로 상수 하나를 빼는 것으로는 가볍게 흔드는 방법의 결과를 기계로 흔드는 방법의 결과로 바꿀 수 없습니다. 평균적인 차이는 "
+"Polytron 실험에서 0.54이고 프로펠러 실험에서 2.54입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are convinced that a different impeller (mixing blade) shape for your tank will lead to "
+"faster, i.e. shorter, mixing times. The choices are either an axial blade or a radial blade, as "
+"shown in this figure `from Wikipedia <https://en.wikipedia.org/wiki/Impeller>`_."
+msgstr ""
+"여러분은 탱크의 임펠러(혼합 날개) 모양을 바꾸면 혼합이 더 빨라질 것이라고, 즉 혼합 시간이 짧아질 것이라고 확신합니다. `Wikipedia에서 가져온 "
+"<https://en.wikipedia.org/wiki/Impeller>`__ 이 그림과 같이 축류 날개와 방사류 날개 가운데 선택할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Two drawings of a stirred tank with baffles, each with its flow pattern in dashed lines. On the "
+"left, with an axial impeller, the liquid flows down along the shaft, through the impeller, and "
+"back up along the walls. On the right, with a radial impeller, the liquid flows from the impeller "
+"out to the walls, where it splits into a loop above the impeller and a loop below it."
+msgstr ""
+"방해판이 있는 교반 탱크를 나타낸 그림 두 개. 각각 흐름 패턴이 파선으로 나타나 있습니다. 축류 임펠러가 있는 왼쪽 그림에서는 액체가 축을 따라 내려가 임펠러를 지나고 벽을 "
+"따라 다시 올라갑니다. 방사류 임펠러가 있는 오른쪽 그림에서는 액체가 임펠러에서 벽 쪽으로 흘러나가, 벽에서 임펠러 위쪽의 순환과 아래쪽의 순환으로 나뉩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Before obtaining approval to run some experiments, your team wants you to explain how you will "
+"interpret the experimental data. Your reply is that you will calculate the average mixing time "
+"from each blade type and then calculate a confidence interval for the difference. A team member "
+"asks you what the following 95% confidence intervals would mean:"
+msgstr ""
+"실험을 승인받기 전에 팀에서는 실험 데이터를 어떻게 해석할 것인지 설명해 달라고 합니다. 여러분은 각 날개 종류의 평균 혼합 시간을 계산한 다음, 그 차이의 신뢰구간을 "
+"계산하겠다고 대답합니다. 한 팀원이 다음 95% 신뢰구간들이 무엇을 뜻하는지 묻습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For both cases (a) explain what the confidence interval means in the context of this experiment, "
+"and (b) whether the recommendation would be to use radial or axial impellers to get the shortest "
+"mixing time."
+msgstr ""
+"두 경우 모두에 대해 (a) 이 실험에 비추어 신뢰구간이 무엇을 뜻하는지, (b) 혼합 시간을 가장 짧게 하려면 방사류 임펠러와 축류 임펠러 가운데 어느 것을 권하겠는지 "
+"설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\3. Now assume the result from your experimental test was :math:`-21 \\text{~seconds} \\leq "
+"\\mu_{\\text{Axial}} - \\mu_{\\text{Radial}} \\leq 187 \\text{~seconds}`; how can you make the "
+"confidence interval narrower?"
+msgstr ""
+"\\3. 이제 실험에서 얻은 결과가 :math:`-21 \\text{~seconds} \\leq \\mu_{\\text{Axial}} - \\mu_{\\text{Radial}}"
+" \\leq 187 \\text{~seconds}`\\ 였다고 가정하십시오. 신뢰구간을 더 좁게 하려면 어떻게 할 수 있습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval spans zero, with zero near its middle, so the data would not show a "
+"difference between the impellers at the 95% level. The interval is also wide: the data cannot rule"
+" out a long-term difference in mixing time anywhere from 453 seconds in favour of the axial "
+"impeller to 390 seconds in favour of the radial impeller. The trial is therefore inconclusive, and"
+" gives no reason to prefer either impeller: use the cheaper one, or run more experiments if a "
+"difference of this size matters. Note that the procedure used to calculate a 95% confidence "
+"interval gives an interval that misses the true difference in 5% of repeated experiments."
+msgstr ""
+"이 신뢰구간은 0을 포함하고 0이 그 한가운데에 가까우므로, 데이터는 95% 수준에서 두 임펠러 사이에 차이를 보이지 않을 것입니다. 구간도 넓습니다. 즉 데이터로는 축류 "
+"임펠러가 453초 유리한 것에서 방사류 임펠러가 390초 유리한 것까지의 장기적인 혼합 시간 차이를 배제할 수 없습니다. 따라서 이 시험으로는 결론을 내릴 수 없으며, 어느 "
+"임펠러를 선호할 이유도 없습니다. 더 저렴한 것을 사용하거나, 이 정도 크기의 차이가 중요하다면 실험을 더 하십시오. 95% 신뢰구간을 계산하는 절차에서는, 실험을 되풀이할 때"
+" 5%의 경우에 참 차이를 포함하지 않는 구간이 나온다는 점에 유의하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This confidence interval also spans zero, so the data do not show a **statistical difference** "
+"between the two impellers at the 95% level. However, zero lies close to one end of the interval, "
+"so a small change in the data would exclude it. That makes me much less comfortable recommending "
+"that there is no **practical difference** between the impellers. It often happens in these cases "
+"that by removing a single data point that the confidence interval does not span zero anymore. In "
+"this case I would recommend either impeller, but if there is no cost difference, I would prefer "
+"the radial impeller, as it might have shorter mixing times, especially if the confidence interval "
+"quoted here is only due to one observation. A careful review of the raw data would be useful in "
+"this case."
+msgstr ""
+"이 신뢰구간도 0을 포함하므로, 데이터는 95% 수준에서 두 임펠러 사이에 **통계적 차이**\\ 를 보이지 않습니다. 그러나 0이 구간의 한쪽 끝에 가까우므로, 데이터가 "
+"조금만 달라져도 구간이 0을 포함하지 않게 됩니다. 그래서 두 임펠러 사이에 **실용적 차이**\\ 가 없다고 권고하기가 훨씬 더 망설여집니다. 이런 경우에는 데이터 점 하나만"
+" 제거해도 신뢰구간이 더 이상 0을 포함하지 않게 되는 일이 자주 있습니다. 이 경우 저는 어느 임펠러든 권하겠지만, 비용 차이가 없다면 방사류 임펠러를 선호할 것입니다. 혼합"
+" 시간이 더 짧을 수도 있기 때문이며, 특히 여기에 제시한 신뢰구간이 관측값 하나 때문에 이렇게 된 것이라면 더욱 그렇습니다. 이 경우에는 원자료를 주의 깊게 검토하는 것이 "
+"유용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The confidence interval can be made narrower in 2 ways (as long as the sample mean and sample "
+"standard deviation remain stable):"
+msgstr "신뢰구간은 (표본 평균과 표본 표준편차가 안정적으로 유지된다면) 2가지 방법으로 좁힐 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use more data points, :math:`n` in both groups."
+msgstr "두 그룹 모두에서 데이터 점의 수 :math:`n`\\ 을 늘립니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Choose a lower degree of confidence, e.g. 90%  instead of 95%, which is really just an artificial "
+"reduction of the interval."
+msgstr "더 낮은 신뢰수준, 예를 들어 95% 대신 90%를 선택합니다. 이는 실제로는 구간을 인위적으로 줄이는 것일 뿐입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One can also reduce the interval by shrinking the standard deviation, but that's usually not a "
+"practical possibility. A paired test, which can also narrow the interval, is possible only if each"
+" pair of runs shares something, such as the same lot of material split between the two impellers."
+msgstr ""
+"표준편차를 줄여 구간을 좁힐 수도 있지만, 실제로는 보통 가능하지 않습니다. 대응 검정으로도 구간을 좁힐 수 있지만, 이는 각 쌍의 실험에 공통점이 있을 때에만 가능합니다. "
+"예를 들어 같은 재료 로트를 두 임펠러에 나누어 사용하는 경우입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Interpreting confidence intervals"
+msgstr "신뢰구간의 해석"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall the definition of the confidence interval is subtle: it says 95% of the time, the upper and"
+" lower bounds of the confidence interval contain the true value of the parameter; it does *not* "
+"say there is a 95% probability the true value of the parameter lies inside the bounds. That last "
+"part is incorrect because it implies the true value of the parameter can vary, which it can't: the"
+" true parameter value is fixed, only the bounds change."
+msgstr ""
+"신뢰구간의 정의에는 주의할 점이 있다는 것을 떠올리십시오. 이 정의는 95%의 경우에 신뢰구간의 상한과 하한이 모수의 참값을 포함한다는 것입니다. 모수의 참값이 그 한계 안에 "
+"있을 확률이 95%라는 말은 **아닙니다**. 뒤의 말이 옳지 않은 이유는 모수의 참값이 변할 수 있다는 뜻이 되기 때문입니다. 그러나 참값은 변할 수 없습니다. 모수의 참값은"
+" 고정되어 있고 한계만 달라집니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The paper by PJ Rousseeuw, \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991 discusses the breakdown point of a statistic."
+msgstr ""
+"PJ Rousseeuw의 논문 \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991은 통계량의 붕괴점(*breakdown point*)을 다룹니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Describe what the breakdown point is, and give two examples: one with a low breakdown point, and "
+"one with a high breakdown point. Use a vector of numbers to help illustrate your answer."
+msgstr ""
+"붕괴점이 무엇인지 설명하고 두 가지 예를 드십시오. 하나는 붕괴점이 낮은 것, 다른 하나는 붕괴점이 높은 것이어야 합니다. 숫자로 된 벡터를 사용하여 답을 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is an advantage of using robust methods over their \"classical\" counterparts?"
+msgstr "\"고전적인\" 방법에 비해 강건한 방법을 사용할 때의 장점은 무엇입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"PJ Rousseeuw defines the breakdown point on page 3 of his paper as \"... the smallest fraction of "
+"the observations that have to be replaced to make the estimator unbounded. In this definition one "
+"can choose which observations are replaced, as well as the magnitude of the outliers, in the least"
+" favourable way\"."
+msgstr ""
+"PJ Rousseeuw는 논문의 3쪽에서 붕괴점을 \"... 추정량이 한없이 커지도록 하기 위해 바꾸어야 하는 관측값의 가장 작은 비율입니다. 이 정의에서는 어느 관측값을 "
+"바꿀지와 이상치의 크기를 가장 불리한 방식으로 선택할 수 있습니다\"라고 정의합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A statistic with a low breakdown point is the mean, of the :math:`n` values used to calculate the "
+"mean, only 1 needs to be replaced to make the estimator unbounded; i.e. its breakdown point is "
+":math:`1/n`. The median though has a breakdown point of 50%, as one would have to replace 50% of "
+"the :math:`n` data points in the vector before the estimator becomes unbounded."
+msgstr ""
+"붕괴점이 낮은 통계량은 평균입니다. 평균을 계산하는 데 사용한 :math:`n`\\ 개의 값 가운데 1개만 바꾸어도 추정량이 한없이 커질 수 있습니다. 즉 평균의 붕괴점은 "
+":math:`1/n`\\ 입니다. 반면 중앙값의 붕괴점은 50%입니다. 추정량이 한없이 커지려면 벡터에 있는 :math:`n`\\ 개의 데이터 점 가운데 50%를 바꾸어야 하기"
+" 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use this vector of data as an example: :math:`[2, 6, 1, 9151616, -4, 2]`. The mean is 1525270.5, "
+"while the median is 2."
+msgstr "다음 데이터 벡터를 예로 사용합니다: :math:`[2, 6, 1, 9151616, -4, 2]`. 평균은 1525270.5이지만 중앙값은 2입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Robust methods are insensitive to outliers, which is useful when we need a measure of location or "
+"spread that is calculated in an automated way. It is increasingly prevalent to skip out the "
+"\"human\" step that might have detected the outlier, but our data sets are getting so large that "
+"we can't possibly visualize or look for outliers manually anymore."
+msgstr ""
+"강건한 방법은 이상치에 민감하지 않으므로, 위치나 퍼짐의 척도를 자동으로 계산해야 할 때 유용합니다. 이상치를 찾아낼 수도 있었을 \"사람\"의 단계를 생략하는 일이 점점 더 "
+"많아지고 있지만, 데이터 집합이 매우 커지고 있어 이제는 직접 시각화하거나 이상치를 찾는 것이 불가능합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"As described in the above paper by Rousseeuw, robust methods also emphasize outliers: a robust "
+"estimate is not drawn toward the outliers, so the outliers show up clearly as large deviations "
+"from it, which helps to find them."
+msgstr ""
+"위에 나온 Rousseeuw의 논문에서 설명하듯이, 강건한 방법은 이상치를 두드러지게 하기도 합니다. 강건한 추정치는 이상치 쪽으로 끌려가지 않으므로, 이상치가 추정치에서 크게"
+" 벗어난 편차로 뚜렷하게 나타나 찾기가 쉬워집니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Why are robust statistics, such as the median or MAD, important in the analysis of modern data "
+"sets? Explain, using an example, if necessary."
+msgstr "오늘날의 데이터 집합을 분석할 때 중앙값이나 MAD와 같은 강건한 통계량이 중요한 이유는 무엇입니까? 필요하면 예를 들어 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is meant by the break-down point of a robust statistic? Give an example to explain your "
+"answer."
+msgstr "강건한 통계량의 붕괴점이란 무엇을 뜻합니까? 예를 들어 답을 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Data sets you will have to deal with in the workplace are getting larger and larger (lengthwise), "
+"and processing them by trimming outliers manually is almost impossible. Robust statistics are a "
+"way to summarize such data sets without point-by-point investigation."
+msgstr ""
+"직장에서 다루게 될 데이터 집합은 (행의 수가) 점점 더 커지고 있으며, 이상치를 직접 제거하면서 처리하는 것은 거의 불가능합니다. 강건한 통계량은 점을 하나하나 조사하지 않고"
+" 이런 데이터 집합을 요약하는 방법입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This is especially true for automatic systems that you will build that need to (a) acquire and (b)"
+" process the data to then (c) produce meaningful output. These systems have to be capable of "
+"dealing with outliers and missing values."
+msgstr ""
+"이는 여러분이 만들게 될, (a) 데이터를 수집하고 (b) 처리하여 (c) 의미 있는 출력을 내야 하는 자동 시스템에서 특히 그렇습니다. 이런 시스템은 이상치와 결측값을 처리할"
+" 수 있어야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The breakdown point is the smallest fraction of the data that must be contaminated before a "
+"statistic (estimator) can be made arbitrarily large, i.e. useless. For example, the mean requires "
+"only 1 contaminating value, a fraction of :math:`1/n`, while the median requires about 50% of the "
+"data points to be contaminated before it becomes useless."
+msgstr ""
+"붕괴점은 통계량(추정량)이 임의로 커질 수 있게 되기 전까지, 즉 쓸모없게 되기 전까지 오염되어야 하는 데이터의 가장 작은 비율입니다. 예를 들어 평균은 오염된 값 1개, 즉 "
+":math:`1/n`\\ 의 비율로 충분하지만, 중앙값은 데이터 점의 약 50%가 오염되어야 쓸모없게 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Consider the sequence :math:`[2, 6, 1, 91511, -4, 2]`. The mean is 15253, while the median is 2, "
+"which is a far more useful estimate of the central tendency in the data."
+msgstr ""
+"수열 :math:`[2, 6, 1, 91511, -4, 2]`\\ 를 생각해 보십시오. 평균은 15253이지만 중앙값은 2이며, 데이터의 중심 경향을 나타내는 추정치로는 "
+"중앙값이 훨씬 더 유용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Recall that :math:`\\mu = \\mathcal{E}(x) = \\frac{1}{N_\\text{pop}}\\sum{x}` and "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`."
+msgstr ""
+":math:`\\mu = \\mathcal{E}(x) = \\frac{1}{N_\\text{pop}}\\sum{x}`\\ 이고 "
+":math:`\\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = "
+"\\sigma^2 = \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2}`\\ 임을 떠올리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected value thrown of a fair, 12-sided die?"
+msgstr "공정한 12면 주사위를 던져 나오는 값의 기댓값은 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the expected variance of a fair, 12-sided die?"
+msgstr "공정한 12면 주사위의 분산의 기댓값은 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Simulate 10,000 throws in a software package from this die and see if your answers match those "
+"above. Record the average value from the 10,000 throws, call that average :math:`\\overline{x}`."
+msgstr ""
+"소프트웨어 패키지에서 이 주사위를 10,000번 던지는 것을 시뮬레이션하고, 답이 위의 답과 일치하는지 확인하십시오. 10,000번 던진 값의 평균을 기록하고, 그 평균을 "
+":math:`\\overline{x}`\\ 라고 하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeat the simulation 10 times, calculating the average value of all the dice throws. Calculate "
+"the mean and standard deviation of the 10 :math:`\\overline{x}` values and *comment* whether the "
+"results match the theoretically expected values."
+msgstr ""
+"시뮬레이션을 10번 되풀이하면서, 그때마다 주사위를 던져 나온 모든 값의 평균을 계산하십시오. 10개의 :math:`\\overline{x}` 값의 평균과 표준편차를 계산하고,"
+" 결과가 이론적으로 예상되는 값과 일치하는지 **설명하십시오**."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The objective of this question is to recall basic probability rules."
+msgstr "이 문제의 목적은 확률의 기본 규칙을 떠올리는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Each value on the die is equally probable, so the expected value thrown will be:"
+msgstr "주사위의 각 값이 나올 확률은 모두 같으므로, 던져 나오는 값의 기댓값은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "This value is the population mean, :math:`\\mu`."
+msgstr "이 값은 모집단 평균 :math:`\\mu`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Continuing the notation from the above question we can derive the expected variance as,"
+msgstr "위 문제의 표기를 계속 사용하면 분산의 기댓값을 다음과 같이 유도할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Simulating 10,000 throws corresponds to 10,000 independent random events, each with 12 mutually "
+"exclusive outcomes, from 1 to 12. The sample mean and variance from my sample was calculated using"
+" this code:"
+msgstr ""
+"10,000번 던지는 것을 시뮬레이션하는 것은 서로 독립인 무작위 사건 10,000개에 해당하며, 각 사건에는 1에서 12까지 서로 배타적인 결과 12가지가 있습니다. 표본 "
+"평균과 표본 분산은 다음 코드를 사용하여 계산했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeating the above simulation 10 times (i.e. 10 independent experiments) produces 10 different "
+"estimates of :math:`\\mu` and :math:`\\sigma^2`. Note, your answer will be slightly different when"
+" you use another seed."
+msgstr ""
+"위의 시뮬레이션을 10번 되풀이하면(즉 서로 독립인 실험 10번) :math:`\\mu`\\ 와 :math:`\\sigma^2`\\ 에 대한 서로 다른 추정치가 10개 "
+"나옵니다. 다른 시드를 사용하면 답이 조금 다를 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Note that each :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, where "
+":math:`n = 10000`. We know what :math:`\\sigma^2` is in this case: it is our theoretical value of "
+"**11.92**, calculated earlier, and for :math:`n=10000` samples, our theoretical expectation is "
+"that :math:`\\overline{x} \\sim \\mathcal{N}\\left(6.5, 0.00119167\\right)`."
+msgstr ""
+"각 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`\\ 이며 :math:`n = "
+"10000`\\ 이라는 점에 유의하십시오. 이 경우에는 :math:`\\sigma^2`\\ 을 알고 있습니다. 앞에서 계산한 이론값 **11.92**\\ 입니다. 따라서 "
+":math:`n=10000`\\ 개의 표본에서는 이론적으로 :math:`\\overline{x} \\sim \\mathcal{N}\\left(6.5, "
+"0.00119167\\right)`\\ 일 것으로 예상됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculating the average of those 10 means, let's call that :math:`\\overline{\\overline{x}}`, "
+"shows a value close to 6.5, the theoretical mean."
+msgstr "이 10개의 평균의 평균을 계산하여 :math:`\\overline{\\overline{x}}`\\ 라고 하면, 이론적 평균인 6.5에 가까운 값이 나옵니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Calculating the variance of those 10 means gives 0.00089 here, against the theoretical 0.00119. A "
+"variance estimated from only 10 values is rough: other seeds give values on both sides of 0.00119."
+msgstr ""
+"이 10개의 평균의 분산을 계산하면 여기서는 0.00089이며, 이론값은 0.00119입니다. 값 10개만으로 추정한 분산은 대략적인 것입니다. 다른 시드를 사용하면 "
+"0.00119보다 큰 값도 작은 값도 나옵니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At the 95% confidence level, for a sample size of 7, compare and comment on the upper and lower "
+"bounds of the confidence interval that you would calculate if:"
+msgstr "95% 신뢰수준이고 표본 크기가 7일 때, 다음 각 경우에 계산하게 될 신뢰구간의 상한과 하한을 비교하고 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "you know the population standard deviation"
+msgstr "모집단 표준편차를 아는 경우"
+
+#: univariate-review/univariate-exercises.rst
+msgid "you have to estimate it for the sample."
+msgstr "표본에서 표준편차를 추정해야 하는 경우"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume that the calculated standard deviation from the sample, :math:`s` matches the population "
+":math:`\\sigma = 4.19`."
+msgstr "표본에서 계산한 표준편차 :math:`s`\\ 가 모집단의 :math:`\\sigma = 4.19`\\ 와 같다고 가정하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"As a follow up, overlay the probability distribution curves for the normal and "
+":math:`t`-distribution that you would use for a sample of data of size :math:`n=7`."
+msgstr "그런 다음, 크기가 :math:`n=7`\\ 인 데이터 표본에 사용할 정규분포와 :math:`t`-분포의 확률분포 곡선을 겹쳐 그리십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeat part of this question, using larger sample sizes. At which point does the difference "
+"between the :math:`t`- and normal distributions become *practically* indistinguishable?"
+msgstr "더 큰 표본 크기를 사용하여 이 문제의 일부를 되풀이하십시오. 어느 시점에서 :math:`t`-분포와 정규분포를 **실용적으로** 구별할 수 없게 됩니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "What is the implication of this?"
+msgstr "이는 무엇을 뜻합니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question aims for you to prove to yourself that the :math:`t`-distribution is **wider (more "
+"broad)** than the normal distribution, and as a result, the confidence interval is wider as well. "
+"This is because we are less certain of the data's spread when using the estimated variance."
+msgstr ""
+"이 문제의 목적은 :math:`t`-분포가 정규분포보다 **더 넓고**, 그 결과 신뢰구간도 더 넓다는 것을 직접 확인하는 것입니다. 추정한 분산을 사용할 때는 데이터의 퍼짐을"
+" 덜 확실하게 알기 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 95% region spanned by the :math:`t`-distribution with 6 degrees of freedom has upper and lower"
+" limits at :math:`c_t = \\pm` ``scipy.stats.t.ppf((1-0.95)/2, df=6)``, i.e. from **-2.45** to "
+"**2.45**. The equivalent 95% region spanned by the normal distribution is :math:`c_n = \\pm` "
+"``scipy.stats.norm.ppf((1-0.95)/2)``, spanning from **z=-1.96** to **z=1.96**. Everything else in "
+"the center of the 2 inequalities is the same, so we only need to compare :math:`c_t` and "
+":math:`c_n`."
+msgstr ""
+"자유도가 6인 :math:`t`-분포에서 95% 영역의 상한과 하한은 :math:`c_t = \\pm` ``scipy.stats.t.ppf((1-0.95)/2, df=6)``,"
+" 즉 **-2.45**\\ 에서 **2.45**\\ 까지입니다. 이에 해당하는 정규분포의 95% 영역은 :math:`c_n = \\pm` "
+"``scipy.stats.norm.ppf((1-0.95)/2)``\\ 이며, **z=-1.96**\\ 에서 **z=1.96**\\ 까지입니다. 2개의 부등식에서 가운데에 있는 "
+"나머지는 모두 같으므로, :math:`c_t`\\ 와 :math:`c_n`\\ 만 비교하면 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The question asked to overlay the probability distributions (not cumulative probability "
+"distributions):"
+msgstr "문제에서는 (누적확률분포가 아니라) 확률분포를 겹쳐 그리라고 했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The probability density of the normal distribution, as a solid line, and of the t-distribution "
+"with 6 degrees of freedom, as a dashed line, against z from -5 to 5. The t-distribution has a "
+"lower peak, about 0.38 against 0.40, and heavier tails."
+msgstr ""
+"-5에서 5까지의 z에 대해, 정규분포의 확률밀도를 실선으로, 자유도가 6인 t-분포의 확률밀도를 파선으로 나타낸 그림. t-분포는 봉우리가 약 0.38로 정규분포의 "
+"0.40보다 낮고 꼬리는 더 두껍습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "where the above figure was generated with this code:"
+msgstr "위의 그림은 다음 코드로 만들었습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Repeated use of the above code, but changing :math:`n`, shows that the difference between the "
+"distributions shrinks as :math:`n` grows. Above about 40 degrees of freedom there is little "
+"*practical* difference between them: the 95% critical value of the :math:`t`-distribution is "
+"within about 3% of 1.96, as shown in :ref:`an earlier question <univariate-t-vs-normal-question>`."
+msgstr ""
+":math:`n`\\ 을 바꾸면서 위의 코드를 되풀이하여 사용하면, :math:`n`\\ 이 커질수록 두 분포의 차이가 줄어드는 것을 볼 수 있습니다. 자유도가 약 40을 "
+"넘으면 둘 사이에 **실용적인** 차이가 거의 없습니다. :ref:`앞의 문제 <univariate-t-vs-normal-question>`\\ 에서 보았듯이 "
+":math:`t`-분포의 95% 임계값과 1.96의 차이는 약 3% 이내입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This implies that when we do any analysis of large samples of data, say :math:`n>40`, and if those"
+" data are independently sampled, then we can just use the normal distribution's critical value "
+"(e.g. the :math:`\\pm 1.96` value for 95% confidence, which you now know from memory), instead of "
+"looking up the :math:`t`-distribution's values."
+msgstr ""
+"이는 예를 들어 :math:`n>40`\\ 인 큰 데이터 표본을 분석할 때, 그 데이터를 서로 독립적으로 추출했다면, :math:`t`-분포의 값을 찾는 대신 정규분포의 "
+"임계값(예: 95% 신뢰도에 대한 :math:`\\pm 1.96`\\ 이라는 값으로, 이제 외우고 있을 것입니다)을 사용하면 된다는 뜻입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Since the wider values from the :math:`t`-distribution reflect our uncertainty in using an "
+"*estimate of the variance*, rather than the population variance, this result indicates that our "
+"estimated variances are a good estimate of the population variance for largish sample sizes."
+msgstr ""
+":math:`t`-분포의 값이 더 넓은 것은 모집단 분산이 아니라 **분산의 추정치**\\ 를 사용하는 데 따르는 불확실성을 반영합니다. 따라서 이 결과는 표본 크기가 꽤 크면"
+" 추정한 분산이 모집단 분산을 잘 추정한다는 것을 나타냅니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Engineering data often violate the assumption of independence. In this question you will create "
+"(simulate) sequences of autocorrelated data, i.e. data that lack independence, and investigate how"
+" lack of independence affects our results."
+msgstr ""
+"공학 데이터는 독립성 가정을 위반하는 경우가 많습니다. 이 문제에서는 자기상관이 있는 데이터, 즉 독립성이 결여된 데이터의 수열을 만들고(시뮬레이션하고), 독립성의 결여가 "
+"결과에 어떤 영향을 주는지 조사합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The simplest form of autocorrelation is what is called lag-1 autocorrelation, when each value, "
+":math:`x_k`, depends directly on the value 1 step back in time, :math:`x_{k-1}` (its correlation "
+"with a value :math:`j` steps back then decays as :math:`\\phi^j`):"
+msgstr ""
+"가장 단순한 형태의 자기상관은 시차 1의 자기상관(*lag-1 autocorrelation*)이라고 하는 것입니다. 이때 각 값 :math:`x_k`\\ 는 시간적으로 한 단계"
+" 앞의 값 :math:`x_{k-1}`\\ 에 직접 의존합니다(그러면 :math:`j`\\ 단계 앞의 값과의 상관계수는 :math:`\\phi^j`\\ 으로 감소합니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The :math:`a_k` value is a random error and for this question let :math:`a_k \\sim "
+"\\mathcal{N}\\left(\\mu=0, \\sigma^2 = 25.0 \\right)`."
+msgstr ""
+":math:`a_k` 값은 무작위 오차이며, 이 문제에서는 :math:`a_k \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2 = 25.0 "
+"\\right)`\\ 이라고 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Create 3 sequences of autocorrelated data with:"
+msgstr "다음과 같이 자기상관이 있는 데이터의 수열 3개를 만드십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "A:      :math:`\\qquad \\phi = +0.7` (positively correlated)"
+msgstr "A:      :math:`\\qquad \\phi = +0.7` (양의 상관)"
+
+#: univariate-review/univariate-exercises.rst
+msgid "B:      :math:`\\qquad \\phi = 0.0` (uncorrelated data)"
+msgstr "B:      :math:`\\qquad \\phi = 0.0` (상관이 없는 데이터)"
+
+#: univariate-review/univariate-exercises.rst
+msgid "C:      :math:`\\qquad \\phi = -0.6` (negatively correlated)"
+msgstr "C:      :math:`\\qquad \\phi = -0.6` (음의 상관)"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For case A, B and C perform the following analysis. Repeat the following 1000 times (let :math:`i "
+"= 1, 2, \\ldots, 1000`):"
+msgstr "사례 A, B, C에 대해 다음과 같이 분석하십시오. 다음을 1000번 되풀이하십시오(:math:`i = 1, 2, \\ldots, 1000`\\ 으로 합니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Create a vector of 100 autocorrelated :math:`x` values using the above formula, using the current "
+"level of :math:`\\phi`"
+msgstr "해당하는 :math:`\\phi`\\ 의 값과 위의 식을 사용하여, 자기상관이 있는 :math:`x` 값 100개로 이루어진 벡터를 만듭니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Calculate the mean of these 100 values, call it :math:`\\overline{x}_i` and store the result"
+msgstr "이 100개 값의 평균을 계산하여 :math:`\\overline{x}_i`\\ 라고 하고, 결과를 저장합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"At this point you have 1000 :math:`\\overline{x}_i` values for case A, another 1000 "
+":math:`\\overline{x}_i` values for case B, and similarly for case C. Now answer these questions:"
+msgstr ""
+"이제 사례 A의 :math:`\\overline{x}_i` 값 1000개와 사례 B의 :math:`\\overline{x}_i` 값 1000개가 있고, 사례 C도 "
+"마찬가지입니다. 다음 질문에 답하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming independence, which is obviously not correct for 2 of the 3 cases, nevertheless, from "
+"which population should :math:`\\overline{x}` be from, and what are the 2 parameters of that "
+"population?"
+msgstr ""
+"3개의 사례 가운데 2개에서는 분명히 맞지 않지만 독립성을 가정하면, :math:`\\overline{x}`\\ 는 어느 모집단에서 나와야 하며, 그 모집단의 모수 2개는 "
+"무엇입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Now, using your 1000 simulated means, estimate those two population parameters."
+msgstr "이제 시뮬레이션한 평균 1000개를 사용하여 이 두 모집단 모수를 추정하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Compare your estimates to the theoretical values."
+msgstr "추정치를 이론값과 비교하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Comment on the results, and the implication of this regarding tests of significance (i.e. "
+"statistical tests to see if a significant change occurred or not)."
+msgstr "결과를 설명하고, 이것이 유의성 검정(즉 유의한 변화가 일어났는지 알아보는 통계적 검정)에 대해 무엇을 뜻하는지 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We expect that case B should match the theoretical case the closest, since data from case B are "
+"truly independent, since the autocorrelation parameter is zero. We expect case A and C datasets, "
+"which violate that assumption of independence, to be biased one way or another. This question aims"
+" to see **how** they are biased."
+msgstr ""
+"사례 B가 이론적인 경우에 가장 가까울 것으로 예상됩니다. 사례 B에서는 자기상관 모수가 0이어서 데이터가 실제로 서로 독립이기 때문입니다. 독립성 가정을 위반하는 사례 A와 "
+"C의 데이터 집합은 어느 한쪽으로 치우칠 것으로 예상됩니다. 이 문제의 목적은 이들이 **어떻게** 치우치는지 보는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You should be able to reproduce the results printed by the code above, because the code seeds its "
+"random number generator, ``np.random.default_rng(37)``, which draws the same random numbers on my "
+"computer as on yours (as long as we all use the same version of NumPy)."
+msgstr ""
+"위의 코드가 출력한 결과를 재현할 수 있어야 합니다. 코드가 난수 생성기의 시드를 ``np.random.default_rng(37)``\\ 로 지정하므로, 제 컴퓨터에서나 "
+"여러분의 컴퓨터에서나 같은 난수가 나오기 때문입니다(모두 같은 버전의 NumPy를 사용하는 한 그렇습니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The first value printed for each case is the standard deviation expected, when independence is "
+"assumed, for the distribution from which the :math:`\\overline{x}_i` values come: "
+":math:`\\overline{x}_i \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/N \\right)`, where :math:`N=100`, "
+"the number of points in the autocorrelated sequence. This result comes from the central limit "
+"theorem, which tells us that :math:`\\overline{x}_i` should be normally distributed, with the same"
+" mean as our individual :math:`x`-values, but have smaller variance. That variance is "
+":math:`\\sigma^2/N`, where :math:`\\sigma^2` is the variance of the distribution from which we "
+"took the raw :math:`x` values."
+msgstr ""
+"각 사례에 대해 출력된 첫 번째 값은, 독립성을 가정할 때 :math:`\\overline{x}_i` 값들이 나오는 분포에서 예상되는 표준편차입니다. 그 분포는 "
+":math:`\\overline{x}_i \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/N \\right)`\\ 이며, 여기서 "
+":math:`N=100`\\ 은 자기상관이 있는 수열에 있는 점의 수입니다. 이 결과는 중심극한정리에서 나옵니다. 이 정리에 따르면 "
+":math:`\\overline{x}_i`\\ 는 정규분포를 따르고, 평균은 개별 :math:`x`-값의 평균과 같지만 분산은 더 작아야 합니다. 그 분산은 "
+":math:`\\sigma^2/N`\\ 이며, 여기서 :math:`\\sigma^2`\\ 은 원래의 :math:`x` 값을 얻은 분포의 분산입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For this model the raw :math:`x` values have a variance of :math:`25/(1 - \\phi^2)`, which equals "
+"the 25 of the random error only when :math:`\\phi = 0`. The expected standard deviation of the "
+"mean is therefore 0.70 for case A, :math:`\\sqrt{25/100} = \\bf{0.50}` for case B, and 0.62 for "
+"case C."
+msgstr ""
+"이 모형에서 원래의 :math:`x` 값의 분산은 :math:`25/(1 - \\phi^2)`\\ 이며, 이는 :math:`\\phi = 0`\\ 일 때에만 무작위 오차의 "
+"분산인 25와 같습니다. 따라서 평균의 예상되는 표준편차는 사례 A에서 0.70, 사례 B에서 :math:`\\sqrt{25/100} = \\bf{0.50}`, 사례 C에서 "
+"0.62입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"But the variance :math:`\\sigma^2/N` of the mean relies on one *crucial* assumption: that those "
+"raw :math:`x` values are independent. We intentionally violated this assumption for case A and C."
+msgstr ""
+"그러나 평균의 분산 :math:`\\sigma^2/N`\\ 은 한 가지 **매우 중요한** 가정에 바탕을 두고 있습니다. 즉 원래의 :math:`x` 값들이 서로 독립이라는 "
+"가정입니다. 사례 A와 C에서는 이 가정을 의도적으로 위반했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use the 1000 simulated values of :math:`\\overline{x}_i` and calculate the average of the 1000 "
+":math:`\\overline{x}_i` values and the standard deviation of the 1000 :math:`\\overline{x}_i` "
+"values. Those are the other two values printed for each case."
+msgstr ""
+"시뮬레이션한 :math:`\\overline{x}_i` 값 1000개를 사용하여, :math:`\\overline{x}_i` 값 1000개의 평균과 "
+":math:`\\overline{x}_i` 값 1000개의 표준편차를 계산합니다. 이것이 각 사례에 대해 출력된 나머지 두 값입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We see in all cases that the mean of the 1000 values nearly matches 0.0. If you run the "
+"simulations again, with a different seed, you will see it above zero, and sometimes below zero for"
+" all 3 cases. So we can conclude that lack of independence *does not* affect the estimated mean."
+msgstr ""
+"모든 사례에서 값 1000개의 평균이 0.0과 거의 일치하는 것을 볼 수 있습니다. 다른 시드로 시뮬레이션을 다시 실행하면, 3개의 사례 모두에서 평균이 때로는 0보다 크고 "
+"때로는 0보다 작게 나옵니다. 따라서 독립성의 결여는 추정한 평균에 영향을 주지 **않는다고** 결론지을 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The major disagreement is in the variance though. Case B matches the expected value; data that are"
+" positively correlated have an inflated standard deviation, 1.65 against the expected 0.70; data "
+"that are negatively correlated have a deflated standard deviation, 0.32 against the expected 0.62 "
+"when :math:`\\phi=-0.6`."
+msgstr ""
+"그러나 분산에서는 크게 일치하지 않습니다. 사례 B는 예상되는 값과 일치합니다. 양의 상관이 있는 데이터에서는 표준편차가 커져서, 예상되는 0.70에 비해 1.65입니다. "
+":math:`\\phi=-0.6`\\ 으로 음의 상관이 있는 데이터에서는 표준편차가 작아져서, 예상되는 0.62에 비해 0.32입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This is problematic for the following reason. When doing a test of significance, we construct a "
+"confidence interval:"
+msgstr "이는 다음과 같은 이유로 문제가 됩니다. 유의성 검정을 할 때는 신뢰구간을 만듭니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We use an estimated standard deviation, :math:`s`, whether that is found from pooling the "
+"variances or found separately (it doesn't really matter), but the main problem is that "
+":math:`s/\\sqrt{n}` does not describe the spread of the mean when the data are not independent:"
+msgstr ""
+"여기서는 추정한 표준편차 :math:`s`\\ 를 사용합니다. 분산을 합동하여 구하든 따로 구하든 크게 중요하지 않습니다. 주된 문제는 데이터가 서로 독립이 아닐 때 "
+":math:`s/\\sqrt{n}`\\ 이 평균의 퍼짐을 나타내지 않는다는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For positive correlations (quite common in industrial data): the mean varies more than "
+":math:`s/\\sqrt{n}` indicates, so our calculated confidence interval will be too narrow. It "
+"excludes zero too often, indicating a statistical difference when there is none."
+msgstr ""
+"양의 상관이 있는 경우(산업 데이터에서 매우 흔합니다): 평균은 :math:`s/\\sqrt{n}`\\ 이 나타내는 것보다 더 크게 변하므로, 계산한 신뢰구간은 너무 좁습니다."
+" 구간이 0을 포함하지 않는 경우가 너무 많아, 차이가 없는데도 통계적 차이가 있는 것으로 나타납니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"For negative correlations (less common, but still seen in practice): our calculated confidence "
+"interval will be too wide, more likely to span zero, indicating no statistical difference, when in"
+" fact there might be one."
+msgstr ""
+"음의 상관이 있는 경우(덜 흔하지만 실제로 나타납니다): 계산한 신뢰구간은 너무 넓고 0을 포함할 가능성이 더 높아, 실제로는 차이가 있을 수도 있는데 통계적 차이가 없는 "
+"것으로 나타납니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The main purpose of this question is for you to see what happens when a key assumption is "
+"violated. There are cases when an assumption is violated, but it doesn't affect the result too "
+"much."
+msgstr "이 문제의 주된 목적은 중요한 가정을 위반할 때 어떤 일이 일어나는지 보는 것입니다. 가정을 위반해도 결과에 크게 영향을 주지 않는 경우도 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In this particular example there is a known theoretical relationship between :math:`\\phi` and the"
+" inflated/deflated variance that can be derived (with some difficulty). But in most situations the"
+" effect of violating assumptions is too difficult to derive mathematically, so we use computer "
+"power to do the work for us: but then we still have to spend time thinking and interpreting the "
+"results."
+msgstr ""
+"이 특정한 예에서는 :math:`\\phi`\\ 와 커지거나 작아진 분산 사이의 이론적 관계가 알려져 있으며, (다소 어렵지만) 유도할 수 있습니다. 그러나 대부분의 상황에서는"
+" 가정을 위반할 때의 영향을 수학적으로 유도하기가 너무 어려우므로, 컴퓨터의 계산 능력을 사용합니다. 그래도 결과를 생각하고 해석하는 데는 여전히 시간을 들여야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Sulphur dioxide is a byproduct from ore smelting, coal-fired power stations, and other sources."
+msgstr "이산화황은 광석 제련, 석탄 화력 발전소 및 그 밖의 배출원에서 나오는 부산물입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"These 11 samples of sulphur dioxide, SO\\ :sub:`2`, measured in parts per billion [ppb], were "
+"taken from our plant.  Environmental regulations require us to report the 90% confidence interval "
+"for the mean SO\\ :sub:`2` value."
+msgstr ""
+"다음은 우리 공장에서 채취한 이산화황(SO\\ :sub:`2`) 표본 11개로, 십억분율[ppb] 단위로 측정했습니다. 환경 규정에 따라 SO\\ :sub:`2` 평균값의 "
+"90% 신뢰구간을 보고해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is the confidence interval that must be reported, given that the sample average of these 11 "
+"points is 181.9 ppb and the sample standard deviation is 106.8 ppb?"
+msgstr "이 11개 점의 표본 평균이 181.9 ppb이고 표본 표준편차가 106.8 ppb일 때, 보고해야 하는 신뢰구간은 얼마입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Why might Environment and Climate Change Canada require you to report the confidence interval "
+"instead of the mean?"
+msgstr "캐나다 환경기후변화부(Environment and Climate Change Canada)가 평균 대신 신뢰구간을 보고하도록 요구하는 이유는 무엇이겠습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assuming the 11 values are independent and normally distributed, the mean SO\\ :sub:`2` value, "
+":math:`\\overline{x} \\sim \\mathcal{N}\\left\\{\\mu, \\sigma^2/n \\right\\}`, where :math:`\\mu` "
+"and :math:`\\sigma^2` are the mean and variance of the distribution from which the raw values "
+"come. The central limit theorem cannot be relied on with only 11 values, and these values are "
+"right-skewed, so the 90% level is approximate."
+msgstr ""
+"값 11개가 서로 독립이고 정규분포를 따른다고 가정하면, SO\\ :sub:`2`\\ 의 평균값은 :math:`\\overline{x} \\sim "
+"\\mathcal{N}\\left\\{\\mu, \\sigma^2/n \\right\\}`\\ 입니다. 여기서 :math:`\\mu`\\ 와 :math:`\\sigma^2`\\"
+" 은 원래의 값들이 나온 분포의 평균과 분산입니다. 값이 11개뿐이면 중심극한정리에 의존할 수 없고, 이 값들은 오른쪽으로 치우쳐 있으므로, 90% 수준은 근사적입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using the estimate :math:`s = 106.8` for :math:`\\sigma` we can construct the :math:`z`-value and "
+"confidence interval.  :math:`z` will be :math:`t`-distributed with :math:`n-1 = 10` degrees of "
+"freedom, so :math:`c_t = 1.81`  At the 90% confidence level we can then write:"
+msgstr ""
+":math:`\\sigma`\\ 의 추정치로 :math:`s = 106.8`\\ 을 사용하면 :math:`z`-값과 신뢰구간을 만들 수 있습니다. :math:`z`\\ 는 "
+"자유도가 :math:`n-1 = 10`\\ 인 :math:`t`-분포를 따르므로 :math:`c_t = 1.81`\\ 입니다. 그러면 90% 신뢰수준에서 다음과 같이 쓸 수 "
+"있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Environment and Climate Change Canada may require the confidence interval since in addition to "
+"providing an estimate of the mean (just the midpoint of the CI), it also provides an *estimate of "
+"the spread* -- variability in your process -- if :math:`n` is known, without requiring access to "
+"the raw data."
+msgstr ""
+"캐나다 환경기후변화부가 신뢰구간을 요구하는 이유는 다음과 같을 수 있습니다. 신뢰구간은 평균의 추정치(신뢰구간의 중점)를 줄 뿐만 아니라, :math:`n`\\ 을 알면 "
+"원자료를 보지 않고도 **퍼짐의 추정치**\\ (공정의 변동)도 줍니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A wide CI gives an indication that you might in fact be polluting too much on some days, and "
+"compensating on others, which is not desirable.  The confidence interval's width can also be "
+"compared between plants to find the most variable polluters."
+msgstr ""
+"신뢰구간이 넓으면, 어떤 날에는 실제로 오염 물질을 너무 많이 내보내고 다른 날에 이를 보충하고 있을 수 있다는 것을 나타내며, 이는 바람직하지 않습니다. 신뢰구간의 너비를 "
+"공장들 사이에서 비교하여, 배출량의 변동이 가장 큰 공장을 찾을 수도 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude,"
+" but quick test often used to measure the effect of polymer additives that are mixed with the "
+"concrete to improve workability."
+msgstr ""
+"콘크리트 슬럼프 시험(*slump test*)은 콘크리트의 유동성, 즉 작업성을 시험하는 데 사용합니다. 정밀하지는 않지만 빠른 시험이며, 작업성을 높이기 위해 콘크리트에 섞는"
+" 고분자 첨가제의 효과를 측정하는 데 자주 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped "
+"mold, in layers, until it is full. The mold is then lifted vertically off the concrete. The height"
+" of the mold minus the height of the remaining concrete pile is called the \"slump\", as shown in "
+"this `figure from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_."
+msgstr ""
+"고분자 첨가제를 넣어 콘크리트 혼합물을 준비합니다. 이 혼합물을 원뿔 모양의 틀에 가득 찰 때까지 층층이 넣습니다. 그런 다음 틀을 콘크리트에서 수직으로 들어 올립니다. 이 "
+"`Wikipedia의 그림 <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`__\\ 과 같이, 틀의 높이에서"
+" 남은 콘크리트 더미의 높이를 뺀 값을 \"슬럼프\"라고 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed "
+"outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the "
+"slump as the vertical distance from the top of the mould to the top of the pile. In the drawing "
+"labelled Collapse the pile has spread out and the slump is more than half the height of the mould."
+" In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled"
+" True slump the pile keeps its shape and the slump is small."
+msgstr ""
+"슬럼프 시험의 결과를 나타낸 그림 세 개. 각 그림에는 원뿔 모양의 틀이 파선 윤곽으로, 틀을 들어 올린 뒤에 남은 콘크리트 더미가 실선 윤곽으로 그려져 있고, 슬럼프는 틀의 "
+"꼭대기에서 더미의 꼭대기까지의 수직 거리로 나타나 있습니다. Collapse(붕괴)라고 표시한 그림에서는 더미가 넓게 퍼졌고 슬럼프가 틀 높이의 절반보다 큽니다. "
+"Shear(전단)라고 표시한 그림에서는 더미의 윗부분이 한쪽으로 미끄러져 내려갔습니다. True slump(참 슬럼프)라고 표시한 그림에서는 더미가 모양을 유지하고 슬럼프가 "
+"작습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your company provides the polymer additive, and you are developing an improved polymer "
+"formulation, call it B, that hopefully provides the same slump values as your existing polymer, "
+"call it A. Formulation B costs less money than A, but you don't want to upset, or lose, customers "
+"by varying the slump value too much."
+msgstr ""
+"여러분의 회사는 고분자 첨가제를 공급하며, 여러분은 개선된 고분자 배합을 개발하고 있습니다. 이를 B라고 하고, 기존의 고분자를 A라고 합시다. B는 A와 같은 슬럼프 값을 낼"
+" 것으로 기대합니다. 배합 B는 A보다 비용이 적게 들지만, 슬럼프 값을 너무 크게 바꾸어 고객을 불만스럽게 하거나 잃고 싶지는 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You have a single day to run your tests (experiments). Preparation, mixing times, measurement and "
+"clean up take 1 hour, only allowing you to run 10 experiments. Describe all precautions, and why "
+"you take these precautions, when planning and executing your experiment. Be very specific in your "
+"answer (use bullet points)."
+msgstr ""
+"시험(실험)을 할 수 있는 날은 하루뿐입니다. 준비, 혼합, 측정, 청소에 1시간이 걸리므로 실험은 10회만 할 수 있습니다. 실험을 계획하고 수행할 때 취할 모든 주의 사항과"
+" 그 이유를 설명하십시오. 답은 매우 구체적으로 쓰십시오(글머리표를 사용하십시오)."
+
+#: univariate-review/univariate-exercises.rst
+msgid "The following slump values were recorded over the course of the day:"
+msgstr "하루 동안 다음과 같은 슬럼프 값을 기록했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Additive"
+msgstr "첨가제"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm]"
+msgstr "슬럼프 값 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"What is your conclusion on the performance of the new polymer formulation (system B)?  Your "
+"conclusion must either be \"send the polymer engineers back to the lab\" or \"let's start making "
+"formulation B for our customers\". Explain your choice clearly."
+msgstr ""
+"새로운 고분자 배합(시스템 B)의 성능에 대한 결론은 무엇입니까? 결론은 \"고분자 엔지니어들을 실험실로 돌려보냅시다\" 또는 \"고객을 위해 배합 B의 생산을 시작합시다\" "
+"가운데 하나여야 합니다. 그렇게 선택한 이유를 명확하게 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To help you, :math:`\\overline{x}_A = 4.6` and :math:`s_A = 0.97`. For system B: "
+":math:`\\overline{x}_B = 5.62` and :math:`s_B = 0.69`."
+msgstr ""
+"참고로 :math:`\\overline{x}_A = 4.6`\\ 이고 :math:`s_A = 0.97`\\ 입니다. 시스템 B에서는 :math:`\\overline{x}_B ="
+" 5.62`\\ 이고 :math:`s_B = 0.69`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"*Note*: In your answer you must be clear on which assumptions you are using and, where necessary, "
+"why you need to make those assumptions."
+msgstr "**참고**: 답에는 어떤 가정을 사용하는지, 그리고 필요한 경우에는 왜 그런 가정을 해야 하는지 명확하게 밝혀야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Describe the circumstances under which you would rather use a paired test for differences between "
+"polymer A and B."
+msgstr "고분자 A와 B의 차이에 대해 대응 검정을 사용하는 것이 더 나은 상황을 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid "What are the advantage(s) of the paired test over the unpaired test?"
+msgstr "비대응 검정에 비해 대응 검정의 장점은 무엇입니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Clearly explain which assumptions are used for paired tests, and why they are likely to be true in"
+" this case?"
+msgstr "대응 검정에 사용하는 가정이 무엇인지, 이 경우에 그 가정이 사실일 가능성이 높은 이유는 무엇인지 명확하게 설명하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The slump tests were actually performed in a paired manner, where pairing was performed based on "
+"the cement supplier. Five different cement suppliers were used:"
+msgstr "슬럼프 시험은 실제로 짝을 이루어 수행했으며, 시멘트 공급업체에 따라 짝을 지었습니다. 다섯 곳의 서로 다른 시멘트 공급업체를 사용했습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Supplier"
+msgstr "공급업체"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm] from A"
+msgstr "A의 슬럼프 값 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Slump value [cm] from B"
+msgstr "B의 슬럼프 값 [cm]"
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use these data, and provide, if necessary, an updated recommendation to your manager."
+msgstr "이 데이터를 사용하여, 필요하면 관리자에게 수정된 권고를 제시하십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The basic rule is to control what you can and randomize against what you cannot. Some of these "
+"items are:"
+msgstr "기본 규칙은 제어할 수 있는 것은 제어하고, 제어할 수 없는 것은 무작위화하는 것입니다. 그러한 항목은 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Control: clean equipment thoroughly between runs."
+msgstr "제어: 실험과 실험 사이에 장비를 철저히 청소합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Control: other factors that might affect the slump: temperature, humidity."
+msgstr "제어: 슬럼프에 영향을 줄 수 있는 다른 요인: 온도, 습도."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Control: ensure the same person prepares all mixtures, or randomize the allocation of people if "
+"you have to use more than 1 person. Don't let person 1 prepare all the A mixtures and person 2 the"
+" B mixtures."
+msgstr ""
+"제어: 모든 혼합물을 같은 사람이 준비하도록 합니다. 사람을 1명보다 많이 써야 한다면 사람의 배정을 무작위화합니다. 1번 사람이 A 혼합물을 모두 준비하고 2번 사람이 B "
+"혼합물을 모두 준비하게 하지 마십시오."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Control: mixing times and how the mixture is created could have an effect. This should ideally be "
+"done by the same person."
+msgstr "제어: 혼합 시간과 혼합물을 만드는 방법이 영향을 줄 수 있습니다. 이 일은 같은 사람이 하는 것이 가장 좋습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomize the order of all the A and B experiments: don't run all the A's, then all the B's, as "
+"that will confound with other factors. For example, even though temperature might vary during the "
+"day, if we randomize the run order, then we prevent temperature from affecting the results."
+msgstr ""
+"모든 A 실험과 B 실험의 순서를 무작위화합니다. A를 모두 실험한 다음 B를 모두 실험하지 마십시오. 그러면 다른 요인들과 교락됩니다. 예를 들어 하루 동안 온도가 "
+"변하더라도, 실험 순서를 무작위화하면 온도가 결과에 영향을 주는 것을 막을 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Use raw materials (cement, binder, other ingredients) from all possible suppliers. And the "
+"supplier raw materials should be representative."
+msgstr "가능한 모든 공급업체의 원료(시멘트, 결합재, 그 밖의 재료)를 사용합니다. 또한 공급업체의 원료는 대표적인 것이어야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"We will initially assume that :math:`\\mu_A = \\mu_B`, in other words, the outcome is \"let's "
+"start making formulation B for our customers\". We will construct a confidence interval for the "
+"difference, :math:`\\mu_B - \\mu_A` and interpret that CI."
+msgstr ""
+"처음에는 :math:`\\mu_A = \\mu_B`\\ 라고 가정합니다. 다시 말해 결론이 \"고객을 위해 배합 B의 생산을 시작합시다\"라고 가정하는 것입니다. 차이 "
+":math:`\\mu_B - \\mu_A`\\ 의 신뢰구간을 만들고 이 신뢰구간을 해석합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the slump values within each group are independent, which will be true if we take the "
+"precautions above."
+msgstr "각 그룹 안의 슬럼프 값들이 서로 독립이라고 가정합니다. 위의 주의 사항을 지키면 이는 사실입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With only five values per group we also assume the slump values are normally distributed; the "
+"central limit theorem cannot be relied on at this sample size. Then :math:`\\overline{x}_A \\sim "
+"\\mathcal{N}\\left(\\mu_A, \\sigma_A^2/n_A \\right)` and :math:`\\overline{x}_B \\sim "
+"\\mathcal{N}\\left(\\mu_B, \\sigma_B^2/n_B \\right)`."
+msgstr ""
+"그룹마다 값이 다섯 개뿐이므로 슬럼프 값이 정규분포를 따른다고도 가정합니다. 이 표본 크기에서는 중심극한정리에 의존할 수 없습니다. 그러면 "
+":math:`\\overline{x}_A \\sim \\mathcal{N}\\left(\\mu_A, \\sigma_A^2/n_A \\right)`\\ 이고 "
+":math:`\\overline{x}_B \\sim \\mathcal{N}\\left(\\mu_B, \\sigma_B^2/n_B \\right)`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the variances are the same: :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`: this is required"
+" to simplify the next step."
+msgstr "분산이 서로 같다고 가정합니다: :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`. 이 가정은 다음 단계를 간단하게 하기 위해 필요합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Assume the :math:`\\overline{x}_A` and :math:`\\overline{x}_B` means are independent. This allows "
+"us to calculate a variance value, :math:`\\mathcal{V} \\left\\{\\overline{x}_B - \\overline{x}_A "
+"\\right\\}` from which we can create a :math:`z`-value for :math:`\\mu_B - \\mu_A`:"
+msgstr ""
+"평균 :math:`\\overline{x}_A`\\ 와 :math:`\\overline{x}_B`\\ 가 서로 독립이라고 가정합니다. 그러면 분산 "
+":math:`\\mathcal{V} \\left\\{\\overline{x}_B - \\overline{x}_A \\right\\}`\\ 의 값을 계산할 수 있고, 이로부터 "
+":math:`\\mu_B - \\mu_A`\\ 에 대한 :math:`z`-값을 만들 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "That denominator variance can be written as:"
+msgstr "분모의 분산은 다음과 같이 쓸 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"using our previous assumption that the variances are equal. We can verify this with an "
+":math:`F`-test, but won't do it here."
+msgstr "여기서는 분산이 같다는 앞의 가정을 사용했습니다. 이 가정은 :math:`F`-검정으로 확인할 수 있지만 여기서는 하지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Because we do not have an external estimate of the variance, :math:`\\sigma^2`, available, we must"
+" assume a good estimate for it can be found by  pooling the estimated variances of the group A and"
+" B samples (which requires our equal variance assumption from earlier)."
+msgstr ""
+"분산 :math:`\\sigma^2`\\ 의 외부 추정치가 없으므로, 그룹 A와 그룹 B 표본의 추정한 분산을 합동하면 좋은 추정치를 얻을 수 있다고 가정해야 합니다(여기에는 "
+"분산이 같다는 앞의 가정이 필요합니다)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This pooling also gives us 8 degrees of freedom for the :math:`t`-distribution, which is how the "
+":math:`z`-value is distributed."
+msgstr "이렇게 합동하면 :math:`z`-값이 따르는 :math:`t`-분포의 자유도가 8이 됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Using that :math:`z`-value and filling our assumed difference of zero for the true means, we can "
+"construct a 95% confidence interval:"
+msgstr "이 :math:`z`-값을 사용하고, 참 평균의 차이로 가정한 0을 대입하면, 95% 신뢰구간을 만들 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The statistical conclusion is that these data **do not show a difference between formulation A and"
+" B** at the 95% level, since the CI spans zero. However, the practical interpretation is that zero"
+" lies close to one end of the CI, and the CI is wide: the data cannot rule out a slump that is as "
+"much as 2.2 cm higher with formulation B. This should cause us to stop, and really consider the "
+"risk of the statistical conclusion."
+msgstr ""
+"통계적 결론은, 신뢰구간이 0을 포함하므로 이 데이터는 95% 수준에서 **배합 A와 B 사이에 차이를 보이지 않는다**\\ 는 것입니다. 그러나 실용적으로 해석하면, 0이 "
+"신뢰구간의 한쪽 끝에 가깝고 신뢰구간은 넓습니다. 즉 배합 B를 사용할 때 슬럼프가 최대 2.2 cm까지 더 높아질 가능성을 데이터로 배제할 수 없습니다. 따라서 여기서 멈추고"
+" 통계적 결론에 따르는 위험을 신중하게 고려해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If one of the data points were in error just slightly, or if we ran a single additional "
+"experiment, it is quite possible the CI will *not span zero* anymore. In my mind, this risk is too"
+" great, and we risk upsetting the customers."
+msgstr ""
+"데이터 점 하나에 작은 오차가 있거나 실험을 한 번만 더 하면, 신뢰구간이 더 이상 **0을 포함하지 않게** 될 가능성이 충분히 있습니다. 제 생각에는 이 위험이 너무 크며,"
+" 고객을 불만스럽게 할 위험이 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"So my conclusion would be to \"send the polymer engineers back to the lab\" and have them improve "
+"their formulation until the whole CI lies inside the range of slump differences that customers "
+"would not notice."
+msgstr ""
+"따라서 저의 결론은 \"고분자 엔지니어들을 실험실로 돌려보내\", 신뢰구간 전체가 고객이 알아차리지 못할 슬럼프 차이의 범위 안에 들어올 때까지 배합을 개선하게 하는 것입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"A paired test should be used when there is something in common *within* pairs of samples in group "
+"A and B, but that commonality does not extend between the pairs. Some examples:"
+msgstr "대응 검정은 그룹 A와 B의 표본 쌍 **안에** 공통점이 있지만, 그 공통점이 쌍과 쌍 사이에는 없을 때 사용해야 합니다. 몇 가지 예는 다음과 같습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing is appropriate: person 1 mixes polymer for test A and B; person 2 mixes polymer for test A"
+" and B (but with different time and agitation level than person 1); person 3 mixes ... *etc*"
+msgstr ""
+"짝짓기가 적절한 경우: 1번 사람이 시험 A와 B의 고분자를 혼합하고, 2번 사람이 시험 A와 B의 고분자를 혼합하며(그러나 시간과 교반 수준이 1번 사람과 다름), 3번 "
+"사람이 혼합하고 ... 등."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing *not* appropriate: person 1 mixes all the polymer A samples; person 2 mixes all the "
+"polymer B samples (pairing won't fix this, and even the unpaired results will be inaccurate - see "
+"precautions mentioned above)."
+msgstr ""
+"짝짓기가 적절하지 **않은** 경우: 1번 사람이 고분자 A 표본을 모두 혼합하고 2번 사람이 고분자 B 표본을 모두 혼합합니다(짝짓기로는 이를 바로잡을 수 없으며, 비대응 "
+"검정의 결과도 부정확합니다. 위에서 언급한 주의 사항을 참조하십시오)."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing appropriate: you only have enough cement and raw materials to create the concrete mixture "
+"for 2 samples: one for A and one for B. You repeat this 5 times, each time using a different "
+"supplier's raw materials."
+msgstr ""
+"짝짓기가 적절한 경우: 시멘트와 원료가 표본 2개의 콘크리트 혼합물을 만들 만큼만 있습니다. 하나는 A, 다른 하나는 B에 사용합니다. 이를 5번 되풀이하며, 매번 다른 "
+"공급업체의 원료를 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"In other words, pairing applies when each A result has a partner B result that shares the same "
+"conditions (the person, the raw materials)."
+msgstr "다시 말해 짝짓기는 각 A 결과에, 같은 조건(사람, 원료)을 공유하는 B 결과가 짝으로 있을 때 적용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The one advantage of the paired test is that it will cancel out any effect that is common between "
+"the pairs (whether that effect actually affects the slump value or not). Pairing is a way to guard"
+" against *potential effect*."
+msgstr ""
+"대응 검정의 한 가지 장점은 쌍 안에 공통인 효과를 모두 상쇄한다는 것입니다(그 효과가 실제로 슬럼프 값에 영향을 주든 주지 않든 그렇습니다). 짝짓기는 **있을 수 있는 "
+"효과**\\ 에 대비하는 방법입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This makes the test more sensitive to the difference actually being tested for (formulation A vs "
+"B) and prevents confounding from the effect we are not testing for (suppliers' raw material)."
+msgstr "이렇게 하면 검정은 실제로 검정하려는 차이(배합 A와 B의 차이)에 더 민감해지고, 검정하지 않는 효과(공급업체의 원료)와 교락되는 것을 막을 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Unpaired tests, but with randomization will only prevent us from being misled, however that "
+"supplier effect is still present in the 10 experimental values. The 5 difference values used in "
+"the paired tests will be free from that effect."
+msgstr ""
+"비대응 검정을 무작위화와 함께 사용하면 잘못된 결론에 이르는 것만 막을 수 있습니다. 그 공급업체의 효과는 10개의 실험값에 여전히 남아 있습니다. 대응 검정에 사용하는 5개의"
+" 차이 값에는 그 효과가 없습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Pairing requires/assumes that the paired objects have something in common (e.g. a common bias due "
+"to the cement raw material). This common bias will be cancelled out once we calculate the "
+"difference in measurements."
+msgstr "짝짓기에는 짝을 이룬 대상들에 공통점이 있다는 가정이 필요합니다(예: 시멘트 원료에서 오는 공통의 편향). 이 공통의 편향은 측정값의 차이를 계산하면 상쇄됩니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The difference values calculated, :math:`w_i`, are assumed to be independent. This is likely true "
+"in this case because each raw material supplier is different (unrelated) to the other."
+msgstr "계산한 차이 값 :math:`w_i`\\ 는 서로 독립이라고 가정합니다. 이 경우에는 원료 공급업체가 서로 다르므로(서로 관련이 없으므로) 사실일 가능성이 높습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"With only 5 differences, the :math:`w_i` values are also assumed to be normally distributed, so "
+"that the average of these differences, :math:`\\overline{w} \\sim \\mathcal{N}\\left(\\mu_w, "
+"\\sigma_w^2/n \\right)`; the central limit theorem cannot be relied on at this sample size."
+msgstr ""
+"차이가 5개뿐이므로 :math:`w_i` 값이 정규분포를 따른다고도 가정합니다. 그러면 이 차이들의 평균은 :math:`\\overline{w} \\sim "
+"\\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)`\\ 입니다. 이 표본 크기에서는 중심극한정리에 의존할 수 없습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The 5 difference values are :math:`w_i = \\left[ 0.6,\\,\\, 1.2,\\,\\, 1.4,\\,\\, -0.3, \\,\\, 2.2"
+"  \\right]` and the average difference value is :math:`\\overline{w} = 1.02` and its estimated "
+"variance is :math:`s_w^2 = 0.872`."
+msgstr ""
+"5개의 차이 값은 :math:`w_i = \\left[ 0.6,\\,\\, 1.2,\\,\\, 1.4,\\,\\, -0.3, \\,\\, 2.2  \\right]`\\ 이고, "
+"차이의 평균값은 :math:`\\overline{w} = 1.02`\\ 이며, 추정한 분산은 :math:`s_w^2 = 0.872`\\ 입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Create the :math:`z`-value against the :math:`t`-distribution with 4 degrees of freedom "
+"(:math:`c_t = 2.78`), at the 95% confidence level, and unpack it into a confidence interval."
+msgstr "95% 신뢰수준에서 자유도가 4인 :math:`t`-분포(:math:`c_t = 2.78`)에 대해 :math:`z`-값을 만들고, 이를 신뢰구간으로 풀어 씁니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"The interpretation is that the true difference in slump, :math:`\\mu_w`, when accounting for "
+"variation from the cement raw material, is again not statistically significant, at the 95% "
+"confidence level."
+msgstr "해석하면, 시멘트 원료에서 오는 변동을 고려할 때 슬럼프의 참 차이 :math:`\\mu_w`\\ 는 이번에도 95% 신뢰수준에서 통계적으로 유의하지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Practically though, there is a bit of a risk, because zero lies close to one end of the confidence"
+" interval. I would be reluctant to hinge my company's profitability on this result, especially "
+"with the fact that there are only 5 pairs.  So my personal conclusion would be to still \"send the"
+" polymer engineers back to the lab\"."
+msgstr ""
+"그러나 실용적으로는 0이 신뢰구간의 한쪽 끝에 가까우므로 약간의 위험이 있습니다. 특히 쌍이 5개뿐이라는 점을 생각하면, 저는 회사의 수익성을 이 결과에 맡기기를 망설일 "
+"것입니다. 따라서 저의 개인적인 결론은 여전히 \"고분자 엔지니어들을 실험실로 돌려보냅시다\"입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"You are planning a series of experiments to test alternative conditions in a store and see which "
+"conditions lead to higher sales."
+msgstr "매장에서 여러 가지 조건을 시험하여 어느 조건에서 매출이 더 높은지 알아보기 위한 일련의 실험을 계획하고 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Which practical steps would you take to ensure independence in the experimental data, when "
+"investigating:"
+msgstr "다음을 조사할 때, 실험 데이터가 서로 독립이 되도록 하기 위해 실무에서 어떤 조치를 취하겠습니까?"
+
+#: univariate-review/univariate-exercises.rst
+msgid "adjustable halogen lighting: **A** = soft and dim lighting and **B** = brighter lighting"
+msgstr "조절 가능한 할로겐 조명: **A** = 부드럽고 어두운 조명, **B** = 더 밝은 조명"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"alternative shelving: **A** = solid white metal shelves and **B** = commercial stainless steel "
+"racking"
+msgstr "진열 선반의 대안: **A** = 흰색의 막힌 금속 선반, **B** = 상업용 스테인리스강 랙"
+
+#: univariate-review/univariate-exercises.rst
+msgid "*By Cameron DiPietro and Andrew Haines*"
+msgstr "**작성: Cameron DiPietro, Andrew Haines**"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Randomization is expensive and inconvenient; however, the high cost is to ensure that the results "
+"attained in each study are not affected by unmeasured disturbances. We also have to take care to "
+"control measured disturbances as far as possible."
+msgstr ""
+"무작위화는 비용이 많이 들고 불편합니다. 그러나 그 높은 비용은 각 연구에서 얻은 결과가 측정하지 않은 외란의 영향을 받지 않도록 하기 위한 것입니다. 또한 측정한 외란도 "
+"가능한 한 제어하도록 주의해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To ensure independence when investigating adjustable halogen lighting: A = soft and dim lighting "
+"and B = brighter lighting, the following experiments and conditions may be run:"
+msgstr "조절 가능한 할로겐 조명(A = 부드럽고 어두운 조명, B = 더 밝은 조명)을 조사할 때 독립성을 확보하기 위해, 다음과 같은 실험과 조건을 사용할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"All light fixtures are changed correctly during the swap from A to B and the same scenario from B "
+"to A"
+msgstr "A에서 B로 바꿀 때 모든 조명 기구를 올바르게 교체하며, B에서 A로 바꿀 때에도 똑같이 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep prices of all products the same during days with A lighting and days with B lighting"
+msgstr "A 조명을 사용하는 날과 B 조명을 사용하는 날에 모든 제품의 가격을 같게 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Do not inform customers of A to B swap or B to A swap in lighting"
+msgstr "조명을 A에서 B로 또는 B에서 A로 바꾸는 것을 고객에게 알리지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure product quality"
+msgstr "제품의 품질을 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use the same amount of voltage throughout the store for each lighting arrangement"
+msgstr "각 조명 배치에서 매장 전체에 같은 크기의 전압을 사용합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep the store stocked the same for everyday during experiment"
+msgstr "실험 기간에는 매장의 재고와 진열을 매일 똑같이 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Use random days for each light fixture"
+msgstr "각 조명 기구를 사용하는 날을 무작위로 정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Maintain the same advertisements for the store during the study"
+msgstr "연구 기간에는 매장의 광고를 똑같이 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Do not inform employees of lighting swaps to ensure identical employee to customer relationships"
+msgstr "직원이 고객을 똑같이 대하도록, 조명을 바꾸는 것을 직원에게 알리지 않습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Compensate for any holiday or unexpected short days of store hours"
+msgstr "휴일이나 예상하지 못하게 영업시간이 짧아진 날을 보정합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Have employees work randomized shifts to ensure no patterns in employees moods during light "
+"fixture swaps"
+msgstr "조명 기구를 바꾸는 동안 직원의 기분에 일정한 패턴이 생기지 않도록, 직원의 근무 순서를 무작위화합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Employees have the same mindset to customers (if a retail business) during both A and B lighting "
+"arrangements"
+msgstr "(소매 사업인 경우) A 조명 배치와 B 조명 배치 모두에서 직원이 고객을 같은 마음가짐으로 대하게 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"If lighting A and B are installed simultaneously, then it might be possible to even run different "
+"tests during the day, randomly allocated."
+msgstr "조명 A와 B를 동시에 설치해 두면, 하루 중에도 서로 다른 시험을 무작위로 배정하여 수행할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"To ensure independence when investigating alternative shelving: A = solid white metal shelves and "
+"B = commercial stainless steel racking, the following experiments and conditions may be run:"
+msgstr ""
+"진열 선반의 대안(A = 흰색의 막힌 금속 선반, B = 상업용 스테인리스강 랙)을 조사할 때 독립성을 확보하기 위해, 다음과 같은 실험과 조건을 사용할 수 있습니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Shelving size remains the same and in the same location"
+msgstr "선반의 크기와 위치를 똑같이 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Identical product placement on both shelves A and B, if possible"
+msgstr "가능하면 선반 A와 B에 제품을 똑같이 배치합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Being able to control everything other than the variable being studied of shelves"
+msgstr "연구하는 변수인 선반 외에는 모든 것을 제어할 수 있어야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Distances between shelves identical"
+msgstr "선반과 선반 사이의 거리를 똑같이 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Ensure employees have the same mindset during each customer visit"
+msgstr "고객이 방문할 때마다 직원이 같은 마음가짐을 가지게 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Identical number of items per shelf"
+msgstr "선반마다 상품의 수를 똑같이 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Same shelf distances from checkout"
+msgstr "계산대에서 선반까지의 거리를 똑같이 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Clean each shelf in the same manner for both A and B"
+msgstr "A와 B 모두에서 각 선반을 같은 방법으로 청소합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid "Keep prices and sales the same throughout the study period"
+msgstr "연구 기간 내내 가격과 할인 행사를 똑같이 유지합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Clearly the shelf study cannot be easily implemented, since the logistics of unstocking, removing "
+"shelf A, replacing with shelf B and restocking them is extremely costly."
+msgstr ""
+"선반 연구는 분명히 쉽게 실행할 수 없습니다. 상품을 내리고, 선반 A를 제거하고, 선반 B로 바꾸고, 상품을 다시 채우는 작업에 비용이 매우 많이 들기 때문입니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"One thing to consider in such cases is to run the experiments in two separate stores that are as "
+"similar as possible in all other respects (e.g. built in the area with similar profiles of "
+"customers, similar store layout, etc.). With one store for each type of shelving, the shelving is "
+"confounded with every other difference between the two stores, so the stores should swap their "
+"shelving part-way through the study, or several stores should be used for each type of shelving."
+msgstr ""
+"이런 경우에 고려해 볼 수 있는 한 가지는, 다른 모든 면에서 가능한 한 비슷한 두 매장에서 실험하는 것입니다(예: 고객의 특성이 비슷한 지역에 있고 매장 배치가 비슷한 매장 "
+"등). 선반 종류마다 매장이 하나이면, 선반은 두 매장 사이의 다른 모든 차이와 교락됩니다. 따라서 연구 도중에 두 매장의 선반을 서로 바꾸거나, 선반 종류마다 매장을 여러 곳"
+" 사용해야 합니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"This question gives you exposure to analyzing a larger data set than seen in the preceding "
+"questions."
+msgstr "이 문제에서는 앞의 문제들에서 본 것보다 더 큰 데이터 집합을 분석해 봅니다."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"Your manager has asked you to describe the flow rate characteristics of the overhead stream "
+"leaving the top of the `distillation column <https://en.wikipedia.org/wiki/Fractionating_column>`_"
+" at your plant. You are able to download one month of data, `available from this website "
+"<https://openmv.net/info/distillate-flow>`_, from 1 March to 31 March, taken at one minute "
+"intervals to answer this question."
+msgstr ""
+"여러분의 관리자가 공장의 `증류탑 <https://en.wikipedia.org/wiki/Fractionating_column>`__ 꼭대기에서 나오는 탑상 흐름의 유량 특성을"
+" 설명해 달라고 요청했습니다. 이 문제에 답하기 위해 3월 1일부터 3월 31일까지 1분 간격으로 측정한 한 달 동안의 데이터를 내려받을 수 있습니다(`데이터는 이 웹사이트에서"
+" 구할 수 있습니다 <https://openmv.net/info/distillate-flow>`__)."

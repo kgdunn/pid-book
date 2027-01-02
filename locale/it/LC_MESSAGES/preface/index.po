@@ -1,0 +1,320 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: preface/index.rst
+msgid "Preface"
+msgstr "Prefazione"
+
+#: preface/index.rst
+msgid ""
+"This book is a guide on how to improve processes using the large quantities of data that are "
+"routinely collected from process systems. It is in a state of a *semi-permanent draft*."
+msgstr ""
+"Questo libro è una guida su come migliorare i processi usando le grandi quantità di dati che si "
+"raccolgono abitualmente dai sistemi di processo. È in uno stato di *bozza semipermanente*."
+
+#: preface/index.rst
+msgid ""
+"We cover :ref:`data visualization <SECTION-data-visualization>` first, in Chapter 1, since most "
+"data analysis studies start by plotting the data. This is an extremely brief introduction to this "
+"topic, only illustrating the most basic plots required for this book. Please consult the "
+"references in this chapter for more exciting plots that provide insight to your data."
+msgstr ""
+"Si tratta per prima la :ref:`visualizzazione dei dati <SECTION-data-visualization>`, nel Capitolo "
+"1, perché la maggior parte degli studi di analisi dei dati comincia con la rappresentazione "
+"grafica dei dati. È un'introduzione estremamente breve a questo tema, che illustra soltanto i "
+"grafici più elementari necessari per questo libro. Si consultino i riferimenti di quel capitolo "
+"per grafici più interessanti, che aiutano a comprendere i propri dati."
+
+#: preface/index.rst
+msgid ""
+"This is followed by Chapter 2 on :ref:`univariate data analysis <SECTION-univariate-review>`, "
+"which is a comprehensive treatment of univariate techniques to *quantify variability* and then to "
+"*compare variability*. We look at various univariate distributions and consider tests of "
+"significance from a confidence-interval viewpoint. This is arguably a more useful and intuitive "
+"way, instead of using hypothesis tests."
+msgstr ""
+"Segue il Capitolo 2 sull':ref:`analisi dei dati univariati <SECTION-univariate-review>`, che è una"
+" trattazione completa delle tecniche univariate per *quantificare la variabilità* e poi per "
+"*confrontare la variabilità*. Si esaminano varie distribuzioni univariate e si considerano i test "
+"di significatività dal punto di vista degli intervalli di confidenza. Si può sostenere che questo "
+"sia un modo più utile e intuitivo rispetto all'uso dei test d'ipotesi."
+
+#: preface/index.rst
+msgid ""
+"The next chapter, Chapter 3, is on :ref:`monitoring charts <SECTION-process-monitoring>` to track "
+"variability: a straightforward application of univariate data analysis and data visualization from"
+" the previous two chapters."
+msgstr ""
+"Il capitolo successivo, il Capitolo 3, riguarda le :ref:`carte di controllo <SECTION-process-"
+"monitoring>` per seguire la variabilità: un'applicazione diretta dell'analisi dei dati univariati "
+"e della visualizzazione dei dati dei due capitoli precedenti."
+
+#: preface/index.rst
+msgid ""
+"Chapter 4 introduces the area of multivariate data. The first natural application is :ref:`least "
+"squares modelling <SECTION-least-squares-modelling>`, where we learn how variation in one variable"
+" is related to another variable. This chapter briefly covers multiple linear regression and "
+"outliers. We don't cover nonlinear regression models but hope to add that in future updates to the"
+" book."
+msgstr ""
+"Il Capitolo 4 introduce l'ambito dei dati multivariati. La prima applicazione naturale è la "
+":ref:`modellazione ai minimi quadrati <SECTION-least-squares-modelling>`, in cui si impara come la"
+" variazione di una variabile sia legata a un'altra variabile. Questo capitolo tratta brevemente la"
+" regressione lineare multipla e i valori anomali. Non si trattano i modelli di regressione non "
+"lineare, ma speriamo di aggiungerli in futuri aggiornamenti del libro."
+
+#: preface/index.rst
+msgid ""
+"Chapter 5 covers :ref:`designed experiments <SECTION-design-analysis-experiments>`, where we "
+"intentionally introduce variation into our system to learn more about it. We learn how to use the "
+"models from the experiments to optimize our process (e.g. for improved profitability)."
+msgstr ""
+"Il Capitolo 5 tratta gli :ref:`esperimenti pianificati <SECTION-design-analysis-experiments>`, in "
+"cui si introduce intenzionalmente della variazione nel sistema per conoscerlo meglio. Si impara a "
+"usare i modelli ottenuti dagli esperimenti per ottimizzare il processo (per esempio, per aumentare"
+" la redditività)."
+
+#: preface/index.rst
+msgid ""
+"Chapter 6 covers :ref:`latent variable modelling <SECTION_latent_variable_modelling>` (PCA, PCR "
+"and PLS), where we learn how to deal with multiple variables and extract information from them."
+msgstr ""
+"Il Capitolo 6 tratta la :ref:`modellazione a variabili latenti "
+"<SECTION_latent_variable_modelling>` (PCA, PCR e PLS), in cui si impara a trattare più variabili e"
+" a estrarne informazioni."
+
+#: preface/index.rst
+msgid ""
+"The final chapter, Chapter 7, :ref:`applies the methods of the earlier chapters <SECTION-"
+"applications-pid>`: troubleshooting, multivariate and batch monitoring, soft sensors, image "
+"analysis and product development."
+msgstr ""
+"L'ultimo capitolo, il Capitolo 7, :ref:`applica i metodi dei capitoli precedenti <SECTION-"
+"applications-pid>`: risoluzione dei problemi, monitoraggio multivariato e dei lotti, sensori "
+"virtuali, analisi delle immagini e sviluppo di prodotti."
+
+#: preface/index.rst
+msgid ""
+"The chapters build on one another, as the figure below shows. Data visualization, in Chapter 1, is"
+" used in every chapter, so it sits under all of them. Each method chapter sits above the chapters "
+"it needs, and the applications at the top draw on the methods below them."
+msgstr ""
+"I capitoli si basano l'uno sull'altro, come mostra la figura seguente. La visualizzazione dei "
+"dati, nel Capitolo 1, è usata in ogni capitolo, quindi si trova sotto a tutti. Ogni capitolo sui "
+"metodi si trova sopra i capitoli di cui ha bisogno, e le applicazioni in cima si servono dei "
+"metodi sottostanti."
+
+#: preface/index.rst
+msgid ""
+"The chapters drawn as a building: data visualization is the foundation, univariate data analysis "
+"the first floor, process monitoring and least squares above it, then design of experiments and "
+"latent variable modelling, with the applications chapter as the roof. Ribbons join chapters that "
+"refer to each other often."
+msgstr ""
+"I capitoli disegnati come un edificio: la visualizzazione dei dati è la fondazione, l'analisi dei "
+"dati univariati è il primo piano, sopra ci sono il monitoraggio dei processi e i minimi quadrati, "
+"poi la pianificazione degli esperimenti e la modellazione a variabili latenti, con il capitolo "
+"delle applicazioni come tetto. Dei nastri uniscono i capitoli che rimandano spesso l'uno "
+"all'altro."
+
+#: preface/index.rst
+msgid ""
+"How the chapters build on one another. A ribbon joins two chapters that refer to each other at "
+"least five times; the wider the ribbon, the more cross-references between them."
+msgstr ""
+"Come i capitoli si basano l'uno sull'altro. Un nastro unisce due capitoli che rimandano l'uno "
+"all'altro almeno cinque volte; più largo è il nastro, più numerosi sono i riferimenti incrociati "
+"tra i due."
+
+#: preface/index.rst
+msgid ""
+"Because this is a predominantly electronic book, we resort to many hyperlinks in the text. We "
+"recommend a good PDF reader that allows forward and back navigation of links. However, we have "
+"ensured that a printed copy can be navigated just as easily, especially if you use the table of "
+"contents and index for cross referencing."
+msgstr ""
+"Poiché questo è un libro prevalentemente elettronico, nel testo si fa ampio uso di collegamenti "
+"ipertestuali. Consigliamo un buon lettore PDF, che permetta di navigare avanti e indietro tra i "
+"collegamenti. Abbiamo però fatto in modo che una copia stampata si possa consultare con la stessa "
+"facilità, soprattutto usando l'indice generale e l'indice analitico per i riferimenti incrociati."
+
+#: preface/index.rst
+msgid ""
+"**Updates**: This book is continually updated; there isn't a fixed edition. You should view it as "
+"a wiki. You might currently have an incomplete or older draft of the document. The latest version "
+"is always available at `https://learnche.org/pid <https://learnche.org/pid>`_."
+msgstr ""
+"**Aggiornamenti**: questo libro è aggiornato di continuo; non esiste un'edizione fissa. Va "
+"considerato come una wiki. È possibile che la copia in uso sia una bozza incompleta o meno recente"
+" del documento. L'ultima versione è sempre disponibile all'indirizzo `https://learnche.org/pid "
+"<https://learnche.org/pid>`__."
+
+#: preface/index.rst
+msgid ""
+"**Acknowledgements**: I would like to thank my students, teaching assistants, and instructors from"
+" McMaster University, as well as other universities who have, over the years, made valuable "
+"comments, suggestions and corrections. They have graciously given permission to use their "
+"solutions to various questions. Particular thanks to Emily Nichols (2010), Ian Washington (2011), "
+"Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), Pedro "
+"Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), Krishna "
+"Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), Ghassan Marjaba "
+"(2014) and Kyla Sask (2015 and 2016). *Their contributions are greatly appreciated.*"
+msgstr ""
+"**Ringraziamenti**: desidero ringraziare i miei studenti, gli assistenti alla didattica e i "
+"docenti della McMaster University, e anche quelli di altre università, che nel corso degli anni "
+"hanno fornito commenti, suggerimenti e correzioni preziosi. Hanno gentilmente dato il permesso di "
+"usare le loro soluzioni a vari esercizi. Un ringraziamento particolare a Emily Nichols (2010), Ian"
+" Washington (2011), Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser "
+"Ghobara (2012), Pedro Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew "
+"Haines (2012), Krishna Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira "
+"(2013), Ghassan Marjaba (2014) e Kyla Sask (2015 e 2016). *I loro contributi sono molto "
+"apprezzati.*"
+
+#: preface/index.rst
+msgid ""
+"The textbook was used in an online course from July to August 2014, `Experimentation for "
+"Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that "
+"course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was "
+"relaunched, and is still active. All videos created for that, as well as videos created for the "
+"Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the "
+"web version of this book, or if reading it from a PDF, watch for a QR code in the margin with the "
+"icon shown in its middle: click on it, or scan it from a printed copy. The code below opens the "
+"playlist with all of these videos."
+msgstr ""
+"Il libro è stato usato in un corso online da luglio ad agosto 2014, `Experimentation for "
+"Improvement <https://www.coursera.org/learn/experimentation>`__. I commenti e le osservazioni "
+"ricevuti in quel corso hanno migliorato molto questo libro. *Grazie a tutti i partecipanti di "
+"Coursera*. Quel corso di Coursera è stato rilanciato ed è ancora attivo. Tutti i video creati per "
+"il corso, e anche quelli creati per la Ontario Online Initiative, sono stati incorporati nel "
+"libro. Si possono cercare i video di YouTube nella versione web di questo libro oppure, se lo si "
+"legge in PDF, si può cercare nel margine un codice QR con l'icona mostrata al suo centro: basta "
+"fare clic sul codice, o scansionarlo da una copia stampata. Il codice qui sotto apre la playlist "
+"con tutti questi video."
+
+#: preface/index.rst
+msgid ""
+"A QR code with a play button in its middle. It opens the YouTube playlist of the videos of this "
+"book."
+msgstr ""
+"Un codice QR con un pulsante di riproduzione al centro. Apre la playlist di YouTube con i video di"
+" questo libro."
+
+#: preface/index.rst
+msgid ""
+"In particular, I'd like to thank Devon Mordell, from McMaster University, for her informal help on"
+" editing parts of the book, as well as countless others who have via email or web forms provided "
+"feedback. Any errors, poor spelling and grammar are entirely my own fault -- any feedback to "
+"improve them `will be appreciated "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`_."
+msgstr ""
+"In particolare, desidero ringraziare Devon Mordell, della McMaster University, per il suo aiuto "
+"informale nella revisione di parti del libro, e anche le innumerevoli altre persone che hanno "
+"inviato osservazioni per e-mail o tramite moduli web. Tutti gli errori, compresi quelli di "
+"ortografia e di grammatica, sono interamente colpa mia; qualsiasi osservazione che aiuti a "
+"correggerli `sarà apprezzata "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`__."
+
+#: preface/index.rst
+msgid ""
+"Thanks also to instructors at other universities who have used these notes and slides in their "
+"courses and provided helpful feedback."
+msgstr ""
+"Grazie anche ai docenti di altre università che hanno usato questi appunti e queste diapositive "
+"nei loro corsi e hanno fornito osservazioni utili."
+
+#: preface/index.rst
+msgid "**Copyright and Your Rights**"
+msgstr "**Diritto d'autore e diritti di chi legge**"
+
+#: preface/index.rst
+msgid ""
+"This book is unusual in that it is not available from a publisher. You may download it "
+"electronically, use it for yourself, or share it with anyone."
+msgstr ""
+"Questo libro è insolito perché non è disponibile presso un editore. Lo si può scaricare in formato"
+" elettronico, usare per sé o condividere con chiunque."
+
+#: preface/index.rst
+msgid ""
+"The copyright to the book is held by Kevin Dunn, but it is licensed to you under the `Creative "
+"Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) "
+"<https://creativecommons.org/licenses/by-sa/4.0/>`_  license."
+msgstr ""
+"Il diritto d'autore sul libro appartiene a Kevin Dunn, ma il libro è concesso in licenza a chi "
+"legge secondo la licenza `Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+" <https://creativecommons.org/licenses/by-sa/4.0/>`__."
+
+#: preface/index.rst
+msgid "In particular, you are free to"
+msgstr "In particolare, si è liberi di"
+
+#: preface/index.rst
+msgid "**share** -  copy, distribute and transmit the work (which includes printing it)."
+msgstr "**condividere**: copiare, distribuire e trasmettere l'opera (il che comprende la stampa)."
+
+#: preface/index.rst
+msgid ""
+"**adapt** - but you must distribute the new result under the same license or a compatible one."
+msgstr ""
+"**adattare**: ma si deve distribuire il nuovo risultato con la stessa licenza o con una licenza "
+"compatibile."
+
+#: preface/index.rst
+msgid "**commercialize** - you *are allowed* to create commercial applications based on this work."
+msgstr "**commercializzare**: *è consentito* creare applicazioni commerciali basate su quest'opera."
+
+#: preface/index.rst
+msgid ""
+"**attribute** - but you must attribute the work, name the license, and say if you changed the "
+"material. Attribute it as follows:"
+msgstr ""
+"**attribuire**: ma si deve attribuire la paternità dell'opera, indicare il nome della licenza e "
+"dire se il materiale è stato modificato. L'attribuzione va fatta così:"
+
+#: preface/index.rst
+msgid ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+msgstr ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+
+#: preface/index.rst
+msgid ""
+"OMARS® is a registered trademark of KU Leuven Research & Development. The book uses the name only "
+"for the class of designs defined by Núñez Ares and Goos (2020), and is not affiliated with, or "
+"endorsed by, KU Leuven, Minitab or Effex."
+msgstr ""
+"OMARS® è un marchio registrato di KU Leuven Research & Development. Il libro usa il nome soltanto "
+"per la classe di piani sperimentali definita da Núñez Ares e Goos (2020), e non è affiliato a KU "
+"Leuven, Minitab o Effex, né è approvato da loro."
+
+#: preface/index.rst
+msgid ""
+"You don't have to, but it would be nice if you tell us you are using this book. That way we can "
+"let you know of any errors."
+msgstr ""
+"Non è obbligatorio, ma ci farebbe piacere sapere chi usa questo libro. In questo modo possiamo "
+"segnalare eventuali errori."
+
+#: preface/index.rst
+msgid "Please tell us if you find errors in these chapters, or have suggestions for improvements."
+msgstr ""
+"Invitiamo a segnalarci gli errori trovati in questi capitoli e i suggerimenti per migliorarli."
+
+#: preface/index.rst
+msgid "Please email to ask permission if you would like changes to the above terms and conditions."
+msgstr ""
+"Per chiedere il permesso di modificare i termini e le condizioni indicati sopra, si prega di "
+"inviare un'e-mail."
+
+#: preface/index.rst
+msgid "Thanks, `Kevin <mailto:Kevin.Dunn@learnche.org>`_"
+msgstr "Grazie, `Kevin <mailto:Kevin.Dunn@learnche.org>`__"

@@ -1,0 +1,324 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/t-distribution.rst
+msgid "The t-distribution"
+msgstr "t 分布"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. In the preceding "
+"section we started to answer the useful and important question:"
+msgstr "假设我们关心过程中的某个量，例如每日利润。在上一节中，我们开始回答一个有用而重要的问题："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"What is the range within which the true average value lies?  E.g. the range for the true, but "
+"unknown, daily profit."
+msgstr "真实的平均值位于什么范围之内？例如，真实但未知的每日利润的范围。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"But we got stuck, because the lower and upper bounds we calculated for the true average, "
+":math:`\\mu` were a function of the unknown population standard deviation, :math:`\\sigma`. "
+"Repeating :ref:`the prior equation for confidence interval <univariate_eqn_CI-mean-variance-"
+"known>` where we know the variance:"
+msgstr ""
+"但我们遇到了困难，因为我们为真实平均值 :math:`\\mu` 计算出的下界和上界，是未知的总体标准差 :math:`\\sigma` 的函数。这里重复一下\\ :ref:`前面的置信区间公式 "
+"<univariate_eqn_CI-mean-variance-known>`\\ ，其中方差是已知的："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"which we derived by using the fact that :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"is normally distributed."
+msgstr "我们推导它时利用了 :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` 服从正态分布这一事实。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"An obvious way out of our dilemma is to replace :math:`\\sigma` by the sample standard deviation, "
+":math:`s`, which is exactly what we will do, however, the quantity :math:`\\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` is not normally distributed, but is :math:`t`-distributed. Before we look at "
+"the details, it is helpful to see how similar in appearance the :math:`t` and normal distribution "
+"are: the :math:`t`-distribution peaks slightly lower than the normal distribution, but it has "
+"broader tails. The total area under both curves illustrated here is 1.0."
+msgstr ""
+"要摆脱这一困境，一个明显的办法是用样本标准差 :math:`s` 代替 :math:`\\sigma`\\ ，而我们正是要这样做。但是，\\ :math:`\\frac{\\overline{x}"
+" - \\mu}{s/\\sqrt{n}}` 这个量并不服从正态分布，而是服从 :math:`t` 分布。在讨论细节之前，先看看 :math:`t` "
+"分布与正态分布在外观上有多么相似会有所帮助：\\ :math:`t` 分布的峰比正态分布略低，但尾部更宽。图中两条曲线下的总面积都是 1.0。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The curves of the normal distribution and of the t-distribution with 8 degrees of freedom: p(z) "
+"against z, from -4 to 4. The t-distribution has a lower peak at z = 0 and heavier tails. An inset,"
+" titled Zoom of the right tail, shows z from 2 to 4, where the curve of the t-distribution lies "
+"above the curve of the normal distribution."
+msgstr ""
+"正态分布曲线和自由度为 8 的 t 分布曲线：p(z) 对 z 作图，z 从 -4 到 4。t 分布在 z = 0 处的峰较低，尾部较重。标题为 Zoom of the right "
+"tail（右侧尾部的放大图）的插图显示 z 从 2 到 4 的部分，其中 t 分布的曲线位于正态分布的曲线之上。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the "
+"values that we sample, :math:`x_i` must come from a normal distribution. In the previous section "
+"the requirement was weaker: the average of values from another distribution is still approximately"
+" normally distributed, and the approximation improves as :math:`n` increases. The "
+":math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, "
+"an interval built from it contains :math:`\\mu` less often than its stated level of confidence. "
+"The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a "
+"strong departure from this requirement. Another requirement, which we had before, was that we must"
+" be sure these measurements, :math:`x_i`, are independent."
+msgstr ""
+"要使用 :math:`t` 分布，我们还必须确保满足另一个要求：所抽取的值 :math:`x_i` 必须来自正态分布。上一节中的要求较弱：来自其他分布的值，其平均值仍然近似服从正态分布，并且随着 "
+":math:`n` 增大，近似程度会改善。\\ :math:`t` 分布对正态性的依赖更强：如果来自偏斜分布的样本较小，那么由它构造的区间包含 :math:`\\mu` "
+"的频率会低于其标明的置信水平。\\ :ref:`前面介绍的 q-q 图方法 <univariate_check_for_normality_qqplot>`\\ "
+"可以显示出对这一要求的严重偏离。还有一个以前就有的要求：必须确保这些测量值 :math:`x_i` 是独立的。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: normal distribution, N(mu, sigma "
+"squared). The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 "
+"up to xn. The second arrow, labelled calculate the mean, leads to the symbol for the mean, x-bar."
+msgstr ""
+"由两个箭头连接三个步骤的示意图。方框中写着：正态分布，N(mu, sigma 的平方)。第一个箭头标为“抽取独立样本”，指向值 x1、x2、x3、x4 直到 "
+"xn。第二个箭头标为“计算平均值”，指向平均值的符号，即 x 上加一横。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So given our :math:`n` samples, which are independent, and from a normal distribution, we can now "
+"say:"
+msgstr "因此，如果 :math:`n` 个样本是独立的，并且来自正态分布，现在就可以说："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Compare this to the previous case where our :math:`n` samples are independent, and we happen to "
+"know, by some unusual way, what the population standard deviation is, :math:`\\sigma`:"
+msgstr "把它与前面的情况进行比较：在那里，\\ :math:`n` 个样本是独立的，而且我们通过某种不寻常的途径恰好知道总体标准差 :math:`\\sigma`\\ ："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So the more practical and useful case where :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} "
+"\\sim t_{n-1}` can now be used to construct an interval for :math:`\\mu`. This standardized "
+"quantity follows the :math:`t`-distribution with :math:`n-1` degrees of freedom, where the degrees"
+" of freedom come from calculating the *estimated* standard deviation, :math:`s`."
+msgstr ""
+"因此，现在可以利用更实际、更有用的情况，即 :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} \\sim t_{n-1}`\\ ，来为 "
+":math:`\\mu` 构造一个区间。这个标准化的量服从自由度为 :math:`n-1` 的 :math:`t` 分布，其中的自由度来自\\ **估计的**\\ 标准差 :math:`s` "
+"的计算。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It helps to be explicit about the notation, because two different distributions are now in play. "
+"When the population standard deviation :math:`\\sigma` is known, the standardized quantity "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` follows the standard normal distribution,"
+" and we called it a :math:`z`-deviate. When :math:`\\sigma` is replaced by its estimate :math:`s`,"
+" the standardized quantity :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` follows the "
+":math:`t`-distribution instead; some texts write it as a :math:`t`-value. This book keeps calling "
+"any such standardized quantity a :math:`z`-deviate, but which distribution applies depends on "
+"whether the standard deviation is known (the normal) or estimated (the :math:`t`-distribution)."
+msgstr ""
+"把记号说清楚会有所帮助，因为现在涉及两个不同的分布。当总体标准差 :math:`\\sigma` 已知时，标准化的量 :math:`\\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}` 服从标准正态分布，我们称之为 :math:`z` 离差。当用估计值 :math:`s` 代替 :math:`\\sigma` 时，标准化的量 "
+":math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` 服从的则是 :math:`t` 分布；有些教材把它写为 :math:`t` "
+"值。本书仍然把任何这样的标准化的量都称为 :math:`z` 离差，但适用哪个分布，取决于标准差是已知的（正态分布）还是估计的（\\ :math:`t` 分布）。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Note that this standardized quantity only requires we know the population mean (:math:`\\mu`), not"
+" the population standard deviation; we use our estimate :math:`s/\\sqrt{n}` of the standard error "
+"in place of the population value."
+msgstr "请注意，这个标准化的量只要求我们知道总体平均值（\\ :math:`\\mu`\\ ），而不要求知道总体标准差；我们用标准误的估计值 :math:`s/\\sqrt{n}` 代替总体的值。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will come back to :eq:`distribution-for-sample-average` in a minute; let's first look at how we"
+" can calculate values from the :math:`t`-distribution in computer software."
+msgstr "我们稍后会回到 :eq:`distribution-for-sample-average`\\ ；先来看看如何用计算机软件计算 :math:`t` 分布的值。"
+
+#: univariate-review/t-distribution.rst
+msgid "Calculating the t-distribution"
+msgstr "计算 t 分布"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the "
+"probability density, :math:`p(x)`, of the :math:`t`-distribution (compare this to the "
+"``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution)."
+msgstr ""
+"我们使用 ``scipy.stats`` 中的函数 ``t.pdf(x=..., df=...)`` 得到 :math:`t` 分布的概率密度 :math:`p(x)` 的值（请与用于正态分布的 "
+"``norm.pdf(x, loc=..., scale=...)`` 函数进行比较）。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The cumulative area from :math:`-\\infty` to :math:`x` under the probability density curve gives "
+"us the probability that values less than or equal to :math:`x` could be observed. It is calculated"
+" using ``t.cdf(x=..., df=...)``. For example, ``t.cdf(1.0, df=8)`` is 0.8267. Compare this to the "
+"function for the standard normal distribution: ``norm.cdf(1.0, loc=0, scale=1)`` which returns "
+"0.8413."
+msgstr ""
+"概率密度曲线下从 :math:`-\\infty` 到 :math:`x` 的累积面积，给出观测到小于或等于 :math:`x` 的值的概率。它用 ``t.cdf(x=..., df=...)``"
+" 计算。例如，\\ ``t.cdf(1.0, df=8)`` 为 0.8267。请与标准正态分布的函数 ``norm.cdf(1.0, loc=0, scale=1)`` 进行比较，它返回 "
+"0.8413。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a "
+"given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, "
+"close enough to 1.0, which is the inverse of the previous example."
+msgstr ""
+"``norm.ppf`` 函数返回正态分布下给定面积所对应的横轴上的值；与此类似，函数 ``t.ppf(0.8267, df=8)`` 返回 0.9999857，与 1.0 "
+"足够接近，这正是上一个例子的逆运算。"
+
+#: univariate-review/t-distribution.rst
+msgid "Using the t-distribution to calculate our confidence interval"
+msgstr "使用 t 分布计算置信区间"
+
+#: univariate-review/t-distribution.rst
+msgid "Returning back to :eq:`distribution-for-sample-average` we stated that"
+msgstr "回到 :eq:`distribution-for-sample-average`\\ ，我们曾指出"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We can plot the :math:`t`-distribution for a given value of :math:`n-1`, the degrees of freedom. "
+"Then we can locate vertical lines on the :math:`x`-axis at :math:`-c_t` and :math:`+c_t` so that "
+"the area between the verticals covers say 95% of the total distribution's area. The subscript "
+":math:`t` refers to the fact that these are critical values from the :math:`t`-distribution."
+msgstr ""
+"对于给定的 :math:`n-1` 值（即自由度），可以画出 :math:`t` 分布。然后，可以在 :math:`x` 轴上的 :math:`-c_t` 和 :math:`+c_t` "
+"处确定竖直线的位置，使两条竖直线之间的面积占分布总面积的比例为例如 95%。下标 :math:`t` 表示它们是来自 :math:`t` 分布的临界值。"
+
+#: univariate-review/t-distribution.rst
+msgid "Then we write:"
+msgstr "于是可以写出："
+
+#: univariate-review/t-distribution.rst
+msgid "Now all the terms in the lower and upper bound are known, or easily calculated."
+msgstr "现在，下界和上界中的所有项都是已知的，或者很容易计算。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So we finish this section off with an example. We produce large cubes of polymer product on our "
+"process. We would like to estimate the cube's average viscosity, but measuring the viscosity is a "
+"destructive laboratory test. So using 9 independent samples taken from this polymer cube, we get "
+"the 9 lab values of viscosity: ``23, 19, 17, 18, 24, 26, 21, 14, 18``."
+msgstr ""
+"最后用一个例子结束本节。我们的过程生产大块的立方体聚合物产品。我们希望估计立方体的平均黏度，但测量黏度是一项破坏性的实验室检测。因此，我们从这个聚合物立方体中取 9 个独立的样品，得到 9 "
+"个黏度的实验室测量值：\\ ``23, 19, 17, 18, 24, 26, 21, 14, 18``\\ 。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"If we repeat this process with a different set of 9 samples we will get a different average "
+"viscosity. So we recognize the average of a sample of data, is itself just a single estimate of "
+"the population's average. What is more helpful is to have **a range**, given by a lower and upper "
+"bound, that we can say the true population mean lies within."
+msgstr ""
+"如果用另外 9 个样品重复这一过程，会得到不同的平均黏度。由此可见，一个数据样本的平均值本身只是总体平均值的一个估计值。更有帮助的是得到由下界和上界给出的\\ **一个范围**\\ "
+"，使我们可以说真实的总体平均值位于其中。"
+
+#: univariate-review/t-distribution.rst
+msgid "The average of these nine values is :math:`\\overline{x} = 20` units."
+msgstr "这九个值的平均值为 :math:`\\overline{x} = 20` 个单位。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Using the Central limit theorem, from what distribution does :math:`\\overline{x}` come, and what "
+"are its parameters?"
+msgstr "根据中心极限定理，\\ :math:`\\overline{x}` 来自什么分布？它的参数是什么？"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, approximately, "
+"requiring that the samples are independent estimates of the population viscosity."
+msgstr "近似地有 :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`\\ ，这要求各个样品的值是总体黏度的独立估计值。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The Central limit theorem gives us this normality of :math:`\\overline{x}` approximately, and "
+"better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. "
+"To use the :math:`t`-distribution in the steps that follow, however, we will additionally require "
+"the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot"
+" in the step below."
+msgstr ""
+"即使各个 :math:`x_i` 不服从正态分布，中心极限定理也使 :math:`\\overline{x}` 近似地具有这种正态性，并且随着 :math:`n` "
+"增大而更加接近。不过，要在后面的步骤中使用 :math:`t` 分布，我们还要求 :math:`x_i` 本身服从正态分布；在下面的步骤中用 q-q 图检查这一要求。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Assume, for some hypothetical reason, that we know the population viscosity standard deviation is "
+":math:`\\sigma=3.5` units. Calculate a lower and upper bound for :math:`\\mu`:"
+msgstr "假设由于某种假想的原因，我们知道总体黏度的标准差为 :math:`\\sigma=3.5` 个单位。计算 :math:`\\mu` 的下界和上界："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The interval is calculated from an :ref:`earlier equation when discussing the normal distribution "
+"<univariate_eqn_CI-mean-variance-known>`:"
+msgstr "该区间用\\ :ref:`前面讨论正态分布时的公式 <univariate_eqn_CI-mean-variance-known>`\\ 计算："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but"
+" you can use the code below to generate the plot). With so few points the plot can reveal only a "
+"strong departure. This is an important requirement to use the :math:`t`-distribution, next."
+msgstr ""
+"这 9 个值的 q-q 图没有显示出对正态分布的明显偏离（图未给出，但可以用下面的代码生成）。由于点数这么少，该图只能揭示严重的偏离。这是接下来使用 :math:`t` 分布的一个重要要求。"
+
+#: univariate-review/t-distribution.rst
+msgid "Calculate an estimate of the standard deviation."
+msgstr "计算标准差的估计值。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Now construct the standardized quantity for the sample average, and from what distribution does it"
+" come?"
+msgstr "现在为样本平均值构造标准化的量。它来自什么分布？"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It comes from the :math:`t`-distribution with :math:`n-1 = 8` degrees of freedom, and is given by "
+":math:`\\displaystyle \\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+msgstr ""
+"它来自自由度为 :math:`n-1 = 8` 的 :math:`t` 分布，其表达式为 :math:`\\displaystyle \\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Construct an interval, symbolically, that will contain the population mean of the viscosity. Also "
+"calculate the lower and upper bounds of the interval assuming the interval spans 95\\% of the area"
+" of this distribution."
+msgstr "用符号写出一个包含黏度总体平均值的区间。再假设该区间覆盖这个分布面积的 95\\%，计算区间的下界和上界。"
+
+#: univariate-review/t-distribution.rst
+msgid "The interval is calculated using :eq:`CI-mean-variance-unknown`:"
+msgstr "该区间用 :eq:`CI-mean-variance-unknown` 计算："
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"using ``t.ppf(0.975, df=8)``, which gives ``2.306004``; ``t.ppf(0.025, df=8)`` gives "
+"``-2.306004``."
+msgstr ""
+"这里使用 ``t.ppf(0.975, df=8)``\\ ，其结果为 ``2.306004``\\ ；而 ``t.ppf(0.025, df=8)`` 的结果为 ``-2.306004``\\ "
+"。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence,"
+" is wider when we have to estimate the standard deviation. This makes sense: the standard "
+"deviation is an estimate (meaning there is error in that estimate) of the true standard deviation."
+" That uncertainty must propagate, leading on average to a wider interval for the true population "
+"viscosity, :math:`\\mu`, because the critical value is larger (2.306 against 1.960). In this "
+"sample the estimate :math:`s = 3.81` is also larger than :math:`\\sigma = 3.5`."
+msgstr ""
+"比较第 3 部分和第 7 部分的答案可以看出，在同样的 95% "
+"置信水平下，如果必须估计标准差，区间就更宽。这是合理的：这个标准差是真实标准差的一个估计值（也就是说，该估计值存在误差）。这种不确定性必然会传递，使真实总体黏度 :math:`\\mu` "
+"的区间平均而言更宽，因为临界值更大（2.306，而不是 1.960）。在这个样本中，估计值 :math:`s = 3.81` 也大于 :math:`\\sigma = 3.5`\\ 。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will interpret confidence intervals in more detail a :ref:`little later on "
+"<univariate_confidence_intervals>`."
+msgstr "我们将在\\ :ref:`稍后 <univariate_confidence_intervals>`\\ 更详细地解释置信区间。"

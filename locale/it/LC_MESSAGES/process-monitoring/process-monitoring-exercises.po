@@ -1,0 +1,1768 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Exercises"
+msgstr "Esercizi"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Question"
+msgstr "Domanda"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Is it fair to say that a monitoring chart is like an online version of a :ref:`confidence interval"
+" <univariate_confidence_intervals>`?  Explain your answer."
+msgstr ""
+"È corretto dire che una carta di controllo è come una versione in linea di un :ref:`intervallo di "
+"confidenza <univariate_confidence_intervals>`? Spiegare la risposta."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Solution"
+msgstr "Soluzione"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"This question is likely to generate a wide range of answers. No surprise, since there are strong "
+"feelings on this point in the `quality control literature "
+"<https://doi.org/10.1080/00224065.2000.11980013>`_ as well. The confusion stems from the fact that"
+" if you are in phase 1, then no, a monitoring chart is not a confidence interval, but in phase 2, "
+"then you can argue that confidence intervals have many similarities to monitoring charts."
+msgstr ""
+"È probabile che questa domanda generi risposte molto diverse. Non sorprende, perché anche nella "
+"`letteratura sul controllo di qualità <https://doi.org/10.1080/00224065.2000.11980013>`__ ci sono "
+"opinioni forti su questo punto. La confusione nasce dal fatto che, se si è nella fase 1, allora "
+"no, una carta di controllo non è un intervallo di confidenza, ma nella fase 2 si può sostenere che"
+" gli intervalli di confidenza abbiano molte somiglianze con le carte di controllo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"But, in general, I feel the above statement is incorrect. Even in phase 2 a monitoring chart is "
+"not really like an on-line confidence interval. Mainly because a monitoring chart is intended to "
+"check for *system stability*, and to alarm quickly if the system moves away from the assumed "
+"distribution (usually a normal distribution). The monitoring limits are calculated to provide the "
+"required alarm level (the ARL). A confidence interval, on the other hand, defines the limits "
+"within which we expect to find the true population mean with a certain degree of confidence when "
+"we use a given sample of data."
+msgstr ""
+"In generale, però, ritengo che l'affermazione precedente non sia corretta. Anche nella fase 2 una "
+"carta di controllo non è davvero come un intervallo di confidenza in linea. Questo soprattutto "
+"perché una carta di controllo serve a verificare la *stabilità del sistema* e a dare rapidamente "
+"un allarme se il sistema si allontana dalla distribuzione ipotizzata (di solito una distribuzione "
+"normale). I limiti della carta si calcolano in modo da fornire il livello di allarme richiesto "
+"(l'ARL). Un intervallo di confidenza, invece, definisce i limiti entro i quali ci si aspetta di "
+"trovare la vera media della popolazione, con un certo grado di confidenza, quando si usa un dato "
+"campione di dati."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The similarity comes from the way the monitoring chart's limits are calculated: by using the "
+"concept of a confidence interval. But a monitoring chart's limits can and *should be adjusted* up "
+"or down to improve your type I and II error levels, while for a confidence interval, the only way "
+"to alter the limits is to take a different sample size, take a new sample of data, or choose a "
+"different level of confidence. But doing this, will still only find you bounds within which you "
+"expect the population mean to lie. A monitoring chart's bounds are only there to signal when "
+"things are not the same any more."
+msgstr ""
+"La somiglianza deriva dal modo in cui si calcolano i limiti della carta di controllo: usando il "
+"concetto di intervallo di confidenza. Ma i limiti di una carta di controllo possono e *dovrebbero "
+"essere modificati* verso l'alto o verso il basso per migliorare i livelli di errore di tipo I e di"
+" tipo II, mentre per un intervallo di confidenza l'unico modo di cambiare i limiti è usare una "
+"dimensione del campione diversa, raccogliere un nuovo campione di dati o scegliere un livello di "
+"confidenza diverso. Anche così, però, si trovano soltanto i limiti entro i quali ci si aspetta che"
+" si trovi la media della popolazione. I limiti di una carta di controllo servono soltanto a "
+"segnalare quando le cose non sono più le stesse."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the `batch yields data <https://openmv.net/info/batch-yields>`_ and construct a monitoring "
+"chart using the 300 yield values. Use a subgroup of size 5. Report your target value, lower "
+"control limit and upper control limit, showing the calculations you made. I recommend that you "
+"write your code so that you can reuse it for other questions."
+msgstr ""
+"Usare i `dati sulle rese dei lotti <https://openmv.net/info/batch-yields>`__ e costruire una carta"
+" di controllo con i 300 valori di resa. Usare sottogruppi di dimensione 5. Riportare il valore "
+"obiettivo, il limite inferiore di controllo e il limite superiore di controllo, mostrando i "
+"calcoli svolti. Consiglio di scrivere il codice in modo da poterlo riutilizzare per altre domande."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Please see the code below. The Shewhart chart's parameters are as below."
+msgstr "Si veda il codice seguente. I parametri della carta di Shewhart sono i seguenti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 80.4"
+msgstr "Valore obiettivo = 80,4"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Lower control limit at 3 standard deviations = 71.1"
+msgstr "Limite inferiore di controllo a 3 deviazioni standard = 71,1"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Upper control limit at 3 standard deviations = 89.6"
+msgstr "Limite superiore di controllo a 3 deviazioni standard = 89,6"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of 60 subgroup means against the subgroup number, with a line at the target, "
+"80.4, and at the control limits, 71.1 and 89.6. All 60 points lie inside the control limits, "
+"between about 74.5 and 85."
+msgstr ""
+"Una carta di Shewhart di 60 medie di sottogruppo in funzione del numero del sottogruppo, con una "
+"linea al valore obiettivo, 80,4, e ai limiti di controllo, 71,1 e 89,6. Tutti i 60 punti si "
+"trovano dentro i limiti di controllo, tra circa 74,5 e 85."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Try it yourself:"
+msgstr "Da provare in prima persona:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The `boards data <https://openmv.net/info/six-point-board-thickness>`_ on the website are from a "
+"line which cuts spruce, pine and fir (SPF) to produce general quality lumber that you could "
+"purchase at Rona, Home Depot, etc. The price that a saw mill receives for its lumber is strongly "
+"dependent on how accurate the cut is made. Use the data for the 2 by 6 boards (each row is one "
+"board) and develop a monitoring system using these steps. Each board has six thickness "
+"measurements, in mils (thousandths of an inch); use their median as the thickness of the board."
+msgstr ""
+"I `dati sulle tavole <https://openmv.net/info/six-point-board-thickness>`__ nel sito web "
+"provengono da una linea che taglia abete rosso, pino e abete (SPF, dall'inglese *spruce, pine and "
+"fir*) per produrre legname di qualità generica, che si può acquistare da Rona, Home Depot, ecc. Il"
+" prezzo che una segheria riceve per il suo legname dipende molto dalla precisione del taglio. "
+"Usare i dati delle tavole da 2 per 6 (ogni riga è una tavola) e sviluppare un sistema di "
+"monitoraggio con i passaggi seguenti. Ogni tavola ha sei misure di spessore, in mil (millesimi di "
+"pollice); usare la loro mediana come spessore della tavola."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Plot all the data."
+msgstr "Rappresentare in un grafico tutti i dati."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Now assume that boards 1 to 500 are the phase 1 data; identify any boards in this subset that "
+"appear to be unusual (where the board thickness is not consistent with most of the other "
+"operation)"
+msgstr ""
+"Supporre ora che le tavole da 1 a 500 siano i dati della fase 1; individuare le tavole di questo "
+"sottoinsieme che sembrano insolite (in cui lo spessore della tavola non è coerente con la maggior "
+"parte del resto del funzionamento)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Remove those unusual boards from the phase 1 data. Calculate the Shewhart monitoring limits and "
+"show the phase 1 data with these limits. Note: choose a subgroup size of 7 boards."
+msgstr ""
+"Eliminare quelle tavole insolite dai dati della fase 1. Calcolare i limiti di controllo di "
+"Shewhart e mostrare i dati della fase 1 con questi limiti. Nota: scegliere una dimensione del "
+"sottogruppo di 7 tavole."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Test the Shewhart chart on boards 501 to 2000, the phase 2 data. Show the plot and calculate the "
+"type I error rate (:math:`\\alpha`) from the phase 2 data; assuming, of course, that all the phase"
+" 2 data are from in-control operation."
+msgstr ""
+"Provare la carta di Shewhart sulle tavole da 501 a 2000, i dati della fase 2. Mostrare il grafico "
+"e calcolare il tasso di errore di tipo I (:math:`\\alpha`) dai dati della fase 2, supponendo "
+"naturalmente che tutti i dati della fase 2 provengano da un funzionamento sotto controllo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the ARL and look at the chart to see if the number looks about right. Use the time "
+"information in the raw data and your ARL value to calculate how many minutes between a false "
+"alarm. Will the operators be happy with this?"
+msgstr ""
+"Calcolare l'ARL e osservare la carta per vedere se il numero sembra all'incirca giusto. Usare le "
+"informazioni sul tempo nei dati grezzi e il valore dell'ARL per calcolare quanti minuti passano "
+"tra un falso allarme e l'altro. Gli operatori ne saranno soddisfatti?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Describe how you might calculate the consumer's risk (:math:`\\beta`)."
+msgstr "Descrivere come si potrebbe calcolare il rischio del consumatore (:math:`\\beta`)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "How would you monitor if the saws are slowly going out of alignment?"
+msgstr "Come si potrebbe monitorare se le seghe stanno perdendo lentamente l'allineamento?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The answers to this question are derived in the code at the end."
+msgstr "Le risposte a questa domanda si ricavano nel codice riportato alla fine."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "A plot of the raw data:"
+msgstr "Un grafico dei dati grezzi:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Thickness: all data. The board thickness, the median of 6 positions, is "
+"plotted against the board number, from 1 to 5000. Most of the points lie between about 1620 and "
+"1750, around 1680. The band of points becomes wider as the board number increases, and a few "
+"points lie below 1600."
+msgstr ""
+"Un grafico a dispersione intitolato Thickness: all data (spessore: tutti i dati). Lo spessore "
+"della tavola, mediana di 6 posizioni, è rappresentato in funzione del numero della tavola, da 1 a "
+"5000. La maggior parte dei punti si trova tra circa 1620 e 1750, intorno a 1680. La banda di punti"
+" si allarga all'aumentare del numero della tavola, e alcuni punti si trovano sotto 1600."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A plot of just the phase 1 data shows no particular outliers. This is a subjective test: you may "
+"have marked a few boards, and if this were a process you were responsible for, then you would know"
+" more clearly what an outlier was."
+msgstr ""
+"Un grafico dei soli dati della fase 1 non mostra valori anomali particolari. Questa è una verifica"
+" soggettiva: qualcuno potrebbe aver contrassegnato alcune tavole, e chi fosse responsabile di "
+"questo processo saprebbe con più chiarezza che cos'è un valore anomalo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Phase 1 raw data (boards 1 to 500): the board thickness against the board "
+"number. The points lie between about 1617 and 1762, around 1680, with no trend. One point, near "
+"board 372, lies at about 1762, above all the others."
+msgstr ""
+"Un grafico a dispersione intitolato Phase 1 raw data (boards 1 to 500), cioè dati grezzi della "
+"prima fase: lo spessore della tavola in funzione del numero della tavola. I punti si trovano tra "
+"circa 1617 e 1762, intorno a 1680, senza alcuna tendenza. Un punto, vicino alla tavola 372, si "
+"trova a circa 1762, al di sopra di tutti gli altri."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The thickness of each board is the median of its six measurements. The initial Shewhart parameters"
+" found, in mils, were:"
+msgstr ""
+"Lo spessore di ogni tavola è la mediana delle sue sei misure. I parametri iniziali di Shewhart "
+"ottenuti, in millesimi di pollice, sono stati:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 1677"
+msgstr "Valore obiettivo = 1677"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"When plotting these limits on the phase 1 data, there was only one subgroup that was found outside"
+" the limits (the first subgroup). This subgroup is removed and the limits recalculated. (For this "
+"case there was only one, very moderate, subgroup outside the limits - the new limits are basically"
+" the same). The new limits"
+msgstr ""
+"Rappresentando questi limiti sui dati della fase 1, un solo sottogruppo risulta fuori dai limiti "
+"(il primo sottogruppo). Questo sottogruppo viene eliminato e i limiti si ricalcolano. (In questo "
+"caso c'era un solo sottogruppo fuori dai limiti, e di pochissimo; i nuovi limiti sono praticamente"
+" gli stessi). I nuovi limiti:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Target = 1676"
+msgstr "Valore obiettivo = 1676"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of all the phase 1 data (including outliers, to highlight them) is shown here. "
+"The limits were the final limits, after iteratively removing the first unusual subgroup. The code "
+"contains all the calculation steps."
+msgstr ""
+"Qui è mostrata una carta di Shewhart di tutti i dati della fase 1 (compresi i valori anomali, per "
+"evidenziarli). I limiti sono quelli finali, ottenuti dopo aver eliminato in modo iterativo il "
+"primo sottogruppo insolito. Il codice contiene tutti i passaggi del calcolo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart titled Shewhart chart for phase I: training data. The subgroup mean is plotted "
+"against the subgroup number, from 1 to 71, with a target line at about 1676 and control limits at "
+"about 1654 and 1699. The first subgroup, at about 1701, lies above the upper limit. All the other "
+"subgroup means lie inside the limits."
+msgstr ""
+"Una carta di Shewhart intitolata Shewhart chart for phase I: training data (carta di Shewhart per "
+"la fase I: dati di addestramento). La media del sottogruppo è rappresentata in funzione del numero"
+" del sottogruppo, da 1 a 71, con una linea del valore obiettivo a circa 1676 e limiti di controllo"
+" a circa 1654 e 1699. Il primo sottogruppo, a circa 1701, si trova sopra il limite superiore. "
+"Tutte le altre medie dei sottogruppi si trovano entro i limiti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Using these parameters on the phase 2 data generates the following plot:"
+msgstr "Usando questi parametri sui dati della fase 2 si ottiene il grafico seguente:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart titled Shewhart chart for phase II: testing data. The subgroup mean is plotted "
+"against the subgroup number, from 72 to 285, with a target line at about 1676 and control limits "
+"at about 1654 and 1699. A few subgroup means lie outside the limits, most of them above the upper "
+"limit; the highest, about 1713, is near subgroup 158. From about subgroup 255 most of the means "
+"lie above the target line."
+msgstr ""
+"Una carta di Shewhart intitolata Shewhart chart for phase II: testing data (carta di Shewhart per "
+"la fase II: dati di test). La media del sottogruppo è rappresentata in funzione del numero del "
+"sottogruppo, da 72 a 285, con una linea del valore obiettivo a circa 1676 e limiti di controllo a "
+"circa 1654 e 1699. Alcune medie di sottogruppo si trovano fuori dai limiti, la maggior parte sopra"
+" il limite superiore; la più alta, circa 1713, è vicina al sottogruppo 158. Da circa il "
+"sottogruppo 255 in poi la maggior parte delle medie si trova sopra la linea del valore obiettivo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming the subgroups in phase 2 are all in control, the :math:`\\alpha` value is sum of the "
+"points outside the limits, divided by the total number of subgroups in phase 2 = 6/214 = 2.8%. "
+"This is much greater than the theoretically expected :math:`\\alpha` of 0.27%."
+msgstr ""
+"Supponendo che i sottogruppi della fase 2 siano tutti sotto controllo, il valore di "
+":math:`\\alpha` è la somma dei punti fuori dai limiti divisa per il numero totale di sottogruppi "
+"della fase 2 = 6/214 = 2,8%. È molto maggiore dell':math:`\\alpha` atteso in teoria, pari allo "
+"0,27%."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Notice though there is a group of points all on one side of the target line. According to the "
+"Western Electric rules, eight or more successive points on one side of the target line are highly "
+"improbable and an alarm should be raised. This indicates that these phase 2 testing data are "
+"likely not from in-control operation."
+msgstr ""
+"Si noti però che c'è un gruppo di punti tutti dallo stesso lato della linea del valore obiettivo. "
+"Secondo le regole Western Electric, otto o più punti successivi dallo stesso lato della linea del "
+"valore obiettivo sono altamente improbabili e si dovrebbe dare un allarme. Questo indica che "
+"questi dati di test della fase 2 probabilmente non provengono da un funzionamento sotto controllo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The ARL = :math:`1/\\alpha = 1/0.028` = 35.7; i.e. 1 subgroup in every 36 will lie outside the "
+"control limits, even if that subgroup is from in-control operation. That number looks about right "
+"from the above phase 2 chart, although, most of the outliers seem to occur in the last half of the"
+" chart (see answer to part 4). The time stamps in the raw data show that boards 1 to 2000 span "
+"about 5 hours and 24 minutes (324 minutes) of operation; during this time there were 285 subgroups"
+" that would have been shown on a real Shewhart chart. With an ARL of 36 subgroups, there would be "
+"about 8 (285/36) false alarms over these 324 minutes. In other words a false alarm about once "
+"every 41 minutes. This is still too high for practical use. Either the limits must be made wider, "
+"or this data really is not from in-control operation."
+msgstr ""
+"L'ARL = :math:`1/\\alpha = 1/0.028` = 35,7; cioè 1 sottogruppo ogni 36 cadrà fuori dai limiti di "
+"controllo, anche se quel sottogruppo proviene da un funzionamento sotto controllo. Questo numero "
+"sembra all'incirca giusto nella carta della fase 2 qui sopra, anche se la maggior parte dei valori"
+" anomali sembra verificarsi nell'ultima metà della carta (si veda la risposta alla parte 4). Le "
+"indicazioni di data e ora nei dati grezzi mostrano che le tavole da 1 a 2000 coprono circa 5 ore e"
+" 24 minuti (324 minuti) di funzionamento; in questo periodo ci sono stati 285 sottogruppi che "
+"sarebbero stati mostrati su una carta di Shewhart reale. Con un ARL di 36 sottogruppi, ci "
+"sarebbero circa 8 (285/36) falsi allarmi in questi 324 minuti. In altre parole, un falso allarme "
+"circa ogni 41 minuti. È ancora troppo per l'uso pratico. O si devono allargare i limiti, oppure "
+"questi dati in realtà non provengono da un funzionamento sotto controllo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To calculate the consumer's risk (:math:`\\beta`) we require a period of data where we know the "
+"blades have shifted, so that the board thickness has been increased or decreased to a new level "
+"(mean operating point). Using that out of control, or unstable data, we calculate Shewhart "
+"subgroups as usual, and count the number of data points falling within the current LCL and UCL. A "
+"count of those in control subgroups divided by the total number of these out of control subgroups "
+"would be an estimate of :math:`\\beta`."
+msgstr ""
+"Per calcolare il rischio del consumatore (:math:`\\beta`) serve un periodo di dati in cui si sa "
+"che le lame si sono spostate, in modo che lo spessore delle tavole sia aumentato o diminuito fino "
+"a un nuovo livello (punto operativo medio). Con questi dati fuori controllo, o instabili, si "
+"calcolano come al solito i sottogruppi di Shewhart e si conta il numero di punti che cadono entro "
+"l'LCL e l'UCL attuali. Il numero di questi sottogruppi entro i limiti, diviso per il numero totale"
+" di questi sottogruppi fuori controllo, sarebbe una stima di :math:`\\beta`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"As the blades go out of alignment, the variability in the thickness values increases. Two ways to "
+"monitor this are"
+msgstr ""
+"Quando le lame perdono l'allineamento, la variabilità dei valori di spessore aumenta. Due modi per"
+" monitorarlo sono"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To plot the subgroup standard deviation over time. I have added the nonparametric regression lines"
+" against time on the plot to highlight how the variability increases over time. This indicates to "
+"me that this data probably was not from in control operation. This is the reality in most "
+"processes: we are never sure that the data are from in-control operation; it is always trial and "
+"error."
+msgstr ""
+"Rappresentare la deviazione standard dei sottogruppi nel tempo. Ho aggiunto al grafico le linee di"
+" regressione non parametrica rispetto al tempo, per evidenziare come la variabilità aumenta nel "
+"tempo. Questo mi indica che questi dati probabilmente non provenivano da un funzionamento sotto "
+"controllo. È la realtà nella maggior parte dei processi: non si è mai sicuri che i dati provengano"
+" da un funzionamento sotto controllo; si procede sempre per tentativi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Use a CUSUM chart."
+msgstr "Usare una carta CUSUM."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A more sensitive monitoring chart for this would be the exponentially weighted moving variance: "
+"MacGregor, J.F. and Harris, T.J., \"The Exponentially Weighted Moving Variance\", *Journal of "
+"Quality Technology*, **25**, p 106-118, 1993."
+msgstr ""
+"Una carta di controllo più sensibile per questo scopo sarebbe quella della varianza mobile "
+"ponderata esponenzialmente: MacGregor, J.F. e Harris, T.J., \"The Exponentially Weighted Moving "
+"Variance\", *Journal of Quality Technology*, **25**, p 106-118, 1993."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot titled Slow increase in subgroup variability over the day. The subgroup standard "
+"deviation, between about 8 and 46, is plotted against the subgroup number, from 1 to 285. A smooth"
+" line through the points rises from about 17 at the first subgroup to about 23 at the last."
+msgstr ""
+"Un grafico a dispersione intitolato Slow increase in subgroup variability over the day (lento "
+"aumento della variabilità dei sottogruppi nel corso della giornata). La deviazione standard del "
+"sottogruppo, tra circa 8 e 46, è rappresentata in funzione del numero del sottogruppo, da 1 a 285."
+" Una linea regolare che attraversa i punti sale da circa 17 al primo sottogruppo a circa 23 "
+"all'ultimo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The calculation steps, in Python:"
+msgstr "I passaggi del calcolo, in Python:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Your process with Cpk of 2.0 experiences a drift of :math:`1.5\\sigma` away from the current "
+"process operating point towards the closest specification limit. What is the new Cpk value; how "
+"many defects per million items did you have before the drift?  And after the drift?"
+msgstr ""
+"Un processo con Cpk di 2,0 subisce una deriva di :math:`1.5\\sigma` dal punto operativo attuale "
+"verso il limite di specifica più vicino. Qual è il nuovo valore di Cpk? Quanti difetti per milione"
+" di articoli c'erano prima della deriva? E dopo la deriva?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The new Cpk value is 1.5. The number of defects per million items at Cpk = 2.0 is 0.00099 "
+"(essentially no defects), while at Cpk = 1.5 it is 3.4 defects per million items. Only one side of"
+" the distribution is considered here, because Cpk fixes the distance to the closest specification "
+"limit only. The value before the drift is therefore a lower bound: a centered process, with the "
+"other specification limit equally far away, has twice as many defects (0.002 per million)."
+msgstr ""
+"Il nuovo valore di Cpk è 1,5. Il numero di difetti per milione di articoli con Cpk = 2,0 è 0,00099"
+" (praticamente nessun difetto), mentre con Cpk = 1,5 è di 3,4 difetti per milione di articoli. Qui"
+" si considera un solo lato della distribuzione, perché il Cpk fissa soltanto la distanza dal "
+"limite di specifica più vicino. Il valore prima della deriva è quindi un limite inferiore: un "
+"processo centrato, con l'altro limite di specifica alla stessa distanza, ha il doppio dei difetti "
+"(0,002 per milione)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Which type of monitoring chart would be appropriate to detect unusual spikes (outliers) in your "
+"production process?"
+msgstr ""
+"Quale tipo di carta di controllo sarebbe adatto per rilevare picchi insoliti (valori anomali) nel "
+"processo di produzione?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart has no memory, and is suited to detecting unusual spikes in your production. "
+"CUSUM and EWMA charts have memory, which makes them much less appropriate: an EWMA chart with a "
+"small :math:`\\lambda` down-weights a single point and may not flag the spike at all, while a "
+"cumulative sum carries the spike forward in every later value."
+msgstr ""
+"Una carta di Shewhart non ha memoria, ed è adatta a rilevare picchi insoliti nella produzione. Le "
+"carte CUSUM ed EWMA hanno memoria, il che le rende molto meno adatte: una carta EWMA con un "
+":math:`\\lambda` piccolo riduce il peso di un singolo punto e potrebbe non segnalare affatto il "
+"picco, mentre una somma cumulata riporta il picco in tutti i valori successivi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A tank uses small air bubbles to keep solid particles in suspension. If too much air is blown into"
+" the tank, then excessive foaming and loss of valuable solid product occurs; if too little air is "
+"blown into the tank the particles sink and drop out of suspension."
+msgstr ""
+"Un serbatoio usa piccole bolle d'aria per mantenere in sospensione delle particelle solide. Se nel"
+" serbatoio si insuffla troppa aria, si hanno una formazione eccessiva di schiuma e una perdita di "
+"prodotto solido pregiato; se si insuffla troppo poca aria, le particelle affondano e non restano "
+"più in sospensione."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A drawing of a tank filled with liquid. A vertical tube runs down the centre of the tank: air "
+"enters the tube at the top and leaves near the bottom as bubbles, which rise among small solid "
+"particles. An arrow labelled Foam leaves over the edge of the tank at the top right."
+msgstr ""
+"Un disegno di un serbatoio pieno di liquido. Un tubo verticale scende al centro del serbatoio: "
+"l'aria entra nel tubo dall'alto ed esce vicino al fondo sotto forma di bolle, che salgono tra "
+"piccole particelle solide. Una freccia con l'etichetta Foam (schiuma) esce oltre il bordo del "
+"serbatoio in alto a destra."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Which monitoring chart would you use to ensure the airflow is always near target?"
+msgstr ""
+"Quale carta di controllo si dovrebbe usare per garantire che la portata d'aria sia sempre vicina "
+"al valore obiettivo?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the `aeration rate dataset <https://openmv.net/info/aeration-rate>`_ from the website and plot"
+" the raw data (total litres of air added in a 1 minute period). Are you able to detect any "
+"problems?"
+msgstr ""
+"Usare l'`insieme di dati sulla portata di aerazione <https://openmv.net/info/aeration-rate>`__ del"
+" sito web e rappresentare in un grafico i dati grezzi (litri totali di aria aggiunti in un periodo"
+" di 1 minuto). È possibile rilevare qualche problema?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Construct the chart you described in part 1, and show its performance on all the data. Make any "
+"necessary assumptions to construct the chart."
+msgstr ""
+"Costruire la carta descritta nella parte 1 e mostrarne le prestazioni su tutti i dati. Formulare "
+"le ipotesi necessarie per costruire la carta."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "At what point in time are you able to detect the problem, using this chart?"
+msgstr "In quale momento si riesce a rilevare il problema con questa carta?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Construct a Shewhart chart, choosing appropriate data for phase 1, and calculate the Shewhart "
+"limits. Then use the entire dataset as if it were phase 2 data."
+msgstr ""
+"Costruire una carta di Shewhart, scegliendo dati adatti per la fase 1, e calcolare i limiti di "
+"Shewhart. Poi usare l'intero insieme di dati come se fossero dati della fase 2."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Show this phase 2 Shewhart chart."
+msgstr "Mostrare questa carta di Shewhart della fase 2."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Compare the Shewhart chart's performance to the chart in part 3 of this question."
+msgstr ""
+"Confrontare le prestazioni della carta di Shewhart con quelle della carta della parte 3 di questa "
+"domanda."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "*Solution based on work by Ryan and Stuart (2011 class)*"
+msgstr "*Soluzione basata sul lavoro di Ryan e Stuart (corso del 2011)*"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A CUSUM chart would be a suitable chart to monitor that the airflow is near target. While a "
+"Shewhart chart is also intended to monitor the location of a variable, it has a much larger run "
+"length for detecting small shifts. An EWMA chart with small :math:`\\lambda` (long memory) would "
+"approximate a CUSUM chart, and so would also be suitable"
+msgstr ""
+"Una carta CUSUM sarebbe adatta per monitorare che la portata d'aria sia vicina al valore "
+"obiettivo. Anche una carta di Shewhart serve a monitorare la posizione di una variabile, ma la sua"
+" lunghezza della sequenza è molto maggiore quando si tratta di rilevare piccoli spostamenti. Una "
+"carta EWMA con un :math:`\\lambda` piccolo (memoria lunga) si avvicinerebbe a una carta CUSUM, e "
+"quindi sarebbe anch'essa adatta"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The aeration rate dataset is depicted below:"
+msgstr "L'insieme di dati sulla portata di aerazione è mostrato di seguito:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A time-series plot of the aeration rate, in litres per minute, against time, from 0 to about 575 "
+"minutes. The rate varies around 24 L/min, between about 20.5 and 28 L/min, and no shift is "
+"obvious."
+msgstr ""
+"Un grafico di serie temporali della portata di aerazione, in litri al minuto, in funzione del "
+"tempo, da 0 a circa 575 minuti. La portata varia intorno a 24 L/min, tra circa 20,5 e 28 L/min, e "
+"non si nota alcuno spostamento evidente."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"It is very difficult to assess problems from the raw data plot. There might be a slight upward "
+"shift around 300 and 500 minutes."
+msgstr ""
+"È molto difficile valutare i problemi dal grafico dei dati grezzi. Potrebbe esserci un leggero "
+"spostamento verso l'alto intorno a 300 e a 500 minuti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Assumptions for the CUSUM chart:"
+msgstr "Ipotesi per la carta CUSUM:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "We will plot the CUSUM chart on raw data, though you could use subgroups if you wanted to."
+msgstr ""
+"La carta CUSUM viene tracciata sui dati grezzi, anche se volendo si potrebbero usare i "
+"sottogruppi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The target value can be the mean (24.18) of all the data, or more robustly, use the median (24.1),"
+" especially if we expect problems with the raw data (true of almost every real data set)."
+msgstr ""
+"Il valore obiettivo può essere la media (24,18) di tutti i dati oppure, in modo più robusto, la "
+"mediana (24,1), soprattutto se ci si aspettano problemi nei dati grezzi (il che vale per quasi "
+"tutti gli insiemi di dati reali)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The CUSUM chart, using the median as target value showed a problem starting to occur around "
+":math:`t=300`. So we recalculated the median, using only data from 0 to :math:`t=200`, to avoid "
+"biasing the target value. Using this median instead, 23.95, we get the following CUSUM chart:"
+msgstr ""
+"La carta CUSUM, con la mediana come valore obiettivo, ha mostrato un problema che comincia a "
+"verificarsi intorno a :math:`t=300`. Si è quindi ricalcolata la mediana, usando soltanto i dati da"
+" 0 a :math:`t=200`, per evitare una distorsione del valore obiettivo. Con questa mediana, 23,95, "
+"si ottiene la seguente carta CUSUM:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A CUSUM chart: the cumulative deviations of the aeration rate against time, in minutes. The line "
+"stays near zero until about 250 minutes, climbs steeply to about 75 by 400 minutes, rises slowly "
+"until about 500 minutes and then climbs again, to about 130 at the end."
+msgstr ""
+"Una carta CUSUM: gli scostamenti cumulati della portata di aerazione in funzione del tempo, in "
+"minuti. La linea resta vicina a zero fino a circa 250 minuti, sale ripidamente fino a circa 75 a "
+"400 minuti, sale lentamente fino a circa 500 minuti e poi sale di nuovo, fino a circa 130 alla "
+"fine."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The revised CUSUM chart suggests that the error occurs around 275 min, as evidenced by the steep "
+"positive slope thereafter. It should be noted that the CUSUM chart begins to bear a positive slope"
+" around 200 min, but this initial increase in the cumulative error would likely not be diagnosable"
+" (i.e. using a V-mask)."
+msgstr ""
+"La carta CUSUM rivista suggerisce che l'errore si verifica intorno a 275 min, come mostra la forte"
+" pendenza positiva da lì in poi. Si noti che la carta CUSUM comincia ad avere una pendenza "
+"positiva intorno a 200 min, ma questo aumento iniziale dell'errore cumulato probabilmente non "
+"sarebbe diagnosticabile (cioè usando una maschera a V)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "For the Shewhart chart, with the limits calculated in the code below, we used"
+msgstr "Per la carta di Shewhart, con i limiti calcolati nel codice seguente, si sono usati"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Phase I was taken far enough away from the suspected error: 0 - 200 min"
+msgstr "La fase I è stata scelta a una distanza sufficiente dall'errore sospettato: da 0 a 200 min"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Subgroup size of :math:`n=5`"
+msgstr "Dimensione del sottogruppo :math:`n=5`"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Shewhart chart applied to the entire dataset is shown below. In contrast to the CUSUM chart, "
+"the Shewhart chart does not detect the problem in the aeration rate. The subgroup means stay "
+"inside the control limits, so the chart raises no alarm, although the level has shifted: the shift"
+" is small compared with the width of the limits, and, unlike the CUSUM chart, the Shewhart chart "
+"has no memory with which to accumulate it."
+msgstr ""
+"Di seguito è mostrata la carta di Shewhart applicata all'intero insieme di dati. A differenza "
+"della carta CUSUM, la carta di Shewhart non rileva il problema nella portata di aerazione. Le "
+"medie dei sottogruppi restano entro i limiti di controllo, quindi la carta non dà alcun allarme, "
+"sebbene il livello si sia spostato: lo spostamento è piccolo rispetto all'ampiezza dei limiti e, a"
+" differenza della carta CUSUM, la carta di Shewhart non ha una memoria con cui accumularlo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase II subgroups against the time order, from 0 to about 565, with a "
+"target line at about 23.9 and control limits at about 22.1 and 25.8. All the subgroup means lie "
+"inside the limits; the last one lies at the upper limit. A vertical line at 275 carries the note: "
+"CUSUM detected the problem at t = 275. After that line more of the subgroup means lie above the "
+"target than below it."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase II in funzione dell'ordine nel tempo, da 0 a "
+"circa 565, con una linea del valore obiettivo a circa 23,9 e limiti di controllo a circa 22,1 e "
+"25,8. Tutte le medie dei sottogruppi si trovano entro i limiti; l'ultima si trova sul limite "
+"superiore. Una linea verticale a 275 riporta la nota: CUSUM detected the problem at t = 275 (la "
+"CUSUM ha rilevato il problema in quell'istante). Dopo quella linea, le medie dei sottogruppi sopra"
+" il valore obiettivo sono più numerose di quelle al di sotto."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If you used the Western Electric rules, in addition to the Shewhart chart limits, you would have "
+"picked up a consecutive sequence of 8 points on one side of the target around :math:`t=350`."
+msgstr ""
+"Usando le regole Western Electric, oltre ai limiti della carta di Shewhart, si sarebbe notata una "
+"sequenza di 8 punti consecutivi dallo stesso lato del valore obiettivo intorno a :math:`t=350`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The full solution in Python:"
+msgstr "La soluzione completa in Python:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Do you think a Shewhart chart would be suitable for monitoring the closing price of a stock on the"
+" stock market?  Please explain your answer if you agree, or describe an alternative if you "
+"disagree."
+msgstr ""
+"Una carta di Shewhart sarebbe adatta per monitorare il prezzo di chiusura di un'azione in borsa? "
+"Spiegare la risposta se si è d'accordo, oppure descrivere un'alternativa se non si è d'accordo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"No, a Shewhart chart is not suitable for monitoring stock prices. Stock prices are volatile "
+"variables (not stable), so there is no sense in monitoring their location. Hopefully the stock is "
+"moving up, which it should on average, but the point is that stock prices are not stable. Nor are "
+"stock prices independent day-to-day."
+msgstr ""
+"No, una carta di Shewhart non è adatta per monitorare i prezzi delle azioni. I prezzi delle azioni"
+" sono variabili volatili (non stabili), quindi non ha senso monitorarne la posizione. Si spera che"
+" l'azione stia salendo, come in media dovrebbe fare, ma il punto è che i prezzi delle azioni non "
+"sono stabili. Inoltre non sono indipendenti da un giorno all'altro."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"So what aspect of a stock price is stable?  The day-to-day change in the price (better, the "
+"percentage change) has a roughly constant average and can be monitored. Its variability is not "
+"constant over time, though, so limits set in a calm period will alarm often in a turbulent one. "
+"Any other *stable* substitute for the price can be monitored too: another alternative is to remove"
+" the linear up or down trend from a stock price and monitor the residuals."
+msgstr ""
+"Quale aspetto del prezzo di un'azione è quindi stabile? La variazione del prezzo da un giorno "
+"all'altro (meglio ancora, la variazione percentuale) ha una media all'incirca costante e si può "
+"monitorare. La sua variabilità, però, non è costante nel tempo, quindi i limiti fissati in un "
+"periodo calmo daranno spesso allarmi in un periodo turbolento. Si può monitorare anche qualsiasi "
+"altro sostituto *stabile* del prezzo: un'altra alternativa è togliere dal prezzo dell'azione la "
+"tendenza lineare al rialzo o al ribasso e monitorare i residui."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"There are many alternatives; if this sort of thing interests you, you might find the area called "
+"`technical analysis <https://en.wikipedia.org/wiki/Technical_analysis>`_ worth investigating. An "
+"EWMA chart is widely used in this sort of analysis."
+msgstr ""
+"Le alternative sono molte; a chi è interessato a questo genere di argomenti può essere utile "
+"esplorare il campo chiamato `analisi tecnica "
+"<https://en.wikipedia.org/wiki/Technical_analysis>`__. La carta EWMA è molto usata in questo tipo "
+"di analisi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Describe how a monitoring chart could be used to prevent :index:`over-control` of a batch-to-batch"
+" process. (A batch-to-batch process is one where a batch of materials is processed, followed by "
+"another batch, and so on)."
+msgstr ""
+"Descrivere come si potrebbe usare una carta di controllo per evitare il :index:`controllo "
+"eccessivo <over-control>` (*over-control*) di un processo lotto per lotto. (Un processo lotto per "
+"lotto è un processo in cui si lavora un lotto di materiali, seguito da un altro lotto, e così "
+"via)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Over-control of any process takes place when too much corrective action is applied. Using the "
+"language of feedback control, your gain is the right sign, but the magnitude is too large. Batch "
+"processes are often subject to this phenomenon: e.g. the operator reduces the set-point "
+"temperature for the next batch, because the current batch produced product with a viscosity that "
+"was too high. But then the next batch has a viscosity that is too low, so the operator increases "
+"the temperature set-point for the following batch. This constant switching is known as over-"
+"control (the operator is the feedback controller and his/her gain is too high, i.e. they are over-"
+"reacting)."
+msgstr ""
+"Il controllo eccessivo di un processo si ha quando si applica un'azione correttiva troppo forte. "
+"Nel linguaggio del controllo in retroazione, il guadagno ha il segno giusto, ma la sua grandezza è"
+" eccessiva. I processi a lotti sono spesso soggetti a questo fenomeno: per esempio, l'operatore "
+"riduce il setpoint della temperatura per il lotto successivo, perché il lotto attuale ha dato un "
+"prodotto con una viscosità troppo alta. Ma poi il lotto successivo ha una viscosità troppo bassa, "
+"quindi l'operatore aumenta il setpoint della temperatura per il lotto seguente. Questa alternanza "
+"continua è nota come controllo eccessivo (l'operatore è il controllore in retroazione e il suo "
+"guadagno è troppo alto, cioè reagisce in modo eccessivo)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A monitoring chart such as a Shewhart chart would help the operator: if the previous batch was "
+"within the limits, then s/he should not take any corrective action. Only take action when the "
+"viscosity value is outside the limits. An EWMA chart would additionally provide a one-step ahead "
+"prediction, which is an advantage."
+msgstr ""
+"Una carta di controllo come la carta di Shewhart aiuterebbe l'operatore: se il lotto precedente "
+"era entro i limiti, non deve intraprendere alcuna azione correttiva. Deve agire soltanto quando il"
+" valore della viscosità è fuori dai limiti. Una carta EWMA fornirebbe in più una previsione un "
+"passo avanti, il che è un vantaggio."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You need to construct a Shewhart chart. You go to your company's database and extract data from 10"
+" periods of time lasting 6 hours each. Each time period is taken approximately 1 month apart so "
+"that you get a representative data set that covers roughly 1 year of process operation. You choose"
+" these time periods so that you are confident each one was from in control operation. Putting "
+"these 10 periods of data together, you get one long vector that now represents your phase 1 data."
+msgstr ""
+"Si deve costruire una carta di Shewhart. Dal database dell'azienda si estraggono i dati di 10 "
+"periodi di tempo della durata di 6 ore ciascuno. Ogni periodo è preso a circa 1 mese di distanza "
+"dal precedente, in modo da ottenere un insieme di dati rappresentativo che copra all'incirca 1 "
+"anno di funzionamento del processo. Questi periodi si scelgono in modo da essere certi che "
+"ciascuno provenga da un funzionamento sotto controllo. Mettendo insieme questi 10 periodi di dati "
+"si ottiene un lungo vettore, che rappresenta ora i dati della fase 1."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "There are 8900 samples of data in this phase 1 data vector."
+msgstr "In questo vettore di dati della fase 1 ci sono 8900 campioni di dati."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "You form subgroups: there are 4 samples per subgroup and 2225 subgroups."
+msgstr "Si formano i sottogruppi: ci sono 4 campioni per sottogruppo e 2225 sottogruppi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You calculate the mean within each subgroup (i.e. 2225 means). The mean of those 2225 means is "
+"714."
+msgstr ""
+"Si calcola la media all'interno di ogni sottogruppo (cioè 2225 medie). La media di queste 2225 "
+"medie è 714."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The standard deviation within each subgroup is calculated; the mean of those 2225 standard "
+"deviations is 98."
+msgstr ""
+"Si calcola la deviazione standard all'interno di ogni sottogruppo; la media di queste 2225 "
+"deviazioni standard è 98."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Give an unbiased estimate of the process standard deviation?"
+msgstr "Dare una stima non distorta della deviazione standard del processo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the lower and upper control limits at 3 standard deviations of the subgroup mean from "
+"the target. These are called the action limits."
+msgstr ""
+"Calcolare i limiti inferiore e superiore di controllo a 3 deviazioni standard della media del "
+"sottogruppo dal valore obiettivo. Questi sono detti limiti di azione."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Operators like warning limits on their charts, so they don't have to wait until an action limit "
+"alarm occurs. Discussions with the operators indicate that lines at 590 and 820 might be good "
+"warning limits. What percentage of in control operation will lie inside the proposed warning limit"
+" region?"
+msgstr ""
+"Agli operatori fa comodo avere limiti di avvertimento sulle loro carte, per non dover aspettare "
+"che si verifichi un allarme del limite di azione. Dai colloqui con gli operatori emerge che linee "
+"a 590 e 820 potrebbero essere buoni limiti di avvertimento. Quale percentuale del funzionamento "
+"sotto controllo si troverà dentro la regione proposta per i limiti di avvertimento?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An unbiased estimate of the process standard deviation is :math:`\\hat{\\sigma} = "
+"\\frac{\\overline{S}}{a_n} = \\frac{98}{0.921} = \\mathrm{106.4}`, since the subgroup size is "
+":math:`n=4`."
+msgstr ""
+"Una stima non distorta della deviazione standard del processo è :math:`\\hat{\\sigma} = "
+"\\frac{\\overline{S}}{a_n} = \\frac{98}{0.921} = \\mathrm{106.4}`, perché la dimensione del "
+"sottogruppo è :math:`n=4`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Using the data provided in the question:"
+msgstr "Con i dati forniti nella domanda:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Since Shewhart charts assume a normal distribution in their derivation, we can use the same "
+"principle to calculate a :math:`z`-value, and the fraction of the area under the distribution. But"
+" you have to be careful here: which standard deviation do you use to calculate the "
+":math:`z`-value?   You should use the standard deviation of the subgroup means, "
+":math:`\\sigma/\\sqrt{n}`, not the process standard deviation, :math:`\\sigma`. The Shewhart chart"
+" shows the subgroup averages, so the values of 590 and 820 refer to the subgroup values."
+msgstr ""
+"Poiché le carte di Shewhart si ricavano ipotizzando una distribuzione normale, si può usare lo "
+"stesso principio per calcolare un valore :math:`z` e la frazione dell'area sotto la distribuzione."
+" Qui però bisogna fare attenzione: quale deviazione standard si usa per calcolare il valore "
+":math:`z`? Si deve usare la deviazione standard delle medie dei sottogruppi, "
+":math:`\\sigma/\\sqrt{n}`, non la deviazione standard del processo, :math:`\\sigma`. La carta di "
+"Shewhart mostra le medie dei sottogruppi, quindi i valori 590 e 820 si riferiscono ai valori dei "
+"sottogruppi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If that explanation doesn't make sense, think of the central limit theorem: the mean of a group of"
+" samples, :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, where "
+":math:`\\sigma^2` is the process variance, and :math:`\\sigma^2/n` is the variance of the subgroup"
+" mean, :math:`\\overline{x}`."
+msgstr ""
+"Se questa spiegazione non risulta chiara, si pensi al teorema del limite centrale: la media di un "
+"gruppo di campioni, :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, dove"
+" :math:`\\sigma^2` è la varianza del processo e :math:`\\sigma^2/n` è la varianza della media del "
+"sottogruppo, :math:`\\overline{x}`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The area below -2.33 is ``norm.cdf(-2.33) = 0.009903076`` (with ``norm`` from ``scipy.stats``), or"
+" about 1%. The area below +2.00 is 97.72%. So the total amount of normal operation within the "
+"warning limits is 97.72-1.00 = **96.7%**."
+msgstr ""
+"L'area al di sotto di -2,33 è ``norm.cdf(-2.33) = 0.009903076`` (con ``norm`` da ``scipy.stats``),"
+" cioè circa l'1%. L'area al di sotto di +2,00 è il 97,72%. Quindi la quantità totale di "
+"funzionamento normale entro i limiti di avvertimento è 97,72-1,00 = **96,7%**."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The asymmetry in their chosen warning limits might be because a violation of the lower bound is "
+"more serious than the upper bound."
+msgstr ""
+"L'asimmetria nei limiti di avvertimento scelti dagli operatori potrebbe dipendere dal fatto che "
+"una violazione del limite inferiore è più grave di una violazione del limite superiore."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"If an exponentially weighted moving average (EWMA) chart can be made to approximate either a CUSUM"
+" or a Shewhart chart by adjusting the value of :math:`\\lambda`, what is an advantage of the EWMA "
+"chart over the other two?  Describe a specific situation where you can benefit from this."
+msgstr ""
+"Se una carta della media mobile ponderata esponenzialmente (EWMA) può avvicinarsi sia a una carta "
+"CUSUM sia a una carta di Shewhart modificando il valore di :math:`\\lambda`, qual è un vantaggio "
+"della carta EWMA rispetto alle altre due? Descrivere una situazione specifica in cui se ne può "
+"trarre beneficio."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The EWMA chart not only provides control limits for monitoring a process, it also provides a one-"
+"step-ahead prediction of the variable being monitored. This is particularly beneficial as the EWMA"
+" chart's prediction can be used to adjust process conditions, should the prediction show the "
+"process heading towards, or outside, the control limits. This means that changes to the process "
+"are only made if they are required. This is extremely important on slow-moving processes, which "
+"are prone to overly aggressive control."
+msgstr ""
+"La carta EWMA non fornisce soltanto i limiti di controllo per monitorare un processo, ma anche una"
+" previsione un passo avanti della variabile monitorata. Questo è particolarmente vantaggioso, "
+"perché la previsione della carta EWMA si può usare per regolare le condizioni del processo, se "
+"mostra che il processo si sta avvicinando ai limiti di controllo o sta per uscirne. Ciò significa "
+"che si apportano modifiche al processo soltanto se sono necessarie. È estremamente importante nei "
+"processi lenti, che sono soggetti a un controllo troppo aggressivo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The most recent estimate of the process capability ratio for an uncentered process, "
+":math:`\\text{PCR}_\\text{k}` (Cpk), for a key quality variable was 1.30, and the average quality "
+"value was 64.0. Your process operates closer to the lower specification limit of 56.0. The upper "
+"specification limit is 93.0."
+msgstr ""
+"La stima più recente dell'indice di capacità del processo per un processo non centrato, "
+":math:`\\text{PCR}_\\text{k}` (Cpk), di una variabile di qualità fondamentale era 1,30, e il "
+"valore medio della qualità era 64,0. Il processo opera più vicino al limite inferiore di "
+"specifica, pari a 56,0. Il limite superiore di specifica è 93,0."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"What are the two parameters of the system you could adjust, and by how much, to achieve a "
+":math:`\\text{PCR}_\\text{k}` of 1.67, required by recent safety regulations. Assume you can "
+"adjust these parameters independently."
+msgstr ""
+"Quali sono i due parametri del sistema che si potrebbero modificare, e di quanto, per ottenere un "
+":math:`\\text{PCR}_\\text{k}` di 1,67, richiesto da recenti norme di sicurezza? Supporre di poter "
+"modificare questi parametri in modo indipendente."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The process capability ratio for an uncentered process, :math:`\\text{PCR}_\\text{k}`, is given "
+"by:"
+msgstr ""
+"L'indice di capacità del processo per un processo non centrato, :math:`\\text{PCR}_\\text{k}`, è "
+"dato da:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The two adjustable parameters are :math:`\\overline{\\overline{x}}`, the process target (operating"
+" point) and :math:`\\sigma`, the process standard deviation. The current process standard "
+"deviation is:"
+msgstr ""
+"I due parametri modificabili sono :math:`\\overline{\\overline{x}}`, il valore obiettivo del "
+"processo (punto operativo), e :math:`\\sigma`, la deviazione standard del processo. La deviazione "
+"standard attuale del processo è:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Adjusting the *operating point* (we would expect to move the operating point away from the LSL):"
+msgstr "Modifica del *punto operativo* (ci si aspetta di allontanare il punto operativo dall'LSL):"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "So the operating point increases from 64.0 to 66.3 to obtain a higher capability ratio."
+msgstr "Il punto operativo passa quindi da 64,0 a 66,3 per ottenere un indice di capacità più alto."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Adjusting the *process standard deviation* (we would have to assume we can decrease the standard "
+"deviation, keeping the operating point fixed):"
+msgstr ""
+"Modifica della *deviazione standard del processo* (si deve supporre di poter ridurre la deviazione"
+" standard, tenendo fisso il punto operativo):"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Decrease the process standard deviation from 2.05 to 1.60."
+msgstr "Ridurre la deviazione standard del processo da 2,05 a 1,60."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A bagging system fills bags with a target weight of 37.4 grams and the lower specification limit "
+"is 35.0 grams. Assume the bagging system fills the bags with a standard deviation of 0.8 grams:"
+msgstr ""
+"Un sistema di insacco riempie sacchetti con un peso obiettivo di 37,4 grammi, e il limite "
+"inferiore di specifica è 35,0 grammi. Supporre che il sistema di insacco riempia i sacchetti con "
+"una deviazione standard di 0,8 grammi:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is the current Cpk of the process?"
+msgstr "Qual è il Cpk attuale del processo?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "To what target weight would you have to set the bagging system to obtain Cpk=1.3?"
+msgstr "Su quale peso obiettivo si dovrebbe impostare il sistema di insacco per ottenere Cpk=1,3?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"How can you adjust the Cpk to 1.3 without adjusting the target weight (i.e. keep the target weight"
+" at 37.4 grams)?"
+msgstr ""
+"Come si può portare il Cpk a 1,3 senza modificare il peso obiettivo (cioè mantenendo il peso "
+"obiettivo a 37,4 grammi)?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Recall the Cpk is defined relative to the closest specification limit. So in this case it must be "
+"due to the lower limit. Cpk = :math:`\\frac{\\overline{\\overline{x}} - LSL}{3\\sigma} = "
+"\\frac{37.4 - 35.0}{3 \\times 0.8} = \\mathrm{1.0}`"
+msgstr ""
+"Si ricordi che il Cpk è definito rispetto al limite di specifica più vicino. In questo caso, "
+"quindi, dipende dal limite inferiore. Cpk = :math:`\\frac{\\overline{\\overline{x}} - "
+"LSL}{3\\sigma} = \\frac{37.4 - 35.0}{3 \\times 0.8} = \\mathrm{1.0}`"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"To obtain Cpk = 1.3 we solve the above equation for :math:`\\overline{\\overline{x}} = 1.3 \\times"
+" 3 \\times 0.8 + 35.0 = \\mathrm{38.12}` grams."
+msgstr ""
+"Per ottenere Cpk = 1,3 si risolve l'equazione precedente e si trova "
+":math:`\\overline{\\overline{x}} = 1.3 \\times 3 \\times 0.8 + 35.0 = \\mathrm{38.12}` grammi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Changing the lower specification limit is not an option to raise Cpk: a specification limit is set"
+" by what the customer requires, so changing it is in general an artificial way of changing Cpk. "
+"The only practical way to improve Cpk is to decrease the process variance (e.g. using better "
+"equipment with tighter control). The new :math:`\\sigma = \\frac{37.4 - 35.0}{3 \\times 1.3} = "
+"\\mathrm{0.615}` grams."
+msgstr ""
+"Cambiare il limite inferiore di specifica non è un'opzione per aumentare il Cpk: un limite di "
+"specifica è fissato da ciò che richiede il cliente, quindi cambiarlo è in generale un modo "
+"artificiale di cambiare il Cpk. L'unico modo pratico per migliorare il Cpk è ridurre la varianza "
+"del processo (per esempio, usando apparecchiature migliori con un controllo più stretto). La nuova"
+" deviazione standard è :math:`\\sigma = \\frac{37.4 - 35.0}{3 \\times 1.3} = \\mathrm{0.615}` "
+"grammi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Plastic sheets are manufactured on your blown film line. The Cp value is 1.7. You sell the plastic"
+" sheets to your customers with specification of 2 mm :math:`\\pm` 0.4 mm."
+msgstr ""
+"Su una linea di film soffiato si producono fogli di plastica. Il valore di Cp è 1,7. I fogli di "
+"plastica si vendono ai clienti con una specifica di 2 mm :math:`\\pm` 0,4 mm."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "List three important assumptions you must make to interpret the Cp value."
+msgstr "Elencare tre ipotesi importanti che occorre fare per interpretare il valore di Cp."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is the theoretical process standard deviation, :math:`\\sigma`?"
+msgstr "Qual è la deviazione standard teorica del processo, :math:`\\sigma`?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What would be the Shewhart chart limits for this system using subgroups of size :math:`n=4`?"
+msgstr ""
+"Quali sarebbero i limiti della carta di Shewhart per questo sistema, con sottogruppi di dimensione"
+" :math:`n=4`?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Illustrate your answer from part 2 and 3 of this question on a diagram of the normal distribution."
+msgstr ""
+"Illustrare la risposta alle parti 2 e 3 di questa domanda su un diagramma della distribuzione "
+"normale."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Cp values require us to assume that (a) the process values follow a normal distribution, (b) the "
+"process was centered when the data were collected, and (c) that the process was stable (use a "
+"monitoring chart to verify this last assumption)."
+msgstr ""
+"I valori di Cp richiedono di ipotizzare che (a) i valori del processo seguano una distribuzione "
+"normale, (b) il processo fosse centrato quando sono stati raccolti i dati e (c) il processo fosse "
+"stabile (usare una carta di controllo per verificare quest'ultima ipotesi)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The range from the lower to the upper specification limit is 0.8 mm, which spans 6 standard "
+"deviations. Given the Cp value of 1.7, the process standard deviation must have been "
+":math:`\\sigma = \\frac{0.8}{1.7 \\times 6} = \\mathrm{0.0784}` mm."
+msgstr ""
+"La distanza tra il limite inferiore e il limite superiore di specifica è di 0,8 mm e copre 6 "
+"deviazioni standard. Con un valore di Cp di 1,7, la deviazione standard del processo deve essere "
+"stata :math:`\\sigma = \\frac{0.8}{1.7 \\times 6} = \\mathrm{0.0784}` mm."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"This time we have the process standard deviation, so there is no need to estimate it from "
+"historical phase 1 data (remember the assumption that Cp and Cpk value are calculated from stable "
+"process operation?). The Shewhart control limits would be: :math:`\\overline{\\overline{x}} \\pm 3"
+" \\times \\frac{\\sigma}{\\sqrt{n}} = 2 \\pm 3 \\times 0.0784 / 2`. The LCL = 1.88 mm and the UCL "
+"= 2.12 mm."
+msgstr ""
+"Questa volta la deviazione standard del processo è nota, quindi non occorre stimarla dai dati "
+"storici della fase 1 (si ricordi l'ipotesi che i valori di Cp e Cpk siano calcolati con il "
+"processo in funzionamento stabile). I limiti di controllo di Shewhart sarebbero: "
+":math:`\\overline{\\overline{x}} \\pm 3 \\times \\frac{\\sigma}{\\sqrt{n}} = 2 \\pm 3 \\times "
+"0.0784 / 2`. L'LCL = 1,88 mm e l'UCL = 2,12 mm."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An illustration is shown here with the USL, LSL, LCL and UCL, and target values. It is enough to "
+"show the LCL and UCL within the LSL and USL on a normal distribution curve. The diagram also shows"
+" the distribution for the Shewhart chart (thicker line) and the distribution for the raw process "
+"data (thinner line)."
+msgstr ""
+"Qui è mostrata un'illustrazione con i valori di USL, LSL, LCL, UCL e il valore obiettivo. È "
+"sufficiente mostrare l'LCL e l'UCL all'interno dell'LSL e dell'USL su una curva di distribuzione "
+"normale. Il diagramma mostra anche la distribuzione per la carta di Shewhart (linea più spessa) e "
+"la distribuzione per i dati grezzi del processo (linea più sottile)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Two normal distribution curves on one axis, x from 1.6 to 2.4, both centred at the target, mu = "
+"2.0. The wider, lower curve is the distribution of a single measurement, with its standard "
+"deviation marked as sigma. The narrower, taller curve is the distribution of the subgroup mean, "
+"with its standard deviation marked as sigma divided by the square root of n. Vertical lines mark "
+"the lower and upper specification limits, LSL at 1.6 and USL at 2.4, and inside them the lower and"
+" upper control limits, LCL at about 1.88 and UCL at about 2.12."
+msgstr ""
+"Due curve di distribuzione normale su uno stesso asse, x da 1,6 a 2,4, entrambe centrate sul "
+"valore obiettivo, mu = 2,0. La curva più larga e più bassa è la distribuzione di una singola "
+"misura, con la sua deviazione standard indicata come sigma. La curva più stretta e più alta è la "
+"distribuzione della media del sottogruppo, con la sua deviazione standard indicata come sigma "
+"diviso per la radice quadrata di n. Linee verticali indicano i limiti inferiore e superiore di "
+"specifica, LSL a 1,6 e USL a 2,4, e al loro interno i limiti inferiore e superiore di controllo, "
+"LCL a circa 1,88 e UCL a circa 2,12."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The numbers in parts 2 and 3, in Python:"
+msgstr "I numeri delle parti 2 e 3, in Python:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The diagram for part 4, drawn from the same values:"
+msgstr "Il diagramma per la parte 4, disegnato con gli stessi valori:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The following charts show the weight of feed entering your reactor. The variation in product "
+"quality leaving the reactor was unacceptably high during this period of time."
+msgstr ""
+"I grafici seguenti mostrano il peso dell'alimentazione che entra nel reattore. In questo periodo "
+"la variazione della qualità del prodotto in uscita dal reattore era inaccettabilmente alta."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Two charts of the weight of feed entering the reactor. The upper chart, titled Raw data, shows 100"
+" time-ordered samples, in kg/s, that rise and fall in a repeating pattern between about 0.6 and "
+"3.5, with a peak about every six samples. The lower chart, a Shewhart chart, shows 20 subgroup "
+"means: they all lie between the lower control limit, 0.99, and the upper control limit, 2.83, near"
+" the centre line at 1.91."
+msgstr ""
+"Due grafici del peso dell'alimentazione che entra nel reattore. Il grafico superiore, intitolato "
+"Raw data (dati grezzi), mostra 100 campioni in ordine temporale, in kg/s, che salgono e scendono "
+"secondo un andamento ripetuto tra circa 0,6 e 3,5, con un picco circa ogni sei campioni. Il "
+"grafico inferiore, una carta di Shewhart, mostra 20 medie di sottogruppo: si trovano tutte tra il "
+"limite inferiore di controllo, 0,99, e il limite superiore di controllo, 2,83, vicino alla linea "
+"centrale a 1,91."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"What can your group of process engineers learn about the problem, using the time-series plot (100 "
+"consecutive measurements, taken 1 minute apart)."
+msgstr ""
+"Che cosa può imparare sul problema un gruppo di ingegneri di processo dal grafico di serie "
+"temporali (100 misure consecutive, prese a 1 minuto di distanza l'una dall'altra)?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Why is this variability not seen in the Shewhart chart?"
+msgstr "Perché questa variabilità non si vede nella carta di Shewhart?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Using concepts described elsewhere in this book, why might this sort of input to the reactor have "
+"an effect on the quality of the product leaving the reactor?"
+msgstr ""
+"Usando i concetti descritti in altre parti di questo libro, perché questo tipo di ingresso nel "
+"reattore potrebbe avere un effetto sulla qualità del prodotto che ne esce?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The time-series plot shows a cyclical, almost saw-tooth, pattern in the weight of feed entering. I"
+" would investigate the feeding equipment to see what is leading to these fluctuations in the feed "
+"weight. Perhaps some rotary device is responsible for the periodic variation."
+msgstr ""
+"Il grafico di serie temporali mostra un andamento ciclico, quasi a dente di sega, nel peso "
+"dell'alimentazione in ingresso. Esaminerei l'apparecchiatura di alimentazione per vedere che cosa "
+"provoca queste fluttuazioni del peso dell'alimentazione. Forse un dispositivo rotante è "
+"responsabile della variazione periodica."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The variability is not seen in the Shewhart monitoring chart. The Shewhart chart used subgroups of"
+" size 5 (20 Shewhart samples for 100 time-series samples). Each subgroup spans about one cycle, so"
+" these fluctuations cancel out of the subgroup means (a limitation of the Shewhart chart). The "
+"cycle is also inside every subgroup, which inflates the subgroup standard deviations and so widens"
+" the limits."
+msgstr ""
+"La variabilità non si vede nella carta di controllo di Shewhart. La carta di Shewhart usava "
+"sottogruppi di dimensione 5 (20 campioni di Shewhart per 100 campioni della serie temporale). Ogni"
+" sottogruppo copre circa un ciclo, quindi queste fluttuazioni si annullano nelle medie dei "
+"sottogruppi (un limite della carta di Shewhart). Il ciclo è anche all'interno di ogni sottogruppo,"
+" il che gonfia le deviazioni standard dei sottogruppi e quindi allarga i limiti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"As engineers we are aiming for stability in our processes; stability in the raw material "
+"characteristics, stability in how we operate the process over time and minimizing as many "
+"disturbances as possible. If we can do this, it will lead to greatly improved consistency in our "
+"products (low output variability). Having this sort of input to the reactor means we have to apply"
+" (feedback) control to counteract it. In this case the feedback control may not have been "
+"effective to eliminate the feed variation, or the feedback control itself caused other disruptions"
+" to the process quality."
+msgstr ""
+"Come ingegneri cerchiamo la stabilità nei nostri processi: stabilità nelle caratteristiche delle "
+"materie prime, stabilità nel modo in cui si fa funzionare il processo nel tempo, e riduzione al "
+"minimo del maggior numero possibile di disturbi. Se ci si riesce, l'uniformità dei prodotti "
+"migliora molto (bassa variabilità in uscita). Avere questo tipo di ingresso nel reattore significa"
+" dover applicare un controllo (in retroazione) per compensarlo. In questo caso il controllo in "
+"retroazione potrebbe non essere stato efficace nell'eliminare la variazione dell'alimentazione, "
+"oppure il controllo in retroazione stesso ha causato altre perturbazioni della qualità del "
+"processo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You will come across these terms in the workplace. Investigate one of these topics, using the "
+"Wikipedia link below to kick-start your research. Write a paragraph that (a) describes what your "
+"topic is and (b) how it can be used when you start working in a company after you graduate, or how"
+" you can use it now if you are currently working."
+msgstr ""
+"Questi termini si incontrano negli ambienti di lavoro. Approfondire uno di questi argomenti, "
+"usando il link a Wikipedia riportato sotto per iniziare la ricerca. Scrivere un paragrafo che (a) "
+"descriva che cos'è l'argomento e (b) come lo si può usare quando si comincia a lavorare in "
+"un'azienda dopo la laurea, oppure come lo si può usare adesso se già si lavora."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "`Lean manufacturing <https://en.wikipedia.org/wiki/Lean_manufacturing>`_"
+msgstr ""
+"`Produzione snella (lean manufacturing) <https://en.wikipedia.org/wiki/Lean_manufacturing>`__"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Six sigma <https://en.wikipedia.org/wiki/Six_Sigma>`_ and the DMAIC cycle. See the `list of "
+"companies <https://en.wikipedia.org/wiki/List_of_Six_Sigma_companies>`_ that use six sigma tools."
+msgstr ""
+"`Sei sigma <https://en.wikipedia.org/wiki/Six_Sigma>`__ e il ciclo DMAIC. Si veda l'`elenco delle "
+"aziende <https://en.wikipedia.org/wiki/List_of_Six_Sigma_companies>`__ che usano gli strumenti sei"
+" sigma."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Kaizen <https://en.wikipedia.org/wiki/Kaizen>`_ (a component of `The Toyota Way "
+"<https://en.wikipedia.org/wiki/The_Toyota_Way>`_)"
+msgstr ""
+"`Kaizen <https://en.wikipedia.org/wiki/Kaizen>`__ (un componente di `The Toyota Way "
+"<https://en.wikipedia.org/wiki/The_Toyota_Way>`__)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"`Genchi Genbutsu <https://en.wikipedia.org/wiki/Genchi_Genbutsu>`_  (also a component of `The "
+"Toyota Way <https://en.wikipedia.org/wiki/The_Toyota_Way>`_)"
+msgstr ""
+"`Genchi Genbutsu <https://en.wikipedia.org/wiki/Genchi_Genbutsu>`__ (anch'esso un componente di "
+"`The Toyota Way <https://en.wikipedia.org/wiki/The_Toyota_Way>`__)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"In early 2010 Toyota received some of its worst press coverage on this topic; see `this article "
+"from February 2010 <https://www.reuters.com/article/us-toyota-us-manufacturers-analysis/toyota-"
+"stumbles-but-its-kaizen-cult-endures-idUSTRE6161RV20100207>`_."
+msgstr ""
+"All'inizio del 2010 la Toyota ha avuto una delle peggiori coperture stampa della sua storia su "
+"questo argomento; si veda `questo articolo del febbraio 2010 <https://www.reuters.com/article/us-"
+"toyota-us-manufacturers-analysis/toyota-stumbles-but-its-kaizen-cult-endures-"
+"idUSTRE6161RV20100207>`__."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Kappa number is a widely used measurement in the pulp and paper industry. It can be measured "
+"on-line, and indicates the severity of chemical treatment that must be applied to a wood pulp to "
+"obtain a given level of whiteness (i.e. the pulp's bleachability). Data on the `website "
+"<https://openmv.net/info/kappa-number>`_ contain the Kappa values from a pulp mill. Use the first "
+"2000 data points to construct a Shewhart monitoring chart for the Kappa number. You may use any "
+"subgroup size you like. Then use the remaining data as your phase 2 (testing) data. Does the chart"
+" perform as expected?"
+msgstr ""
+"Il numero Kappa è una misura molto usata nell'industria della pasta di cellulosa e della carta. Si"
+" può misurare in linea, e indica l'intensità del trattamento chimico da applicare a una pasta di "
+"legno per ottenere un dato livello di bianchezza (cioè la sbiancabilità della pasta). I dati nel "
+"`sito web <https://openmv.net/info/kappa-number>`__ contengono i valori di Kappa di uno "
+"stabilimento per la produzione di pasta di cellulosa. Usare i primi 2000 punti per costruire una "
+"carta di controllo di Shewhart per il numero Kappa. Si può usare qualsiasi dimensione del "
+"sottogruppo. Poi usare i dati rimanenti come dati della fase 2 (test). La carta ha le prestazioni "
+"attese?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The intention of this question is for you to experience the process of iteratively calculating "
+"limits from phase 1 data and applying them to phase 2 data."
+msgstr ""
+"Lo scopo di questa domanda è fare esperienza del procedimento iterativo con cui si calcolano i "
+"limiti dai dati della fase 1 e li si applica ai dati della fase 2."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The raw data for the entire data set looks as follows. There are already regions in the phase 2 "
+"data that we expect to not be from normal operation (around 2500 and 2900)"
+msgstr ""
+"I dati grezzi dell'intero insieme di dati hanno l'aspetto seguente. Ci sono già zone nei dati "
+"della fase 2 che ci si aspetta non provengano da un funzionamento normale (intorno a 2500 e 2900)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot of the Kappa number raw data against the sequence order, from 0 to about 4450. The "
+"values lie between about 10 and 37, around 22. A vertical line at 2000 separates the phase I data,"
+" to its left, from the phase II data, to its right. In the phase II data the values lie higher "
+"than usual for a short time near 2450 and near 2900."
+msgstr ""
+"Un grafico a dispersione dei dati grezzi del numero Kappa in funzione dell'ordine della sequenza, "
+"da 0 a circa 4450. I valori si trovano tra circa 10 e 37, intorno a 22. Una linea verticale a 2000"
+" separa i dati della fase I, alla sua sinistra, dai dati della fase II, alla sua destra. Nei dati "
+"della fase II i valori sono più alti del solito per un breve periodo vicino a 2450 e vicino a "
+"2900."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"I used subgroups of size 6 for the figures in this answer, however, the code below is very "
+"general, and you can regenerate the plots if you chose a different subgroup size. Just change one "
+"of the lines near the top."
+msgstr ""
+"Per le figure di questa risposta ho usato sottogruppi di dimensione 6; il codice seguente, però, è"
+" molto generale, e i grafici si possono rigenerare se si è scelta un'altra dimensione del "
+"sottogruppo. Basta cambiare una delle righe vicine all'inizio."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The upper and lower control limits are calculated, and with a subgroup size of :math:`n=6`, there "
+"are 333 subgroups and the limits are: LCL = 18.26, target = 21.73, and UCL = 25.21. This is "
+"illustrated on the phase 1 data here:"
+msgstr ""
+"Si calcolano i limiti superiore e inferiore di controllo; con una dimensione del sottogruppo di "
+":math:`n=6` ci sono 333 sottogruppi e i limiti sono: LCL = 18,26, valore obiettivo = 21,73 e UCL ="
+" 25,21. Questo è illustrato qui sui dati della fase 1:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 333, "
+"with a target line at about 21.7 and control limits at about 18.3 and 25.2. A number of subgroup "
+"means lie outside the limits, some above the upper limit and some below the lower limit."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase I, passata 1, in funzione dell'ordine della "
+"sequenza, da 1 a 333, con una linea del valore obiettivo a circa 21,7 e limiti di controllo a "
+"circa 18,3 e 25,2. Diverse medie di sottogruppo si trovano fuori dai limiti, alcune sopra il "
+"limite superiore e altre sotto il limite inferiore."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Next we remove the subgroups which lie outside the limits. Please try using the code to see how to"
+" do it automatically. The new limits, after removing the subgroups beyond the limits from the "
+"first round are: LCL = 18.24, target = 21.71 and UCL = 25.19. They barely changed. But the updated"
+" plot with subgroups removed is now shown below. There is no need to perform another round of "
+"pruning. With a subgroup size of 4 or smaller you would need to do a third round. You could also "
+"have just shifted the limits to a different level, for example, to :math:`\\pm 4` standard "
+"deviations. We can do this if we have enough process knowledge to understand the implication of "
+"it, in terms of profit."
+msgstr ""
+"Poi si eliminano i sottogruppi che si trovano fuori dai limiti. Provare a usare il codice per "
+"vedere come farlo in modo automatico. I nuovi limiti, dopo aver eliminato i sottogruppi oltre i "
+"limiti della prima passata, sono: LCL = 18,24, valore obiettivo = 21,71 e UCL = 25,19. Sono "
+"cambiati pochissimo. Il grafico aggiornato, senza i sottogruppi eliminati, è mostrato di seguito. "
+"Non è necessario eseguire un'altra passata di eliminazione. Con una dimensione del sottogruppo "
+"pari a 4 o minore servirebbe una terza passata. Si sarebbero anche potuti semplicemente spostare i"
+" limiti a un altro livello, per esempio a :math:`\\pm 4` deviazioni standard. Lo si può fare se si"
+" conosce abbastanza il processo da capirne le conseguenze in termini di profitto."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to about "
+"307, with a target line at about 21.7 and control limits at about 18.2 and 25.2. All the subgroup "
+"means lie inside or at the limits."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase I, passata 2, in funzione dell'ordine della "
+"sequenza, da 1 a circa 307, con una linea del valore obiettivo a circa 21,7 e limiti di controllo "
+"a circa 18,2 e 25,2. Tutte le medie dei sottogruppi si trovano entro i limiti o su di essi."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Now apply these control limits to the phase 2 data. The plot is shown below:"
+msgstr ""
+"Applicare ora questi limiti di controllo ai dati della fase 2. Il grafico è mostrato di seguito:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase II subgroups, the testing data, against the sequence order, from 1 "
+"to about 410, with a target line at about 21.7 and control limits at about 18.2 and 25.2. The "
+"subgroup means lie above the upper limit for a run of subgroups between about 70 and 85, reaching "
+"about 28, and again between about 140 and 150. Single subgroup means lie outside the limits at "
+"other places, the lowest at about 14.5 near subgroup 42."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase II, i dati di test, in funzione dell'ordine della"
+" sequenza, da 1 a circa 410, con una linea del valore obiettivo a circa 21,7 e limiti di controllo"
+" a circa 18,2 e 25,2. Le medie dei sottogruppi si trovano sopra il limite superiore per una serie "
+"di sottogruppi tra circa 70 e 85, arrivando a circa 28, e di nuovo tra circa 140 e 150. Singole "
+"medie di sottogruppo si trovano fuori dai limiti in altri punti, la più bassa a circa 14,5 vicino "
+"al sottogruppo 42."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The limits identify 2 prolonged periods of unusual operation at sequence point 80 and 140. If we "
+"apply the Western Electric rules, we see a third unusual region around sequence step 220. A few "
+"other alarms are scattered in the phase 2 data. About 7% of the subgroups lie outside these "
+"control limits, so these phase 2 data are definitely not from in-control operation; which we "
+"expected from the raw data plot at the start of this question."
+msgstr ""
+"I limiti individuano 2 periodi prolungati di funzionamento insolito, ai punti 80 e 140 della "
+"sequenza. Applicando le regole Western Electric, si vede una terza zona insolita intorno al punto "
+"220 della sequenza. Alcuni altri allarmi sono sparsi nei dati della fase 2. Circa il 7% dei "
+"sottogruppi si trova fuori da questi limiti di controllo, quindi questi dati della fase 2 non "
+"provengono di certo da un funzionamento sotto controllo, come ci si aspettava dal grafico dei dati"
+" grezzi all'inizio di questa domanda."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "The code for all the calculation steps is provided here in Python:"
+msgstr "Il codice Python per tutti i passaggi del calcolo è riportato qui:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"In this section we showed how one can monitor any variable in a process. Modern instrumentation, "
+"though, captures a wider variety of data. It is common to measure point values, e.g. temperature, "
+"pressure or concentration. But it is increasingly common to measure spectral data. These spectral "
+"data are a vector of numbers instead of a single number."
+msgstr ""
+"In questa sezione si è mostrato come si può monitorare qualsiasi variabile di un processo. La "
+"strumentazione moderna, però, acquisisce una varietà più ampia di dati. È comune misurare valori "
+"puntuali, per esempio temperatura, pressione o concentrazione. Ma è sempre più comune misurare "
+"dati spettrali. Questi dati spettrali sono un vettore di numeri invece di un singolo numero."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Below is an example from a pharmaceutical process: a complete spectrum can be acquired many times "
+"per minute, and it gives a complete chemical fingerprint or signature of the system. There are 460"
+" spectra in figure below; they could have come, for example, from a process where they are "
+"measured 5 seconds apart. It is common to find fibre optic probes embedded into pipelines and "
+"reactors to monitor the progress of a reaction or mixing."
+msgstr ""
+"Di seguito è riportato un esempio da un processo farmaceutico: uno spettro completo si può "
+"acquisire molte volte al minuto, e fornisce un'impronta digitale o firma chimica completa del "
+"sistema. Nella figura seguente ci sono 460 spettri; potrebbero provenire, per esempio, da un "
+"processo in cui sono misurati a 5 secondi di distanza l'uno dall'altro. È comune trovare sonde a "
+"fibra ottica inserite in tubazioni e reattori per monitorare l'avanzamento di una reazione o di "
+"una miscelazione."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Write a few bullet points how you might monitor a process where a spectrum (a vector) is your data"
+" source, and not a \"traditional\" single point measurement, like a temperature value."
+msgstr ""
+"Scrivere, in un breve elenco puntato, come si potrebbe monitorare un processo in cui la fonte dei "
+"dati è uno spettro (un vettore), e non una singola misura puntuale \"tradizionale\", come un "
+"valore di temperatura."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A plot of many spectra, drawn over each other in different colours: the absorbance, between about "
+"2.4 and 6.6, against the wavelength, from 600 to 1900 nanometres. All the spectra have the same "
+"shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they differ mainly by a vertical "
+"offset. Above 1800 nanometres the spectra are noisy, with many sharp spikes."
+msgstr ""
+"Un grafico di molti spettri, disegnati uno sopra l'altro in colori diversi: l'assorbanza, tra "
+"circa 2,4 e 6,6, in funzione della lunghezza d'onda, da 600 a 1900 nanometri. Tutti gli spettri "
+"hanno la stessa forma, con picchi vicino a 1200, 1400, 1580 e 1680 nanometri, e differiscono "
+"soprattutto per uno spostamento verticale. Sopra i 1800 nanometri gli spettri sono rumorosi, con "
+"molti picchi sottili."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A complete spectrum (vector) of values is obtained with every observation. To monitor a process "
+"using one of the charts learned about so far (Shewhart, CUSUM, or EWMA chart) we have to reduce "
+"this vector down to a single number. Any of these methods will do:"
+msgstr ""
+"A ogni osservazione si ottiene uno spettro completo (un vettore) di valori. Per monitorare un "
+"processo con una delle carte studiate finora (carta di Shewhart, CUSUM o EWMA) occorre ridurre "
+"questo vettore a un singolo numero. Va bene uno qualsiasi di questi metodi:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use a single point at a particular wavelength in the spectrum (e.g. the peak at 1200 nm or 1675 "
+"nm)."
+msgstr ""
+"Usare un singolo punto a una particolare lunghezza d'onda dello spettro (per esempio, il picco a "
+"1200 nm o a 1675 nm)."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use a weighted sum of a region of the spectrum, or the integrated area under a region in the "
+"spectrum (these 2 approaches are similar/equivalent)"
+msgstr ""
+"Usare una somma ponderata di una regione dello spettro, oppure l'area integrata sotto una regione "
+"dello spettro (questi 2 approcci sono simili o equivalenti)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Use the spectrum to predict a certain property of interest, and then monitor that property "
+"instead. For example: use the spectrum to predict the colour of cookies (i.e. how well baked they "
+"are) and monitor the \"well-bakedness\" characteristic."
+msgstr ""
+"Usare lo spettro per prevedere una certa proprietà di interesse, e poi monitorare quella "
+"proprietà. Per esempio: usare lo spettro per prevedere il colore dei biscotti (cioè quanto sono "
+"ben cotti) e monitorare la caratteristica \"grado di cottura\"."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Later on we will learn about :ref:`multivariate monitoring methods <LVM_monitoring>`."
+msgstr "Più avanti si studieranno i :ref:`metodi di monitoraggio multivariato <LVM_monitoring>`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The carbon dioxide measurement is available from a `gas-fired furnace "
+"<https://openmv.net/info/gas-furnace>`_. These data are from phase 1 operation."
+msgstr ""
+"È disponibile la misura dell'anidride carbonica di un `forno a gas <https://openmv.net/info/gas-"
+"furnace>`__. Questi dati provengono dal funzionamento della fase 1."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Calculate the Shewhart chart upper and lower control limits that you would use during phase 2 with"
+" a subgroup size of :math:`n=6`."
+msgstr ""
+"Calcolare i limiti superiore e inferiore di controllo della carta di Shewhart da usare durante la "
+"fase 2, con una dimensione del sottogruppo di :math:`n=6`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Is this a useful monitoring chart? What is going in this data?"
+msgstr "Questa carta di controllo è utile? Che cosa succede in questi dati?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "How can you fix the problem?"
+msgstr "Come si può risolvere il problema?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "First a plot of the raw data will be useful:"
+msgstr "Per prima cosa è utile un grafico dei dati grezzi:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A scatter plot of the carbon dioxide raw data, between about 45.5 and 60.5, against the sequence "
+"order, from 1 to about 296. The points move in slow waves: each value lies close to the one before"
+" it, and the series rises and falls by several units over 20 to 40 points."
+msgstr ""
+"Un grafico a dispersione dei dati grezzi dell'anidride carbonica, tra circa 45,5 e 60,5, in "
+"funzione dell'ordine della sequenza, da 1 a circa 296. I punti si muovono in onde lente: ogni "
+"valore è vicino a quello precedente, e la serie sale e scende di diverse unità nell'arco di 20-40 "
+"punti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming that the CO\\ :sub:`2` data set is from phase 1 operation, the control limits were "
+"calculated as follows:"
+msgstr ""
+"Supponendo che l'insieme di dati di CO\\ :sub:`2` provenga dal funzionamento della fase 1, i "
+"limiti di controllo sono stati calcolati come segue:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Assume subgroups are independent"
+msgstr "Supporre che i sottogruppi siano indipendenti"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The Shewhart chart using a subgroup of size 6 is not a useful monitoring chart. There are too many"
+" false alarms, which will cause the operators to just ignore the chart. The problem is that the "
+"first assumption of independence is not correct and has a detrimental effect, as shown in :ref:`a "
+"previous question <lack_of_independence_question>`."
+msgstr ""
+"La carta di Shewhart con sottogruppi di dimensione 6 non è una carta di controllo utile. Ci sono "
+"troppi falsi allarmi, che porteranno gli operatori semplicemente a ignorare la carta. Il problema "
+"è che la prima ipotesi, quella di indipendenza, non è corretta e ha un effetto dannoso, come "
+"mostrato in :ref:`una domanda precedente <lack_of_independence_question>`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 49, with"
+" a target line at 53.5 and control limits at 52.1 and 54.9. More than half of the subgroup means "
+"lie outside the limits, on both sides, and they move in slow waves between about 47 and 60."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase I, passata 1, in funzione dell'ordine della "
+"sequenza, da 1 a 49, con una linea del valore obiettivo a 53,5 e limiti di controllo a 52,1 e "
+"54,9. Più della metà delle medie dei sottogruppi si trova fuori dai limiti, da entrambi i lati, e "
+"le medie si muovono in onde lente tra circa 47 e 60."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"One approach to fixing the problem is to subsample the data, i.e. only use every "
+":math:`k^\\text{th}` data point as the raw data, with :math:`k` large enough that the sampled "
+"values are no longer correlated, and then form subgroups from that sampled data. Use the "
+"`autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_, which "
+"``plot_acf(...)`` from ``statsmodels`` draws in the code below, to verify the degree of "
+"relationship. ``plot_acf(CO2)`` shows that the autocorrelation in the raw data is small beyond "
+"about the 17th lag."
+msgstr ""
+"Un approccio per risolvere il problema è sottocampionare i dati, cioè usare come dati grezzi "
+"soltanto ogni :math:`k^\\text{th}` punto dei dati, con :math:`k` abbastanza grande perché i valori"
+" campionati non siano più correlati, e poi formare i sottogruppi da questi dati campionati. Usare "
+"la `funzione di autocorrelazione <https://en.wikipedia.org/wiki/Autocorrelation>`__, tracciata nel"
+" codice seguente da ``plot_acf(...)`` di ``statsmodels``, per verificare il grado di relazione. "
+"``plot_acf(CO2)`` mostra che l'autocorrelazione nei dati grezzi è piccola oltre circa il 17° "
+"ritardo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A larger subgroup of consecutive values does not fix the problem. The limits use "
+":math:`\\overline{S}/(a_n\\sqrt{n})`, which assumes the values inside a subgroup are independent; "
+"for autocorrelated data the standard deviation inside a subgroup understates :math:`\\sigma`, so "
+"the limits are too narrow at any subgroup size. With subgroups of size 17 the Shewhart chart still"
+" shows frequent violations, though fewer than before."
+msgstr ""
+"Un sottogruppo più grande di valori consecutivi non risolve il problema. I limiti usano "
+":math:`\\overline{S}/(a_n\\sqrt{n})`, che presuppone che i valori all'interno di un sottogruppo "
+"siano indipendenti; per dati autocorrelati la deviazione standard all'interno di un sottogruppo "
+"sottostima :math:`\\sigma`, quindi i limiti sono troppo stretti con qualsiasi dimensione del "
+"sottogruppo. Con sottogruppi di dimensione 17 la carta di Shewhart mostra ancora violazioni "
+"frequenti, anche se meno di prima."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"An EWMA chart with its usual limits does not fix it either: those limits are found from the "
+"assumption that the subgroup means (or raw data, if subgroup size is 1), are independent. What "
+"does take the :index:`autocorrelation` into account is to monitor the one-step-ahead prediction "
+"errors, and the EWMA can supply that prediction: see the section on :ref:`autocorrelated data "
+"<monitoring_autocorrelated_data>`."
+msgstr ""
+"Nemmeno una carta EWMA con i suoi limiti consueti risolve il problema: quei limiti si ricavano "
+"dall'ipotesi che le medie dei sottogruppi (o i dati grezzi, se la dimensione del sottogruppo è 1) "
+"siano indipendenti. Ciò che tiene conto dell':index:`autocorrelazione <autocorrelation>` è "
+"monitorare gli errori di previsione un passo avanti, e l'EWMA può fornire quella previsione: si "
+"veda la sezione sui :ref:`dati autocorrelati <monitoring_autocorrelated_data>`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"So we are finally left with the conclusion that perhaps these data really are not from in control "
+"operation, or, if they are, we must manually adjust the limits to be wider."
+msgstr ""
+"Si giunge quindi alla conclusione che forse questi dati in realtà non provengono da un "
+"funzionamento sotto controllo oppure, se invece ne provengono, che si devono regolare manualmente "
+"i limiti per allargarli."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"The percentage yield from a batch reactor, and the purity of the feedstock are available as the "
+"`Batch yield and purity <https://openmv.net/info/batch-yield-and-purity>`_ data set. Assume these "
+"data are from phase 1 operation and calculate the Shewhart chart upper and lower control limits "
+"that you would use during phase 2. Use a subgroup size of :math:`n=3`."
+msgstr ""
+"La resa percentuale di un reattore a lotti e la purezza della materia prima sono disponibili "
+"nell'insieme di dati `Batch yield and purity <https://openmv.net/info/batch-yield-and-purity>`__ "
+"(resa e purezza dei lotti). Supporre che questi dati provengano dal funzionamento della fase 1 e "
+"calcolare i limiti superiore e inferiore di controllo della carta di Shewhart da usare durante la "
+"fase 2. Usare una dimensione del sottogruppo di :math:`n=3`."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is phase 1?"
+msgstr "Che cos'è la fase 1?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "What is phase 2?"
+msgstr "Che cos'è la fase 2?"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Show your calculations for the upper and lower control limits for the Shewhart chart on the *yield"
+" value*."
+msgstr ""
+"Mostrare i calcoli dei limiti superiore e inferiore di controllo per la carta di Shewhart sul "
+"*valore della resa*."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Show a plot of the Shewhart chart on these phase 1 data."
+msgstr "Mostrare un grafico della carta di Shewhart su questi dati della fase 1."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "*Solution based on work by Ryan McBride, Stuart Young, and Mudassir Rashid (2011 class)*"
+msgstr ""
+"*Soluzione basata sul lavoro di Ryan McBride, Stuart Young e Mudassir Rashid (corso del 2011)*"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Phase 1 is the period from which historical data is taken that is known to be \"in control\". From"
+" this data, upper and lower control limits can be established for the monitored variable that "
+"contain a specified percent of all in control data."
+msgstr ""
+"La fase 1 è il periodo da cui si prendono dati storici di cui si sa che sono \"sotto controllo\". "
+"Da questi dati si possono stabilire, per la variabile monitorata, i limiti superiore e inferiore "
+"di controllo che contengono una percentuale specificata di tutti i dati sotto controllo."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Phase 2 is the period during which new, unseen data is collected by process monitoring in real-"
+"time. This data can be compared with the limits calculated from the \"in control\" data."
+msgstr ""
+"La fase 2 è il periodo in cui si raccolgono dati nuovi, mai visti prima, con il monitoraggio del "
+"processo in tempo reale. Questi dati si possono confrontare con i limiti calcolati dai dati "
+"\"sotto controllo\"."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Assuming the dataset was derived from phase 1 operation, the batch yield data was grouped into "
+"subgroups of size 3. However, since the total number of data points (N=241) is not a multiple of "
+"three, the data set was truncated to the closest multiple of 3, i.e. :math:`N_{new} = 240`, by "
+"removing the last data point. Subsequently, the mean and standard deviation were calculated for "
+"each of the 80 subgroups. From this data, the lower and upper control limits were calculated as "
+"follows:"
+msgstr ""
+"Supponendo che l'insieme di dati provenga dal funzionamento della fase 1, i dati di resa dei lotti"
+" sono stati raggruppati in sottogruppi di dimensione 3. Tuttavia, poiché il numero totale di punti"
+" (N=241) non è un multiplo di tre, l'insieme di dati è stato troncato al multiplo di 3 più vicino,"
+" cioè :math:`N_{new} = 240`, eliminando l'ultimo punto. In seguito sono state calcolate la media e"
+" la deviazione standard di ciascuno degli 80 sottogruppi. Da questi dati sono stati calcolati i "
+"limiti inferiore e superiore di controllo, come segue:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"Noticing that the mean for subgroup 42, :math:`\\overline{x}_{42}=63.3`, falls below this LCL, the"
+" control limits were recalculated excluding this subgroup from phase 1 data (see the code below). "
+"Following this adjustment, the new control limits were calculated to be:"
+msgstr ""
+"Poiché la media del sottogruppo 42, :math:`\\overline{x}_{42}=63.3`, cade al di sotto di questo "
+"LCL, i limiti di controllo sono stati ricalcolati escludendo questo sottogruppo dai dati della "
+"fase 1 (si veda il codice seguente). Dopo questa modifica, i nuovi limiti di controllo calcolati "
+"sono:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "LCL = 65.0"
+msgstr "LCL = 65,0"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "UCL = 85.8"
+msgstr "UCL = 85,8"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid "Shewhart charts for both rounds of the yield data (before and after removing the outlier):"
+msgstr ""
+"Carte di Shewhart per entrambe le passate dei dati di resa (prima e dopo l'eliminazione del valore"
+" anomalo):"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 1, against the sequence order, from 1 to 80, with"
+" a target line at 75.3 and control limits at 64.9 and 85.7. One subgroup mean, 63.3 at subgroup "
+"42, lies below the lower limit. All the others lie inside the limits."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase I, passata 1, in funzione dell'ordine della "
+"sequenza, da 1 a 80, con una linea del valore obiettivo a 75,3 e limiti di controllo a 64,9 e "
+"85,7. Una media di sottogruppo, 63,3 al sottogruppo 42, si trova sotto il limite inferiore. Tutte "
+"le altre si trovano entro i limiti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"A Shewhart chart of the phase I subgroups, round 2, against the sequence order, from 1 to 79, with"
+" a target line at about 75.4 and control limits at 65.0 and 85.8. All the subgroup means lie "
+"inside the limits."
+msgstr ""
+"Una carta di Shewhart dei sottogruppi della fase I, passata 2, in funzione dell'ordine della "
+"sequenza, da 1 a 79, con una linea del valore obiettivo a circa 75,4 e limiti di controllo a 65,0 "
+"e 85,8. Tutte le medie dei sottogruppi si trovano entro i limiti."
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"You will hear about 6-sigma processes frequently in your career. What does it mean exactly that a "
+"process is \"6-sigma capable\"? Draw a diagram to help illustrate your answer."
+msgstr ""
+"Nel corso della carriera si sente parlare spesso di processi 6 sigma. Che cosa significa "
+"esattamente che un processo ha una \"capacità 6 sigma\"? Disegnare un diagramma per illustrare la "
+"risposta."

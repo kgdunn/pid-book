@@ -1,0 +1,115 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid "Binary (Bernoulli) distribution"
+msgstr "Distribuzione binaria (di Bernoulli)"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"Systems that have binary outcomes (pass/fail; yes/no) must obey the probability principle that: "
+":math:`p(\\text{pass}) + p(\\text{fail}) = 1`. That is, the sum of the probabilities of the two "
+"possible outcomes must add up to exactly one. A Bernoulli distribution only has a single "
+"parameter, :math:`p_1`, the probability of observing event 1. The probability of the second event "
+"is the difference with 1: that is :math:`p_2 = 1 - p_1`."
+msgstr ""
+"I sistemi con esiti binari (conforme/non conforme, in inglese *pass/fail*; sì/no) devono "
+"rispettare il principio di probabilità secondo cui: :math:`p(\\text{pass}) + p(\\text{fail}) = 1`."
+" In altre parole, la somma delle probabilità dei due esiti possibili deve essere esattamente uno. "
+"Una distribuzione di Bernoulli ha un solo parametro, :math:`p_1`, la probabilità di osservare "
+"l'evento 1. La probabilità del secondo evento è la differenza rispetto a 1: cioè :math:`p_2 = 1 - "
+"p_1`."
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"An example: a histogram for a system that produces 70% acceptable product, :math:`p(\\text{pass}) "
+"= 0.7`, could look like:"
+msgstr ""
+"Un esempio: un istogramma per un sistema che produce il 70% di prodotto accettabile, "
+":math:`p(\\text{pass}) = 0.7`, potrebbe avere questo aspetto:"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid "A bar plot of the percentage of tablets in two categories: 70% pass and 30% fail."
+msgstr ""
+"Un grafico a barre della percentuale di compresse in due categorie: 70% conformi e 30% non "
+"conformi."
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid "If each observation is independent of the other, then:"
+msgstr "Se ogni osservazione è indipendente dalle altre, allora:"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"For the above system where :math:`p(\\text{pass}) = 0.7`, what is probability of seeing the "
+"following sequential outcomes: **pass**, **pass**, **pass** (3 times in a row)?"
+msgstr ""
+"Per il sistema precedente, in cui :math:`p(\\text{pass}) = 0.7`, qual è la probabilità di "
+"osservare i seguenti esiti in sequenza: **conforme**, **conforme**, **conforme** (3 volte di "
+"seguito)?"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ":math:`(0.7)(0.7)(0.7) = 0.343`, about one third"
+msgstr ":math:`(0.7)(0.7)(0.7) = 0.343`, circa un terzo"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"What is the probability of seeing the sequence: **pass**, **fail**, **pass**, **fail**, **pass**, "
+"**fail**?"
+msgstr ""
+"Qual è la probabilità di osservare la sequenza: **conforme**, **non conforme**, **conforme**, "
+"**non conforme**, **conforme**, **non conforme**?"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ":math:`(0.7)(0.3)(0.7)(0.3)(0.7)(0.3) = 0.0093`, less than 1%"
+msgstr ":math:`(0.7)(0.3)(0.7)(0.3)(0.7)(0.3) = 0.0093`, meno dell'1%"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"Another example: you work in a company that produces tablets. The machine creates acceptable, "
+"unbroken tablets 97% of the time, so :math:`p_\\text{acceptable} = 0.97`, so "
+":math:`p_\\text{defective} = 0.03`."
+msgstr ""
+"Un altro esempio: si lavora in un'azienda che produce compresse. La macchina produce compresse "
+"accettabili, non rotte, il 97% delle volte, quindi :math:`p_\\text{acceptable} = 0.97` "
+"(accettabile) e :math:`p_\\text{defective} = 0.03` (difettosa)."
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"In a future batch of 850,000 tablets, how many tablets are expected to be defective? (The cost of "
+"these tablets is part of what most companies call \"the cost of waste\".)"
+msgstr ""
+"In un futuro lotto di 850.000 compresse, quante compresse ci si aspetta che siano difettose? (Il "
+"costo di queste compresse fa parte di ciò che la maggior parte delle aziende chiama \"costo degli "
+"scarti\".)"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ":math:`850000 \\times (1-0.97) = 25500` tablets per batch will be defective"
+msgstr ":math:`850000 \\times (1-0.97) = 25500` compresse per lotto saranno difettose"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"You take a random sample of :math:`n` tablets from a large population of tablets. What is the "
+"chance that **all** :math:`n` tablets are acceptable if :math:`p` is the Bernoulli population "
+"parameter of finding acceptable tablets:"
+msgstr ""
+"Si prende un campione casuale di :math:`n` compresse da una grande popolazione di compresse. Qual "
+"è la probabilità che **tutte** le :math:`n` compresse siano accettabili, se :math:`p` è il "
+"parametro di Bernoulli della popolazione per trovare compresse accettabili:"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid "Sample size"
+msgstr "Dimensione del campione"
+
+#: univariate-review/binary-distribution-bernoulli-distribution.rst
+msgid ""
+"Are you surprised by how much the chance of finding no defective tablet in the sample increases "
+"for only a small increase in :math:`p`?"
+msgstr ""
+"Sorprende quanto aumenta la probabilità di non trovare nessuna compressa difettosa nel campione "
+"per un aumento soltanto piccolo di :math:`p`?"

@@ -1,0 +1,67 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/uniform-distribution.rst
+msgid "Uniform distribution"
+msgstr "Distribuição uniforme"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`uniform distribution` arises when an observation's value is equally as likely to occur "
+"as all the other options of the recorded values. The classic example are dice: each face of a die "
+"is equally as likely to show up as any of the other faces. This forms a :index:`discrete, uniform "
+"distribution <single: uniform distribution; discrete>`."
+msgstr ""
+"Uma :index:`distribuição uniforme <uniform distribution>` surge quando o valor de uma observação "
+"tem a mesma probabilidade de ocorrer que qualquer uma das outras opções dos valores registrados. O"
+" exemplo clássico são os dados: cada face de um dado tem a mesma probabilidade de sair que "
+"qualquer uma das outras faces. Isso forma uma :index:`distribuição uniforme discreta <single: "
+"uniform distribution; discrete>`."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"The histogram for an event with 4 possible outcomes that are uniformly distributed is shown below."
+" Notice that the *sample* histogram will not necessarily have equal bar heights for all categories"
+" (bins), especially for small sample sizes."
+msgstr ""
+"O histograma de um evento com 4 resultados possíveis, distribuídos uniformemente, é mostrado a "
+"seguir. Observe que o histograma da *amostra* não terá necessariamente barras de mesma altura em "
+"todas as categorias (classes), sobretudo quando o tamanho da amostra é pequeno."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A bar plot of the number of defects of four types, for 1000 defects in total: 244 of type A, 256 "
+"of type B, 246 of type C and 254 of type D. The four bars have almost the same height, but not "
+"exactly."
+msgstr ""
+"Gráfico de barras do número de defeitos de quatro tipos, para 1000 defeitos no total: 244 do tipo "
+"A, 256 do tipo B, 246 do tipo C e 254 do tipo D. As quatro barras têm quase a mesma altura, mas "
+"não exatamente."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"You can simulate uniformly distributed random numbers in most software packages. As an example, to"
+" generate 50 uniformly distributed random *integers* between 2 and 10, inclusive:"
+msgstr ""
+"Você pode simular números aleatórios com distribuição uniforme na maioria dos programas de "
+"computador. Por exemplo, para gerar 50 números aleatórios *inteiros* com distribuição uniforme "
+"entre 2 e 10, inclusive:"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when"
+" there is equal probability of every measurement occurring within a given lower- and upper-bound. "
+"This sort of phenomenon is not often found in practice. Usually, continuous measurements follow "
+"some other distribution, of which we will discuss the normal and :math:`t`-distribution next."
+msgstr ""
+"Uma :index:`distribuição uniforme contínua <single: uniform distribution; continuous>` surge "
+"quando todas as medições dentro de um determinado limite inferior e superior têm a mesma "
+"probabilidade de ocorrer. Esse tipo de fenômeno não é encontrado com frequência na prática. Em "
+"geral, as medições contínuas seguem alguma outra distribuição; entre elas, discutiremos a seguir a"
+" distribuição normal e a distribuição :math:`t`."
