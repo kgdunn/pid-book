@@ -79,7 +79,7 @@ msgstr "生データ、中心化した後のデータ、中心化とスケーリ
 msgid ""
 "Centering removes any bias terms from the data by subtracting the mean value from each column in "
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
-msgstr "中心化では、行列 |X| の各列からその平均値を引いて、データから偏りの項を取り除きます。\\ :math:`k^\\text{th}` 番目の列については、次のようになります。"
+msgstr "中心化では、行列 |X| の各列からその平均値を引いて、データから偏りの項を取り除きます。\\ :math:`k` 番目の列については、次のようになります。"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

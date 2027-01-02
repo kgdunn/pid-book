@@ -399,8 +399,8 @@ msgstr "**데이터의 크기**"
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid ""
 "The most outstanding feature of the above data sets is their large size, both in terms of the "
-"number of rows and columns. This is primarily because data acquisition and data storage has become"
-" cheap."
+"number of rows and columns. This is primarily because data acquisition and data storage have "
+"become cheap."
 msgstr ""
 "위의 데이터 집합들의 가장 두드러진 특징은 행의 수와 열의 수가 모두 많아 크기가 크다는 것입니다. 이는 주로 데이터의 수집과 저장에 드는 비용이 낮아졌기 때문입니다."
 
@@ -543,7 +543,7 @@ msgid "deal with 3-D and higher dimensional data sets"
 msgstr "3-D 이상의 고차원 데이터 집합을 다루는 방법"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "be able to combine data on the same object, that is stored in different data tables"
+msgid "are able to combine data on the same object that is stored in different data tables"
 msgstr "서로 다른 데이터 표에 저장된, 같은 대상에 대한 데이터를 결합할 수 있는 방법"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -559,5 +559,5 @@ msgid "assume measurement error in all the recorded data."
 msgstr "기록한 모든 데이터에 측정오차가 있다고 가정하는 방법"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgid "Latent variable methods are a suitable tool that meets these requirements."
 msgstr "잠재변수 방법은 이 요구 조건을 만족하는 적합한 도구입니다."

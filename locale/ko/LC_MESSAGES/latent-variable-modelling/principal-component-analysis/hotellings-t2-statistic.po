@@ -19,8 +19,7 @@ msgid ""
 "the :math:`i^\\text{th}` observation is defined as:"
 msgstr ""
 "PCA 모형에서 마지막으로 살펴볼 양은 호텔링의 |T2| 값입니다. 어떤 PCA 모형에는 성분이 많이(:math:`A`\\ 개) 있으므로, 스코어 산점도를 사용하여 이 성분들을"
-" 처음 살펴보려면 :math:`A(A-1)/2`\\ 개의 산점도를 검토해야 합니다. :math:`i^\\text{th}`\\ 번째 관측값의 |T2| 값은 다음과 같이 "
-"정의합니다."
+" 처음 살펴보려면 :math:`A(A-1)/2`\\ 개의 산점도를 검토해야 합니다. :math:`i`\\ 번째 관측값의 |T2| 값은 다음과 같이 정의합니다."
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -29,9 +28,9 @@ msgid ""
 "with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
-"여기서 :math:`s_a^2` 값은 상수입니다. :math:`s_a^2`\\ 은 :math:`a^\\text{th}`\\ 번째 스코어의 분산으로, 모형을 만드는 데 사용한 "
-":math:`N`\\ 개의 관측값에서 :math:`N-1`\\ 을 분모로 하여 계산합니다. 가장 쉬운 해석은 |T2|\\ 이 모든 스코어 값을 요약하는 하나의 숫자(스칼라)라는"
-" 것입니다. |T2|\\ 의 다른 성질은 다음과 같습니다."
+"여기서 :math:`s_a^2` 값은 상수입니다. :math:`s_a^2`\\ 은 :math:`a`\\ 번째 스코어의 분산으로, 모형을 만드는 데 사용한 :math:`N`\\ "
+"개의 관측값에서 :math:`N-1`\\ 을 분모로 하여 계산합니다. 가장 쉬운 해석은 |T2|\\ 이 모든 스코어 값을 요약하는 하나의 숫자(스칼라)라는 것입니다. "
+"|T2|\\ 의 다른 성질은 다음과 같습니다."
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "It is a positive number, greater than or equal to zero."

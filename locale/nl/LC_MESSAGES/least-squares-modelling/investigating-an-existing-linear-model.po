@@ -515,8 +515,8 @@ msgstr ""
 "*differencing*). De aanpak om maar een deel van de waarden te gebruiken, :ref:`beschreven in deze "
 "paragraaf <LS-autocorrelation-test>`, helpt alleen als de autocorrelatie na een aantal "
 "vertragingen uitdooft. Bij een toevalswandeling gebeurt dat niet: als u van een toevalswandeling "
-"alleen elke :math:`k^\\text{th}` waarde neemt, krijgt u weer een toevalswandeling. De ingekorte "
-"reeksen zijn dus net zo sterk geautocorreleerd als de oorspronkelijke."
+"alleen elke :math:`k`-de waarde neemt, krijgt u weer een toevalswandeling. De ingekorte reeksen "
+"zijn dus net zo sterk geautocorreleerd als de oorspronkelijke."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

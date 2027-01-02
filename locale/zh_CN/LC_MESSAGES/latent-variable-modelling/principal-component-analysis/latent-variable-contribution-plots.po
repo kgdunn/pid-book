@@ -37,7 +37,7 @@ msgid ""
 "outer sum, and they add up to :math:`T^2_i`:"
 msgstr ""
 "对 |T2| 的贡献与对得分的贡献类似，只是要把全部 :math:`A` 个成分的得分贡献加起来，每个成分的权重为 :math:`t_{i,a}/s_a^2`\\ ，其中 "
-":math:`s_a^2` 是第 :math:`a^\\text{th}` 个得分的方差。这 :math:`K` 个贡献就是外层求和中的各项，它们之和为 :math:`T^2_i`\\ ："
+":math:`s_a^2` 是第 :math:`a` 个得分的方差。这 :math:`K` 个贡献就是外层求和中的各项，它们之和为 :math:`T^2_i`\\ ："
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -68,7 +68,7 @@ msgid ""
 "the (hyper)plane."
 msgstr ""
 "这里要提到的另一点是，贡献是\\ **从**\\ 一个点\\ **到**\\ 另一个点计算的。最常见的情况是，起点为模型中心或模型平面。因此，对于 SPE，贡献是\\ **从**\\ 模型平面\\"
-" **到**\\ 偏离模型平面的第 :math:`i^\\text{th}` 个观测。得分的贡献则是\\ **从**\\ 模型中心\\ **到**\\ 该观测在（超）平面上的投影。"
+" **到**\\ 偏离模型平面的第 :math:`i` 个观测。得分的贡献则是\\ **从**\\ 模型中心\\ **到**\\ 该观测在（超）平面上的投影。"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

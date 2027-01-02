@@ -21,7 +21,7 @@ msgstr ""
 "Die letzte Größe aus einem PCA-Modell, die wir betrachten müssen, ist der |T2|-Wert nach "
 "Hotelling. Manche PCA-Modelle haben viele Komponenten, :math:`A`. Für eine erste Durchsicht dieser"
 " Komponenten mit Streudiagrammen der Scores müsste man :math:`A(A-1)/2` Streudiagramme ansehen. "
-"Der |T2|-Wert der :math:`i^\\text{th}` Beobachtung ist definiert als:"
+"Der |T2|-Wert der :math:`i`-ten Beobachtung ist definiert als:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -30,10 +30,10 @@ msgid ""
 "with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
-"Dabei sind die Werte :math:`s_a^2` Konstanten: :math:`s_a^2` ist die Varianz des "
-":math:`a^\\text{th}` Scores, berechnet aus den :math:`N` Beobachtungen, mit denen das Modell "
-"erstellt wurde, mit :math:`N-1` im Nenner. Am einfachsten lässt sich |T2| als eine skalare Zahl "
-"interpretieren, die alle Score-Werte zusammenfasst. Einige weitere Eigenschaften von |T2|:"
+"Dabei sind die Werte :math:`s_a^2` Konstanten: :math:`s_a^2` ist die Varianz des :math:`a`-ten "
+"Scores, berechnet aus den :math:`N` Beobachtungen, mit denen das Modell erstellt wurde, mit "
+":math:`N-1` im Nenner. Am einfachsten lässt sich |T2| als eine skalare Zahl interpretieren, die "
+"alle Score-Werte zusammenfasst. Einige weitere Eigenschaften von |T2|:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "It is a positive number, greater than or equal to zero."

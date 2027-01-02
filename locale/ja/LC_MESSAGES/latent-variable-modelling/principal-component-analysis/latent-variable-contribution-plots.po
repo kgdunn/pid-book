@@ -37,8 +37,8 @@ msgid ""
 "outer sum, and they add up to :math:`T^2_i`:"
 msgstr ""
 "|T2| への寄与はスコアへの寄与と似ていますが、\\ :math:`A` 個の成分すべてについてスコアへの寄与を足し合わせ、それぞれに :math:`t_{i,a}/s_a^2` "
-"の重みを付ける点が異なります。ここで :math:`s_a^2` は :math:`a^\\text{th}` 番目のスコアの分散です。\\ :math:`K` "
-"個の寄与は外側の和の各項で、合計すると :math:`T^2_i` になります。"
+"の重みを付ける点が異なります。ここで :math:`s_a^2` は :math:`a` 番目のスコアの分散です。\\ :math:`K` 個の寄与は外側の和の各項で、合計すると "
+":math:`T^2_i` になります。"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -70,9 +70,8 @@ msgid ""
 "the (hyper)plane."
 msgstr ""
 "ここで述べておくべきもう一つの点は、寄与は、ある点\\ **から**\\ 別の点\\ **まで**\\ "
-"について計算するということです。多くの場合、起点はモデルの中心またはモデル平面です。したがって、SPE の場合、寄与はモデル平面\\ **から**\\ 、モデル平面から離れた "
-":math:`i^\\text{th}` 番目の観測\\ **まで**\\ のものです。スコアへの寄与は、モデルの中心\\ **から**\\ 、観測の（超）平面への射影\\ **まで**\\ "
-"のものです。"
+"について計算するということです。多くの場合、起点はモデルの中心またはモデル平面です。したがって、SPE の場合、寄与はモデル平面\\ **から**\\ 、モデル平面から離れた :math:`i` "
+"番目の観測\\ **まで**\\ のものです。スコアへの寄与は、モデルの中心\\ **から**\\ 、観測の（超）平面への射影\\ **まで**\\ のものです。"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

@@ -104,7 +104,7 @@ msgstr ""
 "groupe 1, la ligne 2 dans le groupe 2, et ainsi de suite. Nous pouvons rassembler les lignes du "
 "premier groupe dans une nouvelle matrice appelée :math:`\\mathbf{X}_{(1)}` et laisser toutes les "
 "lignes de tous les autres groupes, que nous appellerons groupe :math:`\\mathbf{X}_{(-1)}`. En "
-"général, pour le groupe :math:`g^\\text{th}`, nous pouvons donc séparer la matrice |X| en "
+"général, pour le groupe :math:`g`, nous pouvons donc séparer la matrice |X| en "
 ":math:`\\mathbf{X}_{(g)}` et :math:`\\mathbf{X}_{(-g)}`."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst

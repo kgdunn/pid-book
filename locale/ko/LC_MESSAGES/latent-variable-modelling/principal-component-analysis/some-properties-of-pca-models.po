@@ -20,7 +20,7 @@ msgstr "PCA 모형의 여러 성질을 요약합니다. 대부분은 앞의 절�
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
 "The model is defined by the direction vectors, or loadings vectors, called :math:`\\mathbf{p}_1, "
-"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each are a :math:`K \\times 1` vector, and can be "
+"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each is a :math:`K \\times 1` vector, and they can be "
 "collected into a single matrix, :math:`\\mathbf{P}`, a :math:`K \\times A` loadings matrix."
 msgstr ""
 "모형은 방향 벡터, 즉 로딩 벡터 :math:`\\mathbf{p}_1, \\mathbf{p}_2, \\ldots, \\mathbf{p}_A`\\ 로 정의됩니다. 각각은 "
@@ -29,7 +29,7 @@ msgstr ""
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
 "These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or "
-"more components. This line, plane or hyperplane define the latent variable model."
+"more components. This line, plane or hyperplane defines the latent variable model."
 msgstr "이 벡터들은 성분이 하나이면 직선을, 성분이 2개이면 평면을, 성분이 3개 이상이면 초평면을 이룹니다. 이 직선, 평면 또는 초평면이 잠재변수 모형을 정의합니다."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
@@ -135,7 +135,7 @@ msgid ""
 msgstr ""
 "벡터 :math:`\\mathbf{t}_1`\\ 의 분산은 벡터 :math:`\\mathbf{t}_2`\\ 의 분산보다 크거나 같습니다. 성분을 의도적으로 이렇게 찾기 "
 "때문입니다. 우리의 표기법으로는 :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ 이며, 여기서 :math:`s_a`\\ 는 "
-":math:`a^\\text{th}`\\ 번째 스코어의 표준편차입니다."
+":math:`a`\\ 번째 스코어의 표준편차입니다."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

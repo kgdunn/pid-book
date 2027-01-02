@@ -25,7 +25,7 @@ msgstr ""
 "mezza frazione avrebbe 4 prove. Poiché 4 prove si possono rappresentare con un piano fattoriale "
 ":math:`2^2`, si comincia scrivendo il consueto piano fattoriale :math:`2^2` per 2 fattori "
 "qualsiasi (in questo esempio si usano **A** e **B**, ma si possono usare 2 fattori qualsiasi). Ora"
-" si crea il :math:`3^\\text{rd}` fattore come prodotto dei primi due, **C** = **AB**."
+" si crea il :math:`3`\\ º fattore come prodotto dei primi due, **C** = **AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

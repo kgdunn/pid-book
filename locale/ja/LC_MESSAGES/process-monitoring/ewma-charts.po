@@ -421,9 +421,9 @@ msgid ""
 ":math:`\\phi^k`, so for :math:`\\phi = 0.9` it falls below 0.1 only at :math:`k = 22`. A change "
 "can then go unseen for that many samples."
 msgstr ""
-"**サンプルを減らす。** :math:`k^\\text{th}` 番目ごとの値だけを使います。ここで :math:`k` は、値が互いにほぼ無関係になるくらい大きくします。\\ "
-":math:`k` サンプル離れた値どうしの相関は :math:`\\phi^k` なので、\\ :math:`\\phi = 0.9` では、\\ :math:`k = 22` になって初めて "
-"0.1 を下回ります。そのため、それだけの数のサンプルの間、変化に気づかない可能性があります。"
+"**サンプルを減らす。** :math:`k` 番目ごとの値だけを使います。ここで :math:`k` は、値が互いにほぼ無関係になるくらい大きくします。\\ :math:`k` "
+"サンプル離れた値どうしの相関は :math:`\\phi^k` なので、\\ :math:`\\phi = 0.9` では、\\ :math:`k = 22` になって初めて 0.1 "
+"を下回ります。そのため、それだけの数のサンプルの間、変化に気づかない可能性があります。"
 
 #: process-monitoring/ewma-charts.rst
 msgid ""

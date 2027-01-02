@@ -506,8 +506,8 @@ msgstr "外れ値を見つけ、それを取り除いてモデルを当てはめ
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for"
-" each component show which part of the variability in the system is due the particular phenomenon "
-"modelled by that component."
+" each component show which part of the variability in the system is due to the particular "
+"phenomenon modelled by that component."
 msgstr ""
 "プロセスの変動は、解釈できることが非常に多くあります。各成分の :math:`R^2` の値と :math:`Q^2` "
 "の値は、システムの変動のうち、その成分がモデル化する特定の現象によるものがどの部分かを示します。"

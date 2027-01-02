@@ -96,7 +96,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "Le centrage supprime des données les termes de biais, en soustrayant la valeur moyenne de chaque "
-"colonne de la matrice |X|. Pour la colonne :math:`k^\\text{th}`\\  :"
+"colonne de la matrice |X|. Pour la colonne :math:`k`\\  :"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

@@ -508,8 +508,8 @@ msgstr "이상치를 찾아내어 제거하고 모형을 다시 적합하는 방
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for"
-" each component show which part of the variability in the system is due the particular phenomenon "
-"modelled by that component."
+" each component show which part of the variability in the system is due to the particular "
+"phenomenon modelled by that component."
 msgstr ""
 "공정의 변동은 해석할 수 있는 경우가 매우 많습니다. 각 성분의 :math:`R^2` 값과 :math:`Q^2` 값은 시스템의 변동 가운데 어느 부분이 그 성분이 모형화한 특정"
 " 현상에서 오는지 보여 줍니다."

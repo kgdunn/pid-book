@@ -37,8 +37,8 @@ msgid ""
 "outer sum, and they add up to :math:`T^2_i`:"
 msgstr ""
 "|T2|\\ 에 대한 기여도는 스코어 기여도와 비슷합니다. 다만 스코어 기여도를 :math:`A`\\ 개의 성분 전체에 대해 더하며, 각각에 "
-":math:`t_{i,a}/s_a^2`\\ 을 가중치로 곱합니다. 여기서 :math:`s_a^2`\\ 은 :math:`a^\\text{th}`\\ 번째 스코어의 분산입니다. "
-":math:`K`\\ 개의 기여도는 바깥쪽 합의 항들이며, 모두 더하면 :math:`T^2_i`\\ 가 됩니다."
+":math:`t_{i,a}/s_a^2`\\ 을 가중치로 곱합니다. 여기서 :math:`s_a^2`\\ 은 :math:`a`\\ 번째 스코어의 분산입니다. :math:`K`\\ "
+"개의 기여도는 바깥쪽 합의 항들이며, 모두 더하면 :math:`T^2_i`\\ 가 됩니다."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -70,8 +70,8 @@ msgid ""
 "the (hyper)plane."
 msgstr ""
 "또 한 가지 언급할 점은 기여도를 한 점\\ **에서** 다른 점\\ **까지** 계산한다는 것입니다. 대부분의 경우 출발점은 모형의 중심이나 모형 평면입니다. 따라서 SPE의"
-" 기여도는 모형 평면\\ **에서** 모형 평면을 벗어나 있는 :math:`i^\\text{th}`\\ 번째 관측값\\ **까지**\\ 의 기여도입니다. 스코어 기여도는 모형의"
-" 중심\\ **에서** (초)평면 위에 투영된 관측값\\ **까지**\\ 의 기여도입니다."
+" 기여도는 모형 평면\\ **에서** 모형 평면을 벗어나 있는 :math:`i`\\ 번째 관측값\\ **까지**\\ 의 기여도입니다. 스코어 기여도는 모형의 중심\\ "
+"**에서** (초)평면 위에 투영된 관측값\\ **까지**\\ 의 기여도입니다."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

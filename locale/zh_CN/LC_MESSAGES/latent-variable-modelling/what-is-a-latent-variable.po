@@ -199,7 +199,7 @@ msgstr "潜变量以某种方式捕获所研究系统中的内在现象。"
 
 #: latent-variable-modelling/what-is-a-latent-variable.rst
 msgid ""
-"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"After calculating the latent variables in a system, we can use this smaller number of variables, "
 "instead of the :math:`K` columns of raw data. This is because the actual measurements are "
 "*correlated* with the latent variable."
 msgstr "计算出系统中的潜变量之后，就可以使用这些数量较少的变量，来代替原始数据的 :math:`K` 列。这是因为实际的测量与潜变量\\ **相关**\\ 。"

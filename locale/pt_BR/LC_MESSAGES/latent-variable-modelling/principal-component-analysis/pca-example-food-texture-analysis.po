@@ -95,7 +95,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "A centralização remove qualquer termo de viés dos dados, subtraindo de cada coluna da matriz |X| o"
-" seu valor médio. Para a :math:`k^\\text{th}` coluna:"
+" seu valor médio. Para a :math:`k`-ésima coluna:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

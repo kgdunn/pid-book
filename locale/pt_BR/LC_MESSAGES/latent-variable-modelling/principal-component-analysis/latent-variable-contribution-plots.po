@@ -42,8 +42,8 @@ msgid ""
 msgstr ""
 "A contribuição para |T2| é semelhante à contribuição para um escore, mas somamos as contribuições "
 "para os escores de todos os :math:`A` componentes, cada uma ponderada por :math:`t_{i,a}/s_a^2`, "
-"em que :math:`s_a^2` é a variância do :math:`a^\\text{th}` escore. As :math:`K` contribuições são "
-"os termos da soma externa, e a soma delas é :math:`T^2_i`:"
+"em que :math:`s_a^2` é a variância do :math:`a`-ésimo escore. As :math:`K` contribuições são os "
+"termos da soma externa, e a soma delas é :math:`T^2_i`:"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -78,9 +78,9 @@ msgid ""
 msgstr ""
 "O outro ponto a mencionar aqui é que as contribuições são calculadas *de* um ponto *para* outro. "
 "Na maioria das vezes, o ponto *de partida* é o centro do modelo ou o plano do modelo. Assim, no "
-"caso do SPE, as contribuições vão *do* plano do modelo *para* a :math:`i^\\text{th}` observação, "
-"fora do plano do modelo. As contribuições para os escores vão *do* centro do modelo *para* a "
-"projeção da observação sobre o (hiper)plano."
+"caso do SPE, as contribuições vão *do* plano do modelo *para* a :math:`i`-ésima observação, fora "
+"do plano do modelo. As contribuições para os escores vão *do* centro do modelo *para* a projeção "
+"da observação sobre o (hiper)plano."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

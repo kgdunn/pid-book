@@ -31,8 +31,8 @@ msgstr "本节的目的不是讲解理论细节，而是介绍由特征值分解
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
 "Recall that the latent variable directions (the loading vectors) were oriented so that the "
-"variance of the scores in that direction were maximal. We can cast this as an optimization "
-"problem. For the first component:"
+"variance of the scores in that direction was maximal. We can cast this as an optimization problem."
+" For the first component:"
 msgstr "请回想一下，潜变量方向（载荷向量）的取向，使得分在该方向上的方差最大。我们可以把它表示为一个优化问题。对于第一成分："
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
@@ -213,8 +213,8 @@ msgstr ""
 "其中矩阵 :math:`\\mathbf{P}` 也是标准正交的。因此，对经过预处理的矩阵 |X| 进行 SVD，并令 :math:`\\mathbf{P} = \\mathbf{V}`\\ "
 "，\\ :math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`\\ ，就得到 PCA 模型。\\ :math:`\\mathbf{\\Sigma}`"
 " 中对角项的平方就是特征值，因而给出每个主成分的方差：\\ :math:`\\sigma_a^2 = \\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = "
-"(N-1)\\,s_a^2`\\ ，其中 :math:`s_a^2` 是第 :math:`a^\\text{th}` 个得分的方差。可以像\\ :ref:`特征值分解 <LVM-"
-"eigenvalue-decomposition>`\\ 中那样，把它们画成碎石图。"
+"(N-1)\\,s_a^2`\\ ，其中 :math:`s_a^2` 是第 :math:`a` 个得分的方差。可以像\\ :ref:`特征值分解 <LVM-eigenvalue-"
+"decomposition>`\\ 中那样，把它们画成碎石图。"
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
@@ -258,7 +258,7 @@ msgid ""
 "first component. The matrix |X| that we deal with below is the :ref:`preprocessed "
 "<LVM_preprocessing>`, usually centered and scaled matrix, not the raw data."
 msgstr ""
-"这里针对第 :math:`a^\\text{th}` 个成分说明该算法，对于第一成分，\\ :math:`a=1`\\ 。下面所用的矩阵 |X| 是经过\\ :ref:`预处理 "
+"这里针对第 :math:`a` 个成分说明该算法，对于第一成分，\\ :math:`a=1`\\ 。下面所用的矩阵 |X| 是经过\\ :ref:`预处理 "
 "<LVM_preprocessing>`\\ 的矩阵，通常已经过中心化和缩放，而不是原始数据。"
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
@@ -298,8 +298,8 @@ msgstr ""
 msgid ""
 "This is repeated for each column in |X| until we fill the entire vector :math:`\\mathbf{p}_a`. "
 "This is shown in the illustration where each column from |X| is regressed, one at a time, on "
-":math:`\\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do "
-"this one column at time; we can regress all columns in |X| in one go: :math:`\\mathbf{p}'_a = "
+":math:`\\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`. In practice we don't do "
+"this one column at a time; we can regress all columns in |X| in one go: :math:`\\mathbf{p}'_a = "
 "\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{t}'_a \\mathbf{X}_a`, where "
 ":math:`\\mathbf{t}_a` is an :math:`N \\times 1` column vector, and :math:`\\mathbf{X}_a` is an "
 ":math:`N \\times K` matrix, explained more clearly in step 6."
@@ -324,7 +324,7 @@ msgid ""
 ":math:`i^\\text{th}` row:"
 msgstr ""
 "下一步是把 |X| 中的每一行对这个归一化的载荷向量作回归。如下图所示，在这个线性回归中，每次以 |X| 的一行作为 |y| 变量，以载荷向量作为 |x| 变量。回归系数就成为第 "
-":math:`i^\\text{th}` 行的得分值："
+":math:`i` 行的得分值："
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
@@ -355,15 +355,15 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
-"On convergence, the score vector and the loading vectors, :math:`\\mathbf{t}_a` and "
-":math:`\\mathbf{p}_a` are stored as the :math:`a^\\text{th}` column in matrix :math:`\\mathbf{T}` "
-"and :math:`\\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes "
+"On convergence, the score vector and the loading vector, :math:`\\mathbf{t}_a` and "
+":math:`\\mathbf{p}_a`, are stored as the :math:`a^\\text{th}` column in matrix :math:`\\mathbf{T}`"
+" and :math:`\\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes "
 "the variability captured in this component (:math:`\\mathbf{t}_a` and :math:`\\mathbf{p}_a`) from "
 "|X|:"
 msgstr ""
 "收敛之后，把得分向量 :math:`\\mathbf{t}_a` 和载荷向量 :math:`\\mathbf{p}_a` 分别存为矩阵 :math:`\\mathbf{T}` 和 "
-":math:`\\mathbf{P}` 的第 :math:`a^\\text{th}` 列。然后对 |X| 矩阵进行压缩。这一关键步骤从 |X| 中去除该成分（\\ "
-":math:`\\mathbf{t}_a` 和 :math:`\\mathbf{p}_a`\\ ）所捕捉到的变异："
+":math:`\\mathbf{P}` 的第 :math:`a` 列。然后对 |X| 矩阵进行压缩。这一关键步骤从 |X| 中去除该成分（\\ :math:`\\mathbf{t}_a` 和 "
+":math:`\\mathbf{p}_a`\\ ）所捕捉到的变异："
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""

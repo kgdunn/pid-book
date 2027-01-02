@@ -101,25 +101,25 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"Dus :math:`t_{i,1}` is de scorewaarde van de :math:`i^\\text{th}` waarneming langs de eerste "
-"component, en is een lineaire combinatie van de :math:`i^\\text{th}` rij gegevens, "
-":math:`\\mathbf{x}_i`, en de richtingsvector |p1|. Merk op dat de lineaire combinatie :math:`K` "
-"termen heeft: elk van de :math:`K` variabelen *draagt bij* aan de totale score."
+"Dus :math:`t_{i,1}` is de scorewaarde van de :math:`i`-de waarneming langs de eerste component, en"
+" is een lineaire combinatie van de :math:`i`-de rij gegevens, :math:`\\mathbf{x}_i`, en de "
+"richtingsvector |p1|. Merk op dat de lineaire combinatie :math:`K` termen heeft: elk van de "
+":math:`K` variabelen *draagt bij* aan de totale score."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
 msgstr ""
-"We kunnen de tweede scorewaarde van de :math:`i^\\text{th}` waarneming op een vergelijkbare manier"
-" berekenen:"
+"We kunnen de tweede scorewaarde van de :math:`i`-de waarneming op een vergelijkbare manier "
+"berekenen:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "And so on, for the third and subsequent components. We can compactly write in matrix form for the "
 ":math:`i^\\text{th}` observation that:"
 msgstr ""
-"Enzovoort, voor de derde en volgende componenten. In matrixvorm kunnen we voor de "
-":math:`i^\\text{th}` waarneming compact schrijven:"
+"Enzovoort, voor de derde en volgende componenten. In matrixvorm kunnen we voor de :math:`i`-de "
+"waarneming compact schrijven:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

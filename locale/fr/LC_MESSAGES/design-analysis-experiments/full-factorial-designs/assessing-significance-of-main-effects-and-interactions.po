@@ -381,14 +381,14 @@ msgid ""
 ":math:`i^\\text{th}` runs, where :math:`i=1, 2, \\ldots, 2^k`."
 msgstr ""
 "Soient :math:`y_{i,1}` et :math:`y_{i,2}` les deux valeurs de la réponse de chaque essai "
-":math:`i^\\text{th}`, où :math:`i=1, 2, \\ldots, 2^k`."
+":math:`i`, où :math:`i=1, 2, \\ldots, 2^k`."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
 "The mean response for the :math:`i^\\text{th}` run is :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
 "0.5\\,y_{i,2}`."
 msgstr ""
-"La réponse moyenne de l'essai :math:`i^\\text{th}` est :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
+"La réponse moyenne de l'essai :math:`i` est :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
 "0.5\\,y_{i,2}`."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst

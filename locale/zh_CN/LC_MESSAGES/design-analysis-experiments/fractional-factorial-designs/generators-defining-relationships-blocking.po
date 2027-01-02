@@ -30,7 +30,7 @@ msgid ""
 "experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
 msgstr ""
 "回想一下，对于 :math:`2^k` 析因设计的半分式，先写出前 :math:`k-1` 个主因子，然后由前面 :math:`k-1` 个因子的乘积\\ **生成**\\ 最后一个因子，即第 "
-":math:`k^\\text{th}` 个因子。考虑含因子 **A**\\ 、\\ **B**\\ 、\\ **C** 和 **D** 的 :math:`2^4` 半分式设计。该半分式有 "
+":math:`k` 个因子。考虑含因子 **A**\\ 、\\ **B**\\ 、\\ **C** 和 **D** 的 :math:`2^4` 半分式设计。该半分式有 "
 ":math:`\\frac{1}{2} 2^4 = 2^3 = 8` 次实验，因此我们写出因子 **A**\\ 、\\ **B** 和 **C** 的 :math:`2^3` 析因设计，然后设定："
 
 #: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst

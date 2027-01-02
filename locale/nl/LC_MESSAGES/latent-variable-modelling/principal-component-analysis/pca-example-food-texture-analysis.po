@@ -93,7 +93,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "Centreren verwijdert constante verschuivingen (Engels *bias*) uit de gegevens door van elke kolom "
-"in de matrix |X| het gemiddelde af te trekken. Voor de :math:`k^\\text{th}` kolom:"
+"in de matrix |X| het gemiddelde af te trekken. Voor de :math:`k`-de kolom:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

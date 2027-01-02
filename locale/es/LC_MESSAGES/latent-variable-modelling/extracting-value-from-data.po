@@ -98,9 +98,9 @@ msgid ""
 "monitoring multiple variables."
 msgstr ""
 "Una vez que un proceso está en marcha, necesitamos herramientas de monitoreo para asegurarnos de "
-"que alcanza y mantiene un rendimiento óptimo. Ya hemos considerado los :ref:`gráficos de control "
-"de procesos <SECTION-process-monitoring>` para el monitoreo univariante de procesos. En esta "
-"sección extendemos ese concepto al monitoreo de múltiples variables."
+"que se mantiene en un desempeño óptimo. Ya hemos considerado los :ref:`gráficos de control de "
+"procesos <SECTION-process-monitoring>` para el monitoreo univariante de procesos. En esta sección "
+"extendemos ese concepto al monitoreo de múltiples variables."
 
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid "The types of data engineers deal with now"
@@ -246,7 +246,7 @@ msgid ""
 "choice of columns is subjective, so a better approach is required, such as :ref:`projection to "
 "latent structures <SECTION_PLS>`."
 msgstr ""
-"Un modelo de regresión ordinario por mínimos cuadrados, con el que quisiéramos predecir alguna "
+"Un modelo de regresión por mínimos cuadrados ordinarios, con el que quisiéramos predecir alguna "
 "variable :math:`y` a partir de estos datos espectrales, no se puede calcular cuando :math:`K>N`, "
 "ya que entonces estimamos más incógnitas que observaciones tenemos. Una estrategia común para "
 "tratar la falta de independencia es seleccionar solo unas pocas columnas (longitudes de onda en el"
@@ -469,8 +469,8 @@ msgstr "**Tamaño de los datos**"
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid ""
 "The most outstanding feature of the above data sets is their large size, both in terms of the "
-"number of rows and columns. This is primarily because data acquisition and data storage has become"
-" cheap."
+"number of rows and columns. This is primarily because data acquisition and data storage have "
+"become cheap."
 msgstr ""
 "La característica más destacada de los conjuntos de datos anteriores es su gran tamaño, tanto en "
 "número de filas como de columnas. Esto se debe principalmente a que la adquisición y el "
@@ -634,7 +634,7 @@ msgid "deal with 3-D and higher dimensional data sets"
 msgstr "manejen conjuntos de datos en 3-D y de más dimensiones"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "be able to combine data on the same object, that is stored in different data tables"
+msgid "are able to combine data on the same object that is stored in different data tables"
 msgstr "puedan combinar datos del mismo objeto almacenados en distintas tablas de datos"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -650,5 +650,5 @@ msgid "assume measurement error in all the recorded data."
 msgstr "supongan que hay error de medición en todos los datos registrados."
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgid "Latent variable methods are a suitable tool that meets these requirements."
 msgstr "Los métodos de variables latentes son una herramienta adecuada que cumple estos requisitos."

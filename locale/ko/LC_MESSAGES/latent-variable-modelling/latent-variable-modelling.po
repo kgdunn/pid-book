@@ -54,7 +54,7 @@ msgstr "일반"
 
 #: latent-variable-modelling/latent-variable-modelling.rst
 msgid ""
-"A collection of important latent variable publications are collected at "
+"A collection of important latent variable publications is available at "
 "https://literature.learnche.org"
 msgstr "잠재변수에 관한 중요한 문헌 모음: https://literature.learnche.org"
 
