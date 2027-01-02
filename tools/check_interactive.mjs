@@ -524,7 +524,7 @@ const jobs = found.flatMap((where) => [
       all.forEach((e, i) => (e.style.fontSize = `${1.5 * sizes[i]}px`));
       const texts = [], edge = tool.getBoundingClientRect().right, out = [], walk = document.createTreeWalker(tool, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden]")) continue;
+        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden]")) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         const lines = [...range.getClientRects()];
@@ -541,6 +541,31 @@ const jobs = found.flatMap((where) => [
       return [...new Set(out)];
     });
     at.check(!faults.length, `with larger text at ${width} px: ${faults.join("; ")}`);
+  })),
+  // Once every setting has been seen, none moves a control or changes the height of the tool: the page stays under the finger.
+  ...[[744, 1.5], [375, 1]].map(([width, larger]) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
+    await arrive(at);
+    const shifts = await at.tool.evaluate(async (tool, larger) => {
+      const all = [...tool.querySelectorAll("*")].filter((e) => !e.closest("canvas, input")), sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+      all.forEach((e, i) => (e.style.fontSize = `${larger * sizes[i]}px`));
+      const pause = () => new Promise((done) => setTimeout(done, 50)), out = new Set(), own = (s) => [...tool.querySelectorAll(s)];
+      own(".pid-tool__play")[0].click();
+      const places = () => [tool.offsetHeight, ...own("button, input[type=range], canvas").map((e) => e.getBoundingClientRect().top - tool.getBoundingClientRect().top)];
+      let was;
+      const see = async (what, last) => { await pause(); const now = places(); if (last && now.some((v, i) => Math.abs(v - was[i]) > 1)) out.add(what); was = now; };
+      for (const last of [false, true]) {
+        for (const button of own("button:not(.pid-tool__play)")) for (const press of ["a press", "a second press"]) {
+          button.click(); await see(`${press} of "${button.textContent}"`, last);
+          for (const reveal of own(".reveal:enabled")) for (const turn of ["showing", "hiding"]) { reveal.click(); await see(`${turn} the answer after "${button.textContent}"`, last); }
+        }
+        for (const slider of own("input[type=range]")) for (const part of [0, 0.3, 0.6, 1]) {
+          slider.value = Number(slider.min) + part * (slider.max - slider.min); slider.dispatchEvent(new Event("input", { bubbles: true }));
+          await see(`${slider.id} at ${slider.value}`, last);
+        }
+      }
+      return [...out];
+    }, larger);
+    at.check(!shifts.length, `at ${width} px, with the text ${larger} times as large, the tool moves at: ${shifts.join("; ")}`);
   })),
   () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
     check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");

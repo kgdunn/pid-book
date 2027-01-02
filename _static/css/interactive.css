@@ -197,6 +197,19 @@ html[data-theme="dark"] .pid-interactive {
 	color: var(--card);
 }
 
+/* A text that changes at a press, with all its versions behind it, unseen: the tool is as high as the longest one needs. */
+.pid-tool__stack {
+	display: grid;
+}
+
+.pid-tool__stack > * {
+	grid-area: 1 / 1;
+}
+
+.pid-tool__stack > [aria-hidden] {
+	visibility: hidden;
+}
+
 /* A button that does nothing at the moment has to look like it. */
 .pid-tool button:disabled {
 	border-color: var(--line);

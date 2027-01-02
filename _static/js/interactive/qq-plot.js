@@ -12,6 +12,8 @@ import { clamp, frame, mean, normal, redrawOn, seeded, sum } from "./plot.js";
 export const YIELDS = [86.2, 85.7, 71.9, 95.3, 77.1, 71.4, 68.9, 78.9, 86.9, 78.4];
 export const X = [-4.9, 2.75], Y = [-5.6, 4.05], LEFT = -2.75, FLOOR = -3.4;  // the q-q plot itself is to the right of LEFT and above FLOOR
 const NAMES = { yields: "ten batch yields", A: "a uniform distribution: no tails", B: "a normal distribution", C: "a distribution with a long right tail", D: "a distribution with two long tails" };
+/** What the tool says of a sample, before and after its distribution is revealed. */
+const says = (k, open) => k === "yields" ? "The ten batch yields of the text, standardized." : open ? `Sample ${k} comes from ${NAMES[k]}.` : `Sample ${k}: 50 standardized values. Does it come from a normal distribution?`;
 
 /** The values of each sample, sorted. The seed is one for which 50 values show their distribution well. */
 export function samples(seed = 26470) {
@@ -45,8 +47,8 @@ export default function (stage) {
         ${result("up", "Up: standardized value", '<span class="up-sum"></span>')}
       </div>
       <div class="pid-tool__side">
-        <p class="pid-tool__note one answer" style="min-height: 3em" aria-live="polite"></p>
         <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">Reveal true distribution</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__stack"><p class="pid-tool__note one answer" aria-live="polite"></p>${Object.keys(data).flatMap((k) => [false, true].map((shown) => `<p class="pid-tool__note one" aria-hidden="true">${says(k, shown)}</p>`)).join("")}</div>
         <p class="pid-tool__hint">If the data are normal, the points follow the line. Those outside the dashed 95% envelope are orange.</p>
       </div>
     </div>`;
@@ -89,7 +91,7 @@ export default function (stage) {
     find(".across-sum").textContent = `area to its left: (${at + 1} − 0.5) / ${m.n} = ${p.area.toFixed(2)}`;
     find("output.up").textContent = written(p.actual);
     find(".up-sum").textContent = `number ${at + 1} of ${m.n}, from small to large`;
-    find(".answer").textContent = name === "yields" ? "The ten batch yields of the text, standardized." : open ? `Sample ${name} comes from ${NAMES[name]}.` : `Sample ${name}: 50 standardized values. Does it come from a normal distribution?`;
+    find(".answer").textContent = says(name, open);
     find(".reveal").disabled = name === "yields"; find(".reveal").setAttribute("aria-pressed", open);
     for (const b of stage.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", b.dataset.sample === name);
   }

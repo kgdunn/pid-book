@@ -18,6 +18,21 @@ const LONGEST = 50;  // ms: after a pause of the page, the play goes on from whe
 const APART = 12, ASIDE = 4;  // px: between the invitation and the point, and how far it reaches past it
 const FADE = 140;  // ms
 
+/** A text keeps the height that it once needed, and a button the width. Otherwise a note that goes from two lines to one
+ *  moves the page under the reader's finger, above all on a tablet with enlarged text. Turning the tablet starts anew. */
+function steady(stage) {
+  const parts = stage.querySelectorAll("p, small, button, .result, .meter, :is(label, .result, .meter) > span"), room = new Map();
+  let width = stage.clientWidth;
+  const watch = new ResizeObserver((changes) => {
+    if (stage.clientWidth !== width) { width = stage.clientWidth; room.clear(); for (const part of parts) part.style.minHeight = part.style.minWidth = ""; return; }
+    for (const { target } of changes) {
+      const [size, least] = target.tagName === "BUTTON" ? [target.offsetWidth, "minWidth"] : [target.offsetHeight, "minHeight"];
+      if (size > (room.get(target) ?? 0)) { room.set(target, size); target.style[least] = `${size}px`; }
+    }
+  });
+  for (const part of parts) watch.observe(part);
+}
+
 /** A finger that lands anywhere on a slider, its name or its notches takes the thumb along. Left to itself, a tablet
  *  moves the thumb only if the finger lands right on it, and drags the page otherwise. A swipe up or down still scrolls. */
 function hold(slider) {
@@ -48,6 +63,7 @@ function hold(slider) {
 
 export function autoplay(stage, { begin, step, end = () => {} }) {
   stage.querySelectorAll("input[type=range]").forEach(hold);
+  steady(stage);
   const button = stage.querySelector(".pid-tool__play"), invite = stage.querySelector(".pid-tool__invite");
   const spoken = stage.querySelector("[aria-live]");
   let playing = false, visible = false, last = 0, request = 0, side = null, shown = 0;
