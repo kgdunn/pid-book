@@ -131,8 +131,8 @@ msgid ""
 msgstr ""
 "Hetzelfde principe geldt voor :math:`A>2`, maar dan wordt de ellips een ellipsoïde (denk voor "
 ":math:`A=3` aan een voorwerp in de vorm van een rugbybal). De algemene interpretatie is: als een "
-"punt binnen deze ellipsoïde ligt, dan ligt het ook onder de |T2|-grens wanneer |T2| als lijn wordt"
-" uitgezet."
+"punt binnen deze ellipsoïde ligt, dan ligt het ook onder de |T2|-grens wanneer |T2| op een lijn "
+"zou worden uitgezet."
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"

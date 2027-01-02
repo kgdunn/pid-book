@@ -21,10 +21,9 @@ msgid ""
 msgstr ""
 "We hebben eerder gezien hoe :index:`bijdragegrafieken <contribution plots>` worden gemaakt voor "
 "een :ref:`scorewaarde <LVM_interpreting_scores>` en voor de :ref:`SPE <LVM-interpreting-SPE-"
-"residuals>` (Engels *squared prediction error*, gekwadrateerde voorspellingsfout). Deze paragraaf "
-"herhaalt beide en voegt de bijdrage aan |T2| toe. We splitsen de waarde, zoals de SPE, op in de "
-"afzonderlijke termen, één per variabele. Daarna zetten we deze |K| bijdragewaarden uit in een "
-"staafdiagram."
+"residuals>`. Deze paragraaf herhaalt beide en voegt de bijdrage aan |T2| toe. We splitsen de "
+"waarde, zoals de SPE, op in de afzonderlijke termen, één per variabele. Daarna zetten we deze |K| "
+"bijdragewaarden uit in een staafdiagram."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

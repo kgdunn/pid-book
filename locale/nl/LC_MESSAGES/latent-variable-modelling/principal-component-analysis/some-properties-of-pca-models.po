@@ -142,8 +142,7 @@ msgstr ""
 "bekijken, punten die in de oorspronkelijke :math:`K` variabelen dicht bij elkaar liggen ook dicht "
 "bij elkaar liggen in de scores, :math:`\\mathbf{T}`, die nu tot :math:`A` variabelen zijn "
 "teruggebracht. Het omgekeerde geldt niet: punten die in de scores dicht bij elkaar liggen, kunnen "
-"verschillen in hun afstand tot het vlak, en die afstand wordt gemeten door de SPE (Engels *squared"
-" prediction error*, gekwadrateerde voorspellingsfout)."
+"verschillen in hun afstand tot het vlak, en die afstand wordt gemeten door de SPE."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

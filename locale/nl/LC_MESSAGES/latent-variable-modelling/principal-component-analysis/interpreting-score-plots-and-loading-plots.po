@@ -431,8 +431,8 @@ msgid ""
 msgstr ""
 "Bij gecentreerde en geschaalde gegevens kunt u dit niet uit een lading aflezen. Elke variabele "
 "heeft dan een variantie van 1,0, en een variabele met een kleine coëfficiënt in de eerste lading "
-"is een variabele die de eerste component slecht verklaart (de :ref:`R2-waarde <LVM_PCA_R2_values>`"
-" ervan is laag), en niet een variabele die weinig varieert."
+"is een variabele die door de eerste component slecht wordt verklaard (de :ref:`R2-waarde "
+"<LVM_PCA_R2_values>` ervan is laag), en niet een variabele die weinig varieert."
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""
