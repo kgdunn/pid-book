@@ -18,7 +18,10 @@ own language. Nothing here runs in the reader's browser, and no reader is redire
 
 from __future__ import annotations
 
+import csv
 import html
+import json
+import re
 from pathlib import Path
 from typing import NamedTuple
 
@@ -108,6 +111,107 @@ def translated_pages(root: Path) -> list[str]:
         edition.folder + page
         for language, edition in EDITIONS.items()
         for page in pages_of(root, language)
+    )
+
+
+#: The column of ``locale/interface.csv`` and ``locale/terms.csv`` that holds each language.
+COLUMNS = {
+    "es": "Spanish",
+    "fr": "French",
+    "de": "German",
+    "pt_BR": "Portuguese (Brazil)",
+    "it": "Italian",
+    "nl": "Dutch",
+    "zh_CN": "Chinese (Simplified)",
+    "ja": "Japanese",
+    "ko": "Korean",
+}
+#: How a language separates thousands, where that is not with a comma.
+THOUSANDS = {
+    **dict.fromkeys(("es", "fr"), "\u00a0"),
+    **dict.fromkeys(("de", "pt_BR", "it", "nl"), "."),
+}
+#: What splits a page: where the article starts and ends, and what is not text.
+APART = re.compile(
+    r"(?s)(<article\b[^>]*>|</article>|<pre\b.*?</pre>|<script\b.*?</script>|<style\b.*?</style>)"
+)
+#: Where a page holds a text of the interface: between two tags, or in one of these attributes.
+TEXT = re.compile(r"(?<=>)([^<>]*\S[^<>]*)(?=<)")
+ATTRIBUTE = re.compile(
+    r'(?<=\s)((?:title|alt|placeholder|data-placeholder|aria-label)=")([^"]+)(?=")'
+)
+
+
+class Interface:
+    """The words around the text, in one language: the header, the sidebar, the buttons.
+
+    They come from the theme, from our templates and from our scripts, so no catalogue of a page
+    holds them. ``locale/interface.csv`` pairs each with its translations; ``{0}`` stands for what
+    changes, such as a number. Its first column says where a text is: ``page`` around the article,
+    ``text`` also inside it, ``script`` when a script writes it, ``part`` for a piece of the
+    tooltip with the reading time, and ``style`` for the tooltip of the copy button.
+    """
+
+    def __init__(self, root: Path, language: str) -> None:
+        with Path(root, "locale", "interface.csv").open(encoding="utf-8", newline="") as file:
+            rows = [(r["Where"], r["English"], r[COLUMNS[language]]) for r in csv.DictReader(file)]
+
+        def having(place: str) -> list[tuple[str, str]]:
+            return [(english, to) for where, english, to in rows if place in where.split()]
+
+        self.inside = [(pattern(english), to) for english, to in having("text")]
+        self.around = [(pattern(english), to) for english, to in having("page")] + self.inside
+        self.parts = [(pattern(english), to) for english, to in having("part")]
+        self.script, self.style = dict(having("script")), dict(having("style"))
+        self.thousands = THOUSANDS.get(language, ",")
+
+    def translate(self, text: str, table: list[tuple[re.Pattern, str]]) -> str:
+        """One text of a page, as HTML writes it; unchanged when it is not one of the interface."""
+        inner = html.unescape(text.strip())
+        for english, to in table:
+            if found := english.fullmatch(inner):
+                return text.replace(text.strip(), html.escape(self.fill(to, found)))
+        if self.parts[0][0].match(inner):
+            for english, to in self.parts:
+                inner = english.sub(lambda found, to=to: self.fill(to, found), inner)
+            return html.escape(inner)
+        return text
+
+    def fill(self, to: str, found: re.Match) -> str:
+        """A translation with what the English text had in its places; 7,321 as the language writes it."""
+        return to.format(*(re.sub(r"(?<=\d),(?=\d{3})", self.thousands, g) for g in found.groups()))
+
+    def apply(self, page: str) -> str:
+        """A built page with its interface translated, and the texts its scripts need."""
+        pieces, table = APART.split(page), self.around
+        for i, piece in enumerate(pieces):
+            if piece.startswith(("<article", "</article")):
+                table = self.inside if piece[1] == "a" else self.around
+                continue
+            if i % 2 == 0:
+                piece = TEXT.sub(lambda found, t=table: self.translate(found[1], t), piece)
+            if i % 2 == 0 or "document.write(" in piece:  # the theme writes two buttons by script
+                pieces[i] = ATTRIBUTE.sub(
+                    lambda found, t=table: found[1] + self.translate(found[2], t), piece
+                )
+        return "".join(pieces).replace("</head>", self.head() + "</head>", 1)
+
+    def head(self) -> str:
+        """What a page needs in its head: the texts of the scripts, and of the copy button."""
+        texts = json.dumps(self.script, ensure_ascii=False).replace("</", "<\\/")
+        copy, copied = self.style["Copy"], self.style["Copied!"]
+        return (
+            f"<script>window.PID_TEXT={texts}</script>\n"
+            f'<style>.copybtn::after{{content:"{copy}"!important}}'
+            f'.copybtn.success::after{{content:"{copied}"!important}}</style>\n'
+        )
+
+
+def pattern(english: str) -> re.Pattern:
+    """Match a text of the interface: any white space for a space, anything for ``{0}``."""
+    words = re.split(r"(\{\d\}|\s+)", english)
+    return re.compile(
+        "".join("(.+?)" if w[:1] == "{" else r"\s+" if w.isspace() else re.escape(w) for w in words)
     )
 
 

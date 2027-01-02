@@ -33,8 +33,13 @@
   var KEY = "pid:code-blocks:v1";
   var EXPANDED = "expanded";
   var COLLAPSED = "collapsed";
-  var OPEN_LABEL = "Show all code";
-  var CLOSE_LABEL = "Hide all code";
+
+  // In an edition in another language the page brings its texts (locale/interface.csv).
+  function t(text, value) {
+    return ((window.PID_TEXT && window.PID_TEXT[text]) || text).replace("{0}", value);
+  }
+  var OPEN_LABEL = t("Show all code");
+  var CLOSE_LABEL = t("Hide all code");
 
   // Stands in for storage when storage is unavailable, so the switch still
   // works for the current page even though the choice is not kept.
@@ -150,7 +155,7 @@
     var value = badge.querySelector(".pid-reading-time__value");
     var minutes = badge.getAttribute(isAllOpen ? "data-minutes-with-code" : "data-minutes");
     if (value && minutes) {
-      value.textContent = minutes + " min";
+      value.textContent = t("{0} min", minutes);
     }
   }
 
@@ -184,7 +189,7 @@
         // which is what SC 4.1.3 asks to be announced. The count is the part
         // the button's own label does not carry.
         status.textContent =
-          "All " + items.length + (open ? " code blocks shown." : " code blocks hidden.");
+          t(open ? "All {0} code blocks shown." : "All {0} code blocks hidden.", items.length);
       }
     });
 
