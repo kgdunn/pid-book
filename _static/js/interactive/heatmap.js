@@ -21,10 +21,10 @@ export function correlation(i, j) {
 const outcome = NAMES.indexOf("VapourPressure"), every = NAMES.map((_, i) => i);
 /** The four orders of the text, each with its name and with what it puts side by side. */
 export const ORDERS = [
-  ["As in the file", every, "The variables stand as the data set has them."],
-  ["Clusters, by 1 − r", CLUSTERS.signed, "Variables that move together stand side by side."],
-  ["Clusters, by 1 − |r|", CLUSTERS.absolute, "Variables that move together, or opposite to each other, stand side by side."],
-  ["By r with VapourPressure", [...every].sort((i, j) => correlation(outcome, j) - correlation(outcome, i)), "From the largest correlation with VapourPressure to the smallest."],
+  ["Reset", every, "The variables stand as the data set has them."],
+  ["By 1 − r", CLUSTERS.signed, "Variables that move together stand side by side."],
+  ["By 1 − |r|", CLUSTERS.absolute, "Variables that move together, or opposite to each other, stand side by side."],
+  ["Correlated with vapor pressure", [...every].sort((i, j) => correlation(outcome, j) - correlation(outcome, i)), "From the largest correlation with VapourPressure to the smallest."],
 ];
 /** The values of a variable in 256 steps, one for each day. */
 export const values = (i) => { const all = atob(STEPS), days = all.length / N; return Array.from({ length: days }, (_, k) => all.charCodeAt(i * days + k)); };
