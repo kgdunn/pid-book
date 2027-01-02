@@ -102,8 +102,8 @@ msgstr ""
 #: univariate-review/paired-tests.rst
 msgid ""
 "Assume these values, :math:`w_i`, are independent, because they are taken on independent objects "
-"(people, base packages, sheets of paper, *etc*)"
-msgstr "假设这些值 :math:`w_i` 是独立的，因为它们取自独立的对象（人、基础混合物、板材等）"
+"(people, base mixtures, sheets of paper, *etc*)"
+msgstr "假设这些值 :math:`w_i` 是独立的，因为它们取自相互独立的对象（人、基础混合物、纸张等）"
 
 #: univariate-review/paired-tests.rst
 msgid ""

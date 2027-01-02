@@ -128,6 +128,22 @@ msgstr ""
 
 #: univariate-review/confidence-intervals.rst
 msgid ""
+"Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
+" with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
+"at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
+"them miss the true mean: 190, 49 and 7 of 1000."
+msgstr ""
+"三个小图，每个小图显示平均值的 40 个置信区间，画成上下依次排列的水平线，并在真实平均值 21 处画有一条垂直虚线。这些区间来自相同的 40 个样本，置信水平分别为 80%、95% 和 "
+"99%。置信水平越高，区间越宽，没有包含真实平均值的区间就越少：1000 个区间中分别有 190 个、49 个和 7 个。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The same 40 samples of nine values at three levels of confidence. The samples are simulated, so "
+"the true mean is known: it is 21. The top interval is that of the nine viscosity measurements."
+msgstr "相同的 40 个样本（每个样本有九个值）在三种置信水平下的置信区间。这些样本是模拟得到的，因此真实平均值是已知的：它等于 21。最上面的区间是由九个黏度测量值得到的区间。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
 "What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
 " 90%, 95%, 99%."
 msgstr "如果置信水平改变，会发生什么？计算 90%、95% 和 99% 的黏度置信区间。"

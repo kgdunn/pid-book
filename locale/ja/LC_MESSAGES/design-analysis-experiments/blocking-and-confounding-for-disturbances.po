@@ -167,14 +167,15 @@ msgstr ""
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
 msgid ""
-"But the small loss due to this confusion of effects, is the gain that we can still estimate the "
-"main effects and two-factor interactions without bias, provided the effect of the disturbance is "
+"In return for the small loss due to this confusion of effects, we can still estimate the main "
+"effects and two-factor interactions without bias, provided the effect of the disturbance is "
 "constant. Let's see how we get this result by denoting :math:`\\widetilde{y}_i` as a :math:`y` "
 "response from the first batch of materials and let :math:`\\mathring{y}_i` denote a response from "
 "the second batch."
 msgstr ""
-"しかし、このように効果が混同されることで失うものは小さく、その代わりに、外乱の影響が一定であれば、主効果と二因子交互作用を偏りなく推定できます。この結果がどのように得られるかを見てみましょう。最初のバッチの原料による応答"
-" :math:`y` を :math:`\\widetilde{y}_i`\\ 、二番目のバッチによる応答を :math:`\\mathring{y}_i` と表します。"
+"このように効果が混同されることでわずかな損失はありますが、その代わりに、外乱の影響が一定であれば、主効果と二因子交互作用は偏りなく推定できます。最初のバッチの原料から得た応答 :math:`y` "
+"を :math:`\\widetilde{y}_i` と表し、二番目のバッチから得た応答を :math:`\\mathring{y}_i` "
+"と表して、この結果がどのように得られるかを見てみましょう。"
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
 msgid ""

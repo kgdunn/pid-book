@@ -256,3 +256,28 @@ msgstr ""
 "同样 1000 个随机值的两个直方图，这些值大约在 -3.5 与 3.5 之间，集中在 0 附近。左图标题为 Frequency histogram "
 "(counts)（频数直方图，计数），纵轴是每一组中的计数：最高的条形约为 190。右图标题为 Density histogram (area = 1)（密度直方图，面积 = "
 "1），形状相同，纵轴是密度：最高的条形约为 0.38。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The width of the bins is a choice, and it decides what a histogram can show. The height of a bar "
+"in a density histogram is its count, divided by :math:`N` and by the width of the bin. So the area"
+" of all the bars is 1, whatever the width."
+msgstr "组宽是一种选择，它决定了直方图能够显示什么。在密度直方图中，条形的高度等于该组的计数除以 :math:`N`\\ ，再除以组宽。因此，无论组宽是多少，所有条形的面积之和都是 1。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Six density histograms of the mass of packages, in grams: line A in the top row and line B in the "
+"bottom row, with bins of 80, 20 and 4 g from left to right. With bins of 80 g both lines show one "
+"broad hump around 1100 g. With bins of 20 g line A has one peak near 1100 g, and line B has two "
+"peaks, near 1060 and 1140 g. With bins of 4 g the bars of both lines go up and down from one bin "
+"to the next."
+msgstr ""
+"盒子质量（以克为单位）的六个密度直方图：上排为包装线 A，下排为包装线 B，组宽从左到右依次为 80、20 和 4 g。组宽为 80 g 时，两条包装线都只在 1100 g "
+"附近显示一个宽峰。组宽为 20 g 时，包装线 A 在 1100 g 附近有一个峰，而包装线 B 有两个峰，分别在 1060 g 和 1140 g 附近。组宽为 4 g "
+"时，两条包装线的条形从一组到下一组都忽高忽低。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Two packaging lines with nearly the same average and standard deviation, in bins of three widths. "
+"One of the lines uses two filling machines."
+msgstr "平均值和标准差几乎相同的两条包装线，用三种组宽显示。其中一条包装线使用两台充填机。"

@@ -260,3 +260,30 @@ msgstr ""
 "同じ 1000 個のランダムな値から描いた二つのヒストグラム。値は約 -3.5 から 3.5 の間にあり、0 の周りに集まっている。左の図の題は Frequency histogram "
 "(counts)（度数のヒストグラム）で、縦軸はそれぞれの階級の度数、最も高い棒は約 190 である。右の図の題は Density histogram (area = "
 "1)（密度のヒストグラム、面積 = 1）で、形は同じだが縦軸は密度、最も高い棒は約 0.38 である。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The width of the bins is a choice, and it decides what a histogram can show. The height of a bar "
+"in a density histogram is its count, divided by :math:`N` and by the width of the bin. So the area"
+" of all the bars is 1, whatever the width."
+msgstr ""
+"階級の幅は自分で選ぶものであり、ヒストグラムから何が分かるかは、この幅によって決まります。密度のヒストグラムの棒の高さは、その階級の度数を :math:`N` "
+"で割り、さらに階級の幅で割った値です。したがって、幅がいくらであっても、すべての棒の面積の合計は 1 になります。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Six density histograms of the mass of packages, in grams: line A in the top row and line B in the "
+"bottom row, with bins of 80, 20 and 4 g from left to right. With bins of 80 g both lines show one "
+"broad hump around 1100 g. With bins of 20 g line A has one peak near 1100 g, and line B has two "
+"peaks, near 1060 and 1140 g. With bins of 4 g the bars of both lines go up and down from one bin "
+"to the next."
+msgstr ""
+"箱の質量（グラム）の六つの密度のヒストグラム。上段はライン A、下段はライン B で、階級の幅は左から順に 80 g、20 g、4 g。幅が 80 g の階級では、どちらのラインにも 1100 g"
+" の周りに幅の広い山が一つ見える。幅が 20 g の階級では、ライン A の山は 1100 g の近くに一つ、ライン B の山は 1060 g の近くと 1140 g の近くに二つある。幅が 4 "
+"g の階級では、どちらのラインの棒も、隣の階級に移るたびに高くなったり低くなったりする。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Two packaging lines with nearly the same average and standard deviation, in bins of three widths. "
+"One of the lines uses two filling machines."
+msgstr "平均と標準偏差がほぼ同じ二つの包装ラインを、三通りの幅の階級で示したヒストグラム。一方のラインでは、充填機を二台使っています。"

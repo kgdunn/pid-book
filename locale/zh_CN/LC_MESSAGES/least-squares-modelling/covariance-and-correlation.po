@@ -503,6 +503,21 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Four heat maps of the same correlations between 27 variables. In the order of the file the dark "
+"cells lie scattered. In clusters by 1 - r, and by 1 - |r|, they form blocks along the diagonal, "
+"and by 1 - |r| the largest block also holds the variables with strong negative correlations. By r "
+"with VapourPressure the map has dark red corners at the top left and the bottom right, and dark "
+"blue ones in the other two corners."
+msgstr ""
+"27 个变量之间同一组相关系数的四幅热图。按文件中的顺序排列时，深色单元格分散在各处。按 1 - r 聚类和按 1 - |r| 聚类时，深色单元格形成沿对角线分布的块，而且按 1 - |r| "
+"聚类时，最大的块还包含负相关很强的变量。按与 VapourPressure 的相关系数 r 排序时，热图的左上角和右下角为深红色，另外两个角为深蓝色。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations of the distillation column in four orders."
+msgstr "精馏塔的同样 351 个相关系数，按四种顺序排列。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "The flotation cell heat map was left in the order the variables appear in the file. With five "
 "variables there is little for a reordering to reveal, and the labels are easier to find when they "
 "stay where the data set puts them."

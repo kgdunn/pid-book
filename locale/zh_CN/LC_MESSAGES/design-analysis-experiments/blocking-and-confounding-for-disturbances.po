@@ -164,13 +164,13 @@ msgstr ""
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
 msgid ""
-"But the small loss due to this confusion of effects, is the gain that we can still estimate the "
-"main effects and two-factor interactions without bias, provided the effect of the disturbance is "
+"In return for the small loss due to this confusion of effects, we can still estimate the main "
+"effects and two-factor interactions without bias, provided the effect of the disturbance is "
 "constant. Let's see how we get this result by denoting :math:`\\widetilde{y}_i` as a :math:`y` "
 "response from the first batch of materials and let :math:`\\mathring{y}_i` denote a response from "
 "the second batch."
 msgstr ""
-"不过，效应混淆带来的这点小损失换来的是：只要干扰的影响是恒定的，我们仍然可以无偏地估计主效应和二因子交互作用。让我们看看这个结果是如何得到的：用 :math:`\\widetilde{y}_i` "
+"这种效应混淆会带来少量损失，但作为回报，只要干扰的影响是恒定的，我们仍然可以无偏地估计主效应和二因子交互作用。下面来看这一结果是如何得到的：用 :math:`\\widetilde{y}_i` "
 "表示使用第一批原料得到的响应 :math:`y`\\ ，用 :math:`\\mathring{y}_i` 表示使用第二批原料得到的响应。"
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst

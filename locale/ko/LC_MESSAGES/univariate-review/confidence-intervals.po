@@ -132,6 +132,25 @@ msgstr ""
 
 #: univariate-review/confidence-intervals.rst
 msgid ""
+"Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
+" with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
+"at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
+"them miss the true mean: 190, 49 and 7 of 1000."
+msgstr ""
+"평균의 신뢰구간 40개를 위에서 아래로 차례로 놓인 수평선으로 그린 세 개의 패널. 참 평균인 21에는 수직 파선이 있습니다. 세 패널의 구간은 같은 표본 40개에서 얻은 "
+"것이며, 신뢰수준은 각각 80%, 95%, 99%입니다. 신뢰수준이 높을수록 구간이 넓어지고 참 평균을 벗어나는 구간이 적어집니다. 벗어나는 구간은 1000개 가운데 각각 "
+"190개, 49개, 7개입니다."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The same 40 samples of nine values at three levels of confidence. The samples are simulated, so "
+"the true mean is known: it is 21. The top interval is that of the nine viscosity measurements."
+msgstr ""
+"값이 9개씩인 같은 표본 40개를 세 가지 신뢰수준에서 나타낸 것입니다. 표본은 시뮬레이션으로 만든 것이므로 참 평균을 알고 있으며, 그 값은 21입니다. 맨 위의 구간은 점도"
+" 측정값 9개에서 얻은 구간입니다."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
 "What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
 " 90%, 95%, 99%."
 msgstr "신뢰수준이 바뀌면 어떻게 됩니까? 90%, 95%, 99%에 대해 점도의 신뢰구간을 계산하십시오."

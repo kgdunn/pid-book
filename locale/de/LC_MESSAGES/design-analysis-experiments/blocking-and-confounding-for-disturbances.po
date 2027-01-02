@@ -199,16 +199,16 @@ msgstr ""
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
 msgid ""
-"But the small loss due to this confusion of effects, is the gain that we can still estimate the "
-"main effects and two-factor interactions without bias, provided the effect of the disturbance is "
+"In return for the small loss due to this confusion of effects, we can still estimate the main "
+"effects and two-factor interactions without bias, provided the effect of the disturbance is "
 "constant. Let's see how we get this result by denoting :math:`\\widetilde{y}_i` as a :math:`y` "
 "response from the first batch of materials and let :math:`\\mathring{y}_i` denote a response from "
 "the second batch."
 msgstr ""
-"Diesem kleinen Verlust durch die Verwechslung von Effekten steht der Gewinn gegenüber, dass wir "
-"die Haupteffekte und die Zwei-Faktor-Wechselwirkungen weiterhin unverzerrt schätzen können, sofern"
-" der Effekt der Störgröße konstant ist. Sehen wir uns an, wie dieses Ergebnis zustande kommt. Dazu"
-" bezeichnen wir mit :math:`\\widetilde{y}_i` einen Wert der Zielgröße :math:`y` aus der ersten "
+"Dem kleinen Verlust durch diese Vermengung von Effekten steht ein Vorteil gegenüber: Wir können "
+"die Haupteffekte und die Zwei-Faktor-Wechselwirkungen weiterhin ohne Verzerrung schätzen, sofern "
+"der Effekt der Störgröße konstant ist. Sehen wir uns an, wie dieses Ergebnis zustande kommt. Dazu "
+"bezeichnen wir mit :math:`\\widetilde{y}_i` einen Wert der Zielgröße :math:`y` aus der ersten "
 "Materialcharge und mit :math:`\\mathring{y}_i` einen Wert aus der zweiten Charge."
 
 #: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst

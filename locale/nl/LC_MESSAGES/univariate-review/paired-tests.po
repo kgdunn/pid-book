@@ -132,7 +132,7 @@ msgstr ""
 #: univariate-review/paired-tests.rst
 msgid ""
 "Assume these values, :math:`w_i`, are independent, because they are taken on independent objects "
-"(people, base packages, sheets of paper, *etc*)"
+"(people, base mixtures, sheets of paper, *etc*)"
 msgstr ""
 "Neem aan dat deze waarden, :math:`w_i`, onafhankelijk zijn, omdat ze aan onafhankelijke objecten "
 "zijn gemeten (personen, basismengsels, vellen papier, *enz.*)"

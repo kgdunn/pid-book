@@ -148,6 +148,27 @@ msgstr ""
 
 #: univariate-review/confidence-intervals.rst
 msgid ""
+"Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
+" with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
+"at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
+"them miss the true mean: 190, 49 and 7 of 1000."
+msgstr ""
+"Três painéis com 40 intervalos de confiança para uma média, desenhados como linhas horizontais, "
+"uma abaixo da outra, com uma linha vertical tracejada na verdadeira média, 21. Os intervalos vêm "
+"das mesmas 40 amostras, com níveis de confiança de 80%, 95% e 99%. Quanto maior o nível, mais "
+"largos são os intervalos e menos deles deixam de conter a verdadeira média: 190, 49 e 7 de 1000."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The same 40 samples of nine values at three levels of confidence. The samples are simulated, so "
+"the true mean is known: it is 21. The top interval is that of the nine viscosity measurements."
+msgstr ""
+"As mesmas 40 amostras de nove valores em três níveis de confiança. As amostras são simuladas, "
+"portanto a verdadeira média é conhecida: é 21. O intervalo do topo é o das nove medições de "
+"viscosidade."
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
 "What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
 " 90%, 95%, 99%."
 msgstr ""

@@ -1335,12 +1335,12 @@ msgstr "用模型估计最陡上升路径（如果是使 :math:`y` 最小化，�
 msgid ""
 "The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a "
 "certain amount, :math:`\\Delta x_A`. Then move the other factors: :math:`\\Delta x_i = "
-"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`\\Delta x_C` is moved by "
-":math:`\\frac{b_C}{b_A} \\Delta x_A`."
+"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`x_C` is moved by :math:`\\frac{b_C}{b_A} "
+"\\Delta x_A`."
 msgstr ""
-"沿最陡上升路径向上攀登。先把任意一个因子，例如 :math:`x_A`\\ ，移动一定的量 :math:`\\Delta x_A`\\ 。然后移动其他因子：\\ :math:`\\Delta "
-"x_i = \\frac{b_i}{b_A} \\Delta x_A`\\ 。例如，\\ :math:`\\Delta x_C` 的移动量为 :math:`\\frac{b_C}{b_A} "
-"\\Delta x_A`\\ 。"
+"沿最陡上升路径攀登。先把任意一个因子，例如 :math:`x_A`\\ ，移动一定的量 :math:`\\Delta x_A`\\ 。然后移动其他因子：\\ :math:`\\Delta x_i "
+"= \\frac{b_i}{b_A} \\Delta x_A`\\ 。例如，\\ :math:`x_C` 的移动量为 :math:`\\frac{b_C}{b_A} \\Delta x_A`\\ "
+"。"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
