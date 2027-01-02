@@ -1,0 +1,148 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: stats.rst
+msgid "Readership statistics"
+msgstr "閲覧の統計"
+
+#: stats.rst
+msgid ""
+"This page shows aggregated, anonymous readership for the HTML edition of the book. The numbers "
+"come from the server access logs, so they include readers who block JavaScript trackers, and are "
+"bucketed into daily unique-IP counts per page. The IPs are discarded after aggregation; only the "
+"daily counts survive. The same dataset feeds the small sparkline you see in the sidebar of every "
+"page."
+msgstr ""
+"このページでは、この本の HTML 版の閲覧状況を、集計した匿名のデータで示します。数値はサーバーのアクセスログから得たもので、JavaScript "
+"のトラッカーをブロックしている読者も含まれます。ページごとに、一日当たりの重複のない IP の数として集計しています。集計した後、IP "
+"は破棄され、残るのは一日ごとの数だけです。各ページのサイドバーにある小さなスパークラインも、同じデータセットを使っています。"
+
+#: stats.rst
+msgid "See :ref:`privacy` for what is and isn't collected."
+msgstr "収集するデータと収集しないデータについては、\\ :ref:`privacy` を参照してください。"
+
+#: stats.rst
+msgid ""
+"Only the pages of the current edition of the book are counted. The data also records addresses "
+"that are not pages, such as a mistyped link, and pages that have since been removed. Those are "
+"left out of every figure on this page."
+msgstr ""
+"集計の対象は、この本の現在の版のページだけです。データには、入力を間違えたリンクのような、ページではないアドレスや、その後削除されたページも記録されています。これらは、このページのどの数値にも含まれていません。"
+
+#: stats.rst
+msgid ""
+"All the figures count **complete days only**. The nightly aggregator runs in the small hours, so "
+"the current day is still being logged when it runs; publishing it would put a partial count at the"
+" right-hand edge of every chart. The most recent day shown is therefore yesterday."
+msgstr ""
+"どの数値も、\\ **完了した日だけ**\\ "
+"を数えています。夜間の集計プログラムは未明に動くので、その時点では当日の記録がまだ続いています。当日の分を公開すると、どの図でも、右端に途中までの数が表示されてしまいます。そのため、表示される最も新しい日は昨日です。"
+
+#: stats.rst
+msgid "Daily reads, and the window of days to look at"
+msgstr "毎日の閲覧数と、表示する日の期間"
+
+#: stats.rst
+msgid ""
+"Total reads per day across the whole book, for the last 180 days. Each daily bucket de-duplicates "
+"by IP, so two visits from the same reader on the same day count once."
+msgstr "直近 180 日間の、本全体の一日ごとの閲覧数の合計。一日ごとの数では IP の重複を除いているので、同じ読者が同じ日に二回訪れても、一回と数えます。"
+
+#: stats.rst
+msgid ""
+"Drag the two handles on the horizontal axis, or use the buttons, to select a window of days. The "
+"window is shaded in the chart, and the summary and the three tables below the chart describe that "
+"window."
+msgstr "横軸にある二つのつまみを動かすか、ボタンを使って、期間を選んでください。選んだ期間は図の中で色が付き、図の下の概要と三つの表は、その期間についてのものになります。"
+
+#: stats.rst
+msgid "Summary of the window"
+msgstr "期間の概要"
+
+#: stats.rst
+msgid "Pages that changed most in the window"
+msgstr "期間中に最も変化したページ"
+
+#: stats.rst
+msgid ""
+"When the reads in the window are higher or lower than on the other days, this table shows which "
+"pages account for the difference."
+msgstr "期間中の閲覧数がほかの日より多い、または少ないとき、この表から、どのページがその差をもたらしたかが分かります。"
+
+#: stats.rst
+msgid ""
+"For each page, the reads in the window are compared with the reads that the page would have had "
+"there at the daily rate it had on the other days of the 180. The *change* is the difference "
+"between the two, in reads and as a percentage. The changes of all the pages add up to the change "
+"for the whole book, so the table lists the 10 pages that contribute most to it, in either "
+"direction."
+msgstr ""
+"それぞれのページについて、期間中の閲覧数を、180 日間のうちほかの日の一日当たりの閲覧数がそのまま続いた場合に、期間中に見込まれる閲覧数と比較します。\\ **変化**\\ "
+"はこの二つの差で、閲覧数とパーセントで示します。すべてのページの変化を足すと、本全体の変化になります。したがって、この表には、増えたか減ったかにかかわらず、本全体の変化への寄与が最も大きい 10 "
+"ページが並びます。"
+
+#: stats.rst
+msgid ""
+"A rise that is spread over the whole book gives every page about the same percentage. A page whose"
+" percentage is far from that of the other pages has a cause of its own, such as a new link to it "
+"from another site."
+msgstr ""
+"閲覧数の増加が本全体に広がっている場合、どのページのパーセントもほぼ同じになります。パーセントがほかのページと大きく異なるページには、別のサイトからの新しいリンクのような、そのページ固有の原因があります。"
+
+#: stats.rst
+msgid "Most-read pages in the window"
+msgstr "期間中に最も多く読まれたページ"
+
+#: stats.rst
+msgid ""
+"The 20 pages with the most reads in the window. Page names are the Sphinx page identifiers (e.g. "
+"``data-visualization/box-plots``); click through to read them. The small chart in each row is that"
+" page's daily reads over the 180 days, with the window shaded."
+msgstr ""
+"期間中の閲覧数が最も多い 20 ページ。ページの名前は Sphinx のページ識別子です（例：\\ ``data-visualization/box-plots``\\ "
+"）。クリックすると、そのページを読めます。各行の小さな図は、そのページの 180 日間の毎日の閲覧数で、選んだ期間に色が付いています。"
+
+#: stats.rst
+msgid "Least-read pages in the window"
+msgstr "期間中に最も読まれなかったページ"
+
+#: stats.rst
+msgid ""
+"The 10 pages with the *fewest* reads in the window, lowest first. Pages with the same number of "
+"reads in the window are ordered by their reads over the 180 days. Useful for spotting sections "
+"that may need clearer links, better discoverability, or a refresh."
+msgstr ""
+"期間中の閲覧数が\\ **最も少ない** 10 ページを、少ない順に示します。期間中の閲覧数が同じページは、180 "
+"日間の閲覧数の順に並べます。より分かりやすいリンクが必要な節、もっと見つけやすくする必要のある節、内容の更新が必要な節を見つけるのに役立ちます。"
+
+#: stats.rst
+msgid ""
+"Pages with **zero** hits in the 180 days do not appear in ``sparklines.json`` and therefore never "
+"reach this table. So this is \"least-read pages that got at least one reader\", not \"unread "
+"pages\". To find truly unread pages, diff the Sphinx page list against the JSON keys (see "
+"``docs/telemetry/operations.md``)."
+msgstr ""
+"180 日間の閲覧数が\\ **ゼロ**\\ のページは ``sparklines.json`` "
+"に現れないので、この表に入ることはありません。したがって、これは「まったく読まれていないページ」ではなく、「少なくとも一人の読者がいたページのうち、最も読まれなかったページ」です。本当に読まれていないページを見つけるには、Sphinx"
+" のページの一覧と JSON のキーとの差分を調べてください（\\ ``docs/telemetry/operations.md`` を参照）。"
+
+#: stats.rst
+msgid "Raw data"
+msgstr "生データ"
+
+#: stats.rst
+msgid ""
+"Every number on this page comes from a single public JSON file: "
+"`learnche.org/_stats/sparklines.json <https://learnche.org/_stats/sparklines.json>`_. The wider "
+"GoAccess dashboard (`learnche.org/_stats/ <https://learnche.org/_stats/>`_) shows the same "
+"pageviews plus referrers, devices, and country breakdowns."
+msgstr ""
+"このページの数値は、すべて一つの公開された JSON ファイル `learnche.org/_stats/sparklines.json "
+"<https://learnche.org/_stats/sparklines.json>`__ から得たものです。より広い範囲を扱う GoAccess のダッシュボード（\\ "
+"`learnche.org/_stats/ <https://learnche.org/_stats/>`__\\ ）には、同じ閲覧数に加えて、参照元、デバイス、国ごとの内訳が表示されます。"

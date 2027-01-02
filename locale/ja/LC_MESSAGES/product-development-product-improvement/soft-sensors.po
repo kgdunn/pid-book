@@ -1,0 +1,533 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Soft sensors and inferential sensors"
+msgstr "ソフトセンサーと推論センサー"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A soft sensor (also called an inferential sensor) infers a hard-to-measure quality variable from "
+"cheap, real-time process measurements that are already on the data historian. PLS has been used "
+"for this purpose since at least `Mejdell and Skogestad (1991) "
+"<https://doi.org/10.1021/ie00060a007>`_, who estimated distillation compositions from "
+"temperatures. `Kresta, Marlin and MacGregor (1994) "
+"<https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`_ "
+"describe how to build such models. The next subsection outlines what these sensors are and how "
+"they are built; the rest of this section is a worked example: predicting the Kappa number on a "
+"continuous Kamyr pulp digester, where the Kappa number is reported less often, and with more "
+"delay, than the process tags around it."
+msgstr ""
+"ソフトセンサー（推論センサー、\\ *inferential sensor* "
+"とも呼ばれます）は、ヒストリアン（プロセスデータのデータベース）にすでに記録されている、安価でリアルタイムのプロセス測定値から、測定しにくい品質変数を推定します。この目的での PLS "
+"の使用は、少なくとも `Mejdell and Skogestad (1991) <https://doi.org/10.1021/ie00060a007>`__ "
+"にさかのぼります。この論文では、温度から蒸留の組成を推定しました。このようなモデルの構築方法は、\\ `Kresta, Marlin and MacGregor (1994) "
+"<https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`__ "
+"が説明しています。次の小節では、このセンサーがどのようなもので、どのように構築するのかを概説します。この節の残りの部分では、Kamyr 式連続蒸解釜でのパルプのカッパー価（\\ *Kappa "
+"number*\\ ）の予測を、例として詳しく扱います。カッパー価は、その周りのプロセス変数に比べて、報告の頻度が低く、遅れも大きい値です。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "What a soft sensor is"
+msgstr "ソフトセンサーとは何か"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The intention of an inferential sensor is to infer a hard-to-measure property, usually a lab "
+"measurement or an expensive measurement, using a combination of process data and software-"
+"implemented algorithms. These sensors also go by the names of software sensors or just soft "
+"sensors."
+msgstr ""
+"推論センサーの目的は、プロセスデータと、ソフトウェアで実装したアルゴリズムとを組み合わせて、測定しにくい性質を推定することです。その性質は、普通は実験室での測定値や、費用のかかる測定値です。このようなセンサーは、ソフトウェアセンサー、または単にソフトセンサーとも呼ばれます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Consider a distillation column where various automatic measurements are used to predict the vapour"
+" pressure. The actual vapour pressure is a lab measurement, usually taken 3 or 4 times per week, "
+"and the result is reported several hours after the sample is drawn. The soft sensor can predict "
+"the lab value from the real-time process measurements with sufficient accuracy. This is a common "
+"soft sensor on distillation columns. The lab values are used to build (train) the software sensor "
+"and to update it periodically."
+msgstr ""
+"さまざまな自動測定値を使って蒸気圧を予測する蒸留塔を考えます。実際の蒸気圧は実験室での測定値で、普通は週に 3 回か 4 "
+"回測定され、結果はサンプルを採取してから数時間後に報告されます。ソフトセンサーは、リアルタイムのプロセス測定値から、この実験室の値を十分な正確さで予測できます。これは蒸留塔でよく使われるソフトセンサーです。実験室の値は、ソフトセンサーを構築（訓練）し、定期的に更新するために使います。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Other interesting examples use camera images to predict hard-to-measure values. In the paper by "
+"`Honglu Yu, John MacGregor, Gabe Haarsma and Wilfred Bourg "
+"<https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`_ (*Ind. Eng. Chem. Res.*, **42**, 3036–3044, 2003), the authors "
+"describe how machine vision is used to predict, in real-time, the seasoning of various snack-food "
+"products. This sensor uses the colour information of the snacks to infer the amount of seasoning "
+"dispensed onto them. The dispenser is controlled via a feedback loop to ensure the seasoning is at"
+" target."
+msgstr ""
+"カメラの画像を使って測定しにくい値を予測するという、興味深い例もあります。\\ `Honglu Yu, John MacGregor, Gabe Haarsma and Wilfred Bourg"
+" <https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`__ の論文（\\ *Ind. Eng. Chem. Res.*, **42**, 3036–3044, "
+"2003）では、マシンビジョンを使って、さまざまなスナック食品の調味料の量をリアルタイムで予測する方法が説明されています。このセンサーは、スナックの色の情報を使って、スナックにかけられた調味料の量を推定します。調味料をかける装置はフィードバックループで制御され、調味料の量が目標値になるようにしています。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Once validated, a soft sensor can also reduce costs of a process by allowing for rapid feedback "
+"control of the inferred property, so that less off-specification product is produced. They also "
+"often have the side-effect that reduced lab sampling is required; this saves on manpower costs."
+msgstr ""
+"妥当性を確認した後は、ソフトセンサーによってプロセスのコストを下げることもできます。推定した性質を速くフィードバック制御できるようになり、規格外の製品が減るからです。また、実験室での分析のためのサンプル採取が少なくて済むという副次的な効果もあることが多く、人件費の節約になります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Soft sensors using latent variables will almost always be PLS models. Once the model has been "
+"built, it can be applied in real-time. The |T2| and SPE value for each new observation is checked "
+"for consistency with the model before a prediction is made. Contribution plots are used to "
+"diagnose unusual observations."
+msgstr ""
+"潜在変数を使うソフトセンサーは、ほとんどの場合 PLS モデルです。モデルを構築すれば、リアルタイムで適用できます。予測を行う前に、新しい観測ごとに |T2| と SPE "
+"の値を調べ、モデルと矛盾しないことを確かめます。通常と異なる観測の診断には寄与プロットを使います。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"It is an indication that the predictive models need to be updated if the SPE and/or |T2| values "
+"are consistently above the limits. An MLR-based model has one such check, the :ref:`leverage "
+"<LS_leverage>` of the new observation. Leverage puts an unusual but consistent observation and a "
+"broken correlation in the same number, where a PLS model shows them separately, as |T2| and SPE."
+msgstr ""
+"SPE や |T2| の値が限界を超える状態が続く場合は、予測モデルを更新する必要があることを示しています。MLR に基づくモデルには、このような確認の手段が一つ、すなわち新しい観測の\\ "
+":ref:`てこ比 <LS_leverage>`\\ しかありません。てこ比では、通常と異なるもののモデルと矛盾しない観測と、相関関係が崩れた観測とが、同じ一つの数値に入ってしまいます。PLS "
+"モデルでは、この二つが |T2| と SPE として別々に表れます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Recap: process monitoring and the lab-measurement gap"
+msgstr "復習：プロセス監視と、実験室での測定の遅れ"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Recall from the earlier chapter on :ref:`process monitoring <SECTION-process-monitoring>` that "
+"control charts are built in two phases: phase 1 fits a chart to a stretch of stable historical "
+"data, and phase 2 uses that chart on new, real-time data to flag unusual variability so that an "
+"operator can intervene. We were careful to point out that :ref:`monitoring is not feedback control"
+" <monitoring_is_not_feedback_control>`: the adjustments that follow an alarm are infrequent, "
+"manual, and made only when a special cause has been identified."
+msgstr ""
+":ref:`プロセス監視 <SECTION-process-monitoring>`\\ についての前の章で、管理図は二つのフェーズで作ることを説明しました。フェーズ 1 "
+"では、安定した過去のデータの一区間に管理図を当てはめます。フェーズ 2 "
+"では、その管理図を新しいリアルタイムのデータに使い、通常と異なるばらつきを見つけて、操作者が介入できるようにします。また、\\ :ref:`監視はフィードバック制御ではない "
+"<monitoring_is_not_feedback_control>`\\ ことも、はっきり述べました。警報の後に行う調整は、頻度が低く、手動で、異常原因が特定されたときにだけ行います。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"This procedure has a practical requirement: the variable being charted must be available in real-"
+"time. A temperature, a flow rate or a pressure updates every few seconds and presents no "
+"difficulty. An on-line composition analyser is slower; a chromatograph, for example, reports once "
+"in every analysis cycle of several minutes. The case that fits least is the lab measurement: a "
+"final quality property that is sampled at intervals of an hour or more, and reported one or more "
+"hours after that. Such a chart is always behind the process, and the off-specification material "
+"may have moved downstream before a disturbance shows on it."
+msgstr ""
+"この手順には、実際上の条件が一つあります。管理図に描く変数が、リアルタイムで得られなければならないということです。温度、流量、圧力は数秒ごとに更新されるので、問題ありません。オンラインの組成分析計はもっと遅く、たとえばクロマトグラフは、数分かかる分析の周期ごとに一度、値を報告します。この条件に最も合わないのは、実験室での測定です。最終的な品質特性のサンプルを一時間以上の間隔で採取し、その結果は、さらに一時間以上たってから報告されます。このような管理図は常にプロセスより遅れていて、外乱が図に表れる前に、規格外の物質が下流に移動している可能性があります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A soft sensor solves this problem by inferring the lab value in real-time from the process tags "
+"that are available at that moment. The model is built on historical data where both the process "
+"tags and the lab values were collected; once it has been validated the prediction is used in place"
+" of the lab value on the monitoring chart, on the on-line trend, or in a feedback loop. The two "
+"phases still apply: the model is fitted on a representative stretch of historical data and tested "
+"on data it has not seen (both are part of phase 1) before it is used on-line (phase 2). For a "
+"step-by-step procedure that covers the engineering choices along the way, see `Lin, Recke, Knudsen"
+" and Jørgensen (2007) <https://literature.learnche.org/item/107/a-systematic-approach-for-soft-"
+"sensor-development>`_."
+msgstr ""
+"ソフトセンサーは、その時点で得られるプロセス変数から、実験室の値をリアルタイムで推定することによって、この問題を解決します。モデルは、プロセス変数と実験室の値の両方を集めた過去のデータから構築します。妥当性を確認した後は、管理図、オンラインのトレンド表示、またはフィードバックループで、実験室の値の代わりに予測値を使います。二つのフェーズはここでも当てはまります。過去のデータのうち代表的な区間にモデルを当てはめ、モデルがまだ見ていないデータでテストし（どちらもフェーズ"
+" 1 に含まれます）、その後でオンラインで使います（フェーズ 2）。途中で必要になる技術的な選択も含めた段階ごとの手順については、\\ `Lin, Recke, Knudsen and "
+"Jørgensen (2007) <https://literature.learnche.org/item/107/a-systematic-approach-for-soft-sensor-"
+"development>`__ を参照してください。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Case study: predicting Kappa number on a Kamyr digester"
+msgstr "事例研究：Kamyr 式蒸解釜のカッパー価の予測"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A continuous Kamyr digester cooks wood chips under pressure in white-liquor to dissolve the lignin"
+" that binds the cellulose fibres. The amount of lignin that remains in the pulp is summarised by a"
+" single quality number, the :index:`Kappa number`. A high Kappa number indicates a brown, "
+"paperboard-grade pulp; a low Kappa number indicates a pulp that is closer to a bleachable grade. "
+"The mill aims to hold the Kappa number on target with as little variability as possible."
+msgstr ""
+"Kamyr 式連続蒸解釜では、木材チップを白液の中で圧力をかけて蒸煮し、セルロース繊維を結びつけているリグニンを溶かします。パルプに残るリグニンの量は、\\ :index:`カッパー価 "
+"<Kappa number>`\\ "
+"という一つの品質の数値で表されます。カッパー価が高ければ、茶色の板紙用のパルプであることを示し、低ければ、漂白できる等級に近いパルプであることを示します。工場の目標は、カッパー価を、できるだけ小さいばらつきで目標値に保つことです。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The Kappa number is conventionally a wet-chemistry lab measurement defined by the ISO 302 "
+"titration method, which is itself about 30 minutes of bench work; once sampling, transport, sample"
+" preparation, lab queueing and reporting are added, the practical turnaround on a busy mill is "
+"typically one to two hours, and the sampling frequency is usually no faster than that. Many mills "
+"also have an on-line Kappa analyser, an optical instrument that samples the pulp automatically and"
+" is calibrated against the laboratory method. Where there is none, the fastest information about "
+"the digester is the existing process historian, which is what a soft sensor lets us turn into a "
+"real-time Kappa estimate. `Dayal, MacGregor, Taylor, Kildaw and Marcikic (1994) "
+"<https://literature.learnche.org/item/124/application-of-feedforward-neural-networks-and-partial-"
+"least-squares-regression-to-modelling-kappa-number-in-a-continuous-kamyr-digester>`_ demonstrated "
+"PLS and neural networks side by side on exactly this problem and on the same data set we use here."
+msgstr ""
+"カッパー価は、通常、ISO 302 の滴定法で定められた、実験室での湿式化学分析によって測定されます。この分析だけでも約 30 "
+"分の作業が必要です。サンプルの採取、運搬、前処理、実験室での順番待ち、結果の報告を加えると、忙しい工場では、結果が得られるまでに実際には一時間から二時間かかるのが普通で、サンプルを採取する頻度も、普通はそれより高くありません。オンラインのカッパー価分析計をもつ工場も多くあります。これは、パルプのサンプルを自動的に採取する光学機器で、実験室の方法に合わせて校正します。この分析計がない場合、蒸解釜について最も早く得られる情報は、既存のプロセスのヒストリアンにあります。ソフトセンサーは、この情報をリアルタイムのカッパー価の推定値に変えます。\\"
+" `Dayal, MacGregor, Taylor, Kildaw and Marcikic (1994) "
+"<https://literature.learnche.org/item/124/application-of-feedforward-neural-networks-and-partial-"
+"least-squares-regression-to-modelling-kappa-number-in-a-continuous-kamyr-digester>`__ "
+"は、まさにこの問題について、ここで使うのと同じデータセットを用いて、PLS とニューラルネットワークを並べて示しました。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The data set used here is the `Kamyr digester data <https://openmv.net/info/kamyr-digester>`_ from"
+" openmv.net, an hourly record from a kraft mill in Alberta. The file is 301 rows by 23 columns: "
+"the first column is an ``Observation`` timestamp, ``Y-Kappa`` is the lab measurement that we want "
+"to predict, and the remaining 21 columns are process tags. Two of the process columns, "
+"``AAWhiteSt-4`` and ``SulphidityL-4``, are missing on about half of the rows and we drop them, "
+"leaving 19 process tags in :math:`\\mathbf{X}`."
+msgstr ""
+"ここで使うデータセットは、openmv.net にある `Kamyr 式蒸解釜のデータ <https://openmv.net/info/kamyr-digester>`__ "
+"で、アルバータ州のクラフトパルプ工場の一時間ごとの記録です。ファイルは 301 行 23 列です。最初の列は ``Observation`` というタイムスタンプ、\\ ``Y-Kappa`` "
+"は予測したい実験室の測定値、残りの 21 列はプロセス変数です。プロセス変数の列のうち二つ、\\ ``AAWhiteSt-4`` と ``SulphidityL-4`` "
+"は、約半分の行で欠測しているので取り除きます。その結果、\\ :math:`\\mathbf{X}` には 19 個のプロセス変数が残ります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Several of the tags have already been pre-aligned in time: a column name that ends in a digit "
+"indicates how many hours that tag has been shifted to line up with the Kappa number it eventually "
+"produces. Going by their names, ``ChipLevel4`` is the chip level lagged 4 hours, ``BlackFlow-2`` "
+"is the black-liquor flow lagged 2 hours, ``SteamHeatF-3`` is the steam-heater flow lagged 3 hours."
+" The data set does not say why the other six tags (``ChipRate``, ``BF-CMratio``, ``BlowFlow``, "
+"``UCZAA``, ``WeakLiquorF``, ``WeakWashF``) have no lag."
+msgstr ""
+"変数のいくつかは、あらかじめ時間の位置合わせがしてあります。数字で終わる列名は、その変数が最終的に生じさせるカッパー価と対応するように、何時間ずらしてあるかを示します。名前から判断すると、\\ "
+"``ChipLevel4`` は 4 時間遅らせたチップレベル、\\ ``BlackFlow-2`` は 2 時間遅らせた黒液の流量、\\ ``SteamHeatF-3`` は 3 "
+"時間遅らせた蒸気加熱器の流量です。残りの六つの変数（\\ ``ChipRate``\\ 、\\ ``BF-CMratio``\\ 、\\ ``BlowFlow``\\ 、\\ "
+"``UCZAA``\\ 、\\ ``WeakLiquorF``\\ 、\\ ``WeakWashF``\\ ）になぜ遅れがないのかについては、データセットに説明がありません。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"We load the file, and drop the timestamp and the two mostly-missing columns. The first 70% of the "
+"rows are for training, and the last 30% for testing. The remaining gaps are filled with the median"
+" of the *training* rows, because a sensor in use does not know the median of the future. The same "
+"``digester`` dataframe is reused throughout this section, so the plotting and modelling blocks "
+"below can be pasted in order to reproduce every figure:"
+msgstr ""
+"ファイルを読み込み、タイムスタンプと、欠測の多い二つの列を取り除きます。最初の 70% の行を訓練に、最後の 30% をテストに使います。残っている欠測は、\\ **訓練**\\ "
+"用の行の中央値で埋めます。実際に使われているセンサーには、将来の中央値は分からないからです。この節では同じ ``digester`` "
+"データフレームをずっと使うので、以下のプロット用とモデリング用のコードを順番に貼り付ければ、すべての図を再現できます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Raw Kappa number and two of the lagged process tags plotted against sample number."
+msgstr "サンプル番号に対してプロットした、カッパー価の生データと、遅れのあるプロセス変数二つ。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The Kappa number in the top panel covers a range of about 15 units (from 12 to 28 Kappa). The two "
+"pre-shifted process tags below it move on the same time-scale and provide the real-time "
+"information that the soft sensor will use."
+msgstr ""
+"一番上のパネルのカッパー価は、約 15 単位（12 から 28 "
+"まで）の範囲にわたっています。その下の、あらかじめ時間をずらした二つのプロセス変数は、同じ時間尺度で変動していて、ソフトセンサーが使うリアルタイムの情報を提供します。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Building the soft sensor"
+msgstr "ソフトセンサーの構築"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"We build the model with PLS, using the Kappa number as the :math:`y`-variable and the nineteen "
+"process tags as the :math:`\\mathbf{X}` block. The ``process-improve`` package provides a ``PLS`` "
+"class and an ``MCUVScaler`` for centring and scaling. The data are centred to zero mean and scaled"
+" to unit standard deviation before fitting: PLS scores and loadings are only interpretable in that"
+" form. The ``PLS`` class scales both blocks itself by default (``scale=True``); since the blocks "
+"are already standardised by ``MCUVScaler``, the model is fitted with ``scale=False`` so the data "
+"are not scaled a second time."
+msgstr ""
+"カッパー価を変数 :math:`y`\\ 、十九個のプロセス変数を :math:`\\mathbf{X}` ブロックとして、PLS でモデルを構築します。\\ ``process-"
+"improve`` パッケージには、\\ ``PLS`` クラスと、中心化とスケーリングのための ``MCUVScaler`` "
+"があります。当てはめの前に、データを、平均がゼロになるように中心化し、標準偏差が一になるようにスケーリングします。PLS のスコアとローディングを解釈できるのは、この形にした場合だけです。\\ "
+"``PLS`` クラスは、既定では両方のブロックを自分でスケーリングします（\\ ``scale=True``\\ ）。ここでは ``MCUVScaler`` "
+"でブロックをすでに標準化してあるので、データを二度スケーリングしないように、\\ ``scale=False`` としてモデルを当てはめます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The cumulative :math:`R^2_Y` measures how much of the Kappa variability the model accounts for as "
+"each latent variable is added:"
+msgstr "累積の :math:`R^2_Y` は、潜在変数を一つずつ加えていくときに、モデルがカッパー価のばらつきのどれだけを説明するかを測ります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The first component picks up 35% of the Kappa variability, and the second adds another 15%, for a "
+"cumulative of about 50%. We use two components to keep the example simple; choose their number for"
+" a real sensor by :ref:`cross-validation <LVM_number_of_components>` on the training rows."
+msgstr ""
+"第一成分はカッパー価のばらつきの 35% を捉え、第二成分がさらに 15% を加えるので、累積で約 50% "
+"になります。例を簡単にするために、ここでは二つの成分を使います。実際のセンサーでは、訓練用の行での\\ :ref:`交差検証 <LVM_number_of_components>`\\ "
+"によって成分の数を選んでください。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The regression coefficients show which tags drive the model:"
+msgstr "回帰係数から、どの変数がモデルに大きく効いているかが分かります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Bar chart of PLS regression coefficients onto Y-Kappa for the nineteen process tags."
+msgstr "十九個のプロセス変数の、Y-Kappa に対する PLS 回帰係数の棒グラフ。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"PLS regression coefficients on the centred and scaled :math:`\\mathbf{X}`. The bar heights are "
+"directly comparable. ``BF-CMratio``, ``ChipLevel4``, ``SteamHeatF-3``, ``ChipRate``, "
+"``SteamFlow-4`` and ``WhiteFlow-4`` carry most of the relationship to ``Y-Kappa``."
+msgstr ""
+"中心化しスケーリングした :math:`\\mathbf{X}` についての PLS 回帰係数。棒の高さは直接比較できる。\\ ``Y-Kappa`` との関係の大部分は、\\ ``BF-"
+"CMratio``\\ 、\\ ``ChipLevel4``\\ 、\\ ``SteamHeatF-3``\\ 、\\ ``ChipRate``\\ 、\\ ``SteamFlow-4``\\ "
+"、\\ ``WhiteFlow-4`` によるものである。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Some of the signs match what is known about the chemistry of the cook. A higher ``SteamHeatF-3``, "
+"``SteamFlow-4`` or ``WhiteFlow-4`` puts more heat or active alkali into the digester, increases "
+"the rate of delignification, and pulls the Kappa number down: their coefficients are negative. A "
+"higher ``ChipRate`` moves more wood through the digester for the same heat and alkali, leaves more"
+" residual lignin, and pushes the Kappa number up. Other coefficients, such as those of ``BF-"
+"CMratio``, the largest, and ``ChipLevel4``, have no such simple explanation. They may reflect how "
+"the mill is operated: the coefficients are a correlation, not a causation."
+msgstr ""
+"符号のいくつかは、蒸解の化学について知られていることと一致します。\\ ``SteamHeatF-3``\\ 、\\ ``SteamFlow-4``\\ 、\\ ``WhiteFlow-4`` "
+"が高いと、より多くの熱または活性アルカリが蒸解釜に入り、脱リグニンの速度が上がって、カッパー価が下がります。そのため、これらの係数は負です。\\ ``ChipRate`` "
+"が高いと、同じ熱とアルカリの量でより多くの木材が蒸解釜を通るので、残るリグニンが多くなり、カッパー価が上がります。ほかの係数、たとえば最も大きい ``BF-CMratio`` の係数や "
+"``ChipLevel4`` の係数には、このような簡単な説明がありません。これらは、工場の運転のしかたを反映しているのかもしれません。係数が表すのは相関であり、因果関係ではありません。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The cumulative :math:`R^2_Y` reports the fit on the data we trained on. To know whether the model "
+"will be useful as a live soft sensor we have to evaluate it on data it has never seen. We split "
+"the 301 rows in time order, as above: the first 211 rows for training and the last 90 as a held-"
+"out test set. We report the root-mean-square error of prediction (RMSEP) on the test set:"
+msgstr ""
+"累積の :math:`R^2_Y` "
+"は、訓練に使ったデータへの当てはまりを示します。モデルが、実際に稼働するソフトセンサーとして役に立つかどうかを知るには、モデルがまったく見ていないデータで評価しなければなりません。上で述べたとおり、301"
+" 行を時間の順に分割し、最初の 211 行を訓練用、最後の 90 行を、取り置いたテスト用の集合とします。このテスト用の集合での、予測の二乗平均平方根誤差（RMSEP、\\ *root mean "
+"square error of prediction*\\ ）を報告します。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The same predicted-vs-observed scatter is reused below for the lag-augmented model, so we define "
+"it once as a helper:"
+msgstr "予測値と観測値の同じ散布図は、遅れのある値を加えたモデルについても後で使うので、補助関数として一度だけ定義しておきます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Predicted vs observed Kappa number on the held-out test set with the process-tag model."
+msgstr "プロセス変数のモデルによる、取り置いたテスト用の集合でのカッパー価の予測値と観測値の比較。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Predicted *vs* observed Kappa number on the held-out test set, using only the 19 process tags. The"
+" RMSEP is 1.96 Kappa units."
+msgstr "19 個のプロセス変数だけを使った場合の、取り置いたテスト用の集合でのカッパー価の予測値と観測値の比較。RMSEP はカッパー価で 1.96 単位である。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Is an RMSEP of 1.96 good? The number means little until it stands beside what you would use "
+"without the model. One alternative is the average of the training rows. Another is the most recent"
+" lab value, and how good that is depends on how old it is. We compare the alternatives for a lab "
+"value that is one hour old, and for one that is two hours old:"
+msgstr ""
+"1.96 という RMSEP "
+"は良い値でしょうか。この数値は、モデルがない場合に使うものと並べてみなければ、ほとんど意味がありません。一つの代替手段は、訓練用の行の平均です。もう一つは最も新しい実験室の値で、これがどれだけ良いかは、どれくらい前の値かによります。一時間前の実験室の値の場合と、二時間前の実験室の値の場合について、これらの代替手段を比較します。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"RMSEP of the Kappa number on the 90 test rows, by what is available at the time of prediction. The"
+" PLS models have two components."
+msgstr "90 個のテスト用の行でのカッパー価の RMSEP を、予測の時点で何が得られているかによって分けたもの。PLS モデルの成分は二つである。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Predicted from"
+msgstr "予測に使うもの"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Lab value is 1 hour old"
+msgstr "実験室の値が 1 時間前の場合"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Lab value is 2 hours old"
+msgstr "実験室の値が 2 時間前の場合"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The average of the training rows"
+msgstr "訓練用の行の平均"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The last lab value, repeated"
+msgstr "最新の実験室の値をそのまま使う"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "A regression on the last lab value"
+msgstr "最新の実験室の値に対する回帰"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The process tags (the soft sensor)"
+msgstr "プロセス変数（ソフトセンサー）"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The process tags and the last lab value"
+msgstr "プロセス変数と最新の実験室の値"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The delay of the lab decides what the soft sensor is worth here. The Kappa number is strongly "
+"related to its value one hour earlier. If the lab reports within the hour, a straight line through"
+" the last value predicts better than this two-component soft sensor. With the one to two hours "
+"that a lab usually needs, that advantage is gone: the process tags do as well as the last lab "
+"value, and they are available immediately, also when no sample was taken."
+msgstr ""
+"ここでのソフトセンサーの価値は、実験室の遅れによって決まります。カッパー価は、その一時間前の値と強く関係しています。実験室が一時間以内に報告する場合は、最新の値を使った直線のほうが、二成分のこのソフトセンサーよりよく予測します。実験室では普通、一時間から二時間かかりますが、その場合、この利点はなくなります。プロセス変数による予測は、最新の実験室の値による予測と同程度に良く、しかも、サンプルを採取していないときも含めて、すぐに得られます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"In the table, the tags seem to add nothing to the last lab value. That is an effect of the two "
+"components. With more of them, the tags do contribute:"
+msgstr "表を見ると、プロセス変数は、最新の実験室の値に何も付け加えていないように見えます。これは、成分を二つにしたためです。成分を増やすと、プロセス変数は確かに寄与します。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"From three components on, the tags together with a lab value of one hour ago predict better than "
+"that lab value alone, which has an RMSEP of 1.72. These are the errors on the test rows. They show"
+" that two components are too few, but the number itself is chosen on the training rows, by cross-"
+"validation."
+msgstr ""
+"成分が三つ以上になると、プロセス変数と一時間前の実験室の値を一緒に使うほうが、その実験室の値だけを使う場合（RMSEP は "
+"1.72）よりも、よく予測します。これらはテスト用の行での誤差です。この誤差から、二つの成分では少なすぎることが分かりますが、成分の数そのものは、訓練用の行での交差検証によって選びます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The table gives the error on average, and hides *where* the soft sensor disagrees with the lab. "
+"Plotting the predictions against time shows that as well:"
+msgstr "この表が示すのは平均的な誤差であり、ソフトセンサーが実験室の値と\\ **どこで**\\ 食い違うのかは分かりません。予測値を時間に対してプロットすると、それも分かります。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Time-series overlay of held-out Kappa predictions and the actual lab values."
+msgstr "取り置いたデータでのカッパー価の予測値と、実際の実験室の値を重ねた時系列プロット。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Held-out test predictions over time. The actual lab Kappa is the solid black line; the process-"
+"tags-only prediction is the blue dashed line with round markers; the lag-augmented prediction, "
+"which uses the lab value of one hour ago, is the red dotted line with square markers. Both follow "
+"the large changes of the first 30 hours, and after hour 70 both predict too high for several hours"
+" at a time. The lag-augmented prediction stays closer to the lab value, through the lab value "
+"itself."
+msgstr ""
+"取り置いたテスト用の集合での予測値の時間変化。実際の実験室のカッパー価は黒の実線、プロセス変数だけを使った予測は丸印の付いた青の破線、一時間前の実験室の値を加えた予測は四角の印の付いた赤の点線である。どちらの予測も、最初の"
+" 30 時間の大きな変化に追随している。70 "
+"時間より後では、どちらも、何時間か続けて高すぎる予測をすることがある。実験室の値を加えた予測のほうが実験室の値に近いのは、実験室の値そのものを使っているためである。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The PLS coefficients are a measure of correlation, not causation. They are useful as a starting "
+"point for a discussion with the operators about what is driving the variability in the process, "
+"but they should not be interpreted as a cause-and-effect statement on their own."
+msgstr ""
+"PLS "
+"の係数は相関の尺度であり、因果関係の尺度ではありません。プロセスのばらつきの原因は何かについて、操作者と話し合うための出発点としては役に立ちますが、それだけで原因と結果を示すものと解釈すべきではありません。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"This soft sensor can now be deployed in the same way as any other monitoring artefact: the model "
+"is fit on a representative stretch of historical operation, tested on a held-out tail, and once "
+"the RMSEP is small enough compared to the Kappa specification limits, the prediction is wired into"
+" the same chart that would have been used for the lab value. The chart now shows an estimate as "
+"soon as the process tags are read, before the lab value of the same pulp is reported. `Tzovla and "
+"Mehta (2002) <https://literature.learnche.org/item/103/creating-intelligence-automating-the-"
+"approach-to-development-and-online-operation-of-soft-sensors>`_ describe how this build-test-"
+"deploy loop can be automated for soft sensors inside commercial control systems."
+msgstr ""
+"このソフトセンサーは、ほかの監視の道具と同じ方法で導入できます。過去の運転のうち代表的な区間にモデルを当てはめ、取り置いた最後の部分でテストし、RMSEP "
+"がカッパー価の規格限界に比べて十分小さくなったら、実験室の値に使うはずだった管理図に、予測値をつなぎます。これで、同じパルプの実験室の値が報告される前でも、プロセス変数を読み取るとすぐに、管理図に推定値が表示されます。商用の制御システムの中で、ソフトセンサーについてのこの構築、テスト、導入のループを自動化する方法は、\\"
+" `Tzovla and Mehta (2002) <https://literature.learnche.org/item/103/creating-intelligence-"
+"automating-the-approach-to-development-and-online-operation-of-soft-sensors>`__ が説明しています。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The relationship between :math:`\\mathbf{X}` and the Kappa number changes over time, with chip "
+"species, mill upsets and seasonal raw-material variation. A soft sensor that is never updated will"
+" gradually lose accuracy. A simple and widely used remedy is a *bias update*: each new lab value "
+"corrects an offset that is added to the prediction. When the relationship itself changes, the "
+"model is re-fitted on a moving window or updated recursively; `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`_ review these. The section on :ref:`an adaptive soft sensor <APPS_adaptive_soft_sensor>`"
+" compares a bias update with a recursive model on plant data."
+msgstr ""
+":math:`\\mathbf{X}` "
+"とカッパー価の関係は、チップの樹種、工場の運転の乱れ、原料の季節変動などによって、時間とともに変わります。まったく更新しないソフトセンサーは、しだいに正確さを失います。簡単で広く使われている対策は、\\"
+" **バイアス更新**\\ （\\ *bias update*\\ "
+"）です。新しい実験室の値が得られるたびに、予測値に加えるオフセットを修正します。関係そのものが変わる場合は、移動窓のデータにモデルを当てはめ直すか、モデルを再帰的に更新します。これらの方法は、\\"
+" `Kadlec, Grbić and Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-"
+"mechanisms-for-data-driven-soft-sensors>`__ が概説しています。\\ :ref:`適応型ソフトセンサー "
+"<APPS_adaptive_soft_sensor>`\\ の節では、工場のデータを使って、バイアス更新と再帰的なモデルを比較します。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Further reading"
+msgstr "参考文献"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Luigi Fortuna, Salvatore Graziani, Alessandro Rizzo and M. Gabriella Xibilia, `Soft Sensors for "
+"Monitoring and Control of Industrial Processes <https://literature.learnche.org/item/111/soft-"
+"sensors-for-monitoring-and-control-of-industrial-processes>`_, Springer, 2007. A book-length "
+"treatment that covers the modelling, validation and deployment topics introduced here in much more"
+" depth."
+msgstr ""
+"Luigi Fortuna, Salvatore Graziani, Alessandro Rizzo and M. Gabriella Xibilia, `Soft Sensors for "
+"Monitoring and Control of Industrial Processes <https://literature.learnche.org/item/111/soft-"
+"sensors-for-monitoring-and-control-of-industrial-processes>`__, Springer, 2007. "
+"ここで紹介したモデリング、妥当性の確認、導入という話題を、はるかに詳しく扱った一冊の本です。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Petr Kadlec, Bogdan Gabrys and Sibylle Strandt, \"`Data-driven soft sensors in the process "
+"industry <https://literature.learnche.org/item/105/data-driven-soft-sensors-in-the-process-"
+"industry>`_\", *Computers and Chemical Engineering*, **33**, 795-814, 2009. A survey of the field,"
+" useful for orienting yourself in the wider literature beyond the PLS-based approach used in this "
+"section."
+msgstr ""
+"Petr Kadlec, Bogdan Gabrys and Sibylle Strandt, \"`Data-driven soft sensors in the process "
+"industry <https://literature.learnche.org/item/105/data-driven-soft-sensors-in-the-process-"
+"industry>`__\", *Computers and Chemical Engineering*, **33**, 795-814, 2009. この分野の総説です。この節で使った PLS"
+" に基づく方法以外の、より広い文献を見渡すのに役立ちます。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Hector M. Budman, Chris Webb, Tyler R. Holcomb and Manfred Morari, \"`Robust inferential control "
+"for a packed-bed reactor <https://literature.learnche.org/item/22/robust-inferential-control-for-"
+"a-packed-bed-reactor>`_\", *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, "
+"1992. An early experimental study of inferential control, with a PLS estimator, on a laboratory "
+"reactor."
+msgstr ""
+"Hector M. Budman, Chris Webb, Tyler R. Holcomb and Manfred Morari, \"`Robust inferential control "
+"for a packed-bed reactor <https://literature.learnche.org/item/22/robust-inferential-control-for-"
+"a-packed-bed-reactor>`__\", *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, "
+"1992. 実験室の反応器で PLS の推定器を使った、推論制御の初期の実験的研究です。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Steven D. Roney, `Development of inferential sensors for chemical processes using partial least "
+"squares <https://literature.learnche.org/item/143/development-of-inferential-sensors-for-chemical-"
+"processes-using-partial-least-squares>`_, Masters thesis, McMaster University, 1998. A long-form "
+"treatment of how to build a PLS inferential sensor for chemical processes."
+msgstr ""
+"Steven D. Roney, `Development of inferential sensors for chemical processes using partial least "
+"squares <https://literature.learnche.org/item/143/development-of-inferential-sensors-for-chemical-"
+"processes-using-partial-least-squares>`__\\ 、修士論文、McMaster University、1998。化学プロセスのための PLS "
+"の推論センサーを構築する方法を、詳しく扱っています。"

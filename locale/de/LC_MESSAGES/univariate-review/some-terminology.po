@@ -1,0 +1,355 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/some-terminology.rst
+msgid "Some terminology"
+msgstr "Einige Begriffe"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This section defines the terms used in the rest of the chapter. If unfamiliar, please type the "
+"word or concept in a search engine for more background."
+msgstr ""
+"Dieser Abschnitt definiert die Begriffe, die im restlichen Kapitel verwendet werden. Wenn Ihnen "
+"ein Wort oder ein Begriff nicht vertraut ist, geben Sie ihn in eine Suchmaschine ein, um mehr "
+"Hintergrund zu erhalten."
+
+#: univariate-review/some-terminology.rst
+msgid "**Population**"
+msgstr "**Grundgesamtheit**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A large collection of observations that *might* occur; a set of *potential* measurements. Some "
+"texts consider an infinite collection of observations, but a large number of observations is good "
+"enough."
+msgstr ""
+"Eine große Menge von Beobachtungen, die vorkommen *könnten*; eine Menge *möglicher* Messwerte. "
+"Manche Texte gehen von unendlich vielen Beobachtungen aus, aber eine große Anzahl von "
+"Beobachtungen genügt."
+
+#: univariate-review/some-terminology.rst
+msgid "**Sample**"
+msgstr "**Stichprobe**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A collection of observations that have *actually* occurred; a set of *existing* measurements that "
+"we have recorded in some way, usually electronically."
+msgstr ""
+"Eine Menge von Beobachtungen, die *tatsächlich* vorgekommen sind; eine Menge *vorhandener* "
+"Messwerte, die wir auf irgendeine Weise aufgezeichnet haben, meist elektronisch."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in "
+"centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The "
+"viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend."
+msgstr ""
+"Ein Zeitreihendiagramm mit dem Titel Batch viscosity for the past 5 years (Viskosität der Chargen "
+"in den letzten fünf Jahren): die Viskosität eines Motoröls, in Centipoise, über der Chargennummer,"
+" von 0 bis etwa 1825, mit etwa einer Charge pro Tag. Die Viskosität schwankt um 84 Centipoise, "
+"zwischen etwa 72 und 94, und zeigt keinen Trend."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"In engineering applications where we have plenty of data, we can characterize the population from "
+"all available data. The figure here shows the viscosity of a motor oil, from all batches produced "
+"in the last 5 years (about 1 batch per day). These 1825 data points, though technically a *sample*"
+" are an excellent surrogate for the *population* viscosity because they come from such a long "
+"duration. Once we have characterized these samples, future viscosity values will likely follow "
+"that same distribution, provided the process continues to operate in a similar manner."
+msgstr ""
+"Bei technischen Anwendungen mit vielen Daten können wir die Grundgesamtheit aus allen verfügbaren "
+"Daten charakterisieren. Die Abbildung hier zeigt die Viskosität eines Motoröls für alle Chargen, "
+"die in den letzten 5 Jahren hergestellt wurden (etwa 1 Charge pro Tag). Diese 1825 Datenpunkte "
+"sind streng genommen eine *Stichprobe*, aber ein hervorragender Ersatz für die Viskosität der "
+"*Grundgesamtheit*, weil sie aus einem so langen Zeitraum stammen. Sobald wir diese Werte "
+"charakterisiert haben, werden künftige Viskositätswerte wahrscheinlich derselben Verteilung "
+"folgen, sofern der Prozess weiterhin auf ähnliche Weise abläuft."
+
+#: univariate-review/some-terminology.rst
+msgid "**Distribution**"
+msgstr "**Verteilung**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Distributions are used to summarize, in a compact way, a much larger collection of data points. "
+"Histograms, just discussed above, are one way of visualizing a distribution. We can also express "
+"distributions by a few numerical parameters. See below."
+msgstr ""
+"Mit Verteilungen fasst man eine viel größere Menge von Datenpunkten kompakt zusammen. Histogramme,"
+" die wir gerade besprochen haben, sind eine Möglichkeit, eine Verteilung darzustellen. "
+"Verteilungen lassen sich auch durch einige wenige numerische Parameter ausdrücken. Siehe unten."
+
+#: univariate-review/some-terminology.rst
+msgid "**Probability**"
+msgstr "**Wahrscheinlichkeit**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The area under a plot of relative frequency distribution is equal to 1. :index:`Probability "
+"<single: probability>` is then the fraction of the area under the frequency distribution curve "
+"(also called density curve)."
+msgstr ""
+"Die Fläche unter dem Diagramm einer relativen Häufigkeitsverteilung ist gleich 1. Die "
+":index:`Wahrscheinlichkeit <single: probability>` ist dann der Anteil der Fläche unter der Kurve "
+"der Häufigkeitsverteilung (auch Dichtekurve genannt)."
+
+#: univariate-review/some-terminology.rst
+msgid "Superimpose a vertical line on your fictitious histograms you drew earlier to indicate:"
+msgstr ""
+"Zeichnen Sie in die erdachten Histogramme, die Sie zuvor gezeichnet haben, eine senkrechte Linie "
+"ein, um Folgendes anzuzeigen:"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of a test grades less than 80%;"
+msgstr "die Wahrscheinlichkeit eines Prüfungsergebnisses unter 80 %;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability that the number thrown from a 6-sided die is less than or equal to 2;"
+msgstr ""
+"die Wahrscheinlichkeit, dass die mit einem 6-seitigen Würfel geworfene Zahl kleiner oder gleich 2 "
+"ist;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of someone's income exceeding $60000;"
+msgstr "die Wahrscheinlichkeit, dass das Einkommen einer Person über 60.000 US-Dollar liegt;"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of the measurement exceeding a certain critical value."
+msgstr "die Wahrscheinlichkeit, dass der Messwert einen bestimmten kritischen Wert überschreitet."
+
+#: univariate-review/some-terminology.rst
+msgid "**Parameter**"
+msgstr "**Parameter**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A parameter is a value that describes the population's **distribution** in some way. For example, "
+"the population mean."
+msgstr ""
+"Ein Parameter ist ein Wert, der die **Verteilung** der Grundgesamtheit in irgendeiner Weise "
+"beschreibt, zum Beispiel der Mittelwert der Grundgesamtheit."
+
+#: univariate-review/some-terminology.rst
+msgid "**Statistic**"
+msgstr "**Kennzahl (englisch statistic)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic"
+" that is used to estimate a population parameter is called an estimate of that parameter."
+msgstr ""
+"Eine :index:`Kennzahl <statistic>` ist jeder aus der Stichprobe berechnete Wert, etwa der "
+"Stichprobenmittelwert. Eine Kennzahl, mit der man einen Parameter der Grundgesamtheit schätzt, "
+"heißt Schätzung dieses Parameters."
+
+#: univariate-review/some-terminology.rst
+msgid "**Mean (location)**"
+msgstr "**Mittelwert (Lage)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The"
+" population mean is also called the :index:`expected value`, written as "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+msgstr ""
+"Der :index:`Mittelwert <mean>`, auch :index:`Durchschnitt <average>` genannt, ist ein Maß für die "
+":index:`Lage <location>` der Verteilung. Der Mittelwert der Grundgesamtheit heißt auch "
+":index:`Erwartungswert <expected value>`, geschrieben als "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
+" number of samples measured from the population. The subscript keeps the population size apart "
+"from :math:`N`, which elsewhere in the book counts the observations in a data set."
+msgstr ""
+"Dabei ist :math:`N_\\text{pop}` die Anzahl der Werte in der gesamten Grundgesamtheit, und "
+":math:`n` ist die Anzahl der Werte, die in der Grundgesamtheit gemessen wurden. Der Index "
+"unterscheidet die Größe der Grundgesamtheit von :math:`N`, das sonst im Buch die Anzahl der "
+"Beobachtungen in einem Datensatz angibt."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This is only one of several statistics that describes your data: if you told your customer that "
+"the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might"
+" assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our "
+"earlier discussion <univariate-about-variability>` that there will be variation. We need "
+"information, in addition to the mean, to quantify the distribution of values: *the spread*."
+msgstr ""
+"Dies ist nur eine von mehreren Statistiken, die Ihre Daten beschreiben: Wenn Sie Ihrer Kundschaft "
+"mitteilen, dass die mittlere Dichte Ihres flüssigen Produkts 1,421 g/mL beträgt, und sonst nichts,"
+" dann könnte sie annehmen, dass alle Lose desselben Produkts eine Dichte von 1,421 g/mL haben. Aus"
+" :ref:`unseren früheren Ausführungen <univariate-about-variability>` wissen wir aber, dass es "
+"Schwankungen gibt. Zusätzlich zum Mittelwert brauchen wir Informationen, um die Verteilung der "
+"Werte zu quantifizieren: *die Streuung*."
+
+#: univariate-review/some-terminology.rst
+msgid "**Variance (spread)**"
+msgstr "**Varianz (Streuung)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
+"distribution."
+msgstr ""
+"Ein Maß für die :index:`Streuung <spread>`, die :index:`Varianz <variance>`, ist ebenfalls "
+"unverzichtbar, um Ihre Verteilung zu quantifizieren."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Dividing by :math:`n-1` makes the variance statistic, :math:`s^2`, an :index:`unbiased estimator` "
+"of the population variance, :math:`\\sigma^2`. However, in many data sets our value for :math:`n` "
+"is large, so using a divisor of :math:`n`, which you might come across in computer software or "
+"other texts, rather than :math:`n-1` as shown here, leads to little difference."
+msgstr ""
+"Die Division durch :math:`n-1` macht die Kennzahl für die Varianz, :math:`s^2`, zu einem "
+":index:`erwartungstreuen Schätzer <unbiased estimator>` der Varianz der Grundgesamtheit, "
+":math:`\\sigma^2`. In vielen Datensätzen ist :math:`n` jedoch groß. Verwendet man dann :math:`n` "
+"als Divisor, wie es in Computersoftware oder in anderen Texten vorkommt, statt :math:`n-1` wie "
+"hier gezeigt, so ist der Unterschied gering."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The square root of variance, called the :index:`standard deviation` is a more useful measure of "
+"spread: it is easier to visualize on a histogram and has the advantage of being in the same units "
+"of measurement as the variable itself."
+msgstr ""
+"Die Quadratwurzel der Varianz, die :index:`Standardabweichung <standard deviation>`, ist ein "
+"nützlicheres Maß für die Streuung: Sie lässt sich in einem Histogramm leichter veranschaulichen "
+"und hat den Vorteil, dieselbe Maßeinheit wie die Variable selbst zu haben."
+
+#: univariate-review/some-terminology.rst
+msgid "**Degrees of freedom**"
+msgstr "**Freiheitsgrade**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of "
+"freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that "
+"the sum of the deviations around :math:`\\overline{x}` must add up to zero. This constraint is "
+"from the definition of the mean. However, if we knew the population mean, :math:`\\mu`, without "
+"having to estimate it from the sample, then we could subtract :math:`\\mu` from each :math:`x_i`, "
+"and our degrees of freedom would be :math:`n`."
+msgstr ""
+"Der Nenner in der Berechnung der Stichprobenvarianz, :math:`n-1`, ist die Anzahl der "
+":index:`Freiheitsgrade <degrees of freedom>`. Wir haben einen Freiheitsgrad weniger als :math:`n`,"
+" weil es eine Nebenbedingung gibt: Die Summe der Abweichungen von :math:`\\overline{x}` muss null "
+"ergeben. Diese Nebenbedingung folgt aus der Definition des Mittelwerts. Würden wir jedoch den "
+"Mittelwert der Grundgesamtheit, :math:`\\mu`, kennen, ohne ihn aus der Stichprobe schätzen zu "
+"müssen, dann könnten wir :math:`\\mu` von jedem :math:`x_i` abziehen und hätten :math:`n` "
+"Freiheitsgrade."
+
+#: univariate-review/some-terminology.rst
+msgid "**Outliers**"
+msgstr "**Ausreißer**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Outliers are hard to define precisely, but an acceptable definition is that an :index:`outlier` is"
+" a point that is unusual, given the context of the surrounding data. Another definition which is "
+"less useful, but nevertheless points out the problem of concretely defining what an outlier is, is"
+" this: \"*An outlier - I know it when I see it!*\""
+msgstr ""
+"Ausreißer sind schwer genau zu definieren. Eine annehmbare Definition ist, dass ein "
+":index:`Ausreißer <outlier>` ein Punkt ist, der im Zusammenhang mit den umgebenden Daten "
+"ungewöhnlich ist. Eine andere Definition ist weniger nützlich, zeigt aber, wie schwierig es ist, "
+"den Begriff Ausreißer konkret zu definieren: \"*Ein Ausreißer: Ich erkenne ihn, wenn ich ihn "
+"sehe!*\""
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The following 2 sequences of numbers show the number **4024** that appears in the first sequence, "
+"has become an outlier in the second sequence. It is an outlier based on the surrounding context."
+msgstr ""
+"Die folgenden 2 Zahlenfolgen zeigen, dass die Zahl **4024**, die in der ersten Folge vorkommt, in "
+"der zweiten Folge zu einem Ausreißer geworden ist. Sie ist ein Ausreißer, weil die umgebenden "
+"Werte anders sind."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median (robust measure of location)**"
+msgstr "**Median (robustes Lagemaß)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`median` is an alternative measure of :index:`location`. The sample median is computed "
+"by sorting the data and taking the middle value (or the average of the middle 2 values, for even "
+":math:`n`); it estimates the population median, the value below which half of the distribution "
+"lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the "
+"data."
+msgstr ""
+"Der :index:`Median <median>` ist ein alternatives Maß für die :index:`Lage <location>`. Den Median"
+" der Stichprobe berechnet man, indem man die Daten sortiert und den mittleren Wert nimmt (oder bei"
+" geradem :math:`n` den Mittelwert der mittleren 2 Werte); er schätzt den Median der "
+"Grundgesamtheit, also den Wert, unter dem die Hälfte der Verteilung liegt. Er wird auch als "
+"robuste Kennzahl bezeichnet, weil er unempfindlich (robust) gegenüber Ausreißern in den Daten ist."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The median is the most robust estimator of the sample location: it has a breakdown point of 50%, "
+"which means that the median stays a suitable estimate as long as fewer than half of the data are "
+"replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as "
+"only one of the data points needs to be unusual to cause the mean to be a poor estimate. To "
+"compute the median of a vector ``x``, use ``np.median(x)``."
+msgstr ""
+"Der Median ist der robusteste Schätzer für die Lage der Stichprobe: Er hat einen Bruchpunkt "
+"(englisch *breakdown point*) von 50 %. Das bedeutet, dass der Median eine geeignete Schätzung "
+"bleibt, solange weniger als die Hälfte der Daten durch ungewöhnliche Werte ersetzt ist. Der "
+"Mittelwert hat dagegen einen Bruchpunkt von :math:`1/n`, denn schon ein einziger ungewöhnlicher "
+"Datenpunkt reicht aus, um den Mittelwert zu einer schlechten Schätzung zu machen. Den Median eines"
+" Vektors ``x`` berechnen Sie mit ``np.median(x)``."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Governments will report the median income, rather than the mean, to avoid influencing the value "
+"with the few very high earners and the many low earners. The median income per person is a more "
+"fair measure of location in this case."
+msgstr ""
+"Regierungen geben das Medianeinkommen statt des mittleren Einkommens an, damit die wenigen "
+"Menschen mit sehr hohem Einkommen und die vielen mit niedrigem Einkommen den Wert nicht "
+"beeinflussen. Das Medianeinkommen pro Person ist in diesem Fall ein angemesseneres Lagemaß."
+
+#: univariate-review/some-terminology.rst
+msgid "**Median absolute deviation, MAD (robust measure of spread)**"
+msgstr "**Median der absoluten Abweichungen, MAD (robustes Streuungsmaß)**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A robust measure of :index:`spread` is the :index:`MAD`, the :index:`median absolute deviation "
+"<see: median absolute deviation; MAD>`.  The name is descriptive of how the MAD is computed:"
+msgstr ""
+"Ein robustes Maß für die :index:`Streuung <spread>` ist der :index:`MAD <MAD>`, der :index:`Median"
+" der absoluten Abweichungen <see: median absolute deviation; MAD>` (englisch *median absolute "
+"deviation*). Der Name beschreibt, wie der MAD berechnet wird:"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The constant :math:`c` makes the MAD consistent with the standard deviation when the observations "
+":math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like "
+"the median, we can replace just under half the data with outliers before the MAD estimate becomes "
+"unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale=\"normal\")``"
+" from ``scipy.stats``."
+msgstr ""
+"Die Konstante :math:`c` macht den MAD mit der Standardabweichung vergleichbar, wenn die "
+"Beobachtungen :math:`x_i` normalverteilt sind. Der MAD hat einen :index:`Bruchpunkt <breakdown "
+"point>` von 50 %, denn wie beim Median können wir knapp die Hälfte der Daten durch Ausreißer "
+"ersetzen, bevor die MAD-Schätzung unbeschränkt wächst. Den MAD eines Vektors ``x`` berechnen Sie "
+"mit ``median_abs_deviation(x, scale=\"normal\")`` aus ``scipy.stats``."
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Enrichment reading: read pages *1 to 8* of \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"Weiterführende Lektüre: Lesen Sie die Seiten *1 bis 8* von \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."

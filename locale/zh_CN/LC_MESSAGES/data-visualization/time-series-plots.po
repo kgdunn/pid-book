@@ -1,0 +1,330 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/time-series-plots.rst
+msgid "Time-series plots"
+msgstr "时间序列图"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"We start off by considering a plot most often seen in engineering applications: the :index:`time-"
+"series plot <pair: time-series plots; visualization>`. The time-series plot is a univariate plot: "
+"it shows only one variable. It is a 2-dimensional plot in which one axis, the time-axis, shows "
+"graduations at an appropriate scale (seconds, minutes, weeks, quarters, years), while the other "
+"axis shows the numeric values. Usually, the time-axis is displayed horizontally, but this is not a"
+" requirement: some interesting analysis can be done with time running vertically."
+msgstr ""
+"我们从工程应用中最常见的一种图开始：\\ :index:`时间序列图 <pair: time-series plots; visualization>`\\ "
+"。时间序列图是一种单变量图：它只显示一个变量。它是一种 2 "
+"维图，其中一条轴是时间轴，按适当的尺度（秒、分、周、季度、年）显示刻度，另一条轴显示数值。时间轴通常水平放置，但这不是必需的：让时间沿竖直方向变化，也可以做一些有意思的分析。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Many statistical packages call this a :index:`line plot <pair: line plot; visualization>`, as it "
+"can be used generally to display any sort of sequence, whether it is along time or some other "
+"ordering. The time-series plot is an excellent way to visualize long sequences of data. It tells a"
+" visual story along the sequence axis, and the human brain is remarkably good at absorbing this "
+"high density of data and locating patterns in the data such as sinusoids, spikes, and outliers. "
+"Telling which of those patterns are larger than the usual variation takes more than the plot: a "
+"longer record, or the limits that a :ref:`monitoring chart <monitoring_shewhart_chart>` draws "
+"around that variation."
+msgstr ""
+"许多统计软件包把这种图称为\\ :index:`折线图 <pair: line plot; visualization>`\\ "
+"，因为它一般可以用来显示任何一种序列，无论是按时间还是按其他顺序排列。时间序列图是对长数据序列进行可视化的极好方法。它沿着序列轴直观地讲述数据的变化，而人脑非常善于吸收这种高密度的数据，并从中找出正弦波、尖峰和异常值等模式。要判断这些模式中哪些大于通常的变异，仅靠这种图是不够的，还需要更长的记录，或者\\"
+" :ref:`控制图 <monitoring_shewhart_chart>`\\ 围绕这种变异画出的限值。"
+
+#: data-visualization/time-series-plots.rst
+msgid "Here are some tips for effective time-series plots:"
+msgstr "下面是绘制有效的时间序列图的一些建议："
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The software should have horizontal and vertical zooming ability. Once zoomed in, there must be "
+"tools to scroll up, down, left and right."
+msgstr "软件应当具有水平和竖直方向的缩放功能。放大之后，必须有上下左右滚动的工具。"
+
+#: data-visualization/time-series-plots.rst
+msgid "Always label the *x*-axis appropriately with (time) units that make sense."
+msgstr "始终用合理的（时间）单位恰当地标注 *x* 轴。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"A screenshot of a plot titled \"aq.org CPU temperature over time\": the temperature, in degrees "
+"Celsius, on an axis from 35 to 60. Red plus markers show the actual values, which are whole "
+"degrees, and a thin green line shows the smoothed data. The temperature lies between about 50 and "
+"56 degrees over the first five intervals of the time axis and then falls to between 44 and 50 "
+"degrees. All ten tick labels on the time axis read \"Sat 00:00\"."
+msgstr ""
+"一幅图的屏幕截图，标题为 \"aq.org CPU temperature over time\"（aq.org 的 CPU 温度随时间的变化）：温度以摄氏度为单位，坐标轴从 35 到 "
+"60。红色加号标记表示实际值，都是整数度；绿色细线表示平滑后的数据。在时间轴的前五个间隔内，温度大约在 50 到 56 度之间，然后降到 44 到 50 度之间。时间轴上的十个刻度标签全部都是 "
+"\"Sat 00:00\"。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"This plot, found on the Internet, shows a computer's CPU temperature with time. There are several "
+"problems with the plot, but the key issue here is the *x*-axis. This plot is probably the result "
+"of poor default settings in the software, but as you will start to realize, bad defaults are very "
+"common in most software packages. They waste your time when you have to repeatedly modify the "
+"charts, especially if you are just starting out with exploring the data. Good software will "
+"sensibly label the time-based axis for you."
+msgstr ""
+"这幅图来自互联网，显示一台计算机的 CPU 温度随时间的变化。图中有几个问题，但这里的关键问题是 *x* "
+"轴。这幅图很可能是软件默认设置不佳的结果；您将会逐渐意识到，不佳的默认设置在大多数软件包中非常普遍。当您不得不反复修改图表时，它们会浪费您的时间，特别是在刚刚开始探索数据的时候。好的软件会自动为时间轴作出合理的标注。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The Python code below shows how to do this correctly: a real ``pd.DatetimeIndex``, a Plotly time "
+"axis formatted with month/year tick labels, and a rolling-mean overlay that helps separate signal "
+"from noise."
+msgstr ""
+"下面的 Python 代码展示了正确的做法：使用真正的 ``pd.DatetimeIndex``\\ ，用 Plotly "
+"的时间轴并把刻度标签的格式设为月/年，再叠加一条滚动平均线，以帮助区分信号与噪声。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"When plotting more than one trajectory (a vector of values) against time, it is helpful if the "
+"lines do not cross or jumble too much. This allows you to clearly see the relationship with other "
+"variables."
+msgstr "当绘制多条随时间变化的轨迹（数值的向量）时，最好不要让各条线过多地交叉或纠缠在一起。这样可以清楚地看到与其他变量之间的关系。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"A second *y*-axis on the right-hand side is sometimes used when plotting two trajectories that "
+"have different units or ranges. Interpret such plots with care: the two vertical scales are chosen"
+" independently of each other, so the point where the lines cross, and how strongly the lines "
+"appear to move together, depends on the scaling and is not a property of the data. Two "
+"alternatives need no second axis: give each trajectory its own panel, stacked on a shared time "
+"axis, or divide each trajectory by its own first value, so that both start at 1 and share one "
+"axis."
+msgstr ""
+"绘制两条单位或范围不同的轨迹时，有时会在右侧使用第二条 *y* "
+"轴。解读这样的图要谨慎：两条竖直标度是彼此独立地选取的，因此两条线在哪里交叉，以及它们看起来一起变动的程度有多强，都取决于标度，而不是数据的性质。有两种替代做法不需要第二条轴：给每条轨迹一个单独的子图，上下排列并共用一条时间轴；或者把每条轨迹除以它自己的第一个值，使两者都从"
+" 1 开始，共用一条轴。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"When plotting three or more trajectories that are in the same numeric range, there are two "
+"layouts, and what the reader must compare decides between them. On one pair of axes the "
+"trajectories share the vertical scale, so the reader compares their levels: which one is higher, "
+"and where they cross. With several :index:`parallel axes <pair: parallel axes; visualization>` "
+"(one panel for each trajectory, stacked on a shared time axis) no trajectory hides another, so the"
+" reader sees the shape of each one. The panels keep one time scale, so the reader compares when "
+"the trajectories change by :ref:`position on a common scale "
+"<visualization_ranking_of_judgements>`. On one pair of axes, three or more trajectories can cross "
+"so often that neither comparison is easy."
+msgstr ""
+"绘制数值范围相同的三条或更多轨迹时，有两种布局，选择哪一种取决于读者必须比较什么。画在同一坐标系中时，各条轨迹共用竖直标度，因此读者比较的是它们的水平：哪一条更高，在哪里交叉。使用多条\\ "
+":index:`平行轴 <pair: parallel axes; visualization>`\\ "
+"时（每条轨迹一个子图，上下排列并共用一条时间轴），没有哪条轨迹会遮住另一条，因此读者可以看到每条轨迹的形状。各子图保持同一时间标度，因此读者可以通过\\ :ref:`共同标度上的位置 "
+"<visualization_ranking_of_judgements>`\\ 来比较各条轨迹在何时发生变化。在同一坐标系中，三条或更多轨迹可能交叉得过于频繁，使这两种比较都不容易。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Three trajectories of 43 samples on one pair of axes, drawn as thick blue, green and orange lines "
+"with large ring markers that cross each other many times. The legend sits below the plot, the "
+"vertical axis runs from 0 to 3, and each label on the time axis carries the year and a time of "
+"0:00."
+msgstr ""
+"同一坐标系中的三条轨迹，各有 43 个样本，用蓝色、绿色和橙色的粗线画出，带有较大的圆环标记，彼此多次交叉。图例位于图的下方，竖轴从 0 到 3，时间轴上的每个标签都带有年份和时刻 0:00。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The previous figure shows this jumbled result, drawn with the default settings of a spreadsheet "
+"package (Apple iWork's *Numbers*, 2009). Differently coloured lines and/or markers may work in "
+"selected instances, but with three trajectories the lines already clutter each other."
+msgstr ""
+"上图显示了这种杂乱的结果，它是用一个电子表格软件包（Apple iWork 的 *Numbers*\\ "
+"，2009）的默认设置绘制的。在某些情况下，使用不同颜色的线和/或标记可能有效，但有三条轨迹时，这些线就已经互相干扰了。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Using different markers, improving the axis labelling, tightening up the axis ranges, and thinning"
+" out the ink improves the chart slightly, as shown next."
+msgstr "使用不同的标记，改进坐标轴的标注，收紧坐标轴的范围，并减少图中的着墨，可以使图稍有改善，如下图所示。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The same three trajectories on one pair of axes, as thin lines in blue, green and orange with a "
+"circle, a square and a diamond as markers. The name of each variable stands at the right end of "
+"its line, the vertical axis runs from 0 to about 2.2, and the time axis is labelled with the day "
+"and the month. The lines still cross each other."
+msgstr ""
+"同样的三条轨迹画在同一坐标系中，用蓝色、绿色和橙色的细线，分别以圆形、方形和菱形作为标记。每个变量的名称写在其曲线的右端，竖轴从 0 到约 2.2，时间轴标注日和月。这些线仍然互相交叉。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"For these three trajectories the version below, with parallel axes, is clearer to interpret: "
+"variables \"Type A\" and \"Type B\" move up and down together, while variable \"Type C\" moves in "
+"the opposite direction. Note how the *y*-axis for \"Type C\" is rescaled to start from its minimum"
+" value, rather than a value of zero."
+msgstr ""
+"对于这三条轨迹，下面使用平行轴的版本更容易解读：变量 \"Type A\" 和 \"Type B\" 一起上升和下降，而变量 \"Type C\" 的变动方向相反。请注意，\"Type C\" 的"
+" *y* 轴重新调整了标度，从它的最小值开始，而不是从零开始。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Use tight limits on the *y*-axis, so that the vertical space is used to show the data. Tight "
+"limits fill each panel with whatever variation its trajectory has, small or large, so the tick "
+"labels are what show the size of the variation. Each trajectory has its own axis here because the "
+"reader compares the shape and timing of the trajectories; when the reader must compare magnitudes "
+"between panels, give the panels the same limits, as in the :ref:`tips on axes and frames "
+"<visualization_axes_and_frames>`."
+msgstr ""
+"*y* "
+"轴的界限要取得紧凑，使竖直方向的空间都用来显示数据。紧凑的界限会使每个子图都被其轨迹的变异填满，无论这种变异是大是小，因此只有刻度标签才能显示变异的大小。这里每条轨迹都有自己的轴，因为读者要比较的是各条轨迹的形状和变化时间；当读者必须比较各子图之间数值的大小时，应给各子图设置相同的界限，如\\"
+" :ref:`关于坐标轴和边框的建议 <visualization_axes_and_frames>`\\ 中所述。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The three trajectories in three panels stacked on one time axis, each as a black line with small "
+"dots and with its own vertical scale. The peaks of Type A and Type B fall at the same samples, and"
+" Type C has a valley at each of those samples. The axis of Type C runs from about 1.1 to 2.0."
+msgstr ""
+"三条轨迹分别画在三个子图中，上下排列在同一时间轴上，每条轨迹都是带小点的黑线，并有自己的竖直标度。Type A 和 Type B 的峰出现在相同的样本处，而 Type C "
+"在这些样本处都是谷。Type C 的轴大约从 1.1 到 2.0。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Using the same data as in the previous tip, sparklines show the shape and the timing of each "
+"sequence in a small space. A sparkline has no axis, so a value can be read only where it is "
+"printed beside the line, and each sparkline has its own vertical range, so heights cannot be "
+"compared between sparklines."
+msgstr ""
+"仍使用上一条建议中的数据，迷你图（\\ *sparkline*\\ "
+"）在很小的空间里显示了每个序列的形状和变化时间。迷你图没有坐标轴，因此只有在线旁印有数值的地方才能读出数值；每个迷你图都有自己的竖直范围，因此不能在迷你图之间比较高度。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Three small line plots without axes, one below the other, for Type A, Type B and Type C. Each line"
+" has a black dot at its first and at its last sample with the value printed beside it, and an "
+"orange dot at its lowest and at its highest sample with the value printed below or above it."
+msgstr ""
+"三幅没有坐标轴的小折线图，上下排列，分别为 Type A、Type B 和 Type "
+"C。每条线在第一个样本和最后一个样本处有黑点，旁边印有数值；在最低和最高的样本处有橙色点，数值印在其下方或上方。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Sparklines are small graphics that carry a high :index:`density of information <pair: data "
+"density; visualization>`. Tufte, who introduced them, quotes a cartographer's figure that the eye "
+"can distinguish marks 0.1 mm apart, which is 100 per linear centimeter and 10000 per square "
+"centimeter. These :index:`sparklines <pair: sparklines; visualization>` show the same data as the "
+"previous plots in a fraction of the space, and are easy to consume on hand-held devices such as "
+"cellphones and tablet computing devices that are common in chemical plants and other engineering "
+"facilities. Read more about them in `Tufte's essay on sparklines "
+"<https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_."
+msgstr ""
+"迷你图是承载高\\ :index:`信息密度 <pair: data density; visualization>`\\ 的小型图形。提出迷你图的 Tufte "
+"引用了一位制图学家给出的数字：人眼可以分辨相距 0.1 mm 的标记，即每厘米长度上 100 个，每平方厘米 10000 个。这些\\ :index:`迷你图 <pair: sparklines;"
+" visualization>`\\ 只用很小一部分空间，就显示了与前面各图相同的数据，并且在手机和平板电脑等手持设备上也便于阅读，而这些设备在化工厂和其他工程设施中很常见。更多内容见 "
+"`Tufte 关于迷你图的文章 <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-"
+"tufte/>`__\\ 。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"When plotting money values over time (e.g. sales of your product over the past 10 years), adjust "
+"for :index:`inflation effects <single: inflation; adjusting for>` by dividing by the consumer "
+"price index or an appropriate factor. Distortions due to inflation can be very misleading, as this"
+" `example of retail sales shows <https://people.duke.edu/~rnau/411infla.htm>`_. For Canadians, "
+"here is a `Canadian inflation calculator <https://www.bankofcanada.ca/rates/related/inflation-"
+"calculator>`_ from the Bank of Canada that can help you. For most countries you can almost "
+"certainly find something similar from the country's national bank or a government office."
+msgstr ""
+"绘制金额随时间的变化时（例如您的产品在过去 10 年中的销售额），应通过除以消费者价格指数或某个适当的系数，对\\ :index:`通货膨胀的影响 <single: inflation; "
+"adjusting for>`\\ 进行调整。通货膨胀造成的失真可能非常容易引起误解，正如\\ `这个零售额的例子所示 "
+"<https://people.duke.edu/~rnau/411infla.htm>`__\\ 。对于加拿大人，Bank of Canada 提供了一个\\ `加拿大通货膨胀计算器 "
+"<https://www.bankofcanada.ca/rates/related/inflation-calculator>`__\\ "
+"，可供使用。对于大多数国家，几乎肯定可以从该国的中央银行或某个政府机构找到类似的工具。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"If you ever ask yourself, \"Why are we being shown so little?\" then you must request more data "
+"before and after the time period or current sequence shown. A typical example is stock-price data "
+"(see :ref:`example figure of Apple's stock <visualization-apple-stock>`). There are numerous "
+"graphical \"lies\" in magazines and reports where the plot shows a drastic change in trend, but in"
+" the context of prior data, that trend is a small aberration. Again, the brain discerns signal "
+"from noise only when it has context. Ask for the extra context, or look for it, if not provided."
+msgstr ""
+"如果您曾经问自己：“为什么只给我们看这么少？”，那么就必须要求查看所显示的时间段或当前序列之前和之后的更多数据。一个典型的例子是股价数据（见\\ :ref:`Apple 股票的示例图 "
+"<visualization-apple-stock>`\\ "
+"）。杂志和报告中有许多图形“谎言”：图中显示趋势发生了剧烈变化，但放到先前数据的背景中来看，这一趋势只是一个很小的偏离。同样，只有在有背景的情况下，大脑才能把信号与噪声区分开。如果没有提供额外的背景，就要求提供，或者自己去查找。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Four time-series plots of one stock price, in dollars, each with a title. Panel 1, Got to buy some"
+" of this stock!, shows a rise from 11 to 17 dollars between January and March. Panel 2, But, here "
+"is some more context, shows about two years: the rise is followed by a fall. Panel 3, And, even "
+"further context, shows 1989 to 1993, with the price between 6 and 18 dollars. Panel 4, To finish: "
+"all available data, shows about twenty years, at the end of which the price passes 200 dollars. "
+"Two vertical lines in panels 2, 3 and 4 mark the period of panel 1."
+msgstr ""
+"同一只股票价格的四幅时间序列图，单位为美元，每幅都有标题。第 1 幅，Got to buy some of this stock!（得买一些这只股票！），显示一月至三月间从 11 美元上升到 17"
+" 美元。第 2 幅，But, here is some more context（不过，这里有更多背景），显示约两年的数据：上升之后是下跌。第 3 幅，And, even further "
+"context（还有更多的背景），显示 1989 年至 1993 年，价格在 6 到 18 美元之间。第 4 幅，To finish: all available "
+"data（最后：所有可用的数据），显示约二十年的数据，在这段时间的末尾价格超过 200 美元。第 2、3 和 4 幅图中的两条竖线标出第 1 幅图的时间段。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Give each tag its own panel, and show the batch against the other batches. This is one answer to "
+"the batch question at the :ref:`start of this chapter <visualization_usage_examples>`, drawn here "
+"in three steps for an industrial polymerization reactor: 55 batches, ten tags and 100 samples per "
+"batch, with the values supplied scaled. The same data are analysed in a :ref:`batch case study "
+"<APPS_batch_case_dupont>`."
+msgstr ""
+"给每个变量（\\ *tag*\\ ）一个单独的子图，并把该批次与其他批次画在一起比较。这是对\\ :ref:`本章开头 <visualization_usage_examples>`\\ "
+"关于批次的问题的一种回答，这里针对一个工业聚合反应器分三步画出：55 个批次，十个变量，每个批次 100 个样本，所提供的数值已经过缩放。同样的数据在一个\\ :ref:`批次案例研究 "
+"<APPS_batch_case_dupont>`\\ 中进行了分析。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"Ten trajectories of batch 54 drawn as ten coloured lines on one pair of axes, with a legend of the"
+" ten tag names; the lines cross each other many times."
+msgstr "批次 54 的十条轨迹，用十条彩色线画在同一坐标系中，图例中有十个变量的名称；这些线彼此多次交叉。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The ten tags of batch 54 on one pair of axes. The lines cross, and each one needs the legend to "
+"identify it. The tags fit on one axis only because the values were supplied scaled: temperatures, "
+"pressures and flows in their own units would not."
+msgstr ""
+"批次 54 "
+"的十个变量画在同一坐标系中。这些线互相交叉，每条线都需要借助图例来识别。这些变量之所以能画在同一条轴上，只是因为所提供的数值已经过缩放：如果温度、压力和流量使用各自的单位，就无法这样画。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The ten trajectories of batch 54 in ten small panels, two rows of five, each panel with its own "
+"vertical scale and all on the same time axis."
+msgstr "批次 54 的十条轨迹，画在十个小的子图中，分为两行，每行五个，每个子图有自己的竖直标度，并且都使用相同的时间轴。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The same batch with one panel per tag. The panels share the time axis and each has its own "
+"vertical scale, so every trajectory can be read. Nothing here shows whether batch 54 ran as the "
+"other batches did."
+msgstr "同一批次，每个变量一个子图。各子图共用时间轴，并各有自己的竖直标度，因此每条轨迹都可以看清楚。但这里没有任何信息能说明批次 54 的运行情况是否与其他批次相同。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The same ten panels with the other 54 batches as thin grey lines behind batch 54; in the Press-1 "
+"panel batch 54 steps up near sample 20 while most batches are high from the first sample, and in "
+"the TempC-1 panel batch 54 ends above most of the other batches."
+msgstr ""
+"同样的十个子图，其他 54 个批次用灰色细线画在批次 54 的后面；在 Press-1 子图中，批次 54 在样本 20 附近阶跃上升，而大多数批次从第一个样本起就处于高值；在 TempC-1 "
+"子图中，批次 54 结束时高于其他大多数批次。"
+
+#: data-visualization/time-series-plots.rst
+msgid ""
+"The same panels with the other 54 batches in grey behind batch 54. The grey lines are thin and "
+"transparent, so they darken where many batches run together. Batch 54 reaches pressure in "
+"``Press-1`` about 20 samples after most batches, and its cooling-medium temperature ``TempC-1`` "
+"ends above theirs. The grey lines that follow it in both panels are five more batches. The "
+"laboratory found five of these six batches, 50 to 55, well outside the quality limit."
+msgstr ""
+"同样的子图，其他 54 个批次用灰色画在批次 54 的后面。灰色线又细又透明，因此在许多批次重合的地方颜色较深。在 ``Press-1`` 中，批次 54 达到压力的时间比大多数批次晚约 20 "
+"个样本，而它的冷却介质温度 ``TempC-1`` 在结束时高于大多数批次。在两个子图中与它走势相同的灰色线是另外五个批次。实验室发现，在批次 50 到 55 "
+"这六个批次中，有五个远远超出质量限值。"

@@ -1,0 +1,518 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares models with a single x-variable"
+msgstr "変数 x が一つの最小二乗モデル"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The general linear least squares model is a very useful tool (in the right circumstances), and it "
+"is the workhorse for a number of algorithms in data analysis."
+msgstr "一般の線形最小二乗モデルは（適切な状況では）非常に役に立つ道具で、データ解析の多くのアルゴリズムの土台になっています。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This part covers the relationship between two variables only: :math:`x` and :math:`y`. In a "
+":ref:`later part on general least squares <LS_multiple_X_MLR>` we will consider more than two "
+"variables and use matrix notation. But we start off slowly here, looking first at the details for "
+"relating two variables."
+msgstr ""
+"この部分では、二つの変数 :math:`x` と :math:`y` の関係だけを扱います。\\ :ref:`後で一般の最小二乗を扱う部分 <LS_multiple_X_MLR>`\\ "
+"では、三つ以上の変数を考え、行列の記法を使います。ここではゆっくり始めることにして、まず二つの変数を関係づける方法を詳しく見ていきます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "We will follow these steps:"
+msgstr "次の手順で進めます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Model definition (this subsection)"
+msgstr "モデルの定義（この小節）"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Building the model"
+msgstr "モデルの構築"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Interpretation of the model parameters and model outputs (coefficients, :math:`R^2`, and standard "
+"error :math:`S_E`)"
+msgstr "モデルのパラメーターとモデルの出力（係数、\\ :math:`R^2`\\ 、標準誤差 :math:`S_E`\\ ）の解釈"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Consider the effect of unusual and influential data"
+msgstr "通常と異なるデータや影響の大きいデータの作用を考える"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Assessment of model residuals"
+msgstr "モデルの残差の評価"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The least squares model postulates that there is a linear relationship between measurements in "
+"vector :math:`x` and vector :math:`y` of the form:"
+msgstr "最小二乗モデルでは、ベクトル :math:`x` の測定値とベクトル :math:`y` の測定値の間に、次の形の線形の関係があると仮定します。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
+"(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
+"term is a random error, different for every observation; its variance is a third unknown "
+"parameter. The :math:`\\epsilon` term represents any unmodelled components of the linear model, "
+"measurement error, and is simply called *the error* term. Notice that the error is not due to "
+":math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on "
+":ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between "
+":math:`x` and :math:`y` then :math:`\\beta_1 = 0`."
+msgstr ""
+":math:`\\beta_0` と :math:`\\beta_1` の項は\\ **母集団**\\ のパラメーターで、未知です（\\ :ref:`単変量統計についての節 "
+"<univariate-population>`\\ を参照）。\\ :math:`\\epsilon` "
+"の項はランダムな誤差で、観測ごとに異なります。その分散が、三つ目の未知のパラメーターです。\\ :math:`\\epsilon` の項は、線形モデルで表されていない成分や測定誤差を表し、単に\\"
+" **誤差**\\ 項と呼ばれます。誤差は :math:`x` によるものではなく、\\ :math:`y` を当てはめるときの誤差であることに注意してください。この点には、\\ "
+":ref:`最小二乗の仮定 <LS-assumptions>`\\ についての節で再び触れます。また、\\ :math:`x` と :math:`y` の間に関係がなければ、\\ "
+":math:`\\beta_1 = 0` です。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We develop **the least squares method** to estimate these parameters; these estimates are defined "
+"as :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = \\hat{\\beta_1}` and :math:`e = \\hat{\\epsilon}`. "
+"Using this new nomenclature we can write, for a given observation :math:`i`:"
+msgstr ""
+"これらのパラメーターを推定するために、\\ **最小二乗法**\\ を導きます。推定値は :math:`b_0 = \\hat{\\beta_0}`\\ 、\\ :math:`b_1 = "
+"\\hat{\\beta_1}`\\ 、\\ :math:`e = \\hat{\\epsilon}` と定義します。この新しい記号を使うと、ある観測 :math:`i` "
+"について、次のように書けます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A least squares line with an observed value, its fitted value and the residual labelled"
+msgstr "最小二乗直線と、観測値、その当てはめ値、残差を示した図"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Presuming we have calculated estimates |b0| and |b1| we can use the model with a new "
+"x-observation, :math:`x_i`, and predict its corresponding :math:`\\hat{y}_i`. The error value, "
+":math:`e_i`, is generally non-zero, indicating our prediction estimate of :math:`\\hat{y}_i` is "
+"not exact. All this new nomenclature is illustrated in the figure."
+msgstr ""
+"推定値 |b0| と |b1| を計算してあれば、モデルを新しい x の観測値 :math:`x_i` に使って、対応する :math:`\\hat{y}_i` を予測できます。誤差の値 "
+":math:`e_i` は一般にゼロではなく、これは予測値 :math:`\\hat{y}_i` が正確ではないことを示しています。これらの新しい記号は、すべて図に示してあります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Minimizing errors as an objective"
+msgstr "誤差の最小化を目的とする"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Our immediate aim however is to calculate the |b0| and |b1| estimates from the :math:`n` pairs of "
+"data collected: :math:`(x_i, y_i)`."
+msgstr "ただし、当面の目的は、集めた :math:`n` 組のデータ :math:`(x_i, y_i)` から、推定値 |b0| と |b1| を計算することです。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Here are some valid approaches, usually called objective functions for making the :math:`e_i\\,` "
+"values small. One could use:"
+msgstr ":math:`e_i\\,` の値を小さくするには、次のような方法があり、これらは普通、目的関数と呼ばれます。たとえば、次のものを使えます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ":math:`\\sum_{i=1}^{n}{(e_i)^2}`, which leads to the least squares model"
+msgstr ":math:`\\sum_{i=1}^{n}{(e_i)^2}`\\ 。これを使うと最小二乗モデルになる"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "sum of perpendicular distances to the line :math:`y = b_0 + b_1 x`"
+msgstr "直線 :math:`y = b_0 + b_1 x` までの、直線に直角に測った距離の和"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+":math:`\\sum_{i=1}^{n}{|e_i|}`, known as the least absolute deviations model, or the :math:`l`-1 "
+"norm problem"
+msgstr ":math:`\\sum_{i=1}^{n}{|e_i|}`\\ 。最小絶対偏差モデル、または :math:`l`-1 ノルムの問題として知られる"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"*least median of squared error* model, which is a robust form of least squares that is far less "
+"sensitive to outliers."
+msgstr "**二乗誤差の中央値を最小にする**\\ モデル。最小二乗法の頑健な形で、外れ値の影響をはるかに受けにくい。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The traditional least squares model, the first objective function listed, has the lowest variance "
+"for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, "
+"provided the errors have a mean of zero, the same variance at every :math:`x`, and are "
+"uncorrelated with each other (this result is known as the Gauss-Markov theorem; of the "
+":ref:`assumptions listed later <LS-assumptions>`, it does not need the errors to be normally "
+"distributed). The low variance of these parameter estimates is very desirable, for both model "
+"interpretation and using the model. The other objective functions are good alternatives and may be"
+" useful in many situations, particularly the last alternative."
+msgstr ""
+"従来の最小二乗モデル、つまり上に挙げた最初の目的関数では、\\ :math:`y` の値について線形で不偏なすべての推定量の中で、\\ |b0| と |b1| "
+"の分散が最も小さくなります。ただし、誤差の平均がゼロで、どの :math:`x` でも分散が同じで、互いに相関がないことが条件です（この結果はガウス・マルコフの定理として知られています。\\ "
+":ref:`後で挙げる仮定 <LS-assumptions>`\\ "
+"のうち、誤差が正規分布に従うという仮定は必要ありません）。これらのパラメーターの推定値の分散が小さいことは、モデルを解釈するためにも、モデルを使うためにも、非常に望ましいことです。ほかの目的関数も良い代替手段であり、多くの場面で役に立つ可能性があります。特に最後のものがそうです。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Other reasons for so much focus on the least squares alternative is because it is computationally "
+"tractable by hand and very fast on computers, and it is easy to prove various mathematical "
+"properties. The other forms take much longer to calculate, almost always have to be done on a "
+"computer, may have multiple solutions, the solutions can change dramatically given small "
+"deviations in the data (unstable, high variance solutions), and the mathematical proofs are "
+"difficult. Also the interpretation of the least squares objective function is suitable in many "
+"situations: it penalizes deviations quadratically; i.e. large deviations much more than the "
+"smaller deviations."
+msgstr ""
+"最小二乗法がこれほど重視される理由は、ほかにもあります。手計算でも扱うことができ、コンピューターでは非常に速く計算でき、さまざまな数学的性質を簡単に証明できるからです。ほかの形は、計算にはるかに長い時間がかかり、ほとんどの場合コンピューターで計算しなければならず、解が複数あることもあります。また、データがわずかに変わるだけで解が大きく変わることがあり（不安定で分散の大きい解）、数学的な証明も困難です。さらに、最小二乗の目的関数の意味は、多くの場面に適しています。偏差に対して二次のペナルティーを与える、つまり、大きい偏差には小さい偏差よりはるかに大きいペナルティーを与えるからです。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can read more about least squares alternatives in the book by Birkes and Dodge: \"Alternative "
+"Methods of Regression\" (Wiley, 1993)."
+msgstr ""
+"最小二乗法に代わる方法については、Birkes と Dodge の本 \"Alternative Methods of Regression\" (Wiley, 1993) "
+"に詳しい説明があります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Solving the least squares problem and interpreting the model"
+msgstr "最小二乗問題を解き、モデルを解釈する"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Having settled on the least squares objective function, let's construct the problem as an "
+"optimization problem and understand its characteristics."
+msgstr "最小二乗の目的関数を使うと決めたので、この問題を最適化問題として表し、その特徴を理解しましょう。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The least squares problem can be posed as an :index:`unconstrained optimization` problem:"
+msgstr "最小二乗問題は、\\ :index:`制約なし最適化 <unconstrained optimization>`\\ の問題として表すことができます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Returning to our example of the gas cylinder. In this case we know that :math:`\\beta_0 = 0` from "
+"theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect "
+":math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`, where :math:`n` in "
+"this one expression is the amount of gas, 14.1 mol, and not the number of data pairs. So construct"
+" equally spaced points of :math:`5.3 \\leq b_1 \\leq 6.4`, set :math:`b_0 = 0`. Then calculate the"
+" objective function using the :math:`(x_i, y_i)` data points recorded earlier using "
+":eq:`define-2-LS-optimization`."
+msgstr ""
+"ガスボンベの例に戻ります。この場合、理論的な原理から :math:`\\beta_0 = 0` であることが分かっています。そこで、上の問題は、\\ |b1| "
+"について試行錯誤で解くことができます。\\ :math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 "
+"\\text{~mol})(8.314 \\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}` "
+"になると予想されます。この式の中だけは、\\ :math:`n` はデータの組の数ではなく、気体の量 14.1 mol を表します。そこで、\\ :math:`5.3 \\leq b_1 "
+"\\leq 6.4` の範囲に等間隔の点を作り、\\ :math:`b_0 = 0` とします。そして、前に記録したデータ点 :math:`(x_i, y_i)` を使い、\\ "
+":eq:`define-2-LS-optimization` によって目的関数を計算します。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares objective function values from a grid search over the slope coefficient"
+msgstr "傾きの係数についての格子探索で得た、最小二乗の目的関数の値"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid search, which is close "
+"to the theoretically expected value of 5.86 kPa/K."
+msgstr ":math:`b_1` の最もよい推定値は、格子探索での最小値をとる 5.84 です。これは、理論的に予想される値 5.86 kPa/K に近い値です。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the "
+"objective function values at all points on the grid. The least squares objective function is "
+"shaped like a bowl for these cases, and a unique minimum will be found as long as there is "
+"variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex "
+"optimization; least squares>`."
+msgstr ""
+"|b0| と |b1| "
+"の両方を変える場合には、格子を作り、格子上のすべての点で目的関数の値を表にすることができます。このような場合、最小二乗の目的関数はお椀のような形になります。この目的関数は\\ :index:`凸 "
+"<pair: convex optimization; least squares>`\\ なので、\\ :math:`x` のデータにばらつきがある限り、ただ一つの最小値が見つかります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A three-dimensional plot of a surface in the shape of a bowl, drawn as coloured contour lines. The"
+" two horizontal axes are labelled b0 and b1, and the height of the surface is the value of the "
+"objective function. The surface has one lowest point and rises in every direction away from it."
+msgstr ""
+"お椀の形をした曲面の三次元プロット。色付きの等高線で描いてある。二つの水平軸には b0 と b1 "
+"と書かれ、曲面の高さが目的関数の値である。曲面には最も低い点が一つあり、そこからどの方向に離れても高くなる。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The above figure shows the general nature of the :index:`least-squares objective function <pair: "
+"objective function; least squares>` where the two horizontal axes are for |b0| and |b1|, while the"
+" vertical axis represents the least squares objective function :math:`f(b_0, b_1)`."
+msgstr ""
+"上の図は、\\ :index:`最小二乗の目的関数 <pair: objective function; least squares>`\\ の一般的な形を示しています。二つの水平軸は |b0| "
+"と |b1| で、縦軸は最小二乗の目的関数 :math:`f(b_0, b_1)` です。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The illustration highlights the quadratic nature of the objective function. To find the minimum "
+"analytically we start with equation :eq:`define-2-LS-optimization` and take partial derivatives "
+"with respect to :math:`b_0` and :math:`b_1`, and set those equations to zero. This is a required "
+"condition at any optimal point (see a reference on optimization theory), and leads to 2 equations "
+"in 2 unknowns."
+msgstr ""
+"この図から、目的関数が二次の性質をもつことがよく分かります。最小値を解析的に求めるには、式 :eq:`define-2-LS-optimization` から始めて、\\ :math:`b_0` "
+"と :math:`b_1` について偏微分をとり、それらの式をゼロとおきます。これは、どの最適点でも成り立たなければならない条件です（最適化理論の文献を参照）。これにより、未知数が 2 個の 2 "
+"本の式が得られます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now divide the first line through by :math:`n` (the number of data pairs we are using to estimate "
+"the parameters) and solve that equation for |b0|. Then substitute that into the second line to "
+"solve for |b1|. From this we obtain the parameters that provide the least squares optimum for "
+":math:`f(b_0, b_1)`:"
+msgstr ""
+"次に、一行目の両辺を :math:`n`\\ （パラメーターの推定に使うデータの組の数）で割り、その式を |b0| について解きます。そして、それを二行目に代入して |b1| "
+"について解きます。こうして、\\ :math:`f(b_0, b_1)` の最小二乗の最適点を与えるパラメーターが得られます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Top left: 11 points with three lines: the least squares line, a line with half its slope and the "
+"same intercept, which runs below most points, and a line with half its slope and a higher "
+"intercept, which runs through the middle of the points. Top right: contours of the sum of squares "
+"against the intercept and the slope, a long valley from the upper left to the lower right, with "
+"the three lines marked as points. The least squares line is at the lowest point, the second line "
+"is on the side of the valley, and the third is on its floor. Bottom: the same contours for the sum"
+" of the fourth powers of the errors, the sum of the perpendicular distances, the sum of the "
+"absolute errors and the median of the squared errors. The first is a smooth valley, as for the sum"
+" of squares; the next two are valleys whose contours have corners; the last has many separate low "
+"points. The best line of each lies close to the least squares line."
+msgstr ""
+"左上：11 "
+"個の点と三本の直線。最小二乗直線、傾きがその半分で切片が同じ直線（ほとんどの点の下を通る）、傾きが半分で切片がより大きい直線（点の中央を通る）。右上：切片と傾きに対する平方和の等高線。左上から右下に伸びる長い谷で、三本の直線が点として示されている。最小二乗直線は最も低い点にあり、二つ目の直線は谷の斜面に、三つ目は谷底にある。下：同じ等高線を、誤差の四乗の和、直角に測った距離の和、絶対誤差の和、二乗誤差の中央値について描いたもの。最初のものは、平方和と同じように滑らかな谷である。次の二つは、等高線に角のある谷である。最後のものには、離れた低い点がたくさんある。どれも、最もよい直線は最小二乗直線の近くにある。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Every line is one point on the bowl, which is seen from above: darker is lower. The bowl is a long"
+" valley. Halving the slope alone goes up its side; halving the slope and raising the intercept "
+"stays near its floor, and fits almost as well as the least squares line. The other :ref:`objective"
+" functions <LS_objective_functions>` have a bowl of another shape, and another best line. That of "
+"the median has many separate low points, so a small change in the data can move its best line far."
+msgstr ""
+"どの直線も、お椀の上の一つの点である。お椀は上から見ており、色が濃いほど低い。お椀は長い谷になっている。傾きだけを半分にすると谷の斜面を上る。傾きを半分にして切片を大きくすると谷底の近くにとどまり、最小二乗直線とほぼ同じくらいよく当てはまる。ほかの\\"
+" :ref:`目的関数 <LS_objective_functions>`\\ "
+"では、お椀の形も、最もよい直線も異なる。中央値の目的関数には離れた低い点がたくさんあるので、データが少し変わるだけで、最もよい直線が大きく動くことがある。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Verify for yourself that**:"
+msgstr "**次のことを自分で確かめてください**\\ ："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-partials` shows :math:`\\sum_i{e_i} = 0`, also "
+"implying the average error is zero."
+msgstr ""
+"式 :eq:`define-2-LS-b0-b1-partials` の最初の部分は :math:`\\sum_i{e_i} = 0` を示しており、誤差の平均がゼロであることも意味している。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-result` shows that the straight line equation "
+"passes through the mean of the data :math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` "
+"without error."
+msgstr ""
+"式 :eq:`define-2-LS-b0-b1-result` の最初の部分は、直線の式が、データの平均 :math:`(\\overline{\\mathrm{x}}, "
+"\\overline{\\mathrm{y}})` を誤差なしで通ることを示している。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"From second part of equation :eq:`define-2-LS-b0-b1-partials` prove to yourself that "
+":math:`\\sum_i{(x_i e_i)} = 0`, just another way of saying the dot product of the :math:`x`-data "
+"and the error, :math:`x^Te`, is zero."
+msgstr ""
+"式 :eq:`define-2-LS-b0-b1-partials` の二つ目の部分から、\\ :math:`\\sum_i{(x_i e_i)} = 0` "
+"であることを自分で証明する。これは、\\ :math:`x` のデータと誤差の内積 :math:`x^Te` がゼロであることの、別の言い方にすぎない。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Also prove and *interpret* that :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`, the dot product of the "
+"predictions and the errors is zero."
+msgstr "また、\\ :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`\\ 、つまり予測値と誤差の内積がゼロであることを証明し、その意味を\\ **解釈**\\ する。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are"
+" correlated - you cannot estimate them independently. This holds whenever the mean of the "
+":math:`x`-data is not zero: :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`, so centering the :math:`x`-data "
+"removes the correlation."
+msgstr ""
+"パラメーターの推定値 |b0| は |b1| の値によって変わることに注意する。このことを、推定値に相関があるといい、二つを互いに独立に推定することはできない。これは、\\ :math:`x` "
+"のデータの平均がゼロでなければ必ず成り立つ。\\ :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}` なので、\\ :math:`x` "
+"のデータを中心化すれば、この相関はなくなる。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can also compute the second derivative of the objective function to confirm that the optimum "
+"is indeed a minimum."
+msgstr "目的関数の二階微分を計算して、最適点が確かに最小値であることを確かめることもできる。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Remarks**:"
+msgstr "**補足**\\ ："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What units does parameter estimate :math:`b_1` have?"
+msgstr "パラメーターの推定値 :math:`b_1` の単位は何ですか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The units of :math:`y` divided by the units of :math:`x`."
+msgstr ":math:`y` の単位を :math:`x` の単位で割ったものです。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Recall the :ref:`temperature and pressure example <LS_covariance>`: let  :math:`\\hat{p}_i = b_0 +"
+" b_1 T_i`:"
+msgstr ":ref:`温度と圧力の例 <LS_covariance>`\\ を思い出してください。\\ :math:`\\hat{p}_i = b_0 + b_1 T_i` とします。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_1`?"
+msgstr "係数 :math:`b_1` はどのように解釈できますか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A one Kelvin increase in temperature is associated, on average, with an increase of :math:`b_1` "
+"kPa in pressure."
+msgstr "温度が一ケルビン上がると、平均して、圧力が :math:`b_1` kPa 上がるという関連があります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_0`?"
+msgstr "係数 :math:`b_0` はどのように解釈できますか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"It is the expected pressure when temperature is zero. Note: often the data used to build the model"
+" are not close to zero, so this interpretation may have no meaning."
+msgstr "温度がゼロのときに予想される圧力です。注意：モデルの構築に使うデータはゼロの近くにないことが多いので、この解釈には意味がない場合があります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(x_i e_i)} = x^T e = 0` (i.e. the dot product is zero):"
+msgstr ":math:`\\sum_i{(x_i e_i)} = x^T e = 0`\\ （つまり内積がゼロ）であることは、何を意味しますか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The residuals are uncorrelated with the input variables, :math:`x`: no linear relationship with "
+":math:`x` is left in the residuals. Curvature or a changing spread can remain, which is why the "
+"residuals are plotted against :math:`x` when the model is :ref:`investigated <LS-model-"
+"linearity>`."
+msgstr ""
+"残差は入力変数 :math:`x` と相関がありません。つまり、残差には :math:`x` "
+"との線形の関係が残っていません。しかし、曲がりや、散らばりの変化は残っている可能性があります。モデルを\\ :ref:`調べる <LS-model-linearity>`\\ ときに、残差を "
+":math:`x` に対してプロットするのはこのためです。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`"
+msgstr ":math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0` であることは、何を意味しますか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :index:`fitted values <pair: fitted value; least squares>` are uncorrelated with the "
+"residuals."
+msgstr ":index:`当てはめ値 <pair: fitted value; least squares>`\\ は残差と相関がありません。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "How could the denominator term for :math:`b_1` equal zero?  And what would that mean?"
+msgstr ":math:`b_1` の分母の項がゼロになるのはどのような場合ですか。また、それは何を意味しますか。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This shows that as long as there is variation in the :math:`x`-data that we will obtain a "
+"solution. With no variation in the :math:`x`-data there is no unique solution: every line through "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` fits equally well."
+msgstr ""
+"これは、\\ :math:`x` のデータにばらつきがある限り、解が得られることを示しています。\\ :math:`x` のデータにばらつきがなければ、ただ一つの解はありません。\\ "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` を通るどの直線も、同じようによく当てはまります。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Example"
+msgstr "例"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will refer back to the following example several times. The data are the first of the four data"
+" sets in F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`_\", *The American Statistician*, **27** (1), "
+"17-21, 1973. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the "
+"given data. Also calculate the predicted value of :math:`\\hat{y}_i` when :math:`x_i = 5.5`"
+msgstr ""
+"次の例は、この後で何度か使います。データは、F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`__\", *The American Statistician*, **27** (1), "
+"17-21, 1973 にある四つのデータセットの最初のものです。与えられたデータから、モデル :math:`y = b_0 + b_1 x` の最小二乗推定値を計算してください。また、\\ "
+":math:`x_i = 5.5` のときの予測値 :math:`\\hat{y}_i` も計算してください。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Scatter plot of the 11-point example data"
+msgstr "11 点の例のデータの散布図"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "To calculate the least squares model:"
+msgstr "最小二乗モデルを計算するには、次のようにします。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "When :math:`x_i = 5.5`, then :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+msgstr ":math:`x_i = 5.5` のとき、\\ :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A larger example: predicting vapour pressure"
+msgstr "より大きな例：蒸気圧の予測"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For larger data sets, the ``OLS`` class from the `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book) "
+"provides a convenient API that fits naturally with Pandas data frames. It follows the scikit-learn"
+" estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_`` "
+"attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are "
+"specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses "
+"``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression`` "
+"does not provide. We will use it again on the `distillation tower "
+"<https://openmv.net/info/distillation-tower>`_ data set introduced in the :ref:`prior section "
+"<LS_correlation_matrix_in_python>`."
+msgstr ""
+"大きなデータセットには、\\ `process_improve <https://github.com/kgdunn/process-improve>`__ パッケージ（本書に付属する "
+"Python ライブラリ）の ``OLS`` クラスが便利な API を提供しており、Pandas のデータフレームとともに自然に使えます。このクラスは scikit-learn "
+"の推定器の規約に従っています。\\ ``fit``\\ 、\\ ``predict``\\ 、\\ ``score`` の各メソッドと ``intercept_`` 属性は、scikit-"
+"learn の ``LinearRegression`` クラスと同じように動作します。\\ ``OLS`` に固有の点は二つあります。当てはめた係数は ``coefficients_`` "
+"に保存されます（scikit-learn では ``coef_``\\ ）。また、当てはめたモデルを print すると、当てはめの要約が表示されます。\\ "
+"``LinearRegression`` にはこの機能がありません。このクラスを、\\ :ref:`前の節 <LS_correlation_matrix_in_python>`\\ で紹介した\\"
+" `蒸留塔 <https://openmv.net/info/distillation-tower>`__\\ のデータセットにもう一度使います。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Good statistical practice is to split the data: build the model on one part, then test it on "
+"unseen data. Otherwise we get an inflated sense of how well the model performs. The ``.iloc`` "
+"accessor in Pandas selects rows by position, so we use it to split the 253 observations into a "
+"\"build\" partition (the first 150 rows) and a \"test\" partition (the remaining rows):"
+msgstr ""
+"データを分割することは、統計の良い慣行です。一部のデータでモデルを構築し、次に、モデルがまだ見ていないデータで試します。そうしないと、モデルの性能を過大に評価してしまいます。Pandas の "
+"``.iloc`` アクセサーは位置によって行を選ぶので、これを使って 253 個の観測を、「build」（モデル構築用）の部分（最初の 150 "
+"行）と「test」（テスト用）の部分（残りの行）に分割します。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now fit a single-variable least squares model that uses ``InvTemp3`` (1000 divided by the "
+"temperature ``Temp9``, which is in degrees Fahrenheit) to predict ``VapourPressure``. The double-"
+"bracket idiom ``build[[\"InvTemp3\"]]`` returns a one-column data frame (a 2-D :math:`n \\times 1`"
+" table). ``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one "
+"column itself, but the 2-D form is the one scikit-learn requires for the predictor matrix "
+":math:`\\mathbf{X}`, and it is the form used for the predictor matrix in the rest of this chapter."
+" Passing the data frame, rather than its ``.values`` array, lets ``OLS`` keep the column names and"
+" use them in its printed summary:"
+msgstr ""
+"次に、\\ ``InvTemp3``\\ （1000 を温度 ``Temp9`` で割ったもの。この温度の単位は華氏の度）を使って ``VapourPressure`` "
+"を予測する、変数が一つの最小二乗モデルを当てはめます。角括弧を二重にする書き方 ``build[[\"InvTemp3\"]]`` は、一列のデータフレーム（2 次元の :math:`n "
+"\\times 1` の表）を返します。予測変数が一つの場合、\\ ``OLS.fit`` は 1 次元のシリーズも受け付けて、自動的に一列の形に変えます。しかし、scikit-learn "
+"が予測変数の行列 :math:`\\mathbf{X}` に求めるのは 2 次元の形であり、この章の残りの部分でも、予測変数の行列にはこの形を使います。\\ ``.values`` "
+"の配列ではなくデータフレームを渡すと、\\ ``OLS`` は列の名前を保持し、表示する要約でその名前を使うことができます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will return to this model in the :ref:`next section <standard-error-section>` to inspect its "
+"residuals, its standard error, and its :math:`R^2` value, and again in the section on "
+":ref:`multiple linear regression <LS_multiple_X_MLR>` to extend it with a second predictor."
+msgstr ""
+"このモデルには\\ :ref:`次の節 <standard-error-section>`\\ で再び戻り、残差、標準誤差、\\ :math:`R^2` の値を調べます。さらに、\\ "
+":ref:`重回帰 <LS_multiple_X_MLR>`\\ の節でも使い、二つ目の予測変数を加えて拡張します。"

@@ -50,14 +50,14 @@ msgstr ""
 
 #: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
 msgid ""
-"*Colleague*: The current production settings for our food product gives us good shelf life, but "
-"the energy used is high. How can we determine other settings (factors) that give long shelf life "
-"but reduce the energy consumed?"
+"*Colleague*: The current production settings for our food product give us good shelf life, but the"
+" energy used is high. How can we determine other settings (factors) that give long shelf life but "
+"reduce the energy consumed?"
 msgstr ""
 "*Collègue*\\  : Les réglages de production actuels de notre produit alimentaire nous donnent une "
-"bonne durée de conservation, mais l'énergie consommée est élevée. Comment déterminer d'autres "
-"réglages (facteurs) qui donnent une longue durée de conservation tout en réduisant l'énergie "
-"consommée ?"
+"bonne durée de conservation, mais la consommation d'énergie est élevée. Comment déterminer "
+"d'autres réglages (facteurs) qui donnent une longue durée de conservation tout en réduisant "
+"l'énergie consommée ?"
 
 #: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
 msgid ""

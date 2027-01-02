@@ -26,7 +26,7 @@ The range over which they will be varied is given in the table. This range was i
 
 	.. _kg-standard-order:
 
-	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start all runs at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
+	Write down the coded runs in standard order, also called :index:`Yates order`, which alternates the sign of the first variable the fastest and the last variable the slowest. By convention we start with all factors at their low levels and finish off with all factors at their high levels. There will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the :math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` experiments (runs). **We perform the actual experiments in random order**, but always write the table in this standard order.
 
 	.. tabularcolumns:: |c|c|c|c|
 

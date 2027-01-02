@@ -1,0 +1,52 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid "Statistical tables for the normal- and t-distribution"
+msgstr "Tabelas estatísticas da distribuição normal e da distribuição t"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"A page of statistical tables. The upper part, for the normal distribution, has two plots of the "
+"cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot"
+" goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area"
+" to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z "
+"from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from "
+"0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the "
+"distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of "
+"the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, "
+"0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are "
+"0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58."
+msgstr ""
+"Uma página de tabelas estatísticas. A parte de cima, para a distribuição normal, tem dois gráficos"
+" da área acumulada q sob a distribuição normal em função de z, de -3 a 3: no gráfico da esquerda, "
+"uma seta vai de um valor de z até a sua área, norm.cdf(z); no gráfico da direita, uma seta vai de "
+"uma área até o seu valor de z, norm.ppf(q). Abaixo do gráfico da esquerda, uma tabela dá a área "
+"para 19 valores de z, de -3,00 (0,001350) a 3,00 (0,9987). Abaixo do gráfico da direita, uma "
+"tabela dá z para 19 áreas, de 0,001 (-3,090) a 0,999 (3,090). A parte de baixo, para a "
+"distribuição t, tem um gráfico da distribuição com a área da cauda direita além de z sombreada e "
+"uma tabela de z para 17 valores dos graus de liberdade, de 1 a 60 e infinito, nas linhas, e para "
+"áreas da cauda de 0,4; 0,25; 0,1; 0,05; 0,025; 0,01 e 0,005 nas colunas. Com infinitos graus de "
+"liberdade, os valores são 0,253; 0,674; 1,28; 1,64; 1,96; 2,33 e 2,58."
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"If interested, this code calculates the values in the two normal distribution tables and draws the"
+" cumulative curve:"
+msgstr ""
+"Se tiver interesse, este código calcula os valores das duas tabelas da distribuição normal e "
+"desenha a curva acumulada:"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"This code calculates the :math:`t`-distribution table and draws the curve of the "
+":math:`t`-distribution with 5 degrees of freedom:"
+msgstr ""
+"Este código calcula a tabela da distribuição :math:`t` e desenha a curva da distribuição :math:`t`"
+" com 5 graus de liberdade:"

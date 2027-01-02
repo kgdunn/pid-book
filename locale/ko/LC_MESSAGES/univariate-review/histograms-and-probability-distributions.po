@@ -262,3 +262,30 @@ msgstr ""
 "같은 난수 1000개로 그린 두 개의 히스토그램. 값들은 대략 -3.5와 3.5 사이에 있으며 0 주변에 모여 있습니다. 왼쪽 히스토그램의 제목은 Frequency "
 "histogram (counts)(도수 히스토그램)이며, 세로축이 각 계급의 개수이고 가장 높은 막대는 약 190입니다. 오른쪽 히스토그램의 제목은 Density "
 "histogram (area = 1)(밀도 히스토그램)이며, 모양은 같지만 세로축이 밀도이고 가장 높은 막대는 약 0.38입니다."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The width of the bins is a choice, and it decides what a histogram can show. The height of a bar "
+"in a density histogram is its count, divided by :math:`N` and by the width of the bin. So the area"
+" of all the bars is 1, whatever the width."
+msgstr ""
+"계급의 폭은 분석하는 사람이 선택하는 것이며, 이 선택에 따라 히스토그램이 보여 줄 수 있는 것이 결정됩니다. 밀도 히스토그램에서 막대의 높이는 개수를 :math:`N` 및 "
+"계급의 폭으로 나눈 값입니다. 따라서 폭이 얼마이든 모든 막대의 면적을 더하면 1입니다."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Six density histograms of the mass of packages, in grams: line A in the top row and line B in the "
+"bottom row, with bins of 80, 20 and 4 g from left to right. With bins of 80 g both lines show one "
+"broad hump around 1100 g. With bins of 20 g line A has one peak near 1100 g, and line B has two "
+"peaks, near 1060 and 1140 g. With bins of 4 g the bars of both lines go up and down from one bin "
+"to the next."
+msgstr ""
+"상자의 질량을 그램 단위로 나타낸 여섯 개의 밀도 히스토그램. 윗줄은 라인 A, 아랫줄은 라인 B이며, 계급의 폭은 왼쪽부터 차례로 80, 20, 4 g입니다. 계급의 폭이 "
+"80 g이면 두 라인 모두 1100 g 주변에 넓은 봉우리 하나가 나타납니다. 계급의 폭이 20 g이면 라인 A에는 1100 g 근처에 봉우리가 하나 있고, 라인 B에는 "
+"1060 g과 1140 g 근처에 봉우리가 두 개 있습니다. 계급의 폭이 4 g이면 두 라인 모두 막대의 높이가 계급마다 오르내립니다."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Two packaging lines with nearly the same average and standard deviation, in bins of three widths. "
+"One of the lines uses two filling machines."
+msgstr "평균과 표준편차가 거의 같은 두 포장 라인을 세 가지 폭의 계급으로 나타낸 그림. 두 라인 중 하나는 충전 기계 두 대를 사용합니다."

@@ -1,0 +1,3388 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Exercises"
+msgstr "Exercícios"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Question"
+msgstr "Pergunta"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and choose "
+"any two variables, one for |x| and one as |y|. Then fit the following models by least squares in "
+"any software package you prefer:"
+msgstr ""
+"Use o `conjunto de dados da coluna de destilação <https://openmv.net/info/distillation-tower>`__ e"
+" escolha duas variáveis quaisquer, uma como |x| e outra como |y|. Em seguida, ajuste os seguintes "
+"modelos por mínimos quadrados, no software que preferir:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`y_i = b_0 + b_1 (x_i - \\overline{x})` (what does the :math:`b_0` coefficient represent in "
+"this case?)"
+msgstr ""
+":math:`y_i = b_0 + b_1 (x_i - \\overline{x})` (o que o coeficiente :math:`b_0` representa neste "
+"caso?)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove to yourself that centering the |x| and |y| variables gives the same slope coefficient "
+":math:`b_1`, the same standard error for it, and the same :math:`S_E` and :math:`R^2` in the 3 "
+"cases; only the intercept and its standard error change."
+msgstr ""
+"Verifique por si mesmo que centralizar as variáveis |x| e |y| dá o mesmo coeficiente de inclinação"
+" :math:`b_1`, o mesmo erro padrão para ele e os mesmos valores de :math:`S_E` e :math:`R^2` nos 3 "
+"casos; só mudam o intercepto e o seu erro padrão."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Solution"
+msgstr "Solução"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once you have created an ``x`` and ``y`` variable, compare the output from these 3 models, here in"
+" Python using ``statsmodels``:"
+msgstr ""
+"Depois de criar as variáveis ``x`` e ``y``, compare a saída destes 3 modelos, aqui em Python com "
+"``statsmodels``:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the second model :math:`b_0` is the average of the :math:`y`-values, 36.65: it is the "
+"prediction when |x| is at its average."
+msgstr ""
+"No segundo modelo, :math:`b_0` é a média dos valores de :math:`y`, 36,65: é a predição quando |x| "
+"está na sua média."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a :math:`x_{\\text{new}}` value and the linear model :math:`y = b_0 + b_1 x` the prediction "
+"interval for a new observation :math:`y_\\text{new}` is:"
+msgstr ""
+"Para um valor :math:`x_{\\text{new}}` e o modelo linear :math:`y = b_0 + b_1 x`, o intervalo de "
+"predição para uma nova observação :math:`y_\\text{new}` é:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "where :math:`c_t` is the critical t-value, for example at the 95% confidence level."
+msgstr ""
+"em que :math:`c_t` é o valor crítico da distribuição t, por exemplo no nível de confiança de 95%."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and with |y| "
+"as ``VapourPressure`` (units are kPa) and |x| as ``TempC2`` (units of degrees Fahrenheit) fit a "
+"linear model. Calculate the prediction interval for vapour pressure at these 3 temperatures: 430, "
+"480, 520 °F."
+msgstr ""
+"Use o `conjunto de dados da coluna de destilação <https://openmv.net/info/distillation-tower>`__ e"
+" ajuste um modelo linear em que |y| é ``VapourPressure`` (em kPa) e |x| é ``TempC2`` (em graus "
+"Fahrenheit). Calcule o intervalo de predição da pressão de vapor nestas 3 temperaturas: 430, 480 e"
+" 520 °F."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval is dependent on the value of :math:`x_\\text{new}` used to make the "
+"prediction. For this model, :math:`S_E = 2.989` kPa, :math:`n=253`,  :math:`\\sum_j{(x_j - "
+"\\overline{x})^2} = 86999.6`, and :math:`\\overline{x} = 480.82`."
+msgstr ""
+"O intervalo de predição depende do valor de :math:`x_\\text{new}` usado para fazer a predição. "
+"Para este modelo, :math:`S_E = 2.989` kPa, :math:`n=253`, :math:`\\sum_j{(x_j - \\overline{x})^2} "
+"= 86999.6` e :math:`\\overline{x} = 480.82`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculating this term manually, or with the ``prediction_interval`` method of the ``OLS`` class in"
+" Python, gives the 95% prediction interval:"
+msgstr ""
+"O cálculo desse termo à mão, ou com o método ``prediction_interval`` da classe ``OLS`` em Python, "
+"dá o intervalo de predição de 95%:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 430` °F: :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`, or [47.50, 59.47]"
+msgstr ":math:`x_\\text{new} = 430` °F: :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`, ou [47,50; 59,47]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 480` °F: :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`, or [31.02, 42.82]"
+msgstr ":math:`x_\\text{new} = 480` °F: :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`, ou [31,02; 42,82]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 520` °F: :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`, or [17.72, 29.62]"
+msgstr ":math:`x_\\text{new} = 520` °F: :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`, ou [17,72; 29,62]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distillation data with the least squares fit and prediction intervals"
+msgstr "Dados de destilação com o ajuste de mínimos quadrados e os intervalos de predição"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Refit the distillation model from the previous question with a transformed temperature variable. "
+"Use :math:`1/T` instead of the actual temperature."
+msgstr ""
+"Ajuste novamente o modelo de destilação da pergunta anterior com uma variável de temperatura "
+"transformada. Use :math:`1/T` em vez da temperatura real."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Does the model fit improve?"
+msgstr "O ajuste do modelo melhora?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are the residuals more normally distributed with the untransformed or transformed temperature "
+"variable?"
+msgstr ""
+"Os resíduos ficam mais próximos de uma distribuição normal com a variável de temperatura não "
+"transformada ou com a transformada?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "How do you interpret the slope coefficient for the transformed temperature variable?"
+msgstr "Como você interpreta o coeficiente de inclinação da variável de temperatura transformada?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the model to compute the predicted vapour pressure at a temperature of 480 °F, and also "
+"calculate the corresponding prediction interval at that new temperature."
+msgstr ""
+"Use o modelo para calcular a pressão de vapor predita a uma temperatura de 480 °F e calcule também"
+" o intervalo de predição correspondente nessa nova temperatura."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fitting the model with the inverse temperature as the |x|-variable gives the model summary below "
+"(the code is at the end of this solution). The model fit has improved slightly: the standard error"
+" is 2.88 kPa, reduced from 2.99 kPa."
+msgstr ""
+"O ajuste do modelo com o inverso da temperatura como variável |x| dá o resumo do modelo abaixo (o "
+"código está no final desta solução). O ajuste do modelo melhorou ligeiramente: o erro padrão é "
+"2,88 kPa, em vez de 2,99 kPa."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals have roughly the same distribution as before, maybe a little more normal on the left"
+" tail, but hardly noticeable."
+msgstr ""
+"Os resíduos têm aproximadamente a mesma distribuição de antes, talvez um pouco mais próxima da "
+"normal na cauda esquerda, mas quase não se nota."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Q-q plots of the residuals for the raw and inverse temperature models"
+msgstr ""
+"Gráficos q-q dos resíduos dos modelos com a temperatura original e com o inverso da temperatura"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient of 75571 has units of ``kPa.°F``, indicating that each one unit *decrease* "
+"in temperature results in an *increase* in vapour pressure. Since division is not additive, the "
+"change in vapour pressure when decreasing 10 degrees from 430 °F is a different increase to that "
+"when temperature is 530 °F. The interpretation of transformed variables in linear models is often "
+"a lot harder. The easiest interpretation is to show a plot of 1/T against vapour pressure."
+msgstr ""
+"O coeficiente de inclinação de 75571 tem unidades de ``kPa.°F``, o que indica que cada "
+"*diminuição* de uma unidade na temperatura resulta em um *aumento* da pressão de vapor. Como a "
+"divisão não é aditiva, o aumento da pressão de vapor ao diminuir 10 graus a partir de 430 °F é "
+"diferente do aumento quando a temperatura é 530 °F. A interpretação de variáveis transformadas em "
+"modelos lineares costuma ser bem mais difícil. A interpretação mais fácil é mostrar um gráfico de "
+"1/T em função da pressão de vapor."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Vapour pressure plotted against the inverse of temperature"
+msgstr "Pressão de vapor representada em função do inverso da temperatura"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\\pm 5.68`, or within the range [31.0 "
+"to 42.4] with 95% confidence, very similar to the prediction interval from the previous question."
+msgstr ""
+"A pressão de vapor predita a 480 °F é 36,68 kPa :math:`\\pm 5.68`, ou seja, está dentro do "
+"intervalo [31,0 a 42,4] com 95% de confiança, muito semelhante ao intervalo de predição da "
+"pergunta anterior."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for this solution; ``print(model_inv)`` gives the summary shown above:"
+msgstr "O código desta solução; ``print(model_inv)`` dá o resumo mostrado acima:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Again, for the distillation model, use the data from 2000 and 2001 to build the model (the first "
+"column in the data set contains the dates). Then use the remaining data to test the model. Use |x|"
+" = ``TempC2`` and |y| = ``VapourPressure`` in your model."
+msgstr ""
+"Novamente para o modelo de destilação, use os dados de 2000 e 2001 para construir o modelo (a "
+"primeira coluna do conjunto de dados contém as datas). Depois, use os dados restantes para testar "
+"o modelo. Use |x| = ``TempC2`` e |y| = ``VapourPressure`` no seu modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the RMSEP for the testing data. How does it compare to the standard error from the "
+"model?"
+msgstr "Calcule o RMSEP dos dados de teste. Como ele se compara com o erro padrão do modelo?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now draw an :ref:`influence plot <LS-outlier-diagnostics-python>`, to highlight the influential "
+"observations in the model building data (2000 and 2001). Show your plot with observation labels "
+"(observation numbers are OK)."
+msgstr ""
+"Agora desenhe um :ref:`gráfico de influência <LS-outlier-diagnostics-python>` para destacar as "
+"observações influentes nos dados usados para construir o modelo (2000 e 2001). Mostre o seu "
+"gráfico com os rótulos das observações (os números das observações são suficientes)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain how the points you selected are influential on the model?"
+msgstr "Explique de que forma os pontos que você selecionou são influentes no modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove these influential points, and refit the model on the training data. How has the model's "
+"slope and standard error changed?"
+msgstr ""
+"Remova esses pontos influentes e ajuste novamente o modelo aos dados de treinamento. Como mudaram "
+"a inclinação e o erro padrão do modelo?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Recalculate the RMSEP for the testing data; how has it changed?"
+msgstr "Recalcule o RMSEP dos dados de teste; como ele mudou?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The testing data starts at index 160. The code at the end of this question shows how RMSEP was "
+"calculated as 4.18 kPa, as compared to the standard error from the model building data "
+"(observations 1 to 159) of 2.679 kPa. This indicates the predictions on totally new data have "
+"greater error than those observations used to build the model - an expected result."
+msgstr ""
+"Os dados de teste começam no índice 160. O código no final desta pergunta mostra como o RMSEP foi "
+"calculado: 4,18 kPa, em comparação com o erro padrão de 2,679 kPa dos dados usados para construir "
+"o modelo (observações 1 a 159). Isso indica que as predições para dados totalmente novos têm um "
+"erro maior do que as das observações usadas para construir o modelo, um resultado esperado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The influence plot from the model building data is given below."
+msgstr "O gráfico de influência dos dados usados para construir o modelo é mostrado abaixo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence plot titled Marker area is proportional to Cook's distance. The studentized "
+"residuals, from about -2.5 to 4.7, are plotted against the hat value (leverage), from about 0.006 "
+"to 0.061, with one circle for each observation. Dashed horizontal lines lie at -3, -2, 2 and 3, "
+"and dashed vertical lines at hat values of about 0.025 and 0.038. Most of the circles are small "
+"and lie at hat values below 0.025, with residuals between -2.5 and 1.5. Eight circles are labelled"
+" with their observation numbers. Observation 38 has the largest circle, the highest hat value, "
+"about 0.061, and the largest residual, about 4.7. Observation 84 has the second largest circle, at"
+" a hat value of about 0.044 and a residual of 2.3. Observations 53 and 101 lie at or beyond the "
+"second vertical line, with residuals below 2. Observation 93 has a residual of about 3.1 at a low "
+"hat value. Observations 25, 39 and 41 have residuals near 2."
+msgstr ""
+"Um gráfico de influência com o título Marker area is proportional to Cook's distance (a área do "
+"marcador é proporcional à distância de Cook). Os resíduos studentizados, de cerca de -2,5 a 4,7, "
+"são representados em função do valor chapéu (alavancagem), de cerca de 0,006 a 0,061, com um "
+"círculo para cada observação. Há linhas horizontais tracejadas em -3, -2, 2 e 3 e linhas verticais"
+" tracejadas em valores chapéu de cerca de 0,025 e 0,038. A maioria dos círculos é pequena e fica "
+"em valores chapéu abaixo de 0,025, com resíduos entre -2,5 e 1,5. Oito círculos estão "
+"identificados com os números das suas observações. A observação 38 tem o maior círculo, o maior "
+"valor chapéu, cerca de 0,061, e o maior resíduo, cerca de 4,7. A observação 84 tem o segundo maior"
+" círculo, em um valor chapéu de cerca de 0,044 e um resíduo de 2,3. As observações 53 e 101 ficam "
+"sobre a segunda linha vertical ou além dela, com resíduos abaixo de 2. A observação 93 tem um "
+"resíduo de cerca de 3,1 em um valor chapéu baixo. As observações 25, 39 e 41 têm resíduos próximos"
+" de 2."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points considered as influential would be 38 and 84, which have both high leverage and high "
+"discrepancy. Points 53 and 101 are also selected, for their leverage and not for their Cook's D: "
+"their leverage is about three times the average, though their residuals are moderately sized. The "
+"other points marked in red have a Cook's D value as large as that of point 101, however, their "
+"leverage is low, so it is unlikely that their removal will change the plot and its interpretation "
+"by very much."
+msgstr ""
+"Os pontos considerados influentes seriam o 38 e o 84, que têm alavancagem alta e também "
+"discrepância alta. Os pontos 53 e 101 também são selecionados, pela sua alavancagem e não pelo seu"
+" D de Cook: a sua alavancagem é cerca de três vezes a média, embora os seus resíduos sejam de "
+"tamanho moderado. Os outros pontos marcados em vermelho têm um valor do D de Cook tão grande "
+"quanto o do ponto 101; no entanto, a sua alavancagem é baixa, portanto é improvável que a sua "
+"remoção mude muito o gráfico e a sua interpretação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points selected for removal are [38, 53, 84, 101]. The model was rebuilt and the slope "
+"coefficient changed from -0.368 to -0.358, while the standard error decreased from 2.679 to 2.455."
+" The confidence interval for the slope has moved, but it has the same width of 0.053 (before: "
+":math:`-0.395 \\leq \\beta_T \\leq - 0.342`, and after: :math:`-0.385 \\leq \\beta_T \\leq "
+"-0.332`). The standard error decreased, but removing high-leverage points also reduced the spread "
+"of the temperatures, and the two effects cancel in the standard error of the slope."
+msgstr ""
+"Os pontos selecionados para remoção são [38, 53, 84, 101]. O modelo foi reconstruído, e o "
+"coeficiente de inclinação mudou de -0,368 para -0,358, enquanto o erro padrão diminuiu de 2,679 "
+"para 2,455. O intervalo de confiança da inclinação se deslocou, mas tem a mesma largura de 0,053 "
+"(antes: :math:`-0.395 \\leq \\beta_T \\leq - 0.342`, e depois: :math:`-0.385 \\leq \\beta_T \\leq "
+"-0.332`). O erro padrão diminuiu, mas a remoção de pontos de alta alavancagem também reduziu a "
+"dispersão das temperaturas, e os dois efeitos se cancelam no erro padrão da inclinação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The RMSEP has reduced from 4.18 kPa to 3.92 kPa, a smallish reduction, given the range of the |y| "
+"variable."
+msgstr ""
+"O RMSEP diminuiu de 4,18 kPa para 3,92 kPa, uma redução um tanto pequena, considerando a amplitude"
+" da variável |y|."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for these steps, with the rows numbered from 1:"
+msgstr "O código dessas etapas, com as linhas numeradas a partir de 1:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kappa number data set <https://openmv.net/info/kappa-number>`_ was used in an :ref:`earlier "
+"question <monitoring-kappa-number-question>` to construct a Shewhart chart. The :ref:`\"Mistakes "
+"to avoid\" <monitoring_mistakes_to_avoid>` section (Process Monitoring), warns that the subgroups "
+"for a Shewhart chart must be independent to satisfy the assumptions used to derive the Shewhart "
+"limits. If the subgroups are not independent, then it will increase the type I (false alarm) rate."
+msgstr ""
+"O `conjunto de dados do número Kappa <https://openmv.net/info/kappa-number>`__ foi usado em uma "
+":ref:`pergunta anterior <monitoring-kappa-number-question>` para construir uma carta de Shewhart. "
+"A seção :ref:`\"Erros a evitar\" <monitoring_mistakes_to_avoid>` (Monitoramento de processos) "
+"adverte que os subgrupos de uma carta de Shewhart devem ser independentes para satisfazer as "
+"suposições usadas para deduzir os limites de Shewhart. Se os subgrupos não forem independentes, a "
+"taxa de erros do tipo I (alarmes falsos) aumentará."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is no different to the independence required for least squares models. Use the "
+"autocorrelation tool to determine how far apart the Kappa values must be sampled, before forming "
+"subgroups from them, to satisfy the Shewhart chart assumptions. Show your autocorrelation plot and"
+" interpret it as well."
+msgstr ""
+"Isso não é diferente da independência exigida pelos modelos de mínimos quadrados. Use a ferramenta"
+" de autocorrelação para determinar a que distância uns dos outros os valores de Kappa devem ser "
+"amostrados, antes de formar subgrupos com eles, para satisfazer as suposições da carta de "
+"Shewhart. Mostre também o seu gráfico de autocorrelação e interprete-o."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector "
+"with every 4th or 5th element should yield samples that are close to independent, and the "
+"subgroups are then formed from those samples. The autocorrelation of every 5th observation is "
+"inside the band at lag 1, and slightly outside it at lags 2 to 5. You could also use every 6th, "
+"7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead"
+" to a long delay before the control chart showed any problems."
+msgstr ""
+"O gráfico de autocorrelação mostra defasagens significativas até a defasagem 3, ou mesmo 4. "
+"Portanto, subamostrar o vetor tomando cada 4º ou 5º elemento deve dar amostras quase "
+"independentes, e os subgrupos são então formados com essas amostras. A autocorrelação de cada 5ª "
+"observação fica dentro da faixa na defasagem 1 e ligeiramente fora dela nas defasagens 2 a 5. Você"
+" também poderia usar cada 6ª ou 7ª observação, *etc*. Já usar cada 30ª observação não é muito "
+"útil, pois levaria a uma longa demora até que a carta de controle mostrasse algum problema."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Two autocorrelation plots, for lags from 0 to 50, each with a pair of dashed limits close to zero."
+" The upper one, titled Autocorrelation for the Kappa number variable, has values of 1.0 at lag 0, "
+"0.40 at lag 1, 0.28 at lag 2, 0.16 at lag 3 and 0.05 at lag 4; the values rise again to about 0.1 "
+"between lags 9 and 15, above the limit. The lower one, titled Autocorrelation after subsampling "
+"every 5th value, has a value of 1.0 at lag 0, and at every other lag a value inside or close to "
+"the limits, below 0.1."
+msgstr ""
+"Dois gráficos de autocorrelação, para defasagens de 0 a 50, cada um com um par de limites "
+"tracejados próximos de zero. O de cima, com o título Autocorrelation for the Kappa number variable"
+" (autocorrelação da variável número Kappa), tem valores de 1,0 na defasagem 0; 0,40 na defasagem "
+"1; 0,28 na defasagem 2; 0,16 na defasagem 3 e 0,05 na defasagem 4; os valores sobem novamente para"
+" cerca de 0,1 entre as defasagens 9 e 15, acima do limite. O de baixo, com o título "
+"Autocorrelation after subsampling every 5th value (autocorrelação depois de subamostrar cada "
+"quinto valor), tem um valor de 1,0 na defasagem 0 e, em todas as outras defasagens, um valor "
+"dentro dos limites ou próximo deles, abaixo de 0,1."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ACF plot indicates that there is significant reappearance of correlation around lags 9 to 15. "
+"This is the correlation seen at lags 2 to 5 of the subsampled series. It is usually related to a "
+"recycle stream that reenters a reactor, or to an oscillation in a control loop."
+msgstr ""
+"O gráfico da ACF indica que a correlação reaparece de forma significativa em torno das defasagens "
+"9 a 15. Essa é a correlação vista nas defasagens 2 a 5 da série subamostrada. Ela geralmente está "
+"relacionada a uma corrente de reciclo que volta a entrar em um reator ou a uma oscilação em uma "
+"malha de controle."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can also verify the autocorrelation by plotting scatterplots of the vector against itself. The"
+" first plot below shows what an ACF coefficient of 1.0 means, while the second plot shows what it "
+"means to use a lag offset of 1 position. The correlation value = :math:`\\sqrt{R^2}` is shown on "
+"each plot. Compare that value shown to the y-axis of the ACF plots."
+msgstr ""
+"Você também pode verificar a autocorrelação fazendo gráficos de dispersão do vetor em função dele "
+"mesmo. O primeiro gráfico abaixo mostra o que significa um coeficiente da ACF de 1,0, enquanto o "
+"segundo gráfico mostra o que significa usar um deslocamento de 1 posição. O valor da correlação = "
+":math:`\\sqrt{R^2}` é mostrado em cada gráfico. Compare esse valor com o eixo y dos gráficos da "
+"ACF."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Six scatter plots of the Kappa number against itself, with the value at position k on the "
+"horizontal axis and the value at position k plus the lag on the vertical axis, each with a trend "
+"line. At lag 0 all the points lie on a straight line, r = 1.00. At lags 1 to 5 the points form a "
+"round cloud and the trend line becomes flatter: r = 0.40, 0.28, 0.16, 0.05 and -0.01."
+msgstr ""
+"Seis gráficos de dispersão do número Kappa em função dele mesmo, com o valor na posição k no eixo "
+"horizontal e o valor na posição k mais a defasagem no eixo vertical, cada um com uma linha de "
+"tendência. Na defasagem 0, todos os pontos ficam sobre uma reta, r = 1,00. Nas defasagens 1 a 5, "
+"os pontos formam uma nuvem arredondada e a linha de tendência fica mais plana: r = 0,40; 0,28; "
+"0,16; 0,05 e -0,01."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The scatterplots, and the correlation shown on each, come from this code:"
+msgstr "Os gráficos de dispersão, e a correlação mostrada em cada um, vêm deste código:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You presume the yield from your lab-scale bioreactor, :math:`y`, is a function of reactor "
+"temperature, batch duration, impeller speed and reactor type (one with baffles and one without). "
+"You have collected these data from various experiments."
+msgstr ""
+"Você supõe que o rendimento do seu biorreator de escala de laboratório, :math:`y`, é uma função da"
+" temperatura do reator, da duração da batelada, da velocidade do impelidor e do tipo de reator (um"
+" com chicanas e outro sem). Você coletou estes dados em vários experimentos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temp = :math:`T` [°C]"
+msgstr "Temp = :math:`T` [°C]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Duration = :math:`d` [minutes]"
+msgstr "Duração = :math:`d` [minutos]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Speed = :math:`s` [RPM]"
+msgstr "Velocidade = :math:`s` [RPM]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Baffles = :math:`b` [Yes/No]"
+msgstr "Chicanas = :math:`b` [Sim/Não]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yield = :math:`y` [%]"
+msgstr "Rendimento = :math:`y` [%]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No"
+msgstr "Não"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yes"
+msgstr "Sim"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use software to fit a linear model that predicts the yield from these variables (the `data set is "
+"available from the website <https://openmv.net/info/bioreactor-yields>`_)."
+msgstr ""
+"Use um software para ajustar um modelo linear que prediz o rendimento a partir dessas variáveis (o"
+" `conjunto de dados está disponível no site <https://openmv.net/info/bioreactor-yields>`__)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Interpret the meaning of each effect in the model. The confidence interval of each coefficient "
+"will be helpful as well. Show plots of each |x| variable in the model against yield. Use a box "
+"plot for the baffles indicator variable."
+msgstr ""
+"Interprete o significado de cada efeito no modelo. O intervalo de confiança de cada coeficiente "
+"também será útil. Mostre gráficos do rendimento em função de cada variável |x| do modelo. Use um "
+"diagrama de caixa para a variável indicadora das chicanas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate the :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices; "
+"include a column in the :math:`\\mathbf{X}` matrix for the intercept. Since you haven't mean "
+"centered the data to create these matrices, it would be misleading to try interpret them."
+msgstr ""
+"Agora calcule as matrizes :math:`\\mathbf{X}^T\\mathbf{X}` e :math:`\\mathbf{X}^T\\mathbf{y}`; "
+"inclua uma coluna na matriz :math:`\\mathbf{X}` para o intercepto. Como você não centralizou os "
+"dados na média para criar essas matrizes, tentar interpretá-las levaria a conclusões enganosas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the least squares model estimates from these two matrices. You should get the same "
+"answer here as in the first part of this question."
+msgstr ""
+"Calcule as estimativas do modelo de mínimos quadrados a partir dessas duas matrizes. Você deve "
+"obter aqui a mesma resposta que na primeira parte desta pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"After importing the data, convert the ``baffles`` variable from ``Yes`` and ``No`` to 1 and 0. "
+"Then build the model as usual. The computer output below shows the linear model's coefficients."
+msgstr ""
+"Depois de importar os dados, converta a variável ``baffles`` de ``Yes`` e ``No`` para 1 e 0. Em "
+"seguida, construa o modelo como de costume. A saída do software abaixo mostra os coeficientes do "
+"modelo linear."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Each coefficient is significant at the 95% level: none of the confidence intervals spans zero. The"
+" duration variable must be omitted from the model, because it has no variation. While it might "
+"affect the yield, there is no variability in this data set to assess that."
+msgstr ""
+"Cada coeficiente é significativo no nível de 95%: nenhum dos intervalos de confiança abrange o "
+"zero. A variável da duração deve ser omitida do modelo, porque não tem variação. Embora ela possa "
+"afetar o rendimento, não há variabilidade neste conjunto de dados para avaliar isso."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`: a 100 rpm increase in impeller speed serves to "
+"increase yield by 0.87 percentage points on average, keeping all other variables constant"
+msgstr ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`: um aumento de 100 rpm na velocidade do "
+"impelidor aumenta o rendimento em 0,87 ponto percentual, em média, mantendo constantes todas as "
+"outras variáveis"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`: the use of baffles decreases yield, on average,"
+" by 9.1 percentage points, keeping all other variables constant"
+msgstr ""
+":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`: o uso de chicanas diminui o rendimento, em "
+"média, em 9,1 pontos percentuais, mantendo constantes todas as outras variáveis"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`: each one degree increase in temperature lowers "
+"yield by 0.47 percentage points on average, keeping all other variables constant"
+msgstr ""
+":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`: cada aumento de um grau na temperatura reduz o "
+"rendimento em 0,47 ponto percentual, em média, mantendo constantes todas as outras variáveis"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We cannot say anything about the effect of batch duration"
+msgstr "Não podemos dizer nada sobre o efeito da duração da batelada"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The plots are not shown here, they can be drawn with ``px.scatter_matrix(bio)`` to obtain a "
+"scatterplot matrix of plots."
+msgstr ""
+"Os gráficos não são mostrados aqui; eles podem ser desenhados com ``px.scatter_matrix(bio)``, que "
+"dá uma matriz de gráficos de dispersão."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For the model :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + "
+"b_\\text{baffles}x_\\text{baffles} + b_\\text{temp}x_\\text{temp}` let the coefficient vector be "
+":math:`\\mathrm{b} = [b_0, b_\\text{speed},  b_\\text{baffles}, b_\\text{temp}]`, then we can "
+"write down the following X matrix to estimate it:"
+msgstr ""
+"Para o modelo :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + "
+"b_\\text{baffles}x_\\text{baffles} + b_\\text{temp}x_\\text{temp}`, seja :math:`\\mathrm{b} = "
+"[b_0, b_\\text{speed},  b_\\text{baffles}, b_\\text{temp}]` o vetor de coeficientes; podemos então"
+" escrever a seguinte matriz X para estimá-lo:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The code at the end of this solution builds the above :math:`\\mathrm{X}` matrix with "
+"``np.column_stack``. The :math:`\\mathrm{X}^T\\mathrm{X}` and :math:`\\mathrm{X}^T\\mathrm{y}` "
+"matrices are:"
+msgstr ""
+"O código no final desta solução constrói a matriz :math:`\\mathrm{X}` acima com "
+"``np.column_stack``. As matrizes :math:`\\mathrm{X}^T\\mathrm{X}` e "
+":math:`\\mathrm{X}^T\\mathrm{y}` são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
+msgstr "Uso dessas matrizes para calcular :math:`\\mathrm{b}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This result matches the coefficients of the model in the first part. Note however that most "
+"software packages will not invert :math:`\\mathrm{X}^T\\mathrm{X}` directly to compute "
+":math:`\\mathrm{b}`; instead they use a matrix decomposition, such as the `QR decomposition "
+"<https://en.wikipedia.org/wiki/QR_decomposition>`_."
+msgstr ""
+"Esse resultado coincide com os coeficientes do modelo da primeira parte. Observe, no entanto, que "
+"a maioria dos softwares não inverte :math:`\\mathrm{X}^T\\mathrm{X}` diretamente para calcular "
+":math:`\\mathrm{b}`; em vez disso, eles usam uma decomposição de matrizes, como a `decomposição QR"
+" <https://en.wikipedia.org/wiki/QR_decomposition>`__."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the section on comparing differences between two groups we used, without proof, the fact that:"
+msgstr ""
+"Na seção sobre a comparação das diferenças entre dois grupos, usamos, sem demonstração, o fato de "
+"que:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Prove this statement, and clearly explain all steps in your proof."
+msgstr "Demonstre essa afirmação e explique claramente todas as etapas da sua demonstração."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I don't normally concentrate on proofs in the book, unless they show something interesting, or are"
+" used over and over. This short mathematical statement fits both criteria."
+msgstr ""
+"Normalmente não me concentro em demonstrações neste livro, a menos que mostrem algo interessante "
+"ou que sejam usadas muitas vezes. Esta breve afirmação matemática atende aos dois critérios."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The important point with this proof is that :math:`\\overline{x}_A` and :math:`\\overline{x}_B` "
+"are the variables, not :math:`x`. These variables come from a normal distribution (Central limit "
+"theorem), as long as we assume independent sampling: :math:`\\overline{x}_A \\sim \\mathcal{N} "
+"\\left(\\mu; \\sigma^2/n_A\\right)`, and similarly for :math:`\\overline{x}_B`."
+msgstr ""
+"O ponto importante desta demonstração é que as variáveis são :math:`\\overline{x}_A` e "
+":math:`\\overline{x}_B`, e não :math:`x`. Essas variáveis vêm de uma distribuição normal (teorema "
+"central do limite), desde que se suponha uma amostragem independente: :math:`\\overline{x}_A \\sim"
+" \\mathcal{N} \\left(\\mu; \\sigma^2/n_A\\right)`, e de forma semelhante para "
+":math:`\\overline{x}_B`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The second line is a result shown earlier. The third line requires that we assume the between-"
+"group means :math:`\\overline{x}_B` and :math:`\\overline{x}_A` are independent, and so they are "
+"uncorrelated (their covariance is zero). This was one of the key assumptions when we studied "
+"between-group differences; and is one assumption that is often true in many real cases."
+msgstr ""
+"A segunda linha é um resultado mostrado anteriormente. A terceira linha exige que se suponha que "
+"as médias dos grupos, :math:`\\overline{x}_B` e :math:`\\overline{x}_A`, sejam independentes e, "
+"portanto, não correlacionadas (a sua covariância é zero). Essa foi uma das principais suposições "
+"quando estudamos as diferenças entre grupos, e é uma suposição que muitas vezes é verdadeira em "
+"casos reais."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The production of low density polyethylene is carried out in long, thin pipes at high temperature "
+"and pressure (1.5 kilometres long, 50mm in diameter, 500 K, 2500 atmospheres). One quality "
+"measurement of the LDPE is its melt index. Laboratory measurements of the melt index can take "
+"between 2 to 4 hours. Being able to predict this melt index, in real time, allows for faster "
+"adjustment to process upsets, reducing the product's variability. There are many variables that "
+"are predictive of the melt index, but in this example we only use a temperature measurement that "
+"is measured along the reactor's length."
+msgstr ""
+"A produção de polietileno de baixa densidade (LDPE) é realizada em tubos longos e finos, a alta "
+"temperatura e pressão (1,5 quilômetro de comprimento, 50 mm de diâmetro, 500 K, 2500 atmosferas). "
+"Uma das medições de qualidade do LDPE é o seu índice de fluidez. As medições do índice de fluidez "
+"em laboratório podem levar de 2 a 4 horas. Conseguir predizer esse índice de fluidez em tempo real"
+" permite um ajuste mais rápido às perturbações do processo, o que reduz a variabilidade do "
+"produto. Há muitas variáveis que permitem predizer o índice de fluidez, mas neste exemplo usamos "
+"apenas uma medição de temperatura, feita ao longo do comprimento do reator."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are the data of temperature (K) and melt index (units of melt index are \"grams per 10 "
+"minutes\"), made up for this exercise. A higher temperature gives shorter polymer chains, and so a"
+" higher melt index."
+msgstr ""
+"Estes são os dados de temperatura (K) e de índice de fluidez (a unidade do índice de fluidez é "
+"\"gramas por 10 minutos\"), inventados para este exercício. Uma temperatura mais alta dá cadeias "
+"de polímero mais curtas e, portanto, um índice de fluidez mais alto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Temperature** = :math:`T` [Kelvin]"
+msgstr "**Temperatura** = :math:`T` [Kelvin]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Melt index** = :math:`m`  [g per 10 mins]"
+msgstr "**Índice de fluidez** = :math:`m` [g por 10 min]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.6"
+msgstr "0,6"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "3.3"
+msgstr "3,3"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "2.9"
+msgstr "2,9"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "3.8"
+msgstr "3,8"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "6.4"
+msgstr "6,4"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "7.7"
+msgstr "7,7"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "6.3"
+msgstr "6,3"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "7.0"
+msgstr "7,0"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "5.7"
+msgstr "5,7"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following calculations have already been performed:"
+msgstr "Os seguintes cálculos já foram feitos:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Number of samples, :math:`n = 12`"
+msgstr "Número de amostras, :math:`n = 12`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average temperature = :math:`\\overline{T} = 481` K"
+msgstr "Temperatura média = :math:`\\overline{T} = 481` K"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average melt index, :math:`\\overline{m} = 4.975` g per 10 minutes."
+msgstr "Índice de fluidez médio, :math:`\\overline{m} = 4.975` g por 10 minutos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The summed product, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - "
+"\\overline{m}\\right)} = 422.1`"
+msgstr ""
+"A soma dos produtos, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - "
+"\\overline{m}\\right)} = 422.1`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The sum of squares, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+msgstr "A soma de quadrados, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use this information to build a predictive linear model for melt index from the reactor "
+"temperature."
+msgstr ""
+"Use essas informações para construir um modelo linear preditivo do índice de fluidez a partir da "
+"temperatura do reator."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error and how do you interpret it in the context of this model?  You "
+"might find the following software output helpful, but it is not required to answer the question."
+msgstr ""
+"Qual é o erro padrão do modelo e como você o interpreta no contexto deste modelo? A seguinte saída"
+" do software pode ser útil, mas não é necessária para responder à pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Quote a confidence interval for the slope coefficient in the model and describe what it means. "
+"Again, you may use the above software output to help answer your question."
+msgstr ""
+"Informe um intervalo de confiança para o coeficiente de inclinação do modelo e descreva o que ele "
+"significa. Novamente, você pode usar a saída do software acima como ajuda para responder à "
+"pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The simplest linear predictive model possible is :math:`m = \\beta_0 + \\beta_1 T + \\varepsilon`,"
+" predicting the melt index from temperature. Once we find estimates for these coefficients we "
+"write: :math:`m = b_0 + b_1 T + e`. And one way to calculate these coefficients is by least "
+"squares. The :ref:`least squares solution <LS_eqn_define-2-LS-b0-b1-result>` for a variable "
+":math:`x` used to predict a variable :math:`y` is:"
+msgstr ""
+"O modelo linear preditivo mais simples possível é :math:`m = \\beta_0 + \\beta_1 T + "
+"\\varepsilon`, que prediz o índice de fluidez a partir da temperatura. Depois de encontrar "
+"estimativas para esses coeficientes, escrevemos: :math:`m = b_0 + b_1 T + e`. Uma forma de "
+"calcular esses coeficientes é por mínimos quadrados. A :ref:`solução de mínimos quadrados "
+"<LS_eqn_define-2-LS-b0-b1-result>` para uma variável :math:`x` usada para predizer uma variável "
+":math:`y` é:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
+msgstr "Usando os valores já calculados, e sabendo que no nosso caso :math:`T = x` e :math:`m = y`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+msgstr "Um modelo preditivo do índice de fluidez é: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E` can be read directly from the software output as 1.322 g per 10 "
+"minutes. If you like, you could also have calculated it by hand, using the above predictive model,"
+" calculating residuals (:math:`e_i = m_i - \\hat{m}_i`), from which the standard error is "
+":math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`, where :math:`n=12` and :math:`k=2` (there are 2 "
+"parameters in the model). However I recommend you always use the software output and avoid these "
+"tedious hand calculations."
+msgstr ""
+"O erro padrão, :math:`S_E`, pode ser lido diretamente na saída do software: 1,322 g por 10 "
+"minutos. Se preferir, você também poderia tê-lo calculado à mão, usando o modelo preditivo acima "
+"para calcular os resíduos (:math:`e_i = m_i - \\hat{m}_i`), a partir dos quais o erro padrão é "
+":math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`, em que :math:`n=12` e :math:`k=2` (há 2 parâmetros"
+" no modelo). No entanto, recomendo que você sempre use a saída do software e evite esses cálculos "
+"manuais demorados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The interpretation of the standard error for this model is that the approximate prediction error "
+"of melt index has a standard deviation of 1.322 grams per 10 minutes (if the residuals are "
+"normally distributed)."
+msgstr ""
+"A interpretação do erro padrão para este modelo é que o erro de predição aproximado do índice de "
+"fluidez tem um desvio padrão de 1,322 grama por 10 minutos (se os resíduos tiverem distribuição "
+"normal)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient estimate, :math:`b_1` has standard error of 0.01788 (from the software "
+"output), or it could be calculated as :math:`S_E^2(b_1) = \\dfrac{S_E^2}{\\sum_j{\\left( T_j - "
+"\\overline{T} \\right)^2}} = \\dfrac{1.322^2}{5469.0} = 0.01788^2 = 3.19 \\times 10^{-4}`."
+msgstr ""
+"A estimativa do coeficiente de inclinação, :math:`b_1`, tem erro padrão de 0,01788 (da saída do "
+"software), ou ele poderia ser calculado como :math:`S_E^2(b_1) = \\dfrac{S_E^2}{\\sum_j{\\left( "
+"T_j - \\overline{T} \\right)^2}} = \\dfrac{1.322^2}{5469.0} = 0.01788^2 = 3.19 \\times 10^{-4}`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From this we can construct the confidence interval for the actual slope coefficient, "
+":math:`\\beta_1`. I have used the 95% confidence level, but you could use any level you prefer. "
+"The degrees of freedom to use for the :math:`t`-distribution are :math:`n-k = 12 -2 = 10`."
+msgstr ""
+"Com isso, podemos construir o intervalo de confiança do coeficiente de inclinação real, "
+":math:`\\beta_1`. Usei o nível de confiança de 95%, mas você poderia usar o nível que preferir. Os"
+" graus de liberdade a usar na distribuição :math:`t` são :math:`n-k = 12 -2 = 10`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "You may also have chosen to answer at the 99% confidence level:"
+msgstr "Você também pode ter optado por responder no nível de confiança de 99%:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at which ever confidence level (95% or 99%), the range within which we can expect to "
+"find the true slope coefficient. This slope represents the magnitude by which the melt index "
+"changes, on average, for a one degree change in temperature. If we plan to manipulate the melt "
+"index using temperature, then this range will help us estimate an upper and lower bound for the "
+"effort required to adjust the melt index."
+msgstr ""
+"Isso mostra, qualquer que seja o nível de confiança (95% ou 99%), o intervalo dentro do qual "
+"podemos esperar encontrar o verdadeiro coeficiente de inclinação. Essa inclinação representa "
+"quanto o índice de fluidez muda, em média, para uma mudança de um grau na temperatura. Se "
+"pretendemos alterar o índice de fluidez por meio da temperatura, esse intervalo ajuda a estimar um"
+" limite superior e um limite inferior do esforço necessário para ajustar o índice de fluidez."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a distillation column, it is well known that the column temperature directly influences the "
+"purity of the product, and this is used in fact for feedback control, to achieve the desired "
+"product purity. Use the `distillation data set <https://openmv.net/info/distillation-tower>`_ , "
+"and build a least squares model that predicts ``VapourPressure`` from the temperature measurement,"
+" ``TempC2``. Report the following values:"
+msgstr ""
+"Em uma coluna de destilação, sabe-se bem que a temperatura da coluna influencia diretamente a "
+"pureza do produto, e ela é de fato usada no controle por realimentação para atingir a pureza "
+"desejada do produto. Use o `conjunto de dados de destilação <https://openmv.net/info/distillation-"
+"tower>`__ e construa um modelo de mínimos quadrados que prediz ``VapourPressure`` a partir da "
+"medição de temperatura, ``TempC2``. Informe os seguintes valores:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"the slope coefficient, and describe what it means in terms of your objective to control the "
+"process with a feedback loop"
+msgstr ""
+"o coeficiente de inclinação, descrevendo o que ele significa em relação ao seu objetivo de "
+"controlar o processo com uma malha de realimentação"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the interquartile range and median of the model's residuals"
+msgstr "o intervalo interquartil e a mediana dos resíduos do modelo"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the model's standard error"
+msgstr "o erro padrão do modelo"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "a confidence interval for the slope coefficient, and its interpretation."
+msgstr "um intervalo de confiança para o coeficiente de inclinação, e a sua interpretação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You may use any computer package to build the model and read these values off the computer output."
+msgstr ""
+"Você pode usar qualquer software para construir o modelo e ler esses valores na saída do software."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The solution to this question can be read almost entirely from the summary that the software "
+"prints for the model. This code, with its output in the comments, was used:"
+msgstr ""
+"A solução desta pergunta pode ser lida quase inteiramente no resumo que o software imprime para o "
+"modelo. Foi usado este código, com a sua saída nos comentários:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This predictive model allows us to achieve better control of the vapour pressure, because we can "
+"predict it from temperature (measured in real-time), rather than wait several hours for the "
+"laboratory vapour pressure value. The slope coefficient is -0.331, in units of pressure divided by"
+" units of temperature: kPa per °F, with the units used in the earlier questions on this data set. "
+"What this means, in terms of feedback control of the vapour pressure is that we must decrease the "
+"temperature to raise the vapour pressure. This is important when tuning the feedback control loop "
+"in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must "
+"be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope "
+"provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we "
+"have to add a large amount of energy into the distillation column to achieve a smallish reduction "
+"in vapour pressure?  The answer depends on the units."
+msgstr ""
+"Este modelo preditivo nos permite controlar melhor a pressão de vapor, porque podemos predizê-la a"
+" partir da temperatura (medida em tempo real), em vez de esperar várias horas pelo valor da "
+"pressão de vapor do laboratório. O coeficiente de inclinação é -0,331, em unidades de pressão "
+"divididas por unidades de temperatura: kPa por °F, com as unidades usadas nas perguntas anteriores"
+" sobre este conjunto de dados. O que isso significa, em termos do controle por realimentação da "
+"pressão de vapor, é que devemos diminuir a temperatura para aumentar a pressão de vapor. Isso é "
+"importante de 2 formas ao sintonizar a malha de controle por realimentação: (a) primeiro, o sinal "
+"do ganho do controlador por realimentação (ou seja, ganho negativo) deve ser igual ao do ganho do "
+"processo para se obter uma malha de realimentação estável; (b) o módulo da inclinação fornece uma "
+"estimativa de quão sensível a pressão de vapor é à temperatura. Por exemplo: temos de acrescentar "
+"uma grande quantidade de energia à coluna de destilação para obter uma redução um tanto pequena da"
+" pressão de vapor? A resposta depende das unidades."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are reported in the above software output: (a) the residual IQR is 2.00 - (-2.38) = 4.38 "
+"units of vapour pressure, while (b) the median residual is close to zero, as expected."
+msgstr ""
+"Eles são informados na saída do software acima: (a) o IQR dos resíduos é 2,00 - (-2,38) = 4,38 "
+"unidades de pressão de vapor, enquanto (b) a mediana dos resíduos é próxima de zero, como "
+"esperado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model's standard error is 2.989 in the output, or around 3.00 units of vapour pressure."
+msgstr "O erro padrão do modelo é 2,989 na saída, ou cerca de 3,00 unidades de pressão de vapor."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient's confidence interval can be calculated from its :math:`z`-value = "
+":math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}`; but we require the standard error of the slope "
+"coefficient, which is :math:`S_E(b_1) = 0.01013` from the software output. The value for "
+":math:`c_t = 1.969` from the :math:`t`-distribution at the 95% confidence level, with :math:`n-k ="
+" 253 - 2 = 251` degrees of freedom (a normal distribution would work equally well in this case)."
+msgstr ""
+"O intervalo de confiança do coeficiente de inclinação pode ser calculado a partir do seu valor "
+":math:`z` = :math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}`; mas precisamos do erro padrão do "
+"coeficiente de inclinação, que é :math:`S_E(b_1) = 0.01013` na saída do software. O valor "
+":math:`c_t = 1.969` vem da distribuição :math:`t` no nível de confiança de 95%, com :math:`n-k = "
+"253 - 2 = 251` graus de liberdade (uma distribuição normal funcionaria igualmente bem neste caso)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at the 95% confidence level, the range within which we can expect to find the true "
+"slope coefficient. This range is remarkably narrow; i.e. the process gain is unlikely to change on"
+" either extreme. So we can likely design our control loop at the center point, and be sure it will"
+" work over the entire range of expected operation."
+msgstr ""
+"Isso mostra, no nível de confiança de 95%, o intervalo dentro do qual podemos esperar encontrar o "
+"verdadeiro coeficiente de inclinação. Esse intervalo é notavelmente estreito; ou seja, é "
+"improvável que o ganho do processo mude em qualquer um dos extremos. Portanto, provavelmente "
+"podemos projetar a nossa malha de controle no ponto central e ter certeza de que ela funcionará em"
+" toda a faixa de operação esperada."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you used 99% confidence levels, the answer should be: :math:`-0.358 \\leq \\beta_1 \\leq "
+"-0.305`."
+msgstr ""
+"Se você usou o nível de confiança de 99%, a resposta deve ser: :math:`-0.358 \\leq \\beta_1 \\leq "
+"-0.305`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The accompanying figure shows the least squares line (solid), the 99% confidence interval for the "
+"line (dashed) and, though not required for this question, the 99% prediction interval (dotted)."
+msgstr ""
+"A figura a seguir mostra a reta de mínimos quadrados (contínua), o intervalo de confiança de 99% "
+"da reta (tracejado) e, embora não seja pedido nesta pergunta, o intervalo de predição de 99% "
+"(pontilhado)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the vapour pressure, in kilopascals, against the tray temperature, from about "
+"420 to 526 degrees Fahrenheit. The pressure decreases as the temperature increases, from about 64 "
+"to about 25 kilopascals. A solid line shows the least squares fit, which falls from about 57 to "
+"about 22 kilopascals. Two dashed lines close to it show the 99% confidence interval on the line, "
+"and two dotted lines, about 8 kilopascals above and below it, show the 99% prediction interval. "
+"Most of the points lie between the two dotted lines; one point near 440 degrees lies well above "
+"the upper one."
+msgstr ""
+"Um gráfico de dispersão da pressão de vapor, em quilopascals, em função da temperatura do prato, "
+"de cerca de 420 a 526 graus Fahrenheit. A pressão diminui à medida que a temperatura aumenta, de "
+"cerca de 64 a cerca de 25 quilopascals. Uma reta contínua mostra o ajuste de mínimos quadrados, "
+"que desce de cerca de 57 a cerca de 22 quilopascals. Duas linhas tracejadas próximas a ela mostram"
+" o intervalo de confiança de 99% da reta, e duas linhas pontilhadas, cerca de 8 quilopascals acima"
+" e abaixo dela, mostram o intervalo de predição de 99%. A maioria dos pontos fica entre as duas "
+"linhas pontilhadas; um ponto próximo de 440 graus fica bem acima da linha pontilhada superior."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I recommended that you reproduce the software's output yourself. The code below calculates these "
+"same values."
+msgstr ""
+"Recomendo que você mesmo reproduza a saída do software. O código abaixo calcula esses mesmos "
+"valores."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `bioreactor data <https://openmv.net/info/bioreactor-yields>`_, which shows the percentage"
+" yield from the reactor when running various experiments where temperature was varied, impeller "
+"speed and the presence/absence of baffles were adjusted."
+msgstr ""
+"Use os `dados do biorreator <https://openmv.net/info/bioreactor-yields>`__, que mostram o "
+"rendimento percentual do reator em vários experimentos nos quais se variou a temperatura e se "
+"ajustaram a velocidade do impelidor e a presença ou ausência de chicanas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the reactor temperature to predict the yield. Interpret the slope "
+"and intercept term."
+msgstr ""
+"Construa um modelo linear que usa a temperatura do reator para predizer o rendimento. Interprete a"
+" inclinação e o intercepto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the impeller speed to predict yield. Interpret the slope and "
+"intercept term."
+msgstr ""
+"Construa um modelo linear que usa a velocidade do impelidor para predizer o rendimento. Interprete"
+" a inclinação e o intercepto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the presence (represent it as 1) or absence (represent it as 0) of "
+"baffles to predict yield. Interpret the slope and intercept term."
+msgstr ""
+"Construa um modelo linear que usa a presença (represente-a por 1) ou a ausência (represente-a por "
+"0) de chicanas para predizer o rendimento. Interprete a inclinação e o intercepto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: the ``baffles`` column in the data file holds the text ``Yes`` and ``No``. To convert it "
+"to 1's and 0's, try this:"
+msgstr ""
+"*Nota*: a coluna ``baffles`` do arquivo de dados contém os textos ``Yes`` e ``No``. Para convertê-"
+"la em valores 1 e 0, experimente o seguinte:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which variable(s) would you change to boost the batch yield, at the lowest cost of implementation?"
+msgstr ""
+"Qual ou quais variáveis você mudaria para aumentar o rendimento da batelada, com o menor custo de "
+"implementação?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Draw a *scatterplot matrix* of the data: a grid of scatter plots, one for each pair of variables. "
+"One way is ``px.scatter_matrix(bio)`` from ``plotly.express``, where ``bio`` is the data frame you"
+" loaded with ``pd.read_csv(...)``. Describe how the scatterplot matrix agrees with your "
+"interpretation of the slopes in parts 1, 2 and 3 of this question."
+msgstr ""
+"Desenhe uma *matriz de gráficos de dispersão* dos dados: uma grade de gráficos de dispersão, um "
+"para cada par de variáveis. Uma forma é ``px.scatter_matrix(bio)``, de ``plotly.express``, em que "
+"``bio`` é o *data frame* que você carregou com ``pd.read_csv(...)``. Descreva como a matriz de "
+"gráficos de dispersão concorda com a sua interpretação das inclinações nas partes 1, 2 e 3 desta "
+"pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code at the end of this solution was used to answer all questions."
+msgstr "O código no final desta solução foi usado para responder a todas as perguntas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature."
+msgstr "O modelo é: :math:`\\hat{y} = 102.5 - 0.69T`, em que :math:`T` é a temperatura do tanque."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`102.5` % points is the yield when operating at 0 :math:`^\\circ \\text{C}`. "
+"Obviously not a useful interpretation, because data have not been collected in a range that spans,"
+" or is even close to 0 :math:`^\\circ \\text{C}`. It is likely that this bioreactor system won't "
+"yield any product under such cold conditions. Further, a yield greater than 100% is not "
+"realizable."
+msgstr ""
+"Intercepto = :math:`102.5` pontos percentuais: é o rendimento ao operar a 0 :math:`^\\circ "
+"\\text{C}`. Claramente não é uma interpretação útil, porque não foram coletados dados em uma faixa"
+" que inclua 0 :math:`^\\circ \\text{C}`, ou que sequer esteja próxima desse valor. É provável que "
+"este sistema com biorreator não produza nada em condições tão frias. Além disso, um rendimento "
+"maior que 100% não é possível."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -0.69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`, indicating the yield decreases, on "
+"average, by about 0.7 units for every degree increase in tank temperature."
+msgstr ""
+"Inclinação = -0,69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`, o que indica que o rendimento "
+"diminui, em média, cerca de 0,7 unidade para cada aumento de um grau na temperatura do tanque."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed."
+msgstr "O modelo é: :math:`\\hat{y} = -20.3 + 0.016S`, em que :math:`S` é a velocidade do impelidor."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`-20.3` % points is the yield when operating no agitation. Again, obviously not "
+"a useful interpretation, because the data have not been collected under these conditions, and "
+"yield can't be a negative quantity."
+msgstr ""
+"Intercepto = :math:`-20.3` pontos percentuais: é o rendimento ao operar sem agitação. Novamente, "
+"claramente não é uma interpretação útil, porque não foram coletados dados nessas condições e o "
+"rendimento não pode ser negativo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = 0.016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`, indicating the yield increases, on average, by"
+" about 1.6 percentage points per 100 RPM increase."
+msgstr ""
+"Inclinação = 0,016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`, o que indica que o rendimento aumenta, em"
+" média, cerca de 1,6 ponto percentual para cada aumento de 100 RPM."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model is: :math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and "
+":math:`B=0` with no baffles."
+msgstr ""
+"O modelo é: :math:`\\hat{y} = 54.9 - 16.7B`, em que :math:`B` é 1 se há chicanas e :math:`B=0` sem"
+" chicanas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`54.9` % points yield is the yield when operating with no baffles (it is in fact"
+" the average yield of all the rows that have \"No\" as their baffle value)."
+msgstr ""
+"Intercepto = :math:`54.9` pontos percentuais: é o rendimento ao operar sem chicanas (na verdade, é"
+" o rendimento médio de todas as linhas que têm o valor \"No\" (não) na coluna das chicanas)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -16.7 %, indicating the presence of baffles decreases the yield, on average, by about 16.7"
+" percentage points."
+msgstr ""
+"Inclinação = -16,7%, o que indica que a presença de chicanas diminui o rendimento, em média, em "
+"cerca de 16,7 pontos percentuais."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "This is an open-ended, and case specific. Some factors you would include are:"
+msgstr ""
+"Esta é uma pergunta aberta, e a resposta depende de cada caso. Alguns fatores que você incluiria "
+"são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove the baffles, but take into account the cost of doing so. Perhaps it takes a long time "
+"(expense) to remove them, especially if the reactor is used to produce other products that do "
+"require the baffles."
+msgstr ""
+"Remover as chicanas, mas levando em conta o custo de fazer isso. Talvez a remoção demore muito (o "
+"que tem um custo), sobretudo se o reator também é usado para fabricar outros produtos que precisam"
+" das chicanas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at lower temperatures. The energy costs of cooling the reactor would factor into this."
+msgstr ""
+"Operar em temperaturas mais baixas. Os custos de energia para resfriar o reator entrariam nessa "
+"conta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at higher speeds and take that cost into account. Notice however there is one observation "
+"at 4900 RPM that seems unusual: was that due to the presence of baffles, or due to temperature in "
+"that run?  We'll look into this issue with multiple linear regression later on."
+msgstr ""
+"Operar em velocidades mais altas e levar esse custo em conta. Observe, no entanto, que há uma "
+"observação a 4900 RPM que parece incomum: isso se deveu à presença de chicanas ou à temperatura "
+"naquele ensaio? Examinaremos essa questão mais adiante, com a regressão linear múltipla."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Please note that our calculations above are not the true effect of each of the variables "
+"(temperature, speed and baffles) on yield. Each of these models leaves the other two variables "
+"out. Because temperature, speed and baffles are correlated with each other in this data set, each "
+"slope also carries part of the effect of the omitted variables. See the section on "
+":ref:`interpreting MLR coefficients <MLR_coefficient_interpretation>` to learn how to \"control "
+"for the effects\" of other variables."
+msgstr ""
+"Observe que os nossos cálculos acima não são o verdadeiro efeito de cada uma das variáveis "
+"(temperatura, velocidade e chicanas) sobre o rendimento. Cada um desses modelos deixa de fora as "
+"outras duas variáveis. Como a temperatura, a velocidade e as chicanas estão correlacionadas entre "
+"si neste conjunto de dados, cada inclinação também carrega parte do efeito das variáveis omitidas."
+" Consulte a seção sobre a :ref:`interpretação dos coeficientes da MLR "
+"<MLR_coefficient_interpretation>` para aprender a \"controlar pelos efeitos\" de outras variáveis."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The scatterplot matrix, shown below, agrees with our interpretation. This is an information rich "
+"visualization that gives us a feel for the multivariate relationships and really summarizes all "
+"the variables well (especially the last row of plots)."
+msgstr ""
+"A matriz de gráficos de dispersão, mostrada abaixo, concorda com a nossa interpretação. Esta é uma"
+" visualização rica em informações, que nos dá uma ideia das relações multivariadas e resume bem "
+"todas as variáveis (sobretudo a última linha de gráficos)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-temperature relationship is negative, as expected."
+msgstr "A relação entre o rendimento e a temperatura é negativa, como esperado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-speed relationship is positive, as expected."
+msgstr "A relação entre o rendimento e a velocidade é positiva, como esperado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-baffles relationship is negative, as expected."
+msgstr "A relação entre o rendimento e as chicanas é negativa, como esperado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can't tell anything about the yield-duration relationship, as it doesn't vary in the data we "
+"have (there could/should be a relationship, but we can't tell)."
+msgstr ""
+"Não podemos dizer nada sobre a relação entre o rendimento e a duração, pois a duração não varia "
+"nos dados que temos (poderia ou deveria haver uma relação, mas não podemos saber)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the bioreactor data: temperature, duration, speed, "
+"baffles and yield. In the last row, the yield falls as the temperature rises, rises with the "
+"speed, and is lower with baffles than without them. The duration is 260 in every run, so its "
+"panels show the points on one line."
+msgstr ""
+"Uma matriz de gráficos de dispersão de cinco variáveis dos dados do biorreator: temperatura, "
+"duração, velocidade, chicanas e rendimento. Na última linha, o rendimento diminui quando a "
+"temperatura aumenta, aumenta com a velocidade e é mais baixo com chicanas do que sem elas. A "
+"duração é 260 em todos os ensaios, portanto os seus painéis mostram os pontos sobre uma única "
+"reta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `gas furnace data <https://openmv.net/info/gas-furnace>`_ from the website to answer these"
+" questions. The data represent a coded gas feed rate to a furnace and the corresponding CO\\ "
+":sub:`2` measurement in the outlet gas. The source of the data (Box and Jenkins, series J) codes "
+"the gas rate with a negative scale factor, so a larger value in the ``InputGasRate`` column is a "
+"lower gas feed rate."
+msgstr ""
+"Use os `dados do forno a gás <https://openmv.net/info/gas-furnace>`__ do site para responder a "
+"estas perguntas. Os dados representam a vazão codificada de alimentação de gás de um forno e a "
+"medição correspondente de CO\\ :sub:`2` no gás de saída. A fonte dos dados (Box e Jenkins, série "
+"J) codifica a vazão de gás com um fator de escala negativo, portanto um valor maior na coluna "
+"``InputGasRate`` é uma vazão de alimentação de gás menor."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Make a scatter plot of the data to visualize the relationship between the variables. How would you"
+" characterize the relationship?"
+msgstr ""
+"Faça um gráfico de dispersão dos dados para visualizar a relação entre as variáveis. Como você "
+"caracterizaria a relação?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the variance for both variables, the covariance between the two variables, and the "
+"correlation between them, :math:`r(x,y)`. Interpret the correlation value; i.e. do you consider "
+"this a strong correlation?"
+msgstr ""
+"Calcule a variância das duas variáveis, a covariância entre as duas variáveis e a correlação entre"
+" elas, :math:`r(x,y)`. Interprete o valor da correlação; ou seja, você considera que essa é uma "
+"correlação forte?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate a least squares model relating the gas flow rate as the :math:`x` variable to the "
+"CO\\ :sub:`2` measurement as the :math:`y`-variable. Report the intercept and slope from this "
+"model."
+msgstr ""
+"Agora calcule um modelo de mínimos quadrados que relaciona a vazão de gás, como variável "
+":math:`x`, com a medição de CO\\ :sub:`2`, como variável :math:`y`. Informe o intercepto e a "
+"inclinação desse modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report the :math:`R^2` from the regression model. Compare the squared value of :math:`r(x,y)` to "
+":math:`R^2`. What do you notice? Now reinterpret what the correlation value means (i.e. compare "
+"this interpretation to your answer in part 2)."
+msgstr ""
+"Informe o :math:`R^2` do modelo de regressão. Compare o valor ao quadrado de :math:`r(x,y)` com o "
+":math:`R^2`. O que você observa? Agora reinterprete o que o valor da correlação significa (ou "
+"seja, compare essa interpretação com a sua resposta na parte 2)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Advanced**: Switch :math:`x` and :math:`y` around and rebuild your least squares model. Compare "
+"the new :math:`R^2` to the previous model's :math:`R^2`. Is this result surprising?  How do "
+"interpret this?"
+msgstr ""
+"**Avançado**: Troque :math:`x` e :math:`y` entre si e reconstrua o seu modelo de mínimos "
+"quadrados. Compare o novo :math:`R^2` com o :math:`R^2` do modelo anterior. Esse resultado é "
+"surpreendente? Como você o interpreta?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Relationship: the data are negatively correlated."
+msgstr "Relação: os dados têm correlação negativa."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of CO2 against the gas flow rate, under the title Scatter plot with smoother, "
+"spread, and L/S line. The points slope downwards, from a CO2 of about 55 at a gas flow rate of -2 "
+"to about 50 at a gas flow rate of 2. The plot shows the least squares line as a solid line, a "
+"LOESS smoother as a dashed line, the spread about the smoother as two dotted lines, and a box plot"
+" of each variable beside its axis."
+msgstr ""
+"Um gráfico de dispersão do CO2 em função da vazão de gás, com o título Scatter plot with smoother,"
+" spread, and L/S line (gráfico de dispersão com curva de suavização, dispersão e reta de mínimos "
+"quadrados). Os pontos têm inclinação descendente, de um CO2 de cerca de 55 com uma vazão de gás de"
+" -2 a cerca de 50 com uma vazão de gás de 2. O gráfico mostra a reta de mínimos quadrados como uma"
+" linha contínua, uma curva de suavização LOESS como uma linha tracejada, a dispersão em torno da "
+"curva de suavização como duas linhas pontilhadas e um diagrama de caixa de cada variável ao lado "
+"do seu eixo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The figure shows the least squares line (solid), a LOESS smoother (dashed), the spread about the "
+"smoother (dotted) and a box plot for each axis."
+msgstr ""
+"A figura mostra a reta de mínimos quadrados (contínua), uma curva de suavização LOESS (tracejada),"
+" a dispersão em torno da curva de suavização (pontilhada) e um diagrama de caixa para cada eixo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is a great example of an information-rich visualization: packing the maximum amount of "
+"information into a small space. This plot answers so many questions we might have about the data."
+msgstr ""
+"Este é um ótimo exemplo de uma visualização rica em informações: reunir a quantidade máxima de "
+"informações em um espaço pequeno. Este gráfico responde a muitas das perguntas que poderíamos ter "
+"sobre os dados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``cov()`` method of the data frame supplies the variance and covariance, and the ``corr()`` "
+"method gives the correlation."
+msgstr ""
+"O método ``cov()`` do *data frame* fornece a variância e a covariância, e o método ``corr()`` dá a"
+" correlação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of input gas flow rate = 1.15 [gas flow units] :math:`^2`"
+msgstr "Variância da vazão de gás de entrada = 1,15 [unidades de vazão de gás] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of CO\\ :sub:`2` = 10.3 [CO\\ :sub:`2` units] :math:`^2`"
+msgstr "Variância do CO\\ :sub:`2` = 10,3 [unidades de CO\\ :sub:`2`] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Covariance between input gas flow and CO\\ :sub:`2` = -1.66 [gas flow units][CO\\ :sub:`2` units]"
+msgstr ""
+"Covariância entre a vazão de gás de entrada e o CO\\ :sub:`2` = -1,66 [unidades de vazão de "
+"gás][unidades de CO\\ :sub:`2`]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Correlation = -0.48, i.e. around -0.5."
+msgstr "Correlação = -0,48, ou seja, cerca de -0,5."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From my experience with data, I personally would interpret this as a reasonably strong "
+"correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of "
+"a relationship to say that the CO\\ :sub:`2` output decreases at higher values of the coded gas "
+"rate. Because the coding reverses the sign, that is an increase in CO\\ :sub:`2` at a higher gas "
+"feed rate."
+msgstr ""
+"Pela minha experiência com dados, eu a interpretaria como uma correlação razoavelmente forte. Há "
+"um comportamento linear razoavelmente forte na nuvem de dados mostrada acima, uma relação "
+"suficiente para dizer que a saída de CO\\ :sub:`2` diminui com valores mais altos da vazão de gás "
+"codificada. Como a codificação inverte o sinal, isso significa um aumento de CO\\ :sub:`2` com uma"
+" vazão de alimentação de gás mais alta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output:"
+msgstr "Da saída do modelo:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "intercept is 53.4 units of CO\\ :sub:`2`"
+msgstr "o intercepto é 53,4 unidades de CO\\ :sub:`2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+msgstr "a inclinação é -1,45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output: :math:`R^2 = 0.2347`"
+msgstr "Da saída do modelo: :math:`R^2 = 0.2347`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From earlier, the squared correlation is :math:`(-0.484)^2 = 0.2347`, the same value."
+msgstr "Da parte anterior, a correlação ao quadrado é :math:`(-0.484)^2 = 0.2347`, o mesmo valor."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlation can be interpreted as the square root of the :math:`R^2` value when regressing "
+":math:`y` on :math:`x` (i.e. fitting a linear model to :math:`y` using :math:`x` as the input), "
+"with the sign taken from the slope: here :math:`r = -\\sqrt{0.2347} = -0.484`."
+msgstr ""
+"A correlação pode ser interpretada como a raiz quadrada do valor de :math:`R^2` na regressão de "
+":math:`y` sobre :math:`x` (ou seja, ao ajustar um modelo linear de :math:`y` usando :math:`x` como"
+" entrada), com o sinal da inclinação: aqui, :math:`r = -\\sqrt{0.2347} = -0.484`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Most novices would be misled and consider an :math:`R^2` value of 0.23 quite low. But notice that "
+"there is a repeatable and consistent negative linear relationship between :math:`x` and :math:`y` "
+"in this data."
+msgstr ""
+"A maioria dos iniciantes se enganaria e consideraria um valor de :math:`R^2` de 0,23 bastante "
+"baixo. Mas observe que há uma relação linear negativa, repetível e consistente, entre :math:`x` e "
+":math:`y` nestes dados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows the interesting result that when regressing :math:`x` on :math:`y` (instead of the "
+"usual regression of :math:`y` on :math:`x`), that we get the same :math:`R^2` value. Note however "
+"that the *intercept* and *slope* are different between the two regressions. This symmetry, and "
+"what follows from it, is covered in the :ref:`section on the two properties of R-squared "
+"<LS_R2_two_properties>`."
+msgstr ""
+"Isso mostra o resultado interessante de que, na regressão de :math:`x` sobre :math:`y` (em vez da "
+"regressão habitual de :math:`y` sobre :math:`x`), obtemos o mesmo valor de :math:`R^2`. Observe, "
+"no entanto, que o *intercepto* e a *inclinação* são diferentes nas duas regressões. Essa simetria,"
+" e o que dela decorre, é tratada na :ref:`seção sobre as duas propriedades do R-quadrado "
+"<LS_R2_two_properties>`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This also calls into question the interpretation of the :math:`R^2` value in regression. "
+":math:`R^2` is just the square of the correlation coefficient. The `Wikipedia examples of "
+"correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_ include cases where "
+":math:`r(x,y) = \\sqrt{R^2}` is zero, but a strong *relationship* still exists in the data. So we "
+"should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables."
+" The correlation is the slope between the two variables once each is scaled to unit variance, so "
+"it is on a linear scale in that one sense; it is not a linear measure of how much better the "
+"predictions become."
+msgstr ""
+"Isso também põe em questão a interpretação do valor de :math:`R^2` na regressão. O :math:`R^2` é "
+"simplesmente o quadrado do coeficiente de correlação. Os `exemplos de correlação da Wikipedia "
+"<https://en.wikipedia.org/wiki/File:Correlation_examples.png>`__ incluem casos em que "
+":math:`r(x,y) = \\sqrt{R^2}` é zero, mas ainda existe uma *relação* forte nos dados. Portanto, "
+"devemos interpretar o :math:`R^2` como uma medida apenas da *relação linear* entre duas variáveis."
+" A correlação é a inclinação entre as duas variáveis depois de cada uma ser escalonada para "
+"variância unitária, portanto ela está em uma escala linear nesse único sentido; não é uma medida "
+"linear de quanto as predições melhoram."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A new type of `thermocouple <https://en.wikipedia.org/wiki/Thermocouple>`_ is being investigated "
+"by your company's process control group. These devices produce an *almost* linear voltage  "
+"(millivolt) response at different temperatures. In practice though it is used the other way "
+"around: use the millivolt reading to predict the temperature. The process of fitting this linear "
+"model is called *calibration*."
+msgstr ""
+"Um novo tipo de `termopar <https://en.wikipedia.org/wiki/Thermocouple>`__ está sendo investigado "
+"pelo grupo de controle de processos da sua empresa. Esses dispositivos produzem uma resposta de "
+"tensão (em milivolts) *quase* linear a diferentes temperaturas. Na prática, porém, eles são usados"
+" no sentido inverso: usa-se a leitura em milivolts para predizer a temperatura. O processo de "
+"ajustar esse modelo linear é chamado de *calibração*."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use the following data to calibrate a linear model:"
+msgstr "Use os seguintes dados para calibrar um modelo linear:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temperature [K]"
+msgstr "Temperatura [K]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Reading [mV]"
+msgstr "Leitura [mV]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.01"
+msgstr "0,01"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.12"
+msgstr "0,12"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.24"
+msgstr "0,24"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.38"
+msgstr "0,38"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.51"
+msgstr "0,51"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.67"
+msgstr "0,67"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "0.84"
+msgstr "0,84"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "1.01"
+msgstr "1,01"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "1.15"
+msgstr "1,15"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "1.31"
+msgstr "1,31"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the linear model and provide the predicted temperature when reading 1.00 mV."
+msgstr "Mostre o modelo linear e forneça a temperatura predita para uma leitura de 1,00 mV."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are you satisfied with this model, based on the coefficient of determination (:math:`R^2`) value?"
+msgstr ""
+"Você está satisfeito com este modelo, com base no valor do coeficiente de determinação "
+"(:math:`R^2`)?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error?  Now, are you satisfied with the model's prediction ability, "
+"given that standard thermocouples are accurate to about :math:`\\pm 1` to :math:`\\pm 2` K?"
+msgstr ""
+"Qual é o erro padrão do modelo? Agora, você está satisfeito com a capacidade de predição do "
+"modelo, sabendo que os termopares padrão têm uma exatidão de cerca de :math:`\\pm 1` a :math:`\\pm"
+" 2` K?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is your (revised) conclusion now about the usefulness of the :math:`R^2` value?"
+msgstr "Qual é agora a sua conclusão (revisada) sobre a utilidade do valor de :math:`R^2`?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Note**: This example explains why we don't use the terminology of *independent* and *dependent* "
+"variables in this book. Here the temperature truly is the independent variable, because it causes "
+"the voltage difference that we measure. But the voltage reading is the independent variable in the"
+" least squares model. The word *independent* is being used in two different senses (its English "
+"meaning *vs* its mathematical meaning), and this can be misleading."
+msgstr ""
+"**Nota**: Este exemplo explica por que não usamos neste livro a terminologia de variáveis "
+"*independentes* e *dependentes*. Aqui a temperatura é, de fato, a variável independente, porque "
+"ela causa a diferença de tensão que medimos. Mas a leitura de tensão é a variável independente no "
+"modelo de mínimos quadrados. A palavra *independente* está sendo usada em dois sentidos diferentes"
+" (o seu significado na linguagem comum *em comparação com* o seu significado matemático), e isso "
+"pode causar confusão."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The linear model is used to predict temperature given the reading in millivolts. The reason is "
+"that in modelling, in general, we specify as :math:`x` the variable(s) we always have available, "
+"while :math:`y` is the variable we would like to predict from the :math:`x`."
+msgstr ""
+"O modelo linear é usado para predizer a temperatura a partir da leitura em milivolts. O motivo é "
+"que, na modelagem em geral, definimos como :math:`x` a variável ou as variáveis que sempre temos "
+"disponíveis, enquanto :math:`y` é a variável que gostaríamos de predizer a partir de :math:`x`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model has the form: :math:`T = b_0 + b_1V`, where :math:`T` is temperature and :math:`V` is "
+"the voltage reading. Coefficients in the linear model are:"
+msgstr ""
+"O modelo tem a forma :math:`T = b_0 + b_1V`, em que :math:`T` é a temperatura e :math:`V` é a "
+"leitura de tensão. Os coeficientes do modelo linear são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "T = 278.6 + 135.3 V"
+msgstr "T = 278,6 + 135,3 V"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"implies that recording an increase in 0.1 mV means, on average, the temperature has increased by "
+"13.5 K in the system."
+msgstr ""
+"o que significa que, quando se registra um aumento de 0,1 mV, a temperatura do sistema aumentou, "
+"em média, 13,5 K."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The temperature prediction at 1.00 mV would be 413.9 K."
+msgstr "A predição da temperatura a 1,00 mV seria 413,9 K."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of temperature, in kelvin, against voltage, in millivolts, for ten points, with the"
+" fitted line and a dashed line at two standard errors on each side of it. The points lie close to "
+"the line, which rises from about 280 K at 0 mV to about 455 K at 1.3 mV. A note on the plot gives "
+"the standard error as 3.9 K."
+msgstr ""
+"Um gráfico de dispersão da temperatura, em kelvin, em função da tensão, em milivolts, para dez "
+"pontos, com a reta ajustada e uma linha tracejada a dois erros padrão de cada lado dela. Os pontos"
+" ficam perto da reta, que sobe de cerca de 280 K a 0 mV até cerca de 455 K a 1,3 mV. Uma nota no "
+"gráfico informa que o erro padrão é 3,9 K."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following Python code was used to fit the model and draw the plot."
+msgstr "O seguinte código em Python foi usado para ajustar o modelo e desenhar o gráfico."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The ``OLS`` class from ``process_improve`` fits the same model, and prints a summary of it:"
+msgstr "A classe ``OLS`` de ``process_improve`` ajusta o mesmo modelo e imprime um resumo dele:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value from this linear fit is :math:`R^2 = 0.996`, which being so close to 1.0, "
+"implies the linear relationship in the data is strong (the linear model fits the data very well) -"
+" that's all."
+msgstr ""
+"O valor de :math:`R^2` deste ajuste linear é :math:`R^2 = 0.996`; como está tão próximo de 1,0, "
+"ele indica que a relação linear nos dados é forte (o modelo linear se ajusta muito bem aos dados),"
+" e nada mais."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One cannot be satisfied with only an :math:`R^2` value: on its own it does not say whether the "
+"model's prediction error is small enough for the purpose."
+msgstr ""
+"Não se pode ficar satisfeito apenas com um valor de :math:`R^2`: por si só, ele não diz se o erro "
+"de predição do modelo é pequeno o suficiente para a finalidade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model's standard error is 3.92 K. If we assume the prediction error is normally distributed "
+"around the linear fit, this corresponds to one standard deviation. So 95% of our prediction error "
+"lies roughly within a range of :math:`\\pm 2\\times 3.92` or :math:`\\pm 7.8` K. These are the "
+"dashed red lines drawn on the figure. Please note that with only 10 calibration points this "
+"shortcut understates the interval: the 95% prediction interval, which uses the :math:`t`-value for"
+" 8 degrees of freedom, is :math:`\\pm 9.8` K at 1.00 mV, and it is curved, not parallel to the "
+"regression line."
+msgstr ""
+"O erro padrão do modelo é 3,92 K. Se supusermos que o erro de predição tem distribuição normal em "
+"torno do ajuste linear, isso corresponde a um desvio padrão. Portanto, 95% do nosso erro de "
+"predição fica aproximadamente em um intervalo de :math:`\\pm 2\\times 3.92`, ou :math:`\\pm 7.8` "
+"K. Essas são as linhas tracejadas vermelhas desenhadas na figura. Observe que, com apenas 10 "
+"pontos de calibração, essa forma abreviada subestima o intervalo: o intervalo de predição de 95%, "
+"que usa o valor :math:`t` para 8 graus de liberdade, é :math:`\\pm 9.8` K a 1,00 mV, e ele é "
+"curvo, não paralelo à reta de regressão."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This prediction ability of :math:`\\pm 8` to :math:`\\pm 10` K is probably not satisfying for most"
+" engineering applications, since we can predict temperatures far more accurately, over the range "
+"from 273K to 453K, using off-the-shelf commercial thermocouples."
+msgstr ""
+"Essa capacidade de predição de :math:`\\pm 8` a :math:`\\pm 10` K provavelmente não é satisfatória"
+" para a maioria das aplicações de engenharia, pois podemos predizer temperaturas com muito mais "
+"exatidão, na faixa de 273 K a 453 K, usando termopares comerciais comuns."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The purpose of this question is to mainly point out the misleading nature of :math:`R^2` - this "
+"value looks really good: 99.6%, yet it does not say whether the model meets its purpose, which is "
+"to predict temperature from the millivolt reading to the accuracy required. :math:`R^2` fixes the "
+"standard error only as a fraction of the spread in :math:`y`: the temperatures here span 180 K, so"
+" an :math:`R^2` of 0.996 still leaves :math:`S_E = 3.92` K. The standard error, in the units of "
+":math:`y`, is what must be compared with the accuracy required."
+msgstr ""
+"O objetivo desta pergunta é principalmente mostrar que o :math:`R^2` pode levar a conclusões "
+"enganosas: esse valor parece muito bom, 99,6%, mas não diz se o modelo cumpre a sua finalidade, "
+"que é predizer a temperatura a partir da leitura em milivolts com a exatidão exigida. O "
+":math:`R^2` fixa o erro padrão apenas como uma fração da dispersão em :math:`y`: aqui as "
+"temperaturas abrangem 180 K, portanto um :math:`R^2` de 0,996 ainda deixa :math:`S_E = 3.92` K. O "
+"erro padrão, nas unidades de :math:`y`, é o que deve ser comparado com a exatidão exigida."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in the :ref:`gas furnace question <gas_furnace_LS_question>`, "
+"where you used the gas flow rate to predict the CO\\ :sub:`2` measurement, and construct the "
+"analysis of variance table (ANOVA) for the dataset. Use your ANOVA table to reproduce the residual"
+" standard error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+"Use o modelo linear que você obteve na :ref:`pergunta sobre o forno a gás "
+"<gas_furnace_LS_question>`, na qual usou a vazão de gás para predizer a medição de CO\\ :sub:`2`, "
+"e construa a tabela de análise de variância (ANOVA) para esse conjunto de dados. Use a sua tabela "
+"de ANOVA para reproduzir o erro padrão residual, o valor :math:`S_E`, que você obtém na saída do "
+"software."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``residuals_`` and ``fitted_values_`` attributes of a fitted ``OLS`` model hold the residuals "
+"and the predicted values."
+msgstr ""
+"Os atributos ``residuals_`` e ``fitted_values_`` de um modelo ``OLS`` ajustado contêm os resíduos "
+"e os valores preditos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Also for the above linear model, verify whether the residuals are normally distributed."
+msgstr "Também para o modelo linear acima, verifique se os resíduos têm distribuição normal."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in :ref:`the thermocouple question <thermocouple_LS_question>`, "
+"where you used the voltage measurement to predict the temperature, and construct the analysis of "
+"variance table (ANOVA) for that dataset. Use your ANOVA table to reproduce the residual standard "
+"error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+"Use o modelo linear que você obteve na :ref:`pergunta sobre o termopar "
+"<thermocouple_LS_question>`, na qual usou a medição de tensão para predizer a temperatura, e "
+"construa a tabela de análise de variância (ANOVA) para aquele conjunto de dados. Use a sua tabela "
+"de ANOVA para reproduzir o erro padrão residual, o valor :math:`S_E`, que você obtém na saída do "
+"software."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ANOVA table values were calculated in the code of the :ref:`gas furnace solution "
+"<gas_furnace_LS_question>`:"
+msgstr ""
+"Os valores da tabela de ANOVA foram calculados no código da :ref:`solução do forno a gás "
+"<gas_furnace_LS_question>`:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Type of variance"
+msgstr "Tipo de variância"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distance"
+msgstr "Distância"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Degrees of freedom"
+msgstr "Graus de liberdade"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Mean square"
+msgstr "Quadrado médio"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Regression"
+msgstr "Regressão"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "709.9"
+msgstr "709,9"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Error"
+msgstr "Erro"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "2314.9"
+msgstr "2314,9"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "7.87"
+msgstr "7,87"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Total"
+msgstr "Total"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "3024.8"
+msgstr "3024,8"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "10.3"
+msgstr "10,3"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} = "
+"2.8` %CO\\ :sub:`2`, which agrees with the value in the software output."
+msgstr ""
+"O erro padrão residual, ou simplesmente erro padrão, é :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} "
+"= 2.8` % de CO\\ :sub:`2`, o que concorda com o valor da saída do software."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals show no important departure from normality in the q-q plot:"
+msgstr "Os resíduos não mostram nenhum afastamento importante da normalidade no gráfico q-q:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" from -3 to 3, with a straight reference line and a dashed confidence envelope. The points follow "
+"the line in the middle and bend away from it a little at both ends, and one point at the upper end"
+" lies just outside the envelope."
+msgstr ""
+"Um gráfico quantil-quantil dos resíduos studentizados em função dos quantis da distribuição t, de "
+"-3 a 3, com uma reta de referência e um envelope de confiança tracejado. Os pontos seguem a reta "
+"no meio e se afastam um pouco dela nas duas extremidades, e um ponto na extremidade superior fica "
+"logo fora do envelope."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The dashed lines are the confidence envelope at the 95% level. The single point just outside the "
+"confidence envelope is not going to have any practical effect on our assumption of normality."
+msgstr ""
+"As linhas tracejadas são o envelope de confiança no nível de 95%. O único ponto logo fora do "
+"envelope de confiança não terá nenhum efeito prático sobre a nossa suposição de normalidade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read ahead, if required, on the meaning of :ref:`studentized residuals <LS-studentized-"
+"residuals>`, which are used on the :math:`y`-axis."
+msgstr ""
+"Se necessário, leia mais adiante sobre o significado dos :ref:`resíduos studentizados <LS-"
+"studentized-residuals>`, que são usados no eixo :math:`y`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For the thermocouple data set:"
+msgstr "Para o conjunto de dados do termopar:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "122.7"
+msgstr "122,7"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "15.3"
+msgstr "15,3"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = "
+"3.9` K, which agrees with the value in the software output."
+msgstr ""
+"O erro padrão residual, ou simplesmente erro padrão, é :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = "
+"3.9` K, o que concorda com o valor da saída do software."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the mature `cheddar cheese data set <https://openmv.net/info/cheddar-cheese>`_ for this "
+"question."
+msgstr ""
+"Use para esta pergunta o `conjunto de dados do queijo cheddar <https://openmv.net/info/cheddar-"
+"cheese>`__ maturado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Choose any :math:`x`-variable, either ``Acetic`` acid concentration (already log-transformed), "
+"``H2S`` concentration  (already log-transformed), or ``Lactic`` acid concentration (in original "
+"units) and use this to predict the ``Taste`` variable in the data set. The ``Taste`` is a "
+"subjective measurement, presumably measured by a panel of tasters."
+msgstr ""
+"Escolha uma variável :math:`x` qualquer, seja a concentração de ácido acético, ``Acetic`` (já "
+"transformada com logaritmo), a concentração de ``H2S`` (já transformada com logaritmo) ou a "
+"concentração de ácido lático, ``Lactic`` (nas unidades originais), e use-a para predizer a "
+"variável ``Taste`` (sabor) do conjunto de dados. ``Taste`` é uma medição subjetiva, "
+"presumivelmente feita por um painel de provadores."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove that you get the same slope coefficient, the same confidence interval for it, and the same "
+":math:`R^2` and :math:`S_E` whether or not you first mean center the :math:`x` and :math:`y` "
+"variables. Only the intercept changes."
+msgstr ""
+"Prove que você obtém o mesmo coeficiente de inclinação, o mesmo intervalo de confiança para ele e "
+"os mesmos valores de :math:`R^2` e :math:`S_E`, quer você centralize primeiro as variáveis "
+":math:`x` e :math:`y` na média ou não. Só o intercepto muda."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the level of correlation between each of the :math:`x`-variables. Also show a scatterplot "
+"matrix to learn what this level of correlation looks like visually."
+msgstr ""
+"Qual é o nível de correlação entre cada par de variáveis :math:`x`? Mostre também uma matriz de "
+"gráficos de dispersão para ver qual é o aspecto visual desse nível de correlação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report your correlations as a :math:`3 \\times 3` matrix, where there should be 1.0's on the "
+"diagonal, and values between :math:`-1` and :math:`+1` on the off-diagonals."
+msgstr ""
+"Apresente as correlações em uma matriz :math:`3 \\times 3`, com valores 1,0 na diagonal e valores "
+"entre :math:`-1` e :math:`+1` fora da diagonal."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Build a linear regression that uses all three :math:`x`-variables to predict :math:`y`."
+msgstr "Construa uma regressão linear que usa as três variáveis :math:`x` para predizer :math:`y`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the slope coefficient and confidence interval for each :math:`x`-variable"
+msgstr "Informe o coeficiente de inclinação e o intervalo de confiança de cada variável :math:`x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's standard error. Has it decreased from the model in part 1?"
+msgstr "Informe o erro padrão do modelo. Ele diminuiu em relação ao modelo da parte 1?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's :math:`R^2` value. Has it decreased?"
+msgstr "Informe o valor de :math:`R^2` do modelo. Ele diminuiu?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We used the acetic acid variable as :math:`x` and derived the following two models to predict "
+"taste, :math:`y`:"
+msgstr ""
+"Usamos a variável do ácido acético como :math:`x` e obtivemos os dois modelos a seguir para "
+"predizer o sabor, :math:`y`:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No mean centering of :math:`x` and :math:`y`: :math:`y = -61.5 + 15.65x`"
+msgstr "Sem centralização de :math:`x` e :math:`y` na média: :math:`y = -61.5 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "With mean centering of :math:`x` and :math:`y`: :math:`y = 0 + 15.65x`"
+msgstr "Com centralização de :math:`x` e :math:`y` na média: :math:`y = 0 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "These results were found from *both* models:"
+msgstr "Estes resultados foram obtidos com *ambos* os modelos:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Residual standard error, :math:`S_E` = 13.8 on 28 degrees of freedom"
+msgstr "Erro padrão residual, :math:`S_E` = 13,8 com 28 graus de liberdade"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Multiple R-squared, :math:`R^2` = 0.30"
+msgstr "R-quadrado múltiplo, :math:`R^2` = 0,30"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Confidence interval for the slope, :math:`b_a` was:  :math:`6.4 \\leq b_A \\leq 24.9`."
+msgstr "O intervalo de confiança da inclinação, :math:`b_a`, foi: :math:`6.4 \\leq b_A \\leq 24.9`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Please see the code at the end of this question."
+msgstr "Veja o código no final desta pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you had used :math:`x` = ``H2S``, then :math:`S_E = 10.8` and if used :math:`x` = ``Lactic``, "
+"then :math:`S_E = 11.8`."
+msgstr ""
+"Se você tivesse usado :math:`x` = ``H2S``, então :math:`S_E = 10.8`; e se tivesse usado :math:`x` "
+"= ``Lactic``, então :math:`S_E = 11.8`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The visual level of correlation is shown in the first :math:`3 \\times 3` plots below, while the "
+"relationship of each :math:`x` to :math:`y` is shown in the last row and column:"
+msgstr ""
+"O nível visual de correlação é mostrado nos primeiros :math:`3 \\times 3` gráficos abaixo, "
+"enquanto a relação de cada :math:`x` com :math:`y` é mostrada na última linha e na última coluna:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of the four variables of the cheese data: Acetic, H2S, Lactic and Taste. "
+"Every pair of variables has a positive relationship, and in the last row Taste rises with each of "
+"the other three variables."
+msgstr ""
+"Uma matriz de gráficos de dispersão das quatro variáveis dos dados do queijo: Acetic (ácido "
+"acético), H2S, Lactic (ácido lático) e Taste (sabor). Cada par de variáveis tem uma relação "
+"positiva e, na última linha, Taste aumenta com cada uma das outras três variáveis."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The numeric values for the correlation between the :math:`x`-variables are:"
+msgstr "Os valores numéricos da correlação entre as variáveis :math:`x` são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"There is about a 60% correlation between each of the :math:`x`-variables in this model, and in "
+"each case the correlation is positive."
+msgstr ""
+"Há uma correlação de cerca de 60% entre cada par de variáveis :math:`x` deste modelo e, em todos "
+"os casos, a correlação é positiva."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A combined linear regression model is :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L` where "
+":math:`x_A` is the log of the acetic acid concentration, :math:`x_S` is the log of the hydrogen "
+"sulphide concentration and :math:`x_L` is the lactic acid concentration in the cheese. The "
+"confidence intervals for each coefficient are:"
+msgstr ""
+"Um modelo de regressão linear combinado é :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L`, em "
+"que :math:`x_A` é o logaritmo da concentração de ácido acético, :math:`x_S` é o logaritmo da "
+"concentração de sulfeto de hidrogênio e :math:`x_L` é a concentração de ácido lático no queijo. Os"
+" intervalos de confiança de cada coeficiente são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value is 0.65 in the MLR, compared to the value of 0.30 in the single variable "
+"regression. The :math:`R^2` value, computed on the building data, never decreases when adding a "
+"new variable to the model, even if that variable has little value to the regression model (yet "
+"another caution related to :math:`R^2`)."
+msgstr ""
+"O valor de :math:`R^2` é 0,65 na MLR, em comparação com o valor de 0,30 na regressão com uma única"
+" variável. O valor de :math:`R^2`, calculado com os dados de construção, nunca diminui quando se "
+"acrescenta uma nova variável ao modelo, mesmo que essa variável tenha pouco valor para o modelo de"
+" regressão (mais um cuidado relacionado ao :math:`R^2`)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The MLR standard error is 10.13 on 26 degrees of freedom, a decrease of about 4 units from the "
+"individual regression in part 1; a small decrease given the :math:`y`-variable's range of about 57"
+" units."
+msgstr ""
+"O erro padrão da MLR é 10,13 com 26 graus de liberdade, uma diminuição de cerca de 4 unidades em "
+"relação à regressão individual da parte 1; uma diminuição pequena, considerando que os valores da "
+"variável :math:`y` abrangem cerca de 57 unidades."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since each :math:`x`-variable is about 60% correlated with the others, we can loosely interpret "
+"this by inferring that *either* ``lactic``, *or* ``acetic`` *or* ``H2S`` could have been used in a"
+" single-variable regression. In fact, if you compare :math:`S_E` values for the single-variable "
+"regressions, (13.8, 10.8 and 11.8), to the combined regression :math:`S_E` of 10.13, there isn't "
+"much of a reduction in the MLR's standard error."
+msgstr ""
+"Como cada variável :math:`x` tem uma correlação de cerca de 60% com as outras, podemos interpretar"
+" isso, de forma aproximada, inferindo que se poderia ter usado *ou* ``lactic``, *ou* ``acetic``, "
+"*ou* ``H2S`` em uma regressão com uma única variável. De fato, se você comparar os valores de "
+":math:`S_E` das regressões com uma única variável (13,8; 10,8 e 11,8) com o :math:`S_E` da "
+"regressão combinada, de 10,13, não há muita redução no erro padrão da MLR."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This interpretation can be quite profitable: it means that we get by with only one "
+":math:`x`-variable to make a reasonable prediction of taste in the future, however, the other two "
+"measurements must be consistent. In other words we can pick lactic acid as our predictor of taste "
+"(it might be the cheapest of the 3 to measure). But a new cheese with high lactic acid, must also "
+"have high levels of ``H2S`` and ``acetic`` acid for this prediction to work. If those two, now "
+"unmeasured variables, had low levels, then the predicted taste may not be an accurate reflection "
+"of the true cheese's taste!  We say \"the correlation structure has been broken\" for that new "
+"observation."
+msgstr ""
+"Essa interpretação pode ser bastante vantajosa: ela significa que nos basta uma única variável "
+":math:`x` para fazer uma predição razoável do sabor no futuro; no entanto, as outras duas medições"
+" devem ser consistentes com ela. Em outras palavras, podemos escolher o ácido lático como preditor"
+" do sabor (ele talvez seja o mais barato de medir dos 3). Mas um queijo novo com muito ácido "
+"lático também deve ter níveis altos de ``H2S`` e de ácido ``acetic`` (acético) para que essa "
+"predição funcione. Se essas duas variáveis, que agora não são medidas, tivessem níveis baixos, o "
+"sabor predito poderia não refletir com exatidão o verdadeiro sabor do queijo! Dizemos que \"a "
+"estrutura de correlação foi quebrada\" para essa nova observação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "*Other, advanced explanations*:"
+msgstr "*Outras explicações, mais avançadas*:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlated :math:`x`-variables are problematic in least squares, because the confidence intervals "
+"and slope coefficients are not independent anymore. This leads to the problem we see above: the "
+"acetic acid's effect is shown to be insignificant in the MLR, yet it was significant in the "
+"single-variable regression!         Which model do we believe?"
+msgstr ""
+"As variáveis :math:`x` correlacionadas são problemáticas nos mínimos quadrados, porque os "
+"intervalos de confiança e os coeficientes de inclinação deixam de ser independentes. Isso leva ao "
+"problema que vemos acima: o efeito do ácido acético aparece como não significativo na MLR, mas era"
+" significativo na regressão com uma única variável! Em qual modelo acreditamos?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The resolution to this problem is simple: look at the raw data and see how correlated each of the "
+":math:`x`-variables are with each other. One of the shortcomings of least squares is that we must "
+"invert :math:`\\mathbf{X}'\\mathbf{X}`. For strongly correlated variables, more so than in this "
+"data set, this matrix is unstable in that small changes in the data lead to large changes in the "
+"inversion. What we need is a method that handles correlation."
+msgstr ""
+"A solução para esse problema é simples: examine os dados brutos e veja quão correlacionadas as "
+"variáveis :math:`x` estão entre si. Uma das deficiências dos mínimos quadrados é que precisamos "
+"inverter :math:`\\mathbf{X}'\\mathbf{X}`. Para variáveis fortemente correlacionadas, mais do que "
+"neste conjunto de dados, essa matriz é instável, no sentido de que pequenas mudanças nos dados "
+"levam a grandes mudanças na inversão. O que precisamos é de um método que lide com a correlação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One quick, simple, but suboptimal way to deal with correlation is to create a new variable, "
+":math:`x_\\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L` that blends the 3 separate pieces of "
+"information into an average. An average is usually less noisy than the separate variables that "
+"make up the average. Then use this average in a single-variable regression. See the code below for"
+" an example. The three variables here are on different scales, so the average is dominated by "
+"``H2S``, which has the largest spread; scaling each variable first gives a more even blend."
+msgstr ""
+"Uma forma rápida e simples, mas subótima, de lidar com a correlação é criar uma nova variável, "
+":math:`x_\\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L`, que combina as 3 informações separadas em "
+"uma média. Uma média costuma ter menos ruído do que as variáveis separadas que a compõem. Em "
+"seguida, use essa média em uma regressão com uma única variável. Veja um exemplo no código abaixo."
+" As três variáveis aqui estão em escalas diferentes, portanto a média é dominada por ``H2S``, que "
+"tem a maior dispersão; escalonar primeiro cada variável dá uma combinação mais equilibrada."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A Pandas / ``process_improve`` version of the same workflow is given below for reference:"
+msgstr ""
+"Abaixo, para referência, está uma versão do mesmo fluxo de trabalho com Pandas e "
+"``process_improve``:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kamyr digester data set <https://openmv.net/info/kamyr-digester>`_ comes from a pulp and "
+"paper plant. Use it to practise the early steps of the data-analysis workflow before fitting a "
+"least squares model."
+msgstr ""
+"O `conjunto de dados do digestor Kamyr <https://openmv.net/info/kamyr-digester>`__ vem de uma "
+"fábrica de celulose e papel. Use-o para praticar as primeiras etapas do fluxo de trabalho da "
+"análise de dados, antes de ajustar um modelo de mínimos quadrados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read the data, drop any non-numeric identifier columns, and produce a histogram of every variable."
+" Find two variables with a clearly bimodal distribution, and two that are roughly normally "
+"distributed."
+msgstr ""
+"Leia os dados, descarte todas as colunas de identificação não numéricas e faça um histograma de "
+"cada variável. Encontre duas variáveis com uma distribuição claramente bimodal e duas que tenham "
+"distribuição aproximadamente normal."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For each bimodal variable, plot it in time order. Does the bimodal histogram now make sense?"
+msgstr "Represente cada variável bimodal em ordem temporal. O histograma bimodal agora faz sentido?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Find the three columns most strongly positively correlated, and the three most strongly negatively"
+" correlated, with the outcome variable ``Y-Kappa``. Build a 7-column data frame that combines "
+"those six predictors with ``Y-Kappa``, and produce a scatter plot matrix for that subset only."
+msgstr ""
+"Encontre as três colunas com a correlação positiva mais forte e as três com a correlação negativa "
+"mais forte com a variável de resposta ``Y-Kappa``. Construa um *data frame* de 7 colunas que "
+"combina esses seis preditores com ``Y-Kappa`` e faça uma matriz de gráficos de dispersão apenas "
+"para esse subconjunto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you needed to *increase* the Kappa number for this process, which variables would you change, "
+"and in which direction?"
+msgstr ""
+"Se você precisasse *aumentar* o número Kappa deste processo, quais variáveis mudaria, e em que "
+"direção?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code answers parts 1 to 3:"
+msgstr "O código responde às partes 1 a 3:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Four rows, one per variable. Each row has the variable in time order over 301 hours, and at its "
+"right end a histogram on its side, on the same vertical axis. The lower and the upper heating "
+"temperature are high for about 30 hours, low until about hour 185, and high again until the end, "
+"and their histograms have two separate peaks at those two levels. The weak liquor flow and the "
+"chip moisture vary around one level, and their histograms have one broad peak."
+msgstr ""
+"Quatro linhas, uma por variável. Cada linha tem a variável em ordem temporal ao longo de 301 horas"
+" e, na extremidade direita, um histograma deitado, no mesmo eixo vertical. As temperaturas de "
+"aquecimento inferior e superior são altas durante cerca de 30 horas, baixas até aproximadamente a "
+"hora 185 e novamente altas até o fim, e os seus histogramas têm dois picos separados nesses dois "
+"níveis. A vazão de licor fraco e a umidade dos cavacos variam em torno de um único nível, e os "
+"seus histogramas têm um único pico largo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 1, ``Lower-HeatT-3`` and ``Upper-HeatT-3`` each have two clear peaks, while "
+"``WeakLiquorF`` and ``ChipMoisture-4`` are roughly normal."
+msgstr ""
+"Na parte 1, ``Lower-HeatT-3`` e ``Upper-HeatT-3`` têm, cada uma, dois picos claros, enquanto "
+"``WeakLiquorF`` e ``ChipMoisture-4`` têm distribuição aproximadamente normal."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 2, the time order explains the two peaks. The rows are one hour apart, and both "
+"temperatures are low from about hour 35 to hour 185, and high before and after that. Each peak is "
+"a period of operation, so the mean of such a variable falls between the peaks, at a temperature "
+"where the digester seldom ran."
+msgstr ""
+"Na parte 2, a ordem temporal explica os dois picos. As linhas dos dados têm uma hora de intervalo "
+"entre si, e as duas temperaturas são baixas aproximadamente da hora 35 à hora 185 e altas antes e "
+"depois disso. Cada pico é um período de operação, portanto a média de uma variável desse tipo cai "
+"entre os picos, em uma temperatura na qual o digestor raramente operou."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 4, these correlations suggest raising the three positively correlated variables and "
+"lowering the three negatively correlated ones to increase the Kappa number. They are correlations "
+"in routine operating data, though: they show which variables move with the Kappa number, not that "
+"changing one of them will change it."
+msgstr ""
+"Na parte 4, essas correlações sugerem aumentar as três variáveis com correlação positiva e "
+"diminuir as três com correlação negativa para aumentar o número Kappa. São, porém, correlações em "
+"dados rotineiros de operação: elas mostram quais variáveis mudam junto com o número Kappa, e não "
+"que mudar uma delas o mudará."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will revisit the `bioreactor yield <https://openmv.net/info/bioreactor-"
+"yields>`_ data set and fit a linear model with all :math:`x`-variables to predict the yield. (This"
+" data was also used :ref:`in a previous question <bioreactor_LS_question>`.)"
+msgstr ""
+"Nesta pergunta, voltaremos ao conjunto de dados do `rendimento do biorreator "
+"<https://openmv.net/info/bioreactor-yields>`__ e ajustaremos um modelo linear com todas as "
+"variáveis :math:`x` para predizer o rendimento. (Esses dados também foram usados :ref:`em uma "
+"pergunta anterior <bioreactor_LS_question>`.)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide the interpretation for each coefficient in the model, and also comment on each one's "
+"confidence interval when interpreting it."
+msgstr ""
+"Forneça a interpretação de cada coeficiente do modelo e comente também o intervalo de confiança de"
+" cada um ao interpretá-lo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Compare the 3 slope coefficient values you just calculated, to those from the previous question:"
+msgstr ""
+"Compare os 3 valores dos coeficientes de inclinação que você acabou de calcular com os da pergunta"
+" anterior:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature"
+msgstr ":math:`\\hat{y} = 102.5 - 0.69T`, em que :math:`T` é a temperatura do tanque"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed"
+msgstr ":math:`\\hat{y} = -20.3 + 0.016S`, em que :math:`S` é a velocidade do impelidor"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and :math:`B=0` with "
+"no baffles"
+msgstr ""
+":math:`\\hat{y} = 54.9 - 16.7B`, em que :math:`B` é 1 se há chicanas e :math:`B=0` sem chicanas"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain why your coefficients do not match."
+msgstr "Explique por que os seus coeficientes não coincidem."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals from the multiple linear regression model normally distributed?"
+msgstr "Os resíduos do modelo de regressão linear múltipla têm distribuição normal?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this part we are investigating the matrices used to calculate the linear model. For centered "
+"data their entries are sums of squares and cross-products, which are :math:`n-1` times the "
+"variances and covariances."
+msgstr ""
+"Nesta parte, investigamos as matrizes usadas para calcular o modelo linear. Para dados "
+"centralizados, os seus elementos são somas de quadrados e de produtos cruzados, que são "
+":math:`n-1` vezes as variâncias e as covariâncias."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First center the :math:`x`-variables and the :math:`y`-variable that you used in the model."
+msgstr "Primeiro, centralize as variáveis :math:`x` e a variável :math:`y` que você usou no modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: feel free to use MATLAB, or any other tool to answer this question. In Python, subtracting"
+" the column means from a data frame mean-centers its columns: ``X - X.mean()``."
+msgstr ""
+"*Nota*: você pode usar o MATLAB ou qualquer outra ferramenta para responder a esta pergunta. Em "
+"Python, subtrair as médias das colunas de um *data frame* centraliza as suas colunas na média: ``X"
+" - X.mean()``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show your calculated :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` "
+"matrices from the centered data."
+msgstr ""
+"Mostre as matrizes :math:`\\mathbf{X}^T\\mathbf{X}` e :math:`\\mathbf{X}^T\\mathbf{y}` que você "
+"calculou com os dados centralizados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Explain why the interpretation of the entries in :math:`\\mathbf{X}^T\\mathbf{y}` matches the "
+"results from the full MLR model you calculated in part 1 of this question."
+msgstr ""
+"Explique por que a interpretação dos elementos de :math:`\\mathbf{X}^T\\mathbf{y}` coincide com os"
+" resultados do modelo completo de MLR que você calculou na parte 1 desta pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate :math:`\\mathbf{b} "
+"=\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` and show that it agrees "
+"with the estimates from part 1 (even though the model in part 1 has an intercept term, while your "
+":math:`\\mathbf{b}` does not)."
+msgstr ""
+"Calcule :math:`\\mathbf{b} =\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` "
+"e mostre que o resultado concorda com as estimativas da parte 1 (embora o modelo da parte 1 tenha "
+"um intercepto e o seu :math:`\\mathbf{b}` não)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What would be the predicted yield for an experiment run without baffles, at 4000 rpm impeller "
+"speed, run at a reactor temperature of 90 °C?"
+msgstr ""
+"Qual seria o rendimento predito para um experimento realizado sem chicanas, com velocidade do "
+"impelidor de 4000 rpm e temperatura do reator de 90 °C?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The full linear model that relates bioreactor yield to 3 factors is:"
+msgstr "O modelo linear completo que relaciona o rendimento do biorreator a 3 fatores é:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`x_T` is the temperature value in °C, :math:`x_S` is the speed in RPM and :math:`x_B` "
+"is a coded variable, 0=no baffles and 1=with baffles."
+msgstr ""
+"em que :math:`x_T` é o valor da temperatura em °C, :math:`x_S` é a velocidade em RPM e :math:`x_B`"
+" é uma variável codificada, 0 = sem chicanas e 1 = com chicanas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Temperature effect*: :math:`-0.74 < \\beta_T < -0.21`, with :math:`b_T = -0.47` indicates that "
+"increasing the temperature by 1 °C will decrease the yield on average by 0.47 units, holding the "
+"speed and baffle effects constant. The confidence interval does not span zero, indicating this "
+"coefficient is significant. An ad-hoc way I sometimes use to gauge the effect of a variable is to "
+"ask what is the effect over the entire range of temperature, :math:`\\sim 40 \\text{°C}`:"
+msgstr ""
+"*Efeito da temperatura*: :math:`-0.74 < \\beta_T < -0.21`, com :math:`b_T = -0.47`, indica que "
+"aumentar a temperatura em 1 °C diminuirá o rendimento, em média, em 0,47 unidade, mantendo "
+"constantes os efeitos da velocidade e das chicanas. O intervalo de confiança não abrange o zero, o"
+" que indica que esse coeficiente é significativo. Uma forma informal que às vezes uso para avaliar"
+" o efeito de uma variável é perguntar qual é o efeito em todo o intervalo de temperatura, "
+":math:`\\sim 40 \\text{°C}`:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.74 \\times 40 = -29.6` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.74 \\times 40 = -29.6` % de diminuição do rendimento"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.21 \\times 40 = -8.4` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.21 \\times 40 = -8.4` % de diminuição do rendimento"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A tighter confidence interval will have these two values even closer, but given the range of the "
+"y's in the data cover about 35% units, this temperature effect is important, and will have a "
+"noticeable effect at either end of the confidence interval."
+msgstr ""
+"Um intervalo de confiança mais estreito deixará esses dois valores ainda mais próximos; mas, como "
+"os valores de y nos dados abrangem cerca de 35 unidades percentuais, esse efeito da temperatura é "
+"importante e será perceptível em qualquer uma das extremidades do intervalo de confiança."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Speed effect*: :math:`0.34 < \\beta_S <  17.1` with :math:`b_S = 8.7`, all expressed per 1000 "
+"RPM: increasing the impeller speed by 1000 RPM will increase the yield by about 8.7 percentage "
+"points, holding the other factors constant. While the confidence interval does not span zero, it "
+"is quite wide."
+msgstr ""
+"*Efeito da velocidade*: :math:`0.34 < \\beta_S <  17.1` com :math:`b_S = 8.7`, tudo expresso por "
+"1000 RPM: aumentar a velocidade do impelidor em 1000 RPM aumentará o rendimento em cerca de 8,7 "
+"pontos percentuais, mantendo constantes os outros fatores. Embora o intervalo de confiança não "
+"abranja o zero, ele é bastante largo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Baffles effect*: :math:`-15.9 < \\beta_B < -2.30` with :math:`b_B = -9.1` indicates the presence "
+"of baffles decreases yield on average by 9.1 units, holding the temperature and speed effects "
+"constant. The confidence interval does not span zero, indicating this coefficient is significant. "
+"It is an important effect to consider when wanting to change yield."
+msgstr ""
+"*Efeito das chicanas*: :math:`-15.9 < \\beta_B < -2.30` com :math:`b_B = -9.1` indica que a "
+"presença de chicanas diminui o rendimento, em média, em 9,1 unidades, mantendo constantes os "
+"efeitos da temperatura e da velocidade. O intervalo de confiança não abrange o zero, o que indica "
+"que esse coeficiente é significativo. É um efeito importante a considerar quando se quer mudar o "
+"rendimento."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "In the :ref:`previous question <bioreactor_LS_question>` we considered the separate effects:"
+msgstr "Na :ref:`pergunta anterior <bioreactor_LS_question>`, consideramos os efeitos separados:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The signs of the coefficients from the multiple regression and from the single-variable "
+"regressions are in agreement, but not the magnitudes. The problem is that when building the "
+"single-variable regression model we place all the other effects into the residuals. For example, a"
+" model considering only temperature, but ignoring speed and baffles is essentially saying:"
+msgstr ""
+"Os sinais dos coeficientes da regressão múltipla e das regressões com uma única variável "
+"concordam, mas não as suas magnitudes. O problema é que, ao construir o modelo de regressão com "
+"uma única variável, colocamos todos os outros efeitos nos resíduos. Por exemplo, um modelo que "
+"considera apenas a temperatura, mas ignora a velocidade e as chicanas, diz essencialmente o "
+"seguinte:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"i.e. we are lumping the effect of speed and baffles which we have omitted from the model, into the"
+" residuals, and the part of these effects that the slope does not absorb leaves structure in our "
+"residuals."
+msgstr ""
+"ou seja, juntamos nos resíduos os efeitos da velocidade e das chicanas, que omitimos do modelo, e "
+"a parte desses efeitos que a inclinação não absorve deixa uma estrutura nos nossos resíduos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since the objective function for least squares is to minimize the sum of squares of the residuals,"
+" the effect of speed and baffles is carried partly by the coefficient we are estimating, the "
+":math:`b_T` coefficient, because those variables are correlated with temperature in this data set."
+" Were they uncorrelated with temperature, :math:`b_T` would not change."
+msgstr ""
+"Como a função objetivo dos mínimos quadrados consiste em minimizar a soma dos quadrados dos "
+"resíduos, o efeito da velocidade e das chicanas é carregado em parte pelo coeficiente que estamos "
+"estimando, :math:`b_T`, porque essas variáveis estão correlacionadas com a temperatura neste "
+"conjunto de dados. Se elas não estivessem correlacionadas com a temperatura, :math:`b_T` não "
+"mudaria."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals from the multiple linear regression model show no important departure from normality"
+" in the q-q plot below:"
+msgstr ""
+"Os resíduos do modelo de regressão linear múltipla não mostram nenhum afastamento importante da "
+"normalidade no gráfico q-q abaixo:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the 14 residuals against the quantiles of the normal distribution, "
+"with a straight reference line and a dashed confidence envelope. The residuals lie between about "
+"-5.5 and 8, close to the line, and all of them are inside the envelope."
+msgstr ""
+"Um gráfico quantil-quantil dos 14 resíduos em função dos quantis da distribuição normal, com uma "
+"reta de referência e um envelope de confiança tracejado. Os resíduos ficam entre cerca de -5,5 e "
+"8, perto da reta, e todos estão dentro do envelope."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices from the "
+"centered data, rounded to 4 significant figures, where the order of the variables is: temperature,"
+" speed and then baffles:"
+msgstr ""
+"As matrizes :math:`\\mathbf{X}^T\\mathbf{X}` e :math:`\\mathbf{X}^T\\mathbf{y}` dos dados "
+"centralizados, arredondadas para 4 algarismos significativos, em que a ordem das variáveis é: "
+"temperatura, velocidade e depois chicanas:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The entries of :math:`\\mathbf{X}^T\\mathbf{y}`, which are :math:`n-1` times the covariances, show"
+" a negative relationship between temperature and yield (:math:`-1310`), a positive relationship "
+"between speed and yield (:math:`29690`) and a negative relationship between baffles and yield "
+"(:math:`-57.3`). Unfortunately, covariances are unit-dependent, so we cannot interpret the "
+"relative magnitude of these values: i.e. it would be wrong to say that speed has a greater effect "
+"than temperature because its covariance magnitude is larger. If we had two :math:`x`-variables "
+"with the same units, then we could compare them fairly, but not in this case where all 3 units are"
+" different."
+msgstr ""
+"Os elementos de :math:`\\mathbf{X}^T\\mathbf{y}`, que são :math:`n-1` vezes as covariâncias, "
+"mostram uma relação negativa entre a temperatura e o rendimento (:math:`-1310`), uma relação "
+"positiva entre a velocidade e o rendimento (:math:`29690`) e uma relação negativa entre as "
+"chicanas e o rendimento (:math:`-57.3`). Infelizmente, as covariâncias dependem das unidades, "
+"portanto não podemos interpretar a magnitude relativa desses valores: ou seja, seria errado dizer "
+"que a velocidade tem um efeito maior do que a temperatura porque a magnitude da sua covariância é "
+"maior. Se tivéssemos duas variáveis :math:`x` com as mesmas unidades, poderíamos compará-las de "
+"forma justa, mas não neste caso, em que as 3 unidades são diferentes."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We can calculate"
+msgstr "Podemos calcular"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which agrees with the estimates from part 1 (even though the model in part 1 has an intercept "
+"term, while we do not estimate an intercept)."
+msgstr ""
+"o que concorda com as estimativas da parte 1 (embora o modelo da parte 1 tenha um intercepto e "
+"aqui não estimemos um intercepto)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted yield for an experiment run without baffles, at 4000 rpm impeller speed, run at a "
+"reactor temperature of 90 °C would be 45%:"
+msgstr ""
+"O rendimento predito para um experimento realizado sem chicanas, com velocidade do impelidor de "
+"4000 rpm e temperatura do reator de 90 °C, seria 45%:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given below:"
+msgstr "Todo o código desta pergunta é dado abaixo:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will use the `LDPE data <https://openmv.net/info/ldpe>`_ which is data from a "
+"high-fidelity simulation of a low-density polyethylene reactor. LDPE reactors are very long, thin "
+"tubes. In this particular case the tube is divided in 2 zones, since the feed enters at the start "
+"of the tube, and some point further down the tube (start of the second zone). There is a "
+"temperature profile along the tube, with a certain maximum temperature somewhere along the length."
+" The maximum temperature in zone 1, ``Tmax1`` is reached some fraction ``z1`` along the length; "
+"similarly in zone 2 with the ``Tmax2`` and ``z2`` variables."
+msgstr ""
+"Nesta pergunta usaremos os `dados de LDPE <https://openmv.net/info/ldpe>`__, que vêm de uma "
+"simulação de alta fidelidade de um reator de polietileno de baixa densidade. Os reatores de LDPE "
+"são tubos muito longos e finos. Neste caso específico, o tubo está dividido em 2 zonas, pois a "
+"alimentação entra no início do tubo e também em um ponto mais adiante (o início da segunda zona). "
+"Há um perfil de temperatura ao longo do tubo, com uma determinada temperatura máxima em algum "
+"ponto do comprimento. A temperatura máxima na zona 1, ``Tmax1``, é atingida em uma certa fração "
+"``z1`` do comprimento; o mesmo vale para a zona 2, com as variáveis ``Tmax2`` e ``z2``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We will build a linear model to predict the ``SCB`` variable, the short chain branching (per 1000 "
+"carbon atoms) which is an important quality variable for this product. Note that the last 4 rows "
+"of data are known to be from abnormal process operation, when the process started to experience a "
+"problem. However, we will pretend we didn't know that when building the model, so keep them in for"
+" now."
+msgstr ""
+"Construiremos um modelo linear para predizer a variável ``SCB``, as ramificações de cadeia curta "
+"(por 1000 átomos de carbono), que é uma variável de qualidade importante para este produto. "
+"Observe que se sabe que as últimas 4 linhas de dados são de uma operação anormal do processo, "
+"quando o processo começou a apresentar um problema. No entanto, vamos fingir que não sabíamos "
+"disso ao construir o modelo, portanto mantenha essas linhas por enquanto."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use only the following subset of :math:`x`-variables: ``Tmax1``, ``Tmax2``, ``z1`` and ``z2`` and "
+"the :math:`y` variable = ``SCB``. Show the relationship between these 5 variables in a scatter "
+"plot matrix."
+msgstr ""
+"Use apenas o seguinte subconjunto de variáveis :math:`x`: ``Tmax1``, ``Tmax2``, ``z1`` e ``z2``, e"
+" a variável :math:`y` = ``SCB``. Mostre a relação entre essas 5 variáveis em uma matriz de "
+"gráficos de dispersão."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use this code to get you started (make sure you understand what it is doing):"
+msgstr "Use este código para começar (certifique-se de entender o que ele faz):"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Using bullet points, describe the nature of relationships between the 5 variables, and "
+"particularly the relationship to the :math:`y`-variable."
+msgstr ""
+"Em uma lista com marcadores, descreva a natureza das relações entre as 5 variáveis e, em "
+"particular, a relação com a variável :math:`y`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Let's start with a linear model between ``z2`` and ``SCB``. We will call this the ``z2`` model. "
+"Let's examine its residuals:"
+msgstr ""
+"Comecemos com um modelo linear entre ``z2`` e ``SCB``. Vamos chamá-lo de modelo ``z2``. Examinemos"
+" os seus resíduos:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals normally distributed?"
+msgstr "Os resíduos têm distribuição normal?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the standard error of this model?"
+msgstr "Qual é o erro padrão deste modelo?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are there any time-based trends in the residuals (the rows in the data are already in time-order)?"
+msgstr "Há alguma tendência no tempo nos resíduos (as linhas dos dados já estão em ordem temporal)?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use any other relevant plots of the predicted values, the residuals, the :math:`x`-variable, and "
+"diagnose the problem with this linear model."
+msgstr ""
+"Use quaisquer outros gráficos relevantes dos valores preditos, dos resíduos e da variável "
+":math:`x`, e diagnostique o problema deste modelo linear."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What can be done to fix the problem? (You don't need to implement the fix yet)."
+msgstr ""
+"O que pode ser feito para corrigir o problema? (Ainda não é necessário implementar a correção.)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show a plot of the hat-values (leverage) from the ``z2`` model."
+msgstr "Mostre um gráfico dos valores chapéu (alavancagem) do modelo ``z2``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Add suitable horizontal cut-off lines to your hat-value plot."
+msgstr "Acrescente ao gráfico dos valores chapéu linhas horizontais em limites de corte adequados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Identify on your plot the observations that have large leverage on the model"
+msgstr "Identifique no seu gráfico as observações que têm grande alavancagem sobre o modelo"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Remove the high-leverage outliers and refit the model. Call this the updated ``z2`` model"
+msgstr ""
+"Remova os valores atípicos de alta alavancagem e ajuste novamente o modelo. Chame-o de modelo "
+"``z2`` atualizado"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the updated hat-values and verify whether the problem has mostly gone away"
+msgstr "Mostre os valores chapéu atualizados e verifique se o problema praticamente desapareceu"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: to rebuild a model without certain points, remove their rows with the ``drop`` method of "
+"the data frame and fit the model again."
+msgstr ""
+"*Nota*: para reconstruir um modelo sem certos pontos, remova as linhas correspondentes com o "
+"método ``drop`` do *data frame* e ajuste o modelo novamente."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Plot the Cook's distance, the Studentized residuals and the hat-values against the observation "
+"number (an influence index plot), for both the ``z2`` model and the updated ``z2`` model. "
+"Interpret what each plot is showing for the two models."
+msgstr ""
+"Represente a distância de Cook, os resíduos studentizados e os valores chapéu em função do número "
+"da observação (um gráfico de influência por índice, em inglês *influence index plot*), tanto para "
+"o modelo ``z2`` quanto para o modelo ``z2`` atualizado. Interprete o que cada gráfico mostra para "
+"os dois modelos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A scatter plot matrix of the 5 variables is"
+msgstr "Uma matriz de gráficos de dispersão das 5 variáveis é"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the LDPE data: Tmax1, Tmax2, z1, z2 and SCB. Tmax2 and "
+"z2 have a strong negative relationship, and four points with a high value of z2 lie apart from the"
+" others in every panel that shows z2. Tmax1 and SCB rise together, and z1 and z2 each fall as SCB "
+"rises."
+msgstr ""
+"Uma matriz de gráficos de dispersão de cinco variáveis dos dados de LDPE: Tmax1, Tmax2, z1, z2 e "
+"SCB. Tmax2 e z2 têm uma relação negativa forte, e quatro pontos com um valor alto de z2 ficam "
+"separados dos demais em todos os painéis que mostram z2. Tmax1 e SCB aumentam juntas, e z1 e z2 "
+"diminuem, cada uma, quando SCB aumenta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``z1`` show a strongish negative correlation"
+msgstr "``Tmax1`` e ``z1`` mostram uma correlação negativa relativamente forte"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``SCB`` show a strong positive correlation"
+msgstr "``Tmax1`` e ``SCB`` mostram uma correlação positiva forte"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"``Tmax2`` and ``z2`` have a really strong negative correlation, and the 4 outliers are very "
+"clearly revealed in almost any plot with ``z2``"
+msgstr ""
+"``Tmax2`` e ``z2`` têm uma correlação negativa muito forte, e os 4 valores atípicos aparecem com "
+"muita clareza em quase todos os gráficos com ``z2``"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z1`` and ``SCB`` have a negative correlation"
+msgstr "``z1`` e ``SCB`` têm uma correlação negativa"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z2`` and ``SCB`` have a negative correlation"
+msgstr "``z2`` e ``SCB`` têm uma correlação negativa"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax2`` and ``SCB`` have a positive correlation"
+msgstr "``Tmax2`` e ``SCB`` têm uma correlação positiva"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Very little relationship appears between ``Tmax1`` and ``Tmax2``, which is expected, given "
+"how/where these 2 data variables are recorded."
+msgstr ""
+"Há muito pouca relação entre ``Tmax1`` e ``Tmax2``, o que é esperado, dado como e onde essas 2 "
+"variáveis são registradas."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Similarly for ``z1`` and ``z2``."
+msgstr "O mesmo vale para ``z1`` e ``z2``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A linear model between ``z2`` and ``SCB``: :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+msgstr "Um modelo linear entre ``z2`` e ``SCB``: :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First start with a plot of the raw data with this regression line superimposed:"
+msgstr "Comece com um gráfico dos dados brutos com esta reta de regressão sobreposta:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of short-chain branching, SCB, against the conversion in zone 2, z2, with the least"
+" squares line, which slopes downwards. Most of the 54 points lie at a z2 between 0.57 and 0.60. "
+"Several points are circled and labelled with their observation numbers, among them 52, 53 and 54, "
+"which lie to the right of the others at a z2 of about 0.605, 0.616 and 0.631."
+msgstr ""
+"Um gráfico de dispersão das ramificações de cadeia curta, SCB, em função da conversão na zona 2, "
+"z2, com a reta de mínimos quadrados, que tem inclinação descendente. A maioria dos 54 pontos fica "
+"em valores de z2 entre 0,57 e 0,60. Vários pontos estão circulados e identificados com os números "
+"das suas observações, entre eles 52, 53 e 54, que ficam à direita dos demais, em valores de z2 de "
+"cerca de 0,605; 0,616 e 0,631."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which helps when we look at the q-q plot of the Studentized residuals to see the positive and the "
+"negative residuals:"
+msgstr ""
+"o que ajuda quando examinamos o gráfico q-q dos resíduos studentizados para ver os resíduos "
+"positivos e os negativos:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" with a straight reference line and a dashed confidence envelope. The points stay inside the "
+"envelope, and in both tails they drift a little away from the line."
+msgstr ""
+"Um gráfico quantil-quantil dos resíduos studentizados em função dos quantis da distribuição t, com"
+" uma reta de referência e um envelope de confiança tracejado. Os pontos permanecem dentro do "
+"envelope e, nas duas caudas, afastam-se um pouco da reta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We notice there is no strong evidence of non-normality, however, we can see a trend in the tails "
+"on both sides (there are large positive residuals and large negative residuals). The identified "
+"points in the two plots help understand which points affect the residual tails."
+msgstr ""
+"Observamos que não há evidência forte de não normalidade; no entanto, podemos ver uma tendência "
+"nas caudas dos dois lados (há resíduos positivos grandes e resíduos negativos grandes). Os pontos "
+"identificados nos dois gráficos ajudam a entender quais pontos afetam as caudas dos resíduos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the "
+":math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the "
+"range. Given that a rough estimate of the prediction interval is :math:`\\pm 2 S_E` (the proper "
+"interval is wider), or a total range of :math:`4S_E`, this is quite large."
+msgstr ""
+"O erro padrão deste modelo é :math:`S_E = 0.115`, que deve ser comparado com a amplitude dos "
+"valores no eixo :math:`y`, 0,72 unidade, para se ter uma ideia de se ele é grande ou pequeno: é "
+"cerca de 16% dessa amplitude. Como uma estimativa aproximada do intervalo de predição é "
+":math:`\\pm 2 S_E` (o intervalo correto é mais largo), ou seja, uma amplitude total de "
+":math:`4S_E`, isso é bastante grande."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals in time-order"
+msgstr "Os resíduos em ordem temporal"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the residuals against the observation number, from 1 to 54, joined by a line, with a "
+"horizontal line at zero. The residuals vary between about -0.24 and 0.24 without a consistent "
+"pattern, and the last four rise steadily."
+msgstr ""
+"Um gráfico dos resíduos em função do número da observação, de 1 a 54, unidos por uma linha, com "
+"uma linha horizontal em zero. Os resíduos variam entre cerca de -0,24 e 0,24 sem um padrão "
+"consistente, e os quatro últimos sobem de forma contínua."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show no consistent structure, however we do see the short upward trend in the last 4 points. The "
+"autocorrelation function (not shown here), shows there is no autocorrelation, i.e. the residuals "
+"appear independent."
+msgstr ""
+"não mostram nenhuma estrutura consistente; no entanto, vemos a curta tendência ascendente nos "
+"últimos 4 pontos. A função de autocorrelação (não mostrada aqui) mostra que não há autocorrelação,"
+" ou seja, os resíduos parecem independentes."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Three plots that do show a problem with the linear model:"
+msgstr "Três gráficos que, estes sim, mostram um problema no modelo linear:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Predictions vs residuals*: definite structure in the residuals. We expect to see no structure, "
+"but a definite trend, formed by the 4 points is noticeable, as well as a negative correlation at "
+"high predicted ``SCB``."
+msgstr ""
+"*Predições vs. resíduos*: há uma estrutura clara nos resíduos. Não esperamos ver nenhuma "
+"estrutura, mas nota-se uma tendência clara, formada pelos 4 pontos, assim como uma correlação "
+"negativa para valores preditos altos de ``SCB``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the residuals against the predicted SCB, with a horizontal line at zero. Most "
+"points have a predicted SCB between 26.0 and 26.2, where the residuals spread from about -0.24 to "
+"0.24. Four points lie at lower predictions, from about 25.57 to 25.94, and their residuals fall "
+"steadily from 0.14 to zero."
+msgstr ""
+"Um gráfico de dispersão dos resíduos em função do valor predito de SCB, com uma linha horizontal "
+"em zero. A maioria dos pontos tem um valor predito de SCB entre 26,0 e 26,2, onde os resíduos se "
+"espalham de cerca de -0,24 a 0,24. Quatro pontos ficam em predições mais baixas, de cerca de 25,57"
+" a 25,94, e os seus resíduos diminuem de forma contínua de 0,14 até zero."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`x`-variable vs residuals: definite structure in the residuals, which is similar to the "
+"above plot."
+msgstr ""
+"Variável :math:`x` vs. resíduos: há uma estrutura clara nos resíduos, semelhante à do gráfico "
+"acima."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Predicted vs measured :math:`y`: we expect to see a strong trend about a 45° line (the solid "
+"line). The strong departure from this line indicates there is a problem with the model"
+msgstr ""
+":math:`y` predito vs. medido: esperamos ver uma tendência forte em torno de uma reta de 45° (a "
+"reta contínua). O grande afastamento dessa reta indica que há um problema no modelo"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the predicted SCB against the observed SCB, with a 45 degree line. The points "
+"are flatter than the line: the predicted values of most points stay between 26.0 and 26.2, while "
+"the observed values run from about 25.85 to 26.45."
+msgstr ""
+"Um gráfico de dispersão do valor predito de SCB em função do valor observado, com uma reta de 45 "
+"graus. Os pontos têm uma inclinação menor que a da reta: os valores preditos da maioria dos pontos"
+" ficam entre 26,0 e 26,2, enquanto os valores observados vão de cerca de 25,85 a 26,45."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can consider removing the 4 points that strongly bias the observed *vs* predicted plot above."
+msgstr ""
+"Podemos considerar a remoção dos 4 pontos que distorcem fortemente o gráfico acima, dos valores "
+"observados *vs.* preditos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A plot of the hat-values (leverage) from the regression of ``SCB`` on ``z2`` is:"
+msgstr "Um gráfico dos valores chapéu (alavancagem) da regressão de ``SCB`` sobre ``z2`` é:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value, or leverage, of each of the 54 observations against the observation "
+"number, under the title All observations, with horizontal lines at 2 and at 3 times the average "
+"hat value. Observations 1 to 50 lie below 0.05. Observation 51 is at 0.05, observation 52 is at "
+"0.11, on the upper line, observation 53 is at 0.21 and observation 54 is at 0.42."
+msgstr ""
+"Um gráfico do valor chapéu, ou alavancagem, de cada uma das 54 observações em função do número da "
+"observação, com o título All observations (todas as observações), com linhas horizontais em 2 e em"
+" 3 vezes o valor chapéu médio. As observações 1 a 50 ficam abaixo de 0,05. A observação 51 está em"
+" 0,05, a observação 52 está em 0,11, sobre a linha superior, a observação 53 está em 0,21 e a "
+"observação 54 está em 0,42."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"with 2 and 3 times the average hat value shown for reference. Points 52, 53 and 54 have leverage "
+"that is excessive, confirming what we saw in the previous part of this question."
+msgstr ""
+"com 2 e 3 vezes o valor chapéu médio mostrados como referência. Os pontos 52, 53 e 54 têm uma "
+"alavancagem excessiva, o que confirma o que vimos na parte anterior desta pergunta."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once these points are removed, the model was rebuilt, and this time showed point 51 as an high-"
+"leverage outlier. This point was removed and the model rebuilt."
+msgstr ""
+"Depois de remover esses pontos, o modelo foi reconstruído e, desta vez, mostrou o ponto 51 como um"
+" valor atípico de alta alavancagem. Esse ponto foi removido e o modelo foi reconstruído."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The hat values from this updated model are:"
+msgstr "Os valores chapéu desse modelo atualizado são:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value of each of the 50 remaining observations, under the title After removing "
+"observations 51 to 54, with horizontal lines at 2 and at 3 times the average hat value, 0.08 and "
+"0.12. Observation 27 lies just above the upper line, at 0.13, and observations 38 and 41 lie "
+"between the two lines, near 0.10. All the other observations lie below 0.08."
+msgstr ""
+"Um gráfico do valor chapéu de cada uma das 50 observações restantes, com o título After removing "
+"observations 51 to 54 (depois de remover essas observações), com linhas horizontais em 2 e em 3 "
+"vezes o valor chapéu médio, 0,08 e 0,12. A observação 27 fica logo acima da linha superior, em "
+"0,13, e as observações 38 e 41 ficam entre as duas linhas, perto de 0,10. Todas as outras "
+"observações ficam abaixo de 0,08."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which is reasonable to stop at, since the problem has mostly gone away. If you keep omitting "
+"points, you will likely deplete all the data. At some point, especially when there is no obvious "
+"structure in the residuals, it is time to stop interrogating (i.e. investigating) and removing "
+"outliers."
+msgstr ""
+"e é razoável parar aqui, pois o problema praticamente desapareceu. Se você continuar omitindo "
+"pontos, provavelmente esgotará todos os dados. Em algum momento, sobretudo quando não há uma "
+"estrutura evidente nos resíduos, é hora de parar de interrogar (ou seja, investigar) e remover "
+"valores atípicos."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model has a slightly improved standard error :math:`S_E = 0.109` and the least squares"
+" model fit (see the code) appears much more reasonable in the data."
+msgstr ""
+"O modelo atualizado tem um erro padrão ligeiramente melhor, :math:`S_E = 0.109`, e o ajuste do "
+"modelo de mínimos quadrados (veja o código) parece muito mais razoável nos dados."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The influence index plots for the model with all 54 points is shown first, followed by the "
+"influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni "
+"p-values* panel in these figures."
+msgstr ""
+"Primeiro é mostrado o gráfico de influência por índice do modelo com todos os 54 pontos, seguido "
+"do gráfico de influência por índice do modelo com apenas os primeiros 50 pontos. Você pode ignorar"
+" o painel *Bonferroni p-values* (valores-p de Bonferroni) nessas figuras."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of all 54 observations: four panels against the observation number, for "
+"Cook's distance, the studentized residuals, the Bonferroni p-values and the hat-values. "
+"Observations 51 to 54 are labelled. The hat-values rise from observation 51 to 0.42 at observation"
+" 54, and the Cook's distance of observation 54 is close to 1, far above all the others."
+msgstr ""
+"Um gráfico de influência por índice de todas as 54 observações: quatro painéis em função do número"
+" da observação, para a distância de Cook, os resíduos studentizados, os valores-p de Bonferroni e "
+"os valores chapéu. As observações 51 a 54 estão identificadas. Os valores chapéu sobem a partir da"
+" observação 51 até 0,42 na observação 54, e a distância de Cook da observação 54 é próxima de 1, "
+"muito acima de todas as outras."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The increasing leverage, as the abnormal process operation develops is clearly apparent. This "
+"leverage is not \"bad\" (i.e. influential) initially, because it is \"in-line\" with the "
+"regression slope. But observation 54 also has a large residual, and therefore a combined high "
+"influence on the model (high Cook's D)."
+msgstr ""
+"O aumento da alavancagem à medida que a operação anormal do processo se desenvolve é claramente "
+"visível. No início, essa alavancagem não é \"ruim\" (ou seja, influente), porque está \"alinhada\""
+" com a inclinação da regressão. Mas a observação 54 também tem um resíduo grande e, portanto, uma "
+"alta influência combinada sobre o modelo (D de Cook alto)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of the 50 remaining observations, under the title after removing 51 to 54:"
+" four panels against the observation number, for Cook's distance, the studentized residuals, the "
+"Bonferroni p-values and the hat-values. Observations 27, 38 and 41 are labelled and have the "
+"highest hat-values, of which the largest is 0.13. Observation 8 has the largest Cook's distance, "
+"0.26, and the only Bonferroni p-value below 1."
+msgstr ""
+"Um gráfico de influência por índice das 50 observações restantes, com o título after removing 51 "
+"to 54 (depois de remover essas observações): quatro painéis em função do número da observação, "
+"para a distância de Cook, os resíduos studentizados, os valores-p de Bonferroni e os valores "
+"chapéu. As observações 27, 38 e 41 estão identificadas e têm os maiores valores chapéu, dos quais "
+"o maior é 0,13. A observação 8 tem a maior distância de Cook, 0,26, e o único valor-p de "
+"Bonferroni abaixo de 1."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model shows point 8 as the most influential observation, due to its moderate leverage "
+"and large residual: its Cook's distance is 0.26, about three times the rule-of-thumb cut-off value"
+" of :math:`4/(n-k) = 4/(50-2) = 0.083`. Points 27, 36 and 49 are only marginally above that cut-"
+"off. However, point 8 does not warrant removal on this evidence alone: its hat value is below "
+"twice the average, and a point past a rule of thumb is not, on its own, a reason to discard it."
+msgstr ""
+"O modelo atualizado mostra o ponto 8 como a observação mais influente, devido à sua alavancagem "
+"moderada e ao seu resíduo grande: a sua distância de Cook é 0,26, cerca de três vezes o limite de "
+"corte dado pela regra prática, :math:`4/(n-k) = 4/(50-2) = 0.083`. Os pontos 27, 36 e 49 ficam "
+"apenas marginalmente acima desse limite de corte. No entanto, o ponto 8 não justifica a remoção "
+"apenas com essa evidência: o seu valor chapéu está abaixo de duas vezes a média, e o fato de um "
+"ponto ultrapassar uma regra prática não é, por si só, um motivo para descartá-lo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The other large hat values don't have large Studentized residuals, so they are not influential on "
+"the model."
+msgstr ""
+"Os outros valores chapéu grandes não têm resíduos studentizados grandes, portanto não são "
+"influentes no modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Notice how the residuals in the updated model are all a little smaller than in the initial model."
+msgstr ""
+"Observe que os resíduos do modelo atualizado são todos um pouco menores do que os do modelo "
+"inicial."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given here. For parts 1 and 2:"
+msgstr "Todo o código desta pergunta é dado aqui. Para as partes 1 e 2:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 3:"
+msgstr "Para a parte 3:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 4:"
+msgstr "Para a parte 4:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude,"
+" but quick test often used to measure the effect of polymer additives that are mixed with the "
+"concrete to improve workability."
+msgstr ""
+"O ensaio de abatimento (*slump test*) do concreto é usado para testar a fluidez, ou "
+"trabalhabilidade, do concreto. É um teste rudimentar, mas rápido, usado com frequência para medir "
+"o efeito de aditivos poliméricos que são misturados ao concreto para melhorar a trabalhabilidade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped "
+"mold in layers and compacted. The mold is lifted straight up and removed. The height of the mold "
+"minus the height of the remaining concrete pile is called the \"slump\"."
+msgstr ""
+"A mistura de concreto é preparada com um aditivo polimérico. A mistura é colocada em camadas em um"
+" molde em forma de cone e compactada. O molde é levantado verticalmente e retirado. A altura do "
+"molde menos a altura do monte de concreto que resta é chamada de \"abatimento\" (*slump*)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed "
+"outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the "
+"slump as the vertical distance from the top of the mould to the top of the pile. In the drawing "
+"labelled Collapse the pile has spread out and the slump is more than half the height of the mould."
+" In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled"
+" True slump the pile keeps its shape and the slump is small."
+msgstr ""
+"Três desenhos do resultado de um ensaio de abatimento. Cada um mostra o molde em forma de cone "
+"como um contorno tracejado, o monte de concreto que resta depois de levantar o molde como um "
+"contorno contínuo, e o abatimento como a distância vertical do topo do molde ao topo do monte. No "
+"desenho identificado como Collapse (colapso), o monte se espalhou e o abatimento é mais da metade "
+"da altura do molde. No desenho identificado como Shear (cisalhamento), o topo do monte deslizou "
+"para um dos lados. No desenho identificado como True slump (abatimento verdadeiro), o monte mantém"
+" a sua forma e o abatimento é pequeno."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Figure `from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_"
+msgstr "Figura `da Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`__"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Your company provides the polymer additive, and you are developing an improved polymer "
+"formulation, call it B, that hopefully provides the same slump values as your existing polymer, "
+"call it A. Formulation B costs less money than A, but you don't want to upset, or lose, customers "
+"by varying the slump value too much."
+msgstr ""
+"Sua empresa fornece o aditivo polimérico, e você está desenvolvendo uma formulação melhorada do "
+"polímero, que chamaremos de B, da qual se espera que dê os mesmos valores de abatimento que o seu "
+"polímero atual, que chamaremos de A. A formulação B custa menos que a A, mas você não quer "
+"desagradar os clientes, nem perdê-los, por alterar demais o valor do abatimento."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following slump values were recorded over the course of the day:"
+msgstr "Os seguintes valores de abatimento foram registrados ao longo do dia:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Additive"
+msgstr "Aditivo"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Slump value [cm]"
+msgstr "Abatimento [cm]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "5.2"
+msgstr "5,2"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "5.8"
+msgstr "5,8"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "4.6"
+msgstr "4,6"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "4.1"
+msgstr "4,1"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "6.0"
+msgstr "6,0"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "5.5"
+msgstr "5,5"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "4.5"
+msgstr "4,5"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can derive the 95% confidence interval for the true, but unknown, difference between the "
+"effect of the two additives:"
+msgstr ""
+"Você pode deduzir o intervalo de confiança de 95% para a diferença verdadeira, mas desconhecida, "
+"entre os efeitos dos dois aditivos:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fit a least squares model to the data using an integer variable, :math:`x_A = 0` for additive A, "
+"and :math:`x_A = 1` for additive B. The model should include an intercept term also: :math:`y = "
+"b_0 + b_A x_A`."
+msgstr ""
+"Ajuste um modelo de mínimos quadrados aos dados usando uma variável inteira, :math:`x_A = 0` para "
+"o aditivo A e :math:`x_A = 1` para o aditivo B. O modelo também deve incluir um intercepto: "
+":math:`y = b_0 + b_A x_A`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show that the 95% confidence interval for :math:`b_A` gives exactly the same lower and upper "
+"bounds, as derived above with the traditional approach for tests of differences."
+msgstr ""
+"Mostre que o intervalo de confiança de 95% de :math:`b_A` dá exatamente os mesmos limites inferior"
+" e superior que os deduzidos acima com a abordagem tradicional dos testes de diferenças."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This short piece of code shows the expected result when regressing the slump value onto the binary"
+" variable:"
+msgstr ""
+"Este pequeno trecho de código mostra o resultado esperado na regressão do valor do abatimento "
+"sobre a variável binária:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Note that this approach works only if your coding has a one unit difference between the two "
+"levels. For example, you can code :math:`A = 17` and :math:`B = 18` and still get the same result."
+" Usually though :math:`A=0` and :math:`B=1` or the :math:`A = 1` and :math:`B = 2` coding is the "
+"most natural, but all 3 of these codings would give the same confidence interval (the intercept "
+"changes though)."
+msgstr ""
+"Observe que essa abordagem só funciona se a sua codificação tiver uma diferença de uma unidade "
+"entre os dois níveis. Por exemplo, você pode codificar :math:`A = 17` e :math:`B = 18` e ainda "
+"obter o mesmo resultado. Normalmente, porém, a codificação :math:`A=0` e :math:`B=1`, ou :math:`A "
+"= 1` e :math:`B = 2`, é a mais natural, mas todas essas 3 codificações dariam o mesmo intervalo de"
+" confiança (embora o intercepto mude)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Some data were collected from tests where the compressive strength of concrete, :math:`x`, was "
+"measured, as well as the intrinsic permeability of the product, :math:`y`. There were 16 data "
+"points collected. The mean :math:`x`-value was :math:`\\overline{x} = 3.1` and the variance of the"
+" :math:`x`-values was 1.52. The average :math:`y`-value was 40.9. The estimated covariance between"
+" :math:`x` and :math:`y` was :math:`-5.5`."
+msgstr ""
+"Foram coletados alguns dados de testes em que se mediram a resistência à compressão do concreto, "
+":math:`x`, e também a permeabilidade intrínseca do produto, :math:`y`. Foram coletados 16 pontos "
+"de dados. O valor médio de :math:`x` foi :math:`\\overline{x} = 3.1`, e a variância dos valores de"
+" :math:`x` foi 1,52. O valor médio de :math:`y` foi 40,9. A covariância estimada entre :math:`x` e"
+" :math:`y` foi :math:`-5.5`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The least squares estimate of the slope and intercept was: :math:`y = 52.1 - 3.6 x`."
+msgstr ""
+"A estimativa de mínimos quadrados da inclinação e do intercepto foi: :math:`y = 52.1 - 3.6 x`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the expected permeability when the compressive strength is at 5.8 units?"
+msgstr "Qual é a permeabilidade esperada quando a resistência à compressão é de 5,8 unidades?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the 95% confidence interval for the slope if the standard error from the model was 4.5 "
+"units. Is the slope coefficient statistically significant?"
+msgstr ""
+"Calcule o intervalo de confiança de 95% da inclinação se o erro padrão do modelo foi de 4,5 "
+"unidades. O coeficiente de inclinação é estatisticamente significativo?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide a rough estimate of the 95% prediction interval when the compressive strength is at 5.8 "
+"units (same level as for part 1). What assumptions did you make to provide this estimate?"
+msgstr ""
+"Forneça uma estimativa aproximada do intervalo de predição de 95% quando a resistência à "
+"compressão é de 5,8 unidades (o mesmo nível da parte 1). Que suposições você fez para fornecer "
+"essa estimativa?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Now provide a more accurate, calculated 95% prediction interval for the previous part."
+msgstr ""
+"Agora forneça, para a parte anterior, um intervalo de predição de 95% mais exato, calculado."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "It is :math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`"
+msgstr "Ela é :math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the definition:"
+msgstr "Pela definição:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We need the denominator term, which can be found by back-calculation:"
+msgstr "Precisamos do termo do denominador, que pode ser encontrado por um cálculo inverso:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
+msgstr "Portanto, o intervalo de confiança de 95% da inclinação, :math:`b_1`, é:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`c_t = 2.14` from the :math:`t`-distribution with :math:`n-k = 16-2` degrees of "
+"freedom."
+msgstr ""
+"em que :math:`c_t = 2.14` vem da distribuição :math:`t` com :math:`n-k = 16-2` graus de liberdade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since this confidence interval *does not* span zero, we conclude the slope coefficient is "
+"statistically significant."
+msgstr ""
+"Como esse intervalo de confiança *não* abrange o zero, concluímos que o coeficiente de inclinação "
+"é estatisticamente significativo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A rough estimate would be at :math:`\\hat{y} \\pm 2 S_E`, in other words, :math:`31.2 \\pm 9.0`, "
+"which is :math:`[22.2, 40.2]`. This assumes the errors are independent and normally distributed "
+"with constant variance, and it ignores the uncertainty in :math:`b_0` and :math:`b_1`."
+msgstr ""
+"Uma estimativa aproximada seria :math:`\\hat{y} \\pm 2 S_E`, em outras palavras, :math:`31.2 \\pm "
+"9.0`, que é :math:`[22.2, 40.2]`. Isso supõe que os erros são independentes e têm distribuição "
+"normal com variância constante, e ignora a incerteza em :math:`b_0` e :math:`b_1`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A more accurate prediction interval is given by :math:`\\hat{y}_i \\pm c_t "
+"\\sqrt{V\\{\\hat{y}_i\\}}`, where:"
+msgstr ""
+"Um intervalo de predição mais exato é dado por :math:`\\hat{y}_i \\pm c_t "
+"\\sqrt{V\\{\\hat{y}_i\\}}`, em que:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"and represents the variance of the predicted :math:`\\hat{y}_i` at the given value of :math:`x_i ="
+" 5.8`."
+msgstr ""
+"e representa a variância do valor predito :math:`\\hat{y}_i` no valor dado de :math:`x_i = 5.8`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval for this :math:`\\hat{y}_i` is :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} ="
+" \\pm 2.14 \\sqrt{27.99} = \\pm 11.3`,  a bit larger than the rough estimate above."
+msgstr ""
+"O intervalo de predição para esse :math:`\\hat{y}_i` é :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} ="
+" \\pm 2.14 \\sqrt{27.99} = \\pm 11.3`, um pouco maior que a estimativa aproximada acima."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A simple linear model relating reactor temperature to polymer viscosity is desirable, because "
+"measuring viscosity online, in real time is far too costly, and inaccurate. Temperature, on the "
+"other hand, is quick and inexpensive. This is the concept of *soft sensors*, also known as "
+"*inferential sensors*."
+msgstr ""
+"É desejável ter um modelo linear simples que relacione a temperatura do reator com a viscosidade "
+"do polímero, porque medir a viscosidade em linha, em tempo real, é caro demais e inexato. A "
+"temperatura, por outro lado, é rápida e barata de medir. Este é o conceito dos *sensores virtuais*"
+" (em inglês, *soft sensors*), também conhecidos como *sensores inferenciais*."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Data were collected from a rented online viscosity unit and a least squares model built:"
+msgstr ""
+"Foram coletados dados com um equipamento alugado de medição de viscosidade em linha, e foi "
+"construído um modelo de mínimos quadrados:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the viscosity, :math:`v`, is measured in Pa.s (Pascal seconds) and the temperature is in "
+"Kelvin. A reasonably linear trend was observed over the 86 data points collected. Temperature "
+"values were taken over the range of normal operation: 430 to 480 K and the raw temperature data "
+"had a sample standard deviation of 8.2 K."
+msgstr ""
+"em que a viscosidade, :math:`v`, é medida em Pa.s (pascal-segundo) e a temperatura está em kelvin."
+" Observou-se uma tendência razoavelmente linear nos 86 pontos de dados coletados. Os valores de "
+"temperatura foram tomados na faixa de operação normal, de 430 a 480 K, e os dados brutos de "
+"temperatura tinham um desvio padrão amostral de 8,2 K."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The output from a certain commercial software package was:"
+msgstr "A saída de um determinado software comercial foi:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which is the causal direction: does a change in viscosity cause a change in temperature, or does a"
+" change in temperature cause a change in viscosity?"
+msgstr ""
+"Qual é a direção causal: uma mudança na viscosidade causa uma mudança na temperatura, ou uma "
+"mudança na temperatura causa uma mudança na viscosidade?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Calculate the ``Root MSE``, what we have called standard error, :math:`S_E` in this book."
+msgstr "Calcule o ``Root MSE``, que neste livro chamamos de erro padrão, :math:`S_E`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the :math:`R^2` value that would have been reported in the above output?"
+msgstr "Qual é o valor de :math:`R^2` que teria sido informado na saída acima?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the interpretation of the slope coefficient, -1.29, and what are its units?"
+msgstr "Qual é a interpretação do coeficiente de inclinação, -1,29, e quais são as suas unidades?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the viscosity prediction at 430K?  And at 480K?"
+msgstr "Qual é a predição da viscosidade a 430 K? E a 480 K?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the future you plan to use this model to adjust temperature, in order to meet a certain "
+"viscosity target. To do that you must be sure the change in temperature will lead to the desired "
+"change in viscosity."
+msgstr ""
+"No futuro, você pretende usar este modelo para ajustar a temperatura de modo a atingir um "
+"determinado valor-alvo de viscosidade. Para isso, você precisa ter certeza de que a mudança na "
+"temperatura levará à mudança desejada na viscosidade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the 95% confidence interval for the slope coefficient, *and interpret* this confidence "
+"interval in the context of how you plan to use this model."
+msgstr ""
+"Qual é o intervalo de confiança de 95% do coeficiente de inclinação? *Interprete* também esse "
+"intervalo de confiança no contexto de como você pretende usar este modelo."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error features prominently in all derivations related to least squares. Provide an "
+"interpretation of it and be specific in any assumption(s) you require to make this interpretation."
+msgstr ""
+"O erro padrão ocupa um lugar de destaque em todas as deduções relacionadas aos mínimos quadrados. "
+"Forneça uma interpretação dele e seja específico quanto às suposições necessárias para fazer essa "
+"interpretação."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The causal direction is that a change in temperature causes a change in viscosity."
+msgstr "A direção causal é que uma mudança na temperatura causa uma mudança na viscosidade."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``Root MSE``  :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s."
+msgstr ""
+"O ``Root MSE`` :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient is :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}` and implies that the "
+"viscosity is expected to decrease by 1.29 Pa.s for every one degree increase in temperature."
+msgstr ""
+"O coeficiente de inclinação é :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}` e significa que se "
+"espera que a viscosidade diminua 1,29 Pa.s para cada aumento de um grau na temperatura."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The viscosity prediction at 430K is :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s and is "
+":math:`\\bf{238.8}` Pa.s at 480 K."
+msgstr ""
+"A predição da viscosidade a 430 K é :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s e é "
+":math:`\\bf{238.8}` Pa.s a 480 K."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The confidence interval is"
+msgstr "O intervalo de confiança é"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the raw temperature data had a sample *standard deviation* of 8.2 K, so "
+":math:`\\displaystyle \\sum_j \\left(x_j - \\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 "
+"\\times 85 = 5715\\,\\text{K}^2` and :math:`c_t = 1.99`, using :math:`n-k = 84` degrees of freedom"
+" at 95% confidence."
+msgstr ""
+"em que os dados brutos de temperatura tinham um *desvio padrão* amostral de 8,2 K, portanto "
+":math:`\\displaystyle \\sum_j \\left(x_j - \\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 "
+"\\times 85 = 5715\\,\\text{K}^2` e :math:`c_t = 1.99`, usando :math:`n-k = 84` graus de liberdade "
+"com 95% de confiança."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Interpretation*: the interval, from :math:`-1.58` to :math:`-1.00`, does not include zero, so an "
+"increase in temperature lowers the viscosity. The size of that change is known less precisely: for"
+" a given change in temperature, the change in viscosity could be about 22% smaller or larger than "
+"the slope estimate gives, and the feedback control system must work over that range."
+msgstr ""
+"*Interpretação*: o intervalo, de :math:`-1.58` a :math:`-1.00`, não inclui o zero, portanto um "
+"aumento da temperatura diminui a viscosidade. O tamanho dessa mudança é conhecido com menos "
+"precisão: para uma dada mudança na temperatura, a mudança na viscosidade poderia ser cerca de 22% "
+"menor ou maior do que a estimativa da inclinação indica, e o sistema de controle por realimentação"
+" deve funcionar em toda essa faixa."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E = 10.9` Pa.s is interpreted as the amount of spread in the "
+"residuals. If we also assume the residuals to be normally distributed (easily confirmed with a q-q"
+" plot) and independent, then :math:`S_E` is the one-sigma standard deviation for the residuals and"
+" we can say 95% of the residuals are expected within a range of :math:`\\pm 2 S_E`."
+msgstr ""
+"O erro padrão, :math:`S_E = 10.9` Pa.s, é interpretado como a quantidade de dispersão dos "
+"resíduos. Se também supusermos que os resíduos têm distribuição normal (o que se confirma "
+"facilmente com um gráfico q-q) e são independentes, então :math:`S_E` é o desvio padrão de um "
+"sigma dos resíduos, e podemos dizer que se espera que 95% dos resíduos estejam dentro de um "
+"intervalo de :math:`\\pm 2 S_E`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These calculations, in Python. The first line confirms that the slope agrees with the analysis of "
+"variance table, because the regression sum of squares equals :math:`b_1^2 \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2`:"
+msgstr ""
+"Estes cálculos, em Python. A primeira linha confirma que a inclinação concorda com a tabela de "
+"análise de variância, porque a soma de quadrados da regressão é igual a :math:`b_1^2 \\sum_j "
+"\\left(x_j - \\overline{x}\\right)^2`:"

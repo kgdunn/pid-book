@@ -268,7 +268,7 @@ a ten-dimensional subspace. Once the model spans that subspace, a held-out cell 
 linear function of the other cells in its row, and it is predicted well. For Simca-P's curve the
 product in its cumulative :math:`Q^2` adds to the climb. Components nine, ten and eleven have ratios
 of 0.30, 0.16 and 0.27, each measured against the small residual left to that component and not
-against the total, and three small ratios carry the product to 0.99 whatever the ratios before them
+against the total, and three small ratios carry :math:`Q^2` to 0.99 whatever the ratios before them
 were. Which part of the :math:`Q^2` curve to read depends on the purpose of the model: the early
 maximum for the components that describe the main variation, the late rise for the count that
 predicts a held-out cell best.

@@ -1,0 +1,1049 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Normal distribution"
+msgstr "Normale verdeling"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before introducing the normal distribution, we first look at two important concepts: the Central "
+"limit theorem, and the concept of independence. Both concepts are used in important derivations, "
+"based on the normal distribution."
+msgstr ""
+"Voordat we de normale verdeling introduceren, bekijken we twee belangrijke begrippen: de centrale "
+"limietstelling en het begrip onafhankelijkheid. Beide worden gebruikt in belangrijke afleidingen "
+"die op de normale verdeling zijn gebaseerd."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Central limit theorem"
+msgstr "Centrale limietstelling"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`Central limit theorem` plays an important role in the theory of probability and in the"
+" derivation of the normal distribution. We don't prove this theorem here, but we only use the "
+"result that:"
+msgstr ""
+"De :index:`centrale limietstelling <Central limit theorem>` speelt een belangrijke rol in de "
+"kansrekening en bij de afleiding van de normale verdeling. We bewijzen deze stelling hier niet, "
+"maar gebruiken alleen het volgende resultaat:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Take :math:`n` independent values *from any one distribution* that has a finite variance, and "
+"calculate their average. If this is repeated many times, the averages follow a distribution that "
+"comes closer to the normal distribution as :math:`n` increases, whatever the shape of the original"
+" distribution."
+msgstr ""
+"Neem :math:`n` onafhankelijke waarden *uit één willekeurige verdeling* met een eindige variantie "
+"en bereken hun gemiddelde. Als dit vele malen wordt herhaald, volgen de gemiddelden een verdeling "
+"die dichter bij de normale verdeling komt naarmate :math:`n` toeneemt, wat de vorm van de "
+"oorspronkelijke verdeling ook is."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The condition of finite variance is true for almost all systems of practical interest."
+msgstr ""
+"Aan de voorwaarde van eindige variantie is voldaan bij bijna alle systemen die in de praktijk van "
+"belang zijn."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: any distribution with finite variance."
+" The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 up to xn. "
+"The second arrow, labelled calculate the average of these n samples, leads to the symbol for the "
+"average, x-bar."
+msgstr ""
+"Een schema van drie stappen, verbonden door twee pijlen. In een kader staat: any distribution with"
+" finite variance (een willekeurige verdeling met eindige variantie). De eerste pijl, met het "
+"opschrift take independent samples (neem onafhankelijke waarden), leidt naar de waarden x1, x2, "
+"x3, x4 tot en met xn. De tweede pijl, met het opschrift calculate the average of these n samples "
+"(bereken het gemiddelde van deze n waarden), leidt naar het symbool voor het gemiddelde, x-streep."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The critical requirement for the central limit theorem to be true is that the samples used to "
+"compute that average are independent of each other. Note: we **do not** require the original data "
+"to be normally distributed. This is a common misconception though."
+msgstr ""
+"De cruciale voorwaarde voor de centrale limietstelling is dat de waarden waaruit dat gemiddelde "
+"wordt berekend, onafhankelijk van elkaar zijn. Let op: we eisen **niet** dat de oorspronkelijke "
+"gegevens normaal verdeeld zijn. Dat is wel een veelvoorkomend misverstand."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine a case where we are throwing dice. The distributions, shown below, are obtained when we "
+"throw a die :math:`M` times and we plot the distribution of the *average* of these :math:`M` "
+"throws."
+msgstr ""
+"Stel dat we met een dobbelsteen gooien. De onderstaande verdelingen ontstaan als we een "
+"dobbelsteen :math:`M` keer gooien en de verdeling van het *gemiddelde* van deze :math:`M` worpen "
+"uitzetten."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Six histograms of 500 values each, all on a horizontal axis from 1 to 6: one throw of a die, and "
+"the average of two, 4, 6, 8 and 10 throws. For one throw the six bars have similar heights. As the"
+" number of throws in the average increases, the histogram becomes narrower, with its peak near "
+"3.5, and takes the bell shape of the normal distribution."
+msgstr ""
+"Zes histogrammen van elk 500 waarden, alle met een horizontale as van 1 tot 6: één worp met een "
+"dobbelsteen, en het gemiddelde van twee, 4, 6, 8 en 10 worpen. Bij één worp zijn de zes staven "
+"ongeveer even hoog. Naarmate het gemiddelde over meer worpen wordt genomen, wordt het histogram "
+"smaller, met de piek bij ongeveer 3,5, en krijgt het de klokvorm van de normale verdeling."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"As one sees from the above figures, the distribution from these averages quickly takes the shape "
+"of the so-called *normal distribution*. As :math:`M` increases, the y-axis starts to form a peak."
+"  Try it yourself:"
+msgstr ""
+"Zoals de bovenstaande figuren laten zien, krijgt de verdeling van deze gemiddelden al snel de vorm"
+" van de zogenoemde *normale verdeling*. Naarmate :math:`M` toeneemt, begint zich op de y-as een "
+"piek te vormen. Probeer het zelf:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr ""
+"Hetzelfde gebeurt met een onzuivere dobbelsteen. De verdeling van het gemiddelde van :math:`n` "
+"worpen heeft hetzelfde gemiddelde als die van één worp, en de standaardafwijking ervan is die van "
+"één worp gedeeld door :math:`\\sqrt{n}`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"Twaalf verdelingen in drie rijen: een zuivere dobbelsteen, een dobbelsteen waarmee meestal 1 wordt"
+" gegooid, en een dobbelsteen waarmee alleen 1 en 4 worden gegooid. De kolommen zijn één worp, en "
+"het gemiddelde van 2, 5 en 20 worpen, met de curve van een normale verdeling over de gemiddelden "
+"heen. De verdelingen van één worp hebben drie verschillende vormen. Bij 20 worpen zijn alle drie "
+"de verdelingen smal, hebben ze de vorm van de normale verdeling en volgen ze de curve."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr ""
+"Drie dobbelstenen, en de verdeling van het gemiddelde van 2, 5 en 20 worpen. De curve is de "
+"normale verdeling met hetzelfde gemiddelde en dezelfde standaardafwijking."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the engineering significance of this averaging process (which is really just a weighted "
+"sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
+"particle size. We can conceptually imagine that the bulk property measured is the combination of "
+"the same property, measured on smaller and smaller components. When a bulk property is the sum or "
+"average of the same property over many small, independent parts, its distribution tends to the "
+"normal distribution, even if the distribution for one part is not normal. Density is such a "
+"property."
+msgstr ""
+"Wat is de technische betekenis van dit middelen (dat eigenlijk gewoon een gewogen som is)? Veel "
+"grootheden die we meten, zijn eigenschappen van het materiaal als geheel (Engels *bulk "
+"properties*), zoals viscositeit, dichtheid of deeltjesgrootte. We kunnen ons voorstellen dat zo'n "
+"gemeten eigenschap de combinatie is van dezelfde eigenschap, gemeten aan steeds kleinere "
+"onderdelen. Als de eigenschap de som of het gemiddelde is van diezelfde eigenschap over veel "
+"kleine, onafhankelijke delen, nadert de verdeling ervan de normale verdeling, zelfs als de "
+"verdeling voor één deel niet normaal is. Dichtheid is zo'n eigenschap."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Independence"
+msgstr "Onafhankelijkheid"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The assumption of :index:`independence` is widely used in statistical work and is a condition for "
+"using the central limit theorem."
+msgstr ""
+"De aanname van :index:`onafhankelijkheid <independence>` wordt in de statistiek veel gebruikt en "
+"is een voorwaarde voor het gebruik van de centrale limietstelling."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two observations are independent when knowing the value of one tells us nothing about the value of"
+" the other. Taking the samples *at random* from the population is the usual way to make this true."
+msgstr ""
+"Twee waarnemingen zijn onafhankelijk als het kennen van de ene waarde ons niets zegt over de "
+"andere waarde. Gewoonlijk bereikt men dit door de waarden *willekeurig* uit de populatie te "
+"trekken."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We frequently violate this assumption of independence in engineering applications. Think about "
+"these examples for a while. They are adapted from Henrik Dahl, \"`Teaching Independence "
+"<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`_\", *Teaching Statistics*, **16** (2), "
+"34-37, 1994."
+msgstr ""
+"In technische toepassingen schenden we deze aanname van onafhankelijkheid vaak. Denk eens na over "
+"de volgende voorbeelden. Ze zijn bewerkt naar Henrik Dahl, \"`Teaching Independence "
+"<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`__\", *Teaching Statistics*, **16** (2), "
+"34-37, 1994."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A questionnaire is given to a group of people. What happens if they discuss the questionnaire in "
+"sub-groups prior to handing it in?"
+msgstr ""
+"Een groep mensen krijgt een vragenlijst. Wat gebeurt er als zij de vragenlijst in subgroepen "
+"bespreken voordat ze die inleveren?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We are not going to receive :math:`n` independent answers, rather we will receive as many "
+"independent opinions as there are sub-groups."
+msgstr ""
+"We krijgen dan geen :math:`n` onafhankelijke antwoorden, maar slechts zoveel onafhankelijke "
+"meningen als er subgroepen zijn."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The rainfall amount, recorded every day, over the last 30 days."
+msgstr "De hoeveelheid neerslag, dagelijks geregistreerd, over de afgelopen 30 dagen."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These data are not independent: if it rains today, it can likely rain tomorrow as the weather "
+"usually stays around for some days. These data are not useful as a representative sample of "
+"typical rainfall, however they are useful for complaining about the weather. Think about the case "
+"if we had considered rainfall in hourly intervals, rather than daily intervals."
+msgstr ""
+"Deze gegevens zijn niet onafhankelijk: als het vandaag regent, is de kans groot dat het morgen ook"
+" regent, want het weer blijft meestal enkele dagen hetzelfde. Deze gegevens zijn niet bruikbaar "
+"als representatieve steekproef van de gebruikelijke neerslag, maar wel om over het weer te klagen."
+" Bedenk hoe het zou zijn als we de neerslag per uur hadden bekeken in plaats van per dag."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The snowfall, recorded on 3 January for every year since 1976: independent or not?"
+msgstr "De sneeuwval, geregistreerd op 3 januari van elk jaar sinds 1976: onafhankelijk of niet?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "These sampled data will be independent."
+msgstr "Deze verzamelde gegevens zijn onafhankelijk."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The impurity values in the last 100 batches of product produced is shown below. Which of the 3 "
+"time sequences has independent values?"
+msgstr ""
+"Hieronder staan de verontreinigingswaarden van de laatste 100 geproduceerde batches. Welke van de "
+"3 tijdreeksen heeft onafhankelijke waarden?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot "
+"of raw materials for successive batches, the batch reactor may not have been cleaned properly "
+"between each run, and so on. It is very likely that two successive batches (:math:`k` and "
+":math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are "
+"related. In the figure below, can you tell which sequence of values are independent?"
+msgstr ""
+"In chemische processen werkt er vaak iets door van batch tot batch: voor opeenvolgende batches "
+"gebruiken we meestal dezelfde partij grondstoffen, de batchreactor is tussen twee productieruns "
+"misschien niet goed schoongemaakt, enzovoort. Het is heel waarschijnlijk dat twee opeenvolgende "
+"batches (:math:`k` en :math:`k+1`) enigszins samenhangen, en minder waarschijnlijk dat batch "
+":math:`k` en :math:`k+2` samenhangen. Kunt u in de onderstaande figuur zien welke reeks waarden "
+"onafhankelijk is?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three time-series plots of 100 batches, one below the other, labelled Sequence 1, Sequence 2 and "
+"Sequence 3, each with values between about 40 and 135 against the batch number. Sequence 1 moves "
+"in slow waves: each value lies close to the one before it. Sequence 2 jumps up and down with no "
+"visible pattern. Sequence 3 alternates: a high value is usually followed by a low value."
+msgstr ""
+"Drie tijdreeksgrafieken van 100 batches onder elkaar, met de opschriften Sequence 1, Sequence 2 en"
+" Sequence 3 (reeks), elk met waarden tussen ongeveer 40 en 135 tegen het batchnummer. Reeks 1 "
+"beweegt in langzame golven: elke waarde ligt dicht bij de vorige. Reeks 2 springt op en neer "
+"zonder zichtbaar patroon. Reeks 3 wisselt af: een hoge waarde wordt meestal gevolgd door een lage "
+"waarde."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Sequence 2 (sequence 1 is positively correlated, while sequence 3 is negatively correlated)."
+msgstr "Reeks 2 (reeks 1 is positief gecorreleerd, terwijl reeks 3 negatief gecorreleerd is)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We need a highly reliable pressure release system. Manufacturer A sells a system that fails 1 in "
+"every 100 occasions, and manufacturer B sells a system that fails 3 times in every 1000 occasions."
+" Given this information, answer the following:"
+msgstr ""
+"We hebben een zeer betrouwbaar drukontlastingssysteem nodig. Fabrikant A verkoopt een systeem dat "
+"in 1 op de 100 gevallen faalt, en fabrikant B verkoopt een systeem dat in 3 op de 1000 gevallen "
+"faalt. Beantwoord met deze gegevens de volgende vragen:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system A fails: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+msgstr "De kans dat systeem A faalt: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system B fails: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+msgstr "De kans dat systeem B faalt: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The probability that both system A and system B fail at the same time: :math:`p(\\text{both A and "
+"B fail}) = \\frac{1}{100} \\cdot \\frac{3}{1000} = 3 \\times 10^{-5}`, but only if system A and B "
+"are totally independent."
+msgstr ""
+"De kans dat systeem A en systeem B tegelijk falen: :math:`p(\\text{both A and B fail}) = "
+"\\frac{1}{100} \\cdot \\frac{3}{1000} = 3 \\times 10^{-5}`, maar alleen als systeem A en B "
+"volledig onafhankelijk zijn."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For the previous question, what does it mean for system A to be totally independent of system B?"
+msgstr "Wat betekent het in de vorige vraag dat systeem A volledig onafhankelijk is van systeem B?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It means that the failure of system A tells us nothing about whether system B will fail: the two "
+"share no common cause of failure, such as the same fouling service, power supply, maintenance "
+"procedure or manufacturing defect."
+msgstr ""
+"Het betekent dat het falen van systeem A ons niets zegt over de vraag of systeem B zal falen: de "
+"twee hebben geen gemeenschappelijke oorzaak van falen, zoals gebruik in dezelfde processtroom die "
+"aanslag veroorzaakt, dezelfde stroomvoorziening, dezelfde onderhoudsprocedure of dezelfde "
+"fabricagefout."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"How would the probability of both A and B failing simultaneously change if A and B were not "
+"independent?"
+msgstr "Hoe zou de kans dat A en B tegelijk falen veranderen als A en B niet onafhankelijk waren?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"If a common cause can fail both systems, the probability of both failing simultaneously is higher "
+"than :math:`3 \\times 10^{-5}`; it can be as high as 3/1000."
+msgstr ""
+"Als een gemeenschappelijke oorzaak beide systemen kan laten falen, is de kans dat beide tegelijk "
+"falen groter dan :math:`3 \\times 10^{-5}`; die kans kan oplopen tot 3/1000."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Formal definition for the normal distribution"
+msgstr "Formele definitie van de normale verdeling"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The curve of the normal distribution with a mean of 0 and a standard deviation of 1: the "
+"probability density p(x) against x, from -4 to 4. The curve is symmetric about x = 0, where it "
+"peaks at 0.4. Three arrows from the centre mark a distance of one, two and three standard "
+"deviations, to x = 1, 2 and 3."
+msgstr ""
+"De curve van de normale verdeling met een gemiddelde van 0 en een standaardafwijking van 1: de "
+"kansdichtheid p(x) tegen x, van -4 tot 4. De curve is symmetrisch rond x = 0, waar de piek van 0,4"
+" ligt. Drie pijlen vanuit het midden geven een afstand van één, twee en drie standaardafwijkingen "
+"aan, tot x = 1, 2 en 3."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`x` is the variable of interest"
+msgstr ":math:`x` is de variabele waarin we geïnteresseerd zijn"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`p(x)` is the probability density at :math:`x`; the probability that :math:`x` lies in an "
+"interval is the area under :math:`p(x)` over that interval"
+msgstr ""
+":math:`p(x)` is de kansdichtheid bij :math:`x`; de kans dat :math:`x` in een interval ligt, is de "
+"oppervlakte onder :math:`p(x)` over dat interval"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`\\mu` is the population average for the distribution (first parameter)"
+msgstr ":math:`\\mu` is het populatiegemiddelde van de verdeling (eerste parameter)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the population standard deviation for the distribution, and is always a "
+"positive quantity (second parameter)"
+msgstr ""
+":math:`\\sigma` is de standaardafwijking van de populatie voor de verdeling, en is altijd een "
+"positieve grootheid (tweede parameter)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some questions:"
+msgstr "Enkele vragen:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What is the maximum value of :math:`p(x)` and where does it occur, using the formula above?"
+msgstr ""
+"Wat is de maximale waarde van :math:`p(x)` en waar ligt die? Gebruik de bovenstaande formule."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma` gets larger ?"
+msgstr "Wat gebeurt er met de vorm van :math:`p(x)` als :math:`\\sigma` groter wordt?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma \\rightarrow 0` ?"
+msgstr "Wat gebeurt er met de vorm van :math:`p(x)` als :math:`\\sigma \\rightarrow 0`?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Fill out this table:"
+msgstr "Vul deze tabel in:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"To calculate the point on the curve :math:`p(x)` we use the ``norm.pdf(...)`` function from "
+"``scipy.stats``. It requires you specify the two parameters:"
+msgstr ""
+"Om het punt op de curve :math:`p(x)` te berekenen, gebruiken we de functie ``norm.pdf(...)`` uit "
+"``scipy.stats``. Daarvoor moet u de twee parameters opgeven:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some useful points:"
+msgstr "Enkele nuttige punten:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The total area from :math:`x=-\\infty` to :math:`x=+\\infty` is 1.0. The area up to a finite value"
+" of :math:`x` has no closed-form expression, so it is calculated numerically or read from tables."
+msgstr ""
+"De totale oppervlakte van :math:`x=-\\infty` tot :math:`x=+\\infty` is 1,0. Voor de oppervlakte "
+"tot een eindige waarde van :math:`x` bestaat geen gesloten uitdrukking, en daarom wordt die "
+"numeriek berekend of uit tabellen afgelezen."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the distance from the mean, :math:`\\mu`, to the :index:`point of inflection "
+"<single: inflection point>`"
+msgstr ""
+":math:`\\sigma` is de afstand van het gemiddelde, :math:`\\mu`, tot het :index:`buigpunt <single: "
+"inflection point>`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The normal distribution only requires two parameters to describe it: :math:`\\mu` and "
+":math:`\\sigma`"
+msgstr ""
+"Er zijn maar twee parameters nodig om de normale verdeling te beschrijven: :math:`\\mu` en "
+":math:`\\sigma`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The area from :math:`x = \\mu - \\sigma` to :math:`x = \\mu + \\sigma` is about 68% (68.3% to "
+"three figures) of the distribution. So we have a probability of about 16% of seeing an :math:`x` "
+"value greater than :math:`\\mu + \\sigma`, and also 16% of :math:`x < \\mu - \\sigma`"
+msgstr ""
+"De oppervlakte van :math:`x = \\mu - \\sigma` tot :math:`x = \\mu + \\sigma` is ongeveer 68% "
+"(68,3% in drie cijfers) van de verdeling. We hebben dus een kans van ongeveer 16% om een "
+":math:`x`-waarde groter dan :math:`\\mu + \\sigma` te zien, en ook 16% op :math:`x < \\mu - "
+"\\sigma`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`tail <single: tail, in a histogram>` area outside :math:`\\mu \\pm 2\\sigma` is about "
+"5% (2.275% in each tail)"
+msgstr ""
+"De oppervlakte van de :index:`staarten <single: tail, in a histogram>` buiten :math:`\\mu \\pm "
+"2\\sigma` is ongeveer 5% (2,275% in elke staart)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\\infty` to a particular"
+" point :math:`x`. This is called the cumulative distribution, and is discussed more fully in "
+":ref:`the next section <univariate_check_for_normality_qqplot>`."
+msgstr ""
+"Het is nuttiger om de oppervlakte onder :math:`p(x)` te berekenen van :math:`x=-\\infty` tot een "
+"bepaald punt :math:`x`. Dit heet de cumulatieve verdeling, en die wordt uitvoeriger besproken in "
+":ref:`de volgende paragraaf <univariate_check_for_normality_qqplot>`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"You might still find yourself having to refer to tables of cumulative area under the normal "
+"distribution, instead of using the ``norm.cdf()`` function (for example in a test or exam). If you"
+" look at the appendix of most statistical texts you will find these tables, and there is one "
+":ref:`at the end of this chapter <univariate_statistical_tables>`. Since these tables cannot be "
+"produced for all combinations of mean and standard deviation parameters, they use what is called "
+":index:`standard form`."
+msgstr ""
+"Mogelijk moet u toch nog eens tabellen met de cumulatieve oppervlakte onder de normale verdeling "
+"raadplegen, in plaats van de functie ``norm.cdf()`` te gebruiken (bijvoorbeeld bij een toets of "
+"examen). In de bijlage van de meeste statistiekboeken vindt u zulke tabellen, en er staat er een "
+":ref:`aan het einde van dit hoofdstuk <univariate_statistical_tables>`. Omdat deze tabellen niet "
+"voor alle combinaties van gemiddelde en standaardafwijking kunnen worden gemaakt, gebruiken ze de "
+"zogenoemde :index:`standaardvorm <standard form>`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The values of the mean and standard deviation are either the population parameters, if known, or "
+"using the best estimate of the mean and standard deviation from the sampled data. The transformed "
+"quantity is called the :index:`z-value` (or :math:`z`-deviate)."
+msgstr ""
+"Voor het gemiddelde en de standaardafwijking worden de populatieparameters ingevuld, als die "
+"bekend zijn, of anders de beste schatting van het gemiddelde en de standaardafwijking uit de "
+"steekproefgegevens. De getransformeerde grootheid heet de :index:`z-waarde <z-value>` (of "
+":math:`z`-afwijking, Engels *z-deviate*)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For example, if our values of :math:`x_i` come from a normal distribution with mean of 34.2 and "
+"variance of 55. Then we could write :math:`x \\sim \\mathcal{N}(34.2, 55)`, which is short-hand "
+"notation of saying the same thing. The equivalent :math:`z`-values for these :math:`x_i` values "
+"would be: :math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`."
+msgstr ""
+"Een voorbeeld: stel dat onze waarden van :math:`x_i` uit een normale verdeling komen met een "
+"gemiddelde van 34,2 en een variantie van 55. Dan kunnen we :math:`x \\sim \\mathcal{N}(34.2, 55)` "
+"schrijven, een korte notatie voor hetzelfde. De bijbehorende :math:`z`-waarden voor deze "
+":math:`x_i`-waarden zijn dan: :math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This transformation to standard form **does not change the distribution** of the original "
+":math:`x`, it only changes the parameters of the distribution. You can easily prove to yourself "
+"that :math:`z` is normally distributed as :math:`z \\sim \\mathcal{N}(0.0, 1.0)`; the "
+":index:`standard normal distribution <single: normal distribution; standard>` has mean of zero and"
+" unit variance. So statistical tables only report the area under the distribution of a :math:`z` "
+"value with mean of zero, and unit variance."
+msgstr ""
+"Deze transformatie naar de standaardvorm **verandert de verdeling** van de oorspronkelijke "
+":math:`x` **niet**, alleen de parameters van de verdeling. U kunt eenvoudig zelf nagaan dat "
+":math:`z` normaal verdeeld is als :math:`z \\sim \\mathcal{N}(0.0, 1.0)`; de "
+":index:`standaardnormale verdeling <single: normal distribution; standard>` heeft een gemiddelde "
+"van nul en een variantie van één. Statistische tabellen geven daarom alleen de oppervlakte onder "
+"de verdeling van een :math:`z`-waarde met een gemiddelde van nul en een variantie van één."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is a common statistical technique, to :index:`standardize a variable`, which we will see "
+"several times. Standardization takes our variable from :math:`x \\sim \\mathcal{N}(\\text{some "
+"mean}, \\text{some variance})` and converts it to :math:`z \\sim \\mathcal{N}(0.0, 1.0)`. It is "
+"just as easy to go backwards, from a given :math:`z`-value and return back to our original "
+":math:`x`-value."
+msgstr ""
+":index:`Een variabele standaardiseren <standardize a variable>` is een gangbare statistische "
+"techniek, die we nog verschillende keren zullen tegenkomen. Standaardiseren zet onze variabele om "
+"van :math:`x \\sim \\mathcal{N}(\\text{some mean}, \\text{some variance})` naar :math:`z \\sim "
+"\\mathcal{N}(0.0, 1.0)`. Het is even eenvoudig om de andere kant op te gaan, van een gegeven "
+":math:`z`-waarde terug naar de oorspronkelijke :math:`x`-waarde."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. "
+"Standardization also allows us to straightforwardly compare 2 variables that may have different "
+"means and spreads. For example if our company has two reactors at different locations, producing "
+"the same product. We can standardize a variable of interest, e.g. viscosity, from both reactors "
+"and then proceed to use the standardized variables to compare performance."
+msgstr ""
+":math:`z` is dimensieloos, wat de oorspronkelijke eenheden van :math:`x` ook waren. Door te "
+"standaardiseren kunnen we ook 2 variabelen rechtstreeks vergelijken die verschillende gemiddelden "
+"en spreidingen kunnen hebben. Stel bijvoorbeeld dat ons bedrijf op verschillende locaties twee "
+"reactoren heeft die hetzelfde product maken. We kunnen dan een variabele die ons interesseert, "
+"bijvoorbeeld de viscositeit, voor beide reactoren standaardiseren en daarna met de "
+"gestandaardiseerde variabelen de prestaties vergelijken."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Consult a statistical table found in most statistical textbooks for the normal distribution, such "
+"as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you "
+"can firstly understand how to read the table. Secondly, duplicate a few entries in the table using"
+" ``norm.cdf()``. Complete these small exercises by estimating what the rough answer should be. Use"
+" the tables first, then use ``norm.cdf()`` to get a more accurate estimate."
+msgstr ""
+"Raadpleeg een statistische tabel voor de normale verdeling, zoals die in de meeste "
+"statistiekboeken staat, bijvoorbeeld de tabel aan het :ref:`einde van dit hoofdstuk "
+"<univariate_statistical_tables>`. Zorg er eerst voor dat u begrijpt hoe u de tabel moet lezen. "
+"Bereken daarna enkele waarden uit de tabel na met ``norm.cdf()``. Maak de volgende kleine "
+"oefeningen door eerst te schatten wat het antwoord ongeveer moet zijn. Gebruik eerst de tabellen "
+"en daarna ``norm.cdf()`` om een nauwkeurigere schatting te krijgen."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x`, the measurement of biological activity for a drug, is normally distributed with "
+"mean of 26.2 and standard deviation of 9.2. What is the probability of obtaining an activity "
+"reading less than or equal to 30.0?"
+msgstr ""
+"Neem aan dat :math:`x`, de meting van de biologische activiteit van een geneesmiddel, normaal "
+"verdeeld is met een gemiddelde van 26,2 en een standaardafwijking van 9,2. Hoe groot is de kans op"
+" een activiteitswaarde kleiner dan of gelijk aan 30,0?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x` is the yield for a batch process, with mean of 85 g/L and **variance** of 16 "
+":math:`\\text{g}^2.\\text{L}^{-2}`. What proportion of batch yield values lie between 75 and 95 "
+"g/L?"
+msgstr ""
+"Neem aan dat :math:`x` de opbrengst is van een batchproces, met een gemiddelde van 85 g/L en een "
+"**variantie** van 16 :math:`\\text{g}^2.\\text{L}^{-2}`. Welk deel van de batchopbrengsten ligt "
+"tussen 75 en 95 g/L?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Checking for normality: using a q-q plot"
+msgstr "Controleren op normaliteit met een Q-Q-grafiek"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Often we are not sure if a sample of data can be assumed to be normally distributed. This section "
+"shows you how to test whether the data are normally distributed, or not."
+msgstr ""
+"Vaak weten we niet zeker of we mogen aannemen dat een steekproef normaal verdeeld is. Deze "
+"paragraaf laat zien hoe u toetst of de gegevens normaal verdeeld zijn of niet."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
+"distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
+msgstr ""
+"Voordat we deze methode bekijken, moeten we het begrip inverse :index:`cumulatieve "
+"verdelingsfunctie <cumulative distribution>` (inverse CDF) introduceren. Zoals we zagen, is de "
+"**cumulatieve verdeling** de oppervlakte onder de dichtheidsfunctie, :math:`p(z)`, van "
+":math:`-\\infty` tot :math:`z`. De oppervlakte van :math:`-\\infty` tot :math:`z=-1` is "
+"bijvoorbeeld ongeveer 16%, zoals we eerder hebben laten zien, en dat kunnen we controleren met de "
+"functie ``norm.cdf()``."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Now the **inverse cumulative distribution** is used when we know the area, but want to get back to"
+" the value along the :math:`z`-axis. For example, below which value of :math:`z` does 95% of the "
+"area lie for a standardized normal distribution?  Answer: :math:`z=1.64`. We use ``norm.ppf(0.95, "
+"loc=0, scale=1)`` to calculate this value. The name ``ppf`` stands for percent point function, "
+"which is another name for the `quantile <https://en.wikipedia.org/wiki/Quantile>`_ function: we "
+"give it the area and it returns the :math:`z`-value, e.g. ``norm.ppf(0.5)`` gives 0.0."
+msgstr ""
+"De **inverse cumulatieve verdeling** wordt gebruikt als we de oppervlakte kennen, maar terug "
+"willen naar de waarde op de :math:`z`-as. Een voorbeeld: onder welke waarde van :math:`z` ligt 95%"
+" van de oppervlakte bij een gestandaardiseerde normale verdeling? Antwoord: :math:`z=1.64`. Deze "
+"waarde berekenen we met ``norm.ppf(0.95, loc=0, scale=1)``. De naam ``ppf`` staat voor *percent "
+"point function*, een andere naam voor de `kwantielfunctie "
+"<https://en.wikipedia.org/wiki/Quantile>`__: we geven de functie de oppervlakte en ze geeft de "
+":math:`z`-waarde terug; ``norm.ppf(0.5)`` geeft bijvoorbeeld 0,0."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The cumulative area under the normal distribution against z, from -4 to 4: an S-shaped curve that "
+"rises from 0 to 1 and passes 0.5 at z = 0. One arrow starts at z = -0.5, goes up to the curve and "
+"across to an area of about 0.31, with the note: start with z, read off the area, norm.cdf. A "
+"second arrow starts at an area of about 0.84, goes across to the curve and down to z = 1, with the"
+" note: start with the area, read off z, norm.ppf."
+msgstr ""
+"De cumulatieve oppervlakte onder de normale verdeling tegen z, van -4 tot 4: een S-vormige curve "
+"die van 0 naar 1 stijgt en bij z = 0 door 0,5 gaat. Eén pijl begint bij z = -0,5, gaat omhoog naar"
+" de curve en opzij naar een oppervlakte van ongeveer 0,31, met de opmerking: start with z, read "
+"off the area, norm.cdf (begin met z, lees de oppervlakte af). Een tweede pijl begint bij een "
+"oppervlakte van ongeveer 0,84, gaat opzij naar de curve en omlaag naar z = 1, met de opmerking: "
+"start with the area, read off z, norm.ppf (begin met de oppervlakte, lees z af)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"On to checking for normality. We start by first constructing some quantities that we would expect "
+"for truly normally distributed data. Secondly, we construct the same quantities for the actual "
+"data. A plot of these 2 quantities against each other will reveal if the data are normal, or not."
+msgstr ""
+"Nu het controleren op normaliteit. We berekenen eerst enkele grootheden die we zouden verwachten "
+"bij gegevens die echt normaal verdeeld zijn. Daarna berekenen we dezelfde grootheden voor de "
+"werkelijke gegevens. Een grafiek van deze 2 grootheden tegen elkaar laat zien of de gegevens "
+"normaal verdeeld zijn of niet."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest"
+" to largest. The first data point should be the :math:`(1/N \\times 100)` percentile, the next "
+"data point is the :math:`(2/N \\times 100)` percentile, the middle, sorted data point is the 50th "
+"percentile, :math:`(1/2 \\times 100)`, and the last, sorted data point is the :math:`(N/N \\times "
+"100)` percentile."
+msgstr ""
+"Stel dat we :math:`N` waarnemingen hebben die normaal verdeeld zijn. Sorteer de gegevens van klein"
+" naar groot. Het eerste gegevenspunt moet het :math:`(1/N \\times 100)`-percentiel zijn, het "
+"volgende gegevenspunt het :math:`(2/N \\times 100)`-percentiel, het middelste gesorteerde "
+"gegevenspunt het 50e percentiel, :math:`(1/2 \\times 100)`, en het laatste gesorteerde "
+"gegevenspunt het :math:`(N/N \\times 100)`-percentiel."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on "
+"the standardized scale of 0.0 (we can verify that by using ``norm.ppf(0.5)``). By definition, 50% "
+"of the data should lie below this mid point. The first data point will be at ``norm.ppf(1/N)``, "
+"the second at ``norm.ppf(2/N)``, the middle data point at ``norm.ppf(0.5)``, and so on. In "
+"general, the :math:`i^\\text{th}` sorted point should be at ``norm.ppf((i-0.5)/N)``, for values of"
+" :math:`i = 1, 2, \\ldots, N`. We subtract off 0.5 by convention to account for the fact that "
+"``norm.ppf(1.0) = inf``. So we construct this vector of theoretically expected quantities from the"
+" inverse cumulative distribution function."
+msgstr ""
+"Het middelste gesorteerde gegevenspunt van deze echte normale verdeling moet op de "
+"gestandaardiseerde schaal een :math:`z`-waarde van 0,0 hebben (dat kunnen we controleren met "
+"``norm.ppf(0.5)``). Per definitie moet 50% van de gegevens onder dit middelpunt liggen. Het eerste"
+" gegevenspunt ligt bij ``norm.ppf(1/N)``, het tweede bij ``norm.ppf(2/N)``, het middelste bij "
+"``norm.ppf(0.5)``, enzovoort. In het algemeen moet het :math:`i^\\text{th}` gesorteerde punt bij "
+"``norm.ppf((i-0.5)/N)`` liggen, voor de waarden :math:`i = 1, 2, \\ldots, N`. Het is gebruikelijk "
+"om 0,5 af te trekken, omdat ``norm.ppf(1.0) = inf``. Zo maken we met de inverse cumulatieve "
+"verdelingsfunctie deze vector van theoretisch verwachte grootheden."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We also construct the actual quantiles for the sampled data. First, standardize the sampled data "
+"by subtracting off its mean and dividing by its standard deviation. Here is an example of 10 batch"
+" yields (see actual values below). The mean yield is 80.1 and the standard deviation is 8.35. The "
+"standardized yields are found by subtracting off the mean and dividing by the standard deviation. "
+"Then the standardized values are sorted. Compare them to the theoretical quantities."
+msgstr ""
+"We berekenen ook de werkelijke kwantielen van de steekproefgegevens. Standaardiseer eerst de "
+"steekproefgegevens door het gemiddelde ervan af te trekken en te delen door de standaardafwijking."
+" Hier is een voorbeeld met 10 batchopbrengsten (de werkelijke waarden staan hieronder). De "
+"gemiddelde opbrengst is 80,1 en de standaardafwijking is 8,35. De gestandaardiseerde opbrengsten "
+"krijgen we door het gemiddelde af te trekken en te delen door de standaardafwijking. Daarna worden"
+" de gestandaardiseerde waarden gesorteerd. Vergelijk ze met de theoretische grootheden."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The final step is to plot this data in a suitable way. If the sampled quantities match the "
+"theoretical quantities, then a scatter plot of these numbers should form a 45 degree line."
+msgstr ""
+"De laatste stap is deze gegevens op een geschikte manier uit te zetten. Als de grootheden uit de "
+"steekproef overeenkomen met de theoretische grootheden, moet een spreidingsdiagram van deze "
+"getallen een lijn onder 45 graden vormen."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A scatter plot of the standardized, sorted yield values against the theoretical normal quantiles, "
+"both from -2 to 2, with a dashed 45 degree line. The ten points lie close to the line."
+msgstr ""
+"Een spreidingsdiagram van de gestandaardiseerde, gesorteerde opbrengstwaarden tegen de "
+"theoretische kwantielen van de normale verdeling, beide van -2 tot 2, met een stippellijn onder 45"
+" graden. De tien punten liggen dicht bij de lijn."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The ``probplot`` function in ``scipy.stats`` calculates the points of a q-q plot directly from the"
+" raw data. It leaves the sample values in their original units, and it places the points at "
+"slightly different theoretical quantiles than ``norm.ppf((i-0.5)/N)`` gives. It also returns the "
+"slope and intercept of the least squares line through the points. On this scale that line is the "
+"reference, in place of the 45 degree line."
+msgstr ""
+"De functie ``probplot`` in ``scipy.stats`` berekent de punten van een Q-Q-grafiek rechtstreeks uit"
+" de ruwe gegevens. Ze laat de steekproefwaarden in hun oorspronkelijke eenheden staan en zet de "
+"punten bij iets andere theoretische kwantielen dan ``norm.ppf((i-0.5)/N)`` geeft. Ze geeft ook de "
+"helling en het intercept van de kleinste-kwadratenlijn door de punten terug. Op deze schaal is die"
+" lijn de referentie, in plaats van de lijn onder 45 graden."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two q-q plots of the same ten yield values, in percent, from about 69 to 95, against the "
+"theoretical quantile, from about -1.6 to 1.6. In the left plot, titled Basic q-q plot, in the "
+"original units, the ten points lie close to a straight reference line. The right plot, titled With"
+" a 95% confidence envelope, adds a dashed curve on each side of the line, and all ten points lie "
+"between the two curves."
+msgstr ""
+"Twee Q-Q-grafieken van dezelfde tien opbrengstwaarden, in procenten, van ongeveer 69 tot 95, tegen"
+" het theoretische kwantiel, van ongeveer -1,6 tot 1,6. In de linkergrafiek, met de titel Basic q-q"
+" plot (eenvoudige Q-Q-grafiek), in de oorspronkelijke eenheden, liggen de tien punten dicht bij "
+"een rechte referentielijn. De rechtergrafiek, met de titel With a 95% confidence envelope (met een"
+" betrouwbaarheidsband), heeft ook aan elke kant van de lijn een gestreepte curve, en alle tien "
+"punten liggen tussen de twee curven."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Keeping the :math:`y`-axis (sample quantiles) in the original units makes interpretation easier. "
+"We expect some departure from the reference line due to the fact that these are only a sample of "
+"data. However, large deviations indicates the data are not normally distributed. An error region, "
+"or confidence envelope, may be superimposed around the reference line, as in the right-hand panel."
+msgstr ""
+"Als we op de :math:`y`-as (kwantielen van de steekproef) de oorspronkelijke eenheden aanhouden, is"
+" de grafiek gemakkelijker te interpreteren. We verwachten enige afwijking van de referentielijn, "
+"omdat dit maar een steekproef is. Grote afwijkingen wijzen er echter op dat de gegevens niet "
+"normaal verdeeld zijn. Rond de referentielijn kan een foutgebied, oftewel een "
+"betrouwbaarheidsband, worden getekend, zoals in het rechterpaneel."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. "
+"In fact, we can use the horizontal axis for any distribution, it need not be the theoretical "
+"normal distribution. We might be interested if our data follow an :math:`F`-distribution then we "
+"could use the quantiles for that theoretical distribution on the horizontal axis."
+msgstr ""
+"De Q-Q-grafiek, kwantiel-kwantielgrafiek, toont de kwantielen van 2 verdelingen tegen elkaar. We "
+"kunnen de horizontale as voor elke verdeling gebruiken, het hoeft niet de theoretische normale "
+"verdeling te zijn. Als we willen weten of onze gegevens een :math:`F`-verdeling volgen, kunnen we "
+"op de horizontale as de kwantielen van die theoretische verdeling gebruiken."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of "
+":math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3,"
+" 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can "
+"calculate quantiles for any sample of data using the ``np.quantile`` function. The example below "
+"draws 2000 values from an :math:`F`-distribution and plots them against the theoretical quantiles "
+"of the normal distribution."
+msgstr ""
+"Met de Q-Q-grafiek kunnen we 2 willekeurige *steekproeven* vergelijken, zelfs als ze verschillende"
+" waarden van :math:`N` hebben. We berekenen dan voor elke steekproef de kwantielen bij "
+"verschillende stappen (bijvoorbeeld 1, 2, 3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99) en tekenen "
+"vervolgens de Q-Q-grafiek voor de twee steekproeven. U kunt kwantielen van elke steekproef "
+"berekenen met de functie ``np.quantile``. Het volgende voorbeeld trekt 2000 waarden uit een "
+":math:`F`-verdeling en zet ze uit tegen de theoretische kwantielen van de normale verdeling."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histogram of 2000 F-distributed values, beside their q-q plot against the normal distribution"
+msgstr ""
+"Histogram van 2000 F-verdeelde waarden, naast de Q-Q-grafiek ervan tegen de normale verdeling"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Even though the histogram of the :math:`F`-distribution samples looks normal to the eye (left), "
+"the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-"
+"tail is too heavy."
+msgstr ""
+"Hoewel het histogram van de waarden uit de :math:`F`-verdeling er op het oog normaal uitziet "
+"(links), bevestigt de Q-Q-grafiek (rechts) snel dat de verdeling beslist niet normaal is, en in "
+"het bijzonder dat de rechterstaart te dik is."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr ""
+"De manier waarop de punten van de lijn afwijken, laat zien hoe de gegevens van de normale "
+"verdeling verschillen."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"Histogrammen, met daaronder Q-Q-grafieken, van vier steekproeven van 50 gestandaardiseerde "
+"waarden. A, uniform: de punten vormen een S, boven de lijn aan het linkeruiteinde en eronder aan "
+"het rechteruiteinde. B, normaal: de punten volgen de lijn en liggen allemaal binnen de "
+"betrouwbaarheidsband. C, lange rechterstaart: de punten vormen een curve die aan beide uiteinden "
+"boven de lijn ligt en in het midden eronder. D, twee lange staarten: de punten liggen aan het "
+"linkeruiteinde onder de lijn en aan het rechteruiteinde erboven."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr ""
+"Vier steekproeven van 50 waarden. De stippellijnen geven de 95%-betrouwbaarheidsband aan, en de "
+"punten daarbuiten zijn oranje."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Introduction to confidence intervals from the normal distribution"
+msgstr "Inleiding tot betrouwbaarheidsintervallen uit de normale verdeling"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We introduce the concept of confidence intervals here as a straightforward application of the "
+"normal distribution, Central limit theorem, and standardization."
+msgstr ""
+"We introduceren het begrip betrouwbaarheidsinterval hier als een eenvoudige toepassing van de "
+"normale verdeling, de centrale limietstelling en het standaardiseren."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. We have many "
+"measurements of this profit, and we can easily calculate the **average** profit. But we know that "
+"if we take a different data set of profit values and calculate the average, we will get a similar,"
+" but different average. Since we will never know the true population average, the question we want"
+" to answer is:"
+msgstr ""
+"Stel dat we geïnteresseerd zijn in een grootheid van een proces, zoals de dagelijkse winst. We "
+"hebben veel metingen van deze winst en kunnen de **gemiddelde** winst gemakkelijk berekenen. Maar "
+"we weten dat we een vergelijkbaar, maar ander gemiddelde krijgen als we een andere dataset met "
+"winstwaarden nemen en het gemiddelde berekenen. Omdat we het werkelijke populatiegemiddelde nooit "
+"zullen kennen, willen we deze vraag beantwoorden:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the range within which the true (population) average value lies?  E.g. give a range for "
+"the true, but unknown, daily profit."
+msgstr ""
+"Binnen welk bereik ligt de werkelijke gemiddelde waarde (van de populatie)? Geef bijvoorbeeld een "
+"bereik voor de werkelijke, maar onbekende, dagelijkse winst."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This range is called a :index:`confidence interval`, and we study them :ref:`in more depth later "
+"on <univariate_confidence_intervals>`. We will use an example to show how to calculate this range."
+msgstr ""
+"Dit bereik heet een :index:`betrouwbaarheidsinterval <confidence interval>`, en we bestuderen het "
+":ref:`later uitvoeriger <univariate_confidence_intervals>`. Met een voorbeeld laten we zien hoe u "
+"dit bereik berekent."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`."
+msgstr "Laten we :math:`n` waarden van deze dagelijkse winst nemen, bijvoorbeeld :math:`n=5`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"An estimate of the population mean is given by :math:`\\overline{x} = \\displaystyle  "
+"\\dfrac{1}{n}  \\sum_{i=1}^{n}{x_i}\\qquad\\qquad` (we :ref:`saw this before "
+"<univariate_calculate_mean>`)"
+msgstr ""
+"Een schatting van het populatiegemiddelde is :math:`\\overline{x} = \\displaystyle  \\dfrac{1}{n}"
+"  \\sum_{i=1}^{n}{x_i}\\qquad\\qquad` (dit :ref:`zagen we al eerder <univariate_calculate_mean>`)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The estimated population variance is :math:`s^2 =\\displaystyle  "
+"\\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\\qquad` (we also :ref:`saw this before "
+"<univariate_calculate_variance>`)"
+msgstr ""
+"De geschatte populatievariantie is :math:`s^2 =\\displaystyle  \\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i "
+"- \\overline{x})^2}\\qquad` (ook dit :ref:`zagen we al eerder <univariate_calculate_variance>`)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is new: the estimated mean, :math:`\\overline{x}`, is a value that is also normally "
+"distributed with mean of :math:`\\mu` and variance of :math:`\\sigma^2/n`. This requires the "
+":math:`x_i` values to be independent of each other. The result is exact when the :math:`x_i` come "
+"from a normal distribution, and an approximation that improves as :math:`n` increases when they do"
+" not."
+msgstr ""
+"Dit is nieuw: het geschatte gemiddelde, :math:`\\overline{x}`, is een waarde die zelf ook normaal "
+"verdeeld is, met gemiddelde :math:`\\mu` en variantie :math:`\\sigma^2/n`. Daarvoor moeten de "
+":math:`x_i`-waarden onafhankelijk van elkaar zijn. Het resultaat is exact als de :math:`x_i` uit "
+"een normale verdeling komen; is dat niet zo, dan is het een benadering die beter wordt naarmate "
+":math:`n` toeneemt."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Mathematically we write: :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`."
+msgstr ""
+"Wiskundig schrijven we: :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This important result helps answer our question above. It says that repeated estimates of the mean"
+" will be an accurate, unbiased estimate of the population mean, and interestingly, the variance of"
+" that estimate is decreased by using a greater number of samples, :math:`n`, to estimate that "
+"mean. This makes intuitive sense: the more **independent** samples of data we have, the *better* "
+"our estimate (\"better\" in this case implies lower error, i.e. lower variance)."
+msgstr ""
+"Dit belangrijke resultaat helpt onze bovenstaande vraag te beantwoorden. Het zegt dat herhaalde "
+"schattingen van het gemiddelde een nauwkeurige, zuivere schatting van het populatiegemiddelde "
+"zijn. Interessant is ook dat de variantie van die schatting kleiner wordt als het gemiddelde uit "
+"een groter aantal waarden, :math:`n`, wordt geschat. Dat is intuïtief te begrijpen: hoe meer "
+"**onafhankelijke** waarden we hebben, hoe *beter* onze schatting is (\"beter\" betekent hier een "
+"kleinere fout, dus een kleinere variantie)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "We can illustrate this result as shown below:"
+msgstr "We kunnen dit resultaat als volgt illustreren:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The distribution of the raw data, and the narrower distribution of the sample mean"
+msgstr "De verdeling van de ruwe gegevens, en de smallere verdeling van het steekproefgemiddelde"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The true population (but unknown to us) profit value is $700."
+msgstr "De werkelijke (maar voor ons onbekende) winst van de populatie is 700 dollar."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The 5 samples come from the distribution given by the thinner line: :math:`\\displaystyle x \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2\\right)`"
+msgstr ""
+"De 5 waarden komen uit de verdeling die met de dunnere lijn is weergegeven: :math:`\\displaystyle "
+"x \\sim \\mathcal{N}\\left(\\mu, \\sigma^2\\right)`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`\\overline{x}` average comes from the distribution given by the thicker line: "
+":math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`."
+msgstr ""
+"Het gemiddelde :math:`\\overline{x}` komt uit de verdeling die met de dikkere lijn is weergegeven:"
+" :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Creating :math:`z` values for each :math:`x_i` raw sample point:"
+msgstr "We berekenen de :math:`z`-waarden voor elke ruwe steekproefwaarde :math:`x_i`:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The :math:`z`-value for :math:`\\overline{x}` would be:"
+msgstr "De :math:`z`-waarde voor :math:`\\overline{x}` is dan:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"which subtracts off the unknown population mean from our estimate of the mean, and divides through"
+" by the standard deviation for :math:`\\overline{x}`. We can illustrate this as:"
+msgstr ""
+"Hierbij wordt het onbekende populatiegemiddelde afgetrokken van onze schatting van het gemiddelde,"
+" en wordt het resultaat gedeeld door de standaardafwijking van :math:`\\overline{x}`. We kunnen "
+"dit als volgt illustreren:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Both distributions on the z scale; dashed lines contain 95% of the sample mean's distribution"
+msgstr ""
+"Beide verdelingen op de z-schaal; tussen de stippellijnen ligt 95% van de verdeling van het "
+"steekproefgemiddelde"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Using the known normal distribution for :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, we can find the vertical, dashed red lines shown in"
+" the previous figure, that contain 95% of the area under the distribution for "
+":math:`\\overline{x}`."
+msgstr ""
+"Met de bekende normale verdeling voor :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)` kunnen we de verticale, rode stippellijnen in de "
+"vorige figuur bepalen waartussen 95% van de oppervlakte onder de verdeling van "
+":math:`\\overline{x}` ligt."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These vertical lines are symmetrical about 0, and we will call them :math:`-c_n` and :math:`+c_n`,"
+" where the subscript :math:`n` refers to the fact that they are from the normal distribution (it "
+"doesn't refer to the :math:`n` samples). From the preceding section on q-q plots we know how to "
+"calculate the :math:`c_n` value: using ``norm.ppf(1 - 0.05/2)``, so that there is 2.5% area in "
+"each tail."
+msgstr ""
+"Deze verticale lijnen liggen symmetrisch rond 0, en we noemen ze :math:`-c_n` en :math:`+c_n`. De "
+"index :math:`n` geeft aan dat ze uit de normale verdeling komen (hij verwijst niet naar de "
+":math:`n` waarden). Uit de vorige paragraaf over Q-Q-grafieken weten we hoe we de waarde "
+":math:`c_n` berekenen: met ``norm.ppf(1 - 0.05/2)``, zodat er in elke staart een oppervlakte van "
+"2,5% ligt."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Finally, we construct an interval for the true population mean, :math:`\\mu`, using the standard "
+"form:"
+msgstr ""
+"Ten slotte maken we met de standaardvorm een interval voor het werkelijke populatiegemiddelde, "
+":math:`\\mu`:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Notice that the lower and upper bound are a function of the known sample mean, "
+":math:`\\overline{x}`, the values for :math:`c_n` which we chose, the known sample size, "
+":math:`n`, and the unknown population standard deviation, :math:`\\sigma`."
+msgstr ""
+"Merk op dat de ondergrens en de bovengrens een functie zijn van het bekende steekproefgemiddelde, "
+":math:`\\overline{x}`, de waarden voor :math:`c_n` die we hebben gekozen, de bekende "
+"steekproefomvang, :math:`n`, en de onbekende standaardafwijking van de populatie, :math:`\\sigma`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"So to estimate our bounds we must know the value of this population standard deviation. This is "
+"uncommon: it happens when a long history of data fixes the standard deviation, as in the "
+":ref:`external estimate of spread <univariate-external-internal-spread>` used later in the "
+"chapter. There is also a hypothetical example in :ref:`the next section "
+"<univariate_confidence_interval_t_distribution>` to illustrate the calculations."
+msgstr ""
+"Om onze grenzen te schatten, moeten we dus de waarde van deze standaardafwijking van de populatie "
+"kennen. Dat is ongebruikelijk: het komt voor als de standaardafwijking vastligt door een lange "
+"historie van gegevens, zoals bij de :ref:`externe schatting van de spreiding <univariate-external-"
+"internal-spread>` die later in dit hoofdstuk wordt gebruikt. Er staat ook een hypothetisch "
+"voorbeeld in :ref:`de volgende paragraaf <univariate_confidence_interval_t_distribution>` om de "
+"berekeningen te illustreren."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`t`-distribution is required to remove this impractical requirement of knowing the "
+"population standard deviation."
+msgstr ""
+"De :math:`t`-verdeling is nodig om de onpraktische eis weg te nemen dat we de standaardafwijking "
+"van de populatie moeten kennen."

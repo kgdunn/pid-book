@@ -39,10 +39,10 @@ msgstr "**经理**\\ ：两年前，有人收集了这些实验数据，用来�
 
 #: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
 msgid ""
-"*Colleague*: The current production settings for our food product gives us good shelf life, but "
-"the energy used is high. How can we determine other settings (factors) that give long shelf life "
-"but reduce the energy consumed?"
-msgstr "**同事**\\ ：我们这种食品目前的生产设置能带来良好的保质期，但能耗很高。怎样确定其他设置（因子），既能保证较长的保质期，又能降低能耗？"
+"*Colleague*: The current production settings for our food product give us good shelf life, but the"
+" energy used is high. How can we determine other settings (factors) that give long shelf life but "
+"reduce the energy consumed?"
+msgstr "**同事**\\ ：我们的食品产品采用目前的生产设置，保质期令人满意，但能耗很高。怎样才能找到其他设置（因子），既能保持较长的保质期，又能降低能耗？"
 
 #: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
 msgid ""

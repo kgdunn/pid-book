@@ -1,0 +1,125 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "Improved process understanding"
+msgstr "공정에 대한 이해의 향상"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+":ref:`Interpreting the loadings plot <LVM_interpreting_loadings>` from a model is well worth the "
+"time spent. At the very least, one will confirm what you already know about the process, but "
+"sometimes there are unexpected insights that are revealed. Guide your interpretation of the "
+"loadings plot with contributions in the scores, and cross-referencing with the raw data, to verify"
+" your interpretation."
+msgstr ""
+"모형의 :ref:`로딩 그림을 해석 <LVM_interpreting_loadings>`\\ 하는 데 들이는 시간은 충분히 가치가 있습니다. 적어도 공정에 대해 이미 아는 것을 "
+"확인할 수 있고, 때로는 예상하지 못한 통찰을 얻기도 합니다. 로딩 그림을 해석할 때에는 스코어에 대한 기여도를 길잡이로 삼고, 원자료와 서로 대조하여 해석이 맞는지 "
+"확인하십시오."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"There are :math:`A` loading vectors and :math:`A` score vectors. In many cases this is far fewer "
+"than the :math:`K` number of original variables. Furthermore, these :math:`A` variables have a "
+"much higher signal and lower noise than the original data. They can also be calculated if there "
+"are missing data present in the original variables."
+msgstr ""
+"로딩 벡터가 :math:`A`\\ 개, 스코어 벡터가 :math:`A`\\ 개 있습니다. 많은 경우에 이것은 원래 변수의 수 :math:`K`\\ 보다 훨씬 적습니다. 또한 이"
+" :math:`A`\\ 개의 변수는 원래 데이터보다 신호가 훨씬 강하고 잡음이 적습니다. 원래 변수에 결측 데이터가 있어도 계산할 수 있습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"In the example shown here the company was interested in how their product performed against that "
+"of their competitor. Six variables called A to F were measured on all the product samples, (codes "
+"are used, because the actual variables measured are proprietary). The loadings for these 6 "
+"variables are labelled below, while the remaining points are the scores. The scores have been "
+"scaled and superimposed on the loadings plot, to create what is called a :index:`biplot` (see "
+":ref:`how to read one <LVM_biplot>`). The square, green points were the competitor's product, "
+"while the smaller purple squares were their own product."
+msgstr ""
+"여기에 보이는 예에서 회사는 자사 제품의 성능이 경쟁사 제품에 비해 어떤지 알고 싶어 했습니다. 모든 제품 표본에서 A부터 F까지의 여섯 변수를 측정했습니다(실제로 측정한 "
+"변수는 회사 기밀이므로 기호를 사용합니다). 아래 그림에서 이름이 붙은 것은 이 6개 변수의 로딩이고, 나머지 점은 스코어입니다. 스코어를 척도화하여 로딩 그림에 겹쳐 "
+"그렸으며, 이렇게 만든 그림을 :index:`바이플롯 <biplot>`\\ (*biplot*)이라고 합니다(:ref:`읽는 방법 <LVM_biplot>` 참조). 초록색 "
+"정사각형 점은 경쟁사의 제품이고, 더 작은 보라색 정사각형은 자사의 제품입니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"A biplot of component 2 against component 1. Six triangles labelled A to F are the loadings: D, E "
+"and F lie near each other at the right, A and B at the top left, and C at the lower right. The "
+"small squares are the scores: those of the company's own product are spread over a wide area, and "
+"those of the competitor's product, each outlined, lie close together to the left of the centre."
+msgstr ""
+"성분 1에 대해 성분 2를 그린 바이플롯. A에서 F까지 이름이 붙은 여섯 개의 삼각형이 로딩입니다. D, E, F는 오른쪽에 서로 가까이 있고, A와 B는 왼쪽 위에, C는 "
+"오른쪽 아래에 있습니다. 작은 정사각형은 스코어입니다. 자사 제품의 스코어는 넓은 영역에 퍼져 있고, 테두리를 두른 경쟁사 제품의 스코어는 중심의 왼쪽에 서로 가까이 모여 "
+"있습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "From this single figure the company learned that:"
+msgstr "이 그림 하나에서 회사는 다음을 알게 되었습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Most of the variation in the six quality characteristics of this material lies in two dimensions, "
+"not six. This means that based on the data used to create this model, there is no apparent way to "
+"independently manipulate the 6 quality variables. Products produced in the past land up on a "
+"2-dimensional latent variable plane, rather than a 6-dimensional space."
+msgstr ""
+"이 재료의 여섯 가지 품질 특성에 있는 변동의 대부분은 여섯 차원이 아니라 두 차원에 있습니다. 이는 이 모형을 만드는 데 사용한 데이터에 따르면, 6개의 품질 변수를 서로 "
+"독립적으로 조작할 수 있는 방법이 보이지 않는다는 뜻입니다. 과거에 생산한 제품들은 6차원 공간이 아니라 2차원의 잠재변수 평면에 놓입니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Variables D, E and F in particular are very highly correlated, while variable C is somewhat "
+"correlated with F, less so with E, and hardly at all with D. Variable A and C are negatively "
+"correlated, as are variables B and C. Variables A and B are positively correlated with each other."
+msgstr ""
+"특히 변수 D, E, F는 서로 매우 강하게 상관되어 있습니다. 변수 C는 F와 어느 정도 상관되어 있고, E와는 그보다 약하게 상관되어 있으며, D와는 거의 상관이 없습니다."
+" 변수 A와 C 사이, 그리고 변수 B와 C 사이에는 음의 상관이 있습니다. 변수 A와 B 사이에는 양의 상관이 있습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"This company's competitor was able to manufacture the product with much lower variability than "
+"they were: there is greater spread in their own product, while the competitor's product is tightly"
+" clustered."
+msgstr "경쟁사는 이 회사보다 변동이 훨씬 작게 제품을 제조할 수 있었습니다. 자사 제품은 더 넓게 퍼져 있지만, 경쟁사 제품은 좁게 모여 있습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The competitor's product is characterized as having lower values of D, E, and F, while the values "
+"of A, B and C are around the average."
+msgstr "경쟁사 제품의 특징은 D, E, F의 값이 낮고, A, B, C의 값은 평균 부근이라는 것입니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The company had produced product similar to their competitor's only very infrequently, but since "
+"their product is spread around the competitor's, it indicates that they could manufacture product "
+"of similar characteristics to their competitor. They could look up the samples whose scores are "
+"close to those of the competitor and, using their company records, locate the machine and other "
+"process settings in use at that time."
+msgstr ""
+"이 회사가 경쟁사와 비슷한 제품을 생산한 적은 매우 드뭅니다. 그러나 자사 제품이 경쟁사 제품 주위에 퍼져 있으므로, 경쟁사 제품과 특성이 비슷한 제품을 제조할 수 있다는 것을"
+" 알 수 있습니다. 스코어가 경쟁사 제품과 가까운 표본을 찾은 다음, 회사의 기록을 사용하여 그때 사용하던 기계 설정과 그 밖의 공정 설정을 알아낼 수 있습니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"However, it might not just be *how* they operate the process, but also which raw materials and "
+"their consistency, and the control of outside disturbances on the process. These all factor into "
+"the final product's variability."
+msgstr ""
+"그러나 공정을 **어떻게** 운전하는지뿐만 아니라, 어떤 원료를 사용하고 원료가 얼마나 일정한지, 그리고 공정에 영향을 주는 외부의 외란을 어떻게 제어하는지도 관련될 수 "
+"있습니다. 이 모두가 최종 제품의 변동에 영향을 줍니다."
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"It is not shown here, but the competitor's product points are close to the model plane (low SPE "
+"values), so this comparison is valid. This analysis was tremendously insightful, and easier to "
+"complete on this single plot, rather than using plots of the original variables."
+msgstr ""
+"여기에 나타내지는 않았지만, 경쟁사 제품의 점들은 모형 평면에 가까우므로(SPE 값이 낮으므로) 이 비교는 타당합니다. 이 분석은 매우 많은 통찰을 주었으며, 원래 변수들의 "
+"그림을 사용하는 것보다 이 그림 하나로 하는 것이 더 쉬웠습니다."

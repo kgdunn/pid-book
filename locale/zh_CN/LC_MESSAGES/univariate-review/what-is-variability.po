@@ -1,0 +1,304 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/what-is-variability.rst
+msgid "What is variability?"
+msgstr "什么是变异？"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Life is pretty boring without :index:`variability`, and this book, and almost all the field of "
+"statistics would be unnecessary if things did not naturally vary."
+msgstr "没有\\ :index:`变异 <variability>`\\ 的生活是相当乏味的；如果事物不会自然地变化，那么本书以及几乎整个统计学领域都没有存在的必要。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled No variability: the thickness of 500 boards, in mils, against the board number is a "
+"horizontal line at 1680 mils."
+msgstr "标题为 No variability（没有变异）的图：500 块板材的厚度（单位为密耳，即 mil）对板材编号作图，是一条位于 1680 密耳处的水平线。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Fortunately, we have plenty of variability in the recorded data from our processes and systems:"
+msgstr "幸运的是，从过程和系统中记录下来的数据含有大量的变异："
+
+#: univariate-review/what-is-variability.rst
+msgid "Raw material properties are not constant."
+msgstr "原材料的性质不是恒定的。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Unknown sources, often called \"*error*\" (note that the word :index:`error <single: error; "
+"statistical>` in statistics does not have the usual negative connotation from English). These "
+"errors are all sources of variation which our imperfect knowledge of the process cannot account "
+"for."
+msgstr ""
+"未知的来源，常称为“**误差**”（请注意，统计学中的\\ :index:`误差 <single: error; statistical>`\\ 一词，并没有英语单词 *error* "
+"通常带有的负面含义）。这些误差都是变异的来源，由于我们对过程的了解并不完善，所以无法解释它们。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled Some variation: the thickness of 500 boards, in mils, against the board number. The "
+"values scatter randomly about a dashed line at 1680 mils, most of them between 1640 and 1720 mils."
+msgstr ""
+"标题为 Some variation（有一些变异）的图：500 块板材的厚度（单位为密耳）对板材编号作图。各值随机散布在 1680 密耳处的一条虚线周围，大多数在 1640 与 1720 "
+"密耳之间。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Measurement and sampling variability: sensor drift, spikes, noise, recalibration shifts, errors in"
+" our sample analysis and laboratory equipment."
+msgstr "测量和取样的变异：传感器漂移、尖峰、噪声、重新校准引起的偏移、样品分析和实验室设备的误差。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled A bit more variation: the thickness of 500 boards, in mils, against the board "
+"number, with a dashed line at 1680 mils. The values drift slowly between about 1657 and 1693 mils:"
+" they lie below the line for most of the boards from 20 to 410, and are lowest near board 400."
+msgstr ""
+"标题为 A bit more variation（变异再多一些）的图：500 块板材的厚度（单位为密耳）对板材编号作图，在 1680 密耳处有一条虚线。各值在约 1657 与 1693 "
+"密耳之间缓慢漂移：从第 20 块到第 410 块的大多数板材都低于这条线，在第 400 块附近最低。"
+
+#: univariate-review/what-is-variability.rst
+msgid "Production disturbances:"
+msgstr "生产中的干扰："
+
+#: univariate-review/what-is-variability.rst
+msgid "external conditions change, such as ambient temperature, or humidity, and"
+msgstr "外部条件发生变化，例如环境温度或湿度，以及"
+
+#: univariate-review/what-is-variability.rst
+msgid "pieces of plant equipment break down, wear out and are replaced."
+msgstr "工厂设备发生故障、磨损和被更换。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"A plot titled More variation, spikes and other real phenomena: the thickness of 500 boards, in "
+"mils, against the board number, with a dashed line at 1680 mils. The line has a gap from about "
+"board 175 to board 225, a spike up to about 1730 mils near board 315, and sudden drops to between "
+"1600 and 1640 mils near boards 245, 380, 445 and 470, each followed by a slow return to the dashed"
+" line."
+msgstr ""
+"标题为 More variation, spikes and other real phenomena（更多的变异、尖峰和其他真实现象）的图：500 块板材的厚度（单位为密耳）对板材编号作图，在 "
+"1680 密耳处有一条虚线。曲线在大约第 175 块到第 225 块板材之间有一段空缺，在第 315 块附近有一个高达约 1730 密耳的尖峰，在第 245、380、445 和 470 "
+"块附近突然下降到 1600 与 1640 密耳之间，每次下降之后都缓慢回到虚线。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+":index:`Feedback control <single: feedback control>` systems introduce variability in your "
+"process, in order to reduce variability in another part of the process. Think of what a "
+":ref:`feedback control system <univariate_feedback_and_variability>` does. See page 222 or page "
+"879 of the freely available `textbook by Dr. Thomas Marlin <http://pc-textbook.mcmaster.ca>`_ for "
+"visual illustrations."
+msgstr ""
+":index:`反馈控制 <single: feedback control>`\\ 系统会给过程引入变异，以便减小过程中另一部分的变异。请想一想\\ :ref:`反馈控制系统 "
+"<univariate_feedback_and_variability>`\\ 起什么作用。可免费获取的 `Thomas Marlin 博士的教材 <http://pc-"
+"textbook.mcmaster.ca>`__ 第 222 页或第 879 页有直观的图示。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Operating staff: introduce variability into a process in feedback manner (i.e. they react to "
+"process upsets) or in a feed-forward manner, for example, to preemptively act on the process to "
+"counteract a known disturbance. By doing so they introduce variability into a process."
+msgstr "操作人员：以反馈的方式（即对过程的异常作出反应）或以前馈的方式（例如，预先对过程采取措施，以抵消已知的干扰）把变异引入过程。他们这样做时，就给过程引入了变异。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"All this variability, although a good opportunity to keep many of us employed, comes at a price as"
+" described next."
+msgstr "所有这些变异虽然让我们当中的许多人有了工作机会，但也是有代价的，下面就来说明。"
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your final product"
+msgstr "最终产品中变异的高昂代价"
+
+#: univariate-review/what-is-variability.rst
+msgid "**Assertion**"
+msgstr "**论断**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Customers expect both uniformity and low cost when they buy your product. Variability defeats both"
+" objectives."
+msgstr "客户购买您的产品时，既期望产品均匀一致，又期望成本低。变异使这两个目标都无法实现。"
+
+#: univariate-review/what-is-variability.rst
+msgid "Three broad outcomes are possible when you sell a highly variable product:"
+msgstr "销售变异很大的产品时，大致可能出现三种结果："
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The customer may be totally unable to use your product for the intended purpose. Imagine a food "
+"ingredient such as fresh milk, or a polymer with viscosity that is too high, or a motor oil with "
+"unsuitable properties that causes engine failure."
+msgstr "客户可能完全无法把您的产品用于预定的用途。设想鲜牛奶这样的食品原料、黏度过高的聚合物，或者性质不合适而导致发动机故障的机油。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your product leads to poor performance.  The user must compensate for the poor properties through "
+"additional cost: more energy will be required to work with a polymer whose melting point is higher"
+" than expected, longer reaction times will be required if the catalyst purity is not at "
+"specification."
+msgstr "您的产品导致使用效果不佳。用户必须付出额外的成本来弥补性质上的不足：加工熔点高于预期的聚合物需要更多的能量；如果催化剂的纯度不符合规格，就需要更长的反应时间。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Your brand is diminished: your products, even though acceptable will be considered with suspicion "
+"in the future."
+msgstr "您的品牌受损：您的产品即使合格，今后也会受到怀疑。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"An extreme example was the food poisoning and deaths that occurred due to the listeriosis outbreak"
+" at Maple Leaf Foods, Canada in 2008. The ready-to-eat meats were contaminated with *Listeria "
+"monocytogenes*; in foods of this kind, in which the bacterium can grow, Health Canada treats its "
+"detection as a potential health risk."
+msgstr ""
+"一个极端的例子是 2008 年加拿大 Maple Leaf Foods 公司的李斯特菌病暴发所造成的食物中毒和死亡。即食肉制品受到了单核细胞增生李斯特菌（\\ *Listeria "
+"monocytogenes*\\ ）的污染；对于这种细菌能够在其中生长的这类食品，加拿大卫生部把检出该菌视为潜在的健康风险。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Another example was the unintended acceleration reported in some Toyota car models, which led to "
+"the recall of nearly 8 million vehicles in the United States. Investigators attributed the "
+"incidents to accelerator pedals that stuck, floor mats that trapped the pedal, and drivers "
+"pressing the wrong pedal."
+msgstr "另一个例子是据报告在某些丰田汽车车型中发生的意外加速，它导致在美国召回了近 800 万辆汽车。调查人员认为，这些事件的原因是油门踏板卡滞、地垫卡住踏板，以及驾驶员踩错踏板。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"In addition to the risk of decreasing your market share (see the above 3 points), variability in "
+"your product also has these costs:"
+msgstr "除了市场份额可能下降的风险（见上面 3 点）之外，产品的变异还带来以下成本："
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Inspection costs: to mitigate the above risks you must inspect your product before you ship it to "
+"your customers. It is prohibitively expensive and inefficient to test every product (known as "
+"\"*inspecting quality into your product*\"). A production line with low variability on the other "
+"hand, requires less inspection of every product."
+msgstr ""
+"检验成本：为了降低上述风险，必须在把产品发运给客户之前进行检验。对每一件产品都进行检验，成本高得难以承受，效率也很低（这种做法称为“**靠检验得到产品质量**”）。另一方面，变异小的生产线不需要对每件产品进行那么多的检验。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"The pharmaceutical industry is well known to be inefficient in this respect, with terms such as "
+"\"100% inspection\" and even \"200% inspection\". Furthermore, some types of inspection are "
+"destructive, and therefore 100% inspection is not feasible."
+msgstr "众所周知，制药行业在这方面效率低下，有“100% 检验”甚至“200% 检验”这样的说法。此外，有些类型的检验是破坏性的，因此 100% 检验是不可行的。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Off-specification products: must be reworked, disposed of, or sold at a loss or much lower profit."
+" These costs either reduce your profit, or you pass them on to your customers in a higher price, "
+"which makes your product less competitive."
+msgstr "不合规格的产品：必须返工、处置，或者亏本出售，或以低得多的利润出售。这些成本要么减少您的利润，要么以更高的价格转嫁给客户，从而降低产品的竞争力。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Note: the above discussion assumes that you are able to quantify product quality with one or more "
+"univariate quality metrics and that these metrics are independent of each other. Quality is almost"
+" always a multivariate attribute of the product. We will :ref:`discuss the use of multivariate "
+"methods <SECTION_latent_variable_modelling>` to judge product quality later."
+msgstr ""
+"注意：上面的讨论假设您能够用一个或多个单变量质量度量来量化产品质量，并且这些度量相互独立。质量几乎总是产品的一种多变量属性。我们将在后面\\ :ref:`讨论如何使用多变量方法 "
+"<SECTION_latent_variable_modelling>`\\ 来判断产品质量。"
+
+#: univariate-review/what-is-variability.rst
+msgid "The high cost of variability in your raw materials"
+msgstr "原材料中变异的高昂代价"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Turning the above discussion around, with you on the receiving end of a highly variable raw "
+"material:"
+msgstr "把上面的讨论反过来，现在您是变异很大的原材料的接收方："
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"If you do not implement any sort of process control system, then any variability in these raw "
+"materials that you receive and process is manifest as variability in your final product. This "
+"usually shows up in proportion: higher variability in the inputs results in higher variability in "
+"the product quality."
+msgstr "如果您没有实施任何形式的过程控制系统，那么您所接收和加工的这些原材料中的任何变异，都会表现为最终产品的变异。两者通常成比例：输入的变异越大，产品质量的变异就越大。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Two block diagrams. In the upper diagram, raw materials with a wide distribution enter an open-"
+"loop process, and the quality targets that leave it have a distribution just as wide. In the lower"
+" diagram the process has a feedback control loop, from its outlet back to the process, and a "
+"feedforward control path, from the raw material stream to the top of the process. The same wide "
+"distribution of raw materials gives a narrow distribution of the quality targets, and a wide "
+"distribution is drawn under the feedback loop."
+msgstr ""
+"两个框图。在上图中，分布很宽的原材料进入一个开环过程，离开该过程的质量目标的分布也同样宽。在下图中，过程带有一个从其出口返回过程的反馈控制回路，以及一条从原材料流到过程顶部的前馈控制路径。同样宽的原材料分布得到了较窄的质量目标分布，而反馈回路下方画有一个较宽的分布。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"Even if you do take feedback or feed-forward corrective control: you have to incur additional "
+"cost, since you have to process materials that are not to specification: this will require energy "
+"and/or time, reducing your profit due to the supplier's raw material variability."
+msgstr "即使您采取了反馈或前馈的校正控制，也必须承担额外的成本，因为您不得不加工不合规格的物料：这需要能量和/或时间，于是供应商原材料的变异减少了您的利润。"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"*Note*: Feedback control around a given set point can be seen as *introducing* additional "
+"variation into a process to counteract other sources of variation (called *disturbances* in the "
+"process control lingo). This is done with the hope of reducing the output variability."
+msgstr "**注意**\\ ：围绕给定设定值进行的反馈控制，可以看作是给过程\\ **引入**\\ 额外的变异，以抵消其他变异来源（在过程控制的术语中称为\\ **干扰**\\ ）。这样做是希望减小输出的变异。"
+
+#: univariate-review/what-is-variability.rst
+msgid "Dealing with variability"
+msgstr "应对变异"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"So, how do we make progress despite this variability?  This whole book, and all of statistical "
+"data analysis, is about variability:"
+msgstr "那么，面对这种变异，我们该如何推进工作呢？本书的全部内容，以及全部的统计数据分析，讲的都是变异："
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the :ref:`data visualization section <SECTION-data-visualization>` we gave some hints how to "
+"plot graphics that **show the variability** in our process clearly"
+msgstr "在\\ :ref:`数据可视化 <SECTION-data-visualization>`\\ 部分，我们给出了一些提示，说明如何绘制能够清楚地\\ **显示**\\ 过程中\\ **变异**\\ 的图形"
+
+#: univariate-review/what-is-variability.rst
+msgid "in this chapter we learn how to **quantify variability** and then **compare variability**"
+msgstr "在本章中，我们学习如何\\ **量化变异**\\ ，然后\\ **比较变异**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"later we consider how to :ref:`construct monitoring charts <SECTION-process-monitoring>` to "
+"**track variability**"
+msgstr "后面，我们考虑如何\\ :ref:`构造控制图 <SECTION-process-monitoring>`\\ 来\\ **跟踪变异**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"in the section on :ref:`least squares modelling <SECTION-least-squares-modelling>` we learn how "
+"**variation in one variable might affect another variable**"
+msgstr "在\\ :ref:`最小二乘建模 <SECTION-least-squares-modelling>`\\ 部分，我们学习\\ **一个变量的变异可能如何影响另一个变量**"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"with :ref:`designed experiments <SECTION-design-analysis-experiments>` we intentionally "
+"**introduce variation** into our process to learn more about the process (e.g. so that we can "
+"optimize our process for improved profitability); and"
+msgstr ""
+"在\\ :ref:`设计实验 <SECTION-design-analysis-experiments>`\\ 中，我们有意地给过程\\ **引入变异**\\ "
+"，以便更多地了解过程（例如，从而可以优化过程，提高盈利能力）；以及"
+
+#: univariate-review/what-is-variability.rst
+msgid ""
+"and in the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section we learn "
+"how to deal with **multiple variables**, simultaneously extracting information from the data to "
+"understand how variability affects the process."
+msgstr ""
+"在\\ :ref:`潜变量建模 <SECTION_latent_variable_modelling>`\\ 部分，我们学习如何处理\\ **多个变量**\\ "
+"，同时从数据中提取信息，以了解变异如何影响过程。"

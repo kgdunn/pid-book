@@ -1,0 +1,2873 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A mixed-level split-plot design with a profile response"
+msgstr "Ein Split-Plot-Versuchsplan mit gemischten Stufenzahlen und einer Kurve als Zielgröße"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"This case study draws the :ref:`design-and-analysis-of-experiments <SECTION-design-analysis-"
+"experiments>` and :ref:`latent-variable-modelling <SECTION_latent_variable_modelling>` chapters "
+"together on one problem and carries it from the first design decision to the final answer. A "
+"laboratory has a working colour reagent, under review on cost and stability, and five candidate "
+"replacements. **The question is which candidate develops colour the same way as the incumbent, and"
+" at what process settings.** Answering it needs both a design that can support the model, and a "
+"model that fits a curve rather than a single number."
+msgstr ""
+"Diese Fallstudie verbindet die Kapitel über :ref:`Planung und Auswertung von Versuchen <SECTION-"
+"design-analysis-experiments>` und über :ref:`Modellierung mit latenten Variablen "
+"<SECTION_latent_variable_modelling>` an einem einzigen Problem und führt es von der ersten "
+"Entscheidung über den Versuchsplan bis zur endgültigen Antwort. Ein Labor hat ein funktionierendes"
+" Farbreagenz, das wegen seiner Kosten und seiner Stabilität auf dem Prüfstand steht, und fünf "
+"Kandidaten für einen Ersatz. **Die Frage ist, welcher Kandidat die Farbe auf dieselbe Weise "
+"entwickelt wie das bisherige Reagenz, und bei welchen Prozesseinstellungen.** Um sie zu "
+"beantworten, braucht man sowohl einen Versuchsplan, der das Modell tragen kann, als auch ein "
+"Modell, das eine Kurve anpasst und nicht nur eine einzelne Zahl."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The design is a sixty-run split-plot over a six-level categorical factor, the compound, and four "
+"continuous process factors, built with the :ref:`information matrix <DOE-optimal-designs>`, the "
+":ref:`coordinate-exchange search <DOE-exchange-algorithms>`, a :ref:`categorical factor with "
+"several levels <DOE-categorical-factors>`, and hard-to-change factors that force the run order. "
+"The response is a ten-point colour-development curve, modelled with projection to latent "
+"structures so the correlated time points are fitted jointly. From there the study checks if each "
+"continuous factor interacts with the chemical compound, describes the curves by the few shapes "
+"they differ in, inverts the model to read which candidate reaches the incumbent's curve and at "
+"what settings, and closes on what it would take to bring a seventh compound into the same model."
+msgstr ""
+"Der Versuchsplan ist ein Split-Plot-Versuchsplan mit sechzig Läufen für einen kategorialen Faktor "
+"mit sechs Stufen, die Verbindung, und vier stetige Prozessfaktoren. Er beruht auf der "
+":ref:`Informationsmatrix <DOE-optimal-designs>`, der :ref:`Suche mit Koordinatenaustausch <DOE-"
+"exchange-algorithms>`, einem :ref:`kategorialen Faktor mit mehreren Stufen <DOE-categorical-"
+"factors>` und schwer zu ändernden Faktoren, die die Reihenfolge der Läufe bestimmen. Die Zielgröße"
+" ist eine Farbentwicklungskurve mit zehn Punkten, modelliert mit der Projektion auf latente "
+"Strukturen, sodass die korrelierten Zeitpunkte gemeinsam angepasst werden. Anschließend prüft die "
+"Studie, ob jeder stetige Faktor mit der chemischen Verbindung in Wechselwirkung steht, beschreibt "
+"die Kurven durch die wenigen Formen, in denen sie sich unterscheiden, invertiert das Modell, um "
+"abzulesen, welcher Kandidat die Kurve des bisherigen Reagenzes erreicht und bei welchen "
+"Einstellungen, und zeigt zum Schluss, was nötig wäre, um eine siebte Verbindung in dasselbe Modell"
+" aufzunehmen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The worked example runs end to end with the ``process_improve`` library."
+msgstr ""
+"Das durchgerechnete Beispiel verwendet von Anfang bis Ende die Bibliothek ``process_improve``."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The problem"
+msgstr "Das Problem"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"An analytical laboratory develops a coloured metal-chelate complex using an arylazo *chromogen*, "
+"and reads the depth of colour as absorbance at the complex's maximum-absorbance wavelength. The "
+"colour is not read once: it is followed as it develops, logging absorbance at ten equally spaced "
+"time points from mixing to plateau, so each run yields a ten-point **colour-development curve**. "
+"Two reagents can reach the same absorbance at the plateau yet differ in whether the colour keeps "
+"drifting at long times, so the whole curve, not its endpoint, is the response."
+msgstr ""
+"Ein Analyselabor erzeugt mit einem Arylazo-*Chromogen* einen farbigen Metallchelatkomplex und "
+"misst die Farbtiefe als Absorbanz bei der Wellenlänge, bei der die Absorbanz des Komplexes am "
+"größten ist. Die Farbe wird nicht nur einmal gemessen: Ihre Entwicklung wird verfolgt, indem die "
+"Absorbanz vom Mischen bis zum Plateau an zehn gleichmäßig verteilten Zeitpunkten aufgezeichnet "
+"wird. Jeder Lauf liefert also eine **Farbentwicklungskurve** mit zehn Punkten. Zwei Reagenzien "
+"können am Plateau dieselbe Absorbanz erreichen und sich trotzdem darin unterscheiden, ob die Farbe"
+" bei langen Zeiten weiter driftet. Deshalb ist die ganze Kurve die Zielgröße und nicht ihr "
+"Endpunkt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The incumbent chromogen works but is under review on cost and shelf-stability grounds. Five "
+"cheaper candidate analogs are screened against it. The categorical factor is therefore the "
+"compound identity, at six levels, a reference plus five analogs of one scaffold: three carry a "
+"single substituent (B, D and E), and two replace the pyridine ring with another heteroaryl ring (C"
+" and F):"
+msgstr ""
+"Das bisherige Chromogen funktioniert, steht aber wegen seiner Kosten und seiner Lagerstabilität "
+"auf dem Prüfstand. Fünf billigere Analoga werden mit ihm verglichen. Der kategoriale Faktor ist "
+"deshalb die Identität der Verbindung mit sechs Stufen: eine Referenz und fünf Analoga mit "
+"demselben Grundgerüst. Drei davon tragen einen einzelnen Substituenten (B, D und E), und bei "
+"zweien ist der Pyridinring durch einen anderen Heteroarylring ersetzt (C und F):"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The six chromogens (categorical factor ``compound``)"
+msgstr "Die sechs Chromogene (kategorialer Faktor ``compound``)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Level"
+msgstr "Stufe"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Chromogen"
+msgstr "Chromogen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)benzene-1,3-diol (reference / incumbent)"
+msgstr "4-(2-Pyridylazo)benzol-1\\,3-diol (Referenz / bisheriges Reagenz)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)-6-methylbenzene-1,3-diol"
+msgstr "4-(2-Pyridylazo)-6-methylbenzol-1\\,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-thiazolylazo)benzene-1,3-diol"
+msgstr "4-(2-Thiazolylazo)benzol-1\\,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)-6-chlorobenzene-1,3-diol"
+msgstr "4-(2-Pyridylazo)-6-chlorbenzol-1\\,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(5-methyl-2-pyridylazo)benzene-1,3-diol"
+msgstr "4-(5-Methyl-2-pyridylazo)benzol-1\\,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-quinolylazo)benzene-1,3-diol"
+msgstr "4-(2-Chinolylazo)benzol-1\\,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four continuous process factors act alongside the compound. Two of them, the co-solvent fraction "
+"and the temperature, are slow to reset between runs (the co-solvent needs re-equilibration, the "
+"bath needs to settle), so a fully randomized order is impractical and the design is run as a "
+"split-plot: the two hard-to-change factors are held over a block of runs (a whole plot) while the "
+"easy-to-change factors are reset within it. Switching between compounds is quick, just a different"
+" reagent, so the compound is an easy-to-change factor and is reset freely within each whole plot "
+"rather than held across it."
+msgstr ""
+"Neben der Verbindung wirken vier stetige Prozessfaktoren. Zwei davon, der Cosolvens-Anteil und die"
+" Temperatur, lassen sich zwischen den Läufen nur langsam umstellen (das Cosolvens muss sich neu "
+"ins Gleichgewicht einstellen, das Bad muss sich stabilisieren). Eine vollständig randomisierte "
+"Reihenfolge ist deshalb unpraktisch, und der Versuch wird als Split-Plot-Versuch durchgeführt: Die"
+" beiden schwer zu ändernden Faktoren werden über einen Block von Läufen (eine Hauptparzelle, "
+"englisch *whole plot*) festgehalten, während die leicht zu ändernden Faktoren innerhalb des Blocks"
+" neu eingestellt werden. Der Wechsel zwischen den Verbindungen geht schnell, man nimmt nur ein "
+"anderes Reagenz. Die Verbindung ist deshalb ein leicht zu ändernder Faktor und wird innerhalb "
+"jeder Hauptparzelle frei gewechselt und nicht über sie hinweg festgehalten."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The four continuous factors"
+msgstr "Die vier stetigen Faktoren"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Factor"
+msgstr "Faktor"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Low"
+msgstr "Niedrig"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "High"
+msgstr "Hoch"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Change cost"
+msgstr "Aufwand der Änderung"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Concentration"
+msgstr "Konzentration"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "2 µmol/L"
+msgstr "2 µmol/L"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "8 µmol/L"
+msgstr "8 µmol/L"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "easy"
+msgstr "leicht"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent fraction"
+msgstr "Cosolvens-Anteil"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5% v/v"
+msgstr "5 % v/v"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "25% v/v"
+msgstr "25 % v/v"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "hard"
+msgstr "schwer"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4.0"
+msgstr "4,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "7.0"
+msgstr "7,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The study has five questions. The first three ask whether a process factor acts *differently* "
+"depending on which compound is used, that is, whether there is a compound-by-factor interaction on"
+" colour intensity, for the co-solvent, the pH, and the temperature in turn. The fourth asks which "
+"chemical compound's colour-development *shape* stays closest to the reference. The fifth asks "
+"which changes to the process settings bring each compound's curve closest to the reference curve."
+msgstr ""
+"Die Studie hat fünf Fragen. Die ersten drei fragen, ob ein Prozessfaktor *unterschiedlich* wirkt, "
+"je nachdem, welche Verbindung verwendet wird, ob es also bei der Farbintensität eine "
+"Wechselwirkung zwischen Verbindung und Faktor gibt, und zwar nacheinander für das Cosolvens, den "
+"pH-Wert und die Temperatur. Die vierte fragt, bei welcher chemischen Verbindung die *Form* der "
+"Farbentwicklung der Referenz am nächsten bleibt. Die fünfte fragt, welche Änderungen der "
+"Prozesseinstellungen die Kurve jeder Verbindung der Referenzkurve am nächsten bringen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Building the design"
+msgstr "Den Versuchsplan erstellen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A categorical factor enters the model through indicator columns, as set out in the "
+":ref:`categorical-factor section <DOE-categorical-factors>`, and a squared term on such a factor "
+"is meaningless (an indicator equals its own square). The library builds the right model "
+"automatically when the factor is declared categorical: the continuous factors get their quadratic "
+"terms, the compound enters as a main effect plus its interactions, and no square is attempted on "
+"the compound. The whole design is one call to ``generate_design`` with "
+"``design_type=\"i_optimal\"``, a run ``budget``, the ``hard_to_change`` factors and "
+"``model_type=\"quadratic\"``."
+msgstr ""
+"Ein kategorialer Faktor geht über Indikatorspalten in das Modell ein, wie im :ref:`Abschnitt über "
+"kategoriale Faktoren <DOE-categorical-factors>` beschrieben, und ein quadratischer Term für einen "
+"solchen Faktor ist bedeutungslos (ein Indikator ist gleich seinem eigenen Quadrat). Die Bibliothek"
+" erstellt automatisch das richtige Modell, wenn der Faktor als kategorial deklariert ist: Die "
+"stetigen Faktoren erhalten ihre quadratischen Terme, die Verbindung geht als Haupteffekt mit ihren"
+" Wechselwirkungen ein, und für die Verbindung wird kein Quadrat gebildet. Der ganze Versuchsplan "
+"entsteht mit einem einzigen Aufruf von ``generate_design`` mit ``design_type=\"i_optimal\"``, "
+"einer Anzahl von Läufen als ``budget``, den Faktoren ``hard_to_change`` und "
+"``model_type=\"quadratic\"``."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The worked example uses ``process_improve`` (``pip install process-improve``). Its coordinate "
+"exchange builds the split-plot design directly: it sets the hard-to-change factors once per whole "
+"plot, and chooses the runs for a model in which the runs of one whole plot share an error, with "
+"half the variance of the run-to-run error."
+msgstr ""
+"Das durchgerechnete Beispiel verwendet ``process_improve`` (``pip install process-improve``). Der "
+"Koordinatenaustausch der Bibliothek erstellt den Split-Plot-Versuchsplan direkt: Er stellt die "
+"schwer zu ändernden Faktoren einmal je Hauptparzelle ein und wählt die Läufe für ein Modell, in "
+"dem die Läufe einer Hauptparzelle einen gemeinsamen Fehler haben, dessen Varianz halb so groß ist "
+"wie die des Fehlers von Lauf zu Lauf."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The sixty runs spread evenly across the six compounds, ten per compound, and the continuous "
+"factors fill the coded range. The design has 20 whole plots of three consecutive runs each (its "
+"``WholePlot`` column), and the hard-to-change factors hold their level within a whole plot, the "
+"grouping a split-plot is meant to produce. Two consecutive whole plots can share the level of a "
+"hard-to-change factor, which is why these factors change 16 and 14 times and not 19 times; the "
+"factor is still reset between such whole plots, so that each whole plot has its own whole-plot "
+"error."
+msgstr ""
+"Die sechzig Läufe verteilen sich gleichmäßig auf die sechs Verbindungen, zehn je Verbindung, und "
+"die stetigen Faktoren füllen den kodierten Bereich aus. Der Versuchsplan hat 20 Hauptparzellen mit"
+" je drei aufeinanderfolgenden Läufen (Spalte ``WholePlot``), und die schwer zu ändernden Faktoren "
+"behalten ihre Stufe innerhalb einer Hauptparzelle; genau diese Gruppierung soll ein Split-Plot-"
+"Versuchsplan erzeugen. Zwei aufeinanderfolgende Hauptparzellen können dieselbe Stufe eines schwer "
+"zu ändernden Faktors haben. Deshalb ändern sich diese Faktoren 16-mal und 14-mal und nicht 19-mal;"
+" der Faktor wird zwischen solchen Hauptparzellen trotzdem neu eingestellt, damit jede "
+"Hauptparzelle ihren eigenen Fehler hat."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two step plots of coded level against run order for the sixty runs. Top: the co-solvent and the "
+"temperature each hold a level for several runs at a time. Bottom: the concentration and the pH "
+"change at most runs."
+msgstr ""
+"Zwei Stufendiagramme der kodierten Stufe gegen die Reihenfolge der sechzig Läufe. Oben: Cosolvens "
+"und Temperatur behalten ihre Stufe jeweils über mehrere Läufe. Unten: Konzentration und pH-Wert "
+"ändern sich bei den meisten Läufen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The split-plot run order. The two hard-to-change factors (top) hold their level over blocks of "
+"runs, changing 16 and 14 times across the sixty runs; the two easy-to-change factors (bottom) are "
+"reset at most runs, changing 44 and 42 times. The thin vertical lines separate the 20 whole plots."
+msgstr ""
+"Die Reihenfolge der Läufe im Split-Plot-Versuchsplan. Die beiden schwer zu ändernden Faktoren "
+"(oben) behalten ihre Stufe über Blöcke von Läufen und ändern sich über die sechzig Läufe 16-mal "
+"und 14-mal; die beiden leicht zu ändernden Faktoren (unten) werden bei den meisten Läufen neu "
+"eingestellt und ändern sich 44-mal und 42-mal. Die dünnen senkrechten Linien trennen die 20 "
+"Hauptparzellen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Judging the design before running it"
+msgstr "Den Versuchsplan vor der Durchführung beurteilen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Before a single experiment is even run, the design can be scored on how well it will support the "
+"model, using ``evaluate_design`` on the same quadratic model. The prediction variance at a point "
+"in the factor region is the variance of the model's predicted response there, in units of the "
+"error variance :math:`\\sigma^2`. The scores below treat the sixty runs as independent: "
+"``evaluate_design`` is called without the whole-plot error that the construction of the design "
+"assumed."
+msgstr ""
+"Noch bevor ein einziger Versuch durchgeführt wird, lässt sich mit ``evaluate_design`` und "
+"demselben quadratischen Modell bewerten, wie gut der Versuchsplan das Modell tragen wird. Die "
+"Vorhersagevarianz an einem Punkt des Faktorbereichs ist die Varianz der dort vom Modell "
+"vorhergesagten Zielgröße, in Einheiten der Fehlervarianz :math:`\\sigma^2`. Die folgenden "
+"Bewertungen behandeln die sechzig Läufe als unabhängig: ``evaluate_design`` wird ohne den "
+"Hauptparzellenfehler aufgerufen, der bei der Konstruktion des Versuchsplans angenommen wurde."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The **average prediction variance** averages it over the whole factor region; lower is better. The"
+" I-optimal criterion minimizes this average, here in the version that includes the whole-plot "
+"error."
+msgstr ""
+"Die **mittlere Vorhersagevarianz** ist ihr Mittelwert über den gesamten Faktorbereich; niedriger "
+"ist besser. Das I-optimale Kriterium minimiert diesen Mittelwert, hier in der Variante, die den "
+"Hauptparzellenfehler einschließt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space (FDS) curve <DOE-fds-plot>` shows how the prediction variance "
+"is distributed, from the best-predicted point to the worst, on the same scale."
+msgstr ""
+"Die :ref:`Kurve des Anteils am Versuchsraum (FDS-Kurve) <DOE-fds-plot>` zeigt, wie die "
+"Vorhersagevarianz verteilt ist, vom am besten bis zum am schlechtesten vorhergesagten Punkt, auf "
+"derselben Skala."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The :ref:`D-efficiency <DOE-judging-and-comparing-designs>` summarises the information determinant"
+" :math:`|\\mathbf{X}^T\\mathbf{X}|`, and the G-efficiency the single worst-predicted point; higher"
+" is better for both."
+msgstr ""
+"Die :ref:`D-Effizienz <DOE-judging-and-comparing-designs>` fasst die Informationsdeterminante "
+":math:`|\\mathbf{X}^T\\mathbf{X}|` zusammen, die G-Effizienz den einen Punkt mit der schlechtesten"
+" Vorhersage; bei beiden ist höher besser."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The two efficiencies are normalized per run and differently from each other, so they are read down"
+" a column rather than across the row: D-efficiency scales as "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N`, and G-efficiency as :math:`100\\,p/(N "
+"v_\\text{max})`, with :math:`p` model terms, :math:`N` runs and :math:`v_\\text{max}` the largest "
+"prediction variance. The six-level compound is in :ref:`orthogonal coding <DOE-orthogonal-"
+"coding>`, so that a design running every compound equally often would score 100; the code says so "
+"with ``categorical_coding=\"orthogonal\"``, so the scores do not depend on the library's default."
+msgstr ""
+"Die beiden Effizienzen sind je Lauf normiert, und zwar unterschiedlich. Man vergleicht sie deshalb"
+" innerhalb einer Spalte und nicht innerhalb einer Zeile: Die D-Effizienz skaliert wie "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` und die G-Effizienz wie :math:`100\\,p/(N "
+"v_\\text{max})`, mit :math:`p` Modelltermen, :math:`N` Läufen und der größten Vorhersagevarianz "
+":math:`v_\\text{max}`. Die Verbindung mit sechs Stufen ist :ref:`orthogonal kodiert <DOE-"
+"orthogonal-coding>`, sodass ein Versuchsplan, der jede Verbindung gleich oft verwendet, den Wert "
+"100 erreichen würde; im Code steht dafür ``categorical_coding=\"orthogonal\"``, damit die "
+"Bewertungen nicht von der Voreinstellung der Bibliothek abhängen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Scoring the :ref:`I-optimal and D-optimal designs <DOE-optimal-designs>` at 48 and 60 runs lays "
+"out the trade-off. The I-optimal criterion minimizes the average prediction variance, and the "
+"D-optimal criterion maximizes the joint precision of all coefficients in the model, so each design"
+" leads on its own criterion: at both run counts the D-optimal design has the higher D-efficiency, "
+"and the I-optimal design has the lower average prediction variance."
+msgstr ""
+"Die Bewertung der :ref:`I-optimalen und D-optimalen Versuchspläne <DOE-optimal-designs>` mit 48 "
+"und 60 Läufen zeigt den Kompromiss. Das I-optimale Kriterium minimiert die mittlere "
+"Vorhersagevarianz, das D-optimale maximiert die gemeinsame Präzision aller Koeffizienten des "
+"Modells. Jeder Versuchsplan ist deshalb bei seinem eigenen Kriterium am besten: Bei beiden "
+"Anzahlen von Läufen hat der D-optimale Versuchsplan die höhere D-Effizienz und der I-optimale die "
+"niedrigere mittlere Vorhersagevarianz."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design quality by criterion and run count (quadratic model)"
+msgstr "Qualität der Versuchspläne nach Kriterium und Anzahl der Läufe (quadratisches Modell)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design"
+msgstr "Versuchsplan"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` D-eff"
+msgstr ":math:`\\uparrow` D-Eff."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` Average prediction variance"
+msgstr ":math:`\\downarrow` Mittlere Vorhersagevarianz"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` G-eff"
+msgstr ":math:`\\uparrow` G-Eff."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` FDS median"
+msgstr ":math:`\\downarrow` FDS-Median"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` FDS max"
+msgstr ":math:`\\downarrow` FDS-Maximum"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "I-optimal, n = 60"
+msgstr "I-optimal, n = 60"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "58.9"
+msgstr "58,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.410"
+msgstr "0,410"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "40.5"
+msgstr "40,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.39"
+msgstr "0,39"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.65"
+msgstr "1,65"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "I-optimal, n = 48"
+msgstr "I-optimal, n = 48"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "54.5"
+msgstr "54,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.600"
+msgstr "0,600"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "26.9"
+msgstr "26,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.55"
+msgstr "0,55"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "3.10"
+msgstr "3,10"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "D-optimal, n = 60"
+msgstr "D-optimal, n = 60"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "68.3"
+msgstr "68,3"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.625"
+msgstr "0,625"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "62.2"
+msgstr "62,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.62"
+msgstr "0,62"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.07"
+msgstr "1,07"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "D-optimal, n = 48"
+msgstr "D-optimal, n = 48"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "63.9"
+msgstr "63,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.49"
+msgstr "1,49"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "30.5"
+msgstr "30,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.47"
+msgstr "1,47"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "2.74"
+msgstr "2,74"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four curves of the prediction variance against the fraction of the design space: an I-optimal and "
+"a D-optimal design, each with 60 and with 48 runs. Each curve rises slowly and then steeply near a"
+" fraction of 1.0. Over most of the range the I-optimal design with 60 runs is the lowest and the "
+"D-optimal design with 48 runs the highest."
+msgstr ""
+"Vier Kurven der Vorhersagevarianz gegen den Anteil am Versuchsraum: je ein I-optimaler und ein "
+"D-optimaler Versuchsplan mit 60 und mit 48 Läufen. Jede Kurve steigt erst langsam und nahe einem "
+"Anteil von 1,0 steil an. Über den größten Teil des Bereichs liegt der I-optimale Versuchsplan mit "
+"60 Läufen am niedrigsten und der D-optimale mit 48 Läufen am höchsten."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Fraction-of-design-space curves. Each curve reads as the fraction of the region (horizontal) whose"
+" prediction variance, in units of :math:`\\sigma^2`, is at or below a given level (vertical). The "
+"I-optimal design at 60 runs is lowest over most of the region; near the worst-case (right) end the"
+" D-optimal design at 60 runs edges below it, matching its higher G-efficiency. The D-optimal "
+"design at 48 runs is highest over almost all of the region. Only at the worst-predicted points "
+"near the region's edge does the I-optimal design at 48 runs rise steeply past it."
+msgstr ""
+"Kurven des Anteils am Versuchsraum. Jede Kurve gibt an, welcher Anteil des Bereichs (waagerecht) "
+"eine Vorhersagevarianz, in Einheiten von :math:`\\sigma^2`, auf oder unter einem bestimmten Wert "
+"hat (senkrecht). Der I-optimale Versuchsplan mit 60 Läufen liegt über den größten Teil des "
+"Bereichs am niedrigsten; nahe dem ungünstigsten Fall (rechtes Ende) liegt der D-optimale mit 60 "
+"Läufen knapp darunter, passend zu seiner höheren G-Effizienz. Der D-optimale Versuchsplan mit 48 "
+"Läufen liegt über fast den ganzen Bereich am höchsten. Nur an den am schlechtesten vorhergesagten "
+"Punkten nahe dem Rand des Bereichs steigt der I-optimale Versuchsplan mit 48 Läufen steil über ihn"
+" hinaus."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The purpose here is to predict and compare colour across the whole factor region, not to estimate "
+"a single coefficient as precisely as possible, so the I-optimal criterion matches the goal, and "
+"the sixty-run design is carried forward. The forty-eight-run designs cost twelve fewer runs, and "
+"have a higher average and worst-case prediction variance under both criteria."
+msgstr ""
+"Hier geht es darum, die Farbe über den gesamten Faktorbereich vorherzusagen und zu vergleichen, "
+"und nicht darum, einen einzelnen Koeffizienten so präzise wie möglich zu schätzen. Das I-optimale "
+"Kriterium passt deshalb zum Ziel, und der Versuchsplan mit sechzig Läufen wird weiterverwendet. "
+"Die Versuchspläne mit achtundvierzig Läufen kosten zwölf Läufe weniger und haben nach beiden "
+"Kriterien eine höhere Vorhersagevarianz im Mittel und im ungünstigsten Fall."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The two run counts also differ in the errors they can estimate. Under the quadratic model the "
+"sixty-run design leaves 20 residual degrees of freedom: 14 between its 20 whole plots, and 6 "
+"within them, which estimate the run-to-run error. The forty-eight-run designs leave 8, all between"
+" their 16 whole plots, so they give no estimate of the run-to-run error."
+msgstr ""
+"Die beiden Anzahlen von Läufen unterscheiden sich auch darin, welche Fehler sich schätzen lassen. "
+"Beim quadratischen Modell lässt der Versuchsplan mit sechzig Läufen 20 Freiheitsgrade der Residuen"
+" übrig: 14 zwischen seinen 20 Hauptparzellen und 6 innerhalb von ihnen, aus denen der Fehler von "
+"Lauf zu Lauf geschätzt wird. Die Versuchspläne mit achtundvierzig Läufen lassen 8 übrig, alle "
+"zwischen ihren 16 Hauptparzellen; sie liefern also keine Schätzung des Fehlers von Lauf zu Lauf."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The colour-development response"
+msgstr "Die Farbentwicklung als Zielgröße"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each run produces a ten-point curve. For this worked example the curves are generated from a known"
+" ground truth: the colour amplitude is a compound-specific linear function of the coded factors, "
+"and the curve shape is a common rise-to-plateau plus a compound-specific late drift. Compound A, "
+"the reference, has no late drift; the analogs drift by varying amounts."
+msgstr ""
+"Jeder Lauf liefert eine Kurve mit zehn Punkten. Für dieses durchgerechnete Beispiel werden die "
+"Kurven aus einem bekannten wahren Modell erzeugt: Die Amplitude der Farbe ist eine für jede "
+"Verbindung eigene lineare Funktion der kodierten Faktoren, und die Form der Kurve besteht aus "
+"einem gemeinsamen Anstieg bis zum Plateau und einer für jede Verbindung eigenen späten Drift. "
+"Verbindung A, die Referenz, hat keine späte Drift; die Analoga driften unterschiedlich stark."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The reading at ``t0`` is taken at mixing, before any colour forms, so it holds only measurement "
+"noise. The models below use the nine developed readings, ``t1`` to ``t9``."
+msgstr ""
+"Der Messwert bei ``t0`` wird beim Mischen genommen, bevor sich Farbe bildet, und enthält deshalb "
+"nur Messrauschen. Die folgenden Modelle verwenden die neun Messwerte mit entwickelter Farbe, "
+"``t1`` bis ``t9``."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The mean curves share the early rise and separate at long times. Compounds A and B plateau "
+"together and stay flat, while C, D and E keep climbing and F settles slightly lower. That late-"
+"time spread is the shape difference the fourth question is about, and it is invisible in the "
+"endpoint alone."
+msgstr ""
+"Die mittleren Kurven haben denselben frühen Anstieg und trennen sich bei langen Zeiten. Die "
+"Verbindungen A und B erreichen gemeinsam ein Plateau und bleiben flach, während C, D und E weiter "
+"steigen und F etwas niedriger endet. Diese Streuung bei späten Zeiten ist der Formunterschied, um "
+"den es in der vierten Frage geht, und am Endpunkt allein ist er nicht zu erkennen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Six curves of mean absorbance against time point, from 0 to 9, one curve per chromogen, A to F. "
+"The curves rise together to about 0.9 at time point 4 and then separate: at time point 9 they lie "
+"between about 0.9, for F, and about 1.3, for E."
+msgstr ""
+"Sechs Kurven der mittleren Absorbanz gegen den Zeitpunkt, von 0 bis 9, eine Kurve je Chromogen, A "
+"bis F. Die Kurven steigen gemeinsam bis etwa 0,9 bei Zeitpunkt 4 und trennen sich dann: Bei "
+"Zeitpunkt 9 liegen sie zwischen etwa 0,9 für F und etwa 1,3 für E."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Mean colour-development curve for each chromogen (A to C solid, D to F dashed). The curves rise "
+"together to about the fourth time point, then diverge: the reference A and the analog B level off "
+"close together, while C, D and E keep developing colour and F drifts down."
+msgstr ""
+"Mittlere Farbentwicklungskurve für jedes Chromogen (A bis C durchgezogen, D bis F gestrichelt). "
+"Die Kurven steigen bis etwa zum vierten Zeitpunkt gemeinsam und laufen dann auseinander: Die "
+"Referenz A und das Analogon B flachen nahe beieinander ab, während C, D und E weiter Farbe "
+"entwickeln und F nach unten driftet."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Modelling the profile with PLS"
+msgstr "Die Kurve mit PLS modellieren"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A ten-point curve has ten correlated responses, so a separate regression per time point would "
+"ignore that the points move together. A projection-to-latent-structures (PLS) model regresses all "
+"ten at once against the factors, using a few latent components that capture the shared movement."
+msgstr ""
+"Eine Kurve mit zehn Punkten hat zehn korrelierte Zielgrößen; eine eigene Regression für jeden "
+"Zeitpunkt würde also nicht berücksichtigen, dass sich die Punkte gemeinsam bewegen. Ein Modell mit"
+" Projektion auf latente Strukturen (PLS) passt alle zehn gleichzeitig an die Faktoren an und "
+"verwendet wenige latente Komponenten, die die gemeinsame Bewegung erfassen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The factor block ``X`` has to be fully numeric, so the six-level compound is expanded into "
+"indicator columns, one per level: each run takes a single 1 in the column for its compound and 0 "
+"in the others."
+msgstr ""
+"Der Faktorblock ``X`` muss vollständig numerisch sein. Die Verbindung mit sechs Stufen wird "
+"deshalb in Indikatorspalten aufgeteilt, eine je Stufe: Jeder Lauf erhält eine einzige 1 in der "
+"Spalte seiner Verbindung und 0 in den anderen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Indicator coding of the six compound levels"
+msgstr "Indikatorkodierung der sechs Stufen der Verbindung"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Compound"
+msgstr "Verbindung"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"All six indicators cannot enter the model alongside the intercept: they sum to one in every row, "
+"so one is redundant and :math:`\\mathbf{X}^T\\mathbf{X}` is singular (the :ref:`categorical-factor"
+" section <DOE-categorical-factors>` sets this out). The redundancy is removed in one of two common"
+" ways, and the choice fixes what each compound coefficient means:"
+msgstr ""
+"Es können nicht alle sechs Indikatoren zusammen mit dem Achsenabschnitt in das Modell eingehen: "
+"Ihre Summe ist in jeder Zeile eins, einer ist also überflüssig, und "
+":math:`\\mathbf{X}^T\\mathbf{X}` ist singulär (der :ref:`Abschnitt über kategoriale Faktoren <DOE-"
+"categorical-factors>` erklärt das). Diese Redundanz beseitigt man auf eine von zwei üblichen "
+"Arten, und die Wahl legt fest, was jeder Koeffizient einer Verbindung bedeutet:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"*Reference (treatment) coding* drops one level. Taking A as the reference leaves the five columns "
+"B to F; a run of compound A is all zeros (that is, carried by the intercept) across all columns "
+"for B, C, D, E and F. Each coefficient is then that compound's **difference from A**: the change "
+"in colour from switching the chemical to that compound while every continuous factor, the "
+"concentration included, is held at the same value."
+msgstr ""
+"Die *Referenzkodierung* (englisch *treatment coding*) lässt eine Stufe weg. Mit A als Referenz "
+"bleiben die fünf Spalten B bis F; ein Lauf mit Verbindung A hat in allen Spalten für B, C, D, E "
+"und F nur Nullen (er wird also durch den Achsenabschnitt dargestellt). Jeder Koeffizient ist dann "
+"die **Differenz dieser Verbindung zu A**: die Änderung der Farbe, wenn man zu dieser Verbindung "
+"wechselt und alle stetigen Faktoren, einschließlich der Konzentration, auf demselben Wert hält."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"*Sum (effects) coding* keeps a contrast for all levels except one (so five of the six compounds "
+"here), with the compound effects constrained to sum to zero across the six levels, so the omitted "
+"compound is the negative sum of the other five. Each compound's coefficient is then its effect "
+"expressed as a difference from a hypothetical average compound (the mean of all six), and a "
+"continuous factor's main effect is its average slope across the six compounds."
+msgstr ""
+"Die *Summenkodierung* (Effektkodierung) behält einen Kontrast für alle Stufen außer einer (hier "
+"also für fünf der sechs Verbindungen), wobei die Summe der Effekte der Verbindungen über die sechs"
+" Stufen null sein muss; die weggelassene Verbindung ist also die negative Summe der anderen fünf. "
+"Der Koeffizient jeder Verbindung ist dann ihr Effekt, ausgedrückt als Abweichung von einer "
+"gedachten durchschnittlichen Verbindung (dem Mittelwert aller sechs), und der Haupteffekt eines "
+"stetigen Faktors ist seine mittlere Steigung über die sechs Verbindungen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Either way five numbers describe the compound. In a full-rank least-squares fit the two codings "
+"give the same predictions, the same :math:`R^2`, and the same interaction tests; only the "
+"coefficients, and their standard errors, change with the choice. A PLS model with fewer components"
+" than columns does depend on the coding, as a :ref:`later section <profile-categorical-coding>` "
+"shows. The main-effects PLS just below uses reference coding (where we drop A); in the interaction"
+" analysis later we will use and show the sum coding."
+msgstr ""
+"In beiden Fällen beschreiben fünf Zahlen die Verbindung. Bei einer Kleinste-Quadrate-Anpassung mit"
+" vollem Rang liefern die beiden Kodierungen dieselben Vorhersagen, dasselbe :math:`R^2` und "
+"dieselben Tests der Wechselwirkungen; nur die Koeffizienten und ihre Standardfehler ändern sich "
+"mit der Wahl. Ein PLS-Modell mit weniger Komponenten als Spalten hängt dagegen von der Kodierung "
+"ab, wie ein :ref:`späterer Abschnitt <profile-categorical-coding>` zeigt. Die PLS mit "
+"Haupteffekten gleich im Anschluss verwendet die Referenzkodierung (wobei A weggelassen wird); bei "
+"der späteren Analyse der Wechselwirkungen verwenden und zeigen wir die Summenkodierung."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The four continuous factors keep their coded :math:`-1` to :math:`+1` values, and the compound "
+"contributes via the five indicators B to F. This is called a main-effects model: each compound "
+"shifts the colour by a fixed amount through its indicator, and the continuous factors act the same"
+" way for every compound. ``PLS(scale=True)`` centres and scales both blocks to unit variance, so "
+"that each reading has the same weight, and returns its predictions on the original absorbance "
+"scale. Two components are enough for a first look at the scores and the "
+":math:`\\mathbf{W}^*`/:math:`\\mathbf{C}` loadings:"
+msgstr ""
+"Die vier stetigen Faktoren behalten ihre kodierten Werte von :math:`-1` bis :math:`+1`, und die "
+"Verbindung geht über die fünf Indikatoren B bis F ein. Das nennt man ein Haupteffektmodell: Jede "
+"Verbindung verschiebt die Farbe über ihren Indikator um einen festen Betrag, und die stetigen "
+"Faktoren wirken bei jeder Verbindung gleich. ``PLS(scale=True)`` zentriert beide Blöcke und "
+"skaliert sie auf Einheitsvarianz, sodass jeder Messwert dasselbe Gewicht hat, und gibt die "
+"Vorhersagen auf der ursprünglichen Absorbanzskala zurück. Zwei Komponenten genügen für einen "
+"ersten Blick auf die Scores und die Ladungen :math:`\\mathbf{W}^*`/:math:`\\mathbf{C}`:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The model reports its own goodness of fit through ``pls.r2_cumulative_``, the cumulative "
+":math:`R^2_Y` as each component is added: 0.86 after the first component and 0.88 after the "
+"second, so one component already captures most of the response variation: the nine readings move "
+"together along a single main direction."
+msgstr ""
+"Die Güte seiner Anpassung gibt das Modell selbst mit ``pls.r2_cumulative_`` an, dem kumulierten "
+":math:`R^2_Y` nach jeder hinzugefügten Komponente: 0,86 nach der ersten Komponente und 0,88 nach "
+"der zweiten. Schon eine Komponente erfasst also den größten Teil der Variation der Zielgröße: Die "
+"neun Messwerte bewegen sich gemeinsam entlang einer einzigen Hauptrichtung."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The score plot places each run in the latent space. The runs spread along the first component, "
+"because the optimal design was chosen to fill the factor region, and the compounds separate along "
+"the second, which the loadings explain. The relationship between the factors and the response is "
+"read instead from the loadings plot, which places the factor weights :math:`\\mathbf{W}^*` and the"
+" response-point weights :math:`\\mathbf{C}` on the same axes. The first component is an amplitude "
+"direction: the concentration sits with the time points from ``t1`` onward at high values in the "
+"first component, because raising the concentration lifts the whole curve. The second component is "
+"a late-development direction: the compound indicators spread along it, with C, D and E (which keep"
+" developing colour) opposite F and B, and the late time point ``t9`` falls on the same side as the"
+" compounds that drift upward. A factor and a response point lying in the same direction means that"
+" factor raises the colour at those times."
+msgstr ""
+"Das Score-Diagramm zeigt die Lage jedes Laufs im latenten Raum. Die Läufe verteilen sich entlang "
+"der ersten Komponente, weil der optimale Versuchsplan so gewählt wurde, dass er den Faktorbereich "
+"ausfüllt, und die Verbindungen trennen sich entlang der zweiten, was die Ladungen erklären. Die "
+"Beziehung zwischen den Faktoren und der Zielgröße liest man dagegen aus dem Ladungsdiagramm ab, "
+"das die Gewichte der Faktoren :math:`\\mathbf{W}^*` und die Gewichte der Punkte der Zielgröße "
+":math:`\\mathbf{C}` auf denselben Achsen zeigt. Die erste Komponente ist eine Amplitudenrichtung: "
+"Die Konzentration liegt zusammen mit den Zeitpunkten ab ``t1`` bei hohen Werten der ersten "
+"Komponente, weil eine höhere Konzentration die ganze Kurve anhebt. Die zweite Komponente ist eine "
+"Richtung der späten Entwicklung: Die Indikatoren der Verbindungen verteilen sich entlang dieser "
+"Komponente, mit C, D und E (die weiter Farbe entwickeln) gegenüber von F und B, und der späte "
+"Zeitpunkt ``t9`` liegt auf derselben Seite wie die Verbindungen, die nach oben driften. Liegen ein"
+" Faktor und ein Punkt der Zielgröße in derselben Richtung, so bedeutet das, dass dieser Faktor die"
+" Farbe zu diesen Zeiten verstärkt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Since reference (treatment) coding is used here, compound A is the baseline: a run of A is all "
+"zeros across the columns for B to F, absorbed into the intercept, so A has no indicator column and"
+" no marker in the loadings plot. Because the model mean-centres each indicator column, a plotted "
+"compound weight, B to F, reflects how that compound's runs differ from the average of all sixty "
+"runs along the component, not its difference from A; only the regression coefficients are "
+"differences from A. Compound A still appears in the score plot, since every run has a score; only "
+"its compound *weight* is absent."
+msgstr ""
+"Weil hier die Referenzkodierung verwendet wird, ist Verbindung A der Bezugspunkt: Ein Lauf mit A "
+"hat in den Spalten für B bis F nur Nullen und geht im Achsenabschnitt auf. A hat deshalb keine "
+"Indikatorspalte und keine Markierung im Ladungsdiagramm. Da das Modell jede Indikatorspalte am "
+"Mittelwert zentriert, zeigt das dargestellte Gewicht einer Verbindung, B bis F, wie sich die Läufe"
+" dieser Verbindung entlang der Komponente vom Mittelwert aller sechzig Läufe unterscheiden, und "
+"nicht ihre Differenz zu A; nur die Regressionskoeffizienten sind Differenzen zu A. Im Score-"
+"Diagramm erscheint Verbindung A trotzdem, denn jeder Lauf hat einen Score; nur ihr *Gewicht* "
+"fehlt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the PLS scores t2 against t1, one point per run, coloured by chromogen; the runs"
+" of chromogen F lie apart at the top, with t2 near 2, and the runs of D and E lie at the bottom. "
+"Right: the weights on component 2 against component 1; the concentration and the time points t1 to"
+" t9 lie near 0.9 on component 1, chromogen F has the largest weight on component 2, and D and E "
+"the most negative."
+msgstr ""
+"Zwei Teilbilder. Links: die PLS-Scores t2 gegen t1, ein Punkt je Lauf, nach Chromogen eingefärbt; "
+"die Läufe mit Chromogen F liegen abseits oben, mit t2 nahe 2, und die Läufe mit D und E liegen "
+"unten. Rechts: die Gewichte von Komponente 2 gegen Komponente 1; die Konzentration und die "
+"Zeitpunkte t1 bis t9 liegen auf Komponente 1 nahe 0,9, Chromogen F hat das größte Gewicht auf "
+"Komponente 2, D und E haben die am stärksten negativen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the first two PLS scores, one point per run, coloured by chromogen, with the percent of the "
+"response variance each component explains on its axis. Right: the factor weights "
+":math:`\\mathbf{W}^*` and the response-point weights :math:`\\mathbf{C}` on the same axes. "
+"Component 1 is an amplitude direction (concentration with the time points from ``t1`` onward); "
+"component 2 separates the compounds by late-time development, with ``t9`` on the side of C, D and "
+"E, the compounds that keep developing colour. Compound A, the reference level, has no indicator "
+"column and so no point in the loadings panel."
+msgstr ""
+"Links: die ersten beiden PLS-Scores, ein Punkt je Lauf, nach Chromogen eingefärbt, mit dem "
+"Prozentsatz der Varianz der Zielgröße, den jede Komponente erklärt, an ihrer Achse. Rechts: die "
+"Gewichte der Faktoren :math:`\\mathbf{W}^*` und die Gewichte der Punkte der Zielgröße "
+":math:`\\mathbf{C}` auf denselben Achsen. Komponente 1 ist eine Amplitudenrichtung (die "
+"Konzentration zusammen mit den Zeitpunkten ab ``t1``); Komponente 2 trennt die Verbindungen nach "
+"ihrer Entwicklung bei späten Zeiten, wobei ``t9`` auf der Seite von C, D und E liegt, den "
+"Verbindungen, die weiter Farbe entwickeln. Verbindung A, die Referenzstufe, hat keine "
+"Indikatorspalte und deshalb keinen Punkt im Teilbild der Ladungen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Testing the compound-by-factor interactions for colour peak, using two models"
+msgstr ""
+"Die Wechselwirkungen zwischen Verbindung und Faktoren für das Farbmaximum testen, mit zwei "
+"Modellen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Now we can ask whether a process factor moves the colour differently for different compounds. "
+"Reducing each curve to its peak absorbance, the largest of its ten readings, gives a single "
+"response. For a compound that drifts upward the peak is most often the last reading, so it carries"
+" the late drift as well as the colour intensity. Two models are fitted to the peak: an analysis of"
+" variance and a PLS regression, both with explicit compound-by-factor interaction terms. The "
+"compound is written with sum-to-zero (effects) coding through ``C(compound, Sum)``, so each "
+"compound effect is a departure from a hypothetical average compound; the formula validator accepts"
+" the patsy contrast helper directly. F-tests on the interaction terms answer the first three "
+"questions, and the two fits are then set side by side on the peak to show they agree."
+msgstr ""
+"Nun können wir fragen, ob ein Prozessfaktor die Farbe bei verschiedenen Verbindungen "
+"unterschiedlich verändert. Fasst man jede Kurve zu ihrer maximalen Absorbanz zusammen, dem größten"
+" ihrer zehn Messwerte, erhält man eine einzige Zielgröße. Bei einer Verbindung, die nach oben "
+"driftet, ist das Maximum meist der letzte Messwert; es enthält also neben der Farbintensität auch "
+"die späte Drift. Zwei Modelle werden an das Maximum angepasst: eine Varianzanalyse und eine PLS-"
+"Regression, beide mit expliziten Termen für die Wechselwirkungen zwischen Verbindung und Faktoren."
+" Die Verbindung wird mit ``C(compound, Sum)`` in Summenkodierung (Effektkodierung, mit der Summe "
+"null) geschrieben, sodass jeder Effekt einer Verbindung eine Abweichung von einer gedachten "
+"durchschnittlichen Verbindung ist; die Formelprüfung akzeptiert die Kontrastfunktion von patsy "
+"direkt. F-Tests der Wechselwirkungsterme beantworten die ersten drei Fragen. Danach werden die "
+"beiden Anpassungen für das Maximum nebeneinandergestellt, um zu zeigen, dass sie übereinstimmen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The analysis treats the sixty runs as independent. That is valid here: the simulation adds no "
+"error for the whole plots, and a split-plot analysis of the same data estimates the variance "
+"between them as zero (the last lines of the code). In a laboratory the runs of a whole plot share "
+"the error of one reset of the co-solvent and the temperature, and the tests of those two factors "
+"need that whole-plot error. Use ``analysis_type=[\"split_plot\"]`` for the tests in that case."
+msgstr ""
+"Die Analyse behandelt die sechzig Läufe als unabhängig. Das ist hier zulässig: Die Simulation fügt"
+" keinen Fehler für die Hauptparzellen hinzu, und eine Split-Plot-Analyse derselben Daten schätzt "
+"die Varianz zwischen ihnen auf null (die letzten Zeilen des Codes). In einem Labor haben die Läufe"
+" einer Hauptparzelle den Fehler einer gemeinsamen Einstellung von Cosolvens und Temperatur, und "
+"die Tests dieser beiden Faktoren brauchen diesen Hauptparzellenfehler. Verwenden Sie in diesem "
+"Fall ``analysis_type=[\"split_plot\"]`` für die Tests."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The model explains 99.9% of the variation in peak colour, and all four interaction terms are "
+"significant: the compound-by-pH term is the strongest (:math:`F = 292`), then compound-by-co-"
+"solvent and compound-by-temperature (both :math:`F = 154`), and compound-by-concentration "
+"(:math:`F = 67`). The design was built for a quadratic model, and could have shown curvature. It "
+"shows none: the ten second-order terms of the process factors add nothing (:math:`F = 1.0`), so "
+"they are left out."
+msgstr ""
+"Das Modell erklärt 99,9 % der Variation der maximalen Farbe, und alle vier Wechselwirkungsterme "
+"sind signifikant: Der Term Verbindung mal pH-Wert ist der stärkste (:math:`F = 292`), dann folgen "
+"Verbindung mal Cosolvens und Verbindung mal Temperatur (beide :math:`F = 154`) und Verbindung mal "
+"Konzentration (:math:`F = 67`). Der Versuchsplan wurde für ein quadratisches Modell erstellt und "
+"hätte eine Krümmung zeigen können. Er zeigt keine: Die zehn Terme zweiter Ordnung der "
+"Prozessfaktoren tragen nichts bei (:math:`F = 1.0`) und werden deshalb weggelassen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "An interaction term is a joint test of five coefficients"
+msgstr "Ein Wechselwirkungsterm ist ein gemeinsamer Test von fünf Koeffizienten"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each of those interaction terms is not a single coefficient but five. Sum-to-zero coding gives "
+"each of the six compounds a departure from the average, and the sixth is fixed by the other five, "
+"so a compound-by-factor interaction carries five free coefficients, one short of the six "
+"compounds. The F-test is a single joint test of all five at once: it weighs the drop in the "
+"residual sum of squares when the five interaction coefficients are added against the residual that"
+" remains, so a significant F says the compounds' slopes on that factor are not all equal, without "
+"pointing to which compound differs. There is no universal F cutoff: the threshold depends on the "
+"numerator degrees of freedom (five here), the residual degrees of freedom, and the significance "
+"level. All four joint tests clear it well."
+msgstr ""
+"Jeder dieser Wechselwirkungsterme besteht nicht aus einem einzigen Koeffizienten, sondern aus "
+"fünf. Die Summenkodierung gibt jeder der sechs Verbindungen eine Abweichung vom Durchschnitt, und "
+"die sechste ist durch die anderen fünf festgelegt. Eine Wechselwirkung zwischen Verbindung und "
+"Faktor hat deshalb fünf freie Koeffizienten, einen weniger als Verbindungen. Der F-Test ist ein "
+"einziger gemeinsamer Test aller fünf zugleich: Er vergleicht, um wie viel die Quadratsumme der "
+"Residuen sinkt, wenn die fünf Wechselwirkungskoeffizienten hinzukommen, mit dem verbleibenden "
+"Residuum. Ein signifikantes F besagt also, dass die Steigungen der Verbindungen für diesen Faktor "
+"nicht alle gleich sind, sagt aber nicht, welche Verbindung abweicht. Es gibt keine "
+"allgemeingültige Schwelle für F: Sie hängt von den Freiheitsgraden des Zählers (hier fünf), den "
+"Freiheitsgraden der Residuen und dem Signifikanzniveau ab. Alle vier gemeinsamen Tests liegen "
+"deutlich darüber."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The first three questions are answered: the co-solvent, the pH and the temperature act differently"
+" across the compounds, which is how the response was constructed. The fourth interaction was not "
+"asked about, and matters as much for what follows: a model with one concentration slope for all "
+"compounds would predict the late readings wrongly. As the :ref:`categorical-factor section <DOE-"
+"categorical-factors>` noted, these interaction terms are also what make a robust operating point "
+"reachable, a setting where the compounds give nearly the same colour."
+msgstr ""
+"Damit sind die ersten drei Fragen beantwortet: Cosolvens, pH-Wert und Temperatur wirken bei den "
+"Verbindungen unterschiedlich, und so wurde die Zielgröße auch konstruiert. Nach der vierten "
+"Wechselwirkung wurde nicht gefragt; für das Folgende ist sie ebenso wichtig: Ein Modell mit einer "
+"einzigen Steigung der Konzentration für alle Verbindungen würde die späten Messwerte falsch "
+"vorhersagen. Wie im :ref:`Abschnitt über kategoriale Faktoren <DOE-categorical-factors>` erwähnt, "
+"sind es auch diese Wechselwirkungsterme, die einen robusten Betriebspunkt möglich machen, also "
+"eine Einstellung, bei der die Verbindungen fast dieselbe Farbe ergeben."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The same interaction terms can be modelled with a PLS model, using the peak as its single "
+"response. Building the model matrix from the formula right-hand side (dropping the intercept, "
+"since ``PLS`` centres the columns) and fitting five components, its ``beta_coefficients_`` line up"
+" against the least-squares coefficients term by term:"
+msgstr ""
+"Dieselben Wechselwirkungsterme lassen sich mit einem PLS-Modell modellieren, mit dem Maximum als "
+"einziger Zielgröße. Erstellt man die Modellmatrix aus der rechten Seite der Formel (ohne den "
+"Achsenabschnitt, da ``PLS`` die Spalten zentriert) und passt fünf Komponenten an, dann lassen sich"
+" die ``beta_coefficients_`` Term für Term mit den Koeffizienten der kleinsten Quadrate "
+"vergleichen:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The expanded model matrix ``X_int`` has 29 terms: the five compound contrasts, the four process "
+"factors and their twenty interaction columns. Five components are far fewer than that, and yet "
+"every PLS coefficient is within one standard error of its least-squares estimate. The "
+"concentration coefficient (0.39, it raises the peak for every compound) and the pH main effect "
+"(:math:`-0.20`, the average pH slope) are the same in both."
+msgstr ""
+"Die erweiterte Modellmatrix ``X_int`` hat 29 Terme: die fünf Kontraste der Verbindung, die vier "
+"Prozessfaktoren und deren zwanzig Wechselwirkungsspalten. Fünf Komponenten sind weit weniger, und "
+"doch liegt jeder PLS-Koeffizient innerhalb eines Standardfehlers seiner Kleinste-Quadrate-"
+"Schätzung. Der Koeffizient der Konzentration (0,39; sie erhöht das Maximum bei jeder Verbindung) "
+"und der Haupteffekt des pH-Werts (:math:`-0.20`, die mittlere pH-Steigung) sind in beiden gleich."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The five largest and five smallest least-squares coefficients, with the five-component PLS "
+"estimate beside each and the least-squares standard error, t-statistic, and p-value (the nineteen "
+"middle terms are omitted):"
+msgstr ""
+"Die fünf größten und die fünf kleinsten Koeffizienten der kleinsten Quadrate, jeweils daneben die "
+"PLS-Schätzung mit fünf Komponenten sowie der Standardfehler, die t-Statistik und der p-Wert der "
+"kleinsten Quadrate (die neunzehn mittleren Terme sind weggelassen):"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "PLS and least-squares coefficients for the peak colour intensity (largest and smallest)"
+msgstr ""
+"Koeffizienten von PLS und kleinsten Quadraten für die maximale Farbintensität (größte und "
+"kleinste)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Term"
+msgstr "Term"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Least squares"
+msgstr "Kleinste Quadrate"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Std. error"
+msgstr "Standardfehler"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "p-value"
+msgstr "p-Wert"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.393"
+msgstr "+0,393"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.003"
+msgstr "0,003"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+120.1"
+msgstr "+120,1"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "<0.001"
+msgstr "<0,001"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.201"
+msgstr "+0,201"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.207"
+msgstr "+0,207"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.006"
+msgstr "0,006"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+33.5"
+msgstr "+33,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.153"
+msgstr "+0,153"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.154"
+msgstr "+0,154"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+25.2"
+msgstr "+25,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.132"
+msgstr "+0,132"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.135"
+msgstr "+0,135"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.007"
+msgstr "0,007"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+18.3"
+msgstr "+18,3"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.129"
+msgstr "+0,129"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.128"
+msgstr "+0,128"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "(19 terms omitted)"
+msgstr "(19 Terme weggelassen)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.142"
+msgstr "-0,142"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.143"
+msgstr "-0,143"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.008"
+msgstr "0,008"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-19.1"
+msgstr "-19,1"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.159"
+msgstr "-0,159"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.154"
+msgstr "-0,154"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-22.2"
+msgstr "-22,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.157"
+msgstr "-0,157"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.156"
+msgstr "-0,156"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-47.3"
+msgstr "-47,3"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.181"
+msgstr "-0,181"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.178"
+msgstr "-0,178"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-25.7"
+msgstr "-25,7"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.201"
+msgstr "-0,201"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.202"
+msgstr "-0,202"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-60.8"
+msgstr "-60,8"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A dot plot of the 29 model coefficients for the peak colour intensity, sorted from the largest at "
+"the top to the most negative at the bottom. Each row shows the least-squares estimate as a dot "
+"with a band of one standard error, and the PLS estimate as a cross. The coefficient of the "
+"concentration is the largest, near 0.4, and that of the pH the most negative, near -0.2."
+msgstr ""
+"Ein Punktdiagramm der 29 Modellkoeffizienten für die maximale Farbintensität, sortiert vom größten"
+" oben bis zum am stärksten negativen unten. Jede Zeile zeigt die Kleinste-Quadrate-Schätzung als "
+"Punkt mit einem Band von einem Standardfehler und die PLS-Schätzung als Kreuz. Der Koeffizient der"
+" Konzentration ist der größte, nahe 0,4, und der des pH-Werts der am stärksten negative, nahe "
+"-0,2."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Coefficients for the peak colour intensity from ordinary least squares and from PLS with five "
+"components, fitted to the same interaction model under sum coding. The bands are :math:`\\pm` one "
+"standard error on the least-squares estimate, and every PLS point falls inside its band. Terms are"
+" sorted by the least-squares coefficient; the ``cmp`` prefix marks a compound's departure from the"
+" average under sum coding."
+msgstr ""
+"Koeffizienten für die maximale Farbintensität aus der gewöhnlichen Methode der kleinsten Quadrate "
+"und aus einer PLS mit fünf Komponenten, beide für dasselbe Wechselwirkungsmodell in "
+"Summenkodierung. Die Bänder zeigen :math:`\\pm` einen Standardfehler der Kleinste-Quadrate-"
+"Schätzung, und jeder PLS-Punkt liegt innerhalb seines Bandes. Die Terme sind nach dem "
+"Koeffizienten der kleinsten Quadrate sortiert; die Vorsilbe ``cmp`` kennzeichnet die Abweichung "
+"einer Verbindung vom Durchschnitt in der Summenkodierung."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The interaction model on the full curve"
+msgstr "Das Wechselwirkungsmodell für die ganze Kurve"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"When multiple correlated responses are worth modelling, fitting a separate model to each is "
+"laborious, and it throws away the fact that the responses move together. PLS builds one model with"
+" the entire colour profile as the response. The interaction terms just fitted to the peak are "
+"handed to PLS again, now against the nine developed readings at once, so the model returns a "
+"predicted development curve rather than a single number."
+msgstr ""
+"Wenn mehrere korrelierte Zielgrößen modelliert werden sollen, ist es mühsam, für jede ein eigenes "
+"Modell anzupassen, und die Information, dass sich die Zielgrößen gemeinsam bewegen, geht verloren."
+" PLS erstellt ein einziges Modell mit der gesamten Farbkurve als Zielgröße. Die "
+"Wechselwirkungsterme, die wir gerade an das Maximum angepasst haben, werden erneut an PLS "
+"übergeben, nun gegen alle neun Messwerte mit entwickelter Farbe zugleich. Das Modell liefert also "
+"eine vorhergesagte Entwicklungskurve und nicht eine einzelne Zahl."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The number of components to keep is guided by the in-sample :math:`R^2_Y` and the cross-validated "
+":math:`Q^2_Y`, the fraction of the response variation that the model predicts for runs it did not "
+"see: leave out each run in turn, refit, and predict the held-out curve. ``cross_validate`` returns"
+" one :math:`Q^2_Y` per reading; the code averages them:"
+msgstr ""
+"Wie viele Komponenten behalten werden, richtet sich nach dem :math:`R^2_Y` der Modellbildungsdaten"
+" und dem kreuzvalidierten :math:`Q^2_Y`, also dem Anteil der Variation der Zielgröße, den das "
+"Modell für Läufe vorhersagt, die es nicht gesehen hat: Man lässt reihum jeden Lauf weg, passt neu "
+"an und sagt die zurückgehaltene Kurve vorher. ``cross_validate`` gibt ein :math:`Q^2_Y` je "
+"Messwert zurück; der Code bildet den Mittelwert:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+":math:`R^2_Y` rises with every component, as it must. :math:`Q^2_Y` rises too, and each component "
+"after the sixth adds less than 0.01, so six are kept. Leaving out a run of a designed experiment "
+"removes a location that the remaining runs do not surround, which makes the prediction close to an"
+" extrapolation; :math:`Q^2_Y` is nevertheless 0.96."
+msgstr ""
+":math:`R^2_Y` steigt mit jeder Komponente, das muss so sein. :math:`Q^2_Y` steigt ebenfalls, und "
+"jede Komponente nach der sechsten bringt weniger als 0,01; deshalb werden sechs behalten. Lässt "
+"man einen Lauf eines geplanten Versuchs weg, entfernt man eine Stelle, die von den übrigen Läufen "
+"nicht umgeben ist, sodass die Vorhersage fast eine Extrapolation ist; trotzdem beträgt "
+":math:`Q^2_Y` 0,96."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Scores and loadings of the interaction model"
+msgstr "Scores und Ladungen des Wechselwirkungsmodells"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The score and loading plots shown so far were for the main-effects model. The interaction model, "
+"with its six components, has its own:"
+msgstr ""
+"Die bisher gezeigten Score- und Ladungsdiagramme gehörten zum Haupteffektmodell. Das "
+"Wechselwirkungsmodell mit seinen sechs Komponenten hat eigene:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A joint number can hide a reading that is fitted poorly, so check the fit reading by reading too:"
+msgstr ""
+"Eine gemeinsame Kennzahl kann einen schlecht angepassten Messwert verbergen; prüfen Sie deshalb "
+"die Anpassung auch für jeden Messwert einzeln:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Colour still marks the compound, so the six compounds are told apart as before. The added encoding"
+" puts three more factors on the same axes: the marker shape is the pH (a down triangle below the "
+"centre of its range, a circle at or above the centre), the marker size is proportional to the "
+"concentration (a larger marker is a higher concentration), and the marker fill marks the co-"
+"solvent (an open, outline-only marker below the centre, a filled marker at or above it). A single "
+"run now shows its compound together with its pH, concentration, and co-solvent at a glance, so the"
+" score plot can be read against the factors directly rather than by cross-referencing a separate "
+"table of run settings. In the loadings panel each compound term carries its compound's colour, so "
+"a compound and its interaction terms are followed across the plot; the continuous-factor terms are"
+" black and the response points red."
+msgstr ""
+"Die Farbe kennzeichnet weiterhin die Verbindung, sodass sich die sechs Verbindungen wie zuvor "
+"unterscheiden lassen. Die zusätzlichen Kennzeichnungen bringen drei weitere Faktoren auf dieselben"
+" Achsen: Die Form der Markierung steht für den pH-Wert (ein nach unten zeigendes Dreieck unterhalb"
+" der Mitte seines Bereichs, ein Kreis in der Mitte oder darüber), die Größe der Markierung ist "
+"proportional zur Konzentration (eine größere Markierung bedeutet eine höhere Konzentration), und "
+"die Füllung der Markierung steht für das Cosolvens (eine offene Markierung, nur Umriss, unterhalb "
+"der Mitte, eine gefüllte in der Mitte oder darüber). Ein einzelner Lauf zeigt nun auf einen Blick "
+"seine Verbindung zusammen mit pH-Wert, Konzentration und Cosolvens; man kann das Score-Diagramm "
+"also direkt mit den Faktoren vergleichen, ohne in einer eigenen Tabelle der Einstellungen "
+"nachzuschlagen. Im Teilbild der Ladungen hat jeder Term einer Verbindung die Farbe seiner "
+"Verbindung, sodass sich eine Verbindung und ihre Wechselwirkungsterme im Diagramm verfolgen "
+"lassen; die Terme der stetigen Faktoren sind schwarz und die Punkte der Zielgröße rot."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Component 1 is again the amplitude direction, and the encoding shows what drives it. The "
+"concentration weight sits far out on component 1 with the time points from ``t1`` onward, so a "
+"run's component-1 score tracks how high its whole curve rises. The large markers (high "
+"concentration) fall to the right and the small markers to the left, and the concentration and the "
+"first score correlate at 0.72. The down triangles (pH below the centre) also lie to the right of "
+"the circles on average, because the simulated pH slopes are negative for every compound. Reading "
+"shape and size together, the runs high on component 1 are the high-concentration, low-pH runs, "
+"which is where the deepest colour is expected."
+msgstr ""
+"Komponente 1 ist wieder die Amplitudenrichtung, und die Kennzeichnungen zeigen, wovon sie bestimmt"
+" wird. Das Gewicht der Konzentration liegt auf Komponente 1 weit außen, zusammen mit den "
+"Zeitpunkten ab ``t1``; der Score eines Laufs auf Komponente 1 zeigt also, wie hoch seine ganze "
+"Kurve steigt. Die großen Markierungen (hohe Konzentration) liegen rechts und die kleinen links, "
+"und die Konzentration und der erste Score haben eine Korrelation von 0,72. Die nach unten "
+"zeigenden Dreiecke (pH-Wert unterhalb der Mitte) liegen im Mittel ebenfalls rechts von den "
+"Kreisen, weil die simulierten pH-Steigungen bei jeder Verbindung negativ sind. Betrachtet man Form"
+" und Größe zusammen, so sind die Läufe mit hohen Werten auf Komponente 1 diejenigen mit hoher "
+"Konzentration und niedrigem pH-Wert, und dort wird die tiefste Farbe erwartet."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Component 2 carries 9% of the response variation. The loadings place the concentration, with the "
+"readings, at its negative end, and the pH, the co-solvent and all five compound-by-temperature "
+"terms at its positive end, so it carries the compound-specific slopes alongside a second part of "
+"the amplitude."
+msgstr ""
+"Komponente 2 enthält 9 % der Variation der Zielgröße. Die Ladungen zeigen die Konzentration "
+"zusammen mit den Messwerten an ihrem negativen Ende und den pH-Wert, das Cosolvens und alle fünf "
+"Terme Verbindung mal Temperatur an ihrem positiven Ende. Sie enthält also die eigenen Steigungen "
+"der Verbindungen und daneben einen zweiten Teil der Amplitude."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Five compound-F runs stand apart below the others, and four of them are at the high temperature, "
+"which the encoding does not show. Under sum coding an F run carries :math:`-1` in every compound "
+"contrast, so at the high temperature it takes :math:`-1` in all five compound-by-temperature "
+"columns and lands at the negative end of component 2: a property of the coding that the "
+":ref:`coding section <profile-categorical-coding>` returns to."
+msgstr ""
+"Fünf Läufe mit Verbindung F liegen abseits unterhalb der anderen, und vier davon bei der hohen "
+"Temperatur, was die Kennzeichnungen nicht zeigen. In der Summenkodierung hat ein Lauf mit F in "
+"jedem Kontrast der Verbindung den Wert :math:`-1`. Bei der hohen Temperatur hat er deshalb in "
+"allen fünf Spalten Verbindung mal Temperatur den Wert :math:`-1` und liegt am negativen Ende von "
+"Komponente 2: eine Eigenschaft der Kodierung, auf die der :ref:`Abschnitt über die Kodierung "
+"<profile-categorical-coding>` zurückkommt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the PLS scores t2 against t1, one marker per run; colour shows the chromogen, "
+"shape the pH, size the concentration and fill the co-solvent. Five runs of chromogen F lie below "
+"the other runs, with t2 between about -2 and -7. Right: the weights on component 2 against "
+"component 1 for the process factors, the compound terms and the time points; the concentration and"
+" the later time points lie at the far right, and the pH and the co-solvent at the left."
+msgstr ""
+"Zwei Teilbilder. Links: die PLS-Scores t2 gegen t1, eine Markierung je Lauf; die Farbe zeigt das "
+"Chromogen, die Form den pH-Wert, die Größe die Konzentration und die Füllung das Cosolvens. Fünf "
+"Läufe mit Chromogen F liegen unterhalb der anderen Läufe, mit t2 zwischen etwa -2 und -7. Rechts: "
+"die Gewichte von Komponente 2 gegen Komponente 1 für die Prozessfaktoren, die Terme der Verbindung"
+" und die Zeitpunkte; die Konzentration und die späteren Zeitpunkte liegen ganz rechts, der pH-Wert"
+" und das Cosolvens links."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the first two PLS scores of the interaction model on the full curve, one point per run. "
+"Colour is the chromogen, marker shape is the pH (down triangle below the centre, circle at or "
+"above it), marker size is proportional to the concentration, and the marker fill marks the co-"
+"solvent (open, outline-only below the centre; filled at or above it), and each axis gives the "
+"percent of the response variance its component explains. High-concentration and low-pH runs sit to"
+" the right along component 1, the amplitude direction. Right: the W* weights for the 29 model "
+"terms and the C weights for the nine readings on the same axes. Each compound term and its label "
+"are coloured like its compound in the score plot, with the labels listed beside the cluster; the "
+"continuous-factor terms are black, and the time points are red. Concentration and the time points "
+"from ``t1`` onward sit together at high component 1; along component 2 the concentration sits "
+"opposite the pH, the co-solvent and the compound-by-temperature terms."
+msgstr ""
+"Links: die ersten beiden PLS-Scores des Wechselwirkungsmodells für die ganze Kurve, ein Punkt je "
+"Lauf. Die Farbe steht für das Chromogen, die Form der Markierung für den pH-Wert (nach unten "
+"zeigendes Dreieck unterhalb der Mitte, Kreis in der Mitte oder darüber), die Größe der Markierung "
+"ist proportional zur Konzentration, und die Füllung steht für das Cosolvens (offen, nur Umriss, "
+"unterhalb der Mitte; gefüllt in der Mitte oder darüber). Jede Achse gibt den Prozentsatz der "
+"Varianz der Zielgröße an, den ihre Komponente erklärt. Läufe mit hoher Konzentration und niedrigem"
+" pH-Wert liegen rechts auf Komponente 1, der Amplitudenrichtung. Rechts: die Gewichte W* der 29 "
+"Modellterme und die Gewichte C der neun Messwerte auf denselben Achsen. Jeder Term einer "
+"Verbindung und seine Beschriftung haben dieselbe Farbe wie die Verbindung im Score-Diagramm, und "
+"die Beschriftungen stehen neben dem Cluster; die Terme der stetigen Faktoren sind schwarz und die "
+"Zeitpunkte rot. Die Konzentration und die Zeitpunkte ab ``t1`` liegen zusammen bei hohen Werten "
+"von Komponente 1; entlang Komponente 2 liegt die Konzentration gegenüber dem pH-Wert, dem "
+"Cosolvens und den Termen Verbindung mal Temperatur."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Modelling the curve one shape at a time"
+msgstr "Die Kurve Form für Form modellieren"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The curves can also be modelled in two steps: first describe the few shapes in which they differ, "
+"then model how much of each shape a run carries. *Functional principal component analysis* (FPCA) "
+"does the first step. It smooths each run's ten readings with a penalised spline, and finds the "
+"shape functions, the *eigenfunctions*, whose weighted sum, added to the mean curve, rebuilds every"
+" smoothed curve. A run's weight on a shape is its *score*, and each score gets an analysis of "
+"variance of its own. ``analyze_functional_experiment`` keeps the shapes that carry 99% of the "
+"curves' variance, and any later one whose score the factors explain:"
+msgstr ""
+"Die Kurven lassen sich auch in zwei Schritten modellieren: Zuerst beschreibt man die wenigen "
+"Formen, in denen sie sich unterscheiden, dann modelliert man, wie viel von jeder Form ein Lauf "
+"enthält. Den ersten Schritt leistet die *funktionale Hauptkomponentenanalyse* (FPCA, englisch "
+"*functional principal component analysis*). Sie glättet die zehn Messwerte jedes Laufs mit einem "
+"penalisierten Spline und findet die Formfunktionen, die *Eigenfunktionen*, deren gewichtete Summe "
+"zusammen mit der mittleren Kurve jede geglättete Kurve wiederherstellt. Das Gewicht eines Laufs "
+"für eine Form ist sein *Score*, und jeder Score erhält seine eigene Varianzanalyse. "
+"``analyze_functional_experiment`` behält die Formen, die 99 % der Varianz der Kurven enthalten, "
+"und jede spätere, deren Score die Faktoren erklären:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The first shape is the height of the curve. The second sets the late readings against the earlier "
+"ones: a curve scores high on it when it keeps rising after the plateau, and that late drift "
+"differs by chromogen. The compound-by-concentration term is significant on both shapes. It arises "
+"because the drift is multiplied by the height of the curve: raising the concentration lifts the "
+"late readings more for a chromogen that drifts more."
+msgstr ""
+"Die erste Form ist die Höhe der Kurve. Die zweite stellt die späten Messwerte den früheren "
+"gegenüber: Eine Kurve hat hier einen hohen Score, wenn sie nach dem Plateau weiter steigt, und "
+"diese späte Drift ist je nach Chromogen verschieden. Der Term Verbindung mal Konzentration ist bei"
+" beiden Formen signifikant. Er entsteht, weil die Drift mit der Höhe der Kurve multipliziert wird:"
+" Eine höhere Konzentration hebt die späten Messwerte stärker an, wenn das Chromogen stärker "
+"driftet."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The curves are simulated, so the predictions of each model can be compared with the true curves at"
+" the settings of the sixty runs. The root-mean-square gap, in units of the measurement noise:"
+msgstr ""
+"Die Kurven sind simuliert, deshalb lassen sich die Vorhersagen jedes Modells bei den Einstellungen"
+" der sechzig Läufe mit den wahren Kurven vergleichen. Die Wurzel aus der mittleren quadratischen "
+"Abweichung, in Einheiten des Messrauschens:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two shapes come closer to the true curves than six PLS components, or than a separate regression "
+"for each reading, because the smoothing and the small number of shapes leave out noise that the "
+"other two models fit. Without the compound-by-concentration term the same two shapes are almost "
+"twice as far away. The error is largest for the chromogens whose drift is furthest from the "
+"average of the six; chromogen D at high concentration, with the other factors centred, shows it:"
+msgstr ""
+"Zwei Formen kommen den wahren Kurven näher als sechs PLS-Komponenten oder als eine eigene "
+"Regression für jeden Messwert, weil die Glättung und die kleine Anzahl von Formen Rauschen "
+"weglassen, das die anderen beiden Modelle mit anpassen. Ohne den Term Verbindung mal Konzentration"
+" liegen dieselben zwei Formen fast doppelt so weit entfernt. Der Fehler ist bei den Chromogenen am"
+" größten, deren Drift am weitesten vom Mittelwert der sechs entfernt ist; Chromogen D bei hoher "
+"Konzentration, mit den anderen Faktoren in der Mitte, zeigt das:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the two eigenfunctions against the time point. The first rises from 0 to a "
+"plateau near 0.45; the second falls to -0.4 at time points 3 and 4, and then rises to 0.7 at time "
+"point 9. Right: the difference between the predicted and the true curve of chromogen D. With one "
+"concentration slope for all compounds the difference falls steadily after time point 4, to -0.07 "
+"at time point 9, and its band widens; with one slope per compound it stays near zero in a narrow "
+"band."
+msgstr ""
+"Zwei Teilbilder. Links: die beiden Eigenfunktionen gegen den Zeitpunkt. Die erste steigt von 0 bis"
+" zu einem Plateau nahe 0,45; die zweite fällt bei den Zeitpunkten 3 und 4 auf -0,4 und steigt dann"
+" bis Zeitpunkt 9 auf 0,7. Rechts: die Differenz zwischen der vorhergesagten und der wahren Kurve "
+"von Chromogen D. Mit einer einzigen Steigung der Konzentration für alle Verbindungen sinkt die "
+"Differenz nach Zeitpunkt 4 stetig, bis auf -0,07 bei Zeitpunkt 9, und ihr Band wird breiter; mit "
+"einer eigenen Steigung je Verbindung bleibt sie in einem schmalen Band nahe null."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the two shapes in which the sixty curves differ, each with its part of the curves' variance "
+"in square brackets: the height of the curve, and the late drift. Right: chromogen D at high "
+"concentration, as the difference from its true curve, with 95% bands. With one concentration slope"
+" for all compounds the late readings are predicted too low."
+msgstr ""
+"Links: die beiden Formen, in denen sich die sechzig Kurven unterscheiden, jeweils mit ihrem Anteil"
+" an der Varianz der Kurven in eckigen Klammern: die Höhe der Kurve und die späte Drift. Rechts: "
+"Chromogen D bei hoher Konzentration, als Differenz zu seiner wahren Kurve, mit 95-%-Bändern. Mit "
+"einer einzigen Steigung der Konzentration für alle Verbindungen werden die späten Messwerte zu "
+"niedrig vorhergesagt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The band shows how much the fitted curve would move with new noise. It does not allow for a term "
+"that the model lacks: with one concentration slope, the true curve ends outside the band."
+msgstr ""
+"Das Band zeigt, wie stark sich die angepasste Kurve bei neuem Rauschen verschieben würde. Es "
+"berücksichtigt nicht, dass dem Modell ein Term fehlt: Mit einer einzigen Steigung der "
+"Konzentration endet die wahre Kurve außerhalb des Bandes."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Model diagnostics: SPE and Hotelling's T2"
+msgstr "Diagnose des Modells: SPE und Hotellings T2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Before the model is used to answer the fourth question, it is worth checking where its own runs "
+"sit relative to it. Two diagnostics summarise that. Hotelling's :math:`T^2` measures how far a run"
+" lies from the centre *within* the model plane, scaled by the score spread. The squared prediction"
+" error (SPE) is computed on the model matrix, not on the curve: it is the square root of the "
+"summed squared residual between a run's row of the standardised model matrix (the 29 columns of "
+"``X_int``, after the centring and scaling that ``scale=True`` applies) and the reconstruction of "
+"that row from the run's six scores and the X-loadings, which is what ``spe_`` returns. It measures"
+" the part of the row that lies *off* the plane, in the 23 directions the six components do not "
+"span, so the SPE values quoted here are the run's off-plane distance in scaled model-matrix units."
+" Each has a 95% limit, from ``hotellings_t2_limit`` and ``spe_limit``. The :math:`T^2` limit is "
+"the one for the runs the model was fitted to, ``judged_rows=\"fitted\"`` (:ref:`which observations"
+" a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"Bevor wir mit dem Modell die vierte Frage beantworten, lohnt es sich zu prüfen, wo seine eigenen "
+"Läufe im Verhältnis zu ihm liegen. Zwei Diagnosegrößen fassen das zusammen. Hotellings :math:`T^2`"
+" misst, wie weit ein Lauf *innerhalb* der Modellebene von der Mitte entfernt liegt, skaliert mit "
+"der Streuung der Scores. Der quadrierte Vorhersagefehler (SPE) wird für die Modellmatrix "
+"berechnet, nicht für die Kurve: Er ist die Quadratwurzel aus der Summe der quadrierten Residuen "
+"zwischen der Zeile eines Laufs in der standardisierten Modellmatrix (den 29 Spalten von ``X_int`` "
+"nach der Zentrierung und Skalierung durch ``scale=True``) und der Rekonstruktion dieser Zeile aus "
+"den sechs Scores des Laufs und den X-Ladungen; das ist der Wert, den ``spe_`` zurückgibt. Er misst"
+" den Teil der Zeile, der *abseits* der Ebene liegt, in den 23 Richtungen, die die sechs "
+"Komponenten nicht aufspannen. Die hier genannten SPE-Werte sind also der Abstand des Laufs von der"
+" Ebene in skalierten Einheiten der Modellmatrix. Für beide gibt es eine 95-%-Grenze, aus "
+"``hotellings_t2_limit`` und ``spe_limit``. Die Grenze für :math:`T^2` ist diejenige für die Läufe,"
+" an die das Modell angepasst wurde, ``judged_rows=\"fitted\"`` (:ref:`welche Beobachtungen eine "
+"Grenze beurteilt <LVM-Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"New rows are needed here and in the inversion that follows, so a small helper builds a model-"
+"matrix row for one setting with the same coding as the fitted matrix:"
+msgstr ""
+"Hier und bei der folgenden Inversion werden neue Zeilen gebraucht; eine kleine Hilfsfunktion "
+"erstellt deshalb für eine Einstellung eine Zeile der Modellmatrix mit derselben Kodierung wie in "
+"der angepassten Matrix:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The fourth question asks which candidate develops colour like the reference compound A. To make "
+"that precise, take compound A at the centre point, the nominal mid-range value of every continuous"
+" factor, as the *goal*: the colour-development profile to reproduce. Projecting the goal onto the "
+"model gives its score and its own SPE and :math:`T^2`, so it can be checked the same way as any "
+"run before it is used. The projection is ``diagnose``, which returns the scores, SPE, :math:`T^2` "
+"and predicted curve for new rows:"
+msgstr ""
+"Die vierte Frage lautet, welcher Kandidat die Farbe wie die Referenzverbindung A entwickelt. Um "
+"das genau zu fassen, nehmen wir Verbindung A am Zentralpunkt, also beim nominellen mittleren Wert "
+"jedes stetigen Faktors, als *Ziel*: die Farbentwicklungskurve, die nachgebildet werden soll. "
+"Projiziert man das Ziel auf das Modell, erhält man seinen Score sowie seinen eigenen SPE und sein "
+":math:`T^2`, sodass man es vor der Verwendung wie jeden Lauf prüfen kann. Die Projektion leistet "
+"``diagnose``; die Funktion gibt für neue Zeilen die Scores, den SPE, :math:`T^2` und die "
+"vorhergesagte Kurve zurück:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The goal's SPE is 1.7 and its :math:`T^2` is 1.06, both well inside the 95% limits of 5.7 and 11.9"
+" drawn for the runs, and the two limits for a new row such as the goal are wider still. Its coded "
+"settings are all zero, the centre of the studied region, so the model's prediction there can be "
+"used as an inversion target."
+msgstr ""
+"Der SPE des Ziels ist 1,7 und sein :math:`T^2` ist 1,06. Beide liegen weit innerhalb der "
+"95-%-Grenzen von 5,7 und 11,9, die für die Läufe eingezeichnet sind, und für eine neue Zeile wie "
+"das Ziel sind die beiden Grenzen noch weiter. Seine kodierten Einstellungen sind alle null, also "
+"die Mitte des untersuchten Bereichs; die Vorhersage des Modells an dieser Stelle kann deshalb als "
+"Ziel der Inversion dienen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The six components reproduce 41% of the standardised model matrix: the columns of a designed model"
+" matrix are close to orthogonal, so six directions cannot summarise them and more than half of an "
+"average row is residual. The SPE and :math:`T^2` here therefore show how the coding places a row "
+"relative to the six components; whether a setting lies inside the studied region is read from its "
+"coded settings."
+msgstr ""
+"Die sechs Komponenten geben 41 % der standardisierten Modellmatrix wieder: Die Spalten einer "
+"geplanten Modellmatrix sind nahezu orthogonal, deshalb können sechs Richtungen sie nicht "
+"zusammenfassen, und mehr als die Hälfte einer durchschnittlichen Zeile ist Residuum. SPE und "
+":math:`T^2` zeigen hier also, wo die Kodierung eine Zeile im Verhältnis zu den sechs Komponenten "
+"platziert; ob eine Einstellung innerhalb des untersuchten Bereichs liegt, liest man an ihren "
+"kodierten Einstellungen ab."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Most of the sixty runs also fall inside both limits. Nine are beyond the :math:`T^2` limit (the "
+"largest at 27) and four beyond the SPE limit, and all but one of them are compound F. Those "
+"outliers are mostly a property of the sum-based coding used for the compound, not of F "
+"particularly. The :ref:`next section <profile-categorical-coding>` writes the same model in three "
+"different ways and shows the outliers move from F to another level, or spread over several "
+"compounds, as the coding changes. In the three codings of the next section, compound A at the "
+"centre is a low-leverage, well-reconstructed point: its :math:`T^2` stays below 1.5 and its SPE "
+"between 0.8 and 2.3."
+msgstr ""
+"Auch die meisten der sechzig Läufe liegen innerhalb beider Grenzen. Neun liegen jenseits der "
+"Grenze für :math:`T^2` (der größte Wert ist 27) und vier jenseits der SPE-Grenze, und alle bis auf"
+" einen gehören zu Verbindung F. Diese Ausreißer sind größtenteils eine Eigenschaft der für die "
+"Verbindung verwendeten Summenkodierung und nicht von F im Besonderen. Der :ref:`nächste Abschnitt "
+"<profile-categorical-coding>` schreibt dasselbe Modell auf drei verschiedene Arten und zeigt, dass"
+" die Ausreißer bei einer anderen Kodierung von F zu einer anderen Stufe wandern oder sich auf "
+"mehrere Verbindungen verteilen. In den drei Kodierungen des nächsten Abschnitts ist Verbindung A "
+"in der Mitte ein gut rekonstruierter Punkt mit geringer Hebelwirkung: Ihr :math:`T^2` bleibt unter"
+" 1,5 und ihr SPE zwischen 0,8 und 2,3."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A scatter plot of SPE against Hotelling's T2 for the sixty runs, with dashed limits at a T2 of "
+"11.9 and an SPE of 5.7. Most runs lie in the lower-left rectangle, inside both limits; all but one"
+" of the runs beyond a limit have the colour of chromogen F. A star near the lower-left corner "
+"marks the goal."
+msgstr ""
+"Ein Streudiagramm von SPE gegen Hotellings T2 für die sechzig Läufe, mit gestrichelten Grenzen bei"
+" einem T2 von 11,9 und einem SPE von 5,7. Die meisten Läufe liegen im Rechteck unten links, "
+"innerhalb beider Grenzen; alle Läufe jenseits einer Grenze bis auf einen haben die Farbe von "
+"Chromogen F. Ein Stern nahe der linken unteren Ecke kennzeichnet das Ziel."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Hotelling's :math:`T^2` against SPE for the sixty runs, with the 95% limits as dashed lines. Each "
+"run carries the same encoding as the interaction score plot (colour = chromogen, shape = pH, size "
+"= concentration, open/filled = co-solvent), so the same run can be tracked across the two figures."
+" A run in the lower-left rectangle is within both limits. All but one of the runs past a limit are"
+" compound F, a consequence of F being the omitted sum-coding level rather than a fault in those "
+"runs. The reference goal, chromogen A at the centre point (star), sits well inside both limits, so"
+" its predicted profile can be used as an inversion target."
+msgstr ""
+"Hotellings :math:`T^2` gegen SPE für die sechzig Läufe, mit den 95-%-Grenzen als gestrichelten "
+"Linien. Jeder Lauf ist gekennzeichnet wie im Score-Diagramm des Wechselwirkungsmodells (Farbe = "
+"Chromogen, Form = pH-Wert, Größe = Konzentration, offen/gefüllt = Cosolvens), sodass man denselben"
+" Lauf in beiden Abbildungen verfolgen kann. Ein Lauf im Rechteck unten links liegt innerhalb "
+"beider Grenzen. Alle Läufe jenseits einer Grenze bis auf einen gehören zu Verbindung F; das liegt "
+"daran, dass F die in der Summenkodierung weggelassene Stufe ist, und nicht an einem Fehler in "
+"diesen Läufen. Das Referenzziel, Chromogen A am Zentralpunkt (Stern), liegt weit innerhalb beider "
+"Grenzen, seine vorhergesagte Kurve kann also als Ziel der Inversion dienen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Coding the categorical factor"
+msgstr "Die Kodierung des kategorialen Faktors"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The compound factor has entered the models through two codings already: reference coding (where A "
+"is dropped) for the main-effects PLS model, and sum-to-zero coding, written ``C(compound, Sum)``, "
+"in the interaction analysis. The diagnostics here raised it because it seemed suspicious that "
+"every outlier belonged to the omitted sum-coding level. So we write the model with other codings "
+"to verify if it was truly F, or the choice of coding."
+msgstr ""
+"Der Faktor Verbindung ist bereits in zwei Kodierungen in die Modelle eingegangen: in der "
+"Referenzkodierung (bei der A weggelassen wird) in das PLS-Modell mit Haupteffekten und in der "
+"Summenkodierung, geschrieben als ``C(compound, Sum)``, in die Analyse der Wechselwirkungen. Die "
+"Diagnose hat die Frage aufgeworfen, weil es verdächtig erschien, dass die Ausreißer zur "
+"weggelassenen Stufe der Summenkodierung gehörten. Wir schreiben das Modell deshalb mit anderen "
+"Kodierungen, um zu prüfen, ob es wirklich an F lag oder an der Wahl der Kodierung."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Sum coding and treatment coding were both set out :ref:`earlier <profile-coding-intro>`: sum "
+"coding makes each column a compound's departure from the average of all six, with one level "
+"omitted and carried as the negative sum of the other five; treatment coding makes each column a "
+"compound's difference from a reference level, here A, the all-zero row. A third coding is added "
+"here for the comparison:"
+msgstr ""
+"Summenkodierung und Referenzkodierung wurden :ref:`weiter oben <profile-coding-intro>` "
+"beschrieben: Bei der Summenkodierung ist jede Spalte die Abweichung einer Verbindung vom "
+"Mittelwert aller sechs, wobei eine Stufe weggelassen und als negative Summe der anderen fünf "
+"geführt wird; bei der Referenzkodierung ist jede Spalte die Differenz einer Verbindung zu einer "
+"Referenzstufe, hier A, der Zeile mit lauter Nullen. Für den Vergleich kommt hier eine dritte "
+"Kodierung hinzu:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"**Cell-means coding**, ``0 + C(compound)``: every compound has its own indicator column, with no "
+"intercept and no omitted level. In the interaction model below only the compound main effect is "
+"written this way: the formula keeps the ``*`` operator, so each compound-by-factor slope is still "
+"a treatment contrast against A."
+msgstr ""
+"**Zellmittelwert-Kodierung** (englisch *cell-means coding*), ``0 + C(compound)``: Jede Verbindung "
+"hat ihre eigene Indikatorspalte, ohne Achsenabschnitt und ohne weggelassene Stufe. Im "
+"Wechselwirkungsmodell unten ist nur der Haupteffekt der Verbindung so geschrieben: Die Formel "
+"behält den Operator ``*``, sodass jede Steigung Verbindung mal Faktor weiterhin ein "
+"Referenzkontrast gegen A ist."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The UCLA statistical consulting group's `coding systems for categorical variables "
+"<https://stats.oarc.ucla.edu/spss/faq/coding-systems-for-categorical-variables-in-regression-"
+"analysis/>`__ page lays out these and further schemes with worked contrast matrices."
+msgstr ""
+"Die Seite der Gruppe für statistische Beratung der UCLA über `coding systems for categorical "
+"variables <https://stats.oarc.ucla.edu/spss/faq/coding-systems-for-categorical-variables-in-"
+"regression-analysis/>`__ (Kodierungen für kategoriale Variablen) beschreibt diese und weitere "
+"Schemata mit durchgerechneten Kontrastmatrizen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"As an aside, all three span the same model space: any fit written in one can be rewritten in the "
+"others, and a full-rank ordinary least squares fit returns the same predictions whichever is used."
+" A small illustration, a three-level factor and one continuous factor, makes the point and shows "
+"where it stops holding:"
+msgstr ""
+"Nebenbei bemerkt: Alle drei spannen denselben Modellraum auf. Jede Anpassung in einer Kodierung "
+"lässt sich in die anderen umschreiben, und eine gewöhnliche Kleinste-Quadrate-Anpassung mit vollem"
+" Rang liefert dieselben Vorhersagen, gleich welche man verwendet. Ein kleines Beispiel mit einem "
+"dreistufigen Faktor und einem stetigen Faktor veranschaulicht das und zeigt, wo es nicht mehr "
+"gilt:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"At three components, which is full rank for a three-term model, PLS returns the ordinary least "
+"squares fit, and the predictions agree across the two codings (the last line of the output). A PLS"
+" kept at one or two components does not: its predictions differ by 0.37 and 0.17 between sum and "
+"treatment coding. The reason is in how each method builds its fit. Ordinary least squares projects"
+" the response onto the column space of the model, and that subspace is the same for every coding, "
+"so the fitted values are identical."
+msgstr ""
+"Mit drei Komponenten, was bei einem Modell mit drei Termen der volle Rang ist, liefert PLS die "
+"gewöhnliche Kleinste-Quadrate-Anpassung, und die Vorhersagen stimmen in beiden Kodierungen überein"
+" (letzte Zeile der Ausgabe). Bei einer PLS mit nur einer oder zwei Komponenten ist das nicht so: "
+"Ihre Vorhersagen unterscheiden sich zwischen Summen- und Referenzkodierung um 0,37 und 0,17. Der "
+"Grund liegt darin, wie jede Methode ihre Anpassung aufbaut. Die gewöhnliche Methode der kleinsten "
+"Quadrate projiziert die Zielgröße auf den Spaltenraum des Modells, und dieser Unterraum ist für "
+"jede Kodierung derselbe, also sind die angepassten Werte identisch."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Projection onto the column space"
+msgstr "Projektion auf den Spaltenraum"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The columns of the model matrix span a flat subspace, a \"plane\" through the origin, inside the "
+"space in which each of the runs is one axis. That plane holds every fitted-value vector the model "
+"can produce. The data vector :math:`\\mathbf{y}` usually lies off it, so least squares takes the "
+"fitted values :math:`\\hat{\\mathbf{y}}` as the closest point on the plane: the foot of the "
+"perpendicular dropped from :math:`\\mathbf{y}`, the residual being that perpendicular. Sum, "
+"treatment, and cell-means coding are three bases for the *same* plane, and a perpendicular "
+"projection depends only on the plane, not on the basis. So :math:`\\hat{\\mathbf{y}}` is identical"
+" under all three codings; only the coefficients, its coordinates in the chosen basis, change."
+msgstr ""
+"Die Spalten der Modellmatrix spannen einen flachen Unterraum auf, eine \"Ebene\" durch den "
+"Ursprung, und zwar in dem Raum, in dem jeder Lauf eine Achse ist. Diese Ebene enthält jeden Vektor"
+" angepasster Werte, den das Modell erzeugen kann. Der Datenvektor :math:`\\mathbf{y}` liegt meist "
+"nicht auf ihr. Die Methode der kleinsten Quadrate nimmt deshalb als angepasste Werte "
+":math:`\\hat{\\mathbf{y}}` den nächstgelegenen Punkt der Ebene: den Fußpunkt des Lots von "
+":math:`\\mathbf{y}` auf die Ebene, wobei das Lot das Residuum ist. Summen-, Referenz- und "
+"Zellmittelwert-Kodierung sind drei Basen *derselben* Ebene, und eine senkrechte Projektion hängt "
+"nur von der Ebene ab, nicht von der Basis. Also ist :math:`\\hat{\\mathbf{y}}` in allen drei "
+"Kodierungen identisch; nur die Koeffizienten, seine Koordinaten in der gewählten Basis, ändern "
+"sich."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"PLS builds its components to :ref:`maximise the covariance <LVM_PLS_mathematical_interpretation>` "
+"between a score direction and the response; the leading directions depend on the actual numbers in"
+" the model matrix, which the coding sets, so a PLS truncated below full rank keeps a coding-"
+"specific summary. Scaling the columns changes their relative variance, and so changes which "
+"covariance directions the early components take up; that centring and scaling are consequential "
+"choices in a component model, not neutral preprocessing, is the subject of `Bro and Smilde (2003) "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`__. At full "
+"rank the truncation is gone and PLS spans the same space as least squares, so the dependence "
+"disappears; below full rank it remains."
+msgstr ""
+"PLS bildet seine Komponenten so, dass sie die :ref:`Kovarianz "
+"<LVM_PLS_mathematical_interpretation>` zwischen einer Score-Richtung und der Zielgröße maximieren."
+" Die ersten Richtungen hängen von den tatsächlichen Zahlen in der Modellmatrix ab, und diese legt "
+"die Kodierung fest; eine PLS mit weniger Komponenten als dem vollen Rang behält deshalb eine "
+"Zusammenfassung, die von der Kodierung abhängt. Eine Skalierung der Spalten ändert deren relative "
+"Varianz und damit, welche Kovarianzrichtungen die ersten Komponenten aufnehmen. Dass Zentrierung "
+"und Skalierung in einem Komponentenmodell Entscheidungen mit Folgen sind und keine neutrale "
+"Vorverarbeitung, ist das Thema von `Bro und Smilde (2003) "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`__. Bei "
+"vollem Rang wird nichts mehr weggelassen, und PLS spannt denselben Raum auf wie die Methode der "
+"kleinsten Quadrate, sodass die Abhängigkeit verschwindet; unterhalb des vollen Rangs bleibt sie "
+"bestehen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The interaction model here keeps six of a possible twenty-nine components, well below full rank, "
+"so the coding has an effect. Its cumulative :math:`R^2_Y` is 0.99 under every coding, but each "
+"truncation keeps a different part of the same model space. The clearest place to see the effect is"
+" the leverage diagnostic. Refitting the six-component model under each coding and reading "
+"Hotelling's :math:`T^2` per run:"
+msgstr ""
+"Das Wechselwirkungsmodell hier behält sechs von neunundzwanzig möglichen Komponenten, weit weniger"
+" als der volle Rang, deshalb wirkt sich die Kodierung aus. Sein kumuliertes :math:`R^2_Y` beträgt "
+"in jeder Kodierung 0,99, aber mit jeder Kodierung bleibt ein anderer Teil desselben Modellraums "
+"erhalten. Am deutlichsten sieht man die Auswirkung an der Hebelwirkung. Passt man das Modell mit "
+"sechs Komponenten in jeder Kodierung neu an und liest Hotellings :math:`T^2` für jeden Lauf ab, "
+"erhält man:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Under sum coding with F omitted, eight of the nine runs past the 95% :math:`T^2` limit of 11.9 are"
+" compound F, and the largest reaches 27. Omit A instead, by reversing the level order, and seven "
+"of the nine flagged runs are compound A, at a :math:`T^2` up to 29, while F now sits inside. Under"
+" treatment or cell-means coding, where no level is written at the far corner of the contrast "
+"space, six runs pass the limit, spread over several compounds, and the largest :math:`T^2` is "
+"16.5."
+msgstr ""
+"In der Summenkodierung ohne F gehören acht der neun Läufe jenseits der 95-%-Grenze für :math:`T^2`"
+" von 11,9 zu Verbindung F, und der größte Wert erreicht 27. Lässt man stattdessen A weg, indem man"
+" die Reihenfolge der Stufen umkehrt, gehören sieben der neun gekennzeichneten Läufe zu Verbindung "
+"A, mit einem :math:`T^2` bis zu 29, während F nun innerhalb der Grenze liegt. In der Referenz- und"
+" der Zellmittelwert-Kodierung, in denen keine Stufe in der entfernten Ecke des Kontrastraums "
+"liegt, überschreiten sechs Läufe die Grenze, verteilt auf mehrere Verbindungen, und das größte "
+":math:`T^2` beträgt 16,5."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The omitted level's runs carry :math:`-1` in every sum contrast, which places them at the "
+":math:`(-1, \\ldots, -1)` corner of the contrast space; ``scale=True`` puts the contrasts on a "
+"common scale, so those runs sit farthest from the centre and take the highest leverage. That "
+"effect belongs to the parameterization and moves with whichever level is omitted. This is why the "
+"diagnostics flagged F so strongly: not because of its chemical features, but because of the coding"
+" choice."
+msgstr ""
+"Die Läufe der weggelassenen Stufe haben in jedem Summenkontrast den Wert :math:`-1` und liegen "
+"damit in der Ecke :math:`(-1, \\ldots, -1)` des Kontrastraums; ``scale=True`` bringt die Kontraste"
+" auf eine gemeinsame Skala, sodass diese Läufe am weitesten von der Mitte entfernt liegen und die "
+"größte Hebelwirkung haben. Dieser Effekt gehört zur Parametrisierung und wandert mit der Stufe, "
+"die weggelassen wird. Deshalb hat die Diagnose F so deutlich gekennzeichnet: nicht wegen seiner "
+"chemischen Eigenschaften, sondern wegen der Wahl der Kodierung."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four panels of Hotelling's T2 by chromogen, one panel per coding, each with a dashed limit at "
+"11.9. Sum coding with F omitted: eight runs of F and one of B are over the limit. Sum coding with "
+"A omitted: seven runs of A and two of B. Treatment coding with A as the reference: six runs, of A,"
+" B, D and F. Cell-means coding: six runs, of A, B and D."
+msgstr ""
+"Vier Teilbilder mit Hotellings T2 je Chromogen, ein Teilbild je Kodierung, jeweils mit einer "
+"gestrichelten Grenze bei 11,9. Summenkodierung ohne F: acht Läufe von F und einer von B liegen "
+"über der Grenze. Summenkodierung ohne A: sieben Läufe von A und zwei von B. Referenzkodierung mit "
+"A als Referenz: sechs Läufe von A, B, D und F. Zellmittelwert-Kodierung: sechs Läufe von A, B und "
+"D."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Hotelling's :math:`T^2` for each run at six components, under four codings of the same interaction"
+" model. The dashed line is the 95% limit for the runs the model was fitted to (11.9). The runs far"
+" over the limit follow the omitted sum-coding level, F when F is dropped and A when A is dropped; "
+"under treatment and cell-means coding, which place no level at the far corner of the contrast "
+"space, the runs over the limit are spread over several compounds."
+msgstr ""
+"Hotellings :math:`T^2` für jeden Lauf bei sechs Komponenten, in vier Kodierungen desselben "
+"Wechselwirkungsmodells. Die gestrichelte Linie ist die 95-%-Grenze für die Läufe, an die das "
+"Modell angepasst wurde (11,9). Die Läufe weit über der Grenze folgen der in der Summenkodierung "
+"weggelassenen Stufe, F, wenn F weggelassen wird, und A, wenn A weggelassen wird; in der Referenz- "
+"und der Zellmittelwert-Kodierung, die keine Stufe in die entfernte Ecke des Kontrastraums legen, "
+"verteilen sich die Läufe über der Grenze auf mehrere Verbindungen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two things do not move with the coding. The interaction F-tests and the full-rank least-squares "
+"fitted values are the same under all three, because they use the whole column space; the "
+"coefficients differ, as coordinates in different bases. And the goal projection stays inside both "
+"limits under all three: in none of them is A the level that sum coding carries as :math:`-1` in "
+"every contrast, so compound A at the centre point keeps its :math:`T^2` below 1.5 and its SPE "
+"between 0.8 and 2.3, as the block above prints. (Omit A instead, as the second panel does, and A's"
+" own runs become the flagged ones.) The goal check the inversion relies on does not depend on the "
+"choice among the three."
+msgstr ""
+"Zwei Dinge ändern sich nicht mit der Kodierung. Die F-Tests der Wechselwirkungen und die "
+"angepassten Werte der kleinsten Quadrate mit vollem Rang sind in allen drei Kodierungen gleich, "
+"weil sie den gesamten Spaltenraum verwenden; die Koeffizienten unterscheiden sich als Koordinaten "
+"in verschiedenen Basen. Und die Projektion des Ziels bleibt in allen drei Kodierungen innerhalb "
+"beider Grenzen: In keiner von ihnen ist A die Stufe, die in der Summenkodierung in jedem Kontrast "
+"den Wert :math:`-1` hat. Verbindung A am Zentralpunkt behält deshalb ein :math:`T^2` unter 1,5 und"
+" einen SPE zwischen 0,8 und 2,3, wie der obige Codeblock ausgibt. (Lässt man stattdessen A weg, "
+"wie im zweiten Teilbild, dann werden die Läufe von A selbst gekennzeichnet.) Die Prüfung des "
+"Ziels, auf der die Inversion beruht, hängt nicht davon ab, welche der drei Kodierungen man wählt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The practical risk is a false alarm. A run past the :math:`T^2` or SPE limit is the usual signal "
+"to investigate that run, and sometimes to set it aside, and here that signal falls on the runs of "
+"the omitted level for a reason that has nothing to do with the response. Dropping compound F would"
+" be unfortunate, since the validation reveals it to be one of the closest matches to the "
+"reference. So a coding choice would remove a leading candidate."
+msgstr ""
+"Das praktische Risiko ist ein Fehlalarm. Ein Lauf jenseits der Grenze für :math:`T^2` oder SPE ist"
+" normalerweise das Signal, diesen Lauf zu untersuchen und ihn manchmal auszuschließen. Hier fällt "
+"dieses Signal auf die Läufe der weggelassenen Stufe, und zwar aus einem Grund, der nichts mit der "
+"Zielgröße zu tun hat. Verbindung F zu verwerfen wäre bedauerlich, denn die Validierung zeigt, dass"
+" sie der Referenz mit am nächsten kommt. Die Wahl der Kodierung würde also einen führenden "
+"Kandidaten ausschließen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The advice is then to try an alternative coding when unsure about removing outliers involved with "
+"coded columns in the model. Alternatively verify in the raw data, which is a step that should be "
+"done in any case when identifying an outlier. Recall designed experiments are in general sparse "
+"datasets that place runs at the edges of the region on purpose, so high leverage there is expected"
+" and is not by itself a reason to drop data. This is in contrast to analysing regular datasets "
+"that include a high degree of redundancy."
+msgstr ""
+"Der Rat lautet deshalb, eine andere Kodierung auszuprobieren, wenn man unsicher ist, ob man "
+"Ausreißer entfernen soll, die mit kodierten Spalten des Modells zusammenhängen. Alternativ prüft "
+"man die Rohdaten; das sollte man bei einem Ausreißer ohnehin immer tun. Denken Sie daran, dass "
+"geplante Versuche im Allgemeinen Datensätze mit wenigen Beobachtungen ergeben, deren Läufe "
+"absichtlich am Rand des Bereichs liegen; eine große Hebelwirkung ist dort zu erwarten und allein "
+"noch kein Grund, Daten zu entfernen. Das ist anders als bei gewöhnlichen Datensätzen, die viel "
+"Redundanz enthalten."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"What else depends on the coding is any reading taken from the truncated scores. The inversion in "
+"the next section therefore works from the predicted curve of the full-rank fit, which is the same "
+"under every coding."
+msgstr ""
+"Von der Kodierung hängt außerdem alles ab, was man aus den Scores eines Modells mit weniger "
+"Komponenten als dem vollen Rang abliest. Die Inversion im nächsten Abschnitt geht deshalb von der "
+"vorhergesagten Kurve der Anpassung mit vollem Rang aus, die in jeder Kodierung dieselbe ist."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Which compound matches the reference"
+msgstr "Welche Verbindung der Referenz entspricht"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The process factors can bring every candidate's curve to the height of the reference, and none of "
+"them can change its shape. That answers the last two questions together: each candidate has many "
+"settings that match the reference as closely as that candidate can, and the candidates differ in "
+"the mismatch that remains."
+msgstr ""
+"Die Prozessfaktoren können die Kurve jedes Kandidaten auf die Höhe der Referenz bringen, aber "
+"keiner von ihnen kann ihre Form ändern. Das beantwortet die letzten beiden Fragen zusammen: Zu "
+"jedem Kandidaten gibt es viele Einstellungen, bei denen er der Referenz so nahe kommt, wie es ihm "
+"möglich ist, und die Kandidaten unterscheiden sich in der Abweichung, die übrig bleibt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The settings come from model inversion: run the model backwards, from the desired output, the "
+"*goal*, to the factor settings that produce it. The :ref:`product-development section "
+"<LVM_model_inversion_example>` does this for a PCA model, and the method goes back to Jaeckle and "
+"MacGregor's 1998 paper on `product design through multivariate statistical analysis of process "
+"data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-"
+"analysis-of-process-data>`__. They count first how many quality dimensions can be specified "
+"independently. Here that number is smaller than the nine readings, and smaller than the four "
+"factors too."
+msgstr ""
+"Die Einstellungen kommen aus der Modellinversion: Man lässt das Modell rückwärts laufen, vom "
+"gewünschten Ergebnis, dem *Ziel*, zu den Faktoreinstellungen, die es liefern. Im :ref:`Abschnitt "
+"zur Produktentwicklung <LVM_model_inversion_example>` geschieht das für ein PCA-Modell, und die "
+"Methode geht auf den Aufsatz von Jaeckle und MacGregor aus dem Jahr 1998 zurück, `product design "
+"through multivariate statistical analysis of process data "
+"<https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-"
+"of-process-data>`__. Sie zählen zuerst, wie viele Qualitätsdimensionen sich unabhängig voneinander"
+" vorgeben lassen. Hier ist diese Zahl kleiner als die neun Messwerte und auch kleiner als die vier"
+" Faktoren."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"To find it, hold the compound fixed and ask how the predicted curve changes with one coded unit of"
+" each factor. The model has no squared terms, so the predicted curve is linear in the four "
+"factors: the curve at the centre, plus one *step* per factor. The singular values of the four "
+"steps give the size of the change in each independent direction. The model is the least squares "
+"fit of each reading, with the terms used so far:"
+msgstr ""
+"Um sie zu finden, halten wir die Verbindung fest und fragen, wie sich die vorhergesagte Kurve mit "
+"einer kodierten Einheit jedes Faktors ändert. Das Modell hat keine quadratischen Terme, die "
+"vorhergesagte Kurve ist also linear in den vier Faktoren: die Kurve in der Mitte plus ein "
+"*Schritt* je Faktor. Die Singulärwerte der vier Schritte geben die Größe der Änderung in jeder "
+"unabhängigen Richtung an. Das Modell ist die Kleinste-Quadrate-Anpassung jedes Messwerts mit den "
+"bisher verwendeten Termen:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each candidate has one direction that changes the curve, and three that do not: their singular "
+"values are the size that noise alone gives when the factors do nothing. So the data determine one "
+"thing about the settings, the height of the curve. The inversion uses that direction, leaves out "
+"the other three, and takes the smallest move from the centre that does it. The goal is compound A "
+"at the centre:"
+msgstr ""
+"Jeder Kandidat hat eine Richtung, die die Kurve ändert, und drei, die das nicht tun: Deren "
+"Singulärwerte sind so groß wie die, die allein das Rauschen ergibt, wenn die Faktoren nichts "
+"bewirken. Die Daten bestimmen also nur eines über die Einstellungen, nämlich die Höhe der Kurve. "
+"Die Inversion verwendet diese Richtung, lässt die anderen drei weg und nimmt die kleinste "
+"Verschiebung von der Mitte aus, die das Ziel erreicht. Das Ziel ist Verbindung A in der Mitte:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Settings that bring each candidate closest to the reference (chromogen A at the centre)"
+msgstr ""
+"Einstellungen, die jeden Kandidaten der Referenz (Chromogen A in der Mitte) am nächsten bringen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Concentration (µmol/L)"
+msgstr "Konzentration (µmol/L)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent (% v/v)"
+msgstr "Cosolvens (% v/v)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Temperature (°C)"
+msgstr "Temperatur (°C)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Predicted mismatch"
+msgstr "Vorhergesagte Abweichung"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Mismatch in the true model"
+msgstr "Abweichung im wahren Modell"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A (reference)"
+msgstr "A (Referenz)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.0"
+msgstr "5,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "15.0"
+msgstr "15,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.5"
+msgstr "5,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "25.0"
+msgstr "25,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4.8"
+msgstr "4,8"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "15.2"
+msgstr "15,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "24.9"
+msgstr "24,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.011"
+msgstr "0,011"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.017"
+msgstr "0,017"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.2"
+msgstr "5,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "14.7"
+msgstr "14,7"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.4"
+msgstr "5,4"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "24.8"
+msgstr "24,8"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.043"
+msgstr "0,043"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.034"
+msgstr "0,034"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4.6"
+msgstr "4,6"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "15.7"
+msgstr "15,7"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.6"
+msgstr "5,6"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "24.6"
+msgstr "24,6"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.052"
+msgstr "0,052"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.058"
+msgstr "0,058"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4.5"
+msgstr "4,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "16.0"
+msgstr "16,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "5.7"
+msgstr "5,7"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "24.4"
+msgstr "24,4"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.078"
+msgstr "0,078"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.083"
+msgstr "0,083"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "3.9"
+msgstr "3,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.094"
+msgstr "0,094"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.095"
+msgstr "0,095"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Every recipe is inside the studied ranges, and none moves a factor by more than 0.37 coded units. "
+"The mismatch is the root-mean-square gap to the reference curve over ``t1`` to ``t9``, in "
+"absorbance: as the model predicts it, and when the recipe is put into the true model, which in a "
+"laboratory would be a confirmation run. B comes closest, at about half the measurement noise of "
+"0.03. F is at about once the noise, C at twice, and D and E at about three times."
+msgstr ""
+"Jede Rezeptur liegt innerhalb der untersuchten Bereiche, und keine verschiebt einen Faktor um mehr"
+" als 0,37 kodierte Einheiten. Die Abweichung ist die Wurzel aus der mittleren quadratischen "
+"Differenz zur Referenzkurve über ``t1`` bis ``t9``, in Absorbanz: einmal so, wie das Modell sie "
+"vorhersagt, und einmal, wenn die Rezeptur in das wahre Modell eingesetzt wird, was in einem Labor "
+"ein Bestätigungslauf wäre. B kommt am nächsten, mit etwa der Hälfte des Messrauschens von 0,03. F "
+"liegt etwa beim Einfachen des Rauschens, C beim Doppelten und D und E etwa beim Dreifachen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"An inversion that uses all four directions also tries to remove the difference in shape, which no "
+"setting can do. Least squares then makes large moves in the three directions that hardly change "
+"the curve, and noise decides those moves. To see it, measure the same sixty runs again, forty "
+"times, and invert each new set of curves both ways:"
+msgstr ""
+"Eine Inversion, die alle vier Richtungen verwendet, versucht auch, den Formunterschied zu "
+"beseitigen, was mit keiner Einstellung möglich ist. Die Methode der kleinsten Quadrate macht dann "
+"große Schritte in den drei Richtungen, die die Kurve kaum ändern, und diese Schritte bestimmt das "
+"Rauschen. Um das zu sehen, messen wir dieselben sechzig Läufe vierzigmal neu und invertieren jeden"
+" neuen Satz von Kurven auf beide Arten:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Eight panels in two rows, one column per process factor, each with one row of dots per candidate "
+"and the studied range shaded. Top row, all four directions: the forty settings of each candidate "
+"scatter over many coded units, far outside the studied range, and ten settings lie beyond 8 coded "
+"units. Bottom row, one direction: the forty settings of each candidate lie almost on top of each "
+"other, near the centre of the studied range."
+msgstr ""
+"Acht Teilbilder in zwei Reihen, eine Spalte je Prozessfaktor, jedes mit einer Punktreihe je "
+"Kandidat und dem untersuchten Bereich als schattierter Fläche. Obere Reihe, alle vier Richtungen: "
+"Die vierzig Einstellungen jedes Kandidaten streuen über viele kodierte Einheiten, weit außerhalb "
+"des untersuchten Bereichs, und zehn Einstellungen liegen jenseits von 8 kodierten Einheiten. "
+"Untere Reihe, eine Richtung: Die vierzig Einstellungen jedes Kandidaten liegen fast übereinander, "
+"nahe der Mitte des untersuchten Bereichs."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The settings that match the reference, from forty repeats of the same sixty runs with new noise. "
+"Top: solving for all four directions. Bottom: using only the direction that the data determine, "
+"which gives the same settings every time."
+msgstr ""
+"Die Einstellungen, die der Referenz entsprechen, aus vierzig Wiederholungen derselben sechzig "
+"Läufe mit neuem Rauschen. Oben: Lösung für alle vier Richtungen. Unten: nur mit der Richtung, die "
+"durch die Daten bestimmt ist; das ergibt jedes Mal dieselben Einstellungen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The three directions that do not change the curve are useful: they are the *operating window* of "
+"each candidate, the settings that give the same curve. The choice among them can be made on other "
+"grounds. `Muteki and MacGregor (2007) <https://literature.learnche.org/item/170/sequential-design-"
+"of-mixture-experiments-for-the-development-of-new-products>`__ pose an inversion as a constrained "
+"optimization, with bounds that keep the solution where the model is valid. Here, keep the co-"
+"solvent and the temperature, which are slow to change, at their centre, and look for the recipe "
+"that uses the least chromogen. The predicted curve is linear in the factors, so this is a linear "
+"programme: minimize the concentration, subject to the required move along the one direction and to"
+" the studied ranges:"
+msgstr ""
+"Die drei Richtungen, die die Kurve nicht ändern, sind nützlich: Sie bilden den *Betriebsbereich* "
+"jedes Kandidaten, also die Einstellungen, die dieselbe Kurve ergeben. Zwischen ihnen kann man nach"
+" anderen Gesichtspunkten wählen. `Muteki und MacGregor (2007) "
+"<https://literature.learnche.org/item/170/sequential-design-of-mixture-experiments-for-the-"
+"development-of-new-products>`__ formulieren die Inversion als Optimierung mit Nebenbedingungen, "
+"deren Grenzen die Lösung dort halten, wo das Modell gültig ist. Hier halten wir das Cosolvens und "
+"die Temperatur, die sich nur langsam ändern lassen, in ihrer Mitte und suchen die Rezeptur, die am"
+" wenigsten Chromogen verbraucht. Die vorhergesagte Kurve ist linear in den Faktoren, deshalb ist "
+"das ein lineares Programm: die Konzentration minimieren, unter den Nebenbedingungen der verlangten"
+" Verschiebung entlang der einen Richtung und der untersuchten Bereiche:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The match is as close as before, with 1.1 to 3.0 µmol/L less chromogen than at the centre. A lower"
+" pH deepens the colour of every candidate, and takes the place of part of the concentration. These"
+" recipes lie at the edge of the studied ranges, where the predictions are less precise, so they "
+"need a confirmation run."
+msgstr ""
+"Die Übereinstimmung ist so gut wie zuvor, mit 1,1 bis 3,0 µmol/L weniger Chromogen als in der "
+"Mitte. Ein niedrigerer pH-Wert vertieft die Farbe jedes Kandidaten und ersetzt einen Teil der "
+"Konzentration. Diese Rezepturen liegen am Rand der untersuchten Bereiche, wo die Vorhersagen "
+"weniger präzise sind; sie brauchen deshalb einen Bestätigungslauf."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Concentration, from 2 to 8 µmol/L, against pH, from 4 to 7, with one rising straight line for each"
+" candidate, B to F. A star marks the reference at pH 5.5 and 5 µmol/L. An open circle marks the "
+"lowest concentration on each line: for B, F and E at pH 4, with 3.9, 3.4 and 3.1 µmol/L; for C and"
+" D at 2 µmol/L, with a pH of 4.1 and 4.3."
+msgstr ""
+"Konzentration von 2 bis 8 µmol/L gegen den pH-Wert von 4 bis 7, mit einer steigenden Geraden für "
+"jeden Kandidaten, B bis F. Ein Stern kennzeichnet die Referenz bei pH 5,5 und 5 µmol/L. Ein "
+"offener Kreis kennzeichnet die niedrigste Konzentration auf jeder Geraden: für B, F und E bei pH 4"
+" mit 3,9, 3,4 und 3,1 µmol/L; für C und D bei 2 µmol/L mit einem pH-Wert von 4,1 und 4,3."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The operating window of each candidate, with the co-solvent and the temperature at their centre. "
+"Every setting on a candidate's line brings it equally close to the reference (star). The open "
+"circles mark the recipe with the least chromogen."
+msgstr ""
+"Der Betriebsbereich jedes Kandidaten, mit dem Cosolvens und der Temperatur in ihrer Mitte. Jede "
+"Einstellung auf der Geraden eines Kandidaten bringt ihn der Referenz (Stern) gleich nahe. Die "
+"offenen Kreise kennzeichnen die Rezeptur mit dem wenigsten Chromogen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Adding a new chromogen"
+msgstr "Ein neues Chromogen hinzufügen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The six compounds were fixed when the design was built. Suppose a seventh, G, becomes available "
+"after the study. Two practical questions follow: how does each of the three coding options we have"
+" seen take a new level in, and how many runs does it take to place G in the model. Writing the "
+"seven-level factor three ways shows what each coding does with it:"
+msgstr ""
+"Die sechs Verbindungen standen fest, als der Versuchsplan erstellt wurde. Angenommen, nach der "
+"Studie wird eine siebte verfügbar, G. Daraus ergeben sich zwei praktische Fragen: Wie nimmt jede "
+"der drei Kodierungen, die wir gesehen haben, eine neue Stufe auf, und wie viele Läufe sind nötig, "
+"um G in das Modell aufzunehmen? Schreibt man den Faktor mit sieben Stufen auf drei Arten, sieht "
+"man, was jede Kodierung mit der neuen Stufe macht:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Does adding compound G force any re-coding of the existing sixty runs?"
+msgstr "Müssen die vorhandenen sechzig Läufe neu kodiert werden, wenn Verbindung G hinzukommt?"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Sum (effects)"
+msgstr "Summe (Effekte)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Treatment"
+msgstr "Referenz"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Cell-means"
+msgstr "Zellmittelwerte"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "existing (1-60)"
+msgstr "vorhanden (1-60)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "after G"
+msgstr "nach G"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "own"
+msgstr "eigen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "baseline"
+msgstr "Bezug"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "omitted"
+msgstr "weggelassen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"In the table, \"own\" is that compound's own contrast (sum, treatment) or indicator (cell-means), "
+"\"baseline\" is the treatment reference, and \"-\" marks a compound not yet in the model. Where a "
+"compound's entry changes between its two columns, the existing sixty rows must be re-coded."
+msgstr ""
+"In der Tabelle bedeutet \"eigen\" den eigenen Kontrast dieser Verbindung (Summe, Referenz) oder "
+"ihren eigenen Indikator (Zellmittelwerte), \"Bezug\" die Referenzstufe der Referenzkodierung, und "
+"\"-\" eine Verbindung, die noch nicht im Modell ist. Wo sich der Eintrag einer Verbindung zwischen"
+" ihren beiden Spalten ändert, müssen die vorhandenen sechzig Zeilen neu kodiert werden."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each coding now has one more column, but they differ in what happens to the six compounds already "
+"in the model. Under cell-means a column for G appears, its own indicator, and the A-to-F "
+"indicators keep their values. Under treatment coding a column for G appears too, the contrast of G"
+" against the reference A, and the existing contrasts keep their meaning. Under sum coding no "
+"column for G appears at all: G becomes the omitted level, carried as the negative sum of the "
+"others, and the new column belongs to F, which the six-level model had omitted. Every existing "
+"departure is now measured against an average that includes G, so all six are redefined. For "
+"carrying the fitted results forward, treatment and cell-means leave what is already known "
+"untouched; sum coding rewrites it."
+msgstr ""
+"Jede Kodierung hat nun eine Spalte mehr, aber sie unterscheiden sich darin, was mit den sechs "
+"Verbindungen geschieht, die bereits im Modell sind. Bei der Zellmittelwert-Kodierung kommt eine "
+"Spalte für G hinzu, sein eigener Indikator, und die Indikatoren A bis F behalten ihre Werte. Auch "
+"bei der Referenzkodierung kommt eine Spalte für G hinzu, der Kontrast von G gegen die Referenz A, "
+"und die vorhandenen Kontraste behalten ihre Bedeutung. Bei der Summenkodierung kommt gar keine "
+"Spalte für G hinzu: G wird zur weggelassenen Stufe, geführt als negative Summe der anderen, und "
+"die neue Spalte gehört zu F, das im Modell mit sechs Stufen weggelassen war. Jede vorhandene "
+"Abweichung wird nun gegen einen Mittelwert gemessen, der G einschließt; alle sechs werden also neu"
+" definiert. Will man die angepassten Ergebnisse weiterverwenden, lassen Referenz- und "
+"Zellmittelwert-Kodierung unberührt, was bereits bekannt ist; die Summenkodierung schreibt es um."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The efficient route is to augment the existing design rather than start again. The number of new "
+"runs follows from how many terms G brings. The model gives each compound its own mean and its own "
+"slopes on the four process factors, so G carries five terms. Five terms need at least five runs of"
+" G, with every factor at two levels. Five runs estimate the five terms and leave nothing over to "
+"check them; eight give three residual degrees of freedom to test the fit. Showing curvature would "
+"also need centre runs."
+msgstr ""
+"Der effiziente Weg ist, den vorhandenen Versuchsplan zu erweitern und nicht von vorn zu beginnen. "
+"Die Anzahl der neuen Läufe ergibt sich daraus, wie viele Terme G mitbringt. Das Modell gibt jeder "
+"Verbindung ihren eigenen Mittelwert und ihre eigenen Steigungen für die vier Prozessfaktoren; G "
+"bringt also fünf Terme mit. Fünf Terme brauchen mindestens fünf Läufe mit G, mit jedem Faktor auf "
+"zwei Stufen. Fünf Läufe schätzen die fünf Terme und lassen nichts übrig, um sie zu überprüfen; "
+"acht ergeben drei Freiheitsgrade der Residuen, mit denen sich die Anpassung testen lässt. Um eine "
+"Krümmung zu zeigen, wären auch Zentralpunktläufe nötig."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Those runs have to use G. None of the sixty existing runs did, so G's mean and slopes cannot be "
+"read from them. What the sixty runs still provide is a pooled estimate of the measurement error, "
+"which tightens the tests on G's five terms from only a handful of runs. Holding the sixty runs "
+"fixed and adding a small G block is the ``fixed_runs`` (prior) path of the optimal-design "
+"construction: the new runs are placed to estimate G's terms with the least added variance, given "
+"what the sixty already cover. Under cell-means or treatment coding the sixty runs enter the refit "
+"unchanged; under sum coding the matrix is re-referenced first."
+msgstr ""
+"Diese Läufe müssen G verwenden. Keiner der sechzig vorhandenen Läufe tat das, deshalb lassen sich "
+"Mittelwert und Steigungen von G nicht aus ihnen ablesen. Was die sechzig Läufe weiterhin liefern, "
+"ist eine gepoolte Schätzung des Messfehlers, die die Tests der fünf Terme von G schon mit wenigen "
+"Läufen schärfer macht. Die sechzig Läufe festzuhalten und einen kleinen G-Block hinzuzufügen ist "
+"der Weg über ``fixed_runs`` (vorhandene Läufe) bei der Konstruktion des optimalen Versuchsplans: "
+"Die neuen Läufe werden so platziert, dass sie die Terme von G mit der geringsten zusätzlichen "
+"Varianz schätzen, wenn man berücksichtigt, was die sechzig bereits abdecken. In der "
+"Zellmittelwert- oder der Referenzkodierung gehen die sechzig Läufe unverändert in die neue "
+"Anpassung ein; in der Summenkodierung muss die Matrix zuerst neu bezogen werden."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"To see what the extra runs buy, hold the sixty runs fixed and add a G block of two sizes: the "
+"five-run minimum, as the five corners that estimate the terms most precisely together, and an "
+"eight-run half fraction of the :math:`2^4` factorial. Then score each augmented design against the"
+" seven-level interaction model:"
+msgstr ""
+"Um zu sehen, was die zusätzlichen Läufe bringen, halten wir die sechzig Läufe fest und fügen einen"
+" G-Block in zwei Größen hinzu: das Minimum von fünf Läufen, und zwar die fünf Ecken, die die Terme"
+" gemeinsam am präzisesten schätzen, und eine Halbfraktion mit acht Läufen des faktoriellen "
+":math:`2^4`-Versuchsplans. Dann bewerten wir jeden erweiterten Versuchsplan mit dem "
+"Wechselwirkungsmodell mit sieben Stufen:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design quality before and after adding compound G (interaction model)"
+msgstr ""
+"Qualität des Versuchsplans vor und nach dem Hinzufügen von Verbindung G (Wechselwirkungsmodell)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Criterion"
+msgstr "Kriterium"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Base (60, A-F)"
+msgstr "Basis (60, A-F)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` D-efficiency"
+msgstr ":math:`\\uparrow` D-Effizienz"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "74.1"
+msgstr "74,1"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "74.8"
+msgstr "74,8"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "77.2"
+msgstr "77,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.299"
+msgstr "0,299"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.331"
+msgstr "0,331"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.298"
+msgstr "0,298"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` G-efficiency"
+msgstr ":math:`\\uparrow` G-Effizienz"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "51.0"
+msgstr "51,0"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "44.1"
+msgstr "44,1"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "52.5"
+msgstr "52,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.29"
+msgstr "0,29"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.31"
+msgstr "0,31"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.98"
+msgstr "0,98"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.22"
+msgstr "1,22"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The base column scores the six-level interaction model (29 terms); with no G runs it cannot "
+"estimate the seven-level model at all, so G runs must be added; the sixty runs are kept because "
+"they already estimate the other terms and the error variance. The +5 and +8 columns score that "
+"seven-level model (34 terms), so the base and augmented columns carry a different number of "
+"parameters and are not directly comparable."
+msgstr ""
+"Die Basisspalte bewertet das Wechselwirkungsmodell mit sechs Stufen (29 Terme). Ohne Läufe mit G "
+"kann sie das Modell mit sieben Stufen gar nicht schätzen, also müssen Läufe mit G hinzukommen; die"
+" sechzig Läufe werden behalten, weil sie die übrigen Terme und die Fehlervarianz bereits schätzen."
+" Die Spalten +5 und +8 bewerten dieses Modell mit sieben Stufen (34 Terme). Die Basisspalte und "
+"die erweiterten Spalten haben also verschiedene Anzahlen von Parametern und sind nicht direkt "
+"vergleichbar."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The D-efficiency row has the compound in :ref:`orthogonal coding <DOE-orthogonal-coding>`, as in "
+"the design scoring at the start, and its :math:`1/p` root allows for the number of terms: the "
+"five-run block leaves it nearly unchanged and the eight-run block raises it. It is worth recalling"
+" what the two criteria measure. D-optimality maximizes the information determinant "
+":math:`|\\mathbf{X}^T\\mathbf{X}|`, which sharpens the coefficient estimates; I-optimality "
+"minimizes the prediction variance averaged over the factor region. The aim here is to predict the "
+"colour-development curve across that region, not to pin down coefficients as precisely as "
+"possible, so the average prediction variance is the row to watch."
+msgstr ""
+"In der Zeile der D-Effizienz ist die Verbindung :ref:`orthogonal kodiert <DOE-orthogonal-coding>`,"
+" wie bei der Bewertung des Versuchsplans am Anfang, und die Wurzel :math:`1/p` berücksichtigt die "
+"Anzahl der Terme: Der Block mit fünf Läufen lässt sie nahezu unverändert, und der Block mit acht "
+"Läufen erhöht sie. Es lohnt sich, daran zu erinnern, was die beiden Kriterien messen. Die "
+"D-Optimalität maximiert die Informationsdeterminante :math:`|\\mathbf{X}^T\\mathbf{X}|`, was die "
+"Schätzungen der Koeffizienten präziser macht; die I-Optimalität minimiert die über den "
+"Faktorbereich gemittelte Vorhersagevarianz. Hier soll die Farbentwicklungskurve über diesen "
+"Bereich vorhergesagt werden, und nicht jeder Koeffizient so präzise wie möglich bestimmt werden. "
+"Deshalb ist die mittlere Vorhersagevarianz die Zeile, auf die es ankommt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The eight-run block gives a lower average prediction variance than the five-run block (0.298 "
+"against 0.331); it also lowers the worst-case prediction variance (FDS max 0.98 against 1.22) and "
+"buys residual degrees of freedom to check G's fit. These numbers use the interaction model "
+"throughout, so they are not comparable to the quadratic-model scores of the six-level design; the "
+"five-run count itself is a property of the smaller interaction model."
+msgstr ""
+"Der Block mit acht Läufen ergibt eine niedrigere mittlere Vorhersagevarianz als der Block mit fünf"
+" Läufen (0,298 gegenüber 0,331); er senkt auch die Vorhersagevarianz im ungünstigsten Fall (FDS-"
+"Maximum 0,98 gegenüber 1,22) und liefert Freiheitsgrade der Residuen, mit denen sich die Anpassung"
+" von G prüfen lässt. Diese Zahlen verwenden durchgehend das Wechselwirkungsmodell und sind deshalb"
+" nicht mit den Bewertungen des Versuchsplans mit sechs Stufen für das quadratische Modell "
+"vergleichbar; die Anzahl von fünf Läufen ist selbst eine Eigenschaft des kleineren "
+"Wechselwirkungsmodells."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"One route could place G before any run. If the compounds carried measured molecular descriptors, a"
+" model built on those descriptors could predict G from its structure, a prediction to be confirmed"
+" by a few runs. This is the statistical molecular design that `Muteki, MacGregor and Ueda (2007) "
+"<https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-"
+"selection-of-ingredients-and-their-ratios>`__ combine with mixture designs. Here the compounds are"
+" unordered categories with no descriptors, so each one is independent and G is known only once it "
+"is run."
+msgstr ""
+"Auf einem Weg ließe sich G noch vor dem ersten Lauf einordnen. Hätten die Verbindungen gemessene "
+"molekulare Deskriptoren, könnte ein Modell mit diesen Deskriptoren G aus seiner Struktur "
+"vorhersagen, und diese Vorhersage wäre mit einigen Läufen zu bestätigen. Das ist die statistische "
+"Versuchsplanung mit Molekülen (*statistical molecular design*), die `Muteki, MacGregor und Ueda "
+"(2007) <https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-"
+"selection-of-ingredients-and-their-ratios>`__ mit Versuchsplänen für Mischungen kombinieren. Hier "
+"sind die Verbindungen ungeordnete Kategorien ohne Deskriptoren; jede ist also unabhängig, und G "
+"ist erst bekannt, wenn Läufe damit durchgeführt wurden."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Checking the inversion against the known ground truth"
+msgstr "Die Inversion am bekannten wahren Modell prüfen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Because the curves here are generated from a known ground truth, the inverted settings can be "
+"checked against the best that any setting could give. The process factors move only the amplitude,"
+" so how close a candidate can come is set by its fixed shape, its late-time drift. Its *best "
+"attainable match* is the smallest root-mean-square deviation from the reference, over the "
+"developed curve, at any amplitude:"
+msgstr ""
+"Weil die Kurven hier aus einem bekannten wahren Modell erzeugt werden, lassen sich die durch "
+"Inversion gefundenen Einstellungen mit dem Besten vergleichen, das irgendeine Einstellung "
+"erreichen könnte. Die Prozessfaktoren verändern nur die Amplitude. Wie nahe ein Kandidat kommen "
+"kann, ist deshalb durch seine feste Form vorgegeben, durch seine Drift bei späten Zeiten. Seine "
+"*bestmögliche Übereinstimmung* ist die kleinste Wurzel der mittleren quadratischen Abweichung von "
+"der Referenz über die entwickelte Kurve, bei beliebiger Amplitude:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The inverted settings come within 0.002 of the best attainable match of every candidate. What "
+"remains is the drift, and the candidates line up by its size:"
+msgstr ""
+"Die durch Inversion gefundenen Einstellungen liegen bei jedem Kandidaten höchstens 0,002 von der "
+"bestmöglichen Übereinstimmung entfernt. Was übrig bleibt, ist die Drift, und die Kandidaten ordnen"
+" sich nach ihrer Größe:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "How close each candidate can be brought to the reference (developed curve, t1 onward)"
+msgstr "Wie nahe jeder Kandidat an die Referenz gebracht werden kann (entwickelte Kurve, ab t1)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Late-time drift"
+msgstr "Drift bei späten Zeiten"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Best emulation RMSE"
+msgstr "RMSE der besten Nachbildung"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "In units of the noise (0.03)"
+msgstr "In Einheiten des Rauschens (0,03)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.00"
+msgstr "0,00"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.05"
+msgstr "+0,05"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.015"
+msgstr "0,015"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.5"
+msgstr "0,5"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.10"
+msgstr "-0,10"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.033"
+msgstr "0,033"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.1"
+msgstr "1,1"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.20"
+msgstr "+0,20"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "1.9"
+msgstr "1,9"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.30"
+msgstr "+0,30"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "2.8"
+msgstr "2,8"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.35"
+msgstr "+0,35"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "3.2"
+msgstr "3,2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: absorbance against time point for the reference curve of chromogen A and the "
+"closest curve of each candidate; the curves cross near time point 6 and fan out after it. Right: "
+"the emulation error of each candidate, as an RMSE, with vertical lines at one and at two times the"
+" noise; B has the lowest error and is the only candidate below one times the noise, followed by F,"
+" C, D and E."
+msgstr ""
+"Zwei Teilbilder. Links: Absorbanz gegen Zeitpunkt für die Referenzkurve von Chromogen A und die "
+"nächstgelegene Kurve jedes Kandidaten; die Kurven kreuzen sich nahe Zeitpunkt 6 und laufen danach "
+"auseinander. Rechts: der Nachbildungsfehler jedes Kandidaten als RMSE, mit senkrechten Linien beim"
+" Einfachen und beim Doppelten des Rauschens; B hat den kleinsten Fehler und liegt als einziger "
+"Kandidat unter dem Einfachen des Rauschens, gefolgt von F, C, D und E."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the reference curve (chromogen A at the centre point) with the closest emulation each "
+"candidate can reach, the best amplitude for its fixed shape. The candidates track the reference "
+"early and separate at the tail, by their late-time drift. Right: the error against the "
+"measurement-noise scale, for each candidate's best attainable match (open marker) and for its "
+"inverted settings in the true model (filled marker), ordered by drift. The two markers of a "
+"candidate almost coincide."
+msgstr ""
+"Links: die Referenzkurve (Chromogen A am Zentralpunkt) mit der besten Nachbildung, die jeder "
+"Kandidat erreichen kann, also mit der besten Amplitude für seine feste Form. Die Kandidaten folgen"
+" der Referenz am Anfang und trennen sich am Ende durch ihre Drift bei späten Zeiten. Rechts: der "
+"Fehler im Vergleich zum Messrauschen, für die bestmögliche Übereinstimmung jedes Kandidaten "
+"(offene Markierung) und für die durch Inversion gefundenen Einstellungen im wahren Modell "
+"(gefüllte Markierung), geordnet nach der Drift. Die beiden Markierungen eines Kandidaten fallen "
+"fast zusammen."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The developed part of the curve makes the accuracy plainer. Dropping the first time point, where "
+"every curve is near zero, and tightening the vertical axis to the plotted range (so it does not "
+"start at zero) shows the closest curve each candidate could give at any amplitude, computed from "
+"the generating model, against the reference at the scale of the differences that remain:"
+msgstr ""
+"Der entwickelte Teil der Kurve macht die Genauigkeit deutlicher. Lässt man den ersten Zeitpunkt "
+"weg, an dem jede Kurve nahe null ist, und beschränkt die senkrechte Achse auf den dargestellten "
+"Bereich (sodass sie nicht bei null beginnt), dann sieht man die nächstgelegene Kurve, die jeder "
+"Kandidat bei beliebiger Amplitude liefern könnte, berechnet aus dem erzeugenden Modell, im "
+"Vergleich zur Referenz und in der Größenordnung der verbleibenden Unterschiede:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"At this scale B and F sit on the reference through the developed curve, and C stays within a "
+"narrow band; D and E separate at the tail, the late-time drift amplitude cannot remove."
+msgstr ""
+"In diesem Maßstab liegen B und F über die ganze entwickelte Kurve auf der Referenz, und C bleibt "
+"in einem schmalen Band; D und E trennen sich am Ende durch die Drift bei späten Zeiten, die sich "
+"mit der Amplitude nicht beseitigen lässt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Absorbance against time point, from 1 to 9, for the reference curve of chromogen A and the closest"
+" curve of each of the five candidates, on a vertical axis from about 0.35 to 1.15. The curve of B "
+"stays closest to the reference. The curve of F is above the reference until time point 6 and below"
+" it after; the curves of C, D and E are below the reference until time point 6 and above it after."
+msgstr ""
+"Absorbanz gegen Zeitpunkt, von 1 bis 9, für die Referenzkurve von Chromogen A und die "
+"nächstgelegene Kurve jedes der fünf Kandidaten, auf einer senkrechten Achse von etwa 0,35 bis "
+"1,15. Die Kurve von B bleibt der Referenz am nächsten. Die Kurve von F liegt bis Zeitpunkt 6 über "
+"der Referenz und danach darunter; die Kurven von C, D und E liegen bis Zeitpunkt 6 unter der "
+"Referenz und danach darüber."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The developed part of the curve (t0 omitted, vertical axis tightened to the plotted range so it "
+"excludes zero), showing the closest curve each candidate could give at any amplitude, computed "
+"from the generating model, against the reference. B and F track the reference across the whole "
+"developed curve; C stays close; D and E lift away at the tail, by their late-time drift. The "
+"legend gives each candidate's RMSE to the reference."
+msgstr ""
+"Der entwickelte Teil der Kurve (t0 weggelassen, senkrechte Achse auf den dargestellten Bereich "
+"beschränkt, sodass sie die Null nicht enthält) mit der nächstgelegenen Kurve, die jeder Kandidat "
+"bei beliebiger Amplitude liefern könnte, berechnet aus dem erzeugenden Modell, im Vergleich zur "
+"Referenz. B und F folgen der Referenz über die ganze entwickelte Kurve; C bleibt in der Nähe; D "
+"und E entfernen sich am Ende nach oben, durch ihre Drift bei späten Zeiten. Die Legende gibt für "
+"jeden Kandidaten den RMSE gegenüber der Referenz an."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"So the answer to which compound matches the reference is a ranking by the shape of the curve: B is"
+" closest, then F, then C, while D and E stay at about three times the noise however the factors "
+"are set. The settings do not separate the candidates, since each one reaches its best match inside"
+" the studied ranges. Another candidate is worth testing if its curve has the shape of the "
+"reference, whatever its height."
+msgstr ""
+"Die Antwort auf die Frage, welche Verbindung der Referenz entspricht, ist also eine Rangfolge nach"
+" der Form der Kurve: B ist am nächsten, dann F, dann C, während D und E etwa beim Dreifachen des "
+"Rauschens bleiben, gleich wie die Faktoren eingestellt werden. Die Einstellungen trennen die "
+"Kandidaten nicht, da jeder seine beste Übereinstimmung innerhalb der untersuchten Bereiche "
+"erreicht. Es lohnt sich, einen weiteren Kandidaten zu testen, wenn seine Kurve die Form der "
+"Referenz hat, gleich welche Höhe sie hat."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The model that generated the data"
+msgstr "Das Modell, das die Daten erzeugt hat"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Because the study was simulated, the model that generated the curves is known, and the recovered "
+"results can be set against it. Each curve was built from three parts: a common rise-to-plateau "
+"shape, a compound-specific late-time drift added to that shape, and an amplitude that scales the "
+"whole curve. The amplitude is linear in the coded factors, with a concentration slope shared by "
+"every compound and per-compound slopes on co-solvent, pH and temperature. Compound A, the "
+"reference, has zero drift; the analogs drift by the amounts set at the start:"
+msgstr ""
+"Weil die Studie simuliert wurde, ist das Modell bekannt, das die Kurven erzeugt hat, und die "
+"gefundenen Ergebnisse lassen sich damit vergleichen. Jede Kurve wurde aus drei Teilen aufgebaut: "
+"einer gemeinsamen Form mit Anstieg bis zum Plateau, einer für jede Verbindung eigenen Drift bei "
+"späten Zeiten, die zu dieser Form addiert wird, und einer Amplitude, die die ganze Kurve skaliert."
+" Die Amplitude ist linear in den kodierten Faktoren, mit einer Steigung der Konzentration, die für"
+" alle Verbindungen gleich ist, und eigenen Steigungen je Verbindung für Cosolvens, pH-Wert und "
+"Temperatur. Verbindung A, die Referenz, hat die Drift null; die Analoga driften um die am Anfang "
+"festgelegten Beträge:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The generative model: late-time drift and the amplitude slopes on the coded factors"
+msgstr ""
+"Das erzeugende Modell: Drift bei späten Zeiten und die Steigungen der Amplitude für die kodierten "
+"Faktoren"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent"
+msgstr "Cosolvens"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "0.35"
+msgstr "0,35"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.05"
+msgstr "-0,05"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.06"
+msgstr "-0,06"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.02"
+msgstr "+0,02"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.08"
+msgstr "-0,08"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.03"
+msgstr "+0,03"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.20"
+msgstr "-0,20"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.28"
+msgstr "-0,28"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.12"
+msgstr "+0,12"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.25"
+msgstr "-0,25"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.30"
+msgstr "-0,30"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "+0.14"
+msgstr "+0,14"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.15"
+msgstr "-0,15"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "-0.22"
+msgstr "-0,22"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Set against what the analysis recovered, the generative model lines up on the readings the study "
+"leaned on. The drift column orders the compounds B, F, C, D, E by distance from the reference, the"
+" same order the ground-truth inversion check produced, and A's zero drift is why it serves as the "
+"reference. The concentration slope is shared and positive, matching the single amplitude direction"
+" the first PLS component picked out. Across the six compounds the per-compound slopes spread most "
+"on pH, which also has the largest interaction F-test; the spreads on temperature and co-solvent "
+"are closer to each other, and their two F-tests tie at 154. The recovered coefficients are "
+"departures from the average compound rather than the raw slopes, so they do not equal the table "
+"entries term for term, but their signs and relative sizes track it. They are also coefficients of "
+"the peak, which is the amplitude multiplied by the largest value of the compound's shape (1 plus "
+"the drift for a compound that drifts upward): that factor scales every slope, and it gives the "
+"compounds different mean peaks although the generating amplitude has no compound main effect. The "
+"compound-by-concentration interaction of the peak comes from the same product: the amplitude has "
+"one concentration slope, and the drift multiplies it by a different factor for each compound."
+msgstr ""
+"Vergleicht man das erzeugende Modell mit dem, was die Analyse gefunden hat, so stimmen die "
+"Ergebnisse überein, auf die sich die Studie gestützt hat. Die Drift-Spalte ordnet die Verbindungen"
+" nach ihrem Abstand von der Referenz als B, F, C, D, E; das ist dieselbe Reihenfolge wie bei der "
+"Prüfung der Inversion am wahren Modell, und wegen seiner Drift von null dient A als Referenz. Die "
+"Steigung der Konzentration ist für alle gleich und positiv, passend zu der einen "
+"Amplitudenrichtung, die die erste PLS-Komponente gefunden hat. Über die sechs Verbindungen streuen"
+" die eigenen Steigungen beim pH-Wert am stärksten, der auch den größten F-Wert der "
+"Wechselwirkungen hat; die Streuungen bei Temperatur und Cosolvens liegen näher beieinander, und "
+"ihre beiden F-Werte sind mit 154 gleich. Die gefundenen Koeffizienten sind Abweichungen von der "
+"durchschnittlichen Verbindung und nicht die ursprünglichen Steigungen. Sie stimmen deshalb nicht "
+"Term für Term mit den Tabelleneinträgen überein, aber ihre Vorzeichen und relativen Größen "
+"entsprechen ihnen. Außerdem sind es Koeffizienten des Maximums, und dieses ist die Amplitude "
+"multipliziert mit dem größten Wert der Form der Verbindung (1 plus die Drift bei einer Verbindung,"
+" die nach oben driftet): Dieser Faktor skaliert jede Steigung, und er gibt den Verbindungen "
+"verschiedene mittlere Maxima, obwohl die erzeugende Amplitude keinen Haupteffekt der Verbindung "
+"hat. Die Wechselwirkung zwischen Verbindung und Konzentration beim Maximum stammt aus demselben "
+"Produkt: Die Amplitude hat eine einzige Steigung der Konzentration, und die Drift multipliziert "
+"sie für jede Verbindung mit einem anderen Faktor."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A single design, several questions"
+msgstr "Ein einziger Versuchsplan, mehrere Fragen"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"One run of ``generate_design`` produced a sixty-run split-plot design over a six-level categorical"
+" factor and four continuous factors, scored for prediction variance with ``evaluate_design``, and "
+"the ten-point response was modelled with ``PLS`` and reduced to interaction tests with "
+"``analyze_experiment`` and to two shapes with ``analyze_functional_experiment``, all through the "
+"library's documented public interface. The chapter's own code built the indicator columns for the "
+"compound, the model matrices, the model inversions and the augmentation block, with pandas, patsy,"
+" NumPy and SciPy."
+msgstr ""
+"Ein Aufruf von ``generate_design`` lieferte einen Split-Plot-Versuchsplan mit sechzig Läufen für "
+"einen kategorialen Faktor mit sechs Stufen und vier stetige Faktoren, dessen Vorhersagevarianz mit"
+" ``evaluate_design`` bewertet wurde. Die Zielgröße mit zehn Punkten wurde mit ``PLS`` modelliert, "
+"mit ``analyze_experiment`` auf Tests der Wechselwirkungen und mit "
+"``analyze_functional_experiment`` auf zwei Formen zurückgeführt, alles über die dokumentierte "
+"öffentliche Schnittstelle der Bibliothek. Die Indikatorspalten für die Verbindung, die "
+"Modellmatrizen, die Modellinversionen und den Erweiterungsblock hat der eigene Code dieses "
+"Kapitels mit pandas, patsy, NumPy und SciPy erstellt."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The study answered several questions from a single design:"
+msgstr "Die Studie hat mit einem einzigen Versuchsplan mehrere Fragen beantwortet:"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"the chemical compound interacts significantly with the co-solvent, the pH and the temperature "
+"(objectives 1 to 3);"
+msgstr ""
+"die chemische Verbindung steht in signifikanter Wechselwirkung mit dem Cosolvens, dem pH-Wert und "
+"der Temperatur (Ziele 1 bis 3);"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"inverting the model gave, for each candidate, settings inside the studied ranges that bring its "
+"curve as close to the reference as it can come, and a window of other settings that do the same; "
+"compound B matches to within about half the measurement noise and compound F to about once the "
+"noise (objectives 4 and 5);"
+msgstr ""
+"die Inversion des Modells ergab für jeden Kandidaten Einstellungen innerhalb der untersuchten "
+"Bereiche, die seine Kurve der Referenz so nahe bringen, wie es ihm möglich ist, und einen Bereich "
+"weiterer Einstellungen, die dasselbe leisten; Verbindung B stimmt bis auf etwa die Hälfte des "
+"Messrauschens überein und Verbindung F bis auf etwa das Einfache des Rauschens (Ziele 4 und 5);"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"only one direction in the four factors changes the curve, and an inversion that uses the other "
+"three returns settings decided by noise;"
+msgstr ""
+"nur eine Richtung in den vier Faktoren ändert die Kurve, und eine Inversion, die die anderen drei "
+"verwendet, liefert Einstellungen, die das Rauschen bestimmt;"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"the choice of categorical coding changed which runs the diagnostics flagged, so we compared the "
+"sum, reference, and cell-means codings and how each was interpreted;"
+msgstr ""
+"die Wahl der kategorialen Kodierung änderte, welche Läufe die Diagnose kennzeichnete; deshalb "
+"haben wir die Summen-, die Referenz- und die Zellmittelwert-Kodierung verglichen und gezeigt, wie "
+"jede zu interpretieren ist;"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"a new compound was introduced as an extra level of the categorical factor, augmenting the original"
+" sixty runs rather than repeating them."
+msgstr ""
+"eine neue Verbindung wurde als zusätzliche Stufe des kategorialen Faktors eingeführt, wobei die "
+"ursprünglichen sechzig Läufe erweitert und nicht wiederholt wurden."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The same design also supported several other analyses, including a comparison between the least-"
+"squares analysis of variance and PLS. It also showed an interaction that no question had asked "
+"about, between the compound and the concentration, because it had been built for a model that "
+"contains it. Choose the design for the most flexible model, and you can then answer questions you "
+"have not yet thought to ask."
+msgstr ""
+"Derselbe Versuchsplan ermöglichte auch mehrere weitere Analysen, darunter einen Vergleich zwischen"
+" der Varianzanalyse mit kleinsten Quadraten und PLS. Er zeigte außerdem eine Wechselwirkung, nach "
+"der keine Frage gestellt worden war, nämlich die zwischen Verbindung und Konzentration, weil er "
+"für ein Modell erstellt wurde, das sie enthält. Wählen Sie den Versuchsplan für das flexibelste "
+"Modell, dann können Sie auch Fragen beantworten, an die Sie noch gar nicht gedacht haben."

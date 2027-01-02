@@ -1,0 +1,109 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/poisson-distribution.rst
+msgid "Poisson distribution"
+msgstr "ポアソン分布"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The :index:`Poisson distribution` is useful to characterize rare events (number of cell divisions "
+"in a small time unit), system failures and breakdowns, or number of flaws on a product "
+"(contaminations per cubic millimetre). These are events that have a very small probability of "
+"occurring within a given time interval or unit area (e.g. pump failure probability per minute = "
+"0.000002), but there are many opportunities for the event to possibly occur (e.g. the pump runs "
+"continuously). A key assumption is that the events must be independent, and occur at a constant "
+"average rate over the interval. If one pump breaks down, then the other pumps must not be "
+"affected; if one flaw is produced per unit area of the product, then other flaws that appear on "
+"the product must be independent of the first flaw."
+msgstr ""
+":index:`ポアソン分布 <Poisson distribution>`\\ "
+"は、まれな事象（短い時間単位での細胞分裂の回数）、システムの故障や停止、製品の傷の数（一立方ミリメートル当たりの異物の数）などの特徴を表すのに役立ちます。これらの事象は、与えられた時間区間または単位面積の中で起こる確率が非常に小さい（例：ポンプの一分当たりの故障の確率"
+" = "
+"0.000002）一方で、起こりうる機会は多数あります（例：ポンプは連続運転している）。重要な仮定は、事象が互いに独立であり、区間全体にわたって一定の平均の率で起こることです。一台のポンプが故障しても、ほかのポンプは影響を受けてはなりません。製品の単位面積に傷が一つ生じた場合、その製品に現れるほかの傷は、最初の傷と独立でなければなりません。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Let :math:`n` = number of opportunities for the event to occur. If this is a time-based system, "
+"then it would be the number of minutes the pump is running. If it were an area/volume based "
+"system, then it might be the number of square inches or cubic millimetres of the product. Let "
+":math:`p` = probability of the event occurring: e.g. :math:`p = 0.000002` chance per minute of "
+"failure, or :math:`p = 0.002` of a flaw being produced per square inch.  The :index:`rate "
+"parameter <single: rate parameter; Poisson distribution>` at which the event occurs is then given "
+"by :math:`\\eta = np` and is a count of events per unit time or per unit area. A value for "
+":math:`p` can be found using long-term, historical data."
+msgstr ""
+":math:`n` = "
+"事象が起こりうる機会の数とします。時間に基づくシステムであれば、ポンプが運転している分数になります。面積や体積に基づくシステムであれば、製品の面積（平方インチ）や体積（立方ミリメートル）の数になるでしょう。\\"
+" :math:`p` = 事象が起こる確率とします。例：一分当たりの故障の確率が :math:`p = 0.000002`\\ 、または一平方インチ当たりに傷が一つ生じる確率が :math:`p "
+"= 0.002`\\ 。このとき、事象が起こる\\ :index:`率のパラメーター <single: rate parameter; Poisson distribution>`\\ は "
+":math:`\\eta = np` で与えられ、単位時間または単位面積当たりの事象の数を表します。\\ :math:`p` の値は、長期にわたる過去のデータから求めることができます。"
+
+#: univariate-review/poisson-distribution.rst
+msgid "There are two important properties:"
+msgstr "重要な性質が二つあります。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The mean of the distribution, the expected number of events in the interval, is the rate at which "
+"unusual events occur = :math:`\\eta = np`"
+msgstr "分布の平均、すなわち区間内で起こる事象の期待される数は、通常と異なる事象が起こる率 = :math:`\\eta = np` です。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The variance of the distribution is also :math:`\\eta`. This property is particularly interesting "
+"- state in your own words what this implies."
+msgstr "分布の分散も :math:`\\eta` です。この性質は特に興味深いものです。これが何を意味するか、自分の言葉で述べてください。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Formally, the Poisson distribution can be written as :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, for :math:`x = 0, 1, 2, \\ldots`, with a plot as shown for "
+":math:`\\eta = 4`. Please note the lines are only guides, the probability is only defined at the "
+"integer values marked with a circle."
+msgstr ""
+"ポアソン分布は、正式には :math:`\\displaystyle p(x) = \\frac{e^{-\\eta}\\eta^{x}}{x!}`\\ 、ただし :math:`x = 0, 1,"
+" 2, \\ldots`\\ 、と書くことができます。図は :math:`\\eta = 4` の場合です。線は目安にすぎず、確率は丸印を付けた整数の値でのみ定義されることに注意してください。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from "
+"0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is "
+"highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line"
+" joins the dots as a guide."
+msgstr ""
+"eta = 4 のポアソン分布。0 から 15 までの事象の数 x に対する確率 p(x) を、整数ごとに、縦線とその上端の点で示す。確率は x = 3 と x = 4 で最も高く、0.20 "
+"をわずかに下回り、x = 11 からはゼロに近い。目安として、薄い線が点を結んでいる。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an "
+"integer) of this rare event in the same interval of time or unit area as :math:`\\eta` was "
+"measured."
+msgstr ""
+":math:`p(x)` は、\\ :math:`\\eta` を測定したのと同じ時間区間または単位面積の中で、このまれな事象が :math:`x` "
+"回（整数でなければなりません）起こる確率を表します。"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"*Example*: Equipment in a chemical plant can and will fail. Since it is a rare event, let's use "
+"the Poisson distribution to model the failure rates. Historical records on a plant show that a "
+"particular supplier's pumps are, on average, prone to failure in a month with probability :math:`p"
+" = 0.01` (1 in 100 chance of failure each month). There are 50 such pumps in use throughout the "
+"plant. *What is the probability that* either 0, 1, 3, 6, 10, or 15 *pumps will fail this year?* "
+"(Create a table)"
+msgstr ""
+"**例**\\ "
+"：化学プラントの装置は故障する可能性があり、いずれは故障します。故障はまれな事象なので、ポアソン分布を使って故障率をモデル化しましょう。あるプラントの過去の記録によると、特定の供給業者のポンプは、平均して、一か月の間に確率"
+" :math:`p = 0.01` で故障します（毎月 1/100 の確率で故障する）。プラント全体で、このポンプを 50 台使っています。今年故障するポンプが 0、1、3、6、10、15 "
+"台である\\ **確率は、それぞれいくらでしょうか**\\ 。（表を作成してください）"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.25% chance"
+msgstr "0.25% の確率"

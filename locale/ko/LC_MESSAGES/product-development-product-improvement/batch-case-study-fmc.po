@@ -1,0 +1,1555 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Combining initial conditions and trajectories: multiblock batch PLS on a batch dryer"
+msgstr "초기 조건과 궤적의 결합: 배치 건조기에 대한 다중블록 배치 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the third of three case studies on batch data, and the most complete. Each batch is "
+"described by four blocks rather than one, the chemistry of the charge, the operating conditions, "
+"the trajectories and the final quality, so a multiblock PLS can show in which of the three input "
+"blocks a batch is unusual, and how much each block has to do with quality."
+msgstr ""
+"이것은 배치 데이터에 대한 세 가지 사례 연구 가운데 세 번째이며 가장 완전한 것입니다. 각 배치를 하나가 아니라 네 개의 블록, 즉 투입 원료의 화학 조성, 운전 조건, "
+"궤적, 최종 품질로 나타냅니다. 따라서 다중블록 PLS는 배치가 세 입력 블록 가운데 어느 블록에서 특이한지, 그리고 각 블록이 품질과 얼마나 관련되는지를 보여 줄 수 "
+"있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`first case <APPS_batch_case_dupont>` had trajectories alone and the :ref:`second case "
+"<APPS_batch_case_sbr>` added final quality. Both cases came with batches of a common length and "
+"without gaps. Here the batches run for different lengths and the record has gaps: the aligned "
+"trajectories of the original study come with the plant's unaligned record, so the alignment itself"
+" can be shown."
+msgstr ""
+":ref:`첫 번째 사례 <APPS_batch_case_dupont>`\\ 에는 궤적만 있었고, :ref:`두 번째 사례 <APPS_batch_case_sbr>`\\ 에서는 "
+"최종 품질을 추가했습니다. 두 사례 모두 배치의 길이가 같고 빈 곳이 없는 데이터였습니다. 여기서는 배치의 길이가 서로 다르고 기록에 빈 곳이 있습니다. 원래 연구의 정렬된 "
+"궤적과 함께 공장의 정렬하지 않은 기록도 있으므로, 정렬 자체를 보여 줄 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"An agricultural chemical is dried in an industrial batch dryer. Wet cake, the solid product with "
+"the solvent still in it, is charged, and the solvent is driven off into a side tank. Chemical "
+"changes take place in the solid while it dries, so the drying step partially determines the "
+"product quality, not only its residual solvent level."
+msgstr ""
+"한 농약 제품을 산업용 배치 건조기에서 건조합니다. 용매가 아직 들어 있는 고체 제품인 습윤 케이크(*wet cake*)를 투입하고, 용매를 날려 옆에 있는 탱크로 보냅니다. "
+"건조하는 동안 고체에서 화학적 변화가 일어나므로, 건조 단계는 잔류 용매의 양뿐만 아니라 제품 품질도 부분적으로 결정합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The recipe has three phases, each bounded by a landmark in the trajectories:"
+msgstr "레시피는 세 단계로 되어 있으며, 각 단계의 경계는 궤적의 주요 지점(*landmark*)입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "solvent collection, from the start until the agitator is turned up to high speed;"
+msgstr "용매 수집: 시작부터 교반기를 고속으로 올릴 때까지"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the temperature ramp, from there until the dryer temperature reaches its maximum;"
+msgstr "온도 상승: 그때부터 건조기 온도가 최댓값에 이를 때까지"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cooling, from there to the end of the batch."
+msgstr "냉각: 그때부터 배치가 끝날 때까지"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The operators adjusted the peak temperature set point from batch to batch to correct the product "
+"quality, a manual feedback loop. This is the case study of García-Muñoz and co-workers (2003)."
+msgstr ""
+"작업자들은 제품 품질을 바로잡기 위해 배치마다 최고 온도의 설정값을 조정했습니다. 이것은 수동 되먹임 루프입니다. 이 사례 연구는 García-Muñoz와 공저자들(2003)의"
+" 것입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Flowsheet of the batch dryer: the dryer tank with its agitator and heating medium, the collector "
+"tank with its level measurement, a pressure controller between them, and two temperature "
+"controllers for the jacket and the dryer; the ten measured trajectories are numbered on the "
+"drawing."
+msgstr ""
+"배치 건조기의 공정 흐름도: 교반기와 가열 매체가 있는 건조기 탱크, 수위 측정기가 있는 수집 탱크, 둘 사이의 압력 제어기, 그리고 재킷과 건조기의 온도 제어기 두 개. "
+"측정하는 궤적 열 개에는 그림에 번호가 매겨져 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The batch dryer and its ten measured trajectories: the level in the collector tank (``CTankLvl``),"
+" the differential pressure (``DiffPres``), the dryer pressure (``DryPress``), the agitator power, "
+"torque and speed (``Power``, ``Torque``, ``Agitator``), the jacket temperature and its set point "
+"(``J-Temp``, ``J-Temp-SP``) and the dryer temperature and its set point (``D-Temp``, ``D-Temp-"
+"SP``)."
+msgstr ""
+"배치 건조기와 측정하는 궤적 열 개: 수집 탱크의 수위(``CTankLvl``), 차압(``DiffPres``), 건조기 압력(``DryPress``), 교반기의 동력, 토크,"
+" 속도(``Power``, ``Torque``, ``Agitator``), 재킷 온도와 그 설정값(``J-Temp``, ``J-Temp-SP``), 건조기 온도와 그 "
+"설정값(``D-Temp``, ``D-Temp-SP``)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Four blocks of data describe each batch:"
+msgstr "각 배치는 네 개의 데이터 블록으로 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{chem}`, the chemistry of the wet cake before the batch: eleven "
+"measurements, ``Z1`` to ``Z11``."
+msgstr ":math:`\\mathbf{Z}_\\text{chem}`: 배치를 시작하기 전 습윤 케이크의 화학 조성. ``Z1``\\ 에서 ``Z11``\\ 까지 열한 개의 측정값입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{op}`, nine values the original study calls the operating conditions: the"
+" weight of the cake charged, known before the batch starts, and eight landmarks read off the "
+"batch's own trajectories when they were aligned: the collector level at the end of the first phase"
+" (``Level1``), the dryer temperature at the ends of the first and second phases (``Temp1`` and "
+"``Temp2``, the second being the peak), the lengths of the ramp and of the cooling phase "
+"(``Time2``, ``Time3``), the length of high-speed agitation (``Time4``), the slope of the "
+"temperature ramp (``TempSlope``) and ``Time1``. In the original study ``Time1`` is the length of "
+"the first phase; in the public workbook it equals ``Time2`` plus ``Time3`` in every batch, so the "
+"block holds eight independent columns and no first-phase duration. Because those landmarks are "
+"read from the trajectories, this block and the trajectory block share information: the lengths of "
+"the ramp and of the cooling phase are what ``ClockTime`` records and the peak temperature is the "
+"maximum of the dryer temperature. The multiblock models below split the credit for that shared "
+"variation between the two blocks."
+msgstr ""
+":math:`\\mathbf{Z}_\\text{op}`: 원래의 연구에서 운전 조건이라고 부르는 아홉 개의 값. 하나는 투입한 케이크의 중량으로, 배치를 시작하기 전에 알 수 "
+"있습니다. 나머지는 배치의 궤적을 정렬할 때 그 궤적에서 읽은 주요 지점 여덟 개입니다. 첫 번째 단계가 끝날 때의 수집 탱크 수위(``Level1``), 첫 번째와 두 번째 "
+"단계가 끝날 때의 건조기 온도(``Temp1``\\ 과 ``Temp2``, 두 번째 것이 최고 온도), 온도 상승 단계와 냉각 단계의 길이(``Time2``, "
+"``Time3``), 고속 교반의 길이(``Time4``), 온도 상승의 기울기(``TempSlope``), 그리고 ``Time1``\\ 입니다. 원래의 연구에서 "
+"``Time1``\\ 은 첫 번째 단계의 길이이지만, 공개된 통합 문서에서는 모든 배치에서 ``Time2``\\ 와 ``Time3``\\ 의 합과 같습니다. 따라서 이 블록에는"
+" 독립인 열이 여덟 개 있고, 첫 번째 단계의 지속 시간은 없습니다. 이 주요 지점들은 궤적에서 읽은 것이므로 이 블록과 궤적 블록은 정보를 공유합니다. 온도 상승 단계와 냉각"
+" 단계의 길이는 ``ClockTime``\\ 이 기록하는 것이고, 최고 온도는 건조기 온도의 최댓값입니다. 아래의 다중블록 모형들은 공유하는 이 변동의 몫을 두 블록에 나누어 "
+"줍니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ":math:`\\mathbf{X}`, the ten trajectories over the batch, and an eleventh described below."
+msgstr ":math:`\\mathbf{X}`: 배치가 진행되는 동안의 궤적 열 개와, 아래에서 설명하는 열한 번째 궤적."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Y}`, eight final quality attributes: seven numbered attributes, ``Y1`` to ``Y11`` "
+"with gaps, and the residual solvent concentration ``SolventConc``. The original study had eleven; "
+"the public workbook carries these eight."
+msgstr ""
+":math:`\\mathbf{Y}`: 최종 품질 특성 여덟 가지. ``Y1``\\ 에서 ``Y11``\\ 까지 중간에 빠진 번호가 있는 특성 일곱 가지와, 잔류 용매의 농도 "
+"``SolventConc``\\ 입니다. 원래의 연구에는 열한 가지가 있었지만, 공개된 통합 문서에는 이 여덟 가지가 들어 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks side by side: two flat blocks with one row per batch for the chemistry and the "
+"operating conditions, a three-way block of trajectories with batches, variables and time as its "
+"dimensions, and a flat block of final properties."
+msgstr ""
+"나란히 놓인 네 블록: 화학 조성과 운전 조건을 담은, 배치마다 행이 하나씩 있는 평평한 블록 두 개; 배치, 변수, 시간을 차원으로 하는 세 방향의 궤적 블록; 그리고 최종 "
+"물성의 평평한 블록."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks: two blocks with one row per batch describing its incoming chemistry and its "
+"operation, the three-way block of trajectories, and the block of final properties."
+msgstr "네 개의 블록: 배치마다 행이 하나씩 있고 들어오는 원료의 화학 조성과 배치의 운전을 나타내는 두 블록, 세 방향을 가진 궤적 블록, 그리고 최종 물성의 블록."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The questions are those a plant engineer or operator asks, in the order they ask them:"
+msgstr "질문은 공장의 엔지니어나 작업자가 묻는 것들이며, 그들이 묻는 순서대로 적었습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What does product quality look like, and do the batches fall into groups?"
+msgstr "제품 품질은 어떤 모습이며, 배치들은 그룹으로 나누어지는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain it?"
+msgstr "화학 조성과 운전 조건으로 품질을 설명할 수 있는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What do the trajectories add?"
+msgstr "궤적은 무엇을 더해 주는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Which batches deserve a closer look?"
+msgstr "어떤 배치를 더 자세히 살펴보아야 하는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study answers with a sequence of two-component models: a PCA on quality, PLS models "
+"from the initial conditions, and a batch PLS from the trajectories. This page follows the same "
+"order and adds the multiblock versions:"
+msgstr ""
+"원래의 연구는 성분이 두 개인 모형을 차례로 만들어 답합니다. 품질에 대한 PCA, 초기 조건에서 품질을 예측하는 PLS 모형들, 그리고 궤적에서 품질을 예측하는 배치 "
+"PLS입니다. 이 페이지도 같은 순서를 따르고, 여기에 다중블록 모형을 추가합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A PCA on the quality block."
+msgstr "품질 블록에 대한 PCA"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from the chemistry block and from the operating-condition block to the quality block."
+msgstr "화학 블록에서 품질 블록을 예측하는 PLS 모형과, 운전 조건 블록에서 품질 블록을 예측하는 PLS 모형"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A multiblock PLS on the two blocks together."
+msgstr "두 블록을 함께 사용하는 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch PCA and a batch PLS on the trajectories."
+msgstr "궤적에 대한 배치 PCA와 배치 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch multiblock PLS that joins all three blocks."
+msgstr "세 블록을 모두 연결하는 배치 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The data"
+msgstr "데이터"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The `batch dryer dataset <https://openmv.net/info/batch-dryer>`_ holds the four blocks for 59 "
+"batches, numbered 2 to 71 with gaps. The plant record has 71 batches; the original study removed "
+"12 as outliers in its quality PCA, and the public workbook holds the remaining 59. The numbering "
+"encodes the plant's classification, good up to 33, abnormal to 61 and high in residual solvent "
+"beyond, which plays no part in the models and appears on the score plots only as a colour and "
+"marker shape."
+msgstr ""
+"`배치 건조기 데이터 집합 <https://openmv.net/info/batch-dryer>`__\\ 에는 배치 59개의 네 블록이 들어 있으며, 배치의 번호는 2에서 "
+"71까지이고 중간에 빠진 번호가 있습니다. 공장의 기록에는 배치가 71개 있습니다. 원래의 연구는 품질 PCA에서 12개를 이상치로 제거했고, 공개된 통합 문서에는 나머지 "
+"59개가 들어 있습니다. 번호에는 공장의 분류가 담겨 있습니다. 33까지는 양호, 61까지는 비정상, 그보다 큰 번호는 잔류 용매가 많은 배치입니다. 이 분류는 모형에 전혀 "
+"사용하지 않으며, 스코어 그림에서 표식의 색과 모양으로만 나타납니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch durations vary widely, so the trajectories were aligned phase by phase to 325 samples in "
+"all: 175 for solvent collection, 75 for the ramp and 75 for cooling. The first two phases were "
+"aligned against a maturity variable, a quantity that rises steadily through the phase, first the "
+"collector tank level and then the dryer temperature, and the cooling phase linearly in time. The "
+"first phase ends at sample 175 and the ramp at 249."
+msgstr ""
+"배치의 지속 시간은 크게 다릅니다. 그래서 궤적을 단계마다 정렬하여 모두 325개의 표본으로 맞추었습니다. 용매 수집에 175개, 온도 상승에 75개, 냉각에 75개입니다. "
+"처음 두 단계는 진행도 변수(*maturity variable*), 즉 그 단계 동안 꾸준히 증가하는 양을 기준으로 정렬했으며, 첫 단계에서는 수집 탱크의 수위, 그다음 "
+"단계에서는 건조기 온도를 사용했습니다. 냉각 단계는 시간에 대해 선형으로 정렬했습니다. 첫 번째 단계는 표본 175에서, 온도 상승은 249에서 끝납니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Within the phase it aligns, a maturity variable is resampled at equal steps of its own range, so "
+"after alignment it is a straight line to the batch's own end value. The collector-level columns of"
+" the first phase therefore all carry one number per batch, ``Level1``, and the dryer-temperature "
+"columns of the ramp carry two, ``Temp1`` and ``Temp2``."
+msgstr ""
+"진행도 변수는 그것으로 정렬하는 단계 안에서 자체 범위를 같은 간격으로 나누어 다시 추출합니다. 따라서 정렬한 뒤에는 그 배치의 끝값까지 이어지는 직선이 됩니다. 그러므로 첫 "
+"번째 단계의 수집 탱크 수위 열들은 모두 배치마다 수 하나, 즉 ``Level1``\\ 만을 담고 있으며, 온도 상승 단계의 건조기 온도 열들은 두 개, 즉 "
+"``Temp1``\\ 과 ``Temp2``\\ 를 담고 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``ClockTime``, the wall-clock time at each aligned sample, is the eleventh trajectory. It records "
+"how much each batch was stretched or compressed, so a batch whose ramp took longer than usual has "
+"a ``ClockTime`` rising faster over that phase. The aligned trajectories are those of the original "
+"study, and ``load_dryer`` bundles the same dryer's unaligned trajectories, so the batches can be "
+"drawn before and after. (`batch_dtw <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`_ aligns raw batch data by dynamic "
+"time warping, a different method, and is not used here.)"
+msgstr ""
+"정렬된 각 표본에서의 실제 시간인 ``ClockTime``\\ 이 열한 번째 궤적입니다. 이 궤적은 각 배치가 얼마나 늘어나거나 줄어들었는지를 기록합니다. 따라서 온도 상승이 "
+"평소보다 오래 걸린 배치에서는 그 단계 동안 ``ClockTime``\\ 이 더 빠르게 증가합니다. 정렬된 궤적은 원래 연구의 것이며, ``load_dryer``\\ 에는 같은"
+" 건조기의 정렬하지 않은 궤적이 함께 들어 있으므로 정렬 전과 후의 배치를 그릴 수 있습니다. (`batch_dtw "
+"<https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`__\\ 는 다른 방법인 동적 시간 워핑으로 원래의 배치 데이터를"
+" 정렬하며, 여기서는 사용하지 않습니다.)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Thirteen batches have no, or almost no, chemistry measurements (eight have none, five have two of "
+"the eleven) and are left out; ``load_fmc`` lists them as ``missing_chemistry``, and 46 remain. The"
+" original study left out fifteen on the same ground and worked with 44 batches, so the models on "
+"this page are fitted to a slightly larger set than the ones it reports."
+msgstr ""
+"배치 열세 개에는 화학 측정값이 없거나 거의 없으며(여덟 개에는 전혀 없고, 다섯 개에는 열한 가지 가운데 두 가지만 있습니다), 이 배치들은 뺍니다. "
+"``load_fmc``\\ 는 이들을 ``missing_chemistry``\\ 로 나열하며, 46개가 남습니다. 원래의 연구는 같은 이유로 열다섯 개를 빼고 44개의 배치를 "
+"사용했습니다. 따라서 이 페이지의 모형들은 그 연구에서 보고한 모형들보다 조금 더 큰 집합에 적합한 것입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"One quality attribute, ``Y2``, is missing for 18 of the 46 batches. One other quality cell, one "
+"chemistry cell and samples in the trajectories of ten batches are also missing."
+msgstr ""
+"품질 특성 가운데 ``Y2``\\ 는 배치 46개 가운데 18개에서 결측입니다. 그 밖에 품질 값 하나, 화학 측정값 하나, 그리고 배치 열 개의 궤적에 있는 일부 표본도 "
+"결측입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``PCA``, ``PLS`` and `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`_ estimators handle missing values "
+"through the :ref:`NIPALS algorithm <LVM_PCA_NIPALS_algorithm>`, so this case study uses them on "
+"the unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data."
+msgstr ""
+"``PCA``, ``PLS``, `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`__ 추정기는 :ref:`NIPALS 알고리즘 "
+"<LVM_PCA_NIPALS_algorithm>`\\ 으로 결측값을 처리합니다. 그래서 이 사례 연구에서는 전개한 궤적에 이 추정기들을 사용합니다. ``BatchPCA``\\ "
+"와 ``BatchPLS``\\ 에는 결측이 없는 데이터가 필요합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels. Left, the dryer temperature of 59 batches against clock time: the traces end "
+"anywhere between 93 and 200 time units, with the shortest batch in aqua finishing while the "
+"longest, in orange, is still heating. Middle, the same batches against aligned sample: every trace"
+" now runs to 325 samples and the temperature ramps line up at the phase end. Right, the clock time"
+" at each aligned sample: the shortest batch rises almost as a straight line, the longest jumps "
+"steeply at the first phase end, and the rest lie between them."
+msgstr ""
+"세 개의 패널. 왼쪽: 실제 시간에 대한 배치 59개의 건조기 온도. 곡선들은 93에서 200 시간 단위 사이의 여러 곳에서 끝나며, 청록색으로 나타낸 가장 짧은 배치가 끝날 "
+"때 주황색으로 나타낸 가장 긴 배치는 아직 가열 중입니다. 가운데: 정렬된 표본에 대한 같은 배치들. 이제 모든 곡선은 표본 325개까지 이어지고 온도 상승이 단계의 끝에서 "
+"나란히 맞습니다. 오른쪽: 정렬된 각 표본에서의 실제 시간. 가장 짧은 배치는 거의 직선으로 증가하고, 가장 긴 배치는 첫 번째 단계의 끝에서 가파르게 뛰어오르며, 나머지는 그"
+" 사이에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What the alignment did. Left: the dryer temperature against clock time, as recorded. The batches "
+"end anywhere between 93 and 200 time units, so the same clock reading means a different stage of "
+"the recipe in each one; the shortest, a middling and the longest batch are drawn in colour. "
+"Middle: after alignment every batch runs to 325 samples and the ramps line up, which is what lets "
+"one column of the unfolded matrix hold the same event for every batch. Right: the clock time at "
+"each aligned sample is the record of the stretching, and it is kept as a trajectory of the model."
+msgstr ""
+"정렬이 한 일. 왼쪽: 기록된 그대로, 실제 시간에 대한 건조기 온도. 배치들은 93에서 200 시간 단위 사이의 여러 곳에서 끝나므로, 실제 시간이 같더라도 배치마다 레시피의"
+" 다른 진행 시점을 뜻합니다. 가장 짧은 배치, 중간 길이의 배치, 가장 긴 배치를 색으로 표시했습니다. 가운데: 정렬한 뒤에는 모든 배치가 표본 325개까지 이어지고 온도 "
+"상승이 나란히 맞습니다. 그래서 전개한 행렬의 한 열이 모든 배치에서 같은 사건을 담을 수 있습니다. 오른쪽: 정렬된 각 표본에서의 실제 시간은 얼마나 늘어났는지에 대한 "
+"기록이며, 모형의 궤적으로 남겨 둡니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batch 20 in orange, with dashed vertical lines at"
+" the ends of the first two phases; the dryer pressure of batch 20 runs above the other batches "
+"through the first 175 samples, its dryer temperature sits well above them over the same span, and "
+"its ClockTime rises steeply between samples 200 and 240."
+msgstr ""
+"배치 46개의 궤적 네 개를 회색으로, 배치 20을 주황색으로 나타내고, 처음 두 단계의 끝에 세로 파선을 그린 그림. 배치 20의 건조기 압력은 처음 175개의 표본 동안 "
+"다른 배치들보다 높고, 건조기 온도도 같은 구간에서 훨씬 높으며, ClockTime은 표본 200과 240 사이에서 가파르게 증가합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batch 20 (orange) drawn on top. Its dryer pressure"
+" ran above the other batches for the whole solvent-collection phase, and its dryer temperature sat"
+" well above them over the same phase. Its ``ClockTime`` rises steeply between samples 200 and 240,"
+" where its temperature ramp took longer than usual. The gaps in the orange line are missing "
+"samples. The vertical dashed lines mark the ends of the first two phases, at samples 175 and 249."
+msgstr ""
+"배치 46개(회색)의 궤적 네 개 위에 배치 20(주황색)을 그린 것. 이 배치의 건조기 압력은 용매 수집 단계 내내 다른 배치들보다 높았고, 건조기 온도도 같은 단계 동안 "
+"훨씬 높았습니다. ``ClockTime``\\ 은 표본 200과 240 사이에서 가파르게 증가하며, 이때 온도 상승이 평소보다 오래 걸렸습니다. 주황색 선의 빈 곳은 결측 "
+"표본입니다. 세로 파선은 처음 두 단계의 끝인 표본 175와 249를 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20, chosen for the overlay, is one to keep in mind; the plant classed it good. Its dryer "
+"temperature averaged 33.8 °C over the solvent-collection phase against 23.7 °C for the other "
+"batches. The original study gives the temperatures in degrees Celsius, the dryer pressure in mmHg,"
+" the collector level in percent fill and the agitator speed in RPM. It does not give the unit of "
+"the differential pressure or the sampling interval; these are written as units on this page."
+msgstr ""
+"겹쳐 그리기 위해 선택한 배치 20은 기억해 둘 배치입니다. 공장에서는 이 배치를 양호로 분류했습니다. 용매 수집 단계 동안 건조기 온도의 평균은 이 배치에서 33.8 °C, "
+"다른 배치들에서 23.7 °C였습니다. 원래의 연구는 온도를 섭씨로, 건조기 압력을 mmHg로, 수집 탱크의 수위를 채워진 백분율로, 교반기 속도를 RPM으로 제시합니다. "
+"차압의 단위와 표본 추출 간격은 제시하지 않으므로, 이 페이지에서는 이를 단위(*units*)로 씁니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Product quality on its own"
+msgstr "품질 자체 살펴보기"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Product quality is a multivariate property. A :ref:`PCA <SECTION_PCA>` on the eight quality "
+"attributes shows how the batches group in quality space before any process data are involved. Its "
+"score plot, like every one on this page, draws the 95% ellipse for the batches the model was "
+"fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"제품 품질은 다변량 특성입니다. 여덟 가지 품질 특성에 대한 :ref:`PCA <SECTION_PCA>`\\ 는 공정 데이터를 사용하기 전에, 품질 공간에서 배치들이 어떻게 "
+"그룹으로 나누어지는지 보여 줍니다. 이 모형의 스코어 그림에는, 이 페이지의 모든 스코어 그림과 마찬가지로, 모형을 적합한 배치들에 대한 95% 타원을 "
+"그렸습니다(:ref:`한계가 어떤 관측값을 판정하는가 <LVM-Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the two-component PCA on the quality block, coded by the plant's "
+"classification with blue circles for good, purple triangles for abnormal and gold squares for high"
+" solvent, the abnormal batches mostly at negative t1 and batches 61 and 14 at opposite ends; "
+"right, their contributions to t1 for each quality attribute on alternately shaded positions, "
+"mirror images, with no bar for the missing Y2 of batch 61."
+msgstr ""
+"왼쪽: 품질 블록에 대한, 성분이 두 개인 PCA의 스코어. 공장의 분류에 따라 양호는 파란색 원, 비정상은 보라색 삼각형, 잔류 용매가 많은 것은 금색 정사각형으로 "
+"나타냈습니다. 비정상 배치는 대부분 t1이 음수인 곳에 있고, 배치 61과 14는 서로 반대쪽 끝에 있습니다. 오른쪽: 품질 특성마다 두 배치가 t1에 기여하는 정도. 특성의 "
+"자리마다 번갈아 음영을 넣었으며, 두 배치는 거울에 비친 모습처럼 서로 반대입니다. 배치 61에는 결측인 Y2의 막대가 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the two-component PCA on the quality block, coded by the plant's classification "
+"(blue circles good, purple triangles abnormal, gold squares high solvent); batches 61 (orange) and"
+" 14 (aqua) are at opposite ends of :math:`t_1`. Right: their contributions to :math:`t_1`, "
+"attribute by attribute, mirror each other in ``Y1``, ``Y4``, ``Y6`` and ``Y10``. ``Y2`` is missing"
+" for batch 61 and has no bar."
+msgstr ""
+"왼쪽: 품질 블록에 대한, 성분이 두 개인 PCA의 스코어. 공장의 분류에 따라 표시했습니다(파란색 원은 양호, 보라색 삼각형은 비정상, 금색 정사각형은 잔류 용매가 많음). "
+"배치 61(주황색)과 14(청록색)는 :math:`t_1`\\ 의 서로 반대쪽 끝에 있습니다. 오른쪽: 두 배치가 :math:`t_1`\\ 에 기여하는 정도를 특성마다 나타낸 "
+"것으로, ``Y1``, ``Y4``, ``Y6``, ``Y10``\\ 에서 부호가 서로 반대입니다. ``Y2``\\ 는 배치 61에서 결측이므로 막대가 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components explain 70.3% of the quality block, and the first separates the batches by class. "
+"Of the 17 abnormal batches 15 have a negative :math:`t_1`, 21 of the 23 good ones a positive "
+":math:`t_1`, and the six high in residual solvent are positive on both components."
+msgstr ""
+"두 성분은 품질 블록의 70.3%를 설명하며, 첫 번째 성분은 배치를 분류에 따라 나눕니다. 비정상 배치 17개 가운데 15개는 :math:`t_1`\\ 이 음수이고, 양호한 "
+"배치 23개 가운데 21개는 :math:`t_1`\\ 이 양수이며, 잔류 용매가 많은 배치 여섯 개는 두 성분 모두에서 양수입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 61 and 14, one from each of the first two groups, mirror each other in four attributes, "
+"with ``Y1`` and ``Y6`` low and ``Y4`` and ``Y10`` high in the abnormal batch, and the other way "
+"round in the good one. Batch 61 is also high in ``Y11``, its largest contribution, which batch 14 "
+"does not mirror. The first component contrasts ``Y1`` and ``Y6`` with ``Y2``, ``Y4``, ``Y10`` and "
+"``Y11`` rather than giving a general level of quality."
+msgstr ""
+"처음 두 그룹에서 하나씩 고른 배치 61과 14는 네 가지 특성에서 서로 반대입니다. 비정상 배치에서는 ``Y1``\\ 과 ``Y6``\\ 이 낮고 ``Y4``\\ 와 "
+"``Y10``\\ 이 높으며, 양호한 배치에서는 그 반대입니다. 배치 61은 기여도가 가장 큰 ``Y11``\\ 도 높지만, 배치 14에서 이 특성은 그 반대로 나타나지 "
+"않습니다. 첫 번째 성분은 품질의 전반적인 수준을 나타내는 것이 아니라, ``Y1``\\ 과 ``Y6``\\ 을 ``Y2``, ``Y4``, ``Y10``, ``Y11``\\ "
+"과 대비합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "How many components does the quality block support?"
+msgstr "품질 블록은 몇 개의 성분을 뒷받침하는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The fit improves with every component added, so it cannot answer this on its own. What settles it "
+"is whether a component helps predict a value the model has not seen. Each measured cell of the "
+"quality block is held out in turn, in seven groups, and predicted from a model fitted without it; "
+"the average over fifty different groupings is :math:`Q^2` (:ref:`choosing the number of components"
+" <LVM_number_of_components>`)."
+msgstr ""
+"성분을 추가할 때마다 적합은 좋아지므로, 적합만으로는 이 질문에 답할 수 없습니다. 답을 정하는 것은 모형이 본 적이 없는 값을 예측하는 데 그 성분이 도움이 되는지 "
+"여부입니다. 품질 블록에서 측정된 칸들을 일곱 그룹으로 나누어 차례로 제외하고, 제외한 칸 없이 적합한 모형으로 예측합니다. 서로 다른 그룹 나누기 쉰 가지에 대한 평균이 "
+":math:`Q^2`\\ 입니다(:ref:`성분의 수 정하기 <LVM_number_of_components>`)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Packages differ in how they cross-validate a PCA, so a :math:`Q^2` computed elsewhere on this same"
+" block will not match the one below. :ref:`Two schemes compared on one data set "
+"<LVM_q2_across_packages>` shows how far apart they can sit."
+msgstr ""
+"PCA를 교차검증하는 방법은 소프트웨어 패키지마다 다르므로, 같은 블록에 대해 다른 곳에서 계산한 :math:`Q^2`\\ 은 아래의 값과 일치하지 않습니다. 그 차이가 얼마나"
+" 클 수 있는지는 :ref:`한 데이터 집합에서 두 방법을 비교한 것 <LVM_q2_across_packages>`\\ 에 나와 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The quality block, as a cumulative percentage. :math:`R^2` is the fit to the 46 batches; "
+":math:`Q^2` predicts each measured cell from a model fitted without it."
+msgstr ""
+"품질 블록을 누적 백분율로 나타낸 것. :math:`R^2`\\ 은 배치 46개에 대한 적합이고, :math:`Q^2`\\ 은 측정된 각 칸을 그 칸 없이 적합한 모형으로 "
+"예측한 것입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Components"
+msgstr "성분의 수"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2`"
+msgstr "누적 :math:`R^2`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2`"
+msgstr "누적 :math:`Q^2`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two columns part company immediately. :math:`Q^2` is highest at one component, lower at two, "
+"and negative from three, which says that a model with three components predicts a held-out cell "
+"worse than that attribute's own average would. The eight attributes share one direction of common "
+"variation and little more."
+msgstr ""
+"두 열은 처음부터 갈라집니다. :math:`Q^2`\\ 은 성분이 하나일 때 가장 높고, 두 개에서 더 낮아지며, 세 개부터는 음수입니다. 이는 성분이 세 개인 모형이 제외해 "
+"둔 칸을 그 특성의 평균보다도 나쁘게 예측한다는 뜻입니다. 여덟 가지 특성이 공유하는 변동의 방향은 하나이며, 그 밖에는 거의 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two-component PCA on the quality block is therefore one component past what that block "
+"supports on its own. It is kept because every model in this case study is read at two components, "
+"which is what makes them comparable with each other, and because a score plot needs a second axis,"
+" along which the six batches high in residual solvent sit apart from the rest. Where the aim is a "
+"single number for how much structure the block holds, one component is what the cross-validation "
+"supports."
+msgstr ""
+"따라서 품질 블록에 대한 성분이 두 개인 PCA는, 그 블록이 스스로 뒷받침하는 것보다 성분이 하나 더 많습니다. 그래도 이 모형을 그대로 사용하는 이유는 두 가지입니다. 이 "
+"사례 연구의 모든 모형을 두 성분에서 읽기 때문에 서로 비교할 수 있고, 스코어 그림에는 두 번째 축이 필요하며 잔류 용매가 많은 배치 여섯 개가 그 축을 따라 나머지에서 "
+"떨어져 있기 때문입니다. 블록에 구조가 얼마나 있는지를 수 하나로 나타내는 것이 목적이라면, 교차검증이 뒷받침하는 것은 성분 하나입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain quality?"
+msgstr "화학 조성과 운전 조건은 품질을 설명하는가?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from each of the two blocks to the quality block answers this question one block at a "
+"time, first from the incoming chemistry :math:`\\mathbf{Z}_\\text{chem}` and then from the "
+"operating conditions :math:`\\mathbf{Z}_\\text{op}`."
+msgstr ""
+"두 블록 각각에서 품질 블록을 예측하는 PLS 모형으로 이 질문에 한 블록씩 답합니다. 먼저 들어오는 원료의 화학 조성 "
+":math:`\\mathbf{Z}_\\text{chem}`, 다음으로 운전 조건 :math:`\\mathbf{Z}_\\text{op}`\\ 입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each of the two blocks alone explains about a quarter of the quality block after two components, "
+"the operating conditions more than the chemistry, the same order the original study found."
+msgstr ""
+"두 블록은 각각 단독으로 성분이 두 개일 때 품질 블록의 약 사분의 일을 설명합니다. 운전 조건이 화학 조성보다 더 많이 설명하며, 이는 원래의 연구에서 얻은 것과 같은 "
+"순서입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, after one and after two components. :math:`R^2_Y` "
+"is the fit to the 46 batches on the scaled quality block; :math:`Q^2_Y` is the held-out "
+"counterpart, averaged over the eight attributes so that each counts equally, as it does in "
+":math:`R^2_Y`. Data is held out in seven groups, and the held-out column says what a group is: "
+"whole batches for the two PLS models, averaged over ten groupings, and single cells for the PCA, "
+"averaged over fifty."
+msgstr ""
+"성분이 하나일 때와 두 개일 때 설명된 품질을 누적 백분율로 나타낸 것. :math:`R^2_Y`\\ 는 척도화한 품질 블록에서 배치 46개에 대한 적합입니다. "
+":math:`Q^2_Y`\\ 는 이에 대응하여 제외해 둔 데이터로 구한 값이며, :math:`R^2_Y`\\ 에서와 마찬가지로 여덟 가지 특성의 비중이 같도록 평균했습니다. "
+"데이터는 일곱 그룹으로 나누어 제외하며, \"제외한 단위\" 열은 그룹이 무엇으로 이루어지는지 알려 줍니다. 두 PLS 모형에서는 배치 전체이고 그룹 나누기 열 가지에 대해 "
+"평균했으며, PCA에서는 칸 하나하나이고 쉰 가지에 대해 평균했습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Model"
+msgstr "모형"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Quality explained from"
+msgstr "품질을 설명하는 데 사용한 것"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Held out"
+msgstr "제외한 단위"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2_Y`"
+msgstr "누적 :math:`R^2_Y`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2_Y`"
+msgstr "누적 :math:`Q^2_Y`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PCA on quality"
+msgstr "품질에 대한 PCA"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the quality block itself"
+msgstr "품질 블록 자체"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cells"
+msgstr "칸"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{chem}`"
+msgstr ":math:`\\mathbf{Z}_\\text{chem}`\\ 에서 예측하는 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the incoming chemistry"
+msgstr "들어오는 원료의 화학 조성"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "batches"
+msgstr "배치"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{op}`"
+msgstr ":math:`\\mathbf{Z}_\\text{op}`\\ 에서 예측하는 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the operating conditions"
+msgstr "운전 조건"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first row answers a different question from the other two, and the gap between them is not a "
+"ranking. A PCA describes the quality block using that same block, so its number says how strongly "
+"the eight attributes co-vary with each other. The two PLS models predict those attributes from a "
+"separate block of process data, which is the harder task, and every later model on this page is "
+"measured the same way."
+msgstr ""
+"첫 번째 행은 다른 두 행과 다른 질문에 답하므로, 이들 사이의 차이는 순위가 아닙니다. PCA는 품질 블록을 그 블록 자체로 나타내므로, 그 수치는 여덟 가지 특성이 서로 "
+"얼마나 강하게 함께 변하는지를 말해 줍니다. 두 PLS 모형은 별도의 공정 데이터 블록에서 이 특성들을 예측하며, 이것이 더 어려운 일입니다. 이 페이지에서 뒤에 나오는 모든 "
+"모형도 같은 방법으로 평가합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The held-out column carries as much as the numbers beside it. A PCA can be cross-validated by "
+"holding out whole batches, but the held-out batch supplies the scores that rebuild it. The value "
+"then measures how closely a batch reproduces itself, and reaches 100% once the number of "
+"components equals the number of attributes."
+msgstr ""
+"\"제외한 단위\" 열은 그 옆의 수치만큼 중요합니다. PCA도 배치 전체를 제외하여 교차검증할 수 있지만, 그러면 제외한 배치가 자신을 재구성하는 데 쓰이는 스코어를 스스로 "
+"제공합니다. 그때의 값은 배치가 자기 자신을 얼마나 가깝게 재현하는지를 재는 것이며, 성분의 수가 특성의 수와 같아지면 100%가 됩니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Holding out single cells keeps the estimate independent of the value it predicts, and asks how "
+"well one attribute is predicted from the other seven of the same batch."
+msgstr "칸을 하나씩 제외하면 추정치가 예측하려는 값과 독립이 되며, 한 특성을 같은 배치의 나머지 일곱 가지로 얼마나 잘 예측하는지를 묻게 됩니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two PLS rows in the table hold out whole batches, and are comparable with each other and with "
+"every later model. The PCA row in the table is a different measurement that happens to share the "
+"column."
+msgstr ""
+"표에 있는 두 PLS 행은 배치 전체를 제외한 것이며, 서로 비교할 수 있고 뒤의 모든 모형과도 비교할 수 있습니다. 표에 있는 PCA 행은 같은 열에 있을 뿐 다른 "
+"측정입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`Q^2_Y` columns are far below the fits. Held out of the fit, neither block predicts more"
+" than 3.3% of the quality block at any of the five groupings tried, and the second component takes"
+" both below zero: it adds to the fit of each block and nothing to the prediction of either."
+msgstr ""
+":math:`Q^2_Y` 열은 적합보다 훨씬 낮습니다. 시도한 다섯 가지 그룹 나누기 가운데 어느 것에서도, 적합에서 제외한 배치에 대해 품질 블록의 3.3%보다 많이 예측하는"
+" 블록은 없습니다. 두 번째 성분을 추가하면 두 블록 모두 0보다 낮아집니다. 즉 두 번째 성분은 각 블록의 적합을 높이지만, 어느 블록의 예측에도 아무것도 더하지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20 stands out in the operating-condition score plot, put there by the recipe timings and the"
+" temperature slope. It is the batch whose temperature ramp took longer in the trajectory overlay."
+msgstr ""
+"운전 조건의 스코어 그림에서는 배치 20이 두드러지며, 레시피의 시간들과 온도 기울기 때문에 그곳에 놓입니다. 궤적을 겹쳐 그린 그림에서 온도 상승이 더 오래 걸린 배치가 이 "
+"배치입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification, with batch 20 as an orange circle at the lower left well outside the confidence "
+"ellipse and batches 61 and 14 labelled inside the cloud. Right, batch 20's contribution to the "
+"first component, variable by variable: the two recipe timings Time2 and Time4 and the temperature "
+"slope are large and negative, the others near zero."
+msgstr ""
+"왼쪽: 운전 조건에서 품질을 예측하는 PLS의 스코어. 공장의 분류에 따라 표시했습니다. 배치 20은 주황색 원으로, 왼쪽 아래 신뢰 타원의 훨씬 바깥에 있고, 배치 61과 "
+"14는 점 무리 안에 이름이 붙어 있습니다. 오른쪽: 변수마다 나타낸, 배치 20이 첫 번째 성분에 기여하는 정도. 레시피의 두 시간인 Time2와 Time4, 그리고 온도 "
+"기울기는 크기가 큰 음수이고 나머지는 0에 가깝습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification. Batch 20 (orange) lies well outside the confidence ellipse. Right: what puts it "
+"there, variable by variable. Two of the recipe timings and the temperature slope carry the batch's"
+" first-component score; the dryer temperature at the end of the first phase and the peak "
+"temperature contribute little."
+msgstr ""
+"왼쪽: 운전 조건에서 품질을 예측하는 PLS의 스코어. 공장의 분류에 따라 표시했습니다. 배치 20(주황색)은 신뢰 타원의 훨씬 바깥에 있습니다. 오른쪽: 이 배치를 그곳에 "
+"놓이게 하는 것을 변수마다 나타낸 것. 이 배치의 첫 번째 성분 스코어는 레시피의 시간 가운데 두 개와 온도 기울기에서 나오며, 첫 번째 단계가 끝날 때의 건조기 온도와 최고 "
+"온도는 거의 기여하지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The peak temperature (``Temp2``) carries almost no weight in this model, as the original study "
+"also found. It is the variable the operators adjusted to correct quality, so its relationship with"
+" quality in these data mixes its own effect with that of the disturbances it was moved to cancel. "
+"A small weight here does not say that it has a small effect."
+msgstr ""
+"원래의 연구에서와 마찬가지로, 이 모형에서도 최고 온도(``Temp2``)의 가중치는 거의 없습니다. 이 변수는 작업자들이 품질을 바로잡으려고 조정한 변수입니다. 따라서 이 "
+"데이터에서 이 변수와 품질의 관계에는, 변수 자체의 효과와 그것을 움직여 상쇄하려고 했던 외란의 효과가 섞여 있습니다. 여기서 가중치가 작다고 해서 효과가 작다는 뜻은 "
+"아닙니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Both blocks together: multiblock PLS"
+msgstr "두 블록을 함께: 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Multiblock PLS fits one set of components to several X blocks at once. Each block gets its own "
+"block scores and block weights, and those block scores combine into a super score, one number per "
+"batch per component, through super weights that say how much each block pulls."
+msgstr ""
+"다중블록 PLS는 한 벌의 성분을 여러 개의 X 블록에 한꺼번에 적합합니다. 각 블록은 자체의 블록 스코어(*block score*)와 블록 가중치(*block "
+"weight*)를 가집니다. 블록 스코어들은 슈퍼 가중치(*super weight*)를 통해 슈퍼 스코어(*super score*)로 결합됩니다. 슈퍼 스코어는 성분마다 배치 "
+"하나에 수 하나이며, 슈퍼 가중치는 각 블록이 얼마나 큰 영향을 주는지 알려 줍니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``MBPLS`` class scales each block on its own and then divides it by the square root of its "
+"number of columns, so no block dominates merely because it is wider. The super-score plot shows "
+"the batches in the combined space, and the :math:`R^2` per block says how much of each block the "
+"components describe."
+msgstr ""
+"``MBPLS`` 클래스는 각 블록을 따로 척도화한 다음 열의 수의 제곱근으로 나누므로, 단지 열이 더 많다는 이유로 한 블록이 우세해지지 않습니다. 슈퍼 스코어 그림은 결합된"
+" 공간에서 배치들을 보여 주고, 블록별 :math:`R^2`\\ 은 성분들이 각 블록을 얼마나 설명하는지 알려 줍니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Six panels in three columns: the super scores of the multiblock PLS on the chemistry and "
+"operating-condition blocks, coded by classification, with batch 20 at the upper right, above the "
+"super weights of the two components, larger for the operating-condition block on both; the "
+"chemistry block scores, where batch 20 sits inside the cloud of batches, above the chemistry block"
+" weights; and the operating-condition block scores, where batch 20 sits far outside, above the "
+"operating-condition block weights."
+msgstr ""
+"세 열로 놓인 여섯 개의 패널. 화학 블록과 운전 조건 블록에 대한 다중블록 PLS의 슈퍼 스코어: 분류에 따라 표시했으며 배치 20은 오른쪽 위에 있습니다. 그 아래는 두 "
+"성분의 슈퍼 가중치로, 두 성분 모두에서 운전 조건 블록이 더 큽니다. 화학 블록 스코어: 배치 20은 배치들의 점 무리 안에 있습니다. 그 아래는 화학 블록 가중치입니다. "
+"운전 조건 블록 스코어: 배치 20은 훨씬 바깥에 있습니다. 그 아래는 운전 조건 블록 가중치입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left column: super scores of the multiblock PLS on the chemistry and operating-condition blocks, "
+"coded by the plant's classification, with batch 20 (orange) at the upper right, and below them the"
+" super weights of the two components. Middle and right columns: the chemistry block and the "
+"operating-condition block, each with its block scores above the block weights that define them. "
+"Batch 20 sits inside the cloud of batches in the chemistry block and far outside it in the "
+"operating-condition block."
+msgstr ""
+"왼쪽 열: 화학 블록과 운전 조건 블록에 대한 다중블록 PLS의 슈퍼 스코어로, 공장의 분류에 따라 표시했고 배치 20(주황색)은 오른쪽 위에 있습니다. 그 아래는 두 성분의 "
+"슈퍼 가중치입니다. 가운데 열과 오른쪽 열: 화학 블록과 운전 조건 블록. 각각 위에는 블록 스코어가, 아래에는 이를 정하는 블록 가중치가 있습니다. 배치 20은 화학 "
+"블록에서는 배치들의 점 무리 안에 있고, 운전 조건 블록에서는 훨씬 바깥에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Together the two blocks explain 36.4% of the quality block after two components, more than either "
+"alone, and the super weights give the operating conditions the larger pull on both. The block "
+"scores make the same point for a single batch. Batch 20 sits inside the cloud in the chemistry "
+"block and far outside it in the operating-condition block. Along the two components of each, it is"
+" unusual in its operation and not in its chemistry; what those components leave in the chemistry "
+"block's residual is not examined here."
+msgstr ""
+"두 블록은 함께 성분이 두 개일 때 품질 블록의 36.4%를 설명하며, 이는 어느 한 블록만 사용할 때보다 많습니다. 슈퍼 가중치에 따르면 두 성분 모두에서 운전 조건의 영향이"
+" 더 큽니다. 블록 스코어는 배치 하나에 대해 같은 점을 보여 줍니다. 배치 20은 화학 블록에서는 점 무리 안에 있고 운전 조건 블록에서는 훨씬 바깥에 있습니다. 각 블록의 "
+"두 성분을 따라 보면, 이 배치는 화학 조성이 아니라 운전에서 특이합니다. 이 성분들이 화학 블록의 잔차에 남긴 것은 여기서 살펴보지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to "
+"4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out "
+"value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks "
+"together buy: a prediction that is still weak, but higher than either block gives alone. With only"
+" 46 batches, the standard error of each of these held-out values is at least as large as the value"
+" itself, so none of the three is clearly above zero."
+msgstr ""
+"두 번째 성분은 적합을 29.2%에서 36.4%로 높이지만, 제외해 둔 데이터에 대한 값은 8.6%에서 4.5%로 낮춥니다. 성분이 하나일 때 두 블록을 결합하면 적합은 "
+"20.7%에서 29.2%로, 제외해 둔 데이터에 대한 값은 1.3%에서 8.6%로 높아지며, 다른 네 가지 그룹 나누기에서는 약 10%까지 높아집니다. 두 블록을 함께 사용하여"
+" 얻는 것은 이것입니다. 예측은 여전히 약하지만, 어느 한 블록만 사용할 때보다는 높습니다. 배치가 46개뿐이므로, 제외해 둔 데이터에 대한 이 값들 각각의 표준오차는 적어도 "
+"그 값 자체만큼 큽니다. 따라서 세 값 가운데 0보다 분명히 큰 것은 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the chemistry and operating-condition blocks "
+"used together, added to the earlier table. The multiblock row holds out whole batches, as the two "
+"single-block rows above do, and all three held-out values weight the eight attributes equally, so "
+"the three are read against each other. The held-out column reads as in that table."
+msgstr ""
+"설명된 품질을 누적 백분율로 나타낸 것. 화학 블록과 운전 조건 블록을 함께 사용한 결과를 앞의 표에 추가했습니다. 다중블록 행은 위에 있는 블록이 하나인 두 행과 마찬가지로 "
+"배치 전체를 제외한 것이며, 제외해 둔 데이터에 대한 세 값은 모두 여덟 가지 특성의 비중을 같게 한 것입니다. 따라서 세 값을 서로 비교하여 읽습니다. \"제외한 단위\" "
+"열은 앞의 표에서와 같이 읽습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Multiblock PLS on :math:`\\mathbf{Z}`"
+msgstr ":math:`\\mathbf{Z}`\\ 에서 예측하는 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "both blocks together"
+msgstr "두 블록 함께"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The trajectories alone"
+msgstr "궤적만 사용하기"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``dict_to_wide`` unfolds the trajectories batchwise, one row per batch of 11 tags by 325 samples, "
+"3575 columns, the layout ``BatchPCA`` uses internally. Two of those columns, the collector level "
+"and the clock time at the first sample, hold the same value in every batch; the models warn about "
+"them and leave them out. The eleventh tag is ``ClockTime``, so how fast each batch moved through "
+"each phase is part of what the models see."
+msgstr ""
+"``dict_to_wide``\\ 는 궤적을 배치별로 전개합니다. 배치마다 행이 하나씩 있고, 태그 11개와 표본 325개로 3575개의 열이 되며, 이것은 "
+"``BatchPCA``\\ 가 내부에서 사용하는 형태와 같습니다. 그 가운데 두 열, 즉 첫 번째 표본에서의 수집 탱크 수위와 실제 시간은 모든 배치에서 값이 같습니다. 모형은"
+" 이 두 열에 대해 경고하고 이를 제외합니다. 열한 번째 태그가 ``ClockTime``\\ 이므로, 각 배치가 각 단계를 얼마나 빨리 지나갔는지도 모형이 보는 정보에 들어 "
+"있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores and the influence plot of the batch PCA on the trajectories, coded by the plant's "
+"classification; batch 20 is outside the confidence ellipse and is the only batch above both "
+"limits, while batches 41 and 51 are above the SPE limit only and batches 10 and 60 above the T2 "
+"limit only."
+msgstr ""
+"궤적에 대한 배치 PCA의 스코어와 영향 그림. 공장의 분류에 따라 표시했습니다. 배치 20은 신뢰 타원 밖에 있고 두 한계보다 모두 위에 있는 유일한 배치입니다. 배치 41과"
+" 51은 SPE 한계보다만, 배치 10과 60은 T2 한계보다만 위에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores (left) and Hotelling's :math:`T^2` against the SPE (right) of the batch PCA on the "
+"trajectories, coded by the plant's classification. Batch 20 (orange) is outside the 95% confidence"
+" ellipse and is the only batch above both limits; batches 41 and 51 are above the SPE limit only, "
+"and batches 10 and 60 the :math:`T^2` limit only."
+msgstr ""
+"궤적에 대한 배치 PCA의 스코어(왼쪽), 그리고 호텔링의 :math:`T^2`\\ 과 SPE(오른쪽). 공장의 분류에 따라 표시했습니다. 배치 20(주황색)은 95% 신뢰 "
+"타원 밖에 있으며 두 한계보다 모두 위에 있는 유일한 배치입니다. 배치 41과 51은 SPE 한계보다만, 배치 10과 60은 :math:`T^2` 한계보다만 위에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components describe 37.6% of the batch-to-batch variation in the trajectories. Batch 20 is the"
+" only batch above both limits: its :math:`T^2` is 2.3 times its limit and its SPE the second "
+"largest of the 46, so it is both unusual along the components and poorly described by them."
+msgstr ""
+"두 성분은 궤적의 배치 간 변동 가운데 37.6%를 설명합니다. 두 한계보다 모두 위에 있는 배치는 배치 20뿐입니다. 이 배치의 :math:`T^2`\\ 은 한계의 "
+"2.3배이고 SPE는 46개 가운데 두 번째로 크므로, 성분을 따라서도 특이하고 성분으로 잘 설명되지도 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 41 and 51 are above the SPE limit alone, and batch 47 at 0.99 of it. Batches 10 and 60 are"
+" above the :math:`T^2` limit alone. Two batches above a 95% limit is what that limit allows among "
+"46, so none of these is a finding on its own. Batch 20, above both limits, is."
+msgstr ""
+"배치 41과 51은 SPE 한계만 넘으며, 배치 47은 한계의 0.99배입니다. 배치 10과 60은 :math:`T^2` 한계만 넘습니다. 46개 가운데 두 개가 95% 한계를"
+" 넘는 것은 그 한계가 허용하는 정도이므로, 이 배치들은 그 자체로는 발견이라고 할 수 없습니다. 두 한계를 모두 넘는 배치 20은 발견이라고 할 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first loading of the batch PCA over the batch, one panel per tag, with the R2 of every cell "
+"after two components on a second axis in orange and two faint vertical lines at the ends of the "
+"first two phases; the loading is positive and nearly constant for the collector tank level and, "
+"after the first 50 samples, for the clock time, negative through the first phase for the dryer "
+"pressure and the jacket temperature set point, and changes sign within the batch for the dryer "
+"temperature; the R2 is highest for the collector tank level and the clock time and falls in the "
+"cooling phase for most tags."
+msgstr ""
+"배치의 진행에 따라 그린 배치 PCA의 첫 번째 로딩. 태그마다 패널이 하나씩 있고, 두 성분에서 각 칸의 R2를 두 번째 축에 주황색으로 나타냈으며, 처음 두 단계의 끝에 "
+"옅은 세로선 두 개를 그렸습니다. 로딩은 수집 탱크의 수위에서, 그리고 처음 50개의 표본 이후의 실제 시간에서 양수이고 거의 일정하며, 건조기 압력과 재킷 온도의 설정값에서는"
+" 첫 번째 단계 동안 음수이고, 건조기 온도에서는 배치 안에서 부호가 바뀝니다. R2는 수집 탱크의 수위와 실제 시간에서 가장 높고, 대부분의 태그에서 냉각 단계에 낮아집니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of the batch PCA over the batch (blue), one panel per tag, with the "
+":math:`R^2` of each (tag, time) cell after two components (orange, right-hand axis) and the ends "
+"of the first two phases at samples 175 and 249 (grey). The collector tank level, and the clock "
+"time after the first 50 samples, hold one sign over the whole batch; the dryer pressure, the "
+"jacket temperature set point and the dryer temperature change sign within it."
+msgstr ""
+"배치의 진행에 따라 그린 배치 PCA의 로딩 :math:`\\mathbf{p}_1`\\ (파란색). 태그마다 패널이 하나씩 있으며, 두 성분에서 각 (태그, 시간) 칸의 "
+":math:`R^2`\\ (주황색, 오른쪽 축)과 처음 두 단계의 끝인 표본 175와 249(회색)를 함께 나타냈습니다. 수집 탱크의 수위와, 처음 50개의 표본 이후의 실제 "
+"시간은 배치 전체에서 부호가 같습니다. 건조기 압력, 재킷 온도의 설정값, 건조기 온도는 배치 안에서 부호가 바뀝니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch with a high :math:`t_1` ended the first phase with a higher collector level than average, "
+"which the alignment spreads over every sample of that phase, and took more clock time to reach "
+"each sample. Where a loading changes sign the component contrasts the phases, as the dryer "
+"temperature (``D-Temp``) does in going from negative over the first part of the batch to positive "
+"from about sample 130 onwards."
+msgstr ""
+":math:`t_1`\\ 이 높은 배치는 첫 번째 단계를 평균보다 높은 수집 탱크 수위로 끝냈고(정렬 때문에 이 차이는 그 단계의 모든 표본에 퍼져 있습니다), 각 표본에 "
+"이르는 데 실제 시간이 더 오래 걸렸습니다. 로딩의 부호가 바뀌는 곳에서는 성분이 단계들을 서로 대비합니다. 건조기 온도(``D-Temp``)가 그 예이며, 배치의 앞부분에서는"
+" 음수이고 표본 130 무렵부터는 양수입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`R^2` per cell says how much of that cell's batch-to-batch variation the two components "
+"describe, and so where the loadings can be read with confidence. The collector tank level and the "
+"clock time are described best, about 70% of their variance on average; the agitator speed least, "
+"under 10%. Through the first phase the collector level's columns repeat one landmark, ``Level1``, "
+"so its :math:`R^2` there is that of a single number per batch."
+msgstr ""
+"칸별 :math:`R^2`\\ 은 그 칸의 배치 간 변동을 두 성분이 얼마나 설명하는지, 따라서 로딩을 어디에서 확신을 가지고 읽을 수 있는지를 알려 줍니다. 가장 잘 설명되는"
+" 것은 수집 탱크의 수위와 실제 시간으로, 평균하여 분산의 약 70%이며, 교반기 속도는 10%도 되지 않아 가장 낮습니다. 첫 번째 단계에서 수집 탱크 수위의 열들은 하나의 "
+"주요 지점인 ``Level1``\\ 을 되풀이하므로, 그곳의 :math:`R^2`\\ 은 배치마다 하나뿐인 수에 대한 값입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The agitator runs at one of a few fixed speeds, and the alignment places its first switch at the "
+"same sample in every batch, so about three quarters of its columns (250 of 325) carry only noise "
+"once each is scaled to unit variance. A low :math:`R^2` there says the column is noise, not that "
+"the model missed something. The remaining columns, around the later switches, record when each "
+"batch switched, and two components describe little of that."
+msgstr ""
+"교반기는 정해진 몇 가지 속도 가운데 하나로 돌아가며, 정렬을 하면 첫 번째 전환이 모든 배치에서 같은 표본에 놓입니다. 그래서 각 열을 단위 분산으로 척도화하면 열의 약 "
+"사분의 삼(325개 가운데 250개)에는 잡음만 들어 있습니다. 그곳의 :math:`R^2`\\ 이 낮은 것은 그 열이 잡음이라는 뜻이지, 모형이 무엇인가를 놓쳤다는 뜻이 "
+"아닙니다. 그 뒤의 전환 근처에 있는 나머지 열들은 각 배치가 언제 속도를 바꾸었는지를 기록하며, 두 성분은 이를 거의 설명하지 못합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"For most tags the :math:`R^2` falls in the cooling phase, so the model says little about how the "
+"batches differ there."
+msgstr "대부분의 태그에서 :math:`R^2`\\ 은 냉각 단계에 낮아지므로, 모형은 그곳에서 배치들이 어떻게 다른지에 대해 거의 말해 주지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A missing cell has no residual and no contribution, so a batch with missing samples still has "
+"contributions wherever it was measured. As in the :ref:`first case study "
+"<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`J = 11` tags"
+" by :math:`K = 325` samples."
+msgstr ""
+"결측인 칸에는 잔차도 기여도도 없습니다. 따라서 결측 표본이 있는 배치에도 측정된 곳에서는 기여도가 있습니다. :ref:`첫 번째 사례 연구 "
+"<APPS_batch_case_dupont>`\\ 에서와 같이 벡터에는 (태그, 시간) 칸마다 값이 하나씩 있으며, 여기서는 태그 :math:`J = 11`\\ 개와 표본 "
+":math:`K = 325`\\ 개입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels for batch 20: the share of the squared SPE carried by each unfolded cell, blank over "
+"samples 95 to 109 in every tag but the collector tank level and over samples 34 to 44 in five of "
+"them, where the record has gaps, and largest in the dryer pressure through the first phase; the "
+"shares summed per tag, half of them in the dryer pressure; and the shares summed per sample with "
+"orange lines at the phase ends and the three phases named, most of the share in the solvent-"
+"collection phase."
+msgstr ""
+"배치 20에 대한 세 개의 패널. SPE의 제곱에서 전개한 각 칸이 차지하는 비율: 기록에 빈 곳이 있는 표본 95에서 109까지는 수집 탱크의 수위를 제외한 모든 태그에서, "
+"표본 34에서 44까지는 태그 다섯 개에서 비어 있고, 첫 번째 단계의 건조기 압력에서 가장 큽니다. 그 비율을 태그별로 합한 것: 건조기 압력이 절반을 차지합니다. 그 비율을"
+" 표본별로 합한 것: 단계의 끝에 주황색 선이 있고 세 단계의 이름이 적혀 있으며, 대부분이 용매 수집 단계에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Top: the share of the squared SPE of batch 20 carried by each (tag, time) cell; the blank "
+"positions, samples 95 to 109 in every tag but the collector tank level and samples 34 to 44 in "
+"five of the tags, are the missing cells, which carry no residual. Middle: the same shares summed "
+"per tag. Bottom: summed per sample, with the three phases named between the orange phase ends. The"
+" dryer pressure carries half of the residual, and most of it lies in the solvent-collection phase."
+msgstr ""
+"위: 배치 20의 SPE의 제곱에서 각 (태그, 시간) 칸이 차지하는 비율. 비어 있는 자리, 즉 수집 탱크의 수위를 제외한 모든 태그의 표본 95에서 109까지와 태그 다섯 "
+"개의 표본 34에서 44까지는 결측인 칸이며 잔차가 없습니다. 가운데: 같은 비율을 태그별로 합한 것. 아래: 표본별로 합한 것으로, 주황색 선으로 나타낸 단계의 끝 사이에 세"
+" 단계의 이름을 적었습니다. 건조기 압력이 잔차의 절반을 차지하며, 잔차의 대부분은 용매 수집 단계에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The squared residual of batch 20 belongs to the dryer pressure (49%), most of it in the first "
+"phase (58% of the total). Its dryer pressure sat at 85 mmHg against 37 for the average batch "
+"through solvent collection, where its dryer temperature also ran hot in the :ref:`raw trajectory "
+"overlay <APPS_batch_case_fmc_overlay>`. The temperatures, power and torque share the rest."
+msgstr ""
+"배치 20의 잔차 제곱은 건조기 압력에서 나오며(49%), 그 대부분은 첫 번째 단계에 있습니다(첫 번째 단계가 전체의 58%). 용매 수집 단계 동안 이 배치의 건조기 압력은"
+" 85 mmHg였고 평균 배치에서는 37이었습니다. :ref:`원래의 궤적을 겹쳐 그린 그림 <APPS_batch_case_fmc_overlay>`\\ 에서 보듯이 그때 건조기"
+" 온도도 높았습니다. 나머지는 온도들, 동력, 토크가 나누어 차지합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Trajectories to quality"
+msgstr "궤적에서 품질로"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the batch PLS model from the trajectories to the quality block with batch 13 "
+"at the low end of t1 and batches 5 and 7 on the other side; right, the contributions of batch 13 "
+"to t1 summed per tag, all negative and led by the clock time and the collector tank level."
+msgstr ""
+"왼쪽: 궤적에서 품질 블록을 예측하는 배치 PLS 모형의 스코어. 배치 13은 t1의 낮은 쪽 끝에 있고 배치 5와 7은 반대쪽에 있습니다. 오른쪽: 배치 13이 t1에 "
+"기여하는 정도를 태그별로 합한 것. 모두 음수이며, 실제 시간과 수집 탱크의 수위가 가장 큽니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the batch PLS model from the trajectories to the quality block, coded by the "
+"plant's classification, with batch 13 (orange) and batches 5 and 7 (aqua) marked. Right: the "
+"contributions of batch 13 to :math:`t_1`, summed per tag; every tag contributes in the same "
+"direction and the clock time and the collector tank level lead."
+msgstr ""
+"왼쪽: 궤적에서 품질 블록을 예측하는 배치 PLS 모형의 스코어. 공장의 분류에 따라 표시했고, 배치 13(주황색)과 배치 5와 7(청록색)을 따로 표시했습니다. 오른쪽: 배치"
+" 13이 :math:`t_1`\\ 에 기여하는 정도를 태그별로 합한 것. 모든 태그가 같은 방향으로 기여하며, 실제 시간과 수집 탱크의 수위가 가장 큽니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The score plot axes carry the share of the trajectory block each component describes, its "
+":math:`R^2_X`. The model is judged on the quality block, where the trajectories explain 41.0% "
+"after two components, against 26.2% for the better of the two other blocks. Both are fits rather "
+"than held-out predictions, and the trajectory block brings 3575 columns to the 46 batches against "
+"the nine of the operating conditions. That width lifts a fit on its own, so the gap does not by "
+"itself say that the trajectories predict quality better."
+msgstr ""
+"스코어 그림의 축에는 각 성분이 궤적 블록에서 설명하는 비율인 :math:`R^2_X`\\ 를 표시했습니다. 모형은 품질 블록으로 평가합니다. 성분이 두 개일 때 궤적은 품질 "
+"블록의 41.0%를 설명하며, 다른 두 블록 가운데 더 나은 것은 26.2%입니다. 둘 다 제외해 둔 데이터에 대한 예측이 아니라 적합이며, 배치 46개에 대해 운전 조건 "
+"블록에는 열이 아홉 개뿐이지만 궤적 블록에는 3575개가 있습니다. 열이 이렇게 많은 것만으로도 적합이 높아지므로, 이 차이만으로는 궤적이 품질을 더 잘 예측한다고 말할 수 "
+"없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the trajectory block added to the earlier "
+"table. The held-out value of the batch PLS row is below zero; the text after the table gives the "
+"reason. The held-out column reads as in the first table."
+msgstr ""
+"설명된 품질을 누적 백분율로 나타낸 것. 궤적 블록의 결과를 앞의 표에 추가했습니다. 배치 PLS 행에서 제외해 둔 데이터에 대한 값은 0보다 낮으며, 그 이유는 표 다음의 "
+"본문에 있습니다. \"제외한 단위\" 열은 첫 번째 표에서와 같이 읽습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PLS on :math:`\\mathbf{X}`"
+msgstr ":math:`\\mathbf{X}`\\ 에서 예측하는 배치 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the trajectories"
+msgstr "궤적"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Held out, the batch PLS predicts the quality block worse than its average does: -13.1% after one "
+"component. The agitator's columns are the reason. Each column is scaled by the spread of the "
+"batches in the fit, and around the agitator's later switches a batch that switched at a different "
+"sample from the rest lands far outside that spread: batch 23 is more than 100 standard deviations "
+"from the other batches in 11 agitator columns. Without the agitator tag the same cross-validation "
+"gives 12.6% after one component and 14.7% after two, against 8.6% and 4.5% for the chemistry and "
+"operating conditions together."
+msgstr ""
+"제외해 둔 배치에 대해, 배치 PLS는 품질 블록을 그 평균보다도 나쁘게 예측합니다. 성분이 하나일 때 -13.1%입니다. 이유는 교반기의 열들입니다. 각 열은 적합에 사용한 "
+"배치들의 퍼짐으로 척도화합니다. 교반기의 뒤쪽 전환 근처에서, 나머지와 다른 표본에서 전환한 배치는 그 퍼짐에서 멀리 벗어납니다. 배치 23은 교반기의 열 11개에서 다른 "
+"배치들로부터 표준편차의 100배 넘게 떨어져 있습니다. 교반기 태그를 빼면 같은 교차검증에서 성분이 하나일 때 12.6%, 두 개일 때 14.7%를 얻습니다. 화학 조성과 운전"
+" 조건을 함께 사용했을 때는 8.6%와 4.5%였습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 sits at the low end of :math:`t_1` with contributions all of one sign, led by the clock "
+"time (-8.1) and the collector tank level (-8.0), then the dryer temperature (-4.7) and the jacket "
+"temperature set point (-4.2). The collector level's total is summed over first-phase columns that "
+"repeat one value, which weights it against tags whose columns vary independently. Batches 5 and 7 "
+"lie on the other side of :math:`t_1` among the batches classed abnormal, although both were "
+"classed good."
+msgstr ""
+"배치 13은 :math:`t_1`\\ 의 낮은 쪽 끝에 있고 기여도의 부호가 모두 같습니다. 실제 시간(-8.1)과 수집 탱크의 수위(-8.0)가 가장 크고, 다음은 건조기 "
+"온도(-4.7)와 재킷 온도의 설정값(-4.2)입니다. 수집 탱크 수위의 합은 값 하나를 되풀이하는 첫 번째 단계의 열들에 대한 것이므로, 열들이 서로 독립적으로 변하는 태그에"
+" 비해 비중이 커집니다. 배치 5와 7은 둘 다 양호로 분류되었지만, :math:`t_1`\\ 의 반대쪽에 비정상으로 분류된 배치들 사이에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batches 13 in orange, 5 in aqua and 7 in blue, "
+"with dashed vertical lines at the ends of the first two phases; batch 13 collected less solvent "
+"than most of the batches and reached the end of the first phase in less clock time than all but "
+"three of them."
+msgstr ""
+"배치 46개의 궤적 네 개를 회색으로, 배치 13을 주황색, 5를 청록색, 7을 파란색으로 나타내고, 처음 두 단계의 끝에 세로 파선을 그린 그림. 배치 13은 대부분의 "
+"배치보다 용매를 적게 수집했으며, 첫 번째 단계의 끝에 이르는 데 걸린 실제 시간이 세 개를 제외한 모든 배치보다 짧습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batches 13 (orange), 5 (aqua) and 7 (blue) drawn "
+"on top. Batch 13 collected less solvent than most of the batches and reached the end of the first "
+"phase in less clock time than all but three of them. The vertical dashed lines mark the ends of "
+"the first two phases."
+msgstr ""
+"배치 46개(회색)의 궤적 네 개 위에 배치 13(주황색), 5(청록색), 7(파란색)을 그린 것. 배치 13은 대부분의 배치보다 용매를 적게 수집했으며, 첫 번째 단계의 끝에"
+" 이르는 데 걸린 실제 시간이 세 개를 제외한 모든 배치보다 짧습니다. 세로 파선은 처음 두 단계의 끝을 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`overlay of these three batches <APPS_batch_case_fmc_overlay_13>` shows what batch 13's "
+"contributions refer to: a collector level below most of the batches, and a first phase that ended "
+"in less clock time than all but three of them."
+msgstr ""
+":ref:`이 세 배치를 겹쳐 그린 그림 <APPS_batch_case_fmc_overlay_13>`\\ 은 배치 13의 기여도가 무엇을 가리키는지 보여 줍니다. 수집 탱크의 "
+"수위가 대부분의 배치보다 낮고, 첫 번째 단계가 세 개를 제외한 모든 배치보다 짧은 실제 시간에 끝났습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 was classed good, so a batch at the end of a component is not necessarily a bad one. The "
+"component describes a direction of variation related to quality, and batch 13 sits well out along "
+"it. The observed-against-fitted plot of the residual solvent concentration shows how closely the "
+"model reproduces the training batches; it is a fit, not a prediction, and is shown again for the "
+"final model in the next section."
+msgstr ""
+"배치 13은 양호로 분류되었으므로, 성분의 끝에 있는 배치가 반드시 나쁜 배치인 것은 아닙니다. 성분은 품질과 관련된 변동의 방향을 나타내며, 배치 13은 그 방향을 따라 멀리"
+" 나가 있습니다. 잔류 용매 농도의 적합값에 대한 관측값 그림은 모형이 훈련 배치들을 얼마나 가깝게 재현하는지 보여 줍니다. 이것은 예측이 아니라 적합이며, 다음 절에서 최종 "
+"모형에 대해 다시 보여 줍니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "All three blocks: batch multiblock PLS"
+msgstr "세 블록 모두: 배치 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The final model joins the chemistry, operating-condition and unfolded trajectory blocks in one "
+"multiblock PLS. The trajectory block enters as 3575 columns, so dividing each block by the square "
+"root of its number of columns that vary is what keeps it from drowning out the eleven chemistry "
+"columns and the nine operating ones."
+msgstr ""
+"최종 모형은 화학 블록, 운전 조건 블록, 전개한 궤적 블록을 하나의 다중블록 PLS로 연결합니다. 궤적 블록은 3575개의 열로 들어갑니다. 따라서 각 블록을 값이 변하는 "
+"열의 수의 제곱근으로 나누어야, 화학 블록의 열 열한 개와 운전 조건 블록의 열 아홉 개가 궤적 블록에 묻히지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels: the super scores of the batch multiblock PLS with batches 13, 5 and 7 marked; the R2"
+" of each block after two components beside the super VIP of each block; and the observed against "
+"fitted residual solvent concentration, coded by classification as the score plot is, with batches "
+"13, 5 and 7 marked."
+msgstr ""
+"세 개의 패널: 배치 13, 5, 7을 표시한 배치 다중블록 PLS의 슈퍼 스코어; 두 성분에서 각 블록의 R2와 그 옆의 각 블록의 슈퍼 VIP; 그리고 관측된 잔류 용매 "
+"농도와 적합된 잔류 용매 농도. 마지막 패널은 스코어 그림과 같이 분류에 따라 표시했으며 배치 13, 5, 7도 표시했습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: super scores of the batch multiblock PLS, coded by the plant's classification, with batches "
+"13 (orange), 5 and 7 (aqua) marked. Middle: :math:`R^2` of each block after two components (blue) "
+"and the super VIP of each block (orange). Right: observed and fitted residual solvent "
+"concentration, coded by classification and marked exactly as the left panel, so each batch can be "
+"followed from the score plot to its fit."
+msgstr ""
+"왼쪽: 배치 다중블록 PLS의 슈퍼 스코어. 공장의 분류에 따라 표시했고, 배치 13(주황색)과 5와 7(청록색)을 따로 표시했습니다. 가운데: 두 성분에서 각 블록의 "
+":math:`R^2`\\ (파란색)과 각 블록의 슈퍼 VIP(주황색). 오른쪽: 잔류 용매 농도의 관측값과 적합값. 왼쪽 패널과 똑같이 분류에 따라 색과 모양을 정하고 "
+"표시했으므로, 각 배치를 스코어 그림에서 그 적합까지 따라갈 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The combined model explains 47.0% of the quality block after two components, against 41.0% for the"
+" trajectories alone and 36.4% for the chemistry and operating conditions together. Held out the "
+"same way as the earlier models, it predicts 16.4% of the quality block after one component and "
+"12.8% after two. The components describe 23.4% of the chemistry block, 30.4% of the operating-"
+"condition block and 25.9% of the trajectory block."
+msgstr ""
+"결합한 모형은 성분이 두 개일 때 품질 블록의 47.0%를 설명합니다. 궤적만 사용하면 41.0%, 화학 조성과 운전 조건을 함께 사용하면 36.4%입니다. 앞의 모형들과 같은"
+" 방법으로 데이터를 제외했을 때, 이 모형은 성분이 하나일 때 품질 블록의 16.4%를, 두 개일 때 12.8%를 예측합니다. 성분들은 화학 블록의 23.4%, 운전 조건 "
+"블록의 30.4%, 궤적 블록의 25.9%를 설명합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Every one of the six batches classed high in residual solvent is fitted below the line, by 0.47 on"
+" average in an attribute spanning 1.26 across the batches. A model that describes under half of "
+"the quality block pulls the extremes back towards the middle, so a group sitting at the top of the"
+" range is fitted below it."
+msgstr ""
+"잔류 용매가 많은 것으로 분류된 배치 여섯 개는 모두 직선보다 아래에 적합되며, 그 차이는 평균 0.47입니다. 이 특성의 값은 배치들 전체에서 1.26의 폭에 걸쳐 있습니다."
+" 품질 블록을 절반도 설명하지 못하는 모형은 극단적인 값을 가운데 쪽으로 끌어당기므로, 범위의 위쪽 끝에 있는 그룹은 그보다 낮게 적합됩니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The Variable Importance in Projection (VIP) summarises, per variable, how much it contributes to "
+"explaining the quality block, scaled so that a value above one marks above-average importance. "
+"Wold, Johansson and Cocchi (1993) proposed it. The super VIP applies the same idea to a whole "
+"block. It puts the operating conditions (1.07) and the trajectories (1.06) level and the chemistry"
+" last (0.86), which is where the earlier models left the chemistry, one block at a time."
+msgstr ""
+"투영 변수 중요도(VIP, *Variable Importance in Projection*)는 각 변수가 품질 블록을 설명하는 데 얼마나 기여하는지를 요약하며, 1보다 큰 값이"
+" 평균보다 높은 중요도를 나타내도록 척도화한 것입니다. Wold, Johansson, Cocchi(1993)가 제안했습니다. 슈퍼 VIP는 같은 개념을 블록 전체에 적용한 "
+"것입니다. 이에 따르면 운전 조건(1.07)과 궤적(1.06)이 비슷하고 화학 조성이 마지막(0.86)입니다. 블록을 하나씩 사용한 앞의 모형들에서도 화학 조성은 "
+"마지막이었습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"That ordering is what the original study concluded: the chemistry of the charge had little impact "
+"on the quality, and the variation in how the batches were operated was the dominant contribution "
+"to the poor-quality product."
+msgstr ""
+"이 순서는 원래 연구의 결론과 같습니다. 투입 원료의 화학 조성은 품질에 거의 영향을 주지 않았으며, 배치를 운전한 방식의 변동이 품질이 나쁜 제품이 나온 가장 큰 "
+"원인이었습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A model of this kind is what a plant builds its monitoring and prediction tools on. The super-"
+"score plot places every batch in one space. A batch's contributions in the trajectory block, drawn"
+" with ``unfolded_contribution_plot``, name the tags and the phase. The predicted quality "
+"attributes are available as soon as a batch ends, but with 16.4% of the quality block predicted on"
+" held-out batches they do not replace the laboratory results. The block scores, which say whether "
+"a batch is unusual in its chemistry, its operation or its trajectories, are read in the next "
+"section."
+msgstr ""
+"공장의 모니터링 도구와 예측 도구는 이런 종류의 모형을 바탕으로 만듭니다. 슈퍼 스코어 그림은 모든 배치를 하나의 공간에 놓습니다. "
+"``unfolded_contribution_plot``\\ 으로 그린, 궤적 블록에서 한 배치의 기여도는 태그와 단계를 지목합니다. 품질 특성의 예측값은 배치가 끝나는 즉시 "
+"얻을 수 있지만, 제외해 둔 배치에서 품질 블록의 16.4%만 예측하므로 실험실 결과를 대신하지는 못합니다. 블록 스코어는 배치가 화학 조성, 운전, 궤적 가운데 무엇에서 "
+"특이한지를 알려 주며, 다음 절에서 살펴봅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The block scores, and four batches whose trajectories look off-specification"
+msgstr "블록 스코어, 그리고 궤적이 규격을 벗어난 것처럼 보이는 네 배치"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A multiblock model has a score plot for every block, not only the super-score plot. The block "
+"scores of a batch say where it sits when only its chemistry, only its operating conditions or only"
+" its trajectories are considered, and the three plots need not agree."
+msgstr ""
+"다중블록 모형에는 슈퍼 스코어 그림뿐만 아니라 블록마다 스코어 그림이 하나씩 있습니다. 배치의 블록 스코어는 화학 조성만, 운전 조건만, 또는 궤적만 고려했을 때 그 배치가 "
+"어디에 있는지 알려 주며, 세 그림이 일치할 필요는 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three score plots side by side, one per block of the batch multiblock PLS, with the batches "
+"coloured by the plant's classification; batches 2, 3, 6 and 7, classed good, sit among the batches"
+" classed abnormal in the trajectory block and among the good ones in the chemistry and operating-"
+"condition blocks."
+msgstr ""
+"나란히 놓인 세 개의 스코어 그림. 배치 다중블록 PLS의 블록마다 하나씩이며, 배치는 공장의 분류에 따라 색을 달리했습니다. 양호로 분류된 배치 2, 3, 6, 7은 궤적 "
+"블록에서는 비정상으로 분류된 배치들 사이에 있고, 화학 블록과 운전 조건 블록에서는 양호한 배치들 사이에 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Block scores of the batch multiblock PLS: the chemistry block (left), the operating-condition "
+"block (middle) and the trajectory block (right), coded by the plant's classification. Batches 2, "
+"3, 6 and 7 (orange) were classed good. Each batch is joined by a faint line to the average point "
+"of the group it is placed with, and a cross marks the two averages. In the trajectory block the "
+"four reach across to the abnormal group (purple); in the other two blocks they reach to the good "
+"one (blue)."
+msgstr ""
+"배치 다중블록 PLS의 블록 스코어: 화학 블록(왼쪽), 운전 조건 블록(가운데), 궤적 블록(오른쪽). 공장의 분류에 따라 표시했습니다. 배치 2, 3, 6, 7(주황색)은 "
+"양호로 분류되었습니다. 각 배치는 그 배치가 속하는 것으로 본 그룹의 평균점과 옅은 선으로 이어져 있고, 두 평균은 십자로 표시했습니다. 궤적 블록에서는 네 배치의 선이 비정상"
+" 그룹(보라색)으로 건너가고, 다른 두 블록에서는 양호한 그룹(파란색)으로 이어집니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch can be unusual in one block and ordinary in the others, and the super score hides exactly "
+"that. The block scores show it, as separate models of each block do."
+msgstr ""
+"배치는 한 블록에서는 특이하고 다른 블록에서는 평범할 수 있으며, 슈퍼 스코어에서는 바로 이것이 드러나지 않습니다. 블록 스코어는 각 블록의 모형을 따로 만들 때와 마찬가지로 "
+"이를 보여 줍니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 2, 3, 6 and 7 are the case. Placing every batch with whichever of the two class centres is"
+" nearer puts these four with the abnormal batches in the trajectory block and with the good "
+"batches in the other two; the figure joins each batch to the average of the batches it was placed "
+"with. Their product was on-specification, so they ran an unusual path and still made good "
+"material: either the trajectory block carries variation that does not reach the quality, or "
+"something else compensated, in another block or outside all three. On the super score they sit "
+"between the two groups with nothing to mark them out."
+msgstr ""
+"배치 2, 3, 6, 7이 그런 경우입니다. 모든 배치를 두 분류의 중심 가운데 더 가까운 쪽에 배정하면, 이 네 배치는 궤적 블록에서는 비정상 배치들에, 다른 두 블록에서는 "
+"양호한 배치들에 배정됩니다. 그림은 각 배치를 그것이 배정된 배치들의 평균과 이어서 보여 줍니다. 이 배치들의 제품은 규격에 맞았으므로, 특이한 경로로 운전하고도 좋은 제품을 "
+"만든 것입니다. 궤적 블록에 품질까지 이르지 않는 변동이 들어 있거나, 아니면 다른 블록이나 세 블록 밖에 있는 다른 무엇인가가 이를 보상한 것입니다. 슈퍼 스코어에서 이 "
+"배치들은 두 그룹 사이에 있으며, 두드러져 보이는 점이 없습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A fifth good batch, batch 5, is placed with the abnormal ones in the trajectory block as well. It "
+"is kept apart from the four because its operating conditions are placed there too. On the super "
+"score batch 5 and batch 20 are the two good batches on the abnormal side (0.36 and 0.71, against "
+"an abnormal average of 0.55), so the reading of the four below is not a rule the model supports "
+"for every batch."
+msgstr ""
+"양호한 배치 가운데 다섯 번째로, 배치 5도 궤적 블록에서 비정상 배치들에 배정됩니다. 이 배치를 네 배치와 따로 다루는 이유는 운전 조건 블록에서도 비정상 배치들에 배정되기 "
+"때문입니다. 슈퍼 스코어에서 비정상 쪽에 있는 양호한 배치는 배치 5와 배치 20의 두 개입니다(비정상 배치들의 평균 0.55에 비해 0.36과 0.71). 따라서 아래에서 네"
+" 배치를 해석한 내용은 모형이 모든 배치에 대해 뒷받침하는 규칙이 아닙니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the contribution from the neighbours' average to the four batches' average in the operating-"
+"condition block, with negative bars for the cool-down, the ramp length and slope and the length of"
+" high-speed agitation, and positive bars for the collector level and the cake weight; right, four "
+"raw trajectories with the four batches in orange and their neighbours in aqua, running together in"
+" the collector level and the clock time, with the same peak set point."
+msgstr ""
+"왼쪽: 운전 조건 블록에서, 이웃한 배치들의 평균에서 네 배치의 평균까지의 기여도. 냉각, 온도 상승의 길이와 기울기, 고속 교반의 길이는 음의 막대이고, 수집 탱크의 수위와 "
+"케이크의 중량은 양의 막대입니다. 오른쪽: 네 배치를 주황색, 이웃한 배치들을 청록색으로 나타낸 원래의 궤적 네 개. 두 그룹은 수집 탱크의 수위와 실제 시간에서 함께 "
+"움직이며, 최고 온도의 설정값이 같습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: the contribution from the average point of the five neighbours to the average point of the "
+"four batches, in the operating-condition block. Right: four raw trajectories, with the four "
+"batches (orange) and their nearest abnormal neighbours (aqua) over the other batches (grey), with "
+"the ends of the first two phases marked. The two groups run together in the collector level and "
+"the clock time, and their peak temperature set points are the same."
+msgstr ""
+"왼쪽: 운전 조건 블록에서, 이웃한 배치 다섯 개의 평균점에서 네 배치의 평균점까지의 기여도. 오른쪽: 원래의 궤적 네 개. 네 배치(주황색)와 가장 가까운 비정상 "
+"배치들(청록색)을 다른 배치들(회색) 위에 그리고, 처음 두 단계의 끝을 표시했습니다. 두 그룹은 수집 탱크의 수위와 실제 시간에서 함께 움직이며, 최고 온도의 설정값이 "
+"같습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four and their neighbours share one trajectory signature: the collector tank level, the clock "
+"time and the jacket temperature set point carry the largest contributions in both groups, and the "
+"overlays show a high collector level and a slow first phase."
+msgstr ""
+"네 배치와 이웃한 배치들은 궤적의 특징이 같습니다. 두 그룹 모두에서 수집 탱크의 수위, 실제 시간, 재킷 온도의 설정값의 기여도가 가장 크며, 겹쳐 그린 그림에서는 수집 "
+"탱크의 수위가 높고 첫 번째 단계가 느린 것을 볼 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What separates them lies in the operating-condition block. ``score_contributions`` of a multiblock"
+" model gives each block's contribution to the *super* score: the block's own contribution scaled "
+"by its super weight. The bars therefore rank the variables within the block, without being on the "
+"block score's scale."
+msgstr ""
+"이들을 구별하는 것은 운전 조건 블록에 있습니다. 다중블록 모형의 ``score_contributions``\\ 는 각 블록이 **슈퍼** 스코어에 기여하는 정도, 즉 블록 "
+"자체의 기여도에 그 블록의 슈퍼 가중치를 곱한 값을 줍니다. 따라서 막대는 블록 안에서 변수들의 순위를 나타내지만, 블록 스코어의 척도로 되어 있지는 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The contribution from the neighbours' average point to the four's, the construction of the "
+":ref:`first case study <APPS_batch_case_dupont>`, moves by 0.05 or more in six of the nine "
+"variables:"
+msgstr ""
+"이웃한 배치들의 평균점에서 네 배치의 평균점까지의 기여도를 :ref:`첫 번째 사례 연구 <APPS_batch_case_dupont>`\\ 에서와 같은 방법으로 구하면, 아홉 "
+"개의 변수 가운데 여섯 개에서 0.05 이상입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of the cooling phase (``Time3``);"
+msgstr "냉각 단계의 길이(``Time3``)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length and slope of the ramp (``Time2``, ``TempSlope``);"
+msgstr "온도 상승의 길이와 기울기(``Time2``, ``TempSlope``)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of high-speed agitation (``Time4``);"
+msgstr "고속 교반의 길이(``Time4``)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the collector tank level (``Level1``);"
+msgstr "수집 탱크의 수위(``Level1``)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the weight of the cake charged (``WgtCake``)."
+msgstr "투입한 케이크의 중량(``WgtCake``)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A contribution carries the sign of the variable's weight as well as the sign of the move, so the "
+"direction of a bar is not the direction of the raw value. Two of these six run the opposite way."
+msgstr ""
+"기여도에는 이동의 부호뿐만 아니라 변수의 가중치의 부호도 들어 있으므로, 막대의 방향은 원래 값이 변한 방향과 같지 않습니다. 이 여섯 개 가운데 두 개에서는 방향이 "
+"반대입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"In clock time the four ramped in 24 time units against 32 and cooled for 50 against 38, at the "
+"same peak set point (86.9 against 87.2): not a set point that was moved, but how long each phase "
+"was run."
+msgstr ""
+"실제 시간으로 보면, 네 배치는 온도 상승에 24 시간 단위(이웃한 배치들은 32), 냉각에 50 시간 단위(이웃한 배치들은 38)가 걸렸으며, 최고 온도의 설정값은 "
+"같았습니다(87.2에 비해 86.9). 즉 설정값을 바꾼 것이 아니라 각 단계를 얼마나 오래 운전했는지가 달랐습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Read together:"
+msgstr "함께 읽으면 다음과 같습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four began like an off-specification batch, with a slow first phase, were run differently "
+"through the later phases, and gave on-specification product. They were charged heavier than their "
+"nearest abnormal neighbours, not lighter, so the charge is one of the things that separates them "
+"rather than something they share."
+msgstr ""
+"네 배치는 첫 번째 단계가 느려 규격을 벗어난 배치처럼 시작했고, 뒤의 단계들에서 다르게 운전되었으며, 규격에 맞는 제품을 냈습니다. 이 배치들에는 가장 가까운 비정상 "
+"배치들보다 원료를 더 적게가 아니라 더 많이 투입했습니다. 따라서 투입량은 두 그룹의 공통점이 아니라 차이점 가운데 하나입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Whether the later phases were run that way to correct for the first, the record does not say."
+msgstr "첫 번째 단계를 바로잡기 위해 뒤의 단계들을 그렇게 운전했는지는 기록에 나와 있지 않습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The model does not say that a shorter ramp and a longer cool-down would rescue a slow batch: it "
+"describes how the batches co-varied, not cause and effect (Nomikos and MacGregor, 1995). That "
+"reading is a hypothesis for a designed experiment."
+msgstr ""
+"모형은 온도 상승을 더 짧게 하고 냉각을 더 길게 하면 느린 배치를 구할 수 있다고 말하지 않습니다. 모형은 배치들이 어떻게 함께 변했는지를 나타내는 것이지, 원인과 결과를 "
+"나타내는 것이 아닙니다(Nomikos와 MacGregor, 1995). 그러한 해석은 계획된 실험으로 확인할 가설입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study singled out four batches with this same signature and named the same two "
+"operating differences, reading the shorter ramp and the longer cool-down as compensating for the "
+"adverse features of their trajectories."
+msgstr ""
+"원래의 연구도 이와 똑같은 특징을 가진 네 배치를 가려내고 같은 두 가지 운전 차이를 지목했으며, 더 짧은 온도 상승과 더 긴 냉각이 궤적의 불리한 특징을 보상한 것으로 "
+"해석했습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The models side by side"
+msgstr "모형들을 나란히 비교하기"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each model sees a different set of blocks, and what its two components describe of each says what "
+"that model captured. The table below collects every model on this page across the four blocks, the"
+" chemistry :math:`\\mathbf{Z}_\\text{chem}`, the operating conditions "
+":math:`\\mathbf{Z}_\\text{op}`, the trajectories :math:`\\mathbf{X}` and the quality "
+":math:`\\mathbf{Y}`, with a dash where the model never saw that block."
+msgstr ""
+"모형마다 보는 블록의 집합이 다르며, 두 성분이 각 블록을 얼마나 설명하는지는 그 모형이 무엇을 포착했는지 알려 줍니다. 아래의 표는 이 페이지의 모든 모형을 네 블록, 즉 "
+"화학 조성 :math:`\\mathbf{Z}_\\text{chem}`, 운전 조건 :math:`\\mathbf{Z}_\\text{op}`, 궤적 "
+":math:`\\mathbf{X}`, 품질 :math:`\\mathbf{Y}`\\ 에 대해 모은 것입니다. 모형이 보지 않은 블록에는 줄표가 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`R^2` of each block, as a percentage, per component, for every model on this page. The PLS "
+"rows' :math:`R^2` of an X block is the average over that block's columns, and the PCA rows' is the"
+" block's total sum-of-squares ratio."
+msgstr ""
+"이 페이지의 모든 모형에 대해, 각 블록의 :math:`R^2`\\ 을 성분별 백분율로 나타낸 것. PLS 행에서 X 블록의 :math:`R^2`\\ 은 그 블록의 열들에 대한"
+" 평균이고, PCA 행에서는 블록 전체의 제곱합의 비입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PCA on :math:`\\mathbf{X}`"
+msgstr ":math:`\\mathbf{X}`\\ 에 대한 배치 PCA"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch multiblock PLS"
+msgstr "배치 다중블록 PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read down the quality columns. Leaving aside the PCA, which describes that block rather than "
+"predicting it, the fit rises with every block added. The trajectory rows carry the width of that "
+"block, so the column orders the fits, not the predictive value of the blocks; the held-out values "
+"in the earlier tables order that."
+msgstr ""
+"품질의 열들을 위에서 아래로 읽어 보십시오. 이 블록을 예측하는 것이 아니라 설명하는 PCA를 제외하면, 블록을 추가할 때마다 적합이 높아집니다. 궤적이 들어 있는 행들에는 그"
+" 블록의 열이 많은 것의 영향이 들어 있으므로, 이 열들이 나타내는 것은 적합의 순서이지 블록의 예측 가치의 순서가 아닙니다. 예측 가치의 순서는 앞의 표들에서 제외해 둔 "
+"데이터에 대한 값이 나타냅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read across a row and the cost appears. The chemistry block is half described over the two "
+"components of its own PLS, and keeps under a quarter of itself over the two of the batch "
+"multiblock PLS, while the quality block gains."
+msgstr ""
+"행을 가로로 읽으면 대가가 드러납니다. 화학 블록은 자체 PLS의 두 성분에서는 절반이 설명되지만, 배치 다중블록 PLS의 두 성분에서는 사분의 일도 남지 않으며, 그 대신 "
+"품질 블록의 적합은 높아집니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The super score is one direction shared by the three blocks, chosen for what predicts "
+":math:`\\mathbf{Y}` across all of them. With the smallest super weight on the first component "
+"(0.47 against 0.64 and 0.60), the chemistry block is described along a direction the other two "
+"blocks mostly chose; the second component gives it more weight."
+msgstr ""
+"슈퍼 스코어는 세 블록이 공유하는 하나의 방향이며, 세 블록 전체에 걸쳐 :math:`\\mathbf{Y}`\\ 를 예측하도록 선택한 것입니다. 첫 번째 성분에서 화학 블록의 "
+"슈퍼 가중치가 가장 작으므로(0.64와 0.60에 비해 0.47), 이 블록은 주로 다른 두 블록이 정한 방향을 따라 설명됩니다. 두 번째 성분에서는 화학 블록의 가중치가 더 "
+"커집니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Where to go next"
+msgstr "더 나아가려면"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Wold and co-workers (2009) go one step further on this dryer, replacing the raw trajectories with "
+"thirteen landmark features, each read from one phase: the duration of each of the three phases, "
+"the dryer temperature at the end of the first two, the average collector level, differential "
+"pressure, dryer pressure, dryer temperature and its set point, and the slopes of the power, the "
+"torque and the dryer temperature. Their contributions name a feature rather than a (tag, time) "
+"cell."
+msgstr ""
+"Wold와 공저자들(2009)은 이 건조기에서 한 걸음 더 나아가, 원래의 궤적을 주요 지점의 특징값(*landmark features*) 열세 개로 바꿉니다. 각 특징값은 한"
+" 단계에서 읽습니다. 세 단계 각각의 지속 시간, 처음 두 단계가 끝날 때의 건조기 온도, 수집 탱크 수위, 차압, 건조기 압력, 건조기 온도와 그 설정값의 평균, 그리고 "
+"동력, 토크, 건조기 온도의 기울기입니다. 이들의 기여도는 (태그, 시간) 칸이 아니라 특징값을 지목합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the landmark feature approach: pick a handful of quantities that summarise each "
+"trajectory, such as the slope of the temperature over a phase or its duration, and use those as "
+"the columns. The operating-condition block here is already one, since eight of its nine columns "
+"are landmarks of the trajectories."
+msgstr ""
+"이것이 주요 지점의 특징값을 사용하는 방법입니다. 어떤 단계 동안의 온도 기울기나 그 단계의 지속 시간처럼 각 궤적을 요약하는 양을 몇 개 골라 열로 사용합니다. 여기의 운전 "
+"조건 블록이 이미 그런 것입니다. 아홉 개의 열 가운데 여덟 개가 궤적의 주요 지점이기 때문입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Of the three ways of handling the trajectory array, landmark features, batchwise unfolding and "
+"observation-wise unfolding, it is the simplest to set up. The engineer chooses which landmarks "
+"matter, so a feature that is important but not obvious can be left out."
+msgstr ""
+"궤적 배열을 다루는 세 가지 방법, 즉 주요 지점의 특징값, 배치별 전개, 관측값별 전개 가운데 주요 지점의 특징값이 구성하기에 가장 간단합니다. 어느 주요 지점이 중요한지는 "
+"엔지니어가 선택하므로, 중요하지만 분명히 드러나지 않는 특징이 빠질 수 있습니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"It suits a process with distinct operational changes, which this dryer has, and less so one whose "
+"trajectories are smooth, such as the reactor of the :ref:`first case study "
+"<APPS_batch_case_dupont>`. Wold and co-workers (2009) build all three kinds on this dryer, and "
+"their score plots separate the on- from the off-specification batches in the same way."
+msgstr ""
+"이 방법은 이 건조기처럼 운전이 뚜렷하게 바뀌는 공정에 알맞고, :ref:`첫 번째 사례 연구 <APPS_batch_case_dupont>`\\ 의 반응기처럼 궤적이 매끄러운 "
+"공정에는 덜 알맞습니다. Wold와 공저자들(2009)은 이 건조기에서 세 가지 모형을 모두 만들었으며, 그 스코어 그림들은 규격에 맞는 배치와 규격을 벗어난 배치를 똑같이 "
+"구별합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A second step is an on-line monitoring model: it tracks a running batch against the reference "
+"model and predicts final quality before the batch ends. Estimating the scores of a batch observed "
+"so far is a missing-data problem of the same shape as the gaps in these trajectories, with the "
+"samples not yet seen standing in for the missing cells."
+msgstr ""
+"두 번째 단계는 온라인 모니터링 모형입니다. 진행 중인 배치를 기준 모형과 비교하며 추적하고, 배치가 끝나기 전에 최종 품질을 예측합니다. 지금까지 관측한 배치의 스코어를 "
+"추정하는 것은, 이 궤적들의 빈 곳과 같은 형태의 결측 데이터 문제입니다. 아직 보지 않은 표본이 결측인 칸에 해당합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The package's batch classes take complete reference batches, as the gaps in these ten batches "
+"already showed, so those ten would be filled or left out before the reference model is fitted. The"
+" :ref:`SBR case study <APPS_batch_case_sbr_online>` works that step through."
+msgstr ""
+"이 배치 열 개의 빈 곳에서 이미 보았듯이, 패키지의 배치 클래스에는 결측이 없는 기준 배치가 필요합니다. 따라서 기준 모형을 적합하기 전에 이 열 개를 채우거나 빼야 합니다."
+" :ref:`SBR 사례 연구 <APPS_batch_case_sbr_online>`\\ 에서는 온라인 모니터링 단계를 처음부터 끝까지 풀어 봅니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "References and readings"
+msgstr "참고 문헌과 읽을거리"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr ""
+"배치 데이터에 대한 읽을거리의 전체 목록은 :ref:`배치 공정 모니터링 페이지 <APPS_batch_readings>`\\ 에 있으며, 여기에는 이 페이지가 바탕으로 삼은 "
+"문헌을 나열합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003. The source of the case study."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos, Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003. 이 사례 연구의 출처입니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Builds landmark-feature, "
+"batchwise-unfolded and observation-wise-unfolded models on this same dryer."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor, Kevin G. Dunn, \"`Batch process modeling and "
+"MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, 2.10장, 163-197, 2009. 같은 건조기에 대해 주요 지점의 특징값, 배치별 전개, 관측값별 전개를"
+" 사용한 모형을 만듭니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`_, Ph.D thesis, McMaster University, 2004."
+msgstr ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`__, 박사학위논문, McMaster University, 2004."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`_\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+msgstr ""
+"Theodora Kourti, Paul Nomikos, John F. MacGregor, \"`Analysis, monitoring and fault diagnosis of "
+"batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. Its closing discussion (page 57) sets out "
+"why a batch model describes correlation, not cause and effect."
+msgstr ""
+"Paul Nomikos, John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995. 마지막의 논의(57쪽)에서 배치 모형이 원인과 결과가 아니라 상관을 나타내는 "
+"이유를 설명합니다."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Erik Johansson and Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", in H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, "
+"ESCOM, Leiden, 1993, 523-550. Where the VIP was proposed."
+msgstr ""
+"Svante Wold, Erik Johansson, Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, ESCOM,"
+" Leiden, 1993, 523-550에 수록. VIP를 제안한 문헌입니다."

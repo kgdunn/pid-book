@@ -1,0 +1,163 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Summary of steps to build and investigate a linear model"
+msgstr "선형 모형을 만들고 조사하는 단계의 요약"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the data to assess model structure and degree of correlation between the |x| and |y| "
+"variable."
+msgstr "데이터를 그림으로 그려, 모형의 구조와 |x| 변수와 |y| 변수 사이의 상관 정도를 파악합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"The code for these steps uses the distillation data from the :ref:`single-x section "
+"<LS_single_x_sklearn_distillation>`: ``InvTemp3`` as |x| and ``VapourPressure`` as |y|, on the "
+"first 150 rows (``build``)."
+msgstr ""
+"이 단계들의 코드에서는 :ref:`x-변수가 하나인 모형을 다룬 절 <LS_single_x_sklearn_distillation>`\\ 의 증류탑 데이터를 사용합니다. 처음 "
+"150개의 행(``build``)에서 ``InvTemp3``\\ 를 |x|\\ 로, ``VapourPressure``\\ 를 |y|\\ 로 사용합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Fit the model and examine the printed output."
+msgstr "모형을 적합하고 출력된 결과를 살펴봅니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Investigate the model's standard error, how does it compare to the range of the |y| variable?"
+msgstr "모형의 표준오차를 조사합니다. |y| 변수의 범위와 비교하면 어떻습니까?"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Calculate confidence intervals for the model parameters and interpret them."
+msgstr "모형 모수의 신뢰구간을 계산하고 해석합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Visualize the model's predictions in the context of the model building data."
+msgstr "모형을 만드는 데 사용한 데이터와 함께 모형의 예측값을 그림으로 나타냅니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot a normal probability plot, or a q-q plot, of the residuals. Are they normally distributed?  "
+"If not, investigate if a transformation of the |y| variable might improve them. But also see the "
+"additional plots on checking for non-linearity and consider adding extra explanatory variables."
+msgstr ""
+"잔차의 정규확률 그림, 즉 q-q 그림을 그립니다. 잔차가 정규분포를 따릅니까? 그렇지 않다면 |y| 변수를 변환했을 때 잔차가 개선되는지 조사합니다. 비선형성을 확인하는 다른"
+" 그림들도 함께 보고, 설명변수를 추가하는 것도 고려합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the |x|-values. We expect to see no particular structure. If you see "
+"trends in the data, it indicates that a transformation of the |x| variable might be appropriate, "
+"or that there are unmodelled phenomena in the |y| variable - we might need an additional |x| "
+"variable."
+msgstr ""
+"잔차를 |x|-값에 대해 그립니다. 특별한 구조가 보이지 않을 것으로 예상합니다. 데이터에 추세가 보이면 |x| 변수를 변환하는 것이 적절하거나, |y| 변수에 모형이 나타내지"
+" 못한 현상이 있다는 뜻입니다. 이때는 |x| 변수가 더 필요할 수도 있습니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If"
+" there are patterns in the plot, assess whether the residuals are autocorrelated (use the "
+"``autocorrelation`` function in ``process_improve.univariate`` on ``model.residuals_``). If so, "
+"you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your "
+"model."
+msgstr ""
+"잔차를 시간(순서)에 따라 그립니다. 데이터에 특별한 추세가 보이지 않을 것으로 예상합니다. 그림에 패턴이 있으면 잔차에 자기상관이 있는지 "
+"평가합니다(``model.residuals_``\\ 에 ``process_improve.univariate``\\ 의 ``autocorrelation`` 함수를 사용합니다). "
+"자기상관이 있으면 데이터의 일부만 추출하거나, 본격적인 시계열 분석 도구를 사용하여 모형을 적합해야 할 수도 있습니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the fitted-values. By definition of the least-squares model, the "
+"covariance between the residuals and the fitted values is zero. You can verify that "
+":math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0`. A fan-shape to the residuals indicates the "
+"residual variance is not constant over the range of data: if the fan shape is pronounced, use "
+"weighted least squares or a transformation of the |y| variable to counteract that (see the section"
+" on :ref:`non-constant error variance <LS-non-constant-error-variance>`). It is better to use "
+":ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since "
+"the actual residuals can show non-constant variance even though the errors have constant variance."
+msgstr ""
+"잔차를 적합값에 대해 그립니다. 최소제곱 모형의 정의에 따라 잔차와 적합값 사이의 공분산은 영입니다. :math:`e^T\\hat{y} = "
+"\\sum_i^n{e_i\\hat{y}_i} = 0`\\ 임을 확인할 수 있습니다. 잔차가 부채꼴로 퍼지면 데이터의 범위에서 잔차의 분산이 일정하지 않다는 뜻입니다. 부채꼴 "
+"모양이 뚜렷하면 가중 최소제곱을 사용하거나 |y| 변수를 변환하여 이를 보정합니다(:ref:`일정하지 않은 오차 분산 <LS-non-constant-error-"
+"variance>`\\ 에 대한 절 참조). 실제 잔차보다 :ref:`스튜던트화 잔차 <LS-studentized-residuals>`\\ 를 사용하는 것이 더 좋습니다. "
+"오차의 분산이 일정하더라도 실제 잔차의 분산은 일정하지 않게 나타날 수 있기 때문입니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the predictions of |y| against the actual values of |y|. We expect the data to fall around a "
+"45 degree line."
+msgstr "|y|\\ 의 예측값을 |y|\\ 의 실제 값에 대해 그립니다. 데이터가 45도 직선 주위에 놓일 것으로 예상합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "A worked example of the workflow in Python"
+msgstr "Python을 사용한 작업 흐름의 풀이 예제"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"A data analysis project usually follows six steps: define the objective, get the data, explore, "
+"clean, calculate and communicate. The steps above, which are specific to least squares, belong to "
+"the calculation step. We illustrate the six steps, up to the point where a model is fitted, on the"
+" `blender efficiency <https://openmv.net/info/blender-efficiency>`_ data set, which records the "
+"result of designed experiments where four factors were varied to study blending efficiency: "
+"``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, and ``BlendingTime``."
+msgstr ""
+"데이터 분석 프로젝트는 보통 여섯 단계를 따릅니다. 목표 정의, 데이터 얻기, 탐색, 정리, 계산, 전달입니다. 최소제곱에 대한 위의 단계들은 이 가운데 계산 단계에 속합니다."
+" 여기서는 `혼합기 효율 <https://openmv.net/info/blender-efficiency>`__ 데이터 집합을 사용하여, 모형을 적합하기 직전까지의 여섯 단계를 "
+"보여 줍니다. 이 데이터 집합은 혼합 효율을 연구하기 위해 네 요인 ``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, "
+"``BlendingTime``\\ 을 변화시킨 계획된 실험의 결과를 기록한 것입니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "The six-step workflow on these data:"
+msgstr "이 데이터에 대한 여섯 단계의 작업 흐름:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Define the objective**: understand which factors drive ``BlendingEfficiency``."
+msgstr "**목표 정의**: 어떤 요인이 ``BlendingEfficiency``\\ 를 좌우하는지 이해합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Get the data**:"
+msgstr "**데이터 얻기**:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Explore**: look at a few rows, the column types, and a numeric summary."
+msgstr "**탐색**: 몇 개의 행, 열의 자료형, 수치 요약을 살펴봅니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Clean**: in this case the data are pre-cleaned, so we move on."
+msgstr "**정리**: 이 경우에는 데이터가 미리 정리되어 있으므로 다음으로 넘어갑니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Calculate**: a correlation matrix and scatter-plot matrix highlight which factors are most "
+"related to the outcome variable."
+msgstr "**계산**: 상관행렬과 산점도 행렬은 어떤 요인이 결과 변수와 가장 관련이 깊은지 보여 줍니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Filtering and grouping are part of the daily work of anyone working with data, and Pandas makes "
+"both very compact:"
+msgstr "필터링과 그룹화는 데이터를 다루는 사람이라면 누구나 날마다 하는 작업이며, Pandas를 사용하면 두 가지 모두 매우 간결하게 할 수 있습니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Communicate**: create a separate plot per particle size, so each subgroup can be inspected on "
+"its own axes:"
+msgstr "**전달**: 입자 크기마다 그림을 따로 만들어, 각 그룹을 그 자체의 축에서 살펴볼 수 있게 합니다."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Once the patterns are clear, you can fit a least squares model using :ref:`process_improve "
+"<LS_single_x_sklearn_distillation>` or :ref:`statsmodels <LS-class-example>` and continue with the"
+" residual diagnostics outlined in the steps above."
+msgstr ""
+"패턴이 분명해지면 :ref:`process_improve <LS_single_x_sklearn_distillation>`\\ 나 :ref:`statsmodels <LS-"
+"class-example>`\\ 를 사용하여 최소제곱 모형을 적합하고, 위의 단계에서 설명한 잔차 진단을 계속할 수 있습니다."

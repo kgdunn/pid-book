@@ -1,0 +1,1052 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Normal distribution"
+msgstr "Distribuzione normale"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before introducing the normal distribution, we first look at two important concepts: the Central "
+"limit theorem, and the concept of independence. Both concepts are used in important derivations, "
+"based on the normal distribution."
+msgstr ""
+"Prima di introdurre la distribuzione normale, esaminiamo due concetti importanti: il teorema del "
+"limite centrale e il concetto di indipendenza. Entrambi sono usati in derivazioni importanti "
+"basate sulla distribuzione normale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Central limit theorem"
+msgstr "Teorema del limite centrale"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`Central limit theorem` plays an important role in the theory of probability and in the"
+" derivation of the normal distribution. We don't prove this theorem here, but we only use the "
+"result that:"
+msgstr ""
+"Il :index:`teorema del limite centrale <Central limit theorem>` ha un ruolo importante nella "
+"teoria della probabilità e nella derivazione della distribuzione normale. Qui non dimostriamo "
+"questo teorema, ma usiamo soltanto il risultato seguente:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Take :math:`n` independent values *from any one distribution* that has a finite variance, and "
+"calculate their average. If this is repeated many times, the averages follow a distribution that "
+"comes closer to the normal distribution as :math:`n` increases, whatever the shape of the original"
+" distribution."
+msgstr ""
+"Si prendano :math:`n` valori indipendenti *da una distribuzione qualsiasi* che abbia varianza "
+"finita e se ne calcoli la media. Se l'operazione si ripete molte volte, le medie seguono una "
+"distribuzione che si avvicina sempre più alla distribuzione normale all'aumentare di :math:`n`, "
+"qualunque sia la forma della distribuzione originale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The condition of finite variance is true for almost all systems of practical interest."
+msgstr ""
+"La condizione di varianza finita è soddisfatta per quasi tutti i sistemi di interesse pratico."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: any distribution with finite variance."
+" The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 up to xn. "
+"The second arrow, labelled calculate the average of these n samples, leads to the symbol for the "
+"average, x-bar."
+msgstr ""
+"Diagramma di tre passaggi collegati da due frecce. Un riquadro riporta: qualsiasi distribuzione "
+"con varianza finita. La prima freccia, con la scritta prendere campioni indipendenti, porta ai "
+"valori x1, x2, x3, x4 fino a xn. La seconda freccia, con la scritta calcolare la media di questi n"
+" campioni, porta al simbolo della media, x soprassegnato."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The critical requirement for the central limit theorem to be true is that the samples used to "
+"compute that average are independent of each other. Note: we **do not** require the original data "
+"to be normally distributed. This is a common misconception though."
+msgstr ""
+"Il requisito essenziale perché il teorema del limite centrale sia valido è che i campioni usati "
+"per calcolare quella media siano indipendenti tra loro. Nota: **non** si richiede che i dati "
+"originali abbiano una distribuzione normale. Questo è però un equivoco comune."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine a case where we are throwing dice. The distributions, shown below, are obtained when we "
+"throw a die :math:`M` times and we plot the distribution of the *average* of these :math:`M` "
+"throws."
+msgstr ""
+"Immaginiamo di lanciare dei dadi. Le distribuzioni mostrate di seguito si ottengono lanciando un "
+"dado :math:`M` volte e rappresentando la distribuzione della *media* di questi :math:`M` lanci."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Six histograms of 500 values each, all on a horizontal axis from 1 to 6: one throw of a die, and "
+"the average of two, 4, 6, 8 and 10 throws. For one throw the six bars have similar heights. As the"
+" number of throws in the average increases, the histogram becomes narrower, with its peak near "
+"3.5, and takes the bell shape of the normal distribution."
+msgstr ""
+"Sei istogrammi di 500 valori ciascuno, tutti con un asse orizzontale da 1 a 6: un lancio di un "
+"dado, e la media di due, 4, 6, 8 e 10 lanci. Per un lancio le sei barre hanno altezze simili. "
+"All'aumentare del numero di lanci nella media, l'istogramma diventa più stretto, con il picco "
+"vicino a 3,5, e assume la forma a campana della distribuzione normale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"As one sees from the above figures, the distribution from these averages quickly takes the shape "
+"of the so-called *normal distribution*. As :math:`M` increases, the y-axis starts to form a peak."
+"  Try it yourself:"
+msgstr ""
+"Come si vede dalle figure precedenti, la distribuzione di queste medie assume rapidamente la forma"
+" della cosiddetta *distribuzione normale*. All'aumentare di :math:`M`, sull'asse y comincia a "
+"formarsi un picco. Per provare di persona:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr ""
+"Lo stesso accade con un dado truccato. La media di :math:`n` lanci ha la stessa media di un solo "
+"lancio, e la sua deviazione standard è quella di un solo lancio divisa per :math:`\\sqrt{n}`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"Dodici distribuzioni su tre righe: un dado equilibrato, un dado che dà per lo più 1 e un dado che "
+"dà soltanto 1 e 4. Le colonne sono un lancio, e la media di 2, 5 e 20 lanci, con la curva di una "
+"distribuzione normale sovrapposta alle medie. Le distribuzioni di un lancio hanno tre forme "
+"diverse. Per 20 lanci tutte e tre sono strette, hanno la forma della distribuzione normale e "
+"seguono la curva."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr ""
+"Tre dadi, e la distribuzione della media di 2, 5 e 20 lanci. La curva è la distribuzione normale "
+"con la stessa media e la stessa deviazione standard."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the engineering significance of this averaging process (which is really just a weighted "
+"sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
+"particle size. We can conceptually imagine that the bulk property measured is the combination of "
+"the same property, measured on smaller and smaller components. When a bulk property is the sum or "
+"average of the same property over many small, independent parts, its distribution tends to the "
+"normal distribution, even if the distribution for one part is not normal. Density is such a "
+"property."
+msgstr ""
+"Qual è il significato, in ingegneria, di questo processo di calcolo della media (che in realtà è "
+"soltanto una somma ponderata)? Molte delle grandezze che misuriamo sono proprietà globali del "
+"materiale, come la viscosità, la densità o la dimensione delle particelle. Concettualmente si può "
+"immaginare che la proprietà globale misurata sia la combinazione della stessa proprietà, misurata "
+"su componenti sempre più piccoli. Quando una proprietà globale è la somma o la media della stessa "
+"proprietà su molte parti piccole e indipendenti, la sua distribuzione tende alla distribuzione "
+"normale, anche se la distribuzione di una singola parte non è normale. La densità è una di queste "
+"proprietà."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Independence"
+msgstr "Indipendenza"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The assumption of :index:`independence` is widely used in statistical work and is a condition for "
+"using the central limit theorem."
+msgstr ""
+"L'ipotesi di :index:`indipendenza <independence>` è molto usata nei lavori di statistica ed è una "
+"condizione per usare il teorema del limite centrale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two observations are independent when knowing the value of one tells us nothing about the value of"
+" the other. Taking the samples *at random* from the population is the usual way to make this true."
+msgstr ""
+"Due osservazioni sono indipendenti quando conoscere il valore di una non dice nulla sul valore "
+"dell'altra. Il modo abituale per garantirlo è prelevare i campioni dalla popolazione *a caso*."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We frequently violate this assumption of independence in engineering applications. Think about "
+"these examples for a while. They are adapted from Henrik Dahl, \"`Teaching Independence "
+"<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`_\", *Teaching Statistics*, **16** (2), "
+"34-37, 1994."
+msgstr ""
+"Nelle applicazioni di ingegneria si viola spesso questa ipotesi di indipendenza. Si rifletta un "
+"momento sugli esempi seguenti. Sono adattati da Henrik Dahl, \"`Teaching Independence "
+"<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`__\", *Teaching Statistics*, **16** (2), "
+"34-37, 1994."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A questionnaire is given to a group of people. What happens if they discuss the questionnaire in "
+"sub-groups prior to handing it in?"
+msgstr ""
+"Un questionario viene consegnato a un gruppo di persone. Che cosa succede se le persone discutono "
+"il questionario in sottogruppi prima di riconsegnarlo?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We are not going to receive :math:`n` independent answers, rather we will receive as many "
+"independent opinions as there are sub-groups."
+msgstr ""
+"Non si riceveranno :math:`n` risposte indipendenti, ma tante opinioni indipendenti quanti sono i "
+"sottogruppi."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The rainfall amount, recorded every day, over the last 30 days."
+msgstr "La quantità di pioggia, registrata ogni giorno, negli ultimi 30 giorni."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These data are not independent: if it rains today, it can likely rain tomorrow as the weather "
+"usually stays around for some days. These data are not useful as a representative sample of "
+"typical rainfall, however they are useful for complaining about the weather. Think about the case "
+"if we had considered rainfall in hourly intervals, rather than daily intervals."
+msgstr ""
+"Questi dati non sono indipendenti: se oggi piove, è probabile che piova anche domani, perché il "
+"tempo di solito rimane simile per alcuni giorni. Questi dati non sono utili come campione "
+"rappresentativo della pioggia tipica, ma sono utili per lamentarsi del tempo. Si pensi a che cosa "
+"accadrebbe se si fosse considerata la pioggia a intervalli di un'ora, invece che a intervalli "
+"giornalieri."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The snowfall, recorded on 3 January for every year since 1976: independent or not?"
+msgstr "Le nevicate, registrate il 3 gennaio di ogni anno dal 1976: indipendenti oppure no?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "These sampled data will be independent."
+msgstr "Questi dati campionati saranno indipendenti."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The impurity values in the last 100 batches of product produced is shown below. Which of the 3 "
+"time sequences has independent values?"
+msgstr ""
+"Di seguito sono mostrati i valori di impurezza negli ultimi 100 lotti di prodotto fabbricati. "
+"Quale delle 3 sequenze temporali ha valori indipendenti?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot "
+"of raw materials for successive batches, the batch reactor may not have been cleaned properly "
+"between each run, and so on. It is very likely that two successive batches (:math:`k` and "
+":math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are "
+"related. In the figure below, can you tell which sequence of values are independent?"
+msgstr ""
+"Nei processi chimici c'è spesso un trasferimento da un lotto all'altro: di solito si usa la stessa"
+" partita di materie prime per lotti successivi, il reattore a lotti può non essere stato pulito "
+"bene tra un lotto e l'altro, e così via. È molto probabile che due lotti successivi (:math:`k` e "
+":math:`k+1`) abbiano un qualche legame tra loro, e meno probabile che lo abbiano i lotti :math:`k`"
+" e :math:`k+2`. Nella figura seguente, si riesce a capire quale sequenza di valori è indipendente?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three time-series plots of 100 batches, one below the other, labelled Sequence 1, Sequence 2 and "
+"Sequence 3, each with values between about 40 and 135 against the batch number. Sequence 1 moves "
+"in slow waves: each value lies close to the one before it. Sequence 2 jumps up and down with no "
+"visible pattern. Sequence 3 alternates: a high value is usually followed by a low value."
+msgstr ""
+"Tre grafici di serie temporali di 100 lotti, uno sotto l'altro, intitolati Sequence 1, Sequence 2 "
+"e Sequence 3 (sequenze), ciascuno con valori compresi tra circa 40 e 135 in funzione del numero "
+"del lotto. La sequenza 1 si muove a onde lente: ogni valore è vicino a quello precedente. La "
+"sequenza 2 salta in alto e in basso senza alcuno schema visibile. La sequenza 3 si alterna: un "
+"valore alto è di solito seguito da un valore basso."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Sequence 2 (sequence 1 is positively correlated, while sequence 3 is negatively correlated)."
+msgstr ""
+"La sequenza 2 (la sequenza 1 ha una correlazione positiva, mentre la sequenza 3 ha una "
+"correlazione negativa)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We need a highly reliable pressure release system. Manufacturer A sells a system that fails 1 in "
+"every 100 occasions, and manufacturer B sells a system that fails 3 times in every 1000 occasions."
+" Given this information, answer the following:"
+msgstr ""
+"Serve un sistema di scarico della pressione altamente affidabile. Il produttore A vende un sistema"
+" che si guasta 1 volta ogni 100 occasioni, e il produttore B vende un sistema che si guasta 3 "
+"volte ogni 1000 occasioni. Con queste informazioni, rispondere alle domande seguenti:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system A fails: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+msgstr "La probabilità che il sistema A si guasti: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system B fails: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+msgstr "La probabilità che il sistema B si guasti: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The probability that both system A and system B fail at the same time: :math:`p(\\text{both A and "
+"B fail}) = \\frac{1}{100} \\cdot \\frac{3}{1000} = 3 \\times 10^{-5}`, but only if system A and B "
+"are totally independent."
+msgstr ""
+"La probabilità che il sistema A e il sistema B si guastino nello stesso momento: "
+":math:`p(\\text{both A and B fail}) = \\frac{1}{100} \\cdot \\frac{3}{1000} = 3 \\times 10^{-5}`, "
+"ma soltanto se i sistemi A e B sono totalmente indipendenti."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For the previous question, what does it mean for system A to be totally independent of system B?"
+msgstr ""
+"Nella domanda precedente, che cosa significa che il sistema A è totalmente indipendente dal "
+"sistema B?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It means that the failure of system A tells us nothing about whether system B will fail: the two "
+"share no common cause of failure, such as the same fouling service, power supply, maintenance "
+"procedure or manufacturing defect."
+msgstr ""
+"Significa che il guasto del sistema A non dice nulla sul fatto che il sistema B si guasti o no: i "
+"due non hanno in comune alcuna causa di guasto, come lo stesso servizio soggetto a incrostazioni, "
+"la stessa alimentazione elettrica, la stessa procedura di manutenzione o lo stesso difetto di "
+"fabbricazione."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"How would the probability of both A and B failing simultaneously change if A and B were not "
+"independent?"
+msgstr ""
+"Come cambierebbe la probabilità che A e B si guastino contemporaneamente se A e B non fossero "
+"indipendenti?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"If a common cause can fail both systems, the probability of both failing simultaneously is higher "
+"than :math:`3 \\times 10^{-5}`; it can be as high as 3/1000."
+msgstr ""
+"Se una causa comune può far guastare entrambi i sistemi, la probabilità che si guastino "
+"contemporaneamente è maggiore di :math:`3 \\times 10^{-5}`; può arrivare fino a 3/1000."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Formal definition for the normal distribution"
+msgstr "Definizione formale della distribuzione normale"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The curve of the normal distribution with a mean of 0 and a standard deviation of 1: the "
+"probability density p(x) against x, from -4 to 4. The curve is symmetric about x = 0, where it "
+"peaks at 0.4. Three arrows from the centre mark a distance of one, two and three standard "
+"deviations, to x = 1, 2 and 3."
+msgstr ""
+"Curva della distribuzione normale con media 0 e deviazione standard 1: la densità di probabilità "
+"p(x) in funzione di x, da -4 a 4. La curva è simmetrica rispetto a x = 0, dove raggiunge il picco "
+"di 0,4. Tre frecce a partire dal centro indicano una distanza di una, due e tre deviazioni "
+"standard, fino a x = 1, 2 e 3."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`x` is the variable of interest"
+msgstr ":math:`x` è la variabile di interesse"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`p(x)` is the probability density at :math:`x`; the probability that :math:`x` lies in an "
+"interval is the area under :math:`p(x)` over that interval"
+msgstr ""
+":math:`p(x)` è la densità di probabilità in :math:`x`; la probabilità che :math:`x` si trovi in un"
+" intervallo è l'area sotto :math:`p(x)` in quell'intervallo"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`\\mu` is the population average for the distribution (first parameter)"
+msgstr ":math:`\\mu` è la media della popolazione per la distribuzione (primo parametro)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the population standard deviation for the distribution, and is always a "
+"positive quantity (second parameter)"
+msgstr ""
+":math:`\\sigma` è la deviazione standard della popolazione per la distribuzione, ed è sempre una "
+"quantità positiva (secondo parametro)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some questions:"
+msgstr "Alcune domande:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What is the maximum value of :math:`p(x)` and where does it occur, using the formula above?"
+msgstr "Qual è il valore massimo di :math:`p(x)` e dove si trova, usando la formula precedente?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma` gets larger ?"
+msgstr "Che cosa succede alla forma di :math:`p(x)` quando :math:`\\sigma` aumenta?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma \\rightarrow 0` ?"
+msgstr "Che cosa succede alla forma di :math:`p(x)` quando :math:`\\sigma \\rightarrow 0`?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Fill out this table:"
+msgstr "Completare questa tabella:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"To calculate the point on the curve :math:`p(x)` we use the ``norm.pdf(...)`` function from "
+"``scipy.stats``. It requires you specify the two parameters:"
+msgstr ""
+"Per calcolare il punto sulla curva :math:`p(x)` si usa la funzione ``norm.pdf(...)`` di "
+"``scipy.stats``. È necessario specificare i due parametri:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some useful points:"
+msgstr "Alcuni punti utili:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The total area from :math:`x=-\\infty` to :math:`x=+\\infty` is 1.0. The area up to a finite value"
+" of :math:`x` has no closed-form expression, so it is calculated numerically or read from tables."
+msgstr ""
+"L'area totale da :math:`x=-\\infty` a :math:`x=+\\infty` è 1,0. L'area fino a un valore finito di "
+":math:`x` non ha un'espressione in forma chiusa, perciò si calcola numericamente oppure si legge "
+"dalle tabelle."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the distance from the mean, :math:`\\mu`, to the :index:`point of inflection "
+"<single: inflection point>`"
+msgstr ""
+":math:`\\sigma` è la distanza dalla media, :math:`\\mu`, al :index:`punto di flesso <single: "
+"inflection point>`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The normal distribution only requires two parameters to describe it: :math:`\\mu` and "
+":math:`\\sigma`"
+msgstr ""
+"La distribuzione normale richiede soltanto due parametri per essere descritta: :math:`\\mu` e "
+":math:`\\sigma`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The area from :math:`x = \\mu - \\sigma` to :math:`x = \\mu + \\sigma` is about 68% (68.3% to "
+"three figures) of the distribution. So we have a probability of about 16% of seeing an :math:`x` "
+"value greater than :math:`\\mu + \\sigma`, and also 16% of :math:`x < \\mu - \\sigma`"
+msgstr ""
+"L'area da :math:`x = \\mu - \\sigma` a :math:`x = \\mu + \\sigma` è circa il 68% (68,3% con tre "
+"cifre significative) della distribuzione. Si ha quindi una probabilità di circa il 16% di "
+"osservare un valore di :math:`x` maggiore di :math:`\\mu + \\sigma`, e anche il 16% di :math:`x < "
+"\\mu - \\sigma`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`tail <single: tail, in a histogram>` area outside :math:`\\mu \\pm 2\\sigma` is about "
+"5% (2.275% in each tail)"
+msgstr ""
+"L'area delle :index:`code <single: tail, in a histogram>` al di fuori di :math:`\\mu \\pm "
+"2\\sigma` è circa il 5% (2,275% in ciascuna coda)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\\infty` to a particular"
+" point :math:`x`. This is called the cumulative distribution, and is discussed more fully in "
+":ref:`the next section <univariate_check_for_normality_qqplot>`."
+msgstr ""
+"È più utile calcolare l'area sotto :math:`p(x)` da :math:`x=-\\infty` fino a un determinato punto "
+":math:`x`. Questa si chiama distribuzione cumulata, ed è trattata in modo più completo nella "
+":ref:`sezione successiva <univariate_check_for_normality_qqplot>`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"You might still find yourself having to refer to tables of cumulative area under the normal "
+"distribution, instead of using the ``norm.cdf()`` function (for example in a test or exam). If you"
+" look at the appendix of most statistical texts you will find these tables, and there is one "
+":ref:`at the end of this chapter <univariate_statistical_tables>`. Since these tables cannot be "
+"produced for all combinations of mean and standard deviation parameters, they use what is called "
+":index:`standard form`."
+msgstr ""
+"Può capitare di dover ancora consultare le tabelle dell'area cumulata sotto la distribuzione "
+"normale, invece di usare la funzione ``norm.cdf()`` (per esempio in una prova scritta o in un "
+"esame). Queste tabelle si trovano nell'appendice della maggior parte dei testi di statistica, e ce"
+" n'è una :ref:`alla fine di questo capitolo <univariate_statistical_tables>`. Poiché non è "
+"possibile produrre queste tabelle per tutte le combinazioni dei parametri media e deviazione "
+"standard, esse usano la cosiddetta :index:`forma standard <standard form>`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The values of the mean and standard deviation are either the population parameters, if known, or "
+"using the best estimate of the mean and standard deviation from the sampled data. The transformed "
+"quantity is called the :index:`z-value` (or :math:`z`-deviate)."
+msgstr ""
+"I valori della media e della deviazione standard sono i parametri della popolazione, se noti, "
+"oppure la migliore stima della media e della deviazione standard ottenuta dai dati campionati. La "
+"quantità trasformata si chiama :index:`valore z <z-value>` (o scarto :math:`z`)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For example, if our values of :math:`x_i` come from a normal distribution with mean of 34.2 and "
+"variance of 55. Then we could write :math:`x \\sim \\mathcal{N}(34.2, 55)`, which is short-hand "
+"notation of saying the same thing. The equivalent :math:`z`-values for these :math:`x_i` values "
+"would be: :math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`."
+msgstr ""
+"Per esempio, se i valori di :math:`x_i` provengono da una distribuzione normale con media di 34,2 "
+"e varianza di 55, si può scrivere :math:`x \\sim \\mathcal{N}(34.2, 55)`, che è una notazione "
+"abbreviata per dire la stessa cosa. I valori :math:`z` equivalenti a questi valori di :math:`x_i` "
+"sarebbero: :math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This transformation to standard form **does not change the distribution** of the original "
+":math:`x`, it only changes the parameters of the distribution. You can easily prove to yourself "
+"that :math:`z` is normally distributed as :math:`z \\sim \\mathcal{N}(0.0, 1.0)`; the "
+":index:`standard normal distribution <single: normal distribution; standard>` has mean of zero and"
+" unit variance. So statistical tables only report the area under the distribution of a :math:`z` "
+"value with mean of zero, and unit variance."
+msgstr ""
+"Questa trasformazione nella forma standard **non cambia la distribuzione** della :math:`x` "
+"originale, ne cambia soltanto i parametri. È facile dimostrare che :math:`z` ha distribuzione "
+"normale, :math:`z \\sim \\mathcal{N}(0.0, 1.0)`; la :index:`distribuzione normale standard "
+"<single: normal distribution; standard>` ha media zero e varianza unitaria. Per questo le tabelle "
+"statistiche riportano soltanto l'area sotto la distribuzione di un valore :math:`z` con media zero"
+" e varianza unitaria."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is a common statistical technique, to :index:`standardize a variable`, which we will see "
+"several times. Standardization takes our variable from :math:`x \\sim \\mathcal{N}(\\text{some "
+"mean}, \\text{some variance})` and converts it to :math:`z \\sim \\mathcal{N}(0.0, 1.0)`. It is "
+"just as easy to go backwards, from a given :math:`z`-value and return back to our original "
+":math:`x`-value."
+msgstr ""
+"Questa è una tecnica statistica comune, :index:`standardizzare una variabile <standardize a "
+"variable>`, che si incontrerà diverse volte. La standardizzazione prende la variabile :math:`x "
+"\\sim \\mathcal{N}(\\text{some mean}, \\text{some variance})` (*some mean* e *some variance* sono "
+"una media e una varianza qualsiasi) e la converte in :math:`z \\sim \\mathcal{N}(0.0, 1.0)`. È "
+"altrettanto facile procedere al contrario, da un dato valore :math:`z` al valore originale di "
+":math:`x`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. "
+"Standardization also allows us to straightforwardly compare 2 variables that may have different "
+"means and spreads. For example if our company has two reactors at different locations, producing "
+"the same product. We can standardize a variable of interest, e.g. viscosity, from both reactors "
+"and then proceed to use the standardized variables to compare performance."
+msgstr ""
+"Le unità di :math:`z` sono adimensionali, quali che fossero le unità originali di :math:`x`. La "
+"standardizzazione permette anche di confrontare direttamente 2 variabili che possono avere medie e"
+" dispersioni diverse. Supponiamo per esempio che la nostra azienda abbia due reattori in luoghi "
+"diversi, che producono lo stesso prodotto. Si può standardizzare una variabile di interesse, per "
+"esempio la viscosità, di entrambi i reattori e poi usare le variabili standardizzate per "
+"confrontare le prestazioni."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Consult a statistical table found in most statistical textbooks for the normal distribution, such "
+"as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you "
+"can firstly understand how to read the table. Secondly, duplicate a few entries in the table using"
+" ``norm.cdf()``. Complete these small exercises by estimating what the rough answer should be. Use"
+" the tables first, then use ``norm.cdf()`` to get a more accurate estimate."
+msgstr ""
+"Consultare una tabella statistica della distribuzione normale, presente nella maggior parte dei "
+"libri di statistica, come quella che si trova alla :ref:`fine di questo capitolo "
+"<univariate_statistical_tables>`. In primo luogo, assicurarsi di aver capito come si legge la "
+"tabella. In secondo luogo, riprodurre alcune voci della tabella con ``norm.cdf()``. Svolgere "
+"questi brevi esercizi stimando quale dovrebbe essere la risposta approssimativa. Usare prima le "
+"tabelle, poi ``norm.cdf()`` per ottenere una stima più accurata."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x`, the measurement of biological activity for a drug, is normally distributed with "
+"mean of 26.2 and standard deviation of 9.2. What is the probability of obtaining an activity "
+"reading less than or equal to 30.0?"
+msgstr ""
+"Si supponga che :math:`x`, la misura dell'attività biologica di un farmaco, abbia una "
+"distribuzione normale con media di 26,2 e deviazione standard di 9,2. Qual è la probabilità di "
+"ottenere una lettura dell'attività minore o uguale a 30,0?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x` is the yield for a batch process, with mean of 85 g/L and **variance** of 16 "
+":math:`\\text{g}^2.\\text{L}^{-2}`. What proportion of batch yield values lie between 75 and 95 "
+"g/L?"
+msgstr ""
+"Si supponga che :math:`x` sia la resa di un processo a lotti, con media di 85 g/L e **varianza** "
+"di 16 :math:`\\text{g}^2.\\text{L}^{-2}`. Quale proporzione dei valori di resa dei lotti è "
+"compresa tra 75 e 95 g/L?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Checking for normality: using a q-q plot"
+msgstr "Verifica della normalità: uso di un grafico q-q"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Often we are not sure if a sample of data can be assumed to be normally distributed. This section "
+"shows you how to test whether the data are normally distributed, or not."
+msgstr ""
+"Spesso non si è sicuri che si possa supporre una distribuzione normale per un campione di dati. "
+"Questa sezione mostra come verificare se i dati hanno o no una distribuzione normale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
+"distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
+msgstr ""
+"Prima di esaminare questo metodo, occorre introdurre il concetto di funzione di "
+":index:`distribuzione cumulata <cumulative distribution>` inversa (CDF inversa). Si ricordi che la"
+" **distribuzione cumulata** è l'area sotto la funzione di densità, :math:`p(z)`, che va da "
+":math:`-\\infty` a :math:`z`. Per esempio, l'area da :math:`-\\infty` a :math:`z=-1` è circa il "
+"16%, come si è mostrato in precedenza, e lo si può verificare con la funzione ``norm.cdf()``."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Now the **inverse cumulative distribution** is used when we know the area, but want to get back to"
+" the value along the :math:`z`-axis. For example, below which value of :math:`z` does 95% of the "
+"area lie for a standardized normal distribution?  Answer: :math:`z=1.64`. We use ``norm.ppf(0.95, "
+"loc=0, scale=1)`` to calculate this value. The name ``ppf`` stands for percent point function, "
+"which is another name for the `quantile <https://en.wikipedia.org/wiki/Quantile>`_ function: we "
+"give it the area and it returns the :math:`z`-value, e.g. ``norm.ppf(0.5)`` gives 0.0."
+msgstr ""
+"La **distribuzione cumulata inversa** si usa invece quando si conosce l'area, ma si vuole risalire"
+" al valore sull'asse :math:`z`. Per esempio, al di sotto di quale valore di :math:`z` si trova il "
+"95% dell'area per una distribuzione normale standardizzata? Risposta: :math:`z=1.64`. Per "
+"calcolare questo valore si usa ``norm.ppf(0.95, loc=0, scale=1)``. Il nome ``ppf`` viene "
+"dall'inglese *percent point function* (funzione dei punti percentuali), un altro nome della "
+"funzione `quantile <https://en.wikipedia.org/wiki/Quantile>`__: le si fornisce l'area ed essa "
+"restituisce il valore :math:`z`; per esempio, ``norm.ppf(0.5)`` dà 0,0."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The cumulative area under the normal distribution against z, from -4 to 4: an S-shaped curve that "
+"rises from 0 to 1 and passes 0.5 at z = 0. One arrow starts at z = -0.5, goes up to the curve and "
+"across to an area of about 0.31, with the note: start with z, read off the area, norm.cdf. A "
+"second arrow starts at an area of about 0.84, goes across to the curve and down to z = 1, with the"
+" note: start with the area, read off z, norm.ppf."
+msgstr ""
+"Area cumulata sotto la distribuzione normale in funzione di z, da -4 a 4: una curva a forma di S "
+"che sale da 0 a 1 e passa per 0,5 in z = 0. Una freccia parte da z = -0,5, sale fino alla curva e "
+"prosegue in orizzontale fino a un'area di circa 0,31, con la nota: start with z, read off the "
+"area, norm.cdf (partire da z, leggere l'area). Una seconda freccia parte da un'area di circa 0,84,"
+" prosegue in orizzontale fino alla curva e scende a z = 1, con la nota: start with the area, read "
+"off z, norm.ppf (partire dall'area, leggere z)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"On to checking for normality. We start by first constructing some quantities that we would expect "
+"for truly normally distributed data. Secondly, we construct the same quantities for the actual "
+"data. A plot of these 2 quantities against each other will reveal if the data are normal, or not."
+msgstr ""
+"Passiamo ora alla verifica della normalità. Per prima cosa si costruiscono alcune quantità che ci "
+"si aspetterebbe da dati con una distribuzione davvero normale. Poi si costruiscono le stesse "
+"quantità per i dati reali. Un grafico di queste 2 quantità, una in funzione dell'altra, rivela se "
+"i dati sono normali oppure no."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest"
+" to largest. The first data point should be the :math:`(1/N \\times 100)` percentile, the next "
+"data point is the :math:`(2/N \\times 100)` percentile, the middle, sorted data point is the 50th "
+"percentile, :math:`(1/2 \\times 100)`, and the last, sorted data point is the :math:`(N/N \\times "
+"100)` percentile."
+msgstr ""
+"Immaginiamo di avere :math:`N` osservazioni con distribuzione normale. Si ordinano i dati dal più "
+"piccolo al più grande. Il primo punto dovrebbe essere il percentile :math:`(1/N \\times 100)`, il "
+"punto successivo è il percentile :math:`(2/N \\times 100)`, il punto centrale dei dati ordinati è "
+"il 50º percentile, :math:`(1/2 \\times 100)`, e l'ultimo punto dei dati ordinati è il percentile "
+":math:`(N/N \\times 100)`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on "
+"the standardized scale of 0.0 (we can verify that by using ``norm.ppf(0.5)``). By definition, 50% "
+"of the data should lie below this mid point. The first data point will be at ``norm.ppf(1/N)``, "
+"the second at ``norm.ppf(2/N)``, the middle data point at ``norm.ppf(0.5)``, and so on. In "
+"general, the :math:`i^\\text{th}` sorted point should be at ``norm.ppf((i-0.5)/N)``, for values of"
+" :math:`i = 1, 2, \\ldots, N`. We subtract off 0.5 by convention to account for the fact that "
+"``norm.ppf(1.0) = inf``. So we construct this vector of theoretically expected quantities from the"
+" inverse cumulative distribution function."
+msgstr ""
+"Il punto centrale dei dati ordinati, provenienti da questa distribuzione davvero normale, deve "
+"avere un valore :math:`z` di 0,0 sulla scala standardizzata (lo si può verificare con "
+"``norm.ppf(0.5)``). Per definizione, il 50% dei dati dovrebbe trovarsi al di sotto di questo punto"
+" centrale. Il primo punto sarà in ``norm.ppf(1/N)``, il secondo in ``norm.ppf(2/N)``, il punto "
+"centrale in ``norm.ppf(0.5)``, e così via. In generale, l':math:`i^\\text{th}` punto ordinato "
+"dovrebbe trovarsi in ``norm.ppf((i-0.5)/N)``, per i valori :math:`i = 1, 2, \\ldots, N`. Si "
+"sottrae 0,5 per convenzione, per tenere conto del fatto che ``norm.ppf(1.0) = inf``. Si costruisce"
+" così questo vettore di quantità teoricamente attese a partire dalla funzione di distribuzione "
+"cumulata inversa."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We also construct the actual quantiles for the sampled data. First, standardize the sampled data "
+"by subtracting off its mean and dividing by its standard deviation. Here is an example of 10 batch"
+" yields (see actual values below). The mean yield is 80.1 and the standard deviation is 8.35. The "
+"standardized yields are found by subtracting off the mean and dividing by the standard deviation. "
+"Then the standardized values are sorted. Compare them to the theoretical quantities."
+msgstr ""
+"Si costruiscono anche i quantili effettivi dei dati campionati. Per prima cosa si standardizzano i"
+" dati campionati, sottraendo la loro media e dividendo per la loro deviazione standard. Ecco un "
+"esempio con le rese di 10 lotti (si vedano i valori effettivi più sotto). La resa media è 80,1 e "
+"la deviazione standard è 8,35. Le rese standardizzate si ottengono sottraendo la media e dividendo"
+" per la deviazione standard. Poi i valori standardizzati vengono ordinati. Confrontarli con le "
+"quantità teoriche."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The final step is to plot this data in a suitable way. If the sampled quantities match the "
+"theoretical quantities, then a scatter plot of these numbers should form a 45 degree line."
+msgstr ""
+"Il passaggio finale consiste nel rappresentare questi dati in un grafico adatto. Se le quantità "
+"campionate corrispondono alle quantità teoriche, un grafico a dispersione di questi numeri "
+"dovrebbe formare una retta a 45 gradi."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A scatter plot of the standardized, sorted yield values against the theoretical normal quantiles, "
+"both from -2 to 2, with a dashed 45 degree line. The ten points lie close to the line."
+msgstr ""
+"Grafico a dispersione dei valori di resa standardizzati e ordinati in funzione dei quantili "
+"normali teorici, entrambi da -2 a 2, con una retta tratteggiata a 45 gradi. I dieci punti sono "
+"vicini alla retta."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The ``probplot`` function in ``scipy.stats`` calculates the points of a q-q plot directly from the"
+" raw data. It leaves the sample values in their original units, and it places the points at "
+"slightly different theoretical quantiles than ``norm.ppf((i-0.5)/N)`` gives. It also returns the "
+"slope and intercept of the least squares line through the points. On this scale that line is the "
+"reference, in place of the 45 degree line."
+msgstr ""
+"La funzione ``probplot`` di ``scipy.stats`` calcola i punti di un grafico q-q direttamente dai "
+"dati grezzi. Lascia i valori del campione nelle loro unità originali e colloca i punti in quantili"
+" teorici leggermente diversi da quelli dati da ``norm.ppf((i-0.5)/N)``. Restituisce anche la "
+"pendenza e l'intercetta della retta ai minimi quadrati che passa per i punti. Su questa scala il "
+"riferimento è quella retta, al posto della retta a 45 gradi."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two q-q plots of the same ten yield values, in percent, from about 69 to 95, against the "
+"theoretical quantile, from about -1.6 to 1.6. In the left plot, titled Basic q-q plot, in the "
+"original units, the ten points lie close to a straight reference line. The right plot, titled With"
+" a 95% confidence envelope, adds a dashed curve on each side of the line, and all ten points lie "
+"between the two curves."
+msgstr ""
+"Due grafici q-q degli stessi dieci valori di resa, in percentuale, da circa 69 a 95, in funzione "
+"del quantile teorico, da circa -1,6 a 1,6. Nel grafico di sinistra, intitolato Basic q-q plot, in "
+"the original units (grafico q-q di base, nelle unità originali), i dieci punti sono vicini a una "
+"retta di riferimento. Il grafico di destra, intitolato With a 95% confidence envelope (con un "
+"inviluppo di confidenza), aggiunge una curva tratteggiata su ciascun lato della retta, e tutti e "
+"dieci i punti si trovano tra le due curve."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Keeping the :math:`y`-axis (sample quantiles) in the original units makes interpretation easier. "
+"We expect some departure from the reference line due to the fact that these are only a sample of "
+"data. However, large deviations indicates the data are not normally distributed. An error region, "
+"or confidence envelope, may be superimposed around the reference line, as in the right-hand panel."
+msgstr ""
+"Mantenere l'asse :math:`y` (quantili del campione) nelle unità originali facilita "
+"l'interpretazione. Ci si aspetta qualche scostamento dalla retta di riferimento, perché si tratta "
+"soltanto di un campione di dati. Tuttavia, scostamenti grandi indicano che i dati non hanno una "
+"distribuzione normale. Intorno alla retta di riferimento si può sovrapporre una regione di errore,"
+" o inviluppo di confidenza, come nel pannello di destra."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. "
+"In fact, we can use the horizontal axis for any distribution, it need not be the theoretical "
+"normal distribution. We might be interested if our data follow an :math:`F`-distribution then we "
+"could use the quantiles for that theoretical distribution on the horizontal axis."
+msgstr ""
+"Il grafico q-q, o grafico quantile-quantile, mostra i quantili di 2 distribuzioni, gli uni in "
+"funzione degli altri. In effetti, si può usare l'asse orizzontale per qualsiasi distribuzione: non"
+" deve essere per forza la distribuzione normale teorica. Se interessa sapere se i dati seguono una"
+" distribuzione :math:`F`, si possono usare sull'asse orizzontale i quantili di quella "
+"distribuzione teorica."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of "
+":math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3,"
+" 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can "
+"calculate quantiles for any sample of data using the ``np.quantile`` function. The example below "
+"draws 2000 values from an :math:`F`-distribution and plots them against the theoretical quantiles "
+"of the normal distribution."
+msgstr ""
+"Si può usare il grafico q-q per confrontare 2 *campioni di dati* qualsiasi, anche se hanno valori "
+"diversi di :math:`N`: si calcolano i quantili di ciascun campione a passi diversi (per esempio 1, "
+"2, 3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99), poi si traccia il grafico q-q dei due campioni. Si "
+"possono calcolare i quantili di qualsiasi campione di dati con la funzione ``np.quantile``. "
+"L'esempio seguente estrae 2000 valori da una distribuzione :math:`F` e li rappresenta in funzione "
+"dei quantili teorici della distribuzione normale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histogram of 2000 F-distributed values, beside their q-q plot against the normal distribution"
+msgstr ""
+"Istogramma di 2000 valori con distribuzione F, accanto al loro grafico q-q rispetto alla "
+"distribuzione normale"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Even though the histogram of the :math:`F`-distribution samples looks normal to the eye (left), "
+"the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-"
+"tail is too heavy."
+msgstr ""
+"Anche se a occhio l'istogramma dei campioni della distribuzione :math:`F` sembra normale (a "
+"sinistra), il grafico q-q (a destra) conferma rapidamente che la distribuzione non è affatto "
+"normale; in particolare, la coda destra è troppo pesante."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr ""
+"Il modo in cui i punti si allontanano dalla retta mostra in che cosa i dati differiscono dalla "
+"distribuzione normale."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"Istogrammi, con i rispettivi grafici q-q al di sotto, di quattro campioni di 50 valori "
+"standardizzati. A, uniforme: i punti formano una S, al di sopra della retta all'estremità sinistra"
+" e al di sotto all'estremità destra. B, normale: i punti seguono la retta e si trovano tutti "
+"all'interno dell'inviluppo. C, coda destra lunga: i punti formano una curva che si trova al di "
+"sopra della retta a entrambe le estremità e al di sotto al centro. D, due code lunghe: i punti si "
+"trovano al di sotto della retta all'estremità sinistra e al di sopra all'estremità destra."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr ""
+"Quattro campioni di 50 valori. Le linee tratteggiate mostrano l'inviluppo di confidenza al 95%, e "
+"i punti al di fuori di esso sono arancioni."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Introduction to confidence intervals from the normal distribution"
+msgstr "Introduzione agli intervalli di confidenza a partire dalla distribuzione normale"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We introduce the concept of confidence intervals here as a straightforward application of the "
+"normal distribution, Central limit theorem, and standardization."
+msgstr ""
+"Introduciamo qui il concetto di intervallo di confidenza come applicazione diretta della "
+"distribuzione normale, del teorema del limite centrale e della standardizzazione."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. We have many "
+"measurements of this profit, and we can easily calculate the **average** profit. But we know that "
+"if we take a different data set of profit values and calculate the average, we will get a similar,"
+" but different average. Since we will never know the true population average, the question we want"
+" to answer is:"
+msgstr ""
+"Supponiamo di avere una quantità di interesse di un processo, come il profitto giornaliero. "
+"Abbiamo molte misure di questo profitto e possiamo calcolare facilmente il profitto **medio**. Ma "
+"sappiamo che, se prendiamo un altro insieme di dati dei valori di profitto e calcoliamo la media, "
+"otterremo una media simile ma diversa. Poiché non conosceremo mai la vera media della popolazione,"
+" la domanda a cui vogliamo rispondere è:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the range within which the true (population) average value lies?  E.g. give a range for "
+"the true, but unknown, daily profit."
+msgstr ""
+"Qual è l'intervallo entro cui si trova il vero valore medio (della popolazione)? Per esempio, "
+"indicare un intervallo per il profitto giornaliero vero, ma ignoto."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This range is called a :index:`confidence interval`, and we study them :ref:`in more depth later "
+"on <univariate_confidence_intervals>`. We will use an example to show how to calculate this range."
+msgstr ""
+"Questo intervallo si chiama :index:`intervallo di confidenza <confidence interval>`, e lo "
+"studieremo :ref:`più a fondo in seguito <univariate_confidence_intervals>`. Useremo un esempio per"
+" mostrare come si calcola questo intervallo."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`."
+msgstr "Prendiamo :math:`n` valori di questo profitto giornaliero, diciamo :math:`n=5`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"An estimate of the population mean is given by :math:`\\overline{x} = \\displaystyle  "
+"\\dfrac{1}{n}  \\sum_{i=1}^{n}{x_i}\\qquad\\qquad` (we :ref:`saw this before "
+"<univariate_calculate_mean>`)"
+msgstr ""
+"Una stima della media della popolazione è data da :math:`\\overline{x} = \\displaystyle  "
+"\\dfrac{1}{n}  \\sum_{i=1}^{n}{x_i}\\qquad\\qquad` (:ref:`lo si è già visto in precedenza "
+"<univariate_calculate_mean>`)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The estimated population variance is :math:`s^2 =\\displaystyle  "
+"\\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\\qquad` (we also :ref:`saw this before "
+"<univariate_calculate_variance>`)"
+msgstr ""
+"La varianza stimata della popolazione è :math:`s^2 =\\displaystyle  "
+"\\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\\qquad` (:ref:`anche questo si è già visto "
+"in precedenza <univariate_calculate_variance>`)"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is new: the estimated mean, :math:`\\overline{x}`, is a value that is also normally "
+"distributed with mean of :math:`\\mu` and variance of :math:`\\sigma^2/n`. This requires the "
+":math:`x_i` values to be independent of each other. The result is exact when the :math:`x_i` come "
+"from a normal distribution, and an approximation that improves as :math:`n` increases when they do"
+" not."
+msgstr ""
+"Questo è nuovo: la media stimata, :math:`\\overline{x}`, è un valore che ha anch'esso una "
+"distribuzione normale, con media :math:`\\mu` e varianza :math:`\\sigma^2/n`. Ciò richiede che i "
+"valori :math:`x_i` siano indipendenti tra loro. Il risultato è esatto quando gli :math:`x_i` "
+"provengono da una distribuzione normale; quando non è così, è un'approssimazione che migliora "
+"all'aumentare di :math:`n`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Mathematically we write: :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`."
+msgstr ""
+"In forma matematica si scrive: :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This important result helps answer our question above. It says that repeated estimates of the mean"
+" will be an accurate, unbiased estimate of the population mean, and interestingly, the variance of"
+" that estimate is decreased by using a greater number of samples, :math:`n`, to estimate that "
+"mean. This makes intuitive sense: the more **independent** samples of data we have, the *better* "
+"our estimate (\"better\" in this case implies lower error, i.e. lower variance)."
+msgstr ""
+"Questo risultato importante aiuta a rispondere alla domanda precedente. Dice che stime ripetute "
+"della media saranno una stima accurata e non distorta della media della popolazione e, cosa "
+"interessante, che la varianza di quella stima diminuisce se si usa un numero maggiore di campioni,"
+" :math:`n`, per stimare la media. Questo è intuitivamente sensato: più campioni di dati "
+"**indipendenti** si hanno, *migliore* è la stima (\"migliore\" in questo caso implica un errore "
+"minore, cioè una varianza minore)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "We can illustrate this result as shown below:"
+msgstr "Si può illustrare questo risultato come mostrato di seguito:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The distribution of the raw data, and the narrower distribution of the sample mean"
+msgstr "La distribuzione dei dati grezzi e la distribuzione, più stretta, della media del campione"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The true population (but unknown to us) profit value is $700."
+msgstr "Il vero valore del profitto della popolazione (che però non conosciamo) è 700 dollari."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The 5 samples come from the distribution given by the thinner line: :math:`\\displaystyle x \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2\\right)`"
+msgstr ""
+"I 5 campioni provengono dalla distribuzione data dalla linea più sottile: :math:`\\displaystyle x "
+"\\sim \\mathcal{N}\\left(\\mu, \\sigma^2\\right)`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`\\overline{x}` average comes from the distribution given by the thicker line: "
+":math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`."
+msgstr ""
+"La media :math:`\\overline{x}` proviene dalla distribuzione data dalla linea più spessa: "
+":math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Creating :math:`z` values for each :math:`x_i` raw sample point:"
+msgstr "Calcolo dei valori :math:`z` per ciascun punto grezzo del campione, :math:`x_i`:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The :math:`z`-value for :math:`\\overline{x}` would be:"
+msgstr "Il valore :math:`z` di :math:`\\overline{x}` sarebbe:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"which subtracts off the unknown population mean from our estimate of the mean, and divides through"
+" by the standard deviation for :math:`\\overline{x}`. We can illustrate this as:"
+msgstr ""
+"che sottrae dalla stima della media la media ignota della popolazione e divide per la deviazione "
+"standard di :math:`\\overline{x}`. Lo si può illustrare così:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Both distributions on the z scale; dashed lines contain 95% of the sample mean's distribution"
+msgstr ""
+"Le due distribuzioni sulla scala z; le linee tratteggiate racchiudono il 95% della distribuzione "
+"della media del campione"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Using the known normal distribution for :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, we can find the vertical, dashed red lines shown in"
+" the previous figure, that contain 95% of the area under the distribution for "
+":math:`\\overline{x}`."
+msgstr ""
+"Usando la distribuzione normale nota di :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, si possono trovare le linee rosse verticali "
+"tratteggiate mostrate nella figura precedente, che racchiudono il 95% dell'area sotto la "
+"distribuzione di :math:`\\overline{x}`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These vertical lines are symmetrical about 0, and we will call them :math:`-c_n` and :math:`+c_n`,"
+" where the subscript :math:`n` refers to the fact that they are from the normal distribution (it "
+"doesn't refer to the :math:`n` samples). From the preceding section on q-q plots we know how to "
+"calculate the :math:`c_n` value: using ``norm.ppf(1 - 0.05/2)``, so that there is 2.5% area in "
+"each tail."
+msgstr ""
+"Queste linee verticali sono simmetriche rispetto a 0, e le chiameremo :math:`-c_n` e :math:`+c_n`,"
+" dove il pedice :math:`n` indica che provengono dalla distribuzione normale (non si riferisce agli"
+" :math:`n` campioni). Dalla sezione precedente sui grafici q-q sappiamo come calcolare il valore "
+"di :math:`c_n`: con ``norm.ppf(1 - 0.05/2)``, in modo che in ciascuna coda ci sia un'area del "
+"2,5%."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Finally, we construct an interval for the true population mean, :math:`\\mu`, using the standard "
+"form:"
+msgstr ""
+"Infine, si costruisce un intervallo per la vera media della popolazione, :math:`\\mu`, usando la "
+"forma standard:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Notice that the lower and upper bound are a function of the known sample mean, "
+":math:`\\overline{x}`, the values for :math:`c_n` which we chose, the known sample size, "
+":math:`n`, and the unknown population standard deviation, :math:`\\sigma`."
+msgstr ""
+"Si noti che i limiti inferiore e superiore sono funzione della media nota del campione, "
+":math:`\\overline{x}`, dei valori di :math:`c_n` scelti, della dimensione nota del campione, "
+":math:`n`, e della deviazione standard ignota della popolazione, :math:`\\sigma`."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"So to estimate our bounds we must know the value of this population standard deviation. This is "
+"uncommon: it happens when a long history of data fixes the standard deviation, as in the "
+":ref:`external estimate of spread <univariate-external-internal-spread>` used later in the "
+"chapter. There is also a hypothetical example in :ref:`the next section "
+"<univariate_confidence_interval_t_distribution>` to illustrate the calculations."
+msgstr ""
+"Per stimare i limiti, quindi, occorre conoscere il valore di questa deviazione standard della "
+"popolazione. Ciò è poco comune: accade quando una lunga serie di dati storici fissa la deviazione "
+"standard, come nella :ref:`stima esterna della dispersione <univariate-external-internal-spread>` "
+"usata più avanti nel capitolo. C'è anche un esempio ipotetico nella :ref:`sezione successiva "
+"<univariate_confidence_interval_t_distribution>` per illustrare i calcoli."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`t`-distribution is required to remove this impractical requirement of knowing the "
+"population standard deviation."
+msgstr ""
+"La distribuzione :math:`t` serve a eliminare questo requisito poco pratico di conoscere la "
+"deviazione standard della popolazione."

@@ -1,0 +1,290 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/some-terminology.rst
+msgid "Some terminology"
+msgstr "一些术语"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This section defines the terms used in the rest of the chapter. If unfamiliar, please type the "
+"word or concept in a search engine for more background."
+msgstr "本节定义本章其余部分使用的术语。如果您不熟悉某个词或概念，请在搜索引擎中输入它，以了解更多背景知识。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Population**"
+msgstr "**总体**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A large collection of observations that *might* occur; a set of *potential* measurements. Some "
+"texts consider an infinite collection of observations, but a large number of observations is good "
+"enough."
+msgstr "**可能**\\ 出现的大量观测的集合；一组\\ **潜在的**\\ 测量值。有些教材把它视为无限多个观测的集合，但数量很大的观测就已足够。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Sample**"
+msgstr "**样本**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A collection of observations that have *actually* occurred; a set of *existing* measurements that "
+"we have recorded in some way, usually electronically."
+msgstr "**实际**\\ 已经出现的观测的集合；一组\\ **现有的**\\ 测量值，我们已经用某种方式（通常是电子方式）把它们记录下来。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in "
+"centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The "
+"viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend."
+msgstr ""
+"标题为 Batch viscosity for the past 5 years（过去五年的批次黏度）的时间序列图：一种机油的黏度（单位为厘泊）对批次编号作图，编号从 0 到约 "
+"1825，大约每天一个批次。黏度在 84 厘泊附近变动，大约在 72 与 94 之间，没有显示出趋势。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"In engineering applications where we have plenty of data, we can characterize the population from "
+"all available data. The figure here shows the viscosity of a motor oil, from all batches produced "
+"in the last 5 years (about 1 batch per day). These 1825 data points, though technically a *sample*"
+" are an excellent surrogate for the *population* viscosity because they come from such a long "
+"duration. Once we have characterized these samples, future viscosity values will likely follow "
+"that same distribution, provided the process continues to operate in a similar manner."
+msgstr ""
+"在工程应用中，如果有大量数据，就可以用所有可用的数据来描述总体的特征。这里的图显示了一种机油的黏度，来自过去 5 年生产的所有批次（大约每天 1 个批次）。这 1825 "
+"个数据点从严格意义上说是一个\\ **样本**\\ ，但由于它们覆盖的时间很长，所以能很好地代表\\ **总体**\\ "
+"的黏度。一旦描述了这些样本的特征，只要过程继续以类似的方式运行，将来的黏度值很可能会服从同样的分布。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Distribution**"
+msgstr "**分布**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Distributions are used to summarize, in a compact way, a much larger collection of data points. "
+"Histograms, just discussed above, are one way of visualizing a distribution. We can also express "
+"distributions by a few numerical parameters. See below."
+msgstr "分布用来以紧凑的方式概括数量大得多的一批数据点。上面刚刚讨论过的直方图，就是把分布可视化的一种方法。我们也可以用少数几个数值参数来表示分布。见下文。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Probability**"
+msgstr "**概率**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The area under a plot of relative frequency distribution is equal to 1. :index:`Probability "
+"<single: probability>` is then the fraction of the area under the frequency distribution curve "
+"(also called density curve)."
+msgstr "相对频率分布图下的面积等于 1。因此，\\ :index:`概率 <single: probability>`\\ 就是频率分布曲线（也称为密度曲线）下面积的一部分所占的比例。"
+
+#: univariate-review/some-terminology.rst
+msgid "Superimpose a vertical line on your fictitious histograms you drew earlier to indicate:"
+msgstr "在您前面画出的假想的直方图上叠加一条竖直线，以表示："
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of a test grades less than 80%;"
+msgstr "考试成绩低于 80% 的概率；"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability that the number thrown from a 6-sided die is less than or equal to 2;"
+msgstr "掷一个 6 面骰子，点数小于或等于 2 的概率；"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of someone's income exceeding $60000;"
+msgstr "某人的收入超过 60000 美元的概率；"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of the measurement exceeding a certain critical value."
+msgstr "测量值超过某个临界值的概率。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Parameter**"
+msgstr "**参数**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A parameter is a value that describes the population's **distribution** in some way. For example, "
+"the population mean."
+msgstr "参数是以某种方式描述总体\\ **分布**\\ 的值。例如，总体均值。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Statistic**"
+msgstr "**统计量**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic"
+" that is used to estimate a population parameter is called an estimate of that parameter."
+msgstr ":index:`统计量 <statistic>`\\ 是由样本计算出的任何值，例如样本平均值。用来估计总体参数的统计量，称为该参数的估计值。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Mean (location)**"
+msgstr "**平均值（位置）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The"
+" population mean is also called the :index:`expected value`, written as "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+msgstr ""
+":index:`均值 <mean>`\\ ，或称\\ :index:`平均值 <average>`\\ ，是分布的\\ :index:`位置 <location>`\\ "
+"的一种度量。总体均值也称为\\ :index:`期望值 <expected value>`\\ ，写作 :math:`\\mathcal{E}\\left\\{x\\right\\}`\\ 。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
+" number of samples measured from the population. The subscript keeps the population size apart "
+"from :math:`N`, which elsewhere in the book counts the observations in a data set."
+msgstr ""
+"其中，\\ :math:`N_\\text{pop}` 是整个总体中值的个数，\\ :math:`n` 是从总体中测量的样本个数。使用下标是为了把总体的大小与 :math:`N` "
+"区分开，后者在本书其他地方表示数据集中的观测数。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This is only one of several statistics that describes your data: if you told your customer that "
+"the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might"
+" assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our "
+"earlier discussion <univariate-about-variability>` that there will be variation. We need "
+"information, in addition to the mean, to quantify the distribution of values: *the spread*."
+msgstr ""
+"这只是描述数据的几个统计量之一：如果您告诉客户，液体产品的平均密度为 1.421 g/mL，而不再说明其他情况，客户可能会认为该产品所有批次的密度都是 1.421 g/mL。但从\\ "
+":ref:`前面的讨论 <univariate-about-variability>`\\ 中我们知道，变异总是存在的。除了平均值之外，我们还需要其他信息来量化数值的分布，即\\ **散布**\\"
+" 。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Variance (spread)**"
+msgstr "**方差（散布）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
+"distribution."
+msgstr "要量化分布，\\ :index:`散布 <spread>`\\ 的度量，即\\ :index:`方差 <variance>`\\ ，也是必不可少的。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Dividing by :math:`n-1` makes the variance statistic, :math:`s^2`, an :index:`unbiased estimator` "
+"of the population variance, :math:`\\sigma^2`. However, in many data sets our value for :math:`n` "
+"is large, so using a divisor of :math:`n`, which you might come across in computer software or "
+"other texts, rather than :math:`n-1` as shown here, leads to little difference."
+msgstr ""
+"除以 :math:`n-1`\\ ，使方差统计量 :math:`s^2` 成为总体方差 :math:`\\sigma^2` 的\\ :index:`无偏估计量 <unbiased "
+"estimator>`\\ 。不过，在许多数据集中，\\ :math:`n` 的值很大，因此用 :math:`n` 作除数（在计算机软件或其他教材中可能会遇到），而不是像这里那样用 "
+":math:`n-1`\\ ，差别很小。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The square root of variance, called the :index:`standard deviation` is a more useful measure of "
+"spread: it is easier to visualize on a histogram and has the advantage of being in the same units "
+"of measurement as the variable itself."
+msgstr "方差的平方根称为\\ :index:`标准差 <standard deviation>`\\ ，它是更有用的散布度量：它更容易在直方图上直观地看出，并且其优点是与变量本身的测量单位相同。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Degrees of freedom**"
+msgstr "**自由度**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of "
+"freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that "
+"the sum of the deviations around :math:`\\overline{x}` must add up to zero. This constraint is "
+"from the definition of the mean. However, if we knew the population mean, :math:`\\mu`, without "
+"having to estimate it from the sample, then we could subtract :math:`\\mu` from each :math:`x_i`, "
+"and our degrees of freedom would be :math:`n`."
+msgstr ""
+"计算样本方差时的分母 :math:`n-1` 称为\\ :index:`自由度 <degrees of freedom>`\\ 。自由度比 :math:`n` 少一个，因为存在一个约束，即相对于 "
+":math:`\\overline{x}` 的各偏差之和必须为零。这个约束来自平均值的定义。但是，如果知道总体均值 :math:`\\mu`\\ ，不必由样本来估计它，就可以从每个 "
+":math:`x_i` 中减去 :math:`\\mu`\\ ，这时自由度就是 :math:`n`\\ 。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Outliers**"
+msgstr "**异常值**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Outliers are hard to define precisely, but an acceptable definition is that an :index:`outlier` is"
+" a point that is unusual, given the context of the surrounding data. Another definition which is "
+"less useful, but nevertheless points out the problem of concretely defining what an outlier is, is"
+" this: \"*An outlier - I know it when I see it!*\""
+msgstr ""
+"异常值很难精确定义，但一个可以接受的定义是：\\ :index:`异常值 <outlier>`\\ "
+"是相对于周围数据的背景而言不寻常的点。另一个定义不那么有用，但也说明了具体定义什么是异常值的困难：“**异常值嘛，我一看到就知道！**”"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The following 2 sequences of numbers show the number **4024** that appears in the first sequence, "
+"has become an outlier in the second sequence. It is an outlier based on the surrounding context."
+msgstr "下面的 2 个数列说明，出现在第一个数列中的数字 **4024**\\ ，在第二个数列中成了异常值。它之所以是异常值，是由周围的背景决定的。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Median (robust measure of location)**"
+msgstr "**中位数（位置的稳健度量）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`median` is an alternative measure of :index:`location`. The sample median is computed "
+"by sorting the data and taking the middle value (or the average of the middle 2 values, for even "
+":math:`n`); it estimates the population median, the value below which half of the distribution "
+"lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the "
+"data."
+msgstr ""
+":index:`中位数 <median>`\\ 是\\ :index:`位置 <location>`\\ 的另一种度量。计算样本中位数时，先把数据排序，然后取中间的值（当 :math:`n` "
+"为偶数时，取中间 2 个值的平均值）；它估计的是总体中位数，即分布的一半位于其下的那个值。它也被称为稳健统计量，因为它对数据中的异常值不敏感（稳健）。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The median is the most robust estimator of the sample location: it has a breakdown point of 50%, "
+"which means that the median stays a suitable estimate as long as fewer than half of the data are "
+"replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as "
+"only one of the data points needs to be unusual to cause the mean to be a poor estimate. To "
+"compute the median of a vector ``x``, use ``np.median(x)``."
+msgstr ""
+"中位数是样本位置的最稳健的估计量：它的崩溃点（\\ *breakdown point*\\ ）为 "
+"50%，也就是说，只要被不寻常的值替换的数据不到一半，中位数就仍然是合适的估计值。而平均值的崩溃点为 :math:`1/n`\\ "
+"，因为只要有一个数据点不寻常，平均值就会成为很差的估计值。要计算向量 ``x`` 的中位数，使用 ``np.median(x)``\\ 。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Governments will report the median income, rather than the mean, to avoid influencing the value "
+"with the few very high earners and the many low earners. The median income per person is a more "
+"fair measure of location in this case."
+msgstr "政府会报告收入的中位数，而不是平均值，以避免这个数值受到少数收入很高的人和许多低收入者的影响。在这种情况下，人均收入的中位数是更合理的位置度量。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Median absolute deviation, MAD (robust measure of spread)**"
+msgstr "**中位数绝对偏差，MAD（散布的稳健度量）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A robust measure of :index:`spread` is the :index:`MAD`, the :index:`median absolute deviation "
+"<see: median absolute deviation; MAD>`.  The name is descriptive of how the MAD is computed:"
+msgstr ""
+":index:`散布 <spread>`\\ 的一种稳健度量是 :index:`MAD`\\ ，即\\ :index:`中位数绝对偏差 <see: median absolute "
+"deviation; MAD>`\\ （\\ *median absolute deviation*\\ ）。这个名称说明了 MAD 是如何计算的："
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The constant :math:`c` makes the MAD consistent with the standard deviation when the observations "
+":math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like "
+"the median, we can replace just under half the data with outliers before the MAD estimate becomes "
+"unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale=\"normal\")``"
+" from ``scipy.stats``."
+msgstr ""
+"当观测 :math:`x_i` 服从正态分布时，常数 :math:`c` 使 MAD 与标准差一致。MAD 的\\ :index:`崩溃点 <breakdown point>`\\ 为 "
+"50%，因为与中位数一样，用异常值替换略少于一半的数据时，MAD 估计值仍不会变得无界。要计算向量 ``x`` 的 MAD，使用 ``scipy.stats`` 中的 "
+"``median_abs_deviation(x, scale=\"normal\")``\\ 。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Enrichment reading: read pages *1 to 8* of \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"拓展阅读：阅读 \"`Tutorial to Robust Statistics <https://literature.learnche.org/item/173/tutorial-to-"
+"robust-statistics>`__\", PJ Rousseeuw, *Journal of Chemometrics*, **5**, 1-20, 1991 的\\ **第 1 至 8 "
+"页**\\ 。"

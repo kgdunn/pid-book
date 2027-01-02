@@ -1,0 +1,268 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: preface/index.rst
+msgid "Preface"
+msgstr "はじめに"
+
+#: preface/index.rst
+msgid ""
+"This book is a guide on how to improve processes using the large quantities of data that are "
+"routinely collected from process systems. It is in a state of a *semi-permanent draft*."
+msgstr "本書は、プロセスのシステムから日常的に集められる大量のデータを使って、プロセスを改善する方法の手引きです。本書は、\\ **半永久的な草稿**\\ の状態にあります。"
+
+#: preface/index.rst
+msgid ""
+"We cover :ref:`data visualization <SECTION-data-visualization>` first, in Chapter 1, since most "
+"data analysis studies start by plotting the data. This is an extremely brief introduction to this "
+"topic, only illustrating the most basic plots required for this book. Please consult the "
+"references in this chapter for more exciting plots that provide insight to your data."
+msgstr ""
+"データ解析の研究のほとんどは、データをプロットすることから始まります。そこで、最初の第 1 章では\\ :ref:`データの可視化 <SECTION-data-visualization>`\\ "
+"を扱います。この章は、この主題のごく短い入門であり、本書で必要となる最も基本的なプロットだけを示します。データへの理解を深める、もっと興味深いプロットについては、その章の参考文献を参照してください。"
+
+#: preface/index.rst
+msgid ""
+"This is followed by Chapter 2 on :ref:`univariate data analysis <SECTION-univariate-review>`, "
+"which is a comprehensive treatment of univariate techniques to *quantify variability* and then to "
+"*compare variability*. We look at various univariate distributions and consider tests of "
+"significance from a confidence-interval viewpoint. This is arguably a more useful and intuitive "
+"way, instead of using hypothesis tests."
+msgstr ""
+"続く第 2 章では、\\ :ref:`単変量データ解析 <SECTION-univariate-review>`\\ を扱います。\\ **ばらつきを数量化**\\ し、さらに\\ "
+"**ばらつきを比較する**\\ "
+"ための単変量の手法を、包括的に説明します。さまざまな単変量の分布を見て、有意性の検定を信頼区間の観点から考えます。これは、仮説検定を使うよりも有用で直感的な方法だと言えるでしょう。"
+
+#: preface/index.rst
+msgid ""
+"The next chapter, Chapter 3, is on :ref:`monitoring charts <SECTION-process-monitoring>` to track "
+"variability: a straightforward application of univariate data analysis and data visualization from"
+" the previous two chapters."
+msgstr ""
+"次の第 3 章では、ばらつきを追跡するための\\ :ref:`管理図 <SECTION-process-monitoring>`\\ "
+"を扱います。これは、前の二つの章で学ぶ単変量データ解析とデータの可視化を、そのまま応用したものです。"
+
+#: preface/index.rst
+msgid ""
+"Chapter 4 introduces the area of multivariate data. The first natural application is :ref:`least "
+"squares modelling <SECTION-least-squares-modelling>`, where we learn how variation in one variable"
+" is related to another variable. This chapter briefly covers multiple linear regression and "
+"outliers. We don't cover nonlinear regression models but hope to add that in future updates to the"
+" book."
+msgstr ""
+"第 4 章では、多変量データの分野に入ります。最初の自然な応用は\\ :ref:`最小二乗モデリング <SECTION-least-squares-modelling>`\\ "
+"で、ある変数の変動が別の変数とどのように関係しているかを学びます。この章では、重回帰と外れ値についても簡単に説明します。非線形回帰モデルは扱いませんが、今後の更新で追加したいと考えています。"
+
+#: preface/index.rst
+msgid ""
+"Chapter 5 covers :ref:`designed experiments <SECTION-design-analysis-experiments>`, where we "
+"intentionally introduce variation into our system to learn more about it. We learn how to use the "
+"models from the experiments to optimize our process (e.g. for improved profitability)."
+msgstr ""
+"第 5 章では、\\ :ref:`計画された実験 <SECTION-design-analysis-experiments>`\\ "
+"を扱います。ここでは、システムについてより多くを学ぶために、意図的に変動を与えます。実験から得たモデルを使ってプロセスを最適化する方法（例：収益性の改善）を学びます。"
+
+#: preface/index.rst
+msgid ""
+"Chapter 6 covers :ref:`latent variable modelling <SECTION_latent_variable_modelling>` (PCA, PCR "
+"and PLS), where we learn how to deal with multiple variables and extract information from them."
+msgstr ""
+"第 6 章では、\\ :ref:`潜在変数モデリング <SECTION_latent_variable_modelling>`\\ "
+"（PCA、PCR、PLS）を扱い、多数の変数を処理して、そこから情報を取り出す方法を学びます。"
+
+#: preface/index.rst
+msgid ""
+"The final chapter, Chapter 7, :ref:`applies the methods of the earlier chapters <SECTION-"
+"applications-pid>`: troubleshooting, multivariate and batch monitoring, soft sensors, image "
+"analysis and product development."
+msgstr ""
+"最後の第 7 章では、\\ :ref:`それまでの章の手法を応用します <SECTION-applications-pid>`\\ "
+"。トラブルシューティング、多変量の監視とバッチの監視、ソフトセンサー、画像解析、製品開発を取り上げます。"
+
+#: preface/index.rst
+msgid ""
+"The chapters build on one another, as the figure below shows. Data visualization, in Chapter 1, is"
+" used in every chapter, so it sits under all of them. Each method chapter sits above the chapters "
+"it needs, and the applications at the top draw on the methods below them."
+msgstr ""
+"下の図が示すように、各章は互いに積み重なっています。第 1 "
+"章のデータの可視化は、どの章でも使うので、すべての章の下にあります。手法を扱うそれぞれの章は、その章に必要な章の上にあり、一番上の応用の章は、その下にある手法を利用します。"
+
+#: preface/index.rst
+msgid ""
+"The chapters drawn as a building: data visualization is the foundation, univariate data analysis "
+"the first floor, process monitoring and least squares above it, then design of experiments and "
+"latent variable modelling, with the applications chapter as the roof. Ribbons join chapters that "
+"refer to each other often."
+msgstr ""
+"各章を建物として描いた図。データの可視化が土台、単変量データ解析が一階、その上がプロセス監視と最小二乗、さらに実験計画法と潜在変数モデリングで、応用の章が屋根になっている。互いによく参照し合う章は、リボンで結ばれている。"
+
+#: preface/index.rst
+msgid ""
+"How the chapters build on one another. A ribbon joins two chapters that refer to each other at "
+"least five times; the wider the ribbon, the more cross-references between them."
+msgstr "各章の積み重なり。リボンは、互いに五回以上参照し合う二つの章を結んでいる。リボンが太いほど、その間の相互参照が多い。"
+
+#: preface/index.rst
+msgid ""
+"Because this is a predominantly electronic book, we resort to many hyperlinks in the text. We "
+"recommend a good PDF reader that allows forward and back navigation of links. However, we have "
+"ensured that a printed copy can be navigated just as easily, especially if you use the table of "
+"contents and index for cross referencing."
+msgstr ""
+"本書は主に電子書籍なので、本文では多くのハイパーリンクを使っています。リンクを前後にたどれる、優れた PDF "
+"リーダーの使用を勧めます。ただし、印刷したものでも同じくらい簡単に読み進められるようにしてあります。特に、目次と索引を使って相互に参照すると便利です。"
+
+#: preface/index.rst
+msgid ""
+"**Updates**: This book is continually updated; there isn't a fixed edition. You should view it as "
+"a wiki. You might currently have an incomplete or older draft of the document. The latest version "
+"is always available at `https://learnche.org/pid <https://learnche.org/pid>`_."
+msgstr ""
+"**更新**\\ ：本書は継続的に更新されており、固定された版はありません。wiki のようなものと考えてください。お手元にあるのは、未完成の草稿や古い草稿かもしれません。最新版は、いつでも "
+"`https://learnche.org/pid <https://learnche.org/pid>`__ で入手できます。"
+
+#: preface/index.rst
+msgid ""
+"**Acknowledgements**: I would like to thank my students, teaching assistants, and instructors from"
+" McMaster University, as well as other universities who have, over the years, made valuable "
+"comments, suggestions and corrections. They have graciously given permission to use their "
+"solutions to various questions. Particular thanks to Emily Nichols (2010), Ian Washington (2011), "
+"Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), Pedro "
+"Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), Krishna "
+"Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), Ghassan Marjaba "
+"(2014) and Kyla Sask (2015 and 2016). *Their contributions are greatly appreciated.*"
+msgstr ""
+"**謝辞**\\ ：McMaster University "
+"をはじめとする各大学の学生、ティーチングアシスタント、講師の方々に感謝します。長年にわたって、貴重な意見、提案、訂正を寄せていただきました。また、さまざまな問題の解答の使用を快く許可していただきました。特に、Emily"
+" Nichols（2010）、Ian Washington（2011）、Ryan McBride（2011）、Stuart Young（2011）、Mudassir "
+"Rashid（2011）、Yasser Ghobara（2012）、Pedro Castillo（2012）、Miles Montgomery（2012）、Cameron "
+"DiPietro（2012）、Andrew Haines（2012）、Krishna Patel（2012）、Xin Yuan（2013）、Sean Johnstone（2013）、Jervis "
+"Pereira（2013）、Ghassan Marjaba（2014）、Kyla Sask（2015 と 2016）の各氏に感謝します。\\ **皆さんの貢献に深く感謝します。**"
+
+#: preface/index.rst
+msgid ""
+"The textbook was used in an online course from July to August 2014, `Experimentation for "
+"Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that "
+"course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was "
+"relaunched, and is still active. All videos created for that, as well as videos created for the "
+"Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the "
+"web version of this book, or if reading it from a PDF, watch for a QR code in the margin with the "
+"icon shown in its middle: click on it, or scan it from a printed copy. The code below opens the "
+"playlist with all of these videos."
+msgstr ""
+"この教科書は、2014 年 7 月から 8 月まで、オンライン講座 `Experimentation for Improvement "
+"<https://www.coursera.org/learn/experimentation>`__ で使われました。その講座で寄せられた意見や感想によって、本書は大きく改善されました。\\ "
+"**Coursera の受講生の皆さんに感謝します。**\\ この Coursera の講座は再開され、現在も続いています。この講座のために作ったすべての動画と、Ontario Online "
+"Initiative のために作った動画を、この教科書に埋め込んであります。本書のウェブ版では YouTube の動画を探してください。PDF "
+"で読んでいる場合は、下の図の中央と同じアイコンが付いた QR "
+"コードを余白で探し、クリックするか、印刷したものからスキャンしてください。下のコードを使うと、これらの動画をすべて含む再生リストが開きます。"
+
+#: preface/index.rst
+msgid ""
+"A QR code with a play button in its middle. It opens the YouTube playlist of the videos of this "
+"book."
+msgstr "中央に再生ボタンがある QR コード。本書の動画の YouTube 再生リストを開く。"
+
+#: preface/index.rst
+msgid ""
+"In particular, I'd like to thank Devon Mordell, from McMaster University, for her informal help on"
+" editing parts of the book, as well as countless others who have via email or web forms provided "
+"feedback. Any errors, poor spelling and grammar are entirely my own fault -- any feedback to "
+"improve them `will be appreciated "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`_."
+msgstr ""
+"特に、本書の一部の編集を非公式に手伝ってくださった McMaster University の Devon Mordell "
+"氏と、電子メールやウェブのフォームで意見を寄せてくださった数多くの方々に感謝します。誤りや、つづりと文法の間違いは、すべて私の責任です。改善のための意見を\\ `お寄せいただければ幸いです "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`__\\"
+" 。"
+
+#: preface/index.rst
+msgid ""
+"Thanks also to instructors at other universities who have used these notes and slides in their "
+"courses and provided helpful feedback."
+msgstr "また、このノートとスライドを講義で使い、有益な意見を寄せてくださった、ほかの大学の講師の方々にも感謝します。"
+
+#: preface/index.rst
+msgid "**Copyright and Your Rights**"
+msgstr "**著作権と読者の権利**"
+
+#: preface/index.rst
+msgid ""
+"This book is unusual in that it is not available from a publisher. You may download it "
+"electronically, use it for yourself, or share it with anyone."
+msgstr "本書は、出版社から発行されていないという点で、通常の本とは異なります。電子版をダウンロードして、自分で使うことも、誰とでも共有することもできます。"
+
+#: preface/index.rst
+msgid ""
+"The copyright to the book is held by Kevin Dunn, but it is licensed to you under the `Creative "
+"Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) "
+"<https://creativecommons.org/licenses/by-sa/4.0/>`_  license."
+msgstr ""
+"本書の著作権は Kevin Dunn が保有していますが、\\ `Creative Commons Attribution-ShareAlike 4.0 International (CC BY-"
+"SA 4.0) <https://creativecommons.org/licenses/by-sa/4.0/>`__ ライセンスのもとで、読者に利用が許諾されています。"
+
+#: preface/index.rst
+msgid "In particular, you are free to"
+msgstr "具体的には、次のことを自由に行えます。"
+
+#: preface/index.rst
+msgid "**share** -  copy, distribute and transmit the work (which includes printing it)."
+msgstr "**共有**\\ ：この著作物を複製、配布、送信すること（印刷も含みます）。"
+
+#: preface/index.rst
+msgid ""
+"**adapt** - but you must distribute the new result under the same license or a compatible one."
+msgstr "**改変**\\ ：ただし、新しい成果物は、同じライセンスか、互換性のあるライセンスのもとで配布しなければなりません。"
+
+#: preface/index.rst
+msgid "**commercialize** - you *are allowed* to create commercial applications based on this work."
+msgstr "**商用利用**\\ ：この著作物に基づく商用のアプリケーションを作ることが\\ **許可されています**\\ 。"
+
+#: preface/index.rst
+msgid ""
+"**attribute** - but you must attribute the work, name the license, and say if you changed the "
+"material. Attribute it as follows:"
+msgstr "**表示**\\ ：ただし、著作物の出典を表示し、ライセンスの名前を示し、内容を変更した場合はその旨を述べなければなりません。出典は次のように表示してください。"
+
+#: preface/index.rst
+msgid ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+msgstr ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+
+#: preface/index.rst
+msgid ""
+"OMARS® is a registered trademark of KU Leuven Research & Development. The book uses the name only "
+"for the class of designs defined by Núñez Ares and Goos (2020), and is not affiliated with, or "
+"endorsed by, KU Leuven, Minitab or Effex."
+msgstr ""
+"OMARS® は KU Leuven Research & Development の登録商標です。本書では、Núñez Ares と "
+"Goos（2020）が定義した計画の種類を指すためだけにこの名称を使っています。本書は、KU Leuven、Minitab、Effex "
+"と提携しておらず、これらの組織の承認を受けたものでもありません。"
+
+#: preface/index.rst
+msgid ""
+"You don't have to, but it would be nice if you tell us you are using this book. That way we can "
+"let you know of any errors."
+msgstr "必須ではありませんが、本書を使っていることをお知らせいただければ幸いです。そうすれば、誤りが見つかったときにお知らせできます。"
+
+#: preface/index.rst
+msgid "Please tell us if you find errors in these chapters, or have suggestions for improvements."
+msgstr "これらの章に誤りを見つけた場合や、改善の提案がある場合は、お知らせください。"
+
+#: preface/index.rst
+msgid "Please email to ask permission if you would like changes to the above terms and conditions."
+msgstr "上記の条件の変更を希望する場合は、電子メールで許可を求めてください。"
+
+#: preface/index.rst
+msgid "Thanks, `Kevin <mailto:Kevin.Dunn@learnche.org>`_"
+msgstr "よろしくお願いします。\\ `Kevin <mailto:Kevin.Dunn@learnche.org>`__"

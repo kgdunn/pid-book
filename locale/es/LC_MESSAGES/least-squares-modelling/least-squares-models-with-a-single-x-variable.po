@@ -1,0 +1,619 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares models with a single x-variable"
+msgstr "Modelos de mínimos cuadrados con una sola variable x"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The general linear least squares model is a very useful tool (in the right circumstances), and it "
+"is the workhorse for a number of algorithms in data analysis."
+msgstr ""
+"El modelo lineal general de mínimos cuadrados es una herramienta muy útil (en las circunstancias "
+"adecuadas), y es la base de varios algoritmos del análisis de datos."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This part covers the relationship between two variables only: :math:`x` and :math:`y`. In a "
+":ref:`later part on general least squares <LS_multiple_X_MLR>` we will consider more than two "
+"variables and use matrix notation. But we start off slowly here, looking first at the details for "
+"relating two variables."
+msgstr ""
+"Esta parte trata solo la relación entre dos variables: :math:`x` e :math:`y`. En una :ref:`parte "
+"posterior sobre mínimos cuadrados generales <LS_multiple_X_MLR>` consideraremos más de dos "
+"variables y usaremos notación matricial. Pero aquí empezamos despacio, viendo primero los detalles"
+" de cómo relacionar dos variables."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "We will follow these steps:"
+msgstr "Seguiremos estos pasos:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Model definition (this subsection)"
+msgstr "Definición del modelo (esta subsección)"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Building the model"
+msgstr "Construcción del modelo"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Interpretation of the model parameters and model outputs (coefficients, :math:`R^2`, and standard "
+"error :math:`S_E`)"
+msgstr ""
+"Interpretación de los parámetros y los resultados del modelo (coeficientes, :math:`R^2` y error "
+"estándar :math:`S_E`)"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Consider the effect of unusual and influential data"
+msgstr "Consideración del efecto de los datos inusuales e influyentes"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Assessment of model residuals"
+msgstr "Evaluación de los residuos del modelo"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The least squares model postulates that there is a linear relationship between measurements in "
+"vector :math:`x` and vector :math:`y` of the form:"
+msgstr ""
+"El modelo de mínimos cuadrados postula que hay una relación lineal entre las mediciones del vector"
+" :math:`x` y las del vector :math:`y`, de la forma:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
+"(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
+"term is a random error, different for every observation; its variance is a third unknown "
+"parameter. The :math:`\\epsilon` term represents any unmodelled components of the linear model, "
+"measurement error, and is simply called *the error* term. Notice that the error is not due to "
+":math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on "
+":ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between "
+":math:`x` and :math:`y` then :math:`\\beta_1 = 0`."
+msgstr ""
+"Los términos :math:`\\beta_0` y :math:`\\beta_1` son parámetros *poblacionales*, que son "
+"desconocidos (consulte la :ref:`sección sobre estadística univariante <univariate-population>`). "
+"El término :math:`\\epsilon` es un error aleatorio, diferente para cada observación; su varianza "
+"es un tercer parámetro desconocido. El término :math:`\\epsilon` representa todos los componentes "
+"que el modelo lineal no incluye y el error de medición, y se llama simplemente término de *error*."
+" Observe que el error no se debe a :math:`x`, sino que es el error al ajustar :math:`y`; "
+"volveremos a este punto en la sección sobre los :ref:`supuestos de mínimos cuadrados <LS-"
+"assumptions>`. Además, si no hay relación entre :math:`x` e :math:`y`, entonces :math:`\\beta_1 = "
+"0`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We develop **the least squares method** to estimate these parameters; these estimates are defined "
+"as :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = \\hat{\\beta_1}` and :math:`e = \\hat{\\epsilon}`. "
+"Using this new nomenclature we can write, for a given observation :math:`i`:"
+msgstr ""
+"Desarrollamos **el método de mínimos cuadrados** para estimar estos parámetros; estas estimaciones"
+" se definen como :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = \\hat{\\beta_1}` y :math:`e = "
+"\\hat{\\epsilon}`. Con esta nueva notación podemos escribir, para una observación dada :math:`i`:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A least squares line with an observed value, its fitted value and the residual labelled"
+msgstr ""
+"Una recta de mínimos cuadrados con un valor observado, su valor ajustado y el residuo rotulados"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Presuming we have calculated estimates |b0| and |b1| we can use the model with a new "
+"x-observation, :math:`x_i`, and predict its corresponding :math:`\\hat{y}_i`. The error value, "
+":math:`e_i`, is generally non-zero, indicating our prediction estimate of :math:`\\hat{y}_i` is "
+"not exact. All this new nomenclature is illustrated in the figure."
+msgstr ""
+"Suponiendo que hemos calculado las estimaciones |b0| y |b1|, podemos usar el modelo con una nueva "
+"observación de x, :math:`x_i`, y predecir su :math:`\\hat{y}_i` correspondiente. El valor del "
+"error, :math:`e_i`, por lo general no es cero, lo que indica que nuestra predicción "
+":math:`\\hat{y}_i` no es exacta. Toda esta nueva notación se ilustra en la figura."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Minimizing errors as an objective"
+msgstr "Minimizar los errores como objetivo"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Our immediate aim however is to calculate the |b0| and |b1| estimates from the :math:`n` pairs of "
+"data collected: :math:`(x_i, y_i)`."
+msgstr ""
+"Nuestro propósito inmediato, sin embargo, es calcular las estimaciones |b0| y |b1| a partir de los"
+" :math:`n` pares de datos recogidos: :math:`(x_i, y_i)`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Here are some valid approaches, usually called objective functions for making the :math:`e_i\\,` "
+"values small. One could use:"
+msgstr ""
+"Estos son algunos enfoques válidos, que suelen llamarse funciones objetivo, para hacer pequeños "
+"los valores :math:`e_i\\,`. Se podría usar:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ":math:`\\sum_{i=1}^{n}{(e_i)^2}`, which leads to the least squares model"
+msgstr ":math:`\\sum_{i=1}^{n}{(e_i)^2}`, que lleva al modelo de mínimos cuadrados"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "sum of perpendicular distances to the line :math:`y = b_0 + b_1 x`"
+msgstr "la suma de las distancias perpendiculares a la recta :math:`y = b_0 + b_1 x`"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+":math:`\\sum_{i=1}^{n}{|e_i|}`, known as the least absolute deviations model, or the :math:`l`-1 "
+"norm problem"
+msgstr ""
+":math:`\\sum_{i=1}^{n}{|e_i|}`, conocida como el modelo de mínimas desviaciones absolutas, o el "
+"problema de la norma :math:`l`-1"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"*least median of squared error* model, which is a robust form of least squares that is far less "
+"sensitive to outliers."
+msgstr ""
+"el modelo de la *mínima mediana de los errores al cuadrado*, que es una forma robusta de mínimos "
+"cuadrados mucho menos sensible a los valores atípicos."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The traditional least squares model, the first objective function listed, has the lowest variance "
+"for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, "
+"provided the errors have a mean of zero, the same variance at every :math:`x`, and are "
+"uncorrelated with each other (this result is known as the Gauss-Markov theorem; of the "
+":ref:`assumptions listed later <LS-assumptions>`, it does not need the errors to be normally "
+"distributed). The low variance of these parameter estimates is very desirable, for both model "
+"interpretation and using the model. The other objective functions are good alternatives and may be"
+" useful in many situations, particularly the last alternative."
+msgstr ""
+"El modelo tradicional de mínimos cuadrados, la primera función objetivo de la lista, tiene la "
+"menor varianza para |b0| y |b1| entre todos los estimadores que son lineales en los valores de "
+":math:`y` e insesgados, siempre que los errores tengan media cero, tengan la misma varianza en "
+"todos los valores de :math:`x` y no estén correlacionados entre sí (este resultado se conoce como "
+"el teorema de Gauss-Markov; de los :ref:`supuestos enumerados más adelante <LS-assumptions>`, no "
+"necesita que los errores tengan distribución normal). La baja varianza de estas estimaciones de "
+"los parámetros es muy deseable, tanto para interpretar el modelo como para usarlo. Las otras "
+"funciones objetivo son buenas alternativas y pueden ser útiles en muchas situaciones, en "
+"particular la última."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Other reasons for so much focus on the least squares alternative is because it is computationally "
+"tractable by hand and very fast on computers, and it is easy to prove various mathematical "
+"properties. The other forms take much longer to calculate, almost always have to be done on a "
+"computer, may have multiple solutions, the solutions can change dramatically given small "
+"deviations in the data (unstable, high variance solutions), and the mathematical proofs are "
+"difficult. Also the interpretation of the least squares objective function is suitable in many "
+"situations: it penalizes deviations quadratically; i.e. large deviations much more than the "
+"smaller deviations."
+msgstr ""
+"Otras razones por las que se presta tanta atención a la alternativa de mínimos cuadrados son que "
+"se puede calcular a mano y muy rápidamente con una computadora, y que es fácil demostrar varias "
+"propiedades matemáticas. Las otras formas tardan mucho más en calcularse, casi siempre requieren "
+"una computadora, pueden tener varias soluciones, las soluciones pueden cambiar drásticamente con "
+"pequeñas desviaciones en los datos (soluciones inestables, de varianza alta) y las demostraciones "
+"matemáticas son difíciles. Además, la interpretación de la función objetivo de mínimos cuadrados "
+"es adecuada en muchas situaciones: penaliza las desviaciones de forma cuadrática, es decir, las "
+"desviaciones grandes mucho más que las pequeñas."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can read more about least squares alternatives in the book by Birkes and Dodge: \"Alternative "
+"Methods of Regression\" (Wiley, 1993)."
+msgstr ""
+"Puede leer más sobre las alternativas a los mínimos cuadrados en el libro de Birkes y Dodge: "
+"\"Alternative Methods of Regression\" (Wiley, 1993)."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Solving the least squares problem and interpreting the model"
+msgstr "Resolver el problema de mínimos cuadrados e interpretar el modelo"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Having settled on the least squares objective function, let's construct the problem as an "
+"optimization problem and understand its characteristics."
+msgstr ""
+"Una vez elegida la función objetivo de mínimos cuadrados, planteemos el problema como un problema "
+"de optimización y entendamos sus características."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The least squares problem can be posed as an :index:`unconstrained optimization` problem:"
+msgstr ""
+"El problema de mínimos cuadrados se puede plantear como un problema de :index:`optimización sin "
+"restricciones <unconstrained optimization>`:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Returning to our example of the gas cylinder. In this case we know that :math:`\\beta_0 = 0` from "
+"theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect "
+":math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`, where :math:`n` in "
+"this one expression is the amount of gas, 14.1 mol, and not the number of data pairs. So construct"
+" equally spaced points of :math:`5.3 \\leq b_1 \\leq 6.4`, set :math:`b_0 = 0`. Then calculate the"
+" objective function using the :math:`(x_i, y_i)` data points recorded earlier using "
+":eq:`define-2-LS-optimization`."
+msgstr ""
+"Volvamos a nuestro ejemplo del cilindro de gas. En este caso sabemos, por principios teóricos, que"
+" :math:`\\beta_0 = 0`. Así que podemos resolver el problema anterior por prueba y error para |b1|."
+" Esperamos :math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`, donde :math:`n`, "
+"solo en esta expresión, es la cantidad de gas, 14.1 mol, y no el número de pares de datos. "
+"Construya entonces puntos equidistantes en :math:`5.3 \\leq b_1 \\leq 6.4` y fije :math:`b_0 = 0`."
+" Después calcule la función objetivo con los puntos de datos :math:`(x_i, y_i)` registrados "
+"anteriormente, mediante la ecuación :eq:`define-2-LS-optimization`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares objective function values from a grid search over the slope coefficient"
+msgstr ""
+"Valores de la función objetivo de mínimos cuadrados obtenidos en una búsqueda en cuadrícula sobre "
+"el coeficiente de la pendiente"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid search, which is close "
+"to the theoretically expected value of 5.86 kPa/K."
+msgstr ""
+"Encontramos que nuestra mejor estimación de :math:`b_1` es 5.84, el mínimo de nuestra búsqueda en "
+"cuadrícula, que está cerca del valor teórico esperado de 5.86 kPa/K."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the "
+"objective function values at all points on the grid. The least squares objective function is "
+"shaped like a bowl for these cases, and a unique minimum will be found as long as there is "
+"variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex "
+"optimization; least squares>`."
+msgstr ""
+"Cuando varían tanto |b0| como |b1|, podemos construir una cuadrícula y tabular los valores de la "
+"función objetivo en todos sus puntos. En estos casos la función objetivo de mínimos cuadrados "
+"tiene forma de cuenco, y se encontrará un mínimo único siempre que haya variación en los datos "
+":math:`x`, porque la función objetivo es :index:`convexa <pair: convex optimization; least "
+"squares>`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A three-dimensional plot of a surface in the shape of a bowl, drawn as coloured contour lines. The"
+" two horizontal axes are labelled b0 and b1, and the height of the surface is the value of the "
+"objective function. The surface has one lowest point and rises in every direction away from it."
+msgstr ""
+"Gráfico tridimensional de una superficie en forma de cuenco, dibujada con curvas de nivel de "
+"colores. Los dos ejes horizontales están rotulados b0 y b1, y la altura de la superficie es el "
+"valor de la función objetivo. La superficie tiene un único punto más bajo y sube en todas las "
+"direcciones al alejarse de él."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The above figure shows the general nature of the :index:`least-squares objective function <pair: "
+"objective function; least squares>` where the two horizontal axes are for |b0| and |b1|, while the"
+" vertical axis represents the least squares objective function :math:`f(b_0, b_1)`."
+msgstr ""
+"La figura anterior muestra el carácter general de la :index:`función objetivo de mínimos cuadrados"
+" <pair: objective function; least squares>`: los dos ejes horizontales son para |b0| y |b1|, "
+"mientras que el eje vertical representa la función objetivo de mínimos cuadrados, :math:`f(b_0, "
+"b_1)`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The illustration highlights the quadratic nature of the objective function. To find the minimum "
+"analytically we start with equation :eq:`define-2-LS-optimization` and take partial derivatives "
+"with respect to :math:`b_0` and :math:`b_1`, and set those equations to zero. This is a required "
+"condition at any optimal point (see a reference on optimization theory), and leads to 2 equations "
+"in 2 unknowns."
+msgstr ""
+"La ilustración resalta el carácter cuadrático de la función objetivo. Para encontrar el mínimo "
+"analíticamente, partimos de la ecuación :eq:`define-2-LS-optimization`, tomamos las derivadas "
+"parciales con respecto a :math:`b_0` y :math:`b_1`, e igualamos esas ecuaciones a cero. Esta es "
+"una condición necesaria en cualquier punto óptimo (consulte una obra de referencia sobre teoría de"
+" la optimización), y da 2 ecuaciones con 2 incógnitas."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now divide the first line through by :math:`n` (the number of data pairs we are using to estimate "
+"the parameters) and solve that equation for |b0|. Then substitute that into the second line to "
+"solve for |b1|. From this we obtain the parameters that provide the least squares optimum for "
+":math:`f(b_0, b_1)`:"
+msgstr ""
+"Ahora divida la primera línea entre :math:`n` (el número de pares de datos que usamos para estimar"
+" los parámetros) y despeje |b0| de esa ecuación. Después sustituya el resultado en la segunda "
+"línea para despejar |b1|. Así obtenemos los parámetros que dan el óptimo de mínimos cuadrados de "
+":math:`f(b_0, b_1)`:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Top left: 11 points with three lines: the least squares line, a line with half its slope and the "
+"same intercept, which runs below most points, and a line with half its slope and a higher "
+"intercept, which runs through the middle of the points. Top right: contours of the sum of squares "
+"against the intercept and the slope, a long valley from the upper left to the lower right, with "
+"the three lines marked as points. The least squares line is at the lowest point, the second line "
+"is on the side of the valley, and the third is on its floor. Bottom: the same contours for the sum"
+" of the fourth powers of the errors, the sum of the perpendicular distances, the sum of the "
+"absolute errors and the median of the squared errors. The first is a smooth valley, as for the sum"
+" of squares; the next two are valleys whose contours have corners; the last has many separate low "
+"points. The best line of each lies close to the least squares line."
+msgstr ""
+"Arriba a la izquierda: 11 puntos con tres rectas: la recta de mínimos cuadrados, una recta con la "
+"mitad de su pendiente y el mismo intercepto, que pasa por debajo de la mayoría de los puntos, y "
+"una recta con la mitad de su pendiente y un intercepto mayor, que pasa por el medio de los puntos."
+" Arriba a la derecha: curvas de nivel de la suma de cuadrados en función del intercepto y la "
+"pendiente, un valle largo que va de la esquina superior izquierda a la inferior derecha, con las "
+"tres rectas marcadas como puntos. La recta de mínimos cuadrados está en el punto más bajo, la "
+"segunda recta está en la ladera del valle y la tercera está en su fondo. Abajo: las mismas curvas "
+"de nivel para la suma de las cuartas potencias de los errores, la suma de las distancias "
+"perpendiculares, la suma de los errores absolutos y la mediana de los errores al cuadrado. La "
+"primera es un valle suave, como el de la suma de cuadrados; las dos siguientes son valles cuyas "
+"curvas de nivel tienen esquinas; la última tiene muchos puntos bajos separados. La mejor recta de "
+"cada una está cerca de la recta de mínimos cuadrados."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Every line is one point on the bowl, which is seen from above: darker is lower. The bowl is a long"
+" valley. Halving the slope alone goes up its side; halving the slope and raising the intercept "
+"stays near its floor, and fits almost as well as the least squares line. The other :ref:`objective"
+" functions <LS_objective_functions>` have a bowl of another shape, and another best line. That of "
+"the median has many separate low points, so a small change in the data can move its best line far."
+msgstr ""
+"Cada recta es un punto del cuenco, que se ve desde arriba: más oscuro significa más bajo. El "
+"cuenco es un valle largo. Reducir a la mitad solo la pendiente hace subir por su ladera; reducir a"
+" la mitad la pendiente y aumentar el intercepto permite quedarse cerca del fondo, y da un ajuste "
+"casi tan bueno como el de la recta de mínimos cuadrados. Las otras :ref:`funciones objetivo "
+"<LS_objective_functions>` tienen un cuenco de otra forma y otra mejor recta. El de la mediana "
+"tiene muchos puntos bajos separados, así que un pequeño cambio en los datos puede desplazar mucho "
+"su mejor recta."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Verify for yourself that**:"
+msgstr "**Compruebe usted mismo que**:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-partials` shows :math:`\\sum_i{e_i} = 0`, also "
+"implying the average error is zero."
+msgstr ""
+"La primera parte de la ecuación :eq:`define-2-LS-b0-b1-partials` muestra que :math:`\\sum_i{e_i} ="
+" 0`, lo que también implica que el error promedio es cero."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-result` shows that the straight line equation "
+"passes through the mean of the data :math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` "
+"without error."
+msgstr ""
+"La primera parte de la ecuación :eq:`define-2-LS-b0-b1-result` muestra que la ecuación de la recta"
+" pasa sin error por la media de los datos :math:`(\\overline{\\mathrm{x}}, "
+"\\overline{\\mathrm{y}})`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"From second part of equation :eq:`define-2-LS-b0-b1-partials` prove to yourself that "
+":math:`\\sum_i{(x_i e_i)} = 0`, just another way of saying the dot product of the :math:`x`-data "
+"and the error, :math:`x^Te`, is zero."
+msgstr ""
+"A partir de la segunda parte de la ecuación :eq:`define-2-LS-b0-b1-partials`, demuestre que "
+":math:`\\sum_i{(x_i e_i)} = 0`, que es otra forma de decir que el producto escalar de los datos "
+":math:`x` y el error, :math:`x^Te`, es cero."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Also prove and *interpret* that :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`, the dot product of the "
+"predictions and the errors is zero."
+msgstr ""
+"Demuestre e *interprete* también que :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`: el producto escalar de"
+" las predicciones y los errores es cero."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are"
+" correlated - you cannot estimate them independently. This holds whenever the mean of the "
+":math:`x`-data is not zero: :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`, so centering the :math:`x`-data "
+"removes the correlation."
+msgstr ""
+"Observe que la estimación del parámetro |b0| depende del valor de |b1|: decimos que las "
+"estimaciones están correlacionadas; no se pueden estimar de forma independiente. Esto ocurre "
+"siempre que la media de los datos :math:`x` no es cero: :math:`\\text{Cov}\\left\\{b_0, "
+"b_1\\right\\} = -\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`, así que centrar "
+"los datos :math:`x` elimina la correlación."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can also compute the second derivative of the objective function to confirm that the optimum "
+"is indeed a minimum."
+msgstr ""
+"También puede calcular la segunda derivada de la función objetivo para confirmar que el óptimo es "
+"efectivamente un mínimo."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Remarks**:"
+msgstr "**Observaciones**:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What units does parameter estimate :math:`b_1` have?"
+msgstr "¿Qué unidades tiene la estimación del parámetro :math:`b_1`?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The units of :math:`y` divided by the units of :math:`x`."
+msgstr "Las unidades de :math:`y` divididas entre las unidades de :math:`x`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Recall the :ref:`temperature and pressure example <LS_covariance>`: let  :math:`\\hat{p}_i = b_0 +"
+" b_1 T_i`:"
+msgstr ""
+"Recuerde el :ref:`ejemplo de la temperatura y la presión <LS_covariance>`: sea :math:`\\hat{p}_i ="
+" b_0 + b_1 T_i`:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_1`?"
+msgstr "¿Cuál es la interpretación del coeficiente :math:`b_1`?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A one Kelvin increase in temperature is associated, on average, with an increase of :math:`b_1` "
+"kPa in pressure."
+msgstr ""
+"Un aumento de un kelvin en la temperatura está asociado, en promedio, con un aumento de "
+":math:`b_1` kPa en la presión."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_0`?"
+msgstr "¿Cuál es la interpretación del coeficiente :math:`b_0`?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"It is the expected pressure when temperature is zero. Note: often the data used to build the model"
+" are not close to zero, so this interpretation may have no meaning."
+msgstr ""
+"Es la presión esperada cuando la temperatura es cero. Nota: a menudo los datos usados para "
+"construir el modelo no están cerca de cero, así que esta interpretación puede no tener sentido."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(x_i e_i)} = x^T e = 0` (i.e. the dot product is zero):"
+msgstr ""
+"¿Qué significa que :math:`\\sum_i{(x_i e_i)} = x^T e = 0` (es decir, que el producto escalar sea "
+"cero)?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The residuals are uncorrelated with the input variables, :math:`x`: no linear relationship with "
+":math:`x` is left in the residuals. Curvature or a changing spread can remain, which is why the "
+"residuals are plotted against :math:`x` when the model is :ref:`investigated <LS-model-"
+"linearity>`."
+msgstr ""
+"Los residuos no están correlacionados con las variables de entrada, :math:`x`: en los residuos no "
+"queda ninguna relación lineal con :math:`x`. Puede quedar curvatura o una dispersión que cambia, y"
+" por eso se representan los residuos frente a :math:`x` cuando se :ref:`investiga <LS-model-"
+"linearity>` el modelo."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`"
+msgstr "¿Qué significa que :math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :index:`fitted values <pair: fitted value; least squares>` are uncorrelated with the "
+"residuals."
+msgstr ""
+"Los :index:`valores ajustados <pair: fitted value; least squares>` no están correlacionados con "
+"los residuos."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "How could the denominator term for :math:`b_1` equal zero?  And what would that mean?"
+msgstr ""
+"¿Cómo podría ser igual a cero el término del denominador de :math:`b_1`? ¿Y qué significaría eso?"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This shows that as long as there is variation in the :math:`x`-data that we will obtain a "
+"solution. With no variation in the :math:`x`-data there is no unique solution: every line through "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` fits equally well."
+msgstr ""
+"Esto muestra que, siempre que haya variación en los datos :math:`x`, obtendremos una solución. Sin"
+" variación en los datos :math:`x` no hay una solución única: todas las rectas que pasan por "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` se ajustan igual de bien."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Example"
+msgstr "Ejemplo"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will refer back to the following example several times. The data are the first of the four data"
+" sets in F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`_\", *The American Statistician*, **27** (1), "
+"17-21, 1973. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the "
+"given data. Also calculate the predicted value of :math:`\\hat{y}_i` when :math:`x_i = 5.5`"
+msgstr ""
+"Volveremos varias veces al siguiente ejemplo. Los datos son el primero de los cuatro conjuntos de "
+"datos de F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`__\", *The American Statistician*, **27** (1), "
+"17-21, 1973. Calcule las estimaciones de mínimos cuadrados del modelo :math:`y = b_0 + b_1 x` a "
+"partir de los datos proporcionados. Calcule también el valor predicho :math:`\\hat{y}_i` cuando "
+":math:`x_i = 5.5`"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Scatter plot of the 11-point example data"
+msgstr "Gráfico de dispersión de los datos del ejemplo de 11 puntos"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "To calculate the least squares model:"
+msgstr "Para calcular el modelo de mínimos cuadrados:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "When :math:`x_i = 5.5`, then :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+msgstr "Cuando :math:`x_i = 5.5`, entonces :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A larger example: predicting vapour pressure"
+msgstr "Un ejemplo más grande: predecir la presión de vapor"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For larger data sets, the ``OLS`` class from the `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book) "
+"provides a convenient API that fits naturally with Pandas data frames. It follows the scikit-learn"
+" estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_`` "
+"attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are "
+"specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses "
+"``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression`` "
+"does not provide. We will use it again on the `distillation tower "
+"<https://openmv.net/info/distillation-tower>`_ data set introduced in the :ref:`prior section "
+"<LS_correlation_matrix_in_python>`."
+msgstr ""
+"Para conjuntos de datos más grandes, la clase ``OLS`` del paquete `process_improve "
+"<https://github.com/kgdunn/process-improve>`__ (la biblioteca de Python que acompaña a este libro)"
+" ofrece una API cómoda que se integra de forma natural con los *data frames* (tablas de datos) de "
+"Pandas. Sigue la convención de los estimadores de scikit-learn: los métodos ``fit``, ``predict`` y"
+" ``score`` y el atributo ``intercept_`` funcionan igual que en la clase ``LinearRegression`` del "
+"propio scikit-learn. Dos detalles son específicos de ``OLS``: los coeficientes ajustados se "
+"guardan en ``coefficients_`` (scikit-learn usa ``coef_``), y al imprimir el modelo ajustado se "
+"obtiene un resumen del ajuste, que ``LinearRegression`` no ofrece. Volveremos a usarla con el "
+"conjunto de datos de la `torre de destilación <https://openmv.net/info/distillation-tower>`__ "
+"presentado en la :ref:`sección anterior <LS_correlation_matrix_in_python>`."
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Good statistical practice is to split the data: build the model on one part, then test it on "
+"unseen data. Otherwise we get an inflated sense of how well the model performs. The ``.iloc`` "
+"accessor in Pandas selects rows by position, so we use it to split the 253 observations into a "
+"\"build\" partition (the first 150 rows) and a \"test\" partition (the remaining rows):"
+msgstr ""
+"Una buena práctica estadística es dividir los datos: construir el modelo con una parte y después "
+"probarlo con datos que no ha visto. De lo contrario, obtenemos una impresión demasiado favorable "
+"del desempeño del modelo. El indexador ``.iloc`` de Pandas selecciona filas por posición, así que "
+"lo usamos para dividir las 253 observaciones en una parte de construcción (\"build\", las primeras"
+" 150 filas) y una parte de prueba (\"test\", las filas restantes):"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now fit a single-variable least squares model that uses ``InvTemp3`` (1000 divided by the "
+"temperature ``Temp9``, which is in degrees Fahrenheit) to predict ``VapourPressure``. The double-"
+"bracket idiom ``build[[\"InvTemp3\"]]`` returns a one-column data frame (a 2-D :math:`n \\times 1`"
+" table). ``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one "
+"column itself, but the 2-D form is the one scikit-learn requires for the predictor matrix "
+":math:`\\mathbf{X}`, and it is the form used for the predictor matrix in the rest of this chapter."
+" Passing the data frame, rather than its ``.values`` array, lets ``OLS`` keep the column names and"
+" use them in its printed summary:"
+msgstr ""
+"Ahora ajuste un modelo de mínimos cuadrados de una sola variable que usa ``InvTemp3`` (1000 "
+"dividido entre la temperatura ``Temp9``, que está en grados Fahrenheit) para predecir "
+"``VapourPressure``. La expresión con doble corchete ``build[[\"InvTemp3\"]]`` devuelve un *data "
+"frame* de una columna (una tabla 2-D de :math:`n \\times 1`). ``OLS.fit`` también acepta una serie"
+" 1-D cuando hay un solo predictor y la convierte ella misma en una columna, pero la forma 2-D es "
+"la que scikit-learn requiere para la matriz de predictores :math:`\\mathbf{X}`, y es la que se usa"
+" para la matriz de predictores en el resto de este capítulo. Pasar el *data frame*, en lugar de su"
+" matriz ``.values``, permite que ``OLS`` conserve los nombres de las columnas y los use en el "
+"resumen que imprime:"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will return to this model in the :ref:`next section <standard-error-section>` to inspect its "
+"residuals, its standard error, and its :math:`R^2` value, and again in the section on "
+":ref:`multiple linear regression <LS_multiple_X_MLR>` to extend it with a second predictor."
+msgstr ""
+"Volveremos a este modelo en la :ref:`próxima sección <standard-error-section>` para examinar sus "
+"residuos, su error estándar y su valor de :math:`R^2`, y de nuevo en la sección sobre "
+":ref:`regresión lineal múltiple <LS_multiple_X_MLR>` para ampliarlo con un segundo predictor."

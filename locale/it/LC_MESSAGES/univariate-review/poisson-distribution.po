@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/poisson-distribution.rst
+msgid "Poisson distribution"
+msgstr "Distribuzione di Poisson"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The :index:`Poisson distribution` is useful to characterize rare events (number of cell divisions "
+"in a small time unit), system failures and breakdowns, or number of flaws on a product "
+"(contaminations per cubic millimetre). These are events that have a very small probability of "
+"occurring within a given time interval or unit area (e.g. pump failure probability per minute = "
+"0.000002), but there are many opportunities for the event to possibly occur (e.g. the pump runs "
+"continuously). A key assumption is that the events must be independent, and occur at a constant "
+"average rate over the interval. If one pump breaks down, then the other pumps must not be "
+"affected; if one flaw is produced per unit area of the product, then other flaws that appear on "
+"the product must be independent of the first flaw."
+msgstr ""
+"La :index:`distribuzione di Poisson <Poisson distribution>` è utile per caratterizzare eventi rari"
+" (numero di divisioni cellulari in una piccola unità di tempo), guasti e avarie dei sistemi, "
+"oppure il numero di difetti di un prodotto (contaminazioni per millimetro cubo). Sono eventi con "
+"una probabilità molto piccola di verificarsi in un dato intervallo di tempo o in una data unità di"
+" area (per esempio, probabilità di guasto di una pompa al minuto = 0,000002), ma le occasioni in "
+"cui l'evento può verificarsi sono molte (per esempio, la pompa funziona in continuo). Un'ipotesi "
+"fondamentale è che gli eventi siano indipendenti e si verifichino a un tasso medio costante "
+"nell'intervallo. Se una pompa si guasta, le altre pompe non devono risentirne; se si produce un "
+"difetto per unità di area del prodotto, gli altri difetti che compaiono sul prodotto devono essere"
+" indipendenti dal primo."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Let :math:`n` = number of opportunities for the event to occur. If this is a time-based system, "
+"then it would be the number of minutes the pump is running. If it were an area/volume based "
+"system, then it might be the number of square inches or cubic millimetres of the product. Let "
+":math:`p` = probability of the event occurring: e.g. :math:`p = 0.000002` chance per minute of "
+"failure, or :math:`p = 0.002` of a flaw being produced per square inch.  The :index:`rate "
+"parameter <single: rate parameter; Poisson distribution>` at which the event occurs is then given "
+"by :math:`\\eta = np` and is a count of events per unit time or per unit area. A value for "
+":math:`p` can be found using long-term, historical data."
+msgstr ""
+"Sia :math:`n` = numero di occasioni in cui l'evento può verificarsi. In un sistema basato sul "
+"tempo, sarebbe il numero di minuti in cui la pompa è in funzione. In un sistema basato su un'area "
+"o su un volume, potrebbe essere il numero di pollici quadrati o di millimetri cubi del prodotto. "
+"Sia :math:`p` = probabilità che l'evento si verifichi: per esempio, una probabilità di guasto al "
+"minuto di :math:`p = 0.000002`, oppure una probabilità di :math:`p = 0.002` che si produca un "
+"difetto per pollice quadrato. Il :index:`parametro di tasso <single: rate parameter; Poisson "
+"distribution>`, cioè il tasso con cui l'evento si verifica, è quindi dato da :math:`\\eta = np` ed"
+" è un conteggio di eventi per unità di tempo o per unità di area. Un valore di :math:`p` si può "
+"ricavare da dati storici a lungo termine."
+
+#: univariate-review/poisson-distribution.rst
+msgid "There are two important properties:"
+msgstr "Ci sono due proprietà importanti:"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The mean of the distribution, the expected number of events in the interval, is the rate at which "
+"unusual events occur = :math:`\\eta = np`"
+msgstr ""
+"La media della distribuzione, cioè il numero atteso di eventi nell'intervallo, è il tasso con cui "
+"si verificano gli eventi insoliti = :math:`\\eta = np`"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The variance of the distribution is also :math:`\\eta`. This property is particularly interesting "
+"- state in your own words what this implies."
+msgstr ""
+"Anche la varianza della distribuzione è :math:`\\eta`. Questa proprietà è particolarmente "
+"interessante: spiegare con parole proprie che cosa implica."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Formally, the Poisson distribution can be written as :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, for :math:`x = 0, 1, 2, \\ldots`, with a plot as shown for "
+":math:`\\eta = 4`. Please note the lines are only guides, the probability is only defined at the "
+"integer values marked with a circle."
+msgstr ""
+"Formalmente, la distribuzione di Poisson si può scrivere come :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, per :math:`x = 0, 1, 2, \\ldots`, e il grafico mostra il caso "
+":math:`\\eta = 4`. Si noti che le linee sono soltanto una guida: la probabilità è definita solo "
+"nei valori interi indicati con un cerchio."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from "
+"0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is "
+"highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line"
+" joins the dots as a guide."
+msgstr ""
+"Distribuzione di Poisson con eta = 4: la probabilità p(x) in funzione del numero di eventi, x, da "
+"0 a 15, disegnata come un punto in cima a una linea verticale in ogni numero intero. La "
+"probabilità è massima, appena sotto 0,20, in x = 3 e in x = 4, ed è vicina a zero da x = 11 in "
+"poi. Una linea chiara unisce i punti come guida."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an "
+"integer) of this rare event in the same interval of time or unit area as :math:`\\eta` was "
+"measured."
+msgstr ""
+":math:`p(x)` esprime la probabilità che ci siano :math:`x` occorrenze (deve essere un numero "
+"intero) di questo evento raro nello stesso intervallo di tempo o nella stessa unità di area in cui"
+" è stato misurato :math:`\\eta`."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"*Example*: Equipment in a chemical plant can and will fail. Since it is a rare event, let's use "
+"the Poisson distribution to model the failure rates. Historical records on a plant show that a "
+"particular supplier's pumps are, on average, prone to failure in a month with probability :math:`p"
+" = 0.01` (1 in 100 chance of failure each month). There are 50 such pumps in use throughout the "
+"plant. *What is the probability that* either 0, 1, 3, 6, 10, or 15 *pumps will fail this year?* "
+"(Create a table)"
+msgstr ""
+"*Esempio*: le apparecchiature di un impianto chimico possono guastarsi, e prima o poi si guastano."
+" Poiché si tratta di un evento raro, usiamo la distribuzione di Poisson per modellare i tassi di "
+"guasto. I dati storici di un impianto mostrano che le pompe di un certo fornitore hanno in media "
+"una probabilità di guastarsi in un mese pari a :math:`p = 0.01` (probabilità di guasto di 1 su 100"
+" ogni mese). Nell'intero impianto sono in uso 50 di queste pompe. *Qual è la probabilità che* 0, "
+"1, 3, 6, 10 oppure 15 *pompe si guastino quest'anno?* (Creare una tabella)"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.25% chance"
+msgstr "probabilità dello 0,25%"
+
+#: univariate-review/poisson-distribution.rst
+msgid "1.5%"
+msgstr "1,5%"
+
+#: univariate-review/poisson-distribution.rst
+msgid "8.9%"
+msgstr "8,9%"
+
+#: univariate-review/poisson-distribution.rst
+msgid "4.1%"
+msgstr "4,1%"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.089%"
+msgstr "0,089%"

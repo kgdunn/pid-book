@@ -1,0 +1,502 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares models with a single x-variable"
+msgstr "只有一个 x 变量的最小二乘模型"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The general linear least squares model is a very useful tool (in the right circumstances), and it "
+"is the workhorse for a number of algorithms in data analysis."
+msgstr "一般的线性最小二乘模型是一种非常有用的工具（在适当的情况下），也是数据分析中许多算法的基础。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This part covers the relationship between two variables only: :math:`x` and :math:`y`. In a "
+":ref:`later part on general least squares <LS_multiple_X_MLR>` we will consider more than two "
+"variables and use matrix notation. But we start off slowly here, looking first at the details for "
+"relating two variables."
+msgstr ""
+"这一部分只讨论两个变量 :math:`x` 和 :math:`y` 之间的关系。在\\ :ref:`后面关于一般最小二乘的部分 <LS_multiple_X_MLR>`\\ "
+"，我们将考虑多于两个的变量，并使用矩阵记号。这里先从简单的开始，仔细考察如何把两个变量联系起来。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "We will follow these steps:"
+msgstr "我们将按以下步骤进行："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Model definition (this subsection)"
+msgstr "模型的定义（本小节）"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Building the model"
+msgstr "建立模型"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Interpretation of the model parameters and model outputs (coefficients, :math:`R^2`, and standard "
+"error :math:`S_E`)"
+msgstr "解释模型参数和模型输出（系数、\\ :math:`R^2` 和标准误 :math:`S_E`\\ ）"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Consider the effect of unusual and influential data"
+msgstr "考虑不寻常的数据和影响大的数据的作用"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Assessment of model residuals"
+msgstr "评估模型残差"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The least squares model postulates that there is a linear relationship between measurements in "
+"vector :math:`x` and vector :math:`y` of the form:"
+msgstr "最小二乘模型假定，向量 :math:`x` 中的测量值与向量 :math:`y` 中的测量值之间存在如下形式的线性关系："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
+"(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
+"term is a random error, different for every observation; its variance is a third unknown "
+"parameter. The :math:`\\epsilon` term represents any unmodelled components of the linear model, "
+"measurement error, and is simply called *the error* term. Notice that the error is not due to "
+":math:`x`, but is the error in fitting :math:`y`; we will return to this point in the section on "
+":ref:`least squares assumptions <LS-assumptions>`. Also, if there is no relationship between "
+":math:`x` and :math:`y` then :math:`\\beta_1 = 0`."
+msgstr ""
+":math:`\\beta_0` 和 :math:`\\beta_1` 这两项是\\ **总体**\\ 参数，它们是未知的（见\\ :ref:`单变量统计一节 <univariate-"
+"population>`\\ ）。\\ :math:`\\epsilon` 项是随机误差，每个观测都不同；它的方差是第三个未知参数。\\ :math:`\\epsilon` "
+"项代表线性模型中没有建模的部分以及测量误差，简称为\\ **误差**\\ 项。请注意，误差并不是由 :math:`x` 引起的，而是拟合 :math:`y` 时的误差；在\\ "
+":ref:`最小二乘假设 <LS-assumptions>`\\ 一节中，我们会再回到这一点。此外，如果 :math:`x` 与 :math:`y` 之间没有关系，则 "
+":math:`\\beta_1 = 0`\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We develop **the least squares method** to estimate these parameters; these estimates are defined "
+"as :math:`b_0 = \\hat{\\beta_0}`, :math:`b_1 = \\hat{\\beta_1}` and :math:`e = \\hat{\\epsilon}`. "
+"Using this new nomenclature we can write, for a given observation :math:`i`:"
+msgstr ""
+"我们推导\\ **最小二乘法**\\ 来估计这些参数；这些估计值定义为 :math:`b_0 = \\hat{\\beta_0}`\\ 、\\ :math:`b_1 = "
+"\\hat{\\beta_1}` 和 :math:`e = \\hat{\\epsilon}`\\ 。使用这些新记号，对于给定的观测 :math:`i`\\ ，可以写出："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A least squares line with an observed value, its fitted value and the residual labelled"
+msgstr "一条最小二乘直线，标出了一个观测值、它的拟合值和残差"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Presuming we have calculated estimates |b0| and |b1| we can use the model with a new "
+"x-observation, :math:`x_i`, and predict its corresponding :math:`\\hat{y}_i`. The error value, "
+":math:`e_i`, is generally non-zero, indicating our prediction estimate of :math:`\\hat{y}_i` is "
+"not exact. All this new nomenclature is illustrated in the figure."
+msgstr ""
+"假设已经计算出估计值 |b0| 和 |b1|\\ ，就可以把模型用于新的 x 观测值 :math:`x_i`\\ ，并预测与之对应的 :math:`\\hat{y}_i`\\ 。误差值 "
+":math:`e_i` 一般不为零，这表示预测值 :math:`\\hat{y}_i` 并不完全准确。图中说明了所有这些新记号。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Minimizing errors as an objective"
+msgstr "以误差最小为目标"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Our immediate aim however is to calculate the |b0| and |b1| estimates from the :math:`n` pairs of "
+"data collected: :math:`(x_i, y_i)`."
+msgstr "不过，我们眼前的目的是根据收集到的 :math:`n` 对数据 :math:`(x_i, y_i)`\\ ，计算估计值 |b0| 和 |b1|\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Here are some valid approaches, usually called objective functions for making the :math:`e_i\\,` "
+"values small. One could use:"
+msgstr "要使 :math:`e_i\\,` 的值较小，有以下几种可行的方法，它们通常称为目标函数。可以使用："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ":math:`\\sum_{i=1}^{n}{(e_i)^2}`, which leads to the least squares model"
+msgstr ":math:`\\sum_{i=1}^{n}{(e_i)^2}`\\ ，由此得到最小二乘模型"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "sum of perpendicular distances to the line :math:`y = b_0 + b_1 x`"
+msgstr "各点到直线 :math:`y = b_0 + b_1 x` 的垂直距离（即与直线成直角的距离）之和"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+":math:`\\sum_{i=1}^{n}{|e_i|}`, known as the least absolute deviations model, or the :math:`l`-1 "
+"norm problem"
+msgstr ":math:`\\sum_{i=1}^{n}{|e_i|}`\\ ，称为最小绝对偏差模型，或 :math:`l`-1 范数问题"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"*least median of squared error* model, which is a robust form of least squares that is far less "
+"sensitive to outliers."
+msgstr "**最小中位数平方误差**\\ 模型，它是最小二乘的一种稳健形式，对异常值的敏感程度低得多。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The traditional least squares model, the first objective function listed, has the lowest variance "
+"for |b0| and |b1| among all estimators that are linear in the :math:`y`-values and unbiased, "
+"provided the errors have a mean of zero, the same variance at every :math:`x`, and are "
+"uncorrelated with each other (this result is known as the Gauss-Markov theorem; of the "
+":ref:`assumptions listed later <LS-assumptions>`, it does not need the errors to be normally "
+"distributed). The low variance of these parameter estimates is very desirable, for both model "
+"interpretation and using the model. The other objective functions are good alternatives and may be"
+" useful in many situations, particularly the last alternative."
+msgstr ""
+"传统的最小二乘模型，即上面列出的第一个目标函数，在所有对 :math:`y` 值为线性且无偏的估计量中，给出的 |b0| 和 |b1| 的方差最小，条件是误差的平均值为零，在每个 "
+":math:`x` 处的方差都相同，并且彼此不相关（这一结果称为 Gauss-Markov 定理；在\\ :ref:`后面列出的假设 <LS-assumptions>`\\ "
+"中，它不需要误差服从正态分布这一条）。无论是解释模型还是使用模型，这些参数估计值的方差小都是非常理想的性质。其他目标函数也是很好的替代方案，在许多情况下可能有用，特别是最后一种。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Other reasons for so much focus on the least squares alternative is because it is computationally "
+"tractable by hand and very fast on computers, and it is easy to prove various mathematical "
+"properties. The other forms take much longer to calculate, almost always have to be done on a "
+"computer, may have multiple solutions, the solutions can change dramatically given small "
+"deviations in the data (unstable, high variance solutions), and the mathematical proofs are "
+"difficult. Also the interpretation of the least squares objective function is suitable in many "
+"situations: it penalizes deviations quadratically; i.e. large deviations much more than the "
+"smaller deviations."
+msgstr ""
+"最小二乘这一方案如此受重视，还有其他原因：它可以用手工计算，在计算机上计算也非常快，而且很容易证明它的各种数学性质。其他形式的计算时间要长得多，几乎总是必须用计算机来完成，可能有多个解，数据的微小偏离可能使解发生很大的变化（不稳定、方差大的解），而且数学证明也很困难。此外，最小二乘目标函数的含义适合许多情况：它对偏离的惩罚是二次的，也就是说，对大偏离的惩罚远远大于对小偏离的惩罚。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can read more about least squares alternatives in the book by Birkes and Dodge: \"Alternative "
+"Methods of Regression\" (Wiley, 1993)."
+msgstr "关于最小二乘的替代方法，可以阅读 Birkes 和 Dodge 的书：\"Alternative Methods of Regression\" (Wiley, 1993)。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Solving the least squares problem and interpreting the model"
+msgstr "求解最小二乘问题并解释模型"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Having settled on the least squares objective function, let's construct the problem as an "
+"optimization problem and understand its characteristics."
+msgstr "选定最小二乘目标函数之后，下面把这个问题表示为优化问题，并了解它的特点。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The least squares problem can be posed as an :index:`unconstrained optimization` problem:"
+msgstr "最小二乘问题可以表示为一个\\ :index:`无约束优化 <unconstrained optimization>`\\ 问题："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Returning to our example of the gas cylinder. In this case we know that :math:`\\beta_0 = 0` from "
+"theoretical principles. So we can solve the above problem by trial and error for |b1|. We expect "
+":math:`b_1 \\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 "
+"\\text{~J/(mol.K)})}{20 \\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`, where :math:`n` in "
+"this one expression is the amount of gas, 14.1 mol, and not the number of data pairs. So construct"
+" equally spaced points of :math:`5.3 \\leq b_1 \\leq 6.4`, set :math:`b_0 = 0`. Then calculate the"
+" objective function using the :math:`(x_i, y_i)` data points recorded earlier using "
+":eq:`define-2-LS-optimization`."
+msgstr ""
+"回到气瓶的例子。在这种情况下，根据理论原理可知 :math:`\\beta_0 = 0`\\ 。因此，可以通过反复试验求出 |b1|\\ ，从而求解上述问题。我们预期 :math:`b_1 "
+"\\approx \\beta_1 = \\dfrac{nR}{V} = \\dfrac{(14.1 \\text{~mol})(8.314 \\text{~J/(mol.K)})}{20 "
+"\\times 10^{-3} \\text{m}^3} = 5.861 \\text{~kPa/K}`\\ ，其中仅在这一个表达式中，\\ :math:`n` 表示气体的量，即 14.1 "
+"mol，而不是数据对的个数。于是，在 :math:`5.3 \\leq b_1 \\leq 6.4` 内构造等间隔的点，并设 :math:`b_0 = 0`\\ 。然后用前面记录的数据点 "
+":math:`(x_i, y_i)`\\ ，按 :eq:`define-2-LS-optimization` 计算目标函数。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Least squares objective function values from a grid search over the slope coefficient"
+msgstr "对斜率系数进行网格搜索得到的最小二乘目标函数值"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We find our best estimate for :math:`b_1` at 5.84, the minimum of our grid search, which is close "
+"to the theoretically expected value of 5.86 kPa/K."
+msgstr "我们得到 :math:`b_1` 的最佳估计值为 5.84，即网格搜索的最小值所在之处，它接近理论上预期的值 5.86 kPa/K。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For the case where we have both |b0| and |b1|  varying we can construct a grid and tabulate the "
+"objective function values at all points on the grid. The least squares objective function is "
+"shaped like a bowl for these cases, and a unique minimum will be found as long as there is "
+"variation in the :math:`x`-data, because the objective function is :index:`convex <pair: convex "
+"optimization; least squares>`."
+msgstr ""
+"对于 |b0| 和 |b1| 都变化的情况，可以构造一个网格，并列出网格上所有点的目标函数值。在这些情况下，最小二乘目标函数的形状像一个碗；只要 :math:`x` "
+"数据有变异，就能找到唯一的最小值，因为该目标函数是\\ :index:`凸函数 <pair: convex optimization; least squares>`\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A three-dimensional plot of a surface in the shape of a bowl, drawn as coloured contour lines. The"
+" two horizontal axes are labelled b0 and b1, and the height of the surface is the value of the "
+"objective function. The surface has one lowest point and rises in every direction away from it."
+msgstr "一个碗形曲面的三维图，用彩色等高线绘制。两条水平轴标为 b0 和 b1，曲面的高度是目标函数的值。曲面有一个最低点，从该点向任何方向都是上升的。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The above figure shows the general nature of the :index:`least-squares objective function <pair: "
+"objective function; least squares>` where the two horizontal axes are for |b0| and |b1|, while the"
+" vertical axis represents the least squares objective function :math:`f(b_0, b_1)`."
+msgstr ""
+"上图显示了\\ :index:`最小二乘目标函数 <pair: objective function; least squares>`\\ 的一般形态，其中两条水平轴表示 |b0| 和 "
+"|b1|\\ ，竖直轴表示最小二乘目标函数 :math:`f(b_0, b_1)`\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The illustration highlights the quadratic nature of the objective function. To find the minimum "
+"analytically we start with equation :eq:`define-2-LS-optimization` and take partial derivatives "
+"with respect to :math:`b_0` and :math:`b_1`, and set those equations to zero. This is a required "
+"condition at any optimal point (see a reference on optimization theory), and leads to 2 equations "
+"in 2 unknowns."
+msgstr ""
+"这幅图突出显示了目标函数的二次性质。要用解析方法求最小值，我们从公式 :eq:`define-2-LS-optimization` 出发，对 :math:`b_0` 和 :math:`b_1` "
+"求偏导数，并令得到的式子等于零。这是任何最优点都必须满足的条件（见最优化理论方面的参考文献），由此得到含 2 个未知数的 2 个方程。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now divide the first line through by :math:`n` (the number of data pairs we are using to estimate "
+"the parameters) and solve that equation for |b0|. Then substitute that into the second line to "
+"solve for |b1|. From this we obtain the parameters that provide the least squares optimum for "
+":math:`f(b_0, b_1)`:"
+msgstr ""
+"现在把第一行各项除以 :math:`n`\\ （用来估计参数的数据对的个数），并由该方程解出 |b0|\\ 。然后把它代入第二行，解出 |b1|\\ 。由此得到使 :math:`f(b_0, "
+"b_1)` 达到最小二乘最优的参数："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Top left: 11 points with three lines: the least squares line, a line with half its slope and the "
+"same intercept, which runs below most points, and a line with half its slope and a higher "
+"intercept, which runs through the middle of the points. Top right: contours of the sum of squares "
+"against the intercept and the slope, a long valley from the upper left to the lower right, with "
+"the three lines marked as points. The least squares line is at the lowest point, the second line "
+"is on the side of the valley, and the third is on its floor. Bottom: the same contours for the sum"
+" of the fourth powers of the errors, the sum of the perpendicular distances, the sum of the "
+"absolute errors and the median of the squared errors. The first is a smooth valley, as for the sum"
+" of squares; the next two are valleys whose contours have corners; the last has many separate low "
+"points. The best line of each lies close to the least squares line."
+msgstr ""
+"左上：11 "
+"个点和三条直线，即最小二乘直线；一条斜率为其一半而截距相同的直线，它位于大多数点的下方；以及一条斜率为其一半而截距较高的直线，它从各点的中间穿过。右上：平方和对截距和斜率的等高线，是一条从左上到右下的狭长山谷，三条直线标为三个点。最小二乘直线位于最低点，第二条直线在山谷的一侧，第三条在谷底。下方：误差的四次方之和、垂直距离之和、绝对误差之和，以及平方误差的中位数的同类等高线。第一个是平滑的山谷，与平方和的情形相同；接下来的两个也是山谷，但等高线带有尖角；最后一个有许多分开的低点。每种目标函数的最佳直线都靠近最小二乘直线。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Every line is one point on the bowl, which is seen from above: darker is lower. The bowl is a long"
+" valley. Halving the slope alone goes up its side; halving the slope and raising the intercept "
+"stays near its floor, and fits almost as well as the least squares line. The other :ref:`objective"
+" functions <LS_objective_functions>` have a bowl of another shape, and another best line. That of "
+"the median has many separate low points, so a small change in the data can move its best line far."
+msgstr ""
+"每条直线都是碗上的一个点；这里是从上方俯视这个碗，颜色越深表示越低。这个碗是一条狭长的山谷。只把斜率减半，就会沿山谷的一侧上升；把斜率减半并提高截距，则仍然靠近谷底，拟合效果几乎与最小二乘直线一样好。其他\\"
+" :ref:`目标函数 <LS_objective_functions>`\\ "
+"的碗具有不同的形状，最佳直线也不同。中位数的目标函数有许多分开的低点，因此数据的微小变化就可能使它的最佳直线移动很远。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Verify for yourself that**:"
+msgstr "**请自行验证**\\ ："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-partials` shows :math:`\\sum_i{e_i} = 0`, also "
+"implying the average error is zero."
+msgstr "公式 :eq:`define-2-LS-b0-b1-partials` 的第一部分表明 :math:`\\sum_i{e_i} = 0`\\ ，这也意味着平均误差为零。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The first part of equation :eq:`define-2-LS-b0-b1-result` shows that the straight line equation "
+"passes through the mean of the data :math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` "
+"without error."
+msgstr ""
+"公式 :eq:`define-2-LS-b0-b1-result` 的第一部分表明，直线方程无误差地通过数据的平均值 :math:`(\\overline{\\mathrm{x}}, "
+"\\overline{\\mathrm{y}})`\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"From second part of equation :eq:`define-2-LS-b0-b1-partials` prove to yourself that "
+":math:`\\sum_i{(x_i e_i)} = 0`, just another way of saying the dot product of the :math:`x`-data "
+"and the error, :math:`x^Te`, is zero."
+msgstr ""
+"根据公式 :eq:`define-2-LS-b0-b1-partials` 的第二部分，自己证明 :math:`\\sum_i{(x_i e_i)} = 0`\\ ；这只是另一种说法，即 "
+":math:`x` 数据与误差的点积 :math:`x^Te` 为零。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Also prove and *interpret* that :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`, the dot product of the "
+"predictions and the errors is zero."
+msgstr "同时证明并\\ **解释** :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`\\ ，即预测值与误差的点积为零。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Notice that the parameter estimate for |b0| depends on the value of |b1|: we say the estimates are"
+" correlated - you cannot estimate them independently. This holds whenever the mean of the "
+":math:`x`-data is not zero: :math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`, so centering the :math:`x`-data "
+"removes the correlation."
+msgstr ""
+"请注意，\\ |b0| 的参数估计值取决于 |b1| 的值：我们说这两个估计值是相关的，不能相互独立地估计它们。只要 :math:`x` 数据的平均值不为零，情况就是如此：\\ "
+":math:`\\text{Cov}\\left\\{b_0, b_1\\right\\} = "
+"-\\overline{\\mathrm{x}}\\,\\mathcal{V}\\left\\{b_1\\right\\}`\\ ，因此，对 :math:`x` 数据进行中心化可以消除这种相关。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"You can also compute the second derivative of the objective function to confirm that the optimum "
+"is indeed a minimum."
+msgstr "还可以计算目标函数的二阶导数，以确认这个最优点确实是最小值。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "**Remarks**:"
+msgstr "**说明**\\ ："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What units does parameter estimate :math:`b_1` have?"
+msgstr "参数估计值 :math:`b_1` 的单位是什么？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "The units of :math:`y` divided by the units of :math:`x`."
+msgstr ":math:`y` 的单位除以 :math:`x` 的单位。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Recall the :ref:`temperature and pressure example <LS_covariance>`: let  :math:`\\hat{p}_i = b_0 +"
+" b_1 T_i`:"
+msgstr "请回想\\ :ref:`温度和压力的例子 <LS_covariance>`\\ ：设 :math:`\\hat{p}_i = b_0 + b_1 T_i`\\ ："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_1`?"
+msgstr "如何解释系数 :math:`b_1`\\ ？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"A one Kelvin increase in temperature is associated, on average, with an increase of :math:`b_1` "
+"kPa in pressure."
+msgstr "温度每升高一开尔文，压力平均相应升高 :math:`b_1` kPa。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What is the interpretation of coefficient :math:`b_0`?"
+msgstr "如何解释系数 :math:`b_0`\\ ？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"It is the expected pressure when temperature is zero. Note: often the data used to build the model"
+" are not close to zero, so this interpretation may have no meaning."
+msgstr "它是温度为零时的预期压力。注意：用来建立模型的数据往往并不接近零，因此这种解释可能没有意义。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(x_i e_i)} = x^T e = 0` (i.e. the dot product is zero):"
+msgstr ":math:`\\sum_i{(x_i e_i)} = x^T e = 0`\\ （即点积为零）意味着什么？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The residuals are uncorrelated with the input variables, :math:`x`: no linear relationship with "
+":math:`x` is left in the residuals. Curvature or a changing spread can remain, which is why the "
+"residuals are plotted against :math:`x` when the model is :ref:`investigated <LS-model-"
+"linearity>`."
+msgstr ""
+"残差与输入变量 :math:`x` 不相关：残差中不再有与 :math:`x` 的线性关系。但可能仍然存在弯曲或变化的离散程度，因此在\\ :ref:`考察模型 <LS-model-"
+"linearity>`\\ 时，要绘制残差对 :math:`x` 的图。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "What does it mean that :math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0`"
+msgstr ":math:`\\sum_i{(\\hat{y}_i e_i)} =  \\hat{y}^T e = 0` 意味着什么？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"The :index:`fitted values <pair: fitted value; least squares>` are uncorrelated with the "
+"residuals."
+msgstr ":index:`拟合值 <pair: fitted value; least squares>`\\ 与残差不相关。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "How could the denominator term for :math:`b_1` equal zero?  And what would that mean?"
+msgstr ":math:`b_1` 的分母项怎样才会等于零？这又意味着什么？"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"This shows that as long as there is variation in the :math:`x`-data that we will obtain a "
+"solution. With no variation in the :math:`x`-data there is no unique solution: every line through "
+":math:`(\\overline{\\mathrm{x}}, \\overline{\\mathrm{y}})` fits equally well."
+msgstr ""
+"这说明，只要 :math:`x` 数据有变异，就能得到一个解。如果 :math:`x` 数据没有变异，就没有唯一解：通过 :math:`(\\overline{\\mathrm{x}}, "
+"\\overline{\\mathrm{y}})` 的每一条直线都拟合得同样好。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Example"
+msgstr "例子"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will refer back to the following example several times. The data are the first of the four data"
+" sets in F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`_\", *The American Statistician*, **27** (1), "
+"17-21, 1973. Calculate the least squares estimates for the model :math:`y = b_0 + b_1 x` from the "
+"given data. Also calculate the predicted value of :math:`\\hat{y}_i` when :math:`x_i = 5.5`"
+msgstr ""
+"后面会多次用到下面这个例子。数据是 F. J. Anscombe, \"`Graphs in Statistical Analysis "
+"<https://doi.org/10.1080/00031305.1973.10478966>`__\", *The American Statistician*, **27** (1), "
+"17-21, 1973 中四个数据集的第一个。根据给出的数据，计算模型 :math:`y = b_0 + b_1 x` 的最小二乘估计值。并计算 :math:`x_i = 5.5` 时的预测值 "
+":math:`\\hat{y}_i`\\ 。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "Scatter plot of the 11-point example data"
+msgstr "11 个点的示例数据的散点图"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "To calculate the least squares model:"
+msgstr "计算最小二乘模型："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "When :math:`x_i = 5.5`, then :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+msgstr "当 :math:`x_i = 5.5` 时，\\ :math:`\\hat{y}_i = 3.0 + 0.5 \\times 5.5 = 5.75`"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid "A larger example: predicting vapour pressure"
+msgstr "一个更大的例子：预测蒸气压"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"For larger data sets, the ``OLS`` class from the `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ package (the Python library accompanying this book) "
+"provides a convenient API that fits naturally with Pandas data frames. It follows the scikit-learn"
+" estimator convention: the ``fit``, ``predict`` and ``score`` methods and the ``intercept_`` "
+"attribute work the same way in scikit-learn's own ``LinearRegression`` class. Two details are "
+"specific to ``OLS``: the fitted coefficients are stored in ``coefficients_`` (scikit-learn uses "
+"``coef_``), and printing the fitted model gives a summary of the fit, which ``LinearRegression`` "
+"does not provide. We will use it again on the `distillation tower "
+"<https://openmv.net/info/distillation-tower>`_ data set introduced in the :ref:`prior section "
+"<LS_correlation_matrix_in_python>`."
+msgstr ""
+"对于较大的数据集，\\ `process_improve <https://github.com/kgdunn/process-improve>`__ 软件包（本书配套的 Python 库）中的 "
+"``OLS`` 类提供了方便的 API，可以与 Pandas 数据框自然地配合使用。它遵循 scikit-learn 的估计器约定：\\ ``fit``\\ 、\\ ``predict`` 和 "
+"``score`` 方法以及 ``intercept_`` 属性，与 scikit-learn 自己的 ``LinearRegression`` 类中的用法相同。\\ ``OLS`` "
+"有两处特别的地方：拟合的系数保存在 ``coefficients_`` 中（scikit-learn 使用 ``coef_``\\ ）；打印拟合后的模型会给出拟合结果的汇总，而 "
+"``LinearRegression`` 不提供这一功能。我们将再次把它用于\\ :ref:`上一节 <LS_correlation_matrix_in_python>`\\ 介绍过的\\ "
+"`精馏塔 <https://openmv.net/info/distillation-tower>`__\\ 数据集。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Good statistical practice is to split the data: build the model on one part, then test it on "
+"unseen data. Otherwise we get an inflated sense of how well the model performs. The ``.iloc`` "
+"accessor in Pandas selects rows by position, so we use it to split the 253 observations into a "
+"\"build\" partition (the first 150 rows) and a \"test\" partition (the remaining rows):"
+msgstr ""
+"良好的统计做法是对数据进行划分：用一部分建立模型，然后用模型没有见过的数据进行测试。否则，就会高估模型的表现。Pandas 中的 ``.iloc`` 访问器按位置选取行，因此我们用它把 253 "
+"个观测划分为“build”（建模）部分（前 150 行）和“test”（测试）部分（其余各行）："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Now fit a single-variable least squares model that uses ``InvTemp3`` (1000 divided by the "
+"temperature ``Temp9``, which is in degrees Fahrenheit) to predict ``VapourPressure``. The double-"
+"bracket idiom ``build[[\"InvTemp3\"]]`` returns a one-column data frame (a 2-D :math:`n \\times 1`"
+" table). ``OLS.fit`` also accepts a 1-D series for a single predictor and reshapes it to one "
+"column itself, but the 2-D form is the one scikit-learn requires for the predictor matrix "
+":math:`\\mathbf{X}`, and it is the form used for the predictor matrix in the rest of this chapter."
+" Passing the data frame, rather than its ``.values`` array, lets ``OLS`` keep the column names and"
+" use them in its printed summary:"
+msgstr ""
+"现在拟合一个单变量最小二乘模型，用 ``InvTemp3``\\ （1000 除以温度 ``Temp9``\\ ，该温度以华氏度为单位）来预测 ``VapourPressure``\\ "
+"。双方括号的写法 ``build[[\"InvTemp3\"]]`` 返回只有一列的数据框（即 2 维的 :math:`n \\times 1` 表格）。对于单个预测变量，\\ "
+"``OLS.fit`` 也接受 1 维的序列，并会自行把它转换为一列；但对于预测变量矩阵 :math:`\\mathbf{X}`\\ ，scikit-learn 要求使用 2 "
+"维形式，本章其余部分的预测变量矩阵也都使用这种形式。传入数据框而不是它的 ``.values`` 数组，可以让 ``OLS`` 保留列名，并在打印的汇总结果中使用它们："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"We will return to this model in the :ref:`next section <standard-error-section>` to inspect its "
+"residuals, its standard error, and its :math:`R^2` value, and again in the section on "
+":ref:`multiple linear regression <LS_multiple_X_MLR>` to extend it with a second predictor."
+msgstr ""
+"在\\ :ref:`下一节 <standard-error-section>`\\ 中，我们将回到这个模型，考察它的残差、标准误和 :math:`R^2` 值；在\\ :ref:`多元线性回归 "
+"<LS_multiple_X_MLR>`\\ 一节中还会再次用到它，为它增加第二个预测变量。"

@@ -1,0 +1,24 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/index.rst
+msgid "Applications of Process Improvement using Data"
+msgstr "Aplicaciones de la mejora de procesos con datos"
+
+#: product-development-product-improvement/index.rst
+msgid ""
+"Since this book went online in 2010, readers have asked for case studies and examples that show "
+"how the tools are applied. The focus of this chapter is not just the direct implementation of the "
+"equations and tools, but a discussion about the thought process, the details and issues that came "
+"up during the cases."
+msgstr ""
+"Desde que este libro se publicó en línea en 2010, los lectores han pedido casos de estudio y "
+"ejemplos que muestren cómo se aplican las herramientas. Este capítulo no se centra solo en la "
+"aplicación directa de las ecuaciones y las herramientas, sino también en el razonamiento, los "
+"detalles y las dificultades que surgieron en cada caso."

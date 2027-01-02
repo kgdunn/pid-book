@@ -1,0 +1,1412 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate process monitoring case studies"
+msgstr "多変量プロセス監視の事例研究"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Chapter 3 introduced the toolkit of univariate process monitoring -- the :ref:`Shewhart chart "
+"<monitoring_shewhart_chart>`, :ref:`CUSUM <monitoring_CUSUM_charts>` and :ref:`EWMA "
+"<monitoring_EWMA>` -- and applied them one variable at a time. That works when the process problem"
+" appears as a change in a single tag, but real industrial faults usually distort several variables"
+" at once, in directions that respect the correlation structure of the process. A chart that "
+"watches each tag on its own does not see the joint shift; it can either miss the fault entirely "
+"or, more often, raise the alarm only after the disturbance has grown large enough to be visible in"
+" one variable. The first part of this section sets out *what* a latent variable model lets us "
+"monitor and *how* the monitoring charts are built; the rest is a worked example on the same "
+"mineral flotation cell mentioned in :ref:`an earlier chapter <SECTION-process-monitoring>`, where "
+"we build a Shewhart chart on a single variable, then a multivariate-statistical-process-control "
+"(MSPC) chart on all five variables, and compare what each one detects. The :ref:`closing section "
+"<APPS_multivariate_monitoring_literature>` then places the example among published case studies on"
+" larger processes."
+msgstr ""
+"第 3 章では、単変量のプロセス監視の道具である\\ :ref:`シューハート管理図 <monitoring_shewhart_chart>`\\ 、\\ :ref:`CUSUM "
+"<monitoring_CUSUM_charts>`\\ 、\\ :ref:`EWMA <monitoring_EWMA>` "
+"を紹介し、一度に一つの変数に適用しました。この方法は、プロセスの問題が一つのプロセス変数（\\ *tag*\\ "
+"）の変化として現れるときにはうまくいきます。しかし、実際の工業プロセスの異常は、たいてい複数の変数を同時にずらし、その方向はプロセスの相関構造に従います。それぞれの変数を単独で見張る管理図には、このような同時のずれが見えません。異常をまったく見逃すこともあれば、より多くの場合、外乱が大きくなって一つの変数にはっきり現れてから、ようやく警報を出します。この節の最初の部分では、潜在変数モデルを使うと\\"
+" **何を**\\ 監視できるのか、そして管理図を\\ **どのように**\\ 作るのかを説明します。残りの部分は、\\ :ref:`前の章 <SECTION-process-"
+"monitoring>`\\ で触れたものと同じ、鉱物の浮選セルを使った詳しい例です。まず一つの変数についてシューハート管理図を作り、次に五つの変数すべてを使った多変量統計的プロセス管理（\\ "
+"*multivariate statistical process control*\\ 、MSPC）の管理図を作って、それぞれが何を検出するかを比べます。\\ :ref:`最後の部分 "
+"<APPS_multivariate_monitoring_literature>`\\ では、この例を、より大きなプロセスについて発表されている事例研究の中に位置づけます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring with latent variable methods"
+msgstr "潜在変数の手法による監視"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Any variable can be monitored using control charts, as we saw in the earlier section on "
+":ref:`process monitoring <SECTION-process-monitoring>`. The main purpose of these charts is to "
+"rapidly distinguish between two types of operation: in-control and out-of-control. We also aim to "
+"have a minimum number of false alarms (type I error: we raise an alarm when one isn't necessary) "
+"and the lowest number of false negatives possible (type II error, when an alarm should be raised, "
+"but we don't pick up the problem with the chart). We used Shewhart charts, CUSUM and EWMA charts "
+"to achieve these goals."
+msgstr ""
+":ref:`プロセス監視 <SECTION-process-monitoring>`\\ "
+"についての前の部分で見たように、どのような変数も管理図を使って監視できます。管理図の主な目的は、管理状態と管理外れの状態という二種類の運転を、すばやく区別することです。また、誤報（タイプ I "
+"の誤り：必要がないのに警報を出すこと）をできるだけ少なくし、見逃し（タイプ II "
+"の誤り：警報を出すべきなのに、管理図で問題を検出できないこと）もできるだけ少なくすることを目指します。この目標を達成するために、シューハート管理図、CUSUM 管理図、EWMA "
+"管理図を使いました。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Consider the case of two variables, called :math:`x_1` and :math:`x_2`, each with its own control "
+"chart in the figure. These could be time-oriented data, or just measurements from various "
+"sequential batches of material. The main point is that each variable's :math:`3\\sigma` Shewhart "
+"control limits flag only one of the 50 observations: sample 30, on the :math:`x_1` chart, which is"
+" discussed below. It may not be apparent, but these two variables are negatively correlated with "
+"each other: as :math:`x_1` increases, the :math:`x_2` value decreases."
+msgstr ""
+":math:`x_1` と :math:`x_2` "
+"という二つの変数があり、図のように、それぞれに管理図がある場合を考えます。これらは時間の順に並んだデータでも、順に届く原料の各バッチについての測定値でもかまいません。重要なのは、それぞれの変数の "
+":math:`3\\sigma` のシューハート管理限界が、50 個の観測のうち一つだけを検出していることです。それは :math:`x_1` の管理図のサンプル 30 "
+"で、これについては下で説明します。すぐには分からないかもしれませんが、この二つの変数は互いに負の相関をもちます。\\ :math:`x_1` が増えると、\\ :math:`x_2` "
+"の値は減ります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joint scatter plot of two negatively correlated variables with their T-squared ellipse, beside "
+"each variable's own control chart, marking one sample that only the ellipse flags and one that "
+"only a control chart flags"
+msgstr "負の相関をもつ二つの変数の散布図と T² の楕円、およびその横に並べたそれぞれの変数の管理図。楕円だけが検出するサンプル一つと、管理図だけが検出するサンプル一つに印を付けてある"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rearranging the axes at 90 degrees to each other, and plotting the joint scatter plot of the two "
+"variables in the upper left corner reveals the negative correlation, if you didn't notice it "
+"initially. The ellipse is the 99.9% Hotelling's :math:`T^2` limit for the two variables jointly, a"
+" different level from the 99.73% of each pair of :math:`3\\sigma` limits. It is clear that sample "
+"11, marked and labelled in all three panels, is very different from the other samples. It is not "
+"an outlier from the perspective of :math:`x_1`, nor of :math:`x_2`, but jointly it is an outlier. "
+"This particular batch of materials would result in very different process operation and final "
+"product quality to the other samples. Yet a producer using separate control charts for :math:`x_1`"
+" and :math:`x_2` would not pick up this problem."
+msgstr ""
+"二つの軸を互いに 90 度になるように並べ直し、左上の隅に二つの変数の散布図を描くと、初めは気づかなかったとしても、負の相関が分かります。楕円は、二つの変数を合わせて見たときの 99.9% "
+"のホテリングの :math:`T^2` の限界で、それぞれの :math:`3\\sigma` の限界の組の 99.73% とは異なる水準です。三つの図のすべてで印とラベルを付けたサンプル 11 "
+"が、ほかのサンプルと大きく異なることは明らかです。\\ :math:`x_1` から見ても :math:`x_2` "
+"から見ても外れ値ではありませんが、二つを合わせて見ると外れ値です。このバッチの原料では、プロセスの運転も最終製品の品質も、ほかのサンプルとは大きく異なるでしょう。しかし、\\ "
+":math:`x_1` と :math:`x_2` に別々の管理図を使っている生産者は、この問題に気づきません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample 30, marked in the same three panels, shows the disagreement running the other way. Its "
+":math:`x_1` value falls outside that variable's own :math:`3\\sigma` limit, so the :math:`x_1` "
+"chart raises an alarm, while its :math:`x_2` value is unremarkable. Jointly, though, it sits "
+"inside the ellipse. A low :math:`x_1` together with a high :math:`x_2` is the direction in which "
+"these two variables move anyway, and the ellipse reaches furthest in that direction, so the pair "
+"of measurements is ordinary even though one of them on its own is not. Reacting to that alarm "
+"means stopping a process that is behaving normally: a type I error, and a cost paid in lost "
+"production rather than in lost quality."
+msgstr ""
+"同じ三つの図で印を付けたサンプル 30 は、逆の向きの食い違いを示しています。\\ :math:`x_1` の値は、その変数自身の :math:`3\\sigma` の限界の外にあるので、\\ "
+":math:`x_1` の管理図は警報を出しますが、\\ :math:`x_2` の値に変わったところはありません。ところが、二つを合わせて見ると、楕円の内側にあります。低い "
+":math:`x_1` と高い :math:`x_2` "
+"の組み合わせは、もともとこの二つの変数が動く方向であり、楕円はその方向に最も遠くまで伸びています。そのため、一方の値は単独で見れば普通ではなくても、二つの測定値の組としては普通です。この警報に反応すれば、正常に動いているプロセスを止めることになります。これはタイプ"
+" I の誤りで、その代償は、品質の損失ではなく、生産の損失です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"So the two views disagree in both directions. A sample can be inside every univariate limit and "
+"still be jointly unusual, as sample 11 is, and a sample can breach a univariate limit and still be"
+" jointly ordinary, as sample 30 is. The limits are different shapes: the univariate charts "
+"together mark out a rectangle, while the joint limit is an ellipse tilted along the correlation. "
+"Neither shape contains the other."
+msgstr ""
+"このように、二つの見方は両方の向きに食い違います。サンプル 11 のように、サンプルがどの単変量の限界の内側にあっても、合わせて見ると通常と異なることがあります。また、サンプル 30 "
+"のように、単変量の限界を超えていても、合わせて見ると普通であることもあります。限界の形が違うのです。単変量の管理図は、合わせると長方形の領域を定めますが、二つの変数を合わせた限界は、相関に沿って傾いた楕円です。どちらの形も、もう一方を含みません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"While using univariate control charts is *necessary* to pick up problems, univariate charts are "
+"not *sufficient* to pick up all quality problems if the variables are correlated. The key point "
+"here is that **quality is a multivariate attribute**. All our measurements on a system must be "
+"jointly within the limits of common operation. Using only univariate control charts will raise the"
+" type II error: an alarm should be raised, but we don't pick up the problem with the charts."
+msgstr ""
+"問題を見つけるために単変量の管理図を使うことは\\ **必要**\\ ですが、変数に相関がある場合、単変量の管理図は、すべての品質の問題を見つけるのに\\ **十分**\\ "
+"ではありません。ここで重要なのは、\\ **品質は多変量の特性である**\\ "
+"ということです。システムについてのすべての測定値が、合わせて見て、通常の運転の限界の内側になければなりません。単変量の管理図だけを使うと、タイプ II "
+"の誤りが増えます。警報を出すべきなのに、管理図で問題を検出できないのです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Let's take a look at how process monitoring can be improved when dealing with *many attributes* "
+"(many variables). We note here that the same charts are used: Shewhart, CUSUM and EWMA charts, the"
+" only difference is that we replace the variables in the charts with variables from a *latent "
+"variable model*. We monitor instead the:"
+msgstr ""
+"**多くの特性**\\ （多くの変数）を扱う場合に、プロセス監視をどのように改善できるかを見ていきましょう。使う管理図は同じで、シューハート管理図、CUSUM 管理図、EWMA "
+"管理図です。唯一の違いは、管理図の変数を、\\ **潜在変数モデル**\\ から得られる変数に置き換えることです。代わりに次のものを監視します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "scores from the model, :math:`t_1, t_2, \\ldots, t_A`"
+msgstr "モデルから得られるスコア :math:`t_1, t_2, \\ldots, t_A`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+msgstr "ホテリングの :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "SPE value"
+msgstr "SPE の値"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The last two values are particularly appealing: they measure the on-the-plane and off-the-plane "
+"variation respectively, compressing :math:`K` measurements into 2 very compact summaries of the "
+"process."
+msgstr "最後の二つの値は特に魅力的です。それぞれ、平面の上での変動と、平面から外れる変動を測り、\\ :math:`K` 個の測定値を、プロセスについての 2 個のとても簡潔な要約にまとめます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "There are a few other good reasons to use latent variables models:"
+msgstr "潜在変数モデルを使うことには、ほかにもいくつか十分な理由があります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The scores are uncorrelated with each other in the data used to build the model, and the residuals"
+" of those rows are orthogonal to the scores, so |T2| and SPE describe two separate kinds of "
+"deviation. Two charts in place of :math:`K` also keep the overall false alarm rate low, because "
+"that rate grows with the number of charts that are watched."
+msgstr ""
+"モデルの構築に使ったデータでは、スコアは互いに無相関で、それらの行の残差はスコアと直交します。したがって、\\ |T2| と SPE は二つの別々の種類のずれを表します。また、\\ "
+":math:`K` 枚の管理図の代わりに二枚の管理図を使うことで、全体の誤報率を低く保てます。誤報率は、見張る管理図の枚数とともに高くなるからです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"There are far fewer scores than original variables on the process, yet the scores capture all the "
+"essential variation in the original data, leading to fewer monitoring charts on the operators' "
+"screens."
+msgstr "スコアの数は、プロセスの元の変数の数よりはるかに少ないのに、元のデータの重要な変動をすべて捉えています。そのため、操作者の画面に表示する管理図が少なくて済みます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We can calculate the scores, |T2| and SPE values even if there are missing data present; "
+"conversely, univariate charts have gaps when sensors go off-line."
+msgstr "欠測データがあっても、スコア、\\ |T2|\\ 、SPE の値を計算できます。これに対して、単変量の管理図では、センサーが停止すると空白ができます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rather than waiting for laboratory final quality checks, we can use the automated measurements "
+"from our process. There are many more of these measurements, so they will be correlated -- we have"
+" to use latent variable tools. The process data are usually measured with better precision (less "
+"noise) than the lab values, and they are measured at a much higher frequency (often once per "
+"second). Furthermore, if a problem is detected in the lab values, then we would have to come back "
+"to these process data anyway to uncover the reason for the problem."
+msgstr ""
+"実験室での最終的な品質検査を待つ代わりに、プロセスから自動的に得られる測定値を使えます。この測定値ははるかに多いので、互いに相関があり、潜在変数の道具を使う必要があります。プロセスデータは、たいてい実験室の値より精密に（少ないノイズで）測定され、測定の頻度もはるかに高くなります（一秒に一回のことも多い）。さらに、実験室の値で問題が見つかった場合も、その原因を明らかにするには、結局このプロセスデータに戻らなければなりません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"But by far, one of the most valuable attributes of the process data is the fact that they are "
+"measured in real-time. The residence time in complex processes can be in the order of hours to "
+"days, going from start to end. Having to wait till much later in time to detect problems, based on"
+" lab measurements can lead to monetary losses as off-spec product must be discarded or reworked. "
+"Conversely, having the large quantity of data available in real-time means we can detect faults as"
+" they occur (making it much easier to decode what went wrong). But we need to use a tool that "
+"handles these highly correlated measurements."
+msgstr ""
+"しかし、プロセスデータの最も価値のある特徴の一つは、リアルタイムで測定されることです。複雑なプロセスでは、始めから終わりまでの滞留時間が、数時間から数日になることがあります。実験室の測定値に基づいて、ずっと後になってから問題を見つけるのでは、規格外の製品を廃棄したり再処理したりしなければならず、金銭的な損失につながることがあります。反対に、大量のデータがリアルタイムで得られれば、異常が起きたときにそれを検出できます（何が悪かったのかを突き止めるのも、はるかに容易になります）。ただし、このように相関の強い測定値を扱える道具を使う必要があります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A paper that outlines the reasons for multivariate monitoring is by John MacGregor, \"`Using on-"
+"line process data to improve quality: Challenges for statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"多変量の監視を行う理由を概説した論文に、John MacGregor の次の論文があります。\"`Using on-line process data to improve quality: "
+"Challenges for statisticians <https://literature.learnche.org/item/75/using-on-line-process-data-"
+"to-improve-quality-challenges-for-statisticians>`__\", *International Statistical Review*, **65**,"
+" p 309-323, 1997。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We will look at the steps for phase I (building the monitoring charts) and phase II (using the "
+"monitoring charts)."
+msgstr "以下では、フェーズ I（管理図の作成）とフェーズ II（管理図の使用）の手順を見ていきます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase I: building the control chart"
+msgstr "フェーズ I：管理図の作成"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The procedure for building a multivariate monitoring chart, i.e. the phase I steps:"
+msgstr "多変量の管理図を作る手順、すなわちフェーズ I の手順は次のとおりです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Collect the relevant process data for the system being monitored. The preference is to collect the"
+" measurements of all attributes that characterize the system being monitored. Some of these are "
+"direct measurements, others might have to be calculated first."
+msgstr "監視するシステムの、関係のあるプロセスデータを集めます。監視するシステムを特徴づけるすべての特性の測定値を集めるのが理想です。直接の測定値もあれば、先に計算が必要なものもあります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Assemble these measurements into a matrix |X|."
+msgstr "これらの測定値を行列 |X| にまとめます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"As we did with univariate control charts, remove observations (rows) from |X| that are from out-of"
+" control operation, then build a latent variable model (either PCA or PLS). The objective is to "
+"build a model using only data that is from in-control operation."
+msgstr ""
+"単変量の管理図と同じように、管理外れの運転から得られた観測（行）を |X| から取り除き、潜在変数モデル（PCA または "
+"PLS）を構築します。目的は、管理状態の運転から得られたデータだけを使ってモデルを構築することです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"In all real cases the practitioner seldom knows which observations are from in-control operation, "
+"so this is an iterative step."
+msgstr "実際の事例では、どの観測が管理状態の運転から得られたものかを実務者が知っていることはめったにないので、これは繰り返しの必要な手順です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Prune out observations which have high |T2| and SPE (after verifying they are outliers)."
+msgstr "|T2| や SPE の値が高い観測を（外れ値であることを確認したうえで）取り除きます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Prune out variables in |X| that have low :math:`R^2`. The model does not describe such a variable,"
+" so once it is removed it needs its own univariate chart if it is still to be monitored."
+msgstr ""
+"|X| の変数のうち、\\ :math:`R^2` "
+"が低いものを取り除きます。モデルはそのような変数を説明していないので、取り除いた後もその変数を監視する場合は、その変数のための単変量の管理図が必要です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The observations that are pruned out are excellent testing data that can be set aside and used "
+"later to verify the detection limits for the scores, |T2| and SPE."
+msgstr "取り除いた観測は、優れたテストデータになります。別に取っておき、後でスコア、\\ |T2|\\ 、SPE の検出限界を検証するために使えます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The control limits depend on the type of variable:"
+msgstr "管理限界は、変数の種類によって異なります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Each score has variance of :math:`s_a^2`, so this can be used to derive the Shewhart or EWMA "
+"control limits. If each row of |X| is one observation (or one subgroup mean) and each new row is "
+"plotted as it arrives, the Shewhart limits for score :math:`a` are :math:`\\pm 3 s_a`."
+msgstr ""
+"それぞれのスコアの分散は :math:`s_a^2` なので、これを使ってシューハート管理図または EWMA 管理図の管理限界を導くことができます。\\ |X| "
+"の各行が一つの観測（または一つの群の平均）で、新しい行が得られるたびに一つずつ描く場合、スコア :math:`a` のシューハート限界は :math:`\\pm 3 s_a` です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's |T2| and SPE have limits provided by the software (we do not derive here how these "
+"limits are calculated, though it is not difficult)."
+msgstr "ホテリングの |T2| と SPE の限界は、ソフトウェアが計算します（その計算方法はここでは導きませんが、難しいものではありません）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"However, do not feel that these control limits are fixed. Adjust them up or down, using your "
+"testing data to find the desirable levels of type I and type II error."
+msgstr "ただし、これらの管理限界を固定されたものと考えないでください。テストデータを使って、タイプ I の誤りとタイプ II の誤りが望ましい水準になるように、限界を上下に調整してください。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Keep in reserve some \"known good\" data to test what the type I error level is; also keep some "
+"\"known out-of-control\" data to assess the type II error level."
+msgstr ""
+"「良いと分かっている」データの一部を、タイプ I の誤りの水準を調べるために取っておきます。また、「管理外れと分かっている」データの一部も、タイプ II "
+"の誤りの水準を評価するために取っておきます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase II: using the control chart"
+msgstr "フェーズ II：管理図の使用"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase II steps, when we now wish to apply this quality chart on-line, are similar to the phase"
+" II steps for :ref:`univariate control charts <monitoring_general_approach>`. Calculate the "
+"scores, SPE and Hotelling's :math:`T^2` for the new observation, :math:`\\mathbf{x}'_\\text{new}`,"
+" as described in the :ref:`section on using an existing PCA model <LVM-using-a-PCA-model>`. Then "
+"plot these new quantities, rather than the original variables. The only other difference is how to"
+" deal with an alarm."
+msgstr ""
+"この品質管理図をオンラインで使う段階になると、フェーズ II の手順は、\\ :ref:`単変量の管理図 <monitoring_general_approach>`\\ のフェーズ II "
+"の手順とよく似ています。\\ :ref:`既存の PCA モデルの使い方の節 <LVM-using-a-PCA-model>`\\ で説明したように、新しい観測 "
+":math:`\\mathbf{x}'_\\text{new}` について、スコア、SPE、ホテリングの :math:`T^2` "
+"を計算します。そして、元の変数の代わりに、これらの新しい量を描きます。そのほかに違うのは、警報への対処の仕方だけです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The usual phase II approach when an alarm is raised is to investigate the variable that raised the"
+" alarm, and use your engineering knowledge of the process to understand why it was raised. When "
+"using scores, SPE and |T2|, we actually have a bit more information, but the approach is generally"
+" the same: use your engineering knowledge, in conjunction with the relevant contribution plot."
+msgstr ""
+"警報が出たときのフェーズ II の通常の進め方は、警報の出た変数を調べ、プロセスについての工学的な知識を使って、なぜ警報が出たのかを理解することです。スコア、SPE、\\ |T2| "
+"を使う場合は、実際にはもう少し多くの情報がありますが、進め方はおおむね同じです。工学的な知識を、該当する寄与プロットと組み合わせて使います。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A score variable, e.g. :math:`t_a` raised the alarm. We :ref:`derived earlier "
+"<LVM_interpreting_scores>` that the contribution to each score was :math:`t_{\\text{new},a} = "
+"x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + \\ldots + x_{\\text{new},k} "
+"\\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}`. It indicates which of the original "
+":math:`K` variables contributed most to the very high or very low score value."
+msgstr ""
+"スコアの変数（例：\\ :math:`t_a`\\ ）が警報を出した場合。\\ :ref:`前に導いたように <LVM_interpreting_scores>`\\ 、それぞれのスコアへの寄与は"
+" :math:`t_{\\text{new},a} = x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + "
+"\\ldots + x_{\\text{new},k} \\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}` "
+"でした。これにより、元の :math:`K` 個の変数のうち、非常に高い、または非常に低いスコアの値に最も寄与したものが分かります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"SPE alarm. The contribution to SPE for a new observation was derived in an :ref:`earlier section "
+"<LVM-interpreting-SPE-residuals>` as well; it is conveniently shown using a barplot of the "
+":math:`K` elements in the vector below. These are the variables most associated with the broken "
+"correlation structure."
+msgstr ""
+"SPE の警報。新しい観測の SPE への寄与も、\\ :ref:`前の節 <LVM-interpreting-SPE-residuals>`\\ で導きました。下のベクトルの :math:`K`"
+" 個の要素を棒グラフにすると、見やすく示せます。これらが、崩れた相関構造に最も関係の深い変数です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"|T2| alarm: an alarm in |T2| implies one or more scores are large. In many cases it is sufficient "
+"to go investigate the score(s) that caused the value of :math:`T^2_\\text{new}` to be large. "
+"Though as long as the SPE value is below its alarm level, many practitioners will argue that a "
+"high |T2| value really isn't an alarm at all; it indicates that the observation is multivariately "
+"in-control (on the plane), but beyond the boundaries of what has been observed when the model was "
+"built. Our advice is to consider this point tentative: investigate it further (it might well be an"
+" interesting operating point that still produces good product)."
+msgstr ""
+"|T2| の警報。\\ |T2| の警報は、一つ以上のスコアが大きいことを意味します。多くの場合、\\ :math:`T^2_\\text{new}` "
+"の値を大きくしたスコアを調べれば十分です。ただし、SPE の値が警報の水準より低い限り、\\ |T2| "
+"の値が高くても実際には警報ではない、と考える実務者も多くいます。その観測は多変量として管理状態にある（平面の上にある）ものの、モデルを構築したときに観測された範囲を超えている、ということだからです。この点は暫定的なものとみなし、さらに調べることを勧めます（良い製品を作れる、興味深い操作条件である可能性も十分にあります）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The flotation cell"
+msgstr "浮選セル"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Flotation <https://openmv.net/info/flotation-cell>`_ is the workhorse separation step in mineral "
+"processing. Finely ground ore is mixed with water and a collector reagent into a slurry, fed into "
+"an agitated tank, and aerated from below. Hydrophobic particles (the valuable mineral) attach to "
+"the rising bubbles and concentrate in the froth at the surface; hydrophilic particles (the gangue)"
+" stay in the pulp and leave through the tailings stream. The product is the froth that overflows. "
+"The data come from a zinc-lead flotation cell, where five process tags are recorded about every 30"
+" seconds. The data set gives their names but not their units:"
+msgstr ""
+"`浮選 <https://openmv.net/info/flotation-cell>`__ "
+"は、選鉱で中心的な役割を果たす分離工程です。細かく砕いた鉱石を水と捕収剤に混ぜてスラリーにし、撹拌槽に供給して、下から空気を吹き込みます。疎水性の粒子（価値のある鉱物）は、上昇する気泡に付着して、表面の泡の層（フロス）に濃縮されます。親水性の粒子（脈石）はパルプの中に残り、尾鉱として出ていきます。製品は、あふれ出るフロスです。データは亜鉛と鉛の浮選セルから得たもので、五つのプロセス変数が約"
+" 30 秒ごとに記録されています。データセットには変数の名前はありますが、単位は示されていません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Feed rate``: the slurry feed into the cell,"
+msgstr "``Feed rate``\\ ：セルに供給されるスラリーの流量"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Upstream pH``: the pH at a point before the cell,"
+msgstr "``Upstream pH``\\ ：セルの手前の地点での pH"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``CuSO4 added``: the copper sulphate dose, an activator used to make the zinc mineral more "
+"responsive to the collector,"
+msgstr "``CuSO4 added``\\ ：硫酸銅の添加量。亜鉛鉱物が捕収剤と反応しやすくなるようにする活性剤"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Pulp level``: the level of the pulp, where the froth begins,"
+msgstr "``Pulp level``\\ ：パルプの液位。ここからフロスの層が始まる"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Air flow rate``: the aeration of the cell."
+msgstr "``Air flow rate``\\ ：セルに吹き込む空気の流量"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours (the evening of 15"
+" December 2004 and most of 16 December), with one gap of 28 minutes that falls inside one phase-1 "
+"subgroup (the charts below flag the same phase-2 points without that subgroup). The first 479 "
+"observations (all of 15 December 2004 and the first sample of 16 December) were visibly unsettled "
+"and make a poor in-control reference, so we discard them entirely. Phase 1 is the next 1000 "
+"observations (125 4-minute subgroups of 8 samples, plenty for fitting a 2-component PCA model on "
+"five variables) and phase 2 is everything after that (1443 observations). Both the univariate "
+"chart limits and the multivariate model are built on phase 1, and both charts are then evaluated "
+"on phase 2."
+msgstr ""
+"データセットには 2922 行あり、約 30 秒ごとに、およそ 25 時間にわたって（2004 年 12 月 15 日の晩と 12 月 16 日の大部分）サンプリングされています。途中に 28 "
+"分間の空白が一つあり、フェーズ 1 の一つの群の中に入っています（その群を除いても、下の管理図が検出するフェーズ 2 の点は同じです）。最初の 479 個の観測（2004 年 12 月 15 "
+"日のすべてと 12 月 16 日の最初のサンプル）は、見て分かるほど不安定で、管理状態の基準としては適さないので、すべて除きます。フェーズ 1 は、その次の 1000 個の観測です（8 "
+"個のサンプルからなる 4 分間の群が 125 個で、五つの変数に 2 成分の PCA モデルを当てはめるには十分です）。フェーズ 2 は、その後のすべてです（1443 "
+"個の観測）。単変量の管理図の限界も多変量モデルも、フェーズ 1 で作り、どちらの管理図もフェーズ 2 で評価します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading the data and setting up the phase split:"
+msgstr "データを読み込み、フェーズに分けます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "This gives 1000 raw phase-1 observations and 1443 raw phase-2 observations."
+msgstr "これにより、フェーズ 1 の生の観測が 1000 個、フェーズ 2 の生の観測が 1443 個得られます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Univariate Shewhart chart on the pulp level"
+msgstr "パルプの液位の単変量シューハート管理図"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For the univariate side of the comparison we pick the ``Pulp level`` tag. An operator adjusts this"
+" level to control the residence time and the recovery. Before fixing a subgroup size we look at "
+"how autocorrelated the raw 30-second observations are; Shewhart limits assume the underlying noise"
+" is independent between samples, and an inflated false-alarm rate from ignoring autocorrelation "
+"would not be informative. Here is the autocorrelation function of ``Pulp level`` on phase 1, with "
+"the :math:`\\pm 1.96/\\sqrt{N}` band drawn in for the standard 95% noise envelope:"
+msgstr ""
+"比較の単変量の側には、\\ ``Pulp level`` という変数を選びます。操作者は、滞留時間と回収率を制御するために、この液位を調整します。群の大きさを決める前に、30 "
+"秒ごとの生の観測にどの程度の自己相関があるかを調べます。シューハート限界は、もとになるノイズがサンプルどうしで独立であることを仮定しており、自己相関を無視したために誤報率が高くなっても、有用な情報は得られないからです。フェーズ"
+" 1 の ``Pulp level`` の自己相関関数を下に示します。標準的な 95% のノイズの範囲として、\\ :math:`\\pm 1.96/\\sqrt{N}` の帯を描いてあります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Autocorrelation of Pulp level on phase 1, with the 95% noise band."
+msgstr "フェーズ 1 での Pulp level の自己相関と、95% のノイズの帯。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample autocorrelation function of ``Pulp level`` on the 1000 raw phase-1 observations. The lag-"
+"to-lag autocorrelation first falls within the :math:`\\pm 1.96/\\sqrt{N}` noise band around lag 9,"
+" then there is a slow negative-then-positive oscillation that reflects real periodic structure in "
+"the flotation cell, not noise."
+msgstr ""
+"フェーズ 1 の 1000 個の生の観測から計算した、\\ ``Pulp level`` の標本自己相関関数。自己相関は、ラグが 9 のあたりで初めて :math:`\\pm "
+"1.96/\\sqrt{N}` のノイズの帯の中に入る。その後は、負になってから正になるゆっくりした振動があり、これはノイズではなく、浮選セルの実際の周期的な構造を反映している。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The short-range autocorrelation is large (:math:`\\rho_1` is 0.89, and :math:`\\rho_k` does not "
+"drop within the noise band until :math:`k \\approx 9`) so monitoring the raw 30-second samples "
+"with Shewhart limits would over-flag. Averaging each block of :math:`n = 8` consecutive samples "
+"into a 4-minute subgroup mean takes us through the most autocorrelated lags; the residual "
+"oscillation at longer lags is process behaviour that we want the chart to *see*, not noise we want"
+" to smooth out. We therefore use :math:`n_\\text{sub} = 8` throughout the case study, for both the"
+" univariate chart below and the multivariate model in the next section."
+msgstr ""
+"短い範囲の自己相関は大きく（\\ :math:`\\rho_1` は 0.89 で、\\ :math:`\\rho_k` は :math:`k \\approx 9` "
+"になるまでノイズの帯の中に下がりません）、30 秒ごとの生のサンプルをシューハート限界で監視すると、多くの点を検出しすぎます。連続する :math:`n = 8` "
+"個のサンプルのまとまりを平均して、4 分間の群の平均にすると、自己相関の最も強いラグの範囲を超えられます。より長いラグに残る振動は、平滑化して消したいノイズではなく、管理図に\\ "
+"**現れてほしい**\\ プロセスのふるまいです。そこで、この事例研究では、下の単変量の管理図でも、次の節の多変量モデルでも、一貫して :math:`n_\\text{sub} = 8` "
+"を使います。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With the subgroup size fixed, we follow the same recipe as in :ref:`the Shewhart chapter "
+"<monitoring_shewhart_chart>`: compute the phase-1 subgroup means and standard deviations, turn "
+"them into target / lower / upper limits, and apply those limits to the phase-2 subgroups:"
+msgstr ""
+"群の大きさが決まったので、\\ :ref:`シューハート管理図の節 <monitoring_shewhart_chart>`\\ と同じ手順で進めます。フェーズ 1 "
+"の群の平均と標準偏差を計算し、それらから目標値、下方限界、上方限界を求め、その限界をフェーズ 2 の群に適用します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 99.7% Shewhart limits on Pulp level come out at :math:`30.12 \\pm 2.72` (LCL = 27.40, UCL = "
+"32.83), and the **first phase-2 alarm appears at subgroup 2**. Subgroups are numbered from 0, so "
+"this is the third subgroup, which is complete about 12 minutes into the monitoring period. The "
+"limits are tight, though: 54 of the 125 phase-1 subgroup means, the data the limits were estimated"
+" from, fall outside them. That is the autocorrelation at work. The half-width assumes that the "
+"subgroup means have a standard deviation of :math:`\\hat{\\sigma}/\\sqrt{8} = 0.91`, where "
+":math:`\\hat{\\sigma} = 2.56` comes from the *within*-subgroup spread. Consecutive 30-second "
+"samples inside a subgroup stay close to each other, so that spread understates how much the "
+"subgroup means move from one subgroup to the next: their standard deviation is 3.55, about four "
+"times larger. A chart with these limits alarms on 43% of its own reference period, so its phase-2 "
+"alarm at subgroup 2 carries little weight on its own."
+msgstr ""
+"Pulp level の 99.7% のシューハート限界は :math:`30.12 \\pm 2.72`\\ （LCL = 27.40、UCL = 32.83）となり、\\ **フェーズ 2 "
+"の最初の警報は群 2 で出ます**\\ 。群の番号は 0 から始まるので、これは三つ目の群で、監視期間の開始から約 12 分後に完了します。ただし、この限界は狭いものです。フェーズ 1 の群の平均"
+" 125 個は、限界を推定するのに使ったデータですが、そのうち 54 個が限界の外に出ています。これは自己相関の影響です。限界の半幅は、群の平均の標準偏差が "
+":math:`\\hat{\\sigma}/\\sqrt{8} = 0.91` であると仮定しています。ここで :math:`\\hat{\\sigma} = 2.56` は、\\ "
+"**群内**\\ のばらつきから求めたものです。一つの群の中で連続する 30 "
+"秒ごとのサンプルは互いに近い値になるので、このばらつきは、群の平均が群から群へどれだけ動くかを小さく見積もります。群の平均の標準偏差は 3.55 "
+"で、約四倍の大きさです。この限界を使う管理図は、自分自身の基準期間の 43% で警報を出すので、フェーズ 2 の群 2 での警報は、それだけではほとんど意味をもちません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"One remedy is to estimate the spread from the subgroup means rather than from within the "
+"subgroups. The limits then widen to :math:`30.12 \\pm 10.66` (LCL = 19.45, UCL = 40.78): one "
+"phase-1 subgroup falls outside them, and no phase-2 subgroup does. Which construction to prefer "
+"depends on the purpose of the chart. Limits from the within-subgroup spread react quickly and "
+"alarm often; limits from the between-subgroup spread are quiet in phase 1 and do not flag the "
+"phase-2 upset on this tag at all. The figure below keeps the within-subgroup limits, the textbook "
+"construction, and shows the phase-1 subgroups (in black) and the phase-2 subgroups (in blue) with "
+"those limits carried across; the comparison with the multivariate chart returns to the difference."
+msgstr ""
+"対策の一つは、群内のデータからではなく、群の平均からばらつきを推定することです。そうすると限界は :math:`30.12 \\pm 10.66`\\ （LCL = 19.45、UCL = "
+"40.78）に広がり、その外に出るのは、フェーズ 1 では一つの群だけで、フェーズ 2 "
+"では一つもありません。どちらの作り方がよいかは、管理図の目的によります。群内のばらつきから求めた限界は、すばやく反応しますが、警報が頻繁に出ます。群間のばらつきから求めた限界は、フェーズ 1 "
+"では警報が少ない一方、この変数でのフェーズ 2 の乱れをまったく検出しません。下の図では、教科書どおりの作り方である群内の限界をそのまま使い、フェーズ 1 の群（黒）とフェーズ 2 "
+"の群（青）を、同じ限界を図の全体に引いて示します。この違いには、多変量の管理図と比較するところで戻ります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Shewhart chart of Pulp level subgroup means across phase 1 and phase 2 with 3-sigma limits."
+msgstr "フェーズ 1 とフェーズ 2 にわたる Pulp level の群の平均のシューハート管理図と、3 シグマの限界。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Shewhart chart on ``Pulp level`` (subgroup size 8, 4-minute aggregation): phase-1 subgroups in "
+"black, phase-2 subgroups in blue, 3-sigma limits (``LCL = 27.40`` and ``UCL = 32.83``) carried "
+"across from phase 1. The first phase-2 alarm sits at subgroup 2; 54 of the 125 phase-1 subgroups "
+"are also outside the limits, because the within-subgroup spread that set them understates the "
+"movement between subgroups."
+msgstr ""
+"``Pulp level`` のシューハート管理図（群の大きさは 8、4 分ごとに集計）。フェーズ 1 の群は黒、フェーズ 2 の群は青で、フェーズ 1 で求めた 3 シグマの限界（\\ "
+"``LCL = 27.40`` と ``UCL = 32.83``\\ ）をそのまま引いてある。フェーズ 2 の最初の警報は群 2 にある。フェーズ 1 の 125 個の群のうち 54 "
+"個も限界の外にあるが、これは、限界を決めた群内のばらつきが、群と群の間の動きを小さく見積もるからである。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With limits set the textbook way the ``Pulp level`` chart alarms at phase-2 subgroup 2, but it "
+"alarms on 43% of the reference subgroups and on only 20% of the phase-2 subgroups (36 of 180), so "
+"that alarm is not evidence that the chart detected the change. The question for the multivariate "
+"model is therefore not \"can we detect faster than this?\" but \"what does watching all five tags "
+"jointly tell us that watching one of them cannot?\"."
+msgstr ""
+"教科書どおりの方法で限界を設定すると、\\ ``Pulp level`` の管理図はフェーズ 2 の群 2 で警報を出します。しかし、基準の群の 43% で警報を出すのに対し、フェーズ 2 "
+"の群では 20%（180 個のうち 36 "
+"個）でしか警報を出しません。したがって、この警報は、管理図が変化を検出したことの証拠にはなりません。そこで、多変量モデルについての問いは「これより早く検出できるか」ではなく、「五つの変数すべてを合わせて見張ることで、一つだけを見張るのでは分からない何が分かるか」になります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate model on phase 1"
+msgstr "フェーズ 1 での多変量モデル"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For a like-for-like comparison with the Shewhart chart above, the multivariate analysis uses the "
+"same :math:`n_\\text{sub} = 8` aggregation: each block of eight consecutive 30-second observations"
+" becomes one 4-minute subgroup mean, and we fit and monitor on those. Otherwise the multivariate "
+"machinery would be picking up within-subgroup noise that the Shewhart chart has averaged away, and"
+" the comparison later in the section would be unfair."
+msgstr ""
+"上のシューハート管理図と同じ条件で比較するため、多変量の解析でも同じ :math:`n_\\text{sub} = 8` の集計を使います。連続する八つの 30 秒ごとの観測のまとまりを、一つの "
+"4 "
+"分間の群の平均とし、これを使ってモデルの当てはめと監視を行います。そうしないと、シューハート管理図では平均によって消えている群内のノイズを、多変量の手法が拾ってしまい、この節の後のほうの比較が公平でなくなります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"This gives 125 phase-1 subgroups and 180 phase-2 subgroups. We centre and scale the 5 tags using "
+"their phase-1 subgroup means and standard deviations, then fit a PCA model with :math:`A = 2` "
+"components on phase 1 only. The cumulative :math:`R^2_X` tells us how much joint variability each "
+"latent variable picks up:"
+msgstr ""
+"これにより、フェーズ 1 の群が 125 個、フェーズ 2 の群が 180 個得られます。5 個の変数を、フェーズ 1 の群の平均と標準偏差を使って中心化してスケーリングし、フェーズ 1 "
+"だけに、\\ :math:`A = 2` 個の成分をもつ PCA モデルを当てはめます。累積の :math:`R^2_X` "
+"から、それぞれの潜在変数が、合わせた変動をどれだけ捉えているかが分かります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A 2-component model captures :math:`R^2_X \\approx [0.36, 0.66]` (36% and an extra 30%, for a "
+"cumulative 66%), and a third component adds another 15%. Two components are enough to demonstrate "
+"the monitoring idea, so we proceed with the 2-component model."
+msgstr ""
+"2 成分のモデルは :math:`R^2_X \\approx [0.36, 0.66]` を捉えます（36% と、さらに 30% で、累積 66%）。三つ目の成分を加えると、さらに 15% "
+"増えます。監視の考え方を示すには二つの成分で十分なので、2 成分のモデルで進めます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Air flow rate`` barely moves in phase 1, so scaling it to unit variance gives that small "
+"movement the same weight as the movement of the other four tags, and a later change in air flow "
+"would show as a large scaled deviation:"
+msgstr ""
+"``Air flow rate`` はフェーズ 1 "
+"でほとんど動きません。そのため、単位分散にスケーリングすると、この小さな動きが、ほかの四つの変数の動きと同じ重みをもち、その後に空気の流量が変化すると、スケーリング後の大きなずれとして現れます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The score plot of phase 1 with the 95% Hotelling's :math:`T^2` ellipse shows where the in-control "
+"operating region lies in score space. The ellipse is drawn for the subgroups the model was fitted "
+"to, ``judged_rows=\"fitted\"`` (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-"
+"rows>`):"
+msgstr ""
+"フェーズ 1 のスコアプロットに 95% のホテリングの :math:`T^2` "
+"の楕円を描くと、管理状態の運転領域がスコア空間のどこにあるかが分かります。楕円は、モデルの当てはめに使った群に対するもの、すなわち ``judged_rows=\"fitted\"`` です（\\"
+" :ref:`限界がどの観測を判断するか <LVM-Hotellings-T2-judged-rows>`\\ ）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase-1 score plot of the flotation cell with the 95% T^2 ellipse."
+msgstr "浮選セルのフェーズ 1 のスコアプロットと、95% の T^2 の楕円。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-1 score plot (125 subgroup means from the training stretch) with the 95% :math:`T^2` ellipse"
+" drawn in. Nearly all the subgroups sit inside the ellipse, with no separate cluster."
+msgstr "フェーズ 1 のスコアプロット（訓練区間の 125 個の群の平均）と、95% の :math:`T^2` の楕円。ほとんどすべての群が楕円の内側にあり、離れたクラスターはない。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase-1 scores show no separate clusters and no points far outside the ellipse; their centre "
+"is at the origin by construction, because the model is fitted to centred data. The loadings tell "
+"us which raw tags align with each latent direction:"
+msgstr ""
+"フェーズ 1 "
+"のスコアには、離れたクラスターも、楕円から大きく外れた点も見られません。スコアの中心が原点にあるのは、中心化したデータにモデルを当てはめたので、作り方から当然そうなるものです。ローディングから、元のどの変数が、それぞれの潜在的な方向に沿っているかが分かります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading bar plots for the first two principal components of the flotation model."
+msgstr "浮選のモデルの最初の二つの主成分の、ローディングの棒グラフ。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"First and second loading vectors as bar plots. All five loadings on :math:`p_1` are positive and "
+"of similar size (0.34 to 0.52): it is the direction along which every tag rises and falls "
+"together. :math:`p_2` contrasts ``Feed rate`` and ``CuSO4 added`` (positive, 0.46 and 0.51) with "
+"``Pulp level``, ``Upstream pH`` and ``Air flow rate`` (negative, -0.49 to -0.36)."
+msgstr ""
+"一つ目と二つ目のローディングベクトルの棒グラフ。\\ :math:`p_1` の五つのローディングはすべて正で、大きさも近い（0.34 から "
+"0.52）。すべての変数が一緒に上がったり下がったりする方向である。\\ :math:`p_2` は、\\ ``Feed rate`` と ``CuSO4 added``\\ （正、0.46 と "
+"0.51）を、\\ ``Pulp level``\\ 、\\ ``Upstream pH``\\ 、\\ ``Air flow rate``\\ （負、-0.49 から "
+"-0.36）と対比する方向である。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring phase 2 with :math:`T^2` and SPE"
+msgstr ":math:`T^2` と SPE によるフェーズ 2 の監視"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To monitor phase 2, we project each new subgroup mean onto the model and read out two diagnostics:"
+msgstr "フェーズ 2 を監視するには、新しい群の平均をそれぞれモデルに射影し、二つの診断量を読み取ります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the Hotelling's :math:`T^2` score on the model plane (how unusual the subgroup is *within* the in-"
+"control subspace), and"
+msgstr "モデル平面の上でのホテリングの :math:`T^2` の値（管理状態の部分空間の\\ **中で**\\ 、その群がどれだけ通常と異なるか）"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the squared prediction error SPE (how far off the model plane the subgroup sits -- i.e. how much "
+"of the joint structure is *not* explained by the model). ``process_improve`` reports SPE on the "
+"square-root scale, as a distance from the plane, and its ``spe_limit`` is on the same scale."
+msgstr ""
+"二乗予測誤差 SPE（群がモデル平面からどれだけ離れているか、つまり、変数を合わせた構造のうち、モデルで説明\\ **されない**\\ 部分がどれだけあるか）。\\ "
+"``process_improve`` は SPE を平方根の尺度で、すなわち平面からの距離として報告し、その ``spe_limit`` も同じ尺度です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``PCA.diagnose`` returns both, alongside the per-subgroup scores. The phase-2 subgroups are new "
+"rows to the model, so their :math:`T^2` and SPE limits are the wider ones for new observations, "
+"``judged_rows=\"new\"``:"
+msgstr ""
+"``PCA.diagnose`` は、群ごとのスコアとともに、この両方を返します。フェーズ 2 の群は、モデルにとって新しい行です。そのため、\\ :math:`T^2` と SPE "
+"の限界には、新しい観測のための、より広い限界 ``judged_rows=\"new\"`` を使います。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 95% T² limit is 6.24 and the 95% SPE limit is 2.33. **The first phase-2 SPE alarm comes at "
+"subgroup 0 and the first T² alarm at subgroup 3** (subgroups are numbered from 0, so these alarms "
+"come 4 and 16 minutes into the monitoring period). Drawing the two multivariate traces side by "
+"side with their 95% limits:"
+msgstr ""
+"95% の T² の限界は 6.24、95% の SPE の限界は 2.33 です。\\ **フェーズ 2 の最初の SPE の警報は群 0 で、最初の T² の警報は群 3 で出ます**\\ "
+"（群の番号は 0 から始まるので、これらの警報は監視期間の開始から 4 分後と 16 分後に出ることになります）。二つの多変量の系列を、95% の限界とともに並べて描きます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's T^2 and SPE traces on the phase-2 flotation subgroups with 95% limits."
+msgstr "フェーズ 2 の浮選の群についての、ホテリングの T^2 と SPE の系列と、95% の限界。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's :math:`T^2` (top, 95% limit at 6.24) and SPE (bottom, 95% limit at 2.33) on the 180 "
+"phase-2 subgroups. The SPE first crosses its limit at subgroup 0, the :math:`T^2` at subgroup 3; "
+"both stay elevated through the rest of the monitoring period."
+msgstr ""
+"フェーズ 2 の 180 個の群についての、ホテリングの :math:`T^2`\\ （上、95% の限界は 6.24）と SPE（下、95% の限界は 2.33）。SPE は群 0 で、\\ "
+":math:`T^2` は群 3 で初めて限界を超える。どちらも、監視期間の残りを通して高いままである。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both diagnostics rise within the first few subgroups and stay elevated for the rest of phase 2: "
+":math:`T^2` is above its limit on 176 of the 180 subgroups and SPE on 168. A model that flags "
+"nearly all of a 12-hour period is reporting a lasting change in how the cell is run, not a brief "
+"upset. The data cannot say whether that later operation is a fault or a second normal operating "
+"point. If it is normal operation, the nine overnight hours of phase 1 are too narrow a reference, "
+"and the model would be built on a longer period that covers both."
+msgstr ""
+"二つの診断量はどちらも、最初の数個の群のうちに上がり、フェーズ 2 の残りの間は高いままです。180 個の群のうち、\\ :math:`T^2` は 176 個で、SPE は 168 "
+"個で限界を超えています。12 "
+"時間の期間のほとんどすべてを検出するモデルが示しているのは、短い乱れではなく、セルの運転の仕方の持続的な変化です。後の期間の運転が異常なのか、それとも二つ目の正常な操作条件なのかは、データからは分かりません。もし正常な運転であれば、フェーズ"
+" 1 の夜間の九時間は基準として狭すぎるので、両方を含む、より長い期間でモデルを構築することになります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Diagnosing the alarm: contribution plot"
+msgstr "警報の診断：寄与プロット"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The :math:`T^2` and SPE statistics tell us *that* the operation has moved away from the phase-1 "
+"reference; the contribution plot tells us *which* tags carry the alarm. "
+"``PCA.t2_contributions(X)`` splits each subgroup's :math:`T^2` into one signed term per variable: "
+"the subgroup's scaled value for that variable, multiplied by the sum over the components of the "
+"score divided by its variance and the variable's loading. The terms of a row add up to that row's "
+":math:`T^2`, so a bar chart of the row at the alarm shows where the statistic comes from. The "
+"method takes the preprocessed data rather than the score vector, because the decomposition needs "
+"the subgroup's own values:"
+msgstr ""
+":math:`T^2` と SPE の統計量からは、運転がフェーズ 1 の基準から離れた\\ **こと**\\ が分かり、寄与プロットからは、\\ **どの**\\ "
+"変数が警報のもとになっているかが分かります。\\ ``PCA.t2_contributions(X)`` は、それぞれの群の :math:`T^2` "
+"を、変数ごとに一つの符号付きの項に分けます。各項は、その変数の、群でのスケーリング後の値に、成分についての和を掛けたものです。この和では、スコアをその分散で割った値に、その変数のローディングを掛けたものを、成分にわたって足し合わせます。一つの行の項を足し合わせると、その行の"
+" :math:`T^2` "
+"になります。したがって、警報の行を棒グラフにすると、統計量がどこから来ているかが分かります。分解には群の値そのものが必要なので、このメソッドには、スコアベクトルではなく、前処理したデータを渡します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Per-variable T^2 contributions at the first phase-2 T^2 alarm."
+msgstr "フェーズ 2 の最初の T^2 の警報での、変数ごとの T^2 への寄与。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Per-variable contributions to :math:`T^2` at phase-2 subgroup 3 (first :math:`T^2` alarm; "
+":math:`T^2 = 9.3` against a 95% limit of 6.24). ``Upstream pH`` carries 6.4 of the 9.3 and ``CuSO4"
+" added`` 2.2; the other three tags contribute less than 0.7 each. ``Air flow rate`` is slightly "
+"negative: it sits on the opposite side of the model centre from where the other tags pull."
+msgstr ""
+"フェーズ 2 の群 3 での、変数ごとの :math:`T^2` への寄与（最初の :math:`T^2` の警報。\\ :math:`T^2 = 9.3` で、95% の限界は "
+"6.24）。9.3 のうち、\\ ``Upstream pH`` が 6.4、\\ ``CuSO4 added`` が 2.2 を占め、ほかの三つの変数の寄与はそれぞれ 0.7 未満である。\\ "
+"``Air flow rate`` はわずかに負である。モデルの中心に対して、ほかの変数が引っ張る側とは反対の側にある。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"At the first :math:`T^2` alarm the shift is **not spread evenly over the five tags**. ``Upstream "
+"pH`` is 5.9 scaled standard deviations above its phase-1 mean and ``CuSO4 added`` is 2.8 above; "
+"``Pulp level``, the tag the univariate chart watches, is only 0.7 above. The contribution plot "
+"points the operator at the upstream pH and the copper sulphate (activator) dosing first, from a "
+"chart that was not built around either tag. That is the step a univariate chart cannot take: a "
+"limit on one tag can report that the tag is off, but not which of the other four moved with it, or"
+" by how much relative to their normal spread."
+msgstr ""
+"最初の :math:`T^2` の警報では、ずれは\\ **五つの変数に均等に広がってはいません**\\ 。\\ ``Upstream pH`` は、フェーズ 1 "
+"の平均より、スケーリング後の標準偏差で 5.9 個分高く、\\ ``CuSO4 added`` は 2.8 個分高くなっています。単変量の管理図が見張っている ``Pulp level`` "
+"は、0.7 個分高いだけです。寄与プロットは、操作者の目をまず上流の pH "
+"と硫酸銅（活性剤）の添加に向けさせます。しかも、もとの管理図は、このどちらの変数を中心に作ったものでもありません。これは、単変量の管理図にはできないことです。一つの変数についての限界は、その変数が外れていることは示せますが、ほかの四つのうちどれが一緒に動いたか、また、通常のばらつきに対してどれだけ動いたかは示せません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "One model in place of five univariate charts"
+msgstr "五つの単変量管理図の代わりに一つのモデル"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To make the comparison concrete we plot the ``Pulp level`` subgroup mean (left axis, blue) and the"
+" multivariate Hotelling's :math:`T^2` (right axis, red) on the same time axis -- 180 phase-2 "
+"subgroups, each four minutes apart:"
+msgstr ""
+"比較を具体的にするために、\\ ``Pulp level`` の群の平均（左の軸、青）と、多変量のホテリングの :math:`T^2`\\ （右の軸、赤）を、同じ時間軸に描きます。フェーズ 2 の"
+" 180 個の群で、間隔は四分です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Dual-axis overlay of Pulp-level subgroups and Hotelling's T^2 on phase 2."
+msgstr "フェーズ 2 の Pulp level の群とホテリングの T^2 を、二つの軸で重ねた図。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-2 ``Pulp level`` subgroup mean (left axis, blue) and Hotelling's :math:`T^2` of the "
+"5-variable subgroup mean (right axis, red), on a shared subgroup-index x-axis. Dashed lines are "
+"the limits of each chart (3-sigma for ``Pulp level``, 95% for :math:`T^2`); vertical dotted lines "
+"mark the first alarm on each chart. ``Pulp level`` crosses its limits now and then throughout "
+"phase 2, as it does in phase 1, while :math:`T^2` leaves its limit at subgroup 3 and stays above "
+"it."
+msgstr ""
+"フェーズ 2 の、\\ ``Pulp level`` の群の平均（左の軸、青）と、5 個の変数の群の平均から求めたホテリングの :math:`T^2`\\ （右の軸、赤）。群の番号を表す x "
+"軸は共通である。破線はそれぞれの管理図の限界（\\ ``Pulp level`` は 3 シグマ、\\ :math:`T^2` は 95%）、垂直の点線はそれぞれの管理図の最初の警報を示す。\\ "
+"``Pulp level`` は、フェーズ 1 と同じように、フェーズ 2 を通してときどき限界を超える。一方、\\ :math:`T^2` は群 3 で限界を超え、その後はずっと上にとどまる。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Pulp level`` is one tag of five. A chart on each tag, with limits at three standard deviations "
+"of its phase-1 subgroup means (the between-subgroup construction of the :ref:`univariate section "
+"<APPS_multivariate_monitoring_univariate>`), shows which of them moved:"
+msgstr ""
+"``Pulp level`` は五つの変数のうちの一つです。それぞれの変数について、フェーズ 1 の群の平均の標準偏差の三倍を限界とする管理図（\\ :ref:`単変量の部分 "
+"<APPS_multivariate_monitoring_univariate>`\\ で説明した、群間のばらつきによる作り方）を描くと、どの変数が動いたかが分かります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Putting the charts side by side:"
+msgstr "管理図を並べて比べると、次のようになります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate Shewhart chart on Pulp level**, with limits from the within-subgroup spread, "
+"alarms on 54 of the 125 phase-1 subgroups and on 36 of the 180 phase-2 subgroups. With limits from"
+" the between-subgroup spread it alarms once in phase 1 and not at all in phase 2."
+msgstr ""
+"**Pulp level の単変量シューハート管理図**\\ は、群内のばらつきから求めた限界を使うと、フェーズ 1 の 125 個の群のうち 54 個、フェーズ 2 の 180 個の群のうち "
+"36 個で警報を出します。群間のばらつきから求めた限界を使うと、フェーズ 1 で一回だけ警報を出し、フェーズ 2 ではまったく出しません。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate chart on Upstream pH**, with limits from the between-subgroup spread, has no "
+"phase-1 alarm and first alarms at phase-2 subgroup 1."
+msgstr "**Upstream pH の単変量管理図**\\ は、群間のばらつきから求めた限界を使うと、フェーズ 1 では警報がなく、フェーズ 2 の群 1 で初めて警報を出します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate** :math:`T^2` -- on the *same* 4-minute subgroups -- alarms at subgroup 3, "
+"after 16 minutes, and on 4 of the 125 phase-1 subgroups against the limit for fitted rows, 5.90 "
+"(about 6 would be expected at 95%)."
+msgstr ""
+"**多変量**\\ の :math:`T^2` は、\\ **同じ** 4 分間の群で、16 分後の群 3 で警報を出します。フェーズ 1 の 125 個の群では、当てはめた行のための限界 "
+"5.90 に対して、4 個で警報を出します（95% では約 6 個が期待されます）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate SPE** -- the off-plane residual -- alarms on the very first phase-2 subgroup, "
+"after 4 minutes, and on 6 of the 125 phase-1 subgroups against the limit for fitted rows."
+msgstr ""
+"**多変量の SPE**\\ 、すなわち平面から外れた残差は、フェーズ 2 のいちばん最初の群で、つまり 4 分後に警報を出します。フェーズ 1 の 125 "
+"個の群では、当てはめた行のための限界に対して、6 個で警報を出します。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Two observations:"
+msgstr "ここから二つのことが分かります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Five univariate charts detect this change about as fast as the model does. SPE at its 95% limit "
+"alarms one subgroup before the ``Upstream pH`` chart at its 3-sigma limits; with every limit at "
+"99.73%, both alarm at subgroup 1 and :math:`T^2` at subgroup 4. The data do not show a joint "
+"change that every univariate chart misses, which is the situation of sample 11 in the "
+":ref:`opening figure <LVM_monitoring>`."
+msgstr ""
+"五つの単変量管理図は、モデルとほぼ同じ早さでこの変化を検出します。95% の限界を使う SPE は、3 シグマの限界を使う ``Upstream pH`` "
+"の管理図より、群一つ分だけ早く警報を出します。すべての限界を 99.73% にそろえると、この二つはどちらも群 1 で、\\ :math:`T^2` は群 4 "
+"で警報を出します。このデータには、どの単変量管理図でも見逃すような、変数を合わせて見て初めて分かる変化はありません。それは、\\ :ref:`最初の図 <LVM_monitoring>`\\ "
+"のサンプル 11 の状況です。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"What the multivariate model adds is **one place to look**. Two statistics watch all five tags, and"
+" the contribution decomposition at the first :math:`T^2` alarm attributes most of the statistic to"
+" ``Upstream pH``, with ``CuSO4 added`` second and ``Pulp level`` a minor term. Five separate "
+"charts show the same tags; the model ranks them by how far each moved relative to its normal "
+"spread."
+msgstr ""
+"多変量モデルによって加わるのは、\\ **見る場所が一つになる**\\ ことです。二つの統計量が五つの変数すべてを見張り、最初の :math:`T^2` の警報での寄与の分解では、統計量の大部分が"
+" ``Upstream pH``\\ 、次が ``CuSO4 added`` によるもので、\\ ``Pulp level`` "
+"は小さな項です。五つの別々の管理図も同じ変数を示しますが、モデルは、通常のばらつきに対してそれぞれがどれだけ動いたかによって、変数に順位を付けます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both kinds of chart aggregate the same data into the same 4-minute subgroups, so the one-subgroup "
+"lead of SPE does not come from faster sampling. It comes from the lower confidence level of its "
+"limit, and it disappears at matched limits."
+msgstr ""
+"どちらの種類の管理図も、同じデータを同じ 4 分間の群に集計しています。したがって、SPE "
+"が群一つ分早いのは、サンプリングが速いからではありません。限界の信頼水準が低いためであり、限界の水準をそろえると、この差はなくなります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Catching the change early gives the operator time to act before the disturbance moves downstream. "
+"That action is manual and made for a special cause, which is what separates :ref:`monitoring from "
+"feedback control <monitoring_is_not_feedback_control>`. The price of admission is a model -- not "
+"three chart limits, but a 2-component PCA on a phase-1 stretch -- and the running cost is a single"
+" ``model.diagnose(scaler.transform(new_row))`` per new observation."
+msgstr ""
+"変化を早く捉えれば、外乱が下流に広がる前に操作者が対処する時間ができます。この対処は、異常原因に対して人が手で行うもので、そこが\\ :ref:`監視とフィードバック制御の違い "
+"<monitoring_is_not_feedback_control>`\\ です。そのために必要なのは一つのモデルです。三つの管理図の限界ではなく、フェーズ 1 の区間のデータに当てはめた 2"
+" 成分の PCA が要ります。運用時の計算は、新しい観測ごとに ``model.diagnose(scaler.transform(new_row))`` を一回実行するだけです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "A few practical considerations not pursued here but worth flagging:"
+msgstr "ここでは詳しく扱いませんが、実用上の注意点をいくつか挙げておきます。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Re-fitting**. The phase-1 / phase-2 split is a static demonstration; in production the model has"
+" to be kept current. Several strategies are in routine use: re-fit periodically on the most recent"
+" stretch of fresh data; re-fit *reactively* when the alarm rate climbs above some threshold "
+"(simple, but it can produce frustrating false alarms if \"alarm rate\" is just measuring a real "
+"but slow drift the operator is already aware of); or use a *recursive* model that updates from "
+"each new in-control observation and stores no window of data. `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`_ review adaptation mechanisms under three headings: moving-window techniques, recursive "
+"adaptation and ensembles of models. The same considerations apply to the :ref:`Kappa soft sensor "
+"<APPS_soft_sensors_case_kamyr>` discussed in a later section."
+msgstr ""
+"**再度の当てはめ**\\ 。フェーズ 1 / フェーズ 2 "
+"の分割は、静的な例です。生産の現場では、モデルを最新の状態に保つ必要があります。よく使われる方法はいくつかあります。最近の新しいデータの区間に定期的に当てはめ直す方法、警報の頻度があるしきい値を超えたときに\\"
+" **事後的に**\\ "
+"当てはめ直す方法（簡単ですが、「警報の頻度」が、操作者がすでに知っている、実際のゆっくりしたずれを測っているだけの場合は、わずらわしい誤報が出ることがあります）、そして、管理状態の新しい観測が得られるたびに更新し、データの窓を保存しない\\"
+" **再帰的な**\\ モデルを使う方法です。\\ `Kadlec、Grbić、Gabrys（2011） "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`__ は、適応の仕組みを、移動する窓を使う方法、再帰的な適応、モデルのアンサンブルの三つに分けて概説しています。同じ注意点は、後の節で説明する\\ "
+":ref:`カッパー価のソフトセンサー <APPS_soft_sensors_case_kamyr>`\\ にも当てはまります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Autocorrelation**. The 30-second sampling makes consecutive observations highly correlated. A "
+"practical deployment usually monitors the 4-minute subgroup mean rather than every 30-second "
+"sample, as this section does. Subgrouping removes the short-range correlation but not the slower "
+"oscillation in ``Pulp level``, so the limits also have to be set from the spread of the subgroup "
+"means, as the :ref:`univariate section <APPS_multivariate_monitoring_univariate>` shows."
+msgstr ""
+"**自己相関**\\ 。30 秒ごとのサンプリングでは、連続する観測の間に強い相関が生じます。実際の運用では、この節のように、30 秒ごとのサンプルの一つひとつではなく、4 "
+"分間の群の平均を監視するのが普通です。群に分けると、短い範囲の相関は取り除かれますが、\\ ``Pulp level`` のゆっくりした振動は残ります。そのため、\\ :ref:`単変量の部分 "
+"<APPS_multivariate_monitoring_univariate>`\\ で示したように、限界も群の平均のばらつきから設定する必要があります。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Contribution plots are correlational**. A high :math:`T^2` contribution from ``Upstream pH`` "
+"says that tag is far from its phase-1 level along the directions of the model, not that it is the "
+"*cause* of the change. Diagnosis is for the process engineer with knowledge of the unit operation."
+msgstr ""
+"**寄与プロットが示すのは相関です**\\ 。\\ ``Upstream pH`` の :math:`T^2` への寄与が大きいことは、その変数が、モデルの方向に沿って、フェーズ 1 "
+"での値から遠く離れていることを示しますが、それが変化の\\ **原因**\\ であることを示すわけではありません。診断は、その単位操作についての知識をもつプロセス技術者が行うものです。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Published case studies, from detecting a fault to a system that stays in use"
+msgstr "発表されている事例研究：異常の検出から、使われ続けるシステムまで"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A PCA or PLS model of a process in its normal operation turns many correlated tags into two "
+"monitoring statistics, :math:`T^2` along the model and SPE off it, plus a contribution plot that "
+"names the tags behind an alarm. For the people running the process, that is two charts to watch in"
+" place of one per tag, and a bar plot to read when either chart alarms. The flotation cell has "
+"five tags. The published case studies below apply the same three steps (a :ref:`model of a "
+"reference period <LVM_monitoring>`, :ref:`both statistics on new data "
+"<APPS_multivariate_monitoring_phase2>`, :ref:`contributions at an alarm "
+"<APPS_multivariate_monitoring_contribution>`) to reactors, refineries and dryers with many more "
+"tags."
+msgstr ""
+"正常な運転をしているプロセスの PCA モデルまたは PLS モデルは、相関のある多くの変数を、モデルに沿った :math:`T^2` とモデルから外れた SPE "
+"という二つの監視用の統計量に変え、さらに、警報のもとになった変数を示す寄与プロットを与えます。プロセスを運転する人にとっては、変数ごとに一つずつではなく二つの管理図を見張ればよく、どちらかが警報を出したときに読む棒グラフが一つある、ということです。浮選セルの変数は五つです。以下に挙げる発表された事例研究では、同じ三つの手順（\\"
+" :ref:`基準期間のモデル <LVM_monitoring>`\\ 、\\ :ref:`新しいデータでの両方の統計量 "
+"<APPS_multivariate_monitoring_phase2>`\\ 、\\ :ref:`警報での寄与 "
+"<APPS_multivariate_monitoring_contribution>`\\ ）を、はるかに多くの変数をもつ反応器、製油所、乾燥機に適用しています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Kresta, MacGregor and Marlin (1991) <https://literature.learnche.org/item/9/multivariate-"
+"statistical-monitoring-of-process-operating-performance>`_ set out the scheme as a multivariate "
+"counterpart of the Shewhart chart, on simulations of a fluidized bed reactor and an extractive "
+"distillation column. `MacGregor and Kourti (1995) "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-processes>`_ "
+"and `Kourti and MacGregor (1995) <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_ review the methods for process "
+"data :math:`\\mathbf{X}` together with quality data :math:`\\mathbf{Y}`, for continuous and batch "
+"processes. Both include the monitoring of a continuous polymerization process and of an industrial"
+" batch process; the first adds a mineral processing plant, the second the catalytic cracking "
+"section of a refinery. `Kourti and MacGregor (1996) "
+"<https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-product-"
+"monitoring>`_ set the projection charts beside Hotelling's :math:`T^2` on the original variables, "
+"which suits a small set of variables that are not close to collinear, and illustrate the methods "
+"on a simulated high-pressure low-density polyethylene (LDPE) reactor."
+msgstr ""
+"`Kresta、MacGregor、Marlin（1991） <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__ "
+"は、流動層反応器と抽出蒸留塔のシミュレーションで、シューハート管理図に対応する多変量の方法を示しました。\\ `MacGregor と Kourti（1995） "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-processes>`__"
+" と `Kourti と MacGregor（1995） <https://literature.learnche.org/item/31/process-analysis-monitoring-"
+"and-diagnosis-using-multivariate-projection-methods>`__ は、連続プロセスとバッチプロセスについて、プロセスデータ "
+":math:`\\mathbf{X}` を品質データ :math:`\\mathbf{Y}` "
+"と合わせて扱う手法を概説しています。どちらの論文も、連続重合プロセスの監視と、工業用のバッチプロセスの監視を含みます。前者は選鉱プラントを、後者は製油所の接触分解の工程を加えています。\\ "
+"`Kourti と MacGregor（1996） <https://literature.learnche.org/item/81/multivariate-spc-methods-for-"
+"process-and-product-monitoring>`__ は、射影に基づく管理図を、元の変数についてのホテリングの :math:`T^2` "
+"と並べて示しています。後者は、変数の数が少なく、共線性に近くない場合に適しています。この論文では、高圧法の低密度ポリエチレン（LDPE）反応器のシミュレーションで、手法を説明しています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"On a plant with several units, the tags can be grouped into one block per unit, so that a chart "
+"points to the unit as well as to the tags. `MacGregor and co-workers (1994) "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_ build multiblock PLS charts for each section of a simulated tubular LDPE reactor and for"
+" the reactor as a whole. The website of the :ref:`LDPE data set <LVM-LDPE-case-study>` used in the"
+" PLS exercises points to this paper; the last 4 of its 54 rows show an impurity in the ethylene "
+"feed developing. `Westerhuis, Kourti and MacGregor (1998) "
+"<https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-pca-and-pls-"
+"models>`_ show that consensus PCA and multiblock PLS can be calculated from an ordinary PCA or PLS"
+" when the variables are scaled the same way. `Qin, Valle and Piovoso (2001) "
+"<https://literature.learnche.org/item/165/on-unifying-multiblock-analysis-with-application-to-"
+"decentralized-process-monitoring>`_ use that equivalence to compute block and variable "
+"contributions to SPE and :math:`T^2` from an ordinary model, on an industrial polyester film "
+"process."
+msgstr ""
+"複数の装置があるプラントでは、変数を装置ごとに一つのブロックにまとめることで、管理図から、変数だけでなく装置も特定できるようになります。\\ `MacGregor ら（1994） "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`__ は、シミュレーションによる管型 LDPE 反応器の各区間と反応器全体について、マルチブロック（\\ *multiblock*\\ ）PLS の管理図を作っています。PLS "
+"の演習問題で使う :ref:`LDPE のデータセット <LVM-LDPE-case-study>`\\ のウェブサイトは、この論文を紹介しています。このデータセットの 54 行のうち最後の 4 "
+"行は、エチレンの供給原料に不純物が現れていく様子を示しています。\\ `Westerhuis、Kourti、MacGregor（1998） "
+"<https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-pca-and-pls-"
+"models>`__ は、変数を同じようにスケーリングすれば、コンセンサス PCA（\\ *consensus PCA*\\ ）とマルチブロック PLS を、通常の PCA または PLS "
+"から計算できることを示しています。\\ `Qin、Valle、Piovoso（2001） <https://literature.learnche.org/item/165/on-"
+"unifying-multiblock-analysis-with-application-to-decentralized-process-monitoring>`__ "
+"は、この等価性を使い、工業用のポリエステルフィルムのプロセスで、SPE と :math:`T^2` へのブロックごとの寄与と変数ごとの寄与を、通常のモデルから計算しています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"An alarm on :math:`T^2` or SPE is one number computed from every tag, so it says that the process "
+"has moved but not which tags moved. `Miller, Swanson and Heckler (1998) "
+"<https://literature.learnche.org/item/78/contribution-plots-a-missing-link-in-multivariate-"
+"quality-control>`_ call this a missing link in multivariate quality control, and propose "
+"contribution plots for an individual score and for the residual. The :math:`T^2` contributions "
+"used at the :ref:`flotation alarm <APPS_multivariate_monitoring_contribution>` add the score "
+"contributions over the components, each weighted by its score divided by the score's variance. "
+"`Alvarez, Brandolin and Sánchez (2007) <https://literature.learnche.org/item/21/on-the-variable-"
+"contributions-to-the-d-statistic>`_ split the D-statistic, computed in the original variables "
+"rather than in the scores, into one contribution per variable, which avoids choosing a number of "
+"components, and explain what a negative contribution means. Hotelling's :math:`T^2` is a squared "
+"Mahalanobis distance, and `De Maesschalck, Jouan-Rimbaud and Massart (2000) "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_ set out that distance in the "
+"original variables and in the space of the principal components."
+msgstr ""
+":math:`T^2` や SPE の警報は、すべての変数から計算した一つの数値です。そのため、プロセスが動いたことは分かりますが、どの変数が動いたかは分かりません。\\ "
+"`Miller、Swanson、Heckler（1998） <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`__ "
+"は、これを多変量の品質管理に欠けている部分と呼び、個々のスコアと残差についての寄与プロットを提案しています。\\ :ref:`浮選の警報 "
+"<APPS_multivariate_monitoring_contribution>`\\ で使った :math:`T^2` "
+"への寄与は、スコアへの寄与を成分にわたって足し合わせたもので、それぞれの重みは、そのスコアをスコアの分散で割った値です。\\ `Alvarez、Brandolin、Sánchez（2007） "
+"<https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-statistic>`__ "
+"は、スコアではなく元の変数で計算した D 統計量を、変数ごとに一つの寄与に分けています。この方法では、成分の数を選ぶ必要がありません。また、負の寄与が何を意味するかも説明しています。ホテリングの "
+":math:`T^2` はマハラノビス距離（\\ *Mahalanobis distance*\\ ）の二乗であり、\\ `De Maesschalck、Jouan-"
+"Rimbaud、Massart（2000） <https://literature.learnche.org/item/67/the-mahalanobis-distance>`__ "
+"は、元の変数の空間と主成分の空間でのこの距離を説明しています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A contribution plot names the tags that moved with a fault, not which fault it was. `Yoon and "
+"MacGregor (2001) <https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-"
+"statistical-models-part-i-using-steady-state-fault-signatures>`_ add data from past faults: each "
+"known fault is stored as a direction in the model space and in the residual space, and a new fault"
+" is isolated by the angles between its direction and those in the library. `Yoon and MacGregor "
+"(2000) <https://literature.learnche.org/item/89/statistical-and-causal-model-based-approaches-to-"
+"fault-detection-and-isolation>`_ compare these models from historical data with causal models from"
+" first principles or plant tests, and find that the two approaches differ mainly in the model and "
+"data they are built from, with complementary strengths. Both papers use a simulated continuous "
+"stirred-tank reactor."
+msgstr ""
+"寄与プロットが示すのは、異常とともに動いた変数であり、どの異常だったのかではありません。\\ `Yoon と MacGregor（2001） "
+"<https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-statistical-models-"
+"part-i-using-steady-state-fault-signatures>`__ "
+"は、過去の異常のデータを加えています。既知の異常のそれぞれを、モデル空間での方向と残差空間での方向として保存しておき、新しい異常は、その方向と、保存してある方向との間の角度によって特定します。\\"
+" `Yoon と MacGregor（2000） <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`__ "
+"は、過去のデータから作ったこのようなモデルを、第一原理またはプラントでの試験から作った因果モデルと比較し、二つの方法の主な違いは、もとにするモデルとデータにあり、それぞれの長所は互いに補い合うことを見いだしています。どちらの論文も、シミュレーションによる連続撹拌槽型反応器を使っています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The same models serve troubleshooting from historical data, where nothing is monitored on-line. "
+"`Skagerberg, MacGregor and Kiparissides (1992) "
+"<https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-"
+"polyethylene-reactors>`_ use PLS on a simulated LDPE process to relate the process variables to "
+"each other, to build multivariate control charts, and to build :ref:`inferential models "
+"<APPS_soft_sensors>`. `García-Muñoz and co-workers (2003) "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_ use plant data from an industrial batch dryer to find why its product "
+"often missed the quality specification; the :ref:`batch dryer case study <APPS_batch_case_fmc>` is"
+" built on those data."
+msgstr ""
+"同じモデルは、オンラインでは何も監視しない、過去のデータによるトラブルシューティングにも使えます。\\ `Skagerberg、MacGregor、Kiparissides（1992） "
+"<https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-"
+"polyethylene-reactors>`__ は、シミュレーションによる LDPE プロセスに PLS を使い、プロセス変数どうしの関係を調べ、多変量の管理図を作り、\\ "
+":ref:`推論モデル <APPS_soft_sensors>`\\ を構築しています。\\ `García-Muñoz ら（2003） "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__ は、工業用のバッチ乾燥機のプラントデータを使い、製品が品質の規格を外れることが多かった理由を見つけています。\\ "
+":ref:`バッチ乾燥機の事例研究 <APPS_batch_case_fmc>`\\ は、そのデータに基づいています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Running such a system on a plant raises questions that a simulation does not. `Kourti (2002) "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_ reviews on-line systems on large industrial processes, with the pitfalls at "
+"each stage from data acquisition through modelling to on-line use. `Kourti (2003) "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_ covers batch "
+"operations and the startups and grade changes of continuous plants, where the tags are related "
+"over time as well as to each other, and how such data should be stored. `Kourti (2005) "
+"<https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-process-"
+"control-and-multivariate-statistical-process-control-in-industry>`_ shows that compressing and "
+"reconstructing each tag on its own can create correlations that the process does not have. "
+"`Miletic and co-workers (2004) <https://literature.learnche.org/item/18/an-industrial-perspective-"
+"on-implementing-on-line-applications-of-multivariate-statistics>`_ draw on their own on-line "
+"installations to set out the technical and non-technical factors in building an application that "
+"stays in use."
+msgstr ""
+"このようなシステムをプラントで運用すると、シミュレーションでは生じない問題が出てきます。\\ `Kourti（2002） "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`__ は、大規模な工業プロセスでのオンラインのシステムを概説し、データの収集からモデリング、オンラインでの使用までの各段階での注意点を示しています。\\ "
+"`Kourti（2003） <https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-"
+"data-and-projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`__ "
+"は、バッチの運転と、連続プラントのスタートアップや銘柄の切り替えを扱っています。これらの場合、変数は互いに関係するだけでなく、時間的にも関係があります。この論文では、そのようなデータをどのように保存すべきかも論じています。\\"
+" `Kourti（2005） <https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-"
+"process-control-and-multivariate-statistical-process-control-in-industry>`__ "
+"は、変数を一つずつ単独で圧縮して復元すると、プロセスにはない相関が生じうることを示しています。\\ `Miletic ら（2004） "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`__ "
+"は、自分たちが導入したオンラインのシステムの経験に基づいて、使われ続けるアプリケーションを作るための技術的な要因と技術以外の要因を説明しています。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Further reading"
+msgstr "参考文献"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Foundational MSPC papers"
+msgstr "MSPC の基礎となる論文"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"James V. Kresta, John F. MacGregor and Thomas E. Marlin, \"`Multivariate statistical monitoring of"
+" process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`_\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+msgstr ""
+"James V. Kresta, John F. MacGregor and Thomas E. Marlin, \"`Multivariate statistical monitoring of"
+" process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor and Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`_\", *Control Engineering Practice*, **3**, 403-414, 1995."
+msgstr ""
+"John F. MacGregor and Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`__\", *Control Engineering Practice*, **3**, 403-414, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_\", *Chemometrics and Intelligent"
+" Laboratory Systems*, **28**, 3-21, 1995."
+msgstr ""
+"Theodora Kourti and John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **28**, 3-21, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Multivariate SPC methods for process and product "
+"monitoring <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`_\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+msgstr ""
+"Theodora Kourti and John F. MacGregor, \"`Multivariate SPC methods for process and product "
+"monitoring <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`__\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`_\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`__\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_\", *IEEE Control Systems*, **22**, 10-25, 2002."
+msgstr ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`__\", *IEEE Control Systems*, **22**, 10-25, 2002."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+msgstr ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`__\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`_\", *International Journal of Adaptive Control and Signal Processing*, **19**, 213-246,"
+" 2005."
+msgstr ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`__\", *International Journal of Adaptive Control and Signal Processing*, **19**, "
+"213-246, 2005."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Fault detection and diagnosis"
+msgstr "異常の検出と診断"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`_\", *AIChE Journal*, **46**, 1813-1824, 2000."
+msgstr ""
+"Seongkyu Yoon and John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`__\", *AIChE Journal*, **46**, 1813-1824, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part "
+"I: Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-"
+"with-multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`_\", *Journal of "
+"Process Control*, **11**, 387-400, 2001."
+msgstr ""
+"Seongkyu Yoon and John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part "
+"I: Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-"
+"with-multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`__\", *Journal of"
+" Process Control*, **11**, 387-400, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Paige Miller, Ronald E. Swanson and Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`_\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+msgstr ""
+"Paige Miller, Ronald E. Swanson and Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`__\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carlos R. Alvarez, Adriana Brandolin and Mabel C. Sánchez, \"`On the variable contributions to the"
+" D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`_\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+msgstr ""
+"Carlos R. Alvarez, Adriana Brandolin and Mabel C. Sánchez, \"`On the variable contributions to the"
+" D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`__\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud and D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+msgstr ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud and D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joe Qin, Sergio Valle and Michael J. Piovoso, \"`On unifying multiblock analysis with application "
+"to decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`_\", *Journal of "
+"Chemometrics*, **15**, 715-742, 2001."
+msgstr ""
+"Joe Qin, Sergio Valle and Michael J. Piovoso, \"`On unifying multiblock analysis with application "
+"to decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`__\", *Journal of "
+"Chemometrics*, **15**, 715-742, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Industrial troubleshooting case studies"
+msgstr "産業でのトラブルシューティングの事例研究"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Bert Skagerberg, John F. MacGregor and Costas Kiparissides, \"`Multivariate data analysis applied "
+"to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`_\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+msgstr ""
+"Bert Skagerberg, John F. MacGregor and Costas Kiparissides, \"`Multivariate data analysis applied "
+"to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`__\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, \"`Process "
+"monitoring and diagnosis by multiblock PLS methods "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_\", *AIChE Journal*, **40**, 826-838, 1994."
+msgstr ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, \"`Process "
+"monitoring and diagnosis by multiblock PLS methods "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`__\", *AIChE Journal*, **40**, 826-838, 1994."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik and Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`_\", *Journal of Process Control*, **14**, 821-836, 2004."
+msgstr ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik and Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`__\", *Journal of Process Control*, **14**, 821-836, "
+"2004."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Theses (McMaster University)"
+msgstr "学位論文（McMaster University）"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`_, Masters thesis, 1991."
+msgstr ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`__\\ 、修士論文、1991。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`_, Ph.D thesis, 2000."
+msgstr ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`__\\ 、博士論文、2000。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`_, "
+"Ph.D thesis, 2006."
+msgstr ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`__\\ "
+"、博士論文、2006。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`_, Masters thesis, 2011."
+msgstr ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`__\\ 、修士論文、2011。"

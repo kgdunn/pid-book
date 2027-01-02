@@ -1,0 +1,726 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Investigating an existing linear model"
+msgstr "Investigação de um modelo linear existente"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Summary so far"
+msgstr "Resumo até aqui"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We have introduced the linear model, :math:`y = \\beta_0 + \\beta_1 x + \\epsilon` and shown how "
+"to estimate the 2 model parameters, :math:`b_0 = \\hat{\\beta}_0` and :math:`b_1 = "
+"\\hat{\\beta}_1`. This can be done on any data set without any additional assumptions. But, in "
+"order to calculate confidence intervals so we can better understand our model's performance, we "
+"must make several assumptions of the data. In the next sections we will learn how to interpret "
+"various plots that indicate when these assumptions are violated."
+msgstr ""
+"Apresentamos o modelo linear, :math:`y = \\beta_0 + \\beta_1 x + \\epsilon`, e mostramos como "
+"estimar os 2 parâmetros do modelo, :math:`b_0 = \\hat{\\beta}_0` e :math:`b_1 = \\hat{\\beta}_1`. "
+"Isso pode ser feito com qualquer conjunto de dados, sem nenhuma suposição adicional. Mas, para "
+"calcular intervalos de confiança e assim entender melhor o desempenho do nosso modelo, precisamos "
+"fazer várias suposições sobre os dados. Nas próximas seções, aprenderemos a interpretar vários "
+"gráficos que indicam quando essas suposições são violadas."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Along the way, while investigating these assumptions, we will introduce some new topics:"
+msgstr ""
+"Ao longo do caminho, enquanto investigamos essas suposições, apresentaremos alguns temas novos:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Transformations of the raw data to better meet our assumptions"
+msgstr "Transformações dos dados brutos para que atendam melhor às nossas suposições"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Leverage, outliers, influence and discrepancy of the observations"
+msgstr "Alavancagem, valores atípicos, influência e discrepância das observações"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Inclusion of additional terms in the linear model (multiple linear regression, MLR)"
+msgstr "Inclusão de termos adicionais no modelo linear (regressão linear múltipla, MLR)"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The use of training and testing data"
+msgstr "O uso de dados de treinamento e de teste"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is a common theme in any modelling work that the most informative plots are those of the "
+"residuals - the unmodelled component of our data.  We expect to see no structure in the residuals,"
+" and since the human eye is excellent at spotting patterns in plots, it is no surprise that "
+"various types of :index:`residual plots` are used to diagnose problems with our model."
+msgstr ""
+"É um tema comum em qualquer trabalho de modelagem que os gráficos mais informativos sejam os dos "
+"resíduos, o componente dos nossos dados que o modelo não representa. Não esperamos ver nenhuma "
+"estrutura nos resíduos e, como o olho humano é excelente para perceber padrões em gráficos, não "
+"surpreende que vários tipos de :index:`gráficos de resíduos <residual plots>` sejam usados para "
+"diagnosticar problemas no nosso modelo."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Testing the model on unseen data"
+msgstr "Teste do modelo com dados não vistos"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The residual statistics on the building data give one view of the model. A more demanding "
+"assessment is the residuals on data that the model has **never seen**. Continuing the "
+":ref:`distillation example <LS_single_x_sklearn_distillation>`, where we held out the rows from "
+"index 150 onward as the testing partition, we can call ``.predict(...)`` again, but on the test "
+"set:"
+msgstr ""
+"As estatísticas dos resíduos nos dados de construção dão uma visão do modelo. Uma avaliação mais "
+"exigente são os resíduos em dados que o modelo **nunca viu**. Continuando o :ref:`exemplo da "
+"destilação <LS_single_x_sklearn_distillation>`, em que separamos as linhas a partir do índice 150 "
+"como partição de teste, podemos chamar ``.predict(...)`` de novo, mas com o conjunto de teste:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If the testing-data error is much larger than the building-data error, or if the residual time "
+"series shows an obvious drift, then the model has not generalized: there is structure in the data "
+"that is not captured by ``InvTemp3`` alone. The remedy is to add more explanatory variables, which"
+" is the topic of the :ref:`section on multiple linear regression <LS_multiple_X_MLR>`."
+msgstr ""
+"Se o erro nos dados de teste for muito maior do que o erro nos dados de construção, ou se a série "
+"temporal dos resíduos mostrar uma deriva evidente, o modelo não generalizou: há estrutura nos "
+"dados que ``InvTemp3`` sozinha não capta. A solução é acrescentar mais variáveis explicativas, que"
+" é o tema da :ref:`seção sobre regressão linear múltipla <LS_multiple_X_MLR>`."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here the testing-data error is no larger than the building-data error: the root mean square error "
+"of the testing residuals is 2.01 kPa, against a standard deviation of 2.92 kPa for the building "
+"residuals. The testing residuals are offset, though: their average is :math:`-0.78` kPa, so the "
+"model over-predicts on the later rows."
+msgstr ""
+"Aqui, o erro nos dados de teste não é maior do que o erro nos dados de construção: a raiz do erro "
+"quadrático médio dos resíduos de teste é 2,01 kPa, comparada com um desvio padrão de 2,92 kPa para"
+" os resíduos de construção. No entanto, os resíduos de teste estão deslocados: a sua média é "
+":math:`-0.78` kPa, de modo que o modelo prediz valores altos demais nas linhas finais."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The assumption of normally distributed errors"
+msgstr "A suposição de erros com distribuição normal"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We look for normally distributed errors because the confidence intervals derived earlier rely on "
+"the :math:`t`-distribution, which assumes the errors are normal. Non-normal errors, most often a "
+"few large residuals in the tails, inflate the standard error :math:`S_E` and the other variances "
+"that depend on :math:`S_E`, such as :math:`\\mathcal{V}(b_1)`, and put their interpretation in "
+"doubt. This might, for example, lead us to infer that a slope coefficient is not important when it"
+" actually is."
+msgstr ""
+"Procuramos erros com distribuição normal porque os intervalos de confiança deduzidos antes se "
+"baseiam na distribuição :math:`t`, que supõe que os erros são normais. Erros não normais, na "
+"maioria das vezes alguns resíduos grandes nas caudas, aumentam o erro padrão :math:`S_E` e as "
+"outras variâncias que dependem de :math:`S_E`, como :math:`\\mathcal{V}(b_1)`, e põem em dúvida a "
+"sua interpretação. Isso poderia, por exemplo, nos levar a concluir que um coeficiente de "
+"inclinação não é importante quando, na verdade, ele é."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This is one of the easiest assumptions to verify: use a :index:`q-q plot <pair: q-q plot; "
+"residuals>` (see the :ref:`univariate review <univariate_check_for_normality_qqplot>`) to assess "
+"the distribution of the residuals. Do *not* plot the residuals in sequence or some other order to "
+"verify normality - it is extremely difficult to see that. A q-q plot highlights very clearly when "
+"tails from the residuals are too heavy. A histogram may also be used, but for real data sets, the "
+"choice of bin width can dramatically distort the interpretation - rather use a q-q plot. The code "
+"below draws one for the residuals of the distillation model; the :ref:`studentized residuals <LS-"
+"studentized-residuals>` can be used in place of the raw residuals."
+msgstr ""
+"Esta é uma das suposições mais fáceis de verificar: use um :index:`gráfico q-q <pair: q-q plot; "
+"residuals>` (veja a :ref:`revisão univariada <univariate_check_for_normality_qqplot>`) para "
+"avaliar a distribuição dos resíduos. *Não* represente os resíduos em sequência nem em nenhuma "
+"outra ordem para verificar a normalidade: assim é extremamente difícil percebê-la. Um gráfico q-q "
+"destaca com muita clareza quando as caudas dos resíduos são pesadas demais. Também se pode usar um"
+" histograma, mas, com conjuntos de dados reais, a escolha da largura das classes pode distorcer "
+"drasticamente a interpretação; é melhor usar um gráfico q-q. O código abaixo desenha um para os "
+"resíduos do modelo da destilação; os :ref:`resíduos studentizados <LS-studentized-residuals>` "
+"podem ser usados no lugar dos resíduos brutos."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "If the residuals appear non-normal, then attempt the following:"
+msgstr "Se os resíduos não parecerem normais, tente o seguinte:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Remove the outlying observation(s) in the tails, but only after careful investigation whether that"
+" :index:`outlier` really was unusual"
+msgstr ""
+"Remova a observação ou as observações atípicas nas caudas, mas só depois de investigar com cuidado"
+" se esse :index:`valor atípico <outlier>` era mesmo incomum"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Use a suitable transformation of the y-variable"
+msgstr "Use uma transformação adequada da variável y"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Add :ref:`additional terms to the least squares model <LS_multiple_X_MLR>`"
+msgstr "Acrescente :ref:`termos adicionais ao modelo de mínimos quadrados <LS_multiple_X_MLR>`"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The simple example shown here builds a model that predicts the price of a used vehicle using only "
+"the mileage as an explanatory variable. The data are from Shonda Kuiper, \"`Introduction to "
+"Multiple Regression: How Much Is Your Car Worth? "
+"<https://doi.org/10.1080/10691898.2008.11889579>`_\", *Journal of Statistics Education*, **16** "
+"(3), 2008."
+msgstr ""
+"O exemplo simples mostrado aqui constrói um modelo que prediz o preço de um veículo usado com "
+"apenas a quilometragem como variável explicativa. Os dados são de Shonda Kuiper, \"`Introduction "
+"to Multiple Regression: How Much Is Your Car Worth? "
+"<https://doi.org/10.1080/10691898.2008.11889579>`__\", *Journal of Statistics Education*, **16** "
+"(3), 2008."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots for the used vehicle model, before and after removing the outlying cars"
+msgstr ""
+"Gráficos q-q dos resíduos do modelo de veículos usados, antes e depois de remover os carros "
+"atípicos"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The group of outliers were due to 10 observations of a certain class of vehicle (Cadillac "
+"convertibles) that distorted the model. We removed these observations, which now limits our model "
+"to be useful only for other vehicle types, but we gain a smaller standard error and a tighter "
+"confidence interval. These residuals are still very non-normal though."
+msgstr ""
+"O grupo de valores atípicos se devia a 10 observações de uma determinada classe de veículo "
+"(Cadillac conversíveis) que distorciam o modelo. Removemos essas observações; com isso, o nosso "
+"modelo passa a ser útil apenas para outros tipos de veículo, mas obtemos um erro padrão menor e um"
+" intervalo de confiança mais estreito. Mesmo assim, esses resíduos ainda estão muito longe da "
+"normalidade."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The slope coefficient (*interpretation*: each extra mile on the odometer reduces the sale price on"
+" average by 15 to 17 cents) has a tighter confidence interval after removing those unusual "
+"observations."
+msgstr ""
+"O coeficiente de inclinação (*interpretação*: cada milha adicional no hodômetro reduz o preço de "
+"venda, em média, em 15 a 17 centavos) tem um intervalo de confiança mais estreito depois de "
+"remover essas observações incomuns."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Removing the Cadillac cars from our model indicates that there is more than just mileage that "
+"affect their resale value. In fact, the lack of normality, and structure in the residuals leads us"
+" to ask which other explanatory variables can be included in the model."
+msgstr ""
+"Remover os carros Cadillac do nosso modelo indica que não é só a quilometragem que afeta o valor "
+"de revenda. De fato, a falta de normalidade e a estrutura nos resíduos nos levam a perguntar que "
+"outras variáveis explicativas podem ser incluídas no modelo."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In the next fictitious example the |y|-variable is non-linearly related to the |x|-variable. This "
+"non-linearity in the |y| shows up as non-normality in the residuals if only a linear model is "
+"used. The residuals become more normally distributed when using a square root transformation of "
+"the |y| before building the linear model."
+msgstr ""
+"No próximo exemplo, fictício, a variável |y| tem uma relação não linear com a variável |x|. Essa "
+"não linearidade em |y| aparece como não normalidade nos resíduos se for usado apenas um modelo "
+"linear. Os resíduos ficam mais próximos da distribuição normal quando se aplica uma transformação "
+"de raiz quadrada a |y| antes de construir o modelo linear."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots before and after a square root transformation of y"
+msgstr "Gráficos q-q dos resíduos antes e depois de uma transformação de raiz quadrada de y"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"More discussion about transformations of the data is given in the section on :ref:`model linearity"
+" <LS-model-linearity>`."
+msgstr ""
+"As transformações dos dados são discutidas com mais detalhes na seção sobre a :ref:`linearidade do"
+" modelo <LS-model-linearity>`."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Non-constant error variance"
+msgstr "Variância não constante do erro"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is common in many situations that the variability in |y| increases or decreases as |y| is "
+"increased (e.g. certain properties are more consistently measured at low levels than at high "
+"levels). Similarly, variability in |y| increases or decreases as |x| is increased (e.g. as "
+"temperature, |x|, increases the variability of a particular |y| increases)."
+msgstr ""
+"Em muitas situações é comum que a variabilidade de |y| aumente ou diminua à medida que |y| aumenta"
+" (por exemplo, certas propriedades são medidas de forma mais consistente em níveis baixos do que "
+"em níveis altos). Da mesma forma, a variabilidade de |y| pode aumentar ou diminuir à medida que "
+"|x| aumenta (por exemplo, quando a temperatura, |x|, aumenta, a variabilidade de um determinado "
+"|y| aumenta)."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When the assumption of constant error variance is violated (i.e. having :index:`non-constant error"
+" variance`), the :index:`standard error`, :math:`S_E`, is only an average of the differing "
+"variances. The formulas for the confidence intervals of the coefficients and for the prediction "
+"interval, which depend on the standard error, then no longer hold: the intervals can be too narrow"
+" or too wide. The coefficient estimates themselves remain unbiased. Fortunately, it is only "
+"problematic if the non-constant variance is extreme, so we can tolerate minor violations of this "
+"assumption."
+msgstr ""
+"Quando a suposição de variância constante do erro é violada (ou seja, quando há uma "
+":index:`variância não constante do erro <non-constant error variance>`), o :index:`erro padrão "
+"<standard error>`, :math:`S_E`, é apenas uma média das diferentes variâncias. As fórmulas dos "
+"intervalos de confiança dos coeficientes e do intervalo de predição, que dependem do erro padrão, "
+"deixam então de valer: os intervalos podem ser estreitos demais ou largos demais. As próprias "
+"estimativas dos coeficientes continuam não viesadas. Felizmente, isso só é problemático se a "
+"variância não constante for extrema; por isso, podemos tolerar pequenas violações dessa suposição."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "To detect this problem you should plot:"
+msgstr "Para detectar esse problema, represente:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the predicted values of |y| (on the x-axis) against the residuals (y-axis)"
+msgstr "os valores preditos de |y| (no eixo x) e os resíduos (no eixo y)"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the |x| values against the residuals (y-axis)"
+msgstr "os valores de |x| e os resíduos (no eixo y)"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This problem reveals itself by showing a fan shape across the plot; an example is shown in the "
+"figure."
+msgstr "Esse problema se revela por um formato de leque no gráfico; a figura mostra um exemplo."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Fan-shaped residuals indicating non-constant error variance"
+msgstr "Resíduos em formato de leque, que indicam uma variância não constante do erro"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"To counteract this problem one can use :index:`weighted least squares <pair: weighted least "
+"squares; WLS>`, with smaller weights on the high-variance observations. Weighted least squares "
+"minimizes :math:`f(\\mathrm{b}) = \\sum_i^n{w_ie_i^2}`, with a different weight :math:`w_i` for "
+"each error term; choosing each weight inversely proportional to the error variance of that "
+"observation, :math:`w_i \\propto 1/\\sigma_i^2`, gives every weighted error term the same "
+"variance, so the constant-variance assumption holds for the weighted problem, and the noisier "
+"observations count for less. More on this topic can be found in the book by Draper and Smith (p "
+"224 to 229, 3rd edition)."
+msgstr ""
+"Para compensar esse problema, pode-se usar os :index:`mínimos quadrados ponderados <pair: weighted"
+" least squares; WLS>`, com pesos menores para as observações de alta variância. Os mínimos "
+"quadrados ponderados minimizam :math:`f(\\mathrm{b}) = \\sum_i^n{w_ie_i^2}`, com um peso diferente"
+" :math:`w_i` para cada termo de erro; ao escolher cada peso inversamente proporcional à variância "
+"do erro daquela observação, :math:`w_i \\propto 1/\\sigma_i^2`, todos os termos de erro ponderados"
+" passam a ter a mesma variância; assim, a suposição de variância constante vale para o problema "
+"ponderado, e as observações mais ruidosas contam menos. Há mais sobre esse tema no livro de Draper"
+" e Smith (p 224 a 229, 3ª edição)."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Lack of independence in the data"
+msgstr "Falta de independência nos dados"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The assumption of :index:`independence <single: independence in least squares>` in the data "
+"requires that values in the |y| variable are independent. Given that we have assumed the |x| "
+"variable to be fixed, this implies that the errors, :math:`\\epsilon_i`, are independent of each "
+"other; we check this on the residuals, :math:`e_i`. Independence was required in the derivation of"
+" the standard errors: it is what allowed the variance of a sum to be written as the sum of the "
+"variances, with no covariance terms."
+msgstr ""
+"A suposição de :index:`independência <single: independence in least squares>` nos dados exige que "
+"os valores da variável |y| sejam independentes. Como supusemos que a variável |x| é fixa, isso "
+"implica que os erros, :math:`\\epsilon_i`, são independentes entre si; verificamos isso nos "
+"resíduos, :math:`e_i`. A independência foi necessária na dedução dos erros padrão: foi ela que "
+"permitiu escrever a variância de uma soma como a soma das variâncias, sem termos de covariância."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Data are not independent when they are correlated with each other. This is common on slow moving "
+"processes: for example, measurements taken from a large reactor are unlikely to change much from "
+"one minute to the next."
+msgstr ""
+"Os dados não são independentes quando estão correlacionados entre si. Isso é comum em processos "
+"lentos: por exemplo, é pouco provável que as medições feitas em um reator grande mudem muito de um"
+" minuto para o outro."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Treating this problem properly comes under the topic of time-series analysis, for which a number "
+"of excellent textbooks exist, in particular the one by Box and Jenkins. But we will show how to "
+"detect autocorrelation, and provide a make-shift solution to avoid it."
+msgstr ""
+"O tratamento adequado desse problema pertence à análise de séries temporais, sobre a qual existem "
+"vários livros-texto excelentes, em particular o de Box e Jenkins. Mas mostraremos como detectar a "
+"autocorrelação e daremos uma solução provisória para evitá-la."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If you suspect that there may be lack of independence, use plots of the residuals in time order. "
+"Look for patterns such as slow drifts, or rapid criss-crossing of the zero axis."
+msgstr ""
+"Se você suspeitar que pode haver falta de independência, use gráficos dos resíduos em ordem "
+"temporal. Procure padrões como derivas lentas ou cruzamentos rápidos do eixo zero."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residuals plotted in time order showing unmodelled dynamics"
+msgstr ""
+"Resíduos representados em ordem temporal, que mostram uma dinâmica que o modelo não representa"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"One way around the autocorrelation is to subsample - keep one sample and skip the next :math:`k`, "
+"where :math:`k` is the gap between the points that are kept. How do we know how large a gap to "
+"leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ of the"
+" residuals to determine how many samples. You can use the ``autocorrelation(...)`` function in "
+"``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with "
+"its approximate standard error: a lag is significant when its autocorrelation is more than about "
+"two standard errors from zero. Calculating the autocorrelation accurately requires a large data "
+"set, which is a requirement anyway if you need to subsample your data to obtain independence."
+msgstr ""
+"Uma maneira de contornar a autocorrelação é usar uma subamostra: manter uma amostra e pular as "
+"próximas :math:`k`, em que :math:`k` é o espaçamento entre os pontos mantidos. Como sabemos que "
+"espaçamento deixar? Use a `função de autocorrelação "
+"<https://en.wikipedia.org/wiki/Autocorrelation>`__ dos resíduos para determinar quantas amostras "
+"pular. Você pode usar a função ``autocorrelation(...)`` de ``process_improve.univariate``, que "
+"retorna a autocorrelação em cada defasagem (*lag*) que você pedir, com o seu erro padrão "
+"aproximado: uma defasagem é significativa quando a sua autocorrelação está a mais de cerca de dois"
+" erros padrão de zero. Calcular a autocorrelação com exatidão exige um conjunto de dados grande, "
+"que de qualquer forma é necessário se você precisa tomar uma subamostra dos dados para obter "
+"independência."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the "
+"first case you would have to leave at least 16 samples between each sub-sample, while the second "
+"and third cases require a gap of 1 sample, i.e. use only every second data point. The number of "
+"significant lags is a lower bound on the gap. The significance band narrows as more observations "
+"are used, so a longer series from the same process shows more significant lags; the aim is a gap "
+"at which the autocorrelation is close to zero."
+msgstr ""
+"Aqui estão alguns exemplos do gráfico de autocorrelação, cada um calculado com 100 observações: no"
+" primeiro caso, você teria de deixar pelo menos 16 amostras entre um ponto da subamostra e o "
+"seguinte, enquanto o segundo e o terceiro casos exigem um espaçamento de 1 amostra, ou seja, usar "
+"apenas um de cada dois dados. O número de defasagens significativas é um limite inferior para o "
+"espaçamento. A faixa de significância se estreita à medida que se usam mais observações; por isso,"
+" uma série mais longa do mesmo processo mostra mais defasagens significativas. O que se busca é um"
+" espaçamento em que a autocorrelação esteja próxima de zero."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Three examples of autocorrelation function plots with different lag structures"
+msgstr ""
+"Três exemplos de gráficos da função de autocorrelação com diferentes estruturas de defasagem"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin-Watson test; "
+"autocorrelation>`. For more on this test see the book by Draper and Smith (Chapter 7, 3rd "
+"edition). Its statistic is :math:`d = \\dfrac{\\sum_t{(e_t - e_{t-1})^2}}{\\sum_t{e_t^2}}`, which "
+"is approximately :math:`2(1 - r_1)`, where :math:`r_1` is the correlation between each residual "
+"and the one before it: near 2 for independent residuals, towards 0 for positive autocorrelation "
+"and towards 4 for negative autocorrelation. The ``statsmodels`` library calculates it with "
+"``sm.stats.durbin_watson(residuals)``. Try generating autocorrelation of varying strength "
+"(positive, e.g. ``phi_long = 0.80`` and negative, e.g. ``phi_long = -0.75``) in the code below. "
+"Inspect the plots which are generated as a result, especially the time order plot: get a feeling "
+"for what a strong and weak positive/negative correlation looks like in the time order."
+msgstr ""
+"Outro teste de autocorrelação é o :index:`teste de Durbin-Watson <pair: Durbin-Watson test; "
+"autocorrelation>`. Para saber mais sobre esse teste, veja o livro de Draper e Smith (Capítulo 7, "
+"3ª edição). A sua estatística é :math:`d = \\dfrac{\\sum_t{(e_t - e_{t-1})^2}}{\\sum_t{e_t^2}}`, "
+"que é aproximadamente :math:`2(1 - r_1)`, em que :math:`r_1` é a correlação entre cada resíduo e o"
+" anterior: perto de 2 para resíduos independentes, na direção de 0 para autocorrelação positiva e "
+"na direção de 4 para autocorrelação negativa. A biblioteca ``statsmodels`` a calcula com "
+"``sm.stats.durbin_watson(residuals)``. Experimente gerar autocorrelação de intensidade variada "
+"(positiva, por exemplo, ``phi_long = 0.80``, e negativa, por exemplo, ``phi_long = -0.75``) no "
+"código abaixo. Examine os gráficos gerados, em especial o gráfico em ordem temporal, para ter uma "
+"ideia do aspecto de uma correlação positiva ou negativa, forte ou fraca, na ordem temporal."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Two autocorrelated series can appear strongly related"
+msgstr "Duas séries autocorrelacionadas podem parecer fortemente relacionadas"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The consequences of ignoring the independence assumption can be severe. A well-known case is the "
+"paper by Coen, Gomme and Kendall (*Lagged relationships in economic forecasting*, Journal of the "
+"Royal Statistical Society A, **132**, 133-163, 1969), which reported least squares models that "
+"appeared to forecast the Financial Times share index from lagged economic series such as car "
+"production. Box and Newbold (*Some comments on a paper of Coen, Gomme and Kendall*, same journal, "
+"**134**, 229-240, 1971) showed that the apparently significant relationships were an artifact of "
+"the assumed error structure: each series was strongly autocorrelated, and once that "
+"autocorrelation was modelled, the evidence for a relationship disappeared."
+msgstr ""
+"As consequências de ignorar a suposição de independência podem ser graves. Um caso bem conhecido é"
+" o artigo de Coen, Gomme e Kendall (*Lagged relationships in economic forecasting*, Journal of the"
+" Royal Statistical Society A, **132**, 133-163, 1969), que apresentou modelos de mínimos quadrados"
+" que pareciam prever o índice de ações do Financial Times a partir de séries econômicas defasadas,"
+" como a produção de automóveis. Box e Newbold (*Some comments on a paper of Coen, Gomme and "
+"Kendall*, mesma revista, **134**, 229-240, 1971) mostraram que as relações aparentemente "
+"significativas eram um artefato da estrutura suposta para o erro: cada série era fortemente "
+"autocorrelacionada e, depois que essa autocorrelação foi modelada, a evidência de uma relação "
+"desapareceu."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The effect is straightforward to reproduce. Consider two *independent* random walks: each value is"
+" the previous value plus fresh random noise, so each series is strongly autocorrelated, like many "
+"slow-moving process measurements. Regressing one on the other produces what looks like a strong "
+"model:"
+msgstr ""
+"O efeito é fácil de reproduzir. Considere dois passeios aleatórios (*random walks*) "
+"*independentes*: cada valor é o valor anterior mais um novo ruído aleatório, de modo que cada "
+"série é fortemente autocorrelacionada, como muitas medições de processos lentos. A regressão de "
+"uma série sobre a outra produz o que parece ser um modelo forte:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The p-value from the first regression is not interpretable: its derivation assumed independent "
+"errors, and the Durbin-Watson statistic shows that assumption fails here. Differencing the series "
+"is the way to restore independence for a random-walk-like signal. The subsampling approach "
+":ref:`described in this section <LS-autocorrelation-test>` helps only when the autocorrelation "
+"dies out after a number of lags. For a random walk it does not: every :math:`k^\\text{th}` value "
+"of a random walk is again a random walk, so the subsampled series are as strongly autocorrelated "
+"as the original ones."
+msgstr ""
+"O valor-p da primeira regressão não pode ser interpretado: a sua dedução supôs erros "
+"independentes, e a estatística de Durbin-Watson mostra que essa suposição não se cumpre aqui. A "
+"maneira de restaurar a independência em um sinal parecido com um passeio aleatório é diferenciar a"
+" série, isto é, usar as diferenças entre valores consecutivos. A abordagem da subamostra "
+":ref:`descrita nesta seção <LS-autocorrelation-test>` só ajuda quando a autocorrelação desaparece "
+"depois de certo número de defasagens. Em um passeio aleatório, ela não desaparece: ao tomar cada "
+":math:`k^\\text{th}` valor de um passeio aleatório, obtém-se de novo um passeio aleatório; por "
+"isso, as séries subamostradas são tão fortemente autocorrelacionadas quanto as originais."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Linearity of the model (incorrect model specification)"
+msgstr "Linearidade do modelo (especificação incorreta do modelo)"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Recall that the linear model is just a tool to either learn more about our data, or to make "
+"predictions. Many cases of practical interest are from systems where the general theory is either "
+"unknown, or too complex, or known to be non-linear."
+msgstr ""
+"Lembre-se de que o modelo linear é apenas uma ferramenta para aprender mais sobre os nossos dados "
+"ou para fazer predições. Muitos casos de interesse prático vêm de sistemas cuja teoria geral é "
+"desconhecida, complexa demais ou sabidamente não linear."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Certain cases of non-linearity can be dealt with by simple transformations of the raw data: use a "
+"**non-linear transformation** of the raw data and then build a *linear model* as usual. An "
+"alternative method which fits the non-linear function, using concepts of optimization, by "
+"minimizing the sum of squares is called non-linear regression, and is not covered in this book. "
+"Again the book by Draper and Smith (Chapter 24, 3rd edition), may be consulted if this topic is of"
+" further interest to you. Let's take a look at a few examples."
+msgstr ""
+"Certos casos de não linearidade podem ser tratados com transformações simples dos dados brutos: "
+"use uma **transformação não linear** dos dados brutos e depois construa um *modelo linear*, como "
+"de costume. Um método alternativo, que ajusta a função não linear com conceitos de otimização, "
+"minimizando a soma de quadrados, é chamado de regressão não linear e não é abordado neste livro. "
+"Também aqui você pode consultar o livro de Draper e Smith (Capítulo 24, 3ª edição) se quiser saber"
+" mais sobre esse tema. Vejamos alguns exemplos."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We saw earlier a case where a square-root transformation of the |y| variable made the residuals "
+"more normally distributed. There is in fact a sequence of transformations that can be tried to "
+"modify the distribution of a single variable: :math:`x_\\text{transformed} \\leftarrow "
+"x^p_\\text{original}`."
+msgstr ""
+"Vimos antes um caso em que uma transformação de raiz quadrada da variável |y| aproximou os "
+"resíduos da distribuição normal. Existe, na verdade, uma sequência de transformações que se podem "
+"experimentar para modificar a distribuição de uma única variável: :math:`x_\\text{transformed} "
+"\\leftarrow x^p_\\text{original}`."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes from 1 and higher, say 1.5, 1.75, 2.0, *etc*, it compresses small values of "
+":math:`x` and inflates larger values."
+msgstr ""
+"Quando :math:`p` vai de 1 para valores maiores, digamos 1,5; 1,75; 2,0; *etc.*, a transformação "
+"comprime os valores pequenos de :math:`x` e amplia os valores maiores."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes down from 1, 0.5 (:math:`\\sqrt{x}`), 0.25, -0.5, -1.0 (:math:`1/x`), -1.5, "
+"-2.0, *etc*, it compresses large values of :math:`x` and inflates smaller values. These powers "
+"need positive values of :math:`x`. A negative :math:`p` also reverses the order of the values, so "
+"the largest :math:`x` becomes the smallest; using :math:`-x^p` keeps the order."
+msgstr ""
+"Quando :math:`p` diminui a partir de 1, isto é, 0,5 (:math:`\\sqrt{x}`); 0,25; -0,5; -1,0 "
+"(:math:`1/x`); -1,5; -2,0; *etc.*, a transformação comprime os valores grandes de :math:`x` e "
+"amplia os valores menores. Essas potências precisam de valores positivos de :math:`x`. Um "
+":math:`p` negativo também inverte a ordem dos valores, de modo que o maior :math:`x` passa a ser o"
+" menor; usar :math:`-x^p` mantém a ordem."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The case of :math:`\\log(x)` approximates :math:`p=0` in terms of the severity of the "
+"transformation."
+msgstr ""
+"O caso de :math:`\\log(x)` equivale aproximadamente a :math:`p=0` quanto à intensidade da "
+"transformação."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In other instances we may know from first-principles theory, or some other means, what the "
+"expected non-linear relationship is between an |x| and |y| variable."
+msgstr ""
+"Em outros casos, podemos saber, pela teoria baseada em princípios fundamentais ou por algum outro "
+"meio, qual é a relação não linear esperada entre uma variável |x| e uma variável |y|."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The logarithm of the vapour pressure of a liquid, :math:`P`, is linearly related to the reciprocal"
+" of the absolute temperature, :math:`1/T` with :math:`T` in kelvin (the Clausius-Clapeyron "
+"relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \\leftarrow 1/T` and "
+"where :math:`y \\leftarrow \\log(P)`. The slope coefficient will have a different interpretation "
+"and a different set of units as compared to the case when predicting vapour pressure directly from"
+" temperature."
+msgstr ""
+"O logaritmo da pressão de vapor de um líquido, :math:`P`, tem uma relação linear com o inverso da "
+"temperatura absoluta, :math:`1/T`, com :math:`T` em kelvin (a relação de Clausius-Clapeyron). "
+"Portanto, ajuste um modelo linear, :math:`y = b_0 + b_1x`, em que :math:`x \\leftarrow 1/T` e "
+":math:`y \\leftarrow \\log(P)`. O coeficiente de inclinação terá uma interpretação diferente e "
+"unidades diferentes em comparação com o caso em que se prediz a pressão de vapor diretamente a "
+"partir da temperatura."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = p \\times q^x`, then we can take logs and estimate this linear model: "
+":math:`\\log(y) = \\log(p) + x \\log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the "
+"slope coefficient will be an estimate of :math:`\\log(q)`."
+msgstr ""
+"Se :math:`y = p \\times q^x`, podemos aplicar o logaritmo e estimar este modelo linear: "
+":math:`\\log(y) = \\log(p) + x \\log(q)`, que é da forma :math:`y = b_0 + b_1 x`. Assim, o "
+"coeficiente de inclinação será uma estimativa de :math:`\\log(q)`."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = \\dfrac{1}{p+qx}`, then invert both sides and estimate the model :math:`y = b_0 + "
+"b_1 x` where :math:`b_0 \\leftarrow p`, :math:`b_1 \\leftarrow q` and :math:`y\\leftarrow 1/y`."
+msgstr ""
+"Se :math:`y = \\dfrac{1}{p+qx}`, inverta os dois lados e estime o modelo :math:`y = b_0 + b_1 x`, "
+"em que :math:`b_0 \\leftarrow p`, :math:`b_1 \\leftarrow q` e :math:`y\\leftarrow 1/y`."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"There are plenty of other examples, some classic cases being the non-linear models that arise "
+"during reactor design and biological growth rate models. With some ingenuity (taking logs, "
+"inverting the equation), these can often be simplified into linear models."
+msgstr ""
+"Há muitos outros exemplos; alguns casos clássicos são os modelos não lineares que surgem no "
+"projeto de reatores e os modelos de taxa de crescimento biológico. Com um pouco de engenhosidade "
+"(aplicar o logaritmo, inverter a equação), eles muitas vezes podem ser simplificados e convertidos"
+" em modelos lineares."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"These transformations also change the error term: the fit minimizes the squared error in "
+":math:`\\log(y)` or :math:`1/y`, not in :math:`y`. Check the residuals on the transformed scale "
+"for constant variance; if the error has constant variance on the original scale, the non-linear "
+"equation is fitted directly, as in the next point."
+msgstr ""
+"Essas transformações também mudam o termo de erro: o ajuste minimiza o erro quadrático em "
+":math:`\\log(y)` ou :math:`1/y`, e não em :math:`y`. Verifique se os resíduos têm variância "
+"constante na escala transformada; se o erro tiver variância constante na escala original, a "
+"equação não linear é ajustada diretamente, como no ponto seguinte."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Some cases cannot be linearized and are best estimated by non-linear least squares methods. "
+"However, a make-shift approach which works quite well for simple cases is to perform a grid "
+"search. For example imagine the equation to fit is :math:`y = \\beta_1\\left(1-e^{-\\beta_2 x} "
+"\\right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of"
+" trial values :math:`\\beta_1 = [10, 20, 30, 40, 50]` and :math:`\\beta_2 = [0.0, 0.2, 0.4, 0.8]`."
+" Build up a grid for each combination of :math:`\\beta_1` and :math:`\\beta_2` and calculate the "
+"sum of squares objective function for each point in the grid. By trial-and-error you can converge "
+"to an approximate value of :math:`\\beta_1` and :math:`\\beta_2` that best fit the data. You can "
+"then calculate :math:`S_E`. The confidence interval formulas for a linear model do not apply to "
+":math:`\\beta_1` and :math:`\\beta_2`, but the grid points whose sum of squares is close to the "
+"minimum show roughly how well each parameter is determined."
+msgstr ""
+"Alguns casos não podem ser linearizados, e a melhor forma de estimá-los é com métodos de mínimos "
+"quadrados não lineares. No entanto, uma abordagem provisória que funciona bastante bem em casos "
+"simples é fazer uma busca em grade. Por exemplo, imagine que a equação a ajustar é :math:`y = "
+"\\beta_1\\left(1-e^{-\\beta_2 x} \\right)` e que você recebe alguns pares de dados :math:`(x_i, "
+"y_i)`. Crie então, por exemplo, um conjunto de valores de tentativa :math:`\\beta_1 = [10, 20, 30,"
+" 40, 50]` e :math:`\\beta_2 = [0.0, 0.2, 0.4, 0.8]`. Construa uma grade com todas as combinações "
+"de :math:`\\beta_1` e :math:`\\beta_2` e calcule a função objetivo, a soma de quadrados, em cada "
+"ponto da grade. Por tentativa e erro, você pode convergir para valores aproximados de "
+":math:`\\beta_1` e :math:`\\beta_2` que melhor se ajustam aos dados. Depois, pode calcular "
+":math:`S_E`. As fórmulas dos intervalos de confiança de um modelo linear não se aplicam a "
+":math:`\\beta_1` e :math:`\\beta_2`, mas os pontos da grade cuja soma de quadrados está próxima do"
+" mínimo mostram, de forma aproximada, com que precisão cada parâmetro é determinado."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Before launching into various :index:`transformations` or non-linear least squares models, bear in"
+" mind that the linear model may be useful over the region of interest. In the figure we might only"
+" be concerned with using the model over the region shown, even though the system under observation"
+" is known to behave non-linearly over a wider region of operation."
+msgstr ""
+"Antes de partir para várias :index:`transformações <transformations>` ou modelos de mínimos "
+"quadrados não lineares, lembre-se de que o modelo linear pode ser útil na região de interesse. Na "
+"figura, talvez só nos interesse usar o modelo na região mostrada, embora se saiba que o sistema "
+"observado se comporta de forma não linear em uma região de operação mais ampla."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "A nonlinear system with an approximately linear subregion highlighted"
+msgstr "Um sistema não linear com uma sub-região aproximadamente linear em destaque"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"How can we detect when the linear model is not sufficient anymore?  While a q-q plot might hint at"
+" problems, better plots are the same two plots for detecting :ref:`non-constant error variance "
+"<LS-non-constant-error-variance>`:"
+msgstr ""
+"Como podemos detectar quando o modelo linear já não é suficiente? Um gráfico q-q pode dar indícios"
+" de problemas, mas gráficos melhores são os mesmos dois gráficos usados para detectar a "
+":ref:`variância não constante do erro <LS-non-constant-error-variance>`:"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here we show both plots for the example just prior (where we used a linear model for a smaller "
+"sub-region). The last two plots look the same, because the predicted :math:`\\hat{\\mathrm{y}}` "
+"values, :math:`\\hat{\\mathrm{y}} = b_0 + b_1 x`, are just a linear transformation of the |x| "
+"values."
+msgstr ""
+"Aqui mostramos os dois gráficos para o exemplo imediatamente anterior (em que usamos um modelo "
+"linear em uma sub-região menor). Os dois últimos gráficos parecem iguais, porque os valores "
+"preditos :math:`\\hat{\\mathrm{y}}`, :math:`\\hat{\\mathrm{y}} = b_0 + b_1 x`, são apenas uma "
+"transformação linear dos valores de |x|."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual plots that reveal nonlinearity remaining in the linear model"
+msgstr "Gráficos de resíduos que revelam a não linearidade que resta no modelo linear"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Transformations are considered successful once the residuals appear to have no more structure in "
+"them. Also bear in mind that structure in the residuals might indicate the model is missing an "
+"additional explanatory variable (see the section on :ref:`multiple linear regression "
+"<LS_multiple_X_MLR>`)."
+msgstr ""
+"Considera-se que as transformações tiveram sucesso quando os resíduos parecem não ter mais nenhuma"
+" estrutura. Lembre-se também de que a estrutura nos resíduos pode indicar que falta ao modelo uma "
+"variável explicativa adicional (veja a seção sobre :ref:`regressão linear múltipla "
+"<LS_multiple_X_MLR>`)."
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another type of plot to diagnose non-linearity present in the linear model is called a *component-"
+"plus-residual plot* or a *partial-residual plot*. This is an advanced topic not covered here, but "
+"well covered in the :ref:`Fox reference <LS_references>`."
+msgstr ""
+"Outro tipo de gráfico para diagnosticar a não linearidade presente no modelo linear é chamado de "
+"gráfico de componente mais resíduo (*component-plus-residual plot*) ou gráfico de resíduos "
+"parciais (*partial-residual plot*). Esse é um tema avançado que não é abordado aqui, mas é bem "
+"tratado na :ref:`referência de Fox <LS_references>`."

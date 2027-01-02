@@ -1,0 +1,301 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/some-terminology.rst
+msgid "Some terminology"
+msgstr "用語"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This section defines the terms used in the rest of the chapter. If unfamiliar, please type the "
+"word or concept in a search engine for more background."
+msgstr "この節では、この章のこの後の部分で使う用語を定義します。なじみのない言葉や概念があれば、検索エンジンに入力して、さらに背景を調べてください。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Population**"
+msgstr "**母集団**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A large collection of observations that *might* occur; a set of *potential* measurements. Some "
+"texts consider an infinite collection of observations, but a large number of observations is good "
+"enough."
+msgstr "起こる\\ **可能性のある**\\ 観測の大きな集まり。\\ **潜在的な**\\ 測定値の集合です。無限個の観測の集まりと考える本もありますが、観測の数が多ければ十分です。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Sample**"
+msgstr "**標本**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A collection of observations that have *actually* occurred; a set of *existing* measurements that "
+"we have recorded in some way, usually electronically."
+msgstr "**実際に**\\ 起こった観測の集まり。何らかの方法で（普通は電子的に）記録した、\\ **既存の**\\ 測定値の集合です。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A time-series plot titled Batch viscosity for the past 5 years: the viscosity of a motor oil, in "
+"centipoise, against the batch number, from 0 to about 1825, at about one batch per day. The "
+"viscosity varies around 84 centipoise, between about 72 and 94, and shows no trend."
+msgstr ""
+"Batch viscosity for the past 5 years（過去五年間のバッチの粘度）という題の時系列プロット。エンジンオイルの粘度（センチポアズ）を、0 から約 1825 "
+"までのバッチ番号に対して描いている。バッチは一日におよそ一つ。粘度は 84 センチポアズの前後、約 72 から 94 の間で変動し、傾向は見られない。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"In engineering applications where we have plenty of data, we can characterize the population from "
+"all available data. The figure here shows the viscosity of a motor oil, from all batches produced "
+"in the last 5 years (about 1 batch per day). These 1825 data points, though technically a *sample*"
+" are an excellent surrogate for the *population* viscosity because they come from such a long "
+"duration. Once we have characterized these samples, future viscosity values will likely follow "
+"that same distribution, provided the process continues to operate in a similar manner."
+msgstr ""
+"データが豊富にある工学の応用では、利用できるすべてのデータから母集団の特徴を表すことができます。この図は、過去 5 年間に生産されたすべてのバッチ（一日におよそ 1 "
+"バッチ）の、エンジンオイルの粘度を示しています。この 1825 個のデータ点は、厳密には\\ **標本**\\ ですが、非常に長い期間のものなので、\\ **母集団**\\ "
+"の粘度の代わりとして十分に使えます。これらのサンプルの特徴を表すことができれば、プロセスが同じように運転され続ける限り、将来の粘度の値も、おそらく同じ分布に従うでしょう。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Distribution**"
+msgstr "**分布**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Distributions are used to summarize, in a compact way, a much larger collection of data points. "
+"Histograms, just discussed above, are one way of visualizing a distribution. We can also express "
+"distributions by a few numerical parameters. See below."
+msgstr ""
+"分布は、はるかに多くのデータ点の集まりを、簡潔に要約するために使います。先ほど説明したヒストグラムは、分布を可視化する一つの方法です。分布は、いくつかの数値のパラメーターで表すこともできます。これについては下で説明します。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Probability**"
+msgstr "**確率**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The area under a plot of relative frequency distribution is equal to 1. :index:`Probability "
+"<single: probability>` is then the fraction of the area under the frequency distribution curve "
+"(also called density curve)."
+msgstr ""
+"相対度数の分布のプロットの下の面積は 1 に等しくなります。したがって、\\ :index:`確率 <single: probability>`\\ "
+"は、度数分布の曲線（密度曲線とも呼ばれます）の下の面積のうち、ある部分が占める割合です。"
+
+#: univariate-review/some-terminology.rst
+msgid "Superimpose a vertical line on your fictitious histograms you drew earlier to indicate:"
+msgstr "先に描いた架空のヒストグラムに縦線を重ねて、次の確率を示してください。"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of a test grades less than 80%;"
+msgstr "試験の成績が 80% 未満である確率"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability that the number thrown from a 6-sided die is less than or equal to 2;"
+msgstr "6 面のさいころを投げて出た目が 2 以下である確率"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of someone's income exceeding $60000;"
+msgstr "ある人の収入が 60000 ドルを超える確率"
+
+#: univariate-review/some-terminology.rst
+msgid "the probability of the measurement exceeding a certain critical value."
+msgstr "測定値が、ある臨界値を超える確率"
+
+#: univariate-review/some-terminology.rst
+msgid "**Parameter**"
+msgstr "**パラメーター**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A parameter is a value that describes the population's **distribution** in some way. For example, "
+"the population mean."
+msgstr "パラメーターとは、母集団の\\ **分布**\\ を何らかの形で表す値です。たとえば、母平均がそうです。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Statistic**"
+msgstr "**統計量**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A :index:`statistic` is any value calculated from the sample, such as the sample mean. A statistic"
+" that is used to estimate a population parameter is called an estimate of that parameter."
+msgstr ""
+":index:`統計量 <statistic>`\\ "
+"とは、標本平均のように、標本から計算されるあらゆる値のことです。母集団のパラメーターを推定するために使う統計量を、そのパラメーターの推定値と呼びます。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Mean (location)**"
+msgstr "**平均（位置）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`mean`, or :index:`average`, is a measure of :index:`location` of the distribution. The"
+" population mean is also called the :index:`expected value`, written as "
+":math:`\\mathcal{E}\\left\\{x\\right\\}`."
+msgstr ""
+":index:`平均 <mean>`\\ （\\ :index:`平均値 <average>`\\ ）は、分布の\\ :index:`位置 <location>`\\ の尺度です。母平均は\\ "
+":index:`期待値 <expected value>`\\ とも呼ばれ、\\ :math:`\\mathcal{E}\\left\\{x\\right\\}` と書きます。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
+" number of samples measured from the population. The subscript keeps the population size apart "
+"from :math:`N`, which elsewhere in the book counts the observations in a data set."
+msgstr ""
+"ここで、\\ :math:`N_\\text{pop}` は母集団全体の値の数、\\ :math:`n` "
+"は母集団から測定したサンプルの数です。添字を付けているのは、母集団の大きさを、本書のほかの部分でデータセットの観測の数を表す :math:`N` と区別するためです。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"This is only one of several statistics that describes your data: if you told your customer that "
+"the average density of your liquid product was 1.421 g/mL, and nothing further, the customer might"
+" assume all lots of the same product have a density of 1.421 g/mL. But we know from :ref:`our "
+"earlier discussion <univariate-about-variability>` that there will be variation. We need "
+"information, in addition to the mean, to quantify the distribution of values: *the spread*."
+msgstr ""
+"これは、データを表すいくつかの統計量の一つにすぎません。液体製品の平均密度は 1.421 g/mL だと顧客に伝え、それ以上何も言わなければ、顧客は、その製品のすべてのロットの密度が 1.421 "
+"g/mL だと思うかもしれません。しかし、\\ :ref:`前に説明した <univariate-about-variability>`\\ "
+"ように、ばらつきは必ずあります。値の分布を数量で表すには、平均のほかに、\\ **広がり**\\ についての情報が必要です。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Variance (spread)**"
+msgstr "**分散（広がり）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
+"distribution."
+msgstr "分布を数量で表すには、\\ :index:`広がり <spread>`\\ の尺度、すなわち\\ :index:`分散 <variance>`\\ も欠かせません。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Dividing by :math:`n-1` makes the variance statistic, :math:`s^2`, an :index:`unbiased estimator` "
+"of the population variance, :math:`\\sigma^2`. However, in many data sets our value for :math:`n` "
+"is large, so using a divisor of :math:`n`, which you might come across in computer software or "
+"other texts, rather than :math:`n-1` as shown here, leads to little difference."
+msgstr ""
+":math:`n-1` で割ることによって、分散の統計量 :math:`s^2` は、母分散 :math:`\\sigma^2` の\\ :index:`不偏推定量 <unbiased "
+"estimator>`\\ になります。しかし、多くのデータセットでは :math:`n` の値が大きいので、ここに示した :math:`n-1` "
+"ではなく、コンピューターのソフトウェアやほかの本で目にすることのある :math:`n` で割っても、ほとんど違いはありません。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The square root of variance, called the :index:`standard deviation` is a more useful measure of "
+"spread: it is easier to visualize on a histogram and has the advantage of being in the same units "
+"of measurement as the variable itself."
+msgstr ""
+"分散の平方根は\\ :index:`標準偏差 <standard deviation>`\\ "
+"と呼ばれ、広がりの尺度としてさらに役に立ちます。ヒストグラムの上で思い描きやすく、変数そのものと同じ測定単位をもつという利点があるからです。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Degrees of freedom**"
+msgstr "**自由度**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The denominator in the sample variance calculation, :math:`n-1`, is called the :index:`degrees of "
+"freedom`. We have one fewer than :math:`n` degrees of freedom, because there is a constraint that "
+"the sum of the deviations around :math:`\\overline{x}` must add up to zero. This constraint is "
+"from the definition of the mean. However, if we knew the population mean, :math:`\\mu`, without "
+"having to estimate it from the sample, then we could subtract :math:`\\mu` from each :math:`x_i`, "
+"and our degrees of freedom would be :math:`n`."
+msgstr ""
+"標本分散の計算の分母 :math:`n-1` は、\\ :index:`自由度 <degrees of freedom>`\\ と呼ばれます。自由度が :math:`n` より一つ少ないのは、\\"
+" :math:`\\overline{x}` からの偏差の和がゼロにならなければならない、という制約があるためです。この制約は、平均の定義から生じます。しかし、母平均 :math:`\\mu` "
+"が分かっていて、標本から推定する必要がなければ、それぞれの :math:`x_i` から :math:`\\mu` を引くことができ、自由度は :math:`n` になります。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Outliers**"
+msgstr "**外れ値**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Outliers are hard to define precisely, but an acceptable definition is that an :index:`outlier` is"
+" a point that is unusual, given the context of the surrounding data. Another definition which is "
+"less useful, but nevertheless points out the problem of concretely defining what an outlier is, is"
+" this: \"*An outlier - I know it when I see it!*\""
+msgstr ""
+"外れ値を正確に定義するのは困難ですが、\\ :index:`外れ値 <outlier>`\\ "
+"とは、周囲のデータの状況から見て通常と異なる点である、という定義なら受け入れられるでしょう。もう一つ、あまり役には立たないものの、外れ値とは何かを具体的に定義することの難しさを示している定義があります。「\\"
+" **外れ値かどうかは、見れば分かる！**\\ 」というものです。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The following 2 sequences of numbers show the number **4024** that appears in the first sequence, "
+"has become an outlier in the second sequence. It is an outlier based on the surrounding context."
+msgstr "次の 2 つの数列では、一つ目の数列に現れる **4024** という数が、二つ目の数列では外れ値になっています。外れ値であるかどうかは、周囲の状況によって決まります。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Median (robust measure of location)**"
+msgstr "**中央値（位置の頑健な尺度）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The :index:`median` is an alternative measure of :index:`location`. The sample median is computed "
+"by sorting the data and taking the middle value (or the average of the middle 2 values, for even "
+":math:`n`); it estimates the population median, the value below which half of the distribution "
+"lies. It is also called a robust statistic, because it is insensitive (robust) to outliers in the "
+"data."
+msgstr ""
+":index:`中央値 <median>`\\ は、\\ :index:`位置 <location>`\\ "
+"のもう一つの尺度です。標本の中央値は、データを並べ替えて、真ん中の値をとることで計算します（\\ :math:`n` が偶数のときは、真ん中の 2 "
+"つの値の平均をとります）。これは母集団の中央値、すなわち、分布の半分がそれより下にある値を推定するものです。データの中の外れ値の影響を受けにくい（頑健である）ので、頑健な統計量とも呼ばれます。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The median is the most robust estimator of the sample location: it has a breakdown point of 50%, "
+"which means that the median stays a suitable estimate as long as fewer than half of the data are "
+"replaced with unusual values. The mean on the other hand has a breakdown point of :math:`1/n`, as "
+"only one of the data points needs to be unusual to cause the mean to be a poor estimate. To "
+"compute the median of a vector ``x``, use ``np.median(x)``."
+msgstr ""
+"中央値は、標本の位置の最も頑健な推定量です。ブレークダウン点（\\ *breakdown point*\\ ）は 50% "
+"で、これは、通常と異なる値に置き換えられたデータが半分未満である限り、中央値が適切な推定値であり続けることを意味します。一方、平均のブレークダウン点は :math:`1/n` "
+"です。データ点が一つでも通常と異なれば、平均は良くない推定値になるからです。ベクトル ``x`` の中央値を計算するには、\\ ``np.median(x)`` を使います。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Governments will report the median income, rather than the mean, to avoid influencing the value "
+"with the few very high earners and the many low earners. The median income per person is a more "
+"fair measure of location in this case."
+msgstr ""
+"政府は、少数の非常に収入の高い人や、多数の収入の低い人によって値が左右されるのを避けるため、所得の平均ではなく中央値を報告します。この場合、一人当たりの所得の中央値のほうが、より公平な位置の尺度です。"
+
+#: univariate-review/some-terminology.rst
+msgid "**Median absolute deviation, MAD (robust measure of spread)**"
+msgstr "**中央絶対偏差、MAD（広がりの頑健な尺度）**"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"A robust measure of :index:`spread` is the :index:`MAD`, the :index:`median absolute deviation "
+"<see: median absolute deviation; MAD>`.  The name is descriptive of how the MAD is computed:"
+msgstr ""
+":index:`広がり <spread>`\\ の頑健な尺度の一つが :index:`MAD`\\ 、すなわち\\ :index:`中央絶対偏差 <see: median absolute "
+"deviation; MAD>`\\ （\\ *median absolute deviation*\\ ）です。この名前は、MAD の計算方法をそのまま表しています。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"The constant :math:`c` makes the MAD consistent with the standard deviation when the observations "
+":math:`x_i` are normally distributed. The MAD has a :index:`breakdown point` of 50%, because like "
+"the median, we can replace just under half the data with outliers before the MAD estimate becomes "
+"unbounded. To compute the MAD of a vector ``x``, use ``median_abs_deviation(x, scale=\"normal\")``"
+" from ``scipy.stats``."
+msgstr ""
+"定数 :math:`c` は、観測 :math:`x_i` が正規分布に従うときに、MAD が標準偏差と一致するようにするためのものです。MAD の\\ :index:`ブレークダウン点 "
+"<breakdown point>`\\ は 50% です。中央値と同じように、半分よりわずかに少ない数のデータを外れ値に置き換えるまでは、MAD "
+"の推定値が限りなく大きくなることはないからです。ベクトル ``x`` の MAD を計算するには、\\ ``scipy.stats`` の ``median_abs_deviation(x, "
+"scale=\"normal\")`` を使います。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"Enrichment reading: read pages *1 to 8* of \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", PJ Rousseeuw, "
+"*Journal of Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"発展的な読み物：\"`Tutorial to Robust Statistics <https://literature.learnche.org/item/173/tutorial-to-"
+"robust-statistics>`__\", PJ Rousseeuw, *Journal of Chemometrics*, **5**, 1-20, 1991 の **1 から 8 "
+"ページ**\\ を読んでください。"

@@ -1,0 +1,268 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: preface/index.rst
+msgid "Preface"
+msgstr "머리말"
+
+#: preface/index.rst
+msgid ""
+"This book is a guide on how to improve processes using the large quantities of data that are "
+"routinely collected from process systems. It is in a state of a *semi-permanent draft*."
+msgstr "이 책은 공정 시스템에서 일상적으로 수집하는 많은 양의 데이터를 사용하여 공정을 개선하는 방법을 안내합니다. 이 책은 **반영구적인 초안** 상태에 있습니다."
+
+#: preface/index.rst
+msgid ""
+"We cover :ref:`data visualization <SECTION-data-visualization>` first, in Chapter 1, since most "
+"data analysis studies start by plotting the data. This is an extremely brief introduction to this "
+"topic, only illustrating the most basic plots required for this book. Please consult the "
+"references in this chapter for more exciting plots that provide insight to your data."
+msgstr ""
+"대부분의 데이터 분석은 데이터를 그림으로 그리는 것에서 시작하므로, 먼저 1장에서 :ref:`데이터 시각화 <SECTION-data-visualization>`\\ 를 "
+"다룹니다. 이 주제에 대한 매우 짧은 소개이며, 이 책에 필요한 가장 기본적인 그림만 설명합니다. 데이터를 이해하는 데 도움이 되는 더 흥미로운 그림은 그 장의 참고 문헌을 "
+"참조하십시오."
+
+#: preface/index.rst
+msgid ""
+"This is followed by Chapter 2 on :ref:`univariate data analysis <SECTION-univariate-review>`, "
+"which is a comprehensive treatment of univariate techniques to *quantify variability* and then to "
+"*compare variability*. We look at various univariate distributions and consider tests of "
+"significance from a confidence-interval viewpoint. This is arguably a more useful and intuitive "
+"way, instead of using hypothesis tests."
+msgstr ""
+"다음으로 2장에서는 :ref:`일변량 데이터 분석 <SECTION-univariate-review>`\\ 을 다룹니다. **변동을 정량화**\\ 하고 **변동을 비교**\\ "
+"하는 일변량 기법을 포괄적으로 설명합니다. 여러 가지 일변량 분포를 살펴보고, 신뢰구간의 관점에서 유의성 검정을 다룹니다. 이 방법은 가설검정을 사용하는 것보다 더 유용하고 "
+"직관적이라고 할 수 있습니다."
+
+#: preface/index.rst
+msgid ""
+"The next chapter, Chapter 3, is on :ref:`monitoring charts <SECTION-process-monitoring>` to track "
+"variability: a straightforward application of univariate data analysis and data visualization from"
+" the previous two chapters."
+msgstr ""
+"다음 장인 3장은 변동을 추적하는 :ref:`관리도 <SECTION-process-monitoring>`\\ 에 관한 것입니다. 앞의 두 장에서 다룬 일변량 데이터 분석과 "
+"데이터 시각화를 그대로 응용합니다."
+
+#: preface/index.rst
+msgid ""
+"Chapter 4 introduces the area of multivariate data. The first natural application is :ref:`least "
+"squares modelling <SECTION-least-squares-modelling>`, where we learn how variation in one variable"
+" is related to another variable. This chapter briefly covers multiple linear regression and "
+"outliers. We don't cover nonlinear regression models but hope to add that in future updates to the"
+" book."
+msgstr ""
+"4장에서는 다변량 데이터 분야를 소개합니다. 자연스러운 첫 번째 응용은 :ref:`최소제곱 모형화 <SECTION-least-squares-modelling>`\\ 이며, 한 "
+"변수의 변동이 다른 변수와 어떻게 관련되어 있는지 배웁니다. 이 장에서는 다중선형회귀와 이상치를 간략히 다룹니다. 비선형 회귀 모형은 다루지 않지만, 앞으로 책을 갱신할 때 "
+"추가하고자 합니다."
+
+#: preface/index.rst
+msgid ""
+"Chapter 5 covers :ref:`designed experiments <SECTION-design-analysis-experiments>`, where we "
+"intentionally introduce variation into our system to learn more about it. We learn how to use the "
+"models from the experiments to optimize our process (e.g. for improved profitability)."
+msgstr ""
+"5장에서는 :ref:`계획된 실험 <SECTION-design-analysis-experiments>`\\ 을 다룹니다. 여기서는 시스템에 대해 더 많이 배우기 위해 의도적으로"
+" 변동을 일으킵니다. 실험에서 얻은 모형을 사용하여 공정을 최적화하는(예: 수익성을 높이는) 방법을 배웁니다."
+
+#: preface/index.rst
+msgid ""
+"Chapter 6 covers :ref:`latent variable modelling <SECTION_latent_variable_modelling>` (PCA, PCR "
+"and PLS), where we learn how to deal with multiple variables and extract information from them."
+msgstr ""
+"6장에서는 :ref:`잠재변수 모형화 <SECTION_latent_variable_modelling>`\\ (PCA, PCR, PLS)를 다루며, 여러 변수를 다루고 거기에서 "
+"정보를 추출하는 방법을 배웁니다."
+
+#: preface/index.rst
+msgid ""
+"The final chapter, Chapter 7, :ref:`applies the methods of the earlier chapters <SECTION-"
+"applications-pid>`: troubleshooting, multivariate and batch monitoring, soft sensors, image "
+"analysis and product development."
+msgstr ""
+"마지막 장인 7장에서는 :ref:`앞 장들의 방법을 응용합니다 <SECTION-applications-pid>`. 문제 해결, 다변량 및 배치 모니터링, 소프트 센서, 이미지 "
+"분석, 제품 개발을 다룹니다."
+
+#: preface/index.rst
+msgid ""
+"The chapters build on one another, as the figure below shows. Data visualization, in Chapter 1, is"
+" used in every chapter, so it sits under all of them. Each method chapter sits above the chapters "
+"it needs, and the applications at the top draw on the methods below them."
+msgstr ""
+"아래 그림에서 보듯이 각 장은 다른 장을 바탕으로 합니다. 1장의 데이터 시각화는 모든 장에서 사용하므로 맨 아래에 있습니다. 방법을 다루는 각 장은 그 장에 필요한 장들 위에"
+" 있으며, 맨 위의 응용은 그 아래에 있는 방법들을 이용합니다."
+
+#: preface/index.rst
+msgid ""
+"The chapters drawn as a building: data visualization is the foundation, univariate data analysis "
+"the first floor, process monitoring and least squares above it, then design of experiments and "
+"latent variable modelling, with the applications chapter as the roof. Ribbons join chapters that "
+"refer to each other often."
+msgstr ""
+"각 장을 건물로 나타낸 그림: 데이터 시각화가 기초이고, 일변량 데이터 분석이 첫 번째 층입니다. 그 위에 공정 모니터링과 최소제곱이 있고, 그다음에 실험계획법과 잠재변수 "
+"모형화가 있으며, 응용 장이 지붕입니다. 서로 자주 참조하는 장들은 띠로 연결되어 있습니다."
+
+#: preface/index.rst
+msgid ""
+"How the chapters build on one another. A ribbon joins two chapters that refer to each other at "
+"least five times; the wider the ribbon, the more cross-references between them."
+msgstr "각 장이 다른 장을 바탕으로 하는 관계. 띠는 서로를 적어도 다섯 번 참조하는 두 장을 연결하며, 띠가 넓을수록 두 장 사이의 상호 참조가 많습니다."
+
+#: preface/index.rst
+msgid ""
+"Because this is a predominantly electronic book, we resort to many hyperlinks in the text. We "
+"recommend a good PDF reader that allows forward and back navigation of links. However, we have "
+"ensured that a printed copy can be navigated just as easily, especially if you use the table of "
+"contents and index for cross referencing."
+msgstr ""
+"이 책은 주로 전자책 형태이므로 본문에 하이퍼링크를 많이 사용합니다. 링크를 따라 앞뒤로 이동할 수 있는 좋은 PDF 뷰어를 권합니다. 그러나 인쇄본도 똑같이 쉽게 찾아볼 수 "
+"있도록 했으며, 특히 차례와 찾아보기를 이용하여 상호 참조를 따라가면 편리합니다."
+
+#: preface/index.rst
+msgid ""
+"**Updates**: This book is continually updated; there isn't a fixed edition. You should view it as "
+"a wiki. You might currently have an incomplete or older draft of the document. The latest version "
+"is always available at `https://learnche.org/pid <https://learnche.org/pid>`_."
+msgstr ""
+"**갱신**: 이 책은 계속 갱신되며, 고정된 판이 없습니다. 위키처럼 생각하면 됩니다. 지금 가지고 있는 것이 미완성이거나 오래된 초안일 수도 있습니다. 최신판은 항상 "
+"`https://learnche.org/pid <https://learnche.org/pid>`__\\ 에서 볼 수 있습니다."
+
+#: preface/index.rst
+msgid ""
+"**Acknowledgements**: I would like to thank my students, teaching assistants, and instructors from"
+" McMaster University, as well as other universities who have, over the years, made valuable "
+"comments, suggestions and corrections. They have graciously given permission to use their "
+"solutions to various questions. Particular thanks to Emily Nichols (2010), Ian Washington (2011), "
+"Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), Pedro "
+"Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), Krishna "
+"Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), Ghassan Marjaba "
+"(2014) and Kyla Sask (2015 and 2016). *Their contributions are greatly appreciated.*"
+msgstr ""
+"**감사의 말**: 여러 해에 걸쳐 소중한 의견과 제안을 보내고 오류를 바로잡아 준 McMaster University와 다른 대학교의 학생, 조교, 강사 여러분께 "
+"감사드립니다. 이분들은 여러 문제에 대한 자신의 풀이를 사용하도록 흔쾌히 허락해 주었습니다. 특히 Emily Nichols (2010), Ian Washington "
+"(2011), Ryan McBride (2011), Stuart Young (2011), Mudassir Rashid (2011), Yasser Ghobara (2012), "
+"Pedro Castillo (2012), Miles Montgomery (2012), Cameron DiPietro (2012), Andrew Haines (2012), "
+"Krishna Patel (2012), Xin Yuan (2013), Sean Johnstone (2013), Jervis Pereira (2013), Ghassan "
+"Marjaba (2014), Kyla Sask (2015, 2016)에게 감사드립니다. **이분들의 기여에 깊이 감사드립니다.**"
+
+#: preface/index.rst
+msgid ""
+"The textbook was used in an online course from July to August 2014, `Experimentation for "
+"Improvement <https://www.coursera.org/learn/experimentation>`_. Comments and feedback from that "
+"course have greatly improved this book. *Thanks to all the Courserians*. That Coursera course was "
+"relaunched, and is still active. All videos created for that, as well as videos created for the "
+"Ontario Online Initiative have been embedded in the textbook. Look for the YouTube videos on the "
+"web version of this book, or if reading it from a PDF, watch for a QR code in the margin with the "
+"icon shown in its middle: click on it, or scan it from a printed copy. The code below opens the "
+"playlist with all of these videos."
+msgstr ""
+"이 교과서는 2014년 7월부터 8월까지 온라인 강좌 `Experimentation for Improvement "
+"<https://www.coursera.org/learn/experimentation>`__\\ 에서 사용되었습니다. 그 강좌에서 받은 의견과 피드백 덕분에 이 책이 크게 "
+"나아졌습니다. **Coursera 수강생 모두에게 감사드립니다**. 그 Coursera 강좌는 다시 개설되어 지금도 운영되고 있습니다. 그 강좌를 위해 만든 모든 동영상과 "
+"Ontario Online Initiative를 위해 만든 동영상이 이 교과서에 들어 있습니다. 이 책의 웹 버전에서는 YouTube 동영상을 찾아보십시오. PDF로 읽고 "
+"있다면 여백에서 가운데에 이 아이콘이 있는 QR 코드를 찾아, 그것을 클릭하거나 인쇄본에서 스캔하십시오. 아래의 코드는 이 모든 동영상이 들어 있는 재생목록을 엽니다."
+
+#: preface/index.rst
+msgid ""
+"A QR code with a play button in its middle. It opens the YouTube playlist of the videos of this "
+"book."
+msgstr "가운데에 재생 버튼이 있는 QR 코드. 이 책의 동영상이 들어 있는 YouTube 재생목록을 엽니다."
+
+#: preface/index.rst
+msgid ""
+"In particular, I'd like to thank Devon Mordell, from McMaster University, for her informal help on"
+" editing parts of the book, as well as countless others who have via email or web forms provided "
+"feedback. Any errors, poor spelling and grammar are entirely my own fault -- any feedback to "
+"improve them `will be appreciated "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`_."
+msgstr ""
+"특히 이 책의 일부를 편집하는 데 비공식적으로 도움을 준 McMaster University의 Devon Mordell과, 이메일이나 웹 양식으로 의견을 보내 준 수많은 분께 "
+"감사드립니다. 오류나 철자와 문법의 잘못은 모두 전적으로 저의 책임이며, 이를 바로잡는 데 도움이 되는 의견은 `언제든지 환영합니다 "
+"<https://docs.google.com/forms/d/e/1FAIpQLScENs2JsKnS1HL4OAlu__blZZlcJdc7P0yDuSvyM3X7mLqsoQ/viewform>`__."
+
+#: preface/index.rst
+msgid ""
+"Thanks also to instructors at other universities who have used these notes and slides in their "
+"courses and provided helpful feedback."
+msgstr "이 노트와 슬라이드를 강의에 사용하고 유용한 의견을 보내 준 다른 대학교의 강사 여러분께도 감사드립니다."
+
+#: preface/index.rst
+msgid "**Copyright and Your Rights**"
+msgstr "**저작권과 여러분의 권리**"
+
+#: preface/index.rst
+msgid ""
+"This book is unusual in that it is not available from a publisher. You may download it "
+"electronically, use it for yourself, or share it with anyone."
+msgstr "이 책은 출판사에서 구할 수 없다는 점에서 특이합니다. 전자 파일로 내려받아 직접 사용하거나 누구와도 공유할 수 있습니다."
+
+#: preface/index.rst
+msgid ""
+"The copyright to the book is held by Kevin Dunn, but it is licensed to you under the `Creative "
+"Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) "
+"<https://creativecommons.org/licenses/by-sa/4.0/>`_  license."
+msgstr ""
+"이 책의 저작권은 Kevin Dunn에게 있지만, `Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA "
+"4.0) <https://creativecommons.org/licenses/by-sa/4.0/>`__ 라이선스에 따라 여러분에게 이용을 허락합니다."
+
+#: preface/index.rst
+msgid "In particular, you are free to"
+msgstr "구체적으로 여러분은 다음과 같은 일을 자유롭게 할 수 있습니다."
+
+#: preface/index.rst
+msgid "**share** -  copy, distribute and transmit the work (which includes printing it)."
+msgstr "**공유**: 저작물을 복사, 배포, 전송할 수 있습니다(인쇄도 포함됩니다)."
+
+#: preface/index.rst
+msgid ""
+"**adapt** - but you must distribute the new result under the same license or a compatible one."
+msgstr "**변경**: 저작물을 고쳐 쓸 수 있지만, 그 결과물은 같은 라이선스 또는 호환되는 라이선스로 배포해야 합니다."
+
+#: preface/index.rst
+msgid "**commercialize** - you *are allowed* to create commercial applications based on this work."
+msgstr "**상업적 이용**: 이 저작물을 바탕으로 상업적 용도의 결과물을 만드는 것이 **허용됩니다**."
+
+#: preface/index.rst
+msgid ""
+"**attribute** - but you must attribute the work, name the license, and say if you changed the "
+"material. Attribute it as follows:"
+msgstr "**저작자 표시**: 다만 저작자를 표시하고, 라이선스의 이름을 밝히고, 내용을 변경했으면 그 사실을 알려야 합니다. 다음과 같이 표시하십시오."
+
+#: preface/index.rst
+msgid ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+msgstr ""
+"Dunn, K. G. (2010–2027). *Process Improvement using Data* (CC BY-SA 4.0). Zenodo. "
+"https://doi.org/10.5281/zenodo.20284934"
+
+#: preface/index.rst
+msgid ""
+"OMARS® is a registered trademark of KU Leuven Research & Development. The book uses the name only "
+"for the class of designs defined by Núñez Ares and Goos (2020), and is not affiliated with, or "
+"endorsed by, KU Leuven, Minitab or Effex."
+msgstr ""
+"OMARS®는 KU Leuven Research & Development의 등록 상표입니다. 이 책은 Núñez Ares and Goos (2020)가 정의한 설계 부류를 "
+"가리키는 데에만 이 이름을 사용하며, KU Leuven, Minitab, Effex와 제휴 관계가 없고 이들의 보증을 받지도 않았습니다."
+
+#: preface/index.rst
+msgid ""
+"You don't have to, but it would be nice if you tell us you are using this book. That way we can "
+"let you know of any errors."
+msgstr "반드시 그래야 하는 것은 아니지만, 이 책을 사용하고 있다고 알려 주시면 좋겠습니다. 그러면 오류가 있을 때 알려 드릴 수 있습니다."
+
+#: preface/index.rst
+msgid "Please tell us if you find errors in these chapters, or have suggestions for improvements."
+msgstr "각 장에서 오류를 발견하거나 개선할 점에 대한 제안이 있으면 알려 주십시오."
+
+#: preface/index.rst
+msgid "Please email to ask permission if you would like changes to the above terms and conditions."
+msgstr "위의 조건을 변경하기를 원하시면 이메일로 허락을 요청하십시오."
+
+#: preface/index.rst
+msgid "Thanks, `Kevin <mailto:Kevin.Dunn@learnche.org>`_"
+msgstr "감사합니다. `Kevin <mailto:Kevin.Dunn@learnche.org>`__"

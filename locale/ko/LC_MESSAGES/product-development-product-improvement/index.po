@@ -1,0 +1,22 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/index.rst
+msgid "Applications of Process Improvement using Data"
+msgstr "데이터를 이용한 공정 개선의 응용"
+
+#: product-development-product-improvement/index.rst
+msgid ""
+"Since this book went online in 2010, readers have asked for case studies and examples that show "
+"how the tools are applied. The focus of this chapter is not just the direct implementation of the "
+"equations and tools, but a discussion about the thought process, the details and issues that came "
+"up during the cases."
+msgstr ""
+"2010년에 이 책이 온라인으로 공개된 이후, 독자들은 도구를 어떻게 적용하는지 보여 주는 사례 연구와 예제를 요청해 왔습니다. 이 장에서는 식과 도구를 그대로 적용하는 것뿐만"
+" 아니라, 사고 과정과 각 사례에서 나타난 세부 사항 및 문제에 대한 논의에도 중점을 둡니다."

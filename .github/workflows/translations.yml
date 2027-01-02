@@ -9,10 +9,15 @@
 #
 # It needs two settings of this repository, made once by its owner:
 #
-# - Settings > Secrets and variables > Actions: the secret ANTHROPIC_API_KEY. Each run is paid from
-#   the API credits of that key. Only the step that translates can read it, and no pull request can.
+# - Settings > Secrets and variables > Actions: the secret WEEKLY_TRANSLATION, a key of the
+#   Claude API. Each run is paid from the API credits of that key. Only the step that translates can read it, and no pull request can.
 # - Settings > Actions > General > Workflow permissions: "Allow GitHub Actions to create and approve
 #   pull requests".
+#
+# Slips that the readers notice in the English go into an issue; no run changes the English.
+#
+# Started by hand with the task "review", it has a second reader go through pages that are translated,
+# and opens a pull request with the corrections, which a person merges.
 #
 # GitHub starts no other workflow for what this one pushes or merges. Therefore the tests and the build
 # run here, before the merge, and the deployment is started by name.
@@ -23,6 +28,22 @@ on:
     - cron: "23 4 * * 1" # Monday, 04:23 UTC
   workflow_dispatch:
     inputs:
+      task:
+        description: "translate what is missing, or review what is there"
+        type: choice
+        options: [translate, review]
+        default: translate
+      pages:
+        description: "Pages or chapters to review, such as: latent-variable-modelling (empty: all)"
+        default: ""
+      model:
+        description: "Who reviews: the newest of this family"
+        type: choice
+        options: [opus, fable]
+        default: opus
+      batch:
+        description: "To collect an earlier review that did not finish: its batch (msgbatch_...)"
+        default: ""
       languages:
         description: "Languages, such as: de nl (empty: all nine)"
         default: ""
@@ -79,6 +100,7 @@ jobs:
     permissions:
       contents: write # the branch with the translations, and its merge
       pull-requests: write
+      issues: write
       actions: write # to start the deployment
     steps:
       - uses: actions/checkout@v4
@@ -98,18 +120,41 @@ jobs:
 
       - name: Translate
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.WEEKLY_TRANSLATION }}
+          TASK: ${{ inputs.task || 'translate' }}
+          PAGES: ${{ inputs.pages }}
+          MODEL: ${{ inputs.model || 'opus' }}
+          BATCH: ${{ inputs.batch }}
           LANGUAGES: ${{ inputs.languages }}
           LIMIT: ${{ inputs.limit || '60000' }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::error::Add the repository secret ANTHROPIC_API_KEY (see the top of this workflow)."
+            echo "::error::Add the repository secret WEEKLY_TRANSLATION (see the top of this workflow)."
             exit 1
           fi
           read -ra languages <<< "$LANGUAGES"
-          uv run --script tools/translate.py translate --limit "$LIMIT" \
-            ${languages:+--languages "${languages[@]}"} | tee report.md
+          read -ra pages <<< "$PAGES"
+          uv run --script tools/translate.py "$TASK" --limit "$LIMIT" --model "$MODEL" \
+            ${languages:+--languages "${languages[@]}"} ${pages:+--pages "${pages[@]}"} \
+            ${BATCH:+--batch "$BATCH"} | tee report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the list of corrections
+        if: inputs.task == 'review'
+        uses: actions/upload-artifact@v4
+        with:
+          name: corrections
+          path: |
+            _build/corrections.md
+            _build/english.md
+
+      - name: Open an issue for the slips in the English, if there are any
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s _build/english.md ] || exit 0
+          head -c 60000 _build/english.md > slips.md # an issue holds 65,536 characters
+          gh issue create --title "Possible slips in the English text, $(date -u +'%-d %B %Y')" --body-file slips.md
 
       - name: See whether there is something new
         id: new
@@ -123,25 +168,34 @@ jobs:
         if: steps.new.outputs.pages
         run: uv run --frozen make html > build.txt 2>&1 || { tail -50 build.txt; exit 1; }
 
-      - name: Merge, and start the deployment
+      - name: Open the pull request; merge a translation, and start the deployment
         if: steps.new.outputs.pages
         env:
           GH_TOKEN: ${{ github.token }}
+          TASK: ${{ inputs.task || 'translate' }}
         run: |
+          if [ "$TASK" = review ]; then
+            title="Second reading of the translations"
+            about="Corrections by a second reader (Claude) to pages that were translated already. The list with the reasons is an artifact of the run."
+          else
+            title="Translations"
+            about="The paragraphs whose English changed since the last run, translated by Claude and read by a second request."
+          fi
           day=$(date -u +'%-d %B %Y')
           branch="translations/$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add locale
-          git commit -q -m "Translations of $day"
+          git commit -q -m "$title, $day"
           git push -q origin "$branch"
           {
-            echo "The paragraphs whose English changed since the last run, translated by Claude and read by a second request."
+            echo "$about"
             echo "The tests of the catalogues passed, and every edition was built, in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
             echo
             cat report.md
           } > body.md
-          gh pr create --title "Translations of $day" --body-file body.md --head "$branch" --base main
+          gh pr create --title "$title, $day" --body-file body.md --head "$branch" --base main
+          [ "$TASK" = translate ] || exit 0
           gh pr merge "$branch" --squash --delete-branch
           gh workflow run build-deploy.yml --ref main

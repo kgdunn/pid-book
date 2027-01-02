@@ -1,0 +1,267 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/box-plots.rst
+msgid "Box plots"
+msgstr "상자 그림"
+
+#: data-visualization/box-plots.rst
+msgid ""
+":index:`Box plots <pair: box plot; visualization>` are an efficient summary of one variable "
+"(univariate chart), but can also be used effectively to compare variables that are in the same "
+"units of measurement."
+msgstr ""
+":index:`상자 그림 <pair: box plot; visualization>`\\ 은 변수 하나를 효율적으로 요약하는 그림(일변량 그림)이지만, 측정 단위가 같은 여러 "
+"변수를 비교하는 데에도 효과적으로 사용할 수 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The box plot is built around the so-called :index:`five-number summary <pair: five-number summary;"
+" box plot>` of a univariate data series:"
+msgstr ""
+"상자 그림은 일변량 데이터 계열의 이른바 :index:`다섯 수치 요약 <pair: five-number summary; box plot>`\\ (*five-number "
+"summary*)을 바탕으로 만듭니다."
+
+#: data-visualization/box-plots.rst
+msgid "Minimum sample value"
+msgstr "표본의 최솟값"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"25th `percentile <https://en.wikipedia.org/wiki/Percentile>`_ (1st `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`_)"
+msgstr ""
+"25번째 `백분위수 <https://en.wikipedia.org/wiki/Percentile>`__\\ (제1 `사분위수 "
+"<https://en.wikipedia.org/wiki/Quartile>`__)"
+
+#: data-visualization/box-plots.rst
+msgid "50th percentile (median)"
+msgstr "50번째 백분위수(중앙값)"
+
+#: data-visualization/box-plots.rst
+msgid "75th percentile (3rd quartile)"
+msgstr "75번째 백분위수(제3 사분위수)"
+
+#: data-visualization/box-plots.rst
+msgid "Maximum sample value"
+msgstr "표본의 최댓값"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The 25th percentile is the value below which 25% of the observations in the sample are found. The "
+"box spans from the 25th percentile (the box's lower edge) to the 75th percentile (the box's upper "
+"edge). The distance between those two edges, from the 1st to the 3rd quartile, is known as the "
+":index:`interquartile range (IQR) <pair: interquartile range; box plot>`. The IQR is a measure of "
+"the data's spread, playing a similar role to the standard deviation, but it is less influenced by "
+"extreme values. In the simplest form of the plot the whiskers span the entire data range, from "
+"minimum to maximum; most software packages instead draw the whiskers by the convention described "
+"at the end of this section."
+msgstr ""
+"25번째 백분위수는 표본에 있는 관측값의 25%가 그보다 아래에 있는 값입니다. 상자는 25번째 백분위수(상자의 아래쪽 변)에서 75번째 백분위수(상자의 위쪽 변)까지입니다. "
+"제1 사분위수에서 제3 사분위수까지인 이 두 변 사이의 거리를 :index:`사분위범위(IQR) <pair: interquartile range; box plot>`\\ "
+"(*interquartile range*)라고 합니다. IQR은 데이터의 퍼짐을 나타내는 척도로, 표준편차와 비슷한 역할을 하지만 극단적인 값의 영향을 덜 받습니다. 가장 "
+"단순한 형태의 상자 그림에서는 수염이 최솟값에서 최댓값까지 데이터의 전체 범위에 걸쳐 있습니다. 그러나 대부분의 소프트웨어 패키지는 이 절의 끝에서 설명하는 규칙에 따라 수염을"
+" 그립니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal "
+"thickness and width of the wooden board, in inches), taken at six locations around the edge. Here "
+"is a sample of the measurements and a summary of the first 100 boards:"
+msgstr ""
+"다음 데이터는 2-by-6 판재의 가장자리를 따라 여섯 위치에서 측정한 두께입니다(2-by-6은 나무 판재의 공칭 두께와 너비를 인치 단위로 나타낸 것입니다). 다음은 측정값의"
+" 일부와 처음 100개 판재에 대한 요약입니다."
+
+#: data-visualization/box-plots.rst
+msgid "The following box plot is a graphical summary of these numbers."
+msgstr "다음 상자 그림은 이 수치들을 그림으로 요약한 것입니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"처음 100개 판재의 두께를 밀(mil) 단위로 나타낸 여섯 개의 상자 그림을 나란히 놓은 것. 판재의 여섯 위치마다 상자 그림이 하나씩 있습니다. 중앙값 여섯 개는 모두 "
+"1675밀 근처에 있으며, 각 상자의 높이는 약 30에서 40밀입니다. 모든 위치에 이상치가 있고, 가장 낮은 이상치는 위치 4의 1450밀 근처에 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A box plot is great for comparisons. In this figure we see that the box for position 1 sits "
+"slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while "
+"positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is "
+"expected from 100 normally distributed values. Differences like these between positions are a "
+"reason to examine the saw blade at each position. The median for position 1 is also not centered "
+"between the two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and "
+"25 mils below the 3rd."
+msgstr ""
+"상자 그림은 비교하는 데 아주 좋습니다. 이 그림에서는 위치 1의 상자가 다른 상자보다 약간 높은 곳에 있습니다. 위치 3과 6은 상자와 수염이 걸친 범위가 가장 넓습니다. "
+"반면 위치 1, 2, 4, 5에서는 각각 약 열 개의 점이 수염 바깥에 있는데, 정규분포를 따르는 값 100개에서는 약 한 개가 예상됩니다. 위치에 따른 이러한 차이는 각 "
+"위치의 톱날을 점검할 이유가 됩니다. 또한 위치 1의 중앙값은 다른 위치와 비교할 때 두 사분위수의 가운데에 있지 않습니다. 제1 사분위수보다 9밀 위에 있고 제3 사분위수보다"
+" 25밀 아래에 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid "Some variations for the box plot are possible:"
+msgstr "상자 그림에는 다음과 같은 몇 가지 변형이 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Show suspected :index:`outliers <pair: outlier; box plot>` as individual dots. The most common "
+"rule, due to :index:`John Tukey <single: Tukey, John>`, flags any point lying more than 1.5 IQR "
+"units beyond the edges of the box: below the box's lower edge (the 25th percentile), or above the "
+"box's upper edge (the 75th percentile). Points beyond these fences are worth investigating, but "
+"they are not necessarily errors: for normally distributed data about 0.7% of the observations fall"
+" outside the fences, so a few flagged points are expected in large samples."
+msgstr ""
+":index:`이상치 <pair: outlier; box plot>`\\ 로 의심되는 값을 개별 점으로 표시합니다. 가장 흔히 사용하는 규칙은 :index:`John Tukey"
+" <single: Tukey, John>`\\ 가 제안한 것으로, 상자의 변에서 IQR의 1.5배보다 더 멀리 벗어난 모든 점을 표시합니다. 즉 상자의 아래쪽 변(25번째 "
+"백분위수)보다 아래에 있거나 위쪽 변(75번째 백분위수)보다 위에 있는 점입니다. 이 울타리(*fence*)를 벗어난 점은 조사해 볼 가치가 있지만 반드시 오류인 것은 "
+"아닙니다. 정규분포를 따르는 데이터에서도 관측값의 약 0.7%가 울타리를 벗어나므로, 큰 표본에서는 몇 개의 점이 표시되는 것이 정상입니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"When that rule is used, the :index:`whiskers <pair: whisker; box plot>` are not drawn to the "
+"sample minimum and maximum. Each whisker extends to the most extreme data point that still lies "
+"within 1.5 IQR units of the box's edge, and the flagged points are drawn individually beyond the "
+"whiskers. This is the default in most software packages."
+msgstr ""
+"이 규칙을 사용할 때에는 :index:`수염 <pair: whisker; box plot>`\\ 을 표본의 최솟값과 최댓값까지 그리지 않습니다. 각 수염은 상자의 변에서 "
+"IQR의 1.5배 안에 있는 가장 극단적인 데이터 점까지 이어지며, 규칙에 따라 표시한 점들은 수염 바깥에 하나씩 그립니다. 대부분의 소프트웨어 패키지에서는 이것이 기본 "
+"설정입니다."
+
+#: data-visualization/box-plots.rst
+msgid "Use the mean instead of the median [*not too common*]."
+msgstr "중앙값 대신 평균을 사용합니다[**그리 흔하지는 않음**]."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than "
+"at the most extreme points within the 1.5 IQR fences."
+msgstr "수염을 IQR의 1.5배인 울타리 안에서 가장 극단적인 점까지 그리는 대신, 2번째와 98번째 백분위수와 같은 고정된 백분위수까지 그립니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>` "
+"(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which combines "
+"three views of the same variable: a one-sided density curve (the \"cloud\"), the box plot, and the"
+" jittered raw observations (the \"rain\"). Showing the raw points guards against the box plot's "
+"main weakness: distributions that differ in important ways can still produce the same five-number "
+"summary. The accompanying ``process_improve`` library draws one raincloud per group with a single "
+"function call, reusing the ``boards`` data frame loaded above. The library is installed with ``pip"
+" install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for the "
+"figures in this book:"
+msgstr ""
+"더 최근의 변형은 :index:`레인클라우드 그림 <pair: raincloud plot; visualization>`\\ (*raincloud plot*)입니다(Allen과 "
+"공저자들, 2019, :ref:`참고 문헌 <visualization_references>` 참조). 이 그림은 같은 변수를 보는 세 가지 방법을 결합한 것으로, 한쪽으로만 "
+"그린 밀도 곡선(\"구름\"), 상자 그림, 그리고 겹치지 않게 조금씩 흩뜨린 원래의 관측값(\"비\")으로 이루어집니다. 원래의 점을 보여 주면 상자 그림의 주된 약점을 "
+"보완할 수 있습니다. 중요한 점에서 서로 다른 분포라도 다섯 수치 요약은 같을 수 있기 때문입니다. 이 책과 함께 제공되는 ``process_improve`` 라이브러리는 "
+"함수를 한 번 호출하여 그룹마다 레인클라우드를 하나씩 그리며, 여기서는 위에서 불러온 ``boards`` 데이터 프레임을 다시 사용합니다. 이 라이브러리는 ``pip "
+"install 'process-improve[all]'``\\ 로 설치하며, 여기에는 이 책의 그림에 필요한 그래프용 추가 패키지(Plotly)가 들어 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Raincloud plot of the board thickness at the six positions; each group shows a density curve, a "
+"box plot, and the jittered raw observations."
+msgstr "여섯 위치에서 측정한 판재 두께의 레인클라우드 그림. 각 그룹에는 밀도 곡선, 상자 그림, 그리고 조금씩 흩뜨린 원래의 관측값이 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The rainclouds confirm what the box plot showed, and add to it: the rain under position 1 shows "
+"the raw observations bunched around 1680 mils with stray points on both sides, and no second "
+"cluster hiding inside the box."
+msgstr ""
+"레인클라우드는 상자 그림이 보여 준 내용을 확인해 주고 새로운 정보도 더해 줍니다. 위치 1 아래의 비를 보면, 원래의 관측값이 1680밀 주변에 모여 있고 양쪽에 동떨어진 "
+"점들이 있으며, 상자 안에 숨어 있는 두 번째 군집은 없습니다."
+
+#: data-visualization/box-plots.rst
+msgid "**Example**"
+msgstr "**예**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"In a final exam for a particular course at McMaster University there was an open-ended question. "
+"These `data values are the grades <https://openmv.net/info/systematic-method>`_ achieved for the "
+"answer to that question, broken down by whether the student used a systematic method, or not. No "
+"grades were given for using a systematic method; grades were awarded only for answering the "
+"question."
+msgstr ""
+"McMaster University의 한 과목 기말시험에 서술형 문제가 하나 있었습니다. 이 `데이터 값 <https://openmv.net/info/systematic-"
+"method>`__\\ 은 그 문제의 답안이 받은 점수이며, 학생이 체계적인 방법을 사용했는지 여부에 따라 나누었습니다. 체계적인 방법을 사용한 것에 대해서는 점수를 주지 "
+"않았고, 문제에 답한 것에 대해서만 점수를 주었습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A systematic method is any method that assists the student with problem solving. For example, a "
+"strategy could be to: define the problem, identify knowns/unknowns and assumptions, explore "
+"alternatives, plan a strategy, implement the strategy and then check the solution."
+msgstr ""
+"체계적인 방법이란 학생이 문제를 푸는 데 도움이 되는 모든 방법을 말합니다. 예를 들어 다음과 같은 전략이 있을 수 있습니다. 문제를 정의하고, 아는 것과 모르는 것과 가정을 "
+"파악하고, 대안을 탐색하고, 전략을 계획하고, 전략을 실행한 다음, 풀이를 확인합니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw two box plots next to each other that compare the grades of students who did, or did not use "
+"a problem solving strategy. Comment on any features you notice in the comparison."
+msgstr "문제 풀이 전략을 사용한 학생과 사용하지 않은 학생의 점수를 비교하는 상자 그림 두 개를 나란히 그리십시오. 비교하면서 눈에 띄는 특징을 설명하십시오."
+
+#: data-visualization/box-plots.rst
+msgid "*Answer*"
+msgstr "**답**"
+
+#: data-visualization/box-plots.rst
+msgid "Several points are apparent in the box plot:"
+msgstr "상자 그림에서 다음과 같은 점들을 분명히 알 수 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Two box plots side by side of the grades for one exam question, out of 28 points. For the students"
+" who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28."
+" For the students who did not use the method the median is 15, the box runs from about 7 to 20 and"
+" the whiskers from 2 to 28."
+msgstr ""
+"28점 만점인 시험 문제 하나의 점수를 나타낸 두 개의 상자 그림을 나란히 놓은 것. 그 방법을 사용한 학생들은 중앙값이 18이고, 상자는 11에서 21.5까지, 수염은 8에서"
+" 28까지입니다. 그 방법을 사용하지 않은 학생들은 중앙값이 15이고, 상자는 약 7에서 20까지, 수염은 2에서 28까지입니다."
+
+#: data-visualization/box-plots.rst
+msgid "students in either category achieved the highest grade possible"
+msgstr "두 범주 모두에 가능한 최고 점수를 받은 학생이 있습니다."
+
+#: data-visualization/box-plots.rst
+msgid "the spread (interquartile distance) when using the problem solving method is smaller"
+msgstr "문제 풀이 방법을 사용한 경우에 퍼짐(사분위 거리)이 더 작습니다."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"both box plots show a skew towards the lower grades (compare the distance from the median to each "
+"of the first and third quartiles)"
+msgstr "두 상자 그림 모두 낮은 점수 쪽으로 치우쳐 있습니다(중앙값에서 첫 번째 사분위수와 세 번째 사분위수까지의 거리를 각각 비교해 보십시오)."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in "
+"a later chapter, is used to judge whether a difference between two groups such as these is "
+"statistically significant or not."
+msgstr ""
+"이와 같은 두 그룹의 차이가 통계적으로 유의한지 여부는 뒤의 장에서 다루는 :ref:`신뢰구간 <univariate-group-to-group-differences-no-"
+"reference-set>`\\ 으로 판단합니다."
+
+#: data-visualization/box-plots.rst
+msgid "**More readings**"
+msgstr "**더 읽을거리**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"You can read more about box plots in the `paper by Hadley Wickham and Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`_. It summarizes variations of this plot, such as the"
+" :index:`violin plot <pair: violin plot; visualization>`, and two-dimensional versions of it. The "
+"box plot is a powerful summary plot, introduced by John Tukey around 1970."
+msgstr ""
+"상자 그림에 대해서는 `Hadley Wickham과 Lisa Stryjewski의 논문 <https://vita.had.co.nz/papers/boxplots.pdf>`__\\"
+" 에서 더 읽을 수 있습니다. 이 논문은 :index:`바이올린 그림 <pair: violin plot; visualization>`\\ 과 같은 상자 그림의 변형들과 그 "
+"이차원 형태를 요약합니다. 상자 그림은 정보를 요약하는 데 매우 유용한 그림으로, John Tukey가 1970년경에 소개했습니다."

@@ -1,0 +1,164 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Troubleshooting process problems"
+msgstr "プロセスの問題のトラブルシューティング"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We already saw a troubleshooting example in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`. In general, troubleshooting with latent variable methods uses this "
+"approach:"
+msgstr ""
+"トラブルシューティングの例は、\\ :ref:`スコアの解釈 <LVM_interpreting_scores>`\\ "
+"の節ですでに見ました。一般に、潜在変数の手法によるトラブルシューティングは、次のように進めます。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Collect data from all relevant parts of the process: do not exclude variables that you think might"
+" be unimportant; often the problems are due to unexpected sources. Include information on "
+"operators, weather, equipment age (e.g. days since pump replacement), raw material properties "
+"being processed at that time, raw material supplier (indicator variable). Because the PCA model "
+"disregards unimportant or noisy variables, these can later be pruned out, but they should be kept "
+"in for the initial analysis. (Note: this does not mean the uninformative variables are not "
+"important - they might only be uninformative during the period of data under observation)."
+msgstr ""
+"プロセスの関係するすべての部分からデータを集めます。重要でないかもしれないと思う変数も除かないでください。問題は、予想外のところから生じることがよくあります。操作者、天候、装置の使用期間（例：ポンプを交換してからの日数）、そのとき処理していた原材料の特性、原材料の供給業者（指示変数）についての情報も含めます。PCA"
+" "
+"モデルは、重要でない変数やノイズの多い変数を無視するので、これらは後で取り除けますが、最初の解析では残しておくべきです。（注：情報をもたない変数が重要でないという意味ではありません。観測したデータの期間に、たまたま情報をもたなかっただけかもしれません。）"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Structure the data so that the majority of the data is from normal, common-cause operation. The "
+"reason is that the PCA model plane should be oriented in the directions of normal operation. The "
+"rest of the |X| matrix should be from when the problem occurs and develops."
+msgstr ""
+"データの大部分が、偶然原因だけによる正常な運転から得られたものになるように、データを構成します。PCA のモデル平面は、正常な運転の方向を向いているべきだからです。行列 |X| "
+"の残りの部分は、問題が起きて進展していく時期のものにします。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"A tall data matrix divided by dashed lines into three sections, from top to bottom: Typical "
+"operation, the largest section; Onset of problem; and Problem. An arrow beside each section marks "
+"its rows."
+msgstr ""
+"縦長のデータ行列を、破線で三つの部分に分けたもの。上から順に、Typical operation（典型的な運転）が最も大きい部分、次に Onset of problem（問題の始まり）、そして "
+"Problem（問題）。それぞれの部分の横の矢印が、その行の範囲を示す。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Given the wealth of data present on many processes these days, it is helpful to prune the |X| "
+"matrix so that it is only several hundred rows in length. Simply subsample, or using averages of "
+"time; e.g. hourly averages. Later we can come back and look at a higher resolution. Even as few as"
+" 50 rows can often work well."
+msgstr ""
+"最近では多くのプロセスに豊富なデータがあるので、行列 |X| "
+"を数百行程度に減らすと役に立ちます。単にデータを間引くか、時間についての平均（例：一時間ごとの平均）を使います。後で戻って、より細かい時間間隔で見ることもできます。50 "
+"行程度でもうまくいくことがよくあります。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Build the PCA model. You should observe the abnormal operation appearing as outliers in the score "
+"plots and SPE plots. If not, use colours or different markers to highlight the regions of poor "
+"operation in the scores: they might be clustered in a region of the score plot, but not appear as "
+"obvious outliers."
+msgstr ""
+"PCA モデルを構築します。異常な運転は、スコアプロットや SPE "
+"のプロットで外れ値として現れるはずです。現れない場合は、色や異なる印を使って、運転の悪かった領域をスコアの中で目立たせてください。はっきりした外れ値としては現れなくても、スコアプロットのある領域に集まっていることがあります。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Interrogate and think about the model. Use the loadings plots to understand the general trends "
+"between the variables. Use contribution plots to learn why clusters of observations are different "
+"from others. Use contribution plots to isolate the variables related to large SPE values."
+msgstr ""
+"モデルに問いを投げかけ、よく考えます。ローディングプロットを使って、変数の間の全般的な傾向を理解します。寄与プロットを使って、観測のクラスターがほかと異なる理由を調べます。また、寄与プロットを使って、大きな"
+" SPE の値に関係する変数を絞り込みます。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"It should be clear that this is all iterative work; the engineer has to be using her/his brain to "
+"formulate hypotheses, and then verify them in the data. The latent variable models help to reduce "
+"the size of the problem down, but they do not remove the requirement to think about the data and "
+"interpret the results."
+msgstr ""
+"これがすべて繰り返しの作業であることは、明らかでしょう。技術者は、自分の頭を使って仮説を立て、それをデータの中で確かめなければなりません。潜在変数モデルは、問題の規模を小さくするのに役立ちますが、データについて考え、結果を解釈する必要をなくすものではありません。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Here is an example where the yield of a company's product was declining. They suspected that their"
+" raw material was changing in some way, since no major changes had occurred on their process.  "
+"They measured 6 characteristic values on each lot (batch) of raw materials: 3 of them were a size "
+"measurement on the plastic pellets, while the other 3 were the outputs from thermogravimetric "
+"analysis (TGA), differential scanning calorimetry (DSC) and thermomechanical analysis (TMA), "
+"measured in a laboratory. Also provided was an indication of the yield: \"Adequate\" or \"Poor\". "
+"There were 24 samples in total, 17 batches of adequate yield and the remaining 7 of poor yield."
+msgstr ""
+"ある会社の製品の収率が低下していた例を紹介します。プロセスには大きな変化がなかったので、原材料が何らかの形で変化しているのではないかと疑われました。そこで、原材料のロット（バッチ）ごとに、6 "
+"つの特性値を測定しました。そのうち 3 つはプラスチックペレットの大きさの測定値、ほかの 3 "
+"つは熱重量分析（TGA）、示差走査熱量測定（DSC）、熱機械分析（TMA）の出力で、実験室で測定されました。また、収率についての表示として \"Adequate\"（十分）または "
+"\"Poor\"（不良）が与えられています。サンプルは全部で 24 個あり、17 バッチは収率が十分で、残りの 7 バッチは収率が不良でした。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"The score plot (left) and loadings plot (right) help isolate potential reasons for the reduced "
+"yield. All 7 batches with reduced yield have positive :math:`t_2` values, and 5 of the 7 also have"
+" negative :math:`t_1` values; batch 22 is a visible exception, examined below. What factors lead "
+"to batches having a negative :math:`t_1` together with a positive :math:`t_2`?  It would take "
+"batches with a combination of low values of TGA and TMA, and/or above average size5, size10 and "
+"size15 levels, and/or high DSC values to get these sort of score values. These would be the "
+"*generally expected* trends, based on an interpretation of the scores and loadings."
+msgstr ""
+"スコアプロット（左）とローディングプロット（右）は、収率が低下した原因の候補を絞り込むのに役立ちます。収率の低下した 7 つのバッチはすべて :math:`t_2` の値が正で、7 つのうち 5 "
+"つは :math:`t_1` の値が負でもあります。バッチ 22 は目に見える例外で、下で詳しく調べます。どのような要因があると、バッチの :math:`t_1` が負で、同時に "
+":math:`t_2` が正になるのでしょうか。このようなスコアの値になるのは、TGA と TMA の値が低い、size5、size10、size15 の値が平均より高い、DSC "
+"の値が高い、といった条件がいくつか組み合わさったバッチです。これが、スコアとローディングの解釈に基づいて\\ **一般に予想される**\\ 傾向です。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "収率の低いロットに印を付けたスコアプロットと、その横に並べた六つの測定値のローディングプロット"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We can investigate *specific* batches and look at the contribution of each variable to the score "
+"values. Let's look at the contributions for batch 8 for both the :math:`t_1` and :math:`t_2` "
+"scores. In the equations :math:`x_{8,k}` is the centred and scaled value of variable :math:`k` for"
+" batch 8, and s5, s10 and s15 stand for Size5, Size10 and Size15."
+msgstr ""
+"**特定の**\\ バッチを調べ、それぞれの変数のスコアの値への寄与を見ることもできます。バッチ 8 について、スコア :math:`t_1` と :math:`t_2` "
+"の両方への寄与を見てみましょう。式の中の :math:`x_{8,k}` は、バッチ 8 の変数 :math:`k` を中心化してスケーリングした値で、s5、s10、s15 は "
+"Size5、Size10、Size15 を表します。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 8 is at its location in the score plot due to the high values of the 3 size variables (the "
+"size loadings are negative on :math:`p_1` and positive on :math:`p_2`, so above-average sizes give"
+" strong negative contributions to :math:`t_1`, and positive contributions to :math:`t_2`); and "
+"also because of its low TGA value (the 0.57 contribution in :math:`t_2`) and its above-average DSC"
+" value (the 0.37 contribution)."
+msgstr ""
+"バッチ 8 がスコアプロットのその位置にあるのは、大きさについての 3 つの変数の値が高いためです（大きさのローディングは :math:`p_1` では負、\\ :math:`p_2` "
+"では正なので、平均より大きい値は、\\ :math:`t_1` に強い負の寄与を、\\ :math:`t_2` に正の寄与を与えます）。また、TGA の値が低いこと（\\ :math:`t_2` "
+"の 0.57 の寄与）と、DSC の値が平均より高いこと（0.37 の寄与）にもよります。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 22 on the other hand had very low values of TGA and TMA, even though its size values were "
+"below average. Let's take a look at the :math:`t_2` value for batch 22 to see where we get this "
+"interpretation:"
+msgstr ""
+"一方、バッチ 22 は、大きさの値が平均より小さいにもかかわらず、TGA と TMA の値が非常に低くなっています。この解釈がどこから来るのかを、バッチ 22 の :math:`t_2` "
+"の値で見てみましょう。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"This illustrates that the actual contribution values are a more precise diagnostic tool than just "
+"interpreting the loadings."
+msgstr "この例から、実際の寄与の値は、単にローディングを解釈するよりも、正確な診断の道具になることが分かります。"

@@ -1,0 +1,511 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Topics of aesthetics and style"
+msgstr "美学与风格"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see "
+":index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of "
+"colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the "
+"shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: "
+"aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text "
+"where discussed)."
+msgstr ""
+"我们只简要介绍这些话题。\\ :ref:`Tufte 的书 <visualization_references>`\\ （见 :index:`Tufte <single: Tufte, "
+"Edward>`\\ ）中有许多出色的例子，讨论如何有效地使用颜色以获得良好的对比、如何改变线宽，以及图形的布局（例如，由数据来决定图形的形状，否则就让图的宽度大于高度，\\ "
+":index:`宽高比 <pair: aspect ratio; visualization>`\\ 约为 1.5；并把图形放在正文讨论它的位置）。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Axes and frames"
+msgstr "坐标轴和边框"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Frames are the basic containers that surround the data and give context to our numbers. Here are "
+"some tips:"
+msgstr "边框是围绕数据的基本容器，为数字提供背景。以下是一些建议："
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Use round numbers for the axis limits and tick marks."
+msgstr "坐标轴的界限和刻度线使用凑整的数值。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Generally, tighten the axes as much as possible, so that the space of the plot is used to show the"
+" data. A tight axis fills that space with whatever variation the data have, small or large, so the"
+" tick labels are what show the size of the variation. Two exceptions: bar plots, where the value "
+"axis must include zero, and comparison plots, described next."
+msgstr ""
+"一般来说，坐标轴的范围应尽可能紧凑，使图的空间用来显示数据。紧凑的坐标轴会使数据的变异填满这一空间，无论变异是大是小，因此只有刻度标签才能显示变异的大小。有两个例外：条形图，它的数值轴必须包含零；以及下面介绍的用于比较的图。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"When showing comparison plots in which the reader compares magnitudes between panels, all axes "
+"must have the same minima and maxima: the reader then :ref:`compares positions on identical scales"
+" <visualization_ranking_of_judgements>`. The :ref:`figure below <visualization-axis-limits-own-"
+"and-shared>` shows two panels with their own limits and with the same limits."
+msgstr ""
+"如果用于比较的图要求读者比较各子图之间数值的大小，那么所有坐标轴的最小值和最大值都必须相同：这样读者就可以\\ :ref:`比较相同标度上的位置 "
+"<visualization_ranking_of_judgements>`\\ 。\\ :ref:`下图 <visualization-axis-limits-own-and-"
+"shared>`\\ 显示了两个子图各自使用自己的界限和使用相同界限时的情形。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Label every axis with its quantity and its unit, for example \"Room temperature [K]\"."
+msgstr "在每条坐标轴上标明它的量和单位，例如“室温 [K]”。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code below draws two pressures of batch 54 of the :ref:`polymerization reactor <visualization-"
+"batch-panels>` twice: first each panel has its own limits, then both panels have the same limits."
+msgstr ""
+"下面的代码把\\ :ref:`聚合反应器 <visualization-batch-panels>`\\ 批次 54 的两个压力画了两次：先让每个子图使用自己的界限，再让两个子图使用相同的界限。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Four panels in two rows, each a line against the sample number, from 1 to 100, for batch 54. In "
+"the top row the panel of Press-1 has an axis from about 0 to 1 and the panel of Press-2 an axis "
+"from about 0.83 to 1.00: both lines fill the height of their panels. In the bottom row both panels"
+" have an axis from about 0 to 1: the line of Press-1 is unchanged, and the line of Press-2 is "
+"nearly flat near the top of its panel."
+msgstr ""
+"排成两行的四个子图，每个子图都是批次 54 的一条曲线，横轴为样本序号，从 1 到 100。上面一行中，Press-1 子图的坐标轴大约从 0 到 1，Press-2 子图的坐标轴大约从 0.83"
+" 到 1.00：两条线都占满了子图的高度。下面一行中，两个子图的坐标轴都大约从 0 到 1：Press-1 的线没有改变，而 Press-2 的线在子图顶部附近几乎是平的。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Two pressures of batch 54. In the top row each panel has its own limits: both trajectories fill "
+"the height of their panels, and only the tick labels show that ``Press-2`` moves over a much "
+"smaller range than ``Press-1``. In the bottom row both panels have the same limits, so the heights"
+" of the two trajectories can be compared. The top row shows the shape and the timing of each "
+"trajectory; the bottom row shows how far each one moves."
+msgstr ""
+"批次 54 的两个压力。在上面一行中，每个子图使用自己的界限：两条轨迹都占满子图的高度，只有刻度标签能显示出 ``Press-2`` 的变动范围比 ``Press-1`` "
+"小得多。在下面一行中，两个子图的界限相同，因此可以比较两条轨迹的高度。上面一行显示每条轨迹的形状和变化时间；下面一行显示每条轨迹变动了多少。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Colour"
+msgstr "颜色"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+":index:`Colour <pair: colour; visualization>` is very effective in all graphical charts. However, "
+"you must bear in mind that your readers might be :index:`colour-blind <single: colour-blindness>`,"
+" or the document might be read from a :index:`grayscale <single: grayscale>` printout, or viewed "
+"on an electronic device where colours are shown differently than you might intend."
+msgstr ""
+":index:`颜色 <pair: colour; visualization>`\\ 在所有图形中都非常有效。但是必须记住，您的读者可能是\\ :index:`色盲 <single: "
+"colour-blindness>`\\ ，文档也可能是以\\ :index:`灰度 <single: grayscale>`\\ "
+"打印出来阅读的，或者是在电子设备上查看的，而设备显示的颜色可能与您的本意不同。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Note also that a single standard colour progression does *not* exist. We often see dark blues and "
+"purples representing low numbers and reds the higher numbers, with greens, yellows and orange in-"
+"between. There are several such `colour schemes "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`_ - there isn't a universal "
+"standard. Widely used plotting packages, matplotlib and Plotly among them, now default to a colour"
+" scale designed to be *perceptually uniform*: equal steps in the data appear as equal steps in "
+"colour, the scale converts sensibly to grayscale, and it remains readable for colour-blind "
+"readers. Examples are the viridis and cividis colour maps that ship with matplotlib and Plotly, "
+"and the sequential ColorBrewer schemes of Harrower and Brewer (2003), listed in the "
+":ref:`references <visualization_references>`; the ColorBrewer website marks which of its schemes "
+"are safe for colour-blind readers and for photocopying. Avoid the older rainbow (or \"jet\") "
+"colour scale: its perceived brightness rises and falls along the scale, which creates bands and "
+"false boundaries that are not in the data. A grayscale axis, ranging from black to white, remains "
+"a safe progression for printed output."
+msgstr ""
+"还要注意，并\\ **不**\\ 存在唯一的标准颜色渐变。我们常常看到用深蓝色和紫色表示较小的数值，用红色表示较大的数值，中间是绿色、黄色和橙色。这样的\\ `配色方案 "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`__\\ "
+"有好几种，并没有通用的标准。广泛使用的绘图软件包，包括 matplotlib 和 Plotly，现在默认采用一种设计为\\ **感知均匀**\\ （\\ *perceptually "
+"uniform*\\ ）的色标：数据中相等的步长看起来就是颜色上相等的步长，这种色标能合理地转换为灰度，并且色盲读者也能看懂。例如，matplotlib 和 Plotly 自带的 viridis "
+"和 cividis 色标，以及 Harrower 和 Brewer（2003）的 ColorBrewer 顺序配色方案，列在\\ :ref:`参考文献 "
+"<visualization_references>`\\ 中；ColorBrewer 网站标明了其中哪些方案适合色盲读者、哪些适合复印。应避免使用较早的彩虹色标（或 \"jet\" "
+"色标）：它的感知亮度沿色标时升时降，会产生数据中并不存在的条带和虚假边界。从黑到白的灰度轴，对于打印输出仍然是一种可靠的渐变。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Three rules cover most process plots:"
+msgstr "有三条规则适用于大多数过程数据图："
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Match the colour scale to the data. An ordered quantity, such as a temperature, takes a "
+":index:`sequential scale <pair: sequential colour scale; visualization>`: one that runs from dark "
+"to light. A quantity with a meaningful reference, such as the deviation from a target, takes a "
+":index:`diverging scale <pair: diverging colour scale; visualization>`: two hues that leave a "
+"neutral middle, which is placed at the reference. Categories that have no order take distinct "
+"hues."
+msgstr ""
+"使色标与数据相匹配。有序的量，例如温度，使用\\ :index:`顺序色标 <pair: sequential colour scale; visualization>`\\ "
+"，即由深到浅的色标。具有有意义参考值的量，例如与目标值的偏差，使用\\ :index:`双向色标 <pair: diverging colour scale; visualization>`\\ "
+"，即从中性的中间色向两种色调展开的色标，中间色放在参考值处。没有顺序的类别，使用彼此不同的色调。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Draw the context in grey and the item under discussion in one colour."
+msgstr "用灰色画作为背景的数据，用一种颜色画正在讨论的对象。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Look at the plot as a reader with a :index:`colour-vision deficiency <single: colour-vision "
+"deficiency>` sees it, and in grayscale."
+msgstr "按照有\\ :index:`色觉缺陷 <single: colour-vision deficiency>`\\ 的读者所看到的样子查看图，并查看图的灰度版本。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code draws one tag of the :ref:`polymerization batches <visualization-batch-panels-in-"
+"context>`, the cooling-medium temperature, with a sequential scale and then with a diverging "
+"scale. Both scales are among the scientific colour maps described by Crameri, Shephard and Heron "
+"(2020), listed in the :ref:`references <visualization_references>`. Neither ships with Plotly, so "
+"each is given as 11 of its colours."
+msgstr ""
+"代码绘制了\\ :ref:`聚合反应批次 <visualization-batch-panels-in-context>`\\ "
+"的一个变量，即冷却介质温度，先用顺序色标，再用双向色标。这两种色标都属于 Crameri、Shephard 和 Heron（2020）所描述的科学色标，列在\\ :ref:`参考文献 "
+"<visualization_references>`\\ 中。Plotly 没有自带这两种色标，因此每种都用其中的 11 种颜色给出。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Twelve panels in three rows and four columns. The columns show the cooling-medium temperature of "
+"55 batches as a heat map on a rainbow scale, as a heat map on a scale from dark blue to pale pink,"
+" its deviation from the average batch on a scale from blue through white to brown, and as lines "
+"with batch 54 in orange over grey. The rows show the panels in full colour, as simulated for a "
+"red-green colour-vision deficiency, and in grayscale. In grayscale the rainbow panel is dark at "
+"both ends of its scale and light in the middle."
+msgstr ""
+"十二个子图，排成三行四列。各列显示 55 个批次的冷却介质温度，依次为：使用彩虹色标的热图；使用从深蓝色到浅粉色的色标的热图；与平均批次的偏差，色标从蓝色经白色到棕色；以及曲线图，其中批次 54 "
+"为橙色，画在灰色线之上。各行显示这些子图的全彩版本、模拟红绿色觉缺陷者所看到的版本，以及灰度版本。在灰度版本中，彩虹色标的子图在色标两端都较暗，中间较亮。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The cooling-medium temperature of the 55 batches, drawn four ways (the columns) and seen by three "
+"readers (the rows). In grayscale the rainbow scale is dark at both of its ends, so the highest and"
+" the lowest temperatures look alike; the sequential scale stays in order from dark to light in "
+"every row. The diverging scale shows the batches that end above the average, 50 to 55, in one hue "
+"and the batches below it in the other; in grayscale it shows the size of a deviation and not its "
+"sign. The last column is the :ref:`batch figure <visualization-batch-panels-in-context>` for this "
+"tag: batch 54 is darker than the grey, so it stays visible in grayscale. The middle row is "
+"simulated with the model of Machado, Oliveira and Fernandes (2009)."
+msgstr ""
+"55 "
+"个批次的冷却介质温度，用四种方式绘制（各列），由三类读者观看（各行）。在灰度中，彩虹色标的两端都较暗，因此最高温度和最低温度看起来一样；顺序色标在每一行中都保持由深到浅的顺序。双向色标用一种色调显示结束时高于平均值的批次，即批次"
+" 50 到 55，用另一种色调显示低于平均值的批次；在灰度中，它显示的是偏差的大小，而不是偏差的符号。最后一列是这个变量的\\ :ref:`批次图 <visualization-batch-"
+"panels-in-context>`\\ ：批次 54 比灰色线更深，因此在灰度中仍然可见。中间一行用 Machado、Oliveira 和 Fernandes（2009）的模型模拟得到。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which "
+"colour shows a fourth variable. That figure is a screenshot from the GapMinder website, kept as it"
+" was, and its colour scale is a rainbow scale; by the first rule, a sequential scale suits its "
+"variable, life expectancy."
+msgstr ""
+"用颜色显示第四个变量的例子，见\\ :ref:`关于散点图的一节 <reference_to_use_of_colour>`\\ 。那幅图是 GapMinder "
+"网站的屏幕截图，保持原样，它的色标是彩虹色标；按照第一条规则，适合其变量（预期寿命）的是顺序色标。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "General summary: revealing complex data graphically"
+msgstr "总结：用图形展示复杂数据"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"There is no generic advice that applies in every instance. These tips are useful, though, in most "
+"cases:"
+msgstr "没有适用于所有情况的通用建议。不过，以下建议在大多数情况下都是有用的："
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"If the question you want answered is about the relationship between two variables, show that "
+"relationship (the most effective way is with bivariate scatter plots), keeping in mind that a "
+"scatter plot shows association: the most reliable way to establish causality is a :ref:`designed "
+"experiment <SECTION-design-analysis-experiments>`. If trying to answer a question with "
+"alternatives, show comparisons (with :index:`tiles of plots <pair: small multiples; "
+"visualization>` or a simple table)."
+msgstr ""
+"如果您想回答的问题涉及两个变量之间的关系，就显示这种关系（最有效的方法是使用双变量散点图），同时要记住，散点图显示的是关联：确定因果关系最可靠的方法是\\ :ref:`设计实验 <SECTION-"
+"design-analysis-experiments>`\\ 。如果要回答的问题有多个备选答案，就显示比较（使用\\ :index:`并列的多幅小图 <pair: small "
+"multiples; visualization>`\\ 或简单的表格）。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Words and graphics belong together. Add labels to plots for outliers, and explain interesting "
+"points. Add equations and even small summary tables on top of your plots. Remember that a graph "
+"should be like a paragraph of text, not necessarily just a graphical display of numbers that you "
+"discuss later on."
+msgstr "文字和图形应当放在一起。在图上为异常值添加标签，并解释值得注意的点。在图上添加公式，甚至是小的汇总表格。请记住，图应当像一段文字，而不一定只是把数字画出来，留待后面讨论。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A title or a caption tells the reader what to see in the plot, so the plot must show what the "
+"title or the caption claims. A reader often takes the message of a plot from its title. In a study"
+" of two charts, each shown under one of two titles that emphasized different variables of the same"
+" chart, the readers wrote down the main message afterwards. Of the 101 messages that took a side, "
+"77 took the side of the title that the reader had seen, and at least 80% of the readers rated the "
+"information as neutral (Kong, Liu and Karahalios, 2018, in the :ref:`references "
+"<visualization_references>`). Both charts were on political topics, and the authors of the study "
+"do not extend its result to other topics or to other types of plot. In the :ref:`stock-price "
+"figure <visualization-apple-stock>`, the title of the first panel states a conclusion from two "
+"months of data, and the later panels show the longer record against which the reader can check it."
+" An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles."
+msgstr ""
+"标题或图注告诉读者在图中应看到什么，因此图必须显示出标题或图注所声称的内容。读者常常从标题中获取图的信息。有一项研究使用了两幅图，每幅图都配以两个标题中的一个，两个标题强调同一幅图中的不同变量；读者随后写下图的主要信息。在"
+" 101 条有倾向的信息中，77 条倾向于读者所看到的标题的那一方，而至少 80% 的读者认为图中的信息是中立的（Kong、Liu 和 Karahalios，2018，见\\ :ref:`参考文献"
+" <visualization_references>`\\ ）。两幅图都涉及政治话题，该研究的作者没有把结果推广到其他话题或其他类型的图。在\\ :ref:`股价图 "
+"<visualization-apple-stock>`\\ 中，第一个子图的标题根据两个月的数据给出结论，后面的子图则显示更长的记录，读者可以据此检验该结论。有一道\\ :ref:`习题 "
+"<visualization_one_plot_two_titles>`\\ 给出了同一幅图配两个标题的例子。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Avoid obscure coding on the graph. Don't label points as \"A\", \"B\", \"C\", .... and then put a "
+"legend: \"A: grade TK133\", \"B: grade RT231\", \"C: grade TK134\". Just put the labels directly "
+"on the plot."
+msgstr ""
+"避免在图上使用含义不明的代码。不要先把各点标为“A”、“B”、“C”……，再放一个图例：“A：牌号 TK133”、“B：牌号 RT231”、“C：牌号 TK134”。应直接把标签放在图上。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A variable that is shown by colour, by the size of a marker or by the style of a line needs a "
+"legend, which gives the unit when the variable is a quantity. For a few lines or groups, a name "
+"next to each one replaces the legend, as in the :ref:`plot of three trajectories <visualization-"
+"three-trajectories-one-axis>`."
+msgstr ""
+"用颜色、标记的大小或线的样式来表示的变量，需要有图例；如果该变量是一个量，图例还要给出单位。如果只有几条线或几个组，在每条线或每个组旁边写上名称就可以代替图例，如\\ :ref:`三条轨迹的图 "
+"<visualization-three-trajectories-one-axis>`\\ 所示。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try"
+" to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any "
+"weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once"
+" in his books, \"*If the statistics are boring, then you've got the wrong numbers.*\". The graph "
+"should stand on its own."
+msgstr ""
+"不要假设您的读者一无所知、看不懂复杂的图。反过来，也不要试图用装饰和不必要的图形使图变得生动（随便翻开一本每周出版的新闻杂志，就能看到这类装饰的例子）。正如 Tufte "
+"在他的书中不止一次提到的：“**如果统计数字很乏味，那是因为您选错了数字。**”图应当不依赖其他说明就能看懂。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "When the graphics involve money and time, make sure you adjust the money for inflation."
+msgstr "当图形涉及金额和时间时，务必针对通货膨胀对金额进行调整。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize the :index:`data-ink ratio <pair: data-ink ratio; visualization>` = (ink for data) / "
+"(total ink for graphics). Maximizing this ratio, within reason, means you should (a) eliminate "
+"nondata ink and (b) erase redundant data-ink."
+msgstr ""
+"使\\ :index:`数据墨水比 <pair: data-ink ratio; visualization>`\\ （\\ *data-ink ratio*\\ "
+"）=（用于数据的墨水）/（用于图形的全部墨水）最大化。在合理的范围内使这个比值最大化，意味着应当 (a) 去掉不表示数据的墨水，(b) 擦除多余的数据墨水。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize :index:`data density <pair: data density; visualization>`. Tufte `quotes a cartographer's"
+" figure <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that "
+"the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch) and"
+" around 10000 per square centimeter (60000 per square inch)."
+msgstr ""
+"使\\ :index:`数据密度 <pair: data density; visualization>`\\ 最大化。Tufte `引用了一位制图学家给出的数字 "
+"<https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`__\\ ：人眼可以分辨相距 "
+"0.1 mm 的标记，即每厘米长度上约 100 个（每英寸长度上 250 个），每平方厘米约 10000 个（每平方英寸 60000 个）。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Most of the plots in the later chapters of this book are one of this chapter's plots with one "
+"addition."
+msgstr "本书后面各章中的大多数图，都是本章中的某一种图再加上一项内容。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The plots of the later chapters: what each one is and the question it answers. The name of a plot "
+"is a link to where the book teaches it."
+msgstr "后面各章的图：每种图是什么，以及它回答什么问题。图的名称链接到本书讲解该图的位置。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Plot"
+msgstr "图"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "What it is"
+msgstr "它是什么"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "The question it answers"
+msgstr "它回答的问题"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Histogram <univariate_histograms>`"
+msgstr ":ref:`直方图 <univariate_histograms>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Bars over the intervals of a numeric axis: the height of a bar is the number of values in its "
+"interval"
+msgstr "在数值轴的各个区间上画出的条形：条形的高度是落在该区间内的数值的个数"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "How are the values of one variable distributed?"
+msgstr "一个变量的数值是如何分布的？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`"
+msgstr ":ref:`正态概率图（q-q 图） <univariate_check_for_normality_qqplot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A scatter plot of the sorted values against the quantiles of the normal distribution"
+msgstr "排序后的数值对正态分布分位数的散点图"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Can the values be taken as normally distributed?"
+msgstr "可以认为这些数值服从正态分布吗？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Shewhart chart <monitoring_shewhart_chart>`"
+msgstr ":ref:`Shewhart 控制图 <monitoring_shewhart_chart>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A time-series plot with a line at the target, an upper limit and a lower limit"
+msgstr "带有目标值线、上限和下限的时间序列图"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the variable remain on target and within its limits?"
+msgstr "变量是否保持在目标值上，并且处于界限之内？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`"
+msgstr ":ref:`CUSUM 控制图 <monitoring_CUSUM_charts>`\\ 和 :ref:`EWMA 控制图 <monitoring_EWMA>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of a running summary of the samples: a cumulative sum of the deviations from "
+"the target, or a weighted moving average"
+msgstr "对样本不断更新的概括量的时间序列图：与目标值之差的累积和，或加权移动平均"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Has the average moved away from the target by a small amount?"
+msgstr "平均值是否少量偏离了目标值？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Residual plots <LS-investigating-an-existing-linear-model>`"
+msgstr ":ref:`残差图 <LS-investigating-an-existing-linear-model>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each observation "
+"that the model does not predict"
+msgstr "残差的散点图、时间序列图或 q-q 图；残差是每个观测中模型没有预测到的部分"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Is a pattern left in the residuals, so that an assumption of the least squares model does not "
+"hold?"
+msgstr "残差中是否还留有某种规律，以致最小二乘模型的某个假设不成立？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`"
+msgstr ":ref:`交互作用图 <DOE-fig-interaction-plot-with-interaction>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A line plot of the response against one factor, with one line for each level of a second factor"
+msgstr "响应对一个因子的折线图，第二个因子的每个水平对应一条线"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the effect of one factor depend on the level of the other factor?"
+msgstr "一个因子的效应是否取决于另一个因子的水平？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Pareto plot <DOE-Pareto-plot>`"
+msgstr ":ref:`帕累托图 <DOE-Pareto-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A bar plot of the absolute values of the model's coefficients, sorted from the largest to the "
+"smallest"
+msgstr "模型系数绝对值的条形图，从大到小排序"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which factors and interactions have the largest effects?"
+msgstr "哪些因子和交互作用的效应最大？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contour plot <DOE-RSM-contour-plot>`"
+msgstr ":ref:`等高线图 <DOE-RSM-contour-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Two factors on the axes, with lines that join the settings of equal predicted response"
+msgstr "以两个因子为坐标轴，用线连接预测响应相等的各个设置"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which direction does the response improve, and where is its optimum?"
+msgstr "响应朝哪个方向改善，它的最优点在哪里？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Score plot <LVM_interpreting_scores>`"
+msgstr ":ref:`得分图 <LVM_interpreting_scores>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot of two scores; a score is one number that summarizes all the variables of an "
+"observation"
+msgstr "两个得分的散点图；得分是概括一个观测的所有变量的一个数值"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations are similar, which form clusters and which are unusual?"
+msgstr "哪些观测相似，哪些形成聚类，哪些不寻常？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Loading plot <LVM_interpreting_loadings>`"
+msgstr ":ref:`载荷图 <LVM_interpreting_loadings>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a score"
+msgstr "载荷的散点图或条形图；载荷是一个变量在得分中的权重"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables are correlated, and which have the largest weights in a score?"
+msgstr "哪些变量相关，哪些变量在得分中的权重最大？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`SPE plot <LVM-interpreting-SPE-residuals>`"
+msgstr ":ref:`SPE 图 <LVM-interpreting-SPE-residuals>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how far each"
+" observation is from the model"
+msgstr "平方预测误差（SPE）的时间序列图，带有一条界限；SPE 度量每个观测离模型有多远"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations does the model not describe?"
+msgstr "哪些观测是模型没有描述的？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contribution plot <LVM_contribution_plots>`"
+msgstr ":ref:`贡献图 <LVM_contribution_plots>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A bar plot with one bar for each variable"
+msgstr "每个变量对应一个条形的条形图"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables make this observation unusual?"
+msgstr "哪些变量使这个观测不寻常？"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Batch trajectories <APPS_batch_case_dupont>`"
+msgstr ":ref:`批次轨迹 <APPS_batch_case_dupont>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of one tag with one line for each batch, as in the :ref:`batch figure of this "
+"chapter <visualization-batch-panels-in-context>`"
+msgstr "一个变量的时间序列图，每个批次一条线，如\\ :ref:`本章的批次图 <visualization-batch-panels-in-context>`\\ 所示"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which tag, and at what time, does a batch differ from the other batches?"
+msgstr "一个批次在哪个变量上、在什么时间与其他批次不同？"

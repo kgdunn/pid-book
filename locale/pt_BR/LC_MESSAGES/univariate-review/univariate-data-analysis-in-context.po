@@ -1,0 +1,153 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Univariate data analysis in context"
+msgstr "A análise de dados univariados em contexto"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"This section gives a starting idea to the general area of data analysis. We cover concepts from "
+"univariate data analysis shown in the pictorial outline below. This section is only a *review of "
+"these concepts* for one single variable. If you have more than one variable, you can repeat the "
+"analysis for each one. Later, in the :ref:`multivariate chapter "
+"<SECTION_latent_variable_modelling>`, we learn how to extract information from multiple variables "
+"at the same time."
+msgstr ""
+"Esta seção dá uma primeira ideia da área geral da análise de dados. Abordamos os conceitos da "
+"análise de dados univariados mostrados no esquema ilustrado abaixo. Esta seção é apenas uma "
+"*revisão desses conceitos* para uma única variável. Se você tiver mais de uma variável, pode "
+"repetir a análise para cada uma delas. Mais adiante, no :ref:`capítulo sobre métodos multivariados"
+" <SECTION_latent_variable_modelling>`, aprendemos a extrair informações de várias variáveis ao "
+"mesmo tempo."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Some introductory statistics textbooks, for more detailed background, are recommended in the "
+":ref:`references and readings <univariate-references-and-readings>`."
+msgstr ""
+"Para uma base mais detalhada, alguns livros introdutórios de estatística são recomendados em "
+":ref:`referências e leituras <univariate-references-and-readings>`."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Usage examples"
+msgstr "Exemplos de uso"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"The material in this section is used whenever you want to learn more about a single variable in "
+"your data set. For example:"
+msgstr ""
+"O material desta seção é usado sempre que você quer saber mais sobre uma única variável do seu "
+"conjunto de dados. Por exemplo:"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Co-worker*: Here are the final output values, on a scale from 0 to 100%, from a batch system for "
+"the last 3 years (1256 data points)."
+msgstr ""
+"*Colega de trabalho*: Aqui estão os valores finais da saída, em uma escala de 0 a 100%, de um "
+"sistema em bateladas nos últimos 3 anos (1256 dados)."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "What sort of distribution do the data have?"
+msgstr "Que tipo de distribuição os dados têm?"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Yesterday our output value was less than 50%, what are the chances of that happening under typical"
+" conditions?"
+msgstr ""
+"Ontem o nosso valor de saída foi menor que 50%. Qual é a probabilidade de isso acontecer em "
+"condições típicas?"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Yourself*: We have historical failure rate data for certain equipment in our factories. What is "
+"the probability that 3 of the same type of equipment will fail this year?"
+msgstr ""
+"*Você mesmo*: Temos dados históricos da taxa de falhas de certos equipamentos das nossas fábricas."
+" Qual é a probabilidade de que 3 equipamentos do mesmo tipo falhem este ano?"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Manager*: We have 2 duplicate reactors. Does reactor 1 have better final product purity, on "
+"average, than reactor 2?"
+msgstr ""
+"*Gerente*: Temos 2 reatores iguais. O reator 1 tem, em média, uma pureza do produto final melhor "
+"do que a do reator 2?"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Colleague*: What does the 95% confidence interval for the density of our powder ingredient really"
+" mean?"
+msgstr ""
+"*Colega*: O que significa realmente o intervalo de confiança de 95% para a densidade do nosso "
+"ingrediente em pó?"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "What we will cover"
+msgstr "O que vamos abordar"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"A mind map with the central topic Review of topics related to univariate statistics and seven "
+"branches: All about variability; Histograms and probability; Distributions, with the sub-branches "
+"Binary, Uniform, Normal, t, Poisson and Chi squared; Central limit theorem; Importance of "
+"independence; Testing for differences using confidence intervals, with the sub-branches With "
+"reference data and Without reference data; and Paired tests."
+msgstr ""
+"Um mapa mental com o tópico central Review of topics related to univariate statistics (revisão de "
+"temas relacionados à estatística univariada) e sete ramos: All about variability (tudo sobre a "
+"variabilidade); Histograms and probability (histogramas e probabilidade); Distributions "
+"(distribuições), com os sub-ramos Binary (binária), Uniform (uniforme), Normal, t, Poisson e Chi "
+"squared (qui-quadrado); Central limit theorem (teorema central do limite); Importance of "
+"independence (importância da independência); Testing for differences using confidence intervals "
+"(teste de diferenças com intervalos de confiança), com os sub-ramos With reference data (com dados"
+" de referência) e Without reference data (sem dados de referência); e Paired tests (testes "
+"pareados)."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "References and readings"
+msgstr "Referências e leituras"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Any standard statistics text book will cover the topics from this part of the book in much greater"
+" depth than this book. Some that you might refer to:"
+msgstr ""
+"Qualquer livro-texto comum de estatística trata os temas desta parte do livro com muito mais "
+"profundidade do que este livro. Alguns que você pode consultar:"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005,"
+" Chapter 2."
+msgstr ""
+"**Recomendado**: Box, Hunter e Hunter, *Statistics for Experimenters*, 2ª edição, Wiley, 2005, "
+"Capítulo 2."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Hodges and Lehmann, *Basic Concepts of Probability and Statistics*, 2nd edition, SIAM, 2005."
+msgstr "Hodges e Lehmann, *Basic Concepts of Probability and Statistics*, 2ª edição, SIAM, 2005."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, "
+"Pearson, 2010."
+msgstr ""
+"Hogg e Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3ª edição, Pearson, "
+"2010."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, "
+"2018."
+msgstr ""
+"Montgomery e Runger, *Applied Statistics and Probability for Engineers*, 7ª edição, Wiley, 2018."

@@ -1,0 +1,53 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid "Statistical tables for the normal- and t-distribution"
+msgstr "Tables statistiques de la loi normale et de la loi t"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"A page of statistical tables. The upper part, for the normal distribution, has two plots of the "
+"cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot"
+" goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area"
+" to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z "
+"from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from "
+"0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the "
+"distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of "
+"the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, "
+"0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are "
+"0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58."
+msgstr ""
+"Une page de tables statistiques. La partie supérieure, pour la loi normale, contient deux "
+"graphiques de l'aire cumulée q sous la loi normale en fonction de z, de -3 à 3 : une flèche dans "
+"le graphique de gauche va d'une valeur de z à son aire, norm.cdf(z), et une flèche dans le "
+"graphique de droite va d'une aire à sa valeur de z, norm.ppf(q). Sous le graphique de gauche, une "
+"table donne l'aire pour 19 valeurs de z, de -3,00 (0,001350) à 3,00 (0,9987). Sous le graphique de"
+" droite, une table donne z pour 19 aires, de 0,001 (-3,090) à 0,999 (3,090). La partie inférieure,"
+" pour la loi t, contient un graphique de la loi où l'aire de la queue de droite au-delà de z est "
+"ombrée, et une table de z pour 17 valeurs des degrés de liberté, de 1 à 60 et l'infini, dans les "
+"lignes, et pour des aires de queue de 0,4 ; 0,25 ; 0,1 ; 0,05 ; 0,025 ; 0,01 et 0,005, dans les "
+"colonnes. Avec un nombre infini de degrés de liberté, les valeurs sont 0,253 ; 0,674 ; 1,28 ; "
+"1,64 ; 1,96 ; 2,33 et 2,58."
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"If interested, this code calculates the values in the two normal distribution tables and draws the"
+" cumulative curve:"
+msgstr ""
+"Si cela vous intéresse, ce code calcule les valeurs des deux tables de la loi normale et trace la "
+"courbe cumulée :"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"This code calculates the :math:`t`-distribution table and draws the curve of the "
+":math:`t`-distribution with 5 degrees of freedom:"
+msgstr ""
+"Ce code calcule la table de la loi :math:`t` et trace la courbe de la loi :math:`t` à 5 degrés de "
+"liberté :"

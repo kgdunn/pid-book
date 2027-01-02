@@ -1,0 +1,528 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Topics of aesthetics and style"
+msgstr "미적 측면과 스타일"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see "
+":index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of "
+"colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the "
+"shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: "
+"aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text "
+"where discussed)."
+msgstr ""
+"이 주제들은 간단히만 다룹니다. :ref:`Tufte의 책들 <visualization_references>`\\ (:index:`Tufte <single: Tufte, "
+"Edward>` 참조)에는 훌륭한 예가 많이 있으며, 대비가 좋은 색의 효과적인 사용, 선 굵기의 변화, 그림의 배치를 설명합니다(예를 들어 그림의 모양은 데이터가 정하게 "
+"하고, 그렇지 않으면 높이보다 너비를 길게 하여 :index:`가로세로비 <pair: aspect ratio; visualization>`\\ (*aspect ratio*)를 "
+"약 1.5로 하며, 그림은 본문에서 설명하는 자리에 놓습니다)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Axes and frames"
+msgstr "축과 테두리"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Frames are the basic containers that surround the data and give context to our numbers. Here are "
+"some tips:"
+msgstr "테두리는 데이터를 둘러싸고 숫자에 맥락을 부여하는 기본적인 틀입니다. 다음은 몇 가지 조언입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Use round numbers for the axis limits and tick marks."
+msgstr "축의 한계와 눈금에는 딱 떨어지는 수를 사용하십시오."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Generally, tighten the axes as much as possible, so that the space of the plot is used to show the"
+" data. A tight axis fills that space with whatever variation the data have, small or large, so the"
+" tick labels are what show the size of the variation. Two exceptions: bar plots, where the value "
+"axis must include zero, and comparison plots, described next."
+msgstr ""
+"일반적으로 그림의 공간이 데이터를 보여 주는 데 쓰이도록 축의 범위를 가능한 한 좁게 잡으십시오. 범위가 좁은 축에서는 데이터의 변동이 작든 크든 그 변동이 공간을 채우므로, "
+"변동의 크기는 눈금 레이블이 알려 줍니다. 두 가지 예외가 있습니다. 값 축에 영이 포함되어야 하는 막대그래프와, 바로 다음에 설명하는 비교 그림입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"When showing comparison plots in which the reader compares magnitudes between panels, all axes "
+"must have the same minima and maxima: the reader then :ref:`compares positions on identical scales"
+" <visualization_ranking_of_judgements>`. The :ref:`figure below <visualization-axis-limits-own-"
+"and-shared>` shows two panels with their own limits and with the same limits."
+msgstr ""
+"독자가 패널 사이에서 크기를 비교하는 그림에서는 모든 축의 최솟값과 최댓값이 같아야 합니다. 그러면 독자는 :ref:`같은 척도 위의 위치를 비교합니다 "
+"<visualization_ranking_of_judgements>`. :ref:`아래 그림 <visualization-axis-limits-own-and-shared>`\\ "
+"은 두 패널을, 패널마다 자체 한계를 사용한 경우와 같은 한계를 사용한 경우로 보여 줍니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Label every axis with its quantity and its unit, for example \"Room temperature [K]\"."
+msgstr "모든 축에 나타내는 양과 단위를 표시하십시오. 예: \"Room temperature [K]\"(실온)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code below draws two pressures of batch 54 of the :ref:`polymerization reactor <visualization-"
+"batch-panels>` twice: first each panel has its own limits, then both panels have the same limits."
+msgstr ""
+"아래의 코드는 :ref:`중합 반응기 <visualization-batch-panels>`\\ 의 배치 54에서 얻은 두 압력을 두 번 그립니다. 먼저 패널마다 자체 한계를 "
+"사용하고, 다음에는 두 패널에 같은 한계를 사용합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Four panels in two rows, each a line against the sample number, from 1 to 100, for batch 54. In "
+"the top row the panel of Press-1 has an axis from about 0 to 1 and the panel of Press-2 an axis "
+"from about 0.83 to 1.00: both lines fill the height of their panels. In the bottom row both panels"
+" have an axis from about 0 to 1: the line of Press-1 is unchanged, and the line of Press-2 is "
+"nearly flat near the top of its panel."
+msgstr ""
+"두 줄로 놓인 패널 네 개로, 각각 배치 54의 값을 1부터 100까지의 표본 번호에 대해 선으로 나타냅니다. 윗줄에서는 Press-1 패널의 축이 약 0에서 1까지이고, "
+"Press-2 패널의 축은 약 0.83에서 1.00까지입니다. 두 선 모두 패널의 높이를 채웁니다. 아랫줄에서는 두 패널의 축이 모두 약 0에서 1까지입니다. Press-1의 "
+"선은 그대로이고, Press-2의 선은 패널의 위쪽 근처에서 거의 평평합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Two pressures of batch 54. In the top row each panel has its own limits: both trajectories fill "
+"the height of their panels, and only the tick labels show that ``Press-2`` moves over a much "
+"smaller range than ``Press-1``. In the bottom row both panels have the same limits, so the heights"
+" of the two trajectories can be compared. The top row shows the shape and the timing of each "
+"trajectory; the bottom row shows how far each one moves."
+msgstr ""
+"배치 54의 두 압력. 윗줄에서는 패널마다 자체 한계를 사용합니다. 두 궤적 모두 패널의 높이를 채우며, ``Press-2``\\ 가 ``Press-1``\\ 보다 훨씬 작은 "
+"범위에서 움직인다는 것은 눈금 레이블로만 알 수 있습니다. 아랫줄에서는 두 패널의 한계가 같으므로 두 궤적의 높이를 비교할 수 있습니다. 윗줄은 각 궤적의 모양과 시점을 보여 "
+"주고, 아랫줄은 각 궤적이 얼마나 움직이는지 보여 줍니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Colour"
+msgstr "색"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+":index:`Colour <pair: colour; visualization>` is very effective in all graphical charts. However, "
+"you must bear in mind that your readers might be :index:`colour-blind <single: colour-blindness>`,"
+" or the document might be read from a :index:`grayscale <single: grayscale>` printout, or viewed "
+"on an electronic device where colours are shown differently than you might intend."
+msgstr ""
+":index:`색 <pair: colour; visualization>`\\ 은 모든 그래프에서 매우 효과적입니다. 그러나 독자에게 :index:`색각 이상 <single: "
+"colour-blindness>`\\ 이 있을 수도 있고, 문서를 :index:`회색조 <single: grayscale>` 인쇄물로 읽거나 의도한 것과 색이 다르게 표시되는 "
+"전자 기기에서 볼 수도 있다는 점을 염두에 두어야 합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Note also that a single standard colour progression does *not* exist. We often see dark blues and "
+"purples representing low numbers and reds the higher numbers, with greens, yellows and orange in-"
+"between. There are several such `colour schemes "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`_ - there isn't a universal "
+"standard. Widely used plotting packages, matplotlib and Plotly among them, now default to a colour"
+" scale designed to be *perceptually uniform*: equal steps in the data appear as equal steps in "
+"colour, the scale converts sensibly to grayscale, and it remains readable for colour-blind "
+"readers. Examples are the viridis and cividis colour maps that ship with matplotlib and Plotly, "
+"and the sequential ColorBrewer schemes of Harrower and Brewer (2003), listed in the "
+":ref:`references <visualization_references>`; the ColorBrewer website marks which of its schemes "
+"are safe for colour-blind readers and for photocopying. Avoid the older rainbow (or \"jet\") "
+"colour scale: its perceived brightness rises and falls along the scale, which creates bands and "
+"false boundaries that are not in the data. A grayscale axis, ranging from black to white, remains "
+"a safe progression for printed output."
+msgstr ""
+"또한 표준이 되는 단 하나의 색 순서는 존재하지 **않는다**\\ 는 점에 유의하십시오. 짙은 파란색과 보라색이 작은 수를, 빨간색이 큰 수를 나타내고, 그 사이에 초록색, "
+"노란색, 주황색이 있는 경우를 자주 볼 수 있습니다. 이런 `색 구성 "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`__\\ 은 여러 가지가 있으며 보편적인 표준은 "
+"없습니다. matplotlib과 Plotly를 비롯하여 널리 사용하는 그래프 패키지들은 이제 **지각적으로 균일하도록**\\ (*perceptually uniform*) 설계한"
+" 색 척도를 기본으로 사용합니다. 데이터에서 같은 간격은 색에서도 같은 간격으로 보이고, 회색조로 바꾸어도 무리가 없으며, 색각 이상이 있는 독자도 읽을 수 있는 척도입니다. "
+"matplotlib과 Plotly에 들어 있는 viridis와 cividis 색상표, 그리고 :ref:`참고 문헌 <visualization_references>`\\ 에 있는"
+" Harrower and Brewer (2003)의 순차형 ColorBrewer 색 구성이 그 예입니다. ColorBrewer 웹사이트에는 어느 색 구성이 색각 이상이 있는 "
+"독자와 복사에 안전한지 표시되어 있습니다. 더 오래된 무지개색(또는 \"jet\") 척도는 피하십시오. 느껴지는 밝기가 척도를 따라 올라갔다 내려갔다 하므로, 데이터에는 없는 "
+"띠와 거짓 경계가 생깁니다. 검은색에서 흰색까지의 회색조 축은 여전히 인쇄물에 안전한 색 순서입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Three rules cover most process plots:"
+msgstr "대부분의 공정 그림에는 세 가지 규칙이면 충분합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Match the colour scale to the data. An ordered quantity, such as a temperature, takes a "
+":index:`sequential scale <pair: sequential colour scale; visualization>`: one that runs from dark "
+"to light. A quantity with a meaningful reference, such as the deviation from a target, takes a "
+":index:`diverging scale <pair: diverging colour scale; visualization>`: two hues that leave a "
+"neutral middle, which is placed at the reference. Categories that have no order take distinct "
+"hues."
+msgstr ""
+"색 척도를 데이터에 맞추십시오. 온도와 같이 순서가 있는 양에는 짙은 색에서 옅은 색으로 이어지는 :index:`순차형 척도 <pair: sequential colour "
+"scale; visualization>`\\ (*sequential scale*)를 사용합니다. 목표값으로부터의 편차와 같이 의미 있는 기준이 있는 양에는 :index:`발산형"
+" 척도 <pair: diverging colour scale; visualization>`\\ (*diverging scale*)를 사용합니다. 두 가지 색상이 중립적인 "
+"가운데에서 양쪽으로 갈라지며, 그 가운데를 기준에 놓습니다. 순서가 없는 범주에는 서로 뚜렷이 구별되는 색상을 사용합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Draw the context in grey and the item under discussion in one colour."
+msgstr "맥락은 회색으로, 설명하려는 항목은 한 가지 색으로 그리십시오."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Look at the plot as a reader with a :index:`colour-vision deficiency <single: colour-vision "
+"deficiency>` sees it, and in grayscale."
+msgstr ":index:`색각 이상 <single: colour-vision deficiency>`\\ 이 있는 독자에게 보이는 대로, 그리고 회색조로 그림을 확인하십시오."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code draws one tag of the :ref:`polymerization batches <visualization-batch-panels-in-"
+"context>`, the cooling-medium temperature, with a sequential scale and then with a diverging "
+"scale. Both scales are among the scientific colour maps described by Crameri, Shephard and Heron "
+"(2020), listed in the :ref:`references <visualization_references>`. Neither ships with Plotly, so "
+"each is given as 11 of its colours."
+msgstr ""
+"이 코드는 :ref:`중합 배치 <visualization-batch-panels-in-context>`\\ 의 태그 하나인 냉각 매체의 온도를 먼저 순차형 척도로, 다음에는 "
+"발산형 척도로 그립니다. 두 척도는 모두 :ref:`참고 문헌 <visualization_references>`\\ 에 있는 Crameri, Shephard and Heron "
+"(2020)이 설명한 과학용 색상표에 속합니다. 둘 다 Plotly에는 들어 있지 않으므로 각각 11개의 색으로 지정했습니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Twelve panels in three rows and four columns. The columns show the cooling-medium temperature of "
+"55 batches as a heat map on a rainbow scale, as a heat map on a scale from dark blue to pale pink,"
+" its deviation from the average batch on a scale from blue through white to brown, and as lines "
+"with batch 54 in orange over grey. The rows show the panels in full colour, as simulated for a "
+"red-green colour-vision deficiency, and in grayscale. In grayscale the rainbow panel is dark at "
+"both ends of its scale and light in the middle."
+msgstr ""
+"세 행과 네 열로 놓인 패널 열두 개. 열은 배치 55개의 냉각 매체 온도를 나타냅니다. 무지개색 척도의 히트맵, 짙은 파란색에서 옅은 분홍색까지의 척도를 사용한 히트맵, 평균"
+" 배치와의 편차를 파란색에서 흰색을 거쳐 갈색까지의 척도로 나타낸 것, 그리고 회색 선들 위에 배치 54를 주황색으로 나타낸 선 그림입니다. 행은 패널을 원래의 색, 적록 색각"
+" 이상을 모의한 색, 회색조로 보여 줍니다. 회색조에서 무지개색 패널은 척도의 양 끝이 짙고 가운데가 옅습니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The cooling-medium temperature of the 55 batches, drawn four ways (the columns) and seen by three "
+"readers (the rows). In grayscale the rainbow scale is dark at both of its ends, so the highest and"
+" the lowest temperatures look alike; the sequential scale stays in order from dark to light in "
+"every row. The diverging scale shows the batches that end above the average, 50 to 55, in one hue "
+"and the batches below it in the other; in grayscale it shows the size of a deviation and not its "
+"sign. The last column is the :ref:`batch figure <visualization-batch-panels-in-context>` for this "
+"tag: batch 54 is darker than the grey, so it stays visible in grayscale. The middle row is "
+"simulated with the model of Machado, Oliveira and Fernandes (2009)."
+msgstr ""
+"배치 55개의 냉각 매체 온도를 네 가지 방법으로 그리고(열), 세 종류의 독자가 보는 모습으로 나타낸 그림(행). 회색조에서 무지개색 척도는 양 끝이 모두 짙으므로 가장 높은"
+" 온도와 가장 낮은 온도가 비슷해 보입니다. 순차형 척도는 모든 행에서 짙은 색에서 옅은 색으로 순서가 유지됩니다. 발산형 척도는 평균보다 높은 값으로 끝나는 배치 50부터 "
+"55까지를 한 색상으로, 평균보다 낮은 배치를 다른 색상으로 보여 줍니다. 회색조에서는 편차의 크기를 나타내지만 부호는 나타내지 못합니다. 마지막 열은 이 태그에 대한 "
+":ref:`배치 그림 <visualization-batch-panels-in-context>`\\ 입니다. 배치 54는 회색보다 짙으므로 회색조에서도 보입니다. 가운데 행은 "
+"Machado, Oliveira and Fernandes (2009)의 모형으로 모의한 것입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which "
+"colour shows a fourth variable. That figure is a screenshot from the GapMinder website, kept as it"
+" was, and its colour scale is a rainbow scale; by the first rule, a sequential scale suits its "
+"variable, life expectancy."
+msgstr ""
+"색이 네 번째 변수를 나타내는 예는 :ref:`산점도에 대한 절 <reference_to_use_of_colour>`\\ 을 참조하십시오. 그 그림은 GapMinder "
+"웹사이트의 화면 캡처를 그대로 둔 것이며, 색 척도는 무지개색 척도입니다. 첫 번째 규칙에 따르면 그 변수인 기대수명에는 순차형 척도가 알맞습니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "General summary: revealing complex data graphically"
+msgstr "일반적인 요약: 복잡한 데이터를 그림으로 드러내기"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"There is no generic advice that applies in every instance. These tips are useful, though, in most "
+"cases:"
+msgstr "모든 경우에 적용되는 일반적인 조언은 없습니다. 그래도 다음 조언은 대부분의 경우에 유용합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"If the question you want answered is about the relationship between two variables, show that "
+"relationship (the most effective way is with bivariate scatter plots), keeping in mind that a "
+"scatter plot shows association: the most reliable way to establish causality is a :ref:`designed "
+"experiment <SECTION-design-analysis-experiments>`. If trying to answer a question with "
+"alternatives, show comparisons (with :index:`tiles of plots <pair: small multiples; "
+"visualization>` or a simple table)."
+msgstr ""
+"답을 얻으려는 질문이 두 변수 사이의 관계에 대한 것이면 그 관계를 보여 주십시오(가장 효과적인 방법은 이변량 산점도입니다). 이때 산점도는 연관성을 보여 준다는 점을 염두에 "
+"두십시오. 인과관계를 밝히는 가장 신뢰할 수 있는 방법은 :ref:`계획된 실험 <SECTION-design-analysis-experiments>`\\ 입니다. 여러 대안이 "
+"있는 질문에 답하려면 비교를 보여 주십시오(:index:`여러 개의 그림을 타일처럼 배열 <pair: small multiples; visualization>`\\ 하거나 "
+"간단한 표를 사용합니다)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Words and graphics belong together. Add labels to plots for outliers, and explain interesting "
+"points. Add equations and even small summary tables on top of your plots. Remember that a graph "
+"should be like a paragraph of text, not necessarily just a graphical display of numbers that you "
+"discuss later on."
+msgstr ""
+"글과 그림은 함께 있어야 합니다. 그림의 이상치에 레이블을 붙이고 흥미로운 점을 설명하십시오. 그림 위에 식을 추가하고, 작은 요약표도 추가하십시오. 그래프는 나중에 설명할 "
+"숫자를 그림으로 표시한 것에 그치지 않고, 글의 한 단락과 같아야 한다는 점을 기억하십시오."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A title or a caption tells the reader what to see in the plot, so the plot must show what the "
+"title or the caption claims. A reader often takes the message of a plot from its title. In a study"
+" of two charts, each shown under one of two titles that emphasized different variables of the same"
+" chart, the readers wrote down the main message afterwards. Of the 101 messages that took a side, "
+"77 took the side of the title that the reader had seen, and at least 80% of the readers rated the "
+"information as neutral (Kong, Liu and Karahalios, 2018, in the :ref:`references "
+"<visualization_references>`). Both charts were on political topics, and the authors of the study "
+"do not extend its result to other topics or to other types of plot. In the :ref:`stock-price "
+"figure <visualization-apple-stock>`, the title of the first panel states a conclusion from two "
+"months of data, and the later panels show the longer record against which the reader can check it."
+" An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles."
+msgstr ""
+"제목이나 캡션은 그림에서 무엇을 보아야 하는지 독자에게 알려 주므로, 그림은 제목이나 캡션이 주장하는 바를 보여 주어야 합니다. 독자는 흔히 그림의 메시지를 제목에서 얻습니다."
+" 한 연구에서는 두 차트를 각각 두 가지 제목 가운데 하나와 함께 보여 주었습니다. 두 제목은 같은 차트의 서로 다른 변수를 강조했고, 독자들은 나중에 주된 메시지를 "
+"적었습니다. 어느 한쪽의 편을 든 101개의 메시지 가운데 77개가 독자가 본 제목의 편을 들었으며, 독자의 80% 이상이 정보가 중립적이라고 평가했습니다(Kong, Liu "
+"and Karahalios, 2018, :ref:`참고 문헌 <visualization_references>`). 두 차트는 모두 정치적인 주제에 대한 것이었으며, 연구의 "
+"저자들은 그 결과를 다른 주제나 다른 종류의 그림으로 확장하지 않습니다. :ref:`주가 그림 <visualization-apple-stock>`\\ 에서 첫 번째 패널의 "
+"제목은 두 달 동안의 데이터에서 얻은 결론을 말하고, 그 뒤의 패널들은 독자가 그 결론을 확인할 수 있는 더 긴 기록을 보여 줍니다. 그림 하나에 두 가지 제목을 붙인 예가 "
+":ref:`연습 문제 <visualization_one_plot_two_titles>`\\ 에 있습니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Avoid obscure coding on the graph. Don't label points as \"A\", \"B\", \"C\", .... and then put a "
+"legend: \"A: grade TK133\", \"B: grade RT231\", \"C: grade TK134\". Just put the labels directly "
+"on the plot."
+msgstr ""
+"그래프에 알아보기 어려운 부호를 쓰지 마십시오. 점을 \"A\", \"B\", \"C\", ...로 표시한 다음 \"A: grade TK133\", \"B: grade "
+"RT231\", \"C: grade TK134\"(*grade*\\ 는 등급)와 같은 범례를 두지 마십시오. 레이블을 그림에 직접 붙이면 됩니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A variable that is shown by colour, by the size of a marker or by the style of a line needs a "
+"legend, which gives the unit when the variable is a quantity. For a few lines or groups, a name "
+"next to each one replaces the legend, as in the :ref:`plot of three trajectories <visualization-"
+"three-trajectories-one-axis>`."
+msgstr ""
+"색, 표식의 크기, 선의 모양으로 나타낸 변수에는 범례가 필요하며, 그 변수가 양이면 범례에 단위를 적습니다. 선이나 그룹이 몇 개뿐이면 :ref:`세 궤적의 그림 "
+"<visualization-three-trajectories-one-axis>`\\ 에서처럼 각각의 옆에 이름을 적어 범례를 대신합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try"
+" to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any "
+"weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once"
+" in his books, \"*If the statistics are boring, then you've got the wrong numbers.*\". The graph "
+"should stand on its own."
+msgstr ""
+"독자가 무지하여 복잡한 그림을 이해하지 못할 것이라고 가정하지 마십시오. 반대로 장식과 불필요한 그림으로 그래프에 활기를 주려고 하지도 마십시오(거의 모든 주간 시사 잡지를 "
+"넘겨 보면 이런 장식의 예를 찾을 수 있습니다). Tufte가 그의 책에서 여러 번 말하듯이, 통계가 지루하다면 숫자를 잘못 고른 것입니다(\"*If the statistics"
+" are boring, then you've got the wrong numbers.*\"). 그래프는 그 자체로 완결되어야 합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "When the graphics involve money and time, make sure you adjust the money for inflation."
+msgstr "그림이 금액과 시간에 대한 것이면 반드시 인플레이션에 맞게 금액을 보정하십시오."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize the :index:`data-ink ratio <pair: data-ink ratio; visualization>` = (ink for data) / "
+"(total ink for graphics). Maximizing this ratio, within reason, means you should (a) eliminate "
+"nondata ink and (b) erase redundant data-ink."
+msgstr ""
+":index:`데이터-잉크 비율 <pair: data-ink ratio; visualization>` = (데이터에 사용한 잉크) / (그림에 사용한 전체 잉크)를 "
+"최대화하십시오. 이 비율을 합리적인 범위에서 최대화한다는 것은 (a) 데이터가 아닌 것을 나타내는 잉크를 없애고, (b) 중복된 데이터-잉크를 지워야 한다는 뜻입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize :index:`data density <pair: data density; visualization>`. Tufte `quotes a cartographer's"
+" figure <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that "
+"the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch) and"
+" around 10000 per square centimeter (60000 per square inch)."
+msgstr ""
+":index:`데이터의 밀도 <pair: data density; visualization>`\\ 를 최대화하십시오. Tufte는 사람의 눈이 0.1 mm 떨어진 표시들을 "
+"구별할 수 있다는 `한 지도 제작자의 수치를 인용합니다 <https://www.edwardtufte.com/notebook/sparkline-theory-and-"
+"practice-edward-tufte/>`__. 이는 센티미터당 약 100개(인치당 250개), 제곱센티미터당 약 10000개(제곱인치당 60000개)에 해당합니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Most of the plots in the later chapters of this book are one of this chapter's plots with one "
+"addition."
+msgstr "이 책의 뒤에 나오는 장들의 그림은 대부분 이 장의 그림 가운데 하나에 한 가지를 추가한 것입니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The plots of the later chapters: what each one is and the question it answers. The name of a plot "
+"is a link to where the book teaches it."
+msgstr "뒤에 나오는 장들의 그림: 각 그림이 무엇이고 어떤 질문에 답하는지 나타낸 표. 그림의 이름은 이 책에서 그 그림을 설명하는 곳으로 연결됩니다."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Plot"
+msgstr "그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "What it is"
+msgstr "어떤 그림인가"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "The question it answers"
+msgstr "그림이 답하는 질문"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Histogram <univariate_histograms>`"
+msgstr ":ref:`히스토그램 <univariate_histograms>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Bars over the intervals of a numeric axis: the height of a bar is the number of values in its "
+"interval"
+msgstr "숫자 축의 구간들 위에 그린 막대. 막대의 높이는 그 구간에 있는 값의 개수입니다"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "How are the values of one variable distributed?"
+msgstr "한 변수의 값들은 어떻게 분포합니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`"
+msgstr ":ref:`정규확률(q-q) 그림 <univariate_check_for_normality_qqplot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A scatter plot of the sorted values against the quantiles of the normal distribution"
+msgstr "정렬한 값을 정규분포의 분위수에 대해 그린 산점도"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Can the values be taken as normally distributed?"
+msgstr "값들이 정규분포를 따른다고 볼 수 있습니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Shewhart chart <monitoring_shewhart_chart>`"
+msgstr ":ref:`슈하트 관리도 <monitoring_shewhart_chart>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A time-series plot with a line at the target, an upper limit and a lower limit"
+msgstr "목표값, 상한, 하한에 선을 그린 시계열 그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the variable remain on target and within its limits?"
+msgstr "변수가 목표값에 머물러 있고 한계 안에 있습니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`"
+msgstr ":ref:`CUSUM 관리도 <monitoring_CUSUM_charts>`\\ 와 :ref:`EWMA 관리도 <monitoring_EWMA>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of a running summary of the samples: a cumulative sum of the deviations from "
+"the target, or a weighted moving average"
+msgstr "표본들을 계속 요약한 값, 즉 목표값으로부터의 편차의 누적합이나 가중 이동평균의 시계열 그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Has the average moved away from the target by a small amount?"
+msgstr "평균이 목표값에서 조금 벗어났습니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Residual plots <LS-investigating-an-existing-linear-model>`"
+msgstr ":ref:`잔차 그림 <LS-investigating-an-existing-linear-model>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each observation "
+"that the model does not predict"
+msgstr "잔차, 즉 각 관측값에서 모형이 예측하지 못하는 부분의 산점도, 시계열 그림 또는 q-q 그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Is a pattern left in the residuals, so that an assumption of the least squares model does not "
+"hold?"
+msgstr "잔차에 패턴이 남아 있어서 최소제곱 모형의 가정이 성립하지 않습니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`"
+msgstr ":ref:`교호작용 그림 <DOE-fig-interaction-plot-with-interaction>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A line plot of the response against one factor, with one line for each level of a second factor"
+msgstr "한 요인에 대한 반응의 선 그림으로, 두 번째 요인의 수준마다 선이 하나씩 있음"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the effect of one factor depend on the level of the other factor?"
+msgstr "한 요인의 효과가 다른 요인의 수준에 따라 달라집니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Pareto plot <DOE-Pareto-plot>`"
+msgstr ":ref:`파레토 그림 <DOE-Pareto-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A bar plot of the absolute values of the model's coefficients, sorted from the largest to the "
+"smallest"
+msgstr "모형 계수의 절댓값을 큰 것부터 작은 것까지 정렬한 막대그래프"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which factors and interactions have the largest effects?"
+msgstr "어느 요인과 교호작용의 효과가 가장 큽니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contour plot <DOE-RSM-contour-plot>`"
+msgstr ":ref:`등고선 그림 <DOE-RSM-contour-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Two factors on the axes, with lines that join the settings of equal predicted response"
+msgstr "두 요인을 축으로 하고, 예측 반응이 같은 설정들을 선으로 이은 그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which direction does the response improve, and where is its optimum?"
+msgstr "반응은 어느 방향으로 좋아지며, 최적점은 어디에 있습니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Score plot <LVM_interpreting_scores>`"
+msgstr ":ref:`스코어 그림 <LVM_interpreting_scores>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot of two scores; a score is one number that summarizes all the variables of an "
+"observation"
+msgstr "두 스코어의 산점도. 스코어는 한 관측값의 모든 변수를 요약하는 하나의 수입니다"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations are similar, which form clusters and which are unusual?"
+msgstr "어느 관측값들이 비슷하고, 어느 것들이 군집을 이루며, 어느 것이 특이합니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Loading plot <LVM_interpreting_loadings>`"
+msgstr ":ref:`로딩 그림 <LVM_interpreting_loadings>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a score"
+msgstr "로딩의 산점도나 막대그래프. 로딩은 한 스코어에서 한 변수가 가지는 가중치입니다"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables are correlated, and which have the largest weights in a score?"
+msgstr "어느 변수들이 서로 상관되어 있으며, 한 스코어에서 가중치가 가장 큰 변수는 무엇입니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`SPE plot <LVM-interpreting-SPE-residuals>`"
+msgstr ":ref:`SPE 그림 <LVM-interpreting-SPE-residuals>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how far each"
+" observation is from the model"
+msgstr "각 관측값이 모형에서 얼마나 떨어져 있는지를 나타내는 척도인 제곱예측오차(SPE)의 시계열 그림으로, 한계가 표시되어 있음"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations does the model not describe?"
+msgstr "모형이 설명하지 못하는 관측값은 어느 것입니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contribution plot <LVM_contribution_plots>`"
+msgstr ":ref:`기여도 그림 <LVM_contribution_plots>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A bar plot with one bar for each variable"
+msgstr "변수마다 막대가 하나씩 있는 막대그래프"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables make this observation unusual?"
+msgstr "어느 변수 때문에 이 관측값이 특이합니까?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Batch trajectories <APPS_batch_case_dupont>`"
+msgstr ":ref:`배치 궤적 <APPS_batch_case_dupont>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of one tag with one line for each batch, as in the :ref:`batch figure of this "
+"chapter <visualization-batch-panels-in-context>`"
+msgstr ":ref:`이 장의 배치 그림 <visualization-batch-panels-in-context>`\\ 에서처럼 배치마다 선이 하나씩 있는, 한 태그의 시계열 그림"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which tag, and at what time, does a batch differ from the other batches?"
+msgstr "어떤 배치가 어느 태그에서, 어느 시점에 다른 배치들과 다릅니까?"

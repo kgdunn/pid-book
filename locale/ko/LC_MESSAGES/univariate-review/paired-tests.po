@@ -1,0 +1,204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/paired-tests.rst
+msgid "Paired tests"
+msgstr "대응 검정"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A :index:`paired test` compares two treatments, A and B, that are both applied to the same object "
+"or batch of materials, so that every result under A has a partner result under B. You might see "
+"the nomenclature of \"two treatments\" being used in the literature. For example:"
+msgstr ""
+":index:`대응 검정 <paired test>`\\ (*paired test*)은 같은 대상이나 같은 원료 배치에 두 처리 A와 B를 모두 적용하여 비교하는 것으로, A에서"
+" 얻은 모든 결과에는 B에서 얻은 짝이 되는 결과가 있습니다. 문헌에서 \"두 가지 처리\"(*two treatments*)라는 용어를 볼 수도 있습니다. 예를 들면 다음과 "
+"같습니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A drug trial could be run in two parts: each person randomly receives a placebo or the drug, then "
+"3 weeks later they receive the opposite, for another 3 weeks. Tests are run at 3 weeks and 6 weeks"
+" and the difference in the test result is recorded."
+msgstr ""
+"약물 시험을 두 부분으로 나누어 진행할 수 있습니다. 각 사람은 위약이나 약물 가운데 하나를 무작위로 받고, 3주 뒤에는 반대의 것을 받아 다시 3주 동안 사용합니다. 3주와 "
+"6주에 검사하여 검사 결과의 차이를 기록합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We are testing two different additives, A and B, where the additive is applied to a base mixture "
+"of raw materials. Several raw material lots are received from various suppliers, supposedly "
+"uniform. Split each lot into 2 parts, and run additive A and B on each half. Measure the outcome "
+"variable, e.g. conversion, viscosity, or whatever the case might be, and record the difference."
+msgstr ""
+"서로 다른 두 첨가제 A와 B를 시험하며, 첨가제는 원료의 기본 혼합물에 넣습니다. 여러 공급업체에서 균일하다고 하는 원료 로트를 여러 개 받았습니다. 각 로트를 2개로 "
+"나누고, 한쪽 절반에는 첨가제 A를, 다른 쪽 절반에는 첨가제 B를 사용합니다. 전환율, 점도 등 경우에 맞는 결과 변수를 측정하고 그 차이를 기록합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We are testing a new coating to repel moisture. The coating is applied to randomly selected sheets"
+" in a pattern [A|B] or [B|A] (the pattern choice is made randomly). We measure the repellent "
+"property value and record the difference."
+msgstr ""
+"수분을 밀어내는 새로운 코팅을 시험합니다. 무작위로 선택한 시트에 [A\\|B] 또는 [B\\|\\ A]의 패턴으로 코팅을 적용합니다(패턴은 무작위로 선택합니다). 발수성 값을"
+" 측정하고 그 차이를 기록합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A new polymer for surgical gloves is tested against the current polymer. Each physician wears one "
+"glove of each polymer, the two gloves look identical, and the hand that gets the new polymer is "
+"chosen at random, so that hand dominance is not mistaken for a polymer effect. A property of each "
+"glove, such as its tensile strength after the operation, is measured and the difference recorded. "
+"A physician's preference for one glove is a single yes/no answer, not two values to subtract, and "
+"is not analysed with a paired test."
+msgstr ""
+"수술용 장갑에 사용할 새로운 고분자를 현재의 고분자와 비교하여 시험합니다. 각 의사는 고분자마다 장갑을 한 짝씩 낍니다. 두 장갑은 똑같아 보이며, 새로운 고분자의 장갑을 끼는"
+" 손은 무작위로 정하여, 주로 쓰는 손의 영향을 고분자의 효과로 오인하지 않게 합니다. 수술이 끝난 뒤의 인장 강도와 같은 각 장갑의 특성을 측정하고 그 차이를 기록합니다. "
+"의사가 어느 장갑을 더 좋아하는지는 예/아니요로 된 하나의 답이며, 서로 뺄 수 있는 두 값이 아니므로 대응 검정으로 분석하지 않습니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"In each case we have a table of :math:`n` samples recording the **difference values**. The "
+"question now is whether the difference is significant, or is it essentially zero?"
+msgstr "각 경우에 **차이 값**\\ 을 기록한 표본 :math:`n`\\ 개의 표를 얻습니다. 이제 질문은 그 차이가 유의한가, 아니면 사실상 영인가 하는 것입니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"How the data were collected decides which test applies. When every result under A has a partner "
+"under B from the same object, the two groups are not independent, so the assumption behind the "
+":ref:`unpaired test of differences <univariate-group-to-group-differences-no-reference-set>` does "
+"not hold, and the paired test is used. When A and B are applied to separate objects there is "
+"nothing to pair, and the unpaired test is used."
+msgstr ""
+"어느 검정을 적용할지는 데이터를 수집한 방법에 따라 정해집니다. A에서 얻은 모든 결과에 같은 대상에서 얻은 B의 짝이 있으면 두 그룹은 독립이 아닙니다. 따라서 "
+":ref:`차이에 대한 비대응 검정 <univariate-group-to-group-differences-no-reference-set>`\\ 의 바탕이 되는 가정이 성립하지 "
+"않으므로 대응 검정을 사용합니다. A와 B를 서로 다른 대상에 적용하면 짝지을 것이 없으므로 비대응 검정을 사용합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The advantage of the paired test is that anything that shifts both results in a pair by the same "
+"amount cancels when we subtract them, even when that shift differs from one pair to the next. Say "
+"for example the drug trial measures blood pressure: each person's usual blood pressure, and the "
+"bias (a :index:`systematic error`) of the device used on that person, are in both readings and "
+"cancel in the difference. In the example of the raw materials and additives, the lot-to-lot "
+"variation in the raw materials, and its (unintended) effect on the outcome variable, cancels in "
+"the same way. An unpaired test leaves this object-to-object variation in the pooled variance, "
+"where it widens the confidence interval."
+msgstr ""
+"대응 검정의 장점은 한 쌍의 두 결과를 같은 양만큼 이동시키는 것은 무엇이든 뺄셈을 할 때 상쇄된다는 것이며, 그 이동이 쌍마다 다르더라도 마찬가지입니다. 예를 들어 약물 "
+"시험에서 혈압을 측정한다고 합시다. 각 사람의 평소 혈압과, 그 사람에게 사용한 기기의 편향(:index:`계통오차 <systematic error>`)은 두 측정값에 모두 "
+"들어 있으므로 차이를 구할 때 상쇄됩니다. 원료와 첨가제의 예에서는 원료의 로트 간 변동과 그것이 결과 변수에 주는 (의도하지 않은) 영향이 같은 방식으로 상쇄됩니다. 비대응 "
+"검정에서는 이러한 대상 간 변동이 합동 분산에 남아 신뢰구간을 넓힙니다."
+
+#: univariate-review/paired-tests.rst
+msgid "The disadvantage of the paired test is that we lose degrees of freedom. Let's see how:"
+msgstr "대응 검정의 단점은 자유도를 잃는다는 것입니다. 어떻게 그렇게 되는지 살펴봅시다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Calculate the :math:`n` differences: :math:`w_1 = x_{B,1} - x_{A,1}; w_2 = x_{B,2} - x_{A,2}, "
+"\\ldots` to create the sample of values :math:`\\mathbf{w} = [w_1, w_2, \\ldots, w_n]`"
+msgstr ""
+":math:`n`\\ 개의 차이 :math:`w_1 = x_{B,1} - x_{A,1}; w_2 = x_{B,2} - x_{A,2}, \\ldots`\\ 를 계산하여 값들의 "
+"표본 :math:`\\mathbf{w} = [w_1, w_2, \\ldots, w_n]`\\ 을 만듭니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Assume these values, :math:`w_i`, are independent, because they are taken on independent objects "
+"(people, base mixtures, sheets of paper, *etc*)"
+msgstr "이 값들 :math:`w_i`\\ 는 서로 독립인 대상(사람, 기본 혼합물, 종이 시트 **등**)에서 얻은 것이므로 독립이라고 가정합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Calculate the mean, :math:`\\overline{w}` and the standard deviation, :math:`s_w`, of these "
+":math:`n` difference values."
+msgstr "이 :math:`n`\\ 개의 차이 값의 평균 :math:`\\overline{w}`\\ 와 표준편차 :math:`s_w`\\ 를 계산합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"What do we need to assume about the population from which :math:`w` comes? By the central limit "
+"theorem, :math:`\\overline{w}` is approximately normally distributed as :math:`\\overline{w} \\sim"
+" \\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)`, where :math:`\\mu_w = \\mu_{B-A} = \\mu_B - "
+"\\mu_A`, and the approximation improves as :math:`n` grows. The :math:`t`-distribution used in "
+"step 6 further assumes that the :math:`w` values come from a normal distribution, which a "
+":ref:`q-q plot <univariate_check_for_normality_qqplot>` of the :math:`n` differences can check. "
+"The raw values, :math:`x_A` and :math:`x_B`, need not be normally distributed."
+msgstr ""
+":math:`w`\\ 가 나온 모집단에 대해 무엇을 가정해야 합니까? 중심극한정리에 따라 :math:`\\overline{w}`\\ 는 근사적으로 정규분포 "
+":math:`\\overline{w} \\sim \\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)`\\ 을 따릅니다. 여기서 "
+":math:`\\mu_w = \\mu_{B-A} = \\mu_B - \\mu_A`\\ 이며, :math:`n`\\ 이 커질수록 근사가 좋아집니다. 6번째 단계에서 사용하는 "
+":math:`t`-분포는 여기에 더하여 :math:`w` 값들이 정규분포에서 나왔다고 가정합니다. 이 가정은 :math:`n`\\ 개의 차이에 대한 :ref:`q-q 그림 "
+"<univariate_check_for_normality_qqplot>`\\ 으로 확인할 수 있습니다. 원래의 값인 :math:`x_A`\\ 와 :math:`x_B`\\ 는 "
+"정규분포를 따르지 않아도 됩니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Now calculate the :math:`z`-value, but use the sample standard deviation, instead of the "
+"population standard deviation."
+msgstr "이제 :math:`z`-값을 계산합니다. 다만 모집단 표준편차 대신 표본 표준편차를 사용합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Because we have used the sample standard deviation, :math:`s_w`, we have to use the "
+":math:`t`-distribution with :math:`n-1` degrees of freedom, to calculate the critical values."
+msgstr "표본 표준편차 :math:`s_w`\\ 를 사용했으므로, 임계값을 계산할 때에는 자유도가 :math:`n-1`\\ 인 :math:`t`-분포를 사용해야 합니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We can calculate a confidence interval, below, and if this interval includes zero, then the "
+"difference between treatments A and B is not statistically significant at that level of "
+"confidence."
+msgstr "아래와 같이 신뢰구간을 계산할 수 있습니다. 이 구간이 영을 포함하면 처리 A와 B의 차이는 그 신뢰수준에서 통계적으로 유의하지 않습니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The value of :math:`c_t` is taken from the :math:`t`-distribution with :math:`n-1` degrees of "
+"freedom at the level of confidence required: use the ``t.ppf(...)`` function from ``scipy.stats`` "
+"to obtain the values of :math:`c_t`."
+msgstr ""
+":math:`c_t`\\ 의 값은 필요한 신뢰수준에서 자유도가 :math:`n-1`\\ 인 :math:`t`-분포로부터 구합니다. ``scipy.stats``\\ 의 "
+"``t.ppf(...)`` 함수를 사용하여 :math:`c_t`\\ 의 값을 구하십시오."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The :index:`loss of degrees of freedom <single: degrees of freedom; loss of>` is the cost of "
+"pairing. The same :math:`2n` measurements, made instead on :math:`2n` separate objects (two "
+"independent groups of :math:`n_A = n_B = n`) and analysed with the :ref:`pooled variance "
+"<univariate_eqn_pooled_variance>`, give :math:`n_A + n_B - 2 = 2n - 2` degrees of freedom, against"
+" :math:`n-1` for the :math:`n` pairs. The fewer degrees of freedom give a larger :math:`c_t`, "
+"which widens the paired interval. Against that, :math:`s_w` excludes the object-to-object "
+"variation that cancels within each pair, whereas the pooled variance includes it."
+msgstr ""
+":index:`자유도의 손실 <single: degrees of freedom; loss of>`\\ 은 짝짓기의 대가입니다. 같은 :math:`2n`\\ 개의 측정을 서로 "
+"다른 :math:`2n`\\ 개의 대상(:math:`n_A = n_B = n`\\ 인 독립적인 두 그룹)에서 하고 :ref:`합동 분산 "
+"<univariate_eqn_pooled_variance>`\\ 으로 분석하면 자유도는 :math:`n_A + n_B - 2 = 2n - 2`\\ 입니다. 반면 "
+":math:`n`\\ 개의 쌍에서는 :math:`n-1`\\ 입니다. 자유도가 작으면 :math:`c_t`\\ 가 커지므로 대응 구간이 넓어집니다. 한편 각 쌍 안에서 상쇄되는"
+" 대상 간 변동은 :math:`s_w`\\ 에는 들어 있지 않지만 합동 분산에는 들어 있습니다."
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Pairing therefore gives the narrower interval when the variation from one object to the next "
+"(people, lots, sheets) is large compared with the random variation within an object, which shows "
+"up as a strong positive correlation between the A and B results across the pairs. When the objects"
+" are alike, pairing removes little variation, and the larger :math:`c_t` makes the paired interval"
+" slightly wider than the unpaired one."
+msgstr ""
+"따라서 한 대상과 다음 대상(사람, 로트, 시트) 사이의 변동이 한 대상 안의 무작위 변동에 비해 클 때에는 짝짓기를 하면 구간이 더 좁아집니다. 이런 경우에는 쌍들에 걸쳐 "
+"A의 결과와 B의 결과 사이에 강한 양의 상관이 나타납니다. 대상들이 서로 비슷하면 짝짓기로 제거되는 변동이 적으며, 더 큰 :math:`c_t` 때문에 대응 구간이 비대응 "
+"구간보다 조금 더 넓어집니다."
+
+#: univariate-review/paired-tests.rst
+msgid "Todo"
+msgstr "할 일"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"example showing loss of DOF (boys shoes example in BHH2). particularly, show the plots (p98 on "
+"BHH2- edition 1)"
+msgstr "자유도의 손실을 보여 주는 예(BHH2의 소년용 신발 예). 특히 그림을 제시할 것(BHH2의 p98, 1판)"

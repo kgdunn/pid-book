@@ -1,0 +1,517 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Soft sensors and inferential sensors"
+msgstr "软测量与推断传感器"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A soft sensor (also called an inferential sensor) infers a hard-to-measure quality variable from "
+"cheap, real-time process measurements that are already on the data historian. PLS has been used "
+"for this purpose since at least `Mejdell and Skogestad (1991) "
+"<https://doi.org/10.1021/ie00060a007>`_, who estimated distillation compositions from "
+"temperatures. `Kresta, Marlin and MacGregor (1994) "
+"<https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`_ "
+"describe how to build such models. The next subsection outlines what these sensors are and how "
+"they are built; the rest of this section is a worked example: predicting the Kappa number on a "
+"continuous Kamyr pulp digester, where the Kappa number is reported less often, and with more "
+"delay, than the process tags around it."
+msgstr ""
+"软测量（\\ *soft sensor*\\ ，也称为推断传感器，\\ *inferential sensor*\\ ）利用历史数据库（\\ *historian*\\ "
+"）中已有的、成本低廉的实时过程测量值，推断难以测量的质量变量。PLS 用于这一目的，至少可以追溯到 `Mejdell and Skogestad (1991) "
+"<https://doi.org/10.1021/ie00060a007>`__\\ ，他们根据温度估计了精馏的组成。\\ `Kresta, Marlin and MacGregor (1994)"
+" <https://literature.learnche.org/item/17/development-of-inferential-process-models-using-pls>`__ "
+"描述了如何建立这类模型。下一小节概述这类传感器是什么以及如何建立；本节其余部分是一个完整的例子：预测 Kamyr 连续纸浆蒸煮器的卡伯值（\\ *Kappa number*\\ "
+"）。与它周围的过程变量相比，卡伯值报告的次数较少，延迟也较长。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "What a soft sensor is"
+msgstr "什么是软测量"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The intention of an inferential sensor is to infer a hard-to-measure property, usually a lab "
+"measurement or an expensive measurement, using a combination of process data and software-"
+"implemented algorithms. These sensors also go by the names of software sensors or just soft "
+"sensors."
+msgstr ""
+"推断传感器的目的，是把过程数据与用软件实现的算法结合起来，推断难以测量的性质，通常是实验室测量值或费用高昂的测量值。这类传感器也称为软件传感器（\\ *software sensor*\\ "
+"），或简称软测量。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Consider a distillation column where various automatic measurements are used to predict the vapour"
+" pressure. The actual vapour pressure is a lab measurement, usually taken 3 or 4 times per week, "
+"and the result is reported several hours after the sample is drawn. The soft sensor can predict "
+"the lab value from the real-time process measurements with sufficient accuracy. This is a common "
+"soft sensor on distillation columns. The lab values are used to build (train) the software sensor "
+"and to update it periodically."
+msgstr ""
+"考虑一座精馏塔，用各种自动测量值来预测蒸气压。实际的蒸气压是实验室测量值，通常每周测量 3 或 4 "
+"次，结果在取样几小时之后才报告。软测量可以根据实时的过程测量值，以足够的准确度预测实验室值。这是精馏塔上常见的软测量。实验室值用来建立（训练）软测量，并定期更新它。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Other interesting examples use camera images to predict hard-to-measure values. In the paper by "
+"`Honglu Yu, John MacGregor, Gabe Haarsma and Wilfred Bourg "
+"<https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`_ (*Ind. Eng. Chem. Res.*, **42**, 3036–3044, 2003), the authors "
+"describe how machine vision is used to predict, in real-time, the seasoning of various snack-food "
+"products. This sensor uses the colour information of the snacks to infer the amount of seasoning "
+"dispensed onto them. The dispenser is controlled via a feedback loop to ensure the seasoning is at"
+" target."
+msgstr ""
+"还有一些有意思的例子，是用相机图像来预测难以测量的值。在 `Honglu Yu, John MacGregor, Gabe Haarsma and Wilfred Bourg "
+"<https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`__ 的论文（\\ *Ind. Eng. Chem. Res.*, **42**, 3036–3044, "
+"2003）中，作者描述了如何用机器视觉实时预测各种休闲食品上的调味料。这种传感器利用食品的颜色信息，推断撒在食品上的调味料的量。撒料装置由反馈回路控制，以确保调味料的量达到目标值。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Once validated, a soft sensor can also reduce costs of a process by allowing for rapid feedback "
+"control of the inferred property, so that less off-specification product is produced. They also "
+"often have the side-effect that reduced lab sampling is required; this saves on manpower costs."
+msgstr "经过验证之后，软测量还可以降低过程的成本：它使所推断的性质能够得到快速的反馈控制，从而减少不合规格的产品。它往往还有一个附带的好处，即可以减少实验室取样，从而节省人工成本。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Soft sensors using latent variables will almost always be PLS models. Once the model has been "
+"built, it can be applied in real-time. The |T2| and SPE value for each new observation is checked "
+"for consistency with the model before a prediction is made. Contribution plots are used to "
+"diagnose unusual observations."
+msgstr ""
+"使用潜变量的软测量几乎总是 PLS 模型。模型建立之后，就可以实时应用。在作出预测之前，先检查每个新观测的 |T2| 值和 SPE 值，看它是否与模型一致。对于不寻常的观测，用贡献图来诊断。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"It is an indication that the predictive models need to be updated if the SPE and/or |T2| values "
+"are consistently above the limits. An MLR-based model has one such check, the :ref:`leverage "
+"<LS_leverage>` of the new observation. Leverage puts an unusual but consistent observation and a "
+"broken correlation in the same number, where a PLS model shows them separately, as |T2| and SPE."
+msgstr ""
+"如果 SPE 值和/或 |T2| 值持续超出限值，就表明预测模型需要更新。基于 MLR 的模型只有一种这样的检查，即新观测的\\ :ref:`杠杆值 <LS_leverage>`\\ "
+"。杠杆值把不寻常但与模型一致的观测和相关关系遭到破坏的情况放在同一个数值中，而 PLS 模型则把两者分开显示，即 |T2| 和 SPE。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Recap: process monitoring and the lab-measurement gap"
+msgstr "回顾：过程监控与实验室测量的时间间隔"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Recall from the earlier chapter on :ref:`process monitoring <SECTION-process-monitoring>` that "
+"control charts are built in two phases: phase 1 fits a chart to a stretch of stable historical "
+"data, and phase 2 uses that chart on new, real-time data to flag unusual variability so that an "
+"operator can intervene. We were careful to point out that :ref:`monitoring is not feedback control"
+" <monitoring_is_not_feedback_control>`: the adjustments that follow an alarm are infrequent, "
+"manual, and made only when a special cause has been identified."
+msgstr ""
+"请回想前面\\ :ref:`过程监控 <SECTION-process-monitoring>`\\ 一章，控制图分两个阶段建立：阶段 1 用一段稳定的历史数据拟合控制图，阶段 2 "
+"把该控制图用于新的实时数据，标出不寻常的变异，使操作人员能够进行干预。我们曾特别指出，\\ :ref:`监控不是反馈控制 "
+"<monitoring_is_not_feedback_control>`\\ ：报警之后的调整并不频繁，由人工进行，并且只有在找到特殊原因时才进行。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"This procedure has a practical requirement: the variable being charted must be available in real-"
+"time. A temperature, a flow rate or a pressure updates every few seconds and presents no "
+"difficulty. An on-line composition analyser is slower; a chromatograph, for example, reports once "
+"in every analysis cycle of several minutes. The case that fits least is the lab measurement: a "
+"final quality property that is sampled at intervals of an hour or more, and reported one or more "
+"hours after that. Such a chart is always behind the process, and the off-specification material "
+"may have moved downstream before a disturbance shows on it."
+msgstr ""
+"这一做法有一个实际的要求：控制图上的变量必须能够实时得到。温度、流量或压力每隔几秒更新一次，没有困难。在线成分分析仪则慢一些；例如，色谱仪每个分析周期报告一次，而一个周期为几分钟。最不符合这一要求的是实验室测量：它针对最终的质量性质，每隔一小时或更长时间取样一次，再过一小时或几小时才报告结果。这样的控制图总是落后于过程，在图上显示出干扰之前，不合规格的物料可能已经流向下游。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A soft sensor solves this problem by inferring the lab value in real-time from the process tags "
+"that are available at that moment. The model is built on historical data where both the process "
+"tags and the lab values were collected; once it has been validated the prediction is used in place"
+" of the lab value on the monitoring chart, on the on-line trend, or in a feedback loop. The two "
+"phases still apply: the model is fitted on a representative stretch of historical data and tested "
+"on data it has not seen (both are part of phase 1) before it is used on-line (phase 2). For a "
+"step-by-step procedure that covers the engineering choices along the way, see `Lin, Recke, Knudsen"
+" and Jørgensen (2007) <https://literature.learnche.org/item/107/a-systematic-approach-for-soft-"
+"sensor-development>`_."
+msgstr ""
+"软测量解决这个问题的方法，是根据当时已有的过程变量实时推断实验室值。模型是用同时收集了过程变量和实验室值的历史数据建立的；经过验证之后，在监控用的控制图、在线趋势图或反馈回路中，就用预测值代替实验室值。两个阶段仍然适用：先用一段有代表性的历史数据拟合模型，并用模型没有见过的数据进行测试（两者都属于阶段"
+" 1），然后才在线使用（阶段 2）。关于逐步进行的方法，以及其中的各种工程选择，见 `Lin, Recke, Knudsen and Jørgensen (2007) "
+"<https://literature.learnche.org/item/107/a-systematic-approach-for-soft-sensor-development>`__\\ "
+"。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Case study: predicting Kappa number on a Kamyr digester"
+msgstr "案例研究：预测 Kamyr 蒸煮器的卡伯值"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"A continuous Kamyr digester cooks wood chips under pressure in white-liquor to dissolve the lignin"
+" that binds the cellulose fibres. The amount of lignin that remains in the pulp is summarised by a"
+" single quality number, the :index:`Kappa number`. A high Kappa number indicates a brown, "
+"paperboard-grade pulp; a low Kappa number indicates a pulp that is closer to a bleachable grade. "
+"The mill aims to hold the Kappa number on target with as little variability as possible."
+msgstr ""
+"Kamyr 连续蒸煮器在压力下用白液蒸煮木片，以溶解把纤维素纤维粘结在一起的木质素。残留在纸浆中的木质素的量，用一个质量指标来概括，即\\ :index:`卡伯值 <Kappa "
+"number>`\\ 。卡伯值高，表示纸浆呈棕色，属于纸板级；卡伯值低，表示纸浆更接近可漂白的等级。工厂的目标是使卡伯值保持在目标值，并使其变异尽可能小。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The Kappa number is conventionally a wet-chemistry lab measurement defined by the ISO 302 "
+"titration method, which is itself about 30 minutes of bench work; once sampling, transport, sample"
+" preparation, lab queueing and reporting are added, the practical turnaround on a busy mill is "
+"typically one to two hours, and the sampling frequency is usually no faster than that. Many mills "
+"also have an on-line Kappa analyser, an optical instrument that samples the pulp automatically and"
+" is calibrated against the laboratory method. Where there is none, the fastest information about "
+"the digester is the existing process historian, which is what a soft sensor lets us turn into a "
+"real-time Kappa estimate. `Dayal, MacGregor, Taylor, Kildaw and Marcikic (1994) "
+"<https://literature.learnche.org/item/124/application-of-feedforward-neural-networks-and-partial-"
+"least-squares-regression-to-modelling-kappa-number-in-a-continuous-kamyr-digester>`_ demonstrated "
+"PLS and neural networks side by side on exactly this problem and on the same data set we use here."
+msgstr ""
+"卡伯值通常由实验室的湿化学分析得到，按 ISO 302 滴定法测定，仅实验台上的操作就需要约 30 "
+"分钟；加上取样、运送、样品制备、在实验室排队和报告结果，在繁忙的工厂中，实际的周转时间一般为一到两小时，而取样频率通常也不会比这更快。许多工厂还有在线卡伯值分析仪，这是一种光学仪器，自动对纸浆取样，并以实验室方法为准进行校准。在没有这种仪器的地方，关于蒸煮器的最快的信息来源就是现有的过程历史数据库，而软测量可以把它转化为卡伯值的实时估计值。\\"
+" `Dayal, MacGregor, Taylor, Kildaw and Marcikic (1994) "
+"<https://literature.learnche.org/item/124/application-of-feedforward-neural-networks-and-partial-"
+"least-squares-regression-to-modelling-kappa-number-in-a-continuous-kamyr-digester>`__ "
+"针对的正是这个问题，并在与这里相同的数据集上，并列展示了 PLS 和神经网络。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The data set used here is the `Kamyr digester data <https://openmv.net/info/kamyr-digester>`_ from"
+" openmv.net, an hourly record from a kraft mill in Alberta. The file is 301 rows by 23 columns: "
+"the first column is an ``Observation`` timestamp, ``Y-Kappa`` is the lab measurement that we want "
+"to predict, and the remaining 21 columns are process tags. Two of the process columns, "
+"``AAWhiteSt-4`` and ``SulphidityL-4``, are missing on about half of the rows and we drop them, "
+"leaving 19 process tags in :math:`\\mathbf{X}`."
+msgstr ""
+"这里使用的数据集是 openmv.net 上的 `Kamyr 蒸煮器数据 <https://openmv.net/info/kamyr-digester>`__\\ "
+"，是艾伯塔省一家硫酸盐法纸浆厂的每小时记录。该文件有 301 行、23 列：第一列是 ``Observation`` 时间戳，\\ ``Y-Kappa`` 是我们要预测的实验室测量值，其余 21 "
+"列是过程变量。其中两个过程变量列 ``AAWhiteSt-4`` 和 ``SulphidityL-4`` 约有一半的行缺失，因此我们将其删除，在 :math:`\\mathbf{X}` 中留下 "
+"19 个过程变量。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Several of the tags have already been pre-aligned in time: a column name that ends in a digit "
+"indicates how many hours that tag has been shifted to line up with the Kappa number it eventually "
+"produces. Going by their names, ``ChipLevel4`` is the chip level lagged 4 hours, ``BlackFlow-2`` "
+"is the black-liquor flow lagged 2 hours, ``SteamHeatF-3`` is the steam-heater flow lagged 3 hours."
+" The data set does not say why the other six tags (``ChipRate``, ``BF-CMratio``, ``BlowFlow``, "
+"``UCZAA``, ``WeakLiquorF``, ``WeakWashF``) have no lag."
+msgstr ""
+"其中一些变量已经预先在时间上对齐：以数字结尾的列名，表示该变量平移了多少小时，以便与它最终产生的卡伯值对应起来。从名称来看，\\ ``ChipLevel4`` 是滞后 4 小时的木片料位，\\ "
+"``BlackFlow-2`` 是滞后 2 小时的黑液流量，\\ ``SteamHeatF-3`` 是滞后 3 小时的蒸汽加热器流量。数据集没有说明其他六个变量（\\ ``ChipRate``\\"
+" 、\\ ``BF-CMratio``\\ 、\\ ``BlowFlow``\\ 、\\ ``UCZAA``\\ 、\\ ``WeakLiquorF``\\ 、\\ ``WeakWashF``\\"
+" ）为什么没有滞后。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"We load the file, and drop the timestamp and the two mostly-missing columns. The first 70% of the "
+"rows are for training, and the last 30% for testing. The remaining gaps are filled with the median"
+" of the *training* rows, because a sensor in use does not know the median of the future. The same "
+"``digester`` dataframe is reused throughout this section, so the plotting and modelling blocks "
+"below can be pasted in order to reproduce every figure:"
+msgstr ""
+"我们读入文件，并删除时间戳和两个大部分缺失的列。前 70% 的行用于训练，后 30% 用于测试。其余的空缺用\\ **训练**\\ "
+"行的中位数填补，因为实际使用中的传感器并不知道未来的中位数。本节始终使用同一个 ``digester`` 数据框，因此，依次粘贴下面的绘图代码块和建模代码块，就可以重现每一幅图："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Raw Kappa number and two of the lagged process tags plotted against sample number."
+msgstr "原始卡伯值和两个带滞后的过程变量对样本序号的图。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The Kappa number in the top panel covers a range of about 15 units (from 12 to 28 Kappa). The two "
+"pre-shifted process tags below it move on the same time-scale and provide the real-time "
+"information that the soft sensor will use."
+msgstr "最上面的子图中，卡伯值的变化范围约为 15 个单位（从 12 到 28）。它下面的两个预先平移过的过程变量以相同的时间尺度变化，提供了软测量将要使用的实时信息。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Building the soft sensor"
+msgstr "建立软测量"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"We build the model with PLS, using the Kappa number as the :math:`y`-variable and the nineteen "
+"process tags as the :math:`\\mathbf{X}` block. The ``process-improve`` package provides a ``PLS`` "
+"class and an ``MCUVScaler`` for centring and scaling. The data are centred to zero mean and scaled"
+" to unit standard deviation before fitting: PLS scores and loadings are only interpretable in that"
+" form. The ``PLS`` class scales both blocks itself by default (``scale=True``); since the blocks "
+"are already standardised by ``MCUVScaler``, the model is fitted with ``scale=False`` so the data "
+"are not scaled a second time."
+msgstr ""
+"我们用 PLS 建立模型，以卡伯值为 :math:`y` 变量，以十九个过程变量为 :math:`\\mathbf{X}` 数据块。\\ ``process-improve`` 软件包提供了 "
+"``PLS`` 类，以及用于中心化和缩放的 ``MCUVScaler``\\ 。拟合之前，先把数据中心化为零均值，并缩放为单位标准差：只有在这种形式下，才能解释 PLS "
+"的得分和载荷。默认情况下，\\ ``PLS`` 类会自行缩放两个数据块（\\ ``scale=True``\\ ）；由于 ``MCUVScaler`` 已经对数据块作了标准化，因此拟合模型时使用 "
+"``scale=False``\\ ，以免再次缩放数据。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The cumulative :math:`R^2_Y` measures how much of the Kappa variability the model accounts for as "
+"each latent variable is added:"
+msgstr "累积 :math:`R^2_Y` 度量的是，随着每个潜变量的加入，模型解释了卡伯值变异的多少："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The first component picks up 35% of the Kappa variability, and the second adds another 15%, for a "
+"cumulative of about 50%. We use two components to keep the example simple; choose their number for"
+" a real sensor by :ref:`cross-validation <LVM_number_of_components>` on the training rows."
+msgstr ""
+"第一成分解释了卡伯值变异的 35%，第二成分又增加 15%，累积约为 50%。为了使例子简单，我们使用两个成分；对于实际的传感器，应当在训练行上用\\ :ref:`交叉验证 "
+"<LVM_number_of_components>`\\ 来选择成分的个数。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The regression coefficients show which tags drive the model:"
+msgstr "回归系数显示哪些过程变量对模型起主要作用："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Bar chart of PLS regression coefficients onto Y-Kappa for the nineteen process tags."
+msgstr "条形图：十九个过程变量对 Y-Kappa 的 PLS 回归系数。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"PLS regression coefficients on the centred and scaled :math:`\\mathbf{X}`. The bar heights are "
+"directly comparable. ``BF-CMratio``, ``ChipLevel4``, ``SteamHeatF-3``, ``ChipRate``, "
+"``SteamFlow-4`` and ``WhiteFlow-4`` carry most of the relationship to ``Y-Kappa``."
+msgstr ""
+"中心化并缩放后的 :math:`\\mathbf{X}` 的 PLS 回归系数。条形的高度可以直接比较。与 ``Y-Kappa`` 的关系，大部分由 ``BF-CMratio``\\ 、\\ "
+"``ChipLevel4``\\ 、\\ ``SteamHeatF-3``\\ 、\\ ``ChipRate``\\ 、\\ ``SteamFlow-4`` 和 ``WhiteFlow-4`` "
+"承载。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Some of the signs match what is known about the chemistry of the cook. A higher ``SteamHeatF-3``, "
+"``SteamFlow-4`` or ``WhiteFlow-4`` puts more heat or active alkali into the digester, increases "
+"the rate of delignification, and pulls the Kappa number down: their coefficients are negative. A "
+"higher ``ChipRate`` moves more wood through the digester for the same heat and alkali, leaves more"
+" residual lignin, and pushes the Kappa number up. Other coefficients, such as those of ``BF-"
+"CMratio``, the largest, and ``ChipLevel4``, have no such simple explanation. They may reflect how "
+"the mill is operated: the coefficients are a correlation, not a causation."
+msgstr ""
+"其中一些系数的符号与已知的蒸煮化学相符。\\ ``SteamHeatF-3``\\ 、\\ ``SteamFlow-4`` 或 ``WhiteFlow-4`` "
+"较高时，会有更多的热量或活性碱进入蒸煮器，使脱木素速率加快，卡伯值下降：它们的系数为负。\\ ``ChipRate`` "
+"较高时，在同样的热量和碱量下，通过蒸煮器的木材更多，残留的木质素也更多，使卡伯值上升。其他系数，例如最大的 ``BF-CMratio`` 的系数和 ``ChipLevel4`` "
+"的系数，则没有这样简单的解释。它们可能反映了工厂的操作方式：这些系数表示的是相关，而不是因果关系。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The cumulative :math:`R^2_Y` reports the fit on the data we trained on. To know whether the model "
+"will be useful as a live soft sensor we have to evaluate it on data it has never seen. We split "
+"the 301 rows in time order, as above: the first 211 rows for training and the last 90 as a held-"
+"out test set. We report the root-mean-square error of prediction (RMSEP) on the test set:"
+msgstr ""
+"累积 :math:`R^2_Y` 报告的是对训练数据的拟合情况。要知道模型作为实时运行的软测量是否有用，必须用它从未见过的数据来评估。如上所述，我们按时间顺序划分 301 行：前 211 "
+"行用于训练，后 90 行作为留出的测试集。我们报告测试集上的预测均方根误差（RMSEP，\\ *root mean square error of prediction*\\ ）："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The same predicted-vs-observed scatter is reused below for the lag-augmented model, so we define "
+"it once as a helper:"
+msgstr "下面对于加入滞后值的模型，还会用到同样的预测值对观测值的散点图，因此我们把它定义为一个辅助函数："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Predicted vs observed Kappa number on the held-out test set with the process-tag model."
+msgstr "使用过程变量的模型在留出的测试集上的卡伯值预测值对观测值的图。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Predicted *vs* observed Kappa number on the held-out test set, using only the 19 process tags. The"
+" RMSEP is 1.96 Kappa units."
+msgstr "仅使用 19 个过程变量时，留出的测试集上卡伯值的预测值对观测值的图。RMSEP 为 1.96 个卡伯值单位。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Is an RMSEP of 1.96 good? The number means little until it stands beside what you would use "
+"without the model. One alternative is the average of the training rows. Another is the most recent"
+" lab value, and how good that is depends on how old it is. We compare the alternatives for a lab "
+"value that is one hour old, and for one that is two hours old:"
+msgstr ""
+"RMSEP 为 1.96 "
+"算好吗？只有与没有模型时所用的方法相比较，这个数值才有意义。一种替代方法是使用训练行的平均值。另一种是使用最近的实验室值，它的好坏取决于它是多久以前的值。我们分别针对一小时前的实验室值和两小时前的实验室值，比较这些方法："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"RMSEP of the Kappa number on the 90 test rows, by what is available at the time of prediction. The"
+" PLS models have two components."
+msgstr "按预测时可以得到的信息，列出 90 个测试行上卡伯值的 RMSEP。PLS 模型有两个成分。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Predicted from"
+msgstr "预测所依据的信息"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Lab value is 1 hour old"
+msgstr "实验室值为 1 小时前"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Lab value is 2 hours old"
+msgstr "实验室值为 2 小时前"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The average of the training rows"
+msgstr "训练行的平均值"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The last lab value, repeated"
+msgstr "直接使用上一个实验室值"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "A regression on the last lab value"
+msgstr "对上一个实验室值的回归"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The process tags (the soft sensor)"
+msgstr "过程变量（软测量）"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "The process tags and the last lab value"
+msgstr "过程变量和上一个实验室值"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The delay of the lab decides what the soft sensor is worth here. The Kappa number is strongly "
+"related to its value one hour earlier. If the lab reports within the hour, a straight line through"
+" the last value predicts better than this two-component soft sensor. With the one to two hours "
+"that a lab usually needs, that advantage is gone: the process tags do as well as the last lab "
+"value, and they are available immediately, also when no sample was taken."
+msgstr ""
+"软测量在这里有多大价值，取决于实验室的延迟。卡伯值与它一小时前的值密切相关。如果实验室在一小时之内报告结果，那么根据上一个值拟合的一条直线，就比这个两个成分的软测量预测得更好。实验室通常需要一到两小时，这时这种优势就消失了：过程变量的预测效果与上一个实验室值一样好，而且可以立即得到，即使没有取样时也是如此。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"In the table, the tags seem to add nothing to the last lab value. That is an effect of the two "
+"components. With more of them, the tags do contribute:"
+msgstr "从表中看，在上一个实验室值之外，过程变量似乎没有增加任何信息。这是只用两个成分造成的。成分更多时，过程变量确实有贡献："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"From three components on, the tags together with a lab value of one hour ago predict better than "
+"that lab value alone, which has an RMSEP of 1.72. These are the errors on the test rows. They show"
+" that two components are too few, but the number itself is chosen on the training rows, by cross-"
+"validation."
+msgstr ""
+"从三个成分开始，过程变量与一小时前的实验室值一起使用，比单独使用该实验室值预测得更好，后者的 RMSEP 为 "
+"1.72。这些是测试行上的误差。它们表明两个成分太少，但成分的个数本身应当在训练行上用交叉验证来选择。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The table gives the error on average, and hides *where* the soft sensor disagrees with the lab. "
+"Plotting the predictions against time shows that as well:"
+msgstr "表中给出的是平均误差，没有显示软测量在\\ **何处**\\ 与实验室值不一致。绘制预测值随时间变化的图，也可以看出这一点："
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Time-series overlay of held-out Kappa predictions and the actual lab values."
+msgstr "留出数据的卡伯值预测值与实际实验室值叠加在一起的时间序列图。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Held-out test predictions over time. The actual lab Kappa is the solid black line; the process-"
+"tags-only prediction is the blue dashed line with round markers; the lag-augmented prediction, "
+"which uses the lab value of one hour ago, is the red dotted line with square markers. Both follow "
+"the large changes of the first 30 hours, and after hour 70 both predict too high for several hours"
+" at a time. The lag-augmented prediction stays closer to the lab value, through the lab value "
+"itself."
+msgstr ""
+"留出的测试集的预测值随时间的变化。黑色实线是实际的实验室卡伯值；带圆形标记的蓝色虚线是仅使用过程变量的预测；带方形标记的红色点线是加入滞后值的预测，它使用一小时前的实验室值。两种预测都跟上了最初 "
+"30 小时的大幅变化；在第 70 小时之后，两者都曾一连几个小时预测得过高。加入滞后值的预测由于使用了实验室值本身，更接近实验室值。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The PLS coefficients are a measure of correlation, not causation. They are useful as a starting "
+"point for a discussion with the operators about what is driving the variability in the process, "
+"but they should not be interpreted as a cause-and-effect statement on their own."
+msgstr "PLS 系数度量的是相关，而不是因果关系。可以把它们作为出发点，与操作人员讨论是什么造成了过程的变异，但不应仅凭这些系数就解释为因果关系。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"This soft sensor can now be deployed in the same way as any other monitoring artefact: the model "
+"is fit on a representative stretch of historical operation, tested on a held-out tail, and once "
+"the RMSEP is small enough compared to the Kappa specification limits, the prediction is wired into"
+" the same chart that would have been used for the lab value. The chart now shows an estimate as "
+"soon as the process tags are read, before the lab value of the same pulp is reported. `Tzovla and "
+"Mehta (2002) <https://literature.learnche.org/item/103/creating-intelligence-automating-the-"
+"approach-to-development-and-online-operation-of-soft-sensors>`_ describe how this build-test-"
+"deploy loop can be automated for soft sensors inside commercial control systems."
+msgstr ""
+"现在可以像部署任何其他监控工具一样部署这个软测量：用一段有代表性的历史运行数据拟合模型，用留出的最后一段数据进行测试；一旦 RMSEP "
+"与卡伯值的规格限相比足够小，就把预测值接入原本用于实验室值的同一张控制图。这样，一读取到过程变量，控制图就会显示估计值，而这时同一批纸浆的实验室值还没有报告。\\ `Tzovla and "
+"Mehta (2002) <https://literature.learnche.org/item/103/creating-intelligence-automating-the-"
+"approach-to-development-and-online-operation-of-soft-sensors>`__ "
+"描述了如何在商用控制系统中，使软测量的这种“建立、测试、部署”循环自动化。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"The relationship between :math:`\\mathbf{X}` and the Kappa number changes over time, with chip "
+"species, mill upsets and seasonal raw-material variation. A soft sensor that is never updated will"
+" gradually lose accuracy. A simple and widely used remedy is a *bias update*: each new lab value "
+"corrects an offset that is added to the prediction. When the relationship itself changes, the "
+"model is re-fitted on a moving window or updated recursively; `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`_ review these. The section on :ref:`an adaptive soft sensor <APPS_adaptive_soft_sensor>`"
+" compares a bias update with a recursive model on plant data."
+msgstr ""
+":math:`\\mathbf{X}` 与卡伯值之间的关系会随时间改变，原因包括木片的树种、工厂的异常波动和原料的季节性变化。从不更新的软测量会逐渐失去准确度。一种简单而广泛使用的补救方法是\\ "
+"**偏差更新**\\ （\\ *bias update*\\ ）：用每个新的实验室值修正加在预测值上的偏移量。如果关系本身发生了改变，就在移动窗口上重新拟合模型，或递推地更新模型；\\ "
+"`Kadlec, Grbić and Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-"
+"mechanisms-for-data-driven-soft-sensors>`__ 对这些方法作了综述。\\ :ref:`自适应软测量 "
+"<APPS_adaptive_soft_sensor>`\\ 一节用工厂数据比较了偏差更新与递推模型。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid "Further reading"
+msgstr "延伸阅读"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Luigi Fortuna, Salvatore Graziani, Alessandro Rizzo and M. Gabriella Xibilia, `Soft Sensors for "
+"Monitoring and Control of Industrial Processes <https://literature.learnche.org/item/111/soft-"
+"sensors-for-monitoring-and-control-of-industrial-processes>`_, Springer, 2007. A book-length "
+"treatment that covers the modelling, validation and deployment topics introduced here in much more"
+" depth."
+msgstr ""
+"Luigi Fortuna, Salvatore Graziani, Alessandro Rizzo and M. Gabriella Xibilia, `Soft Sensors for "
+"Monitoring and Control of Industrial Processes <https://literature.learnche.org/item/111/soft-"
+"sensors-for-monitoring-and-control-of-industrial-processes>`__, Springer, 2007. "
+"这是一部专著，对这里介绍的建模、验证和部署等主题作了深入得多的论述。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Petr Kadlec, Bogdan Gabrys and Sibylle Strandt, \"`Data-driven soft sensors in the process "
+"industry <https://literature.learnche.org/item/105/data-driven-soft-sensors-in-the-process-"
+"industry>`_\", *Computers and Chemical Engineering*, **33**, 795-814, 2009. A survey of the field,"
+" useful for orienting yourself in the wider literature beyond the PLS-based approach used in this "
+"section."
+msgstr ""
+"Petr Kadlec, Bogdan Gabrys and Sibylle Strandt, \"`Data-driven soft sensors in the process "
+"industry <https://literature.learnche.org/item/105/data-driven-soft-sensors-in-the-process-"
+"industry>`__\", *Computers and Chemical Engineering*, **33**, 795-814, 2009. 这是该领域的综述，有助于了解本节所用的基于"
+" PLS 的方法之外的更广泛的文献。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Hector M. Budman, Chris Webb, Tyler R. Holcomb and Manfred Morari, \"`Robust inferential control "
+"for a packed-bed reactor <https://literature.learnche.org/item/22/robust-inferential-control-for-"
+"a-packed-bed-reactor>`_\", *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, "
+"1992. An early experimental study of inferential control, with a PLS estimator, on a laboratory "
+"reactor."
+msgstr ""
+"Hector M. Budman, Chris Webb, Tyler R. Holcomb and Manfred Morari, \"`Robust inferential control "
+"for a packed-bed reactor <https://literature.learnche.org/item/22/robust-inferential-control-for-"
+"a-packed-bed-reactor>`__\", *Industrial and Engineering Chemistry Research*, **31**, 1665-1679, "
+"1992. 这是关于推断控制的早期实验研究，在实验室反应器上使用了 PLS 估计器。"
+
+#: product-development-product-improvement/soft-sensors.rst
+msgid ""
+"Steven D. Roney, `Development of inferential sensors for chemical processes using partial least "
+"squares <https://literature.learnche.org/item/143/development-of-inferential-sensors-for-chemical-"
+"processes-using-partial-least-squares>`_, Masters thesis, McMaster University, 1998. A long-form "
+"treatment of how to build a PLS inferential sensor for chemical processes."
+msgstr ""
+"Steven D. Roney, `Development of inferential sensors for chemical processes using partial least "
+"squares <https://literature.learnche.org/item/143/development-of-inferential-sensors-for-chemical-"
+"processes-using-partial-least-squares>`__\\ ，硕士论文，McMaster University，1998。详细论述了如何为化工过程建立 PLS "
+"推断传感器。"

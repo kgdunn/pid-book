@@ -1,0 +1,208 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Process monitoring in context"
+msgstr "공정 모니터링의 맥락"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"In the first section we learned about :ref:`visualizing data <SECTION-data-visualization>`, then "
+"we moved on to reviewing :ref:`univariate statistics <SECTION-univariate-review>`. This section "
+"now combines both topics, showing how to create a system that monitors a single, univariate, value"
+" from any process. These monitoring systems are easily implemented online, and generate great "
+"value for companies that use them in day-to-day production. This is one of their greatest "
+"advantages: the visualization is quick to read, although training operators to act on it takes "
+"time, and secondly the human eye can quickly pick up any patterns or trends in the plots; both "
+"expected and unexpected patterns."
+msgstr ""
+"첫 번째 장에서는 :ref:`데이터 시각화 <SECTION-data-visualization>`\\ 에 대해 배웠고, 그다음에는 :ref:`일변량 통계 <SECTION-"
+"univariate-review>`\\ 를 복습했습니다. 이 장에서는 두 주제를 결합하여, 어떤 공정에서든 일변량 값 하나를 모니터링하는 시스템을 만드는 방법을 보여 줍니다. "
+"이러한 모니터링 시스템은 온라인으로 쉽게 구현할 수 있으며, 일상적인 생산에 사용하는 회사에 큰 가치를 줍니다. 가장 큰 장점 가운데 하나는 시각화한 결과를 빨리 읽을 수 "
+"있다는 것입니다. 다만 작업자가 이에 따라 조치하도록 교육하는 데에는 시간이 걸립니다. 두 번째로, 사람의 눈은 그림에서 예상한 것이든 예상하지 못한 것이든 패턴이나 추세를 "
+"빠르게 알아차릴 수 있습니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Monitoring charts are a graphical tool, enabling anyone to rapidly detect a problem by visual "
+"analysis. The next logical step after detection of a problem is to diagnose it, but we will cover "
+"diagnosis in the section on :ref:`latent variable models <SECTION_latent_variable_modelling>`."
+msgstr ""
+"관리도는 누구나 시각적 분석으로 문제를 빠르게 탐지할 수 있게 해 주는 그래프 도구입니다. 문제를 탐지한 다음의 논리적인 단계는 진단하는 것이지만, 진단은 :ref:`잠재변수 "
+"모형 <SECTION_latent_variable_modelling>`\\ 에 대한 장에서 다룹니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"This section is the last section where we deal with univariate data; after this section we start "
+"to use and deal with 2 or more variables."
+msgstr "이 장은 일변량 데이터를 다루는 마지막 장입니다. 이 장 다음부터는 2개 이상의 변수를 사용하고 다루기 시작합니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Usage examples"
+msgstr "사용 예"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"The material in this section is used whenever you need to rapidly detect problems. It has tangible"
+" application in many areas - in fact, you have likely watched a display for unusual behaviour over"
+" time in areas such as a hospital (monitoring a patient's heart beat), stock market charts (for "
+"intraday trading), or in a processing/manufacturing facility (control room computer screens). A "
+"monitoring chart adds a target and statistically derived limits to such a display."
+msgstr ""
+"문제를 빠르게 탐지해야 할 때마다 이 장의 내용을 사용합니다. 이 내용은 여러 분야에서 실제로 응용됩니다. 여러분도 시간에 따른 비정상적인 거동을 찾기 위해 화면을 지켜본 적이"
+" 있을 것입니다. 예를 들면 병원(환자의 심장 박동 모니터링), 주식 시장의 차트(당일 매매), 가공 또는 제조 시설(제어실의 컴퓨터 화면)입니다. 관리도는 이런 화면에 "
+"목표값과 통계적으로 유도한 한계를 추가합니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Co-worker*: We need a system to ensure an important dimension on our product is stable and "
+"consistent over the entire shift."
+msgstr "**동료**: 우리 제품의 중요한 치수가 근무조의 전체 시간 동안 안정하고 일관되게 유지되도록 하는 시스템이 필요합니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Yourself*: We know that as the position of a manufacturing robot moves out of alignment that our "
+"product starts becoming inconsistent; more variable. How can we quickly detect this slow drift in "
+"alignment and predict when to stop the process and perform preventative maintenance?"
+msgstr ""
+"**여러분 자신**: 제조 로봇의 위치가 정렬에서 벗어나면 제품이 일관되지 않게 되고 변동이 커진다는 것을 알고 있습니다. 어떻게 하면 정렬의 이러한 느린 드리프트를 빨리 "
+"탐지하고, 공정을 멈추고 예방 정비를 해야 할 때를 예측할 수 있습니까?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Manager*: the hourly average profit, and process throughput is important to the head-office; can "
+"we create a system for them to track that?"
+msgstr "**관리자**: 본사에서는 시간당 평균 이익과 공정의 처리량을 중요하게 생각합니다. 본사가 이를 추적할 수 있는 시스템을 만들 수 있습니까?"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"*Potential customer*: what is your process capability - we are looking for a new supplier that can"
+" provide a low-variability raw material for us with |Cpk| of at least 1.6, preferably higher."
+msgstr ""
+"**잠재 고객**: 귀사의 공정능력은 얼마입니까? 우리는 |Cpk|\\ 가 적어도 1.6, 가능하면 그보다 높고 변동이 작은 원료를 공급할 수 있는 새로운 공급업체를 찾고 "
+"있습니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Note**: process monitoring is mostly *reactive* and not *proactive*. So it is suited to "
+"*incremental* process improvement, which is typical of most improvements. However, using the "
+"monitoring charts to make proactive changes to avoid a bigger problem later in time is certainly "
+"possible by adding additional rules and calculations to the plots. For example, rules to forecast "
+"a few steps ahead, with prediction intervals, can be easily added."
+msgstr ""
+"**참고**: 공정 모니터링은 대부분 **사후 대응적**\\ 이며 **사전 예방적**\\ 이지는 않습니다. 따라서 대부분의 개선에서 전형적인 **점진적인** 공정 개선에 "
+"적합합니다. 그러나 그림에 규칙과 계산을 추가하면, 나중에 더 큰 문제가 생기지 않도록 관리도를 사용하여 사전에 변경하는 것도 분명히 가능합니다. 예를 들어 몇 단계 앞을 "
+"예측구간과 함께 예측하는 규칙을 쉽게 추가할 수 있습니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We point out in the :ref:`next section <monitoring_is_not_feedback_control>` that process "
+"monitoring is not a feedback control system. So that section should be read in the context of "
+"thinking reactively and proactively (in a feed forward anticipatory manner)."
+msgstr ""
+":ref:`다음 절 <monitoring_is_not_feedback_control>`\\ 에서는 공정 모니터링이 되먹임 제어 시스템이 아니라는 점을 설명합니다. 따라서 그 "
+"절은 사후 대응적인 사고와 사전 예방적인 사고(앞먹임 방식으로 미리 예상하는 사고)라는 맥락에서 읽으십시오."
+
+#: process-monitoring/process-monitoring.rst
+msgid "What we will cover"
+msgstr "이 장에서 다루는 내용"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"We will consider 3 main charts after introducing some basic concepts: Shewhart charts, CUSUM "
+"charts and EWMA (exponentially weighted moving average) charts. The EWMA chart has an adjustable "
+"parameter: at one extreme the chart is a Shewhart chart, and towards the other extreme it weights "
+"past observations almost equally, as a CUSUM chart does. A combination of both is possible by "
+"setting this parameter on a sliding scale."
+msgstr ""
+"몇 가지 기본 개념을 소개한 다음 3가지 주요 관리도인 슈하트 관리도, CUSUM 관리도, EWMA(지수가중이동평균, *exponentially weighted moving "
+"average*) 관리도를 살펴봅니다. EWMA 관리도에는 조정할 수 있는 모수가 하나 있습니다. 한쪽 극단에서 이 관리도는 슈하트 관리도가 되고, 다른 쪽 극단으로 갈수록 "
+"CUSUM 관리도처럼 과거의 관측값들에 거의 같은 가중치를 줍니다. 이 모수를 두 극단 사이에서 조절하면 둘을 결합할 수 있습니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts"
+msgstr "개념"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Concepts and acronyms that you must be familiar with by the end of this section:"
+msgstr "이 장을 마칠 때까지 익숙해져야 하는 개념과 약어는 다음과 같습니다."
+
+#: process-monitoring/process-monitoring.rst
+msgid "Shewhart chart, CUSUM chart and EWMA chart"
+msgstr "슈하트 관리도, CUSUM 관리도, EWMA 관리도"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Phase 1 and phase 2 when building a monitoring system"
+msgstr "모니터링 시스템을 만들 때의 1단계와 2단계"
+
+#: process-monitoring/process-monitoring.rst
+msgid "False alarms"
+msgstr "거짓 경보"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Type I and type II errors"
+msgstr "I형 오류와 II형 오류"
+
+#: process-monitoring/process-monitoring.rst
+msgid "LCL and UCL"
+msgstr "LCL과 UCL"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Target"
+msgstr "목표값"
+
+#: process-monitoring/process-monitoring.rst
+msgid "C\\ :sub:`p` and |Cpk|"
+msgstr "C\\ :sub:`p`\\ 와 |Cpk|"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Outliers"
+msgstr "이상치"
+
+#: process-monitoring/process-monitoring.rst
+msgid "Real-time implementation of monitoring systems"
+msgstr "모니터링 시스템의 실시간 구현"
+
+#: process-monitoring/process-monitoring.rst
+msgid "References and readings"
+msgstr "참고 문헌과 읽을거리"
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005,"
+" Chapter 14."
+msgstr "**추천**: Box, Hunter, Hunter, *Statistics for Experimenters*, 2판, Wiley, 2005, 14장."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"**Recommended**: Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th "
+"edition, Wiley, 2018, chapter 15."
+msgstr ""
+"**추천**: Montgomery, Runger, *Applied Statistics and Probability for Engineers*, 7판, Wiley, 2018, "
+"15장."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`_\", *Journal"
+" of Quality Technology*, **18** (4) p 203 - 210, 1986."
+msgstr ""
+"Hunter, J.S. \"`The Exponentially Weighted Moving Average "
+"<https://literature.learnche.org/item/175/the-exponentially-weighted-moving-average>`__\", "
+"*Journal of Quality Technology*, **18** (4) p 203 - 210, 1986."
+
+#: process-monitoring/process-monitoring.rst
+msgid ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"MacGregor, J.F. \"`Using On-Line Process Data to Improve Quality: Challenges for Statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`__\", *International Statistical Review*, **65**, p 309-323, 1997."

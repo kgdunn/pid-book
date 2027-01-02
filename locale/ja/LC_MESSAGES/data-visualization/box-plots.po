@@ -1,0 +1,263 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/box-plots.rst
+msgid "Box plots"
+msgstr "箱ひげ図"
+
+#: data-visualization/box-plots.rst
+msgid ""
+":index:`Box plots <pair: box plot; visualization>` are an efficient summary of one variable "
+"(univariate chart), but can also be used effectively to compare variables that are in the same "
+"units of measurement."
+msgstr ""
+":index:`箱ひげ図 <pair: box plot; visualization>`\\ "
+"は、一つの変数を効率よく要約する図（単変量の図）ですが、測定単位が同じ変数どうしを比較するためにも有効に使えます。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The box plot is built around the so-called :index:`five-number summary <pair: five-number summary;"
+" box plot>` of a univariate data series:"
+msgstr "箱ひげ図は、単変量のデータ系列の、いわゆる\\ :index:`五数要約 <pair: five-number summary; box plot>`\\ に基づいて作られます。"
+
+#: data-visualization/box-plots.rst
+msgid "Minimum sample value"
+msgstr "標本の最小値"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"25th `percentile <https://en.wikipedia.org/wiki/Percentile>`_ (1st `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`_)"
+msgstr ""
+"第 25 `パーセンタイル <https://en.wikipedia.org/wiki/Percentile>`__\\ （第 1 `四分位数 "
+"<https://en.wikipedia.org/wiki/Quartile>`__\\ ）"
+
+#: data-visualization/box-plots.rst
+msgid "50th percentile (median)"
+msgstr "第 50 パーセンタイル（中央値）"
+
+#: data-visualization/box-plots.rst
+msgid "75th percentile (3rd quartile)"
+msgstr "第 75 パーセンタイル（第 3 四分位数）"
+
+#: data-visualization/box-plots.rst
+msgid "Maximum sample value"
+msgstr "標本の最大値"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The 25th percentile is the value below which 25% of the observations in the sample are found. The "
+"box spans from the 25th percentile (the box's lower edge) to the 75th percentile (the box's upper "
+"edge). The distance between those two edges, from the 1st to the 3rd quartile, is known as the "
+":index:`interquartile range (IQR) <pair: interquartile range; box plot>`. The IQR is a measure of "
+"the data's spread, playing a similar role to the standard deviation, but it is less influenced by "
+"extreme values. In the simplest form of the plot the whiskers span the entire data range, from "
+"minimum to maximum; most software packages instead draw the whiskers by the convention described "
+"at the end of this section."
+msgstr ""
+"第 25 パーセンタイルとは、標本の観測のうち 25% がそれより小さくなる値です。箱は、第 25 パーセンタイル（箱の下端）から第 75 "
+"パーセンタイル（箱の上端）まで伸びています。この両端の間の距離、つまり第 1 四分位数から第 3 四分位数までの距離を、\\ :index:`四分位範囲（IQR） <pair: "
+"interquartile range; box plot>`\\ と呼びます。IQR "
+"はデータの広がりの尺度で、標準偏差と似た役割を果たしますが、極端な値の影響は標準偏差より小さくなります。この図の最も単純な形では、ひげは最小値から最大値までのデータの範囲全体に伸びます。しかし、ほとんどのソフトウェアパッケージは、この節の終わりで説明する慣例に従ってひげを描きます。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal "
+"thickness and width of the wooden board, in inches), taken at six locations around the edge. Here "
+"is a sample of the measurements and a summary of the first 100 boards:"
+msgstr ""
+"次のデータは、2×6 材（2×6 は、木の板の公称の厚さと幅をインチで表したもの）の厚さを、縁に沿った六つの位置で測定したものです。測定値の一部と、最初の 100 枚の板の要約を示します。"
+
+#: data-visualization/box-plots.rst
+msgid "The following box plot is a graphical summary of these numbers."
+msgstr "次の箱ひげ図は、これらの数値を図で要約したものです。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"最初の 100 枚の板の厚さ（単位はミル、mil）を示す六つの箱ひげ図を、横に並べたもの。板の六つの位置のそれぞれに、一つの箱ひげ図がある。六つの中央値はどれも 1675 "
+"ミルの近くにあり、箱の高さはそれぞれ約 30 から 40 ミル。どの位置にも外れ値があり、最も低いものは位置 4 の 1450 ミル付近にある。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A box plot is great for comparisons. In this figure we see that the box for position 1 sits "
+"slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while "
+"positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is "
+"expected from 100 normally distributed values. Differences like these between positions are a "
+"reason to examine the saw blade at each position. The median for position 1 is also not centered "
+"between the two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and "
+"25 mils below the 3rd."
+msgstr ""
+"箱ひげ図は比較に非常に適しています。この図では、位置 1 の箱がほかの箱よりわずかに高いところにあることが分かります。位置 3 と 6 は、箱とひげの範囲が最も広くなっています。一方、位置 "
+"1、2、4、5 では、それぞれ約十個の点がひげの外にあります。正規分布に従う 100 "
+"個の値であれば、期待されるのは約一個です。位置の間にこのような違いがあるので、それぞれの位置の鋸の刃を調べる理由があります。また、ほかの位置と比べると、位置 1 "
+"の中央値は二つの四分位数の中央にありません。第 1 四分位数より 9 ミル上、第 3 四分位数より 25 ミル下にあります。"
+
+#: data-visualization/box-plots.rst
+msgid "Some variations for the box plot are possible:"
+msgstr "箱ひげ図には、いくつかの変形があります。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Show suspected :index:`outliers <pair: outlier; box plot>` as individual dots. The most common "
+"rule, due to :index:`John Tukey <single: Tukey, John>`, flags any point lying more than 1.5 IQR "
+"units beyond the edges of the box: below the box's lower edge (the 25th percentile), or above the "
+"box's upper edge (the 75th percentile). Points beyond these fences are worth investigating, but "
+"they are not necessarily errors: for normally distributed data about 0.7% of the observations fall"
+" outside the fences, so a few flagged points are expected in large samples."
+msgstr ""
+":index:`外れ値 <pair: outlier; box plot>`\\ と疑われるものを、個々の点として示す。最もよく使われるのは :index:`John Tukey <single:"
+" Tukey, John>` による規則で、箱の端から IQR の 1.5 倍を超えて離れている点、すなわち箱の下端（第 25 パーセンタイル）よりそれ以上低い点か、箱の上端（第 75 "
+"パーセンタイル）よりそれ以上高い点に印を付けます。このフェンス（\\ *fences*\\ "
+"）と呼ばれる境界を超えた点は、調べる価値がありますが、必ずしも誤りではありません。正規分布に従うデータでも、観測の約 0.7% "
+"がフェンスの外に出るので、大きな標本では、印の付いた点がいくつかあるのが普通です。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"When that rule is used, the :index:`whiskers <pair: whisker; box plot>` are not drawn to the "
+"sample minimum and maximum. Each whisker extends to the most extreme data point that still lies "
+"within 1.5 IQR units of the box's edge, and the flagged points are drawn individually beyond the "
+"whiskers. This is the default in most software packages."
+msgstr ""
+"この規則を使う場合、\\ :index:`ひげ <pair: whisker; box plot>`\\ は標本の最小値と最大値までは描きません。それぞれのひげは、箱の端から IQR の 1.5 "
+"倍以内にある最も極端なデータ点まで伸び、印の付いた点は、ひげの外側に個別に描かれます。ほとんどのソフトウェアパッケージでは、これが既定の描き方です。"
+
+#: data-visualization/box-plots.rst
+msgid "Use the mean instead of the median [*not too common*]."
+msgstr "中央値の代わりに平均を使う［\\ **あまり一般的ではない**\\ ］。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than "
+"at the most extreme points within the 1.5 IQR fences."
+msgstr "ひげを、IQR の 1.5 倍のフェンスの内側で最も極端な点までではなく、第 2 パーセンタイルと第 98 パーセンタイルのような、決まったパーセンタイルまで描く。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>` "
+"(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which combines "
+"three views of the same variable: a one-sided density curve (the \"cloud\"), the box plot, and the"
+" jittered raw observations (the \"rain\"). Showing the raw points guards against the box plot's "
+"main weakness: distributions that differ in important ways can still produce the same five-number "
+"summary. The accompanying ``process_improve`` library draws one raincloud per group with a single "
+"function call, reusing the ``boards`` data frame loaded above. The library is installed with ``pip"
+" install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for the "
+"figures in this book:"
+msgstr ""
+"より新しい変形は、\\ :index:`レインクラウドプロット <pair: raincloud plot; visualization>`\\ （\\ *raincloud plot*\\ "
+"、Allen と共著者、2019、\\ :ref:`参考文献 <visualization_references>`\\ "
+"を参照）です。これは、同じ変数についての三つの見方、すなわち、片側だけの密度曲線（「雲」）、箱ひげ図、そして点が重ならないように少しずつずらして描いた生の観測（「雨」）を組み合わせたものです。生の点を示すことで、箱ひげ図の主な弱点を補えます。その弱点とは、重要な点で異なる分布でも、五数要約は同じになりうることです。本書に付属する"
+" ``process_improve`` ライブラリでは、関数を一度呼び出すだけで、群ごとに一つのレインクラウドを描けます。ここでは、上で読み込んだ ``boards`` "
+"データフレームを再び使います。このライブラリは ``pip install 'process-improve[all]'`` "
+"でインストールします。これには、本書の図に必要な描画用の追加パッケージ（Plotly）が含まれています。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Raincloud plot of the board thickness at the six positions; each group shows a density curve, a "
+"box plot, and the jittered raw observations."
+msgstr "六つの位置における板の厚さのレインクラウドプロット。群ごとに、密度曲線、箱ひげ図、少しずつずらして描いた生の観測を示す。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The rainclouds confirm what the box plot showed, and add to it: the rain under position 1 shows "
+"the raw observations bunched around 1680 mils with stray points on both sides, and no second "
+"cluster hiding inside the box."
+msgstr ""
+"レインクラウドは、箱ひげ図が示したことを裏づけ、さらに情報を加えます。位置 1 の下の「雨」を見ると、生の観測は 1680 "
+"ミルの周りに集まり、両側に離れた点がありますが、箱の中に二つ目のクラスターが隠れていることはありません。"
+
+#: data-visualization/box-plots.rst
+msgid "**Example**"
+msgstr "**例**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"In a final exam for a particular course at McMaster University there was an open-ended question. "
+"These `data values are the grades <https://openmv.net/info/systematic-method>`_ achieved for the "
+"answer to that question, broken down by whether the student used a systematic method, or not. No "
+"grades were given for using a systematic method; grades were awarded only for answering the "
+"question."
+msgstr ""
+"McMaster University のある科目の期末試験に、自由記述式の問題がありました。この\\ `データの値は、その問題の解答の得点 "
+"<https://openmv.net/info/systematic-method>`__\\ "
+"で、学生が体系的な方法を使ったかどうかで分けてあります。体系的な方法を使ったこと自体には点を与えず、問題に答えたことに対してだけ点を与えました。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A systematic method is any method that assists the student with problem solving. For example, a "
+"strategy could be to: define the problem, identify knowns/unknowns and assumptions, explore "
+"alternatives, plan a strategy, implement the strategy and then check the solution."
+msgstr ""
+"体系的な方法とは、学生が問題を解くのを助ける方法のことです。たとえば、次のような方針が考えられます。問題を定義し、分かっていることと分かっていないこと、そして仮定を明らかにし、いくつかの選択肢を検討し、方針を立て、それを実行し、最後に解を確かめます。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw two box plots next to each other that compare the grades of students who did, or did not use "
+"a problem solving strategy. Comment on any features you notice in the comparison."
+msgstr "問題解決の方針を使った学生と使わなかった学生の得点を比較する、二つの箱ひげ図を並べて描いてください。比較して気づいた特徴について述べてください。"
+
+#: data-visualization/box-plots.rst
+msgid "*Answer*"
+msgstr "**答え**"
+
+#: data-visualization/box-plots.rst
+msgid "Several points are apparent in the box plot:"
+msgstr "箱ひげ図から、次のことが分かります。"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Two box plots side by side of the grades for one exam question, out of 28 points. For the students"
+" who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28."
+" For the students who did not use the method the median is 15, the box runs from about 7 to 20 and"
+" the whiskers from 2 to 28."
+msgstr ""
+"28 点満点の一つの試験問題の得点を示す二つの箱ひげ図を、横に並べたもの。この方法を使った学生では、中央値が 18、箱は 11 から 21.5 まで、ひげは 8 から 28 "
+"まで。この方法を使わなかった学生では、中央値が 15、箱は約 7 から 20 まで、ひげは 2 から 28 まで。"
+
+#: data-visualization/box-plots.rst
+msgid "students in either category achieved the highest grade possible"
+msgstr "どちらのグループにも、最高点を取った学生がいる"
+
+#: data-visualization/box-plots.rst
+msgid "the spread (interquartile distance) when using the problem solving method is smaller"
+msgstr "問題解決の方法を使った場合のほうが、広がり（四分位範囲）が小さい"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"both box plots show a skew towards the lower grades (compare the distance from the median to each "
+"of the first and third quartiles)"
+msgstr "どちらの箱ひげ図も、低い得点のほうへ歪んでいる（中央値から第一四分位数までの距離と、第三四分位数までの距離を比べる）"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in "
+"a later chapter, is used to judge whether a difference between two groups such as these is "
+"statistically significant or not."
+msgstr ""
+"このような二つの群の差が統計的に有意かどうかは、後の章で扱う\\ :ref:`信頼区間 <univariate-group-to-group-differences-no-reference-"
+"set>`\\ を使って判断する。"
+
+#: data-visualization/box-plots.rst
+msgid "**More readings**"
+msgstr "**さらに学ぶための資料**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"You can read more about box plots in the `paper by Hadley Wickham and Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`_. It summarizes variations of this plot, such as the"
+" :index:`violin plot <pair: violin plot; visualization>`, and two-dimensional versions of it. The "
+"box plot is a powerful summary plot, introduced by John Tukey around 1970."
+msgstr ""
+"箱ひげ図については、\\ `Hadley Wickham と Lisa Stryjewski の論文 "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`__\\ でさらに詳しく読むことができます。この論文は、\\ :index:`バイオリンプロット "
+"<pair: violin plot; visualization>`\\ などの、この図の変形と、二次元版の箱ひげ図をまとめています。箱ひげ図は、1970 年ごろに John Tukey "
+"が発表した、強力な要約の図です。"

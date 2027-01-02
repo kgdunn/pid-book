@@ -1,0 +1,305 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/bar-plots.rst
+msgid "Bar plots"
+msgstr "Grafici a barre"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The :index:`bar plot <pair: bar plot; visualization>` is another univariate plot on a two-"
+"dimensional axis. The two axes are not called *x*- or *y*-axes. Instead, one axis is called the "
+":index:`category axis <pair: category axis; bar plot>` showing the category name, while the other,"
+" the :index:`value axis <pair: value axis; bar plot>`, shows the numeric value of that category, "
+"given by the length of the bar."
+msgstr ""
+"Il :index:`grafico a barre <pair: bar plot; visualization>` è un altro grafico univariato, su un "
+"piano a due dimensioni. I due assi non si chiamano asse *x* e asse *y*. Uno si chiama :index:`asse"
+" delle categorie <pair: category axis; bar plot>` e mostra il nome della categoria, mentre "
+"l'altro, l':index:`asse dei valori <pair: value axis; bar plot>`, mostra il valore numerico di "
+"quella categoria, dato dalla lunghezza della barra."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A horizontal bar plot of eleven categories of expenses in 2009, in dollars, sorted from the "
+"largest, house expenses at more than 10000 dollars, to the smallest, insurance. One arrow marks "
+"the axis that names the categories as the category axis, and another marks the axis of amounts as "
+"the value axis."
+msgstr ""
+"Un grafico a barre orizzontali di undici categorie di spese nel 2009, in dollari, ordinate dalla "
+"più grande, le spese per la casa, con più di 10.000 dollari, alla più piccola, l'assicurazione. "
+"Una freccia indica che l'asse con i nomi delle categorie è l'asse delle categorie, e un'altra "
+"indica che l'asse degli importi è l'asse dei valori."
+
+#: data-visualization/bar-plots.rst
+msgid "Here is some advice for bar plots:"
+msgstr "Ecco alcuni consigli per i grafici a barre:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use a bar plot when there are many categories and interpretation of the plot does not differ if "
+"the category axis is reshuffled. (It might be easier to interpret the plot with a particular "
+"ordering; however, the interpretation won't be different with a different ordering of the "
+"categories.)"
+msgstr ""
+"Usare un grafico a barre quando le categorie sono molte e l'interpretazione del grafico non cambia"
+" se si modifica l'ordine sull'asse delle categorie. (Con un determinato ordine il grafico può "
+"essere più facile da interpretare; tuttavia, l'interpretazione non sarà diversa con un altro "
+"ordine delle categorie.)"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Order the bars by their values, unless the categories have an order of their own, such as age "
+"groups: the reader then also sees how the categories rank. The same advice holds for the "
+":ref:`rows of a table <visualization_table_row_order>`."
+msgstr ""
+"Ordinare le barre in base ai loro valori, a meno che le categorie abbiano un ordine proprio, come "
+"le fasce di età: in questo modo il lettore vede anche la posizione di ogni categoria rispetto alle"
+" altre. Lo stesso consiglio vale per le :ref:`righe di una tabella "
+"<visualization_table_row_order>`."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the "
+"categories, because usually you want to imply some sort of trend with time-ordered data. Therefore"
+" do not use a bar plot for time trends, rather use a time-series plot."
+msgstr ""
+"Un grafico di serie temporali è più adatto di un grafico a barre quando le categorie hanno un "
+"ordine temporale, perché di solito con dati ordinati nel tempo si vuole mostrare un qualche "
+"andamento. Non usare quindi un grafico a barre per gli andamenti nel tempo; usare invece un "
+"grafico di serie temporali."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, "
+"104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them "
+"as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, "
+"which shows the change from each quarter to the next."
+msgstr ""
+"Due riquadri con gli stessi otto profitti trimestrali, in migliaia di dollari: 85, 72, 107, 63, "
+"82, 96, 104 e 132, dal primo trimestre del 2008 all'ultimo trimestre del 2009. Il riquadro a "
+"sinistra li mostra come barre che partono da zero. Il riquadro a destra li unisce con una linea, "
+"su un asse da 60 a 130, che mostra il cambiamento da ogni trimestre al successivo."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same eight quarterly profits as bars and as a line. The bars start at zero, so their heights "
+"are in proportion to the profits: the bar of the lowest profit, 63, is about half as tall as the "
+"bar of the highest, 132. The axis of the line starts at 60, so the changes from quarter to quarter"
+" fill the panel, and the lowest profit lies near the bottom of it."
+msgstr ""
+"Gli stessi otto profitti trimestrali come barre e come linea. Le barre partono da zero, quindi le "
+"loro altezze sono proporzionali ai profitti: la barra del profitto più basso, 63, è alta circa la "
+"metà della barra del più alto, 132. L'asse della linea parte da 60, quindi i cambiamenti da un "
+"trimestre all'altro riempiono il riquadro, e il profitto più basso si trova vicino al bordo "
+"inferiore."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits the "
+"axis of the line to the values, as in the figure:"
+msgstr ""
+"Usare questo codice Python per disegnare le figure. Plotly fa partire da zero l'asse delle barre e"
+" adatta ai valori l'asse della linea, come nella figura:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Bar plots can be wasteful as each data point is repeated several times. For a vertical bar with "
+"its number printed above it:"
+msgstr ""
+"I grafici a barre possono usare più inchiostro del necessario, perché ogni dato è ripetuto più "
+"volte. Nel caso di una barra verticale con il proprio numero stampato sopra:"
+
+#: data-visualization/bar-plots.rst
+msgid "Left edge (line) of each bar"
+msgstr "Il bordo sinistro (linea) di ogni barra"
+
+#: data-visualization/bar-plots.rst
+msgid "Right edge (line) of each bar"
+msgstr "Il bordo destro (linea) di ogni barra"
+
+#: data-visualization/bar-plots.rst
+msgid "The height of the colour in the bar"
+msgstr "L'altezza del colore nella barra"
+
+#: data-visualization/bar-plots.rst
+msgid "The number's position along the value axis"
+msgstr "La posizione del numero lungo l'asse dei valori"
+
+#: data-visualization/bar-plots.rst
+msgid "The top edge of each bar, just below the number"
+msgstr "Il bordo superiore di ogni barra, appena sotto il numero"
+
+#: data-visualization/bar-plots.rst
+msgid "The number itself"
+msgstr "Il numero stesso"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"To this end, :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ defines"
+" the :index:`data-ink ratio <pair: data-ink ratio; visualization>` as:"
+msgstr ""
+"Per questo motivo, :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__ "
+"definisce il :index:`rapporto dati-inchiostro <pair: data-ink ratio; visualization>` (in inglese, "
+"*data-ink ratio*) come:"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
+"data."
+msgstr ""
+"La regola pratica è massimizzare questo rapporto il più possibile, usando l'inchiostro (i pixel) "
+"soltanto per i dati."
+
+#: data-visualization/bar-plots.rst
+msgid "Rather use a table than a bar plot for a handful of data points."
+msgstr "Quando i dati sono pochi, è preferibile una tabella a un grafico a barre."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A table beside a bar plot of the same six values, the profit of six regions in thousands of "
+"dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 and British Columbia "
+"82. The table takes less space than the bar plot and gives each value exactly."
+msgstr ""
+"Una tabella accanto a un grafico a barre degli stessi sei valori, il profitto di sei regioni in "
+"migliaia di dollari: Ontario 562, Manitoba 423, Québec 231, Nuova Scozia 181, Alberta 90 e "
+"Columbia Britannica 82. La tabella occupa meno spazio del grafico a barre e riporta ogni valore "
+"con esattezza."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"For more values than a table shows well, a :index:`dot plot <pair: dot plot; visualization>` uses "
+"less ink than a bar plot: one mark for each value, placed by its position on the value axis. The "
+"reader judges position and not length, so the value axis of a dot plot does not have to start at "
+"zero."
+msgstr ""
+"Per un numero di valori maggiore di quello che una tabella mostra bene, un :index:`grafico a punti"
+" <pair: dot plot; visualization>` usa meno inchiostro di un grafico a barre: un segno per ogni "
+"valore, collocato in base alla sua posizione sull'asse dei valori. Il lettore giudica la posizione"
+" e non la lunghezza, quindi l'asse dei valori di un grafico a punti non deve necessariamente "
+"partire da zero."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels that show the same measurement for 24 lots of plastic pellets, sorted from the largest "
+"value at the top to the smallest at the bottom. On the left, 24 horizontal bars start at zero and "
+"end between 17.5 and 19.6, so they differ little in length. On the right, 24 dots lie on an axis "
+"from 17.4 to 19.8 and spread across the whole panel, each joined to its lot name by a light line."
+msgstr ""
+"Due riquadri che mostrano la stessa misura per 24 lotti di granuli di plastica, ordinati dal "
+"valore più grande in alto al più piccolo in basso. A sinistra, 24 barre orizzontali partono da "
+"zero e terminano tra 17,5 e 19,6, quindi differiscono poco in lunghezza. A destra, 24 punti si "
+"trovano su un asse da 17,4 a 19,8 e si distribuiscono su tutto il riquadro, ciascuno unito al nome"
+" del suo lotto da una linea chiara."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same 24 values as bars and as dots. The values lie between 17.5 and 19.6, so bars that start "
+"at zero differ little in length. The dots use the whole width of the panel for that range and show"
+" which lots share a value. The axis of the dot plot starts at 17.4, so the reader compares the "
+"positions of the dots and not their distances from the left edge."
+msgstr ""
+"Gli stessi 24 valori come barre e come punti. I valori si trovano tra 17,5 e 19,6, quindi le barre"
+" che partono da zero differiscono poco in lunghezza. I punti usano tutta la larghezza del riquadro"
+" per quell'intervallo e mostrano quali lotti hanno lo stesso valore. L'asse del grafico a punti "
+"parte da 17,4, quindi il lettore confronta le posizioni dei punti e non le loro distanze dal bordo"
+" sinistro."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting "
+"visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the "
+"viewer nothing new about the data, :index:`chartjunk`."
+msgstr ""
+"Non usare tratteggi incrociati, trame o ombreggiature insolite nei grafici. Creano vibrazioni "
+"visive che distraggono. Tufte (2001) chiama :index:`spazzatura grafica <chartjunk>` (*chartjunk*) "
+"l'inchiostro di questo tipo, che decora il grafico e non dice a chi lo guarda nulla di nuovo sui "
+"dati."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five "
+"bars stand side by side: rural males, rural females, urban males and urban females, with one bar "
+"per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: "
+"diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the "
+"chapter's example of hatching that distracts from the data."
+msgstr ""
+"Un grafico a barre dei tassi di mortalità in Virginia nel 1940, per 1000 abitanti all'anno. "
+"Quattro gruppi di cinque barre sono affiancati: uomini delle zone rurali, donne delle zone rurali,"
+" uomini delle zone urbane e donne delle zone urbane, con una barra per ogni fascia di età, da "
+"50-54 a 70-74. Ogni fascia di età ha il proprio motivo di tratteggio in bianco e nero: linee "
+"diagonali in due direzioni, una griglia diagonale, linee orizzontali e una griglia quadrata. È "
+"l'esempio, in questo capitolo, di un tratteggio che distoglie l'attenzione dai dati."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides "
+"into parts. Only the lowest segment starts at the axis, so the reader judges every other segment "
+"by its length, which is :ref:`less accurate than a position on a common scale "
+"<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment "
+"shows its own amount or the running total."
+msgstr ""
+"Un :index:`grafico a barre impilate <pair: stacked bar plot; visualization>` mostra come ogni "
+"totale si divide in parti. Soltanto il segmento più basso parte dall'asse, quindi il lettore "
+"giudica tutti gli altri segmenti dalla loro lunghezza, un giudizio :ref:`meno accurato di quello "
+"di una posizione su una scala comune <visualization_ranking_of_judgements>`. Indicare nel grafico,"
+" o nella didascalia, se un segmento mostra la propria quantità o il totale cumulato."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"When each category has two values, such as before and after a change, the bars can be drawn side "
+"by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A "
+":ref:`slopegraph <visualization_slopegraph>` is an alternative: it joins the two values of each "
+"category with a line, and the slope of the line shows the change."
+msgstr ""
+"Quando ogni categoria ha due valori, per esempio prima e dopo un cambiamento, le barre si possono "
+"disegnare fianco a fianco, in un :index:`grafico a barre raggruppate <pair: grouped bar plot; "
+"visualization>`. Un :ref:`grafico delle pendenze <visualization_slopegraph>` (*slopegraph*) è "
+"un'alternativa: unisce i due valori di ogni categoria con una linea, e la pendenza della linea "
+"mostra il cambiamento."
+
+#: data-visualization/bar-plots.rst
+msgid "Use :index:`horizontal bars <pair: horizontal bar chart; visualization>` if"
+msgstr "Usare :index:`barre orizzontali <pair: horizontal bar chart; visualization>` se"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"there is some ordering to the categories (it is often easier to read the category labels from top-"
+"to-bottom), or"
+msgstr ""
+"le categorie hanno un qualche ordine (spesso è più facile leggere le etichette delle categorie "
+"dall'alto verso il basso), oppure"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"if the labels do not fit side-by-side: don't make the reader have to rotate the page to interpret "
+"the plot; rotate the plot for the reader."
+msgstr ""
+"le etichette non ci stanno una accanto all'altra: non costringere il lettore a ruotare la pagina "
+"per interpretare il grafico; ruotare il grafico per il lettore."
+
+#: data-visualization/bar-plots.rst
+msgid "You can place the labels inside the bars."
+msgstr "Le etichette si possono collocare dentro le barre."
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Start the value axis at zero: the reader judges each category by the length of its bar, so bars "
+"that start at a nonzero value distort the comparison. For values that lie far from zero, a "
+":ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at "
+"zero: the reader of a dot plot judges positions on a common scale, the :ref:`most accurate of the "
+"judgements <visualization_ranking_of_judgements>`."
+msgstr ""
+"Far partire da zero l'asse dei valori: il lettore giudica ogni categoria dalla lunghezza della sua"
+" barra, quindi le barre che partono da un valore diverso da zero distorcono il confronto. Per "
+"valori lontani da zero, un :ref:`grafico a punti <visualization_dot_plot>` mostra le differenze su"
+" un asse che non parte da zero: chi legge un grafico a punti giudica posizioni su una scala "
+"comune, il :ref:`più accurato dei giudizi visivi <visualization_ranking_of_judgements>`."

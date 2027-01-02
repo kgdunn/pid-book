@@ -1,0 +1,125 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Least squares modelling in context"
+msgstr "最小二乗モデリングの背景"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section begins a new part: we start considering more than one variable at a time. However, "
+"you will see the tools of confidence intervals and visualization from the previous sections coming"
+" into play so that we can interpret our least squares models both analytically and visually."
+msgstr ""
+"この章から新しい部分に入り、二つ以上の変数を同時に考え始めます。ただし、これまでの章で学んだ信頼区間と可視化の道具もここで使われます。これらによって、最小二乗モデルを解析的にも視覚的にも解釈できるようになります。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The following sections, on design and analysis of experiments and latent variable models, will "
+"build on the least squares model we learn about here."
+msgstr "この後の、実験計画法とその分析の章と、潜在変数モデルの章は、ここで学ぶ最小二乗モデルを土台にしています。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Usage examples"
+msgstr "活用例"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The material in this section is used whenever you need to interpret and quantify the relationship "
+"between two or more variables."
+msgstr "この章の内容は、二つ以上の変数の間の関係を解釈し、数量で表す必要があるときに使います。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Colleague*: How is the yield from our lactic acid batch fermentation related to the purity of the"
+" sucrose substrate?"
+msgstr "**同僚**\\ ：乳酸のバッチ発酵の収率は、基質であるスクロースの純度とどのような関係がありますか。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: The yield can be predicted from sucrose purity with an error of plus/minus 8%"
+msgstr "**あなた**\\ ：収率は、スクロースの純度から、プラスマイナス 8% の誤差で予測できます。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*Colleague*: And how about the relationship between yield and glucose purity?"
+msgstr "**同僚**\\ ：では、収率とグルコースの純度の関係はどうですか。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: Over the range of our historical data, there is no discernible relationship."
+msgstr "**あなた**\\ ：過去のデータの範囲では、はっきりした関係は見られません。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 1*: The theoretical equation for the melt index is non-linearly related to the viscosity"
+msgstr "**技術者 1**\\ ：理論式では、メルトインデックスは粘度と非線形の関係にあります。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 2*: The linear model does not show any evidence of that, but the model's prediction "
+"ability does improve slightly when we use a non-linear transformation in the least squares model."
+msgstr "**技術者 2**\\ ：線形モデルには、それを示す証拠はまったく見られません。しかし、最小二乗モデルに非線形の変換を使うと、モデルの予測能力は確かに少し向上します。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*HR manager*: We use a least squares regression model to graduate personnel through our pay "
+"grades. The model is a function of education level and  number of years of experience. What do the"
+" model coefficients mean?"
+msgstr "**人事部長**\\ ：当社では、最小二乗回帰モデルを使って、従業員の給与等級の昇格を決めています。このモデルは、教育水準と経験年数の関数です。モデルの係数は何を意味しますか。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "What you will be able to do after this section"
+msgstr "この章を終えるとできるようになること"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Map of the least squares section"
+msgstr "最小二乗法の章の内容を示す図"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "References and readings"
+msgstr "参考文献と読み物"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section is only a simple review of the least squares model. More details may be found in "
+"these references."
+msgstr "この章は、最小二乗モデルの簡単な復習にすぎません。詳しくは、次の参考文献を参照してください。"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3rd "
+"edition, Sage, 2016."
+msgstr ""
+"**推奨**\\ ：John Fox, *Applied Regression Analysis and Generalized Linear Models*, 第 3 版, Sage, "
+"2016."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, 3rd edition, Wiley, "
+"1998."
+msgstr "**推奨**\\ ：N.R. Draper and H. Smith, *Applied Regression Analysis*, 第 3 版, Wiley, 1998."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd "
+"edition), Wiley, 2005."
+msgstr "Box, Hunter and Hunter, *Statistics for Experimenters*, 第 10 章の一部（第 2 版）, Wiley, 2005."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, "
+"Pearson, 2010."
+msgstr ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 第 3 版, Pearson, "
+"2010."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, "
+"2018."
+msgstr ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 第 7 版, Wiley, 2018."

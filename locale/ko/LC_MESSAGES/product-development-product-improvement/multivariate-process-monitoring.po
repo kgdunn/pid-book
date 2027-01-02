@@ -1,0 +1,1427 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate process monitoring case studies"
+msgstr "다변량 공정 모니터링 사례 연구"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Chapter 3 introduced the toolkit of univariate process monitoring -- the :ref:`Shewhart chart "
+"<monitoring_shewhart_chart>`, :ref:`CUSUM <monitoring_CUSUM_charts>` and :ref:`EWMA "
+"<monitoring_EWMA>` -- and applied them one variable at a time. That works when the process problem"
+" appears as a change in a single tag, but real industrial faults usually distort several variables"
+" at once, in directions that respect the correlation structure of the process. A chart that "
+"watches each tag on its own does not see the joint shift; it can either miss the fault entirely "
+"or, more often, raise the alarm only after the disturbance has grown large enough to be visible in"
+" one variable. The first part of this section sets out *what* a latent variable model lets us "
+"monitor and *how* the monitoring charts are built; the rest is a worked example on the same "
+"mineral flotation cell mentioned in :ref:`an earlier chapter <SECTION-process-monitoring>`, where "
+"we build a Shewhart chart on a single variable, then a multivariate-statistical-process-control "
+"(MSPC) chart on all five variables, and compare what each one detects. The :ref:`closing section "
+"<APPS_multivariate_monitoring_literature>` then places the example among published case studies on"
+" larger processes."
+msgstr ""
+"3장에서는 일변량 공정 모니터링의 도구인 :ref:`슈하트 관리도 <monitoring_shewhart_chart>`, :ref:`CUSUM "
+"<monitoring_CUSUM_charts>`, :ref:`EWMA <monitoring_EWMA>`\\ 를 소개하고 한 번에 변수 하나씩 적용했습니다. 이 방법은 공정의 "
+"문제가 태그 하나의 변화로 나타날 때에는 효과가 있습니다. 그러나 실제 산업 공정의 이상은 대개 여러 변수를 동시에, 공정의 상관 구조를 따르는 방향으로 변화시킵니다. 각 "
+"태그를 따로 지켜보는 관리도는 여러 변수가 함께 이동하는 것을 보지 못합니다. 이상을 완전히 놓칠 수도 있고, 더 흔하게는 외란이 한 변수에서 눈에 띌 만큼 커진 뒤에야 경보를"
+" 울립니다. 이 절의 첫 부분에서는 잠재변수 모형으로 **무엇을** 모니터링할 수 있는지, 그리고 관리도를 **어떻게** 만드는지 설명합니다. 나머지는 :ref:`앞의 장 "
+"<SECTION-process-monitoring>`\\ 에서 언급한 광물 부유선별 셀에 대한 풀이 예제입니다. 먼저 변수 하나에 대한 슈하트 관리도를 만들고, 다음으로 변수 "
+"다섯 개 전체에 대한 다변량 통계적 공정관리(MSPC, *multivariate statistical process control*) 관리도를 만든 뒤, 각각이 무엇을 "
+"탐지하는지 비교합니다. 끝으로 :ref:`마지막 부분 <APPS_multivariate_monitoring_literature>`\\ 에서는 이 예제를 더 큰 공정에 대해 "
+"발표된 사례 연구들과 함께 살펴봅니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring with latent variable methods"
+msgstr "잠재변수 방법을 사용한 모니터링"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Any variable can be monitored using control charts, as we saw in the earlier section on "
+":ref:`process monitoring <SECTION-process-monitoring>`. The main purpose of these charts is to "
+"rapidly distinguish between two types of operation: in-control and out-of-control. We also aim to "
+"have a minimum number of false alarms (type I error: we raise an alarm when one isn't necessary) "
+"and the lowest number of false negatives possible (type II error, when an alarm should be raised, "
+"but we don't pick up the problem with the chart). We used Shewhart charts, CUSUM and EWMA charts "
+"to achieve these goals."
+msgstr ""
+"앞의 :ref:`공정 모니터링 <SECTION-process-monitoring>` 장에서 보았듯이, 어떤 변수든 관리도로 모니터링할 수 있습니다. 관리도의 주된 목적은 "
+"관리상태와 관리이탈이라는 두 종류의 운전을 빠르게 구별하는 것입니다. 또한 거짓 경보(I형 오류: 필요하지 않은데 경보를 울리는 것)를 최소로 하고, 거짓 음성(II형 오류: "
+"경보를 울려야 하는데 관리도로 문제를 알아차리지 못하는 것)도 가능한 한 적게 하려고 합니다. 이러한 목표를 이루기 위해 슈하트 관리도, CUSUM 관리도, EWMA 관리도를 "
+"사용했습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Consider the case of two variables, called :math:`x_1` and :math:`x_2`, each with its own control "
+"chart in the figure. These could be time-oriented data, or just measurements from various "
+"sequential batches of material. The main point is that each variable's :math:`3\\sigma` Shewhart "
+"control limits flag only one of the 50 observations: sample 30, on the :math:`x_1` chart, which is"
+" discussed below. It may not be apparent, but these two variables are negatively correlated with "
+"each other: as :math:`x_1` increases, the :math:`x_2` value decreases."
+msgstr ""
+"두 변수 :math:`x_1`\\ 과 :math:`x_2`\\ 가 있고, 그림에 각 변수의 관리도가 따로 있는 경우를 생각해 봅시다. 이 데이터는 시간 순서로 얻은 것일 수도 "
+"있고, 차례로 들어온 여러 원료 배치를 측정한 값일 수도 있습니다. 핵심은 각 변수의 :math:`3\\sigma` 슈하트 관리한계가 50개의 관측값 가운데 단 하나, 즉 "
+":math:`x_1` 관리도에 있는 표본 30만을 이상으로 표시한다는 점입니다. 이 표본은 아래에서 설명합니다. 분명하게 보이지 않을 수도 있지만, 이 두 변수는 서로 음의 "
+"상관관계가 있습니다. :math:`x_1`\\ 이 커지면 :math:`x_2`\\ 의 값은 작아집니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joint scatter plot of two negatively correlated variables with their T-squared ellipse, beside "
+"each variable's own control chart, marking one sample that only the ellipse flags and one that "
+"only a control chart flags"
+msgstr ""
+"음의 상관관계가 있는 두 변수의 결합 산점도와 T 제곱 타원, 그리고 그 옆에 있는 각 변수의 관리도. 타원만 이상으로 표시하는 표본 하나와 관리도만 이상으로 표시하는 표본 "
+"하나가 표시되어 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rearranging the axes at 90 degrees to each other, and plotting the joint scatter plot of the two "
+"variables in the upper left corner reveals the negative correlation, if you didn't notice it "
+"initially. The ellipse is the 99.9% Hotelling's :math:`T^2` limit for the two variables jointly, a"
+" different level from the 99.73% of each pair of :math:`3\\sigma` limits. It is clear that sample "
+"11, marked and labelled in all three panels, is very different from the other samples. It is not "
+"an outlier from the perspective of :math:`x_1`, nor of :math:`x_2`, but jointly it is an outlier. "
+"This particular batch of materials would result in very different process operation and final "
+"product quality to the other samples. Yet a producer using separate control charts for :math:`x_1`"
+" and :math:`x_2` would not pick up this problem."
+msgstr ""
+"두 축을 서로 90도가 되도록 다시 배치하고, 왼쪽 위 모서리에 두 변수의 결합 산점도를 그리면, 처음에 알아차리지 못했더라도 음의 상관관계가 드러납니다. 타원은 두 변수를 "
+"함께 고려한 99.9% 호텔링의 :math:`T^2` 한계이며, 이는 각 쌍의 :math:`3\\sigma` 한계에 해당하는 99.73%와는 다른 수준입니다. 세 패널 모두에 "
+"번호를 붙여 표시한 표본 11은 다른 표본들과 매우 다르다는 것이 분명합니다. 이 표본은 :math:`x_1`\\ 만 보아도, :math:`x_2`\\ 만 보아도 이상치가 "
+"아니지만, 두 변수를 함께 보면 이상치입니다. 이 원료 배치를 사용하면 공정의 운전과 최종 제품의 품질이 다른 표본들과 매우 달라질 것입니다. 그러나 :math:`x_1`\\ "
+"과 :math:`x_2`\\ 의 관리도를 따로 사용하는 생산자는 이 문제를 알아차리지 못합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample 30, marked in the same three panels, shows the disagreement running the other way. Its "
+":math:`x_1` value falls outside that variable's own :math:`3\\sigma` limit, so the :math:`x_1` "
+"chart raises an alarm, while its :math:`x_2` value is unremarkable. Jointly, though, it sits "
+"inside the ellipse. A low :math:`x_1` together with a high :math:`x_2` is the direction in which "
+"these two variables move anyway, and the ellipse reaches furthest in that direction, so the pair "
+"of measurements is ordinary even though one of them on its own is not. Reacting to that alarm "
+"means stopping a process that is behaving normally: a type I error, and a cost paid in lost "
+"production rather than in lost quality."
+msgstr ""
+"같은 세 패널에 표시한 표본 30은 반대 방향의 불일치를 보여 줍니다. 이 표본의 :math:`x_1` 값은 그 변수 자체의 :math:`3\\sigma` 한계를 벗어나므로 "
+":math:`x_1` 관리도는 경보를 울리지만, :math:`x_2` 값에는 특이한 점이 없습니다. 그러나 두 변수를 함께 보면 이 표본은 타원 안에 있습니다. 작은 "
+":math:`x_1`\\ 과 큰 :math:`x_2`\\ 의 조합은 이 두 변수가 원래 움직이는 방향이고, 타원은 그 방향으로 가장 멀리 뻗어 있습니다. 따라서 한 측정값만 "
+"보면 평범하지 않더라도 두 측정값의 쌍은 평범합니다. 이 경보에 대응한다면 정상적으로 작동하는 공정을 멈추게 됩니다. 이것은 I형 오류이며, 그 대가는 품질의 손실이 아니라 "
+"생산의 손실로 치르게 됩니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"So the two views disagree in both directions. A sample can be inside every univariate limit and "
+"still be jointly unusual, as sample 11 is, and a sample can breach a univariate limit and still be"
+" jointly ordinary, as sample 30 is. The limits are different shapes: the univariate charts "
+"together mark out a rectangle, while the joint limit is an ellipse tilted along the correlation. "
+"Neither shape contains the other."
+msgstr ""
+"따라서 두 관점은 양쪽 방향으로 어긋납니다. 표본 11처럼 모든 일변량 한계 안에 있으면서도 함께 보면 특이한 표본이 있고, 표본 30처럼 일변량 한계를 넘으면서도 함께 보면 "
+"평범한 표본이 있습니다. 한계의 모양이 서로 다르기 때문입니다. 일변량 관리도들은 함께 직사각형을 이루지만, 결합 한계는 상관 방향을 따라 기울어진 타원입니다. 어느 쪽도 다른"
+" 쪽을 완전히 포함하지 않습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"While using univariate control charts is *necessary* to pick up problems, univariate charts are "
+"not *sufficient* to pick up all quality problems if the variables are correlated. The key point "
+"here is that **quality is a multivariate attribute**. All our measurements on a system must be "
+"jointly within the limits of common operation. Using only univariate control charts will raise the"
+" type II error: an alarm should be raised, but we don't pick up the problem with the charts."
+msgstr ""
+"문제를 알아차리려면 일변량 관리도가 **필요하지만**, 변수들이 상관되어 있으면 일변량 관리도만으로 모든 품질 문제를 알아차리기에는 **충분하지 않습니다**. 여기서 핵심은 "
+"**품질이 다변량 속성**\\ 이라는 점입니다. 시스템에서 얻은 모든 측정값은 함께 통상적인 운전의 한계 안에 있어야 합니다. 일변량 관리도만 사용하면 II형 오류가 "
+"늘어납니다. 즉 경보를 울려야 하는데도 관리도로 문제를 알아차리지 못합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Let's take a look at how process monitoring can be improved when dealing with *many attributes* "
+"(many variables). We note here that the same charts are used: Shewhart, CUSUM and EWMA charts, the"
+" only difference is that we replace the variables in the charts with variables from a *latent "
+"variable model*. We monitor instead the:"
+msgstr ""
+"이제 **속성이 많을 때**\\ (변수가 많을 때) 공정 모니터링을 어떻게 개선할 수 있는지 살펴봅시다. 여기서도 같은 관리도, 즉 슈하트, CUSUM, EWMA 관리도를 "
+"사용한다는 점에 유의하십시오. 유일한 차이는 관리도의 변수를 **잠재변수 모형**\\ 에서 얻은 변수로 바꾼다는 것입니다. 원래 변수 대신 다음을 모니터링합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "scores from the model, :math:`t_1, t_2, \\ldots, t_A`"
+msgstr "모형의 스코어 :math:`t_1, t_2, \\ldots, t_A`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+msgstr "호텔링의 :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "SPE value"
+msgstr "SPE 값"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The last two values are particularly appealing: they measure the on-the-plane and off-the-plane "
+"variation respectively, compressing :math:`K` measurements into 2 very compact summaries of the "
+"process."
+msgstr ""
+"마지막 두 값은 특히 유용합니다. 각각 평면 위의 변동과 평면에서 벗어난 변동을 측정하여, :math:`K`\\ 개의 측정값을 공정에 대한 매우 간결한 요약값 2개로 "
+"압축합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "There are a few other good reasons to use latent variables models:"
+msgstr "잠재변수 모형을 사용하는 데에는 다른 좋은 이유도 몇 가지 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The scores are uncorrelated with each other in the data used to build the model, and the residuals"
+" of those rows are orthogonal to the scores, so |T2| and SPE describe two separate kinds of "
+"deviation. Two charts in place of :math:`K` also keep the overall false alarm rate low, because "
+"that rate grows with the number of charts that are watched."
+msgstr ""
+"모형을 만드는 데 사용한 데이터에서는 스코어들이 서로 상관되어 있지 않으며, 그 행들의 잔차는 스코어와 직교합니다. 따라서 |T2|\\ 과 SPE는 서로 다른 두 종류의 이탈을"
+" 나타냅니다. 또한 지켜보는 관리도가 많아질수록 전체 거짓 경보율이 커지므로, 관리도를 :math:`K`\\ 개가 아니라 두 개만 사용하면 전체 거짓 경보율도 낮게 유지됩니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"There are far fewer scores than original variables on the process, yet the scores capture all the "
+"essential variation in the original data, leading to fewer monitoring charts on the operators' "
+"screens."
+msgstr ""
+"스코어의 수는 공정의 원래 변수의 수보다 훨씬 적지만, 스코어는 원래 데이터의 본질적인 변동을 모두 담고 있습니다. 그래서 작업자의 화면에 표시할 관리도의 수가 줄어듭니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We can calculate the scores, |T2| and SPE values even if there are missing data present; "
+"conversely, univariate charts have gaps when sensors go off-line."
+msgstr "결측 데이터가 있어도 스코어, |T2|, SPE 값을 계산할 수 있습니다. 반면 일변량 관리도에는 센서가 작동하지 않을 때 빈 구간이 생깁니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rather than waiting for laboratory final quality checks, we can use the automated measurements "
+"from our process. There are many more of these measurements, so they will be correlated -- we have"
+" to use latent variable tools. The process data are usually measured with better precision (less "
+"noise) than the lab values, and they are measured at a much higher frequency (often once per "
+"second). Furthermore, if a problem is detected in the lab values, then we would have to come back "
+"to these process data anyway to uncover the reason for the problem."
+msgstr ""
+"실험실에서 하는 최종 품질 검사를 기다리는 대신, 공정에서 자동으로 얻는 측정값을 사용할 수 있습니다. 이런 측정값은 훨씬 더 많으므로 서로 상관되어 있으며, 따라서 잠재변수 "
+"도구를 사용해야 합니다. 공정 데이터는 대개 실험실 값보다 더 정밀하게(잡음이 더 적게) 측정되고, 측정 빈도도 훨씬 높습니다(흔히 매초 한 번). 게다가 실험실 값에서 문제가"
+" 발견되더라도, 그 원인을 알아내려면 어차피 이 공정 데이터로 돌아와야 합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"But by far, one of the most valuable attributes of the process data is the fact that they are "
+"measured in real-time. The residence time in complex processes can be in the order of hours to "
+"days, going from start to end. Having to wait till much later in time to detect problems, based on"
+" lab measurements can lead to monetary losses as off-spec product must be discarded or reworked. "
+"Conversely, having the large quantity of data available in real-time means we can detect faults as"
+" they occur (making it much easier to decode what went wrong). But we need to use a tool that "
+"handles these highly correlated measurements."
+msgstr ""
+"그러나 공정 데이터의 가장 가치 있는 특성 가운데 하나는 단연 실시간으로 측정된다는 점입니다. 복잡한 공정에서는 처음부터 끝까지 걸리는 체류 시간이 몇 시간에서 며칠에 이를 수"
+" 있습니다. 실험실 측정값에 의존하여 한참 뒤에야 문제를 탐지하면, 규격을 벗어난 제품을 폐기하거나 재작업해야 하므로 금전적 손실이 생길 수 있습니다. 반대로 많은 양의 "
+"데이터를 실시간으로 얻을 수 있으면 이상이 발생하는 즉시 탐지할 수 있고, 무엇이 잘못되었는지 알아내기도 훨씬 쉽습니다. 다만 이처럼 상관이 강한 측정값을 다룰 수 있는 도구를"
+" 사용해야 합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A paper that outlines the reasons for multivariate monitoring is by John MacGregor, \"`Using on-"
+"line process data to improve quality: Challenges for statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"다변량 모니터링이 필요한 이유를 설명한 논문으로 John MacGregor의 \"`Using on-line process data to improve quality: "
+"Challenges for statisticians <https://literature.learnche.org/item/75/using-on-line-process-data-"
+"to-improve-quality-challenges-for-statisticians>`__\", *International Statistical Review*, **65**,"
+" p 309-323, 1997이 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We will look at the steps for phase I (building the monitoring charts) and phase II (using the "
+"monitoring charts)."
+msgstr "이제 I단계(관리도 만들기)와 II단계(관리도 사용하기)의 절차를 살펴보겠습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase I: building the control chart"
+msgstr "I단계: 관리도 만들기"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The procedure for building a multivariate monitoring chart, i.e. the phase I steps:"
+msgstr "다변량 관리도를 만드는 절차, 즉 I단계의 절차는 다음과 같습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Collect the relevant process data for the system being monitored. The preference is to collect the"
+" measurements of all attributes that characterize the system being monitored. Some of these are "
+"direct measurements, others might have to be calculated first."
+msgstr ""
+"모니터링할 시스템에 대해 관련된 공정 데이터를 모읍니다. 시스템의 특징을 나타내는 모든 속성의 측정값을 모으는 것이 바람직합니다. 일부는 직접 측정한 값이고, 일부는 먼저 "
+"계산해야 할 수도 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Assemble these measurements into a matrix |X|."
+msgstr "이 측정값들을 행렬 |X|\\ 로 정리합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"As we did with univariate control charts, remove observations (rows) from |X| that are from out-of"
+" control operation, then build a latent variable model (either PCA or PLS). The objective is to "
+"build a model using only data that is from in-control operation."
+msgstr ""
+"일변량 관리도에서 했던 것처럼, 관리이탈 상태의 운전에서 얻은 관측값(행)을 |X|\\ 에서 제거한 다음 잠재변수 모형(PCA 또는 PLS)을 만듭니다. 목적은 관리상태의 "
+"운전에서 얻은 데이터만으로 모형을 만드는 것입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"In all real cases the practitioner seldom knows which observations are from in-control operation, "
+"so this is an iterative step."
+msgstr "실제 사례에서는 어느 관측값이 관리상태의 운전에서 나온 것인지 아는 경우가 드물므로, 이 단계는 반복해서 수행합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Prune out observations which have high |T2| and SPE (after verifying they are outliers)."
+msgstr "|T2|\\ 과 SPE가 큰 관측값을 (이상치인지 확인한 다음) 제외합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Prune out variables in |X| that have low :math:`R^2`. The model does not describe such a variable,"
+" so once it is removed it needs its own univariate chart if it is still to be monitored."
+msgstr ""
+"|X|\\ 에서 :math:`R^2`\\ 이 작은 변수를 제외합니다. 모형이 이런 변수를 설명하지 못하므로, 제외한 뒤에도 그 변수를 모니터링하려면 별도의 일변량 관리도가 "
+"필요합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The observations that are pruned out are excellent testing data that can be set aside and used "
+"later to verify the detection limits for the scores, |T2| and SPE."
+msgstr "제외한 관측값은 아주 좋은 시험 데이터입니다. 따로 보관해 두었다가 나중에 스코어, |T2|, SPE의 탐지 한계를 검증하는 데 사용할 수 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The control limits depend on the type of variable:"
+msgstr "관리한계는 변수의 종류에 따라 다릅니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Each score has variance of :math:`s_a^2`, so this can be used to derive the Shewhart or EWMA "
+"control limits. If each row of |X| is one observation (or one subgroup mean) and each new row is "
+"plotted as it arrives, the Shewhart limits for score :math:`a` are :math:`\\pm 3 s_a`."
+msgstr ""
+"각 스코어의 분산은 :math:`s_a^2`\\ 이므로, 이를 사용하여 슈하트 관리한계나 EWMA 관리한계를 유도할 수 있습니다. |X|\\ 의 각 행이 관측값 하나(또는 "
+"부분군 평균 하나)이고 새로운 행이 들어올 때마다 그림에 표시한다면, 스코어 :math:`a`\\ 의 슈하트 한계는 :math:`\\pm 3 s_a`\\ 입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's |T2| and SPE have limits provided by the software (we do not derive here how these "
+"limits are calculated, though it is not difficult)."
+msgstr "호텔링의 |T2|\\ 과 SPE의 한계는 소프트웨어가 제공합니다(계산 방법이 어렵지는 않지만 여기서는 유도하지 않습니다)."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"However, do not feel that these control limits are fixed. Adjust them up or down, using your "
+"testing data to find the desirable levels of type I and type II error."
+msgstr ""
+"그러나 이 관리한계가 고정된 것이라고 생각하지는 마십시오. 시험 데이터를 사용하여 한계를 올리거나 내리면서, I형 오류와 II형 오류가 원하는 수준이 되는 값을 찾으십시오."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Keep in reserve some \"known good\" data to test what the type I error level is; also keep some "
+"\"known out-of-control\" data to assess the type II error level."
+msgstr "\"양호하다고 알려진\" 데이터를 일부 남겨 두어 I형 오류의 수준을 시험하고, \"관리이탈로 알려진\" 데이터도 일부 남겨 두어 II형 오류의 수준을 평가하십시오."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase II: using the control chart"
+msgstr "II단계: 관리도 사용하기"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase II steps, when we now wish to apply this quality chart on-line, are similar to the phase"
+" II steps for :ref:`univariate control charts <monitoring_general_approach>`. Calculate the "
+"scores, SPE and Hotelling's :math:`T^2` for the new observation, :math:`\\mathbf{x}'_\\text{new}`,"
+" as described in the :ref:`section on using an existing PCA model <LVM-using-a-PCA-model>`. Then "
+"plot these new quantities, rather than the original variables. The only other difference is how to"
+" deal with an alarm."
+msgstr ""
+"이제 이 품질 관리도를 온라인으로 적용하는 II단계의 절차는 :ref:`일변량 관리도 <monitoring_general_approach>`\\ 의 II단계와 비슷합니다. "
+":ref:`기존 PCA 모형의 사용에 대한 절 <LVM-using-a-PCA-model>`\\ 에서 설명한 대로 새로운 관측값 "
+":math:`\\mathbf{x}'_\\text{new}`\\ 의 스코어, SPE, 호텔링의 :math:`T^2`\\ 을 계산합니다. 그런 다음 원래 변수 대신 이 새로운 "
+"양들을 그립니다. 그 밖의 차이는 경보에 대응하는 방법뿐입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The usual phase II approach when an alarm is raised is to investigate the variable that raised the"
+" alarm, and use your engineering knowledge of the process to understand why it was raised. When "
+"using scores, SPE and |T2|, we actually have a bit more information, but the approach is generally"
+" the same: use your engineering knowledge, in conjunction with the relevant contribution plot."
+msgstr ""
+"II단계에서 경보가 울리면 보통 경보를 일으킨 변수를 조사하고, 공정에 대한 공학 지식을 사용하여 경보가 울린 이유를 파악합니다. 스코어, SPE, |T2|\\ 을 사용하면 "
+"실제로 정보가 조금 더 많지만, 접근 방법은 대체로 같습니다. 즉 관련된 기여도 그림과 함께 공학 지식을 사용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A score variable, e.g. :math:`t_a` raised the alarm. We :ref:`derived earlier "
+"<LVM_interpreting_scores>` that the contribution to each score was :math:`t_{\\text{new},a} = "
+"x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + \\ldots + x_{\\text{new},k} "
+"\\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}`. It indicates which of the original "
+":math:`K` variables contributed most to the very high or very low score value."
+msgstr ""
+"스코어 변수, 예를 들어 :math:`t_a`\\ 가 경보를 일으킨 경우입니다. 각 스코어에 대한 기여도가 :math:`t_{\\text{new},a} = "
+"x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + \\ldots + x_{\\text{new},k} "
+"\\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}`\\ 의 각 항이라는 것을 :ref:`앞에서 유도했습니다 "
+"<LVM_interpreting_scores>`. 기여도는 원래 변수 :math:`K`\\ 개 가운데 어느 것이 매우 크거나 매우 작은 스코어 값에 가장 많이 기여했는지 "
+"나타냅니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"SPE alarm. The contribution to SPE for a new observation was derived in an :ref:`earlier section "
+"<LVM-interpreting-SPE-residuals>` as well; it is conveniently shown using a barplot of the "
+":math:`K` elements in the vector below. These are the variables most associated with the broken "
+"correlation structure."
+msgstr ""
+"SPE가 경보를 일으킨 경우입니다. 새로운 관측값의 SPE에 대한 기여도도 :ref:`앞 절 <LVM-interpreting-SPE-residuals>`\\ 에서 유도했습니다."
+" 아래 벡터의 원소 :math:`K`\\ 개를 막대그래프로 나타내면 편리합니다. 이들은 깨진 상관 구조와 가장 관련이 깊은 변수들입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"|T2| alarm: an alarm in |T2| implies one or more scores are large. In many cases it is sufficient "
+"to go investigate the score(s) that caused the value of :math:`T^2_\\text{new}` to be large. "
+"Though as long as the SPE value is below its alarm level, many practitioners will argue that a "
+"high |T2| value really isn't an alarm at all; it indicates that the observation is multivariately "
+"in-control (on the plane), but beyond the boundaries of what has been observed when the model was "
+"built. Our advice is to consider this point tentative: investigate it further (it might well be an"
+" interesting operating point that still produces good product)."
+msgstr ""
+"|T2| 경보: |T2|\\ 의 경보는 하나 이상의 스코어가 크다는 뜻입니다. 대부분의 경우 :math:`T^2_\\text{new}`\\ 의 값을 크게 만든 스코어를 조사하는"
+" 것으로 충분합니다. 다만 SPE 값이 경보 수준보다 낮기만 하면, 큰 |T2| 값은 사실 경보가 아니라고 주장하는 실무자도 많습니다. 이런 값은 관측값이 다변량의 의미에서 "
+"(평면 위에서) 관리상태에 있지만, 모형을 만들 때 관측했던 범위의 경계를 넘었음을 나타낸다는 것입니다. 이러한 점은 판단을 보류하고 더 조사해 보기를 권합니다. 여전히 좋은 "
+"제품을 생산하는 흥미로운 운전 조건일 수도 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The flotation cell"
+msgstr "부유선별 셀"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Flotation <https://openmv.net/info/flotation-cell>`_ is the workhorse separation step in mineral "
+"processing. Finely ground ore is mixed with water and a collector reagent into a slurry, fed into "
+"an agitated tank, and aerated from below. Hydrophobic particles (the valuable mineral) attach to "
+"the rising bubbles and concentrate in the froth at the surface; hydrophilic particles (the gangue)"
+" stay in the pulp and leave through the tailings stream. The product is the froth that overflows. "
+"The data come from a zinc-lead flotation cell, where five process tags are recorded about every 30"
+" seconds. The data set gives their names but not their units:"
+msgstr ""
+"`부유선별 <https://openmv.net/info/flotation-cell>`__\\ 은 광물 처리에서 가장 널리 사용하는 분리 단계입니다. 곱게 분쇄한 광석을 물, "
+"포수제(*collector*)와 섞어 슬러리로 만들고, 교반 탱크에 공급하면서 아래쪽에서 공기를 불어 넣습니다. 소수성 입자(유용 광물)는 올라오는 기포에 달라붙어 표면의 "
+"포말층에 모이고, 친수성 입자(맥석)는 펄프에 남아 광미 흐름으로 빠져나갑니다. 제품은 넘쳐흐르는 포말입니다. 이 데이터는 아연-납 부유선별 셀에서 얻은 것으로, 다섯 개의 "
+"공정 태그를 약 30초마다 기록했습니다. 데이터 집합에는 태그의 이름이 있지만 단위는 없습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Feed rate``: the slurry feed into the cell,"
+msgstr "``Feed rate``: 셀로 들어가는 슬러리의 공급 속도"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Upstream pH``: the pH at a point before the cell,"
+msgstr "``Upstream pH``: 셀 앞쪽 지점에서의 pH"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``CuSO4 added``: the copper sulphate dose, an activator used to make the zinc mineral more "
+"responsive to the collector,"
+msgstr "``CuSO4 added``: 황산구리 투입량. 황산구리는 아연 광물이 포수제에 더 잘 반응하게 하는 활성제입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Pulp level``: the level of the pulp, where the froth begins,"
+msgstr "``Pulp level``: 펄프의 수위. 여기서부터 포말층이 시작됩니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Air flow rate``: the aeration of the cell."
+msgstr "``Air flow rate``: 셀에 공급하는 공기 유량"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours (the evening of 15"
+" December 2004 and most of 16 December), with one gap of 28 minutes that falls inside one phase-1 "
+"subgroup (the charts below flag the same phase-2 points without that subgroup). The first 479 "
+"observations (all of 15 December 2004 and the first sample of 16 December) were visibly unsettled "
+"and make a poor in-control reference, so we discard them entirely. Phase 1 is the next 1000 "
+"observations (125 4-minute subgroups of 8 samples, plenty for fitting a 2-component PCA model on "
+"five variables) and phase 2 is everything after that (1443 observations). Both the univariate "
+"chart limits and the multivariate model are built on phase 1, and both charts are then evaluated "
+"on phase 2."
+msgstr ""
+"데이터 집합은 2922개의 행으로 이루어져 있으며, 대략 25시간 동안(2004년 12월 15일 저녁과 12월 16일의 대부분) 약 30초마다 표본을 얻은 것입니다. 중간에 "
+"28분의 빈 구간이 하나 있으며, 이 구간은 1단계의 부분군 하나 안에 들어 있습니다(그 부분군을 빼도 아래 관리도들은 2단계의 같은 점들을 이상으로 표시합니다). 처음 "
+"479개의 관측값(2004년 12월 15일의 전부와 12월 16일의 첫 번째 표본)은 눈에 띄게 불안정하여 관리상태의 기준으로 적합하지 않으므로 모두 제외합니다. 1단계는 "
+"그다음 1000개의 관측값입니다(표본 8개로 이루어진 4분짜리 부분군 125개로, 변수 다섯 개에 대해 성분이 2개인 PCA 모형을 적합하기에 충분합니다). 2단계는 그 이후의"
+" 전부입니다(1443개의 관측값). 일변량 관리도의 한계와 다변량 모형은 모두 1단계에서 만들고, 두 관리도를 모두 2단계에서 평가합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading the data and setting up the phase split:"
+msgstr "데이터를 불러오고 두 단계로 나눕니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "This gives 1000 raw phase-1 observations and 1443 raw phase-2 observations."
+msgstr "그 결과 1단계의 원자료 관측값은 1000개, 2단계의 원자료 관측값은 1443개입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Univariate Shewhart chart on the pulp level"
+msgstr "펄프 수위에 대한 일변량 슈하트 관리도"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For the univariate side of the comparison we pick the ``Pulp level`` tag. An operator adjusts this"
+" level to control the residence time and the recovery. Before fixing a subgroup size we look at "
+"how autocorrelated the raw 30-second observations are; Shewhart limits assume the underlying noise"
+" is independent between samples, and an inflated false-alarm rate from ignoring autocorrelation "
+"would not be informative. Here is the autocorrelation function of ``Pulp level`` on phase 1, with "
+"the :math:`\\pm 1.96/\\sqrt{N}` band drawn in for the standard 95% noise envelope:"
+msgstr ""
+"비교할 일변량 쪽에는 ``Pulp level`` 태그를 선택합니다. 작업자는 체류 시간과 회수율을 제어하기 위해 이 수위를 조정합니다. 부분군 크기를 정하기 전에, 30초 "
+"간격의 원래 관측값에 자기상관이 얼마나 있는지 살펴봅니다. 슈하트 한계는 바탕에 있는 잡음이 표본 사이에서 독립이라고 가정하며, 자기상관을 무시해서 높아진 거짓 경보율은 유용한"
+" 정보를 주지 못하기 때문입니다. 다음은 1단계에서 구한 ``Pulp level``\\ 의 자기상관함수이며, 통상적인 95% 잡음 범위를 나타내는 :math:`\\pm "
+"1.96/\\sqrt{N}` 띠를 함께 그렸습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Autocorrelation of Pulp level on phase 1, with the 95% noise band."
+msgstr "1단계의 Pulp level(펄프 수위)의 자기상관과 95% 잡음 띠."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample autocorrelation function of ``Pulp level`` on the 1000 raw phase-1 observations. The lag-"
+"to-lag autocorrelation first falls within the :math:`\\pm 1.96/\\sqrt{N}` noise band around lag 9,"
+" then there is a slow negative-then-positive oscillation that reflects real periodic structure in "
+"the flotation cell, not noise."
+msgstr ""
+"1단계의 원자료 관측값 1000개에서 구한 ``Pulp level``\\ 의 표본 자기상관함수. 자기상관은 시차 9 부근에서 처음으로 :math:`\\pm "
+"1.96/\\sqrt{N}` 잡음 띠 안으로 들어가고, 그다음에는 음에서 양으로 바뀌는 느린 진동이 나타납니다. 이 진동은 잡음이 아니라 부유선별 셀에 실제로 있는 주기적 "
+"구조를 반영합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The short-range autocorrelation is large (:math:`\\rho_1` is 0.89, and :math:`\\rho_k` does not "
+"drop within the noise band until :math:`k \\approx 9`) so monitoring the raw 30-second samples "
+"with Shewhart limits would over-flag. Averaging each block of :math:`n = 8` consecutive samples "
+"into a 4-minute subgroup mean takes us through the most autocorrelated lags; the residual "
+"oscillation at longer lags is process behaviour that we want the chart to *see*, not noise we want"
+" to smooth out. We therefore use :math:`n_\\text{sub} = 8` throughout the case study, for both the"
+" univariate chart below and the multivariate model in the next section."
+msgstr ""
+"짧은 시차에서의 자기상관이 크므로(:math:`\\rho_1`\\ 은 0.89이고, :math:`\\rho_k`\\ 는 :math:`k \\approx 9`\\ 가 되어야 잡음"
+" 띠 안으로 들어갑니다), 30초 간격의 원래 표본을 슈하트 한계로 모니터링하면 너무 자주 이상으로 표시하게 됩니다. 연속한 표본 :math:`n = 8`\\ 개씩을 평균하여 "
+"4분짜리 부분군 평균을 만들면 자기상관이 가장 큰 시차 구간을 넘어서게 됩니다. 더 긴 시차에 남아 있는 진동은 평활화하여 없애려는 잡음이 아니라, 관리도가 **보아야 하는**"
+" 공정의 거동입니다. 그래서 이 사례 연구에서는 아래의 일변량 관리도와 다음 부분의 다변량 모형 모두에 :math:`n_\\text{sub} = 8`\\ 을 사용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With the subgroup size fixed, we follow the same recipe as in :ref:`the Shewhart chapter "
+"<monitoring_shewhart_chart>`: compute the phase-1 subgroup means and standard deviations, turn "
+"them into target / lower / upper limits, and apply those limits to the phase-2 subgroups:"
+msgstr ""
+"부분군 크기를 정했으므로 :ref:`슈하트 관리도를 다룬 부분 <monitoring_shewhart_chart>`\\ 과 같은 방법을 따릅니다. 1단계의 부분군 평균과 "
+"표준편차를 계산하고, 이를 목표값과 관리하한, 관리상한으로 바꾼 다음, 그 한계를 2단계의 부분군에 적용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 99.7% Shewhart limits on Pulp level come out at :math:`30.12 \\pm 2.72` (LCL = 27.40, UCL = "
+"32.83), and the **first phase-2 alarm appears at subgroup 2**. Subgroups are numbered from 0, so "
+"this is the third subgroup, which is complete about 12 minutes into the monitoring period. The "
+"limits are tight, though: 54 of the 125 phase-1 subgroup means, the data the limits were estimated"
+" from, fall outside them. That is the autocorrelation at work. The half-width assumes that the "
+"subgroup means have a standard deviation of :math:`\\hat{\\sigma}/\\sqrt{8} = 0.91`, where "
+":math:`\\hat{\\sigma} = 2.56` comes from the *within*-subgroup spread. Consecutive 30-second "
+"samples inside a subgroup stay close to each other, so that spread understates how much the "
+"subgroup means move from one subgroup to the next: their standard deviation is 3.55, about four "
+"times larger. A chart with these limits alarms on 43% of its own reference period, so its phase-2 "
+"alarm at subgroup 2 carries little weight on its own."
+msgstr ""
+"펄프 수위의 99.7% 슈하트 한계는 :math:`30.12 \\pm 2.72`\\ (LCL = 27.40, UCL = 32.83)이며, **2단계의 첫 번째 경보는 부분군 "
+"2에서 나타납니다**. 부분군의 번호는 0부터 시작하므로 이것은 세 번째 부분군이며, 모니터링을 시작한 지 약 12분 뒤에 완성됩니다. 그러나 이 한계는 좁습니다. 한계를 "
+"추정하는 데 사용한 데이터인 1단계의 부분군 평균 125개 가운데 54개가 한계를 벗어납니다. 이것은 자기상관의 영향입니다. 한계의 반너비는 부분군 평균의 표준편차가 "
+":math:`\\hat{\\sigma}/\\sqrt{8} = 0.91`\\ 이라고 가정하며, 여기서 :math:`\\hat{\\sigma} = 2.56`\\ 은 부분군 "
+"**내** 퍼짐에서 구한 값입니다. 한 부분군 안에서 30초 간격으로 이어지는 표본들은 서로 가까운 값을 가지므로, 이 퍼짐은 부분군 평균이 한 부분군에서 다음 부분군으로 "
+"얼마나 움직이는지를 과소평가합니다. 부분군 평균의 표준편차는 3.55로 약 네 배 더 큽니다. 이런 한계를 사용하는 관리도는 자신의 기준 기간에서도 43%의 부분군에 대해 "
+"경보를 울리므로, 2단계의 부분군 2에서 울린 경보는 그 자체로는 큰 의미가 없습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"One remedy is to estimate the spread from the subgroup means rather than from within the "
+"subgroups. The limits then widen to :math:`30.12 \\pm 10.66` (LCL = 19.45, UCL = 40.78): one "
+"phase-1 subgroup falls outside them, and no phase-2 subgroup does. Which construction to prefer "
+"depends on the purpose of the chart. Limits from the within-subgroup spread react quickly and "
+"alarm often; limits from the between-subgroup spread are quiet in phase 1 and do not flag the "
+"phase-2 upset on this tag at all. The figure below keeps the within-subgroup limits, the textbook "
+"construction, and shows the phase-1 subgroups (in black) and the phase-2 subgroups (in blue) with "
+"those limits carried across; the comparison with the multivariate chart returns to the difference."
+msgstr ""
+"한 가지 해결책은 퍼짐을 부분군 안에서가 아니라 부분군 평균들에서 추정하는 것입니다. 그러면 한계가 :math:`30.12 \\pm 10.66`\\ (LCL = 19.45, "
+"UCL = 40.78)으로 넓어집니다. 1단계의 부분군 하나가 한계를 벗어나고, 2단계의 부분군은 하나도 벗어나지 않습니다. 어느 방법이 더 나은지는 관리도의 목적에 따라 "
+"다릅니다. 부분군 내 퍼짐으로 구한 한계는 빠르게 반응하고 경보를 자주 울립니다. 부분군 간 퍼짐으로 구한 한계는 1단계에서는 경보를 거의 울리지 않지만, 2단계에서는 이 "
+"태그의 이상 운전을 전혀 표시하지 않습니다. 아래 그림은 교과서의 방법인 부분군 내 퍼짐으로 구한 한계를 유지하며, 1단계의 부분군(검은색)과 2단계의 부분군(파란색)을 그 "
+"한계와 함께 보여 줍니다. 이 차이는 다변량 관리도와 비교할 때 다시 다룹니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Shewhart chart of Pulp level subgroup means across phase 1 and phase 2 with 3-sigma limits."
+msgstr "1단계와 2단계에 걸친 Pulp level(펄프 수위) 부분군 평균의 슈하트 관리도와 3-시그마 한계."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Shewhart chart on ``Pulp level`` (subgroup size 8, 4-minute aggregation): phase-1 subgroups in "
+"black, phase-2 subgroups in blue, 3-sigma limits (``LCL = 27.40`` and ``UCL = 32.83``) carried "
+"across from phase 1. The first phase-2 alarm sits at subgroup 2; 54 of the 125 phase-1 subgroups "
+"are also outside the limits, because the within-subgroup spread that set them understates the "
+"movement between subgroups."
+msgstr ""
+"``Pulp level``\\ 의 슈하트 관리도(부분군 크기 8, 4분 단위로 집계). 1단계의 부분군은 검은색, 2단계의 부분군은 파란색이며, 3-시그마 한계(``LCL = "
+"27.40``\\ 과 ``UCL = 32.83``)는 1단계에서 구한 것을 그대로 사용합니다. 2단계의 첫 번째 경보는 부분군 2에 있습니다. 1단계의 부분군 125개 가운데 "
+"54개도 한계를 벗어나 있는데, 한계를 정한 부분군 내 퍼짐이 부분군 사이의 움직임을 과소평가하기 때문입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With limits set the textbook way the ``Pulp level`` chart alarms at phase-2 subgroup 2, but it "
+"alarms on 43% of the reference subgroups and on only 20% of the phase-2 subgroups (36 of 180), so "
+"that alarm is not evidence that the chart detected the change. The question for the multivariate "
+"model is therefore not \"can we detect faster than this?\" but \"what does watching all five tags "
+"jointly tell us that watching one of them cannot?\"."
+msgstr ""
+"한계를 교과서의 방법으로 정하면 ``Pulp level`` 관리도는 2단계의 부분군 2에서 경보를 울립니다. 그러나 이 관리도는 기준 기간에서는 부분군의 43%에서 경보를 "
+"울리고 2단계에서는 부분군의 20%(180개 가운데 36개)에서만 울리므로, 이 경보는 관리도가 변화를 탐지했다는 증거가 아닙니다. 따라서 다변량 모형에 대한 질문은 \"이보다"
+" 더 빨리 탐지할 수 있는가?\"가 아니라 \"태그 다섯 개를 모두 함께 지켜보면, 하나만 지켜볼 때는 알 수 없는 무엇을 알 수 있는가?\"입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate model on phase 1"
+msgstr "1단계의 다변량 모형"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For a like-for-like comparison with the Shewhart chart above, the multivariate analysis uses the "
+"same :math:`n_\\text{sub} = 8` aggregation: each block of eight consecutive 30-second observations"
+" becomes one 4-minute subgroup mean, and we fit and monitor on those. Otherwise the multivariate "
+"machinery would be picking up within-subgroup noise that the Shewhart chart has averaged away, and"
+" the comparison later in the section would be unfair."
+msgstr ""
+"위의 슈하트 관리도와 같은 조건에서 비교하기 위해, 다변량 분석에서도 같은 :math:`n_\\text{sub} = 8`\\ 로 집계합니다. 30초 간격의 연속한 관측값 여덟 "
+"개씩을 4분짜리 부분군 평균 하나로 만들고, 이 평균들로 모형을 적합하고 모니터링합니다. 그렇게 하지 않으면 다변량 방법은 슈하트 관리도에서는 평균하여 없앤 부분군 내 잡음까지"
+" 포착하게 되어, 이 절의 뒷부분에서 하는 비교가 공정하지 않게 됩니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"This gives 125 phase-1 subgroups and 180 phase-2 subgroups. We centre and scale the 5 tags using "
+"their phase-1 subgroup means and standard deviations, then fit a PCA model with :math:`A = 2` "
+"components on phase 1 only. The cumulative :math:`R^2_X` tells us how much joint variability each "
+"latent variable picks up:"
+msgstr ""
+"그 결과 1단계의 부분군은 125개, 2단계의 부분군은 180개입니다. 1단계의 부분군 평균과 표준편차를 사용하여 태그 5개를 중심화하고 척도화한 다음, 1단계에만 성분이 "
+":math:`A = 2`\\ 개인 PCA 모형을 적합합니다. 누적 :math:`R^2_X`\\ 은 각 잠재변수가 변수들이 함께 나타내는 변동을 얼마나 설명하는지 알려 줍니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A 2-component model captures :math:`R^2_X \\approx [0.36, 0.66]` (36% and an extra 30%, for a "
+"cumulative 66%), and a third component adds another 15%. Two components are enough to demonstrate "
+"the monitoring idea, so we proceed with the 2-component model."
+msgstr ""
+"성분이 2개인 모형은 :math:`R^2_X \\approx [0.36, 0.66]`\\ 을 설명하며(36%에 추가로 30%, 누적 66%), 세 번째 성분은 15%를 "
+"더합니다. 모니터링의 개념을 보여 주는 데에는 성분 두 개로 충분하므로, 성분이 2개인 모형으로 계속 진행합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Air flow rate`` barely moves in phase 1, so scaling it to unit variance gives that small "
+"movement the same weight as the movement of the other four tags, and a later change in air flow "
+"would show as a large scaled deviation:"
+msgstr ""
+"``Air flow rate``\\ 는 1단계에서 거의 움직이지 않습니다. 따라서 이를 단위 분산으로 척도화하면 그 작은 움직임에 나머지 네 태그의 움직임과 같은 가중치가 "
+"주어지며, 나중에 공기 유량이 변하면 큰 척도화 편차로 나타날 것입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The score plot of phase 1 with the 95% Hotelling's :math:`T^2` ellipse shows where the in-control "
+"operating region lies in score space. The ellipse is drawn for the subgroups the model was fitted "
+"to, ``judged_rows=\"fitted\"`` (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-"
+"rows>`):"
+msgstr ""
+"1단계의 스코어 그림에 95% 호텔링의 :math:`T^2` 타원을 함께 그리면, 관리상태의 운전 영역이 스코어 공간의 어디에 있는지 알 수 있습니다. 타원은 모형을 적합한 "
+"부분군들에 대한 것으로, ``judged_rows=\"fitted\"``\\ 를 사용했습니다(:ref:`한계가 어떤 관측값을 판정하는가 <LVM-"
+"Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase-1 score plot of the flotation cell with the 95% T^2 ellipse."
+msgstr "부유선별 셀의 1단계 스코어 그림과 95% T^2 타원."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-1 score plot (125 subgroup means from the training stretch) with the 95% :math:`T^2` ellipse"
+" drawn in. Nearly all the subgroups sit inside the ellipse, with no separate cluster."
+msgstr ""
+"95% :math:`T^2` 타원을 함께 그린 1단계의 스코어 그림(훈련 구간의 부분군 평균 125개). 거의 모든 부분군이 타원 안에 있으며, 따로 떨어진 군집은 없습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase-1 scores show no separate clusters and no points far outside the ellipse; their centre "
+"is at the origin by construction, because the model is fitted to centred data. The loadings tell "
+"us which raw tags align with each latent direction:"
+msgstr ""
+"1단계의 스코어에는 따로 떨어진 군집도, 타원에서 멀리 벗어난 점도 없습니다. 스코어의 중심이 원점에 있는 것은 모형을 중심화한 데이터에 적합하기 때문에 당연한 결과입니다. "
+"로딩은 원래 태그들이 각 잠재 방향과 어떻게 대응하는지 알려 줍니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading bar plots for the first two principal components of the flotation model."
+msgstr "부유선별 모형의 첫 두 주성분의 로딩을 나타낸 막대그래프."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"First and second loading vectors as bar plots. All five loadings on :math:`p_1` are positive and "
+"of similar size (0.34 to 0.52): it is the direction along which every tag rises and falls "
+"together. :math:`p_2` contrasts ``Feed rate`` and ``CuSO4 added`` (positive, 0.46 and 0.51) with "
+"``Pulp level``, ``Upstream pH`` and ``Air flow rate`` (negative, -0.49 to -0.36)."
+msgstr ""
+"첫 번째와 두 번째 로딩 벡터의 막대그래프. :math:`p_1`\\ 의 로딩 다섯 개는 모두 양수이고 크기가 비슷합니다(0.34에서 0.52). 이것은 모든 태그가 함께 "
+"커지고 함께 작아지는 방향입니다. :math:`p_2`\\ 는 ``Feed rate``\\ 와 ``CuSO4 added``\\ (양수, 0.46과 0.51)를 ``Pulp "
+"level``, ``Upstream pH``, ``Air flow rate``\\ (음수, -0.49에서 -0.36)와 대비시킵니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring phase 2 with :math:`T^2` and SPE"
+msgstr ":math:`T^2`\\ 과 SPE를 사용한 2단계 모니터링"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To monitor phase 2, we project each new subgroup mean onto the model and read out two diagnostics:"
+msgstr "2단계를 모니터링하기 위해 새로운 부분군 평균을 하나씩 모형에 투영하고 두 가지 진단 값을 읽습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the Hotelling's :math:`T^2` score on the model plane (how unusual the subgroup is *within* the in-"
+"control subspace), and"
+msgstr "모형 평면 위에서의 호텔링의 :math:`T^2` 값(관리상태의 부분공간 **안에서** 부분군이 얼마나 특이한지),"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the squared prediction error SPE (how far off the model plane the subgroup sits -- i.e. how much "
+"of the joint structure is *not* explained by the model). ``process_improve`` reports SPE on the "
+"square-root scale, as a distance from the plane, and its ``spe_limit`` is on the same scale."
+msgstr ""
+"그리고 제곱예측오차 SPE(부분군이 모형 평면에서 얼마나 떨어져 있는지, 즉 변수들이 함께 나타내는 구조 가운데 모형으로 **설명되지 않는** 부분이 얼마나 되는지)입니다. "
+"``process_improve``\\ 는 SPE를 제곱근 척도로, 즉 평면으로부터의 거리로 보고하며, ``spe_limit``\\ 도 같은 척도입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``PCA.diagnose`` returns both, alongside the per-subgroup scores. The phase-2 subgroups are new "
+"rows to the model, so their :math:`T^2` and SPE limits are the wider ones for new observations, "
+"``judged_rows=\"new\"``:"
+msgstr ""
+"``PCA.diagnose``\\ 는 부분군별 스코어와 함께 두 값을 모두 반환합니다. 2단계의 부분군은 모형에 대해 새로운 행이므로, :math:`T^2`\\ 과 SPE의 "
+"한계는 새로운 관측값에 대한 더 넓은 한계이며, ``judged_rows=\"new\"``\\ 를 사용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 95% T² limit is 6.24 and the 95% SPE limit is 2.33. **The first phase-2 SPE alarm comes at "
+"subgroup 0 and the first T² alarm at subgroup 3** (subgroups are numbered from 0, so these alarms "
+"come 4 and 16 minutes into the monitoring period). Drawing the two multivariate traces side by "
+"side with their 95% limits:"
+msgstr ""
+"95% T² 한계는 6.24이고 95% SPE 한계는 2.33입니다. **2단계의 첫 번째 SPE 경보는 부분군 0에서, 첫 번째 T² 경보는 부분군 3에서 울립니다**\\ "
+"(부분군의 번호는 0부터 시작하므로, 이 경보들은 모니터링을 시작한 지 4분과 16분 뒤에 울립니다). 두 다변량 통계량의 궤적을 각각의 95% 한계와 함께 나란히 그리면 "
+"다음과 같습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's T^2 and SPE traces on the phase-2 flotation subgroups with 95% limits."
+msgstr "부유선별의 2단계 부분군에 대한 호텔링의 T^2과 SPE의 궤적과 95% 한계."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's :math:`T^2` (top, 95% limit at 6.24) and SPE (bottom, 95% limit at 2.33) on the 180 "
+"phase-2 subgroups. The SPE first crosses its limit at subgroup 0, the :math:`T^2` at subgroup 3; "
+"both stay elevated through the rest of the monitoring period."
+msgstr ""
+"2단계의 부분군 180개에 대한 호텔링의 :math:`T^2`\\ (위, 95% 한계는 6.24)과 SPE(아래, 95% 한계는 2.33). SPE는 부분군 0에서, "
+":math:`T^2`\\ 은 부분군 3에서 처음으로 한계를 넘으며, 둘 다 나머지 모니터링 기간 내내 높은 수준에 머무릅니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both diagnostics rise within the first few subgroups and stay elevated for the rest of phase 2: "
+":math:`T^2` is above its limit on 176 of the 180 subgroups and SPE on 168. A model that flags "
+"nearly all of a 12-hour period is reporting a lasting change in how the cell is run, not a brief "
+"upset. The data cannot say whether that later operation is a fault or a second normal operating "
+"point. If it is normal operation, the nine overnight hours of phase 1 are too narrow a reference, "
+"and the model would be built on a longer period that covers both."
+msgstr ""
+"두 진단 값 모두 처음 몇 개의 부분군 안에 올라가서 2단계의 나머지 기간 동안 높은 수준에 머무릅니다. :math:`T^2`\\ 은 180개의 부분군 가운데 176개에서, "
+"SPE는 168개에서 한계보다 위에 있습니다. 12시간의 기간을 거의 전부 이상으로 표시하는 모형은, 짧은 이상 운전이 아니라 셀의 운전 방식에 생긴 지속적인 변화를 알려 주는"
+" 것입니다. 이 데이터로는 나중의 운전이 이상인지, 아니면 두 번째 정상 운전 조건인지 알 수 없습니다. 만약 정상 운전이라면 1단계의 야간 아홉 시간은 기준으로 삼기에 너무 "
+"좁으며, 두 운전을 모두 포함하는 더 긴 기간으로 모형을 만들어야 할 것입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Diagnosing the alarm: contribution plot"
+msgstr "경보의 진단: 기여도 그림"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The :math:`T^2` and SPE statistics tell us *that* the operation has moved away from the phase-1 "
+"reference; the contribution plot tells us *which* tags carry the alarm. "
+"``PCA.t2_contributions(X)`` splits each subgroup's :math:`T^2` into one signed term per variable: "
+"the subgroup's scaled value for that variable, multiplied by the sum over the components of the "
+"score divided by its variance and the variable's loading. The terms of a row add up to that row's "
+":math:`T^2`, so a bar chart of the row at the alarm shows where the statistic comes from. The "
+"method takes the preprocessed data rather than the score vector, because the decomposition needs "
+"the subgroup's own values:"
+msgstr ""
+":math:`T^2`\\ 과 SPE 통계량은 운전이 1단계의 기준에서 멀어졌다는 **사실**\\ 을 알려 주고, 기여도 그림은 **어느** 태그가 경보의 원인인지 알려 줍니다."
+" ``PCA.t2_contributions(X)``\\ 는 각 부분군의 :math:`T^2`\\ 을 변수마다 하나씩, 부호가 있는 항으로 나눕니다. 각 항은 그 변수에 대한 "
+"부분군의 척도화된 값에, 스코어를 그 분산으로 나누고 변수의 로딩을 곱한 값을 모든 성분에 대해 더한 합을 곱한 것입니다. 한 행의 항들을 모두 더하면 그 행의 "
+":math:`T^2`\\ 이 되므로, 경보가 울린 행을 막대그래프로 나타내면 통계량이 어디에서 나온 것인지 알 수 있습니다. 이렇게 나누려면 부분군 자체의 값이 필요하므로, 이"
+" 메서드는 스코어 벡터가 아니라 전처리한 데이터를 입력으로 받습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Per-variable T^2 contributions at the first phase-2 T^2 alarm."
+msgstr "2단계의 첫 번째 T^2 경보에서 변수별 T^2 기여도."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Per-variable contributions to :math:`T^2` at phase-2 subgroup 3 (first :math:`T^2` alarm; "
+":math:`T^2 = 9.3` against a 95% limit of 6.24). ``Upstream pH`` carries 6.4 of the 9.3 and ``CuSO4"
+" added`` 2.2; the other three tags contribute less than 0.7 each. ``Air flow rate`` is slightly "
+"negative: it sits on the opposite side of the model centre from where the other tags pull."
+msgstr ""
+"2단계의 부분군 3에서 :math:`T^2`\\ 에 대한 변수별 기여도(첫 번째 :math:`T^2` 경보, :math:`T^2 = 9.3`, 95% 한계는 6.24). 9.3"
+" 가운데 ``Upstream pH``\\ 가 6.4를, ``CuSO4 added``\\ 가 2.2를 차지하며, 나머지 세 태그의 기여도는 각각 0.7보다 작습니다. ``Air "
+"flow rate``\\ 는 약간 음수입니다. 다른 태그들이 끌어당기는 쪽과는 모형 중심을 기준으로 반대편에 있기 때문입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"At the first :math:`T^2` alarm the shift is **not spread evenly over the five tags**. ``Upstream "
+"pH`` is 5.9 scaled standard deviations above its phase-1 mean and ``CuSO4 added`` is 2.8 above; "
+"``Pulp level``, the tag the univariate chart watches, is only 0.7 above. The contribution plot "
+"points the operator at the upstream pH and the copper sulphate (activator) dosing first, from a "
+"chart that was not built around either tag. That is the step a univariate chart cannot take: a "
+"limit on one tag can report that the tag is off, but not which of the other four moved with it, or"
+" by how much relative to their normal spread."
+msgstr ""
+"첫 번째 :math:`T^2` 경보에서 이동은 **다섯 태그에 고르게 퍼져 있지 않습니다**. ``Upstream pH``\\ 는 1단계의 평균보다 척도화한 표준편차의 "
+"5.9배만큼 위에 있고 ``CuSO4 added``\\ 는 2.8배만큼 위에 있지만, 일변량 관리도가 지켜보는 태그인 ``Pulp level``\\ 은 0.7배만큼만 위에 "
+"있습니다. 기여도 그림은 작업자에게 셀 앞쪽의 pH와 황산구리(활성제) 투입을 먼저 살펴보라고 알려 주며, 이 관리도는 두 태그 가운데 어느 것에도 초점을 맞추어 만든 것이 "
+"아닙니다. 일변량 관리도는 이 단계를 수행할 수 없습니다. 태그 하나에 대한 한계는 그 태그가 벗어났다는 것은 알려 주지만, 나머지 네 태그 가운데 어느 것이 함께 움직였는지,"
+" 또 정상적인 퍼짐에 비해 얼마나 움직였는지는 알려 주지 못합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "One model in place of five univariate charts"
+msgstr "일변량 관리도 다섯 개를 대신하는 모형 하나"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To make the comparison concrete we plot the ``Pulp level`` subgroup mean (left axis, blue) and the"
+" multivariate Hotelling's :math:`T^2` (right axis, red) on the same time axis -- 180 phase-2 "
+"subgroups, each four minutes apart:"
+msgstr ""
+"구체적으로 비교하기 위해 ``Pulp level``\\ 의 부분군 평균(왼쪽 축, 파란색)과 다변량 호텔링의 :math:`T^2`\\ (오른쪽 축, 빨간색)을 같은 시간 축에 "
+"그립니다. 2단계의 부분군은 180개이며 4분 간격입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Dual-axis overlay of Pulp-level subgroups and Hotelling's T^2 on phase 2."
+msgstr "2단계에서 Pulp level(펄프 수위)의 부분군과 호텔링의 T^2을 두 개의 축으로 겹쳐 그린 그림."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-2 ``Pulp level`` subgroup mean (left axis, blue) and Hotelling's :math:`T^2` of the "
+"5-variable subgroup mean (right axis, red), on a shared subgroup-index x-axis. Dashed lines are "
+"the limits of each chart (3-sigma for ``Pulp level``, 95% for :math:`T^2`); vertical dotted lines "
+"mark the first alarm on each chart. ``Pulp level`` crosses its limits now and then throughout "
+"phase 2, as it does in phase 1, while :math:`T^2` leaves its limit at subgroup 3 and stays above "
+"it."
+msgstr ""
+"2단계의 ``Pulp level`` 부분군 평균(왼쪽 축, 파란색)과 변수 5개의 부분군 평균에서 구한 호텔링의 :math:`T^2`\\ (오른쪽 축, 빨간색)을 부분군 번호를"
+" 나타내는 공통의 x-축에 그린 그림. 파선은 각 관리도의 한계이고(``Pulp level``\\ 은 3-시그마, :math:`T^2`\\ 은 95%), 세로 점선은 각 "
+"관리도의 첫 번째 경보를 나타냅니다. ``Pulp level``\\ 은 1단계에서와 마찬가지로 2단계 내내 이따금 한계를 넘지만, :math:`T^2`\\ 은 부분군 3에서 "
+"한계를 벗어난 뒤 계속 그 위에 머무릅니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Pulp level`` is one tag of five. A chart on each tag, with limits at three standard deviations "
+"of its phase-1 subgroup means (the between-subgroup construction of the :ref:`univariate section "
+"<APPS_multivariate_monitoring_univariate>`), shows which of them moved:"
+msgstr ""
+"``Pulp level``\\ 은 다섯 태그 가운데 하나입니다. 1단계 부분군 평균의 표준편차 세 배를 한계로 하는 관리도(:ref:`일변량 관리도 부분 "
+"<APPS_multivariate_monitoring_univariate>`\\ 에서 설명한 부분군 간 퍼짐을 사용하는 방법)를 태그마다 만들면, 어느 태그가 움직였는지 알 수"
+" 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Putting the charts side by side:"
+msgstr "관리도들을 나란히 비교하면 다음과 같습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate Shewhart chart on Pulp level**, with limits from the within-subgroup spread, "
+"alarms on 54 of the 125 phase-1 subgroups and on 36 of the 180 phase-2 subgroups. With limits from"
+" the between-subgroup spread it alarms once in phase 1 and not at all in phase 2."
+msgstr ""
+"부분군 내 퍼짐으로 한계를 구한 **펄프 수위의 일변량 슈하트 관리도**\\ 는 1단계의 부분군 125개 가운데 54개에서, 2단계의 부분군 180개 가운데 36개에서 경보를 "
+"울립니다. 부분군 간 퍼짐으로 한계를 구하면 1단계에서 한 번 경보를 울리고 2단계에서는 전혀 울리지 않습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate chart on Upstream pH**, with limits from the between-subgroup spread, has no "
+"phase-1 alarm and first alarms at phase-2 subgroup 1."
+msgstr "부분군 간 퍼짐으로 한계를 구한 **셀 앞쪽 pH의 일변량 관리도**\\ 는 1단계에서는 경보가 없고, 2단계의 부분군 1에서 처음 경보를 울립니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate** :math:`T^2` -- on the *same* 4-minute subgroups -- alarms at subgroup 3, "
+"after 16 minutes, and on 4 of the 125 phase-1 subgroups against the limit for fitted rows, 5.90 "
+"(about 6 would be expected at 95%)."
+msgstr ""
+"**다변량** :math:`T^2`\\ 은 **같은** 4분짜리 부분군에서 계산하며, 16분 뒤인 부분군 3에서 경보를 울립니다. 또한 적합한 행에 대한 한계 5.90을 "
+"적용하면 1단계의 부분군 125개 가운데 4개에서 경보를 울립니다(95%에서는 약 6개가 예상됩니다)."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate SPE** -- the off-plane residual -- alarms on the very first phase-2 subgroup, "
+"after 4 minutes, and on 6 of the 125 phase-1 subgroups against the limit for fitted rows."
+msgstr ""
+"**다변량 SPE**, 즉 평면에서 벗어난 잔차는 4분 뒤인 2단계의 맨 첫 번째 부분군에서 경보를 울리며, 적합한 행에 대한 한계를 적용하면 1단계의 부분군 125개 가운데 "
+"6개에서 경보를 울립니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Two observations:"
+msgstr "두 가지를 알 수 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Five univariate charts detect this change about as fast as the model does. SPE at its 95% limit "
+"alarms one subgroup before the ``Upstream pH`` chart at its 3-sigma limits; with every limit at "
+"99.73%, both alarm at subgroup 1 and :math:`T^2` at subgroup 4. The data do not show a joint "
+"change that every univariate chart misses, which is the situation of sample 11 in the "
+":ref:`opening figure <LVM_monitoring>`."
+msgstr ""
+"일변량 관리도 다섯 개는 이 변화를 모형과 거의 같은 속도로 탐지합니다. 95% 한계를 사용하는 SPE는 3-시그마 한계를 사용하는 ``Upstream pH`` 관리도보다 "
+"부분군 하나만큼 먼저 경보를 울립니다. 모든 한계를 99.73%로 하면 둘 다 부분군 1에서, :math:`T^2`\\ 은 부분군 4에서 경보를 울립니다. :ref:`첫 번째 "
+"그림 <LVM_monitoring>`\\ 의 표본 11과 같이 모든 일변량 관리도가 놓치는, 여러 변수가 함께 나타내는 변화는 이 데이터에 없습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"What the multivariate model adds is **one place to look**. Two statistics watch all five tags, and"
+" the contribution decomposition at the first :math:`T^2` alarm attributes most of the statistic to"
+" ``Upstream pH``, with ``CuSO4 added`` second and ``Pulp level`` a minor term. Five separate "
+"charts show the same tags; the model ranks them by how far each moved relative to its normal "
+"spread."
+msgstr ""
+"다변량 모형이 더해 주는 것은 **한곳만 보면 된다**\\ 는 점입니다. 두 통계량이 다섯 태그를 모두 지켜보며, 첫 번째 :math:`T^2` 경보의 기여도 분해는 통계량의 "
+"대부분이 ``Upstream pH``\\ 에서, 그다음이 ``CuSO4 added``\\ 에서 나오고, ``Pulp level``\\ 은 작은 항임을 보여 줍니다. 별도의 "
+"관리도 다섯 개도 같은 태그들을 보여 주지만, 모형은 각 태그가 정상적인 퍼짐에 비해 얼마나 움직였는지에 따라 순위를 매깁니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both kinds of chart aggregate the same data into the same 4-minute subgroups, so the one-subgroup "
+"lead of SPE does not come from faster sampling. It comes from the lower confidence level of its "
+"limit, and it disappears at matched limits."
+msgstr ""
+"두 종류의 관리도는 같은 데이터를 같은 4분짜리 부분군으로 집계하므로, SPE가 부분군 하나만큼 앞서는 것은 표본을 더 빨리 추출해서가 아닙니다. 이는 한계의 신뢰수준이 더 "
+"낮기 때문이며, 한계의 수준을 같게 하면 사라집니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Catching the change early gives the operator time to act before the disturbance moves downstream. "
+"That action is manual and made for a special cause, which is what separates :ref:`monitoring from "
+"feedback control <monitoring_is_not_feedback_control>`. The price of admission is a model -- not "
+"three chart limits, but a 2-component PCA on a phase-1 stretch -- and the running cost is a single"
+" ``model.diagnose(scaler.transform(new_row))`` per new observation."
+msgstr ""
+"변화를 일찍 알아차리면 작업자는 외란이 하류로 퍼지기 전에 조치할 시간을 얻습니다. 이 조치는 수동으로, 이상원인 때문에 이루어지며, 바로 이 점이 :ref:`모니터링을 되먹임"
+" 제어와 구별 <monitoring_is_not_feedback_control>`\\ 합니다. 이를 위해 필요한 것은 모형입니다. 즉 관리도의 한계 세 개가 아니라, 1단계 "
+"구간에서 구한 성분이 2개인 PCA 모형이 필요합니다. 운영하는 동안 드는 비용은 새로운 관측값마다 "
+"``model.diagnose(scaler.transform(new_row))``\\ 를 한 번 실행하는 것입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "A few practical considerations not pursued here but worth flagging:"
+msgstr "여기서는 자세히 다루지 않지만 언급할 만한 실무적인 고려 사항이 몇 가지 있습니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Re-fitting**. The phase-1 / phase-2 split is a static demonstration; in production the model has"
+" to be kept current. Several strategies are in routine use: re-fit periodically on the most recent"
+" stretch of fresh data; re-fit *reactively* when the alarm rate climbs above some threshold "
+"(simple, but it can produce frustrating false alarms if \"alarm rate\" is just measuring a real "
+"but slow drift the operator is already aware of); or use a *recursive* model that updates from "
+"each new in-control observation and stores no window of data. `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`_ review adaptation mechanisms under three headings: moving-window techniques, recursive "
+"adaptation and ensembles of models. The same considerations apply to the :ref:`Kappa soft sensor "
+"<APPS_soft_sensors_case_kamyr>` discussed in a later section."
+msgstr ""
+"**재적합**. 1단계와 2단계로 나눈 것은 정적인 시연일 뿐이며, 실제 생산에서는 모형을 최신 상태로 유지해야 합니다. 일상적으로 사용하는 전략은 여러 가지입니다. 가장 최근"
+" 구간의 새로운 데이터로 주기적으로 다시 적합할 수 있습니다. 경보율이 어떤 기준을 넘을 때 그에 **대응하여** 다시 적합할 수도 있습니다(간단하지만, 작업자가 이미 알고 "
+"있는 실제의 느린 드리프트를 \"경보율\"이 측정하고 있을 뿐이라면 번거로운 거짓 경보를 낼 수 있습니다). 또는 관리상태의 새로운 관측값이 들어올 때마다 갱신하고 데이터의 "
+"창은 저장하지 않는 **재귀적** 모형을 사용할 수 있습니다. `Kadlec, Grbić, Gabrys(2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`__\\ 는 적응 방법을 이동 창 기법, 재귀적 적응, 여러 모형을 결합한 앙상블의 세 가지로 나누어 개관합니다. 뒤의 절에서 다루는 :ref:`카파값 소프트 "
+"센서 <APPS_soft_sensors_case_kamyr>`\\ 에도 같은 고려 사항이 적용됩니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Autocorrelation**. The 30-second sampling makes consecutive observations highly correlated. A "
+"practical deployment usually monitors the 4-minute subgroup mean rather than every 30-second "
+"sample, as this section does. Subgrouping removes the short-range correlation but not the slower "
+"oscillation in ``Pulp level``, so the limits also have to be set from the spread of the subgroup "
+"means, as the :ref:`univariate section <APPS_multivariate_monitoring_univariate>` shows."
+msgstr ""
+"**자기상관**. 30초마다 표본을 추출하면 연속한 관측값들이 서로 강하게 상관됩니다. 실제로 적용할 때는 이 절에서처럼 30초 간격의 표본 하나하나가 아니라 4분짜리 부분군 "
+"평균을 모니터링하는 것이 보통입니다. 부분군으로 나누면 짧은 시차의 상관은 제거되지만 ``Pulp level``\\ 의 더 느린 진동은 제거되지 않습니다. 따라서 "
+":ref:`일변량 관리도 부분 <APPS_multivariate_monitoring_univariate>`\\ 에서 보이듯이, 한계도 부분군 평균의 퍼짐으로 정해야 합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Contribution plots are correlational**. A high :math:`T^2` contribution from ``Upstream pH`` "
+"says that tag is far from its phase-1 level along the directions of the model, not that it is the "
+"*cause* of the change. Diagnosis is for the process engineer with knowledge of the unit operation."
+msgstr ""
+"**기여도 그림은 상관을 나타냅니다**. ``Upstream pH``\\ 의 :math:`T^2` 기여도가 크다는 것은 그 태그가 모형의 방향을 따라 1단계의 수준에서 멀리 "
+"떨어져 있다는 뜻이지, 그 태그가 변화의 **원인**\\ 이라는 뜻이 아닙니다. 진단은 그 단위조작에 대한 지식이 있는 공정 엔지니어가 하는 일입니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Published case studies, from detecting a fault to a system that stays in use"
+msgstr "발표된 사례 연구: 이상의 탐지에서 계속 사용되는 시스템까지"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A PCA or PLS model of a process in its normal operation turns many correlated tags into two "
+"monitoring statistics, :math:`T^2` along the model and SPE off it, plus a contribution plot that "
+"names the tags behind an alarm. For the people running the process, that is two charts to watch in"
+" place of one per tag, and a bar plot to read when either chart alarms. The flotation cell has "
+"five tags. The published case studies below apply the same three steps (a :ref:`model of a "
+"reference period <LVM_monitoring>`, :ref:`both statistics on new data "
+"<APPS_multivariate_monitoring_phase2>`, :ref:`contributions at an alarm "
+"<APPS_multivariate_monitoring_contribution>`) to reactors, refineries and dryers with many more "
+"tags."
+msgstr ""
+"정상 운전 중인 공정의 PCA 모형이나 PLS 모형은, 서로 상관된 많은 태그를 두 개의 모니터링 통계량으로 바꾸어 줍니다. 모형을 따라 움직인 정도인 :math:`T^2`\\"
+" 과 모형에서 벗어난 정도인 SPE입니다. 여기에 경보의 원인이 되는 태그를 지목하는 기여도 그림이 더해집니다. 공정을 운전하는 사람들에게 이것은 태그마다 하나씩 있는 관리도 "
+"대신 관리도 두 개만 지켜보고, 어느 쪽이든 경보가 울리면 막대그래프 하나를 읽으면 된다는 뜻입니다. 부유선별 셀에는 태그가 다섯 개 있습니다. 아래의 발표된 사례 연구들은 "
+"같은 세 단계(:ref:`기준 기간의 모형 <LVM_monitoring>`, :ref:`새로운 데이터에 대한 두 통계량 "
+"<APPS_multivariate_monitoring_phase2>`, :ref:`경보에서의 기여도 "
+"<APPS_multivariate_monitoring_contribution>`)를 태그가 훨씬 많은 반응기, 정유 공장, 건조기에 적용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Kresta, MacGregor and Marlin (1991) <https://literature.learnche.org/item/9/multivariate-"
+"statistical-monitoring-of-process-operating-performance>`_ set out the scheme as a multivariate "
+"counterpart of the Shewhart chart, on simulations of a fluidized bed reactor and an extractive "
+"distillation column. `MacGregor and Kourti (1995) "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-processes>`_ "
+"and `Kourti and MacGregor (1995) <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_ review the methods for process "
+"data :math:`\\mathbf{X}` together with quality data :math:`\\mathbf{Y}`, for continuous and batch "
+"processes. Both include the monitoring of a continuous polymerization process and of an industrial"
+" batch process; the first adds a mineral processing plant, the second the catalytic cracking "
+"section of a refinery. `Kourti and MacGregor (1996) "
+"<https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-product-"
+"monitoring>`_ set the projection charts beside Hotelling's :math:`T^2` on the original variables, "
+"which suits a small set of variables that are not close to collinear, and illustrate the methods "
+"on a simulated high-pressure low-density polyethylene (LDPE) reactor."
+msgstr ""
+"`Kresta, MacGregor, Marlin(1991) <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__\\ 은 유동층 반응기와 추출 증류탑의 시뮬레이션을 사용하여, 이 방법을 슈하트 관리도에 "
+"대응하는 다변량 방법으로 제시합니다. `MacGregor와 Kourti(1995) "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`__, 그리고 `Kourti와 MacGregor(1995) <https://literature.learnche.org/item/31/process-"
+"analysis-monitoring-and-diagnosis-using-multivariate-projection-methods>`__\\ 는 연속 공정과 배치 공정에서 공정 "
+"데이터 :math:`\\mathbf{X}`\\ 와 품질 데이터 :math:`\\mathbf{Y}`\\ 를 함께 다루는 방법을 개관합니다. 두 논문 모두 연속 중합 공정과 산업용"
+" 배치 공정의 모니터링을 포함하며, 첫 번째 논문에는 광물 처리 플랜트가, 두 번째 논문에는 정유 공장의 접촉 분해 부문이 추가됩니다. `Kourti와 "
+"MacGregor(1996) <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`__\\ 는 투영을 사용하는 관리도를 원래 변수에 대한 호텔링의 :math:`T^2`\\ 과 비교합니다. 후자는 공선성이 크지 않은 소수의 "
+"변수에 적합합니다. 이 논문은 모의 고압 저밀도 폴리에틸렌(LDPE, *low-density polyethylene*) 반응기로 이 방법들을 설명합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"On a plant with several units, the tags can be grouped into one block per unit, so that a chart "
+"points to the unit as well as to the tags. `MacGregor and co-workers (1994) "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_ build multiblock PLS charts for each section of a simulated tubular LDPE reactor and for"
+" the reactor as a whole. The website of the :ref:`LDPE data set <LVM-LDPE-case-study>` used in the"
+" PLS exercises points to this paper; the last 4 of its 54 rows show an impurity in the ethylene "
+"feed developing. `Westerhuis, Kourti and MacGregor (1998) "
+"<https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-pca-and-pls-"
+"models>`_ show that consensus PCA and multiblock PLS can be calculated from an ordinary PCA or PLS"
+" when the variables are scaled the same way. `Qin, Valle and Piovoso (2001) "
+"<https://literature.learnche.org/item/165/on-unifying-multiblock-analysis-with-application-to-"
+"decentralized-process-monitoring>`_ use that equivalence to compute block and variable "
+"contributions to SPE and :math:`T^2` from an ordinary model, on an industrial polyester film "
+"process."
+msgstr ""
+"여러 설비로 이루어진 공장에서는 태그를 설비마다 한 블록으로 묶을 수 있으며, 그러면 관리도가 태그뿐만 아니라 설비도 알려 줍니다. `MacGregor와 공저자들(1994) "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`__\\ 은 모의 관형 LDPE 반응기의 각 구간과 반응기 전체에 대해 다중블록 PLS 관리도를 만듭니다. PLS 연습 문제에서 사용하는 :ref:`LDPE "
+"데이터 집합 <LVM-LDPE-case-study>`\\ 의 웹사이트가 이 논문을 소개합니다. 이 데이터 집합의 54개 행 가운데 마지막 4개는 에틸렌 공급물에 불순물이 생기는"
+" 과정을 보여 줍니다. `Westerhuis, Kourti, MacGregor(1998) "
+"<https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-pca-and-pls-"
+"models>`__\\ 는 변수들을 같은 방법으로 척도화하면 합의 PCA(*consensus PCA*)와 다중블록 PLS를 보통의 PCA나 PLS에서 계산할 수 있음을 보여 "
+"줍니다. `Qin, Valle, Piovoso(2001) <https://literature.learnche.org/item/165/on-unifying-multiblock-"
+"analysis-with-application-to-decentralized-process-monitoring>`__\\ 는 산업용 폴리에스터 필름 공정에서, 이 동등성을 "
+"이용하여 SPE와 :math:`T^2`\\ 에 대한 블록 기여도와 변수 기여도를 보통의 모형으로 계산합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"An alarm on :math:`T^2` or SPE is one number computed from every tag, so it says that the process "
+"has moved but not which tags moved. `Miller, Swanson and Heckler (1998) "
+"<https://literature.learnche.org/item/78/contribution-plots-a-missing-link-in-multivariate-"
+"quality-control>`_ call this a missing link in multivariate quality control, and propose "
+"contribution plots for an individual score and for the residual. The :math:`T^2` contributions "
+"used at the :ref:`flotation alarm <APPS_multivariate_monitoring_contribution>` add the score "
+"contributions over the components, each weighted by its score divided by the score's variance. "
+"`Alvarez, Brandolin and Sánchez (2007) <https://literature.learnche.org/item/21/on-the-variable-"
+"contributions-to-the-d-statistic>`_ split the D-statistic, computed in the original variables "
+"rather than in the scores, into one contribution per variable, which avoids choosing a number of "
+"components, and explain what a negative contribution means. Hotelling's :math:`T^2` is a squared "
+"Mahalanobis distance, and `De Maesschalck, Jouan-Rimbaud and Massart (2000) "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_ set out that distance in the "
+"original variables and in the space of the principal components."
+msgstr ""
+":math:`T^2`\\ 이나 SPE의 경보는 모든 태그에서 계산한 숫자 하나이므로, 공정이 움직였다는 것은 알려 주지만 어느 태그가 움직였는지는 알려 주지 않습니다. "
+"`Miller, Swanson, Heckler(1998) <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`__\\ 는 이를 다변량 품질관리에서 빠져 있는 연결 고리라고 부르며, 개별 스코어와 잔차에 "
+"대한 기여도 그림을 제안합니다. :ref:`부유선별의 경보 <APPS_multivariate_monitoring_contribution>`\\ 에서 사용한 :math:`T^2`"
+" 기여도는 스코어 기여도를 모든 성분에 대해 더한 것이며, 각 기여도의 가중치는 그 스코어를 스코어의 분산으로 나눈 값입니다. `Alvarez, Brandolin, "
+"Sánchez(2007) <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`__\\ 는 스코어가 아니라 원래 변수에서 계산한 D-통계량을 변수마다 하나의 기여도로 나누며, 그러면 성분의 수를 선택하지 않아도 됩니다. 또한 음의 "
+"기여도가 무엇을 뜻하는지 설명합니다. 호텔링의 :math:`T^2`\\ 은 마할라노비스 거리의 제곱이며, `De Maesschalck, Jouan-Rimbaud, "
+"Massart(2000) <https://literature.learnche.org/item/67/the-mahalanobis-distance>`__\\ 는 이 거리를 원래 "
+"변수의 공간과 주성분의 공간에서 설명합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A contribution plot names the tags that moved with a fault, not which fault it was. `Yoon and "
+"MacGregor (2001) <https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-"
+"statistical-models-part-i-using-steady-state-fault-signatures>`_ add data from past faults: each "
+"known fault is stored as a direction in the model space and in the residual space, and a new fault"
+" is isolated by the angles between its direction and those in the library. `Yoon and MacGregor "
+"(2000) <https://literature.learnche.org/item/89/statistical-and-causal-model-based-approaches-to-"
+"fault-detection-and-isolation>`_ compare these models from historical data with causal models from"
+" first principles or plant tests, and find that the two approaches differ mainly in the model and "
+"data they are built from, with complementary strengths. Both papers use a simulated continuous "
+"stirred-tank reactor."
+msgstr ""
+"기여도 그림은 이상과 함께 움직인 태그를 지목하지만, 어떤 이상이었는지는 알려 주지 않습니다. `Yoon과 MacGregor(2001) "
+"<https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-statistical-models-"
+"part-i-using-steady-state-fault-signatures>`__\\ 는 과거에 있었던 이상의 데이터를 추가합니다. 알려진 이상을 각각 모형 공간에서의 방향과"
+" 잔차 공간에서의 방향으로 저장해 두고, 새로운 이상은 그 방향과 라이브러리에 있는 방향들 사이의 각도로 식별합니다. `Yoon과 MacGregor(2000) "
+"<https://literature.learnche.org/item/89/statistical-and-causal-model-based-approaches-to-fault-"
+"detection-and-isolation>`__\\ 는 과거 데이터로 만든 이러한 모형을 기본 원리나 공장 시험으로 만든 인과 모형과 비교합니다. 그 결과 두 접근 방법은 "
+"주로 바탕이 되는 모형과 데이터가 다르며, 장점은 서로 보완적이라는 것을 확인합니다. 두 논문 모두 모의 연속 교반 탱크 반응기를 사용합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The same models serve troubleshooting from historical data, where nothing is monitored on-line. "
+"`Skagerberg, MacGregor and Kiparissides (1992) "
+"<https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-"
+"polyethylene-reactors>`_ use PLS on a simulated LDPE process to relate the process variables to "
+"each other, to build multivariate control charts, and to build :ref:`inferential models "
+"<APPS_soft_sensors>`. `García-Muñoz and co-workers (2003) "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_ use plant data from an industrial batch dryer to find why its product "
+"often missed the quality specification; the :ref:`batch dryer case study <APPS_batch_case_fmc>` is"
+" built on those data."
+msgstr ""
+"같은 모형을 과거 데이터를 사용한 문제 해결에도 사용할 수 있으며, 이때는 온라인으로 모니터링하는 것이 없습니다. `Skagerberg, MacGregor, "
+"Kiparissides(1992) <https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-"
+"low-density-polyethylene-reactors>`__\\ 는 모의 LDPE 공정에 PLS를 사용하여 공정 변수들을 서로 관련짓고, 다변량 관리도를 만들고, "
+":ref:`추론 모형 <APPS_soft_sensors>`\\ 을 만듭니다. `García-Muñoz와 공저자들(2003) "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\\ 은 산업용 배치 건조기의 공장 데이터를 사용하여 제품이 품질 규격을 자주 벗어난 이유를 찾습니다. :ref:`배치 건조기 사례 "
+"연구 <APPS_batch_case_fmc>`\\ 는 이 데이터를 바탕으로 합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Running such a system on a plant raises questions that a simulation does not. `Kourti (2002) "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_ reviews on-line systems on large industrial processes, with the pitfalls at "
+"each stage from data acquisition through modelling to on-line use. `Kourti (2003) "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_ covers batch "
+"operations and the startups and grade changes of continuous plants, where the tags are related "
+"over time as well as to each other, and how such data should be stored. `Kourti (2005) "
+"<https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-process-"
+"control-and-multivariate-statistical-process-control-in-industry>`_ shows that compressing and "
+"reconstructing each tag on its own can create correlations that the process does not have. "
+"`Miletic and co-workers (2004) <https://literature.learnche.org/item/18/an-industrial-perspective-"
+"on-implementing-on-line-applications-of-multivariate-statistics>`_ draw on their own on-line "
+"installations to set out the technical and non-technical factors in building an application that "
+"stays in use."
+msgstr ""
+"이런 시스템을 실제 공장에서 운영하면 시뮬레이션에서는 생기지 않는 문제들이 생깁니다. `Kourti(2002) "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`__\\ 는 대규모 산업 공정의 온라인 시스템을 개관하면서, 데이터 수집에서 모형화를 거쳐 온라인 사용에 이르기까지 각 단계에서 주의할 "
+"문제점을 설명합니다. `Kourti(2003) <https://literature.learnche.org/item/120/abnormal-situation-detection-"
+"three-way-data-and-projection-methods-robust-data-archiving-and-modeling-for-industrial-"
+"applications>`__\\ 는 배치 운전, 그리고 연속 공장의 시운전과 등급 전환을 다룹니다. 이런 경우에는 태그들이 서로 관련될 뿐만 아니라 시간에 걸쳐서도 관련되며,"
+" 이 논문은 이런 데이터를 어떻게 저장해야 하는지도 설명합니다. `Kourti(2005) "
+"<https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-process-"
+"control-and-multivariate-statistical-process-control-in-industry>`__\\ 는 태그를 하나씩 따로 압축했다가 복원하면 "
+"공정에는 없는 상관이 생길 수 있음을 보여 줍니다. `Miletic과 공저자들(2004) <https://literature.learnche.org/item/18/an-"
+"industrial-perspective-on-implementing-on-line-applications-of-multivariate-statistics>`__\\ 은 직접 "
+"설치한 온라인 시스템의 경험을 바탕으로, 계속 사용되는 응용 시스템을 만드는 데 필요한 기술적 요인과 비기술적 요인을 제시합니다."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Further reading"
+msgstr "더 읽을거리"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Foundational MSPC papers"
+msgstr "MSPC의 기초 논문"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"James V. Kresta, John F. MacGregor and Thomas E. Marlin, \"`Multivariate statistical monitoring of"
+" process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`_\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+msgstr ""
+"James V. Kresta, John F. MacGregor, Thomas E. Marlin, \"`Multivariate statistical monitoring of "
+"process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor and Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`_\", *Control Engineering Practice*, **3**, 403-414, 1995."
+msgstr ""
+"John F. MacGregor, Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`__\", *Control Engineering Practice*, **3**, 403-414, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_\", *Chemometrics and Intelligent"
+" Laboratory Systems*, **28**, 3-21, 1995."
+msgstr ""
+"Theodora Kourti, John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **28**, 3-21, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Multivariate SPC methods for process and product "
+"monitoring <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`_\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+msgstr ""
+"Theodora Kourti, John F. MacGregor, \"`Multivariate SPC methods for process and product monitoring"
+" <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-product-"
+"monitoring>`__\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`_\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti, John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`__\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_\", *IEEE Control Systems*, **22**, 10-25, 2002."
+msgstr ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`__\", *IEEE Control Systems*, **22**, 10-25, 2002."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+msgstr ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`__\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`_\", *International Journal of Adaptive Control and Signal Processing*, **19**, 213-246,"
+" 2005."
+msgstr ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`__\", *International Journal of Adaptive Control and Signal Processing*, **19**, "
+"213-246, 2005."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Fault detection and diagnosis"
+msgstr "이상 탐지와 진단"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`_\", *AIChE Journal*, **46**, 1813-1824, 2000."
+msgstr ""
+"Seongkyu Yoon, John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`__\", *AIChE Journal*, **46**, 1813-1824, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part "
+"I: Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-"
+"with-multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`_\", *Journal of "
+"Process Control*, **11**, 387-400, 2001."
+msgstr ""
+"Seongkyu Yoon, John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part I: "
+"Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-with-"
+"multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`__\", *Journal of "
+"Process Control*, **11**, 387-400, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Paige Miller, Ronald E. Swanson and Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`_\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+msgstr ""
+"Paige Miller, Ronald E. Swanson, Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`__\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carlos R. Alvarez, Adriana Brandolin and Mabel C. Sánchez, \"`On the variable contributions to the"
+" D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`_\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+msgstr ""
+"Carlos R. Alvarez, Adriana Brandolin, Mabel C. Sánchez, \"`On the variable contributions to the "
+"D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`__\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud and D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+msgstr ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud, D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joe Qin, Sergio Valle and Michael J. Piovoso, \"`On unifying multiblock analysis with application "
+"to decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`_\", *Journal of "
+"Chemometrics*, **15**, 715-742, 2001."
+msgstr ""
+"Joe Qin, Sergio Valle, Michael J. Piovoso, \"`On unifying multiblock analysis with application to "
+"decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-multiblock-"
+"analysis-with-application-to-decentralized-process-monitoring>`__\", *Journal of Chemometrics*, "
+"**15**, 715-742, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Industrial troubleshooting case studies"
+msgstr "산업 현장의 문제 해결 사례 연구"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Bert Skagerberg, John F. MacGregor and Costas Kiparissides, \"`Multivariate data analysis applied "
+"to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`_\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+msgstr ""
+"Bert Skagerberg, John F. MacGregor, Costas Kiparissides, \"`Multivariate data analysis applied to "
+"low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`__\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, \"`Process "
+"monitoring and diagnosis by multiblock PLS methods "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_\", *AIChE Journal*, **40**, 826-838, 1994."
+msgstr ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides, M. Koutoudi, \"`Process monitoring "
+"and diagnosis by multiblock PLS methods <https://literature.learnche.org/item/29/process-"
+"monitoring-and-diagnosis-by-multiblock-pls-method>`__\", *AIChE Journal*, **40**, 826-838, 1994."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos, Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik and Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`_\", *Journal of Process Control*, **14**, 821-836, 2004."
+msgstr ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik, Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`__\", *Journal of Process Control*, **14**, 821-836, "
+"2004."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Theses (McMaster University)"
+msgstr "학위논문(McMaster University)"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`_, Masters thesis, 1991."
+msgstr ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`__, 석사학위논문, 1991."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`_, Ph.D thesis, 2000."
+msgstr ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`__, 박사학위논문, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`_, "
+"Ph.D thesis, 2006."
+msgstr ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`__, "
+"박사학위논문, 2006."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`_, Masters thesis, 2011."
+msgstr ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`__, 석사학위논문, 2011."

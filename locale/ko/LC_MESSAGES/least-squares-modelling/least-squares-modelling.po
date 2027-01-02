@@ -1,0 +1,124 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Least squares modelling in context"
+msgstr "최소제곱 모형화의 맥락"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section begins a new part: we start considering more than one variable at a time. However, "
+"you will see the tools of confidence intervals and visualization from the previous sections coming"
+" into play so that we can interpret our least squares models both analytically and visually."
+msgstr ""
+"이 장에서 새로운 부분이 시작됩니다. 이제 한 번에 둘 이상의 변수를 다루기 시작합니다. 그러나 앞 장들에서 배운 신뢰구간과 시각화라는 도구도 계속 사용하므로, 최소제곱 모형을"
+" 분석적으로도 시각적으로도 해석할 수 있습니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The following sections, on design and analysis of experiments and latent variable models, will "
+"build on the least squares model we learn about here."
+msgstr "이어지는 실험의 계획과 분석에 대한 장과 잠재변수 모형에 대한 장은 여기서 배우는 최소제곱 모형을 바탕으로 합니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Usage examples"
+msgstr "사용 예"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"The material in this section is used whenever you need to interpret and quantify the relationship "
+"between two or more variables."
+msgstr "둘 이상의 변수 사이의 관계를 해석하고 정량화해야 할 때마다 이 장의 내용을 사용합니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Colleague*: How is the yield from our lactic acid batch fermentation related to the purity of the"
+" sucrose substrate?"
+msgstr "**동료**: 우리의 젖산 배치 발효에서 수율은 수크로스 기질의 순도와 어떤 관계가 있습니까?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: The yield can be predicted from sucrose purity with an error of plus/minus 8%"
+msgstr "**여러분**: 수크로스 순도로 수율을 플러스마이너스 8%의 오차로 예측할 수 있습니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*Colleague*: And how about the relationship between yield and glucose purity?"
+msgstr "**동료**: 그러면 수율과 글루코스 순도의 관계는 어떻습니까?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "*You*: Over the range of our historical data, there is no discernible relationship."
+msgstr "**여러분**: 우리가 가진 과거 데이터의 범위에서는 알아볼 수 있는 관계가 없습니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 1*: The theoretical equation for the melt index is non-linearly related to the viscosity"
+msgstr "**엔지니어 1**: 이론적인 식에 따르면 용융지수는 점도와 비선형 관계에 있습니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*Engineer 2*: The linear model does not show any evidence of that, but the model's prediction "
+"ability does improve slightly when we use a non-linear transformation in the least squares model."
+msgstr "**엔지니어 2**: 선형 모형에서는 그런 증거가 보이지 않지만, 최소제곱 모형에 비선형 변환을 사용하면 모형의 예측 능력이 조금 좋아집니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"*HR manager*: We use a least squares regression model to graduate personnel through our pay "
+"grades. The model is a function of education level and  number of years of experience. What do the"
+" model coefficients mean?"
+msgstr ""
+"**인사 관리자**: 우리는 최소제곱 회귀 모형을 사용하여 직원들의 급여 등급을 올립니다. 이 모형은 교육 수준과 경력 연수의 함수입니다. 모형의 계수는 무엇을 뜻합니까?"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "What you will be able to do after this section"
+msgstr "이 장을 마친 뒤에 할 수 있는 것"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "Map of the least squares section"
+msgstr "최소제곱 장의 구성도"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid "References and readings"
+msgstr "참고 문헌과 읽을거리"
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"This section is only a simple review of the least squares model. More details may be found in "
+"these references."
+msgstr "이 장은 최소제곱 모형을 간단히 복습하는 것일 뿐입니다. 더 자세한 내용은 다음 참고 문헌에 있습니다."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3rd "
+"edition, Sage, 2016."
+msgstr ""
+"**추천**: John Fox, *Applied Regression Analysis and Generalized Linear Models*, 3판, Sage, 2016."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"**Recommended**: N.R. Draper and H. Smith, *Applied Regression Analysis*, 3rd edition, Wiley, "
+"1998."
+msgstr "**추천**: N.R. Draper, H. Smith, *Applied Regression Analysis*, 3판, Wiley, 1998."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, selected portions of Chapter 10 (2nd "
+"edition), Wiley, 2005."
+msgstr "Box, Hunter, Hunter, *Statistics for Experimenters*, 10장의 일부(2판), Wiley, 2005."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, "
+"Pearson, 2010."
+msgstr ""
+"Hogg, Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3판, Pearson, 2010."
+
+#: least-squares-modelling/least-squares-modelling.rst
+msgid ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, "
+"2018."
+msgstr "Montgomery, Runger, *Applied Statistics and Probability for Engineers*, 7판, Wiley, 2018."

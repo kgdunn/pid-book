@@ -1,0 +1,43 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid "Statistical tables for the normal- and t-distribution"
+msgstr "正态分布和 t 分布的统计表"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"A page of statistical tables. The upper part, for the normal distribution, has two plots of the "
+"cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot"
+" goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area"
+" to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z "
+"from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from "
+"0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the "
+"distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of "
+"the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, "
+"0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are "
+"0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58."
+msgstr ""
+"一页统计表。上半部分针对正态分布，有两幅正态分布下的累积面积 q 对 z 的图，z 从 -3 到 3：左图中的箭头从一个 z 值指向它的面积，即 "
+"norm.cdf(z)；右图中的箭头从一个面积指向它的 z 值，即 norm.ppf(q)。左图下方的表格给出 19 个 z 值的面积，从 -3.00（0.001350）到 "
+"3.00（0.9987）。右图下方的表格给出 19 个面积的 z 值，从 0.001（-3.090）到 0.999（3.090）。下半部分针对 t 分布，有一幅分布图，z "
+"以外的右尾面积涂有阴影；还有一个 z 值表，各行为 17 个自由度的值，从 1 到 60 以及无穷大，各列为尾部面积 0.4、0.25、0.1、0.05、0.025、0.01 和 "
+"0.005。自由度为无穷大时，各值为 0.253、0.674、1.28、1.64、1.96、2.33 和 2.58。"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"If interested, this code calculates the values in the two normal distribution tables and draws the"
+" cumulative curve:"
+msgstr "如果您感兴趣，下面的代码计算两个正态分布表中的值，并绘制累积曲线："
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"This code calculates the :math:`t`-distribution table and draws the curve of the "
+":math:`t`-distribution with 5 degrees of freedom:"
+msgstr "下面的代码计算 :math:`t` 分布表，并绘制自由度为 5 的 :math:`t` 分布曲线："

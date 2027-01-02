@@ -1,0 +1,249 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/bar-plots.rst
+msgid "Bar plots"
+msgstr "条形图"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The :index:`bar plot <pair: bar plot; visualization>` is another univariate plot on a two-"
+"dimensional axis. The two axes are not called *x*- or *y*-axes. Instead, one axis is called the "
+":index:`category axis <pair: category axis; bar plot>` showing the category name, while the other,"
+" the :index:`value axis <pair: value axis; bar plot>`, shows the numeric value of that category, "
+"given by the length of the bar."
+msgstr ""
+":index:`条形图 <pair: bar plot; visualization>`\\ 是另一种画在二维坐标轴上的单变量图。这两条坐标轴不叫 *x* 轴或 *y* 轴。其中一条称为\\ "
+":index:`类别轴 <pair: category axis; bar plot>`\\ ，显示类别的名称；另一条称为\\ :index:`数值轴 <pair: value axis; bar"
+" plot>`\\ ，显示该类别的数值，由条形的长度给出。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A horizontal bar plot of eleven categories of expenses in 2009, in dollars, sorted from the "
+"largest, house expenses at more than 10000 dollars, to the smallest, insurance. One arrow marks "
+"the axis that names the categories as the category axis, and another marks the axis of amounts as "
+"the value axis."
+msgstr ""
+"2009 年十一类支出的水平条形图，单位为美元，从大到小排序：最大的是住房支出，超过 10000 美元，最小的是保险。一个箭头把标出类别名称的坐标轴标为类别轴，另一个箭头把金额的坐标轴标为数值轴。"
+
+#: data-visualization/bar-plots.rst
+msgid "Here is some advice for bar plots:"
+msgstr "关于条形图，有以下一些建议："
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use a bar plot when there are many categories and interpretation of the plot does not differ if "
+"the category axis is reshuffled. (It might be easier to interpret the plot with a particular "
+"ordering; however, the interpretation won't be different with a different ordering of the "
+"categories.)"
+msgstr "当类别很多，并且打乱类别轴的顺序不会改变对图的解读时，使用条形图。（按某种特定顺序排列时，图可能更容易解读；但类别的顺序不同，得出的解读并不会不同。）"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Order the bars by their values, unless the categories have an order of their own, such as age "
+"groups: the reader then also sees how the categories rank. The same advice holds for the "
+":ref:`rows of a table <visualization_table_row_order>`."
+msgstr ""
+"按数值对条形排序，除非类别本身具有顺序，例如年龄组：这样读者还可以看出各类别的排名。同样的建议也适用于\\ :ref:`表格的行 "
+"<visualization_table_row_order>`\\ 。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A time-series plot is more appropriate than a bar plot when there is a time-based ordering to the "
+"categories, because usually you want to imply some sort of trend with time-ordered data. Therefore"
+" do not use a bar plot for time trends, rather use a time-series plot."
+msgstr "当类别具有时间顺序时，时间序列图比条形图更合适，因为对于按时间排序的数据，您通常想表达某种趋势。因此，不要用条形图来表示随时间变化的趋势，而应使用时间序列图。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels of the same eight quarterly profits, in thousands of dollars: 85, 72, 107, 63, 82, 96, "
+"104 and 132 from the first quarter of 2008 to the last quarter of 2009. The left panel shows them "
+"as bars that start at zero. The right panel joins them with a line on an axis from 60 to 130, "
+"which shows the change from each quarter to the next."
+msgstr ""
+"两个子图显示同样的八个季度利润，单位为千美元：从 2008 年第一季度到 2009 年最后一个季度，依次为 85、72、107、63、82、96、104 和 "
+"132。左侧子图用从零开始的条形表示。右侧子图用一条线把它们连接起来，坐标轴从 60 到 130，显示每个季度到下一季度的变化。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same eight quarterly profits as bars and as a line. The bars start at zero, so their heights "
+"are in proportion to the profits: the bar of the lowest profit, 63, is about half as tall as the "
+"bar of the highest, 132. The axis of the line starts at 60, so the changes from quarter to quarter"
+" fill the panel, and the lowest profit lies near the bottom of it."
+msgstr ""
+"同样的八个季度利润，分别用条形和折线表示。条形从零开始，因此高度与利润成比例：最低利润 63 的条形，高度约为最高利润 132 的条形的一半。折线图的坐标轴从 60 "
+"开始，因此各季度之间的变化占满整个子图，最低的利润位于子图底部附近。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Use this Python code to draw the figures. Plotly starts the axis of the bars at zero and fits the "
+"axis of the line to the values, as in the figure:"
+msgstr "用下面的 Python 代码绘制这两幅图。与图中一样，Plotly 使条形的坐标轴从零开始，并使折线的坐标轴与数值的范围相适应："
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Bar plots can be wasteful as each data point is repeated several times. For a vertical bar with "
+"its number printed above it:"
+msgstr "条形图可能会造成浪费，因为每个数据点都重复了好几次。对于一个上方印有数字的竖直条形："
+
+#: data-visualization/bar-plots.rst
+msgid "Left edge (line) of each bar"
+msgstr "每个条形的左边缘（线）"
+
+#: data-visualization/bar-plots.rst
+msgid "Right edge (line) of each bar"
+msgstr "每个条形的右边缘（线）"
+
+#: data-visualization/bar-plots.rst
+msgid "The height of the colour in the bar"
+msgstr "条形中颜色的高度"
+
+#: data-visualization/bar-plots.rst
+msgid "The number's position along the value axis"
+msgstr "数字在数值轴方向上的位置"
+
+#: data-visualization/bar-plots.rst
+msgid "The top edge of each bar, just below the number"
+msgstr "每个条形的上边缘，就在数字的下方"
+
+#: data-visualization/bar-plots.rst
+msgid "The number itself"
+msgstr "数字本身"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"To this end, :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_ defines"
+" the :index:`data-ink ratio <pair: data-ink ratio; visualization>` as:"
+msgstr ""
+"为此，\\ :index:`Tufte <single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-"
+"visual-display-of-quantitative-information>`__ 把\\ :index:`数据墨水比 <pair: data-ink ratio; "
+"visualization>`\\ （\\ *data-ink ratio*\\ ）定义为："
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
+"data."
+msgstr "经验法则是尽可能使这个比值最大，即只把墨水（像素）用于数据。"
+
+#: data-visualization/bar-plots.rst
+msgid "Rather use a table than a bar plot for a handful of data points."
+msgstr "如果只有少数几个数据点，应使用表格，而不是条形图。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A table beside a bar plot of the same six values, the profit of six regions in thousands of "
+"dollars: Ontario 562, Manitoba 423, Quebec 231, Nova Scotia 181, Alberta 90 and British Columbia "
+"82. The table takes less space than the bar plot and gives each value exactly."
+msgstr ""
+"一个表格，旁边是同样六个数值的条形图，即六个地区的利润，单位为千美元：Ontario 562、Manitoba 423、Quebec 231、Nova Scotia 181、Alberta 90 "
+"和 British Columbia 82。表格占用的空间比条形图小，并且准确地给出每个数值。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"For more values than a table shows well, a :index:`dot plot <pair: dot plot; visualization>` uses "
+"less ink than a bar plot: one mark for each value, placed by its position on the value axis. The "
+"reader judges position and not length, so the value axis of a dot plot does not have to start at "
+"zero."
+msgstr ""
+"当数值太多，表格无法清楚地显示时，\\ :index:`点图 <pair: dot plot; visualization>`\\ "
+"使用的墨水比条形图少：每个数值用一个标记表示，放在它在数值轴上的位置。读者判断的是位置而不是长度，因此点图的数值轴不必从零开始。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Two panels that show the same measurement for 24 lots of plastic pellets, sorted from the largest "
+"value at the top to the smallest at the bottom. On the left, 24 horizontal bars start at zero and "
+"end between 17.5 and 19.6, so they differ little in length. On the right, 24 dots lie on an axis "
+"from 17.4 to 19.8 and spread across the whole panel, each joined to its lot name by a light line."
+msgstr ""
+"两个子图显示 24 批塑料颗粒的同一测量值，从顶部的最大值到底部的最小值排序。左侧有 24 个水平条形，从零开始，末端在 17.5 与 19.6 之间，因此长度相差很小。右侧有 24 个点，位于从"
+" 17.4 到 19.8 的坐标轴上，分布在整个子图中，每个点都用一条浅色线与其批次名称相连。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"The same 24 values as bars and as dots. The values lie between 17.5 and 19.6, so bars that start "
+"at zero differ little in length. The dots use the whole width of the panel for that range and show"
+" which lots share a value. The axis of the dot plot starts at 17.4, so the reader compares the "
+"positions of the dots and not their distances from the left edge."
+msgstr ""
+"同样的 24 个数值，分别用条形和点表示。这些数值在 17.5 与 19.6 之间，因此从零开始的条形长度相差很小。各点用子图的整个宽度来表示这一范围，并显示出哪些批次的数值相同。点图的坐标轴从 "
+"17.4 开始，因此读者比较的是各点的位置，而不是它们到左边缘的距离。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Don't use cross-hatching, textures or unusual shading in the plots. This creates distracting "
+"visual vibrations. Tufte (2001) calls ink of this kind, which decorates the plot and tells the "
+"viewer nothing new about the data, :index:`chartjunk`."
+msgstr ""
+"不要在图中使用交叉阴影线、纹理或不寻常的底纹。它们会造成分散注意力的视觉振动。有些墨水只是装饰图形，并没有告诉读者任何关于数据的新内容，Tufte（2001）把这类墨水称为\\ "
+":index:`图表垃圾 <chartjunk>`\\ （\\ *chartjunk*\\ ）。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A bar plot of death rates in Virginia in 1940, per 1000 population per year. Four groups of five "
+"bars stand side by side: rural males, rural females, urban males and urban females, with one bar "
+"per age group from 50-54 to 70-74. Each age group has its own black-and-white hatch pattern: "
+"diagonal lines in two directions, a diagonal grid, horizontal lines and a square grid. It is the "
+"chapter's example of hatching that distracts from the data."
+msgstr ""
+"1940 年 Virginia 州死亡率的条形图，单位为每年每 1000 人口的死亡人数。四组条形并排排列，每组五个：农村男性、农村女性、城市男性和城市女性，每个年龄组一个条形，从 50-54 "
+"岁到 70-74 岁。每个年龄组都有自己的黑白阴影线图案：两个方向的斜线、斜网格、水平线和方格。它是本章中阴影线分散读者对数据的注意力的例子。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"A :index:`stacked bar plot <pair: stacked bar plot; visualization>` shows how each total divides "
+"into parts. Only the lowest segment starts at the axis, so the reader judges every other segment "
+"by its length, which is :ref:`less accurate than a position on a common scale "
+"<visualization_ranking_of_judgements>`. Say on the plot, or in its caption, whether a segment "
+"shows its own amount or the running total."
+msgstr ""
+":index:`堆叠条形图 <pair: stacked bar plot; visualization>`\\ "
+"显示每个总量如何分成各个部分。只有最下面的一段从坐标轴开始，因此读者只能根据长度来判断其他各段，这种判断\\ :ref:`不如判断共同标度上的位置准确 "
+"<visualization_ranking_of_judgements>`\\ 。请在图上或图注中说明，每一段显示的是它自身的数量还是累计值。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"When each category has two values, such as before and after a change, the bars can be drawn side "
+"by side, as a :index:`grouped bar plot <pair: grouped bar plot; visualization>`. A "
+":ref:`slopegraph <visualization_slopegraph>` is an alternative: it joins the two values of each "
+"category with a line, and the slope of the line shows the change."
+msgstr ""
+"当每个类别有两个数值时，例如改变之前和之后，可以把条形并排绘制，即\\ :index:`分组条形图 <pair: grouped bar plot; visualization>`\\ "
+"。另一种选择是\\ :ref:`斜率图 <visualization_slopegraph>`\\ ：它用一条线连接每个类别的两个数值，线的斜率显示了变化。"
+
+#: data-visualization/bar-plots.rst
+msgid "Use :index:`horizontal bars <pair: horizontal bar chart; visualization>` if"
+msgstr "在下列情况下，使用\\ :index:`水平条形 <pair: horizontal bar chart; visualization>`\\ ："
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"there is some ordering to the categories (it is often easier to read the category labels from top-"
+"to-bottom), or"
+msgstr "类别具有某种顺序（从上到下阅读类别标签往往更容易），或者"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"if the labels do not fit side-by-side: don't make the reader have to rotate the page to interpret "
+"the plot; rotate the plot for the reader."
+msgstr "标签无法并排放下：不要让读者为了解读图而旋转页面，而应替读者把图旋转过来。"
+
+#: data-visualization/bar-plots.rst
+msgid "You can place the labels inside the bars."
+msgstr "可以把标签放在条形内部。"
+
+#: data-visualization/bar-plots.rst
+msgid ""
+"Start the value axis at zero: the reader judges each category by the length of its bar, so bars "
+"that start at a nonzero value distort the comparison. For values that lie far from zero, a "
+":ref:`dot plot <visualization_dot_plot>` shows the differences on an axis that does not start at "
+"zero: the reader of a dot plot judges positions on a common scale, the :ref:`most accurate of the "
+"judgements <visualization_ranking_of_judgements>`."
+msgstr ""
+"数值轴从零开始：读者根据条形的长度来判断每个类别，因此从非零值开始的条形会使比较失真。对于离零很远的数值，\\ :ref:`点图 <visualization_dot_plot>`\\ "
+"可以在不从零开始的坐标轴上显示差异：点图的读者判断的是共同标度上的位置，这是\\ :ref:`最准确的一种判断 <visualization_ranking_of_judgements>`\\ 。"

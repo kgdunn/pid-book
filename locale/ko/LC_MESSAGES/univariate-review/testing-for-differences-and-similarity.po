@@ -1,0 +1,841 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for differences and similarity"
+msgstr "차이와 유사성의 검정"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "These sort of questions often arise in data analysis:"
+msgstr "데이터 분석에서는 다음과 같은 질문이 자주 생깁니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We want to change to a cheaper material, B. Does it work as well as A?"
+msgstr "더 저렴한 재료 B로 바꾸려고 합니다. B는 A만큼 좋습니까?"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We want to introduce a new catalyst B. Does it improve our product properties over the current "
+"catalyst A?"
+msgstr "새로운 촉매 B를 도입하려고 합니다. B는 현재의 촉매 A보다 제품의 물성을 개선합니까?"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Either we want to check that the data are consistent with no change, or to show that there has "
+"been a change. Notice that in both the above cases we are testing the population mean (location). "
+"Has the mean shifted or is it the same?  There are also tests for changes in variance (spread), "
+"which we will cover. We will work with an example throughout this section."
+msgstr ""
+"데이터가 변화가 없다는 것과 모순되지 않는지 확인하려는 경우도 있고, 변화가 있었음을 보이려는 경우도 있습니다. 위의 두 경우 모두 모집단 평균(위치)을 검정한다는 점에 "
+"주목하십시오. 평균이 이동했습니까, 아니면 그대로입니까? 분산(퍼짐)의 변화에 대한 검정도 있으며, 이것도 다룰 것입니다. 이 절 전체에서 하나의 예를 사용합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Example*: A process operator needs to verify that a new form of feedback control on the batch "
+"reactor leads to improved yields. Yields under the current control system, A, are compared with "
+"yields under the new system, B. The last ten runs with system A are compared to the next 10 "
+"sequential runs with system B. The data are shown in the table, and shown in graphical form as "
+"well. (Note that the box plot uses the median, while the plots on the right show the mean.)"
+msgstr ""
+"**예**: 공정 작업자는 배치 반응기에 새로운 형태의 되먹임 제어를 적용하면 수율이 개선되는지 확인해야 합니다. 현재의 제어 시스템 A에서 얻은 수율을 새로운 시스템 B에서 "
+"얻은 수율과 비교합니다. 시스템 A를 사용한 마지막 열 번의 실험을, 이어서 시스템 B를 사용한 10번의 연속된 실험과 비교합니다. 데이터는 표와 그림에 나와 있습니다. (상자"
+" 그림에는 중앙값을 사용하고, 오른쪽의 그림들에는 평균을 나타냈다는 점에 유의하십시오.)"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Three panels of the batch yield, in percent, for two trials. The left panel has a box plot for "
+"system A and one for system B. For A the median is 80.5, the box runs from 75 to 82, the whiskers "
+"from 69 to 87, and one outlier lies at 93. For B the median is 83, the box runs from 80 to 86 and "
+"the whiskers from 72 to 93. The middle panel shows the ten yields of A against the run order, with"
+" a horizontal line at their mean of 79.89. The right panel shows the ten yields of B in the same "
+"way, with a line at their mean of 82.93."
+msgstr ""
+"두 가지 시험에서 얻은 배치 수율(퍼센트)을 나타낸 세 개의 그림. 왼쪽 그림에는 시스템 A와 시스템 B의 상자 그림이 하나씩 있습니다. A는 중앙값이 80.5이고, 상자는 "
+"75에서 82까지, 수염은 69에서 87까지이며, 93에 이상치가 하나 있습니다. B는 중앙값이 83이고, 상자는 80에서 86까지, 수염은 72에서 93까지입니다. 가운데 "
+"그림은 A의 수율 열 개를 실험 순서에 대해 나타내며, 평균인 79.89에 수평선이 있습니다. 오른쪽 그림은 B의 수율 열 개를 같은 방식으로 나타내며, 평균인 82.93에 "
+"선이 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A table of 20 experiments, with the experiment number, the feedback system and the yield. "
+"Experiments 1 to 10 used system A, with yields of 92.7, 73.3, 80.5, 81.2, 87.1, 69.2, 81.9, 73.9, "
+"78.6 and 80.5: a mean of 79.89 and a standard deviation of 6.81. Experiments 11 to 20 used system "
+"B, with yields of 83.5, 78.9, 82.7, 93.2, 86.3, 74.7, 81.6, 92.4, 83.6 and 72.4: a mean of 82.93 "
+"and a standard deviation of 6.70."
+msgstr ""
+"실험 20개의 실험 번호, 되먹임 시스템, 수율을 나타낸 표. 실험 1부터 10까지는 시스템 A를 사용했으며, 수율은 92.7, 73.3, 80.5, 81.2, 87.1, "
+"69.2, 81.9, 73.9, 78.6, 80.5입니다. 평균은 79.89이고 표준편차는 6.81입니다. 실험 11부터 20까지는 시스템 B를 사용했으며, 수율은 83.5, "
+"78.9, 82.7, 93.2, 86.3, 74.7, 81.6, 92.4, 83.6, 72.4입니다. 평균은 82.93이고 표준편차는 6.70입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We address the question of whether or not there was a *significant difference* between system A "
+"and B. A significant difference means that when system B is compared to a suitable reference, that"
+" the data give strong evidence that the long run implementation of B will lead, in general, to a "
+"different yield (%). We want to be sure that any change in the 10 runs under system B were not "
+"*only due to chance*, because system B will cost us $100,000 to install, and $20,000 in annual "
+"software license fees."
+msgstr ""
+"시스템 A와 B 사이에 **유의한 차이**\\ (*significant difference*)가 있었는지 여부를 다룹니다. 유의한 차이란, 시스템 B를 적절한 기준과 비교했을 "
+"때, B를 장기적으로 적용하면 일반적으로 수율(%)이 달라질 것이라는 강한 증거를 데이터가 제공한다는 뜻입니다. 시스템 B를 사용한 10번의 실험에서 나타난 변화가 "
+"**우연만으로** 생긴 것이 아님을 확인하고자 합니다. 시스템 B를 설치하는 데 100,000달러가 들고, 소프트웨어 라이선스 비용으로 매년 20,000달러가 들기 때문입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"*Note*: those with a traditional statistical background will recognize the yield example as a "
+":index:`one-sided <single: hypothesis test; one-sided>` :index:`hypothesis test <single: "
+"hypothesis test>`, because it asks only whether system B gives a significant increase. Rather than"
+" casting the calculation as a formal hypothesis test with a fixed cut-off, we report the "
+"probability of seeing a difference at least as large as the observed one when system B has no "
+"effect; the underlying calculation is the same. That probability lets you weigh the risk against "
+"the cost of the change, instead of returning a clear-cut yes/no answer. The two-sided question, "
+"whether B changes the result in either direction, is answered with a confidence interval :ref:`at "
+"the end of this section <univariate-difference-confidence-interval>`."
+msgstr ""
+"**참고**: 전통적인 통계학을 배운 사람은 수율의 예가 :index:`단측 <single: hypothesis test; one-sided>` :index:`가설검정 "
+"<single: hypothesis test>`\\ 임을 알아볼 것입니다. 시스템 B가 유의한 증가를 가져오는지만 묻기 때문입니다. 여기서는 고정된 기준선이 있는 정식 "
+"가설검정으로 계산을 표현하는 대신, 시스템 B에 효과가 없을 때 관측된 것만큼 큰 차이 또는 그보다 더 큰 차이가 나올 확률을 제시합니다. 바탕이 되는 계산은 같습니다. 이 "
+"확률을 사용하면 명확한 예/아니요의 답을 얻는 대신 위험을 변경 비용과 비교하여 따져 볼 수 있습니다. B가 어느 방향으로든 결과를 바꾸는지를 묻는 양측 질문은 :ref:`이 "
+"절의 끝 <univariate-difference-confidence-interval>`\\ 에서 신뢰구간으로 답합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "There are two main ways to test for a significant increase or significant decrease."
+msgstr "유의한 증가나 유의한 감소를 검정하는 주된 방법은 두 가지입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison to a long-term reference set"
+msgstr "장기간의 기준 집합과 비교"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Continuing the above example we can compare the past 10 runs from system B with the 10 runs from "
+"system A. The average difference between these runs is :math:`\\overline{x}_B - \\overline{x}_A = "
+"82.93 - 79.89 = 3.04` units of improved yield. Now, if we have a long-term reference data set "
+"available, we can compare if any 10 historical, sequential runs from system A, followed by another"
+" 10 historical, sequential runs under system A had a difference that was this great. If not, then "
+"the difference seen with system B is unlikely to be caused by chance alone."
+msgstr ""
+"위의 예를 계속하면, 시스템 B의 지난 10번의 실험을 시스템 A의 10번의 실험과 비교할 수 있습니다. 이 실험들의 평균 차이는 :math:`\\overline{x}_B - "
+"\\overline{x}_A = 82.93 - 79.89 = 3.04` 단위의 수율 향상입니다. 장기간의 기준 데이터 집합(*reference set*)이 있으면, 과거에 "
+"시스템 A에서 연속으로 한 10번의 실험과 그 뒤에 이어서 시스템 A에서 연속으로 한 또 다른 10번의 실험 사이에 이만큼 큰 차이가 있었던 적이 있는지 비교할 수 있습니다. "
+"그런 적이 없으면, 시스템 B에서 나타난 차이가 우연만으로 생겼을 가능성은 낮습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Here's the procedure:"
+msgstr "절차는 다음과 같습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Imagine that we have 300 historical data points from this system, tabulated in time order: yield "
+"from batch 1, 2, 3 ... (the data are available on the `website <https://openmv.net/info/batch-"
+"yields>`_)."
+msgstr ""
+"이 시스템에서 얻은 과거 데이터 점 300개가 시간 순서대로 표에 정리되어 있다고 합시다. 배치 1, 2, 3 ...의 수율입니다(데이터는 `웹사이트 "
+"<https://openmv.net/info/batch-yields>`__\\ 에서 구할 수 있습니다)."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Calculate the average yields from batches 1 to 10. Then calculate the average yield from batches "
+"11 to 20. Notice that this is exactly like the experiment we performed when we acquired data for "
+"system B: two groups of 10 batches, with the groups formed from sequential batches."
+msgstr ""
+"배치 1부터 10까지의 평균 수율을 계산합니다. 그다음 배치 11부터 20까지의 평균 수율을 계산합니다. 이는 시스템 B의 데이터를 얻을 때 한 실험과 똑같다는 점에 "
+"주목하십시오. 즉 연속된 배치로 이루어진, 배치 10개씩의 두 그룹입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now subtract these two averages: (group average 11 to 20) minus (group average 1 to 10)."
+msgstr "이제 두 평균의 차이를 구합니다: (11부터 20까지의 그룹 평균) 빼기 (1부터 10까지의 그룹 평균)."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Repeat steps 2 and 3, but use batches 2 to 11 and 12 to 21. Repeat until all historical batch data"
+" are used up, i.e. batches 281 to 290 and 291 to 300. The plot below can be drawn, one point for "
+"each of these difference values."
+msgstr ""
+"2단계와 3단계를 반복하되, 배치 2부터 11까지와 배치 12부터 21까지를 사용합니다. 과거의 배치 데이터를 모두 사용할 때까지, 즉 배치 281부터 290까지와 배치 "
+"291부터 300까지를 사용할 때까지 반복합니다. 이 차이 값마다 점을 하나씩 찍으면 아래의 그림을 그릴 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A dot plot of 281 values, the difference between the means of two adjacent groups of 10 batches, "
+"on an axis from -10 to 10. The dots pile up around 0 and lie between about -6 and 9. A vertical "
+"line stands at 3.04, and the dots at or beyond it are drawn in another colour. A note reads: 31 of"
+" 281 differences are at 3.04 or beyond (11%)."
+msgstr ""
+"서로 이웃한 배치 10개씩의 두 그룹의 평균 차이 281개를 -10에서 10까지의 축에 나타낸 점 그림. 점들은 0 주변에 쌓여 있으며 약 -6과 9 사이에 있습니다. "
+"3.04에 세로선이 있고, 그 선 위에 있거나 그보다 큰 점들은 다른 색으로 나타냈습니다. 31 of 281 differences are at 3.04 or beyond "
+"(11%)(세로선의 값 이상인 차이의 개수와 비율)라는 메모가 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The vertical line at 3.04 is the difference value recorded between system B and system A.  From "
+"this we can see that historically, 31 out of the 281 differences, about 11%, had a value of 3.04 "
+"or greater, in comparisons where nothing had been changed. So a difference as large as the one we "
+"saw for system B is not unusual for the unchanged process. The 11% is not the probability that "
+"system B is no better than system A. Given this information, we can now judge, if the improved "
+"control system will be economically viable and judge, based on internal company criteria, if this "
+"is a suitable investment, also considering that an unchanged process produces a difference this "
+"large about 1 time in 9."
+msgstr ""
+"3.04에 있는 세로선은 시스템 B와 시스템 A 사이에서 기록된 차이 값입니다. 이 그림에서, 과거에 아무것도 변경하지 않은 비교에서도 281개의 차이 가운데 31개, 즉 약 "
+"11%가 3.04 이상이었음을 알 수 있습니다. 따라서 시스템 B에서 본 것만큼 큰 차이는 변경하지 않은 공정에서도 드물지 않습니다. 이 11%는 시스템 B가 시스템 A보다 "
+"나을 것이 없을 확률이 아닙니다. 이 정보가 있으면 개선된 제어 시스템이 경제적으로 타당한지 판단할 수 있고, 회사의 내부 기준에 따라 이것이 적절한 투자인지 판단할 수 "
+"있습니다. 이때 변경하지 않은 공정에서도 이만큼 큰 차이가 약 9번에 1번 나온다는 점도 고려합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Notice that no assumption of independence or any form of distributions was required for this work!"
+" The only assumption made is that the historical data are relevant. We might know this if, for "
+"example, no substantial modification was made to the batch system for the duration over which the "
+"300 samples were acquired. If however, a different batch recipe were used for sample 200 onwards, "
+"then we may have to discard those first 200 samples: it is not fair to judge control system B to "
+"the first 200 samples under system A, when a different operating procedure was in use."
+msgstr ""
+"이 작업에는 독립성이나 어떤 형태의 분포에 대한 가정도 필요하지 않았다는 점에 주목하십시오! 유일한 가정은 과거 데이터가 적절하다는 것입니다. 예를 들어 표본 300개를 얻은 "
+"기간 동안 배치 시스템을 크게 변경하지 않았다면 이를 알 수 있습니다. 그러나 표본 200부터 다른 배치 레시피를 사용했다면 처음 200개의 표본을 제외해야 할 수도 있습니다."
+" 다른 운전 절차를 사용하던 때에 시스템 A에서 얻은 처음 200개의 표본을 기준으로 제어 시스템 B를 판단하는 것은 공정하지 않습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to summarize: we can use a historical data set if it is relevant. And there are no assumptions "
+"of independence or shape of the distribution, e.g. a normal distribution."
+msgstr "요약하면, 과거 데이터 집합이 적절하면 사용할 수 있습니다. 그리고 독립성이나 분포의 모양(예: 정규분포)에 대한 가정은 없습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"In fact, for this example, the data were not independent, they were autocorrelated. There was a "
+"relationship from one batch to the next: :math:`x[k] = \\phi x[k-1] + a[k]`, where :math:`x[k]` is"
+" the deviation of the yield of batch :math:`k` from the long-term mean of 79.9, with :math:`\\phi "
+"= -0.3`, and  :math:`a[k] \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)`. As an aside "
+"you can simulate your own set of autocorrelated data using this code:"
+msgstr ""
+"사실 이 예의 데이터는 독립이 아니라 자기상관이 있었습니다. 한 배치와 다음 배치 사이에 :math:`x[k] = \\phi x[k-1] + a[k]`\\ 라는 관계가 "
+"있었습니다. 여기서 :math:`x[k]`\\ 는 배치 :math:`k`\\ 의 수율이 장기 평균 79.9에서 벗어난 편차이고, :math:`\\phi = -0.3`\\ 이며,"
+" :math:`a[k] \\sim \\mathcal{N}\\left(\\mu=0, \\sigma^2=6.7^2\\right)`\\ 입니다. 참고로 다음 코드를 사용하면 "
+"자기상관이 있는 데이터를 직접 시뮬레이션할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We can visualize this :index:`autocorrelation` by plotting the values of :math:`x[k]` against "
+":math:`x[k+1]`:"
+msgstr ":math:`x[k]`\\ 의 값을 :math:`x[k+1]`\\ 에 대해 그리면 이 :index:`자기상관 <autocorrelation>`\\ 을 시각화할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A scatter plot titled Autocorrelation between successive batch yields: the yield of batch k + 1 "
+"against the yield of batch k, both in percent on axes from 60 to 100. A LOWESS trend line slopes "
+"downwards, from about 87% at the left to about 74% at the right."
+msgstr ""
+"제목이 Autocorrelation between successive batch yields(연속한 배치 수율 사이의 자기상관)인 산점도: 배치 k의 수율에 대한 배치 k + "
+"1의 수율이며, 두 축 모두 퍼센트 단위로 60에서 100까지입니다. LOWESS 추세선이 왼쪽의 약 87%에서 오른쪽의 약 74%까지 아래로 기울어 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "We can immediately see the data are **not independent**, because the slope is non-zero."
+msgstr "기울기가 영이 아니므로 데이터가 **독립이 아님**\\ 을 바로 알 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Comparison when a reference set is not available"
+msgstr "기준 집합이 없을 때의 비교"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A reference data set may not always be available; we may only have the data from the 20 "
+"experimental runs (10 from system A and 10 from B) and nothing else. We can proceed to compare the"
+" data, but we will require a strong assumption of random sampling (independence), which is often "
+"not valid in engineering data sets. Fortunately, engineering data sets are usually large - we are "
+"good at collecting data - so the methodology in the preceding section on using a reference set, is"
+" greatly preferred, when possible."
+msgstr ""
+"기준 데이터 집합을 항상 사용할 수 있는 것은 아닙니다. 20번의 실험(A 시스템에서 10번, B 시스템에서 10번)에서 얻은 데이터만 있고 다른 것은 없을 수도 있습니다. "
+"그래도 데이터를 비교할 수는 있지만, 무작위 표본추출(독립성)이라는 강한 가정이 필요하며, 이 가정은 공학 데이터 집합에서는 흔히 성립하지 않습니다. 다행히 공학 데이터 집합은"
+" 대개 크므로(우리는 데이터를 잘 수집합니다), 가능하면 기준 집합을 사용하는 앞부분의 방법을 훨씬 더 권합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"How could the assumption of independence (random sampling) be made more realistically?  How is the"
+" :index:`lack of independence <single: independence; lack of>` detrimental?  We show below that "
+"the assumption of independence is made twice: the samples within group A and B must be "
+"independent; furthermore, the samples between the groups should be independent. But first we have "
+"to understand why the assumption of independence is required, by understanding the usual approach "
+"for estimating if differences are significant or not."
+msgstr ""
+"독립성(무작위 표본추출) 가정을 어떻게 하면 더 현실에 맞게 할 수 있을까요? :index:`독립성의 결여 <single: independence; lack of>`\\ 는 "
+"어떤 점에서 해롭습니까? 아래에서는 독립성 가정이 두 번 사용된다는 것을 보입니다. 그룹 A와 그룹 B 각각의 안에 있는 표본들이 서로 독립이어야 하고, 나아가 두 그룹 사이의"
+" 표본들도 독립이어야 합니다. 그러나 먼저 독립성 가정이 왜 필요한지 이해해야 하며, 이를 위해 차이가 유의한지 여부를 추정하는 일반적인 방법을 살펴봅니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual approach for assessing if the difference between :math:`\\overline{x}_B - "
+"\\overline{x}_A` is significant follows this approach:"
+msgstr ":math:`\\overline{x}_B - \\overline{x}_A`\\ 라는 차이가 유의한지 평가하는 일반적인 방법은 다음과 같습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have been independently sampled from their respective "
+"populations."
+msgstr "표본 A와 표본 B의 데이터가 각각의 모집단에서 독립적으로 추출되었다고 가정합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assume the data for sample A and sample B have the same population variance, :math:`\\sigma_A = "
+"\\sigma_B = \\sigma` (there is a :ref:`test for this <univariate_pooled_variance>`)."
+msgstr ""
+"표본 A와 표본 B의 데이터의 모집단 분산이 같다고, 즉 :math:`\\sigma_A = \\sigma_B = \\sigma`\\ 라고 가정합니다(이에 대한 :ref:`검정 "
+"<univariate_pooled_variance>`\\ 이 있습니다)."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let sample A come from a population with mean :math:`\\mu_A` and sample B from a population with "
+"mean :math:`\\mu_B`."
+msgstr "표본 A는 평균이 :math:`\\mu_A`\\ 인 모집단에서, 표본 B는 평균이 :math:`\\mu_B`\\ 인 모집단에서 나왔다고 합시다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Because the samples within each group are independent, the variance of each average is:"
+msgstr "각 그룹 안의 표본들이 서로 독립이므로, 각 평균의 분산은 다음과 같습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Assuming independence again, but this time between groups, this implies the average of each sample"
+" group is independent, i.e. :math:`\\overline{x}_A` and :math:`\\overline{x}_B` are independent of"
+" each other. This allows us to write:"
+msgstr ""
+"이번에는 그룹 사이에 대해 다시 독립성을 가정하면, 각 표본 그룹의 평균들이 독립임을 뜻합니다. 즉 :math:`\\overline{x}_A`\\ 와 "
+":math:`\\overline{x}_B`\\ 는 서로 독립입니다. 그러면 다음과 같이 쓸 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the central limit theorem, even if the samples in A and the samples in B are non-normal, the"
+" sample averages :math:`\\overline{x}_A` and :math:`\\overline{x}_B` will be more normal as the "
+"sample size becomes progressively larger. So the difference between these means will also be more "
+"normal: :math:`\\overline{x}_B - \\overline{x}_A`. Now express this difference in the form of a "
+":math:`z`-deviate (:index:`standard form`):"
+msgstr ""
+"중심극한정리에 따르면, A의 표본과 B의 표본이 정규분포를 따르지 않더라도 표본 크기가 점점 커질수록 표본 평균 :math:`\\overline{x}_A`\\ 와 "
+":math:`\\overline{x}_B`\\ 는 정규분포에 더 가까워집니다. 따라서 이 평균들의 차이 :math:`\\overline{x}_B - "
+"\\overline{x}_A`\\ 도 정규분포에 더 가까워집니다. 이제 이 차이를 :math:`z`-편차의 형태(:index:`표준형 <standard form>`)로 "
+"나타냅니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We could ask, what is the probability of seeing a :math:`z` value from equation :eq:`zvalue-for-"
+"difference` of that magnitude?  Recall that this :math:`z`-value is the equivalent of "
+":math:`\\overline{x}_B - \\overline{x}_A`, expressed in deviation form, and we are interested if "
+"this difference is due to chance. So we should ask, what is the probability of getting a value of "
+":math:`z` **greater** than this, or **smaller** that this, depending on the case?"
+msgstr ""
+"식 :eq:`zvalue-for-difference`\\ 에서 이 정도 크기의 :math:`z` 값이 나올 확률은 얼마인지 물을 수 있습니다. 이 :math:`z`-값은 "
+":math:`\\overline{x}_B - \\overline{x}_A`\\ 를 편차의 형태로 나타낸 것이며, 우리의 관심은 이 차이가 우연에 의한 것인지 여부라는 점을 "
+"떠올리십시오. 따라서 우리가 물어야 할 것은, 경우에 따라 이보다 **큰** 또는 이보다 **작은** :math:`z` 값을 얻을 확률이 얼마인가 하는 것입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The only question that remains is what is a suitable value for :math:`\\sigma`?  As we have seen "
+"before, when we have a large enough reference set, then we can use the value of :math:`\\sigma` "
+"from the historical data, called an *external estimate*. Or we can use an *internal estimate* of "
+"spread; both approaches are discussed below."
+msgstr ""
+"이제 남은 질문은 :math:`\\sigma`\\ 의 적절한 값이 무엇인가 하는 것뿐입니다. 앞에서 보았듯이 충분히 큰 기준 집합이 있으면 과거 데이터에서 얻은 "
+":math:`\\sigma` 값을 사용할 수 있으며, 이를 **외부 추정치**\\ (*external estimate*)라고 합니다. 또는 퍼짐의 **내부 추정치**\\ "
+"(*internal estimate*)를 사용할 수도 있습니다. 두 방법은 모두 아래에서 설명합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Now we know the approach required, using the above 6 steps, to determine if there was a "
+"significant difference. And we know the assumptions that are required: normally distributed and "
+"independent samples. But how can we be sure our data are independent?  This is the most critical "
+"aspect, so let's look at a few cases and discuss, then we will return to our example and calculate"
+" the :math:`z`-values with both an *external* and *internal* estimate of spread."
+msgstr ""
+"이제 위의 6단계를 사용하여 유의한 차이가 있었는지 판단하는 방법을 알았습니다. 그리고 필요한 가정이 정규분포를 따르고 서로 독립인 표본이라는 것도 알았습니다. 그러나 데이터가"
+" 독립이라는 것을 어떻게 확신할 수 있습니까? 이것이 가장 중요한 점이므로, 몇 가지 경우를 살펴보고 논의한 다음 예제로 돌아가서 퍼짐의 **외부** 추정치와 **내부** "
+"추정치를 모두 사용하여 :math:`z`-값을 계산하겠습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Discuss whether these experiments would lead to :index:`independent data <single: independence>` "
+"or not, and how we might improve the situation."
+msgstr "다음 실험들에서 :index:`독립인 데이터 <single: independence>`\\ 가 나오는지 여부와, 상황을 어떻게 개선할 수 있는지 논의하십시오."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing a new coating to repel moisture. The coating is applied to packaging sheets that "
+"are already hydrophobic, however this coating enhances the moisture barrier property of the sheet."
+" In the lab, we take a large packaging sheet and divide it into 16 blocks. We coat the sheet as "
+"shown in the figure and then use the :math:`n_A=8` and :math:`n_B=8` values of hydrophobicity to "
+"judge if coating B is better than coating A."
+msgstr ""
+"수분을 밀어내는 새로운 코팅을 시험하고 있습니다. 이 코팅은 이미 소수성인 포장용 시트에 적용하며, 시트의 수분 차단성을 높여 줍니다. 실험실에서 큰 포장용 시트 한 장을 "
+"16개의 블록으로 나눕니다. 그림과 같이 시트를 코팅한 다음, 소수성 값 :math:`n_A=8`\\ 개와 :math:`n_B=8`\\ 개를 사용하여 코팅 B가 코팅 A보다 "
+"좋은지 판단합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A square sheet divided into a grid of four rows and four columns. The eight squares in the top two"
+" rows are labelled A, and the eight squares in the bottom two rows are labelled B."
+msgstr "네 행과 네 열의 격자로 나눈 정사각형 시트. 위쪽 두 행의 정사각형 여덟 개에는 A, 아래쪽 두 행의 정사각형 여덟 개에는 B라고 표시되어 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Some problems with this approach:"
+msgstr "이 방법에는 다음과 같은 몇 가지 문제가 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The packaging sheet to which the new coating is applied may not be uniform. The sheet is already "
+"hydrophobic, but the hydrophobicity is probably not evenly spread over the sheet, nor are any of "
+"the other physical properties of the sheet. When we measure the moisture repelling property with "
+"the different coatings applied, we will not have an accurate measure of whether coating A or B "
+"worked better. We must randomly assign blocks A and B on the packaging sheet."
+msgstr ""
+"새로운 코팅을 적용하는 포장용 시트가 균일하지 않을 수 있습니다. 시트는 이미 소수성이지만, 소수성이 시트 전체에 고르게 분포하지 않을 가능성이 높고, 시트의 다른 물리적 "
+"성질도 마찬가지입니다. 서로 다른 코팅을 적용하여 수분을 밀어내는 성질을 측정하면, 코팅 A와 B 가운데 어느 것이 더 나았는지 정확하게 측정할 수 없습니다. 포장용 시트 위의"
+" 블록에 A와 B를 무작위로 배정해야 합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Even so, this may still be inadequate, because what if the packaging sheet selected has overly "
+"high or low hydrophobicity (i.e. it is not representative of regular packaging sheets). What "
+"should be done is that random packaging sheets should be selected, and they should be selected "
+"across different lots from the sheet supplier (sheets within one lot are likely to be more similar"
+" than between lots). Then on each sheet we apply coatings A and B, in a random order on each "
+"sheet."
+msgstr ""
+"그렇게 하더라도 여전히 충분하지 않을 수 있습니다. 선택한 포장용 시트의 소수성이 지나치게 높거나 낮을 수 있기 때문입니다(즉 일반적인 포장용 시트를 대표하지 않을 수 "
+"있습니다). 포장용 시트를 무작위로 선택해야 하며, 시트 공급업체의 서로 다른 로트에 걸쳐 선택해야 합니다(한 로트 안의 시트들은 서로 다른 로트의 시트들보다 더 비슷할 "
+"가능성이 높습니다). 그다음 각 시트에 코팅 A와 B를 무작위 순서로 적용합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is tempting to apply coating A and B to one half of the various sheets and measure the "
+"*difference* between the moisture repelling values from each half. It is tempting because this "
+"approach would cancel out any base variation between different sheets, as long as that variation "
+"is present across the entire sheet. Then we can go on to assess if this difference is significant."
+msgstr ""
+"여러 시트의 절반에는 코팅 A를, 나머지 절반에는 코팅 B를 적용하고, 두 절반에서 얻은 수분을 밀어내는 값의 **차이**\\ 를 측정하고 싶어질 수 있습니다. 시트 사이의 "
+"기본적인 변동이 시트 전체에 걸쳐 나타나는 한, 이 방법을 사용하면 그 변동이 상쇄되기 때문입니다. 그다음 이 차이가 유의한지 평가할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"There is nothing wrong with this methodology, however, there is a different, specific test for "
+"paired data, covered in a :ref:`later section <univariate_paired_tests>`. If you use the above "
+"test, you violate the assumption in step 5, which requires that :math:`\\overline{x}_A` and "
+":math:`\\overline{x}_B` be independent. Values within group A and B are independent, but not their"
+" sample averages, because the two halves of a sheet share that sheet's properties."
+msgstr ""
+"이 방법에는 잘못된 점이 없습니다. 그러나 짝을 이룬 데이터에는 별도의 전용 검정이 있으며, :ref:`뒤의 절 <univariate_paired_tests>`\\ 에서 "
+"다룹니다. 위의 검정을 사용하면 :math:`\\overline{x}_A`\\ 와 :math:`\\overline{x}_B`\\ 가 독립이어야 한다는 5단계의 가정을 위반하게 "
+"됩니다. 그룹 A와 그룹 B 안의 값들은 독립이지만 그 표본 평균들은 독립이 아닙니다. 한 시트의 두 절반은 그 시트의 성질을 공유하기 때문입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We are testing an alternative, cheaper raw material in our process, but want to be sure our "
+"product's final properties are unaffected. Our raw material dispensing system will need to be "
+"modified to dispense material B. This requires the production line to be shut down for 15 hours "
+"while the new dispenser, lent from the supplier, is installed. The new supplier has given us 8 "
+"representative batches of their new material to test, and each test will take 3 hours. We are "
+"inclined to run these 8 batches over the weekend: set up the dispenser on Friday night (15 hours),"
+" run the tests from Saturday noon to Sunday noon, then return the line back to normal for Monday's"
+" shift. How might we violate the assumptions required by the data analysis steps above when we "
+"compare 8 batches of material A (collected on Thursday and Friday) to the 8 batches from material "
+"B (from the weekend)?  What might we do to avoid these problems?"
+msgstr ""
+"공정에서 더 저렴한 대체 원료를 시험하고 있으며, 제품의 최종 물성이 영향을 받지 않는지 확인하고자 합니다. 재료 B를 투입하려면 원료 투입 시스템을 개조해야 합니다. 그러려면"
+" 공급업체가 빌려준 새 투입기를 설치하는 동안 생산 라인을 15시간 동안 멈추어야 합니다. 새 공급업체는 시험용으로 새 재료의 대표적인 배치 8개를 주었으며, 각 시험에는 "
+"3시간이 걸립니다. 우리는 이 8개 배치를 주말에 시험하려고 합니다. 금요일 밤에 투입기를 설치하고(15시간), 토요일 정오부터 일요일 정오까지 시험한 다음, 월요일 근무를 "
+"위해 라인을 정상 상태로 되돌립니다. 재료 A의 배치 8개(목요일과 금요일에 수집)를 재료 B의 배치 8개(주말에 수집)와 비교할 때, 위의 데이터 분석 단계에 필요한 가정을 "
+"어떻게 위반하게 될 수 있습니까? 이런 문제를 피하려면 어떻게 해야 합니까?"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The 8 tests are run sequentially, so **any changes** in conditions between these 8 runs and the 8 "
+"runs from material A will be :index:`confounded <single: confounding>` (confused) in the results. "
+"List some actual scenarios how confounding between the weekday and weekend experiments occur:"
+msgstr ""
+"8번의 시험을 순차적으로 수행하므로, 이 8번의 실험과 재료 A의 8번의 실험 사이에 생긴 조건의 **모든 변화**\\ 가 결과에서 :index:`교락 <single: "
+"confounding>`\\ 됩니다(서로 뒤섞여 구별할 수 없게 됩니다). 평일 실험과 주말 실험 사이에 교락이 일어나는 실제 상황을 몇 가지 들어 보십시오."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"For example, the staff running the equipment on the weekend are likely not the same staff that run"
+" the equipment on weekdays."
+msgstr "예를 들어 주말에 장비를 운전하는 직원은 평일에 장비를 운전하는 직원과 다를 가능성이 높습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The change in the dispenser may have inadvertently modified other parts of the process, and in "
+"fact the dispenser itself might be related to product quality."
+msgstr "투입기를 변경하면서 의도하지 않게 공정의 다른 부분이 바뀌었을 수 있으며, 투입기 자체가 제품 품질과 관련되어 있을 수도 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The samples from the tests will be collected and only analyzed in the lab on Monday, whereas the "
+"samples from material A are usually analyzed on the same day: that waiting period may degrade the "
+"sample."
+msgstr "시험에서 얻은 시료는 수집해 두었다가 월요일에야 실험실에서 분석하지만, 재료 A의 시료는 보통 당일에 분석합니다. 그 대기 시간 동안 시료가 변질될 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This confounding with all these other, potential factors means that we will not be able to "
+"determine whether material B caused a true difference, or whether it was due to the other "
+"conditions."
+msgstr "이러한 다른 모든 잠재적 요인과 교락되면, 재료 B가 실제로 차이를 일으켰는지 아니면 다른 조건 때문이었는지 판단할 수 없게 됩니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"It is certainly expensive and impractical to randomize the runs in this case. "
+":index:`Randomization` would mean we randomly run the 16 tests, with the A and B chosen in random "
+"order, e.g. ``A B A B A A B B A A B B B A B A``. This particular randomization sequence would "
+"require changing the dispenser 10 times."
+msgstr ""
+"이 경우에 실험을 무작위화하는 것은 분명히 비용이 많이 들고 비현실적입니다. :index:`무작위화 <Randomization>`\\ 란 A와 B를 무작위 순서로 선택하여 "
+"16번의 시험을 무작위로 수행하는 것을 뜻합니다. 예를 들면 ``A B A B A A B B A A B B B A B A``\\ 입니다. 이 무작위 순서대로 하려면 투입기를 "
+"10번 교체해야 합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"One suboptimal sequence of running the system is ``A A A A B B B B A A A A B B B B``. This "
+"requires changing the dispenser 4 times (one extra change to get the system back to material A). "
+"We run each (``A A A A B B B B``) sequence on two different weekends, changing the operating staff"
+" between the two groups of 8 runs, making sure the sample analysis follows the usual protocols: so"
+"  we reduce the chance of confounding the results."
+msgstr ""
+"최적은 아니지만 시스템을 운전하는 한 가지 순서는 ``A A A A B B B B A A A A B B B B``\\ 입니다. 이 순서에서는 투입기를 4번 교체해야 "
+"합니다(시스템을 재료 A로 되돌리기 위한 추가 교체 한 번 포함). 각 순서(``A A A A B B B B``)를 서로 다른 두 번의 주말에 수행하고, 8번씩의 두 실험 그룹"
+" 사이에 운전 담당자를 바꾸며, 시료 분석은 평소의 절차를 따르도록 합니다. 그러면 결과가 교락될 가능성이 줄어듭니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Randomization might be expensive and time-consuming in some studies, but it is the insurance we "
+"require to avoid being misled. These two examples demonstrate this principle: **block what you can"
+" and randomize what you cannot** (see :index:`blocking <single: blocking; in experimental "
+"design>`). We will review these concepts again in the :ref:`design and analysis of experiments "
+"section <SECTION-design-analysis-experiments>`. If the change being tested is expected to improve "
+"the process, then we must follow these precautions to avoid a process upgrade/modification  that "
+"does not lead to the expected improvement; or the converse - a missed opportunity of implementing "
+"a change for the better."
+msgstr ""
+"어떤 연구에서는 무작위화에 비용과 시간이 많이 들 수 있지만, 잘못된 결론을 피하려면 필요한 보험입니다. 이 두 예는 다음 원칙을 보여 줍니다. **블록화할 수 있는 것은 "
+"블록화하고, 블록화할 수 없는 것은 무작위화하십시오**\\ (:index:`블록화 <single: blocking; in experimental design>` 참조). 이 "
+"개념들은 :ref:`실험의 설계와 분석에 대한 장 <SECTION-design-analysis-experiments>`\\ 에서 다시 살펴봅니다. 시험하는 변경이 공정을 개선할"
+" 것으로 예상된다면, 기대한 개선으로 이어지지 않는 공정 개량이나 변경을 피하기 위해 이러한 주의 사항을 따라야 합니다. 그 반대인, 더 나은 변경을 적용할 기회를 놓치는 것을"
+" 피하기 위해서도 마찬가지입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "External and internal estimates of spread"
+msgstr "퍼짐의 외부 추정치와 내부 추정치"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"So to recap the progress so far, we are aiming to test if there is a *significant, long-term "
+"difference* between two systems: A and B. We showed the most reliable way to test this difference "
+"is to compare it with a body of historical data, with the comparison made in the same way as when "
+"the data from system A and B were acquired; this requires no additional assumptions, and even "
+"allows one to run experiments for system B in a **non-independent** way."
+msgstr ""
+"지금까지의 내용을 정리하면, 우리의 목적은 두 시스템 A와 B 사이에 **유의하고 장기적인 차이**\\ 가 있는지 검정하는 것입니다. 이 차이를 검정하는 가장 신뢰할 수 있는 "
+"방법은, 시스템 A와 B의 데이터를 얻었을 때와 같은 방식으로 많은 과거 데이터와 비교하는 것임을 보였습니다. 이 방법에는 추가적인 가정이 필요하지 않으며, 시스템 B의 실험을"
+" **독립이 아닌** 방식으로 수행하는 것도 허용됩니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"But, because we do not always have a large and relevant body of data available, we can calculate "
+"the difference between A and B and test if this difference could have occurred by chance alone. "
+"For that we use equation :eq:`zvalue-for-difference`, but we need an estimate of the spread, "
+":math:`\\sigma`."
+msgstr ""
+"그러나 많은 양의 적절한 데이터를 항상 사용할 수 있는 것은 아니므로, A와 B의 차이를 계산하고 이 차이가 우연만으로 생길 수 있었는지 검정할 수 있습니다. 이를 위해 식 "
+":eq:`zvalue-for-difference`\\ 를 사용하지만, 퍼짐 :math:`\\sigma`\\ 의 추정치가 필요합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**External estimate of spread**"
+msgstr "**퍼짐의 외부 추정치**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The question we turn to now is what value to use for :math:`\\sigma`  in equation :eq:`zvalue-for-"
+"difference`. We got to that equation by assuming we have no historical, external data. But what if"
+" we did have some external data?  We could at least estimate :math:`\\sigma` from that.  For "
+"example, the 300 historical batch yields has :math:`\\sigma = 6.61`."
+msgstr ""
+"이제 식 :eq:`zvalue-for-difference`\\ 의 :math:`\\sigma`\\ 에 어떤 값을 사용할 것인가 하는 문제로 넘어갑니다. 우리는 과거의 외부 "
+"데이터가 없다고 가정하고 그 식에 도달했습니다. 그러나 외부 데이터가 있다면 어떻습니까? 적어도 그 데이터에서 :math:`\\sigma`\\ 를 추정할 수 있습니다. 예를 "
+"들어 과거의 배치 수율 300개에서는 :math:`\\sigma = 6.61`\\ 입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Check the probability of obtaining the :math:`z`-value in :eq:`zvalue-for-difference` by using the"
+" hypothesis that the value :math:`\\mu_B - \\mu_A = 0`. In other words we are making a statement, "
+"or a test of significance. Then we calculate this :math:`z`-value and its associated *cumulative "
+"probability*:"
+msgstr ""
+":math:`\\mu_B - \\mu_A = 0`\\ 이라는 가설을 사용하여 식 :eq:`zvalue-for-difference`\\ 의 :math:`z`-값을 얻을 확률을 "
+"확인합니다. 다시 말해 하나의 진술, 즉 유의성 검정을 하는 것입니다. 그다음 이 :math:`z`-값과 그에 해당하는 **누적확률**\\ 을 계산합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of seeing a :math:`z`-value from :math:`-\\infty` up to 1.03 is 84.8% (use "
+"``norm.cdf(1.03)`` from ``scipy.stats``). But we are interested in the probability of obtaining a "
+":math:`z`-value **larger** than this. Why?  Because :math:`z=0` represents no improvement, and a "
+"value of :math:`z<0` would mean that system B is worse than system A. So what are the chances of "
+"obtaining a :math:`z`-value of 1.03 or larger?  It is (100-84.8)% = 15.2%, which means that a "
+"difference at least as large as system B's occurs in 15.2% of cases when system B has no effect."
+msgstr ""
+":math:`z`-값이 :math:`-\\infty`\\ 에서 1.03까지 사이에 있을 확률은 84.8%입니다(``scipy.stats``\\ 의 "
+"``norm.cdf(1.03)``\\ 을 사용하십시오). 그러나 우리의 관심은 이보다 **큰** :math:`z`-값을 얻을 확률입니다. 왜 그럴까요? :math:`z=0`\\"
+" 은 개선이 없음을 나타내고, :math:`z<0`\\ 인 값은 시스템 B가 시스템 A보다 나쁘다는 뜻이기 때문입니다. 그러면 1.03 이상의 :math:`z`-값을 얻을 "
+"확률은 얼마입니까? (100-84.8)% = 15.2%입니다. 이는 시스템 B에 효과가 없을 때, 적어도 시스템 B에서 나온 것만큼 큰 차이가 15.2%의 경우에 나타난다는 "
+"뜻입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"We interpret this number of \"15.2%\" in the summary section, but let's finally look at what "
+"happens if we have no historical data - then we generate an *internal* estimate of :math:`\\sigma`"
+" from the 20 experimental runs alone."
+msgstr ""
+"\"15.2%\"라는 숫자의 해석은 요약 부분에서 하겠습니다. 그 전에 마지막으로 과거 데이터가 없으면 어떻게 되는지 살펴봅시다. 이때는 20번의 실험만으로 "
+":math:`\\sigma`\\ 의 **내부** 추정치를 구합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "**Internal estimate of spread**"
+msgstr "**퍼짐의 내부 추정치**"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The sample variance from each system was :math:`s_A^2 = 6.81^2` and :math:`s_B^2 = 6.70^2`, and in"
+" this case it happened that :math:`n_A = n_B = 10`, although the sample sizes do not necessarily "
+"have to be the same."
+msgstr ""
+"각 시스템의 표본 분산은 :math:`s_A^2 = 6.81^2`\\ 과 :math:`s_B^2 = 6.70^2`\\ 이었습니다. 이 예에서는 :math:`n_A = n_B ="
+" 10`\\ 이었지만, 두 표본의 크기가 반드시 같을 필요는 없습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are comparable (there is a :ref:`test for that below "
+"<univariate_pooled_variance>`), then we can calculate a :index:`pooled variance`, :math:`s_P^2`, "
+"which is a weighted average of the sampled variances:"
+msgstr ""
+"두 분산이 비슷하면(:ref:`아래에 이에 대한 검정 <univariate_pooled_variance>`\\ 이 있습니다) 표본 분산들의 가중평균인 :index:`합동 분산 "
+"<pooled variance>`\\ (*pooled variance*) :math:`s_P^2`\\ 을 계산할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Now using this value of :math:`s_P` instead of :math:`\\sigma` in :eq:`zvalue-for-difference`:"
+msgstr "이제 식 :eq:`zvalue-for-difference`\\ 에서 :math:`\\sigma` 대신 이 :math:`s_P` 값을 사용합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The probability of obtaining a :math:`z`-value greater than this can be calculated as 16.4% using "
+"the :math:`t`-distribution with 18 degrees of freedom (use ``1 - t.cdf(z, df=18)`` with the "
+"unrounded :math:`z`, as the code below does). We use a :math:`t`-distribution because an estimate "
+"of the variance is used, :math:`s_p^2`, not a population variance, :math:`\\sigma^2`."
+msgstr ""
+"이보다 큰 :math:`z`-값을 얻을 확률은 자유도가 18인 :math:`t`-분포를 사용하여 16.4%로 계산할 수 있습니다(아래 코드에서처럼 반올림하지 않은 "
+":math:`z`\\ 로 ``1 - t.cdf(z, df=18)``\\ 을 사용하십시오). :math:`t`-분포를 사용하는 이유는 모집단 분산 "
+":math:`\\sigma^2`\\ 이 아니라 분산의 추정치 :math:`s_p^2`\\ 을 사용하기 때문입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"As an aside: we used a normal distribution for the external :math:`\\sigma` and a "
+":math:`t`-distribution for the internal :math:`s`. Both cases had a similar value for :math:`z` "
+"(compare :math:`z = 1.01` to :math:`z = 1.03`). Note however that the probabilities are higher in "
+"the :math:`t`-distribution's tails, which means that even though we have similar :math:`z`-values,"
+" the probability is greater: 16.4% against 15.2%. While this difference is not much from a "
+"practical point of view, it illustrates the difference between the :math:`t`-distribution and the "
+"normal distribution."
+msgstr ""
+"참고로, 외부 추정치 :math:`\\sigma`\\ 에는 정규분포를 사용했고 내부 추정치 :math:`s`\\ 에는 :math:`t`-분포를 사용했습니다. 두 경우의 "
+":math:`z` 값은 비슷했습니다(:math:`z = 1.01`\\ 과 :math:`z = 1.03`\\ 을 비교해 보십시오). 그러나 :math:`t`-분포에서는 꼬리의 "
+"확률이 더 높다는 점에 유의하십시오. 따라서 :math:`z`-값이 비슷하더라도 확률은 15.2%가 아니라 16.4%로 더 큽니다. 실용적인 관점에서 이 차이는 크지 않지만, "
+":math:`t`-분포와 정규분포의 차이를 잘 보여 줍니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The results from this section were achieved by only using the 20 experimental runs, no external "
+"data. However, it made some strong assumptions:"
+msgstr "이 부분의 결과는 외부 데이터 없이 20번의 실험만으로 얻은 것입니다. 그러나 다음과 같은 강한 가정을 했습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The variances of the two samples are comparable, and can :ref:`therefore be pooled "
+"<univariate_pooled_variance>` to provide an estimate of :math:`\\sigma`."
+msgstr ""
+"두 표본의 분산이 비슷하며, :ref:`따라서 합동하여 <univariate_pooled_variance>` :math:`\\sigma`\\ 의 추정치를 구할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The usual assumption of independence within each sample is made (which we know not to be true for "
+"many practical engineering cases)."
+msgstr "각 표본 안의 값들이 서로 독립이라는 일반적인 가정을 합니다(많은 실제 공학 문제에서는 사실이 아님을 알고 있습니다)."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The assumption of independence between the samples is also made (this is more likely to be true in"
+" this example, because the first runs to acquire data for A are not likely to affect the runs for "
+"system B)."
+msgstr ""
+"두 표본 사이의 독립성도 가정합니다(A의 데이터를 얻기 위한 처음의 실험들이 시스템 B의 실험에 영향을 줄 가능성은 낮으므로, 이 예에서는 이 가정이 사실일 가능성이 더 "
+"높습니다)."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Each sample, A and B, is assumed to be normally distributed."
+msgstr "표본 A와 표본 B는 각각 정규분포를 따른다고 가정합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If the variances are not comparable, do not pool them. Use the variance of each sample in the "
+"denominator, :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}`, and a :math:`t`-distribution with these "
+"degrees of freedom:"
+msgstr ""
+"두 분산이 비슷하지 않으면 합동하지 마십시오. 분모에 각 표본의 분산을 넣은 :math:`\\sqrt{s_A^2/n_A + s_B^2/n_B}`\\ 와 다음 자유도를 갖는 "
+":math:`t`-분포를 사용하십시오."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"This is the :index:`Welch test <single: Welch test>`. For the two systems it gives the same result"
+" as the pooled test, because the samples have the same size and almost the same variance:"
+msgstr ""
+"이것이 :index:`Welch 검정 <single: Welch test>`\\ (*Welch test*)입니다. 두 시스템의 경우에는 표본의 크기가 같고 분산도 거의 같으므로"
+" 합동 분산을 사용한 검정과 같은 결과가 나옵니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The Welch test does not need comparable variances, so you can also use it when you do not know "
+"whether they are, without testing that first."
+msgstr "Welch 검정에는 분산이 비슷해야 한다는 조건이 필요하지 않습니다. 따라서 분산이 비슷한지 모를 때에도 먼저 검정하지 않고 사용할 수 있습니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Summary and comparison of methods"
+msgstr "방법의 요약과 비교"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Let's compare the 3 estimates. Recall our aim is to convince ourself/someone that system B will "
+"have better long-term performance than the current system A."
+msgstr ""
+"3개의 추정치를 비교해 봅시다. 우리의 목적은 시스템 B의 장기적인 성능이 현재의 시스템 A보다 좋을 것이라고 우리 자신이나 다른 사람을 납득시키는 것임을 떠올리십시오."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"If we play devil's advocate, our :index:`null hypothesis` is that system B has no effect. Then it "
+"is up to us to prove, convincingly, that the change from A to B has a systematic, permanent "
+"effect. Each calculated probability is the chance of seeing a difference at least as large as ours"
+" if system B really has no effect. A small value means the data are hard to explain without a real"
+" effect; it is not the probability that system B is no better."
+msgstr ""
+"일부러 반대 입장에서 보면, :index:`귀무가설 <null hypothesis>`\\ 은 시스템 B에 효과가 없다는 것입니다. 그러면 A에서 B로 바꾸는 것이 체계적이고 "
+"영구적인 효과를 낸다는 것을 설득력 있게 증명하는 일은 우리의 몫입니다. 계산한 각 확률은 시스템 B에 실제로 효과가 없을 때 적어도 우리가 얻은 것만큼 큰 차이가 나올 "
+"가능성입니다. 값이 작다는 것은 실제 효과가 없다면 데이터를 설명하기 어렵다는 뜻입니다. 이는 시스템 B가 더 나을 것이 없을 확률이 아닙니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using only reference data: 11% (about 1 in 10)"
+msgstr "기준 데이터만 사용: 11%(약 10번에 1번)"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Using the 20 experimental runs, but an external estimate of :math:`\\sigma`: 15.2% (about 1 in 7)"
+msgstr "20번의 실험을 사용하되, :math:`\\sigma`\\ 의 외부 추정치를 사용: 15.2%(약 7번에 1번)"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Using the 20 experimental runs only, no external data: 16.4% (about 1 in 6)"
+msgstr "외부 데이터 없이 20번의 실험만 사용: 16.4%(약 6번에 1번)"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The reference data method shows that 11% of the comparisons within the historical data, where "
+"nothing was changed, gave a difference at least as large as the one from the trial with system B. "
+"A risk-averse company may want this number to be around 5%, or as low as 1% (1 in 100), before "
+"accepting that the new system performs better; the size of the improvement must then still be "
+"weighed against the cost."
+msgstr ""
+"기준 데이터를 사용한 방법은, 아무것도 변경하지 않은 과거 데이터 안에서의 비교 가운데 11%에서 적어도 시스템 B의 시험에서 나온 것만큼 큰 차이가 나왔음을 보여 줍니다. "
+"위험을 피하려는 회사는 새로운 시스템의 성능이 더 좋다고 받아들이기 전에 이 숫자가 약 5%이거나, 1%(100번에 1번)까지 낮기를 원할 수 있습니다. 그다음에도 개선의 "
+"크기를 비용과 비교하여 따져 보아야 합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"When constructing the reference set, we have to be sure the reference data are appropriate. Were "
+"the reference data acquired under conditions that were similar to the time in which data from "
+"system B were acquired?  In this example, they were, but in practice, careful inspection of plant "
+"records must be made to verify this."
+msgstr ""
+"기준 집합을 만들 때에는 기준 데이터가 적절한지 확인해야 합니다. 기준 데이터를 시스템 B의 데이터를 얻은 때와 비슷한 조건에서 얻었습니까? 이 예에서는 그랬습니다. 그러나 "
+"실제로는 이를 확인하기 위해 공장의 기록을 주의 깊게 살펴보아야 합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The other two methods mainly use the experimental data, and provide essentially the same answer "
+"*in this case study*, though that is not always the case. The main point here is that our "
+"experimental data are usually not independent. However, by careful planning, and expense, we can "
+"meet the requirement of independence by randomizing the order in which we acquire the data. "
+"Randomization is the insurance (cost) we pay so that we do not have to rely on a large body of "
+"prior reference data. But in some cases it is not possible to randomize, so blocking is required. "
+"More on blocking in the :ref:`design of experiments section <DOE_blocking_section>`."
+msgstr ""
+"다른 두 방법은 주로 실험 데이터를 사용하며, **이 사례 연구에서는** 사실상 같은 답을 주지만 항상 그런 것은 아닙니다. 여기서 중요한 점은 실험 데이터가 대개 독립이 "
+"아니라는 것입니다. 그러나 신중하게 계획하고 비용을 들여 데이터를 얻는 순서를 무작위화하면 독립성의 요구 조건을 만족시킬 수 있습니다. 무작위화는 많은 양의 과거 기준 데이터에"
+" 의존하지 않아도 되도록 지불하는 보험료(비용)입니다. 그러나 무작위화할 수 없는 경우도 있으며, 그때는 블록화가 필요합니다. 블록화에 대해서는 :ref:`실험계획법에 대한 절"
+" <DOE_blocking_section>`\\ 에서 더 설명합니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid "Testing for no difference with a confidence interval"
+msgstr "신뢰구간을 이용하여 차이가 없음을 검정하기"
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"A question such as \"does a cheaper material B work as well as material A?\" is two-sided: a "
+"change in either direction matters, and a two-sided :ref:`confidence interval "
+"<univariate_confidence_intervals>` for :math:`\\mu_B - \\mu_A` answers it. If the interval spans "
+"zero, the data show no evidence of a difference at that confidence level. The width of the "
+"interval shows how large a difference, in either direction, the data cannot rule out. To claim "
+"that B works as well as A, first state the largest difference that would not matter in practice; "
+"the claim is supported only if the whole interval lies inside that margin."
+msgstr ""
+"\"더 저렴한 재료 B는 재료 A만큼 좋습니까?\"와 같은 질문은 양측 질문입니다. 어느 방향으로 변하든 중요하며, :math:`\\mu_B - \\mu_A`\\ 에 대한 양측"
+" :ref:`신뢰구간 <univariate_confidence_intervals>`\\ 이 이 질문에 답합니다. 구간이 영을 포함하면, 그 신뢰수준에서 데이터는 차이가 있다는 "
+"증거를 보이지 않습니다. 구간의 폭은 데이터가 배제할 수 없는 차이가 어느 방향으로든 얼마나 큰지를 보여 줍니다. B가 A만큼 좋다고 주장하려면, 먼저 실용적으로 문제가 되지 "
+"않는 가장 큰 차이를 제시하십시오. 구간 전체가 그 한도 안에 있을 때에만 그 주장이 뒷받침됩니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval bounds the :math:`z`-value of :eq:`zvalue-for-difference` between the critical values"
+" :math:`-c_t` and :math:`+c_t`, with the :ref:`pooled variance <univariate_eqn_pooled_variance>`, "
+":math:`s_P^2`, in place of :math:`\\sigma^2`, and then rearranges for :math:`\\mu_B - \\mu_A`:"
+msgstr ""
+"이 구간은 식 :eq:`zvalue-for-difference`\\ 의 :math:`z`-값을 임계값 :math:`-c_t`\\ 와 :math:`+c_t` 사이에 두고, "
+":math:`\\sigma^2` 자리에 :ref:`합동 분산 <univariate_eqn_pooled_variance>` :math:`s_P^2`\\ 을 넣은 다음, "
+":math:`\\mu_B - \\mu_A`\\ 에 대해 정리한 것입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The critical value :math:`c_t` comes from the :math:`t`-distribution with :math:`n_A + n_B - 2` "
+"degrees of freedom. Because that distribution is symmetric, and the excluded area is split equally"
+" between its two tails (2.5% in each for a 95% interval), the interval is symmetric about "
+":math:`\\overline{x}_B - \\overline{x}_A`: it treats a decrease and an increase alike. With an "
+"external :math:`\\sigma` in place of :math:`s_P`, the critical value :math:`c_n` comes from the "
+"normal distribution instead."
+msgstr ""
+"임계값 :math:`c_t`\\ 는 자유도가 :math:`n_A + n_B - 2`\\ 인 :math:`t`-분포에서 나옵니다. 이 분포는 대칭이고, 제외한 면적을 두 꼬리에 "
+"똑같이 나누므로(95% 구간에서는 각각 2.5%), 구간은 :math:`\\overline{x}_B - \\overline{x}_A`\\ 에 대해 대칭입니다. 즉 감소와 증가를"
+" 똑같이 다룹니다. :math:`s_P` 대신 외부 추정치 :math:`\\sigma`\\ 를 사용하면, 임계값은 정규분포에서 나온 :math:`c_n`\\ 이 됩니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"Suppose the question for the yield example were whether system B changes the yield in either "
+"direction. With the pooled variance and the 18 degrees of freedom of the internal estimate, the 20"
+" runs give the 95% interval :math:`-3.31 \\leq \\mu_B - \\mu_A \\leq 9.39`:"
+msgstr ""
+"수율의 예에서, 시스템 B가 어느 방향으로든 수율을 바꾸는지가 질문이라고 합시다. 합동 분산과 내부 추정치의 자유도 18을 사용하면, 20번의 실험에서 얻는 95% 구간은 "
+":math:`-3.31 \\leq \\mu_B - \\mu_A \\leq 9.39`\\ 입니다."
+
+#: univariate-review/testing-for-differences-and-similarity.rst
+msgid ""
+"The interval spans zero, so the 20 runs show no evidence, at the 95% level, that system B changes "
+"the yield. The interval is also wide: these runs cannot rule out a long-term change in yield "
+"anywhere from a loss of 3.31 to a gain of 9.39 percentage points."
+msgstr ""
+"구간이 영을 포함하므로, 20번의 실험은 시스템 B가 수율을 바꾼다는 증거를 95% 수준에서 보이지 않습니다. 구간의 폭도 넓습니다. 이 실험들로는 3.31퍼센트포인트 감소에서"
+" 9.39퍼센트포인트 증가까지의 장기적인 수율 변화를 배제할 수 없습니다."

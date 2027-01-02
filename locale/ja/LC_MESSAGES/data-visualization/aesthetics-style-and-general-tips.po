@@ -1,0 +1,527 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Topics of aesthetics and style"
+msgstr "美しさとスタイル"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see "
+":index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of "
+"colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the "
+"shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: "
+"aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text "
+"where discussed)."
+msgstr ""
+"これらの話題は、簡単に取り上げるだけにします。\\ :ref:`Tufte の本 <visualization_references>`\\ （\\ :index:`Tufte <single: "
+"Tufte, Edward>` "
+"を参照）には、優れた例が載っており、良い対比を得るための効果的な色の使い方、線の太さの変え方、図の配置などを論じています（たとえば、図の形はデータに合わせて決め、そうでない場合は、\\ "
+":index:`縦横比 <pair: aspect ratio; visualization>`\\ を約 1.5 として縦より横を長くする。また、図は、本文でその図を論じている場所に置く）。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Axes and frames"
+msgstr "軸と枠"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Frames are the basic containers that surround the data and give context to our numbers. Here are "
+"some tips:"
+msgstr "枠は、データを囲む基本的な入れ物で、数値に背景となる情報を与えます。ヒントをいくつか挙げます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Use round numbers for the axis limits and tick marks."
+msgstr "軸の上限と下限、目盛り線には、切りのよい数値を使います。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Generally, tighten the axes as much as possible, so that the space of the plot is used to show the"
+" data. A tight axis fills that space with whatever variation the data have, small or large, so the"
+" tick labels are what show the size of the variation. Two exceptions: bar plots, where the value "
+"axis must include zero, and comparison plots, described next."
+msgstr ""
+"一般には、軸の範囲をできるだけ狭くして、プロットの空間をデータの表示に使います。範囲の狭い軸では、データの変動が小さくても大きくても、その変動が空間いっぱいに広がるので、変動の大きさは目盛りラベルから読み取ることになります。例外が二つあります。一つは棒グラフで、数値軸には必ずゼロを含めなければなりません。もう一つは比較のためのプロットで、次に説明します。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"When showing comparison plots in which the reader compares magnitudes between panels, all axes "
+"must have the same minima and maxima: the reader then :ref:`compares positions on identical scales"
+" <visualization_ranking_of_judgements>`. The :ref:`figure below <visualization-axis-limits-own-"
+"and-shared>` shows two panels with their own limits and with the same limits."
+msgstr ""
+"読み手がパネルの間で大きさを比較するプロットでは、すべての軸の最小値と最大値を同じにしなければなりません。そうすれば、読み手は\\ :ref:`同じ目盛りの上の位置を比較する "
+"<visualization_ranking_of_judgements>`\\ ことになります。\\ :ref:`下の図 <visualization-axis-limits-own-and-"
+"shared>`\\ は、二つのパネルについて、上限と下限を別々にした場合と、同じにした場合を示しています。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Label every axis with its quantity and its unit, for example \"Room temperature [K]\"."
+msgstr "すべての軸に、量の名前とその単位を書きます。たとえば「室温 [K]」のようにします。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code below draws two pressures of batch 54 of the :ref:`polymerization reactor <visualization-"
+"batch-panels>` twice: first each panel has its own limits, then both panels have the same limits."
+msgstr ""
+"下のコードは、\\ :ref:`重合反応器 <visualization-batch-panels>`\\ のバッチ 54 "
+"の二つの圧力を、二度描きます。最初はパネルごとに異なる上限と下限を使い、次は両方のパネルで同じ上限と下限を使います。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Four panels in two rows, each a line against the sample number, from 1 to 100, for batch 54. In "
+"the top row the panel of Press-1 has an axis from about 0 to 1 and the panel of Press-2 an axis "
+"from about 0.83 to 1.00: both lines fill the height of their panels. In the bottom row both panels"
+" have an axis from about 0 to 1: the line of Press-1 is unchanged, and the line of Press-2 is "
+"nearly flat near the top of its panel."
+msgstr ""
+"二段に並んだ四つのパネル。どれもバッチ 54 の線で、横軸は 1 から 100 までのサンプル番号。上の段では、Press-1 のパネルの軸は約 0 から 1 まで、Press-2 "
+"のパネルの軸は約 0.83 から 1.00 までで、どちらの線もパネルの高さいっぱいに広がっている。下の段では、両方のパネルの軸が約 0 から 1 までで、Press-1 "
+"の線は変わらず、Press-2 の線はパネルの上端の近くでほぼ平らである。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Two pressures of batch 54. In the top row each panel has its own limits: both trajectories fill "
+"the height of their panels, and only the tick labels show that ``Press-2`` moves over a much "
+"smaller range than ``Press-1``. In the bottom row both panels have the same limits, so the heights"
+" of the two trajectories can be compared. The top row shows the shape and the timing of each "
+"trajectory; the bottom row shows how far each one moves."
+msgstr ""
+"バッチ 54 の二つの圧力。上の段では、パネルごとに上限と下限が異なる。どちらの軌跡もパネルの高さいっぱいに広がり、\\ ``Press-2`` の動く範囲が ``Press-1`` "
+"よりはるかに狭いことは、目盛りラベルからしか分からない。下の段では、両方のパネルの上限と下限が同じなので、二つの軌跡の高さを比較できる。上の段は、それぞれの軌跡の形と変化の時期を示し、下の段は、それぞれの軌跡がどれだけ動くかを示す。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Colour"
+msgstr "色"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+":index:`Colour <pair: colour; visualization>` is very effective in all graphical charts. However, "
+"you must bear in mind that your readers might be :index:`colour-blind <single: colour-blindness>`,"
+" or the document might be read from a :index:`grayscale <single: grayscale>` printout, or viewed "
+"on an electronic device where colours are shown differently than you might intend."
+msgstr ""
+":index:`色 <pair: colour; visualization>`\\ は、どのような図でも非常に効果的です。ただし、読み手に\\ :index:`色覚異常 <single: "
+"colour-blindness>`\\ があるかもしれないこと、文書が\\ :index:`グレースケール <single: grayscale>`\\ "
+"で印刷されて読まれるかもしれないこと、意図したものとは異なる色で表示される電子機器で見られるかもしれないことを、忘れないでください。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Note also that a single standard colour progression does *not* exist. We often see dark blues and "
+"purples representing low numbers and reds the higher numbers, with greens, yellows and orange in-"
+"between. There are several such `colour schemes "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`_ - there isn't a universal "
+"standard. Widely used plotting packages, matplotlib and Plotly among them, now default to a colour"
+" scale designed to be *perceptually uniform*: equal steps in the data appear as equal steps in "
+"colour, the scale converts sensibly to grayscale, and it remains readable for colour-blind "
+"readers. Examples are the viridis and cividis colour maps that ship with matplotlib and Plotly, "
+"and the sequential ColorBrewer schemes of Harrower and Brewer (2003), listed in the "
+":ref:`references <visualization_references>`; the ColorBrewer website marks which of its schemes "
+"are safe for colour-blind readers and for photocopying. Avoid the older rainbow (or \"jet\") "
+"colour scale: its perceived brightness rises and falls along the scale, which creates bands and "
+"false boundaries that are not in the data. A grayscale axis, ranging from black to white, remains "
+"a safe progression for printed output."
+msgstr ""
+"また、標準となる唯一の色の並びは存在\\ **しない**\\ "
+"ことにも注意してください。小さい数値を濃い青や紫で、大きい数値を赤で表し、その間に緑、黄、オレンジを置いたものがよく見られます。このような\\ `配色 "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`__\\ "
+"はいくつかありますが、共通の標準はありません。matplotlib や Plotly など、広く使われているプロット用のソフトウェアは、現在、\\ **知覚的に均等**\\ （\\ "
+"*perceptually uniform*\\ "
+"）になるように設計された色のスケールを既定で使います。データの等しい差が、色の等しい差として見えるスケールです。このようなスケールは、グレースケールにも無理なく変換でき、色覚異常のある読み手にも読み取れます。例として、matplotlib"
+" と Plotly に付属している viridis と cividis のカラーマップや、\\ :ref:`参考文献 <visualization_references>`\\ に挙げた "
+"Harrower と Brewer（2003）の ColorBrewer の順次配色があります。ColorBrewer "
+"のウェブサイトには、どの配色が色覚異常のある読み手や白黒の複写に適しているかが示されています。以前からある虹色（\"jet\"）のスケールは避けてください。スケールに沿って、知覚される明るさが上がったり下がったりするので、データにはない帯や偽の境界が生じます。黒から白までのグレースケールの軸は、印刷物には今でも安全な色の並びです。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Three rules cover most process plots:"
+msgstr "プロセスデータのプロットのほとんどは、次の三つの規則で対応できます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Match the colour scale to the data. An ordered quantity, such as a temperature, takes a "
+":index:`sequential scale <pair: sequential colour scale; visualization>`: one that runs from dark "
+"to light. A quantity with a meaningful reference, such as the deviation from a target, takes a "
+":index:`diverging scale <pair: diverging colour scale; visualization>`: two hues that leave a "
+"neutral middle, which is placed at the reference. Categories that have no order take distinct "
+"hues."
+msgstr ""
+"色のスケールをデータに合わせます。温度のように順序のある量には、濃い色から薄い色へと変わる\\ :index:`順次スケール <pair: sequential colour scale; "
+"visualization>`\\ を使います。目標値からのずれのように、意味のある基準をもつ量には、\\ :index:`発散スケール <pair: diverging colour "
+"scale; visualization>`\\ "
+"を使います。これは、中立の中間色から二つの色相へ広がるスケールで、中間色を基準の値に置きます。順序のないカテゴリーには、互いに異なる色相を使います。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Draw the context in grey and the item under discussion in one colour."
+msgstr "背景となるデータは灰色で描き、論じている対象は一つの色で描きます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Look at the plot as a reader with a :index:`colour-vision deficiency <single: colour-vision "
+"deficiency>` sees it, and in grayscale."
+msgstr ":index:`色覚異常 <single: colour-vision deficiency>`\\ のある読み手に見える状態と、グレースケールにした状態の両方で、プロットを確かめます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code draws one tag of the :ref:`polymerization batches <visualization-batch-panels-in-"
+"context>`, the cooling-medium temperature, with a sequential scale and then with a diverging "
+"scale. Both scales are among the scientific colour maps described by Crameri, Shephard and Heron "
+"(2020), listed in the :ref:`references <visualization_references>`. Neither ships with Plotly, so "
+"each is given as 11 of its colours."
+msgstr ""
+"このコードは、\\ :ref:`重合のバッチ <visualization-batch-panels-in-context>`\\ "
+"の変数の一つである冷却媒体の温度を、最初は順次スケールで、次は発散スケールで描きます。どちらのスケールも、\\ :ref:`参考文献 <visualization_references>`\\ "
+"に挙げた Crameri、Shephard、Heron（2020）が説明している科学用カラーマップに含まれています。どちらも Plotly には付属していないので、それぞれ 11 "
+"個の色で指定しています。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Twelve panels in three rows and four columns. The columns show the cooling-medium temperature of "
+"55 batches as a heat map on a rainbow scale, as a heat map on a scale from dark blue to pale pink,"
+" its deviation from the average batch on a scale from blue through white to brown, and as lines "
+"with batch 54 in orange over grey. The rows show the panels in full colour, as simulated for a "
+"red-green colour-vision deficiency, and in grayscale. In grayscale the rainbow panel is dark at "
+"both ends of its scale and light in the middle."
+msgstr ""
+"三行四列に並んだ十二個のパネル。列は、55 "
+"個のバッチの冷却媒体の温度を、虹色のスケールのヒートマップ、濃い青から薄いピンクまでのスケールのヒートマップ、平均的なバッチからのずれを青から白を通って茶色までのスケールで示したもの、そして、灰色の線の上にバッチ"
+" 54 "
+"をオレンジ色で描いた線、の四つの形で示す。行は、パネルを、元の色、赤緑色覚異常の場合のシミュレーション、グレースケールで示す。グレースケールでは、虹色のパネルはスケールの両端が暗く、中央が明るい。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The cooling-medium temperature of the 55 batches, drawn four ways (the columns) and seen by three "
+"readers (the rows). In grayscale the rainbow scale is dark at both of its ends, so the highest and"
+" the lowest temperatures look alike; the sequential scale stays in order from dark to light in "
+"every row. The diverging scale shows the batches that end above the average, 50 to 55, in one hue "
+"and the batches below it in the other; in grayscale it shows the size of a deviation and not its "
+"sign. The last column is the :ref:`batch figure <visualization-batch-panels-in-context>` for this "
+"tag: batch 54 is darker than the grey, so it stays visible in grayscale. The middle row is "
+"simulated with the model of Machado, Oliveira and Fernandes (2009)."
+msgstr ""
+"55 "
+"個のバッチの冷却媒体の温度を、四つの方法で描き（列）、三種類の読み手に見える状態で示したもの（行）。グレースケールでは、虹色のスケールは両端が暗くなるので、最も高い温度と最も低い温度が同じように見える。順次スケールは、どの行でも、濃い色から薄い色への順序が保たれる。発散スケールでは、平均より高い値で終わるバッチ"
+" 50 から 55 が一方の色相で、平均より低いバッチがもう一方の色相で示される。グレースケールでは、ずれの大きさは分かるが、符号は分からない。最後の列は、この変数の\\ :ref:`バッチの図 "
+"<visualization-batch-panels-in-context>`\\ である。バッチ 54 "
+"は灰色の線より濃いので、グレースケールでも見分けられる。中央の行は、Machado、Oliveira、Fernandes（2009）のモデルを使ったシミュレーションによる。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which "
+"colour shows a fourth variable. That figure is a screenshot from the GapMinder website, kept as it"
+" was, and its colour scale is a rainbow scale; by the first rule, a sequential scale suits its "
+"variable, life expectancy."
+msgstr ""
+"色で第四の変数を示した例については、\\ :ref:`散布図の節 <reference_to_use_of_colour>`\\ を参照してください。その図は GapMinder "
+"のウェブサイトの画面の画像をそのまま載せたもので、色のスケールは虹色のスケールです。一つ目の規則によれば、この変数（平均余命）には順次スケールが適しています。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "General summary: revealing complex data graphically"
+msgstr "全体のまとめ：複雑なデータを図で明らかにする"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"There is no generic advice that applies in every instance. These tips are useful, though, in most "
+"cases:"
+msgstr "あらゆる場合に当てはまる一般的な助言はありません。しかし、次のヒントは、ほとんどの場合に役立ちます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"If the question you want answered is about the relationship between two variables, show that "
+"relationship (the most effective way is with bivariate scatter plots), keeping in mind that a "
+"scatter plot shows association: the most reliable way to establish causality is a :ref:`designed "
+"experiment <SECTION-design-analysis-experiments>`. If trying to answer a question with "
+"alternatives, show comparisons (with :index:`tiles of plots <pair: small multiples; "
+"visualization>` or a simple table)."
+msgstr ""
+"答えたい問いが二つの変数の関係についてのものであれば、その関係を示します（最も効果的な方法は、二変数の散布図です）。ただし、散布図が示すのは関連であることに注意してください。因果関係を確かめる最も信頼できる方法は、\\"
+" :ref:`計画された実験 <SECTION-design-analysis-experiments>`\\ です。いくつかの選択肢のある問いに答えようとしているのであれば、比較を示します（\\"
+" :index:`並べた小さなプロット <pair: small multiples; visualization>`\\ や簡単な表を使います）。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Words and graphics belong together. Add labels to plots for outliers, and explain interesting "
+"points. Add equations and even small summary tables on top of your plots. Remember that a graph "
+"should be like a paragraph of text, not necessarily just a graphical display of numbers that you "
+"discuss later on."
+msgstr ""
+"言葉と図は一緒に使うものです。プロット上の外れ値にラベルを付け、注目すべき点を説明します。プロットの上に、数式や、小さな要約の表を加えることもできます。図は、文章の一段落のようなものであるべきで、後で論じる数値を図で表示しただけのものとは限らないことを、覚えておいてください。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A title or a caption tells the reader what to see in the plot, so the plot must show what the "
+"title or the caption claims. A reader often takes the message of a plot from its title. In a study"
+" of two charts, each shown under one of two titles that emphasized different variables of the same"
+" chart, the readers wrote down the main message afterwards. Of the 101 messages that took a side, "
+"77 took the side of the title that the reader had seen, and at least 80% of the readers rated the "
+"information as neutral (Kong, Liu and Karahalios, 2018, in the :ref:`references "
+"<visualization_references>`). Both charts were on political topics, and the authors of the study "
+"do not extend its result to other topics or to other types of plot. In the :ref:`stock-price "
+"figure <visualization-apple-stock>`, the title of the first panel states a conclusion from two "
+"months of data, and the later panels show the longer record against which the reader can check it."
+" An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles."
+msgstr ""
+"表題や図の説明は、プロットから何を読み取ればよいかを読み手に伝えます。そのため、表題や図の説明で主張していることを、プロットが示していなければなりません。読み手は、プロットの伝える内容を、表題から受け取ることがよくあります。二つの図を使ったある研究では、同じ図の異なる変数を強調する二つの表題のうち、どちらか一方を付けて図を示し、後で読み手に主な内容を書いてもらいました。どちらかの側に立った"
+" 101 件の回答のうち、77 件は、読み手が見た表題の側に立っていました。それでも、読み手の少なくとも 80% "
+"は、情報が中立であると評価しました（Kong、Liu、Karahalios、2018、\\ :ref:`参考文献 <visualization_references>`\\ "
+"を参照）。どちらの図も政治的な話題についてのもので、研究の著者は、この結果をほかの話題やほかの種類のプロットには広げていません。\\ :ref:`株価の図 <visualization-"
+"apple-stock>`\\ では、最初のパネルの表題が二か月分のデータから結論を述べ、後のパネルがより長い記録を示しているので、読み手はその結論を確かめることができます。ある\\ "
+":ref:`練習問題 <visualization_one_plot_two_titles>`\\ では、一つのプロットに二つの表題を付けて示しています。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Avoid obscure coding on the graph. Don't label points as \"A\", \"B\", \"C\", .... and then put a "
+"legend: \"A: grade TK133\", \"B: grade RT231\", \"C: grade TK134\". Just put the labels directly "
+"on the plot."
+msgstr ""
+"図の中で分かりにくい記号を使わないようにします。点に「A」、「B」、「C」……とラベルを付けてから、「A：グレード TK133」、「B：グレード RT231」、「C：グレード "
+"TK134」という凡例を置くことは避けてください。ラベルをプロットの上に直接書いてください。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A variable that is shown by colour, by the size of a marker or by the style of a line needs a "
+"legend, which gives the unit when the variable is a quantity. For a few lines or groups, a name "
+"next to each one replaces the legend, as in the :ref:`plot of three trajectories <visualization-"
+"three-trajectories-one-axis>`."
+msgstr ""
+"色、印の大きさ、線の種類で示した変数には、凡例が必要です。その変数が量である場合は、凡例に単位も書きます。線やグループが数個であれば、\\ :ref:`三つの軌跡のプロット "
+"<visualization-three-trajectories-one-axis>`\\ のように、それぞれの横に名前を書いて凡例の代わりにすることができます。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try"
+" to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any "
+"weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once"
+" in his books, \"*If the statistics are boring, then you've got the wrong numbers.*\". The graph "
+"should stand on its own."
+msgstr ""
+"読み手は何も知らず、複雑なプロットを理解できないだろうと決めつけないでください。逆に、飾りや不要な図でプロットをにぎやかにしようとするのも避けてください（このような飾りの例は、週刊のニュース雑誌をめくればたいてい見つかります）。Tufte"
+" は著書の中で一度ならず、「\\ **統計が退屈なら、それは間違った数値を選んだからだ**\\ 」と述べています。図は、それだけで理解できるものであるべきです。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "When the graphics involve money and time, make sure you adjust the money for inflation."
+msgstr "図が金額と時間を扱う場合は、必ずインフレーションの分だけ金額を調整します。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize the :index:`data-ink ratio <pair: data-ink ratio; visualization>` = (ink for data) / "
+"(total ink for graphics). Maximizing this ratio, within reason, means you should (a) eliminate "
+"nondata ink and (b) erase redundant data-ink."
+msgstr ""
+":index:`データインク比 <pair: data-ink ratio; visualization>`\\ （\\ *data-ink ratio*\\ "
+"）=（データのためのインク）/（図全体のインク）を最大にします。無理のない範囲でこの比を最大にするということは、(a) データを表さないインクを取り除き、(b) "
+"重複しているデータのインクを消すということです。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize :index:`data density <pair: data density; visualization>`. Tufte `quotes a cartographer's"
+" figure <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that "
+"the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch) and"
+" around 10000 per square centimeter (60000 per square inch)."
+msgstr ""
+":index:`データの密度 <pair: data density; visualization>`\\ を最大にします。Tufte は、目は 0.1 mm 離れた印を見分けられるという、\\ "
+"`地図製作者が示した数値を引用しています <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-"
+"tufte/>`__\\ 。これは、長さ一センチメートル当たり約 100 個（一インチ当たり 250 個）、一平方センチメートル当たり約 10000 個（一平方インチ当たり 60000 "
+"個）に相当します。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Most of the plots in the later chapters of this book are one of this chapter's plots with one "
+"addition."
+msgstr "この本の後の章に出てくるプロットのほとんどは、この章のプロットのどれかに、一つの要素を加えたものです。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The plots of the later chapters: what each one is and the question it answers. The name of a plot "
+"is a link to where the book teaches it."
+msgstr "後の章のプロット。それぞれがどのようなもので、どのような問いに答えるかを示す。プロットの名前は、この本でそれを説明している場所へのリンクになっている。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Plot"
+msgstr "プロット"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "What it is"
+msgstr "どのようなものか"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "The question it answers"
+msgstr "答える問い"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Histogram <univariate_histograms>`"
+msgstr ":ref:`ヒストグラム <univariate_histograms>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Bars over the intervals of a numeric axis: the height of a bar is the number of values in its "
+"interval"
+msgstr "数値軸の区間の上に描いた棒。棒の高さは、その区間に入る値の個数"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "How are the values of one variable distributed?"
+msgstr "一つの変数の値は、どのように分布しているか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`"
+msgstr ":ref:`正規確率プロット（q-q プロット） <univariate_check_for_normality_qqplot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A scatter plot of the sorted values against the quantiles of the normal distribution"
+msgstr "並べ替えた値を、正規分布の分位点に対して描いた散布図"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Can the values be taken as normally distributed?"
+msgstr "値が正規分布に従うとみなせるか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Shewhart chart <monitoring_shewhart_chart>`"
+msgstr ":ref:`シューハート管理図 <monitoring_shewhart_chart>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A time-series plot with a line at the target, an upper limit and a lower limit"
+msgstr "目標値の線、上限、下限を付けた時系列プロット"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the variable remain on target and within its limits?"
+msgstr "変数は目標値にとどまり、限界の内側にあるか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`"
+msgstr ":ref:`CUSUM 管理図 <monitoring_CUSUM_charts>`\\ と :ref:`EWMA 管理図 <monitoring_EWMA>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of a running summary of the samples: a cumulative sum of the deviations from "
+"the target, or a weighted moving average"
+msgstr "サンプルを順次要約した値の時系列プロット。要約には、目標値からのずれの累積和、または重み付き移動平均を使う"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Has the average moved away from the target by a small amount?"
+msgstr "平均が目標値からわずかにずれていないか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Residual plots <LS-investigating-an-existing-linear-model>`"
+msgstr ":ref:`残差プロット <LS-investigating-an-existing-linear-model>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each observation "
+"that the model does not predict"
+msgstr "残差の散布図、時系列プロット、または q-q プロット。残差は、それぞれの観測のうちモデルが予測していない部分"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Is a pattern left in the residuals, so that an assumption of the least squares model does not "
+"hold?"
+msgstr "残差にパターンが残っていて、最小二乗モデルの仮定のどれかが成り立っていないのではないか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`"
+msgstr ":ref:`交互作用プロット <DOE-fig-interaction-plot-with-interaction>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A line plot of the response against one factor, with one line for each level of a second factor"
+msgstr "一つの因子に対する応答の折れ線グラフ。もう一つの因子の水準ごとに一本の線を引く"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the effect of one factor depend on the level of the other factor?"
+msgstr "一つの因子の効果は、もう一つの因子の水準によって変わるか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Pareto plot <DOE-Pareto-plot>`"
+msgstr ":ref:`パレート図 <DOE-Pareto-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A bar plot of the absolute values of the model's coefficients, sorted from the largest to the "
+"smallest"
+msgstr "モデルの係数の絶対値を大きい順に並べた棒グラフ"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which factors and interactions have the largest effects?"
+msgstr "どの因子と交互作用の効果が最も大きいか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contour plot <DOE-RSM-contour-plot>`"
+msgstr ":ref:`等高線図 <DOE-RSM-contour-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Two factors on the axes, with lines that join the settings of equal predicted response"
+msgstr "二つの因子を軸にとり、予測される応答が等しい設定を線で結んだもの"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which direction does the response improve, and where is its optimum?"
+msgstr "応答はどの方向に改善し、その最適点はどこにあるか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Score plot <LVM_interpreting_scores>`"
+msgstr ":ref:`スコアプロット <LVM_interpreting_scores>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot of two scores; a score is one number that summarizes all the variables of an "
+"observation"
+msgstr "二つのスコアの散布図。スコアは、一つの観測のすべての変数を要約した一つの数値"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations are similar, which form clusters and which are unusual?"
+msgstr "どの観測が互いに似ていて、どれがクラスターを作り、どれが通常と異なるか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Loading plot <LVM_interpreting_loadings>`"
+msgstr ":ref:`ローディングプロット <LVM_interpreting_loadings>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a score"
+msgstr "ローディングの散布図または棒グラフ。ローディングは、スコアの中での一つの変数の重み"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables are correlated, and which have the largest weights in a score?"
+msgstr "どの変数に相関があり、どの変数がスコアの中で最も大きい重みをもつか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`SPE plot <LVM-interpreting-SPE-residuals>`"
+msgstr ":ref:`SPE プロット <LVM-interpreting-SPE-residuals>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how far each"
+" observation is from the model"
+msgstr "二乗予測誤差（SPE）の、限界を付けた時系列プロット。SPE は、それぞれの観測がモデルからどれだけ離れているかを示す尺度"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations does the model not describe?"
+msgstr "どの観測がモデルで表されていないか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contribution plot <LVM_contribution_plots>`"
+msgstr ":ref:`寄与プロット <LVM_contribution_plots>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A bar plot with one bar for each variable"
+msgstr "変数ごとに一本の棒がある棒グラフ"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables make this observation unusual?"
+msgstr "どの変数によって、この観測が通常と異なるものになっているか。"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Batch trajectories <APPS_batch_case_dupont>`"
+msgstr ":ref:`バッチの軌跡 <APPS_batch_case_dupont>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of one tag with one line for each batch, as in the :ref:`batch figure of this "
+"chapter <visualization-batch-panels-in-context>`"
+msgstr ""
+"一つの変数の時系列プロットで、バッチごとに一本の線を引いたもの。\\ :ref:`この章のバッチの図 <visualization-batch-panels-in-context>`\\ と同じ形"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which tag, and at what time, does a batch differ from the other batches?"
+msgstr "あるバッチは、どの変数で、どの時点で、ほかのバッチと異なるか。"

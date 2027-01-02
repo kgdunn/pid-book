@@ -1,0 +1,954 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Keeping a model current: an adaptive soft sensor"
+msgstr "Een model actueel houden: een adaptieve softsensor"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Catalysts age, heat exchangers foul, and feedstock and ambient conditions shift. The operating "
+"point of a process drifts even while it stays in common-cause operation, and a model that is never"
+" updated gradually falls out of step with it. A prediction or monitoring statistic from such a "
+"model then develops a systematic offset: its limits, set on earlier data, no longer match where "
+"the process now sits, and normal operation starts to look abnormal."
+msgstr ""
+"Katalysatoren verouderen, warmtewisselaars vervuilen, en grondstoffen en omgevingsomstandigheden "
+"veranderen. Het werkpunt van een proces verschuift zelfs als er alleen gewone oorzaken werken, en "
+"een model dat nooit wordt bijgewerkt, sluit geleidelijk minder goed op het proces aan. Een "
+"voorspelling of een bewakingsgrootheid uit zo'n model krijgt dan een systematische offset: de "
+"grenzen, die met eerdere gegevens zijn vastgelegd, passen niet meer bij de toestand waarin het "
+"proces zich nu bevindt, en de normale bedrijfsvoering gaat er ongewoon uitzien."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The :ref:`flotation example <APPS_multivariate_monitoring_flotation>` built one model on a phase-1"
+" stretch and left it fixed, which is fine for a short demonstration. A process moves over months "
+"and years, though, so here we keep the model current instead."
+msgstr ""
+"Het :ref:`flotatievoorbeeld <APPS_multivariate_monitoring_flotation>` bouwde één model op een stuk"
+" uit fase 1 en hield dat daarna vast, wat voor een korte demonstratie volstaat. Maar een proces "
+"verandert over maanden en jaren, dus hier houden we het model actueel."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"This section works through that problem on a longer dataset. It uses a :ref:`soft sensor "
+"<APPS_soft_sensors>`: a model that predicts a hard-to-measure quality variable from routine "
+"process tags, filling in the gaps between infrequent laboratory analyses. The worked example "
+"builds a static soft sensor and watches it drift. It then corrects the sensor in two ways: with a "
+"*bias update*, which leaves the model as it is and corrects its predictions, and with a "
+"*recursive* model, one kind of adaptive model, which updates itself from each new observation "
+"instead of being rebuilt from a stored history."
+msgstr ""
+"Deze paragraaf werkt dat probleem uit met een langere dataset. Ze gebruikt een :ref:`softsensor "
+"<APPS_soft_sensors>`: een model dat een moeilijk te meten kwaliteitsvariabele voorspelt uit "
+"routinematig vastgelegde procestags, en zo de gaten tussen de schaarse laboratoriumanalyses vult. "
+"Het uitgewerkte voorbeeld bouwt een statische softsensor en volgt hoe die wegdrift. Daarna wordt "
+"de sensor op twee manieren gecorrigeerd: met een *biascorrectie* (Engels *bias update*), die het "
+"model laat zoals het is en de voorspellingen corrigeert, en met een *recursief* model, een soort "
+"adaptief model, dat zichzelf met elke nieuwe waarneming bijwerkt in plaats van opnieuw te worden "
+"gebouwd uit opgeslagen historische gegevens."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The `vapour-pressure dataset <https://openmv.net/info/vapor-pressure>`_ is an hourly series from a"
+" distillation column that stabilises a hydrocarbon product stream in a refinery, spanning about 26"
+" months. There are 27 process tags, and the quantity to predict is the **vapour pressure** of the "
+"product, measured in the laboratory about twice a week. The laboratory value therefore appears on "
+"only 232 of the 18 743 rows; on the rest it is blank. Twenty of the tags are raw measurements "
+"(temperatures, flows, a pressure, an analyser and two controller outputs); the other seven are "
+"engineered from first principles (a temperature difference, a temperature average, three inverse "
+"absolute temperatures, an inverse pressure, and an estimate of the vapour pressure from the "
+"Antoine equation). The file also has a column ``current_estimator``, whose origin is not "
+"documented; we leave it out of the tags."
+msgstr ""
+"De `dataset over de dampdruk <https://openmv.net/info/vapor-pressure>`__ is een meetreeks per uur,"
+" over ongeveer 26 maanden, van een destillatiekolom die in een raffinaderij een productstroom van "
+"koolwaterstoffen stabiliseert. Er zijn 27 procestags, en de te voorspellen grootheid is de "
+"**dampdruk** van het product, die ongeveer twee keer per week in het laboratorium wordt gemeten. "
+"De labwaarde staat daarom maar in 232 van de 18.743 rijen; in de overige rijen is ze leeg. Twintig"
+" van de tags zijn ruwe metingen (temperaturen, debieten, een druk, een analyser en twee "
+"regelaaruitgangen); de andere zeven zijn berekend uit natuurkundige basisprincipes (een "
+"temperatuurverschil, een gemiddelde temperatuur, drie inverse absolute temperaturen, een inverse "
+"druk, en een schatting van de dampdruk met de vergelijking van Antoine). Het bestand heeft ook een"
+" kolom ``current_estimator``, waarvan de herkomst niet is gedocumenteerd; we nemen die niet op in "
+"de tags."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The drift studied below is a genuine feature of this example, not something added for the "
+"illustration. Over the 26 months the column did not settle at one new steady state: it moved "
+"through several operating points, so the offset is not a single fixed bias but shifts as the "
+"process does. Every prediction, monitoring statistic and bias figure in this section is computed "
+"directly from the measured tags and laboratory values."
+msgstr ""
+"De drift die hieronder wordt bestudeerd, is een echte eigenschap van dit voorbeeld, en is niet ter"
+" illustratie toegevoegd. In de 26 maanden kwam de kolom niet in één nieuwe stationaire toestand "
+"terecht, maar doorliep ze verschillende werkpunten. De offset is dus niet één vaste systematische "
+"fout, maar verschuift met het proces mee. Elke voorspelling, elke bewakingsgrootheid en elk cijfer"
+" voor de systematische fout in deze paragraaf is rechtstreeks berekend uit de gemeten tags en de "
+"labwaarden."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "We build the model on the first half of the laboratory samples, and test it on the last 40%:"
+msgstr ""
+"We bouwen het model met de eerste helft van de laboratoriummonsters en testen het op de laatste "
+"40%:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The samples between the training and the testing data show how well the model predicts new samples"
+" while the process is still where it was. One of them is left out: a laboratory value of 100 kPa "
+"at month 13.2, between neighbours of 56 and 48 kPa. That single value would decide the error of "
+"the whole stretch."
+msgstr ""
+"De monsters tussen de trainingsgegevens en de testgegevens laten zien hoe goed het model nieuwe "
+"monsters voorspelt zolang het proces nog is waar het was. Eén ervan wordt weggelaten: een "
+"labwaarde van 100 kPa bij maand 13,2, tussen buren van 56 en 48 kPa. Die ene waarde zou de fout "
+"van het hele stuk bepalen."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The static soft sensor and its drift"
+msgstr "De statische softsensor en zijn drift"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A PLS model with :math:`A = 3` components, fitted once on the training rows, is the static "
+"baseline. Three components is a choice: on the training samples the cross-validated prediction "
+"error varies by less than 1 kPa across two to five components, so it does not point to one number."
+" The error on the testing data does depend on that number, as :ref:`the last part of this section "
+"<APPS_adaptive_features>` shows."
+msgstr ""
+"Een PLS-model met :math:`A = 3` componenten, één keer gefit op de trainingsrijen, is het statische"
+" vergelijkingsmodel. Drie componenten is een keuze: op de trainingsmonsters varieert de "
+"gekruisvalideerde voorspellingsfout van twee tot vijf componenten met minder dan 1 kPa, dus die "
+"wijst niet één aantal aan. De fout op de testgegevens hangt wel van dat aantal af, zoals :ref:`het"
+" laatste deel van deze paragraaf <APPS_adaptive_features>` laat zien."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We will run the static model, and later an adaptive one, through the whole dataset with the same "
+"helper. It is convenient to use ``AdaptivePLS`` for both: with every adaptation rate set to zero "
+"it never changes, so it *is* the regular static PLS model, and its ``update`` method returns the "
+"prediction, Hotelling's :math:`T^2` and the SPE for each hourly row from one interface:"
+msgstr ""
+"We laten het statische model, en later een adaptief model, met dezelfde hulpfunctie door de hele "
+"dataset lopen. Het is handig om voor beide ``AdaptivePLS`` te gebruiken: als elke "
+"aanpassingssnelheid op nul staat, verandert het nooit, dus dan *is* het het gewone statische PLS-"
+"model. De methode ``update`` geeft voor elke rij (elk uur) de voorspelling, Hotellings :math:`T^2`"
+" en de SPE via één interface:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We report every result in the same form: the root-mean-square error, the bias (the average error, "
+"predicted minus laboratory value), and the variance of the error around that average. They combine"
+" as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
+msgstr ""
+"We rapporteren elk resultaat in dezelfde vorm: de wortel van de gemiddelde kwadratische fout, de "
+"systematische fout (Engels *bias*: de gemiddelde fout, voorspelde waarde min labwaarde), en de "
+"variantie van de fout rond dat gemiddelde. Ze hangen als volgt samen: :math:`\\text{RMSEP}^2 = "
+"\\text{bias}^2 + \\text{variance}`."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft sensor: error on the samples it was fitted to, and on two sets of new samples."
+msgstr ""
+"Statische PLS-softsensor: fout op de monsters waarop hij is gefit, en op twee reeksen nieuwe "
+"monsters."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Data"
+msgstr "Gegevens"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEE or RMSEP [kPa]"
+msgstr "RMSEE of RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Bias [kPa]"
+msgstr "Systematische fout [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Variance [kPa²]"
+msgstr "Variantie [kPa²]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Training (months 0 to 10)"
+msgstr "Training (maand 0 tot 10)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "5.7"
+msgstr "5,7"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "New samples, before the testing data"
+msgstr "Nieuwe monsters, vóór de testgegevens"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "3.4"
+msgstr "3,4"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Testing (months 13 to 26)"
+msgstr "Test (maand 13 tot 26)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "12.6"
+msgstr "12,6"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On new samples from before the testing data the model is nearly unbiased. On the testing data its "
+"predictions sit systematically **above** the laboratory values, by :math:`11.1` kPa on average. "
+"The offset appears from about month 15, and it accounts for about three quarters of the mean "
+"squared error."
+msgstr ""
+"Op nieuwe monsters van vóór de testgegevens heeft het model bijna geen systematische fout. Op de "
+"testgegevens liggen de voorspellingen systematisch **boven** de labwaarden, gemiddeld :math:`11.1`"
+" kPa. De offset verschijnt vanaf ongeveer maand 15 en is goed voor ongeveer driekwart van de "
+"gemiddelde kwadratische fout."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft-sensor prediction and laboratory values over the whole dataset; the prediction "
+"lies above the lab values from about month 15."
+msgstr ""
+"Voorspelling van de statische PLS-softsensor en labwaarden over de hele dataset; vanaf ongeveer "
+"maand 15 ligt de voorspelling boven de labwaarden."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The static soft sensor (blue) tracks the laboratory vapour pressure (grey) well for the first "
+"year, then predicts too high once the process has moved to other operating points."
+msgstr ""
+"De statische softsensor (blauw) volgt de dampdruk uit het laboratorium (grijs) het eerste jaar "
+"goed, en voorspelt daarna te hoog zodra het proces naar andere werkpunten is verschoven."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Monitoring shows the model ageing"
+msgstr "Bewaking laat zien dat het model veroudert"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The prediction error is only visible when a laboratory sample arrives. The :math:`T^2` and SPE "
+"monitoring statistics are available every hour. They show when the process tags leave the region, "
+"or the correlation pattern, that the model was built on. Projecting each hourly row onto the "
+"static model gives both statistics for every hour:"
+msgstr ""
+"De voorspellingsfout is alleen te zien als er een labwaarde binnenkomt. De bewakingsgrootheden "
+":math:`T^2` en SPE zijn elk uur beschikbaar. Ze laten zien wanneer de procestags het gebied, of "
+"het correlatiepatroon, verlaten waarop het model is gebouwd. Als we elke rij (elk uur) op het "
+"statische model projecteren, krijgen we beide grootheden voor elk uur:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's T^2 and SPE traces from the static model over the whole dataset, with 99% limits and "
+"asterisks marking the laboratory-sample times; both statistics cross more often after the drift."
+msgstr ""
+"Verlopen van Hotellings T^2 en SPE uit het statische model over de hele dataset, met 99%-grenzen "
+"en met sterretjes op de tijdstippen van de laboratoriummonsters; na de drift overschrijden beide "
+"grootheden de grenzen vaker."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's :math:`T^2` (top) and SPE (bottom) from the static model over the whole dataset, "
+"against their 99% limits. The orange asterisks along the top of each panel mark the times a "
+"laboratory sample was taken (at an arbitrary height, 30 and 20, purely to sit above the traces); "
+"they show how sparse the reference is next to the hourly monitoring statistics. Both statistics "
+"cross their limits more often in the testing data, in the periods where the process has moved away"
+" from the model."
+msgstr ""
+"Hotellings :math:`T^2` (boven) en SPE (onder) uit het statische model over de hele dataset, met "
+"hun 99%-grenzen. De oranje sterretjes langs de bovenkant van elke deelgrafiek markeren de "
+"tijdstippen waarop een laboratoriummonster is genomen (op een willekeurige hoogte, 30 en 20, "
+"alleen om ze boven de lijnen te plaatsen); ze laten zien hoe schaars de referentiewaarde is naast "
+"de bewakingsgrootheden, die er elk uur zijn. In de testgegevens overschrijden beide grootheden hun"
+" grenzen vaker, in de perioden waarin het proces van het model is weggeschoven."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"About 3% of the hours in the training period lie above a 99% limit, because the limits come from "
+"the 116 rows with a laboratory value only. In the testing data the SPE is above its limit three "
+"times as often, and :math:`T^2` four times as often. That is a signal to check the soft sensor "
+"without waiting for more laboratory results. The reverse does not hold: :math:`T^2` and SPE are "
+"calculated from the process tags alone. If the relation between the tags and the vapour pressure "
+"changes while the tags look normal, only the laboratory values can show it."
+msgstr ""
+"Ongeveer 3% van de uren in de trainingsperiode ligt boven een 99%-grens, omdat de grenzen alleen "
+"uit de 116 rijen met een labwaarde komen. In de testgegevens ligt de SPE drie keer zo vaak boven "
+"haar grens, en :math:`T^2` vier keer zo vaak. Dat is een signaal om de softsensor te controleren "
+"zonder op meer laboratoriumresultaten te wachten. Het omgekeerde geldt niet: :math:`T^2` en SPE "
+"worden alleen uit de procestags berekend. Als de relatie tussen de tags en de dampdruk verandert "
+"terwijl de tags er normaal uitzien, kunnen alleen de labwaarden dat laten zien."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Correcting the offset: a bias update"
+msgstr "De offset corrigeren: een biascorrectie"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The simplest correction leaves the model unchanged. Each laboratory value shows the current "
+"prediction error, and a smoothed value of these errors is subtracted from the next predictions. "
+"The smoothing is the :ref:`EWMA <monitoring_EWMA>` from the chapter on process monitoring, with a "
+"weight :math:`\\lambda` on the newest error:"
+msgstr ""
+"De eenvoudigste correctie laat het model ongewijzigd. Elke labwaarde toont de actuele "
+"voorspellingsfout, en een afgevlakte waarde van deze fouten wordt van de volgende voorspellingen "
+"afgetrokken. Het afvlakken gebeurt met het :ref:`EWMA <monitoring_EWMA>` (exponentieel gewogen "
+"voortschrijdend gemiddelde) uit het hoofdstuk over procesbewaking, met een gewicht "
+":math:`\\lambda` op de nieuwste fout:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The bias falls from 11.1 to 1.4 kPa and the RMSEP from 12.6 to 6.1 kPa, and the weight hardly "
+"matters. The variance stays at the level of the static model, because the model itself has not "
+"changed. This is also the limit of the method: it moves all predictions up or down by the same "
+"amount, so it cannot follow a change in how the vapour pressure depends on the tags."
+msgstr ""
+"De systematische fout daalt van 11,1 naar 1,4 kPa en de RMSEP van 12,6 naar 6,1 kPa, en het "
+"gewicht maakt nauwelijks uit. De variantie blijft op het niveau van het statische model, omdat het"
+" model zelf niet is veranderd. Dit is ook de beperking van de methode: ze verschuift alle "
+"voorspellingen met hetzelfde bedrag omhoog of omlaag, en kan dus geen verandering volgen in de "
+"manier waarop de dampdruk van de tags afhangt."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "How the recursive update works"
+msgstr "Hoe de recursieve bijwerking werkt"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The model itself can also be kept current. Two ways of doing so are widely used. The first, "
+"**moving-window re-fit**, holds a sliding window of recent data and refits the model from it, "
+"perhaps weighting earlier observations down exponentially so the fit tracks the process; this "
+"keeps a data store and rebuilds the model at each refit. The second, **recursive updating**, "
+"updates the existing model in place: each accepted observation moves the centring and scaling "
+"vectors and the association matrices a little, and no window of past data is retained. `Kadlec, "
+"Grbić and Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-"
+"for-data-driven-soft-sensors>`_ review both, and a third family that combines several models. "
+"``AdaptivePLS`` takes the recursive route: it needs only bounded memory and produces a model that "
+"moves continuously with the process. The rest of this subsection describes the update; the "
+"settings it introduces map directly onto the constructor arguments used in the next subsection."
+msgstr ""
+"Ook het model zelf kan actueel worden gehouden. Twee manieren worden daarvoor veel gebruikt. Bij "
+"de eerste, **opnieuw fitten op een voortschrijdend venster** (Engels *moving-window re-fit*), "
+"wordt een voortschrijdend venster met recente gegevens bijgehouden en wordt het model daarop "
+"opnieuw gefit, eventueel met een exponentieel kleiner gewicht voor oudere waarnemingen, zodat de "
+"fit het proces volgt; hiervoor is een gegevensopslag nodig, en het model wordt bij elke fit "
+"opnieuw gebouwd. Bij de tweede, **recursief bijwerken**, wordt het bestaande model ter plekke "
+"bijgewerkt: elke geaccepteerde waarneming verschuift de vectoren voor het centreren en schalen en "
+"de associatiematrices een beetje, en er wordt geen venster met oude gegevens bewaard. `Kadlec, "
+"Grbić en Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-"
+"for-data-driven-soft-sensors>`__ geven een overzicht van beide, en van een derde familie die "
+"verschillende modellen combineert. ``AdaptivePLS`` volgt de recursieve weg: het heeft maar een "
+"begrensde hoeveelheid geheugen nodig en levert een model dat voortdurend met het proces "
+"meebeweegt. De rest van deze subparagraaf beschrijft het bijwerken; de instellingen die daarbij "
+"worden geïntroduceerd, komen rechtstreeks overeen met de argumenten van de constructor die in de "
+"volgende subparagraaf worden gebruikt."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The state carried between observations is small. It is a pair of **association matrices** (also "
+"called kernels): :math:`\\mathbf{X}'\\mathbf{X}`, the sum of cross-products of the process tags, "
+"and :math:`\\mathbf{X}'\\mathbf{Y}`, the cross-products of tags with the response. A PLS model's "
+"weights and regression coefficients can be recomputed from these two matrices alone, without the "
+"original rows, using a kernel algorithm. The size of these kernels is fixed by the number of "
+"*variables*, not the number of *observations*: :math:`\\mathbf{X}'\\mathbf{X}` is :math:`K \\times"
+" K` and :math:`\\mathbf{X}'\\mathbf{Y}` is :math:`K \\times M`. However long the process runs, "
+"none of the :math:`N` rows are ever kept, so the memory footprint stays small and constant, which "
+"makes the approach extremely memory-efficient for a sensor that must run continuously for months "
+"or years. Alongside the kernels the model keeps the **centring** and **scaling** vectors, "
+":math:`\\mathbf{m}` and :math:`\\mathbf{s}`, that standardise each incoming row."
+msgstr ""
+"De toestand die van de ene waarneming naar de volgende wordt meegenomen, is klein. Het gaat om "
+"twee **associatiematrices** (ook kernels genoemd): :math:`\\mathbf{X}'\\mathbf{X}`, de som van de "
+"kruisproducten van de procestags, en :math:`\\mathbf{X}'\\mathbf{Y}`, de kruisproducten van de "
+"tags met de respons. De gewichten en regressiecoëfficiënten van een PLS-model kunnen met een "
+"kernelalgoritme uit alleen deze twee matrices opnieuw worden berekend, zonder de oorspronkelijke "
+"rijen. De grootte van deze kernels wordt bepaald door het aantal *variabelen*, niet door het "
+"aantal *waarnemingen*: :math:`\\mathbf{X}'\\mathbf{X}` is :math:`K \\times K` en "
+":math:`\\mathbf{X}'\\mathbf{Y}` is :math:`K \\times M`. Hoe lang het proces ook loopt, geen van de"
+" :math:`N` rijen wordt ooit bewaard. Het geheugengebruik blijft dus klein en constant, en dat "
+"maakt deze aanpak uiterst geheugenzuinig voor een sensor die maanden- of jarenlang onafgebroken "
+"moet werken. Naast de kernels bewaart het model de vectoren voor het **centreren** en het "
+"**schalen**, :math:`\\mathbf{m}` en :math:`\\mathbf{s}`, waarmee elke binnenkomende rij wordt "
+"gestandaardiseerd."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"When observation :math:`i` arrives as a raw row :math:`\\mathbf{x}_i^0`, the centring and scaling "
+"vectors first move a little towards it, by an exponentially-weighted moving average (EWMA) with "
+"per-variable rates :math:`\\lambda` (centre) and :math:`\\alpha` (spread):"
+msgstr ""
+"Als waarneming :math:`i` binnenkomt als een ruwe rij :math:`\\mathbf{x}_i^0`, schuiven eerst de "
+"vectoren voor het centreren en schalen er een beetje naartoe, met een exponentieel gewogen "
+"voortschrijdend gemiddelde (EWMA) met snelheden per variabele, :math:`\\lambda` (midden) en "
+":math:`\\alpha` (spreiding):"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Using values of zero for these two rate parameters is like regular centring and scaling with "
+"frozen, unchanging vectors. The same observation is then standardised with the *updated* vectors, "
+":math:`\\mathbf{x}_i = (\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash \\mathbf{s}_{i+1}`, where "
+":math:`\\oslash` is element-by-element division, and this scaled row enters the kernel update. "
+"(The monitoring statistics reported for row :math:`i` use the *pre-update* vectors, so they judge "
+"the row against the model as it stood when the row arrived.)"
+msgstr ""
+"Als deze twee snelheden nul zijn, komt dat neer op gewoon centreren en schalen met bevroren, "
+"onveranderlijke vectoren. Dezelfde waarneming wordt daarna gestandaardiseerd met de *bijgewerkte* "
+"vectoren, :math:`\\mathbf{x}_i = (\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash "
+"\\mathbf{s}_{i+1}`, waarbij :math:`\\oslash` de elementsgewijze deling is, en deze geschaalde rij "
+"gaat het bijwerken van de kernel in. (De bewakingsgrootheden die voor rij :math:`i` worden "
+"gerapporteerd, gebruiken de vectoren van *vóór het bijwerken*, zodat ze de rij beoordelen aan de "
+"hand van het model zoals het was toen de rij binnenkwam.)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The X-space kernel is then blended: a fraction :math:`\\mu` of the old kernel is forgotten and the"
+" new row is mixed in. This adaptation rate :math:`\\mu` is the ``forgetting_factor`` of "
+"``AdaptivePLS``. The kernel is a sum over the :math:`N` training rows, so the new row enters with "
+"a weight of :math:`N-1`, as if it were a whole training set of its own. A third term, the "
+"**injection term**, re-adds a small amount of the *original* training kernel "
+":math:`(\\mathbf{X}'\\mathbf{X})_0`:"
+msgstr ""
+"Daarna wordt de kernel van de X-ruimte gemengd: een fractie :math:`\\mu` van de oude kernel wordt "
+"vergeten en de nieuwe rij wordt erdoor gemengd. Deze aanpassingssnelheid :math:`\\mu` is de "
+"``forgetting_factor`` van ``AdaptivePLS``. De kernel is een som over de :math:`N` trainingsrijen, "
+"dus de nieuwe rij telt mee met een gewicht van :math:`N-1`, alsof ze op zichzelf een hele "
+"trainingsset is. Een derde term, de **injectieterm** (Engels *injection term*), voegt weer een "
+"kleine hoeveelheid van de *oorspronkelijke* trainingskernel :math:`(\\mathbf{X}'\\mathbf{X})_0` "
+"toe:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The memory of the kernel is about :math:`1/\\mu` rows: with :math:`\\mu = 0.01` it describes "
+"roughly the last 100 hours. A larger :math:`\\mu` adapts faster, and follows more of the short-"
+"term fluctuations as well. In much of the literature the name *forgetting factor* is used for "
+":math:`1-\\mu`, the weight that is kept on the old data; there a *smaller* value adapts faster."
+msgstr ""
+"Het geheugen van de kernel beslaat ongeveer :math:`1/\\mu` rijen: met :math:`\\mu = 0.01` "
+"beschrijft de kernel ruwweg de laatste 100 uur. Een grotere :math:`\\mu` past zich sneller aan, en"
+" volgt ook meer van de schommelingen op korte termijn. In een groot deel van de literatuur wordt "
+"de naam *forgetting factor* (vergeetfactor) gebruikt voor :math:`1-\\mu`, het gewicht dat op de "
+"oude gegevens blijft; daar past een *kleinere* waarde zich sneller aan."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection weight :math:`f` is proportional to the size of the update, measured by the trace of"
+" each matrix (the sum of its diagonal). The tuning constant :math:`\\gamma` sets its strength. The"
+" injection keeps the kernel from becoming ill-conditioned during long quiet stretches, and holds "
+"the adapting model near the region it was built on. With :math:`\\gamma = 0` the update is the "
+"recursive update of a covariance matrix of `Li, Yue, Valle-Cervantes and Qin (2000) "
+"<https://doi.org/10.1016/S0959-1524(00)00022-6>`_, apart from one step: after the blend, the "
+"kernel is rescaled so that its trace equals that of the training kernel. This keeps the scale of "
+"the scores fixed, on which Hotelling's :math:`T^2` depends. The :math:`\\mathbf{X}'\\mathbf{Y}` "
+"kernel is updated with the same weights, when a response is present."
+msgstr ""
+"Het injectiegewicht :math:`f` is evenredig met de grootte van de bijwerking, gemeten aan het spoor"
+" van elke matrix (de som van de diagonaal). De afstelconstante :math:`\\gamma` bepaalt de sterkte "
+"ervan. De injectie voorkomt dat de kernel tijdens lange rustige perioden slecht geconditioneerd "
+"raakt, en houdt het model dat zich aanpast in de buurt van het gebied waarop het is gebouwd. Met "
+":math:`\\gamma = 0` is de bijwerking de recursieve bijwerking van een covariantiematrix van `Li, "
+"Yue, Valle-Cervantes en Qin (2000) <https://doi.org/10.1016/S0959-1524(00)00022-6>`__, op één stap"
+" na: na het mengen wordt de kernel opnieuw geschaald, zodat het spoor gelijk is aan dat van de "
+"trainingskernel. Zo blijft de schaal van de scores vast, waarvan Hotellings :math:`T^2` afhangt. "
+"De kernel :math:`\\mathbf{X}'\\mathbf{Y}` wordt met dezelfde gewichten bijgewerkt als er een "
+"respons aanwezig is."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The laboratory value arrives only about twice a week. The X-space kernel and the centring and "
+"scaling of the tags update every hour, while the regression coefficients, and the centring and "
+"scaling of the response, wait for the next laboratory value: passing ``y_row=None`` updates the "
+"process model without the response."
+msgstr ""
+"De labwaarde komt maar ongeveer twee keer per week binnen. De kernel van de X-ruimte en het "
+"centreren en schalen van de tags worden elk uur bijgewerkt, terwijl de regressiecoëfficiënten, en "
+"het centreren en schalen van de respons, op de volgende labwaarde wachten: met ``y_row=None`` "
+"wordt het procesmodel zonder de respons bijgewerkt."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A single number summarises how far the model has moved. The **subspace overlap**, which "
+"``AdaptivePLS`` reports as its ``distance_``, compares the current weight directions "
+":math:`\\mathbf{W}_i` with the training directions :math:`\\mathbf{W}_0`:"
+msgstr ""
+"Eén getal vat samen hoe ver het model is opgeschoven. De **overlap van de deelruimten** (Engels "
+"*subspace overlap*), die ``AdaptivePLS`` rapporteert als ``distance_``, vergelijkt de huidige "
+"gewichtsrichtingen :math:`\\mathbf{W}_i` met de trainingsrichtingen :math:`\\mathbf{W}_0`:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"It is the sum of squared cosines of the angles between the two sets of directions, so it equals "
+":math:`A` (the number of components) when the model is unchanged and falls towards :math:`0` as "
+"the directions rotate away; it is unaffected by sign flips of the weights. A value of :math:`0` "
+"would mean the current weight directions are entirely orthogonal to the training ones: the process"
+" would be operating in directions unrelated to those the model was built on, a signal to rebuild "
+"the model rather than keep adapting it. What matters in practice is its rate of change: small "
+"steps reflect gradual adaptation, while large swings up and down indicate that the model follows "
+"short-term upsets, and that :math:`\\mu` is large."
+msgstr ""
+"Dit is de som van de gekwadrateerde cosinussen van de hoeken tussen de twee stellen richtingen. De"
+" overlap is dus gelijk aan :math:`A` (het aantal componenten) als het model ongewijzigd is, en "
+"daalt naar :math:`0` als de richtingen wegdraaien; een tekenwisseling van de gewichten heeft geen "
+"invloed. Een waarde van :math:`0` zou betekenen dat de huidige gewichtsrichtingen volledig "
+"orthogonaal zijn met die van de training: het proces zou dan werken in richtingen die niets te "
+"maken hebben met die waarop het model is gebouwd, een signaal om het model opnieuw te bouwen in "
+"plaats van het te blijven aanpassen. In de praktijk gaat het om de snelheid waarmee de overlap "
+"verandert: kleine stappen wijzen op een geleidelijke aanpassing, terwijl grote uitslagen omhoog en"
+" omlaag erop wijzen dat het model kortdurende verstoringen volgt, en dat :math:`\\mu` groot is."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The settings map onto the constructor arguments as follows:"
+msgstr "De instellingen komen als volgt overeen met de argumenten van de constructor:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`\\mu` is ``forgetting_factor``; :math:`\\gamma` is ``gamma``;"
+msgstr ":math:`\\mu` is ``forgetting_factor``; :math:`\\gamma` is ``gamma``;"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+":math:`\\lambda`, :math:`\\alpha` are ``lambda_center``, ``alpha_scale`` for the X-block, and "
+"``lambda_center_y``, ``alpha_scale_y`` for the Y-block;"
+msgstr ""
+":math:`\\lambda`, :math:`\\alpha` zijn ``lambda_center``, ``alpha_scale`` voor het X-blok, en "
+"``lambda_center_y``, ``alpha_scale_y`` voor het Y-blok;"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`d_i` is available afterwards as the ``distance_`` attribute."
+msgstr ":math:`d_i` is daarna beschikbaar als het attribuut ``distance_``."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection term and the rescaling come from the author's earlier, unpublished work on an "
+"industrial adaptive-monitoring system. The kernel PLS recomputation follows `Dayal and MacGregor "
+"(1997) <https://literature.learnche.org/item/114/recursive-exponentially-weighted-pls-and-its-"
+"applications-to-adaptive-control-and-prediction>`_ and the subspace overlap follows `Krzanowski "
+"(1979) <https://literature.learnche.org/item/122/between-groups-comparison-of-principal-"
+"components>`_."
+msgstr ""
+"De injectieterm en het opnieuw schalen komen uit eerder, niet-gepubliceerd werk van de auteur aan "
+"een industrieel systeem voor adaptieve bewaking. De herberekening van de kernel-PLS volgt `Dayal "
+"en MacGregor (1997) <https://literature.learnche.org/item/114/recursive-exponentially-weighted-"
+"pls-and-its-applications-to-adaptive-control-and-prediction>`__, en de overlap van de deelruimten "
+"volgt `Krzanowski (1979) <https://literature.learnche.org/item/122/between-groups-comparison-of-"
+"principal-components>`__."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "An adaptive model that tracks the drift"
+msgstr "Een adaptief model dat de drift volgt"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two practical points shape how the adaptive model is used. First, it should *learn* only from "
+"valid, steady operation. Shutdowns and transitions push the SPE far past its limit; those rows are"
+" still predicted, but they do not update the model. For this example the SPE of the static model "
+"selects them, which is a convenience: a deployed model would use its own SPE. Second, the "
+"laboratory value is itself noisy, so a smoothed value is used to update the response side, rather "
+"than each raw value. The settings are chosen in :ref:`a later part of this section "
+"<APPS_adaptive_choosing_settings>`."
+msgstr ""
+"Twee praktische punten bepalen hoe het adaptieve model wordt gebruikt. Ten eerste moet het alleen "
+"*leren* van geldige, stationaire bedrijfsvoering. Stilstanden en overgangen brengen de SPE ver "
+"boven haar grens; voor die rijen wordt nog steeds een voorspelling gedaan, maar ze werken het "
+"model niet bij. In dit voorbeeld worden ze met de SPE van het statische model geselecteerd, wat "
+"een vereenvoudiging is: een model in bedrijf zou zijn eigen SPE gebruiken. Ten tweede bevat de "
+"labwaarde zelf ruis, dus wordt een afgevlakte waarde gebruikt om de kant van de respons bij te "
+"werken, en niet elke ruwe waarde. De instellingen worden gekozen in :ref:`een later deel van deze "
+"paragraaf <APPS_adaptive_choosing_settings>`."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Five ways to predict the vapour pressure of the testing data, without using the value that is "
+"predicted."
+msgstr ""
+"Vijf manieren om de dampdruk van de testgegevens te voorspellen, zonder de waarde te gebruiken die"
+" wordt voorspeld."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Prediction"
+msgstr "Voorspelling"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEP [kPa]"
+msgstr "RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Average of the training samples"
+msgstr "Gemiddelde van de trainingsmonsters"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "10.4"
+msgstr "10,4"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Previous laboratory value"
+msgstr "Vorige labwaarde"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "9.5"
+msgstr "9,5"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS"
+msgstr "Statische PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS with a bias update"
+msgstr "Statische PLS met een biascorrectie"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "6.1"
+msgstr "6,1"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Adaptive PLS"
+msgstr "Adaptieve PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "7.5"
+msgstr "7,5"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"By the end of the record the static model is worse than no model: predicting the average of the "
+"training samples every time gives a smaller error. Both corrections remove most of the bias. They "
+"differ in the scatter. The bias update keeps the variance of the static model, and has the "
+"smallest error. The recursive model has a larger variance, because every quantity that adapts also"
+" follows part of the noise."
+msgstr ""
+"Aan het eind van de meetreeks is het statische model slechter dan geen model: steeds het "
+"gemiddelde van de trainingsmonsters voorspellen geeft een kleinere fout. Beide correcties nemen "
+"het grootste deel van de systematische fout weg. Ze verschillen in de spreiding. De biascorrectie "
+"behoudt de variantie van het statische model en heeft de kleinste fout. Het recursieve model heeft"
+" een grotere variantie, omdat elke grootheid die zich aanpast ook een deel van de ruis volgt."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The recursive model can do what a bias update cannot: follow a change in the relation between the "
+"tags and the vapour pressure. On this record that does not pay for the added scatter. Compare the "
+"two on your own data before you choose the more complex one."
+msgstr ""
+"Het recursieve model kan iets wat een biascorrectie niet kan: een verandering volgen in de relatie"
+" tussen de tags en de dampdruk. Bij deze gegevens weegt dat niet op tegen de extra spreiding. "
+"Vergelijk de twee op uw eigen gegevens voordat u voor het complexere model kiest."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error against time for three models. After the start of the testing data the errors of "
+"the static model lie mostly between 5 and 17 kPa. Those of the static model with a bias update and"
+" of the adaptive model are spread around zero, and the adaptive model has the wider spread, from "
+"about -18 to 12 kPa."
+msgstr ""
+"Voorspellingsfout tegen de tijd voor drie modellen. Na het begin van de testgegevens liggen de "
+"fouten van het statische model meestal tussen 5 en 17 kPa. Die van het statische model met een "
+"biascorrectie en van het adaptieve model liggen verspreid rond nul, en het adaptieve model heeft "
+"de grootste spreiding, van ongeveer -18 tot 12 kPa."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error (predicted minus laboratory) of the static model (green squares), the same model "
+"with a bias update (orange diamonds), and the adaptive model (blue circles). Both corrections "
+"bring the errors back around zero; the adaptive model has more scatter. The few errors larger than"
+" 24 kPa are off the scale."
+msgstr ""
+"Voorspellingsfout (voorspelde waarde min labwaarde) van het statische model (groene vierkanten), "
+"hetzelfde model met een biascorrectie (oranje ruiten), en het adaptieve model (blauwe cirkels). "
+"Beide correcties brengen de fouten weer rond nul; het adaptieve model heeft meer spreiding. De "
+"enkele fouten groter dan 24 kPa vallen buiten de schaal."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "What drives the adaptation: preprocessing or kernel"
+msgstr "Wat de aanpassing bepaalt: voorbewerking of kernel"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The adaptive model changes two things as it runs: the **preprocessing** (the centring and scaling "
+"vectors, which follow the operating point) and the **kernel** (the weight directions and "
+"regression coefficients, recomputed from the association matrices). How much does each contribute,"
+" and in what proportion? ``AdaptivePLS`` can separate them. For each observation it splits the "
+"adaptive prediction's departure from the frozen training model into two parts: a *preprocessing "
+"part*, the effect of the moved centring and scaling with the regression held at its training "
+"value; and a *kernel part*, the further effect of the moved directions and coefficients. The two "
+"parts add up to the total departure. The ``prediction_channels_`` attribute records the split, and"
+" ``center_shift_`` and ``distance_`` report how far each kind of state has moved:"
+msgstr ""
+"Het adaptieve model verandert tijdens het werken twee dingen: de **voorbewerking** (de vectoren "
+"voor het centreren en schalen, die het werkpunt volgen) en de **kernel** (de gewichtsrichtingen en"
+" regressiecoëfficiënten, die uit de associatiematrices opnieuw worden berekend). Hoeveel draagt "
+"elk bij, en in welke verhouding? ``AdaptivePLS`` kan ze scheiden. Voor elke waarneming splitst het"
+" de afwijking van de adaptieve voorspelling ten opzichte van het bevroren trainingsmodel in twee "
+"delen: een *voorbewerkingsdeel*, het effect van het verschoven centreren en schalen, met de "
+"regressie vastgehouden op de trainingswaarde, en een *kerneldeel*, het verdere effect van de "
+"verschoven richtingen en coëfficiënten. De twee delen zijn samen de totale afwijking. Het "
+"attribuut ``prediction_channels_`` legt de splitsing vast, en ``center_shift_`` en ``distance_`` "
+"geven aan hoe ver elk soort toestand is opgeschoven:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two panels against time. Top: the correction to the prediction, split into two parts; the "
+"preprocessing part moves between about -25 and 15 kPa, and the kernel part stays mostly within 5 "
+"kPa of zero. Bottom: the centre of the tags moves away from the training data, to about 8 training"
+" standard deviations at the end; the weight directions rotate by up to 1.9 of the three "
+"components, and by 1.1 at the end."
+msgstr ""
+"Twee deelgrafieken tegen de tijd. Boven: de correctie op de voorspelling, gesplitst in twee delen;"
+" het voorbewerkingsdeel beweegt tussen ongeveer -25 en 15 kPa, en het kerneldeel blijft meestal "
+"binnen 5 kPa van nul. Onder: het midden van de tags schuift weg van de trainingsgegevens, aan het "
+"eind tot ongeveer 8 standaardafwijkingen van de trainingsgegevens; de gewichtsrichtingen draaien "
+"met maximaal 1,9 van de drie componenten, en met 1,1 aan het eind."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Top: the adaptive model's departure from the static prediction, split into the preprocessing part "
+"(blue) and the kernel part (orange). Bottom: how far the centring vector has moved (blue, left "
+"axis), as the length of its shift with each tag in units of its training standard deviation, and "
+"how far the weight directions have rotated, out of three components (orange, right axis)."
+msgstr ""
+"Boven: de afwijking van het adaptieve model ten opzichte van de statische voorspelling, gesplitst "
+"in het voorbewerkingsdeel (blauw) en het kerneldeel (oranje). Onder: hoe ver de vector voor het "
+"centreren is opgeschoven (blauw, linkeras), als de lengte van de verschuiving met elke tag in "
+"eenheden van de standaardafwijking ervan in de training, en hoe ver de gewichtsrichtingen zijn "
+"gedraaid, van de drie componenten (oranje, rechteras)."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The preprocessing part is the larger of the two. The centre of the tags has moved by about 1.6 "
+"training standard deviations per tag at the end of the record. The kernel part is smaller, and it "
+"makes little difference to the accuracy: with a ten times larger :math:`\\mu` the RMSEP on the "
+"testing data changes from 7.5 to 7.0 kPa only. On this record the useful part of the adaptation is"
+" the moving centre, which is also why a bias update works. This is specific to these data; where "
+"the relation between the tags and the response changes, the kernel part carries more."
+msgstr ""
+"Het voorbewerkingsdeel is het grootste van de twee. Aan het eind van de meetreeks is het midden "
+"van de tags ongeveer 1,6 standaardafwijkingen van de trainingsgegevens per tag opgeschoven. Het "
+"kerneldeel is kleiner en maakt weinig verschil voor de nauwkeurigheid: met een tien keer zo grote "
+":math:`\\mu` verandert de RMSEP op de testgegevens alleen van 7,5 naar 7,0 kPa. Bij deze gegevens "
+"is het nuttige deel van de aanpassing het verschuivende midden, en daarom werkt een biascorrectie "
+"hier ook. Dit geldt alleen voor deze gegevens; waar de relatie tussen de tags en de respons "
+"verandert, draagt het kerneldeel meer bij."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Watching the model age"
+msgstr "Volgen hoe het model veroudert"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap shows how far the model has moved from the training model. It starts at 3, "
+"the number of components, and it changes when a laboratory value arrives. Its trace also shows "
+"whether :math:`\\mu` is too large: if the overlap jumps up and down from one laboratory value to "
+"the next, the model follows the single samples, and not only the slow drift."
+msgstr ""
+"De overlap van de deelruimten laat zien hoe ver het model van het trainingsmodel is weggeschoven. "
+"De overlap begint bij 3, het aantal componenten, en verandert als er een labwaarde binnenkomt. Het"
+" verloop ervan laat ook zien of :math:`\\mu` te groot is: als de overlap van de ene labwaarde naar"
+" de volgende op en neer springt, volgt het model de afzonderlijke monsters, en niet alleen de "
+"langzame drift."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap against time for two adaptation rates. With mu = 0.01 it falls in steps from "
+"3 to about 2 in the first 13 months, drops to 1.1 between months 17 and 20, and returns to 1.9. "
+"With mu = 0.10 it falls to about 2 within the first months and then jumps up and down between 1 "
+"and 2.5."
+msgstr ""
+"De overlap van de deelruimten tegen de tijd voor twee aanpassingssnelheden. Met mu = 0,01 daalt de"
+" overlap in de eerste 13 maanden stapsgewijs van 3 naar ongeveer 2, zakt tussen maand 17 en 20 "
+"naar 1,1 en keert terug naar 1,9. Met mu = 0,10 daalt de overlap in de eerste maanden naar "
+"ongeveer 2 en springt daarna op en neer tussen 1 en 2,5."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap of the adaptive model with :math:`\\mu = 0.01` (blue) and with a ten times "
+"larger value (orange). The flat stretch between months 17 and 20 has no laboratory values."
+msgstr ""
+"De overlap van de deelruimten van het adaptieve model met :math:`\\mu = 0.01` (blauw) en met een "
+"tien keer zo grote waarde (oranje). In het vlakke stuk tussen maand 17 en 20 zijn er geen "
+"labwaarden."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Choosing the adaptation settings"
+msgstr "De instellingen voor de aanpassing kiezen"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A natural way to score an on-line model is its **one-step-ahead prediction error**: at each "
+"laboratory sample, predict with the model as it stands from past data only, then reveal the value "
+"and let the model learn from it. This is also called the *prequential* error, from \"predictive "
+"sequential\". It is large when the model adapts too slowly, as a bias returns, and when it adapts "
+"too quickly, as the predictions become noisy."
+msgstr ""
+"Een voor de hand liggende maat voor een onlinemodel is de **voorspellingsfout één stap vooruit** "
+"(Engels *one-step-ahead prediction error*): doe bij elk laboratoriummonster een voorspelling met "
+"het model zoals het er op basis van alleen eerdere gegevens uitziet, maak daarna de waarde bekend "
+"en laat het model ervan leren. Dit heet ook de *prequential*-fout, van \"predictive sequential\" "
+"(voorspellend, sequentieel). De fout is groot als het model zich te langzaam aanpast, omdat er dan"
+" weer een systematische fout ontstaat, en als het zich te snel aanpast, omdat de voorspellingen "
+"dan veel ruis krijgen."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Choose the settings on other samples than those that judge the final model. Here they are chosen "
+"on the samples between the training and the testing data. Each panel changes one adaptation rate, "
+"and keeps the others at their chosen values:"
+msgstr ""
+"Kies de instellingen op andere monsters dan die waarmee het uiteindelijke model wordt beoordeeld. "
+"Hier worden ze gekozen op de monsters tussen de trainingsgegevens en de testgegevens. Elke "
+"deelgrafiek verandert één aanpassingssnelheid en houdt de andere op hun gekozen waarden:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Three panels of the RMSEP before the testing data against one adaptation rate each. The rate of "
+"the tag centre has a flat minimum of 5.6 kPa between 0.001 and 0.003. The rate of the centre of "
+"the laboratory value falls from 7.5 kPa at 0.06 to 5.6 kPa at 0.25, and stays there. The "
+"forgetting factor makes no difference between 0.001 and 0.1."
+msgstr ""
+"Drie deelgrafieken van de RMSEP vóór de testgegevens, elk tegen één aanpassingssnelheid. De "
+"snelheid voor het midden van de tags heeft een vlak minimum van 5,6 kPa tussen 0,001 en 0,003. Bij"
+" de snelheid voor het midden van de labwaarde daalt de RMSEP van 7,5 kPa bij 0,06 naar 5,6 kPa bij"
+" 0,25, en blijft daar. De forgetting factor (vergeetfactor) maakt geen verschil tussen 0,001 en "
+"0,1."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"One-step-ahead RMSEP on the samples before the testing data, as each adaptation rate is changed "
+"around its chosen value (orange dotted line)."
+msgstr ""
+"RMSEP één stap vooruit op de monsters vóór de testgegevens, waarbij elke aanpassingssnelheid rond "
+"haar gekozen waarde (oranje stippellijn) wordt veranderd."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The centring rate of the laboratory value matters most. There is only one value every few days, so"
+" a slow rate takes weeks to follow a change. The centring rate of the tags has a flat minimum. A "
+"slower centre falls behind the process; a faster one follows the normal variation of the tags, "
+"which is the information that the model predicts from. The rate :math:`\\mu` of the kernel makes "
+"no difference here. All these errors are larger than the 3.4 kPa of the static model on the same "
+"samples: while the process does not move, adaptation only adds scatter."
+msgstr ""
+"De snelheid voor het centreren van de labwaarde is het belangrijkst. Er is maar eens in de paar "
+"dagen een waarde, dus een lage snelheid heeft weken nodig om een verandering te volgen. De "
+"snelheid voor het centreren van de tags heeft een vlak minimum. Een langzamer midden raakt achter "
+"op het proces; een sneller midden volgt de normale variatie van de tags, en dat is juist de "
+"informatie waaruit het model voorspelt. De snelheid :math:`\\mu` van de kernel maakt hier geen "
+"verschil. Al deze fouten zijn groter dan de 3,4 kPa van het statische model op dezelfde monsters: "
+"zolang het proces niet verschuift, voegt aanpassing alleen spreiding toe."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Features or adaptation: a first-principles view"
+msgstr "Kenmerken of aanpassing: bekeken vanuit natuurkundige basisprincipes"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Can better *features* make the static model hold for longer? The vapour pressure of a hydrocarbon "
+"stream is set by its composition. Composition is not measured, but it shows in the temperatures "
+"and the pressure of the column together, through a Clausius-Clapeyron relation, in which the "
+"logarithm of the pressure varies with the inverse absolute temperature. We try three groups of "
+"features:"
+msgstr ""
+"Kunnen betere *kenmerken* (Engels *features*) ervoor zorgen dat het statische model langer geldig "
+"blijft? De dampdruk van een koolwaterstofstroom wordt bepaald door de samenstelling ervan. De "
+"samenstelling wordt niet gemeten, maar is wel te zien in de temperaturen en de druk van de kolom "
+"samen, via een Clausius-Clapeyron-relatie, waarin de logaritme van de druk verandert met de "
+"inverse absolute temperatuur. We proberen drie groepen kenmerken:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the difference between each column temperature and the average of all of them;"
+msgstr "het verschil tussen elke kolomtemperatuur en het gemiddelde van alle kolomtemperaturen;"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "ratios of the flows, such as the reflux ratio;"
+msgstr "verhoudingen van de debieten, zoals de refluxverhouding;"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the product of the logarithm of the pressure and the inverse bottom temperature."
+msgstr "het product van de logaritme van de druk en de inverse bodemtemperatuur."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The ratios need care: each divides by a flow held above a small minimum, because a raw ratio "
+"diverges when a flow is near zero, and one such value would distort the fit."
+msgstr ""
+"Met de verhoudingen is voorzichtigheid nodig: elke verhouding deelt door een debiet dat boven een "
+"klein minimum wordt gehouden, omdat een ruwe verhouding divergeert als een debiet bijna nul is, en"
+" één zo'n waarde zou de fit vertekenen."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With all three groups the RMSEP on the testing data falls from 12.6 to 11.2 kPa. That gain is "
+"small beside the one from a bias update, and it does not come from new information. It comes from "
+"the temperature differences. Each of them is a linear combination of temperatures that the model "
+"already has, so they cannot tell the model anything new: they only give the temperatures more "
+"weight, as 13 more columns of an autoscaled :math:`\\mathbf{X}`. The ratios and the product are "
+"the features that a linear model cannot form from the tags, and they change little."
+msgstr ""
+"Met alle drie de groepen daalt de RMSEP op de testgegevens van 12,6 naar 11,2 kPa. Die winst is "
+"klein naast die van een biascorrectie, en komt niet uit nieuwe informatie. Ze komt uit de "
+"temperatuurverschillen. Elk daarvan is een lineaire combinatie van temperaturen die het model al "
+"heeft, dus ze kunnen het model niets nieuws vertellen: ze geven de temperaturen alleen meer "
+"gewicht, als 13 extra kolommen van een :math:`\\mathbf{X}` na autoscaling. De verhoudingen en het "
+"product zijn de kenmerken die een lineair model niet uit de tags kan vormen, en die veranderen "
+"weinig."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The gain also depends on the number of components:"
+msgstr "De winst hangt ook af van het aantal componenten:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With two components the model with the extra features is the worse of the two. When an improvement"
+" comes and goes with a setting like this, do not build on it. A useful check is to add columns of "
+"random numbers instead, several times, and see how much the error changes without any information "
+"at all:"
+msgstr ""
+"Met twee componenten is het model met de extra kenmerken het slechtste van de twee. Als een "
+"verbetering komt en gaat met een instelling zoals deze, bouw er dan niet op. Een nuttige controle "
+"is om in plaats daarvan meerdere keren kolommen met toevalsgetallen toe te voegen, en te kijken "
+"hoeveel de fout verandert zonder dat er enige informatie is:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The random columns have a second use. They carry no information, so they give a reference level "
+"for the Variable Importance in Projection (VIP), which summarises how much each tag contributes to"
+" the prediction (Wold, Johansson and Cocchi, *3D QSAR in Drug Design*, ESCOM, 1993). A tag whose "
+"VIP is below that of the best random column is a candidate to drop. One draw is not enough, "
+"because the best random column differs from draw to draw:"
+msgstr ""
+"De willekeurige kolommen hebben een tweede nut. Ze bevatten geen informatie, dus geven ze een "
+"referentieniveau voor het belang van de variabelen in de projectie (VIP, Engels *Variable "
+"Importance in Projection*), dat samenvat hoeveel elke tag aan de voorspelling bijdraagt (Wold, "
+"Johansson en Cocchi, *3D QSAR in Drug Design*, ESCOM, 1993). Een tag waarvan de VIP lager is dan "
+"die van de beste willekeurige kolom, komt in aanmerking om weg te laten. Eén trekking is niet "
+"genoeg, omdat de beste willekeurige kolom van trekking tot trekking verschilt:"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Check such a list against what you know of the process before you drop anything. Two of these four"
+" are measurements of the pressure, which a model of the vapour pressure may need once the column "
+"operates at another pressure than during training."
+msgstr ""
+"Vergelijk zo'n lijst met wat u van het proces weet voordat u iets weglaat. Twee van deze vier zijn"
+" metingen van de druk, die een model van de dampdruk nodig kan hebben zodra de kolom bij een "
+"andere druk werkt dan tijdens de training."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On this record the bias update is the simplest correction, and it has the smallest error. Two "
+"cautions apply to any sensor that corrects itself. First, hold back the updates during shutdowns "
+"and transitions, so that the sensor does not learn from operation that it is not meant to "
+"describe. Second, an updated sensor follows the process, so a fault that develops slowly can look "
+"like drift, and be corrected away. Keep the monitoring charts of the fixed training model beside "
+"it: they still show that the process has moved."
+msgstr ""
+"Bij deze gegevens is de biascorrectie de eenvoudigste correctie, en ze heeft de kleinste fout. "
+"Voor elke sensor die zichzelf corrigeert, gelden twee waarschuwingen. Ten eerste: stel het "
+"bijwerken uit tijdens stilstanden en overgangen, zodat de sensor niet leert van een "
+"bedrijfsvoering die hij niet hoort te beschrijven. Ten tweede volgt een bijgewerkte sensor het "
+"proces, dus een storing die zich langzaam ontwikkelt, kan op drift lijken en worden "
+"weggecorrigeerd. Houd de regelkaarten van het vaste trainingsmodel ernaast: die laten nog steeds "
+"zien dat het proces is verschoven."

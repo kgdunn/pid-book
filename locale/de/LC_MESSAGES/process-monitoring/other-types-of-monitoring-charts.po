@@ -1,0 +1,71 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "Other types of monitoring charts"
+msgstr "Weitere Arten von Regelkarten"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "You may encounter other charts in practice:"
+msgstr "In der Praxis können Ihnen weitere Karten begegnen:"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *S chart* is for monitoring the subgroup's standard deviation. Take the group of :math:`n` "
+"samples and show their standard deviation on a Shewhart-type chart. The limits for the chart are "
+"calculated using similar correction factors as were used in the derivation for the "
+":math:`\\overline{x}` Shewhart chart. This chart has a LCL :math:`\\geq 0`."
+msgstr ""
+"Die *S-Karte* (englisch *S chart*) dient dazu, die Standardabweichung der Stichprobengruppe zu "
+"überwachen. Man nimmt die Gruppe von :math:`n` Werten und zeigt ihre Standardabweichung auf einer "
+"Karte nach Art der Shewhart-Karte. Die Grenzen der Karte werden mit ähnlichen Korrekturfaktoren "
+"berechnet, wie sie bei der Herleitung der Shewhart-Karte für :math:`\\overline{x}` verwendet "
+"wurden. Diese Karte hat eine untere Eingriffsgrenze LCL :math:`\\geq 0`."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *R chart* was a precursor for the *S chart*, where the *R* stands for range, the subgroup's "
+"maximum minus minimum. It was used when charting was done manually, as standard deviations were "
+"tedious to calculate by hand."
+msgstr ""
+"Die *R-Karte* (englisch *R chart*) war ein Vorläufer der *S-Karte*; *R* steht für *range*, die "
+"Spannweite, also das Maximum minus das Minimum der Stichprobengruppe. Sie wurde verwendet, als man"
+" die Karten von Hand führte, weil es mühsam war, Standardabweichungen von Hand zu berechnen."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *np chart* and *p chart* are used when monitoring the proportion of defective items using a "
+"pass/fail criterion. The *np chart* plots the number of defective items in samples of a constant "
+"size :math:`n`; the *p chart* plots the fraction of defective items, and allows the sample size to"
+" vary. Both charts are derived using the binomial distribution."
+msgstr ""
+"Die *np-Karte* (englisch *np chart*) und die *p-Karte* (englisch *p chart*) werden verwendet, wenn"
+" man den Anteil fehlerhafter Teile mit einem Kriterium \"bestanden/nicht bestanden\" überwacht. "
+"Die *np-Karte* zeigt die Anzahl der fehlerhaften Teile in Stichproben mit konstantem Umfang "
+":math:`n`; die *p-Karte* zeigt den Anteil der fehlerhaften Teile und lässt zu, dass der "
+"Stichprobenumfang variiert. Beide Karten werden mit der Binomialverteilung hergeleitet."
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *exponentially weighted moving variance* (EWMV) chart is an excellent chart for monitoring for"
+" an increase in product variability. Like the :math:`\\lambda` from an EWMA chart, the EWMV also "
+"has a sliding parameter that can balance current information and historical information to trade-"
+"off sensitivity. More information is available in the paper by J.F. MacGregor, and T.J. Harris, "
+"\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`_\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."
+msgstr ""
+"Die Karte der *exponentiell gewichteten gleitenden Varianz* (EWMV, englisch *exponentially "
+"weighted moving variance*) eignet sich hervorragend, um eine Zunahme der Produktvariabilität zu "
+"überwachen. Wie das :math:`\\lambda` einer EWMA-Karte hat auch die EWMV einen stufenlos "
+"einstellbaren Parameter, der aktuelle und historische Informationen gegeneinander abwägt und so "
+"die Empfindlichkeit bestimmt. Mehr Informationen finden Sie im Aufsatz von J.F. MacGregor und T.J."
+" Harris, \"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`__\", *Journal of Quality Technology*, **25**, S."
+" 106-118, 1993."

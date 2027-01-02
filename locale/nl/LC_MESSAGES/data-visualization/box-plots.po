@@ -1,0 +1,308 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/box-plots.rst
+msgid "Box plots"
+msgstr "Boxplots"
+
+#: data-visualization/box-plots.rst
+msgid ""
+":index:`Box plots <pair: box plot; visualization>` are an efficient summary of one variable "
+"(univariate chart), but can also be used effectively to compare variables that are in the same "
+"units of measurement."
+msgstr ""
+":index:`Boxplots <pair: box plot; visualization>` vatten één variabele efficiënt samen (univariate"
+" grafiek), maar zijn ook goed te gebruiken om variabelen met dezelfde meeteenheid te vergelijken."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The box plot is built around the so-called :index:`five-number summary <pair: five-number summary;"
+" box plot>` of a univariate data series:"
+msgstr ""
+"De boxplot is opgebouwd rond de zogenoemde :index:`vijfgetallensamenvatting <pair: five-number "
+"summary; box plot>` van een univariate gegevensreeks:"
+
+#: data-visualization/box-plots.rst
+msgid "Minimum sample value"
+msgstr "Kleinste waarde van de steekproef"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"25th `percentile <https://en.wikipedia.org/wiki/Percentile>`_ (1st `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`_)"
+msgstr ""
+"25e `percentiel <https://en.wikipedia.org/wiki/Percentile>`__ (1e `kwartiel "
+"<https://en.wikipedia.org/wiki/Quartile>`__)"
+
+#: data-visualization/box-plots.rst
+msgid "50th percentile (median)"
+msgstr "50e percentiel (mediaan)"
+
+#: data-visualization/box-plots.rst
+msgid "75th percentile (3rd quartile)"
+msgstr "75e percentiel (3e kwartiel)"
+
+#: data-visualization/box-plots.rst
+msgid "Maximum sample value"
+msgstr "Grootste waarde van de steekproef"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The 25th percentile is the value below which 25% of the observations in the sample are found. The "
+"box spans from the 25th percentile (the box's lower edge) to the 75th percentile (the box's upper "
+"edge). The distance between those two edges, from the 1st to the 3rd quartile, is known as the "
+":index:`interquartile range (IQR) <pair: interquartile range; box plot>`. The IQR is a measure of "
+"the data's spread, playing a similar role to the standard deviation, but it is less influenced by "
+"extreme values. In the simplest form of the plot the whiskers span the entire data range, from "
+"minimum to maximum; most software packages instead draw the whiskers by the convention described "
+"at the end of this section."
+msgstr ""
+"Het 25e percentiel is de waarde waaronder 25% van de waarnemingen in de steekproef ligt. De box "
+"loopt van het 25e percentiel (de onderrand van de box) tot het 75e percentiel (de bovenrand van de"
+" box). De afstand tussen die twee randen, van het 1e tot het 3e kwartiel, heet de "
+":index:`interkwartielafstand (IQR) <pair: interquartile range; box plot>` (Engels *interquartile "
+"range*). De IQR is een maat voor de spreiding van de gegevens en speelt een vergelijkbare rol als "
+"de standaardafwijking, maar wordt minder beïnvloed door extreme waarden. In de eenvoudigste vorm "
+"van de grafiek bestrijken de snorharen het hele bereik van de gegevens, van minimum tot maximum; "
+"de meeste softwarepakketten tekenen de snorharen in plaats daarvan volgens de conventie die aan "
+"het eind van deze paragraaf wordt beschreven."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal "
+"thickness and width of the wooden board, in inches), taken at six locations around the edge. Here "
+"is a sample of the measurements and a summary of the first 100 boards:"
+msgstr ""
+"De volgende gegevens zijn diktemetingen van 2-by-6-planken (2-by-6 verwijst naar de nominale dikte"
+" en breedte van de houten plank, in inch), gedaan op zes plaatsen langs de rand. Hier staan een "
+"deel van de metingen en een samenvatting van de eerste 100 planken:"
+
+#: data-visualization/box-plots.rst
+msgid "The following box plot is a graphical summary of these numbers."
+msgstr "De volgende boxplot is een grafische samenvatting van deze getallen."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"Zes boxplots naast elkaar van de dikte van de eerste 100 planken, in mil (duizendste inch), één "
+"boxplot voor elk van de zes posities op een plank. Alle zes medianen liggen dicht bij 1675 mil en "
+"elke box is ongeveer 30 tot 40 mil hoog. Elke positie heeft uitschieters, en de laagste ligt dicht"
+" bij 1450 mil op positie 4."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A box plot is great for comparisons. In this figure we see that the box for position 1 sits "
+"slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while "
+"positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is "
+"expected from 100 normally distributed values. Differences like these between positions are a "
+"reason to examine the saw blade at each position. The median for position 1 is also not centered "
+"between the two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and "
+"25 mils below the 3rd."
+msgstr ""
+"Een boxplot is heel geschikt voor vergelijkingen. In deze figuur zien we dat de box voor positie 1"
+" iets hoger ligt dan de andere. Positie 3 en 6 hebben de grootste boxen en de langste snorharen, "
+"terwijl positie 1, 2, 4 en 5 elk ongeveer tien punten buiten de snorharen hebben; bij 100 normaal "
+"verdeelde waarden wordt er ongeveer één verwacht. Zulke verschillen tussen de posities zijn een "
+"reden om het zaagblad op elke positie te onderzoeken. De mediaan voor positie 1 ligt bovendien, "
+"anders dan bij de andere posities, niet midden tussen de twee kwartielen: hij ligt 9 mil boven het"
+" 1e kwartiel en 25 mil onder het 3e."
+
+#: data-visualization/box-plots.rst
+msgid "Some variations for the box plot are possible:"
+msgstr "Er zijn enkele variaties op de boxplot mogelijk:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Show suspected :index:`outliers <pair: outlier; box plot>` as individual dots. The most common "
+"rule, due to :index:`John Tukey <single: Tukey, John>`, flags any point lying more than 1.5 IQR "
+"units beyond the edges of the box: below the box's lower edge (the 25th percentile), or above the "
+"box's upper edge (the 75th percentile). Points beyond these fences are worth investigating, but "
+"they are not necessarily errors: for normally distributed data about 0.7% of the observations fall"
+" outside the fences, so a few flagged points are expected in large samples."
+msgstr ""
+"Toon vermoedelijke :index:`uitschieters <pair: outlier; box plot>` als afzonderlijke punten. De "
+"meest gebruikte regel, van :index:`John Tukey <single: Tukey, John>`, markeert elk punt dat meer "
+"dan 1,5 IQR-eenheden buiten de randen van de box ligt: onder de onderrand van de box (het 25e "
+"percentiel) of boven de bovenrand van de box (het 75e percentiel). Punten buiten deze grenzen zijn"
+" het onderzoeken waard, maar zijn niet per se fouten: bij normaal verdeelde gegevens valt ongeveer"
+" 0,7% van de waarnemingen buiten de grenzen, dus in grote steekproeven zijn enkele gemarkeerde "
+"punten te verwachten."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"When that rule is used, the :index:`whiskers <pair: whisker; box plot>` are not drawn to the "
+"sample minimum and maximum. Each whisker extends to the most extreme data point that still lies "
+"within 1.5 IQR units of the box's edge, and the flagged points are drawn individually beyond the "
+"whiskers. This is the default in most software packages."
+msgstr ""
+"Als die regel wordt gebruikt, worden de :index:`snorharen <pair: whisker; box plot>` niet tot het "
+"minimum en maximum van de steekproef getekend. Elke snorhaar loopt tot het uiterste datapunt dat "
+"nog binnen 1,5 IQR-eenheden van de rand van de box ligt, en de gemarkeerde punten worden "
+"afzonderlijk buiten de snorharen getekend. Dit is de standaardinstelling in de meeste "
+"softwarepakketten."
+
+#: data-visualization/box-plots.rst
+msgid "Use the mean instead of the median [*not too common*]."
+msgstr "Gebruik het gemiddelde in plaats van de mediaan [*niet erg gebruikelijk*]."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than "
+"at the most extreme points within the 1.5 IQR fences."
+msgstr ""
+"Teken de snorharen in plaats daarvan bij vaste percentielen, zoals het 2e en 98e percentiel, en "
+"niet bij de uiterste punten binnen de grenzen van 1,5 IQR."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>` "
+"(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which combines "
+"three views of the same variable: a one-sided density curve (the \"cloud\"), the box plot, and the"
+" jittered raw observations (the \"rain\"). Showing the raw points guards against the box plot's "
+"main weakness: distributions that differ in important ways can still produce the same five-number "
+"summary. The accompanying ``process_improve`` library draws one raincloud per group with a single "
+"function call, reusing the ``boards`` data frame loaded above. The library is installed with ``pip"
+" install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for the "
+"figures in this book:"
+msgstr ""
+"Een recentere variatie is de :index:`raincloudgrafiek <pair: raincloud plot; visualization>` "
+"(Engels *raincloud plot*; Allen en coauteurs, 2019, in de :ref:`literatuurlijst "
+"<visualization_references>`), die drie weergaven van dezelfde variabele combineert: een eenzijdige"
+" dichtheidscurve (de \"wolk\"), de boxplot en de ruwe waarnemingen, getekend met een kleine "
+"willekeurige verschuiving (de \"regen\"). Het tonen van de ruwe punten ondervangt de belangrijkste"
+" zwakte van de boxplot: verdelingen die op belangrijke punten verschillen, kunnen toch dezelfde "
+"vijfgetallensamenvatting opleveren. De bijbehorende bibliotheek ``process_improve`` tekent met één"
+" functieaanroep één raincloudgrafiek per groep, en gebruikt daarbij opnieuw het hierboven geladen "
+"dataframe ``boards``. De bibliotheek wordt geïnstalleerd met ``pip install 'process-"
+"improve[all]'``, inclusief het extra onderdeel voor grafieken (Plotly) dat nodig is voor de "
+"figuren in dit boek:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Raincloud plot of the board thickness at the six positions; each group shows a density curve, a "
+"box plot, and the jittered raw observations."
+msgstr ""
+"Raincloudgrafiek van de plankdikte op de zes posities; elke groep toont een dichtheidscurve, een "
+"boxplot en de ruwe waarnemingen, getekend met een kleine willekeurige verschuiving."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The rainclouds confirm what the box plot showed, and add to it: the rain under position 1 shows "
+"the raw observations bunched around 1680 mils with stray points on both sides, and no second "
+"cluster hiding inside the box."
+msgstr ""
+"De raincloudgrafieken bevestigen wat de boxplot liet zien en voegen er iets aan toe: de regen "
+"onder positie 1 laat zien dat de ruwe waarnemingen rond 1680 mil bij elkaar liggen, met losse "
+"punten aan beide kanten, en dat er geen tweede cluster in de box verborgen zit."
+
+#: data-visualization/box-plots.rst
+msgid "**Example**"
+msgstr "**Voorbeeld**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"In a final exam for a particular course at McMaster University there was an open-ended question. "
+"These `data values are the grades <https://openmv.net/info/systematic-method>`_ achieved for the "
+"answer to that question, broken down by whether the student used a systematic method, or not. No "
+"grades were given for using a systematic method; grades were awarded only for answering the "
+"question."
+msgstr ""
+"In het eindtentamen van een bepaald vak aan McMaster University stond een open vraag. Deze "
+"`gegevens zijn de punten <https://openmv.net/info/systematic-method>`__ die voor het antwoord op "
+"die vraag zijn behaald, uitgesplitst naar of de student een systematische methode gebruikte of "
+"niet. Voor het gebruik van een systematische methode werden geen punten gegeven; er werden alleen "
+"punten toegekend voor het beantwoorden van de vraag."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A systematic method is any method that assists the student with problem solving. For example, a "
+"strategy could be to: define the problem, identify knowns/unknowns and assumptions, explore "
+"alternatives, plan a strategy, implement the strategy and then check the solution."
+msgstr ""
+"Een systematische methode is elke methode die de student helpt bij het oplossen van problemen. Een"
+" strategie kan bijvoorbeeld zijn: definieer het probleem, benoem wat bekend en onbekend is en "
+"welke aannamen u doet, verken alternatieven, plan een strategie, voer de strategie uit en "
+"controleer daarna de oplossing."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw two box plots next to each other that compare the grades of students who did, or did not use "
+"a problem solving strategy. Comment on any features you notice in the comparison."
+msgstr ""
+"Teken twee boxplots naast elkaar die de punten vergelijken van studenten die wel of geen strategie"
+" voor probleemoplossing gebruikten. Geef commentaar op de kenmerken die u in de vergelijking "
+"opvallen."
+
+#: data-visualization/box-plots.rst
+msgid "*Answer*"
+msgstr "*Antwoord*"
+
+#: data-visualization/box-plots.rst
+msgid "Several points are apparent in the box plot:"
+msgstr "In de boxplot vallen verschillende zaken op:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Two box plots side by side of the grades for one exam question, out of 28 points. For the students"
+" who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28."
+" For the students who did not use the method the median is 15, the box runs from about 7 to 20 and"
+" the whiskers from 2 to 28."
+msgstr ""
+"Twee boxplots naast elkaar van de punten voor één tentamenvraag, van maximaal 28 punten. Voor de "
+"studenten die de methode gebruikten is de mediaan 18, loopt de box van 11 tot 21,5 en lopen de "
+"snorharen van 8 tot 28. Voor de studenten die de methode niet gebruikten is de mediaan 15, loopt "
+"de box van ongeveer 7 tot 20 en lopen de snorharen van 2 tot 28."
+
+#: data-visualization/box-plots.rst
+msgid "students in either category achieved the highest grade possible"
+msgstr "in beide groepen behaalden studenten het hoogst mogelijke aantal punten"
+
+#: data-visualization/box-plots.rst
+msgid "the spread (interquartile distance) when using the problem solving method is smaller"
+msgstr ""
+"de spreiding (interkwartielafstand) is kleiner als de methode voor probleemoplossing wordt "
+"gebruikt"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"both box plots show a skew towards the lower grades (compare the distance from the median to each "
+"of the first and third quartiles)"
+msgstr ""
+"beide boxplots zijn scheef in de richting van de lagere punten (vergelijk de afstand van de "
+"mediaan tot het eerste en tot het derde kwartiel)"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in "
+"a later chapter, is used to judge whether a difference between two groups such as these is "
+"statistically significant or not."
+msgstr ""
+"een :ref:`betrouwbaarheidsinterval <univariate-group-to-group-differences-no-reference-set>`, dat "
+"in een later hoofdstuk wordt behandeld, wordt gebruikt om te beoordelen of een verschil tussen "
+"twee groepen zoals deze statistisch significant is of niet."
+
+#: data-visualization/box-plots.rst
+msgid "**More readings**"
+msgstr "**Meer lezen**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"You can read more about box plots in the `paper by Hadley Wickham and Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`_. It summarizes variations of this plot, such as the"
+" :index:`violin plot <pair: violin plot; visualization>`, and two-dimensional versions of it. The "
+"box plot is a powerful summary plot, introduced by John Tukey around 1970."
+msgstr ""
+"U kunt meer over boxplots lezen in het `artikel van Hadley Wickham en Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`__. Het geeft een overzicht van variaties op deze "
+"grafiek, zoals de :index:`vioolplot <pair: violin plot; visualization>`, en tweedimensionale "
+"versies ervan. De boxplot is een krachtige samenvattende grafiek, die rond 1970 door John Tukey is"
+" geïntroduceerd."

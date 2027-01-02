@@ -1,0 +1,122 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "Improved process understanding"
+msgstr "プロセスの理解を深める"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+":ref:`Interpreting the loadings plot <LVM_interpreting_loadings>` from a model is well worth the "
+"time spent. At the very least, one will confirm what you already know about the process, but "
+"sometimes there are unexpected insights that are revealed. Guide your interpretation of the "
+"loadings plot with contributions in the scores, and cross-referencing with the raw data, to verify"
+" your interpretation."
+msgstr ""
+"モデルの\\ :ref:`ローディングプロットの解釈 <LVM_interpreting_loadings>`\\ "
+"には、時間をかける価値が十分にあります。少なくとも、プロセスについてすでに知っていることを確認できますが、予想外の知見が明らかになることもあります。ローディングプロットを解釈するときは、スコアへの寄与を手がかりにし、生データとも照らし合わせて、解釈を確かめてください。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"There are :math:`A` loading vectors and :math:`A` score vectors. In many cases this is far fewer "
+"than the :math:`K` number of original variables. Furthermore, these :math:`A` variables have a "
+"much higher signal and lower noise than the original data. They can also be calculated if there "
+"are missing data present in the original variables."
+msgstr ""
+"ローディングベクトルは :math:`A` 個、スコアベクトルも :math:`A` 個あります。多くの場合、これは元の変数の数 :math:`K` よりはるかに少なくなります。さらに、この "
+":math:`A` 個の変数は、元のデータに比べて信号がはるかに強く、ノイズが小さくなっています。また、元の変数に欠測データがあっても計算できます。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"In the example shown here the company was interested in how their product performed against that "
+"of their competitor. Six variables called A to F were measured on all the product samples, (codes "
+"are used, because the actual variables measured are proprietary). The loadings for these 6 "
+"variables are labelled below, while the remaining points are the scores. The scores have been "
+"scaled and superimposed on the loadings plot, to create what is called a :index:`biplot` (see "
+":ref:`how to read one <LVM_biplot>`). The square, green points were the competitor's product, "
+"while the smaller purple squares were their own product."
+msgstr ""
+"ここに示す例では、会社は、自社の製品が競合他社の製品と比べてどうであるかに関心がありました。すべての製品サンプルについて、A から F "
+"と呼ぶ六つの変数を測定しました（実際に測定した変数は企業秘密なので、記号を使っています）。この 6 "
+"つの変数のローディングには、下の図でラベルを付けてあります。残りの点はスコアです。スコアはスケーリングしてローディングプロットに重ねてあり、これを\\ :index:`バイプロット "
+"<biplot>`\\ と呼びます（\\ :ref:`バイプロットの読み方 <LVM_biplot>`\\ を参照）。緑色の四角い点が競合他社の製品で、紫色の小さい四角が自社の製品です。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"A biplot of component 2 against component 1. Six triangles labelled A to F are the loadings: D, E "
+"and F lie near each other at the right, A and B at the top left, and C at the lower right. The "
+"small squares are the scores: those of the company's own product are spread over a wide area, and "
+"those of the competitor's product, each outlined, lie close together to the left of the centre."
+msgstr ""
+"成分 1 に対する成分 2 のバイプロット。A から F と記した六つの三角形はローディングである。D、E、F は右側で互いに近くにあり、A と B は左上、C "
+"は右下にある。小さい四角はスコアである。自社の製品のスコアは広い範囲に散らばり、競合他社の製品のスコアは、それぞれ輪郭線が付いていて、中心の左側にまとまっている。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid "From this single figure the company learned that:"
+msgstr "この一つの図から、会社は次のことを知りました。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Most of the variation in the six quality characteristics of this material lies in two dimensions, "
+"not six. This means that based on the data used to create this model, there is no apparent way to "
+"independently manipulate the 6 quality variables. Products produced in the past land up on a "
+"2-dimensional latent variable plane, rather than a 6-dimensional space."
+msgstr ""
+"この材料の六つの品質特性の変動のほとんどは、六次元ではなく二次元の中にあります。つまり、このモデルを作るのに使ったデータから見る限り、6 "
+"つの品質変数を独立に操作できる方法は見当たりません。過去に生産した製品は、6 次元の空間に広がるのではなく、2 次元の潜在変数の平面の上に位置します。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"Variables D, E and F in particular are very highly correlated, while variable C is somewhat "
+"correlated with F, less so with E, and hardly at all with D. Variable A and C are negatively "
+"correlated, as are variables B and C. Variables A and B are positively correlated with each other."
+msgstr ""
+"特に変数 D、E、F の間には、非常に強い相関があります。変数 C は、F とはある程度の相関があり、E との相関はそれより弱く、D とはほとんど相関がありません。変数 A と C "
+"には負の相関があり、変数 B と C も同様です。変数 A と B には、互いに正の相関があります。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"This company's competitor was able to manufacture the product with much lower variability than "
+"they were: there is greater spread in their own product, while the competitor's product is tightly"
+" clustered."
+msgstr "この会社の競合他社は、はるかに小さいばらつきで製品を製造できていました。自社の製品のほうが広く散らばっているのに対し、競合他社の製品は狭い範囲に集まっています。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The competitor's product is characterized as having lower values of D, E, and F, while the values "
+"of A, B and C are around the average."
+msgstr "競合他社の製品の特徴は、D、E、F の値が低く、A、B、C の値が平均に近いことです。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"The company had produced product similar to their competitor's only very infrequently, but since "
+"their product is spread around the competitor's, it indicates that they could manufacture product "
+"of similar characteristics to their competitor. They could look up the samples whose scores are "
+"close to those of the competitor and, using their company records, locate the machine and other "
+"process settings in use at that time."
+msgstr ""
+"この会社が、競合他社の製品に似た製品を生産したことは、ごくまれにしかありませんでした。しかし、自社の製品が競合他社の製品の周りに散らばっていることから、競合他社と同じような特性の製品を製造できることが分かります。スコアが競合他社のスコアに近いサンプルを探し、会社の記録を使って、そのときに使っていた機械の設定やほかのプロセスの設定を突き止めることができます。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"However, it might not just be *how* they operate the process, but also which raw materials and "
+"their consistency, and the control of outside disturbances on the process. These all factor into "
+"the final product's variability."
+msgstr ""
+"ただし、原因は、プロセスを\\ **どのように**\\ "
+"運転するかだけではなく、どの原材料を使うか、その原材料がどれだけ一定しているか、そしてプロセスへの外乱をどれだけ抑えられているかにもあるかもしれません。これらはすべて、最終製品のばらつきに影響します。"
+
+#: product-development-product-improvement/process-understanding.rst
+msgid ""
+"It is not shown here, but the competitor's product points are close to the model plane (low SPE "
+"values), so this comparison is valid. This analysis was tremendously insightful, and easier to "
+"complete on this single plot, rather than using plots of the original variables."
+msgstr ""
+"ここには示していませんが、競合他社の製品の点はモデル平面の近くにあるので（SPE "
+"の値が低いので）、この比較は妥当です。この解析からは非常に多くの知見が得られました。また、元の変数のプロットを使うよりも、この一つのプロットのほうが簡単に解析できました。"

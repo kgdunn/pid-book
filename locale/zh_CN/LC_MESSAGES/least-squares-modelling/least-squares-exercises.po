@@ -1,0 +1,2656 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Exercises"
+msgstr "习题"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Question"
+msgstr "问题"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and choose "
+"any two variables, one for |x| and one as |y|. Then fit the following models by least squares in "
+"any software package you prefer:"
+msgstr ""
+"使用\\ `精馏塔数据集 <https://openmv.net/info/distillation-tower>`__\\ ，任选两个变量，一个作为 |x|\\ ，一个作为 |y|\\ "
+"。然后用您喜欢的任何软件包，以最小二乘法拟合以下模型："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`y_i = b_0 + b_1 (x_i - \\overline{x})` (what does the :math:`b_0` coefficient represent in "
+"this case?)"
+msgstr ":math:`y_i = b_0 + b_1 (x_i - \\overline{x})`\\ （在这种情况下，系数 :math:`b_0` 表示什么？）"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove to yourself that centering the |x| and |y| variables gives the same slope coefficient "
+":math:`b_1`, the same standard error for it, and the same :math:`S_E` and :math:`R^2` in the 3 "
+"cases; only the intercept and its standard error change."
+msgstr ""
+"请自行证明：对 |x| 和 |y| 变量进行中心化之后，在这 3 种情况下，斜率系数 :math:`b_1`\\ 、它的标准误、\\ :math:`S_E` 和 :math:`R^2` "
+"都相同；只有截距及其标准误发生变化。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Solution"
+msgstr "解答"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once you have created an ``x`` and ``y`` variable, compare the output from these 3 models, here in"
+" Python using ``statsmodels``:"
+msgstr "创建 ``x`` 和 ``y`` 变量之后，比较这 3 个模型的输出。这里使用 Python 的 ``statsmodels``\\ ："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the second model :math:`b_0` is the average of the :math:`y`-values, 36.65: it is the "
+"prediction when |x| is at its average."
+msgstr "在第二个模型中，\\ :math:`b_0` 是各 :math:`y` 值的平均值 36.65：它是 |x| 取其平均值时的预测值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a :math:`x_{\\text{new}}` value and the linear model :math:`y = b_0 + b_1 x` the prediction "
+"interval for a new observation :math:`y_\\text{new}` is:"
+msgstr "对于 :math:`x_{\\text{new}}` 的一个值和线性模型 :math:`y = b_0 + b_1 x`\\ ，新观测 :math:`y_\\text{new}` 的预测区间为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "where :math:`c_t` is the critical t-value, for example at the 95% confidence level."
+msgstr "其中 :math:`c_t` 是 t 分布的临界值，例如 95% 置信水平下的值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and with |y| "
+"as ``VapourPressure`` (units are kPa) and |x| as ``TempC2`` (units of degrees Fahrenheit) fit a "
+"linear model. Calculate the prediction interval for vapour pressure at these 3 temperatures: 430, "
+"480, 520 °F."
+msgstr ""
+"使用\\ `精馏塔数据集 <https://openmv.net/info/distillation-tower>`__\\ ，以 ``VapourPressure``\\ （单位为 kPa）作为"
+" |y|\\ ，以 ``TempC2``\\ （单位为华氏度）作为 |x|\\ ，拟合一个线性模型。计算在以下 3 个温度下蒸气压的预测区间：430、480、520 °F。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval is dependent on the value of :math:`x_\\text{new}` used to make the "
+"prediction. For this model, :math:`S_E = 2.989` kPa, :math:`n=253`,  :math:`\\sum_j{(x_j - "
+"\\overline{x})^2} = 86999.6`, and :math:`\\overline{x} = 480.82`."
+msgstr ""
+"预测区间取决于预测时所用的 :math:`x_\\text{new}` 值。对于这个模型，\\ :math:`S_E = 2.989` kPa，\\ :math:`n=253`\\ ，\\ "
+":math:`\\sum_j{(x_j - \\overline{x})^2} = 86999.6`\\ ，\\ :math:`\\overline{x} = 480.82`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculating this term manually, or with the ``prediction_interval`` method of the ``OLS`` class in"
+" Python, gives the 95% prediction interval:"
+msgstr "手工计算这一项，或者在 Python 中使用 ``OLS`` 类的 ``prediction_interval`` 方法，可以得到 95% 预测区间："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 430` °F: :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`, or [47.50, 59.47]"
+msgstr ":math:`x_\\text{new} = 430` °F：\\ :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`\\ ，即 [47.50, 59.47]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 480` °F: :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`, or [31.02, 42.82]"
+msgstr ":math:`x_\\text{new} = 480` °F：\\ :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`\\ ，即 [31.02, 42.82]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 520` °F: :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`, or [17.72, 29.62]"
+msgstr ":math:`x_\\text{new} = 520` °F：\\ :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`\\ ，即 [17.72, 29.62]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distillation data with the least squares fit and prediction intervals"
+msgstr "精馏数据，以及最小二乘拟合直线和预测区间"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Refit the distillation model from the previous question with a transformed temperature variable. "
+"Use :math:`1/T` instead of the actual temperature."
+msgstr "用变换后的温度变量重新拟合上一道题的精馏模型。使用 :math:`1/T` 代替实际温度。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Does the model fit improve?"
+msgstr "模型的拟合有没有改善？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are the residuals more normally distributed with the untransformed or transformed temperature "
+"variable?"
+msgstr "使用未变换的温度变量还是变换后的温度变量时，残差更接近正态分布？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "How do you interpret the slope coefficient for the transformed temperature variable?"
+msgstr "如何解释变换后的温度变量的斜率系数？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the model to compute the predicted vapour pressure at a temperature of 480 °F, and also "
+"calculate the corresponding prediction interval at that new temperature."
+msgstr "用该模型计算温度为 480 °F 时蒸气压的预测值，并计算在这个新温度下相应的预测区间。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fitting the model with the inverse temperature as the |x|-variable gives the model summary below "
+"(the code is at the end of this solution). The model fit has improved slightly: the standard error"
+" is 2.88 kPa, reduced from 2.99 kPa."
+msgstr "以温度的倒数作为 |x| 变量拟合模型，得到下面的模型汇总结果（代码在本解答的末尾）。模型的拟合略有改善：标准误从 2.99 kPa 减小到 2.88 kPa。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals have roughly the same distribution as before, maybe a little more normal on the left"
+" tail, but hardly noticeable."
+msgstr "残差的分布与之前大致相同，左尾可能稍微更接近正态分布，但几乎看不出来。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Q-q plots of the residuals for the raw and inverse temperature models"
+msgstr "使用原始温度和温度倒数的两个模型的残差 q-q 图"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient of 75571 has units of ``kPa.°F``, indicating that each one unit *decrease* "
+"in temperature results in an *increase* in vapour pressure. Since division is not additive, the "
+"change in vapour pressure when decreasing 10 degrees from 430 °F is a different increase to that "
+"when temperature is 530 °F. The interpretation of transformed variables in linear models is often "
+"a lot harder. The easiest interpretation is to show a plot of 1/T against vapour pressure."
+msgstr ""
+"斜率系数 75571 的单位是 ``kPa.°F``\\ ，它表明温度每\\ **降低**\\ 一个单位，蒸气压就会\\ **升高**\\ 。由于除法不具有可加性，同样降低 10 度，从 430 "
+"°F 开始降低时蒸气压的升高量，与温度为 530 °F 时的升高量不同。线性模型中变换后的变量，解释起来往往困难得多。最容易的解释方法是画出 1/T 对蒸气压的图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Vapour pressure plotted against the inverse of temperature"
+msgstr "蒸气压对温度倒数的图"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\\pm 5.68`, or within the range [31.0 "
+"to 42.4] with 95% confidence, very similar to the prediction interval from the previous question."
+msgstr ""
+"480 °F 时蒸气压的预测值为 36.68 kPa :math:`\\pm 5.68`\\ ，即以 95% 的置信水平位于 [31.0 至 42.4] 的范围内，与上一道题的预测区间非常接近。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for this solution; ``print(model_inv)`` gives the summary shown above:"
+msgstr "本解答的代码如下；\\ ``print(model_inv)`` 给出上面显示的汇总结果："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Again, for the distillation model, use the data from 2000 and 2001 to build the model (the first "
+"column in the data set contains the dates). Then use the remaining data to test the model. Use |x|"
+" = ``TempC2`` and |y| = ``VapourPressure`` in your model."
+msgstr ""
+"仍然是精馏模型，使用 2000 年和 2001 年的数据建立模型（数据集的第一列是日期），然后用其余的数据测试模型。在模型中使用 |x| = ``TempC2`` 和 |y| = "
+"``VapourPressure``\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the RMSEP for the testing data. How does it compare to the standard error from the "
+"model?"
+msgstr "计算测试数据的 RMSEP。它与模型的标准误相比如何？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now draw an :ref:`influence plot <LS-outlier-diagnostics-python>`, to highlight the influential "
+"observations in the model building data (2000 and 2001). Show your plot with observation labels "
+"(observation numbers are OK)."
+msgstr ""
+"现在绘制一幅\\ :ref:`影响图 <LS-outlier-diagnostics-python>`\\ ，以突出显示建模数据（2000 年和 2001 "
+"年）中影响大的观测。在图中标出观测的标签（用观测编号即可）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain how the points you selected are influential on the model?"
+msgstr "说明您所选的点如何影响模型。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove these influential points, and refit the model on the training data. How has the model's "
+"slope and standard error changed?"
+msgstr "去掉这些影响大的点，用训练数据重新拟合模型。模型的斜率和标准误有什么变化？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Recalculate the RMSEP for the testing data; how has it changed?"
+msgstr "重新计算测试数据的 RMSEP；它有什么变化？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The testing data starts at index 160. The code at the end of this question shows how RMSEP was "
+"calculated as 4.18 kPa, as compared to the standard error from the model building data "
+"(observations 1 to 159) of 2.679 kPa. This indicates the predictions on totally new data have "
+"greater error than those observations used to build the model - an expected result."
+msgstr ""
+"测试数据从索引 160 开始。本题末尾的代码显示了 RMSEP 的计算过程，结果为 4.18 kPa，而由建模数据（观测 1 至 159）得到的标准误为 2.679 "
+"kPa。这表明，对全新数据的预测误差，比对建立模型所用观测的误差大，这是预料之中的结果。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The influence plot from the model building data is given below."
+msgstr "由建模数据得到的影响图如下。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence plot titled Marker area is proportional to Cook's distance. The studentized "
+"residuals, from about -2.5 to 4.7, are plotted against the hat value (leverage), from about 0.006 "
+"to 0.061, with one circle for each observation. Dashed horizontal lines lie at -3, -2, 2 and 3, "
+"and dashed vertical lines at hat values of about 0.025 and 0.038. Most of the circles are small "
+"and lie at hat values below 0.025, with residuals between -2.5 and 1.5. Eight circles are labelled"
+" with their observation numbers. Observation 38 has the largest circle, the highest hat value, "
+"about 0.061, and the largest residual, about 4.7. Observation 84 has the second largest circle, at"
+" a hat value of about 0.044 and a residual of 2.3. Observations 53 and 101 lie at or beyond the "
+"second vertical line, with residuals below 2. Observation 93 has a residual of about 3.1 at a low "
+"hat value. Observations 25, 39 and 41 have residuals near 2."
+msgstr ""
+"一幅影响图，标题为 Marker area is proportional to Cook's distance（标记面积与 Cook 距离成正比）。图中绘制学生化残差（约从 -2.5 到 "
+"4.7）对帽子值（即杠杆值，约从 0.006 到 0.061），每个观测用一个圆表示。水平虚线位于 -3、-2、2 和 3 处，竖直虚线位于帽子值约为 0.025 和 0.038 "
+"处。大多数圆较小，位于帽子值低于 0.025 处，残差在 -2.5 与 1.5 之间。有八个圆标出了观测编号。观测 38 的圆最大，帽子值最高，约为 0.061，残差也最大，约为 4.7。观测 "
+"84 的圆第二大，帽子值约为 0.044，残差为 2.3。观测 53 和 101 位于第二条竖直线上或其右侧，残差小于 2。观测 93 的残差约为 3.1，帽子值较低。观测 25、39 和 41 "
+"的残差接近 2。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points considered as influential would be 38 and 84, which have both high leverage and high "
+"discrepancy. Points 53 and 101 are also selected, for their leverage and not for their Cook's D: "
+"their leverage is about three times the average, though their residuals are moderately sized. The "
+"other points marked in red have a Cook's D value as large as that of point 101, however, their "
+"leverage is low, so it is unlikely that their removal will change the plot and its interpretation "
+"by very much."
+msgstr ""
+"可以认为影响大的点是 38 和 84，它们的杠杆值高，离差也大。点 53 和 101 也被选中，这是由于它们的杠杆值，而不是由于它们的 Cook 距离 "
+"D：它们的杠杆值约为平均值的三倍，不过残差为中等大小。其他标为红色的点，其 Cook 距离 D 的值与点 101 一样大，但它们的杠杆值低，因此去掉它们不大可能使图形及其解释有多大改变。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points selected for removal are [38, 53, 84, 101]. The model was rebuilt and the slope "
+"coefficient changed from -0.368 to -0.358, while the standard error decreased from 2.679 to 2.455."
+" The confidence interval for the slope has moved, but it has the same width of 0.053 (before: "
+":math:`-0.395 \\leq \\beta_T \\leq - 0.342`, and after: :math:`-0.385 \\leq \\beta_T \\leq "
+"-0.332`). The standard error decreased, but removing high-leverage points also reduced the spread "
+"of the temperatures, and the two effects cancel in the standard error of the slope."
+msgstr ""
+"选择去掉的点为 [38, 53, 84, 101]。重新建立模型后，斜率系数从 -0.368 变为 -0.358，标准误从 2.679 减小到 2.455。斜率的置信区间发生了移动，但宽度仍然是 "
+"0.053（之前为 :math:`-0.395 \\leq \\beta_T \\leq - 0.342`\\ ，之后为 :math:`-0.385 \\leq \\beta_T \\leq "
+"-0.332`\\ ）。标准误减小了，但去掉高杠杆值的点也减小了温度的离散程度，这两种作用在斜率的标准误中相互抵消。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The RMSEP has reduced from 4.18 kPa to 3.92 kPa, a smallish reduction, given the range of the |y| "
+"variable."
+msgstr "RMSEP 从 4.18 kPa 减小到 3.92 kPa，考虑到 |y| 变量的范围，这一减小幅度不大。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for these steps, with the rows numbered from 1:"
+msgstr "这些步骤的代码如下，其中的行从 1 开始编号："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kappa number data set <https://openmv.net/info/kappa-number>`_ was used in an :ref:`earlier "
+"question <monitoring-kappa-number-question>` to construct a Shewhart chart. The :ref:`\"Mistakes "
+"to avoid\" <monitoring_mistakes_to_avoid>` section (Process Monitoring), warns that the subgroups "
+"for a Shewhart chart must be independent to satisfy the assumptions used to derive the Shewhart "
+"limits. If the subgroups are not independent, then it will increase the type I (false alarm) rate."
+msgstr ""
+"在\\ :ref:`前面的一道题 <monitoring-kappa-number-question>`\\ 中，曾使用\\ `卡伯值数据集 "
+"<https://openmv.net/info/kappa-number>`__\\ 来构造 Shewhart 控制图。\\ :ref:`“应避免的错误” "
+"<monitoring_mistakes_to_avoid>`\\ 一节（过程监控）提醒，Shewhart 控制图的子组必须相互独立，才能满足推导 Shewhart "
+"控制限时所用的假设。如果子组不独立，I 型错误（误报）率就会增大。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is no different to the independence required for least squares models. Use the "
+"autocorrelation tool to determine how far apart the Kappa values must be sampled, before forming "
+"subgroups from them, to satisfy the Shewhart chart assumptions. Show your autocorrelation plot and"
+" interpret it as well."
+msgstr ""
+"这与最小二乘模型所要求的独立性没有区别。在用卡伯值构成子组之前，请使用自相关工具确定各卡伯值的取样间隔必须有多大，才能满足 Shewhart 控制图的假设。给出您的自相关图，并对它作出解释。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector "
+"with every 4th or 5th element should yield samples that are close to independent, and the "
+"subgroups are then formed from those samples. The autocorrelation of every 5th observation is "
+"inside the band at lag 1, and slightly outside it at lags 2 to 5. You could also use every 6th, "
+"7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead"
+" to a long delay before the control chart showed any problems."
+msgstr ""
+"自相关图显示，直到滞后 3，甚至滞后 4，自相关都是显著的。因此，对该向量进行二次抽样，每 4 个或每 5 个元素取一个，应当能得到接近独立的样本，然后再用这些样本构成子组。每 5 "
+"个观测取一个时，滞后 1 处的自相关位于界限之内，滞后 2 至 5 处的自相关则略微超出界限。您也可以每 6 个、每 7 个等取一个观测。不过，每 30 "
+"个观测取一个就不太有用，因为控制图要经过很长的延迟才会显示出问题。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Two autocorrelation plots, for lags from 0 to 50, each with a pair of dashed limits close to zero."
+" The upper one, titled Autocorrelation for the Kappa number variable, has values of 1.0 at lag 0, "
+"0.40 at lag 1, 0.28 at lag 2, 0.16 at lag 3 and 0.05 at lag 4; the values rise again to about 0.1 "
+"between lags 9 and 15, above the limit. The lower one, titled Autocorrelation after subsampling "
+"every 5th value, has a value of 1.0 at lag 0, and at every other lag a value inside or close to "
+"the limits, below 0.1."
+msgstr ""
+"两幅自相关图，滞后从 0 到 50，每幅图都有一对靠近零的虚线界限。上图标题为 Autocorrelation for the Kappa number "
+"variable（卡伯值变量的自相关），滞后 0 处的值为 1.0，滞后 1 处为 0.40，滞后 2 处为 0.28，滞后 3 处为 0.16，滞后 4 处为 0.05；在滞后 9 与 15 "
+"之间，数值再次上升到约 0.1，超出界限。下图标题为 Autocorrelation after subsampling every 5th value（每五个值取一个之后的自相关），滞后 0 "
+"处的值为 1.0，其他每个滞后处的值都在界限之内或接近界限，小于 0.1。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ACF plot indicates that there is significant reappearance of correlation around lags 9 to 15. "
+"This is the correlation seen at lags 2 to 5 of the subsampled series. It is usually related to a "
+"recycle stream that reenters a reactor, or to an oscillation in a control loop."
+msgstr ""
+"ACF 图（自相关函数图）表明，在滞后 9 至 15 附近，相关再次显著出现。这就是二次抽样后的序列在滞后 2 至 5 "
+"处所显示的相关。它通常与重新进入反应器的循环物流有关，或者与控制回路中的振荡有关。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can also verify the autocorrelation by plotting scatterplots of the vector against itself. The"
+" first plot below shows what an ACF coefficient of 1.0 means, while the second plot shows what it "
+"means to use a lag offset of 1 position. The correlation value = :math:`\\sqrt{R^2}` is shown on "
+"each plot. Compare that value shown to the y-axis of the ACF plots."
+msgstr ""
+"您也可以绘制该向量对其自身的散点图来验证自相关。下面的第一幅图说明 ACF 系数为 1.0 的含义，第二幅图说明滞后偏移 1 个位置的含义。每幅图上都标出了相关系数的值 = "
+":math:`\\sqrt{R^2}`\\ 。请将图中显示的这个值与 ACF 图的 y 轴进行比较。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Six scatter plots of the Kappa number against itself, with the value at position k on the "
+"horizontal axis and the value at position k plus the lag on the vertical axis, each with a trend "
+"line. At lag 0 all the points lie on a straight line, r = 1.00. At lags 1 to 5 the points form a "
+"round cloud and the trend line becomes flatter: r = 0.40, 0.28, 0.16, 0.05 and -0.01."
+msgstr ""
+"卡伯值对其自身的六幅散点图，横轴为位置 k 处的值，纵轴为位置 k 加上滞后处的值，每幅图都有一条趋势线。滞后 0 时，所有的点都位于一条直线上，r = 1.00。滞后 1 至 5 "
+"时，各点形成圆形的点云，趋势线变得更平：r = 0.40、0.28、0.16、0.05 和 -0.01。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The scatterplots, and the correlation shown on each, come from this code:"
+msgstr "这些散点图，以及每幅图上显示的相关系数，由以下代码得到："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You presume the yield from your lab-scale bioreactor, :math:`y`, is a function of reactor "
+"temperature, batch duration, impeller speed and reactor type (one with baffles and one without). "
+"You have collected these data from various experiments."
+msgstr "您推测，实验室规模的生物反应器的收率 :math:`y`\\ ，是反应器温度、批次持续时间、叶轮转速和反应器类型（一种带挡板，一种不带挡板）的函数。您从各次实验中收集了以下数据。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temp = :math:`T` [°C]"
+msgstr "温度 = :math:`T` [°C]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Duration = :math:`d` [minutes]"
+msgstr "持续时间 = :math:`d` [分钟]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Speed = :math:`s` [RPM]"
+msgstr "转速 = :math:`s` [RPM]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Baffles = :math:`b` [Yes/No]"
+msgstr "挡板 = :math:`b` [有/无]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yield = :math:`y` [%]"
+msgstr "收率 = :math:`y` [%]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No"
+msgstr "无"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yes"
+msgstr "有"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use software to fit a linear model that predicts the yield from these variables (the `data set is "
+"available from the website <https://openmv.net/info/bioreactor-yields>`_)."
+msgstr "使用软件拟合一个线性模型，由这些变量预测收率（\\ `数据集可从网站上获取 <https://openmv.net/info/bioreactor-yields>`__\\ ）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Interpret the meaning of each effect in the model. The confidence interval of each coefficient "
+"will be helpful as well. Show plots of each |x| variable in the model against yield. Use a box "
+"plot for the baffles indicator variable."
+msgstr "解释模型中每个效应的含义。每个系数的置信区间也会有帮助。画出模型中每个 |x| 变量与收率的关系图。对于挡板这个指示变量，请使用箱线图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate the :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices; "
+"include a column in the :math:`\\mathbf{X}` matrix for the intercept. Since you haven't mean "
+"centered the data to create these matrices, it would be misleading to try interpret them."
+msgstr ""
+"现在计算矩阵 :math:`\\mathbf{X}^T\\mathbf{X}` 和 :math:`\\mathbf{X}^T\\mathbf{y}`\\ ；在矩阵 "
+":math:`\\mathbf{X}` 中要包含对应于截距的一列。由于构造这些矩阵时没有对数据进行均值中心化，试图解释它们会产生误导。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the least squares model estimates from these two matrices. You should get the same "
+"answer here as in the first part of this question."
+msgstr "由这两个矩阵计算最小二乘模型的估计值。得到的答案应当与本题第一部分相同。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"After importing the data, convert the ``baffles`` variable from ``Yes`` and ``No`` to 1 and 0. "
+"Then build the model as usual. The computer output below shows the linear model's coefficients."
+msgstr "导入数据之后，把 ``baffles`` 变量从 ``Yes`` 和 ``No`` 转换为 1 和 0。然后像往常一样建立模型。下面的计算机输出显示了线性模型的系数。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Each coefficient is significant at the 95% level: none of the confidence intervals spans zero. The"
+" duration variable must be omitted from the model, because it has no variation. While it might "
+"affect the yield, there is no variability in this data set to assess that."
+msgstr "每个系数在 95% 的水平下都是显著的：没有一个置信区间包含零。持续时间变量必须从模型中去掉，因为它没有变化。虽然它可能影响收率，但这个数据集中没有相应的变异可用来评估这一点。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`: a 100 rpm increase in impeller speed serves to "
+"increase yield by 0.87 percentage points on average, keeping all other variables constant"
+msgstr ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`\\ ：在保持所有其他变量不变的情况下，叶轮转速提高 100 rpm，收率平均提高 0.87 "
+"个百分点"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`: the use of baffles decreases yield, on average,"
+" by 9.1 percentage points, keeping all other variables constant"
+msgstr ":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`\\ ：在保持所有其他变量不变的情况下，使用挡板使收率平均降低 9.1 个百分点"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`: each one degree increase in temperature lowers "
+"yield by 0.47 percentage points on average, keeping all other variables constant"
+msgstr ":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`\\ ：在保持所有其他变量不变的情况下，温度每升高一度，收率平均降低 0.47 个百分点"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We cannot say anything about the effect of batch duration"
+msgstr "关于批次持续时间的影响，我们什么也说不出来"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The plots are not shown here, they can be drawn with ``px.scatter_matrix(bio)`` to obtain a "
+"scatterplot matrix of plots."
+msgstr "这里没有显示这些图，可以用 ``px.scatter_matrix(bio)`` 画出由这些图组成的散点图矩阵。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For the model :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + "
+"b_\\text{baffles}x_\\text{baffles} + b_\\text{temp}x_\\text{temp}` let the coefficient vector be "
+":math:`\\mathrm{b} = [b_0, b_\\text{speed},  b_\\text{baffles}, b_\\text{temp}]`, then we can "
+"write down the following X matrix to estimate it:"
+msgstr ""
+"对于模型 :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + b_\\text{baffles}x_\\text{baffles} + "
+"b_\\text{temp}x_\\text{temp}`\\ ，设系数向量为 :math:`\\mathrm{b} = [b_0, b_\\text{speed},  "
+"b_\\text{baffles}, b_\\text{temp}]`\\ ，那么可以写出下面的 X 矩阵来估计它："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The code at the end of this solution builds the above :math:`\\mathrm{X}` matrix with "
+"``np.column_stack``. The :math:`\\mathrm{X}^T\\mathrm{X}` and :math:`\\mathrm{X}^T\\mathrm{y}` "
+"matrices are:"
+msgstr ""
+"本解答末尾的代码用 ``np.column_stack`` 构造上面的矩阵 :math:`\\mathrm{X}`\\ 。矩阵 :math:`\\mathrm{X}^T\\mathrm{X}` 和"
+" :math:`\\mathrm{X}^T\\mathrm{y}` 为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
+msgstr "用这些矩阵求解 :math:`\\mathrm{b}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This result matches the coefficients of the model in the first part. Note however that most "
+"software packages will not invert :math:`\\mathrm{X}^T\\mathrm{X}` directly to compute "
+":math:`\\mathrm{b}`; instead they use a matrix decomposition, such as the `QR decomposition "
+"<https://en.wikipedia.org/wiki/QR_decomposition>`_."
+msgstr ""
+"这一结果与第一部分中模型的系数一致。但请注意，大多数软件包不会直接对 :math:`\\mathrm{X}^T\\mathrm{X}` 求逆来计算 :math:`\\mathrm{b}`\\ "
+"，而是使用矩阵分解，例如 `QR 分解 <https://en.wikipedia.org/wiki/QR_decomposition>`__\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the section on comparing differences between two groups we used, without proof, the fact that:"
+msgstr "在比较两组之间差异的那一节中，我们未加证明地使用了以下事实："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Prove this statement, and clearly explain all steps in your proof."
+msgstr "证明这个结论，并清楚地解释证明中的每一个步骤。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I don't normally concentrate on proofs in the book, unless they show something interesting, or are"
+" used over and over. This short mathematical statement fits both criteria."
+msgstr "我在本书中通常不把重点放在证明上，除非它们能说明某个有意思的问题，或者会被反复使用。这个简短的数学结论同时符合这两个条件。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The important point with this proof is that :math:`\\overline{x}_A` and :math:`\\overline{x}_B` "
+"are the variables, not :math:`x`. These variables come from a normal distribution (Central limit "
+"theorem), as long as we assume independent sampling: :math:`\\overline{x}_A \\sim \\mathcal{N} "
+"\\left(\\mu; \\sigma^2/n_A\\right)`, and similarly for :math:`\\overline{x}_B`."
+msgstr ""
+"这个证明的要点是，变量是 :math:`\\overline{x}_A` 和 :math:`\\overline{x}_B`\\ ，而不是 :math:`x`\\ "
+"。只要假设抽样是独立的，这两个变量就来自正态分布（中心极限定理）：\\ :math:`\\overline{x}_A \\sim \\mathcal{N} \\left(\\mu; "
+"\\sigma^2/n_A\\right)`\\ ，\\ :math:`\\overline{x}_B` 也类似。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The second line is a result shown earlier. The third line requires that we assume the between-"
+"group means :math:`\\overline{x}_B` and :math:`\\overline{x}_A` are independent, and so they are "
+"uncorrelated (their covariance is zero). This was one of the key assumptions when we studied "
+"between-group differences; and is one assumption that is often true in many real cases."
+msgstr ""
+"第二行是前面已经给出的结果。第三行要求我们假设两组的平均值 :math:`\\overline{x}_B` 和 :math:`\\overline{x}_A` "
+"相互独立，因此它们不相关（协方差为零）。这是我们研究组间差异时的关键假设之一，而且在许多实际情况中，这个假设往往成立。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The production of low density polyethylene is carried out in long, thin pipes at high temperature "
+"and pressure (1.5 kilometres long, 50mm in diameter, 500 K, 2500 atmospheres). One quality "
+"measurement of the LDPE is its melt index. Laboratory measurements of the melt index can take "
+"between 2 to 4 hours. Being able to predict this melt index, in real time, allows for faster "
+"adjustment to process upsets, reducing the product's variability. There are many variables that "
+"are predictive of the melt index, but in this example we only use a temperature measurement that "
+"is measured along the reactor's length."
+msgstr ""
+"低密度聚乙烯的生产是在高温高压下，在细长的管道中进行的（长 1.5 千米，直径 50 毫米，500 K，2500 个大气压）。LDPE 的一项质量测量值是它的熔融指数。熔融指数的实验室测量可能需要"
+" 2 至 4 小时。如果能够实时预测熔融指数，就可以更快地对过程的扰动作出调整，从而减小产品的变异。有许多变量可以预测熔融指数，但在这个例子中，我们只使用沿反应器长度方向测得的一个温度测量值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are the data of temperature (K) and melt index (units of melt index are \"grams per 10 "
+"minutes\"), made up for this exercise. A higher temperature gives shorter polymer chains, and so a"
+" higher melt index."
+msgstr "以下是温度（K）和熔融指数（单位为“克每 10 分钟”）的数据，是为本练习虚构的。温度较高时，聚合物链较短，因此熔融指数较高。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Temperature** = :math:`T` [Kelvin]"
+msgstr "**温度** = :math:`T` [开尔文]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Melt index** = :math:`m`  [g per 10 mins]"
+msgstr "**熔融指数** = :math:`m`  [克每 10 分钟]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following calculations have already been performed:"
+msgstr "已经完成了以下计算："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Number of samples, :math:`n = 12`"
+msgstr "样本个数，\\ :math:`n = 12`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average temperature = :math:`\\overline{T} = 481` K"
+msgstr "平均温度 = :math:`\\overline{T} = 481` K"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average melt index, :math:`\\overline{m} = 4.975` g per 10 minutes."
+msgstr "平均熔融指数，\\ :math:`\\overline{m} = 4.975` 克每 10 分钟。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The summed product, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - "
+"\\overline{m}\\right)} = 422.1`"
+msgstr "乘积之和，\\ :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - \\overline{m}\\right)} = 422.1`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The sum of squares, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+msgstr "平方和，\\ :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use this information to build a predictive linear model for melt index from the reactor "
+"temperature."
+msgstr "利用这些信息，建立一个由反应器温度预测熔融指数的线性模型。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error and how do you interpret it in the context of this model?  You "
+"might find the following software output helpful, but it is not required to answer the question."
+msgstr "该模型的标准误是多少？结合这个模型，您如何解释它？下面的软件输出可能会有帮助，但回答这个问题并不一定需要它。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Quote a confidence interval for the slope coefficient in the model and describe what it means. "
+"Again, you may use the above software output to help answer your question."
+msgstr "给出模型中斜率系数的置信区间，并说明它的含义。同样，您可以使用上面的软件输出来帮助回答这个问题。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The simplest linear predictive model possible is :math:`m = \\beta_0 + \\beta_1 T + \\varepsilon`,"
+" predicting the melt index from temperature. Once we find estimates for these coefficients we "
+"write: :math:`m = b_0 + b_1 T + e`. And one way to calculate these coefficients is by least "
+"squares. The :ref:`least squares solution <LS_eqn_define-2-LS-b0-b1-result>` for a variable "
+":math:`x` used to predict a variable :math:`y` is:"
+msgstr ""
+"最简单的线性预测模型是 :math:`m = \\beta_0 + \\beta_1 T + \\varepsilon`\\ ，即由温度预测熔融指数。求得这些系数的估计值之后，就写成：\\ "
+":math:`m = b_0 + b_1 T + e`\\ 。计算这些系数的一种方法是最小二乘法。用变量 :math:`x` 预测变量 :math:`y` 时的\\ :ref:`最小二乘解 "
+"<LS_eqn_define-2-LS-b0-b1-result>`\\ 为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
+msgstr "使用预先计算好的值，并注意在这里 :math:`T = x`\\ ，\\ :math:`m = y`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+msgstr "熔融指数的预测模型为：\\ :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E` can be read directly from the software output as 1.322 g per 10 "
+"minutes. If you like, you could also have calculated it by hand, using the above predictive model,"
+" calculating residuals (:math:`e_i = m_i - \\hat{m}_i`), from which the standard error is "
+":math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`, where :math:`n=12` and :math:`k=2` (there are 2 "
+"parameters in the model). However I recommend you always use the software output and avoid these "
+"tedious hand calculations."
+msgstr ""
+"标准误 :math:`S_E` 可以直接从软件输出中读出，为 1.322 克每 10 分钟。如果愿意，也可以手工计算：用上面的预测模型计算残差（\\ :math:`e_i = m_i - "
+"\\hat{m}_i`\\ ），由此得到标准误 :math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`\\ ，其中 :math:`n=12`\\ ，\\ "
+":math:`k=2`\\ （模型中有 2 个参数）。不过，我建议您始终使用软件输出，避免这些繁琐的手工计算。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The interpretation of the standard error for this model is that the approximate prediction error "
+"of melt index has a standard deviation of 1.322 grams per 10 minutes (if the residuals are "
+"normally distributed)."
+msgstr "对于这个模型，标准误的解释是：熔融指数的近似预测误差的标准差为 1.322 克每 10 分钟（如果残差服从正态分布）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient estimate, :math:`b_1` has standard error of 0.01788 (from the software "
+"output), or it could be calculated as :math:`S_E^2(b_1) = \\dfrac{S_E^2}{\\sum_j{\\left( T_j - "
+"\\overline{T} \\right)^2}} = \\dfrac{1.322^2}{5469.0} = 0.01788^2 = 3.19 \\times 10^{-4}`."
+msgstr ""
+"斜率系数的估计值 :math:`b_1` 的标准误为 0.01788（来自软件输出），也可以按下式计算：\\ :math:`S_E^2(b_1) = "
+"\\dfrac{S_E^2}{\\sum_j{\\left( T_j - \\overline{T} \\right)^2}} = \\dfrac{1.322^2}{5469.0} = "
+"0.01788^2 = 3.19 \\times 10^{-4}`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From this we can construct the confidence interval for the actual slope coefficient, "
+":math:`\\beta_1`. I have used the 95% confidence level, but you could use any level you prefer. "
+"The degrees of freedom to use for the :math:`t`-distribution are :math:`n-k = 12 -2 = 10`."
+msgstr ""
+"由此可以构造真实斜率系数 :math:`\\beta_1` 的置信区间。这里使用的是 95% 置信水平，但您可以使用任何您喜欢的水平。\\ :math:`t` 分布要使用的自由度为 "
+":math:`n-k = 12 -2 = 10`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "You may also have chosen to answer at the 99% confidence level:"
+msgstr "您也可以选择在 99% 置信水平下作答："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at which ever confidence level (95% or 99%), the range within which we can expect to "
+"find the true slope coefficient. This slope represents the magnitude by which the melt index "
+"changes, on average, for a one degree change in temperature. If we plan to manipulate the melt "
+"index using temperature, then this range will help us estimate an upper and lower bound for the "
+"effort required to adjust the melt index."
+msgstr ""
+"这表示在相应的置信水平（95% 或 "
+"99%）下，可以预期真实斜率系数所在的范围。这个斜率表示温度改变一度时，熔融指数平均改变多少。如果计划用温度来操纵熔融指数，那么这个范围有助于估计调整熔融指数所需作用量的上界和下界。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a distillation column, it is well known that the column temperature directly influences the "
+"purity of the product, and this is used in fact for feedback control, to achieve the desired "
+"product purity. Use the `distillation data set <https://openmv.net/info/distillation-tower>`_ , "
+"and build a least squares model that predicts ``VapourPressure`` from the temperature measurement,"
+" ``TempC2``. Report the following values:"
+msgstr ""
+"众所周知，在精馏塔中，塔内温度直接影响产品的纯度；事实上，反馈控制正是利用这一点来达到所需的产品纯度。使用\\ `精馏数据集 "
+"<https://openmv.net/info/distillation-tower>`__\\ ，建立一个由温度测量值 ``TempC2`` 预测 ``VapourPressure`` "
+"的最小二乘模型。报告以下数值："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"the slope coefficient, and describe what it means in terms of your objective to control the "
+"process with a feedback loop"
+msgstr "斜率系数，并结合您用反馈回路控制过程的目标，说明它的含义"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the interquartile range and median of the model's residuals"
+msgstr "模型残差的四分位距和中位数"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the model's standard error"
+msgstr "模型的标准误"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "a confidence interval for the slope coefficient, and its interpretation."
+msgstr "斜率系数的置信区间及其解释。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You may use any computer package to build the model and read these values off the computer output."
+msgstr "您可以使用任何计算机软件包来建立模型，并从计算机输出中读出这些数值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The solution to this question can be read almost entirely from the summary that the software "
+"prints for the model. This code, with its output in the comments, was used:"
+msgstr "本题的解答几乎全部可以从软件打印的模型汇总结果中读出。所用的代码如下，其输出写在注释中："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This predictive model allows us to achieve better control of the vapour pressure, because we can "
+"predict it from temperature (measured in real-time), rather than wait several hours for the "
+"laboratory vapour pressure value. The slope coefficient is -0.331, in units of pressure divided by"
+" units of temperature: kPa per °F, with the units used in the earlier questions on this data set. "
+"What this means, in terms of feedback control of the vapour pressure is that we must decrease the "
+"temperature to raise the vapour pressure. This is important when tuning the feedback control loop "
+"in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must "
+"be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope "
+"provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we "
+"have to add a large amount of energy into the distillation column to achieve a smallish reduction "
+"in vapour pressure?  The answer depends on the units."
+msgstr ""
+"利用这个预测模型，可以更好地控制蒸气压，因为我们能够根据（实时测量的）温度来预测它，而不必等待几个小时才得到实验室的蒸气压值。斜率系数为 "
+"-0.331，单位是压力的单位除以温度的单位：按前面关于这个数据集的题目所用的单位，就是 kPa 每 °F。对于蒸气压的反馈控制，这意味着必须降低温度才能升高蒸气压。这在整定反馈控制回路时有 2 "
+"方面的重要性：(a) 首先，反馈控制器增益的符号（即负增益）必须与过程增益的符号相同，反馈回路才能稳定；(b) "
+"斜率的大小给出了蒸气压对温度敏感程度的估计。例如：是否必须向精馏塔输入大量能量，才能使蒸气压降低很小的幅度？答案取决于所用的单位。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are reported in the above software output: (a) the residual IQR is 2.00 - (-2.38) = 4.38 "
+"units of vapour pressure, while (b) the median residual is close to zero, as expected."
+msgstr "这些数值在上面的软件输出中已经给出：(a) 残差的 IQR 为 2.00 - (-2.38) = 4.38 个蒸气压单位；(b) 残差的中位数接近零，与预期相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model's standard error is 2.989 in the output, or around 3.00 units of vapour pressure."
+msgstr "输出中模型的标准误为 2.989，即约 3.00 个蒸气压单位。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient's confidence interval can be calculated from its :math:`z`-value = "
+":math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}`; but we require the standard error of the slope "
+"coefficient, which is :math:`S_E(b_1) = 0.01013` from the software output. The value for "
+":math:`c_t = 1.969` from the :math:`t`-distribution at the 95% confidence level, with :math:`n-k ="
+" 253 - 2 = 251` degrees of freedom (a normal distribution would work equally well in this case)."
+msgstr ""
+"斜率系数的置信区间可以由它的 :math:`z` 值 = :math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}` 计算；不过需要斜率系数的标准误，从软件输出可知它为 "
+":math:`S_E(b_1) = 0.01013`\\ 。在 95% 置信水平下，自由度为 :math:`n-k = 253 - 2 = 251`\\ ，由 :math:`t` 分布得到 "
+":math:`c_t = 1.969`\\ （在这种情况下，使用正态分布也同样可以）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at the 95% confidence level, the range within which we can expect to find the true "
+"slope coefficient. This range is remarkably narrow; i.e. the process gain is unlikely to change on"
+" either extreme. So we can likely design our control loop at the center point, and be sure it will"
+" work over the entire range of expected operation."
+msgstr ""
+"这表示在 95% "
+"置信水平下，可以预期真实斜率系数所在的范围。这个范围非常窄，也就是说，在范围的任何一端，过程增益都不大可能有什么改变。因此，我们很可能可以按中心点来设计控制回路，并确信它在整个预期的操作范围内都能正常工作。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you used 99% confidence levels, the answer should be: :math:`-0.358 \\leq \\beta_1 \\leq "
+"-0.305`."
+msgstr "如果使用 99% 置信水平，答案应当是：\\ :math:`-0.358 \\leq \\beta_1 \\leq -0.305`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The accompanying figure shows the least squares line (solid), the 99% confidence interval for the "
+"line (dashed) and, though not required for this question, the 99% prediction interval (dotted)."
+msgstr "附图显示了最小二乘直线（实线）、该直线的 99% 置信区间（虚线），以及本题没有要求的 99% 预测区间（点线）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the vapour pressure, in kilopascals, against the tray temperature, from about "
+"420 to 526 degrees Fahrenheit. The pressure decreases as the temperature increases, from about 64 "
+"to about 25 kilopascals. A solid line shows the least squares fit, which falls from about 57 to "
+"about 22 kilopascals. Two dashed lines close to it show the 99% confidence interval on the line, "
+"and two dotted lines, about 8 kilopascals above and below it, show the 99% prediction interval. "
+"Most of the points lie between the two dotted lines; one point near 440 degrees lies well above "
+"the upper one."
+msgstr ""
+"蒸气压（单位为千帕）对塔板温度（约从 420 到 526 华氏度）的散点图。压力随温度升高而降低，约从 64 千帕降到 25 千帕。实线表示最小二乘拟合，约从 57 千帕降到 22 "
+"千帕。靠近它的两条虚线表示该直线的 99% 置信区间；位于它上方和下方约 8 千帕处的两条点线表示 99% 预测区间。大多数点位于两条点线之间；440 度附近有一个点远在上方点线之上。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I recommended that you reproduce the software's output yourself. The code below calculates these "
+"same values."
+msgstr "前面建议您自行重现软件的输出。下面的代码计算这些同样的数值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `bioreactor data <https://openmv.net/info/bioreactor-yields>`_, which shows the percentage"
+" yield from the reactor when running various experiments where temperature was varied, impeller "
+"speed and the presence/absence of baffles were adjusted."
+msgstr ""
+"使用\\ `生物反应器数据 <https://openmv.net/info/bioreactor-yields>`__\\ "
+"，它给出了在各次实验中反应器的收率（百分比），这些实验改变了温度、叶轮转速以及挡板的有无。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the reactor temperature to predict the yield. Interpret the slope "
+"and intercept term."
+msgstr "建立一个用反应器温度预测收率的线性模型。解释斜率项和截距项。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the impeller speed to predict yield. Interpret the slope and "
+"intercept term."
+msgstr "建立一个用叶轮转速预测收率的线性模型。解释斜率项和截距项。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the presence (represent it as 1) or absence (represent it as 0) of "
+"baffles to predict yield. Interpret the slope and intercept term."
+msgstr "建立一个用挡板的有（用 1 表示）或无（用 0 表示）预测收率的线性模型。解释斜率项和截距项。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: the ``baffles`` column in the data file holds the text ``Yes`` and ``No``. To convert it "
+"to 1's and 0's, try this:"
+msgstr "**注意**\\ ：数据文件中的 ``baffles`` 列存放的是文本 ``Yes`` 和 ``No``\\ 。要把它转换为 1 和 0，可以这样做："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which variable(s) would you change to boost the batch yield, at the lowest cost of implementation?"
+msgstr "要以最低的实施成本提高批次收率，您会改变哪个或哪些变量？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Draw a *scatterplot matrix* of the data: a grid of scatter plots, one for each pair of variables. "
+"One way is ``px.scatter_matrix(bio)`` from ``plotly.express``, where ``bio`` is the data frame you"
+" loaded with ``pd.read_csv(...)``. Describe how the scatterplot matrix agrees with your "
+"interpretation of the slopes in parts 1, 2 and 3 of this question."
+msgstr ""
+"画出数据的\\ **散点图矩阵**\\ ：由散点图组成的网格，每对变量对应一幅散点图。一种方法是使用 ``plotly.express`` 中的 "
+"``px.scatter_matrix(bio)``\\ ，其中 ``bio`` 是用 ``pd.read_csv(...)`` 载入的数据框。说明散点图矩阵与您在本题第 1、2 和 3 "
+"部分中对斜率的解释如何相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code at the end of this solution was used to answer all questions."
+msgstr "回答所有问题所用的代码在本解答的末尾。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature."
+msgstr "模型为：\\ :math:`\\hat{y} = 102.5 - 0.69T`\\ ，其中 :math:`T` 是反应罐的温度。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`102.5` % points is the yield when operating at 0 :math:`^\\circ \\text{C}`. "
+"Obviously not a useful interpretation, because data have not been collected in a range that spans,"
+" or is even close to 0 :math:`^\\circ \\text{C}`. It is likely that this bioreactor system won't "
+"yield any product under such cold conditions. Further, a yield greater than 100% is not "
+"realizable."
+msgstr ""
+"截距 = :math:`102.5` 个百分点，是在 0 :math:`^\\circ \\text{C}` 下操作时的收率。这样的解释显然没有用处，因为数据的收集范围既不包含 0 "
+":math:`^\\circ \\text{C}`\\ ，也不接近它。在这样低的温度下，这个生物反应器系统很可能不会产出任何产品。此外，大于 100% 的收率是不可能实现的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -0.69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`, indicating the yield decreases, on "
+"average, by about 0.7 units for every degree increase in tank temperature."
+msgstr "斜率 = -0.69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`\\ ，表示反应罐温度每升高一度，收率平均降低约 0.7 个单位。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed."
+msgstr "模型为：\\ :math:`\\hat{y} = -20.3 + 0.016S`\\ ，其中 :math:`S` 是叶轮转速。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`-20.3` % points is the yield when operating no agitation. Again, obviously not "
+"a useful interpretation, because the data have not been collected under these conditions, and "
+"yield can't be a negative quantity."
+msgstr "截距 = :math:`-20.3` 个百分点，是不进行搅拌时的收率。同样，这样的解释显然没有用处，因为数据不是在这些条件下收集的，而且收率不可能是负数。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = 0.016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`, indicating the yield increases, on average, by"
+" about 1.6 percentage points per 100 RPM increase."
+msgstr "斜率 = 0.016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`\\ ，表示转速每提高 100 RPM，收率平均提高约 1.6 个百分点。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model is: :math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and "
+":math:`B=0` with no baffles."
+msgstr "模型为：\\ :math:`\\hat{y} = 54.9 - 16.7B`\\ ，其中有挡板时 :math:`B` 为 1，没有挡板时 :math:`B=0`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`54.9` % points yield is the yield when operating with no baffles (it is in fact"
+" the average yield of all the rows that have \"No\" as their baffle value)."
+msgstr "截距 = :math:`54.9` 个百分点，是没有挡板时的收率（它其实就是挡板值为 “No” 的所有行的平均收率）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -16.7 %, indicating the presence of baffles decreases the yield, on average, by about 16.7"
+" percentage points."
+msgstr "斜率 = -16.7%，表示有挡板时收率平均降低约 16.7 个百分点。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "This is an open-ended, and case specific. Some factors you would include are:"
+msgstr "这是一个开放式问题，答案取决于具体情况。需要考虑的一些方面有："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove the baffles, but take into account the cost of doing so. Perhaps it takes a long time "
+"(expense) to remove them, especially if the reactor is used to produce other products that do "
+"require the baffles."
+msgstr "拆除挡板，但要考虑这样做的成本。拆除挡板可能需要很长时间（费用），尤其是在该反应器还用于生产其他确实需要挡板的产品时。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at lower temperatures. The energy costs of cooling the reactor would factor into this."
+msgstr "在较低的温度下操作。这时要把冷却反应器的能量成本计算在内。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at higher speeds and take that cost into account. Notice however there is one observation "
+"at 4900 RPM that seems unusual: was that due to the presence of baffles, or due to temperature in "
+"that run?  We'll look into this issue with multiple linear regression later on."
+msgstr "以较高的转速操作，并考虑由此带来的成本。不过请注意，在 4900 RPM 处有一个观测似乎不寻常：这是由于有挡板，还是由于那次实验的温度？后面我们将用多元线性回归来考察这个问题。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Please note that our calculations above are not the true effect of each of the variables "
+"(temperature, speed and baffles) on yield. Each of these models leaves the other two variables "
+"out. Because temperature, speed and baffles are correlated with each other in this data set, each "
+"slope also carries part of the effect of the omitted variables. See the section on "
+":ref:`interpreting MLR coefficients <MLR_coefficient_interpretation>` to learn how to \"control "
+"for the effects\" of other variables."
+msgstr ""
+"请注意，上面的计算结果并不是各个变量（温度、转速和挡板）对收率的真实影响。这些模型中的每一个都省略了另外两个变量。由于在这个数据集中，温度、转速和挡板彼此相关，每个斜率也就带有被省略变量的一部分影响。关于如何“控制其他变量的影响”，请参见\\"
+" :ref:`解释 MLR 系数 <MLR_coefficient_interpretation>`\\ 一节。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The scatterplot matrix, shown below, agrees with our interpretation. This is an information rich "
+"visualization that gives us a feel for the multivariate relationships and really summarizes all "
+"the variables well (especially the last row of plots)."
+msgstr "下面显示的散点图矩阵与我们的解释相符。这是一种信息丰富的可视化，它使我们对多变量之间的关系有所了解，并且很好地概括了所有变量（尤其是最后一行的图）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-temperature relationship is negative, as expected."
+msgstr "收率与温度的关系为负，与预期相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-speed relationship is positive, as expected."
+msgstr "收率与转速的关系为正，与预期相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-baffles relationship is negative, as expected."
+msgstr "收率与挡板的关系为负，与预期相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can't tell anything about the yield-duration relationship, as it doesn't vary in the data we "
+"have (there could/should be a relationship, but we can't tell)."
+msgstr "关于收率与持续时间的关系，我们什么也说不出来，因为在现有的数据中，持续时间没有变化（两者之间可能有、也应该有关系，但我们无法判断）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the bioreactor data: temperature, duration, speed, "
+"baffles and yield. In the last row, the yield falls as the temperature rises, rises with the "
+"speed, and is lower with baffles than without them. The duration is 260 in every run, so its "
+"panels show the points on one line."
+msgstr ""
+"生物反应器数据的五个变量的散点图矩阵：温度、持续时间、转速、挡板和收率。在最后一行中，收率随温度升高而降低，随转速提高而升高，并且有挡板时低于没有挡板时。每次实验的持续时间都是 "
+"260，因此它的各个子图中的点都位于一条线上。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `gas furnace data <https://openmv.net/info/gas-furnace>`_ from the website to answer these"
+" questions. The data represent a coded gas feed rate to a furnace and the corresponding CO\\ "
+":sub:`2` measurement in the outlet gas. The source of the data (Box and Jenkins, series J) codes "
+"the gas rate with a negative scale factor, so a larger value in the ``InputGasRate`` column is a "
+"lower gas feed rate."
+msgstr ""
+"使用网站上的\\ `燃气炉数据 <https://openmv.net/info/gas-furnace>`__\\ 回答以下问题。这些数据是送入炉中的编码后的燃气进料速率，以及出口气体中相应的 "
+"CO\\ :sub:`2` 测量值。数据的来源（Box 和 Jenkins，序列 J）用负的比例系数对燃气速率进行编码，因此 ``InputGasRate`` 列中的值越大，燃气进料速率越低。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Make a scatter plot of the data to visualize the relationship between the variables. How would you"
+" characterize the relationship?"
+msgstr "画出数据的散点图，以显示两个变量之间的关系。您会如何描述这种关系？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the variance for both variables, the covariance between the two variables, and the "
+"correlation between them, :math:`r(x,y)`. Interpret the correlation value; i.e. do you consider "
+"this a strong correlation?"
+msgstr "计算两个变量各自的方差、两个变量之间的协方差，以及它们之间的相关系数 :math:`r(x,y)`\\ 。解释相关系数的值；也就是说，您认为这是强相关吗？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate a least squares model relating the gas flow rate as the :math:`x` variable to the "
+"CO\\ :sub:`2` measurement as the :math:`y`-variable. Report the intercept and slope from this "
+"model."
+msgstr "现在计算一个最小二乘模型，以燃气流量作为 :math:`x` 变量，以 CO\\ :sub:`2` 测量值作为 :math:`y` 变量。报告该模型的截距和斜率。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report the :math:`R^2` from the regression model. Compare the squared value of :math:`r(x,y)` to "
+":math:`R^2`. What do you notice? Now reinterpret what the correlation value means (i.e. compare "
+"this interpretation to your answer in part 2)."
+msgstr ""
+"报告回归模型的 :math:`R^2`\\ 。把 :math:`r(x,y)` 的平方与 :math:`R^2` 进行比较。您注意到了什么？现在重新解释相关系数的值意味着什么（即把这一解释与您在第"
+" 2 部分中的答案进行比较）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Advanced**: Switch :math:`x` and :math:`y` around and rebuild your least squares model. Compare "
+"the new :math:`R^2` to the previous model's :math:`R^2`. Is this result surprising?  How do "
+"interpret this?"
+msgstr ""
+"**进阶**\\ ：把 :math:`x` 和 :math:`y` 对调，重新建立最小二乘模型。把新的 :math:`R^2` 与前一个模型的 :math:`R^2` "
+"进行比较。这个结果令人意外吗？您如何解释它？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Relationship: the data are negatively correlated."
+msgstr "关系：数据呈负相关。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of CO2 against the gas flow rate, under the title Scatter plot with smoother, "
+"spread, and L/S line. The points slope downwards, from a CO2 of about 55 at a gas flow rate of -2 "
+"to about 50 at a gas flow rate of 2. The plot shows the least squares line as a solid line, a "
+"LOESS smoother as a dashed line, the spread about the smoother as two dotted lines, and a box plot"
+" of each variable beside its axis."
+msgstr ""
+"CO2 对燃气流量的散点图，标题为 Scatter plot with smoother, spread, and L/S "
+"line（带平滑曲线、离散程度和最小二乘直线的散点图）。各点向下倾斜，从燃气流量为 -2 时 CO2 约为 55，到燃气流量为 2 时 CO2 约为 50。图中用实线表示最小二乘直线，用虚线表示 "
+"LOESS 平滑曲线，用两条点线表示平滑曲线周围的离散程度，并在每条坐标轴旁边画出相应变量的箱线图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The figure shows the least squares line (solid), a LOESS smoother (dashed), the spread about the "
+"smoother (dotted) and a box plot for each axis."
+msgstr "图中显示了最小二乘直线（实线）、LOESS 平滑曲线（虚线）、平滑曲线周围的离散程度（点线），以及每条坐标轴的箱线图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is a great example of an information-rich visualization: packing the maximum amount of "
+"information into a small space. This plot answers so many questions we might have about the data."
+msgstr "这是信息丰富的可视化的一个很好的例子：在很小的空间中容纳尽可能多的信息。这幅图回答了我们对这些数据可能提出的许多问题。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``cov()`` method of the data frame supplies the variance and covariance, and the ``corr()`` "
+"method gives the correlation."
+msgstr "数据框的 ``cov()`` 方法给出方差和协方差，\\ ``corr()`` 方法给出相关系数。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of input gas flow rate = 1.15 [gas flow units] :math:`^2`"
+msgstr "输入燃气流量的方差 = 1.15 [燃气流量单位] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of CO\\ :sub:`2` = 10.3 [CO\\ :sub:`2` units] :math:`^2`"
+msgstr "CO\\ :sub:`2` 的方差 = 10.3 [CO\\ :sub:`2` 单位] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Covariance between input gas flow and CO\\ :sub:`2` = -1.66 [gas flow units][CO\\ :sub:`2` units]"
+msgstr "输入燃气流量与 CO\\ :sub:`2` 之间的协方差 = -1.66 [燃气流量单位][CO\\ :sub:`2` 单位]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Correlation = -0.48, i.e. around -0.5."
+msgstr "相关系数 = -0.48，即约为 -0.5。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From my experience with data, I personally would interpret this as a reasonably strong "
+"correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of "
+"a relationship to say that the CO\\ :sub:`2` output decreases at higher values of the coded gas "
+"rate. Because the coding reverses the sign, that is an increase in CO\\ :sub:`2` at a higher gas "
+"feed rate."
+msgstr ""
+"根据我处理数据的经验，我个人会把它解释为相当强的相关。在上面显示的数据点云中，有相当强的线性表现，这种关系足以说明：编码后的燃气速率的值较高时，CO\\ :sub:`2` "
+"输出较低。由于编码使符号反转，这就意味着燃气进料速率较高时，CO\\ :sub:`2` 增加。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output:"
+msgstr "由模型输出可知："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "intercept is 53.4 units of CO\\ :sub:`2`"
+msgstr "截距为 53.4 个 CO\\ :sub:`2` 单位"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+msgstr "斜率为 -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output: :math:`R^2 = 0.2347`"
+msgstr "由模型输出可知：\\ :math:`R^2 = 0.2347`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From earlier, the squared correlation is :math:`(-0.484)^2 = 0.2347`, the same value."
+msgstr "由前面的结果，相关系数的平方为 :math:`(-0.484)^2 = 0.2347`\\ ，两个值相同。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlation can be interpreted as the square root of the :math:`R^2` value when regressing "
+":math:`y` on :math:`x` (i.e. fitting a linear model to :math:`y` using :math:`x` as the input), "
+"with the sign taken from the slope: here :math:`r = -\\sqrt{0.2347} = -0.484`."
+msgstr ""
+"可以把相关系数解释为 :math:`y` 对 :math:`x` 作回归（即以 :math:`x` 为输入，对 :math:`y` 拟合线性模型）时 :math:`R^2` "
+"值的平方根，符号取自斜率：在这里，\\ :math:`r = -\\sqrt{0.2347} = -0.484`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Most novices would be misled and consider an :math:`R^2` value of 0.23 quite low. But notice that "
+"there is a repeatable and consistent negative linear relationship between :math:`x` and :math:`y` "
+"in this data."
+msgstr "大多数初学者会被误导，认为 0.23 的 :math:`R^2` 值相当低。但请注意，在这些数据中，\\ :math:`x` 与 :math:`y` 之间存在可重复的、一致的负线性关系。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows the interesting result that when regressing :math:`x` on :math:`y` (instead of the "
+"usual regression of :math:`y` on :math:`x`), that we get the same :math:`R^2` value. Note however "
+"that the *intercept* and *slope* are different between the two regressions. This symmetry, and "
+"what follows from it, is covered in the :ref:`section on the two properties of R-squared "
+"<LS_R2_two_properties>`."
+msgstr ""
+"这说明了一个有意思的结果：\\ :math:`x` 对 :math:`y` 作回归（而不是通常的 :math:`y` 对 :math:`x` 作回归）时，得到的 :math:`R^2` "
+"值相同。但请注意，两个回归的\\ **截距**\\ 和\\ **斜率**\\ 是不同的。关于这种对称性及其推论，参见\\ :ref:`R 平方的两个性质一节 "
+"<LS_R2_two_properties>`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This also calls into question the interpretation of the :math:`R^2` value in regression. "
+":math:`R^2` is just the square of the correlation coefficient. The `Wikipedia examples of "
+"correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_ include cases where "
+":math:`r(x,y) = \\sqrt{R^2}` is zero, but a strong *relationship* still exists in the data. So we "
+"should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables."
+" The correlation is the slope between the two variables once each is scaled to unit variance, so "
+"it is on a linear scale in that one sense; it is not a linear measure of how much better the "
+"predictions become."
+msgstr ""
+"这也使人对回归中 :math:`R^2` 值的解释产生疑问。\\ :math:`R^2` 只不过是相关系数的平方。\\ `Wikipedia 上的相关例子 "
+"<https://en.wikipedia.org/wiki/File:Correlation_examples.png>`__\\ 中有这样的情况：\\ :math:`r(x,y) = "
+"\\sqrt{R^2}` 为零，但数据中仍然存在很强的\\ **关系**\\ 。因此，我们应当把 :math:`R^2` 只解释为两个变量之间\\ **线性关系**\\ "
+"的度量。相关系数是把两个变量都缩放到单位方差之后它们之间的斜率，因此仅在这个意义上，它处于线性尺度上；它并不是预测改善多少的线性度量。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A new type of `thermocouple <https://en.wikipedia.org/wiki/Thermocouple>`_ is being investigated "
+"by your company's process control group. These devices produce an *almost* linear voltage  "
+"(millivolt) response at different temperatures. In practice though it is used the other way "
+"around: use the millivolt reading to predict the temperature. The process of fitting this linear "
+"model is called *calibration*."
+msgstr ""
+"贵公司的过程控制小组正在研究一种新型的\\ `热电偶 <https://en.wikipedia.org/wiki/Thermocouple>`__\\ 。这种器件在不同的温度下产生\\ "
+"**近乎**\\ 线性的电压（毫伏）响应。不过在实际应用中，使用方式正好相反：用毫伏读数来预测温度。拟合这个线性模型的过程称为\\ **校准**\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use the following data to calibrate a linear model:"
+msgstr "使用以下数据校准一个线性模型："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temperature [K]"
+msgstr "温度 [K]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Reading [mV]"
+msgstr "读数 [mV]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the linear model and provide the predicted temperature when reading 1.00 mV."
+msgstr "给出线性模型，并给出读数为 1.00 mV 时的温度预测值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are you satisfied with this model, based on the coefficient of determination (:math:`R^2`) value?"
+msgstr "根据决定系数（\\ :math:`R^2`\\ ）的值，您对这个模型满意吗？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error?  Now, are you satisfied with the model's prediction ability, "
+"given that standard thermocouples are accurate to about :math:`\\pm 1` to :math:`\\pm 2` K?"
+msgstr "该模型的标准误是多少？考虑到标准热电偶的准确度约为 :math:`\\pm 1` 至 :math:`\\pm 2` K，您现在对模型的预测能力满意吗？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is your (revised) conclusion now about the usefulness of the :math:`R^2` value?"
+msgstr "关于 :math:`R^2` 值的用处，您现在的（修正后的）结论是什么？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Note**: This example explains why we don't use the terminology of *independent* and *dependent* "
+"variables in this book. Here the temperature truly is the independent variable, because it causes "
+"the voltage difference that we measure. But the voltage reading is the independent variable in the"
+" least squares model. The word *independent* is being used in two different senses (its English "
+"meaning *vs* its mathematical meaning), and this can be misleading."
+msgstr ""
+"**说明**\\ ：这个例子解释了为什么本书不使用\\ **自变量**\\ （\\ *independent*\\ ）和\\ **因变量**\\ （\\ *dependent*\\ "
+"）这两个术语。在这里，温度确实是自变量，因为它引起我们测量的电压差。但在最小二乘模型中，电压读数才是自变量。英文 *independent* "
+"一词在这里有两种不同的意思（日常英语中的含义与数学上的含义），这可能会造成误解。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The linear model is used to predict temperature given the reading in millivolts. The reason is "
+"that in modelling, in general, we specify as :math:`x` the variable(s) we always have available, "
+"while :math:`y` is the variable we would like to predict from the :math:`x`."
+msgstr "该线性模型用来根据毫伏读数预测温度。原因是，在建模时，我们一般把总能得到的变量指定为 :math:`x`\\ ，而 :math:`y` 则是希望由 :math:`x` 预测的变量。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model has the form: :math:`T = b_0 + b_1V`, where :math:`T` is temperature and :math:`V` is "
+"the voltage reading. Coefficients in the linear model are:"
+msgstr "模型的形式为：\\ :math:`T = b_0 + b_1V`\\ ，其中 :math:`T` 是温度，\\ :math:`V` 是电压读数。线性模型的系数为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"implies that recording an increase in 0.1 mV means, on average, the temperature has increased by "
+"13.5 K in the system."
+msgstr "这意味着，如果记录到的电压增加 0.1 mV，平均而言，系统的温度就升高了 13.5 K。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The temperature prediction at 1.00 mV would be 413.9 K."
+msgstr "1.00 mV 时的温度预测值为 413.9 K。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of temperature, in kelvin, against voltage, in millivolts, for ten points, with the"
+" fitted line and a dashed line at two standard errors on each side of it. The points lie close to "
+"the line, which rises from about 280 K at 0 mV to about 455 K at 1.3 mV. A note on the plot gives "
+"the standard error as 3.9 K."
+msgstr ""
+"十个点的温度（单位为开尔文）对电压（单位为毫伏）的散点图，图中有拟合直线，其两侧各有一条相距两个标准误的虚线。各点靠近直线，直线从 0 mV 处的约 280 K 上升到 1.3 mV 处的约 "
+"455 K。图中的注释给出标准误为 3.9 K。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following Python code was used to fit the model and draw the plot."
+msgstr "使用以下 Python 代码拟合模型并绘图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The ``OLS`` class from ``process_improve`` fits the same model, and prints a summary of it:"
+msgstr "``process_improve`` 中的 ``OLS`` 类可以拟合同样的模型，并打印模型的汇总结果："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value from this linear fit is :math:`R^2 = 0.996`, which being so close to 1.0, "
+"implies the linear relationship in the data is strong (the linear model fits the data very well) -"
+" that's all."
+msgstr "这一线性拟合的 :math:`R^2` 值为 :math:`R^2 = 0.996`\\ ，非常接近 1.0，这意味着数据中的线性关系很强（线性模型对数据拟合得非常好），仅此而已。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One cannot be satisfied with only an :math:`R^2` value: on its own it does not say whether the "
+"model's prediction error is small enough for the purpose."
+msgstr "不能只凭 :math:`R^2` 值就感到满意：仅有这个值，并不能说明模型的预测误差对于预定的用途是否足够小。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model's standard error is 3.92 K. If we assume the prediction error is normally distributed "
+"around the linear fit, this corresponds to one standard deviation. So 95% of our prediction error "
+"lies roughly within a range of :math:`\\pm 2\\times 3.92` or :math:`\\pm 7.8` K. These are the "
+"dashed red lines drawn on the figure. Please note that with only 10 calibration points this "
+"shortcut understates the interval: the 95% prediction interval, which uses the :math:`t`-value for"
+" 8 degrees of freedom, is :math:`\\pm 9.8` K at 1.00 mV, and it is curved, not parallel to the "
+"regression line."
+msgstr ""
+"模型的标准误为 3.92 K。如果假设预测误差围绕线性拟合服从正态分布，它就相当于一个标准差。因此，95% 的预测误差大致位于 :math:`\\pm 2\\times 3.92`\\ ，即 "
+":math:`\\pm 7.8` K 的范围内。这就是图中画出的红色虚线。请注意，由于只有 10 个校准点，这种简便算法低估了区间的宽度：使用 8 个自由度的 :math:`t` 值计算的 95%"
+" 预测区间，在 1.00 mV 处为 :math:`\\pm 9.8` K，并且它是弯曲的，不与回归直线平行。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This prediction ability of :math:`\\pm 8` to :math:`\\pm 10` K is probably not satisfying for most"
+" engineering applications, since we can predict temperatures far more accurately, over the range "
+"from 273K to 453K, using off-the-shelf commercial thermocouples."
+msgstr ""
+"对于大多数工程应用来说，\\ :math:`\\pm 8` 至 :math:`\\pm 10` K 的预测能力很可能不能令人满意，因为使用现成的商用热电偶，在 273K 至 453K "
+"的范围内，可以准确得多地预测温度。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The purpose of this question is to mainly point out the misleading nature of :math:`R^2` - this "
+"value looks really good: 99.6%, yet it does not say whether the model meets its purpose, which is "
+"to predict temperature from the millivolt reading to the accuracy required. :math:`R^2` fixes the "
+"standard error only as a fraction of the spread in :math:`y`: the temperatures here span 180 K, so"
+" an :math:`R^2` of 0.996 still leaves :math:`S_E = 3.92` K. The standard error, in the units of "
+":math:`y`, is what must be compared with the accuracy required."
+msgstr ""
+"本题的主要目的是指出 :math:`R^2` 容易使人误解的性质：这个值看起来非常好，为 99.6%，但它并不能说明模型是否达到了目的，即以所需的准确度由毫伏读数预测温度。\\ "
+":math:`R^2` 只确定了标准误相对于 :math:`y` 的离散程度的比例：这里的温度跨度为 180 K，因此即使 :math:`R^2` 为 0.996，标准误仍为 :math:`S_E"
+" = 3.92` K。必须与所需准确度进行比较的，是以 :math:`y` 的单位表示的标准误。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in the :ref:`gas furnace question <gas_furnace_LS_question>`, "
+"where you used the gas flow rate to predict the CO\\ :sub:`2` measurement, and construct the "
+"analysis of variance table (ANOVA) for the dataset. Use your ANOVA table to reproduce the residual"
+" standard error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+"使用您在\\ :ref:`燃气炉问题 <gas_furnace_LS_question>`\\ 中得到的线性模型（其中用燃气流量预测 CO\\ :sub:`2` "
+"测量值），为该数据集构造方差分析（ANOVA）表。利用您的 ANOVA 表，重新得出软件输出中的残差标准误 :math:`S_E` 的值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``residuals_`` and ``fitted_values_`` attributes of a fitted ``OLS`` model hold the residuals "
+"and the predicted values."
+msgstr "拟合后的 ``OLS`` 模型的 ``residuals_`` 和 ``fitted_values_`` 属性中存放着残差和预测值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Also for the above linear model, verify whether the residuals are normally distributed."
+msgstr "对于上面的线性模型，还要检验残差是否服从正态分布。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in :ref:`the thermocouple question <thermocouple_LS_question>`, "
+"where you used the voltage measurement to predict the temperature, and construct the analysis of "
+"variance table (ANOVA) for that dataset. Use your ANOVA table to reproduce the residual standard "
+"error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+"使用您在\\ :ref:`热电偶问题 <thermocouple_LS_question>`\\ 中得到的线性模型（其中用电压测量值预测温度），为该数据集构造方差分析（ANOVA）表。利用您的 "
+"ANOVA 表，重新得出软件输出中的残差标准误 :math:`S_E` 的值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ANOVA table values were calculated in the code of the :ref:`gas furnace solution "
+"<gas_furnace_LS_question>`:"
+msgstr "ANOVA 表中的数值是在\\ :ref:`燃气炉解答 <gas_furnace_LS_question>`\\ 的代码中计算的："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Type of variance"
+msgstr "方差类型"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distance"
+msgstr "距离"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Degrees of freedom"
+msgstr "自由度"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Mean square"
+msgstr "均方"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Regression"
+msgstr "回归"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Error"
+msgstr "误差"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Total"
+msgstr "总计"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} = "
+"2.8` %CO\\ :sub:`2`, which agrees with the value in the software output."
+msgstr "残差标准误，或简称标准误，\\ :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} = 2.8` %CO\\ :sub:`2`\\ ，与软件输出中的值一致。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals show no important departure from normality in the q-q plot:"
+msgstr "在 q-q 图中，残差没有显示出对正态分布的重要偏离："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" from -3 to 3, with a straight reference line and a dashed confidence envelope. The points follow "
+"the line in the middle and bend away from it a little at both ends, and one point at the upper end"
+" lies just outside the envelope."
+msgstr ""
+"学生化残差对 t 分布分位数（从 -3 到 3）的分位数-分位数图，图中有一条直的参考线和虚线表示的置信包络线。中间的点沿着参考线分布，两端的点略微偏离它，上端有一个点刚好位于包络线之外。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The dashed lines are the confidence envelope at the 95% level. The single point just outside the "
+"confidence envelope is not going to have any practical effect on our assumption of normality."
+msgstr "虚线是 95% 水平的置信包络线。刚好位于置信包络线之外的那一个点，对我们的正态性假设没有任何实际影响。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read ahead, if required, on the meaning of :ref:`studentized residuals <LS-studentized-"
+"residuals>`, which are used on the :math:`y`-axis."
+msgstr "如有需要，可以先阅读后面关于\\ :ref:`学生化残差 <LS-studentized-residuals>`\\ 含义的内容，这里的 :math:`y` 轴使用的就是学生化残差。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For the thermocouple data set:"
+msgstr "对于热电偶数据集："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = "
+"3.9` K, which agrees with the value in the software output."
+msgstr "残差标准误，或简称标准误，\\ :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = 3.9` K，与软件输出中的值一致。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the mature `cheddar cheese data set <https://openmv.net/info/cheddar-cheese>`_ for this "
+"question."
+msgstr "本题使用成熟奶酪的\\ `切达奶酪数据集 <https://openmv.net/info/cheddar-cheese>`__\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Choose any :math:`x`-variable, either ``Acetic`` acid concentration (already log-transformed), "
+"``H2S`` concentration  (already log-transformed), or ``Lactic`` acid concentration (in original "
+"units) and use this to predict the ``Taste`` variable in the data set. The ``Taste`` is a "
+"subjective measurement, presumably measured by a panel of tasters."
+msgstr ""
+"任选一个 :math:`x` 变量：\\ ``Acetic``\\ （乙酸）浓度（已作对数变换）、\\ ``H2S`` 浓度（已作对数变换）或 ``Lactic``\\ "
+"（乳酸）浓度（原始单位），用它来预测数据集中的 ``Taste``\\ （口味）变量。\\ ``Taste`` 是主观的测量值，应当是由品尝小组测得的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove that you get the same slope coefficient, the same confidence interval for it, and the same "
+":math:`R^2` and :math:`S_E` whether or not you first mean center the :math:`x` and :math:`y` "
+"variables. Only the intercept changes."
+msgstr ""
+"证明：无论是否先对 :math:`x` 和 :math:`y` 变量进行均值中心化，得到的斜率系数、它的置信区间以及 :math:`R^2` 和 :math:`S_E` 都相同。只有截距发生变化。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the level of correlation between each of the :math:`x`-variables. Also show a scatterplot "
+"matrix to learn what this level of correlation looks like visually."
+msgstr "各 :math:`x` 变量之间的相关程度如何？另外，画出散点图矩阵，以直观地了解这样的相关程度是什么样子。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report your correlations as a :math:`3 \\times 3` matrix, where there should be 1.0's on the "
+"diagonal, and values between :math:`-1` and :math:`+1` on the off-diagonals."
+msgstr "以 :math:`3 \\times 3` 矩阵的形式报告相关系数，其中对角线上应为 1.0，非对角线上为 :math:`-1` 与 :math:`+1` 之间的值。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Build a linear regression that uses all three :math:`x`-variables to predict :math:`y`."
+msgstr "建立一个用全部三个 :math:`x` 变量预测 :math:`y` 的线性回归。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the slope coefficient and confidence interval for each :math:`x`-variable"
+msgstr "报告每个 :math:`x` 变量的斜率系数和置信区间"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's standard error. Has it decreased from the model in part 1?"
+msgstr "报告模型的标准误。与第 1 部分的模型相比，它是否减小了？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's :math:`R^2` value. Has it decreased?"
+msgstr "报告模型的 :math:`R^2` 值。它是否减小了？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We used the acetic acid variable as :math:`x` and derived the following two models to predict "
+"taste, :math:`y`:"
+msgstr "我们以乙酸变量作为 :math:`x`\\ ，得到了以下两个预测口味 :math:`y` 的模型："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No mean centering of :math:`x` and :math:`y`: :math:`y = -61.5 + 15.65x`"
+msgstr "不对 :math:`x` 和 :math:`y` 进行均值中心化：\\ :math:`y = -61.5 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "With mean centering of :math:`x` and :math:`y`: :math:`y = 0 + 15.65x`"
+msgstr "对 :math:`x` 和 :math:`y` 进行均值中心化：\\ :math:`y = 0 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "These results were found from *both* models:"
+msgstr "由\\ **两个**\\ 模型都得到以下结果："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Residual standard error, :math:`S_E` = 13.8 on 28 degrees of freedom"
+msgstr "残差标准误，\\ :math:`S_E` = 13.8，自由度为 28"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Multiple R-squared, :math:`R^2` = 0.30"
+msgstr "多重 R 平方，\\ :math:`R^2` = 0.30"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Confidence interval for the slope, :math:`b_a` was:  :math:`6.4 \\leq b_A \\leq 24.9`."
+msgstr "斜率 :math:`b_a` 的置信区间为：\\ :math:`6.4 \\leq b_A \\leq 24.9`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Please see the code at the end of this question."
+msgstr "请参见本题末尾的代码。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you had used :math:`x` = ``H2S``, then :math:`S_E = 10.8` and if used :math:`x` = ``Lactic``, "
+"then :math:`S_E = 11.8`."
+msgstr ""
+"如果使用 :math:`x` = ``H2S``\\ ，则 :math:`S_E = 10.8`\\ ；如果使用 :math:`x` = ``Lactic``\\ ，则 :math:`S_E = "
+"11.8`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The visual level of correlation is shown in the first :math:`3 \\times 3` plots below, while the "
+"relationship of each :math:`x` to :math:`y` is shown in the last row and column:"
+msgstr "下面前 :math:`3 \\times 3` 幅图直观地显示了相关的程度，而最后一行和最后一列显示了每个 :math:`x` 与 :math:`y` 的关系："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of the four variables of the cheese data: Acetic, H2S, Lactic and Taste. "
+"Every pair of variables has a positive relationship, and in the last row Taste rises with each of "
+"the other three variables."
+msgstr "奶酪数据的四个变量（Acetic、H2S、Lactic 和 Taste）的散点图矩阵。每对变量之间都是正的关系；在最后一行中，Taste 随其他三个变量中的每一个增大而增大。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The numeric values for the correlation between the :math:`x`-variables are:"
+msgstr "各 :math:`x` 变量之间的相关系数的数值为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"There is about a 60% correlation between each of the :math:`x`-variables in this model, and in "
+"each case the correlation is positive."
+msgstr "在这个模型中，各 :math:`x` 变量之间的相关约为 60%，并且都是正相关。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A combined linear regression model is :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L` where "
+":math:`x_A` is the log of the acetic acid concentration, :math:`x_S` is the log of the hydrogen "
+"sulphide concentration and :math:`x_L` is the lactic acid concentration in the cheese. The "
+"confidence intervals for each coefficient are:"
+msgstr ""
+"合并的线性回归模型为 :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L`\\ ，其中 :math:`x_A` 是奶酪中乙酸浓度的对数，\\ "
+":math:`x_S` 是硫化氢浓度的对数，\\ :math:`x_L` 是乳酸浓度。各系数的置信区间为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value is 0.65 in the MLR, compared to the value of 0.30 in the single variable "
+"regression. The :math:`R^2` value, computed on the building data, never decreases when adding a "
+"new variable to the model, even if that variable has little value to the regression model (yet "
+"another caution related to :math:`R^2`)."
+msgstr ""
+"MLR 的 :math:`R^2` 值为 0.65，而单变量回归的值为 0.30。在模型中增加新的变量时，由建模数据计算的 :math:`R^2` "
+"值从不减小，即使该变量对回归模型几乎没有价值（这是关于 :math:`R^2` 的又一个注意事项）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The MLR standard error is 10.13 on 26 degrees of freedom, a decrease of about 4 units from the "
+"individual regression in part 1; a small decrease given the :math:`y`-variable's range of about 57"
+" units."
+msgstr "MLR 的标准误为 10.13，自由度为 26，比第 1 部分的单独回归减小了约 4 个单位；考虑到 :math:`y` 变量的范围约为 57 个单位，这一减小幅度很小。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since each :math:`x`-variable is about 60% correlated with the others, we can loosely interpret "
+"this by inferring that *either* ``lactic``, *or* ``acetic`` *or* ``H2S`` could have been used in a"
+" single-variable regression. In fact, if you compare :math:`S_E` values for the single-variable "
+"regressions, (13.8, 10.8 and 11.8), to the combined regression :math:`S_E` of 10.13, there isn't "
+"much of a reduction in the MLR's standard error."
+msgstr ""
+"由于每个 :math:`x` 变量与其他变量的相关约为 60%，我们可以粗略地推断：在单变量回归中，使用 ``lactic``\\ 、\\ ``acetic`` 或 ``H2S`` 中的\\ "
+"**任何一个**\\ 都可以。事实上，如果把各单变量回归的 :math:`S_E` 值（13.8、10.8 和 11.8）与合并回归的 :math:`S_E` 值 10.13 进行比较，就会发现 "
+"MLR 的标准误并没有减小多少。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This interpretation can be quite profitable: it means that we get by with only one "
+":math:`x`-variable to make a reasonable prediction of taste in the future, however, the other two "
+"measurements must be consistent. In other words we can pick lactic acid as our predictor of taste "
+"(it might be the cheapest of the 3 to measure). But a new cheese with high lactic acid, must also "
+"have high levels of ``H2S`` and ``acetic`` acid for this prediction to work. If those two, now "
+"unmeasured variables, had low levels, then the predicted taste may not be an accurate reflection "
+"of the true cheese's taste!  We say \"the correlation structure has been broken\" for that new "
+"observation."
+msgstr ""
+"这种解释可以带来实际的好处：它意味着，以后只用一个 :math:`x` 变量就可以对口味作出合理的预测，不过另外两个测量值必须与之一致。换句话说，我们可以选择乳酸作为口味的预测变量（它可能是 3 "
+"个变量中测量成本最低的）。但是，一块乳酸含量高的新奶酪，其 ``H2S`` 和 ``acetic``\\ "
+"（乙酸）的含量也必须高，这个预测才有效。如果这两个现在不再测量的变量的含量低，那么预测的口味可能不能准确反映奶酪的真实口味！我们说，对于这个新观测，“相关结构被破坏了”。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "*Other, advanced explanations*:"
+msgstr "**其他进阶解释**\\ ："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlated :math:`x`-variables are problematic in least squares, because the confidence intervals "
+"and slope coefficients are not independent anymore. This leads to the problem we see above: the "
+"acetic acid's effect is shown to be insignificant in the MLR, yet it was significant in the "
+"single-variable regression!         Which model do we believe?"
+msgstr ""
+"相关的 :math:`x` 变量在最小二乘法中会造成问题，因为置信区间和斜率系数不再相互独立。这就导致了上面看到的问题：在 MLR "
+"中，乙酸的影响显示为不显著，但在单变量回归中它却是显著的！应当相信哪个模型？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The resolution to this problem is simple: look at the raw data and see how correlated each of the "
+":math:`x`-variables are with each other. One of the shortcomings of least squares is that we must "
+"invert :math:`\\mathbf{X}'\\mathbf{X}`. For strongly correlated variables, more so than in this "
+"data set, this matrix is unstable in that small changes in the data lead to large changes in the "
+"inversion. What we need is a method that handles correlation."
+msgstr ""
+"解决这个问题的方法很简单：查看原始数据，看看各 :math:`x` 变量彼此之间的相关程度有多高。最小二乘法的缺点之一是，必须对 :math:`\\mathbf{X}'\\mathbf{X}` "
+"求逆。对于强相关的变量（相关程度比这个数据集更高），这个矩阵是不稳定的，也就是说，数据的微小变化会使求逆的结果发生很大变化。我们需要的是一种能够处理相关性的方法。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One quick, simple, but suboptimal way to deal with correlation is to create a new variable, "
+":math:`x_\\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L` that blends the 3 separate pieces of "
+"information into an average. An average is usually less noisy than the separate variables that "
+"make up the average. Then use this average in a single-variable regression. See the code below for"
+" an example. The three variables here are on different scales, so the average is dominated by "
+"``H2S``, which has the largest spread; scaling each variable first gives a more even blend."
+msgstr ""
+"处理相关性的一种快速、简单但次优的方法，是创建一个新变量 :math:`x_\\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L`\\ ，把 3 "
+"个单独的信息合并为一个平均值。平均值的噪声通常比构成它的各个变量小。然后在单变量回归中使用这个平均值。示例见下面的代码。这里的三个变量处于不同的尺度上，因此平均值由离散程度最大的 ``H2S`` "
+"主导；先对每个变量进行缩放，可以使各变量更均衡地合并。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A Pandas / ``process_improve`` version of the same workflow is given below for reference:"
+msgstr "下面给出同一流程的 Pandas / ``process_improve`` 版本，供参考："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kamyr digester data set <https://openmv.net/info/kamyr-digester>`_ comes from a pulp and "
+"paper plant. Use it to practise the early steps of the data-analysis workflow before fitting a "
+"least squares model."
+msgstr ""
+"`Kamyr 蒸煮器数据集 <https://openmv.net/info/kamyr-digester>`__\\ "
+"来自一家制浆造纸厂。用它来练习在拟合最小二乘模型之前，数据分析流程的前几个步骤。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read the data, drop any non-numeric identifier columns, and produce a histogram of every variable."
+" Find two variables with a clearly bimodal distribution, and two that are roughly normally "
+"distributed."
+msgstr "读入数据，删除所有非数值的标识列，并画出每个变量的直方图。找出两个具有明显双峰分布的变量，以及两个大致服从正态分布的变量。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For each bimodal variable, plot it in time order. Does the bimodal histogram now make sense?"
+msgstr "对每个双峰变量，按时间顺序绘图。现在能理解直方图为什么是双峰的了吗？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Find the three columns most strongly positively correlated, and the three most strongly negatively"
+" correlated, with the outcome variable ``Y-Kappa``. Build a 7-column data frame that combines "
+"those six predictors with ``Y-Kappa``, and produce a scatter plot matrix for that subset only."
+msgstr ""
+"找出与响应变量 ``Y-Kappa`` 正相关最强的三列，以及负相关最强的三列。建立一个包含 7 列的数据框，把这六个预测变量与 ``Y-Kappa`` 合并在一起，并只对这个子集画出散点图矩阵。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you needed to *increase* the Kappa number for this process, which variables would you change, "
+"and in which direction?"
+msgstr "如果需要\\ **提高**\\ 这个过程的卡伯值，您会改变哪些变量？朝哪个方向改变？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code answers parts 1 to 3:"
+msgstr "以下代码回答第 1 至 3 部分："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Four rows, one per variable. Each row has the variable in time order over 301 hours, and at its "
+"right end a histogram on its side, on the same vertical axis. The lower and the upper heating "
+"temperature are high for about 30 hours, low until about hour 185, and high again until the end, "
+"and their histograms have two separate peaks at those two levels. The weak liquor flow and the "
+"chip moisture vary around one level, and their histograms have one broad peak."
+msgstr ""
+"四行图，每个变量一行。每一行按时间顺序显示该变量在 301 小时内的值，右端是横放的直方图，使用相同的纵轴。下部和上部加热温度在最初约 30 小时内较高，随后较低，直到约第 185 "
+"小时，之后再次升高，直到结束；它们的直方图在这两个水平上有两个分开的峰。稀黑液流量和木片水分围绕一个水平变动，它们的直方图有一个宽峰。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 1, ``Lower-HeatT-3`` and ``Upper-HeatT-3`` each have two clear peaks, while "
+"``WeakLiquorF`` and ``ChipMoisture-4`` are roughly normal."
+msgstr ""
+"对于第 1 部分，\\ ``Lower-HeatT-3`` 和 ``Upper-HeatT-3`` 各有两个明显的峰，而 ``WeakLiquorF`` 和 ``ChipMoisture-4`` "
+"大致服从正态分布。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 2, the time order explains the two peaks. The rows are one hour apart, and both "
+"temperatures are low from about hour 35 to hour 185, and high before and after that. Each peak is "
+"a period of operation, so the mean of such a variable falls between the peaks, at a temperature "
+"where the digester seldom ran."
+msgstr ""
+"对于第 2 部分，时间顺序解释了为什么有两个峰。各行之间相隔一小时；两个温度从约第 35 小时到第 185 "
+"小时较低，在此之前和之后较高。每个峰对应一段操作时期，因此这类变量的平均值落在两个峰之间，而蒸煮器很少在这个温度下运行。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 4, these correlations suggest raising the three positively correlated variables and "
+"lowering the three negatively correlated ones to increase the Kappa number. They are correlations "
+"in routine operating data, though: they show which variables move with the Kappa number, not that "
+"changing one of them will change it."
+msgstr ""
+"对于第 4 "
+"部分，这些相关系数提示，要提高卡伯值，应当提高三个正相关的变量，降低三个负相关的变量。不过，它们是日常操作数据中的相关：它们显示哪些变量与卡伯值一起变化，而不说明改变其中某个变量就会使卡伯值改变。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will revisit the `bioreactor yield <https://openmv.net/info/bioreactor-"
+"yields>`_ data set and fit a linear model with all :math:`x`-variables to predict the yield. (This"
+" data was also used :ref:`in a previous question <bioreactor_LS_question>`.)"
+msgstr ""
+"本题再次使用\\ `生物反应器收率 <https://openmv.net/info/bioreactor-yields>`__\\ 数据集，并用所有的 :math:`x` "
+"变量拟合线性模型来预测收率。（\\ :ref:`前面的一道题 <bioreactor_LS_question>`\\ 也使用过这些数据。）"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide the interpretation for each coefficient in the model, and also comment on each one's "
+"confidence interval when interpreting it."
+msgstr "解释模型中的每个系数，并在解释时对每个系数的置信区间作出说明。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Compare the 3 slope coefficient values you just calculated, to those from the previous question:"
+msgstr "把刚才计算的 3 个斜率系数的值，与前面那道题中的值进行比较："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature"
+msgstr ":math:`\\hat{y} = 102.5 - 0.69T`\\ ，其中 :math:`T` 是反应罐的温度"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed"
+msgstr ":math:`\\hat{y} = -20.3 + 0.016S`\\ ，其中 :math:`S` 是叶轮转速"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and :math:`B=0` with "
+"no baffles"
+msgstr ":math:`\\hat{y} = 54.9 - 16.7B`\\ ，其中有挡板时 :math:`B` 为 1，没有挡板时 :math:`B=0`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain why your coefficients do not match."
+msgstr "说明您得到的系数为什么不一致。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals from the multiple linear regression model normally distributed?"
+msgstr "多元线性回归模型的残差是否服从正态分布？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this part we are investigating the matrices used to calculate the linear model. For centered "
+"data their entries are sums of squares and cross-products, which are :math:`n-1` times the "
+"variances and covariances."
+msgstr "在这一部分中，我们考察用来计算线性模型的矩阵。对于经过中心化的数据，矩阵的元素是平方和与交叉乘积和，它们等于方差和协方差的 :math:`n-1` 倍。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First center the :math:`x`-variables and the :math:`y`-variable that you used in the model."
+msgstr "首先对您在模型中使用的各 :math:`x` 变量和 :math:`y` 变量进行中心化。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: feel free to use MATLAB, or any other tool to answer this question. In Python, subtracting"
+" the column means from a data frame mean-centers its columns: ``X - X.mean()``."
+msgstr ""
+"**说明**\\ ：您可以使用 MATLAB 或任何其他工具来回答这个问题。在 Python 中，从数据框中减去各列的平均值，就可以对各列进行均值中心化：\\ ``X - X.mean()``\\"
+" 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show your calculated :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` "
+"matrices from the centered data."
+msgstr "给出由中心化数据计算得到的矩阵 :math:`\\mathbf{X}^T\\mathbf{X}` 和 :math:`\\mathbf{X}^T\\mathbf{y}`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Explain why the interpretation of the entries in :math:`\\mathbf{X}^T\\mathbf{y}` matches the "
+"results from the full MLR model you calculated in part 1 of this question."
+msgstr "说明为什么 :math:`\\mathbf{X}^T\\mathbf{y}` 中各元素的解释，与您在本题第 1 部分中计算的完整 MLR 模型的结果相符。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate :math:`\\mathbf{b} "
+"=\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` and show that it agrees "
+"with the estimates from part 1 (even though the model in part 1 has an intercept term, while your "
+":math:`\\mathbf{b}` does not)."
+msgstr ""
+"计算 :math:`\\mathbf{b} =\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`\\ "
+"，并证明它与第 1 部分的估计值一致（尽管第 1 部分的模型有截距项，而您的 :math:`\\mathbf{b}` 没有）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What would be the predicted yield for an experiment run without baffles, at 4000 rpm impeller "
+"speed, run at a reactor temperature of 90 °C?"
+msgstr "对于没有挡板、叶轮转速为 4000 rpm、反应器温度为 90 °C 的一次实验，收率的预测值是多少？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The full linear model that relates bioreactor yield to 3 factors is:"
+msgstr "把生物反应器收率与 3 个因子联系起来的完整线性模型为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`x_T` is the temperature value in °C, :math:`x_S` is the speed in RPM and :math:`x_B` "
+"is a coded variable, 0=no baffles and 1=with baffles."
+msgstr "其中 :math:`x_T` 是以 °C 为单位的温度值，\\ :math:`x_S` 是以 RPM 为单位的转速，\\ :math:`x_B` 是编码变量，0=没有挡板，1=有挡板。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Temperature effect*: :math:`-0.74 < \\beta_T < -0.21`, with :math:`b_T = -0.47` indicates that "
+"increasing the temperature by 1 °C will decrease the yield on average by 0.47 units, holding the "
+"speed and baffle effects constant. The confidence interval does not span zero, indicating this "
+"coefficient is significant. An ad-hoc way I sometimes use to gauge the effect of a variable is to "
+"ask what is the effect over the entire range of temperature, :math:`\\sim 40 \\text{°C}`:"
+msgstr ""
+"**温度的影响**\\ ：\\ :math:`-0.74 < \\beta_T < -0.21`\\ ，\\ :math:`b_T = -0.47`\\ "
+"，表示在转速和挡板的影响保持不变的情况下，温度每升高 1 °C，收率平均降低 0.47 "
+"个单位。置信区间不包含零，表明该系数是显著的。为了衡量一个变量的影响，我有时使用一种不太正式的办法，就是考察它在整个温度范围 :math:`\\sim 40 \\text{°C}` 内的影响："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.74 \\times 40 = -29.6` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.74 \\times 40 = -29.6` %，收率降低"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.21 \\times 40 = -8.4` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.21 \\times 40 = -8.4` %，收率降低"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A tighter confidence interval will have these two values even closer, but given the range of the "
+"y's in the data cover about 35% units, this temperature effect is important, and will have a "
+"noticeable effect at either end of the confidence interval."
+msgstr "置信区间越窄，这两个值就越接近；不过，考虑到数据中 y 的范围约为 35 个百分点，温度的这种影响是重要的，在置信区间的任何一端都会有明显的作用。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Speed effect*: :math:`0.34 < \\beta_S <  17.1` with :math:`b_S = 8.7`, all expressed per 1000 "
+"RPM: increasing the impeller speed by 1000 RPM will increase the yield by about 8.7 percentage "
+"points, holding the other factors constant. While the confidence interval does not span zero, it "
+"is quite wide."
+msgstr ""
+"**转速的影响**\\ ：\\ :math:`0.34 < \\beta_S <  17.1`\\ ，\\ :math:`b_S = 8.7`\\ ，均以每 1000 RPM "
+"表示：在其他因子保持不变的情况下，叶轮转速提高 1000 RPM，收率提高约 8.7 个百分点。虽然置信区间不包含零，但它相当宽。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Baffles effect*: :math:`-15.9 < \\beta_B < -2.30` with :math:`b_B = -9.1` indicates the presence "
+"of baffles decreases yield on average by 9.1 units, holding the temperature and speed effects "
+"constant. The confidence interval does not span zero, indicating this coefficient is significant. "
+"It is an important effect to consider when wanting to change yield."
+msgstr ""
+"**挡板的影响**\\ ：\\ :math:`-15.9 < \\beta_B < -2.30`\\ ，\\ :math:`b_B = -9.1`\\ "
+"，表示在温度和转速的影响保持不变的情况下，有挡板时收率平均降低 9.1 个单位。置信区间不包含零，表明该系数是显著的。想要改变收率时，这是需要考虑的一种重要影响。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "In the :ref:`previous question <bioreactor_LS_question>` we considered the separate effects:"
+msgstr "在\\ :ref:`前面的题目 <bioreactor_LS_question>`\\ 中，我们考虑了各自单独的影响："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The signs of the coefficients from the multiple regression and from the single-variable "
+"regressions are in agreement, but not the magnitudes. The problem is that when building the "
+"single-variable regression model we place all the other effects into the residuals. For example, a"
+" model considering only temperature, but ignoring speed and baffles is essentially saying:"
+msgstr "多元回归与各单变量回归的系数，符号一致，但大小不一致。问题在于，建立单变量回归模型时，我们把所有其他影响都放入了残差。例如，只考虑温度而忽略转速和挡板的模型，实际上是说："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"i.e. we are lumping the effect of speed and baffles which we have omitted from the model, into the"
+" residuals, and the part of these effects that the slope does not absorb leaves structure in our "
+"residuals."
+msgstr "也就是说，我们把模型中省略的转速和挡板的影响归入了残差，而这些影响中没有被斜率吸收的部分，会在残差中留下结构。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since the objective function for least squares is to minimize the sum of squares of the residuals,"
+" the effect of speed and baffles is carried partly by the coefficient we are estimating, the "
+":math:`b_T` coefficient, because those variables are correlated with temperature in this data set."
+" Were they uncorrelated with temperature, :math:`b_T` would not change."
+msgstr ""
+"由于最小二乘法的目标函数是使残差平方和最小，转速和挡板的影响有一部分由我们所估计的系数 :math:`b_T` 承担，因为在这个数据集中，这两个变量与温度相关。如果它们与温度不相关，\\ "
+":math:`b_T` 就不会改变。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals from the multiple linear regression model show no important departure from normality"
+" in the q-q plot below:"
+msgstr "在下面的 q-q 图中，多元线性回归模型的残差没有显示出对正态分布的重要偏离："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the 14 residuals against the quantiles of the normal distribution, "
+"with a straight reference line and a dashed confidence envelope. The residuals lie between about "
+"-5.5 and 8, close to the line, and all of them are inside the envelope."
+msgstr "14 个残差对正态分布分位数的分位数-分位数图，图中有一条直的参考线和虚线表示的置信包络线。残差约在 -5.5 与 8 之间，靠近参考线，并且全部位于包络线之内。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices from the "
+"centered data, rounded to 4 significant figures, where the order of the variables is: temperature,"
+" speed and then baffles:"
+msgstr ""
+"由中心化数据得到的矩阵 :math:`\\mathbf{X}^T\\mathbf{X}` 和 :math:`\\mathbf{X}^T\\mathbf{y}` 如下，四舍五入到 4 "
+"位有效数字，变量的顺序依次为温度、转速和挡板："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The entries of :math:`\\mathbf{X}^T\\mathbf{y}`, which are :math:`n-1` times the covariances, show"
+" a negative relationship between temperature and yield (:math:`-1310`), a positive relationship "
+"between speed and yield (:math:`29690`) and a negative relationship between baffles and yield "
+"(:math:`-57.3`). Unfortunately, covariances are unit-dependent, so we cannot interpret the "
+"relative magnitude of these values: i.e. it would be wrong to say that speed has a greater effect "
+"than temperature because its covariance magnitude is larger. If we had two :math:`x`-variables "
+"with the same units, then we could compare them fairly, but not in this case where all 3 units are"
+" different."
+msgstr ""
+":math:`\\mathbf{X}^T\\mathbf{y}` 的各元素是协方差的 :math:`n-1` 倍，它们显示温度与收率之间的关系为负（\\ :math:`-1310`\\ "
+"），转速与收率之间的关系为正（\\ :math:`29690`\\ ），挡板与收率之间的关系为负（\\ :math:`-57.3`\\ "
+"）。遗憾的是，协方差取决于单位，因此我们不能解释这些数值的相对大小：例如，如果因为转速的协方差的绝对值较大，就说转速的影响大于温度，那是错误的。如果有两个单位相同的 :math:`x` "
+"变量，就可以对它们进行公平的比较，但这里的 3 个单位各不相同，因此不能这样做。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We can calculate"
+msgstr "可以计算"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which agrees with the estimates from part 1 (even though the model in part 1 has an intercept "
+"term, while we do not estimate an intercept)."
+msgstr "它与第 1 部分的估计值一致（尽管第 1 部分的模型有截距项，而这里没有估计截距）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted yield for an experiment run without baffles, at 4000 rpm impeller speed, run at a "
+"reactor temperature of 90 °C would be 45%:"
+msgstr "对于没有挡板、叶轮转速为 4000 rpm、反应器温度为 90 °C 的一次实验，收率的预测值为 45%："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given below:"
+msgstr "本题的全部代码如下："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will use the `LDPE data <https://openmv.net/info/ldpe>`_ which is data from a "
+"high-fidelity simulation of a low-density polyethylene reactor. LDPE reactors are very long, thin "
+"tubes. In this particular case the tube is divided in 2 zones, since the feed enters at the start "
+"of the tube, and some point further down the tube (start of the second zone). There is a "
+"temperature profile along the tube, with a certain maximum temperature somewhere along the length."
+" The maximum temperature in zone 1, ``Tmax1`` is reached some fraction ``z1`` along the length; "
+"similarly in zone 2 with the ``Tmax2`` and ``z2`` variables."
+msgstr ""
+"本题使用 `LDPE 数据 <https://openmv.net/info/ldpe>`__\\ ，它来自低密度聚乙烯反应器的高保真模拟。LDPE 反应器是非常细长的管子。在这个例子中，管子分为"
+" 2 个区，因为进料从管子的起点以及管子下游的某一点（第二区的起点）进入。沿管子有一条温度分布曲线，在长度方向的某处达到某个最高温度。1 区的最高温度 ``Tmax1`` 出现在长度的某个比例 "
+"``z1`` 处；2 区也类似，相应的变量为 ``Tmax2`` 和 ``z2``\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We will build a linear model to predict the ``SCB`` variable, the short chain branching (per 1000 "
+"carbon atoms) which is an important quality variable for this product. Note that the last 4 rows "
+"of data are known to be from abnormal process operation, when the process started to experience a "
+"problem. However, we will pretend we didn't know that when building the model, so keep them in for"
+" now."
+msgstr ""
+"我们将建立一个线性模型来预测 ``SCB`` 变量，即短链支化度（每 1000 个碳原子），它是这种产品的一个重要质量变量。请注意，已知最后 4 "
+"行数据来自异常的过程操作，当时过程开始出现问题。不过，在建立模型时，我们假装不知道这一点，因此暂时保留这些数据。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use only the following subset of :math:`x`-variables: ``Tmax1``, ``Tmax2``, ``z1`` and ``z2`` and "
+"the :math:`y` variable = ``SCB``. Show the relationship between these 5 variables in a scatter "
+"plot matrix."
+msgstr ""
+"只使用以下 :math:`x` 变量的子集：\\ ``Tmax1``\\ 、\\ ``Tmax2``\\ 、\\ ``z1`` 和 ``z2``\\ ，以及 :math:`y` 变量 = "
+"``SCB``\\ 。用散点图矩阵显示这 5 个变量之间的关系。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use this code to get you started (make sure you understand what it is doing):"
+msgstr "可以从这段代码开始（请确保您理解它的作用）："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Using bullet points, describe the nature of relationships between the 5 variables, and "
+"particularly the relationship to the :math:`y`-variable."
+msgstr "用要点的形式描述这 5 个变量之间关系的性质，特别是它们与 :math:`y` 变量的关系。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Let's start with a linear model between ``z2`` and ``SCB``. We will call this the ``z2`` model. "
+"Let's examine its residuals:"
+msgstr "先从 ``z2`` 与 ``SCB`` 之间的线性模型开始，我们把它称为 ``z2`` 模型。下面考察它的残差："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals normally distributed?"
+msgstr "残差是否服从正态分布？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the standard error of this model?"
+msgstr "该模型的标准误是多少？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are there any time-based trends in the residuals (the rows in the data are already in time-order)?"
+msgstr "残差中有没有随时间变化的趋势（数据的各行已经按时间顺序排列）？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use any other relevant plots of the predicted values, the residuals, the :math:`x`-variable, and "
+"diagnose the problem with this linear model."
+msgstr "使用预测值、残差和 :math:`x` 变量的任何其他相关的图，诊断这个线性模型的问题。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What can be done to fix the problem? (You don't need to implement the fix yet)."
+msgstr "怎样才能解决这个问题？（现在还不需要实施解决办法。）"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show a plot of the hat-values (leverage) from the ``z2`` model."
+msgstr "画出 ``z2`` 模型的帽子值（杠杆值）图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Add suitable horizontal cut-off lines to your hat-value plot."
+msgstr "在帽子值图上加上合适的水平界限线。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Identify on your plot the observations that have large leverage on the model"
+msgstr "在图上标出对模型有很大杠杆值的观测"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Remove the high-leverage outliers and refit the model. Call this the updated ``z2`` model"
+msgstr "去掉高杠杆值的异常值，并重新拟合模型。把它称为更新后的 ``z2`` 模型"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the updated hat-values and verify whether the problem has mostly gone away"
+msgstr "显示更新后的帽子值，并检验问题是否已基本消除"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: to rebuild a model without certain points, remove their rows with the ``drop`` method of "
+"the data frame and fit the model again."
+msgstr "**说明**\\ ：要在去掉某些点之后重新建立模型，可以用数据框的 ``drop`` 方法删除相应的行，然后再次拟合模型。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Plot the Cook's distance, the Studentized residuals and the hat-values against the observation "
+"number (an influence index plot), for both the ``z2`` model and the updated ``z2`` model. "
+"Interpret what each plot is showing for the two models."
+msgstr ""
+"分别对 ``z2`` 模型和更新后的 ``z2`` 模型，画出 Cook 距离、学生化残差和帽子值对观测编号的图（影响索引图，\\ *influence index plot*\\ "
+"）。解释每幅图说明了这两个模型的什么情况。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A scatter plot matrix of the 5 variables is"
+msgstr "5 个变量的散点图矩阵为"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the LDPE data: Tmax1, Tmax2, z1, z2 and SCB. Tmax2 and "
+"z2 have a strong negative relationship, and four points with a high value of z2 lie apart from the"
+" others in every panel that shows z2. Tmax1 and SCB rise together, and z1 and z2 each fall as SCB "
+"rises."
+msgstr ""
+"LDPE 数据的五个变量的散点图矩阵：Tmax1、Tmax2、z1、z2 和 SCB。Tmax2 与 z2 有很强的负关系；在显示 z2 的每个子图中，都有四个 z2 "
+"值较高的点与其他点分开。Tmax1 与 SCB 一起上升，而 SCB 上升时，z1 和 z2 都下降。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``z1`` show a strongish negative correlation"
+msgstr "``Tmax1`` 与 ``z1`` 呈较强的负相关"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``SCB`` show a strong positive correlation"
+msgstr "``Tmax1`` 与 ``SCB`` 呈强正相关"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"``Tmax2`` and ``z2`` have a really strong negative correlation, and the 4 outliers are very "
+"clearly revealed in almost any plot with ``z2``"
+msgstr "``Tmax2`` 与 ``z2`` 呈非常强的负相关，而且在几乎任何一幅含有 ``z2`` 的图中，都能非常清楚地看出那 4 个异常值"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z1`` and ``SCB`` have a negative correlation"
+msgstr "``z1`` 与 ``SCB`` 呈负相关"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z2`` and ``SCB`` have a negative correlation"
+msgstr "``z2`` 与 ``SCB`` 呈负相关"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax2`` and ``SCB`` have a positive correlation"
+msgstr "``Tmax2`` 与 ``SCB`` 呈正相关"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Very little relationship appears between ``Tmax1`` and ``Tmax2``, which is expected, given "
+"how/where these 2 data variables are recorded."
+msgstr "``Tmax1`` 与 ``Tmax2`` 之间几乎没有关系；考虑到这 2 个数据变量的记录方式和记录位置，这是预料之中的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Similarly for ``z1`` and ``z2``."
+msgstr "``z1`` 与 ``z2`` 也是如此。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A linear model between ``z2`` and ``SCB``: :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+msgstr "``z2`` 与 ``SCB`` 之间的线性模型：\\ :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First start with a plot of the raw data with this regression line superimposed:"
+msgstr "首先画出原始数据的图，并叠加这条回归直线："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of short-chain branching, SCB, against the conversion in zone 2, z2, with the least"
+" squares line, which slopes downwards. Most of the 54 points lie at a z2 between 0.57 and 0.60. "
+"Several points are circled and labelled with their observation numbers, among them 52, 53 and 54, "
+"which lie to the right of the others at a z2 of about 0.605, 0.616 and 0.631."
+msgstr ""
+"短链支化度 SCB 对 2 区转化率 z2 的散点图，图中有一条向下倾斜的最小二乘直线。54 个点中的大多数位于 z2 为 0.57 与 0.60 "
+"之间。有几个点用圆圈标出，并标有观测编号，其中包括 52、53 和 54，它们位于其他点的右侧，z2 约为 0.605、0.616 和 0.631。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which helps when we look at the q-q plot of the Studentized residuals to see the positive and the "
+"negative residuals:"
+msgstr "这有助于我们在查看学生化残差的 q-q 图时，辨认正残差和负残差："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" with a straight reference line and a dashed confidence envelope. The points stay inside the "
+"envelope, and in both tails they drift a little away from the line."
+msgstr "学生化残差对 t 分布分位数的分位数-分位数图，图中有一条直的参考线和虚线表示的置信包络线。各点都位于包络线之内，在两侧尾部略微偏离参考线。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We notice there is no strong evidence of non-normality, however, we can see a trend in the tails "
+"on both sides (there are large positive residuals and large negative residuals). The identified "
+"points in the two plots help understand which points affect the residual tails."
+msgstr "可以看到，没有很强的证据表明残差不服从正态分布；不过，在两侧尾部可以看到一种趋势（有较大的正残差，也有较大的负残差）。两幅图中标出的点，有助于了解哪些点影响残差的尾部。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the "
+":math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the "
+"range. Given that a rough estimate of the prediction interval is :math:`\\pm 2 S_E` (the proper "
+"interval is wider), or a total range of :math:`4S_E`, this is quite large."
+msgstr ""
+"该模型的标准误为 :math:`S_E = 0.115`\\ 。要判断它是大还是小，应当将它与 :math:`y` 轴的范围 0.72 个单位进行比较，它约为该范围的 "
+"16%。考虑到预测区间的粗略估计为 :math:`\\pm 2 S_E`\\ （正确的区间更宽），即总范围为 :math:`4S_E`\\ ，这是相当大的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals in time-order"
+msgstr "按时间顺序排列的残差"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the residuals against the observation number, from 1 to 54, joined by a line, with a "
+"horizontal line at zero. The residuals vary between about -0.24 and 0.24 without a consistent "
+"pattern, and the last four rise steadily."
+msgstr "残差对观测编号（从 1 到 54）的图，各点用线连接，零处有一条水平线。残差约在 -0.24 与 0.24 之间变动，没有一致的规律，最后四个残差稳步上升。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show no consistent structure, however we do see the short upward trend in the last 4 points. The "
+"autocorrelation function (not shown here), shows there is no autocorrelation, i.e. the residuals "
+"appear independent."
+msgstr "没有显示出一致的结构，不过可以看到最后 4 个点有短暂的上升趋势。自相关函数（这里没有显示）表明没有自相关，也就是说，残差看起来是独立的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Three plots that do show a problem with the linear model:"
+msgstr "以下三幅图确实显示出线性模型有问题："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Predictions vs residuals*: definite structure in the residuals. We expect to see no structure, "
+"but a definite trend, formed by the 4 points is noticeable, as well as a negative correlation at "
+"high predicted ``SCB``."
+msgstr "**预测值对残差**\\ ：残差中有明显的结构。我们预期看不到结构，但可以看到由那 4 个点形成的明显趋势，并且在 ``SCB`` 的预测值较高处有负相关。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the residuals against the predicted SCB, with a horizontal line at zero. Most "
+"points have a predicted SCB between 26.0 and 26.2, where the residuals spread from about -0.24 to "
+"0.24. Four points lie at lower predictions, from about 25.57 to 25.94, and their residuals fall "
+"steadily from 0.14 to zero."
+msgstr ""
+"残差对 SCB 预测值的散点图，零处有一条水平线。大多数点的 SCB 预测值在 26.0 与 26.2 之间，那里的残差分布在约 -0.24 至 0.24 之间。有四个点的预测值较低，约从 "
+"25.57 到 25.94，它们的残差从 0.14 稳步下降到零。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`x`-variable vs residuals: definite structure in the residuals, which is similar to the "
+"above plot."
+msgstr ":math:`x` 变量对残差：残差中有明显的结构，与上一幅图类似。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Predicted vs measured :math:`y`: we expect to see a strong trend about a 45° line (the solid "
+"line). The strong departure from this line indicates there is a problem with the model"
+msgstr ":math:`y` 的预测值对测量值：我们预期看到围绕 45° 线（实线）的明显趋势。与这条线的显著偏离表明模型有问题"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the predicted SCB against the observed SCB, with a 45 degree line. The points "
+"are flatter than the line: the predicted values of most points stay between 26.0 and 26.2, while "
+"the observed values run from about 25.85 to 26.45."
+msgstr ""
+"SCB 的预测值对 SCB 的观测值的散点图，图中有一条 45 度线。各点的走向比这条线平缓：大多数点的预测值保持在 26.0 与 26.2 之间，而观测值约从 25.85 到 26.45。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can consider removing the 4 points that strongly bias the observed *vs* predicted plot above."
+msgstr "可以考虑去掉使上面的观测值对预测值图产生很大偏差的那 4 个点。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A plot of the hat-values (leverage) from the regression of ``SCB`` on ``z2`` is:"
+msgstr "``SCB`` 对 ``z2`` 作回归所得的帽子值（杠杆值）图为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value, or leverage, of each of the 54 observations against the observation "
+"number, under the title All observations, with horizontal lines at 2 and at 3 times the average "
+"hat value. Observations 1 to 50 lie below 0.05. Observation 51 is at 0.05, observation 52 is at "
+"0.11, on the upper line, observation 53 is at 0.21 and observation 54 is at 0.42."
+msgstr ""
+"54 个观测各自的帽子值（即杠杆值）对观测编号的图，标题为 All observations（全部观测），在平均帽子值的 2 倍和 3 倍处有水平线。观测 1 至 50 低于 0.05。观测 51"
+" 为 0.05，观测 52 为 0.11，位于上方的线上，观测 53 为 0.21，观测 54 为 0.42。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"with 2 and 3 times the average hat value shown for reference. Points 52, 53 and 54 have leverage "
+"that is excessive, confirming what we saw in the previous part of this question."
+msgstr "图中显示了平均帽子值的 2 倍和 3 倍，以供参考。点 52、53 和 54 的杠杆值过高，证实了我们在本题前一部分中看到的情况。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once these points are removed, the model was rebuilt, and this time showed point 51 as an high-"
+"leverage outlier. This point was removed and the model rebuilt."
+msgstr "去掉这些点之后，重新建立了模型，这一次点 51 显示为高杠杆值的异常值。去掉这个点，并再次建立模型。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The hat values from this updated model are:"
+msgstr "更新后的模型的帽子值为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value of each of the 50 remaining observations, under the title After removing "
+"observations 51 to 54, with horizontal lines at 2 and at 3 times the average hat value, 0.08 and "
+"0.12. Observation 27 lies just above the upper line, at 0.13, and observations 38 and 41 lie "
+"between the two lines, near 0.10. All the other observations lie below 0.08."
+msgstr ""
+"其余 50 个观测各自的帽子值图，标题为 After removing observations 51 to 54（去掉这四个观测之后），在平均帽子值的 2 倍和 3 倍处有水平线，即 0.08 "
+"和 0.12。观测 27 刚好位于上方的线之上，为 0.13；观测 38 和 41 位于两条线之间，接近 0.10。所有其他观测都低于 0.08。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which is reasonable to stop at, since the problem has mostly gone away. If you keep omitting "
+"points, you will likely deplete all the data. At some point, especially when there is no obvious "
+"structure in the residuals, it is time to stop interrogating (i.e. investigating) and removing "
+"outliers."
+msgstr "到这里停止是合理的，因为问题已基本消除。如果继续省略点，很可能会用尽所有数据。到了某个时候，特别是当残差中没有明显的结构时，就应当停止对异常值的追究（即考察）和删除。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model has a slightly improved standard error :math:`S_E = 0.109` and the least squares"
+" model fit (see the code) appears much more reasonable in the data."
+msgstr "更新后的模型的标准误略有改善，为 :math:`S_E = 0.109`\\ ，最小二乘模型的拟合（见代码）对于这些数据也显得合理得多。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The influence index plots for the model with all 54 points is shown first, followed by the "
+"influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni "
+"p-values* panel in these figures."
+msgstr ""
+"首先显示使用全部 54 个点的模型的影响索引图，然后是只使用前 50 个点的模型的影响索引图。可以忽略这些图中的 *Bonferroni p-values*\\ （Bonferroni p "
+"值）子图。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of all 54 observations: four panels against the observation number, for "
+"Cook's distance, the studentized residuals, the Bonferroni p-values and the hat-values. "
+"Observations 51 to 54 are labelled. The hat-values rise from observation 51 to 0.42 at observation"
+" 54, and the Cook's distance of observation 54 is close to 1, far above all the others."
+msgstr ""
+"全部 54 个观测的影响索引图：四个子图，分别为 Cook 距离、学生化残差、Bonferroni p 值和帽子值对观测编号的图。观测 51 至 54 标有编号。帽子值从观测 51 "
+"开始上升，到观测 54 达到 0.42；观测 54 的 Cook 距离接近 1，远高于所有其他观测。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The increasing leverage, as the abnormal process operation develops is clearly apparent. This "
+"leverage is not \"bad\" (i.e. influential) initially, because it is \"in-line\" with the "
+"regression slope. But observation 54 also has a large residual, and therefore a combined high "
+"influence on the model (high Cook's D)."
+msgstr ""
+"可以清楚地看到，随着过程操作逐渐变得异常，杠杆值不断增大。最初，这种杠杆值并不是“坏的”（即影响不大），因为它与回归直线的斜率“一致”。但是观测 54 "
+"的残差也很大，因此它对模型的综合影响很大（Cook 距离 D 很高）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of the 50 remaining observations, under the title after removing 51 to 54:"
+" four panels against the observation number, for Cook's distance, the studentized residuals, the "
+"Bonferroni p-values and the hat-values. Observations 27, 38 and 41 are labelled and have the "
+"highest hat-values, of which the largest is 0.13. Observation 8 has the largest Cook's distance, "
+"0.26, and the only Bonferroni p-value below 1."
+msgstr ""
+"其余 50 个观测的影响索引图，标题为 after removing 51 to 54（去掉这四个观测之后）：四个子图，分别为 Cook 距离、学生化残差、Bonferroni p "
+"值和帽子值对观测编号的图。观测 27、38 和 41 标有编号，它们的帽子值最高，其中最大的为 0.13。观测 8 的 Cook 距离最大，为 0.26，也只有它的 Bonferroni p "
+"值小于 1。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model shows point 8 as the most influential observation, due to its moderate leverage "
+"and large residual: its Cook's distance is 0.26, about three times the rule-of-thumb cut-off value"
+" of :math:`4/(n-k) = 4/(50-2) = 0.083`. Points 27, 36 and 49 are only marginally above that cut-"
+"off. However, point 8 does not warrant removal on this evidence alone: its hat value is below "
+"twice the average, and a point past a rule of thumb is not, on its own, a reason to discard it."
+msgstr ""
+"更新后的模型显示，点 8 是影响最大的观测，原因是它的杠杆值中等而残差较大：它的 Cook 距离为 0.26，约为按经验法则取的界限 :math:`4/(n-k) = 4/(50-2) = "
+"0.083` 的三倍。点 27、36 和 49 只是略高于该界限。不过，仅凭这一证据还不足以去掉点 8：它的帽子值低于平均值的两倍，而一个点超过经验法则的界限，这本身并不是舍弃它的理由。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The other large hat values don't have large Studentized residuals, so they are not influential on "
+"the model."
+msgstr "其他帽子值较大的观测，学生化残差并不大，因此它们对模型的影响不大。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Notice how the residuals in the updated model are all a little smaller than in the initial model."
+msgstr "请注意，更新后的模型的残差都比最初的模型小一些。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given here. For parts 1 and 2:"
+msgstr "本题的全部代码如下。对于第 1 和 2 部分："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 3:"
+msgstr "对于第 3 部分："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 4:"
+msgstr "对于第 4 部分："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude,"
+" but quick test often used to measure the effect of polymer additives that are mixed with the "
+"concrete to improve workability."
+msgstr "混凝土坍落度试验用来检验混凝土的流动性，即和易性。这种试验比较粗略，但速度快，常用来测量与混凝土混合以改善和易性的聚合物添加剂的效果。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped "
+"mold in layers and compacted. The mold is lifted straight up and removed. The height of the mold "
+"minus the height of the remaining concrete pile is called the \"slump\"."
+msgstr "混凝土混合料在配制时加入聚合物添加剂。把混合料分层装入锥形模具并捣实。然后把模具垂直提起并移开。模具的高度减去剩下的混凝土堆的高度，称为“坍落度”（\\ *slump*\\ ）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed "
+"outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the "
+"slump as the vertical distance from the top of the mould to the top of the pile. In the drawing "
+"labelled Collapse the pile has spread out and the slump is more than half the height of the mould."
+" In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled"
+" True slump the pile keeps its shape and the slump is small."
+msgstr ""
+"三幅显示坍落度试验结果的图。每幅图用虚线轮廓表示锥形模具，用实线轮廓表示提起模具后剩下的混凝土堆，用模具顶部到混凝土堆顶部的竖直距离表示坍落度。在标为 "
+"Collapse（崩塌）的图中，混凝土堆已经摊开，坍落度大于模具高度的一半。在标为 Shear（剪切）的图中，混凝土堆的顶部沿一侧滑落。在标为 True "
+"slump（真实坍落）的图中，混凝土堆保持其形状，坍落度较小。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Figure `from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_"
+msgstr "图片\\ `来自 Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`__"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Your company provides the polymer additive, and you are developing an improved polymer "
+"formulation, call it B, that hopefully provides the same slump values as your existing polymer, "
+"call it A. Formulation B costs less money than A, but you don't want to upset, or lose, customers "
+"by varying the slump value too much."
+msgstr ""
+"贵公司供应这种聚合物添加剂，您正在开发一种改进的聚合物配方，称为 B，希望它能得到与现有聚合物（称为 A）相同的坍落度。配方 B 的成本低于 "
+"A，但您不希望因为坍落度变化太大而使客户不满或失去客户。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following slump values were recorded over the course of the day:"
+msgstr "一天之中记录了以下坍落度："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Additive"
+msgstr "添加剂"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Slump value [cm]"
+msgstr "坍落度 [cm]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can derive the 95% confidence interval for the true, but unknown, difference between the "
+"effect of the two additives:"
+msgstr "对于两种添加剂的效应之间真实但未知的差异，您可以推导出它的 95% 置信区间："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fit a least squares model to the data using an integer variable, :math:`x_A = 0` for additive A, "
+"and :math:`x_A = 1` for additive B. The model should include an intercept term also: :math:`y = "
+"b_0 + b_A x_A`."
+msgstr ""
+"用一个整数变量对数据拟合最小二乘模型，添加剂 A 用 :math:`x_A = 0` 表示，添加剂 B 用 :math:`x_A = 1` 表示。模型还应当包含截距项：\\ :math:`y = "
+"b_0 + b_A x_A`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show that the 95% confidence interval for :math:`b_A` gives exactly the same lower and upper "
+"bounds, as derived above with the traditional approach for tests of differences."
+msgstr "证明 :math:`b_A` 的 95% 置信区间给出的下界和上界，与上面用检验差异的传统方法得到的完全相同。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This short piece of code shows the expected result when regressing the slump value onto the binary"
+" variable:"
+msgstr "下面这一小段代码显示了坍落度对二元变量作回归时的预期结果："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Note that this approach works only if your coding has a one unit difference between the two "
+"levels. For example, you can code :math:`A = 17` and :math:`B = 18` and still get the same result."
+" Usually though :math:`A=0` and :math:`B=1` or the :math:`A = 1` and :math:`B = 2` coding is the "
+"most natural, but all 3 of these codings would give the same confidence interval (the intercept "
+"changes though)."
+msgstr ""
+"请注意，只有当编码在两个水平之间相差一个单位时，这种方法才有效。例如，可以编码为 :math:`A = 17` 和 :math:`B = 18`\\ ，仍然得到相同的结果。通常，\\ "
+":math:`A=0` 和 :math:`B=1`\\ ，或 :math:`A = 1` 和 :math:`B = 2` 的编码最自然，但这 3 种编码都会给出相同的置信区间（不过截距会改变）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Some data were collected from tests where the compressive strength of concrete, :math:`x`, was "
+"measured, as well as the intrinsic permeability of the product, :math:`y`. There were 16 data "
+"points collected. The mean :math:`x`-value was :math:`\\overline{x} = 3.1` and the variance of the"
+" :math:`x`-values was 1.52. The average :math:`y`-value was 40.9. The estimated covariance between"
+" :math:`x` and :math:`y` was :math:`-5.5`."
+msgstr ""
+"在一些试验中收集了数据，测量了混凝土的抗压强度 :math:`x`\\ ，以及产品的固有渗透率 :math:`y`\\ 。共收集了 16 个数据点。\\ :math:`x` 的平均值为 "
+":math:`\\overline{x} = 3.1`\\ ，\\ :math:`x` 值的方差为 1.52。\\ :math:`y` 的平均值为 40.9。\\ :math:`x` 与 "
+":math:`y` 之间协方差的估计值为 :math:`-5.5`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The least squares estimate of the slope and intercept was: :math:`y = 52.1 - 3.6 x`."
+msgstr "斜率和截距的最小二乘估计为：\\ :math:`y = 52.1 - 3.6 x`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the expected permeability when the compressive strength is at 5.8 units?"
+msgstr "当抗压强度为 5.8 个单位时，渗透率的预期值是多少？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the 95% confidence interval for the slope if the standard error from the model was 4.5 "
+"units. Is the slope coefficient statistically significant?"
+msgstr "如果模型的标准误为 4.5 个单位，计算斜率的 95% 置信区间。斜率系数在统计上是否显著？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide a rough estimate of the 95% prediction interval when the compressive strength is at 5.8 "
+"units (same level as for part 1). What assumptions did you make to provide this estimate?"
+msgstr "当抗压强度为 5.8 个单位（与第 1 部分的水平相同）时，给出 95% 预测区间的粗略估计。为了作出这一估计，您作了哪些假设？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Now provide a more accurate, calculated 95% prediction interval for the previous part."
+msgstr "现在对上一部分给出经过计算的、更准确的 95% 预测区间。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "It is :math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`"
+msgstr "它为 :math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the definition:"
+msgstr "由定义可知："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We need the denominator term, which can be found by back-calculation:"
+msgstr "我们需要分母项，它可以通过反算求得："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
+msgstr "因此，斜率 :math:`b_1` 的 95% 置信区间为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`c_t = 2.14` from the :math:`t`-distribution with :math:`n-k = 16-2` degrees of "
+"freedom."
+msgstr "其中 :math:`c_t = 2.14`\\ ，来自自由度为 :math:`n-k = 16-2` 的 :math:`t` 分布。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since this confidence interval *does not* span zero, we conclude the slope coefficient is "
+"statistically significant."
+msgstr "由于这个置信区间\\ **不包含**\\ 零，我们得出结论：斜率系数在统计上是显著的。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A rough estimate would be at :math:`\\hat{y} \\pm 2 S_E`, in other words, :math:`31.2 \\pm 9.0`, "
+"which is :math:`[22.2, 40.2]`. This assumes the errors are independent and normally distributed "
+"with constant variance, and it ignores the uncertainty in :math:`b_0` and :math:`b_1`."
+msgstr ""
+"粗略的估计是 :math:`\\hat{y} \\pm 2 S_E`\\ ，换句话说，就是 :math:`31.2 \\pm 9.0`\\ ，即 :math:`[22.2, 40.2]`\\ "
+"。这里假设误差是独立的，服从正态分布，并且方差恒定；此外还忽略了 :math:`b_0` 和 :math:`b_1` 的不确定性。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A more accurate prediction interval is given by :math:`\\hat{y}_i \\pm c_t "
+"\\sqrt{V\\{\\hat{y}_i\\}}`, where:"
+msgstr "更准确的预测区间由 :math:`\\hat{y}_i \\pm c_t \\sqrt{V\\{\\hat{y}_i\\}}` 给出，其中："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"and represents the variance of the predicted :math:`\\hat{y}_i` at the given value of :math:`x_i ="
+" 5.8`."
+msgstr "它表示在给定的 :math:`x_i = 5.8` 处，预测值 :math:`\\hat{y}_i` 的方差。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval for this :math:`\\hat{y}_i` is :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} ="
+" \\pm 2.14 \\sqrt{27.99} = \\pm 11.3`,  a bit larger than the rough estimate above."
+msgstr ""
+"这个 :math:`\\hat{y}_i` 的预测区间为 :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} = \\pm 2.14 \\sqrt{27.99} ="
+" \\pm 11.3`\\ ，比上面的粗略估计稍大一些。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A simple linear model relating reactor temperature to polymer viscosity is desirable, because "
+"measuring viscosity online, in real time is far too costly, and inaccurate. Temperature, on the "
+"other hand, is quick and inexpensive. This is the concept of *soft sensors*, also known as "
+"*inferential sensors*."
+msgstr ""
+"人们希望得到一个把反应器温度与聚合物黏度联系起来的简单线性模型，因为在线实时测量黏度的成本太高，而且不准确。而测量温度既快速又便宜。这就是\\ **软测量**\\ （\\ *soft "
+"sensors*\\ ）的概念，也称为\\ **推断传感器**\\ （\\ *inferential sensors*\\ ）。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Data were collected from a rented online viscosity unit and a least squares model built:"
+msgstr "用租来的在线黏度测量装置收集了数据，并建立了一个最小二乘模型："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the viscosity, :math:`v`, is measured in Pa.s (Pascal seconds) and the temperature is in "
+"Kelvin. A reasonably linear trend was observed over the 86 data points collected. Temperature "
+"values were taken over the range of normal operation: 430 to 480 K and the raw temperature data "
+"had a sample standard deviation of 8.2 K."
+msgstr ""
+"其中黏度 :math:`v` 的单位为 Pa.s（帕斯卡秒），温度的单位为开尔文。在收集到的 86 个数据点中，可以观察到相当线性的趋势。温度值取自正常操作范围 430 至 480 "
+"K，原始温度数据的样本标准差为 8.2 K。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The output from a certain commercial software package was:"
+msgstr "某个商业软件包的输出为："
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which is the causal direction: does a change in viscosity cause a change in temperature, or does a"
+" change in temperature cause a change in viscosity?"
+msgstr "因果方向是什么：是黏度的变化引起温度的变化，还是温度的变化引起黏度的变化？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Calculate the ``Root MSE``, what we have called standard error, :math:`S_E` in this book."
+msgstr "计算 ``Root MSE``\\ ，即本书中所称的标准误 :math:`S_E`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the :math:`R^2` value that would have been reported in the above output?"
+msgstr "上面的输出中本应报告的 :math:`R^2` 值是多少？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the interpretation of the slope coefficient, -1.29, and what are its units?"
+msgstr "如何解释斜率系数 -1.29？它的单位是什么？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the viscosity prediction at 430K?  And at 480K?"
+msgstr "430K 时黏度的预测值是多少？480K 时呢？"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the future you plan to use this model to adjust temperature, in order to meet a certain "
+"viscosity target. To do that you must be sure the change in temperature will lead to the desired "
+"change in viscosity."
+msgstr "将来您计划使用这个模型来调整温度，以达到某个黏度目标值。为此，您必须确信温度的改变会使黏度发生所希望的变化。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the 95% confidence interval for the slope coefficient, *and interpret* this confidence "
+"interval in the context of how you plan to use this model."
+msgstr "斜率系数的 95% 置信区间是多少？请结合您计划如何使用这个模型，\\ **解释这个置信区间**\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error features prominently in all derivations related to least squares. Provide an "
+"interpretation of it and be specific in any assumption(s) you require to make this interpretation."
+msgstr "标准误在所有与最小二乘法有关的推导中都占有重要地位。请对它作出解释，并具体说明作出这种解释所需要的假设。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The causal direction is that a change in temperature causes a change in viscosity."
+msgstr "因果方向是：温度的变化引起黏度的变化。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``Root MSE``  :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s."
+msgstr ""
+"``Root MSE``  :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient is :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}` and implies that the "
+"viscosity is expected to decrease by 1.29 Pa.s for every one degree increase in temperature."
+msgstr "斜率系数为 :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}`\\ ，它意味着温度每升高一度，黏度预期降低 1.29 Pa.s。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The viscosity prediction at 430K is :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s and is "
+":math:`\\bf{238.8}` Pa.s at 480 K."
+msgstr ""
+"430K 时黏度的预测值为 :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s，480 K 时为 :math:`\\bf{238.8}` Pa.s。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The confidence interval is"
+msgstr "置信区间为"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the raw temperature data had a sample *standard deviation* of 8.2 K, so "
+":math:`\\displaystyle \\sum_j \\left(x_j - \\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 "
+"\\times 85 = 5715\\,\\text{K}^2` and :math:`c_t = 1.99`, using :math:`n-k = 84` degrees of freedom"
+" at 95% confidence."
+msgstr ""
+"其中，原始温度数据的样本\\ **标准差**\\ 为 8.2 K，因此 :math:`\\displaystyle \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 \\times 85 = 5715\\,\\text{K}^2`\\ ；在 95% "
+"置信水平下，使用 :math:`n-k = 84` 个自由度，得到 :math:`c_t = 1.99`\\ 。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Interpretation*: the interval, from :math:`-1.58` to :math:`-1.00`, does not include zero, so an "
+"increase in temperature lowers the viscosity. The size of that change is known less precisely: for"
+" a given change in temperature, the change in viscosity could be about 22% smaller or larger than "
+"the slope estimate gives, and the feedback control system must work over that range."
+msgstr ""
+"**解释**\\ ：该区间从 :math:`-1.58` 到 :math:`-1.00`\\ "
+"，不包含零，因此温度升高会使黏度降低。这一变化的大小则了解得没有那么精确：对于给定的温度改变，黏度的变化可能比斜率估计值给出的小或大约 22%，反馈控制系统必须在这个范围内都能正常工作。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E = 10.9` Pa.s is interpreted as the amount of spread in the "
+"residuals. If we also assume the residuals to be normally distributed (easily confirmed with a q-q"
+" plot) and independent, then :math:`S_E` is the one-sigma standard deviation for the residuals and"
+" we can say 95% of the residuals are expected within a range of :math:`\\pm 2 S_E`."
+msgstr ""
+"标准误 :math:`S_E = 10.9` Pa.s 可以解释为残差离散程度的大小。如果还假设残差服从正态分布（很容易用 q-q 图确认）并且相互独立，那么 :math:`S_E` "
+"就是残差的标准差（一个 sigma），我们可以说，预期 95% 的残差位于 :math:`\\pm 2 S_E` 的范围内。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These calculations, in Python. The first line confirms that the slope agrees with the analysis of "
+"variance table, because the regression sum of squares equals :math:`b_1^2 \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2`:"
+msgstr ""
+"用 Python 进行这些计算。第一行证实斜率与方差分析表一致，因为回归平方和等于 :math:`b_1^2 \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2`\\ ："

@@ -1,0 +1,899 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Normal distribution"
+msgstr "정규분포"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before introducing the normal distribution, we first look at two important concepts: the Central "
+"limit theorem, and the concept of independence. Both concepts are used in important derivations, "
+"based on the normal distribution."
+msgstr "정규분포를 소개하기 전에 먼저 중요한 두 가지 개념인 중심극한정리와 독립성의 개념을 살펴봅니다. 두 개념은 모두 정규분포를 바탕으로 한 중요한 유도에 사용됩니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Central limit theorem"
+msgstr "중심극한정리"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`Central limit theorem` plays an important role in the theory of probability and in the"
+" derivation of the normal distribution. We don't prove this theorem here, but we only use the "
+"result that:"
+msgstr ""
+":index:`중심극한정리 <Central limit theorem>`\\ 는 확률론과 정규분포의 유도에서 중요한 역할을 합니다. 여기서는 이 정리를 증명하지 않고 다음 결과만"
+" 사용합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Take :math:`n` independent values *from any one distribution* that has a finite variance, and "
+"calculate their average. If this is repeated many times, the averages follow a distribution that "
+"comes closer to the normal distribution as :math:`n` increases, whatever the shape of the original"
+" distribution."
+msgstr ""
+"분산이 유한한 **임의의 한 분포에서** 서로 독립인 값 :math:`n`\\ 개를 얻어 평균을 계산합니다. 이를 여러 번 반복하면, 원래 분포의 모양이 어떻든 "
+":math:`n`\\ 이 커질수록 평균들의 분포는 정규분포에 더 가까워집니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The condition of finite variance is true for almost all systems of practical interest."
+msgstr "분산이 유한하다는 조건은 실무에서 관심을 두는 거의 모든 시스템에서 성립합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: any distribution with finite variance."
+" The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 up to xn. "
+"The second arrow, labelled calculate the average of these n samples, leads to the symbol for the "
+"average, x-bar."
+msgstr ""
+"화살표 두 개로 연결된 세 단계의 도식. 상자에는 any distribution with finite variance(분산이 유한한 임의의 분포)라고 적혀 있습니다. take "
+"independent samples(독립인 표본을 취함)라는 첫 번째 화살표는 값 x1, x2, x3, x4부터 xn까지로 이어집니다. calculate the average "
+"of these n samples(이 n개 표본의 평균을 계산함)라는 두 번째 화살표는 평균을 나타내는 기호 x-bar로 이어집니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The critical requirement for the central limit theorem to be true is that the samples used to "
+"compute that average are independent of each other. Note: we **do not** require the original data "
+"to be normally distributed. This is a common misconception though."
+msgstr ""
+"중심극한정리가 성립하기 위한 결정적인 요구 조건은 평균을 계산하는 데 사용한 표본들이 서로 독립이어야 한다는 것입니다. 참고: 원래 데이터가 정규분포를 따를 필요는 "
+"**없습니다**. 그러나 이 점을 잘못 알고 있는 경우가 흔합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine a case where we are throwing dice. The distributions, shown below, are obtained when we "
+"throw a die :math:`M` times and we plot the distribution of the *average* of these :math:`M` "
+"throws."
+msgstr ""
+"주사위를 던지는 경우를 생각해 봅시다. 아래에 나타낸 분포들은 주사위를 :math:`M`\\ 번 던지고 이 :math:`M`\\ 번의 **평균**\\ 의 분포를 그린 것입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Six histograms of 500 values each, all on a horizontal axis from 1 to 6: one throw of a die, and "
+"the average of two, 4, 6, 8 and 10 throws. For one throw the six bars have similar heights. As the"
+" number of throws in the average increases, the histogram becomes narrower, with its peak near "
+"3.5, and takes the bell shape of the normal distribution."
+msgstr ""
+"각각 500개의 값으로 그린 여섯 개의 히스토그램이며, 가로축은 모두 1에서 6까지입니다. 주사위를 한 번 던진 값과, 두 번, 4번, 6번, 8번, 10번 던진 값의 "
+"평균입니다. 한 번 던진 경우에는 여섯 막대의 높이가 비슷합니다. 평균에 포함되는 던진 횟수가 늘어날수록 히스토그램은 3.5 근처에 봉우리가 있는 더 좁은 모양이 되며, "
+"정규분포의 종 모양에 가까워집니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"As one sees from the above figures, the distribution from these averages quickly takes the shape "
+"of the so-called *normal distribution*. As :math:`M` increases, the y-axis starts to form a peak."
+"  Try it yourself:"
+msgstr ""
+"위 그림에서 알 수 있듯이 이러한 평균들의 분포는 금세 이른바 **정규분포**\\ (*normal distribution*)의 모양이 됩니다. :math:`M`\\ 이 커질수록"
+" y-축 방향으로 봉우리가 생기기 시작합니다. 직접 해 보십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr ""
+"공정하지 않은 주사위에서도 같은 일이 일어납니다. :math:`n`\\ 번 던진 값의 평균이 따르는 분포는 한 번 던진 값의 분포와 평균이 같고, 그 표준편차는 한 번 던진 "
+"값의 표준편차를 :math:`\\sqrt{n}`\\ 으로 나눈 값입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"세 행으로 배열한 열두 개의 분포: 공정한 주사위, 주로 1이 나오는 주사위, 1과 4만 나오는 주사위. 열은 한 번 던진 값과, 2번, 5번, 20번 던진 값의 평균이며, "
+"평균의 분포 위에는 정규분포 곡선을 겹쳐 그렸습니다. 한 번 던진 값의 분포는 세 가지 서로 다른 모양입니다. 20번 던진 경우에는 세 분포가 모두 좁고, 정규분포의 모양이며,"
+" 곡선을 따릅니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr "세 개의 주사위와, 2번, 5번, 20번 던진 값의 평균의 분포. 곡선은 평균과 표준편차가 같은 정규분포입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the engineering significance of this averaging process (which is really just a weighted "
+"sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
+"particle size. We can conceptually imagine that the bulk property measured is the combination of "
+"the same property, measured on smaller and smaller components. When a bulk property is the sum or "
+"average of the same property over many small, independent parts, its distribution tends to the "
+"normal distribution, even if the distribution for one part is not normal. Density is such a "
+"property."
+msgstr ""
+"이렇게 평균하는 과정(실제로는 가중합일 뿐입니다)은 공학적으로 어떤 의미가 있습니까? 우리가 측정하는 많은 양은 점도, 밀도, 입자 크기와 같은 벌크 물성(*bulk "
+"property*)입니다. 개념적으로는, 측정한 벌크 물성이 점점 더 작은 구성 부분에서 측정한 같은 물성을 합친 것이라고 생각할 수 있습니다. 벌크 물성이 서로 독립인 작은 "
+"부분 여러 개에 대한 같은 물성의 합이나 평균이면, 한 부분의 분포가 정규분포가 아니더라도 벌크 물성의 분포는 정규분포에 가까워집니다. 밀도가 그런 물성입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Independence"
+msgstr "독립성"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The assumption of :index:`independence` is widely used in statistical work and is a condition for "
+"using the central limit theorem."
+msgstr ":index:`독립성 <independence>`\\ 의 가정은 통계 작업에서 널리 사용되며, 중심극한정리를 사용하기 위한 조건입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two observations are independent when knowing the value of one tells us nothing about the value of"
+" the other. Taking the samples *at random* from the population is the usual way to make this true."
+msgstr "한 관측값을 알아도 다른 관측값에 대해 아무것도 알 수 없으면 두 관측값은 서로 독립입니다. 보통 모집단에서 표본을 **무작위로** 취하여 이 조건을 만족시킵니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We frequently violate this assumption of independence in engineering applications. Think about "
+"these examples for a while. They are adapted from Henrik Dahl, \"`Teaching Independence "
+"<https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`_\", *Teaching Statistics*, **16** (2), "
+"34-37, 1994."
+msgstr ""
+"공학 응용에서는 이 독립성 가정을 위반하는 경우가 자주 있습니다. 다음 예들을 잠시 생각해 보십시오. 이 예들은 Henrik Dahl, \"`Teaching "
+"Independence <https://doi.org/10.1111/j.1467-9639.1994.tb00682.x>`__\", *Teaching Statistics*, "
+"**16** (2), 34-37, 1994의 예를 수정한 것입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A questionnaire is given to a group of people. What happens if they discuss the questionnaire in "
+"sub-groups prior to handing it in?"
+msgstr "한 무리의 사람들에게 설문지를 나누어 줍니다. 사람들이 설문지를 제출하기 전에 소그룹으로 나뉘어 설문 내용을 토론하면 어떻게 됩니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We are not going to receive :math:`n` independent answers, rather we will receive as many "
+"independent opinions as there are sub-groups."
+msgstr "독립인 응답 :math:`n`\\ 개를 얻는 것이 아니라, 소그룹의 수만큼만 독립인 의견을 얻게 됩니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The rainfall amount, recorded every day, over the last 30 days."
+msgstr "지난 30일 동안 매일 기록한 강우량."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These data are not independent: if it rains today, it can likely rain tomorrow as the weather "
+"usually stays around for some days. These data are not useful as a representative sample of "
+"typical rainfall, however they are useful for complaining about the weather. Think about the case "
+"if we had considered rainfall in hourly intervals, rather than daily intervals."
+msgstr ""
+"이 데이터는 독립이 아닙니다. 날씨는 보통 며칠 동안 이어지므로, 오늘 비가 오면 내일도 비가 올 가능성이 높습니다. 이 데이터는 일반적인 강우량을 대표하는 표본으로는 쓸모가 "
+"없지만, 날씨에 대해 불평하는 데에는 쓸모가 있습니다. 강우량을 하루 간격이 아니라 한 시간 간격으로 다루었다면 어떨지 생각해 보십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The snowfall, recorded on 3 January for every year since 1976: independent or not?"
+msgstr "1976년부터 매년 1월 3일에 기록한 강설량: 독립입니까, 아닙니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "These sampled data will be independent."
+msgstr "이 표본 데이터는 서로 독립입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The impurity values in the last 100 batches of product produced is shown below. Which of the 3 "
+"time sequences has independent values?"
+msgstr "최근에 생산한 제품 배치 100개의 불순물 값을 아래에 나타냈습니다. 3개의 시간 순서 데이터 가운데 값들이 서로 독립인 것은 어느 것입니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot "
+"of raw materials for successive batches, the batch reactor may not have been cleaned properly "
+"between each run, and so on. It is very likely that two successive batches (:math:`k` and "
+":math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are "
+"related. In the figure below, can you tell which sequence of values are independent?"
+msgstr ""
+"화학 공정에서는 배치에서 다음 배치로 영향이 이어지는 경우가 많습니다. 보통 연속된 배치에 같은 로트의 원료를 사용하고, 배치와 배치 사이에 배치 반응기를 제대로 세척하지 "
+"않았을 수도 있기 때문입니다. 연속된 두 배치(:math:`k`\\ 와 :math:`k+1`)는 어느 정도 관련이 있을 가능성이 매우 높고, 배치 :math:`k`\\ 와 "
+":math:`k+2`\\ 가 관련이 있을 가능성은 더 낮습니다. 아래 그림에서 어느 순서의 값들이 독립인지 알 수 있습니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three time-series plots of 100 batches, one below the other, labelled Sequence 1, Sequence 2 and "
+"Sequence 3, each with values between about 40 and 135 against the batch number. Sequence 1 moves "
+"in slow waves: each value lies close to the one before it. Sequence 2 jumps up and down with no "
+"visible pattern. Sequence 3 alternates: a high value is usually followed by a low value."
+msgstr ""
+"배치 100개를 나타낸 시계열 그림 세 개를 위아래로 배열한 것. 각각 Sequence 1, Sequence 2, Sequence 3으로 표시되어 있으며(Sequence는 "
+"순서라는 뜻입니다), 약 40과 135 사이의 값을 배치 번호에 대해 그렸습니다. 순서 1은 느린 파동처럼 움직이며, 각 값이 바로 앞의 값과 가깝습니다. 순서 2는 눈에 띄는"
+" 패턴 없이 위아래로 뜁니다. 순서 3은 높은 값 다음에 대개 낮은 값이 오면서 번갈아 나타납니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Sequence 2 (sequence 1 is positively correlated, while sequence 3 is negatively correlated)."
+msgstr "순서 2입니다(순서 1은 양의 상관이 있고, 순서 3은 음의 상관이 있습니다)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We need a highly reliable pressure release system. Manufacturer A sells a system that fails 1 in "
+"every 100 occasions, and manufacturer B sells a system that fails 3 times in every 1000 occasions."
+" Given this information, answer the following:"
+msgstr ""
+"매우 신뢰할 수 있는 압력 방출 시스템이 필요합니다. 제조업체 A는 100번에 1번 고장 나는 시스템을 판매하고, 제조업체 B는 1000번에 3번 고장 나는 시스템을 "
+"판매합니다. 이 정보를 바탕으로 다음 질문에 답하십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system A fails: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+msgstr "시스템 A가 고장 날 확률: :math:`p(\\text{A}_\\text{fails}) = 1/100`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The probability that system B fails: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+msgstr "시스템 B가 고장 날 확률: :math:`p(\\text{B}_\\text{fails}) = 3/1000`"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The probability that both system A and system B fail at the same time: :math:`p(\\text{both A and "
+"B fail}) = \\frac{1}{100} \\cdot \\frac{3}{1000} = 3 \\times 10^{-5}`, but only if system A and B "
+"are totally independent."
+msgstr ""
+"시스템 A와 시스템 B가 동시에 고장 날 확률: :math:`p(\\text{both A and B fail}) = \\frac{1}{100} \\cdot "
+"\\frac{3}{1000} = 3 \\times 10^{-5}`. 단, 시스템 A와 B가 서로 완전히 독립인 경우에만 그렇습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For the previous question, what does it mean for system A to be totally independent of system B?"
+msgstr "앞의 질문에서, 시스템 A가 시스템 B와 완전히 독립이라는 것은 무슨 뜻입니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It means that the failure of system A tells us nothing about whether system B will fail: the two "
+"share no common cause of failure, such as the same fouling service, power supply, maintenance "
+"procedure or manufacturing defect."
+msgstr ""
+"시스템 A가 고장 났다는 사실이 시스템 B의 고장 여부에 대해 아무것도 알려 주지 않는다는 뜻입니다. 즉 두 시스템에는 공통된 고장 원인이 없습니다. 공통된 원인의 예로는 "
+"파울링을 일으키는 동일한 사용 유체, 동일한 전원, 동일한 정비 절차, 동일한 제조 결함이 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"How would the probability of both A and B failing simultaneously change if A and B were not "
+"independent?"
+msgstr "A와 B가 독립이 아니면, A와 B가 동시에 고장 날 확률은 어떻게 달라집니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"If a common cause can fail both systems, the probability of both failing simultaneously is higher "
+"than :math:`3 \\times 10^{-5}`; it can be as high as 3/1000."
+msgstr ""
+"공통된 원인으로 두 시스템이 모두 고장 날 수 있으면, 동시에 고장 날 확률은 :math:`3 \\times 10^{-5}`\\ 보다 높아지며, 최대 3/1000까지 될 수 "
+"있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Formal definition for the normal distribution"
+msgstr "정규분포의 공식적인 정의"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The curve of the normal distribution with a mean of 0 and a standard deviation of 1: the "
+"probability density p(x) against x, from -4 to 4. The curve is symmetric about x = 0, where it "
+"peaks at 0.4. Three arrows from the centre mark a distance of one, two and three standard "
+"deviations, to x = 1, 2 and 3."
+msgstr ""
+"평균이 0이고 표준편차가 1인 정규분포의 곡선: -4에서 4까지의 x에 대한 확률밀도 p(x). 곡선은 x = 0을 중심으로 대칭이며, 그곳에서 최댓값 0.4가 됩니다. "
+"중심에서 나온 화살표 세 개는 표준편차의 한 배, 두 배, 세 배의 거리인 x = 1, 2, 3까지를 나타냅니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`x` is the variable of interest"
+msgstr ":math:`x`\\ 는 관심 있는 변수입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`p(x)` is the probability density at :math:`x`; the probability that :math:`x` lies in an "
+"interval is the area under :math:`p(x)` over that interval"
+msgstr ""
+":math:`p(x)`\\ 는 :math:`x`\\ 에서의 확률밀도입니다. :math:`x`\\ 가 어떤 구간에 있을 확률은 그 구간에서 :math:`p(x)` 아래의 "
+"면적입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ":math:`\\mu` is the population average for the distribution (first parameter)"
+msgstr ":math:`\\mu`\\ 는 분포의 모집단 평균입니다(첫 번째 모수)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the population standard deviation for the distribution, and is always a "
+"positive quantity (second parameter)"
+msgstr ":math:`\\sigma`\\ 는 분포의 모집단 표준편차이며, 항상 양수입니다(두 번째 모수)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some questions:"
+msgstr "몇 가지 질문:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What is the maximum value of :math:`p(x)` and where does it occur, using the formula above?"
+msgstr "위의 식을 사용하면 :math:`p(x)`\\ 의 최댓값은 얼마이며 어디에서 나타납니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma` gets larger ?"
+msgstr ":math:`\\sigma`\\ 가 커지면 :math:`p(x)`\\ 의 모양은 어떻게 됩니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "What happens to the shape of :math:`p(x)` as :math:`\\sigma \\rightarrow 0` ?"
+msgstr ":math:`\\sigma \\rightarrow 0`\\ 이면 :math:`p(x)`\\ 의 모양은 어떻게 됩니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Fill out this table:"
+msgstr "다음 표를 채우십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"To calculate the point on the curve :math:`p(x)` we use the ``norm.pdf(...)`` function from "
+"``scipy.stats``. It requires you specify the two parameters:"
+msgstr ""
+"곡선 :math:`p(x)` 위의 점을 계산하려면 ``scipy.stats``\\ 의 ``norm.pdf(...)`` 함수를 사용합니다. 이 함수에는 두 모수를 지정해야 "
+"합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Some useful points:"
+msgstr "몇 가지 유용한 사항:"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The total area from :math:`x=-\\infty` to :math:`x=+\\infty` is 1.0. The area up to a finite value"
+" of :math:`x` has no closed-form expression, so it is calculated numerically or read from tables."
+msgstr ""
+":math:`x=-\\infty`\\ 에서 :math:`x=+\\infty`\\ 까지의 전체 면적은 1.0입니다. 유한한 :math:`x` 값까지의 면적은 닫힌 형태의 식으로 "
+"나타낼 수 없으므로 수치적으로 계산하거나 표에서 읽습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+":math:`\\sigma` is the distance from the mean, :math:`\\mu`, to the :index:`point of inflection "
+"<single: inflection point>`"
+msgstr ":math:`\\sigma`\\ 는 평균 :math:`\\mu`\\ 에서 :index:`변곡점 <single: inflection point>`\\ 까지의 거리입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The normal distribution only requires two parameters to describe it: :math:`\\mu` and "
+":math:`\\sigma`"
+msgstr "정규분포를 나타내는 데에는 :math:`\\mu`\\ 와 :math:`\\sigma`\\ 라는 두 개의 모수만 있으면 됩니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The area from :math:`x = \\mu - \\sigma` to :math:`x = \\mu + \\sigma` is about 68% (68.3% to "
+"three figures) of the distribution. So we have a probability of about 16% of seeing an :math:`x` "
+"value greater than :math:`\\mu + \\sigma`, and also 16% of :math:`x < \\mu - \\sigma`"
+msgstr ""
+":math:`x = \\mu - \\sigma`\\ 에서 :math:`x = \\mu + \\sigma`\\ 까지의 면적은 분포의 약 68%(유효숫자 세 자리로는 "
+"68.3%)입니다. 따라서 :math:`\\mu + \\sigma`\\ 보다 큰 :math:`x` 값이 나올 확률은 약 16%이고, :math:`x < \\mu - "
+"\\sigma`\\ 일 확률도 16%입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :index:`tail <single: tail, in a histogram>` area outside :math:`\\mu \\pm 2\\sigma` is about "
+"5% (2.275% in each tail)"
+msgstr ""
+":math:`\\mu \\pm 2\\sigma`\\ 를 벗어나는 :index:`꼬리 <single: tail, in a histogram>`\\ 의 면적은 약 5%입니다(각 "
+"꼬리에 2.275%)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"It is more useful to calculate the area under :math:`p(x)` from :math:`x=-\\infty` to a particular"
+" point :math:`x`. This is called the cumulative distribution, and is discussed more fully in "
+":ref:`the next section <univariate_check_for_normality_qqplot>`."
+msgstr ""
+":math:`x=-\\infty`\\ 에서 특정한 점 :math:`x`\\ 까지 :math:`p(x)` 아래의 면적을 계산하는 것이 더 유용합니다. 이것을 누적분포라고 하며, "
+":ref:`다음 절 <univariate_check_for_normality_qqplot>`\\ 에서 더 자세히 설명합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"You might still find yourself having to refer to tables of cumulative area under the normal "
+"distribution, instead of using the ``norm.cdf()`` function (for example in a test or exam). If you"
+" look at the appendix of most statistical texts you will find these tables, and there is one "
+":ref:`at the end of this chapter <univariate_statistical_tables>`. Since these tables cannot be "
+"produced for all combinations of mean and standard deviation parameters, they use what is called "
+":index:`standard form`."
+msgstr ""
+"``norm.cdf()`` 함수 대신 정규분포 아래의 누적 면적 표를 찾아보아야 하는 경우가 아직 있을 수 있습니다(예를 들어 퀴즈나 시험에서). 대부분의 통계학 교과서의 "
+"부록에 이런 표가 있으며, :ref:`이 장의 끝 <univariate_statistical_tables>`\\ 에도 하나 있습니다. 평균과 표준편차라는 모수의 모든 조합에 "
+"대해 표를 만들 수는 없으므로, 이런 표는 :index:`표준형 <standard form>`\\ (*standard form*)을 사용합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The values of the mean and standard deviation are either the population parameters, if known, or "
+"using the best estimate of the mean and standard deviation from the sampled data. The transformed "
+"quantity is called the :index:`z-value` (or :math:`z`-deviate)."
+msgstr ""
+"평균과 표준편차의 값으로는 모집단의 모수를 알면 그 값을 사용하고, 모르면 표본 데이터에서 얻은 평균과 표준편차의 가장 좋은 추정치를 사용합니다. 변환한 값을 "
+":index:`z-값 <z-value>`\\ (또는 :math:`z`-편차)이라고 부릅니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"For example, if our values of :math:`x_i` come from a normal distribution with mean of 34.2 and "
+"variance of 55. Then we could write :math:`x \\sim \\mathcal{N}(34.2, 55)`, which is short-hand "
+"notation of saying the same thing. The equivalent :math:`z`-values for these :math:`x_i` values "
+"would be: :math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`."
+msgstr ""
+"예를 들어 :math:`x_i`\\ 의 값들이 평균이 34.2이고 분산이 55인 정규분포에서 나왔다고 합시다. 그러면 :math:`x \\sim "
+"\\mathcal{N}(34.2, 55)`\\ 로 쓸 수 있으며, 이는 같은 내용을 간단히 나타낸 표기입니다. 이 :math:`x_i` 값들에 해당하는 :math:`z`-값은 "
+":math:`z_i = \\dfrac{x_i - 34.2}{\\sqrt{55}}`\\ 입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This transformation to standard form **does not change the distribution** of the original "
+":math:`x`, it only changes the parameters of the distribution. You can easily prove to yourself "
+"that :math:`z` is normally distributed as :math:`z \\sim \\mathcal{N}(0.0, 1.0)`; the "
+":index:`standard normal distribution <single: normal distribution; standard>` has mean of zero and"
+" unit variance. So statistical tables only report the area under the distribution of a :math:`z` "
+"value with mean of zero, and unit variance."
+msgstr ""
+"이렇게 표준형으로 변환해도 원래의 :math:`x`\\ 의 **분포는 바뀌지 않으며**, 분포의 모수만 바뀝니다. :math:`z`\\ 가 :math:`z \\sim "
+"\\mathcal{N}(0.0, 1.0)`\\ 인 정규분포를 따른다는 것은 쉽게 증명해 볼 수 있습니다. :index:`표준정규분포 <single: normal "
+"distribution; standard>`\\ 는 평균이 영이고 분산이 일입니다. 따라서 통계표에는 평균이 영이고 분산이 일인 :math:`z` 값의 분포 아래 면적만 나와 "
+"있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is a common statistical technique, to :index:`standardize a variable`, which we will see "
+"several times. Standardization takes our variable from :math:`x \\sim \\mathcal{N}(\\text{some "
+"mean}, \\text{some variance})` and converts it to :math:`z \\sim \\mathcal{N}(0.0, 1.0)`. It is "
+"just as easy to go backwards, from a given :math:`z`-value and return back to our original "
+":math:`x`-value."
+msgstr ""
+":index:`변수의 표준화 <standardize a variable>`\\ 는 흔히 사용하는 통계 기법이며, 앞으로 여러 번 보게 될 것입니다. 표준화는 :math:`x "
+"\\sim \\mathcal{N}(\\text{some mean}, \\text{some variance})`\\ (괄호 안은 어떤 평균과 어떤 분산)인 변수를 :math:`z"
+" \\sim \\mathcal{N}(0.0, 1.0)`\\ 으로 변환합니다. 반대 방향으로 주어진 :math:`z`-값에서 원래의 :math:`x`-값으로 되돌아가는 것도 "
+"똑같이 쉽습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. "
+"Standardization also allows us to straightforwardly compare 2 variables that may have different "
+"means and spreads. For example if our company has two reactors at different locations, producing "
+"the same product. We can standardize a variable of interest, e.g. viscosity, from both reactors "
+"and then proceed to use the standardized variables to compare performance."
+msgstr ""
+":math:`x`\\ 의 원래 단위가 무엇이든 :math:`z`\\ 는 무차원입니다. 또한 표준화를 하면 평균과 퍼짐이 서로 다를 수 있는 2개의 변수를 쉽게 비교할 수 "
+"있습니다. 예를 들어 회사의 서로 다른 두 곳에 같은 제품을 생산하는 반응기가 하나씩 있다고 합시다. 점도와 같은 관심 있는 변수를 두 반응기 각각에서 표준화한 다음, 표준화한"
+" 변수를 사용하여 성능을 비교할 수 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Consult a statistical table found in most statistical textbooks for the normal distribution, such "
+"as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you "
+"can firstly understand how to read the table. Secondly, duplicate a few entries in the table using"
+" ``norm.cdf()``. Complete these small exercises by estimating what the rough answer should be. Use"
+" the tables first, then use ``norm.cdf()`` to get a more accurate estimate."
+msgstr ""
+"대부분의 통계학 교과서에 있는 정규분포표, 예를 들어 :ref:`이 장의 끝 <univariate_statistical_tables>`\\ 에 있는 표를 참조하십시오. 먼저 "
+"표를 읽는 방법을 이해했는지 확인하십시오. 그다음에는 ``norm.cdf()``\\ 로 표의 값 몇 개를 재현해 보십시오. 아래의 간단한 연습 문제는 대략적인 답이 얼마일지 "
+"먼저 추정해 보면서 푸십시오. 처음에는 표를 사용하고, 그다음에 ``norm.cdf()``\\ 로 더 정확한 추정치를 구하십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x`, the measurement of biological activity for a drug, is normally distributed with "
+"mean of 26.2 and standard deviation of 9.2. What is the probability of obtaining an activity "
+"reading less than or equal to 30.0?"
+msgstr ""
+"어떤 약물의 생물학적 활성 측정값인 :math:`x`\\ 가 평균이 26.2이고 표준편차가 9.2인 정규분포를 따른다고 가정합시다. 활성 측정값이 30.0 이하일 확률은 "
+"얼마입니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Assume :math:`x` is the yield for a batch process, with mean of 85 g/L and **variance** of 16 "
+":math:`\\text{g}^2.\\text{L}^{-2}`. What proportion of batch yield values lie between 75 and 95 "
+"g/L?"
+msgstr ""
+":math:`x`\\ 는 배치 공정의 수율이며, 평균은 85 g/L이고 **분산**\\ 은 16 :math:`\\text{g}^2.\\text{L}^{-2}`\\ 라고 "
+"가정합시다. 배치 수율 값 가운데 75와 95 g/L 사이에 있는 비율은 얼마입니까?"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Checking for normality: using a q-q plot"
+msgstr "정규성 확인: q-q 그림의 사용"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Often we are not sure if a sample of data can be assumed to be normally distributed. This section "
+"shows you how to test whether the data are normally distributed, or not."
+msgstr "데이터 표본이 정규분포를 따른다고 가정할 수 있는지 확신할 수 없는 경우가 많습니다. 이 절에서는 데이터가 정규분포를 따르는지 여부를 검토하는 방법을 보여 줍니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
+"distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
+msgstr ""
+"이 방법을 살펴보기 전에 역\\ :index:`누적분포 <cumulative distribution>`\\ 함수(inverse CDF)의 개념을 소개해야 합니다. "
+"**누적분포**\\ 는 밀도함수 :math:`p(z)` 아래에서 :math:`-\\infty`\\ 부터 :math:`z`\\ 까지의 면적이라는 것을 떠올려 보십시오. 예를 들어"
+" 앞에서 보았듯이 :math:`-\\infty`\\ 에서 :math:`z=-1`\\ 까지의 면적은 약 16%이며, ``norm.cdf()`` 함수로 이를 확인할 수 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Now the **inverse cumulative distribution** is used when we know the area, but want to get back to"
+" the value along the :math:`z`-axis. For example, below which value of :math:`z` does 95% of the "
+"area lie for a standardized normal distribution?  Answer: :math:`z=1.64`. We use ``norm.ppf(0.95, "
+"loc=0, scale=1)`` to calculate this value. The name ``ppf`` stands for percent point function, "
+"which is another name for the `quantile <https://en.wikipedia.org/wiki/Quantile>`_ function: we "
+"give it the area and it returns the :math:`z`-value, e.g. ``norm.ppf(0.5)`` gives 0.0."
+msgstr ""
+"**역누적분포**\\ 는 면적을 알고 있을 때 그에 해당하는 :math:`z`-축의 값을 구하려는 경우에 사용합니다. 예를 들어 표준정규분포에서 면적의 95%가 그 아래에 있게"
+" 되는 :math:`z` 값은 얼마입니까? 답은 :math:`z=1.64`\\ 입니다. 이 값을 계산하려면 ``norm.ppf(0.95, loc=0, scale=1)``\\ 을"
+" 사용합니다. ``ppf``\\ 라는 이름은 percent point function의 약자이며, 이는 `분위수 "
+"<https://en.wikipedia.org/wiki/Quantile>`__ 함수의 다른 이름입니다. 면적을 입력하면 :math:`z`-값을 돌려줍니다. 예를 들어 "
+"``norm.ppf(0.5)``\\ 는 0.0입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The cumulative area under the normal distribution against z, from -4 to 4: an S-shaped curve that "
+"rises from 0 to 1 and passes 0.5 at z = 0. One arrow starts at z = -0.5, goes up to the curve and "
+"across to an area of about 0.31, with the note: start with z, read off the area, norm.cdf. A "
+"second arrow starts at an area of about 0.84, goes across to the curve and down to z = 1, with the"
+" note: start with the area, read off z, norm.ppf."
+msgstr ""
+"-4에서 4까지의 z에 대한 정규분포 아래의 누적 면적: 0에서 1까지 올라가며 z = 0에서 0.5를 지나는 S자 모양의 곡선입니다. 한 화살표는 z = -0.5에서 시작하여"
+" 곡선까지 올라간 다음 가로로 약 0.31의 면적까지 가며, start with z, read off the area, norm.cdf(z에서 시작하여 면적을 읽음)라고 적혀 "
+"있습니다. 두 번째 화살표는 약 0.84의 면적에서 시작하여 가로로 곡선까지 간 다음 z = 1로 내려가며, start with the area, read off z, "
+"norm.ppf(면적에서 시작하여 z를 읽음)라고 적혀 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"On to checking for normality. We start by first constructing some quantities that we would expect "
+"for truly normally distributed data. Secondly, we construct the same quantities for the actual "
+"data. A plot of these 2 quantities against each other will reveal if the data are normal, or not."
+msgstr ""
+"이제 정규성을 확인해 봅시다. 첫째로, 정말로 정규분포를 따르는 데이터에서 예상되는 값들을 만듭니다. 둘째로, 실제 데이터에 대해 같은 값들을 만듭니다. 이 2가지 값을 서로에"
+" 대해 그리면 데이터가 정규분포를 따르는지 여부가 드러납니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Imagine we have :math:`N` observations which are normally distributed. Sort the data from smallest"
+" to largest. The first data point should be the :math:`(1/N \\times 100)` percentile, the next "
+"data point is the :math:`(2/N \\times 100)` percentile, the middle, sorted data point is the 50th "
+"percentile, :math:`(1/2 \\times 100)`, and the last, sorted data point is the :math:`(N/N \\times "
+"100)` percentile."
+msgstr ""
+"정규분포를 따르는 관측값 :math:`N`\\ 개가 있다고 합시다. 데이터를 작은 것부터 큰 것까지 정렬합니다. 첫 번째 데이터 점은 :math:`(1/N \\times "
+"100)` 백분위수이고, 다음 데이터 점은 :math:`(2/N \\times 100)` 백분위수이며, 정렬한 데이터의 가운데 점은 50번째 백분위수 :math:`(1/2 "
+"\\times 100)`, 마지막 점은 :math:`(N/N \\times 100)` 백분위수일 것입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The middle, sorted data point from this truly normal distribution must have a :math:`z`-value on "
+"the standardized scale of 0.0 (we can verify that by using ``norm.ppf(0.5)``). By definition, 50% "
+"of the data should lie below this mid point. The first data point will be at ``norm.ppf(1/N)``, "
+"the second at ``norm.ppf(2/N)``, the middle data point at ``norm.ppf(0.5)``, and so on. In "
+"general, the :math:`i^\\text{th}` sorted point should be at ``norm.ppf((i-0.5)/N)``, for values of"
+" :math:`i = 1, 2, \\ldots, N`. We subtract off 0.5 by convention to account for the fact that "
+"``norm.ppf(1.0) = inf``. So we construct this vector of theoretically expected quantities from the"
+" inverse cumulative distribution function."
+msgstr ""
+"정말로 정규분포인 이 데이터를 정렬했을 때 가운데 점의 :math:`z`-값은 표준화한 척도에서 0.0이어야 합니다(``norm.ppf(0.5)``\\ 로 확인할 수 "
+"있습니다). 정의에 따라 데이터의 50%가 이 가운데 점보다 아래에 있어야 합니다. 첫 번째 데이터 점은 ``norm.ppf(1/N)``\\ 에, 두 번째는 "
+"``norm.ppf(2/N)``\\ 에, 가운데 데이터 점은 ``norm.ppf(0.5)``\\ 에 있으며, 나머지도 마찬가지입니다. 일반적으로 정렬한 데이터의 "
+":math:`i^\\text{th}`\\ 번째 점은 :math:`i = 1, 2, \\ldots, N`\\ 에 대해 ``norm.ppf((i-0.5)/N)``\\ 에 있어야 "
+"합니다. ``norm.ppf(1.0) = inf``\\ 이므로, 이를 고려하여 관례적으로 0.5를 뺍니다. 이렇게 역누적분포함수를 사용하여 이론적으로 예상되는 값들의 벡터를 "
+"만듭니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We also construct the actual quantiles for the sampled data. First, standardize the sampled data "
+"by subtracting off its mean and dividing by its standard deviation. Here is an example of 10 batch"
+" yields (see actual values below). The mean yield is 80.1 and the standard deviation is 8.35. The "
+"standardized yields are found by subtracting off the mean and dividing by the standard deviation. "
+"Then the standardized values are sorted. Compare them to the theoretical quantities."
+msgstr ""
+"표본 데이터의 실제 분위수도 만듭니다. 먼저 표본 데이터에서 평균을 빼고 표준편차로 나누어 표준화합니다. 다음은 배치 수율 10개의 예입니다(실제 값은 아래에 있습니다). "
+"수율의 평균은 80.1이고 표준편차는 8.35입니다. 평균을 빼고 표준편차로 나누면 표준화한 수율이 됩니다. 그다음 표준화한 값을 정렬하여 이론적인 값과 비교합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The final step is to plot this data in a suitable way. If the sampled quantities match the "
+"theoretical quantities, then a scatter plot of these numbers should form a 45 degree line."
+msgstr "마지막 단계는 이 데이터를 알맞은 방식으로 그리는 것입니다. 표본의 값이 이론적인 값과 일치하면, 이 수들의 산점도는 45도 직선을 이룹니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"A scatter plot of the standardized, sorted yield values against the theoretical normal quantiles, "
+"both from -2 to 2, with a dashed 45 degree line. The ten points lie close to the line."
+msgstr ""
+"표준화하여 정렬한 수율 값을 이론적인 정규분포의 분위수에 대해 그린 산점도. 두 축은 모두 -2에서 2까지이며, 45도 직선을 파선으로 나타냈습니다. 점 열 개가 직선 가까이에"
+" 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The ``probplot`` function in ``scipy.stats`` calculates the points of a q-q plot directly from the"
+" raw data. It leaves the sample values in their original units, and it places the points at "
+"slightly different theoretical quantiles than ``norm.ppf((i-0.5)/N)`` gives. It also returns the "
+"slope and intercept of the least squares line through the points. On this scale that line is the "
+"reference, in place of the 45 degree line."
+msgstr ""
+"``scipy.stats``\\ 의 ``probplot`` 함수는 원자료에서 q-q 그림의 점들을 바로 계산합니다. 이 함수는 표본의 값을 원래 단위로 그대로 두며, "
+"``norm.ppf((i-0.5)/N)``\\ 이 주는 것과 약간 다른 이론적 분위수에 점들을 놓습니다. 또한 점들을 지나는 최소제곱 직선의 기울기와 절편도 돌려줍니다. 이 "
+"척도에서는 45도 직선 대신 이 직선이 기준이 됩니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Two q-q plots of the same ten yield values, in percent, from about 69 to 95, against the "
+"theoretical quantile, from about -1.6 to 1.6. In the left plot, titled Basic q-q plot, in the "
+"original units, the ten points lie close to a straight reference line. The right plot, titled With"
+" a 95% confidence envelope, adds a dashed curve on each side of the line, and all ten points lie "
+"between the two curves."
+msgstr ""
+"퍼센트 단위로 약 69에서 95까지인 같은 수율 값 열 개를, 약 -1.6에서 1.6까지의 이론적 분위수에 대해 그린 두 개의 q-q 그림. 제목이 Basic q-q "
+"plot(기본 q-q 그림)인 왼쪽 그림은 원래 단위로 나타낸 것이며, 점 열 개가 기준 직선 가까이에 있습니다. 제목이 With a 95% confidence "
+"envelope(신뢰대 포함)인 오른쪽 그림에는 직선의 양쪽에 파선 곡선이 하나씩 더 있으며, 점 열 개가 모두 두 곡선 사이에 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Keeping the :math:`y`-axis (sample quantiles) in the original units makes interpretation easier. "
+"We expect some departure from the reference line due to the fact that these are only a sample of "
+"data. However, large deviations indicates the data are not normally distributed. An error region, "
+"or confidence envelope, may be superimposed around the reference line, as in the right-hand panel."
+msgstr ""
+":math:`y`-축(표본의 분위수)을 원래 단위로 두면 해석하기가 더 쉽습니다. 이것은 데이터의 표본일 뿐이므로 기준 직선에서 어느 정도 벗어나는 것은 예상할 수 있습니다. "
+"그러나 크게 벗어나면 데이터가 정규분포를 따르지 않는다는 것을 나타냅니다. 오른쪽 그림처럼 기준 직선 주위에 오차 영역, 즉 신뢰대(*confidence envelope*)를 "
+"겹쳐 그릴 수 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. "
+"In fact, we can use the horizontal axis for any distribution, it need not be the theoretical "
+"normal distribution. We might be interested if our data follow an :math:`F`-distribution then we "
+"could use the quantiles for that theoretical distribution on the horizontal axis."
+msgstr ""
+"q-q 그림, 즉 분위수-분위수 그림(*quantile-quantile plot*)은 2개의 분포의 분위수를 서로에 대해 나타냅니다. 사실 가로축에는 어떤 분포든 사용할 수 "
+"있으며, 반드시 이론적인 정규분포일 필요는 없습니다. 데이터가 :math:`F`-분포를 따르는지 알고 싶으면 그 이론적 분포의 분위수를 가로축에 사용하면 됩니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of "
+":math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3,"
+" 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can "
+"calculate quantiles for any sample of data using the ``np.quantile`` function. The example below "
+"draws 2000 values from an :math:`F`-distribution and plots them against the theoretical quantiles "
+"of the normal distribution."
+msgstr ""
+"q-q 그림으로 어떤 **데이터 표본** 2개든 비교할 수 있으며, 두 표본의 :math:`N` 값이 서로 달라도 됩니다. 각 표본에 대해 여러 단계의 분위수(예: 1, 2, "
+"3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99)를 계산한 다음, 두 표본의 q-q 그림을 그립니다. 어떤 데이터 표본이든 ``np.quantile``"
+" 함수로 분위수를 계산할 수 있습니다. 아래 예에서는 :math:`F`-분포에서 값 2000개를 뽑아 정규분포의 이론적 분위수에 대해 그립니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histogram of 2000 F-distributed values, beside their q-q plot against the normal distribution"
+msgstr "F-분포를 따르는 값 2000개의 히스토그램과, 그 옆에 놓인 정규분포에 대한 q-q 그림"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Even though the histogram of the :math:`F`-distribution samples looks normal to the eye (left), "
+"the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-"
+"tail is too heavy."
+msgstr ""
+":math:`F`-분포 표본의 히스토그램(왼쪽)은 눈으로 보기에 정규분포 같지만, q-q 그림(오른쪽)은 이것이 정규분포가 아니라는 것, 특히 오른쪽 꼬리가 너무 두껍다는 것을"
+" 바로 확인해 줍니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr "점들이 직선에서 벗어나는 방식은 데이터가 정규분포와 어떻게 다른지를 보여 줍니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"표준화한 값 50개로 이루어진 네 표본의 히스토그램과, 그 아래에 놓인 q-q 그림. A, 균등분포: 점들이 S자 모양을 이루며, 왼쪽 끝에서는 직선보다 위에 있고 오른쪽 "
+"끝에서는 아래에 있습니다. B, 정규분포: 점들이 직선을 따르며, 모두 신뢰대 안에 있습니다. C, 긴 오른쪽 꼬리: 점들이 곡선을 이루며, 양쪽 끝에서는 직선보다 위에 있고 "
+"가운데에서는 아래에 있습니다. D, 긴 양쪽 꼬리: 점들이 왼쪽 끝에서는 직선보다 아래에 있고 오른쪽 끝에서는 위에 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr "값이 50개씩인 네 표본. 파선은 95% 신뢰대를 나타내며, 그 바깥에 있는 점은 주황색입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Introduction to confidence intervals from the normal distribution"
+msgstr "정규분포를 이용한 신뢰구간의 소개"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"We introduce the concept of confidence intervals here as a straightforward application of the "
+"normal distribution, Central limit theorem, and standardization."
+msgstr "여기서는 정규분포, 중심극한정리, 표준화를 간단히 응용하여 신뢰구간의 개념을 소개합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. We have many "
+"measurements of this profit, and we can easily calculate the **average** profit. But we know that "
+"if we take a different data set of profit values and calculate the average, we will get a similar,"
+" but different average. Since we will never know the true population average, the question we want"
+" to answer is:"
+msgstr ""
+"일일 이익과 같이 공정에서 관심 있는 양이 있다고 합시다. 이 이익의 측정값이 많이 있으므로 **평균** 이익을 쉽게 계산할 수 있습니다. 그러나 다른 이익 데이터 집합을 얻어"
+" 평균을 계산하면, 비슷하지만 다른 평균을 얻게 됩니다. 모집단의 참 평균은 결코 알 수 없으므로, 우리가 답하려는 질문은 다음과 같습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"What is the range within which the true (population) average value lies?  E.g. give a range for "
+"the true, but unknown, daily profit."
+msgstr "참 평균(모집단 평균)의 값은 어느 범위 안에 있습니까? 예를 들어 알려지지 않은 참 일일 이익의 범위를 제시하십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This range is called a :index:`confidence interval`, and we study them :ref:`in more depth later "
+"on <univariate_confidence_intervals>`. We will use an example to show how to calculate this range."
+msgstr ""
+"이 범위를 :index:`신뢰구간 <confidence interval>`\\ (*confidence interval*)이라고 하며, :ref:`뒤에서 더 자세히 "
+"<univariate_confidence_intervals>` 공부합니다. 이 범위를 계산하는 방법을 예를 들어 보이겠습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Let's take :math:`n` values of this daily profit value, let's say :math:`n=5`."
+msgstr "이 일일 이익의 값 :math:`n`\\ 개, 예를 들어 :math:`n=5`\\ 개를 얻습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"An estimate of the population mean is given by :math:`\\overline{x} = \\displaystyle  "
+"\\dfrac{1}{n}  \\sum_{i=1}^{n}{x_i}\\qquad\\qquad` (we :ref:`saw this before "
+"<univariate_calculate_mean>`)"
+msgstr ""
+"모집단 평균의 추정치는 :math:`\\overline{x} = \\displaystyle  \\dfrac{1}{n}  "
+"\\sum_{i=1}^{n}{x_i}\\qquad\\qquad`\\ 입니다(:ref:`앞에서 보았습니다 <univariate_calculate_mean>`)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The estimated population variance is :math:`s^2 =\\displaystyle  "
+"\\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\\qquad` (we also :ref:`saw this before "
+"<univariate_calculate_variance>`)"
+msgstr ""
+"추정한 모집단 분산은 :math:`s^2 =\\displaystyle  \\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - "
+"\\overline{x})^2}\\qquad`\\ 입니다(이것도 :ref:`앞에서 보았습니다 <univariate_calculate_variance>`)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This is new: the estimated mean, :math:`\\overline{x}`, is a value that is also normally "
+"distributed with mean of :math:`\\mu` and variance of :math:`\\sigma^2/n`. This requires the "
+":math:`x_i` values to be independent of each other. The result is exact when the :math:`x_i` come "
+"from a normal distribution, and an approximation that improves as :math:`n` increases when they do"
+" not."
+msgstr ""
+"다음은 새로운 내용입니다. 추정한 평균 :math:`\\overline{x}`\\ 도 평균이 :math:`\\mu`\\ 이고 분산이 :math:`\\sigma^2/n`\\ 인 "
+"정규분포를 따르는 값입니다. 이를 위해서는 :math:`x_i` 값들이 서로 독립이어야 합니다. 이 결과는 :math:`x_i`\\ 가 정규분포에서 나온 것이면 정확하고, "
+"그렇지 않으면 :math:`n`\\ 이 커질수록 좋아지는 근사입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Mathematically we write: :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`."
+msgstr "수학적으로는 :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`\\ 으로 씁니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"This important result helps answer our question above. It says that repeated estimates of the mean"
+" will be an accurate, unbiased estimate of the population mean, and interestingly, the variance of"
+" that estimate is decreased by using a greater number of samples, :math:`n`, to estimate that "
+"mean. This makes intuitive sense: the more **independent** samples of data we have, the *better* "
+"our estimate (\"better\" in this case implies lower error, i.e. lower variance)."
+msgstr ""
+"이 중요한 결과는 위의 질문에 답하는 데 도움이 됩니다. 이 결과에 따르면, 평균을 반복하여 추정한 값은 모집단 평균의 정확한 불편추정치이며, 평균을 추정하는 데 사용하는 "
+"표본의 개수 :math:`n`\\ 을 늘리면 그 추정치의 분산이 줄어듭니다. 이는 직관과 맞습니다. **독립**\\ 인 데이터 표본이 많을수록 추정치는 **더 좋아집니다**\\"
+" (여기서 \"더 좋다\"는 것은 오차가 작다는 것, 즉 분산이 작다는 뜻입니다)."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "We can illustrate this result as shown below:"
+msgstr "이 결과를 그림으로 나타내면 다음과 같습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The distribution of the raw data, and the narrower distribution of the sample mean"
+msgstr "원자료의 분포와, 그보다 좁은 표본 평균의 분포"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The true population (but unknown to us) profit value is $700."
+msgstr "모집단의 참 이익 값(우리는 모르는 값)은 700달러입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The 5 samples come from the distribution given by the thinner line: :math:`\\displaystyle x \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2\\right)`"
+msgstr ""
+"표본 5개는 가는 선으로 나타낸 분포 :math:`\\displaystyle x \\sim \\mathcal{N}\\left(\\mu, \\sigma^2\\right)`\\ "
+"에서 나온 것입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`\\overline{x}` average comes from the distribution given by the thicker line: "
+":math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`."
+msgstr ""
+"평균 :math:`\\overline{x}`\\ 는 굵은 선으로 나타낸 분포 :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`\\ 에서 나온 것입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "Creating :math:`z` values for each :math:`x_i` raw sample point:"
+msgstr "원래의 표본 점 :math:`x_i` 각각에 대한 :math:`z` 값은 다음과 같습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid "The :math:`z`-value for :math:`\\overline{x}` would be:"
+msgstr ":math:`\\overline{x}`\\ 에 대한 :math:`z`-값은 다음과 같습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"which subtracts off the unknown population mean from our estimate of the mean, and divides through"
+" by the standard deviation for :math:`\\overline{x}`. We can illustrate this as:"
+msgstr ""
+"이 식은 평균의 추정치에서 알려지지 않은 모집단 평균을 빼고 :math:`\\overline{x}`\\ 의 표준편차로 나눈 것입니다. 이를 그림으로 나타내면 다음과 같습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Both distributions on the z scale; dashed lines contain 95% of the sample mean's distribution"
+msgstr "z 척도로 나타낸 두 분포. 파선은 표본 평균의 분포의 95%를 포함합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Using the known normal distribution for :math:`\\displaystyle \\overline{x} \\sim "
+"\\mathcal{N}\\left(\\mu, \\sigma^2/n\\right)`, we can find the vertical, dashed red lines shown in"
+" the previous figure, that contain 95% of the area under the distribution for "
+":math:`\\overline{x}`."
+msgstr ""
+"알고 있는 정규분포 :math:`\\displaystyle \\overline{x} \\sim \\mathcal{N}\\left(\\mu, "
+"\\sigma^2/n\\right)`\\ 을 사용하면, 앞 그림에서 :math:`\\overline{x}`\\ 의 분포 아래 면적의 95%를 포함하는 빨간색 세로 파선의 위치를"
+" 구할 수 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"These vertical lines are symmetrical about 0, and we will call them :math:`-c_n` and :math:`+c_n`,"
+" where the subscript :math:`n` refers to the fact that they are from the normal distribution (it "
+"doesn't refer to the :math:`n` samples). From the preceding section on q-q plots we know how to "
+"calculate the :math:`c_n` value: using ``norm.ppf(1 - 0.05/2)``, so that there is 2.5% area in "
+"each tail."
+msgstr ""
+"이 세로선들은 0에 대해 대칭이며, :math:`-c_n`\\ 과 :math:`+c_n`\\ 이라고 부르겠습니다. 여기서 아래 첨자 :math:`n`\\ 은 "
+"정규분포(*normal distribution*)에서 나온 값임을 나타냅니다(표본 :math:`n`\\ 개를 뜻하는 것이 아닙니다). q-q 그림에 대한 앞 절에서 "
+":math:`c_n` 값을 계산하는 방법을 알았습니다. 각 꼬리의 면적이 2.5%가 되도록 ``norm.ppf(1 - 0.05/2)``\\ 를 사용합니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Finally, we construct an interval for the true population mean, :math:`\\mu`, using the standard "
+"form:"
+msgstr "마지막으로 표준형을 사용하여 모집단의 참 평균 :math:`\\mu`\\ 에 대한 구간을 만듭니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Notice that the lower and upper bound are a function of the known sample mean, "
+":math:`\\overline{x}`, the values for :math:`c_n` which we chose, the known sample size, "
+":math:`n`, and the unknown population standard deviation, :math:`\\sigma`."
+msgstr ""
+"하한과 상한은 알고 있는 표본 평균 :math:`\\overline{x}`, 우리가 선택한 :math:`c_n` 값, 알고 있는 표본 크기 :math:`n`, 그리고 알려지지 "
+"않은 모집단 표준편차 :math:`\\sigma`\\ 의 함수라는 점에 주목하십시오."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"So to estimate our bounds we must know the value of this population standard deviation. This is "
+"uncommon: it happens when a long history of data fixes the standard deviation, as in the "
+":ref:`external estimate of spread <univariate-external-internal-spread>` used later in the "
+"chapter. There is also a hypothetical example in :ref:`the next section "
+"<univariate_confidence_interval_t_distribution>` to illustrate the calculations."
+msgstr ""
+"따라서 한계를 추정하려면 이 모집단 표준편차의 값을 알아야 합니다. 이런 경우는 드뭅니다. 이 장의 뒷부분에서 사용하는 :ref:`퍼짐의 외부 추정치 <univariate-"
+"external-internal-spread>`\\ 처럼, 오랜 기간의 데이터로 표준편차가 정해지는 경우에 그렇습니다. 계산을 설명하는 가상의 예도 :ref:`다음 절 "
+"<univariate_confidence_interval_t_distribution>`\\ 에 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The :math:`t`-distribution is required to remove this impractical requirement of knowing the "
+"population standard deviation."
+msgstr "모집단 표준편차를 알아야 한다는 비현실적인 요구 조건을 없애려면 :math:`t`-분포가 필요합니다."

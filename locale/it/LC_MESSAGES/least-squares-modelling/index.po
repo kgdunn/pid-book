@@ -1,0 +1,16 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/index.rst
+msgid "The covariance and correlation"
+msgstr "La covarianza e la correlazione"
+
+#: least-squares-modelling/index.rst
+msgid "Least Squares Modelling Review"
+msgstr "Richiami sulla modellazione ai minimi quadrati"

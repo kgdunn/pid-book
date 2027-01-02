@@ -1,0 +1,321 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence intervals"
+msgstr "信頼区間"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"So far we have calculated point estimates of parameters, such as the sample mean. In the "
+":ref:`section on the t-distribution <univariate_confidence_interval_t_distribution>` we already "
+"calculated a confidence interval. In this section we formalize the idea, starting with an example."
+msgstr ""
+"ここまでは、標本平均のような、パラメーターの点推定値を計算してきました。\\ :ref:`t 分布の節 "
+"<univariate_confidence_interval_t_distribution>`\\ "
+"では、信頼区間をすでに一つ計算しました。この節では、例から始めて、この考え方を正式に説明します。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"*Example*: a new customer is evaluating your product, they would like a confidence interval for "
+"the impurity level in your sulphuric acid. You can tell them: \"*the range from 497 ppm to 605 ppm"
+" contains the true mean impurity level with 95% confidence*\". This is a compact representation of"
+" the mean impurity level. You could have told your potential customer that"
+msgstr ""
+"**例**\\ ：新しい顧客があなたの製品を評価していて、硫酸に含まれる不純物の量の信頼区間を知りたがっています。あなたは、「\\ **497 ppm から 605 ppm までの範囲は、95% "
+"の信頼度で、真の平均不純物量を含みます**\\ 」と伝えることができます。これは、平均不純物量の簡潔な表し方です。この見込み客には、次のように伝えることもできたでしょう。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample mean from the last 16 lots is 551 ppm"
+msgstr "直近の 16 ロットの標本平均は 551 ppm である"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample standard deviation from the last 16 lots is 102 ppm"
+msgstr "直近の 16 ロットの標本標準偏差は 102 ppm である"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the values from the last 16 lots are normally distributed"
+msgstr "直近の 16 ロットの値は正規分布に従っている"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"But a confidence interval combines these in one statement about the mean impurity level and the "
+"uncertainty in it. The spread from one lot to the next is described by the standard deviation, not"
+" by the interval."
+msgstr "しかし、信頼区間は、平均不純物量とその不確かさについて、これらを一つの記述にまとめます。ロットごとの広がりを表すのは標準偏差で、区間ではありません。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Let's return to the previous viscosity example, where we had the 9 viscosity measurements ``23, "
+"19, 17, 18, 24, 26, 21, 14, 18``. The sample average was :math:`\\overline{x} = 20.0` and the "
+"standard deviation was :math:`s = 3.81`. The :math:`z`-value is: :math:`z = \\dfrac{\\overline{x} "
+"- \\mu}{s/\\sqrt{n}}`. And we showed this was distributed according to the :math:`t`-distribution "
+"with 8 degrees of freedom."
+msgstr ""
+"前の粘度の例に戻りましょう。この例では、9 個の粘度の測定値 ``23, 19, 17, 18, 24, 26, 21, 14, 18`` がありました。標本平均は "
+":math:`\\overline{x} = 20.0`\\ 、標準偏差は :math:`s = 3.81` でした。\\ :math:`z` 値は :math:`z = "
+"\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` です。そして、これが自由度 8 の :math:`t` 分布に従うことを示しました。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Calculating a confidence interval requires we find a range within which that :math:`z`-value "
+"occurs. Most often we are interested in symmetrical confidence intervals, so the procedure uses "
+":index:`critical values <single: critical value>` from the relevant distribution:"
+msgstr ""
+"信頼区間を計算するには、この :math:`z` 値が収まる範囲を見つける必要があります。多くの場合、関心があるのは対称な信頼区間なので、対応する分布の\\ :index:`臨界値 "
+"<single: critical value>`\\ を使って、次のように求めます。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The critical values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` when we used the 95%"
+" confidence interval (2.5% in each tail). We calculated that LB = 20.0 - 2.93 = 17.1 and that UB ="
+" 20.0 + 2.93 = 22.9."
+msgstr ""
+"95% の信頼区間（両側の裾にそれぞれ 2.5%）を使ったときの :math:`c_t` の臨界値は ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` "
+"です。計算の結果は、LB = 20.0 - 2.93 = 17.1、UB = 20.0 + 2.93 = 22.9 でした。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Interpreting the confidence interval"
+msgstr "信頼区間の解釈"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` should not be interpreted to mean that "
+"the viscosity is 20 units and lies inside the LB (lower-bound) to UB (upper-bound) range of 17.1 "
+"to 22.9 with a 95% probability. In fact, the sample mean lies exactly at the mid-point of the "
+"range with 100% certainty - that is how the range was calculated."
+msgstr ""
+":eq:`CI-mean-variance-unknown-repeated` の式を、粘度は 20 単位であり、95% の確率で LB（下限、\\ *lower bound*\\ ）から "
+"UB（上限、\\ *upper bound*\\ ）までの範囲、すなわち 17.1 から 22.9 の中にある、という意味に解釈してはいけません。実際には、標本平均は 100% "
+"確実に、範囲のちょうど中央にあります。範囲をそのように計算したからです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` **is a statement about** :math:`\\mu`: "
+"the confidence interval is a range of plausible values for :math:`\\mu`, not for "
+":math:`\\overline{x}`. Confidence intervals are for parameters, not for statistics."
+msgstr ""
+":eq:`CI-mean-variance-unknown-repeated` の式は、\\ :math:`\\mu` **についての記述です**\\ 。信頼区間は、\\ "
+":math:`\\overline{x}` ではなく :math:`\\mu` の、もっともらしい値の範囲です。信頼区間は、統計量ではなく、パラメーターについてのものです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Notice that the upper and lower bounds are a function of the data sample used to calculate "
+":math:`\\overline{x}` and the number of points, :math:`n`. If we take a different sample of data, "
+"we will get different upper and lower bounds."
+msgstr ""
+"上限と下限は、\\ :math:`\\overline{x}` の計算に使ったデータの標本と、点の数 :math:`n` "
+"の関数であることに注目してください。別のデータの標本を取れば、異なる上限と下限が得られます。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What does the level of confidence mean?"
+msgstr "信頼水準とは、どういう意味でしょうか。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The level of confidence describes how often the method succeeds, not the probability that "
+":math:`\\mu` is in one calculated range. If we repeatedly collected sets of :math:`n` samples and "
+"calculated a 95% confidence interval from each set, about 95% of those intervals *would contain* "
+"the true mean, :math:`\\mu`, and about 5% *would not*: on average, 1 interval in 20 misses. Any "
+"one calculated interval, such as 17.1 to 22.9, either contains :math:`\\mu` or does not."
+msgstr ""
+"信頼水準は、この方法がどれほどの頻度で成功するかを表すもので、計算した一つの範囲の中に :math:`\\mu` がある確率ではありません。\\ :math:`n` "
+"個のサンプルの組を繰り返し集め、それぞれの組から 95% の信頼区間を計算すると、その区間の約 95% は真の平均 :math:`\\mu` を\\ **含み**\\ 、約 5% は\\ "
+"**含みません**\\ 。平均すると、20 個の区間のうち 1 個が外れます。計算した一つの区間、たとえば 17.1 から 22.9 までの区間は、\\ :math:`\\mu` "
+"を含むか含まないかのどちらかです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
+" with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
+"at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
+"them miss the true mean: 190, 49 and 7 of 1000."
+msgstr ""
+"平均の信頼区間を 40 個ずつ示した三つのパネル。区間は上から下へ並ぶ水平の線で、真の平均 21 の位置は垂直の破線で描かれています。どのパネルの区間も同じ 40 "
+"個の標本から求めたもので、信頼水準は 80%、95%、99% です。信頼水準が高いほど、区間は広くなり、真の平均を含まない区間は少なくなります。その数は、1000 個のうち 190 個、49 "
+"個、7 個です。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The same 40 samples of nine values at three levels of confidence. The samples are simulated, so "
+"the true mean is known: it is 21. The top interval is that of the nine viscosity measurements."
+msgstr ""
+"9 個の値からなる同じ 40 個の標本を、三つの信頼水準で示しています。標本はシミュレーションで作ったものなので、真の平均は分かっていて、21 です。一番上の区間は、9 "
+"個の粘度の測定値から求めたものです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
+" 90%, 95%, 99%."
+msgstr "信頼水準が変わると、どうなるでしょうか。90%、95%、99% について、粘度の信頼区間を計算してください。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence"
+msgstr "信頼水準"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As the confidence level is *increased*, our interval widens, indicating that we have a more "
+"reliable region, but it is less precise. With a wider interval we have greater confidence that the"
+" true parameter will be inside that region."
+msgstr ""
+"信頼水準を\\ **高くする**\\ "
+"と、区間は広くなります。これは、得られる領域の信頼性は高くなるものの、精度は低くなることを示しています。区間が広いほど、真のパラメーターがその領域の中にあるという信頼度は高くなります。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Try it out:"
+msgstr "試してみましょう。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if the level of confidence is 100%?"
+msgstr "信頼水準が 100% だと、どうなるでしょうか。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The confidence interval is then infinite. We are 100% certain this infinite range contains the "
+"population mean, however this is not a useful interval. Test it out in the code above; also try "
+"creating an interval with 99.9% confidence, and then 99.99% confidence."
+msgstr ""
+"そのとき、信頼区間は無限になります。この無限の範囲が母平均を含むことは 100% 確実ですが、これは役に立つ区間ではありません。上のコードで試してみてください。さらに、信頼度 99.9% "
+"の区間と、次に信頼度 99.99% の区間も計算してみてください。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if we increase the value of :math:`n`?"
+msgstr ":math:`n` の値を大きくすると、どうなるでしょうか。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As intuitively expected, as the value of :math:`n` increases, the confidence interval decreases in"
+" width."
+msgstr "直感的に予想されるとおり、\\ :math:`n` の値が大きくなるにつれて、信頼区間の幅は狭くなります。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Returning to the case above, where at the 95% level we found the confidence interval was "
+":math:`[17.1; 22.9]` for the cube's viscosity. Suppose we could analyze the entire cube and found "
+"the true viscosity to be 23.2, which lies just outside our interval. Is that surprising?"
+msgstr ""
+"上の例に戻ります。95% の水準で、立方体の粘度の信頼区間は :math:`[17.1; 22.9]` でした。ここで、立方体全体を分析することができ、真の粘度が 23.2 "
+"だと分かったとします。これは、この区間のわずかに外側にあります。これは意外なことでしょうか。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Not particularly. An interval constructed this way fails to bracket the true mean about 5% of the "
+"time, so a true value landing outside a single 95% interval is the kind of infrequent outcome we "
+"expect roughly 1 time in 20. This is also a reminder that the interval is a statement about the "
+"range of plausible values for :math:`\\mu`, not a probability attached to any single value."
+msgstr ""
+"特に意外ではありません。このように求めた区間は、約 5% の場合に、真の平均を含みません。したがって、真の値が一つの 95% の区間の外にあるという結果は、まれではありますが、およそ 20 回に "
+"1 回は起こると予想されるものです。このことは、区間が :math:`\\mu` のもっともらしい値の範囲についての記述であり、個々の値に付けた確率ではないことを、改めて示しています。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence interval for the mean from a normal distribution"
+msgstr "正規分布の平均の信頼区間"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The aim here is to formalize the calculation of the confidence interval for the population mean, "
+":math:`\\mu`, given a sample of :math:`n`"
+msgstr "ここでの目的は、母平均 :math:`\\mu` の信頼区間の計算を正式に示すことです。標本は :math:`n` 個の点からなり、これらの点は、"
+
+#: univariate-review/confidence-intervals.rst
+msgid "independent points, taken from"
+msgstr "互いに独立で、"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the normal distribution."
+msgstr "正規分布から得られたものとします。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Be sure to check those two assumptions before going ahead."
+msgstr "先に進む前に、この二つの仮定を必ず確認してください。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"There are 2 cases: one where you know the population standard deviation (unlikely), and one where "
+"you do not (the usual case). It is safer to use the confidence interval for the case when you do "
+"not know the standard deviation, as it is a more conservative (i.e. wider) interval."
+msgstr ""
+"2 "
+"つの場合があります。母標準偏差が分かっている場合（あまりない）と、分かっていない場合（普通の場合）です。標準偏差が分かっていない場合の信頼区間を使うほうが安全です。より保守的な（つまり、より広い）区間だからです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "The detailed derivation for the two cases was covered in earlier sections."
+msgstr "二つの場合の詳しい導出は、前の節で扱いました。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case A. Variance is known"
+msgstr "場合 A：分散が既知"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"When the variance is known, the confidence interval is given by :eq:`CI-mean-variance-known-again`"
+" below, derived from this :math:`z`-deviate:  :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}` back in the :ref:`section on the normal distribution <univariate_eqn_CI-"
+"mean-variance-known>`."
+msgstr ""
+"分散が既知のとき、信頼区間は下の :eq:`CI-mean-variance-known-again` で与えられます。これは、\\ :ref:`正規分布の節 "
+"<univariate_eqn_CI-mean-variance-known>`\\ で、次の :math:`z` 偏差から導いたものです。\\ :math:`z = "
+"\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}`"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_n` are ``norm.ppf(1 - 0.05/2) = 1.96`` when we happen to use the 95% "
+"confidence interval (2.5% in each tail)."
+msgstr "95% の信頼区間（両側の裾にそれぞれ 2.5%）を使うとき、\\ :math:`c_n` の値は ``norm.ppf(1 - 0.05/2) = 1.96`` です。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case B. Variance is unknown"
+msgstr "場合 B：分散が未知"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"In the more realistic case when the variance is unknown we use the equation :ref:`derived in the "
+"section on the t-distribution <univariate_eqn_CI-mean-variance-unknown>`, and repeated here below."
+" This is derived from the :math:`z`-deviate: :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`:"
+msgstr ""
+"より現実的な、分散が未知の場合には、\\ :ref:`t 分布の節で導いた式 <univariate_eqn_CI-mean-variance-unknown>`\\ "
+"を使います。下にもう一度示します。これは、\\ :math:`z` 偏差 :math:`z = \\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` "
+"から導いたものです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=...)`` when we use the 95% confidence "
+"interval (2.5% in each tail). This :math:`z`-deviate is distributed according to the "
+":math:`t`-distribution, since we have additional uncertainty when using the standard deviation "
+"estimate, :math:`s`, instead of the population standard deviation, :math:`\\sigma`."
+msgstr ""
+"95% の信頼区間（両側の裾にそれぞれ 2.5%）を使うとき、\\ :math:`c_t` の値は ``t.ppf(1 - 0.05/2, df=...)`` です。この :math:`z` "
+"偏差は :math:`t` 分布に従います。母標準偏差 :math:`\\sigma` の代わりに標準偏差の推定値 :math:`s` を使うと、不確かさが加わるからです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Comparison"
+msgstr "比較"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"If we have the fortunate case where our estimated variance, :math:`s^2`, is equal to the "
+"population variance, :math:`\\sigma^2`, then we can compare the 2 intervals in equations :eq:`CI-"
+"mean-variance-known-again` and :eq:`CI-mean-variance-unknown-again`. The only difference would be "
+"the value of the :math:`c_n` from the normal distribution and :math:`c_t` from the "
+":math:`t`-distribution. For typical values used as confidence levels, 90% to 99.9%, values of "
+":math:`c_t > c_n` for any degrees of freedom."
+msgstr ""
+"推定した分散 :math:`s^2` が母分散 :math:`\\sigma^2` に等しいという、都合のよい場合には、\\ :eq:`CI-mean-variance-known-again` "
+"と :eq:`CI-mean-variance-unknown-again` の 2 つの区間を比較できます。違いは、正規分布から得る :math:`c_n` の値と、\\ :math:`t` "
+"分布から得る :math:`c_t` の値だけです。信頼水準としてよく使われる 90% から 99.9% までの値では、自由度がいくつであっても :math:`c_t > c_n` です。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"This implies the confidence limits are wider for the case when the standard deviation is unknown, "
+"leading to more conservative results, reflecting our uncertainty of the standard deviation "
+"parameter, :math:`\\sigma`."
+msgstr ""
+"これは、標準偏差が未知の場合のほうが信頼限界が広く、より保守的な結果になることを意味します。標準偏差のパラメーター :math:`\\sigma` についての不確かさを反映しているのです。"
