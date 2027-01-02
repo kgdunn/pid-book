@@ -1370,12 +1370,12 @@ msgstr "モデルを使って、最急上昇経路（\\ :math:`y` を最小化�
 msgid ""
 "The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a "
 "certain amount, :math:`\\Delta x_A`. Then move the other factors: :math:`\\Delta x_i = "
-"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`\\Delta x_C` is moved by "
-":math:`\\frac{b_C}{b_A} \\Delta x_A`."
+"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`x_C` is moved by :math:`\\frac{b_C}{b_A} "
+"\\Delta x_A`."
 msgstr ""
-"最急上昇経路を登ります。どれか一つの因子、たとえば :math:`x_A` を、ある量 :math:`\\Delta x_A` だけ動かします。次に、ほかの因子を :math:`\\Delta "
-"x_i = \\frac{b_i}{b_A} \\Delta x_A` だけ動かします。たとえば、\\ :math:`\\Delta x_C` は :math:`\\frac{b_C}{b_A} "
-"\\Delta x_A` とします。"
+"最急上昇経路を登ります。因子のどれか一つ、たとえば :math:`x_A` を、ある量 :math:`\\Delta x_A` だけ動かします。次に、ほかの因子を :math:`\\Delta "
+"x_i = \\frac{b_i}{b_A} \\Delta x_A` だけ動かします。たとえば :math:`x_C` は :math:`\\frac{b_C}{b_A} \\Delta "
+"x_A` だけ動かします。"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""

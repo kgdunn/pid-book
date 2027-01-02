@@ -108,8 +108,8 @@ msgstr ""
 #: univariate-review/paired-tests.rst
 msgid ""
 "Assume these values, :math:`w_i`, are independent, because they are taken on independent objects "
-"(people, base packages, sheets of paper, *etc*)"
-msgstr "これらの値 :math:`w_i` は、独立な対象（人、基本の混合物、シートなど）から得たものなので、独立であると仮定します。"
+"(people, base mixtures, sheets of paper, *etc*)"
+msgstr "これらの値 :math:`w_i` は、互いに独立な対象（人、基本の混合物、紙のシートなど）から得られたものなので、独立であると仮定します。"
 
 #: univariate-review/paired-tests.rst
 msgid ""

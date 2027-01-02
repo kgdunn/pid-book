@@ -1399,12 +1399,12 @@ msgstr "모형을 사용하여 최대 경사 상승 경로(:math:`y`\\ 를 최�
 msgid ""
 "The path of steepest ascent is climbed. Move any one of the factors, e.g. :math:`x_A`, by a "
 "certain amount, :math:`\\Delta x_A`. Then move the other factors: :math:`\\Delta x_i = "
-"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`\\Delta x_C` is moved by "
-":math:`\\frac{b_C}{b_A} \\Delta x_A`."
+"\\frac{b_i}{b_A} \\Delta x_A`. For example, :math:`x_C` is moved by :math:`\\frac{b_C}{b_A} "
+"\\Delta x_A`."
 msgstr ""
-"최대 경사 상승 경로를 따라 올라갑니다. 요인 가운데 하나, 예를 들어 :math:`x_A`\\ 를 일정한 크기 :math:`\\Delta x_A`\\ 만큼 움직입니다. 그런 "
-"다음 나머지 요인을 :math:`\\Delta x_i = \\frac{b_i}{b_A} \\Delta x_A`\\ 만큼 움직입니다. 예를 들어 :math:`\\Delta "
-"x_C`\\ 는 :math:`\\frac{b_C}{b_A} \\Delta x_A`\\ 입니다."
+"최대 경사 상승 경로를 따라 올라갑니다. 요인 가운데 어느 하나, 예를 들어 :math:`x_A`\\ 를 일정한 양 :math:`\\Delta x_A`\\ 만큼 이동합니다. "
+"그런 다음 다른 요인들을 :math:`\\Delta x_i = \\frac{b_i}{b_A} \\Delta x_A`\\ 만큼 이동합니다. 예를 들어 :math:`x_C`\\ 는"
+" :math:`\\frac{b_C}{b_A} \\Delta x_A`\\ 만큼 이동합니다."
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""

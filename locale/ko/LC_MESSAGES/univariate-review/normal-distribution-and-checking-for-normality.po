@@ -95,6 +95,32 @@ msgstr ""
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr ""
+"공정하지 않은 주사위에서도 같은 일이 일어납니다. :math:`n`\\ 번 던진 값의 평균이 따르는 분포는 한 번 던진 값의 분포와 평균이 같고, 그 표준편차는 한 번 던진 "
+"값의 표준편차를 :math:`\\sqrt{n}`\\ 으로 나눈 값입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"세 행으로 배열한 열두 개의 분포: 공정한 주사위, 주로 1이 나오는 주사위, 1과 4만 나오는 주사위. 열은 한 번 던진 값과, 2번, 5번, 20번 던진 값의 평균이며, "
+"평균의 분포 위에는 정규분포 곡선을 겹쳐 그렸습니다. 한 번 던진 값의 분포는 세 가지 서로 다른 모양입니다. 20번 던진 경우에는 세 분포가 모두 좁고, 정규분포의 모양이며,"
+" 곡선을 따릅니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr "세 개의 주사위와, 2번, 5번, 20번 던진 값의 평균의 분포. 곡선은 평균과 표준편차가 같은 정규분포입니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
 "What is the engineering significance of this averaging process (which is really just a weighted "
 "sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
 "particle size. We can conceptually imagine that the bulk property measured is the combination of "
@@ -486,14 +512,13 @@ msgstr "데이터 표본이 정규분포를 따른다고 가정할 수 있는지
 msgid ""
 "Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
 "distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
-"underneath the distribution function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`."
-" For example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, "
-"and we can use the ``norm.cdf()`` function to verify that."
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
 msgstr ""
-"이 방법을 살펴보기 전에 역 :index:`누적분포 <cumulative distribution>` 함수(역 CDF, *inverse cumulative distribution"
-" function*)의 개념을 소개해야 합니다. **누적분포**\\ 는 :math:`-\\infty`\\ 에서 :math:`z`\\ 까지 분포함수 :math:`p(z)` 아래의"
-" 면적이라는 것을 떠올려 보십시오. 예를 들어 앞에서 보인 것처럼 :math:`-\\infty`\\ 에서 :math:`z=-1`\\ 까지의 면적은 약 16%이며, 이는 "
-"``norm.cdf()`` 함수로 확인할 수 있습니다."
+"이 방법을 살펴보기 전에 역\\ :index:`누적분포 <cumulative distribution>`\\ 함수(inverse CDF)의 개념을 소개해야 합니다. "
+"**누적분포**\\ 는 밀도함수 :math:`p(z)` 아래에서 :math:`-\\infty`\\ 부터 :math:`z`\\ 까지의 면적이라는 것을 떠올려 보십시오. 예를 들어"
+" 앞에서 보았듯이 :math:`-\\infty`\\ 에서 :math:`z=-1`\\ 까지의 면적은 약 16%이며, ``norm.cdf()`` 함수로 이를 확인할 수 있습니다."
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
@@ -658,6 +683,29 @@ msgid ""
 msgstr ""
 ":math:`F`-분포 표본의 히스토그램(왼쪽)은 눈으로 보기에 정규분포 같지만, q-q 그림(오른쪽)은 이것이 정규분포가 아니라는 것, 특히 오른쪽 꼬리가 너무 두껍다는 것을"
 " 바로 확인해 줍니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr "점들이 직선에서 벗어나는 방식은 데이터가 정규분포와 어떻게 다른지를 보여 줍니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"표준화한 값 50개로 이루어진 네 표본의 히스토그램과, 그 아래에 놓인 q-q 그림. A, 균등분포: 점들이 S자 모양을 이루며, 왼쪽 끝에서는 직선보다 위에 있고 오른쪽 "
+"끝에서는 아래에 있습니다. B, 정규분포: 점들이 직선을 따르며, 모두 신뢰대 안에 있습니다. C, 긴 오른쪽 꼬리: 점들이 곡선을 이루며, 양쪽 끝에서는 직선보다 위에 있고 "
+"가운데에서는 아래에 있습니다. D, 긴 양쪽 꼬리: 점들이 왼쪽 끝에서는 직선보다 아래에 있고 오른쪽 끝에서는 위에 있습니다."
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr "값이 50개씩인 네 표본. 파선은 95% 신뢰대를 나타내며, 그 바깥에 있는 점은 주황색입니다."
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid "Introduction to confidence intervals from the normal distribution"
