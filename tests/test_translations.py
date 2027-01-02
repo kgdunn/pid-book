@@ -5,6 +5,7 @@ lost from a paragraph, a number changed, or a page that links to an address nobo
 compare every translated paragraph with its English, and pin how the editions link to each other.
 """
 
+import html
 import importlib
 import re
 import sys
@@ -195,3 +196,50 @@ def test_an_edition_uses_the_styles_of_the_english_book_and_its_own_images():
         '<img src="../_images/plot.png" />'
     )
     assert 'data-content_root="../"' in build_translations.use_shared('data-content_root="./"')
+
+
+#: Every text of the interface in every language of the table, and what the scripts ask for.
+INTERFACE = {language: translations.Interface(ROOT, language) for language in translations.COLUMNS}
+
+
+@pytest.mark.parametrize("language", INTERFACE)
+def test_the_interface_is_translated_around_the_article_and_not_in_it(language):
+    page = (
+        '<head></head><button title="Toggle secondary sidebar"><span>20 min</span></button>'
+        '<article class="bd-article"><td>15 min</td><span>12 lines</span><pre>Stats</pre></article>'
+        "<a>\n  Stats </a>"
+    )
+    found = INTERFACE[language].apply(page)
+    assert "Toggle" not in found
+    assert ">Stats <" not in found
+    assert "<td>15 min</td>" in found
+    assert "12 lines" not in found
+    assert "<pre>Stats</pre>" in found
+    assert found.count("window.PID_TEXT=") == 1
+
+
+@pytest.mark.parametrize("language", INTERFACE)
+def test_the_reading_time_is_translated_whole(language):
+    title = (
+        "About 20 minutes to read this page, or about 26 minutes if you read its 101 lines of code "
+        "as well (4,512 words, at a pace for technical reading; the 3 videos are not included)"
+    )
+    found = html.unescape(INTERFACE[language].translate(title, INTERFACE[language].around))
+    thousands = {
+        "es": "4\u00a0512",
+        "fr": "4\u00a0512",
+        "zh_CN": "4,512",
+        "ja": "4,512",
+        "ko": "4,512",
+    }
+    assert thousands.get(language, "4.512") in found
+    assert {"20", "26", "101", "3"} <= set(re.findall(r"\d+", found))
+    assert not re.search(r"\b(about|words|lines|read|not)\b", found)
+
+
+def test_every_text_that_a_script_asks_for_is_in_the_table():
+    asked = set()
+    for script in (ROOT / "_static" / "js").glob("*.js"):
+        asked |= set(re.findall(r'\bt\((?:open \? )?"([^"]+)"', script.read_text(encoding="utf-8")))
+    assert len(asked) > 15
+    assert asked <= set(INTERFACE["es"].script)

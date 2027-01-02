@@ -81,10 +81,12 @@ def build(language: str, pages: set[str], target: Path) -> None:
     for folder in SHARED:
         shutil.rmtree(target / folder, ignore_errors=True)
     images = shared_images(target / "_images", target.parent / "_images")
+    interface = translations.Interface(ROOT, language)
     for path in [path for path in target.rglob("*") if path.is_file()]:
         name = path.relative_to(target)
         if name.as_posix() in pages:
-            path.write_text(use_shared(path.read_text(encoding="utf-8"), images), encoding="utf-8")
+            page = use_shared(path.read_text(encoding="utf-8"), images)
+            path.write_text(interface.apply(page), encoding="utf-8")
         elif name.parts[0] != "_images" or name.name in images:
             path.unlink()
 

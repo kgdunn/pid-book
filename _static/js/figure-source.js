@@ -23,6 +23,11 @@
 (function () {
   "use strict";
 
+  // In an edition in another language the page brings its texts (locale/interface.csv).
+  function t(text) {
+    return (window.PID_TEXT && window.PID_TEXT[text]) || text;
+  }
+
   var PRESS_MILLISECONDS = 600;
   var MOVE_TOLERANCE_PIXELS = 10;
   var panel = null;
@@ -52,7 +57,7 @@
 
     var label = document.createElement("span");
     label.className = "figure-source-label";
-    label.textContent = "Drawn by";
+    label.textContent = t("Drawn by");
     panel.appendChild(label);
 
     var base = linkBase();
@@ -69,7 +74,7 @@
     var dismiss = document.createElement("button");
     dismiss.type = "button";
     dismiss.className = "figure-source-close";
-    dismiss.setAttribute("aria-label", "Close");
+    dismiss.setAttribute("aria-label", t("Close"));
     dismiss.textContent = "×";
     dismiss.addEventListener("click", closePanel);
     panel.appendChild(dismiss);

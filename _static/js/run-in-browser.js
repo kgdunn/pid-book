@@ -17,6 +17,8 @@
   let nextId = 0;
   const waiting = new Map();
   const chapters = new Map(); // chapter -> Promise<manifest>
+  // In an edition in another language the page brings its texts (locale/interface.csv).
+  const t = (text, ...values) => (window.PID_TEXT?.[text] ?? text).replace(/\{(\d)\}/g, (_, i) => values[i]);
   const ran = new Map(); // chapter -> Set of block indices already run in this tab
   const preluded = new Set(); // pages whose prelude has run in this tab
   let busy = false;
@@ -27,14 +29,14 @@
       url.searchParams.set("pyodide", pyodide);
       worker = new Worker(url, { type: "module" });
       worker.onmessage = ({ data }) => {
-        if (data.status) return worker.onStatus?.(data.status);
+        if (data.status) return worker.onStatus?.(t(data.status));
         waiting.get(data.id)(data.result);
         waiting.delete(data.id);
       };
       // A worker that cannot start (Python not downloadable, say) answers nothing:
       // fail every waiting run instead of leaving its button on "Loading Python...".
       worker.onerror = (event) => {
-        const error = `Could not start Python in this browser: ${event.message || "the download failed"}`;
+        const error = t("Could not start Python in this browser: {0}", event.message || t("the download failed"));
         for (const resolve of waiting.values()) resolve({ stdout: "", error, figures: [] });
         waiting.clear();
         worker = null;
@@ -109,8 +111,8 @@
       const missing = block.expected.filter((line) => !printed.includes(normalise(line)));
       parts.push(
         missing.length
-          ? el("p", "pid-run__check pid-run__check--differs", `Differs from the book: expected ${missing.join("; ")}`)
-          : el("p", "pid-run__check", "✓ Matches the output in the book"),
+          ? el("p", "pid-run__check pid-run__check--differs", t("Differs from the book: expected {0}", missing.join("; ")))
+          : el("p", "pid-run__check", t("✓ Matches the output in the book")),
       );
     }
     const plots = [];
@@ -118,7 +120,7 @@
       if (fig.kind === "png") {
         const img = el("img", "pid-run__figure");
         img.src = `data:image/png;base64,${fig.data}`;
-        img.alt = "Figure produced by this example";
+        img.alt = t("Figure produced by this example");
         parts.push(img);
       } else {
         const div = el("div", "pid-run__figure");
@@ -126,7 +128,7 @@
         plots.push([div, JSON.parse(fig.json), fig.js]);
       }
     }
-    if (!parts.length) parts.push(el("p", "pid-run__note", "Ran without printing anything."));
+    if (!parts.length) parts.push(el("p", "pid-run__note", t("Ran without printing anything.")));
     out.replaceChildren(...parts);
     out.hidden = false;
     for (const [div, spec, version] of plots) {
@@ -137,14 +139,14 @@
 
   /** Say which earlier examples failed, linked to their pages. */
   function failedNote(blocks) {
-    const p = el("p", "pid-run__note pid-run__error", "These earlier steps failed, so names they define may be missing: ");
+    const p = el("p", "pid-run__note pid-run__error", t("These earlier steps failed, so names they define may be missing: "));
     blocks.forEach((b, k) => {
       p.append(k ? "; " : "");
       if (b.statement) {
         p.append(el("code", "", b.statement), ` (${b.error.trim().split("\n").pop()})`);
         return;
       }
-      const a = el("a", "", `${b.doc.split("/").pop()}, line ${b.line}`);
+      const a = el("a", "", t("{0}, line {1}", b.doc.split("/").pop(), b.line));
       a.href = new URL(`../${b.doc}`, STATIC).href;
       p.append(a);
     });
@@ -165,7 +167,7 @@
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     try {
-      status("Loading Python (first run only)...");
+      status(t("Loading Python (first run only)..."));
       const m = await manifest(chapter);
       if (!ran.has(chapter)) ran.set(chapter, new Set());
       const done = ran.get(chapter);
@@ -192,28 +194,29 @@
           if (r.error) failed.push({ statement: step, error: r.error });
           continue;
         }
-        status(`Running earlier example ${before.indexOf(step) + 1} of ${before.length}...`);
+        status(t("Running earlier example {0} of {1}...", before.indexOf(step) + 1, before.length));
         const r = await execute(m, step, status);
         done.add(step);
         if (r.error) failed.push(m.blocks[step]);
       }
-      status("Running...");
+      status(t("Running..."));
       const result = await execute(m, index, status);
       done.add(index);
       const notes = [];
       if (before.length) {
         notes.push(
-          `First ran ${before.length} earlier example${before.length === 1 ? "" : "s"} of this chapter ` +
-            "that this one builds on.",
+          before.length === 1
+            ? t("First ran {0} earlier example of this chapter that this one builds on.", 1)
+            : t("First ran {0} earlier examples of this chapter that this one builds on.", before.length),
         );
       }
       await render(out, m.blocks[index], result, notes.join(" "));
       if (failed.length) out.prepend(failedNote(failed));
     } catch (err) {
-      out.replaceChildren(el("pre", "pid-run__error", `Could not run this example: ${err.message || err}`));
+      out.replaceChildren(el("pre", "pid-run__error", t("Could not run this example: {0}", err.message || err)));
       out.hidden = false;
     } finally {
-      button.textContent = label === "Run in browser" ? "Run again" : label;
+      button.textContent = label === t("Run in browser") ? t("Run again") : label;
       button.disabled = false;
       button.removeAttribute("aria-busy");
       busy = false;

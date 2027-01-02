@@ -272,6 +272,8 @@ paragraph of `<page>.rst` with its Spanish text. Equations, code and figures sta
   `my-extensions/translations.py` as well.
 - `locale/terms.csv` lists the Spanish and French word for each statistical term. Use it for every
   page, and add a term that it lacks.
+- `locale/interface.csv` holds the texts around the page in each language: the header, the sidebar, the
+  buttons and what the scripts write. A new text there needs a row; a script asks for it with `t("...")`.
 - `tests/test_translations.py` checks that each translated paragraph keeps the equations, links and
   numbers of the English one.
 
