@@ -50,8 +50,10 @@ export default function (stage) {
         <p class="pid-tool__axis">Temperature [K]</p>
         ${notches("ofat-runs", "Runs done", [...Array(MOST + 1).keys()], 0)}</div>
       <div class="pid-tool__side">
-        <canvas data-sees="T" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against temperature, for the runs that changed the temperature"></canvas>
-        <canvas data-sees="S" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against substrate concentration, for the runs that changed it"></canvas>
+        <div><canvas data-sees="T" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against temperature, for the runs that changed the temperature"></canvas>
+          <p class="pid-tool__axis">Temperature [K]</p></div>
+        <div><canvas data-sees="S" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against substrate concentration, for the runs that changed it"></canvas>
+          <p class="pid-tool__axis">Substrate [g/L]</p></div>
       </div>
     </div>
     <div class="pid-tool__under">
@@ -91,12 +93,13 @@ export default function (stage) {
       count += points.length - 1;
     }
     plot.ring(base.T, base.S, c.ochre, 10); plot.dot(base.T, base.S, c.ochre, 5);
-    plot.text(base.T, base.S, "Base case", c.ochre, "center", [0, py(base.S) < 40 ? 26 : -17]);
+    const beside = first === "S" && base.T < 355;  // the first runs then go up and down from it
+    plot.text(base.T, base.S, "Base case", c.ochre, beside ? "left" : "center", beside ? [16, 5] : [0, py(base.S) < 40 ? 26 : -17]);
     if (done) { plot.ctx.beginPath(); plot.ctx.arc(px(best.T), py(best.S), 11, 0, 2 * Math.PI); plot.ctx.strokeStyle = pink; plot.ctx.lineWidth = 2.5; plot.ctx.stroke(); }
     plot.text(X[0], Y[1], "Substrate concentration [g/L]", c.fg, "left", [8, 14]);
 
     const lowest = Math.min(55, ...[base, ...runs].map((p) => Math.floor(conversion(p.T, p.S) / 5) * 5)), grid = lowest < 40 ? 20 : 5;
-    for (const [name, [low, high], ticks, title] of [["T", X, [320, 340, 360], "temperature"], ["S", Y, [0, 0.5, 1, 1.5, 2], "substrate"]]) {
+    for (const [name, [low, high], ticks] of [["T", X, [320, 340, 360]], ["S", Y, [0, 0.5, 1, 1.5, 2]]]) {
       const own = frame(sees[name], { x: [low, high], y: [lowest - 1, 74], xTicks: ticks, yTicks: Array.from({ length: 20 }, (_, i) => i * grid).filter((v) => v >= lowest && v <= 70) });
       let before = 0;
       for (const { name: changed, points, held } of series) {
@@ -108,7 +111,7 @@ export default function (stage) {
         const top = seen.reduce((a, b) => (b.y > a.y ? b : a));
         if (seen.length > 1) { own.ctx.beginPath(); own.ctx.arc(own.px(top[name]), own.py(top.y), 9, 0, 2 * Math.PI); own.ctx.strokeStyle = pink; own.ctx.lineWidth = 2; own.ctx.stroke(); }
       }
-      own.text(low, 74, `Conversion [%] against ${title}`, c.fg, "left", [6, 12]);
+      own.text(low, 74, "Conversion [%]", c.fg, "left", [6, 12]);
     }
 
     sliding.value = done;

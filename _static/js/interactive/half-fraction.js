@@ -9,7 +9,7 @@ import { frame, redrawOn, turnable } from "./plot.js";
 /** The runs in standard order: the signs of C, T and S, and the result. */
 export const RUNS = [5, 30, 6, 33, 4, 3, 5, 4].map((y, i) => ({ C: i & 1 ? 1 : -1, T: i & 2 ? 1 : -1, S: i & 4 ? 1 : -1, y }));
 export const DESIGNS = { all: () => true, plus: (r) => r.S === r.C * r.T, minus: (r) => r.S === -r.C * r.T };
-const OTHER = { C: ["T", "S"], T: ["C", "S"], S: ["C", "T"] }, NAMES = { C: "C, chemical", T: "T, temperature", S: "S, stirring speed" }, LONGEST = 8;
+const OTHER = { C: ["T", "S"], T: ["C", "S"], S: ["C", "T"] }, NAMES = { C: "C, chemical", T: "T, temperature", S: "S, speed" }, LONGEST = 8;
 const TURN = [-0.5, 0.42];
 
 /** The coefficient of a product of factors, such as "T" or "CS": (sum where it is high - sum where it is low) / runs. */
@@ -30,7 +30,7 @@ export default function (stage) {
         <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.15; touch-action: pan-y pinch-zoom; cursor: grab" aria-label="The eight runs at the corners of a cube. The arrow keys turn it."></canvas></div>
       <div class="pid-tool__side">
         ${["C", "T", "S"].map((k) => meter(k, NAMES[k], `<span class="alias-${k}"></span>`)).join("")}
-        <div class="pid-tool__buttons">${["C", "T", "S"].map((k) => choice("factor", k, `Sum for ${k}`)).join("")}<button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons titled"><span>The sum for</span>${["C", "T", "S"].map((k) => choice("factor", k, k)).join("")}<button type="button" class="pid-tool__play"></button></div>
         <div class="pid-tool__stack"><p class="pid-tool__equation sum"></p>${["C", "T", "S"].map((k) => `<p class="pid-tool__equation" aria-hidden="true">${sumOf(RUNS, k)}</p>`).join("")}</div>
       </div>
     </div>

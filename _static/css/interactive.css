@@ -708,6 +708,11 @@ html[data-theme="dark"] .pid-interactive {
 	text-align: right;
 }
 
+/* Buttons with a few words before them. */
+.pid-tool__buttons.titled {
+	align-items: center;
+}
+
 /* The name of a horizontal axis, below its numbers. */
 .pid-tool .pid-tool__axis {
 	margin: 0;
