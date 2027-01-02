@@ -734,6 +734,11 @@ html[data-theme="dark"] .pid-interactive {
 	align-items: center;
 }
 
+.pid-tool__buttons.titled > div {
+	display: flex;
+	gap: inherit;
+}
+
 /* The name of a horizontal axis, below its numbers. */
 .pid-tool .pid-tool__axis {
 	margin: 0;

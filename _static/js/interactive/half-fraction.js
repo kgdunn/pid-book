@@ -31,7 +31,7 @@ export default function (stage) {
         <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.15; touch-action: pan-y pinch-zoom; cursor: grab" aria-label="The eight runs at the corners of a cube. The arrow keys turn it."></canvas></div>
       <div class="pid-tool__side">
         ${FACTORS.map((k) => meter(k, k, `<span class="alias-${k}"></span>`)).join("")}
-        <div class="pid-tool__buttons titled"><span>The coefficient for</span>${FACTORS.map((k) => choice("factor", k, k)).join("")}<button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons titled"><span>The coefficient for</span><div>${FACTORS.map((k) => choice("factor", k, k)).join("")}</div><button type="button" class="pid-tool__play"></button></div>
         <div class="pid-tool__stack"><p class="pid-tool__equation sum"></p>${FACTORS.map((k) => `<p class="pid-tool__equation" aria-hidden="true">${sumOf(RUNS, k)}</p>`).join("")}</div>
       </div>
     </div>
