@@ -267,8 +267,8 @@ msgid ""
 "Two panels. Left: a centred swarm of points in the axes x1, x2 and x3. Right: a second centred "
 "swarm of points, in the axes y1, y2 and y3, which lies in a narrow band."
 msgstr ""
-"Dos paneles. Izquierda: una nube de puntos centrada en los ejes x1, x2 y x3. Derecha: una segunda "
-"nube de puntos centrada, en los ejes y1, y2 e y3, situada en una banda estrecha."
+"Dos paneles. Izquierda: una nube de puntos centrada, en los ejes x1, x2 y x3. Derecha: una segunda"
+" nube de puntos centrada, en los ejes y1, y2 e y3, situada en una banda estrecha."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

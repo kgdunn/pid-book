@@ -335,7 +335,7 @@ msgstr ""
 "Después tomamos cada columna de |X|, que llamamos :math:`\\mathbf{X}_k`, y hacemos su regresión "
 "sobre esta columna inicial :math:`\\mathbf{t}_a`; el coeficiente de regresión se guarda como el "
 "elemento :math:`p_{k,a}`. Esto significa, como se ilustra a continuación, que realizamos una "
-"regresión ordinaria por mínimos cuadrados (:math:`\\mathbf{y} = \\beta \\mathbf{x}`), salvo que "
+"regresión por mínimos cuadrados ordinarios (:math:`\\mathbf{y} = \\beta \\mathbf{x}`), salvo que "
 "nuestra variable |x| es esta columna de valores :math:`\\mathbf{t}_a`, y nuestra variable |y| es "
 "la columna correspondiente de |X|."
 

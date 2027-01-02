@@ -111,8 +111,7 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid "Plot the observed |y| values against the predicted |y| values for the PLS model."
-msgstr ""
-"Grafique los valores observados de |y| frente a los valores predichos de |y| del modelo PLS."
+msgstr "Dibuje los valores observados de |y| frente a los valores predichos de |y| del modelo PLS."
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid ""
@@ -181,8 +180,8 @@ msgstr ""
 "que las otras 3 son los resultados del análisis termogravimétrico (TGA), la calorimetría "
 "diferencial de barrido (DSC) y el análisis termomecánico (TMA), medidos en un laboratorio. Se cree"
 " que estas 6 mediciones caracterizan adecuadamente la materia prima. También se proporciona una "
-"designación, ``Adequate`` (adecuado) o ``Poor`` (deficiente), que refleja la opinión del ingeniero"
-" de proceso sobre el rendimiento de ese lote de materiales."
+"designación, ``Adequate`` (adecuado) o ``Poor`` (deficiente), que refleja la opinión del personal "
+"de ingeniería de proceso sobre el rendimiento de ese lote de materiales."
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid ""
@@ -272,8 +271,8 @@ msgid ""
 " conversion."
 msgstr ""
 "¿Qué variable o variables de |X| están fuertemente relacionadas con la conversión del producto "
-"(``Conv``)? En otras palabras, como ingeniero, ¿cuáles de las 14 variables de |X| consideraría "
-"ajustar para mejorar la conversión?"
+"(``Conv``)? En otras palabras, como profesional de la ingeniería, ¿cuáles de las 14 variables de "
+"|X| consideraría ajustar para mejorar la conversión?"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid ""

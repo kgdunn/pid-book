@@ -221,9 +221,9 @@ msgstr ""
 "en la media. Centrar cada columna en su mediana es una alternativa robusta: el :index:`centrado en"
 " la mediana <single: centering, about median>` evita el paso de recorte y, al mismo tiempo, pone "
 "de relieve los valores atípicos. Pero tiene una consecuencia. Las columnas, y por tanto las "
-"puntuaciones, ya no tienen una media de exactamente cero, mientras que las varianzas de las "
-"puntuaciones y los límites de |T2| de este capítulo suponen que la tienen. Los ejemplos de este "
-"libro, y ``MCUVScaler`` en ``process_improve``, centran en la media."
+"puntuaciones (*scores*), ya no tienen una media de exactamente cero, mientras que las varianzas de"
+" las puntuaciones y los límites de |T2| de este capítulo suponen que la tienen. Los ejemplos de "
+"este libro, y ``MCUVScaler`` en ``process_improve``, centran en la media."
 
 #: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
 msgid ""
