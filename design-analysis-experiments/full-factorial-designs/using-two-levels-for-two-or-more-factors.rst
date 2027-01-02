@@ -196,11 +196,14 @@ which gives the substrate concentration main effect, the average of the two, as 
 
 The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-interaction>` here, showing a higher degree of interaction.
 
-.. _DOE-fig-interaction-plot-with-interaction:
-.. image:: ../../figures/doe/factorial-two-level-line-plot-with-interaction.png
-	:alt: An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion is plotted against temperature, from its low to its high level: one line rises from 77 at experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at experiment 4. In the right panel the conversion is plotted against substrate concentration: one line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line is steeper.
-	:align: center
-	:scale: 100
+.. interactive:: interaction
+	:ask: Drag a point up or down. When does the effect of temperature depend on the substrate concentration?
+
+	.. _DOE-fig-interaction-plot-with-interaction:
+	.. image:: ../../figures/doe/factorial-two-level-line-plot-with-interaction.png
+		:alt: An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion is plotted against temperature, from its low to its high level: one line rises from 77 at experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at experiment 4. In the right panel the conversion is plotted against substrate concentration: one line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line is steeper.
+		:align: center
+		:scale: 100
 
 The lack of parallel lines is a clear indication of interaction. The temperature effect is stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at high levels of temperature. What is missing is an interaction term, given by the product of temperature and substrate. We represent this as  :math:`T \times S` and call it the temperature-substrate interaction term.
 

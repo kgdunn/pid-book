@@ -707,3 +707,31 @@ html[data-theme="dark"] .pid-interactive {
 .pid-tool__ramp span:last-child {
 	text-align: right;
 }
+
+/* The name of a horizontal axis, below its numbers. */
+.pid-tool .pid-tool__axis {
+	margin: 0;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+}
+
+/* The proportions of a mixture, as parts of one bar that always has the same length. */
+.pid-tool__parts {
+	display: flex;
+	height: 2rem;
+	margin-top: 0.75rem;
+	overflow: hidden;
+	border-radius: 0.25rem;
+}
+
+.pid-tool__parts i {
+	display: grid;
+	place-items: center;
+	flex: 1 1 0;
+	min-width: 0;
+	color: var(--card);
+	font-style: normal;
+	white-space: nowrap;
+}

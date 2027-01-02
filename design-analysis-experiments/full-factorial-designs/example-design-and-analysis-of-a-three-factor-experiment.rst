@@ -1,3 +1,5 @@
+.. _DOE-three-factor-example:
+
 Example: design and analysis of a three-factor experiment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

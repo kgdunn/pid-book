@@ -127,3 +127,17 @@ It means we cannot separate, for example, the effect of the **BC** interaction f
 This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is paid by the price of confounding within the factors we estimate.
 
 We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for **BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these aliased effects.
+
+The :ref:`three-factor example <DOE-three-factor-example>` shows how large the difference can be. Keep only the four of its eight
+runs where :math:`S = CT`. The temperature, :math:`T`, is then an alias of the interaction :math:`CS`.
+
+.. interactive:: half-fraction
+	:ask: Keep only four of the eight runs. Which factors seem to matter now?
+
+	.. figure:: ../../figures/doe/half-fraction-three-factor-example.png
+		:align: center
+		:width: 900px
+		:alt: Two cubes with the factors C, T and S along their edges, and the amount of pollutant at the corners. In the left cube all eight runs are filled, and the coefficient of T is 0.75. In the right cube only the four runs with S = CT are filled: 6 and 4 where T is high, 30 and 4 where T is low. The coefficient of T is then -6.00, which is the sum of 0.75 and the coefficient of C times S, -6.75.
+
+		The coefficient of temperature in the three-factor example, from all eight runs and from four.
+		Blue points: :math:`T` is high. Orange points: :math:`T` is low. Open points: not run.

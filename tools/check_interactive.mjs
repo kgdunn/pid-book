@@ -359,6 +359,97 @@ const TOOLS = {
     check((await tool.locator('[for="bin-width"]').textContent()) === "20 g", "a tap on a bar changes the width of the bins");
   },
 
+  async "one-at-a-time"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), map = tool.locator("canvas.map");
+    await choose(at, "[data-first=T]");
+    same([await text("output.found"), await text(".found-at"), await text("output.top")], ["69.7%", "at 330 K and 0.75 g/L", "?"], "the eight runs of the text");
+    for (const [runs, best] of [[0, "62.9%"], [4, "67.6%"]]) { await slide(tool, "ofat-runs", runs); same(await text("output.found"), best, `the best of ${runs} runs`); }
+    const hidden = await pixels(map);
+    await tool.locator(".reveal").click();
+    await page.waitForTimeout(50);
+    check((await pixels(map)) !== hidden && (await text("output.top")) === "71.6%", "the true surface is not revealed");
+    await choose(at, "[data-first=S]");
+    same(await text("output.found"), "70.7%", "the substrate first");
+    const { width, height } = await map.boundingBox(), spot = (T, S) => ({ x: 34 + ((T - 317) / 58) * (width - 44), y: 10 + (1 - S / 2) * (height - 36) });
+    await map.dragTo(map, { sourcePosition: spot(346, 1.5), targetPosition: spot(366, 1) });
+    const [T, S] = (await tool.evaluate((t) => { const s = t.querySelector("#ofat-runs"); s.value = 0; s.dispatchEvent(new Event("input", { bubbles: true })); return t.querySelector(".found-at").textContent; })).match(/[\d.]+/g).map(Number);
+    check(Math.abs(T - 366) < 2 && Math.abs(S - 1) < 0.08, `the base case, dragged to 366 K and 1 g/L, is at ${T} K and ${S} g/L`);
+  },
+
+  async interaction(at) {
+    const { tool, check } = at, { same, text } = says(at), lines = tool.locator("canvas.lines"), all = () => Promise.all(["low", "high", "main", "interaction"].map((k) => text(`output.${k}`)));
+    for (const [system, want] of [["large", ["+2%", "+8%", "+5%", "+3%"]], ["small", ["−9%", "−11%", "−10%", "−1%"]], ["none", ["+2%", "+2%", "+2%", "0%"]]]) {
+      await choose(at, `[data-system=${system}]`);
+      await at.page.waitForTimeout(800);
+      same(await all(), want, `the effects of the system "${system}"`);
+    }
+    const { width, height } = await lines.boundingBox(), spot = (x, y) => ({ x: 34 + ((x + 0.5) / 2) * (width - 44), y: 10 + (1 - (y - 45) / 55) * (height - 36) });
+    await lines.dragTo(lines, { sourcePosition: spot(1, 83), targetPosition: spot(1, 63) });
+    const change = Number((await text("output.interaction")).replace("−", "-").replace("%", ""));
+    check(Math.abs(change + 10) <= 1, `a run that is dragged down by 20 changes the interaction to ${change}%`);
+    const [high, low] = [await text(".high-sum"), await text(".low-sum")].map((s) => s.match(/\d+/g).map(Number)).map(([a, b]) => a - b);
+    check(Math.abs((high - low) / 2 - change) < 0.01, "the printed sums of the interaction");
+  },
+
+  async "half-fraction"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), bars = () => Promise.all(["C", "T", "S"].map((k) => text(`[data-meter=${k}] output`)));
+    for (const [design, want] of [["all", ["6.25", "0.75", "−7.25"]], ["plus", ["6.00", "−6.00", "−7.00"]], ["minus", ["6.50", "7.50", "−7.50"]]]) {
+      await choose(at, `[data-design=${design}]`);
+      same(await bars(), want, `the coefficients of the design "${design}"`);
+      for (const factor of ["C", "T", "S"]) {
+        await choose(at, `[data-factor=${factor}]`);
+        const [, top, runs, got] = (await text(".sum")).match(/\((.*)\) \/ (\d) = (.*)/), sum = top.split(" ").reduce(([s, sign], v) => (v === "+" ? [s, 1] : v === "−" ? [s, -1] : [s + sign * Number(v), 1]), [0, 1])[0];
+        check(Math.abs(sum / runs - Number(got.replace("−", "-"))) < 0.006, `the printed sum for ${factor}: ${await text(".sum")}`);
+      }
+    }
+    await canvas.scrollIntoViewIfNeeded();
+    const before = await pixels(canvas), { x, y, width, height } = await canvas.boundingBox();
+    await page.mouse.move(x + width / 2, y + height / 2); await page.mouse.down(); await page.mouse.move(x + width / 2 + 60, y + height / 2, { steps: 5 }); await page.mouse.up();
+    check((await pixels(canvas)) !== before, "a drag does not turn the cube");
+  },
+
+  async "steepest-ascent"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), map = tool.locator("canvas.map");
+    for (const [place, steps, model, run] of [["first", 1, "$758", "$669"], ["first", 2, "$1114", "$688"], ["first", 3, "$1453", "$463"], ["second", 1, "$806", "$716"], ["axial", 2, "$736", "$738"]]) {
+      await choose(at, `[data-place=${place}]`);
+      await slide(tool, "rsm-steps", steps);
+      same([await text("output.promised"), await text("output.gives")], [model, run], `step ${steps} from the place "${place}"`);
+    }
+    same((await text(".model")).replace(/\s+/g, " "), "ŷ = 688.0 + 12.99 xT − 39.07 xS − 2.25 xTxS − 4.19 xT2 − 12.19 xS2", "the quadratic model of the text");
+    const hidden = await pixels(map);
+    await tool.locator(".reveal").click();
+    await page.waitForTimeout(50);
+    check((await pixels(map)) !== hidden, "the true surface is not revealed");
+    await choose(at, "[data-place=first]");
+    await slide(tool, "rsm-steps", 0);
+    const { width, height } = await map.boundingBox(), spot = (T, S) => ({ x: 34 + ((T - 315) / 37) * (width - 44), y: 10 + (1 - (S - 0.25) / 2.5) * (height - 36) });
+    await map.dragTo(map, { sourcePosition: spot(325, 0.75), targetPosition: spot(335, 1.25) });
+    const [T, S] = (await text(".gives-at")).match(/[\d.]+/g).map(Number);
+    check(Math.abs(T - 335) <= 1 && Math.abs(S - 1.25) < 0.08, `the factorial, dragged to 335 K and 1.25 g/L, is at ${T} K and ${S} g/L`);
+  },
+
+  async mixture(at) {
+    const { tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), parts = () => Promise.all([0, 1, 2].map((i) => text(`output.x${i}`)));
+    // The play has moved the blend along the line through the text's (0.30, 0.30, 0.40), so its point is on the line still.
+    await choose(at, '[data-which="0"]');
+    await slide(tool, "mix-part", 0.5);
+    const first = await parts();
+    same(first[0], "0.500", "the ingredient that the slider changes");
+    for (const [which, value] of [[0, 0.9], [1, 0.35], [2, 0]]) {
+      await choose(at, `[data-which="${which}"]`);
+      const ratio = await text("output.ratio");
+      await slide(tool, "mix-part", value);
+      const now = (await parts()).map(Number), [a, b] = [0, 1, 2].filter((k) => k !== which).map((k) => now[k]);
+      check(Math.abs(now.reduce((s, v) => s + v, 0) - 1) < 1e-9 && Math.abs(now[which] - value) < 1e-9, `the blend ${now}`);
+      check((await text("output.ratio")) === ratio && Math.abs(a / b - Number(ratio)) < 0.06 * Number(ratio), `the ratio ${ratio} of the other two in the blend ${now}`);
+      if (value === 0) await slide(tool, "mix-part", 0.3);
+    }
+    const { width, height } = await canvas.boundingBox(), before = await parts(), wide = 0.65 * (width / height), high = Math.sqrt(3) / 2;
+    const spot = ([a, , c]) => ({ x: 34 + ((c + a / 2 - 0.5 + wide) / (2 * wide)) * (width - 44), y: 10 + (1 - (a * high + 0.17) / 1.3) * (height - 36) });
+    await canvas.dragTo(canvas, { sourcePosition: spot(before.map(Number)), targetPosition: spot([0.2, 0.6, 0.2]) });
+    check((await parts()).map(Number).every((v, i) => Math.abs(v - [0.2, 0.6, 0.2][i]) < 0.03), `the blend, dragged to 0.2, 0.6 and 0.2, is ${await parts()}`);
+  },
+
   async averages(at) {
     const { tool, check } = at, { same, text } = says(at), die = tool.locator("canvas.die"), again = async () => {
       const faces = await text(".one-sum"), n = Number(await text('[for="clt-throws"]')), numbers = faces.match(/\d+/g).map(Number);
