@@ -25,19 +25,43 @@ export function measure(stage, key, text, length, mark = null) {
   if (mark !== null) line.style.left = `${100 * clamp(mark, 0, 1)}%`;
 }
 
-const sets = new Map();  // what MathJax made of each piece
-/** Write a formula in LaTeX into `place`, in pieces between which it may break on a phone. The MathJax of the page sets it, and
- *  each piece once, so that the formula can follow a drag. Until MathJax is there, `plain` stands in its place (HTML). */
-export function formula(place, pieces, plain) {
+const pieces = new Map();  // what MathJax made of each piece of a formula
+/** A piece of a formula in LaTeX, set by the MathJax of the page; until that is there, in plain HTML. */
+function piece(tex) {
   const maths = window.MathJax;
-  place.dataset.tex = pieces.join(" ");
-  if (!maths?.tex2chtml) { place.innerHTML = plain; return; }
-  let fresh = false;
-  place.replaceChildren(...pieces.flatMap((tex) => {
-    if (!sets.has(tex)) { sets.set(tex, maths.tex2chtml(tex, { display: false })); fresh = true; }
-    return [sets.get(tex).cloneNode(true), " "];
-  }));
-  if (fresh) { maths.startup.document.clear(); maths.startup.document.updateDocument(); }  // the styles of new characters
+  if (!maths?.tex2chtml) {
+    const plain = document.createElement("span");
+    plain.innerHTML = tex.replace("\\hat{y}", "ŷ").replaceAll(/\\[;,]/g, " ").replaceAll("-", "−").replaceAll(/_(.)/g, "<sub>$1</sub>").replaceAll(/\^(.)/g, "<sup>$1</sup>");
+    return plain;
+  }
+  if (!pieces.has(tex)) {
+    pieces.set(tex, maths.tex2chtml(tex, { display: false }));
+    maths.startup.document.clear(); maths.startup.document.updateDocument();  // the styles of new characters
+  }
+  return pieces.get(tex).cloneNode(true);
+}
+/** Write the model ŷ = b0 + b1 x1 + ... into `place`. `terms` are its [coefficient, name], the first without a name. Only the
+ *  numbers ever change, each in a slot as wide as `widest`, with its sign: so nothing moves while a reader drags. */
+export function model(place, terms, widest, digits = [2, 2]) {
+  const number = (v, i) => { const text = Math.abs(v).toFixed(digits[i ? 1 : 0]), low = v < 0 && Number(text) > 0; return `${low ? "-" : i ? "+" : ""}${low || i ? "\\;" : ""}${text}`; };
+  const form = [Boolean(window.MathJax?.tex2chtml), ...terms.map(([, name]) => name)].join();
+  if (place.dataset.form !== form) {
+    place.dataset.form = form;
+    place.replaceChildren(...terms.flatMap(([, name], i) => {
+      const term = document.createElement("span"), slot = document.createElement("span"), room = document.createElement("span");
+      term.className = "term"; slot.className = "slot"; room.setAttribute("aria-hidden", "true");
+      room.append(piece(i ? `+\\;${widest[1]}` : widest[0]));
+      slot.append(room, document.createElement("span"));
+      term.append(...(i ? [] : [piece("\\hat{y} =\\;")]), slot, ...(name ? [piece(`\\,${name}`)] : []));
+      return [term, " "];  // between two terms it may break, on a phone
+    }));
+  }
+  place.querySelectorAll(".slot").forEach((slot, i) => {
+    const tex = number(terms[i][0], i);
+    if (slot.dataset.tex !== tex) { slot.dataset.tex = tex; slot.lastElementChild.replaceChildren(piece(tex)); }
+  });
+  const words = `ŷ = ${terms.map(([v, name], i) => number(v, i).replace("\\;", " ") + name).join(" ")}`;
+  place.setAttribute("role", "math"); place.setAttribute("aria-label", words);
 }
 /** Call draw() once MathJax has loaded, if it had not yet. */
 export async function whenMaths(draw) {

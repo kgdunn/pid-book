@@ -725,8 +725,22 @@ html[data-theme="dark"] .pid-interactive {
 	text-align: center;
 }
 
-.pid-tool .pid-tool__formula mjx-container {
-	margin: 0 0.1em;
+.pid-tool__formula .term {
+	white-space: nowrap;
+}
+
+/* A number in a formula, with its widest version behind it, unseen: what stands beside it never moves. */
+.pid-tool__formula .slot {
+	display: inline-grid;
+	justify-items: end;
+}
+
+.pid-tool__formula .slot > * {
+	grid-area: 1 / 1;
+}
+
+.pid-tool__formula .slot > [aria-hidden] {
+	visibility: hidden;
 }
 
 /* Buttons with a few words before them. */

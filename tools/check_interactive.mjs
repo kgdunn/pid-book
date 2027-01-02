@@ -61,8 +61,8 @@ async function swipe(page, places) {
   await touch("touchEnd", []);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
-/** The formula that a tool shows, as it was written in LaTeX. */
-const tex = (tool) => tool.locator(".model").evaluate((e) => e.dataset.tex.replaceAll("\\;", " ").replaceAll("\\,", "").replace("\\hat{y}", "ŷ"));
+/** The model that a tool shows as a formula, and where each of its terms and names stands. */
+const tex = (tool) => tool.locator(".model").getAttribute("aria-label"), standing = (tool) => tool.locator(".model").evaluate((e) => [...e.querySelectorAll(".term, .term > *")].map((t) => { const { left, top, right } = t.getBoundingClientRect(), own = e.getBoundingClientRect(); return [left - own.left, right - own.left, top - own.top].map((v) => v.toFixed(1)); }).join());
 const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
 
 // ------------------------------------------------------------ what each tool must do
@@ -386,15 +386,19 @@ const TOOLS = {
 
   async interaction(at) {
     const { tool, check } = at, { same, text } = says(at), lines = tool.locator("canvas.lines"), all = () => Promise.all(["low", "high", "main", "interaction"].map((k) => text(`output.${k}`)));
+    let places = null;
     for (const [system, want] of [["large", ["−1%", "+11%", "+5%", "+6%"]], ["small", ["+2%", "+8%", "+5%", "+3%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
       await choose(at, `[data-system=${system}]`);
       await at.page.waitForTimeout(800);
       same(await all(), want, `the effects of the system "${system}"`);
       const [, constant, ...signed] = (await tex(tool)).match(/^ŷ = ([\d.]+) ([+-]) ([\d.]+)x_T ([+-]) ([\d.]+)x_S ([+-]) ([\d.]+)x_T x_S$/), [t, , ts] = [0, 2, 4].map((k) => Number(signed[k] + signed[k + 1]));
-      same([constant, 2 * t, 2 * ts], [{ large: 81, small: 81.5, none: 82 }[system], parseFloat(want[2]), parseFloat(want[3])], `the equation of the system "${system}"`);
+      same([Number(constant), 2 * t, 2 * ts], [{ large: 81, small: 81.5, none: 82 }[system], parseFloat(want[2]), parseFloat(want[3])], `the equation of the system "${system}"`);
+      places ??= await standing(tool);
+      same(await standing(tool), places, `the places of the terms of the equation, in the system "${system}"`);
     }
     const { width, height } = await lines.boundingBox(), spot = (x, y) => ({ x: 34 + ((x + 0.5) / 2) * (width - 44), y: 10 + (1 - (y - 64) / 36) * (height - 36) });
     await lines.dragTo(lines, { sourcePosition: spot(1, 88), targetPosition: spot(1, 70) });
+    same(await standing(tool), places, "the places of the terms of the equation, after a drag");
     const change = Number((await text("output.interaction")).replace("−", "-").replace("%", ""));
     check(Math.abs(change + 9) <= 1, `a run that is dragged down by 18 changes the interaction to ${change}%`);
     const [high, low] = [await text(".high-sum"), await text(".low-sum")].map((s) => s.match(/\d+/g).map(Number)).map(([a, b]) => a - b);
@@ -625,7 +629,7 @@ const jobs = found.flatMap((where) => [
       all.forEach((e, i) => (e.style.fontSize = `${1.5 * sizes[i]}px`));
       const texts = [], edge = tool.getBoundingClientRect().right, out = [], walk = document.createTreeWalker(tool, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden], mjx-assistive-mml")) continue;
+        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden], .slot > [aria-hidden], mjx-assistive-mml")) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         const lines = [...range.getClientRects()];

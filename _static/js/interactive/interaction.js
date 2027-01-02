@@ -1,8 +1,8 @@
 // What an interaction is. Four runs at two levels of T and S: in the plot of the two lines each run can be dragged, and the
 // four sums of the text follow. The same four numbers as a surface: its contours are straight only without interaction.
-// And as an equation, whose coefficients are half of the effects.
+// And as an equation, in which only the numbers change. Its coefficients are half of the effects.
 
-import { arrows, formula, glide, result, whenMaths, written } from "./parts.js";
+import { arrows, glide, model as writeModel, result, whenMaths, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
@@ -41,8 +41,7 @@ export default function (stage) {
         <button type="button" class="pid-tool__play"></button></div>
     </div>
     <hr class="pid-tool__rule">
-    <p class="pid-tool__formula model"></p>
-    <p class="pid-tool__hint halves"></p>`;
+    <p class="pid-tool__formula model"></p>`;
   const find = (s) => stage.querySelector(s), lines = find(".lines"), map = find(".map");
   let y = [...SYSTEMS.none], chosen = 3, plot, stop = () => {};
 
@@ -78,11 +77,7 @@ export default function (stage) {
     put("low", e.low, `${v[1]} − ${v[0]}`); put("high", e.high, `${v[3]} − ${v[2]}`);
     put("main", e.main, `the average of ${written(e.low, 0)} and ${written(e.high, 0)}`);
     put("interaction", e.interaction, `half of ${written(e.high, 0)} − ${sign(e.low)}`);
-    const b = coefficients(v), names = ["", "x_T", "x_S", "x_T x_S"], number = (a) => String(Number(Math.abs(a).toFixed(2)));
-    const terms = b.map((a, i) => `${i ? (a < 0 ? "-\\;" : "+\\;") : ""}${number(a)}${i ? `\\,${names[i]}` : ""}`);
-    formula(find(".model"), [`\\hat{y} = ${terms[0]}`, ...terms.slice(1)], `ŷ = ${b.map((a, i) => `${i ? (a < 0 ? " − " : " + ") : ""}${number(a)} ${names[i].replace(/_(.)/g, "<sub>$1</sub>")}`).join("")}`);
-    const half = (effect, a) => `${written(effect, Number.isInteger(effect) ? 0 : 1)} / 2 = ${a < 0 ? "−" : ""}${number(a)}`;
-    find(".halves").textContent = `With x = −1 at the low level and +1 at the high level, a coefficient is half of its effect: ${half(e.main, b[1])} for T, and ${half(e.interaction, b[3])} for T × S.`;
+    writeModel(find(".model"), coefficients(v).map((b, i) => [b, ["", "x_T", "x_S", "x_T x_S"][i]]), ["88.88", "88.88"]);
     for (const b of stage.querySelectorAll("[data-system]")) b.setAttribute("aria-pressed", SYSTEMS[b.dataset.system].every((s, k) => s === v[k]));
   }
   const put = (numbers) => { y = numbers; draw(); }, set = (k, value) => { y = y.map((v, i) => (i === k ? clamp(Math.round(value), 66, 97) : Math.round(v))); chosen = k; draw(); };
