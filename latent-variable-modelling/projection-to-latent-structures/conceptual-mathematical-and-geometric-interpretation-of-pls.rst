@@ -78,6 +78,18 @@ As this shows then, maximizing the covariance between :math:`\mathbf{t}_a` and :
 
 Maximizing a product does not maximize each of its factors. A PLS component gives up some of the variance it could explain in |X| (the PCA direction explains more), and some of the correlation it could have with |Y|, to make the product of the three as large as possible.
 
+.. interactive:: pca-and-pls
+	:ask: Which line describes X best, and which one predicts y?
+
+	.. figure:: ../../figures/pls/pca-pls-least-squares-directions.png
+		:align: center
+		:width: 900px
+		:alt: Above, the same 30 points in the axes x1 and x2 three times, colored by y, each time with another line through the center. The line of PCA, at 45 degrees, has the most spread: 1.265 times a correlation of 0.560 is 0.71. That of PLS, at 14 degrees, has the most covariance: 1.132 times 0.729 is 0.83. That of least squares, at -22 degrees, has the most correlation: 0.764 times 0.873 is 0.67. Below, the three as curves against the angle of the line, each with its highest point marked.
+
+		Three directions for the same observations of :math:`x_1`, :math:`x_2` and a single :math:`y`: the
+		stronger the color of a point, the higher its :math:`y`. Above each, the spread of the scores
+		times their correlation with :math:`y` gives their covariance.
+
 These scores, :math:`\mathbf{t}_a` and :math:`\mathbf{u}_a`, are found subject to the constraints that :math:`\mathbf{\mathbf{w}'_a \mathbf{w}_a} = 1.0` and :math:`\mathbf{\mathbf{c}'_a \mathbf{c}_a} = 1.0`. This is similar to PCA, where the loadings :math:`\mathbf{p}_a` were constrained to unit length. In this statement of the objective we constrain the weights for |X|, called :math:`\mathbf{w}_a`, and the loadings for |Y|, called :math:`\mathbf{c}_a`, to unit length. The :ref:`NIPALS algorithm <LVM_PLS_calculation>` finds the same directions, but keeps only :math:`\mathbf{w}_a` at unit length: it leaves :math:`\mathbf{c}_a` as the regression slopes of :math:`\mathbf{Y}_a` on :math:`\mathbf{t}_a`, so the :math:`\mathbf{c}_a` and :math:`\mathbf{u}_a` it reports differ from the unit-length versions by a scale factor.
 
 The above is the criterion that each component of the NIPALS algorithm satisfies, on the deflated matrices :math:`\mathbf{X}_a` and :math:`\mathbf{Y}_a`. A closely related variant, `known as SIMPLS <https://literature.learnche.org/item/79/simpls-an-alternative-approach-to-partial-least-squares-regression>`_, maximizes the same covariance without deflating |X| and |Y|, with the scores constrained to be orthogonal; the two give the same model for a single |y|-variable, and slightly different models for several.

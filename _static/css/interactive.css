@@ -777,6 +777,81 @@ html[data-theme="dark"] .pid-interactive {
 	text-align: center;
 }
 
+.pid-tool :is(.pid-tool__grid + .pid-tool__hint, .pid-tool__grid + .pid-tool__stack) {
+	margin-top: 0.75rem;
+}
+/* The plot and its numbers side by side, each with half of the width. */
+@container (min-width: 34rem) {
+	.pid-tool__grid.even {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+/* One term of a sum: its bar starts in the middle, to the right if the term is positive, and below it is the slider. */
+.pid-tool__slider.term {
+	gap: 0 0.5rem;
+}
+.pid-tool__slider.term .track {
+	height: 0.55rem;
+}
+.pid-tool__slider.term .track i {
+	border-radius: 0;
+	background: var(--accent);
+}
+.pid-tool__slider.term .track::after {  /* zero */
+	content: "";
+	position: absolute;
+	inset: -0.15rem auto -0.15rem 50%;
+	width: 1.5px;
+	background: var(--fg);
+}
+.pid-tool__slider.term input {
+	grid-column: 1;
+	height: 1.5rem;
+}
+.pid-tool__slider.term small {
+	min-width: 8.6em;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+/* The place of a minus sign, also where a number has none. */
+.pid-tool .sign {
+	display: inline-block;
+	width: 0.65em;
+}
+/* The second component has its own color, also on its button. */
+.pid-tool :is(.choice, .term).second {
+	--accent: var(--third);
+}
+.pid-tool__buttons.flat {
+	margin-top: 0;
+}
+/* A wide chart below the two halves of a tool; on a phone it is higher. */
+.pid-tool__below canvas.curves {
+	aspect-ratio: 4.6;
+}
+@container (max-width: 34rem) {
+	.pid-tool__below canvas.curves {
+		aspect-ratio: 2.2;
+	}
+}
+/* Four sliders in the corners of a room, the back above the front. */
+.pid-tool__room {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.25rem 1.25rem;
+	padding: 0.5rem 0.75rem;
+	border: 1.5px solid var(--muted);
+	border-radius: 0.25rem;
+}
+/* The colors of two kinds of bars. */
+.pid-tool__key.bars > span::before {
+	width: 0.9rem;
+	border-top: 0.9rem solid var(--accent);
+}
+.pid-tool__key.bars > .q2::before {
+	border-top-color: var(--fourth);
+}
 /* The proportions of a mixture, as parts of one bar that always has the same length. */
 .pid-tool__parts {
 	display: flex;

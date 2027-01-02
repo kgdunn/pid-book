@@ -53,6 +53,16 @@ The :math:`Q^2_A` is read in the same way as :math:`R^2`, but with two important
 
 The decrease appears only when each held-out value is predicted without using that value, which is what the element-wise schemes described :ref:`below <LVM_q2_rowwise_caution>` do. With the row-wise procedure just described, :math:`Q^2_A` can only increase as components are added, so it cannot show where to stop.
 
+.. interactive:: components
+	:ask: Add noise. Does Q² still find the true number of components?
+
+	.. figure:: ../../figures/pca/Q2-and-noise.png
+		:align: center
+		:width: 900px
+		:alt: Two bar charts of R2 and Q2 for one to seven components. In both, R2 rises with every component. Left, little noise: Q2 rises to 0.78 at three components, which is the true number, and then falls. Right, much noise: Q2 is highest, 0.29, at one component, and is negative from four components onwards.
+
+		Simulated data with 40 observations, 8 variables and three true components, at two levels of noise.
+
 We often see plots such as this one, redrawn by the code below for the LDPE data used later in this section. The :math:`R^2` values are recomputed; the :math:`Q^2` values are the ones Simca-P 11.5 reported from its element-wise procedure, carried as recorded data because they come from a commercial package.
 
 That package reports a *cumulative* :math:`Q^2`, which is a different statistic from the :math:`Q^2_A` defined above. It is built one component at a time. The prediction error sum of squares of component :math:`a`, :math:`\text{PRESS}_a`, is divided by :math:`\text{SS}_{a-1}`, the residual sum of squares that the model fitted with :math:`a-1` components leaves, and the cumulative value is one minus the product of these ratios (sections 16.5.5 and 16.8.1 of the SIMCA 15 User Guide):

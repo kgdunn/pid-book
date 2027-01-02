@@ -62,6 +62,18 @@ where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of t
 	:width: 750px
 	:align: center
 
+|T2| measures the distance within the model, and :ref:`SPE <LVM-interpreting-SPE-residuals>` the distance off it, so an observation can be unusual in one of them and not in the other. The figure shows three observations of the :ref:`room temperatures <LVM_room_temperature_example>`, in a model with one component.
+
+.. interactive:: t2-and-spe
+	:ask: Change the temperatures. Which of the two notices it, T² or SPE?
+
+	.. figure:: ../../figures/pca/T2-and-SPE-of-a-room.png
+		:align: center
+		:width: 900px
+		:alt: Left: 144 observations by their score t1, along the model, and their SPE, off the model, with the 95% limits. Observation 9 lies just beyond the limit for T-squared and close to the model. Observations 51 and 131 lie above the limit for SPE, near the middle of the scores. Right: the four scaled temperatures of each. Observation 9, a warm room: all four between +1.6 and +2.0. Observation 51, a dip at the front: +1.1 and +1.0 at the back, -2.6 and -2.1 at the front. Observation 131, a spike at the back left: +1.5 there, and between -1.4 and -0.7 in the other three corners.
+
+		Three of the 144 observations of the four thermometers, with the 95% limits for |T2| and SPE.
+
 
 .. _LVM-Hotellings-T2-judged-rows:
 

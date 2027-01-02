@@ -70,4 +70,17 @@ This hyperplane is really just the best approximation we can make of the origina
 
  	#.	a residual error.
 
+The swarm below has 24 observations of three variables, all centered and scaled, so that their variances add up to 3.
+
+.. interactive:: first-component
+	:ask: Turn the line through the swarm. Where do the scores vary most?
+
+	.. figure:: ../../figures/pca/first-component-and-what-is-left.png
+		:align: center
+		:width: 900px
+		:alt: Three panels, and below each a bar of length 3 that shows how the total variance is divided. Left: a swarm of 24 points in the axes x1, x2 and x3, with some line through its center and a perpendicular from each point to the line; the scores have a variance of 0.74, and the residuals have 2.26. Middle: the same swarm with the first component; the perpendiculars are shorter, the scores have 1.99 and the residuals 1.01. Right: the plane of both components, seen from the front, with t1 across and t2 up; the scores t1 have 1.99, the scores t2 have 0.82, and the residuals 0.19.
+
+		The direction with the largest variance of the scores is also the one that leaves the smallest
+		residuals. Seen straight from the front, the plane of two components is the score plot.
+
 A principal component model is one type of latent variable model. A PCA model is computed in such a way that the latent variables are oriented in the *direction that gives greatest variance* of the scores.  There are other latent variable models, but they are computed with different objectives.

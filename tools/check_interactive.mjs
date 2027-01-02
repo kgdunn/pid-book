@@ -62,7 +62,7 @@ async function swipe(page, places) {
   await touch("touchEnd", []);
 }
 /** Names, units and the columns of a data file, which are the same in every language. */
-const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|AB|AC|BC|cP|ppm|kPa|kg|min|log)\b/g;
+const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|SPE|PCA|PLS|AB|AC|BC|cP|ppm|kPa|kg|min|log)\b/g;
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 /** The model that a tool shows as a formula, and where each of its terms and names stands. */
 const tex = (tool) => tool.locator(".model").getAttribute("aria-label"), standing = (tool) => tool.locator(".model").evaluate((e) => [...e.querySelectorAll(".term, .term > *")].map((t) => { const { left, top, right } = t.getBoundingClientRect(), own = e.getBoundingClientRect(); return [left - own.left, right - own.left, top - own.top].map((v) => v.toFixed(1)); }).join());
@@ -470,6 +470,118 @@ const TOOLS = {
     check((await parts()).map(Number).every((v, i) => Math.abs(v - [0.2, 0.6, 0.2][i]) < 0.03), `the blend, dragged to 0.2, 0.6 and 0.2, is ${await parts()}`);
   },
 
+  async "first-component"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas.space"), parts = async () => (await Promise.all(["v1", "v2", "left"].map((k) => text(`output.${k}`)))).map((v) => (v === "–" ? 0 : Number(v)));
+    const sums = async () => { const [a, b, c] = await parts(); check(Math.abs(a + b + c - 3) < 0.001 && (await text("output.total")) === "3.00", `${a} + ${b} + ${c} is not 3`); };
+    await choose(at, "[data-step=first]");
+    await page.waitForTimeout(1100);
+    const hidden = await pixels(canvas);
+    await tool.locator(".reveal").click(); await page.waitForTimeout(50);
+    check((await pixels(canvas)) !== hidden, "the best line is not revealed");
+    for (const key of ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"]) for (let k = 0; k < 5; k++) { await canvas.press(key); await sums(); check((await parts())[0] <= 1.99, `a line has more variance than the first component: ${await parts()}`); }
+    await choose(at, "[data-step=second]");
+    await page.waitForTimeout(1100);
+    for (let k = 0; k < 6; k++) { await canvas.press("ArrowLeft"); await sums(); }
+    check((await parts())[0] === 1.99 && (await parts())[1] <= 0.82, `the second component: ${await parts()}`);
+    await choose(at, "[data-step=plane]");
+    await page.waitForTimeout(1900);
+    same(await parts(), [1.99, 0.82, 0.19], "the variance of both components");
+    check(await tool.locator(".reveal").isDisabled(), "there is still a line to reveal in the score plot");
+    const before = await pixels(canvas), { x, y, width, height } = await canvas.boundingBox();
+    await page.mouse.move(x + width / 2, y + height / 3); await page.mouse.down(); await page.mouse.move(x + width / 2 + 70, y + height / 3, { steps: 5 }); await page.mouse.up();
+    check((await pixels(canvas)) !== before, "a drag does not turn the view");
+    await choose(at, "[data-step=first]");  // the end of the line follows the mouse
+    await page.waitForTimeout(1100);
+    const was = await parts();
+    for (const [px, py] of [[0.75, 0.3]]) { await canvas.focus(); for (let k = 0; k < 30; k++) await canvas.press("ArrowRight"); check((await parts())[0] !== was[0], `thirty arrow keys towards ${px}, ${py} left the variance at ${was[0]}`); }
+  },
+
+  async contributions(at) {
+    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), number = (s) => Number(s.replace("−", "-"));
+    const shown = () => tool.locator("[data-term] output").allTextContents(), sums = async () => { const all = (await shown()).map(number), total = number(await text("output.total")); check(Math.abs(all.reduce((s, v) => s + v, 0) - total) < 0.001, `the contributions ${all} are not ${total}`); };
+    await choose(at, '[data-score="0"]');
+    await choose(at, '[data-pick="33"]');
+    same(await shown(), ["−0.49", "−1.03", "−1.35", "−1.12", "−0.18"], "the contributions of the text, for observation 33");
+    same([await text("output.total"), await text('[data-term="2"] small')], ["−4.17", "= 0.53 × −2.55"], "the score of observation 33");
+    check(await tool.locator(".back").isDisabled(), "there is something to undo in an observation as it was measured");
+    await slide(tool, "term-2", 0);
+    same([await text("output.total"), (await shown())[2]], ["−2.82", "0.00"], "observation 33 with an average crispiness");
+    await sums();
+    await tool.locator(".back").click();
+    await page.waitForTimeout(800);
+    same(await text("output.total"), "−4.17", "the score after the changes are undone");
+    await choose(at, '[data-pick="36"]');
+    same(await text("output.total"), "3.61", "the score of observation 36");
+    await choose(at, '[data-score="1"]');
+    await sums();
+    await choose(at, '[data-score="0"]');
+    const { width, height } = await canvas.boundingBox(), spot = (a, b) => ({ x: 34 + ((a + 5.1) / 10.2) * (width - 44), y: 10 + (1 - (b + 5.1) / 10.2) * (height - 36) });
+    await canvas.click({ position: spot(-4.17, -0.77) });
+    same(await text("output.total"), "−4.17", "a click on observation 33");
+    await canvas.dragTo(canvas, { sourcePosition: spot(-4.17, -0.77), targetPosition: spot(-2, 1) });
+    check(Math.abs(number(await text("output.total")) + 2) < 0.08, `the observation, dragged to -2, has a score of ${await text("output.total")}`);
+    await sums();
+  },
+
+  async "t2-and-spe"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), both = () => Promise.all(["accent", "ochre"].map((k) => text(`[data-meter=${k}] output`)));
+    for (const [name, want, deviation] of [["warm", ["4.17", "0.41"], "+2.02"], ["dip", ["0.50", "3.44"], "−2.63"], ["spike", ["0.25", "2.24"], "+1.47"]]) {
+      await choose(at, `[data-case=${name}]`);
+      await page.waitForTimeout(800);
+      same(await both(), want, `T2 and SPE of the case "${name}"`);
+      same(await text("output.largest"), deviation, `the most unusual thermometer of the case "${name}"`);
+      const [score, s] = (await text(".t2-sum")).replace("−", "-").match(/-?[\d.]+/g).map(Number), e = (await text(".spe-sum")).match(/\d\.\d\d/g).map(Number);
+      check(Math.abs((score / s) ** 2 - Number(want[0])) < 0.0051 && Math.abs(Math.hypot(...e) - Number(want[1])) < 0.0101, `the printed sums of the case "${name}"`);
+    }
+    for (const k of [0, 1, 2, 3]) await slide(tool, `room-${k}`, 299);  // all four as warm: along the model
+    let [t2, spe] = (await both()).map(Number);
+    check(t2 > 3.94 && spe < 2.09, `a room that is warm everywhere has T2 ${t2} and SPE ${spe}`);
+    for (const [k, v] of [294.5, 294.6, 295.1, 295].entries()) await slide(tool, `room-${k}`, v);
+    await slide(tool, "room-2", 300);  // one of them alone: off the model
+    [t2, spe] = (await both()).map(Number);
+    check(t2 < 3.93 && spe > 2.09, `one thermometer that is off has T2 ${t2} and SPE ${spe}`);
+    await choose(at, "[data-case=dip]");
+    await page.waitForTimeout(800);
+    await canvas.scrollIntoViewIfNeeded();
+    const { width, height } = await canvas.boundingBox(), spot = (a, b) => ({ x: 34 + ((a + 8) / 16) * (width - 44), y: 10 + (1 - b / 5.5) * (height - 36) });
+    await canvas.dragTo(canvas, { sourcePosition: spot(-1.243, 3.44), targetPosition: spot(5, 1) });
+    [t2, spe] = (await both()).map(Number);
+    check(Math.abs(t2 - (5 / 1.751) ** 2) < 0.5 && Math.abs(spe - 1) < 0.15, `the observation, dragged to a score of 5 and an SPE of 1, has T2 ${t2} and SPE ${spe}`);
+  },
+
+  async "pca-and-pls"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), space = tool.locator("canvas.space"), all = () => Promise.all(["accent", "third", "fourth"].map((k) => text(`[data-meter=${k}] output`)));
+    for (const [peak, want] of [[0, ["1.265", "0.560", "0.71"]], [2, ["1.132", "0.729", "0.83"]], [1, ["0.764", "0.873", "0.67"]]]) {
+      await tool.locator(`[data-peak="${peak}"]`).click();
+      await page.waitForTimeout(1100);
+      check((await tool.locator(`[data-peak="${peak}"]`).getAttribute("aria-pressed")) === "true", `button ${peak} does not show that its line is there`);
+      same(await all(), want, `the numbers of the line ${peak}`);
+      const [a, b] = (await text(".product")).match(/[\d.]+/g).map(Number);
+      check(Math.abs(a * b - Number(want[2])) < 0.0051, `the printed product ${a} x ${b}`);
+    }
+    await space.scrollIntoViewIfNeeded();
+    const { width, height } = await space.boundingBox(), spot = (angle, r = 2.75) => ({ x: 34 + ((r * Math.cos((angle * Math.PI) / 180) + 3) / 6) * (width - 44), y: 10 + (1 - (r * Math.sin((angle * Math.PI) / 180) + 3) / 6) * (height - 36) });
+    await space.dragTo(space, { sourcePosition: spot(-22), targetPosition: spot(45) });
+    check(Math.abs(Number((await all())[0]) - 1.265) < 0.004, `the line, dragged to 45 degrees, has a spread of ${(await all())[0]}`);
+  },
+
+  async components(at) {
+    const { page, tool, check } = at, { same, text } = says(at), bars = tool.locator("canvas.bars"), rest = () => page.waitForTimeout(500);
+    await choose(at, '[data-way="1"]');
+    await slide(tool, "cv-noise", 1); await rest();
+    same([await text("output.top"), await text(".values")], ["3 components", "there R² is 95% and Q² is 78%"], "the top of Q2 with little noise");
+    await slide(tool, "cv-noise", 4); await rest();
+    same([await text("output.top"), await text(".values")], ["1 component", "there R² is 47% and Q² is 29%"], "the top of Q2 with much noise");
+    const before = await pixels(bars);
+    await tool.locator(".another").click(); await rest();
+    check((await pixels(bars)) !== before, "another data set has the same bars");
+    await choose(at, '[data-way="2"]'); await rest();
+    for (const level of [0, 3, 5]) { await slide(tool, "cv-noise", level); await rest(); same(await text("output.top"), "7 components", `the row-wise Q2 at level ${level}`); }
+    const hidden = await pixels(bars);
+    await tool.locator(".reveal").click(); await rest();
+    check((await pixels(bars)) !== hidden, "the true number is not revealed");
+  },
+
   async averages(at) {
     const { tool, check } = at, { same, text } = says(at), die = tool.locator("canvas.die"), again = async () => {
       const faces = await text(".one-sum"), n = Number(await text('[for="clt-throws"]')), numbers = faces.match(/\d+/g).map(Number);
@@ -737,7 +849,7 @@ const jobs = found.flatMap((where) => [
     };
     await arrive(at);
     for (let k = 0; k < 12; k++) await look().then(() => page.waitForTimeout(400));  // as it plays
-    for (const button of await tool.locator("button").all()) if (await button.isVisible()) await button.click().then(() => page.waitForTimeout(700)).then(look);
+    for (const button of await tool.locator("button").all()) if ((await button.isVisible()) && (await button.isEnabled())) await button.click().then(() => page.waitForTimeout(700)).then(look);
     for (const slider of await tool.locator("input[type=range]").all()) {
       const id = await slider.getAttribute("id"), [low, high] = await slider.evaluate((i) => [Number(i.min), Number(i.max)]);
       for (const part of [0, 0.3, 0.7, 1]) await slide(tool, id, low + part * (high - low)).then(() => page.waitForTimeout(150)).then(look);
