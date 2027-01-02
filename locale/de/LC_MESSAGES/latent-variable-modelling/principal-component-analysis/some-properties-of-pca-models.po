@@ -157,7 +157,7 @@ msgstr ""
 "Die Varianz des Vektors :math:`\\mathbf{t}_1` ist mindestens so groß wie die Varianz des Vektors "
 ":math:`\\mathbf{t}_2`, weil wir die Komponenten bewusst auf diese Weise bestimmen. In unserer "
 "Schreibweise: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, wobei :math:`s_a` die "
-"Standardabweichung des :math:`a^\\text{th}` Scores ist."
+"Standardabweichung des :math:`a`-ten Scores ist."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

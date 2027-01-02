@@ -135,7 +135,7 @@ msgid ""
 msgstr ""
 "ベクトル :math:`\\mathbf{t}_1` の分散は、ベクトル :math:`\\mathbf{t}_2` "
 "の分散以上です。これは、成分を意図的にそのように求めるからです。本書の記号で書くと、\\ :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A` です。ここで "
-":math:`s_a` は :math:`a^\\text{th}` 番目のスコアの標準偏差です。"
+":math:`s_a` は :math:`a` 番目のスコアの標準偏差です。"
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

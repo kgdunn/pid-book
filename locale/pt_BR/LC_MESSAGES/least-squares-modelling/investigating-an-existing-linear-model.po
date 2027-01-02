@@ -506,8 +506,8 @@ msgstr ""
 " série, isto é, usar as diferenças entre valores consecutivos. A abordagem da subamostra "
 ":ref:`descrita nesta seção <LS-autocorrelation-test>` só ajuda quando a autocorrelação desaparece "
 "depois de certo número de defasagens. Em um passeio aleatório, ela não desaparece: ao tomar cada "
-":math:`k^\\text{th}` valor de um passeio aleatório, obtém-se de novo um passeio aleatório; por "
-"isso, as séries subamostradas são tão fortemente autocorrelacionadas quanto as originais."
+":math:`k`-ésimo valor de um passeio aleatório, obtém-se de novo um passeio aleatório; por isso, as"
+" séries subamostradas são tão fortemente autocorrelacionadas quanto as originais."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

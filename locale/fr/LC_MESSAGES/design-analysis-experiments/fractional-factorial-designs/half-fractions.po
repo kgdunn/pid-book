@@ -25,8 +25,8 @@ msgstr ""
 "expériences. La demi-fraction aurait 4 essais. Comme 4 essais peuvent être représentés par un plan"
 " factoriel :math:`2^2`, nous commençons par écrire le plan factoriel :math:`2^2` habituel pour 2 "
 "facteurs quelconques (nous utiliserons **A** et **B** dans cet exemple, mais vous pouvez prendre 2"
-" facteurs quelconques). Créez maintenant le :math:`3^\\text{rd}` facteur comme le produit des deux"
-" premiers, **C** = **AB**."
+" facteurs quelconques). Créez maintenant le :math:`3`\\ e facteur comme le produit des deux "
+"premiers, **C** = **AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

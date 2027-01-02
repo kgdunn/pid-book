@@ -23,7 +23,7 @@ msgstr ""
 "latentevariabelenmodel, maar dan met een andere doelfunctie. Bij PCA was de doelfunctie om elke "
 "latente variabele zo te berekenen dat deze de beschikbare variantie in :math:`\\mathbf{X}_a` het "
 "best verklaart. De index :math:`a` verwijst daarbij naar de matrix :math:`\\mathbf{X}` *voordat* "
-"de :math:`a^\\text{th}` component wordt geëxtraheerd."
+"de :math:`a`-de component wordt geëxtraheerd."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -105,8 +105,8 @@ msgid ""
 "For PCA, for the :math:`a^\\text{th}` component, we can calculate the scores as follows (we are "
 "projecting the values in :math:`\\mathbf{X}_a` onto the loading direction :math:`\\mathbf{p}_a`):"
 msgstr ""
-"Bij PCA kunnen we de scores voor de :math:`a^\\text{th}` component als volgt berekenen (we "
-"projecteren de waarden in :math:`\\mathbf{X}_a` op de ladingsrichting :math:`\\mathbf{p}_a`):"
+"Bij PCA kunnen we de scores voor de :math:`a`-de component als volgt berekenen (we projecteren de "
+"waarden in :math:`\\mathbf{X}_a` op de ladingsrichting :math:`\\mathbf{p}_a`):"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

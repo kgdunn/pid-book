@@ -91,9 +91,8 @@ msgid ""
 msgstr ""
 "基本的な考え方は、行列 |X| を行の :math:`G` 個のグループに分けることです。行はランダムに選ぶべきですが、順番に選ぶこともよくあります。行 1 はグループ 1 に、行 2 はグループ"
 " 2 に入れる、というようにします。最初のグループに属する行を集めて :math:`\\mathbf{X}_{(1)}` "
-"という新しい行列を作り、ほかのすべてのグループの残りの行は残しておいて、グループ :math:`\\mathbf{X}_{(-1)}` と呼びます。したがって一般に、\\ "
-":math:`g^\\text{th}` 番目のグループについて、行列 |X| を :math:`\\mathbf{X}_{(g)}` と :math:`\\mathbf{X}_{(-g)}` "
-"に分けることができます。"
+"という新しい行列を作り、ほかのすべてのグループの残りの行は残しておいて、グループ :math:`\\mathbf{X}_{(-1)}` と呼びます。したがって一般に、\\ :math:`g` "
+"番目のグループについて、行列 |X| を :math:`\\mathbf{X}_{(g)}` と :math:`\\mathbf{X}_{(-g)}` に分けることができます。"
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst
 msgid ""

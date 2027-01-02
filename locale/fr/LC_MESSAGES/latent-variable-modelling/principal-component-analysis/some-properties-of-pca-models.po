@@ -158,7 +158,7 @@ msgstr ""
 "La variance du vecteur :math:`\\mathbf{t}_1` est au moins aussi grande que celle du vecteur "
 ":math:`\\mathbf{t}_2`. En effet, nous cherchons volontairement les composantes de cette manière. "
 "Dans notre notation : :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, où :math:`s_a` est l'écart "
-"type du score :math:`a^\\text{th}`."
+"type du score :math:`a`."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

@@ -20,8 +20,8 @@ msgid ""
 ":math:`\\mathbf{X}` *before* extracting the :math:`a^\\text{th}` component."
 msgstr ""
 "이제 PCA와 PCR을 통해 잠재변수의 개념에 익숙해졌으므로, PLS를 잠재변수 모형으로 해석할 수 있습니다. 다만 PLS는 목적함수가 다릅니다. PCA의 목적함수는 각 "
-"잠재변수가 :math:`\\mathbf{X}_a`\\ 에 있는 분산을 가장 잘 설명하도록 계산하는 것이었습니다. 여기서 아래 첨자 :math:`a`\\ 는 "
-":math:`a^\\text{th}`\\ 번째 성분을 추출하기 **전**\\ 의 행렬 :math:`\\mathbf{X}`\\ 를 가리킵니다."
+"잠재변수가 :math:`\\mathbf{X}_a`\\ 에 있는 분산을 가장 잘 설명하도록 계산하는 것이었습니다. 여기서 아래 첨자 :math:`a`\\ 는 :math:`a`\\"
+" 번째 성분을 추출하기 **전**\\ 의 행렬 :math:`\\mathbf{X}`\\ 를 가리킵니다."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -93,7 +93,7 @@ msgid ""
 "For PCA, for the :math:`a^\\text{th}` component, we can calculate the scores as follows (we are "
 "projecting the values in :math:`\\mathbf{X}_a` onto the loading direction :math:`\\mathbf{p}_a`):"
 msgstr ""
-"PCA의 :math:`a^\\text{th}`\\ 번째 성분에 대해 스코어는 다음과 같이 계산할 수 있습니다(:math:`\\mathbf{X}_a`\\ 의 값을 로딩 방향 "
+"PCA의 :math:`a`\\ 번째 성분에 대해 스코어는 다음과 같이 계산할 수 있습니다(:math:`\\mathbf{X}_a`\\ 의 값을 로딩 방향 "
 ":math:`\\mathbf{p}_a` 위로 투영하는 것입니다)."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst

@@ -135,7 +135,7 @@ msgid ""
 msgstr ""
 "벡터 :math:`\\mathbf{t}_1`\\ 의 분산은 벡터 :math:`\\mathbf{t}_2`\\ 의 분산보다 크거나 같습니다. 성분을 의도적으로 이렇게 찾기 "
 "때문입니다. 우리의 표기법으로는 :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ 이며, 여기서 :math:`s_a`\\ 는 "
-":math:`a^\\text{th}`\\ 번째 스코어의 표준편차입니다."
+":math:`a`\\ 번째 스코어의 표준편차입니다."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

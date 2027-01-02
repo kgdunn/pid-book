@@ -315,14 +315,14 @@ msgid ""
 "Let :math:`y_{i,1}` and :math:`y_{i,2}` be the two response values for each of the "
 ":math:`i^\\text{th}` runs, where :math:`i=1, 2, \\ldots, 2^k`."
 msgstr ""
-":math:`y_{i,1}` と :math:`y_{i,2}` を、\\ :math:`i^\\text{th}` 番目の実験の二つの応答の値とします。ここで :math:`i=1, 2, "
-"\\ldots, 2^k` です。"
+":math:`y_{i,1}` と :math:`y_{i,2}` を、\\ :math:`i` 番目の実験の二つの応答の値とします。ここで :math:`i=1, 2, \\ldots, "
+"2^k` です。"
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
 "The mean response for the :math:`i^\\text{th}` run is :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
 "0.5\\,y_{i,2}`."
-msgstr ":math:`i^\\text{th}` 番目の実験の応答の平均は :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}` です。"
+msgstr ":math:`i` 番目の実験の応答の平均は :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}` です。"
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""

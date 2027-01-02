@@ -57,8 +57,7 @@ msgstr ""
 "En otra sección usamos :ref:`conceptos geométricos <LVM_mathematical_geometric_derivation>` para "
 "mostrar que podemos escribir :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` y obtener así todas las "
 "puntuaciones de una sola vez. En esta sección graficamos valores de las columnas de "
-":math:`\\mathbf{T}`. En particular, para una sola observación y para el componente "
-":math:`a^\\text{th}`:"
+":math:`\\mathbf{T}`. En particular, para una sola observación y para el componente :math:`a`:"
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

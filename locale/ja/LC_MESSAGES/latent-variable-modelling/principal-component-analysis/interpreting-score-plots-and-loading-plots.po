@@ -49,7 +49,7 @@ msgid ""
 msgstr ""
 ":ref:`別の節では幾何学的な考え方 <LVM_mathematical_geometric_derivation>`\\ を使い、\\ :math:`\\mathbf{T} = "
 "\\mathbf{X}\\mathbf{P}` と書けること、つまりすべてのスコアの値を一度に求められることを示しました。この節でプロットするのは、\\ :math:`\\mathbf{T}` "
-"の列の値です。具体的には、一つの観測の :math:`a^\\text{th}` 番目の成分については、次のようになります。"
+"の列の値です。具体的には、一つの観測の :math:`a` 番目の成分については、次のようになります。"
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

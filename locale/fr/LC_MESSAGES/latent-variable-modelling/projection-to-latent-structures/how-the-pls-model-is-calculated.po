@@ -134,7 +134,7 @@ msgstr ""
 "C'est un tour de l'algorithme NIPALS. Nous itérons sur ces 4 étapes fléchées jusqu'à ce que le "
 "vecteur :math:`\\mathbf{u}_a` ne change plus beaucoup. À la convergence, nous enregistrons ces 4 "
 "vecteurs : :math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` et :math:`\\mathbf{u}_a`, qui "
-"définissent ensemble la composante :math:`a^{\\text{th}}`."
+"définissent ensemble la composante :math:`a`."
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""
@@ -186,10 +186,10 @@ msgid ""
 msgstr ""
 "Comme il s'agit d'une régression, si nous disposons à l'avenir d'un vecteur de scores, "
 ":math:`\\mathbf{t}_a`, nous pouvons prédire chaque colonne de :math:`\\mathbf{X}_a` à l'aide de la"
-" pente correspondante dans :math:`\\mathbf{p}_a`. Pour la colonne :math:`k^\\text{th}`, notre "
-"prédiction de la colonne :math:`\\mathbf{X}_k` est donc le produit de la pente, :math:`p_{k,a}`, "
-"et du vecteur de scores, :math:`\\mathbf{t}_a`. Nous pouvons aussi prédire simplement toute la "
-"matrice en une seule opération : :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+" pente correspondante dans :math:`\\mathbf{p}_a`. Pour la colonne :math:`k`, notre prédiction de "
+"la colonne :math:`\\mathbf{X}_k` est donc le produit de la pente, :math:`p_{k,a}`, et du vecteur "
+"de scores, :math:`\\mathbf{t}_a`. Nous pouvons aussi prédire simplement toute la matrice en une "
+"seule opération : :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""

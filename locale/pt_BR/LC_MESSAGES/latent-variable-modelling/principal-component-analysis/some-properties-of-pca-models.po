@@ -154,7 +154,7 @@ msgstr ""
 "A variância do vetor :math:`\\mathbf{t}_1` é pelo menos tão grande quanto a variância do vetor "
 ":math:`\\mathbf{t}_2`. Isso ocorre porque encontramos os componentes dessa maneira "
 "intencionalmente. Na nossa notação: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, em que "
-":math:`s_a` é o desvio padrão do :math:`a^\\text{th}` escore."
+":math:`s_a` é o desvio padrão do :math:`a`-ésimo escore."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

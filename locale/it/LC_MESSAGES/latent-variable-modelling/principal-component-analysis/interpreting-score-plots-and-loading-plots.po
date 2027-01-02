@@ -58,7 +58,7 @@ msgstr ""
 "<LVM_mathematical_geometric_derivation>` per mostrare che si può scrivere :math:`\\mathbf{T} = "
 "\\mathbf{X}\\mathbf{P}` e ottenere tutti i valori di score in una volta sola. In questa sezione si"
 " rappresentano nei grafici i valori delle colonne di :math:`\\mathbf{T}`. In particolare, per una "
-"singola osservazione e per l':math:`a^\\text{th}` componente:"
+"singola osservazione e per l':math:`a`-esima componente:"
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

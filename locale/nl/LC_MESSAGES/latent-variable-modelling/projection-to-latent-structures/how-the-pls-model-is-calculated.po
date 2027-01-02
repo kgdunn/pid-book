@@ -131,7 +131,7 @@ msgstr ""
 "Dit is één ronde van het NIPALS-algoritme. We herhalen deze 4 pijlstappen totdat de vector "
 ":math:`\\mathbf{u}_a` niet veel meer verandert. Na convergentie slaan we deze 4 vectoren op: "
 ":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` en :math:`\\mathbf{u}_a`. Samen definiëren ze "
-"de :math:`a^{\\text{th}}` component."
+"de :math:`a`-de component."
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""
@@ -183,10 +183,10 @@ msgid ""
 msgstr ""
 "Omdat het een regressie is, kunnen we, als we in de toekomst een vector met scores, "
 ":math:`\\mathbf{t}_a`, hebben, elke kolom van :math:`\\mathbf{X}_a` voorspellen met de "
-"bijbehorende helling in :math:`\\mathbf{p}_a`. Voor de :math:`k^\\text{th}` kolom is onze "
-"voorspelling van kolom :math:`\\mathbf{X}_k` dus het product van de helling, :math:`p_{k,a}`, en "
-"de scorevector, :math:`\\mathbf{t}_a`. Of we voorspellen eenvoudigweg de hele matrix in één "
-"bewerking: :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+"bijbehorende helling in :math:`\\mathbf{p}_a`. Voor de :math:`k`-de kolom is onze voorspelling van"
+" kolom :math:`\\mathbf{X}_k` dus het product van de helling, :math:`p_{k,a}`, en de scorevector, "
+":math:`\\mathbf{t}_a`. Of we voorspellen eenvoudigweg de hele matrix in één bewerking: "
+":math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""

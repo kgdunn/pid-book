@@ -49,7 +49,7 @@ msgid ""
 msgstr ""
 ":ref:`다른 절의 기하학적 개념 <LVM_mathematical_geometric_derivation>`\\ 을 사용하여, :math:`\\mathbf{T} = "
 "\\mathbf{X}\\mathbf{P}`\\ 로 쓰면 모든 스코어 값을 한 번에 얻을 수 있음을 보였습니다. 이 절에서는 :math:`\\mathbf{T}`\\ 의 열에 있는"
-" 값을 그립니다. 구체적으로 하나의 관측값에 대해 :math:`a^\\text{th}`\\ 번째 성분은 다음과 같습니다."
+" 값을 그립니다. 구체적으로 하나의 관측값에 대해 :math:`a`\\ 번째 성분은 다음과 같습니다."
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

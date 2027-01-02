@@ -156,7 +156,7 @@ msgstr ""
 "La varianza del vettore :math:`\\mathbf{t}_1` è grande almeno quanto la varianza del vettore "
 ":math:`\\mathbf{t}_2`. Questo perché le componenti vengono trovate intenzionalmente in questo "
 "modo. Nella nostra notazione: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, dove :math:`s_a` è la"
-" deviazione standard dell':math:`a^\\text{th}` score."
+" deviazione standard dell':math:`a`-esimo score."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""

@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "半分式设计有 :math:`\\frac{1}{2}2^k = 2^{k-1}` 次实验。但应该省略哪一半实验呢？以 :math:`2^3` 完全析因设计为例，它有 8 次实验，其半分式有 4 "
 "次实验。由于 4 次实验可以用一个 :math:`2^2` 析因设计来表示，我们先为任意 2 个因子写出通常的 :math:`2^2` 析因设计（本例使用 **A** 和 **B**\\ "
-"，但您可以使用任意 2 个因子）。然后用前两个因子的乘积构造第三个（\\ :math:`3^\\text{rd}`\\ ）因子，即 **C** = **AB**\\ 。"
+"，但您可以使用任意 2 个因子）。然后用前两个因子的乘积构造第三个（\\ :math:`3`\\ ）因子，即 **C** = **AB**\\ 。"
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

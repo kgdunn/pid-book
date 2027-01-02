@@ -81,7 +81,7 @@ msgstr "원자료, 중심화한 뒤, 중심화와 척도화를 한 뒤의 상자
 msgid ""
 "Centering removes any bias terms from the data by subtracting the mean value from each column in "
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
-msgstr "중심화는 행렬 |X|\\ 의 각 열에서 평균값을 빼어 데이터의 치우침 항을 제거합니다. :math:`k^\\text{th}`\\ 번째 열에 대해서는 다음과 같습니다."
+msgstr "중심화는 행렬 |X|\\ 의 각 열에서 평균값을 빼어 데이터의 치우침 항을 제거합니다. :math:`k`\\ 번째 열에 대해서는 다음과 같습니다."
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

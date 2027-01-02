@@ -46,8 +46,8 @@ msgid ""
 "particular, for a single observation, for the :math:`a^\\text{th}` component:"
 msgstr ""
 "我们曾在\\ :ref:`另一节中利用几何概念 <LVM_mathematical_geometric_derivation>`\\ 说明，可以写出 :math:`\\mathbf{T} = "
-"\\mathbf{X}\\mathbf{P}`\\ ，从而一次得到所有的得分值。本节绘制的是 :math:`\\mathbf{T}` 各列中的值。具体来说，对于单个观测的第 "
-":math:`a^\\text{th}` 个成分："
+"\\mathbf{X}\\mathbf{P}`\\ ，从而一次得到所有的得分值。本节绘制的是 :math:`\\mathbf{T}` 各列中的值。具体来说，对于单个观测的第 :math:`a` "
+"个成分："
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

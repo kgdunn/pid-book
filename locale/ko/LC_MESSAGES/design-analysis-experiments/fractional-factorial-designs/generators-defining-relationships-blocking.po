@@ -29,9 +29,9 @@ msgid ""
 "**A**, **B**, **C** and **D**. The half-fraction has :math:`\\frac{1}{2} 2^4 = 2^3 = 8` "
 "experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
 msgstr ""
-":math:`2^k` 요인 설계의 절반 부분 설계에서는 처음 :math:`k-1`\\ 개의 요인을 먼저 적은 다음, 마지막 :math:`k^\\text{th}`\\ 번째 요인을"
-" 앞의 :math:`k-1`\\ 개 요인의 곱으로 **생성**\\ 한다는 점을 떠올리십시오. 요인이 **A**, **B**, **C**, **D**\\ 인 :math:`2^4`"
-" 절반 부분 설계를 생각해 봅시다. 이 절반 부분 설계의 실험은 :math:`\\frac{1}{2} 2^4 = 2^3 = 8`\\ 회이므로, 요인 **A**, **B**, "
+":math:`2^k` 요인 설계의 절반 부분 설계에서는 처음 :math:`k-1`\\ 개의 요인을 먼저 적은 다음, 마지막 :math:`k`\\ 번째 요인을 앞의 "
+":math:`k-1`\\ 개 요인의 곱으로 **생성**\\ 한다는 점을 떠올리십시오. 요인이 **A**, **B**, **C**, **D**\\ 인 :math:`2^4` 절반 "
+"부분 설계를 생각해 봅시다. 이 절반 부분 설계의 실험은 :math:`\\frac{1}{2} 2^4 = 2^3 = 8`\\ 회이므로, 요인 **A**, **B**, "
 "**C**\\ 의 :math:`2^3` 요인 설계를 적은 다음 아래와 같이 놓습니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst

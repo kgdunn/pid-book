@@ -118,8 +118,8 @@ msgid ""
 "define the :math:`a^{\\text{th}}` component."
 msgstr ""
 "这是 NIPALS 算法的一轮计算。我们反复进行这 4 个箭头所示的步骤，直到 :math:`\\mathbf{u}_a` 向量变化很小。收敛之后，存储这 4 个向量：\\ "
-":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` 和 :math:`\\mathbf{u}_a`\\ ，它们共同定义第 "
-":math:`a^{\\text{th}}` 个成分。"
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` 和 :math:`\\mathbf{u}_a`\\ ，它们共同定义第 :math:`a` "
+"个成分。"
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""
@@ -163,9 +163,9 @@ msgid ""
 " :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
 msgstr ""
 "由于这是一个回归，所以如果将来有一个得分向量 :math:`\\mathbf{t}_a`\\ ，就可以用 :math:`\\mathbf{p}_a` 中相应的斜率系数预测 "
-":math:`\\mathbf{X}_a` 的每一列。因此，对于第 :math:`k^\\text{th}` 列，\\ :math:`\\mathbf{X}_k` 列的预测值是斜率系数 "
-":math:`p_{k,a}` 与得分向量 :math:`\\mathbf{t}_a` 的乘积。或者，可以用一次运算预测整个矩阵：\\ :math:`\\widehat{\\mathbf{X}} "
-"= \\mathbf{t}_a\\mathbf{p}'_a`\\ 。"
+":math:`\\mathbf{X}_a` 的每一列。因此，对于第 :math:`k` 列，\\ :math:`\\mathbf{X}_k` 列的预测值是斜率系数 :math:`p_{k,a}` "
+"与得分向量 :math:`\\mathbf{t}_a` 的乘积。或者，可以用一次运算预测整个矩阵：\\ :math:`\\widehat{\\mathbf{X}} = "
+"\\mathbf{t}_a\\mathbf{p}'_a`\\ 。"
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid ""

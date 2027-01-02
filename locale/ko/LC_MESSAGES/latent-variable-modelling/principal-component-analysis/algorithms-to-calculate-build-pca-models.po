@@ -221,9 +221,8 @@ msgstr ""
 "여기서 행렬 :math:`\\mathbf{P}`\\ 도 정규직교 행렬입니다. 따라서 전처리한 행렬 |X|\\ 의 SVD를 구한 다음 :math:`\\mathbf{P} = "
 "\\mathbf{V}`, :math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`\\ 로 놓으면 PCA 모형을 얻을 수 있습니다. "
 ":math:`\\mathbf{\\Sigma}`\\ 의 대각항의 제곱이 고윳값이므로, 이 값들이 각 주성분의 분산을 알려 줍니다: :math:`\\sigma_a^2 = "
-"\\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = (N-1)\\,s_a^2`. 여기서 :math:`s_a^2`\\ 은 "
-":math:`a^\\text{th}`\\ 번째 스코어의 분산입니다. 이 값들은 :ref:`고윳값 분해 <LVM-eigenvalue-decomposition>`\\ 에서와 "
-"마찬가지로 스크리 그림으로 나타낼 수 있습니다."
+"\\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = (N-1)\\,s_a^2`. 여기서 :math:`s_a^2`\\ 은 :math:`a`\\ 번째 "
+"스코어의 분산입니다. 이 값들은 :ref:`고윳값 분해 <LVM-eigenvalue-decomposition>`\\ 에서와 마찬가지로 스크리 그림으로 나타낼 수 있습니다."
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
@@ -271,8 +270,8 @@ msgid ""
 "first component. The matrix |X| that we deal with below is the :ref:`preprocessed "
 "<LVM_preprocessing>`, usually centered and scaled matrix, not the raw data."
 msgstr ""
-"여기서는 :math:`a^\\text{th}`\\ 번째 성분에 대한 알고리즘을 보여 주며, 첫 번째 성분에서는 :math:`a=1`\\ 입니다. 아래에서 다루는 행렬 |X|\\"
-" 는 원자료가 아니라 :ref:`전처리한 <LVM_preprocessing>` 행렬, 보통은 중심화하고 척도화한 행렬입니다."
+"여기서는 :math:`a`\\ 번째 성분에 대한 알고리즘을 보여 주며, 첫 번째 성분에서는 :math:`a=1`\\ 입니다. 아래에서 다루는 행렬 |X|\\ 는 원자료가 아니라"
+" :ref:`전처리한 <LVM_preprocessing>` 행렬, 보통은 중심화하고 척도화한 행렬입니다."
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
@@ -342,7 +341,7 @@ msgid ""
 ":math:`i^\\text{th}` row:"
 msgstr ""
 "다음 단계는 |X|\\ 의 모든 행을 정규화한 이 로딩 벡터에 대해 회귀시키는 것입니다. 아래 그림에서 볼 수 있듯이, 이 선형회귀에서는 매번 |X|\\ 의 행이 "
-"|y|-변수이고 로딩 벡터가 |x|-변수입니다. 회귀계수는 그 :math:`i^\\text{th}`\\ 번째 행의 스코어 값이 됩니다."
+"|y|-변수이고 로딩 벡터가 |x|-변수입니다. 회귀계수는 그 :math:`i`\\ 번째 행의 스코어 값이 됩니다."
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
@@ -383,8 +382,8 @@ msgid ""
 "|X|:"
 msgstr ""
 "수렴하면 스코어 벡터 :math:`\\mathbf{t}_a`\\ 와 로딩 벡터 :math:`\\mathbf{p}_a`\\ 를 각각 행렬 :math:`\\mathbf{T}`\\ "
-"와 :math:`\\mathbf{P}`\\ 의 :math:`a^\\text{th}`\\ 번째 열로 저장합니다. 그런 다음 행렬 |X|\\ 를 디플레이션합니다. 이 중요한 "
-"단계에서는 이 성분(:math:`\\mathbf{t}_a`\\ 와 :math:`\\mathbf{p}_a`)이 포착한 변동을 |X|\\ 에서 제거합니다."
+"와 :math:`\\mathbf{P}`\\ 의 :math:`a`\\ 번째 열로 저장합니다. 그런 다음 행렬 |X|\\ 를 디플레이션합니다. 이 중요한 단계에서는 이 "
+"성분(:math:`\\mathbf{t}_a`\\ 와 :math:`\\mathbf{p}_a`)이 포착한 변동을 |X|\\ 에서 제거합니다."
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""

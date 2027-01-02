@@ -102,7 +102,7 @@ msgstr ""
 "in Gruppe 1, Zeile 2 kommt in Gruppe 2 und so weiter. Wir können die Zeilen der ersten Gruppe in "
 "einer neuen Matrix :math:`\\mathbf{X}_{(1)}` sammeln und alle Zeilen aller anderen Gruppen "
 "zurücklassen, die wir als Gruppe :math:`\\mathbf{X}_{(-1)}` bezeichnen. Allgemein können wir für "
-"die :math:`g^\\text{th}` Gruppe die Matrix |X| also in :math:`\\mathbf{X}_{(g)}` und "
+"die :math:`g`-te Gruppe die Matrix |X| also in :math:`\\mathbf{X}_{(g)}` und "
 ":math:`\\mathbf{X}_{(-g)}` aufteilen."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst

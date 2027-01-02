@@ -102,23 +102,23 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"Quindi :math:`t_{i,1}` è il valore di score dell':math:`i^\\text{th}` osservazione lungo la prima "
-"componente, ed è una combinazione lineare dell':math:`i^\\text{th}` riga di dati, "
+"Quindi :math:`t_{i,1}` è il valore di score dell':math:`i`-esima osservazione lungo la prima "
+"componente, ed è una combinazione lineare dell':math:`i`-esima riga di dati, "
 ":math:`\\mathbf{x}_i`, con il vettore di direzione |p1|. Si noti che nella combinazione lineare ci"
 " sono :math:`K` termini: ognuna delle :math:`K` variabili *contribuisce* allo score complessivo."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
-msgstr "Il secondo valore di score dell':math:`i^\\text{th}` osservazione si calcola in modo simile:"
+msgstr "Il secondo valore di score dell':math:`i`-esima osservazione si calcola in modo simile:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "And so on, for the third and subsequent components. We can compactly write in matrix form for the "
 ":math:`i^\\text{th}` observation that:"
 msgstr ""
-"E così via, per la terza componente e le successive. Per l':math:`i^\\text{th}` osservazione si "
-"può scrivere in forma matriciale compatta:"
+"E così via, per la terza componente e le successive. Per l':math:`i`-esima osservazione si può "
+"scrivere in forma matriciale compatta:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

@@ -85,6 +85,9 @@ def test_the_words_of_an_equation_may_change_and_nothing_else():
     assert not same_equation(english, english.replace("Upper limit", "Upper_limit"))
     label = r"\underbrace{\mathbf{t}_\text{new}}_{\text{expected to be small}} + x_{\text{new}}"
     assert split_equation(label)[1] == ["expected to be small"]
+    assert marks(r"the :math:`i^\text{th}` row") == marks(r"de :math:`i`-de rij")
+    assert marks(r"the :math:`i^{\text{th}}` row") == marks(r"第 :math:`i` 行")
+    assert marks(r"the :math:`i^\text{th}` row") != marks(r"de :math:`j`-de rij")
     assert marks(r"a :math:`\text{size of 3}`") == marks(r"o :math:`\text{tamanho de 3}`")
     assert marks(r"a :math:`\text{size of 3}`") != marks(r"o :math:`\text{tamanho de 4}`")
 

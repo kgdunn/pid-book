@@ -23,7 +23,7 @@ msgstr ""
 "PLS como un modelo de variables latentes, pero con una función objetivo distinta. En el PCA, la "
 "función objetivo consistía en calcular cada variable latente de modo que explicara lo mejor "
 "posible la varianza disponible en :math:`\\mathbf{X}_a`, donde el subíndice :math:`a` se refiere a"
-" la matriz :math:`\\mathbf{X}` *antes* de extraer el componente :math:`a^\\text{th}`."
+" la matriz :math:`\\mathbf{X}` *antes* de extraer el componente :math:`a`."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -103,9 +103,8 @@ msgid ""
 "For PCA, for the :math:`a^\\text{th}` component, we can calculate the scores as follows (we are "
 "projecting the values in :math:`\\mathbf{X}_a` onto the loading direction :math:`\\mathbf{p}_a`):"
 msgstr ""
-"En el PCA, para el componente :math:`a^\\text{th}`, podemos calcular las puntuaciones como sigue "
-"(proyectamos los valores de :math:`\\mathbf{X}_a` sobre la dirección de las cargas "
-":math:`\\mathbf{p}_a`):"
+"En el PCA, para el componente :math:`a`, podemos calcular las puntuaciones como sigue (proyectamos"
+" los valores de :math:`\\mathbf{X}_a` sobre la dirección de las cargas :math:`\\mathbf{p}_a`):"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

@@ -57,8 +57,7 @@ msgstr ""
 "Usamos :ref:`conceitos geométricos em outra seção <LVM_mathematical_geometric_derivation>` para "
 "mostrar que podemos escrever :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` e obter todos os valores"
 " de escore de uma só vez. Nesta seção, colocamos em gráficos os valores das colunas de "
-":math:`\\mathbf{T}`. Em particular, para uma única observação e para o :math:`a^\\text{th}` "
-"componente:"
+":math:`\\mathbf{T}`. Em particular, para uma única observação e para o :math:`a`-ésimo componente:"
 
 #: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
 msgid ""

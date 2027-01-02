@@ -155,7 +155,7 @@ msgstr ""
 "De variantie van de vector :math:`\\mathbf{t}_1` is minstens zo groot als de variantie van de "
 "vector :math:`\\mathbf{t}_2`. Dat komt doordat we de componenten bewust op deze manier bepalen. In"
 " onze notatie: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, waarbij :math:`s_a` de "
-"standaardafwijking van de :math:`a^\\text{th}` score is."
+"standaardafwijking van de :math:`a`-de score is."
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
