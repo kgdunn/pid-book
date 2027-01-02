@@ -3,7 +3,7 @@
 // one in the text, and shows which runs go into an estimate; the sum is printed. The eight results are those of the
 // three-factor example of the chapter, with its temperature as A, its chemical as B and its stirring speed as C.
 
-import { arrows, measure, meter, written } from "./parts.js";
+import { arrows, measure, meter, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { frame, redrawOn, turnable } from "./plot.js";
 
@@ -25,17 +25,17 @@ const sumOf = (runs, k) => {
 export default function (stage) {
   const choice = (kind, key, name) => `<button type="button" class="choice" data-${kind}="${key}">${name}</button>`;
   stage.style = "--A: var(--accent); --B: var(--accent); --C: var(--accent)";
-  stage.innerHTML = `<div class="pid-tool__buttons">${choice("design", "all", "All 8 runs")}${choice("design", "plus", "4 runs: C = AB")}${choice("design", "minus", "4 runs: C = −AB")}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${choice("design", "all", t("All 8 runs"))}${choice("design", "plus", t("4 runs: {0}", "C = AB"))}${choice("design", "minus", t("4 runs: {0}", "C = −AB"))}</div>
     <div class="pid-tool__grid">
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.15; touch-action: pan-y pinch-zoom; cursor: grab" aria-label="The eight runs at the corners of a cube. The arrow keys turn it."></canvas></div>
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.15; touch-action: pan-y pinch-zoom; cursor: grab" aria-label="${t("The eight runs at the corners of a cube. The arrow keys turn it.")}"></canvas></div>
       <div class="pid-tool__side">
         ${FACTORS.map((k) => meter(k, k, `<span class="alias-${k}"></span>`)).join("")}
-        <div class="pid-tool__buttons titled"><span>The coefficient for</span><div>${FACTORS.map((k) => choice("factor", k, k)).join("")}</div><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons titled"><span>${t("The coefficient for")}</span><div>${FACTORS.map((k) => choice("factor", k, k)).join("")}</div><button type="button" class="pid-tool__play"></button></div>
         <div class="pid-tool__stack"><p class="pid-tool__equation sum"></p>${FACTORS.map((k) => `<p class="pid-tool__equation" aria-hidden="true">${sumOf(RUNS, k)}</p>`).join("")}</div>
       </div>
     </div>
-    <p class="pid-tool__key"><span class="plain"><b style="color: var(--accent)">Blue</b>: <span class="named"></span> is high. <b style="color: var(--ochre)">Orange</b>: it is low. Gray: not run. The numbers are the results, y. The mark on a bar: from all 8 runs</span></p>`;
+    <p class="pid-tool__key levels"><span class="plain">${t("<b>Blue</b>: {0} is high. <b>Orange</b>: it is low. Gray: not run. The numbers are the results, y. The mark on a bar: from all 8 runs", `<span class="named"></span>`)}</span></p>`;
   const find = (s) => stage.querySelector(s), canvas = find("canvas");
   let design = "all", factor = "A", turn = [...TURN], time = 0, plot;
 
@@ -64,7 +64,7 @@ export default function (stage) {
     for (const k of FACTORS) {
       const own = coefficient(RUNS, k), estimate = coefficient(runs, k), other = coefficient(RUNS, OTHER[k].join("")) * (design === "minus" ? -1 : 1);
       measure(stage, k, written(estimate, 2), Math.abs(estimate) / LONGEST, Math.abs(own) / LONGEST);
-      find(`.alias-${k}`).textContent = design === "all" ? `${OTHER[k].join("")} is separate: ${written(other, 2)}` : `${k} ${design === "minus" ? "−" : "+"} ${OTHER[k].join("")}: ${written(own, 2)} ${other < 0 ? "−" : "+"} ${Math.abs(other).toFixed(2)}`;
+      find(`.alias-${k}`).textContent = design === "all" ? t("{0} is separate: {1}", OTHER[k].join(""), written(other, 2)) : `${k} ${design === "minus" ? "−" : "+"} ${OTHER[k].join("")}: ${written(own, 2)} ${other < 0 ? "−" : "+"} ${Math.abs(other).toFixed(2)}`;
     }
     find(".named").textContent = factor;
     find(".sum").textContent = sumOf(runs, factor);

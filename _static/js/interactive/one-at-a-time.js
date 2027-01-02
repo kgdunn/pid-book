@@ -4,7 +4,7 @@
 // not interact, and the method finds the top. The other is the one of the text, a narrow, curved ridge, and there it never
 // comes close. From the base case of the text the experimenter makes the same eight runs in both.
 
-import { arrows, notches, result } from "./parts.js";
+import { arrows, notches, result, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
@@ -75,31 +75,31 @@ export function everywhere(conversion = curved) {
 
 export default function (stage) {
   const choice = (kind, key, name) => `<button type="button" class="choice" data-${kind}="${key}">${name}</button>`;
-  stage.innerHTML = `<div class="pid-tool__buttons">${choice("process", "simple", "Simple process")}${choice("process", "curved", "Severe curvature")}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${choice("process", "simple", t("Simple process"))}${choice("process", "curved", t("Severe curvature"))}</div>
     <div class="pid-tool__grid">
-      <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="map" data-main tabindex="0" role="application" style="aspect-ratio: 1.15" aria-label="The runs on a map of temperature and substrate concentration. The arrow keys move the base case."></canvas>
-        <p class="pid-tool__axis">Temperature [K]</p>
-        ${notches("ofat-runs", "Runs done", [...Array(MOST + 1).keys()], 0)}</div>
+      <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="map" data-main tabindex="0" role="application" style="aspect-ratio: 1.15" aria-label="${t("The runs on a map of temperature and substrate concentration. The arrow keys move the base case.")}"></canvas>
+        <p class="pid-tool__axis">${t("Temperature [K]")}</p>
+        ${notches("ofat-runs", t("Runs done"), [...Array(MOST + 1).keys()], 0)}</div>
       <div class="pid-tool__side">
-        <div><canvas data-sees="T" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against temperature, for the runs that changed the temperature"></canvas>
-          <p class="pid-tool__axis">Temperature [K]</p></div>
-        <div><canvas data-sees="S" role="img" style="aspect-ratio: 1.75" aria-label="Conversion against substrate concentration, for the runs that changed it"></canvas>
-          <p class="pid-tool__axis">Substrate [g/L]</p></div>
+        <div><canvas data-sees="T" role="img" style="aspect-ratio: 1.75" aria-label="${t("Conversion against temperature, for the runs that changed the temperature")}"></canvas>
+          <p class="pid-tool__axis">${t("Temperature [K]")}</p></div>
+        <div><canvas data-sees="S" role="img" style="aspect-ratio: 1.75" aria-label="${t("Conversion against substrate concentration, for the runs that changed it")}"></canvas>
+          <p class="pid-tool__axis">${t("Substrate [g/L]")}</p></div>
       </div>
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        <div class="pid-tool__buttons">${choice("first", "T", "Temperature first")}${choice("first", "S", "Substrate first")}</div>
-        <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">Reveal true surface</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons">${choice("first", "T", t("Temperature first"))}${choice("first", "S", t("Substrate first"))}</div>
+        <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">${t("Reveal true surface")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
-        ${result("found", "Best run so far", '<span class="found-at"></span>')}
-        ${result("top", "Highest possible", '<span class="top-at"></span>')}
+        ${result("found", t("Best run so far"), '<span class="found-at"></span>')}
+        ${result("top", t("Highest possible"), '<span class="top-at"></span>')}
         ${result("any", '<span class="any-name"></span>', '<span class="any-at"></span>')}
       </div>
     </div>
-    <p class="pid-tool__hint">Drag the base case inside the shaded region, where the process runs today.</p>`;
+    <p class="pid-tool__hint">${t("Drag the base case inside the shaded region, where the process runs today.")}</p>`;
   const find = (s) => stage.querySelector(s), map = find(".map"), sliding = find("#ofat-runs"), sees = Object.fromEntries(["T", "S"].map((k) => [k, find(`[data-sees=${k}]`)]));
   const known = Object.fromEntries(Object.entries(PROCESSES).map(([key, { conversion, levels }]) => {
     const ends = everywhere(conversion).sort((a, b) => a - b);
@@ -130,10 +130,10 @@ export default function (stage) {
     }
     plot.ring(base.T, base.S, c.ochre, 10); plot.dot(base.T, base.S, c.ochre, 5);
     const beside = first === "S";  // the first runs then go up and down from it
-    plot.text(base.T, base.S, "Base case", c.ochre, beside ? "left" : "center", beside ? [16, 5] : [0, py(base.S) < 40 ? 26 : -17]);
+    plot.text(base.T, base.S, t("Base case"), c.ochre, beside ? "left" : "center", beside ? [16, 5] : [0, py(base.S) < 40 ? 26 : -17]);
     if (done) { plot.ctx.beginPath(); plot.ctx.arc(px(best.T), py(best.S), 11, 0, 2 * Math.PI); plot.ctx.strokeStyle = pink; plot.ctx.lineWidth = 2.5; plot.ctx.stroke(); }
     if (open) plot.dot(BEST.T, BEST.S, pink, name === "simple" ? 4 : 6);  // in the simple process a run may lie on it
-    plot.text(X[0], Y[1], "Substrate concentration [g/L]", c.fg, "left", [8, 14]);
+    plot.text(X[0], Y[1], t("Substrate concentration [g/L]"), c.fg, "left", [8, 14]);
 
     const values = [base, ...runs].map((p) => conversion(p.T, p.S)), lowest = Math.min(55, ...values.map((y) => Math.floor(y / 5) * 5)), top = Math.max(74, ...values.map((y) => y + 5)), grid = top - lowest > 40 ? 20 : top - lowest > 20 ? 10 : 5;
     for (const [axis, [low, high], ticks] of [["T", X, [320, 340, 360]], ["S", Y, [0, 0.5, 1, 1.5, 2]]]) {
@@ -148,20 +148,20 @@ export default function (stage) {
         const peak = seen.reduce((a, b) => (b.y > a.y ? b : a));
         if (seen.length > 1) { chart.ctx.beginPath(); chart.ctx.arc(chart.px(peak[axis]), chart.py(peak.y), 9, 0, 2 * Math.PI); chart.ctx.strokeStyle = pink; chart.ctx.lineWidth = 2; chart.ctx.stroke(); }
       }
-      chart.text(low, top, "Conversion [%]", c.fg, "left", [6, 12]);
+      chart.text(low, top, t("Conversion [%]"), c.fg, "left", [6, 12]);
     }
 
     sliding.value = done;
-    find('[for="ofat-runs"]').textContent = `${done} of ${runs.length}`;
+    find('[for="ofat-runs"]').textContent = t("{0} of {1}", done, runs.length);
     find("output.found").textContent = `${best.y.toFixed(1)}%`;
-    find(".found-at").textContent = `at ${best.T.toFixed(0)} K and ${best.S.toFixed(2)} g/L`;
+    find(".found-at").textContent = t("at {0} K and {1} g/L", best.T.toFixed(0), best.S.toFixed(2));
     find("output.top").textContent = open ? `${BEST.y.toFixed(1)}%` : "?";
-    find(".top-at").textContent = open ? `at ${BEST.T.toFixed(0)} K and ${BEST.S.toFixed(2)} g/L: the pink dot` : "an experimenter does not know it";
+    find(".top-at").textContent = open ? t("at {0} K and {1} g/L: the pink dot", BEST.T.toFixed(0), BEST.S.toFixed(2)) : t("an experimenter does not know it");
     // For the simple process the worst end counts, and for the other the best one.
     const works = name === "simple";
-    find(".any-name").textContent = works ? "Unluckiest start" : "Luckiest start";
+    find(".any-name").textContent = works ? t("Unluckiest start") : t("Luckiest start");
     find("output.any").textContent = open ? `${(works ? own.least : own.most).toFixed(1)}%` : "?";
-    find(".any-at").textContent = `of ${own.starts} in the shaded region; half end ${works ? "above" : "below"} ${own.half.toFixed(1)}%`;
+    find(".any-at").textContent = works ? t("of {0} in the shaded region; half end above {1}%", own.starts, own.half.toFixed(1)) : t("of {0} in the shaded region; half end below {1}%", own.starts, own.half.toFixed(1));
     find(".reveal").setAttribute("aria-pressed", open);
     for (const [kind, now] of [["first", first], ["process", name]]) for (const b of stage.querySelectorAll(`[data-${kind}]`)) b.setAttribute("aria-pressed", b.dataset[kind] === now);
   }

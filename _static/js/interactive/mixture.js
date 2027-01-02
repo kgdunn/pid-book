@@ -1,7 +1,7 @@
 // The proportions of a mixture add up to 1, so none of them changes alone. Raise one ingredient, and the blend moves along
 // the dashed line from its corner: the other two shrink, and keep their ratio (the Cox direction of the text).
 
-import { arrows, result, slider } from "./parts.js";
+import { arrows, result, slider, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 
@@ -21,20 +21,20 @@ export function rounded(blend) {
 }
 
 export default function (stage) {
-  stage.innerHTML = `<div class="pid-tool__buttons">${NAMES.map((n, i) => `<button type="button" class="choice" data-which="${i}">Change ${n}</button>`).join("")}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${NAMES.map((n, i) => `<button type="button" class="choice" data-which="${i}">${t("Change {0}", n)}</button>`).join("")}</div>
     <div class="pid-tool__grid">
-    <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.2" aria-label="A triangle with a pure ingredient at each corner, and the blend as a point in it. The up and down arrow keys change the chosen ingredient, left and right choose another."></canvas>
+    <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: 1.2" aria-label="${t("A triangle with a pure ingredient at each corner, and the blend as a point in it. The up and down arrow keys change the chosen ingredient, left and right choose another.")}"></canvas>
       ${slider("mix-part", '<span class="part-name"></span>', { min: 0, max: 1, step: 0.01, value: 0.3 })}</div>
     <div class="pid-tool__side">
-      <p>One blend</p>
-      <div class="pid-tool__parts" role="img" aria-label="The three proportions as parts of one bar">${NAMES.map((n, i) => `<i data-part="${i}"><b></b></i>`).join("")}</div>
+      <p>${t("One blend")}</p>
+      <div class="pid-tool__parts" role="img" aria-label="${t("The three proportions as parts of one bar")}">${NAMES.map((n, i) => `<i data-part="${i}"><b></b></i>`).join("")}</div>
       ${NAMES.map((n, i) => result(`x${i}`, `<b style="color: var(--${["accent", "ochre", "third"][i]})">${n}</b>`, "")).join("")}
-      ${result("total", "Their sum", '<span class="sum"></span>')}
+      ${result("total", t("Their sum"), '<span class="sum"></span>')}
       ${result("ratio", '<span class="ratio-name"></span>', '<span class="ratio-note"></span>')}
       <button type="button" class="pid-tool__play"></button>
     </div></div>
-    <p class="pid-tool__hint">Drag the point to start from another blend.</p>`;
+    <p class="pid-tool__hint">${t("Drag the point to start from another blend.")}</p>`;
   const find = (s) => stage.querySelector(s), canvas = find("canvas"), sliding = find("#mix-part");
   let base = [...START], which = 0, blend = [...START], time = 0, plot;  // `base` holds the ratio, also when the blend is at a corner
   const place = ([a, , c]) => [c + a / 2 , a * HIGH];  // x1 at the top, x2 at the bottom left, x3 at the bottom right
@@ -57,14 +57,14 @@ export default function (stage) {
     const shown = rounded(blend), others = [0, 1, 2].filter((k) => k !== which);
     shown.forEach((v, i) => { const part = find(`[data-part="${i}"]`); part.style.flexGrow = Math.max(blend[i], 0.0001); part.style.background = colours[i]; part.firstChild.textContent = blend[i] > 0.08 ? NAMES[i] : ""; find(`output.x${i}`).textContent = v; });
     sliding.value = blend[which];
-    find(".part-name").textContent = `Proportion of ${NAMES[which]}`;
+    find(".part-name").textContent = t("Proportion of {0}", NAMES[which]);
     find('[for="mix-part"]').textContent = blend[which].toFixed(2);
     find("output.total").textContent = "1";
     find(".sum").textContent = shown.join(" + ");
     const [p, q] = others.map((k) => base[k]);
     find(".ratio-name").textContent = `${NAMES[others[0]]} / ${NAMES[others[1]]}`;
     find("output.ratio").textContent = q > 1e-9 ? (p / q).toFixed(2) : "–";
-    find(".ratio-note").textContent = `the same for every ${NAMES[which]}`;
+    find(".ratio-note").textContent = t("the same for every {0}", NAMES[which]);
     for (const b of stage.querySelectorAll("[data-which]")) b.setAttribute("aria-pressed", Number(b.dataset.which) === which);
   }
   const change = (value) => { blend = raise(base, which, clamp(value, 0, 1)); draw(); };

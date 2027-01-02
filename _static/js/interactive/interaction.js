@@ -2,15 +2,16 @@
 // four sums of the text follow. The same four numbers as a surface: its contours are straight only without interaction.
 // And as an equation, in which only the numbers change. Its coefficients are half of the effects.
 
-import { arrows, glide, model as writeModel, result, whenMaths, written } from "./parts.js";
+import { arrows, glide, model as writeModel, result, t, whenMaths, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
 
 /** The conversion [%] of the four runs in standard order: (T, S) = (low, low), (high, low), (low, high), (high, high).
  *  The small interaction is the system of the text. The other two have the same main effects, 5% for T and 7% for S, so that
- *  only the interaction changes: with another system the lines changed places too, and the contours their direction. */
-export const SYSTEMS = { none: [76, 81, 83, 88], small: [77, 79, 81, 89], large: [78, 77, 79, 90] };
+ *  only the interaction changes: with another system the lines changed places too, and the contours their direction. Before
+ *  them, a system in which T has no effect at all. */
+export const SYSTEMS = { flat: [81, 81, 88, 88], none: [76, 81, 83, 88], small: [77, 79, 81, 89], large: [78, 77, 79, 90] };
 const Y = [64, 100];
 
 /** The effect of T at each level of S, their average, and half their difference. */
@@ -26,30 +27,30 @@ export const coefficients = ([ll, hl, lh, hh]) => [ll + hl + lh + hh, hl + hh - 
 
 export default function (stage) {
   const choice = (key, name) => `<button type="button" class="choice" data-system="${key}">${name}</button>`;
-  stage.innerHTML = `<div class="pid-tool__buttons">${choice("none", "No interaction")}${choice("small", "Small interaction")}${choice("large", "Large interaction")}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${choice("flat", t("No temperature effect"))}${choice("none", t("No interaction"))}${choice("small", t("Small interaction"))}${choice("large", t("Large interaction"))}</div>
     <div class="pid-tool__pair">
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="lines" data-main tabindex="0" role="application" aria-label="Conversion against temperature, one line for each substrate concentration. The up and down arrow keys move the chosen run, and left and right choose another."></canvas>
-        <p class="pid-tool__axis">Temperature, T</p></div>
-      <div><canvas class="map" role="img" aria-label="Contours of the conversion between the four runs"></canvas>
-        <p class="pid-tool__axis">Temperature, T</p></div>
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="lines" data-main tabindex="0" role="application" aria-label="${t("Conversion against temperature, one line for each substrate concentration. The up and down arrow keys move the chosen run, and left and right choose another.")}"></canvas>
+        <p class="pid-tool__axis">${t("Temperature, T")}</p></div>
+      <div><canvas class="map" role="img" aria-label="${t("Contours of the conversion between the four runs")}"></canvas>
+        <p class="pid-tool__axis">${t("Temperature, T")}</p></div>
     </div>
     <hr class="pid-tool__rule">
     <div class="pid-tool__under">
-      <div class="pid-tool__side" style="--own: var(--accent)">${result("low", "Effect of T at low S", '<span class="low-sum"></span>')}${result("high", "Effect of T at high S", '<span class="high-sum"></span>')}</div>
-      <div class="pid-tool__side">${result("main", "Main effect of T", '<span class="main-sum"></span>')}${result("interaction", "Interaction T × S", '<span class="interaction-sum"></span>')}
+      <div class="pid-tool__side" style="--own: var(--accent)">${result("low", t("Effect of T at low S"), '<span class="low-sum"></span>')}${result("high", t("Effect of T at high S"), '<span class="high-sum"></span>')}</div>
+      <div class="pid-tool__side">${result("main", t("Main effect of T"), '<span class="main-sum"></span>')}${result("interaction", t("Interaction T × S"), '<span class="interaction-sum"></span>')}
         <button type="button" class="pid-tool__play"></button></div>
     </div>
     <hr class="pid-tool__rule">
     <p class="pid-tool__formula model"></p>`;
   const find = (s) => stage.querySelector(s), lines = find(".lines"), map = find(".map");
-  let y = [...SYSTEMS.none], chosen = 3, plot, stop = () => {};
+  let y = [...SYSTEMS.flat], chosen = 3, plot, stop = () => {};
 
   function draw() {
     const v = y.map(Math.round), e = effects(v);  // the sums use the numbers that are shown
-    plot = frame(lines, { x: [-0.5, 1.5], y: Y, xTicks: [[0, "low"], [1, "high"]], yTicks: [70, 80, 90] });
+    plot = frame(lines, { x: [-0.5, 1.5], y: Y, xTicks: [[0, t("low")], [1, t("high")]], yTicks: [70, 80, 90] });
     const { c } = plot;
-    for (const [from, colour, name] of [[0, c.accent, "low S"], [2, c.ochre, "high S"]]) {
+    for (const [from, colour, name] of [[0, c.accent, t("low S")], [2, c.ochre, t("high S")]]) {
       plot.line([[0, y[from]], [1, y[from + 1]]], colour, 3);
       for (const k of [0, 1]) {
         plot.dot(k, y[from + k], colour, 8);
@@ -59,7 +60,7 @@ export default function (stage) {
       const above = y[from] + y[from + 1] >= y[(from + 2) % 4] + y[(from + 3) % 4], rises = y[from + 1] > y[from];
       plot.text(0.5, (y[from] + y[from + 1]) / 2, name, colour, above === rises ? "right" : "left", [above === rises ? -4 : 4, above ? -10 : 18]);  // on the side where the line is not
     }
-    plot.text(-0.5, Y[1], "Conversion [%]", c.fg, "left", [8, 14]);
+    plot.text(-0.5, Y[1], t("Conversion [%]"), c.fg, "left", [8, 14]);
 
     const own = frame(map, { x: [-1.45, 1.45], y: [-1.45, 1.45] }), surface = model(y), wide = Math.max(...y) - Math.min(...y), step = wide > 24 ? 5 : wide > 10 ? 2 : 1;
     drawContours(own, contours(surface, Array.from({ length: 120 }, (_, i) => i * step).filter((l) => l > Math.min(...y) && l < Math.max(...y)), [-1, 1], [-1, 1], 24), c.muted, {});
@@ -75,8 +76,8 @@ export default function (stage) {
     const put = (key, value, sum) => { find(`output.${key}`).textContent = `${written(value, Number.isInteger(value) ? 0 : 1, true)}%`; find(`.${key}-sum`).textContent = sum; };
     const sign = (a) => (a < 0 ? `(${written(a, 0)})` : written(a, 0));
     put("low", e.low, `${v[1]} − ${v[0]}`); put("high", e.high, `${v[3]} − ${v[2]}`);
-    put("main", e.main, `the average of ${written(e.low, 0)} and ${written(e.high, 0)}`);
-    put("interaction", e.interaction, `half of ${written(e.high, 0)} − ${sign(e.low)}`);
+    put("main", e.main, t("the average of {0} and {1}", written(e.low, 0), written(e.high, 0)));
+    put("interaction", e.interaction, t("half of {0} − {1}", written(e.high, 0), sign(e.low)));
     writeModel(find(".model"), coefficients(v).map((b, i) => [b, ["", "x_T", "x_S", "x_T x_S"][i]]), ["88.88", "88.88"]);
     for (const b of stage.querySelectorAll("[data-system]")) b.setAttribute("aria-pressed", SYSTEMS[b.dataset.system].every((s, k) => s === v[k]));
   }
@@ -88,7 +89,7 @@ export default function (stage) {
     move(k, _, py) { stop(); set(k, plot.iy(py)); },
   });
   arrows(lines, (dx, dy) => { stop(); dy ? set(chosen, y[chosen] + dy) : (chosen = (chosen + dx + 4) % 4); });
-  tour(stage, [SYSTEMS.none, SYSTEMS.small, SYSTEMS.large, SYSTEMS.small], {
+  tour(stage, [SYSTEMS.flat, SYSTEMS.none, SYSTEMS.small, SYSTEMS.large], {
     now: () => y, put, move: 2400, hold: 2600,
     where: () => ({ x: spot(3)[0], y: spot(3)[1], above: true }), end: () => put(y.map(Math.round)),
   });

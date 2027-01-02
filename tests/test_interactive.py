@@ -807,11 +807,12 @@ def test_interaction_gives_the_effects_of_the_text(tmp_path_factory):
         np.testing.assert_allclose(system["surface"], [*system["y"], at @ b])
     assert got["small"]["y"] == [77, 79, 81, 89]
     assert [got["small"][k] for k in ("low", "high", "main", "interaction")] == [2, 8, 5, 3]
-    assert [got[k]["interaction"] for k in ("none", "small", "large")] == [0, 3, 6]
-    # Only the interaction changes: the main effects are those of the text.
-    for system in got.values():
+    assert [got[k]["interaction"] for k in ("flat", "none", "small", "large")] == [0, 0, 3, 6]
+    # Only the interaction changes: the main effects are those of the text. In the first system T has none.
+    assert [got["flat"][k] for k in ("low", "high", "main")] == [0, 0, 0]
+    for name, system in got.items():
         low_low, high_low, low_high, high_high = system["y"]
-        assert system["main"] == 5
+        assert system["main"] == (0 if name == "flat" else 5)
         assert (low_high + high_high - low_low - high_low) / 2 == 7
 
 

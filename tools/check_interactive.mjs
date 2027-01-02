@@ -62,7 +62,7 @@ async function swipe(page, places) {
   await touch("touchEnd", []);
 }
 /** Names, units and the columns of a data file, which are the same in every language. */
-const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|cP|ppm|kPa|kg|min|log)\b/g;
+const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|AB|AC|BC|cP|ppm|kPa|kg|min|log)\b/g;
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 /** The model that a tool shows as a formula, and where each of its terms and names stands. */
 const tex = (tool) => tool.locator(".model").getAttribute("aria-label"), standing = (tool) => tool.locator(".model").evaluate((e) => [...e.querySelectorAll(".term, .term > *")].map((t) => { const { left, top, right } = t.getBoundingClientRect(), own = e.getBoundingClientRect(); return [left - own.left, right - own.left, top - own.top].map((v) => v.toFixed(1)); }).join());
@@ -390,12 +390,12 @@ const TOOLS = {
   async interaction(at) {
     const { tool, check } = at, { same, text } = says(at), lines = tool.locator("canvas.lines"), all = () => Promise.all(["low", "high", "main", "interaction"].map((k) => text(`output.${k}`)));
     let places = null;
-    for (const [system, want] of [["large", ["−1%", "+11%", "+5%", "+6%"]], ["small", ["+2%", "+8%", "+5%", "+3%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
+    for (const [system, want] of [["large", ["−1%", "+11%", "+5%", "+6%"]], ["small", ["+2%", "+8%", "+5%", "+3%"]], ["flat", ["0%", "0%", "0%", "0%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
       await choose(at, `[data-system=${system}]`);
       await at.page.waitForTimeout(800);
       same(await all(), want, `the effects of the system "${system}"`);
       const [, constant, ...signed] = (await tex(tool)).match(/^ŷ = ([\d.]+) ([+-]) ([\d.]+)x_T ([+-]) ([\d.]+)x_S ([+-]) ([\d.]+)x_T x_S$/), [t, , ts] = [0, 2, 4].map((k) => Number(signed[k] + signed[k + 1]));
-      same([Number(constant), 2 * t, 2 * ts], [{ large: 81, small: 81.5, none: 82 }[system], parseFloat(want[2]), parseFloat(want[3])], `the equation of the system "${system}"`);
+      same([Number(constant), 2 * t, 2 * ts], [{ large: 81, small: 81.5, flat: 84.5, none: 82 }[system], parseFloat(want[2]), parseFloat(want[3])], `the equation of the system "${system}"`);
       places ??= await standing(tool);
       same(await standing(tool), places, `the places of the terms of the equation, in the system "${system}"`);
     }
@@ -432,6 +432,9 @@ const TOOLS = {
       await slide(tool, "rsm-steps", steps);
       same([await text("output.promised"), await text("output.gives")], [model, run], `step ${steps} from the place "${place}"`);
     }
+    // Behind the later places the earlier ones stay, in gray: run 5 of the text, just beside the grid line at 330 K.
+    const drawn = () => map.evaluate((c) => { const k = devicePixelRatio, w = c.clientWidth - 44, h = c.clientHeight - 36; return c.getContext("2d").getImageData((34 + (15 / 37) * w + 2.5) * k, (10 + (1 - (1.359 - 0.25) / 2.5) * h) * k, 1, 1).data[3]; });
+    for (const [place, gray] of [["first", false], ["second", true], ["axial", true]]) { await choose(at, `[data-place=${place}]`); await slide(tool, "rsm-steps", 0); if (place !== "first") check((await drawn()) > 0 === gray, `the place "${place}" does not show the runs before it`); }
     same(await tex(tool), "ŷ = 688.0 + 12.99x_T - 39.07x_S - 2.25x_T x_S - 4.19x_T^2 - 12.19x_S^2", "the quadratic model of the text");
     const hidden = await pixels(map);
     await tool.locator(".reveal").click();

@@ -712,6 +712,15 @@ html[data-theme="dark"] .pid-interactive {
 	text-align: right;
 }
 
+/* The two levels of a factor, named in the colors of their points. */
+.pid-tool__key.levels b:first-of-type {
+	color: var(--accent);
+}
+
+.pid-tool__key.levels b:last-of-type {
+	color: var(--ochre);
+}
+
 /* A light line between the parts of a tool. */
 .pid-tool .pid-tool__rule {
 	height: 0;
