@@ -69,7 +69,9 @@ written into `<head>` by the `html-page-context` handler in
 valid HTML, the script still loaded, it just doesn't do anything.
 
 On the stats page the snippet also carries `pages`, the names of every
-page of the build. Phase 4b uses it.
+page of the build in every language, and `languages`, the name of each
+language by its folder (`{"": "English", "es/": "Español", ...}`).
+Phase 4b uses both.
 
 ## Section 1 — path normalisation
 
@@ -398,15 +400,23 @@ ships that mount point, so the whole function is a no-op on every
 other page.
 
 When the mount is present, the function reads the same
-`sparklines.json` the sidebar uses and fills five mounts:
+`sparklines.json` the sidebar uses and fills six mounts:
 
 | Mount point | What's rendered |
 |---|---|
 | `#pid-stats-daily` | The daily totals across all pages as a line chart, with a two-handle slider on its x-axis and buttons for the last 7, 30 and 90 days. The handles select a **window** of days, shaded in the chart. |
 | `#pid-stats-summary` | Four "big number" cards for the window: reads, pages read, days, and the reads per day against the other days. |
+| `#pid-stats-languages` | The reads in the window in each language. Only on the English page, `/pid/stats`. |
 | `#pid-stats-movers` | The 10 pages whose reads in the window differ most from what their other days predict. |
 | `#pid-stats-top` | The 20 pages with the most reads in the window. |
 | `#pid-stats-bottom` | The 10 pages with the fewest reads in the window. |
+
+A page that exists in several languages has one row, with the reads of
+all of them added together, and the sidebar of each of them shows that
+same sum: a new translation does not look unread. `folderOf()` and
+`pageOf()` split a key such as `es/stats` into the language and the page;
+`es/index` is the start address `/pid/es/`, and counts as `es/contents`.
+A reader who opens a page in two languages on one day counts twice.
 
 Each table row links to `/pid/<pagename>` (with `/index` stripped, so
 `data-visualization/index` → `/pid/data-visualization/`) and carries a
