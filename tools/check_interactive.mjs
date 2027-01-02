@@ -15,11 +15,13 @@ import { launch, serve } from "./site.mjs";
 
 const { values: args, positionals: only } = parseArgs({ allowPositionals: true, options: { site: { type: "string", default: "_build/html" } } });
 const SITE = resolve(args.site);
-const found = readdirSync(SITE, { recursive: true, withFileTypes: true })
+const all = readdirSync(SITE, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && !extname(f.name))
   .map((f) => relative(SITE, join(f.parentPath, f.name)))
   .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })))
   .filter(({ name }) => !only.length || only.includes(name));
+// The same page in another language has the same tools (`make html` builds those editions): there they only have to start.
+const translated = ({ path }) => /^[a-z]{2}(-[a-z]{2})?\//.test(path), found = all.filter((where) => !translated(where)), editions = all.filter(translated);
 if (!found.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
 
 const { server, base } = await serve(SITE);
@@ -624,6 +626,7 @@ const jobs = found.flatMap((where) => [
     }, slow);
   },
 ].map((job) => () => job().catch((e) => problems.push(`${where.name}: ${String(e).slice(0, 400)}`))));
+jobs.push(...editions.map((where) => () => open(where, {}, arrive).catch((e) => problems.push(`${where.name} does not start on ${where.path}: ${String(e).slice(0, 200)}`))));
 await Promise.all(Array.from({ length: 5 }, async () => {  // a few at a time, so that timing means something
   for (let job = jobs.shift(); job; job = jobs.shift()) await job();
 }));
