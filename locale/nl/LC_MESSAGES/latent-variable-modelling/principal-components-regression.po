@@ -16,8 +16,8 @@ msgid ""
 "Principal component regression (PCR) is an alternative to multiple linear regression (MLR) and has"
 " many advantages over MLR."
 msgstr ""
-"Hoofdcomponentenregressie (PCR, Engels *principal component regression*) is een alternatief voor "
-"meervoudige lineaire regressie (MLR) en heeft daarvan verschillende voordelen."
+"Hoofdcomponentenregressie (PCR) is een alternatief voor meervoudige lineaire regressie (MLR) en "
+"heeft veel voordelen ten opzichte van MLR."
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
@@ -175,9 +175,9 @@ msgid ""
 "vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
 "leads, by MLR, to y."
 msgstr ""
-"Twee blokschema's. Meervoudige lineaire regressie: de N bij K matrix X leidt via MLR tot de N bij "
-"1 vector y. Hoofdcomponentenregressie: X leidt via PCA tot de N bij A scorematrix T, die via MLR "
-"tot y leidt."
+"Twee blokschema's. Meervoudige lineaire regressie: de N-bij-K-matrix X leidt via MLR tot de "
+"N-bij-1-vector y. Hoofdcomponentenregressie: X leidt via PCA tot de N-bij-A-scorematrix T, die via"
+" MLR tot y leidt."
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
