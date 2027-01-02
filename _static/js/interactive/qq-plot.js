@@ -46,7 +46,7 @@ export default function (stage) {
       </div>
       <div class="pid-tool__side">
         <p class="pid-tool__note one answer" style="min-height: 3em" aria-live="polite"></p>
-        <div class="pid-tool__buttons"><button type="button" class="reveal">Show the distribution</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">Reveal true distribution</button><button type="button" class="pid-tool__play"></button></div>
         <p class="pid-tool__hint">If the data are normal, the points follow the line. Those outside the dashed 95% envelope are orange.</p>
       </div>
     </div>`;
@@ -90,13 +90,13 @@ export default function (stage) {
     find("output.up").textContent = written(p.actual);
     find(".up-sum").textContent = `number ${at + 1} of ${m.n}, from small to large`;
     find(".answer").textContent = name === "yields" ? "The ten batch yields of the text, standardized." : open ? `Sample ${name} comes from ${NAMES[name]}.` : `Sample ${name}: 50 standardized values. Does it come from a normal distribution?`;
-    find(".reveal").disabled = name === "yields" || open;
+    find(".reveal").disabled = name === "yields"; find(".reveal").setAttribute("aria-pressed", open);
     for (const b of stage.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", b.dataset.sample === name);
   }
   const pick = (k) => { const part = (at + 0.5) / made[name].n; [name, open] = [k, false]; at = clamp(Math.floor(part * made[k].n), 0, made[k].n - 1); draw(); };
   for (const b of stage.querySelectorAll("[data-sample]")) b.addEventListener("click", () => pick(b.dataset.sample));
   sliding.addEventListener("input", () => { at = Number(sliding.value) - 1; draw(); });
-  find(".reveal").addEventListener("click", () => { open = true; draw(); });
+  find(".reveal").addEventListener("click", () => { open = !open; draw(); });
   arrows(canvas, (dx, dy) => { const { n } = made[name]; at = (at + dx + dy + n) % n; draw(); });  // after the last point comes the first
   const order = Object.keys(data);
   autoplay(stage, {

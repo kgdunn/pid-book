@@ -401,6 +401,10 @@ const TOOLS = {
       await reveal.click();
       await page.waitForTimeout(50);
       check((await text(".answer")).includes(distribution) && (await pixels(canvas)) !== before, `sample ${sample} does not show its distribution`);
+      await reveal.click();
+      await page.waitForTimeout(50);
+      check((await text(".answer")).endsWith("?") && (await pixels(canvas)) === before, `a second press does not hide the distribution of sample ${sample}`);
+      await reveal.click();  // the next sample starts with its own hidden
     }
   },
 
