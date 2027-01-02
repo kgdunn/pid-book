@@ -13,7 +13,17 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from translation_checks import MARKUP, image_texts, marks, messages, numbers, same_numbers
+from translation_checks import (
+    MARKUP,
+    image_texts,
+    is_equation,
+    marks,
+    messages,
+    numbers,
+    same_equation,
+    same_numbers,
+    split_equation,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,6 +45,9 @@ def test_a_translation_keeps_the_equations_links_and_numbers(language, path):
     pairs = messages(path)
     assert pairs
     for english, text in pairs:
+        if is_equation(english):
+            assert same_equation(english, text), english[:60]
+            continue
         assert marks(text) == marks(english), english[:60]
         assert same_numbers(english, text, language), english[:60]
 
@@ -57,6 +70,19 @@ def test_code_in_a_paragraph_is_compared_as_code_and_not_as_numbers():
     assert numbers("Il limite, ``ppf(0.975, df=11)``, vale 2,2.", "it") == numbers(english, "en")
     assert marks("Il limite, ``ppf(0.975, df=11)``, vale 2,2.") == marks(english)
     assert marks("Il limite, ``ppf(0,975, df=11)``, vale 2,2.") != marks(english)
+
+
+def test_the_words_of_an_equation_may_change_and_nothing_else():
+    english = r"\text{PCR}_\text{new} = \frac{\text{Upper limit} - \text{LSL}}{6\sigma} \,\text{kg}"
+    assert split_equation(english)[1] == ["Upper limit"]  # not a symbol, a subscript or a unit
+    assert is_equation(english) and not is_equation(f"The ratio :math:`{english}`.")
+    assert same_equation(english, english.replace("Upper limit", "Limite superior"))
+    assert same_equation(english, english.replace("Upper limit", "规格上限"))
+    assert not same_equation(english, english.replace("LSL", "LIE"))
+    assert not same_equation(english, english.replace("6", "3"))
+    assert not same_equation(english, english.replace("Upper limit", "Upper_limit"))
+    assert marks(r"a :math:`\text{size of 3}`") == marks(r"o :math:`\text{tamanho de 3}`")
+    assert marks(r"a :math:`\text{size of 3}`") != marks(r"o :math:`\text{tamanho de 4}`")
 
 
 def test_an_equation_with_a_smaller_than_sign_is_compared_whole():

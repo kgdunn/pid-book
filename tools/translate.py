@@ -54,7 +54,15 @@ import polib
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 from pydantic import BaseModel, ValidationError
-from translation_checks import MARKUP, image_texts, marks, same_numbers
+from translation_checks import (
+    MARKUP,
+    image_texts,
+    is_equation,
+    marks,
+    same_equation,
+    same_numbers,
+    split_equation,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGLISH = ROOT / "_build" / "locale"
@@ -133,12 +141,13 @@ class Corrections(BaseModel):
 
 
 def has_words(english: str) -> bool:
-    """Whether a message needs a translation: not an equation, a number or a piece of code."""
-    outside = CODE.sub(" ", re.sub(r":[\w+.-]+:(?=`)", " ", english)).replace("\\ ", " ")
-    if english == "IE=EmulateIE7" or (
-        "`" not in english and re.search(r"\\[a-zA-Z]{2,}|\\\\", outside)
-    ):
+    """Whether a message needs a translation: not a number, a piece of code or an equation in symbols."""
+    if english == "IE=EmulateIE7":
         return False
+    if is_equation(english):
+        return bool(split_equation(english)[1])
+    if any(split_equation(equation)[1] for equation in re.findall(r":math:`([^`]*)`", english)):
+        return True
     visible = re.sub(r":math:`[^`]*`|``[^`]*``", " ", english)
     visible = re.sub(r":(?:ref|factorial|doc|index):", "", visible)
     return bool(re.search(r"[a-z]{2,}|[A-Z][a-z]+|\b(?:NO|YES|OR|AND|LOW|HIGH|MAX|MIN)\b", visible))
@@ -281,6 +290,8 @@ def tidy(text: str, language: str, *, plain: bool = False) -> str:
 
     ``plain`` is for a text without markup.
     """
+    if is_equation(text):
+        return text
     text = re.sub(r"(<(?:https?|mailto)[^>`]+>`)_(?!_)", r"\1__", " ".join(text.split("\n")))
 
     def spaces(part: str) -> str:
@@ -310,6 +321,13 @@ def problems(gap: Gap, text: str, language: str) -> list[str]:
     found = []
     if not text:
         return ["there is no translation"]
+    if is_equation(gap.english):
+        same = same_equation(gap.english, text)
+        return (
+            []
+            if same
+            else ["the equation differs in more than its words, or a word has another sign"]
+        )
     if marks(text) != marks(gap.english):
         lost, new = Counter(marks(gap.english)), Counter(marks(text))
         found.append(
