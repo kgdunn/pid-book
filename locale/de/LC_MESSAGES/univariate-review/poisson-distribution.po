@@ -128,6 +128,18 @@ msgstr ""
 "ausfallen?* (Erstellen Sie eine Tabelle.)"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{Monate}}{\\displaystyle \\text{Jahr}} \\times "
+"50\\,\\text{Pumpen} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{Ausfall}}{\\displaystyle\\text{Monat}} = "
+"6\\,\\frac{\\displaystyle\\text{Pumpenausfälle}}{\\displaystyle\\text{Jahr}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "0,25 % Wahrscheinlichkeit"
 

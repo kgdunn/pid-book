@@ -149,17 +149,21 @@ msgstr ""
 "calcolato, come quello da 17,1 a 22,9, contiene :math:`\\mu` oppure non la contiene."
 
 #: univariate-review/confidence-intervals.rst
+msgid "How many of the intervals miss the true mean? Change the level of confidence."
+msgstr "Quanti intervalli non contengono la vera media? Cambiare il livello di confidenza."
+
+#: univariate-review/confidence-intervals.rst
 msgid ""
 "Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
 " with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
 "at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
-"them miss the true mean: 190, 49 and 7 of 1000."
+"them miss the true mean: 7, 2 and 0 of the 40, and 190, 49 and 7 of 1000 such samples."
 msgstr ""
 "Tre riquadri, ciascuno con 40 intervalli di confidenza per una media, disegnati come linee "
 "orizzontali una sotto l'altra, con una linea verticale tratteggiata in corrispondenza della vera "
 "media, pari a 21. Gli intervalli provengono dagli stessi 40 campioni, con un livello dell'80%, del"
 " 95% e del 99%. Più alto è il livello, più ampi sono gli intervalli e meno numerosi sono quelli "
-"che mancano la vera media: 190, 49 e 7 su 1000."
+"che mancano la vera media: 7, 2 e 0 su 40, e 190, 49 e 7 su 1000 campioni di questo tipo."
 
 #: univariate-review/confidence-intervals.rst
 msgid ""

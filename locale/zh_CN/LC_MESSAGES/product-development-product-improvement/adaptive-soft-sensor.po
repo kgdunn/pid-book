@@ -120,7 +120,7 @@ msgid ""
 " as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
 msgstr ""
 "我们以相同的形式报告每个结果：均方根误差、偏差（平均误差，即预测值减去实验室值），以及误差围绕该平均值的方差。它们之间的关系为 :math:`\\text{RMSEP}^2 = "
-"\\text{bias}^2 + \\text{variance}`\\ 。"
+"\\text{偏差}^2 + \\text{方差}`\\ 。"
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

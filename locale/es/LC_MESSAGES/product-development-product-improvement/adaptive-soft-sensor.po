@@ -155,8 +155,7 @@ msgid ""
 msgstr ""
 "Presentamos todos los resultados de la misma forma: la raíz del error cuadrático medio, el sesgo "
 "(el error promedio, valor predicho menos valor de laboratorio) y la varianza del error alrededor "
-"de ese promedio. Se combinan así: :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}` "
-"(*bias* es el sesgo y *variance*, la varianza)."
+"de ese promedio. Se combinan así: :math:`\\text{RMSEP}^2 = \\text{sesgo}^2 + \\text{varianza}`."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

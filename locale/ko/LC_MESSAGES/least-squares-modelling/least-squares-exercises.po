@@ -521,8 +521,46 @@ msgstr ""
 ":math:`\\mathrm{X}^T\\mathrm{X}`\\ 와 :math:`\\mathrm{X}^T\\mathrm{y}`\\ 는 다음과 같습니다."
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{and} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+msgstr ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{그리고} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
 msgstr "이 행렬들을 사용하여 :math:`\\mathrm{b}`\\ 를 구하면 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
+msgstr ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""
@@ -661,8 +699,24 @@ msgstr ""
 " 를 사용하여 변수 :math:`y`\\ 를 예측할 때의 :ref:`최소제곱 해 <LS_eqn_define-2-LS-b0-b1-result>`\\ 는 다음과 같습니다."
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
 msgstr "미리 계산된 값을 사용하고, 이 경우 :math:`T = x`\\ 이고 :math:`m = y`\\ 라는 것을 사용하면 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{g per 10 minutes}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g per 10 minutes}"
+msgstr ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{10분당 g}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g/10분}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
@@ -1176,7 +1230,7 @@ msgstr "절편은 CO\\ :sub:`2` 단위로 53.4입니다."
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
-msgstr "기울기는 -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`\\ 입니다."
+msgstr "기울기는 -1.45 :math:`\\frac{[\\text{단위: CO}_2]}{[\\text{단위: 가스 유량}]}`\\ 입니다."
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "From the model output: :math:`R^2 = 0.2347`"
@@ -1445,12 +1499,20 @@ msgid "Regression"
 msgstr "회귀"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Error"
 msgstr "오차"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "Total"
 msgstr "전체"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`y_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`y_i - \\overline{\\mathrm{y}}`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""
@@ -2609,8 +2671,24 @@ msgid "From the definition:"
 msgstr "정의에 따라 다음과 같습니다."
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "We need the denominator term, which can be found by back-calculation:"
 msgstr "분모 항이 필요하며, 이는 거꾸로 계산하여 구할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
+msgstr ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
@@ -2642,6 +2720,16 @@ msgid ""
 "A more accurate prediction interval is given by :math:`\\hat{y}_i \\pm c_t "
 "\\sqrt{V\\{\\hat{y}_i\\}}`, where:"
 msgstr "더 정확한 예측구간은 :math:`\\hat{y}_i \\pm c_t \\sqrt{V\\{\\hat{y}_i\\}}`\\ 로 구하며, 여기서"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
+msgstr ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""

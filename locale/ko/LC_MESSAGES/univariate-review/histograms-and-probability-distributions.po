@@ -104,7 +104,7 @@ msgstr ""
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
+"A long-term sex ratio at birth of 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
 "mother would not know the sex."
 msgstr "캐나다에서 기대되는 장기적인 출생 성비는 1.06:1(남아:여아)입니다. 그러나 이제 막 임신한 어머니는 아이의 성별을 알 수 없습니다."
 
@@ -181,26 +181,26 @@ msgid ""
 msgstr "표본 또는 모집단에서 각 계급(해상도 간격)에 속하는 관측값의 개수를 보고합니다."
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
+msgid "the numbers of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
 msgstr "외관이 \"합격\"과 \"불합격\" 수준인 금속 조각의 수를 각각 더함"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of pieces with defect level 1, 2, 3, 4 are counted"
-msgstr "결함 수준이 1, 2, 3, 4인 조각의 수를 셈"
+msgid "the number of pieces with each defect level (1, 2, 3, 4) is counted"
+msgstr "각 결함 수준(1, 2, 3, 4)에 해당하는 조각의 수를 셈"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of batches with yield inside each bin level are calculated"
+msgid "the number of batches with yield inside each bin level is calculated"
 msgstr "수율이 각 계급에 속하는 배치의 수를 계산함"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of temperature values inside each bin level are computed"
+msgid "the number of temperature values inside each bin level is computed"
 msgstr "각 계급에 속하는 온도 값의 개수를 계산함"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"Plot the number of observations in category as a bar plot. If you plot the number of observations "
-"divided by the total number of observations, :math:`N`, then you are plotting the **relative "
-"frequency**."
+"Plot the number of observations in each category as a bar plot. If you plot the number of "
+"observations divided by the total number of observations, :math:`N`, then you are plotting the "
+"**relative frequency**."
 msgstr "범주별 관측값의 개수를 막대 그림으로 그립니다. 관측값의 개수를 전체 관측값의 개수 :math:`N`\\ 으로 나눈 값을 그리면 **상대도수**\\ 를 그리는 것입니다."
 
 #: univariate-review/histograms-and-probability-distributions.rst
@@ -271,6 +271,10 @@ msgid ""
 msgstr ""
 "계급의 폭은 분석하는 사람이 선택하는 것이며, 이 선택에 따라 히스토그램이 보여 줄 수 있는 것이 결정됩니다. 밀도 히스토그램에서 막대의 높이는 개수를 :math:`N` 및 "
 "계급의 폭으로 나눈 값입니다. 따라서 폭이 얼마이든 모든 막대의 면적을 더하면 1입니다."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Two packaging lines, 500 packages from each. Which line uses two filling machines?"
+msgstr "포장 라인 두 개에서 나온 상자가 500개씩 있습니다. 충전 기계 두 대를 사용하는 라인은 어느 것입니까?"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""

@@ -155,6 +155,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{from the PCA model}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{来自 PCA 模型}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{其解为}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
 "Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
 "of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
 "is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
@@ -191,7 +199,7 @@ msgid ""
 msgstr ""
 "由于 :math:`\\mathbf{X} = \\mathbf{TP' + E}`\\ ，我们放宽了 |X| 没有误差的假定：回归只使用 |T|\\ ，噪声留在 "
 ":math:`\\mathbf{E}` 中。取而代之的假定是 |T| 中没有误差，这是一个更符合实际的假定，因为 PCA 把噪声与 |X| 中的系统性变异分离开来。预计 "
-":math:`\\mathbf{T}\\text{'s}` 的噪声比 :math:`\\mathbf{X}\\text{'s}` 小得多。"
+":math:`\\mathbf{T}\\text{ 值}`\\ 的噪声比 :math:`\\mathbf{X}\\text{ 值}`\\ 小得多。"
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""

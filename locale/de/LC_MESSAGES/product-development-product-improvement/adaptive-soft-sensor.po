@@ -154,7 +154,7 @@ msgstr ""
 "Wir geben jedes Ergebnis in derselben Form an: die Wurzel aus dem mittleren quadratischen Fehler, "
 "die Verzerrung (englisch *bias*: der mittlere Fehler, vorhergesagter Wert minus Laborwert) und die"
 " Varianz des Fehlers um diesen Mittelwert. Sie hängen so zusammen: :math:`\\text{RMSEP}^2 = "
-"\\text{bias}^2 + \\text{variance}`."
+"\\text{Verzerrung}^2 + \\text{Varianz}`."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

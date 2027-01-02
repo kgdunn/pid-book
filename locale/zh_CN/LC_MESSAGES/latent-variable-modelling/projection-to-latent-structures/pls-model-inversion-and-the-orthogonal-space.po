@@ -333,6 +333,16 @@ msgstr "还有一种与此对应的几何表述。在直线上任取两点，把
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{or} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+msgstr ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{或} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
 "Any step along the line is therefore perpendicular to the vector :math:`\\mathbf{q} = (q_1, q_2)`."
 " That vector has a meaning: since :math:`\\hat{y} = \\mathbf{q}' \\mathbf{t}`, it is the gradient "
 "of the prediction, the direction in the score plot along which the predicted taste changes "
@@ -851,6 +861,22 @@ msgid ""
 "What O-PLS ends up with is a single |X| matrix split three ways, the pieces adding back up to |X|."
 " There is one |X| here, not two blocks of data side by side:"
 msgstr "O-PLS 最终把单个 |X| 矩阵分为三部分，各部分相加又得到 |X|\\ 。这里只有一个 |X|\\ ，而不是并排的两个数据块："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{predictive}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{-orthogonal}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{residual}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{预测}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{ 正交}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{残差}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""

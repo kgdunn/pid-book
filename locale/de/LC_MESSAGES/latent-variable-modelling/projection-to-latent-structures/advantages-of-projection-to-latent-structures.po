@@ -89,6 +89,14 @@ msgstr ""
 "Scores mit der |y|-Variable in Beziehung. Mathematisch sind das zwei Schritte:"
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{mit der Lösung}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
 msgstr "Das PLS-Modell geht etwas weiter und bringt gegenüber der PCR zusätzliche Vorteile:"
 

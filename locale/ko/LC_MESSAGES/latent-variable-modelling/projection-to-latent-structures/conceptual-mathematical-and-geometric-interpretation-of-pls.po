@@ -74,6 +74,10 @@ msgstr ""
 ":math:`\\mathbf{p}_a`\\ 를 단위 벡터로 제약하면서 각 성분 :math:`\\mathbf{t}_a`\\ 의 분산이 가장 커지게 했습니다."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{subject to}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+msgstr "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{제약조건}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
 "The above was shown to be a concise mathematical way to state that these scores and loadings best "
 "explain |X|; no other loading direction will have greater variance of :math:`\\mathbf{t}_a`. (The "
@@ -100,6 +104,18 @@ msgid ""
 msgstr ""
 "이제 PLS를 살펴봅시다. 앞에서는 PLS가 |X|\\ 와 |Y|\\ 에서 동시에 한 벌의 스코어 |T|\\ 를 추출한다고 했습니다. 그것은 단순화한 설명이었습니다. PLS는 "
 "실제로 두 벌의 스코어를 추출하는데, 한 벌은 |X|\\ 에 대한 것이고 다른 한 벌은 |Y|\\ 에 대한 것입니다. 각 공간의 스코어는 다음과 같이 씁니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{for the $\\mathbf{X}$-space} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{for the $\\mathbf{Y}$-space}\n"
+"\\end{align*}"
+msgstr ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{$\\mathbf{X}$-공간에서} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{$\\mathbf{Y}$-공간에서}\n"
+"\\end{align*}"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -132,6 +148,14 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+msgstr ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{상관계수}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{상관계수}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
 "As this shows then, maximizing the covariance between :math:`\\mathbf{t}_a` and "
 ":math:`\\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:"
 msgstr ""
@@ -150,7 +174,7 @@ msgstr "|Y|-공간의 설명: :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}`\\ 로
 msgid ""
 "The relationship between the |X|- and |Y|-space: given by "
 ":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
-msgstr "|X|-공간과 |Y|-공간 사이의 관계: :math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`\\ 로 주어짐"
+msgstr "|X|-공간과 |Y|-공간 사이의 관계: :math:`\\text{상관계수}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`\\ 로 주어짐"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

@@ -196,6 +196,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{from the PCA model}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{dal modello PCA}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{la cui soluzione è}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
 "Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
 "of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
 "is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
@@ -238,7 +246,7 @@ msgstr ""
 "\\mathbf{TP' + E}`: la regressione usa soltanto |T|, e il rumore resta in :math:`\\mathbf{E}`. La "
 "si è sostituita con l'ipotesi che non ci sia errore in |T|, un'ipotesi più realistica, perché la "
 "PCA separa il rumore dalla variazione sistematica in |X|. Ci si aspetta che i "
-":math:`\\mathbf{T}\\text{'s}` contengano molto meno rumore degli :math:`\\mathbf{X}\\text{'s}`."
+":math:`\\mathbf{T}\\text{}` contengano molto meno rumore degli :math:`\\mathbf{X}\\text{}`."
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""

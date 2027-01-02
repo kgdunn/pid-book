@@ -144,6 +144,14 @@ msgstr ":math:`\\hat{x}_{t}` が過去のデータを表している理由は、
 
 #: process-monitoring/ewma-charts.rst
 msgid ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{where the weights are:} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+msgstr ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{ここで、重みは：} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
 "which emphasizes that the estimate is a weighted sum of the raw measurements and the starting "
 "value :math:`\\hat{x}_0 = T`, with weights declining in time."
 msgstr "この式は、推定値が、生の測定値と開始値 :math:`\\hat{x}_0 = T` との重み付き和であり、過去にさかのぼるほど重みが小さくなることをはっきり示しています。"
@@ -298,6 +306,10 @@ msgstr ""
 "<monitoring_CUSUM_charts>`\\ 。"
 
 #: process-monitoring/ewma-charts.rst
+msgid "Which chart signals the shift first? Move the shift, and change its size."
+msgstr "ずれの信号を最初に出すのは、どの管理図でしょうか。ずれの位置を動かし、大きさも変えてみてください。"
+
+#: process-monitoring/ewma-charts.rst
 msgid ""
 "Five time-series plots of the same 200 time steps, one below the other, each with a dashed "
 "vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; "
@@ -431,6 +443,10 @@ msgstr ""
 "のステップ状の変化の後、誤差は :math:`\\Delta`\\ 、次に :math:`\\Delta(1-\\lambda)`\\ 、その次に "
 ":math:`\\Delta(1-\\lambda)^2` だけずれます。信号は数サンプルしか続かないので、限界の外に出た点が一つだけでも調査してください。この管理図は `Montgomery "
 "and Mastrangelo (1991) <https://doi.org/10.1080/00224065.1991.11979321>`__ で説明されています。"
+
+#: process-monitoring/ewma-charts.rst
+msgid "Nothing changes in this process. Why does the number of false alarms depend on φ?"
+msgstr "このプロセスでは何も変化していません。誤報の数が φ によって変わるのはなぜでしょうか。"
 
 #: process-monitoring/ewma-charts.rst
 msgid ""

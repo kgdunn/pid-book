@@ -133,6 +133,14 @@ msgstr ""
 
 #: data-visualization/bar-plots.rst
 msgid ""
+"\\text{Data-ink ratio} &= \\frac{\\text{total ink for data}}{\\text{total ink for graphics}}     \\\\\n"
+"&= 1 - \\text{proportion of ink that can be erased without loss of data information}"
+msgstr ""
+"\\text{데이터-잉크 비율} &= \\frac{\\text{데이터에 사용한 잉크의 총량}}{\\text{그림에 사용한 잉크의 총량}}     \\\\\n"
+"&= 1 - \\text{데이터 정보를 잃지 않고 지울 수 있는 잉크의 비율}"
+
+#: data-visualization/bar-plots.rst
+msgid ""
 "The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
 "data."
 msgstr "잉크(픽셀)를 데이터에만 사용하여 이 비율을 가능한 한 크게 하는 것이 경험적인 원칙입니다."

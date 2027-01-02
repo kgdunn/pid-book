@@ -746,6 +746,16 @@ msgstr "Al restar e igualar a 60 cP:"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~samples}"
+msgstr ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~muestras}"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
 "Your manager is asking for the average viscosity of a product that you produce in a batch process."
 " Recorded below are the 12 most recent values, taken from consecutive batches. State any "
 "assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
@@ -757,6 +767,17 @@ msgstr ""
 "los supuestos que haga y muestre con claridad los cálculos necesarios para estimar un intervalo de"
 " confianza del 95 % para la media. Interprete ese intervalo de confianza para su gerente, que no "
 "está seguro de lo que es un intervalo de confianza."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\text{Raw data:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Mean:} &\\qquad 14.67 \\\\\n"
+"\\text{Standard deviation:} &\\qquad 1.16\n"
+"\n"
+msgstr ""
+"\\text{Datos sin procesar:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Media:} &\\qquad 14.67 \\\\\n"
+"\\text{Desviación estándar:} &\\qquad 1.16"
 
 #: univariate-review/univariate-exercises.rst
 msgid "Ensure you can also complete the question by hand, using statistical tables."
@@ -1086,9 +1107,9 @@ msgid ""
 msgstr ""
 "Un objetivo importante de muchos ingenieros es, o será, reducir la huella de carbono de los "
 "productos más visibles de su empresa. La próxima semana, su jefe quiere que evalúe una nueva "
-"materia prima que requiere 2.6 :math:`\\dfrac{\\text{kg CO}_2}{\\text{kg product}}` menos que el "
-"material actual, pero la fragilidad del producto final debe ser la misma que se consigue con la "
-"materia prima actual. Es una gran reducción de :math:`\\text{CO}_2`, dada su capacidad de "
+"materia prima que requiere 2.6 :math:`\\dfrac{\\text{kg de CO}_2}{\\text{kg de producto}}` menos "
+"que el material actual, pero la fragilidad del producto final debe ser la misma que se consigue "
+"con la materia prima actual. Es una gran reducción de :math:`\\text{CO}_2`, dada su capacidad de "
 "producción actual de 51 700 kg de producto por año. La mano de obra y las limitaciones físicas le "
 "impiden realizar una prueba aleatorizada, y tampoco tiene una base de datos históricos adecuada."
 
@@ -1760,6 +1781,15 @@ msgid "Then solve for :math:`\\sigma`:"
 msgstr "Después despeje :math:`\\sigma`:"
 
 #: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~grams }\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~gramos }"
+
+#: univariate-review/univariate-exercises.rst
 msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
 msgstr ""
 "La probabilidad de 40.0 gramos o más es el área por encima del valor :math:`z` correspondiente:"
@@ -1811,12 +1841,21 @@ msgid ""
 " tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 msgstr ""
 "Como se trata de una desviación estándar a largo plazo, tenemos :math:`\\sigma = "
-"2.8\\,\\text{grams}`. Halle el valor :math:`z` por debajo del cual está el 1.5 % del área bajo la "
-"distribución normal. Según las tablas, es :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
+"2.8\\,\\text{gramos}`. Halle el valor :math:`z` por debajo del cual está el 1.5 % del área bajo la"
+" distribución normal. Según las tablas, es :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 
 #: univariate-review/univariate-exercises.rst
 msgid "Then solve for :math:`\\mu`:"
 msgstr "Después despeje :math:`\\mu`:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~grams}\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~gramos}"
 
 #: univariate-review/univariate-exercises.rst
 msgid "The target fill weight should be set at 56.08 grams."
@@ -2125,6 +2164,17 @@ msgstr "Cálculo de la varianza combinada:"
 #: univariate-review/univariate-exercises.rst
 msgid "Computing the z-value for this difference:"
 msgstr "Cálculo del valor z de esta diferencia:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{on the hypothesis that}\\qquad \\mu_B = \\mu_A\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{bajo la hipótesis de que}\\qquad \\mu_B = \\mu_A"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""

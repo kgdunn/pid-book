@@ -151,17 +151,21 @@ msgstr ""
 "pas."
 
 #: univariate-review/confidence-intervals.rst
+msgid "How many of the intervals miss the true mean? Change the level of confidence."
+msgstr "Combien d'intervalles manquent la vraie moyenne ? Changez le niveau de confiance."
+
+#: univariate-review/confidence-intervals.rst
 msgid ""
 "Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
 " with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
 "at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
-"them miss the true mean: 190, 49 and 7 of 1000."
+"them miss the true mean: 7, 2 and 0 of the 40, and 190, 49 and 7 of 1000 such samples."
 msgstr ""
 "Trois panneaux de 40 intervalles de confiance pour une moyenne, tracés sous forme de lignes "
 "horizontales les unes sous les autres, avec une ligne verticale en tirets à la vraie moyenne de "
 "21. Les intervalles proviennent des mêmes 40 échantillons, à un niveau de 80 %, 95 % et 99 %. Plus"
 " le niveau est élevé, plus les intervalles sont larges, et moins ils sont nombreux à manquer la "
-"vraie moyenne : 190, 49 et 7 sur 1000."
+"vraie moyenne : 7, 2 et 0 sur les 40, et 190, 49 et 7 sur 1000 échantillons de ce type."
 
 #: univariate-review/confidence-intervals.rst
 msgid ""

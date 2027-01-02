@@ -69,6 +69,14 @@ msgstr ""
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+msgstr ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
 "The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
 "(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
 "term is a random error, different for every observation; its variance is a third unknown "
@@ -324,6 +332,22 @@ msgstr ""
 "utilisons pour estimer les paramètres) et résolvez cette équation pour obtenir |b0|. Substituez "
 "ensuite ce résultat dans la seconde ligne pour obtenir |b1|. Nous obtenons ainsi les paramètres "
 "qui donnent l'optimum des moindres carrés pour :math:`f(b_0, b_1)`\\  :"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Try to find the smallest value of the objective function. Then add an outlier: which best lines "
+"move?"
+msgstr ""
+"Essayez de trouver la plus petite valeur de la fonction objectif. Ajoutez ensuite une valeur "
+"aberrante : lesquelles des meilleures droites se déplacent ?"
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""

@@ -150,17 +150,22 @@ msgstr ""
 " wel of niet."
 
 #: univariate-review/confidence-intervals.rst
+msgid "How many of the intervals miss the true mean? Change the level of confidence."
+msgstr ""
+"Hoeveel van de intervallen missen het werkelijke gemiddelde? Verander het betrouwbaarheidsniveau."
+
+#: univariate-review/confidence-intervals.rst
 msgid ""
 "Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
 " with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
 "at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
-"them miss the true mean: 190, 49 and 7 of 1000."
+"them miss the true mean: 7, 2 and 0 of the 40, and 190, 49 and 7 of 1000 such samples."
 msgstr ""
 "Drie panelen met elk 40 betrouwbaarheidsintervallen voor een gemiddelde, getekend als horizontale "
 "lijnen onder elkaar, met een verticale streepjeslijn bij het werkelijke gemiddelde van 21. De "
 "intervallen komen uit dezelfde 40 steekproeven, met een niveau van 80%, 95% en 99%. Hoe hoger het "
-"niveau, hoe breder de intervallen en hoe minder ervan het werkelijke gemiddelde missen: 190, 49 en"
-" 7 van de 1000."
+"niveau, hoe breder de intervallen en hoe minder ervan het werkelijke gemiddelde missen: 7, 2 en 0 "
+"van de 40, en 190, 49 en 7 van 1000 van zulke steekproeven."
 
 #: univariate-review/confidence-intervals.rst
 msgid ""

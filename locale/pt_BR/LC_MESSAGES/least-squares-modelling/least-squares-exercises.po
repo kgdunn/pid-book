@@ -592,8 +592,46 @@ msgstr ""
 ":math:`\\mathrm{X}^T\\mathrm{y}` são:"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{and} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+msgstr ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{e} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
 msgstr "Uso dessas matrizes para calcular :math:`\\mathrm{b}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
+msgstr ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""
@@ -793,8 +831,24 @@ msgstr ""
 ":math:`y` é:"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
 msgstr "Usando os valores já calculados, e sabendo que no nosso caso :math:`T = x` e :math:`m = y`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{g per 10 minutes}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g per 10 minutes}"
+msgstr ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{g por 10 minutos}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g por 10 minutos}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
@@ -1402,7 +1456,9 @@ msgstr "o intercepto é 53,4 unidades de CO\\ :sub:`2`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
-msgstr "a inclinação é -1,45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+msgstr ""
+"a inclinação é -1,45 :math:`\\frac{[\\text{unidades de CO}_2]}{[\\text{unidades de vazão de "
+"gás}]}`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "From the model output: :math:`R^2 = 0.2347`"
@@ -1754,6 +1810,10 @@ msgid "Regression"
 msgstr "Regressão"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "709.9"
 msgstr "709,9"
 
@@ -1772,6 +1832,10 @@ msgstr "7,87"
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "Total"
 msgstr "Total"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`y_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`y_i - \\overline{\\mathrm{y}}`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "3024.8"
@@ -3167,8 +3231,24 @@ msgid "From the definition:"
 msgstr "Pela definição:"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "We need the denominator term, which can be found by back-calculation:"
 msgstr "Precisamos do termo do denominador, que pode ser encontrado por um cálculo inverso:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
+msgstr ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
@@ -3206,6 +3286,16 @@ msgid ""
 msgstr ""
 "Um intervalo de predição mais exato é dado por :math:`\\hat{y}_i \\pm c_t "
 "\\sqrt{V\\{\\hat{y}_i\\}}`, em que:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
+msgstr ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""

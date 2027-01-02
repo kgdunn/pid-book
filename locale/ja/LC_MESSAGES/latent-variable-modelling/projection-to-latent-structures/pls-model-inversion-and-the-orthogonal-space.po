@@ -347,6 +347,16 @@ msgstr "これに対応する幾何学的な言い方もあります。直線上
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{or} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+msgstr ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{または} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
 "Any step along the line is therefore perpendicular to the vector :math:`\\mathbf{q} = (q_1, q_2)`."
 " That vector has a meaning: since :math:`\\hat{y} = \\mathbf{q}' \\mathbf{t}`, it is the gradient "
 "of the prediction, the direction in the score plot along which the predicted taste changes "
@@ -886,6 +896,22 @@ msgid ""
 " There is one |X| here, not two blocks of data side by side:"
 msgstr ""
 "O-PLS の最終的な結果は、一つの |X| 行列を三つに分けたもので、各部分を足し合わせると |X| に戻ります。ここにあるのは一つの |X| であり、並んだ二つのデータブロックではありません。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{predictive}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{-orthogonal}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{residual}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{予測}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{ に直交}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{残差}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""

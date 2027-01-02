@@ -516,8 +516,46 @@ msgstr ""
 ":math:`\\mathrm{X}^T\\mathrm{X}` と :math:`\\mathrm{X}^T\\mathrm{y}` は次のとおりです。"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{and} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+msgstr ""
+"\\mathrm{X}^T\\mathrm{X} = \\begin{bmatrix}\n"
+"                                14      &   59100      &    6  &  1119 \\\\\n"
+"                                59100   & 251330000    & 24300 & 4714700 \\\\\n"
+"                                6       & 24300        & 6     & 516     \\\\\n"
+"                                1119    & 4714700      & 516   & 91351\n"
+"                        \\end{bmatrix}\n"
+"\\qquad \\text{および} \\qquad\n"
+"\\mathrm{X}^T\\mathrm{y} = \\begin{bmatrix}\n"
+"                                668 \\\\\n"
+"                                2849600 \\\\\n"
+"                                229 \\\\\n"
+"                                52082\n"
+"                        \\end{bmatrix}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
 msgstr "これらの行列を使って :math:`\\mathrm{b}` を求めます。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
+msgstr ""
+"\\mathrm{b} = \\left(\\mathrm{X}^T\\mathrm{X} \\right)^{-1}\\mathrm{X}^T\\mathrm{y} =  "
+"\\begin{bmatrix} 52.48 \\\\ 0.00871 \\\\ -9.09 \\\\ -0.471 \\end{bmatrix}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""
@@ -655,8 +693,24 @@ msgstr ""
 "を使って変数 :math:`y` を予測する場合の\\ :ref:`最小二乗解 <LS_eqn_define-2-LS-b0-b1-result>`\\ は、次のとおりです。"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
 msgstr "あらかじめ計算された値を使い、ここでは :math:`T = x`\\ 、\\ :math:`m = y` であることを使うと、"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{g per 10 minutes}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g per 10 minutes}"
+msgstr ""
+"b_1 &= \\dfrac{ 422.1 }{ 5469.0 } = 0.0772 \\frac{\\text{g/10 分}}{K}\\\\\n"
+"b_0 &= 4.975 - 0.0772 \\times 481 = -32.2 \\text{ g/10 分}"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
@@ -1153,7 +1207,7 @@ msgstr "切片は 53.4（CO\\ :sub:`2` の単位）"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
-msgstr "傾きは -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+msgstr "傾きは -1.45 :math:`\\frac{[\\text{単位：CO}_2]}{[\\text{単位：ガス流量}]}`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "From the model output: :math:`R^2 = 0.2347`"
@@ -1421,12 +1475,20 @@ msgid "Regression"
 msgstr "回帰"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`\\hat{y}_i - \\overline{\\mathrm{y}}`"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "Error"
 msgstr "誤差"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "Total"
 msgstr "全体"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`y_i - \\overline{\\mathrm{y}}`"
+msgstr ":math:`y_i - \\overline{\\mathrm{y}}`"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""
@@ -2565,8 +2627,24 @@ msgid "From the definition:"
 msgstr "定義から、"
 
 #: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr ""
+"S_E^2(b_1)      &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\\n"
+"                        &= \\dfrac{4.5^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+
+#: least-squares-modelling/least-squares-exercises.rst
 msgid "We need the denominator term, which can be found by back-calculation:"
 msgstr "分母の項が必要ですが、これは逆算で求められます。"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
+msgstr ""
+"\\mathcal{V}(x) = 1.52 &= \\frac{\\sum_j{(x_j - \\overline{\\mathrm{x}})^2}}{n-1} \\\\\n"
+"\\sum_j{(x_j - \\overline{\\mathrm{x}})^2} &= 1.52 \\times (16-1) = 22.8"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
@@ -2598,6 +2676,16 @@ msgid ""
 "A more accurate prediction interval is given by :math:`\\hat{y}_i \\pm c_t "
 "\\sqrt{V\\{\\hat{y}_i\\}}`, where:"
 msgstr "より正確な予測区間は :math:`\\hat{y}_i \\pm c_t \\sqrt{V\\{\\hat{y}_i\\}}` で与えられます。ここで、"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
+msgstr ""
+"V\\{\\hat{y}_i\\} &= S_E^2 \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_i - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\\right)\\\\\n"
+"                               &= 4.5^2 \\left(1 + \\dfrac{1}{16} + \\dfrac{(5.8 - 3.1)^2}{22.8}\\right)\\\\\n"
+"                               &= 27.99"
 
 #: least-squares-modelling/least-squares-exercises.rst
 msgid ""

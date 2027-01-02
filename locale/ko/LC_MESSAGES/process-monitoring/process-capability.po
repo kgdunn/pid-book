@@ -34,6 +34,12 @@ msgstr ""
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"\\text{PCR} = \\frac{\\text{Upper specification limit} - \\text{Lower specification "
+"limit}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+msgstr "\\text{PCR} = \\frac{\\text{규격상한} - \\text{규격하한}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
 " the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
 " the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
@@ -158,6 +164,16 @@ msgstr "공정의 중심이 규격상한과 규격하한의 가운데에 있는 
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{Upper "
+"specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{Lower specification limit}}{3\\sigma} \\right)"
+msgstr ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{규격상한} - "
+"\\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - \\text{규격하한}}{3\\sigma} "
+"\\right)"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
 "can be used only if it was estimated from the data, and not if it was set to a desired target. "
 "Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
@@ -196,6 +212,10 @@ msgid ""
 msgstr ""
 "|Cpk|\\ 의 두 항은 모두 평균에서 한쪽 규격한계까지의 거리를 :math:`3\\sigma` 단위로 잰 것입니다. 평균이 움직이면 한쪽 거리가 늘어난 만큼 다른 쪽 거리가"
 " 줄어듭니다. 두 거리의 평균은 그대로이며, 그 평균이 PCR입니다. |Cpk|\\ 는 둘 중 작은 값이므로 낮아집니다."
+
+#: process-monitoring/process-capability.rst
+msgid "Move the mean away from the middle. Which of PCR and Cpk changes, and why?"
+msgstr "평균을 가운데에서 벗어나게 옮겨 보십시오. PCR과 Cpk 가운데 어느 것이 달라지며, 그 이유는 무엇입니까?"
 
 #: process-monitoring/process-capability.rst
 msgid ""

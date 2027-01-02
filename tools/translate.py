@@ -307,7 +307,9 @@ def tidy(text: str, language: str, *, plain: bool = False) -> str:
         if language in ("es", "fr"):
             part = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", NO_BREAK, part)
         percent = NO_BREAK if language in ("es", "fr", "de") else ""
-        part = re.sub(r"(?<=\d)[ \u00a0]?(?=%)", percent, part)
+        part = re.sub(r"(?<=[\d}])[ \u00a0]?(?=%)", percent, part)
+        if language == "de":
+            part = re.sub(r"\b([zdui])\. (?=[BhadÄ]\.)", rf"\1.{NO_BREAK}", part)  # z. B.
         if language == "fr":
             part = re.sub(r" (?=[;!?»])| (?=:(?:\s|$|\*|\)))|(?<=«) ", NO_BREAK, part)
         return part
@@ -347,7 +349,8 @@ def problems(gap: Gap, text: str, language: str) -> list[str]:
         found.append("the places for values, such as {0}, or the tags differ")
     if gap.page == TOOLS and '"' in text:
         found.append("a straight double quote, which ends an attribute in the script")
-    if not same_numbers(gap.english, text, language):
+    as_written = "en" if gap.page == TOOLS and language not in ("zh_CN", "ja", "ko") else language
+    if not same_numbers(gap.english, text, as_written):  # a tool prints its own numbers as 0.94
         found.append("the digits differ from the English")
     if sorted(re.findall(r"<(https?[^>]+)>", text)) != sorted(
         re.findall(r"<(https?[^>]+)>", gap.english)
@@ -422,7 +425,7 @@ class Translator:
             f"This page is partly translated into {COLUMNS[self.language]}. Translate these paragraphs "
             f"of it: {numbers}. Use the words that the rest of the page uses. In a table of short texts, "
             "`of` names the tool or the place that shows the text, and {0} stands for a value: put it "
-            "where the language wants it, and keep a label short. Return each translation "
+            "where the language wants it, and keep a label short; a tool writes numbers as 0.94. Return each translation "
             f"with the number of its paragraph, and write backslashes as the English has them.{SLIPS}"
         )
         texts, messages = self.ask(group, [self.question(context, request)])

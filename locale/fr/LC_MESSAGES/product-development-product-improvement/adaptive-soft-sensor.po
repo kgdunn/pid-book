@@ -155,8 +155,8 @@ msgid ""
 msgstr ""
 "Nous présentons tous les résultats sous la même forme : la racine de l'erreur quadratique moyenne,"
 " le biais (l'erreur moyenne, valeur prédite moins valeur de laboratoire) et la variance de "
-"l'erreur autour de cette moyenne. Ils se combinent ainsi : :math:`\\text{RMSEP}^2 = \\text{bias}^2"
-" + \\text{variance}` (*bias* est le biais et *variance*, la variance)."
+"l'erreur autour de cette moyenne. Ils se combinent ainsi : :math:`\\text{RMSEP}^2 = "
+"\\text{biais}^2 + \\text{variance}`."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

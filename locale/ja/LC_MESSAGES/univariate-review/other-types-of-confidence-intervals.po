@@ -32,6 +32,14 @@ msgid ""
 msgstr "この信頼区間は、正規分布の分散のパラメーター :math:`\\sigma^2` がある範囲を求めるものです。分散は正の量なので、この範囲も正になります。参考として、この範囲を示します。"
 
 #: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{to}\\quad \\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]\n"
+"\n"
+msgstr ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{から}\\quad "
+"\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
 msgid ":math:`n` is the number of samples"
 msgstr ":math:`n` はサンプルの数です。"
 

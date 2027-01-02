@@ -292,6 +292,14 @@ msgstr "合格概率 :math:`p` 的模型为："
 
 #: least-squares-modelling/enrichment-topics.rst
 msgid ""
+"p = \\dfrac{1}{1 + e^{-\\left(b_0 + b_1 x_1 + \\ldots + b_k x_k\\right)}} \\qquad \\text{so that} "
+"\\qquad \\ln\\left(\\dfrac{p}{1-p}\\right) = b_0 + b_1 x_1 + \\ldots + b_k x_k"
+msgstr ""
+"p = \\dfrac{1}{1 + e^{-\\left(b_0 + b_1 x_1 + \\ldots + b_k x_k\\right)}} \\qquad \\text{从而} "
+"\\qquad \\ln\\left(\\dfrac{p}{1-p}\\right) = b_0 + b_1 x_1 + \\ldots + b_k x_k"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
 "The output is not read as that of a least squares model. Each coefficient is the change in the "
 "logarithm of the odds, :math:`\\ln\\left(p/(1-p)\\right)`, for a one-unit change in that |x| "
 "variable with the others held fixed; the change in the probability itself depends on where on the "
@@ -371,11 +379,10 @@ msgid ""
 msgstr ""
 "如何量化这种预测性能？一种常用的方法是计算预测误差的均方根（\\ :index:`RMSEP`\\ ），它与我们前面在回归模型中见到的\\ :ref:`标准误 <standard-error-"
 "section>`\\ 非常相似。如果预测误差的平均值为零，那么不论误差服从什么分布，RMSEP 都是它们的标准差。否则，\\ :math:`\\text{RMSEP}^2 = "
-"\\text{standard deviation}^2 + \\text{bias}^2`\\ ，即标准差的平方加上偏差（\\ *bias*\\ "
-"）的平方，其中偏差是预测误差的平均值。重要的是，RMSEP 只能由新的、未见过的测试数据计算。相比之下，您可能会见到 RMSEE（估计的均方根误差，\\ *root mean square "
-"error of estimation*\\ ）这一术语，它与 RMSEP 相同，只是由\\ :index:`训练数据 <pair: training data; least "
-"squares>`\\ （建模数据）计算。\\ :index:`RMSEE` :math:`\\approx S_E` = 标准误；微小的差别来自所用的分母（\\ :math:`n` 与 "
-":math:`n-k`\\ ）。"
+"\\text{标准差}^2 + \\text{偏差}^2`\\ ，其中偏差是预测误差的平均值。重要的是，RMSEP 只能由新的、未见过的测试数据计算。相比之下，您可能会见到 "
+"RMSEE（估计的均方根误差，\\ *root mean square error of estimation*\\ ）这一术语，它与 RMSEP 相同，只是由\\ :index:`训练数据 "
+"<pair: training data; least squares>`\\ （建模数据）计算。\\ :index:`RMSEE` :math:`\\approx S_E` = "
+"标准误；微小的差别来自所用的分母（\\ :math:`n` 与 :math:`n-k`\\ ）。"
 
 #: least-squares-modelling/enrichment-topics.rst
 msgid "The units of RMSEP and RMSEE are the same as the units of the |y|-variable."

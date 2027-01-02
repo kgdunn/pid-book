@@ -149,9 +149,9 @@ msgid ""
 "predicted minus laboratory value), and the variance of the error around that average. They combine"
 " as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
 msgstr ""
-"Apresentamos todos os resultados da mesma forma: a raiz do erro quadrático médio, o viés (em "
-"inglês, *bias*: o erro médio, predito menos o valor do laboratório) e a variância do erro em torno"
-" dessa média. Eles se combinam como :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
+"Apresentamos todos os resultados da mesma forma: a raiz do erro quadrático médio, o viés (o erro "
+"médio, predito menos o valor do laboratório) e a variância do erro em torno dessa média. Eles se "
+"combinam como :math:`\\text{RMSEP}^2 = \\text{viés}^2 + \\text{variância}`."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

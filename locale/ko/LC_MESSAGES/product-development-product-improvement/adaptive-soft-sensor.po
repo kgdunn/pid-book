@@ -127,8 +127,7 @@ msgid ""
 " as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
 msgstr ""
 "모든 결과를 같은 형식으로 보고합니다. 평균제곱근오차, 편향(예측값에서 실험실 값을 뺀 오차의 평균), 그리고 그 평균에 대한 오차의 분산입니다. 이들 사이에는 "
-":math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`\\ 의 관계가 있습니다(*bias*\\ 는 편향, "
-"*variance*\\ 는 분산)."
+":math:`\\text{RMSEP}^2 = \\text{편향}^2 + \\text{분산}`\\ 의 관계가 있습니다."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

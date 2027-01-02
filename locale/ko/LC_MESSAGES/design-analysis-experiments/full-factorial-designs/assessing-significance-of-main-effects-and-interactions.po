@@ -191,6 +191,18 @@ msgstr ""
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
+"s_0 &= 1.5 \\times \\text{median}\\left(|c_i|\\right) \\\\\n"
+"\\text{PSE} &= 1.5 \\times \\text{median}\\left\\{ |c_i| \\;:\\; |c_i| < 2.5\\, s_0 \\right\\} \\\\\n"
+"\\text{ME}  &= t_{0.975,\\, d} \\times \\text{PSE}, \\qquad\\qquad d = m/3 \\\\\n"
+"\\text{SME} &= t_{\\gamma,\\, d} \\times \\text{PSE}, \\qquad\\qquad \\gamma = \\left(1 + 0.95^{1/m}\\right)/2"
+msgstr ""
+"s_0 &= 1.5 \\times \\text{중앙값}\\left(|c_i|\\right) \\\\\n"
+"\\text{PSE} &= 1.5 \\times \\text{중앙값}\\left\\{ |c_i| \\;:\\; |c_i| < 2.5\\, s_0 \\right\\} \\\\\n"
+"\\text{ME}  &= t_{0.975,\\, d} \\times \\text{PSE}, \\qquad\\qquad d = m/3 \\\\\n"
+"\\text{SME} &= t_{\\gamma,\\, d} \\times \\text{PSE}, \\qquad\\qquad \\gamma = \\left(1 + 0.95^{1/m}\\right)/2"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
 "The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. "
 "The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the "
 "effects small enough (within :math:`2.5\\, s_0`) to be plausibly noise, so that a few large, real "
@@ -468,6 +480,14 @@ msgstr ""
 "시스템의 :math:`S_E`\\ 를 구하고 각 계수의 표준오차를 계산하면, 원하는 신뢰수준의 :math:`t` 임곗값을 곱하여 신뢰한계를 계산할 수 있습니다. 그러나 사용자가"
 " 자신의 신뢰수준을 적용할 수 있도록 계수 옆에 표준오차만 보고하는 것이 관례입니다. :math:`t` 임곗값은 자유도에 따라 달라지므로 그 표준오차의 자유도도 필요합니다. "
 "예를 들면 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"\\text{Temperature coefficient}, b_T &= 11.5 \\pm 0.707\\\\\n"
+"\\text{Catalyst coefficient}, b_K &= 1.1 \\pm 0.707"
+msgstr ""
+"\\text{온도 계수}, b_T &= 11.5 \\pm 0.707\\\\\n"
+"\\text{촉매 계수}, b_K &= 1.1 \\pm 0.707"
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""

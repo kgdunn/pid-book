@@ -80,6 +80,14 @@ msgstr ""
 "스코어들을 |y|-변수와 관련짓습니다. 수학적으로는 두 단계로 이루어진 과정입니다."
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{이고, 해는 다음과 같음}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
 msgstr "PLS 모형은 여기서 조금 더 나아가며, PCR에 비해 몇 가지 장점이 더 있습니다."
 

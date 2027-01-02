@@ -106,5 +106,16 @@ msgstr ""
 "사용하고 있습니다. **올해 고장 날 펌프의 수가** 0, 1, 3, 6, 10, 15\\ **일 확률은 각각 얼마입니까?** (표를 만드십시오)"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{개월}}{\\displaystyle \\text{년}} \\times "
+"50\\,\\text{펌프} \\times 0.01\\,\\frac{\\displaystyle\\text{고장}}{\\displaystyle\\text{개월}} = "
+"6\\,\\frac{\\displaystyle\\text{펌프 고장}}{\\displaystyle\\text{년}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "확률 0.25%"

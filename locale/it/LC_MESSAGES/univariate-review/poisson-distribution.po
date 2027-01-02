@@ -126,6 +126,17 @@ msgstr ""
 "1, 3, 6, 10 oppure 15 *pompe si guastino quest'anno?* (Creare una tabella)"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{mesi}}{\\displaystyle \\text{anno}} \\times "
+"50\\,\\text{pompe} \\times 0.01\\,\\frac{\\displaystyle\\text{guasto}}{\\displaystyle\\text{mese}}"
+" = 6\\,\\frac{\\displaystyle\\text{guasti di pompe}}{\\displaystyle\\text{anno}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "probabilità dello 0,25%"
 

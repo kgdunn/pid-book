@@ -552,6 +552,16 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{or} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+msgstr ""
+"q_1 \\Delta t_1 + q_2 \\Delta t_2 = 0\n"
+"\\qquad \\text{o} \\qquad\n"
+"\\mathbf{q}' \\Delta \\mathbf{t} = 0"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
 "Any step along the line is therefore perpendicular to the vector :math:`\\mathbf{q} = (q_1, q_2)`."
 " That vector has a meaning: since :math:`\\hat{y} = \\mathbf{q}' \\mathbf{t}`, it is the gradient "
 "of the prediction, the direction in the score plot along which the predicted taste changes "
@@ -1276,6 +1286,22 @@ msgid ""
 msgstr ""
 "Il risultato finale dell'O-PLS è un'unica matrice |X| divisa in tre parti, che sommate ridanno "
 "|X|. Qui c'è una sola |X|, e non due blocchi di dati affiancati:"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{predictive}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{-orthogonal}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{residual}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf{X} &= \\underbrace{\\mathbf{t}_\\text{p} \\mathbf{p}'_\\text{p}}_{\\text{predittivo}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{T}_\\text{o} \\mathbf{P}'_\\text{o}}_{Y\\text{-ortogonale}}\n"
+"  \\,+\\, \\underbrace{\\mathbf{E}}_{\\text{residuo}} \\\\\n"
+"\\mathbf{y} &= q_\\text{p}\\, \\mathbf{t}_\\text{p} + \\mathbf{f}\n"
+"\\end{aligned}"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""

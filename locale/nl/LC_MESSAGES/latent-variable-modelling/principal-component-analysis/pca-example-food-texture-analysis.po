@@ -96,10 +96,26 @@ msgstr ""
 "in de matrix |X| het gemiddelde af te trekken. Voor de :math:`k^\\text{th}` kolom:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{x}_{k,\\text{center}} = \\mathbf{x}_{k,\\text{raw}} - "
+"\\text{mean}\\left(\\mathbf{x}_{k,\\text{raw}}\\right)"
+msgstr ""
+"\\mathbf{x}_{k,\\text{center}} = \\mathbf{x}_{k,\\text{raw}} - "
+"\\text{gemiddelde}\\left(\\mathbf{x}_{k,\\text{raw}}\\right)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid "Scaling removes the fact that the raw data could be in diverse units:"
 msgstr ""
 "Door te schalen speelt het geen rol meer dat de ruwe gegevens uiteenlopende eenheden kunnen "
 "hebben:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{x}_{k} = \\dfrac{\\mathbf{x}_{k,\\text{center}}}{ \\text{standard "
+"deviation}\\left(\\mathbf{x}_{k,\\text{center}}\\right) }"
+msgstr ""
+"\\mathbf{x}_{k} = \\dfrac{\\mathbf{x}_{k,\\text{center}}}{ "
+"\\text{standaardafwijking}\\left(\\mathbf{x}_{k,\\text{center}}\\right) }"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""
@@ -277,6 +293,15 @@ msgstr ""
 "Hoe u het aantal te gebruiken componenten bepaalt, behandelen we :ref:`in een latere paragraaf "
 "<LVM_number_of_components>`, net als :ref:`hoe u ze berekent <LVM_algorithms_for_PCA>`. Voorlopig "
 "nemen we aan dat er twee belangrijke componenten zijn, |p1| en :math:`\\mathbf{p}_2`. Dat zijn:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{p}_1 = \\begin{bmatrix} +0.46 \\\\  -0.48 \\\\ +0.53 \\\\ -0.50 \\\\ +0.15 \\end{bmatrix} \\qquad \\text{and} \\qquad\n"
+"\\mathbf{p}_2 = \\begin{bmatrix} -0.37 \\\\  +0.36 \\\\ +0.20 \\\\ -0.22 \\\\ +0.80 \\end{bmatrix}\\\\\n"
+"\n"
+msgstr ""
+"\\mathbf{p}_1 = \\begin{bmatrix} +0.46 \\\\  -0.48 \\\\ +0.53 \\\\ -0.50 \\\\ +0.15 \\end{bmatrix} \\qquad \\text{en} \\qquad\n"
+"\\mathbf{p}_2 = \\begin{bmatrix} -0.37 \\\\  +0.36 \\\\ +0.20 \\\\ -0.22 \\\\ +0.80 \\end{bmatrix}\\\\"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid "Where we might visualize that first component by a bar plot:"

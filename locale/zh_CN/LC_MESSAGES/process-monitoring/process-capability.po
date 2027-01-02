@@ -33,6 +33,12 @@ msgstr ""
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"\\text{PCR} = \\frac{\\text{Upper specification limit} - \\text{Lower specification "
+"limit}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+msgstr "\\text{PCR} = \\frac{\\text{规格上限} - \\text{规格下限}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
 " the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
 " the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
@@ -154,6 +160,16 @@ msgstr "过程往往并不位于规格上限与规格下限的正中间。因此
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{Upper "
+"specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{Lower specification limit}}{3\\sigma} \\right)"
+msgstr ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{规格上限} - "
+"\\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - \\text{规格下限}}{3\\sigma} "
+"\\right)"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
 "can be used only if it was estimated from the data, and not if it was set to a desired target. "
 "Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
@@ -192,6 +208,10 @@ msgstr ""
 "PCR。\\ |Cpk| 是两者中较小的一个，因此会下降。"
 
 #: process-monitoring/process-capability.rst
+msgid "Move the mean away from the middle. Which of PCR and Cpk changes, and why?"
+msgstr "请把平均值从中间移开。PCR 和 Cpk 中，哪一个会改变，为什么？"
+
+#: process-monitoring/process-capability.rst
 msgid ""
 "Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, "
 "both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 ="
@@ -199,7 +219,7 @@ msgid ""
 "the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = "
 "0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit."
 msgstr ""
-"粘度的两个正态分布，位于相同的规格限 65 和 95 cP 之间，标准差都是 5。左图中平均值为 80：到每个规格限的距离为 15 / 15 = 1.00，因此 PCR 和 Cpk 都是 "
+"黏度的两个正态分布，位于相同的规格限 65 和 95 cP 之间，标准差都是 5。左图中平均值为 80：到每个规格限的距离为 15 / 15 = 1.00，因此 PCR 和 Cpk 都是 "
 "1.00，有 0.3% 的产品落在规格限之外。右图中平均值为 87：到规格下限的距离为 22 / 15 = 1.47，到规格上限的距离为 8 / 15 = 0.53。PCR 仍为 1.00，Cpk"
 " 为 0.53，有 5.5% 落在规格限之外，且全部高于规格上限。"
 

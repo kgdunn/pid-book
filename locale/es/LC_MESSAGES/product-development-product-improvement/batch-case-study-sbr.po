@@ -753,6 +753,18 @@ msgstr ""
 
 #: product-development-product-improvement/batch-case-study-sbr.rst
 msgid ""
+"Q^2 = 1 - \\frac{\\text{PRESS}}{\\text{TSS}}\n"
+"\\qquad\\text{and}\\qquad\n"
+"f^2 = \\left(\\frac{\\text{RMSEP}}{s}\\right)^2\n"
+"    = \\frac{\\text{PRESS}}{\\text{TSS}} \\cdot \\frac{N-1}{N}"
+msgstr ""
+"Q^2 = 1 - \\frac{\\text{PRESS}}{\\text{TSS}}\n"
+"\\qquad\\text{y}\\qquad\n"
+"f^2 = \\left(\\frac{\\text{RMSEP}}{s}\\right)^2\n"
+"    = \\frac{\\text{PRESS}}{\\text{TSS}} \\cdot \\frac{N-1}{N}"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
 "The two therefore differ by the factor :math:`(N-1)/N`, which is 52/53 here: the RMSEP divides by "
 ":math:`N` and the standard deviation :math:`s` by :math:`N-1`. A second, larger difference is "
 "deliberate: the RMSEP leaves out one batch at a time while the :math:`Q^2` uses five folds."

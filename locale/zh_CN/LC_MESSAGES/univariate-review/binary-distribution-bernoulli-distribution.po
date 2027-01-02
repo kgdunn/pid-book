@@ -19,15 +19,15 @@ msgid ""
 "parameter, :math:`p_1`, the probability of observing event 1. The probability of the second event "
 "is the difference with 1: that is :math:`p_2 = 1 - p_1`."
 msgstr ""
-"结果只有两种可能（合格/不合格，即 *pass*/*fail*\\ ；是/否）的系统，必须遵守以下概率原则：\\ :math:`p(\\text{pass}) + p(\\text{fail}) "
-"= 1`\\ 。也就是说，两种可能结果的概率之和必须恰好等于一。伯努利分布只有一个参数 :math:`p_1`\\ ，即观测到事件 1 的概率。第二个事件的概率是 1 与它的差，即 "
-":math:`p_2 = 1 - p_1`\\ 。"
+"结果只有两种可能（合格/不合格；是/否）的系统，必须遵守以下概率原则：\\ :math:`p(\\text{合格}) + p(\\text{不合格}) = 1`\\ "
+"。也就是说，两种可能结果的概率之和必须恰好等于一。伯努利分布只有一个参数 :math:`p_1`\\ ，即观测到事件 1 的概率。第二个事件的概率是 1 与它的差，即 :math:`p_2 = 1"
+" - p_1`\\ 。"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid ""
 "An example: a histogram for a system that produces 70% acceptable product, :math:`p(\\text{pass}) "
 "= 0.7`, could look like:"
-msgstr "例如，对于一个生产 70% 合格产品的系统，即 :math:`p(\\text{pass}) = 0.7`\\ ，直方图可能如下所示："
+msgstr "例如，对于一个生产 70% 合格产品的系统，即 :math:`p(\\text{合格}) = 0.7`\\ ，直方图可能如下所示："
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid "A bar plot of the percentage of tablets in two categories: 70% pass and 30% fail."
@@ -41,7 +41,7 @@ msgstr "如果各个观测彼此独立，那么："
 msgid ""
 "For the above system where :math:`p(\\text{pass}) = 0.7`, what is probability of seeing the "
 "following sequential outcomes: **pass**, **pass**, **pass** (3 times in a row)?"
-msgstr "对于上述 :math:`p(\\text{pass}) = 0.7` 的系统，观测到以下连续结果的概率是多少：\\ **合格**\\ 、\\ **合格**\\ 、\\ **合格**\\ （连续 3 次）？"
+msgstr "对于上述 :math:`p(\\text{合格}) = 0.7` 的系统，观测到以下连续结果的概率是多少：\\ **合格**\\ 、\\ **合格**\\ 、\\ **合格**\\ （连续 3 次）？"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid ":math:`(0.7)(0.7)(0.7) = 0.343`, about one third"

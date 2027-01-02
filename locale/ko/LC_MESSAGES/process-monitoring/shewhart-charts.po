@@ -458,6 +458,14 @@ msgstr ""
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{is in control, but lies outside the limits}\\right) = \\text{type I error rate}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{is not in control, but lies inside the limits}\\right) = \\text{type II error rate}"
+msgstr ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{가 관리상태이지만 한계를 벗어남}\\right) = \\text{I형 오류율}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{가 관리상태가 아니지만 한계 안에 있음}\\right) = \\text{II형 오류율}"
+
+#: process-monitoring/shewhart-charts.rst
+msgid ""
 "The distribution of subgroup averages before and after a shift in the mean; the part of the "
 "shifted distribution that still lies between the control limits is shaded as the type II error"
 msgstr "평균이 이동하기 전과 이동한 후의 부분군 평균의 분포. 이동한 분포 가운데 여전히 관리한계 사이에 있는 부분을 II형 오류로서 음영으로 나타냈습니다."
@@ -574,6 +582,10 @@ msgid ""
 msgstr ""
 "새 부분군 평균은 매번 이동한 분포에서 뽑은 값입니다. 이 값이 관리한계 안에 있을 확률은 :math:`\\beta`\\ 이고, 밖에 있을 확률은 :math:`1 - "
 "\\beta`\\ 입니다. 런 길이는 처음으로 한계를 벗어날 때까지 뽑은 횟수이므로 매번 다르며, :math:`\\text{ARL}_1`\\ 은 그 평균입니다."
+
+#: process-monitoring/shewhart-charts.rst
+msgid "How many subgroups go by before the chart signals the shift?"
+msgstr "관리도가 이동의 신호를 낼 때까지 부분군이 몇 개 지나갑니까?"
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""

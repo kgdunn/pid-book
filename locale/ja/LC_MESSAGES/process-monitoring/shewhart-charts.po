@@ -458,6 +458,14 @@ msgstr ""
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{is in control, but lies outside the limits}\\right) = \\text{type I error rate}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{is not in control, but lies inside the limits}\\right) = \\text{type II error rate}"
+msgstr ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{は管理状態だが、限界の外にある}\\right) = \\text{タイプ I の誤りの率}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{は管理状態でないが、限界の内側にある}\\right) = \\text{タイプ II の誤りの率}"
+
+#: process-monitoring/shewhart-charts.rst
+msgid ""
 "The distribution of subgroup averages before and after a shift in the mean; the part of the "
 "shifted distribution that still lies between the control limits is shaded as the type II error"
 msgstr "平均がずれる前と後の、群の平均の分布。ずれた分布のうち、管理限界の間に残っている部分を、タイプ II の誤りとして塗りつぶしている"
@@ -576,6 +584,10 @@ msgid ""
 msgstr ""
 "新しい群の平均は、どれもずれた後の分布から取り出した値です。管理限界の内側に入る確率は :math:`\\beta`\\ 、外側に出る確率は :math:`1 - \\beta` "
 "です。連長とは、初めて外側に出るまでに取り出した回数のことです。したがって毎回異なり、\\ :math:`\\text{ARL}_1` はその平均です。"
+
+#: process-monitoring/shewhart-charts.rst
+msgid "How many subgroups go by before the chart signals the shift?"
+msgstr "管理図がずれの信号を出すまでに、いくつの群が過ぎるでしょうか。"
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""

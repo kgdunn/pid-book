@@ -482,6 +482,10 @@ msgstr ""
 "個の異なる行のうち、切片と二乗項が :math:`1 + k` 個を使うので、残りは次のようになります。"
 
 #: design-analysis-experiments/omars-designs.rst
+msgid "\\text{interactions that can be added} \\; \\le \\; h - k \\; = \\; \\frac{N-1}{2} - k"
+msgstr "\\text{加えられる交互作用の数} \\; \\le \\; h - k \\; = \\; \\frac{N-1}{2} - k"
+
+#: design-analysis-experiments/omars-designs.rst
 msgid ""
 "for an odd :math:`N`, and the same for the even count one run above it. A seventeen-run design in "
 "four factors can carry at most four of its six interactions, a thirteen-run one at most two. A "
@@ -924,8 +928,7 @@ msgid ""
 "|r| in the first two rows and power for a main effect, an interaction and a quadratic in the "
 "third, with correlation-map insets."
 msgstr ""
-"三因子について、計画の尺度を実験回数に対して示した九つの小さな図。上の二段は A/p、I、D、E、G、最大 |r|"
-"、三段目は主効果、交互作用、二乗項の検出力で、相関のマップの挿入図が付いている。"
+"三因子について、計画の尺度を実験回数に対して示した九つの小さな図。上の二段は A/p、I、D、E、G、最大 |r|、三段目は主効果、交互作用、二乗項の検出力で、相関のマップの挿入図が付いている。"
 
 #: design-analysis-experiments/omars-designs.rst
 msgid ""

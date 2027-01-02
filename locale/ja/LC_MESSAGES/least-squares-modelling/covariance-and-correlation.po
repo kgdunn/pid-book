@@ -141,6 +141,11 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Change the temperature from K to °C, and then to °F. When does the covariance change, and why?"
+msgstr "温度の単位を K から °C に、次に °F に変えてみてください。共分散が変わるのはどのときで、それはなぜでしょうか。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed "
 "lines through the means. A rectangle joins each point to the mean point. For pressure all ten "
 "rectangles are blue, and the first is marked with its length of -54 K and its height of -310 kPa. "
@@ -268,6 +273,18 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"        \\text{Correlation}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y - "
+"\\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+msgstr ""
+"        \\text{相関係数}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y - "
+"\\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "It takes the covariance value and divides through by the product of the standard deviations of "
 ":math:`x` and :math:`y`, which carry the units of :math:`x` and :math:`y`, to obtain a "
 "dimensionless result. The covariance and the two variances must use the same divisor, either "
@@ -304,6 +321,10 @@ msgstr ""
 "\\overline{x})^2}\\,\\sum{(y - \\overline{y})^2}}` で割ったものです。この割る数は、\\ :math:`x` と :math:`y` "
 "の広がりがこの大きさのときにとりうる最大の面積、つまり、すべての点が一本の直線上にあるときの面積です。したがって、\\ :math:`r(x,y)` "
 "は単位のない割合です。青とオレンジ色の面積が釣り合うと、ゼロに近くなります。これは、曲線の例のように、はっきりしたパターンがある場合にも起こります。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "Can you halve the third plot's correlation of 0.52 by moving only one point?"
+msgstr "点を一つだけ動かして、三つ目のプロットの相関係数 0.52 を半分にできるでしょうか。"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
@@ -368,8 +389,8 @@ msgid ""
 "almost on a straight line, which is what a correlation near :math:`+1` describes. Neither shows "
 "any such alignment against humidity."
 msgstr ""
-"ボンベの十個の測定値。上で計算した二つの相関係数は、一番上の行にある。\\ :math:`r(T, p) = 0.997` と :math:`r(T, \\text{humidity}) = "
-"0.380` である。温度と圧力はほぼ直線上にあり、これは :math:`+1` に近い相関係数が表すとおりの状態である。湿度に対しては、どちらもこのような直線状の並びを示さない。"
+"ボンベの十個の測定値。上で計算した二つの相関係数は、一番上の行にある。\\ :math:`r(T, p) = 0.997` と :math:`r(T, \\text{湿度}) = 0.380` "
+"である。温度と圧力はほぼ直線上にあり、これは :math:`+1` に近い相関係数が表すとおりの状態である。湿度に対しては、どちらもこのような直線状の並びを示さない。"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Visualizing the correlation matrix"
@@ -457,6 +478,10 @@ msgstr ""
 "linkage*\\ ）。そして、得られた木の葉の並び順に列を読み取ります。クラスターによる並べ替えは、\\ `D3 Les Miserables 共起行列 "
 "<https://bost.ocks.org/mike/miserables/>`__ の「by "
 "Cluster」という選択肢と同じ考え方です。この行列では、コミュニティ検出アルゴリズムで計算したクラスターによって行をまとめており、その順序のほかに、名前順と頻度順も選べます。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations, in four orders. Which groups of variables do you see in each?"
+msgstr "同じ 351 個の相関係数を、四つの順序で並べています。それぞれの順序で、変数のどのようなグループが見えるでしょうか。"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Clustered correlation heat map of the 27 distillation column variables"
@@ -687,3 +712,19 @@ msgstr ":math:`\\mathcal{V}\\{x+y\\} \\neq \\mathcal{V}\\{x\\} + \\mathcal{V}\\{
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Rather:"
 msgstr "正しくは次のようになる。"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{only if $x$ and $y$ are uncorrelated, i.e. } \\text{Cov}\\{x,y\\} = 0"
+msgstr ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{$x$ と $y$ に相関がない場合だけ、すなわち } \\text{Cov}\\{x,y\\} = 0"

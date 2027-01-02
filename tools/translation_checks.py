@@ -123,6 +123,7 @@ def same_equation(english: str, text: str) -> bool:
     return (
         frame == other
         and len(blank[0]) == len(blank[1])
+        and len(words) == len(translated)
         and all(
             sorted(re.findall(r"\d+|[\\$%&#_{}]", a)) == sorted(re.findall(r"\d+|[\\$%&#_{}]", b))
             and b.strip()

@@ -137,6 +137,18 @@ msgstr ""
 
 #: univariate-review/some-terminology.rst
 msgid ""
+"        \\begin{alignat*}{2}\n"
+"                \\text{population mean:} &\\qquad&  \\mathcal{E}\\left\\{x \\right\\} = \\mu &= \\frac{1}{N_\\text{pop}}\\sum{x} \\\\\n"
+"                \\text{sample mean:}     &\\qquad&                       \\overline{x}  &= \\frac{1}{n}\\sum_{i=1}^{n}{x_i}\n"
+"        \\end{alignat*}"
+msgstr ""
+"        \\begin{alignat*}{2}\n"
+"                \\text{总体均值：} &\\qquad&  \\mathcal{E}\\left\\{x \\right\\} = \\mu &= \\frac{1}{N_\\text{pop}}\\sum{x} \\\\\n"
+"                \\text{样本平均值：}     &\\qquad&                       \\overline{x}  &= \\frac{1}{n}\\sum_{i=1}^{n}{x_i}\n"
+"        \\end{alignat*}"
+
+#: univariate-review/some-terminology.rst
+msgid ""
 "where :math:`N_\\text{pop}` is the number of values in the entire population, and :math:`n` is the"
 " number of samples measured from the population. The subscript keeps the population size apart "
 "from :math:`N`, which elsewhere in the book counts the observations in a data set."
@@ -165,6 +177,18 @@ msgid ""
 "A measure of :index:`spread`, or :index:`variance`, is also essential to quantify your "
 "distribution."
 msgstr "要量化分布，\\ :index:`散布 <spread>`\\ 的度量，即\\ :index:`方差 <variance>`\\ ，也是必不可少的。"
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"\\begin{alignat*}{2}\n"
+"\\text{Population variance}: &\\qquad& \\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = \\sigma^2 &= \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2} \\\\\n"
+"        \\text{Sample variance}:     &\\qquad&                                                                             s^2  &= \\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\n"
+"\\end{alignat*}"
+msgstr ""
+"\\begin{alignat*}{2}\n"
+"\\text{总体方差}: &\\qquad& \\mathcal{V}\\left\\{x\\right\\} = \\mathcal{E}\\left\\{ (x - \\mu )^2\\right\\} = \\sigma^2 &= \\frac{1}{N_\\text{pop}}\\sum{(x-\\mu)^2} \\\\\n"
+"        \\text{样本方差}:     &\\qquad&                                                                             s^2  &= \\frac{1}{n-1}\\sum_{i=1}^{n}{(x_i - \\overline{x})^2}\n"
+"\\end{alignat*}"
 
 #: univariate-review/some-terminology.rst
 msgid ""
@@ -266,6 +290,16 @@ msgid ""
 msgstr ""
 ":index:`散布 <spread>`\\ 的一种稳健度量是 :index:`MAD`\\ ，即\\ :index:`中位数绝对偏差 <see: median absolute "
 "deviation; MAD>`\\ （\\ *median absolute deviation*\\ ）。这个名称说明了 MAD 是如何计算的："
+
+#: univariate-review/some-terminology.rst
+msgid ""
+"\\text{mad}\\left\\{ x_i \\right\\} = c \\cdot \\text{median}\\left\\{ \\left| x_i - "
+"\\text{median}\\left\\{ x_i \\right\\}  \\right|  \\right\\} \\qquad\\qquad \\text{where}\\qquad c"
+" = 1.4826"
+msgstr ""
+"\\text{mad}\\left\\{ x_i \\right\\} = c \\cdot \\text{中位数}\\left\\{ \\left| x_i - "
+"\\text{中位数}\\left\\{ x_i \\right\\}  \\right|  \\right\\} \\qquad\\qquad \\text{其中}\\qquad c = "
+"1.4826"
 
 #: univariate-review/some-terminology.rst
 msgid ""

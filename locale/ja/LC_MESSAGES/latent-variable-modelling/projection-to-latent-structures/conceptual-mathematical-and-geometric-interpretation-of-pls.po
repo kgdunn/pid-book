@@ -74,6 +74,10 @@ msgstr ""
 "を単位ベクトルに制約したうえで、各成分 :math:`\\mathbf{t}_a` の分散が最大になるように、スコア |T| とローディング |P| を計算しました。"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{subject to}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+msgstr "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{制約条件}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
 "The above was shown to be a concise mathematical way to state that these scores and loadings best "
 "explain |X|; no other loading direction will have greater variance of :math:`\\mathbf{t}_a`. (The "
@@ -99,6 +103,18 @@ msgid ""
 msgstr ""
 "次に PLS を見てみましょう。先に、PLS は |X| と |Y| から同時に 1 組のスコア |T| を抽出すると述べました。これは簡略化した説明です。PLS は実際には、\\ |X| "
 "のスコアと |Y| のスコアの 2 組を抽出します。それぞれの空間のスコアを次のように書きます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{for the $\\mathbf{X}$-space} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{for the $\\mathbf{Y}$-space}\n"
+"\\end{align*}"
+msgstr ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{$\\mathbf{X}$ 空間について} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{$\\mathbf{Y}$ 空間について}\n"
+"\\end{align*}"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -131,6 +147,14 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+msgstr ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{相関係数}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{相関係数}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
 "As this shows then, maximizing the covariance between :math:`\\mathbf{t}_a` and "
 ":math:`\\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:"
 msgstr ""
@@ -148,7 +172,7 @@ msgstr "|Y| 空間の説明：\\ :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}` �
 msgid ""
 "The relationship between the |X|- and |Y|-space: given by "
 ":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
-msgstr "|X| 空間と |Y| 空間の関係：\\ :math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)` で与えられる"
+msgstr "|X| 空間と |Y| 空間の関係：\\ :math:`\\text{相関係数}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)` で与えられる"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

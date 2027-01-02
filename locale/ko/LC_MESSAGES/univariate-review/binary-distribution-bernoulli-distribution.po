@@ -19,15 +19,15 @@ msgid ""
 "parameter, :math:`p_1`, the probability of observing event 1. The probability of the second event "
 "is the difference with 1: that is :math:`p_2 = 1 - p_1`."
 msgstr ""
-"결과가 두 가지인 시스템(합격/불합격, 예/아니요)은 확률의 원칙 :math:`p(\\text{pass}) + p(\\text{fail}) = 1`\\ 을 만족해야 "
-"합니다(pass는 합격, fail은 불합격입니다). 즉 가능한 두 결과의 확률을 더하면 정확히 1이 되어야 합니다. 베르누이 분포의 모수는 사건 1이 관측될 확률 "
-":math:`p_1` 하나뿐입니다. 두 번째 사건의 확률은 1에서 이 값을 뺀 것, 즉 :math:`p_2 = 1 - p_1`\\ 입니다."
+"결과가 두 가지인 시스템(합격/불합격, 예/아니요)은 확률의 원칙 :math:`p(\\text{합격}) + p(\\text{불합격}) = 1`\\ 을 만족해야 합니다. 즉 "
+"가능한 두 결과의 확률을 더하면 정확히 1이 되어야 합니다. 베르누이 분포의 모수는 사건 1이 관측될 확률 :math:`p_1` 하나뿐입니다. 두 번째 사건의 확률은 1에서 이"
+" 값을 뺀 것, 즉 :math:`p_2 = 1 - p_1`\\ 입니다."
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid ""
 "An example: a histogram for a system that produces 70% acceptable product, :math:`p(\\text{pass}) "
 "= 0.7`, could look like:"
-msgstr "예를 들어 합격 제품을 70% 생산하는 시스템, 즉 :math:`p(\\text{pass}) = 0.7`\\ 인 시스템의 히스토그램은 다음과 같을 수 있습니다."
+msgstr "예를 들어 합격 제품을 70% 생산하는 시스템, 즉 :math:`p(\\text{합격}) = 0.7`\\ 인 시스템의 히스토그램은 다음과 같을 수 있습니다."
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid "A bar plot of the percentage of tablets in two categories: 70% pass and 30% fail."
@@ -41,8 +41,7 @@ msgstr "각 관측값이 다른 관측값과 독립이면 다음과 같습니다
 msgid ""
 "For the above system where :math:`p(\\text{pass}) = 0.7`, what is probability of seeing the "
 "following sequential outcomes: **pass**, **pass**, **pass** (3 times in a row)?"
-msgstr ""
-":math:`p(\\text{pass}) = 0.7`\\ 인 위의 시스템에서 **합격**, **합격**, **합격**\\ (3번 연속)의 순서로 결과가 나올 확률은 얼마입니까?"
+msgstr ":math:`p(\\text{합격}) = 0.7`\\ 인 위의 시스템에서 **합격**, **합격**, **합격**\\ (3번 연속)의 순서로 결과가 나올 확률은 얼마입니까?"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid ":math:`(0.7)(0.7)(0.7) = 0.343`, about one third"

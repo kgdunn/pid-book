@@ -148,6 +148,11 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Change the temperature from K to °C, and then to °F. When does the covariance change, and why?"
+msgstr "온도를 K에서 °C로, 그다음에는 °F로 바꾸어 보십시오. 공분산은 언제 달라지며, 그 이유는 무엇입니까?"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed "
 "lines through the means. A rectangle joins each point to the mean point. For pressure all ten "
 "rectangles are blue, and the first is marked with its length of -54 K and its height of -310 kPa. "
@@ -276,6 +281,18 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"        \\text{Correlation}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y - "
+"\\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+msgstr ""
+"        \\text{상관계수}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y - "
+"\\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "It takes the covariance value and divides through by the product of the standard deviations of "
 ":math:`x` and :math:`y`, which carry the units of :math:`x` and :math:`y`, to obtain a "
 "dimensionless result. The covariance and the two variances must use the same divisor, either "
@@ -312,6 +329,10 @@ msgstr ""
 "\\overline{x})^2}\\,\\sum{(y - \\overline{y})^2}}`\\ 로 나눈 값입니다. 이 나누는 수는 :math:`x`\\ 와 :math:`y`\\"
 " 의 퍼짐이 이와 같을 때 가능한 가장 큰 넓이, 즉 모든 점이 한 직선 위에 있을 때의 넓이입니다. 따라서 :math:`r(x,y)`\\ 는 단위가 없는 비율입니다. 파란색 "
 "넓이와 주황색 넓이가 균형을 이루면 0에 가까워지며, 곡선에서 보듯이 뚜렷한 패턴이 있을 때에도 그럴 수 있습니다."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "Can you halve the third plot's correlation of 0.52 by moving only one point?"
+msgstr "점 하나만 움직여서 세 번째 그림의 상관계수 0.52를 절반으로 줄일 수 있습니까?"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
@@ -379,9 +400,9 @@ msgid ""
 "almost on a straight line, which is what a correlation near :math:`+1` describes. Neither shows "
 "any such alignment against humidity."
 msgstr ""
-"실린더의 측정값 열 개. 위에서 계산한 두 상관계수가 맨 위 행에 있습니다: :math:`r(T, p) = 0.997`\\ 과 :math:`r(T, "
-"\\text{humidity}) = 0.380`. 온도와 압력은 거의 한 직선 위에 있으며, 이는 :math:`+1`\\ 에 가까운 상관계수가 나타내는 바와 같습니다. 습도에 "
-"대해서는 둘 다 이런 직선 모양의 배열을 보이지 않습니다."
+"실린더의 측정값 열 개. 위에서 계산한 두 상관계수가 맨 위 행에 있습니다: :math:`r(T, p) = 0.997`\\ 과 :math:`r(T, \\text{습도}) = "
+"0.380`. 온도와 압력은 거의 한 직선 위에 있으며, 이는 :math:`+1`\\ 에 가까운 상관계수가 나타내는 바와 같습니다. 습도에 대해서는 둘 다 이런 직선 모양의 "
+"배열을 보이지 않습니다."
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Visualizing the correlation matrix"
@@ -471,6 +492,10 @@ msgstr ""
 " 열을 읽습니다. 군집에 따라 순서를 정하는 것은 `D3 Les Miserables co-occurrence matrix "
 "<https://bost.ocks.org/mike/miserables/>`__\\ 의 \"by Cluster\"(군집별) 옵션과 같은 생각입니다. 이 행렬은 커뮤니티 탐지 "
 "알고리즘으로 계산한 군집에 따라 행을 묶으며, 이름순과 빈도순 외에 이 순서도 제공합니다."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations, in four orders. Which groups of variables do you see in each?"
+msgstr "같은 상관계수 351개를 네 가지 순서로 나타냅니다. 각각의 순서에서 어떤 변수 그룹이 보입니까?"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Clustered correlation heat map of the 27 distillation column variables"
@@ -703,3 +728,19 @@ msgstr ":math:`\\mathcal{V}\\{x+y\\} \\neq \\mathcal{V}\\{x\\} + \\mathcal{V}\\{
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Rather:"
 msgstr "올바른 식은 다음과 같습니다."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{only if $x$ and $y$ are uncorrelated, i.e. } \\text{Cov}\\{x,y\\} = 0"
+msgstr ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{$x$와 $y$가 상관되지 않을 때만, 즉 } \\text{Cov}\\{x,y\\} = 0"

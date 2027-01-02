@@ -35,6 +35,20 @@ msgstr "A equação a seguir mostra como essa carta funciona."
 
 #: process-monitoring/cusum-charts.rst
 msgid ""
+"S_0 &= (x_0 - T) \\\\\n"
+"S_1 &= (x_0 - T) + (x_1 - T) = S_0 + (x_1 - T) \\\\\n"
+"S_2 &= (x_0 - T) + (x_1 - T) + (x_2 - T) = S_1 + (x_2 - T) \\\\\n"
+"\\\\\n"
+"\\text{In general}\\qquad S_t &= S_{t-1} + (x_t - T)"
+msgstr ""
+"S_0 &= (x_0 - T) \\\\\n"
+"S_1 &= (x_0 - T) + (x_1 - T) = S_0 + (x_1 - T) \\\\\n"
+"S_2 &= (x_0 - T) + (x_1 - T) + (x_2 - T) = S_1 + (x_2 - T) \\\\\n"
+"\\\\\n"
+"\\text{Em geral}\\qquad S_t &= S_{t-1} + (x_t - T)"
+
+#: process-monitoring/cusum-charts.rst
+msgid ""
 "Four stacked panels: raw data and CUSUM with a V-mask for a process with no shift, then raw data "
 "and CUSUM with a V-mask for a process whose mean shifts at sample 150"
 msgstr ""

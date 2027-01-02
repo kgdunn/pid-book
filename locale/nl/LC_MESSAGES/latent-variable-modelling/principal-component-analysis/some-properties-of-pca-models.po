@@ -60,11 +60,28 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid ""
+"\\widehat{\\mathbf{X}}_1 = \\mathbf{t}_1 \\mathbf{p}'_1 \\qquad \\text{or equivalently:} \\qquad \\mathbf{X} = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{E}_1\n"
+"\n"
+msgstr ""
+"\\widehat{\\mathbf{X}}_1 = \\mathbf{t}_1 \\mathbf{p}'_1 \\qquad \\text{of, anders geschreven:} "
+"\\qquad \\mathbf{X} = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{E}_1"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
 "where :math:`\\mathbf{E}_1` is the residual matrix after fitting one component. The estimate for "
 "|X| will have smaller residuals if we fit a second component:"
 msgstr ""
 "waarbij :math:`\\mathbf{E}_1` de residumatrix is na het fitten van één component. De schatting van"
 " |X| heeft kleinere residuen als we een tweede component fitten:"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"\\widehat{\\mathbf{X}}_2 = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{t}_2 \\mathbf{p}'_2 \\qquad \\text{or equivalently:} \\qquad \\mathbf{X} = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{t}_2 \\mathbf{p}'_2 + \\mathbf{E}_2\n"
+"\n"
+msgstr ""
+"\\widehat{\\mathbf{X}}_2 = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{t}_2 \\mathbf{p}'_2 \\qquad "
+"\\text{of, anders geschreven:} \\qquad \\mathbf{X} = \\mathbf{t}_1 \\mathbf{p}'_1 + \\mathbf{t}_2 "
+"\\mathbf{p}'_2 + \\mathbf{E}_2"
 
 #: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
 msgid "In general we can illustrate this:"

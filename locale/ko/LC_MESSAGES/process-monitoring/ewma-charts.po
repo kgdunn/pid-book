@@ -144,6 +144,14 @@ msgstr ":math:`\\hat{x}_{t}`\\ 가 왜 과거 데이터를 나타내는지 알�
 
 #: process-monitoring/ewma-charts.rst
 msgid ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{where the weights are:} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+msgstr ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{여기서 가중치는:} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
 "which emphasizes that the estimate is a weighted sum of the raw measurements and the starting "
 "value :math:`\\hat{x}_0 = T`, with weights declining in time."
 msgstr "이 식은 추정치가 원래의 측정값들과 시작값 :math:`\\hat{x}_0 = T`\\ 의 가중합이며, 그 가중치는 과거로 갈수록 작아진다는 것을 분명히 보여 줍니다."
@@ -299,6 +307,10 @@ msgstr ""
 "<monitoring_CUSUM_charts>`."
 
 #: process-monitoring/ewma-charts.rst
+msgid "Which chart signals the shift first? Move the shift, and change its size."
+msgstr "어느 관리도가 이동을 가장 먼저 신호로 알립니까? 이동의 시점을 옮기고 크기를 바꾸어 보십시오."
+
+#: process-monitoring/ewma-charts.rst
 msgid ""
 "Five time-series plots of the same 200 time steps, one below the other, each with a dashed "
 "vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; "
@@ -434,6 +446,10 @@ msgstr ""
 ":math:`\\Delta(1-\\lambda)^2`\\ 만큼 이동합니다. 신호가 표본 몇 개 동안만 지속되므로, 한계를 벗어난 점이 하나뿐이더라도 조사하십시오. "
 "`Montgomery and Mastrangelo (1991) <https://doi.org/10.1080/00224065.1991.11979321>`__\\ 가 이 관리도를 "
 "설명합니다."
+
+#: process-monitoring/ewma-charts.rst
+msgid "Nothing changes in this process. Why does the number of false alarms depend on φ?"
+msgstr "이 공정에서는 아무것도 변하지 않습니다. 거짓 경보의 수는 왜 φ에 따라 달라집니까?"
 
 #: process-monitoring/ewma-charts.rst
 msgid ""

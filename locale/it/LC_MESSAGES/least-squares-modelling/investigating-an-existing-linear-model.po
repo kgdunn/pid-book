@@ -203,6 +203,18 @@ msgstr ""
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid ""
+"\\begin{array}{rcccl}\n"
+"        \\text{Before}: \\qquad & b_1 = -0.173 & \\qquad -0.255 \\leq \\beta_1 \\leq -0.0898 &\\qquad S_E = \\text{\\$} 9789\\\\\n"
+"        \\text{After}:  \\qquad & b_1 = -0.155 & \\qquad -0.229 \\leq \\beta_1 \\leq -0.0807 &\\qquad S_E = \\text{\\$} 8655\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{rcccl}\n"
+"        \\text{Prima}: \\qquad & b_1 = -0.173 & \\qquad -0.255 \\leq \\beta_1 \\leq -0.0898 &\\qquad S_E = \\text{\\$} 9789\\\\\n"
+"        \\text{Dopo}:  \\qquad & b_1 = -0.155 & \\qquad -0.229 \\leq \\beta_1 \\leq -0.0807 &\\qquad S_E = \\text{\\$} 8655\n"
+"\\end{array}"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
 "The slope coefficient (*interpretation*: each extra mile on the odometer reduces the sale price on"
 " average by 15 to 17 cents) has a tighter confidence interval after removing those unusual "
 "observations."

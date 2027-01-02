@@ -1425,6 +1425,24 @@ msgstr ""
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""
+"                                \\Delta x_A &= -1 \\\\\n"
+"                \\Delta x_{A,\\text{actual}} &= -10 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_B &= \\frac{b_B}{b_A} \\Delta x_A = \\frac{67.5}{112} \\Delta x_A \\\\\n"
+"\\text{but we know that}\\qquad\\qquad \\Delta x_B &= \\frac{\\Delta x_{B,\\text{actual}}}{\\Delta_B / 2} \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{b_B}{b_A} \\Delta x_A \\times \\Delta_B / 2 \\,\\,\\text{by equating previous 2 lines}  \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{67.5}{112} \\times (-1) \\times 2 \\text{kg} / 2\\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\bf{-0.60}\\,\\,\\text{kg}\\\\"
+msgstr ""
+"                                \\Delta x_A &= -1 \\\\\n"
+"                \\Delta x_{A,\\text{actual}} &= -10 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_B &= \\frac{b_B}{b_A} \\Delta x_A = \\frac{67.5}{112} \\Delta x_A \\\\\n"
+"\\text{그런데 다음을 알고 있음}\\qquad\\qquad \\Delta x_B &= \\frac{\\Delta x_{B,\\text{actual}}}{\\Delta_B / 2} \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{b_B}{b_A} \\Delta x_A \\times \\Delta_B / 2 \\,\\,\\text{앞의 2줄을 같다고 놓음}  \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{67.5}{112} \\times (-1) \\times 2 \\text{kg} / 2\\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\bf{-0.60}\\,\\,\\text{kg}\\\\"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
 "Note that :math:`\\Delta_B \\neq \\Delta x_B`. The former is the range for factor **B**, the "
 "latter is the amount by which we change factor **B** from the baseline. One such step from the "
 "baseline is at:"
@@ -1659,6 +1677,14 @@ msgid ""
 msgstr ""
 "3개의 변수(**A** = 온도, **B** = pH, **C** = 교반 속도)에 대한 :math:`2^3` 요인 설계를 사용하여 화학 반응의 전환율 :math:`y`\\ 를"
 " 기록했습니다."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = :math:`\\displaystyle \\frac{\\text{temperature} - 150\\text{°C}}{10\\text{°C}}`"
+msgstr "**A** = :math:`\\displaystyle \\frac{\\text{온도} - 150\\text{°C}}{10\\text{°C}}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = :math:`\\displaystyle \\frac{\\text{agitation rate} - 50 \\text{rpm}}{5 \\text{rpm}}`"
+msgstr "**C** = :math:`\\displaystyle \\frac{\\text{교반 속도} - 50 \\text{rpm}}{5 \\text{rpm}}`"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""

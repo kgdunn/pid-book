@@ -233,7 +233,7 @@ msgid ""
 "\\dfrac{x_{T,\\text{actual}} - 325}{5}` and similarly,  :math:`x_S = \\dfrac{x_{S,\\text{actual}} "
 "- 0.75}{0.25}`."
 msgstr ""
-"其中 :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} = "
+"其中 :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{中心}_T}{\\Delta_T / 2} = "
 "\\dfrac{x_{T,\\text{actual}} - 325}{5}`\\ ，类似地，\\ :math:`x_S = \\dfrac{x_{S,\\text{actual}} - "
 "0.75}{0.25}`\\ 。"
 
@@ -256,10 +256,18 @@ msgstr ""
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
+"x_T &= \\displaystyle \\frac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} \\\\\n"
+"\\Delta x_T &= \\displaystyle \\frac{\\Delta x_{T,\\text{actual}}}{\\Delta_T / 2}"
+msgstr ""
+"x_T &= \\displaystyle \\frac{x_{T,\\text{actual}} - \\text{中心}_T}{\\Delta_T / 2} \\\\\n"
+"\\Delta x_T &= \\displaystyle \\frac{\\Delta x_{T,\\text{actual}}}{\\Delta_T / 2}"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
 "Similarly, we can increase :math:`S` by :math:`\\Delta x_S = \\text{1 unit} = 1 \\times "
 "\\Delta_S/2 = 0.5/2` = 0.25 g/L real-world units, to achieve a $134 per day profit increase."
 msgstr ""
-"同样，把 :math:`S` 提高 :math:`\\Delta x_S = \\text{1 unit} = 1 \\times \\Delta_S/2 = 0.5/2` = 0.25 "
+"同样，把 :math:`S` 提高 :math:`\\Delta x_S = \\text{1 个单位} = 1 \\times \\Delta_S/2 = 0.5/2` = 0.25 "
 "g/L（实际单位），可以使利润每天增加 134 美元。"
 
 #: design-analysis-experiments/response-surface-methods.rst
@@ -312,6 +320,22 @@ msgstr "最简单的做法是，先选定其中一个变量的移动量，再相
 #: design-analysis-experiments/response-surface-methods.rst
 msgid "So we will choose to increase :math:`\\Delta x_T = 1` coded unit, which means:"
 msgstr "因此，我们选择增加 :math:`\\Delta x_T = 1` 个编码单位，这意味着："
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"                                \\Delta x_T &= 1 \\\\\n"
+"                \\Delta x_{T,\\text{actual}} &= 5 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_S &= \\frac{b_S}{b_T} \\Delta x_T = \\frac{134}{55} \\Delta x_T \\\\\n"
+"\\text{but we know that}\\qquad\\qquad \\Delta x_S &= \\frac{\\Delta x_{S,\\text{actual}}}{\\Delta_S / 2} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times \\Delta_S / 2\\,\\, \\text{by equating previous 2 lines} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times 0.5 / 2  = \\bf{0.61}\\,\\,\\text{g/L}\\\\"
+msgstr ""
+"                                \\Delta x_T &= 1 \\\\\n"
+"                \\Delta x_{T,\\text{actual}} &= 5 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_S &= \\frac{b_S}{b_T} \\Delta x_T = \\frac{134}{55} \\Delta x_T \\\\\n"
+"\\text{但我们知道}\\qquad\\qquad \\Delta x_S &= \\frac{\\Delta x_{S,\\text{actual}}}{\\Delta_S / 2} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times \\Delta_S / 2\\,\\, \\text{由前 2 行相等得到} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times 0.5 / 2  = \\bf{0.61}\\,\\,\\text{g/L}\\\\"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -376,8 +400,8 @@ msgid ""
 "= 8 = (339 - 331)` K and :math:`\\text{range}_S = 0.4 = (2.17 - 1.77)` g/L, so that we can move "
 "more slowly along the surface."
 msgstr ""
-"这一次，我们决定在析因设计中采用稍小一些的范围，\\ :math:`\\text{range}_T = 8 = (339 - 331)` K 和 :math:`\\text{range}_S = "
-"0.4 = (2.17 - 1.77)` g/L，以便沿曲面更缓慢地移动。"
+"这一次，我们决定在析因设计中采用稍小一些的范围，\\ :math:`\\text{范围}_T = 8 = (339 - 331)` K 和 :math:`\\text{范围}_S = 0.4 = "
+"(2.17 - 1.77)` g/L，以便沿曲面更缓慢地移动。"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -424,6 +448,18 @@ msgid ""
 msgstr ""
 "和前面一样，我们沿最陡上升方向移动一步，即沿 :math:`x_T` 方向移动 :math:`b_T` 个单位，沿 :math:`x_S` 方向移动 :math:`b_S` 个单位。我们仍选择 "
 ":math:`\\Delta x_T = 1` 个单位，不过必须强调，如果需要，也可以采用更小或更大的量。"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"\\frac{\\Delta x_S}{\\Delta x_T} &= \\frac{-39.25}{13.25} \\\\\n"
+"\\Delta x_S &= \\frac{-39.25}{13.25} \\times 1 = -2.96\\\\\n"
+"\\Delta x_{S, \\text{actual}} &= -2.96 \\times 0.4 /2 = -0.59\\,\\text{g/L}\\\\\n"
+"\\Delta x_{T, \\text{actual}} &= 4\\,\\text{K}\\\\"
+msgstr ""
+"\\frac{\\Delta x_S}{\\Delta x_T} &= \\frac{-39.25}{13.25} \\\\\n"
+"\\Delta x_S &= \\frac{-39.25}{13.25} \\times 1 = -2.96\\\\\n"
+"\\Delta x_{S, \\text{actual}} &= -2.96 \\times 0.4 /2 = -0.59\\,\\text{g/L}\\\\\n"
+"\\Delta x_{T, \\text{actual}} &= 4\\,\\text{K}\\\\"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -1378,7 +1414,7 @@ msgstr "可以连续走若干步，直到响应开始趋于平稳，或者直到
 msgid ""
 "At this point you repeat the factorial experiment from step 1, making the last best response value"
 " your new baseline. This is also a good point to reintroduce factors that you may have omitted "
-"earlier. Also, if you have a binary factor; investigate the effect of alternating its sign at this"
+"earlier. Also, if you have a binary factor, investigate the effect of alternating its sign at this"
 " point. These additional factorial experiments should also include center points."
 msgstr ""
 "这时，重复步骤 1 "
@@ -1510,9 +1546,9 @@ msgstr ""
 msgid ""
 "EVOP is an iterative hunt for the process optimum by making small perturbations to the system. "
 "Similar to response surface methods, once every iteration is completed, the process is moved "
-"towards the optimum. The model used to determine the move direction and levels of next operation "
-"are from full or fractional factorials, or designs that estimate curvature, like the central "
-"composite design."
+"towards the optimum. The models used to determine the move direction and the levels of the next "
+"operation are from full or fractional factorials, or designs that estimate curvature, like the "
+"central composite design."
 msgstr ""
 "EVOP "
 "通过对系统施加小的扰动，以迭代的方式寻找过程的最优点。与响应曲面方法类似，每完成一次迭代，就把过程朝最优点移动。用来确定移动方向和下一次操作水平的模型，来自完全析因设计或部分析因设计，或者来自能够估计弯曲的设计，例如中心复合设计。"

@@ -89,6 +89,16 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{car la moyenne des résidus est nulle} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{par différence des lignes précédentes}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -101,9 +111,9 @@ msgid ""
 msgstr ""
 "Cela indique que, si nous ajustons un modèle où les vecteurs |x| et |y| sont d'abord "
 ":index:`centrés sur la moyenne <pair: mean-centering; least squares>`, c'est-à-dire si :math:`x = "
-"x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)` et :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`, nous estimons toujours la "
-"même pente :math:`b_1`, mais le terme de l'ordonnée à l'origine est nul. Tout ce que nous y "
+"x_\\text{original} - \\text{moyenne}\\left(x_\\text{original} \\right)` et :math:`y = "
+"y_\\text{original} - \\text{moyenne}\\left(y_\\text{original} \\right)`, nous estimons toujours la"
+" même pente :math:`b_1`, mais le terme de l'ordonnée à l'origine est nul. Tout ce que nous y "
 "gagnons est une simplification de l'analyse qui suit. Bien sûr, si vous avez besoin de savoir ce "
 "que valait :math:`b_0`, vous pouvez utiliser le fait que :math:`b_0 = \\overline{y} - b_1 "
 "\\overline{x}`. Rien d'autre ne change : :math:`R^2, S_E, S_E(b_1)` et toutes les autres "
@@ -221,6 +231,10 @@ msgid ""
 msgstr ""
 "Revenons au cas d'une seule variable : dans la section où nous avons établi les :ref:`intervalles "
 "de confiance <LS-CI-for-model-parameters>` de :math:`b_0` et :math:`b_1`, nous avons montré que :"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -346,6 +360,12 @@ msgstr ""
 "de :math:`+1` ou de :math:`-1`. Pour les six observations ci-dessus, il vaut 17,9 ; chaque erreur "
 "type est donc environ 4 fois plus grande que ce qu'elle serait si :math:`x_1` et :math:`x_2` "
 "n'étaient pas corrélées."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr ""
+"Laissez de côté un point à la fois et ajustez de nouveau le modèle. Quand le plan bouge-t-il le "
+"plus ?"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -736,6 +756,18 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{Agitateurs axiaux :} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Agitateurs radiaux :} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -761,6 +793,10 @@ msgid ""
 msgstr ""
 "Les autres outils d'analyse des modèles des moindres carrés sont ici très utiles. Par exemple, un "
 "intervalle de confiance à 95 % pour la variable de l'agitateur aurait pu être :"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

@@ -300,9 +300,8 @@ msgid ""
 "those two variables change. Your monthly payment is higher for shorter amortization periods, and "
 "for larger mortgage amounts."
 msgstr ""
-"不过，有一点很关键：贷款金额和摊还期必须与图或表格一起显示。房屋的价格和首付款实际上是无关的。您是为贷款金额支付利息，其中 :math:`\\text{mortgage amount} = "
-"\\text{cost of the house} + \\text{mortgage insurance} - \\text{downpayment}`\\ （贷款金额 = 房屋价格 + "
-"贷款保险 - 首付款）。如果这两个变量中的任何一个发生变化，表格或图就会改变。摊还期越短、贷款金额越大，您的每月还款额就越高。"
+"不过，有一点很关键：贷款金额和摊还期必须与图或表格一起显示。房屋的价格和首付款实际上是无关的。您是为贷款金额支付利息，其中 :math:`\\text{贷款金额} = \\text{房屋价格} +"
+" \\text{贷款保险} - \\text{首付款}`\\ 。如果这两个变量中的任何一个发生变化，表格或图就会改变。摊还期越短、贷款金额越大，您的每月还款额就越高。"
 
 #: data-visualization/data-visualization-exercises.rst
 msgid ""

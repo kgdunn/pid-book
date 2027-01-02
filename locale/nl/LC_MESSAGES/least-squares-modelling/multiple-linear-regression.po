@@ -86,6 +86,16 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{omdat de residuen gemiddeld nul zijn} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{door de vorige regels van elkaar af te trekken}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -98,10 +108,10 @@ msgid ""
 msgstr ""
 "Dit geeft aan dat als we een model fitten waarbij de vectoren |x| en |y| eerst :index:`op het "
 "gemiddelde zijn gecentreerd <pair: mean-centering; least squares>`, d.w.z. met :math:`x = "
-"x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)` en :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`, we nog steeds dezelfde "
-"helling voor :math:`b_1` schatten, maar dat het intercept nul is. Het enige wat we hiermee winnen,"
-" is dat de verdere analyse eenvoudiger wordt. Als u moet weten wat :math:`b_0` was, kunt u "
+"x_\\text{original} - \\text{gemiddelde}\\left(x_\\text{original} \\right)` en :math:`y = "
+"y_\\text{original} - \\text{gemiddelde}\\left(y_\\text{original} \\right)`, we nog steeds dezelfde"
+" helling voor :math:`b_1` schatten, maar dat het intercept nul is. Het enige wat we hiermee "
+"winnen, is dat de verdere analyse eenvoudiger wordt. Als u moet weten wat :math:`b_0` was, kunt u "
 "natuurlijk :math:`b_0 = \\overline{y} - b_1 \\overline{x}` gebruiken. Verder verandert er niets: "
 ":math:`R^2, S_E, S_E(b_1)` en alle andere interpretaties van het model blijven hetzelfde. U kunt "
 "dit gemakkelijk zelf bewijzen."
@@ -218,6 +228,10 @@ msgstr ""
 "Voor het geval met één variabele hebben we in de paragraaf waarin we de "
 ":ref:`betrouwbaarheidsintervallen <LS-CI-for-model-parameters>` voor :math:`b_0` en :math:`b_1` "
 "hebben afgeleid, laten zien dat:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -341,6 +355,10 @@ msgstr ""
 "ongecorreleerde variabelen en groeit onbegrensd als de correlatie :math:`+1` of :math:`-1` nadert."
 " Voor de zes waarnemingen hierboven is hij 17,9, dus elke standaardfout is ongeveer 4 keer zo "
 "groot als wanneer :math:`x_1` en :math:`x_2` ongecorreleerd zouden zijn."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr "Laat steeds één punt weg en fit het model opnieuw. Wanneer beweegt het vlak het meest?"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -726,6 +744,18 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{Axiale roerders:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radiale roerders:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -750,6 +780,10 @@ msgid ""
 msgstr ""
 "Ook de overige analysehulpmiddelen voor kleinste-kwadratenmodellen zijn hier heel bruikbaar. Een "
 "95%-betrouwbaarheidsinterval voor de variabele van de roerder had bijvoorbeeld kunnen zijn:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
