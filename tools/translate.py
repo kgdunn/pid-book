@@ -8,13 +8,16 @@
     uv run --script tools/translate.py translate   # needs ANTHROPIC_API_KEY, and costs API credits
 
 Both read the English of today from ``make gettext`` (``_build/locale/``). ``translate`` takes one
-language at a time, in groups of paragraphs:
+language at a time, page by page:
 
-1. Claude translates the group, with the brief, the term list and the neighbouring paragraphs.
+1. Claude gets the brief, the term list and the whole page, in English and as far as it is translated,
+   and translates the paragraphs that are missing. So it can follow what a sentence refers to, and use
+   the words of the rest of the page.
 2. The same checks as in the tests compare equations, links, code and numbers. A paragraph that
    fails goes back once, with the reason.
-3. A second request, which does not see the first one, reads the result against the English and
-   returns better text where the meaning or the language is wrong. Its text passes the same checks.
+3. A second request, which does not see the first one, reads the result against the English and the
+   page, and returns better text where the meaning or the language is wrong. Its text passes the same
+   checks.
 
 A paragraph that still fails stays in English, and the report names it. A page that is new to a
 language is written only when all of it is translated. ``.github/workflows/translations.yml`` runs
@@ -50,7 +53,7 @@ COLUMNS = {
     "ja": "Japanese",
     "ko": "Korean",
 }
-GROUP = 8_000  # English characters in one request
+GROUP = 8_000  # English characters to translate in one request
 NO_BREAK = "\u00a0"
 CODE = re.compile(r"(`[^`]*`_{0,2}|\|[^|\s][^|]*\|)")
 INLINE = re.compile(
@@ -63,9 +66,8 @@ class Gap(NamedTuple):
     """One English paragraph without a translation."""
 
     page: str
+    number: int  # its place in the page's messages
     english: str
-    before: str  # the paragraph before it, for context
-    after: str
 
 
 class Paragraph(BaseModel):
@@ -115,12 +117,24 @@ def find_gaps(pages: dict[str, list[str]], language: str) -> list[Gap]:
     gaps = []
     for page, messages in pages.items():
         have = translated(language, page)
-        words = [m for m in messages if has_words(m)]
-        for i, message in enumerate(words):
-            if message not in have:
-                around = [words[j] if 0 <= j < len(words) else "" for j in (i - 1, i + 1)]
-                gaps.append(Gap(page, message, *around))
+        gaps += [
+            Gap(page, number, message)
+            for number, message in enumerate(messages)
+            if has_words(message) and message not in have
+        ]
     return gaps
+
+
+def as_context(page: str, messages: list[str], texts: dict[str, str]) -> str:
+    """A whole page for Claude: each paragraph in English, with its translation where there is one."""
+    paragraphs = [
+        f'<paragraph number="{number}">\n<english>{message}</english>\n'
+        + (f"<translation>{texts[message]}</translation>\n" if message in texts else "")
+        + "</paragraph>"
+        for number, message in enumerate(messages)
+        if has_words(message)
+    ]
+    return f'<page name="{page}">\n' + "\n".join(paragraphs) + "\n</page>"
 
 
 def with_marks(english: str, language: str) -> str:
@@ -261,80 +275,71 @@ class Translator:
         self.tokens["out"] += usage.output_tokens
         if reply.stop_reason != "end_turn" or reply.parsed_output is None:
             raise ValueError(f"no usable reply: {reply.stop_reason}")
+        gaps = {gap.number: gap for gap in group}
         texts = {
-            p.number: tidy(p.text, self.language, plain=is_image_text(group[p.number]))
+            p.number: tidy(p.text, self.language, plain=is_image_text(gaps[p.number]))
             for p in reply.parsed_output.paragraphs
-            if 0 <= p.number < len(group)
+            if p.number in gaps
         }
         return texts, [*messages, {"role": "assistant", "content": reply.content}]
 
-    def translate(self, group: list[Gap]) -> dict[int, str]:
-        listed = "\n\n".join(
-            f'<paragraph number="{i}" page="{gap.page}">\n<before>{gap.before}</before>\n'
-            f"<translate>{gap.english}</translate>\n<after>{gap.after}</after>\n</paragraph>"
-            for i, gap in enumerate(group)
+    def question(self, context: str, text: str) -> dict:
+        """One message: the page, which the second reader gets again from the cache, and the request."""
+        page = {"type": "text", "text": context, "cache_control": {"type": "ephemeral"}}
+        return {"role": "user", "content": [page, {"type": "text", "text": text}]}
+
+    def translate(self, group: list[Gap], context: str) -> dict[int, str]:
+        numbers = ", ".join(str(gap.number) for gap in group)
+        request = (
+            f"This page is partly translated into {COLUMNS[self.language]}. Translate these paragraphs "
+            f"of it: {numbers}. Use the words that the rest of the page uses. Return each translation "
+            "with the number of its paragraph, and write backslashes as the English has them."
         )
-        name = COLUMNS[self.language]
-        texts, messages = self.ask(
-            group,
-            [
-                {
-                    "role": "user",
-                    "content": f"Translate the text in each <translate> into {name}. The paragraphs "
-                    "before and after it are context only. Return each translation with the number of "
-                    f"its paragraph, and write backslashes as the English has them.\n\n{listed}",
-                }
-            ],
-        )
+        texts, messages = self.ask(group, [self.question(context, request)])
         wrong = self.wrong(group, texts)
         if wrong:
-            listed = "\n".join(f"{i}: {'; '.join(why)}" for i, why in wrong.items())
+            listed = "\n".join(f"{number}: {'; '.join(why)}" for number, why in wrong.items())
             again = (
                 f"A script found these problems. Return only these paragraphs, corrected.\n{listed}"
             )
             texts |= self.ask(group, [*messages, {"role": "user", "content": again}])[0]
-        return {i: text for i, text in texts.items() if i not in self.wrong(group, texts)}
+        wrong = self.wrong(group, texts)
+        return {number: text for number, text in texts.items() if number not in wrong}
 
-    def read_again(self, group: list[Gap], texts: dict[int, str]) -> dict[int, str]:
+    def read_again(self, group: list[Gap], context: str, texts: dict[int, str]) -> dict[int, str]:
         """The second reader: better texts for the paragraphs that need one."""
         listed = "\n\n".join(
-            f'<paragraph number="{i}" page="{group[i].page}">\n<english>{group[i].english}</english>\n'
-            f"<translation>{text}</translation>\n</paragraph>"
-            for i, text in texts.items()
+            f'<translation number="{number}">{text}</translation>' for number, text in texts.items()
         )
-        better, _ = self.ask(
-            group,
-            [
-                {
-                    "role": "user",
-                    "content": f"Someone else translated these paragraphs into {COLUMNS[self.language]}. "
-                    "Read each against the English, as an editor who knows statistics: a wrong meaning, "
-                    "something missing or added, a wrong term, or a sentence that a native reader would "
-                    "not write. Return the whole corrected paragraph, with its number, only where a "
-                    "change is needed. Leave out a paragraph that is good as it is, and do not change "
-                    f"wording only for taste.\n\n{listed}",
-                }
-            ],
+        request = (
+            f"Someone else translated these paragraphs of the page into {COLUMNS[self.language]}. Read "
+            "each against its English and the rest of the page, as an editor who knows statistics: a "
+            "wrong meaning, something missing or added, a wrong term, another word than the page uses, "
+            "or a sentence that a native reader would not write. Return the whole corrected paragraph, "
+            "with its number, only where a change is needed. Leave out a paragraph that is good as it "
+            f"is, and do not change wording only for taste.\n\n{listed}"
         )
-        better = {i: text for i, text in better.items() if i in texts and text != texts[i]}
-        wrong = self.wrong(group, better, only=True)
-        return {i: text for i, text in better.items() if i not in wrong}
+        better, _ = self.ask(group, [self.question(context, request)])
+        better = {n: text for n, text in better.items() if n in texts and text != texts[n]}
+        wrong = self.wrong([gap for gap in group if gap.number in better], better)
+        return {number: text for number, text in better.items() if number not in wrong}
 
-    def wrong(
-        self, group: list[Gap], texts: dict[int, str], *, only: bool = False
-    ) -> dict[int, list[str]]:
-        numbers = texts if only else range(len(group))
-        found = {i: problems(group[i], texts.get(i, ""), self.language) for i in numbers}
-        return {i: why for i, why in found.items() if why}
+    def wrong(self, group: list[Gap], texts: dict[int, str]) -> dict[int, list[str]]:
+        found = {
+            gap.number: problems(gap, texts.get(gap.number, ""), self.language) for gap in group
+        }
+        return {number: why for number, why in found.items() if why}
 
 
 def groups_of(gaps: list[Gap]) -> list[list[Gap]]:
-    groups: list[list[Gap]] = [[]]
+    """The gaps in groups for one request each: of one page, and of at most GROUP characters."""
+    groups: list[list[Gap]] = []
     for gap in gaps:
-        if groups[-1] and sum(len(g.english) for g in groups[-1]) + len(gap.english) > GROUP:
+        size = sum(len(g.english) for g in groups[-1]) if groups else 0
+        if not groups or groups[-1][0].page != gap.page or size + len(gap.english) > GROUP:
             groups.append([])
         groups[-1].append(gap)
-    return [group for group in groups if group]
+    return groups
 
 
 def within(gaps: list[Gap], characters: int) -> list[Gap]:
@@ -365,18 +370,20 @@ def translate_language(
     done: dict[str, dict[str, str]] = defaultdict(dict)
     corrected, notes = 0, []
     for group in groups_of(gaps):
+        page = group[0].page
+        context = as_context(page, pages[page], translated(language, page) | done[page])
         try:
-            texts = claude.translate(group)
-            better = claude.read_again(group, texts) if texts else {}
+            texts = claude.translate(group, context)
+            better = claude.read_again(group, context, texts) if texts else {}
         except (ValueError, ValidationError) as error:
-            notes.append(f"{len(group)} paragraph(s) from {group[0].page} on: {error}")
+            notes.append(f"{len(group)} paragraph(s) of {page}: {error}")
             continue
         except anthropic.APIError as error:  # keep what is paid for; the rest waits a week
-            notes.append(f"stopped at {group[0].page}: {error}")
+            notes.append(f"stopped at {page}: {error}")
             break
         corrected += len(better)
-        for i, text in (texts | better).items():
-            done[group[i].page][group[i].english] = text
+        for number, text in (texts | better).items():
+            done[page][pages[page][number]] = text
     written = 0
     for page, new in done.items():
         wanted = [gap.english for gap in gaps if gap.page == page]
