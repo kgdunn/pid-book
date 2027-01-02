@@ -246,7 +246,8 @@ the directive, just before the figure, or the PDF loses it. To add a tool:
    kgdunn/learnche-site (`static/js/plot.js`): a change to one copy goes to the other. A tool plays by
    itself until the reader's first touch, click or key: `tour()` and `autoplay()` in `play.js` do that,
    and the question must ask for something that the play does not show. Bars, sliders and keys are in
-   `parts.js`.
+   `parts.js`. Import such a file as `./parts.js`: the page then asks for it with its hash, so that no
+   cache can pair a new tool with an old copy.
 2. Put its styles in `_static/css/interactive.css`, in the theme's colours.
 3. Compare `calculate()` with `statsmodels` or NumPy in `tests/test_interactive.py`, and say what the
    tool must do in the browser in `TOOLS` in `tools/check_interactive.mjs`.

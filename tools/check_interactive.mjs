@@ -15,11 +15,13 @@ import { launch, serve } from "./site.mjs";
 
 const { values: args, positionals: only } = parseArgs({ allowPositionals: true, options: { site: { type: "string", default: "_build/html" } } });
 const SITE = resolve(args.site);
-const found = readdirSync(SITE, { recursive: true, withFileTypes: true })
+const all = readdirSync(SITE, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && !extname(f.name))
   .map((f) => relative(SITE, join(f.parentPath, f.name)))
   .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })))
   .filter(({ name }) => !only.length || only.includes(name));
+// The same page in another language has the same tools (`make html` builds those editions): there they only have to start.
+const translated = ({ path }) => /^[a-z]{2}(-[a-z]{2})?\//.test(path), found = all.filter((where) => !translated(where)), editions = all.filter(translated);
 if (!found.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
 
 const { server, base } = await serve(SITE);
@@ -32,6 +34,7 @@ async function open({ path, name }, { offline, ...options }, use, before = () =>
   const page = await context.newPage();
   const check = (ok, what) => ok || problems.push(`${name}: ${what}`);
   page.on("pageerror", (e) => check(e.message.includes("PagefindUI") || !e.stack?.includes(base), `page error: ${e.message}`));  // not those of an embedded video
+  page.on("request", (r) => check(!/\/js\/interactive\/[\w-]+\.js$/.test(r.url()), `${r.url().split("/").pop()} is asked for without its version, so a cache can give an old one`));
   page.on("console", (m) => check(offline || !m.text().startsWith("interactive:"), m.text()));
   await before(page);
   await page.goto(`${base}/${path}`, { waitUntil: "load" });
@@ -47,6 +50,8 @@ const words = (tool) => tool.evaluate((t) => t.textContent.replace(/[▶❚]/g, 
 const moves = async (page, tool, ms, was = null) => {  // does anything change by itself in that time?
   return page.waitForFunction(([t, w]) => t.textContent.replace(/[▶❚]/g, "") !== w, [await tool.elementHandle(), was ?? (await words(tool))], { timeout: ms }).then(() => true, () => false);
 };
+/** Does a picture change by itself? The rows of the heat map slide for a while before its words change. */
+const draws = async (page, canvas) => { const was = await pixels(canvas); await page.waitForTimeout(400); return (await pixels(canvas)) !== was; };
 /** A finger on the page: down at the first place, along the others, and up. */
 async function swipe(page, places) {
   const finger = await page.context().newCDPSession(page);
@@ -338,6 +343,119 @@ const TOOLS = {
       check(Math.abs(here / 60 - Number.parseFloat(outside) / 100) < 0.12, `${here} of the 60 means shown are outside at φ = ${phi}`);
     }
   },
+
+  async histogram(at) {
+    const { tool, check } = at, { same, text } = says(at);
+    for (const [place, width] of [[12, 100], [5, 20], [0, 2]]) {
+      await slide(tool, "bin-width", place);
+      const count = Number(await text("output.count")), relative = await text("output.relative");
+      same(relative, (count / 500).toFixed(3), `the relative frequency in bins of ${width} g`);
+      same(await text("output.density"), (Number(relative) / width).toFixed(4), `the density in bins of ${width} g`);
+    }
+    await slide(tool, "bin-width", 5);
+    const line = tool.locator('[data-line="0"]'), { width, height } = await line.boundingBox();
+    await line.click({ position: { x: 34 + ((1110 - 925) / 350) * (width - 44), y: height * 0.8 } });
+    same([await text("output.count"), await text(".where")], ["83", "line A, from 1100 up to 1120 g"], "the bar that was tapped");
+    check((await tool.locator('[for="bin-width"]').textContent()) === "20 g", "a tap on a bar changes the width of the bins");
+  },
+
+  async averages(at) {
+    const { tool, check } = at, { same, text } = says(at), die = tool.locator("canvas.die"), again = async () => {
+      const faces = await text(".one-sum"), n = Number(await text('[for="clt-throws"]')), numbers = faces.match(/\d+/g).map(Number);
+      const total = faces.startsWith("(") ? numbers.slice(0, n).reduce((a, b) => a + b, 0) : numbers[0];
+      same(await text("output.one"), (total / n).toFixed(2), `the average of ${faces}`);
+      const [sd, throws] = (await text(".sd-sum")).match(/[\d.]+/g).map(Number);
+      same(await text("output.sd"), (sd / Math.sqrt(throws)).toFixed(2), "the printed standard deviation of an average");
+    };
+    for (const [kind, mean] of [["fair", "3.50"], ["low", "2.00"], ["two", "2.50"]]) {
+      await choose(at, `[data-die=${kind}]`);
+      for (const place of [2, 9]) { await slide(tool, "clt-throws", place); await again(); }
+      same(await text("output.mean"), mean, `the mean of the die ${kind}`);
+    }
+    await choose(at, "[data-die=fair]");
+    const { width, height } = await die.boundingBox(), px = (v) => 34 + ((v - 0.4) / 6.2) * (width - 44), py = (p) => 10 + (1 - p / 0.8) * (height - 36);
+    await die.dragTo(die, { sourcePosition: { x: px(6), y: py(1 / 6) }, targetPosition: { x: px(6), y: py(0.5) } });
+    const mean = Number(await text("output.mean"));
+    check(Math.abs(mean - (0.5 * 6 + 0.1 * 15)) < 0.06, `a die that shows 6 half of the time has a mean of ${mean}`);
+    check((await tool.locator("[data-die][aria-pressed=true]").count()) === 0, "a button still says that the die is its own");
+    await again();
+  },
+
+  async "qq-plot"(at) {
+    const { page, tool, check } = at, { same, text } = says(at);
+    await choose(at, "[data-sample=yields]");
+    for (const [point, across, up] of [[1, "−1.64", "−1.34"], [3, "−0.67", "−0.98"], [10, "1.64", "1.82"]]) {
+      await slide(tool, "qq-point", point);
+      same([await text("output.across"), await text("output.up")], [across, up], `point ${point} of the ten yields`);
+      const [number, half, n, area] = (await text(".across-sum")).match(/[\d.]+/g).map(Number);
+      check(number === point && Math.abs((number - half) / n - area) < 0.0051, `the printed sum of point ${point}`);
+    }
+    const reveal = tool.locator(".reveal"), ink = () => reveal.evaluate((b) => getComputedStyle(b).color), off = await ink();
+    check(await reveal.isDisabled(), "the ten yields have a distribution to show");
+    const canvas = tool.locator("canvas");
+    for (const [sample, distribution] of [["A", "uniform"], ["B", "normal"], ["C", "right tail"], ["D", "two long tails"]]) {
+      await choose(at, `[data-sample=${sample}]`);
+      check(!(await text(".answer")).includes(distribution === "normal" ? "comes from a normal" : distribution), `sample ${sample} gives its answer away`);
+      check((await reveal.isEnabled()) && (await ink()) !== off, "a button that is off looks like one that works");
+      const before = await pixels(canvas);
+      await reveal.click();
+      await page.waitForTimeout(50);
+      check((await text(".answer")).includes(distribution) && (await pixels(canvas)) !== before, `sample ${sample} does not show its distribution`);
+      await reveal.click();
+      await page.waitForTimeout(50);
+      check((await text(".answer")).endsWith("?") && (await pixels(canvas)) === before, `a second press does not hide the distribution of sample ${sample}`);
+      await reveal.click();  // the next sample starts with its own hidden
+    }
+  },
+
+  async confidence(at) {
+    const { tool, check } = at, { same, text } = says(at), missed = async () => Number((await text(".rate")).split(" ")[0]);
+    await slide(tool, "ci-n", 9);
+    let before = 1000;
+    for (const [place, level, interval] of [[2, 90, "17.6 to 22.4"], [3, 95, "17.1 to 22.9"], [4, 99, "15.7 to 24.3"]]) {  // the table of the text
+      await slide(tool, "ci-level", place);
+      same(await text("output.interval"), interval, `the interval of the text at ${level}%`);
+      const now = await missed();
+      check(now < before && Math.abs(now / 1000 - (1 - level / 100)) < 0.021, `${now} of 1000 intervals miss at ${level}%`);
+      before = now;
+      const [mean, c, sd, n] = (await text(".interval-sum")).split("=")[1].match(/[\d.]+/g).map(Number);
+      check(Math.abs(mean - (c * sd) / Math.sqrt(n) - Number(interval.split(" ")[0])) < 0.06, `the printed sum at ${level}%`);
+    }
+    await slide(tool, "ci-level", 3); await slide(tool, "ci-n", 3);
+    const own = await missed();
+    await choose(at, '[data-known="1"]');
+    check((await missed()) > 3 * own, `with 1.96 and n = 3, ${await missed()} of 1000 miss, and ${own} with the t-distribution`);
+  },
+
+  async heatmap(at) {
+    const { page, tool, check } = at, { same, text } = says(at), map = tool.locator("canvas.map"), pair = tool.locator("canvas.pair"), rest = () => page.waitForTimeout(1900);
+    await map.scrollIntoViewIfNeeded();
+    const { width } = await map.boundingBox(), cell = (0.81 * width) / 27, place = (row, column) => ({ x: 0.19 * width + (column + 0.5) * cell, y: (row + 0.5) * cell });
+    await choose(at, '[data-order="1"]');
+    await rest();
+    for (const [row, column, names, r] of [[0, 23, "InvPressure1 (up) and PressureC1 (across)", "−0.998"], [3, 4, "VapourPressure (up) and InvTemp3 (across)", "0.927"], [7, 7, "FlowC2 with itself", "1.000"]]) {  // the pairs of the caption
+      await map.click({ position: place(row, column) });
+      same([await text(".names"), await text("output.r")], [names, r], `the cell in row ${row + 1} and column ${column + 1}`);
+    }
+    // The chosen pair stays as the rows slide, and the raw data follow a drag over the cells.
+    const before = await pixels(map), chosen = await text(".names");
+    await choose(at, '[data-order="0"]');
+    await page.waitForTimeout(700);
+    const halfway = await pixels(map);
+    await rest();
+    check(before !== halfway && halfway !== (await pixels(map)), "the rows do not slide to their new order");
+    same(await text(".names"), chosen, "the chosen pair, after another order");
+    await map.scrollIntoViewIfNeeded();
+    const { x, y } = await map.boundingBox(), [from, to] = [place(1, 1), place(1, 12)], seen = new Set();
+    await page.mouse.move(x + from.x, y + from.y); await page.mouse.down();
+    for (let k = 1; k <= 11; k++) { await page.mouse.move(x + from.x + (k / 11) * (to.x - from.x), y + from.y); seen.add(await pixels(pair)); }
+    await page.mouse.up();
+    check(seen.size >= 9, `a drag over eleven cells showed ${seen.size} scatter plots`);
+    await choose(at, '[data-order="3"]');
+    await rest();
+    await map.click({ position: place(0, 1) });
+    same([await text(".names"), await text("output.r")], ["VapourPressure (up) and InvTemp3 (across)", "0.927"], "the first pair, by r with VapourPressure");
+  },
 };
 
 // ------------------------------------------------------------ every tool
@@ -354,7 +472,8 @@ const jobs = found.flatMap((where) => [
     const canvas = tool.locator((await tool.locator("[data-main]").count()) ? "[data-main]" : "canvas").first();
     await canvas.scrollIntoViewIfNeeded();
     const button = tool.locator(".pid-tool__play"), playing = async () => (await button.getAttribute("aria-label")) === "Pause";
-    check((await playing()) && (await moves(page, tool, 2000)), "does not play by itself at once");
+    const either = (...tries) => Promise.any(tries.map((t) => t.then((ok) => ok || Promise.reject()))).then(() => true, () => false);
+    check((await playing()) && (await either(moves(page, tool, 2000), draws(page, canvas))), "does not play by itself at once");
     const { x, y } = await canvas.boundingBox(), from = await scrolled(page);
     await swipe(page, Array.from({ length: 11 }, (_, k) => ({ x: x + 60, y: y + 130 - 10 * k })));
     check((await scrolled(page)) > from + 20, "a swipe over the plot does not scroll the page");
@@ -398,14 +517,14 @@ const jobs = found.flatMap((where) => [
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
   // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.
-  ...[820, 375].map((width) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
+  ...[744, 375].map((width) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
     await arrive(at);
     const faults = await at.tool.evaluate((tool) => {
       const all = [...tool.querySelectorAll("*")].filter((e) => !e.closest("canvas, input")), sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
       all.forEach((e, i) => (e.style.fontSize = `${1.5 * sizes[i]}px`));
       const texts = [], edge = tool.getBoundingClientRect().right, out = [], walk = document.createTreeWalker(tool, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden]")) continue;
+        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden]")) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         const lines = [...range.getClientRects()];
@@ -422,6 +541,31 @@ const jobs = found.flatMap((where) => [
       return [...new Set(out)];
     });
     at.check(!faults.length, `with larger text at ${width} px: ${faults.join("; ")}`);
+  })),
+  // Once every setting has been seen, none moves a control or changes the height of the tool: the page stays under the finger.
+  ...[[744, 1.5], [375, 1]].map(([width, larger]) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
+    await arrive(at);
+    const shifts = await at.tool.evaluate(async (tool, larger) => {
+      const all = [...tool.querySelectorAll("*")].filter((e) => !e.closest("canvas, input")), sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+      all.forEach((e, i) => (e.style.fontSize = `${larger * sizes[i]}px`));
+      const pause = () => new Promise((done) => setTimeout(done, 50)), out = new Set(), own = (s) => [...tool.querySelectorAll(s)];
+      own(".pid-tool__play")[0].click();
+      const places = () => [tool.offsetHeight, ...own("button, input[type=range], canvas").map((e) => e.getBoundingClientRect().top - tool.getBoundingClientRect().top)];
+      let was;
+      const see = async (what, last) => { await pause(); const now = places(); if (last && now.some((v, i) => Math.abs(v - was[i]) > 1)) out.add(what); was = now; };
+      for (const last of [false, true]) {
+        for (const button of own("button:not(.pid-tool__play)")) for (const press of ["a press", "a second press"]) {
+          button.click(); await see(`${press} of "${button.textContent}"`, last);
+          for (const reveal of own(".reveal:enabled")) for (const turn of ["showing", "hiding"]) { reveal.click(); await see(`${turn} the answer after "${button.textContent}"`, last); }
+        }
+        for (const slider of own("input[type=range]")) for (const part of [0, 0.3, 0.6, 1]) {
+          slider.value = Number(slider.min) + part * (slider.max - slider.min); slider.dispatchEvent(new Event("input", { bubbles: true }));
+          await see(`${slider.id} at ${slider.value}`, last);
+        }
+      }
+      return [...out];
+    }, larger);
+    at.check(!shifts.length, `at ${width} px, with the text ${larger} times as large, the tool moves at: ${shifts.join("; ")}`);
   })),
   () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
     check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");
@@ -442,6 +586,31 @@ const jobs = found.flatMap((where) => [
         check(Math.abs(now - part) < Math.max(0.03, 0.55 * step), `#${id}: dragged to ${part} of its track, the thumb is at ${now.toFixed(2)}`);
       }
       await page.mouse.up();
+    }
+  }),
+  // So does a finger that lands beside the thumb, on the track or on the name: the page stays where it is. A swipe up
+  // that begins on a slider scrolls the page, and leaves the slider alone. An iPad moves a slider only for a finger right
+  // on its thumb: without pointer events Chromium gives no help of its own either.
+  () => open(where, { hasTouch: true, isMobile: true, viewport: { width: 820, height: 900 } }, async (at) => {
+    const { page, tool, check } = at;
+    await arrive(at);
+    await page.addStyleTag({ content: ".pid-tool input[type=range] { pointer-events: none }" });
+    for (const slider of await tool.locator("input[type=range]").all()) {
+      await slider.scrollIntoViewIfNeeded();
+      const { id, was } = await slider.evaluate((s) => ({ id: s.id, was: (s.value - s.min) / (s.max - s.min) })), start = was > 0.5 ? 0.2 : 0.8, { x, y, width, height } = await slider.boundingBox();
+      const place = (part, up = 0) => ({ x: x + 10 + part * (width - 20), y: y + height / 2 - up }), value = () => slider.evaluate((s) => (s.value - s.min) / (s.max - s.min)), sideways = () => page.evaluate(() => [scrollX, visualViewport.offsetLeft].join());
+      for (const [up, end] of [[0, 0.45], [height, 0.6]]) {  // on the track, and above it
+        const before = await sideways();
+        await swipe(page, Array.from({ length: 9 }, (_, k) => place(start + ((end - start) * k) / 8, up)));
+        const now = await value(), step = await slider.evaluate((s) => (s.step === "any" ? 1 : Number(s.step)) / (s.max - s.min));
+        check(Math.abs(now - end) < Math.max(0.03, 0.55 * step), `#${id}: a finger that lands ${up ? "above the track" : "beside the thumb"} leaves the thumb at ${now.toFixed(2)}, not ${end}`);
+        check((await sideways()) === before, `#${id}: the page moves sideways with the finger`);
+      }
+      const from = await scrolled(page), held = await value(), far = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+      await swipe(page, Array.from({ length: 9 }, (_, k) => place(0.7 + k / 400, 12 * k)));
+      check(far < 60 || (await scrolled(page)) > from + 20, `#${id}: a swipe up that begins on the slider does not scroll the page`);
+      check((await value()) === held, `#${id}: a swipe up moves the thumb`);
+      await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), from);
     }
   }),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
@@ -470,6 +639,7 @@ const jobs = found.flatMap((where) => [
     }, slow);
   },
 ].map((job) => () => job().catch((e) => problems.push(`${where.name}: ${String(e).slice(0, 400)}`))));
+jobs.push(...editions.map((where) => () => open(where, {}, arrive).catch((e) => problems.push(`${where.name} does not start on ${where.path}: ${String(e).slice(0, 200)}`))));
 await Promise.all(Array.from({ length: 5 }, async () => {  // a few at a time, so that timing means something
   for (let job = jobs.shift(); job; job = jobs.shift()) await job();
 }));

@@ -28,6 +28,8 @@ book's own ``_static``, and nothing is sent anywhere. To add a tool, see ``CONTR
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -70,6 +72,20 @@ def script(name: str) -> str:
     return f"{name}.js?v={hashlib.sha256((TOOLS / f'{name}.js').read_bytes()).hexdigest()[:8]}"
 
 
+def shared() -> dict[str, str]:
+    """The files that the tools import from each other, each with its address as ``script`` gives it.
+
+    A browser, and the server's cache, keep a file for hours. A new tool with an old copy of a file
+    that it imports does not start.
+    """
+    found = {
+        n
+        for f in TOOLS.glob("*.js")
+        for n in re.findall(r'from "\./([\w-]+)\.js"', f.read_text("utf-8"))
+    }
+    return {f"{name}.js": script(name) for name in sorted(found)}
+
+
 def visit_html(self: Any, node: interactive) -> None:
     data = {"data-tool": node["tool"], "data-script": script(node["tool"]), "data-ask": node["ask"]}
     if node["keep"]:
@@ -88,6 +104,11 @@ def content_only(self: Any, node: interactive) -> None:
 def add_assets(app: Any, pagename: str, templatename: str, context: dict, doctree: Any) -> None:
     """Load the loader and the stylesheet only on a page that holds a tool."""
     if doctree is not None and next(doctree.findall(interactive), None) is not None:
+        # The import map turns every import of a shared file into its address with a hash. It has to
+        # come before the first module.
+        folder = context["pathto"]("_static/js/interactive/", resource=True)
+        imports = {folder + name: folder + address for name, address in shared().items()}
+        app.add_js_file(None, body=json.dumps({"imports": imports}), type="importmap", priority=400)
         app.add_js_file("js/interactive/loader.js", type="module")
         app.add_css_file("css/interactive.css")
 

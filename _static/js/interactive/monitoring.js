@@ -1,15 +1,7 @@
-// What the tools of the chapter on process monitoring share: the normal distribution, how long a chart takes to signal,
-// and the chart itself. A point inside the limits is blue, and one outside them, a signal, is orange.
+// What the tools of the chapter on process monitoring share: how long a chart takes to signal, and the chart itself. A
+// point inside the limits is blue, and one outside them, a signal, is orange.
 import { frame } from "./plot.js";
-
-/** The fraction of a normal distribution below z, with a relative error below 2e-7 also far out in the tail. */
-export function below(z) {
-  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.5 * x);  // W. H. Press et al., Numerical Recipes, erfcc
-  const c = [-1.26551223, 1.00002368, 0.37409196, 0.09678418, -0.18628806, 0.27886807, -1.13520398, 1.48851587, -0.82215223, 0.17087277];
-  const tail = (t * Math.exp(-x * x + c.reduceRight((s, v) => s * t + v, 0))) / 2;
-  return z > 0 ? 1 - tail : tail;
-}
-export const density = (z) => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+import { below } from "./probability.js";
 
 /** The chance that a chart with limits at 3 standard deviations misses a shift, here in those same units. */
 export const missed = (shift) => below(3 - shift) - below(-3 - shift);
