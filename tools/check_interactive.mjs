@@ -367,18 +367,19 @@ const TOOLS = {
     const hidden = await pixels(map);
     await tool.locator(".reveal").click();
     await page.waitForTimeout(50);
-    check((await pixels(map)) !== hidden && (await text("output.top")) === "71.6%", "the true surface is not revealed");
+    check((await pixels(map)) !== hidden, "the true surface is not revealed");
+    same([await text("output.top"), await text("output.any")], ["93.4%", "81.1%"], "the highest conversion, and the luckiest base case");
     await choose(at, "[data-first=S]");
-    same(await text("output.found"), "70.7%", "the substrate first");
+    same(await text("output.found"), "71.1%", "the substrate first");
     const { width, height } = await map.boundingBox(), spot = (T, S) => ({ x: 34 + ((T - 317) / 58) * (width - 44), y: 10 + (1 - S / 2) * (height - 36) });
-    await map.dragTo(map, { sourcePosition: spot(346, 1.5), targetPosition: spot(366, 1) });
+    await map.dragTo(map, { sourcePosition: spot(346, 1.5), targetPosition: spot(330, 1.1) });
     const [T, S] = (await tool.evaluate((t) => { const s = t.querySelector("#ofat-runs"); s.value = 0; s.dispatchEvent(new Event("input", { bubbles: true })); return t.querySelector(".found-at").textContent; })).match(/[\d.]+/g).map(Number);
-    check(Math.abs(T - 366) < 2 && Math.abs(S - 1) < 0.08, `the base case, dragged to 366 K and 1 g/L, is at ${T} K and ${S} g/L`);
+    check(Math.abs(T - 330) < 2 && Math.abs(S - 1.1) < 0.08, `the base case, dragged to 330 K and 1.1 g/L, is at ${T} K and ${S} g/L`);
   },
 
   async interaction(at) {
     const { tool, check } = at, { same, text } = says(at), lines = tool.locator("canvas.lines"), all = () => Promise.all(["low", "high", "main", "interaction"].map((k) => text(`output.${k}`)));
-    for (const [system, want] of [["large", ["+2%", "+8%", "+5%", "+3%"]], ["small", ["+4%", "+6%", "+5%", "+1%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
+    for (const [system, want] of [["large", ["−1%", "+11%", "+5%", "+6%"]], ["small", ["+2%", "+8%", "+5%", "+3%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
       await choose(at, `[data-system=${system}]`);
       await at.page.waitForTimeout(800);
       same(await all(), want, `the effects of the system "${system}"`);

@@ -7,9 +7,9 @@ import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
 
 /** The conversion [%] of the four runs in standard order: (T, S) = (low, low), (high, low), (low, high), (high, high).
- *  The large interaction is the system of the text. The other two have the same main effects, 5% for T and 7% for S, so that
+ *  The small interaction is the system of the text. The other two have the same main effects, 5% for T and 7% for S, so that
  *  only the interaction changes: with another system the lines changed places too, and the contours their direction. */
-export const SYSTEMS = { none: [76, 81, 83, 88], small: [76, 80, 82, 88], large: [77, 79, 81, 89] };
+export const SYSTEMS = { none: [76, 81, 83, 88], small: [77, 79, 81, 89], large: [78, 77, 79, 90] };
 const Y = [64, 100];
 
 /** The effect of T at each level of S, their average, and half their difference. */
@@ -49,7 +49,8 @@ export default function (stage) {
         const over = y[from + k] >= y[(from + k + 2) % 4];
         plot.text(k, y[from + k], String(v[from + k]), c.fg, k ? "left" : "right", [k ? 12 : -12, over ? -2 : 10]);
       }
-      plot.text(0.5, (y[from] + y[from + 1]) / 2, name, colour, "center", [0, (y[from] + y[from + 1] >= y[(from + 2) % 4] + y[(from + 3) % 4]) ? -12 : 20]);
+      const above = y[from] + y[from + 1] >= y[(from + 2) % 4] + y[(from + 3) % 4], rises = y[from + 1] > y[from];
+      plot.text(0.5, (y[from] + y[from + 1]) / 2, name, colour, above === rises ? "right" : "left", [above === rises ? -4 : 4, above ? -10 : 18]);  // on the side where the line is not
     }
     plot.text(-0.5, Y[1], "Conversion [%]", c.fg, "left", [8, 14]);
 
@@ -67,8 +68,8 @@ export default function (stage) {
     const put = (key, value, sum) => { find(`output.${key}`).textContent = `${written(value, Number.isInteger(value) ? 0 : 1, true)}%`; find(`.${key}-sum`).textContent = sum; };
     const sign = (a) => (a < 0 ? `(${written(a, 0)})` : written(a, 0));
     put("low", e.low, `${v[1]} − ${v[0]}`); put("high", e.high, `${v[3]} − ${v[2]}`);
-    put("main", e.main, `the average: (${written(e.low, 0)} + ${sign(e.high)}) / 2`);
-    put("interaction", e.interaction, `half the difference: (${written(e.high, 0)} − ${sign(e.low)}) / 2`);
+    put("main", e.main, `the average of ${written(e.low, 0)} and ${written(e.high, 0)}`);
+    put("interaction", e.interaction, `half of ${written(e.high, 0)} − ${sign(e.low)}`);
     for (const b of stage.querySelectorAll("[data-system]")) b.setAttribute("aria-pressed", SYSTEMS[b.dataset.system].every((s, k) => s === v[k]));
   }
   const put = (numbers) => { y = numbers; draw(); }, set = (k, value) => { y = y.map((v, i) => (i === k ? clamp(Math.round(value), 66, 97) : Math.round(v))); chosen = k; draw(); };

@@ -34,14 +34,14 @@ export function contours(f, levels, [x0, x1], [y0, y1], n = 50) {
   });
 }
 
-/** Draw such lines on a plot of frame(), each with its value. `where(line)` is the point of a line that gets the value. */
+/** Draw such lines on a plot of frame(), each with its value. `where(line, level)` is the point of a line that gets the value. */
 export function drawContours(plot, sets, colour, { width = 1.25, dash = [], digits = 0, where = (line) => line[Math.floor(line.length / 2)] } = {}) {
   const { ctx, c, px, py } = plot;
   for (const { lines } of sets) for (const line of lines) plot.line(line, colour, width, dash);
   const taken = [];  // where a value stands already: another one too close to it is left out
   for (const { level, lines } of sets) for (const line of lines) {
     const long = line.reduce((s, [x, y], i) => s + (i ? Math.hypot(px(x) - px(line[i - 1][0]), py(y) - py(line[i - 1][1])) : 0), 0);
-    const at = long > 45 && where(line), words = level.toFixed(digits).replace("-", "−");
+    const at = long > 45 && where(line, level), words = level.toFixed(digits).replace("-", "−");
     if (!at || taken.some(([x, y]) => Math.abs(x - px(at[0])) < 30 && Math.abs(y - py(at[1])) < 15)) continue;
     taken.push([px(at[0]), py(at[1])]);
     const half = ctx.measureText(words).width / 2 + 2;

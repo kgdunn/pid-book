@@ -38,9 +38,10 @@ The base operating point is 346 K with a feed substrate concentration of 1.5 g/L
 		:align: center
 		:scale: 70
 		:width: 900px
-		:alt: Contour plot illustrating the one-factor-at-a-time search path
+		:alt: Contours of the conversion over temperature, from 318 to 378 K, and substrate concentration, from 0 to 1.95 g/L. They form a narrow, curved ridge that rises towards high temperature and low substrate concentration, to a top of 93% near 365 K and 0.2 g/L. Eight runs start at the base case, 346 K and 1.5 g/L: four along a horizontal line at 1.5 g/L, and four along a vertical line at 330 K. The final point, at 330 K and 0.75 g/L, lies at the foot of the ridge, far from its top.
 
-.. FUTURE: use a curved surface like figure (c) on page 445 of BHH2
+		The eight runs, changing one variable at a time. The dotted contours are the true conversion,
+		which an experimenter does not know.
 
 At this point, we start to investigate the effect of temperature. We decide to move up by 8 K to 354 K, marked as point 1. After running the experiment, we record a lower conversion than at our starting point. So we go in the other direction and try temperatures at 338 K, 330 K and 322 K. We are happy that the conversion is increasing, but experiment 4 shows a slightly lower value. So we figure that we've reached a plateau in terms of the temperature variable. Our manager is pretty satisfied because we've boosted the conversion from 63% to around 67%. These four runs have cost us around $10,000 in equipment time and manpower costs so far.
 
