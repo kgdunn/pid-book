@@ -81,6 +81,8 @@ def test_the_words_of_an_equation_may_change_and_nothing_else():
     assert not same_equation(english, english.replace("LSL", "LIE"))
     assert not same_equation(english, english.replace("6", "3"))
     assert not same_equation(english, english.replace("Upper limit", "Upper_limit"))
+    label = r"\underbrace{\mathbf{t}_\text{new}}_{\text{expected to be small}} + x_{\text{new}}"
+    assert split_equation(label)[1] == ["expected to be small"]
     assert marks(r"a :math:`\text{size of 3}`") == marks(r"o :math:`\text{tamanho de 3}`")
     assert marks(r"a :math:`\text{size of 3}`") != marks(r"o :math:`\text{tamanho de 4}`")
 

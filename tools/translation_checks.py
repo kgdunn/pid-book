@@ -78,19 +78,26 @@ def is_equation(message: str) -> bool:
 def split_equation(equation: str) -> tuple[str, list[str]]:
     """An equation without its words, and the words: those that a reader reads as text.
 
-    A subscript, a symbol, a unit and an abbreviation are part of the equation.
+    A subscript, a symbol, a unit and an abbreviation are part of the equation. What stands under a
+    horizontal brace is written as a subscript, but it is read as text.
     """
     frame, words, braces, i = "", [], [], 0
+    labelled = -1  # where the last horizontal brace ends
     while i < len(equation):
         found = WORDS_OF_EQUATION.match(equation, i)
-        script = equation[:i].rstrip().endswith(("_", "^"))
+        before = equation[:i].rstrip()
+        script = before.endswith(("_", "^")) and len(before[:-1].rstrip()) != labelled
         if found:
             end, depth = found.end(), 1
             while end < len(equation) and depth:
                 depth += {"{": 1, "}": -1}.get(equation[end], 0)
                 end += 1
             inside = equation[found.end() : end - 1]
-            if script or any(braces) or SYMBOL.fullmatch(inside.strip()):
+            if (
+                script
+                or any(inside_script for inside_script, _ in braces)
+                or SYMBOL.fullmatch(inside.strip())
+            ):
                 frame += equation[i:end]
             else:
                 frame += found[0] + "}"
@@ -98,9 +105,10 @@ def split_equation(equation: str) -> tuple[str, list[str]]:
             i = end
             continue
         if equation[i] == "{" and equation[i - 1 : i] != "\\":
-            braces.append(script)
+            braces.append((script, before.endswith((r"\underbrace", r"\overbrace"))))
         elif equation[i] == "}" and equation[i - 1 : i] != "\\" and braces:
-            braces.pop()
+            if braces.pop()[1]:
+                labelled = i + 1
         frame += equation[i]
         i += 1
     return re.sub(r"\s+", " ", frame).strip(), words
