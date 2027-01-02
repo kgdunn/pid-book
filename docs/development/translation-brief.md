@@ -12,7 +12,9 @@ order. Be complete: every sentence, nothing added, nothing left out. Keep a plai
 
 - In an equation, translate the words that are read as text, such as `\text{Upper specification limit}` or
   `\text{where}`, and change nothing else. Subscripts, symbols, units and abbreviations stay (`x_\text{new}`,
-  `\text{USL}`, `\text{Var}`). Keep the words short: a long equation runs off a phone.
+  `\text{USL}`, `\text{Var}`). Keep the words short: a long equation runs off a phone. An
+  ordinal such as `` the :math:`i^\text{th}` row `` loses its "th", and the language's own form follows the
+  equation where the sentence needs it: `` de :math:`i`-de rij ``, `` la fila :math:`i` ``.
 - Keep all other markup: `|substitutions|`, ``` ``literals`` ```, URLs, `*emphasis*`,
   `**strong**`. Effect names (**A**, **AB**, **C = AB**) stay as they are.
 - `` :ref:`text <label>` ``: translate only the text. A bare `` :ref:`label` `` stays as it is. The same for
@@ -29,7 +31,8 @@ order. Be complete: every sentence, nothing added, nothing left out. Keep a plai
   the translation in brackets where it helps.
 - No dash as punctuation: use a comma, a colon, brackets or two sentences. Translate the sense of an idiom.
 - Use the term list, with the inflection that the sentence needs. Words in brackets or asterisks there are the
-  English words, given at the first use on a page.
+  English words, given at the first use on a page. An abbreviation that does not fit the translated words
+  (SPE, PCA) is explained in brackets there; a second reader leaves such an explanation in.
 - The "range" of a factor and the "region" of the factors are different things: keep them apart.
 - Where the English gives no gender for a person, use a neutral form.
 

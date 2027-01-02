@@ -7,9 +7,9 @@ Some properties of PCA models
 
 We summarize various properties of the PCA model, most have been described in the previous sections. Some are only of theoretical interest, but others are more practical.
 
-*	The model is defined by the direction vectors, or loadings vectors, called :math:`\mathbf{p}_1, \mathbf{p}_2, \ldots, \mathbf{p}_A`; each are a :math:`K \times 1` vector, and can be collected into a single matrix, :math:`\mathbf{P}`, a :math:`K \times A` loadings matrix.
+*	The model is defined by the direction vectors, or loadings vectors, called :math:`\mathbf{p}_1, \mathbf{p}_2, \ldots, \mathbf{p}_A`; each is a :math:`K \times 1` vector, and they can be collected into a single matrix, :math:`\mathbf{P}`, a :math:`K \times A` loadings matrix.
 
-*	These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or more components. This line, plane or hyperplane define the latent variable model.
+*	These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or more components. This line, plane or hyperplane defines the latent variable model.
 
 *	An equivalent interpretation of the model plane is that these direction vectors are oriented in such a way that the scores have maximal variance for that component. No other directions of the loading vector (i.e. no other hyperplane) will give a greater variance.
 

@@ -17,7 +17,7 @@ The score value for an observation, for say the first component, is the distance
 	:width: 900px
 	:align: center
 
-We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that showed we can write: :math:`\mathbf{T} = \mathbf{X}\mathbf{P}` to get all the scores value in one go. In this section we are plotting values from the columns of :math:`\mathbf{T}`. In particular, for a single observation, for the :math:`a^\text{th}` component:
+We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that showed we can write: :math:`\mathbf{T} = \mathbf{X}\mathbf{P}` to get all the score values in one go. In this section we are plotting values from the columns of :math:`\mathbf{T}`. In particular, for a single observation, for the :math:`a^\text{th}` component:
 
 .. math::
 	t_{i,a} = x_{i,1}\,\, p_{1,a} + x_{i,2}\,\, p_{2,a} + \ldots + x_{i,k}\,\, p_{k,a} + \ldots + x_{i,K}\,\, p_{K,a}
@@ -58,7 +58,7 @@ Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from 
 .. math::
 	t_{i,a} = x_{i,1}\,\, p_{1,a} + x_{i,2} \,\, p_{2,a} + \ldots + x_{i,k} \,\, p_{k,a} + \ldots + x_{i,K} \,\, p_{K,a}
 
-But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in this equation, each of which *contribute* to the score value. A bar plot of each of these :math:`K` terms, :math:`x_{i,k} \,\, p_{k,a}`, is called a :index:`contribution plot <single: contribution plot>`. It shows which variable(s) most contribute to the large score value.
+But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in this equation, each of which *contributes* to the score value. A bar plot of each of these :math:`K` terms, :math:`x_{i,k} \,\, p_{k,a}`, is called a :index:`contribution plot <single: contribution plot>`. It shows which variable(s) most contribute to the large score value.
 
 As an example from the :ref:`food texture data <LVM_food_texture_example>` from earlier, we saw that observation 33 had a large negative :math:`\mathbf{t}_1` value. From :ref:`that prior equation <LVM_eqn_LVM_t1_food_texture>`:
 
@@ -68,7 +68,7 @@ As an example from the :ref:`food texture data <LVM_food_texture_example>` from 
 	t_{33,1} &= 0.46 \times -1.069 - 0.48 \times +2.148 + 0.53 \times  -2.546 - 0.50 \times 2.221 + 0.15 \times -1.162\\
 	t_{33,1} &= -4.16
 
-The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar plot, where the sum of the bar heights add up to :math:`-4.17`:
+The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar plot, where the bar heights add up to :math:`-4.17`:
 
 .. image:: ../../figures/examples/food-texture/pca-on-food-texture-score-t1-contribution-for-obs-33.png
 	:alt: Contribution of each variable to the first score of observation 33, all negative

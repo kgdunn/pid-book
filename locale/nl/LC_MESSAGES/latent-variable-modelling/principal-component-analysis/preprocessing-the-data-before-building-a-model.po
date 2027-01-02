@@ -18,8 +18,8 @@ msgid ""
 " major steps to building any latent variable model:"
 msgstr ""
 "De vorige paragrafen van dit hoofdstuk gingen over de interpretatie van een PCA-model met latente "
-"variabelen. Vanaf deze paragraaf gaan we belangrijke hiaten in onze kennis opvullen. Het bouwen "
-"van een latentevariabelenmodel bestaat uit 3 hoofdstappen:"
+"variabelen. Vanaf deze paragraaf gaan we weer belangrijke hiaten in onze kennis opvullen. Het "
+"bouwen van elk latentevariabelenmodel bestaat uit 3 hoofdstappen:"
 
 #: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
 msgid "Preprocessing the data"
@@ -222,7 +222,7 @@ msgstr ""
 "trimmen niet nodig, en worden uitschieters tegelijk zichtbaar gemaakt. Het heeft wel een gevolg. "
 "De kolommen, en dus ook de scores, hebben dan niet langer een gemiddelde van precies nul, terwijl "
 "de varianties van de scores en de |T2|-grenzen in dit hoofdstuk daar wel van uitgaan. De "
-"voorbeelden in dit boek, en ``MCUVScaler`` in ``process_improve``, centreren rond het gemiddelde."
+"voorbeelden in dit boek, en ``MCUVScaler`` in ``process_improve``, centreren op het gemiddelde."
 
 #: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
 msgid ""
@@ -266,8 +266,8 @@ msgid ""
 "This sort of scaling is called unit-variance scaling. When combined with mean centering you will "
 "see the terminology that the data have been :index:`autoscaled`."
 msgstr ""
-"Deze manier van schalen heet schalen op eenheidsvariantie. In combinatie met centreren op het "
-"gemiddelde worden de gegevens :index:`autoscaled <autoscaled>` genoemd."
+"Deze manier van schalen heet schalen op eenheidsvariantie. Wordt dit gecombineerd met centreren op"
+" het gemiddelde, dan zegt men dat op de gegevens :index:`autoscaling <autoscaled>` is toegepast."
 
 #: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
 msgid ""

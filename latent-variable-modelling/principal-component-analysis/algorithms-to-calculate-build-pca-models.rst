@@ -21,7 +21,7 @@ Eigenvalue decomposition
 
 .. Note:: The purpose of this section is not the theoretical details, but rather the interesting interpretation of the PCA model that we obtain from an eigenvalue decomposition.
 
-Recall that the latent variable directions (the loading vectors) were oriented so that the variance of the scores in that direction were maximal. We can cast this as an optimization problem. For the first component:
+Recall that the latent variable directions (the loading vectors) were oriented so that the variance of the scores in that direction was maximal. We can cast this as an optimization problem. For the first component:
 
 .. math::
 	  \max        \quad & \phi = \mathbf{t}'_1 \mathbf{t}_1 = \mathbf{p}'_1\mathbf{X}' \mathbf{X} \mathbf{p}_1 \\
@@ -131,7 +131,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 	.. math::
 		p_{k,a} = \dfrac{\mathbf{t}'_a \mathbf{X}_k}{\mathbf{t}'_a\mathbf{t}_a}
 
-	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_a`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do this one column at time; we can regress all columns in |X| in one go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
+	This is repeated for each column in |X| until we fill the entire vector :math:`\mathbf{p}_a`. This is shown in the illustration where each column from |X| is regressed, one at a time, on :math:`\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`. In practice we don't do this one column at a time; we can regress all columns in |X| in one go: :math:`\mathbf{p}'_a = \dfrac{1}{\mathbf{t}'_a\mathbf{t}_a} \cdot \mathbf{t}'_a \mathbf{X}_a`, where :math:`\mathbf{t}_a` is an :math:`N \times 1` column vector, and :math:`\mathbf{X}_a` is an :math:`N \times K` matrix, explained more clearly in step 6.
 
 #.	The loading vector :math:`\mathbf{p}'_a` won't have unit length (magnitude) yet. So we simply rescale it to have magnitude of 1.0:
 
@@ -153,7 +153,7 @@ We will show the algorithm here for the :math:`a^\text{th}` component, where :ma
 
 #.	We keep iterating steps 2, 3 and 4 until the change in vector :math:`\mathbf{t}_a` from one iteration to the next is small (usually around :math:`1 \times 10^{-6}` to :math:`1 \times 10^{-9}`). Most data sets require no more than 200 iterations before achieving convergence.
 
-#.	On convergence, the score vector and the loading vectors, :math:`\mathbf{t}_a` and :math:`\mathbf{p}_a` are stored as the :math:`a^\text{th}` column in matrix :math:`\mathbf{T}` and :math:`\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes the variability captured in this component (:math:`\mathbf{t}_a` and :math:`\mathbf{p}_a`) from |X|:
+#.	On convergence, the score vector and the loading vector, :math:`\mathbf{t}_a` and :math:`\mathbf{p}_a`, are stored as the :math:`a^\text{th}` column in matrix :math:`\mathbf{T}` and :math:`\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes the variability captured in this component (:math:`\mathbf{t}_a` and :math:`\mathbf{p}_a`) from |X|:
 
 	.. math::
 		\mathbf{E}_a &= \mathbf{X}_{a} - \mathbf{t}_a \mathbf{p}'_a \\

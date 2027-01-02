@@ -86,20 +86,19 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"因此，\\ :math:`t_{i,1}` 是第 :math:`i^\\text{th}` 个观测沿第一成分的得分值，它是第 :math:`i^\\text{th}` 行数据 "
-":math:`\\mathbf{x}_i` 与方向向量 |p1| 的线性组合。请注意，这个线性组合中有 :math:`K` 项：\\ :math:`K` 个变量中的每一个都对总的得分有\\ "
-"**贡献**\\ 。"
+"因此，\\ :math:`t_{i,1}` 是第 :math:`i` 个观测沿第一成分的得分值，它是第 :math:`i` 行数据 :math:`\\mathbf{x}_i` 与方向向量 |p1|"
+" 的线性组合。请注意，这个线性组合中有 :math:`K` 项：\\ :math:`K` 个变量中的每一个都对总的得分有\\ **贡献**\\ 。"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
-msgstr "可以用类似的方法计算第 :math:`i^\\text{th}` 个观测的第二个得分值："
+msgstr "可以用类似的方法计算第 :math:`i` 个观测的第二个得分值："
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "And so on, for the third and subsequent components. We can compactly write in matrix form for the "
 ":math:`i^\\text{th}` observation that:"
-msgstr "第三个及以后的成分依此类推。对于第 :math:`i^\\text{th}` 个观测，可以简洁地写成矩阵形式："
+msgstr "第三个及以后的成分依此类推。对于第 :math:`i` 个观测，可以简洁地写成矩阵形式："
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

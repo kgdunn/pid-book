@@ -42,8 +42,8 @@ msgid ""
 msgstr ""
 "Il contributo a |T2| è simile al contributo a uno score, ma si sommano i contributi agli score di "
 "tutte le :math:`A` componenti, ciascuno ponderato con :math:`t_{i,a}/s_a^2`, dove :math:`s_a^2` è "
-"la varianza dell':math:`a^\\text{th}` score. I :math:`K` contributi sono i termini della somma "
-"esterna, e la loro somma è :math:`T^2_i`:"
+"la varianza dell':math:`a`-esimo score. I :math:`K` contributi sono i termini della somma esterna,"
+" e la loro somma è :math:`T^2_i`:"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -78,9 +78,9 @@ msgid ""
 msgstr ""
 "L'altro punto da menzionare qui è che i contributi si calcolano *da* un punto *a* un altro. Nella "
 "maggior parte dei casi il punto *di partenza* è il centro del modello o il piano del modello. Per "
-"l'SPE, quindi, i contributi vanno *dal* piano del modello *all*':math:`i^\\text{th}` osservazione "
-"fuori dal piano del modello. I contributi agli score vanno *dal* centro del modello *alla* "
-"proiezione dell'osservazione sull'(iper)piano."
+"l'SPE, quindi, i contributi vanno *dal* piano del modello *all*':math:`i`-esima osservazione fuori"
+" dal piano del modello. I contributi agli score vanno *dal* centro del modello *alla* proiezione "
+"dell'osservazione sull'(iper)piano."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

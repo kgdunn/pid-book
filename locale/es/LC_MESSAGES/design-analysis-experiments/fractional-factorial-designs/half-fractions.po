@@ -25,8 +25,8 @@ msgstr ""
 " La media fracción tendría 4 ensayos. Como 4 ensayos se pueden representar con un diseño factorial"
 " :math:`2^2`, empezamos por escribir el diseño factorial :math:`2^2` habitual para 2 factores "
 "cualesquiera (en este ejemplo usaremos **A** y **B**, pero se pueden usar 2 factores "
-"cualesquiera). Ahora cree el :math:`3^\\text{rd}` factor como el producto de los dos primeros, "
-"**C** = **AB**."
+"cualesquiera). Ahora cree el :math:`3`.er factor como el producto de los dos primeros, **C** = "
+"**AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

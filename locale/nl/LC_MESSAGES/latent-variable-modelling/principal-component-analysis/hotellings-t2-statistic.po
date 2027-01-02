@@ -21,7 +21,7 @@ msgstr ""
 "De laatste grootheid uit een PCA-model die we moeten bekijken, is de |T2|-waarde van Hotelling. "
 "Sommige PCA-modellen hebben veel componenten, :math:`A`. Voor een eerste beoordeling van die "
 "componenten met spreidingsdiagrammen van de scores zou u dan :math:`A(A-1)/2` spreidingsdiagrammen"
-" moeten bekijken. De |T2|-waarde van de :math:`i^\\text{th}` waarneming is gedefinieerd als:"
+" moeten bekijken. De |T2|-waarde van de :math:`i`-de waarneming is gedefinieerd als:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -31,9 +31,9 @@ msgid ""
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
 "waarbij de waarden :math:`s_a^2` constanten zijn: :math:`s_a^2` is de variantie van de "
-":math:`a^\\text{th}` score, berekend uit de :math:`N` waarnemingen waarmee het model is gebouwd, "
-"met :math:`N-1` in de noemer. De eenvoudigste interpretatie is dat |T2| een scalair getal is dat "
-"alle scorewaarden samenvat. Enkele andere eigenschappen van |T2|:"
+":math:`a`-de score, berekend uit de :math:`N` waarnemingen waarmee het model is gebouwd, met "
+":math:`N-1` in de noemer. De eenvoudigste interpretatie is dat |T2| een scalair getal is dat alle "
+"scorewaarden samenvat. Enkele andere eigenschappen van |T2|:"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "It is a positive number, greater than or equal to zero."
@@ -131,8 +131,8 @@ msgid ""
 msgstr ""
 "Hetzelfde principe geldt voor :math:`A>2`, maar dan wordt de ellips een ellipsoïde (denk voor "
 ":math:`A=3` aan een voorwerp in de vorm van een rugbybal). De algemene interpretatie is: als een "
-"punt binnen deze ellipsoïde ligt, dan ligt het ook onder de |T2|-grens wanneer |T2| als lijn wordt"
-" uitgezet."
+"punt binnen deze ellipsoïde ligt, dan ligt het ook onder de |T2|-grens wanneer |T2| op een lijn "
+"zou worden uitgezet."
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"

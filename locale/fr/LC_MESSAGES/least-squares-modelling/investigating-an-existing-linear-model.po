@@ -524,9 +524,9 @@ msgstr ""
 " est la façon de rétablir l'indépendance pour un signal semblable à une marche aléatoire. Le sous-"
 "échantillonnage :ref:`décrit dans cette section <LS-autocorrelation-test>` n'aide que si "
 "l'autocorrélation disparaît après un certain nombre de retards. Pour une marche aléatoire, elle ne"
-" disparaît pas : les valeurs :math:`k^\\text{th}` (chaque k-ième valeur) d'une marche aléatoire "
-"forment de nouveau une marche aléatoire ; les séries sous-échantillonnées sont donc aussi "
-"fortement autocorrélées que les séries d'origine."
+" disparaît pas : les valeurs :math:`k`-ièmes (chaque k-ième valeur) d'une marche aléatoire forment"
+" de nouveau une marche aléatoire ; les séries sous-échantillonnées sont donc aussi fortement "
+"autocorrélées que les séries d'origine."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst
 msgid "Linearity of the model (incorrect model specification)"

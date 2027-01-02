@@ -61,7 +61,7 @@ msgstr "Généralités"
 
 #: latent-variable-modelling/latent-variable-modelling.rst
 msgid ""
-"A collection of important latent variable publications are collected at "
+"A collection of important latent variable publications is available at "
 "https://literature.learnche.org"
 msgstr ""
 "Une collection de publications importantes sur les variables latentes est disponible à l'adresse "

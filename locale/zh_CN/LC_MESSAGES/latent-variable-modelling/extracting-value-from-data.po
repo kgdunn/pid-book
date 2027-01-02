@@ -376,8 +376,8 @@ msgstr "**数据的规模**"
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid ""
 "The most outstanding feature of the above data sets is their large size, both in terms of the "
-"number of rows and columns. This is primarily because data acquisition and data storage has become"
-" cheap."
+"number of rows and columns. This is primarily because data acquisition and data storage have "
+"become cheap."
 msgstr "上述数据集最突出的特点是规模大，行数和列数都是如此。这主要是因为数据采集和数据存储已经变得便宜。"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -508,7 +508,7 @@ msgid "deal with 3-D and higher dimensional data sets"
 msgstr "能够处理 3-D 及更高维的数据集"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "be able to combine data on the same object, that is stored in different data tables"
+msgid "are able to combine data on the same object that is stored in different data tables"
 msgstr "能够把存储在不同数据表中的、关于同一对象的数据组合起来"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -524,5 +524,5 @@ msgid "assume measurement error in all the recorded data."
 msgstr "假设所有记录的数据都存在测量误差。"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgid "Latent variable methods are a suitable tool that meets these requirements."
 msgstr "潜变量方法是满足这些要求的合适工具。"

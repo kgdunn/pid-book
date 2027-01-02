@@ -89,8 +89,8 @@ msgid ""
 msgstr ""
 "总的思路是把矩阵 |X| 按行分为 :math:`G` 组。这些行应当随机选取，但常常按顺序选取：第 1 行放入第 1 组，第 2 行放入第 2 "
 "组，依此类推。我们可以把属于第一组的行收集到一个新矩阵 :math:`\\mathbf{X}_{(1)}` 中，留下其他所有组的全部其余行，称为组 "
-":math:`\\mathbf{X}_{(-1)}`\\ 。因此，一般地，对于第 :math:`g^\\text{th}` 组，可以把矩阵 |X| 分为 "
-":math:`\\mathbf{X}_{(g)}` 和 :math:`\\mathbf{X}_{(-g)}`\\ 。"
+":math:`\\mathbf{X}_{(-1)}`\\ 。因此，一般地，对于第 :math:`g` 组，可以把矩阵 |X| 分为 :math:`\\mathbf{X}_{(g)}` 和 "
+":math:`\\mathbf{X}_{(-g)}`\\ 。"
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst
 msgid ""

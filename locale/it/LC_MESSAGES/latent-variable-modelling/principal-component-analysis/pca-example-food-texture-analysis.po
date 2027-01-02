@@ -95,7 +95,7 @@ msgid ""
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
 msgstr ""
 "La centratura rimuove dai dati eventuali scostamenti costanti, sottraendo da ogni colonna della "
-"matrice |X| il suo valore medio. Per la :math:`k^\\text{th}` colonna:"
+"matrice |X| il suo valore medio. Per la :math:`k`-esima colonna:"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

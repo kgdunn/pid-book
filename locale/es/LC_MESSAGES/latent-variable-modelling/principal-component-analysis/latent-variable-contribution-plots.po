@@ -42,8 +42,8 @@ msgid ""
 msgstr ""
 "La contribución a |T2| es similar a la contribución a una puntuación, salvo que sumamos las "
 "contribuciones a las puntuaciones para los :math:`A` componentes, cada una ponderada por "
-":math:`t_{i,a}/s_a^2`, donde :math:`s_a^2` es la varianza de la puntuación :math:`a^\\text{th}`. "
-"Las :math:`K` contribuciones son los términos de la suma exterior, y suman :math:`T^2_i`:"
+":math:`t_{i,a}/s_a^2`, donde :math:`s_a^2` es la varianza de la puntuación :math:`a`. Las "
+":math:`K` contribuciones son los términos de la suma exterior, y suman :math:`T^2_i`:"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -79,9 +79,8 @@ msgstr ""
 "El otro punto que conviene mencionar aquí es que las contribuciones se calculan *desde* un punto "
 "*hasta* otro. Lo más frecuente es que el punto *de partida* sea el centro del modelo o el plano "
 "del modelo. Así, para el SPE, las contribuciones van *desde* el plano del modelo *hasta* la "
-"observación :math:`i^\\text{th}`, fuera del plano del modelo. Las contribuciones a las "
-"puntuaciones van *desde* el centro del modelo *hasta* la proyección de la observación sobre el "
-"(hiper)plano."
+"observación :math:`i`, fuera del plano del modelo. Las contribuciones a las puntuaciones van "
+"*desde* el centro del modelo *hasta* la proyección de la observación sobre el (hiper)plano."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

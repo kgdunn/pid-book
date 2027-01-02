@@ -466,8 +466,8 @@ msgstr "**Dimensione dei dati**"
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid ""
 "The most outstanding feature of the above data sets is their large size, both in terms of the "
-"number of rows and columns. This is primarily because data acquisition and data storage has become"
-" cheap."
+"number of rows and columns. This is primarily because data acquisition and data storage have "
+"become cheap."
 msgstr ""
 "La caratteristica più evidente degli insiemi di dati precedenti è la loro grande dimensione, sia "
 "per numero di righe sia per numero di colonne. Questo avviene soprattutto perché l'acquisizione e "
@@ -633,7 +633,7 @@ msgid "deal with 3-D and higher dimensional data sets"
 msgstr "trattino insiemi di dati 3-D e di dimensioni superiori"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "be able to combine data on the same object, that is stored in different data tables"
+msgid "are able to combine data on the same object that is stored in different data tables"
 msgstr ""
 "siano in grado di combinare dati sullo stesso oggetto memorizzati in tabelle di dati diverse"
 
@@ -650,5 +650,5 @@ msgid "assume measurement error in all the recorded data."
 msgstr "ammettano errore di misura in tutti i dati registrati."
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgid "Latent variable methods are a suitable tool that meets these requirements."
 msgstr "I metodi a variabili latenti sono uno strumento adatto che soddisfa questi requisiti."

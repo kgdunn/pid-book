@@ -316,14 +316,14 @@ msgid ""
 "Let :math:`y_{i,1}` and :math:`y_{i,2}` be the two response values for each of the "
 ":math:`i^\\text{th}` runs, where :math:`i=1, 2, \\ldots, 2^k`."
 msgstr ""
-":math:`i^\\text{th}`\\ 번째 실험의 두 반응값을 :math:`y_{i,1}`\\ 과 :math:`y_{i,2}`\\ 라고 합시다. 여기서 :math:`i=1,"
-" 2, \\ldots, 2^k`\\ 입니다."
+":math:`i`\\ 번째 실험의 두 반응값을 :math:`y_{i,1}`\\ 과 :math:`y_{i,2}`\\ 라고 합시다. 여기서 :math:`i=1, 2, "
+"\\ldots, 2^k`\\ 입니다."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
 "The mean response for the :math:`i^\\text{th}` run is :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
 "0.5\\,y_{i,2}`."
-msgstr ":math:`i^\\text{th}`\\ 번째 실험의 평균 반응은 :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}`\\ 입니다."
+msgstr ":math:`i`\\ 번째 실험의 평균 반응은 :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}`\\ 입니다."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""

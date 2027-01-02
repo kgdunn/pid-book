@@ -390,8 +390,8 @@ msgstr "**データの大きさ**"
 #: latent-variable-modelling/extracting-value-from-data.rst
 msgid ""
 "The most outstanding feature of the above data sets is their large size, both in terms of the "
-"number of rows and columns. This is primarily because data acquisition and data storage has become"
-" cheap."
+"number of rows and columns. This is primarily because data acquisition and data storage have "
+"become cheap."
 msgstr "上に挙げたデータセットの最も目立つ特徴は、行の数も列の数も大きいことです。その主な理由は、データの取得と保存が安価になったことです。"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -526,7 +526,7 @@ msgid "deal with 3-D and higher dimensional data sets"
 msgstr "3-D やさらに高い次元のデータセットを扱える"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "be able to combine data on the same object, that is stored in different data tables"
+msgid "are able to combine data on the same object that is stored in different data tables"
 msgstr "同じ対象について、異なるデータ表に保存されているデータを組み合わせられる"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
@@ -542,5 +542,5 @@ msgid "assume measurement error in all the recorded data."
 msgstr "記録したすべてのデータに測定誤差があると仮定する"
 
 #: latent-variable-modelling/extracting-value-from-data.rst
-msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgid "Latent variable methods are a suitable tool that meets these requirements."
 msgstr "潜在変数の手法は、これらの要件を満たす適切な道具です。"

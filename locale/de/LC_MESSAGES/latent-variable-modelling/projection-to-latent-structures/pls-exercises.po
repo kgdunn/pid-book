@@ -50,7 +50,7 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid "What would the loadings look like?"
-msgstr "Wie würden die Ladungen aussehen?"
+msgstr "Wie würden die Ladungen (*Loadings*) aussehen?"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
 msgid "Build a PCA model now to verify your answers."

@@ -43,8 +43,8 @@ msgid ""
 msgstr ""
 "De bijdrage aan |T2| lijkt op een bijdrage aan een score, maar nu tellen we de scorebijdragen over"
 " alle :math:`A` componenten op, elk gewogen met :math:`t_{i,a}/s_a^2`, waarbij :math:`s_a^2` de "
-"variantie van de :math:`a^\\text{th}` score is. De :math:`K` bijdragen zijn de termen van de "
-"buitenste som, en samen zijn ze gelijk aan :math:`T^2_i`:"
+"variantie van de :math:`a`-de score is. De :math:`K` bijdragen zijn de termen van de buitenste "
+"som, en samen zijn ze gelijk aan :math:`T^2_i`:"
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""
@@ -80,8 +80,8 @@ msgstr ""
 "Het andere punt dat we hier moeten noemen, is dat bijdragen *van* het ene punt *naar* een ander "
 "punt worden berekend. Meestal is het punt *van* waaruit wordt gerekend het middelpunt van het "
 "model of het modelvlak. Voor de SPE lopen de bijdragen dus *van* het modelvlak *naar* de "
-":math:`i^\\text{th}` waarneming buiten het modelvlak. De scorebijdragen lopen *van* het middelpunt"
-" van het model *naar* de projectie van de waarneming op het (hyper)vlak."
+":math:`i`-de waarneming buiten het modelvlak. De scorebijdragen lopen *van* het middelpunt van het"
+" model *naar* de projectie van de waarneming op het (hyper)vlak."
 
 #: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
 msgid ""

@@ -19,8 +19,8 @@ msgid ""
 "the :math:`i^\\text{th}` observation is defined as:"
 msgstr ""
 "PCA モデルについて考えておくべき最後の量は、ホテリングの |T2| と呼ばれる値です。PCA モデルの中には成分の数 :math:`A` "
-"が多いものがあり、スコアの散布図を使ってこれらの成分を最初に調べるには、\\ :math:`A(A-1)/2` 枚の散布図を見る必要があります。\\ :math:`i^\\text{th}` "
-"番目の観測の |T2| の値は、次のように定義されます。"
+"が多いものがあり、スコアの散布図を使ってこれらの成分を最初に調べるには、\\ :math:`A(A-1)/2` 枚の散布図を見る必要があります。\\ :math:`i` 番目の観測の |T2| "
+"の値は、次のように定義されます。"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
 msgid ""
@@ -29,8 +29,8 @@ msgid ""
 "with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
 "that summarizes all the score values. Some other properties regarding |T2|:"
 msgstr ""
-"ここで :math:`s_a^2` の値は定数です。\\ :math:`s_a^2` は :math:`a^\\text{th}` 番目のスコアの分散で、モデルの構築に使った :math:`N` "
-"個の観測から、分母を :math:`N-1` として計算します。最も簡単な解釈は、\\ |T2| はすべてのスコアの値を要約した一つのスカラーである、というものです。\\ |T2| "
+"ここで :math:`s_a^2` の値は定数です。\\ :math:`s_a^2` は :math:`a` 番目のスコアの分散で、モデルの構築に使った :math:`N` 個の観測から、分母を "
+":math:`N-1` として計算します。最も簡単な解釈は、\\ |T2| はすべてのスコアの値を要約した一つのスカラーである、というものです。\\ |T2| "
 "には、ほかに次のような性質があります。"
 
 #: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst

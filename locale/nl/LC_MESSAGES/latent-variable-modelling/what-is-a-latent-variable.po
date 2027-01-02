@@ -307,7 +307,7 @@ msgstr ""
 
 #: latent-variable-modelling/what-is-a-latent-variable.rst
 msgid ""
-"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"After calculating the latent variables in a system, we can use this smaller number of variables, "
 "instead of the :math:`K` columns of raw data. This is because the actual measurements are "
 "*correlated* with the latent variable."
 msgstr ""

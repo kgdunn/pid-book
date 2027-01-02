@@ -102,25 +102,24 @@ msgid ""
 ":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
 "linear combination: each of the :math:`K` variables *contributes* to the overall score."
 msgstr ""
-"Assim, :math:`t_{i,1}` é o valor de escore da :math:`i^\\text{th}` observação ao longo do primeiro"
-" componente e é uma combinação linear da :math:`i^\\text{th}` linha de dados, "
-":math:`\\mathbf{x}_i`, com o vetor de direção |p1|. Observe que há :math:`K` termos na combinação "
-"linear: cada uma das :math:`K` variáveis *contribui* para o escore total."
+"Assim, :math:`t_{i,1}` é o valor de escore da :math:`i`-ésima observação ao longo do primeiro "
+"componente e é uma combinação linear da :math:`i`-ésima linha de dados, :math:`\\mathbf{x}_i`, com"
+" o vetor de direção |p1|. Observe que há :math:`K` termos na combinação linear: cada uma das "
+":math:`K` variáveis *contribui* para o escore total."
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
 msgstr ""
-"Podemos calcular o segundo valor de escore da :math:`i^\\text{th}` observação de maneira "
-"semelhante:"
+"Podemos calcular o segundo valor de escore da :math:`i`-ésima observação de maneira semelhante:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
 "And so on, for the third and subsequent components. We can compactly write in matrix form for the "
 ":math:`i^\\text{th}` observation that:"
 msgstr ""
-"E assim por diante, para o terceiro componente e os seguintes. Para a :math:`i^\\text{th}` "
-"observação, podemos escrever de forma compacta, em notação matricial:"
+"E assim por diante, para o terceiro componente e os seguintes. Para a :math:`i`-ésima observação, "
+"podemos escrever de forma compacta, em notação matricial:"
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""

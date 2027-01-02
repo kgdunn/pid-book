@@ -142,7 +142,7 @@ msgstr ""
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid ""
 "Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it "
-"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but "
+"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, except "
 "that it calculates the model in one go. From the last point just mentioned, it is not surprising "
 "that PLS often requires fewer components than PCR to achieve the same level of prediction."
 msgstr ""

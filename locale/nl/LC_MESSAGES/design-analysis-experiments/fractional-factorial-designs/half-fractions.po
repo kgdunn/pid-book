@@ -25,8 +25,8 @@ msgstr ""
 "heeft. De halve fractie zou 4 proeven hebben. Omdat 4 proeven kunnen worden weergegeven met een "
 "factorieel :math:`2^2`-ontwerp, schrijven we eerst het gebruikelijke factoriële "
 ":math:`2^2`-ontwerp op voor 2 willekeurige factoren (in dit voorbeeld gebruiken we **A** en **B**,"
-" maar u kunt elke 2 factoren gebruiken). Maak nu de :math:`3^\\text{rd}` factor als het product "
-"van de eerste twee, **C** = **AB**."
+" maar u kunt elke 2 factoren gebruiken). Maak nu de :math:`3`\\ e factor als het product van de "
+"eerste twee, **C** = **AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"

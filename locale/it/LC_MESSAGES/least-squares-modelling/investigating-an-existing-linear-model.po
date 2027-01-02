@@ -509,8 +509,8 @@ msgstr ""
 "serie, cioè si usano le differenze tra valori consecutivi. L'approccio del sottocampione "
 ":ref:`descritto in questa sezione <LS-autocorrelation-test>` è utile soltanto quando "
 "l'autocorrelazione si esaurisce dopo un certo numero di ritardi. Per una passeggiata aleatoria non"
-" si esaurisce: prendendo ogni :math:`k^\\text{th}` valore di una passeggiata aleatoria si ottiene "
-"di nuovo una passeggiata aleatoria, quindi le serie sottocampionate sono fortemente autocorrelate "
+" si esaurisce: prendendo ogni :math:`k`-esimo valore di una passeggiata aleatoria si ottiene di "
+"nuovo una passeggiata aleatoria, quindi le serie sottocampionate sono fortemente autocorrelate "
 "quanto quelle originali."
 
 #: least-squares-modelling/investigating-an-existing-linear-model.rst

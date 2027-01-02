@@ -92,8 +92,8 @@ msgid ""
 msgstr ""
 "기본 개념은 행렬 |X|\\ 를 행으로 이루어진 :math:`G`\\ 개의 그룹으로 나누는 것입니다. 이 행들은 무작위로 선택해야 하지만, 순서대로 선택하는 경우가 많습니다. "
 "행 1은 그룹 1에, 행 2는 그룹 2에 넣는 식입니다. 첫 번째 그룹에 속하는 행들을 :math:`\\mathbf{X}_{(1)}`\\ 이라는 새로운 행렬로 모으고, 다른 "
-"모든 그룹의 나머지 행들은 남겨 두어 그룹 :math:`\\mathbf{X}_{(-1)}`\\ 이라고 부릅니다. 따라서 일반적으로 :math:`g^\\text{th}`\\ 번째"
-" 그룹에 대해 행렬 |X|\\ 를 :math:`\\mathbf{X}_{(g)}`\\ 와 :math:`\\mathbf{X}_{(-g)}`\\ 로 나눌 수 있습니다."
+"모든 그룹의 나머지 행들은 남겨 두어 그룹 :math:`\\mathbf{X}_{(-1)}`\\ 이라고 부릅니다. 따라서 일반적으로 :math:`g`\\ 번째 그룹에 대해 행렬 "
+"|X|\\ 를 :math:`\\mathbf{X}_{(g)}`\\ 와 :math:`\\mathbf{X}_{(-g)}`\\ 로 나눌 수 있습니다."
 
 #: latent-variable-modelling/principal-component-analysis/determining-the-number-of-components-to-use-in-the-model-with-cross-validation.rst
 msgid ""

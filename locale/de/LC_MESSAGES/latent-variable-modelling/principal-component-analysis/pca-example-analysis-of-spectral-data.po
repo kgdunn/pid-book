@@ -42,7 +42,7 @@ msgstr ""
 "weitere 18,5 %, zusammen also 92,2 %, und die dritte Komponente erklärt weitere 1,99 %. Diese drei"
 " Komponenten zusammen erklären 94,2 % der gesamten Variation in |X|. Wir haben |X| also von einer "
 ":math:`460 \\times 650`-Matrix auf eine :math:`460 \\times 3`-Matrix von Scores, |T|, und eine "
-":math:`650 \\times 3`-Matrix von Ladungen (*loadings*), |P|, reduziert. Das ist eine starke "
+":math:`650 \\times 3`-Matrix von Ladungen (*Loadings*), |P|, reduziert. Das ist eine starke "
 "Verringerung der Datenmenge bei minimalem Informationsverlust."
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst

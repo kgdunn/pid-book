@@ -79,7 +79,7 @@ msgstr "原始数据、中心化之后的数据、中心化并缩放之后的数
 msgid ""
 "Centering removes any bias terms from the data by subtracting the mean value from each column in "
 "the matrix |X|. For the :math:`k^\\text{th}` column:"
-msgstr "中心化从矩阵 |X| 的每一列中减去该列的平均值，从而去除数据中的偏差项。对于第 :math:`k^\\text{th}` 列："
+msgstr "中心化从矩阵 |X| 的每一列中减去该列的平均值，从而去除数据中的偏差项。对于第 :math:`k` 列："
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""

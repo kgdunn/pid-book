@@ -25,8 +25,8 @@ msgstr ""
 "experimentos. A meia fração teria 4 ensaios. Como 4 ensaios podem ser representados por um "
 "planejamento fatorial :math:`2^2`, começamos escrevendo o planejamento fatorial :math:`2^2` "
 "habitual para 2 fatores quaisquer (neste exemplo usaremos **A** e **B**, mas você pode usar 2 "
-"fatores quaisquer). Agora crie o :math:`3^\\text{rd}` fator como o produto dos dois primeiros, "
-"**C** = **AB**."
+"fatores quaisquer). Agora crie o :math:`3`\\ º fator como o produto dos dois primeiros, **C** = "
+"**AB**."
 
 #: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
 msgid "Experiment"
