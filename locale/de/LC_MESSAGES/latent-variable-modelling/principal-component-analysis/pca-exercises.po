@@ -168,8 +168,8 @@ msgstr "Wie man einen Ladungsvektor und den zugehörigen Score-Vektor interpreti
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid "Brushing multivariate and raw data plots to confirm our understanding of the model."
 msgstr ""
-"Brushing in Diagrammen der multivariaten Daten und der Rohdaten, um unser Verständnis des Modells "
-"zu bestätigen."
+"Brushing in multivariaten Diagrammen und in Diagrammen der Rohdaten, um unser Verständnis des "
+"Modells zu bestätigen."
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
@@ -656,15 +656,15 @@ msgid ""
 "column aside: it is not a column of |X|, and is used only to colour the score plot. The "
 "illustration below shows the first rows."
 msgstr ""
-"Importieren Sie die Daten mit der Losnummer als Bezeichnung jeder Beobachtung und lassen Sie die "
-"Spalte ``Outcome`` außen vor: Sie ist keine Spalte von |X| und dient nur dazu, das Score-Diagramm "
+"Importieren Sie die Daten mit der Losnummer als Bezeichnung jeder Beobachtung und halten Sie die "
+"Spalte ``Outcome`` getrennt: Sie ist keine Spalte von |X| und dient nur dazu, das Score-Diagramm "
 "einzufärben. Die Darstellung unten zeigt die ersten Zeilen."
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "The first twelve rows of the data: lot number, Outcome, three size measurements, TGA, DSC and TMA"
 msgstr ""
-"Die ersten zwölf Zeilen der Daten: Losnummer, Ergebnis (Outcome), drei Größenmessungen, TGA, DSC "
+"Die ersten zwölf Zeilen der Daten: Losnummer, Outcome (Ergebnis), drei Größenmessungen, TGA, DSC "
 "und TMA"
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
@@ -838,7 +838,7 @@ msgid ""
 "falls from 16.2 to 8.2."
 msgstr ""
 "Der Mittelwert jeder Spalte verschiebt sich um 9/59 der Strecke zum Wert von B758 hin, und die "
-"Standardabweichungen von Öl und Dichte, bei denen B758 mehr als zwei Standardabweichungen vom "
+"Standardabweichungen von Oil und Density, bei denen B758 mehr als zwei Standardabweichungen vom "
 "Mittelwert entfernt liegt, nehmen um 29 % und 24 % zu. Nach dieser Vorverarbeitung liegt B758 "
 "näher am Mittelpunkt: Sein quadrierter Abstand vom Mittelpunkt sinkt von 16,2 auf 8,2."
 

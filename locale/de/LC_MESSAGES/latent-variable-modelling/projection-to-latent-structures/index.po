@@ -36,8 +36,8 @@ msgstr ""
 "*nicht immer verfügbar* sind. Beim Erstellen des Modells müssen sowohl |X| als auch |Y| vorliegen;"
 " später, bei der Anwendung des Modells, wird nur |X| benötigt. Wie Sie sich denken können, besteht"
 " eine der wichtigsten Anwendungen der PLS darin, Variablen in |Y| aus Variablen in |X| "
-"vorherzusagen. Das ist aber nicht der einzige Zweck dieses Modells: Es eignet sich sehr gut, um "
-"Prozesse zu verstehen und Störungen zu beheben."
+"vorherzusagen. Das ist aber nicht der einzige Zweck dieses Modells: Es eignet sich sehr gut für "
+"das Prozessverständnis und die Fehlersuche."
 
 #: latent-variable-modelling/projection-to-latent-structures/index.rst
 msgid ""
@@ -46,8 +46,8 @@ msgid ""
 "the |Y| block most often contains the outcome, or quality properties."
 msgstr ""
 "PLS lässt sich zur Prozessüberwachung und zur Optimierung der Leistung eines Prozesses einsetzen. "
-"Außerdem wird sie häufig zur Entwicklung neuer Produkte und zur Verbesserung bestehender Produkte "
-"verwendet. In all diesen Fällen enthält der |Y|-Block meist das Ergebnis oder die "
+"Außerdem wird sie häufig zur Entwicklung neuer Produkte oder zur Verbesserung bestehender Produkte"
+" verwendet. In all diesen Fällen enthält der |Y|-Block meist die Zielgröße oder die "
 "Qualitätseigenschaften."
 
 #: latent-variable-modelling/projection-to-latent-structures/index.rst
