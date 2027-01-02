@@ -563,9 +563,9 @@ msgid ""
 "with VapourPressure the map has dark red corners at the top left and the bottom right, and dark "
 "blue ones in the other two corners."
 msgstr ""
-"변수 27개 사이의 같은 상관계수를 나타낸 히트맵 네 개. 파일에 나오는 순서에서는 짙은 색 칸이 여기저기 흩어져 있습니다. 1 - r에 따른 군집 순서와 1 - |r|에 따른"
-" 군집 순서에서는 짙은 색 칸이 대각선을 따라 블록을 이루며, 1 - |r|에서는 가장 큰 블록에 강한 음의 상관을 가진 변수들도 들어 있습니다. VapourPressure와의"
-" r에 따른 순서에서는 히트맵의 왼쪽 위와 오른쪽 아래 구석이 짙은 빨간색이고, 나머지 두 구석은 짙은 파란색입니다."
+"변수 27개 사이의 같은 상관계수를 나타낸 히트맵 네 개. 파일에 나오는 순서에서는 짙은 색 칸이 여기저기 흩어져 있습니다. 1 - r 기준 군집 순서와 1 - |r| 기준 "
+"군집 순서에서는 짙은 색 칸이 대각선을 따라 블록을 이루며, 1 - |r| 기준에서는 가장 큰 블록에 강한 음의 상관을 가진 변수들도 들어 있습니다. "
+"VapourPressure와의 r에 따른 순서에서는 히트맵의 왼쪽 위와 오른쪽 아래 구석이 짙은 빨간색이고, 나머지 두 구석은 짙은 파란색입니다."
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "The same 351 correlations of the distillation column in four orders."
