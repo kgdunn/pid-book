@@ -11,9 +11,9 @@
 All read the English of today from ``make gettext`` (``_build/locale/``). ``translate`` takes one
 language at a time, page by page:
 
-1. Claude gets the brief, the term list and the whole page, in English and as far as it is translated,
-   and translates the paragraphs that are missing. So it can follow what a sentence refers to, and use
-   the words of the rest of the page.
+1. Claude gets the brief, the term list and the paragraphs around each one that is missing, in English
+   and as far as they are translated, and translates what is missing. So it can follow what a sentence
+   refers to, and use the words of the page. (Whole pages made a run of 11 pages cost about 11 dollars.)
 2. The same checks as in the tests compare equations, links, code and numbers. A paragraph that
    fails goes back once, with the reason.
 3. A second request, which does not see the first one, reads the result against the English and the
@@ -80,6 +80,7 @@ COLUMNS = {
 TOOLS = "locale/tools.csv"
 TABLES = ("locale/interface.csv", TOOLS)
 WRITING = Lock()  # the languages are translated side by side, and share the tables
+AROUND = 8  # paragraphs before and after a missing one that Claude gets as context
 GROUP = 8_000  # English characters to translate in one request
 REVIEW = 24_000  # and to read: most pages in one request, since each request holds the whole page
 NO_BREAK = "\u00a0"
@@ -223,8 +224,17 @@ def find_gaps(pages: dict[str, list[str]], language: str) -> list[Gap]:
     return gaps
 
 
-def as_context(page: str, messages: list[str], texts: dict[str, str]) -> str:
-    """A whole page for Claude: each paragraph in English, with its translation where there is one."""
+def as_context(
+    page: str, messages: list[str], texts: dict[str, str], near: list[int] | None = None
+) -> str:
+    """A page for Claude: each paragraph in English, with its translation where there is one.
+
+    With ``near``, only the paragraphs around those numbers, of all that have words.
+    """
+    numbers = [number for number, message in enumerate(messages) if has_words(message)]
+    if near is not None:
+        places = [numbers.index(number) for number in near]
+        numbers = [n for i, n in enumerate(numbers) if any(abs(i - p) <= AROUND for p in places)]
     where = (
         {row["English"]: f' of="{row["Where"]}"' for row in table(page)} if page in TABLES else {}
     )
@@ -232,8 +242,7 @@ def as_context(page: str, messages: list[str], texts: dict[str, str]) -> str:
         f'<paragraph number="{number}"{where.get(message, "")}>\n<english>{message}</english>\n'
         + (f"<translation>{texts[message]}</translation>\n" if message in texts else "")
         + "</paragraph>"
-        for number, message in enumerate(messages)
-        if has_words(message)
+        for number, message in ((number, messages[number]) for number in numbers)
     ]
     return f'<page name="{page}">\n' + "\n".join(paragraphs) + "\n</page>"
 
@@ -491,7 +500,8 @@ def translate_language(
     corrected, notes = 0, []
     for group in groups_of(gaps):
         page = group[0].page
-        context = as_context(page, pages[page], translated(language, page) | done[page])
+        near = None if page in TABLES else [gap.number for gap in group]
+        context = as_context(page, pages[page], translated(language, page) | done[page], near)
         try:
             texts = claude.translate(group, context)
             better = claude.read_again(group, context, texts) if texts else {}

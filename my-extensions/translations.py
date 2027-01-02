@@ -301,6 +301,8 @@ def _prepare(app) -> None:
         app.config.html_baseurl += EDITIONS[language].folder
         app.builder.search = False  # Pagefind indexes every edition; Sphinx's own index is English
         link_to_english(app.builder, app.pid_editions[language])
+        # Words in an equation take the font of the page: the one for equations has no ç, ã or 规.
+        app.config.mathjax3_config = {"chtml": {"mtextInheritFont": True}}
 
 
 def _add_links(app, pagename: str, templatename: str, context: dict, doctree) -> None:

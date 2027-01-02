@@ -63,7 +63,7 @@ def messages(path: Path) -> list[tuple[str, str]]:
 #: A text in an equation, and what in it is a symbol, a unit or an abbreviation and stays English.
 WORDS_OF_EQUATION = re.compile(r"\\(?:text|mathrm|textrm|textbf|textit|mbox)\s*\{")
 SYMBOL = re.compile(
-    r"[A-Z\W\d_]*|.?[A-Z]{2,}.*|Var|Cov|Corr|RegSS|trace|Fri|Sat|pH|Temp9|df|det|tr|rank|sign|mad|var|rpm"
+    r"[A-Z\W\d_]*|.?[A-Z]{2,}\S*|Var|Cov|Corr|RegSS|trace|Fri|Sat|pH|Temp9|df|det|tr|rank|sign|mad|var|rpm"
     r"|[~\s]*(?:pp[bm]|seconds|mol|kg|kPa/K|J/\(mol\.K\)|Pa\.s)"
 )
 

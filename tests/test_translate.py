@@ -232,3 +232,11 @@ def test_a_text_of_a_tool_is_translated_in_its_column(book, monkeypatch):
     assert translate.translated("nl", translate.TOOLS) == {}
     gap = translate.Gap(translate.TOOLS, 1, "Play")
     assert "double quote" in translate.problems(gap, 'Das "Spiel"', "de")[0]
+
+
+def test_only_the_paragraphs_around_a_missing_one_go_along():
+    messages = [f"Paragraph {n}." for n in range(60)]
+    found = translate.as_context(PAGE, messages, {}, [30])
+    assert "Paragraph 22." in found and "Paragraph 38." in found
+    assert "Paragraph 21." not in found and "Paragraph 39." not in found
+    assert "Paragraph 59." in translate.as_context(PAGE, messages, {})
