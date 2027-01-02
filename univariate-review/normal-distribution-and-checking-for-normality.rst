@@ -59,16 +59,16 @@ As one sees from the above figures, the distribution from these averages quickly
 	    )
 	fig.show()
 
-The same happens with a loaded die. The average of :math:`n` throws has the same mean as one throw,
+The same happens with a biased die. The average of :math:`n` throws has the same mean as one throw,
 and its standard deviation is that of one throw divided by :math:`\sqrt{n}`.
 
 .. interactive:: averages
-	:ask: Load the die any way you like. What shape does the average of many throws take?
+	:ask: Bias the die any way you like. What shape does the average of many throws take?
 
-	.. figure:: ../figures/univariate/clt-loaded-dice.png
+	.. figure:: ../figures/univariate/clt-biased-dice.png
 		:width: 900px
 		:align: center
-		:alt: Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows only 1 and 6. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of a normal distribution over the averages. The distributions of one throw have three different shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow the curve.
+		:alt: Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of a normal distribution over the averages. The distributions of one throw have three different shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow the curve.
 
 		Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the
 		normal distribution with the same mean and standard deviation.

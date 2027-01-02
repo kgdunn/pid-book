@@ -665,7 +665,7 @@ def test_averages_have_the_distribution_of_theory(tmp_path_factory):
     got = run(
         tmp_path_factory,
         "averages",
-        """const dice = [...Object.values(tool.DICE), tool.load(tool.DICE.fair, 2, 0.5), tool.load(tool.DICE.ends, 0, 0)];
+        """const dice = [...Object.values(tool.DICE), tool.bias(tool.DICE.fair, 2, 0.5), tool.bias(tool.DICE.two, 0, 0)];
         console.log(JSON.stringify(dice.map((die) => ({ die, cases: [1, 2, 8, 30].map((n) =>
           ({ n, all: tool.totals(die, n), ...tool.calculate(die, n) })) }))));""",
     )
@@ -686,7 +686,7 @@ def test_averages_have_the_distribution_of_theory(tmp_path_factory):
             )  # the claim: that of one throw / sqrt(n)
             assert m["average"] == pytest.approx(sd, abs=0.011)
     np.testing.assert_allclose(got[3]["die"], [0.1, 0.1, 0.5, 0.1, 0.1, 0.1])
-    assert got[4]["die"] == [0, 0, 0, 0, 0, 1]
+    assert got[4]["die"] == [0, 0, 0, 1, 0, 0]
 
 
 def test_qq_plot_repeats_the_steps_of_the_text(tmp_path_factory):

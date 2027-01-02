@@ -365,7 +365,7 @@ const TOOLS = {
       const [sd, throws] = (await text(".sd-sum")).match(/[\d.]+/g).map(Number);
       same(await text("output.sd"), (sd / Math.sqrt(throws)).toFixed(2), "the printed standard deviation of an average");
     };
-    for (const [kind, mean] of [["fair", "3.50"], ["low", "2.00"], ["ends", "3.50"]]) {
+    for (const [kind, mean] of [["fair", "3.50"], ["low", "2.00"], ["two", "2.50"]]) {
       await choose(at, `[data-die=${kind}]`);
       for (const place of [2, 9]) { await slide(tool, "clt-throws", place); await again(); }
       same(await text("output.mean"), mean, `the mean of the die ${kind}`);
@@ -527,7 +527,7 @@ const jobs = found.flatMap((where) => [
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
   // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.
-  ...[820, 375].map((width) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
+  ...[744, 375].map((width) => () => open(where, { viewport: { width, height: 1000 } }, async (at) => {
     await arrive(at);
     const faults = await at.tool.evaluate((tool) => {
       const all = [...tool.querySelectorAll("*")].filter((e) => !e.closest("canvas, input")), sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));

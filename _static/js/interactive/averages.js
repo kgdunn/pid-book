@@ -1,4 +1,4 @@
-// The central limit theorem. The reader loads a die by dragging its six bars, and sets how many throws go into an average.
+// The central limit theorem. The reader biases a die by dragging its six bars, and sets how many throws go into an average.
 // At the right is the distribution of that average: not simulated, but every probability calculated, with the normal
 // distribution of the same mean and standard deviation over it. By itself the tool raises the number of throws, for one
 // die after another.
@@ -8,7 +8,7 @@ import { atThumb, autoplay } from "./play.js";
 import { density } from "./probability.js";
 import { clamp, drag, frame, redrawOn, seeded, sum } from "./plot.js";
 
-export const DICE = { fair: [1, 1, 1, 1, 1, 1].map((v) => v / 6), low: [0.55, 0.2, 0.1, 0.05, 0.05, 0.05], ends: [0.5, 0, 0, 0, 0, 0.5] };
+export const DICE = { fair: [1, 1, 1, 1, 1, 1].map((v) => v / 6), low: [0.55, 0.2, 0.1, 0.05, 0.05, 0.05], two: [0.5, 0, 0, 0.5, 0, 0] };
 const THROWS = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30], HIGH = 0.8, EVERY = 900;
 
 /** The probability of each total of n throws, from n to 6n. */
@@ -26,8 +26,8 @@ export function calculate(die, n) {
   const mean = sum(die.map((p, i) => p * (i + 1))), sd = Math.sqrt(sum(die.map((p, i) => p * (i + 1 - mean) ** 2)));
   return { mean, sd, average: Number((Number(sd.toFixed(2)) / Math.sqrt(n)).toFixed(2)) };
 }
-/** Load the die: one face gets this probability, and the others keep their proportions. */
-export function load(die, face, p) {
+/** Bias the die: one face gets this probability, and the others keep their proportions. */
+export function bias(die, face, p) {
   const rest = 1 - die[face], q = p < 0.02 ? 0 : p;
   return die.map((v, i) => (i === face ? q : (1 - q) * (rest > 1e-9 ? v / rest : 0.2)));
 }
@@ -36,14 +36,14 @@ export default function (stage) {
   stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
       <div class="pid-tool__pair">
         <div><canvas class="die" data-main tabindex="0" role="application" aria-label="The probability of each face of the die, as six bars that can be dragged. The left and right arrow keys choose a face, up and down change its probability."></canvas>
-          <p class="pid-tool__key"><span class="plain">One throw: drag a bar to load the die</span></p></div>
+          <p class="pid-tool__key"><span class="plain">One throw: drag a bar to bias the die</span></p></div>
         <div><canvas class="average" role="img" aria-label="The distribution of the average of the throws, with a normal distribution over it."></canvas>
           <p class="pid-tool__key"><span class="solid">normal distribution</span> <span class="plain now"></span></p></div>
       </div>
       ${notches("clt-throws", "Throws in each average, n", THROWS, 0)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        <div class="pid-tool__buttons"><button type="button" class="choice" data-die="fair">Fair die</button><button type="button" class="choice" data-die="low">Mostly 1</button><button type="button" class="choice" data-die="ends">Only 1 and 6</button></div>
+        <div class="pid-tool__buttons"><button type="button" class="choice" data-die="fair">Fair die</button><button type="button" class="choice" data-die="low">Mostly 1</button><button type="button" class="choice" data-die="two">Only 1 and 4</button></div>
         ${result("one", "One average of n throws", '<span class="one-sum"></span>')}
         <div class="pid-tool__buttons"><button type="button" class="again">Throw again</button><button type="button" class="pid-tool__play"></button></div>
       </div>
@@ -88,7 +88,7 @@ export default function (stage) {
   sliding.addEventListener("input", () => go(Number(sliding.value)));
   for (const b of stage.querySelectorAll("[data-die]")) b.addEventListener("click", () => go(place, [...DICE[b.dataset.die]]));
   find(".again").addEventListener("click", () => go(place));
-  const set = (k, p) => { face = k; go(place, load(die, k, clamp(p, 0, 0.78))); };
+  const set = (k, p) => { face = k; go(place, bias(die, k, clamp(p, 0, 0.78))); };
   drag(left, {
     grab: (x, y) => { const k = Math.round(one.ix(x)) - 1; return k >= 0 && k < 6 && Math.abs(one.ix(x) - k - 1) < 0.45 && y > one.py(die[k]) - 26 ? k : null; },
     move: (k, x, y) => { play.stop(); set(k, one.iy(y)); },

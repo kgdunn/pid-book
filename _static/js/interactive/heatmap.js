@@ -38,7 +38,7 @@ export default function (stage) {
     <div class="pid-tool__grid">
       <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
         <canvas class="map" data-main tabindex="0" role="application" style="aspect-ratio: ${1 / (1 - LABELS)}; touch-action: pan-y pinch-zoom; cursor: crosshair" aria-label="Heat map of the correlations between 27 variables of a distillation column. The arrow keys go from cell to cell."></canvas>
-        <p class="pid-tool__ramp"><span>−1</span><i style="background: linear-gradient(90deg, ${RAMP.join()})"></i><span>+1</span></p></div>
+        <p class="pid-tool__ramp"><i style="background: linear-gradient(90deg, ${RAMP.join()})"></i><span>−1</span><span>0</span><span>+1</span></p></div>
       <div class="pid-tool__side">
         <canvas class="pair" role="img" style="aspect-ratio: 1.15" aria-label="Scatter plot of the raw data of the chosen pair."></canvas>
         ${result("r", "Correlation, r", '<span class="names"></span>')}

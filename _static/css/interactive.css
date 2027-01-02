@@ -314,9 +314,21 @@ html[data-theme="dark"] .pid-interactive {
 /* A result without a bar. */
 .pid-tool .result {
 	display: grid;
-	grid-template-columns: auto 1fr;
+	grid-template-columns: minmax(0, 1fr) auto;  /* as a meter: on an iPad with enlarged text, `auto 1fr` pushed the number out */
+	gap: 0 0.5rem;
 	align-items: baseline;
 	font-weight: 700;
+}
+
+/* A long number with its unit goes to a line of its own where it has no room beside its name. */
+.pid-tool .result:has(output.covariance) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.pid-tool .result:has(output.covariance) small {
+	flex-basis: 100%;
 }
 
 .pid-tool .result small {
@@ -655,17 +667,22 @@ html[data-theme="dark"] .pid-interactive {
 	font-weight: 700;
 }
 
-/* The color scale of a heat map, with its two ends. */
+/* The color scale of a heat map, with its two ends and zero in the middle. */
 .pid-tool .pid-tool__ramp {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
 	margin: 0.5rem 0 0 19%;
-	font-size: 0.85rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.4;
 }
 
 .pid-tool__ramp i {
-	flex: 1;
-	height: 0.6rem;
+	grid-column: 1 / -1;
+	height: 0.7rem;
 	border-radius: 0.15rem;
+}
+
+.pid-tool__ramp span:last-child {
+	text-align: right;
 }
