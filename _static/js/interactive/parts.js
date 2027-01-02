@@ -25,6 +25,28 @@ export function measure(stage, key, text, length, mark = null) {
   if (mark !== null) line.style.left = `${100 * clamp(mark, 0, 1)}%`;
 }
 
+const sets = new Map();  // what MathJax made of each piece
+/** Write a formula in LaTeX into `place`, in pieces between which it may break on a phone. The MathJax of the page sets it, and
+ *  each piece once, so that the formula can follow a drag. Until MathJax is there, `plain` stands in its place (HTML). */
+export function formula(place, pieces, plain) {
+  const maths = window.MathJax;
+  place.dataset.tex = pieces.join(" ");
+  if (!maths?.tex2chtml) { place.innerHTML = plain; return; }
+  let fresh = false;
+  place.replaceChildren(...pieces.flatMap((tex) => {
+    if (!sets.has(tex)) { sets.set(tex, maths.tex2chtml(tex, { display: false })); fresh = true; }
+    return [sets.get(tex).cloneNode(true), " "];
+  }));
+  if (fresh) { maths.startup.document.clear(); maths.startup.document.updateDocument(); }  // the styles of new characters
+}
+/** Call draw() once MathJax has loaded, if it had not yet. */
+export async function whenMaths(draw) {
+  if (window.MathJax?.tex2chtml) return;
+  if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true }));
+  await window.MathJax?.startup?.promise;
+  if (window.MathJax?.tex2chtml) draw();
+}
+
 /** A slider with its name and value. Read it with `stage.querySelector("#" + id)`. */
 export const slider = (id, name, { min, max, step, value }) => `
   <label class="pid-tool__slider"><span>${name}</span><output for="${id}"></output>

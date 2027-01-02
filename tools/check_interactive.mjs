@@ -61,6 +61,8 @@ async function swipe(page, places) {
   await touch("touchEnd", []);
 }
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
+/** The formula that a tool shows, as it was written in LaTeX. */
+const tex = (tool) => tool.locator(".model").evaluate((e) => e.dataset.tex.replaceAll("\\;", " ").replaceAll("\\,", "").replace("\\hat{y}", "ŷ"));
 const pixels = (canvas) => canvas.evaluate((c) => c.toDataURL());
 
 // ------------------------------------------------------------ what each tool must do
@@ -388,6 +390,8 @@ const TOOLS = {
       await choose(at, `[data-system=${system}]`);
       await at.page.waitForTimeout(800);
       same(await all(), want, `the effects of the system "${system}"`);
+      const [, constant, ...signed] = (await tex(tool)).match(/^ŷ = ([\d.]+) ([+-]) ([\d.]+)x_T ([+-]) ([\d.]+)x_S ([+-]) ([\d.]+)x_T x_S$/), [t, , ts] = [0, 2, 4].map((k) => Number(signed[k] + signed[k + 1]));
+      same([constant, 2 * t, 2 * ts], [{ large: 81, small: 81.5, none: 82 }[system], parseFloat(want[2]), parseFloat(want[3])], `the equation of the system "${system}"`);
     }
     const { width, height } = await lines.boundingBox(), spot = (x, y) => ({ x: 34 + ((x + 0.5) / 2) * (width - 44), y: 10 + (1 - (y - 64) / 36) * (height - 36) });
     await lines.dragTo(lines, { sourcePosition: spot(1, 88), targetPosition: spot(1, 70) });
@@ -398,11 +402,11 @@ const TOOLS = {
   },
 
   async "half-fraction"(at) {
-    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), bars = () => Promise.all(["C", "T", "S"].map((k) => text(`[data-meter=${k}] output`)));
-    for (const [design, want] of [["all", ["6.25", "0.75", "−7.25"]], ["plus", ["6.00", "−6.00", "−7.00"]], ["minus", ["6.50", "7.50", "−7.50"]]]) {
+    const { page, tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), bars = () => Promise.all(["A", "B", "C"].map((k) => text(`[data-meter=${k}] output`)));
+    for (const [design, want] of [["all", ["0.75", "6.25", "−7.25"]], ["plus", ["−6.00", "6.00", "−7.00"]], ["minus", ["7.50", "6.50", "−7.50"]]]) {
       await choose(at, `[data-design=${design}]`);
       same(await bars(), want, `the coefficients of the design "${design}"`);
-      for (const factor of ["C", "T", "S"]) {
+      for (const factor of ["A", "B", "C"]) {
         await choose(at, `[data-factor=${factor}]`);
         const [, top, runs, got] = (await text(".sum")).match(/\((.*)\) \/ (\d) = (.*)/), sum = top.split(" ").reduce(([s, sign], v) => (v === "+" ? [s, 1] : v === "−" ? [s, -1] : [s + sign * Number(v), 1]), [0, 1])[0];
         check(Math.abs(sum / runs - Number(got.replace("−", "-"))) < 0.006, `the printed sum for ${factor}: ${await text(".sum")}`);
@@ -421,7 +425,7 @@ const TOOLS = {
       await slide(tool, "rsm-steps", steps);
       same([await text("output.promised"), await text("output.gives")], [model, run], `step ${steps} from the place "${place}"`);
     }
-    same((await text(".model")).replace(/\s+/g, " "), "ŷ = 688.0 + 12.99 xT − 39.07 xS − 2.25 xTxS − 4.19 xT2 − 12.19 xS2", "the quadratic model of the text");
+    same(await tex(tool), "ŷ = 688.0 + 12.99x_T - 39.07x_S - 2.25x_T x_S - 4.19x_T^2 - 12.19x_S^2", "the quadratic model of the text");
     const hidden = await pixels(map);
     await tool.locator(".reveal").click();
     await page.waitForTimeout(50);
@@ -610,7 +614,7 @@ const jobs = found.flatMap((where) => [
   }),
   () => open(where, { viewport: { width: 375, height: 700 } }, async (at) => {
     await arrive(at);
-    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => !e.closest(".pid-tool__notches") && (e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")).map((e) => e.className || e.tagName));
+    const wide = await at.tool.evaluate((t) => [t, ...t.querySelectorAll("*")].filter((e) => !e.closest(".pid-tool__notches") && !e.parentElement.closest("mjx-container") && (e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")).map((e) => e.className || e.tagName));
     at.check(!wide.length, `wider than a 375 px phone: ${wide}`);
   }),
   // Safari on a tablet or a phone can enlarge the text and nothing else. Every text still has its own place.
@@ -621,7 +625,7 @@ const jobs = found.flatMap((where) => [
       all.forEach((e, i) => (e.style.fontSize = `${1.5 * sizes[i]}px`));
       const texts = [], edge = tool.getBoundingClientRect().right, out = [], walk = document.createTreeWalker(tool, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
-        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden]")) continue;
+        if (!node.data.trim() || node.parentElement.closest(".pid-tool__plot, [hidden], .pid-tool__stack > [aria-hidden], mjx-assistive-mml")) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         const lines = [...range.getClientRects()];

@@ -128,16 +128,16 @@ This is what we have lost by running a half-fraction: the benefit of doing fewer
 
 We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for **BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these aliased effects.
 
-The :ref:`three-factor example <DOE-three-factor-example>` shows how large the difference can be. Keep only the four of its eight
-runs where :math:`S = CT`. The temperature, :math:`T`, is then an alias of the interaction :math:`CS`.
+To see how large the difference can be, suppose that all eight runs had been made, with the results shown at the corners of
+the cube. Then keep only the four runs where **C = AB**.
 
 .. interactive:: half-fraction
 	:ask: Keep only four of the eight runs. Which factors seem to matter now?
 
-	.. figure:: ../../figures/doe/half-fraction-three-factor-example.png
+	.. figure:: ../../figures/doe/half-fraction-confounding.png
 		:align: center
 		:width: 900px
-		:alt: Two cubes with the factors C, T and S along their edges, and the amount of pollutant at the corners. In the left cube all eight runs are filled, and the coefficient of T is 0.75. In the right cube only the four runs with S = CT are filled: 6 and 4 where T is high, 30 and 4 where T is low. The coefficient of T is then -6.00, which is the sum of 0.75 and the coefficient of C times S, -6.75.
+		:alt: Two cubes with the factors A, B and C along their edges, and a result at each corner. In the left cube all eight runs are made, and the coefficient of A is 0.75. In the right cube only the four runs with C = AB are made: 6 and 4 where A is high, 30 and 4 where A is low. The coefficient of A is then -6.00, which is the sum of 0.75 and the coefficient of BC, -6.75.
 
-		The coefficient of temperature in the three-factor example, from all eight runs and from four.
-		Blue points: :math:`T` is high. Orange points: :math:`T` is low. Open points: not run.
+		The coefficient of **A**, from all eight runs and from the four where **C = AB**. Blue points:
+		**A** is high. Orange points: **A** is low. Gray points: not run.

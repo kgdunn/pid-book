@@ -796,12 +796,13 @@ def test_interaction_gives_the_effects_of_the_text(tmp_path_factory):
         tmp_path_factory,
         "interaction",
         """console.log(JSON.stringify(Object.fromEntries(Object.entries(tool.SYSTEMS).map(([k, y]) =>
-          [k, { y, ...tool.effects(y), surface: [[-1, -1], [1, -1], [-1, 1], [1, 1], [0.3, -0.6]].map(([t, s]) => tool.model(y)(t, s)) }]))));""",
+          [k, { y, ...tool.effects(y), model: tool.coefficients(y), surface: [[-1, -1], [1, -1], [-1, 1], [1, 1], [0.3, -0.6]].map(([t, s]) => tool.model(y)(t, s)) }]))));""",
     )
     sign = np.array([[1, -1, -1, 1], [1, 1, -1, -1], [1, -1, 1, -1], [1, 1, 1, 1]])
     for system in got.values():
         b = np.linalg.solve(sign, system["y"])
         assert (system["main"] / 2, system["interaction"] / 2) == pytest.approx((b[1], b[3]))
+        assert system["model"] == pytest.approx(b)
         at = np.array([1, 0.3, -0.6, -0.18])
         np.testing.assert_allclose(system["surface"], [*system["y"], at @ b])
     assert got["small"]["y"] == [77, 79, 81, 89]
@@ -818,15 +819,19 @@ def test_half_fraction_adds_the_alias_to_the_coefficient(tmp_path_factory):
     got = run(
         tmp_path_factory,
         "half-fraction",
-        """console.log(JSON.stringify({ runs: tool.RUNS, all: ["C", "T", "S", "CT", "CS", "TS", "CTS"].map((k) => tool.coefficient(tool.RUNS, k)),
-          half: ["plus", "minus"].map((d) => ["C", "T", "S"].map((k) => tool.coefficient(tool.RUNS.filter(tool.DESIGNS[d]), k))) }));""",
+        """console.log(JSON.stringify({ runs: tool.RUNS, all: ["A", "B", "C", "AB", "AC", "BC", "ABC"].map((k) => tool.coefficient(tool.RUNS, k)),
+          half: ["plus", "minus"].map((d) => ["A", "B", "C"].map((k) => tool.coefficient(tool.RUNS.filter(tool.DESIGNS[d]), k))) }));""",
     )
-    assert [r["y"] for r in got["runs"]] == [5, 30, 6, 33, 4, 3, 5, 4]
-    c, t, s, ct, cs, ts, cts = got["all"]
-    # The model of the text: 11.25 + 6.25 C + 0.75 T - 7.25 S + 0.25 CT - 6.75 CS - 0.25 TS - 0.25 CTS
-    assert got["all"] == [6.25, 0.75, -7.25, 0.25, -6.75, -0.25, -0.25]
-    assert got["half"] == [[c + ts, t + cs, s + ct], [c - ts, t - cs, s - ct]]
-    assert got["half"][0][1] == -6
+    # The results of the three-factor example, with T as A, C as B and S as C. Its model in the text:
+    # 11.25 + 6.25 C + 0.75 T - 7.25 S + 0.25 CT - 6.75 CS - 0.25 TS - 0.25 CTS
+    example = {(r["B"], r["A"], r["C"]): r["y"] for r in got["runs"]}
+    order = [(c, t, s) for s in (-1, 1) for t in (-1, 1) for c in (-1, 1)]
+    assert [example[run] for run in order] == [5, 30, 6, 33, 4, 3, 5, 4]
+    a, b, c, ab, ac, bc, abc = got["all"]
+    assert got["all"] == [0.75, 6.25, -7.25, 0.25, -0.25, -6.75, -0.25]
+    # The aliases that the section lists: A + BC, B + AC and C + AB.
+    assert got["half"] == [[a + bc, b + ac, c + ab], [a - bc, b - ac, c - ab]]
+    assert got["half"][0][0] == -6
 
 
 def test_steepest_ascent_gives_the_models_and_the_runs_of_the_text(tmp_path_factory):

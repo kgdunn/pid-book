@@ -1,7 +1,8 @@
 // What an interaction is. Four runs at two levels of T and S: in the plot of the two lines each run can be dragged, and the
 // four sums of the text follow. The same four numbers as a surface: its contours are straight only without interaction.
+// And as an equation, whose coefficients are half of the effects.
 
-import { arrows, glide, result, written } from "./parts.js";
+import { arrows, formula, glide, result, whenMaths, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
@@ -20,6 +21,9 @@ export function effects([ll, hl, lh, hh]) {
 /** The model through the four runs, in coded units. */
 export const model = ([ll, hl, lh, hh]) => (t, s) => (ll * (1 - t) * (1 - s) + hl * (1 + t) * (1 - s) + lh * (1 - t) * (1 + s) + hh * (1 + t) * (1 + s)) / 4;
 
+/** The coefficients of that model: the constant, T, S and T x S. */
+export const coefficients = ([ll, hl, lh, hh]) => [ll + hl + lh + hh, hl + hh - ll - lh, lh + hh - ll - hl, hh + ll - hl - lh].map((v) => v / 4);
+
 export default function (stage) {
   const choice = (key, name) => `<button type="button" class="choice" data-system="${key}">${name}</button>`;
   stage.innerHTML = `<div class="pid-tool__buttons">${choice("none", "No interaction")}${choice("small", "Small interaction")}${choice("large", "Large interaction")}</div>
@@ -30,11 +34,15 @@ export default function (stage) {
       <div><canvas class="map" role="img" aria-label="Contours of the conversion between the four runs"></canvas>
         <p class="pid-tool__axis">Temperature, T</p></div>
     </div>
+    <hr class="pid-tool__rule">
     <div class="pid-tool__under">
       <div class="pid-tool__side" style="--own: var(--accent)">${result("low", "Effect of T at low S", '<span class="low-sum"></span>')}${result("high", "Effect of T at high S", '<span class="high-sum"></span>')}</div>
       <div class="pid-tool__side">${result("main", "Main effect of T", '<span class="main-sum"></span>')}${result("interaction", "Interaction T × S", '<span class="interaction-sum"></span>')}
         <button type="button" class="pid-tool__play"></button></div>
-    </div>`;
+    </div>
+    <hr class="pid-tool__rule">
+    <p class="pid-tool__formula model"></p>
+    <p class="pid-tool__hint halves"></p>`;
   const find = (s) => stage.querySelector(s), lines = find(".lines"), map = find(".map");
   let y = [...SYSTEMS.none], chosen = 3, plot, stop = () => {};
 
@@ -70,6 +78,11 @@ export default function (stage) {
     put("low", e.low, `${v[1]} − ${v[0]}`); put("high", e.high, `${v[3]} − ${v[2]}`);
     put("main", e.main, `the average of ${written(e.low, 0)} and ${written(e.high, 0)}`);
     put("interaction", e.interaction, `half of ${written(e.high, 0)} − ${sign(e.low)}`);
+    const b = coefficients(v), names = ["", "x_T", "x_S", "x_T x_S"], number = (a) => String(Number(Math.abs(a).toFixed(2)));
+    const terms = b.map((a, i) => `${i ? (a < 0 ? "-\\;" : "+\\;") : ""}${number(a)}${i ? `\\,${names[i]}` : ""}`);
+    formula(find(".model"), [`\\hat{y} = ${terms[0]}`, ...terms.slice(1)], `ŷ = ${b.map((a, i) => `${i ? (a < 0 ? " − " : " + ") : ""}${number(a)} ${names[i].replace(/_(.)/g, "<sub>$1</sub>")}`).join("")}`);
+    const half = (effect, a) => `${written(effect, Number.isInteger(effect) ? 0 : 1)} / 2 = ${a < 0 ? "−" : ""}${number(a)}`;
+    find(".halves").textContent = `With x = −1 at the low level and +1 at the high level, a coefficient is half of its effect: ${half(e.main, b[1])} for T, and ${half(e.interaction, b[3])} for T × S.`;
     for (const b of stage.querySelectorAll("[data-system]")) b.setAttribute("aria-pressed", SYSTEMS[b.dataset.system].every((s, k) => s === v[k]));
   }
   const put = (numbers) => { y = numbers; draw(); }, set = (k, value) => { y = y.map((v, i) => (i === k ? clamp(Math.round(value), 66, 97) : Math.round(v))); chosen = k; draw(); };
@@ -85,5 +98,6 @@ export default function (stage) {
     where: () => ({ x: spot(3)[0], y: spot(3)[1], above: true }), end: () => put(y.map(Math.round)),
   });
   draw();
+  whenMaths(draw);
   redrawOn(lines, draw); redrawOn(map, draw);
 }

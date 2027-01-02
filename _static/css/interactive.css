@@ -708,6 +708,27 @@ html[data-theme="dark"] .pid-interactive {
 	text-align: right;
 }
 
+/* A light line between the parts of a tool. */
+.pid-tool .pid-tool__rule {
+	height: 0;
+	margin: 0.9rem 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+	opacity: 1;
+}
+
+/* A formula in LaTeX, as the displayed ones of the text. */
+.pid-tool .pid-tool__formula {
+	margin: 0.75rem 0;
+	font-size: 1.2rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.pid-tool .pid-tool__formula mjx-container {
+	margin: 0 0.1em;
+}
+
 /* Buttons with a few words before them. */
 .pid-tool__buttons.titled {
 	align-items: center;

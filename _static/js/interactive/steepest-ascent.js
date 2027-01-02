@@ -2,7 +2,7 @@
 // the model promises more and more; the runs there say when it is time for a new model. The reader moves the factorial,
 // walks along the arrow, and adds the axial runs, whose quadratic model has a top. Runs, steps and models are those of the text.
 
-import { arrows, result, slider, written } from "./parts.js";
+import { arrows, formula, result, slider, whenMaths, written } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
@@ -56,7 +56,7 @@ export default function (stage) {
         <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">Reveal true surface</button><button type="button" class="pid-tool__play"></button></div>
       </div>
     </div>
-    <p class="pid-tool__equation model"></p>
+    <p class="pid-tool__formula model"></p>
     <p class="pid-tool__hint">Drag the square to put the factorial somewhere else.</p>`;
   const find = (s) => stage.querySelector(s), map = find(".map"), profile = find(".profile"), sliding = find("#rsm-steps");
   const truth = contours(surface, [0, 100, 200, 300, 400, 500, 600, 650, 700, 725, 740], X, Y, 60);
@@ -106,8 +106,9 @@ export default function (stage) {
     find("output.gives").textContent = `$${given(steps)}`;
     find(".promised-sum").textContent = `at x_T = ${written(steps * now.arrow[0], 2)} and x_S = ${written(steps * now.arrow[1], 2)}`.replace("x_T", "xT").replace("x_S", "xS");
     find(".gives-at").textContent = `at ${here[0].toFixed(here[0] % 1 > 0.01 ? 1 : 0)} K and ${here[1].toFixed(2)} g/L`;
-    const names = ["", " x<sub>T</sub>", " x<sub>S</sub>", " x<sub>T</sub>x<sub>S</sub>", " x<sub>T</sub><sup>2</sup>", " x<sub>S</sub><sup>2</sup>"];
-    find(".model").innerHTML = "ŷ = " + b.map((v, i) => `${i ? (v < 0 ? " − " : " + ") : ""}${Math.abs(v).toFixed(i ? 2 : 1)}${names[i]}`).join("");
+    const names = ["", "x_T", "x_S", "x_T x_S", "x_T^2", "x_S^2"], number = (v, i) => Math.abs(v).toFixed(i ? 2 : 1);
+    const terms = b.map((v, i) => `${i ? (v < 0 ? "-\\;" : "+\\;") : ""}${number(v, i)}${i ? `\\,${names[i]}` : ""}`);
+    formula(find(".model"), [`\\hat{y} = ${terms[0]}`, ...terms.slice(1)], `ŷ = ${b.map((v, i) => `${i ? (v < 0 ? " − " : " + ") : ""}${number(v, i)} ${names[i].replace(/_(.)/g, "<sub>$1</sub>").replace("^2", "<sup>2</sup>")}`).join("")}`);
     find(".reveal").setAttribute("aria-pressed", open);
     for (const e of stage.querySelectorAll("[data-place]")) e.setAttribute("aria-pressed", e.dataset.place === key);
   }
@@ -134,5 +135,6 @@ export default function (stage) {
     },
   });
   draw();
+  whenMaths(draw);
   redrawOn(map, draw); redrawOn(profile, draw);
 }
