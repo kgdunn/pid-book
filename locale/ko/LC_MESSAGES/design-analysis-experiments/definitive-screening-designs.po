@@ -224,7 +224,7 @@ msgid ""
 "column). Thirteen runs cover six factors at three levels each: the economy that makes a DSD "
 "attractive as a first experiment."
 msgstr ""
-"모든 요인은 세 수준 모두에서 실험되며, 중심점 실험이 아닌 각 실험에서는 정확히 한 요인이 :math:`0`\\ 에 있습니다(회색 칸: 콘퍼런스 행렬에는 행마다, 열마다 영이"
+"모든 요인은 세 수준 모두에서 실험되며, 중심점 실험이 아닌 각 실험에서는 정확히 한 요인이 :math:`0`\\ 에 있습니다(회색 칸: 콘퍼런스 행렬에는 행마다, 열마다 0이"
 " 정확히 하나씩 있습니다). 열세 번의 실험으로 여섯 요인을 각각 세 수준에서 조사합니다. 이러한 경제성 때문에 DSD는 첫 실험으로 매력적입니다."
 
 #: design-analysis-experiments/definitive-screening-designs.rst
