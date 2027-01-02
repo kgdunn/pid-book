@@ -883,7 +883,7 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid "A fan of bootstrap null-space lines, and a histogram of their angles"
-msgstr "Um leque de retas do espaço nulo obtidas por *bootstrap* e um histograma dos seus ângulos"
+msgstr "Um leque de retas do espaço nulo obtidas por bootstrap e um histograma dos seus ângulos"
 
 #: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
 msgid ""

@@ -52,6 +52,7 @@ Summary of the window
 .. raw:: html
 
    <div id="pid-stats-summary" class="pid-stats-summary" style="display:none"></div>
+   <div id="pid-stats-languages" style="display:none"></div>
 
 Pages that changed most in the window
 -------------------------------------

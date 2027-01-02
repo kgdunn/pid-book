@@ -880,7 +880,7 @@ msgid ""
 "Nine small plots of design measures against run count for three factors: A/p, I, D, E, G and max "
 "|r| in the first two rows and power for a main effect, an interaction and a quadratic in the "
 "third, with correlation-map insets."
-msgstr "三个因子时九幅小图，显示设计的各种度量随实验次数的变化：前两行为 A/p、I、D、E、G 和最大 |r|\\ ，第三行为主效应、交互作用和二次项的功效，并附有相关性图的插图。"
+msgstr "三个因子时九幅小图，显示设计的各种度量随实验次数的变化：前两行为 A/p、I、D、E、G 和最大 |r|，第三行为主效应、交互作用和二次项的功效，并附有相关性图的插图。"
 
 #: design-analysis-experiments/omars-designs.rst
 msgid ""

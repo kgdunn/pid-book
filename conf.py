@@ -17,7 +17,7 @@ from sphinx.highlighting import PygmentsBridge
 sys.path.append(os.getcwd())
 sys.path.insert(0, os.path.abspath("."))
 
-translated_pages = importlib.import_module("my-extensions.translations").translated_pages
+translations = importlib.import_module("my-extensions.translations")
 
 # Minimum Sphinx version. pyproject.toml pins sphinx>=8.1.3.
 needs_sphinx = "5.0"
@@ -410,9 +410,11 @@ if TELEMETRY_ENABLED:
         # page lists only the keys that are pages of this build.
         pages = ""
         if pagename == "stats":
-            names = sorted([*app.env.found_docs, *translated_pages(app.srcdir)])
+            names = sorted([*app.env.found_docs, *translations.translated_pages(app.srcdir)])
             names = json.dumps(names).replace("</", "<\\/")
-            pages = f",pages:{names}"
+            # The folder and the name of each language, to add a page's languages together.
+            languages = {edition.folder: edition.name for edition in translations.EDITIONS.values()}
+            pages = f",pages:{names},languages:{json.dumps(languages)}"
         snippet = f'<script>window.__PID_TELEMETRY={{gc:"{gc}"{pages}}};</script>'
         context["metatags"] = context.get("metatags", "") + snippet
 

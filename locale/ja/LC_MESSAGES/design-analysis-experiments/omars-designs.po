@@ -924,7 +924,7 @@ msgid ""
 "|r| in the first two rows and power for a main effect, an interaction and a quadratic in the "
 "third, with correlation-map insets."
 msgstr ""
-"三因子について、計画の尺度を実験回数に対して示した九つの小さな図。上の二段は A/p、I、D、E、G、最大 |r|\\ "
+"三因子について、計画の尺度を実験回数に対して示した九つの小さな図。上の二段は A/p、I、D、E、G、最大 |r|"
 "、三段目は主効果、交互作用、二乗項の検出力で、相関のマップの挿入図が付いている。"
 
 #: design-analysis-experiments/omars-designs.rst
