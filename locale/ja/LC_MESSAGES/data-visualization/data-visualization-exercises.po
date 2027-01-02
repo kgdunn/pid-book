@@ -1,0 +1,1293 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Exercises"
+msgstr "演習問題"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Question"
+msgstr "問題"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data shown here are the number of visits to a university website for a particular statistics "
+"course. There are 90 students in the class."
+msgstr "ここに示すデータは、ある統計学の科目のための大学のウェブサイトへのアクセス数です。このクラスには 90 人の学生がいます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two plots of the number of visits to a course website on each day. In the left plot the visits, on"
+" an axis from 0 to 180, are drawn against the date from 4 January to early February, as dots "
+"joined by a line: they vary between about 35 and 150, with peaks near 11, 18 and 25 January and "
+"higher values in February. The right plot is small and has no axes: it is a line that ends in a "
+"marked point labelled 108."
+msgstr ""
+"科目のウェブサイトへの毎日のアクセス数を示す二つのプロット。左のプロットでは、アクセス数（軸は 0 から 180 まで）を、1 月 4 日から 2 "
+"月初めまでの日付に対して、線で結んだ点で描いている。アクセス数は約 35 から 150 の間で変動し、1 月 11 日、18 日、25 日の近くに山があり、2 "
+"月には値が高くなる。右のプロットは小さく、軸がない。一本の線で、その端に 108 というラベルの付いた点がある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names (type) of the 2 plots shown?"
+msgstr "ここに示した 2 つのプロットの名前（種類）は何ですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "List any 2 interesting features in these data."
+msgstr "これらのデータに見られる興味深い特徴を、2 つ挙げてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Solution"
+msgstr "解答"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The plots are a time-series plot and a sparkline. The sparkline shows exactly the same data, just "
+"a more compact form (without the labelling on the axes)."
+msgstr "これらのプロットは、時系列プロットとスパークラインです。スパークラインはまったく同じデータを、よりコンパクトな形で（軸のラベルなしで）示しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Features shown in the data are:"
+msgstr "データに見られる特徴は、次のとおりです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A noticeable weekly cycle; probably assignments are due the next day!"
+msgstr "一週間の周期がはっきり見られます。おそらく、翌日が課題の締め切りなのでしょう！"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sustained, high level of traffic in the first week of February - maybe a midterm test."
+msgstr "2 月の第一週は、アクセス数の多い状態が続いています。中間試験かもしれません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Some days have more than 90 visits, indicating that students visit the site more than once per "
+"day, or due to external visitors to the site."
+msgstr "アクセス数が 90 を超える日があります。学生が一日に二回以上サイトを訪れているか、外部からの訪問者がいることを示しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names of the axes on a bar plot?"
+msgstr "棒グラフの二つの軸の名前は何ですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The category axis and value axis."
+msgstr "カテゴリー軸と数値軸です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which types of features can the human eye easily pick out of a time-series plot?"
+msgstr "人の目は、時系列プロットから、どのような種類の特徴を簡単に見つけ出せますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Features such as sinusoids, spikes, gaps (missing values), upward and downward trends are quickly "
+"picked out by the human eye, even in a poorly drawn plot."
+msgstr "正弦波、スパイク、すき間（欠測値）、上昇や下降の傾向などの特徴は、プロットの描き方が良くない場合でも、人の目ですばやく見つけられます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Why is the principle of maximizing the data-ink ratio (removing ink that carries no data) so "
+"important in an effective visualization? Give a scientific or engineering example of why this is "
+"important."
+msgstr ""
+"データインク比（\\ *data-ink ratio*\\ "
+"）を最大にする（データを伝えない描き込みを取り除く）という原則は、効果的な可視化のために、なぜそれほど重要なのでしょうか。それが重要である理由を、科学または工学の例を挙げて説明してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"It reduces the time or work to interpret that plot, by eliminating elements that are non-essential"
+" to the plot's interpretation. Situations which are time or safety critical are examples, for "
+"example in an operator control room, or medical facility (operating room)."
+msgstr ""
+"プロットの解釈に不可欠ではない要素を取り除くことで、そのプロットを解釈するための時間や手間が減るからです。時間や安全が非常に重要な状況がその例です。たとえば、操作者のいる制御室や、医療施設（手術室）です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: "
+"histogram; visualization>` are. The histogram is introduced in the :doc:`next chapter "
+"<../univariate-review/histograms-and-probability-distributions>`."
+msgstr ""
+"\\ :index:`棒グラフ <bar chart>`\\ と\\ :index:`ヒストグラム <pair: histogram; visualization>`\\ "
+"の主な違いは何かを説明してください。ヒストグラムは、\\ :doc:`次の章 <../univariate-review/histograms-and-probability-"
+"distributions>`\\ で紹介します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A histogram shows the distribution of one quantitative variable; a bar chart compares a value "
+"across categories."
+msgstr "ヒストグラムは、一つの量的な変数の分布を示します。棒グラフは、カテゴリーの間で値を比較します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The horizontal axis of a histogram is a numeric scale divided into bins, so the order of its bars "
+"is fixed. The category axis of a bar chart has no numeric scale, and its bars may be reordered."
+msgstr "ヒストグラムの横軸は、階級に分けた数値の目盛りなので、棒の順序は決まっています。棒グラフのカテゴリー軸には数値の目盛りがなく、棒を並べ替えてもかまいません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars of a histogram touch, because the bins cover the scale without gaps; an empty bin shows "
+"as a bar of zero height. The bars of a bar chart are separated by spaces."
+msgstr "ヒストグラムの棒は、隣どうしが接しています。階級が目盛り全体をすき間なく覆っているからです。空の階級は、高さがゼロの棒として現れます。棒グラフの棒は、間隔を空けて並んでいます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bins of a histogram need not have the same width, in which case the area of a bar, not its "
+"height, represents the count or the percentage. The bars of a bar chart have the same width, and "
+"the length of a bar represents the value."
+msgstr ""
+"ヒストグラムの階級の幅は、すべて同じである必要はありません。幅が異なる場合、度数やパーセントを表すのは、棒の高さではなく面積です。棒グラフの棒は幅がすべて同じで、棒の長さが値を表します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Further reading: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`_, "
+"*Forbes*, 4 January 2012."
+msgstr ""
+"参考文献：Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`__, "
+"*Forbes*, 2012 年 1 月 4 日。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Write out a list of any features that can turn a plot into a poor visualization. Think carefully "
+"about plots you encountered in textbooks and scientific publications, or the lab reports you might"
+" have recently created for a university or college course."
+msgstr ""
+"プロットを質の低い可視化にしてしまう特徴を、思いつくかぎり書き出してください。教科書や科学の出版物で見たプロットや、大学の科目のために最近作成した実験レポートのプロットについて、よく考えてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The following graphics, titled \"The save trade\", were shown in the print issue of *The "
+"Economist* of 28 November 2009, page 85. The article attempts to argue that there are enough "
+"similarities between Japan's stagnant economic experience in the 1990s (known as \"Japan's Lost "
+"Decade\"), and the current experience in the \"rich world\" western countries to give their "
+"policymakers pause for concern. What problems do you notice with the graphics?"
+msgstr ""
+"次の図は \"The save trade\" という表題で、\\ *The Economist* の 2009 年 11 月 28 日の印刷版、85 "
+"ページに掲載されたものです。この記事は、1990 年代の日本の経済の停滞（\"Japan's Lost "
+"Decade\"、日本の「失われた十年」として知られる）と、「豊かな世界」である西側諸国の現在の状況との間には、それらの国の政策立案者が懸念をもつべきだと言えるだけの類似点がある、と論じようとしています。この図には、どのような問題があると思いますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A graphic from The Economist titled \"The save trade\": financial balances as a percentage of GDP,"
+" in three panels of stacked bars with one bar for each year, on an axis from -15 to 15. Each bar "
+"stacks the general government balance, the net capital inflow and the private financial balance. "
+"The panel for Japan covers 1990 to 2009: from about 1994 the private financial balance is "
+"positive, between 5 and 12, and the general government balance is negative. The panels for Britain"
+" and for the United States cover 2000 to 2009: the bars stay within about 6 of zero until 2008, "
+"and in the forecast for 2009 the private financial balance reaches about 12 above zero and the "
+"general government balance about 12 below. The source named is the IMF."
+msgstr ""
+"The Economist の図。表題は \"The save trade\"。GDP に対するパーセントで表した金融収支を、年ごとに一本の積み上げ棒で描いた三つのパネルで示し、軸は -15 から"
+" 15 まで。それぞれの棒は、一般政府の収支（General government balance）、純資本流入（Net capital inflow）、民間部門の金融収支（Private "
+"financial balance）を積み上げたもの。日本のパネルは 1990 年から 2009 年まで。1994 年ごろから、民間部門の金融収支は正で 5 から 12 "
+"の間にあり、一般政府の収支は負である。イギリスとアメリカのパネルは 2000 年から 2009 年まで。2008 年までは、棒はゼロから約 6 以内にとどまり、2009 "
+"年の予測では、民間部門の金融収支がゼロより約 12 上に、一般政府の収支が約 12 下に達する。出典として IMF（国際通貨基金）が挙げられている。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There are several problems with this graphical comparison, but the main concerns are with showing "
+"time trends as bar plots, and the alignment of the time trends."
+msgstr "この図による比較にはいくつかの問題がありますが、主な問題は、時間的な傾向を棒グラフで示していることと、時間的な傾向の並べ方です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The purpose of the plot is to show the similarities between Japan in the 1990s to the current "
+"trends (2000s) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in"
+" this case."
+msgstr ""
+"このプロットの目的は、1990 年代の日本と、イギリスとアメリカの現在（2000 年代）の傾向との類似点を示すことです。したがって、日本の 2000 年以降のデータは、ここでは関係がありません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The data are time-based: a bar-plot is a poor choice to show time-based trends."
+msgstr "データは時間に沿ったものです。時間に沿った傾向を示すのに、棒グラフは適していません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Notice the symmetry above and below the zero line: the three balances add up to zero in every year"
+" (private financial balance + general government balance + net capital inflow = 0). Given this "
+"constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea"
+" which 2 of the 3 would be most relevant."
+msgstr ""
+"ゼロの線の上下が対称であることに注目してください。どの年でも、三つの収支の合計はゼロになります（民間部門の金融収支 + 一般政府の収支 + 純資本流入 = 0）。この制約があるので、3 "
+"つの変数のうち必要なのは 2 つだけです。私は経済の専門家ではないので、3 つのうちどの 2 つが最も重要かは分かりません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data for Japan from the 1990s should be shown on the same plot for USA and Britain for the "
+"2000s, since that was the purpose - to show a comparison between Japan's experience and the "
+"USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each "
+"of Japan, Britain and USA for \"General government balance\". Then have a second plot, similar to "
+"the first, showing the \"Private financial balance\"."
+msgstr ""
+"日本の 1990 年代のデータは、アメリカとイギリスの 2000 "
+"年代のデータと同じプロットに示すべきです。日本の経験とアメリカやイギリスの経験を比較して示すことが目的だったからです。その一つの方法は、\"General government "
+"balance\"（一般政府の収支）について、日本、イギリス、アメリカの三本の線を、一つの時系列プロットに描くことです。次に、それと似た二つ目のプロットで、\"Private financial "
+"balance\"（民間部門の金融収支）を示します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Minor problems are:"
+msgstr "小さな問題は、次のとおりです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The colour scheme is poor: four different shades of blue are used (two background shades, and two "
+"of the time-based parameters)"
+msgstr "配色が良くありません。濃さの異なる四種類の青が使われています（背景に二種類、時間に沿ったパラメーターのうち二つに二種類）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental "
+"amounts, unless they know the subject matter or read the accompanying text, and judges every "
+"segment that does not start at the zero line :ref:`by its length "
+"<visualization_ranking_of_judgements>`."
+msgstr ""
+"棒が積み上げられています。読み手は、この分野を知っているか、付随する文章を読まないかぎり、棒が累積の量を示すのか、増分の量を示すのかが分かりません。また、ゼロの線から始まらない部分は、どれも\\ "
+":ref:`長さによって <visualization_ranking_of_judgements>`\\ 判断することになります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This figure is a screenshot from a Toronto Star article about mortgage payments as a function of "
+"the interest rate. Redraw the same information in a more suitable form."
+msgstr "この図は、Toronto Star の記事の画面の画像で、住宅ローンの返済額が金利によってどう変わるかを示しています。同じ情報を、もっと適した形で描き直してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A screenshot of part of an article in the Toronto Star, with a graphic titled \"If credit costs "
+"increase\". The graphic combines a photograph of a house, a sign that reads $400,000 home, a "
+"drawing of a bank note marked down payment $20,000, and the mortgage amount of $391,970, which "
+"includes insurance. Beside these, a red arrow lists four mortgage rates, amortized over 35 years, "
+"and a black horizontal bar gives the monthly payment at each rate: $2,027 at 5.25%, $1,786 at "
+"4.25%, $1,559 at 3.25% and $1,347 at 2.25%. The text of the article surrounds the graphic."
+msgstr ""
+"Toronto Star の記事の一部の画面の画像で、\"If credit costs increase\"（融資のコストが上がったら）という表題の図がある。この図は、家の写真、$400,000"
+" home（家の価格）と書かれた立て札、down payment $20,000（頭金）と書かれた紙幣の絵、保険を含む 391,970 ドルの借入額を組み合わせている。その横に、返済期間を 35 "
+"年とした四つの住宅ローン金利を赤い矢印が示し、黒い横棒がそれぞれの金利での毎月の返済額を示す。5.25% で 2,027 ドル、4.25% で 1,786 ドル、3.25% で 1,559 "
+"ドル、2.25% で 1,347 ドルである。図の周りには記事の文章がある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data from this article are needlessly embellished with a picture of a house, a $20,000 bill "
+"and a stake in the ground."
+msgstr "この記事のデータには、家の絵、20,000 ドルの紙幣、地面に立てた立て札という、不必要な飾りが付いています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A simple annotated table will show the data well enough. A bar chart, horizontally or vertically "
+"aligned is not suitable."
+msgstr "注釈を付けた簡単な表で、データは十分によく示せます。棒グラフは、横向きでも縦向きでも適していません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A table with two columns, the interest rate in percent and the monthly payment: $1,347 at 2.25, "
+"$1,559 at 3.25, $1,786 at 4.25 and $2,027 at 5.25. Two assumptions are listed under the table: a "
+"mortgage amount of $391,970 and an amortization of 35 years."
+msgstr ""
+"二列の表で、パーセントで表した金利と毎月の返済額を示す。2.25 で 1,347 ドル、3.25 で 1,559 ドル、4.25 で 1,786 ドル、5.25 で 2,027 "
+"ドル。表の下に、借入額 391,970 ドル、返済期間 35 年という二つの仮定が書かれている。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of the monthly payment against the interest rate also works. Over this range the "
+"points lie close to a straight line, although the payment formula is curved: each extra percentage"
+" point costs a little more than the one before. The advantage of that plot is that you can "
+"visually *interpolate* the monthly payment for any interest rate between 2.25 and 5.25%."
+msgstr ""
+"金利に対する毎月の返済額の散布図も使えます。この範囲では、点は直線の近くに並びます。ただし、返済額の式は曲線で、金利が一パーセントポイント上がるごとに増える額は、その前の一パーセントポイントより少しずつ大きくなります。このプロットの利点は、2.25%"
+" から 5.25% までの任意の金利での毎月の返済額を、目で見て\\ **内挿**\\ できることです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A key point though: the mortgage amount and the amortization period must be shown with the plot or"
+" table. The cost of the house and the downpayment are actually irrelevant. You are paying interest"
+" on the mortgage amount, where :math:`\\text{mortgage amount} = \\text{cost of the house} + "
+"\\text{mortgage insurance} - \\text{downpayment}`. The table or the plot will change if either of "
+"those two variables change. Your monthly payment is higher for shorter amortization periods, and "
+"for larger mortgage amounts."
+msgstr ""
+"ただし、重要な点があります。借入額と返済期間を、必ずプロットや表と一緒に示さなければなりません。家の価格と頭金は、実は関係がありません。利息は借入額に対して支払うもので、\\ "
+":math:`\\text{mortgage amount} = \\text{cost of the house} + \\text{mortgage insurance} - "
+"\\text{downpayment}`\\ （借入額 = 家の価格 + 住宅ローン保険 - "
+"頭金）です。この二つの変数のどちらかが変われば、表やプロットも変わります。毎月の返済額は、返済期間が短いほど、また借入額が大きいほど、高くなります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This question is an extension to visualizing more than 3 variables. Investigate on your own the "
+"term \":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`\", and draw one for "
+"the `Food texture data set <https://openmv.net/info/food-texture>`_. In Python, the "
+"``scatter_matrix`` function of ``plotly.express`` draws a scatterplot matrix. List some bullet-"
+"points that interpret the plot."
+msgstr ""
+"この問題は、3 つより多い変数の可視化への拡張です。「\\ :index:`散布図行列 <pair: scatterplot matrix; visualization>`\\ 」（\\ "
+"*scatterplot matrix*\\ ）という用語を自分で調べ、\\ `食品の食感のデータセット <https://openmv.net/info/food-texture>`__\\ "
+"について散布図行列を描いてください。Python では、\\ ``plotly.express`` の ``scatter_matrix`` "
+"関数で散布図行列を描けます。プロットの解釈を、いくつか箇条書きにしてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatterplot matrix of the five variables of the food texture data: Oil, Density, Crispy, "
+"Fracture and Hardness. Each panel off the diagonal is a scatter plot of two variables with a "
+"fitted line, and each panel on the diagonal shows the distribution of one variable. Density falls "
+"as Oil rises, Fracture falls as Crispy rises, and Hardness shows little relationship with the "
+"other four variables."
+msgstr ""
+"食品の食感のデータの五つの変数、Oil、Density、Crispy、Fracture、Hardness（油分、密度、サクサク感、破断角、硬さ）の散布図行列。対角線以外のパネルは、二つの変数の散布図に当てはめた直線を加えたもの。対角線上のパネルは、一つの変数の分布を示す。油分が増えると密度が下がり、サクサク感が増すと破断角が小さくなる。硬さは、ほかの四つの変数とほとんど関係がない。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plotly plots each variable against itself on the diagonal, giving a straight line. The figure "
+"above instead puts the distribution of each variable there, and adds a regression line to each "
+"scatter plot."
+msgstr ""
+"Plotly "
+"は、対角線上では、それぞれの変数をその変数自身に対してプロットするので、直線になります。上の図では、代わりにそれぞれの変数の分布を対角線上に示し、それぞれの散布図に回帰直線を加えています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth "
+"density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot "
+"is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) "
+"shows the linear regression between the two variables. Each panel below the diagonal shows the "
+"same pair of variables as its partner above the diagonal, with the two axes swapped (a mirror "
+"image about the diagonal). Some software packages will just draw either the upper or lower part."
+msgstr ""
+"このプロットの対角線上には、5 つの単変量の分布が見えます。それぞれ、滑らかな密度曲線として描かれ、その下にラグ（\\ *rug*\\ "
+"）、すなわち記録された値ごとに一本の短い縦線があります。対角線以外のプロットは、どれも二つの変数の一つの組み合わせを示す二変量の散布図です。傾向を示す線（オレンジの実線）は、二つの変数の間の線形回帰を表します。対角線より下のパネルは、対角線より上にある対応するパネルと同じ変数の組を、二つの軸を入れ替えて示しています（対角線についての鏡像）。上半分または下半分だけを描くソフトウェアパッケージもあります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "From these plots we quickly gain an insight into the data:"
+msgstr "これらのプロットから、データについての知見がすぐに得られます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Most of the 5 variables have a normal-like distribution, except for ``Crispy``, but notice the "
+"ticks in the rug below the middle curve: they are equally spaced, indicating the variable is not "
+"continuous; it is `quantized <https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`_. "
+"The ``Fracture`` variable also displays this quantization. The density curve on its own would "
+"smooth this over, which is why the rug is drawn as well."
+msgstr ""
+"5 つの変数のうち、\\ ``Crispy`` "
+"を除くほとんどは、正規分布に似た分布をしています。ただし、中央の曲線の下にあるラグの縦線に注目してください。縦線は等間隔に並んでいるので、この変数は連続ではなく、\\ `量子化 "
+"<https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`__\\ されています。つまり、とびとびの値をとります。変数 "
+"``Fracture`` にも、この量子化が見られます。密度曲線だけでは、この点が滑らかにならされて見えなくなります。ラグも描くのは、そのためです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a strong negative correlation with oiliness and density: oilier pastries are less dense "
+"(to be expected)."
+msgstr "油分と密度の間には、強い負の相関があります。油分の多いペストリーほど、密度が低くなります（予想どおりです）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation with oiliness and crispiness: oilier pastries are more crisp (to "
+"be expected)."
+msgstr "油分とサクサク感の間には、正の相関があります。油分の多いペストリーほど、サクサクしています（予想どおりです）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "There is no relationship between the oiliness and hardness of the pastry."
+msgstr "ペストリーの油分と硬さの間には、関係がありません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a negative correlation between density and crispiness (consistent with the prior "
+"relationships with ``Oil``): less dense pastries (e.g. more air in them) are crispier."
+msgstr "密度とサクサク感の間には、負の相関があります（前に述べた ``Oil`` との関係と一致します）。密度の低い（たとえば、空気をより多く含む）ペストリーのほうが、サクサクしています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation between ``Density`` and ``Fracture``. As described in the dataset "
+"file, ``Fracture`` is the angle by which the pastry can be bent, before it breaks; more dense "
+"pastries have a higher fracture angle."
+msgstr ""
+"``Density`` と ``Fracture`` の間には、正の相関があります。データセットのファイルに書かれているように、\\ ``Fracture`` "
+"は、ペストリーが割れる前に曲げられる角度です。密度の高いペストリーほど、破断角が大きくなります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Similarly, a very strong negative correlation between ``Crispy`` and ``Fracture``, indicating the "
+"expected effect that very crispy pastries have a low fracture angle."
+msgstr ""
+"同様に、\\ ``Crispy`` と ``Fracture`` の間には、非常に強い負の相関があります。非常にサクサクしたペストリーは破断角が小さいという、予想される効果を示しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The pastry's hardness is uncorrelated with ``Oil`` and ``Density``. Harder pastries tend to be "
+"crispier (:math:`r = 0.41`) and to have a lower fracture angle (:math:`r = -0.37`); these two "
+"relationships are weaker than those among the other 4 variables, as the correlations printed by "
+"the code show."
+msgstr ""
+"ペストリーの硬さは、\\ ``Oil`` とも ``Density`` とも相関がありません。硬いペストリーは、よりサクサクしていて（\\ :math:`r = 0.41`\\ "
+"）、破断角が小さい（\\ :math:`r = -0.37`\\ ）傾向があります。コードが出力する相関係数が示すように、この二つの関係は、ほかの 4 つの変数の間の関係より弱いものです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Using the `Website traffic data set <https://openmv.net/info/website-traffic>`_"
+msgstr "`ウェブサイトのアクセス数のデータセット <https://openmv.net/info/website-traffic>`__\\ を使って、次のことを行ってください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Create a chart that shows the *variability* in website traffic for each day of the week."
+msgstr "曜日ごとに、ウェブサイトのアクセス数の\\ **ばらつき**\\ を示す図を作ってください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Use the same data set to describe any time-based trends that are apparent."
+msgstr "同じデータセットを使って、はっきり見られる時間的な傾向を説明してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A suitable chart for displaying variability on a per-day basis is the boxplot, one box for each "
+"day of the week. This allows you to see *between-day* variation when comparing the boxes side by "
+"side, and to get an impression of the variability *within* each day, by examining how each box's "
+"horizontal lines are spread out (the 25th, 50th and 75th percentiles)."
+msgstr ""
+"日ごとのばらつきを示すのに適した図は箱ひげ図で、曜日ごとに一つの箱を描きます。箱を並べて比較すれば\\ **日と日の間**\\ の変動が分かり、それぞれの箱の水平な線（第 25、第 50、第 75"
+" パーセンタイル）の広がりを調べれば\\ **同じ曜日の中**\\ のばらつきの様子が分かります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Seven box plots of the number of visits to the website in a day, one for each day of the week from"
+" Saturday to Friday. The median is about 15 visits on Saturday and on Sunday, rises to about 27 on"
+" Wednesday and falls to 20 on Friday. Saturday and Sunday have the lowest boxes."
+msgstr ""
+"ウェブサイトの一日のアクセス数の七つの箱ひげ図。土曜日から金曜日まで、曜日ごとに一つある。中央値は、土曜日と日曜日には約 15 で、水曜日には約 27 に上がり、金曜日には 20 "
+"に下がる。土曜日と日曜日の箱が最も低い位置にある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The box plot shows:"
+msgstr "箱ひげ図から、次のことが分かります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Much less website traffic on Saturdays and Sundays, especially Sunday which has less spread than "
+"Saturday."
+msgstr "土曜日と日曜日は、ウェブサイトのアクセス数がずっと少なくなります。特に日曜日は、土曜日より広がりも小さくなっています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Visits increase during the weekday, peaking on Wednesday and then dropping down by Friday."
+msgstr "平日の間にアクセス数は増え、水曜日に最も多くなり、その後、金曜日までに減ります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All week days have about the same level of spread."
+msgstr "平日の広がりは、どの曜日でもほぼ同じです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "This is a website of academic interest, so these trends are expected."
+msgstr "これは学術的な関心に応えるウェブサイトなので、こうした傾向は予想どおりです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the data shows increased visits in September and October, and declining "
+"visits in November and December. This coincides with the phases of the academic term. A plot of "
+"the total number of visits within each month will show this effect clearly. The lowest number of "
+"visits were recorded in late June and July."
+msgstr ""
+"データの時系列プロットを見ると、9 月と 10 月にアクセス数が増え、11 月と 12 "
+"月に減っています。これは学期の時期と一致します。月ごとのアクセス数の合計をプロットすれば、この効果がはっきり分かります。アクセス数が最も少なかったのは、6 月下旬と 7 月です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from June to December. The "
+"visits vary between about 3 and 48 in a day. They are highest in September and October and decline"
+" in November and December."
+msgstr ""
+"6 月から 12 月までの、ウェブサイトの毎日のアクセス数の時系列プロット。一日のアクセス数は約 3 から 48 の間で変動する。9 月と 10 月に最も多く、11 月と 12 月に減る。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A better plot uses time-based labelling on the x-axis, as in the :ref:`time-series section "
+"<visualization_time_series>`: convert the column to a real date with ``pd.to_datetime`` and plot "
+"against that. The code below draws the plot both ways, against the sequence order and against a "
+"date axis:"
+msgstr ""
+":ref:`時系列プロットの節 <visualization_time_series>`\\ で述べたように、x 軸に時間に基づくラベルを付けると、より良いプロットになります。列を "
+"``pd.to_datetime`` で本物の日付に変換し、それに対してプロットします。下のコードは、順序に対するプロットと、日付の軸に対するプロットの両方を描きます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot titled \"Talked down\", for Colombia, redrawn from The Economist of 17 December 2009. Two "
+"lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from "
+"0 to 10. The kidnappings per 100,000 residents, on the left axis and in blue, rise from 4 in 1996 "
+"to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the "
+"right axis and in orange, stay below 1 until 2002 and rise to about 7 in 2007. Each axis is named "
+"in the colour of its line, and there is no legend. The sources named are CEDE, the Ministry of "
+"Communications, the National Police and Dane."
+msgstr ""
+"コロンビアについての、\"Talked down\"（通話によって減少）という表題のプロット。The Economist の 2009 年 12 月 17 日の図を描き直したもの。1996 年から"
+" 2008 年までの年に対して二本の線が描かれ、それぞれの線に 0 から 10 までの専用の縦軸がある。住民 100,000 人当たりの誘拐の件数は、左の軸に青で示され、1996 年の 4 から "
+"2000 年にはほぼ 9 まで上がり、2008 年には約 1 まで下がる。携帯電話のアンテナの数は、右の軸に千本単位で、オレンジで示され、2002 年までは 1 を下回り、2007 年には約 7 "
+"まで上がる。それぞれの軸の名前は対応する線の色で書かれ、凡例はない。出典として、CEDE、通信省、国家警察、Dane が挙げられている。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Redrawn from *The Economist*, 17 December 2009."
+msgstr "*The Economist*\\ 、2009 年 12 月 17 日の図を描き直したもの。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What "
+"does each step find?"
+msgstr ":ref:`プロットを読む六つの手順 <visualization_reading_a_plot>`\\ で、このプロットを読んでください。それぞれの手順で何が分かりますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What type of plot is shown here?"
+msgstr "ここに示されているのは、どの種類のプロットですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Describe the two phenomena displayed."
+msgstr "示されている二つの現象を説明してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which plot type shows the relationship between the two variables directly?"
+msgstr "二つの変数の間の関係を直接示すのは、どの種類のプロットですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use rough values from the given plot to construct an approximate example of the plot you proposed "
+"in part 4."
+msgstr "このプロットから読み取ったおおよその値を使って、4 番で提案したプロットのおおまかな例を作ってください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What advantage is there to the plot given here, over the type in your answer to part 4?"
+msgstr "4 番の答えで挙げた種類のプロットと比べて、ここに示されたプロットにはどのような利点がありますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The six steps find the following."
+msgstr "六つの手順で、次のことが分かります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Title and caption*: the plot is for Colombia, and its sources are named below it. The title, "
+"\"Talked down\", gives the conclusion that the plot's author wants the reader to draw."
+msgstr ""
+"**表題と図の説明**\\ ：このプロットはコロンビアについてのもので、出典がその下に示されています。表題の \"Talked "
+"down\"（通話によって減少）は、プロットの作成者が読み手に導いてほしい結論を述べています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Axes*: the years 1996 to 2008 on the horizontal axis, and two vertical axes with different units:"
+" kidnappings per 100,000 residents on the left, and mobile-phone antennae in thousands on the "
+"right. Both vertical axes run from 0 to 10."
+msgstr ""
+"**軸**\\ ：横軸は 1996 年から 2008 年までです。単位の異なる縦軸が二つあり、左は住民 100,000 "
+"人当たりの誘拐の件数、右は千本単位の携帯電話のアンテナの数です。どちらの縦軸も 0 から 10 までです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Legend and notes*: the plot has no legend. Each line has the colour of the label of its axis."
+msgstr "**凡例と注**\\ ：このプロットには凡例がありません。それぞれの線は、対応する軸のラベルと同じ色です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Pattern*: one line falls while the other rises. Part 3 describes both."
+msgstr "**パターン**\\ ：一方の線が下がり、もう一方の線が上がります。両方の線については、3 番で説明します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in 2002, "
+"and the line of the antennae ends one year before the line of the kidnappings."
+msgstr ""
+"**もう一度見る**\\ ：誘拐の件数は 2000 年に最も多くなります。これは、アンテナの数が 2002 年に増え始める二年前です。また、アンテナの線は、誘拐の線より一年早く終わっています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Data or drawing*: the two lines cross in 2004. The crossing comes from the two scales and not "
+"from the data, as the comment below explains."
+msgstr ""
+"**データか描き方か**\\ ：二本の線は 2004 年に交差します。この交差は二つの目盛りから生じたもので、データから生じたものではありません。これについては、下のコメントで説明します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A time-series plot."
+msgstr "時系列プロットです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of cellphone usage (expected to be proportional to number of mobile phone antennae) has "
+"increased in Colombia, especially since 2002. Likely this is the usual case where the price comes "
+"down, leading to greater use. Though some other political or economic change may have taken place "
+"in 2002 leading to increased phone use."
+msgstr ""
+"コロンビアでは、携帯電話の使用率（携帯電話のアンテナの数に比例すると考えられる）が、特に 2002 "
+"年以降に上がっています。これはおそらく、価格が下がって使用が増えるという、よくある場合でしょう。ただし、2002 "
+"年にほかの政治的または経済的な変化があり、それが電話の使用の増加につながった可能性もあります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of kidnappings peaked in 2000, at a rate of close to 9 per 100,000 residents, and has "
+"steadily decreased since that peak."
+msgstr "誘拐の発生率は、2000 年に住民 100,000 人当たり 9 件近くで最も高くなり、その後は着実に下がっています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A scatter plot."
+msgstr "散布図です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot, from approximate values on the plot, is generated by the following code (you may "
+"use any software to construct your plot)"
+msgstr "プロットから読み取ったおおよその値による散布図は、次のコードで描けます（作図には、どのソフトウェアを使ってもかまいません）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of kidnappings per 100,000 residents against the number of mobile phone antennae, "
+"in thousands, with one point for each year from 1996 to 2007; the first and the last year are "
+"labelled. The kidnappings rise from 4 to almost 9 while the antennae stay below 1 thousand, and "
+"then fall to just above 1 as the antennae increase to more than 7 thousand."
+msgstr ""
+"携帯電話のアンテナの数（千本単位）に対する、住民 100,000 人当たりの誘拐の件数の散布図。1996 年から 2007 "
+"年まで、年ごとに一つの点があり、最初の年と最後の年にラベルが付いている。アンテナの数が 1 千本を下回る間に、誘拐の件数は 4 からほぼ 9 まで上がり、その後、アンテナの数が 7 "
+"千本を超えるまで増えるにつれて、1 をわずかに上回る値まで下がる。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The advantage of the time-series plot is that you are able to clearly see any time-based trends - "
+"those are lost in the scatter plot (though you can recover some time-based information when you "
+"connect the dots in time order)."
+msgstr "時系列プロットの利点は、時間的な傾向がはっきり見えることです。散布図では、こうした傾向は失われます（ただし、点を時間の順に結べば、時間の情報の一部を取り戻せます）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "**Comment**:"
+msgstr "**コメント**\\ ："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The general negative correlation in the scatter plot, and the trends observed in the time-series "
+"plots ask you to infer a relationship between the two trajectories. In this case the plot's author"
+" would like you to infer that increased cellphone penetration in the population has been (partly) "
+"responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes "
+"with different units, so the year in which the lines cross, and how closely one line mirrors the "
+"other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second "
+"axis <visualization-second-axis>`)."
+msgstr ""
+"散布図の全体的な負の相関と、時系列プロットに見られる傾向は、二つの軌跡の間に関係があると推測するように促しています。この場合、プロットの作成者は、人々の間に携帯電話が普及したことが、誘拐の減少の（一部の）原因であると推測してほしいのです。二つの軌跡は、単位の異なる二つの縦軸の上に描かれています。したがって、線が交差する年や、一方の線がもう一方の線の鏡像にどれほど近いかは、二つの目盛りによって決まり、データの性質ではありません（\\"
+" :ref:`二つ目の軸についてのヒント <visualization-second-axis>`\\ を参照）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This relationship may, or may not be, causal in nature. The most reliable way to ascertain "
+"causality would be to do an experiment: in this case, you would remove cellphone antennae and see "
+"if kidnappings increased again. This example outlines the problem with trends and data observed "
+"from society - without an experiment we cannot be confident the phenomena are causal:"
+msgstr ""
+"この関係は、因果関係かもしれませんし、そうではないかもしれません。因果関係を確かめる最も信頼できる方法は、実験を行うことです。この場合は、携帯電話のアンテナを取り除き、誘拐が再び増えるかどうかを見ることになります。この例は、社会から観測された傾向やデータの問題を示しています。実験をしなければ、現象が因果的であると確信することはできません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "firstly we couldn't possibly perform that experiment of removing cell towers, and"
+msgstr "第一に、携帯電話の基地局を取り除くという実験を行うことは、とうていできません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"even if we could, the time scales are too long to control the experimental conditions: something "
+"else would change while we were doing the experiment."
+msgstr "第二に、たとえできたとしても、時間の尺度が長すぎて、実験の条件を制御できません。実験をしている間に、ほかの何かが変わってしまいます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"To compensate for that, social science studies compare similar countries - for example the "
+"original article in *The Economist* of 17 December 2009, which reports a `working paper by "
+"Montenegro and Pedraza <https://doi.org/10.2139/ssrn.1544475>`_, shows how the same data from "
+"Mexico and Venezuela were compared to Colombia's data. The article also shows how much of the "
+"trend was due to political changes in the country that were happening at the same time: in "
+"particular a 3rd factor not shown in the plots was largely responsible for the decrease in "
+"kidnappings. Kidnappings would probably have remained at the same level if it were not also for "
+"the increase in the number of police officers, who are able to respond to citizens' cellphone "
+"calls."
+msgstr ""
+"これを補うために、社会科学の研究では、似た国どうしを比較します。たとえば、\\ *The Economist* の 2009 年 12 月 17 日の元の記事は、\\ `Montenegro と "
+"Pedraza のワーキングペーパー <https://doi.org/10.2139/ssrn.1544475>`__\\ "
+"を紹介し、メキシコとベネズエラの同じデータをコロンビアのデータとどのように比較したかを示しています。この記事は、同じ時期にこの国で起きていた政治的な変化が、傾向のどれほどの部分をもたらしたかも示しています。特に、プロットには示されていない第"
+" 3 の要因が、誘拐の減少の主な原因でした。市民からの携帯電話での通報に対応できる警察官の数も増えていなければ、誘拐の件数は、おそらく同じ水準のままだったでしょう。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Fortunately in engineering situations we deal with much shorter time scales, and are able to "
+"better control our experiments. However the case of an uncertain 3rd factor is prevalent and must "
+"be guarded against - we'll learn about this in the section on design of experiments."
+msgstr ""
+"幸い、工学では扱う時間の尺度がずっと短く、実験をよりよく制御できます。しかし、不確かな第 3 "
+"の要因があるという状況はよくあることで、それに対して備えなければなりません。これについては、実験計画法の節で学びます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into Python, "
+"MATLAB, or whichever software tool you prefer to plot with."
+msgstr ""
+"`室温 <https://openmv.net/info/room-temperature>`__\\ "
+"のデータセットを、Python、MATLAB、または作図に使いたいソフトウェアに読み込んでください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot the 4 trajectories, ``FrontLeft``, ``FrontRight``, ``BackLeft`` and ``BackRight`` on the same"
+" plot."
+msgstr "4 つの軌跡 ``FrontLeft``\\ 、\\ ``FrontRight``\\ 、\\ ``BackLeft``\\ 、\\ ``BackRight`` を、同じプロットに描いてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Comment on any features you observe in your plot."
+msgstr "プロットに見られる特徴について述べてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Be specific and describe how sparklines of these same data would improve the message the data is "
+"showing."
+msgstr "同じデータをスパークラインで示すと、データが伝える内容がどのように改善されるかを、具体的に説明してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "You could use the following code to plot the data:"
+msgstr "データをプロットするには、次のコードを使うことができます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of four room temperatures, in kelvin, against the sequence order of about 144 samples: "
+"front left, front right, back left and back right, each with its own line style. The four "
+"temperatures move together between about 291 K and 299 K, in a cycle of roughly 48 samples. Near "
+"samples 50 to 60 the two front temperatures drop below the two back temperatures, and the back "
+"left temperature has a spike near sample 130."
+msgstr ""
+"約 144 個のサンプルの順序に対する、四つの室温（ケルビン）のプロット。前方左、前方右、後方左、後方右があり、それぞれ線の種類が異なる。四つの温度は、約 291 K から 299 K "
+"の間で、およそ 48 サンプルの周期で一緒に動く。サンプル 50 から 60 の付近では、前方の二つの温度が後方の二つの温度より低くなる。後方左の温度には、サンプル 130 "
+"の付近にスパイクがある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sequence plot of the data is good enough, though a time-based plot is better."
+msgstr "データの順序プロットで十分ですが、時間に基づくプロットのほうが適しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Oscillations, with a period of roughly 48 to 50 samples (corresponding to 24 hours), show a daily "
+"cycle in the temperature."
+msgstr "およそ 48 から 50 サンプル（24 時間に相当）の周期の振動は、温度に一日の周期があることを示しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All 4 temperatures are correlated (move together)."
+msgstr "4 つの温度には、すべて相関があります（一緒に動きます）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a break in the correlation around samples 50 to 60 on the front temperatures (maybe a "
+"door or window was left open?). Notice that the oscillatory trend still continues within the "
+"offset region - just shifted lower."
+msgstr ""
+"サンプル 50 から 60 "
+"の付近で、前方の温度の相関が崩れています（ドアか窓が開いたままだったのかもしれません）。このずれた区間でも、振動する傾向は続いていて、低いほうへ移っているだけであることに注目してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A spike up in the room's back left temperature, around sample 130."
+msgstr "後方左の室温に、サンプル 130 の付近で上向きのスパイクがあります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The above plot was requested to be on one axis, which leads to some clutter in the presentation. "
+"Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features "
+"would still be observed when the 4 tiny plots are stacked one on top of each other."
+msgstr ""
+"上のプロットは、一つの軸に描くよう求められたものなので、少し込み入った図になっています。スパークラインでは、それぞれの軌跡を専用の軸に示すので、それほど込み入りません。それでも、4 "
+"つの小さなプロットを上下に並べれば、同じ特徴を見ることができます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Four sparklines stacked one above the other, one for each room temperature: front left, front "
+"right, back left and back right. Every strip covers the same range, 290 to 300 K, and has no axes."
+" The four lines rise and fall together, the two front lines dip a little more than a third of the "
+"way along, and the back left line has a spike near its end."
+msgstr ""
+"上下に並べた四つのスパークライン。前方左、前方右、後方左、後方右の室温を、一つずつ示す。どの帯も範囲は同じ 290 から 300 K "
+"で、軸はない。四本の線は一緒に上下する。前方の二本の線は、全体の三分の一を少し過ぎたところで下がり、後方左の線には、終わりの近くにスパイクがある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This code draws the sparklines: one small line plot for each trajectory, with the axes hidden and "
+"the same range, 290 to 300 K, on every strip."
+msgstr "このコードはスパークラインを描きます。軌跡ごとに一つの小さな折れ線グラフで、軸を隠し、どの帯も同じ範囲（290 から 300 K）にします。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Both panels of this figure show the same line on the same axes: the ``FrontLeft`` temperature of "
+"the `room temperature <https://openmv.net/info/room-temperature>`_ dataset. Only the title "
+"differs."
+msgstr ""
+"この図の二つのパネルは、同じ軸の上に同じ線を示しています。\\ `室温 <https://openmv.net/info/room-temperature>`__\\ のデータセットの "
+"``FrontLeft`` の温度です。異なるのは表題だけです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels with the same line: the temperature at the front left of a room, in kelvin, from 11 to "
+"14 April 2010, which rises and falls between about 290 K and 298 K. The title of the left panel is"
+" The temperature of the room varied by almost 8 K in three days. The title of the right panel is "
+"The temperature of the room stayed within 2% of 295 K."
+msgstr ""
+"同じ線を示す二つのパネル。2010 年 4 月 11 日から 14 日までの部屋の前方左の温度（ケルビン）で、約 290 K から 298 K の間で上下する。左のパネルの表題は The "
+"temperature of the room varied by almost 8 K in three days（部屋の温度は三日間で八ケルビン近く変動した）。右のパネルの表題は The "
+"temperature of the room stayed within 2% of 295 K（部屋の温度は、この値からのずれが二パーセント以内に保たれた）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read only the title of the left panel. Is the temperature of this room well controlled? Answer "
+"again after you read only the title of the right panel."
+msgstr "左のパネルの表題だけを読んでください。この部屋の温度は、よく制御されていますか。右のパネルの表題だけを読んだ後で、もう一度答えてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Check each title against the plot. Is either title false?"
+msgstr "それぞれの表題を、プロットと照らし合わせてください。どちらかの表題は誤りですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Name a purpose for which each title suits the reader. Then write one title that the reader can "
+"check against the plot."
+msgstr "それぞれの表題について、読み手に適している目的を挙げてください。次に、読み手がプロットと照らし合わせて確認できる表題を一つ書いてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The left title leads to the answer \"no\" and the right title to the answer \"yes\". The line is "
+"the same in both panels."
+msgstr "左の表題からは「いいえ」という答えが、右の表題からは「はい」という答えが導かれます。線は、どちらのパネルでも同じです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Both titles are true. The code prints the numbers behind them, then draws the plot twice."
+msgstr "どちらの表題も正しいものです。コードは、表題の根拠となる数値を出力し、それからプロットを二回描きます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For the comfort of the people in the room, a change of 8 K is large, and the left title suits. In "
+"a calculation that uses the absolute temperature, such as the volume of a gas at constant "
+"pressure, a change of 2% is small, and the right title suits. A title that gives the numbers "
+"leaves that judgement to the reader: \"The temperature at the front left of the room ranged from "
+"290 K to 298 K over three days\"."
+msgstr ""
+"部屋にいる人の快適さにとっては、8 K の変化は大きく、左の表題が適しています。一定の圧力での気体の体積のように、絶対温度を使う計算では、2% "
+"の変化は小さく、右の表題が適しています。数値を示す表題は、その判断を読み手に任せます。たとえば、「部屋の前方左の温度は、三日間に 290 K から 298 K の範囲にあった」という表題です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset."
+msgstr "`六か所の板の厚さ <https://openmv.net/info/six-point-board-thickness>`__\\ のデータセットを読み込んでください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot a boxplot of the first 100 rows of data to match the figure :ref:`in the box plots section "
+"<visualization_boxplot_example>`"
+msgstr "データの最初の 100 行の箱ひげ図を、\\ :ref:`箱ひげ図の節 <visualization_boxplot_example>`\\ の図と同じになるように描いてください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Explain why the thick center line in the box plot is not symmetrical with the outer edges of the "
+"box."
+msgstr "箱ひげ図の中央の太い線が、箱の両端に対して対称になっていない理由を説明してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The following code will load the data, and plot a boxplot for the first 100 rows:"
+msgstr "次のコードは、データを読み込み、最初の 100 行の箱ひげ図を描きます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"最初の 100 枚の板の厚さ（単位はミル、mil）を示す六つの箱ひげ図を、横に並べたもの。板の六つの位置のそれぞれに、一つの箱ひげ図がある。六つの中央値はどれも 1675 "
+"ミルの近くにあり、箱の高さはそれぞれ約 30 から 40 ミル。どの位置にも外れ値があり、最も低いものは位置 4 の 1450 ミル付近にある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The thick center line on each boxplot is the median (50th percentile) of that variable. The bottom"
+" and top edges of the box are at the 25th and 75th percentiles, respectively. If the data are from"
+" a symmetric distribution, such as the :math:`t` or normal distribution, then the median should be"
+" approximately centered between those 2 percentiles. The fact that it is not, especially for "
+"position 1, indicates the data are *skewed*: either to the left (median closer to the upper edge) "
+"or to the right (median closer to the lower edge)."
+msgstr ""
+"それぞれの箱ひげ図の中央の太い線は、その変数の中央値（第 50 パーセンタイル）です。箱の下端と上端は、それぞれ第 25 パーセンタイルと第 75 パーセンタイルです。データが :math:`t`"
+" 分布や正規分布のような対称な分布から得られたものであれば、中央値はこの 2 つのパーセンタイルのほぼ中央にあるはずです。特に位置 1 では、そうなっていません。これは、データが\\ "
+"**歪んでいる**\\ ことを示しています。左に歪んでいる（中央値が上端に近い）か、右に歪んでいる（中央値が下端に近い）かのどちらかです。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Consider this plot from the Economist article regarding `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`_"
+msgstr ""
+"Economist の `\"Working hours\" <https://www.economist.com/blogs/freeexchange/2013/09/working-"
+"hours>`__\\ （労働時間）についての記事にある、次のプロットを見てください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot titled \"Relationship between hours worked and productivity\", for OECD countries "
+"from 1990 to 2012: the GDP per hour worked, in US dollars at 2005 purchasing power parity, on an "
+"axis from 0 to 80, against the hours worked per person engaged, on an axis from 1200 to 2800. "
+"Several hundred diamond markers form a band that falls from between 35 and 65 dollars near 1400 "
+"hours to about 10 dollars near 2650 hours, and a thin curved line through the band falls in the "
+"same way. Most of the markers lie between 1400 and 2100 hours."
+msgstr ""
+"\"Relationship between hours worked and productivity\"（労働時間と生産性の関係）という表題の散布図。1990 年から 2012 年までの "
+"OECD 諸国について、労働時間一時間当たりの GDP（2005 年の購買力平価による米ドル、軸は 0 から 80 まで）を、就業者一人当たりの労働時間（軸は 1200 から 2800 "
+"まで）に対して示す。数百個のひし形の印が帯を作り、1400 時間付近での 35 から 65 ドルから、2650 時間付近での約 10 "
+"ドルまで下がる。帯の中を通る細い曲線も、同じように下がる。ほとんどの印は 1400 時間から 2100 時間の間にある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What is the plot's author trying to convey with this scatter plot?"
+msgstr "このプロットの作成者は、この散布図で何を伝えようとしていますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Do you believe this is an effective and complete message (i.e. could you improve it somehow?)"
+msgstr "これは効果的で、完全なメッセージだと思いますか（つまり、何らかの方法で改善できるでしょうか）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Is there a causal mechanism at play between the two variables?"
+msgstr "二つの変数の間に、因果的な仕組みが働いているでしょうか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "How would you confirm or disprove the message the plot's author is making?"
+msgstr "プロットの作成者が伝えているメッセージを確認する、または反証するには、どうすればよいでしょうか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The message is that longer working hours go with lower productivity: the output per hour worked "
+"(the GDP per hour, on the y-axis) is *lower* where the annual hours worked are higher (we say: "
+"\"there's a negative correlation between working hours and productivity\"). The y-axis has been "
+"scaled to account for purchasing power."
+msgstr ""
+"メッセージは、労働時間が長いほど生産性が低い、というものです。年間の労働時間が長いところでは、労働時間一時間当たりの産出（y 軸の、一時間当たりの GDP）が\\ **低く**\\ "
+"なっています（これを「労働時間と生産性の間には負の相関がある」と言います）。y 軸は、購買力を考慮して調整されています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As the original article alludes, there are differences between countries; and given the large "
+"number of points on the plot (well over 200) it is safe to assume that there are several points "
+"per country, showing the shifts over time. As a result, colour coding, or using different markers "
+"to show each country's shift and change over time will provide some additional insight. For "
+"example, the line of points stretching from 2200 to 2600 on the x-axis: is that due to one country"
+" and in which direction is it moving over time (left or right)?"
+msgstr ""
+"元の記事が触れているように、国の間には違いがあります。また、プロット上の点の数が多い（200 "
+"を大きく超える）ので、一つの国につき複数の点があり、時間的な変化を示していると考えてよいでしょう。したがって、色分けをするか、異なる印を使って、それぞれの国の時間的な移動と変化を示せば、さらに知見が得られます。たとえば、x"
+" 軸の 2200 から 2600 まで伸びる点の並びは、一つの国によるものでしょうか。そして、時間とともにどちらの方向（左か右か）に動いているのでしょうか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Policy shifts occurred during this period; some countries joined the EU, and that may have led to "
+"a change in the plots. So the picture is by no means complete. However, the picture is almost "
+"never complete for any data set."
+msgstr ""
+"この期間には、政策の変化がありました。EU "
+"に加盟した国もあり、それがプロットの変化につながった可能性があります。したがって、このプロットが示す状況は、決して完全なものではありません。しかし、どのようなデータセットでも、示される状況が完全であることは、ほとんどありません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This is a tough one to answer. A tight relationship is not evidence of causality: recall the "
+":ref:`white hairs example <visualization_scatter_plots>`. Note also that hours appear on both axes"
+" (GDP per hour is GDP per worker divided by hours), so the plot would slope downward even if the "
+"output per worker did not depend on the hours worked. As before, colour or shape codes for each "
+"country will give a better idea of cause and effect. I suspect this plot shows a strong "
+"correlation simply because there are small clusters for each country that are close together, but "
+"the negative trend simply comes from a country-to-country difference."
+msgstr ""
+"これは答えるのが難しい問題です。関係が密接であっても、因果関係の証拠にはなりません。\\ :ref:`白髪の例 <visualization_scatter_plots>`\\ "
+"を思い出してください。また、時間が両方の軸に現れることにも注意してください（一時間当たりの GDP は、労働者一人当たりの GDP "
+"を労働時間で割ったものです）。したがって、労働者一人当たりの産出が労働時間に左右されない場合でも、このプロットは右下がりになります。前と同じように、国ごとに色や形で区別すれば、原因と結果についてよりよく分かります。このプロットが強い相関を示すのは、国ごとに互いに近い点の小さなクラスターがあるからにすぎず、負の傾向は国の間の違いから生じているだけではないか、と私は考えています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As emphasized before in this book, the most reliable way to tell causality is by doing an "
+"experiment. Here there are no major ethical objections, however it is unlikely that you would be "
+"able to convince companies to enforce short vs long working hours so you can observe productivity."
+" The time before the change takes effect is also likely to be very long."
+msgstr ""
+"本書で前に強調したように、因果関係を見分ける最も信頼できる方法は、実験を行うことです。この場合、倫理的に大きな問題はありません。しかし、生産性を観察するために、短い労働時間や長い労働時間を強制するよう、企業を説得できる見込みはあまりありません。また、変化の効果が現れるまでの時間も、おそらく非常に長くなります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard "
+"that people whose work-life balance is better are more productive), but we cannot test it "
+"explicitly."
+msgstr ""
+"したがって、答えは「はい」です。ここには、もっともらしい因果的な仕組みがあるのかもしれません（仕事と生活のバランスがよい人のほうが生産性が高い、とよく言われます）。しかし、それを明確に検証することはできません。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Also see the prior answer: it would require experiments over a broad range of employment types and"
+" regions, using shorter and longer working hours, and measuring the corresponding output per hour."
+msgstr "前の答えも参照してください。幅広い種類の雇用と地域について、短い労働時間と長い労働時間で実験を行い、それぞれの一時間当たりの産出を測定する必要があります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the short, clearly written article by Stephen Few on the pitfalls of :index:`pie charts "
+"<pair: pie chart; visualization>`: `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The article presents an easy-to-read "
+"argument against pie charts that will hopefully convince you."
+msgstr ""
+"\\ :index:`円グラフ <pair: pie chart; visualization>`\\ の問題点について Stephen Few "
+"が書いた、短く分かりやすい記事を読んでください。\\ `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__\\ "
+"。この記事は、円グラフを使うべきでない理由を読みやすく述べています。読めば納得してもらえるでしょう。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Here's a `great example that proves his point <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`_ "
+"from the Canada Revenue Agency."
+msgstr ""
+"カナダ歳入庁（Canada Revenue Agency）が公表している、\\ `彼の主張を裏づける良い例 <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-"
+"statistics.html>`__\\ を挙げます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and "
+"McGill (1984), listed in the :ref:`references <visualization_references>`, tested the first three "
+"on groups of readers. This question tests all four on you."
+msgstr ""
+"棒、積み上げた棒の部分、扇形、円から、値をどれほど正確に読み取れるでしょうか。\\ :ref:`参考文献 <visualization_references>`\\ に挙げた Cleveland "
+"と McGill（1984）は、最初の三つについて、読み手のグループで試験を行いました。この問題では、四つすべてを自分で試します。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Each of the twelve charts below shows five values, and two of them are lettered A and B. For each "
+"chart, write down which of A and B is the smaller, and what percentage you judge it to be of the "
+"larger. Judge by eye, without measuring."
+msgstr ""
+"下の十二個の図は、それぞれ五つの値を示し、そのうち二つに A と B の文字が付いています。それぞれの図について、A と B "
+"のどちらが小さいか、そして小さいほうが大きいほうの何パーセントだと判断するかを書いてください。測定はせずに、目で見て判断してください。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble "
+"plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A "
+"and B. No axis carries a number."
+msgstr ""
+"三つずつ四段に並べた十二個の小さな図。棒グラフ、積み上げ棒グラフ、円グラフ、バブルチャートがある。それぞれの図は、五つの値を灰色と青で示し、青の二つの値に A と B "
+"の文字が付いている。どの軸にも数値はない。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Each row asks for a different visual judgement, which is named under the chart type."
+msgstr "段ごとに、求められる視覚的な判断が異なります。その判断の名前は、図の種類の下に書いてあります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The values come from a seeded random number generator, so the code can print the answers. The rows"
+" and columns below are those of the figure."
+msgstr "値は、シードを固定した乱数生成器で作ったものなので、コードで答えを出力できます。下の行と列は、図の行と列に対応しています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For each chart, take the difference between your percentage and the true one, and ignore its sign."
+" Then average the three differences in each row. Cleveland and McGill :ref:`ordered these "
+"judgements <visualization_ranking_of_judgements>` from most to least accurate: position on a "
+"common scale, then length and angle, then area. Compare the order of your four averages with "
+"theirs. With only three charts in a row, your order can differ from theirs."
+msgstr ""
+"それぞれの図について、自分が答えたパーセントと真のパーセントの差をとり、符号は無視します。次に、段ごとに三つの差を平均します。Cleveland と McGill は、\\ "
+":ref:`これらの判断 <visualization_ranking_of_judgements>`\\ "
+"を、最も正確なものから最も不正確なものへと順に並べました。共通の目盛りの上の位置、次に長さと角度、その次に面積です。自分の四つの平均の順序を、彼らの順序と比べてください。一段に三つの図しかないので、自分の順序が彼らの順序と異なることもあります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a "
+"bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the "
+"impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch."
+msgstr ""
+"`バイオリアクターの収率 <https://openmv.net/info/bioreactor-yields>`__\\ のデータセットには、あるバイオリアクターで行った 14 "
+"回の実験があります。それぞれの実験について、温度 [°C]、時間 [分]、撹拌翼の回転速度 [RPM]、反応器に邪魔板があったかどうか、そしてバッチの終わりでの収率 [%] が記録されています。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Draw the yield against the temperature. What does the plot say about the temperature?"
+msgstr "温度に対する収率をプロットしてください。このプロットから、温度について何が言えますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Show the baffles in the same plot, by the colour and the shape of the marker. What changes in your"
+" answer?"
+msgstr "同じプロットで、邪魔板の有無を印の色と形で示してください。答えはどのように変わりますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees "
+"Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls"
+" from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right "
+"plot the runs without baffles are blue circles and the runs with baffles are orange squares: the "
+"squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the "
+"circles in that range."
+msgstr ""
+"同じ 14 回の実験について、温度（摂氏 60 度から 101 度まで）に対する収率（パーセント）を示す二つの散布図。左のプロットでは、すべての実験が同じ印で、収率は、60 度での約 60% "
+"から、90 度付近での 28% から 40% の間まで下がる。右のプロットでは、邪魔板のない実験は青い丸、邪魔板のある実験はオレンジの四角である。四角は 78 度から 92 "
+"度の間にあり、この範囲には色が付けてある。四角のほとんどは、この範囲の丸より下にある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The same 14 runs with one marker (left), and with the marker showing the baffles (right). The runs"
+" with baffles were made at the higher temperatures and have the lower yields."
+msgstr "同じ 14 回の実験を、一種類の印で示したもの（左）と、邪魔板の有無を印で示したもの（右）。邪魔板のある実験は、高いほうの温度で行われ、収率が低い。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The yield falls as the temperature rises, so the plot suggests running at a lower temperature."
+msgstr "温度が上がると収率が下がるので、このプロットからは、低い温度で運転するのがよいと考えられます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is 38.2%,"
+" against 53.0% for the runs without baffles. The fall in the first plot therefore comes from two "
+"things that changed together, the temperature and the baffles, and a scatter plot cannot separate "
+"them: the baffles act here as the :ref:`lurking variable <visualization_scatter_plots>` of the "
+"first plot. The speed of the impeller also changes from run to run and is on neither plot. A "
+":ref:`model with an indicator variable <LS-dummy-variables>` estimates the two effects from these "
+"runs."
+msgstr ""
+"邪魔板のある実験は、すべて 78 °C から 92 °C の間で行われました。この範囲での平均の収率は、邪魔板のある実験では 38.2%、邪魔板のない実験では 53.0% "
+"です。したがって、最初のプロットでの収率の低下は、一緒に変化した二つのもの、すなわち温度と邪魔板から生じていて、散布図では両者を区別できません。ここでは、邪魔板が最初のプロットの\\ "
+":ref:`潜伏変数 <visualization_scatter_plots>`\\ になっています。撹拌翼の回転速度も実験ごとに異なりますが、どちらのプロットにも示されていません。\\ "
+":ref:`指示変数を含むモデル <LS-dummy-variables>`\\ を使えば、これらの実験から二つの効果を推定できます。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `tablet spectra <https://openmv.net/info/tablet-spectra>`_ data set holds the spectra of 460 "
+"pharmaceutical tablets. Each spectrum is the absorbance at 650 wavelengths, from 600 to 1898 nm."
+msgstr ""
+"`錠剤のスペクトル <https://openmv.net/info/tablet-spectra>`__\\ のデータセットには、460 "
+"個の医薬品の錠剤のスペクトルがあります。それぞれのスペクトルは、600 から 1898 nm までの 650 の波長での吸光度です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Show all :math:`460 \\times 650` values in one display. What does the display show?"
+msgstr ":math:`460 \\times 650` 個の値すべてを、一つの図に示してください。その図から何が分かりますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The differences between the tablets use a small part of that display. Change the display so that "
+"they fill the vertical axis. What does it show that the first display does not?"
+msgstr "錠剤の間の違いは、その図のごく一部しか占めていません。違いが縦軸いっぱいに広がるように、図を変えてください。最初の図では分からなかった、どのようなことが分かりますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels on one wavelength axis, from 600 to 1900 nanometres, each with one thin line for each "
+"of the 460 tablets. Top panel: the absorbance, between about 2.4 and 6.6. All the lines follow one"
+" shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they turn jagged above 1800 "
+"nanometres. Bottom panel: the same spectra minus the mean spectrum. Most lines lie within 0.5 of "
+"zero. A group of lines lies between about 0.3 and 1.0 above zero from 1100 to 1700 nanometres, and"
+" a label reads 46 tablets lie above the others. The wavelengths from 1450 to 1650 nanometres are "
+"shaded."
+msgstr ""
+"共通の波長の軸（600 から 1900 ナノメートル）をもつ二つのパネル。どちらにも、460 個の錠剤のそれぞれに一本の細い線がある。上のパネル：吸光度で、約 2.4 から 6.6 "
+"の間にある。すべての線が同じ形をしていて、1200、1400、1580、1680 ナノメートルの付近に山があり、1800 "
+"ナノメートルより上ではぎざぎざになる。下のパネル：同じスペクトルから平均スペクトルを引いたもの。ほとんどの線はゼロから 0.5 以内にある。一群の線が、1100 から 1700 "
+"ナノメートルの範囲で、ゼロより約 0.3 から 1.0 上にあり、46 tablets lie above the "
+"others（これらの錠剤はほかの錠剤より上にある）というラベルが付いている。1450 から 1650 ナノメートルの波長には色が付けてある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Every spectrum as a line (top), and the same spectra minus the mean spectrum (bottom). The top "
+"panel shows the shape that the tablets share. The bottom panel shows how the tablets differ, and a"
+" second group of tablets stands apart from the others."
+msgstr ""
+"すべてのスペクトルを線で示したもの（上）と、同じスペクトルから平均スペクトルを引いたもの（下）。上のパネルは、錠剤に共通する形を示す。下のパネルは、錠剤の違いを示し、二つ目のグループの錠剤が、ほかの錠剤から離れている。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"One line for each tablet, drawn against the wavelength, shows every value. The lines are "
+"transparent, so the display is darker where many spectra lie. It shows what the tablets share: the"
+" same peaks at the same wavelengths, and noise above about 1800 nm, where the lines are jagged. "
+"That shared shape uses most of the vertical axis: at a typical wavelength the middle 90% of the "
+"tablets span 0.20 of the range of the mean spectrum."
+msgstr ""
+"波長に対して錠剤ごとに一本の線を描くと、すべての値が示されます。線は透明なので、多くのスペクトルが重なるところでは濃くなります。この図から、錠剤に共通する点が分かります。同じ波長に同じ山があり、約"
+" 1800 nm より上にはノイズがあって、線がぎざぎざになっています。この共通の形が、縦軸の大部分を占めています。典型的な波長では、中央の 90% の錠剤が占める幅は、平均スペクトルの範囲の "
+"0.20 です。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Subtract the mean spectrum from every spectrum, so that the vertical axis shows only how each "
+"tablet differs from the mean. A second group then stands apart: 46 tablets lie above the others "
+"from about 1100 to 1700 nm. The first display draws them as a faint band above the main one. A "
+"group like this is worth explaining before a model is fitted to the spectra. The :ref:`PCA example"
+" on these spectra <lvm_spectral_data_example>` starts with the same subtraction, when it centres "
+"the data."
+msgstr ""
+"すべてのスペクトルから平均スペクトルを引くと、縦軸は、それぞれの錠剤が平均とどう違うかだけを示します。すると、二つ目のグループが離れて見えます。約 1100 から 1700 nm の範囲で、46 "
+"個の錠剤がほかの錠剤より上にあります。最初の図では、これらは主な帯の上の薄い帯として描かれています。このようなグループについては、スペクトルにモデルを当てはめる前に、その理由を調べる価値があります。\\"
+" :ref:`これらのスペクトルの PCA の例 <lvm_spectral_data_example>`\\ も、データを中心化するときに、同じ引き算から始まります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the "
+"polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other "
+"batches did, except for about ten samples."
+msgstr ""
+":ref:`バッチの例 <visualization-batch-panels-in-context>`\\ では、重合のデータのバッチ 54 を、ほかの 54 "
+"個のバッチの手前に描きました。同じデータのバッチ 49 は、約十個のサンプルを除いて、ほかのバッチと同じように運転されました。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use the ``panels`` function of that example to draw batch 49 in front of the other batches. At "
+"which samples does batch 49 leave the other batches, and in which tags?"
+msgstr ""
+"その例の ``panels`` 関数を使って、バッチ 49 をほかのバッチの手前に描いてください。バッチ 49 は、どのサンプルで、どの変数（\\ *tag*\\ "
+"）において、ほかのバッチから離れますか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which parts of your answer could you not give from a plot of batch 49 on its own?"
+msgstr "答えのうち、バッチ 49 だけのプロットからは分からないのは、どの部分ですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in "
+"grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to "
+"fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside "
+"the shaded samples it runs inside the grey lines."
+msgstr ""
+"変数ごとに一つ、合わせて十個のパネル。バッチ 49 を太いオレンジの線で、灰色で示したほかの 54 個のバッチの手前に描き、どのパネルでもサンプル 57 から 66 "
+"に色を付けてある。色を付けたサンプルでは、TempH-1、TempC-1、Press-2、Press-3、Flow-2 "
+"のパネルで、オレンジの線が灰色の線より先に下がり始める。それ以外のサンプルでは、オレンジの線は灰色の線の範囲の中にある。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples batch 49"
+" starts to fall before the other batches in five of the tags."
+msgstr ""
+"ほかの 54 個のバッチの手前に描いたバッチ 49。サンプル 57 から 66 に色を付けてある。これらのサンプルでは、五つの変数で、バッチ 49 がほかのバッチより先に下がり始める。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time: "
+"``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts to "
+"fall at sample 57, about five samples before the other batches, and falls more slowly."
+msgstr ""
+"バッチ 49 は、サンプル 57 から 66 の間で、同時に五つの変数でほかのバッチから離れます。\\ ``TempH-1``\\ 、\\ ``TempC-1``\\ 、\\ "
+"``Press-2``\\ 、\\ ``Press-3``\\ 、\\ ``Flow-2`` です。どの変数でも、サンプル 57 "
+"で、ほかのバッチより約五サンプル早く下がり始め、よりゆっくりと下がります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall came "
+"early needs the other batches behind it, and that five tags moved at the same samples needs the "
+"panels on one time axis. The :ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to "
+"this batch. It numbers the samples from 0, so samples 57 to 66 here are samples 56 to 65 there."
+msgstr ""
+"バッチ 49 "
+"だけのプロットから分かるのは、これらの変数がどれも下がることだけです。早く下がったことを知るには、その後ろにほかのバッチが必要です。また、五つの変数が同じサンプルで動いたことを知るには、共通の時間軸をもつパネルが必要です。このバッチは、\\"
+" :ref:`バッチの事例研究 <APPS_batch_case_dupont_overlay>`\\ で再び取り上げます。そこではサンプルの番号を 0 から付けているので、ここでのサンプル 57"
+" から 66 は、そこでのサンプル 56 から 65 にあたります。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Enrichment*:"
+msgstr "**発展**\\ ："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Watch `this 20 minute video "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`_ that shows how a "
+"2-dimensional plot comes alive to show 5 dimensions of data. What are the 5 dimensions?"
+msgstr ""
+"2 次元のプロットを動かして、データの 5 つの次元を示す様子を紹介する、\\ `この 20 分間の動画 "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`__\\ を見てください。5 "
+"つの次元とは何ですか。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A condensed version from this, `4 minute YouTube video "
+"<https://www.youtube.com/watch?v=jbkSRLYSojo>`_ shows Hans Rosling giving a new perspective on the"
+" same data. This `Economist article <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`_ has some interesting background on Dr. Rosling, as does "
+"this page, `giving a selection of his work <https://www.economist.com/babbage/2010/12/09/hans-"
+"roslings-greatest-hits>`_."
+msgstr ""
+"これを短くした `4 分間の YouTube の動画 <https://www.youtube.com/watch?v=jbkSRLYSojo>`__\\ では、Hans Rosling "
+"が同じデータについて新しい見方を示しています。この `Economist の記事 <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`__\\ には、Rosling 博士についての興味深い背景が書かれています。\\ `彼の仕事をいくつか紹介する "
+"<https://www.economist.com/babbage/2010/12/09/hans-roslings-greatest-hits>`__\\ このページも同様です。"

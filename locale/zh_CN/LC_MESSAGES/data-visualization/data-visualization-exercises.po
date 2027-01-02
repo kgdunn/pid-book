@@ -1,0 +1,1240 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Exercises"
+msgstr "习题"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Question"
+msgstr "问题"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data shown here are the number of visits to a university website for a particular statistics "
+"course. There are 90 students in the class."
+msgstr "这里显示的数据是某门统计学课程的大学网站的访问次数。班上有 90 名学生。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two plots of the number of visits to a course website on each day. In the left plot the visits, on"
+" an axis from 0 to 180, are drawn against the date from 4 January to early February, as dots "
+"joined by a line: they vary between about 35 and 150, with peaks near 11, 18 and 25 January and "
+"higher values in February. The right plot is small and has no axes: it is a line that ends in a "
+"marked point labelled 108."
+msgstr ""
+"两幅图，显示一个课程网站每天的访问次数。左图中，访问次数（坐标轴从 0 到 180）对日期（从 1 月 4 日到 2 月初）作图，用线连接各点：访问次数大约在 35 到 150 之间变化，在 1 "
+"月 11 日、18 日和 25 日附近出现峰值，2 月的数值更高。右图很小，没有坐标轴：它是一条线，末端有一个标记点，标注为 108。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names (type) of the 2 plots shown?"
+msgstr "图中所示的 2 幅图叫什么名称（属于什么类型）？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "List any 2 interesting features in these data."
+msgstr "列出这些数据中任意 2 个值得注意的特征。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Solution"
+msgstr "解答"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The plots are a time-series plot and a sparkline. The sparkline shows exactly the same data, just "
+"a more compact form (without the labelling on the axes)."
+msgstr "这两幅图是时间序列图和迷你图（\\ *sparkline*\\ ）。迷你图显示的是完全相同的数据，只是形式更紧凑（坐标轴上没有标注）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Features shown in the data are:"
+msgstr "数据中显示的特征有："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A noticeable weekly cycle; probably assignments are due the next day!"
+msgstr "明显的每周周期；很可能第二天就要交作业！"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sustained, high level of traffic in the first week of February - maybe a midterm test."
+msgstr "2 月第一周的访问量持续处于高水平，也许是因为期中考试。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Some days have more than 90 visits, indicating that students visit the site more than once per "
+"day, or due to external visitors to the site."
+msgstr "有些天的访问次数超过 90 次，说明学生每天访问该网站不止一次，或者有外部访问者访问该网站。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What are the names of the axes on a bar plot?"
+msgstr "条形图的两条坐标轴叫什么名称？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The category axis and value axis."
+msgstr "类别轴和数值轴。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which types of features can the human eye easily pick out of a time-series plot?"
+msgstr "人眼能够很容易地从时间序列图中看出哪些类型的特征？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Features such as sinusoids, spikes, gaps (missing values), upward and downward trends are quickly "
+"picked out by the human eye, even in a poorly drawn plot."
+msgstr "正弦波、尖峰、空缺（缺失值）、上升和下降的趋势等特征，即使图画得不好，人眼也能很快看出来。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Why is the principle of maximizing the data-ink ratio (removing ink that carries no data) so "
+"important in an effective visualization? Give a scientific or engineering example of why this is "
+"important."
+msgstr "为什么使数据墨水比（\\ *data-ink ratio*\\ ）最大化（去掉不承载数据的着墨）这一原则，对有效的可视化如此重要？请给出一个科学或工程方面的例子，说明它为什么重要。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"It reduces the time or work to interpret that plot, by eliminating elements that are non-essential"
+" to the plot's interpretation. Situations which are time or safety critical are examples, for "
+"example in an operator control room, or medical facility (operating room)."
+msgstr "它去掉了对解读图形并非必要的元素，从而减少了解读图形所需的时间或精力。时间紧迫或对安全至关重要的场合就是例子，例如操作人员的控制室，或医疗设施（手术室）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Describe what the main difference(s) between a :index:`bar chart` and a :index:`histogram <pair: "
+"histogram; visualization>` are. The histogram is introduced in the :doc:`next chapter "
+"<../univariate-review/histograms-and-probability-distributions>`."
+msgstr ""
+"说明\\ :index:`条形图 <bar chart>`\\ 与\\ :index:`直方图 <pair: histogram; visualization>`\\ "
+"之间的主要区别是什么。直方图将在\\ :doc:`下一章 <../univariate-review/histograms-and-probability-distributions>`\\ "
+"中介绍。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A histogram shows the distribution of one quantitative variable; a bar chart compares a value "
+"across categories."
+msgstr "直方图显示一个定量变量的分布；条形图则在不同类别之间比较某个数值。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The horizontal axis of a histogram is a numeric scale divided into bins, so the order of its bars "
+"is fixed. The category axis of a bar chart has no numeric scale, and its bars may be reordered."
+msgstr "直方图的横轴是一个划分为若干组的数值标度，因此各条形的顺序是固定的。条形图的类别轴没有数值标度，其条形可以重新排序。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars of a histogram touch, because the bins cover the scale without gaps; an empty bin shows "
+"as a bar of zero height. The bars of a bar chart are separated by spaces."
+msgstr "直方图的条形彼此相接，因为各组没有间隔地覆盖整个标度；空的组显示为高度为零的条形。条形图的条形之间有空隙。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bins of a histogram need not have the same width, in which case the area of a bar, not its "
+"height, represents the count or the percentage. The bars of a bar chart have the same width, and "
+"the length of a bar represents the value."
+msgstr "直方图各组的宽度不必相同；在宽度不同的情况下，表示计数或百分比的是条形的面积，而不是条形的高度。条形图的各条形宽度相同，条形的长度表示数值。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Further reading: Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`_, "
+"*Forbes*, 4 January 2012."
+msgstr ""
+"延伸阅读：Naomi Robbins, `A histogram is not a bar chart "
+"<https://www.forbes.com/sites/naomirobbins/2012/01/04/a-histogram-is-not-a-bar-chart/>`__, "
+"*Forbes*, 2012 年 1 月 4 日。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Write out a list of any features that can turn a plot into a poor visualization. Think carefully "
+"about plots you encountered in textbooks and scientific publications, or the lab reports you might"
+" have recently created for a university or college course."
+msgstr "写出一份清单，列出所有会使一幅图的可视化效果变差的特征。请仔细回想您在教科书和科学出版物中见过的图，或者您最近为大学课程撰写的实验报告中的图。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The following graphics, titled \"The save trade\", were shown in the print issue of *The "
+"Economist* of 28 November 2009, page 85. The article attempts to argue that there are enough "
+"similarities between Japan's stagnant economic experience in the 1990s (known as \"Japan's Lost "
+"Decade\"), and the current experience in the \"rich world\" western countries to give their "
+"policymakers pause for concern. What problems do you notice with the graphics?"
+msgstr ""
+"下面的图形标题为 \"The save trade\"，刊登在 *The Economist* 2009 年 11 月 28 日的印刷版第 85 页。文章试图论证：日本 1990 "
+"年代的经济停滞（称为 \"Japan's Lost "
+"Decade\"，即日本“失去的十年”）与“富裕世界”的西方国家目前的处境有足够多的相似之处，足以引起这些国家政策制定者的警惕。您注意到这些图形有哪些问题？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A graphic from The Economist titled \"The save trade\": financial balances as a percentage of GDP,"
+" in three panels of stacked bars with one bar for each year, on an axis from -15 to 15. Each bar "
+"stacks the general government balance, the net capital inflow and the private financial balance. "
+"The panel for Japan covers 1990 to 2009: from about 1994 the private financial balance is "
+"positive, between 5 and 12, and the general government balance is negative. The panels for Britain"
+" and for the United States cover 2000 to 2009: the bars stay within about 6 of zero until 2008, "
+"and in the forecast for 2009 the private financial balance reaches about 12 above zero and the "
+"general government balance about 12 below. The source named is the IMF."
+msgstr ""
+"The Economist 的一幅图形，标题为 \"The save trade\"：以占 GDP 的百分比表示的金融收支差额，分为三个堆叠条形的子图，每年一个条形，坐标轴从 -15 到 "
+"15。每个条形由广义政府收支差额（General government balance）、资本净流入（Net capital inflow）和私人部门金融收支差额（Private "
+"financial balance）堆叠而成。日本的子图涵盖 1990 年至 2009 年：大约从 1994 年起，私人部门金融收支差额为正，在 5 到 12 "
+"之间，广义政府收支差额为负。英国和美国的子图涵盖 2000 年至 2009 年：在 2008 年之前，各条形与零的距离大约不超过 6；在 2009 年的预测中，私人部门金融收支差额达到零以上约 "
+"12，广义政府收支差额达到零以下约 12。所标明的来源是 IMF（国际货币基金组织）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There are several problems with this graphical comparison, but the main concerns are with showing "
+"time trends as bar plots, and the alignment of the time trends."
+msgstr "这种图形比较存在若干问题，但主要的问题在于用条形图来显示时间趋势，以及各时间趋势的对齐方式。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The purpose of the plot is to show the similarities between Japan in the 1990s to the current "
+"trends (2000s) in Britain and USA. The data from 2000 onwards for Japan is therefore irrelevant in"
+" this case."
+msgstr "这幅图的目的，是显示日本 1990 年代的情况与英国和美国目前（2000 年代）的趋势之间的相似之处。因此，日本 2000 年以后的数据在这里是无关的。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The data are time-based: a bar-plot is a poor choice to show time-based trends."
+msgstr "数据是随时间变化的：用条形图来显示随时间变化的趋势，是不好的选择。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Notice the symmetry above and below the zero line: the three balances add up to zero in every year"
+" (private financial balance + general government balance + net capital inflow = 0). Given this "
+"constraint, only 2 of the 3 variables are required. As I'm not an economics expert, I have no idea"
+" which 2 of the 3 would be most relevant."
+msgstr ""
+"请注意零线上下的对称性：在每一年中，三个差额之和都为零（私人部门金融收支差额 + 广义政府收支差额 + 资本净流入 = 0）。有了这个约束，3 个变量中只需要 2 个。我不是经济学专家，不知道这 "
+"3 个变量中哪 2 个最有意义。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data for Japan from the 1990s should be shown on the same plot for USA and Britain for the "
+"2000s, since that was the purpose - to show a comparison between Japan's experience and the "
+"USA/Britain experience. One way to do this: plot three lines on a time-series chart: one for each "
+"of Japan, Britain and USA for \"General government balance\". Then have a second plot, similar to "
+"the first, showing the \"Private financial balance\"."
+msgstr ""
+"日本 1990 年代的数据应当与美国和英国 2000 年代的数据画在同一幅图中，因为目的正是比较日本的经历与美国和英国的经历。一种做法是：在一幅时间序列图中，针对 \"General "
+"government balance\"（广义政府收支差额）为日本、英国和美国各画一条线，共三条线。然后再画第二幅与之类似的图，显示 \"Private financial "
+"balance\"（私人部门金融收支差额）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Minor problems are:"
+msgstr "次要的问题有："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The colour scheme is poor: four different shades of blue are used (two background shades, and two "
+"of the time-based parameters)"
+msgstr "配色方案不好：使用了四种不同深浅的蓝色（两种用作背景，两种用于随时间变化的参数）"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The bars are stacked: the reader cannot tell whether the bars show cumulative or incremental "
+"amounts, unless they know the subject matter or read the accompanying text, and judges every "
+"segment that does not start at the zero line :ref:`by its length "
+"<visualization_ranking_of_judgements>`."
+msgstr ""
+"条形是堆叠的：读者如果不了解这一主题，也没有阅读所附的文字，就无法判断条形显示的是累积量还是增量；而且，对于每个不从零线开始的分段，读者只能\\ :ref:`根据其长度来判断 "
+"<visualization_ranking_of_judgements>`\\ 。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This figure is a screenshot from a Toronto Star article about mortgage payments as a function of "
+"the interest rate. Redraw the same information in a more suitable form."
+msgstr "这幅图是 Toronto Star 一篇文章的屏幕截图，内容是房屋贷款的还款额随利率的变化。请用更合适的形式重新绘制同样的信息。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A screenshot of part of an article in the Toronto Star, with a graphic titled \"If credit costs "
+"increase\". The graphic combines a photograph of a house, a sign that reads $400,000 home, a "
+"drawing of a bank note marked down payment $20,000, and the mortgage amount of $391,970, which "
+"includes insurance. Beside these, a red arrow lists four mortgage rates, amortized over 35 years, "
+"and a black horizontal bar gives the monthly payment at each rate: $2,027 at 5.25%, $1,786 at "
+"4.25%, $1,559 at 3.25% and $1,347 at 2.25%. The text of the article surrounds the graphic."
+msgstr ""
+"Toronto Star 一篇文章的部分屏幕截图，其中的图形标题为 \"If credit costs increase\"（如果信贷成本上升）。该图形包含一张房屋的照片、一块写着 "
+"$400,000 home 的标牌（房屋价格）、一张标有 down payment $20,000（首付款）的钞票图，以及含保险在内的 391,970 "
+"美元的贷款金额。在这些内容旁边，一个红色箭头列出了四种贷款利率，摊还期为 35 年；一个黑色横条给出了每种利率下的每月还款额：5.25% 时为 2,027 美元，4.25% 时为 1,786 "
+"美元，3.25% 时为 1,559 美元，2.25% 时为 1,347 美元。图形周围是文章的文字。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The data from this article are needlessly embellished with a picture of a house, a $20,000 bill "
+"and a stake in the ground."
+msgstr "这篇文章对数据作了不必要的装饰：一张房屋的图片、一张 20,000 美元的钞票和一块插在地上的标牌。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A simple annotated table will show the data well enough. A bar chart, horizontally or vertically "
+"aligned is not suitable."
+msgstr "一个带注释的简单表格就足以很好地显示这些数据。无论是水平还是竖直排列的条形图，都不合适。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A table with two columns, the interest rate in percent and the monthly payment: $1,347 at 2.25, "
+"$1,559 at 3.25, $1,786 at 4.25 and $2,027 at 5.25. Two assumptions are listed under the table: a "
+"mortgage amount of $391,970 and an amortization of 35 years."
+msgstr ""
+"一个两列的表格，列出以百分比表示的利率和每月还款额：利率为 2.25 时是 1,347 美元，3.25 时是 1,559 美元，4.25 时是 1,786 美元，5.25 时是 2,027 "
+"美元。表格下方列出了两个假设：贷款金额为 391,970 美元，摊还期为 35 年。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of the monthly payment against the interest rate also works. Over this range the "
+"points lie close to a straight line, although the payment formula is curved: each extra percentage"
+" point costs a little more than the one before. The advantage of that plot is that you can "
+"visually *interpolate* the monthly payment for any interest rate between 2.25 and 5.25%."
+msgstr ""
+"用每月还款额对利率作散点图也是可行的。在这个范围内，各点接近一条直线，尽管还款额的公式是弯曲的：利率每增加一个百分点，所增加的费用都比前一个百分点略多。这种图的优点是，您可以用眼睛对 2.25% "
+"到 5.25% 之间任意利率下的每月还款额进行\\ **内插**\\ 。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A key point though: the mortgage amount and the amortization period must be shown with the plot or"
+" table. The cost of the house and the downpayment are actually irrelevant. You are paying interest"
+" on the mortgage amount, where :math:`\\text{mortgage amount} = \\text{cost of the house} + "
+"\\text{mortgage insurance} - \\text{downpayment}`. The table or the plot will change if either of "
+"those two variables change. Your monthly payment is higher for shorter amortization periods, and "
+"for larger mortgage amounts."
+msgstr ""
+"不过，有一点很关键：贷款金额和摊还期必须与图或表格一起显示。房屋的价格和首付款实际上是无关的。您是为贷款金额支付利息，其中 :math:`\\text{mortgage amount} = "
+"\\text{cost of the house} + \\text{mortgage insurance} - \\text{downpayment}`\\ （贷款金额 = 房屋价格 + "
+"贷款保险 - 首付款）。如果这两个变量中的任何一个发生变化，表格或图就会改变。摊还期越短、贷款金额越大，您的每月还款额就越高。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This question is an extension to visualizing more than 3 variables. Investigate on your own the "
+"term \":index:`scatterplot matrix <pair: scatterplot matrix; visualization>`\", and draw one for "
+"the `Food texture data set <https://openmv.net/info/food-texture>`_. In Python, the "
+"``scatter_matrix`` function of ``plotly.express`` draws a scatterplot matrix. List some bullet-"
+"points that interpret the plot."
+msgstr ""
+"这个问题是对 3 个以上变量的可视化的扩展。请自行查找术语“\\ :index:`散点图矩阵 <pair: scatterplot matrix; visualization>`”（\\ "
+"*scatterplot matrix*\\ ）的含义，并为 `食品质地数据集 <https://openmv.net/info/food-texture>`__ 画出散点图矩阵。在 Python"
+" 中，\\ ``plotly.express`` 的 ``scatter_matrix`` 函数可以绘制散点图矩阵。列出几条要点来解读这幅图。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatterplot matrix of the five variables of the food texture data: Oil, Density, Crispy, "
+"Fracture and Hardness. Each panel off the diagonal is a scatter plot of two variables with a "
+"fitted line, and each panel on the diagonal shows the distribution of one variable. Density falls "
+"as Oil rises, Fracture falls as Crispy rises, and Hardness shows little relationship with the "
+"other four variables."
+msgstr ""
+"食品质地数据五个变量的散点图矩阵：Oil、Density、Crispy、Fracture 和 "
+"Hardness（油分、密度、酥脆度、断裂角和硬度）。对角线以外的每个子图是两个变量的散点图，带有一条拟合直线；对角线上的每个子图显示一个变量的分布。密度随油分的增加而下降，断裂角随酥脆度的增加而下降，硬度与其他四个变量几乎没有关系。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plotly plots each variable against itself on the diagonal, giving a straight line. The figure "
+"above instead puts the distribution of each variable there, and adds a regression line to each "
+"scatter plot."
+msgstr "Plotly 在对角线上把每个变量对其自身作图，得到一条直线。上图则在对角线上显示每个变量的分布，并在每个散点图中加上了回归直线。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"From this plot we see the 5 univariate distributions on the diagonal, each drawn as a smooth "
+"density curve over a rug: a short vertical tick for every value recorded. Each off-diagonal plot "
+"is a bivariate scatter plot for one combination of two variables. The trend line (solid orange) "
+"shows the linear regression between the two variables. Each panel below the diagonal shows the "
+"same pair of variables as its partner above the diagonal, with the two axes swapped (a mirror "
+"image about the diagonal). Some software packages will just draw either the upper or lower part."
+msgstr ""
+"在这幅图的对角线上，可以看到 5 个单变量分布，每个分布都画成一条平滑的密度曲线，下面是轴须图（\\ *rug*\\ "
+"）：每个记录值对应一条短竖线。对角线以外的每个图都是两个变量的一种组合的双变量散点图。趋势线（橙色实线）表示两个变量之间的线性回归。对角线下方的每个子图与对角线上方相应的子图显示的是同一对变量，只是两条坐标轴互换了（关于对角线的镜像）。有些软件包只画出上半部分或下半部分。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "From these plots we quickly gain an insight into the data:"
+msgstr "从这些图中，我们很快就能对数据有所认识："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Most of the 5 variables have a normal-like distribution, except for ``Crispy``, but notice the "
+"ticks in the rug below the middle curve: they are equally spaced, indicating the variable is not "
+"continuous; it is `quantized <https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`_. "
+"The ``Fracture`` variable also displays this quantization. The density curve on its own would "
+"smooth this over, which is why the rug is drawn as well."
+msgstr ""
+"5 个变量中，除 ``Crispy`` 外，大多数都具有类似正态的分布。但请注意中间那条曲线下方轴须图中的短线：它们的间隔相等，说明该变量不是连续的，而是\\ `量化的 "
+"<https://en.wikipedia.org/wiki/Quantization_(signal_processing)>`__\\ 。变量 ``Fracture`` "
+"也表现出这种量化。单独的密度曲线会把这一点平滑掉，这就是同时画出轴须图的原因。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a strong negative correlation with oiliness and density: oilier pastries are less dense "
+"(to be expected)."
+msgstr "油分与密度之间有很强的负相关：油分越多的糕点，密度越小（符合预期）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation with oiliness and crispiness: oilier pastries are more crisp (to "
+"be expected)."
+msgstr "油分与酥脆度之间有正相关：油分越多的糕点越酥脆（符合预期）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "There is no relationship between the oiliness and hardness of the pastry."
+msgstr "糕点的油分与硬度之间没有关系。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a negative correlation between density and crispiness (consistent with the prior "
+"relationships with ``Oil``): less dense pastries (e.g. more air in them) are crispier."
+msgstr "密度与酥脆度之间有负相关（与前面涉及 ``Oil`` 的关系一致）：密度较小的糕点（例如其中含有较多空气）更酥脆。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a positive correlation between ``Density`` and ``Fracture``. As described in the dataset "
+"file, ``Fracture`` is the angle by which the pastry can be bent, before it breaks; more dense "
+"pastries have a higher fracture angle."
+msgstr "``Density`` 与 ``Fracture`` 之间有正相关。正如数据集文件中所说明的，\\ ``Fracture`` 是糕点在断裂之前可以弯曲的角度；密度较大的糕点，断裂角较大。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Similarly, a very strong negative correlation between ``Crispy`` and ``Fracture``, indicating the "
+"expected effect that very crispy pastries have a low fracture angle."
+msgstr "同样，\\ ``Crispy`` 与 ``Fracture`` 之间有非常强的负相关，这表明了预期中的效果：非常酥脆的糕点，断裂角较小。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The pastry's hardness is uncorrelated with ``Oil`` and ``Density``. Harder pastries tend to be "
+"crispier (:math:`r = 0.41`) and to have a lower fracture angle (:math:`r = -0.37`); these two "
+"relationships are weaker than those among the other 4 variables, as the correlations printed by "
+"the code show."
+msgstr ""
+"糕点的硬度与 ``Oil`` 和 ``Density`` 不相关。较硬的糕点往往更酥脆（\\ :math:`r = 0.41`\\ ），断裂角较小（\\ :math:`r = -0.37`\\ "
+"）；正如代码输出的相关系数所示，这两种关系弱于其他 4 个变量之间的关系。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Using the `Website traffic data set <https://openmv.net/info/website-traffic>`_"
+msgstr "使用\\ `网站流量数据集 <https://openmv.net/info/website-traffic>`__"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Create a chart that shows the *variability* in website traffic for each day of the week."
+msgstr "绘制一幅图，显示一周中每一天的网站流量的\\ **变异性**\\ 。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Use the same data set to describe any time-based trends that are apparent."
+msgstr "使用同一数据集，描述其中明显的随时间变化的趋势。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A suitable chart for displaying variability on a per-day basis is the boxplot, one box for each "
+"day of the week. This allows you to see *between-day* variation when comparing the boxes side by "
+"side, and to get an impression of the variability *within* each day, by examining how each box's "
+"horizontal lines are spread out (the 25th, 50th and 75th percentiles)."
+msgstr ""
+"要按天显示变异性，合适的图是箱线图，一周中的每一天对应一个箱体。这样，在并排比较各箱体时，您可以看到\\ **各天之间**\\ 的变异；通过查看每个箱体的水平线（第 25、第 50 和第 75 "
+"百分位数）的分散程度，又可以对\\ **每一天之内**\\ 的变异性有所了解。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Seven box plots of the number of visits to the website in a day, one for each day of the week from"
+" Saturday to Friday. The median is about 15 visits on Saturday and on Sunday, rises to about 27 on"
+" Wednesday and falls to 20 on Friday. Saturday and Sunday have the lowest boxes."
+msgstr ""
+"七个箱线图，显示网站每天的访问次数，从星期六到星期五，一周中的每一天一个。星期六和星期日的中位数约为 15 次，到星期三上升到约 27 次，到星期五降到 20 次。星期六和星期日的箱体位置最低。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The box plot shows:"
+msgstr "箱线图显示："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Much less website traffic on Saturdays and Sundays, especially Sunday which has less spread than "
+"Saturday."
+msgstr "星期六和星期日的网站流量少得多，尤其是星期日，其离散程度小于星期六。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Visits increase during the weekday, peaking on Wednesday and then dropping down by Friday."
+msgstr "在工作日期间，访问次数逐渐增加，到星期三达到峰值，然后到星期五下降。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All week days have about the same level of spread."
+msgstr "所有工作日的离散程度大致相同。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "This is a website of academic interest, so these trends are expected."
+msgstr "这是一个学术性的网站，因此这些趋势在意料之中。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the data shows increased visits in September and October, and declining "
+"visits in November and December. This coincides with the phases of the academic term. A plot of "
+"the total number of visits within each month will show this effect clearly. The lowest number of "
+"visits were recorded in late June and July."
+msgstr ""
+"数据的时间序列图显示，9 月和 10 月的访问次数增加，11 月和 12 月的访问次数下降。这与学期的各个阶段相吻合。如果用每个月的总访问次数作图，会清楚地显示这一现象。访问次数最少的时间是 6 "
+"月底和 7 月。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A time-series plot of the number of visits to the website on each day from June to December. The "
+"visits vary between about 3 and 48 in a day. They are highest in September and October and decline"
+" in November and December."
+msgstr "网站每天访问次数的时间序列图，从 6 月到 12 月。每天的访问次数大约在 3 到 48 之间变化。9 月和 10 月最高，11 月和 12 月下降。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A better plot uses time-based labelling on the x-axis, as in the :ref:`time-series section "
+"<visualization_time_series>`: convert the column to a real date with ``pd.to_datetime`` and plot "
+"against that. The code below draws the plot both ways, against the sequence order and against a "
+"date axis:"
+msgstr ""
+"更好的图是在 x 轴上使用基于时间的标注，如\\ :ref:`时间序列图一节 <visualization_time_series>`\\ 所述：用 ``pd.to_datetime`` "
+"把该列转换为真正的日期，再以日期为横轴作图。下面的代码用两种方式画出这幅图，一种以顺序号为横轴，另一种以日期为横轴："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot titled \"Talked down\", for Colombia, redrawn from The Economist of 17 December 2009. Two "
+"lines are drawn against the year, from 1996 to 2008, and each line has its own vertical axis from "
+"0 to 10. The kidnappings per 100,000 residents, on the left axis and in blue, rise from 4 in 1996 "
+"to almost 9 in 2000 and fall to about 1 in 2008. The mobile-phone antennae, in thousands, on the "
+"right axis and in orange, stay below 1 until 2002 and rise to about 7 in 2007. Each axis is named "
+"in the colour of its line, and there is no legend. The sources named are CEDE, the Ministry of "
+"Communications, the National Police and Dane."
+msgstr ""
+"一幅关于哥伦比亚的图，标题为 \"Talked down\"（因通话而减少），根据 The Economist 2009 年 12 月 17 日的图重新绘制。图中画出两条随年份变化的线，从 "
+"1996 年到 2008 年，每条线都有自己的竖轴，从 0 到 10。每 100,000 名居民的绑架案件数用左轴表示，为蓝色，从 1996 年的 4 上升到 2000 年的接近 9，到 2008"
+" 年降到约 1。移动电话天线的数量以千为单位，用右轴表示，为橙色，在 2002 年之前低于 1，到 2007 年上升到约 7。每条轴的名称与其对应的线颜色相同，图中没有图例。所标明的来源是 "
+"CEDE、通信部、国家警察和 Dane。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Redrawn from *The Economist*, 17 December 2009."
+msgstr "根据 *The Economist* 2009 年 12 月 17 日的图重新绘制。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the plot with the :ref:`six steps for reading a plot <visualization_reading_a_plot>`. What "
+"does each step find?"
+msgstr "用\\ :ref:`阅读图的六个步骤 <visualization_reading_a_plot>`\\ 来阅读这幅图。每一步有什么发现？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What type of plot is shown here?"
+msgstr "这里显示的是哪种类型的图？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Describe the two phenomena displayed."
+msgstr "描述图中显示的两种现象。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which plot type shows the relationship between the two variables directly?"
+msgstr "哪种类型的图可以直接显示这两个变量之间的关系？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use rough values from the given plot to construct an approximate example of the plot you proposed "
+"in part 4."
+msgstr "使用从所给的图中读出的大致数值，画出您在第 4 部分中提出的那种图的近似示例。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What advantage is there to the plot given here, over the type in your answer to part 4?"
+msgstr "与您在第 4 部分的答案中给出的图相比，这里所给的图有什么优点？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The six steps find the following."
+msgstr "六个步骤有以下发现。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Title and caption*: the plot is for Colombia, and its sources are named below it. The title, "
+"\"Talked down\", gives the conclusion that the plot's author wants the reader to draw."
+msgstr "**标题和图注**\\ ：这幅图是关于哥伦比亚的，数据来源列在图的下方。标题 \"Talked down\"（因通话而减少）给出了图的作者希望读者得出的结论。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Axes*: the years 1996 to 2008 on the horizontal axis, and two vertical axes with different units:"
+" kidnappings per 100,000 residents on the left, and mobile-phone antennae in thousands on the "
+"right. Both vertical axes run from 0 to 10."
+msgstr ""
+"**坐标轴**\\ ：横轴为 1996 年至 2008 年；两条竖轴的单位不同：左侧是每 100,000 名居民的绑架案件数，右侧是以千为单位的移动电话天线数。两条竖轴都从 0 到 10。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Legend and notes*: the plot has no legend. Each line has the colour of the label of its axis."
+msgstr "**图例和注释**\\ ：图中没有图例。每条线的颜色与其坐标轴标签的颜色相同。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Pattern*: one line falls while the other rises. Part 3 describes both."
+msgstr "**模式**\\ ：一条线下降，而另一条线上升。第 3 部分对两者都作了描述。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Second look*: the kidnappings peak in 2000, two years before the antennae begin to rise in 2002, "
+"and the line of the antennae ends one year before the line of the kidnappings."
+msgstr "**再看一遍**\\ ：绑架案件数在 2000 年达到峰值，比天线数量在 2002 年开始上升早两年；天线的线比绑架案件的线早一年结束。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"*Data or drawing*: the two lines cross in 2004. The crossing comes from the two scales and not "
+"from the data, as the comment below explains."
+msgstr "**来自数据还是来自画法**\\ ：两条线在 2004 年交叉。交叉是由两个标度造成的，而不是来自数据，下面的评论对此作了说明。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A time-series plot."
+msgstr "时间序列图。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of cellphone usage (expected to be proportional to number of mobile phone antennae) has "
+"increased in Colombia, especially since 2002. Likely this is the usual case where the price comes "
+"down, leading to greater use. Though some other political or economic change may have taken place "
+"in 2002 leading to increased phone use."
+msgstr ""
+"哥伦比亚的手机使用率（预计与移动电话天线的数量成正比）有所上升，尤其是在 2002 年以后。这很可能是常见的情况：价格下降，导致使用增多。不过，2002 "
+"年也可能发生了其他政治或经济变化，导致手机使用增加。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The rate of kidnappings peaked in 2000, at a rate of close to 9 per 100,000 residents, and has "
+"steadily decreased since that peak."
+msgstr "绑架率在 2000 年达到峰值，接近每 100,000 名居民 9 起，此后稳步下降。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A scatter plot."
+msgstr "散点图。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot, from approximate values on the plot, is generated by the following code (you may "
+"use any software to construct your plot)"
+msgstr "下面的代码根据图中的近似值生成散点图（您可以使用任何软件来绘制）"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot of kidnappings per 100,000 residents against the number of mobile phone antennae, "
+"in thousands, with one point for each year from 1996 to 2007; the first and the last year are "
+"labelled. The kidnappings rise from 4 to almost 9 while the antennae stay below 1 thousand, and "
+"then fall to just above 1 as the antennae increase to more than 7 thousand."
+msgstr ""
+"每 100,000 名居民的绑架案件数对移动电话天线数量（以千为单位）的散点图，1996 年至 2007 年每年一个点；第一年和最后一年标有年份。天线数量低于 1 千时，绑架案件数从 4 "
+"上升到接近 9；随后，天线数量增加到 7 千以上，绑架案件数降到略高于 1。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The advantage of the time-series plot is that you are able to clearly see any time-based trends - "
+"those are lost in the scatter plot (though you can recover some time-based information when you "
+"connect the dots in time order)."
+msgstr "时间序列图的优点是能够清楚地看到随时间变化的趋势，而这些趋势在散点图中会丢失（不过，如果按时间顺序把各点连接起来，可以恢复一部分时间信息）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "**Comment**:"
+msgstr "**评论**\\ ："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The general negative correlation in the scatter plot, and the trends observed in the time-series "
+"plots ask you to infer a relationship between the two trajectories. In this case the plot's author"
+" would like you to infer that increased cellphone penetration in the population has been (partly) "
+"responsible for the reduction in kidnappings. The two trajectories are drawn on two vertical axes "
+"with different units, so the year in which the lines cross, and how closely one line mirrors the "
+"other, depend on the two scales and are not a property of the data (see the :ref:`tip on a second "
+"axis <visualization-second-axis>`)."
+msgstr ""
+"散点图中总体上的负相关，以及时间序列图中观察到的趋势，都在引导您推断这两条轨迹之间存在某种关系。在这个例子中，图的作者希望您推断：手机在人群中的普及率提高是绑架减少的（部分）原因。这两条轨迹画在两条单位不同的竖轴上，因此，两条线在哪一年交叉，以及一条线在多大程度上像是另一条线的镜像，都取决于这两个标度，而不是数据的性质（见\\"
+" :ref:`关于第二条轴的建议 <visualization-second-axis>`\\ ）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This relationship may, or may not be, causal in nature. The most reliable way to ascertain "
+"causality would be to do an experiment: in this case, you would remove cellphone antennae and see "
+"if kidnappings increased again. This example outlines the problem with trends and data observed "
+"from society - without an experiment we cannot be confident the phenomena are causal:"
+msgstr ""
+"这种关系可能是因果关系，也可能不是。确定因果关系最可靠的方法是做实验：在这个例子中，就是拆除手机天线，看绑架案件是否会再次增加。这个例子说明了从社会中观察到的趋势和数据所存在的问题：没有实验，我们就不能确信这些现象是因果性的："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "firstly we couldn't possibly perform that experiment of removing cell towers, and"
+msgstr "首先，我们不可能进行拆除手机信号塔的实验；"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"even if we could, the time scales are too long to control the experimental conditions: something "
+"else would change while we were doing the experiment."
+msgstr "其次，即使能够进行，时间跨度也太长，无法控制实验条件：在实验期间，其他因素也会发生变化。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"To compensate for that, social science studies compare similar countries - for example the "
+"original article in *The Economist* of 17 December 2009, which reports a `working paper by "
+"Montenegro and Pedraza <https://doi.org/10.2139/ssrn.1544475>`_, shows how the same data from "
+"Mexico and Venezuela were compared to Colombia's data. The article also shows how much of the "
+"trend was due to political changes in the country that were happening at the same time: in "
+"particular a 3rd factor not shown in the plots was largely responsible for the decrease in "
+"kidnappings. Kidnappings would probably have remained at the same level if it were not also for "
+"the increase in the number of police officers, who are able to respond to citizens' cellphone "
+"calls."
+msgstr ""
+"为了弥补这一点，社会科学研究会比较情况相似的国家。例如，\\ *The Economist* 2009 年 12 月 17 日的原文报道了 `Montenegro 和 Pedraza 的工作论文 "
+"<https://doi.org/10.2139/ssrn.1544475>`__\\ "
+"，说明了如何把墨西哥和委内瑞拉的同类数据与哥伦比亚的数据进行比较。该文还说明了这一趋势在多大程度上是由该国同一时期发生的政治变化引起的：特别是，绑架案件的减少主要归因于图中没有显示的第 3 "
+"个因素。如果不是警察人数也增加了，能够对市民的手机报警作出响应，绑架案件很可能会保持在同样的水平。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Fortunately in engineering situations we deal with much shorter time scales, and are able to "
+"better control our experiments. However the case of an uncertain 3rd factor is prevalent and must "
+"be guarded against - we'll learn about this in the section on design of experiments."
+msgstr "幸运的是，在工程中，我们面对的时间跨度要短得多，并且能够更好地控制实验。然而，存在不确定的第 3 个因素的情况很普遍，必须加以防范，我们将在实验设计部分学习这一点。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `room temperature <https://openmv.net/info/room-temperature>`_ dataset into Python, "
+"MATLAB, or whichever software tool you prefer to plot with."
+msgstr "把\\ `房间温度 <https://openmv.net/info/room-temperature>`__\\ 数据集载入 Python、MATLAB，或您喜欢用来绘图的任何软件工具。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot the 4 trajectories, ``FrontLeft``, ``FrontRight``, ``BackLeft`` and ``BackRight`` on the same"
+" plot."
+msgstr "把 4 条轨迹 ``FrontLeft``\\ 、\\ ``FrontRight``\\ 、\\ ``BackLeft`` 和 ``BackRight`` 画在同一幅图中。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Comment on any features you observe in your plot."
+msgstr "对您在图中观察到的特征加以评论。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Be specific and describe how sparklines of these same data would improve the message the data is "
+"showing."
+msgstr "请具体说明，用迷你图来显示这些相同的数据，会怎样改进数据所传达的信息。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "You could use the following code to plot the data:"
+msgstr "您可以使用以下代码来绘制数据："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of four room temperatures, in kelvin, against the sequence order of about 144 samples: "
+"front left, front right, back left and back right, each with its own line style. The four "
+"temperatures move together between about 291 K and 299 K, in a cycle of roughly 48 samples. Near "
+"samples 50 to 60 the two front temperatures drop below the two back temperatures, and the back "
+"left temperature has a spike near sample 130."
+msgstr ""
+"四个房间温度（单位为开尔文）对顺序号的图，约有 144 个样本：前左、前右、后左和后右，每个温度使用不同的线型。四个温度在约 291 K 到 299 K 之间一起变动，周期大约为 48 "
+"个样本。在样本 50 到 60 附近，前面的两个温度降到后面的两个温度以下；后左温度在样本 130 附近有一个尖峰。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A sequence plot of the data is good enough, though a time-based plot is better."
+msgstr "数据的顺序图已经足够好，不过以时间为横轴的图更好。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Oscillations, with a period of roughly 48 to 50 samples (corresponding to 24 hours), show a daily "
+"cycle in the temperature."
+msgstr "振荡的周期大约为 48 到 50 个样本（对应 24 小时），表明温度有每日的周期。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "All 4 temperatures are correlated (move together)."
+msgstr "4 个温度全部相关（一起变动）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"There is a break in the correlation around samples 50 to 60 on the front temperatures (maybe a "
+"door or window was left open?). Notice that the oscillatory trend still continues within the "
+"offset region - just shifted lower."
+msgstr "在样本 50 到 60 附近，前面的温度与其他温度之间的相关被打破（也许是门或窗没有关？）。请注意，在这段偏移的区间内，振荡的趋势仍在继续，只是整体下移了。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "A spike up in the room's back left temperature, around sample 130."
+msgstr "在样本 130 附近，房间后左的温度出现了一个向上的尖峰。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The above plot was requested to be on one axis, which leads to some clutter in the presentation. "
+"Sparklines show each trajectory on their own axis, so it is less cluttered, but the same features "
+"would still be observed when the 4 tiny plots are stacked one on top of each other."
+msgstr "题目要求把上图画在一条坐标轴上，这使图显得有些杂乱。迷你图把每条轨迹显示在各自的轴上，因此不那么杂乱；把 4 幅小图上下叠放时，仍然可以观察到同样的特征。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Four sparklines stacked one above the other, one for each room temperature: front left, front "
+"right, back left and back right. Every strip covers the same range, 290 to 300 K, and has no axes."
+" The four lines rise and fall together, the two front lines dip a little more than a third of the "
+"way along, and the back left line has a spike near its end."
+msgstr ""
+"四幅迷你图上下叠放，每个房间温度一幅：前左、前右、后左和后右。每一条的范围都相同，为 290 到 300 "
+"K，并且没有坐标轴。四条线一起上升和下降；两条前面的线在略过三分之一处出现下降，后左的线在接近末尾处有一个尖峰。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This code draws the sparklines: one small line plot for each trajectory, with the axes hidden and "
+"the same range, 290 to 300 K, on every strip."
+msgstr "这段代码画出迷你图：每条轨迹一幅小折线图，隐藏坐标轴，并且每一条都使用相同的范围，即 290 到 300 K。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Both panels of this figure show the same line on the same axes: the ``FrontLeft`` temperature of "
+"the `room temperature <https://openmv.net/info/room-temperature>`_ dataset. Only the title "
+"differs."
+msgstr ""
+"这幅图的两个子图在相同的坐标轴上显示同一条线：\\ `房间温度 <https://openmv.net/info/room-temperature>`__\\ 数据集中的 "
+"``FrontLeft`` 温度。只有标题不同。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels with the same line: the temperature at the front left of a room, in kelvin, from 11 to "
+"14 April 2010, which rises and falls between about 290 K and 298 K. The title of the left panel is"
+" The temperature of the room varied by almost 8 K in three days. The title of the right panel is "
+"The temperature of the room stayed within 2% of 295 K."
+msgstr ""
+"两个子图，显示同一条线：房间前左位置的温度（单位为开尔文），从 2010 年 4 月 11 日到 14 日，在约 290 K 到 298 K 之间升降。左侧子图的标题是 The "
+"temperature of the room varied by almost 8 K in three days（三天内房间温度的变化接近八开尔文）。右侧子图的标题是 The "
+"temperature of the room stayed within 2% of 295 K（房间温度与该值的偏离始终在百分之二以内）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read only the title of the left panel. Is the temperature of this room well controlled? Answer "
+"again after you read only the title of the right panel."
+msgstr "只阅读左侧子图的标题。这个房间的温度控制得好吗？再只阅读右侧子图的标题，然后重新回答。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Check each title against the plot. Is either title false?"
+msgstr "对照图检查每个标题。有没有哪个标题是错误的？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Name a purpose for which each title suits the reader. Then write one title that the reader can "
+"check against the plot."
+msgstr "对每个标题，说出一种用途，使该标题在这种用途下适合读者。然后写出一个读者可以对照图进行核对的标题。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The left title leads to the answer \"no\" and the right title to the answer \"yes\". The line is "
+"the same in both panels."
+msgstr "左侧的标题使人回答“不好”，右侧的标题使人回答“好”。两个子图中的线是相同的。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Both titles are true. The code prints the numbers behind them, then draws the plot twice."
+msgstr "两个标题都是正确的。代码输出标题所依据的数字，然后把这幅图画两次。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For the comfort of the people in the room, a change of 8 K is large, and the left title suits. In "
+"a calculation that uses the absolute temperature, such as the volume of a gas at constant "
+"pressure, a change of 2% is small, and the right title suits. A title that gives the numbers "
+"leaves that judgement to the reader: \"The temperature at the front left of the room ranged from "
+"290 K to 298 K over three days\"."
+msgstr ""
+"对于房间里人们的舒适度来说，8 K 的变化很大，左侧的标题是合适的。在使用绝对温度的计算中，例如计算恒压下气体的体积，2% "
+"的变化很小，右侧的标题是合适的。给出数字的标题则把这一判断留给读者：“三天内，房间前左位置的温度在 290 K 到 298 K 之间变化”。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Load the `six point board thickness <https://openmv.net/info/six-point-board-thickness>`_ dataset."
+msgstr "载入\\ `六点板材厚度 <https://openmv.net/info/six-point-board-thickness>`__\\ 数据集。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Plot a boxplot of the first 100 rows of data to match the figure :ref:`in the box plots section "
+"<visualization_boxplot_example>`"
+msgstr "用前 100 行数据绘制箱线图，使其与\\ :ref:`箱线图一节中 <visualization_boxplot_example>`\\ 的图一致"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Explain why the thick center line in the box plot is not symmetrical with the outer edges of the "
+"box."
+msgstr "解释为什么箱线图中间的粗线与箱体的两条外边缘不对称。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "The following code will load the data, and plot a boxplot for the first 100 rows:"
+msgstr "下面的代码载入数据，并用前 100 行绘制箱线图："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"并排的六个箱线图，显示前 100 块板材的厚度，单位为密耳（mil），板材上六个位置各有一个箱线图。六个中位数都在 1675 密耳附近，每个箱体的高度约为 30 到 40 "
+"密耳。每个位置都有异常值，最低的一个在位置 4，接近 1450 密耳。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The thick center line on each boxplot is the median (50th percentile) of that variable. The bottom"
+" and top edges of the box are at the 25th and 75th percentiles, respectively. If the data are from"
+" a symmetric distribution, such as the :math:`t` or normal distribution, then the median should be"
+" approximately centered between those 2 percentiles. The fact that it is not, especially for "
+"position 1, indicates the data are *skewed*: either to the left (median closer to the upper edge) "
+"or to the right (median closer to the lower edge)."
+msgstr ""
+"每个箱线图中间的粗线是该变量的中位数（第 50 百分位数）。箱体的下边缘和上边缘分别位于第 25 和第 75 百分位数。如果数据来自对称分布，例如 :math:`t` "
+"分布或正态分布，那么中位数应当大致位于这 2 个百分位数的正中间。实际情况并非如此，尤其是位置 1，这说明数据是\\ **偏斜的**\\ "
+"：要么向左偏斜（中位数更靠近上边缘），要么向右偏斜（中位数更靠近下边缘）。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Consider this plot from the Economist article regarding `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`_"
+msgstr ""
+"请看这幅图，它来自 Economist 上关于 `\"Working hours\" "
+"<https://www.economist.com/blogs/freeexchange/2013/09/working-hours>`__\\ （工作时间）的文章"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A scatter plot titled \"Relationship between hours worked and productivity\", for OECD countries "
+"from 1990 to 2012: the GDP per hour worked, in US dollars at 2005 purchasing power parity, on an "
+"axis from 0 to 80, against the hours worked per person engaged, on an axis from 1200 to 2800. "
+"Several hundred diamond markers form a band that falls from between 35 and 65 dollars near 1400 "
+"hours to about 10 dollars near 2650 hours, and a thin curved line through the band falls in the "
+"same way. Most of the markers lie between 1400 and 2100 hours."
+msgstr ""
+"一幅散点图，标题为 \"Relationship between hours worked and productivity\"（工作小时数与生产率之间的关系），针对 1990 年至 2012 "
+"年的 OECD 国家：每工作小时的 GDP（按 2005 年购买力平价计算的美元，坐标轴从 0 到 80）对每名就业人员的工作小时数（坐标轴从 1200 到 "
+"2800）。数百个菱形标记形成一条带，从 1400 小时附近的 35 至 65 美元下降到 2650 小时附近的约 10 美元；一条穿过这条带的细曲线以同样的方式下降。大多数标记位于 1400 到"
+" 2100 小时之间。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "What is the plot's author trying to convey with this scatter plot?"
+msgstr "图的作者想通过这幅散点图传达什么信息？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Do you believe this is an effective and complete message (i.e. could you improve it somehow?)"
+msgstr "您认为这是一个有效而完整的信息吗（也就是说，您能否以某种方式加以改进）？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Is there a causal mechanism at play between the two variables?"
+msgstr "这两个变量之间是否存在因果机制？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "How would you confirm or disprove the message the plot's author is making?"
+msgstr "您将如何证实或否定图的作者所传达的信息？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The message is that longer working hours go with lower productivity: the output per hour worked "
+"(the GDP per hour, on the y-axis) is *lower* where the annual hours worked are higher (we say: "
+"\"there's a negative correlation between working hours and productivity\"). The y-axis has been "
+"scaled to account for purchasing power."
+msgstr ""
+"所传达的信息是，工作时间越长，生产率越低：在年工作小时数较多的地方，每工作小时的产出（y 轴上的每小时 GDP）\\ **较低**\\ （我们说：“工作时间与生产率之间存在负相关”）。y "
+"轴已根据购买力作了调整。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As the original article alludes, there are differences between countries; and given the large "
+"number of points on the plot (well over 200) it is safe to assume that there are several points "
+"per country, showing the shifts over time. As a result, colour coding, or using different markers "
+"to show each country's shift and change over time will provide some additional insight. For "
+"example, the line of points stretching from 2200 to 2600 on the x-axis: is that due to one country"
+" and in which direction is it moving over time (left or right)?"
+msgstr ""
+"正如原文所提到的，各国之间存在差异；而且图中的点很多（远远超过 200 "
+"个），因此可以认为每个国家有多个点，显示随时间的变化。所以，用颜色编码或不同的标记来显示每个国家随时间的移动和变化，可以提供更多的信息。例如，x 轴上从 2200 延伸到 2600 "
+"的那一串点：它们是否来自同一个国家？随着时间的推移，它朝哪个方向移动（向左还是向右）？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Policy shifts occurred during this period; some countries joined the EU, and that may have led to "
+"a change in the plots. So the picture is by no means complete. However, the picture is almost "
+"never complete for any data set."
+msgstr "这一时期发生了政策变化；一些国家加入了欧盟，这可能使图有所改变。因此，这幅图所反映的情况远非完整。不过，对于任何数据集，所反映的情况几乎都不可能是完整的。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"This is a tough one to answer. A tight relationship is not evidence of causality: recall the "
+":ref:`white hairs example <visualization_scatter_plots>`. Note also that hours appear on both axes"
+" (GDP per hour is GDP per worker divided by hours), so the plot would slope downward even if the "
+"output per worker did not depend on the hours worked. As before, colour or shape codes for each "
+"country will give a better idea of cause and effect. I suspect this plot shows a strong "
+"correlation simply because there are small clusters for each country that are close together, but "
+"the negative trend simply comes from a country-to-country difference."
+msgstr ""
+"这个问题很难回答。关系紧密并不能证明存在因果关系：请回想\\ :ref:`白发的例子 <visualization_scatter_plots>`\\ "
+"。还要注意，两条坐标轴上都出现了小时数（每小时的 GDP 是每名劳动者的 GDP "
+"除以小时数），因此即使每名劳动者的产出不取决于工作小时数，这幅图也会向下倾斜。与前面一样，用颜色或形状为每个国家编码，可以更好地了解因果关系。我猜想，这幅图显示出很强的相关，只是因为每个国家的点各自形成彼此靠得很近的小聚类，而负的趋势只是来自国与国之间的差异。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"As emphasized before in this book, the most reliable way to tell causality is by doing an "
+"experiment. Here there are no major ethical objections, however it is unlikely that you would be "
+"able to convince companies to enforce short vs long working hours so you can observe productivity."
+" The time before the change takes effect is also likely to be very long."
+msgstr "正如本书前面所强调的，判断因果关系最可靠的方法是做实验。这里没有重大的伦理障碍，但您不太可能说服企业强制实行较短或较长的工作时间，以便观察生产率。变化产生效果所需的时间也可能非常长。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"So the answer is yes, maybe there is a causal mechanism here that is plausible (we've often heard "
+"that people whose work-life balance is better are more productive), but we cannot test it "
+"explicitly."
+msgstr "所以答案是肯定的，这里也许存在一种合理的因果机制（我们常听说，工作与生活平衡得更好的人，生产率更高），但我们无法明确地加以检验。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Also see the prior answer: it would require experiments over a broad range of employment types and"
+" regions, using shorter and longer working hours, and measuring the corresponding output per hour."
+msgstr "另请参见前面的答案：这需要在广泛的就业类型和地区中进行实验，采用较短和较长的工作时间，并测量相应的每小时产出。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Read the short, clearly written article by Stephen Few on the pitfalls of :index:`pie charts "
+"<pair: pie chart; visualization>`: `Save the pies for dessert, "
+"https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The article presents an easy-to-read "
+"argument against pie charts that will hopefully convince you."
+msgstr ""
+"请阅读 Stephen Few 关于\\ :index:`饼图 <pair: pie chart; visualization>`\\ 缺点的文章，这篇文章简短清晰：\\ `Save the "
+"pies for dessert, https://www.perceptualedge.com/articles/08-21-07.pdf "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__\\ 。文章以通俗易懂的方式论证了为什么不应使用饼图，希望能够说服您。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Here's a `great example that proves his point <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-statistics.html>`_ "
+"from the Canada Revenue Agency."
+msgstr ""
+"Canada Revenue Agency（加拿大税务局）提供了一个\\ `很好的例子，证明了他的观点 <https://www.canada.ca/en/revenue-"
+"agency/corporate/about-canada-revenue-agency-cra/individual-income-tax-return-"
+"statistics.html>`__\\ 。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"How accurately do you read a value from a bar, a segment, a slice or a circle? Cleveland and "
+"McGill (1984), listed in the :ref:`references <visualization_references>`, tested the first three "
+"on groups of readers. This question tests all four on you."
+msgstr ""
+"您从条形、分段、扇形或圆中读取数值有多准确？\\ :ref:`参考文献 <visualization_references>`\\ 中所列的 Cleveland 和 "
+"McGill（1984）用多组读者测试了前三种。本题让您自己测试全部四种。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Each of the twelve charts below shows five values, and two of them are lettered A and B. For each "
+"chart, write down which of A and B is the smaller, and what percentage you judge it to be of the "
+"larger. Judge by eye, without measuring."
+msgstr "下面的十二幅图各显示五个数值，其中两个标有字母 A 和 B。对每幅图，请写下 A 和 B 中哪一个较小，并判断它是较大者的百分之几。请用眼睛判断，不要测量。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Twelve small charts in four rows of three: bar plots, stacked bar plots, pie charts and bubble "
+"plots. Each chart shows five values in grey and blue, and the two blue values carry the letters A "
+"and B. No axis carries a number."
+msgstr "十二幅小图，排成四行，每行三幅：条形图、堆叠条形图、饼图和气泡图。每幅图用灰色和蓝色显示五个数值，两个蓝色的数值标有字母 A 和 B。所有坐标轴上都没有数字。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Each row asks for a different visual judgement, which is named under the chart type."
+msgstr "每一行要求作出一种不同的视觉判断，其名称写在图的类型下方。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The values come from a seeded random number generator, so the code can print the answers. The rows"
+" and columns below are those of the figure."
+msgstr "这些数值来自设定了种子的随机数生成器，因此代码可以输出答案。下面的行和列与图中的行和列相对应。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"For each chart, take the difference between your percentage and the true one, and ignore its sign."
+" Then average the three differences in each row. Cleveland and McGill :ref:`ordered these "
+"judgements <visualization_ranking_of_judgements>` from most to least accurate: position on a "
+"common scale, then length and angle, then area. Compare the order of your four averages with "
+"theirs. With only three charts in a row, your order can differ from theirs."
+msgstr ""
+"对每幅图，求出您给出的百分比与真实百分比之差，并忽略其正负号。然后对每一行的三个差求平均值。Cleveland 和 McGill 把\\ :ref:`这些判断 "
+"<visualization_ranking_of_judgements>`\\ "
+"按从最准确到最不准确的顺序排列：共同标度上的位置，然后是长度和角度，最后是面积。把您的四个平均值的顺序与他们的顺序进行比较。由于每行只有三幅图，您的顺序可能与他们的不同。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `bioreactor yields <https://openmv.net/info/bioreactor-yields>`_ data set has 14 runs of a "
+"bioreactor. Each run records the temperature [°C], the duration [minutes], the speed of the "
+"impeller [RPM], whether the reactor had baffles, and the yield [%] at the end of the batch."
+msgstr ""
+"`生物反应器收率 <https://openmv.net/info/bioreactor-yields>`__ 数据集包含一个生物反应器的 14 次实验。每次实验记录了温度 [°C]、持续时间 "
+"[分钟]、叶轮的转速 [RPM]、反应器是否装有挡板，以及批次结束时的收率 [%]。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Draw the yield against the temperature. What does the plot say about the temperature?"
+msgstr "用收率对温度作图。关于温度，这幅图说明了什么？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Show the baffles in the same plot, by the colour and the shape of the marker. What changes in your"
+" answer?"
+msgstr "在同一幅图中，用标记的颜色和形状来显示挡板。您的答案有什么变化？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two scatter plots of the yield, in percent, against the temperature, from 60 to 101 degrees "
+"Celsius, for the same 14 runs. In the left plot every run has the same marker, and the yield falls"
+" from about 60 percent at 60 degrees to between 28 and 40 percent near 90 degrees. In the right "
+"plot the runs without baffles are blue circles and the runs with baffles are orange squares: the "
+"squares lie between 78 and 92 degrees, a range that is shaded, and most of them lie below the "
+"circles in that range."
+msgstr ""
+"两幅收率（以百分比表示）对温度（从 60 到 101 摄氏度）的散点图，数据是同样的 14 次实验。左图中，所有实验使用相同的标记，收率从 60 度时的约 60% 下降到 90 度附近的 28% "
+"到 40%。右图中，没有挡板的实验用蓝色圆形表示，有挡板的实验用橙色方形表示：方形位于 78 到 92 度之间，这一范围用阴影标出，其中大多数方形低于该范围内的圆形。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The same 14 runs with one marker (left), and with the marker showing the baffles (right). The runs"
+" with baffles were made at the higher temperatures and have the lower yields."
+msgstr "同样的 14 次实验，使用单一标记（左），以及用标记来显示挡板（右）。有挡板的实验是在较高的温度下进行的，收率较低。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The yield falls as the temperature rises, so the plot suggests running at a lower temperature."
+msgstr "收率随温度的升高而下降，因此这幅图建议在较低的温度下运行。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The runs with baffles were all made between 78 and 92 °C. In that range their mean yield is 38.2%,"
+" against 53.0% for the runs without baffles. The fall in the first plot therefore comes from two "
+"things that changed together, the temperature and the baffles, and a scatter plot cannot separate "
+"them: the baffles act here as the :ref:`lurking variable <visualization_scatter_plots>` of the "
+"first plot. The speed of the impeller also changes from run to run and is on neither plot. A "
+":ref:`model with an indicator variable <LS-dummy-variables>` estimates the two effects from these "
+"runs."
+msgstr ""
+"有挡板的实验都是在 78 到 92 °C 之间进行的。在这个范围内，它们的平均收率为 38.2%，而没有挡板的实验为 "
+"53.0%。因此，第一幅图中收率的下降来自同时变化的两个因素，即温度和挡板，而散点图无法把它们区分开：挡板在这里就是第一幅图的\\ :ref:`潜伏变量 "
+"<visualization_scatter_plots>`\\ 。叶轮的转速在各次实验之间也有变化，但两幅图中都没有显示。利用这些实验，\\ :ref:`含有指示变量的模型 <LS-dummy-"
+"variables>`\\ 可以估计这两种效应。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The `tablet spectra <https://openmv.net/info/tablet-spectra>`_ data set holds the spectra of 460 "
+"pharmaceutical tablets. Each spectrum is the absorbance at 650 wavelengths, from 600 to 1898 nm."
+msgstr ""
+"`药片光谱 <https://openmv.net/info/tablet-spectra>`__ 数据集包含 460 个药片的光谱。每条光谱是 650 个波长处的吸光度，波长从 600 到 "
+"1898 nm。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Show all :math:`460 \\times 650` values in one display. What does the display show?"
+msgstr "在一幅图中显示全部 :math:`460 \\times 650` 个数值。这幅图显示了什么？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The differences between the tablets use a small part of that display. Change the display so that "
+"they fill the vertical axis. What does it show that the first display does not?"
+msgstr "药片之间的差异只占这幅图的一小部分。请改变显示方式，使这些差异填满竖轴。它显示了第一幅图没有显示的什么内容？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Two panels on one wavelength axis, from 600 to 1900 nanometres, each with one thin line for each "
+"of the 460 tablets. Top panel: the absorbance, between about 2.4 and 6.6. All the lines follow one"
+" shape, with peaks near 1200, 1400, 1580 and 1680 nanometres, and they turn jagged above 1800 "
+"nanometres. Bottom panel: the same spectra minus the mean spectrum. Most lines lie within 0.5 of "
+"zero. A group of lines lies between about 0.3 and 1.0 above zero from 1100 to 1700 nanometres, and"
+" a label reads 46 tablets lie above the others. The wavelengths from 1450 to 1650 nanometres are "
+"shaded."
+msgstr ""
+"共用一条波长轴（从 600 到 1900 纳米）的两个子图，每个子图中，460 个药片各有一条细线。上方子图：吸光度，大约在 2.4 到 6.6 之间。所有的线形状相同，在 "
+"1200、1400、1580 和 1680 纳米附近有峰，在 1800 纳米以上变成锯齿状。下方子图：同样的光谱减去平均光谱。大多数线与零的距离在 0.5 以内。有一组线在 1100 到 1700"
+" 纳米之间位于零以上约 0.3 到 1.0 处，标注的文字是 46 tablets lie above the others（这些药片高于其他药片）。1450 到 1650 "
+"纳米的波长范围用阴影标出。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Every spectrum as a line (top), and the same spectra minus the mean spectrum (bottom). The top "
+"panel shows the shape that the tablets share. The bottom panel shows how the tablets differ, and a"
+" second group of tablets stands apart from the others."
+msgstr "每条光谱画成一条线（上），以及同样的光谱减去平均光谱（下）。上方子图显示各药片共有的形状。下方子图显示各药片之间有何差异，并且有第二组药片与其他药片分开。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"One line for each tablet, drawn against the wavelength, shows every value. The lines are "
+"transparent, so the display is darker where many spectra lie. It shows what the tablets share: the"
+" same peaks at the same wavelengths, and noise above about 1800 nm, where the lines are jagged. "
+"That shared shape uses most of the vertical axis: at a typical wavelength the middle 90% of the "
+"tablets span 0.20 of the range of the mean spectrum."
+msgstr ""
+"以波长为横轴，为每个药片画一条线，就显示了所有的数值。这些线是透明的，因此在许多光谱重合的地方颜色较深。这幅图显示了各药片的共同之处：在相同的波长处有相同的峰，在约 1800 nm "
+"以上有噪声，那里的线呈锯齿状。这种共同的形状占据了竖轴的大部分：在典型的波长处，中间 90% 的药片所跨的宽度，是平均光谱变化范围的 0.20。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Subtract the mean spectrum from every spectrum, so that the vertical axis shows only how each "
+"tablet differs from the mean. A second group then stands apart: 46 tablets lie above the others "
+"from about 1100 to 1700 nm. The first display draws them as a faint band above the main one. A "
+"group like this is worth explaining before a model is fitted to the spectra. The :ref:`PCA example"
+" on these spectra <lvm_spectral_data_example>` starts with the same subtraction, when it centres "
+"the data."
+msgstr ""
+"从每条光谱中减去平均光谱，使竖轴只显示每个药片与平均值的差异。这时，第二组就分离出来了：在约 1100 到 1700 nm 之间，有 46 "
+"个药片高于其他药片。在第一幅图中，它们显示为主带上方一条颜色很浅的带。在用光谱拟合模型之前，值得先弄清这样一组药片的原因。\\ :ref:`用这些光谱进行的 PCA 示例 "
+"<lvm_spectral_data_example>`\\ 也是从同样的减法开始的，即对数据进行中心化。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"The :ref:`batch example <visualization-batch-panels-in-context>` drew batch 54 of the "
+"polymerization data in front of the other 54 batches. Batch 49 of the same data ran as the other "
+"batches did, except for about ten samples."
+msgstr ""
+":ref:`批次的例子 <visualization-batch-panels-in-context>`\\ 把聚合反应数据中的批次 54 画在其他 54 个批次的前面。同一数据中的批次 "
+"49，除了大约十个样本之外，运行情况与其他批次相同。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Use the ``panels`` function of that example to draw batch 49 in front of the other batches. At "
+"which samples does batch 49 leave the other batches, and in which tags?"
+msgstr "使用该示例中的 ``panels`` 函数，把批次 49 画在其他批次的前面。批次 49 在哪些样本处偏离其他批次？在哪些变量（\\ *tag*\\ ）中偏离？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "Which parts of your answer could you not give from a plot of batch 49 on its own?"
+msgstr "如果只有批次 49 自己的图，您的答案中有哪些部分是无法给出的？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Ten panels, one per tag, with batch 49 as a thick orange line in front of the other 54 batches in "
+"grey, and samples 57 to 66 shaded in every panel. In the shaded samples the orange line starts to "
+"fall before the grey lines in the panels TempH-1, TempC-1, Press-2, Press-3 and Flow-2. Outside "
+"the shaded samples it runs inside the grey lines."
+msgstr ""
+"十个子图，每个变量一个，批次 49 用橙色粗线画在其他 54 个灰色批次的前面，每个子图中样本 57 到 66 "
+"用阴影标出。在阴影标出的样本中，TempH-1、TempC-1、Press-2、Press-3 和 Flow-2 "
+"子图里的橙色线比灰色线更早开始下降。在阴影标出的样本之外，橙色线位于灰色线的范围之内。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 in front of the other 54 batches, with samples 57 to 66 shaded. In those samples batch 49"
+" starts to fall before the other batches in five of the tags."
+msgstr "批次 49 画在其他 54 个批次的前面，样本 57 到 66 用阴影标出。在这些样本中，批次 49 有五个变量比其他批次更早开始下降。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Batch 49 leaves the other batches between samples 57 and 66, in five tags at the same time: "
+"``TempH-1``, ``TempC-1``, ``Press-2``, ``Press-3`` and ``Flow-2``. In each of them it starts to "
+"fall at sample 57, about five samples before the other batches, and falls more slowly."
+msgstr ""
+"批次 49 在样本 57 到 66 之间偏离其他批次，同时有五个变量发生偏离：\\ ``TempH-1``\\ 、\\ ``TempC-1``\\ 、\\ ``Press-2``\\ 、\\ "
+"``Press-3`` 和 ``Flow-2``\\ 。在每个变量中，它都从样本 57 开始下降，比其他批次早约五个样本，并且下降得更慢。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A plot of batch 49 on its own shows a fall in each of these tags, and no more. That the fall came "
+"early needs the other batches behind it, and that five tags moved at the same samples needs the "
+"panels on one time axis. The :ref:`batch case study <APPS_batch_case_dupont_overlay>` returns to "
+"this batch. It numbers the samples from 0, so samples 57 to 66 here are samples 56 to 65 there."
+msgstr ""
+"只有批次 49 自己的图，只能看到这些变量中的每一个都有下降，仅此而已。要看出下降发生得早，就需要在它后面画出其他批次；要看出五个变量在相同的样本处变动，就需要各子图共用一条时间轴。\\ "
+":ref:`批次案例研究 <APPS_batch_case_dupont_overlay>`\\ 会再次讨论这个批次。那里的样本从 0 开始编号，因此这里的样本 57 到 66 就是那里的样本 "
+"56 到 65。"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid "*Enrichment*:"
+msgstr "**拓展内容**\\ ："
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"Watch `this 20 minute video "
+"<https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`_ that shows how a "
+"2-dimensional plot comes alive to show 5 dimensions of data. What are the 5 dimensions?"
+msgstr ""
+"观看\\ `这段 20 分钟的视频 <https://www.ted.com/talks/hans_rosling_the_best_stats_you_ve_ever_seen>`__\\ "
+"，它展示了一幅 2 维的图如何动起来，显示数据的 5 个维度。这 5 个维度是什么？"
+
+#: data-visualization/data-visualization-exercises.rst
+msgid ""
+"A condensed version from this, `4 minute YouTube video "
+"<https://www.youtube.com/watch?v=jbkSRLYSojo>`_ shows Hans Rosling giving a new perspective on the"
+" same data. This `Economist article <https://www.economist.com/technology-"
+"quarterly/2010/12/11/making-data-dance>`_ has some interesting background on Dr. Rosling, as does "
+"this page, `giving a selection of his work <https://www.economist.com/babbage/2010/12/09/hans-"
+"roslings-greatest-hits>`_."
+msgstr ""
+"它的精简版是这段 `4 分钟的 YouTube 视频 <https://www.youtube.com/watch?v=jbkSRLYSojo>`__\\ ，其中 Hans Rosling "
+"对同样的数据给出了新的视角。这篇 `Economist 文章 <https://www.economist.com/technology-quarterly/2010/12/11/making-"
+"data-dance>`__ 介绍了 Rosling 博士的一些有趣的背景，这个页面也是如此，\\ `其中选编了他的一些作品 "
+"<https://www.economist.com/babbage/2010/12/09/hans-roslings-greatest-hits>`__\\ 。"

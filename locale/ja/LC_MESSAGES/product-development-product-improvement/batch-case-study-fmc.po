@@ -1,0 +1,1521 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Combining initial conditions and trajectories: multiblock batch PLS on a batch dryer"
+msgstr "初期条件と軌跡を組み合わせる：バッチ乾燥機のマルチブロックバッチ PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the third of three case studies on batch data, and the most complete. Each batch is "
+"described by four blocks rather than one, the chemistry of the charge, the operating conditions, "
+"the trajectories and the final quality, so a multiblock PLS can show in which of the three input "
+"blocks a batch is unusual, and how much each block has to do with quality."
+msgstr ""
+"これは、バッチのデータについての三つの事例研究の三つ目で、最も充実したものです。それぞれのバッチは、一つではなく四つのブロック、つまり、仕込み原料の化学特性、運転条件、軌跡、最終的な品質で表されます。そのため、マルチブロック（\\"
+" *multiblock*\\ ）PLS を使うと、三つの入力ブロックのどれでバッチが通常と異なるか、また、各ブロックが品質とどの程度関係しているかが分かります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`first case <APPS_batch_case_dupont>` had trajectories alone and the :ref:`second case "
+"<APPS_batch_case_sbr>` added final quality. Both cases came with batches of a common length and "
+"without gaps. Here the batches run for different lengths and the record has gaps: the aligned "
+"trajectories of the original study come with the plant's unaligned record, so the alignment itself"
+" can be shown."
+msgstr ""
+":ref:`一つ目の事例 <APPS_batch_case_dupont>`\\ には軌跡しかなく、\\ :ref:`二つ目の事例 <APPS_batch_case_sbr>`\\ "
+"では最終的な品質が加わりました。どちらの事例でも、バッチの長さはそろっていて、欠けた部分もありませんでした。ここでは、バッチの長さがそれぞれ異なり、記録に欠けた部分があります。元の研究で位置合わせをした軌跡と一緒に、位置合わせをする前の工場の記録も提供されているので、位置合わせそのものを示すことができます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"An agricultural chemical is dried in an industrial batch dryer. Wet cake, the solid product with "
+"the solvent still in it, is charged, and the solvent is driven off into a side tank. Chemical "
+"changes take place in the solid while it dries, so the drying step partially determines the "
+"product quality, not only its residual solvent level."
+msgstr ""
+"ある農薬を、工業用のバッチ乾燥機で乾燥します。溶媒をまだ含んでいる固体の製品であるウェットケーキを仕込み、溶媒を蒸発させて横のタンクに送ります。乾燥の間に固体の中で化学変化が起こるので、乾燥工程は、残留溶媒の量だけでなく、製品の品質も部分的に決めます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The recipe has three phases, each bounded by a landmark in the trajectories:"
+msgstr "レシピには三つの段階があり、それぞれの段階は、軌跡の中の目印（\\ *landmark*\\ ）で区切られます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "solvent collection, from the start until the agitator is turned up to high speed;"
+msgstr "溶媒の回収。開始から、撹拌機を高速にするまで。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the temperature ramp, from there until the dryer temperature reaches its maximum;"
+msgstr "昇温。そこから、乾燥機の温度が最高になるまで。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cooling, from there to the end of the batch."
+msgstr "冷却。そこから、バッチの終わりまで。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The operators adjusted the peak temperature set point from batch to batch to correct the product "
+"quality, a manual feedback loop. This is the case study of García-Muñoz and co-workers (2003)."
+msgstr ""
+"作業員は、製品の品質を修正するために、最高温度の設定値をバッチごとに調整しました。これは手動のフィードバックループです。この事例は、García-Muñoz ら（2003）の事例研究です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Flowsheet of the batch dryer: the dryer tank with its agitator and heating medium, the collector "
+"tank with its level measurement, a pressure controller between them, and two temperature "
+"controllers for the jacket and the dryer; the ten measured trajectories are numbered on the "
+"drawing."
+msgstr ""
+"バッチ乾燥機のフローシート。撹拌機と加熱媒体を備えた乾燥機のタンク、液位を測定する回収タンク、その間の圧力制御器、ジャケットと乾燥機のための二つの温度制御器を示す。測定した十個の軌跡には、図の中で番号を付けてある。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The batch dryer and its ten measured trajectories: the level in the collector tank (``CTankLvl``),"
+" the differential pressure (``DiffPres``), the dryer pressure (``DryPress``), the agitator power, "
+"torque and speed (``Power``, ``Torque``, ``Agitator``), the jacket temperature and its set point "
+"(``J-Temp``, ``J-Temp-SP``) and the dryer temperature and its set point (``D-Temp``, ``D-Temp-"
+"SP``)."
+msgstr ""
+"バッチ乾燥機と、測定した十個の軌跡。回収タンクの液位（\\ ``CTankLvl``\\ ）、差圧（\\ ``DiffPres``\\ ）、乾燥機の圧力（\\ ``DryPress``\\ "
+"）、撹拌機の動力、トルク、回転速度（\\ ``Power``\\ 、\\ ``Torque``\\ 、\\ ``Agitator``\\ ）、ジャケットの温度とその設定値（\\ "
+"``J-Temp``\\ 、\\ ``J-Temp-SP``\\ ）、乾燥機の温度とその設定値（\\ ``D-Temp``\\ 、\\ ``D-Temp-SP``\\ ）です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Four blocks of data describe each batch:"
+msgstr "それぞれのバッチを、四つのブロックのデータで表します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{chem}`, the chemistry of the wet cake before the batch: eleven "
+"measurements, ``Z1`` to ``Z11``."
+msgstr ":math:`\\mathbf{Z}_\\text{chem}`\\ ：バッチの前のウェットケーキの化学特性。\\ ``Z1`` から ``Z11`` までの十一個の測定値。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{op}`, nine values the original study calls the operating conditions: the"
+" weight of the cake charged, known before the batch starts, and eight landmarks read off the "
+"batch's own trajectories when they were aligned: the collector level at the end of the first phase"
+" (``Level1``), the dryer temperature at the ends of the first and second phases (``Temp1`` and "
+"``Temp2``, the second being the peak), the lengths of the ramp and of the cooling phase "
+"(``Time2``, ``Time3``), the length of high-speed agitation (``Time4``), the slope of the "
+"temperature ramp (``TempSlope``) and ``Time1``. In the original study ``Time1`` is the length of "
+"the first phase; in the public workbook it equals ``Time2`` plus ``Time3`` in every batch, so the "
+"block holds eight independent columns and no first-phase duration. Because those landmarks are "
+"read from the trajectories, this block and the trajectory block share information: the lengths of "
+"the ramp and of the cooling phase are what ``ClockTime`` records and the peak temperature is the "
+"maximum of the dryer temperature. The multiblock models below split the credit for that shared "
+"variation between the two blocks."
+msgstr ""
+":math:`\\mathbf{Z}_\\text{op}`\\ "
+"：元の研究が運転条件と呼んでいる九つの値。一つは、バッチの開始前に分かっている、仕込んだケーキの重量です。残りは、位置合わせのときにバッチ自身の軌跡から読み取った八つの目印です。すなわち、第一段階の終わりの回収タンクの液位（\\"
+" ``Level1``\\ ）、第一段階と第二段階の終わりの乾燥機の温度（\\ ``Temp1`` と ``Temp2``\\ 。後者が最高温度）、昇温段階と冷却段階の長さ（\\ "
+"``Time2``\\ 、\\ ``Time3``\\ ）、高速撹拌の長さ（\\ ``Time4``\\ ）、昇温の傾き（\\ ``TempSlope``\\ ）、そして ``Time1`` "
+"です。元の研究では、\\ ``Time1`` は第一段階の長さです。公開されているワークブックでは、どのバッチでも ``Time2`` と ``Time3`` "
+"の和に等しいので、このブロックには独立な列が八つあり、第一段階の長さは含まれていません。これらの目印は軌跡から読み取ったものなので、このブロックと軌跡のブロックには共通の情報があります。昇温段階と冷却段階の長さは"
+" ``ClockTime`` が記録しているものであり、最高温度は乾燥機の温度の最大値です。下のマルチブロックモデルでは、この共通の変動の寄与が二つのブロックに分けられます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ":math:`\\mathbf{X}`, the ten trajectories over the batch, and an eleventh described below."
+msgstr ":math:`\\mathbf{X}`\\ ：バッチ全体にわたる十個の軌跡と、後で説明する十一個目の軌跡。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Y}`, eight final quality attributes: seven numbered attributes, ``Y1`` to ``Y11`` "
+"with gaps, and the residual solvent concentration ``SolventConc``. The original study had eleven; "
+"the public workbook carries these eight."
+msgstr ""
+":math:`\\mathbf{Y}`\\ ：八つの最終的な品質特性。\\ ``Y1`` から ``Y11`` まで、途中に欠番のある七つの番号付きの特性と、残留溶媒濃度 "
+"``SolventConc``\\ 。元の研究には十一個ありましたが、公開されているワークブックにはこの八つがあります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks side by side: two flat blocks with one row per batch for the chemistry and the "
+"operating conditions, a three-way block of trajectories with batches, variables and time as its "
+"dimensions, and a flat block of final properties."
+msgstr "並べて示した四つのブロック。化学特性と運転条件の、バッチごとに一行の二つの平らなブロック。バッチ、変数、時間を次元とする、軌跡の三次元のブロック。最終的な特性の平らなブロック。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks: two blocks with one row per batch describing its incoming chemistry and its "
+"operation, the three-way block of trajectories, and the block of final properties."
+msgstr "四つのブロック。原料の化学特性と運転を表す、バッチごとに一行の二つのブロック、軌跡の三次元のブロック、そして最終的な特性のブロックです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The questions are those a plant engineer or operator asks, in the order they ask them:"
+msgstr "問いは、工場の技術者や作業員が尋ねるもので、尋ねる順に並べています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What does product quality look like, and do the batches fall into groups?"
+msgstr "製品の品質はどのような様子か。バッチはいくつかの群に分かれるか。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain it?"
+msgstr "化学特性と運転条件で、それを説明できるか。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What do the trajectories add?"
+msgstr "軌跡を加えると、何が分かるか。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Which batches deserve a closer look?"
+msgstr "詳しく調べるべきバッチはどれか。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study answers with a sequence of two-component models: a PCA on quality, PLS models "
+"from the initial conditions, and a batch PLS from the trajectories. This page follows the same "
+"order and adds the multiblock versions:"
+msgstr ""
+"元の研究は、二成分のモデルをいくつか順に使って、これらの問いに答えています。品質についての PCA、初期条件からの PLS モデル、そして軌跡からのバッチ PLS "
+"です。このページでも同じ順序に従い、マルチブロックのモデルを加えます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A PCA on the quality block."
+msgstr "品質のブロックの PCA。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from the chemistry block and from the operating-condition block to the quality block."
+msgstr "化学特性のブロックから品質のブロックへの PLS モデルと、運転条件のブロックから品質のブロックへの PLS モデル。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A multiblock PLS on the two blocks together."
+msgstr "この二つのブロックを合わせたマルチブロック PLS。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch PCA and a batch PLS on the trajectories."
+msgstr "軌跡のバッチ PCA とバッチ PLS。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch multiblock PLS that joins all three blocks."
+msgstr "三つのブロックすべてを結び付けるバッチマルチブロック PLS。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The data"
+msgstr "データ"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The `batch dryer dataset <https://openmv.net/info/batch-dryer>`_ holds the four blocks for 59 "
+"batches, numbered 2 to 71 with gaps. The plant record has 71 batches; the original study removed "
+"12 as outliers in its quality PCA, and the public workbook holds the remaining 59. The numbering "
+"encodes the plant's classification, good up to 33, abnormal to 61 and high in residual solvent "
+"beyond, which plays no part in the models and appears on the score plots only as a colour and "
+"marker shape."
+msgstr ""
+"`batch dryer データセット <https://openmv.net/info/batch-dryer>`__ には、59 個のバッチの四つのブロックが入っています。バッチの番号は 2 "
+"から 71 までで、途中に欠番があります。工場の記録には 71 個のバッチがありました。元の研究では、品質の PCA でそのうち 12 "
+"個を外れ値として取り除いており、公開されているワークブックには残りの 59 個があります。番号は工場による分類を表しています。33 までが良好、61 "
+"までが異常、それより後は残留溶媒が多いものです。この分類はモデルでは使わず、スコアプロットの色と印の形にだけ現れます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch durations vary widely, so the trajectories were aligned phase by phase to 325 samples in "
+"all: 175 for solvent collection, 75 for the ramp and 75 for cooling. The first two phases were "
+"aligned against a maturity variable, a quantity that rises steadily through the phase, first the "
+"collector tank level and then the dryer temperature, and the cooling phase linearly in time. The "
+"first phase ends at sample 175 and the ramp at 249."
+msgstr ""
+"バッチの長さは大きく異なるので、軌跡は段階ごとに位置を合わせ、全部で 325 サンプルにしています。溶媒の回収が 175、昇温が 75、冷却が 75 です。最初の二つの段階は、成熟度変数（\\ "
+"*maturity variable*\\ "
+"）、つまり、その段階を通して着実に増えていく量に合わせています。最初は回収タンクの液位、次は乾燥機の温度です。冷却段階は時間について線形に合わせています。第一段階はサンプル 175 で、昇温は "
+"249 で終わります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Within the phase it aligns, a maturity variable is resampled at equal steps of its own range, so "
+"after alignment it is a straight line to the batch's own end value. The collector-level columns of"
+" the first phase therefore all carry one number per batch, ``Level1``, and the dryer-temperature "
+"columns of the ramp carry two, ``Temp1`` and ``Temp2``."
+msgstr ""
+"成熟度変数は、それを使って位置を合わせる段階の中で、自身の範囲を等間隔に区切った点で再サンプリングされます。そのため、位置合わせの後は、そのバッチの最後の値に向かう直線になります。したがって、第一段階の回収タンクの液位の列は、どれもバッチごとに一つの数値"
+" ``Level1`` だけを表し、昇温段階の乾燥機の温度の列は、二つの数値 ``Temp1`` と ``Temp2`` を表します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``ClockTime``, the wall-clock time at each aligned sample, is the eleventh trajectory. It records "
+"how much each batch was stretched or compressed, so a batch whose ramp took longer than usual has "
+"a ``ClockTime`` rising faster over that phase. The aligned trajectories are those of the original "
+"study, and ``load_dryer`` bundles the same dryer's unaligned trajectories, so the batches can be "
+"drawn before and after. (`batch_dtw <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`_ aligns raw batch data by dynamic "
+"time warping, a different method, and is not used here.)"
+msgstr ""
+"十一個目の軌跡は ``ClockTime`` "
+"で、位置を合わせたそれぞれのサンプルでの実時間です。それぞれのバッチがどれだけ引き伸ばされたか、または縮められたかを記録しているので、昇温に通常より長くかかったバッチでは、その段階で "
+"``ClockTime`` がより速く増えます。位置合わせ後の軌跡は元の研究のものです。\\ ``load_dryer`` "
+"には、同じ乾燥機の位置合わせ前の軌跡も含まれているので、位置合わせの前と後のバッチを描くことができます。（\\ `batch_dtw "
+"<https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`__ "
+"は、生のバッチのデータを動的時間伸縮法でそろえるもので、これは別の方法であり、ここでは使っていません。）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Thirteen batches have no, or almost no, chemistry measurements (eight have none, five have two of "
+"the eleven) and are left out; ``load_fmc`` lists them as ``missing_chemistry``, and 46 remain. The"
+" original study left out fifteen on the same ground and worked with 44 batches, so the models on "
+"this page are fitted to a slightly larger set than the ones it reports."
+msgstr ""
+"十三個のバッチには化学特性の測定値がまったく、またはほとんどないので（八個にはまったくなく、五個には十一個のうち二つしかない）、除いています。\\ ``load_fmc`` はこれらを "
+"``missing_chemistry`` として示し、46 個が残ります。元の研究では、同じ理由で十五個を除き、44 "
+"個のバッチを使いました。したがって、このページのモデルは、元の研究が報告しているモデルよりも少し大きいデータに当てはめています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"One quality attribute, ``Y2``, is missing for 18 of the 46 batches. One other quality cell, one "
+"chemistry cell and samples in the trajectories of ten batches are also missing."
+msgstr ""
+"品質特性の一つ ``Y2`` は、46 個のバッチのうち 18 個で欠けています。そのほかに、品質のセルが一つ、化学特性のセルが一つ、そして十個のバッチの軌跡のサンプルも欠けています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``PCA``, ``PLS`` and `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`_ estimators handle missing values "
+"through the :ref:`NIPALS algorithm <LVM_PCA_NIPALS_algorithm>`, so this case study uses them on "
+"the unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data."
+msgstr ""
+"推定器 ``PCA``\\ 、\\ ``PLS``\\ 、\\ `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`__ は、\\ :ref:`NIPALS アルゴリズム "
+"<LVM_PCA_NIPALS_algorithm>`\\ によって欠測値を扱います。そのため、この事例研究では、展開した軌跡にこれらを使います。\\ ``BatchPCA`` と "
+"``BatchPLS`` には、欠測のないデータが必要です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels. Left, the dryer temperature of 59 batches against clock time: the traces end "
+"anywhere between 93 and 200 time units, with the shortest batch in aqua finishing while the "
+"longest, in orange, is still heating. Middle, the same batches against aligned sample: every trace"
+" now runs to 325 samples and the temperature ramps line up at the phase end. Right, the clock time"
+" at each aligned sample: the shortest batch rises almost as a straight line, the longest jumps "
+"steeply at the first phase end, and the rest lie between them."
+msgstr ""
+"三つのパネル。左は、59 個のバッチの乾燥機の温度を実時間に対して示したもの。線の終わりは 93 から 200 "
+"時間単位の間でばらばらで、青緑色の最も短いバッチが終わるとき、オレンジ色の最も長いバッチはまだ加熱中である。中央は、同じバッチを位置合わせ後のサンプルに対して示したもの。どの線も 325 "
+"サンプルまであり、昇温は段階の終わりでそろっている。右は、位置合わせ後のそれぞれのサンプルでの実時間。最も短いバッチはほぼ直線で増え、最も長いバッチは第一段階の終わりで急に跳ね上がり、ほかはその間にある。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What the alignment did. Left: the dryer temperature against clock time, as recorded. The batches "
+"end anywhere between 93 and 200 time units, so the same clock reading means a different stage of "
+"the recipe in each one; the shortest, a middling and the longest batch are drawn in colour. "
+"Middle: after alignment every batch runs to 325 samples and the ramps line up, which is what lets "
+"one column of the unfolded matrix hold the same event for every batch. Right: the clock time at "
+"each aligned sample is the record of the stretching, and it is kept as a trajectory of the model."
+msgstr ""
+"位置合わせの働き。左：記録されたままの、実時間に対する乾燥機の温度。バッチの終わりは 93 から 200 "
+"時間単位の間でばらばらなので、同じ時刻でも、レシピのどの段階にあたるかはバッチによって異なります。最も短いバッチ、中くらいのバッチ、最も長いバッチに色を付けています。中央：位置合わせの後は、どのバッチも"
+" 325 "
+"サンプルまであり、昇温がそろっています。これによって、展開した行列の一つの列が、どのバッチについても同じ出来事を表すようになります。右：位置合わせ後のそれぞれのサンプルでの実時間は、引き伸ばしの記録であり、モデルの軌跡の一つとして残します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batch 20 in orange, with dashed vertical lines at"
+" the ends of the first two phases; the dryer pressure of batch 20 runs above the other batches "
+"through the first 175 samples, its dryer temperature sits well above them over the same span, and "
+"its ClockTime rises steeply between samples 200 and 240."
+msgstr ""
+"46 個のバッチの四つの軌跡を灰色で、バッチ 20 をオレンジ色で示し、最初の二つの段階の終わりに縦の破線を引いた図。最初の 175 サンプルを通して、バッチ 20 "
+"の乾燥機の圧力はほかのバッチより高く、乾燥機の温度も同じ区間でほかよりずっと高い。ClockTime はサンプル 200 から 240 の間で急に増える。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batch 20 (orange) drawn on top. Its dryer pressure"
+" ran above the other batches for the whole solvent-collection phase, and its dryer temperature sat"
+" well above them over the same phase. Its ``ClockTime`` rises steeply between samples 200 and 240,"
+" where its temperature ramp took longer than usual. The gaps in the orange line are missing "
+"samples. The vertical dashed lines mark the ends of the first two phases, at samples 175 and 249."
+msgstr ""
+"46 個のバッチの四つの軌跡（灰色）の上に、バッチ "
+"20（オレンジ色）を描いたもの。溶媒の回収の段階全体を通して、乾燥機の圧力はほかのバッチより高く、乾燥機の温度も同じ段階でほかよりずっと高くなっています。\\ ``ClockTime`` "
+"は、昇温に通常より長くかかったサンプル 200 から 240 の間で急に増えています。オレンジ色の線の切れ目は、欠けているサンプルです。縦の破線は、最初の二つの段階の終わり、サンプル 175 と "
+"249 を示します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20, chosen for the overlay, is one to keep in mind; the plant classed it good. Its dryer "
+"temperature averaged 33.8 °C over the solvent-collection phase against 23.7 °C for the other "
+"batches. The original study gives the temperatures in degrees Celsius, the dryer pressure in mmHg,"
+" the collector level in percent fill and the agitator speed in RPM. It does not give the unit of "
+"the differential pressure or the sampling interval; these are written as units on this page."
+msgstr ""
+"重ねた図のために選んだバッチ 20 は、覚えておくべきバッチです。工場はこれを良好に分類しました。溶媒の回収の段階での乾燥機の温度の平均は、ほかのバッチの 23.7 °C に対して 33.8 °C"
+" でした。元の研究では、温度は摂氏、乾燥機の圧力は mmHg、回収タンクの液位は充填率（パーセント）、撹拌機の回転速度は RPM "
+"で示されています。差圧の単位とサンプリングの間隔は示されていないので、このページでは units（単位）と書いています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Product quality on its own"
+msgstr "製品の品質だけを見る"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Product quality is a multivariate property. A :ref:`PCA <SECTION_PCA>` on the eight quality "
+"attributes shows how the batches group in quality space before any process data are involved. Its "
+"score plot, like every one on this page, draws the 95% ellipse for the batches the model was "
+"fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"製品の品質は多変量の性質です。八つの品質特性の :ref:`PCA <SECTION_PCA>` "
+"を行うと、プロセスのデータを使う前に、品質の空間でバッチがどのような群に分かれるかが分かります。このページのほかのスコアプロットと同じように、このスコアプロットにも、モデルの当てはめに使ったバッチのための"
+" 95% の楕円を描いています（\\ :ref:`限界がどの観測を判断するものか <LVM-Hotellings-T2-judged-rows>`\\ ）。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the two-component PCA on the quality block, coded by the plant's "
+"classification with blue circles for good, purple triangles for abnormal and gold squares for high"
+" solvent, the abnormal batches mostly at negative t1 and batches 61 and 14 at opposite ends; "
+"right, their contributions to t1 for each quality attribute on alternately shaded positions, "
+"mirror images, with no bar for the missing Y2 of batch 61."
+msgstr ""
+"左は、品質のブロックの二成分の PCA のスコアで、工場による分類を、青い丸（良好）、紫色の三角形（異常）、金色の四角（溶媒が多い）で示す。異常なバッチはほとんどが t1 の負の側にあり、バッチ "
+"61 と 14 は両端にある。右は、この二つのバッチの t1 への寄与を品質特性ごとに示したもので、背景を交互に薄く塗ってある。二つは鏡に映したような形で、バッチ 61 の欠けている Y2 "
+"には棒がない。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the two-component PCA on the quality block, coded by the plant's classification "
+"(blue circles good, purple triangles abnormal, gold squares high solvent); batches 61 (orange) and"
+" 14 (aqua) are at opposite ends of :math:`t_1`. Right: their contributions to :math:`t_1`, "
+"attribute by attribute, mirror each other in ``Y1``, ``Y4``, ``Y6`` and ``Y10``. ``Y2`` is missing"
+" for batch 61 and has no bar."
+msgstr ""
+"左：品質のブロックの二成分の PCA のスコアを、工場による分類とともに示したもの（青い丸は良好、紫色の三角形は異常、金色の四角は溶媒が多い）。バッチ 61（オレンジ色）と 14（青緑色）は "
+":math:`t_1` の両端にあります。右：\\ :math:`t_1` への二つのバッチの寄与を特性ごとに示したもの。\\ ``Y1``\\ 、\\ ``Y4``\\ 、\\ ``Y6``\\"
+" 、\\ ``Y10`` では、互いに鏡に映したような形です。バッチ 61 では ``Y2`` が欠けているので、棒がありません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components explain 70.3% of the quality block, and the first separates the batches by class. "
+"Of the 17 abnormal batches 15 have a negative :math:`t_1`, 21 of the 23 good ones a positive "
+":math:`t_1`, and the six high in residual solvent are positive on both components."
+msgstr ""
+"二つの成分は品質のブロックの 70.3% を説明し、一つ目の成分がバッチを分類ごとに分けています。17 個の異常なバッチのうち 15 個は :math:`t_1` が負、23 "
+"個の良好なバッチのうち 21 個は :math:`t_1` が正で、残留溶媒が多い六つのバッチは両方の成分で正です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 61 and 14, one from each of the first two groups, mirror each other in four attributes, "
+"with ``Y1`` and ``Y6`` low and ``Y4`` and ``Y10`` high in the abnormal batch, and the other way "
+"round in the good one. Batch 61 is also high in ``Y11``, its largest contribution, which batch 14 "
+"does not mirror. The first component contrasts ``Y1`` and ``Y6`` with ``Y2``, ``Y4``, ``Y10`` and "
+"``Y11`` rather than giving a general level of quality."
+msgstr ""
+"バッチ 61 と 14 は、最初の二つの群からそれぞれ一つずつ選んだもので、四つの特性で鏡に映したような関係にあります。異常なバッチでは ``Y1`` と ``Y6`` が低く、\\ ``Y4``"
+" と ``Y10`` が高く、良好なバッチではその逆です。バッチ 61 では ``Y11`` も高く、これが最も大きい寄与ですが、バッチ 14 "
+"にはそれに対応するものがありません。一つ目の成分は、品質の全体的な水準を表すのではなく、\\ ``Y1`` と ``Y6`` を、\\ ``Y2``\\ 、\\ ``Y4``\\ 、\\ "
+"``Y10``\\ 、\\ ``Y11`` と対比させるものです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "How many components does the quality block support?"
+msgstr "品質のブロックはいくつの成分を支えられるか"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The fit improves with every component added, so it cannot answer this on its own. What settles it "
+"is whether a component helps predict a value the model has not seen. Each measured cell of the "
+"quality block is held out in turn, in seven groups, and predicted from a model fitted without it; "
+"the average over fifty different groupings is :math:`Q^2` (:ref:`choosing the number of components"
+" <LVM_number_of_components>`)."
+msgstr ""
+"当てはまりは成分を加えるたびに良くなるので、それだけではこの問いに答えられません。答えを決めるのは、モデルが見ていない値を予測するのに、その成分が役立つかどうかです。品質のブロックの測定されたセルを七つのグループに分けて順に取り置き、それを使わずに当てはめたモデルで予測します。これを五十通りのグループ分けについて平均したものが"
+" :math:`Q^2` です（\\ :ref:`成分の数の選び方 <LVM_number_of_components>`\\ ）。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Packages differ in how they cross-validate a PCA, so a :math:`Q^2` computed elsewhere on this same"
+" block will not match the one below. :ref:`Two schemes compared on one data set "
+"<LVM_q2_across_packages>` shows how far apart they can sit."
+msgstr ""
+"PCA の交差検証の方法はソフトウェアによって異なるので、同じブロックについてほかのソフトウェアで計算した :math:`Q^2` は、下の値とは一致しません。\\ "
+":ref:`一つのデータセットで二つの方式を比べた例 <LVM_q2_across_packages>`\\ に、どれほど離れることがあるかを示しています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The quality block, as a cumulative percentage. :math:`R^2` is the fit to the 46 batches; "
+":math:`Q^2` predicts each measured cell from a model fitted without it."
+msgstr ""
+"品質のブロックについての累積の割合（パーセント）。\\ :math:`R^2` は 46 個のバッチへの当てはまりです。\\ :math:`Q^2` "
+"は、それぞれの測定されたセルを、それを使わずに当てはめたモデルで予測したものです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Components"
+msgstr "成分の数"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2`"
+msgstr "累積の :math:`R^2`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2`"
+msgstr "累積の :math:`Q^2`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two columns part company immediately. :math:`Q^2` is highest at one component, lower at two, "
+"and negative from three, which says that a model with three components predicts a held-out cell "
+"worse than that attribute's own average would. The eight attributes share one direction of common "
+"variation and little more."
+msgstr ""
+"二つの列は、最初から離れています。\\ :math:`Q^2` "
+"は一成分で最も高く、二成分で下がり、三成分からは負になります。つまり、三成分のモデルによる取り置いたセルの予測は、その特性自身の平均を使うよりも悪いということです。八つの特性には、共通の変動の方向が一つあり、それ以外にはほとんどありません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two-component PCA on the quality block is therefore one component past what that block "
+"supports on its own. It is kept because every model in this case study is read at two components, "
+"which is what makes them comparable with each other, and because a score plot needs a second axis,"
+" along which the six batches high in residual solvent sit apart from the rest. Where the aim is a "
+"single number for how much structure the block holds, one component is what the cross-validation "
+"supports."
+msgstr ""
+"したがって、品質のブロックの二成分の PCA "
+"は、このブロックだけで支えられる数より成分が一つ多いことになります。それでも二成分にするのは、この事例研究ではどのモデルも二成分で読み取り、それによって互いに比べられるようにしているからです。また、スコアプロットには二つ目の軸が必要で、残留溶媒が多い六つのバッチは、その軸に沿ってほかから離れています。このブロックにどれだけの構造があるかを一つの数で表すことが目的であれば、交差検証が支えるのは一成分です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain quality?"
+msgstr "化学特性と運転条件で品質を説明できるか"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from each of the two blocks to the quality block answers this question one block at a "
+"time, first from the incoming chemistry :math:`\\mathbf{Z}_\\text{chem}` and then from the "
+"operating conditions :math:`\\mathbf{Z}_\\text{op}`."
+msgstr ""
+"二つのブロックのそれぞれから品質のブロックへの PLS モデルを作ると、この問いに一つのブロックずつ答えることができます。最初は原料の化学特性 "
+":math:`\\mathbf{Z}_\\text{chem}` から、次に運転条件 :math:`\\mathbf{Z}_\\text{op}` からです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each of the two blocks alone explains about a quarter of the quality block after two components, "
+"the operating conditions more than the chemistry, the same order the original study found."
+msgstr "二つのブロックは、それぞれ単独では、二成分の後で品質のブロックの約四分の一を説明します。運転条件のほうが化学特性より多く説明し、これは元の研究が見つけた順序と同じです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, after one and after two components. :math:`R^2_Y` "
+"is the fit to the 46 batches on the scaled quality block; :math:`Q^2_Y` is the held-out "
+"counterpart, averaged over the eight attributes so that each counts equally, as it does in "
+":math:`R^2_Y`. Data is held out in seven groups, and the held-out column says what a group is: "
+"whole batches for the two PLS models, averaged over ten groupings, and single cells for the PCA, "
+"averaged over fifty."
+msgstr ""
+"説明された品質を、一成分の後と二成分の後の累積の割合（パーセント）で示したもの。\\ :math:`R^2_Y` は、46 個のバッチの、スケーリングした品質のブロックへの当てはまりです。\\ "
+":math:`Q^2_Y` は、取り置いたデータでのこれに対応する値で、\\ :math:`R^2_Y` "
+"と同じようにどの特性も等しく扱われるように、八つの特性について平均しています。データは七つのグループに分けて取り置きます。「取り置くもの」の列は、グループが何からなるかを示します。二つの PLS "
+"モデルではバッチ全体で、十通りのグループ分けについて平均しています。PCA では個々のセルで、五十通りについて平均しています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Model"
+msgstr "モデル"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Quality explained from"
+msgstr "品質を説明するもの"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Held out"
+msgstr "取り置くもの"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2_Y`"
+msgstr "累積の :math:`R^2_Y`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2_Y`"
+msgstr "累積の :math:`Q^2_Y`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PCA on quality"
+msgstr "品質の PCA"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the quality block itself"
+msgstr "品質のブロックそのもの"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cells"
+msgstr "セル"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{chem}`"
+msgstr ":math:`\\mathbf{Z}_\\text{chem}` からの PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the incoming chemistry"
+msgstr "原料の化学特性"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "batches"
+msgstr "バッチ"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{op}`"
+msgstr ":math:`\\mathbf{Z}_\\text{op}` からの PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the operating conditions"
+msgstr "運転条件"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first row answers a different question from the other two, and the gap between them is not a "
+"ranking. A PCA describes the quality block using that same block, so its number says how strongly "
+"the eight attributes co-vary with each other. The two PLS models predict those attributes from a "
+"separate block of process data, which is the harder task, and every later model on this page is "
+"measured the same way."
+msgstr ""
+"最初の行は、ほかの二つの行とは異なる問いに答えるもので、その間の差は順位を表しません。PCA "
+"は、品質のブロックを、そのブロック自身を使って表すので、その数値は、八つの特性が互いにどれだけ強く一緒に変動するかを示します。二つの PLS "
+"モデルは、プロセスのデータからなる別のブロックからこれらの特性を予測します。これはより難しい課題であり、このページの後のモデルもすべて同じ方法で評価します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The held-out column carries as much as the numbers beside it. A PCA can be cross-validated by "
+"holding out whole batches, but the held-out batch supplies the scores that rebuild it. The value "
+"then measures how closely a batch reproduces itself, and reaches 100% once the number of "
+"components equals the number of attributes."
+msgstr ""
+"「取り置くもの」の列は、その横の数値と同じくらい重要です。PCA "
+"の交差検証では、バッチ全体を取り置くこともできますが、その場合、取り置いたバッチを再構成するためのスコアは、そのバッチ自身から得ることになります。すると、得られる値は、バッチが自分自身をどれだけよく再現するかを測るものになり、成分の数が特性の数と等しくなると"
+" 100% に達します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Holding out single cells keeps the estimate independent of the value it predicts, and asks how "
+"well one attribute is predicted from the other seven of the same batch."
+msgstr "個々のセルを取り置くと、推定値が、予測する値とは独立になります。この方法は、同じバッチのほかの七つの特性から、一つの特性をどれだけよく予測できるかを問うものです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two PLS rows in the table hold out whole batches, and are comparable with each other and with "
+"every later model. The PCA row in the table is a different measurement that happens to share the "
+"column."
+msgstr ""
+"表の二つの PLS の行は、バッチ全体を取り置いているので、互いに、また後のすべてのモデルと比べることができます。表の PCA の行は別の種類の測定であり、たまたま同じ列に入っているだけです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`Q^2_Y` columns are far below the fits. Held out of the fit, neither block predicts more"
+" than 3.3% of the quality block at any of the five groupings tried, and the second component takes"
+" both below zero: it adds to the fit of each block and nothing to the prediction of either."
+msgstr ""
+":math:`Q^2_Y` の列は、当てはまりよりずっと低い値です。取り置いたデータについては、試した五通りのグループ分けのどれでも、品質のブロックの 3.3% "
+"より多くを予測するブロックはありません。また、二つ目の成分を加えると、どちらもゼロより小さくなります。この成分は、それぞれのブロックの当てはまりを良くしますが、どちらの予測にも役立ちません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20 stands out in the operating-condition score plot, put there by the recipe timings and the"
+" temperature slope. It is the batch whose temperature ramp took longer in the trajectory overlay."
+msgstr "バッチ 20 は運転条件のスコアプロットで目立ちます。その原因は、レシピの各時間と温度の傾きです。これは、軌跡を重ねた図で、昇温に長くかかっていたバッチです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification, with batch 20 as an orange circle at the lower left well outside the confidence "
+"ellipse and batches 61 and 14 labelled inside the cloud. Right, batch 20's contribution to the "
+"first component, variable by variable: the two recipe timings Time2 and Time4 and the temperature "
+"slope are large and negative, the others near zero."
+msgstr ""
+"左は、運転条件から品質への PLS のスコアを、工場による分類とともに示したもの。バッチ 20 は左下のオレンジ色の丸で、信頼楕円の外に大きく外れており、バッチ 61 と 14 "
+"は点の群れの中にあり、ラベルが付いている。右は、一つ目の成分へのバッチ 20 の寄与を変数ごとに示したもの。レシピの二つの時間 Time2 と "
+"Time4、および温度の傾きは大きな負の値で、ほかはゼロに近い。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification. Batch 20 (orange) lies well outside the confidence ellipse. Right: what puts it "
+"there, variable by variable. Two of the recipe timings and the temperature slope carry the batch's"
+" first-component score; the dryer temperature at the end of the first phase and the peak "
+"temperature contribute little."
+msgstr ""
+"左：運転条件から品質への PLS のスコアを、工場による分類とともに示したもの。バッチ "
+"20（オレンジ色）は信頼楕円の外に大きく外れています。右：そこに位置する原因を変数ごとに示したもの。このバッチの一つ目の成分のスコアの大部分は、レシピの二つの時間と温度の傾きによるものです。第一段階の終わりの乾燥機の温度と、最高温度の寄与はわずかです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The peak temperature (``Temp2``) carries almost no weight in this model, as the original study "
+"also found. It is the variable the operators adjusted to correct quality, so its relationship with"
+" quality in these data mixes its own effect with that of the disturbances it was moved to cancel. "
+"A small weight here does not say that it has a small effect."
+msgstr ""
+"最高温度（\\ ``Temp2``\\ "
+"）は、元の研究でも分かっていたように、このモデルではほとんど重みをもちません。これは、作業員が品質を修正するために調整した変数です。したがって、このデータでの品質との関係には、最高温度自身の影響と、それを動かして打ち消そうとした外乱の影響とが混ざっています。ここで重みが小さいからといって、最高温度の影響が小さいとは言えません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Both blocks together: multiblock PLS"
+msgstr "二つのブロックを一緒に：マルチブロック PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Multiblock PLS fits one set of components to several X blocks at once. Each block gets its own "
+"block scores and block weights, and those block scores combine into a super score, one number per "
+"batch per component, through super weights that say how much each block pulls."
+msgstr ""
+"マルチブロック PLS は、いくつかの X ブロックに、一組の成分を同時に当てはめます。それぞれのブロックには、自身のブロックスコア（\\ *block scores*\\ ）とブロック重み（\\"
+" *block weights*\\ ）があります。ブロックスコアは、スーパー重み（\\ *super weights*\\ ）によってスーパースコア（\\ *super score*\\ "
+"）にまとめられ、バッチごと、成分ごとに一つの数値になります。スーパー重みは、それぞれのブロックの影響の大きさを示します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``MBPLS`` class scales each block on its own and then divides it by the square root of its "
+"number of columns, so no block dominates merely because it is wider. The super-score plot shows "
+"the batches in the combined space, and the :math:`R^2` per block says how much of each block the "
+"components describe."
+msgstr ""
+"``MBPLS`` "
+"クラスは、ブロックごとにスケーリングした後、列の数の平方根で割ります。そのため、幅が広いというだけで支配的になるブロックはありません。スーパースコアプロットは、結び付けた空間でのバッチの位置を示し、ブロックごとの"
+" :math:`R^2` は、成分がそれぞれのブロックをどれだけ表しているかを示します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Six panels in three columns: the super scores of the multiblock PLS on the chemistry and "
+"operating-condition blocks, coded by classification, with batch 20 at the upper right, above the "
+"super weights of the two components, larger for the operating-condition block on both; the "
+"chemistry block scores, where batch 20 sits inside the cloud of batches, above the chemistry block"
+" weights; and the operating-condition block scores, where batch 20 sits far outside, above the "
+"operating-condition block weights."
+msgstr ""
+"三列に並んだ六つのパネル。化学特性と運転条件のブロックのマルチブロック PLS のスーパースコアを分類とともに示したもので、バッチ 20 "
+"は右上にある。その下は二つの成分のスーパー重みで、どちらの成分でも運転条件のブロックのほうが大きい。化学特性のブロックスコアでは、バッチ 20 "
+"はバッチの点の群れの中にあり、その下に化学特性のブロック重みがある。運転条件のブロックスコアでは、バッチ 20 は遠く外れていて、その下に運転条件のブロック重みがある。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left column: super scores of the multiblock PLS on the chemistry and operating-condition blocks, "
+"coded by the plant's classification, with batch 20 (orange) at the upper right, and below them the"
+" super weights of the two components. Middle and right columns: the chemistry block and the "
+"operating-condition block, each with its block scores above the block weights that define them. "
+"Batch 20 sits inside the cloud of batches in the chemistry block and far outside it in the "
+"operating-condition block."
+msgstr ""
+"左の列：化学特性と運転条件のブロックのマルチブロック PLS のスーパースコアを、工場による分類とともに示したもの。バッチ "
+"20（オレンジ色）は右上にあります。その下は二つの成分のスーパー重みです。中央と右の列：化学特性のブロックと運転条件のブロック。それぞれ、上がブロックスコア、下がそれを定めるブロック重みです。バッチ"
+" 20 は、化学特性のブロックではバッチの点の群れの中にあり、運転条件のブロックでは遠く外れています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Together the two blocks explain 36.4% of the quality block after two components, more than either "
+"alone, and the super weights give the operating conditions the larger pull on both. The block "
+"scores make the same point for a single batch. Batch 20 sits inside the cloud in the chemistry "
+"block and far outside it in the operating-condition block. Along the two components of each, it is"
+" unusual in its operation and not in its chemistry; what those components leave in the chemistry "
+"block's residual is not examined here."
+msgstr ""
+"二つのブロックを合わせると、二成分の後で品質のブロックの 36.4% "
+"を説明します。これは、どちらか一方だけの場合より多く、スーパー重みを見ると、どちらの成分でも運転条件の影響のほうが大きくなっています。ブロックスコアは、一つのバッチについて同じことを示しています。バッチ"
+" 20 "
+"は、化学特性のブロックでは点の群れの中にあり、運転条件のブロックでは遠く外れています。それぞれの二つの成分に沿って見ると、このバッチが通常と異なるのは運転であって、化学特性ではありません。これらの成分が化学特性のブロックの残差に何を残しているかは、ここでは調べません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to "
+"4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out "
+"value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks "
+"together buy: a prediction that is still weak, but higher than either block gives alone. With only"
+" 46 batches, the standard error of each of these held-out values is at least as large as the value"
+" itself, so none of the three is clearly above zero."
+msgstr ""
+"二つ目の成分によって、当てはまりは 29.2% から 36.4% に上がり、取り置いたデータでの値は 8.6% から 4.5% "
+"に下がります。一成分では、二つのブロックを結び付けることで、当てはまりは 20.7% から 29.2% に、取り置いたデータでの値は 1.3% から 8.6% "
+"に上がります（ほかの四通りのグループ分けでは約 10% "
+"まで上がります）。二つのブロックを合わせることで得られるのは、このような予測です。まだ弱いものですが、どちらか一方のブロックだけによる予測よりは高くなっています。バッチは 46 "
+"個しかないので、取り置いたデータでのこれらの値の標準誤差は、どれも値そのものと同じかそれ以上です。したがって、三つの値のどれも、ゼロより明らかに大きいとは言えません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the chemistry and operating-condition blocks "
+"used together, added to the earlier table. The multiblock row holds out whole batches, as the two "
+"single-block rows above do, and all three held-out values weight the eight attributes equally, so "
+"the three are read against each other. The held-out column reads as in that table."
+msgstr ""
+"説明された品質を累積の割合（パーセント）で示したもの。化学特性と運転条件のブロックを一緒に使った場合を、前の表に加えています。マルチブロックの行は、上の二つの単一ブロックの行と同じようにバッチ全体を取り置いており、取り置いたデータでの三つの値は、どれも八つの特性に等しい重みを付けています。したがって、この三つは互いに比べることができます。「取り置くもの」の列の意味は、前の表と同じです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Multiblock PLS on :math:`\\mathbf{Z}`"
+msgstr ":math:`\\mathbf{Z}` のマルチブロック PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "both blocks together"
+msgstr "二つのブロックを一緒に"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The trajectories alone"
+msgstr "軌跡だけを見る"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``dict_to_wide`` unfolds the trajectories batchwise, one row per batch of 11 tags by 325 samples, "
+"3575 columns, the layout ``BatchPCA`` uses internally. Two of those columns, the collector level "
+"and the clock time at the first sample, hold the same value in every batch; the models warn about "
+"them and leave them out. The eleventh tag is ``ClockTime``, so how fast each batch moved through "
+"each phase is part of what the models see."
+msgstr ""
+"``dict_to_wide`` は、軌跡をバッチ方向に展開します。一つのバッチが、11 個の変数と 325 個のサンプルからなる一つの行、つまり 3575 列になります。これは "
+"``BatchPCA`` "
+"が内部で使う配置です。このうち二つの列、すなわち最初のサンプルでの回収タンクの液位と実時間は、どのバッチでも同じ値です。モデルはこれらについて警告を出し、除きます。十一個目の変数は "
+"``ClockTime`` なので、それぞれのバッチが各段階をどれだけ速く進んだかも、モデルが見るものの一部です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores and the influence plot of the batch PCA on the trajectories, coded by the plant's "
+"classification; batch 20 is outside the confidence ellipse and is the only batch above both "
+"limits, while batches 41 and 51 are above the SPE limit only and batches 10 and 60 above the T2 "
+"limit only."
+msgstr ""
+"軌跡のバッチ PCA のスコアと影響プロットを、工場による分類とともに示す。バッチ 20 は信頼楕円の外にあり、両方の限界を超える唯一のバッチである。バッチ 41 と 51 は SPE "
+"の限界だけを、バッチ 10 と 60 は T2 の限界だけを超えている。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores (left) and Hotelling's :math:`T^2` against the SPE (right) of the batch PCA on the "
+"trajectories, coded by the plant's classification. Batch 20 (orange) is outside the 95% confidence"
+" ellipse and is the only batch above both limits; batches 41 and 51 are above the SPE limit only, "
+"and batches 10 and 60 the :math:`T^2` limit only."
+msgstr ""
+"軌跡のバッチ PCA のスコア（左）と、ホテリングの :math:`T^2` と SPE の図（右）を、工場による分類とともに示したもの。バッチ 20（オレンジ色）は 95% "
+"の信頼楕円の外にあり、両方の限界を超える唯一のバッチです。バッチ 41 と 51 は SPE の限界だけを、バッチ 10 と 60 は :math:`T^2` の限界だけを超えています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components describe 37.6% of the batch-to-batch variation in the trajectories. Batch 20 is the"
+" only batch above both limits: its :math:`T^2` is 2.3 times its limit and its SPE the second "
+"largest of the 46, so it is both unusual along the components and poorly described by them."
+msgstr ""
+"二つの成分は、軌跡のバッチ間の変動の 37.6% を表します。両方の限界を超えるのはバッチ 20 だけです。その :math:`T^2` は限界の 2.3 倍、SPE は 46 "
+"個のうちで二番目に大きくなっています。つまり、このバッチは、成分に沿って通常と異なるだけでなく、成分ではうまく表せません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 41 and 51 are above the SPE limit alone, and batch 47 at 0.99 of it. Batches 10 and 60 are"
+" above the :math:`T^2` limit alone. Two batches above a 95% limit is what that limit allows among "
+"46, so none of these is a finding on its own. Batch 20, above both limits, is."
+msgstr ""
+"バッチ 41 と 51 は SPE の限界だけを超え、バッチ 47 は限界の 0.99 倍です。バッチ 10 と 60 は :math:`T^2` の限界だけを超えています。46 "
+"個のバッチのうち二つが 95% 限界を超えるのは、この限界がもともと許す程度なので、これらのバッチは、それだけでは発見とは言えません。両方の限界を超えるバッチ 20 は、発見と言えます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first loading of the batch PCA over the batch, one panel per tag, with the R2 of every cell "
+"after two components on a second axis in orange and two faint vertical lines at the ends of the "
+"first two phases; the loading is positive and nearly constant for the collector tank level and, "
+"after the first 50 samples, for the clock time, negative through the first phase for the dryer "
+"pressure and the jacket temperature set point, and changes sign within the batch for the dryer "
+"temperature; the R2 is highest for the collector tank level and the clock time and falls in the "
+"cooling phase for most tags."
+msgstr ""
+"バッチ PCA の一つ目のローディングを、バッチの進行に沿って、変数ごとに一つのパネルに描いた図。二成分の後のそれぞれのセルの R2 "
+"を二つ目の軸にオレンジ色で示し、最初の二つの段階の終わりに薄い縦線を引いてある。ローディングは、回収タンクの液位では正でほぼ一定であり、実時間でも最初の 50 "
+"サンプルの後は同じである。乾燥機の圧力とジャケットの温度の設定値では、第一段階を通して負で、乾燥機の温度ではバッチの途中で符号が変わる。R2 "
+"は回収タンクの液位と実時間で最も高く、ほとんどの変数では冷却段階で下がる。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of the batch PCA over the batch (blue), one panel per tag, with the "
+":math:`R^2` of each (tag, time) cell after two components (orange, right-hand axis) and the ends "
+"of the first two phases at samples 175 and 249 (grey). The collector tank level, and the clock "
+"time after the first 50 samples, hold one sign over the whole batch; the dryer pressure, the "
+"jacket temperature set point and the dryer temperature change sign within it."
+msgstr ""
+"バッチの進行に沿った、バッチ PCA のローディング :math:`\\mathbf{p}_1`\\ （青色）。変数ごとに一つのパネルで、二成分の後のそれぞれの（変数、時間）のセルの "
+":math:`R^2`\\ （オレンジ色、右の軸）と、サンプル 175 と 249 にある最初の二つの段階の終わり（灰色）も示しています。回収タンクの液位と、最初の 50 "
+"サンプルの後の実時間は、バッチ全体で同じ符号です。乾燥機の圧力、ジャケットの温度の設定値、乾燥機の温度は、バッチの途中で符号が変わります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch with a high :math:`t_1` ended the first phase with a higher collector level than average, "
+"which the alignment spreads over every sample of that phase, and took more clock time to reach "
+"each sample. Where a loading changes sign the component contrasts the phases, as the dryer "
+"temperature (``D-Temp``) does in going from negative over the first part of the batch to positive "
+"from about sample 130 onwards."
+msgstr ""
+":math:`t_1` "
+"が大きいバッチは、第一段階の終わりの回収タンクの液位が平均より高く（位置合わせによって、これはその段階のすべてのサンプルに広がります）、どのサンプルに達するにも、より長い実時間がかかっています。ローディングの符号が変わるところでは、この成分は段階どうしを対比しています。たとえば、乾燥機の温度（\\"
+" ``D-Temp``\\ ）は、バッチの最初の部分では負で、約サンプル 130 より後では正になります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`R^2` per cell says how much of that cell's batch-to-batch variation the two components "
+"describe, and so where the loadings can be read with confidence. The collector tank level and the "
+"clock time are described best, about 70% of their variance on average; the agitator speed least, "
+"under 10%. Through the first phase the collector level's columns repeat one landmark, ``Level1``, "
+"so its :math:`R^2` there is that of a single number per batch."
+msgstr ""
+"セルごとの :math:`R^2` "
+"は、そのセルのバッチ間の変動のうち、二つの成分が表す部分の大きさを示します。したがって、ローディングをどこで安心して読み取れるかも示します。最もよく表されているのは回収タンクの液位と実時間で、平均して分散の約"
+" 70% です。最も低いのは撹拌機の回転速度で、10% 未満です。第一段階を通して、回収タンクの液位の列は一つの目印 ``Level1`` を繰り返しているので、そこでの :math:`R^2` "
+"は、バッチごとに一つの数値についてのものです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The agitator runs at one of a few fixed speeds, and the alignment places its first switch at the "
+"same sample in every batch, so about three quarters of its columns (250 of 325) carry only noise "
+"once each is scaled to unit variance. A low :math:`R^2` there says the column is noise, not that "
+"the model missed something. The remaining columns, around the later switches, record when each "
+"batch switched, and two components describe little of that."
+msgstr ""
+"撹拌機は、いくつかの決まった回転速度のどれかで運転されます。位置合わせによって、最初の切り替えはどのバッチでも同じサンプルに置かれるので、列の約四分の三（325 列のうち 250 "
+"列）は、分散が一になるようにスケーリングすると、ノイズしか含みません。そこで :math:`R^2` "
+"が低いのは、列がノイズだからであって、モデルが何かを見落としたからではありません。残りの列は、後の切り替えの前後にあり、それぞれのバッチがいつ切り替えたかを記録していますが、二つの成分はそれをほとんど表していません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"For most tags the :math:`R^2` falls in the cooling phase, so the model says little about how the "
+"batches differ there."
+msgstr "ほとんどの変数で、\\ :math:`R^2` は冷却段階で下がります。つまり、冷却段階でバッチがどのように異なるかについて、モデルから分かることはわずかです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A missing cell has no residual and no contribution, so a batch with missing samples still has "
+"contributions wherever it was measured. As in the :ref:`first case study "
+"<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`J = 11` tags"
+" by :math:`K = 325` samples."
+msgstr ""
+"欠けているセルには残差も寄与もありません。そのため、欠けたサンプルのあるバッチでも、測定されたところには寄与があります。\\ :ref:`最初の事例研究 "
+"<APPS_batch_case_dupont>`\\ と同じように、ベクトルには（変数、時間）のセルごとに一つの要素があり、ここでは :math:`J = 11` 個の変数と :math:`K "
+"= 325` 個のサンプルです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels for batch 20: the share of the squared SPE carried by each unfolded cell, blank over "
+"samples 95 to 109 in every tag but the collector tank level and over samples 34 to 44 in five of "
+"them, where the record has gaps, and largest in the dryer pressure through the first phase; the "
+"shares summed per tag, half of them in the dryer pressure; and the shares summed per sample with "
+"orange lines at the phase ends and the three phases named, most of the share in the solvent-"
+"collection phase."
+msgstr ""
+"バッチ 20 についての三つのパネル。展開したそれぞれのセルが SPE の二乗に占める割合で、記録に欠けた部分があるため、回収タンクの液位を除くすべての変数でサンプル 95 から 109 "
+"が、そのうち五つの変数ではサンプル 34 から 44 "
+"も空白である。割合が最も大きいのは、第一段階の乾燥機の圧力である。変数ごとに合計した割合で、その半分は乾燥機の圧力である。サンプルごとに合計した割合で、段階の終わりにオレンジ色の線があり、三つの段階の名前が書かれている。割合の大部分は溶媒の回収の段階にある。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Top: the share of the squared SPE of batch 20 carried by each (tag, time) cell; the blank "
+"positions, samples 95 to 109 in every tag but the collector tank level and samples 34 to 44 in "
+"five of the tags, are the missing cells, which carry no residual. Middle: the same shares summed "
+"per tag. Bottom: summed per sample, with the three phases named between the orange phase ends. The"
+" dryer pressure carries half of the residual, and most of it lies in the solvent-collection phase."
+msgstr ""
+"上：バッチ 20 の SPE の二乗のうち、それぞれの（変数、時間）のセルが占める割合。空白のところ（回収タンクの液位を除くすべての変数のサンプル 95 から 109 と、五つの変数のサンプル "
+"34 から "
+"44）は、欠けているセルで、残差がありません。中央：同じ割合を変数ごとに合計したもの。下：サンプルごとに合計したもの。段階の終わりを示すオレンジ色の線の間に、三つの段階の名前を示しています。乾燥機の圧力が残差の半分を占め、残差の大部分は溶媒の回収の段階にあります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The squared residual of batch 20 belongs to the dryer pressure (49%), most of it in the first "
+"phase (58% of the total). Its dryer pressure sat at 85 mmHg against 37 for the average batch "
+"through solvent collection, where its dryer temperature also ran hot in the :ref:`raw trajectory "
+"overlay <APPS_batch_case_fmc_overlay>`. The temperatures, power and torque share the rest."
+msgstr ""
+"バッチ 20 の残差の二乗は乾燥機の圧力によるものが大きく（49%）、時間で見ると、残差の二乗の大部分は第一段階にあります（全体の 58%）。溶媒の回収の間、乾燥機の圧力は、平均のバッチの 37 "
+"に対して 85 mmHg でした。\\ :ref:`生の軌跡を重ねた図 <APPS_batch_case_fmc_overlay>`\\ "
+"では、この段階で乾燥機の温度も高めでした。残りは、各温度、動力、トルクによるものです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Trajectories to quality"
+msgstr "軌跡から品質へ"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the batch PLS model from the trajectories to the quality block with batch 13 "
+"at the low end of t1 and batches 5 and 7 on the other side; right, the contributions of batch 13 "
+"to t1 summed per tag, all negative and led by the clock time and the collector tank level."
+msgstr ""
+"左は、軌跡から品質のブロックへのバッチ PLS モデルのスコアで、バッチ 13 は t1 の低い端に、バッチ 5 と 7 は反対側にある。右は、t1 へのバッチ 13 "
+"の寄与を変数ごとに合計したもので、すべて負であり、大きいのは実時間と回収タンクの液位である。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the batch PLS model from the trajectories to the quality block, coded by the "
+"plant's classification, with batch 13 (orange) and batches 5 and 7 (aqua) marked. Right: the "
+"contributions of batch 13 to :math:`t_1`, summed per tag; every tag contributes in the same "
+"direction and the clock time and the collector tank level lead."
+msgstr ""
+"左：軌跡から品質のブロックへのバッチ PLS モデルのスコアを、工場による分類とともに示したもの。バッチ 13（オレンジ色）と、バッチ 5 と 7（青緑色）に印を付けています。右：\\ "
+":math:`t_1` へのバッチ 13 の寄与を変数ごとに合計したもの。どの変数も同じ方向に寄与し、大きいのは実時間と回収タンクの液位です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The score plot axes carry the share of the trajectory block each component describes, its "
+":math:`R^2_X`. The model is judged on the quality block, where the trajectories explain 41.0% "
+"after two components, against 26.2% for the better of the two other blocks. Both are fits rather "
+"than held-out predictions, and the trajectory block brings 3575 columns to the 46 batches against "
+"the nine of the operating conditions. That width lifts a fit on its own, so the gap does not by "
+"itself say that the trajectories predict quality better."
+msgstr ""
+"スコアプロットの軸には、それぞれの成分が軌跡のブロックを表す割合、つまり :math:`R^2_X` を示しています。モデルは品質のブロックで評価します。軌跡は二成分の後で品質のブロックの "
+"41.0% を説明し、ほかの二つのブロックのうち良いほうは 26.2% です。どちらも当てはまりであって、取り置いたデータの予測ではありません。また、46 "
+"個のバッチに対して、運転条件の列は九つですが、軌跡のブロックには 3575 列あります。この幅だけでも当てはまりは高くなるので、この差だけから、軌跡のほうが品質をよく予測するとは言えません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the trajectory block added to the earlier "
+"table. The held-out value of the batch PLS row is below zero; the text after the table gives the "
+"reason. The held-out column reads as in the first table."
+msgstr ""
+"説明された品質を累積の割合（パーセント）で示したもの。前の表に軌跡のブロックを加えています。バッチ PLS "
+"の行の、取り置いたデータでの値はゼロより小さく、その理由は表の後の本文で説明します。「取り置くもの」の列の意味は、最初の表と同じです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PLS on :math:`\\mathbf{X}`"
+msgstr ":math:`\\mathbf{X}` のバッチ PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the trajectories"
+msgstr "軌跡"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Held out, the batch PLS predicts the quality block worse than its average does: -13.1% after one "
+"component. The agitator's columns are the reason. Each column is scaled by the spread of the "
+"batches in the fit, and around the agitator's later switches a batch that switched at a different "
+"sample from the rest lands far outside that spread: batch 23 is more than 100 standard deviations "
+"from the other batches in 11 agitator columns. Without the agitator tag the same cross-validation "
+"gives 12.6% after one component and 14.7% after two, against 8.6% and 4.5% for the chemistry and "
+"operating conditions together."
+msgstr ""
+"取り置いたデータでは、バッチ PLS による品質のブロックの予測は、その平均を使うよりも悪く、一成分の後で -13.1% "
+"です。原因は撹拌機の列です。それぞれの列は、当てはめに使ったバッチのばらつきでスケーリングします。撹拌機の後の切り替えの前後では、ほかと異なるサンプルで切り替えたバッチは、そのばらつきから大きく外れます。バッチ"
+" 23 は、撹拌機の 11 個の列で、ほかのバッチから標準偏差の 100 倍より遠く離れています。撹拌機の変数を除くと、同じ交差検証で、一成分の後に 12.6%、二成分の後に 14.7% "
+"となります。化学特性と運転条件を合わせた場合は 8.6% と 4.5% です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 sits at the low end of :math:`t_1` with contributions all of one sign, led by the clock "
+"time (-8.1) and the collector tank level (-8.0), then the dryer temperature (-4.7) and the jacket "
+"temperature set point (-4.2). The collector level's total is summed over first-phase columns that "
+"repeat one value, which weights it against tags whose columns vary independently. Batches 5 and 7 "
+"lie on the other side of :math:`t_1` among the batches classed abnormal, although both were "
+"classed good."
+msgstr ""
+"バッチ 13 は :math:`t_1` "
+"の低い端にあり、寄与はすべて同じ符号です。最も大きいのは実時間（-8.1）と回収タンクの液位（-8.0）で、次が乾燥機の温度（-4.7）とジャケットの温度の設定値（-4.2）です。回収タンクの液位の合計は、第一段階で一つの値を繰り返す列を合計したものなので、列がそれぞれ独立に変わる変数と比べて重みが大きくなっています。バッチ"
+" 5 と 7 は、どちらも良好に分類されたものですが、\\ :math:`t_1` の反対側で、異常に分類されたバッチの間にあります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batches 13 in orange, 5 in aqua and 7 in blue, "
+"with dashed vertical lines at the ends of the first two phases; batch 13 collected less solvent "
+"than most of the batches and reached the end of the first phase in less clock time than all but "
+"three of them."
+msgstr ""
+"46 個のバッチの四つの軌跡を灰色で、バッチ 13 をオレンジ色、5 を青緑色、7 を青色で示し、最初の二つの段階の終わりに縦の破線を引いた図。バッチ 13 "
+"が回収した溶媒はほとんどのバッチより少なく、第一段階の終わりに達するまでの実時間は、三つのバッチを除くすべてのバッチより短い。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batches 13 (orange), 5 (aqua) and 7 (blue) drawn "
+"on top. Batch 13 collected less solvent than most of the batches and reached the end of the first "
+"phase in less clock time than all but three of them. The vertical dashed lines mark the ends of "
+"the first two phases."
+msgstr ""
+"46 個のバッチの四つの軌跡（灰色）の上に、バッチ 13（オレンジ色）、5（青緑色）、7（青色）を描いたもの。バッチ 13 "
+"が回収した溶媒はほとんどのバッチより少なく、第一段階の終わりに達するまでの実時間は、三つのバッチを除くすべてのバッチより短くなっています。縦の破線は、最初の二つの段階の終わりを示します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`overlay of these three batches <APPS_batch_case_fmc_overlay_13>` shows what batch 13's "
+"contributions refer to: a collector level below most of the batches, and a first phase that ended "
+"in less clock time than all but three of them."
+msgstr ""
+":ref:`この三つのバッチを重ねた図 <APPS_batch_case_fmc_overlay_13>`\\ から、バッチ 13 "
+"の寄与が何を指しているかが分かります。回収タンクの液位はほとんどのバッチより低く、第一段階は、三つのバッチを除くすべてのバッチより短い実時間で終わっています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 was classed good, so a batch at the end of a component is not necessarily a bad one. The "
+"component describes a direction of variation related to quality, and batch 13 sits well out along "
+"it. The observed-against-fitted plot of the residual solvent concentration shows how closely the "
+"model reproduces the training batches; it is a fit, not a prediction, and is shown again for the "
+"final model in the next section."
+msgstr ""
+"バッチ 13 は良好に分類されたので、成分の端にあるバッチが悪いバッチとは限りません。成分が表すのは品質と関係のある変動の方向であり、バッチ 13 "
+"はその方向に沿って大きく離れています。残留溶媒濃度の観測値と当てはめ値のプロットは、モデルが訓練用のバッチをどれだけよく再現するかを示します。これは予測ではなく当てはまりであり、次の節で最終的なモデルについて改めて示します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "All three blocks: batch multiblock PLS"
+msgstr "三つのブロックすべて：バッチマルチブロック PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The final model joins the chemistry, operating-condition and unfolded trajectory blocks in one "
+"multiblock PLS. The trajectory block enters as 3575 columns, so dividing each block by the square "
+"root of its number of columns that vary is what keeps it from drowning out the eleven chemistry "
+"columns and the nine operating ones."
+msgstr ""
+"最終的なモデルは、化学特性、運転条件、展開した軌跡のブロックを、一つのマルチブロック PLS で結び付けます。軌跡のブロックは 3575 "
+"列になります。それぞれのブロックを、値が変わる列の数の平方根で割ることによって、十一個の化学特性の列と九つの運転条件の列が、軌跡のブロックに埋もれないようにしています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels: the super scores of the batch multiblock PLS with batches 13, 5 and 7 marked; the R2"
+" of each block after two components beside the super VIP of each block; and the observed against "
+"fitted residual solvent concentration, coded by classification as the score plot is, with batches "
+"13, 5 and 7 marked."
+msgstr ""
+"三つのパネル。バッチマルチブロック PLS のスーパースコアで、バッチ 13、5、7 に印を付けたもの。二成分の後のそれぞれのブロックの R2 と、それぞれのブロックのスーパー VIP "
+"を並べたもの。残留溶媒濃度の観測値と当てはめ値の図で、スコアプロットと同じように分類を示し、バッチ 13、5、7 に印を付けたもの。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: super scores of the batch multiblock PLS, coded by the plant's classification, with batches "
+"13 (orange), 5 and 7 (aqua) marked. Middle: :math:`R^2` of each block after two components (blue) "
+"and the super VIP of each block (orange). Right: observed and fitted residual solvent "
+"concentration, coded by classification and marked exactly as the left panel, so each batch can be "
+"followed from the score plot to its fit."
+msgstr ""
+"左：バッチマルチブロック PLS のスーパースコアを、工場による分類とともに示したもの。バッチ 13（オレンジ色）と、5、7（青緑色）に印を付けています。中央：二成分の後のそれぞれのブロックの "
+":math:`R^2`\\ （青色）と、それぞれのブロックのスーパー "
+"VIP（オレンジ色）。右：残留溶媒濃度の観測値と当てはめ値。分類と印は左のパネルとまったく同じなので、それぞれのバッチを、スコアプロットから当てはめ値まで追うことができます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The combined model explains 47.0% of the quality block after two components, against 41.0% for the"
+" trajectories alone and 36.4% for the chemistry and operating conditions together. Held out the "
+"same way as the earlier models, it predicts 16.4% of the quality block after one component and "
+"12.8% after two. The components describe 23.4% of the chemistry block, 30.4% of the operating-"
+"condition block and 25.9% of the trajectory block."
+msgstr ""
+"結び付けたモデルは、二成分の後で品質のブロックの 47.0% を説明します。軌跡だけでは 41.0%、化学特性と運転条件を合わせた場合は 36.4% "
+"でした。これまでのモデルと同じ方法でデータを取り置くと、品質のブロックのうち、一成分の後で 16.4%、二成分の後で 12.8% を予測します。成分は、化学特性のブロックの "
+"23.4%、運転条件のブロックの 30.4%、軌跡のブロックの 25.9% を表します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Every one of the six batches classed high in residual solvent is fitted below the line, by 0.47 on"
+" average in an attribute spanning 1.26 across the batches. A model that describes under half of "
+"the quality block pulls the extremes back towards the middle, so a group sitting at the top of the"
+" range is fitted below it."
+msgstr ""
+"残留溶媒が多いと分類された六つのバッチでは、当てはめ値がどれも直線より下にあり、その差は平均で 0.47 です。この特性は、バッチ全体で 1.26 "
+"の幅に広がっています。品質のブロックの半分未満しか表さないモデルは、極端な値を中央に引き戻します。そのため、範囲の上の端にある群の当てはめ値は、実際の値より低くなります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The Variable Importance in Projection (VIP) summarises, per variable, how much it contributes to "
+"explaining the quality block, scaled so that a value above one marks above-average importance. "
+"Wold, Johansson and Cocchi (1993) proposed it. The super VIP applies the same idea to a whole "
+"block. It puts the operating conditions (1.07) and the trajectories (1.06) level and the chemistry"
+" last (0.86), which is where the earlier models left the chemistry, one block at a time."
+msgstr ""
+"射影における変数の重要度（VIP、\\ *Variable Importance in Projection*\\ "
+"）は、品質のブロックの説明にどれだけ寄与するかを、変数ごとに要約したものです。一より大きい値が平均より高い重要度を示すように、尺度を決めています。これは "
+"Wold、Johansson、Cocchi（1993）が提案しました。スーパー VIP "
+"は、同じ考え方をブロック全体に使ったものです。運転条件（1.07）と軌跡（1.06）はほぼ同じで、化学特性は最も低くなります（0.86）。これは、一つのブロックずつ作った前のモデルでの化学特性の位置づけと同じです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"That ordering is what the original study concluded: the chemistry of the charge had little impact "
+"on the quality, and the variation in how the batches were operated was the dominant contribution "
+"to the poor-quality product."
+msgstr "この順序は、元の研究の結論と同じです。すなわち、仕込み原料の化学特性は品質にほとんど影響せず、製品の品質が悪くなる主な要因は、バッチの運転の仕方の変動でした。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A model of this kind is what a plant builds its monitoring and prediction tools on. The super-"
+"score plot places every batch in one space. A batch's contributions in the trajectory block, drawn"
+" with ``unfolded_contribution_plot``, name the tags and the phase. The predicted quality "
+"attributes are available as soon as a batch ends, but with 16.4% of the quality block predicted on"
+" held-out batches they do not replace the laboratory results. The block scores, which say whether "
+"a batch is unusual in its chemistry, its operation or its trajectories, are read in the next "
+"section."
+msgstr ""
+"工場は、このような種類のモデルを基礎にして、監視と予測の道具を作ります。スーパースコアプロットは、すべてのバッチを一つの空間に置きます。\\ "
+"``unfolded_contribution_plot`` "
+"で描く、軌跡のブロックでのバッチの寄与は、変数と段階を特定します。品質特性の予測値は、バッチが終わるとすぐに得られます。ただし、取り置いたバッチで予測できるのは品質のブロックの 16.4% "
+"なので、実験室の結果の代わりにはなりません。バッチが通常と異なるのが化学特性なのか、運転なのか、軌跡なのかを示すブロックスコアは、次の節で読み取ります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The block scores, and four batches whose trajectories look off-specification"
+msgstr "ブロックスコアと、軌跡が規格外のように見える四つのバッチ"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A multiblock model has a score plot for every block, not only the super-score plot. The block "
+"scores of a batch say where it sits when only its chemistry, only its operating conditions or only"
+" its trajectories are considered, and the three plots need not agree."
+msgstr ""
+"マルチブロックモデルには、スーパースコアプロットだけでなく、ブロックごとのスコアプロットがあります。バッチのブロックスコアは、化学特性だけ、運転条件だけ、または軌跡だけを考えたときに、そのバッチがどこに位置するかを示します。三つのプロットが一致するとは限りません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three score plots side by side, one per block of the batch multiblock PLS, with the batches "
+"coloured by the plant's classification; batches 2, 3, 6 and 7, classed good, sit among the batches"
+" classed abnormal in the trajectory block and among the good ones in the chemistry and operating-"
+"condition blocks."
+msgstr ""
+"バッチマルチブロック PLS のブロックごとに一つずつ、横に並べた三つのスコアプロットで、バッチは工場による分類で色分けしてある。良好に分類されたバッチ 2、3、6、7 "
+"は、軌跡のブロックでは異常に分類されたバッチの間にあり、化学特性と運転条件のブロックでは良好なバッチの間にある。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Block scores of the batch multiblock PLS: the chemistry block (left), the operating-condition "
+"block (middle) and the trajectory block (right), coded by the plant's classification. Batches 2, "
+"3, 6 and 7 (orange) were classed good. Each batch is joined by a faint line to the average point "
+"of the group it is placed with, and a cross marks the two averages. In the trajectory block the "
+"four reach across to the abnormal group (purple); in the other two blocks they reach to the good "
+"one (blue)."
+msgstr ""
+"バッチマルチブロック PLS のブロックスコア。化学特性のブロック（左）、運転条件のブロック（中央）、軌跡のブロック（右）を、工場による分類とともに示しています。バッチ "
+"2、3、6、7（オレンジ色）は良好に分類されたものです。それぞれのバッチは、入ると判定された群の平均の点と薄い線で結んであり、二つの平均は十字で示しています。軌跡のブロックでは、四つのバッチは異常の群（紫色）に結ばれ、ほかの二つのブロックでは良好の群（青色）に結ばれています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch can be unusual in one block and ordinary in the others, and the super score hides exactly "
+"that. The block scores show it, as separate models of each block do."
+msgstr ""
+"バッチは、一つのブロックでは通常と異なり、ほかのブロックでは普通であることがあります。スーパースコアは、まさにそれを隠してしまいます。ブロックスコアを見れば、ブロックごとに別々のモデルを作った場合と同じように、それが分かります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 2, 3, 6 and 7 are the case. Placing every batch with whichever of the two class centres is"
+" nearer puts these four with the abnormal batches in the trajectory block and with the good "
+"batches in the other two; the figure joins each batch to the average of the batches it was placed "
+"with. Their product was on-specification, so they ran an unusual path and still made good "
+"material: either the trajectory block carries variation that does not reach the quality, or "
+"something else compensated, in another block or outside all three. On the super score they sit "
+"between the two groups with nothing to mark them out."
+msgstr ""
+"バッチ 2、3、6、7 "
+"がその例です。すべてのバッチを、二つの分類の中心のうち近いほうに割り当てると、この四つは、軌跡のブロックでは異常なバッチに、ほかの二つのブロックでは良好なバッチに割り当てられます。図では、それぞれのバッチを、割り当てられた群の平均と結んでいます。この四つの製品は規格内でした。つまり、通常と異なる経路をたどりながら、それでも良い製品になったということです。軌跡のブロックに、品質には影響しない変動が含まれているか、または、別のブロックか三つのブロックの外にある何かが補ったかのどちらかです。スーパースコアでは、二つの群の間にあり、目立つところはありません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A fifth good batch, batch 5, is placed with the abnormal ones in the trajectory block as well. It "
+"is kept apart from the four because its operating conditions are placed there too. On the super "
+"score batch 5 and batch 20 are the two good batches on the abnormal side (0.36 and 0.71, against "
+"an abnormal average of 0.55), so the reading of the four below is not a rule the model supports "
+"for every batch."
+msgstr ""
+"五つ目の良好なバッチであるバッチ 5 "
+"も、軌跡のブロックでは異常なバッチに割り当てられます。四つと分けて扱うのは、運転条件も異常のほうに割り当てられるからです。スーパースコアでは、良好なバッチのうち異常の側にあるのはバッチ 5 "
+"とバッチ 20 の二つです（異常なバッチの平均 0.55 に対して 0.36 と "
+"0.71）。したがって、下で述べる四つのバッチの読み取りは、どのバッチにも当てはまるとモデルが裏付けている規則ではありません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the contribution from the neighbours' average to the four batches' average in the operating-"
+"condition block, with negative bars for the cool-down, the ramp length and slope and the length of"
+" high-speed agitation, and positive bars for the collector level and the cake weight; right, four "
+"raw trajectories with the four batches in orange and their neighbours in aqua, running together in"
+" the collector level and the clock time, with the same peak set point."
+msgstr ""
+"左は、運転条件のブロックでの、近くのバッチの平均から四つのバッチの平均への寄与。冷却、昇温の長さと傾き、高速撹拌の長さは負の棒で、回収タンクの液位とケーキの重量は正の棒である。右は、四つの生の軌跡で、四つのバッチをオレンジ色、近くのバッチを青緑色で示す。両者は回収タンクの液位と実時間で一緒に動き、最高温度の設定値も同じである。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: the contribution from the average point of the five neighbours to the average point of the "
+"four batches, in the operating-condition block. Right: four raw trajectories, with the four "
+"batches (orange) and their nearest abnormal neighbours (aqua) over the other batches (grey), with "
+"the ends of the first two phases marked. The two groups run together in the collector level and "
+"the clock time, and their peak temperature set points are the same."
+msgstr ""
+"左：運転条件のブロックでの、近くの五つのバッチの平均の点から、四つのバッチの平均の点への寄与。右：四つの生の軌跡。ほかのバッチ（灰色）の上に、四つのバッチ（オレンジ色）と、最も近い異常なバッチ（青緑色）を描き、最初の二つの段階の終わりに印を付けています。二つの群は回収タンクの液位と実時間で一緒に動き、最高温度の設定値も同じです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four and their neighbours share one trajectory signature: the collector tank level, the clock "
+"time and the jacket temperature set point carry the largest contributions in both groups, and the "
+"overlays show a high collector level and a slow first phase."
+msgstr ""
+"四つのバッチと近くのバッチは、軌跡の特徴が同じです。どちらの群でも、回収タンクの液位、実時間、ジャケットの温度の設定値の寄与が最も大きく、重ねた図を見ると、回収タンクの液位が高く、第一段階が遅くなっています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What separates them lies in the operating-condition block. ``score_contributions`` of a multiblock"
+" model gives each block's contribution to the *super* score: the block's own contribution scaled "
+"by its super weight. The bars therefore rank the variables within the block, without being on the "
+"block score's scale."
+msgstr ""
+"両者を分けるものは、運転条件のブロックにあります。マルチブロックモデルの ``score_contributions`` は、\\ **スーパー**\\ "
+"スコアへの各ブロックの寄与を与えます。これは、ブロック自身の寄与を、そのスーパー重みでスケーリングしたものです。したがって、棒はブロックの中で変数に順位を付けますが、ブロックスコアの尺度にはなっていません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The contribution from the neighbours' average point to the four's, the construction of the "
+":ref:`first case study <APPS_batch_case_dupont>`, moves by 0.05 or more in six of the nine "
+"variables:"
+msgstr ""
+"近くのバッチの平均の点から四つのバッチの平均の点への寄与は、\\ :ref:`最初の事例研究 <APPS_batch_case_dupont>`\\ "
+"と同じ方法で求めたもので、九つの変数のうち次の六つで 0.05 以上変わります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of the cooling phase (``Time3``);"
+msgstr "冷却段階の長さ（\\ ``Time3``\\ ）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length and slope of the ramp (``Time2``, ``TempSlope``);"
+msgstr "昇温の長さと傾き（\\ ``Time2``\\ 、\\ ``TempSlope``\\ ）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of high-speed agitation (``Time4``);"
+msgstr "高速撹拌の長さ（\\ ``Time4``\\ ）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the collector tank level (``Level1``);"
+msgstr "回収タンクの液位（\\ ``Level1``\\ ）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the weight of the cake charged (``WgtCake``)."
+msgstr "仕込んだケーキの重量（\\ ``WgtCake``\\ ）"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A contribution carries the sign of the variable's weight as well as the sign of the move, so the "
+"direction of a bar is not the direction of the raw value. Two of these six run the opposite way."
+msgstr "寄与の符号は、変化の符号だけでなく変数の重みの符号にもよるので、棒の向きは、生の値の変化の向きとは異なることがあります。この六つのうち二つは、逆の向きです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"In clock time the four ramped in 24 time units against 32 and cooled for 50 against 38, at the "
+"same peak set point (86.9 against 87.2): not a set point that was moved, but how long each phase "
+"was run."
+msgstr ""
+"実時間で見ると、四つのバッチの昇温は、近くのバッチの 32 に対して 24 時間単位、冷却は 38 に対して 50 でした。最高温度の設定値は同じです（87.2 に対して "
+"86.9）。つまり、変わったのは設定値ではなく、それぞれの段階をどれだけ長く運転したかです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Read together:"
+msgstr "合わせて読むと、次のようになります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four began like an off-specification batch, with a slow first phase, were run differently "
+"through the later phases, and gave on-specification product. They were charged heavier than their "
+"nearest abnormal neighbours, not lighter, so the charge is one of the things that separates them "
+"rather than something they share."
+msgstr ""
+"四つのバッチは、規格外のバッチのように第一段階が遅い形で始まり、後の段階では異なる運転をされ、規格内の製品になりました。仕込みの量は、最も近い異常なバッチより少なかったのではなく、多くなっています。したがって、仕込みの量は、両者に共通するものではなく、両者を分けるものの一つです。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Whether the later phases were run that way to correct for the first, the record does not say."
+msgstr "後の段階をそのように運転したのが第一段階を修正するためだったのかどうかは、記録からは分かりません。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The model does not say that a shorter ramp and a longer cool-down would rescue a slow batch: it "
+"describes how the batches co-varied, not cause and effect (Nomikos and MacGregor, 1995). That "
+"reading is a hypothesis for a designed experiment."
+msgstr ""
+"モデルは、昇温を短くし冷却を長くすれば、遅いバッチを救えると言っているわけではありません。モデルが表すのは、バッチがどのように一緒に変動したかであり、因果関係ではありません（Nomikos と "
+"MacGregor、1995）。この読み取りは、計画された実験で確かめるべき仮説です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study singled out four batches with this same signature and named the same two "
+"operating differences, reading the shorter ramp and the longer cool-down as compensating for the "
+"adverse features of their trajectories."
+msgstr "元の研究では、これと同じ特徴をもつ四つのバッチを取り上げ、同じ二つの運転の違いを挙げています。そして、短い昇温と長い冷却が、軌跡の不利な特徴を補ったと解釈しています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The models side by side"
+msgstr "モデルを並べて比べる"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each model sees a different set of blocks, and what its two components describe of each says what "
+"that model captured. The table below collects every model on this page across the four blocks, the"
+" chemistry :math:`\\mathbf{Z}_\\text{chem}`, the operating conditions "
+":math:`\\mathbf{Z}_\\text{op}`, the trajectories :math:`\\mathbf{X}` and the quality "
+":math:`\\mathbf{Y}`, with a dash where the model never saw that block."
+msgstr ""
+"モデルによって、見ているブロックの組が異なります。それぞれのブロックについて二つの成分が表す部分の大きさは、そのモデルが何をとらえたかを示します。下の表は、このページのすべてのモデルを、化学特性 "
+":math:`\\mathbf{Z}_\\text{chem}`\\ 、運転条件 :math:`\\mathbf{Z}_\\text{op}`\\ 、軌跡 "
+":math:`\\mathbf{X}`\\ 、品質 :math:`\\mathbf{Y}` "
+"の四つのブロックについてまとめたものです。モデルがそのブロックを使っていないところには、横線を入れています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`R^2` of each block, as a percentage, per component, for every model on this page. The PLS "
+"rows' :math:`R^2` of an X block is the average over that block's columns, and the PCA rows' is the"
+" block's total sum-of-squares ratio."
+msgstr ""
+"このページのすべてのモデルについての、成分ごとの、それぞれのブロックの :math:`R^2`\\ （パーセント）。PLS の行では、X ブロックの :math:`R^2` "
+"は、そのブロックの列についての平均です。PCA の行では、ブロック全体の平方和の比です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PCA on :math:`\\mathbf{X}`"
+msgstr ":math:`\\mathbf{X}` のバッチ PCA"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch multiblock PLS"
+msgstr "バッチマルチブロック PLS"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read down the quality columns. Leaving aside the PCA, which describes that block rather than "
+"predicting it, the fit rises with every block added. The trajectory rows carry the width of that "
+"block, so the column orders the fits, not the predictive value of the blocks; the held-out values "
+"in the earlier tables order that."
+msgstr ""
+"品質の列を縦に見てください。品質のブロックを予測するのではなく記述する PCA "
+"を別にすると、ブロックを加えるたびに当てはまりは高くなります。軌跡の行には、そのブロックの幅の影響が含まれています。そのため、この列が並べているのは当てはまりの順であって、ブロックの予測の価値の順ではありません。予測の価値の順は、前の表の、取り置いたデータでの値から分かります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read across a row and the cost appears. The chemistry block is half described over the two "
+"components of its own PLS, and keeps under a quarter of itself over the two of the batch "
+"multiblock PLS, while the quality block gains."
+msgstr ""
+"行を横に見ると、代償が分かります。化学特性のブロックは、そのブロックだけの PLS の二つの成分では半分が表されますが、バッチマルチブロック PLS "
+"の二つの成分では四分の一未満しか残りません。その一方で、品質のブロックの値は上がります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The super score is one direction shared by the three blocks, chosen for what predicts "
+":math:`\\mathbf{Y}` across all of them. With the smallest super weight on the first component "
+"(0.47 against 0.64 and 0.60), the chemistry block is described along a direction the other two "
+"blocks mostly chose; the second component gives it more weight."
+msgstr ""
+"スーパースコアは、三つのブロックが共有する一つの方向で、そのすべてを通して :math:`\\mathbf{Y}` "
+"を予測するように選ばれます。化学特性のブロックは、一つ目の成分でのスーパー重みが最も小さいので（0.64 と 0.60 に対して "
+"0.47）、主にほかの二つのブロックが選んだ方向に沿って表されます。二つ目の成分では、その重みが大きくなります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Where to go next"
+msgstr "次に進む方向"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Wold and co-workers (2009) go one step further on this dryer, replacing the raw trajectories with "
+"thirteen landmark features, each read from one phase: the duration of each of the three phases, "
+"the dryer temperature at the end of the first two, the average collector level, differential "
+"pressure, dryer pressure, dryer temperature and its set point, and the slopes of the power, the "
+"torque and the dryer temperature. Their contributions name a feature rather than a (tag, time) "
+"cell."
+msgstr ""
+"Wold "
+"ら（2009）は、この乾燥機についてさらに一歩進み、生の軌跡を、それぞれ一つの段階から読み取った、目印となる十三個の特徴量に置き換えています。三つの段階のそれぞれの長さ、最初の二つの段階の終わりの乾燥機の温度、回収タンクの液位、差圧、乾燥機の圧力、乾燥機の温度とその設定値の平均、そして動力、トルク、乾燥機の温度の傾きです。その寄与が特定するのは、（変数、時間）のセルではなく、特徴量です。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the landmark feature approach: pick a handful of quantities that summarise each "
+"trajectory, such as the slope of the temperature over a phase or its duration, and use those as "
+"the columns. The operating-condition block here is already one, since eight of its nine columns "
+"are landmarks of the trajectories."
+msgstr ""
+"これは、目印となる特徴量（\\ *landmark features*\\ "
+"）を使う方法です。ある段階での温度の傾きや、その段階の長さのように、それぞれの軌跡を要約する少数の量を選び、それを列として使います。ここでの運転条件のブロックは、九つの列のうち八つが軌跡の目印なので、すでにこの方法の一つと言えます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Of the three ways of handling the trajectory array, landmark features, batchwise unfolding and "
+"observation-wise unfolding, it is the simplest to set up. The engineer chooses which landmarks "
+"matter, so a feature that is important but not obvious can be left out."
+msgstr ""
+"軌跡の配列を扱う三つの方法、すなわち、目印となる特徴量、バッチ方向の展開、観測方向の展開のうち、最も簡単に準備できるのは目印となる特徴量です。どの目印が重要かは技術者が選ぶので、重要だが目立たない特徴が抜け落ちることがあります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"It suits a process with distinct operational changes, which this dryer has, and less so one whose "
+"trajectories are smooth, such as the reactor of the :ref:`first case study "
+"<APPS_batch_case_dupont>`. Wold and co-workers (2009) build all three kinds on this dryer, and "
+"their score plots separate the on- from the off-specification batches in the same way."
+msgstr ""
+"この方法は、この乾燥機のように、運転にはっきりした変化があるプロセスに適しています。\\ :ref:`最初の事例研究 <APPS_batch_case_dupont>`\\ "
+"の反応器のように、軌跡がなめらかなプロセスには、それほど適していません。Wold "
+"ら（2009）は、この乾燥機について三種類のモデルをすべて作っており、どのスコアプロットも、同じように規格内のバッチと規格外のバッチを分けています。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A second step is an on-line monitoring model: it tracks a running batch against the reference "
+"model and predicts final quality before the batch ends. Estimating the scores of a batch observed "
+"so far is a missing-data problem of the same shape as the gaps in these trajectories, with the "
+"samples not yet seen standing in for the missing cells."
+msgstr ""
+"もう一つの進め方は、オンラインの監視モデルです。運転中のバッチを参照モデルと照らし合わせて追跡し、バッチが終わる前に最終的な品質を予測します。途中までしか観測されていないバッチのスコアを推定することは、これらの軌跡の欠けた部分と同じ形の欠測データの問題で、まだ見ていないサンプルが、欠けているセルにあたります。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The package's batch classes take complete reference batches, as the gaps in these ten batches "
+"already showed, so those ten would be filled or left out before the reference model is fitted. The"
+" :ref:`SBR case study <APPS_batch_case_sbr_online>` works that step through."
+msgstr ""
+"ここでの十個のバッチの欠けた部分ですでに見たように、パッケージのバッチ用のクラスには、欠測のない参照バッチが必要です。そのため、参照モデルを当てはめる前に、この十個は、欠けた部分を埋めるか、除くことになります。\\"
+" :ref:`SBR の事例研究 <APPS_batch_case_sbr_online>`\\ では、この段階を詳しく説明します。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "References and readings"
+msgstr "参考文献"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr ""
+"バッチのデータについての文献の全体は、\\ :ref:`バッチプロセスの監視のページ <APPS_batch_readings>`\\ "
+"にあります。ここには、このページのもとになった文献を挙げます。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003. The source of the case study."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003。この事例研究の出典。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Builds landmark-feature, "
+"batchwise-unfolded and observation-wise-unfolded models on this same dryer."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, "
+"2009。この同じ乾燥機について、目印となる特徴量、バッチ方向の展開、観測方向の展開によるモデルを作っている。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`_, Ph.D thesis, McMaster University, 2004."
+msgstr ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`__\\ 、博士論文、McMaster University、2004。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`_\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+msgstr ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__\", *Journal of Process Control*, **5**, 277-284, "
+"1995。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. Its closing discussion (page 57) sets out "
+"why a batch model describes correlation, not cause and effect."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995。最後の考察（57 "
+"ページ）で、バッチモデルが表すのは相関であって因果関係ではない理由を説明している。"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Erik Johansson and Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", in H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, "
+"ESCOM, Leiden, 1993, 523-550. Where the VIP was proposed."
+msgstr ""
+"Svante Wold, Erik Johansson and Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", in H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, "
+"ESCOM, Leiden, 1993, 523-550。VIP が提案された文献。"

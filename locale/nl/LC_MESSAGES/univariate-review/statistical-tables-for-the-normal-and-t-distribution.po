@@ -1,0 +1,53 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid "Statistical tables for the normal- and t-distribution"
+msgstr "Statistische tabellen voor de normale verdeling en de t-verdeling"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"A page of statistical tables. The upper part, for the normal distribution, has two plots of the "
+"cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot"
+" goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area"
+" to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z "
+"from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from "
+"0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the "
+"distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of "
+"the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, "
+"0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are "
+"0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58."
+msgstr ""
+"Een pagina met statistische tabellen. Het bovenste deel, voor de normale verdeling, heeft twee "
+"grafieken van de cumulatieve oppervlakte q onder de normale verdeling tegen z, van -3 tot 3: in de"
+" linkergrafiek loopt een pijl van een waarde van z naar de bijbehorende oppervlakte, norm.cdf(z), "
+"en in de rechtergrafiek loopt een pijl van een oppervlakte naar de bijbehorende waarde van z, "
+"norm.ppf(q). Onder de linkergrafiek geeft een tabel de oppervlakte voor 19 waarden van z, van "
+"-3,00 (0,001350) tot 3,00 (0,9987). Onder de rechtergrafiek geeft een tabel z voor 19 "
+"oppervlakten, van 0,001 (-3,090) tot 0,999 (3,090). Het onderste deel, voor de t-verdeling, heeft "
+"een grafiek van de verdeling waarin de oppervlakte in de rechterstaart voorbij z gearceerd is, en "
+"een tabel van z voor 17 waarden van de vrijheidsgraden, van 1 tot 60 en oneindig, in de rijen, en "
+"voor staartoppervlakten van 0,4; 0,25; 0,1; 0,05; 0,025; 0,01 en 0,005 in de kolommen. Bij "
+"oneindig veel vrijheidsgraden zijn de waarden 0,253; 0,674; 1,28; 1,64; 1,96; 2,33 en 2,58."
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"If interested, this code calculates the values in the two normal distribution tables and draws the"
+" cumulative curve:"
+msgstr ""
+"Mocht u geïnteresseerd zijn: deze code berekent de waarden in de twee tabellen van de normale "
+"verdeling en tekent de cumulatieve kromme:"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"This code calculates the :math:`t`-distribution table and draws the curve of the "
+":math:`t`-distribution with 5 degrees of freedom:"
+msgstr ""
+"Deze code berekent de tabel van de :math:`t`-verdeling en tekent de kromme van de "
+":math:`t`-verdeling met 5 vrijheidsgraden:"

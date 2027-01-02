@@ -1,0 +1,291 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence intervals"
+msgstr "置信区间"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"So far we have calculated point estimates of parameters, such as the sample mean. In the "
+":ref:`section on the t-distribution <univariate_confidence_interval_t_distribution>` we already "
+"calculated a confidence interval. In this section we formalize the idea, starting with an example."
+msgstr ""
+"到目前为止，我们已经计算了参数的点估计值，例如样本平均值。在\\ :ref:`关于 t 分布的一节 "
+"<univariate_confidence_interval_t_distribution>`\\ 中，我们已经计算过一个置信区间。本节从一个例子开始，正式说明这个概念。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"*Example*: a new customer is evaluating your product, they would like a confidence interval for "
+"the impurity level in your sulphuric acid. You can tell them: \"*the range from 497 ppm to 605 ppm"
+" contains the true mean impurity level with 95% confidence*\". This is a compact representation of"
+" the mean impurity level. You could have told your potential customer that"
+msgstr ""
+"**示例**\\ ：一位新客户正在评估您的产品，希望得到您的硫酸中杂质含量的置信区间。您可以告诉客户：“**从 497 ppm 到 605 ppm 的范围以 95% "
+"的置信度包含真实的平均杂质含量**”。这是对平均杂质含量的一种简洁表示。您本来也可以告诉这位潜在客户："
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample mean from the last 16 lots is 551 ppm"
+msgstr "最近 16 个批次的样本平均值为 551 ppm"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the sample standard deviation from the last 16 lots is 102 ppm"
+msgstr "最近 16 个批次的样本标准差为 102 ppm"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the values from the last 16 lots are normally distributed"
+msgstr "最近 16 个批次的值服从正态分布"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"But a confidence interval combines these in one statement about the mean impurity level and the "
+"uncertainty in it. The spread from one lot to the next is described by the standard deviation, not"
+" by the interval."
+msgstr "但是，置信区间把这些内容结合成一个陈述，说明平均杂质含量及其不确定性。批次与批次之间的离散程度由标准差描述，而不是由置信区间描述。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Let's return to the previous viscosity example, where we had the 9 viscosity measurements ``23, "
+"19, 17, 18, 24, 26, 21, 14, 18``. The sample average was :math:`\\overline{x} = 20.0` and the "
+"standard deviation was :math:`s = 3.81`. The :math:`z`-value is: :math:`z = \\dfrac{\\overline{x} "
+"- \\mu}{s/\\sqrt{n}}`. And we showed this was distributed according to the :math:`t`-distribution "
+"with 8 degrees of freedom."
+msgstr ""
+"让我们回到前面的黏度例子，其中有 9 个黏度测量值 ``23, 19, 17, 18, 24, 26, 21, 14, 18``\\ 。样本平均值为 :math:`\\overline{x} = "
+"20.0`\\ ，标准差为 :math:`s = 3.81`\\ 。\\ :math:`z` 值为：\\ :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`\\ 。我们还说明了它服从自由度为 8 的 :math:`t` 分布。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Calculating a confidence interval requires we find a range within which that :math:`z`-value "
+"occurs. Most often we are interested in symmetrical confidence intervals, so the procedure uses "
+":index:`critical values <single: critical value>` from the relevant distribution:"
+msgstr ""
+"要计算置信区间，需要找到该 :math:`z` 值所在的范围。我们通常关心的是对称的置信区间，因此计算过程使用相应分布的\\ :index:`临界值 <single: critical "
+"value>`\\ ："
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The critical values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=8) = 2.306004`` when we used the 95%"
+" confidence interval (2.5% in each tail). We calculated that LB = 20.0 - 2.93 = 17.1 and that UB ="
+" 20.0 + 2.93 = 22.9."
+msgstr ""
+"使用 95% 置信区间时（每侧尾部 2.5%），\\ :math:`c_t` 的临界值为 ``t.ppf(1 - 0.05/2, df=8) = 2.306004``\\ 。我们计算得到 LB ="
+" 20.0 - 2.93 = 17.1，UB = 20.0 + 2.93 = 22.9。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Interpreting the confidence interval"
+msgstr "解释置信区间"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` should not be interpreted to mean that "
+"the viscosity is 20 units and lies inside the LB (lower-bound) to UB (upper-bound) range of 17.1 "
+"to 22.9 with a 95% probability. In fact, the sample mean lies exactly at the mid-point of the "
+"range with 100% certainty - that is how the range was calculated."
+msgstr ""
+"不应把 :eq:`CI-mean-variance-unknown-repeated` 中的表达式理解为：黏度为 20 个单位，并且以 95% 的概率位于从 LB（下界，\\ *lower "
+"bound*\\ ）到 UB（上界，\\ *upper bound*\\ ）的范围，即 17.1 到 22.9 之内。实际上，样本平均值以 100% "
+"的确定性恰好位于该范围的中点，因为这个范围就是这样计算出来的。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The expression in :eq:`CI-mean-variance-unknown-repeated` **is a statement about** :math:`\\mu`: "
+"the confidence interval is a range of plausible values for :math:`\\mu`, not for "
+":math:`\\overline{x}`. Confidence intervals are for parameters, not for statistics."
+msgstr ""
+":eq:`CI-mean-variance-unknown-repeated` 中的表达式\\ **是关于** :math:`\\mu` **的陈述**\\ ：置信区间是 :math:`\\mu`"
+" 的合理取值范围，而不是 :math:`\\overline{x}` 的合理取值范围。置信区间针对的是参数，而不是统计量。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Notice that the upper and lower bounds are a function of the data sample used to calculate "
+":math:`\\overline{x}` and the number of points, :math:`n`. If we take a different sample of data, "
+"we will get different upper and lower bounds."
+msgstr "请注意，上界和下界是用来计算 :math:`\\overline{x}` 的数据样本以及点数 :math:`n` 的函数。如果抽取另一个数据样本，就会得到不同的上界和下界。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What does the level of confidence mean?"
+msgstr "置信水平是什么意思？"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The level of confidence describes how often the method succeeds, not the probability that "
+":math:`\\mu` is in one calculated range. If we repeatedly collected sets of :math:`n` samples and "
+"calculated a 95% confidence interval from each set, about 95% of those intervals *would contain* "
+"the true mean, :math:`\\mu`, and about 5% *would not*: on average, 1 interval in 20 misses. Any "
+"one calculated interval, such as 17.1 to 22.9, either contains :math:`\\mu` or does not."
+msgstr ""
+"置信水平描述的是这种方法成功的频率，而不是 :math:`\\mu` 位于某个已计算出的范围内的概率。如果反复收集每组 :math:`n` 个样本，并用每组样本计算一个 95% "
+"置信区间，那么这些区间中约有 95% **会包含**\\ 真实平均值 :math:`\\mu`\\ ，约有 5% **不会包含**\\ ：平均而言，每 20 个区间中有 1 "
+"个没有包含它。任何一个已计算出的区间，例如从 17.1 到 22.9，要么包含 :math:`\\mu`\\ ，要么不包含。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
+" 90%, 95%, 99%."
+msgstr "如果置信水平改变，会发生什么？计算 90%、95% 和 99% 的黏度置信区间。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence"
+msgstr "置信水平"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As the confidence level is *increased*, our interval widens, indicating that we have a more "
+"reliable region, but it is less precise. With a wider interval we have greater confidence that the"
+" true parameter will be inside that region."
+msgstr "随着置信水平\\ **提高**\\ ，区间变宽，说明我们得到的区域更可靠，但精确度更低。区间越宽，我们就越有把握认为真实的参数位于该区域之内。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Try it out:"
+msgstr "试一试："
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if the level of confidence is 100%?"
+msgstr "如果置信水平为 100%，会发生什么？"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The confidence interval is then infinite. We are 100% certain this infinite range contains the "
+"population mean, however this is not a useful interval. Test it out in the code above; also try "
+"creating an interval with 99.9% confidence, and then 99.99% confidence."
+msgstr ""
+"这时置信区间是无限的。我们 100% 确定这个无限的范围包含总体平均值，但这样的区间没有用处。请用上面的代码试一试；再试着构造置信水平为 99.9% 的区间，然后是 99.99% 的区间。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "What happens if we increase the value of :math:`n`?"
+msgstr "如果增大 :math:`n` 的值，会发生什么？"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"As intuitively expected, as the value of :math:`n` increases, the confidence interval decreases in"
+" width."
+msgstr "正如直觉所预期的，随着 :math:`n` 的值增大，置信区间的宽度减小。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Returning to the case above, where at the 95% level we found the confidence interval was "
+":math:`[17.1; 22.9]` for the cube's viscosity. Suppose we could analyze the entire cube and found "
+"the true viscosity to be 23.2, which lies just outside our interval. Is that surprising?"
+msgstr ""
+"回到上面的例子：在 95% 的水平下，我们得到立方体黏度的置信区间为 :math:`[17.1; 22.9]`\\ 。假设我们能够分析整个立方体，并发现真实黏度为 "
+"23.2，恰好在我们的区间之外。这令人惊讶吗？"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"Not particularly. An interval constructed this way fails to bracket the true mean about 5% of the "
+"time, so a true value landing outside a single 95% interval is the kind of infrequent outcome we "
+"expect roughly 1 time in 20. This is also a reminder that the interval is a statement about the "
+"range of plausible values for :math:`\\mu`, not a probability attached to any single value."
+msgstr ""
+"并不特别令人惊讶。以这种方式构造的区间，约有 5% 的情况没有包含真实平均值，因此，真实值落在单个 95% 区间之外，是一种不常见的结果，我们预期大约每 20 次中出现 1 "
+"次。这也再次说明，区间是关于 :math:`\\mu` 的合理取值范围的陈述，而不是附在任何单个值上的概率。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Confidence interval for the mean from a normal distribution"
+msgstr "正态分布平均值的置信区间"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The aim here is to formalize the calculation of the confidence interval for the population mean, "
+":math:`\\mu`, given a sample of :math:`n`"
+msgstr "这里的目的是正式说明如何计算总体平均值 :math:`\\mu` 的置信区间，所给的样本由 :math:`n` 个点组成，这些点"
+
+#: univariate-review/confidence-intervals.rst
+msgid "independent points, taken from"
+msgstr "是独立的，并且取自"
+
+#: univariate-review/confidence-intervals.rst
+msgid "the normal distribution."
+msgstr "正态分布。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Be sure to check those two assumptions before going ahead."
+msgstr "在继续之前，一定要检查这两个假设。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"There are 2 cases: one where you know the population standard deviation (unlikely), and one where "
+"you do not (the usual case). It is safer to use the confidence interval for the case when you do "
+"not know the standard deviation, as it is a more conservative (i.e. wider) interval."
+msgstr "有 2 种情况：一种是已知总体标准差（不太可能），另一种是未知总体标准差（通常的情况）。使用标准差未知时的置信区间更稳妥，因为它是更保守（即更宽）的区间。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "The detailed derivation for the two cases was covered in earlier sections."
+msgstr "这两种情况的详细推导已在前面各节中介绍过。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case A. Variance is known"
+msgstr "情况 A：方差已知"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"When the variance is known, the confidence interval is given by :eq:`CI-mean-variance-known-again`"
+" below, derived from this :math:`z`-deviate:  :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{\\sigma/\\sqrt{n}}` back in the :ref:`section on the normal distribution <univariate_eqn_CI-"
+"mean-variance-known>`."
+msgstr ""
+"当方差已知时，置信区间由下面的 :eq:`CI-mean-variance-known-again` 给出，它是在\\ :ref:`正态分布一节 <univariate_eqn_CI-mean-"
+"variance-known>`\\ 中由 :math:`z` 离差 :math:`z = \\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"推导出来的。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_n` are ``norm.ppf(1 - 0.05/2) = 1.96`` when we happen to use the 95% "
+"confidence interval (2.5% in each tail)."
+msgstr "使用 95% 置信区间时（每侧尾部 2.5%），\\ :math:`c_n` 的值为 ``norm.ppf(1 - 0.05/2) = 1.96``\\ 。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Case B. Variance is unknown"
+msgstr "情况 B：方差未知"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"In the more realistic case when the variance is unknown we use the equation :ref:`derived in the "
+"section on the t-distribution <univariate_eqn_CI-mean-variance-unknown>`, and repeated here below."
+" This is derived from the :math:`z`-deviate: :math:`z = \\dfrac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}`:"
+msgstr ""
+"在更实际的情况下，方差是未知的，这时使用\\ :ref:`t 分布一节中推导出的公式 <univariate_eqn_CI-mean-variance-unknown>`\\ ，下面再次给出。它由"
+" :math:`z` 离差 :math:`z = \\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` 推导而来："
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The values of :math:`c_t` are ``t.ppf(1 - 0.05/2, df=...)`` when we use the 95% confidence "
+"interval (2.5% in each tail). This :math:`z`-deviate is distributed according to the "
+":math:`t`-distribution, since we have additional uncertainty when using the standard deviation "
+"estimate, :math:`s`, instead of the population standard deviation, :math:`\\sigma`."
+msgstr ""
+"使用 95% 置信区间时（每侧尾部 2.5%），\\ :math:`c_t` 的值为 ``t.ppf(1 - 0.05/2, df=...)``\\ 。这个 :math:`z` 离差服从 "
+":math:`t` 分布，因为使用标准差的估计值 :math:`s` 来代替总体标准差 :math:`\\sigma`\\ ，会带来额外的不确定性。"
+
+#: univariate-review/confidence-intervals.rst
+msgid "Comparison"
+msgstr "比较"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"If we have the fortunate case where our estimated variance, :math:`s^2`, is equal to the "
+"population variance, :math:`\\sigma^2`, then we can compare the 2 intervals in equations :eq:`CI-"
+"mean-variance-known-again` and :eq:`CI-mean-variance-unknown-again`. The only difference would be "
+"the value of the :math:`c_n` from the normal distribution and :math:`c_t` from the "
+":math:`t`-distribution. For typical values used as confidence levels, 90% to 99.9%, values of "
+":math:`c_t > c_n` for any degrees of freedom."
+msgstr ""
+"如果情况恰好很理想，估计的方差 :math:`s^2` 等于总体方差 :math:`\\sigma^2`\\ ，就可以比较公式 :eq:`CI-mean-variance-known-again`"
+" 和 :eq:`CI-mean-variance-unknown-again` 中的 2 个区间。唯一的区别是，\\ :math:`c_n` 的值来自正态分布，而 :math:`c_t` 的值来自"
+" :math:`t` 分布。对于通常使用的置信水平，即 90% 到 99.9%，无论自由度是多少，都有 :math:`c_t > c_n`\\ 。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"This implies the confidence limits are wider for the case when the standard deviation is unknown, "
+"leading to more conservative results, reflecting our uncertainty of the standard deviation "
+"parameter, :math:`\\sigma`."
+msgstr "这意味着，在标准差未知的情况下，置信限更宽，结果也更保守，反映了我们对标准差参数 :math:`\\sigma` 的不确定性。"

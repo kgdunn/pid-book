@@ -1,0 +1,129 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Univariate data analysis in context"
+msgstr "单变量数据分析的背景"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"This section gives a starting idea to the general area of data analysis. We cover concepts from "
+"univariate data analysis shown in the pictorial outline below. This section is only a *review of "
+"these concepts* for one single variable. If you have more than one variable, you can repeat the "
+"analysis for each one. Later, in the :ref:`multivariate chapter "
+"<SECTION_latent_variable_modelling>`, we learn how to extract information from multiple variables "
+"at the same time."
+msgstr ""
+"本章是数据分析这一广泛领域的入门。我们将介绍单变量数据分析中的概念，如下面的图示大纲所示。本章只针对单个变量\\ **回顾这些概念**\\ "
+"。如果您有多个变量，可以对每个变量重复进行分析。在后面的\\ :ref:`多变量一章 <SECTION_latent_variable_modelling>`\\ "
+"中，我们将学习如何同时从多个变量中提取信息。"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Some introductory statistics textbooks, for more detailed background, are recommended in the "
+":ref:`references and readings <univariate-references-and-readings>`."
+msgstr ":ref:`参考文献与阅读材料 <univariate-references-and-readings>`\\ 中推荐了一些统计学入门教材，可供了解更详细的背景知识。"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Usage examples"
+msgstr "应用示例"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"The material in this section is used whenever you want to learn more about a single variable in "
+"your data set. For example:"
+msgstr "当您想更多地了解数据集中的单个变量时，可以使用本章的内容。例如："
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Co-worker*: Here are the final output values, on a scale from 0 to 100%, from a batch system for "
+"the last 3 years (1256 data points)."
+msgstr "**同事**\\ ：这是某个批次系统过去 3 年的最终输出值，以 0 到 100% 表示（1256 个数据点）。"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "What sort of distribution do the data have?"
+msgstr "这些数据服从什么样的分布？"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Yesterday our output value was less than 50%, what are the chances of that happening under typical"
+" conditions?"
+msgstr "昨天的输出值低于 50%，在通常条件下，发生这种情况的可能性有多大？"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Yourself*: We have historical failure rate data for certain equipment in our factories. What is "
+"the probability that 3 of the same type of equipment will fail this year?"
+msgstr "**您自己**\\ ：我们有工厂中某种设备故障率的历史数据。今年有 3 台同类设备发生故障的概率是多少？"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Manager*: We have 2 duplicate reactors. Does reactor 1 have better final product purity, on "
+"average, than reactor 2?"
+msgstr "**经理**\\ ：我们有 2 台相同的反应器。平均而言，反应器 1 的最终产品纯度是否高于反应器 2？"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"*Colleague*: What does the 95% confidence interval for the density of our powder ingredient really"
+" mean?"
+msgstr "**同事**\\ ：粉末成分密度的 95% 置信区间究竟是什么意思？"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "What we will cover"
+msgstr "本章内容"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"A mind map with the central topic Review of topics related to univariate statistics and seven "
+"branches: All about variability; Histograms and probability; Distributions, with the sub-branches "
+"Binary, Uniform, Normal, t, Poisson and Chi squared; Central limit theorem; Importance of "
+"independence; Testing for differences using confidence intervals, with the sub-branches With "
+"reference data and Without reference data; and Paired tests."
+msgstr ""
+"一幅思维导图，中心主题是“Review of topics related to univariate statistics”（单变量统计相关主题回顾），有七个分支：“All about "
+"variability”（关于变异）；“Histograms and "
+"probability”（直方图与概率）；“Distributions”（分布），其子分支为“Binary”（二元）、“Uniform”（均匀）、“Normal”（正态）、“t”、“Poisson”（泊松）和“Chi"
+" squared”（卡方）；“Central limit theorem”（中心极限定理）；“Importance of independence”（独立性的重要性）；“Testing for "
+"differences using confidence intervals”（用置信区间检验差异），其子分支为“With reference data”（有参考数据）和“Without "
+"reference data”（没有参考数据）；以及“Paired tests”（配对检验）。"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "References and readings"
+msgstr "参考文献与阅读材料"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Any standard statistics text book will cover the topics from this part of the book in much greater"
+" depth than this book. Some that you might refer to:"
+msgstr "任何一本标准的统计学教材对这一部分主题的讨论，都会比本书深入得多。可以参考以下几本："
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"**Recommended**: Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, Wiley, 2005,"
+" Chapter 2."
+msgstr "**推荐**\\ ：Box, Hunter and Hunter, *Statistics for Experimenters*, 第 2 版, Wiley, 2005, 第 2 章。"
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid "Hodges and Lehmann, *Basic Concepts of Probability and Statistics*, 2nd edition, SIAM, 2005."
+msgstr "Hodges and Lehmann, *Basic Concepts of Probability and Statistics*, 第 2 版, SIAM, 2005."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 3rd edition, "
+"Pearson, 2010."
+msgstr ""
+"Hogg and Ledolter, *Applied Statistics for Engineers and Physical Scientists*, 第 3 版, Pearson, "
+"2010."
+
+#: univariate-review/univariate-data-analysis-in-context.rst
+msgid ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 7th edition, Wiley, "
+"2018."
+msgstr ""
+"Montgomery and Runger, *Applied Statistics and Probability for Engineers*, 第 7 版, Wiley, 2018."

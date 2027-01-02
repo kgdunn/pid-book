@@ -1,0 +1,361 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid "Multivariate image analysis"
+msgstr "多变量图像分析"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"This section just gives an impression how 3-D and higher dimensional data sets are dealt with. "
+"Tools such as PCA and PLS work on two-dimensional matrices. When we receive a 3-dimensional array,"
+" such as an image, or a batch data set, then we must unfold that array into a (2D) matrix if we "
+"want to use PCA and PLS in the usual manner."
+msgstr ""
+"本节只是让您对如何处理 3 维及更高维的数据集有一个大致的印象。PCA 和 PLS 这样的工具处理的是二维矩阵。当我们得到一个 3 维数组，例如一幅图像或一个批次数据集时，如果想按通常的方式使用 "
+"PCA 和 PLS，就必须把该数组展开成（2D）矩阵。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"The following illustration shows how we deal with an image, such as the one taken from a colour "
+"camera. Imagine we have :math:`I` rows and :math:`J` columns of pixels, on 3 layers (red, green "
+"and blue wavelengths). Each entry in this array is an intensity value, a number between 0 and 255."
+" For example, a pure red pixel has the following 3 intensity values in layer 1, 2 and 3: (255, 0, "
+"0), because layer 1 contains the intensity of the red wavelengths. A pure blue pixel would be (0, "
+"0, 255), while a pure green pixel would be (0, 255, 0) and a pure white pixel is (255, 255, 255). "
+"In other words, each pixel is represented as a triplet of 3 intensity values."
+msgstr ""
+"下图说明了如何处理一幅图像，例如由彩色相机拍摄的图像。设想有 :math:`I` 行和 :math:`J` 列像素，分布在 3 个层上（红、绿、蓝三种波长）。这个数组中的每一项是一个强度值，即 0"
+" 到 255 之间的一个数。例如，一个纯红色像素在第 1、2、3 层中有以下 3 个强度值：(255, 0, 0)，因为第 1 层包含红色波长的强度。纯蓝色像素为 (0, 0, "
+"255)，纯绿色像素为 (0, 255, 0)，纯白色像素为 (255, 255, 255)。换句话说，每个像素都表示为由 3 个强度值组成的三元组。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Left: three image layers, numbered 1, 2 and 3, each with I rows and J columns of coloured pixels. "
+"Right: the unfolded matrix, with three columns, one per layer, and one row per pixel, in the order"
+" found by going across the columns of the image."
+msgstr "左：三个图像层，编号为 1、2 和 3，每层都有 I 行 J 列彩色像素。右：展开后的矩阵，有三列，每层一列；每个像素一行，各行按依次遍历图像各列的顺序排列。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"In the unfolded matrix we have :math:`IJ` rows and 3 columns. In other words, each pixel in the "
+"image is represented in its own row. A digital image with 768 rows and 1024 columns, would "
+"therefore be unfolded into a matrix with 786,432 rows and 3 columns. If we perform PCA on this "
+"matrix we can calculate score values and SPE values: one per pixel. Those scores can be refolded "
+"back into the original shape of the image. It is useful to visualize those scores and SPE values "
+"in this way."
+msgstr ""
+"在展开后的矩阵中，有 :math:`IJ` 行和 3 列。换句话说，图像中的每个像素都由单独的一行表示。因此，一幅 768 行、1024 列的数字图像会展开成一个 786,432 行、3 "
+"列的矩阵。如果对这个矩阵进行 PCA，就可以计算得分值和 SPE 值：每个像素各一个。这些得分可以重新折叠成图像原来的形状。用这种方式把得分和 SPE 值可视化，是很有用的。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Three images of the same piece of lumber, side by side. The first, the RGB image from the data "
+"file, shows a board with dark knots and a thin crack. The second, the intensity image of principal"
+" component 1, shows the knots as bright spots on a uniform background. The third, the residual "
+"intensity image after 1 PC is extracted, shows the grain of the wood and the knots."
+msgstr ""
+"同一块木材的三幅图像，并排显示。第一幅是数据文件中的 RGB 图像，显示一块带有深色木节和一条细裂缝的板材。第二幅是主成分 1 的强度图像，木节显示为均匀背景上的亮点。第三幅是提取 1 "
+"个主成分之后的残差强度图像，显示木材的纹理和木节。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"You can learn more about using PCA on image data in the papers of Bharati and MacGregor listed "
+"below."
+msgstr "关于把 PCA 用于图像数据，您可以在下面列出的 Bharati 和 MacGregor 的论文中了解更多内容。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid "Further reading"
+msgstr "延伸阅读"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid "Foundational MIA papers and books"
+msgstr "MIA 的基础论文和书籍"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Paul Geladi, Svante Wold and Kim H. Esbensen, \"`Image analysis and chemical information in images"
+" <https://literature.learnche.org/item/136/image-analysis-and-chemical-information-in-images>`_\","
+" *Analytica Chimica Acta*, **191**, 473-480, 1986."
+msgstr ""
+"Paul Geladi, Svante Wold and Kim H. Esbensen, \"`Image analysis and chemical information in images"
+" <https://literature.learnche.org/item/136/image-analysis-and-chemical-information-in-"
+"images>`__\", *Analytica Chimica Acta*, **191**, 473-480, 1986."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Paul Geladi, Hans Isaksson, Lennart Lindqvist, Svante Wold and Kim H. Esbensen, \"`Principal "
+"component analysis of multivariate images <https://literature.learnche.org/item/126/principal-"
+"component-analysis-of-multivariate-images>`_\", *Chemometrics and Intelligent Laboratory Systems*,"
+" **5**, 209-220, 1989."
+msgstr ""
+"Paul Geladi, Hans Isaksson, Lennart Lindqvist, Svante Wold and Kim H. Esbensen, \"`Principal "
+"component analysis of multivariate images <https://literature.learnche.org/item/126/principal-"
+"component-analysis-of-multivariate-images>`__\", *Chemometrics and Intelligent Laboratory "
+"Systems*, **5**, 209-220, 1989."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Kim H. Esbensen and Paul Geladi, \"`Strategy of multivariate image analysis (MIA) "
+"<https://literature.learnche.org/item/137/strategy-of-multivariate-image-analysis-mia>`_\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **7**, 67-86, 1989."
+msgstr ""
+"Kim H. Esbensen and Paul Geladi, \"`Strategy of multivariate image analysis (MIA) "
+"<https://literature.learnche.org/item/137/strategy-of-multivariate-image-analysis-mia>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **7**, 67-86, 1989."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Paul Geladi, Ewert Bengtsson, Kim H. Esbensen and Hans Grahn, \"`Image analysis in chemistry I: "
+"Properties of images, greylevel operations, the multivariate image "
+"<https://literature.learnche.org/item/133/image-analysis-in-chemistry-i-properties-of-images-"
+"greylevel-operations-the-multivariate-image>`_\", *TrAC Trends in Analytical Chemistry*, **11**, "
+"41-53, 1992."
+msgstr ""
+"Paul Geladi, Ewert Bengtsson, Kim H. Esbensen and Hans Grahn, \"`Image analysis in chemistry I: "
+"Properties of images, greylevel operations, the multivariate image "
+"<https://literature.learnche.org/item/133/image-analysis-in-chemistry-i-properties-of-images-"
+"greylevel-operations-the-multivariate-image>`__\", *TrAC Trends in Analytical Chemistry*, **11**, "
+"41-53, 1992."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Paul Geladi, Hans Grahn, Kim H. Esbensen and Ewert Bengtsson, \"`Image analysis in chemistry II: "
+"Multivariate image analysis <https://literature.learnche.org/item/134/image-analysis-in-chemistry-"
+"ii-multivariate-image-analysis>`_\", *TrAC Trends in Analytical Chemistry*, **11**, 121-130, 1992."
+msgstr ""
+"Paul Geladi, Hans Grahn, Kim H. Esbensen and Ewert Bengtsson, \"`Image analysis in chemistry II: "
+"Multivariate image analysis <https://literature.learnche.org/item/134/image-analysis-in-chemistry-"
+"ii-multivariate-image-analysis>`__\", *TrAC Trends in Analytical Chemistry*, **11**, 121-130, "
+"1992."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Paul Geladi and Hans Grahn, `Multivariate Image Analysis "
+"<https://literature.learnche.org/item/138/multivariate-image-analysis>`_, Wiley, 1997."
+msgstr ""
+"Paul Geladi and Hans Grahn, `Multivariate Image Analysis "
+"<https://literature.learnche.org/item/138/multivariate-image-analysis>`__, Wiley, 1997."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Hans Grahn and Paul Geladi, `Techniques and Applications of Hyperspectral Image Analysis "
+"<https://literature.learnche.org/item/139/techniques-and-applications-of-hyperspectral-image-"
+"analysis>`_, Wiley, 2007."
+msgstr ""
+"Hans Grahn and Paul Geladi, `Techniques and Applications of Hyperspectral Image Analysis "
+"<https://literature.learnche.org/item/139/techniques-and-applications-of-hyperspectral-image-"
+"analysis>`__, Wiley, 2007."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"José M. Prats-Montalbán, Anna De Juan and Alberto J. Ferrer, \"`Multivariate image analysis: A "
+"review with applications <https://literature.learnche.org/item/127/multivariate-image-analysis-a-"
+"review-with-applications>`_\", *Chemometrics and Intelligent Laboratory Systems*, **107**, 1-23, "
+"2011."
+msgstr ""
+"José M. Prats-Montalbán, Anna De Juan and Alberto J. Ferrer, \"`Multivariate image analysis: A "
+"review with applications <https://literature.learnche.org/item/127/multivariate-image-analysis-a-"
+"review-with-applications>`__\", *Chemometrics and Intelligent Laboratory Systems*, **107**, 1-23, "
+"2011."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"James Burger and Aoife A. Gowen, \"`Data handling in hyperspectral image analysis "
+"<https://literature.learnche.org/item/132/data-handling-in-hyperspectral-image-analysis>`_\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **108**, 13-22, 2011."
+msgstr ""
+"James Burger and Aoife A. Gowen, \"`Data handling in hyperspectral image analysis "
+"<https://literature.learnche.org/item/132/data-handling-in-hyperspectral-image-analysis>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **108**, 13-22, 2011."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Aoife A. Gowen, Federico Marini, Carlos Esquerre, C. P. F. O'Donnell, G. Downey and James Burger, "
+"\"`Time series hyperspectral chemical imaging data: Challenges, solutions and applications "
+"<https://literature.learnche.org/item/135/time-series-hyperspectral-chemical-imaging-data-"
+"challenges-solutions-and-applications>`_\", *Analytica Chimica Acta*, **705**, 272-282, 2011."
+msgstr ""
+"Aoife A. Gowen, Federico Marini, Carlos Esquerre, C. P. F. O'Donnell, G. Downey and James Burger, "
+"\"`Time series hyperspectral chemical imaging data: Challenges, solutions and applications "
+"<https://literature.learnche.org/item/135/time-series-hyperspectral-chemical-imaging-data-"
+"challenges-solutions-and-applications>`__\", *Analytica Chimica Acta*, **705**, 272-282, 2011."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid "Industrial applications and case studies"
+msgstr "工业应用与案例研究"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Manish H. Bharati and John F. MacGregor, \"`Multivariate image analysis for real-time process "
+"monitoring and control <https://literature.learnche.org/item/19/multivariate-image-analysis-for-"
+"real-time-process-monitoring-and-control>`_\", *Industrial and Engineering Chemistry Research*, "
+"**37**, 4715-4724, 1998."
+msgstr ""
+"Manish H. Bharati and John F. MacGregor, \"`Multivariate image analysis for real-time process "
+"monitoring and control <https://literature.learnche.org/item/19/multivariate-image-analysis-for-"
+"real-time-process-monitoring-and-control>`__\", *Industrial and Engineering Chemistry Research*, "
+"**37**, 4715-4724, 1998."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Manish H. Bharati, John F. MacGregor and William Tropper, \"`Softwood lumber grading through on-"
+"line multivariate image analysis techniques <https://literature.learnche.org/item/117/softwood-"
+"lumber-grading-through-on-line-multivariate-image-analysis-techniques>`_\", *Industrial and "
+"Engineering Chemistry Research*, **42**, 5345-5353, 2003."
+msgstr ""
+"Manish H. Bharati, John F. MacGregor and William Tropper, \"`Softwood lumber grading through on-"
+"line multivariate image analysis techniques <https://literature.learnche.org/item/117/softwood-"
+"lumber-grading-through-on-line-multivariate-image-analysis-techniques>`__\", *Industrial and "
+"Engineering Chemistry Research*, **42**, 5345-5353, 2003."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Honglu Yu and John F. MacGregor, \"`Multivariate image analysis and regression for prediction of "
+"coating content and distribution in the production of snack foods "
+"<https://literature.learnche.org/item/119/multivariate-image-analysis-and-regression-for-"
+"prediction-of-coating-content-and-distribution-in-the-production-of-snack-foods>`_\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **67**, 125-144, 2003."
+msgstr ""
+"Honglu Yu and John F. MacGregor, \"`Multivariate image analysis and regression for prediction of "
+"coating content and distribution in the production of snack foods "
+"<https://literature.learnche.org/item/119/multivariate-image-analysis-and-regression-for-"
+"prediction-of-coating-content-and-distribution-in-the-production-of-snack-foods>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **67**, 125-144, 2003."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Honglu Yu, John F. MacGregor, Gabe Haarsma and Wilfred Bourg, \"`Digital imaging for online "
+"monitoring and control of industrial snack food processes "
+"<https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`_\", *Industrial and Engineering Chemistry Research*, **42**, "
+"3036-3044, 2003."
+msgstr ""
+"Honglu Yu, John F. MacGregor, Gabe Haarsma and Wilfred Bourg, \"`Digital imaging for online "
+"monitoring and control of industrial snack food processes "
+"<https://literature.learnche.org/item/57/digital-imaging-for-online-monitoring-and-control-of-"
+"industrial-snack-food-processes>`__\", *Industrial and Engineering Chemistry Research*, **42**, "
+"3036-3044, 2003."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Honglu Yu and John F. MacGregor, \"`Monitoring flames in an industrial boiler using multivariate "
+"image analysis <https://literature.learnche.org/item/118/monitoring-flames-in-an-industrial-"
+"boiler-using-multivariate-image-analysis>`_\", *AIChE Journal*, **50**, 1474-1483, 2004."
+msgstr ""
+"Honglu Yu and John F. MacGregor, \"`Monitoring flames in an industrial boiler using multivariate "
+"image analysis <https://literature.learnche.org/item/118/monitoring-flames-in-an-industrial-"
+"boiler-using-multivariate-image-analysis>`__\", *AIChE Journal*, **50**, 1474-1483, 2004."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Manish H. Bharati, Jay Liu and John F. MacGregor, \"`Image texture analysis: Methods and "
+"comparisons <https://literature.learnche.org/item/116/image-texture-analysis-methods-and-"
+"comparisons>`_\", *Chemometrics and Intelligent Laboratory Systems*, **72**, 57-71, 2004."
+msgstr ""
+"Manish H. Bharati, Jay Liu and John F. MacGregor, \"`Image texture analysis: Methods and "
+"comparisons <https://literature.learnche.org/item/116/image-texture-analysis-methods-and-"
+"comparisons>`__\", *Chemometrics and Intelligent Laboratory Systems*, **72**, 57-71, 2004."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Jay Liu, Manish H. Bharati, Kevin G. Dunn and John F. MacGregor, \"`Automatic masking in "
+"multivariate image analysis using support vector machines "
+"<https://literature.learnche.org/item/42/automatic-masking-in-multivariate-image-analysis-using-"
+"support-vector-machines>`_\", *Chemometrics and Intelligent Laboratory Systems*, **79**, 42-54, "
+"2005."
+msgstr ""
+"Jay Liu, Manish H. Bharati, Kevin G. Dunn and John F. MacGregor, \"`Automatic masking in "
+"multivariate image analysis using support vector machines "
+"<https://literature.learnche.org/item/42/automatic-masking-in-multivariate-image-analysis-using-"
+"support-vector-machines>`__\", *Chemometrics and Intelligent Laboratory Systems*, **79**, 42-54, "
+"2005."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Gabor Szatvanyi, Carl Duchesne and G. Bartolacci, \"`Multivariate image analysis of flames for "
+"product quality and combustion control in rotary kilns "
+"<https://literature.learnche.org/item/141/multivariate-image-analysis-of-flames-for-product-"
+"quality-and-combustion-control-in-rotary-kilns>`_\", *Industrial and Engineering Chemistry "
+"Research*, **45**, 4706-4715, 2006."
+msgstr ""
+"Gabor Szatvanyi, Carl Duchesne and G. Bartolacci, \"`Multivariate image analysis of flames for "
+"product quality and combustion control in rotary kilns "
+"<https://literature.learnche.org/item/141/multivariate-image-analysis-of-flames-for-product-"
+"quality-and-combustion-control-in-rotary-kilns>`__\", *Industrial and Engineering Chemistry "
+"Research*, **45**, 4706-4715, 2006."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Jay Liu and John F. MacGregor, \"`On the extraction of spectral and spatial information from "
+"images <https://literature.learnche.org/item/125/on-the-extraction-of-spectral-and-spatial-"
+"information-from-images>`_\", *Chemometrics and Intelligent Laboratory Systems*, **85**, 119-130, "
+"2007."
+msgstr ""
+"Jay Liu and John F. MacGregor, \"`On the extraction of spectral and spatial information from "
+"images <https://literature.learnche.org/item/125/on-the-extraction-of-spectral-and-spatial-"
+"information-from-images>`__\", *Chemometrics and Intelligent Laboratory Systems*, **85**, 119-130,"
+" 2007."
+
+#: product-development-product-improvement/image-analysis.rst
+msgid "Theses (McMaster University)"
+msgstr "学位论文（McMaster University）"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Manish H. Bharati, `Multivariate image analysis for real-time process monitoring "
+"<https://literature.learnche.org/item/144/multivariate-image-analysis-for-real-time-process-"
+"monitoring>`_, Masters thesis, 1997."
+msgstr ""
+"Manish H. Bharati, `Multivariate image analysis for real-time process monitoring "
+"<https://literature.learnche.org/item/144/multivariate-image-analysis-for-real-time-process-"
+"monitoring>`__\\ ，硕士论文，1997。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Manish H. Bharati, `Multivariate image analysis and regression for industrial process monitoring "
+"and product quality control <https://literature.learnche.org/item/128/multivariate-image-analysis-"
+"and-regression-for-industrial-process-monitoring-and-product-quality-control>`_, Ph.D thesis, "
+"2002."
+msgstr ""
+"Manish H. Bharati, `Multivariate image analysis and regression for industrial process monitoring "
+"and product quality control <https://literature.learnche.org/item/128/multivariate-image-analysis-"
+"and-regression-for-industrial-process-monitoring-and-product-quality-control>`__\\ ，博士论文，2002。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Jay Liu, `Machine vision for process industries: Monitoring, control, and optimization of visual "
+"quality of processes and products <https://literature.learnche.org/item/129/machine-vision-for-"
+"process-industries-monitoring-control-and-optimization-of-visual-quality-of-processes-and-"
+"products>`_, Ph.D thesis, 2004."
+msgstr ""
+"Jay Liu, `Machine vision for process industries: Monitoring, control, and optimization of visual "
+"quality of processes and products <https://literature.learnche.org/item/129/machine-vision-for-"
+"process-industries-monitoring-control-and-optimization-of-visual-quality-of-processes-and-"
+"products>`__\\ ，博士论文，2004。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Zheng Liu, `NIR imaging and its application to wheat grading "
+"<https://literature.learnche.org/item/130/nir-imaging-and-its-application-to-wheat-grading>`_, "
+"Masters thesis, 2006."
+msgstr ""
+"Zheng Liu, `NIR imaging and its application to wheat grading "
+"<https://literature.learnche.org/item/130/nir-imaging-and-its-application-to-wheat-grading>`__\\ "
+"，硕士论文，2006。"
+
+#: product-development-product-improvement/image-analysis.rst
+msgid ""
+"Mark-John Bruwer, `Process systems approaches to diagnostic imaging and property prediction "
+"<https://literature.learnche.org/item/131/process-systems-approaches-to-diagnostic-imaging-and-"
+"property-prediction>`_, Ph.D thesis, 2006."
+msgstr ""
+"Mark-John Bruwer, `Process systems approaches to diagnostic imaging and property prediction "
+"<https://literature.learnche.org/item/131/process-systems-approaches-to-diagnostic-imaging-and-"
+"property-prediction>`__\\ ，博士论文，2006。"

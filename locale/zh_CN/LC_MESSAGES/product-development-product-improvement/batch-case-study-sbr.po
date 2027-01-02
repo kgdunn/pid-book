@@ -1,0 +1,1274 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Diagnosing a known fault with batch PLS: the SBR reactor"
+msgstr "用批次 PLS 诊断已知故障：SBR 反应器"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"This is the second of three case studies on batch data. The batches now have their final quality "
+"measured, so the model is a PLS from the trajectories to that quality, and it can be asked what "
+"the quality will be while a batch is still running."
+msgstr "这是关于批次数据的三个案例研究中的第二个。现在各批次的最终质量也有测量值，因此模型是从轨迹到该质量的 PLS，可以在批次仍在运行时就询问它质量将会如何。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The :ref:`first <APPS_batch_case_dupont>` set up the batchwise unfolding, the scores, the SPE and "
+"the contribution plots, which are used here without being explained again. It had to work out "
+"which batches were unusual without knowing; here the fault is known, so each diagnosis can be "
+"checked against it."
+msgstr ""
+":ref:`第一个案例 <APPS_batch_case_dupont>`\\ 建立了按批次展开、得分、SPE "
+"和贡献图，这里直接使用它们，不再重新解释。在那里，必须在不知道答案的情况下找出哪些批次不寻常；在这里，故障是已知的，因此每一项诊断都可以与它对照检查。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Styrene-butadiene rubber (SBR) is made here by emulsion polymerization in a semi-batch reactor: "
+"the monomers are fed during the run. Six trajectories of the reactor are used here: the reactor, "
+"cooling-water and jacket temperatures, the latex density, the conversion, and the energy released."
+msgstr ""
+"这里的丁苯橡胶（SBR，\\ *styrene-butadiene rubber*\\ "
+"）是在半批次反应器中通过乳液聚合制造的：单体在运行过程中进料。这里使用反应器的六条轨迹：反应器温度、冷却水温度和夹套温度，胶乳密度，转化率，以及放出的能量。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Five quality attributes of the latex are measured at the end: composition, particle size, "
+"branching, cross-linking and polydispersity. Branching and cross-linking are different properties "
+"of the polymer, but in these batches they move together almost exactly (their ratio stays between "
+"3.877 and 3.878), so the quality block carries four independent attributes rather than five."
+msgstr ""
+"结束时测量胶乳的五个质量属性：组成、粒径、支化、交联和多分散性。支化和交联是聚合物的不同性质，但在这些批次中它们几乎完全一起变化（它们的比值保持在 3.877 到 3.878 "
+"之间），因此质量数据块含有四个独立的属性，而不是五个。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The 53 batches were simulated from a first-principles model of the reactor (Nomikos and MacGregor,"
+" 1994; Nomikos, 1995), so the fault is known. Batch 37 received 30% more organic impurity in the "
+"butadiene feed from its very start, batch 34 received 50% more from midway through. Simulated data"
+" lets a model be checked against what is known to have happened, before it is trusted on plant "
+"data."
+msgstr ""
+"这 53 个批次由反应器的第一性原理模型模拟得到（Nomikos 和 MacGregor，1994；Nomikos，1995），因此故障是已知的。批次 37 "
+"从一开始，其丁二烯进料中的有机杂质就多出 30%；批次 34 从中途开始多出 50%。使用模拟数据，可以在把模型用于工厂数据之前，先对照已知发生的情况来检查它。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The model is a :ref:`PLS <SECTION_PLS>` from the unfolded trajectories to the five attributes. "
+"Three questions are asked of it:"
+msgstr "所用的模型是从展开后的轨迹到五个属性的 :ref:`PLS <SECTION_PLS>`\\ 。要向它提出三个问题："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Does it single out the two faulty batches?"
+msgstr "它能否挑出两个有故障的批次？"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Does it say what went wrong, and when?"
+msgstr "它能否说明出了什么问题，以及什么时候出的问题？"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Could it have said so while they were still running?"
+msgstr "它能否在这两个批次仍在运行时就说明这些？"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "The data"
+msgstr "数据"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The `SBR batch reactor dataset <https://openmv.net/info/sbr-batch-reactor>`_ is a workbook of two "
+"sheets: the trajectories of 53 batches over 200 samples, and the quality attributes, one row per "
+"batch."
+msgstr ""
+"`SBR batch reactor 数据集 <https://openmv.net/info/sbr-batch-reactor>`__ 是一个含有两张工作表的工作簿：53 个批次在 200 "
+"个样本上的轨迹，以及质量属性，每个批次一行。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Three of its nine trajectories, the two feed flow rates and the feed temperature, carry only the "
+"noise the simulation adds and nothing that differs between batches. Scaled to unit variance they "
+"would weigh as much as the informative ones, so the model uses the six trajectories of the reactor"
+" itself, which ``load_sbr`` reads from the workbook."
+msgstr ""
+"它有九条轨迹，其中三条，即两个进料流量和进料温度，只含有模拟所加入的噪声，没有任何因批次而异的内容。如果缩放为单位方差，它们的权重就会与含有信息的轨迹相同，因此模型使用反应器本身的六条轨迹，由 "
+"``load_sbr`` 从工作簿中读取。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The samples are numbered from one on this page, in the text and in the figures, so an onset "
+"reported as 104 sits at 104 on the axis."
+msgstr "本页正文和图中的样本都从一开始编号，因此，报告为 104 的开始时间就位于坐标轴上的 104 处。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The six trajectories of the 53 batches in grey with batch 34 in orange and batch 37 in aqua; the "
+"conversion of batch 37 runs below the others from the start, and the cooling-water and jacket "
+"temperatures of batch 34 rise above the others after sample 100 while its energy released falls "
+"below them."
+msgstr ""
+"53 个批次的六条轨迹，以灰色显示，批次 34 为橙色，批次 37 为青绿色；批次 37 的转化率从一开始就低于其他批次；批次 34 的冷却水温度和夹套温度在样本 100 "
+"之后升到其他批次以上，而它放出的能量降到其他批次以下。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The six trajectories of all 53 batches (grey) with batch 34 (orange) and batch 37 (aqua) drawn on "
+"top. Batch 37 converts more slowly than the others from the start. Batch 34, the one whose fault "
+"starts midway through, follows the others until about sample 100, after which its cooling-water "
+"and jacket temperatures rise above the band of the other batches and its energy released falls "
+"below it."
+msgstr ""
+"全部 53 个批次的六条轨迹（灰色），并在上面画出批次 34（橙色）和批次 37（青绿色）。批次 37 从一开始转化就比其他批次慢。批次 34 的故障从中途开始，它在大约样本 100 "
+"之前与其他批次一致，此后它的冷却水温度和夹套温度升到其他批次的带以上，而放出的能量降到该带以下。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The overlay already shows both faults: batch 37 from the start, in the conversion, and batch 34 "
+"from about sample 100, in the two service temperatures (cooling water and jacket) and the energy "
+"released. Neither is visible in the reactor temperature at this scale: after the start-up "
+"transient it is held within a few hundredths of a degree in every batch. The departure analysis "
+":ref:`below <APPS_batch_case_sbr_departure>` shows that batch 34's does dip briefly just after "
+"sample 100."
+msgstr ""
+"叠加图已经显示出两个故障：批次 37 从一开始就在转化率上，批次 34 从大约样本 100 "
+"起在两个冷却侧温度（冷却水和夹套）以及放出的能量上。在这个尺度上，反应器温度看不出任何一个故障：开车的过渡过程之后，每个批次的反应器温度都保持在百分之几度的范围内。\\ :ref:`下面 "
+"<APPS_batch_case_sbr_departure>`\\ 的偏离分析表明，批次 34 的反应器温度在样本 100 之后不久确实有短暂的下降。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "The batch PLS model"
+msgstr "批次 PLS 模型"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"`BatchPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pls.py>`_ unfolds each batch batchwise into one"
+" row of 6 tags by 200 samples, 1200 columns, centres and scales every column, and fits a PLS from "
+"that row to the five quality attributes, also centred and scaled. Two components are used. As in "
+"the first case study, this first model is to see what is going on, not to settle the number of "
+"components; the :ref:`predicted quality <APPS_batch_case_sbr_predicted>` section asks what the "
+"second one buys, against the usual :ref:`cross-validation <LVM-PLS-number-of-components>`."
+msgstr ""
+"`BatchPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pls.py>`__ 把每个批次按批次展开为一行，由 6 个变量乘 200 个样本构成，共 "
+"1200 列，对每一列进行中心化和缩放，并拟合从该行到五个质量属性的 "
+"PLS，这些属性也经过中心化和缩放。这里使用两个成分。与第一个案例研究一样，这第一个模型是为了了解情况，而不是为了确定成分的个数；\\ :ref:`预测质量 "
+"<APPS_batch_case_sbr_predicted>`\\ 一节将对照通常的\\ :ref:`交叉验证 <LVM-PLS-number-of-components>`\\ "
+"，讨论第二个成分带来什么好处。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The first component explains 65.3% of the variance in the quality block and the second 6.9%; their"
+" shares of the variance in the trajectories are on the axes of the score plot."
+msgstr "第一个成分解释了质量数据块方差的 65.3%，第二个成分解释了 6.9%；它们在轨迹方差中所占的比例标在得分图的坐标轴上。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Scores of the batch PLS model with the 95% confidence ellipse, each marker's area set by the "
+"batch's squared residual; batch 37 has the lowest t1 of all batches and batch 34 the highest t2, "
+"both far outside the ellipse and both drawn small; batch 4, in purple, sits near the centre."
+msgstr ""
+"批次 PLS 模型的得分图，带有 95% 置信椭圆，每个标记的面积由该批次的残差平方决定；批次 37 的 t1 在所有批次中最低，批次 34 的 t2 "
+"最高，两者都远在椭圆之外，并且标记都很小；批次 4 为紫色，位于中心附近。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Scores of the batch PLS model. Batch 37 (aqua) has the lowest :math:`t_1` of all batches and batch"
+" 34 (orange) the highest :math:`t_2`; both lie far outside the 95% confidence ellipse. The area of"
+" each marker is that batch's squared residual, on the scale of the three grey circles in the "
+"legend, so the plot answers both questions asked of a batch: the two faulty ones are extreme along"
+" the components and carry small residuals. Batch 4 (purple) is the batch nearest the average "
+"quality, used :ref:`below <APPS_batch_case_sbr_online_prediction>` to show the prediction while "
+"the batch runs."
+msgstr ""
+"批次 PLS 模型的得分。批次 37（青绿色）的 :math:`t_1` 在所有批次中最低，批次 34（橙色）的 :math:`t_2` 最高；两者都远在 95% "
+"置信椭圆之外。每个标记的面积是该批次的残差平方，其标度见图例中的三个灰色圆，因此这幅图回答了关于一个批次的两个问题：两个有故障的批次沿各成分方向很极端，而残差很小。批次 "
+"4（紫色）是质量最接近平均值的批次，\\ :ref:`下面 <APPS_batch_case_sbr_online_prediction>`\\ 用它来显示批次运行过程中的预测。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"What the plot cannot show is that both faulty batches are inside this fit. Each is extreme along a"
+" component that its own deviation helped to define, which is why the fault lands in the scores and"
+" leaves so little in the residual, and why the two largest values of :math:`T^2` "
+"(:ref:`Hotelling's statistic <LVM-Hotellings-T2>`) belong to the smallest residual of the 53 "
+"(batch 37) and to one in the lowest quarter (batch 34). The 95% limits inherit the same "
+"circularity, since they are computed from the 53 batches that include the two faults being judged."
+" The ellipse and the :math:`T^2` limit drawn here are therefore the ones for the batches a model "
+"was fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"这幅图无法显示的是，两个有故障的批次都包含在这次拟合之中。每个批次都沿着某个成分很极端，而这个成分正是它自身的偏离参与确定的，因此故障落在得分中，在残差中留下的很少；也正因为如此，\\ "
+":math:`T^2`\\ （\\ :ref:`Hotelling 统计量 <LVM-Hotellings-T2>`\\ ）的两个最大值，一个属于 53 个批次中残差最小的批次（批次 "
+"37），另一个属于残差处在最低四分之一的批次（批次 34）。95% 限值也有同样的循环性，因为它们是由 53 个批次计算出来的，其中就包括要判断的两个故障批次。因此，这里画出的椭圆和 "
+":math:`T^2` 限值，是针对用来拟合模型的批次的（\\ :ref:`限值用来判断哪些观测 <LVM-Hotellings-T2-judged-rows>`\\ ）。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The SPE answers the other question about a batch, how far it sits away from the components. "
+"Drawing it against :math:`T^2` puts both questions in one figure, each axis carrying its own 95% "
+"limit."
+msgstr "SPE 回答关于一个批次的另一个问题，即它偏离各成分有多远。把它与 :math:`T^2` 画在一起，就把两个问题放在同一幅图中，每条坐标轴都有自己的 95% 限值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Hotelling's T2 against SPE for the 53 batches, with both 95% limits; batches 34 and 37 are far to "
+"the right beyond the T2 limit and below the SPE limit, while batches 8, 15 and 16 are in the upper"
+" left at or above the SPE limit."
+msgstr ""
+"53 个批次的 Hotelling T2 对 SPE 的图，带有两个 95% 限值；批次 34 和 37 位于右侧远处，超出 T2 限值而低于 SPE 限值；批次 8、15 和 16 "
+"位于左上方，处于或高于 SPE 限值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Hotelling's :math:`T^2` against the SPE for every batch, with both 95% limits. Batches 34 (orange)"
+" and 37 (aqua) are far to the right and below the SPE limit. The batches the SPE flags, 8, 15 and "
+"16, are different batches, in the upper left."
+msgstr ""
+"每个批次的 Hotelling :math:`T^2` 对 SPE 的图，带有两个 95% 限值。批次 34（橙色）和 37（青绿色）位于右侧远处，低于 SPE 限值。SPE "
+"所标示的是另外的批次，即左上方的 8、15 和 16。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"A 95% limit is crossed by about three of 53 batches when nothing is wrong, so the three the SPE "
+"flags are what the limit allows, not evidence of a fault."
+msgstr "在没有任何问题时，53 个批次中也会有大约三个超出 95% 限值，因此 SPE 所标示的三个批次是该限值本来就允许的，而不是故障的证据。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The figure cannot show why the two known faults are not among them. The SPE is the root of the sum"
+" of the squared residuals of all 1200 cells of a batch, taken after the components have removed "
+"what they explain. A deviation along a component is absorbed by the scores, and a deviation "
+"confined to a few cells is small against a sum over 1200."
+msgstr ""
+"这幅图无法说明为什么两个已知的故障不在其中。SPE 是一个批次全部 1200 "
+"个单元的残差平方和的平方根，这些残差是在各成分去掉它们所解释的部分之后得到的。沿着某个成分的偏离会被得分吸收，而局限于少数几个单元的偏离，与 1200 个单元的总和相比是很小的。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The scores say a batch moved in a direction the model knows; the SPE, that it moved in one the "
+"model does not."
+msgstr "得分说明一个批次沿着模型已知的方向移动；SPE 说明它沿着模型未知的方向移动。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Where the model explains the trajectories"
+msgstr "模型在哪里解释了轨迹"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Every unfolded column has its own :math:`R^2`, so the fit reads per tag and per time sample. So do"
+" the weights :math:`\\mathbf{w}_1` and :math:`\\mathbf{w}_2`, each a vector of 1200 entries, which"
+" ``time_varying_loading_plot`` draws as six curves over the batch. PLS weights play the role PCA "
+"loadings do, and :ref:`how the PLS model is calculated <LVM_PLS_calculation>` explains the "
+"difference. The contribution plots later on the page are built from the direct weights "
+":math:`\\mathbf{W}(\\mathbf{P}'\\mathbf{W})^{-1}`, the combination the PLS chapter prefers for "
+"interpretation, rather than the :math:`\\mathbf{w}` drawn here."
+msgstr ""
+"每个展开后的列都有自己的 :math:`R^2`\\ ，因此可以按变量和按时间样本来解读拟合情况。权重 :math:`\\mathbf{w}_1` 和 :math:`\\mathbf{w}_2` "
+"也是如此，它们各是一个有 1200 个元素的向量，\\ ``time_varying_loading_plot`` 把它们画成沿批次进程的六条曲线。PLS 权重的作用相当于 PCA 载荷，\\ "
+":ref:`如何计算 PLS 模型 <LVM_PLS_calculation>`\\ 一节说明了两者的区别。本页后面的贡献图是用直接权重（\\ *direct weights*\\ ）\\ "
+":math:`\\mathbf{W}(\\mathbf{P}'\\mathbf{W})^{-1}` 建立的，这是 PLS 一章在解释模型时所推荐的组合，而不是这里画出的 "
+":math:`\\mathbf{w}`\\ 。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"R2 of every (tag, time) cell after two components, one panel per tag; latex density and conversion"
+" rise to about 0.9, the two temperatures and the energy released reach 0.3 to 0.6 only in the "
+"second half of the batch, and the reactor temperature stays below 0.3."
+msgstr ""
+"两个成分之后每个（变量，时间）单元的 R2，每个变量一个子图；胶乳密度和转化率上升到约 0.9，两个温度和放出的能量只在批次后半段达到 0.3 到 0.6，反应器温度保持在 0.3 以下。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+":math:`R^2` of every (tag, time) cell after two components, one panel per tag. Latex density and "
+"conversion are well explained from about sample 50 onwards; the two temperatures and the energy "
+"released only in the second half of the batch; the reactor temperature hardly at all."
+msgstr ""
+"两个成分之后每个（变量，时间）单元的 :math:`R^2`\\ ，每个变量一个子图。胶乳密度和转化率从大约样本 50 "
+"起得到很好的解释；两个温度和放出的能量只在批次后半段得到解释；反应器温度几乎没有得到解释。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Latex density and conversion are the trajectories the model uses most, with an :math:`R^2` "
+"averaged over the batch of 0.67 and 0.75, against 0.23 to 0.26 for the two service temperatures "
+"and the energy released, and 0.08 for the reactor temperature. Every curve is low at the start. "
+"All batches begin alike, so after centring and scaling the first samples hold little but noise."
+msgstr ""
+"胶乳密度和转化率是模型使用最多的轨迹，它们的 :math:`R^2` 在整个批次上的平均值为 0.67 和 0.75，而两个冷却侧温度和放出的能量为 0.23 到 0.26，反应器温度为 "
+"0.08。每条曲线在开始时都很低。所有批次的开始都相似，因此在中心化和缩放之后，最初的样本中除了噪声几乎没有别的内容。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Time-varying weights of the two components, one panel per tag; w1 is large and positive for latex "
+"density and conversion over the whole batch, and w2 is positive for the two temperatures and "
+"negative for the energy released, latex density and conversion in the second half of the batch."
+msgstr "两个成分的时变权重，每个变量一个子图；在整个批次中，胶乳密度和转化率的 w1 都是很大的正值；在批次后半段，两个温度的 w2 为正，放出的能量、胶乳密度和转化率的 w2 为负。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Time-varying weights :math:`\\mathbf{w}_1` (blue) and :math:`\\mathbf{w}_2` (orange) of the two "
+"components, one panel per tag. The first is dominated by latex density and conversion over the "
+"whole batch; the second by the cooling-water and jacket temperatures, the energy released, the "
+"latex density and the conversion in the second half of the batch, with opposite signs."
+msgstr ""
+"两个成分的时变权重 :math:`\\mathbf{w}_1`\\ （蓝色）和 :math:`\\mathbf{w}_2`\\ "
+"（橙色），每个变量一个子图。第一个成分在整个批次中都以胶乳密度和转化率为主；第二个成分以批次后半段的冷却水温度和夹套温度、放出的能量、胶乳密度以及转化率为主，它们的符号相反。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "The weights say what a score means:"
+msgstr "权重说明了得分的含义："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "a low :math:`t_1` is a below-average latex density and conversion throughout the batch;"
+msgstr ":math:`t_1` 低，表示在整个批次中胶乳密度和转化率都低于平均值；"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"a high :math:`t_2` is cooling-water and jacket temperatures above their average trajectories over "
+"the second half, with the energy released, the latex density and the conversion below theirs, and "
+"the reactor temperature carrying weights that alternate in sign over the batch, the largest of "
+"them a negative stretch just after sample 100."
+msgstr ""
+":math:`t_2` 高，表示在批次后半段，冷却水温度和夹套温度高于它们的平均轨迹，而放出的能量、胶乳密度和转化率低于它们的平均轨迹；反应器温度的权重在批次中正负交替，其中最大的是样本 100 "
+"之后不久的一段负值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"A component says these tags move together, not which of them drives the others. Those are "
+"predictions about batches 37 and 34 respectively, and the contribution plots test them."
+msgstr "一个成分说明这些变量一起变化，而不说明是哪一个驱动了其他变量。以上分别是关于批次 37 和批次 34 的预测，可以用贡献图来检验。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Batch 37: the fault from the start"
+msgstr "批次 37：从一开始就有故障"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Three panels for batch 37: the contribution of each unfolded cell to t1, negative throughout and "
+"largest for conversion and latex density; the sum per tag; and the sum per sample, negative from "
+"the first sample to the last."
+msgstr "批次 37 的三个子图：每个展开后的单元对 t1 的贡献，全部为负，其中转化率和胶乳密度最大；按变量求和；按样本求和，从第一个样本到最后一个样本都为负。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Top: the contribution of each (tag, time) cell of batch 37 to :math:`t_1`. Middle: the same "
+"contributions summed per tag. Bottom: summed per sample. Conversion and latex density carry the "
+"contribution, and every part of the batch contributes."
+msgstr "上：批次 37 的每个（变量，时间）单元对 :math:`t_1` 的贡献。中：同样的贡献按变量求和。下：按样本求和。贡献主要来自转化率和胶乳密度，批次的每个部分都有贡献。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"As in the :ref:`first case study <APPS_batch_case_dupont>`, the contribution vector has one entry "
+"per (tag, time) cell, here :math:`J = 6` tags by :math:`K = 200` time samples, and summing it per "
+"tag or per sample says which trajectory and which part of the batch the score came from."
+msgstr ""
+"与\\ :ref:`第一个案例研究 <APPS_batch_case_dupont>`\\ 一样，贡献向量对每个（变量，时间）单元有一个元素，这里为 :math:`J = 6` 个变量乘 "
+":math:`K = 200` 个时间样本；按变量或按样本求和，可以说明得分来自哪条轨迹和批次的哪个部分。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Batch 37 sits at the low end of :math:`t_1` because its conversion and latex density were below "
+"average, and the contribution is spread over the whole batch. Each fifth carries between 15% and "
+"26% of the total, which is what a fault present from the start looks like. The :ref:`raw "
+"trajectory overlay <APPS_batch_case_sbr_overlay>` agrees. The impurity slowed the reaction from "
+"the moment the batch began."
+msgstr ""
+"批次 37 位于 :math:`t_1` 的低端，是因为它的转化率和胶乳密度低于平均值，而且贡献分散在整个批次中。把批次分成五段，每段占总量的 15% 到 "
+"26%，从一开始就存在的故障看上去就是这样。\\ :ref:`原始轨迹的叠加图 <APPS_batch_case_sbr_overlay>`\\ 与此一致。杂质从批次开始的那一刻起就使反应变慢。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Batch 34: the same fault, from the middle of the batch"
+msgstr "批次 34：同样的故障，从批次中途开始"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Three panels for batch 34: the contribution of each unfolded cell to t2, largest for the energy "
+"released and the two temperatures; the sum per tag; and the sum per sample, small until sample 100"
+" and large after it, with a maximum near sample 140."
+msgstr "批次 34 的三个子图：每个展开后的单元对 t2 的贡献，其中放出的能量和两个温度最大；按变量求和；按样本求和，在样本 100 之前很小，之后很大，最大值在样本 140 附近。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Top: the contribution of each (tag, time) cell of batch 34 to :math:`t_2`. Middle: the same "
+"contributions summed per tag. Bottom: summed per sample. The energy released and the two "
+"temperatures lead, and the contribution per sample is small until sample 100 and large after it."
+msgstr ""
+"上：批次 34 的每个（变量，时间）单元对 :math:`t_2` 的贡献。中：同样的贡献按变量求和。下：按样本求和。放出的能量和两个温度贡献最大，每个样本的贡献在样本 100 "
+"之前很小，之后很大。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Batch 34 is high on :math:`t_2` through the energy released and the two service temperatures, with"
+" the conversion and latex density behind them. Timing distinguishes it from batch 37. The first "
+"two fifths of the batch carry 15% of the :math:`t_2` contribution and the last two fifths 68%. "
+"``contribution_at_time_plot`` shows the same three tags carrying the deviation at sample 120."
+msgstr ""
+"批次 34 的 :math:`t_2` 高，主要是由于放出的能量和两个冷却侧温度，其次是转化率和胶乳密度。它与批次 37 的区别在于时间。批次的前五分之二占 :math:`t_2` 贡献的 "
+"15%，后五分之二占 68%。\\ ``contribution_at_time_plot`` 显示，在样本 120 处，携带偏离的也是这三个变量。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The raw data can be asked the same question directly, tag by tag: at which sample does each "
+"trajectory of a faulty batch leave the band of the other batches?"
+msgstr "也可以直接向原始数据逐个变量地提出同样的问题：有故障的批次的每条轨迹，在哪个样本处离开其他批次的带？"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The code below answers that for batches 34 and 37. Each tag becomes a :math:`z` value at every "
+"sample: a distance from a centre, divided by a spread, both taken from the 51 batches with no "
+"known fault. Two versions are shown:"
+msgstr ""
+"下面的代码对批次 34 和 37 回答了这个问题。在每个样本处，把每个变量变成一个 :math:`z` 值：到中心的距离除以离散程度，两者都取自 51 个没有已知故障的批次。这里给出两种形式："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"classical: centred on the mean of those 51 at that sample, divided by their standard deviation;"
+msgstr "经典形式：以这 51 个批次在该样本处的平均值为中心，除以它们的标准差；"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"robustified: centred on their median, divided by their median absolute deviation, scaled to agree "
+"with the standard deviation on normally distributed values, then :ref:`EWMA-smoothed "
+"<monitoring_EWMA>`."
+msgstr ""
+"稳健形式：以它们的中位数为中心，除以它们的中位数绝对偏差，并加以缩放，使其在数据服从正态分布时与标准差一致，然后进行 :ref:`EWMA 平滑 <monitoring_EWMA>`\\ 。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"A tag has left the band when its :math:`z` value stays beyond plus or minus two for 20 samples in "
+"a row, a tenth of the batch."
+msgstr "如果一个变量的 :math:`z` 值连续 20 个样本（批次的十分之一）都超出正负二，就认为它离开了该带。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Twenty samples is longer than the reactor temperature (9 samples) or the energy released (18) ever"
+" stays outside the band in a normal batch, but not longer than the other four tags do: the latex "
+"density and the conversion of a normal batch can stay outside it for 50 samples or more. A "
+"sustained departure therefore says where to look, not that there is a fault."
+msgstr ""
+"在正常批次中，反应器温度在该带之外最多停留 9 个样本，放出的能量最多停留 18 个样本，都少于二十个样本；但其他四个变量并非如此：正常批次的胶乳密度和转化率可以在带外停留 50 "
+"个样本或更久。因此，持续的偏离说明应当查看哪里，而不说明存在故障。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Twelve small panels, one per tag for batch 37 in the top row and batch 34 in the bottom row, each "
+"with a solid robust distance and a dashed standard-deviation distance from the other batches and "
+"the band between plus and minus two shaded; batch 37 falls below the band in latex density and "
+"conversion early, and batch 34 rises above it in the two service temperatures and falls below it "
+"in the energy released at about sample 100, then in latex density and conversion later."
+msgstr ""
+"十二个小子图，每个变量一个，上面一行为批次 37，下面一行为批次 34；每个子图都画出与其他批次之间的稳健距离（实线）和标准差距离（虚线），正负二之间的带用阴影表示；批次 37 "
+"的胶乳密度和转化率很早就降到该带以下；批次 34 在大约样本 100 处，两个冷却侧温度升到该带以上，放出的能量降到该带以下，随后胶乳密度和转化率也降到该带以下。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Signed distance of batch 37 (top, aqua) and batch 34 (bottom, orange) from the other batches for "
+"each of the six tags. Solid: the robust distance, the median and 1.4826 MAD of the others, EWMA-"
+"smoothed. Dashed: the distance from the mean of the others in units of their standard deviation. "
+"The band between plus and minus two is shaded."
+msgstr ""
+"批次 37（上，青绿色）和批次 34（下，橙色）的六个变量与其他批次之间的带符号距离。实线：稳健距离，使用其他批次的中位数和 1.4826 倍 MAD（中位数绝对偏差），并进行 EWMA "
+"平滑。虚线：到其他批次平均值的距离，以它们的标准差为单位。正负二之间的带用阴影表示。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Batch 37 leaves the band in the conversion and latex density within the first 20 samples and stays"
+" out. Batch 34 leaves it midway, first in the two service temperatures and the energy released, "
+"then some 20 samples later in the conversion and latex density. Its reactor temperature leaves the"
+" band first, falling to 4.0 standard deviations below the other batches at sample 106, but returns"
+" after nine samples, too few for the 20-sample rule to list it."
+msgstr ""
+"批次 37 的转化率和胶乳密度在前 20 个样本之内离开该带，并一直停留在带外。批次 34 在中途离开该带，先是两个冷却侧温度和放出的能量，大约 20 "
+"个样本之后是转化率和胶乳密度。它的反应器温度最先离开该带，在样本 106 处降到比其他批次低 4.0 个标准差，但在九个样本之后就返回带内，时间太短，不满足 20 个样本的规则，因此没有列出。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The robust, smoothed distance puts batch 34's onsets two to five samples later, and for batch 37 "
+"it also puts the cooling-water and jacket temperatures outside the band from the first sample, "
+"where the standard-deviation distance never holds them there long enough to count."
+msgstr "用经过平滑的稳健距离得到的批次 34 的开始时间，要晚二到五个样本；对于批次 37，它还显示冷却水温度和夹套温度从第一个样本起就在带外，而标准差距离从未使它们在带外停留足够长的时间。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "One fault, two places in the score plot"
+msgstr "一种故障，得分图中的两个位置"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The same kind of fault appears in two places of the score plot because it started at two different"
+" times. A batch model describes deviations in (tag, time) cells, so the time of an event is part "
+"of its signature: a slow reaction from the start deviates along :math:`\\mathbf{w}_1`, one from "
+"the middle of the batch along :math:`\\mathbf{w}_2`. The size of the fault sets how far along that"
+" direction the batch lies, and the two differ there too: 30% more impurity in batch 37 against 50%"
+" in batch 34."
+msgstr ""
+"同一类故障出现在得分图的两个位置，是因为它开始的时间不同。批次模型描述的是（变量，时间）单元中的偏离，因此事件发生的时间是其特征的一部分：从一开始就变慢的反应沿 "
+":math:`\\mathbf{w}_1` 偏离，从批次中途开始变慢的反应沿 :math:`\\mathbf{w}_2` 偏离。故障的大小决定了批次沿该方向偏离多远，两个批次在这方面也不同：批次 "
+"37 的杂质多 30%，批次 34 多 50%。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"That makes batch models useful for diagnosis, and is also a caution. A library of known faults "
+"built in score space needs the onset time as a coordinate, since a fault seen at one onset appears"
+" as a new fault at another. The :ref:`on-line section <APPS_batch_case_sbr_online>` returns to "
+"both batches with a model that has seen neither fault, where the two places become two statistics."
+msgstr ""
+"这使批次模型对诊断很有用，同时也提醒我们注意一点。在得分空间中建立的已知故障库，需要把开始时间作为一个坐标，因为在某个开始时间见过的故障，在另一个开始时间出现时看起来就像新的故障。\\ "
+":ref:`关于在线使用的一节 <APPS_batch_case_sbr_online>`\\ 将用一个没有见过这两个故障的模型重新考察这两个批次，在那里，两个位置变成两个统计量。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Predicted quality"
+msgstr "预测质量"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"A PLS model predicts the quality attributes as well, and the predicted quality of the two faulty "
+"batches, from a model fitted without each of them, shows what the trajectories knew before the "
+"laboratory did."
+msgstr "PLS 模型也能预测质量属性。用拟合时不含该批次的模型来预测两个有故障的批次的质量，可以显示在实验室得到结果之前，轨迹已经知道了什么。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Observed against fitted composition and particle size for the 53 batches with batches 34 and 37 "
+"marked; both faulty batches lie at the low end of both attributes, a band of two RMSEP is shaded "
+"either side of the y = x line, and each panel's legend lists its RMSEE, RMSEP and cross-validated "
+"R-squared."
+msgstr ""
+"53 个批次的组成和粒径的观测值对拟合值的图，标出了批次 34 和 37；两个有故障的批次在两个属性上都位于低端，y = x 直线两侧各两个 RMSEP 的带用阴影表示，每个子图的图例列出了 "
+"RMSEE、RMSEP 和交叉验证的 R²。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Observed against fitted composition (left) and particle size (right) for the 53 batches, with "
+"batches 34 (orange) and 37 (aqua) marked. Each panel lists two errors: RMSEE, the scatter of these"
+" fitted values about the :math:`y = x` line, and RMSEP, the same scatter when every batch is left "
+"out of the fit in turn, each in the attribute's own units and in standard deviations of it. Beside"
+" them is :math:`Q^2`, the cross-validated :math:`R^2` of that attribute: the errors say by how far"
+" the model misses, :math:`Q^2` how much of the attribute it predicts. The shaded band is two RMSEP"
+" either side of the line: the scatter to expect from a batch the model has not seen, and so wider "
+"than the scatter of the fitted values drawn here."
+msgstr ""
+"53 个批次的组成（左）和粒径（右）的观测值对拟合值的图，标出了批次 34（橙色）和 37（青绿色）。每个子图列出两个误差：RMSEE 是这些拟合值围绕 :math:`y = x` "
+"直线的离散程度；RMSEP 是依次把每个批次排除在拟合之外时的同一种离散程度。两者都分别以该属性自身的单位和它的标准差为单位给出。旁边是 :math:`Q^2`\\ ，即该属性的交叉验证 "
+":math:`R^2`\\ ：误差说明模型偏差有多大，\\ :math:`Q^2` 说明模型预测了该属性的多少。阴影带为直线两侧各两个 "
+"RMSEP：这是对模型没有见过的批次所预计的离散程度，因此比这里画出的拟合值的离散程度更宽。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The two components explain 72% of the quality block when they are fitted to it. What they predict "
+"in a batch they have not seen is the :math:`Q^2` beside each error, and the two numbers carry the "
+"same information."
+msgstr "在对质量数据块进行拟合时，两个成分解释了它的 72%。对没有见过的批次，它们能预测多少，就是每个误差旁边的 :math:`Q^2`\\ ；这两个数值含有相同的信息。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Write the prediction error as a fraction of the attribute's own standard deviation :math:`s`, so "
+":math:`f = \\text{RMSEP}/s`. Predicting the average of every batch would give :math:`f = 1`, and a"
+" model is worth having only below that. Squaring gives the share of the variance the predictions "
+"still miss, :math:`f^2`, and what remains is the share the model accounts for:"
+msgstr ""
+"把预测误差写成该属性自身标准差 :math:`s` 的比例，即 :math:`f = \\text{RMSEP}/s`\\ 。如果对每个批次都预测平均值，就有 :math:`f = 1`\\ "
+"；只有低于这个值，模型才有价值。平方之后，就得到预测仍然没有解释的方差比例 :math:`f^2`\\ ，其余部分就是模型所解释的比例："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Both attributes here miss by about 0.8 standard deviations, so :math:`f^2` is about 0.64: that is "
+"the share of the variance still missed, leaving :math:`1 - 0.64 = 0.36`, about a third of each "
+"attribute predicted."
+msgstr ""
+"这里两个属性的误差都约为 0.8 个标准差，因此 :math:`f^2` 约为 0.64：这是仍然没有解释的方差比例，剩下 :math:`1 - 0.64 = 0.36`\\ "
+"，即每个属性约有三分之一得到预测。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The relation is approximate, and writing both quantities over the same sums of squares shows why. "
+"Both are built from the prediction error sum of squares, PRESS, against the total sum of squares "
+"of the attribute, TSS:"
+msgstr "这个关系是近似的，把两个量都用相同的平方和来表示，就可以看出原因。两者都由预测误差平方和 PRESS 与该属性的总平方和 TSS 之比构成："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The two therefore differ by the factor :math:`(N-1)/N`, which is 52/53 here: the RMSEP divides by "
+":math:`N` and the standard deviation :math:`s` by :math:`N-1`. A second, larger difference is "
+"deliberate: the RMSEP leaves out one batch at a time while the :math:`Q^2` uses five folds."
+msgstr ""
+"因此，两者相差一个因数 :math:`(N-1)/N`\\ ，在这里是 52/53：RMSEP 除以 :math:`N`\\ ，而标准差 :math:`s` 除以 :math:`N-1`\\ "
+"。第二个差别更大，并且是有意为之的：RMSEP 每次留出一个批次，而 :math:`Q^2` 使用五折。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Composition and particle size are the two attributes the model predicts least well: branching and "
+"cross-linking reach 0.91 and polydispersity 0.48."
+msgstr "组成和粒径是模型预测得最差的两个属性：支化和交联达到 0.91，多分散性达到 0.48。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The second component earns almost nothing in prediction: leaving each batch out and refitting with"
+" one component gives the same average error over the five attributes, buying particle size (0.87 "
+"down to 0.78) and losing polydispersity (0.67 up to 0.73). It is kept because it carries the fault"
+" of batch 34, which a one-component model would push into the residual, and because a score plot "
+"needs a second axis."
+msgstr ""
+"第二个成分对预测几乎没有帮助：依次留出每个批次，并用一个成分重新拟合，五个属性的平均误差与两个成分时相同；第二个成分使粒径得到改善（从 0.87 降到 0.78），却使多分散性变差（从 0.67 "
+"升到 0.73）。之所以保留它，是因为它携带了批次 34 的故障，而一个成分的模型会把该故障推到残差中；也因为得分图需要第二条坐标轴。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Both faulty batches were in the model, so their fitted values prove nothing on their own. Leaving "
+"each one out and refitting is the test: batch 37 is measured lowest of the 53 on branching, cross-"
+"linking and polydispersity, and a model that never saw it predicts it lowest on all three. Either "
+"batch would have been flagged from the trajectories alone, before the laboratory results arrived."
+msgstr ""
+"两个有故障的批次都包含在模型中，因此它们的拟合值本身不能证明任何东西。把每个批次留出并重新拟合，才是检验：在 53 个批次中，批次 37 "
+"的支化、交联和多分散性的测量值都最低，而一个从未见过它的模型，也把它在这三个属性上都预测为最低。仅凭轨迹，在实验室结果到来之前，这两个批次中的任何一个都会被标示出来。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Batch 34 is the interesting one, because two attributes do not follow."
+msgstr "批次 34 值得关注，因为它有两个属性不符合这一情况。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Attribute"
+msgstr "属性"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Measured rank, of 53"
+msgstr "测量值的名次，共 53 个"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Held-out predicted rank"
+msgstr "留出时预测值的名次"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Composition"
+msgstr "组成"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Particle size"
+msgstr "粒径"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Branching and cross-linking"
+msgstr "支化和交联"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Polydispersity"
+msgstr "多分散性"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Where batch 34 sits among the 53, rank 1 the lowest value, measured and as predicted by a model "
+"fitted on the other 52. Branching and cross-linking share a row because their ranks are identical "
+"in these batches."
+msgstr "批次 34 在 53 个批次中的位置，名次 1 为最低值，分别按测量值和用其他 52 个批次拟合的模型给出的预测值排列。支化和交联共用一行，因为在这些批次中它们的名次完全相同。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Polydispersity is one exception: the model, which never saw batch 34, predicts it second lowest of"
+" the 53, and it was measured 17th."
+msgstr "多分散性是一个例外：从未见过批次 34 的模型把它预测为 53 个批次中第二低的，而测量结果为第 17。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Composition is the other, and the reason is in the scores rather than in the fault. Batch 34's two"
+" scores move its composition in opposite directions, :math:`t_1` by 1.4 standard deviations down "
+"and :math:`t_2` by 1.0 up, so the prediction lands mid-pack while the measurement sits near the "
+"bottom. A component's share of the quality block says how much it explains across all batches, not"
+" how far it moves any one of them."
+msgstr ""
+"组成是另一个例外，其原因在于得分，而不在于故障。批次 34 的两个得分使它的组成向相反的方向移动，\\ :math:`t_1` 使它降低 1.4 个标准差，\\ :math:`t_2` 使它升高 "
+"1.0 个标准差，因此预测值落在中间，而测量值接近最低。一个成分在质量数据块中所占的比例，说明它在全部批次上解释了多少，而不说明它使其中某一个批次移动了多远。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Predicting quality before the batch ends"
+msgstr "在批次结束之前预测质量"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The fitted values of the previous section used the whole batch. It is far more interesting if it "
+"is possible to predict what its final quality will be while the batch is still running:"
+msgstr "上一节的拟合值使用了整个批次。如果能在批次仍在运行时就预测它的最终质量，就更有意义："
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"the unfolded row is complete up to the current sample and empty after it, so the scores are "
+"estimated from the observed cells alone, the rest treated as missing data (Wold and co-workers, "
+"2009, who set out the projection to the model plane and point to the literature for the other "
+"estimators);"
+msgstr ""
+"展开后的行在当前样本之前是完整的，之后是空的，因此只根据已观测到的单元来估计得分，其余单元作为缺失数据处理（Wold "
+"及合著者，2009，他们介绍了投影到模型平面的方法，并指出了介绍其他估计方法的文献）；"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "the model's regression from scores to quality turns those scores into a prediction;"
+msgstr "模型中从得分到质量的回归，把这些得分变为预测值；"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"the prediction error after :math:`k` samples, RMSEP, comes from refitting without each batch in "
+"turn and tracing the held-out batch (``online_rmse``, about a minute)."
+msgstr ":math:`k` 个样本之后的预测误差 RMSEP，是这样得到的：依次去掉每个批次并重新拟合，再沿批次进程跟踪被留出的批次（\\ ``online_rmse``\\ ，约需一分钟）。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The estimator used here is trimmed score regression (Arteaga and Ferrer, 2002), which García-"
+"Muñoz, Kourti and MacGregor (2004) found stable from the first samples of a batch. Applying the "
+"loadings of the measured cells to those cells alone gives a *trimmed score*: the score the row "
+"would have if every cell still to come sat at its average."
+msgstr ""
+"这里使用的估计方法是截断得分回归（\\ *trimmed score regression*\\ ；Arteaga 和 Ferrer，2002），García-Muñoz、Kourti 和 "
+"MacGregor（2004）发现它从批次最初的几个样本起就很稳定。把已测量单元的载荷只用于这些单元，就得到\\ **截断得分**\\ （\\ *trimmed score*\\ "
+"）：假设所有尚未测量的单元都处于其平均值时，该行所具有的得分。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"It is biased, so the same trimming is done to every training batch, where the score from the "
+"complete row is known as well, and those true scores are regressed on the trimmed ones. Applying "
+"that regression to the new row is the estimate."
+msgstr "它是有偏差的，因此对每个训练批次也进行同样的截断；对这些批次，由完整的行得到的得分也是已知的，把这些真实得分对截断得分进行回归。再把该回归用于新的行，就得到估计值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Fitting the regression over history is what keeps it steady early. While few cells have been "
+"measured they say little about the final scores, the coefficients are small, and the estimate "
+"stays near the average batch; as more cells arrive the same regression carries it out to where the"
+" batch is."
+msgstr ""
+"用历史数据拟合该回归，正是它在早期保持稳定的原因。在只测量了少数单元时，它们对最终得分能说明的很少，系数很小，估计值停留在平均批次附近；随着更多单元的到来，同一回归把估计值带到该批次所在的位置。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Four curves of the leave-one-batch-out root-mean-square error of the mid-batch prediction divided "
+"by the attribute's standard deviation against the number of samples observed, one per quality "
+"attribute except that branching and cross-linking coincide and share one line; all start just "
+"below one, the particle-size curve rises slightly above one over the first half and settles below "
+"it after about 125 samples, branching and cross-linking fall furthest, polydispersity changes "
+"little after 50 samples."
+msgstr ""
+"四条曲线，显示批次中途预测的均方根误差（依次留出一个批次）除以该属性的标准差之后，随已观测样本数的变化；每个质量属性一条曲线，但支化和交联重合，共用一条线；所有曲线都从略低于一的位置开始；粒径的曲线在前半段略微升到一以上，在大约"
+" 125 个样本之后稳定在一以下；支化和交联下降得最多；多分散性在 50 个样本之后变化很小。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Root-mean-square error of the leave-one-batch-out prediction after :math:`k` samples, divided by "
+"the standard deviation of each attribute. Branching and cross-linking coincide. A curve above 1 is"
+" worse than predicting the average batch."
+msgstr "依次留出一个批次时，\\ :math:`k` 个样本之后预测的均方根误差，除以每个属性的标准差。支化和交联重合。曲线高于 1，表示比直接预测为平均批次还要差。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"No curve begins far above 1, because the estimator does not extrapolate from the few cells it has:"
+" with little observed it falls back on the average batch, whose error is one standard deviation by"
+" construction. What the curves show is therefore when each attribute becomes predictable, not how "
+"badly it starts."
+msgstr ""
+"没有一条曲线在开始时远高于 "
+"1，因为该估计方法不会根据它仅有的少数几个单元进行外推：在观测到的内容很少时，它退回到平均批次，而按照构造方法，其误差为一个标准差。因此，这些曲线显示的是每个属性从什么时候起可以预测，而不是它开始时有多差。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The particle size is the one attribute that does not settle early. Its error hovers at about one "
+"standard deviation through the first half of the batch and stays below it only from sample 125, "
+"where the :ref:`fit of every (tag, time) cell <APPS_batch_case_sbr_r2>` also placed the "
+"information."
+msgstr ""
+"粒径是唯一没有及早稳定下来的属性。在批次的前半段，它的误差在大约一个标准差附近徘徊，从样本 125 起才一直低于它；\\ :ref:`每个（变量，时间）单元的拟合 "
+"<APPS_batch_case_sbr_r2>`\\ 也显示信息位于那里。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Nomikos and MacGregor, in their multi-way PLS paper of 1995, give the reason: particle size is set"
+" largely by the seed particles charged before the batch starts, which the trajectories do not "
+"record. It was the attribute their model explained least."
+msgstr ""
+"Nomikos 和 MacGregor 在 1995 年的多向 PLS 论文中给出了原因：粒径主要由批次开始前投入的种子颗粒决定，而轨迹没有记录这一点。在他们的模型中，粒径也是解释得最少的属性。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Kourti, Nomikos and MacGregor (1995) set out how such a block of before-the-batch measurements "
+"enters the model beside the trajectories. The :ref:`third case study <APPS_batch_case_fmc>` does "
+"that with the chemistry of the charge, and adds a second block, the operating conditions, that is "
+"mostly read from the trajectories."
+msgstr ""
+"Kourti、Nomikos 和 MacGregor（1995）阐述了如何把这样一个由批次开始前的测量值构成的数据块，与轨迹一起纳入模型。\\ :ref:`第三个案例研究 "
+"<APPS_batch_case_fmc>`\\ 用投料的化学性质做到了这一点，并加入了第二个数据块，即操作条件，它大部分是从轨迹中读出的。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Two batches show what the curves summarise, both for the particle size: batch 4, nearest the "
+"average quality, and batch 34, whose particle size is the lowest of the 53."
+msgstr "两个批次可以说明这些曲线所概括的内容，两者都针对粒径：批次 4，它的质量最接近平均值；批次 34，它的粒径在 53 个批次中最小。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Each prediction is shown against the number of samples observed, the prediction from the complete "
+"batch dashed and the measured value solid. The band is one prediction error at that sample, read "
+"off the RMSEP curve; it is not a prediction interval. Unlike that curve, these two traces are of "
+"batches the model was fitted to."
+msgstr ""
+"图中显示每个预测值随已观测样本数的变化，由完整批次得到的预测值为虚线，测量值为实线。带的宽度是该样本处的一个预测误差，从 RMSEP "
+"曲线读出；它不是预测区间。与该曲线不同，这两条轨迹所属的批次是模型拟合时用过的。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Two panels of the evolving particle-size prediction against samples observed, for batch 4 on the "
+"left and batch 34 on the right, each with a shaded band of one prediction error, a dashed line at "
+"the final prediction and a solid line at the measured value; both start at about 1257, the "
+"average, and batch 34's falls to 1245 between samples 100 and 150 while batch 4's stays where it "
+"began."
+msgstr ""
+"两个子图，显示粒径的预测值随已观测样本数的变化，左为批次 4，右为批次 34，每个子图都有表示一个预测误差的阴影带、位于最终预测值处的虚线和位于测量值处的实线；两者都从平均值（约 "
+"1257）开始，批次 34 的预测值在样本 100 到 150 之间降到 1245，而批次 4 的预测值停留在开始的位置。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The predicted particle size as each batch is observed: batch 4 (left), nearest the average "
+"quality, and batch 34 (right), the lowest particle size of the 53. Dotted: the average of the 53 "
+"batches. Dashed: the prediction from the complete batch. Solid: the measured value. Band: one "
+"prediction error at that sample, the same band in both panels, centred on each batch's own "
+"prediction. Both predictions start on the dotted rule, because that is where the estimator sits at"
+" the start of the batch when no data is available. Gradually, as data comes in, the batch "
+"prediction changes. On the left the three rules lie within 0.2 units of each other and draw as "
+"one."
+msgstr ""
+"随着每个批次被观测到的样本增多，粒径预测值的变化：批次 4（左）的质量最接近平均值，批次 34（右）的粒径在 53 个批次中最小。点线：53 "
+"个批次的平均值。虚线：由完整批次得到的预测值。实线：测量值。带：该样本处的一个预测误差，两个子图中的带相同，各以该批次自己的预测值为中心。两个预测值都从点线处开始，因为在批次开始时没有任何数据，估计值就位于那里。随着数据的到来，对该批次的预测逐渐改变。在左侧，三条线彼此相差不到"
+" 0.2 个单位，看起来像一条线。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The band is not a property of either batch. It is the leave-one-batch-out prediction error after "
+"that many samples, so it says how far a prediction made at that point in the batch has missed over"
+" all 53, and the same band is drawn in both panels; only its centre differs."
+msgstr ""
+"这条带并不是这两个批次中任何一个的性质。它是在这么多样本之后、依次留出一个批次时的预测误差，因此它说明，在批次的这个时刻作出的预测，在全部 53 "
+"个批次上偏差有多大；两个子图中画出的是同一条带，只是中心不同。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The band is widest in the middle of the batch, at sample 103, and narrowest at the end, 2.42 "
+"units."
+msgstr "该带在批次中间最宽，位于样本 103 处；在结束时最窄，为 2.42 个单位。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"While a prediction sits inside the band it says only that the batch looks average. Batch 34's "
+"leaves the band at sample 107, seven samples after the impurity enters. The SPE chart of the "
+":ref:`on-line section <APPS_batch_case_sbr_online>` below, on a model that has never seen batch "
+"34, flags it at 105."
+msgstr ""
+"当预测值位于带内时，它只说明该批次看起来是平均的。批次 34 的预测值在样本 107 处离开该带，即杂质进入之后七个样本。下面\\ :ref:`关于在线使用的一节 "
+"<APPS_batch_case_sbr_online>`\\ 中的 SPE 图，使用从未见过批次 34 的模型，在 105 处把它标示出来。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Batch 4 is already at the average, so its prediction is close to right from the tenth sample and "
+"moves little after it. Batch 34 starts in the same place and leaves it between samples 100 and "
+"150, arriving 12 units lower, which is where the RMSEP curve for the particle size settles below "
+"one standard deviation."
+msgstr ""
+"批次 4 本来就处于平均值，因此从第十个样本起，它的预测就接近正确，此后变化很小。批次 34 从同一位置开始，在样本 100 到 150 之间离开，最后低了 12 个单位；粒径的 RMSEP "
+"曲线也正是在那里稳定在一个标准差以下。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The two panels are the same estimator on the same model. What separates them is when the batch's "
+"own cells began to say something the average did not. A prediction that has not moved off the "
+"average is not yet a statement about the batch."
+msgstr "两个子图使用的是同一模型上的同一估计方法。两者的区别在于，批次自身的单元从什么时候开始说明平均值所没有说明的内容。尚未离开平均值的预测，还不是关于该批次的说明。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "Would the model have caught it on-line?"
+msgstr "模型能否在线发现它？"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The model on this page holds batches 34 and 37, which is right for diagnosing them after the fact "
+"and wrong for monitoring. A monitoring model must describe normal operation, as the :ref:`first "
+"case study <APPS_batch_case_dupont>` does when it removes its outliers. The reference model here "
+"is fitted to the 51 batches without 34 and 37, and the two are run through it sample by sample, as"
+" if they were new batches on a running plant."
+msgstr ""
+"本页的模型包含批次 34 和 37，这对于事后诊断这两个批次是合适的，但对于监控则不合适。监控模型必须描述正常操作，\\ :ref:`第一个案例研究 "
+"<APPS_batch_case_dupont>`\\ 去掉异常值时就是这样做的。这里的参考模型用不含 34 和 37 的 51 "
+"个批次拟合，再让这两个批次逐个样本地通过该模型，就像它们是正在运行的工厂中的新批次一样。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Two statistics are tracked. Hotelling's :math:`T^2` of the score estimate says how far the batch "
+"so far sits *along* the model's components; the SPE of the newest sample says how far that sample "
+"sits *off* them."
+msgstr ""
+"跟踪两个统计量。得分估计值的 Hotelling :math:`T^2` 说明到目前为止该批次\\ **沿着**\\ 模型的各成分有多远；最新样本的 SPE 说明该样本\\ **偏离**\\ "
+"各成分有多远。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The :math:`T^2` limit is the same at every sample, depending only on the number of components and "
+"of reference batches, and it assumes the score estimates of the reference batches at each sample "
+"are normally distributed. What changes is the spread of the score estimates. A score estimated "
+"from the first few samples uses only a few cells of the unfolded row. Trimmed score regression "
+"then pulls the estimate toward the average batch, so across the reference batches the early "
+"estimates lie much closer together than the final scores do."
+msgstr ""
+":math:`T^2` "
+"限值在每个样本处都相同，只取决于成分的个数和参考批次的个数，并且假设参考批次在每个样本处的得分估计值服从正态分布。变化的是得分估计值的离散程度。由最初几个样本估计的得分，只使用了展开后的行中的少数几个单元。截断得分回归随后把估计值拉向平均批次，因此在各参考批次之间，早期的估计值比最终得分彼此接近得多。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+":math:`T^2` at each sample is therefore computed against the covariance of the reference estimates"
+" at that same sample, which the monitor stores. Nomikos and MacGregor, in their Technometrics "
+"paper of 1995, set their score-chart limits from that spread and note that :math:`T^2` needs the "
+"covariance at each sample too; García-Muñoz, Kourti and MacGregor (2004) compute it. The SPE limit"
+" is fitted sample by sample the same way: at each sample it is a chi-square approximation matched "
+"to the mean and the variance of the 51 reference values there."
+msgstr ""
+"因此，每个样本处的 :math:`T^2` 都按照同一样本处参考估计值的协方差来计算，监控程序保存了这些协方差。Nomikos 和 MacGregor 在 1995 年发表于 "
+"Technometrics 的论文中，根据这种离散程度设定得分图的限值，并指出 :math:`T^2` 也需要每个样本处的协方差；García-Muñoz、Kourti 和 "
+"MacGregor（2004）计算了它。SPE 限值也以同样的方式逐个样本地拟合：在每个样本处，它是一个卡方近似，与该处 51 个参考值的平均值和方差相匹配。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The same normalisation pins the reference batches' average. Measuring a set of batches against "
+"their own covariance forces their mean :math:`T^2` to :math:`A(N-1)/N`, 1.96 here for two "
+"components and 51 batches, whatever the data: it is a property of the arithmetic, not of the "
+"process. The grey line in the monitoring figure below is flat for that reason, and it is what lets"
+" a single limit serve every sample. The SPE is not normalised this way, so its reference mean does"
+" vary."
+msgstr ""
+"同样的归一化也固定了参考批次的平均值。用一组批次自身的协方差来度量这组批次，就使它们的平均 :math:`T^2` 必然为 :math:`A(N-1)/N`\\ ，在这里两个成分和 51 "
+"个批次时为 1.96，与数据无关：这是算术运算的性质，而不是过程的性质。下面监控图中的灰线因此是平的，也正因为如此，一个限值才能用于每个样本。SPE 没有这样归一化，因此它的参考平均值确实会变化。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Two curves on a logarithmic axis, the standard deviation of the t1 and t2 estimates across the 51 "
+"reference batches divided by that of their final scores, against samples observed; both start near"
+" a quarter of the final spread and rise to it by the end of the batch, with reference lines at one"
+" and at a half."
+msgstr ""
+"对数坐标轴上的两条曲线，显示 51 个参考批次的 t1 和 t2 "
+"估计值的标准差除以其最终得分的标准差之后，随已观测样本数的变化；两条曲线都从最终离散程度的约四分之一开始，到批次结束时升到与它相等，并画出位于一和二分之一处的参考线。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The spread of the on-line score estimates across the 51 reference batches, divided by the spread "
+"of their final scores, against the number of samples observed (logarithmic axis). The estimator "
+"pulls the scores toward the average batch while little has been observed, so early estimates lie "
+"closer together than the final scores do, and the spread grows to match them as the batch fills "
+"in. :math:`T^2` at each sample is scaled by this spread, which is what lets the limit stay the "
+"same throughout the batch."
+msgstr ""
+"51 "
+"个参考批次的在线得分估计值的离散程度，除以它们最终得分的离散程度，随已观测样本数的变化（对数坐标轴）。在观测到的内容很少时，该估计方法把得分拉向平均批次，因此早期的估计值比最终得分彼此更接近；随着批次的数据逐渐补全，离散程度增大，直到与最终得分相同。每个样本处的"
+" :math:`T^2` 都按这种离散程度进行缩放，所以限值在整个批次中可以保持不变。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The limits are set at 99%, and an alarm here means three consecutive samples above the limit, the "
+"same kind of rule the departure analysis used."
+msgstr "限值设为 99%，这里的报警是指连续三个样本超出限值，与偏离分析所用的规则属于同一类。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Three panels: Hotelling's T2 of batch 37 against samples observed with the 99% limit dashed, "
+"crossing it after 23 samples and staying above; the SPE of the newest sample of batch 34 with its "
+"per-sample limit, a dotted vertical at 100 where the impurity enters, and the first sustained "
+"alarm after 105 samples; and the share of the residual per tag at that alarm sample, led by the "
+"reactor and cooling-water temperatures."
+msgstr ""
+"三个子图：批次 37 的 Hotelling T2 随已观测样本数的变化，99% 限值为虚线，它在 23 个样本之后超出限值并一直保持在限值以上；批次 34 最新样本的 SPE "
+"及其逐个样本的限值，在杂质进入的 100 处有一条竖直点线，第一次持续报警在 105 个样本之后；以及在该报警样本处每个变量所占的残差比例，最大的是反应器温度和冷却水温度。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"On-line monitoring of the two faulty batches against the reference model of 51 normal batches. "
+"Left: Hotelling's :math:`T^2` of batch 37 (aqua) with the 99% limit (dashed) and the reference-"
+"batch mean (grey, flat by construction); the first sustained alarm is after 23 samples. Middle: "
+"the SPE of the newest sample of batch 34 (orange) with its per-sample limit; the impurity enters "
+"at sample 100 (dotted vertical) and the first sustained alarm is after 105 samples. Right: the "
+"share of the squared residual per tag at that alarm sample."
+msgstr ""
+"对照由 51 个正常批次建立的参考模型，对两个有故障的批次进行在线监控。左：批次 37（青绿色）的 Hotelling :math:`T^2`\\ ，以及 99% "
+"限值（虚线）和参考批次的平均值（灰色，由构造方法决定它是平的）；第一次持续报警在 23 个样本之后。中：批次 34（橙色）最新样本的 SPE 及其逐个样本的限值；杂质在样本 100 "
+"处进入（竖直点线），第一次持续报警在 105 个样本之后。右：在该报警样本处，每个变量在残差平方中所占的比例。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Batch 37 raises both alarms within its first 23 samples. Batch 34 raises the SPE alarm after 105 "
+"samples, five after the impurity enters and with 95 still to run; its :math:`T^2` alarm follows "
+"only after 190."
+msgstr ""
+"批次 37 在前 23 个样本之内触发了两种报警。批次 34 在 105 个样本之后触发 SPE 报警，即杂质进入之后五个样本，此时还有 95 个样本要运行；它的 :math:`T^2` 报警则在"
+" 190 个样本之后才出现。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The SPE limit holds sample by sample: 1.13% of the reference values are above the 99% limit. A "
+"batch gives it 200 chances, though, and thirteen of the fifty-one normal batches raise a sustained"
+" alarm somewhere. Both statistics are autocorrelated, so crossings arrive in runs rather than "
+"singly, and the three-in-a-row rule removes only two of the fifteen batches with any crossing."
+msgstr ""
+"逐个样本来看，SPE 限值是成立的：参考值中有 1.13% 超出 99% 限值。不过，一个批次有 200 "
+"次超出限值的机会，五十一个正常批次中有十三个在某处触发了持续报警。两个统计量都有自相关，因此超出限值的情况往往成串出现，而不是单独出现，连续三个样本的规则只排除了十五个有超出情况的批次中的两个。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"On :math:`T^2` one reference batch raises a sustained alarm. That count uses the limit for new "
+"batches, 10.5, although the reference batches are rows the model was fitted to; against the "
+"narrower limit for fitted rows, 8.6 (:ref:`which observations a limit judges <LVM-"
+"Hotellings-T2-judged-rows>`), it is four of the fifty-one."
+msgstr ""
+"在 :math:`T^2` 上，有一个参考批次触发了持续报警。这个计数使用的是针对新批次的限值 10.5，尽管参考批次是模型拟合时用过的行；如果使用针对拟合所用各行的较窄限值 8.6（\\ "
+":ref:`限值用来判断哪些观测 <LVM-Hotellings-T2-judged-rows>`\\ ），则五十一个批次中有四个。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Three ways to make the limit harder to trip by chance. Pooling it over five neighbouring samples "
+"does not help, leaving all thirteen. The cumulative SPE leaves two and a 99.9% limit none, and "
+"both pay for it in the true alarm: batch 34 is caught after 112 and 106 samples rather than 105. "
+"That zero is not a false-alarm rate, because a 99.9% quantile fitted from 51 values lies beyond "
+"the largest of them."
+msgstr ""
+"有三种方法可以使限值更不容易因偶然而被超出。把它在五个相邻样本上合并没有帮助，仍然是全部十三个。累积 SPE 使其减少到两个，99.9% 限值使其减少到零个，但两者都要以真正的报警为代价：批次 "
+"34 分别在 112 和 106 个样本之后才被发现，而不是 105。这个零并不是误报率，因为由 51 个值拟合出的 99.9% 分位数，位于其中最大值之外。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Which statistic catches a fault says what kind of fault it is; how much of the batch has been seen"
+" says when. A fault along a direction the reference batches already vary in is carried by the "
+"score, a large :math:`T^2`, which is batch 37 from sample 23. A fault the model has no component "
+"for leaves the newest samples not fitting, which is the SPE, and that is batch 34 from sample 105."
+msgstr ""
+"哪个统计量发现故障，说明了它是哪一类故障；已经看到了批次的多少，说明了它发生的时间。如果故障沿着参考批次本来就有变化的方向，它就由得分携带，表现为较大的 :math:`T^2`\\ ，从样本 23"
+" 起的批次 37 就是这样。如果模型没有与故障对应的成分，最新的样本就不符合模型，这表现在 SPE 上，从样本 105 起的批次 34 就是这样。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Early in a batch every fault looks like the second kind, because the model cannot yet place the "
+"batch along its components. That is why batch 37's SPE crosses at 15, before its :math:`T^2` at "
+"23."
+msgstr ""
+"在批次的早期，每个故障看起来都像第二类，因为模型还不能确定该批次沿各成分的位置。这就是为什么批次 37 的 SPE 在 15 处就超出限值，早于它的 :math:`T^2` 在 23 处超出限值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The contribution shares name the tags that first stopped fitting. The reactor temperature leads "
+"because it dipped 4.0 standard deviations below the normal batches as the impurity entered, ahead "
+"of the cooling-water and jacket temperatures, which then stay displaced. That order is consistent "
+"with a slowing reaction and a temperature controller answering it. The dip lasts nine samples, "
+"which is why the 20-sample rule of the :ref:`departure analysis <APPS_batch_case_sbr_departure>` "
+"does not list the reactor temperature, and why its share falls from 41% to 12% four samples later."
+msgstr ""
+"贡献比例指出最先不符合模型的变量。反应器温度排在首位，是因为在杂质进入时，它降到比正常批次低 4.0 "
+"个标准差，早于冷却水温度和夹套温度，而后两者随后一直保持偏离。这一顺序与反应变慢、温度控制器随之作出响应的情况相符。这次下降持续了九个样本，因此\\ :ref:`偏离分析 "
+"<APPS_batch_case_sbr_departure>`\\ 的 20 个样本规则没有列出反应器温度，它的比例也在四个样本之后从 41% 降到 12%。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The same score estimate that predicts the quality also predicts the rest of the trajectories, as "
+"the model's reconstruction :math:`\\hat{\\mathbf{t}}' \\mathbf{P}'`, the estimated scores times "
+"the loadings, read off for the samples not yet seen (Wold and co-workers, 2009, Eq. 4). García-"
+"Muñoz, Kourti and MacGregor (2004) show it to be an adaptive time-series forecast, built on how "
+"the variables co-vary over the whole batch rather than on the trend so far."
+msgstr ""
+"预测质量的同一个得分估计值，也能预测轨迹的其余部分，即模型的重建值 :math:`\\hat{\\mathbf{t}}' \\mathbf{P}'`\\ "
+"，也就是估计得分乘以载荷，从中读出尚未见到的样本的值（Wold 及合著者，2009，式 4）。García-Muñoz、Kourti 和 "
+"MacGregor（2004）证明，它是一种自适应的时间序列预报，所依据的是各变量在整个批次中如何共同变化，而不是到目前为止的趋势。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"It is shown in the z form of the departure analysis, each tag as a distance from the 51 normal "
+"batches at that sample in their standard deviations, so a departure reads directly against the "
+"zero line."
+msgstr "这里用偏离分析中的 z 形式来显示，即在每个样本处，把每个变量表示为与 51 个正常批次之间的距离，以它们的标准差为单位，因此可以直接对照零线读出偏离。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Two panels in z form, each tag as a distance from the normal batches in their standard deviations."
+" Left, the conversion of the normal batches as a grey band around zero, batch 37's observed "
+"conversion in aqua up to 30 samples, well below zero, and the model's forecasts of the rest from "
+"sample 30 onwards (dashed aqua, near minus two) and from sample 60 onwards (dotted dark blue, near"
+" minus three and a half), both below zero and both short of the faint line of what batch 37 did, "
+"near minus five. Right, the cooling-water temperature of batch 34 in orange with forecasts from "
+"sample 60 onwards (dashed orange) and from sample 115 onwards (dotted dark blue) that stay near "
+"zero and miss the rise after sample 100 entirely."
+msgstr ""
+"两个 z 形式的子图，每个变量表示为与正常批次之间的距离，以它们的标准差为单位。左，正常批次的转化率为零附近的灰色带，批次 37 观测到的转化率为青绿色，到 30 "
+"个样本为止，远低于零；模型对其余部分的预报分别从样本 30 起（青绿色虚线，接近负二）和从样本 60 起（深蓝色点线，接近负三点五），两者都低于零，但都没有达到表示批次 37 "
+"实际情况的淡色线（接近负五）。右，批次 34 的冷却水温度为橙色，预报分别从样本 60 起（橙色虚线）和从样本 115 起（深蓝色点线），两者都保持在零附近，完全没有预报出样本 100 "
+"之后的上升。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Forecast of the rest of the batch from the score estimate, in z form: each tag as a distance from "
+"the normal batches at that sample, in their standard deviations, so the zero line is the average "
+"batch and the grey band holds the middle 90% of them. Left: the conversion of batch 37 (aqua), "
+"observed for 30 samples, and the forecasts from sample 30 onwards (dashed aqua) and from sample 60"
+" onwards (dotted dark blue); what batch 37 did is the faint line. Right: the cooling-water "
+"temperature of batch 34 (orange) with the forecasts from sample 60 onwards (dashed orange) and "
+"from sample 115 onwards (dotted dark blue); the impurity enters at sample 100. A vertical line "
+"joins each forecast to the observed value at the sample it was made from: the forecast uses the "
+"batch's own data up to that sample, then continues along the model's components. Batch 37's two "
+"forecasts lie below zero and above what happened; the later one, with more of the batch behind it,"
+" lies closer to it."
+msgstr ""
+"由得分估计值对批次其余部分作出的预报，以 z 形式表示：在每个样本处，每个变量表示为与正常批次之间的距离，以它们的标准差为单位，因此零线就是平均批次，灰色带包含其中中间的 90%。左：批次 "
+"37（青绿色）的转化率，观测了 30 个样本，以及从样本 30 起（青绿色虚线）和从样本 60 起（深蓝色点线）的预报；淡色线是批次 37 的实际情况。右：批次 "
+"34（橙色）的冷却水温度，以及从样本 60 起（橙色虚线）和从样本 115 起（深蓝色点线）的预报；杂质在样本 100 "
+"处进入。竖直线把每个预报与作出预报的样本处的观测值连接起来：预报使用该批次到该样本为止自身的数据，然后沿模型的各成分继续。批次 37 "
+"的两个预报都低于零，但高于实际情况；较晚的预报依据的数据更多，因此更接近实际情况。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"A fault along the model's components can be forecast; one off them can only be flagged. Batch 37's"
+" two forecasts run in the right direction, the later one closer. Batch 34's forecast from sample "
+"60 is made before the impurity enters, so it can only be the average batch; the one from sample "
+"115, with 15 samples of the fault behind it, stays near the average as well, and so does one made "
+"from sample 160 (0.77 against 2.51 standard deviations)."
+msgstr ""
+"沿着模型各成分的故障可以预报；偏离各成分的故障只能标示出来。批次 37 的两个预报方向正确，较晚的一个更接近。批次 34 从样本 60 起的预报是在杂质进入之前作出的，因此只能是平均批次；从样本 "
+"115 起的预报，虽然已有 15 个样本的故障数据，也停留在平均值附近；从样本 160 作出的预报也是如此（0.77 个标准差，而实际为 2.51 个）。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Every number here comes from the reference set, easy to choose because the simulation says which "
+"batches are faulty. On plant data those batches are the first thing to get right, and the "
+":ref:`first case study <APPS_batch_case_dupont>` shows how much of the work that is. The "
+":ref:`third case study <APPS_batch_case_fmc>` turns to a process where the trajectories are one of"
+" four blocks about a batch, and asks which block matters most."
+msgstr ""
+"这里的每个数值都来自参考集；这个参考集很容易选择，因为模拟已经说明哪些批次有故障。对于工厂数据，首先要做好的就是确定哪些是有故障的批次，\\ :ref:`第一个案例研究 "
+"<APPS_batch_case_dupont>`\\ 说明了这占多大的工作量。\\ :ref:`第三个案例研究 <APPS_batch_case_fmc>`\\ "
+"转向另一个过程，在那里，轨迹是关于一个批次的四个数据块之一，所提出的问题是哪个数据块最重要。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid "References and readings"
+msgstr "参考文献与阅读材料"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr "关于批次数据的完整阅读清单见\\ :ref:`批次过程监控页面 <APPS_batch_readings>`\\ ；本页列出它所依据的文献。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_, Ph.D "
+"thesis, McMaster University, 1995. The source of the simulation and of the two faulty batches."
+msgstr ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__\\ "
+"，博士论文，McMaster University，1995。模拟以及两个有故障的批次的来源。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`_\", *AIChE Journal*, **40**, 1361-1375, 1994. Describes "
+"the simulation and the two faulty batches, and monitors them with a batch PCA model of all nine "
+"trajectories."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`__\", *AIChE Journal*, **40**, 1361-1375, "
+"1994。介绍了该模拟和两个有故障的批次，并用包含全部九条轨迹的批次 PCA 模型对它们进行监控。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multi-way partial least squares in monitoring batch "
+"processes <https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-"
+"batch-processes>`_\", *Chemometrics and Intelligent Laboratory Systems*, **30**, 97-108, 1995."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multi-way partial least squares in monitoring batch "
+"processes <https://literature.learnche.org/item/32/multi-way-partial-least-squares-in-monitoring-"
+"batch-processes>`__\", *Chemometrics and Intelligent Laboratory Systems*, **30**, 97-108, 1995。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`_\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+msgstr ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__\", *Journal of Process Control*, **5**, 277-284, "
+"1995。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. The on-line monitoring scheme, with the "
+"statistics compared with their limits at every sample."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995。在线监控方案，在每个样本处把统计量与其限值进行比较。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`_\", *ISA Transactions*, **35**,"
+" 259-266, 1996. The 99.9% limit for the residual chart."
+msgstr ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`__\", *ISA Transactions*, "
+"**35**, 259-266, 1996。残差图的 99.9% 限值。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Henk-Jan Ramaker, Eric N. M. Van Sprang, Johan A. Westerhuis, Stephen P. Gurden, Age K. Smilde and"
+" Frank H. Van Der Meulen, \"`Performance assessment and improvement of control charts for "
+"statistical batch process monitoring <https://literature.learnche.org/item/164/performance-"
+"assessment-and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`_\", "
+"*Statistica Neerlandica*, **60**, 339-360, 2006. Assesses a batch chart by its overall type I "
+"error and by the time it takes to signal."
+msgstr ""
+"Henk-Jan Ramaker, Eric N. M. Van Sprang, Johan A. Westerhuis, Stephen P. Gurden, Age K. Smilde and"
+" Frank H. Van Der Meulen, \"`Performance assessment and improvement of control charts for "
+"statistical batch process monitoring <https://literature.learnche.org/item/164/performance-"
+"assessment-and-improvement-of-control-charts-for-statistical-batch-process-monitoring>`__\", "
+"*Statistica Neerlandica*, **60**, 339-360, 2006。用总体 I 型错误和发出信号所需的时间来评估批次控制图。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Francisco Arteaga and Alberto Ferrer, \"`Dealing with missing data in MSPC: several methods, "
+"different interpretations, some examples <https://literature.learnche.org/item/20/dealing-with-"
+"missing-data-in-mspc-several-methods-different-interpretations-some-examples>`_\", *Journal of "
+"Chemometrics*, **16**, 408-418, 2002. Trimmed score regression."
+msgstr ""
+"Francisco Arteaga and Alberto Ferrer, \"`Dealing with missing data in MSPC: several methods, "
+"different interpretations, some examples <https://literature.learnche.org/item/20/dealing-with-"
+"missing-data-in-mspc-several-methods-different-interpretations-some-examples>`__\", *Journal of "
+"Chemometrics*, **16**, 408-418, 2002。截断得分回归。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti and John F. MacGregor, \"`Model predictive monitoring for "
+"batch processes <https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-"
+"processes>`_\", *Industrial and Engineering Chemistry Research*, **43**, 5929-5941, 2004. Compares"
+" the estimators of the scores of a batch so far, shows that the forecast of the rest of the batch "
+"is an adaptive time-series forecast, and computes Hotelling's :math:`T^2` against the time-varying"
+" covariance of the score estimates."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti and John F. MacGregor, \"`Model predictive monitoring for "
+"batch processes <https://literature.learnche.org/item/157/model-predictive-monitoring-for-batch-"
+"processes>`__\", *Industrial and Engineering Chemistry Research*, **43**, 5929-5941, "
+"2004。比较了到目前为止的批次得分的各种估计方法，说明了对批次其余部分的预报是一种自适应的时间序列预报，并按照得分估计值的时变协方差计算 Hotelling :math:`T^2`\\ 。"
+
+#: product-development-product-improvement/batch-case-study-sbr.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Mid-batch prediction of quality "
+"and of the remaining trajectories."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009。在批次中途预测质量和其余轨迹。"

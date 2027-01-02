@@ -1,0 +1,533 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Enrichment topics"
+msgstr "심화 주제"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"These topics are not covered in depth in this book, but might be of interest to you. I provide a "
+"small introduction to each topic, showing what their purpose is, together with some examples."
+msgstr "이 주제들은 이 책에서 깊이 다루지 않지만, 관심이 있는 분도 있을 것입니다. 각 주제를 짧게 소개하고, 그 목적이 무엇인지 몇 가지 예와 함께 보여 드립니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Nonparametric models"
+msgstr "비모수 모형"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+":index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the "
+"relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \\epsilon`, but the"
+" function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth "
+"function."
+msgstr ""
+":index:`비모수 모형화 <single:nonparametric modelling>`\\ 는 :math:`x`\\ 와 :math:`y`\\ 의 관계가 :math:`y = "
+"f(x) + \\epsilon`\\ 의 형태이지만, 함수 :math:`f(x)`, 즉 모형은 지정하지 않은 채로 두는 일반적인 모형입니다. 이 모형은 보통 매끄러운 함수입니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from "
+"a social survey of the mid-1960s) against Income (the average income in that occupation, from the "
+"1971 Canadian census). The data are the `Prestige data set "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian "
+"occupations, used in the book by Fox. A snippet of the data is given by:"
+msgstr ""
+"직업의 위신(Prestige, 1960년대 중반의 사회 조사에서 얻은 Pineo-Porter 직업 위신 점수)을 소득(Income, 1971년 캐나다 인구 조사에서 얻은 그 "
+"직업의 평균 소득)에 대해 그리는 예를 생각해 봅시다. 데이터는 Fox의 책에 사용된, 캐나다의 102개 직업에 대한 `Prestige 데이터 집합 "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`__\\ 입니다. 데이터의 일부는 다음과 "
+"같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The plot on the left is the raw data, while on the right is the raw data with the nonparametric "
+"model (line) superimposed. The smoothed line is the nonparametric function, :math:`f(x)`, referred"
+" to above, and :math:`x` = Income ($), and :math:`y` = Prestige."
+msgstr ""
+"왼쪽 그림은 원자료이고, 오른쪽 그림은 원자료에 비모수 모형(선)을 겹쳐 그린 것입니다. 매끄러운 선이 위에서 말한 비모수 함수 :math:`f(x)`\\ 이며, "
+":math:`x` = 소득(달러)이고 :math:`y` = 위신입니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Prestige against income: the raw data, and the data with a LOESS smoother superimposed"
+msgstr "소득에 대한 위신: 원자료, 그리고 LOESS 평활 곡선을 겹쳐 그린 데이터"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair:"
+" scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the "
+"model; one way is by :index:`locally weighted scatterplot smoothing <pair: LOESS; nonparametric "
+"modelling>` (LOWESS; a later generalization is called LOESS), described as follows. Inside a fixed"
+" subregion along the :math:`x`-axis (called the window):"
+msgstr ""
+"변수가 두 개인 경우에 비모수 모형을 흔히 :index:`산점도 평활 곡선 <pair: scatterplot smoother; nonparametric modelling>`\\"
+" (*scatterplot smoother*)이라고 부릅니다. 이 모형을 계산하는 방법은 여러 가지입니다. 그 가운데 하나는 :index:`국소 가중 산점도 평활 <pair: "
+"LOESS; nonparametric modelling>`\\ (LOWESS, *locally weighted scatterplot smoothing*. 나중에 이를 일반화한 "
+"것을 LOESS라고 합니다)이며, 다음과 같이 계산합니다. :math:`x`-축을 따라 놓인 일정한 크기의 구간(창이라고 부릅니다) 안에서:"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "collect the :math:`x`- and :math:`y`-values inside this window"
+msgstr "이 창 안에 있는 :math:`x`-값과 :math:`y`-값을 모읍니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that "
+"peak at the center of the window and decline towards the edges,"
+msgstr "적합된 :math:`y`-값을 계산합니다. 다만 창의 중심에서 가중치가 가장 크고 가장자리로 갈수록 작아지는 가중 최소제곱법을 사용합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "record that fitted :math:`y`-value against the window's center (:math:`x`-value)"
+msgstr "적합된 그 :math:`y`-값을 창의 중심(:math:`x`-값)에 대해 기록합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "slide the window along the :math:`x` axis and repeat"
+msgstr "창을 :math:`x`-축을 따라 옮기면서 반복합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The *model* is the collection of these :math:`x`- and :math:`y`-values. This is why it is called "
+"nonparametric: there are no parameters to quantify the model. For example: if the relationship "
+"between the two variables is linear, then a linear smooth is achieved. It is hard to express the "
+"relationship between :math:`x` and :math:`y` in written form, so usually these models are shown "
+"visually. The nonparametric model is not immune to outliers, but it is resistant to them."
+msgstr ""
+"이 :math:`x`-값과 :math:`y`-값의 모음이 바로 **모형**\\ 입니다. 모형을 나타내는 모수가 없으므로 비모수라고 부릅니다. 예를 들어 두 변수의 관계가 "
+"선형이면 선형인 평활 곡선을 얻습니다. :math:`x`\\ 와 :math:`y`\\ 의 관계를 식으로 쓰기는 어려우므로, 이런 모형은 보통 그림으로 나타냅니다. 비모수 모형은"
+" 이상치의 영향을 전혀 받지 않는 것은 아니지만, 그 영향에 잘 견딥니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"More details can be found in W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing "
+"Scatterplots <https://www.jstor.org/stable/2286407>`_, *Journal of the American Statistical "
+"Association*, **74** (368), p. 829-836, 1979."
+msgstr ""
+"더 자세한 내용은 다음 논문에 있습니다: W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing "
+"Scatterplots <https://www.jstor.org/stable/2286407>`__, *Journal of the American Statistical "
+"Association*, **74** (368), p. 829-836, 1979."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Robust least squares models"
+msgstr "강건한 최소제곱 모형"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Outliers are often the most interesting observations and are usually the points from which we "
+"learn the most about the system. A manual step where we review the :index:`outliers <pair: "
+"outliers; least squares>` and their influence should always be done for any important model, for "
+"example by inspecting the residual plots described in the preceding sections."
+msgstr ""
+"이상치는 가장 흥미로운 관측값인 경우가 많으며, 보통 시스템에 대해 가장 많은 것을 가르쳐 주는 점입니다. 중요한 모형이라면 :index:`이상치 <pair: outliers;"
+" least squares>`\\ 와 그 영향을 사람이 직접 검토하는 단계를 항상 거쳐야 합니다. 예를 들어 앞 절들에서 설명한 잔차 그림을 살펴보면 됩니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"However, the ability to build a linear model that is not heavily influenced by outliers might be "
+"of interest in certain cases."
+msgstr "그러나 어떤 경우에는 이상치의 영향을 크게 받지 않는 선형 모형을 만드는 것이 필요할 수 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The model is built automatically and is not reviewed by a human (e.g. as an intermediate step in a"
+" data-mining procedure). This is increasingly common in systems that build on top of the least "
+"squares model to improve their performance in some way."
+msgstr ""
+"모형이 자동으로 만들어지고 사람이 검토하지 않는 경우(예: 데이터 마이닝 절차의 중간 단계). 최소제곱 모형을 바탕으로 하고 어떤 방식으로든 그 성능을 높이는 시스템에서 이런 "
+"경우가 점점 늘고 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The human reviewer is not skilled to know which plots to inspect for influential and discrepant "
+"observations, or may not know how to interpret these plots."
+msgstr "검토하는 사람이 영향이 큰 관측값이나 불일치가 큰 관측값을 찾기 위해 어떤 그림을 살펴보아야 하는지 알지 못하거나, 그 그림을 해석하는 방법을 모르는 경우."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"One criticism of robust methods is that there are many different robust methods to choose from; "
+"another is that these routines are much more computationally expensive than ordinary least "
+"squares. The first point is true, as this is a rapidly evolving field, however the latter "
+"objection is not of too much concern these days. Robust methods are now available in most decent "
+"software packages, and are stabilizing towards a few reliable robust estimators."
+msgstr ""
+"강건한 방법에 대한 비판 하나는 선택할 수 있는 방법이 너무 많다는 것이고, 또 하나는 보통의 최소제곱보다 계산 비용이 훨씬 많이 든다는 것입니다. 이 분야는 빠르게 발전하고 "
+"있으므로 첫 번째 지적은 맞습니다. 그러나 두 번째 지적은 요즘에는 크게 문제가 되지 않습니다. 이제 강건한 방법은 웬만한 소프트웨어 패키지에서 대부분 사용할 수 있으며, 믿을"
+" 만한 몇 가지 강건한 추정량으로 정리되어 가고 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"If you would like to read up some more, a nice introduction targeted at engineering readers is "
+"given in PJ Rousseeuw's \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"더 읽어 보고 싶다면, 공학 분야의 독자를 위한 좋은 소개가 다음 논문에 있습니다: PJ Rousseeuw, \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In Python, the ``RLM`` class of ``statsmodels`` fits robust linear models, and the "
+"`process_improve <https://github.com/kgdunn/process-improve>`_ package (the Python library "
+"accompanying this book) implements a robust fit built on Siegel's *repeated median* slope (A. F. "
+"Siegel, \"`Robust regression using repeated medians <https://doi.org/10.1093/biomet/69.1.242>`_\","
+" *Biometrika*, **69** (1), 242-244, 1982): for each point, take the median of the pairwise slopes "
+"to every other point, then take the median of those medians. Up to half the observations can be "
+"unusual before this slope estimate breaks down."
+msgstr ""
+"Python에서는 ``statsmodels``\\ 의 ``RLM`` 클래스로 강건한 선형 모형을 적합할 수 있습니다. 또한 이 책과 함께 제공되는 Python 라이브러리인 "
+"`process_improve <https://github.com/kgdunn/process-improve>`__ 패키지는 Siegel의 **반복 중앙값**\\ "
+"(*repeated median*) 기울기를 바탕으로 한 강건한 적합을 구현합니다(A. F. Siegel, \"`Robust regression using repeated "
+"medians <https://doi.org/10.1093/biomet/69.1.242>`__\", *Biometrika*, **69** (1), 242-244, 1982). "
+"각 점에 대해 그 점과 다른 모든 점을 이은 기울기들의 중앙값을 구한 다음, 그 중앙값들의 중앙값을 구합니다. 관측값의 절반 가까이가 특이하더라도 이 기울기의 추정치는 무너지지"
+" 않습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "For example:"
+msgstr "예를 들면 다음과 같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In this example the robust fit shifts the coefficients noticeably: the intercept moves from 196 to"
+" 176, and the slope from :math:`-0.331` to :math:`-0.290` (about 13%). The ordinary least squares "
+"estimates are influenced by the outlying observations, visible in the largest residual of over 14 "
+"units in both fits. Which model to use depends on the purpose: the robust fit describes the bulk "
+"of the data, while the ordinary fit is pulled towards the unusual observations."
+msgstr ""
+"이 예에서 강건한 적합은 계수를 눈에 띄게 바꿉니다. 절편은 196에서 176으로, 기울기는 :math:`-0.331`\\ 에서 :math:`-0.290`\\ 으로(약 13%)"
+" 변합니다. 보통의 최소제곱 추정치는 멀리 떨어진 관측값의 영향을 받으며, 이는 두 적합 모두에서 가장 큰 잔차가 14단위를 넘는 것에서 볼 수 있습니다. 어느 모형을 "
+"사용할지는 목적에 따라 다릅니다. 강건한 적합은 데이터의 대부분을 설명하고, 보통의 적합은 특이한 관측값 쪽으로 끌려갑니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Logistic modelling (regression)"
+msgstr "로지스틱 모형화(회귀)"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"There are many practical cases in engineering modelling where our |y|-variable is a discrete "
+"entity. The most common case is pass or failure, naturally coded as |y| = 0 for failure, and |y| ="
+" 1 is coded as success. Some examples:"
+msgstr ""
+"공학 모형화의 실무에서는 |y|-변수가 이산적인 경우가 많습니다. 가장 흔한 것은 합격 또는 불합격이며, 자연스럽게 불합격을 |y| = 0으로, 성공을 |y| = 1로 "
+"코드화합니다. 몇 가지 예를 들면 다음과 같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict whether our product specifications are achieved (|y| = 0 or 1) given the batch reaction's "
+"temperature as :math:`x_1`, the reaction duration :math:`x_2` and the reactor vessel, where "
+":math:`x_3=0` for reactor A and :math:`x_3=1` for reactor B."
+msgstr ""
+"배치 반응의 온도 :math:`x_1`, 반응 시간 :math:`x_2`, 그리고 반응 용기(반응기 A이면 :math:`x_3=0`, 반응기 B이면 :math:`x_3=1`)가"
+" 주어졌을 때, 제품 규격이 달성되는지(|y| = 0 또는 1) 예측합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict the likelihood of making a sale in your store (|y| = 0 or 1), given the customer's age "
+":math:`x_1`, whether they are a new or existing customers, :math:`x_2` is either 0 or 1, and the "
+"day of the week (six indicator variables, in place of a single :math:`x_3`)."
+msgstr ""
+"고객의 나이 :math:`x_1`, 신규 고객인지 기존 고객인지(:math:`x_2`\\ 는 0 또는 1), 그리고 요일(하나의 :math:`x_3` 대신 여섯 개의 지시 "
+"변수)이 주어졌을 때, 상점에서 판매가 이루어질 가능성(|y| = 0 또는 1)을 예측합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict if the final product will be |y| = acceptable, medium, or unsellable based on the raw "
+"material's properties :math:`x_1, x_2, x_3` and the ambient temperature :math:`x_4`. This case has"
+" more than two classes, so it needs an extension of the two-class model described here: ordinal or"
+" multinomial logistic regression."
+msgstr ""
+"원료의 물성 :math:`x_1, x_2, x_3`\\ 과 주변 온도 :math:`x_4`\\ 를 바탕으로 최종 제품이 |y| = 합격, 중간, 판매 불가 가운데 무엇이 될지 "
+"예측합니다. 이 경우에는 범주가 두 개보다 많으므로, 여기서 설명하는 두 범주 모형을 확장한 순서형 또는 다항 로지스틱 회귀가 필요합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail) and build our "
+"least squares model as usual, using the |x| variables. While a seemingly plausible approach, the "
+"problems are that:"
+msgstr ""
+"단순하게 생각하면 |y| 변수를 0 또는 1(합격/불합격)로 코드화하고 평소처럼 |x| 변수들을 사용하여 최소제곱 모형을 만들면 될 것 같습니다. 그럴듯해 보이는 방법이지만 "
+"다음과 같은 문제가 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The predictions when using the model are not dichotomous (0 or 1), which is not too much of a "
+"problem if we interpret our prediction more as a probability. That is, our prediction is the "
+"probability of success or failure, according to how we coded it originally. However the "
+"predictions often lie outside the range :math:`[0, 1]`.  We could build the limits into the model,"
+" as a line that is cut off at 0 and at 1, but the corners in that line make the model difficult to"
+" fit, and they are not realistic either."
+msgstr ""
+"모형을 사용한 예측값이 이분형(0 또는 1)이 아닙니다. 예측값을 확률로 해석한다면 이것은 큰 문제가 아닙니다. 즉 처음에 어떻게 코드화했는지에 따라 예측값은 성공할 확률이거나"
+" 실패할 확률입니다. 그러나 예측값이 :math:`[0, 1]` 범위를 벗어나는 경우가 많습니다. 0과 1에서 잘린 직선으로 한계를 모형에 넣을 수도 있겠지만, 그 직선의 꺾인"
+" 부분 때문에 모형을 적합하기 어렵고, 현실적이지도 않습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The errors are not normally distributed."
+msgstr "오차가 정규분포를 따르지 않습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The variance of the errors is not constant and the assumption of linearity breaks down."
+msgstr "오차의 분산이 일정하지 않으며 선형성 가정이 성립하지 않습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The logistic function, an S-shaped curve bounded between 0 and 1"
+msgstr "로지스틱 함수. 0과 1 사이로 제한된 S자 모양의 곡선"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A logistic model however accounts for the nature of the y-variable: rather than predicting |y| "
+"directly, it models the *probability* of success as a function of the |x| variables, passed "
+"through a function, called a logistic function, which is bounded between 0 and 1. In fact you are "
+"already familiar with a function of this shape: the cumulative probability of the normal "
+"distribution looks similar."
+msgstr ""
+"반면 로지스틱 모형은 y-변수의 성질을 고려합니다. |y|\\ 를 직접 예측하는 대신, 성공할 **확률**\\ 을 |x| 변수들의 함수로 모형화하며, 이를 0과 1 사이로 "
+"제한된 로지스틱 함수에 통과시킵니다. 사실 이런 모양의 함수는 이미 본 적이 있습니다. 정규분포의 누적확률이 이와 비슷한 모양입니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum "
+"likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of "
+"``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric "
+"vector and ``X`` holds the |x| variables and a column of ones for the intercept."
+msgstr ""
+"0/1 데이터 자체는 변환하지 않습니다. 모형의 계수는 제곱합을 최소화하여 구하는 것이 아니라 최대가능도로 추정합니다. Python에서는 ``statsmodels``\\ 의 "
+"``Logit`` 클래스를 사용하여 ``sm.Logit(y, X).fit()``\\ 과 같이 모형을 만듭니다. 여기서 ``y``\\ 는 0/1 수치 벡터이고, ``X``\\ "
+"에는 |x| 변수들과 절편을 위한 1로 된 열이 들어 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The model for the probability of success, :math:`p`, is:"
+msgstr "성공할 확률 :math:`p`\\ 에 대한 모형은 다음과 같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The output is not read as that of a least squares model. Each coefficient is the change in the "
+"logarithm of the odds, :math:`\\ln\\left(p/(1-p)\\right)`, for a one-unit change in that |x| "
+"variable with the others held fixed; the change in the probability itself depends on where on the "
+"curve the observation lies. The summary reports a :math:`z`-value for each coefficient and the "
+"log-likelihood of the model, in place of the :math:`t`-values and the standard error of a least "
+"squares model."
+msgstr ""
+"출력은 최소제곱 모형의 출력처럼 읽지 않습니다. 각 계수는 다른 변수들을 고정한 채 해당 |x| 변수가 한 단위 변할 때 오즈(*odds*)의 로그 "
+":math:`\\ln\\left(p/(1-p)\\right)`\\ 가 변하는 양입니다. 확률 자체가 얼마나 변하는지는 관측값이 곡선의 어디에 있는지에 따라 다릅니다. 요약에는 "
+"최소제곱 모형의 :math:`t`-값과 표준오차 대신, 각 계수의 :math:`z`-값과 모형의 로그가능도가 나옵니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Testing of least-squares models"
+msgstr "최소제곱 모형의 시험"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Before launching into this concept, first step back and understand why we are building least "
+"squares models. One objective is to learn more about our systems: (a) what is the effect of one "
+"variable on another, or (b) is the effect significant (examine the confidence interval). Another "
+"objective is purely predictive: build a model so that we can use it to make predictions. For this "
+"last case we must test our model's capability for accurate predictions."
+msgstr ""
+"이 개념을 시작하기 전에, 먼저 한 걸음 물러나 왜 최소제곱 모형을 만드는지 생각해 봅시다. 한 가지 목적은 시스템에 대해 더 많이 배우는 것입니다. (a) 한 변수가 다른 "
+"변수에 미치는 효과는 무엇인가, 또는 (b) 그 효과는 유의한가(신뢰구간을 살펴봅니다)를 알아보는 것입니다. 또 다른 목적은 순전히 예측입니다. 즉 예측에 사용할 모형을 만드는"
+" 것입니다. 이 마지막 경우에는 모형이 정확하게 예측할 수 있는지 시험해야 합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The gold standard is always to have a :index:`testing data <pair: testing data; least squares>` "
+"set available to quantify how good (adequate) your least squares model is. It is important that "
+"(a) the test set has no influence on the calculation of the model parameters, and (b) is "
+"representative of how the model will be used in the future. We will illustrate this with 2 "
+"examples: you need to build a predictive model for product viscosity from 3 variables on your "
+"process. You have data available, once per day, for 2006 and 2007 (730 observations)."
+msgstr ""
+"가장 확실한 기준은 언제나, 최소제곱 모형이 얼마나 좋은지(적절한지) 수치로 나타낼 수 있는 :index:`시험 데이터 <pair: testing data; least "
+"squares>` 집합을 갖추는 것입니다. 시험 집합은 (a) 모형 매개변수의 계산에 영향을 주지 않아야 하고, (b) 모형을 앞으로 사용할 방식을 대표해야 합니다. 이를 "
+"2가지 예로 설명하겠습니다. 공정의 변수 3개에서 제품 점도를 예측하는 모형을 만들어야 한다고 합시다. 2006년과 2007년에 하루에 한 번씩 얻은 데이터(관측값 730개)가"
+" 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observation 1, 3, 5, 7, ... 729 to build the least squares model; then use observation 2, 4, "
+"6, 8, ... 730 to test the model."
+msgstr "관측값 1, 3, 5, 7, ... 729로 최소제곱 모형을 만들고, 관측값 2, 4, 6, 8, ... 730으로 모형을 시험합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observations 1 to 365 (data from 2006) to build the model, and then use observations 366 to "
+"730 (data from 2007) to test the model."
+msgstr "관측값 1에서 365까지(2006년의 데이터)로 모형을 만들고, 관측값 366에서 730까지(2007년의 데이터)로 모형을 시험합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In both cases, the testing data has no influence on the model parameters. However the first case "
+"is not representative of how the model will be used in the future. The results from the first case"
+" are likely to give over-optimistic results, while the second case represents the intended use of "
+"the model more closely, and gives a more realistic estimate of future performance. Find out "
+"sooner, rather than later, that the model's long-term performance is not what you expect. It may "
+"be that you have to keep rebuilding the model every 3 months, updating the model with the most "
+"recent data, in order to maintain its predictive performance."
+msgstr ""
+"두 경우 모두 시험 데이터는 모형 매개변수에 영향을 주지 않습니다. 그러나 첫 번째 경우는 모형을 앞으로 사용할 방식을 대표하지 않습니다. 첫 번째 경우의 결과는 지나치게 "
+"낙관적일 가능성이 높습니다. 두 번째 경우는 모형의 의도된 용도를 더 가깝게 나타내며, 앞으로의 성능을 더 현실적으로 추정합니다. 모형의 장기적인 성능이 기대와 다르다는 것은 "
+"늦게보다는 일찍 알아내는 것이 좋습니다. 예측 성능을 유지하려면 3개월마다 가장 최근의 데이터로 모형을 갱신하여 계속 다시 만들어야 할 수도 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"How do we quantify this predictive performance?  A common way is to calculate the root mean square"
+" of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error "
+"<standard-error-section>` that we saw earlier for regression models. If the prediction errors "
+"average zero, the RMSEP is their standard deviation, whatever their distribution. Otherwise "
+":math:`\\text{RMSEP}^2 = \\text{standard deviation}^2 + \\text{bias}^2`, where the bias is the "
+"average prediction error. It is important the RMSEP be calculated only from new, unseen testing "
+"data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is "
+"the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` "
+"(model-building data). The :index:`RMSEE` :math:`\\approx S_E` = standard error; the small "
+"difference being due to the denominator used (:math:`n` versus :math:`n-k`)."
+msgstr ""
+"이 예측 성능을 어떻게 수치로 나타낼까요? 흔한 방법은 예측 평균제곱근오차(:index:`RMSEP`, *root mean square error of prediction*)를"
+" 계산하는 것입니다. 이것은 앞에서 회귀모형에 대해 본 :ref:`표준오차 <standard-error-section>`\\ 와 매우 비슷합니다. 예측오차의 평균이 0이면, "
+"오차의 분포가 무엇이든 RMSEP는 예측오차의 표준편차입니다. 그렇지 않으면 :math:`\\text{RMSEP}^2 = \\text{standard deviation}^2 +"
+" \\text{bias}^2`\\ 이며(*standard deviation*\\ 은 표준편차, *bias*\\ 는 편향), 여기서 편향은 예측오차의 평균입니다. RMSEP는 "
+"모형이 본 적이 없는 새로운 시험 데이터만으로 계산해야 합니다. 이와 달리 추정 평균제곱근오차(RMSEE, *root mean square error of "
+"estimation*)라는 용어도 볼 수 있습니다. 이것은 RMSEP와 같지만 :index:`훈련 데이터 <pair: training data; least squares>`\\"
+" (모형 구축 데이터)로 계산한 것입니다. :index:`RMSEE` :math:`\\approx S_E` = 표준오차이며, 작은 차이는 사용하는 분모(:math:`n` 또는 "
+":math:`n-k`)에서 옵니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The units of RMSEP and RMSEE are the same as the units of the |y|-variable."
+msgstr "RMSEP와 RMSEE의 단위는 |y|-변수의 단위와 같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section of the book we"
+" will introduce the concept of :index:`cross-validation` to test a model. Cross-validation uses "
+"the model training data to simulate the testing process. So it is not as desirable as having a "
+"fresh testing data set, but it works well in many cases. Cross-validation can be equally well "
+"applied to least squares models. See `Esbensen and Geladi (2010) "
+"<https://literature.learnche.org/item/77/principles-of-proper-validation-use-and-abuse-of-re-"
+"sampling-for-validation>`_, *Principles of proper validation: use and abuse of re-sampling for "
+"validation*, for a critical view on common pitfalls. We will revisit this topic later."
+msgstr ""
+"이 책의 :ref:`잠재변수 모형화 <SECTION_latent_variable_modelling>`\\ 에 대한 부분에서는 모형을 시험하는 :index:`교차검증 "
+"<cross-validation>`\\ 의 개념을 소개합니다. 교차검증은 모형의 훈련 데이터를 사용하여 시험 과정을 모의합니다. 따라서 새로운 시험 데이터 집합을 갖추는 것만큼"
+" 바람직하지는 않지만, 많은 경우에 잘 작동합니다. 교차검증은 최소제곱 모형에도 똑같이 적용할 수 있습니다. 흔히 빠지는 함정에 대한 비판적인 견해는 `Esbensen과 "
+"Geladi(2010) <https://literature.learnche.org/item/77/principles-of-proper-validation-use-and-"
+"abuse-of-re-sampling-for-validation>`__\\ 의 *Principles of proper validation: use and abuse of re-"
+"sampling for validation*\\ 을 보십시오. 이 주제는 나중에 다시 다룹니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Bootstrapping"
+msgstr "부트스트랩"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping is an extremely useful tool when theoretical techniques to estimate confidence "
+"intervals and uncertainty are not available to us."
+msgstr "부트스트랩(*bootstrapping*)은 신뢰구간과 불확실성을 추정하는 이론적인 기법을 사용할 수 없을 때 매우 유용한 도구입니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Let's give an example where :index:`bootstrapping` is strictly not required, but is definitely "
+"useful. When fitting a least squares model of the form :math:`y = \\beta_0 + \\beta_1 x` we are "
+"interested in the confidence interval of the slope coefficient, :math:`\\beta_1`. Recall this "
+"coefficient indicates by how much the |y|-variable changes on average when changing the |x| "
+"variable by one unit. The slope coefficient might represent a rate constant, or be related to the "
+"magnitude of the feedback control loop gain. Whatever the case, it is important we understand the "
+"degree of uncertainty associated with it, so we can make an appropriate judgement."
+msgstr ""
+":index:`부트스트랩 <bootstrapping>`\\ 이 반드시 필요하지는 않지만 분명히 유용한 예를 들어 봅시다. :math:`y = \\beta_0 + \\beta_1"
+" x` 형태의 최소제곱 모형을 적합할 때 우리는 기울기 계수 :math:`\\beta_1`\\ 의 신뢰구간에 관심이 있습니다. 이 계수는 |x| 변수가 한 단위 변할 때 "
+"|y|-변수가 평균적으로 얼마나 변하는지를 나타낸다는 점을 떠올리십시오. 기울기 계수는 속도 상수를 나타낼 수도 있고, 되먹임 제어 루프의 이득 크기와 관련될 수도 있습니다. "
+"어떤 경우이든, 적절한 판단을 하려면 그에 따르는 불확실성의 정도를 이해하는 것이 중요합니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the preceding section on least squares model analysis we :ref:`derived this confidence interval"
+" <LS_eqn_least-squares-CI>` for :math:`\\beta_1`, repeated here:"
+msgstr ""
+"최소제곱 모형 분석에 대한 앞 절에서 :math:`\\beta_1`\\ 에 대한 :ref:`이 신뢰구간을 유도 <LS_eqn_least-squares-CI>`\\ 했으며, "
+"여기에 다시 적으면 다음과 같습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Visualize this confidence in the context of the following example where |x| is the dose of "
+"radiation administered (rads), and |y| is the survival percentage. The plot shows the data and the"
+" least square slope coefficient (notice the |y| variable is a transformed variable, "
+"``log(survival)``)."
+msgstr ""
+"다음 예에서 이 신뢰구간을 시각화해 봅시다. |x|\\ 는 투여한 방사선량(rad)이고 |y|\\ 는 생존율(백분율)입니다. 그림은 데이터와 최소제곱 기울기 계수를 보여 "
+"줍니다(|y| 변수는 변환한 변수인 ``log(survival)``\\ 이라는 점에 유의하십시오)."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The thick line represents the slope coefficient (:math:`-0.0059`) using all the data. Clearly the "
+"unusual point number 13 has some influence on that coefficient. Eliminating it and refitting the "
+"model makes the slope coefficient more steep (:math:`-0.0078`), which could change our "
+"interpretation of the model. This raises the question though: what happens to the slope "
+"coefficient when we eliminate other points in the training data?  How sensitive are our model "
+"parameters *to the data themselves*?"
+msgstr ""
+"굵은 선은 모든 데이터를 사용한 기울기 계수(:math:`-0.0059`)를 나타냅니다. 특이한 점인 13번이 이 계수에 어느 정도 영향을 준다는 것은 분명합니다. 이 점을 "
+"제거하고 모형을 다시 적합하면 기울기 계수가 더 가팔라지며(:math:`-0.0078`), 모형의 해석이 달라질 수 있습니다. 그렇다면 다음과 같은 질문이 생깁니다. 훈련 "
+"데이터에서 다른 점을 제거하면 기울기 계수는 어떻게 될까요? 모형의 매개변수는 **데이터 자체에** 얼마나 민감할까요?"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Radiation survival data with fitted slopes, and a histogram of 1000 bootstrapped slope "
+"coefficients"
+msgstr "적합된 기울기들을 함께 그린 방사선 생존 데이터와, 부트스트랩으로 구한 기울기 계수 1000개의 히스토그램"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping gives us an indication of that sensitivity, as shown in the other plot. The original"
+" data set had 14 observations. What bootstrapping does is to randomly select 14 rows from the "
+"original data, allowing for duplicate selection. These selected rows are used to build a least "
+"squares model, and the slope coefficient is recorded. Then another 14 random rows are selected and"
+" this process is repeated ``R`` times (in this case ``R=1000``). On some of these occasions the "
+"outlier points will be included, and other times they will be excluded."
+msgstr ""
+"부트스트랩은 다른 쪽 그림에서 보듯이 그 민감도를 알려 줍니다. 원래 데이터 집합에는 관측값이 14개 있었습니다. 부트스트랩은 원래 데이터에서 중복을 허용하여 14개의 행을 "
+"무작위로 선택합니다. 선택한 행으로 최소제곱 모형을 만들고 기울기 계수를 기록합니다. 그런 다음 다시 14개의 행을 무작위로 선택하며, 이 과정을 ``R``\\ 번(여기서는 "
+"``R=1000``) 반복합니다. 이상치는 포함될 때도 있고 빠질 때도 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A histogram of the 1000 computed slope coefficients is shown here. This histogram gives us an "
+"additional indication of the uncertainty of the slope coefficient. It shows many possible slope "
+"coefficients that could have been obtained. One in particular has been marked, the slope when "
+"point 13 was omitted."
+msgstr ""
+"이렇게 계산한 기울기 계수 1000개의 히스토그램이 여기에 나와 있습니다. 이 히스토그램은 기울기 계수의 불확실성에 대해 추가적인 정보를 줍니다. 얻을 수 있었던 여러 가지 "
+"기울기 계수를 보여 줍니다. 그 가운데 하나, 점 13을 뺐을 때의 기울기를 표시해 두었습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For completeness the confidence interval at the 95% level for :math:`\\beta_1` is calculated here,"
+" and also superimposed on the histogram."
+msgstr "빠짐없이 설명하기 위해 :math:`\\beta_1`\\ 의 95% 수준 신뢰구간도 여기서 계산하고 히스토그램에 겹쳐 그렸습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional "
+"insight when making our interpretation of :math:`b_1`."
+msgstr "이 신뢰구간과 부트스트랩으로 구한 :math:`b_1` 값들을 함께 보면, :math:`b_1`\\ 을 해석할 때 추가적인 통찰을 얻을 수 있습니다."
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"By now you should also be wondering whether you can bootstrap the confidence interval bounds! "
+"That's left as an exercise for interested readers. The above example follows A. C. Davison and D. "
+"Kuonen, \"An introduction to the bootstrap with applications in R\", `Statistical Computing and "
+"Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, "
+"**13** (1), 6-10, 2002, which takes the data from Efron, \"`Computer-intensive methods in "
+"statistical regression <https://doi.org/10.1137/1030093>`_\", *SIAM Review*, **30** (3), 421-449, "
+"1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) "
+"<https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to "
+"the Bootstrap*, Chapman and Hall."
+msgstr ""
+"이제 신뢰구간의 한계도 부트스트랩으로 구할 수 있는지 궁금할 것입니다! 이것은 관심 있는 독자를 위한 연습으로 남겨 둡니다. 위의 예는 A. C. Davison, D. "
+"Kuonen, \"An introduction to the bootstrap with applications in R\", `Statistical Computing and "
+"Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`__, "
+"**13** (1), 6-10, 2002를 따른 것이며, 데이터는 Efron, \"`Computer-intensive methods in statistical "
+"regression <https://doi.org/10.1137/1030093>`__\", *SIAM Review*, **30** (3), 421-449, 1988에서 "
+"가져왔습니다. 부트스트랩의 표준적인 참고 문헌은 `Efron과 Tibshirani(1993) <https://literature.learnche.org/item/93/an-"
+"introduction-to-the-bootstrap>`__, *An Introduction to the Bootstrap*, Chapman and Hall입니다."

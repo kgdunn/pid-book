@@ -1,0 +1,61 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "Other types of monitoring charts"
+msgstr "其他类型的控制图"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "You may encounter other charts in practice:"
+msgstr "在实际工作中，您可能还会遇到其他控制图："
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *S chart* is for monitoring the subgroup's standard deviation. Take the group of :math:`n` "
+"samples and show their standard deviation on a Shewhart-type chart. The limits for the chart are "
+"calculated using similar correction factors as were used in the derivation for the "
+":math:`\\overline{x}` Shewhart chart. This chart has a LCL :math:`\\geq 0`."
+msgstr ""
+"**S 控制图**\\ 用于监控子组的标准差。取由 :math:`n` 个样本组成的一组，把它们的标准差显示在 Shewhart 类型的控制图上。计算该图的限值时，使用与推导 "
+":math:`\\overline{x}` Shewhart 控制图时类似的修正系数。这种控制图的 LCL :math:`\\geq 0`\\ 。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *R chart* was a precursor for the *S chart*, where the *R* stands for range, the subgroup's "
+"maximum minus minimum. It was used when charting was done manually, as standard deviations were "
+"tedious to calculate by hand."
+msgstr ""
+"**R 控制图**\\ 是 **S 控制图**\\ 的前身，其中 *R* 表示极差（\\ *range*\\ "
+"），即子组的最大值减去最小值。它是在手工绘制控制图的时代使用的，因为手工计算标准差很繁琐。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *np chart* and *p chart* are used when monitoring the proportion of defective items using a "
+"pass/fail criterion. The *np chart* plots the number of defective items in samples of a constant "
+"size :math:`n`; the *p chart* plots the fraction of defective items, and allows the sample size to"
+" vary. Both charts are derived using the binomial distribution."
+msgstr ""
+"**np 控制图**\\ 和 **p 控制图**\\ 用于按合格/不合格的标准监控不合格品的比例。\\ **np 控制图**\\ 绘制大小固定为 :math:`n` 的样本中不合格品的个数；\\ "
+"**p 控制图**\\ 绘制不合格品所占的比例，并允许样本大小变化。两种控制图都由二项分布推导得出。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *exponentially weighted moving variance* (EWMV) chart is an excellent chart for monitoring for"
+" an increase in product variability. Like the :math:`\\lambda` from an EWMA chart, the EWMV also "
+"has a sliding parameter that can balance current information and historical information to trade-"
+"off sensitivity. More information is available in the paper by J.F. MacGregor, and T.J. Harris, "
+"\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`_\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."
+msgstr ""
+"**指数加权移动方差**\\ （EWMV，\\ *exponentially weighted moving variance*\\ ）控制图非常适合用来监控产品变异的增大。与 EWMA "
+"控制图中的 :math:`\\lambda` 一样，EWMV 也有一个可以连续调节的参数，用来平衡当前信息与历史信息，从而在灵敏度上进行权衡。更多信息见 J.F. MacGregor 和 T.J."
+" Harris 的论文 \"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`__\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993。"

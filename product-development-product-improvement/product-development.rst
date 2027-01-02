@@ -247,7 +247,7 @@ A few practical points:
 
 	*	**The result must not depend on the order of rows or columns.** We may *group* rows (for example, all NIR wavelengths together) so that block-wise preprocessing is possible, but inside a group the order does not matter to the model. Order-dependent preprocessing of a spectrum or a distribution (smoothing, derivatives) must be done in the natural order first. PCA and PLS meet this requirement exactly, as noted under :ref:`what we ask of an ideal framework <APPS_ideal_framework>`.
 
-	*	**Vector-valued properties belong in :math:`\mathbf{D}`** as consecutive rows: a particle-size distribution, a thermogravimetric trace, an NIR spectrum. Such blocks are highly correlated and are a natural fit for a :ref:`principal component model <SECTION_PCA>`.
+	*	**Vector-valued properties belong in** :math:`\mathbf{D}` as consecutive rows: a particle-size distribution, a thermogravimetric trace, an NIR spectrum. Such blocks are highly correlated and are a natural fit for a :ref:`principal component model <SECTION_PCA>`.
 
 The recipe :math:`\mathbf{F}`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

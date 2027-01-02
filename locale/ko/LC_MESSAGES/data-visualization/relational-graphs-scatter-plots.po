@@ -1,0 +1,285 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Relational graphs: scatter plots"
+msgstr "관계를 나타내는 그림: 산점도"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This is a plot many people are comfortable using. It helps you understand the relationship between"
+" two variables - a :index:`bivariate plot <pair: bivariate plot; visualization>` - as opposed to "
+"the previous charts that are univariate. A :index:`scatter plot <pair: scatter plot; "
+"visualization>` is a collection of points shown inside a box formed by two axes at 90 degrees to "
+"each other. The marker's position is located at the intersection of the values shown on the "
+"horizontal (*x*) axis and vertical (*y*) axis."
+msgstr ""
+"이것은 많은 사람이 익숙하게 사용하는 그림입니다. 일변량인 앞의 그림들과 달리 두 변수 사이의 관계를 이해하는 데 도움이 되는 :index:`이변량 그림 <pair: "
+"bivariate plot; visualization>`\\ (*bivariate plot*)입니다. :index:`산점도 <pair: scatter plot; "
+"visualization>`\\ 는 서로 90도를 이루는 두 축으로 만든 상자 안에 나타낸 점들의 모음입니다. 표식은 가로(*x*) 축의 값과 세로(*y*) 축의 값이 만나는 "
+"곳에 놓입니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The unspoken intention of a scatter plot is usually to ask the reader to draw a causal "
+"relationship between the two variables. However, not all scatter plots actually show causal "
+"phenomena, as the figure below tries to convince you:"
+msgstr ""
+"산점도에는 대개 독자가 두 변수 사이의 인과관계를 이끌어 내기를 바라는 의도가 말없이 담겨 있습니다. 그러나 아래 그림에서 보이려는 것처럼, 모든 산점도가 실제로 인과 현상을 "
+"나타내는 것은 아닙니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a "
+"temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50"
+" kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413"
+" degrees. The right plot shows the bone mineral density, in grams per square centimetre, against "
+"the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs "
+"to about 0.75 near 800 hairs, with more scatter than in the left plot."
+msgstr ""
+"나란히 놓인 두 개의 산점도. 왼쪽 그림은 화씨온도에 대한 증기압(kPa)을 나타냅니다. 약 250개의 점이 425도에서의 약 50 kPa부터 497도에서의 25 kPa까지 "
+"내려가는 좁은 띠 안에 있으며, 점 네 개는 400도와 413도 사이에서 60 kPa보다 위에 있습니다. 오른쪽 그림은 두피 제곱인치당 흰머리의 수에 대한 골밀도(제곱센티미터당"
+" 그램)를 나타냅니다. 점 50개가 흰머리 250개 근처에서의 약 1.05부터 800개 근처에서의 약 0.75까지 내려가며, 왼쪽 그림보다 더 많이 흩어져 있습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The left-hand plot shows measurements from a distillation column: the vapour pressure of the "
+"product falls as a temperature in the column rises, because of a real physical mechanism. (The "
+"data set does not state the unit of the vapour pressure; we take it to be kPa.) The right-hand "
+"plot shows (simulated) data of the number of white hairs on a person's scalp against their bone "
+"mineral density. The negative correlation is just as clear, yet neither variable causes the other:"
+" both change with a third variable that is not on the plot, the person's age. Such a hidden third "
+"variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter "
+"plot shows the association between two variables; it cannot, on its own, tell you whether that "
+"association is causal. The most reliable way to establish causality is to deliberately change one "
+"variable, in randomized order, and observe the response, which is the subject of the chapter on "
+":ref:`designed experiments <SECTION-design-analysis-experiments>`."
+msgstr ""
+"왼쪽 그림은 증류탑의 측정값을 나타냅니다. 실제의 물리적 메커니즘 때문에, 증류탑 안의 한 온도가 올라가면 제품의 증기압이 내려갑니다. (데이터 집합에는 증기압의 단위가 나와 "
+"있지 않으며, 우리는 kPa로 봅니다.) 오른쪽 그림은 사람의 두피에 있는 흰머리의 수와 골밀도에 대한 (시뮬레이션한) 데이터를 나타냅니다. 음의 상관은 똑같이 뚜렷하지만, "
+"어느 변수도 다른 변수의 원인이 아닙니다. 두 변수는 모두 그림에 없는 세 번째 변수인 나이에 따라 변합니다. 이렇게 숨어 있는 세 번째 변수를 :index:`잠복변수 "
+"<pair: lurking variable; scatter plot>`\\ (*lurking variable*)라고 합니다. 산점도는 두 변수 사이의 연관성을 보여 주지만, 그"
+" 연관성이 인과적인지는 산점도만으로 알 수 없습니다. 인과관계를 확립하는 가장 신뢰할 수 있는 방법은 무작위 순서로 한 변수를 의도적으로 바꾸면서 반응을 관찰하는 것이며, "
+"이것이 :ref:`계획된 실험 <SECTION-design-analysis-experiments>`\\ 에 대한 장의 주제입니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This source code generates similar, but not identical, figures to those shown here in the text."
+msgstr "이 소스 코드는 여기 본문에 나온 그림과 비슷하지만 똑같지는 않은 그림을 만듭니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "When you read a scatter plot, look for:"
+msgstr "산점도를 읽을 때에는 다음을 살펴보십시오."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the direction of the association: whether the points rise or fall together;"
+msgstr "연관성의 방향: 점들이 함께 올라가는지 내려가는지"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "its shape and strength: a line or a curve, and how closely the points follow it;"
+msgstr "연관성의 모양과 강도: 직선인지 곡선인지, 그리고 점들이 그것을 얼마나 가깝게 따르는지"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the spread of the points: whether it stays the same along the horizontal axis;"
+msgstr "점들의 퍼짐: 가로축을 따라 퍼짐이 일정하게 유지되는지"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "groups: clusters of points with space between them;"
+msgstr "그룹: 서로 사이에 빈 공간이 있는 점들의 군집"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "points that lie far from a group or from the trend;"
+msgstr "그룹이나 추세에서 멀리 떨어진 점"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"a third variable, when the colour or the size of a marker shows one: whether it changes along the "
+"trend or from one group to the next."
+msgstr "세 번째 변수(표식의 색이나 크기가 나타내는 경우): 추세를 따라 변하는지, 또는 그룹에 따라 변하는지"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and"
+" for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>` "
+"for a curve and for a spread that changes."
+msgstr ""
+"뒤의 장들에서는 이러한 점들을 이용합니다. :ref:`스코어 그림 <LVM_interpreting_scores>`\\ 에서는 그룹과 그룹에서 멀리 떨어진 점을 찾고, "
+":ref:`잔차 그림 <LS-investigating-an-existing-linear-model>`\\ 에서는 곡선 모양과 변하는 퍼짐을 찾습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Strive for graphical excellence by doing the following:"
+msgstr "훌륭한 그림을 만들려면 다음과 같이 하십시오."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data "
+"have, small or large, so the tick labels are what show the size of the variation (see the "
+":ref:`tips on axes and frames <visualization_axes_and_frames>`)."
+msgstr ""
+"각 축의 범위를 가능한 한 좁게 잡습니다. 범위가 좁은 축에서는 데이터의 변동이 작든 크든 그 변동이 그림을 채우므로, 변동의 크기는 눈금 레이블이 알려 줍니다(:ref:`축과"
+" 테두리에 대한 조언 <visualization_axes_and_frames>` 참조)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Avoid heavy grid lines."
+msgstr "굵은 격자선을 피합니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Use the least amount of ink."
+msgstr "잉크를 가능한 한 적게 사용합니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Do not distort the axes."
+msgstr "축을 왜곡하지 않습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that "
+"relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a "
+"sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, "
+"despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled "
+"the share was 1.7% to 9.3%."
+msgstr ""
+"다른 사람들이 2D 산점도를 이해하지 못할 것이라는 근거 없는 두려움이 있습니다. :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__\\ "
+"(*Visual Display of Quantitative Information*, p 83)에 따르면, 미국, 독일, 영국의 일간 신문을 표본으로 조사했을 때(1974년부터 "
+"1980년까지) 산점도와 같은 관계 그림은 통계 그림의 0.5% 이하였고, 다섯 신문 가운데 네 곳에는 하나도 없었습니다. 12세 어린이도 이런 형식의 그림을 이해한다는 증거가"
+" 있는데도 그렇습니다. 표본으로 조사한 일본의 세 일간 신문에서는 그 비율이 1.7%에서 9.3%였습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"You will see this in industrial settings as well. The next time you go into an industrial control "
+"room (or look carefully at some screens in online videos), try finding any scatter plots. The "
+"audience is not to blame: it is the producers of these charts who assume the audience is incapable"
+" of interpreting them."
+msgstr ""
+"산업 현장에서도 이런 모습을 볼 수 있습니다. 다음에 산업 시설의 제어실에 가게 되면(또는 온라인 동영상에서 몇몇 화면을 주의 깊게 볼 때) 산점도가 있는지 찾아보십시오. 이는"
+" 보는 사람의 탓이 아닙니다. 보는 사람이 산점도를 해석하지 못할 것이라고 가정하는 것은 그림을 만드는 사람들입니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Assume that if you can understand the plot, so will your audience, provided the plot tells them "
+"what you already know: the quantity and the unit on each axis, and what each marker stands for "
+"(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`)."
+msgstr ""
+"여러분이 그림을 이해할 수 있으면 보는 사람도 이해할 수 있다고 가정하십시오. 단, 여러분이 이미 알고 있는 것을 그림이 알려 주어야 합니다. 즉 각 축이 나타내는 양과 단위,"
+" 각 표식이 무엇을 나타내는지를 알려 주어야 합니다(:ref:`그림을 읽는 단계 <visualization_reading_a_plot>` 참조)."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Further improvements can be made to your scatter plots. For example, extend the frames only as far"
+" as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where "
+"appropriate:"
+msgstr ""
+"산점도는 더 개선할 수 있습니다. 예를 들어 테두리를 데이터가 있는 범위까지만 그리고, 적절한 경우에는 :index:`회귀선 <pair: regression line; "
+"scatter plot>`\\ 을 추가합니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The same two scatter plots, of vapour pressure against temperature and of bone mineral density "
+"against the number of white hairs, each with three additions: a straight regression line through "
+"the points, axis lines that extend only over the range of the data, and a box plot of each "
+"variable in the margin, above the plot for the horizontal variable and to the right of the plot "
+"for the vertical variable. The box plots of the left plot mark the points at the lowest "
+"temperatures and at the highest pressures as outliers."
+msgstr ""
+"온도에 대한 증기압과 흰머리의 수에 대한 골밀도를 나타낸 같은 두 산점도에 각각 세 가지를 추가한 그림: 점들을 지나는 회귀 직선, 데이터의 범위까지만 그린 축, 그리고 가로 "
+"변수는 그림 위쪽에, 세로 변수는 그림 오른쪽에 놓은 여백의 상자 그림입니다. 왼쪽 그림의 상자 그림은 온도가 가장 낮은 점들과 압력이 가장 높은 점들을 이상치로 표시합니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "You can add box plots and histograms to the side of the axes to aid interpretation:"
+msgstr "해석에 도움이 되도록 축의 옆에 상자 그림과 히스토그램을 추가할 수 있습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on"
+" axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 "
+"mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are "
+"drawn along the top and along the right side of the scatter plot."
+msgstr ""
+"위치 1의 두께에 대한 위치 2의 두께를 나타낸 산점도. 두 축은 모두 밀 단위로 1450에서 1850까지이며, 판재마다 점이 하나씩 있습니다. 점들은 두 축 모두 1680밀 "
+"근처에서 밀집한 무리를 이루며, 이 무리는 오른쪽 위로 기울어 있습니다. 산점도의 위쪽과 오른쪽에 각 변수의 히스토그램과 상자 그림이 있습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; "
+"scatter plot>`, and add a fourth variable with the use of colour. A reader judges the area of a "
+"marker :ref:`less accurately than its position <visualization_ranking_of_judgements>`, so the two "
+"axes carry the variables that are read most accurately:"
+msgstr ""
+":index:`표식의 크기 <single: marker size; scatter plot>`\\ 를 조정하여 세 번째 변수를 그림에 추가하고, 색을 사용하여 네 번째 변수를 "
+"추가합니다. 독자는 표식의 면적을 :ref:`위치보다 덜 정확하게 <visualization_ranking_of_judgements>` 판단하므로, 가장 정확하게 읽어야 하는 "
+"변수를 두 축에 놓습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its "
+"children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on"
+" logarithmic axes. The size of a circle shows the population of the country, and its colour shows "
+"the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher "
+"income have fewer children per woman and a higher life expectancy."
+msgstr ""
+"2007년에 대한 GapMinder World 그림의 화면 캡처. 각 나라는 원 하나이며, 개인당 소득(200달러에서 40000달러까지)에 대한 여성 한 명당 자녀 수(1에서 "
+"7까지)에 따라 위치가 정해집니다. 두 축은 모두 로그 척도입니다. 원의 크기는 나라의 인구를 나타내고, 색은 출생 시 기대수명을 20세에서 80세까지의 무지개색 척도로 "
+"나타냅니다. 소득이 높은 나라일수록 여성 한 명당 자녀 수가 적고 기대수명이 깁니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`_), shows data until 2007 for:"
+msgstr ""
+":index:`GapMinder <single: GapMinder>`\\ (`https://gapminder.org <https://yint.org/gapminder-"
+"example>`__)에서 가져온 이 예는 2007년까지의 다음 데이터를 보여 줍니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "income per person (*x*-axis, logarithmic);"
+msgstr "개인당 소득(*x*-축, 로그 척도)"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "against fertility, in children per woman (*y*-axis, logarithmic);"
+msgstr "이에 대한 출산율, 즉 여성 한 명당 자녀 수(*y*-축, 로그 척도)"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the size of each data point is proportional to the country's population;"
+msgstr "각 데이터 점의 크기는 나라의 인구에 비례합니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the marker colour shows life expectancy at birth (years);"
+msgstr "표식의 색은 출생 시 기대수명(년)을 나타냅니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"and the GapMinder website allows you to \"play\" the graph over time, effectively adding a fifth "
+"dimension to the 2D plot."
+msgstr "또한 GapMinder 웹사이트에서는 그림을 시간에 따라 \"재생\"할 수 있어서, 2D 그림에 사실상 다섯 번째 차원이 추가됩니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is"
+" as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how"
+" the numbers along it progress."
+msgstr ""
+"로그 축에서는 같은 거리가 같은 비율을 나타냅니다. 400달러에서 4000달러까지의 간격은 4000달러에서 40000달러까지의 간격과 길이가 같습니다. 축에서 위치를 읽기 전에"
+" 축의 숫자가 어떻게 커지는지 확인하십시오."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such "
+"as a virtual-reality display, using the third spatial dimension to show another variable from the "
+"data set."
+msgstr ""
+"따라서 2D 평면에 5개의 차원을 나타낸 것입니다. 가상현실 디스플레이와 같은 기술로 세 번째 공간 차원을 사용하여 데이터 집합의 또 다른 변수를 나타내면 6번째 차원을 추가할"
+" 수도 있습니다."
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Use the hyperlink above to see how countries move towards higher income and lower fertility over "
+"time."
+msgstr "위의 하이퍼링크를 사용하여 나라들이 시간에 따라 어떻게 더 높은 소득과 더 낮은 출산율 쪽으로 이동하는지 살펴보십시오."

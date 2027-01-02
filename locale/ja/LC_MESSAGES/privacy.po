@@ -1,0 +1,124 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: privacy.rst
+msgid "Privacy"
+msgstr "プライバシー"
+
+#: privacy.rst
+msgid ""
+"This site collects the bare minimum needed to know which sections are read and which searches are "
+"useful — no more."
+msgstr "このサイトが収集するのは、どの節が読まれ、どの検索が役に立っているかを知るために必要な、最小限のデータだけです。それ以上は収集しません。"
+
+#: privacy.rst
+msgid "What is collected"
+msgstr "収集するデータ"
+
+#: privacy.rst
+msgid ""
+"**Aggregate pageviews** via `GoatCounter <https://www.goatcounter.com>`_, loaded as a small "
+"cookieless script on every HTML page. No cookies are set, no IP address is stored, no third-party "
+"trackers are loaded, and no cross-site identifiers exist."
+msgstr ""
+"**集計したページの閲覧数**\\ 。\\ `GoatCounter <https://www.goatcounter.com>`__ を通じて収集します。これは、すべての HTML "
+"ページで読み込まれる、クッキーを使わない小さなスクリプトです。クッキーは設定されず、IP アドレスは保存されず、第三者のトラッカーは読み込まれず、サイトをまたぐ識別子もありません。"
+
+#: privacy.rst
+msgid ""
+"**In-book search queries** — what you type into the sidebar search box — are sent the same way. "
+"Queries are debounced, queries longer than 80 characters are dropped, and anything that looks like"
+" an email address is dropped client-side before sending."
+msgstr ""
+"**本の中の検索語**\\ 。サイドバーの検索ボックスに入力した内容も、同じ方法で送信されます。検索語は、入力が少しの間止まってから送信されます。80 "
+"文字を超える検索語は破棄され、メールアドレスのように見えるものは、送信前にブラウザーの側で破棄されます。"
+
+#: privacy.rst
+msgid ""
+"**Server access logs**, processed locally with `GoAccess <https://goaccess.io>`_. IPs are "
+"anonymised in the published reports, and the per-page counts are daily unique-IP totals from which"
+" the IPs are discarded after aggregation. The raw logs themselves are rotated by the webserver and"
+" retained for up to 5 years, so that the readership history survives; they are never published, "
+"and nothing derived from them identifies a reader."
+msgstr ""
+"**サーバーのアクセスログ**\\ 。\\ `GoAccess <https://goaccess.io>`__ を使って、ローカルで処理します。公開する報告では IP "
+"アドレスを匿名化しています。ページごとの数は、一日当たりの重複のない IP アドレスの総数で、集計後に IP "
+"アドレスは破棄されます。生のログそのものは、ウェブサーバーによってローテーションされ、閲覧の履歴が残るように、最長 5 "
+"年間保存されます。生のログが公開されることはなく、そこから得られる情報によって読者が特定されることもありません。"
+
+#: privacy.rst
+msgid ""
+"The resulting aggregates (top pages, the 180-day per-page sparklines you see in the sidebar, "
+"search queries, and an overview report) are **public** at `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`_, in keeping with the open spirit of this CC BY-SA 4.0 book. The "
+"same numbers are also surfaced inside the book itself on the :ref:`stats` page, and as the 180-day"
+" reader count next to the sparkline in the sidebar of every page. Every figure covers complete "
+"days only, so the most recent day shown is yesterday."
+msgstr ""
+"こうして得られた集計データ（上位のページ、サイドバーに表示されるページごとの 180 日間のスパークライン、検索語、概要の報告）は、CC BY-SA 4.0 "
+"で提供するこの本の開かれた精神に沿って、\\ `learnche.org/_stats/ <https://learnche.org/_stats/>`__ で\\ **公開**\\ "
+"しています。同じ数値は、この本の中の :ref:`stats` のページにも、また、すべてのページのサイドバーにあるスパークラインの横にも、180 "
+"日間の読者数として表示されます。どの数値も、完全な一日だけを対象としているので、表示される最も新しい日は昨日です。"
+
+#: privacy.rst
+msgid "Kept in your browser"
+msgstr "ブラウザーに保存されるもの"
+
+#: privacy.rst
+msgid ""
+"One preference is stored in your browser's ``localStorage``, under the key ``pid:code-blocks:v1``."
+" It records whether you asked for the code blocks on a page to be shown or hidden, so that the "
+"choice carries to the next page you read. The value is the single word ``expanded`` or "
+"``collapsed``, it is never sent anywhere, and clearing your browser's site data removes it. "
+"Nothing else is stored on your device: no cookies, and no other keys."
+msgstr ""
+"一つの設定が、ブラウザーの ``localStorage`` に、\\ ``pid:code-blocks:v1`` "
+"というキーで保存されます。これは、ページのコードブロックを表示するか隠すかの選択を記録するもので、次に読むページにもその選択が引き継がれます。値は ``expanded``\\ （展開）または "
+"``collapsed``\\ "
+"（折りたたみ）という一つの単語です。どこにも送信されることはなく、ブラウザーのサイトデータを消去すると削除されます。端末にはほかに何も保存されません。クッキーも、ほかのキーもありません。"
+
+#: privacy.rst
+msgid "Running the examples in your browser"
+msgstr "ブラウザーで例を実行する"
+
+#: privacy.rst
+msgid ""
+"Some pages have a **Run in browser** button under their Python examples. Nothing is loaded until "
+"you click it. The first click downloads Python and the packages the example imports, compiled for "
+"the browser by `Pyodide <https://pyodide.org>`_, from the public CDN ``cdn.jsdelivr.net``; a plot "
+"also loads Plotly from there. Your browser then asks that CDN, and ``pypi.org`` for a few "
+"packages, for those files, and ``openmv.net`` for any data set the example reads, so those "
+"services see the request as they would for any file they serve. The code runs inside your browser "
+"tab: no code, data or output is sent anywhere, and the downloaded files stay only in your "
+"browser's ordinary cache."
+msgstr ""
+"一部のページでは、Python の例の下に **ブラウザーで実行** ボタンがあります。クリックするまで、何も読み込まれません。最初のクリックで、Python "
+"と、例がインポートするパッケージが、公開 CDN の ``cdn.jsdelivr.net`` からダウンロードされます。これらは `Pyodide "
+"<https://pyodide.org>`__ によってブラウザー用にコンパイルされたものです。プロットを描く場合は、Plotly "
+"も同じ場所から読み込まれます。このとき、ブラウザーは、これらのファイルをその CDN に（いくつかのパッケージは ``pypi.org`` に）、例が読み込むデータセットを "
+"``openmv.net`` "
+"に要求します。そのため、これらのサービスには、ほかのファイルを提供するときと同じように、その要求が見えます。コードはブラウザーのタブの中で実行されます。コード、データ、出力はどこにも送信されず、ダウンロードしたファイルは、ブラウザーの通常のキャッシュにだけ残ります。"
+
+#: privacy.rst
+msgid "Opt out"
+msgstr "収集を拒否する"
+
+#: privacy.rst
+msgid ""
+"The pixel honours your browser's *Do Not Track* setting: enable DNT and no event of any kind is "
+"sent. Self-hosted copies of this book do not phone home — the script short-circuits on "
+"``localhost``, ``127.0.0.1``, and ``file://`` URLs."
+msgstr ""
+"統計用のスクリプトは、ブラウザーの *Do Not Track*\\ （追跡拒否、DNT）の設定に従います。DNT "
+"を有効にすると、どのような種類のイベントも送信されません。自分でホストしているこの本のコピーから、私たちにデータが送られることはありません。\\ ``localhost``\\ 、\\ "
+"``127.0.0.1``\\ 、\\ ``file://`` の URL では、スクリプトはすぐに終了します。"
+
+#: privacy.rst
+msgid "Questions or concerns: please open an issue at https://github.com/kgdunn/pid-book/issues."
+msgstr "質問や気になる点があれば、 https://github.com/kgdunn/pid-book/issues で issue を作成してください。"

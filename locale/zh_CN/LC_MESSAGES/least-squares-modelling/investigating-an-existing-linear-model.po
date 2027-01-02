@@ -1,0 +1,598 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Investigating an existing linear model"
+msgstr "考察已有的线性模型"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Summary so far"
+msgstr "到目前为止的小结"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We have introduced the linear model, :math:`y = \\beta_0 + \\beta_1 x + \\epsilon` and shown how "
+"to estimate the 2 model parameters, :math:`b_0 = \\hat{\\beta}_0` and :math:`b_1 = "
+"\\hat{\\beta}_1`. This can be done on any data set without any additional assumptions. But, in "
+"order to calculate confidence intervals so we can better understand our model's performance, we "
+"must make several assumptions of the data. In the next sections we will learn how to interpret "
+"various plots that indicate when these assumptions are violated."
+msgstr ""
+"我们已经介绍了线性模型 :math:`y = \\beta_0 + \\beta_1 x + \\epsilon`\\ ，并说明了如何估计 2 个模型参数 :math:`b_0 = "
+"\\hat{\\beta}_0` 和 :math:`b_1 = \\hat{\\beta}_1`\\ "
+"。对任何数据集都可以这样做，不需要任何额外的假设。但是，为了计算置信区间，从而更好地了解模型的表现，就必须对数据作几个假设。在接下来的几节中，我们将学习如何解读各种图，这些图可以显示这些假设在什么时候不成立。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Along the way, while investigating these assumptions, we will introduce some new topics:"
+msgstr "在考察这些假设的过程中，我们将介绍一些新的主题："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Transformations of the raw data to better meet our assumptions"
+msgstr "对原始数据进行变换，使其更好地满足假设"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Leverage, outliers, influence and discrepancy of the observations"
+msgstr "观测的杠杆值、异常值、影响和离差（\\ *discrepancy*\\ ）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Inclusion of additional terms in the linear model (multiple linear regression, MLR)"
+msgstr "在线性模型中加入更多的项（多元线性回归，MLR）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The use of training and testing data"
+msgstr "训练数据和测试数据的使用"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is a common theme in any modelling work that the most informative plots are those of the "
+"residuals - the unmodelled component of our data.  We expect to see no structure in the residuals,"
+" and since the human eye is excellent at spotting patterns in plots, it is no surprise that "
+"various types of :index:`residual plots` are used to diagnose problems with our model."
+msgstr ""
+"在任何建模工作中，有一点是共同的：信息量最大的图是残差图，残差就是数据中模型没有描述的部分。我们预期在残差中看不到任何结构；由于人眼非常善于发现图中的规律，用各种\\ :index:`残差图 "
+"<residual plots>`\\ 来诊断模型的问题也就不足为奇。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Testing the model on unseen data"
+msgstr "用没有见过的数据测试模型"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The residual statistics on the building data give one view of the model. A more demanding "
+"assessment is the residuals on data that the model has **never seen**. Continuing the "
+":ref:`distillation example <LS_single_x_sklearn_distillation>`, where we held out the rows from "
+"index 150 onward as the testing partition, we can call ``.predict(...)`` again, but on the test "
+"set:"
+msgstr ""
+"建模数据上的残差统计量给出了对模型的一种看法。更严格的评估是看模型\\ **从未见过**\\ 的数据上的残差。继续使用\\ :ref:`精馏的例子 "
+"<LS_single_x_sklearn_distillation>`\\ ，其中我们把索引从 150 开始的各行留出作为测试部分；现在可以再次调用 ``.predict(...)``\\ "
+"，但这次用于测试数据集："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If the testing-data error is much larger than the building-data error, or if the residual time "
+"series shows an obvious drift, then the model has not generalized: there is structure in the data "
+"that is not captured by ``InvTemp3`` alone. The remedy is to add more explanatory variables, which"
+" is the topic of the :ref:`section on multiple linear regression <LS_multiple_X_MLR>`."
+msgstr ""
+"如果测试数据的误差远大于建模数据的误差，或者残差的时间序列显示出明显的漂移，那么模型就不能推广到新数据：数据中存在仅靠 ``InvTemp3`` "
+"无法描述的结构。补救的办法是加入更多的解释变量，这是\\ :ref:`多元线性回归一节 <LS_multiple_X_MLR>`\\ 的主题。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here the testing-data error is no larger than the building-data error: the root mean square error "
+"of the testing residuals is 2.01 kPa, against a standard deviation of 2.92 kPa for the building "
+"residuals. The testing residuals are offset, though: their average is :math:`-0.78` kPa, so the "
+"model over-predicts on the later rows."
+msgstr ""
+"在这里，测试数据的误差并不比建模数据的误差大：测试残差的均方根误差为 2.01 kPa，而建模残差的标准差为 2.92 kPa。不过，测试残差存在偏移：它们的平均值为 :math:`-0.78` "
+"kPa，因此模型对后面各行的预测偏高。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "The assumption of normally distributed errors"
+msgstr "误差服从正态分布的假设"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We look for normally distributed errors because the confidence intervals derived earlier rely on "
+"the :math:`t`-distribution, which assumes the errors are normal. Non-normal errors, most often a "
+"few large residuals in the tails, inflate the standard error :math:`S_E` and the other variances "
+"that depend on :math:`S_E`, such as :math:`\\mathcal{V}(b_1)`, and put their interpretation in "
+"doubt. This might, for example, lead us to infer that a slope coefficient is not important when it"
+" actually is."
+msgstr ""
+"我们希望误差服从正态分布，因为前面推导的置信区间依赖于 :math:`t` 分布，而这一分布假设误差是正态的。非正态的误差，最常见的是尾部有少数几个很大的残差，会使标准误 :math:`S_E` "
+"以及依赖于 :math:`S_E` 的其他方差（例如 :math:`\\mathcal{V}(b_1)`\\ "
+"）变大，并使它们的解释变得可疑。例如，这可能会使我们推断某个斜率系数不重要，而实际上它是重要的。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This is one of the easiest assumptions to verify: use a :index:`q-q plot <pair: q-q plot; "
+"residuals>` (see the :ref:`univariate review <univariate_check_for_normality_qqplot>`) to assess "
+"the distribution of the residuals. Do *not* plot the residuals in sequence or some other order to "
+"verify normality - it is extremely difficult to see that. A q-q plot highlights very clearly when "
+"tails from the residuals are too heavy. A histogram may also be used, but for real data sets, the "
+"choice of bin width can dramatically distort the interpretation - rather use a q-q plot. The code "
+"below draws one for the residuals of the distillation model; the :ref:`studentized residuals <LS-"
+"studentized-residuals>` can be used in place of the raw residuals."
+msgstr ""
+"这是最容易检验的假设之一：使用 :index:`q-q 图 <pair: q-q plot; residuals>`\\ （见\\ :ref:`单变量回顾 "
+"<univariate_check_for_normality_qqplot>`\\ ）来评估残差的分布。\\ **不要**\\ "
+"为了检验正态性而按先后顺序或其他顺序绘制残差，那样极难看出是否服从正态分布。当残差的尾部过重时，q-q "
+"图能非常清楚地显示出来。也可以使用直方图，但对于真实的数据集，组宽的选择可能使解读严重失真，因此最好使用 q-q 图。下面的代码为精馏模型的残差绘制一幅 q-q 图；也可以用\\ "
+":ref:`学生化残差 <LS-studentized-residuals>`\\ 代替原始残差。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "If the residuals appear non-normal, then attempt the following:"
+msgstr "如果残差看起来不服从正态分布，可尝试以下做法："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Remove the outlying observation(s) in the tails, but only after careful investigation whether that"
+" :index:`outlier` really was unusual"
+msgstr "去除尾部的异常观测，但必须先仔细调查该\\ :index:`异常值 <outlier>`\\ 是否确实不寻常"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Use a suitable transformation of the y-variable"
+msgstr "对 y 变量进行适当的变换"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Add :ref:`additional terms to the least squares model <LS_multiple_X_MLR>`"
+msgstr ":ref:`在最小二乘模型中加入更多的项 <LS_multiple_X_MLR>`"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The simple example shown here builds a model that predicts the price of a used vehicle using only "
+"the mileage as an explanatory variable. The data are from Shonda Kuiper, \"`Introduction to "
+"Multiple Regression: How Much Is Your Car Worth? "
+"<https://doi.org/10.1080/10691898.2008.11889579>`_\", *Journal of Statistics Education*, **16** "
+"(3), 2008."
+msgstr ""
+"这里给出的简单例子建立了一个模型，只用行驶里程作为解释变量来预测二手车的价格。数据来自 Shonda Kuiper, \"`Introduction to Multiple Regression:"
+" How Much Is Your Car Worth? <https://doi.org/10.1080/10691898.2008.11889579>`__\", *Journal of "
+"Statistics Education*, **16** (3), 2008。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots for the used vehicle model, before and after removing the outlying cars"
+msgstr "二手车模型的残差 q-q 图，去除异常的汽车之前和之后"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The group of outliers were due to 10 observations of a certain class of vehicle (Cadillac "
+"convertibles) that distorted the model. We removed these observations, which now limits our model "
+"to be useful only for other vehicle types, but we gain a smaller standard error and a tighter "
+"confidence interval. These residuals are still very non-normal though."
+msgstr ""
+"这组异常值来自某一类汽车（Cadillac 敞篷车）的 10 "
+"个观测，它们使模型失真。我们去除了这些观测，因此模型现在只能用于其他车型，但标准误更小，置信区间也更窄。不过，这些残差仍然明显偏离正态分布。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The slope coefficient (*interpretation*: each extra mile on the odometer reduces the sale price on"
+" average by 15 to 17 cents) has a tighter confidence interval after removing those unusual "
+"observations."
+msgstr "去除这些不寻常的观测之后，斜率系数的置信区间变窄了（\\ **解释**\\ ：里程表上每增加一英里，售价平均降低 15 到 17 美分）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Removing the Cadillac cars from our model indicates that there is more than just mileage that "
+"affect their resale value. In fact, the lack of normality, and structure in the residuals leads us"
+" to ask which other explanatory variables can be included in the model."
+msgstr "从模型中去除 Cadillac 汽车这件事表明，影响转售价格的不只是行驶里程。事实上，残差缺乏正态性并且存在结构，这促使我们思考：模型中还可以加入哪些其他解释变量？"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In the next fictitious example the |y|-variable is non-linearly related to the |x|-variable. This "
+"non-linearity in the |y| shows up as non-normality in the residuals if only a linear model is "
+"used. The residuals become more normally distributed when using a square root transformation of "
+"the |y| before building the linear model."
+msgstr ""
+"在下一个虚构的例子中，\\ |y| 变量与 |x| 变量之间是非线性关系。如果只使用线性模型，\\ |y| 的这种非线性就会表现为残差的非正态性。如果在建立线性模型之前对 |y| "
+"作平方根变换，残差就更接近正态分布。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual q-q plots before and after a square root transformation of y"
+msgstr "对 y 作平方根变换之前和之后的残差 q-q 图"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"More discussion about transformations of the data is given in the section on :ref:`model linearity"
+" <LS-model-linearity>`."
+msgstr "关于数据变换的更多讨论，见\\ :ref:`模型的线性 <LS-model-linearity>`\\ 一节。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Non-constant error variance"
+msgstr "误差方差不恒定"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"It is common in many situations that the variability in |y| increases or decreases as |y| is "
+"increased (e.g. certain properties are more consistently measured at low levels than at high "
+"levels). Similarly, variability in |y| increases or decreases as |x| is increased (e.g. as "
+"temperature, |x|, increases the variability of a particular |y| increases)."
+msgstr ""
+"在许多情况下，\\ |y| 的变异会随着 |y| 的增大而增大或减小，这很常见（例如，某些性质在低水平上的测量比在高水平上更一致）。类似地，\\ |y| 的变异也会随着 |x| "
+"的增大而增大或减小（例如，当温度 |x| 升高时，某个 |y| 的变异增大）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When the assumption of constant error variance is violated (i.e. having :index:`non-constant error"
+" variance`), the :index:`standard error`, :math:`S_E`, is only an average of the differing "
+"variances. The formulas for the confidence intervals of the coefficients and for the prediction "
+"interval, which depend on the standard error, then no longer hold: the intervals can be too narrow"
+" or too wide. The coefficient estimates themselves remain unbiased. Fortunately, it is only "
+"problematic if the non-constant variance is extreme, so we can tolerate minor violations of this "
+"assumption."
+msgstr ""
+"当误差方差恒定的假设不成立时（即\\ :index:`误差方差不恒定 <non-constant error variance>`\\ ），\\ :index:`标准误 <standard "
+"error>` :math:`S_E` "
+"只是各个不同方差的一种平均。这时，依赖于标准误的系数置信区间公式和预测区间公式就不再成立：区间可能过窄，也可能过宽。系数的估计值本身仍然是无偏的。幸运的是，只有当方差的不恒定非常严重时才会造成问题，因此我们可以容忍对这一假设的轻微违反。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "To detect this problem you should plot:"
+msgstr "要检测这个问题，应当绘制："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the predicted values of |y| (on the x-axis) against the residuals (y-axis)"
+msgstr "残差（y 轴）对 |y| 的预测值（x 轴）的图"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "the |x| values against the residuals (y-axis)"
+msgstr "残差（y 轴）对 |x| 值的图"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"This problem reveals itself by showing a fan shape across the plot; an example is shown in the "
+"figure."
+msgstr "如果图中呈现扇形，就说明存在这个问题；图中给出了一个例子。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Fan-shaped residuals indicating non-constant error variance"
+msgstr "呈扇形的残差，表明误差方差不恒定"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"To counteract this problem one can use :index:`weighted least squares <pair: weighted least "
+"squares; WLS>`, with smaller weights on the high-variance observations. Weighted least squares "
+"minimizes :math:`f(\\mathrm{b}) = \\sum_i^n{w_ie_i^2}`, with a different weight :math:`w_i` for "
+"each error term; choosing each weight inversely proportional to the error variance of that "
+"observation, :math:`w_i \\propto 1/\\sigma_i^2`, gives every weighted error term the same "
+"variance, so the constant-variance assumption holds for the weighted problem, and the noisier "
+"observations count for less. More on this topic can be found in the book by Draper and Smith (p "
+"224 to 229, 3rd edition)."
+msgstr ""
+"要消除这个问题的影响，可以使用\\ :index:`加权最小二乘 <pair: weighted least squares; WLS>`\\ ，对方差大的观测赋予较小的权重。加权最小二乘使 "
+":math:`f(\\mathrm{b}) = \\sum_i^n{w_ie_i^2}` 最小，其中每个误差项有不同的权重 :math:`w_i`\\ ；如果使每个权重与该观测的误差方差成反比，即"
+" :math:`w_i \\propto 1/\\sigma_i^2`\\ "
+"，那么所有加权后的误差项就具有相同的方差，因此对于加权后的问题，方差恒定的假设成立，而噪声较大的观测所占的分量较小。关于这一主题的更多内容，见 Draper 和 Smith 的书（第 3 版，第 "
+"224 至 229 页）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Lack of independence in the data"
+msgstr "数据缺乏独立性"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The assumption of :index:`independence <single: independence in least squares>` in the data "
+"requires that values in the |y| variable are independent. Given that we have assumed the |x| "
+"variable to be fixed, this implies that the errors, :math:`\\epsilon_i`, are independent of each "
+"other; we check this on the residuals, :math:`e_i`. Independence was required in the derivation of"
+" the standard errors: it is what allowed the variance of a sum to be written as the sum of the "
+"variances, with no covariance terms."
+msgstr ""
+"数据的\\ :index:`独立性 <single: independence in least squares>`\\ 假设要求 |y| 变量的各个值相互独立。由于我们已经假设 |x| "
+"变量是固定的，这意味着误差 :math:`\\epsilon_i` 相互独立；我们用残差 :math:`e_i` "
+"来检查这一点。在推导标准误时需要独立性：正是它使和的方差可以写成各方差之和，而没有协方差项。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Data are not independent when they are correlated with each other. This is common on slow moving "
+"processes: for example, measurements taken from a large reactor are unlikely to change much from "
+"one minute to the next."
+msgstr "当数据彼此相关时，它们就不是独立的。这在变化缓慢的过程中很常见：例如，从大型反应器中取得的测量值，从一分钟到下一分钟不太可能有很大变化。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Treating this problem properly comes under the topic of time-series analysis, for which a number "
+"of excellent textbooks exist, in particular the one by Box and Jenkins. But we will show how to "
+"detect autocorrelation, and provide a make-shift solution to avoid it."
+msgstr "要恰当地处理这个问题，需要用到时间序列分析，这方面有许多优秀的教材，特别是 Box 和 Jenkins 的那一本。不过，我们将说明如何检测自相关，并给出一种避免自相关的权宜办法。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If you suspect that there may be lack of independence, use plots of the residuals in time order. "
+"Look for patterns such as slow drifts, or rapid criss-crossing of the zero axis."
+msgstr "如果您怀疑数据可能缺乏独立性，可以按时间顺序绘制残差。寻找其中的规律，例如缓慢的漂移，或者在零轴上下快速地来回穿越。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residuals plotted in time order showing unmodelled dynamics"
+msgstr "按时间顺序绘制的残差，显示出模型没有描述的动态特性"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"One way around the autocorrelation is to subsample - keep one sample and skip the next :math:`k`, "
+"where :math:`k` is the gap between the points that are kept. How do we know how large a gap to "
+"leave?  Use the `autocorrelation function <https://en.wikipedia.org/wiki/Autocorrelation>`_ of the"
+" residuals to determine how many samples. You can use the ``autocorrelation(...)`` function in "
+"``process_improve.univariate``, which returns the autocorrelation at each lag you ask for, with "
+"its approximate standard error: a lag is significant when its autocorrelation is more than about "
+"two standard errors from zero. Calculating the autocorrelation accurately requires a large data "
+"set, which is a requirement anyway if you need to subsample your data to obtain independence."
+msgstr ""
+"避开自相关的一种方法是二次抽样：保留一个样本，并跳过接下来的 :math:`k` 个，其中 :math:`k` 是所保留的各点之间的间隔。怎样知道应当留多大的间隔？用残差的\\ `自相关函数 "
+"<https://en.wikipedia.org/wiki/Autocorrelation>`__\\ 来确定样本的个数。您可以使用 ``process_improve.univariate``"
+" 中的 ``autocorrelation(...)`` "
+"函数，它返回所要求的每个滞后处的自相关及其近似标准误：如果某个滞后处的自相关离零超过约两个标准误，这个滞后就是显著的。要准确地计算自相关，需要很大的数据集；不过，如果需要通过二次抽样来获得独立性，本来也就需要很大的数据集。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here are some examples of the autocorrelation plot, each calculated from 100 observations: in the "
+"first case you would have to leave at least 16 samples between each sub-sample, while the second "
+"and third cases require a gap of 1 sample, i.e. use only every second data point. The number of "
+"significant lags is a lower bound on the gap. The significance band narrows as more observations "
+"are used, so a longer series from the same process shows more significant lags; the aim is a gap "
+"at which the autocorrelation is close to zero."
+msgstr ""
+"下面是自相关图的几个例子，每个都由 100 个观测计算得到：在第一种情况下，二次抽样的各个样本之间至少要间隔 16 个样本；第二种和第三种情况则需要间隔 1 "
+"个样本，即每两个数据点只用一个。显著滞后的个数是间隔的下界。所用的观测越多，显著性界限带就越窄，因此同一过程的更长序列会显示出更多的显著滞后；目标是找到使自相关接近零的间隔。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Three examples of autocorrelation function plots with different lag structures"
+msgstr "具有不同滞后结构的自相关函数图的三个例子"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another test for autocorrelation is the :index:`Durbin-Watson test <pair: Durbin-Watson test; "
+"autocorrelation>`. For more on this test see the book by Draper and Smith (Chapter 7, 3rd "
+"edition). Its statistic is :math:`d = \\dfrac{\\sum_t{(e_t - e_{t-1})^2}}{\\sum_t{e_t^2}}`, which "
+"is approximately :math:`2(1 - r_1)`, where :math:`r_1` is the correlation between each residual "
+"and the one before it: near 2 for independent residuals, towards 0 for positive autocorrelation "
+"and towards 4 for negative autocorrelation. The ``statsmodels`` library calculates it with "
+"``sm.stats.durbin_watson(residuals)``. Try generating autocorrelation of varying strength "
+"(positive, e.g. ``phi_long = 0.80`` and negative, e.g. ``phi_long = -0.75``) in the code below. "
+"Inspect the plots which are generated as a result, especially the time order plot: get a feeling "
+"for what a strong and weak positive/negative correlation looks like in the time order."
+msgstr ""
+"另一种检验自相关的方法是 :index:`Durbin-Watson 检验 <pair: Durbin-Watson test; autocorrelation>`\\ "
+"。关于这种检验的更多内容，见 Draper 和 Smith 的书（第 3 版，第 7 章）。它的统计量为 :math:`d = \\dfrac{\\sum_t{(e_t - "
+"e_{t-1})^2}}{\\sum_t{e_t^2}}`\\ ，近似等于 :math:`2(1 - r_1)`\\ ，其中 :math:`r_1` "
+"是每个残差与它前一个残差之间的相关系数：残差独立时，该统计量接近 2；正自相关时趋向 0；负自相关时趋向 4。\\ ``statsmodels`` 库用 "
+"``sm.stats.durbin_watson(residuals)`` 计算它。请尝试用下面的代码生成不同强度的自相关（正自相关，例如 ``phi_long = 0.80``\\ "
+"；负自相关，例如 ``phi_long = -0.75``\\ ）。查看所生成的图，特别是按时间顺序绘制的图，体会强和弱的正/负相关按时间顺序看起来是什么样子。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Two autocorrelated series can appear strongly related"
+msgstr "两个自相关的序列可能看起来密切相关"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The consequences of ignoring the independence assumption can be severe. A well-known case is the "
+"paper by Coen, Gomme and Kendall (*Lagged relationships in economic forecasting*, Journal of the "
+"Royal Statistical Society A, **132**, 133-163, 1969), which reported least squares models that "
+"appeared to forecast the Financial Times share index from lagged economic series such as car "
+"production. Box and Newbold (*Some comments on a paper of Coen, Gomme and Kendall*, same journal, "
+"**134**, 229-240, 1971) showed that the apparently significant relationships were an artifact of "
+"the assumed error structure: each series was strongly autocorrelated, and once that "
+"autocorrelation was modelled, the evidence for a relationship disappeared."
+msgstr ""
+"忽视独立性假设的后果可能很严重。一个著名的例子是 Coen、Gomme 和 Kendall 的论文（\\ *Lagged relationships in economic "
+"forecasting*, Journal of the Royal Statistical Society A, **132**, 133-163, "
+"1969），其中报告的最小二乘模型似乎可以用滞后的经济序列（例如汽车产量）来预测 Financial Times 股票指数。Box 和 Newbold（\\ *Some comments on a"
+" paper of Coen, Gomme and Kendall*\\ ，同一期刊，\\ **134**, 229-240, "
+"1971）指出，这些看似显著的关系是由所假设的误差结构造成的假象：每个序列都有很强的自相关，一旦为这种自相关建立了模型，支持这种关系的证据就消失了。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The effect is straightforward to reproduce. Consider two *independent* random walks: each value is"
+" the previous value plus fresh random noise, so each series is strongly autocorrelated, like many "
+"slow-moving process measurements. Regressing one on the other produces what looks like a strong "
+"model:"
+msgstr ""
+"这种现象很容易重现。考虑两个\\ **相互独立的**\\ "
+"随机游走：每个值都等于前一个值加上新的随机噪声，因此每个序列都有很强的自相关，就像许多变化缓慢的过程测量值一样。用其中一个对另一个进行回归，会得到一个看起来很强的模型："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The p-value from the first regression is not interpretable: its derivation assumed independent "
+"errors, and the Durbin-Watson statistic shows that assumption fails here. Differencing the series "
+"is the way to restore independence for a random-walk-like signal. The subsampling approach "
+":ref:`described in this section <LS-autocorrelation-test>` helps only when the autocorrelation "
+"dies out after a number of lags. For a random walk it does not: every :math:`k^\\text{th}` value "
+"of a random walk is again a random walk, so the subsampled series are as strongly autocorrelated "
+"as the original ones."
+msgstr ""
+"第一个回归的 p 值是无法解释的：它的推导假设误差相互独立，而 Durbin-Watson 统计量表明这一假设在这里不成立。对于类似随机游走的信号，恢复独立性的方法是对序列作差分。\\ "
+":ref:`本节所述的 <LS-autocorrelation-test>`\\ 二次抽样方法，只有当自相关在若干个滞后之后逐渐消失时才有帮助。对于随机游走则没有帮助：取随机游走中每第 "
+":math:`k^\\text{th}` 个值，得到的仍然是随机游走，因此二次抽样后的序列与原来的序列具有同样强的自相关。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Linearity of the model (incorrect model specification)"
+msgstr "模型的线性（模型设定不正确）"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Recall that the linear model is just a tool to either learn more about our data, or to make "
+"predictions. Many cases of practical interest are from systems where the general theory is either "
+"unknown, or too complex, or known to be non-linear."
+msgstr "请回想一下，线性模型只是一种工具，用来更多地了解数据，或者进行预测。许多具有实际意义的情形所涉及的系统，其一般理论或者未知，或者过于复杂，或者已知是非线性的。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Certain cases of non-linearity can be dealt with by simple transformations of the raw data: use a "
+"**non-linear transformation** of the raw data and then build a *linear model* as usual. An "
+"alternative method which fits the non-linear function, using concepts of optimization, by "
+"minimizing the sum of squares is called non-linear regression, and is not covered in this book. "
+"Again the book by Draper and Smith (Chapter 24, 3rd edition), may be consulted if this topic is of"
+" further interest to you. Let's take a look at a few examples."
+msgstr ""
+"某些非线性的情形可以通过对原始数据作简单的变换来处理：对原始数据进行\\ **非线性变换**\\ ，然后像往常一样建立\\ **线性模型**\\ "
+"。另一种方法是利用优化的概念，通过使平方和最小来拟合非线性函数，这称为非线性回归，本书不作讨论。如果您对这一主题感兴趣，同样可以查阅 Draper 和 Smith 的书（第 3 版，第 24 "
+"章）。下面来看几个例子。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"We saw earlier a case where a square-root transformation of the |y| variable made the residuals "
+"more normally distributed. There is in fact a sequence of transformations that can be tried to "
+"modify the distribution of a single variable: :math:`x_\\text{transformed} \\leftarrow "
+"x^p_\\text{original}`."
+msgstr ""
+"前面我们见过一种情形，即对 |y| 变量作平方根变换后，残差更接近正态分布。事实上，可以尝试用一系列变换来改变单个变量的分布：\\ :math:`x_\\text{transformed} "
+"\\leftarrow x^p_\\text{original}`\\ 。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes from 1 and higher, say 1.5, 1.75, 2.0, *etc*, it compresses small values of "
+":math:`x` and inflates larger values."
+msgstr "当 :math:`p` 从 1 开始增大时，例如 1.5、1.75、2.0 等，它会压缩较小的 :math:`x` 值，并放大较大的值。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"When :math:`p` goes down from 1, 0.5 (:math:`\\sqrt{x}`), 0.25, -0.5, -1.0 (:math:`1/x`), -1.5, "
+"-2.0, *etc*, it compresses large values of :math:`x` and inflates smaller values. These powers "
+"need positive values of :math:`x`. A negative :math:`p` also reverses the order of the values, so "
+"the largest :math:`x` becomes the smallest; using :math:`-x^p` keeps the order."
+msgstr ""
+"当 :math:`p` 从 1 开始减小时，例如 0.5（\\ :math:`\\sqrt{x}`\\ ）、0.25、-0.5、-1.0（\\ :math:`1/x`\\ ）、-1.5、-2.0 "
+"等，它会压缩较大的 :math:`x` 值，并放大较小的值。这些幂次要求 :math:`x` 为正值。负的 :math:`p` 还会颠倒各值的顺序，使最大的 :math:`x` 变成最小的；使用 "
+":math:`-x^p` 可以保持原来的顺序。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The case of :math:`\\log(x)` approximates :math:`p=0` in terms of the severity of the "
+"transformation."
+msgstr "就变换的强烈程度而言，\\ :math:`\\log(x)` 的情形近似于 :math:`p=0`\\ 。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"In other instances we may know from first-principles theory, or some other means, what the "
+"expected non-linear relationship is between an |x| and |y| variable."
+msgstr "在其他情况下，我们可能从第一性原理的理论，或者通过其他途径，知道 |x| 变量与 |y| 变量之间预期的非线性关系是什么。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"The logarithm of the vapour pressure of a liquid, :math:`P`, is linearly related to the reciprocal"
+" of the absolute temperature, :math:`1/T` with :math:`T` in kelvin (the Clausius-Clapeyron "
+"relationship). So fit a linear model, :math:`y = b_0 + b_1x` where :math:`x \\leftarrow 1/T` and "
+"where :math:`y \\leftarrow \\log(P)`. The slope coefficient will have a different interpretation "
+"and a different set of units as compared to the case when predicting vapour pressure directly from"
+" temperature."
+msgstr ""
+"液体蒸气压 :math:`P` 的对数与绝对温度的倒数 :math:`1/T`\\ （其中 :math:`T` 以开尔文为单位）呈线性关系（Clausius-Clapeyron "
+"关系）。因此，可以拟合线性模型 :math:`y = b_0 + b_1x`\\ ，其中 :math:`x \\leftarrow 1/T`\\ ，\\ :math:`y \\leftarrow "
+"\\log(P)`\\ 。与直接由温度预测蒸气压的情形相比，斜率系数的解释和单位都不同。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = p \\times q^x`, then we can take logs and estimate this linear model: "
+":math:`\\log(y) = \\log(p) + x \\log(q)`, which is of the form :math:`y = b_0 + b_1 x`. So the "
+"slope coefficient will be an estimate of :math:`\\log(q)`."
+msgstr ""
+"如果 :math:`y = p \\times q^x`\\ ，可以取对数，并估计线性模型 :math:`\\log(y) = \\log(p) + x \\log(q)`\\ ，其形式为 "
+":math:`y = b_0 + b_1 x`\\ 。因此，斜率系数就是 :math:`\\log(q)` 的估计值。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"If :math:`y = \\dfrac{1}{p+qx}`, then invert both sides and estimate the model :math:`y = b_0 + "
+"b_1 x` where :math:`b_0 \\leftarrow p`, :math:`b_1 \\leftarrow q` and :math:`y\\leftarrow 1/y`."
+msgstr ""
+"如果 :math:`y = \\dfrac{1}{p+qx}`\\ ，就把等式两边取倒数，并估计模型 :math:`y = b_0 + b_1 x`\\ ，其中 :math:`b_0 "
+"\\leftarrow p`\\ ，\\ :math:`b_1 \\leftarrow q`\\ ，\\ :math:`y\\leftarrow 1/y`\\ 。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"There are plenty of other examples, some classic cases being the non-linear models that arise "
+"during reactor design and biological growth rate models. With some ingenuity (taking logs, "
+"inverting the equation), these can often be simplified into linear models."
+msgstr "还有许多其他例子，一些经典的情形是反应器设计中出现的非线性模型，以及生物生长速率模型。只要动些脑筋（取对数、把方程取倒数），往往可以把它们简化为线性模型。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"These transformations also change the error term: the fit minimizes the squared error in "
+":math:`\\log(y)` or :math:`1/y`, not in :math:`y`. Check the residuals on the transformed scale "
+"for constant variance; if the error has constant variance on the original scale, the non-linear "
+"equation is fitted directly, as in the next point."
+msgstr ""
+"这些变换也会改变误差项：拟合所最小化的是 :math:`\\log(y)` 或 :math:`1/y` 的平方误差，而不是 :math:`y` "
+"的平方误差。请在变换后的尺度上检查残差的方差是否恒定；如果误差在原始尺度上具有恒定的方差，就直接拟合非线性方程，如下一点所述。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Some cases cannot be linearized and are best estimated by non-linear least squares methods. "
+"However, a make-shift approach which works quite well for simple cases is to perform a grid "
+"search. For example imagine the equation to fit is :math:`y = \\beta_1\\left(1-e^{-\\beta_2 x} "
+"\\right)`, and you are given some data pairs :math:`(x_i, y_i)`. Then for example, create a set of"
+" trial values :math:`\\beta_1 = [10, 20, 30, 40, 50]` and :math:`\\beta_2 = [0.0, 0.2, 0.4, 0.8]`."
+" Build up a grid for each combination of :math:`\\beta_1` and :math:`\\beta_2` and calculate the "
+"sum of squares objective function for each point in the grid. By trial-and-error you can converge "
+"to an approximate value of :math:`\\beta_1` and :math:`\\beta_2` that best fit the data. You can "
+"then calculate :math:`S_E`. The confidence interval formulas for a linear model do not apply to "
+":math:`\\beta_1` and :math:`\\beta_2`, but the grid points whose sum of squares is close to the "
+"minimum show roughly how well each parameter is determined."
+msgstr ""
+"有些情形无法线性化，最好用非线性最小二乘方法来估计。不过，有一种权宜的做法对简单的情形相当有效，即进行网格搜索。例如，假设要拟合的方程是 :math:`y = "
+"\\beta_1\\left(1-e^{-\\beta_2 x} \\right)`\\ ，并且给定了一些数据对 :math:`(x_i, y_i)`\\ 。这时，可以设定一组试验值，例如 "
+":math:`\\beta_1 = [10, 20, 30, 40, 50]` 和 :math:`\\beta_2 = [0.0, 0.2, 0.4, 0.8]`\\ 。由 "
+":math:`\\beta_1` 和 :math:`\\beta_2` 的每种组合构成一个网格，并计算网格中每个点的平方和目标函数。通过反复试验，可以收敛到对数据拟合最好的 "
+":math:`\\beta_1` 和 :math:`\\beta_2` 的近似值。然后可以计算 :math:`S_E`\\ 。线性模型的置信区间公式不适用于 :math:`\\beta_1` 和 "
+":math:`\\beta_2`\\ ，但平方和接近最小值的那些网格点，大致显示了每个参数确定得有多好。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Before launching into various :index:`transformations` or non-linear least squares models, bear in"
+" mind that the linear model may be useful over the region of interest. In the figure we might only"
+" be concerned with using the model over the region shown, even though the system under observation"
+" is known to behave non-linearly over a wider region of operation."
+msgstr ""
+"在着手进行各种\\ :index:`变换 <transformations>`\\ "
+"或使用非线性最小二乘模型之前，请记住，线性模型在所关注的区域内可能是有用的。在图中，我们可能只关心在所示区域内使用模型，尽管已知所观测的系统在更宽的操作区域内表现为非线性。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "A nonlinear system with an approximately linear subregion highlighted"
+msgstr "一个非线性系统，其中突出显示了一个近似线性的子区域"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"How can we detect when the linear model is not sufficient anymore?  While a q-q plot might hint at"
+" problems, better plots are the same two plots for detecting :ref:`non-constant error variance "
+"<LS-non-constant-error-variance>`:"
+msgstr ""
+"怎样才能检测出线性模型已经不够用了？虽然 q-q 图可能会提示存在问题，但更好的图是与检测\\ :ref:`误差方差不恒定 <LS-non-constant-error-variance>`\\ "
+"相同的那两种图："
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Here we show both plots for the example just prior (where we used a linear model for a smaller "
+"sub-region). The last two plots look the same, because the predicted :math:`\\hat{\\mathrm{y}}` "
+"values, :math:`\\hat{\\mathrm{y}} = b_0 + b_1 x`, are just a linear transformation of the |x| "
+"values."
+msgstr ""
+"这里给出前面那个例子（在较小的子区域内使用线性模型）的两幅图。最后两幅图看起来一样，因为预测值 :math:`\\hat{\\mathrm{y}}`\\ ，即 "
+":math:`\\hat{\\mathrm{y}} = b_0 + b_1 x`\\ ，只是 |x| 值的线性变换。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid "Residual plots that reveal nonlinearity remaining in the linear model"
+msgstr "残差图，显示线性模型中仍然存在非线性"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Transformations are considered successful once the residuals appear to have no more structure in "
+"them. Also bear in mind that structure in the residuals might indicate the model is missing an "
+"additional explanatory variable (see the section on :ref:`multiple linear regression "
+"<LS_multiple_X_MLR>`)."
+msgstr ""
+"当残差中似乎不再有任何结构时，就认为变换是成功的。还要记住，残差中的结构也可能表明模型缺少某个解释变量（见\\ :ref:`多元线性回归 <LS_multiple_X_MLR>`\\ 一节）。"
+
+#: least-squares-modelling/investigating-an-existing-linear-model.rst
+msgid ""
+"Another type of plot to diagnose non-linearity present in the linear model is called a *component-"
+"plus-residual plot* or a *partial-residual plot*. This is an advanced topic not covered here, but "
+"well covered in the :ref:`Fox reference <LS_references>`."
+msgstr ""
+"还有一种用来诊断线性模型中非线性的图，称为\\ **分量加残差图**\\ （\\ *component-plus-residual plot*\\ ）或\\ **偏残差图**\\ （\\ "
+"*partial-residual plot*\\ ）。这是较高级的主题，本书不作讨论，但 :ref:`Fox 的参考书 <LS_references>`\\ 对此有很好的介绍。"

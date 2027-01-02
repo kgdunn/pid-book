@@ -1,0 +1,289 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Outliers: discrepancy, leverage, and influence of the observations"
+msgstr "异常值：观测的离差、杠杆值和影响"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Unusual observations will influence the model parameters and also influence the analysis from the "
+"model (standard errors and confidence intervals). In this section we will examine how these "
+"outliers influence the model."
+msgstr "不寻常的观测会影响模型参数，也会影响由模型得出的分析结果（标准误和置信区间）。本节考察这些异常值如何影响模型。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Outliers are in many cases the most interesting data in a data table. They indicate whether there "
+"was a problem with the data recording system, they indicate sometimes when the system is operating"
+" really well, though more likely, they occur when the system is operating under poor conditions. "
+"Nevertheless, outliers should be carefully studied for (a) why they occurred and (b) whether they "
+"should be retained in the model."
+msgstr ""
+"在许多情况下，异常值是数据表中最值得关注的数据。它们可以表明数据记录系统是否出了问题；有时表明系统运行得非常好，不过更常见的是，它们出现在系统运行状况不佳的时候。无论如何，都应当仔细研究异常值：(a)"
+" 它们为什么出现；(b) 是否应当把它们保留在模型中。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Background"
+msgstr "背景"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Three least squares models showing a discrepant point, an influential point, and a high-leverage "
+"point"
+msgstr "三个最小二乘模型，分别显示一个离差大的点、一个影响大的点和一个高杠杆值的点"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"A discrepancy is a data point that is unusual *in the context of the least squares model*, as "
+"shown in the first figure here. On its own, from the perspective of either |x| or |y| alone, the "
+"square point is not unusual. But it is unusual in the context of the least squares model. When "
+"that square point is removed, the updated least squares line (dashed line) is obtained. The line "
+"changes only slightly when this square point is removed, even though the point is discrepant."
+msgstr ""
+"离差（\\ *discrepancy*\\ ）大的点，是指\\ **相对于最小二乘模型**\\ 而言不寻常的数据点，如这里的第一幅图所示。单独从 |x| 或 |y| "
+"来看，这个方形点并没有什么不寻常；但相对于最小二乘模型，它是不寻常的。去掉这个方形点后，得到更新的最小二乘直线（虚线）。尽管这个点的离差较大，去掉它之后直线只略有变化。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The discrepant square point in model B has much more influence on the model. Given that the "
+"objective function aims to minimize the sum of squares of the deviations, it is not surprising "
+"that the slope is pulled towards this discrepant point. Removing that point gives a different "
+"dashed-line estimate of the slope and intercept."
+msgstr "在模型 B 中，离差大的方形点对模型的影响要大得多。由于目标函数要使偏离的平方和最小，斜率被拉向这个离差大的点也就不足为奇。去掉该点后，斜率和截距的估计值都不同，如虚线所示。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"In model C the square point is not discrepant in the context of the model. But it does have high "
+"leverage on the model: a small change in this point has the potential to be influential on the "
+"model."
+msgstr "在模型 C 中，相对于模型而言，方形点的离差并不大，但它对模型有很高的杠杆值：这个点的微小变化就有可能影响模型。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Can we quantify how much *influence* these *discrepancies* have on the model; and what is "
+"*leverage*?   The following general formula is helpful in the rest of this discussion:"
+msgstr "能否量化这些\\ **离差**\\ 对模型有多大\\ **影响**\\ ？\\ **杠杆值**\\ 又是什么？下面的一般公式对本节其余部分的讨论很有帮助："
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Leverage"
+msgstr "杠杆值"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Leverage measures how much each observation contributes to the model's prediction of "
+":math:`\\hat{y}_i`. It is also called the :index:`hat value <see: hat value; leverage>`, "
+":math:`h_i`, and simply measures how far away the data point is from the center of the model, but "
+"it takes the model's correlation into account. In general :math:`h_i` is the :math:`i^\\text{th}` "
+"diagonal element of the hat matrix :math:`\\mathbf{H} = "
+"\\mathbf{X}\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T`, so called because "
+":math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}`, where :math:`\\mathbf{X}` includes the column"
+" of ones for the intercept. For a model with an intercept and a single :math:`x`-variable this "
+"becomes, with :math:`k` the number of parameters estimated (2 for a straight line):"
+msgstr ""
+"杠杆值度量每个观测对模型预测值 :math:`\\hat{y}_i` 的贡献有多大。它也称为\\ :index:`帽子值 <see: hat value; leverage>`\\ （\\ "
+"*hat value*\\ ）\\ :math:`h_i`\\ ，它度量的就是数据点离模型中心有多远，不过它考虑了模型中的相关性。一般来说，\\ :math:`h_i` 是帽子矩阵 "
+":math:`\\mathbf{H} = \\mathbf{X}\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T` 的第 "
+":math:`i^\\text{th}` 个对角元素，其中 :math:`\\mathbf{X}` 包含对应于截距的全 1 列；之所以叫帽子矩阵，是因为 "
+":math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}`\\ 。对于带截距并且只有一个 :math:`x` 变量的模型，上式变为下面的形式，其中 "
+":math:`k` 是所估计的参数个数（直线为 2）："
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The average hat value can be calculated theoretically. While it is common to plot lines at 2 and 3"
+" times the average hat value, always plot your data and judge for yourself what a large leverage "
+"means. Also notice that the smallest hat value is always positive and greater or equal to "
+":math:`1/n`, while the largest hat value possible is 1.0. Continuing the example of models A, B "
+"and C: the hat values for models B and C are the same, and are shown here. The last point has very"
+" high leverage."
+msgstr ""
+"平均帽子值可以从理论上计算。通常的做法是在平均帽子值的 2 倍和 3 倍处画线，但无论如何都要绘制数据，并自行判断多大的杠杆值算大。还要注意，最小的帽子值总是正数，并且大于或等于 "
+":math:`1/n`\\ ，而可能的最大帽子值为 1.0。继续模型 A、B 和 C 的例子：模型 B 和 C 的帽子值相同，如这里所示。最后一个点的杠杆值非常高。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Hat values for the outlier example models, with the last point showing high leverage"
+msgstr "异常值例子中各模型的帽子值，最后一个点的杠杆值很高"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Discrepancy"
+msgstr "离差"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Discrepancy can be measured by the residual distance. However the residual is not a complete "
+"measure of :index:`discrepancy <pair: discrepancy; least squares>`. We can imagine cases where the"
+" point has such high leverage that it drags the entire model towards it, leaving it only with a "
+"small residual. One way then to isolate these points is to rescale each residual by a factor "
+"involving its leverage, :math:`\\sqrt{1 - h_i}`, which is small for high-leverage points and so "
+"inflates their rescaled residual. So we introduce a new way to quantify the residuals here, called"
+" *studentized residuals*:"
+msgstr ""
+"离差可以用残差距离来度量。然而，残差并不能完整地度量\\ :index:`离差 <pair: discrepancy; least squares>`\\ "
+"。可以设想这样的情况：某个点的杠杆值很高，以致把整个模型拉向自己，结果它的残差反而很小。因此，找出这些点的一种方法，是用与其杠杆值有关的因子 :math:`\\sqrt{1 - h_i}` "
+"重新缩放每个残差；高杠杆值的点的这个因子很小，所以缩放后的残差会变大。于是，我们在这里引入一种量化残差的新方法，称为\\ **学生化残差**\\ ："
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Where :math:`e_i` is the residual for the :math:`i^\\text{th}` point, as usual, but "
+":math:`S_{E(-i)}` is the standard error of the model when deleting the :math:`i^\\text{th}` point "
+"and refitting the model. This studentized residual accounts for the fact that high leverage "
+"observations pull the model towards themselves. These are the *externally* studentized residuals; "
+"with :math:`S_E` in place of :math:`S_{E(-i)}` they are called internally studentized, or "
+"standardized, residuals. If the errors are normally distributed, each :math:`e_i^*` follows a "
+":math:`t`-distribution with :math:`n - k - 1` degrees of freedom, where :math:`k` is the number of"
+" parameters in the model, which is why values beyond about :math:`\\pm 2` are examined. In "
+"practice the model is not recalculated by omitting each point one at a time, rather there are "
+"shortcut formulas that implement this efficiently. The code for the :ref:`influence plot <LS-"
+"influence-plot>` computes the :index:`studentized residuals` of a given model with "
+"``statsmodels``."
+msgstr ""
+"其中，\\ :math:`e_i` 与往常一样，是第 :math:`i^\\text{th}` 个点的残差，而 :math:`S_{E(-i)}` 是删除第 "
+":math:`i^\\text{th}` 个点并重新拟合模型之后，模型的标准误。这种学生化残差考虑了高杠杆值的观测会把模型拉向自己这一事实。这些是\\ **外部**\\ 学生化残差；如果用 "
+":math:`S_E` 代替 :math:`S_{E(-i)}`\\ ，则称为内部学生化残差，或标准化残差。如果误差服从正态分布，则每个 :math:`e_i^*` 都服从自由度为 "
+":math:`n - k - 1` 的 :math:`t` 分布，其中 :math:`k` 是模型中的参数个数；因此，超出约 :math:`\\pm 2` "
+"的值需要检查。在实践中，并不需要逐个省略数据点来重新计算模型，而是有简便公式可以高效地完成这一计算。\\ :ref:`影响图 <LS-influence-plot>`\\ 的代码使用 "
+"``statsmodels`` 计算给定模型的\\ :index:`学生化残差 <studentized residuals>`\\ 。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Studentized residuals for the three outlier example models"
+msgstr "三个异常值示例模型的学生化残差"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"This figure illustrates how the square point in model A and B is highly discrepant, while in model"
+" C it does not have a high discrepancy."
+msgstr "这幅图说明，模型 A 和 B 中的方形点离差很大，而在模型 C 中它的离差不大。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Influence"
+msgstr "影响"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The :index:`influence <pair: influence; least squares>` of each data point can be quantified by "
+"seeing how much the model changes when we omit that data point. The influence of a point is a "
+"combination of its leverage and its discrepancy. In model A, the square point had large "
+"discrepancy but low leverage, so its influence on the model parameters (slope and intercept) was "
+"much smaller than in model B. For model C, the square point had high leverage, but low "
+"discrepancy, so again the change in the slope and intercept of the model was small. However model "
+"B had both large discrepancy and high leverage, so its influence is large."
+msgstr ""
+"每个数据点的\\ :index:`影响 <pair: influence; least squares>`\\ "
+"，可以通过观察省略该数据点时模型改变多少来量化。一个点的影响是其杠杆值与离差的综合结果。在模型 A 中，方形点的离差大，但杠杆值低，因此它对模型参数（斜率和截距）的影响比在模型 B "
+"中小得多。在模型 C 中，方形点的杠杆值高，但离差小，因此模型的斜率和截距同样变化很小。而在模型 B 中，离差大，杠杆值也高，因此它的影响很大。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"One measure is called *Cook's statistic*, usually called :math:`D_i`, and often referred to just "
+"as *Cook's D*. Conceptually, it can be viewed as the change in the model coefficients when "
+"omitting an observation, however it is much more convenient to calculate it as follows:"
+msgstr ""
+"有一种度量称为 **Cook 统计量**\\ ，通常记为 :math:`D_i`\\ ，也常常直接称为 *Cook's D*\\ （Cook 距离 "
+"D）。从概念上讲，可以把它看作省略一个观测时模型系数的变化，但按下式计算要方便得多："
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"where :math:`S_E^2 = \\dfrac{\\sum{e_i^2}}{n-k}` is the mean square error of the model, and "
+":math:`k` is the number of parameters estimated (2 for a straight line). The first factor grows "
+"with the size of the residual (the discrepancy), and the second factor grows with the leverage, so"
+" it is easy to see here now why influence is the product of discrepancy and leverage. This is the "
+"formula implemented by ``statsmodels`` and by the ``OLS`` class of ``process_improve``."
+msgstr ""
+"其中，\\ :math:`S_E^2 = \\dfrac{\\sum{e_i^2}}{n-k}` 是模型的均方误差，\\ :math:`k` 是所估计的参数个数（直线为 "
+"2）。第一个因子随残差（离差）的大小而增大，第二个因子随杠杆值而增大，因此现在很容易看出，为什么影响是离差与杠杆值的乘积。\\ ``statsmodels`` 和 "
+"``process_improve`` 的 ``OLS`` 类采用的就是这个公式。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The values of :math:`D_i` are conveniently calculated by software, as the :ref:`code below <LS-"
+"outlier-diagnostics-python>` shows. The results for the 3 models are shown. The dashed line is a "
+"rule-of-thumb cut-off at :math:`4/(n-k)`. The square point of model A lies above it, even though "
+"its influence is far smaller than that of the square point in model B. Interestingly for model C "
+"there is a point with even higher influence than the square point. Can you locate that point in "
+"the least squares plot?"
+msgstr ""
+":math:`D_i` 的值用软件计算很方便，如\\ :ref:`下面的代码 <LS-outlier-diagnostics-python>`\\ 所示。这里给出了 3 "
+"个模型的结果。虚线是按经验法则取的界限 :math:`4/(n-k)`\\ 。模型 A 的方形点位于这条线之上，尽管它的影响远小于模型 B 中的方形点。有意思的是，在模型 C "
+"中，有一个点的影响比方形点还要大。您能在最小二乘图中找到这个点吗？"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Cook's distance values for the three outlier example models"
+msgstr "三个异常值示例模型的 Cook 距离值"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Computing these diagnostics in Python"
+msgstr "用 Python 计算这些诊断量"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The leverage and influence values are computed by standard libraries; you do not need to program "
+"the formulas yourself. The example below uses the same ``OLS`` class introduced in the "
+":ref:`single-x section <LS_single_x_sklearn_distillation>`, on the :ref:`11-point example <LS-"
+"class-example>` used throughout this chapter. The fitted model object provides the hat values in "
+"``model.leverage_`` and the Cook's D values in ``model.influence_``; printing the model shows the "
+"summary interpreted in the :ref:`section on software output <LS-software-output>`. The two "
+"attributes are computed from the hat matrix of whatever model was fitted, so they are available "
+"for multiple regression and with or without an intercept."
+msgstr ""
+"杠杆值和影响值可以用标准软件库计算，您不需要自己编写公式的程序。下面的例子使用\\ :ref:`单个 x 变量一节 <LS_single_x_sklearn_distillation>`\\ "
+"中介绍的同一个 ``OLS`` 类，数据是本章通篇使用的\\ :ref:`11 个点的例子 <LS-class-example>`\\ 。拟合后的模型对象在 ``model.leverage_``"
+" 中给出帽子值，在 ``model.influence_`` 中给出 Cook 距离 D 的值；打印该模型会显示\\ :ref:`软件输出一节 <LS-software-output>`\\ "
+"中解释过的汇总结果。这两个属性都是由所拟合模型的帽子矩阵计算的，因此，对于多元回归，以及无论有没有截距，都可以使用。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"For these 11 observations the average hat value is :math:`\\overline{h} = k/n = 2/11 = 0.18`. The "
+"two observations furthest from :math:`\\overline{\\mathrm{x}} = 9`, at :math:`x = 4` and :math:`x "
+"= 14`, tie for the largest leverage, :math:`h_i = 0.32` each. The observation at :math:`x = 14` is"
+" not discrepant, so its Cook's D is near zero: despite its leverage it has little influence on the"
+" model. The observation at :math:`x = 13` (:math:`y = 7.58`) has the largest Cook's D, at 0.49: it"
+" combines moderate leverage (:math:`h_i = 0.24`) with the largest studentized residual. The dashed"
+" line at :math:`4/(n-k)` on the Cook's D panel is a rule of thumb for which observations to "
+"investigate further; as with the hat-value cut-offs at 2 and 3 times :math:`\\overline{h}`, judge "
+"the values in the plot rather than applying the rule mechanically."
+msgstr ""
+"对于这 11 个观测，平均帽子值为 :math:`\\overline{h} = k/n = 2/11 = 0.18`\\ 。离 :math:`\\overline{\\mathrm{x}} = "
+"9` 最远的两个观测位于 :math:`x = 4` 和 :math:`x = 14`\\ ，它们的杠杆值并列最大，都是 :math:`h_i = 0.32`\\ 。\\ :math:`x = "
+"14` 处的观测离差不大，所以它的 Cook 距离 D 接近零：尽管杠杆值大，它对模型的影响却很小。\\ :math:`x = 13`\\ （\\ :math:`y = 7.58`\\ "
+"）处的观测的 Cook 距离 D 最大，为 0.49：它既有中等的杠杆值（\\ :math:`h_i = 0.24`\\ ），又有最大的学生化残差。Cook 距离 D 图中位于 "
+":math:`4/(n-k)` 的虚线是一条经验法则，用来提示哪些观测需要进一步调查；与位于 :math:`\\overline{h}` 的 2 倍和 3 "
+"倍处的帽子值界限一样，应根据图中的数值作出判断，而不是机械地套用法则。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "The influence plot"
+msgstr "影响图"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"The three diagnostics can be combined in a single display, called an :index:`influence plot <pair:"
+" influence plot; least squares>`: the studentized residual (discrepancy) on the vertical axis, the"
+" hat value (leverage) on the horizontal axis, and each marker drawn with an area proportional to "
+"that observation's Cook's D (influence). The code below builds this display with plotly, reusing "
+"``leverage`` and ``cooks_d`` from the previous code block; the studentized residuals come from "
+"``statsmodels``, which implements the leave-one-out shortcut formula for the :ref:`studentized "
+"residuals <LS-studentized-residuals>`."
+msgstr ""
+"这三种诊断量可以合并显示在一幅图中，称为\\ :index:`影响图 <pair: influence plot; least squares>`\\ "
+"：纵轴为学生化残差（离差），横轴为帽子值（杠杆值），每个标记的面积与该观测的 Cook 距离 D（影响）成正比。下面的代码用 plotly 绘制这幅图，并沿用前一个代码块中的 "
+"``leverage`` 和 ``cooks_d``\\ ；学生化残差来自 ``statsmodels``\\ ，它实现了计算\\ :ref:`学生化残差 <LS-studentized-"
+"residuals>`\\ 的留一法简便公式。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"Observation 3 (the point at :math:`x = 13`) sits low on the plot with the largest marker: moderate"
+" leverage combined with the largest studentized residual (:math:`-2.08`) gives it the largest "
+"Cook's D. Observation 6 (the point at :math:`x = 14`) sits at the far right with a studentized "
+"residual near zero, so its marker is among the smallest: high leverage alone does not make an "
+"observation influential. The reference lines are the same cut-offs as in the bar charts: vertical "
+"lines at 2 and 3 times :math:`\\overline{h}`, and horizontal lines at studentized residuals of "
+":math:`\\pm 2`."
+msgstr ""
+"观测 3（\\ :math:`x = 13` 处的点）位于图的下部，标记最大：中等的杠杆值加上最大的学生化残差（\\ :math:`-2.08`\\ ），使它的 Cook 距离 D 最大。观测 "
+"6（\\ :math:`x = 14` 处的点）位于最右侧，学生化残差接近零，因此它的标记属于最小的几个之一：仅有高杠杆值并不会使一个观测成为影响大的观测。参考线与条形图中的界限相同：竖直线位于 "
+":math:`\\overline{h}` 的 2 倍和 3 倍处，水平线位于学生化残差为 :math:`\\pm 2` 处。"

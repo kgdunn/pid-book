@@ -1,0 +1,512 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Enrichment topics"
+msgstr "拓展主题"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"These topics are not covered in depth in this book, but might be of interest to you. I provide a "
+"small introduction to each topic, showing what their purpose is, together with some examples."
+msgstr "本书没有深入讨论这些主题，但您可能会感兴趣。下面对每个主题作简短的介绍，说明它们的用途，并给出一些例子。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Nonparametric models"
+msgstr "非参数模型"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+":index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the "
+"relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \\epsilon`, but the"
+" function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth "
+"function."
+msgstr ""
+":index:`非参数建模 <single:nonparametric modelling>`\\ 是一类一般的模型，其中 :math:`x` 与 :math:`y` 之间的关系具有以下形式：\\"
+" :math:`y = f(x) + \\epsilon`\\ ，但函数 :math:`f(x)`\\ ，即模型，不作具体指定。该模型通常是一个平滑函数。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from "
+"a social survey of the mid-1960s) against Income (the average income in that occupation, from the "
+"1971 Canadian census). The data are the `Prestige data set "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian "
+"occupations, used in the book by Fox. A snippet of the data is given by:"
+msgstr ""
+"考虑这样一个例子：把声望（Prestige，即 Pineo-Porter 职业声望得分，来自 1960 年代中期的一项社会调查）对收入（Income，即该职业的平均收入，来自 1971 "
+"年加拿大人口普查）作图。数据是 102 种加拿大职业的 `Prestige 数据集 "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`__\\ ，Fox "
+"的书中使用了它。下面给出其中的一小部分数据："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The plot on the left is the raw data, while on the right is the raw data with the nonparametric "
+"model (line) superimposed. The smoothed line is the nonparametric function, :math:`f(x)`, referred"
+" to above, and :math:`x` = Income ($), and :math:`y` = Prestige."
+msgstr ""
+"左图是原始数据，右图是原始数据并叠加了非参数模型（曲线）。这条平滑的曲线就是上面所说的非参数函数 :math:`f(x)`\\ ，其中 :math:`x` = 收入（美元），\\ "
+":math:`y` = 声望。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Prestige against income: the raw data, and the data with a LOESS smoother superimposed"
+msgstr "声望对收入的图：原始数据，以及叠加了 LOESS 平滑曲线的数据"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair:"
+" scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the "
+"model; one way is by :index:`locally weighted scatterplot smoothing <pair: LOESS; nonparametric "
+"modelling>` (LOWESS; a later generalization is called LOESS), described as follows. Inside a fixed"
+" subregion along the :math:`x`-axis (called the window):"
+msgstr ""
+"对于两个变量的情形，非参数模型常被称为\\ :index:`散点图平滑器 <pair: scatterplot smoother; nonparametric modelling>`\\ "
+"。计算这种模型的方法有好几种；其中一种是\\ :index:`局部加权散点图平滑 <pair: LOESS; nonparametric modelling>`\\ （LOWESS，\\ "
+"*locally weighted scatterplot smoothing*\\ ；后来的一种推广称为 LOESS），其过程如下。在沿 :math:`x` 轴的一个固定的子区域（称为窗口）内："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "collect the :math:`x`- and :math:`y`-values inside this window"
+msgstr "收集该窗口内的 :math:`x` 值和 :math:`y` 值"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that "
+"peak at the center of the window and decline towards the edges,"
+msgstr "计算一个拟合的 :math:`y` 值，但使用加权最小二乘法，其权重在窗口中心处最大，并向两边逐渐减小"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "record that fitted :math:`y`-value against the window's center (:math:`x`-value)"
+msgstr "把这个拟合的 :math:`y` 值与窗口的中心（\\ :math:`x` 值）对应起来记录下来"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "slide the window along the :math:`x` axis and repeat"
+msgstr "使窗口沿 :math:`x` 轴滑动，并重复上述步骤"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The *model* is the collection of these :math:`x`- and :math:`y`-values. This is why it is called "
+"nonparametric: there are no parameters to quantify the model. For example: if the relationship "
+"between the two variables is linear, then a linear smooth is achieved. It is hard to express the "
+"relationship between :math:`x` and :math:`y` in written form, so usually these models are shown "
+"visually. The nonparametric model is not immune to outliers, but it is resistant to them."
+msgstr ""
+"**模型**\\ 就是这些 :math:`x` 值和 :math:`y` "
+"值的集合。这就是它被称为非参数模型的原因：没有用来量化模型的参数。例如，如果两个变量之间的关系是线性的，那么得到的平滑结果也是线性的。很难用文字或公式来表达 :math:`x` 与 "
+":math:`y` 之间的关系，因此通常用图来显示这类模型。非参数模型并非完全不受异常值的影响，但它对异常值有抵抗能力。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"More details can be found in W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing "
+"Scatterplots <https://www.jstor.org/stable/2286407>`_, *Journal of the American Statistical "
+"Association*, **74** (368), p. 829-836, 1979."
+msgstr ""
+"更多细节见 W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing Scatterplots "
+"<https://www.jstor.org/stable/2286407>`__, *Journal of the American Statistical Association*, "
+"**74** (368), p. 829-836, 1979。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Robust least squares models"
+msgstr "稳健最小二乘模型"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Outliers are often the most interesting observations and are usually the points from which we "
+"learn the most about the system. A manual step where we review the :index:`outliers <pair: "
+"outliers; least squares>` and their influence should always be done for any important model, for "
+"example by inspecting the residual plots described in the preceding sections."
+msgstr ""
+"异常值往往是最有意思的观测，通常也是让我们对系统了解最多的点。对于任何重要的模型，都应当进行一个人工步骤，检查\\ :index:`异常值 <pair: outliers; least "
+"squares>`\\ 及其影响，例如查看前面几节中介绍的残差图。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"However, the ability to build a linear model that is not heavily influenced by outliers might be "
+"of interest in certain cases."
+msgstr "不过，在某些情况下，能够建立一个不受异常值严重影响的线性模型，可能也是有意义的。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The model is built automatically and is not reviewed by a human (e.g. as an intermediate step in a"
+" data-mining procedure). This is increasingly common in systems that build on top of the least "
+"squares model to improve their performance in some way."
+msgstr "模型是自动建立的，没有经过人工检查（例如作为数据挖掘过程中的一个中间步骤）。这种情况越来越常见，因为有些系统建立在最小二乘模型的基础上，以某种方式改进其性能。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The human reviewer is not skilled to know which plots to inspect for influential and discrepant "
+"observations, or may not know how to interpret these plots."
+msgstr "进行检查的人员缺乏经验，不知道应当查看哪些图来发现影响大的观测和离差大的观测，或者不知道如何解释这些图。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"One criticism of robust methods is that there are many different robust methods to choose from; "
+"another is that these routines are much more computationally expensive than ordinary least "
+"squares. The first point is true, as this is a rapidly evolving field, however the latter "
+"objection is not of too much concern these days. Robust methods are now available in most decent "
+"software packages, and are stabilizing towards a few reliable robust estimators."
+msgstr ""
+"对稳健方法的一种批评是，可供选择的稳健方法太多；另一种批评是，这些算法的计算成本比普通最小二乘法高得多。第一点是对的，因为这是一个迅速发展的领域；不过后一种反对意见如今已经不太重要。现在，大多数较好的软件包都提供了稳健方法，并且正逐渐集中到少数几种可靠的稳健估计量上。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"If you would like to read up some more, a nice introduction targeted at engineering readers is "
+"given in PJ Rousseeuw's \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"如果您想进一步阅读，PJ Rousseeuw 的 \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991 是一篇面向工程读者的很好的入门介绍。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In Python, the ``RLM`` class of ``statsmodels`` fits robust linear models, and the "
+"`process_improve <https://github.com/kgdunn/process-improve>`_ package (the Python library "
+"accompanying this book) implements a robust fit built on Siegel's *repeated median* slope (A. F. "
+"Siegel, \"`Robust regression using repeated medians <https://doi.org/10.1093/biomet/69.1.242>`_\","
+" *Biometrika*, **69** (1), 242-244, 1982): for each point, take the median of the pairwise slopes "
+"to every other point, then take the median of those medians. Up to half the observations can be "
+"unusual before this slope estimate breaks down."
+msgstr ""
+"在 Python 中，\\ ``statsmodels`` 的 ``RLM`` 类可以拟合稳健线性模型；\\ `process_improve "
+"<https://github.com/kgdunn/process-improve>`__ 软件包（本书配套的 Python 库）实现了一种基于 Siegel 的\\ **重复中位数**\\ "
+"（\\ *repeated median*\\ ）斜率的稳健拟合（A. F. Siegel, \"`Robust regression using repeated medians "
+"<https://doi.org/10.1093/biomet/69.1.242>`__\", *Biometrika*, **69** (1), 242-244, "
+"1982）：对每个点，取它与其他每个点之间两两斜率的中位数，然后再取这些中位数的中位数。即使多达一半的观测不寻常，这个斜率估计值仍不会失效。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "For example:"
+msgstr "例如："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In this example the robust fit shifts the coefficients noticeably: the intercept moves from 196 to"
+" 176, and the slope from :math:`-0.331` to :math:`-0.290` (about 13%). The ordinary least squares "
+"estimates are influenced by the outlying observations, visible in the largest residual of over 14 "
+"units in both fits. Which model to use depends on the purpose: the robust fit describes the bulk "
+"of the data, while the ordinary fit is pulled towards the unusual observations."
+msgstr ""
+"在这个例子中，稳健拟合使系数发生了明显的变化：截距由 196 变为 176，斜率由 :math:`-0.331` 变为 :math:`-0.290`\\ （约 "
+"13%）。普通最小二乘的估计值受到了偏离较远的观测的影响，从两种拟合中都超过 14 "
+"个单位的最大残差可以看出这一点。使用哪个模型取决于目的：稳健拟合描述的是大部分数据，而普通拟合则被拉向不寻常的观测。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Logistic modelling (regression)"
+msgstr "逻辑斯谛建模（回归）"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"There are many practical cases in engineering modelling where our |y|-variable is a discrete "
+"entity. The most common case is pass or failure, naturally coded as |y| = 0 for failure, and |y| ="
+" 1 is coded as success. Some examples:"
+msgstr "在工程建模中，有许多实际情形的 |y| 变量是离散的。最常见的情形是合格或不合格，自然地编码为：\\ |y| = 0 表示不合格，\\ |y| = 1 表示合格。下面是一些例子："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict whether our product specifications are achieved (|y| = 0 or 1) given the batch reaction's "
+"temperature as :math:`x_1`, the reaction duration :math:`x_2` and the reactor vessel, where "
+":math:`x_3=0` for reactor A and :math:`x_3=1` for reactor B."
+msgstr ""
+"预测我们的产品规格是否达到（\\ |y| = 0 或 1），已知批次反应的温度 :math:`x_1`\\ 、反应时间 :math:`x_2` 以及反应器，其中 :math:`x_3=0` "
+"表示反应器 A，\\ :math:`x_3=1` 表示反应器 B。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict the likelihood of making a sale in your store (|y| = 0 or 1), given the customer's age "
+":math:`x_1`, whether they are a new or existing customers, :math:`x_2` is either 0 or 1, and the "
+"day of the week (six indicator variables, in place of a single :math:`x_3`)."
+msgstr ""
+"预测在您的商店中成交的可能性（\\ |y| = 0 或 1），已知顾客的年龄 :math:`x_1`\\ 、是新顾客还是老顾客（\\ :math:`x_2` 为 0 或 "
+"1），以及星期几（用六个指示变量，代替单个 :math:`x_3`\\ ）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict if the final product will be |y| = acceptable, medium, or unsellable based on the raw "
+"material's properties :math:`x_1, x_2, x_3` and the ambient temperature :math:`x_4`. This case has"
+" more than two classes, so it needs an extension of the two-class model described here: ordinal or"
+" multinomial logistic regression."
+msgstr ""
+"根据原材料的性质 :math:`x_1, x_2, x_3` 和环境温度 :math:`x_4`\\ ，预测最终产品是 |y| = "
+"可接受、中等还是不可销售。这种情形的类别多于两个，因此需要对这里介绍的二分类模型进行推广：有序逻辑斯谛回归或多项逻辑斯谛回归。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail) and build our "
+"least squares model as usual, using the |x| variables. While a seemingly plausible approach, the "
+"problems are that:"
+msgstr "我们可能会简单地认为，只要把 |y| 变量编码为 0 或 1（不合格/合格），再像往常一样用 |x| 变量建立最小二乘模型就行了。这种做法看似合理，但存在以下问题："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The predictions when using the model are not dichotomous (0 or 1), which is not too much of a "
+"problem if we interpret our prediction more as a probability. That is, our prediction is the "
+"probability of success or failure, according to how we coded it originally. However the "
+"predictions often lie outside the range :math:`[0, 1]`.  We could build the limits into the model,"
+" as a line that is cut off at 0 and at 1, but the corners in that line make the model difficult to"
+" fit, and they are not realistic either."
+msgstr ""
+"使用该模型得到的预测值并不是二分的（0 或 1）；如果把预测值更多地解释为概率，这倒不是太大的问题。也就是说，预测值是合格或不合格的概率，取决于最初的编码方式。然而，预测值常常超出范围 "
+":math:`[0, 1]`\\ 。可以把界限加入模型，即用一条在 0 处和 1 处被截断的直线，但这条线上的拐角使模型难以拟合，而且也不符合实际。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The errors are not normally distributed."
+msgstr "误差不服从正态分布。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The variance of the errors is not constant and the assumption of linearity breaks down."
+msgstr "误差的方差不是恒定的，并且线性假设不成立。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The logistic function, an S-shaped curve bounded between 0 and 1"
+msgstr "逻辑斯谛函数，一条介于 0 与 1 之间的 S 形曲线"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A logistic model however accounts for the nature of the y-variable: rather than predicting |y| "
+"directly, it models the *probability* of success as a function of the |x| variables, passed "
+"through a function, called a logistic function, which is bounded between 0 and 1. In fact you are "
+"already familiar with a function of this shape: the cumulative probability of the normal "
+"distribution looks similar."
+msgstr ""
+"而逻辑斯谛模型（\\ *logistic model*\\ ）考虑了 y 变量的性质：它不直接预测 |y|\\ ，而是把合格的\\ **概率**\\ 作为 |x| "
+"变量的函数来建模，并通过一个称为逻辑斯谛函数的函数进行转换，该函数介于 0 与 1 之间。其实您已经熟悉这种形状的函数了：正态分布的累积概率看起来就与它相似。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum "
+"likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of "
+"``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric "
+"vector and ``X`` holds the |x| variables and a column of ones for the intercept."
+msgstr ""
+"0/1 数据本身并不进行变换；模型的系数用最大似然法估计，而不是通过使平方和最小来估计。在 Python 中，可以用 ``statsmodels`` 的 ``Logit`` 类建立这样的模型，写作"
+" ``sm.Logit(y, X).fit()``\\ ，其中 ``y`` 是由 0/1 组成的数值向量，\\ ``X`` 包含各个 |x| 变量以及用于截距的一列 1。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The model for the probability of success, :math:`p`, is:"
+msgstr "合格概率 :math:`p` 的模型为："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The output is not read as that of a least squares model. Each coefficient is the change in the "
+"logarithm of the odds, :math:`\\ln\\left(p/(1-p)\\right)`, for a one-unit change in that |x| "
+"variable with the others held fixed; the change in the probability itself depends on where on the "
+"curve the observation lies. The summary reports a :math:`z`-value for each coefficient and the "
+"log-likelihood of the model, in place of the :math:`t`-values and the standard error of a least "
+"squares model."
+msgstr ""
+"它的输出不能像最小二乘模型的输出那样解读。每个系数是在其他变量保持不变时，该 |x| 变量变化一个单位所引起的优势（\\ *odds*\\ ）的对数 "
+":math:`\\ln\\left(p/(1-p)\\right)` 的变化；概率本身的变化则取决于观测位于曲线上的什么位置。输出的汇总结果给出每个系数的 :math:`z` "
+"值和模型的对数似然，代替最小二乘模型的 :math:`t` 值和标准误。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Testing of least-squares models"
+msgstr "最小二乘模型的测试"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Before launching into this concept, first step back and understand why we are building least "
+"squares models. One objective is to learn more about our systems: (a) what is the effect of one "
+"variable on another, or (b) is the effect significant (examine the confidence interval). Another "
+"objective is purely predictive: build a model so that we can use it to make predictions. For this "
+"last case we must test our model's capability for accurate predictions."
+msgstr ""
+"在介绍这个概念之前，先退一步，弄清楚我们为什么要建立最小二乘模型。一个目标是更多地了解我们的系统：(a) 一个变量对另一个变量的效应是什么，或者 (b) "
+"该效应是否显著（查看置信区间）。另一个目标纯粹是预测：建立模型，以便用它进行预测。对于最后这种情形，必须测试模型作出准确预测的能力。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The gold standard is always to have a :index:`testing data <pair: testing data; least squares>` "
+"set available to quantify how good (adequate) your least squares model is. It is important that "
+"(a) the test set has no influence on the calculation of the model parameters, and (b) is "
+"representative of how the model will be used in the future. We will illustrate this with 2 "
+"examples: you need to build a predictive model for product viscosity from 3 variables on your "
+"process. You have data available, once per day, for 2006 and 2007 (730 observations)."
+msgstr ""
+"最可靠的做法始终是有一个\\ :index:`测试数据 <pair: testing data; least squares>`\\ 集，用来量化最小二乘模型有多好（是否适用）。重要的是，(a) "
+"测试集对模型参数的计算没有影响，并且 (b) 它能代表模型将来的使用方式。我们用 2 个例子来说明：您需要由过程中的 3 个变量建立产品黏度的预测模型。您有 2006 年和 2007 "
+"年每天一次的数据（730 个观测）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observation 1, 3, 5, 7, ... 729 to build the least squares model; then use observation 2, 4, "
+"6, 8, ... 730 to test the model."
+msgstr "用观测 1、3、5、7、……、729 建立最小二乘模型，然后用观测 2、4、6、8、……、730 测试模型。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observations 1 to 365 (data from 2006) to build the model, and then use observations 366 to "
+"730 (data from 2007) to test the model."
+msgstr "用观测 1 到 365（2006 年的数据）建立模型，然后用观测 366 到 730（2007 年的数据）测试模型。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In both cases, the testing data has no influence on the model parameters. However the first case "
+"is not representative of how the model will be used in the future. The results from the first case"
+" are likely to give over-optimistic results, while the second case represents the intended use of "
+"the model more closely, and gives a more realistic estimate of future performance. Find out "
+"sooner, rather than later, that the model's long-term performance is not what you expect. It may "
+"be that you have to keep rebuilding the model every 3 months, updating the model with the most "
+"recent data, in order to maintain its predictive performance."
+msgstr ""
+"在这两种情形中，测试数据对模型参数都没有影响。但是，第一种情形不能代表模型将来的使用方式，它给出的结果很可能过于乐观；而第二种情形更接近模型的预期用途，对将来的性能给出更符合实际的估计。如果模型的长期性能不如预期，应当尽早发现，而不是等到以后。您可能需要每隔"
+" 3 个月重新建立模型，用最新的数据更新它，以保持它的预测性能。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"How do we quantify this predictive performance?  A common way is to calculate the root mean square"
+" of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error "
+"<standard-error-section>` that we saw earlier for regression models. If the prediction errors "
+"average zero, the RMSEP is their standard deviation, whatever their distribution. Otherwise "
+":math:`\\text{RMSEP}^2 = \\text{standard deviation}^2 + \\text{bias}^2`, where the bias is the "
+"average prediction error. It is important the RMSEP be calculated only from new, unseen testing "
+"data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is "
+"the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` "
+"(model-building data). The :index:`RMSEE` :math:`\\approx S_E` = standard error; the small "
+"difference being due to the denominator used (:math:`n` versus :math:`n-k`)."
+msgstr ""
+"如何量化这种预测性能？一种常用的方法是计算预测误差的均方根（\\ :index:`RMSEP`\\ ），它与我们前面在回归模型中见到的\\ :ref:`标准误 <standard-error-"
+"section>`\\ 非常相似。如果预测误差的平均值为零，那么不论误差服从什么分布，RMSEP 都是它们的标准差。否则，\\ :math:`\\text{RMSEP}^2 = "
+"\\text{standard deviation}^2 + \\text{bias}^2`\\ ，即标准差的平方加上偏差（\\ *bias*\\ "
+"）的平方，其中偏差是预测误差的平均值。重要的是，RMSEP 只能由新的、未见过的测试数据计算。相比之下，您可能会见到 RMSEE（估计的均方根误差，\\ *root mean square "
+"error of estimation*\\ ）这一术语，它与 RMSEP 相同，只是由\\ :index:`训练数据 <pair: training data; least "
+"squares>`\\ （建模数据）计算。\\ :index:`RMSEE` :math:`\\approx S_E` = 标准误；微小的差别来自所用的分母（\\ :math:`n` 与 "
+":math:`n-k`\\ ）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The units of RMSEP and RMSEE are the same as the units of the |y|-variable."
+msgstr "RMSEP 和 RMSEE 的单位与 |y| 变量的单位相同。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section of the book we"
+" will introduce the concept of :index:`cross-validation` to test a model. Cross-validation uses "
+"the model training data to simulate the testing process. So it is not as desirable as having a "
+"fresh testing data set, but it works well in many cases. Cross-validation can be equally well "
+"applied to least squares models. See `Esbensen and Geladi (2010) "
+"<https://literature.learnche.org/item/77/principles-of-proper-validation-use-and-abuse-of-re-"
+"sampling-for-validation>`_, *Principles of proper validation: use and abuse of re-sampling for "
+"validation*, for a critical view on common pitfalls. We will revisit this topic later."
+msgstr ""
+"在本书的\\ :ref:`潜变量建模 <SECTION_latent_variable_modelling>`\\ 部分，我们将介绍用\\ :index:`交叉验证 <cross-"
+"validation>`\\ "
+"来测试模型的概念。交叉验证用模型的训练数据来模拟测试过程。因此，它不如拥有一个全新的测试数据集那样理想，但在许多情况下效果很好。交叉验证同样可以很好地应用于最小二乘模型。关于常见错误的批判性论述，参见"
+" `Esbensen 和 Geladi（2010） <https://literature.learnche.org/item/77/principles-of-proper-"
+"validation-use-and-abuse-of-re-sampling-for-validation>`__, *Principles of proper validation: use "
+"and abuse of re-sampling for validation*\\ 。后面会再次讨论这一主题。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Bootstrapping"
+msgstr "自助法（\\ *bootstrapping*\\ ）"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping is an extremely useful tool when theoretical techniques to estimate confidence "
+"intervals and uncertainty are not available to us."
+msgstr "当没有理论方法可以用来估计置信区间和不确定性时，自助法是一种极其有用的工具。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Let's give an example where :index:`bootstrapping` is strictly not required, but is definitely "
+"useful. When fitting a least squares model of the form :math:`y = \\beta_0 + \\beta_1 x` we are "
+"interested in the confidence interval of the slope coefficient, :math:`\\beta_1`. Recall this "
+"coefficient indicates by how much the |y|-variable changes on average when changing the |x| "
+"variable by one unit. The slope coefficient might represent a rate constant, or be related to the "
+"magnitude of the feedback control loop gain. Whatever the case, it is important we understand the "
+"degree of uncertainty associated with it, so we can make an appropriate judgement."
+msgstr ""
+"下面给出一个例子，其中严格来说并不需要\\ :index:`自助法 <bootstrapping>`\\ ，但它肯定是有用的。当拟合形式为 :math:`y = \\beta_0 + "
+"\\beta_1 x` 的最小二乘模型时，我们关心斜率系数 :math:`\\beta_1` 的置信区间。请回想，这个系数表示 |x| 变量改变一个单位时，\\ |y| "
+"变量平均改变多少。斜率系数可能代表一个速率常数，也可能与反馈控制回路增益的大小有关。无论是哪种情况，重要的是要了解与它相关的不确定性有多大，这样才能作出适当的判断。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the preceding section on least squares model analysis we :ref:`derived this confidence interval"
+" <LS_eqn_least-squares-CI>` for :math:`\\beta_1`, repeated here:"
+msgstr "在前面关于最小二乘模型分析的一节中，我们\\ :ref:`推导了 <LS_eqn_least-squares-CI>` :math:`\\beta_1` 的这个置信区间，这里重复如下："
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Visualize this confidence in the context of the following example where |x| is the dose of "
+"radiation administered (rads), and |y| is the survival percentage. The plot shows the data and the"
+" least square slope coefficient (notice the |y| variable is a transformed variable, "
+"``log(survival)``)."
+msgstr ""
+"请结合下面的例子来直观地理解这个置信区间，其中 |x| 是所给的辐射剂量（rad），\\ |y| 是存活百分比。图中显示了数据和最小二乘的斜率系数（请注意，\\ |y| 变量是经过变换的变量 "
+"``log(survival)``\\ ）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The thick line represents the slope coefficient (:math:`-0.0059`) using all the data. Clearly the "
+"unusual point number 13 has some influence on that coefficient. Eliminating it and refitting the "
+"model makes the slope coefficient more steep (:math:`-0.0078`), which could change our "
+"interpretation of the model. This raises the question though: what happens to the slope "
+"coefficient when we eliminate other points in the training data?  How sensitive are our model "
+"parameters *to the data themselves*?"
+msgstr ""
+"粗线表示使用全部数据得到的斜率系数（\\ :math:`-0.0059`\\ ）。显然，不寻常的第 13 号点对该系数有一定影响。剔除它并重新拟合模型，会使斜率系数更陡（\\ "
+":math:`-0.0078`\\ ），这可能改变我们对模型的解释。不过，这就引出了一个问题：如果剔除训练数据中的其他点，斜率系数会怎样？我们的模型参数\\ **对数据本身**\\ 有多敏感？"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Radiation survival data with fitted slopes, and a histogram of 1000 bootstrapped slope "
+"coefficients"
+msgstr "辐射存活数据及拟合的斜率，以及 1000 个自助法斜率系数的直方图"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping gives us an indication of that sensitivity, as shown in the other plot. The original"
+" data set had 14 observations. What bootstrapping does is to randomly select 14 rows from the "
+"original data, allowing for duplicate selection. These selected rows are used to build a least "
+"squares model, and the slope coefficient is recorded. Then another 14 random rows are selected and"
+" this process is repeated ``R`` times (in this case ``R=1000``). On some of these occasions the "
+"outlier points will be included, and other times they will be excluded."
+msgstr ""
+"自助法可以显示出这种敏感程度，如另一幅图所示。原始数据集有 14 个观测。自助法的做法是，从原始数据中随机选取 14 "
+"行，允许重复选取。用选出的这些行建立最小二乘模型，并记录斜率系数。然后再随机选取另外 14 行，这一过程重复 ``R`` 次（这里 ``R=1000``\\ "
+"）。有些次选取会包含异常值点，另一些次则不包含。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A histogram of the 1000 computed slope coefficients is shown here. This histogram gives us an "
+"additional indication of the uncertainty of the slope coefficient. It shows many possible slope "
+"coefficients that could have been obtained. One in particular has been marked, the slope when "
+"point 13 was omitted."
+msgstr ""
+"这里显示了计算出的 1000 个斜率系数的直方图。该直方图使我们对斜率系数的不确定性有了进一步的了解。它显示了许多可能得到的斜率系数。图中特别标出了其中一个，即去掉第 13 号点时的斜率。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For completeness the confidence interval at the 95% level for :math:`\\beta_1` is calculated here,"
+" and also superimposed on the histogram."
+msgstr "为了完整起见，这里计算了 :math:`\\beta_1` 在 95% 水平下的置信区间，并把它叠加在直方图上。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional "
+"insight when making our interpretation of :math:`b_1`."
+msgstr "这个置信区间，连同 :math:`b_1` 的自助法数值，使我们在解释 :math:`b_1` 时有更多的了解。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"By now you should also be wondering whether you can bootstrap the confidence interval bounds! "
+"That's left as an exercise for interested readers. The above example follows A. C. Davison and D. "
+"Kuonen, \"An introduction to the bootstrap with applications in R\", `Statistical Computing and "
+"Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, "
+"**13** (1), 6-10, 2002, which takes the data from Efron, \"`Computer-intensive methods in "
+"statistical regression <https://doi.org/10.1137/1030093>`_\", *SIAM Review*, **30** (3), 421-449, "
+"1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) "
+"<https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to "
+"the Bootstrap*, Chapman and Hall."
+msgstr ""
+"到这里，您应该也会想到，是否可以对置信区间的界限使用自助法！这留给感兴趣的读者作为练习。上面的例子依据 A. C. Davison and D. Kuonen, \"An introduction"
+" to the bootstrap with applications in R\", `Statistical Computing and Statistical Graphics "
+"Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`__, **13** (1), 6-10, "
+"2002，其数据取自 Efron, \"`Computer-intensive methods in statistical regression "
+"<https://doi.org/10.1137/1030093>`__\", *SIAM Review*, **30** (3), 421-449, 1988。关于自助法的标准参考书是 "
+"`Efron 和 Tibshirani（1993） <https://literature.learnche.org/item/93/an-introduction-to-the-"
+"bootstrap>`__, *An Introduction to the Bootstrap*, Chapman and Hall。"

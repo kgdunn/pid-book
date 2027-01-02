@@ -1,0 +1,141 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: privacy.rst
+msgid "Privacy"
+msgstr "Privacy"
+
+#: privacy.rst
+msgid ""
+"This site collects the bare minimum needed to know which sections are read and which searches are "
+"useful — no more."
+msgstr ""
+"Deze website verzamelt alleen het minimum dat nodig is om te weten welke paragrafen worden gelezen"
+" en welke zoekopdrachten nuttig zijn, en niet meer."
+
+#: privacy.rst
+msgid "What is collected"
+msgstr "Wat er wordt verzameld"
+
+#: privacy.rst
+msgid ""
+"**Aggregate pageviews** via `GoatCounter <https://www.goatcounter.com>`_, loaded as a small "
+"cookieless script on every HTML page. No cookies are set, no IP address is stored, no third-party "
+"trackers are loaded, and no cross-site identifiers exist."
+msgstr ""
+"**Samengevoegde paginaweergaven** via `GoatCounter <https://www.goatcounter.com>`__, dat als klein"
+" script zonder cookies op elke HTML-pagina wordt geladen. Er worden geen cookies geplaatst, er "
+"wordt geen IP-adres opgeslagen, er worden geen trackers van derden geladen, en er zijn geen "
+"identificatiecodes die over meerdere websites werken."
+
+#: privacy.rst
+msgid ""
+"**In-book search queries** — what you type into the sidebar search box — are sent the same way. "
+"Queries are debounced, queries longer than 80 characters are dropped, and anything that looks like"
+" an email address is dropped client-side before sending."
+msgstr ""
+"**Zoekopdrachten in het boek**, dat wil zeggen wat u in het zoekvak in de zijbalk typt, worden op "
+"dezelfde manier verzonden. Een zoekopdracht wordt pas na een korte pauze in het typen verzonden, "
+"zoekopdrachten van meer dan 80 tekens worden weggegooid, en alles wat op een e-mailadres lijkt, "
+"wordt vóór het verzenden al in uw browser weggegooid."
+
+#: privacy.rst
+msgid ""
+"**Server access logs**, processed locally with `GoAccess <https://goaccess.io>`_. IPs are "
+"anonymised in the published reports, and the per-page counts are daily unique-IP totals from which"
+" the IPs are discarded after aggregation. The raw logs themselves are rotated by the webserver and"
+" retained for up to 5 years, so that the readership history survives; they are never published, "
+"and nothing derived from them identifies a reader."
+msgstr ""
+"**Toegangslogboeken van de server**, lokaal verwerkt met `GoAccess <https://goaccess.io>`__. IP-"
+"adressen worden in de gepubliceerde rapporten geanonimiseerd, en de aantallen per pagina zijn "
+"dagtotalen van unieke IP-adressen, waarbij de IP-adressen na het samenvoegen worden weggegooid. De"
+" ruwe logboeken zelf worden door de webserver geroteerd en maximaal 5 jaar bewaard, zodat de "
+"geschiedenis van de lezersaantallen behouden blijft; ze worden nooit gepubliceerd, en niets wat "
+"ervan is afgeleid, maakt een lezer herkenbaar."
+
+#: privacy.rst
+msgid ""
+"The resulting aggregates (top pages, the 180-day per-page sparklines you see in the sidebar, "
+"search queries, and an overview report) are **public** at `learnche.org/_stats/ "
+"<https://learnche.org/_stats/>`_, in keeping with the open spirit of this CC BY-SA 4.0 book. The "
+"same numbers are also surfaced inside the book itself on the :ref:`stats` page, and as the 180-day"
+" reader count next to the sparkline in the sidebar of every page. Every figure covers complete "
+"days only, so the most recent day shown is yesterday."
+msgstr ""
+"De samengevoegde resultaten (meest gelezen pagina's, de sparklines over 180 dagen per pagina die u"
+" in de zijbalk ziet, zoekopdrachten en een overzichtsrapport) zijn **openbaar** op "
+"`learnche.org/_stats/ <https://learnche.org/_stats/>`__, in overeenstemming met het open karakter "
+"van dit boek met de licentie CC BY-SA 4.0. Dezelfde cijfers staan ook in het boek zelf, op de "
+"pagina :ref:`stats`, en als het aantal lezers in 180 dagen naast de sparkline in de zijbalk van "
+"elke pagina. Elk cijfer telt alleen volledige dagen, dus de meest recente dag die wordt getoond, "
+"is gisteren."
+
+#: privacy.rst
+msgid "Kept in your browser"
+msgstr "Bewaard in uw browser"
+
+#: privacy.rst
+msgid ""
+"One preference is stored in your browser's ``localStorage``, under the key ``pid:code-blocks:v1``."
+" It records whether you asked for the code blocks on a page to be shown or hidden, so that the "
+"choice carries to the next page you read. The value is the single word ``expanded`` or "
+"``collapsed``, it is never sent anywhere, and clearing your browser's site data removes it. "
+"Nothing else is stored on your device: no cookies, and no other keys."
+msgstr ""
+"Eén voorkeur wordt opgeslagen in de ``localStorage`` van uw browser, onder de sleutel ``pid:code-"
+"blocks:v1``. Die legt vast of u de codeblokken op een pagina wilde tonen of verbergen, zodat die "
+"keuze ook geldt voor de volgende pagina die u leest. De waarde is het ene woord ``expanded`` of "
+"``collapsed``; ze wordt nooit ergens naartoe verzonden, en als u de websitegegevens van uw browser"
+" wist, wordt ze verwijderd. Er wordt verder niets op uw apparaat opgeslagen: geen cookies en geen "
+"andere sleutels."
+
+#: privacy.rst
+msgid "Running the examples in your browser"
+msgstr "De voorbeelden in uw browser uitvoeren"
+
+#: privacy.rst
+msgid ""
+"Some pages have a **Run in browser** button under their Python examples. Nothing is loaded until "
+"you click it. The first click downloads Python and the packages the example imports, compiled for "
+"the browser by `Pyodide <https://pyodide.org>`_, from the public CDN ``cdn.jsdelivr.net``; a plot "
+"also loads Plotly from there. Your browser then asks that CDN, and ``pypi.org`` for a few "
+"packages, for those files, and ``openmv.net`` for any data set the example reads, so those "
+"services see the request as they would for any file they serve. The code runs inside your browser "
+"tab: no code, data or output is sent anywhere, and the downloaded files stay only in your "
+"browser's ordinary cache."
+msgstr ""
+"Sommige pagina's hebben onder de Python-voorbeelden een knop **In de browser uitvoeren**. Er wordt"
+" niets geladen voordat u erop klikt. De eerste klik downloadt Python en de pakketten die het "
+"voorbeeld importeert, door `Pyodide <https://pyodide.org>`__ voor de browser gecompileerd, van het"
+" openbare CDN ``cdn.jsdelivr.net``; voor een grafiek wordt ook Plotly daarvandaan geladen. Uw "
+"browser vraagt deze bestanden dan op bij dat CDN, voor enkele pakketten bij ``pypi.org``, en voor "
+"elke dataset die het voorbeeld leest bij ``openmv.net``. Die diensten zien het verzoek dus zoals "
+"bij elk ander bestand dat ze leveren. De code draait in uw browsertabblad: er worden nergens code,"
+" gegevens of uitvoer naartoe gestuurd, en de gedownloade bestanden blijven alleen in de gewone "
+"cache van uw browser."
+
+#: privacy.rst
+msgid "Opt out"
+msgstr "Afmelden"
+
+#: privacy.rst
+msgid ""
+"The pixel honours your browser's *Do Not Track* setting: enable DNT and no event of any kind is "
+"sent. Self-hosted copies of this book do not phone home — the script short-circuits on "
+"``localhost``, ``127.0.0.1``, and ``file://`` URLs."
+msgstr ""
+"De telpixel respecteert de instelling *Do Not Track* (niet volgen) van uw browser: als u DNT "
+"inschakelt, wordt er geen enkele gebeurtenis verzonden. Kopieën van dit boek die u zelf host, "
+"sturen geen gegevens naar ons: het script stopt meteen bij URL's met ``localhost``, ``127.0.0.1`` "
+"en ``file://``."
+
+#: privacy.rst
+msgid "Questions or concerns: please open an issue at https://github.com/kgdunn/pid-book/issues."
+msgstr "Vragen of zorgen: open een issue op https://github.com/kgdunn/pid-book/issues."

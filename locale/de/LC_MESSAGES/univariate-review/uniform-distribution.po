@@ -1,0 +1,67 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/uniform-distribution.rst
+msgid "Uniform distribution"
+msgstr "Gleichverteilung"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`uniform distribution` arises when an observation's value is equally as likely to occur "
+"as all the other options of the recorded values. The classic example are dice: each face of a die "
+"is equally as likely to show up as any of the other faces. This forms a :index:`discrete, uniform "
+"distribution <single: uniform distribution; discrete>`."
+msgstr ""
+"Eine :index:`Gleichverteilung <uniform distribution>` liegt vor, wenn jeder der möglichen Werte "
+"einer Beobachtung mit der gleichen Wahrscheinlichkeit auftritt. Das klassische Beispiel sind "
+"Würfel: Jede Seite eines Würfels erscheint mit der gleichen Wahrscheinlichkeit wie jede andere "
+"Seite. Das ergibt eine :index:`diskrete Gleichverteilung <single: uniform distribution; "
+"discrete>`."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"The histogram for an event with 4 possible outcomes that are uniformly distributed is shown below."
+" Notice that the *sample* histogram will not necessarily have equal bar heights for all categories"
+" (bins), especially for small sample sizes."
+msgstr ""
+"Unten ist das Histogramm für ein Ereignis mit 4 möglichen Ergebnissen gezeigt, die gleichverteilt "
+"sind. Beachten Sie, dass das Histogramm einer *Stichprobe* nicht unbedingt für alle Kategorien "
+"(Klassen) gleich hohe Balken hat, besonders bei kleinem Stichprobenumfang."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A bar plot of the number of defects of four types, for 1000 defects in total: 244 of type A, 256 "
+"of type B, 246 of type C and 254 of type D. The four bars have almost the same height, but not "
+"exactly."
+msgstr ""
+"Ein Balkendiagramm der Anzahl der Fehler von vier Arten, für insgesamt 1000 Fehler: 244 der Art A,"
+" 256 der Art B, 246 der Art C und 254 der Art D. Die vier Balken sind fast gleich hoch, aber nicht"
+" genau."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"You can simulate uniformly distributed random numbers in most software packages. As an example, to"
+" generate 50 uniformly distributed random *integers* between 2 and 10, inclusive:"
+msgstr ""
+"Gleichverteilte Zufallszahlen lassen sich in den meisten Softwarepaketen simulieren. So erzeugt "
+"man zum Beispiel 50 gleichverteilte zufällige *ganze Zahlen* zwischen 2 und 10 (beide "
+"eingeschlossen):"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when"
+" there is equal probability of every measurement occurring within a given lower- and upper-bound. "
+"This sort of phenomenon is not often found in practice. Usually, continuous measurements follow "
+"some other distribution, of which we will discuss the normal and :math:`t`-distribution next."
+msgstr ""
+"Eine :index:`stetige Gleichverteilung <single: uniform distribution; continuous>` liegt vor, wenn "
+"jeder Messwert zwischen einer gegebenen Untergrenze und Obergrenze mit der gleichen "
+"Wahrscheinlichkeit auftritt. In der Praxis kommt das nicht oft vor. Meist folgen stetige Messwerte"
+" einer anderen Verteilung; als Nächstes behandeln wir davon die Normalverteilung und die "
+":math:`t`-Verteilung."

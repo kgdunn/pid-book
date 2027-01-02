@@ -1,0 +1,1963 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A mixed-level split-plot design with a profile response"
+msgstr "프로파일 반응을 가진 혼합 수준 분할구 설계"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"This case study draws the :ref:`design-and-analysis-of-experiments <SECTION-design-analysis-"
+"experiments>` and :ref:`latent-variable-modelling <SECTION_latent_variable_modelling>` chapters "
+"together on one problem and carries it from the first design decision to the final answer. A "
+"laboratory has a working colour reagent, under review on cost and stability, and five candidate "
+"replacements. **The question is which candidate develops colour the same way as the incumbent, and"
+" at what process settings.** Answering it needs both a design that can support the model, and a "
+"model that fits a curve rather than a single number."
+msgstr ""
+"이 사례 연구는 :ref:`실험의 설계와 분석 <SECTION-design-analysis-experiments>`\\ 에 대한 장과 :ref:`잠재변수 모형화 "
+"<SECTION_latent_variable_modelling>`\\ 에 대한 장을 하나의 문제에서 함께 사용하며, 첫 설계 결정부터 마지막 답까지 이어집니다. 한 실험실에서 "
+"사용 중인 발색 시약이 비용과 안정성 때문에 재검토되고 있으며, 이를 대신할 후보가 다섯 가지 있습니다. **질문은 어느 후보가, 어떤 공정 설정에서, 현재 사용 중인 시약과 "
+"같은 방식으로 발색하는가입니다.** 이 질문에 답하려면 모형을 뒷받침할 수 있는 설계와, 수 하나가 아니라 곡선을 적합하는 모형이 모두 필요합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The design is a sixty-run split-plot over a six-level categorical factor, the compound, and four "
+"continuous process factors, built with the :ref:`information matrix <DOE-optimal-designs>`, the "
+":ref:`coordinate-exchange search <DOE-exchange-algorithms>`, a :ref:`categorical factor with "
+"several levels <DOE-categorical-factors>`, and hard-to-change factors that force the run order. "
+"The response is a ten-point colour-development curve, modelled with projection to latent "
+"structures so the correlated time points are fitted jointly. From there the study checks if each "
+"continuous factor interacts with the chemical compound, describes the curves by the few shapes "
+"they differ in, inverts the model to read which candidate reaches the incumbent's curve and at "
+"what settings, and closes on what it would take to bring a seventh compound into the same model."
+msgstr ""
+"설계는 실험이 예순 번인 분할구 설계이며, 수준이 여섯 개인 범주형 요인(화합물)과 네 개의 연속형 공정 요인을 대상으로 합니다. 이 설계를 만드는 데에는 :ref:`정보 행렬"
+" <DOE-optimal-designs>`, :ref:`좌표 교환 탐색 <DOE-exchange-algorithms>`, :ref:`수준이 여러 개인 범주형 요인 <DOE-"
+"categorical-factors>`, 그리고 실험 순서를 제한하는 바꾸기 어려운 요인을 사용합니다. 반응은 열 개의 점으로 이루어진 발색 곡선이며, 서로 상관된 시점들을 "
+"함께 적합하도록 잠재구조 투영으로 모형화합니다. 그다음에는 각 연속형 요인이 화합물과 교호작용을 하는지 확인하고, 곡선들이 서로 다른 점을 몇 가지 모양으로 나타내고, 모형을 "
+"역산하여 어느 후보가 현재 시약의 곡선에 어떤 설정에서 도달하는지 알아봅니다. 마지막으로 일곱 번째 화합물을 같은 모형에 넣으려면 무엇이 필요한지 살펴봅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The worked example runs end to end with the ``process_improve`` library."
+msgstr "이 풀이 예제는 처음부터 끝까지 ``process_improve`` 라이브러리로 실행됩니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The problem"
+msgstr "문제"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"An analytical laboratory develops a coloured metal-chelate complex using an arylazo *chromogen*, "
+"and reads the depth of colour as absorbance at the complex's maximum-absorbance wavelength. The "
+"colour is not read once: it is followed as it develops, logging absorbance at ten equally spaced "
+"time points from mixing to plateau, so each run yields a ten-point **colour-development curve**. "
+"Two reagents can reach the same absorbance at the plateau yet differ in whether the colour keeps "
+"drifting at long times, so the whole curve, not its endpoint, is the response."
+msgstr ""
+"한 분석 실험실에서는 아릴아조 **발색제**\\ (*chromogen*)를 사용하여 색이 있는 금속 킬레이트 착물을 만들고, 이 착물의 흡광도가 최대가 되는 파장에서 색의 "
+"짙기를 흡광도로 읽습니다. 색을 한 번만 읽는 것이 아니라 색이 나타나는 과정을 따라가면서, 혼합할 때부터 평탄 구간에 이를 때까지 같은 간격의 열 개 시점에서 흡광도를 "
+"기록합니다. 따라서 각 실험에서 열 개의 점으로 이루어진 **발색 곡선**\\ 을 얻습니다. 두 시약이 평탄 구간에서 같은 흡광도에 이르더라도, 긴 시간이 지난 뒤에 색이 계속"
+" 변하는지는 서로 다를 수 있습니다. 따라서 반응은 곡선의 끝점이 아니라 곡선 전체입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The incumbent chromogen works but is under review on cost and shelf-stability grounds. Five "
+"cheaper candidate analogs are screened against it. The categorical factor is therefore the "
+"compound identity, at six levels, a reference plus five analogs of one scaffold: three carry a "
+"single substituent (B, D and E), and two replace the pyridine ring with another heteroaryl ring (C"
+" and F):"
+msgstr ""
+"현재 사용 중인 발색제는 문제없이 작동하지만, 비용과 보관 안정성 때문에 재검토되고 있습니다. 더 저렴한 후보 유사체 다섯 가지를 이 발색제와 비교하여 선별합니다. 따라서 "
+"범주형 요인은 화합물의 종류이며, 수준은 여섯 개, 즉 기준 화합물 하나와 같은 골격을 가진 유사체 다섯 가지입니다. 세 가지(B, D, E)에는 치환기가 하나 있고, 두 "
+"가지(C와 F)에서는 피리딘 고리가 다른 헤테로아릴 고리로 바뀌어 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The six chromogens (categorical factor ``compound``)"
+msgstr "여섯 가지 발색제(범주형 요인 ``compound``)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Level"
+msgstr "수준"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Chromogen"
+msgstr "발색제"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)benzene-1,3-diol (reference / incumbent)"
+msgstr "4-(2-pyridylazo)benzene-1,3-diol(기준 / 현재 사용 중)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)-6-methylbenzene-1,3-diol"
+msgstr "4-(2-pyridylazo)-6-methylbenzene-1,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-thiazolylazo)benzene-1,3-diol"
+msgstr "4-(2-thiazolylazo)benzene-1,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-pyridylazo)-6-chlorobenzene-1,3-diol"
+msgstr "4-(2-pyridylazo)-6-chlorobenzene-1,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(5-methyl-2-pyridylazo)benzene-1,3-diol"
+msgstr "4-(5-methyl-2-pyridylazo)benzene-1,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "4-(2-quinolylazo)benzene-1,3-diol"
+msgstr "4-(2-quinolylazo)benzene-1,3-diol"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four continuous process factors act alongside the compound. Two of them, the co-solvent fraction "
+"and the temperature, are slow to reset between runs (the co-solvent needs re-equilibration, the "
+"bath needs to settle), so a fully randomized order is impractical and the design is run as a "
+"split-plot: the two hard-to-change factors are held over a block of runs (a whole plot) while the "
+"easy-to-change factors are reset within it. Switching between compounds is quick, just a different"
+" reagent, so the compound is an easy-to-change factor and is reset freely within each whole plot "
+"rather than held across it."
+msgstr ""
+"화합물과 함께 네 개의 연속형 공정 요인이 작용합니다. 그 가운데 공용매 분율과 온도는 실험과 실험 사이에 다시 설정하는 데 시간이 걸립니다(공용매는 다시 평형에 이르러야 "
+"하고, 항온조는 안정되어야 합니다). 따라서 완전히 무작위화한 순서는 현실적이지 않으며, 이 설계는 분할구(*split-plot*)로 진행합니다. 바꾸기 어려운 두 요인은 한 "
+"묶음의 실험(주구, *whole plot*) 동안 고정하고, 바꾸기 쉬운 요인은 그 안에서 다시 설정합니다. 화합물을 바꾸는 것은 시약만 바꾸면 되므로 빠릅니다. 따라서 "
+"화합물은 바꾸기 쉬운 요인이며, 주구 전체에서 고정하지 않고 각 주구 안에서 자유롭게 다시 설정합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The four continuous factors"
+msgstr "네 개의 연속형 요인"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Factor"
+msgstr "요인"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Low"
+msgstr "낮은 수준"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "High"
+msgstr "높은 수준"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Change cost"
+msgstr "바꾸는 비용"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Concentration"
+msgstr "농도"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "2 µmol/L"
+msgstr "2 µmol/L"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "8 µmol/L"
+msgstr "8 µmol/L"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "easy"
+msgstr "쉬움"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent fraction"
+msgstr "공용매 분율"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "hard"
+msgstr "어려움"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Temperature"
+msgstr "온도"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The study has five questions. The first three ask whether a process factor acts *differently* "
+"depending on which compound is used, that is, whether there is a compound-by-factor interaction on"
+" colour intensity, for the co-solvent, the pH, and the temperature in turn. The fourth asks which "
+"chemical compound's colour-development *shape* stays closest to the reference. The fifth asks "
+"which changes to the process settings bring each compound's curve closest to the reference curve."
+msgstr ""
+"이 연구에는 다섯 가지 질문이 있습니다. 처음 세 질문은 어떤 화합물을 사용하는지에 따라 공정 요인이 **다르게** 작용하는지, 즉 색의 강도에 대해 화합물과 요인의 교호작용이"
+" 있는지를 공용매, pH, 온도에 대해 차례로 묻습니다. 네 번째는 어느 화합물의 발색 곡선의 **모양**\\ 이 기준 화합물과 가장 가까운지 묻습니다. 다섯 번째는 공정 "
+"설정을 어떻게 바꾸면 각 화합물의 곡선이 기준 곡선에 가장 가까워지는지 묻습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Building the design"
+msgstr "설계 만들기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A categorical factor enters the model through indicator columns, as set out in the "
+":ref:`categorical-factor section <DOE-categorical-factors>`, and a squared term on such a factor "
+"is meaningless (an indicator equals its own square). The library builds the right model "
+"automatically when the factor is declared categorical: the continuous factors get their quadratic "
+"terms, the compound enters as a main effect plus its interactions, and no square is attempted on "
+"the compound. The whole design is one call to ``generate_design`` with "
+"``design_type=\"i_optimal\"``, a run ``budget``, the ``hard_to_change`` factors and "
+"``model_type=\"quadratic\"``."
+msgstr ""
+":ref:`범주형 요인에 대한 절 <DOE-categorical-factors>`\\ 에서 설명했듯이, 범주형 요인은 지시 변수 열로 모형에 들어갑니다. 이런 요인의 제곱항은 "
+"의미가 없습니다(지시 변수는 제곱해도 자기 자신과 같습니다). 요인을 범주형으로 지정하면 라이브러리가 알맞은 모형을 자동으로 만듭니다. 연속형 요인에는 제곱항이 들어가고, "
+"화합물은 주효과와 교호작용으로 들어가며, 화합물의 제곱항은 만들지 않습니다. 설계 전체는 ``generate_design``\\ 을 한 번 호출하여 얻으며, 이때 "
+"``design_type=\"i_optimal\"``, 실험 횟수인 ``budget``, 바꾸기 어려운 요인인 ``hard_to_change``, 그리고 "
+"``model_type=\"quadratic\"``\\ 을 지정합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The worked example uses ``process_improve`` (``pip install process-improve``). Its coordinate "
+"exchange builds the split-plot design directly: it sets the hard-to-change factors once per whole "
+"plot, and chooses the runs for a model in which the runs of one whole plot share an error, with "
+"half the variance of the run-to-run error."
+msgstr ""
+"이 풀이 예제는 ``process_improve``\\ 를 사용합니다(``pip install process-improve``). 이 라이브러리의 좌표 교환은 분할구 설계를 "
+"직접 만듭니다. 바꾸기 어려운 요인은 주구마다 한 번씩 설정하고, 한 주구의 실험들이 하나의 오차를 공유하는 모형에 대해 실험을 선택합니다. 이 공유하는 오차의 분산은 실험과 "
+"실험 사이의 오차 분산의 절반입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The sixty runs spread evenly across the six compounds, ten per compound, and the continuous "
+"factors fill the coded range. The design has 20 whole plots of three consecutive runs each (its "
+"``WholePlot`` column), and the hard-to-change factors hold their level within a whole plot, the "
+"grouping a split-plot is meant to produce. Two consecutive whole plots can share the level of a "
+"hard-to-change factor, which is why these factors change 16 and 14 times and not 19 times; the "
+"factor is still reset between such whole plots, so that each whole plot has its own whole-plot "
+"error."
+msgstr ""
+"예순 번의 실험은 여섯 화합물에 화합물마다 열 번씩 고르게 나누어지고, 연속형 요인은 코드화 범위를 채웁니다. 이 설계에는 연속된 실험 세 번으로 이루어진 주구가 20개 "
+"있습니다(``WholePlot`` 열). 바꾸기 어려운 요인은 한 주구 안에서 수준을 유지하며, 이렇게 묶는 것이 분할구 설계의 목적입니다. 연속된 두 주구에서 바꾸기 어려운 "
+"요인의 수준이 같을 수도 있습니다. 그래서 이 요인들은 19번이 아니라 16번과 14번 바뀝니다. 이런 주구 사이에서도 요인을 다시 설정하므로, 각 주구는 자체의 주구 오차를 "
+"가집니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two step plots of coded level against run order for the sixty runs. Top: the co-solvent and the "
+"temperature each hold a level for several runs at a time. Bottom: the concentration and the pH "
+"change at most runs."
+msgstr ""
+"예순 번의 실험에 대해, 실험 순서에 따른 코드화 수준을 나타낸 두 개의 계단 그림. 위: 공용매와 온도는 각각 한 수준을 몇 번의 실험 동안 유지합니다. 아래: 농도와 pH는"
+" 대부분의 실험에서 바뀝니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The split-plot run order. The two hard-to-change factors (top) hold their level over blocks of "
+"runs, changing 16 and 14 times across the sixty runs; the two easy-to-change factors (bottom) are "
+"reset at most runs, changing 44 and 42 times. The thin vertical lines separate the 20 whole plots."
+msgstr ""
+"분할구 설계의 실험 순서. 바꾸기 어려운 두 요인(위)은 여러 실험의 묶음 동안 수준을 유지하며, 예순 번의 실험에서 16번과 14번 바뀝니다. 바꾸기 쉬운 두 요인(아래)은 "
+"대부분의 실험에서 다시 설정하며, 44번과 42번 바뀝니다. 가는 세로선은 20개의 주구를 구분합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Judging the design before running it"
+msgstr "실험하기 전에 설계 평가하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Before a single experiment is even run, the design can be scored on how well it will support the "
+"model, using ``evaluate_design`` on the same quadratic model. The prediction variance at a point "
+"in the factor region is the variance of the model's predicted response there, in units of the "
+"error variance :math:`\\sigma^2`. The scores below treat the sixty runs as independent: "
+"``evaluate_design`` is called without the whole-plot error that the construction of the design "
+"assumed."
+msgstr ""
+"실험을 한 번도 하기 전에, 같은 이차 모형에 ``evaluate_design``\\ 을 사용하여 이 설계가 모형을 얼마나 잘 뒷받침하는지 점수를 매길 수 있습니다. 요인 "
+"영역의 한 점에서의 예측 분산은 그 점에서 모형이 예측한 반응의 분산이며, 오차 분산 :math:`\\sigma^2`\\ 을 단위로 나타냅니다. 아래의 점수는 예순 번의 실험을"
+" 서로 독립인 것으로 다룹니다. 설계를 만들 때 가정했던 주구 오차 없이 ``evaluate_design``\\ 을 호출했습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The **average prediction variance** averages it over the whole factor region; lower is better. The"
+" I-optimal criterion minimizes this average, here in the version that includes the whole-plot "
+"error."
+msgstr ""
+"**평균 예측 분산**\\ 은 예측 분산을 요인 영역 전체에서 평균한 것이며, 낮을수록 좋습니다. I-최적 기준은 이 평균을 최소화하며, 여기서는 주구 오차를 포함한 형태를 "
+"사용했습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space (FDS) curve <DOE-fds-plot>` shows how the prediction variance "
+"is distributed, from the best-predicted point to the worst, on the same scale."
+msgstr ""
+":ref:`설계 공간 비율(FDS) 곡선 <DOE-fds-plot>`\\ 은 예측이 가장 정밀한 점에서 가장 나쁜 점까지 예측 분산이 어떻게 분포하는지를 같은 척도로 보여 "
+"줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The :ref:`D-efficiency <DOE-judging-and-comparing-designs>` summarises the information determinant"
+" :math:`|\\mathbf{X}^T\\mathbf{X}|`, and the G-efficiency the single worst-predicted point; higher"
+" is better for both."
+msgstr ""
+":ref:`D-효율 <DOE-judging-and-comparing-designs>`\\ 은 정보 행렬식 :math:`|\\mathbf{X}^T\\mathbf{X}|`\\ 를 "
+"요약하고, G-효율은 예측이 가장 나쁜 점 하나를 요약합니다. 둘 다 높을수록 좋습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The two efficiencies are normalized per run and differently from each other, so they are read down"
+" a column rather than across the row: D-efficiency scales as "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N`, and G-efficiency as :math:`100\\,p/(N "
+"v_\\text{max})`, with :math:`p` model terms, :math:`N` runs and :math:`v_\\text{max}` the largest "
+"prediction variance. The six-level compound is in :ref:`orthogonal coding <DOE-orthogonal-"
+"coding>`, so that a design running every compound equally often would score 100; the code says so "
+"with ``categorical_coding=\"orthogonal\"``, so the scores do not depend on the library's default."
+msgstr ""
+"두 효율은 실험 한 번당으로 정규화하며, 그 방법이 서로 다릅니다. 따라서 행을 따라 가로로 비교하지 않고 열을 따라 세로로 읽습니다. D-효율은 "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N`, G-효율은 :math:`100\\,p/(N v_\\text{max})`\\ 로 "
+"계산하며, :math:`p`\\ 는 모형 항의 수, :math:`N`\\ 은 실험 횟수, :math:`v_\\text{max}`\\ 는 가장 큰 예측 분산입니다. 수준이 여섯 "
+"개인 화합물은 :ref:`직교 코딩 <DOE-orthogonal-coding>`\\ 으로 나타내어, 모든 화합물을 같은 횟수로 실험하는 설계가 100점이 되게 합니다. "
+"코드에서는 ``categorical_coding=\"orthogonal\"``\\ 로 이를 지정하므로, 점수는 라이브러리의 기본값에 좌우되지 않습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Scoring the :ref:`I-optimal and D-optimal designs <DOE-optimal-designs>` at 48 and 60 runs lays "
+"out the trade-off. The I-optimal criterion minimizes the average prediction variance, and the "
+"D-optimal criterion maximizes the joint precision of all coefficients in the model, so each design"
+" leads on its own criterion: at both run counts the D-optimal design has the higher D-efficiency, "
+"and the I-optimal design has the lower average prediction variance."
+msgstr ""
+"실험이 48번과 60번인 :ref:`I-최적 설계와 D-최적 설계 <DOE-optimal-designs>`\\ 에 점수를 매기면 절충 관계가 드러납니다. I-최적 기준은 평균 "
+"예측 분산을 최소화하고, D-최적 기준은 모형에 있는 모든 계수를 함께 추정하는 정밀도를 최대화합니다. 따라서 각 설계는 자기 기준에서 앞섭니다. 두 실험 횟수 모두에서 "
+"D-효율은 D-최적 설계가 더 높고, 평균 예측 분산은 I-최적 설계가 더 낮습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design quality by criterion and run count (quadratic model)"
+msgstr "기준과 실험 횟수에 따른 설계의 품질(이차 모형)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design"
+msgstr "설계"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` D-eff"
+msgstr ":math:`\\uparrow` D-효율"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` Average prediction variance"
+msgstr ":math:`\\downarrow` 평균 예측 분산"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` G-eff"
+msgstr ":math:`\\uparrow` G-효율"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` FDS median"
+msgstr ":math:`\\downarrow` FDS 중앙값"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\downarrow` FDS max"
+msgstr ":math:`\\downarrow` FDS 최댓값"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "I-optimal, n = 60"
+msgstr "I-최적, n = 60"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "I-optimal, n = 48"
+msgstr "I-최적, n = 48"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "D-optimal, n = 60"
+msgstr "D-최적, n = 60"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "D-optimal, n = 48"
+msgstr "D-최적, n = 48"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four curves of the prediction variance against the fraction of the design space: an I-optimal and "
+"a D-optimal design, each with 60 and with 48 runs. Each curve rises slowly and then steeply near a"
+" fraction of 1.0. Over most of the range the I-optimal design with 60 runs is the lowest and the "
+"D-optimal design with 48 runs the highest."
+msgstr ""
+"설계 공간의 비율에 대한 예측 분산의 곡선 네 개: I-최적 설계와 D-최적 설계, 각각 실험이 60번인 것과 48번인 것. 각 곡선은 천천히 올라가다가 비율 1.0 근처에서 "
+"가파르게 올라갑니다. 대부분의 구간에서 실험이 60번인 I-최적 설계가 가장 낮고 실험이 48번인 D-최적 설계가 가장 높습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Fraction-of-design-space curves. Each curve reads as the fraction of the region (horizontal) whose"
+" prediction variance, in units of :math:`\\sigma^2`, is at or below a given level (vertical). The "
+"I-optimal design at 60 runs is lowest over most of the region; near the worst-case (right) end the"
+" D-optimal design at 60 runs edges below it, matching its higher G-efficiency. The D-optimal "
+"design at 48 runs is highest over almost all of the region. Only at the worst-predicted points "
+"near the region's edge does the I-optimal design at 48 runs rise steeply past it."
+msgstr ""
+"설계 공간 비율 곡선. 각 곡선은 :math:`\\sigma^2`\\ 을 단위로 한 예측 분산이 주어진 수준(세로축) 이하인 영역의 비율(가로축)을 나타냅니다. 영역의 "
+"대부분에서 실험이 60번인 I-최적 설계가 가장 낮습니다. 최악의 경우에 가까운 오른쪽 끝에서는 실험이 60번인 D-최적 설계가 그보다 조금 낮아지며, 이는 이 설계의 "
+"G-효율이 더 높은 것과 일치합니다. 실험이 48번인 D-최적 설계는 영역의 거의 전체에서 가장 높습니다. 영역의 경계 근처에 있는, 예측이 가장 나쁜 점들에서만 실험이 "
+"48번인 I-최적 설계가 가파르게 올라가 이를 넘어섭니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The purpose here is to predict and compare colour across the whole factor region, not to estimate "
+"a single coefficient as precisely as possible, so the I-optimal criterion matches the goal, and "
+"the sixty-run design is carried forward. The forty-eight-run designs cost twelve fewer runs, and "
+"have a higher average and worst-case prediction variance under both criteria."
+msgstr ""
+"여기서의 목적은 계수 하나를 가능한 한 정밀하게 추정하는 것이 아니라, 요인 영역 전체에서 색을 예측하고 비교하는 것입니다. 따라서 I-최적 기준이 목적에 맞으며, 실험이 예순"
+" 번인 설계로 계속 진행합니다. 실험이 마흔여덟 번인 설계들은 실험이 열두 번 적지만, 두 기준 모두에서 평균 예측 분산과 최악의 경우 예측 분산이 더 높습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The two run counts also differ in the errors they can estimate. Under the quadratic model the "
+"sixty-run design leaves 20 residual degrees of freedom: 14 between its 20 whole plots, and 6 "
+"within them, which estimate the run-to-run error. The forty-eight-run designs leave 8, all between"
+" their 16 whole plots, so they give no estimate of the run-to-run error."
+msgstr ""
+"두 실험 횟수는 추정할 수 있는 오차도 다릅니다. 이차 모형에서 실험이 예순 번인 설계에는 잔차 자유도가 20 남습니다. 14는 20개의 주구 사이에, 6은 주구 안에 있으며,"
+" 뒤의 것으로 실험과 실험 사이의 오차를 추정합니다. 실험이 마흔여덟 번인 설계들에는 잔차 자유도가 8 남지만 모두 16개의 주구 사이에 있으므로, 실험과 실험 사이의 오차를 "
+"추정할 수 없습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The colour-development response"
+msgstr "발색 반응"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each run produces a ten-point curve. For this worked example the curves are generated from a known"
+" ground truth: the colour amplitude is a compound-specific linear function of the coded factors, "
+"and the curve shape is a common rise-to-plateau plus a compound-specific late drift. Compound A, "
+"the reference, has no late drift; the analogs drift by varying amounts."
+msgstr ""
+"각 실험에서 열 개의 점으로 이루어진 곡선을 얻습니다. 이 풀이 예제의 곡선은 미리 알고 있는 참 모형(*ground truth*)에서 생성한 것입니다. 색의 진폭은 코드화한 "
+"요인들의 선형 함수이며 그 함수는 화합물마다 다릅니다. 곡선의 모양은 공통된 상승 및 평탄 형태에, 화합물마다 다른 후기 드리프트를 더한 것입니다. 기준인 화합물 A에는 후기 "
+"드리프트가 없고, 유사체들은 서로 다른 크기로 드리프트합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The reading at ``t0`` is taken at mixing, before any colour forms, so it holds only measurement "
+"noise. The models below use the nine developed readings, ``t1`` to ``t9``."
+msgstr ""
+"``t0``\\ 의 측정값은 혼합할 때, 색이 나타나기 전에 얻은 것이므로 측정 잡음만 들어 있습니다. 아래의 모형들은 색이 나타난 아홉 개의 측정값 ``t1``\\ 에서 "
+"``t9``\\ 까지를 사용합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The mean curves share the early rise and separate at long times. Compounds A and B plateau "
+"together and stay flat, while C, D and E keep climbing and F settles slightly lower. That late-"
+"time spread is the shape difference the fourth question is about, and it is invisible in the "
+"endpoint alone."
+msgstr ""
+"평균 곡선들은 초기의 상승은 같고 시간이 지나면서 서로 벌어집니다. 화합물 A와 B는 함께 평탄 구간에 이르러 그대로 유지되지만, C, D, E는 계속 올라가고 F는 조금 더 "
+"낮은 곳에 머뭅니다. 후기의 이러한 벌어짐이 네 번째 질문에서 묻는 모양의 차이이며, 끝점만 보아서는 알 수 없습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Six curves of mean absorbance against time point, from 0 to 9, one curve per chromogen, A to F. "
+"The curves rise together to about 0.9 at time point 4 and then separate: at time point 9 they lie "
+"between about 0.9, for F, and about 1.3, for E."
+msgstr ""
+"0에서 9까지의 시점에 대해 그린 평균 흡광도 곡선 여섯 개. A에서 F까지 발색제마다 곡선이 하나씩 있습니다. 곡선들은 시점 4에서 약 0.9까지 함께 올라간 다음 "
+"벌어집니다. 시점 9에서는 약 0.9(F)에서 약 1.3(E) 사이에 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Mean colour-development curve for each chromogen (A to C solid, D to F dashed). The curves rise "
+"together to about the fourth time point, then diverge: the reference A and the analog B level off "
+"close together, while C, D and E keep developing colour and F drifts down."
+msgstr ""
+"각 발색제의 평균 발색 곡선(A에서 C는 실선, D에서 F는 파선). 곡선들은 네 번째 시점 무렵까지 함께 올라간 다음 갈라집니다. 기준인 A와 유사체 B는 서로 가까운 곳에서"
+" 평탄해지지만, C, D, E는 계속 색이 짙어지고 F는 아래로 드리프트합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Modelling the profile with PLS"
+msgstr "PLS로 프로파일 모형화하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A ten-point curve has ten correlated responses, so a separate regression per time point would "
+"ignore that the points move together. A projection-to-latent-structures (PLS) model regresses all "
+"ten at once against the factors, using a few latent components that capture the shared movement."
+msgstr ""
+"열 개의 점으로 이루어진 곡선에는 서로 상관된 반응이 열 개 있습니다. 따라서 시점마다 따로 회귀를 하면 점들이 함께 움직인다는 사실을 무시하게 됩니다. 잠재구조 투영(PLS)"
+" 모형은 함께 나타나는 움직임을 포착하는 몇 개의 잠재 성분을 사용하여, 열 개의 반응을 한꺼번에 요인들에 대해 회귀시킵니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The factor block ``X`` has to be fully numeric, so the six-level compound is expanded into "
+"indicator columns, one per level: each run takes a single 1 in the column for its compound and 0 "
+"in the others."
+msgstr ""
+"요인 블록 ``X``\\ 는 모두 수치여야 하므로, 수준이 여섯 개인 화합물을 수준마다 하나씩의 지시 변수 열로 펼칩니다. 각 실험은 자기 화합물의 열에서만 1이고 나머지 "
+"열에서는 0입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Indicator coding of the six compound levels"
+msgstr "여섯 화합물 수준의 지시 변수 코딩"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Compound"
+msgstr "화합물"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"All six indicators cannot enter the model alongside the intercept: they sum to one in every row, "
+"so one is redundant and :math:`\\mathbf{X}^T\\mathbf{X}` is singular (the :ref:`categorical-factor"
+" section <DOE-categorical-factors>` sets this out). The redundancy is removed in one of two common"
+" ways, and the choice fixes what each compound coefficient means:"
+msgstr ""
+"여섯 개의 지시 변수를 절편과 함께 모두 모형에 넣을 수는 없습니다. 모든 행에서 이들의 합이 1이므로 하나는 불필요하고 "
+":math:`\\mathbf{X}^T\\mathbf{X}`\\ 는 특이행렬이 됩니다(:ref:`범주형 요인에 대한 절 <DOE-categorical-factors>`\\ 에서 "
+"이를 설명합니다). 이 중복은 흔히 두 가지 방법 가운데 하나로 없애며, 어느 것을 선택하는지에 따라 각 화합물 계수의 의미가 정해집니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"*Reference (treatment) coding* drops one level. Taking A as the reference leaves the five columns "
+"B to F; a run of compound A is all zeros (that is, carried by the intercept) across all columns "
+"for B, C, D, E and F. Each coefficient is then that compound's **difference from A**: the change "
+"in colour from switching the chemical to that compound while every continuous factor, the "
+"concentration included, is held at the same value."
+msgstr ""
+"**기준(처리) 코딩**\\ (*reference coding*, *treatment coding*)은 수준 하나를 뺍니다. A를 기준으로 삼으면 B에서 F까지 다섯 개의 열이"
+" 남습니다. 화합물 A의 실험은 B, C, D, E, F의 모든 열에서 0입니다(즉 절편이 A를 나타냅니다). 그러면 각 계수는 그 화합물과 **A의 차이**\\ 입니다. 즉 "
+"농도를 포함한 모든 연속형 요인을 같은 값으로 고정한 채 화학 물질을 그 화합물로 바꿀 때 나타나는 색의 변화입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"*Sum (effects) coding* keeps a contrast for all levels except one (so five of the six compounds "
+"here), with the compound effects constrained to sum to zero across the six levels, so the omitted "
+"compound is the negative sum of the other five. Each compound's coefficient is then its effect "
+"expressed as a difference from a hypothetical average compound (the mean of all six), and a "
+"continuous factor's main effect is its average slope across the six compounds."
+msgstr ""
+"**합(효과) 코딩**\\ (*sum coding*, *effects coding*)은 하나를 제외한 모든 수준에 대한 대비를 남기며(여기서는 여섯 화합물 가운데 다섯 개), "
+"여섯 수준에 걸친 화합물 효과의 합이 0이 되도록 제약합니다. 따라서 생략된 화합물은 나머지 다섯 개의 합에 음의 부호를 붙인 것입니다. 그러면 각 화합물의 계수는 가상의 평균"
+" 화합물(여섯 개 전체의 평균)과의 차이로 나타낸 효과이고, 연속형 요인의 주효과는 여섯 화합물에 걸친 평균 기울기입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Either way five numbers describe the compound. In a full-rank least-squares fit the two codings "
+"give the same predictions, the same :math:`R^2`, and the same interaction tests; only the "
+"coefficients, and their standard errors, change with the choice. A PLS model with fewer components"
+" than columns does depend on the coding, as a :ref:`later section <profile-categorical-coding>` "
+"shows. The main-effects PLS just below uses reference coding (where we drop A); in the interaction"
+" analysis later we will use and show the sum coding."
+msgstr ""
+"어느 쪽이든 다섯 개의 수로 화합물을 나타냅니다. 완전 랭크인 최소제곱 적합에서는 두 코딩의 예측값, :math:`R^2`, 교호작용 검정이 모두 같습니다. 선택에 따라 "
+"달라지는 것은 계수와 그 표준오차뿐입니다. 그러나 :ref:`뒤의 절 <profile-categorical-coding>`\\ 에서 보듯이, 성분이 열보다 적은 PLS 모형은 "
+"코딩에 따라 달라집니다. 바로 아래의 주효과 PLS에서는 A를 빼는 기준 코딩을 사용하고, 뒤의 교호작용 분석에서는 합 코딩을 사용하여 보여 줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The four continuous factors keep their coded :math:`-1` to :math:`+1` values, and the compound "
+"contributes via the five indicators B to F. This is called a main-effects model: each compound "
+"shifts the colour by a fixed amount through its indicator, and the continuous factors act the same"
+" way for every compound. ``PLS(scale=True)`` centres and scales both blocks to unit variance, so "
+"that each reading has the same weight, and returns its predictions on the original absorbance "
+"scale. Two components are enough for a first look at the scores and the "
+":math:`\\mathbf{W}^*`/:math:`\\mathbf{C}` loadings:"
+msgstr ""
+"네 개의 연속형 요인은 :math:`-1`\\ 에서 :math:`+1`\\ 까지의 코드화 값을 그대로 유지하고, 화합물은 B에서 F까지의 다섯 지시 변수로 기여합니다. 이것을 "
+"주효과 모형이라고 합니다. 각 화합물은 자기 지시 변수를 통해 색을 일정한 양만큼 옮기고, 연속형 요인은 모든 화합물에서 같은 방식으로 작용합니다. "
+"``PLS(scale=True)``\\ 는 두 블록을 모두 중심화하고 단위 분산으로 척도화하여 각 측정값의 비중을 같게 하며, 예측값은 원래의 흡광도 척도로 돌려줍니다. "
+"스코어와 :math:`\\mathbf{W}^*`/:math:`\\mathbf{C}` 로딩을 처음 살펴보는 데에는 두 성분이면 충분합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The model reports its own goodness of fit through ``pls.r2_cumulative_``, the cumulative "
+":math:`R^2_Y` as each component is added: 0.86 after the first component and 0.88 after the "
+"second, so one component already captures most of the response variation: the nine readings move "
+"together along a single main direction."
+msgstr ""
+"모형은 자체의 적합도를 ``pls.r2_cumulative_``, 즉 성분을 하나씩 추가할 때의 누적 :math:`R^2_Y`\\ 로 보고합니다. 첫 번째 성분 뒤에는 "
+"0.86, 두 번째 성분 뒤에는 0.88이므로, 성분 하나가 이미 반응 변동의 대부분을 포착합니다. 아홉 개의 측정값은 하나의 주된 방향을 따라 함께 움직입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The score plot places each run in the latent space. The runs spread along the first component, "
+"because the optimal design was chosen to fill the factor region, and the compounds separate along "
+"the second, which the loadings explain. The relationship between the factors and the response is "
+"read instead from the loadings plot, which places the factor weights :math:`\\mathbf{W}^*` and the"
+" response-point weights :math:`\\mathbf{C}` on the same axes. The first component is an amplitude "
+"direction: the concentration sits with the time points from ``t1`` onward at high values in the "
+"first component, because raising the concentration lifts the whole curve. The second component is "
+"a late-development direction: the compound indicators spread along it, with C, D and E (which keep"
+" developing colour) opposite F and B, and the late time point ``t9`` falls on the same side as the"
+" compounds that drift upward. A factor and a response point lying in the same direction means that"
+" factor raises the colour at those times."
+msgstr ""
+"스코어 그림은 각 실험을 잠재 공간에 놓습니다. 최적 설계는 요인 영역을 채우도록 선택한 것이므로 실험들은 첫 번째 성분을 따라 퍼져 있고, 화합물들은 두 번째 성분을 따라 "
+"나누어지며, 이는 로딩으로 설명됩니다. 요인과 반응의 관계는 요인 가중치 :math:`\\mathbf{W}^*`\\ 와 반응 시점 가중치 :math:`\\mathbf{C}`\\"
+" 를 같은 축에 나타낸 로딩 그림에서 읽습니다. 첫 번째 성분은 진폭 방향입니다. 농도를 높이면 곡선 전체가 올라가므로, 농도는 ``t1`` 이후의 시점들과 함께 첫 번째 "
+"성분의 높은 값에 있습니다. 두 번째 성분은 후기 발색 방향입니다. 화합물의 지시 변수들이 이 성분을 따라 퍼져 있으며, 계속 색이 짙어지는 C, D, E는 F와 B의 반대쪽에"
+" 있고, 늦은 시점인 ``t9``\\ 는 위로 드리프트하는 화합물들과 같은 쪽에 있습니다. 어떤 요인과 반응 시점이 같은 방향에 있으면, 그 요인은 그 시점의 색을 짙게 "
+"합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Since reference (treatment) coding is used here, compound A is the baseline: a run of A is all "
+"zeros across the columns for B to F, absorbed into the intercept, so A has no indicator column and"
+" no marker in the loadings plot. Because the model mean-centres each indicator column, a plotted "
+"compound weight, B to F, reflects how that compound's runs differ from the average of all sixty "
+"runs along the component, not its difference from A; only the regression coefficients are "
+"differences from A. Compound A still appears in the score plot, since every run has a score; only "
+"its compound *weight* is absent."
+msgstr ""
+"여기서는 기준(처리) 코딩을 사용하므로 화합물 A가 기준점입니다. A의 실험은 B에서 F까지의 열에서 모두 0이고 절편에 포함되므로, A에는 지시 변수 열이 없고 로딩 그림에 "
+"표식도 없습니다. 모형은 각 지시 변수 열을 평균 중심화합니다. 따라서 그림에 나타난 B에서 F까지의 화합물 가중치는 A와의 차이가 아니라, 그 화합물의 실험들이 성분을 따라 "
+"예순 번의 실험 전체의 평균과 얼마나 다른지를 반영합니다. A와의 차이를 나타내는 것은 회귀계수뿐입니다. 모든 실험에 스코어가 있으므로 화합물 A는 스코어 그림에는 나타나며, "
+"없는 것은 화합물 A의 **가중치**\\ 뿐입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the PLS scores t2 against t1, one point per run, coloured by chromogen; the runs"
+" of chromogen F lie apart at the top, with t2 near 2, and the runs of D and E lie at the bottom. "
+"Right: the weights on component 2 against component 1; the concentration and the time points t1 to"
+" t9 lie near 0.9 on component 1, chromogen F has the largest weight on component 2, and D and E "
+"the most negative."
+msgstr ""
+"두 개의 패널. 왼쪽: t1에 대한 t2의 PLS 스코어. 실험마다 점이 하나씩 있으며 발색제에 따라 색을 달리했습니다. 발색제 F의 실험들은 위쪽, t2가 2 근처인 곳에 "
+"따로 떨어져 있고, D와 E의 실험들은 아래쪽에 있습니다. 오른쪽: 성분 1에 대한 성분 2의 가중치. 농도와 시점 t1에서 t9는 성분 1에서 0.9 근처에 있습니다. 성분 "
+"2의 가중치는 발색제 F가 가장 크고, D와 E가 음수로 가장 작습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the first two PLS scores, one point per run, coloured by chromogen, with the percent of the "
+"response variance each component explains on its axis. Right: the factor weights "
+":math:`\\mathbf{W}^*` and the response-point weights :math:`\\mathbf{C}` on the same axes. "
+"Component 1 is an amplitude direction (concentration with the time points from ``t1`` onward); "
+"component 2 separates the compounds by late-time development, with ``t9`` on the side of C, D and "
+"E, the compounds that keep developing colour. Compound A, the reference level, has no indicator "
+"column and so no point in the loadings panel."
+msgstr ""
+"왼쪽: 처음 두 PLS 스코어. 실험마다 점이 하나씩 있고 발색제에 따라 색을 달리했으며, 각 성분이 설명하는 반응 분산의 백분율을 축에 표시했습니다. 오른쪽: 같은 축에 "
+"나타낸 요인 가중치 :math:`\\mathbf{W}^*`\\ 와 반응 시점 가중치 :math:`\\mathbf{C}`. 성분 1은 진폭 방향입니다(농도와 ``t1`` 이후의 "
+"시점들). 성분 2는 화합물들을 후기 발색에 따라 구분하며, ``t9``\\ 는 계속 색이 짙어지는 화합물인 C, D, E 쪽에 있습니다. 기준 수준인 화합물 A에는 지시 변수"
+" 열이 없으므로 로딩 패널에 점이 없습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Testing the compound-by-factor interactions for colour peak, using two models"
+msgstr "두 가지 모형으로 피크 색에 대한 화합물과 요인의 교호작용 검정하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Now we can ask whether a process factor moves the colour differently for different compounds. "
+"Reducing each curve to its peak absorbance, the largest of its ten readings, gives a single "
+"response. For a compound that drifts upward the peak is most often the last reading, so it carries"
+" the late drift as well as the colour intensity. Two models are fitted to the peak: an analysis of"
+" variance and a PLS regression, both with explicit compound-by-factor interaction terms. The "
+"compound is written with sum-to-zero (effects) coding through ``C(compound, Sum)``, so each "
+"compound effect is a departure from a hypothetical average compound; the formula validator accepts"
+" the patsy contrast helper directly. F-tests on the interaction terms answer the first three "
+"questions, and the two fits are then set side by side on the peak to show they agree."
+msgstr ""
+"이제 공정 요인이 화합물에 따라 색을 다르게 변화시키는지 물을 수 있습니다. 각 곡선을 피크 흡광도, 즉 열 개의 측정값 가운데 가장 큰 값으로 줄이면 반응이 하나가 됩니다. "
+"위로 드리프트하는 화합물에서는 피크가 대부분 마지막 측정값이므로, 피크에는 색의 강도뿐만 아니라 후기 드리프트도 들어 있습니다. 피크에 두 가지 모형, 즉 분산분석과 PLS "
+"회귀를 적합하며, 둘 다 화합물과 요인의 교호작용 항을 명시적으로 포함합니다. 화합물은 ``C(compound, Sum)``\\ 을 통해 합이 0인 (효과) 코딩으로 "
+"나타내므로, 각 화합물 효과는 가상의 평균 화합물에서 벗어난 정도입니다. 수식 검증기는 patsy의 대비 함수를 직접 받아들입니다. 교호작용 항에 대한 F-검정으로 처음 세 "
+"질문에 답한 다음, 두 적합을 피크에서 나란히 비교하여 서로 일치한다는 것을 보입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The analysis treats the sixty runs as independent. That is valid here: the simulation adds no "
+"error for the whole plots, and a split-plot analysis of the same data estimates the variance "
+"between them as zero (the last lines of the code). In a laboratory the runs of a whole plot share "
+"the error of one reset of the co-solvent and the temperature, and the tests of those two factors "
+"need that whole-plot error. Use ``analysis_type=[\"split_plot\"]`` for the tests in that case."
+msgstr ""
+"이 분석은 예순 번의 실험을 서로 독립인 것으로 다룹니다. 여기서는 그렇게 해도 됩니다. 이 모의 데이터에는 주구의 오차를 추가하지 않았고, 같은 데이터를 분할구로 분석하면 "
+"주구 사이의 분산이 0으로 추정됩니다(코드의 마지막 줄들). 실제 실험실에서는 한 주구의 실험들이 공용매와 온도를 한 번 다시 설정할 때의 오차를 공유하며, 이 두 요인을 "
+"검정하려면 그 주구 오차가 필요합니다. 그런 경우의 검정에는 ``analysis_type=[\"split_plot\"]``\\ 을 사용하십시오."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The model explains 99.9% of the variation in peak colour, and all four interaction terms are "
+"significant: the compound-by-pH term is the strongest (:math:`F = 292`), then compound-by-co-"
+"solvent and compound-by-temperature (both :math:`F = 154`), and compound-by-concentration "
+"(:math:`F = 67`). The design was built for a quadratic model, and could have shown curvature. It "
+"shows none: the ten second-order terms of the process factors add nothing (:math:`F = 1.0`), so "
+"they are left out."
+msgstr ""
+"이 모형은 피크 색의 변동 가운데 99.9%를 설명하며, 네 개의 교호작용 항은 모두 유의합니다. 화합물과 pH의 교호작용 항이 가장 강하고(:math:`F = 292`), "
+"다음은 화합물과 공용매, 화합물과 온도(둘 다 :math:`F = 154`), 그다음은 화합물과 농도(:math:`F = 67`)입니다. 이 설계는 이차 모형을 위해 만든 "
+"것이므로 곡률이 있었다면 보여 줄 수 있었지만, 곡률은 나타나지 않습니다. 공정 요인의 이차 항 열 개는 아무것도 더하지 않으므로(:math:`F = 1.0`) 모형에서 "
+"뺐습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "An interaction term is a joint test of five coefficients"
+msgstr "교호작용 항은 다섯 개의 계수에 대한 결합 검정입니다"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each of those interaction terms is not a single coefficient but five. Sum-to-zero coding gives "
+"each of the six compounds a departure from the average, and the sixth is fixed by the other five, "
+"so a compound-by-factor interaction carries five free coefficients, one short of the six "
+"compounds. The F-test is a single joint test of all five at once: it weighs the drop in the "
+"residual sum of squares when the five interaction coefficients are added against the residual that"
+" remains, so a significant F says the compounds' slopes on that factor are not all equal, without "
+"pointing to which compound differs. There is no universal F cutoff: the threshold depends on the "
+"numerator degrees of freedom (five here), the residual degrees of freedom, and the significance "
+"level. All four joint tests clear it well."
+msgstr ""
+"이 교호작용 항들은 각각 계수 하나가 아니라 다섯 개입니다. 합이 0인 코딩에서는 여섯 화합물 각각에 평균에서 벗어난 정도가 하나씩 있으며, 여섯 번째는 나머지 다섯 개로 "
+"정해집니다. 따라서 화합물과 요인의 교호작용에는 화합물의 수인 여섯보다 하나 적은 다섯 개의 자유로운 계수가 있습니다. F-검정은 다섯 개 모두에 대해 한꺼번에 하는 하나의 "
+"결합 검정입니다. 다섯 개의 교호작용 계수를 추가할 때 잔차 제곱합이 줄어드는 양을 남아 있는 잔차와 비교합니다. 따라서 F가 유의하면 그 요인에 대한 화합물들의 기울기가 모두"
+" 같지는 않다는 뜻이며, 어느 화합물이 다른지는 알려 주지 않습니다. F에는 보편적인 기준선이 없습니다. 기준은 분자의 자유도(여기서는 다섯), 잔차 자유도, 유의수준에 따라 "
+"달라집니다. 네 개의 결합 검정은 모두 기준을 충분히 넘습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The first three questions are answered: the co-solvent, the pH and the temperature act differently"
+" across the compounds, which is how the response was constructed. The fourth interaction was not "
+"asked about, and matters as much for what follows: a model with one concentration slope for all "
+"compounds would predict the late readings wrongly. As the :ref:`categorical-factor section <DOE-"
+"categorical-factors>` noted, these interaction terms are also what make a robust operating point "
+"reachable, a setting where the compounds give nearly the same colour."
+msgstr ""
+"처음 세 질문의 답을 얻었습니다. 공용매, pH, 온도는 화합물에 따라 다르게 작용하며, 반응은 실제로 그렇게 만든 것입니다. 네 번째 교호작용은 질문에 없었지만, 이어지는 "
+"내용에서 똑같이 중요합니다. 모든 화합물에 하나의 농도 기울기를 사용하는 모형은 후기의 측정값을 잘못 예측할 것입니다. :ref:`범주형 요인에 대한 절 <DOE-"
+"categorical-factors>`\\ 에서 언급했듯이, 강건한 운전 조건, 즉 화합물들이 거의 같은 색을 내는 설정에 도달할 수 있게 하는 것도 이 교호작용 항들입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The same interaction terms can be modelled with a PLS model, using the peak as its single "
+"response. Building the model matrix from the formula right-hand side (dropping the intercept, "
+"since ``PLS`` centres the columns) and fitting five components, its ``beta_coefficients_`` line up"
+" against the least-squares coefficients term by term:"
+msgstr ""
+"같은 교호작용 항들을 PLS 모형으로도 모형화할 수 있으며, 이때 피크를 유일한 반응으로 사용합니다. 수식의 우변으로 모형 행렬을 만들고(``PLS``\\ 가 열을 중심화하므로"
+" 절편은 뺍니다) 다섯 성분을 적합하면, ``beta_coefficients_``\\ 를 최소제곱 계수와 항마다 맞추어 비교할 수 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The expanded model matrix ``X_int`` has 29 terms: the five compound contrasts, the four process "
+"factors and their twenty interaction columns. Five components are far fewer than that, and yet "
+"every PLS coefficient is within one standard error of its least-squares estimate. The "
+"concentration coefficient (0.39, it raises the peak for every compound) and the pH main effect "
+"(:math:`-0.20`, the average pH slope) are the same in both."
+msgstr ""
+"펼친 모형 행렬 ``X_int``\\ 에는 항이 29개 있습니다. 화합물 대비 다섯 개, 공정 요인 네 개, 그리고 이들의 교호작용 열 스무 개입니다. 다섯 성분은 이보다 훨씬"
+" 적지만, 모든 PLS 계수가 최소제곱 추정치에서 표준오차 하나 이내에 있습니다. 농도의 계수(0.39, 모든 화합물에서 피크를 높입니다)와 pH의 "
+"주효과(:math:`-0.20`, pH의 평균 기울기)는 두 모형에서 같습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The five largest and five smallest least-squares coefficients, with the five-component PLS "
+"estimate beside each and the least-squares standard error, t-statistic, and p-value (the nineteen "
+"middle terms are omitted):"
+msgstr ""
+"가장 큰 최소제곱 계수 다섯 개와 가장 작은 다섯 개를, 성분이 다섯 개인 PLS의 추정치, 그리고 최소제곱의 표준오차, t-통계량, p-값과 함께 나타냈습니다(가운데의 항 "
+"열아홉 개는 생략했습니다)."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "PLS and least-squares coefficients for the peak colour intensity (largest and smallest)"
+msgstr "피크 색 강도에 대한 PLS 계수와 최소제곱 계수(가장 큰 것과 가장 작은 것)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Term"
+msgstr "항"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Least squares"
+msgstr "최소제곱"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Std. error"
+msgstr "표준오차"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "p-value"
+msgstr "p-값"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "(19 terms omitted)"
+msgstr "(항 19개 생략)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A dot plot of the 29 model coefficients for the peak colour intensity, sorted from the largest at "
+"the top to the most negative at the bottom. Each row shows the least-squares estimate as a dot "
+"with a band of one standard error, and the PLS estimate as a cross. The coefficient of the "
+"concentration is the largest, near 0.4, and that of the pH the most negative, near -0.2."
+msgstr ""
+"피크 색 강도에 대한 모형 계수 29개의 점 그림. 맨 위의 가장 큰 계수에서 맨 아래의 가장 작은 계수(음수)까지 정렬했습니다. 각 행은 최소제곱 추정치를 표준오차 하나의 "
+"띠가 있는 점으로, PLS 추정치를 십자로 나타냅니다. 농도의 계수가 약 0.4로 가장 크고, pH의 계수가 약 -0.2로 가장 작습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Coefficients for the peak colour intensity from ordinary least squares and from PLS with five "
+"components, fitted to the same interaction model under sum coding. The bands are :math:`\\pm` one "
+"standard error on the least-squares estimate, and every PLS point falls inside its band. Terms are"
+" sorted by the least-squares coefficient; the ``cmp`` prefix marks a compound's departure from the"
+" average under sum coding."
+msgstr ""
+"합 코딩을 사용한 같은 교호작용 모형에 적합한, 보통의 최소제곱과 성분이 다섯 개인 PLS에서 얻은 피크 색 강도의 계수. 띠는 최소제곱 추정치의 :math:`\\pm` "
+"표준오차 하나이며, 모든 PLS 점은 띠 안에 있습니다. 항들은 최소제곱 계수에 따라 정렬했습니다. 접두어 ``cmp``\\ 는 합 코딩에서 화합물이 평균에서 벗어난 정도를 "
+"나타냅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The interaction model on the full curve"
+msgstr "곡선 전체에 대한 교호작용 모형"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"When multiple correlated responses are worth modelling, fitting a separate model to each is "
+"laborious, and it throws away the fact that the responses move together. PLS builds one model with"
+" the entire colour profile as the response. The interaction terms just fitted to the peak are "
+"handed to PLS again, now against the nine developed readings at once, so the model returns a "
+"predicted development curve rather than a single number."
+msgstr ""
+"모형화할 만한 반응이 여러 개이고 서로 상관되어 있을 때, 각각에 따로 모형을 적합하는 것은 번거롭고, 반응들이 함께 움직인다는 사실도 버리게 됩니다. PLS는 색의 프로파일 "
+"전체를 반응으로 하는 모형 하나를 만듭니다. 앞에서 피크에 적합했던 교호작용 항들을 다시 PLS에 넣되, 이번에는 색이 나타난 아홉 개의 측정값을 한꺼번에 반응으로 사용합니다."
+" 그러면 모형은 수 하나가 아니라 예측된 발색 곡선을 돌려줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The number of components to keep is guided by the in-sample :math:`R^2_Y` and the cross-validated "
+":math:`Q^2_Y`, the fraction of the response variation that the model predicts for runs it did not "
+"see: leave out each run in turn, refit, and predict the held-out curve. ``cross_validate`` returns"
+" one :math:`Q^2_Y` per reading; the code averages them:"
+msgstr ""
+"남길 성분의 수는 모형 구축 데이터에서의 :math:`R^2_Y`\\ 와 교차검증한 :math:`Q^2_Y`\\ (모형이 본 적이 없는 실험에 대해 예측하는 반응 변동의 "
+"비율)를 참고하여 정합니다. 실험을 하나씩 차례로 제외하고, 모형을 다시 적합하고, 제외해 둔 곡선을 예측합니다. ``cross_validate``\\ 는 측정값마다 "
+":math:`Q^2_Y`\\ 를 하나씩 돌려주며, 코드에서는 이를 평균합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+":math:`R^2_Y` rises with every component, as it must. :math:`Q^2_Y` rises too, and each component "
+"after the sixth adds less than 0.01, so six are kept. Leaving out a run of a designed experiment "
+"removes a location that the remaining runs do not surround, which makes the prediction close to an"
+" extrapolation; :math:`Q^2_Y` is nevertheless 0.96."
+msgstr ""
+":math:`R^2_Y`\\ 는 성분을 추가할 때마다 당연히 높아집니다. :math:`Q^2_Y`\\ 도 높아지지만, 여섯 번째 이후의 성분은 각각 0.01보다 적게 더하므로 "
+"여섯 개를 남깁니다. 계획된 실험에서 실험 하나를 제외하면 나머지 실험들로 둘러싸이지 않은 위치가 빠지므로, 그 예측은 외삽에 가깝습니다. 그런데도 :math:`Q^2_Y`\\"
+" 는 0.96입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Scores and loadings of the interaction model"
+msgstr "교호작용 모형의 스코어와 로딩"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The score and loading plots shown so far were for the main-effects model. The interaction model, "
+"with its six components, has its own:"
+msgstr "지금까지 본 스코어 그림과 로딩 그림은 주효과 모형의 것입니다. 성분이 여섯 개인 교호작용 모형에는 자체의 그림이 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A joint number can hide a reading that is fitted poorly, so check the fit reading by reading too:"
+msgstr "전체를 합한 수 하나만 보면 잘 적합되지 않은 측정값이 드러나지 않을 수 있으므로, 측정값마다 적합을 확인합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Colour still marks the compound, so the six compounds are told apart as before. The added encoding"
+" puts three more factors on the same axes: the marker shape is the pH (a down triangle below the "
+"centre of its range, a circle at or above the centre), the marker size is proportional to the "
+"concentration (a larger marker is a higher concentration), and the marker fill marks the co-"
+"solvent (an open, outline-only marker below the centre, a filled marker at or above it). A single "
+"run now shows its compound together with its pH, concentration, and co-solvent at a glance, so the"
+" score plot can be read against the factors directly rather than by cross-referencing a separate "
+"table of run settings. In the loadings panel each compound term carries its compound's colour, so "
+"a compound and its interaction terms are followed across the plot; the continuous-factor terms are"
+" black and the response points red."
+msgstr ""
+"여기서도 색은 화합물을 나타내므로 여섯 화합물을 앞에서와 같이 구별할 수 있습니다. 표식에 다른 정보를 더하여 같은 축에 요인 세 개를 더 나타냈습니다. 표식의 모양은 "
+"pH이고(범위의 중심보다 낮으면 아래를 가리키는 삼각형, 중심 이상이면 원), 크기는 농도에 비례하며(표식이 클수록 농도가 높음), 채우기는 공용매를 나타냅니다(중심보다 낮으면"
+" 윤곽선만 있는 빈 표식, 중심 이상이면 채운 표식). 이제 각 실험에서 화합물과 함께 pH, 농도, 공용매를 한눈에 볼 수 있으므로, 실험 설정을 적은 별도의 표와 대조하지 "
+"않고도 스코어 그림을 요인과 직접 관련지어 읽을 수 있습니다. 로딩 패널에서는 각 화합물 항이 그 화합물의 색을 가지므로, 그림 전체에서 화합물과 그 교호작용 항을 따라갈 수 "
+"있습니다. 연속형 요인의 항은 검은색, 반응 시점은 빨간색입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Component 1 is again the amplitude direction, and the encoding shows what drives it. The "
+"concentration weight sits far out on component 1 with the time points from ``t1`` onward, so a "
+"run's component-1 score tracks how high its whole curve rises. The large markers (high "
+"concentration) fall to the right and the small markers to the left, and the concentration and the "
+"first score correlate at 0.72. The down triangles (pH below the centre) also lie to the right of "
+"the circles on average, because the simulated pH slopes are negative for every compound. Reading "
+"shape and size together, the runs high on component 1 are the high-concentration, low-pH runs, "
+"which is where the deepest colour is expected."
+msgstr ""
+"성분 1은 이번에도 진폭 방향이며, 표식에 더한 정보는 무엇이 이 성분을 좌우하는지 보여 줍니다. 농도의 가중치는 ``t1`` 이후의 시점들과 함께 성분 1에서 멀리 떨어진 "
+"곳에 있으므로, 한 실험의 성분 1 스코어는 그 곡선 전체가 얼마나 높이 올라가는지를 따라갑니다. 큰 표식(높은 농도)은 오른쪽에, 작은 표식은 왼쪽에 있으며, 농도와 첫 번째"
+" 스코어의 상관은 0.72입니다. 아래를 가리키는 삼각형(중심보다 낮은 pH)도 평균적으로 원보다 오른쪽에 있습니다. 모의 데이터에서 pH의 기울기가 모든 화합물에서 음수이기 "
+"때문입니다. 모양과 크기를 함께 읽으면, 성분 1의 값이 높은 실험은 농도가 높고 pH가 낮은 실험이며, 색이 가장 짙을 것으로 예상되는 곳이 바로 여기입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Component 2 carries 9% of the response variation. The loadings place the concentration, with the "
+"readings, at its negative end, and the pH, the co-solvent and all five compound-by-temperature "
+"terms at its positive end, so it carries the compound-specific slopes alongside a second part of "
+"the amplitude."
+msgstr ""
+"성분 2에는 반응 변동의 9%가 들어 있습니다. 로딩을 보면 농도는 측정값들과 함께 이 성분의 음의 끝에 있고, pH, 공용매, 그리고 화합물과 온도의 교호작용 항 다섯 개는 "
+"모두 양의 끝에 있습니다. 따라서 이 성분에는 화합물마다 다른 기울기와 함께 진폭의 또 다른 부분이 들어 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Five compound-F runs stand apart below the others, and four of them are at the high temperature, "
+"which the encoding does not show. Under sum coding an F run carries :math:`-1` in every compound "
+"contrast, so at the high temperature it takes :math:`-1` in all five compound-by-temperature "
+"columns and lands at the negative end of component 2: a property of the coding that the "
+":ref:`coding section <profile-categorical-coding>` returns to."
+msgstr ""
+"화합물 F의 실험 다섯 개가 다른 실험들 아래에 따로 떨어져 있으며, 그 가운데 네 개는 온도가 높은 실험입니다. 온도는 표식에 나타나 있지 않습니다. 합 코딩에서 F의 실험은"
+" 모든 화합물 대비에서 :math:`-1`\\ 이므로, 높은 온도에서는 화합물과 온도의 교호작용 열 다섯 개 모두에서 :math:`-1`\\ 이 되어 성분 2의 음의 끝에 "
+"놓입니다. 이것은 코딩의 성질이며, :ref:`코딩에 대한 절 <profile-categorical-coding>`\\ 에서 다시 다룹니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the PLS scores t2 against t1, one marker per run; colour shows the chromogen, "
+"shape the pH, size the concentration and fill the co-solvent. Five runs of chromogen F lie below "
+"the other runs, with t2 between about -2 and -7. Right: the weights on component 2 against "
+"component 1 for the process factors, the compound terms and the time points; the concentration and"
+" the later time points lie at the far right, and the pH and the co-solvent at the left."
+msgstr ""
+"두 개의 패널. 왼쪽: t1에 대한 t2의 PLS 스코어. 실험마다 표식이 하나씩 있으며, 색은 발색제, 모양은 pH, 크기는 농도, 채우기는 공용매를 나타냅니다. 발색제 F의"
+" 실험 다섯 개는 다른 실험들 아래, t2가 약 -2와 -7 사이인 곳에 있습니다. 오른쪽: 공정 요인, 화합물 항, 시점에 대해, 성분 1에 대한 성분 2의 가중치. 농도와 "
+"늦은 시점들은 오른쪽 끝에 있고, pH와 공용매는 왼쪽에 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the first two PLS scores of the interaction model on the full curve, one point per run. "
+"Colour is the chromogen, marker shape is the pH (down triangle below the centre, circle at or "
+"above it), marker size is proportional to the concentration, and the marker fill marks the co-"
+"solvent (open, outline-only below the centre; filled at or above it), and each axis gives the "
+"percent of the response variance its component explains. High-concentration and low-pH runs sit to"
+" the right along component 1, the amplitude direction. Right: the W* weights for the 29 model "
+"terms and the C weights for the nine readings on the same axes. Each compound term and its label "
+"are coloured like its compound in the score plot, with the labels listed beside the cluster; the "
+"continuous-factor terms are black, and the time points are red. Concentration and the time points "
+"from ``t1`` onward sit together at high component 1; along component 2 the concentration sits "
+"opposite the pH, the co-solvent and the compound-by-temperature terms."
+msgstr ""
+"왼쪽: 곡선 전체에 대한 교호작용 모형의 처음 두 PLS 스코어. 실험마다 점이 하나씩 있습니다. 색은 발색제, 표식의 모양은 pH(중심보다 낮으면 아래를 가리키는 삼각형, "
+"중심 이상이면 원)이고, 크기는 농도에 비례하며, 채우기는 공용매를 나타냅니다(중심보다 낮으면 윤곽선만 있는 빈 표식, 중심 이상이면 채운 표식). 각 축에는 그 성분이 "
+"설명하는 반응 분산의 백분율을 표시했습니다. 농도가 높고 pH가 낮은 실험은 진폭 방향인 성분 1을 따라 오른쪽에 있습니다. 오른쪽: 같은 축에 나타낸 모형 항 29개의 W* "
+"가중치와 측정값 아홉 개의 C 가중치. 각 화합물 항과 그 이름은 스코어 그림에 있는 그 화합물의 색으로 나타냈고, 이름은 군집 옆에 나열했습니다. 연속형 요인의 항은 검은색,"
+" 시점은 빨간색입니다. 농도와 ``t1`` 이후의 시점들은 성분 1의 높은 값에 함께 있습니다. 성분 2에서는 농도가 pH, 공용매, 그리고 화합물과 온도의 교호작용 항들의 "
+"반대쪽에 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Modelling the curve one shape at a time"
+msgstr "한 번에 한 모양씩 곡선 모형화하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The curves can also be modelled in two steps: first describe the few shapes in which they differ, "
+"then model how much of each shape a run carries. *Functional principal component analysis* (FPCA) "
+"does the first step. It smooths each run's ten readings with a penalised spline, and finds the "
+"shape functions, the *eigenfunctions*, whose weighted sum, added to the mean curve, rebuilds every"
+" smoothed curve. A run's weight on a shape is its *score*, and each score gets an analysis of "
+"variance of its own. ``analyze_functional_experiment`` keeps the shapes that carry 99% of the "
+"curves' variance, and any later one whose score the factors explain:"
+msgstr ""
+"곡선은 두 단계로 모형화할 수도 있습니다. 먼저 곡선들이 서로 다른 점을 몇 가지 모양으로 나타낸 다음, 각 실험에 각 모양이 얼마나 들어 있는지를 모형화합니다. 첫 단계는 "
+"**함수형 주성분분석**\\ (FPCA, *functional principal component analysis*)으로 합니다. 이 방법은 각 실험의 측정값 열 개를 벌점 "
+"스플라인으로 평활화하고, 모양 함수인 **고유함수**\\ (*eigenfunction*)를 찾습니다. 고유함수들의 가중합을 평균 곡선에 더하면 평활화한 모든 곡선을 다시 만들 "
+"수 있습니다. 한 실험에서 어떤 모양의 가중치가 그 실험의 **스코어**\\ 이며, 스코어마다 따로 분산분석을 합니다. "
+"``analyze_functional_experiment``\\ 는 곡선들의 분산 가운데 99%를 차지하는 모양들과, 그 뒤의 모양 가운데 스코어가 요인들로 설명되는 것을 "
+"남깁니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The first shape is the height of the curve. The second sets the late readings against the earlier "
+"ones: a curve scores high on it when it keeps rising after the plateau, and that late drift "
+"differs by chromogen. The compound-by-concentration term is significant on both shapes. It arises "
+"because the drift is multiplied by the height of the curve: raising the concentration lifts the "
+"late readings more for a chromogen that drifts more."
+msgstr ""
+"첫 번째 모양은 곡선의 높이입니다. 두 번째 모양은 후기의 측정값을 그 앞의 측정값과 대비합니다. 평탄 구간 뒤에도 계속 올라가는 곡선은 이 스코어가 높으며, 그러한 후기 "
+"드리프트는 발색제마다 다릅니다. 화합물과 농도의 교호작용 항은 두 모양 모두에서 유의합니다. 이 항은 드리프트에 곡선의 높이가 곱해지기 때문에 생깁니다. 농도를 높이면, "
+"드리프트가 큰 발색제일수록 후기의 측정값이 더 많이 올라갑니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The curves are simulated, so the predictions of each model can be compared with the true curves at"
+" the settings of the sixty runs. The root-mean-square gap, in units of the measurement noise:"
+msgstr ""
+"이 곡선들은 모의로 만든 것이므로, 예순 번의 실험 설정에서 각 모형의 예측을 참 곡선과 비교할 수 있습니다. 차이의 평균제곱근을 측정 잡음을 단위로 나타내면 다음과 같습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two shapes come closer to the true curves than six PLS components, or than a separate regression "
+"for each reading, because the smoothing and the small number of shapes leave out noise that the "
+"other two models fit. Without the compound-by-concentration term the same two shapes are almost "
+"twice as far away. The error is largest for the chromogens whose drift is furthest from the "
+"average of the six; chromogen D at high concentration, with the other factors centred, shows it:"
+msgstr ""
+"두 가지 모양은 여섯 개의 PLS 성분이나 측정값마다 따로 한 회귀보다 참 곡선에 더 가깝습니다. 평활화하고 모양의 수를 적게 하면, 다른 두 모형이 적합하는 잡음이 빠지기 "
+"때문입니다. 화합물과 농도의 교호작용 항이 없으면 같은 두 모양이 참 곡선에서 거의 두 배나 멀어집니다. 드리프트가 여섯 발색제의 평균에서 가장 멀리 떨어진 발색제에서 오차가 "
+"가장 큽니다. 다른 요인들을 중심에 두고 농도를 높였을 때의 발색제 D가 이를 보여 줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: the two eigenfunctions against the time point. The first rises from 0 to a "
+"plateau near 0.45; the second falls to -0.4 at time points 3 and 4, and then rises to 0.7 at time "
+"point 9. Right: the difference between the predicted and the true curve of chromogen D. With one "
+"concentration slope for all compounds the difference falls steadily after time point 4, to -0.07 "
+"at time point 9, and its band widens; with one slope per compound it stays near zero in a narrow "
+"band."
+msgstr ""
+"두 개의 패널. 왼쪽: 시점에 대한 두 고유함수. 첫 번째는 0에서 올라가 0.45 근처에서 평탄해집니다. 두 번째는 시점 3과 4에서 -0.4로 내려갔다가 시점 9에서 "
+"0.7로 올라갑니다. 오른쪽: 발색제 D의 예측 곡선과 참 곡선의 차이. 모든 화합물에 하나의 농도 기울기를 사용하면 차이가 시점 4 이후에 계속 내려가 시점 9에서 "
+"-0.07이 되고 그 띠는 넓어집니다. 화합물마다 기울기를 하나씩 사용하면 차이는 좁은 띠 안에서 0 근처에 머뭅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the two shapes in which the sixty curves differ, each with its part of the curves' variance "
+"in square brackets: the height of the curve, and the late drift. Right: chromogen D at high "
+"concentration, as the difference from its true curve, with 95% bands. With one concentration slope"
+" for all compounds the late readings are predicted too low."
+msgstr ""
+"왼쪽: 예순 개의 곡선이 서로 다른 점을 나타내는 두 모양으로, 곡선의 높이와 후기 드리프트입니다. 각 모양이 차지하는 곡선 분산의 비율을 대괄호 안에 표시했습니다. 오른쪽: "
+"농도가 높을 때의 발색제 D를 참 곡선과의 차이로 나타낸 것이며, 95% 띠를 함께 그렸습니다. 모든 화합물에 하나의 농도 기울기를 사용하면 후기의 측정값이 너무 낮게 "
+"예측됩니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The band shows how much the fitted curve would move with new noise. It does not allow for a term "
+"that the model lacks: with one concentration slope, the true curve ends outside the band."
+msgstr ""
+"띠는 새로운 잡음이 있을 때 적합된 곡선이 얼마나 움직일지를 보여 줍니다. 모형에 빠져 있는 항은 고려하지 않습니다. 농도 기울기가 하나이면 참 곡선의 끝부분은 띠 밖에 "
+"있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Model diagnostics: SPE and Hotelling's T2"
+msgstr "모형 진단: SPE와 호텔링의 T2"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Before the model is used to answer the fourth question, it is worth checking where its own runs "
+"sit relative to it. Two diagnostics summarise that. Hotelling's :math:`T^2` measures how far a run"
+" lies from the centre *within* the model plane, scaled by the score spread. The squared prediction"
+" error (SPE) is computed on the model matrix, not on the curve: it is the square root of the "
+"summed squared residual between a run's row of the standardised model matrix (the 29 columns of "
+"``X_int``, after the centring and scaling that ``scale=True`` applies) and the reconstruction of "
+"that row from the run's six scores and the X-loadings, which is what ``spe_`` returns. It measures"
+" the part of the row that lies *off* the plane, in the 23 directions the six components do not "
+"span, so the SPE values quoted here are the run's off-plane distance in scaled model-matrix units."
+" Each has a 95% limit, from ``hotellings_t2_limit`` and ``spe_limit``. The :math:`T^2` limit is "
+"the one for the runs the model was fitted to, ``judged_rows=\"fitted\"`` (:ref:`which observations"
+" a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"모형을 사용하여 네 번째 질문에 답하기 전에, 모형 자체의 실험들이 모형에 대해 어디에 있는지 확인해 둘 만합니다. 두 가지 진단값이 이를 요약합니다. 호텔링의 "
+":math:`T^2`\\ 은 한 실험이 모형 평면 **안에서** 중심으로부터 얼마나 떨어져 있는지를 스코어의 퍼짐으로 척도화하여 나타냅니다. 제곱예측오차(SPE)는 곡선이 "
+"아니라 모형 행렬에 대해 계산합니다. 표준화한 모형 행렬(``X_int``\\ 의 열 29개를 ``scale=True``\\ 로 중심화하고 척도화한 것)에서 그 실험에 해당하는"
+" 행과, 그 실험의 여섯 스코어와 X-로딩으로 다시 만든 행 사이의 잔차를 제곱하여 더하고 제곱근을 구한 값이며, ``spe_``\\ 가 이 값을 돌려줍니다. 이것은 행에서 "
+"평면을 **벗어난** 부분, 즉 여섯 성분이 생성하지 않는 23개의 방향에 있는 부분을 잽니다. 따라서 여기에 인용하는 SPE 값은 실험이 평면에서 떨어진 거리를 척도화한 모형"
+" 행렬의 단위로 나타낸 것입니다. 두 진단값에는 각각 95% 한계가 있으며 ``hotellings_t2_limit``\\ 과 ``spe_limit``\\ 에서 얻습니다. "
+":math:`T^2` 한계는 모형을 적합한 실험들에 대한 것으로, ``judged_rows=\"fitted\"``\\ 를 사용합니다(:ref:`한계가 어떤 관측값을 판정하는가 "
+"<LVM-Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"New rows are needed here and in the inversion that follows, so a small helper builds a model-"
+"matrix row for one setting with the same coding as the fitted matrix:"
+msgstr "여기와 뒤의 역산에서는 새로운 행이 필요합니다. 그래서 작은 보조 함수를 사용하여, 적합한 행렬과 같은 코딩으로 한 설정에 대한 모형 행렬의 행을 만듭니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The fourth question asks which candidate develops colour like the reference compound A. To make "
+"that precise, take compound A at the centre point, the nominal mid-range value of every continuous"
+" factor, as the *goal*: the colour-development profile to reproduce. Projecting the goal onto the "
+"model gives its score and its own SPE and :math:`T^2`, so it can be checked the same way as any "
+"run before it is used. The projection is ``diagnose``, which returns the scores, SPE, :math:`T^2` "
+"and predicted curve for new rows:"
+msgstr ""
+"네 번째 질문은 어느 후보가 기준 화합물 A처럼 발색하는지 묻습니다. 이를 정확히 나타내기 위해 중심점, 즉 모든 연속형 요인이 범위의 가운데 값인 점에서의 화합물 A를 "
+"**목표**\\ 로 삼습니다. 이것이 재현해야 할 발색 프로파일입니다. 목표를 모형에 투영하면 그 스코어와 SPE 및 :math:`T^2`\\ 을 얻으므로, 사용하기 전에 여느"
+" 실험과 같은 방법으로 확인할 수 있습니다. 투영은 ``diagnose``\\ 로 하며, 이것은 새로운 행에 대해 스코어, SPE, :math:`T^2`, 예측 곡선을 "
+"돌려줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The goal's SPE is 1.7 and its :math:`T^2` is 1.06, both well inside the 95% limits of 5.7 and 11.9"
+" drawn for the runs, and the two limits for a new row such as the goal are wider still. Its coded "
+"settings are all zero, the centre of the studied region, so the model's prediction there can be "
+"used as an inversion target."
+msgstr ""
+"목표의 SPE는 1.7이고 :math:`T^2`\\ 은 1.06입니다. 둘 다 실험들에 대해 그린 95% 한계인 5.7과 11.9보다 훨씬 안쪽에 있으며, 목표와 같은 새로운 "
+"행에 대한 두 한계는 이보다 더 넓습니다. 목표의 코드화 설정은 모두 0, 즉 조사한 영역의 중심이므로, 그곳에서 모형이 예측한 값을 역산의 목표로 사용할 수 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The six components reproduce 41% of the standardised model matrix: the columns of a designed model"
+" matrix are close to orthogonal, so six directions cannot summarise them and more than half of an "
+"average row is residual. The SPE and :math:`T^2` here therefore show how the coding places a row "
+"relative to the six components; whether a setting lies inside the studied region is read from its "
+"coded settings."
+msgstr ""
+"여섯 성분은 표준화한 모형 행렬의 41%를 재현합니다. 계획된 실험의 모형 행렬에서는 열들이 직교에 가까우므로, 여섯 개의 방향으로는 이를 요약할 수 없고 평균적으로 한 행의 "
+"절반 이상이 잔차로 남습니다. 따라서 여기서 SPE와 :math:`T^2`\\ 은 코딩에 따라 한 행이 여섯 성분에 대해 어디에 놓이는지를 보여 줍니다. 어떤 설정이 조사한 "
+"영역 안에 있는지는 코드화 설정에서 읽습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Most of the sixty runs also fall inside both limits. Nine are beyond the :math:`T^2` limit (the "
+"largest at 27) and four beyond the SPE limit, and all but one of them are compound F. Those "
+"outliers are mostly a property of the sum-based coding used for the compound, not of F "
+"particularly. The :ref:`next section <profile-categorical-coding>` writes the same model in three "
+"different ways and shows the outliers move from F to another level, or spread over several "
+"compounds, as the coding changes. In the three codings of the next section, compound A at the "
+"centre is a low-leverage, well-reconstructed point: its :math:`T^2` stays below 1.5 and its SPE "
+"between 0.8 and 2.3."
+msgstr ""
+"예순 번의 실험도 대부분 두 한계 안에 있습니다. 아홉 번의 실험이 :math:`T^2` 한계를 벗어나고(가장 큰 값은 27) 네 번의 실험이 SPE 한계를 벗어나며, 하나를 "
+"제외하면 모두 화합물 F입니다. 이 이상치들은 F 자체의 성질이라기보다는 대부분 화합물에 사용한 합 코딩의 성질입니다. :ref:`다음 절 <profile-"
+"categorical-coding>`\\ 에서는 같은 모형을 세 가지 다른 방법으로 쓰고, 코딩이 바뀌면 이상치가 F에서 다른 수준으로 옮겨 가거나 여러 화합물로 퍼진다는 것을"
+" 보여 줍니다. 다음 절의 세 코딩에서 중심점의 화합물 A는 레버리지가 낮고 잘 재구성되는 점입니다. :math:`T^2`\\ 은 1.5보다 낮고 SPE는 0.8과 2.3 "
+"사이에 머뭅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"A scatter plot of SPE against Hotelling's T2 for the sixty runs, with dashed limits at a T2 of "
+"11.9 and an SPE of 5.7. Most runs lie in the lower-left rectangle, inside both limits; all but one"
+" of the runs beyond a limit have the colour of chromogen F. A star near the lower-left corner "
+"marks the goal."
+msgstr ""
+"예순 번의 실험에 대해 호텔링의 T2에 대한 SPE를 나타낸 산점도. 파선은 T2 11.9와 SPE 5.7의 한계입니다. 대부분의 실험은 두 한계 안인 왼쪽 아래의 직사각형에 "
+"있습니다. 한계를 벗어난 실험은 하나를 제외하면 모두 발색제 F의 색입니다. 왼쪽 아래 모서리 근처의 별은 목표를 나타냅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Hotelling's :math:`T^2` against SPE for the sixty runs, with the 95% limits as dashed lines. Each "
+"run carries the same encoding as the interaction score plot (colour = chromogen, shape = pH, size "
+"= concentration, open/filled = co-solvent), so the same run can be tracked across the two figures."
+" A run in the lower-left rectangle is within both limits. All but one of the runs past a limit are"
+" compound F, a consequence of F being the omitted sum-coding level rather than a fault in those "
+"runs. The reference goal, chromogen A at the centre point (star), sits well inside both limits, so"
+" its predicted profile can be used as an inversion target."
+msgstr ""
+"예순 번의 실험에 대한 호텔링의 :math:`T^2`\\ 과 SPE. 파선은 95% 한계입니다. 각 실험의 표식은 교호작용 모형의 스코어 그림과 같으므로(색 = 발색제, 모양 "
+"= pH, 크기 = 농도, 빈 것/채운 것 = 공용매), 두 그림에서 같은 실험을 찾아볼 수 있습니다. 왼쪽 아래의 직사각형에 있는 실험은 두 한계 안에 있습니다. 한계를 "
+"벗어난 실험은 하나를 제외하면 모두 화합물 F이며, 이는 그 실험들에 이상이 있어서가 아니라 F가 합 코딩에서 생략된 수준이기 때문입니다. 기준이 되는 목표, 즉 중심점의 "
+"발색제 A(별)는 두 한계보다 훨씬 안쪽에 있으므로, 그 예측 프로파일을 역산의 목표로 사용할 수 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Coding the categorical factor"
+msgstr "범주형 요인의 코딩"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The compound factor has entered the models through two codings already: reference coding (where A "
+"is dropped) for the main-effects PLS model, and sum-to-zero coding, written ``C(compound, Sum)``, "
+"in the interaction analysis. The diagnostics here raised it because it seemed suspicious that "
+"every outlier belonged to the omitted sum-coding level. So we write the model with other codings "
+"to verify if it was truly F, or the choice of coding."
+msgstr ""
+"화합물 요인은 이미 두 가지 코딩으로 모형에 들어갔습니다. 주효과 PLS 모형에서는 기준 코딩(A를 뺌)으로, 교호작용 분석에서는 ``C(compound, Sum)``\\ 으로"
+" 쓰는, 합이 0인 코딩으로 들어갔습니다. 여기서 코딩을 다시 살펴보는 이유는, 위의 진단에서 모든 이상치가 합 코딩에서 생략된 수준에 속하는 것이 의심스러웠기 때문입니다. "
+"그래서 모형을 다른 코딩으로 써서, 원인이 정말로 F인지 아니면 코딩의 선택인지 확인합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Sum coding and treatment coding were both set out :ref:`earlier <profile-coding-intro>`: sum "
+"coding makes each column a compound's departure from the average of all six, with one level "
+"omitted and carried as the negative sum of the other five; treatment coding makes each column a "
+"compound's difference from a reference level, here A, the all-zero row. A third coding is added "
+"here for the comparison:"
+msgstr ""
+"합 코딩과 처리 코딩은 모두 :ref:`앞에서 <profile-coding-intro>` 설명했습니다. 합 코딩에서는 각 열이 여섯 화합물 전체의 평균에서 한 화합물이 벗어난 "
+"정도이며, 한 수준은 생략하고 나머지 다섯의 합에 음의 부호를 붙인 것으로 나타냅니다. 처리 코딩에서는 각 열이 기준 수준(여기서는 모두 0인 행으로 나타내는 A)과 한 "
+"화합물의 차이입니다. 여기에서는 비교를 위해 세 번째 코딩을 추가합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"**Cell-means coding**, ``0 + C(compound)``: every compound has its own indicator column, with no "
+"intercept and no omitted level. In the interaction model below only the compound main effect is "
+"written this way: the formula keeps the ``*`` operator, so each compound-by-factor slope is still "
+"a treatment contrast against A."
+msgstr ""
+"**셀 평균 코딩**\\ (*cell-means coding*), ``0 + C(compound)``: 모든 화합물에 자체의 지시 변수 열이 있으며, 절편도 생략된 수준도 "
+"없습니다. 아래의 교호작용 모형에서 이런 방법으로 쓰는 것은 화합물의 주효과뿐입니다. 수식에 ``*`` 연산자를 그대로 두었으므로, 화합물과 요인의 기울기는 각각 여전히 A에 "
+"대한 처리 대비입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The UCLA statistical consulting group's `coding systems for categorical variables "
+"<https://stats.oarc.ucla.edu/spss/faq/coding-systems-for-categorical-variables-in-regression-"
+"analysis/>`__ page lays out these and further schemes with worked contrast matrices."
+msgstr ""
+"UCLA 통계 상담 그룹의 `범주형 변수의 코딩 체계 <https://stats.oarc.ucla.edu/spss/faq/coding-systems-for-"
+"categorical-variables-in-regression-analysis/>`__ 페이지에서는 이 코딩들과 그 밖의 방법을 대비 행렬의 예와 함께 설명합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"As an aside, all three span the same model space: any fit written in one can be rewritten in the "
+"others, and a full-rank ordinary least squares fit returns the same predictions whichever is used."
+" A small illustration, a three-level factor and one continuous factor, makes the point and shows "
+"where it stops holding:"
+msgstr ""
+"덧붙이면, 세 코딩은 모두 같은 모형 공간을 생성합니다. 어느 하나로 쓴 적합은 다른 것으로 다시 쓸 수 있으며, 완전 랭크인 보통의 최소제곱 적합은 어느 것을 사용하든 같은 "
+"예측값을 돌려줍니다. 수준이 세 개인 요인 하나와 연속형 요인 하나를 사용한 작은 예로 이 점을 보이고, 어디에서 더 이상 성립하지 않는지도 보여 줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"At three components, which is full rank for a three-term model, PLS returns the ordinary least "
+"squares fit, and the predictions agree across the two codings (the last line of the output). A PLS"
+" kept at one or two components does not: its predictions differ by 0.37 and 0.17 between sum and "
+"treatment coding. The reason is in how each method builds its fit. Ordinary least squares projects"
+" the response onto the column space of the model, and that subspace is the same for every coding, "
+"so the fitted values are identical."
+msgstr ""
+"항이 세 개인 모형에서 성분 세 개는 완전 랭크이며, 이때 PLS는 보통의 최소제곱 적합을 돌려주고 두 코딩의 예측값은 일치합니다(출력의 마지막 줄). 성분을 하나나 두 개만 "
+"남긴 PLS에서는 그렇지 않습니다. 합 코딩과 처리 코딩의 예측값은 각각 0.37과 0.17만큼 다릅니다. 이유는 각 방법이 적합을 구하는 방식에 있습니다. 보통의 최소제곱은 "
+"반응을 모형의 열공간에 투영합니다. 이 부분공간은 어느 코딩에서나 같으므로 적합값도 똑같습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Projection onto the column space"
+msgstr "열공간으로의 투영"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The columns of the model matrix span a flat subspace, a \"plane\" through the origin, inside the "
+"space in which each of the runs is one axis. That plane holds every fitted-value vector the model "
+"can produce. The data vector :math:`\\mathbf{y}` usually lies off it, so least squares takes the "
+"fitted values :math:`\\hat{\\mathbf{y}}` as the closest point on the plane: the foot of the "
+"perpendicular dropped from :math:`\\mathbf{y}`, the residual being that perpendicular. Sum, "
+"treatment, and cell-means coding are three bases for the *same* plane, and a perpendicular "
+"projection depends only on the plane, not on the basis. So :math:`\\hat{\\mathbf{y}}` is identical"
+" under all three codings; only the coefficients, its coordinates in the chosen basis, change."
+msgstr ""
+"모형 행렬의 열들은 원점을 지나는 평평한 부분공간, 즉 \"평면\"을 생성합니다. 이 평면은 실험마다 축이 하나씩 있는 공간 안에 있습니다. 그리고 이 평면에는 모형이 만들 수"
+" 있는 모든 적합값 벡터가 들어 있습니다. 데이터 벡터 :math:`\\mathbf{y}`\\ 는 보통 평면을 벗어나 있으므로, 최소제곱은 평면에서 가장 가까운 점을 적합값 "
+":math:`\\hat{\\mathbf{y}}`\\ 로 삼습니다. 이 점은 :math:`\\mathbf{y}`\\ 에서 내린 수선의 발이며, 그 수선이 잔차입니다. 합 코딩, "
+"처리 코딩, 셀 평균 코딩은 **같은** 평면의 세 가지 기저이며, 수직 투영은 기저가 아니라 평면에만 의존합니다. 따라서 :math:`\\hat{\\mathbf{y}}`\\ "
+"는 세 코딩에서 모두 똑같고, 달라지는 것은 선택한 기저에서의 좌표인 계수뿐입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"PLS builds its components to :ref:`maximise the covariance <LVM_PLS_mathematical_interpretation>` "
+"between a score direction and the response; the leading directions depend on the actual numbers in"
+" the model matrix, which the coding sets, so a PLS truncated below full rank keeps a coding-"
+"specific summary. Scaling the columns changes their relative variance, and so changes which "
+"covariance directions the early components take up; that centring and scaling are consequential "
+"choices in a component model, not neutral preprocessing, is the subject of `Bro and Smilde (2003) "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`__. At full "
+"rank the truncation is gone and PLS spans the same space as least squares, so the dependence "
+"disappears; below full rank it remains."
+msgstr ""
+"PLS는 스코어 방향과 반응 사이의 :ref:`공분산을 최대화 <LVM_PLS_mathematical_interpretation>`\\ 하도록 성분을 만듭니다. 앞쪽의 방향들은"
+" 모형 행렬에 있는 실제 숫자에 따라 달라지고, 그 숫자는 코딩이 정합니다. 따라서 완전 랭크보다 적은 성분으로 절단한 PLS는 코딩에 따라 다른 요약을 남깁니다. 열을 "
+"척도화하면 상대적인 분산이 바뀌고, 그에 따라 처음 성분들이 어느 공분산 방향을 택하는지도 바뀝니다. 성분 모형에서 중심화와 척도화는 중립적인 전처리가 아니라 결과에 영향을 "
+"주는 선택이라는 점이 `Bro와 Smilde(2003) <https://literature.learnche.org/item/36/centering-and-scaling-in-"
+"component-analysis>`__\\ 의 주제입니다. 완전 랭크에서는 절단이 없어지고 PLS가 최소제곱과 같은 공간을 생성하므로 이 의존성이 사라집니다. 완전 랭크보다 "
+"적으면 의존성이 남습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The interaction model here keeps six of a possible twenty-nine components, well below full rank, "
+"so the coding has an effect. Its cumulative :math:`R^2_Y` is 0.99 under every coding, but each "
+"truncation keeps a different part of the same model space. The clearest place to see the effect is"
+" the leverage diagnostic. Refitting the six-component model under each coding and reading "
+"Hotelling's :math:`T^2` per run:"
+msgstr ""
+"여기서 교호작용 모형은 가능한 성분 스물아홉 개 가운데 여섯 개를 남기며, 이는 완전 랭크보다 훨씬 적으므로 코딩이 영향을 줍니다. 누적 :math:`R^2_Y`\\ 는 어느 "
+"코딩에서나 0.99이지만, 절단한 모형마다 같은 모형 공간의 서로 다른 부분을 남깁니다. 이 영향이 가장 분명하게 보이는 곳은 레버리지 진단입니다. 각 코딩으로 성분이 여섯 "
+"개인 모형을 다시 적합하고 실험마다 호텔링의 :math:`T^2`\\ 을 읽습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Under sum coding with F omitted, eight of the nine runs past the 95% :math:`T^2` limit of 11.9 are"
+" compound F, and the largest reaches 27. Omit A instead, by reversing the level order, and seven "
+"of the nine flagged runs are compound A, at a :math:`T^2` up to 29, while F now sits inside. Under"
+" treatment or cell-means coding, where no level is written at the far corner of the contrast "
+"space, six runs pass the limit, spread over several compounds, and the largest :math:`T^2` is "
+"16.5."
+msgstr ""
+"F를 생략한 합 코딩에서는 95% :math:`T^2` 한계인 11.9를 넘는 실험 아홉 번 가운데 여덟 번이 화합물 F이며, 가장 큰 값은 27에 이릅니다. 수준의 순서를 "
+"거꾸로 하여 대신 A를 생략하면, 표시된 실험 아홉 번 가운데 일곱 번이 화합물 A이고 :math:`T^2`\\ 은 29까지 올라가며, 이제 F는 한계 안에 있습니다. 대비 "
+"공간의 먼 모서리에 놓이는 수준이 없는 처리 코딩이나 셀 평균 코딩에서는 실험 여섯 번이 한계를 넘고, 여러 화합물에 퍼져 있으며, 가장 큰 :math:`T^2`\\ 은 "
+"16.5입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The omitted level's runs carry :math:`-1` in every sum contrast, which places them at the "
+":math:`(-1, \\ldots, -1)` corner of the contrast space; ``scale=True`` puts the contrasts on a "
+"common scale, so those runs sit farthest from the centre and take the highest leverage. That "
+"effect belongs to the parameterization and moves with whichever level is omitted. This is why the "
+"diagnostics flagged F so strongly: not because of its chemical features, but because of the coding"
+" choice."
+msgstr ""
+"생략된 수준의 실험들은 모든 합 대비에서 :math:`-1`\\ 이므로 대비 공간의 모서리 :math:`(-1, \\ldots, -1)`\\ 에 놓입니다. "
+"``scale=True``\\ 는 대비들을 공통의 척도로 맞추므로, 이 실험들은 중심에서 가장 멀리 있고 레버리지가 가장 높습니다. 이 영향은 모형을 매개변수로 나타내는 "
+"방법에서 오는 것이며, 어느 수준을 생략하는지에 따라 옮겨 갑니다. 진단에서 F가 그렇게 강하게 표시된 이유가 이것입니다. 화학적 특징 때문이 아니라 코딩의 선택 때문입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Four panels of Hotelling's T2 by chromogen, one panel per coding, each with a dashed limit at "
+"11.9. Sum coding with F omitted: eight runs of F and one of B are over the limit. Sum coding with "
+"A omitted: seven runs of A and two of B. Treatment coding with A as the reference: six runs, of A,"
+" B, D and F. Cell-means coding: six runs, of A, B and D."
+msgstr ""
+"발색제별 호텔링의 T2를 나타낸 네 개의 패널. 코딩마다 패널이 하나씩 있고, 각 패널에는 11.9의 한계가 파선으로 그려져 있습니다. F를 생략한 합 코딩: F의 실험 여덟 "
+"번과 B의 실험 한 번이 한계를 넘습니다. A를 생략한 합 코딩: A의 실험 일곱 번과 B의 실험 두 번. A를 기준으로 한 처리 코딩: A, B, D, F의 실험 여섯 번. "
+"셀 평균 코딩: A, B, D의 실험 여섯 번."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Hotelling's :math:`T^2` for each run at six components, under four codings of the same interaction"
+" model. The dashed line is the 95% limit for the runs the model was fitted to (11.9). The runs far"
+" over the limit follow the omitted sum-coding level, F when F is dropped and A when A is dropped; "
+"under treatment and cell-means coding, which place no level at the far corner of the contrast "
+"space, the runs over the limit are spread over several compounds."
+msgstr ""
+"같은 교호작용 모형을 네 가지 코딩으로 쓰고 성분을 여섯 개 남겼을 때, 각 실험의 호텔링의 :math:`T^2`. 파선은 모형을 적합한 실험들에 대한 95% "
+"한계(11.9)입니다. 한계를 크게 넘는 실험은 합 코딩에서 생략된 수준을 따라갑니다. F를 빼면 F이고, A를 빼면 A입니다. 대비 공간의 먼 모서리에 놓이는 수준이 없는 "
+"처리 코딩과 셀 평균 코딩에서는, 한계를 넘는 실험이 여러 화합물에 퍼져 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two things do not move with the coding. The interaction F-tests and the full-rank least-squares "
+"fitted values are the same under all three, because they use the whole column space; the "
+"coefficients differ, as coordinates in different bases. And the goal projection stays inside both "
+"limits under all three: in none of them is A the level that sum coding carries as :math:`-1` in "
+"every contrast, so compound A at the centre point keeps its :math:`T^2` below 1.5 and its SPE "
+"between 0.8 and 2.3, as the block above prints. (Omit A instead, as the second panel does, and A's"
+" own runs become the flagged ones.) The goal check the inversion relies on does not depend on the "
+"choice among the three."
+msgstr ""
+"코딩에 따라 달라지지 않는 것이 두 가지 있습니다. 교호작용의 F-검정과 완전 랭크인 최소제곱의 적합값은 열공간 전체를 사용하므로 세 코딩에서 모두 같습니다. 계수는 서로 다른"
+" 기저에서의 좌표이므로 다릅니다. 그리고 목표의 투영은 세 코딩 모두에서 두 한계 안에 있습니다. 세 코딩 가운데 어느 것에서도 A는 합 코딩이 모든 대비에서 "
+":math:`-1`\\ 로 나타내는 수준이 아니므로, 위의 코드 블록이 출력하듯이 중심점의 화합물 A는 :math:`T^2`\\ 이 1.5보다 낮고 SPE가 0.8과 2.3 "
+"사이입니다. (두 번째 패널에서처럼 대신 A를 생략하면 A 자신의 실험들이 표시됩니다.) 역산의 바탕이 되는 목표의 확인은 세 코딩 가운데 무엇을 선택하는지에 좌우되지 "
+"않습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The practical risk is a false alarm. A run past the :math:`T^2` or SPE limit is the usual signal "
+"to investigate that run, and sometimes to set it aside, and here that signal falls on the runs of "
+"the omitted level for a reason that has nothing to do with the response. Dropping compound F would"
+" be unfortunate, since the validation reveals it to be one of the closest matches to the "
+"reference. So a coding choice would remove a leading candidate."
+msgstr ""
+"실무에서의 위험은 거짓 경보입니다. 실험이 :math:`T^2`\\ 이나 SPE의 한계를 넘으면 보통은 그 실험을 조사하라는 신호이고, 때로는 그 실험을 제외하라는 신호입니다."
+" 여기서는 그 신호가 반응과 아무 관련이 없는 이유로 생략된 수준의 실험들에 나타납니다. 뒤의 검증에서 화합물 F가 기준 화합물과 가장 가까운 것 가운데 하나로 밝혀지므로, "
+"F를 빼는 것은 안타까운 일이 될 것입니다. 즉 코딩의 선택 때문에 유력한 후보를 제거하게 됩니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The advice is then to try an alternative coding when unsure about removing outliers involved with "
+"coded columns in the model. Alternatively verify in the raw data, which is a step that should be "
+"done in any case when identifying an outlier. Recall designed experiments are in general sparse "
+"datasets that place runs at the edges of the region on purpose, so high leverage there is expected"
+" and is not by itself a reason to drop data. This is in contrast to analysing regular datasets "
+"that include a high degree of redundancy."
+msgstr ""
+"따라서 모형에서 코딩된 열과 관련된 이상치를 제거해야 할지 확실하지 않을 때에는 다른 코딩을 시도해 볼 것을 권합니다. 또는 원자료에서 확인하십시오. 이것은 이상치를 찾았을 때"
+" 어떤 경우에든 해야 하는 단계입니다. 계획된 실험의 데이터 집합은 일반적으로 실험 수가 적고, 의도적으로 영역의 경계에 실험을 배치한다는 점을 떠올리십시오. 따라서 그곳에서 "
+"레버리지가 높은 것은 예상되는 일이며, 그것만으로 데이터를 버릴 이유가 되지는 않습니다. 이 점은 중복된 정보가 많은 보통의 데이터 집합을 분석할 때와 다릅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"What else depends on the coding is any reading taken from the truncated scores. The inversion in "
+"the next section therefore works from the predicted curve of the full-rank fit, which is the same "
+"under every coding."
+msgstr ""
+"그 밖에 코딩에 따라 달라지는 것은 절단한 모형의 스코어에서 읽는 모든 내용입니다. 그래서 다음 절의 역산에서는 완전 랭크 적합의 예측 곡선을 사용합니다. 이 곡선은 어느 "
+"코딩에서나 같습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Which compound matches the reference"
+msgstr "어느 화합물이 기준 화합물과 맞는가"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The process factors can bring every candidate's curve to the height of the reference, and none of "
+"them can change its shape. That answers the last two questions together: each candidate has many "
+"settings that match the reference as closely as that candidate can, and the candidates differ in "
+"the mismatch that remains."
+msgstr ""
+"공정 요인을 조정하면 모든 후보의 곡선을 기준 곡선의 높이에 맞출 수 있지만, 어느 요인으로도 곡선의 모양은 바꿀 수 없습니다. 이것이 마지막 두 질문에 대한 답입니다. 각 "
+"후보에는 그 후보가 할 수 있는 만큼 기준에 가까워지는 설정이 여러 개 있으며, 후보들은 마지막에 남는 차이의 크기에서 서로 다릅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The settings come from model inversion: run the model backwards, from the desired output, the "
+"*goal*, to the factor settings that produce it. The :ref:`product-development section "
+"<LVM_model_inversion_example>` does this for a PCA model, and the method goes back to Jaeckle and "
+"MacGregor's 1998 paper on `product design through multivariate statistical analysis of process "
+"data <https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-"
+"analysis-of-process-data>`__. They count first how many quality dimensions can be specified "
+"independently. Here that number is smaller than the nine readings, and smaller than the four "
+"factors too."
+msgstr ""
+"설정은 모형 역산으로 구합니다. 즉 원하는 출력인 **목표**\\ 에서 출발하여 그 출력을 내는 요인 설정을 구하도록 모형을 거꾸로 사용합니다. :ref:`제품 개발에 대한 절"
+" <LVM_model_inversion_example>`\\ 에서는 PCA 모형으로 이 작업을 했습니다. 이 방법은 Jaeckle과 MacGregor의 1998년 논문 "
+"`product design through multivariate statistical analysis of process data "
+"<https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-"
+"of-process-data>`__\\ 에서 시작되었습니다. 이들은 먼저 서로 독립적으로 지정할 수 있는 품질 차원이 몇 개인지 셉니다. 여기서 그 수는 측정값의 수인 아홉보다"
+" 작고, 요인의 수인 넷보다도 작습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"To find it, hold the compound fixed and ask how the predicted curve changes with one coded unit of"
+" each factor. The model has no squared terms, so the predicted curve is linear in the four "
+"factors: the curve at the centre, plus one *step* per factor. The singular values of the four "
+"steps give the size of the change in each independent direction. The model is the least squares "
+"fit of each reading, with the terms used so far:"
+msgstr ""
+"그 수를 구하려면, 화합물을 고정하고 각 요인을 코드화 단위로 하나 바꿀 때 예측 곡선이 어떻게 변하는지 봅니다. 모형에 제곱항이 없으므로 예측 곡선은 네 요인에 대해 "
+"선형입니다. 즉 중심에서의 곡선에 요인마다 하나씩의 **변화량**\\ 을 더한 것입니다. 네 변화량의 특잇값은 서로 독립인 각 방향에서 변화가 얼마나 큰지 알려 줍니다. 모형은"
+" 지금까지 사용한 항들로 각 측정값을 최소제곱으로 적합한 것입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each candidate has one direction that changes the curve, and three that do not: their singular "
+"values are the size that noise alone gives when the factors do nothing. So the data determine one "
+"thing about the settings, the height of the curve. The inversion uses that direction, leaves out "
+"the other three, and takes the smallest move from the centre that does it. The goal is compound A "
+"at the centre:"
+msgstr ""
+"각 후보에는 곡선을 바꾸는 방향이 하나 있고, 바꾸지 않는 방향이 세 개 있습니다. 이 세 방향의 특잇값은 요인들이 아무 작용도 하지 않을 때 잡음만으로 생기는 크기입니다. "
+"따라서 데이터로 정할 수 있는 설정의 정보는 하나, 즉 곡선의 높이입니다. 역산에서는 그 방향을 사용하고 나머지 세 방향은 제외하며, 그렇게 하는 이동 가운데 중심에서 가장 "
+"적게 움직이는 것을 택합니다. 목표는 중심점의 화합물 A입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Settings that bring each candidate closest to the reference (chromogen A at the centre)"
+msgstr "각 후보를 기준(중심점의 발색제 A)에 가장 가깝게 하는 설정"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Concentration (µmol/L)"
+msgstr "농도(µmol/L)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent (% v/v)"
+msgstr "공용매(% v/v)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Temperature (°C)"
+msgstr "온도(°C)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Predicted mismatch"
+msgstr "예측된 차이"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Mismatch in the true model"
+msgstr "참 모형에서의 차이"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A (reference)"
+msgstr "A(기준)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Every recipe is inside the studied ranges, and none moves a factor by more than 0.37 coded units. "
+"The mismatch is the root-mean-square gap to the reference curve over ``t1`` to ``t9``, in "
+"absorbance: as the model predicts it, and when the recipe is put into the true model, which in a "
+"laboratory would be a confirmation run. B comes closest, at about half the measurement noise of "
+"0.03. F is at about once the noise, C at twice, and D and E at about three times."
+msgstr ""
+"모든 레시피는 조사한 범위 안에 있으며, 어느 레시피도 요인을 코드화 단위로 0.37보다 많이 움직이지 않습니다. 차이는 ``t1``\\ 에서 ``t9``\\ 까지 기준 "
+"곡선과의 차이의 평균제곱근을 흡광도로 나타낸 것입니다. 모형이 예측한 값과, 레시피를 참 모형에 넣었을 때의 값을 함께 나타냈으며, 뒤의 것은 실험실이라면 확인 실험에 "
+"해당합니다. B가 가장 가까우며, 차이는 측정 잡음 0.03의 약 절반입니다. F는 잡음과 거의 같고, C는 두 배, D와 E는 약 세 배입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"An inversion that uses all four directions also tries to remove the difference in shape, which no "
+"setting can do. Least squares then makes large moves in the three directions that hardly change "
+"the curve, and noise decides those moves. To see it, measure the same sixty runs again, forty "
+"times, and invert each new set of curves both ways:"
+msgstr ""
+"네 방향을 모두 사용하는 역산은 모양의 차이까지 없애려고 하지만, 어떤 설정으로도 그렇게 할 수 없습니다. 그러면 최소제곱은 곡선을 거의 바꾸지 않는 세 방향으로 크게 "
+"움직이고, 그 움직임은 잡음이 결정합니다. 이를 확인하기 위해, 같은 예순 번의 실험을 마흔 번 다시 측정하고, 새로운 곡선 집합마다 두 가지 방법으로 역산합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Eight panels in two rows, one column per process factor, each with one row of dots per candidate "
+"and the studied range shaded. Top row, all four directions: the forty settings of each candidate "
+"scatter over many coded units, far outside the studied range, and ten settings lie beyond 8 coded "
+"units. Bottom row, one direction: the forty settings of each candidate lie almost on top of each "
+"other, near the centre of the studied range."
+msgstr ""
+"두 행으로 놓인 여덟 개의 패널. 공정 요인마다 열이 하나씩이고, 각 패널에는 후보마다 점이 한 줄씩 있으며 조사한 범위를 음영으로 표시했습니다. 위쪽 행은 네 방향을 모두 "
+"사용한 것으로, 각 후보의 설정 마흔 개가 여러 코드화 단위에 걸쳐 흩어져 조사한 범위를 크게 벗어나며, 설정 열 개는 코드화 단위로 8을 넘습니다. 아래쪽 행은 한 방향만 "
+"사용한 것으로, 각 후보의 설정 마흔 개가 조사한 범위의 중심 근처에 거의 겹쳐 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The settings that match the reference, from forty repeats of the same sixty runs with new noise. "
+"Top: solving for all four directions. Bottom: using only the direction that the data determine, "
+"which gives the same settings every time."
+msgstr ""
+"같은 예순 번의 실험을 새로운 잡음으로 마흔 번 되풀이하여 얻은, 기준과 맞는 설정. 위: 네 방향 모두에 대해 푼 것. 아래: 데이터로 정할 수 있는 방향만 사용한 것이며, "
+"매번 같은 설정을 얻습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The three directions that do not change the curve are useful: they are the *operating window* of "
+"each candidate, the settings that give the same curve. The choice among them can be made on other "
+"grounds. `Muteki and MacGregor (2007) <https://literature.learnche.org/item/170/sequential-design-"
+"of-mixture-experiments-for-the-development-of-new-products>`__ pose an inversion as a constrained "
+"optimization, with bounds that keep the solution where the model is valid. Here, keep the co-"
+"solvent and the temperature, which are slow to change, at their centre, and look for the recipe "
+"that uses the least chromogen. The predicted curve is linear in the factors, so this is a linear "
+"programme: minimize the concentration, subject to the required move along the one direction and to"
+" the studied ranges:"
+msgstr ""
+"곡선을 바꾸지 않는 세 방향은 쓸모가 있습니다. 이 방향들은 각 후보의 **운전 범위**\\ (*operating window*), 즉 같은 곡선을 내는 설정들입니다. 그 "
+"가운데에서의 선택은 다른 근거로 할 수 있습니다. `Muteki와 MacGregor(2007) "
+"<https://literature.learnche.org/item/170/sequential-design-of-mixture-experiments-for-the-"
+"development-of-new-products>`__\\ 는 역산을 제약이 있는 최적화로 나타내고, 모형이 유효한 곳에 해가 머물도록 한계를 둡니다. 여기서는 바꾸는 데 "
+"시간이 걸리는 공용매와 온도를 중심에 두고, 발색제를 가장 적게 사용하는 레시피를 찾습니다. 예측 곡선이 요인에 대해 선형이므로 이것은 선형 계획 문제입니다. 한 방향을 따라 "
+"필요한 만큼 이동해야 한다는 제약과 조사한 범위의 제약 아래에서 농도를 최소화합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The match is as close as before, with 1.1 to 3.0 µmol/L less chromogen than at the centre. A lower"
+" pH deepens the colour of every candidate, and takes the place of part of the concentration. These"
+" recipes lie at the edge of the studied ranges, where the predictions are less precise, so they "
+"need a confirmation run."
+msgstr ""
+"기준과의 차이는 앞에서와 똑같이 작으면서, 발색제는 중심점에서보다 1.1에서 3.0 µmol/L 적게 사용합니다. pH를 낮추면 모든 후보의 색이 짙어지므로 농도의 일부를 "
+"대신합니다. 이 레시피들은 조사한 범위의 경계에 있고 그곳에서는 예측이 덜 정밀하므로, 확인 실험이 필요합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Concentration, from 2 to 8 µmol/L, against pH, from 4 to 7, with one rising straight line for each"
+" candidate, B to F. A star marks the reference at pH 5.5 and 5 µmol/L. An open circle marks the "
+"lowest concentration on each line: for B, F and E at pH 4, with 3.9, 3.4 and 3.1 µmol/L; for C and"
+" D at 2 µmol/L, with a pH of 4.1 and 4.3."
+msgstr ""
+"4에서 7까지의 pH에 대한 2에서 8 µmol/L까지의 농도. 후보 B에서 F까지 올라가는 직선이 하나씩 있습니다. 별은 pH 5.5와 5 µmol/L에 있는 기준을 "
+"나타냅니다. 각 직선에서 농도가 가장 낮은 곳에 빈 원이 표시되어 있습니다. B, F, E는 pH 4에서 3.9, 3.4, 3.1 µmol/L이고, C와 D는 2 "
+"µmol/L에서 pH가 4.1과 4.3입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The operating window of each candidate, with the co-solvent and the temperature at their centre. "
+"Every setting on a candidate's line brings it equally close to the reference (star). The open "
+"circles mark the recipe with the least chromogen."
+msgstr ""
+"공용매와 온도를 중심에 두었을 때 각 후보의 운전 범위. 한 후보의 직선 위에 있는 모든 설정은 그 후보를 기준(별)에 똑같이 가깝게 합니다. 빈 원은 발색제를 가장 적게 "
+"사용하는 레시피를 나타냅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Adding a new chromogen"
+msgstr "새로운 발색제 추가하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The six compounds were fixed when the design was built. Suppose a seventh, G, becomes available "
+"after the study. Two practical questions follow: how does each of the three coding options we have"
+" seen take a new level in, and how many runs does it take to place G in the model. Writing the "
+"seven-level factor three ways shows what each coding does with it:"
+msgstr ""
+"여섯 화합물은 설계를 만들 때 정해졌습니다. 연구가 끝난 뒤에 일곱 번째 화합물 G를 구할 수 있게 되었다고 합시다. 두 가지 실무적인 질문이 생깁니다. 앞에서 본 세 가지 "
+"코딩은 각각 새로운 수준을 어떻게 받아들이는가, 그리고 G를 모형에 넣으려면 실험이 몇 번 필요한가입니다. 수준이 일곱 개인 요인을 세 가지 방법으로 쓰면 각 코딩이 새로운 "
+"수준을 어떻게 처리하는지 알 수 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Does adding compound G force any re-coding of the existing sixty runs?"
+msgstr "화합물 G를 추가하면 기존의 실험 예순 번을 다시 코딩해야 하는가?"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Sum (effects)"
+msgstr "합(효과)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Treatment"
+msgstr "처리"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Cell-means"
+msgstr "셀 평균"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "existing (1-60)"
+msgstr "기존(1-60)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "after G"
+msgstr "G 추가 후"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "own"
+msgstr "자체"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "baseline"
+msgstr "기준점"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "omitted"
+msgstr "생략"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"In the table, \"own\" is that compound's own contrast (sum, treatment) or indicator (cell-means), "
+"\"baseline\" is the treatment reference, and \"-\" marks a compound not yet in the model. Where a "
+"compound's entry changes between its two columns, the existing sixty rows must be re-coded."
+msgstr ""
+"표에서 \"자체\"는 그 화합물 자신의 대비(합 코딩, 처리 코딩) 또는 지시 변수(셀 평균 코딩)이고, \"기준점\"은 처리 코딩의 기준이며, \"-\"는 아직 모형에 없는 "
+"화합물을 나타냅니다. 어떤 화합물의 값이 두 열 사이에서 달라지면, 기존의 행 예순 개를 다시 코딩해야 합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Each coding now has one more column, but they differ in what happens to the six compounds already "
+"in the model. Under cell-means a column for G appears, its own indicator, and the A-to-F "
+"indicators keep their values. Under treatment coding a column for G appears too, the contrast of G"
+" against the reference A, and the existing contrasts keep their meaning. Under sum coding no "
+"column for G appears at all: G becomes the omitted level, carried as the negative sum of the "
+"others, and the new column belongs to F, which the six-level model had omitted. Every existing "
+"departure is now measured against an average that includes G, so all six are redefined. For "
+"carrying the fitted results forward, treatment and cell-means leave what is already known "
+"untouched; sum coding rewrites it."
+msgstr ""
+"이제 각 코딩에는 열이 하나씩 더 있지만, 이미 모형에 있는 여섯 화합물이 어떻게 되는지는 서로 다릅니다. 셀 평균 코딩에서는 G 자체의 지시 변수인 열이 하나 생기고, A에서"
+" F까지의 지시 변수는 값을 그대로 유지합니다. 처리 코딩에서도 G의 열이 하나 생기며, 이것은 기준 A에 대한 G의 대비입니다. 기존 대비들의 의미는 그대로입니다. 합 "
+"코딩에서는 G의 열이 전혀 생기지 않습니다. G는 생략된 수준이 되어 나머지의 합에 음의 부호를 붙인 것으로 나타내고, 새로운 열은 수준이 여섯 개인 모형에서 생략되었던 F의 "
+"것입니다. 기존의 모든 벗어난 정도를 이제 G를 포함한 평균을 기준으로 재므로, 여섯 개가 모두 새로 정의됩니다. 적합한 결과를 이어서 사용할 때, 처리 코딩과 셀 평균 "
+"코딩에서는 이미 아는 것이 그대로 남지만 합 코딩에서는 다시 써야 합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The efficient route is to augment the existing design rather than start again. The number of new "
+"runs follows from how many terms G brings. The model gives each compound its own mean and its own "
+"slopes on the four process factors, so G carries five terms. Five terms need at least five runs of"
+" G, with every factor at two levels. Five runs estimate the five terms and leave nothing over to "
+"check them; eight give three residual degrees of freedom to test the fit. Showing curvature would "
+"also need centre runs."
+msgstr ""
+"효율적인 방법은 처음부터 다시 시작하지 않고 기존 설계를 확장하는 것입니다. 새로운 실험의 횟수는 G가 가져오는 항의 수에 따라 정해집니다. 모형은 각 화합물에 자체의 평균과 "
+"네 공정 요인에 대한 자체의 기울기를 주므로, G에는 항이 다섯 개 있습니다. 항 다섯 개에는 모든 요인을 두 수준에서 실험하는 G의 실험이 적어도 다섯 번 필요합니다. 다섯 "
+"번의 실험은 다섯 항을 추정하고 나면 이를 확인할 것이 남지 않습니다. 여덟 번이면 적합을 검정할 수 있는 잔차 자유도가 세 개 생깁니다. 곡률을 보려면 중심점 실험도 "
+"필요합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Those runs have to use G. None of the sixty existing runs did, so G's mean and slopes cannot be "
+"read from them. What the sixty runs still provide is a pooled estimate of the measurement error, "
+"which tightens the tests on G's five terms from only a handful of runs. Holding the sixty runs "
+"fixed and adding a small G block is the ``fixed_runs`` (prior) path of the optimal-design "
+"construction: the new runs are placed to estimate G's terms with the least added variance, given "
+"what the sixty already cover. Under cell-means or treatment coding the sixty runs enter the refit "
+"unchanged; under sum coding the matrix is re-referenced first."
+msgstr ""
+"이 실험에서는 G를 사용해야 합니다. 기존의 실험 예순 번에서는 G를 사용하지 않았으므로 G의 평균과 기울기를 거기에서 읽을 수 없습니다. 예순 번의 실험이 여전히 제공하는 "
+"것은 측정 오차의 합동 추정치이며, 이 추정치 덕분에 몇 번 안 되는 실험으로도 G의 다섯 항에 대한 검정이 더 정밀해집니다. 예순 번의 실험을 고정하고 작은 G 블록을 "
+"추가하는 것은 최적 설계를 만드는 방법 가운데 ``fixed_runs``\\ (사전 실험) 경로입니다. 예순 번의 실험이 이미 다루는 것이 주어졌을 때, 추가되는 분산이 가장 "
+"작으면서 G의 항들을 추정하도록 새로운 실험을 배치합니다. 셀 평균 코딩이나 처리 코딩에서는 예순 번의 실험이 바뀌지 않은 채 다시 적합하는 데 들어가고, 합 코딩에서는 먼저 "
+"행렬의 기준을 다시 맞춥니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"To see what the extra runs buy, hold the sixty runs fixed and add a G block of two sizes: the "
+"five-run minimum, as the five corners that estimate the terms most precisely together, and an "
+"eight-run half fraction of the :math:`2^4` factorial. Then score each augmented design against the"
+" seven-level interaction model:"
+msgstr ""
+"추가 실험으로 무엇을 얻는지 보기 위해, 예순 번의 실험을 고정하고 두 가지 크기의 G 블록을 추가합니다. 하나는 최소인 다섯 번의 실험으로, 항들을 함께 가장 정밀하게 "
+"추정하는 꼭짓점 다섯 개이고, 다른 하나는 :math:`2^4` 요인 설계의 절반 부분 설계인 여덟 번의 실험입니다. 그런 다음 확장한 각 설계에 대해, 수준이 일곱 개인 "
+"교호작용 모형을 기준으로 점수를 매깁니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Design quality before and after adding compound G (interaction model)"
+msgstr "화합물 G를 추가하기 전과 후의 설계 품질(교호작용 모형)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Criterion"
+msgstr "기준"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Base (60, A-F)"
+msgstr "기본(60, A-F)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` D-efficiency"
+msgstr ":math:`\\uparrow` D-효율"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ":math:`\\uparrow` G-efficiency"
+msgstr ":math:`\\uparrow` G-효율"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The base column scores the six-level interaction model (29 terms); with no G runs it cannot "
+"estimate the seven-level model at all, so G runs must be added; the sixty runs are kept because "
+"they already estimate the other terms and the error variance. The +5 and +8 columns score that "
+"seven-level model (34 terms), so the base and augmented columns carry a different number of "
+"parameters and are not directly comparable."
+msgstr ""
+"기본 열은 수준이 여섯 개인 교호작용 모형(항 29개)에 대한 점수입니다. G의 실험이 없으면 수준이 일곱 개인 모형을 전혀 추정할 수 없으므로 G의 실험을 추가해야 합니다. "
+"예순 번의 실험은 다른 항들과 오차 분산을 이미 추정하므로 그대로 둡니다. +5와 +8 열은 수준이 일곱 개인 그 모형(항 34개)에 대한 점수입니다. 따라서 기본 열과 확장한"
+" 열은 매개변수의 수가 서로 달라 직접 비교할 수 없습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The D-efficiency row has the compound in :ref:`orthogonal coding <DOE-orthogonal-coding>`, as in "
+"the design scoring at the start, and its :math:`1/p` root allows for the number of terms: the "
+"five-run block leaves it nearly unchanged and the eight-run block raises it. It is worth recalling"
+" what the two criteria measure. D-optimality maximizes the information determinant "
+":math:`|\\mathbf{X}^T\\mathbf{X}|`, which sharpens the coefficient estimates; I-optimality "
+"minimizes the prediction variance averaged over the factor region. The aim here is to predict the "
+"colour-development curve across that region, not to pin down coefficients as precisely as "
+"possible, so the average prediction variance is the row to watch."
+msgstr ""
+"D-효율 행에서 화합물은 처음에 설계에 점수를 매길 때와 같이 :ref:`직교 코딩 <DOE-orthogonal-coding>`\\ 으로 나타냈으며, :math:`1/p` "
+"제곱근이 항의 수를 고려합니다. 다섯 번의 실험 블록에서는 이 값이 거의 변하지 않고, 여덟 번의 실험 블록에서는 높아집니다. 두 기준이 무엇을 재는지 떠올려 봅시다. "
+"D-최적성은 정보 행렬식 :math:`|\\mathbf{X}^T\\mathbf{X}|`\\ 를 최대화하여 계수의 추정을 더 정밀하게 하고, I-최적성은 요인 영역 전체에서 "
+"평균한 예측 분산을 최소화합니다. 여기서의 목적은 계수를 가능한 한 정밀하게 정하는 것이 아니라 그 영역 전체에서 발색 곡선을 예측하는 것이므로, 눈여겨볼 행은 평균 예측 "
+"분산입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The eight-run block gives a lower average prediction variance than the five-run block (0.298 "
+"against 0.331); it also lowers the worst-case prediction variance (FDS max 0.98 against 1.22) and "
+"buys residual degrees of freedom to check G's fit. These numbers use the interaction model "
+"throughout, so they are not comparable to the quadratic-model scores of the six-level design; the "
+"five-run count itself is a property of the smaller interaction model."
+msgstr ""
+"여덟 번의 실험 블록은 다섯 번의 실험 블록보다 평균 예측 분산이 낮습니다(0.331에 비해 0.298). 최악의 경우 예측 분산도 더 낮고(FDS 최댓값 1.22에 비해 "
+"0.98), G의 적합을 확인할 수 있는 잔차 자유도도 얻습니다. 이 수치들은 모두 교호작용 모형을 사용한 것이므로, 수준이 여섯 개인 설계의 이차 모형 점수와 비교할 수 "
+"없습니다. 다섯 번이라는 실험 횟수 자체도 더 작은 교호작용 모형에서 나온 것입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"One route could place G before any run. If the compounds carried measured molecular descriptors, a"
+" model built on those descriptors could predict G from its structure, a prediction to be confirmed"
+" by a few runs. This is the statistical molecular design that `Muteki, MacGregor and Ueda (2007) "
+"<https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-"
+"selection-of-ingredients-and-their-ratios>`__ combine with mixture designs. Here the compounds are"
+" unordered categories with no descriptors, so each one is independent and G is known only once it "
+"is run."
+msgstr ""
+"실험을 전혀 하지 않고 G를 모형에 넣을 수 있는 방법도 하나 있습니다. 화합물마다 측정한 분자 서술자(*molecular descriptors*)가 있다면, 그 서술자로 만든"
+" 모형이 G의 구조에서 G를 예측할 수 있고, 몇 번의 실험으로 그 예측을 확인하면 됩니다. 이것이 `Muteki, MacGregor, Ueda(2007) "
+"<https://literature.learnche.org/item/146/mixture-designs-and-models-for-the-simultaneous-"
+"selection-of-ingredients-and-their-ratios>`__\\ 가 혼합물 설계와 결합한 통계적 분자 설계(*statistical molecular "
+"design*)입니다. 여기서 화합물은 서술자가 없고 순서도 없는 범주이므로 서로 독립이며, G에 대해서는 실험을 한 뒤에야 알 수 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Checking the inversion against the known ground truth"
+msgstr "미리 알고 있는 참 모형으로 역산 확인하기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Because the curves here are generated from a known ground truth, the inverted settings can be "
+"checked against the best that any setting could give. The process factors move only the amplitude,"
+" so how close a candidate can come is set by its fixed shape, its late-time drift. Its *best "
+"attainable match* is the smallest root-mean-square deviation from the reference, over the "
+"developed curve, at any amplitude:"
+msgstr ""
+"여기의 곡선은 미리 알고 있는 참 모형에서 생성했으므로, 역산한 설정을 어떤 설정으로든 얻을 수 있는 가장 좋은 결과와 비교할 수 있습니다. 공정 요인은 진폭만 움직이므로, 한"
+" 후보가 얼마나 가까워질 수 있는지는 고정된 모양, 즉 후기 드리프트로 정해집니다. **도달할 수 있는 가장 가까운 일치**\\ 는 어떤 진폭에서든, 색이 나타난 곡선 구간에서"
+" 기준과의 편차의 평균제곱근이 가장 작은 값입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The inverted settings come within 0.002 of the best attainable match of every candidate. What "
+"remains is the drift, and the candidates line up by its size:"
+msgstr ""
+"역산한 설정은 모든 후보에서, 도달할 수 있는 가장 가까운 일치와 0.002 이내로 가깝습니다. 남는 것은 드리프트이며, 후보들의 순서는 드리프트의 크기를 따릅니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "How close each candidate can be brought to the reference (developed curve, t1 onward)"
+msgstr "각 후보를 기준에 얼마나 가깝게 할 수 있는가(색이 나타난 곡선, t1부터)"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Late-time drift"
+msgstr "후기 드리프트"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Best emulation RMSE"
+msgstr "가장 좋은 모사의 RMSE"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "In units of the noise (0.03)"
+msgstr "잡음(0.03)을 단위로 한 값"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Two panels. Left: absorbance against time point for the reference curve of chromogen A and the "
+"closest curve of each candidate; the curves cross near time point 6 and fan out after it. Right: "
+"the emulation error of each candidate, as an RMSE, with vertical lines at one and at two times the"
+" noise; B has the lowest error and is the only candidate below one times the noise, followed by F,"
+" C, D and E."
+msgstr ""
+"두 개의 패널. 왼쪽: 발색제 A의 기준 곡선과 각 후보의 가장 가까운 곡선을 시점에 대한 흡광도로 나타낸 것. 곡선들은 시점 6 근처에서 교차한 다음 부채꼴로 벌어집니다. "
+"오른쪽: 각 후보의 모사 오차를 RMSE로 나타낸 것으로, 잡음의 한 배와 두 배에 세로선이 있습니다. B의 오차가 가장 작고 잡음의 한 배보다 낮은 유일한 후보이며, F, "
+"C, D, E가 그 뒤를 잇습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Left: the reference curve (chromogen A at the centre point) with the closest emulation each "
+"candidate can reach, the best amplitude for its fixed shape. The candidates track the reference "
+"early and separate at the tail, by their late-time drift. Right: the error against the "
+"measurement-noise scale, for each candidate's best attainable match (open marker) and for its "
+"inverted settings in the true model (filled marker), ordered by drift. The two markers of a "
+"candidate almost coincide."
+msgstr ""
+"왼쪽: 기준 곡선(중심점의 발색제 A)과 각 후보가 도달할 수 있는 가장 가까운 모사, 즉 그 후보의 고정된 모양에서 진폭을 가장 알맞게 한 것. 후보들은 초기에는 기준을 "
+"따라가고, 끝부분에서 후기 드리프트에 따라 벌어집니다. 오른쪽: 측정 잡음의 척도로 나타낸 오차로, 각 후보에서 도달할 수 있는 가장 가까운 일치(빈 표식)와 역산한 설정을 참"
+" 모형에 넣은 것(채운 표식)을 드리프트의 순서로 나타냈습니다. 한 후보의 두 표식은 거의 겹칩니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The developed part of the curve makes the accuracy plainer. Dropping the first time point, where "
+"every curve is near zero, and tightening the vertical axis to the plotted range (so it does not "
+"start at zero) shows the closest curve each candidate could give at any amplitude, computed from "
+"the generating model, against the reference at the scale of the differences that remain:"
+msgstr ""
+"곡선에서 색이 나타난 부분을 보면 정확도가 더 분명해집니다. 모든 곡선이 0에 가까운 첫 번째 시점을 빼고, 세로축을 그려진 범위에 맞게 좁히면(따라서 0에서 시작하지 "
+"않습니다), 각 후보가 어떤 진폭에서든 낼 수 있는 가장 가까운 곡선을 남은 차이의 척도에서 기준과 비교할 수 있습니다. 이 곡선들은 데이터를 생성한 모형에서 계산했습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"At this scale B and F sit on the reference through the developed curve, and C stays within a "
+"narrow band; D and E separate at the tail, the late-time drift amplitude cannot remove."
+msgstr ""
+"이 척도에서 B와 F는 색이 나타난 곡선 전체에서 기준 위에 놓이고, C는 좁은 띠 안에 머뭅니다. D와 E는 끝부분에서 벌어지며, 이것이 진폭으로 없앨 수 없는 후기 "
+"드리프트입니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Absorbance against time point, from 1 to 9, for the reference curve of chromogen A and the closest"
+" curve of each of the five candidates, on a vertical axis from about 0.35 to 1.15. The curve of B "
+"stays closest to the reference. The curve of F is above the reference until time point 6 and below"
+" it after; the curves of C, D and E are below the reference until time point 6 and above it after."
+msgstr ""
+"1에서 9까지의 시점에 대한 흡광도로 나타낸, 발색제 A의 기준 곡선과 다섯 후보 각각의 가장 가까운 곡선. 세로축은 약 0.35에서 1.15까지입니다. B의 곡선이 기준에 "
+"가장 가깝게 머뭅니다. F의 곡선은 시점 6까지는 기준보다 위에 있고 그 뒤에는 아래에 있습니다. C, D, E의 곡선은 시점 6까지는 기준보다 아래에 있고 그 뒤에는 위에 "
+"있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The developed part of the curve (t0 omitted, vertical axis tightened to the plotted range so it "
+"excludes zero), showing the closest curve each candidate could give at any amplitude, computed "
+"from the generating model, against the reference. B and F track the reference across the whole "
+"developed curve; C stays close; D and E lift away at the tail, by their late-time drift. The "
+"legend gives each candidate's RMSE to the reference."
+msgstr ""
+"곡선에서 색이 나타난 부분(t0을 빼고, 세로축은 그려진 범위에 맞게 좁혀 0을 포함하지 않음). 각 후보가 어떤 진폭에서든 낼 수 있는 가장 가까운 곡선을, 데이터를 생성한 "
+"모형에서 계산하여 기준과 함께 나타냈습니다. B와 F는 색이 나타난 곡선 전체에서 기준을 따라가고, C도 가까이 머뭅니다. D와 E는 끝부분에서 후기 드리프트 때문에 위로 "
+"벗어납니다. 범례에는 각 후보와 기준 사이의 RMSE가 있습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"So the answer to which compound matches the reference is a ranking by the shape of the curve: B is"
+" closest, then F, then C, while D and E stay at about three times the noise however the factors "
+"are set. The settings do not separate the candidates, since each one reaches its best match inside"
+" the studied ranges. Another candidate is worth testing if its curve has the shape of the "
+"reference, whatever its height."
+msgstr ""
+"따라서 어느 화합물이 기준과 맞는가에 대한 답은 곡선의 모양에 따른 순위입니다. B가 가장 가깝고, 다음은 F, 그다음은 C이며, D와 E는 요인을 어떻게 설정하든 잡음의 약 "
+"세 배에 머뭅니다. 각 후보가 모두 조사한 범위 안에서 가장 가까운 일치에 도달하므로, 설정으로는 후보들의 우열이 가려지지 않습니다. 또 다른 후보가 있다면, 곡선의 높이와 "
+"관계없이 그 모양이 기준과 같을 때 시험해 볼 만합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The model that generated the data"
+msgstr "데이터를 생성한 모형"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Because the study was simulated, the model that generated the curves is known, and the recovered "
+"results can be set against it. Each curve was built from three parts: a common rise-to-plateau "
+"shape, a compound-specific late-time drift added to that shape, and an amplitude that scales the "
+"whole curve. The amplitude is linear in the coded factors, with a concentration slope shared by "
+"every compound and per-compound slopes on co-solvent, pH and temperature. Compound A, the "
+"reference, has zero drift; the analogs drift by the amounts set at the start:"
+msgstr ""
+"이 연구는 모의로 한 것이므로 곡선을 생성한 모형을 알고 있으며, 분석에서 얻은 결과를 이 모형과 비교할 수 있습니다. 각 곡선은 세 부분으로 만들었습니다. 공통된 상승 및 "
+"평탄 모양, 그 모양에 더한 화합물마다 다른 후기 드리프트, 그리고 곡선 전체의 척도를 정하는 진폭입니다. 진폭은 코드화한 요인에 대해 선형이며, 농도의 기울기는 모든 "
+"화합물에서 같고, 공용매, pH, 온도의 기울기는 화합물마다 다릅니다. 기준인 화합물 A의 드리프트는 0이고, 유사체들은 처음에 정한 크기만큼 드리프트합니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The generative model: late-time drift and the amplitude slopes on the coded factors"
+msgstr "데이터를 생성한 모형: 후기 드리프트, 그리고 코드화한 요인에 대한 진폭의 기울기"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "Co-solvent"
+msgstr "공용매"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"Set against what the analysis recovered, the generative model lines up on the readings the study "
+"leaned on. The drift column orders the compounds B, F, C, D, E by distance from the reference, the"
+" same order the ground-truth inversion check produced, and A's zero drift is why it serves as the "
+"reference. The concentration slope is shared and positive, matching the single amplitude direction"
+" the first PLS component picked out. Across the six compounds the per-compound slopes spread most "
+"on pH, which also has the largest interaction F-test; the spreads on temperature and co-solvent "
+"are closer to each other, and their two F-tests tie at 154. The recovered coefficients are "
+"departures from the average compound rather than the raw slopes, so they do not equal the table "
+"entries term for term, but their signs and relative sizes track it. They are also coefficients of "
+"the peak, which is the amplitude multiplied by the largest value of the compound's shape (1 plus "
+"the drift for a compound that drifts upward): that factor scales every slope, and it gives the "
+"compounds different mean peaks although the generating amplitude has no compound main effect. The "
+"compound-by-concentration interaction of the peak comes from the same product: the amplitude has "
+"one concentration slope, and the drift multiplies it by a different factor for each compound."
+msgstr ""
+"분석에서 얻은 결과와 비교하면, 생성 모형은 이 연구에서 근거로 삼은 해석들과 일치합니다. 드리프트 열에 따라 기준과의 거리 순으로 화합물을 늘어놓으면 B, F, C, D, "
+"E이며, 이는 참 모형으로 역산을 확인했을 때와 같은 순서입니다. A가 기준이 되는 이유는 드리프트가 0이기 때문입니다. 농도의 기울기는 모든 화합물에서 같고 양수이며, 첫 "
+"번째 PLS 성분이 포착한 하나의 진폭 방향과 일치합니다. 여섯 화합물에 걸쳐 화합물별 기울기가 가장 넓게 퍼진 것은 pH이며, 교호작용의 F-검정 값도 pH에서 가장 큽니다."
+" 온도와 공용매에서의 퍼짐은 서로 더 비슷하고, 두 F-검정 값은 154로 같습니다. 분석에서 얻은 계수는 원래의 기울기가 아니라 평균 화합물에서 벗어난 정도이므로 표의 값과 "
+"항마다 똑같지는 않지만, 부호와 상대적인 크기는 표를 따라갑니다. 또한 이 계수들은 피크의 계수이며, 피크는 진폭에 그 화합물 모양의 최댓값(위로 드리프트하는 화합물에서는 1에"
+" 드리프트를 더한 값)을 곱한 것입니다. 이 인수가 모든 기울기에 곱해지므로, 생성한 진폭에는 화합물의 주효과가 없는데도 화합물마다 피크의 평균이 다릅니다. 피크에 나타난 "
+"화합물과 농도의 교호작용도 같은 곱에서 나옵니다. 진폭에는 농도 기울기가 하나뿐이지만, 드리프트 때문에 화합물마다 다른 인수가 곱해집니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "A single design, several questions"
+msgstr "하나의 설계, 여러 개의 질문"
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"One run of ``generate_design`` produced a sixty-run split-plot design over a six-level categorical"
+" factor and four continuous factors, scored for prediction variance with ``evaluate_design``, and "
+"the ten-point response was modelled with ``PLS`` and reduced to interaction tests with "
+"``analyze_experiment`` and to two shapes with ``analyze_functional_experiment``, all through the "
+"library's documented public interface. The chapter's own code built the indicator columns for the "
+"compound, the model matrices, the model inversions and the augmentation block, with pandas, patsy,"
+" NumPy and SciPy."
+msgstr ""
+"``generate_design``\\ 을 한 번 실행하여, 수준이 여섯 개인 범주형 요인 하나와 연속형 요인 네 개에 대한, 실험이 예순 번인 분할구 설계를 만들었습니다. "
+"예측 분산에 대한 점수는 ``evaluate_design``\\ 으로 매겼습니다. 열 개의 점으로 이루어진 반응은 ``PLS``\\ 로 모형화했고, "
+"``analyze_experiment``\\ 를 사용하여 교호작용 검정으로, ``analyze_functional_experiment``\\ 를 사용하여 두 가지 모양으로 "
+"요약했습니다. 모두 라이브러리의 문서화된 공개 인터페이스를 사용했습니다. 화합물의 지시 변수 열, 모형 행렬, 모형 역산, 확장 블록은 이 장의 자체 코드에서 pandas, "
+"patsy, NumPy, SciPy로 만들었습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid "The study answered several questions from a single design:"
+msgstr "이 연구는 하나의 설계로 여러 질문에 답했습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"the chemical compound interacts significantly with the co-solvent, the pH and the temperature "
+"(objectives 1 to 3);"
+msgstr "화합물은 공용매, pH, 온도와 유의한 교호작용을 합니다(목적 1에서 3)."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"inverting the model gave, for each candidate, settings inside the studied ranges that bring its "
+"curve as close to the reference as it can come, and a window of other settings that do the same; "
+"compound B matches to within about half the measurement noise and compound F to about once the "
+"noise (objectives 4 and 5);"
+msgstr ""
+"모형을 역산하여, 각 후보의 곡선을 기준에 가능한 한 가깝게 하는 조사한 범위 안의 설정과, 똑같은 결과를 내는 다른 설정들의 범위를 얻었습니다. 화합물 B는 측정 잡음의 약 "
+"절반 이내로, 화합물 F는 잡음과 거의 같은 정도로 기준과 맞습니다(목적 4와 5)."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"only one direction in the four factors changes the curve, and an inversion that uses the other "
+"three returns settings decided by noise;"
+msgstr "네 요인에서 곡선을 바꾸는 방향은 하나뿐이며, 나머지 세 방향까지 사용하는 역산은 잡음으로 결정된 설정을 돌려줍니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"the choice of categorical coding changed which runs the diagnostics flagged, so we compared the "
+"sum, reference, and cell-means codings and how each was interpreted;"
+msgstr "범주형 코딩의 선택에 따라 진단에서 표시되는 실험이 달라졌습니다. 그래서 합 코딩, 기준 코딩, 셀 평균 코딩을 비교하고 각각을 어떻게 해석하는지 살펴보았습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"a new compound was introduced as an extra level of the categorical factor, augmenting the original"
+" sixty runs rather than repeating them."
+msgstr "새로운 화합물을 범주형 요인의 추가 수준으로 넣었으며, 원래의 실험 예순 번을 되풀이하지 않고 확장했습니다."
+
+#: product-development-product-improvement/mixed-level-profile-case-study.rst
+msgid ""
+"The same design also supported several other analyses, including a comparison between the least-"
+"squares analysis of variance and PLS. It also showed an interaction that no question had asked "
+"about, between the compound and the concentration, because it had been built for a model that "
+"contains it. Choose the design for the most flexible model, and you can then answer questions you "
+"have not yet thought to ask."
+msgstr ""
+"같은 설계로 최소제곱 분산분석과 PLS의 비교를 포함한 다른 여러 분석도 할 수 있었습니다. 또한 질문에 없었던 화합물과 농도의 교호작용도 드러났습니다. 이 교호작용을 포함하는"
+" 모형을 위해 만든 설계였기 때문입니다. 가장 유연한 모형을 위한 설계를 선택하십시오. 그러면 아직 물어볼 생각을 하지 못한 질문에도 답할 수 있습니다."

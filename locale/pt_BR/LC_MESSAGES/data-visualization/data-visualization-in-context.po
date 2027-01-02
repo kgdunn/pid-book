@@ -1,0 +1,379 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Data visualization in context"
+msgstr "A visualização de dados em contexto"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"This is the first chapter in the book. Why? Many of you have heard the phrase \"plot your data,\" "
+"but seldom are we shown what appropriate plots look like."
+msgstr ""
+"Este é o primeiro capítulo do livro. Por quê? Muitos de vocês já ouviram a frase \"represente os "
+"seus dados em gráficos\", mas raramente nos mostram como são os gráficos adequados."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"In this chapter we consider quantitative plots -- plots that show numbers. We cover various plots "
+"that will help you gain more insight from your data. We end with a list of tips for effective data"
+" visualization."
+msgstr ""
+"Neste capítulo, consideramos os gráficos quantitativos, isto é, gráficos que mostram números. "
+"Abordamos vários gráficos que ajudarão você a entender melhor os seus dados. Terminamos com uma "
+"lista de dicas para uma visualização de dados eficaz."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Usage examples"
+msgstr "Exemplos de uso"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"You can use the material in this chapter when you must learn more about your system from the data."
+" For example, you may get these questions:"
+msgstr ""
+"Você pode usar o material deste capítulo quando precisar aprender mais sobre o seu sistema a "
+"partir dos dados. Por exemplo, você pode receber estas perguntas:"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"*Co-worker*: Here are the yields (final output value) from a given system for the last 3 years "
+"(1256 data points). Can you help me:"
+msgstr ""
+"*Colega de trabalho*: Aqui estão os rendimentos (valor final da saída) de um dado sistema nos "
+"últimos 3 anos (1256 dados). Você pode me ajudar a:"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "effectively communicate what the time trends are in the data?"
+msgstr "comunicar com eficácia quais são as tendências dos dados ao longo do tempo?"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "summarize the yield values?"
+msgstr "resumir os valores de rendimento?"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"*Manager*:  How can we effectively summarize the (a) number and (b) types of defects on our 17 "
+"products for the last 12 months?"
+msgstr ""
+"*Gerente*: Como podemos resumir com eficácia (a) o número e (b) os tipos de defeitos dos nossos 17"
+" produtos nos últimos 12 meses?"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"*Yourself*: We produce products in a batchwise manner. For each batch we have 25 different sensors"
+" that we record a value for at a rate of 5 readings per minute, over a total interval of 300 "
+"minutes. How can we visualize these :math:`25 \\times 5 \\times 300 = 37500` data points?"
+msgstr ""
+"*Você mesmo*: Fabricamos produtos em bateladas. Para cada batelada, temos 25 sensores diferentes, "
+"dos quais registramos um valor a uma taxa de 5 leituras por minuto, durante um intervalo total de "
+"300 minutos. Como podemos visualizar esses :math:`25 \\times 5 \\times 300 = 37500` dados?"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "What we will cover"
+msgstr "O que vamos abordar"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"We start with plots that show a single variable: time-series plots, bar plots and box plots. We "
+"then move to the scatter plot, which relates two (or more) variables, and to tables, which remain "
+"an effective display for small amounts of comparative data. The chapter ends with general advice "
+"on style, colour, and revealing complex data graphically."
+msgstr ""
+"Começamos com gráficos que mostram uma única variável: gráficos de séries temporais, gráficos de "
+"barras e diagramas de caixa (*boxplots*). Passamos depois ao gráfico de dispersão, que relaciona "
+"duas (ou mais) variáveis, e às tabelas, que continuam sendo uma forma eficaz de mostrar pequenas "
+"quantidades de dados comparativos. O capítulo termina com conselhos gerais sobre estilo, cores e "
+"como revelar dados complexos em gráficos."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Mind map of the chapter's topics; time-series plots, bar plots, box plots, scatter plots, tables, "
+"and the use of colour."
+msgstr ""
+"Mapa mental dos temas do capítulo: gráficos de séries temporais, gráficos de barras, diagramas de "
+"caixa, gráficos de dispersão, tabelas e o uso de cores."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Which judgements a reader makes accurately"
+msgstr "Quais avaliações visuais um leitor faz com exatidão"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"A reader judges a value more accurately from its position on a scale than from a length, an angle "
+"or an area. A plot that puts the values to compare on one scale is therefore read with smaller "
+"errors than a plot that shows them as lengths, angles or areas. Several tips in this chapter are "
+"cases of this one result."
+msgstr ""
+"Um leitor avalia um valor com mais exatidão pela sua posição em uma escala do que por um "
+"comprimento, um ângulo ou uma área. Por isso, um gráfico que coloca os valores a comparar em uma "
+"mesma escala é lido com erros menores do que um gráfico que os mostra como comprimentos, ângulos "
+"ou áreas. Várias dicas deste capítulo são casos desse único resultado."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Cleveland and McGill (1984), listed in the :ref:`references <visualization_references>`, ordered "
+"the judgements that a reader makes, from the most accurate to the least accurate:"
+msgstr ""
+"Cleveland e McGill (1984), que constam nas :ref:`referências <visualization_references>`, "
+"ordenaram as avaliações visuais que um leitor faz, da mais exata à menos exata:"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Position along a common scale: the points of a time-series plot or a scatter plot, and the ends of"
+" bars that start from the same line."
+msgstr ""
+"Posição ao longo de uma escala comum: os pontos de um gráfico de séries temporais ou de um gráfico"
+" de dispersão, e as extremidades de barras que começam na mesma linha."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Position along identical scales that are not aligned: the same variable drawn in separate panels."
+msgstr ""
+"Posição ao longo de escalas idênticas que não estão alinhadas: a mesma variável desenhada em "
+"painéis separados."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Length, direction and angle: a segment of a stacked bar that does not start at the axis, and a "
+"slice of a pie chart."
+msgstr ""
+"Comprimento, direção e ângulo: um segmento de uma barra empilhada que não começa no eixo e uma "
+"fatia de um gráfico de pizza."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Area: a marker whose size shows a value."
+msgstr "Área: um marcador cujo tamanho mostra um valor."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Volume and curvature."
+msgstr "Volume e curvatura."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Shading and colour saturation."
+msgstr "Sombreado e saturação da cor."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Their experiments compared the first rank with the third. The errors were between 1.4 and 2.5 "
+"times as large when readers judged a length, and 1.96 times as large when they judged an angle, as"
+" when they judged a position on a common scale. Heer and Bostock (2010), also in the references, "
+"repeated the first experiment and added the slices of a pie chart and circles: readers judged the "
+"area of a circle less accurately than an angle, and both less accurately than a position. The "
+":ref:`self-test in the exercises <visualization_perception_self_test>` lets you make four of these"
+" judgements yourself."
+msgstr ""
+"Os experimentos deles compararam o primeiro nível dessa ordem com o terceiro. Os erros dos "
+"leitores ao avaliar um comprimento foram de 1,4 a 2,5 vezes os erros ao avaliar uma posição em uma"
+" escala comum, e os erros ao avaliar um ângulo foram 1,96 vezes esses mesmos erros. Heer e Bostock"
+" (2010), também nas referências, repetiram o primeiro experimento e acrescentaram as fatias de um "
+"gráfico de pizza e os círculos: os leitores avaliaram a área de um círculo com menos exatidão do "
+"que um ângulo, e ambos com menos exatidão do que uma posição. O :ref:`autoteste nos exercícios "
+"<visualization_perception_self_test>` permite que você mesmo faça quatro dessas avaliações."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Reading a plot that someone else drew"
+msgstr "Como ler um gráfico desenhado por outra pessoa"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Read the words of a plot before its pattern. The person who drew the plot knew the data, the units"
+" and the meaning of each marker before looking at it, and the reader does not. These steps take a "
+"plot in that order:"
+msgstr ""
+"Leia as palavras de um gráfico antes do seu padrão. A pessoa que desenhou o gráfico conhecia os "
+"dados, as unidades e o significado de cada marcador antes de olhar para ele, e o leitor não os "
+"conhece. Estas etapas seguem essa ordem:"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Read the title and the caption: what was measured, where and when."
+msgstr "Leia o título e a legenda da figura: o que foi medido, onde e quando."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Read each axis: its quantity, its unit, its range and the direction in which it increases. Check "
+"whether the axis starts at zero, whether it is logarithmic, and whether the plot has a "
+":ref:`second vertical axis <visualization-second-axis>`."
+msgstr ""
+"Leia cada eixo: a grandeza, a unidade, o intervalo e a direção em que aumenta. Verifique se o eixo"
+" começa em zero, se ele é logarítmico e se o gráfico tem um :ref:`segundo eixo vertical "
+"<visualization-second-axis>`."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Read the legend and the notes: what a marker, a line, a colour and a marker size each stand for."
+msgstr ""
+"Leia a legenda dos símbolos e as notas: o que representam cada marcador, linha, cor e tamanho de "
+"marcador."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Look at the pattern as a whole: its direction, its shape, and how far the points lie from it."
+msgstr "Observe o padrão como um todo: a direção, a forma e a que distância dele estão os pontos."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Look again for what a first look can miss: a group, a gap, a point that lies far from the others."
+msgstr ""
+"Olhe de novo para encontrar o que um primeiro olhar pode deixar passar: um grupo, uma lacuna, um "
+"ponto que está longe dos outros."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Ask whether the pattern comes from the data or from how the plot was drawn. A :ref:`tight axis "
+"<visualization_axes_and_frames>` makes a small variation fill the plot, and a :ref:`short time "
+"window <visualization-apple-stock>` can show a trend that the longer record does not have."
+msgstr ""
+"Pergunte-se se o padrão vem dos dados ou da forma como o gráfico foi desenhado. Um :ref:`eixo com "
+"limites próximos dos dados <visualization_axes_and_frames>` faz com que uma variação pequena ocupe"
+" todo o gráfico, e uma :ref:`janela de tempo curta <visualization-apple-stock>` pode mostrar uma "
+"tendência que o registro mais longo não tem."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "References and readings"
+msgstr "Referências e leituras"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Edward Tufte, *Envisioning Information*, Graphics Press, 1990. (10th printing in 2005)"
+msgstr "Edward Tufte, *Envisioning Information*, Graphics Press, 1990. (10ª impressão em 2005)"
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Edward Tufte, `The Visual Display of Quantitative Information "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`_, 2nd "
+"edition, Graphics Press, 2001."
+msgstr ""
+"Edward Tufte, `The Visual Display of Quantitative Information "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__, 2ª "
+"edição, Graphics Press, 2001."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Edward Tufte, *Visual Explanations: Images and Quantities, Evidence and Narrative*, Graphics "
+"Press, 1997."
+msgstr ""
+"Edward Tufte, *Visual Explanations: Images and Quantities, Evidence and Narrative*, Graphics "
+"Press, 1997."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "Edward Tufte, *Beautiful Evidence*, Graphics Press, 2006."
+msgstr "Edward Tufte, *Beautiful Evidence*, Graphics Press, 2006."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Stephen Few, *Show Me the Numbers: Designing Tables and Graphs to Enlighten*, 2nd edition, "
+"Analytics Press, 2012."
+msgstr ""
+"Stephen Few, *Show Me the Numbers: Designing Tables and Graphs to Enlighten*, 2ª edição, Analytics"
+" Press, 2012."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Stephen Few, *Now You See It: Simple Visualization Techniques for Quantitative Analysis*, "
+"Analytics Press, 2009."
+msgstr ""
+"Stephen Few, *Now You See It: Simple Visualization Techniques for Quantitative Analysis*, "
+"Analytics Press, 2009."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "William Cleveland, *Visualizing Data*, 1st edition, Hobart Press, 1993."
+msgstr "William Cleveland, *Visualizing Data*, 1ª edição, Hobart Press, 1993."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid "William Cleveland, *The Elements of Graphing Data*, 2nd edition, Hobart Press, 1994."
+msgstr "William Cleveland, *The Elements of Graphing Data*, 2ª edição, Hobart Press, 1994."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"William Cleveland and Robert McGill, `Graphical Perception: Theory, Experimentation, and "
+"Application to the Development of Graphical Methods "
+"<https://doi.org/10.1080/01621459.1984.10478080>`_, *Journal of the American Statistical "
+"Association*, **79** (387), 531-554, 1984."
+msgstr ""
+"William Cleveland e Robert McGill, `Graphical Perception: Theory, Experimentation, and Application"
+" to the Development of Graphical Methods <https://doi.org/10.1080/01621459.1984.10478080>`__, "
+"*Journal of the American Statistical Association*, **79** (387), 531-554, 1984."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Jeffrey Heer and Michael Bostock, `Crowdsourcing Graphical Perception: Using Mechanical Turk to "
+"Assess Visualization Design <https://doi.org/10.1145/1753326.1753357>`_, *Proceedings of the "
+"SIGCHI Conference on Human Factors in Computing Systems*, 203-212, 2010."
+msgstr ""
+"Jeffrey Heer e Michael Bostock, `Crowdsourcing Graphical Perception: Using Mechanical Turk to "
+"Assess Visualization Design <https://doi.org/10.1145/1753326.1753357>`__, *Proceedings of the "
+"SIGCHI Conference on Human Factors in Computing Systems*, 203-212, 2010."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Mark Harrower and Cynthia Brewer, `ColorBrewer.org: An Online Tool for Selecting Colour Schemes "
+"for Maps <https://doi.org/10.1179/000870403235002042>`_, *The Cartographic Journal*, **40** (1), "
+"27-37, 2003."
+msgstr ""
+"Mark Harrower e Cynthia Brewer, `ColorBrewer.org: An Online Tool for Selecting Colour Schemes for "
+"Maps <https://doi.org/10.1179/000870403235002042>`__, *The Cartographic Journal*, **40** (1), "
+"27-37, 2003."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Fabio Crameri, Grace Shephard and Philip Heron, `The misuse of colour in science communication "
+"<https://doi.org/10.1038/s41467-020-19160-7>`_, *Nature Communications*, **11**, 5444, 2020."
+msgstr ""
+"Fabio Crameri, Grace Shephard e Philip Heron, `The misuse of colour in science communication "
+"<https://doi.org/10.1038/s41467-020-19160-7>`__, *Nature Communications*, **11**, 5444, 2020."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Machado, M. M. Oliveira and L. Fernandes, `A Physiologically-based Model for Simulation of Color "
+"Vision Deficiency <https://doi.org/10.1109/TVCG.2009.113>`_, *IEEE Transactions on Visualization "
+"and Computer Graphics*, **15** (6), 1291-1298, 2009."
+msgstr ""
+"Machado, M. M. Oliveira e L. Fernandes, `A Physiologically-based Model for Simulation of Color "
+"Vision Deficiency <https://doi.org/10.1109/TVCG.2009.113>`__, *IEEE Transactions on Visualization "
+"and Computer Graphics*, **15** (6), 1291-1298, 2009."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Ha-Kyung Kong, Zhicheng Liu and Karrie Karahalios, `Frames and Slants in Titles of Visualizations "
+"on Controversial Topics <https://doi.org/10.1145/3173574.3174012>`_, *Proceedings of the 2018 CHI "
+"Conference on Human Factors in Computing Systems*, paper 438, 2018."
+msgstr ""
+"Ha-Kyung Kong, Zhicheng Liu e Karrie Karahalios, `Frames and Slants in Titles of Visualizations on"
+" Controversial Topics <https://doi.org/10.1145/3173574.3174012>`__, *Proceedings of the 2018 CHI "
+"Conference on Human Factors in Computing Systems*, artigo 438, 2018."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Yu-Sung Su, `It's Easy to Produce Chartjunk Using Microsoft Excel 2007 but Hard to Make Good "
+"Graphs <https://dx.doi.org/10.1016/j.csda.2008.03.007>`_, *Computational Statistics and Data "
+"Analysis*, **52** (10), 4594-4601, 2008."
+msgstr ""
+"Yu-Sung Su, `It's Easy to Produce Chartjunk Using Microsoft Excel 2007 but Hard to Make Good "
+"Graphs <https://dx.doi.org/10.1016/j.csda.2008.03.007>`__, *Computational Statistics and Data "
+"Analysis*, **52** (10), 4594-4601, 2008."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Paul Geladi, Marena Manley and Torbjörn Lestander, `Scatter plotting in multivariate data analysis"
+" <https://literature.learnche.org/item/86/scatter-plotting-in-multivariate-data-analysis>`_, "
+"*Journal of Chemometrics*, **17**, 503-511, 2003."
+msgstr ""
+"Paul Geladi, Marena Manley e Torbjörn Lestander, `Scatter plotting in multivariate data analysis "
+"<https://literature.learnche.org/item/86/scatter-plotting-in-multivariate-data-analysis>`__, "
+"*Journal of Chemometrics*, **17**, 503-511, 2003."
+
+#: data-visualization/data-visualization-in-context.rst
+msgid ""
+"Micah Allen, Davide Poggiali, Kirstie Whitaker, Tom Rhys Marshall and Rogier Kievit, `Raincloud "
+"plots: a multi-platform tool for robust data visualization "
+"<https://doi.org/10.12688/wellcomeopenres.15191.1>`_, *Wellcome Open Research*, **4**, 63, 2019."
+msgstr ""
+"Micah Allen, Davide Poggiali, Kirstie Whitaker, Tom Rhys Marshall e Rogier Kievit, `Raincloud "
+"plots: a multi-platform tool for robust data visualization "
+"<https://doi.org/10.12688/wellcomeopenres.15191.1>`__, *Wellcome Open Research*, **4**, 63, 2019."

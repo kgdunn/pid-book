@@ -1,0 +1,231 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Tables as a form of data visualization"
+msgstr "데이터 시각화 수단으로서의 표"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A data table, or a spreadsheet, is an efficient format for comparative data analysis on "
+"categorical objects. Usually, the items being compared are placed in a column, while the "
+"categorical objects are in the rows.  The quantitative value is then placed at the intersection of"
+" the row and column, called the *cell*. The following examples demonstrate data tables."
+msgstr ""
+"데이터 표나 스프레드시트는 범주형 대상에 대한 데이터를 비교하여 분석하는 데 효율적인 형식입니다. 보통 비교할 항목은 열에 놓고, 범주형 대상은 행에 놓습니다. 그리고 정량적인"
+" 값은 행과 열이 만나는 자리인 **셀**\\ (*cell*)에 적습니다. 다음 예들은 데이터 표를 보여 줍니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"This table compares monthly payments for buying or leasing various cars (categories). The first "
+"two columns are being compared; the other columns contain additional, secondary information."
+msgstr "이 표는 여러 자동차(범주)를 구입할 때와 리스할 때의 월 납입금을 비교합니다. 비교하는 것은 처음 두 열이며, 나머지 열에는 부차적인 추가 정보가 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A table that compares five cars, one in each row: Ford Fusion, Honda Civic, Mazda 3, Toyota Yaris "
+"and VW Golf. The first two columns of numbers are the monthly payment on a bank loan (552, 538, "
+"506, 435 and 596) and the monthly lease payment (395, 424, 478, 490 and 550). A heavy vertical "
+"line separates them from three more columns: the minimum downpayment for a lease (0, 0, 1,000, "
+"1,000 and 2,500), the total interest paid over 48 months (2,529, 2,466, 2,318, 1,992 and 2,730) "
+"and the monthly insurance payment (180, 236, 251, 198 and 244)."
+msgstr ""
+"한 행에 한 대씩 자동차 다섯 대를 비교하는 표: Ford Fusion, Honda Civic, Mazda 3, Toyota Yaris, VW Golf. 숫자가 있는 처음 두 "
+"열은 은행 대출의 월 상환액(552, 538, 506, 435, 596)과 월 리스료(395, 424, 478, 490, 550)입니다. 굵은 세로선 너머에는 열이 세 개 더 "
+"있습니다. 리스의 최소 선납금(0, 0, 1,000, 1,000, 2,500), 48개월 동안 내는 이자 총액(2,529, 2,466, 2,318, 1,992, 2,730), "
+"월 보험료(180, 236, 251, 198, 244)입니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"The next table compares defect types (number of defects) for different product grades "
+"(categories)."
+msgstr "다음 표는 여러 제품 등급(범주)에 대해 결함 유형(결함 수)을 비교합니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A table of the number of defects for ten product grades, one grade in each row. The columns are "
+"the total defects and the five defect types, A to E. The rows are sorted by the total, from 131 "
+"defects for grade A4636 (37 of type A, 21 of B, 28 of C, none of D and 45 of E) to 39 defects for "
+"grade A2610. The last row gives the totals: 728 defects, of which 151 are of type A, 171 of type "
+"B, 162 of type C, 7 of type D and 237 of type E. A cell with no defects is left empty."
+msgstr ""
+"제품 등급 열 가지의 결함 수를 한 행에 한 등급씩 나타낸 표. 열은 전체 결함 수와 A부터 E까지의 다섯 가지 결함 유형입니다. 행은 전체 결함 수의 순서로 정렬되어 있으며,"
+" 결함이 131개인 등급 A4636(유형 A 37개, B 21개, C 28개, D 없음, E 45개)에서 39개인 등급 A2610까지입니다. 마지막 행은 합계로, 결함 728개"
+" 가운데 유형 A가 151개, 유형 B가 171개, 유형 C가 162개, 유형 D가 7개, 유형 E가 237개입니다. 결함이 없는 셀은 비어 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "This particular table raises more questions:"
+msgstr "이 표를 보면 몇 가지 질문이 더 떠오릅니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Which defects cost us the most money?"
+msgstr "어떤 결함에서 비용이 가장 많이 발생합니까?"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Which defects occur most frequently?  The table does not contain any information about production "
+"rate. For example, if there were 1850 lots of grade A4636 (first row) produced, then defect A "
+"occurs at a rate of 37/1850 = 1/50. And if 250 lots of grade A2610 (last row) were produced, then,"
+" again, defect A occurs at a rate of 1/50. Redrawing the table on a production-rate basis would be"
+" useful if we are making changes to the process and want to target the most problematic defect."
+msgstr ""
+"어떤 결함이 가장 자주 발생합니까? 이 표에는 생산량에 대한 정보가 없습니다. 예를 들어 등급 A4636(첫 번째 행)을 1850로트 생산했다면 결함 A는 37/1850 = "
+"1/50의 비율로 발생한 것입니다. 그리고 등급 A2610(마지막 행)을 250로트 생산했다면 이때도 결함 A는 1/50의 비율로 발생한 것입니다. 공정을 변경하는 중이며 가장"
+" 문제가 되는 결함을 겨냥하려 한다면, 생산량을 기준으로 표를 다시 그리는 것이 유용할 것입니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"If we are comparing a type of defect over different grades, then we are now comparing down the "
+"table, instead of across the table. In this case, the fraction of defects for each grade would be "
+"a more useful quantity to display."
+msgstr "한 결함 유형을 여러 등급에 걸쳐 비교한다면 표를 가로가 아니라 세로로 비교하는 것입니다. 이 경우에는 각 등급의 결함 비율이 더 유용한 표시값입니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"If we are comparing defects within a grade, then we are comparing across the table. Here again, "
+"the fraction of each defect type, weighted according to the cost of that defect, would be more "
+"appropriate."
+msgstr ""
+"한 등급 안에서 결함들을 비교한다면 표를 가로로 비교하는 것입니다. 이 경우에도 각 결함 유형의 비율을 그 결함의 비용에 따라 가중하여 나타내는 것이 더 적절합니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Three common pitfalls to avoid:"
+msgstr "피해야 할 흔한 실수 세 가지:"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "*Avoid using* :index:`pie charts <pair: pie chart; visualization>` *when tables will do.*"
+msgstr "**표로 충분할 때는** :index:`원그래프 <pair: pie chart; visualization>`\\ **를 사용하지 마십시오.**"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Pie charts are tempting when we want to graphically break down a quantity into components. I have "
+"used them erroneously myself. We won't go into details here, but I strongly suggest you read the "
+"convincing evidence of :index:`Stephen Few <single: Few, Stephen>` in: `\"Save the pies for "
+"dessert\" <https://www.perceptualedge.com/articles/08-21-07.pdf>`_. The key problem is that the "
+"human eye decodes angles less accurately than it judges positions on a common scale: see :ref:`the"
+" ranking of these judgements <visualization_ranking_of_judgements>`. The :ref:`self-test in the "
+"exercises <visualization_perception_self_test>` lets you try these judgements yourself."
+msgstr ""
+"어떤 양을 구성 요소로 나누어 그림으로 나타내고 싶을 때 원그래프를 쓰고 싶어집니다. 저도 원그래프를 잘못 사용한 적이 있습니다. 여기서 자세히 다루지는 않겠지만, "
+":index:`Stephen Few <single: Few, Stephen>`\\ 가 `\"Save the pies for dessert\" "
+"<https://www.perceptualedge.com/articles/08-21-07.pdf>`__\\ 에서 제시한 설득력 있는 근거를 읽어 보시기를 강력히 권합니다. "
+"핵심적인 문제는 사람의 눈이 공통 척도 위의 위치를 판단할 때보다 각도를 읽어 낼 때 덜 정확하다는 것입니다. :ref:`이러한 판단의 순위 "
+"<visualization_ranking_of_judgements>`\\ 를 참조하십시오. :ref:`연습 문제에 있는 자가 시험 "
+"<visualization_perception_self_test>`\\ 에서 이러한 판단을 직접 해 볼 수 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"*Avoid arbitrary ordering along the first column; order the rows by a criterion of interest.*"
+msgstr "**첫 번째 열을 임의의 순서로 놓지 말고, 관심 있는 기준에 따라 행을 정렬하십시오.**"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Listing the car types alphabetically is trivial, and time order is only meaningful when the rows "
+"are events. Instead, list the rows by another criterion of interest: perhaps minimum down payment "
+"required, typical lease duration, or total amount of interest paid on the loan. That way you get "
+"some extra context from the table for free."
+msgstr ""
+"자동차를 알파벳순으로 나열하는 것은 별 의미가 없으며, 시간 순서는 행이 사건일 때에만 의미가 있습니다. 대신 관심 있는 다른 기준에 따라 행을 나열하십시오. 예를 들면 필요한"
+" 최소 선납금, 일반적인 리스 기간, 대출에 대해 내는 이자 총액입니다. 그러면 별도의 노력 없이 표에서 맥락 정보를 추가로 얻을 수 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "*Avoid using excessive grid lines.*"
+msgstr "**격자선을 지나치게 많이 사용하지 마십시오.**"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Tabular data should avoid vertical grid lines, except when the columns are so close that mistakes "
+"will be made. The human eye will use the visual white space between the numbers to create its own "
+"columns."
+msgstr ""
+"표로 나타낸 데이터에서는 세로 격자선을 피해야 합니다. 다만 열들이 서로 너무 가까워서 잘못 읽을 수 있는 경우는 예외입니다. 사람의 눈은 숫자 사이의 빈 공간을 이용하여 "
+"스스로 열을 구분합니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"The table of defects for ten product grades, shown twice, side by side. The left version separates"
+" the rows with faint horizontal lines and has no vertical lines between the columns of the defect "
+"types. The right version has a line around every cell and a heavy frame around the whole table."
+msgstr ""
+"제품 등급 열 가지의 결함 표를 두 가지로 그려 나란히 놓은 것. 왼쪽 표는 행을 옅은 가로선으로 구분하며, 결함 유형의 열 사이에 세로선이 없습니다. 오른쪽 표는 모든 셀에 "
+"테두리가 있고 표 전체에 굵은 테두리가 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"To wrap up this section is a demonstration of tabular data in a different format, based on an idea"
+" of `Tufte (2001) <https://literature.learnche.org/item/53/the-visual-display-of-quantitative-"
+"information>`_ in *The Visual Display of Quantitative Information*, p. 158. Here we compare the "
+"corrosion resistance and roughness of a steel surface for two different types of coatings, A and "
+"B."
+msgstr ""
+"이 절을 마무리하면서, `Tufte (2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`__\\ 가 *The Visual Display of Quantitative Information* p. 158에서 제시한 "
+"아이디어를 바탕으로 표 데이터를 다른 형식으로 나타내 보입니다. 여기서는 두 가지 코팅 A와 B에 대해 강철 표면의 내식성과 거칠기를 비교합니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "A layout that you expect to see in a standard engineering report:"
+msgstr "일반적인 공학 보고서에서 흔히 볼 수 있는 배치:"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Product"
+msgstr "제품"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Corrosion   resistance"
+msgstr "내식성"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Surface    roughness"
+msgstr "표면 거칠기"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Coating A"
+msgstr "코팅 A"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid "Coating B"
+msgstr "코팅 B"
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"And the layout advocated by Tufte, called a :index:`slopegraph <pair: slopegraph; visualization>` "
+"or :index:`slope chart <pair: slope chart; visualization>`:"
+msgstr ""
+"그리고 Tufte가 권장하는 배치이며, :index:`기울기 그래프 <pair: slopegraph; visualization>`\\ (*slopegraph*) 또는 "
+":index:`기울기 차트 <pair: slope chart; visualization>`\\ (*slope chart*)라고 부릅니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"Two slopegraphs side by side, one titled Corrosion Resistance and one titled Surface roughness. In"
+" each, the names of the six products are written in a column for coating A on the left and again "
+"in a column for coating B on the right, at heights given by their values, and a straight line "
+"joins the two positions of each product. The lines are coloured by the first letter of the product"
+" name: K, P or S. For corrosion resistance the values run from 0.76 for S567 down to 0.22 for P271"
+" with coating A, and from 0.51 for S567 down to 0.22 for K135 with coating B; the lines for S567 "
+"and S561 fall the most. For surface roughness the line for K136 falls from 86, the highest value "
+"with coating A, to 31, the lowest with coating B, and the line for P271 rises from 24 to 73. Some "
+"product names overlap where two values are close."
+msgstr ""
+"나란히 놓인 두 개의 기울기 그래프. 제목은 하나가 Corrosion Resistance(내식성)이고 다른 하나가 Surface roughness(표면 거칠기)입니다. 각 "
+"그래프에서 여섯 제품의 이름이 왼쪽에는 코팅 A의 열로, 오른쪽에는 코팅 B의 열로 한 번 더 적혀 있습니다. 이름의 높이는 값에 따라 정해지며, 각 제품의 두 위치를 직선으로"
+" 이었습니다. 선의 색은 제품 이름의 첫 글자인 K, P, S에 따라 다릅니다. 내식성의 값은 코팅 A에서는 S567의 0.76부터 P271의 0.22까지이고, 코팅 B에서는 "
+"S567의 0.51부터 K135의 0.22까지입니다. S567과 S561의 선이 가장 많이 내려갑니다. 표면 거칠기에서는 K136의 선이 코팅 A의 가장 높은 값인 86에서 "
+"코팅 B의 가장 낮은 값인 31로 내려가고, P271의 선은 24에서 73으로 올라갑니다. 두 값이 가까운 곳에서는 일부 제품 이름이 겹쳐 있습니다."
+
+#: data-visualization/tables-as-a-form-of-data-visualization.rst
+msgid ""
+"A slopegraph suits paired values: two numbers for each item, here one for each coating. Note how "
+"the slopes carry the information about the effect of changing the coating type. The rearranged row"
+" ordering shows these changes as well. This idea is effective for two treatments but could be "
+"extended to three or four treatments by adding extra \"columns\". Only the extremes are numbered, "
+"but every point could be numbered if the values are also required by the readers."
+msgstr ""
+"기울기 그래프는 짝을 이룬 값, 즉 항목마다 숫자가 두 개 있는 데이터에 알맞습니다. 여기서는 코팅마다 숫자가 하나씩 있습니다. 코팅 종류를 바꾼 효과에 대한 정보를 선의 "
+"기울기가 전달한다는 점에 주목하십시오. 다시 배열한 행의 순서도 이러한 변화를 보여 줍니다. 이 아이디어는 처리가 두 가지일 때 효과적이지만, \"열\"을 더 추가하여 처리가 "
+"세 가지나 네 가지인 경우로 확장할 수도 있습니다. 여기서는 양 끝의 값에만 숫자를 적었지만, 독자에게 값도 필요하다면 모든 점에 숫자를 적을 수 있습니다."

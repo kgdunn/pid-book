@@ -1,0 +1,767 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Learning from batch trajectories: the DuPont polymerization reactor"
+msgstr "バッチの軌跡から学ぶ：DuPont の重合反応器"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This is the first of three case studies on batch data. A principal component model of the "
+"trajectories finds which batches differ from the rest, names the variables and the times at which "
+"they differ, and shows what such a model cannot detect."
+msgstr ""
+"これは、バッチのデータについての三つの事例研究の一つ目です。軌跡の主成分モデルによって、どのバッチがほかと異なるかを見つけ、異なっている変数と時間を特定し、このようなモデルでは何が検出できないかを示します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`second <APPS_batch_case_sbr>` adds final quality and uses PLS. The :ref:`third "
+"<APPS_batch_case_fmc>` joins several blocks in a multiblock model. All three plot the raw "
+"trajectories, fit a few components, examine the batches singled out, and confirm each finding in "
+"the raw data."
+msgstr ""
+":ref:`二つ目 <APPS_batch_case_sbr>`\\ では最終的な品質を加え、PLS を使います。\\ :ref:`三つ目 <APPS_batch_case_fmc>`\\ "
+"では、いくつかのブロックをマルチブロックモデルで結び付けます。三つとも、生の軌跡をプロットし、少数の成分を当てはめ、目立ったバッチを調べ、見つけたことの一つ一つを生データで確かめます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nylon is made in two stages in an industrial batch reactor: an hour of charging and solvent "
+"removal, then a controlled pressure and temperature ramp to the final polymer."
+msgstr "ナイロンは、工業用のバッチ反応器で二段階で作られます。まず一時間かけて仕込みと溶媒の除去を行い、次に、圧力と温度を制御しながら変化させて、最終的なポリマーにします。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The critical quality property is measured in the laboratory 12 hours or more after the batch ends."
+" The laboratory result arrives too late to correct the batch it belongs to, and only after the "
+"next few batches have started."
+msgstr ""
+"重要な品質特性は、バッチの終了から 12 "
+"時間以上たってから、実験室で測定されます。実験室の結果が出るのは遅すぎて、そのバッチを修正することはできません。しかも、その時点では、次の数バッチがすでに始まっています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Ten trajectories are recorded per batch: three reactor temperatures, three pressures, two flow "
+"rates, and two temperatures of the heating medium, which the tag names split into a heating and a "
+"cooling one."
+msgstr ""
+"バッチごとに十個の軌跡を記録します。反応器の温度が三つ、圧力が三つ、流量が二つ、そして加熱媒体の温度が二つです。変数（\\ *tag*\\ "
+"）の名前では、最後の二つを加熱媒体と冷却媒体に分けています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"These are the worked example of Nomikos and MacGregor (1995), supplied by DuPont: 55 batches of "
+"100 time intervals, supplied scaled. The process is well automated, so the original authors only "
+"discarded a few observations before the start and after the end of each batch, and warped no time "
+"axis. Every batch has the same length, and a step that came early or late remains visible in the "
+"trajectories."
+msgstr ""
+"これは Nomikos と MacGregor（1995）の例で、データは DuPont が提供しました。55 個のバッチからなり、それぞれに 100 "
+"個の時間間隔があり、スケーリング済みの形で提供されています。このプロセスは自動化が進んでいるので、元の著者は、各バッチの開始前と終了後の少数の観測を捨てただけで、時間軸の伸縮は行いませんでした。どのバッチも同じ長さで、早く来た段階や遅れて来た段階は、軌跡の中にそのまま見えます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"From the laboratory records, batches 40, 41, 42, 50, 51, 53, 54 and 55 were well outside the "
+"quality limit, and batches 38, 45, 46, 49 and 52 above or close to it. The models never use that "
+"list: each is a PCA of the trajectories alone, poor batches included, and the list is compared "
+"afterwards with what the trajectories reveal."
+msgstr ""
+"実験室の記録によると、バッチ 40、41、42、50、51、53、54、55 は品質の限界から大きく外れており、バッチ 38、45、46、49、52 "
+"は限界を超えているか、限界に近い値でした。モデルでは、この一覧を一切使いません。どのモデルも、品質の悪いバッチを含む軌跡だけの PCA であり、軌跡から分かることを後でこの一覧と比べます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The data"
+msgstr "データ"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The `polymerization dataset <https://openmv.net/info/polymerization>`_ is one table of 5500 rows, "
+"one per sample, with a batch identifier and a time index. ``load_dupont``, in the `process_improve"
+" <https://github.com/kgdunn/process-improve>`_ package, downloads it and splits it into one data "
+"frame per batch, 100 samples by 10 tags."
+msgstr ""
+"`polymerization データセット <https://openmv.net/info/polymerization>`__ は 5500 "
+"行の一つの表で、一つのサンプルが一行になっており、バッチの識別子と時間の番号が付いています。\\ `process_improve "
+"<https://github.com/kgdunn/process-improve>`__ パッケージの ``load_dupont`` "
+"は、このデータセットをダウンロードし、バッチごとに一つのデータフレーム（100 サンプル × 10 変数）に分けます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Samples are numbered from 0 on this page, as the rows of those data frames are. The time column of"
+" the file and the source papers number the same samples from 1, so sample 56 on this page is time "
+"period 57 there."
+msgstr ""
+"このページでは、データフレームの行と同じように、サンプルの番号を 0 から始めます。ファイルの時間の列と元の論文では、同じサンプルに 1 から番号を付けているので、このページのサンプル 56 "
+"は、そこでは時間区間 57 です。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Plotting one tag for every batch, a few of them in colour, is the first check. The trajectories "
+"overlay well with no alignment applied, and a few batches are visibly unusual in the cooling-"
+"medium temperature ``TempC-1`` and in ``Press-1``, while the two flow rates are noisy in every "
+"batch."
+msgstr ""
+"最初の確認は、一つの変数をすべてのバッチについてプロットし、そのうちのいくつかに色を付けることです。位置合わせをしなくても、軌跡はよく重なっています。いくつかのバッチは、冷却媒体の温度 "
+"``TempC-1`` と ``Press-1`` で明らかに通常と異なります。一方、二つの流量は、どのバッチでもノイズが大きくなっています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags of the 55 batches overlaid in grey with batch 49 in orange and batch 54 in aqua; the "
+"cooling-medium temperature of batch 49 turns down before the others and falls more gradually, "
+"sitting below them over samples 56 to 65, and the pressure step of batch 54 comes about 20 samples"
+" later than in most batches; batches 50 to 55 all have a late step."
+msgstr ""
+"55 個のバッチの四つの変数を灰色で重ね、バッチ 49 をオレンジ色、バッチ 54 を青緑色で示す。バッチ 49 の冷却媒体の温度は、ほかより早く下がり始め、よりゆるやかに下がり、サンプル 56 "
+"から 65 でほかより低い。バッチ 54 の圧力の段差は、ほとんどのバッチより約 20 サンプル遅い。バッチ 50 から 55 は、どれも段差が遅い。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four of the ten tags for all 55 batches (grey), with batch 49 (orange) and batch 54 (aqua) drawn "
+"on top. The cooling-medium temperature of batch 49 turns down before the other batches and falls "
+"more gradually, so it sits below them over samples 56 to 65 before rejoining. The pressure step of"
+" batch 54 in ``Press-1`` comes about 20 samples later than in most batches, a late step that "
+"batches 50 to 55 share. Its reactor temperature ``TempR-1`` runs slightly below that of the other "
+"batches over the first 20 samples."
+msgstr ""
+"十個の変数のうち四つを、55 個のバッチすべて（灰色）について示し、その上にバッチ 49（オレンジ色）とバッチ 54（青緑色）を描いたもの。バッチ 49 "
+"の冷却媒体の温度は、ほかのバッチより早く下がり始め、よりゆるやかに下がります。そのため、サンプル 56 から 65 ではほかより低く、その後、再びほかと重なります。\\ ``Press-1`` "
+"でのバッチ 54 の圧力の段差は、ほとんどのバッチより約 20 サンプル遅く来ます（遅い段差は、バッチ 50 から 55 に共通しています）。また、このバッチの反応器の温度 ``TempR-1``"
+" は、最初の 20 サンプルで、ほかのバッチよりわずかに低くなっています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "A first model on all 55 batches"
+msgstr "55 個のバッチすべてによる最初のモデル"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`_ unfolds batchwise: each batch becomes"
+" one row of 10 tags by 100 samples, 1000 columns. Every column is centred and, where it varies "
+"between batches, scaled to unit variance, the usual :ref:`preprocessing <LVM_preprocessing>` for a"
+" PCA of dissimilar variables."
+msgstr ""
+"`BatchPCA <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/_batch_pca.py>`__ はバッチ方向に展開します。それぞれのバッチは、10 個の変数と 100 "
+"個のサンプルからなる一つの行、つまり 1000 列になります。どの列も中心化し、バッチによって値が変わる列は、分散が一になるようにスケーリングします。これは、種類の異なる変数の PCA "
+"で普通に行う\\ :ref:`前処理 <LVM_preprocessing>`\\ です。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Centring removes each tag's average trajectory; scaling gives every varying cell the same "
+"variance. The components therefore describe how batches deviate from the average batch, not the "
+"shape of the recipe they all follow, which is known before any model is fitted."
+msgstr ""
+"中心化によって、それぞれの変数の平均の軌跡が取り除かれます。スケーリングによって、値が変わるすべてのセルの分散が同じになります。したがって、成分が表すのは、それぞれのバッチが平均のバッチからどのように外れるかであり、どのバッチも従うレシピの形ではありません。レシピの形は、モデルを当てはめる前から分かっています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model A, our first of three, uses two components to explore the dataset. It is fitted on all 55 "
+"batches, to see which of them stand out."
+msgstr "三つのモデルの一つ目であるモデル A では、二成分を使ってデータセットを探索します。55 個のバッチすべてに当てはめ、どのバッチが目立つかを調べます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The alternative, observation-wise unfolding, has one row per sample of every batch (5500 rows "
+"here) and one column per tag, so its components describe the shape of the trajectories rather than"
+" the differences between batches. Comparing batches then needs a second model of its scores (Wold "
+"and co-workers, 2009), and six components where three do here (Westerhuis, Kourti and MacGregor, "
+"1999). It suits trajectories varied on purpose, as in a designed experiment."
+msgstr ""
+"もう一つの方法である観測方向の展開では、すべてのバッチのサンプルごとに一つの行（ここでは 5500 "
+"行）、変数ごとに一つの列になります。そのため、成分が表すのは、バッチの間の違いではなく、軌跡の形です。この場合、バッチを比べるには、そのスコアについての二つ目のモデルが必要になり（Wold "
+"ら、2009）、ここでは三成分で足りるところに六成分が必要です（Westerhuis、Kourti、MacGregor、1999）。この方法は、計画された実験のように、軌跡を意図的に変えた場合に適しています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two components together explain 55.9% of the variance in the unfolded matrix. Two plots are "
+"enough to find the batches that differ most."
+msgstr "二つの成分は、合わせて、展開した行列の分散の 55.9% を説明します。ほかと最も大きく異なるバッチを見つけるには、二つのプロットで十分です。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A with the 95% confidence ellipse; batches 50, 52, 53, 54 and 55 lie outside "
+"the ellipse, while batches 49 and 51 sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them."
+msgstr ""
+"モデル A のスコアプロットと 95% の信頼楕円。バッチ 50、52、53、54、55 は楕円の外にあり、バッチ 49 と 51 は中にある。バッチ 49 はほかのバッチの間に、バッチ 51 "
+"はその右にある。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score plot of model A. Batches 50, 52, 53, 54 and 55 (aqua) lie outside the 95% confidence "
+"ellipse. Batches 49 and 51 (orange) sit inside it, batch 49 among the other batches and batch 51 "
+"to the right of them; the figure below shows what separates them."
+msgstr ""
+"モデル A のスコアプロット。バッチ 50、52、53、54、55（青緑色）は 95% の信頼楕円の外にあります。バッチ 49 と 51（オレンジ色）は中にあり、バッチ 49 "
+"はほかのバッチの間に、バッチ 51 はその右にあります。この二つを区別するものは、下の図で示します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`score plot <LVM_interpreting_scores>` shows the last six batches away from the rest, "
+"five outside the 95% confidence ellipse, which is drawn for the batches the model was fitted to "
+"(:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`). Batches this far out "
+"pull the components towards themselves, so the model is rebuilt without them once they have been "
+"examined."
+msgstr ""
+":ref:`スコアプロット <LVM_interpreting_scores>`\\ を見ると、最後の六つのバッチはほかから離れており、そのうち五つは 95% "
+"の信頼楕円の外にあります。この楕円は、モデルの当てはめに使ったバッチについて描いたものです（\\ :ref:`限界がどの観測を判断するものか <LVM-Hotellings-T2-judged-"
+"rows>`\\ ）。これほど離れたバッチは、成分を自分のほうへ引っ張ります。そのため、これらのバッチを調べた後、それらを除いてモデルを作り直します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The score plot says how far a batch sits *along* the directions the model found. The :ref:`SPE "
+"<LVM-interpreting-SPE-residuals>` says how far it sits *off* them. Drawing :math:`T^2` "
+"(:ref:`Hotelling's statistic <LVM-Hotellings-T2>`) against the SPE puts both in one figure, each "
+"95% limit dividing it into quadrants."
+msgstr ""
+"スコアプロットは、モデルが見つけた方向に\\ **沿って**\\ 、バッチがどれだけ離れているかを示します。\\ :ref:`SPE <LVM-interpreting-SPE-"
+"residuals>` は、その方向から\\ **外れて**\\ どれだけ離れているかを示します。SPE に対して :math:`T^2`\\ （\\ :ref:`ホテリングの統計量 <LVM-"
+"Hotellings-T2>`\\ ）をプロットすると、両方が一つの図に入り、二つの 95% 限界によって図が四つの部分に分かれます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's T2 against SPE for the 55 batches, with both 95% limits; batches 49 and 51 are in the "
+"upper left with large SPE and small T2, and batches 50, 52, 53, 54 and 55 are in the lower right "
+"with large T2 and ordinary SPE."
+msgstr ""
+"55 個のバッチについての、SPE とホテリングの T2 の図。両方の 95% 限界を示す。バッチ 49 と 51 は左上にあり、SPE が大きく T2 が小さい。バッチ "
+"50、52、53、54、55 は右下にあり、T2 が大きく SPE は普通の値である。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Hotelling's :math:`T^2` against the SPE for every batch, with both 95% limits. Batches 49 and 51 "
+"(orange) are above the SPE limit and inside the :math:`T^2` limit; batches 50, 52, 53, 54 and 55 "
+"(aqua) are the other way round. Colour marks which of the two limits the batch exceeds."
+msgstr ""
+"すべてのバッチについての、ホテリングの :math:`T^2` と SPE の図。両方の 95% 限界を示しています。バッチ 49 と 51（オレンジ色）は SPE の限界より上にあり、\\ "
+":math:`T^2` の限界の内側にあります。バッチ 50、52、53、54、55（青緑色）はその逆です。色は、そのバッチが二つの限界のどちらを超えているかを表します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 49 and 51 sit in the upper left: inside the :math:`T^2` limit, extreme away from the "
+"components. That is a break in the correlation structure, not a large deviation along it."
+msgstr ""
+"バッチ 49 と 51 は左上にあります。\\ :math:`T^2` "
+"の限界の内側にありますが、成分からは極端に外れています。これは、相関の構造に沿った大きなずれではなく、相関の構造が崩れていることを示します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The other five of the last six sit in the lower right, extreme along the components with ordinary "
+"residuals. One statistic alone would have missed a group."
+msgstr "最後の六つのうち残りの五つは右下にあり、成分に沿って極端に離れていますが、残差は普通の値です。統計量を一つしか使わなければ、どちらかの群を見落としていたでしょう。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Two batches above a 95% limit among 55 is what chance gives. The SPE of batches 49 and 51 is a "
+"reason to look, not a verdict."
+msgstr "55 個のバッチのうち二つが 95% 限界を超えるのは、偶然でも起こることです。バッチ 49 と 51 の SPE は、さらに調べる理由であって、結論ではありません。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Batch 49: which variables, and when"
+msgstr "バッチ 49：どの変数が、いつ"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw data are ambiguous about batch 49: ``Flow-1`` looks suspicious in the overlay, but it is a"
+" noisy tag in every batch. The SPE :ref:`contributions <LVM_contribution_plots>` settle the "
+"question."
+msgstr ""
+"バッチ 49 について、生データだけでははっきりしません。軌跡を重ねた図では ``Flow-1`` が疑わしく見えますが、この変数はどのバッチでもノイズが大きいものです。SPE の\\ "
+":ref:`寄与 <LVM_contribution_plots>`\\ を見れば、この問題は解決します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution vector has one entry per (tag, time) cell, 1000 here, holding that cell's "
+"residual after the two-component reconstruction. The SPE is the length of that vector, so each "
+"squared residual divided by the total is the share of the squared SPE the cell carries. Those "
+"shares can be folded up, or aggregated, in two ways:"
+msgstr ""
+"寄与のベクトルには、（変数、時間）のセルごとに一つの要素があり、ここでは 1000 個です。それぞれの要素は、二成分で再構成した後の、そのセルの残差です。SPE "
+"はこのベクトルの長さなので、残差の二乗を合計で割ると、SPE の二乗のうちそのセルが占める割合になります。この割合は、二つの方法でまとめることができます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per tag, which ranks the variables;"
+msgstr "変数ごとにまとめると、変数に順位が付く。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "per time sample, which locates the event in the batch."
+msgstr "時間のサンプルごとにまとめると、その出来事がバッチのどこで起きたかが分かる。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``unfolded_contribution_plot`` draws the full vector of 1000 bars, grouped by tag or summed per "
+"tag."
+msgstr "``unfolded_contribution_plot`` は、1000 本の棒からなるベクトル全体を、変数ごとに並べて、または変数ごとに合計して描きます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 49: the share of the squared SPE carried by each of the 1000 unfolded "
+"cells, grouped by tag; the shares summed per tag, led by TempC-1, Flow-2 and Press-2; and the "
+"shares summed per sample, a single narrow peak between samples 56 and 65."
+msgstr ""
+"バッチ 49 についての三つのパネル。展開した 1000 個のセルのそれぞれが SPE の二乗に占める割合を、変数ごとに並べたもの。変数ごとに合計した割合で、大きいのは "
+"TempC-1、Flow-2、Press-2。サンプルごとに合計した割合で、サンプル 56 から 65 の間に一つの狭いピークがある。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Top: the share of the squared SPE of batch 49 carried by each (tag, time) cell. Middle: the same "
+"shares summed per tag. Bottom: summed per sample. The residual is concentrated in a single window,"
+" samples 56 to 65, and in the heating- and cooling-medium temperatures, ``Press-2``, ``Press-3`` "
+"and ``Flow-2``."
+msgstr ""
+"上：バッチ 49 の SPE の二乗のうち、それぞれの（変数、時間）のセルが占める割合。中央：同じ割合を変数ごとに合計したもの。下：サンプルごとに合計したもの。残差は、サンプル 56 から 65 "
+"という一つの区間と、加熱媒体と冷却媒体の温度、\\ ``Press-2``\\ 、\\ ``Press-3``\\ 、\\ ``Flow-2`` に集中しています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``Flow-1`` carries almost none of the residual. It belongs to the two medium temperatures, "
+"``Flow-2``, ``Press-2`` and ``Press-3``, and 80% falls in the ten samples from 56 to 65."
+msgstr ""
+"``Flow-1`` は残差をほとんど占めていません。残差は、二つの媒体の温度と、\\ ``Flow-2``\\ 、\\ ``Press-2``\\ 、\\ ``Press-3`` のもので、その"
+" 80% は 56 から 65 までの十個のサンプルにあります。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw record of those tags shows what happened. The deviation is large between batches but small"
+" against the full range of a trajectory, so the panels are zoomed to samples 40 to 80. Batch 54 is"
+" drawn alongside for contrast: it is far out on the score plot, but its residual is inside the "
+"limit."
+msgstr ""
+"これらの変数の生の記録から、何が起きたかが分かります。このずれは、バッチの間の違いとしては大きいのですが、軌跡の範囲全体に比べると小さいので、パネルはサンプル 40 から 80 "
+"までを拡大しています。対比のために、バッチ 54 も一緒に描いています。このバッチは、スコアプロットでは遠く離れていますが、残差は限界の内側にあります。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Four tags over samples 40 to 80 for all 55 batches in grey, batch 49 in orange and batch 54 in "
+"aqua: the cooling- and heating-medium temperatures, Press-2 and Flow-2. In each the other batches "
+"hold a plateau until about sample 61 and then fall steeply, while the record of batch 49 leaves "
+"the plateau at sample 56 and runs in a straight line to sample 65; batch 54 stays with the others."
+" Dashed rules mark samples 56 and 65."
+msgstr ""
+"サンプル 40 から 80 までの四つの変数。55 個のバッチすべてを灰色、バッチ 49 をオレンジ色、バッチ 54 "
+"を青緑色で示す。冷却媒体の温度、加熱媒体の温度、Press-2、Flow-2。どのパネルでも、ほかのバッチは約サンプル 61 まで一定の値を保ち、その後急に下がる。バッチ 49 の記録は、サンプル"
+" 56 で一定の値から離れ、サンプル 65 まで一直線に進む。バッチ 54 はほかのバッチと同じように動く。破線はサンプル 56 と 65 を示す。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The four tags carrying most of batch 49's residual, over samples 40 to 80: all 55 batches (grey) "
+"with batch 49 (orange) and batch 54 (aqua), and dashed rules at the window holding 80% of batch "
+"49's squared SPE. The other batches hold their plateau to sample 60 or 61 and then turn down "
+"sharply; the record of batch 49 leaves at 56 and runs in a straight line to sample 65 in each of "
+"the four tags. Batch 54 leaves the plateau with the others and reaches zero flow with them, and "
+"departs only after sample 65, outside the window."
+msgstr ""
+"バッチ 49 の残差の大部分を占める四つの変数の、サンプル 40 から 80 まで。55 個のバッチすべて（灰色）と、バッチ 49（オレンジ色）、バッチ 54（青緑色）を示し、破線は、バッチ 49"
+" の SPE の二乗の 80% が入る区間を示します。ほかのバッチは、サンプル 60 または 61 まで一定の値を保ち、その後急に下がります。バッチ 49 の記録は、四つの変数のどれでも、56 "
+"で離れ、サンプル 65 まで一直線に進みます。バッチ 54 は、ほかのバッチと一緒に一定の値から離れ、一緒に流量がゼロになります。ほかから外れるのはサンプル 65 の後だけで、区間の外です。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The ``Flow-2`` share needs a qualifier. Most of it comes from samples 62 to 65, where every other "
+"batch has already reached zero flow and the record of batch 49 alone has not. Batch 49 therefore "
+"sets the spread of those four columns by itself, and its scaled value there is the same whatever "
+"the raw deviation was."
+msgstr ""
+"``Flow-2`` の割合には、補足が必要です。その大部分はサンプル 62 から 65 によるものです。そこでは、ほかのすべてのバッチで流量がすでにゼロになっていて、バッチ 49 "
+"の記録だけがそうなっていません。したがって、この四つの列のばらつきはバッチ 49 だけで決まり、生の値のずれがどれだけであっても、スケーリングした値は同じになります。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Over samples 56 to 65 the record of batch 49 is a straight line in every one of the ten tags, "
+"``Flow-1`` included, which is what a gap in the record bridged by linear interpolation would look "
+"like. The contributions therefore locate the window in which the logged values of batch 49 do not "
+"follow the other batches; they do not show how the reactor moved inside it."
+msgstr ""
+"サンプル 56 から 65 までの間、バッチ 49 の記録は、\\ ``Flow-1`` "
+"を含む十個の変数のすべてで直線です。記録に欠けた部分があり、そこを線形補間でつなぐと、このように見えます。したがって、寄与が示すのは、バッチ 49 "
+"の記録された値がほかのバッチに従っていない区間です。その間に反応器がどのように動いたかは示していません。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Nomikos (1996) attributes the disturbance over these samples to a failure in the heating system, "
+"and Wold and co-workers (2009) reach the same event from a different model."
+msgstr "Nomikos（1996）は、これらのサンプルでの外乱の原因を加熱系の故障としています。Wold ら（2009）は、別のモデルから同じ出来事にたどり着いています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The final quality of batch 49 was barely acceptable. Its cooling-medium temperature does drop "
+"below the others from sample 56 and rejoin them by sample 65, a change easy to miss until the "
+"contributions point at it. Batch 51's residual, by contrast, is spread over the whole batch: no "
+"sample carries more than 2.4% of it, and samples 56 to 65 carry 13% against batch 49's 80%."
+msgstr ""
+"バッチ 49 の最終的な品質は、かろうじて許容できるものでした。その冷却媒体の温度は、確かにサンプル 56 からほかより低くなり、サンプル 65 "
+"までに再びほかと重なります。この変化は、寄与が指し示すまでは見落としやすいものです。これに対して、バッチ 51 の残差はバッチ全体に広がっています。2.4% "
+"より多くを占めるサンプルはなく、サンプル 56 から 65 が占めるのは、バッチ 49 の 80% に対して 13% です。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The score outliers: batches 50, 52, 53, 54 and 55"
+msgstr "スコアの外れ値：バッチ 50、52、53、54、55"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 50, 52, 53, 54 and 55 are far out along the components, so the tool for them is the score "
+"contribution: how much every (tag, time) cell contributes to :math:`t_1` or :math:`t_2`."
+msgstr ""
+"バッチ 50、52、53、54、55 は、成分に沿って遠く離れています。そのため、これらのバッチに使う道具はスコアの寄与、つまり、それぞれの（変数、時間）のセルが :math:`t_1` または "
+":math:`t_2` にどれだけ寄与しているかです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A score sums the scaled value times the loading over all 1000 cells, :math:`t_{i,1} = "
+"\\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, p_{jk,1}`, for batch :math:`i` over the :math:`J = 10` "
+"tags and :math:`K = 100` samples. A cell contributes strongly when it is far from average in the "
+"direction of the loading. ``time_varying_loading_plot`` draws the 1000-entry :ref:`loading "
+"<LVM_interpreting_loadings>` :math:`\\mathbf{p}_1` as ten curves."
+msgstr ""
+"スコアは、スケーリングした値とローディングの積を、1000 個のセルすべてについて合計したものです。バッチ :math:`i` について、\\ :math:`J = 10` 個の変数と "
+":math:`K = 100` 個のサンプルにわたって、\\ :math:`t_{i,1} = \\sum_{j=1}^{J}\\sum_{k=1}^{K} x_{i,jk}\\, "
+"p_{jk,1}` と計算します。あるセルが、ローディングの方向に平均から遠く離れていると、その寄与は大きくなります。\\ ``time_varying_loading_plot`` は、1000"
+" 個の要素をもつ\\ :ref:`ローディング <LVM_interpreting_loadings>` :math:`\\mathbf{p}_1` を十本の曲線として描きます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The first loading of model A drawn over the batch, one panel per tag; most tags have loadings of "
+"both signs within the batch."
+msgstr "モデル A の一つ目のローディングを、バッチの進行に沿って描いた図。変数ごとに一つのパネル。ほとんどの変数で、ローディングはバッチの中で正と負の両方の値をとる。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of model A over the batch, one panel per tag. Most tags have "
+"loadings of both signs within the batch, so the component describes a change in the shape of the "
+"trajectories rather than a uniform offset."
+msgstr ""
+"バッチの進行に沿った、モデル A のローディング :math:`\\mathbf{p}_1`\\ "
+"。変数ごとに一つのパネルです。ほとんどの変数で、ローディングはバッチの中で正と負の両方の値をとります。したがって、この成分は、一様なずれではなく、軌跡の形の変化を表します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Three panels for batch 54: contributions to t1 of each unfolded cell, positive almost everywhere "
+"with a few small negative ones; the sum per tag, between 4.6 and 8.7 for every tag; and the sum "
+"per sample, positive over the whole batch."
+msgstr ""
+"バッチ 54 についての三つのパネル。展開したそれぞれのセルの t1 への寄与で、小さな負の値がいくつかあるほかは、ほぼすべて正である。変数ごとの合計で、どの変数でも 4.6 から 8.7 "
+"の間にある。サンプルごとの合計で、バッチ全体を通して正である。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Score contributions to :math:`t_1` of batch 54: every tag contributes in the same direction, and "
+"the contribution per sample stays positive over the whole batch."
+msgstr "バッチ 54 の :math:`t_1` へのスコアの寄与。どの変数も同じ方向に寄与し、サンプルごとの寄与はバッチ全体を通して正のままです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batch 54 has a high :math:`t_1` because every tag contributes in the same direction over the whole"
+" batch. It deviates from the average batch at every sample, in the direction the loading "
+"describes, as the :ref:`raw trajectory overlay <APPS_batch_case_dupont_overlay>` confirms. Batches"
+" 50 and 52 are read the same way, and batches 53 and 55, the two highest in :math:`t_2`, stand out"
+" through ``Press-3``, ``Press-2`` and ``TempC-1``."
+msgstr ""
+"バッチ 54 の :math:`t_1` が大きいのは、バッチ全体を通して、どの変数も同じ方向に寄与しているからです。\\ :ref:`生の軌跡を重ねた図 "
+"<APPS_batch_case_dupont_overlay>`\\ で確かめられるように、このバッチは、どのサンプルでも、ローディングが表す方向に平均のバッチから外れています。バッチ 50 と"
+" 52 も同じように読み取れます。\\ :math:`t_2` が最も大きい二つであるバッチ 53 と 55 は、\\ ``Press-3``\\ 、\\ ``Press-2``\\ 、\\ "
+"``TempC-1`` によって目立っています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "Exclude and rebuild: a second group of batches"
+msgstr "取り除いて作り直す：二つ目の群"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A reference model must describe normal operation, so batches 49 to 55 are removed and model B is "
+"fitted to the remaining 48 with three components, the count Nomikos and MacGregor (1995) used for "
+"these batches, and the number that gives the plane in which the second group separates. Removing "
+"batches changes the model, so the plots are examined again."
+msgstr ""
+"参照モデルは正常な運転を表すものでなければならないので、バッチ 49 から 55 を取り除き、残りの 48 個に、三成分のモデル B を当てはめます。三成分は、Nomikos と "
+"MacGregor（1995）がこれらのバッチに使った数であり、二つ目の群が分かれて見える平面が得られる数でもあります。バッチを取り除くとモデルが変わるので、プロットをもう一度調べます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3; batches 37, 39 and 43 to 48 form a group at the top "
+"right, away from the main cloud, and a thick arrow labelled contribution direction runs from the "
+"model centre out to the group's average point."
+msgstr ""
+"成分 2 と 3 についてのモデル B のスコア。バッチ 37、39、43 から 48 は、右上に、主な点の群れから離れた一つの群を作っている。contribution "
+"direction（寄与の方向）と書かれた太い矢印が、モデルの中心からこの群の平均の点まで伸びている。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Scores of model B on components 2 and 3. Batches 37, 39 and 43 to 48 (purple triangles) form a "
+"group at the top right of the plot, away from the main cloud of batches. The arrow runs from the "
+"model centre, the average of the 48 batches, out to the group's average point (square); that is "
+"the direction along which the group's contributions below are computed."
+msgstr ""
+"成分 2 と 3 についてのモデル B のスコア。バッチ 37、39、43 から 48（紫色の三角形）は、プロットの右上に、バッチの主な点の群れから離れた一つの群を作っています。矢印は、48 "
+"個のバッチの平均であるモデルの中心から、この群の平均の点（四角）まで伸びています。下で示すこの群の寄与は、この方向に沿って計算したものです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"With the extreme batches gone, a second group separates in the plane of :math:`t_2` and "
+":math:`t_3`: batches 37, 39 and 43 to 48, the same group Nomikos and MacGregor (1995) single out "
+"in the same plane of a three-component model of these 48 batches. Every member is inside model B's"
+" SPE limit, though most lie outside its 95% ellipse; the group is removed below as a distinct mode"
+" of operation, not as a set of outliers."
+msgstr ""
+"極端なバッチを除くと、\\ :math:`t_2` と :math:`t_3` の平面で二つ目の群が分かれて見えます。バッチ 37、39、43 から 48 で、Nomikos と "
+"MacGregor（1995）が、これら 48 個のバッチの三成分のモデルの同じ平面で見つけた群と同じです。この群のバッチは、どれもモデル B の SPE 限界の内側にありますが、ほとんどは "
+"95% の楕円の外にあります。下ではこの群を取り除きますが、それは外れ値の集まりとしてではなく、別の運転の仕方としてです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"A contribution is the weighted difference between two points, each either an actual batch or a "
+"synthetic one such as the model centre or a group average. Here the eight are compared against the"
+" model centre, the average of the 48 batches, drawn as the arrow's origin in the score plot. Their"
+" mean row is the displacement from it, and its contributions add up to their mean score."
+msgstr ""
+"寄与とは、二つの点の間の重み付きの差です。それぞれの点は、実際のバッチでも、モデルの中心や群の平均のような仮想のバッチでもかまいません。ここでは、八つのバッチを、48 "
+"個のバッチの平均であるモデルの中心と比べます。これは、スコアプロットの矢印の始点です。八つのバッチの平均の行が、中心からの変位であり、その寄与を合計すると、八つの平均のスコアになります。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the group's contribution to t2 and t3 summed per tag with each of the eight members as a "
+"dot; right, four panels of raw trajectories over samples 0 to 30 for TempC-1, Press-3, Press-2 and"
+" Flow-2, the eight group batches in purple and the other 40 in light grey."
+msgstr ""
+"左は、t2 と t3 へのこの群の寄与を変数ごとに合計したもので、八つのバッチのそれぞれを点で示す。右は、サンプル 0 から 30 までの "
+"TempC-1、Press-3、Press-2、Flow-2 の生の軌跡の四つのパネルで、群の八つのバッチを紫色、ほかの 40 個を薄い灰色で示す。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The contribution of the eight-batch group to :math:`t_2` and :math:`t_3`, summed per tag with each"
+" member as a dot (left). Dots help show how consistent each batch in the cluster is with the "
+"group. Right: the raw trajectories over the first 30 samples of the three tags with the largest "
+"contributions, and of ``Flow-2``: the eight batches of the group (purple) and the other 40 batches"
+" of model B (light grey)."
+msgstr ""
+"八つのバッチの群の :math:`t_2` と :math:`t_3` "
+"への寄与を変数ごとに合計し、それぞれのバッチを点で示したもの（左）。点によって、クラスターのそれぞれのバッチが群全体とどの程度一致しているかが分かります。右：寄与が最も大きい三つの変数と "
+"``Flow-2`` の、最初の 30 サンプルの生の軌跡。群の八つのバッチ（紫色）と、モデル B のほかの 40 個のバッチ（薄い灰色）を示しています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"``TempC-1``, ``Press-2`` and ``Press-3`` carry most of the displacement, every member in the same "
+"direction on ``TempC-1`` and ``Press-3``, most of it from samples 0 to 25. Not every member "
+"agrees. ``TempH-1`` takes both signs across the eight, so its group mean rests on a few. A group "
+"contribution is a starting point, checked member by member."
+msgstr ""
+"変位の大部分は ``TempC-1``\\ 、\\ ``Press-2``\\ 、\\ ``Press-3`` によるもので、\\ ``TempC-1`` と ``Press-3`` "
+"では、どのバッチも同じ方向です。また、その大部分はサンプル 0 から 25 によるものです。すべてのバッチが一致しているわけではありません。\\ ``TempH-1`` "
+"では、八つのバッチの間で正と負の両方があるので、群の平均は少数のバッチで決まっています。群の寄与は出発点であり、バッチごとに確かめます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The raw trajectories agree: the eight run above the average of the other 40 in ``TempC-1`` and "
+"``Press-3`` over samples 0 to 25, and only slightly above in ``Press-2`` and ``Flow-2``."
+msgstr ""
+"生の軌跡もこれと一致しています。サンプル 0 から 25 で、八つのバッチの ``TempC-1`` と ``Press-3`` は、ほかの 40 個の平均より上にあり、\\ "
+"``Press-2`` と ``Flow-2`` ではわずかに上にあるだけです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Only batches 45 and 46 are on the poor or borderline list. The other six produced acceptable "
+"product. The record shows them run higher in ``TempC-1`` and ``Press-3`` over samples 0 to 25; "
+"whether that was a choice or a disturbance the ten tags cannot say. A model of normal operation "
+"can include enough of them to describe that mode or leave them out. The third model leaves them "
+"out."
+msgstr ""
+"品質が悪い、または限界に近いという一覧に載っているのは、バッチ 45 と 46 だけです。ほかの六つの製品は許容できるものでした。記録によると、これらのバッチは、サンプル 0 から 25 で "
+"``TempC-1`` と ``Press-3`` "
+"が高めに運転されています。それが意図的な選択だったのか外乱によるものだったのかは、この十個の変数からは分かりません。正常な運転のモデルには、この運転の仕方を表せるだけの数のバッチを含めることも、除くこともできます。三つ目のモデルでは除きます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "The final model, used to verify the unusual batches detected above"
+msgstr "上で検出した通常と異なるバッチを検証するための、最終的なモデル"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Model C is fitted on the 40 batches left once batch 49, batches 50 to 55 and the second group are "
+"removed. The 15 removed batches are then projected onto it: unfolded and pre-processed with model "
+"C's centring and scaling vectors, scores computed, :math:`T^2` and SPE compared with the 95% "
+"limits computed from the 40 model building batches. The 15 are new batches to model C, so their "
+":math:`T^2` and SPE are judged by the wider limits for new rows, while model C's own 40 are judged"
+" by the limits for the rows it was fitted to (:ref:`which observations a limit judges <LVM-"
+"Hotellings-T2-judged-rows>`)."
+msgstr ""
+"モデル C は、バッチ 49、バッチ 50 から 55、二つ目の群を取り除いて残った 40 個のバッチに当てはめます。次に、取り除いた 15 "
+"個のバッチをこのモデルに射影します。つまり、それらを展開し、モデル C の中心化とスケーリングのベクトルで前処理し、スコアを計算し、\\ :math:`T^2` と SPE "
+"を、モデルの構築に使った 40 個のバッチから計算した 95% 限界と比べます。この 15 個はモデル C にとって新しいバッチなので、その :math:`T^2` と SPE "
+"は、新しい行のための、より広い限界で判断します。一方、モデル C 自身の 40 個は、モデルの当てはめに使った行のための限界で判断します（\\ :ref:`限界がどの観測を判断するものか "
+"<LVM-Hotellings-T2-judged-rows>`\\ ）。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The two limits assume different things. The :math:`T^2` limit takes the scores of the 40 as "
+"normally distributed. The SPE limit is a scaled chi-square matched to the mean and variance of "
+"their 40 residuals, so it is itself estimated from 40 numbers."
+msgstr ""
+"二つの限界は、異なる仮定に基づいています。\\ :math:`T^2` の限界は、40 個のスコアが正規分布に従うと仮定します。SPE の限界は、40 "
+"個の残差の平均と分散に合わせた、尺度を変えたカイ二乗分布によるもので、限界そのものが 40 個の数値から推定されています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left, the scores of model C's 40 batches with 38, 40, 41 and 42 marked inside the ellipse; right, "
+"Hotelling's T2 against SPE on logarithmic axes, all but one of the 40 training batches inside "
+"their T2 limit and all but two inside their SPE limit, with the same four marked again low in that"
+" cloud, and the 15 left-out batches above the SPE limit, seven of them above the T2 limit as well."
+msgstr ""
+"左は、モデル C の 40 個のバッチのスコアで、楕円の中にある 38、40、41、42 に印を付けてある。右は、対数軸で示した SPE とホテリングの T2 の図。訓練用の 40 "
+"個のバッチは、一つを除いて T2 の限界の内側に、二つを除いて SPE の限界の内側にあり、印を付けた同じ四つは、その点の群れの低いところにある。取り除いた 15 個のバッチは SPE "
+"の限界より上にあり、そのうち七つは T2 の限界も超えている。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Left: scores of model C, with batches 38, 40, 41 and 42 (magenta diamonds) marked. Right: "
+"Hotelling's :math:`T^2` against the SPE, on logarithmic axes, of the 40 training batches (blue) "
+"and of the 15 left-out batches projected onto model C: batch 49 (orange), batches 50 to 55 (aqua "
+"circles) and the second group (purple triangles). The same four diamonds are marked in the right "
+"panel, where they sit inside the training cloud on both statistics, which is the comparison the "
+"next paragraphs make. The dashed limits judge model C's own 40 batches, the dotted ones, wider, "
+"the 15 left out."
+msgstr ""
+"左：モデル C のスコア。バッチ 38、40、41、42（赤紫色のひし形）に印を付けています。右：対数軸で示した、ホテリングの :math:`T^2` と SPE の図。訓練用の 40 "
+"個のバッチ（青色）と、モデル C に射影した、取り除いた 15 個のバッチ、すなわち、バッチ 49（オレンジ色）、バッチ 50 から "
+"55（青緑色の丸）、二つ目の群（紫色の三角形）を示しています。右のパネルでも同じ四つのひし形に印を付けています。これらは、どちらの統計量で見ても訓練用のバッチの点の群れの中にあり、次のいくつかの段落では、この比較をします。破線の限界はモデル"
+" C 自身の 40 個のバッチを、それより広い点線の限界は取り除いた 15 個を判断するためのものです。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The fair comparison is with the 40 model building batches, each projected onto a model fitted "
+"without it. All 15 left-out batches sit beyond the range those 40 cover, batches 50 to 55 by more "
+"than a hundred times the SPE limit, and those six and batch 37 are above the :math:`T^2` limit for"
+" new batches as well."
+msgstr ""
+"公平な比較の相手は、モデルの構築に使った 40 個のバッチを、それぞれ、そのバッチを除いて当てはめたモデルに射影したものです。取り除いた 15 個のバッチは、どれもこの 40 "
+"個の範囲を超えています。バッチ 50 から 55 は SPE の限界の百倍を超えており、この六つとバッチ 37 は、新しいバッチのための :math:`T^2` の限界も超えています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Batches 40, 41 and 42 produced poor product, batch 38 was close to the quality limit, and all four"
+" stayed in the training set. Projected the same way, each onto a model fitted without it, they sit"
+" where the normal batches sit: at 0.70 to 0.92 times the SPE limit, where the median of all 40 is "
+"0.84, and at no more than 0.35 times the :math:`T^2` limit. Nomikos and MacGregor (1995) also left"
+" these four out of their reference set, holding that a reference set should carry only batches "
+"with acceptable operation *and* acceptable product. They are kept here so that this check can be "
+"made."
+msgstr ""
+"バッチ 40、41、42 は製品の品質が悪く、バッチ 38 "
+"は品質の限界に近い値でしたが、四つとも訓練用の集合に残しました。同じように、それぞれを、そのバッチを除いて当てはめたモデルに射影すると、正常なバッチがあるところに位置します。SPE は限界の "
+"0.70 倍から 0.92 倍で、40 個全体の中央値は 0.84 倍です。\\ :math:`T^2` は限界の 0.35 倍以下です。Nomikos と "
+"MacGregor（1995）も、この四つを参照集合から除いています。参照集合には、運転が許容でき、\\ **かつ**\\ "
+"製品も許容できるバッチだけを入れるべきだと考えたからです。ここでは、この確認ができるように残しています。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"This model of the ten trajectories does not separate those four from the batches that produced "
+"good product. That is the lesson of the case study. A model detects only what the measurements "
+"contain, so if the cause leaves no trace in them, because the trajectory that matters is not "
+"recorded or because the cause lies in the raw materials, no modelling of these ten tags will "
+"reveal it."
+msgstr ""
+"この十個の軌跡のモデルでは、この四つのバッチを、良い製品になったバッチと区別できません。これがこの事例研究の教訓です。モデルが検出できるのは、測定値に含まれているものだけです。重要な軌跡が記録されていない、あるいは原因が原材料にあるといった理由で、原因が測定値に痕跡を残さなければ、この十個の変数をどのようにモデル化しても、原因は分かりません。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"In control engineering the condition of the batch must be *observable* through the measurements. "
+"The remedy is to measure something else, such as the raw material properties, and the :ref:`third "
+"case study <APPS_batch_case_fmc>` shows how such blocks are added."
+msgstr ""
+"制御工学の言葉で言えば、バッチの状態は、測定値を通して\\ **可観測**\\ でなければなりません。解決策は、原材料の特性など、ほかのものを測定することです。\\ :ref:`三つ目の事例研究 "
+"<APPS_batch_case_fmc>`\\ では、そのようなブロックをどのように加えるかを示します。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The :ref:`SBR case study <APPS_batch_case_sbr_online>` runs the same check sample by sample, "
+"comparing each statistic with its limit at every sample, so a faulty batch is flagged while it "
+"still runs."
+msgstr ""
+":ref:`SBR の事例研究 <APPS_batch_case_sbr_online>`\\ "
+"では、同じ確認をサンプルごとに行い、どのサンプルでも、それぞれの統計量を限界と比べます。そのため、異常のあるバッチは、まだ運転中のうちに検出されます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid "References and readings"
+msgstr "参考文献"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr ""
+"バッチのデータについての文献の全体は、\\ :ref:`バッチプロセスの監視のページ <APPS_batch_readings>`\\ "
+"にあります。ここには、このページのもとになった文献を挙げます。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. The source of the data and of the list of "
+"batches with poor final quality."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995。データと、最終的な品質が悪いバッチの一覧の出典。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`_\", *AIChE Journal*, **40**, 1361-1375, 1994. The "
+"batchwise unfolding used on this page."
+msgstr ""
+"Paul Nomikos and John F. MacGregor, \"`Monitoring batch processes using multiway principal "
+"component analysis <https://literature.learnche.org/item/30/monitoring-batch-processes-using-"
+"multiway-principal-component-analysis>`__\", *AIChE Journal*, **40**, 1361-1375, "
+"1994。このページで使ったバッチ方向の展開。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`_\", *ISA Transactions*, **35**,"
+" 259-266, 1996. The contribution plots of batch 49 and the cause found for its event."
+msgstr ""
+"Paul Nomikos, \"`Detection and diagnosis of abnormal batch operations based on multi-way principal"
+" component analysis <https://literature.learnche.org/item/64/detection-and-diagnosis-of-abnormal-"
+"batch-operations-based-on-multi-way-principal-component-analysis>`__\", *ISA Transactions*, "
+"**35**, 259-266, 1996。バッチ 49 の寄与プロットと、その出来事について分かった原因。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`_, Ph.D "
+"thesis, McMaster University, 1995."
+msgstr ""
+"Paul Nomikos, `Statistical process control of batch processes "
+"<https://literature.learnche.org/item/154/statistical-process-control-of-batch-processes>`__\\ "
+"、博士論文、McMaster University、1995。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Sets out the two unfolding "
+"layouts, and analyses batch 49 of this dataset on-line."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009。二つの展開の方法を説明し、このデータセットのバッチ 49 "
+"をオンラインで解析している。"
+
+#: product-development-product-improvement/batch-case-study-dupont.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`_\", *Journal of Chemometrics*, **13**, 397-413, 1999."
+" Sets out the six ways of unfolding a three-way batch array, and compares them on these data and "
+"on the SBR data."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Comparing alternative approaches "
+"for multivariate statistical analysis of batch process data "
+"<https://literature.learnche.org/item/162/comparing-alternative-approaches-for-multivariate-"
+"statistical-analysis-of-batch-process-data>`__\", *Journal of Chemometrics*, **13**, 397-413, "
+"1999。三次元のバッチの配列を展開する六つの方法を説明し、このデータと SBR のデータでそれらを比較している。"

@@ -1,0 +1,195 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Summary of steps to build and investigate a linear model"
+msgstr "Zusammenfassung der Schritte zum Erstellen und Untersuchen eines linearen Modells"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the data to assess model structure and degree of correlation between the |x| and |y| "
+"variable."
+msgstr ""
+"Stellen Sie die Daten grafisch dar, um die Modellstruktur und die Stärke der Korrelation zwischen "
+"den Variablen |x| und |y| zu beurteilen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"The code for these steps uses the distillation data from the :ref:`single-x section "
+"<LS_single_x_sklearn_distillation>`: ``InvTemp3`` as |x| and ``VapourPressure`` as |y|, on the "
+"first 150 rows (``build``)."
+msgstr ""
+"Der Code für diese Schritte verwendet die Destillationsdaten aus dem :ref:`Abschnitt über Modelle "
+"mit einer x-Variable <LS_single_x_sklearn_distillation>`: ``InvTemp3`` als |x| und "
+"``VapourPressure`` als |y|, für die ersten 150 Zeilen (``build``)."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Fit the model and examine the printed output."
+msgstr "Passen Sie das Modell an, und sehen Sie sich die ausgegebenen Ergebnisse an."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Investigate the model's standard error, how does it compare to the range of the |y| variable?"
+msgstr ""
+"Untersuchen Sie den Standardfehler des Modells: Wie groß ist er im Vergleich zum Wertebereich der "
+"Variable |y|?"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Calculate confidence intervals for the model parameters and interpret them."
+msgstr "Berechnen Sie Konfidenzintervalle für die Modellparameter, und interpretieren Sie sie."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "Visualize the model's predictions in the context of the model building data."
+msgstr "Stellen Sie die Vorhersagen des Modells zusammen mit den Modellbildungsdaten grafisch dar."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot a normal probability plot, or a q-q plot, of the residuals. Are they normally distributed?  "
+"If not, investigate if a transformation of the |y| variable might improve them. But also see the "
+"additional plots on checking for non-linearity and consider adding extra explanatory variables."
+msgstr ""
+"Zeichnen Sie ein Normalwahrscheinlichkeitsdiagramm oder ein Q-Q-Diagramm der Residuen. Sind sie "
+"normalverteilt? Wenn nicht, untersuchen Sie, ob eine Transformation der Variable |y| sie "
+"verbessern könnte. Beachten Sie aber auch die weiteren Diagramme zur Prüfung auf Nichtlinearität, "
+"und ziehen Sie in Betracht, zusätzliche erklärende Variablen aufzunehmen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the |x|-values. We expect to see no particular structure. If you see "
+"trends in the data, it indicates that a transformation of the |x| variable might be appropriate, "
+"or that there are unmodelled phenomena in the |y| variable - we might need an additional |x| "
+"variable."
+msgstr ""
+"Tragen Sie die Residuen gegen die |x|-Werte auf. Wir erwarten keine bestimmte Struktur. Wenn Sie "
+"Trends in den Daten sehen, deutet das darauf hin, dass eine Transformation der Variable |x| "
+"angebracht sein könnte oder dass es in der Variable |y| Phänomene gibt, die das Modell nicht "
+"erfasst. Dann brauchen wir möglicherweise eine zusätzliche Variable |x|."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals in time (sequence) order. We expect to see no particular trends in the data. If"
+" there are patterns in the plot, assess whether the residuals are autocorrelated (use the "
+"``autocorrelation`` function in ``process_improve.univariate`` on ``model.residuals_``). If so, "
+"you might have to sub-sample the data, or resort to proper time-series analysis tools to fit your "
+"model."
+msgstr ""
+"Tragen Sie die Residuen in zeitlicher Reihenfolge auf. Wir erwarten keine besonderen Trends in den"
+" Daten. Wenn das Diagramm Muster zeigt, prüfen Sie, ob die Residuen autokorreliert sind (wenden "
+"Sie die Funktion ``autocorrelation`` aus ``process_improve.univariate`` auf ``model.residuals_`` "
+"an). Ist das der Fall, müssen Sie eventuell nur eine Teilmenge der Daten verwenden oder auf "
+"geeignete Werkzeuge der Zeitreihenanalyse zurückgreifen, um Ihr Modell anzupassen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the residuals against the fitted-values. By definition of the least-squares model, the "
+"covariance between the residuals and the fitted values is zero. You can verify that "
+":math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0`. A fan-shape to the residuals indicates the "
+"residual variance is not constant over the range of data: if the fan shape is pronounced, use "
+"weighted least squares or a transformation of the |y| variable to counteract that (see the section"
+" on :ref:`non-constant error variance <LS-non-constant-error-variance>`). It is better to use "
+":ref:`studentized residuals <LS-studentized-residuals>`, rather than the actual residuals, since "
+"the actual residuals can show non-constant variance even though the errors have constant variance."
+msgstr ""
+"Tragen Sie die Residuen gegen die angepassten Werte auf. Nach der Definition des Kleinste-"
+"Quadrate-Modells ist die Kovarianz zwischen den Residuen und den angepassten Werten null. Sie "
+"können überprüfen, dass :math:`e^T\\hat{y} = \\sum_i^n{e_i\\hat{y}_i} = 0` gilt. Eine Fächerform "
+"der Residuen zeigt, dass die Varianz der Residuen über den Wertebereich der Daten nicht konstant "
+"ist: Ist die Fächerform ausgeprägt, verwenden Sie die Methode der gewichteten kleinsten Quadrate "
+"oder eine Transformation der Variable |y|, um dem entgegenzuwirken (siehe den Abschnitt über "
+":ref:`nicht konstante Fehlervarianz <LS-non-constant-error-variance>`). Es ist besser, "
+":ref:`studentisierte Residuen <LS-studentized-residuals>` statt der eigentlichen Residuen zu "
+"verwenden, denn die eigentlichen Residuen können eine nicht konstante Varianz zeigen, obwohl die "
+"Fehler eine konstante Varianz haben."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Plot the predictions of |y| against the actual values of |y|. We expect the data to fall around a "
+"45 degree line."
+msgstr ""
+"Tragen Sie die Vorhersagen von |y| gegen die tatsächlichen Werte von |y| auf. Wir erwarten, dass "
+"die Daten um eine 45-Grad-Linie liegen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "A worked example of the workflow in Python"
+msgstr "Ein durchgerechnetes Beispiel des Arbeitsablaufs in Python"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"A data analysis project usually follows six steps: define the objective, get the data, explore, "
+"clean, calculate and communicate. The steps above, which are specific to least squares, belong to "
+"the calculation step. We illustrate the six steps, up to the point where a model is fitted, on the"
+" `blender efficiency <https://openmv.net/info/blender-efficiency>`_ data set, which records the "
+"result of designed experiments where four factors were varied to study blending efficiency: "
+"``ParticleSize``, ``MixerDiameter``, ``MixerRotation``, and ``BlendingTime``."
+msgstr ""
+"Ein Projekt zur Datenanalyse durchläuft gewöhnlich sechs Schritte: das Ziel festlegen, die Daten "
+"beschaffen, erkunden, bereinigen, berechnen und vermitteln. Die obigen Schritte, die speziell für "
+"die Methode der kleinsten Quadrate gelten, gehören zum Schritt der Berechnung. Wir "
+"veranschaulichen die sechs Schritte bis zu dem Punkt, an dem ein Modell angepasst wird, am "
+"Datensatz `blender efficiency <https://openmv.net/info/blender-efficiency>`__ (Mischeffizienz). Er"
+" enthält die Ergebnisse geplanter Versuche, in denen vier Faktoren verändert wurden, um die "
+"Mischeffizienz zu untersuchen: ``ParticleSize``, ``MixerDiameter``, ``MixerRotation`` und "
+"``BlendingTime``."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "The six-step workflow on these data:"
+msgstr "Der Arbeitsablauf in sechs Schritten für diese Daten:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Define the objective**: understand which factors drive ``BlendingEfficiency``."
+msgstr "**Das Ziel festlegen**: verstehen, welche Faktoren ``BlendingEfficiency`` bestimmen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Get the data**:"
+msgstr "**Die Daten beschaffen**:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Explore**: look at a few rows, the column types, and a numeric summary."
+msgstr ""
+"**Erkunden**: einige Zeilen, die Datentypen der Spalten und eine numerische Zusammenfassung "
+"ansehen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid "**Clean**: in this case the data are pre-cleaned, so we move on."
+msgstr "**Bereinigen**: In diesem Fall sind die Daten bereits bereinigt, also gehen wir weiter."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Calculate**: a correlation matrix and scatter-plot matrix highlight which factors are most "
+"related to the outcome variable."
+msgstr ""
+"**Berechnen**: Eine Korrelationsmatrix und eine Streudiagramm-Matrix zeigen, welche Faktoren am "
+"stärksten mit der Zielgröße zusammenhängen."
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Filtering and grouping are part of the daily work of anyone working with data, and Pandas makes "
+"both very compact:"
+msgstr ""
+"Filtern und Gruppieren gehören zur täglichen Arbeit aller, die mit Daten arbeiten, und mit Pandas "
+"lässt sich beides sehr kurz schreiben:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"**Communicate**: create a separate plot per particle size, so each subgroup can be inspected on "
+"its own axes:"
+msgstr ""
+"**Vermitteln**: für jede Partikelgröße ein eigenes Diagramm erstellen, sodass sich jede "
+"Untergruppe auf ihren eigenen Achsen betrachten lässt:"
+
+#: least-squares-modelling/summary-of-steps-to-build-and-investigate-a-linear-model.rst
+msgid ""
+"Once the patterns are clear, you can fit a least squares model using :ref:`process_improve "
+"<LS_single_x_sklearn_distillation>` or :ref:`statsmodels <LS-class-example>` and continue with the"
+" residual diagnostics outlined in the steps above."
+msgstr ""
+"Sobald die Muster klar sind, können Sie mit :ref:`process_improve "
+"<LS_single_x_sklearn_distillation>` oder :ref:`statsmodels <LS-class-example>` ein Kleinste-"
+"Quadrate-Modell anpassen und mit der Residuendiagnose fortfahren, die in den obigen Schritten "
+"beschrieben ist."

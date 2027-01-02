@@ -1,0 +1,201 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/paired-tests.rst
+msgid "Paired tests"
+msgstr "対応のある検定"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A :index:`paired test` compares two treatments, A and B, that are both applied to the same object "
+"or batch of materials, so that every result under A has a partner result under B. You might see "
+"the nomenclature of \"two treatments\" being used in the literature. For example:"
+msgstr ""
+":index:`対応のある検定 <paired test>`\\ では、二つの処理 A と B を、同じ対象または同じバッチの材料の両方に適用して比較します。そのため、A "
+"のそれぞれの結果に対して、B に対になる結果があります。文献では、「二つの処理」（\\ *two treatments*\\ ）という用語が使われていることがあります。例を挙げます。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A drug trial could be run in two parts: each person randomly receives a placebo or the drug, then "
+"3 weeks later they receive the opposite, for another 3 weeks. Tests are run at 3 weeks and 6 weeks"
+" and the difference in the test result is recorded."
+msgstr ""
+"薬の試験は、二つの部分に分けて行うことができます。それぞれの人に、プラセボまたは薬をランダムに割り当てて与え、3 週間後に、もう一方をさらに 3 週間与えます。3 週目と 6 "
+"週目に検査を行い、検査結果の差を記録します。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We are testing two different additives, A and B, where the additive is applied to a base mixture "
+"of raw materials. Several raw material lots are received from various suppliers, supposedly "
+"uniform. Split each lot into 2 parts, and run additive A and B on each half. Measure the outcome "
+"variable, e.g. conversion, viscosity, or whatever the case might be, and record the difference."
+msgstr ""
+"二つの異なる添加剤 A と B "
+"を試験しています。添加剤は、原材料を混ぜた基本の混合物に加えます。さまざまな供給業者から原材料のロットをいくつか受け取り、それらは均一だとされています。それぞれのロットを 2 "
+"つに分け、半分ずつに添加剤 A と B を使います。転化率や粘度など、目的に応じた応答変数を測定し、差を記録します。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We are testing a new coating to repel moisture. The coating is applied to randomly selected sheets"
+" in a pattern [A|B] or [B|A] (the pattern choice is made randomly). We measure the repellent "
+"property value and record the difference."
+msgstr ""
+"水分をはじく新しいコーティングを試験しています。ランダムに選んだシートに、[A\\|B] または [B\\|\\ A] "
+"の配置でコーティングを施します（配置はランダムに選びます）。はっ水性の値を測定し、差を記録します。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"A new polymer for surgical gloves is tested against the current polymer. Each physician wears one "
+"glove of each polymer, the two gloves look identical, and the hand that gets the new polymer is "
+"chosen at random, so that hand dominance is not mistaken for a polymer effect. A property of each "
+"glove, such as its tensile strength after the operation, is measured and the difference recorded. "
+"A physician's preference for one glove is a single yes/no answer, not two values to subtract, and "
+"is not analysed with a paired test."
+msgstr ""
+"手術用手袋の新しいポリマーを、現在のポリマーと比べて試験します。それぞれの医師は、左右の手に異なるポリマーの手袋をはめます。二つの手袋は見た目がまったく同じで、新しいポリマーの手袋をはめる手はランダムに選びます。これは、利き手の影響をポリマーの影響と取り違えないようにするためです。手術後の引張強さなど、それぞれの手袋の特性を測定し、差を記録します。医師がどちらの手袋を好むかは、一つの「はい/いいえ」の答えであり、引き算のできる二つの値ではないので、対応のある検定では分析しません。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"In each case we have a table of :math:`n` samples recording the **difference values**. The "
+"question now is whether the difference is significant, or is it essentially zero?"
+msgstr "どの場合も、\\ **差の値**\\ を記録した :math:`n` 個のサンプルの表が得られます。ここでの問いは、その差が有意なのか、それとも実質的にゼロなのか、ということです。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"How the data were collected decides which test applies. When every result under A has a partner "
+"under B from the same object, the two groups are not independent, so the assumption behind the "
+":ref:`unpaired test of differences <univariate-group-to-group-differences-no-reference-set>` does "
+"not hold, and the paired test is used. When A and B are applied to separate objects there is "
+"nothing to pair, and the unpaired test is used."
+msgstr ""
+"どちらの検定を使うかは、データの集め方によって決まります。A のすべての結果に、同じ対象から得られた B の対になる結果があるとき、二つの群は独立ではありません。そのため、\\ "
+":ref:`対応のない差の検定 <univariate-group-to-group-differences-no-reference-set>`\\ "
+"の前提となる仮定が成り立たず、対応のある検定を使います。A と B を別々の対象に適用したときは、対にするものがないので、対応のない検定を使います。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The advantage of the paired test is that anything that shifts both results in a pair by the same "
+"amount cancels when we subtract them, even when that shift differs from one pair to the next. Say "
+"for example the drug trial measures blood pressure: each person's usual blood pressure, and the "
+"bias (a :index:`systematic error`) of the device used on that person, are in both readings and "
+"cancel in the difference. In the example of the raw materials and additives, the lot-to-lot "
+"variation in the raw materials, and its (unintended) effect on the outcome variable, cancels in "
+"the same way. An unpaired test leaves this object-to-object variation in the pooled variance, "
+"where it widens the confidence interval."
+msgstr ""
+"対応のある検定の利点は、対になった二つの結果を同じ量だけずらすものは、引き算をすると打ち消されることです。ずれの大きさが対ごとに異なっていても、そうなります。たとえば、薬の試験で血圧を測定するとします。それぞれの人の普段の血圧と、その人に使った機器の偏り（\\"
+" :index:`系統誤差 <systematic error>`\\ "
+"）は、両方の測定値に含まれているので、差をとると打ち消されます。原材料と添加剤の例でも、原材料のロット間の変動と、それが応答変数に与える（意図しない）影響が、同じように打ち消されます。対応のない検定では、この対象間の変動がプールした分散の中に残り、信頼区間を広げます。"
+
+#: univariate-review/paired-tests.rst
+msgid "The disadvantage of the paired test is that we lose degrees of freedom. Let's see how:"
+msgstr "対応のある検定の欠点は、自由度を失うことです。どのように失うかを見てみましょう。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Calculate the :math:`n` differences: :math:`w_1 = x_{B,1} - x_{A,1}; w_2 = x_{B,2} - x_{A,2}, "
+"\\ldots` to create the sample of values :math:`\\mathbf{w} = [w_1, w_2, \\ldots, w_n]`"
+msgstr ""
+":math:`n` 個の差 :math:`w_1 = x_{B,1} - x_{A,1}; w_2 = x_{B,2} - x_{A,2}, \\ldots` を計算し、値の標本 "
+":math:`\\mathbf{w} = [w_1, w_2, \\ldots, w_n]` を作ります。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Assume these values, :math:`w_i`, are independent, because they are taken on independent objects "
+"(people, base packages, sheets of paper, *etc*)"
+msgstr "これらの値 :math:`w_i` は、独立な対象（人、基本の混合物、シートなど）から得たものなので、独立であると仮定します。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Calculate the mean, :math:`\\overline{w}` and the standard deviation, :math:`s_w`, of these "
+":math:`n` difference values."
+msgstr "この :math:`n` 個の差の値について、平均 :math:`\\overline{w}` と標準偏差 :math:`s_w` を計算します。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"What do we need to assume about the population from which :math:`w` comes? By the central limit "
+"theorem, :math:`\\overline{w}` is approximately normally distributed as :math:`\\overline{w} \\sim"
+" \\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)`, where :math:`\\mu_w = \\mu_{B-A} = \\mu_B - "
+"\\mu_A`, and the approximation improves as :math:`n` grows. The :math:`t`-distribution used in "
+"step 6 further assumes that the :math:`w` values come from a normal distribution, which a "
+":ref:`q-q plot <univariate_check_for_normality_qqplot>` of the :math:`n` differences can check. "
+"The raw values, :math:`x_A` and :math:`x_B`, need not be normally distributed."
+msgstr ""
+":math:`w` のもとになる母集団について、何を仮定する必要があるでしょうか。中心極限定理により、\\ :math:`\\overline{w}` は近似的に正規分布 "
+":math:`\\overline{w} \\sim \\mathcal{N}\\left(\\mu_w, \\sigma_w^2/n \\right)` に従います。ここで "
+":math:`\\mu_w = \\mu_{B-A} = \\mu_B - \\mu_A` であり、この近似は :math:`n` が大きくなるほど良くなります。手順 6 で使う "
+":math:`t` 分布では、さらに、\\ :math:`w` の値が正規分布から得られたものであると仮定します。これは、\\ :math:`n` 個の差の :ref:`q-q プロット "
+"<univariate_check_for_normality_qqplot>`\\ で確かめることができます。生の値 :math:`x_A` と :math:`x_B` "
+"は、正規分布に従う必要はありません。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Now calculate the :math:`z`-value, but use the sample standard deviation, instead of the "
+"population standard deviation."
+msgstr "次に :math:`z` 値を計算します。ただし、母標準偏差の代わりに標本標準偏差を使います。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Because we have used the sample standard deviation, :math:`s_w`, we have to use the "
+":math:`t`-distribution with :math:`n-1` degrees of freedom, to calculate the critical values."
+msgstr "標本標準偏差 :math:`s_w` を使ったので、臨界値の計算には、自由度 :math:`n-1` の :math:`t` 分布を使わなければなりません。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"We can calculate a confidence interval, below, and if this interval includes zero, then the "
+"difference between treatments A and B is not statistically significant at that level of "
+"confidence."
+msgstr "次のように信頼区間を計算できます。この区間がゼロを含む場合、処理 A と処理 B の差は、その信頼水準では統計的に有意ではありません。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The value of :math:`c_t` is taken from the :math:`t`-distribution with :math:`n-1` degrees of "
+"freedom at the level of confidence required: use the ``t.ppf(...)`` function from ``scipy.stats`` "
+"to obtain the values of :math:`c_t`."
+msgstr ""
+":math:`c_t` の値は、必要な信頼水準での、自由度 :math:`n-1` の :math:`t` 分布から求めます。\\ ``scipy.stats`` の ``t.ppf(...)``"
+" 関数を使うと、\\ :math:`c_t` の値が得られます。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"The :index:`loss of degrees of freedom <single: degrees of freedom; loss of>` is the cost of "
+"pairing. The same :math:`2n` measurements, made instead on :math:`2n` separate objects (two "
+"independent groups of :math:`n_A = n_B = n`) and analysed with the :ref:`pooled variance "
+"<univariate_eqn_pooled_variance>`, give :math:`n_A + n_B - 2 = 2n - 2` degrees of freedom, against"
+" :math:`n-1` for the :math:`n` pairs. The fewer degrees of freedom give a larger :math:`c_t`, "
+"which widens the paired interval. Against that, :math:`s_w` excludes the object-to-object "
+"variation that cancels within each pair, whereas the pooled variance includes it."
+msgstr ""
+":index:`自由度の損失 <single: degrees of freedom; loss of>`\\ は、対応づけの代償です。同じ :math:`2n` 個の測定を、代わりに "
+":math:`2n` 個の別々の対象について行い（\\ :math:`n_A = n_B = n` の二つの独立な群）、\\ :ref:`プールした分散 "
+"<univariate_eqn_pooled_variance>`\\ を使って分析すると、自由度は :math:`n_A + n_B - 2 = 2n - 2` になります。これに対して、\\ "
+":math:`n` 個の対では :math:`n-1` です。自由度が少ないと :math:`c_t` が大きくなり、対応のある検定の区間は広がります。その一方で、\\ :math:`s_w` "
+"には、それぞれの対の中で打ち消される対象間の変動が含まれませんが、プールした分散には含まれます。"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"Pairing therefore gives the narrower interval when the variation from one object to the next "
+"(people, lots, sheets) is large compared with the random variation within an object, which shows "
+"up as a strong positive correlation between the A and B results across the pairs. When the objects"
+" are alike, pairing removes little variation, and the larger :math:`c_t` makes the paired interval"
+" slightly wider than the unpaired one."
+msgstr ""
+"したがって、対応づけによって区間が狭くなるのは、対象（人、ロット、シート）の間の変動が、一つの対象の中のランダムな変動に比べて大きいときです。このことは、対全体を通して、A の結果と B "
+"の結果の間に強い正の相関として現れます。対象が互いに似ているときは、対応づけで取り除かれる変動は少なく、\\ :math:`c_t` "
+"が大きいために、対応のある検定の区間は、対応のない検定の区間より少し広くなります。"
+
+#: univariate-review/paired-tests.rst
+msgid "Todo"
+msgstr "今後の予定"
+
+#: univariate-review/paired-tests.rst
+msgid ""
+"example showing loss of DOF (boys shoes example in BHH2). particularly, show the plots (p98 on "
+"BHH2- edition 1)"
+msgstr "自由度（DOF）の損失を示す例（BHH2 にある少年の靴の例）。特に、プロットを示す（BHH2 の第 1 版、98 ページ）"

@@ -1,0 +1,150 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Troubleshooting process problems"
+msgstr "排查过程中的问题"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We already saw a troubleshooting example in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`. In general, troubleshooting with latent variable methods uses this "
+"approach:"
+msgstr "在关于\\ :ref:`解释得分 <LVM_interpreting_scores>`\\ 的一节中，我们已经看过一个故障排查的例子。一般来说，用潜变量方法进行故障排查时采用以下做法："
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Collect data from all relevant parts of the process: do not exclude variables that you think might"
+" be unimportant; often the problems are due to unexpected sources. Include information on "
+"operators, weather, equipment age (e.g. days since pump replacement), raw material properties "
+"being processed at that time, raw material supplier (indicator variable). Because the PCA model "
+"disregards unimportant or noisy variables, these can later be pruned out, but they should be kept "
+"in for the initial analysis. (Note: this does not mean the uninformative variables are not "
+"important - they might only be uninformative during the period of data under observation)."
+msgstr ""
+"从过程的所有相关部分收集数据：不要排除您认为可能不重要的变量；问题往往出自意料之外的来源。要包括操作人员、天气、设备使用时间（例如泵更换后的天数）、当时所加工的原材料的性质、原材料供应商（指示变量）等信息。由于"
+" PCA 模型会忽略不重要的或噪声大的变量，以后可以把这些变量剔除，但在最初的分析中应当保留它们。（注意：这并不意味着不提供信息的变量不重要，它们可能只是在所观测数据的这段时期内不提供信息。）"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Structure the data so that the majority of the data is from normal, common-cause operation. The "
+"reason is that the PCA model plane should be oriented in the directions of normal operation. The "
+"rest of the |X| matrix should be from when the problem occurs and develops."
+msgstr "安排数据时，应使大部分数据来自正常的、只有普通原因的运行。这是因为 PCA 模型平面应当沿正常运行的方向定向。\\ |X| 矩阵的其余部分应当来自问题出现和发展的时期。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"A tall data matrix divided by dashed lines into three sections, from top to bottom: Typical "
+"operation, the largest section; Onset of problem; and Problem. An arrow beside each section marks "
+"its rows."
+msgstr ""
+"一个行数很多的数据矩阵，被虚线分成三部分，从上到下依次为：Typical operation（典型运行），即最大的部分；Onset of problem（问题开始出现）；以及 "
+"Problem（问题）。每部分旁边都有一个箭头标出它所包含的行。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Given the wealth of data present on many processes these days, it is helpful to prune the |X| "
+"matrix so that it is only several hundred rows in length. Simply subsample, or using averages of "
+"time; e.g. hourly averages. Later we can come back and look at a higher resolution. Even as few as"
+" 50 rows can often work well."
+msgstr ""
+"鉴于如今许多过程都有大量数据，把 |X| 矩阵精简到只有几百行会很有帮助。只需进行二次抽样，或者使用按时间计算的平均值，例如每小时的平均值。以后可以再回来查看更高分辨率的数据。即使只有 50 "
+"行，往往也能有很好的效果。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Build the PCA model. You should observe the abnormal operation appearing as outliers in the score "
+"plots and SPE plots. If not, use colours or different markers to highlight the regions of poor "
+"operation in the scores: they might be clustered in a region of the score plot, but not appear as "
+"obvious outliers."
+msgstr ""
+"建立 PCA 模型。应当能够看到异常运行在得分图和 SPE "
+"图中表现为异常值。如果没有，就用颜色或不同的标记突出显示得分中运行不良的区域：它们可能聚集在得分图的某个区域中，但并不表现为明显的异常值。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Interrogate and think about the model. Use the loadings plots to understand the general trends "
+"between the variables. Use contribution plots to learn why clusters of observations are different "
+"from others. Use contribution plots to isolate the variables related to large SPE values."
+msgstr "对模型提出疑问并加以思考。用载荷图了解各变量之间的总体趋势。用贡献图了解某些观测聚类为什么与其他聚类不同。用贡献图找出与较大的 SPE 值有关的变量。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"It should be clear that this is all iterative work; the engineer has to be using her/his brain to "
+"formulate hypotheses, and then verify them in the data. The latent variable models help to reduce "
+"the size of the problem down, but they do not remove the requirement to think about the data and "
+"interpret the results."
+msgstr "应当清楚的是，这一切都是需要反复进行的工作；工程师必须动脑筋提出假设，然后在数据中验证这些假设。潜变量模型有助于缩小问题的规模，但并不能免去思考数据和解释结果的必要。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Here is an example where the yield of a company's product was declining. They suspected that their"
+" raw material was changing in some way, since no major changes had occurred on their process.  "
+"They measured 6 characteristic values on each lot (batch) of raw materials: 3 of them were a size "
+"measurement on the plastic pellets, while the other 3 were the outputs from thermogravimetric "
+"analysis (TGA), differential scanning calorimetry (DSC) and thermomechanical analysis (TMA), "
+"measured in a laboratory. Also provided was an indication of the yield: \"Adequate\" or \"Poor\". "
+"There were 24 samples in total, 17 batches of adequate yield and the remaining 7 of poor yield."
+msgstr ""
+"下面是一个例子，某公司产品的收率正在下降。由于过程没有发生重大变化，他们怀疑原材料发生了某种变化。他们对每批原材料测量了 6 个特征值：其中 3 个是塑料颗粒的尺寸测量值，另外 3 "
+"个是热重分析（TGA）、差示扫描量热法（DSC）和热机械分析（TMA）的输出，在实验室中测得。数据中还给出了收率的标记：\"Adequate\"（合格）或 \"Poor\"（不良）。总共有 24 "
+"个样本，其中 17 批收率合格，其余 7 批收率不良。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"The score plot (left) and loadings plot (right) help isolate potential reasons for the reduced "
+"yield. All 7 batches with reduced yield have positive :math:`t_2` values, and 5 of the 7 also have"
+" negative :math:`t_1` values; batch 22 is a visible exception, examined below. What factors lead "
+"to batches having a negative :math:`t_1` together with a positive :math:`t_2`?  It would take "
+"batches with a combination of low values of TGA and TMA, and/or above average size5, size10 and "
+"size15 levels, and/or high DSC values to get these sort of score values. These would be the "
+"*generally expected* trends, based on an interpretation of the scores and loadings."
+msgstr ""
+"得分图（左）和载荷图（右）有助于找出收率降低的可能原因。收率降低的 7 个批次，其 :math:`t_2` 值全部为正，并且这 7 个批次中有 5 个的 :math:`t_1` 值还为负；批次 "
+"22 是一个明显的例外，下面会对它进行考察。哪些因素会使批次的 :math:`t_1` 为负，同时 :math:`t_2` 为正？要得到这样的得分值，批次需要具备以下条件的某种组合：TGA 和 "
+"TMA 的值低，和/或 size5、size10 和 size15 的水平高于平均值，和/或 DSC 的值高。根据对得分和载荷的解释，这些就是\\ **一般预期的**\\ 趋势。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "标出了低收率批次的得分图，旁边是六个测量值的载荷图"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We can investigate *specific* batches and look at the contribution of each variable to the score "
+"values. Let's look at the contributions for batch 8 for both the :math:`t_1` and :math:`t_2` "
+"scores. In the equations :math:`x_{8,k}` is the centred and scaled value of variable :math:`k` for"
+" batch 8, and s5, s10 and s15 stand for Size5, Size10 and Size15."
+msgstr ""
+"我们可以考察\\ **特定的**\\ 批次，查看每个变量对得分值的贡献。来看批次 8 对 :math:`t_1` 和 :math:`t_2` 这两个得分的贡献。在下面的公式中，\\ "
+":math:`x_{8,k}` 是批次 8 的变量 :math:`k` 经过中心化和缩放后的值，s5、s10 和 s15 分别代表 Size5、Size10 和 Size15。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 8 is at its location in the score plot due to the high values of the 3 size variables (the "
+"size loadings are negative on :math:`p_1` and positive on :math:`p_2`, so above-average sizes give"
+" strong negative contributions to :math:`t_1`, and positive contributions to :math:`t_2`); and "
+"also because of its low TGA value (the 0.57 contribution in :math:`t_2`) and its above-average DSC"
+" value (the 0.37 contribution)."
+msgstr ""
+"批次 8 之所以位于得分图中的那个位置，是由于 3 个尺寸变量的值较高（尺寸变量的载荷在 :math:`p_1` 上为负，在 :math:`p_2` 上为正，因此高于平均值的尺寸对 "
+":math:`t_1` 有很强的负贡献，对 :math:`t_2` 有正贡献）；同时也由于它的 TGA 值较低（\\ :math:`t_2` 中的贡献 0.57），以及 DSC "
+"值高于平均值（贡献为 0.37）。"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 22 on the other hand had very low values of TGA and TMA, even though its size values were "
+"below average. Let's take a look at the :math:`t_2` value for batch 22 to see where we get this "
+"interpretation:"
+msgstr "另一方面，批次 22 的 TGA 和 TMA 值非常低，尽管它的尺寸值低于平均值。我们来看批次 22 的 :math:`t_2` 值，了解这一解释从何而来："
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"This illustrates that the actual contribution values are a more precise diagnostic tool than just "
+"interpreting the loadings."
+msgstr "这说明，与仅仅解释载荷相比，实际的贡献值是一种更精确的诊断工具。"

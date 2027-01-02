@@ -1,0 +1,2802 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Exercises"
+msgstr "연습 문제"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Question"
+msgstr "문제"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and choose "
+"any two variables, one for |x| and one as |y|. Then fit the following models by least squares in "
+"any software package you prefer:"
+msgstr ""
+"`증류탑 데이터 집합 <https://openmv.net/info/distillation-tower>`__\\ 을 사용하여 임의의 두 변수를 골라 하나는 |x|, 다른 하나는 "
+"|y|\\ 로 정하십시오. 그런 다음 원하는 소프트웨어 패키지를 사용하여 다음 모형을 최소제곱으로 적합하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`y_i = b_0 + b_1 (x_i - \\overline{x})` (what does the :math:`b_0` coefficient represent in "
+"this case?)"
+msgstr ":math:`y_i = b_0 + b_1 (x_i - \\overline{x})`\\ (이 경우 계수 :math:`b_0`\\ 은 무엇을 나타냅니까?)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove to yourself that centering the |x| and |y| variables gives the same slope coefficient "
+":math:`b_1`, the same standard error for it, and the same :math:`S_E` and :math:`R^2` in the 3 "
+"cases; only the intercept and its standard error change."
+msgstr ""
+"변수 |x|\\ 와 |y|\\ 를 중심화해도 3가지 경우 모두에서 기울기 계수 :math:`b_1`, 그 표준오차, :math:`S_E`, :math:`R^2`\\ 이 같다는 "
+"것을 직접 확인해 보십시오. 절편과 그 표준오차만 달라집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Solution"
+msgstr "풀이"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once you have created an ``x`` and ``y`` variable, compare the output from these 3 models, here in"
+" Python using ``statsmodels``:"
+msgstr "``x`` 변수와 ``y`` 변수를 만든 다음, 이 3개 모형의 출력을 비교하십시오. 여기서는 Python에서 ``statsmodels``\\ 를 사용합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the second model :math:`b_0` is the average of the :math:`y`-values, 36.65: it is the "
+"prediction when |x| is at its average."
+msgstr "두 번째 모형에서 :math:`b_0`\\ 은 :math:`y`-값의 평균인 36.65입니다. 이것은 |x|\\ 가 평균값일 때의 예측값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a :math:`x_{\\text{new}}` value and the linear model :math:`y = b_0 + b_1 x` the prediction "
+"interval for a new observation :math:`y_\\text{new}` is:"
+msgstr ""
+":math:`x_{\\text{new}}` 값과 선형 모형 :math:`y = b_0 + b_1 x`\\ 가 주어졌을 때, 새로운 관측값 "
+":math:`y_\\text{new}`\\ 에 대한 예측구간은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "where :math:`c_t` is the critical t-value, for example at the 95% confidence level."
+msgstr "여기서 :math:`c_t`\\ 는 임계 t-값으로, 예를 들면 95% 신뢰수준에서의 값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `distillation column data set <https://openmv.net/info/distillation-tower>`_ and with |y| "
+"as ``VapourPressure`` (units are kPa) and |x| as ``TempC2`` (units of degrees Fahrenheit) fit a "
+"linear model. Calculate the prediction interval for vapour pressure at these 3 temperatures: 430, "
+"480, 520 °F."
+msgstr ""
+"`증류탑 데이터 집합 <https://openmv.net/info/distillation-tower>`__\\ 을 사용하여, |y|\\ 를 ``VapourPressure``\\"
+" (단위는 kPa)로, |x|\\ 를 ``TempC2``\\ (단위는 화씨온도)로 하는 선형 모형을 적합하십시오. 다음 3가지 온도에서 증기압의 예측구간을 계산하십시오: "
+"430, 480, 520 °F."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval is dependent on the value of :math:`x_\\text{new}` used to make the "
+"prediction. For this model, :math:`S_E = 2.989` kPa, :math:`n=253`,  :math:`\\sum_j{(x_j - "
+"\\overline{x})^2} = 86999.6`, and :math:`\\overline{x} = 480.82`."
+msgstr ""
+"예측구간은 예측에 사용하는 :math:`x_\\text{new}`\\ 의 값에 따라 달라집니다. 이 모형에서는 :math:`S_E = 2.989` kPa, "
+":math:`n=253`, :math:`\\sum_j{(x_j - \\overline{x})^2} = 86999.6`, :math:`\\overline{x} = "
+"480.82`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculating this term manually, or with the ``prediction_interval`` method of the ``OLS`` class in"
+" Python, gives the 95% prediction interval:"
+msgstr ""
+"이 항을 직접 계산하거나 Python에서 ``OLS`` 클래스의 ``prediction_interval`` 메서드로 계산하면 다음과 같은 95% 예측구간을 얻습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 430` °F: :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`, or [47.50, 59.47]"
+msgstr ":math:`x_\\text{new} = 430` °F: :math:`\\hat{y}_\\text{new} = 53.49 \\pm 5.99`, 즉 [47.50, 59.47]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 480` °F: :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`, or [31.02, 42.82]"
+msgstr ":math:`x_\\text{new} = 480` °F: :math:`\\hat{y}_\\text{new} = 36.92 \\pm 5.90`, 즉 [31.02, 42.82]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`x_\\text{new} = 520` °F: :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`, or [17.72, 29.62]"
+msgstr ":math:`x_\\text{new} = 520` °F: :math:`\\hat{y}_\\text{new} = 23.67 \\pm 5.95`, 즉 [17.72, 29.62]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distillation data with the least squares fit and prediction intervals"
+msgstr "증류 데이터와 최소제곱 적합 및 예측구간"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Refit the distillation model from the previous question with a transformed temperature variable. "
+"Use :math:`1/T` instead of the actual temperature."
+msgstr "온도 변수를 변환하여 앞 문제의 증류 모형을 다시 적합하십시오. 실제 온도 대신 :math:`1/T`\\ 을 사용하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Does the model fit improve?"
+msgstr "모형의 적합이 좋아집니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are the residuals more normally distributed with the untransformed or transformed temperature "
+"variable?"
+msgstr "변환하지 않은 온도 변수와 변환한 온도 변수 가운데 어느 쪽을 사용할 때 잔차가 정규분포에 더 가깝습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "How do you interpret the slope coefficient for the transformed temperature variable?"
+msgstr "변환한 온도 변수의 기울기 계수를 어떻게 해석합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the model to compute the predicted vapour pressure at a temperature of 480 °F, and also "
+"calculate the corresponding prediction interval at that new temperature."
+msgstr "이 모형을 사용하여 온도 480 °F에서의 증기압 예측값을 계산하고, 그 새로운 온도에서의 예측구간도 계산하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fitting the model with the inverse temperature as the |x|-variable gives the model summary below "
+"(the code is at the end of this solution). The model fit has improved slightly: the standard error"
+" is 2.88 kPa, reduced from 2.99 kPa."
+msgstr ""
+"온도의 역수를 |x|-변수로 하여 모형을 적합하면 아래와 같은 모형 요약을 얻습니다(코드는 이 풀이의 끝에 있습니다). 모형의 적합은 조금 좋아졌습니다. 표준오차가 2.99 "
+"kPa에서 2.88 kPa로 줄었습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals have roughly the same distribution as before, maybe a little more normal on the left"
+" tail, but hardly noticeable."
+msgstr "잔차의 분포는 이전과 거의 같습니다. 왼쪽 꼬리에서 정규분포에 조금 더 가까워졌다고 할 수도 있지만, 거의 눈에 띄지 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Q-q plots of the residuals for the raw and inverse temperature models"
+msgstr "원래 온도를 사용한 모형과 온도의 역수를 사용한 모형의 잔차에 대한 q-q 그림"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient of 75571 has units of ``kPa.°F``, indicating that each one unit *decrease* "
+"in temperature results in an *increase* in vapour pressure. Since division is not additive, the "
+"change in vapour pressure when decreasing 10 degrees from 430 °F is a different increase to that "
+"when temperature is 530 °F. The interpretation of transformed variables in linear models is often "
+"a lot harder. The easiest interpretation is to show a plot of 1/T against vapour pressure."
+msgstr ""
+"기울기 계수 75571의 단위는 ``kPa.°F``\\ 이며, 온도가 한 단위 **감소**\\ 할 때마다 증기압이 **증가**\\ 한다는 것을 나타냅니다. 나눗셈은 덧셈처럼 "
+"작용하지 않으므로, 430 °F에서 10도 낮출 때 증기압이 증가하는 양은 온도가 530 °F일 때 증가하는 양과 다릅니다. 선형 모형에서 변환한 변수의 해석은 훨씬 더 어려운"
+" 경우가 많습니다. 가장 쉬운 해석 방법은 증기압에 대한 1/T의 그림을 보여 주는 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Vapour pressure plotted against the inverse of temperature"
+msgstr "온도의 역수에 대해 그린 증기압"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted vapour pressure at 480 °F is 36.68 kPa :math:`\\pm 5.68`, or within the range [31.0 "
+"to 42.4] with 95% confidence, very similar to the prediction interval from the previous question."
+msgstr ""
+"480 °F에서 예측한 증기압은 36.68 kPa :math:`\\pm 5.68`, 즉 95% 신뢰도로 [31.0에서 42.4까지]의 범위 안에 있으며, 앞 문제의 예측구간과 "
+"매우 비슷합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for this solution; ``print(model_inv)`` gives the summary shown above:"
+msgstr "이 풀이의 코드는 다음과 같습니다. ``print(model_inv)``\\ 는 위에 나온 요약을 출력합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Again, for the distillation model, use the data from 2000 and 2001 to build the model (the first "
+"column in the data set contains the dates). Then use the remaining data to test the model. Use |x|"
+" = ``TempC2`` and |y| = ``VapourPressure`` in your model."
+msgstr ""
+"다시 증류 모형에서, 2000년과 2001년의 데이터를 사용하여 모형을 만드십시오(데이터 집합의 첫 번째 열에 날짜가 있습니다). 그런 다음 나머지 데이터를 사용하여 모형을 "
+"시험하십시오. 모형에는 |x| = ``TempC2``\\ 와 |y| = ``VapourPressure``\\ 를 사용하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the RMSEP for the testing data. How does it compare to the standard error from the "
+"model?"
+msgstr "시험 데이터에 대한 RMSEP를 계산하십시오. 이 값은 모형의 표준오차와 비교하여 어떻습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now draw an :ref:`influence plot <LS-outlier-diagnostics-python>`, to highlight the influential "
+"observations in the model building data (2000 and 2001). Show your plot with observation labels "
+"(observation numbers are OK)."
+msgstr ""
+"이제 :ref:`영향 그림 <LS-outlier-diagnostics-python>`\\ 을 그려 모형 구축 데이터(2000년과 2001년)에서 영향이 큰 관측값을 "
+"강조하십시오. 그림에 관측값의 레이블을 표시하십시오(관측값 번호를 사용해도 됩니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain how the points you selected are influential on the model?"
+msgstr "여러분이 고른 점들이 모형에 어떻게 영향을 주는지 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove these influential points, and refit the model on the training data. How has the model's "
+"slope and standard error changed?"
+msgstr "영향이 큰 이 점들을 제거하고 훈련 데이터에 모형을 다시 적합하십시오. 모형의 기울기와 표준오차는 어떻게 달라졌습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Recalculate the RMSEP for the testing data; how has it changed?"
+msgstr "시험 데이터에 대한 RMSEP를 다시 계산하십시오. 어떻게 달라졌습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The testing data starts at index 160. The code at the end of this question shows how RMSEP was "
+"calculated as 4.18 kPa, as compared to the standard error from the model building data "
+"(observations 1 to 159) of 2.679 kPa. This indicates the predictions on totally new data have "
+"greater error than those observations used to build the model - an expected result."
+msgstr ""
+"시험 데이터는 색인 160에서 시작합니다. 이 문제의 끝에 있는 코드는 RMSEP를 4.18 kPa로 계산한 방법을 보여 줍니다. 모형 구축 데이터(관측값 1에서 "
+"159까지)에서 얻은 표준오차는 2.679 kPa입니다. 이는 완전히 새로운 데이터에 대한 예측의 오차가 모형을 만드는 데 사용한 관측값의 오차보다 크다는 것을 나타내며, "
+"예상할 수 있는 결과입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The influence plot from the model building data is given below."
+msgstr "모형 구축 데이터의 영향 그림은 아래와 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence plot titled Marker area is proportional to Cook's distance. The studentized "
+"residuals, from about -2.5 to 4.7, are plotted against the hat value (leverage), from about 0.006 "
+"to 0.061, with one circle for each observation. Dashed horizontal lines lie at -3, -2, 2 and 3, "
+"and dashed vertical lines at hat values of about 0.025 and 0.038. Most of the circles are small "
+"and lie at hat values below 0.025, with residuals between -2.5 and 1.5. Eight circles are labelled"
+" with their observation numbers. Observation 38 has the largest circle, the highest hat value, "
+"about 0.061, and the largest residual, about 4.7. Observation 84 has the second largest circle, at"
+" a hat value of about 0.044 and a residual of 2.3. Observations 53 and 101 lie at or beyond the "
+"second vertical line, with residuals below 2. Observation 93 has a residual of about 3.1 at a low "
+"hat value. Observations 25, 39 and 41 have residuals near 2."
+msgstr ""
+"제목이 Marker area is proportional to Cook's distance(표식의 면적은 쿡의 거리에 비례함)인 영향 그림. 약 -2.5에서 4.7까지인 "
+"스튜던트화 잔차를 약 0.006에서 0.061까지인 햇 값(레버리지)에 대해 나타냈으며, 관측값마다 원이 하나씩 있습니다. 가로 파선은 -3, -2, 2, 3에 있고, 세로 "
+"파선은 햇 값 약 0.025와 0.038에 있습니다. 대부분의 원은 작고 햇 값이 0.025보다 작은 곳에 있으며, 잔차는 -2.5와 1.5 사이입니다. 원 여덟 개에는 관측값"
+" 번호가 붙어 있습니다. 관측값 38은 원이 가장 크고, 햇 값이 약 0.061로 가장 높으며, 잔차도 약 4.7로 가장 큽니다. 관측값 84는 원이 두 번째로 크며, 햇 값은"
+" 약 0.044이고 잔차는 2.3입니다. 관측값 53과 101은 두 번째 세로선 위나 그 너머에 있으며, 잔차는 2보다 작습니다. 관측값 93은 햇 값이 낮고 잔차는 약 "
+"3.1입니다. 관측값 25, 39, 41의 잔차는 2 근처입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points considered as influential would be 38 and 84, which have both high leverage and high "
+"discrepancy. Points 53 and 101 are also selected, for their leverage and not for their Cook's D: "
+"their leverage is about three times the average, though their residuals are moderately sized. The "
+"other points marked in red have a Cook's D value as large as that of point 101, however, their "
+"leverage is low, so it is unlikely that their removal will change the plot and its interpretation "
+"by very much."
+msgstr ""
+"영향이 크다고 볼 수 있는 점은 38과 84이며, 이 점들은 레버리지도 높고 불일치도 큽니다. 점 53과 101도 고르지만, 쿡의 D가 아니라 레버리지 때문입니다. 잔차의 "
+"크기는 중간 정도이지만 레버리지가 평균의 약 세 배입니다. 빨간색으로 표시한 다른 점들은 쿡의 D 값이 점 101만큼 큽니다. 그러나 레버리지가 낮으므로, 제거해도 그림과 그 "
+"해석이 크게 달라질 것 같지는 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The points selected for removal are [38, 53, 84, 101]. The model was rebuilt and the slope "
+"coefficient changed from -0.368 to -0.358, while the standard error decreased from 2.679 to 2.455."
+" The confidence interval for the slope has moved, but it has the same width of 0.053 (before: "
+":math:`-0.395 \\leq \\beta_T \\leq - 0.342`, and after: :math:`-0.385 \\leq \\beta_T \\leq "
+"-0.332`). The standard error decreased, but removing high-leverage points also reduced the spread "
+"of the temperatures, and the two effects cancel in the standard error of the slope."
+msgstr ""
+"제거하기로 고른 점은 [38, 53, 84, 101]입니다. 모형을 다시 만들었더니 기울기 계수는 -0.368에서 -0.358로 달라졌고, 표준오차는 2.679에서 2.455로"
+" 줄었습니다. 기울기의 신뢰구간은 이동했지만 너비는 0.053으로 같습니다(이전: :math:`-0.395 \\leq \\beta_T \\leq - 0.342`, 이후: "
+":math:`-0.385 \\leq \\beta_T \\leq -0.332`). 표준오차는 줄었지만, 레버리지가 높은 점을 제거하면서 온도의 퍼짐도 줄었으므로, 기울기의 "
+"표준오차에서는 두 효과가 서로 상쇄됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The RMSEP has reduced from 4.18 kPa to 3.92 kPa, a smallish reduction, given the range of the |y| "
+"variable."
+msgstr "RMSEP는 4.18 kPa에서 3.92 kPa로 줄었습니다. |y| 변수의 범위를 생각하면 작은 감소입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code for these steps, with the rows numbered from 1:"
+msgstr "이 단계들의 코드는 다음과 같으며, 행의 번호는 1부터 시작합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kappa number data set <https://openmv.net/info/kappa-number>`_ was used in an :ref:`earlier "
+"question <monitoring-kappa-number-question>` to construct a Shewhart chart. The :ref:`\"Mistakes "
+"to avoid\" <monitoring_mistakes_to_avoid>` section (Process Monitoring), warns that the subgroups "
+"for a Shewhart chart must be independent to satisfy the assumptions used to derive the Shewhart "
+"limits. If the subgroups are not independent, then it will increase the type I (false alarm) rate."
+msgstr ""
+"`카파값 데이터 집합 <https://openmv.net/info/kappa-number>`__\\ 은 :ref:`앞의 문제 <monitoring-kappa-number-"
+"question>`\\ 에서 슈하트 관리도를 만드는 데 사용했습니다. 공정 모니터링 장의 :ref:`\"피해야 할 실수\" "
+"<monitoring_mistakes_to_avoid>` 절에서는, 슈하트 관리한계를 유도할 때 사용한 가정을 만족하려면 슈하트 관리도의 부분군들이 서로 독립이어야 한다고 "
+"주의합니다. 부분군이 서로 독립이 아니면 I형 오류(거짓 경보)의 비율이 높아집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is no different to the independence required for least squares models. Use the "
+"autocorrelation tool to determine how far apart the Kappa values must be sampled, before forming "
+"subgroups from them, to satisfy the Shewhart chart assumptions. Show your autocorrelation plot and"
+" interpret it as well."
+msgstr ""
+"이것은 최소제곱 모형에 필요한 독립성과 다르지 않습니다. 자기상관 도구를 사용하여, 슈하트 관리도의 가정을 만족하려면 부분군을 만들기 전에 카파값을 얼마나 떨어진 간격으로 표본"
+" 추출해야 하는지 알아내십시오. 자기상관 그림을 제시하고 해석도 하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The autocorrelation plot shows significant lags up to lag 3, or even 4. So subsampling the vector "
+"with every 4th or 5th element should yield samples that are close to independent, and the "
+"subgroups are then formed from those samples. The autocorrelation of every 5th observation is "
+"inside the band at lag 1, and slightly outside it at lags 2 to 5. You could also use every 6th, "
+"7th, *etc* observation. Using every 30th observation though is not too useful, since it would lead"
+" to a long delay before the control chart showed any problems."
+msgstr ""
+"자기상관 그림은 시차 3, 또는 4까지도 유의한 자기상관을 보여 줍니다. 따라서 벡터에서 4번째 또는 5번째마다 원소를 하나씩 추출하면 거의 독립인 표본을 얻을 수 있으며, 그"
+" 표본들로 부분군을 만듭니다. 5번째마다 추출한 관측값의 자기상관은 시차 1에서는 띠 안에 있고, 시차 2에서 5까지는 띠를 조금 벗어납니다. 6번째나 7번째 등의 간격으로 "
+"관측값을 추출해도 됩니다. 그러나 30번째마다 관측값을 사용하는 것은 별로 유용하지 않습니다. 관리도에 문제가 나타날 때까지 오랜 시간이 걸리기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Two autocorrelation plots, for lags from 0 to 50, each with a pair of dashed limits close to zero."
+" The upper one, titled Autocorrelation for the Kappa number variable, has values of 1.0 at lag 0, "
+"0.40 at lag 1, 0.28 at lag 2, 0.16 at lag 3 and 0.05 at lag 4; the values rise again to about 0.1 "
+"between lags 9 and 15, above the limit. The lower one, titled Autocorrelation after subsampling "
+"every 5th value, has a value of 1.0 at lag 0, and at every other lag a value inside or close to "
+"the limits, below 0.1."
+msgstr ""
+"시차 0에서 50까지의 자기상관 그림 두 개이며, 각각 0에 가까운 한 쌍의 파선 한계가 있습니다. 제목이 Autocorrelation for the Kappa number "
+"variable(카파값 변수의 자기상관)인 위쪽 그림의 값은 시차 0에서 1.0, 시차 1에서 0.40, 시차 2에서 0.28, 시차 3에서 0.16, 시차 4에서 "
+"0.05입니다. 시차 9와 15 사이에서 값이 다시 약 0.1로 올라가 한계를 넘습니다. 제목이 Autocorrelation after subsampling every 5th "
+"value(다섯 번째마다 값을 추출한 뒤의 자기상관)인 아래쪽 그림의 값은 시차 0에서 1.0이고, 다른 모든 시차에서는 한계 안이나 한계 가까이에 있으며 0.1보다 작습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ACF plot indicates that there is significant reappearance of correlation around lags 9 to 15. "
+"This is the correlation seen at lags 2 to 5 of the subsampled series. It is usually related to a "
+"recycle stream that reenters a reactor, or to an oscillation in a control loop."
+msgstr ""
+"ACF(자기상관함수) 그림은 시차 9에서 15 근처에서 유의한 상관이 다시 나타난다는 것을 보여 줍니다. 이것이 추출한 계열의 시차 2에서 5까지에서 보이는 상관입니다. 이런 "
+"상관은 보통 반응기로 되돌아오는 재순환 흐름이나 제어 루프의 진동과 관련이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can also verify the autocorrelation by plotting scatterplots of the vector against itself. The"
+" first plot below shows what an ACF coefficient of 1.0 means, while the second plot shows what it "
+"means to use a lag offset of 1 position. The correlation value = :math:`\\sqrt{R^2}` is shown on "
+"each plot. Compare that value shown to the y-axis of the ACF plots."
+msgstr ""
+"벡터를 자기 자신에 대해 그린 산점도로도 자기상관을 확인할 수 있습니다. 아래의 첫 번째 그림은 ACF 계수 1.0이 무엇을 뜻하는지 보여 주고, 두 번째 그림은 시차를 1만큼"
+" 둔다는 것이 무엇을 뜻하는지 보여 줍니다. 각 그림에는 상관계수의 값(= :math:`\\sqrt{R^2}`)이 표시되어 있습니다. 표시된 값을 ACF 그림의 y-축과 "
+"비교하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Six scatter plots of the Kappa number against itself, with the value at position k on the "
+"horizontal axis and the value at position k plus the lag on the vertical axis, each with a trend "
+"line. At lag 0 all the points lie on a straight line, r = 1.00. At lags 1 to 5 the points form a "
+"round cloud and the trend line becomes flatter: r = 0.40, 0.28, 0.16, 0.05 and -0.01."
+msgstr ""
+"카파값을 자기 자신에 대해 나타낸 산점도 여섯 개. 가로축은 위치 k의 값이고 세로축은 위치 k에 시차를 더한 위치의 값이며, 각각 추세선이 있습니다. 시차 0에서는 모든 점이"
+" 한 직선 위에 있고 r = 1.00입니다. 시차 1에서 5까지는 점들이 둥근 구름을 이루고 추세선이 점점 평평해집니다: r = 0.40, 0.28, 0.16, 0.05, "
+"-0.01."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The scatterplots, and the correlation shown on each, come from this code:"
+msgstr "산점도와 각 산점도에 표시된 상관계수는 다음 코드로 얻은 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You presume the yield from your lab-scale bioreactor, :math:`y`, is a function of reactor "
+"temperature, batch duration, impeller speed and reactor type (one with baffles and one without). "
+"You have collected these data from various experiments."
+msgstr ""
+"실험실 규모 생물반응기의 수율 :math:`y`\\ 가 반응기 온도, 배치 시간, 임펠러 속도, 반응기 종류(방해판이 있는 것과 없는 것)의 함수라고 추정합니다. 여러 실험에서"
+" 다음 데이터를 수집했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temp = :math:`T` [°C]"
+msgstr "온도 = :math:`T` [°C]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Duration = :math:`d` [minutes]"
+msgstr "배치 시간 = :math:`d` [분]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Speed = :math:`s` [RPM]"
+msgstr "속도 = :math:`s` [RPM]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Baffles = :math:`b` [Yes/No]"
+msgstr "방해판 = :math:`b` [예/아니요]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yield = :math:`y` [%]"
+msgstr "수율 = :math:`y` [%]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No"
+msgstr "아니요"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Yes"
+msgstr "예"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use software to fit a linear model that predicts the yield from these variables (the `data set is "
+"available from the website <https://openmv.net/info/bioreactor-yields>`_)."
+msgstr ""
+"소프트웨어를 사용하여, 이 변수들로 수율을 예측하는 선형 모형을 적합하십시오(`데이터 집합은 웹사이트에서 구할 수 있습니다 "
+"<https://openmv.net/info/bioreactor-yields>`__)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Interpret the meaning of each effect in the model. The confidence interval of each coefficient "
+"will be helpful as well. Show plots of each |x| variable in the model against yield. Use a box "
+"plot for the baffles indicator variable."
+msgstr ""
+"모형에 있는 각 효과의 의미를 해석하십시오. 각 계수의 신뢰구간도 도움이 됩니다. 모형에 있는 각 |x| 변수와 수율의 관계를 그림으로 나타내십시오. 방해판 지시 변수에는 상자"
+" 그림을 사용하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate the :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices; "
+"include a column in the :math:`\\mathbf{X}` matrix for the intercept. Since you haven't mean "
+"centered the data to create these matrices, it would be misleading to try interpret them."
+msgstr ""
+"이제 행렬 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 와 :math:`\\mathbf{X}^T\\mathbf{y}`\\ 를 계산하십시오. 행렬 "
+":math:`\\mathbf{X}`\\ 에는 절편에 해당하는 열을 포함하십시오. 이 행렬들을 만들 때 데이터를 평균 중심화하지 않았으므로, 행렬을 해석하려고 하면 잘못된 결론에"
+" 이를 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the least squares model estimates from these two matrices. You should get the same "
+"answer here as in the first part of this question."
+msgstr "이 두 행렬에서 최소제곱 모형의 추정치를 계산하십시오. 이 문제의 첫 번째 부분과 같은 답을 얻어야 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"After importing the data, convert the ``baffles`` variable from ``Yes`` and ``No`` to 1 and 0. "
+"Then build the model as usual. The computer output below shows the linear model's coefficients."
+msgstr ""
+"데이터를 불러온 다음 ``baffles`` 변수의 ``Yes``\\ 와 ``No``\\ 를 1과 0으로 바꿉니다. 그런 다음 평소와 같이 모형을 만듭니다. 아래의 컴퓨터 출력은"
+" 선형 모형의 계수를 보여 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Each coefficient is significant at the 95% level: none of the confidence intervals spans zero. The"
+" duration variable must be omitted from the model, because it has no variation. While it might "
+"affect the yield, there is no variability in this data set to assess that."
+msgstr ""
+"각 계수는 95% 수준에서 유의합니다. 0을 포함하는 신뢰구간이 없기 때문입니다. 배치 시간 변수는 변동이 없으므로 모형에서 제외해야 합니다. 이 변수가 수율에 영향을 줄 수도"
+" 있지만, 이 데이터 집합에는 그것을 평가할 변동이 없습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`: a 100 rpm increase in impeller speed serves to "
+"increase yield by 0.87 percentage points on average, keeping all other variables constant"
+msgstr ""
+":math:`0.00034 \\leq b_\\text{speed} \\leq 0.017`: 다른 모든 변수를 일정하게 유지할 때, 임펠러 속도를 100 rpm 높이면 수율이 "
+"평균 0.87퍼센트포인트 증가합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`: the use of baffles decreases yield, on average,"
+" by 9.1 percentage points, keeping all other variables constant"
+msgstr ""
+":math:`-15.9 \\leq b_\\text{baffles} \\leq -2.30`: 다른 모든 변수를 일정하게 유지할 때, 방해판을 사용하면 수율이 평균 "
+"9.1퍼센트포인트 감소합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`: each one degree increase in temperature lowers "
+"yield by 0.47 percentage points on average, keeping all other variables constant"
+msgstr ""
+":math:`-0.74 \\leq b_\\text{temp} \\leq -0.21`: 다른 모든 변수를 일정하게 유지할 때, 온도가 1도 올라갈 때마다 수율이 평균 "
+"0.47퍼센트포인트 낮아집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We cannot say anything about the effect of batch duration"
+msgstr "배치 시간의 효과에 대해서는 아무것도 말할 수 없습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The plots are not shown here, they can be drawn with ``px.scatter_matrix(bio)`` to obtain a "
+"scatterplot matrix of plots."
+msgstr "그림은 여기에 나타내지 않았습니다. ``px.scatter_matrix(bio)``\\ 를 사용하여 산점도 행렬로 그릴 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For the model :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + "
+"b_\\text{baffles}x_\\text{baffles} + b_\\text{temp}x_\\text{temp}` let the coefficient vector be "
+":math:`\\mathrm{b} = [b_0, b_\\text{speed},  b_\\text{baffles}, b_\\text{temp}]`, then we can "
+"write down the following X matrix to estimate it:"
+msgstr ""
+"모형 :math:`y = b_0  + b_\\text{speed}x_\\text{speed} + b_\\text{baffles}x_\\text{baffles} + "
+"b_\\text{temp}x_\\text{temp}`\\ 에서 계수 벡터를 :math:`\\mathrm{b} = [b_0, b_\\text{speed},  "
+"b_\\text{baffles}, b_\\text{temp}]`\\ 라고 하면, 이를 추정하기 위한 X 행렬을 다음과 같이 쓸 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The code at the end of this solution builds the above :math:`\\mathrm{X}` matrix with "
+"``np.column_stack``. The :math:`\\mathrm{X}^T\\mathrm{X}` and :math:`\\mathrm{X}^T\\mathrm{y}` "
+"matrices are:"
+msgstr ""
+"이 풀이의 끝에 있는 코드는 ``np.column_stack``\\ 을 사용하여 위의 :math:`\\mathrm{X}` 행렬을 만듭니다. 행렬 "
+":math:`\\mathrm{X}^T\\mathrm{X}`\\ 와 :math:`\\mathrm{X}^T\\mathrm{y}`\\ 는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using these matrices to solve for :math:`\\mathrm{b}`"
+msgstr "이 행렬들을 사용하여 :math:`\\mathrm{b}`\\ 를 구하면 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This result matches the coefficients of the model in the first part. Note however that most "
+"software packages will not invert :math:`\\mathrm{X}^T\\mathrm{X}` directly to compute "
+":math:`\\mathrm{b}`; instead they use a matrix decomposition, such as the `QR decomposition "
+"<https://en.wikipedia.org/wiki/QR_decomposition>`_."
+msgstr ""
+"이 결과는 첫 번째 부분에서 얻은 모형의 계수와 일치합니다. 그러나 대부분의 소프트웨어 패키지는 :math:`\\mathrm{b}`\\ 를 계산할 때 "
+":math:`\\mathrm{X}^T\\mathrm{X}`\\ 의 역행렬을 직접 구하지 않고, `QR 분해 "
+"<https://en.wikipedia.org/wiki/QR_decomposition>`__\\ 와 같은 행렬 분해를 사용한다는 점에 유의하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the section on comparing differences between two groups we used, without proof, the fact that:"
+msgstr "두 그룹 사이의 차이를 비교하는 절에서는 다음 사실을 증명 없이 사용했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Prove this statement, and clearly explain all steps in your proof."
+msgstr "이 명제를 증명하고, 증명의 모든 단계를 명확하게 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I don't normally concentrate on proofs in the book, unless they show something interesting, or are"
+" used over and over. This short mathematical statement fits both criteria."
+msgstr "이 책에서는 흥미로운 점을 보여 주거나 거듭해서 사용하는 경우가 아니면 보통 증명에 중점을 두지 않습니다. 이 짧은 수학적 명제는 두 기준을 모두 만족합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The important point with this proof is that :math:`\\overline{x}_A` and :math:`\\overline{x}_B` "
+"are the variables, not :math:`x`. These variables come from a normal distribution (Central limit "
+"theorem), as long as we assume independent sampling: :math:`\\overline{x}_A \\sim \\mathcal{N} "
+"\\left(\\mu; \\sigma^2/n_A\\right)`, and similarly for :math:`\\overline{x}_B`."
+msgstr ""
+"이 증명에서 중요한 점은 변수가 :math:`x`\\ 가 아니라 :math:`\\overline{x}_A`\\ 와 :math:`\\overline{x}_B`\\ 라는 것입니다."
+" 독립적으로 표본을 추출한다고 가정하면, 이 변수들은 정규분포에서 나옵니다(중심극한정리): :math:`\\overline{x}_A \\sim \\mathcal{N} "
+"\\left(\\mu; \\sigma^2/n_A\\right)`. :math:`\\overline{x}_B`\\ 도 마찬가지입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The second line is a result shown earlier. The third line requires that we assume the between-"
+"group means :math:`\\overline{x}_B` and :math:`\\overline{x}_A` are independent, and so they are "
+"uncorrelated (their covariance is zero). This was one of the key assumptions when we studied "
+"between-group differences; and is one assumption that is often true in many real cases."
+msgstr ""
+"둘째 줄은 앞에서 보인 결과입니다. 셋째 줄에서는 그룹의 평균 :math:`\\overline{x}_B`\\ 와 :math:`\\overline{x}_A`\\ 가 서로 "
+"독립이고, 따라서 상관이 없다고(공분산이 0이라고) 가정해야 합니다. 이는 그룹 간 차이를 다룰 때의 핵심 가정 가운데 하나였으며, 실제의 많은 경우에 성립하는 가정입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The production of low density polyethylene is carried out in long, thin pipes at high temperature "
+"and pressure (1.5 kilometres long, 50mm in diameter, 500 K, 2500 atmospheres). One quality "
+"measurement of the LDPE is its melt index. Laboratory measurements of the melt index can take "
+"between 2 to 4 hours. Being able to predict this melt index, in real time, allows for faster "
+"adjustment to process upsets, reducing the product's variability. There are many variables that "
+"are predictive of the melt index, but in this example we only use a temperature measurement that "
+"is measured along the reactor's length."
+msgstr ""
+"저밀도 폴리에틸렌(LDPE)은 고온 고압에서 길고 가는 관 안에서 생산합니다(길이 1.5킬로미터, 지름 50mm, 500 K, 2500기압). LDPE의 품질 측정값 가운데 "
+"하나가 용융지수입니다. 실험실에서 용융지수를 측정하는 데는 2시간에서 4시간이 걸릴 수 있습니다. 이 용융지수를 실시간으로 예측할 수 있으면 공정의 이상에 더 빨리 대응하여 "
+"조정할 수 있으므로, 제품의 변동이 줄어듭니다. 용융지수를 예측하는 데 사용할 수 있는 변수는 많지만, 이 예에서는 반응기의 길이 방향을 따라 측정한 온도 측정값 하나만 "
+"사용합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are the data of temperature (K) and melt index (units of melt index are \"grams per 10 "
+"minutes\"), made up for this exercise. A higher temperature gives shorter polymer chains, and so a"
+" higher melt index."
+msgstr ""
+"다음은 온도(K)와 용융지수(용융지수의 단위는 \"10분당 그램\"입니다)의 데이터이며, 이 연습 문제를 위해 만든 것입니다. 온도가 높을수록 고분자 사슬이 짧아지고, 따라서 "
+"용융지수가 높아집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Temperature** = :math:`T` [Kelvin]"
+msgstr "**온도** = :math:`T` [켈빈]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "**Melt index** = :math:`m`  [g per 10 mins]"
+msgstr "**용융지수** = :math:`m`  [10분당 g]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following calculations have already been performed:"
+msgstr "다음 계산은 이미 되어 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Number of samples, :math:`n = 12`"
+msgstr "표본의 수, :math:`n = 12`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average temperature = :math:`\\overline{T} = 481` K"
+msgstr "온도의 평균 = :math:`\\overline{T} = 481` K"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Average melt index, :math:`\\overline{m} = 4.975` g per 10 minutes."
+msgstr "용융지수의 평균, :math:`\\overline{m} = 4.975` g/10분."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The summed product, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - "
+"\\overline{m}\\right)} = 422.1`"
+msgstr "곱의 합, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)\\left(m_i - \\overline{m}\\right)} = 422.1`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The sum of squares, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+msgstr "제곱합, :math:`\\sum_i{\\left(T_i-\\overline{T}\\right)^2} = 5469.0`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use this information to build a predictive linear model for melt index from the reactor "
+"temperature."
+msgstr "이 정보를 사용하여 반응기 온도에서 용융지수를 예측하는 선형 모형을 만드십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error and how do you interpret it in the context of this model?  You "
+"might find the following software output helpful, but it is not required to answer the question."
+msgstr ""
+"모형의 표준오차는 얼마이며, 이 모형에 비추어 그 값을 어떻게 해석합니까? 다음의 소프트웨어 출력이 도움이 될 수 있지만, 이 문제에 답하는 데 반드시 필요한 것은 아닙니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Quote a confidence interval for the slope coefficient in the model and describe what it means. "
+"Again, you may use the above software output to help answer your question."
+msgstr "모형의 기울기 계수의 신뢰구간을 제시하고 그 의미를 설명하십시오. 이번에도 위의 소프트웨어 출력을 사용하여 답할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The simplest linear predictive model possible is :math:`m = \\beta_0 + \\beta_1 T + \\varepsilon`,"
+" predicting the melt index from temperature. Once we find estimates for these coefficients we "
+"write: :math:`m = b_0 + b_1 T + e`. And one way to calculate these coefficients is by least "
+"squares. The :ref:`least squares solution <LS_eqn_define-2-LS-b0-b1-result>` for a variable "
+":math:`x` used to predict a variable :math:`y` is:"
+msgstr ""
+"가능한 가장 단순한 선형 예측 모형은 온도에서 용융지수를 예측하는 :math:`m = \\beta_0 + \\beta_1 T + \\varepsilon`\\ 입니다. 이 "
+"계수들의 추정치를 구하고 나면 :math:`m = b_0 + b_1 T + e`\\ 로 씁니다. 이 계수들을 계산하는 한 가지 방법이 최소제곱입니다. 변수 :math:`x`\\"
+" 를 사용하여 변수 :math:`y`\\ 를 예측할 때의 :ref:`최소제곱 해 <LS_eqn_define-2-LS-b0-b1-result>`\\ 는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Using the pre-calculated values, and that in our case :math:`T = x`, and that :math:`m = y`"
+msgstr "미리 계산된 값을 사용하고, 이 경우 :math:`T = x`\\ 이고 :math:`m = y`\\ 라는 것을 사용하면 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A predictive model of melt flow is: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+msgstr "용융 흐름의 예측 모형은 다음과 같습니다: :math:`\\hat{m} = -32.2 + 0.0772 \\times T`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E` can be read directly from the software output as 1.322 g per 10 "
+"minutes. If you like, you could also have calculated it by hand, using the above predictive model,"
+" calculating residuals (:math:`e_i = m_i - \\hat{m}_i`), from which the standard error is "
+":math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`, where :math:`n=12` and :math:`k=2` (there are 2 "
+"parameters in the model). However I recommend you always use the software output and avoid these "
+"tedious hand calculations."
+msgstr ""
+"표준오차 :math:`S_E`\\ 는 소프트웨어 출력에서 10분당 1.322 g으로 바로 읽을 수 있습니다. 원한다면 직접 계산할 수도 있습니다. 위의 예측 모형을 사용하여 "
+"잔차(:math:`e_i = m_i - \\hat{m}_i`)를 계산하면, 표준오차는 :math:`\\sqrt{\\dfrac{\\sum_i^n{e_i^2}}{n-k}}`\\ "
+"입니다. 여기서 :math:`n=12`\\ 이고 :math:`k=2`\\ 입니다(모형에 모수가 2개 있습니다). 그러나 항상 소프트웨어 출력을 사용하고 이런 지루한 손 계산은 "
+"피하기를 권합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The interpretation of the standard error for this model is that the approximate prediction error "
+"of melt index has a standard deviation of 1.322 grams per 10 minutes (if the residuals are "
+"normally distributed)."
+msgstr "이 모형의 표준오차는 (잔차가 정규분포를 따른다면) 용융지수의 대략적인 예측오차의 표준편차가 10분당 1.322그램이라고 해석합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient estimate, :math:`b_1` has standard error of 0.01788 (from the software "
+"output), or it could be calculated as :math:`S_E^2(b_1) = \\dfrac{S_E^2}{\\sum_j{\\left( T_j - "
+"\\overline{T} \\right)^2}} = \\dfrac{1.322^2}{5469.0} = 0.01788^2 = 3.19 \\times 10^{-4}`."
+msgstr ""
+"기울기 계수의 추정치 :math:`b_1`\\ 의 표준오차는 (소프트웨어 출력에서) 0.01788입니다. 또는 다음과 같이 계산할 수도 있습니다: "
+":math:`S_E^2(b_1) = \\dfrac{S_E^2}{\\sum_j{\\left( T_j - \\overline{T} \\right)^2}} = "
+"\\dfrac{1.322^2}{5469.0} = 0.01788^2 = 3.19 \\times 10^{-4}`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From this we can construct the confidence interval for the actual slope coefficient, "
+":math:`\\beta_1`. I have used the 95% confidence level, but you could use any level you prefer. "
+"The degrees of freedom to use for the :math:`t`-distribution are :math:`n-k = 12 -2 = 10`."
+msgstr ""
+"이로부터 실제 기울기 계수 :math:`\\beta_1`\\ 의 신뢰구간을 만들 수 있습니다. 여기서는 95% 신뢰수준을 사용했지만, 원하는 다른 수준을 사용해도 됩니다. "
+":math:`t`-분포에 사용할 자유도는 :math:`n-k = 12 -2 = 10`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "You may also have chosen to answer at the 99% confidence level:"
+msgstr "99% 신뢰수준에서 답할 수도 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at which ever confidence level (95% or 99%), the range within which we can expect to "
+"find the true slope coefficient. This slope represents the magnitude by which the melt index "
+"changes, on average, for a one degree change in temperature. If we plan to manipulate the melt "
+"index using temperature, then this range will help us estimate an upper and lower bound for the "
+"effort required to adjust the melt index."
+msgstr ""
+"이는 어느 신뢰수준(95% 또는 99%)을 사용하든, 참 기울기 계수가 있을 것으로 예상할 수 있는 범위를 보여 줍니다. 이 기울기는 온도가 1도 변할 때 용융지수가 평균적으로"
+" 변하는 크기를 나타냅니다. 온도를 사용하여 용융지수를 조절할 계획이라면, 이 범위는 용융지수를 조정하는 데 필요한 조치의 상한과 하한을 추정하는 데 도움이 됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For a distillation column, it is well known that the column temperature directly influences the "
+"purity of the product, and this is used in fact for feedback control, to achieve the desired "
+"product purity. Use the `distillation data set <https://openmv.net/info/distillation-tower>`_ , "
+"and build a least squares model that predicts ``VapourPressure`` from the temperature measurement,"
+" ``TempC2``. Report the following values:"
+msgstr ""
+"증류탑에서는 탑의 온도가 제품의 순도에 직접 영향을 준다는 것이 잘 알려져 있으며, 실제로 원하는 제품 순도를 얻기 위한 되먹임 제어에 이를 사용합니다. `증류탑 데이터 집합 "
+"<https://openmv.net/info/distillation-tower>`__\\ 을 사용하여, 온도 측정값 ``TempC2``\\ 에서 "
+"``VapourPressure``\\ 를 예측하는 최소제곱 모형을 만드십시오. 다음 값을 보고하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"the slope coefficient, and describe what it means in terms of your objective to control the "
+"process with a feedback loop"
+msgstr "기울기 계수. 되먹임 루프로 공정을 제어한다는 목적에 비추어 그 의미도 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the interquartile range and median of the model's residuals"
+msgstr "모형의 잔차의 사분위범위와 중앙값"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "the model's standard error"
+msgstr "모형의 표준오차"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "a confidence interval for the slope coefficient, and its interpretation."
+msgstr "기울기 계수의 신뢰구간과 그 해석."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You may use any computer package to build the model and read these values off the computer output."
+msgstr "어떤 컴퓨터 패키지든 사용하여 모형을 만들고, 컴퓨터 출력에서 이 값들을 읽어도 됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The solution to this question can be read almost entirely from the summary that the software "
+"prints for the model. This code, with its output in the comments, was used:"
+msgstr "이 문제의 풀이는 거의 모두 소프트웨어가 출력하는 모형의 요약에서 읽을 수 있습니다. 다음 코드를 사용했으며, 출력은 주석에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This predictive model allows us to achieve better control of the vapour pressure, because we can "
+"predict it from temperature (measured in real-time), rather than wait several hours for the "
+"laboratory vapour pressure value. The slope coefficient is -0.331, in units of pressure divided by"
+" units of temperature: kPa per °F, with the units used in the earlier questions on this data set. "
+"What this means, in terms of feedback control of the vapour pressure is that we must decrease the "
+"temperature to raise the vapour pressure. This is important when tuning the feedback control loop "
+"in 2 ways: (a) firstly, the sign of the gain in the feedback controller (i.e. negative gain) must "
+"be the same as the process gain to achieve a stable feedback loop, (b) the magnitude of the slope "
+"provides an estimate of how sensitive the vapour pressure is to temperature. For example: do we "
+"have to add a large amount of energy into the distillation column to achieve a smallish reduction "
+"in vapour pressure?  The answer depends on the units."
+msgstr ""
+"이 예측 모형을 사용하면 증기압을 더 잘 제어할 수 있습니다. 실험실의 증기압 값을 몇 시간 동안 기다리지 않고, (실시간으로 측정하는) 온도에서 증기압을 예측할 수 있기 "
+"때문입니다. 기울기 계수는 -0.331이며, 단위는 압력의 단위를 온도의 단위로 나눈 것입니다. 이 데이터 집합에 대한 앞의 문제들에서 사용한 단위로는 °F당 kPa입니다. "
+"증기압의 되먹임 제어라는 면에서 이것은, 증기압을 높이려면 온도를 낮추어야 한다는 뜻입니다. 이는 되먹임 제어 루프를 조율할 때 2가지 점에서 중요합니다. (a) 첫째, 안정한"
+" 되먹임 루프를 얻으려면 되먹임 제어기의 이득의 부호(즉 음의 이득)가 공정 이득의 부호와 같아야 합니다. (b) 둘째, 기울기의 크기는 증기압이 온도에 얼마나 민감한지에 대한"
+" 추정치를 줍니다. 예를 들어 증기압을 조금 낮추기 위해 증류탑에 많은 에너지를 추가해야 합니까? 그 답은 단위에 따라 달라집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These are reported in the above software output: (a) the residual IQR is 2.00 - (-2.38) = 4.38 "
+"units of vapour pressure, while (b) the median residual is close to zero, as expected."
+msgstr ""
+"이 값들은 위의 소프트웨어 출력에 나와 있습니다. (a) 잔차의 IQR(사분위범위)은 2.00 - (-2.38) = 4.38(증기압의 단위)이고, (b) 잔차의 중앙값은 "
+"예상대로 0에 가깝습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model's standard error is 2.989 in the output, or around 3.00 units of vapour pressure."
+msgstr "모형의 표준오차는 출력에서 2.989, 즉 증기압의 단위로 약 3.00입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient's confidence interval can be calculated from its :math:`z`-value = "
+":math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}`; but we require the standard error of the slope "
+"coefficient, which is :math:`S_E(b_1) = 0.01013` from the software output. The value for "
+":math:`c_t = 1.969` from the :math:`t`-distribution at the 95% confidence level, with :math:`n-k ="
+" 253 - 2 = 251` degrees of freedom (a normal distribution would work equally well in this case)."
+msgstr ""
+"기울기 계수의 신뢰구간은 :math:`z`-값 = :math:`\\dfrac{b_1 - \\beta_1}{S_E(b_1)}`\\ 에서 계산할 수 있습니다. 그러려면 기울기 "
+"계수의 표준오차가 필요하며, 소프트웨어 출력에서 :math:`S_E(b_1) = 0.01013`\\ 입니다. 95% 신뢰수준에서 자유도가 :math:`n-k = 253 - 2 "
+"= 251`\\ 인 :math:`t`-분포의 값은 :math:`c_t = 1.969`\\ 입니다(이 경우에는 정규분포를 사용해도 무방합니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows, at the 95% confidence level, the range within which we can expect to find the true "
+"slope coefficient. This range is remarkably narrow; i.e. the process gain is unlikely to change on"
+" either extreme. So we can likely design our control loop at the center point, and be sure it will"
+" work over the entire range of expected operation."
+msgstr ""
+"이는 95% 신뢰수준에서 참 기울기 계수가 있을 것으로 예상할 수 있는 범위를 보여 줍니다. 이 범위는 매우 좁습니다. 즉 양 끝의 어느 쪽에서도 공정 이득은 거의 달라지지 "
+"않을 것입니다. 따라서 중심점에서 제어 루프를 설계해도, 예상되는 운전 범위 전체에서 작동할 것이라고 확신할 수 있을 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you used 99% confidence levels, the answer should be: :math:`-0.358 \\leq \\beta_1 \\leq "
+"-0.305`."
+msgstr "99% 신뢰수준을 사용했다면 답은 다음과 같아야 합니다: :math:`-0.358 \\leq \\beta_1 \\leq -0.305`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The accompanying figure shows the least squares line (solid), the 99% confidence interval for the "
+"line (dashed) and, though not required for this question, the 99% prediction interval (dotted)."
+msgstr "함께 제시한 그림은 최소제곱 직선(실선)과 그 직선의 99% 신뢰구간(파선)을 보여 줍니다. 이 문제에서 요구하지는 않았지만 99% 예측구간(점선)도 나타냈습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the vapour pressure, in kilopascals, against the tray temperature, from about "
+"420 to 526 degrees Fahrenheit. The pressure decreases as the temperature increases, from about 64 "
+"to about 25 kilopascals. A solid line shows the least squares fit, which falls from about 57 to "
+"about 22 kilopascals. Two dashed lines close to it show the 99% confidence interval on the line, "
+"and two dotted lines, about 8 kilopascals above and below it, show the 99% prediction interval. "
+"Most of the points lie between the two dotted lines; one point near 440 degrees lies well above "
+"the upper one."
+msgstr ""
+"약 420에서 526까지의 화씨온도로 나타낸 단의 온도에 대한, 킬로파스칼 단위로 나타낸 증기압의 산점도. 온도가 높아지면 압력은 약 64킬로파스칼에서 약 25킬로파스칼로 "
+"낮아집니다. 실선은 최소제곱 적합이며, 약 57킬로파스칼에서 약 22킬로파스칼로 내려갑니다. 실선에 가까운 두 파선은 직선의 99% 신뢰구간이고, 실선보다 약 8킬로파스칼 위와"
+" 아래에 있는 두 점선은 99% 예측구간입니다. 대부분의 점은 두 점선 사이에 있으며, 440도 근처의 점 하나는 위쪽 점선보다 훨씬 위에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"I recommended that you reproduce the software's output yourself. The code below calculates these "
+"same values."
+msgstr "소프트웨어의 출력을 직접 재현해 보기를 권했습니다. 아래의 코드는 같은 값들을 계산합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `bioreactor data <https://openmv.net/info/bioreactor-yields>`_, which shows the percentage"
+" yield from the reactor when running various experiments where temperature was varied, impeller "
+"speed and the presence/absence of baffles were adjusted."
+msgstr ""
+"`생물반응기 데이터 <https://openmv.net/info/bioreactor-yields>`__\\ 를 사용하십시오. 이 데이터는 온도와 임펠러 속도, 방해판의 유무를 "
+"바꾸면서 여러 실험을 했을 때 반응기에서 얻은 수율을 퍼센트로 보여 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the reactor temperature to predict the yield. Interpret the slope "
+"and intercept term."
+msgstr "반응기 온도를 사용하여 수율을 예측하는 선형 모형을 만드십시오. 기울기와 절편 항을 해석하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the impeller speed to predict yield. Interpret the slope and "
+"intercept term."
+msgstr "임펠러 속도를 사용하여 수율을 예측하는 선형 모형을 만드십시오. 기울기와 절편 항을 해석하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Build a linear model that uses the presence (represent it as 1) or absence (represent it as 0) of "
+"baffles to predict yield. Interpret the slope and intercept term."
+msgstr "방해판이 있는지(1로 나타냄) 없는지(0으로 나타냄)를 사용하여 수율을 예측하는 선형 모형을 만드십시오. 기울기와 절편 항을 해석하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: the ``baffles`` column in the data file holds the text ``Yes`` and ``No``. To convert it "
+"to 1's and 0's, try this:"
+msgstr ""
+"**참고**: 데이터 파일의 ``baffles`` 열에는 ``Yes``\\ 와 ``No``\\ 라는 텍스트가 들어 있습니다. 이를 1과 0으로 바꾸려면 다음과 같이 해 "
+"보십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which variable(s) would you change to boost the batch yield, at the lowest cost of implementation?"
+msgstr "가장 적은 비용으로 배치 수율을 높이려면 어느 변수를 바꾸겠습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Draw a *scatterplot matrix* of the data: a grid of scatter plots, one for each pair of variables. "
+"One way is ``px.scatter_matrix(bio)`` from ``plotly.express``, where ``bio`` is the data frame you"
+" loaded with ``pd.read_csv(...)``. Describe how the scatterplot matrix agrees with your "
+"interpretation of the slopes in parts 1, 2 and 3 of this question."
+msgstr ""
+"데이터의 **산점도 행렬**\\ 을 그리십시오. 이는 변수의 쌍마다 하나씩 그린 산점도를 격자로 배열한 것입니다. 한 가지 방법은 ``plotly.express``\\ 의 "
+"``px.scatter_matrix(bio)``\\ 이며, 여기서 ``bio``\\ 는 ``pd.read_csv(...)``\\ 로 불러온 데이터 프레임입니다. 산점도 행렬이 "
+"이 문제의 1번, 2번, 3번에서 한 기울기의 해석과 어떻게 일치하는지 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code at the end of this solution was used to answer all questions."
+msgstr "이 풀이의 끝에 있는 코드를 사용하여 모든 질문에 답했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature."
+msgstr "모형은 :math:`\\hat{y} = 102.5 - 0.69T`\\ 이며, 여기서 :math:`T`\\ 는 탱크의 온도입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`102.5` % points is the yield when operating at 0 :math:`^\\circ \\text{C}`. "
+"Obviously not a useful interpretation, because data have not been collected in a range that spans,"
+" or is even close to 0 :math:`^\\circ \\text{C}`. It is likely that this bioreactor system won't "
+"yield any product under such cold conditions. Further, a yield greater than 100% is not "
+"realizable."
+msgstr ""
+"절편 = :math:`102.5` 퍼센트포인트는 0 :math:`^\\circ \\text{C}`\\ 에서 운전할 때의 수율입니다. 이는 분명히 유용한 해석이 아닙니다. 0 "
+":math:`^\\circ \\text{C}`\\ 를 포함하거나 그 가까이에 이르는 범위에서 데이터를 수집하지 않았기 때문입니다. 그렇게 추운 조건에서는 이 생물반응기 "
+"시스템에서 제품이 전혀 나오지 않을 가능성이 높습니다. 또한 100%보다 높은 수율은 실현할 수 없습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -0.69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`, indicating the yield decreases, on "
+"average, by about 0.7 units for every degree increase in tank temperature."
+msgstr ""
+"기울기 = -0.69 :math:`\\frac{[\\%]}{[^\\circ \\text{C}]}`. 탱크의 온도가 한 도 올라갈 때마다 수율이 평균 약 0.7단위씩 감소한다는 "
+"것을 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The model is: :math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed."
+msgstr "모형은 :math:`\\hat{y} = -20.3 + 0.016S`\\ 이며, 여기서 :math:`S`\\ 는 임펠러 속도입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`-20.3` % points is the yield when operating no agitation. Again, obviously not "
+"a useful interpretation, because the data have not been collected under these conditions, and "
+"yield can't be a negative quantity."
+msgstr ""
+"절편 = :math:`-20.3` 퍼센트포인트는 교반 없이 운전할 때의 수율입니다. 이것도 분명히 유용한 해석이 아닙니다. 이런 조건에서 데이터를 수집하지 않았고, 수율은 "
+"음수가 될 수 없기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = 0.016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`, indicating the yield increases, on average, by"
+" about 1.6 percentage points per 100 RPM increase."
+msgstr ""
+"기울기 = 0.016 :math:`\\frac{[\\%]}{[\\text{RPM}]}`. 속도가 100 RPM 높아질 때마다 수율이 평균 약 1.6퍼센트포인트씩 증가한다는 것을"
+" 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model is: :math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and "
+":math:`B=0` with no baffles."
+msgstr ""
+"모형은 :math:`\\hat{y} = 54.9 - 16.7B`\\ 입니다. 여기서 :math:`B`\\ 는 방해판이 있으면 1이고, 방해판이 없으면 :math:`B=0`\\ "
+"입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Intercept = :math:`54.9` % points yield is the yield when operating with no baffles (it is in fact"
+" the average yield of all the rows that have \"No\" as their baffle value)."
+msgstr "절편 = :math:`54.9` 퍼센트포인트는 방해판 없이 운전할 때의 수율입니다(실제로 이 값은 방해판 값이 \"No\"(아니요)인 모든 행의 평균 수율입니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Slope = -16.7 %, indicating the presence of baffles decreases the yield, on average, by about 16.7"
+" percentage points."
+msgstr "기울기 = -16.7%. 방해판이 있으면 수율이 평균 약 16.7퍼센트포인트 감소한다는 것을 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "This is an open-ended, and case specific. Some factors you would include are:"
+msgstr "이것은 정답이 하나로 정해져 있지 않으며, 경우에 따라 답이 달라지는 문제입니다. 고려할 만한 요소는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Remove the baffles, but take into account the cost of doing so. Perhaps it takes a long time "
+"(expense) to remove them, especially if the reactor is used to produce other products that do "
+"require the baffles."
+msgstr ""
+"방해판을 제거하되, 그 비용을 고려합니다. 특히 방해판이 꼭 필요한 다른 제품도 그 반응기에서 생산한다면, 방해판을 제거하는 데 시간(비용)이 많이 들 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at lower temperatures. The energy costs of cooling the reactor would factor into this."
+msgstr "더 낮은 온도에서 운전합니다. 이때는 반응기를 냉각하는 에너지 비용을 고려해야 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Operate at higher speeds and take that cost into account. Notice however there is one observation "
+"at 4900 RPM that seems unusual: was that due to the presence of baffles, or due to temperature in "
+"that run?  We'll look into this issue with multiple linear regression later on."
+msgstr ""
+"더 높은 속도에서 운전하고 그 비용을 고려합니다. 그러나 4900 RPM에 특이해 보이는 관측값이 하나 있다는 점에 유의하십시오. 이것은 방해판이 있었기 때문입니까, 아니면 그"
+" 실험의 온도 때문입니까? 이 문제는 뒤에서 다중선형회귀로 살펴보겠습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Please note that our calculations above are not the true effect of each of the variables "
+"(temperature, speed and baffles) on yield. Each of these models leaves the other two variables "
+"out. Because temperature, speed and baffles are correlated with each other in this data set, each "
+"slope also carries part of the effect of the omitted variables. See the section on "
+":ref:`interpreting MLR coefficients <MLR_coefficient_interpretation>` to learn how to \"control "
+"for the effects\" of other variables."
+msgstr ""
+"위에서 계산한 값은 각 변수(온도, 속도, 방해판)가 수율에 미치는 참 효과가 아니라는 점에 유의하십시오. 이 모형들은 각각 다른 두 변수를 빼놓고 있습니다. 이 데이터 "
+"집합에서는 온도, 속도, 방해판이 서로 상관되어 있으므로, 각 기울기에는 빠진 변수들의 효과도 일부 담겨 있습니다. 다른 변수의 \"효과를 통제하는\" 방법은 :ref:`MLR"
+" 계수의 해석 <MLR_coefficient_interpretation>`\\ 에 대한 절을 참조하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The scatterplot matrix, shown below, agrees with our interpretation. This is an information rich "
+"visualization that gives us a feel for the multivariate relationships and really summarizes all "
+"the variables well (especially the last row of plots)."
+msgstr ""
+"아래의 산점도 행렬은 위의 해석과 일치합니다. 이 그림은 많은 정보를 담고 있어 다변량 관계를 파악하게 해 주며, 모든 변수를 잘 요약합니다(특히 마지막 행의 그림들이 "
+"그렇습니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-temperature relationship is negative, as expected."
+msgstr "수율과 온도의 관계는 예상대로 음의 관계입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-speed relationship is positive, as expected."
+msgstr "수율과 속도의 관계는 예상대로 양의 관계입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The yield-baffles relationship is negative, as expected."
+msgstr "수율과 방해판의 관계는 예상대로 음의 관계입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can't tell anything about the yield-duration relationship, as it doesn't vary in the data we "
+"have (there could/should be a relationship, but we can't tell)."
+msgstr ""
+"수율과 배치 시간의 관계에 대해서는 아무것도 말할 수 없습니다. 가지고 있는 데이터에서 배치 시간이 변하지 않기 때문입니다(관계가 있을 수도 있고 있어야 할 수도 있지만, 알 "
+"수 없습니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the bioreactor data: temperature, duration, speed, "
+"baffles and yield. In the last row, the yield falls as the temperature rises, rises with the "
+"speed, and is lower with baffles than without them. The duration is 260 in every run, so its "
+"panels show the points on one line."
+msgstr ""
+"생물반응기 데이터의 변수 다섯 개, 즉 온도, 배치 시간, 속도, 방해판, 수율의 산점도 행렬. 마지막 행에서 수율은 온도가 올라가면 낮아지고, 속도가 높아지면 높아지며, "
+"방해판이 있을 때가 없을 때보다 낮습니다. 배치 시간은 모든 실험에서 260이므로, 해당 패널에서는 점들이 한 직선 위에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the `gas furnace data <https://openmv.net/info/gas-furnace>`_ from the website to answer these"
+" questions. The data represent a coded gas feed rate to a furnace and the corresponding CO\\ "
+":sub:`2` measurement in the outlet gas. The source of the data (Box and Jenkins, series J) codes "
+"the gas rate with a negative scale factor, so a larger value in the ``InputGasRate`` column is a "
+"lower gas feed rate."
+msgstr ""
+"웹사이트에 있는 `가스로 데이터 <https://openmv.net/info/gas-furnace>`__\\ 를 사용하여 다음 질문에 답하십시오. 이 데이터는 가스로에 공급하는"
+" 가스의 코드화한 공급 속도와, 그에 대응하는 배출 가스의 CO\\ :sub:`2` 측정값입니다. 데이터의 출처(Box and Jenkins, series J)에서는 가스 공급"
+" 속도를 음의 척도 인자로 코드화했으므로, ``InputGasRate`` 열의 값이 클수록 가스 공급 속도는 낮습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Make a scatter plot of the data to visualize the relationship between the variables. How would you"
+" characterize the relationship?"
+msgstr "데이터의 산점도를 그려 변수들 사이의 관계를 시각화하십시오. 이 관계의 특징을 어떻게 설명하겠습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the variance for both variables, the covariance between the two variables, and the "
+"correlation between them, :math:`r(x,y)`. Interpret the correlation value; i.e. do you consider "
+"this a strong correlation?"
+msgstr ""
+"두 변수의 분산, 두 변수 사이의 공분산, 두 변수 사이의 상관계수 :math:`r(x,y)`\\ 를 계산하십시오. 상관계수의 값을 해석하십시오. 즉 이를 강한 상관이라고 "
+"생각합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Now calculate a least squares model relating the gas flow rate as the :math:`x` variable to the "
+"CO\\ :sub:`2` measurement as the :math:`y`-variable. Report the intercept and slope from this "
+"model."
+msgstr ""
+"이제 가스 유량을 :math:`x` 변수로, CO\\ :sub:`2` 측정값을 :math:`y`-변수로 하는 최소제곱 모형을 계산하십시오. 이 모형의 절편과 기울기를 "
+"보고하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report the :math:`R^2` from the regression model. Compare the squared value of :math:`r(x,y)` to "
+":math:`R^2`. What do you notice? Now reinterpret what the correlation value means (i.e. compare "
+"this interpretation to your answer in part 2)."
+msgstr ""
+"회귀 모형의 :math:`R^2`\\ 을 보고하십시오. :math:`r(x,y)`\\ 의 제곱과 :math:`R^2`\\ 을 비교하십시오. 무엇을 알 수 있습니까? 이제 "
+"상관계수의 값이 무엇을 뜻하는지 다시 해석하십시오(즉 이 해석을 2번의 답과 비교하십시오)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Advanced**: Switch :math:`x` and :math:`y` around and rebuild your least squares model. Compare "
+"the new :math:`R^2` to the previous model's :math:`R^2`. Is this result surprising?  How do "
+"interpret this?"
+msgstr ""
+"**심화**: :math:`x`\\ 와 :math:`y`\\ 를 서로 바꾸어 최소제곱 모형을 다시 만드십시오. 새로운 :math:`R^2`\\ 을 앞 모형의 "
+":math:`R^2`\\ 과 비교하십시오. 이 결과는 뜻밖입니까? 이를 어떻게 해석합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Relationship: the data are negatively correlated."
+msgstr "관계: 데이터에 음의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of CO2 against the gas flow rate, under the title Scatter plot with smoother, "
+"spread, and L/S line. The points slope downwards, from a CO2 of about 55 at a gas flow rate of -2 "
+"to about 50 at a gas flow rate of 2. The plot shows the least squares line as a solid line, a "
+"LOESS smoother as a dashed line, the spread about the smoother as two dotted lines, and a box plot"
+" of each variable beside its axis."
+msgstr ""
+"제목이 Scatter plot with smoother, spread, and L/S line(평활 곡선, 퍼짐, 최소제곱 직선이 있는 산점도)인, 가스 유량에 대한 CO2의 "
+"산점도. 점들은 가스 유량 -2에서 CO2 약 55인 곳부터 가스 유량 2에서 약 50인 곳까지 아래로 기울어 있습니다. 이 그림은 최소제곱 직선을 실선으로, LOESS 평활 "
+"곡선을 파선으로, 평활 곡선 주위의 퍼짐을 두 점선으로 나타내며, 각 변수의 상자 그림을 그 축 옆에 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The figure shows the least squares line (solid), a LOESS smoother (dashed), the spread about the "
+"smoother (dotted) and a box plot for each axis."
+msgstr "이 그림은 최소제곱 직선(실선), LOESS 평활 곡선(파선), 평활 곡선 주위의 퍼짐(점선), 그리고 각 축의 상자 그림을 보여 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This is a great example of an information-rich visualization: packing the maximum amount of "
+"information into a small space. This plot answers so many questions we might have about the data."
+msgstr ""
+"이것은 많은 정보를 담은 시각화의 아주 좋은 예로, 작은 공간에 최대한 많은 정보를 담고 있습니다. 이 그림은 데이터에 대해 가질 수 있는 매우 많은 질문에 답해 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``cov()`` method of the data frame supplies the variance and covariance, and the ``corr()`` "
+"method gives the correlation."
+msgstr "데이터 프레임의 ``cov()`` 메서드는 분산과 공분산을, ``corr()`` 메서드는 상관계수를 제공합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of input gas flow rate = 1.15 [gas flow units] :math:`^2`"
+msgstr "입력 가스 유량의 분산 = 1.15 [가스 유량 단위] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Variance of CO\\ :sub:`2` = 10.3 [CO\\ :sub:`2` units] :math:`^2`"
+msgstr "CO\\ :sub:`2`\\ 의 분산 = 10.3 [CO\\ :sub:`2` 단위] :math:`^2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Covariance between input gas flow and CO\\ :sub:`2` = -1.66 [gas flow units][CO\\ :sub:`2` units]"
+msgstr "입력 가스 유량과 CO\\ :sub:`2` 사이의 공분산 = -1.66 [가스 유량 단위][CO\\ :sub:`2` 단위]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Correlation = -0.48, i.e. around -0.5."
+msgstr "상관계수 = -0.48, 즉 약 -0.5."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"From my experience with data, I personally would interpret this as a reasonably strong "
+"correlation. There is reasonably strong linear behaviour in the data cloud shown above, enough of "
+"a relationship to say that the CO\\ :sub:`2` output decreases at higher values of the coded gas "
+"rate. Because the coding reverses the sign, that is an increase in CO\\ :sub:`2` at a higher gas "
+"feed rate."
+msgstr ""
+"데이터를 다루어 온 경험으로 볼 때, 저는 개인적으로 이를 꽤 강한 상관으로 해석합니다. 위에 나온 데이터의 구름에는 꽤 강한 선형 경향이 있으며, 코드화한 가스 공급 속도의 "
+"값이 높을수록 배출되는 CO\\ :sub:`2`\\ 가 감소한다고 말할 수 있을 만큼의 관계가 있습니다. 코드화에서 부호가 반대로 되므로, 이는 가스 공급 속도가 높을수록 "
+"CO\\ :sub:`2`\\ 가 증가한다는 뜻입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output:"
+msgstr "모형의 출력에서 얻은 값은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "intercept is 53.4 units of CO\\ :sub:`2`"
+msgstr "절편은 CO\\ :sub:`2` 단위로 53.4입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "slope is -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`"
+msgstr "기울기는 -1.45 :math:`\\frac{[\\text{units of CO}_2]}{[\\text{units of gas flow}]}`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the model output: :math:`R^2 = 0.2347`"
+msgstr "모형의 출력에서: :math:`R^2 = 0.2347`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From earlier, the squared correlation is :math:`(-0.484)^2 = 0.2347`, the same value."
+msgstr "앞에서 구한 상관계수의 제곱은 :math:`(-0.484)^2 = 0.2347`\\ 로, 같은 값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlation can be interpreted as the square root of the :math:`R^2` value when regressing "
+":math:`y` on :math:`x` (i.e. fitting a linear model to :math:`y` using :math:`x` as the input), "
+"with the sign taken from the slope: here :math:`r = -\\sqrt{0.2347} = -0.484`."
+msgstr ""
+"상관계수는 :math:`x`\\ 에 대해 :math:`y`\\ 를 회귀할 때(즉 :math:`x`\\ 를 입력으로 사용하여 :math:`y`\\ 에 선형 모형을 적합할 때)의 "
+":math:`R^2` 값의 제곱근에 기울기의 부호를 붙인 것으로 해석할 수 있습니다. 여기서는 :math:`r = -\\sqrt{0.2347} = -0.484`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Most novices would be misled and consider an :math:`R^2` value of 0.23 quite low. But notice that "
+"there is a repeatable and consistent negative linear relationship between :math:`x` and :math:`y` "
+"in this data."
+msgstr ""
+"초보자는 대부분 이를 잘못 이해하여 0.23이라는 :math:`R^2` 값이 매우 낮다고 생각할 것입니다. 그러나 이 데이터에는 :math:`x`\\ 와 :math:`y` "
+"사이에 반복해서 나타나는 일관된 음의 선형 관계가 있다는 점에 주목하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This shows the interesting result that when regressing :math:`x` on :math:`y` (instead of the "
+"usual regression of :math:`y` on :math:`x`), that we get the same :math:`R^2` value. Note however "
+"that the *intercept* and *slope* are different between the two regressions. This symmetry, and "
+"what follows from it, is covered in the :ref:`section on the two properties of R-squared "
+"<LS_R2_two_properties>`."
+msgstr ""
+"이는 (보통과 같이 :math:`x`\\ 에 대해 :math:`y`\\ 를 회귀하는 대신) :math:`y`\\ 에 대해 :math:`x`\\ 를 회귀해도 같은 "
+":math:`R^2` 값을 얻는다는 흥미로운 결과를 보여 줍니다. 그러나 **절편**\\ 과 **기울기**\\ 는 두 회귀에서 서로 다르다는 점에 유의하십시오. 이 대칭성과 "
+"그에 따르는 결과는 :ref:`R 제곱의 두 가지 성질에 대한 부분 <LS_R2_two_properties>`\\ 에서 다룹니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This also calls into question the interpretation of the :math:`R^2` value in regression. "
+":math:`R^2` is just the square of the correlation coefficient. The `Wikipedia examples of "
+"correlation <https://en.wikipedia.org/wiki/File:Correlation_examples.png>`_ include cases where "
+":math:`r(x,y) = \\sqrt{R^2}` is zero, but a strong *relationship* still exists in the data. So we "
+"should interpret :math:`R^2` as a measure only of the *linear relationship* between two variables."
+" The correlation is the slope between the two variables once each is scaled to unit variance, so "
+"it is on a linear scale in that one sense; it is not a linear measure of how much better the "
+"predictions become."
+msgstr ""
+"이는 회귀에서 :math:`R^2` 값의 해석에 대해서도 의문을 제기합니다. :math:`R^2`\\ 은 상관계수의 제곱일 뿐입니다. `Wikipedia의 상관 예 "
+"<https://en.wikipedia.org/wiki/File:Correlation_examples.png>`__\\ 에는 :math:`r(x,y) = "
+"\\sqrt{R^2}`\\ 이 0인데도 데이터에 강한 **관계**\\ 가 있는 경우들이 있습니다. 따라서 :math:`R^2`\\ 은 두 변수 사이의 **선형 관계**\\ 만을"
+" 나타내는 척도로 해석해야 합니다. 상관계수는 두 변수를 각각 단위 분산으로 척도화했을 때 둘 사이의 기울기이므로, 그런 의미에서만 선형 척도에 있습니다. 예측이 얼마나 "
+"좋아지는지를 나타내는 선형 척도는 아닙니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A new type of `thermocouple <https://en.wikipedia.org/wiki/Thermocouple>`_ is being investigated "
+"by your company's process control group. These devices produce an *almost* linear voltage  "
+"(millivolt) response at different temperatures. In practice though it is used the other way "
+"around: use the millivolt reading to predict the temperature. The process of fitting this linear "
+"model is called *calibration*."
+msgstr ""
+"여러분 회사의 공정 제어 그룹에서 새로운 종류의 `열전대 <https://en.wikipedia.org/wiki/Thermocouple>`__\\ 를 조사하고 있습니다. 이 "
+"장치는 온도에 대해 **거의** 선형인 전압(밀리볼트) 응답을 냅니다. 그러나 실제로는 반대 방향으로 사용합니다. 즉 밀리볼트 측정값을 사용하여 온도를 예측합니다. 이 선형 "
+"모형을 적합하는 과정을 **교정**\\ (*calibration*)이라고 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use the following data to calibrate a linear model:"
+msgstr "다음 데이터를 사용하여 선형 모형을 교정하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Temperature [K]"
+msgstr "온도 [K]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Reading [mV]"
+msgstr "측정값 [mV]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the linear model and provide the predicted temperature when reading 1.00 mV."
+msgstr "선형 모형을 제시하고, 측정값이 1.00 mV일 때의 온도 예측값을 구하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are you satisfied with this model, based on the coefficient of determination (:math:`R^2`) value?"
+msgstr "결정계수(:math:`R^2`) 값으로 볼 때, 이 모형에 만족합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the model's standard error?  Now, are you satisfied with the model's prediction ability, "
+"given that standard thermocouples are accurate to about :math:`\\pm 1` to :math:`\\pm 2` K?"
+msgstr ""
+"모형의 표준오차는 얼마입니까? 표준적인 열전대의 정확도가 약 :math:`\\pm 1`\\ 에서 :math:`\\pm 2` K라는 것을 생각할 때, 이제 모형의 예측 능력에 "
+"만족합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is your (revised) conclusion now about the usefulness of the :math:`R^2` value?"
+msgstr "이제 :math:`R^2` 값의 유용성에 대한 여러분의 (수정된) 결론은 무엇입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"**Note**: This example explains why we don't use the terminology of *independent* and *dependent* "
+"variables in this book. Here the temperature truly is the independent variable, because it causes "
+"the voltage difference that we measure. But the voltage reading is the independent variable in the"
+" least squares model. The word *independent* is being used in two different senses (its English "
+"meaning *vs* its mathematical meaning), and this can be misleading."
+msgstr ""
+"**참고**: 이 예는 이 책에서 **독립**\\ 변수와 **종속**\\ 변수라는 용어를 사용하지 않는 이유를 설명해 줍니다. 여기서 실제로 독립변수는 온도입니다. 측정하는 "
+"전압 차이를 일으키는 것이 온도이기 때문입니다. 그러나 최소제곱 모형에서는 전압 측정값이 독립변수입니다. **독립**\\ 이라는 말이 두 가지 다른 뜻(일상적인 뜻과 수학적인 "
+"뜻)으로 사용되고 있으며, 이는 오해를 일으킬 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The linear model is used to predict temperature given the reading in millivolts. The reason is "
+"that in modelling, in general, we specify as :math:`x` the variable(s) we always have available, "
+"while :math:`y` is the variable we would like to predict from the :math:`x`."
+msgstr ""
+"이 선형 모형은 밀리볼트 측정값이 주어졌을 때 온도를 예측하는 데 사용합니다. 일반적으로 모형을 만들 때는 항상 구할 수 있는 변수를 :math:`x`\\ 로 정하고, "
+":math:`x`\\ 에서 예측하고자 하는 변수를 :math:`y`\\ 로 정하기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model has the form: :math:`T = b_0 + b_1V`, where :math:`T` is temperature and :math:`V` is "
+"the voltage reading. Coefficients in the linear model are:"
+msgstr ""
+"모형의 형태는 :math:`T = b_0 + b_1V`\\ 이며, 여기서 :math:`T`\\ 는 온도이고 :math:`V`\\ 는 전압 측정값입니다. 선형 모형의 계수는 "
+"다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"implies that recording an increase in 0.1 mV means, on average, the temperature has increased by "
+"13.5 K in the system."
+msgstr "이는 기록된 값이 0.1 mV 증가하면 시스템의 온도가 평균적으로 13.5 K 올라갔다는 것을 뜻합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The temperature prediction at 1.00 mV would be 413.9 K."
+msgstr "1.00 mV에서의 온도 예측값은 413.9 K입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of temperature, in kelvin, against voltage, in millivolts, for ten points, with the"
+" fitted line and a dashed line at two standard errors on each side of it. The points lie close to "
+"the line, which rises from about 280 K at 0 mV to about 455 K at 1.3 mV. A note on the plot gives "
+"the standard error as 3.9 K."
+msgstr ""
+"점 열 개에 대해 밀리볼트 단위의 전압에 대한 켈빈 단위의 온도를 나타낸 산점도. 적합된 직선이 있고, 그 양쪽으로 표준오차의 두 배만큼 떨어진 곳에 파선이 하나씩 있습니다. "
+"점들은 직선 가까이에 있으며, 직선은 0 mV에서 약 280 K부터 1.3 mV에서 약 455 K까지 올라갑니다. 그림에 있는 글에는 표준오차가 3.9 K로 나와 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following Python code was used to fit the model and draw the plot."
+msgstr "다음 Python 코드를 사용하여 모형을 적합하고 그림을 그렸습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The ``OLS`` class from ``process_improve`` fits the same model, and prints a summary of it:"
+msgstr "``process_improve``\\ 의 ``OLS`` 클래스는 같은 모형을 적합하고 그 요약을 출력합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value from this linear fit is :math:`R^2 = 0.996`, which being so close to 1.0, "
+"implies the linear relationship in the data is strong (the linear model fits the data very well) -"
+" that's all."
+msgstr ""
+"이 선형 적합에서 얻은 :math:`R^2` 값은 :math:`R^2 = 0.996`\\ 입니다. 이 값이 1.0에 매우 가깝다는 것은 데이터의 선형 관계가 강하다는 것(선형 "
+"모형이 데이터에 매우 잘 맞는다는 것)을 뜻할 뿐이며, 그 이상은 아닙니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One cannot be satisfied with only an :math:`R^2` value: on its own it does not say whether the "
+"model's prediction error is small enough for the purpose."
+msgstr ":math:`R^2` 값만으로는 만족할 수 없습니다. 이 값만으로는 모형의 예측오차가 목적에 맞을 만큼 작은지 알 수 없기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The model's standard error is 3.92 K. If we assume the prediction error is normally distributed "
+"around the linear fit, this corresponds to one standard deviation. So 95% of our prediction error "
+"lies roughly within a range of :math:`\\pm 2\\times 3.92` or :math:`\\pm 7.8` K. These are the "
+"dashed red lines drawn on the figure. Please note that with only 10 calibration points this "
+"shortcut understates the interval: the 95% prediction interval, which uses the :math:`t`-value for"
+" 8 degrees of freedom, is :math:`\\pm 9.8` K at 1.00 mV, and it is curved, not parallel to the "
+"regression line."
+msgstr ""
+"모형의 표준오차는 3.92 K입니다. 예측오차가 선형 적합 주위에서 정규분포를 따른다고 가정하면, 이 값은 표준편차 하나에 해당합니다. 따라서 예측오차의 95%는 대략 "
+":math:`\\pm 2\\times 3.92`, 즉 :math:`\\pm 7.8` K의 범위 안에 있습니다. 그림에 그린 빨간색 파선이 이것입니다. 교정 점이 10개뿐이므로 "
+"이 간편한 방법은 구간을 실제보다 좁게 나타낸다는 점에 유의하십시오. 자유도가 8인 :math:`t`-값을 사용하는 95% 예측구간은 1.00 mV에서 :math:`\\pm "
+"9.8` K이며, 회귀 직선과 평행하지 않고 곡선입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This prediction ability of :math:`\\pm 8` to :math:`\\pm 10` K is probably not satisfying for most"
+" engineering applications, since we can predict temperatures far more accurately, over the range "
+"from 273K to 453K, using off-the-shelf commercial thermocouples."
+msgstr ""
+":math:`\\pm 8`\\ 에서 :math:`\\pm 10` K라는 이 예측 능력은 아마 대부분의 공학적 용도에 만족스럽지 않을 것입니다. 쉽게 구입할 수 있는 상용 "
+"열전대를 사용하면 273K에서 453K까지의 범위에서 온도를 훨씬 더 정확하게 예측할 수 있기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The purpose of this question is to mainly point out the misleading nature of :math:`R^2` - this "
+"value looks really good: 99.6%, yet it does not say whether the model meets its purpose, which is "
+"to predict temperature from the millivolt reading to the accuracy required. :math:`R^2` fixes the "
+"standard error only as a fraction of the spread in :math:`y`: the temperatures here span 180 K, so"
+" an :math:`R^2` of 0.996 still leaves :math:`S_E = 3.92` K. The standard error, in the units of "
+":math:`y`, is what must be compared with the accuracy required."
+msgstr ""
+"이 문제의 주된 목적은 :math:`R^2`\\ 이 오해를 일으킬 수 있다는 점을 보여 주는 것입니다. 이 값은 99.6%로 매우 좋아 보이지만, 모형이 그 목적, 즉 밀리볼트"
+" 측정값에서 필요한 정확도로 온도를 예측한다는 목적을 달성하는지는 알려 주지 않습니다. :math:`R^2`\\ 은 표준오차를 :math:`y`\\ 의 퍼짐에 대한 비율로만 "
+"정합니다. 여기서 온도의 범위는 180 K이므로, :math:`R^2`\\ 이 0.996이어도 :math:`S_E = 3.92` K가 남습니다. 필요한 정확도와 비교해야 하는 "
+"것은 :math:`y`\\ 의 단위로 나타낸 표준오차입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in the :ref:`gas furnace question <gas_furnace_LS_question>`, "
+"where you used the gas flow rate to predict the CO\\ :sub:`2` measurement, and construct the "
+"analysis of variance table (ANOVA) for the dataset. Use your ANOVA table to reproduce the residual"
+" standard error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+":ref:`가스로 문제 <gas_furnace_LS_question>`\\ 에서 가스 유량을 사용하여 CO\\ :sub:`2` 측정값을 예측하도록 유도한 선형 모형을 사용하여,"
+" 그 데이터 집합의 분산분석표(ANOVA)를 만드십시오. 분산분석표를 사용하여, 소프트웨어 출력에서 얻은 잔차 표준오차 :math:`S_E` 값을 재현하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``residuals_`` and ``fitted_values_`` attributes of a fitted ``OLS`` model hold the residuals "
+"and the predicted values."
+msgstr "적합된 ``OLS`` 모형의 속성 ``residuals_``\\ 와 ``fitted_values_``\\ 에는 각각 잔차와 예측값이 들어 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Also for the above linear model, verify whether the residuals are normally distributed."
+msgstr "위의 선형 모형에 대해 잔차가 정규분포를 따르는지도 확인하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the linear model you derived in :ref:`the thermocouple question <thermocouple_LS_question>`, "
+"where you used the voltage measurement to predict the temperature, and construct the analysis of "
+"variance table (ANOVA) for that dataset. Use your ANOVA table to reproduce the residual standard "
+"error, :math:`S_E` value, that you get from the software output."
+msgstr ""
+":ref:`열전대 문제 <thermocouple_LS_question>`\\ 에서 전압 측정값을 사용하여 온도를 예측하도록 유도한 선형 모형을 사용하여, 그 데이터 집합의 "
+"분산분석표(ANOVA)를 만드십시오. 분산분석표를 사용하여, 소프트웨어 출력에서 얻은 잔차 표준오차 :math:`S_E` 값을 재현하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ANOVA table values were calculated in the code of the :ref:`gas furnace solution "
+"<gas_furnace_LS_question>`:"
+msgstr "분산분석표의 값은 :ref:`가스로 문제의 풀이 <gas_furnace_LS_question>`\\ 에 있는 코드에서 계산했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Type of variance"
+msgstr "분산의 종류"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Distance"
+msgstr "거리"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Degrees of freedom"
+msgstr "자유도"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Mean square"
+msgstr "평균제곱"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Regression"
+msgstr "회귀"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Error"
+msgstr "오차"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Total"
+msgstr "전체"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} = "
+"2.8` %CO\\ :sub:`2`, which agrees with the value in the software output."
+msgstr ""
+"잔차 표준오차(간단히 표준오차)는 :math:`S_E = \\sqrt{\\frac{2314.9}{296-2}} = 2.8` %CO\\ :sub:`2`\\ 이며, 소프트웨어 "
+"출력의 값과 일치합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals show no important departure from normality in the q-q plot:"
+msgstr "q-q 그림에서 잔차는 정규성에서 크게 벗어나지 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" from -3 to 3, with a straight reference line and a dashed confidence envelope. The points follow "
+"the line in the middle and bend away from it a little at both ends, and one point at the upper end"
+" lies just outside the envelope."
+msgstr ""
+"-3에서 3까지의 t-분포의 분위수에 대해 스튜던트화 잔차를 나타낸 분위수-분위수 그림. 기준 직선과 파선으로 그린 신뢰대가 있습니다. 점들은 가운데에서는 직선을 따라가고 양 "
+"끝에서는 직선에서 조금 벗어나며, 위쪽 끝에 있는 점 하나는 신뢰대 바로 바깥에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The dashed lines are the confidence envelope at the 95% level. The single point just outside the "
+"confidence envelope is not going to have any practical effect on our assumption of normality."
+msgstr "파선은 95% 수준의 신뢰대(*confidence envelope*)입니다. 신뢰대 바로 바깥에 있는 점 하나는 정규성 가정에 실질적인 영향을 주지 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read ahead, if required, on the meaning of :ref:`studentized residuals <LS-studentized-"
+"residuals>`, which are used on the :math:`y`-axis."
+msgstr ""
+"필요하면 :ref:`스튜던트화 잔차 <LS-studentized-residuals>`\\ 의 의미를 미리 읽어 보십시오. 이 잔차가 :math:`y`-축에 사용되었습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For the thermocouple data set:"
+msgstr "열전대 데이터 집합의 경우는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residual standard error, or just standard error, :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = "
+"3.9` K, which agrees with the value in the software output."
+msgstr "잔차 표준오차(간단히 표준오차)는 :math:`S_E = \\sqrt{\\frac{122.7}{10-2}} = 3.9` K이며, 소프트웨어 출력의 값과 일치합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use the mature `cheddar cheese data set <https://openmv.net/info/cheddar-cheese>`_ for this "
+"question."
+msgstr "이 문제에는 숙성된 `체더치즈 데이터 집합 <https://openmv.net/info/cheddar-cheese>`__\\ 을 사용하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Choose any :math:`x`-variable, either ``Acetic`` acid concentration (already log-transformed), "
+"``H2S`` concentration  (already log-transformed), or ``Lactic`` acid concentration (in original "
+"units) and use this to predict the ``Taste`` variable in the data set. The ``Taste`` is a "
+"subjective measurement, presumably measured by a panel of tasters."
+msgstr ""
+"임의의 :math:`x`-변수를 하나 고르십시오. 아세트산 농도 ``Acetic``\\ (이미 로그 변환됨), ``H2S`` 농도(이미 로그 변환됨), 젖산 농도 "
+"``Lactic``\\ (원래 단위) 가운데 하나입니다. 이 변수를 사용하여 데이터 집합의 ``Taste`` 변수를 예측하십시오. ``Taste``\\ (맛)는 주관적인 "
+"측정값이며, 아마도 시식 패널이 평가했을 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Prove that you get the same slope coefficient, the same confidence interval for it, and the same "
+":math:`R^2` and :math:`S_E` whether or not you first mean center the :math:`x` and :math:`y` "
+"variables. Only the intercept changes."
+msgstr ""
+"변수 :math:`x`\\ 와 :math:`y`\\ 를 먼저 평균 중심화하든 하지 않든, 같은 기울기 계수, 같은 기울기 신뢰구간, 같은 :math:`R^2`\\ 과 "
+":math:`S_E`\\ 를 얻는다는 것을 증명하십시오. 절편만 달라집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the level of correlation between each of the :math:`x`-variables. Also show a scatterplot "
+"matrix to learn what this level of correlation looks like visually."
+msgstr ":math:`x`-변수들 각각의 사이에는 상관이 어느 정도 있습니까? 이 정도의 상관이 시각적으로 어떤 모습인지 알 수 있도록 산점도 행렬도 제시하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Report your correlations as a :math:`3 \\times 3` matrix, where there should be 1.0's on the "
+"diagonal, and values between :math:`-1` and :math:`+1` on the off-diagonals."
+msgstr ""
+"상관계수들을 :math:`3 \\times 3` 행렬로 보고하십시오. 대각선에는 1.0이 있고, 대각선 밖에는 :math:`-1`\\ 과 :math:`+1` 사이의 값이 있어야"
+" 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Build a linear regression that uses all three :math:`x`-variables to predict :math:`y`."
+msgstr ":math:`x`-변수 세 개를 모두 사용하여 :math:`y`\\ 를 예측하는 선형 회귀 모형을 만드십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the slope coefficient and confidence interval for each :math:`x`-variable"
+msgstr "각 :math:`x`-변수의 기울기 계수와 신뢰구간을 보고하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's standard error. Has it decreased from the model in part 1?"
+msgstr "모형의 표준오차를 보고하십시오. 1번의 모형보다 줄었습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Report the model's :math:`R^2` value. Has it decreased?"
+msgstr "모형의 :math:`R^2` 값을 보고하십시오. 이 값은 줄었습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We used the acetic acid variable as :math:`x` and derived the following two models to predict "
+"taste, :math:`y`:"
+msgstr "아세트산 변수를 :math:`x`\\ 로 사용하여, 맛 :math:`y`\\ 를 예측하는 다음 두 모형을 유도했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "No mean centering of :math:`x` and :math:`y`: :math:`y = -61.5 + 15.65x`"
+msgstr ":math:`x`\\ 와 :math:`y`\\ 를 평균 중심화하지 않은 경우: :math:`y = -61.5 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "With mean centering of :math:`x` and :math:`y`: :math:`y = 0 + 15.65x`"
+msgstr ":math:`x`\\ 와 :math:`y`\\ 를 평균 중심화한 경우: :math:`y = 0 + 15.65x`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "These results were found from *both* models:"
+msgstr "다음 결과는 **두** 모형 모두에서 얻었습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Residual standard error, :math:`S_E` = 13.8 on 28 degrees of freedom"
+msgstr "잔차 표준오차, :math:`S_E` = 13.8(자유도 28)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Multiple R-squared, :math:`R^2` = 0.30"
+msgstr "다중 R 제곱, :math:`R^2` = 0.30"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Confidence interval for the slope, :math:`b_a` was:  :math:`6.4 \\leq b_A \\leq 24.9`."
+msgstr "기울기 :math:`b_a`\\ 의 신뢰구간:  :math:`6.4 \\leq b_A \\leq 24.9`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Please see the code at the end of this question."
+msgstr "이 문제의 끝에 있는 코드를 참조하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you had used :math:`x` = ``H2S``, then :math:`S_E = 10.8` and if used :math:`x` = ``Lactic``, "
+"then :math:`S_E = 11.8`."
+msgstr ""
+":math:`x` = ``H2S``\\ 를 사용했다면 :math:`S_E = 10.8`\\ 이고, :math:`x` = ``Lactic``\\ 을 사용했다면 :math:`S_E"
+" = 11.8`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The visual level of correlation is shown in the first :math:`3 \\times 3` plots below, while the "
+"relationship of each :math:`x` to :math:`y` is shown in the last row and column:"
+msgstr ""
+"상관의 정도는 아래의 처음 :math:`3 \\times 3`\\ 개의 그림에서 시각적으로 볼 수 있으며, 각 :math:`x`\\ 와 :math:`y`\\ 의 관계는 마지막 "
+"행과 마지막 열에서 볼 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of the four variables of the cheese data: Acetic, H2S, Lactic and Taste. "
+"Every pair of variables has a positive relationship, and in the last row Taste rises with each of "
+"the other three variables."
+msgstr ""
+"치즈 데이터의 변수 네 개, 즉 Acetic(아세트산), H2S, Lactic(젖산), Taste(맛)의 산점도 행렬. 모든 변수 쌍이 양의 관계를 가지며, 마지막 행에서 "
+"Taste는 다른 세 변수 각각이 커질수록 커집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The numeric values for the correlation between the :math:`x`-variables are:"
+msgstr ":math:`x`-변수들 사이의 상관계수의 값은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"There is about a 60% correlation between each of the :math:`x`-variables in this model, and in "
+"each case the correlation is positive."
+msgstr "이 모형의 :math:`x`-변수들 사이의 상관은 각각 약 60%이며, 모두 양의 상관입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A combined linear regression model is :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L` where "
+":math:`x_A` is the log of the acetic acid concentration, :math:`x_S` is the log of the hydrogen "
+"sulphide concentration and :math:`x_L` is the lactic acid concentration in the cheese. The "
+"confidence intervals for each coefficient are:"
+msgstr ""
+"모든 변수를 결합한 선형 회귀 모형은 :math:`y = -28.9 + 0.31 x_A + 3.92 x_S + 19.7 x_L`\\ 입니다. 여기서 :math:`x_A`\\ 는"
+" 아세트산 농도의 로그, :math:`x_S`\\ 는 황화수소 농도의 로그, :math:`x_L`\\ 은 치즈의 젖산 농도입니다. 각 계수의 신뢰구간은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`R^2` value is 0.65 in the MLR, compared to the value of 0.30 in the single variable "
+"regression. The :math:`R^2` value, computed on the building data, never decreases when adding a "
+"new variable to the model, even if that variable has little value to the regression model (yet "
+"another caution related to :math:`R^2`)."
+msgstr ""
+":math:`R^2` 값은 변수가 하나인 회귀에서는 0.30이었지만 MLR에서는 0.65입니다. 모형 구축 데이터에서 계산한 :math:`R^2` 값은 모형에 새로운 변수를 "
+"추가할 때 결코 감소하지 않습니다. 그 변수가 회귀 모형에 별로 쓸모가 없어도 그렇습니다(이것도 :math:`R^2`\\ 에 대해 주의할 점입니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The MLR standard error is 10.13 on 26 degrees of freedom, a decrease of about 4 units from the "
+"individual regression in part 1; a small decrease given the :math:`y`-variable's range of about 57"
+" units."
+msgstr ""
+"MLR의 표준오차는 자유도 26에서 10.13이며, 1번의 개별 회귀보다 약 4단위 줄었습니다. :math:`y`-변수의 범위가 약 57단위라는 점을 생각하면 작은 감소입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since each :math:`x`-variable is about 60% correlated with the others, we can loosely interpret "
+"this by inferring that *either* ``lactic``, *or* ``acetic`` *or* ``H2S`` could have been used in a"
+" single-variable regression. In fact, if you compare :math:`S_E` values for the single-variable "
+"regressions, (13.8, 10.8 and 11.8), to the combined regression :math:`S_E` of 10.13, there isn't "
+"much of a reduction in the MLR's standard error."
+msgstr ""
+"각 :math:`x`-변수는 다른 변수들과 약 60%의 상관이 있으므로, 대략 다음과 같이 해석할 수 있습니다. 변수가 하나인 회귀에서는 ``lactic``\\ **이나** "
+"``acetic``\\ **이나** ``H2S`` 가운데 **어느 것이든** 사용할 수 있었을 것입니다. 실제로 변수가 하나인 회귀들의 :math:`S_E` 값(13.8, "
+"10.8, 11.8)을 결합한 회귀의 :math:`S_E`\\ 인 10.13과 비교하면, MLR의 표준오차가 많이 줄지는 않았습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This interpretation can be quite profitable: it means that we get by with only one "
+":math:`x`-variable to make a reasonable prediction of taste in the future, however, the other two "
+"measurements must be consistent. In other words we can pick lactic acid as our predictor of taste "
+"(it might be the cheapest of the 3 to measure). But a new cheese with high lactic acid, must also "
+"have high levels of ``H2S`` and ``acetic`` acid for this prediction to work. If those two, now "
+"unmeasured variables, had low levels, then the predicted taste may not be an accurate reflection "
+"of the true cheese's taste!  We say \"the correlation structure has been broken\" for that new "
+"observation."
+msgstr ""
+"이 해석은 상당히 유익할 수 있습니다. 앞으로 맛을 타당하게 예측하는 데 :math:`x`-변수 하나만 있으면 된다는 뜻이기 때문입니다. 그러나 다른 두 측정값도 일관되어야 "
+"합니다. 다시 말해 젖산을 맛의 예측변수로 고를 수 있습니다(3가지 가운데 측정 비용이 가장 적을 수도 있습니다). 그러나 젖산이 많은 새로운 치즈에서 이 예측이 맞으려면 "
+"``H2S``\\ 와 ``acetic``\\ (아세트산)의 수준도 높아야 합니다. 이제 측정하지 않는 이 두 변수의 수준이 낮다면, 예측한 맛은 실제 치즈의 맛을 정확하게 "
+"반영하지 못할 수 있습니다! 이때 그 새로운 관측값에서는 \"상관 구조가 깨졌다\"고 말합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "*Other, advanced explanations*:"
+msgstr "**그 밖의 심화 설명**:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Correlated :math:`x`-variables are problematic in least squares, because the confidence intervals "
+"and slope coefficients are not independent anymore. This leads to the problem we see above: the "
+"acetic acid's effect is shown to be insignificant in the MLR, yet it was significant in the "
+"single-variable regression!         Which model do we believe?"
+msgstr ""
+":math:`x`-변수들이 상관되어 있으면 최소제곱에서 문제가 됩니다. 신뢰구간과 기울기 계수가 더 이상 서로 독립이 아니기 때문입니다. 그래서 위에서 본 문제가 생깁니다. "
+"아세트산의 효과는 MLR에서는 유의하지 않은 것으로 나타나지만, 변수가 하나인 회귀에서는 유의했습니다! 어느 모형을 믿어야 합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The resolution to this problem is simple: look at the raw data and see how correlated each of the "
+":math:`x`-variables are with each other. One of the shortcomings of least squares is that we must "
+"invert :math:`\\mathbf{X}'\\mathbf{X}`. For strongly correlated variables, more so than in this "
+"data set, this matrix is unstable in that small changes in the data lead to large changes in the "
+"inversion. What we need is a method that handles correlation."
+msgstr ""
+"이 문제의 해결 방법은 간단합니다. 원자료를 보고 :math:`x`-변수들이 서로 얼마나 상관되어 있는지 확인하는 것입니다. 최소제곱의 단점 가운데 하나는 "
+":math:`\\mathbf{X}'\\mathbf{X}`\\ 의 역행렬을 구해야 한다는 것입니다. 변수들의 상관이 이 데이터 집합보다 더 강하면 이 행렬은 불안정합니다. 즉 "
+"데이터가 조금만 달라져도 역행렬이 크게 달라집니다. 필요한 것은 상관을 다룰 수 있는 방법입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"One quick, simple, but suboptimal way to deal with correlation is to create a new variable, "
+":math:`x_\\text{avg} = 0.33 x_A + 0.33 x_S + 0.33 x_L` that blends the 3 separate pieces of "
+"information into an average. An average is usually less noisy than the separate variables that "
+"make up the average. Then use this average in a single-variable regression. See the code below for"
+" an example. The three variables here are on different scales, so the average is dominated by "
+"``H2S``, which has the largest spread; scaling each variable first gives a more even blend."
+msgstr ""
+"상관을 다루는 빠르고 간단하지만 최적은 아닌 한 가지 방법은, 3개의 개별 정보를 하나의 평균으로 섞는 새로운 변수 :math:`x_\\text{avg} = 0.33 x_A +"
+" 0.33 x_S + 0.33 x_L`\\ 을 만드는 것입니다. 평균은 보통 그 평균을 이루는 개별 변수보다 잡음이 적습니다. 그런 다음 이 평균을 변수가 하나인 회귀에 "
+"사용합니다. 예는 아래의 코드를 참조하십시오. 여기서 세 변수는 척도가 서로 다르므로, 평균은 퍼짐이 가장 큰 ``H2S``\\ 가 좌우합니다. 먼저 각 변수를 척도화하면 더 "
+"고르게 섞입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A Pandas / ``process_improve`` version of the same workflow is given below for reference:"
+msgstr "같은 작업 흐름을 Pandas와 ``process_improve``\\ 로 구현한 코드를 참고로 아래에 제시합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The `Kamyr digester data set <https://openmv.net/info/kamyr-digester>`_ comes from a pulp and "
+"paper plant. Use it to practise the early steps of the data-analysis workflow before fitting a "
+"least squares model."
+msgstr ""
+"`Kamyr 증해기 데이터 집합 <https://openmv.net/info/kamyr-digester>`__\\ 은 펄프 및 제지 공장에서 얻은 것입니다. 최소제곱 모형을 "
+"적합하기 전에 하는 데이터 분석 작업의 초기 단계를 이 데이터로 연습하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Read the data, drop any non-numeric identifier columns, and produce a histogram of every variable."
+" Find two variables with a clearly bimodal distribution, and two that are roughly normally "
+"distributed."
+msgstr ""
+"데이터를 읽고, 숫자가 아닌 식별자 열을 제외한 다음, 모든 변수의 히스토그램을 그리십시오. 분포의 봉우리가 뚜렷하게 두 개인 변수 두 개와, 대략 정규분포를 따르는 변수 두 "
+"개를 찾으십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For each bimodal variable, plot it in time order. Does the bimodal histogram now make sense?"
+msgstr "봉우리가 두 개인 각 변수를 시간 순서로 그리십시오. 이제 봉우리가 두 개인 히스토그램이 이해됩니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Find the three columns most strongly positively correlated, and the three most strongly negatively"
+" correlated, with the outcome variable ``Y-Kappa``. Build a 7-column data frame that combines "
+"those six predictors with ``Y-Kappa``, and produce a scatter plot matrix for that subset only."
+msgstr ""
+"결과 변수 ``Y-Kappa``\\ 와 양의 상관이 가장 강한 열 세 개와 음의 상관이 가장 강한 열 세 개를 찾으십시오. 이 여섯 개의 예측변수와 ``Y-Kappa``\\ 를"
+" 합쳐 열이 7개인 데이터 프레임을 만들고, 그 부분집합에 대해서만 산점도 행렬을 그리십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"If you needed to *increase* the Kappa number for this process, which variables would you change, "
+"and in which direction?"
+msgstr "이 공정에서 카파값을 **높여야** 한다면, 어느 변수를 어느 방향으로 바꾸겠습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The code answers parts 1 to 3:"
+msgstr "다음 코드는 1번에서 3번까지의 답입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Four rows, one per variable. Each row has the variable in time order over 301 hours, and at its "
+"right end a histogram on its side, on the same vertical axis. The lower and the upper heating "
+"temperature are high for about 30 hours, low until about hour 185, and high again until the end, "
+"and their histograms have two separate peaks at those two levels. The weak liquor flow and the "
+"chip moisture vary around one level, and their histograms have one broad peak."
+msgstr ""
+"변수마다 하나씩, 행이 네 개인 그림. 각 행에는 301시간에 걸쳐 시간 순서로 나타낸 변수가 있고, 오른쪽 끝에는 같은 세로축을 사용하여 옆으로 눕힌 히스토그램이 있습니다. "
+"아래쪽과 위쪽 가열 온도는 약 30시간 동안 높고, 약 185시간까지 낮으며, 그다음부터 끝까지 다시 높습니다. 그 히스토그램에는 이 두 수준에 서로 떨어진 봉우리가 두 개 "
+"있습니다. 약액(weak liquor) 유량과 칩의 수분은 한 수준 주위에서 변하며, 그 히스토그램에는 넓은 봉우리가 하나 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 1, ``Lower-HeatT-3`` and ``Upper-HeatT-3`` each have two clear peaks, while "
+"``WeakLiquorF`` and ``ChipMoisture-4`` are roughly normal."
+msgstr ""
+"1번에서 ``Lower-HeatT-3``\\ 과 ``Upper-HeatT-3``\\ 에는 각각 뚜렷한 봉우리가 두 개 있으며, ``WeakLiquorF``\\ 와 "
+"``ChipMoisture-4``\\ 는 대략 정규분포를 따릅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 2, the time order explains the two peaks. The rows are one hour apart, and both "
+"temperatures are low from about hour 35 to hour 185, and high before and after that. Each peak is "
+"a period of operation, so the mean of such a variable falls between the peaks, at a temperature "
+"where the digester seldom ran."
+msgstr ""
+"2번에서는 시간 순서를 보면 봉우리가 두 개인 이유를 알 수 있습니다. 행은 한 시간 간격이며, 두 온도는 모두 약 35시간부터 185시간까지 낮고 그 전과 후에는 높습니다. "
+"각 봉우리는 하나의 운전 기간에 해당합니다. 따라서 이런 변수의 평균은 두 봉우리 사이, 즉 증해기가 거의 운전되지 않은 온도에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"For part 4, these correlations suggest raising the three positively correlated variables and "
+"lowering the three negatively correlated ones to increase the Kappa number. They are correlations "
+"in routine operating data, though: they show which variables move with the Kappa number, not that "
+"changing one of them will change it."
+msgstr ""
+"4번에서는 이 상관들로 볼 때, 카파값을 높이려면 양의 상관이 있는 변수 세 개를 높이고 음의 상관이 있는 변수 세 개를 낮추는 것이 좋을 것으로 보입니다. 그러나 이것은 "
+"일상적인 운전 데이터에 있는 상관입니다. 어느 변수가 카파값과 함께 움직이는지를 보여 줄 뿐, 그 가운데 하나를 바꾸면 카파값이 달라진다는 것을 보여 주지는 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will revisit the `bioreactor yield <https://openmv.net/info/bioreactor-"
+"yields>`_ data set and fit a linear model with all :math:`x`-variables to predict the yield. (This"
+" data was also used :ref:`in a previous question <bioreactor_LS_question>`.)"
+msgstr ""
+"이 문제에서는 `생물반응기 수율 <https://openmv.net/info/bioreactor-yields>`__ 데이터 집합을 다시 살펴보고, 모든 :math:`x`-변수를"
+" 사용하여 수율을 예측하는 선형 모형을 적합합니다. (이 데이터는 :ref:`앞의 문제 <bioreactor_LS_question>`\\ 에서도 사용했습니다.)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide the interpretation for each coefficient in the model, and also comment on each one's "
+"confidence interval when interpreting it."
+msgstr "모형의 각 계수를 해석하고, 해석할 때 각 계수의 신뢰구간에 대해서도 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Compare the 3 slope coefficient values you just calculated, to those from the previous question:"
+msgstr "방금 계산한 기울기 계수 3개의 값을 앞의 문제에서 얻은 값과 비교하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = 102.5 - 0.69T`, where :math:`T` is tank temperature"
+msgstr ":math:`\\hat{y} = 102.5 - 0.69T`, 여기서 :math:`T`\\ 는 탱크의 온도"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\hat{y} = -20.3 + 0.016S`, where :math:`S` is impeller speed"
+msgstr ":math:`\\hat{y} = -20.3 + 0.016S`, 여기서 :math:`S`\\ 는 임펠러 속도"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`\\hat{y} = 54.9 - 16.7B`, where :math:`B` is 1 if baffles are present and :math:`B=0` with "
+"no baffles"
+msgstr ":math:`\\hat{y} = 54.9 - 16.7B`, 여기서 :math:`B`\\ 는 방해판이 있으면 1이고, 방해판이 없으면 :math:`B=0`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Explain why your coefficients do not match."
+msgstr "계수들이 일치하지 않는 이유를 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals from the multiple linear regression model normally distributed?"
+msgstr "다중선형회귀 모형의 잔차는 정규분포를 따릅니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this part we are investigating the matrices used to calculate the linear model. For centered "
+"data their entries are sums of squares and cross-products, which are :math:`n-1` times the "
+"variances and covariances."
+msgstr ""
+"이 부분에서는 선형 모형을 계산하는 데 사용하는 행렬들을 조사합니다. 중심화한 데이터에서 이 행렬들의 원소는 제곱합과 교차곱의 합이며, 이는 분산과 공분산에 "
+":math:`n-1`\\ 을 곱한 값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First center the :math:`x`-variables and the :math:`y`-variable that you used in the model."
+msgstr "먼저 모형에 사용한 :math:`x`-변수들과 :math:`y`-변수를 중심화하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: feel free to use MATLAB, or any other tool to answer this question. In Python, subtracting"
+" the column means from a data frame mean-centers its columns: ``X - X.mean()``."
+msgstr ""
+"**참고**: 이 문제에 답할 때 MATLAB이나 다른 어떤 도구를 사용해도 됩니다. Python에서는 데이터 프레임에서 열의 평균을 빼면 열이 평균 중심화됩니다: ``X - "
+"X.mean()``."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show your calculated :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` "
+"matrices from the centered data."
+msgstr "중심화한 데이터에서 계산한 행렬 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 와 :math:`\\mathbf{X}^T\\mathbf{y}`\\ 를 제시하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Explain why the interpretation of the entries in :math:`\\mathbf{X}^T\\mathbf{y}` matches the "
+"results from the full MLR model you calculated in part 1 of this question."
+msgstr ":math:`\\mathbf{X}^T\\mathbf{y}`\\ 의 원소에 대한 해석이, 이 문제의 1번에서 계산한 전체 MLR 모형의 결과와 일치하는 이유를 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate :math:`\\mathbf{b} "
+"=\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}` and show that it agrees "
+"with the estimates from part 1 (even though the model in part 1 has an intercept term, while your "
+":math:`\\mathbf{b}` does not)."
+msgstr ""
+":math:`\\mathbf{b} =\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}\\mathbf{X}^T\\mathbf{y}`\\ 를 "
+"계산하고, 1번에서 얻은 추정치와 일치한다는 것을 보이십시오(1번의 모형에는 절편 항이 있고 여러분의 :math:`\\mathbf{b}`\\ 에는 없지만 그래도 일치합니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What would be the predicted yield for an experiment run without baffles, at 4000 rpm impeller "
+"speed, run at a reactor temperature of 90 °C?"
+msgstr "방해판 없이, 임펠러 속도 4000 rpm, 반응기 온도 90 °C에서 한 실험의 수율 예측값은 얼마입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The full linear model that relates bioreactor yield to 3 factors is:"
+msgstr "생물반응기의 수율과 3개 요인의 관계를 나타내는 전체 선형 모형은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`x_T` is the temperature value in °C, :math:`x_S` is the speed in RPM and :math:`x_B` "
+"is a coded variable, 0=no baffles and 1=with baffles."
+msgstr ""
+"여기서 :math:`x_T`\\ 는 °C 단위의 온도 값, :math:`x_S`\\ 는 RPM 단위의 속도이고, :math:`x_B`\\ 는 코드화한 변수로 0=방해판 없음, "
+"1=방해판 있음입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Temperature effect*: :math:`-0.74 < \\beta_T < -0.21`, with :math:`b_T = -0.47` indicates that "
+"increasing the temperature by 1 °C will decrease the yield on average by 0.47 units, holding the "
+"speed and baffle effects constant. The confidence interval does not span zero, indicating this "
+"coefficient is significant. An ad-hoc way I sometimes use to gauge the effect of a variable is to "
+"ask what is the effect over the entire range of temperature, :math:`\\sim 40 \\text{°C}`:"
+msgstr ""
+"**온도 효과**: :math:`-0.74 < \\beta_T < -0.21`\\ 이고 :math:`b_T = -0.47`\\ 입니다. 이는 속도와 방해판의 효과를 일정하게 "
+"유지할 때, 온도를 1 °C 높이면 수율이 평균 0.47단위 감소한다는 것을 나타냅니다. 신뢰구간이 0을 포함하지 않으므로 이 계수는 유의합니다. 변수의 효과를 가늠할 때 가끔"
+" 사용하는 간단한 방법은, 온도의 전체 범위 :math:`\\sim 40 \\text{°C}`\\ 에 걸친 효과가 얼마인지 묻는 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.74 \\times 40 = -29.6` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.74 \\times 40 = -29.6` %의 수율 감소"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ":math:`\\Delta y = -0.21 \\times 40 = -8.4` % decrease in yield"
+msgstr ":math:`\\Delta y = -0.21 \\times 40 = -8.4` %의 수율 감소"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A tighter confidence interval will have these two values even closer, but given the range of the "
+"y's in the data cover about 35% units, this temperature effect is important, and will have a "
+"noticeable effect at either end of the confidence interval."
+msgstr ""
+"신뢰구간이 더 좁으면 이 두 값은 서로 더 가까워집니다. 그러나 데이터에 있는 y-값의 범위가 약 35퍼센트포인트라는 점을 생각하면, 이 온도 효과는 중요하며 신뢰구간의 어느 "
+"쪽 끝에서도 눈에 띄는 효과를 냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Speed effect*: :math:`0.34 < \\beta_S <  17.1` with :math:`b_S = 8.7`, all expressed per 1000 "
+"RPM: increasing the impeller speed by 1000 RPM will increase the yield by about 8.7 percentage "
+"points, holding the other factors constant. While the confidence interval does not span zero, it "
+"is quite wide."
+msgstr ""
+"**속도 효과**: :math:`0.34 < \\beta_S <  17.1`\\ 이고 :math:`b_S = 8.7`\\ 이며, 모두 1000 RPM당 값입니다. 다른 요인들을"
+" 일정하게 유지할 때 임펠러 속도를 1000 RPM 높이면 수율이 약 8.7퍼센트포인트 증가합니다. 신뢰구간은 0을 포함하지 않지만 상당히 넓습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Baffles effect*: :math:`-15.9 < \\beta_B < -2.30` with :math:`b_B = -9.1` indicates the presence "
+"of baffles decreases yield on average by 9.1 units, holding the temperature and speed effects "
+"constant. The confidence interval does not span zero, indicating this coefficient is significant. "
+"It is an important effect to consider when wanting to change yield."
+msgstr ""
+"**방해판 효과**: :math:`-15.9 < \\beta_B < -2.30`\\ 이고 :math:`b_B = -9.1`\\ 입니다. 이는 온도와 속도의 효과를 일정하게 "
+"유지할 때, 방해판이 있으면 수율이 평균 9.1단위 감소한다는 것을 나타냅니다. 신뢰구간이 0을 포함하지 않으므로 이 계수는 유의합니다. 수율을 바꾸고자 할 때 고려해야 할 "
+"중요한 효과입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "In the :ref:`previous question <bioreactor_LS_question>` we considered the separate effects:"
+msgstr ":ref:`앞의 문제 <bioreactor_LS_question>`\\ 에서는 각 효과를 따로따로 살펴보았습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The signs of the coefficients from the multiple regression and from the single-variable "
+"regressions are in agreement, but not the magnitudes. The problem is that when building the "
+"single-variable regression model we place all the other effects into the residuals. For example, a"
+" model considering only temperature, but ignoring speed and baffles is essentially saying:"
+msgstr ""
+"다중회귀의 계수와 변수가 하나인 회귀들의 계수는 부호가 서로 일치하지만 크기는 일치하지 않습니다. 문제는 변수가 하나인 회귀 모형을 만들 때 다른 모든 효과를 잔차에 넣는다는 "
+"것입니다. 예를 들어 온도만 고려하고 속도와 방해판을 무시하는 모형은 본질적으로 다음과 같이 말하는 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"i.e. we are lumping the effect of speed and baffles which we have omitted from the model, into the"
+" residuals, and the part of these effects that the slope does not absorb leaves structure in our "
+"residuals."
+msgstr "즉 모형에서 빠뜨린 속도와 방해판의 효과를 잔차에 한데 묶고 있으며, 이 효과 가운데 기울기가 흡수하지 않는 부분은 잔차에 구조를 남깁니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since the objective function for least squares is to minimize the sum of squares of the residuals,"
+" the effect of speed and baffles is carried partly by the coefficient we are estimating, the "
+":math:`b_T` coefficient, because those variables are correlated with temperature in this data set."
+" Were they uncorrelated with temperature, :math:`b_T` would not change."
+msgstr ""
+"최소제곱의 목적 함수는 잔차의 제곱합을 최소화하는 것입니다. 이 데이터 집합에서는 속도와 방해판이 온도와 상관되어 있으므로, 속도와 방해판의 효과 가운데 일부를 우리가 추정하는"
+" 계수 :math:`b_T`\\ 가 담게 됩니다. 이 변수들이 온도와 상관되어 있지 않았다면 :math:`b_T`\\ 는 달라지지 않을 것입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The residuals from the multiple linear regression model show no important departure from normality"
+" in the q-q plot below:"
+msgstr "아래의 q-q 그림에서 다중선형회귀 모형의 잔차는 정규성에서 크게 벗어나지 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the 14 residuals against the quantiles of the normal distribution, "
+"with a straight reference line and a dashed confidence envelope. The residuals lie between about "
+"-5.5 and 8, close to the line, and all of them are inside the envelope."
+msgstr ""
+"정규분포의 분위수에 대해 잔차 14개를 나타낸 분위수-분위수 그림. 기준 직선과 파선으로 그린 신뢰대가 있습니다. 잔차는 약 -5.5와 8 사이에 있고 직선에 가까우며, 모두 "
+"신뢰대 안에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The :math:`\\mathbf{X}^T\\mathbf{X}` and :math:`\\mathbf{X}^T\\mathbf{y}` matrices from the "
+"centered data, rounded to 4 significant figures, where the order of the variables is: temperature,"
+" speed and then baffles:"
+msgstr ""
+"중심화한 데이터에서 얻은 행렬 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 와 :math:`\\mathbf{X}^T\\mathbf{y}`\\ 는 유효숫자 "
+"4자리로 반올림하면 다음과 같습니다. 변수의 순서는 온도, 속도, 방해판입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The entries of :math:`\\mathbf{X}^T\\mathbf{y}`, which are :math:`n-1` times the covariances, show"
+" a negative relationship between temperature and yield (:math:`-1310`), a positive relationship "
+"between speed and yield (:math:`29690`) and a negative relationship between baffles and yield "
+"(:math:`-57.3`). Unfortunately, covariances are unit-dependent, so we cannot interpret the "
+"relative magnitude of these values: i.e. it would be wrong to say that speed has a greater effect "
+"than temperature because its covariance magnitude is larger. If we had two :math:`x`-variables "
+"with the same units, then we could compare them fairly, but not in this case where all 3 units are"
+" different."
+msgstr ""
+":math:`\\mathbf{X}^T\\mathbf{y}`\\ 의 원소는 공분산에 :math:`n-1`\\ 을 곱한 값입니다. 이 원소들은 온도와 수율 사이의 음의 "
+"관계(:math:`-1310`), 속도와 수율 사이의 양의 관계(:math:`29690`), 방해판과 수율 사이의 음의 관계(:math:`-57.3`)를 보여 줍니다. 그러나 "
+"공분산은 단위에 따라 달라지므로 이 값들의 상대적인 크기는 해석할 수 없습니다. 즉 속도의 공분산이 더 크다고 해서 속도의 효과가 온도의 효과보다 크다고 말하는 것은 "
+"잘못입니다. 단위가 같은 :math:`x`-변수가 두 개 있다면 공정하게 비교할 수 있지만, 3개의 단위가 모두 다른 이 경우에는 그럴 수 없습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We can calculate"
+msgstr "다음과 같이 계산할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which agrees with the estimates from part 1 (even though the model in part 1 has an intercept "
+"term, while we do not estimate an intercept)."
+msgstr "이 결과는 1번에서 얻은 추정치와 일치합니다(1번의 모형에는 절편 항이 있고 여기서는 절편을 추정하지 않지만 그래도 일치합니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The predicted yield for an experiment run without baffles, at 4000 rpm impeller speed, run at a "
+"reactor temperature of 90 °C would be 45%:"
+msgstr "방해판 없이, 임펠러 속도 4000 rpm, 반응기 온도 90 °C에서 한 실험의 수율 예측값은 45%입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given below:"
+msgstr "이 문제의 모든 코드는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In this question we will use the `LDPE data <https://openmv.net/info/ldpe>`_ which is data from a "
+"high-fidelity simulation of a low-density polyethylene reactor. LDPE reactors are very long, thin "
+"tubes. In this particular case the tube is divided in 2 zones, since the feed enters at the start "
+"of the tube, and some point further down the tube (start of the second zone). There is a "
+"temperature profile along the tube, with a certain maximum temperature somewhere along the length."
+" The maximum temperature in zone 1, ``Tmax1`` is reached some fraction ``z1`` along the length; "
+"similarly in zone 2 with the ``Tmax2`` and ``z2`` variables."
+msgstr ""
+"이 문제에서는 `LDPE 데이터 <https://openmv.net/info/ldpe>`__\\ 를 사용합니다. 이 데이터는 저밀도 폴리에틸렌(LDPE) 반응기에 대한 매우 "
+"정밀한 시뮬레이션에서 얻은 것입니다. LDPE 반응기는 매우 길고 가는 관입니다. 이 경우에는 공급물이 관의 시작 부분과, 관을 따라 더 내려간 어느 지점(두 번째 구역의 "
+"시작)에서 들어오므로 관이 2개의 구역으로 나뉩니다. 관을 따라 온도 분포가 있으며, 길이 방향의 어딘가에서 온도가 최고에 이릅니다. 구역 1의 최고 온도 ``Tmax1``\\"
+" 은 길이의 비율 ``z1``\\ 에 해당하는 위치에서 나타납니다. 구역 2의 변수 ``Tmax2``\\ 와 ``z2``\\ 도 마찬가지입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We will build a linear model to predict the ``SCB`` variable, the short chain branching (per 1000 "
+"carbon atoms) which is an important quality variable for this product. Note that the last 4 rows "
+"of data are known to be from abnormal process operation, when the process started to experience a "
+"problem. However, we will pretend we didn't know that when building the model, so keep them in for"
+" now."
+msgstr ""
+"변수 ``SCB``\\ 를 예측하는 선형 모형을 만듭니다. 이것은 단쇄 분지(*short chain branching*, 탄소 원자 1000개당)로, 이 제품의 중요한 품질 "
+"변수입니다. 데이터의 마지막 4개 행은 공정에 문제가 생기기 시작한 비정상 운전에서 나온 것으로 알려져 있다는 점에 유의하십시오. 그러나 모형을 만들 때는 이를 몰랐던 것으로 "
+"하고, 우선 이 행들을 그대로 두십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use only the following subset of :math:`x`-variables: ``Tmax1``, ``Tmax2``, ``z1`` and ``z2`` and "
+"the :math:`y` variable = ``SCB``. Show the relationship between these 5 variables in a scatter "
+"plot matrix."
+msgstr ""
+":math:`x`-변수는 다음 부분집합만 사용하십시오: ``Tmax1``, ``Tmax2``, ``z1``, ``z2``. :math:`y` 변수는 ``SCB``\\ 입니다. "
+"이 5개 변수 사이의 관계를 산점도 행렬로 나타내십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Use this code to get you started (make sure you understand what it is doing):"
+msgstr "다음 코드로 시작하십시오(코드가 무엇을 하는지 이해하고 사용하십시오)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Using bullet points, describe the nature of relationships between the 5 variables, and "
+"particularly the relationship to the :math:`y`-variable."
+msgstr "5개 변수 사이의 관계가 어떤 것인지, 특히 :math:`y`-변수와의 관계가 어떤 것인지 글머리표를 사용하여 설명하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Let's start with a linear model between ``z2`` and ``SCB``. We will call this the ``z2`` model. "
+"Let's examine its residuals:"
+msgstr "``z2``\\ 와 ``SCB`` 사이의 선형 모형부터 시작합니다. 이를 ``z2`` 모형이라고 하겠습니다. 이 모형의 잔차를 조사해 봅시다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Are the residuals normally distributed?"
+msgstr "잔차는 정규분포를 따릅니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the standard error of this model?"
+msgstr "이 모형의 표준오차는 얼마입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Are there any time-based trends in the residuals (the rows in the data are already in time-order)?"
+msgstr "잔차에 시간에 따른 추세가 있습니까(데이터의 행은 이미 시간 순서로 되어 있습니다)?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Use any other relevant plots of the predicted values, the residuals, the :math:`x`-variable, and "
+"diagnose the problem with this linear model."
+msgstr "예측값, 잔차, :math:`x`-변수에 대한 다른 적절한 그림을 사용하여 이 선형 모형의 문제를 진단하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What can be done to fix the problem? (You don't need to implement the fix yet)."
+msgstr "문제를 해결하려면 어떻게 할 수 있습니까? (아직 해결 방법을 실행할 필요는 없습니다.)"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show a plot of the hat-values (leverage) from the ``z2`` model."
+msgstr "``z2`` 모형의 햇 값(레버리지)의 그림을 제시하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Add suitable horizontal cut-off lines to your hat-value plot."
+msgstr "햇 값 그림에 적절한 가로 기준선을 추가하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Identify on your plot the observations that have large leverage on the model"
+msgstr "모형에 대한 레버리지가 큰 관측값을 그림에서 찾으십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Remove the high-leverage outliers and refit the model. Call this the updated ``z2`` model"
+msgstr "레버리지가 높은 이상치를 제거하고 모형을 다시 적합하십시오. 이를 수정된 ``z2`` 모형이라고 하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Show the updated hat-values and verify whether the problem has mostly gone away"
+msgstr "수정된 모형의 햇 값을 제시하고 문제가 대부분 없어졌는지 확인하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Note*: to rebuild a model without certain points, remove their rows with the ``drop`` method of "
+"the data frame and fit the model again."
+msgstr "**참고**: 특정한 점들을 빼고 모형을 다시 만들려면, 데이터 프레임의 ``drop`` 메서드로 해당 행을 제거하고 모형을 다시 적합하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Plot the Cook's distance, the Studentized residuals and the hat-values against the observation "
+"number (an influence index plot), for both the ``z2`` model and the updated ``z2`` model. "
+"Interpret what each plot is showing for the two models."
+msgstr ""
+"``z2`` 모형과 수정된 ``z2`` 모형 모두에 대해, 쿡의 거리, 스튜던트화 잔차, 햇 값을 관측값 번호에 대해 그리십시오(영향 색인 그림, *influence index"
+" plot*). 각 그림이 두 모형에 대해 무엇을 보여 주는지 해석하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A scatter plot matrix of the 5 variables is"
+msgstr "5개 변수의 산점도 행렬은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatterplot matrix of five variables of the LDPE data: Tmax1, Tmax2, z1, z2 and SCB. Tmax2 and "
+"z2 have a strong negative relationship, and four points with a high value of z2 lie apart from the"
+" others in every panel that shows z2. Tmax1 and SCB rise together, and z1 and z2 each fall as SCB "
+"rises."
+msgstr ""
+"LDPE 데이터의 변수 다섯 개, 즉 Tmax1, Tmax2, z1, z2, SCB의 산점도 행렬. Tmax2와 z2는 강한 음의 관계가 있으며, z2가 나오는 모든 패널에서 "
+"z2 값이 높은 점 네 개가 다른 점들과 떨어져 있습니다. Tmax1과 SCB는 함께 커지고, z1과 z2는 각각 SCB가 커질수록 작아집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``z1`` show a strongish negative correlation"
+msgstr "``Tmax1``\\ 과 ``z1``\\ 에는 다소 강한 음의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax1`` and ``SCB`` show a strong positive correlation"
+msgstr "``Tmax1``\\ 과 ``SCB``\\ 에는 강한 양의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"``Tmax2`` and ``z2`` have a really strong negative correlation, and the 4 outliers are very "
+"clearly revealed in almost any plot with ``z2``"
+msgstr "``Tmax2``\\ 와 ``z2``\\ 에는 매우 강한 음의 상관이 있으며, ``z2``\\ 가 있는 거의 모든 그림에서 이상치 4개가 매우 뚜렷하게 드러납니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z1`` and ``SCB`` have a negative correlation"
+msgstr "``z1``\\ 과 ``SCB``\\ 에는 음의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``z2`` and ``SCB`` have a negative correlation"
+msgstr "``z2``\\ 와 ``SCB``\\ 에는 음의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "``Tmax2`` and ``SCB`` have a positive correlation"
+msgstr "``Tmax2``\\ 와 ``SCB``\\ 에는 양의 상관이 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Very little relationship appears between ``Tmax1`` and ``Tmax2``, which is expected, given "
+"how/where these 2 data variables are recorded."
+msgstr ""
+"``Tmax1``\\ 과 ``Tmax2`` 사이에는 관계가 거의 보이지 않습니다. 이 2개의 데이터 변수를 어디에서 어떻게 기록하는지를 생각하면 예상할 수 있는 일입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Similarly for ``z1`` and ``z2``."
+msgstr "``z1``\\ 과 ``z2``\\ 도 마찬가지입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A linear model between ``z2`` and ``SCB``: :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+msgstr "``z2``\\ 와 ``SCB`` 사이의 선형 모형: :math:`\\widehat{\\text{SCB}} = 32.23 - 10.6 z_2`"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "First start with a plot of the raw data with this regression line superimposed:"
+msgstr "먼저 원자료의 그림에 이 회귀 직선을 겹쳐 그립니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of short-chain branching, SCB, against the conversion in zone 2, z2, with the least"
+" squares line, which slopes downwards. Most of the 54 points lie at a z2 between 0.57 and 0.60. "
+"Several points are circled and labelled with their observation numbers, among them 52, 53 and 54, "
+"which lie to the right of the others at a z2 of about 0.605, 0.616 and 0.631."
+msgstr ""
+"구역 2의 전환율 z2에 대해 단쇄 분지 SCB를 나타낸 산점도. 아래로 기울어진 최소제곱 직선이 있습니다. 점 54개 가운데 대부분은 z2가 0.57과 0.60 사이인 곳에 "
+"있습니다. 여러 점에 동그라미와 관측값 번호가 표시되어 있습니다. 그 가운데 52, 53, 54는 다른 점들의 오른쪽, z2가 약 0.605, 0.616, 0.631인 곳에 "
+"있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which helps when we look at the q-q plot of the Studentized residuals to see the positive and the "
+"negative residuals:"
+msgstr "이 그림은 스튜던트화 잔차의 q-q 그림에서 양의 잔차와 음의 잔차를 볼 때 도움이 됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A quantile-quantile plot of the studentized residuals against the quantiles of the t-distribution,"
+" with a straight reference line and a dashed confidence envelope. The points stay inside the "
+"envelope, and in both tails they drift a little away from the line."
+msgstr ""
+"t-분포의 분위수에 대해 스튜던트화 잔차를 나타낸 분위수-분위수 그림. 기준 직선과 파선으로 그린 신뢰대가 있습니다. 점들은 신뢰대 안에 있으며, 양쪽 꼬리에서는 직선에서 조금"
+" 벗어납니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We notice there is no strong evidence of non-normality, however, we can see a trend in the tails "
+"on both sides (there are large positive residuals and large negative residuals). The identified "
+"points in the two plots help understand which points affect the residual tails."
+msgstr ""
+"정규분포를 따르지 않는다는 강한 증거는 없습니다. 그러나 양쪽 꼬리에 추세가 보입니다(큰 양의 잔차와 큰 음의 잔차가 있습니다). 두 그림에 번호를 표시한 점들은 어느 점이 "
+"잔차의 꼬리에 영향을 주는지 이해하는 데 도움이 됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This model's standard error is :math:`S_E = 0.115`, which should be compared to the range of the "
+":math:`y`-axis, 0.72 units, to get an idea whether this is large or small, so about 16% of the "
+"range. Given that a rough estimate of the prediction interval is :math:`\\pm 2 S_E` (the proper "
+"interval is wider), or a total range of :math:`4S_E`, this is quite large."
+msgstr ""
+"이 모형의 표준오차는 :math:`S_E = 0.115`\\ 입니다. 이 값이 큰지 작은지 파악하려면 :math:`y`-축의 범위인 0.72단위와 비교해야 하며, 이 범위의 약"
+" 16%입니다. 예측구간의 대략적인 추정치가 :math:`\\pm 2 S_E`\\ (올바른 구간은 더 넓습니다), 즉 전체 범위로는 :math:`4S_E`\\ 라는 점을 "
+"생각하면 이는 상당히 큽니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The residuals in time-order"
+msgstr "시간 순서로 나타낸 잔차는"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the residuals against the observation number, from 1 to 54, joined by a line, with a "
+"horizontal line at zero. The residuals vary between about -0.24 and 0.24 without a consistent "
+"pattern, and the last four rise steadily."
+msgstr ""
+"1에서 54까지의 관측값 번호에 대해 잔차를 나타내고 선으로 이은 그림이며, 0에 가로선이 있습니다. 잔차는 일정한 패턴 없이 약 -0.24와 0.24 사이에서 변하며, 마지막"
+" 네 개는 꾸준히 커집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show no consistent structure, however we do see the short upward trend in the last 4 points. The "
+"autocorrelation function (not shown here), shows there is no autocorrelation, i.e. the residuals "
+"appear independent."
+msgstr ""
+"일관된 구조를 보이지 않습니다. 그러나 마지막 4개의 점에서는 짧은 상승 추세가 보입니다. 자기상관함수(여기에는 나타내지 않음)를 보면 자기상관이 없습니다. 즉 잔차는 서로 "
+"독립인 것으로 보입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Three plots that do show a problem with the linear model:"
+msgstr "선형 모형의 문제를 보여 주는 그림 세 개는 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Predictions vs residuals*: definite structure in the residuals. We expect to see no structure, "
+"but a definite trend, formed by the 4 points is noticeable, as well as a negative correlation at "
+"high predicted ``SCB``."
+msgstr ""
+"**예측값과 잔차**: 잔차에 뚜렷한 구조가 있습니다. 구조가 없을 것으로 예상하지만, 점 4개가 이루는 뚜렷한 추세가 눈에 띄며, ``SCB`` 예측값이 높은 곳에는 음의 "
+"상관도 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the residuals against the predicted SCB, with a horizontal line at zero. Most "
+"points have a predicted SCB between 26.0 and 26.2, where the residuals spread from about -0.24 to "
+"0.24. Four points lie at lower predictions, from about 25.57 to 25.94, and their residuals fall "
+"steadily from 0.14 to zero."
+msgstr ""
+"SCB의 예측값에 대해 잔차를 나타낸 산점도이며, 0에 가로선이 있습니다. 대부분의 점은 SCB 예측값이 26.0과 26.2 사이이며, 그곳에서 잔차는 약 -0.24에서 "
+"0.24까지 퍼져 있습니다. 점 네 개는 예측값이 더 낮은 약 25.57에서 25.94까지에 있으며, 그 잔차는 0.14에서 0까지 꾸준히 작아집니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+":math:`x`-variable vs residuals: definite structure in the residuals, which is similar to the "
+"above plot."
+msgstr ":math:`x`-변수와 잔차: 잔차에 뚜렷한 구조가 있으며, 위의 그림과 비슷합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Predicted vs measured :math:`y`: we expect to see a strong trend about a 45° line (the solid "
+"line). The strong departure from this line indicates there is a problem with the model"
+msgstr ":math:`y`\\ 의 예측값과 측정값: 45° 직선(실선)을 따라가는 강한 추세를 예상합니다. 이 직선에서 크게 벗어난 것은 모형에 문제가 있다는 것을 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A scatter plot of the predicted SCB against the observed SCB, with a 45 degree line. The points "
+"are flatter than the line: the predicted values of most points stay between 26.0 and 26.2, while "
+"the observed values run from about 25.85 to 26.45."
+msgstr ""
+"SCB의 관측된 값에 대해 예측값을 나타낸 산점도이며, 45도 직선이 있습니다. 점들은 이 직선보다 평평하게 놓여 있습니다. 대부분의 점에서 예측값은 26.0과 26.2 사이에"
+" 머물지만, 관측된 값은 약 25.85에서 26.45까지입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"We can consider removing the 4 points that strongly bias the observed *vs* predicted plot above."
+msgstr "위의 관측된 값과 예측값의 그림을 크게 치우치게 하는 점 4개를 제거하는 것을 생각해 볼 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "A plot of the hat-values (leverage) from the regression of ``SCB`` on ``z2`` is:"
+msgstr "``z2``\\ 에 대해 ``SCB``\\ 를 회귀하여 얻은 햇 값(레버리지)의 그림은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value, or leverage, of each of the 54 observations against the observation "
+"number, under the title All observations, with horizontal lines at 2 and at 3 times the average "
+"hat value. Observations 1 to 50 lie below 0.05. Observation 51 is at 0.05, observation 52 is at "
+"0.11, on the upper line, observation 53 is at 0.21 and observation 54 is at 0.42."
+msgstr ""
+"제목이 All observations(모든 관측값)인, 관측값 번호에 대해 관측값 54개 각각의 햇 값(레버리지)을 나타낸 그림. 평균 햇 값의 2배와 3배에 가로선이 "
+"있습니다. 관측값 1에서 50까지는 0.05보다 작습니다. 관측값 51은 0.05에 있고, 관측값 52는 위쪽 선 위인 0.11에 있으며, 관측값 53은 0.21, 관측값 "
+"54는 0.42에 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"with 2 and 3 times the average hat value shown for reference. Points 52, 53 and 54 have leverage "
+"that is excessive, confirming what we saw in the previous part of this question."
+msgstr "참고로 평균 햇 값의 2배와 3배를 표시했습니다. 점 52, 53, 54는 레버리지가 지나치게 높으며, 이는 이 문제의 앞부분에서 본 것을 확인해 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Once these points are removed, the model was rebuilt, and this time showed point 51 as an high-"
+"leverage outlier. This point was removed and the model rebuilt."
+msgstr "이 점들을 제거하고 모형을 다시 만들었더니, 이번에는 점 51이 레버리지가 높은 이상치로 나타났습니다. 이 점을 제거하고 모형을 다시 만들었습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The hat values from this updated model are:"
+msgstr "이 수정된 모형의 햇 값은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A plot of the hat value of each of the 50 remaining observations, under the title After removing "
+"observations 51 to 54, with horizontal lines at 2 and at 3 times the average hat value, 0.08 and "
+"0.12. Observation 27 lies just above the upper line, at 0.13, and observations 38 and 41 lie "
+"between the two lines, near 0.10. All the other observations lie below 0.08."
+msgstr ""
+"제목이 After removing observations 51 to 54(이 관측값들을 제거한 뒤)인, 남은 관측값 50개 각각의 햇 값을 나타낸 그림. 평균 햇 값의 2배와 "
+"3배인 0.08과 0.12에 가로선이 있습니다. 관측값 27은 위쪽 선 바로 위인 0.13에 있고, 관측값 38과 41은 두 선 사이인 0.10 근처에 있습니다. 다른 모든 "
+"관측값은 0.08보다 작습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"which is reasonable to stop at, since the problem has mostly gone away. If you keep omitting "
+"points, you will likely deplete all the data. At some point, especially when there is no obvious "
+"structure in the residuals, it is time to stop interrogating (i.e. investigating) and removing "
+"outliers."
+msgstr ""
+"문제가 대부분 없어졌으므로 여기서 멈추는 것이 타당합니다. 점을 계속 제외하면 결국 데이터가 모두 없어질 것입니다. 어느 시점에서는, 특히 잔차에 뚜렷한 구조가 없을 때에는, "
+"이상치를 조사하고 제거하는 일을 멈추어야 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model has a slightly improved standard error :math:`S_E = 0.109` and the least squares"
+" model fit (see the code) appears much more reasonable in the data."
+msgstr "수정된 모형의 표준오차는 :math:`S_E = 0.109`\\ 로 조금 좋아졌으며, 최소제곱 모형의 적합(코드 참조)은 데이터에 훨씬 더 타당해 보입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The influence index plots for the model with all 54 points is shown first, followed by the "
+"influence index plot of the model with only the first 50 points. You may ignore the *Bonferroni "
+"p-values* panel in these figures."
+msgstr ""
+"먼저 점 54개를 모두 사용한 모형의 영향 색인 그림을, 그다음에 처음 50개 점만 사용한 모형의 영향 색인 그림을 제시합니다. 이 그림들에 있는 *Bonferroni "
+"p-values*\\ (본페로니 p-값) 패널은 무시해도 됩니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of all 54 observations: four panels against the observation number, for "
+"Cook's distance, the studentized residuals, the Bonferroni p-values and the hat-values. "
+"Observations 51 to 54 are labelled. The hat-values rise from observation 51 to 0.42 at observation"
+" 54, and the Cook's distance of observation 54 is close to 1, far above all the others."
+msgstr ""
+"관측값 54개 전체의 영향 색인 그림. 관측값 번호에 대해 쿡의 거리, 스튜던트화 잔차, 본페로니 p-값, 햇 값을 나타낸 패널 네 개로 이루어져 있습니다. 관측값 51에서 "
+"54까지 번호가 표시되어 있습니다. 햇 값은 관측값 51부터 커져 관측값 54에서 0.42에 이르며, 관측값 54의 쿡의 거리는 1에 가까워 다른 모든 관측값보다 훨씬 큽니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The increasing leverage, as the abnormal process operation develops is clearly apparent. This "
+"leverage is not \"bad\" (i.e. influential) initially, because it is \"in-line\" with the "
+"regression slope. But observation 54 also has a large residual, and therefore a combined high "
+"influence on the model (high Cook's D)."
+msgstr ""
+"비정상적인 공정 운전이 진행됨에 따라 레버리지가 높아지는 것이 뚜렷하게 보입니다. 이 레버리지는 처음에는 회귀 직선의 기울기와 \"일치하므로\" \"나쁘지\"(즉 영향이 크지)"
+" 않습니다. 그러나 관측값 54는 잔차도 크므로, 둘이 합쳐져 모형에 큰 영향을 줍니다(쿡의 D가 큽니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"An influence index plot of the 50 remaining observations, under the title after removing 51 to 54:"
+" four panels against the observation number, for Cook's distance, the studentized residuals, the "
+"Bonferroni p-values and the hat-values. Observations 27, 38 and 41 are labelled and have the "
+"highest hat-values, of which the largest is 0.13. Observation 8 has the largest Cook's distance, "
+"0.26, and the only Bonferroni p-value below 1."
+msgstr ""
+"제목이 after removing 51 to 54(이 관측값들을 제거한 뒤)인, 남은 관측값 50개의 영향 색인 그림. 관측값 번호에 대해 쿡의 거리, 스튜던트화 잔차, "
+"본페로니 p-값, 햇 값을 나타낸 패널 네 개로 이루어져 있습니다. 관측값 27, 38, 41은 번호가 표시되어 있고 햇 값이 가장 높으며, 그 가운데 가장 큰 값은 "
+"0.13입니다. 관측값 8은 쿡의 거리가 0.26으로 가장 크고, 본페로니 p-값이 1보다 작은 유일한 관측값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The updated model shows point 8 as the most influential observation, due to its moderate leverage "
+"and large residual: its Cook's distance is 0.26, about three times the rule-of-thumb cut-off value"
+" of :math:`4/(n-k) = 4/(50-2) = 0.083`. Points 27, 36 and 49 are only marginally above that cut-"
+"off. However, point 8 does not warrant removal on this evidence alone: its hat value is below "
+"twice the average, and a point past a rule of thumb is not, on its own, a reason to discard it."
+msgstr ""
+"수정된 모형에서는 점 8의 영향이 가장 큽니다. 레버리지가 중간 정도이고 잔차가 크기 때문입니다. 쿡의 거리는 0.26으로, 경험 법칙에 따른 기준선인 "
+":math:`4/(n-k) = 4/(50-2) = 0.083`\\ 의 약 세 배입니다. 점 27, 36, 49는 이 기준선을 조금 넘을 뿐입니다. 그러나 이 증거만으로 점 8을"
+" 제거할 이유는 없습니다. 햇 값이 평균의 두 배보다 작고, 경험 법칙의 기준선을 넘었다는 것만으로는 그 점을 버릴 이유가 되지 않기 때문입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The other large hat values don't have large Studentized residuals, so they are not influential on "
+"the model."
+msgstr "햇 값이 큰 다른 관측값들은 스튜던트화 잔차가 크지 않으므로 모형에 큰 영향을 주지 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Notice how the residuals in the updated model are all a little smaller than in the initial model."
+msgstr "수정된 모형의 잔차가 처음 모형의 잔차보다 모두 조금씩 작다는 점에 주목하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "All the code for this question is given here. For parts 1 and 2:"
+msgstr "이 문제의 모든 코드는 다음과 같습니다. 1번과 2번의 코드:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 3:"
+msgstr "3번의 코드:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "For part 4:"
+msgstr "4번의 코드:"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A concrete slump test is used to test for the fluidity, or workability, of concrete. It's a crude,"
+" but quick test often used to measure the effect of polymer additives that are mixed with the "
+"concrete to improve workability."
+msgstr ""
+"콘크리트 슬럼프 시험(*slump test*)은 콘크리트의 유동성, 즉 작업성을 시험하는 데 사용합니다. 정밀하지는 않지만 빠른 시험이며, 작업성을 높이기 위해 콘크리트에 섞는"
+" 고분자 첨가제의 효과를 측정하는 데 자주 사용합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The concrete mixture is prepared with a polymer additive. The mixture is placed in a cone-shaped "
+"mold in layers and compacted. The mold is lifted straight up and removed. The height of the mold "
+"minus the height of the remaining concrete pile is called the \"slump\"."
+msgstr ""
+"고분자 첨가제를 넣어 콘크리트 혼합물을 준비합니다. 이 혼합물을 원뿔 모양의 틀에 층층이 넣고 다집니다. 그런 다음 틀을 똑바로 들어 올려 제거합니다. 틀의 높이에서 남은 "
+"콘크리트 더미의 높이를 뺀 값을 \"슬럼프\"라고 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Three drawings of the result of a slump test. Each shows the cone-shaped mould as a dashed "
+"outline, the pile of concrete that remains after the mould is lifted as a solid outline, and the "
+"slump as the vertical distance from the top of the mould to the top of the pile. In the drawing "
+"labelled Collapse the pile has spread out and the slump is more than half the height of the mould."
+" In the drawing labelled Shear the top of the pile has slid down one side. In the drawing labelled"
+" True slump the pile keeps its shape and the slump is small."
+msgstr ""
+"슬럼프 시험의 결과를 나타낸 그림 세 개. 각 그림에는 원뿔 모양의 틀이 파선 윤곽으로, 틀을 들어 올린 뒤에 남은 콘크리트 더미가 실선 윤곽으로 그려져 있고, 슬럼프는 틀의 "
+"꼭대기에서 더미의 꼭대기까지의 수직 거리로 나타나 있습니다. Collapse(붕괴)라고 표시한 그림에서는 더미가 넓게 퍼졌고 슬럼프가 틀 높이의 절반보다 큽니다. "
+"Shear(전단)라고 표시한 그림에서는 더미의 윗부분이 한쪽으로 미끄러져 내려갔습니다. True slump(참 슬럼프)라고 표시한 그림에서는 더미가 모양을 유지하고 슬럼프가 "
+"작습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Figure `from Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`_"
+msgstr "그림 출처: `Wikipedia <https://en.wikipedia.org/wiki/File:Types_of_concrete_slump.jpg>`__"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Your company provides the polymer additive, and you are developing an improved polymer "
+"formulation, call it B, that hopefully provides the same slump values as your existing polymer, "
+"call it A. Formulation B costs less money than A, but you don't want to upset, or lose, customers "
+"by varying the slump value too much."
+msgstr ""
+"여러분의 회사는 고분자 첨가제를 공급하며, 여러분은 개선된 고분자 배합을 개발하고 있습니다. 이를 B라고 하고, 기존의 고분자를 A라고 합시다. B는 A와 같은 슬럼프 값을 낼"
+" 것으로 기대합니다. 배합 B는 A보다 비용이 적게 들지만, 슬럼프 값을 너무 크게 바꾸어 고객을 불만스럽게 하거나 잃고 싶지는 않습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The following slump values were recorded over the course of the day:"
+msgstr "하루 동안 다음과 같은 슬럼프 값을 기록했습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Additive"
+msgstr "첨가제"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Slump value [cm]"
+msgstr "슬럼프 값 [cm]"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"You can derive the 95% confidence interval for the true, but unknown, difference between the "
+"effect of the two additives:"
+msgstr "두 첨가제의 효과 사이의, 알려지지 않은 참 차이에 대한 95% 신뢰구간을 다음과 같이 유도할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Fit a least squares model to the data using an integer variable, :math:`x_A = 0` for additive A, "
+"and :math:`x_A = 1` for additive B. The model should include an intercept term also: :math:`y = "
+"b_0 + b_A x_A`."
+msgstr ""
+"정수 변수를 사용하여 데이터에 최소제곱 모형을 적합하십시오. 첨가제 A에서는 :math:`x_A = 0`, 첨가제 B에서는 :math:`x_A = 1`\\ 로 합니다. 모형에는"
+" 절편 항도 포함해야 합니다: :math:`y = b_0 + b_A x_A`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Show that the 95% confidence interval for :math:`b_A` gives exactly the same lower and upper "
+"bounds, as derived above with the traditional approach for tests of differences."
+msgstr ":math:`b_A`\\ 의 95% 신뢰구간이, 차이를 검정하는 전통적인 방법으로 위에서 유도한 것과 정확히 같은 하한과 상한을 준다는 것을 보이십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"This short piece of code shows the expected result when regressing the slump value onto the binary"
+" variable:"
+msgstr "다음의 짧은 코드는 이진 변수에 대해 슬럼프 값을 회귀할 때 예상되는 결과를 보여 줍니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Note that this approach works only if your coding has a one unit difference between the two "
+"levels. For example, you can code :math:`A = 17` and :math:`B = 18` and still get the same result."
+" Usually though :math:`A=0` and :math:`B=1` or the :math:`A = 1` and :math:`B = 2` coding is the "
+"most natural, but all 3 of these codings would give the same confidence interval (the intercept "
+"changes though)."
+msgstr ""
+"이 방법은 코딩에서 두 수준의 차이가 한 단위일 때에만 성립한다는 점에 유의하십시오. 예를 들어 :math:`A = 17`\\ 과 :math:`B = 18`\\ 로 코딩해도 "
+"같은 결과를 얻습니다. 보통은 :math:`A=0`\\ 과 :math:`B=1`, 또는 :math:`A = 1`\\ 과 :math:`B = 2`\\ 로 코딩하는 것이 가장 "
+"자연스럽지만, 이 3가지 코딩은 모두 같은 신뢰구간을 줍니다(다만 절편은 달라집니다)."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Some data were collected from tests where the compressive strength of concrete, :math:`x`, was "
+"measured, as well as the intrinsic permeability of the product, :math:`y`. There were 16 data "
+"points collected. The mean :math:`x`-value was :math:`\\overline{x} = 3.1` and the variance of the"
+" :math:`x`-values was 1.52. The average :math:`y`-value was 40.9. The estimated covariance between"
+" :math:`x` and :math:`y` was :math:`-5.5`."
+msgstr ""
+"콘크리트의 압축강도 :math:`x`\\ 와 제품의 고유 투과도 :math:`y`\\ 를 측정한 시험에서 데이터를 수집했습니다. 수집한 데이터 점은 16개입니다. "
+":math:`x`-값의 평균은 :math:`\\overline{x} = 3.1`\\ 이고, :math:`x`-값의 분산은 1.52였습니다. :math:`y`-값의 평균은 "
+"40.9였습니다. :math:`x`\\ 와 :math:`y` 사이의 공분산의 추정치는 :math:`-5.5`\\ 였습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The least squares estimate of the slope and intercept was: :math:`y = 52.1 - 3.6 x`."
+msgstr "기울기와 절편의 최소제곱 추정치는 다음과 같았습니다: :math:`y = 52.1 - 3.6 x`."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the expected permeability when the compressive strength is at 5.8 units?"
+msgstr "압축강도가 5.8단위일 때 예상되는 투과도는 얼마입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Calculate the 95% confidence interval for the slope if the standard error from the model was 4.5 "
+"units. Is the slope coefficient statistically significant?"
+msgstr "모형의 표준오차가 4.5단위였다면, 기울기의 95% 신뢰구간을 계산하십시오. 기울기 계수는 통계적으로 유의합니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Provide a rough estimate of the 95% prediction interval when the compressive strength is at 5.8 "
+"units (same level as for part 1). What assumptions did you make to provide this estimate?"
+msgstr "압축강도가 5.8단위일 때(1번과 같은 수준) 95% 예측구간의 대략적인 추정치를 제시하십시오. 이 추정치를 제시하기 위해 어떤 가정을 했습니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Now provide a more accurate, calculated 95% prediction interval for the previous part."
+msgstr "이제 앞부분의 95% 예측구간을 더 정확하게 계산하여 제시하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "It is :math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`"
+msgstr ":math:`\\hat{y} = 52.1 - 3.6(5.8) = 31.22`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "From the definition:"
+msgstr "정의에 따라 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "We need the denominator term, which can be found by back-calculation:"
+msgstr "분모 항이 필요하며, 이는 거꾸로 계산하여 구할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "So the 95% confidence interval for the slope, :math:`b_1`:"
+msgstr "따라서 기울기 :math:`b_1`\\ 의 95% 신뢰구간은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where :math:`c_t = 2.14` from the :math:`t`-distribution with :math:`n-k = 16-2` degrees of "
+"freedom."
+msgstr "여기서 :math:`c_t = 2.14`\\ 는 자유도가 :math:`n-k = 16-2`\\ 인 :math:`t`-분포에서 얻은 값입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Since this confidence interval *does not* span zero, we conclude the slope coefficient is "
+"statistically significant."
+msgstr "이 신뢰구간은 0을 포함하지 **않으므로**, 기울기 계수는 통계적으로 유의하다고 결론짓습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A rough estimate would be at :math:`\\hat{y} \\pm 2 S_E`, in other words, :math:`31.2 \\pm 9.0`, "
+"which is :math:`[22.2, 40.2]`. This assumes the errors are independent and normally distributed "
+"with constant variance, and it ignores the uncertainty in :math:`b_0` and :math:`b_1`."
+msgstr ""
+"대략적인 추정치는 :math:`\\hat{y} \\pm 2 S_E`, 다시 말해 :math:`31.2 \\pm 9.0`\\ 이며, 이는 :math:`[22.2, 40.2]`\\"
+" 입니다. 여기서는 오차가 서로 독립이고 분산이 일정한 정규분포를 따른다고 가정하며, :math:`b_0`\\ 과 :math:`b_1`\\ 의 불확실성은 무시합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A more accurate prediction interval is given by :math:`\\hat{y}_i \\pm c_t "
+"\\sqrt{V\\{\\hat{y}_i\\}}`, where:"
+msgstr "더 정확한 예측구간은 :math:`\\hat{y}_i \\pm c_t \\sqrt{V\\{\\hat{y}_i\\}}`\\ 로 구하며, 여기서"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"and represents the variance of the predicted :math:`\\hat{y}_i` at the given value of :math:`x_i ="
+" 5.8`."
+msgstr "이며, 이는 주어진 값 :math:`x_i = 5.8`\\ 에서 예측한 :math:`\\hat{y}_i`\\ 의 분산을 나타냅니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The prediction interval for this :math:`\\hat{y}_i` is :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} ="
+" \\pm 2.14 \\sqrt{27.99} = \\pm 11.3`,  a bit larger than the rough estimate above."
+msgstr ""
+"이 :math:`\\hat{y}_i`\\ 의 예측구간은 :math:`\\pm c_t \\sqrt{V\\{\\hat{y}_i\\}} = \\pm 2.14 \\sqrt{27.99}"
+" = \\pm 11.3`\\ 이며, 위의 대략적인 추정치보다 조금 넓습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"A simple linear model relating reactor temperature to polymer viscosity is desirable, because "
+"measuring viscosity online, in real time is far too costly, and inaccurate. Temperature, on the "
+"other hand, is quick and inexpensive. This is the concept of *soft sensors*, also known as "
+"*inferential sensors*."
+msgstr ""
+"반응기 온도와 고분자 점도의 관계를 나타내는 간단한 선형 모형이 필요합니다. 점도를 온라인으로 실시간 측정하는 것은 비용이 너무 많이 들고 부정확하기 때문입니다. 반면 온도는 "
+"빠르고 저렴하게 측정할 수 있습니다. 이것이 **소프트 센서**\\ 의 개념이며, **추론 센서**\\ 라고도 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Data were collected from a rented online viscosity unit and a least squares model built:"
+msgstr "빌려 온 온라인 점도 측정 장치에서 데이터를 수집하여 다음과 같은 최소제곱 모형을 만들었습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the viscosity, :math:`v`, is measured in Pa.s (Pascal seconds) and the temperature is in "
+"Kelvin. A reasonably linear trend was observed over the 86 data points collected. Temperature "
+"values were taken over the range of normal operation: 430 to 480 K and the raw temperature data "
+"had a sample standard deviation of 8.2 K."
+msgstr ""
+"여기서 점도 :math:`v`\\ 의 측정 단위는 Pa.s(파스칼초)이고, 온도의 단위는 켈빈입니다. 수집한 데이터 점 86개에서 꽤 선형적인 추세가 관측되었습니다. 온도 값은"
+" 정상 운전 범위인 430에서 480 K까지에서 얻었으며, 온도 원자료의 표본 표준편차는 8.2 K였습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The output from a certain commercial software package was:"
+msgstr "어떤 상용 소프트웨어 패키지의 출력은 다음과 같았습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"Which is the causal direction: does a change in viscosity cause a change in temperature, or does a"
+" change in temperature cause a change in viscosity?"
+msgstr "인과관계의 방향은 어느 쪽입니까? 점도의 변화가 온도의 변화를 일으킵니까, 아니면 온도의 변화가 점도의 변화를 일으킵니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "Calculate the ``Root MSE``, what we have called standard error, :math:`S_E` in this book."
+msgstr "``Root MSE``, 즉 이 책에서 표준오차 :math:`S_E`\\ 라고 부른 값을 계산하십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the :math:`R^2` value that would have been reported in the above output?"
+msgstr "위의 출력에 보고되었을 :math:`R^2` 값은 얼마입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the interpretation of the slope coefficient, -1.29, and what are its units?"
+msgstr "기울기 계수 -1.29는 어떻게 해석하며, 그 단위는 무엇입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "What is the viscosity prediction at 430K?  And at 480K?"
+msgstr "430K에서의 점도 예측값은 얼마입니까? 480K에서는 얼마입니까?"
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"In the future you plan to use this model to adjust temperature, in order to meet a certain "
+"viscosity target. To do that you must be sure the change in temperature will lead to the desired "
+"change in viscosity."
+msgstr ""
+"앞으로 이 모형을 사용하여, 특정한 점도 목표값에 맞도록 온도를 조정할 계획입니다. 그러려면 온도를 바꾸었을 때 점도가 원하는 만큼 변한다는 것을 확신할 수 있어야 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"What is the 95% confidence interval for the slope coefficient, *and interpret* this confidence "
+"interval in the context of how you plan to use this model."
+msgstr "기울기 계수의 95% 신뢰구간은 얼마입니까? 이 모형을 어떻게 사용할 계획인지에 비추어 이 신뢰구간을 **해석하십시오**."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error features prominently in all derivations related to least squares. Provide an "
+"interpretation of it and be specific in any assumption(s) you require to make this interpretation."
+msgstr "표준오차는 최소제곱과 관련된 모든 유도에서 중요한 역할을 합니다. 표준오차를 해석하고, 이 해석에 필요한 가정을 구체적으로 밝히십시오."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The causal direction is that a change in temperature causes a change in viscosity."
+msgstr "인과관계의 방향은 온도의 변화가 점도의 변화를 일으키는 쪽입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The ``Root MSE``  :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s."
+msgstr ""
+"``Root MSE``  :math:`= S_E = \\displaystyle \\sqrt{\\frac{\\sum{e_i^2}}{n-k}} = "
+"\\sqrt{\\frac{\\displaystyle 9963.7}{84}} = \\bf{10.9}` Pa.s."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The slope coefficient is :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}` and implies that the "
+"viscosity is expected to decrease by 1.29 Pa.s for every one degree increase in temperature."
+msgstr ""
+"기울기 계수는 :math:`-1.29 \\frac{\\text{Pa.s}}{\\text{}K}`\\ 이며, 온도가 1도 올라갈 때마다 점도가 1.29 Pa.s씩 감소할 것으로 "
+"예상된다는 뜻입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The viscosity prediction at 430K is :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s and is "
+":math:`\\bf{238.8}` Pa.s at 480 K."
+msgstr ""
+"430K에서의 점도 예측값은 :math:`858 - 1.29 \\times 430 = \\bf{303.3}` Pa.s이고, 480 K에서는 :math:`\\bf{238.8}` "
+"Pa.s입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid "The confidence interval is"
+msgstr "신뢰구간은 다음과 같습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"where the raw temperature data had a sample *standard deviation* of 8.2 K, so "
+":math:`\\displaystyle \\sum_j \\left(x_j - \\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 "
+"\\times 85 = 5715\\,\\text{K}^2` and :math:`c_t = 1.99`, using :math:`n-k = 84` degrees of freedom"
+" at 95% confidence."
+msgstr ""
+"여기서 온도 원자료의 표본 **표준편차**\\ 는 8.2 K이므로 :math:`\\displaystyle \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2 = 8.2^2 \\times (n-1) = 8.2^2 \\times 85 = 5715\\,\\text{K}^2`\\ 이고, 95% "
+"신뢰수준에서 자유도 :math:`n-k = 84`\\ 를 사용하면 :math:`c_t = 1.99`\\ 입니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"*Interpretation*: the interval, from :math:`-1.58` to :math:`-1.00`, does not include zero, so an "
+"increase in temperature lowers the viscosity. The size of that change is known less precisely: for"
+" a given change in temperature, the change in viscosity could be about 22% smaller or larger than "
+"the slope estimate gives, and the feedback control system must work over that range."
+msgstr ""
+"**해석**: :math:`-1.58`\\ 에서 :math:`-1.00`\\ 까지인 이 구간은 0을 포함하지 않으므로, 온도를 높이면 점도가 낮아집니다. 그 변화의 크기는 "
+"이보다 덜 정밀하게 알려져 있습니다. 주어진 온도 변화에 대한 점도의 변화는 기울기 추정치로 구한 값보다 약 22% 작거나 클 수 있으며, 되먹임 제어 시스템은 이 범위 "
+"전체에서 작동해야 합니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"The standard error, :math:`S_E = 10.9` Pa.s is interpreted as the amount of spread in the "
+"residuals. If we also assume the residuals to be normally distributed (easily confirmed with a q-q"
+" plot) and independent, then :math:`S_E` is the one-sigma standard deviation for the residuals and"
+" we can say 95% of the residuals are expected within a range of :math:`\\pm 2 S_E`."
+msgstr ""
+"표준오차 :math:`S_E = 10.9` Pa.s는 잔차가 퍼져 있는 정도로 해석합니다. 또한 잔차가 정규분포를 따르고(q-q 그림으로 쉽게 확인할 수 있습니다) 서로 "
+"독립이라고 가정하면, :math:`S_E`\\ 는 잔차의 표준편차(시그마 하나)이며, 잔차의 95%가 :math:`\\pm 2 S_E`\\ 의 범위 안에 있을 것으로 예상된다고"
+" 말할 수 있습니다."
+
+#: least-squares-modelling/least-squares-exercises.rst
+msgid ""
+"These calculations, in Python. The first line confirms that the slope agrees with the analysis of "
+"variance table, because the regression sum of squares equals :math:`b_1^2 \\sum_j \\left(x_j - "
+"\\overline{x}\\right)^2`:"
+msgstr ""
+"다음은 이 계산을 Python으로 한 것입니다. 첫 번째 줄은 기울기가 분산분석표와 일치한다는 것을 확인합니다. 회귀 제곱합이 :math:`b_1^2 \\sum_j "
+"\\left(x_j - \\overline{x}\\right)^2`\\ 과 같기 때문입니다."

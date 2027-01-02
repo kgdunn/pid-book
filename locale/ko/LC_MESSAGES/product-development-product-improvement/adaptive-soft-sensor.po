@@ -1,0 +1,786 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Keeping a model current: an adaptive soft sensor"
+msgstr "모형을 최신 상태로 유지하기: 적응형 소프트 센서"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Catalysts age, heat exchangers foul, and feedstock and ambient conditions shift. The operating "
+"point of a process drifts even while it stays in common-cause operation, and a model that is never"
+" updated gradually falls out of step with it. A prediction or monitoring statistic from such a "
+"model then develops a systematic offset: its limits, set on earlier data, no longer match where "
+"the process now sits, and normal operation starts to look abnormal."
+msgstr ""
+"촉매는 노화되고, 열교환기에는 오염물이 쌓이며, 공급 원료와 주변 조건은 변합니다. 공정이 우연원인만 있는 운전 상태에 머물러 있어도 운전 조건은 서서히 이동하며, 전혀 "
+"갱신하지 않는 모형은 점차 공정과 맞지 않게 됩니다. 그러면 이러한 모형에서 얻은 예측값이나 모니터링 통계량에는 체계적인 오프셋이 생깁니다. 이전 데이터로 정한 한계는 공정의 "
+"현재 위치와 더 이상 맞지 않고, 정상 운전이 비정상으로 보이기 시작합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The :ref:`flotation example <APPS_multivariate_monitoring_flotation>` built one model on a phase-1"
+" stretch and left it fixed, which is fine for a short demonstration. A process moves over months "
+"and years, though, so here we keep the model current instead."
+msgstr ""
+":ref:`부유선별의 예 <APPS_multivariate_monitoring_flotation>`\\ 에서는 1단계 구간으로 모형 하나를 만들고 그대로 고정했으며, 짧은 "
+"시연에는 그것으로 충분합니다. 그러나 공정은 몇 달, 몇 년에 걸쳐 변하므로, 여기서는 그 대신 모형을 최신 상태로 유지합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"This section works through that problem on a longer dataset. It uses a :ref:`soft sensor "
+"<APPS_soft_sensors>`: a model that predicts a hard-to-measure quality variable from routine "
+"process tags, filling in the gaps between infrequent laboratory analyses. The worked example "
+"builds a static soft sensor and watches it drift. It then corrects the sensor in two ways: with a "
+"*bias update*, which leaves the model as it is and corrects its predictions, and with a "
+"*recursive* model, one kind of adaptive model, which updates itself from each new observation "
+"instead of being rebuilt from a stored history."
+msgstr ""
+"이 절에서는 더 긴 데이터 집합으로 이 문제를 다룹니다. 여기서는 :ref:`소프트 센서 <APPS_soft_sensors>`\\ 를 사용합니다. 이는 일상적으로 기록하는 공정"
+" 태그에서 측정하기 어려운 품질 변수를 예측하여, 드물게 하는 실험실 분석 사이의 빈 시간을 채우는 모형입니다. 이 예에서는 정적 소프트 센서를 만들고 그 드리프트를 "
+"지켜봅니다. 그런 다음 두 가지 방법으로 센서를 보정합니다. 하나는 모형을 그대로 두고 예측값을 보정하는 **편향 갱신**\\ (*bias update*)이고, 다른 하나는 "
+"적응형 모형의 한 종류인 **재귀적**\\ (*recursive*) 모형입니다. 재귀적 모형은 저장된 이력에서 다시 만드는 대신, 새로운 관측값이 들어올 때마다 스스로 "
+"갱신합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The `vapour-pressure dataset <https://openmv.net/info/vapor-pressure>`_ is an hourly series from a"
+" distillation column that stabilises a hydrocarbon product stream in a refinery, spanning about 26"
+" months. There are 27 process tags, and the quantity to predict is the **vapour pressure** of the "
+"product, measured in the laboratory about twice a week. The laboratory value therefore appears on "
+"only 232 of the 18 743 rows; on the rest it is blank. Twenty of the tags are raw measurements "
+"(temperatures, flows, a pressure, an analyser and two controller outputs); the other seven are "
+"engineered from first principles (a temperature difference, a temperature average, three inverse "
+"absolute temperatures, an inverse pressure, and an estimate of the vapour pressure from the "
+"Antoine equation). The file also has a column ``current_estimator``, whose origin is not "
+"documented; we leave it out of the tags."
+msgstr ""
+"`증기압 데이터 집합 <https://openmv.net/info/vapor-pressure>`__\\ 은 정유 공장에서 탄화수소 제품 흐름을 안정화하는 증류탑에서 얻은 시간별"
+" 시계열이며, 기간은 약 26개월입니다. 공정 태그는 27개이고, 예측할 양은 제품의 **증기압**\\ 이며, 실험실에서 일주일에 약 두 번 측정합니다. 따라서 실험실 값은 "
+"18,743개의 행 가운데 232개에만 있고 나머지 행은 비어 있습니다. 태그 가운데 스무 개는 원래의 측정값(온도, 유량, 압력 하나, 분석기 하나, 제어기 출력 두 "
+"개)이고, 나머지 일곱 개는 기본 원리로부터 만든 것입니다(온도 차이 하나, 온도 평균 하나, 절대온도의 역수 세 개, 압력의 역수 하나, 앙투안 식으로 구한 증기압 추정치 "
+"하나). 파일에는 ``current_estimator``\\ 라는 열도 있는데, 그 출처가 문서에 나와 있지 않으므로 태그에서 제외합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The drift studied below is a genuine feature of this example, not something added for the "
+"illustration. Over the 26 months the column did not settle at one new steady state: it moved "
+"through several operating points, so the offset is not a single fixed bias but shifts as the "
+"process does. Every prediction, monitoring statistic and bias figure in this section is computed "
+"directly from the measured tags and laboratory values."
+msgstr ""
+"아래에서 살펴보는 드리프트는 설명을 위해 더한 것이 아니라 이 예의 실제 특징입니다. 26개월 동안 이 증류탑은 새로운 정상상태 하나에 자리 잡지 않고 여러 운전 조건을 거쳐 "
+"이동했습니다. 따라서 오프셋은 고정된 하나의 편향이 아니라 공정과 함께 변합니다. 이 절의 모든 예측값, 모니터링 통계량, 편향 수치는 측정한 태그와 실험실 값에서 직접 계산한"
+" 것입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "We build the model on the first half of the laboratory samples, and test it on the last 40%:"
+msgstr "실험실 시료의 처음 절반으로 모형을 만들고, 마지막 40%로 시험합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The samples between the training and the testing data show how well the model predicts new samples"
+" while the process is still where it was. One of them is left out: a laboratory value of 100 kPa "
+"at month 13.2, between neighbours of 56 and 48 kPa. That single value would decide the error of "
+"the whole stretch."
+msgstr ""
+"훈련 데이터와 시험 데이터 사이에 있는 표본들은, 공정이 아직 원래의 위치에 있는 동안 모형이 새로운 표본을 얼마나 잘 예측하는지 보여 줍니다. 그 가운데 하나는 제외합니다. "
+"13.2개월째의 실험실 값 100 kPa로, 이웃한 값은 56 kPa과 48 kPa입니다. 이 값 하나가 구간 전체의 오차를 결정하게 될 것입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The static soft sensor and its drift"
+msgstr "정적 소프트 센서와 그 드리프트"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A PLS model with :math:`A = 3` components, fitted once on the training rows, is the static "
+"baseline. Three components is a choice: on the training samples the cross-validated prediction "
+"error varies by less than 1 kPa across two to five components, so it does not point to one number."
+" The error on the testing data does depend on that number, as :ref:`the last part of this section "
+"<APPS_adaptive_features>` shows."
+msgstr ""
+"훈련 행에 한 번만 적합한, 성분이 :math:`A = 3`\\ 개인 PLS 모형이 비교의 기준이 되는 정적 모형입니다. 성분을 세 개로 한 것은 하나의 선택입니다. 훈련 "
+"표본에서 교차검증한 예측오차는 성분이 두 개일 때부터 다섯 개일 때까지 1 kPa보다 적게 변하므로, 특정한 하나의 수를 가리키지 않습니다. 시험 데이터에서의 오차는 이 수에 "
+"따라 달라지며, 이는 :ref:`이 절의 마지막 부분 <APPS_adaptive_features>`\\ 에서 보입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We will run the static model, and later an adaptive one, through the whole dataset with the same "
+"helper. It is convenient to use ``AdaptivePLS`` for both: with every adaptation rate set to zero "
+"it never changes, so it *is* the regular static PLS model, and its ``update`` method returns the "
+"prediction, Hotelling's :math:`T^2` and the SPE for each hourly row from one interface:"
+msgstr ""
+"정적 모형과, 나중에는 적응형 모형을 같은 보조 함수로 데이터 집합 전체에 적용합니다. 둘 다에 ``AdaptivePLS``\\ 를 사용하는 것이 편리합니다. 모든 적응률을 "
+"영으로 두면 이 모형은 전혀 변하지 않으므로 보통의 정적 PLS 모형과 **똑같으며**, 그 ``update`` 메서드는 하나의 인터페이스로 시간별 행마다 예측값, 호텔링의 "
+":math:`T^2`, SPE를 돌려줍니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We report every result in the same form: the root-mean-square error, the bias (the average error, "
+"predicted minus laboratory value), and the variance of the error around that average. They combine"
+" as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
+msgstr ""
+"모든 결과를 같은 형식으로 보고합니다. 평균제곱근오차, 편향(예측값에서 실험실 값을 뺀 오차의 평균), 그리고 그 평균에 대한 오차의 분산입니다. 이들 사이에는 "
+":math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`\\ 의 관계가 있습니다(*bias*\\ 는 편향, "
+"*variance*\\ 는 분산)."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft sensor: error on the samples it was fitted to, and on two sets of new samples."
+msgstr "정적 PLS 소프트 센서: 적합에 사용한 표본에서의 오차와, 새로운 표본 두 묶음에서의 오차."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Data"
+msgstr "데이터"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEE or RMSEP [kPa]"
+msgstr "RMSEE 또는 RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Bias [kPa]"
+msgstr "편향 [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Variance [kPa²]"
+msgstr "분산 [kPa²]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Training (months 0 to 10)"
+msgstr "훈련(0에서 10개월)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "New samples, before the testing data"
+msgstr "시험 데이터 이전의 새로운 표본"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Testing (months 13 to 26)"
+msgstr "시험(13에서 26개월)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On new samples from before the testing data the model is nearly unbiased. On the testing data its "
+"predictions sit systematically **above** the laboratory values, by :math:`11.1` kPa on average. "
+"The offset appears from about month 15, and it accounts for about three quarters of the mean "
+"squared error."
+msgstr ""
+"시험 데이터 이전의 새로운 표본에서 모형은 거의 편향되지 않습니다. 시험 데이터에서는 예측값이 실험실 값보다 체계적으로 **높으며**, 평균 :math:`11.1` kPa "
+"높습니다. 이 오프셋은 약 15개월째부터 나타나며, 평균제곱오차의 약 사분의 삼을 차지합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft-sensor prediction and laboratory values over the whole dataset; the prediction "
+"lies above the lab values from about month 15."
+msgstr "데이터 집합 전체에 대한 정적 PLS 소프트 센서의 예측값과 실험실 값. 약 15개월째부터 예측값이 실험실 값보다 위에 있습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The static soft sensor (blue) tracks the laboratory vapour pressure (grey) well for the first "
+"year, then predicts too high once the process has moved to other operating points."
+msgstr "정적 소프트 센서(파란색)는 첫해에는 실험실 증기압(회색)을 잘 따라가지만, 공정이 다른 운전 조건으로 이동한 뒤에는 너무 높게 예측합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Monitoring shows the model ageing"
+msgstr "모니터링은 모형의 노후화를 보여 줌"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The prediction error is only visible when a laboratory sample arrives. The :math:`T^2` and SPE "
+"monitoring statistics are available every hour. They show when the process tags leave the region, "
+"or the correlation pattern, that the model was built on. Projecting each hourly row onto the "
+"static model gives both statistics for every hour:"
+msgstr ""
+"예측오차는 실험실 시료의 결과가 나올 때에만 알 수 있습니다. :math:`T^2`\\ 과 SPE 모니터링 통계량은 매시간 얻을 수 있습니다. 이 통계량들은 공정 태그가 모형을"
+" 만든 영역이나 상관 패턴을 벗어나는 때를 보여 줍니다. 시간별 행을 정적 모형에 투영하면 매시간의 두 통계량을 모두 얻습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's T^2 and SPE traces from the static model over the whole dataset, with 99% limits and "
+"asterisks marking the laboratory-sample times; both statistics cross more often after the drift."
+msgstr ""
+"데이터 집합 전체에 대한 정적 모형의 호텔링의 T^2과 SPE의 궤적. 99% 한계와, 실험실 시료를 채취한 시점을 나타내는 별표가 있습니다. 두 통계량 모두 드리프트 이후에 "
+"한계를 더 자주 넘습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's :math:`T^2` (top) and SPE (bottom) from the static model over the whole dataset, "
+"against their 99% limits. The orange asterisks along the top of each panel mark the times a "
+"laboratory sample was taken (at an arbitrary height, 30 and 20, purely to sit above the traces); "
+"they show how sparse the reference is next to the hourly monitoring statistics. Both statistics "
+"cross their limits more often in the testing data, in the periods where the process has moved away"
+" from the model."
+msgstr ""
+"데이터 집합 전체에 대한 정적 모형의 호텔링의 :math:`T^2`\\ (위)과 SPE(아래)를 각각의 99% 한계와 함께 나타낸 그림. 각 패널의 위쪽에 늘어선 주황색 별표는"
+" 실험실 시료를 채취한 시점을 나타냅니다(높이 30과 20은 단지 궤적보다 위에 놓기 위해 임의로 정한 것입니다). 별표는 시간별 모니터링 통계량에 비해 기준값이 얼마나 드문지"
+" 보여 줍니다. 시험 데이터에서는 공정이 모형에서 멀어진 기간에 두 통계량 모두 한계를 더 자주 넘습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"About 3% of the hours in the training period lie above a 99% limit, because the limits come from "
+"the 116 rows with a laboratory value only. In the testing data the SPE is above its limit three "
+"times as often, and :math:`T^2` four times as often. That is a signal to check the soft sensor "
+"without waiting for more laboratory results. The reverse does not hold: :math:`T^2` and SPE are "
+"calculated from the process tags alone. If the relation between the tags and the vapour pressure "
+"changes while the tags look normal, only the laboratory values can show it."
+msgstr ""
+"훈련 기간에는 시간의 약 3%가 99% 한계보다 위에 있습니다. 한계를 실험실 값이 있는 116개의 행만으로 정했기 때문입니다. 시험 데이터에서는 SPE가 한계를 넘는 빈도가 "
+"세 배이고, :math:`T^2`\\ 이 한계를 넘는 빈도는 네 배입니다. 이는 실험실 결과를 더 기다리지 말고 소프트 센서를 점검하라는 신호입니다. 그 반대는 성립하지 "
+"않습니다. :math:`T^2`\\ 과 SPE는 공정 태그만으로 계산합니다. 태그는 정상으로 보이는데 태그와 증기압 사이의 관계가 변하면, 실험실 값만이 이를 보여 줄 수 "
+"있습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Correcting the offset: a bias update"
+msgstr "오프셋의 보정: 편향 갱신"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The simplest correction leaves the model unchanged. Each laboratory value shows the current "
+"prediction error, and a smoothed value of these errors is subtracted from the next predictions. "
+"The smoothing is the :ref:`EWMA <monitoring_EWMA>` from the chapter on process monitoring, with a "
+"weight :math:`\\lambda` on the newest error:"
+msgstr ""
+"가장 간단한 보정은 모형을 그대로 둡니다. 각 실험실 값은 현재의 예측오차를 보여 주며, 이 오차들을 평활화한 값을 다음 예측값에서 뺍니다. 평활화에는 공정 모니터링 장에 나온"
+" :ref:`EWMA <monitoring_EWMA>`\\ 를 사용하며, 가장 새로운 오차에 대한 가중치는 :math:`\\lambda`\\ 입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The bias falls from 11.1 to 1.4 kPa and the RMSEP from 12.6 to 6.1 kPa, and the weight hardly "
+"matters. The variance stays at the level of the static model, because the model itself has not "
+"changed. This is also the limit of the method: it moves all predictions up or down by the same "
+"amount, so it cannot follow a change in how the vapour pressure depends on the tags."
+msgstr ""
+"편향은 11.1에서 1.4 kPa로, RMSEP는 12.6에서 6.1 kPa로 줄어들며, 가중치는 거의 영향을 주지 않습니다. 모형 자체는 변하지 않았으므로 분산은 정적 모형의"
+" 수준에 머물러 있습니다. 이것이 이 방법의 한계이기도 합니다. 모든 예측값을 같은 양만큼 올리거나 내리므로, 증기압이 태그에 따라 달라지는 방식 자체의 변화는 따라갈 수 "
+"없습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "How the recursive update works"
+msgstr "재귀적 갱신의 작동 방법"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The model itself can also be kept current. Two ways of doing so are widely used. The first, "
+"**moving-window re-fit**, holds a sliding window of recent data and refits the model from it, "
+"perhaps weighting earlier observations down exponentially so the fit tracks the process; this "
+"keeps a data store and rebuilds the model at each refit. The second, **recursive updating**, "
+"updates the existing model in place: each accepted observation moves the centring and scaling "
+"vectors and the association matrices a little, and no window of past data is retained. `Kadlec, "
+"Grbić and Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-"
+"for-data-driven-soft-sensors>`_ review both, and a third family that combines several models. "
+"``AdaptivePLS`` takes the recursive route: it needs only bounded memory and produces a model that "
+"moves continuously with the process. The rest of this subsection describes the update; the "
+"settings it introduces map directly onto the constructor arguments used in the next subsection."
+msgstr ""
+"모형 자체를 최신 상태로 유지할 수도 있습니다. 널리 사용하는 방법은 두 가지입니다. 첫 번째인 **이동 창 재적합**\\ (*moving-window re-fit*)은 최근 "
+"데이터의 이동 창을 유지하면서 그 데이터로 모형을 다시 적합합니다. 적합이 공정을 따라가도록 이전 관측값의 가중치를 지수적으로 줄이기도 합니다. 이 방법은 데이터를 저장해 "
+"두고, 다시 적합할 때마다 모형을 새로 만듭니다. 두 번째인 **재귀적 갱신**\\ (*recursive updating*)은 기존 모형을 그 자리에서 갱신합니다. 받아들인 "
+"관측값마다 중심화 벡터와 척도화 벡터, 그리고 연관 행렬을 조금씩 옮기며, 과거 데이터의 창은 보관하지 않습니다. `Kadlec, Grbić, Gabrys(2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`__\\ 는 이 두 방법과, 여러 모형을 결합하는 세 번째 계열을 개관합니다. ``AdaptivePLS``\\ 는 재귀적 방법을 사용합니다. 제한된 메모리만 "
+"있으면 되고, 공정과 함께 연속적으로 움직이는 모형을 만듭니다. 이 부분의 나머지에서는 갱신 방법을 설명합니다. 여기서 소개하는 설정은 다음 부분에서 사용하는 생성자 인수에 "
+"바로 대응합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The state carried between observations is small. It is a pair of **association matrices** (also "
+"called kernels): :math:`\\mathbf{X}'\\mathbf{X}`, the sum of cross-products of the process tags, "
+"and :math:`\\mathbf{X}'\\mathbf{Y}`, the cross-products of tags with the response. A PLS model's "
+"weights and regression coefficients can be recomputed from these two matrices alone, without the "
+"original rows, using a kernel algorithm. The size of these kernels is fixed by the number of "
+"*variables*, not the number of *observations*: :math:`\\mathbf{X}'\\mathbf{X}` is :math:`K \\times"
+" K` and :math:`\\mathbf{X}'\\mathbf{Y}` is :math:`K \\times M`. However long the process runs, "
+"none of the :math:`N` rows are ever kept, so the memory footprint stays small and constant, which "
+"makes the approach extremely memory-efficient for a sensor that must run continuously for months "
+"or years. Alongside the kernels the model keeps the **centring** and **scaling** vectors, "
+":math:`\\mathbf{m}` and :math:`\\mathbf{s}`, that standardise each incoming row."
+msgstr ""
+"관측값과 관측값 사이에 유지하는 상태는 작습니다. 이는 한 쌍의 **연관 행렬**\\ (*association matrices*, 커널이라고도 합니다)입니다. 하나는 공정 "
+"태그의 교차곱의 합 :math:`\\mathbf{X}'\\mathbf{X}`\\ 이고, 다른 하나는 태그와 반응의 교차곱 "
+":math:`\\mathbf{X}'\\mathbf{Y}`\\ 입니다. 커널 알고리즘을 사용하면 원래의 행이 없어도 이 두 행렬만으로 PLS 모형의 가중치와 회귀계수를 다시 "
+"계산할 수 있습니다. 이 커널들의 크기는 **관측값**\\ 의 수가 아니라 **변수**\\ 의 수에 따라 정해집니다. "
+":math:`\\mathbf{X}'\\mathbf{X}`\\ 는 :math:`K \\times K`\\ 이고 :math:`\\mathbf{X}'\\mathbf{Y}`\\ 는 "
+":math:`K \\times M`\\ 입니다. 공정을 아무리 오래 운전해도 :math:`N`\\ 개의 행은 하나도 보관하지 않으므로, 메모리 사용량은 작고 일정합니다. 따라서"
+" 이 방법은 몇 달이나 몇 년 동안 계속 작동해야 하는 센서에서 메모리를 매우 효율적으로 사용합니다. 모형은 커널과 함께 **중심화** 벡터 "
+":math:`\\mathbf{m}`\\ 과 **척도화** 벡터 :math:`\\mathbf{s}`\\ 를 유지하며, 이 벡터들은 들어오는 각 행을 표준화합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"When observation :math:`i` arrives as a raw row :math:`\\mathbf{x}_i^0`, the centring and scaling "
+"vectors first move a little towards it, by an exponentially-weighted moving average (EWMA) with "
+"per-variable rates :math:`\\lambda` (centre) and :math:`\\alpha` (spread):"
+msgstr ""
+"관측값 :math:`i`\\ 가 원래의 행 :math:`\\mathbf{x}_i^0`\\ 으로 들어오면, 먼저 중심화 벡터와 척도화 벡터가 그쪽으로 조금 이동합니다. 이때 "
+"변수마다 비율 :math:`\\lambda`\\ (중심)와 :math:`\\alpha`\\ (퍼짐)를 사용하는 지수가중이동평균(EWMA)을 적용합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Using values of zero for these two rate parameters is like regular centring and scaling with "
+"frozen, unchanging vectors. The same observation is then standardised with the *updated* vectors, "
+":math:`\\mathbf{x}_i = (\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash \\mathbf{s}_{i+1}`, where "
+":math:`\\oslash` is element-by-element division, and this scaled row enters the kernel update. "
+"(The monitoring statistics reported for row :math:`i` use the *pre-update* vectors, so they judge "
+"the row against the model as it stood when the row arrived.)"
+msgstr ""
+"이 두 비율의 값을 영으로 하면, 변하지 않고 고정된 벡터를 사용하는 보통의 중심화 및 척도화와 같습니다. 그런 다음 **갱신된** 벡터로 같은 관측값을 표준화합니다: "
+":math:`\\mathbf{x}_i = (\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash \\mathbf{s}_{i+1}`. 여기서 "
+":math:`\\oslash`\\ 는 원소끼리의 나눗셈이며, 이렇게 척도화한 행이 커널 갱신에 들어갑니다. (행 :math:`i`\\ 에 대해 보고하는 모니터링 통계량은 "
+"**갱신 전의** 벡터를 사용하므로, 행이 들어온 시점의 모형을 기준으로 그 행을 판정합니다.)"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The X-space kernel is then blended: a fraction :math:`\\mu` of the old kernel is forgotten and the"
+" new row is mixed in. This adaptation rate :math:`\\mu` is the ``forgetting_factor`` of "
+"``AdaptivePLS``. The kernel is a sum over the :math:`N` training rows, so the new row enters with "
+"a weight of :math:`N-1`, as if it were a whole training set of its own. A third term, the "
+"**injection term**, re-adds a small amount of the *original* training kernel "
+":math:`(\\mathbf{X}'\\mathbf{X})_0`:"
+msgstr ""
+"다음으로 X-공간의 커널을 혼합합니다. 이전 커널의 비율 :math:`\\mu`\\ 만큼을 잊고 새로운 행을 섞습니다. 이 적응률 :math:`\\mu`\\ 가 "
+"``AdaptivePLS``\\ 의 ``forgetting_factor``\\ 입니다. 커널은 훈련 행 :math:`N`\\ 개에 대한 합이므로, 새로운 행은 그 자체가 하나의"
+" 훈련 집합 전체인 것처럼 가중치 :math:`N-1`\\ 로 들어갑니다. 세 번째 항인 **주입 항**\\ (*injection term*)은 **원래의** 훈련 커널 "
+":math:`(\\mathbf{X}'\\mathbf{X})_0`\\ 을 조금 다시 더합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The memory of the kernel is about :math:`1/\\mu` rows: with :math:`\\mu = 0.01` it describes "
+"roughly the last 100 hours. A larger :math:`\\mu` adapts faster, and follows more of the short-"
+"term fluctuations as well. In much of the literature the name *forgetting factor* is used for "
+":math:`1-\\mu`, the weight that is kept on the old data; there a *smaller* value adapts faster."
+msgstr ""
+"커널은 약 :math:`1/\\mu`\\ 개의 행을 기억합니다. :math:`\\mu = 0.01`\\ 이면 대략 최근 100시간을 나타냅니다. :math:`\\mu`\\ 가 "
+"클수록 더 빨리 적응하지만, 단기적인 변동도 더 많이 따라갑니다. 많은 문헌에서는 **망각 인자**\\ (*forgetting factor*)라는 이름을 "
+":math:`1-\\mu`, 즉 이전 데이터에 남겨 두는 가중치에 사용합니다. 그 경우에는 값이 **작을수록** 더 빨리 적응합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection weight :math:`f` is proportional to the size of the update, measured by the trace of"
+" each matrix (the sum of its diagonal). The tuning constant :math:`\\gamma` sets its strength. The"
+" injection keeps the kernel from becoming ill-conditioned during long quiet stretches, and holds "
+"the adapting model near the region it was built on. With :math:`\\gamma = 0` the update is the "
+"recursive update of a covariance matrix of `Li, Yue, Valle-Cervantes and Qin (2000) "
+"<https://doi.org/10.1016/S0959-1524(00)00022-6>`_, apart from one step: after the blend, the "
+"kernel is rescaled so that its trace equals that of the training kernel. This keeps the scale of "
+"the scores fixed, on which Hotelling's :math:`T^2` depends. The :math:`\\mathbf{X}'\\mathbf{Y}` "
+"kernel is updated with the same weights, when a response is present."
+msgstr ""
+"주입 가중치 :math:`f`\\ 는 갱신의 크기에 비례하며, 그 크기는 각 행렬의 대각합(*trace*, 대각 원소의 합)으로 측정합니다. 조정 상수 "
+":math:`\\gamma`\\ 는 그 강도를 정합니다. 주입은 변화가 없는 기간이 길어질 때 커널이 불량조건이 되는 것을 막고, 적응하는 모형을 처음 만든 영역 가까이에 "
+"붙잡아 둡니다. :math:`\\gamma = 0`\\ 이면 이 갱신은 한 단계를 제외하고 `Li, Yue, Valle-Cervantes, Qin(2000) "
+"<https://doi.org/10.1016/S0959-1524(00)00022-6>`__\\ 의 공분산행렬의 재귀적 갱신과 같습니다. 그 한 단계는, 혼합한 뒤 커널의 "
+"대각합이 훈련 커널의 대각합과 같아지도록 커널의 척도를 다시 맞추는 것입니다. 이렇게 하면 호텔링의 :math:`T^2`\\ 에 영향을 주는 스코어의 척도가 고정됩니다. 커널 "
+":math:`\\mathbf{X}'\\mathbf{Y}`\\ 는 반응이 있을 때 같은 가중치로 갱신합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The laboratory value arrives only about twice a week. The X-space kernel and the centring and "
+"scaling of the tags update every hour, while the regression coefficients, and the centring and "
+"scaling of the response, wait for the next laboratory value: passing ``y_row=None`` updates the "
+"process model without the response."
+msgstr ""
+"실험실 값은 일주일에 약 두 번만 들어옵니다. X-공간의 커널과 태그의 중심화 및 척도화는 매시간 갱신하지만, 회귀계수와 반응의 중심화 및 척도화는 다음 실험실 값을 "
+"기다립니다. ``y_row=None``\\ 을 넘기면 반응 없이 공정 모형을 갱신합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A single number summarises how far the model has moved. The **subspace overlap**, which "
+"``AdaptivePLS`` reports as its ``distance_``, compares the current weight directions "
+":math:`\\mathbf{W}_i` with the training directions :math:`\\mathbf{W}_0`:"
+msgstr ""
+"모형이 얼마나 이동했는지는 숫자 하나로 요약합니다. ``AdaptivePLS``\\ 가 ``distance_``\\ 로 보고하는 **부분공간 겹침**\\ (*subspace "
+"overlap*)은 현재의 가중치 방향 :math:`\\mathbf{W}_i`\\ 를 훈련 때의 방향 :math:`\\mathbf{W}_0`\\ 과 비교합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"It is the sum of squared cosines of the angles between the two sets of directions, so it equals "
+":math:`A` (the number of components) when the model is unchanged and falls towards :math:`0` as "
+"the directions rotate away; it is unaffected by sign flips of the weights. A value of :math:`0` "
+"would mean the current weight directions are entirely orthogonal to the training ones: the process"
+" would be operating in directions unrelated to those the model was built on, a signal to rebuild "
+"the model rather than keep adapting it. What matters in practice is its rate of change: small "
+"steps reflect gradual adaptation, while large swings up and down indicate that the model follows "
+"short-term upsets, and that :math:`\\mu` is large."
+msgstr ""
+"이 값은 두 방향 집합 사이의 각도의 코사인을 제곱하여 더한 것입니다. 따라서 모형이 변하지 않았으면 :math:`A`\\ (성분의 수)와 같고, 방향이 회전하여 멀어질수록 "
+":math:`0`\\ 쪽으로 작아집니다. 가중치의 부호가 뒤집혀도 영향을 받지 않습니다. 값이 :math:`0`\\ 이면 현재의 가중치 방향이 훈련 때의 방향과 완전히 "
+"직교한다는 뜻입니다. 즉 공정이 모형을 만들 때의 방향과 관계없는 방향으로 운전되고 있으며, 모형을 계속 적응시키기보다 다시 만들어야 한다는 신호입니다. 실제로 중요한 것은 그"
+" 변화의 속도입니다. 변화가 작으면 점진적인 적응을 나타내고, 크게 오르내리면 모형이 단기적인 이상 운전을 따라가고 있으며 :math:`\\mu`\\ 가 크다는 것을 "
+"나타냅니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The settings map onto the constructor arguments as follows:"
+msgstr "각 설정은 생성자 인수에 다음과 같이 대응합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`\\mu` is ``forgetting_factor``; :math:`\\gamma` is ``gamma``;"
+msgstr ":math:`\\mu`\\ 는 ``forgetting_factor``, :math:`\\gamma`\\ 는 ``gamma``\\ 입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+":math:`\\lambda`, :math:`\\alpha` are ``lambda_center``, ``alpha_scale`` for the X-block, and "
+"``lambda_center_y``, ``alpha_scale_y`` for the Y-block;"
+msgstr ""
+":math:`\\lambda`\\ 와 :math:`\\alpha`\\ 는 X-블록에서는 ``lambda_center``\\ 와 ``alpha_scale``, Y-블록에서는 "
+"``lambda_center_y``\\ 와 ``alpha_scale_y``\\ 입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`d_i` is available afterwards as the ``distance_`` attribute."
+msgstr ":math:`d_i`\\ 는 나중에 ``distance_`` 속성으로 얻을 수 있습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection term and the rescaling come from the author's earlier, unpublished work on an "
+"industrial adaptive-monitoring system. The kernel PLS recomputation follows `Dayal and MacGregor "
+"(1997) <https://literature.learnche.org/item/114/recursive-exponentially-weighted-pls-and-its-"
+"applications-to-adaptive-control-and-prediction>`_ and the subspace overlap follows `Krzanowski "
+"(1979) <https://literature.learnche.org/item/122/between-groups-comparison-of-principal-"
+"components>`_."
+msgstr ""
+"주입 항과 척도를 다시 맞추는 단계는 산업용 적응형 모니터링 시스템에 대한 저자의 이전 미발표 연구에서 나온 것입니다. 커널 PLS의 재계산은 `Dayal와 "
+"MacGregor(1997) <https://literature.learnche.org/item/114/recursive-exponentially-weighted-pls-"
+"and-its-applications-to-adaptive-control-and-prediction>`__\\ 를, 부분공간 겹침은 `Krzanowski(1979) "
+"<https://literature.learnche.org/item/122/between-groups-comparison-of-principal-components>`__\\ "
+"를 따릅니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "An adaptive model that tracks the drift"
+msgstr "드리프트를 따라가는 적응형 모형"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two practical points shape how the adaptive model is used. First, it should *learn* only from "
+"valid, steady operation. Shutdowns and transitions push the SPE far past its limit; those rows are"
+" still predicted, but they do not update the model. For this example the SPE of the static model "
+"selects them, which is a convenience: a deployed model would use its own SPE. Second, the "
+"laboratory value is itself noisy, so a smoothed value is used to update the response side, rather "
+"than each raw value. The settings are chosen in :ref:`a later part of this section "
+"<APPS_adaptive_choosing_settings>`."
+msgstr ""
+"적응형 모형을 사용하는 방법은 두 가지 실용적인 점에 따라 정해집니다. 첫째, 모형은 유효하고 안정한 운전에서만 **학습**\\ 해야 합니다. 가동 중지와 전환 중에는 SPE가"
+" 한계를 크게 넘습니다. 이러한 행에 대해서도 예측은 하지만, 그 행으로 모형을 갱신하지는 않습니다. 이 예에서는 정적 모형의 SPE로 이러한 행을 선택하는데, 이는 편의를 "
+"위한 것입니다. 실제로 적용하는 모형은 자체의 SPE를 사용할 것입니다. 둘째, 실험실 값 자체에도 잡음이 있으므로, 실험실 값을 그대로 사용하지 않고 평활화한 값으로 반응 "
+"쪽을 갱신합니다. 설정은 :ref:`이 절의 뒷부분 <APPS_adaptive_choosing_settings>`\\ 에서 선택합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Five ways to predict the vapour pressure of the testing data, without using the value that is "
+"predicted."
+msgstr "예측할 값을 사용하지 않고 시험 데이터의 증기압을 예측하는 다섯 가지 방법."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Prediction"
+msgstr "예측 방법"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEP [kPa]"
+msgstr "RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Average of the training samples"
+msgstr "훈련 표본의 평균"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Previous laboratory value"
+msgstr "바로 앞의 실험실 값"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS"
+msgstr "정적 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS with a bias update"
+msgstr "편향 갱신을 한 정적 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Adaptive PLS"
+msgstr "적응형 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"By the end of the record the static model is worse than no model: predicting the average of the "
+"training samples every time gives a smaller error. Both corrections remove most of the bias. They "
+"differ in the scatter. The bias update keeps the variance of the static model, and has the "
+"smallest error. The recursive model has a larger variance, because every quantity that adapts also"
+" follows part of the noise."
+msgstr ""
+"기록이 끝날 무렵 정적 모형은 모형이 없는 것보다 못합니다. 매번 훈련 표본의 평균으로 예측하는 쪽의 오차가 더 작습니다. 두 보정 방법은 모두 편향의 대부분을 제거합니다. "
+"둘은 오차의 흩어짐에서 차이가 납니다. 편향 갱신은 정적 모형의 분산을 그대로 유지하며 오차가 가장 작습니다. 재귀적 모형은 분산이 더 큽니다. 적응하는 모든 양이 잡음의 "
+"일부도 따라가기 때문입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The recursive model can do what a bias update cannot: follow a change in the relation between the "
+"tags and the vapour pressure. On this record that does not pay for the added scatter. Compare the "
+"two on your own data before you choose the more complex one."
+msgstr ""
+"재귀적 모형은 편향 갱신이 할 수 없는 일, 즉 태그와 증기압 사이의 관계의 변화를 따라가는 일을 할 수 있습니다. 이 기록에서는 그 이점이 늘어난 흩어짐을 상쇄하지 못합니다."
+" 더 복잡한 쪽을 선택하기 전에 자신의 데이터에서 두 방법을 비교하십시오."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error against time for three models. After the start of the testing data the errors of "
+"the static model lie mostly between 5 and 17 kPa. Those of the static model with a bias update and"
+" of the adaptive model are spread around zero, and the adaptive model has the wider spread, from "
+"about -18 to 12 kPa."
+msgstr ""
+"세 모형의 시간에 따른 예측오차. 시험 데이터가 시작된 뒤 정적 모형의 오차는 대부분 5에서 17 kPa 사이에 있습니다. 편향 갱신을 한 정적 모형과 적응형 모형의 오차는 영"
+" 주위에 퍼져 있으며, 적응형 모형의 퍼짐이 약 -18에서 12 kPa까지로 더 넓습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error (predicted minus laboratory) of the static model (green squares), the same model "
+"with a bias update (orange diamonds), and the adaptive model (blue circles). Both corrections "
+"bring the errors back around zero; the adaptive model has more scatter. The few errors larger than"
+" 24 kPa are off the scale."
+msgstr ""
+"정적 모형(초록색 정사각형), 편향 갱신을 한 같은 모형(주황색 마름모), 적응형 모형(파란색 원)의 예측오차(예측값에서 실험실 값을 뺀 것). 두 보정 방법은 모두 오차를 영"
+" 주위로 되돌리며, 적응형 모형이 더 많이 흩어져 있습니다. 24 kPa보다 큰 몇몇 오차는 축의 범위를 벗어납니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "What drives the adaptation: preprocessing or kernel"
+msgstr "적응을 이끄는 것: 전처리인가 커널인가"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The adaptive model changes two things as it runs: the **preprocessing** (the centring and scaling "
+"vectors, which follow the operating point) and the **kernel** (the weight directions and "
+"regression coefficients, recomputed from the association matrices). How much does each contribute,"
+" and in what proportion? ``AdaptivePLS`` can separate them. For each observation it splits the "
+"adaptive prediction's departure from the frozen training model into two parts: a *preprocessing "
+"part*, the effect of the moved centring and scaling with the regression held at its training "
+"value; and a *kernel part*, the further effect of the moved directions and coefficients. The two "
+"parts add up to the total departure. The ``prediction_channels_`` attribute records the split, and"
+" ``center_shift_`` and ``distance_`` report how far each kind of state has moved:"
+msgstr ""
+"적응형 모형은 작동하면서 두 가지를 바꿉니다. 하나는 **전처리**\\ (운전 조건을 따라가는 중심화 벡터와 척도화 벡터)이고, 다른 하나는 **커널**\\ (연관 행렬에서 "
+"다시 계산하는 가중치 방향과 회귀계수)입니다. 각각은 얼마나 기여하며, 그 비율은 얼마일까요? ``AdaptivePLS``\\ 는 이 둘을 분리할 수 있습니다. 관측값마다, "
+"적응형 예측값이 고정된 훈련 모형에서 벗어난 정도를 두 부분으로 나눕니다. **전처리 부분**\\ 은 회귀를 훈련 때의 값으로 고정한 상태에서 중심화와 척도화가 이동한 "
+"효과이고, **커널 부분**\\ 은 방향과 계수가 이동하여 더해진 효과입니다. 두 부분을 더하면 벗어난 정도 전체가 됩니다. ``prediction_channels_`` 속성은"
+" 이렇게 나눈 결과를 기록하고, ``center_shift_``\\ 와 ``distance_``\\ 는 각 종류의 상태가 얼마나 이동했는지 보고합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two panels against time. Top: the correction to the prediction, split into two parts; the "
+"preprocessing part moves between about -25 and 15 kPa, and the kernel part stays mostly within 5 "
+"kPa of zero. Bottom: the centre of the tags moves away from the training data, to about 8 training"
+" standard deviations at the end; the weight directions rotate by up to 1.9 of the three "
+"components, and by 1.1 at the end."
+msgstr ""
+"시간에 대한 두 패널. 위: 예측값의 보정량을 두 부분으로 나눈 것. 전처리 부분은 약 -25에서 15 kPa 사이에서 움직이고, 커널 부분은 대부분 영에서 5 kPa 이내에 "
+"머뭅니다. 아래: 태그의 중심은 훈련 데이터에서 멀어져 끝에서는 훈련 표준편차의 약 8배가 됩니다. 가중치 방향은 세 성분 가운데 최대 1.9만큼 회전하고, 끝에서는 1.1만큼"
+" 회전해 있습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Top: the adaptive model's departure from the static prediction, split into the preprocessing part "
+"(blue) and the kernel part (orange). Bottom: how far the centring vector has moved (blue, left "
+"axis), as the length of its shift with each tag in units of its training standard deviation, and "
+"how far the weight directions have rotated, out of three components (orange, right axis)."
+msgstr ""
+"위: 적응형 모형이 정적 예측값에서 벗어난 정도를 전처리 부분(파란색)과 커널 부분(주황색)으로 나눈 것. 아래: 중심화 벡터가 이동한 정도(파란색, 왼쪽 축)와, 세 성분 "
+"가운데 가중치 방향이 회전한 정도(주황색, 오른쪽 축). 중심화 벡터가 이동한 정도는 각 태그를 그 훈련 표준편차의 단위로 나타냈을 때의 이동의 길이입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The preprocessing part is the larger of the two. The centre of the tags has moved by about 1.6 "
+"training standard deviations per tag at the end of the record. The kernel part is smaller, and it "
+"makes little difference to the accuracy: with a ten times larger :math:`\\mu` the RMSEP on the "
+"testing data changes from 7.5 to 7.0 kPa only. On this record the useful part of the adaptation is"
+" the moving centre, which is also why a bias update works. This is specific to these data; where "
+"the relation between the tags and the response changes, the kernel part carries more."
+msgstr ""
+"두 부분 가운데 전처리 부분이 더 큽니다. 기록의 끝에서 태그의 중심은 태그당 훈련 표준편차의 약 1.6배만큼 이동했습니다. 커널 부분은 더 작으며 정확도에 거의 영향을 주지 "
+"않습니다. :math:`\\mu`\\ 를 열 배로 키워도 시험 데이터에서의 RMSEP는 7.5에서 7.0 kPa로 변할 뿐입니다. 이 기록에서 적응의 유용한 부분은 이동하는 "
+"중심이며, 편향 갱신이 효과가 있는 이유도 이것입니다. 이는 이 데이터에만 해당합니다. 태그와 반응 사이의 관계가 변하는 경우에는 커널 부분의 역할이 더 커집니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Watching the model age"
+msgstr "모형의 노후화 지켜보기"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap shows how far the model has moved from the training model. It starts at 3, "
+"the number of components, and it changes when a laboratory value arrives. Its trace also shows "
+"whether :math:`\\mu` is too large: if the overlap jumps up and down from one laboratory value to "
+"the next, the model follows the single samples, and not only the slow drift."
+msgstr ""
+"부분공간 겹침은 모형이 훈련 모형에서 얼마나 멀어졌는지 보여 줍니다. 이 값은 성분의 수인 3에서 시작하며, 실험실 값이 들어올 때 변합니다. 그 궤적은 "
+":math:`\\mu`\\ 가 너무 큰지도 보여 줍니다. 실험실 값이 하나 들어올 때마다 겹침이 오르내리면, 모형은 느린 드리프트뿐 아니라 개별 표본도 따라가고 있는 것입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap against time for two adaptation rates. With mu = 0.01 it falls in steps from "
+"3 to about 2 in the first 13 months, drops to 1.1 between months 17 and 20, and returns to 1.9. "
+"With mu = 0.10 it falls to about 2 within the first months and then jumps up and down between 1 "
+"and 2.5."
+msgstr ""
+"두 가지 적응률에 대한 시간에 따른 부분공간 겹침. mu = 0.01이면 처음 13개월 동안 3에서 약 2까지 계단 모양으로 내려가고, 17개월과 20개월 사이에 1.1로 "
+"떨어졌다가 1.9로 돌아옵니다. mu = 0.10이면 처음 몇 달 안에 약 2로 내려간 다음 1과 2.5 사이에서 오르내립니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap of the adaptive model with :math:`\\mu = 0.01` (blue) and with a ten times "
+"larger value (orange). The flat stretch between months 17 and 20 has no laboratory values."
+msgstr ""
+":math:`\\mu = 0.01`\\ 일 때(파란색)와 그 열 배일 때(주황색)의 적응형 모형의 부분공간 겹침. 17개월과 20개월 사이의 평평한 구간에는 실험실 값이 "
+"없습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Choosing the adaptation settings"
+msgstr "적응 설정의 선택"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A natural way to score an on-line model is its **one-step-ahead prediction error**: at each "
+"laboratory sample, predict with the model as it stands from past data only, then reveal the value "
+"and let the model learn from it. This is also called the *prequential* error, from \"predictive "
+"sequential\". It is large when the model adapts too slowly, as a bias returns, and when it adapts "
+"too quickly, as the predictions become noisy."
+msgstr ""
+"온라인 모형을 평가하는 자연스러운 방법은 **한 단계 앞 예측오차**\\ (*one-step-ahead prediction error*)입니다. 실험실 시료마다, 과거 "
+"데이터만으로 얻은 그 시점의 모형으로 예측한 다음, 실제 값을 알려 주어 모형이 그 값에서 학습하게 합니다. 이는 *prequential* 오차라고도 하며, "
+"\"predictive sequential\"(예측적 순차)에서 나온 말입니다. 모형이 너무 느리게 적응하면 편향이 다시 생기므로 이 오차가 커지고, 너무 빠르게 적응하면 "
+"예측값에 잡음이 많아지므로 역시 커집니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Choose the settings on other samples than those that judge the final model. Here they are chosen "
+"on the samples between the training and the testing data. Each panel changes one adaptation rate, "
+"and keeps the others at their chosen values:"
+msgstr ""
+"설정은 최종 모형을 평가하는 표본이 아닌 다른 표본으로 선택하십시오. 여기서는 훈련 데이터와 시험 데이터 사이에 있는 표본으로 선택합니다. 각 패널에서는 적응률 하나를 바꾸고 "
+"나머지는 선택한 값으로 유지합니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Three panels of the RMSEP before the testing data against one adaptation rate each. The rate of "
+"the tag centre has a flat minimum of 5.6 kPa between 0.001 and 0.003. The rate of the centre of "
+"the laboratory value falls from 7.5 kPa at 0.06 to 5.6 kPa at 0.25, and stays there. The "
+"forgetting factor makes no difference between 0.001 and 0.1."
+msgstr ""
+"각각 적응률 하나에 대해 시험 데이터 이전의 RMSEP를 나타낸 세 패널. 태그 중심의 적응률은 0.001과 0.003 사이에서 5.6 kPa의 평평한 최솟값을 가집니다. "
+"실험실 값의 중심의 적응률에서는 RMSEP가 0.06에서의 7.5 kPa부터 0.25에서의 5.6 kPa까지 내려간 다음 그대로 유지됩니다. 망각 인자는 0.001과 0.1 "
+"사이에서 아무런 차이를 만들지 않습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"One-step-ahead RMSEP on the samples before the testing data, as each adaptation rate is changed "
+"around its chosen value (orange dotted line)."
+msgstr "각 적응률을 선택한 값(주황색 점선) 주위에서 바꿀 때, 시험 데이터 이전의 표본에서 구한 한 단계 앞 RMSEP."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The centring rate of the laboratory value matters most. There is only one value every few days, so"
+" a slow rate takes weeks to follow a change. The centring rate of the tags has a flat minimum. A "
+"slower centre falls behind the process; a faster one follows the normal variation of the tags, "
+"which is the information that the model predicts from. The rate :math:`\\mu` of the kernel makes "
+"no difference here. All these errors are larger than the 3.4 kPa of the static model on the same "
+"samples: while the process does not move, adaptation only adds scatter."
+msgstr ""
+"실험실 값의 중심화 적응률이 가장 중요합니다. 값이 며칠에 하나뿐이므로, 적응률이 작으면 변화를 따라가는 데 몇 주가 걸립니다. 태그의 중심화 적응률에서는 최솟값 부근이 "
+"평평합니다. 중심이 더 느리게 움직이면 공정에 뒤처지고, 더 빠르게 움직이면 태그의 정상적인 변동을 따라가는데, 그 변동이 바로 모형이 예측에 사용하는 정보입니다. 커널의 "
+"적응률 :math:`\\mu`\\ 는 여기서 아무런 차이를 만들지 않습니다. 이 오차들은 모두 같은 표본에서 정적 모형의 오차인 3.4 kPa보다 큽니다. 공정이 이동하지 않는"
+" 동안에는 적응이 흩어짐을 더할 뿐입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Features or adaptation: a first-principles view"
+msgstr "특징인가 적응인가: 기본 원리의 관점"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Can better *features* make the static model hold for longer? The vapour pressure of a hydrocarbon "
+"stream is set by its composition. Composition is not measured, but it shows in the temperatures "
+"and the pressure of the column together, through a Clausius-Clapeyron relation, in which the "
+"logarithm of the pressure varies with the inverse absolute temperature. We try three groups of "
+"features:"
+msgstr ""
+"더 나은 **특징**\\ (*features*, 태그에서 계산하여 만든 변수)을 사용하면 정적 모형이 더 오래 유효할 수 있을까요? 탄화수소 흐름의 증기압은 그 조성으로 "
+"결정됩니다. 조성은 측정하지 않지만, 증류탑의 온도와 압력에 함께 나타납니다. 이는 압력의 로그가 절대온도의 역수에 따라 변하는 클라우지우스-클라페이론 관계를 통해서입니다. 세"
+" 그룹의 특징을 시험해 봅니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the difference between each column temperature and the average of all of them;"
+msgstr "증류탑의 각 온도와 모든 온도의 평균 사이의 차이"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "ratios of the flows, such as the reflux ratio;"
+msgstr "환류비와 같은 유량의 비"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the product of the logarithm of the pressure and the inverse bottom temperature."
+msgstr "압력의 로그와 탑 아래쪽 온도의 역수의 곱"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The ratios need care: each divides by a flow held above a small minimum, because a raw ratio "
+"diverges when a flow is near zero, and one such value would distort the fit."
+msgstr ""
+"비를 사용할 때는 주의가 필요합니다. 각각의 비에서는 유량이 작은 최솟값보다 작아지지 않게 하여 나눕니다. 유량이 영에 가까우면 원래의 비는 발산하며, 그런 값이 하나만 있어도"
+" 적합이 왜곡되기 때문입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With all three groups the RMSEP on the testing data falls from 12.6 to 11.2 kPa. That gain is "
+"small beside the one from a bias update, and it does not come from new information. It comes from "
+"the temperature differences. Each of them is a linear combination of temperatures that the model "
+"already has, so they cannot tell the model anything new: they only give the temperatures more "
+"weight, as 13 more columns of an autoscaled :math:`\\mathbf{X}`. The ratios and the product are "
+"the features that a linear model cannot form from the tags, and they change little."
+msgstr ""
+"세 그룹을 모두 사용하면 시험 데이터에서의 RMSEP가 12.6에서 11.2 kPa로 줄어듭니다. 이 개선은 편향 갱신에서 얻는 개선에 비하면 작으며, 새로운 정보에서 나온 "
+"것도 아닙니다. 이는 온도 차이에서 나온 것입니다. 각각의 온도 차이는 모형에 이미 있는 온도들의 선형결합이므로, 모형에 새로운 것을 알려 줄 수 없습니다. 자동 척도화한 "
+":math:`\\mathbf{X}`\\ 에 13개의 열이 추가되어 온도의 비중이 커질 뿐입니다. 유량의 비와 압력 및 온도의 곱은 선형 모형이 태그에서 만들어 낼 수 없는 "
+"특징이지만, 거의 아무것도 바꾸지 않습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The gain also depends on the number of components:"
+msgstr "이 개선은 성분의 수에 따라서도 달라집니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With two components the model with the extra features is the worse of the two. When an improvement"
+" comes and goes with a setting like this, do not build on it. A useful check is to add columns of "
+"random numbers instead, several times, and see how much the error changes without any information "
+"at all:"
+msgstr ""
+"성분이 두 개이면 특징을 추가한 모형이 둘 가운데 더 나쁩니다. 개선이 이처럼 설정에 따라 나타났다 사라졌다 하면 그것을 근거로 삼지 마십시오. 유용한 확인 방법은 그 대신 "
+"난수로 된 열을 여러 번 추가해 보고, 정보가 전혀 없을 때 오차가 얼마나 변하는지 보는 것입니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The random columns have a second use. They carry no information, so they give a reference level "
+"for the Variable Importance in Projection (VIP), which summarises how much each tag contributes to"
+" the prediction (Wold, Johansson and Cocchi, *3D QSAR in Drug Design*, ESCOM, 1993). A tag whose "
+"VIP is below that of the best random column is a candidate to drop. One draw is not enough, "
+"because the best random column differs from draw to draw:"
+msgstr ""
+"난수 열에는 두 번째 쓸모가 있습니다. 난수 열에는 정보가 없으므로, 각 태그가 예측에 얼마나 기여하는지를 요약하는 투영 변수 중요도(VIP, *Variable "
+"Importance in Projection*)의 기준 수준이 됩니다(Wold, Johansson, Cocchi, *3D QSAR in Drug Design*, ESCOM, "
+"1993). VIP가 가장 좋은 난수 열의 VIP보다 낮은 태그는 제외할 후보입니다. 가장 좋은 난수 열은 뽑을 때마다 다르므로 한 번만 뽑는 것으로는 충분하지 않습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Check such a list against what you know of the process before you drop anything. Two of these four"
+" are measurements of the pressure, which a model of the vapour pressure may need once the column "
+"operates at another pressure than during training."
+msgstr ""
+"무엇이든 제외하기 전에, 이러한 목록을 공정에 대해 알고 있는 것과 비교하여 확인하십시오. 이 네 개 가운데 두 개는 압력 측정값입니다. 증류탑을 훈련 때와 다른 압력에서 "
+"운전하게 되면 증기압의 모형에 이 값이 필요할 수 있습니다."
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On this record the bias update is the simplest correction, and it has the smallest error. Two "
+"cautions apply to any sensor that corrects itself. First, hold back the updates during shutdowns "
+"and transitions, so that the sensor does not learn from operation that it is not meant to "
+"describe. Second, an updated sensor follows the process, so a fault that develops slowly can look "
+"like drift, and be corrected away. Keep the monitoring charts of the fixed training model beside "
+"it: they still show that the process has moved."
+msgstr ""
+"이 기록에서 편향 갱신은 가장 간단한 보정이며 오차도 가장 작습니다. 스스로 보정하는 모든 센서에는 두 가지 주의할 점이 있습니다. 첫째, 가동 중지와 전환 중에는 갱신을 "
+"보류하여, 센서가 나타내려는 것이 아닌 운전에서 학습하지 않게 하십시오. 둘째, 갱신되는 센서는 공정을 따라가므로, 천천히 진행되는 이상이 드리프트처럼 보여 보정되어 없어질 수"
+" 있습니다. 고정된 훈련 모형의 관리도를 그 옆에 함께 유지하십시오. 그 관리도는 공정이 이동했다는 것을 계속 보여 줍니다."

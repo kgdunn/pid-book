@@ -1,0 +1,64 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/uniform-distribution.rst
+msgid "Uniform distribution"
+msgstr "Uniforme verdeling"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`uniform distribution` arises when an observation's value is equally as likely to occur "
+"as all the other options of the recorded values. The classic example are dice: each face of a die "
+"is equally as likely to show up as any of the other faces. This forms a :index:`discrete, uniform "
+"distribution <single: uniform distribution; discrete>`."
+msgstr ""
+"Een :index:`uniforme verdeling <uniform distribution>` ontstaat als elke mogelijke waarde van een "
+"waarneming even waarschijnlijk is. Het klassieke voorbeeld zijn dobbelstenen: elke zijde van een "
+"dobbelsteen heeft evenveel kans om boven te komen als elke andere zijde. Dit is een "
+":index:`discrete uniforme verdeling <single: uniform distribution; discrete>`."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"The histogram for an event with 4 possible outcomes that are uniformly distributed is shown below."
+" Notice that the *sample* histogram will not necessarily have equal bar heights for all categories"
+" (bins), especially for small sample sizes."
+msgstr ""
+"Hieronder staat het histogram voor een gebeurtenis met 4 mogelijke uitkomsten die uniform verdeeld"
+" zijn. Merk op dat het histogram van een *steekproef* niet noodzakelijk voor alle categorieën "
+"(klassen) even hoge staven heeft, vooral bij een kleine steekproefomvang."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A bar plot of the number of defects of four types, for 1000 defects in total: 244 of type A, 256 "
+"of type B, 246 of type C and 254 of type D. The four bars have almost the same height, but not "
+"exactly."
+msgstr ""
+"Een staafdiagram van het aantal defecten van vier typen, voor in totaal 1000 defecten: 244 van "
+"type A, 256 van type B, 246 van type C en 254 van type D. De vier staven zijn bijna even hoog, "
+"maar niet precies."
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"You can simulate uniformly distributed random numbers in most software packages. As an example, to"
+" generate 50 uniformly distributed random *integers* between 2 and 10, inclusive:"
+msgstr ""
+"In de meeste softwarepakketten kunt u uniform verdeelde toevalsgetallen simuleren. Zo genereert u "
+"bijvoorbeeld 50 uniform verdeelde willekeurige *gehele getallen* van 2 tot en met 10:"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when"
+" there is equal probability of every measurement occurring within a given lower- and upper-bound. "
+"This sort of phenomenon is not often found in practice. Usually, continuous measurements follow "
+"some other distribution, of which we will discuss the normal and :math:`t`-distribution next."
+msgstr ""
+"Een :index:`continue uniforme verdeling <single: uniform distribution; continuous>` ontstaat als "
+"elke meting tussen een gegeven ondergrens en bovengrens even waarschijnlijk is. Zoiets komt in de "
+"praktijk niet vaak voor. Meestal volgen continue metingen een andere verdeling; daarvan bespreken "
+"we hierna de normale verdeling en de :math:`t`-verdeling."

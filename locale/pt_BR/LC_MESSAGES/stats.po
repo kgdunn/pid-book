@@ -1,0 +1,171 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: stats.rst
+msgid "Readership statistics"
+msgstr "Estatísticas de leitura"
+
+#: stats.rst
+msgid ""
+"This page shows aggregated, anonymous readership for the HTML edition of the book. The numbers "
+"come from the server access logs, so they include readers who block JavaScript trackers, and are "
+"bucketed into daily unique-IP counts per page. The IPs are discarded after aggregation; only the "
+"daily counts survive. The same dataset feeds the small sparkline you see in the sidebar of every "
+"page."
+msgstr ""
+"Esta página mostra dados agregados e anônimos sobre a leitura da edição HTML do livro. Os números "
+"vêm dos registros de acesso do servidor, portanto incluem os leitores que bloqueiam rastreadores "
+"em JavaScript, e são agrupados em contagens diárias de IPs únicos por página. Os IPs são "
+"descartados depois da agregação; só as contagens diárias são mantidas. O mesmo conjunto de dados "
+"alimenta o minigráfico (*sparkline*) que você vê na barra lateral de cada página."
+
+#: stats.rst
+msgid "See :ref:`privacy` for what is and isn't collected."
+msgstr "Consulte :ref:`privacy` para saber o que é e o que não é coletado."
+
+#: stats.rst
+msgid ""
+"Only the pages of the current edition of the book are counted. The data also records addresses "
+"that are not pages, such as a mistyped link, and pages that have since been removed. Those are "
+"left out of every figure on this page."
+msgstr ""
+"Só são contadas as páginas da edição atual do livro. Os dados também registram endereços que não "
+"são páginas, como um link digitado com erro, e páginas que já foram removidas. Eles ficam de fora "
+"de todos os números desta página."
+
+#: stats.rst
+msgid ""
+"All the figures count **complete days only**. The nightly aggregator runs in the small hours, so "
+"the current day is still being logged when it runs; publishing it would put a partial count at the"
+" right-hand edge of every chart. The most recent day shown is therefore yesterday."
+msgstr ""
+"Todos os números contam **somente dias completos**. O programa noturno que agrega os dados é "
+"executado de madrugada, portanto o dia atual ainda está sendo registrado quando ele é executado; "
+"publicá-lo colocaria uma contagem parcial na borda direita de todos os gráficos. Por isso, o dia "
+"mais recente mostrado é ontem."
+
+#: stats.rst
+msgid "Daily reads, and the window of days to look at"
+msgstr "Leituras diárias e a janela de dias a examinar"
+
+#: stats.rst
+msgid ""
+"Total reads per day across the whole book, for the last 180 days. Each daily bucket de-duplicates "
+"by IP, so two visits from the same reader on the same day count once."
+msgstr ""
+"Total de leituras por dia no livro inteiro, nos últimos 180 dias. Cada contagem diária considera "
+"cada IP uma única vez, portanto duas visitas do mesmo leitor no mesmo dia contam como uma."
+
+#: stats.rst
+msgid ""
+"Drag the two handles on the horizontal axis, or use the buttons, to select a window of days. The "
+"window is shaded in the chart, and the summary and the three tables below the chart describe that "
+"window."
+msgstr ""
+"Arraste as duas alças no eixo horizontal, ou use os botões, para selecionar uma janela de dias. A "
+"janela aparece sombreada no gráfico, e o resumo e as três tabelas abaixo do gráfico descrevem essa"
+" janela."
+
+#: stats.rst
+msgid "Summary of the window"
+msgstr "Resumo da janela"
+
+#: stats.rst
+msgid "Pages that changed most in the window"
+msgstr "Páginas que mais mudaram na janela"
+
+#: stats.rst
+msgid ""
+"When the reads in the window are higher or lower than on the other days, this table shows which "
+"pages account for the difference."
+msgstr ""
+"Quando as leituras na janela são mais altas ou mais baixas do que nos outros dias, esta tabela "
+"mostra quais páginas respondem pela diferença."
+
+#: stats.rst
+msgid ""
+"For each page, the reads in the window are compared with the reads that the page would have had "
+"there at the daily rate it had on the other days of the 180. The *change* is the difference "
+"between the two, in reads and as a percentage. The changes of all the pages add up to the change "
+"for the whole book, so the table lists the 10 pages that contribute most to it, in either "
+"direction."
+msgstr ""
+"Para cada página, as leituras na janela são comparadas com as leituras que a página teria tido "
+"nesse período com a taxa diária que teve nos outros dias dos 180. A *mudança* é a diferença entre "
+"as duas, em leituras e em porcentagem. As mudanças de todas as páginas somam a mudança do livro "
+"inteiro; por isso, a tabela lista as 10 páginas que mais contribuem para ela, em qualquer direção."
+
+#: stats.rst
+msgid ""
+"A rise that is spread over the whole book gives every page about the same percentage. A page whose"
+" percentage is far from that of the other pages has a cause of its own, such as a new link to it "
+"from another site."
+msgstr ""
+"Um aumento distribuído por todo o livro dá a todas as páginas aproximadamente a mesma porcentagem."
+" Uma página cuja porcentagem está longe da porcentagem das outras páginas tem uma causa própria, "
+"como um novo link para ela em outro site."
+
+#: stats.rst
+msgid "Most-read pages in the window"
+msgstr "Páginas mais lidas na janela"
+
+#: stats.rst
+msgid ""
+"The 20 pages with the most reads in the window. Page names are the Sphinx page identifiers (e.g. "
+"``data-visualization/box-plots``); click through to read them. The small chart in each row is that"
+" page's daily reads over the 180 days, with the window shaded."
+msgstr ""
+"As 20 páginas com mais leituras na janela. Os nomes das páginas são os identificadores das páginas"
+" no Sphinx (por exemplo, ``data-visualization/box-plots``); clique neles para ler as páginas. O "
+"pequeno gráfico em cada linha mostra as leituras diárias daquela página nos 180 dias, com a janela"
+" sombreada."
+
+#: stats.rst
+msgid "Least-read pages in the window"
+msgstr "Páginas menos lidas na janela"
+
+#: stats.rst
+msgid ""
+"The 10 pages with the *fewest* reads in the window, lowest first. Pages with the same number of "
+"reads in the window are ordered by their reads over the 180 days. Useful for spotting sections "
+"that may need clearer links, better discoverability, or a refresh."
+msgstr ""
+"As 10 páginas com *menos* leituras na janela, começando pela menor contagem. As páginas com o "
+"mesmo número de leituras na janela são ordenadas pelas suas leituras nos 180 dias. Isso é útil "
+"para identificar seções que podem precisar de links mais claros, de ser mais fáceis de encontrar "
+"ou de uma atualização."
+
+#: stats.rst
+msgid ""
+"Pages with **zero** hits in the 180 days do not appear in ``sparklines.json`` and therefore never "
+"reach this table. So this is \"least-read pages that got at least one reader\", not \"unread "
+"pages\". To find truly unread pages, diff the Sphinx page list against the JSON keys (see "
+"``docs/telemetry/operations.md``)."
+msgstr ""
+"As páginas com **zero** acessos nos 180 dias não aparecem em ``sparklines.json`` e, portanto, "
+"nunca chegam a esta tabela. Trata-se, então, de \"páginas menos lidas que tiveram pelo menos um "
+"leitor\", e não de \"páginas não lidas\". Para encontrar as páginas que realmente não foram lidas,"
+" compare a lista de páginas do Sphinx com as chaves do JSON (veja "
+"``docs/telemetry/operations.md``)."
+
+#: stats.rst
+msgid "Raw data"
+msgstr "Dados brutos"
+
+#: stats.rst
+msgid ""
+"Every number on this page comes from a single public JSON file: "
+"`learnche.org/_stats/sparklines.json <https://learnche.org/_stats/sparklines.json>`_. The wider "
+"GoAccess dashboard (`learnche.org/_stats/ <https://learnche.org/_stats/>`_) shows the same "
+"pageviews plus referrers, devices, and country breakdowns."
+msgstr ""
+"Todos os números desta página vêm de um único arquivo JSON público: "
+"`learnche.org/_stats/sparklines.json <https://learnche.org/_stats/sparklines.json>`__. O painel "
+"mais amplo do GoAccess (`learnche.org/_stats/ <https://learnche.org/_stats/>`__) mostra as mesmas "
+"visualizações de página e também os sites de origem, os dispositivos e a distribuição por país."

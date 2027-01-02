@@ -1,0 +1,123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Other types of confidence intervals"
+msgstr "其他类型的置信区间"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"There are several other confidence intervals that you might come across in your career. We merely "
+"mention them here and don't cover their derivation. What is important is that you understand *how*"
+" to interpret a confidence interval.  Hopefully the previous discussion achieved that."
+msgstr "在工作中，您可能还会遇到其他几种置信区间。这里只是提到它们，不讨论它们的推导。重要的是，您要理解\\ **如何**\\ 解释置信区间。希望前面的讨论已经做到了这一点。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the variance"
+msgstr "方差的置信区间"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"This confidence interval finds a region in which the normal distribution's variance parameter, "
+":math:`\\sigma^2`, lies. The range is positive, since variance is a positive quantity. For "
+"reference, this range is:"
+msgstr "这种置信区间给出正态分布的方差参数 :math:`\\sigma^2` 所在的区域。这个范围是正的，因为方差是正的量。供参考，这个范围是："
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`n` is the number of samples"
+msgstr ":math:`n` 是样本的个数"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`S^2` is the sample variance"
+msgstr ":math:`S^2` 是样本方差"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` and :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}` are the values from "
+"the :math:`\\chi^2` distribution with :math:`n-1` degrees of freedom, having a cumulative area of "
+":math:`\\alpha/2` and :math:`1-\\alpha/2` respectively to their left. The smaller critical value, "
+":math:`\\chi^2_{n-1,\\, \\alpha/2}`, appears in the denominator of the upper bound."
+msgstr ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` 和 :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}` 是自由度为 :math:`n-1` 的 "
+":math:`\\chi^2` 分布的两个值，它们左侧的累积面积分别为 :math:`\\alpha/2` 和 :math:`1-\\alpha/2`\\ 。较小的临界值 "
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` 出现在上界的分母中。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`1-\\alpha`: is the level of confidence, usually 95%, so :math:`\\alpha = 0.05` in that "
+"case."
+msgstr ":math:`1-\\alpha`\\ ：置信水平，通常为 95%，此时 :math:`\\alpha = 0.05`\\ 。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the ratio of two variances"
+msgstr "两个方差之比的置信区间"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"One way to test whether we can pool (combine) two variances, taken from two different normal "
+"distributions, is to construct the ratio: :math:`\\dfrac{s^2_2}{s^2_1}`. We can construct a "
+"confidence interval for the ratio of the two population variances, and if this interval contains "
+"the value of 1.0, then the data give no evidence that the variances differ. With small samples "
+"this interval is wide, and it relies heavily on both samples being normally distributed."
+msgstr ""
+"对于取自两个不同正态分布的两个方差，检验能否把它们合并的一种方法是构造比值 :math:`\\dfrac{s^2_2}{s^2_1}`\\ "
+"。我们可以为两个总体方差之比构造置信区间；如果这个区间包含 1.0，那么数据就没有提供两个方差不同的证据。样本较小时，这个区间很宽，并且它在很大程度上依赖于两个样本都服从正态分布。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"where we use :math:`F_{\\alpha/2, \\nu_1, \\nu_2}` to mean the point along the cumulative "
+":math:`F`-distribution which has area of :math:`\\alpha/2` using :math:`\\nu_1` degrees of freedom"
+" for estimating :math:`s_1` and :math:`\\nu_2` degrees of freedom for estimating :math:`s_2`. For "
+"example, the value of :math:`F_{0.05/2, 10, 20}` can be found from ``f.ppf(0.025, dfn=10, "
+"dfd=20)`` in ``scipy.stats`` as 0.2925. The point along the cumulative :math:`F`-distribution "
+"which has area of :math:`1-\\alpha/2` is denoted as :math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`,  and "
+":math:`1-\\alpha` is the level of confidence; :math:`\\alpha = 0.05` gives a 95% confidence level."
+msgstr ""
+"其中，\\ :math:`F_{\\alpha/2, \\nu_1, \\nu_2}` 表示累积 :math:`F` 分布上面积为 :math:`\\alpha/2` 的点，估计 "
+":math:`s_1` 所用的自由度为 :math:`\\nu_1`\\ ，估计 :math:`s_2` 所用的自由度为 :math:`\\nu_2`\\ 。例如，用 "
+"``scipy.stats`` 中的 ``f.ppf(0.025, dfn=10, dfd=20)`` 可以求得 :math:`F_{0.05/2, 10, 20}` 的值为 0.2925。累积 "
+":math:`F` 分布上面积为 :math:`1-\\alpha/2` 的点记为 :math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`\\ ，而 "
+":math:`1-\\alpha` 是置信水平；\\ :math:`\\alpha = 0.05` 对应 95% 的置信水平。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for proportions: the binomial proportion confidence interval"
+msgstr "比例的置信区间：二项比例置信区间"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Sometimes we measure the proportion of successes (passes). For example, if we take a sample of "
+":math:`n` independent items from our production line, and with an inspection system we can judge "
+"pass or failure. The proportion of passes is what is important, and we wish to construct a "
+"confidence region for the population *proportion*. This allows one to say the population "
+"proportion of passes lies between the given range. As in *the proportion of packaged pizzas with "
+"20 or more pepperoni slices is between 86 and 92\\%*."
+msgstr ""
+"有时我们测量的是成功（合格）的比例。例如，从生产线上抽取由 :math:`n` 个相互独立的产品组成的样本，并用检验系统判断它们合格还是不合格。重要的是合格的比例，我们希望为总体的\\ "
+"**比例**\\ 构造一个置信区域。这样就可以说，总体的合格比例位于给定的范围内。例如：\\ **在包装好的比萨饼中，意大利辣香肠片达到 20 片或更多的比例在 86 到 92\\% 之间**\\"
+" 。"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Incidentally, it is this confidence interval that is used in polls to judge the proportion of "
+"people that prefer a political party. One can run this confidence interval backwards and ask: how "
+"many independent people do I need to poll to achieve a population proportion that lies within a "
+"range of :math:`\\pm 2\\%`, 19 times out of 20?  The answer actually is function of the poll "
+"result!  But the worst case scenario is a split-poll, and that requires 2400 respondents. Both "
+"statements use the large-sample interval for a proportion, :math:`\\hat{p} \\pm c_n "
+"\\sqrt{\\hat{p}(1-\\hat{p})/n}`, where :math:`\\hat{p}` is the proportion in the sample of "
+":math:`n` and :math:`c_n = 1.96` at the 95% level. A half-width of :math:`E` then needs :math:`n ="
+" c_n^2\\,\\hat{p}(1-\\hat{p})/E^2` respondents, which is largest at :math:`\\hat{p} = 0.5`: "
+":math:`1.96^2 \\times 0.25 / 0.02^2 = 2401`."
+msgstr ""
+"顺便说一下，民意调查中正是用这种置信区间来判断支持某个政党的人所占的比例。也可以反过来使用这个置信区间，提出这样的问题：需要调查多少个相互独立的人，才能使所得的总体比例在 20 次中有 19 "
+"次位于 :math:`\\pm 2\\%` 的范围内？答案实际上取决于调查的结果！最坏的情况是支持率各占一半，这时需要 2400 名受访者。这两种说法都使用比例的大样本区间 "
+":math:`\\hat{p} \\pm c_n \\sqrt{\\hat{p}(1-\\hat{p})/n}`\\ ，其中 :math:`\\hat{p}` 是 :math:`n` "
+"人样本中的比例，在 95% 水平下 :math:`c_n = 1.96`\\ 。于是，要使半宽为 :math:`E`\\ ，就需要 :math:`n = "
+"c_n^2\\,\\hat{p}(1-\\hat{p})/E^2` 名受访者，这个数在 :math:`\\hat{p} = 0.5` 时最大：\\ :math:`1.96^2 \\times "
+"0.25 / 0.02^2 = 2401`\\ 。"

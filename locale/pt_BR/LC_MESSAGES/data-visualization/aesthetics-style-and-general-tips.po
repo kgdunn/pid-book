@@ -1,0 +1,617 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Topics of aesthetics and style"
+msgstr "Temas de estética e estilo"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"We cover these topics only briefly; :ref:`Tufte's books <visualization_references>` (see "
+":index:`Tufte <single: Tufte, Edward>`) contain remarkable examples that discuss effective use of "
+"colour for good contrast, varying line widths, and graph layout (e.g. let the data suggest the "
+"shape of the graphic, and otherwise make it wider than tall - an :index:`aspect ratio <pair: "
+"aspect ratio; visualization>` of about 1.5; and flow the graphics into the location in the text "
+"where discussed)."
+msgstr ""
+"Tratamos desses temas apenas brevemente; os :ref:`livros de Tufte <visualization_references>` "
+"(veja :index:`Tufte <single: Tufte, Edward>`) contêm exemplos notáveis sobre o uso eficaz da cor "
+"para obter um bom contraste, o uso de linhas de espessuras diferentes e a disposição dos gráficos "
+"(por exemplo, deixar que os dados sugiram a forma do gráfico e, quando não a sugerem, fazê-lo mais"
+" largo do que alto, com uma :index:`proporção entre largura e altura <pair: aspect ratio; "
+"visualization>` de cerca de 1,5; e colocar os gráficos no ponto do texto em que são discutidos)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Axes and frames"
+msgstr "Eixos e molduras"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Frames are the basic containers that surround the data and give context to our numbers. Here are "
+"some tips:"
+msgstr ""
+"As molduras são os elementos básicos que envolvem os dados e dão contexto aos números. Aqui estão "
+"algumas dicas:"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Use round numbers for the axis limits and tick marks."
+msgstr "Use números redondos para os limites dos eixos e para as marcas de graduação."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Generally, tighten the axes as much as possible, so that the space of the plot is used to show the"
+" data. A tight axis fills that space with whatever variation the data have, small or large, so the"
+" tick labels are what show the size of the variation. Two exceptions: bar plots, where the value "
+"axis must include zero, and comparison plots, described next."
+msgstr ""
+"De modo geral, coloque os limites dos eixos o mais perto possível dos dados, para que o espaço do "
+"gráfico seja usado para mostrar os dados. Um eixo assim preenche esse espaço com a variação que os"
+" dados têm, seja pequena ou grande; portanto, são os rótulos do eixo que mostram o tamanho da "
+"variação. Há duas exceções: os gráficos de barras, em que o eixo dos valores deve incluir o zero, "
+"e os gráficos de comparação, descritos a seguir."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"When showing comparison plots in which the reader compares magnitudes between panels, all axes "
+"must have the same minima and maxima: the reader then :ref:`compares positions on identical scales"
+" <visualization_ranking_of_judgements>`. The :ref:`figure below <visualization-axis-limits-own-"
+"and-shared>` shows two panels with their own limits and with the same limits."
+msgstr ""
+"Em gráficos de comparação, nos quais o leitor compara magnitudes entre painéis, todos os eixos "
+"devem ter os mesmos mínimos e máximos: assim, o leitor :ref:`compara posições em escalas idênticas"
+" <visualization_ranking_of_judgements>`. A :ref:`figura abaixo <visualization-axis-limits-own-and-"
+"shared>` mostra dois painéis com os seus próprios limites e com os mesmos limites."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Label every axis with its quantity and its unit, for example \"Room temperature [K]\"."
+msgstr ""
+"Identifique cada eixo com a sua grandeza e a sua unidade, por exemplo, \"Temperatura ambiente "
+"[K]\"."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code below draws two pressures of batch 54 of the :ref:`polymerization reactor <visualization-"
+"batch-panels>` twice: first each panel has its own limits, then both panels have the same limits."
+msgstr ""
+"O código abaixo desenha duas vezes duas pressões da batelada 54 do :ref:`reator de polimerização "
+"<visualization-batch-panels>`: primeiro, cada painel tem os seus próprios limites; depois, os dois"
+" painéis têm os mesmos limites."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Four panels in two rows, each a line against the sample number, from 1 to 100, for batch 54. In "
+"the top row the panel of Press-1 has an axis from about 0 to 1 and the panel of Press-2 an axis "
+"from about 0.83 to 1.00: both lines fill the height of their panels. In the bottom row both panels"
+" have an axis from about 0 to 1: the line of Press-1 is unchanged, and the line of Press-2 is "
+"nearly flat near the top of its panel."
+msgstr ""
+"Quatro painéis em duas linhas, cada um com uma curva em função do número da amostra, de 1 a 100, "
+"para a batelada 54. Na linha de cima, o painel de Press-1 tem um eixo de cerca de 0 a 1, e o "
+"painel de Press-2, um eixo de cerca de 0,83 a 1,00: as duas curvas preenchem a altura dos seus "
+"painéis. Na linha de baixo, os dois painéis têm um eixo de cerca de 0 a 1: a curva de Press-1 não "
+"muda, e a curva de Press-2 é quase horizontal, perto do topo do seu painel."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Two pressures of batch 54. In the top row each panel has its own limits: both trajectories fill "
+"the height of their panels, and only the tick labels show that ``Press-2`` moves over a much "
+"smaller range than ``Press-1``. In the bottom row both panels have the same limits, so the heights"
+" of the two trajectories can be compared. The top row shows the shape and the timing of each "
+"trajectory; the bottom row shows how far each one moves."
+msgstr ""
+"Duas pressões da batelada 54. Na linha de cima, cada painel tem os seus próprios limites: as duas "
+"trajetórias preenchem a altura dos seus painéis, e apenas os rótulos dos eixos mostram que "
+"``Press-2`` varia em um intervalo muito menor do que ``Press-1``. Na linha de baixo, os dois "
+"painéis têm os mesmos limites, de modo que as alturas das duas trajetórias podem ser comparadas. A"
+" linha de cima mostra a forma e o momento das mudanças de cada trajetória; a linha de baixo mostra"
+" quanto cada uma varia."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Colour"
+msgstr "Cor"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+":index:`Colour <pair: colour; visualization>` is very effective in all graphical charts. However, "
+"you must bear in mind that your readers might be :index:`colour-blind <single: colour-blindness>`,"
+" or the document might be read from a :index:`grayscale <single: grayscale>` printout, or viewed "
+"on an electronic device where colours are shown differently than you might intend."
+msgstr ""
+"A :index:`cor <pair: colour; visualization>` é muito eficaz em todos os gráficos. No entanto, você"
+" deve ter em mente que os seus leitores podem ser :index:`daltônicos <single: colour-blindness>`, "
+"que o documento pode ser lido em uma cópia impressa em :index:`escala de cinza <single: "
+"grayscale>` ou que ele pode ser visto em um dispositivo eletrônico que mostra as cores de forma "
+"diferente da que você pretendia."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Note also that a single standard colour progression does *not* exist. We often see dark blues and "
+"purples representing low numbers and reds the higher numbers, with greens, yellows and orange in-"
+"between. There are several such `colour schemes "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`_ - there isn't a universal "
+"standard. Widely used plotting packages, matplotlib and Plotly among them, now default to a colour"
+" scale designed to be *perceptually uniform*: equal steps in the data appear as equal steps in "
+"colour, the scale converts sensibly to grayscale, and it remains readable for colour-blind "
+"readers. Examples are the viridis and cividis colour maps that ship with matplotlib and Plotly, "
+"and the sequential ColorBrewer schemes of Harrower and Brewer (2003), listed in the "
+":ref:`references <visualization_references>`; the ColorBrewer website marks which of its schemes "
+"are safe for colour-blind readers and for photocopying. Avoid the older rainbow (or \"jet\") "
+"colour scale: its perceived brightness rises and falls along the scale, which creates bands and "
+"false boundaries that are not in the data. A grayscale axis, ranging from black to white, remains "
+"a safe progression for printed output."
+msgstr ""
+"Observe também que *não* existe uma única progressão de cores padrão. Com frequência vemos azuis-"
+"escuros e roxos para os números baixos e vermelhos para os números mais altos, com verdes, "
+"amarelos e laranja entre eles. Há vários `esquemas de cores "
+"<https://matplotlib.org/stable/users/explain/colors/colormaps.html>`__ desse tipo, mas não há um "
+"padrão universal. Pacotes gráficos muito usados, entre eles matplotlib e Plotly, adotam agora como"
+" padrão uma escala de cores projetada para ser *perceptualmente uniforme*: passos iguais nos dados"
+" aparecem como passos iguais na cor, a escala é convertida de forma adequada para escala de cinza "
+"e continua legível para leitores daltônicos. Exemplos são os mapas de cores viridis e cividis, "
+"incluídos no matplotlib e no Plotly, e os esquemas sequenciais ColorBrewer, de Harrower e Brewer "
+"(2003), citados nas :ref:`referências <visualization_references>`; o site do ColorBrewer indica "
+"quais dos seus esquemas são seguros para leitores daltônicos e para fotocópias. Evite a escala de "
+"cores mais antiga, a de arco-íris (ou \"jet\"): o brilho percebido aumenta e diminui ao longo da "
+"escala, o que cria faixas e fronteiras falsas que não estão nos dados. Uma escala de cinza, do "
+"preto ao branco, continua sendo uma progressão segura para material impresso."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Three rules cover most process plots:"
+msgstr "Três regras cobrem a maioria dos gráficos de processos:"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Match the colour scale to the data. An ordered quantity, such as a temperature, takes a "
+":index:`sequential scale <pair: sequential colour scale; visualization>`: one that runs from dark "
+"to light. A quantity with a meaningful reference, such as the deviation from a target, takes a "
+":index:`diverging scale <pair: diverging colour scale; visualization>`: two hues that leave a "
+"neutral middle, which is placed at the reference. Categories that have no order take distinct "
+"hues."
+msgstr ""
+"Escolha a escala de cores de acordo com os dados. Uma quantidade ordenada, como uma temperatura, "
+"pede uma :index:`escala sequencial <pair: sequential colour scale; visualization>`: uma escala que"
+" vai do escuro ao claro. Uma quantidade com uma referência que tem significado, como o desvio em "
+"relação a um valor-alvo, pede uma :index:`escala divergente <pair: diverging colour scale; "
+"visualization>`: dois matizes que partem de um meio neutro, que é colocado na referência. "
+"Categorias sem ordem pedem matizes distintos."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Draw the context in grey and the item under discussion in one colour."
+msgstr "Desenhe o contexto em cinza e o item em discussão em uma única cor."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Look at the plot as a reader with a :index:`colour-vision deficiency <single: colour-vision "
+"deficiency>` sees it, and in grayscale."
+msgstr ""
+"Veja o gráfico como o vê um leitor com uma :index:`deficiência de visão de cores <single: colour-"
+"vision deficiency>` e também em escala de cinza."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The code draws one tag of the :ref:`polymerization batches <visualization-batch-panels-in-"
+"context>`, the cooling-medium temperature, with a sequential scale and then with a diverging "
+"scale. Both scales are among the scientific colour maps described by Crameri, Shephard and Heron "
+"(2020), listed in the :ref:`references <visualization_references>`. Neither ships with Plotly, so "
+"each is given as 11 of its colours."
+msgstr ""
+"O código desenha um *tag* (variável medida do processo) das :ref:`bateladas de polimerização "
+"<visualization-batch-panels-in-context>`, a temperatura do meio de resfriamento, primeiro com uma "
+"escala sequencial e depois com uma escala divergente. As duas escalas estão entre os mapas de "
+"cores científicos descritos por Crameri, Shephard e Heron (2020), citados nas :ref:`referências "
+"<visualization_references>`. Nenhuma delas vem com o Plotly; por isso, cada uma é dada por 11 das "
+"suas cores."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Twelve panels in three rows and four columns. The columns show the cooling-medium temperature of "
+"55 batches as a heat map on a rainbow scale, as a heat map on a scale from dark blue to pale pink,"
+" its deviation from the average batch on a scale from blue through white to brown, and as lines "
+"with batch 54 in orange over grey. The rows show the panels in full colour, as simulated for a "
+"red-green colour-vision deficiency, and in grayscale. In grayscale the rainbow panel is dark at "
+"both ends of its scale and light in the middle."
+msgstr ""
+"Doze painéis em três linhas e quatro colunas. As colunas mostram a temperatura do meio de "
+"resfriamento de 55 bateladas como um mapa de calor em uma escala de arco-íris, como um mapa de "
+"calor em uma escala do azul-escuro ao rosa-claro, o seu desvio em relação à batelada média em uma "
+"escala do azul ao marrom, passando pelo branco, e como linhas, com a batelada 54 em laranja sobre "
+"cinza. As linhas de painéis mostram os gráficos em cores, como simulados para uma deficiência de "
+"visão de cores vermelho-verde, e em escala de cinza. Em escala de cinza, o painel de arco-íris é "
+"escuro nas duas extremidades da sua escala e claro no meio."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The cooling-medium temperature of the 55 batches, drawn four ways (the columns) and seen by three "
+"readers (the rows). In grayscale the rainbow scale is dark at both of its ends, so the highest and"
+" the lowest temperatures look alike; the sequential scale stays in order from dark to light in "
+"every row. The diverging scale shows the batches that end above the average, 50 to 55, in one hue "
+"and the batches below it in the other; in grayscale it shows the size of a deviation and not its "
+"sign. The last column is the :ref:`batch figure <visualization-batch-panels-in-context>` for this "
+"tag: batch 54 is darker than the grey, so it stays visible in grayscale. The middle row is "
+"simulated with the model of Machado, Oliveira and Fernandes (2009)."
+msgstr ""
+"A temperatura do meio de resfriamento das 55 bateladas, desenhada de quatro maneiras (as colunas) "
+"e vista por três leitores (as linhas). Em escala de cinza, a escala de arco-íris é escura nas duas"
+" extremidades; por isso, as temperaturas mais altas e as mais baixas parecem iguais. A escala "
+"sequencial se mantém em ordem, do escuro ao claro, em todas as linhas. A escala divergente mostra "
+"em um matiz as bateladas que terminam acima da média, de 50 a 55, e no outro as bateladas abaixo "
+"dela; em escala de cinza, ela mostra o tamanho de um desvio, mas não o seu sinal. A última coluna "
+"é a :ref:`figura das bateladas <visualization-batch-panels-in-context>` para esse *tag*: a "
+"batelada 54 é mais escura do que o cinza, portanto continua visível em escala de cinza. A linha do"
+" meio é simulada com o modelo de Machado, Oliveira e Fernandes (2009)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"See the :ref:`section on scatter plots <reference_to_use_of_colour>` for an example in which "
+"colour shows a fourth variable. That figure is a screenshot from the GapMinder website, kept as it"
+" was, and its colour scale is a rainbow scale; by the first rule, a sequential scale suits its "
+"variable, life expectancy."
+msgstr ""
+"Veja na :ref:`seção sobre gráficos de dispersão <reference_to_use_of_colour>` um exemplo em que a "
+"cor mostra uma quarta variável. Essa figura é uma captura de tela do site GapMinder, mantida como "
+"estava, e a sua escala de cores é uma escala de arco-íris; de acordo com a primeira regra, uma "
+"escala sequencial é adequada para a sua variável, a expectativa de vida."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "General summary: revealing complex data graphically"
+msgstr "Resumo geral: mostrar dados complexos graficamente"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"There is no generic advice that applies in every instance. These tips are useful, though, in most "
+"cases:"
+msgstr ""
+"Não há um conselho genérico que se aplique a todos os casos. Estas dicas, porém, são úteis na "
+"maioria deles:"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"If the question you want answered is about the relationship between two variables, show that "
+"relationship (the most effective way is with bivariate scatter plots), keeping in mind that a "
+"scatter plot shows association: the most reliable way to establish causality is a :ref:`designed "
+"experiment <SECTION-design-analysis-experiments>`. If trying to answer a question with "
+"alternatives, show comparisons (with :index:`tiles of plots <pair: small multiples; "
+"visualization>` or a simple table)."
+msgstr ""
+"Se a pergunta que você quer responder é sobre a relação entre duas variáveis, mostre essa relação "
+"(a maneira mais eficaz é com gráficos de dispersão bivariados), lembrando que um gráfico de "
+"dispersão mostra associação: a maneira mais confiável de estabelecer causalidade é um "
+":ref:`experimento planejado <SECTION-design-analysis-experiments>`. Se você está tentando "
+"responder a uma pergunta com alternativas, mostre comparações (com :index:`vários gráficos "
+"pequenos lado a lado <pair: small multiples; visualization>` ou uma tabela simples)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Words and graphics belong together. Add labels to plots for outliers, and explain interesting "
+"points. Add equations and even small summary tables on top of your plots. Remember that a graph "
+"should be like a paragraph of text, not necessarily just a graphical display of numbers that you "
+"discuss later on."
+msgstr ""
+"Palavras e gráficos devem ficar juntos. Acrescente rótulos aos gráficos para os valores atípicos e"
+" explique os pontos interessantes. Acrescente equações e até pequenas tabelas de resumo sobre os "
+"gráficos. Lembre-se de que um gráfico deve ser como um parágrafo de texto, e não necessariamente "
+"apenas uma representação gráfica de números que você discute mais adiante."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A title or a caption tells the reader what to see in the plot, so the plot must show what the "
+"title or the caption claims. A reader often takes the message of a plot from its title. In a study"
+" of two charts, each shown under one of two titles that emphasized different variables of the same"
+" chart, the readers wrote down the main message afterwards. Of the 101 messages that took a side, "
+"77 took the side of the title that the reader had seen, and at least 80% of the readers rated the "
+"information as neutral (Kong, Liu and Karahalios, 2018, in the :ref:`references "
+"<visualization_references>`). Both charts were on political topics, and the authors of the study "
+"do not extend its result to other topics or to other types of plot. In the :ref:`stock-price "
+"figure <visualization-apple-stock>`, the title of the first panel states a conclusion from two "
+"months of data, and the later panels show the longer record against which the reader can check it."
+" An :ref:`exercise <visualization_one_plot_two_titles>` shows one plot under two titles."
+msgstr ""
+"Um título ou uma legenda de figura diz ao leitor o que ver no gráfico; por isso, o gráfico precisa"
+" mostrar o que o título ou a legenda afirma. Muitas vezes, o leitor tira do título a mensagem do "
+"gráfico. Em um estudo com dois gráficos, cada um mostrado com um de dois títulos que enfatizavam "
+"variáveis diferentes do mesmo gráfico, os leitores escreveram depois a mensagem principal. Das 101"
+" mensagens que tomaram partido, 77 ficaram do lado do título que o leitor tinha visto, e pelo "
+"menos 80% dos leitores classificaram a informação como neutra (Kong, Liu e Karahalios, 2018, nas "
+":ref:`referências <visualization_references>`). Os dois gráficos tratavam de temas políticos, e os"
+" autores do estudo não estendem o resultado a outros temas nem a outros tipos de gráfico. Na "
+":ref:`figura do preço das ações <visualization-apple-stock>`, o título do primeiro painel "
+"apresenta uma conclusão tirada de dois meses de dados, e os painéis seguintes mostram o registro "
+"mais longo, com o qual o leitor pode verificá-la. Um :ref:`exercício "
+"<visualization_one_plot_two_titles>` mostra um mesmo gráfico com dois títulos."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Avoid obscure coding on the graph. Don't label points as \"A\", \"B\", \"C\", .... and then put a "
+"legend: \"A: grade TK133\", \"B: grade RT231\", \"C: grade TK134\". Just put the labels directly "
+"on the plot."
+msgstr ""
+"Evite códigos obscuros no gráfico. Não identifique os pontos como \"A\", \"B\", \"C\", .... para "
+"depois colocar uma legenda: \"A: grau TK133\", \"B: grau RT231\", \"C: grau TK134\". Coloque os "
+"rótulos diretamente no gráfico."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A variable that is shown by colour, by the size of a marker or by the style of a line needs a "
+"legend, which gives the unit when the variable is a quantity. For a few lines or groups, a name "
+"next to each one replaces the legend, as in the :ref:`plot of three trajectories <visualization-"
+"three-trajectories-one-axis>`."
+msgstr ""
+"Uma variável mostrada pela cor, pelo tamanho de um marcador ou pelo estilo de uma linha precisa de"
+" uma legenda, que indica a unidade quando a variável é uma quantidade. Quando há poucas linhas ou "
+"poucos grupos, um nome ao lado de cada um substitui a legenda, como no :ref:`gráfico de três "
+"trajetórias <visualization-three-trajectories-one-axis>`."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Do not assume your audience is ignorant and won't understand a complex plot. Conversely, don't try"
+" to enliven a plot with decorations and unnecessary graphics (flip through a copy of almost any "
+"weekly news magazine for examples of this sort of embellishment). As Tufte mentions more than once"
+" in his books, \"*If the statistics are boring, then you've got the wrong numbers.*\". The graph "
+"should stand on its own."
+msgstr ""
+"Não suponha que o seu público seja ignorante e não vá entender um gráfico complexo. Por outro "
+"lado, não tente dar vida a um gráfico com decorações e elementos gráficos desnecessários (folheie "
+"quase qualquer revista semanal de notícias para ver exemplos desse tipo de enfeite). Como Tufte "
+"diz mais de uma vez nos seus livros, \"*Se as estatísticas são entediantes, então você tem os "
+"números errados.*\". O gráfico deve ser compreensível por si só."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "When the graphics involve money and time, make sure you adjust the money for inflation."
+msgstr ""
+"Quando os gráficos envolverem dinheiro e tempo, não deixe de corrigir os valores pela inflação."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize the :index:`data-ink ratio <pair: data-ink ratio; visualization>` = (ink for data) / "
+"(total ink for graphics). Maximizing this ratio, within reason, means you should (a) eliminate "
+"nondata ink and (b) erase redundant data-ink."
+msgstr ""
+"Maximize a :index:`razão dados-tinta <pair: data-ink ratio; visualization>` (em inglês, *data-ink "
+"ratio*) = (tinta dos dados) / (tinta total do gráfico). Maximizar essa razão, dentro do razoável, "
+"significa que você deve (a) eliminar a tinta que não representa dados e (b) apagar a tinta "
+"redundante dos dados."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Maximize :index:`data density <pair: data density; visualization>`. Tufte `quotes a cartographer's"
+" figure <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/>`_ that "
+"the eye can resolve marks 0.1 mm apart: around 100 per linear centimeter (250 per linear inch) and"
+" around 10000 per square centimeter (60000 per square inch)."
+msgstr ""
+"Maximize a :index:`densidade de dados <pair: data density; visualization>`. Tufte `cita o dado de "
+"um cartógrafo <https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-"
+"tufte/>`__ de que o olho consegue distinguir marcas separadas por 0,1 mm: cerca de 100 por "
+"centímetro linear (250 por polegada linear) e cerca de 10.000 por centímetro quadrado (60.000 por "
+"polegada quadrada)."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Most of the plots in the later chapters of this book are one of this chapter's plots with one "
+"addition."
+msgstr ""
+"A maioria dos gráficos dos capítulos posteriores deste livro é um dos gráficos deste capítulo com "
+"um acréscimo."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"The plots of the later chapters: what each one is and the question it answers. The name of a plot "
+"is a link to where the book teaches it."
+msgstr ""
+"Os gráficos dos capítulos posteriores: o que é cada um e a pergunta a que responde. O nome de um "
+"gráfico é um link para o ponto do livro em que ele é ensinado."
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Plot"
+msgstr "Gráfico"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "What it is"
+msgstr "O que é"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "The question it answers"
+msgstr "A pergunta a que responde"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Histogram <univariate_histograms>`"
+msgstr ":ref:`Histograma <univariate_histograms>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Bars over the intervals of a numeric axis: the height of a bar is the number of values in its "
+"interval"
+msgstr ""
+"Barras sobre os intervalos de um eixo numérico: a altura de uma barra é o número de valores no seu"
+" intervalo"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "How are the values of one variable distributed?"
+msgstr "Como se distribuem os valores de uma variável?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Normal probability (q-q) plot <univariate_check_for_normality_qqplot>`"
+msgstr ":ref:`Gráfico de probabilidade normal (q-q) <univariate_check_for_normality_qqplot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A scatter plot of the sorted values against the quantiles of the normal distribution"
+msgstr "Um gráfico de dispersão dos valores ordenados em função dos quantis da distribuição normal"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Can the values be taken as normally distributed?"
+msgstr "Pode-se considerar que os valores têm distribuição normal?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Shewhart chart <monitoring_shewhart_chart>`"
+msgstr ":ref:`Carta de Shewhart <monitoring_shewhart_chart>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A time-series plot with a line at the target, an upper limit and a lower limit"
+msgstr ""
+"Um gráfico de séries temporais com uma linha no valor-alvo, um limite superior e um limite "
+"inferior"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the variable remain on target and within its limits?"
+msgstr "A variável permanece no valor-alvo e dentro dos seus limites?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`CUSUM chart <monitoring_CUSUM_charts>` and :ref:`EWMA chart <monitoring_EWMA>`"
+msgstr ":ref:`Carta CUSUM <monitoring_CUSUM_charts>` e :ref:`carta EWMA <monitoring_EWMA>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of a running summary of the samples: a cumulative sum of the deviations from "
+"the target, or a weighted moving average"
+msgstr ""
+"Um gráfico de séries temporais de um resumo acumulado das amostras: uma soma cumulativa dos "
+"desvios em relação ao valor-alvo ou uma média móvel ponderada"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Has the average moved away from the target by a small amount?"
+msgstr "A média se afastou um pouco do valor-alvo?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Residual plots <LS-investigating-an-existing-linear-model>`"
+msgstr ":ref:`Gráficos de resíduos <LS-investigating-an-existing-linear-model>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot, a time-series plot or a q-q plot of the residuals: the part of each observation "
+"that the model does not predict"
+msgstr ""
+"Um gráfico de dispersão, um gráfico de séries temporais ou um gráfico q-q dos resíduos: a parte de"
+" cada observação que o modelo não prediz"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"Is a pattern left in the residuals, so that an assumption of the least squares model does not "
+"hold?"
+msgstr ""
+"Resta algum padrão nos resíduos, de modo que uma suposição do modelo de mínimos quadrados não se "
+"cumpre?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Interaction plot <DOE-fig-interaction-plot-with-interaction>`"
+msgstr ":ref:`Gráfico de interação <DOE-fig-interaction-plot-with-interaction>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A line plot of the response against one factor, with one line for each level of a second factor"
+msgstr ""
+"Um gráfico de linhas da resposta em função de um fator, com uma linha para cada nível de um "
+"segundo fator"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Does the effect of one factor depend on the level of the other factor?"
+msgstr "O efeito de um fator depende do nível do outro fator?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Pareto plot <DOE-Pareto-plot>`"
+msgstr ":ref:`Gráfico de Pareto <DOE-Pareto-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A bar plot of the absolute values of the model's coefficients, sorted from the largest to the "
+"smallest"
+msgstr ""
+"Um gráfico de barras dos valores absolutos dos coeficientes do modelo, ordenados do maior para o "
+"menor"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which factors and interactions have the largest effects?"
+msgstr "Quais fatores e interações têm os maiores efeitos?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contour plot <DOE-RSM-contour-plot>`"
+msgstr ":ref:`Gráfico de contorno <DOE-RSM-contour-plot>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Two factors on the axes, with lines that join the settings of equal predicted response"
+msgstr ""
+"Dois fatores nos eixos, com linhas que unem os valores dos fatores que têm a mesma resposta "
+"predita"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which direction does the response improve, and where is its optimum?"
+msgstr "Em que direção a resposta melhora e onde está o seu ótimo?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Score plot <LVM_interpreting_scores>`"
+msgstr ":ref:`Gráfico de escores <LVM_interpreting_scores>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot of two scores; a score is one number that summarizes all the variables of an "
+"observation"
+msgstr ""
+"Um gráfico de dispersão de dois escores; um escore é um número que resume todas as variáveis de "
+"uma observação"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations are similar, which form clusters and which are unusual?"
+msgstr "Quais observações são semelhantes, quais formam grupos e quais são incomuns?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Loading plot <LVM_interpreting_loadings>`"
+msgstr ":ref:`Gráfico de cargas <LVM_interpreting_loadings>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A scatter plot or a bar plot of the loadings; a loading is the weight of one variable in a score"
+msgstr ""
+"Um gráfico de dispersão ou um gráfico de barras das cargas (*loadings*); uma carga é o peso de uma"
+" variável em um escore"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables are correlated, and which have the largest weights in a score?"
+msgstr "Quais variáveis estão correlacionadas e quais têm os maiores pesos em um escore?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`SPE plot <LVM-interpreting-SPE-residuals>`"
+msgstr ":ref:`Gráfico do SPE <LVM-interpreting-SPE-residuals>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot, with a limit, of the squared prediction error (SPE): a measure of how far each"
+" observation is from the model"
+msgstr ""
+"Um gráfico de séries temporais, com um limite, do erro quadrático de predição (SPE, do inglês "
+"*squared prediction error*): uma medida da distância de cada observação até o modelo"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which observations does the model not describe?"
+msgstr "Quais observações o modelo não descreve?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Contribution plot <LVM_contribution_plots>`"
+msgstr ":ref:`Gráfico de contribuições <LVM_contribution_plots>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "A bar plot with one bar for each variable"
+msgstr "Um gráfico de barras com uma barra para cada variável"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "Which variables make this observation unusual?"
+msgstr "Quais variáveis tornam esta observação incomum?"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ":ref:`Batch trajectories <APPS_batch_case_dupont>`"
+msgstr ":ref:`Trajetórias das bateladas <APPS_batch_case_dupont>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid ""
+"A time-series plot of one tag with one line for each batch, as in the :ref:`batch figure of this "
+"chapter <visualization-batch-panels-in-context>`"
+msgstr ""
+"Um gráfico de séries temporais de um *tag* com uma linha para cada batelada, como na :ref:`figura "
+"das bateladas deste capítulo <visualization-batch-panels-in-context>`"
+
+#: data-visualization/aesthetics-style-and-general-tips.rst
+msgid "In which tag, and at what time, does a batch differ from the other batches?"
+msgstr "Em qual *tag*, e em que momento, uma batelada difere das outras?"

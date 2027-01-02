@@ -806,7 +806,7 @@ msgid ""
 "494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
 "place of the ramps."
 msgstr ""
-"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"E\\. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
 "494-498, 1965. L'article qui a présenté l'approche de la désirabilité, avec des fonctions "
 "exponentielles à la place des rampes."
 

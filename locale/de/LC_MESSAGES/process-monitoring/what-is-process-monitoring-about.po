@@ -1,0 +1,399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What is process monitoring about?"
+msgstr "Worum geht es bei der Prozessüberwachung?"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Most industries have now realized that product quality is not an option. There was historical "
+"thinking that quality is the equivalent of \"gold-plating\" your product, but that has mostly "
+"fallen away. Product quality is not always a cost-benefit trade-off: it is beneficial to you in "
+"the long-term to improve your :index:`product quality`, and for your customers as well."
+msgstr ""
+"Die meisten Branchen haben inzwischen erkannt, dass man auf Produktqualität nicht verzichten kann."
+" Früher glaubte man, Qualität bedeute, ein Produkt unnötig aufwendig zu machen (\"vergolden\"), "
+"aber diese Ansicht ist weitgehend verschwunden. Produktqualität ist nicht immer ein Kompromiss "
+"zwischen Kosten und Nutzen: Langfristig ist es für Sie und auch für Ihre Kundschaft von Vorteil, "
+"Ihre :index:`Produktqualität <product quality>` zu verbessern."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As we spoke about in the :ref:`univariate review section <SECTION-univariate-review>`, good "
+"quality products (low variability) actually boost your profits by lowering costs in the long term."
+" You have lower costs when you *do not* have to scrap off-specification product, or have to rework"
+" bad product. You have increased long-term sales with more loyal customers and improved brand "
+"reputation as a reliable and consistent supplier."
+msgstr ""
+"Wie wir im :ref:`Abschnitt zur univariaten Statistik <SECTION-univariate-review>` besprochen "
+"haben, steigern Produkte von guter Qualität (geringe Variabilität) tatsächlich Ihren Gewinn, weil "
+"sie langfristig die Kosten senken. Die Kosten sind niedriger, wenn Sie Produkt außerhalb der "
+"Spezifikation *nicht* verschrotten und schlechtes Produkt nicht nacharbeiten müssen. Langfristig "
+"steigt der Umsatz, weil Ihre Kundschaft treuer ist und Ihre Marke einen besseren Ruf als "
+"zuverlässiger und beständiger Lieferant hat."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"An example that most people in North America can relate to is the rise in Asian car manufacturers'"
+" market share, at the expense of American manufacturers' market share. The market has the "
+"perception that Asian cars are more reliable than American cars and resale values reflect that. "
+"That is an illustration of how lack of variability in your product can benefit you."
+msgstr ""
+"Ein Beispiel, das den meisten Menschen in Nordamerika vertraut ist, ist der steigende Marktanteil "
+"der asiatischen Autohersteller auf Kosten des Marktanteils der amerikanischen Hersteller. Auf dem "
+"Markt gelten asiatische Autos als zuverlässiger als amerikanische, und die Wiederverkaufswerte "
+"spiegeln das wider. Dies veranschaulicht, wie Ihnen eine geringe Variabilität Ihres Produkts "
+"nützen kann."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In order to achieve this high level of final product quality, our systems should be producing low "
+"variability product at every step of the manufacturing process. Rather than wait till the end of "
+"the process to *discover* poor quality product, we should be monitoring, in real-time, the "
+"purchased raw materials and also the intermediate steps in our process. When we discover unusual "
+"variability the lofty aim is to make (permanent) process adjustments to avoid that variability "
+"from ever occurring again."
+msgstr ""
+"Um beim Endprodukt diese hohe Qualität zu erreichen, sollten unsere Systeme in jedem Schritt des "
+"Herstellungsprozesses Produkt mit geringer Variabilität erzeugen. Statt bis zum Ende des Prozesses"
+" zu warten und dort Produkt von schlechter Qualität zu *entdecken*, sollten wir die eingekauften "
+"Rohstoffe und auch die Zwischenschritte unseres Prozesses in Echtzeit überwachen. Wenn wir "
+"ungewöhnliche Variabilität entdecken, ist das anspruchsvolle Ziel, den Prozess (dauerhaft) so "
+"anzupassen, dass diese Variabilität nie wieder auftritt."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Notice here that process monitoring is not intended to be automatic feedback control. It has the "
+"same principles of quantifying unusual operation (errors) and reacting to them in some way, but "
+"the intention with *process monitoring* is:"
+msgstr ""
+"Beachten Sie, dass die Prozessüberwachung nicht als automatische Regelung gedacht ist. Beide "
+"beruhen auf denselben Grundsätzen, nämlich ungewöhnlichen Betrieb (Fehler) zu quantifizieren und "
+"in irgendeiner Weise darauf zu reagieren. Bei der *Prozessüberwachung* ist jedoch beabsichtigt,"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"that any process adjustments are **infrequent** [not frequently on a set cycle, as feedback "
+"control does],"
+msgstr ""
+"dass Prozessanpassungen **selten** sind [nicht häufig und in einem festen Takt, wie bei der "
+"Regelung],"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "these adjustments are made **manually** [not automatically with actuators],"
+msgstr ""
+"dass diese Anpassungen **von Hand** vorgenommen werden [nicht automatisch mit Stellgliedern],"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"and take place due to **special causes** [not due to regularly occurring process disturbances]."
+msgstr ""
+"und dass sie wegen **besonderer Ursachen** erfolgen [nicht wegen regelmäßig auftretender "
+"Störgrößen im Prozess]."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"As seen by the items in square brackets above, automatic :index:`feedback control` is applied "
+"continuously by computer systems and makes short-term, temporary changes to the system to keep it "
+"at the desired target (called the setpoint) in the face of process disturbances. Process "
+"monitoring is very different therefore to feedback control."
+msgstr ""
+"Wie die Angaben in eckigen Klammern oben zeigen, wird die automatische :index:`Regelung <feedback "
+"control>` (englisch *feedback control*) von Computersystemen ständig ausgeführt. Sie nimmt "
+"kurzfristige, vorübergehende Änderungen am System vor, um es trotz der Störgrößen im Prozess auf "
+"dem gewünschten Zielwert (Sollwert genannt) zu halten. Die Prozessüberwachung ist daher etwas ganz"
+" anderes als die Regelung."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that process monitoring is often called :index:`statistical process control` (SPC). This can "
+"lead to unnecessary confusion with process control, i.e. the design and implementation of feedback"
+" control, feed-forward control and other automated control systems. We will not use the term SPC, "
+"rather we will use the term *process monitoring*. The names \"control limits\" and \"control "
+"chart\" are kept where they appear, because they are the established names for these limits and "
+"charts."
+msgstr ""
+"Beachten Sie, dass die Prozessüberwachung oft :index:`statistische Prozesslenkung <statistical "
+"process control>` (SPC, englisch *statistical process control*) genannt wird. Das kann zu "
+"unnötiger Verwechslung mit der Prozessregelung führen, also mit dem Entwurf und der Umsetzung von "
+"Regelungen, Störgrößenaufschaltungen (englisch *feed-forward control*) und anderen automatischen "
+"Regelungs- und Steuerungssystemen. Wir verwenden den Begriff SPC nicht, sondern sprechen von "
+"*Prozessüberwachung*. Die Namen \"Eingriffsgrenzen\" (englisch *control limits*) und "
+"\"Regelkarte\" (englisch *control chart*) behalten wir dort bei, wo sie vorkommen, denn sie sind "
+"die etablierten Namen für diese Grenzen und Karten."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts"
+msgstr "Regelkarten"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"We use :index:`monitoring charts`, also called :index:`control charts`, to display and detect this"
+" unusual variability. A monitoring chart is a display of one value (variable), against time, or in"
+" sequence order. These time-based plots also show some additional information: usually a target "
+"value, and one or more limits lines are superimposed on the plot. The plots are most useful when "
+"displayed in real-time, or close to real-time. There are various technical ways to express what a "
+"monitoring chart does exactly, but a general definition is that a monitoring chart helps you "
+"detect outliers and other unusual time-based behaviour."
+msgstr ""
+"Wir verwenden :index:`Regelkarten <monitoring charts>` (englisch *monitoring charts* oder auch "
+":index:`control charts <control charts>`), um diese ungewöhnliche Variabilität darzustellen und zu"
+" erkennen. Eine Regelkarte stellt einen Wert (eine Variable) über der Zeit oder in der Reihenfolge"
+" seines Auftretens dar. Diese zeitbezogenen Diagramme zeigen auch zusätzliche Informationen: Meist"
+" sind ein Zielwert und eine oder mehrere Grenzlinien darübergelegt. Am nützlichsten sind die "
+"Diagramme, wenn sie in Echtzeit oder annähernd in Echtzeit angezeigt werden. Was eine Regelkarte "
+"genau leistet, lässt sich technisch auf verschiedene Weise ausdrücken. Allgemein gesagt hilft "
+"Ihnen eine Regelkarte, Ausreißer und anderes ungewöhnliches zeitliches Verhalten zu erkennen."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "The key points are that a monitoring chart:"
+msgstr "Die wichtigsten Merkmale einer Regelkarte sind:"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "is most often a time-series plot, or some sort of sequence plot,"
+msgstr ""
+"sie ist meistens ein Zeitreihendiagramm oder eine andere Darstellung in zeitlicher Reihenfolge,"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "a target value (center line) may be shown,"
+msgstr "ein Zielwert (Mittellinie) kann eingezeichnet sein,"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"one or more limit lines are shown, such as the UCL (upper control limit) or LCL (lower control "
+"limit),"
+msgstr ""
+"eine oder mehrere Grenzlinien sind eingezeichnet, etwa die UCL (obere Eingriffsgrenze, englisch "
+"*upper control limit*) oder die LCL (untere Eingriffsgrenze, englisch *lower control limit*),"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"they are displayed and updated in real-time, or as close to real-time as possible, so that the "
+"chart appears to move from right to left."
+msgstr ""
+"sie wird in Echtzeit, oder so nahe an Echtzeit wie möglich, angezeigt und aktualisiert, sodass "
+"sich die Karte scheinbar von rechts nach links bewegt."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Here is an example that shows these properties."
+msgstr "Hier ist ein Beispiel, das diese Eigenschaften zeigt."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"A monitoring chart titled Tank temperature, TC241 [degC]. The temperature is plotted against the "
+"time of day, from 06:00 to 22:35, one sample every 5 minutes, with a dotted target line at 10, an "
+"upper control limit, UCL, at 14.5 and a lower control limit, LCL, at 5.5. Until about 18:30 the "
+"temperature varies around the target, between about 6.5 and 13. After that it rises, and four "
+"points lie above the upper control limit, the first at 21:35."
+msgstr ""
+"Eine Regelkarte mit dem Titel Tank temperature, TC241 [degC] (Tanktemperatur). Die Temperatur ist "
+"über der Tageszeit aufgetragen, von 06:00 bis 22:35, mit einem Wert alle 5 Minuten, mit einer "
+"gepunkteten Linie für den Zielwert bei 10, einer oberen Eingriffsgrenze, UCL, bei 14,5 und einer "
+"unteren Eingriffsgrenze, LCL, bei 5,5. Bis etwa 18:30 schwankt die Temperatur um den Zielwert, "
+"zwischen etwa 6,5 und 13. Danach steigt sie, und vier Punkte liegen über der oberen "
+"Eingriffsgrenze, der erste um 21:35."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "General approach"
+msgstr "Allgemeines Vorgehen"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Monitoring charts are developed in 2 phases. You will see the terminology of:"
+msgstr "Regelkarten werden in 2 Phasen entwickelt. Dafür sind folgende Bezeichnungen üblich:"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 1**: building and testing the chart from historical data that you have collected. This "
+"phase is performed off-line, it is very iterative, and you will spend most of your time here. The "
+"primary purpose of this phase is to"
+msgstr ""
+"**Phase 1**: Die Karte wird aus gesammelten historischen Daten aufgebaut und geprüft. Diese Phase "
+"findet offline statt, sie ist stark iterativ, und Sie werden hier die meiste Zeit verbringen. Die "
+"Hauptaufgaben dieser Phase sind:"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "find portions of the data that are from stable operation"
+msgstr "Abschnitte der Daten finden, die aus stabilem Betrieb stammen"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "use these stable portions to calculate suitable control chart limits"
+msgstr "mit diesen stabilen Abschnitten geeignete Grenzen für die Regelkarte berechnen"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "ensure that your chart works as expected based on historical data"
+msgstr "anhand historischer Daten sicherstellen, dass Ihre Karte wie erwartet funktioniert"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"**Phase 2**: We use the monitoring chart on new, fresh data from the process. This phase is "
+"implemented with computer hardware and software for real-time display of the charts. This phase is"
+" skipped if the phase 1 testing is not successful (e.g. too many false alarms). We discuss reasons"
+" for failure in the section on :ref:`judging the chart's performance "
+"<monitoring_judging_performance>`."
+msgstr ""
+"**Phase 2**: Wir wenden die Regelkarte auf neue, aktuelle Daten aus dem Prozess an. Diese Phase "
+"wird mit Computerhardware und -software umgesetzt, die die Karten in Echtzeit anzeigt. Sie "
+"entfällt, wenn die Prüfung in Phase 1 nicht erfolgreich ist (z. B. bei zu vielen Fehlalarmen). "
+"Gründe dafür besprechen wir im Abschnitt darüber, :ref:`wie die Leistung der Karte beurteilt wird "
+"<monitoring_judging_performance>`."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "What should we monitor?"
+msgstr "Was sollten wir überwachen?"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Any variable can be monitored. However, the purpose of process monitoring is so that you can "
+"**react early** to bad, or unusual operation. This implies we should monitor variables as soon as "
+"they become available, preferably in real-time. They are more suitable than variables that take a "
+"long time to acquire (e.g. laboratory measurements). We should not have to wait to the end of the "
+"production line to find our process was out of statistical control."
+msgstr ""
+"Jede Variable kann überwacht werden. Der Zweck der Prozessüberwachung ist jedoch, dass Sie auf "
+"schlechten oder ungewöhnlichen Betrieb **früh reagieren** können. Daraus folgt, dass wir Variablen"
+" überwachen sollten, sobald sie verfügbar sind, am besten in Echtzeit. Solche Variablen eignen "
+"sich besser als Variablen, deren Erfassung lange dauert (z. B. Labormessungen). Wir sollten nicht "
+"bis zum Ende der Produktionslinie warten müssen, um festzustellen, dass unser Prozess statistisch "
+"nicht beherrscht war."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Data/measurements available at the start of your process, such as raw material data from your "
+"supplier should also be monitored as soon as it is available, e.g. when received by your company, "
+"or even earlier - before the supplier ships it to you."
+msgstr ""
+"Daten und Messwerte, die am Anfang Ihres Prozesses vorliegen, etwa Rohstoffdaten Ihres "
+"Lieferanten, sollten ebenfalls überwacht werden, sobald sie verfügbar sind, z. B. beim Eingang in "
+"Ihrem Unternehmen oder sogar noch früher: bevor der Lieferant den Rohstoff an Sie verschickt."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Intermediate variables measured from sensors at all points along the production process are (a) "
+"available much more frequently and without delay, (b) are more precise, (c) are usually more "
+"meaningful to the operating staff than final quality variables from the lab, and (d) contain the "
+"\"fingerprint\" of the fault, helping the engineers with diagnosis of what the problem is and "
+"point to which part(s) of the process need adjustment (see `MacGregor (1997) "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_)."
+msgstr ""
+"Zwischengrößen, die von Sensoren an allen Stellen des Produktionsprozesses gemessen werden, (a) "
+"sind viel häufiger und ohne Verzögerung verfügbar, (b) sind genauer, (c) sagen dem "
+"Betriebspersonal meist mehr als die Variablen der Endqualität aus dem Labor und (d) enthalten den "
+"\"Fingerabdruck\" der Störung. Damit helfen sie den Ingenieurinnen und Ingenieuren bei der "
+"Diagnose des Problems und zeigen, welcher Teil oder welche Teile des Prozesses angepasst werden "
+"müssen (siehe `MacGregor (1997) <https://literature.learnche.org/item/75/using-on-line-process-"
+"data-to-improve-quality-challenges-for-statisticians>`__)."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Note that we do not have to monitor variables that are measured only from on-line sensors. The "
+"variable could be a calculation made from the on-line measurements."
+msgstr ""
+"Beachten Sie, dass wir nicht nur Variablen überwachen können, die von Online-Sensoren gemessen "
+"werden. Die Variable kann auch eine Berechnung aus den Online-Messwerten sein."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For example, an energy balance could be calculated from various thermocouples on the process and "
+"the degree of mismatch in the energy balance could be critical to quality. For example, the "
+"mismatch could indicate an unexpected source of heat into or out of the process - so monitor that "
+"mismatch, rather than the raw temperature data. Similarly, a mass balance can be monitored in "
+"real-time, such as a total mass balance, or a carbon (or other elemental) balance. This is common "
+"in the mining industry and bio-processing industries."
+msgstr ""
+"Aus verschiedenen Thermoelementen am Prozess ließe sich zum Beispiel eine Energiebilanz berechnen,"
+" und die Größe der Abweichung in der Energiebilanz könnte für die Qualität entscheidend sein. Die "
+"Abweichung könnte etwa auf eine unerwartete Wärmezufuhr oder einen unerwarteten Wärmeverlust "
+"hinweisen; überwachen Sie dann diese Abweichung und nicht die rohen Temperaturdaten. Ebenso lässt "
+"sich eine Massenbilanz in Echtzeit überwachen, etwa eine Gesamtmassenbilanz oder eine Bilanz für "
+"Kohlenstoff (oder ein anderes Element). Das ist im Bergbau und in der Bioprozessindustrie üblich."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Discuss one of these unit operations with your colleague. Which variables would you monitor?"
+msgstr ""
+"Besprechen Sie eine dieser Prozesseinheiten mit einer Person aus Ihrem Kollegenkreis. Welche "
+"Variablen würden Sie überwachen?"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Waste water treatment process"
+msgstr "Abwasserreinigung"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Tablet/pharmaceutical manufacturing"
+msgstr "Herstellung von Tabletten/Arzneimitteln"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Oil and gas (e.g. a distillation column)"
+msgstr "Öl und Gas (z. B. eine Destillationskolonne)"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Food-processing or bio-engineering (e.g. fermentation) unit"
+msgstr "Anlage zur Lebensmittelverarbeitung oder Biotechnik (z. B. Fermentation)"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Mineral processing plant (e.g. a flotation cell)"
+msgstr "Anlage zur Mineralaufbereitung (z. B. eine Flotationszelle)"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "Plastics processing (e.g. a twin-screw extruder)"
+msgstr "Kunststoffverarbeitung (z. B. ein Doppelschneckenextruder)"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"For a worked case study on a flotation cell -- starting with a univariate Shewhart chart on the "
+"pulp-level tag and progressing to multivariate PCA-based :math:`T^2` and SPE monitoring on the "
+"full set of five process tags -- see :ref:`APPS_multivariate_monitoring`."
+msgstr ""
+"Eine ausgearbeitete Fallstudie zu einer Flotationszelle finden Sie unter "
+":ref:`APPS_multivariate_monitoring`. Sie beginnt mit einer univariaten Shewhart-Karte für die "
+"Messstelle (englisch *tag*) des Trübestands und führt bis zur multivariaten, PCA-basierten "
+"Überwachung mit :math:`T^2` und SPE für alle fünf Messstellen des Prozesses."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid "In-control vs out-of-control"
+msgstr "Beherrscht und nicht beherrscht"
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Every book on quality control gives a slightly different viewpoint, or uses different terminology "
+"for these terms."
+msgstr ""
+"Jedes Buch über Qualitätslenkung vertritt eine etwas andere Sichtweise oder verwendet für diese "
+"Begriffe andere Bezeichnungen."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"In this book we will take \"in-control\" to mean that the behaviour of the process is stable over "
+"time. Note though, that in-control *does not* mean the variable of interest meets the "
+"specifications required by the customer, or set by the plant personnel. All that \"in control\" "
+"means is that there are no **special causes** in the data, i.e. the process is stable. A "
+":index:`special cause`, or an :index:`assignable cause` is an event that occurs to move the "
+"process, or destabilize it. Process monitoring charts aim to detect such events. The opposite of "
+"\"special cause\" operation is :index:`common cause` operation, or stable process operation."
+msgstr ""
+"In diesem Buch bedeutet \"beherrscht\" (englisch *in-control*), dass das Verhalten des Prozesses "
+"über die Zeit stabil ist. Beachten Sie aber: \"Beherrscht\" bedeutet *nicht*, dass die betrachtete"
+" Variable die Spezifikationen erfüllt, die die Kundschaft verlangt oder das Anlagenpersonal "
+"festgelegt hat. \"Beherrscht\" bedeutet nur, dass die Daten keine **besonderen Ursachen** "
+"enthalten, dass also der Prozess stabil ist. Eine :index:`besondere Ursache <special cause>` oder "
+":index:`zuordenbare Ursache <assignable cause>` ist ein Ereignis, das den Prozess verschiebt oder "
+"destabilisiert. Regelkarten sollen solche Ereignisse erkennen. Das Gegenteil des Betriebs mit "
+"\"besonderen Ursachen\" ist der Betrieb mit :index:`gewöhnlichen Ursachen <common cause>`, also "
+"stabiler Prozessbetrieb."
+
+#: process-monitoring/what-is-process-monitoring-about.rst
+msgid ""
+"Our objective: quickly detect abnormal variation, and fix it by finding the root cause. In this "
+"section we look at the \"detection\" problem. Diagnosis and process adjustment are two separate "
+"steps that follow detection."
+msgstr ""
+"Unser Ziel: ungewöhnliche Schwankungen schnell erkennen und beheben, indem wir die Grundursache "
+"finden. In diesem Abschnitt geht es um das \"Erkennen\". Die Diagnose und die Anpassung des "
+"Prozesses sind zwei getrennte Schritte, die auf das Erkennen folgen."

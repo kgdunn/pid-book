@@ -1,0 +1,44 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid "Statistical tables for the normal- and t-distribution"
+msgstr "정규분포와 t-분포의 통계표"
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"A page of statistical tables. The upper part, for the normal distribution, has two plots of the "
+"cumulative area q under the normal distribution against z, from -3 to 3: an arrow in the left plot"
+" goes from a value of z to its area, norm.cdf(z), and an arrow in the right plot goes from an area"
+" to its value of z, norm.ppf(q). Under the left plot a table gives the area for 19 values of z "
+"from -3.00 (0.001350) to 3.00 (0.9987). Under the right plot a table gives z for 19 areas from "
+"0.001 (-3.090) to 0.999 (3.090). The lower part, for the t-distribution, has a plot of the "
+"distribution with the area in the right tail beyond z shaded, and a table of z for 17 values of "
+"the degrees of freedom, from 1 to 60 and infinite, in the rows, and for tail areas of 0.4, 0.25, "
+"0.1, 0.05, 0.025, 0.01 and 0.005 in the columns. With infinite degrees of freedom the values are "
+"0.253, 0.674, 1.28, 1.64, 1.96, 2.33 and 2.58."
+msgstr ""
+"통계표 한 페이지. 정규분포에 대한 위쪽 부분에는 정규분포 아래의 누적 면적 q를 -3에서 3까지의 z에 대해 나타낸 그림이 두 개 있습니다. 왼쪽 그림의 화살표는 z 값에서 "
+"그 면적 norm.cdf(z)로 향하고, 오른쪽 그림의 화살표는 면적에서 그 z 값 norm.ppf(q)로 향합니다. 왼쪽 그림 아래의 표는 -3.00(0.001350)에서 "
+"3.00(0.9987)까지 z 값 19개의 면적을 보여 줍니다. 오른쪽 그림 아래의 표는 0.001(-3.090)에서 0.999(3.090)까지 면적 19개의 z를 보여 "
+"줍니다. t-분포에 대한 아래쪽 부분에는 z를 넘는 오른쪽 꼬리의 면적을 음영으로 나타낸 분포의 그림과 z의 표가 있습니다. 표의 행은 1에서 60까지와 무한대를 포함한 자유도"
+" 값 17개이고, 열은 꼬리 면적 0.4, 0.25, 0.1, 0.05, 0.025, 0.01, 0.005입니다. 자유도가 무한대일 때의 값은 0.253, 0.674, "
+"1.28, 1.64, 1.96, 2.33, 2.58입니다."
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"If interested, this code calculates the values in the two normal distribution tables and draws the"
+" cumulative curve:"
+msgstr "관심이 있다면, 다음 코드는 두 정규분포 표의 값을 계산하고 누적 곡선을 그립니다."
+
+#: univariate-review/statistical-tables-for-the-normal-and-t-distribution.rst
+msgid ""
+"This code calculates the :math:`t`-distribution table and draws the curve of the "
+":math:`t`-distribution with 5 degrees of freedom:"
+msgstr "다음 코드는 :math:`t`-분포의 표를 계산하고, 자유도가 5인 :math:`t`-분포의 곡선을 그립니다."

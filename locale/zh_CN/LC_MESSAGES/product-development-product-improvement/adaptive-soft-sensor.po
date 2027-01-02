@@ -1,0 +1,744 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Keeping a model current: an adaptive soft sensor"
+msgstr "使模型保持最新：自适应软测量"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Catalysts age, heat exchangers foul, and feedstock and ambient conditions shift. The operating "
+"point of a process drifts even while it stays in common-cause operation, and a model that is never"
+" updated gradually falls out of step with it. A prediction or monitoring statistic from such a "
+"model then develops a systematic offset: its limits, set on earlier data, no longer match where "
+"the process now sits, and normal operation starts to look abnormal."
+msgstr ""
+"催化剂会老化，换热器会结垢，原料和环境条件也会变化。即使过程一直处于只有普通原因的运行状态，它的操作点也会漂移，而从不更新的模型会逐渐与过程脱节。这时，由这种模型得到的预测值或监控统计量会出现系统性的偏移：根据早期数据设定的限值不再符合过程目前的状态，正常的运行开始显得不正常。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The :ref:`flotation example <APPS_multivariate_monitoring_flotation>` built one model on a phase-1"
+" stretch and left it fixed, which is fine for a short demonstration. A process moves over months "
+"and years, though, so here we keep the model current instead."
+msgstr ""
+":ref:`浮选的例子 <APPS_multivariate_monitoring_flotation>`\\ 用阶段 1 "
+"的一段数据建立了一个模型，之后保持不变，这对于简短的演示来说没有问题。但是，过程在数月和数年中会发生移动，因此这里要使模型保持最新。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"This section works through that problem on a longer dataset. It uses a :ref:`soft sensor "
+"<APPS_soft_sensors>`: a model that predicts a hard-to-measure quality variable from routine "
+"process tags, filling in the gaps between infrequent laboratory analyses. The worked example "
+"builds a static soft sensor and watches it drift. It then corrects the sensor in two ways: with a "
+"*bias update*, which leaves the model as it is and corrects its predictions, and with a "
+"*recursive* model, one kind of adaptive model, which updates itself from each new observation "
+"instead of being rebuilt from a stored history."
+msgstr ""
+"本节用一个更长的数据集来讨论这个问题。这里使用\\ :ref:`软测量 <APPS_soft_sensors>`\\ （\\ *soft sensor*\\ ）：这种模型根据常规的过程变量（\\ "
+"*tag*\\ ）预测难以测量的质量变量，填补两次实验室分析之间的空缺，因为实验室分析并不频繁。这个示例先建立一个静态的软测量，并观察它的漂移。然后用两种方式对它进行修正：一种是\\ "
+"**偏差更新**\\ （\\ *bias update*\\ ），它不改变模型，只修正模型的预测值；另一种是\\ **递推**\\ （\\ *recursive*\\ "
+"）模型，它是一种自适应模型，利用每个新的观测更新自身，而不是用存储的历史数据重新建立。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The `vapour-pressure dataset <https://openmv.net/info/vapor-pressure>`_ is an hourly series from a"
+" distillation column that stabilises a hydrocarbon product stream in a refinery, spanning about 26"
+" months. There are 27 process tags, and the quantity to predict is the **vapour pressure** of the "
+"product, measured in the laboratory about twice a week. The laboratory value therefore appears on "
+"only 232 of the 18 743 rows; on the rest it is blank. Twenty of the tags are raw measurements "
+"(temperatures, flows, a pressure, an analyser and two controller outputs); the other seven are "
+"engineered from first principles (a temperature difference, a temperature average, three inverse "
+"absolute temperatures, an inverse pressure, and an estimate of the vapour pressure from the "
+"Antoine equation). The file also has a column ``current_estimator``, whose origin is not "
+"documented; we leave it out of the tags."
+msgstr ""
+"`蒸气压数据集 <https://openmv.net/info/vapor-pressure>`__ 是一个每小时记录一次的序列，来自炼油厂中一座用于稳定烃类产品物流的精馏塔，时间跨度约为 26"
+" 个月。数据集中有 27 个过程变量，要预测的量是产品的\\ **蒸气压**\\ ，它在实验室中大约每周测量两次。因此，在 18,743 行中，只有 232 "
+"行有实验室值，其余各行为空。其中二十个变量是原始测量值（温度、流量、一个压力、一个分析仪和两个控制器输出）；另外七个是根据第一性原理构造的（一个温度差、一个温度平均值、三个绝对温度的倒数、一个压力的倒数，以及由"
+" Antoine 方程得到的蒸气压估计值）。文件中还有一列 ``current_estimator``\\ ，其来源没有说明；我们没有把它纳入过程变量。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The drift studied below is a genuine feature of this example, not something added for the "
+"illustration. Over the 26 months the column did not settle at one new steady state: it moved "
+"through several operating points, so the offset is not a single fixed bias but shifts as the "
+"process does. Every prediction, monitoring statistic and bias figure in this section is computed "
+"directly from the measured tags and laboratory values."
+msgstr ""
+"下面研究的漂移是这个例子中真实存在的特征，而不是为了说明问题而加入的。在这 26 "
+"个月中，精馏塔并没有稳定在一个新的稳态上，而是先后经过了多个操作点，因此偏移不是一个固定的偏差，而是随着过程的变化而变化。本节中的每个预测值、监控统计量和偏差数值，都是直接由测得的过程变量和实验室值计算出来的。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "We build the model on the first half of the laboratory samples, and test it on the last 40%:"
+msgstr "我们用前一半的实验室样本建立模型，并用最后 40% 进行测试："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The samples between the training and the testing data show how well the model predicts new samples"
+" while the process is still where it was. One of them is left out: a laboratory value of 100 kPa "
+"at month 13.2, between neighbours of 56 and 48 kPa. That single value would decide the error of "
+"the whole stretch."
+msgstr ""
+"训练数据与测试数据之间的样本，可以显示当过程仍处于原来的状态时，模型对新样本的预测效果如何。其中有一个样本被排除在外：第 13.2 个月的一个实验室值为 100 kPa，而它前后的值分别为 56 "
+"和 48 kPa。仅这一个值就会决定整段数据的误差。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The static soft sensor and its drift"
+msgstr "静态软测量及其漂移"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A PLS model with :math:`A = 3` components, fitted once on the training rows, is the static "
+"baseline. Three components is a choice: on the training samples the cross-validated prediction "
+"error varies by less than 1 kPa across two to five components, so it does not point to one number."
+" The error on the testing data does depend on that number, as :ref:`the last part of this section "
+"<APPS_adaptive_features>` shows."
+msgstr ""
+"在训练行上拟合一次、有 :math:`A = 3` 个成分的 PLS 模型，是静态的基准。取三个成分是一种选择：在训练样本上，成分数从二到五，交叉验证的预测误差变化不到 1 "
+"kPa，因此它并没有指向某一个数目。而测试数据上的误差确实取决于这个数目，如\\ :ref:`本节最后一部分 <APPS_adaptive_features>`\\ 所示。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We will run the static model, and later an adaptive one, through the whole dataset with the same "
+"helper. It is convenient to use ``AdaptivePLS`` for both: with every adaptation rate set to zero "
+"it never changes, so it *is* the regular static PLS model, and its ``update`` method returns the "
+"prediction, Hotelling's :math:`T^2` and the SPE for each hourly row from one interface:"
+msgstr ""
+"我们将用同一个辅助函数，先让静态模型、之后再让自适应模型处理整个数据集。两者都使用 ``AdaptivePLS`` 比较方便：把所有自适应速率都设为零时，它永远不会改变，因此它\\ "
+"**就是**\\ 普通的静态 PLS 模型；它的 ``update`` 方法通过同一个接口，为每小时的一行数据返回预测值、Hotelling :math:`T^2` 和 SPE："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"We report every result in the same form: the root-mean-square error, the bias (the average error, "
+"predicted minus laboratory value), and the variance of the error around that average. They combine"
+" as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
+msgstr ""
+"我们以相同的形式报告每个结果：均方根误差、偏差（平均误差，即预测值减去实验室值），以及误差围绕该平均值的方差。它们之间的关系为 :math:`\\text{RMSEP}^2 = "
+"\\text{bias}^2 + \\text{variance}`\\ 。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft sensor: error on the samples it was fitted to, and on two sets of new samples."
+msgstr "静态 PLS 软测量：在用于拟合的样本上的误差，以及在两组新样本上的误差。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Data"
+msgstr "数据"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEE or RMSEP [kPa]"
+msgstr "RMSEE 或 RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Bias [kPa]"
+msgstr "偏差 [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Variance [kPa²]"
+msgstr "方差 [kPa²]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Training (months 0 to 10)"
+msgstr "训练（第 0 到 10 个月）"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "New samples, before the testing data"
+msgstr "测试数据之前的新样本"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Testing (months 13 to 26)"
+msgstr "测试（第 13 到 26 个月）"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On new samples from before the testing data the model is nearly unbiased. On the testing data its "
+"predictions sit systematically **above** the laboratory values, by :math:`11.1` kPa on average. "
+"The offset appears from about month 15, and it accounts for about three quarters of the mean "
+"squared error."
+msgstr ""
+"在测试数据之前的新样本上，模型几乎是无偏的。在测试数据上，它的预测值系统性地\\ **高于**\\ 实验室值，平均高出 :math:`11.1` kPa。这一偏移大约从第 15 "
+"个月开始出现，约占均方误差的四分之三。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Static PLS soft-sensor prediction and laboratory values over the whole dataset; the prediction "
+"lies above the lab values from about month 15."
+msgstr "静态 PLS 软测量的预测值和实验室值在整个数据集上的变化；大约从第 15 个月起，预测值高于实验室值。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The static soft sensor (blue) tracks the laboratory vapour pressure (grey) well for the first "
+"year, then predicts too high once the process has moved to other operating points."
+msgstr "在第一年里，静态软测量（蓝色）很好地跟踪了实验室测得的蒸气压（灰色）；此后，过程移动到其他操作点，预测值就过高了。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Monitoring shows the model ageing"
+msgstr "监控显示模型正在老化"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The prediction error is only visible when a laboratory sample arrives. The :math:`T^2` and SPE "
+"monitoring statistics are available every hour. They show when the process tags leave the region, "
+"or the correlation pattern, that the model was built on. Projecting each hourly row onto the "
+"static model gives both statistics for every hour:"
+msgstr ""
+"只有在得到实验室样本的结果时，才能看到预测误差。而监控统计量 :math:`T^2` 和 SPE "
+"每小时都可以得到。它们显示过程变量何时离开了建立模型时所处的区域，或偏离了当时的相关模式。把每小时的一行数据投影到静态模型上，就可以得到每个小时的这两个统计量："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's T^2 and SPE traces from the static model over the whole dataset, with 99% limits and "
+"asterisks marking the laboratory-sample times; both statistics cross more often after the drift."
+msgstr "静态模型在整个数据集上的 Hotelling T^2 和 SPE 曲线，带有 99% 的限值，星号标出实验室取样的时间；漂移之后，两个统计量都更频繁地超出限值。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Hotelling's :math:`T^2` (top) and SPE (bottom) from the static model over the whole dataset, "
+"against their 99% limits. The orange asterisks along the top of each panel mark the times a "
+"laboratory sample was taken (at an arbitrary height, 30 and 20, purely to sit above the traces); "
+"they show how sparse the reference is next to the hourly monitoring statistics. Both statistics "
+"cross their limits more often in the testing data, in the periods where the process has moved away"
+" from the model."
+msgstr ""
+"静态模型在整个数据集上的 Hotelling :math:`T^2`\\ （上）和 SPE（下），以及各自的 99% 限值。每个子图上部的橙色星号标出实验室取样的时间（其高度 30 和 20 "
+"是任意选取的，只是为了使星号位于曲线之上）；它们表明，与每小时都有的监控统计量相比，作为参考的实验室值是多么稀疏。在测试数据中，在过程偏离模型的那些时段，两个统计量都更频繁地超出限值。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"About 3% of the hours in the training period lie above a 99% limit, because the limits come from "
+"the 116 rows with a laboratory value only. In the testing data the SPE is above its limit three "
+"times as often, and :math:`T^2` four times as often. That is a signal to check the soft sensor "
+"without waiting for more laboratory results. The reverse does not hold: :math:`T^2` and SPE are "
+"calculated from the process tags alone. If the relation between the tags and the vapour pressure "
+"changes while the tags look normal, only the laboratory values can show it."
+msgstr ""
+"在训练期间，约有 3% 的小时超出 99% 的限值，因为限值只是由有实验室值的 116 行得出的。在测试数据中，SPE 超出限值的频率是训练期间的三倍，\\ :math:`T^2` "
+"是四倍。这是一个信号，提示我们应当检查软测量，而不必等待更多的实验室结果。反过来则不成立：\\ :math:`T^2` 和 SPE "
+"只由过程变量计算得出。如果过程变量与蒸气压之间的关系发生了变化，而过程变量看起来正常，那么只有实验室值才能显示这种变化。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Correcting the offset: a bias update"
+msgstr "修正偏移：偏差更新"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The simplest correction leaves the model unchanged. Each laboratory value shows the current "
+"prediction error, and a smoothed value of these errors is subtracted from the next predictions. "
+"The smoothing is the :ref:`EWMA <monitoring_EWMA>` from the chapter on process monitoring, with a "
+"weight :math:`\\lambda` on the newest error:"
+msgstr ""
+"最简单的修正方法不改变模型。每个实验室值都显示出当前的预测误差，把这些误差平滑后的值从后面的预测值中减去即可。平滑的方法是过程监控一章中的 :ref:`EWMA "
+"<monitoring_EWMA>`\\ ，其中最新误差的权重为 :math:`\\lambda`\\ ："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The bias falls from 11.1 to 1.4 kPa and the RMSEP from 12.6 to 6.1 kPa, and the weight hardly "
+"matters. The variance stays at the level of the static model, because the model itself has not "
+"changed. This is also the limit of the method: it moves all predictions up or down by the same "
+"amount, so it cannot follow a change in how the vapour pressure depends on the tags."
+msgstr ""
+"偏差从 11.1 降到 1.4 kPa，RMSEP 从 12.6 降到 6.1 "
+"kPa，而权重的大小几乎没有影响。方差仍保持在静态模型的水平，因为模型本身没有改变。这也是该方法的局限：它把所有预测值上移或下移相同的量，因此无法跟随蒸气压与过程变量之间关系的变化。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "How the recursive update works"
+msgstr "递推更新的工作原理"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The model itself can also be kept current. Two ways of doing so are widely used. The first, "
+"**moving-window re-fit**, holds a sliding window of recent data and refits the model from it, "
+"perhaps weighting earlier observations down exponentially so the fit tracks the process; this "
+"keeps a data store and rebuilds the model at each refit. The second, **recursive updating**, "
+"updates the existing model in place: each accepted observation moves the centring and scaling "
+"vectors and the association matrices a little, and no window of past data is retained. `Kadlec, "
+"Grbić and Gabrys (2011) <https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-"
+"for-data-driven-soft-sensors>`_ review both, and a third family that combines several models. "
+"``AdaptivePLS`` takes the recursive route: it needs only bounded memory and produces a model that "
+"moves continuously with the process. The rest of this subsection describes the update; the "
+"settings it introduces map directly onto the constructor arguments used in the next subsection."
+msgstr ""
+"也可以使模型本身保持最新。有两种广泛使用的方式。第一种是\\ **移动窗口重新拟合**\\ "
+"：保留近期数据的一个滑动窗口，并用它重新拟合模型，也可以使较早观测的权重按指数规律降低，从而使拟合结果跟踪过程；这种方式需要保存数据，并在每次重新拟合时重建模型。第二种是\\ **递推更新**\\"
+" ，它直接更新现有的模型：每个被接受的观测都使中心化向量、缩放向量和关联矩阵稍微移动，而不保留过去数据的窗口。\\ `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`__ 综述了这两种方式，以及把多个模型结合起来的第三类方法。\\ ``AdaptivePLS`` "
+"采用递推的方式：它只需要有限的内存，得到的模型随过程连续移动。本小节的其余部分介绍这种更新；其中引入的各项设置，直接对应于下一小节中使用的构造函数参数。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The state carried between observations is small. It is a pair of **association matrices** (also "
+"called kernels): :math:`\\mathbf{X}'\\mathbf{X}`, the sum of cross-products of the process tags, "
+"and :math:`\\mathbf{X}'\\mathbf{Y}`, the cross-products of tags with the response. A PLS model's "
+"weights and regression coefficients can be recomputed from these two matrices alone, without the "
+"original rows, using a kernel algorithm. The size of these kernels is fixed by the number of "
+"*variables*, not the number of *observations*: :math:`\\mathbf{X}'\\mathbf{X}` is :math:`K \\times"
+" K` and :math:`\\mathbf{X}'\\mathbf{Y}` is :math:`K \\times M`. However long the process runs, "
+"none of the :math:`N` rows are ever kept, so the memory footprint stays small and constant, which "
+"makes the approach extremely memory-efficient for a sensor that must run continuously for months "
+"or years. Alongside the kernels the model keeps the **centring** and **scaling** vectors, "
+":math:`\\mathbf{m}` and :math:`\\mathbf{s}`, that standardise each incoming row."
+msgstr ""
+"在各观测之间传递的状态很少。它是一对\\ **关联矩阵**\\ （也称为核，\\ *kernel*\\ ）：\\ :math:`\\mathbf{X}'\\mathbf{X}` "
+"是过程变量的交叉乘积之和，\\ :math:`\\mathbf{X}'\\mathbf{Y}` 是过程变量与响应的交叉乘积。使用核算法，仅由这两个矩阵就可以重新计算 PLS "
+"模型的权重和回归系数，而不需要原始的各行数据。这些核的大小由\\ **变量**\\ 的个数决定，而不是由\\ **观测**\\ 的个数决定：\\ "
+":math:`\\mathbf{X}'\\mathbf{X}` 为 :math:`K \\times K`\\ ，\\ :math:`\\mathbf{X}'\\mathbf{Y}` 为 "
+":math:`K \\times M`\\ 。无论过程运行多久，\\ :math:`N` "
+"行数据都不会保留，因此占用的内存始终很小而且不变；对于必须连续运行数月或数年的传感器，这使该方法的内存效率极高。除了核之外，模型还保存\\ **中心化**\\ 向量 "
+":math:`\\mathbf{m}` 和\\ **缩放**\\ 向量 :math:`\\mathbf{s}`\\ ，用来对到达的每一行数据进行标准化。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"When observation :math:`i` arrives as a raw row :math:`\\mathbf{x}_i^0`, the centring and scaling "
+"vectors first move a little towards it, by an exponentially-weighted moving average (EWMA) with "
+"per-variable rates :math:`\\lambda` (centre) and :math:`\\alpha` (spread):"
+msgstr ""
+"当观测 :math:`i` 作为原始的一行数据 :math:`\\mathbf{x}_i^0` "
+"到达时，首先用指数加权移动平均（EWMA），使中心化向量和缩放向量向它稍微移动，每个变量各有自己的速率，即 :math:`\\lambda`\\ （中心）和 :math:`\\alpha`\\ "
+"（离散程度）："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Using values of zero for these two rate parameters is like regular centring and scaling with "
+"frozen, unchanging vectors. The same observation is then standardised with the *updated* vectors, "
+":math:`\\mathbf{x}_i = (\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash \\mathbf{s}_{i+1}`, where "
+":math:`\\oslash` is element-by-element division, and this scaled row enters the kernel update. "
+"(The monitoring statistics reported for row :math:`i` use the *pre-update* vectors, so they judge "
+"the row against the model as it stood when the row arrived.)"
+msgstr ""
+"把这两个速率参数设为零，就相当于用固定不变的向量进行通常的中心化和缩放。然后，用\\ **更新后的**\\ 向量对同一个观测进行标准化，即 :math:`\\mathbf{x}_i = "
+"(\\mathbf{x}_i^0 - \\mathbf{m}_{i+1}) \\oslash \\mathbf{s}_{i+1}`\\ ，其中 :math:`\\oslash` "
+"表示逐元素相除；缩放后的这一行再进入核的更新。（为第 :math:`i` 行报告的监控统计量使用的是\\ **更新前的**\\ 向量，因此，它们是以这一行到达时的模型为准来判断这一行的。）"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The X-space kernel is then blended: a fraction :math:`\\mu` of the old kernel is forgotten and the"
+" new row is mixed in. This adaptation rate :math:`\\mu` is the ``forgetting_factor`` of "
+"``AdaptivePLS``. The kernel is a sum over the :math:`N` training rows, so the new row enters with "
+"a weight of :math:`N-1`, as if it were a whole training set of its own. A third term, the "
+"**injection term**, re-adds a small amount of the *original* training kernel "
+":math:`(\\mathbf{X}'\\mathbf{X})_0`:"
+msgstr ""
+"接着对 X 空间的核进行混合：旧的核被遗忘的比例为 :math:`\\mu`\\ ，同时混入新的一行。这个自适应速率 :math:`\\mu` 就是 ``AdaptivePLS`` 的 "
+"``forgetting_factor``\\ 。核是对 :math:`N` 个训练行求和得到的，因此新的一行以 :math:`N-1` 的权重进入，就好像它本身是一整个训练集。第三项是\\ "
+"**注入项**\\ （\\ *injection term*\\ ），它重新加入少量\\ **原来的**\\ 训练核 :math:`(\\mathbf{X}'\\mathbf{X})_0`\\ ："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The memory of the kernel is about :math:`1/\\mu` rows: with :math:`\\mu = 0.01` it describes "
+"roughly the last 100 hours. A larger :math:`\\mu` adapts faster, and follows more of the short-"
+"term fluctuations as well. In much of the literature the name *forgetting factor* is used for "
+":math:`1-\\mu`, the weight that is kept on the old data; there a *smaller* value adapts faster."
+msgstr ""
+"核的记忆长度约为 :math:`1/\\mu` 行：当 :math:`\\mu = 0.01` 时，它大致描述最近 100 小时的情况。\\ :math:`\\mu` "
+"越大，适应得越快，但也会更多地跟随短期波动。在许多文献中，\\ **遗忘因子**\\ （\\ *forgetting factor*\\ ）这个名称指的是 :math:`1-\\mu`\\ "
+"，即保留给旧数据的权重；在那种用法中，值\\ **越小**\\ ，适应得越快。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection weight :math:`f` is proportional to the size of the update, measured by the trace of"
+" each matrix (the sum of its diagonal). The tuning constant :math:`\\gamma` sets its strength. The"
+" injection keeps the kernel from becoming ill-conditioned during long quiet stretches, and holds "
+"the adapting model near the region it was built on. With :math:`\\gamma = 0` the update is the "
+"recursive update of a covariance matrix of `Li, Yue, Valle-Cervantes and Qin (2000) "
+"<https://doi.org/10.1016/S0959-1524(00)00022-6>`_, apart from one step: after the blend, the "
+"kernel is rescaled so that its trace equals that of the training kernel. This keeps the scale of "
+"the scores fixed, on which Hotelling's :math:`T^2` depends. The :math:`\\mathbf{X}'\\mathbf{Y}` "
+"kernel is updated with the same weights, when a response is present."
+msgstr ""
+"注入权重 :math:`f` 与更新量的大小成正比，更新量的大小用各矩阵的迹（对角线元素之和）来度量。调节常数 :math:`\\gamma` "
+"决定注入的强度。注入可以防止核在长时间的平稳阶段变成病态矩阵，并使自适应模型保持在建立模型时所处的区域附近。当 :math:`\\gamma = 0` 时，这种更新就是 `Li, Yue, "
+"Valle-Cervantes and Qin (2000) <https://doi.org/10.1016/S0959-1524(00)00022-6>`__ "
+"提出的协方差矩阵的递推更新，只有一步不同：混合之后，对核重新缩放，使它的迹等于训练核的迹。这样可以使得分的尺度保持不变，而 Hotelling :math:`T^2` "
+"正取决于这一尺度。当有响应值时，核 :math:`\\mathbf{X}'\\mathbf{Y}` 用相同的权重更新。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The laboratory value arrives only about twice a week. The X-space kernel and the centring and "
+"scaling of the tags update every hour, while the regression coefficients, and the centring and "
+"scaling of the response, wait for the next laboratory value: passing ``y_row=None`` updates the "
+"process model without the response."
+msgstr ""
+"实验室值大约每周只到达两次。X 空间的核以及过程变量的中心化和缩放每小时更新一次，而回归系数以及响应的中心化和缩放，则要等到下一个实验室值：传入 ``y_row=None``\\ "
+"，就可以在没有响应的情况下更新过程模型。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A single number summarises how far the model has moved. The **subspace overlap**, which "
+"``AdaptivePLS`` reports as its ``distance_``, compares the current weight directions "
+":math:`\\mathbf{W}_i` with the training directions :math:`\\mathbf{W}_0`:"
+msgstr ""
+"可以用一个数值来概括模型移动了多远。\\ **子空间重叠度**\\ （\\ *subspace overlap*\\ ）由 ``AdaptivePLS`` 作为 ``distance_`` "
+"报告，它把当前的权重方向 :math:`\\mathbf{W}_i` 与训练时的方向 :math:`\\mathbf{W}_0` 进行比较："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"It is the sum of squared cosines of the angles between the two sets of directions, so it equals "
+":math:`A` (the number of components) when the model is unchanged and falls towards :math:`0` as "
+"the directions rotate away; it is unaffected by sign flips of the weights. A value of :math:`0` "
+"would mean the current weight directions are entirely orthogonal to the training ones: the process"
+" would be operating in directions unrelated to those the model was built on, a signal to rebuild "
+"the model rather than keep adapting it. What matters in practice is its rate of change: small "
+"steps reflect gradual adaptation, while large swings up and down indicate that the model follows "
+"short-term upsets, and that :math:`\\mu` is large."
+msgstr ""
+"它是两组方向之间夹角的余弦的平方和，因此，当模型没有改变时，它等于 :math:`A`\\ （成分的个数）；随着方向逐渐转开，它向 :math:`0` 下降；权重的符号翻转对它没有影响。如果值为 "
+":math:`0`\\ "
+"，就意味着当前的权重方向与训练时的方向完全正交：过程运行的方向与建立模型时的方向无关，这是应当重新建立模型而不是继续调整模型的信号。在实际应用中，重要的是它的变化速度：小幅的变化反映逐渐的适应，而大幅的上下波动则表明模型在跟随短期的异常波动，也就是"
+" :math:`\\mu` 较大。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The settings map onto the constructor arguments as follows:"
+msgstr "各项设置与构造函数参数的对应关系如下："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`\\mu` is ``forgetting_factor``; :math:`\\gamma` is ``gamma``;"
+msgstr ":math:`\\mu` 是 ``forgetting_factor``\\ ；\\ :math:`\\gamma` 是 ``gamma``\\ ；"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+":math:`\\lambda`, :math:`\\alpha` are ``lambda_center``, ``alpha_scale`` for the X-block, and "
+"``lambda_center_y``, ``alpha_scale_y`` for the Y-block;"
+msgstr ""
+"对于 X 数据块，\\ :math:`\\lambda`\\ 、\\ :math:`\\alpha` 是 ``lambda_center``\\ 、\\ ``alpha_scale``\\ ；对于"
+" Y 数据块，则是 ``lambda_center_y``\\ 、\\ ``alpha_scale_y``\\ ；"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ":math:`d_i` is available afterwards as the ``distance_`` attribute."
+msgstr ":math:`d_i` 在更新之后可以通过 ``distance_`` 属性得到。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The injection term and the rescaling come from the author's earlier, unpublished work on an "
+"industrial adaptive-monitoring system. The kernel PLS recomputation follows `Dayal and MacGregor "
+"(1997) <https://literature.learnche.org/item/114/recursive-exponentially-weighted-pls-and-its-"
+"applications-to-adaptive-control-and-prediction>`_ and the subspace overlap follows `Krzanowski "
+"(1979) <https://literature.learnche.org/item/122/between-groups-comparison-of-principal-"
+"components>`_."
+msgstr ""
+"注入项和重新缩放，来自作者早期关于一个工业自适应监控系统的未发表的工作。核 PLS 的重新计算采用 `Dayal and MacGregor (1997) "
+"<https://literature.learnche.org/item/114/recursive-exponentially-weighted-pls-and-its-"
+"applications-to-adaptive-control-and-prediction>`__ 的方法，子空间重叠度采用 `Krzanowski (1979) "
+"<https://literature.learnche.org/item/122/between-groups-comparison-of-principal-components>`__ "
+"的方法。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "An adaptive model that tracks the drift"
+msgstr "跟踪漂移的自适应模型"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two practical points shape how the adaptive model is used. First, it should *learn* only from "
+"valid, steady operation. Shutdowns and transitions push the SPE far past its limit; those rows are"
+" still predicted, but they do not update the model. For this example the SPE of the static model "
+"selects them, which is a convenience: a deployed model would use its own SPE. Second, the "
+"laboratory value is itself noisy, so a smoothed value is used to update the response side, rather "
+"than each raw value. The settings are chosen in :ref:`a later part of this section "
+"<APPS_adaptive_choosing_settings>`."
+msgstr ""
+"有两个实际问题决定了自适应模型的使用方式。第一，它应当只从有效的稳定运行中\\ **学习**\\ 。停车和过渡过程会使 SPE "
+"远远超出限值；对这些行仍然进行预测，但它们不更新模型。在这个例子中，用静态模型的 SPE 来挑出这些行，这是为了方便；实际部署的模型会使用它自己的 "
+"SPE。第二，实验室值本身带有噪声，因此用平滑后的值来更新响应一侧，而不是使用每个原始值。各项设置的选择见\\ :ref:`本节后面的一部分 "
+"<APPS_adaptive_choosing_settings>`\\ 。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Five ways to predict the vapour pressure of the testing data, without using the value that is "
+"predicted."
+msgstr "预测测试数据的蒸气压的五种方法，都不使用所要预测的值。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Prediction"
+msgstr "预测方法"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "RMSEP [kPa]"
+msgstr "RMSEP [kPa]"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Average of the training samples"
+msgstr "训练样本的平均值"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Previous laboratory value"
+msgstr "上一个实验室值"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS"
+msgstr "静态 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Static PLS with a bias update"
+msgstr "带偏差更新的静态 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Adaptive PLS"
+msgstr "自适应 PLS"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"By the end of the record the static model is worse than no model: predicting the average of the "
+"training samples every time gives a smaller error. Both corrections remove most of the bias. They "
+"differ in the scatter. The bias update keeps the variance of the static model, and has the "
+"smallest error. The recursive model has a larger variance, because every quantity that adapts also"
+" follows part of the noise."
+msgstr ""
+"到记录结束时，静态模型比没有模型还差：每次都用训练样本的平均值来预测，误差反而更小。两种修正都消除了大部分偏差，它们的不同之处在于离散程度。偏差更新保持了静态模型的方差，误差最小。递推模型的方差较大，因为每个自适应的量也会跟随一部分噪声。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The recursive model can do what a bias update cannot: follow a change in the relation between the "
+"tags and the vapour pressure. On this record that does not pay for the added scatter. Compare the "
+"two on your own data before you choose the more complex one."
+msgstr "递推模型能够做到偏差更新做不到的事：跟随过程变量与蒸气压之间关系的变化。在这份记录中，这一点不足以抵偿所增加的离散程度。在选择较复杂的方法之前，请用您自己的数据比较这两种方法。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error against time for three models. After the start of the testing data the errors of "
+"the static model lie mostly between 5 and 17 kPa. Those of the static model with a bias update and"
+" of the adaptive model are spread around zero, and the adaptive model has the wider spread, from "
+"about -18 to 12 kPa."
+msgstr ""
+"三种模型的预测误差随时间的变化。测试数据开始之后，静态模型的误差大多在 5 到 17 kPa 之间。带偏差更新的静态模型和自适应模型的误差都分布在零的两侧，其中自适应模型的分布更宽，大约从 -18"
+" 到 12 kPa。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Prediction error (predicted minus laboratory) of the static model (green squares), the same model "
+"with a bias update (orange diamonds), and the adaptive model (blue circles). Both corrections "
+"bring the errors back around zero; the adaptive model has more scatter. The few errors larger than"
+" 24 kPa are off the scale."
+msgstr ""
+"静态模型（绿色方形）、带偏差更新的同一模型（橙色菱形）和自适应模型（蓝色圆形）的预测误差（预测值减去实验室值）。两种修正都使误差回到零附近；自适应模型的误差更分散。少数大于 24 kPa "
+"的误差超出了图的范围。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "What drives the adaptation: preprocessing or kernel"
+msgstr "是什么推动了自适应：预处理还是核"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The adaptive model changes two things as it runs: the **preprocessing** (the centring and scaling "
+"vectors, which follow the operating point) and the **kernel** (the weight directions and "
+"regression coefficients, recomputed from the association matrices). How much does each contribute,"
+" and in what proportion? ``AdaptivePLS`` can separate them. For each observation it splits the "
+"adaptive prediction's departure from the frozen training model into two parts: a *preprocessing "
+"part*, the effect of the moved centring and scaling with the regression held at its training "
+"value; and a *kernel part*, the further effect of the moved directions and coefficients. The two "
+"parts add up to the total departure. The ``prediction_channels_`` attribute records the split, and"
+" ``center_shift_`` and ``distance_`` report how far each kind of state has moved:"
+msgstr ""
+"自适应模型在运行时会改变两样东西：\\ **预处理**\\ （中心化向量和缩放向量，它们跟随操作点）和\\ **核**\\ "
+"（由关联矩阵重新计算的权重方向和回归系数）。两者各自的贡献有多大，比例如何？\\ ``AdaptivePLS`` "
+"可以把它们分开。对每个观测，它把自适应预测值与固定的训练模型的预测值之差分成两部分：\\ **预处理部分**\\ ，即回归保持训练时的值，只移动中心化和缩放所产生的影响；\\ **核部分**\\ "
+"，即方向和系数的移动所产生的进一步影响。两部分相加等于总的差值。\\ ``prediction_channels_`` 属性记录这种划分，\\ ``center_shift_`` 和 "
+"``distance_`` 则报告这两类状态各自移动了多远："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Two panels against time. Top: the correction to the prediction, split into two parts; the "
+"preprocessing part moves between about -25 and 15 kPa, and the kernel part stays mostly within 5 "
+"kPa of zero. Bottom: the centre of the tags moves away from the training data, to about 8 training"
+" standard deviations at the end; the weight directions rotate by up to 1.9 of the three "
+"components, and by 1.1 at the end."
+msgstr ""
+"随时间变化的两个子图。上：对预测值的修正，分为两部分；预处理部分大约在 -25 到 15 kPa 之间变动，核部分大多保持在零的 5 kPa 以内。下：过程变量的中心逐渐远离训练数据，最后约为 8"
+" 个训练标准差；权重方向的旋转量最大为三个成分中的 1.9，最后为 1.1。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Top: the adaptive model's departure from the static prediction, split into the preprocessing part "
+"(blue) and the kernel part (orange). Bottom: how far the centring vector has moved (blue, left "
+"axis), as the length of its shift with each tag in units of its training standard deviation, and "
+"how far the weight directions have rotated, out of three components (orange, right axis)."
+msgstr ""
+"上：自适应模型与静态预测值之差，分为预处理部分（蓝色）和核部分（橙色）。下：中心化向量移动了多远（蓝色，左轴），以其偏移的长度表示，每个过程变量以其训练标准差为单位；以及在三个成分中，权重方向旋转了多少（橙色，右轴）。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The preprocessing part is the larger of the two. The centre of the tags has moved by about 1.6 "
+"training standard deviations per tag at the end of the record. The kernel part is smaller, and it "
+"makes little difference to the accuracy: with a ten times larger :math:`\\mu` the RMSEP on the "
+"testing data changes from 7.5 to 7.0 kPa only. On this record the useful part of the adaptation is"
+" the moving centre, which is also why a bias update works. This is specific to these data; where "
+"the relation between the tags and the response changes, the kernel part carries more."
+msgstr ""
+"预处理部分是两者中较大的一个。在记录结束时，每个过程变量的中心平均移动了约 1.6 个训练标准差。核部分较小，对准确度的影响也很小：把 :math:`\\mu` 增大到十倍，测试数据上的 "
+"RMSEP 只从 7.5 变为 7.0 "
+"kPa。在这份记录中，自适应中有用的部分是移动的中心，这也正是偏差更新有效的原因。这是这些数据所特有的；在过程变量与响应之间的关系发生变化的情况下，核部分的作用会更大。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Watching the model age"
+msgstr "观察模型的老化"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap shows how far the model has moved from the training model. It starts at 3, "
+"the number of components, and it changes when a laboratory value arrives. Its trace also shows "
+"whether :math:`\\mu` is too large: if the overlap jumps up and down from one laboratory value to "
+"the next, the model follows the single samples, and not only the slow drift."
+msgstr ""
+"子空间重叠度显示模型离开训练模型有多远。它从 3（成分的个数）开始，在实验室值到达时发生变化。它的曲线还能显示 :math:`\\mu` "
+"是否太大：如果重叠度在相邻的实验室值之间上下跳动，就说明模型不仅跟随缓慢的漂移，还在跟随单个样本。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap against time for two adaptation rates. With mu = 0.01 it falls in steps from "
+"3 to about 2 in the first 13 months, drops to 1.1 between months 17 and 20, and returns to 1.9. "
+"With mu = 0.10 it falls to about 2 within the first months and then jumps up and down between 1 "
+"and 2.5."
+msgstr ""
+"两种自适应速率下子空间重叠度随时间的变化。mu = 0.01 时，它在最初 13 个月内从 3 逐级下降到约 2，在第 17 到 20 个月之间降到 1.1，然后回到 1.9。mu = 0.10 "
+"时，它在最初几个月内降到约 2，然后在 1 到 2.5 之间上下跳动。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The subspace overlap of the adaptive model with :math:`\\mu = 0.01` (blue) and with a ten times "
+"larger value (orange). The flat stretch between months 17 and 20 has no laboratory values."
+msgstr "自适应模型的子空间重叠度，蓝色为 :math:`\\mu = 0.01`\\ ，橙色为其十倍的值。第 17 到 20 个月之间的平直段没有实验室值。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Choosing the adaptation settings"
+msgstr "选择自适应的设置"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"A natural way to score an on-line model is its **one-step-ahead prediction error**: at each "
+"laboratory sample, predict with the model as it stands from past data only, then reveal the value "
+"and let the model learn from it. This is also called the *prequential* error, from \"predictive "
+"sequential\". It is large when the model adapts too slowly, as a bias returns, and when it adapts "
+"too quickly, as the predictions become noisy."
+msgstr ""
+"评价在线模型的一种自然的方法，是计算它的\\ **一步超前预测误差**\\ ：在每个实验室样本处，先用只由过去的数据得到的当前模型进行预测，然后揭示实际值，让模型从中学习。这也称为 "
+"*prequential* 误差，这个词来自 \"predictive "
+"sequential\"（预测的、序贯的）。当模型适应得太慢时，这个误差会很大，因为偏差会重新出现；当模型适应得太快时，它也会很大，因为预测值会变得带有很多噪声。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Choose the settings on other samples than those that judge the final model. Here they are chosen "
+"on the samples between the training and the testing data. Each panel changes one adaptation rate, "
+"and keeps the others at their chosen values:"
+msgstr "选择设置时所用的样本，应当不同于评价最终模型的样本。这里用训练数据与测试数据之间的样本来选择。每个子图改变一个自适应速率，其他速率保持为所选的值："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Three panels of the RMSEP before the testing data against one adaptation rate each. The rate of "
+"the tag centre has a flat minimum of 5.6 kPa between 0.001 and 0.003. The rate of the centre of "
+"the laboratory value falls from 7.5 kPa at 0.06 to 5.6 kPa at 0.25, and stays there. The "
+"forgetting factor makes no difference between 0.001 and 0.1."
+msgstr ""
+"三个子图，显示测试数据之前的 RMSEP，每个子图对应一个自适应速率。过程变量中心的速率在 0.001 到 0.003 之间有一个平坦的最小值，为 5.6 kPa。实验室值中心的速率从 0.06 "
+"增大到 0.25 时，RMSEP 从 7.5 kPa 降到 5.6 kPa，之后保持不变。遗忘因子在 0.001 到 0.1 之间没有影响。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"One-step-ahead RMSEP on the samples before the testing data, as each adaptation rate is changed "
+"around its chosen value (orange dotted line)."
+msgstr "测试数据之前的样本上的一步超前 RMSEP，每次在所选的值（橙色点线）附近改变一个自适应速率。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The centring rate of the laboratory value matters most. There is only one value every few days, so"
+" a slow rate takes weeks to follow a change. The centring rate of the tags has a flat minimum. A "
+"slower centre falls behind the process; a faster one follows the normal variation of the tags, "
+"which is the information that the model predicts from. The rate :math:`\\mu` of the kernel makes "
+"no difference here. All these errors are larger than the 3.4 kPa of the static model on the same "
+"samples: while the process does not move, adaptation only adds scatter."
+msgstr ""
+"实验室值的中心化速率最重要。每隔几天才有一个值，因此速率太慢时，需要几周才能跟上一次变化。过程变量的中心化速率有一个平坦的最小值。中心移动得较慢，就会落后于过程；移动得较快，就会跟随过程变量的正常变异，而这种变异正是模型进行预测所依据的信息。核的速率"
+" :math:`\\mu` 在这里没有影响。所有这些误差都大于静态模型在相同样本上的 3.4 kPa：当过程没有移动时，自适应只会增加离散程度。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "Features or adaptation: a first-principles view"
+msgstr "特征还是自适应：从第一性原理来看"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Can better *features* make the static model hold for longer? The vapour pressure of a hydrocarbon "
+"stream is set by its composition. Composition is not measured, but it shows in the temperatures "
+"and the pressure of the column together, through a Clausius-Clapeyron relation, in which the "
+"logarithm of the pressure varies with the inverse absolute temperature. We try three groups of "
+"features:"
+msgstr ""
+"更好的\\ **特征**\\ 能否使静态模型保持有效的时间更长？烃类物流的蒸气压由其组成决定。组成没有测量，但它通过 Clausius-Clapeyron "
+"关系式，共同体现在精馏塔的各个温度和压力上；在该关系式中，压力的对数随绝对温度的倒数而变化。我们尝试三组特征："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the difference between each column temperature and the average of all of them;"
+msgstr "塔内各个温度与所有温度平均值之差；"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "ratios of the flows, such as the reflux ratio;"
+msgstr "流量之比，例如回流比；"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "the product of the logarithm of the pressure and the inverse bottom temperature."
+msgstr "压力的对数与塔底温度倒数的乘积。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The ratios need care: each divides by a flow held above a small minimum, because a raw ratio "
+"diverges when a flow is near zero, and one such value would distort the fit."
+msgstr "使用比值时需要小心：每个比值的分母都是限制在一个很小的最小值以上的流量，因为当流量接近零时，原始的比值会趋于无穷大，而一个这样的值就会使拟合失真。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With all three groups the RMSEP on the testing data falls from 12.6 to 11.2 kPa. That gain is "
+"small beside the one from a bias update, and it does not come from new information. It comes from "
+"the temperature differences. Each of them is a linear combination of temperatures that the model "
+"already has, so they cannot tell the model anything new: they only give the temperatures more "
+"weight, as 13 more columns of an autoscaled :math:`\\mathbf{X}`. The ratios and the product are "
+"the features that a linear model cannot form from the tags, and they change little."
+msgstr ""
+"使用全部三组特征时，测试数据上的 RMSEP 从 12.6 降到 11.2 "
+"kPa。与偏差更新带来的改进相比，这一改进很小，而且它并非来自新的信息。它来自温度差。每个温度差都是模型中已有温度的线性组合，因此不能给模型提供任何新的信息：它们只是在自动缩放后的 "
+":math:`\\mathbf{X}` 中增加了 13 列，从而使温度的权重更大。比值和乘积才是线性模型无法由过程变量自行构成的特征，而它们带来的变化很小。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid "The gain also depends on the number of components:"
+msgstr "这一改进还取决于成分的个数："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"With two components the model with the extra features is the worse of the two. When an improvement"
+" comes and goes with a setting like this, do not build on it. A useful check is to add columns of "
+"random numbers instead, several times, and see how much the error changes without any information "
+"at all:"
+msgstr ""
+"在只有两个成分时，带有额外特征的模型反而是两者中较差的。如果一项改进像这样随着某个设置时有时无，就不要以它为依据。一种有用的检查方法是改为加入若干列随机数，重复几次，看看在没有任何信息的情况下误差会变化多少："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"The random columns have a second use. They carry no information, so they give a reference level "
+"for the Variable Importance in Projection (VIP), which summarises how much each tag contributes to"
+" the prediction (Wold, Johansson and Cocchi, *3D QSAR in Drug Design*, ESCOM, 1993). A tag whose "
+"VIP is below that of the best random column is a candidate to drop. One draw is not enough, "
+"because the best random column differs from draw to draw:"
+msgstr ""
+"这些随机列还有第二种用途。它们不含任何信息，因此可以作为变量投影重要性（VIP，\\ *Variable Importance in Projection*\\ ）的参考水平。VIP "
+"概括了每个过程变量对预测的贡献有多大（Wold, Johansson and Cocchi, *3D QSAR in Drug Design*, ESCOM, 1993）。如果某个过程变量的 "
+"VIP 低于最好的随机列的 VIP，就可以考虑将其删除。只抽取一次随机列是不够的，因为每次抽取时最好的随机列都不同："
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"Check such a list against what you know of the process before you drop anything. Two of these four"
+" are measurements of the pressure, which a model of the vapour pressure may need once the column "
+"operates at another pressure than during training."
+msgstr "在删除任何变量之前，请用您对过程的了解来核对这样的清单。这四个变量中有两个是压力的测量值，而一旦精馏塔在与训练期间不同的压力下运行，蒸气压的模型就可能需要它们。"
+
+#: product-development-product-improvement/adaptive-soft-sensor.rst
+msgid ""
+"On this record the bias update is the simplest correction, and it has the smallest error. Two "
+"cautions apply to any sensor that corrects itself. First, hold back the updates during shutdowns "
+"and transitions, so that the sensor does not learn from operation that it is not meant to "
+"describe. Second, an updated sensor follows the process, so a fault that develops slowly can look "
+"like drift, and be corrected away. Keep the monitoring charts of the fixed training model beside "
+"it: they still show that the process has moved."
+msgstr ""
+"在这份记录中，偏差更新是最简单的修正方法，而且误差最小。对于任何能够自我修正的软测量，都有两点需要注意。第一，在停车和过渡过程中应暂停更新，使软测量不会从它本来就不用于描述的运行状态中学习。第二，不断更新的软测量会跟随过程，因此，缓慢发展的故障可能看起来像漂移，并被修正掉。请同时保留固定的训练模型的控制图：它们仍然能够显示过程已经发生了移动。"

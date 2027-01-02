@@ -1,0 +1,340 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/t-distribution.rst
+msgid "The t-distribution"
+msgstr "t 分布"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Suppose we have a quantity of interest from a process, such as the daily profit. In the preceding "
+"section we started to answer the useful and important question:"
+msgstr "一日当たりの利益のような、プロセスの中で関心のある量があるとします。前の節では、次の有用で重要な問いに答え始めました。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"What is the range within which the true average value lies?  E.g. the range for the true, but "
+"unknown, daily profit."
+msgstr "真の平均の値は、どのような範囲にあるでしょうか。たとえば、真の値は未知である一日当たりの利益の範囲です。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"But we got stuck, because the lower and upper bounds we calculated for the true average, "
+":math:`\\mu` were a function of the unknown population standard deviation, :math:`\\sigma`. "
+"Repeating :ref:`the prior equation for confidence interval <univariate_eqn_CI-mean-variance-"
+"known>` where we know the variance:"
+msgstr ""
+"しかし、そこで行き詰まりました。真の平均 :math:`\\mu` について計算した下限と上限が、未知の母標準偏差 :math:`\\sigma` "
+"の関数だったからです。分散が既知である場合の、\\ :ref:`前に示した信頼区間の式 <univariate_eqn_CI-mean-variance-known>`\\ をもう一度示します。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"which we derived by using the fact that :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` "
+"is normally distributed."
+msgstr "この式は、\\ :math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` が正規分布に従うことを使って導きました。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"An obvious way out of our dilemma is to replace :math:`\\sigma` by the sample standard deviation, "
+":math:`s`, which is exactly what we will do, however, the quantity :math:`\\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` is not normally distributed, but is :math:`t`-distributed. Before we look at "
+"the details, it is helpful to see how similar in appearance the :math:`t` and normal distribution "
+"are: the :math:`t`-distribution peaks slightly lower than the normal distribution, but it has "
+"broader tails. The total area under both curves illustrated here is 1.0."
+msgstr ""
+"この問題を解決する明らかな方法は、\\ :math:`\\sigma` を標本標準偏差 :math:`s` で置き換えることで、実際にそうします。しかし、\\ "
+":math:`\\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}` という量は、正規分布ではなく :math:`t` 分布に従います。詳細に入る前に、\\ "
+":math:`t` 分布と正規分布の見た目がどれほど似ているかを見ておくと役に立ちます。\\ :math:`t` "
+"分布の山は正規分布よりわずかに低く、裾はより広がっています。ここに示す二つの曲線の下の全面積は、どちらも 1.0 です。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The curves of the normal distribution and of the t-distribution with 8 degrees of freedom: p(z) "
+"against z, from -4 to 4. The t-distribution has a lower peak at z = 0 and heavier tails. An inset,"
+" titled Zoom of the right tail, shows z from 2 to 4, where the curve of the t-distribution lies "
+"above the curve of the normal distribution."
+msgstr ""
+"正規分布の曲線と、自由度 8 の t 分布の曲線。-4 から 4 までの z に対する p(z) を示す。t 分布は z = 0 での山がより低く、裾がより重い。Zoom of the right"
+" tail（右の裾の拡大図）という題の挿入図は、z が 2 から 4 までの部分を示し、そこでは t 分布の曲線が正規分布の曲線より上にある。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"There is one other requirement we have to ensure in order to use the :math:`t`-distribution: the "
+"values that we sample, :math:`x_i` must come from a normal distribution. In the previous section "
+"the requirement was weaker: the average of values from another distribution is still approximately"
+" normally distributed, and the approximation improves as :math:`n` increases. The "
+":math:`t`-distribution relies more on normality: with a small sample from a skewed distribution, "
+"an interval built from it contains :math:`\\mu` less often than its stated level of confidence. "
+"The :ref:`q-q plot method described earlier <univariate_check_for_normality_qqplot>` can show a "
+"strong departure from this requirement. Another requirement, which we had before, was that we must"
+" be sure these measurements, :math:`x_i`, are independent."
+msgstr ""
+":math:`t` 分布を使うためには、もう一つの条件を満たさなければなりません。抽出する値 :math:`x_i` "
+"が正規分布から得られたものであることです。前の節での条件は、これより弱いものでした。ほかの分布から得た値でも、その平均は近似的に正規分布に従い、\\ :math:`n` "
+"が大きくなるほど近似がよくなります。\\ :math:`t` 分布は、正規性により強く依存します。ゆがんだ分布から得た小さな標本で区間を求めると、その区間が :math:`\\mu` "
+"を含む頻度は、示された信頼水準より低くなります。\\ :ref:`前に説明した q-q プロットの方法 <univariate_check_for_normality_qqplot>`\\ "
+"を使うと、この条件からの大きなずれを見つけることができます。もう一つは前にもあった条件で、測定値 :math:`x_i` が独立であることを確かめておかなければなりません。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A diagram of three steps joined by two arrows. A box reads: normal distribution, N(mu, sigma "
+"squared). The first arrow, labelled take independent samples, leads to the values x1, x2, x3, x4 "
+"up to xn. The second arrow, labelled calculate the mean, leads to the symbol for the mean, x-bar."
+msgstr ""
+"三つの段階を二本の矢印で結んだ図。枠の中には「正規分布、N(mu, sigma の二乗)」と書かれている。「独立なサンプルを取る」と記された一本目の矢印は、値 x1、x2、x3、x4 から xn "
+"までに向かう。「平均を計算する」と記された二本目の矢印は、平均の記号（x の上に横線）に向かう。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So given our :math:`n` samples, which are independent, and from a normal distribution, we can now "
+"say:"
+msgstr "したがって、\\ :math:`n` 個のサンプルが独立で、正規分布から得られたものであれば、次のように言うことができます。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Compare this to the previous case where our :math:`n` samples are independent, and we happen to "
+"know, by some unusual way, what the population standard deviation is, :math:`\\sigma`:"
+msgstr ""
+"これを、前の場合と比べてください。前の場合は、\\ :math:`n` 個のサンプルが独立で、しかも何らかの特別な方法によって、母標準偏差 :math:`\\sigma` "
+"がたまたま分かっていました。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So the more practical and useful case where :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} "
+"\\sim t_{n-1}` can now be used to construct an interval for :math:`\\mu`. This standardized "
+"quantity follows the :math:`t`-distribution with :math:`n-1` degrees of freedom, where the degrees"
+" of freedom come from calculating the *estimated* standard deviation, :math:`s`."
+msgstr ""
+"こうして、より実用的で役に立つ :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}} \\sim t_{n-1}` の場合を使って、\\ "
+":math:`\\mu` の区間を求めることができます。この標準化した量は、自由度 :math:`n-1` の :math:`t` 分布に従います。この自由度は、\\ **推定した**\\ "
+"標準偏差 :math:`s` の計算によって決まります。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It helps to be explicit about the notation, because two different distributions are now in play. "
+"When the population standard deviation :math:`\\sigma` is known, the standardized quantity "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` follows the standard normal distribution,"
+" and we called it a :math:`z`-deviate. When :math:`\\sigma` is replaced by its estimate :math:`s`,"
+" the standardized quantity :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}` follows the "
+":math:`t`-distribution instead; some texts write it as a :math:`t`-value. This book keeps calling "
+"any such standardized quantity a :math:`z`-deviate, but which distribution applies depends on "
+"whether the standard deviation is known (the normal) or estimated (the :math:`t`-distribution)."
+msgstr ""
+"ここでは二つの異なる分布が関わってくるので、記法をはっきりさせておくと役に立ちます。母標準偏差 :math:`\\sigma` が既知のとき、標準化した量 "
+":math:`\\dfrac{\\overline{x} - \\mu}{\\sigma/\\sqrt{n}}` は標準正規分布に従い、これを :math:`z` 偏差と呼びました。\\ "
+":math:`\\sigma` をその推定値 :math:`s` で置き換えると、標準化した量 :math:`\\dfrac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+" は、代わりに :math:`t` 分布に従います。これを :math:`t` 値と書いている教科書もあります。この本では、このような標準化した量をすべて、引き続き :math:`z` "
+"偏差と呼びます。ただし、どちらの分布が当てはまるかは、標準偏差が既知である（正規分布）か、推定したものである（\\ :math:`t` 分布）かによって決まります。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Note that this standardized quantity only requires we know the population mean (:math:`\\mu`), not"
+" the population standard deviation; we use our estimate :math:`s/\\sqrt{n}` of the standard error "
+"in place of the population value."
+msgstr ""
+"この標準化した量で知っておく必要があるのは母平均（\\ :math:`\\mu`\\ ）だけで、母標準偏差は必要ないことに注意してください。母集団の値の代わりに、標準誤差の推定値 "
+":math:`s/\\sqrt{n}` を使います。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will come back to :eq:`distribution-for-sample-average` in a minute; let's first look at how we"
+" can calculate values from the :math:`t`-distribution in computer software."
+msgstr ""
+":eq:`distribution-for-sample-average` にはすぐ後で戻ります。その前に、コンピューターのソフトウェアで :math:`t` "
+"分布の値を計算する方法を見ておきましょう。"
+
+#: univariate-review/t-distribution.rst
+msgid "Calculating the t-distribution"
+msgstr "t 分布の計算"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We use the function ``t.pdf(x=..., df=...)`` from ``scipy.stats`` to give us the values of the "
+"probability density, :math:`p(x)`, of the :math:`t`-distribution (compare this to the "
+"``norm.pdf(x, loc=..., scale=...)`` function for the normal distribution)."
+msgstr ""
+":math:`t` 分布の確率密度 :math:`p(x)` の値を求めるには、\\ ``scipy.stats`` の関数 ``t.pdf(x=..., df=...)`` "
+"を使います（正規分布の関数 ``norm.pdf(x, loc=..., scale=...)`` と比べてください）。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The cumulative area from :math:`-\\infty` to :math:`x` under the probability density curve gives "
+"us the probability that values less than or equal to :math:`x` could be observed. It is calculated"
+" using ``t.cdf(x=..., df=...)``. For example, ``t.cdf(1.0, df=8)`` is 0.8267. Compare this to the "
+"function for the standard normal distribution: ``norm.cdf(1.0, loc=0, scale=1)`` which returns "
+"0.8413."
+msgstr ""
+"確率密度曲線の下の、\\ :math:`-\\infty` から :math:`x` までの累積面積は、\\ :math:`x` 以下の値が観測される確率を表します。これは "
+"``t.cdf(x=..., df=...)`` を使って計算します。たとえば、\\ ``t.cdf(1.0, df=8)`` は 0.8267 です。これを、標準正規分布の関数 "
+"``norm.cdf(1.0, loc=0, scale=1)`` と比べてください。こちらは 0.8413 を返します。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"And similarly to the ``norm.ppf`` function which returns the value on the horizontal axis for a "
+"given area under the normal distribution, the function ``t.ppf(0.8267, df=8)`` returns 0.9999857, "
+"close enough to 1.0, which is the inverse of the previous example."
+msgstr ""
+"``norm.ppf`` 関数は、正規分布の下の与えられた面積に対応する横軸の値を返します。同様に、関数 ``t.ppf(0.8267, df=8)`` は 0.9999857 を返します。これは"
+" 1.0 に十分近く、前の例の逆の計算になっています。"
+
+#: univariate-review/t-distribution.rst
+msgid "Using the t-distribution to calculate our confidence interval"
+msgstr "t 分布を使って信頼区間を計算する"
+
+#: univariate-review/t-distribution.rst
+msgid "Returning back to :eq:`distribution-for-sample-average` we stated that"
+msgstr ":eq:`distribution-for-sample-average` に戻ると、次のように述べました。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We can plot the :math:`t`-distribution for a given value of :math:`n-1`, the degrees of freedom. "
+"Then we can locate vertical lines on the :math:`x`-axis at :math:`-c_t` and :math:`+c_t` so that "
+"the area between the verticals covers say 95% of the total distribution's area. The subscript "
+":math:`t` refers to the fact that these are critical values from the :math:`t`-distribution."
+msgstr ""
+"与えられた :math:`n-1` の値、すなわち自由度について、\\ :math:`t` 分布を描くことができます。次に、\\ :math:`x` 軸上の :math:`-c_t` と "
+":math:`+c_t` の位置に縦線を引き、二本の縦線の間の面積が、分布の全面積のたとえば 95% を占めるようにします。添字の :math:`t` は、これらが :math:`t` "
+"分布の臨界値であることを示しています。"
+
+#: univariate-review/t-distribution.rst
+msgid "Then we write:"
+msgstr "すると、次のように書けます。"
+
+#: univariate-review/t-distribution.rst
+msgid "Now all the terms in the lower and upper bound are known, or easily calculated."
+msgstr "これで、下限と上限に含まれる項はすべて、既知であるか、簡単に計算できるものになりました。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"So we finish this section off with an example. We produce large cubes of polymer product on our "
+"process. We would like to estimate the cube's average viscosity, but measuring the viscosity is a "
+"destructive laboratory test. So using 9 independent samples taken from this polymer cube, we get "
+"the 9 lab values of viscosity: ``23, 19, 17, 18, 24, 26, 21, 14, 18``."
+msgstr ""
+"この節の最後に、例を一つ示します。私たちのプロセスでは、ポリマー製品の大きな立方体を生産しています。立方体の平均粘度を推定したいのですが、粘度の測定は、実験室で行う破壊試験です。そこで、このポリマーの立方体から独立な"
+" 9 個の試料を取り、粘度の測定値を 9 個得ました：\\ ``23, 19, 17, 18, 24, 26, 21, 14, 18``\\ 。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"If we repeat this process with a different set of 9 samples we will get a different average "
+"viscosity. So we recognize the average of a sample of data, is itself just a single estimate of "
+"the population's average. What is more helpful is to have **a range**, given by a lower and upper "
+"bound, that we can say the true population mean lies within."
+msgstr ""
+"別の 9 個の試料でこの手順を繰り返すと、異なる平均粘度が得られます。つまり、データの標本の平均は、それ自体が、母平均の一つの推定値にすぎません。それより役に立つのは、下限と上限で示される\\ "
+"**範囲**\\ があり、真の母平均がその中にあると言えることです。"
+
+#: univariate-review/t-distribution.rst
+msgid "The average of these nine values is :math:`\\overline{x} = 20` units."
+msgstr "これら九つの値の平均は :math:`\\overline{x} = 20` 単位です。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Using the Central limit theorem, from what distribution does :math:`\\overline{x}` come, and what "
+"are its parameters?"
+msgstr "中心極限定理を使うと、\\ :math:`\\overline{x}` はどのような分布から得られ、そのパラメーターは何でしょうか。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+":math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)`, approximately, "
+"requiring that the samples are independent estimates of the population viscosity."
+msgstr ""
+"近似的に :math:`\\overline{x} \\sim \\mathcal{N}\\left(\\mu, \\sigma^2/n \\right)` "
+"です。これには、それぞれの試料の値が、母集団の粘度の独立な推定値であることが必要です。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The Central limit theorem gives us this normality of :math:`\\overline{x}` approximately, and "
+"better as :math:`n` increases, even when the individual :math:`x_i` are not normally distributed. "
+"To use the :math:`t`-distribution in the steps that follow, however, we will additionally require "
+"the :math:`x_i` themselves to be normally distributed; that requirement is checked with a q-q plot"
+" in the step below."
+msgstr ""
+"中心極限定理によって、個々の :math:`x_i` が正規分布に従わない場合でも、\\ :math:`\\overline{x}` はこのように近似的に正規分布に従い、\\ :math:`n` "
+"が大きくなるほど近似がよくなります。しかし、この後の手順で :math:`t` 分布を使うには、\\ :math:`x_i` 自体も正規分布に従っている必要があります。この条件は、下の手順で "
+"q-q プロットを使って確認します。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Assume, for some hypothetical reason, that we know the population viscosity standard deviation is "
+":math:`\\sigma=3.5` units. Calculate a lower and upper bound for :math:`\\mu`:"
+msgstr "何らかの仮想的な理由で、母集団の粘度の標準偏差が :math:`\\sigma=3.5` 単位であると分かっているとします。\\ :math:`\\mu` の下限と上限を計算してください。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"The interval is calculated from an :ref:`earlier equation when discussing the normal distribution "
+"<univariate_eqn_CI-mean-variance-known>`:"
+msgstr "区間は、\\ :ref:`正規分布の説明で示した式 <univariate_eqn_CI-mean-variance-known>`\\ を使って計算します。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"A q-q plot of these 9 values shows no clear departure from the normal distribution (not shown, but"
+" you can use the code below to generate the plot). With so few points the plot can reveal only a "
+"strong departure. This is an important requirement to use the :math:`t`-distribution, next."
+msgstr ""
+"これら 9 個の値の q-q "
+"プロットには、正規分布からの明らかなずれは見られません（図は示していませんが、下のコードを使って描くことができます）。点の数がこれほど少ないと、このプロットで分かるのは大きなずれだけです。これは、次に"
+" :math:`t` 分布を使うための重要な条件です。"
+
+#: univariate-review/t-distribution.rst
+msgid "Calculate an estimate of the standard deviation."
+msgstr "標準偏差の推定値を計算してください。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Now construct the standardized quantity for the sample average, and from what distribution does it"
+" come?"
+msgstr "次に、標本平均について、標準化した量を求めてください。それはどのような分布から得られますか。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"It comes from the :math:`t`-distribution with :math:`n-1 = 8` degrees of freedom, and is given by "
+":math:`\\displaystyle \\frac{\\overline{x} - \\mu}{s/\\sqrt{n}}`"
+msgstr ""
+"自由度 :math:`n-1 = 8` の :math:`t` 分布から得られ、\\ :math:`\\displaystyle \\frac{\\overline{x} - "
+"\\mu}{s/\\sqrt{n}}` で与えられます。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Construct an interval, symbolically, that will contain the population mean of the viscosity. Also "
+"calculate the lower and upper bounds of the interval assuming the interval spans 95\\% of the area"
+" of this distribution."
+msgstr "粘度の母平均を含む区間を、記号を使って表してください。また、その区間がこの分布の面積の 95\\% を占めるとして、区間の下限と上限を計算してください。"
+
+#: univariate-review/t-distribution.rst
+msgid "The interval is calculated using :eq:`CI-mean-variance-unknown`:"
+msgstr "区間は :eq:`CI-mean-variance-unknown` を使って計算します。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"using ``t.ppf(0.975, df=8)``, which gives ``2.306004``; ``t.ppf(0.025, df=8)`` gives "
+"``-2.306004``."
+msgstr ""
+"ここでは ``t.ppf(0.975, df=8)`` を使い、その値は ``2.306004`` です。\\ ``t.ppf(0.025, df=8)`` の値は ``-2.306004`` "
+"です。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"Comparing the answers for parts 3 and 7 we see the interval, for the same level of 95% confidence,"
+" is wider when we have to estimate the standard deviation. This makes sense: the standard "
+"deviation is an estimate (meaning there is error in that estimate) of the true standard deviation."
+" That uncertainty must propagate, leading on average to a wider interval for the true population "
+"viscosity, :math:`\\mu`, because the critical value is larger (2.306 against 1.960). In this "
+"sample the estimate :math:`s = 3.81` is also larger than :math:`\\sigma = 3.5`."
+msgstr ""
+"3 番と 7 番の答えを比べると、同じ 95% "
+"の信頼水準でも、標準偏差を推定しなければならない場合のほうが、区間が広いことが分かります。これは納得できることです。この標準偏差は、真の標準偏差の推定値であり、推定値には誤差があるからです。その不確かさは必ず結果に伝わり、臨界値が大きくなる（1.960"
+" に対して 2.306）ため、真の母集団の粘度 :math:`\\mu` の区間は平均して広くなります。この標本では、推定値 :math:`s = 3.81` も :math:`\\sigma ="
+" 3.5` より大きくなっています。"
+
+#: univariate-review/t-distribution.rst
+msgid ""
+"We will interpret confidence intervals in more detail a :ref:`little later on "
+"<univariate_confidence_intervals>`."
+msgstr "信頼区間の解釈については、\\ :ref:`この後の節 <univariate_confidence_intervals>`\\ でさらに詳しく説明します。"

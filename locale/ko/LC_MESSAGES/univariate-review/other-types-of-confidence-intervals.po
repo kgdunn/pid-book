@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Other types of confidence intervals"
+msgstr "그 밖의 신뢰구간"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"There are several other confidence intervals that you might come across in your career. We merely "
+"mention them here and don't cover their derivation. What is important is that you understand *how*"
+" to interpret a confidence interval.  Hopefully the previous discussion achieved that."
+msgstr ""
+"직장 생활에서 접할 수 있는 다른 신뢰구간도 여러 가지 있습니다. 여기서는 간단히 언급만 하고 유도는 다루지 않습니다. 중요한 것은 신뢰구간을 **어떻게** 해석하는지 이해하는"
+" 것입니다. 앞의 설명에서 이를 이해했기를 바랍니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the variance"
+msgstr "분산의 신뢰구간"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"This confidence interval finds a region in which the normal distribution's variance parameter, "
+":math:`\\sigma^2`, lies. The range is positive, since variance is a positive quantity. For "
+"reference, this range is:"
+msgstr ""
+"이 신뢰구간은 정규분포의 분산 모수 :math:`\\sigma^2`\\ 이 있는 영역을 구합니다. 분산은 양의 값이므로 이 범위도 양수입니다. 참고로 이 범위는 다음과 "
+"같습니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`n` is the number of samples"
+msgstr ":math:`n`\\ 은 표본의 개수"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ":math:`S^2` is the sample variance"
+msgstr ":math:`S^2`\\ 은 표본 분산"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}` and :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}` are the values from "
+"the :math:`\\chi^2` distribution with :math:`n-1` degrees of freedom, having a cumulative area of "
+":math:`\\alpha/2` and :math:`1-\\alpha/2` respectively to their left. The smaller critical value, "
+":math:`\\chi^2_{n-1,\\, \\alpha/2}`, appears in the denominator of the upper bound."
+msgstr ""
+":math:`\\chi^2_{n-1,\\, \\alpha/2}`\\ 와 :math:`\\chi^2_{n-1,\\, 1-\\alpha/2}`\\ 는 자유도가 "
+":math:`n-1`\\ 인 :math:`\\chi^2` 분포에서 그 왼쪽의 누적 면적이 각각 :math:`\\alpha/2`\\ 와 :math:`1-\\alpha/2`\\ 인"
+" 값입니다. 더 작은 임계값인 :math:`\\chi^2_{n-1,\\, \\alpha/2}`\\ 는 상한의 분모에 나타납니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+":math:`1-\\alpha`: is the level of confidence, usually 95%, so :math:`\\alpha = 0.05` in that "
+"case."
+msgstr ":math:`1-\\alpha`: 신뢰수준이며 보통 95%이므로, 이 경우 :math:`\\alpha = 0.05`\\ 입니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for the ratio of two variances"
+msgstr "두 분산의 비의 신뢰구간"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"One way to test whether we can pool (combine) two variances, taken from two different normal "
+"distributions, is to construct the ratio: :math:`\\dfrac{s^2_2}{s^2_1}`. We can construct a "
+"confidence interval for the ratio of the two population variances, and if this interval contains "
+"the value of 1.0, then the data give no evidence that the variances differ. With small samples "
+"this interval is wide, and it relies heavily on both samples being normally distributed."
+msgstr ""
+"서로 다른 두 정규분포에서 얻은 두 분산을 합동할(결합할) 수 있는지 검정하는 한 가지 방법은 비 :math:`\\dfrac{s^2_2}{s^2_1}`\\ 을 구하는 것입니다."
+" 두 모분산의 비에 대한 신뢰구간을 만들 수 있으며, 이 구간이 1.0을 포함하면 데이터에는 두 분산이 다르다는 증거가 없습니다. 표본이 작으면 이 구간은 넓습니다. 또한 이 "
+"구간은 두 표본이 모두 정규분포를 따른다는 가정에 크게 의존합니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"where we use :math:`F_{\\alpha/2, \\nu_1, \\nu_2}` to mean the point along the cumulative "
+":math:`F`-distribution which has area of :math:`\\alpha/2` using :math:`\\nu_1` degrees of freedom"
+" for estimating :math:`s_1` and :math:`\\nu_2` degrees of freedom for estimating :math:`s_2`. For "
+"example, the value of :math:`F_{0.05/2, 10, 20}` can be found from ``f.ppf(0.025, dfn=10, "
+"dfd=20)`` in ``scipy.stats`` as 0.2925. The point along the cumulative :math:`F`-distribution "
+"which has area of :math:`1-\\alpha/2` is denoted as :math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`,  and "
+":math:`1-\\alpha` is the level of confidence; :math:`\\alpha = 0.05` gives a 95% confidence level."
+msgstr ""
+"여기서 :math:`F_{\\alpha/2, \\nu_1, \\nu_2}`\\ 는 누적 :math:`F`-분포에서 면적이 :math:`\\alpha/2`\\ 인 점을 뜻하며, "
+":math:`s_1`\\ 을 추정하는 데에는 자유도 :math:`\\nu_1`\\ 을, :math:`s_2`\\ 를 추정하는 데에는 자유도 :math:`\\nu_2`\\ 를 "
+"사용합니다. 예를 들어 :math:`F_{0.05/2, 10, 20}`\\ 의 값은 ``scipy.stats``\\ 의 ``f.ppf(0.025, dfn=10, "
+"dfd=20)``\\ 으로 구할 수 있으며 0.2925입니다. 누적 :math:`F`-분포에서 면적이 :math:`1-\\alpha/2`\\ 인 점은 "
+":math:`F_{1-\\alpha/2, \\nu_1, \\nu_2}`\\ 로 나타내고, :math:`1-\\alpha`\\ 는 신뢰수준입니다. :math:`\\alpha = "
+"0.05`\\ 이면 신뢰수준은 95%입니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid "Confidence interval for proportions: the binomial proportion confidence interval"
+msgstr "비율의 신뢰구간: 이항 비율의 신뢰구간"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Sometimes we measure the proportion of successes (passes). For example, if we take a sample of "
+":math:`n` independent items from our production line, and with an inspection system we can judge "
+"pass or failure. The proportion of passes is what is important, and we wish to construct a "
+"confidence region for the population *proportion*. This allows one to say the population "
+"proportion of passes lies between the given range. As in *the proportion of packaged pizzas with "
+"20 or more pepperoni slices is between 86 and 92\\%*."
+msgstr ""
+"때로는 성공(합격)의 비율을 측정합니다. 예를 들어 생산 라인에서 서로 독립인 제품 :math:`n`\\ 개를 표본으로 취하고, 검사 시스템으로 합격인지 불합격인지 판정할 수 "
+"있는 경우입니다. 중요한 것은 합격의 비율이며, 모집단의 **비율**\\ 에 대한 신뢰영역을 만들고자 합니다. 그러면 모집단의 합격 비율이 주어진 범위에 있다고 말할 수 "
+"있습니다. 예를 들면 **페퍼로니 조각이 20개 이상인 포장 피자의 비율은 86%에서 92% 사이입니다**\\ 라고 말하는 것입니다."
+
+#: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"Incidentally, it is this confidence interval that is used in polls to judge the proportion of "
+"people that prefer a political party. One can run this confidence interval backwards and ask: how "
+"many independent people do I need to poll to achieve a population proportion that lies within a "
+"range of :math:`\\pm 2\\%`, 19 times out of 20?  The answer actually is function of the poll "
+"result!  But the worst case scenario is a split-poll, and that requires 2400 respondents. Both "
+"statements use the large-sample interval for a proportion, :math:`\\hat{p} \\pm c_n "
+"\\sqrt{\\hat{p}(1-\\hat{p})/n}`, where :math:`\\hat{p}` is the proportion in the sample of "
+":math:`n` and :math:`c_n = 1.96` at the 95% level. A half-width of :math:`E` then needs :math:`n ="
+" c_n^2\\,\\hat{p}(1-\\hat{p})/E^2` respondents, which is largest at :math:`\\hat{p} = 0.5`: "
+":math:`1.96^2 \\times 0.25 / 0.02^2 = 2401`."
+msgstr ""
+"참고로, 여론 조사에서 어떤 정당을 지지하는 사람의 비율을 판단하는 데 사용하는 것이 바로 이 신뢰구간입니다. 이 신뢰구간을 거꾸로 사용하여 다음과 같이 물을 수 있습니다. "
+"모집단의 비율이 20번 가운데 19번은 :math:`\\pm 2\\%`\\ 의 범위 안에 있게 하려면, 서로 독립인 사람 몇 명을 조사해야 합니까? 그 답은 사실 조사 결과의 "
+"함수입니다! 그러나 최악의 경우는 결과가 반반으로 나뉘는 것이며, 이때는 2400명의 응답자가 필요합니다. 두 가지 모두 표본이 클 때의 비율의 구간 "
+":math:`\\hat{p} \\pm c_n \\sqrt{\\hat{p}(1-\\hat{p})/n}`\\ 을 사용합니다. 여기서 :math:`\\hat{p}`\\ 는 표본 "
+":math:`n`\\ 개에서의 비율이고, 95% 수준에서 :math:`c_n = 1.96`\\ 입니다. 그러면 반너비가 :math:`E`\\ 가 되려면 응답자 :math:`n "
+"= c_n^2\\,\\hat{p}(1-\\hat{p})/E^2`\\ 명이 필요합니다. 이 값은 :math:`\\hat{p} = 0.5`\\ 일 때 가장 크며 "
+":math:`1.96^2 \\times 0.25 / 0.02^2 = 2401`\\ 입니다."

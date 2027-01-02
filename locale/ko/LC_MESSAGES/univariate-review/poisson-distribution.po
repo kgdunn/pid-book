@@ -1,0 +1,110 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/poisson-distribution.rst
+msgid "Poisson distribution"
+msgstr "푸아송 분포"
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The :index:`Poisson distribution` is useful to characterize rare events (number of cell divisions "
+"in a small time unit), system failures and breakdowns, or number of flaws on a product "
+"(contaminations per cubic millimetre). These are events that have a very small probability of "
+"occurring within a given time interval or unit area (e.g. pump failure probability per minute = "
+"0.000002), but there are many opportunities for the event to possibly occur (e.g. the pump runs "
+"continuously). A key assumption is that the events must be independent, and occur at a constant "
+"average rate over the interval. If one pump breaks down, then the other pumps must not be "
+"affected; if one flaw is produced per unit area of the product, then other flaws that appear on "
+"the product must be independent of the first flaw."
+msgstr ""
+":index:`푸아송 분포 <Poisson distribution>`\\ (*Poisson distribution*)는 드문 사건(짧은 시간 단위 동안의 세포 분열 횟수), "
+"시스템의 고장과 정지, 제품에 있는 흠의 개수(세제곱밀리미터당 오염 물질의 수)의 특성을 나타내는 데 유용합니다. 이러한 사건은 주어진 시간 간격이나 단위 면적에서 일어날 "
+"확률이 매우 작지만(예: 펌프가 1분 동안 고장 날 확률 = 0.000002), 사건이 일어날 수 있는 기회는 많습니다(예: 펌프는 계속 가동됩니다). 중요한 가정은 사건들이 "
+"서로 독립이고, 그 구간에서 일정한 평균 비율로 일어난다는 것입니다. 펌프 하나가 고장 나더라도 다른 펌프가 영향을 받지 않아야 하며, 제품의 단위 면적에 흠이 하나 생기더라도"
+" 제품에 나타나는 다른 흠은 첫 번째 흠과 독립이어야 합니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Let :math:`n` = number of opportunities for the event to occur. If this is a time-based system, "
+"then it would be the number of minutes the pump is running. If it were an area/volume based "
+"system, then it might be the number of square inches or cubic millimetres of the product. Let "
+":math:`p` = probability of the event occurring: e.g. :math:`p = 0.000002` chance per minute of "
+"failure, or :math:`p = 0.002` of a flaw being produced per square inch.  The :index:`rate "
+"parameter <single: rate parameter; Poisson distribution>` at which the event occurs is then given "
+"by :math:`\\eta = np` and is a count of events per unit time or per unit area. A value for "
+":math:`p` can be found using long-term, historical data."
+msgstr ""
+":math:`n` = 사건이 일어날 수 있는 기회의 수라고 합시다. 시간을 기준으로 하는 시스템이라면 펌프가 가동되는 시간(분)입니다. 면적이나 부피를 기준으로 하는 "
+"시스템이라면 제품의 제곱인치 수나 세제곱밀리미터 수일 수 있습니다. :math:`p` = 사건이 일어날 확률이라고 합시다. 예를 들어 분당 고장 확률은 :math:`p = "
+"0.000002`, 제곱인치당 흠이 생길 확률은 :math:`p = 0.002`\\ 입니다. 그러면 사건이 일어나는 :index:`발생률 모수 <single: rate "
+"parameter; Poisson distribution>`\\ (*rate parameter*)는 :math:`\\eta = np`\\ 이며, 이는 단위 시간당 또는 단위 "
+"면적당 사건의 개수입니다. :math:`p`\\ 의 값은 장기간의 과거 데이터로 구할 수 있습니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid "There are two important properties:"
+msgstr "중요한 성질이 두 가지 있습니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The mean of the distribution, the expected number of events in the interval, is the rate at which "
+"unusual events occur = :math:`\\eta = np`"
+msgstr "분포의 평균, 즉 그 구간에서 예상되는 사건의 개수는 드문 사건이 일어나는 비율 = :math:`\\eta = np`\\ 입니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The variance of the distribution is also :math:`\\eta`. This property is particularly interesting "
+"- state in your own words what this implies."
+msgstr "분포의 분산도 :math:`\\eta`\\ 입니다. 이 성질은 특히 흥미롭습니다. 이것이 무엇을 뜻하는지 자신의 말로 설명해 보십시오."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"Formally, the Poisson distribution can be written as :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`, for :math:`x = 0, 1, 2, \\ldots`, with a plot as shown for "
+":math:`\\eta = 4`. Please note the lines are only guides, the probability is only defined at the "
+"integer values marked with a circle."
+msgstr ""
+"푸아송 분포를 식으로 쓰면 :math:`x = 0, 1, 2, \\ldots`\\ 에 대해 :math:`\\displaystyle p(x) = "
+"\\frac{e^{-\\eta}\\eta^{x}}{x!}`\\ 이며, 그림은 :math:`\\eta = 4`\\ 인 경우를 나타낸 것입니다. 선은 보기 쉽게 하려고 그은 것일 "
+"뿐이며, 확률은 원으로 표시한 정숫값에서만 정의된다는 점에 유의하십시오."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"The Poisson distribution with eta = 4: the probability p(x) against the number of events, x, from "
+"0 to 15, drawn as a dot on top of a vertical line at each whole number. The probability is "
+"highest, just under 0.20, at x = 3 and at x = 4, and it is close to zero from x = 11. A light line"
+" joins the dots as a guide."
+msgstr ""
+"에타 = 4인 푸아송 분포: 0에서 15까지의 사건의 개수 x에 대한 확률 p(x)이며, 각 정수에서 세로선 위에 점을 찍어 나타냈습니다. 확률은 x = 3과 x = 4에서 "
+"0.20보다 조금 작은 값으로 가장 높고, x = 11부터는 영에 가깝습니다. 보기 쉽도록 점들을 옅은 선으로 이었습니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`p(x)` expresses the probability that there will be :math:`x` occurrences (must be an "
+"integer) of this rare event in the same interval of time or unit area as :math:`\\eta` was "
+"measured."
+msgstr ""
+":math:`p(x)`\\ 는 :math:`\\eta`\\ 를 측정한 것과 같은 시간 간격 또는 단위 면적에서 이 드문 사건이 :math:`x`\\ 번(정수여야 합니다) 일어날"
+" 확률을 나타냅니다."
+
+#: univariate-review/poisson-distribution.rst
+msgid ""
+"*Example*: Equipment in a chemical plant can and will fail. Since it is a rare event, let's use "
+"the Poisson distribution to model the failure rates. Historical records on a plant show that a "
+"particular supplier's pumps are, on average, prone to failure in a month with probability :math:`p"
+" = 0.01` (1 in 100 chance of failure each month). There are 50 such pumps in use throughout the "
+"plant. *What is the probability that* either 0, 1, 3, 6, 10, or 15 *pumps will fail this year?* "
+"(Create a table)"
+msgstr ""
+"**예**: 화학 공장의 장비는 고장 날 수 있으며 실제로 고장 납니다. 고장은 드문 사건이므로 푸아송 분포로 고장률을 모형화해 봅시다. 한 공장의 과거 기록에 따르면, 특정 "
+"공급업체의 펌프가 한 달 동안 고장 날 확률은 평균적으로 :math:`p = 0.01`\\ 입니다(매달 고장 날 확률이 100분의 1). 공장 전체에서 이런 펌프 50대를 "
+"사용하고 있습니다. **올해 고장 날 펌프의 수가** 0, 1, 3, 6, 10, 15\\ **일 확률은 각각 얼마입니까?** (표를 만드십시오)"
+
+#: univariate-review/poisson-distribution.rst
+msgid "0.25% chance"
+msgstr "확률 0.25%"

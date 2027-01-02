@@ -1,0 +1,280 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Relational graphs: scatter plots"
+msgstr "関係を示す図：散布図"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This is a plot many people are comfortable using. It helps you understand the relationship between"
+" two variables - a :index:`bivariate plot <pair: bivariate plot; visualization>` - as opposed to "
+"the previous charts that are univariate. A :index:`scatter plot <pair: scatter plot; "
+"visualization>` is a collection of points shown inside a box formed by two axes at 90 degrees to "
+"each other. The marker's position is located at the intersection of the values shown on the "
+"horizontal (*x*) axis and vertical (*y*) axis."
+msgstr ""
+"これは、多くの人が使い慣れているプロットです。これまでの図が単変量であったのに対し、二つの変数の間の関係を理解するのに役立つ\\ :index:`二変量のプロット <pair: bivariate"
+" plot; visualization>`\\ です。\\ :index:`散布図 <pair: scatter plot; visualization>`\\ は、互いに 90 "
+"度で交わる二つの軸が作る枠の中に示された、点の集まりです。印の位置は、横軸（\\ *x* 軸）の値と縦軸（\\ *y* 軸）の値が交わるところです。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The unspoken intention of a scatter plot is usually to ask the reader to draw a causal "
+"relationship between the two variables. However, not all scatter plots actually show causal "
+"phenomena, as the figure below tries to convince you:"
+msgstr ""
+"散布図の暗黙の意図は、普通、二つの変数の間に因果関係があると読み手に考えてもらうことです。しかし、下の図で示すように、すべての散布図が実際に因果的な現象を示しているわけではありません。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Two scatter plots side by side. The left plot shows the vapour pressure, in kPa, against a "
+"temperature, in degrees Fahrenheit: about 250 points lie in a narrow band that falls from about 50"
+" kPa at 425 degrees to 25 kPa at 497 degrees, and four points lie above 60 kPa between 400 and 413"
+" degrees. The right plot shows the bone mineral density, in grams per square centimetre, against "
+"the number of white hairs per square inch of scalp: 50 points fall from about 1.05 near 250 hairs "
+"to about 0.75 near 800 hairs, with more scatter than in the left plot."
+msgstr ""
+"左右に並んだ二つの散布図。左の図は、蒸気圧（kPa）を温度（華氏）に対して示す。約 250 個の点が狭い帯の中にあり、425 度での約 50 kPa から 497 度での 25 kPa "
+"まで下がる。このほか、400 度から 413 度の間に、60 kPa より高い点が四つある。右の図は、骨密度（グラム毎平方センチメートル）を、頭皮の一平方インチ当たりの白髪の本数に対して示す。50"
+" 個の点が、250 本付近での約 1.05 から、800 本付近での約 0.75 まで下がり、左の図よりばらつきが大きい。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The left-hand plot shows measurements from a distillation column: the vapour pressure of the "
+"product falls as a temperature in the column rises, because of a real physical mechanism. (The "
+"data set does not state the unit of the vapour pressure; we take it to be kPa.) The right-hand "
+"plot shows (simulated) data of the number of white hairs on a person's scalp against their bone "
+"mineral density. The negative correlation is just as clear, yet neither variable causes the other:"
+" both change with a third variable that is not on the plot, the person's age. Such a hidden third "
+"variable is called a :index:`lurking variable <pair: lurking variable; scatter plot>`. A scatter "
+"plot shows the association between two variables; it cannot, on its own, tell you whether that "
+"association is causal. The most reliable way to establish causality is to deliberately change one "
+"variable, in randomized order, and observe the response, which is the subject of the chapter on "
+":ref:`designed experiments <SECTION-design-analysis-experiments>`."
+msgstr ""
+"左の図は、蒸留塔の測定値を示しています。塔内のある温度が上がると、製品の蒸気圧が下がります。これは、実際の物理的な仕組みによるものです。（このデータセットには蒸気圧の単位が書かれていないので、ここでは"
+" kPa "
+"とします。）右の図は、人の頭皮の白髪の本数と骨密度との（シミュレーションによる）データを示しています。負の相関は同じくらいはっきりしていますが、どちらの変数も、もう一方の原因ではありません。両方とも、図には示されていない第三の変数、すなわち人の年齢とともに変化します。このような隠れた第三の変数を\\"
+" :index:`潜伏変数 <pair: lurking variable; scatter plot>`\\ （\\ *lurking variable*\\ "
+"）と呼びます。散布図は二つの変数の間の関連を示しますが、その関連が因果関係かどうかは、散布図だけでは分かりません。因果関係を確かめる最も信頼できる方法は、ランダム化した順序で一つの変数を意図的に変え、応答を観察することです。これは、\\"
+" :ref:`計画された実験 <SECTION-design-analysis-experiments>`\\ の章の主題です。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This source code generates similar, but not identical, figures to those shown here in the text."
+msgstr "このソースコードは、本文に示した図と似た図を生成しますが、まったく同じではありません。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "When you read a scatter plot, look for:"
+msgstr "散布図を読むときは、次の点に注目してください。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the direction of the association: whether the points rise or fall together;"
+msgstr "関連の方向：点が一緒に上がるか、下がるか。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "its shape and strength: a line or a curve, and how closely the points follow it;"
+msgstr "関連の形と強さ：直線か曲線か、点がそれにどれほど近いか。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the spread of the points: whether it stays the same along the horizontal axis;"
+msgstr "点の広がり：横軸に沿って一定かどうか。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "groups: clusters of points with space between them;"
+msgstr "グループ：間が空いている点のクラスター。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "points that lie far from a group or from the trend;"
+msgstr "グループや傾向から遠く離れている点。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"a third variable, when the colour or the size of a marker shows one: whether it changes along the "
+"trend or from one group to the next."
+msgstr "印の色や大きさが第三の変数を示している場合、その変数：傾向に沿って変化するか、グループごとに変化するか。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Later chapters rely on these. A :ref:`score plot <LVM_interpreting_scores>` is read for groups and"
+" for points far from them, and a :ref:`residual plot <LS-investigating-an-existing-linear-model>` "
+"for a curve and for a spread that changes."
+msgstr ""
+"後の章では、これらの見方を使います。\\ :ref:`スコアプロット <LVM_interpreting_scores>`\\ では、グループと、グループから遠く離れた点を読み取ります。\\ "
+":ref:`残差プロット <LS-investigating-an-existing-linear-model>`\\ では、曲線の形と、広がりの変化を読み取ります。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Strive for graphical excellence by doing the following:"
+msgstr "次のことを行って、優れた図を目指してください。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Make each axis as tight as possible. A tight axis fills the plot with whatever variation the data "
+"have, small or large, so the tick labels are what show the size of the variation (see the "
+":ref:`tips on axes and frames <visualization_axes_and_frames>`)."
+msgstr ""
+"それぞれの軸の範囲をできるだけ狭くする。範囲の狭い軸では、データの変動が小さくても大きくても、その変動がプロットいっぱいに広がるので、変動の大きさは目盛りラベルから読み取ることになる（\\ "
+":ref:`軸と枠についてのヒント <visualization_axes_and_frames>`\\ を参照）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Avoid heavy grid lines."
+msgstr "濃い罫線や太い罫線を避ける。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Use the least amount of ink."
+msgstr "描き込みをできるだけ少なくする。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "Do not distort the axes."
+msgstr "軸をゆがめない。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"There is an unfounded fear that others won't understand your 2D scatter plot. :index:`Tufte "
+"<single: Tufte, Edward>` `(2001) <https://literature.learnche.org/item/53/the-visual-display-of-"
+"quantitative-information>`_ (*Visual Display of Quantitative Information*, p 83) shows that "
+"relational graphics such as scatter plots made up 0.5% or less of the statistical graphics in a "
+"sample (1974 to 1980) of U.S., German and British daily newspapers, and none in four of the five, "
+"despite evidence that 12-year-olds understand the design: in the three Japanese dailies sampled "
+"the share was 1.7% to 9.3%."
+msgstr ""
+"2D の散布図は他人には理解してもらえないのではないか、という心配には根拠がありません。\\ :index:`Tufte <single: Tufte, Edward>` `(2001) "
+"<https://literature.learnche.org/item/53/the-visual-display-of-quantitative-information>`__ は "
+"*Visual Display of Quantitative Information*\\ （83 ページ）で、次のことを示しています。アメリカ、ドイツ、イギリスの日刊紙の標本（1974 年から"
+" 1980 年）では、散布図のような関係を示す図は、統計の図の 0.5% 以下で、五紙のうち四紙にはまったくありませんでした。12 "
+"歳の子どもがこの図を理解するという証拠があるにもかかわらず、そうだったのです。標本に含まれる日本の日刊紙三紙では、この割合は 1.7% から 9.3% でした。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"You will see this in industrial settings as well. The next time you go into an industrial control "
+"room (or look carefully at some screens in online videos), try finding any scatter plots. The "
+"audience is not to blame: it is the producers of these charts who assume the audience is incapable"
+" of interpreting them."
+msgstr ""
+"これは産業の現場でも見られます。次に工場の制御室に入ったとき（または、オンライン動画に映る画面を注意深く見るとき）、散布図があるかどうか探してみてください。原因は見る人にあるのではありません。見る人には散布図を解釈できないと思い込んでいる、図の作成者にあります。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Assume that if you can understand the plot, so will your audience, provided the plot tells them "
+"what you already know: the quantity and the unit on each axis, and what each marker stands for "
+"(see the :ref:`steps for reading a plot <visualization_reading_a_plot>`)."
+msgstr ""
+"あなたがプロットを理解できるなら、読み手も理解できると考えてください。ただし、あなたがすでに知っていること、すなわち、それぞれの軸の量と単位、そしてそれぞれの印が何を表すかが、プロットに示されていることが条件です（\\"
+" :ref:`プロットを読む手順 <visualization_reading_a_plot>`\\ を参照）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Further improvements can be made to your scatter plots. For example, extend the frames only as far"
+" as your data, and add a :index:`regression line <pair: regression line; scatter plot>` where "
+"appropriate:"
+msgstr ""
+"散布図は、さらに改善できます。たとえば、枠をデータのある範囲だけに限り、適切な場合は\\ :index:`回帰直線 <pair: regression line; scatter plot>`\\"
+" を加えます。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"The same two scatter plots, of vapour pressure against temperature and of bone mineral density "
+"against the number of white hairs, each with three additions: a straight regression line through "
+"the points, axis lines that extend only over the range of the data, and a box plot of each "
+"variable in the margin, above the plot for the horizontal variable and to the right of the plot "
+"for the vertical variable. The box plots of the left plot mark the points at the lowest "
+"temperatures and at the highest pressures as outliers."
+msgstr ""
+"同じ二つの散布図。温度に対する蒸気圧と、白髪の本数に対する骨密度を示し、それぞれに三つの要素を加えてある。点の間を通る回帰直線、データの範囲だけに伸びる軸の線、そして余白に置いた各変数の箱ひげ図である。箱ひげ図は、横軸の変数についてはプロットの上に、縦軸の変数についてはプロットの右にある。左の図の箱ひげ図では、温度が最も低い点と、圧力が最も高い点に、外れ値の印が付いている。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "You can add box plots and histograms to the side of the axes to aid interpretation:"
+msgstr "解釈を助けるために、軸の横に箱ひげ図やヒストグラムを加えることができます。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A scatter plot of the thickness at position 2 against the thickness at position 1, both in mils on"
+" axes from 1450 to 1850, with one point for each board. The points form a dense cloud near 1680 "
+"mils on both axes, and the cloud slopes upwards. A histogram and a box plot of each variable are "
+"drawn along the top and along the right side of the scatter plot."
+msgstr ""
+"位置 1 の厚さに対する位置 2 の厚さの散布図。どちらも単位はミルで、軸は 1450 から 1850 まで。板一枚につき一つの点がある。点は、両方の軸の 1680 "
+"ミル付近に密集した群れを作り、右上がりになっている。散布図の上側と右側に、それぞれの変数のヒストグラムと箱ひげ図が描かれている。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Add a third variable to the plot by adjusting the :index:`marker size <single: marker size; "
+"scatter plot>`, and add a fourth variable with the use of colour. A reader judges the area of a "
+"marker :ref:`less accurately than its position <visualization_ranking_of_judgements>`, so the two "
+"axes carry the variables that are read most accurately:"
+msgstr ""
+":index:`印の大きさ <single: marker size; scatter plot>`\\ "
+"を変えることで、プロットに第三の変数を加え、色を使って第四の変数を加えます。読み手による印の面積の判断は\\ :ref:`位置の判断ほど正確ではない "
+"<visualization_ranking_of_judgements>`\\ ので、最も正確に読み取る必要のある変数を、二つの軸に割り当てます。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"A screenshot of the GapMinder World chart for 2007. Each country is a circle, placed by its "
+"children per woman, from 1 to 7, against its income per person, from 200 to 40000 dollars, both on"
+" logarithmic axes. The size of a circle shows the population of the country, and its colour shows "
+"the life expectancy at birth on a rainbow scale from 20 to 80 years. Countries with a higher "
+"income have fewer children per woman and a higher life expectancy."
+msgstr ""
+"2007 年の GapMinder World の図の画面の画像。それぞれの国は一つの円で示され、女性一人当たりの子どもの数（1 から 7）が、一人当たりの所得（200 から 40000 "
+"ドル）に対して描かれている。どちらの軸も対数目盛り。円の大きさはその国の人口を、色は出生時の平均余命を、20 年から 80 "
+"年までの虹色のスケールで示す。所得の高い国では、女性一人当たりの子どもの数が少なく、平均余命が長い。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"This example, from :index:`GapMinder <single: GapMinder>` (`https://gapminder.org "
+"<https://yint.org/gapminder-example>`_), shows data until 2007 for:"
+msgstr ""
+"この例は :index:`GapMinder <single: GapMinder>`\\ （\\ `https://gapminder.org "
+"<https://yint.org/gapminder-example>`__\\ ）によるもので、2007 年までの次のデータを示しています。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "income per person (*x*-axis, logarithmic);"
+msgstr "一人当たりの所得（\\ *x* 軸、対数目盛り）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "against fertility, in children per woman (*y*-axis, logarithmic);"
+msgstr "これに対する出生率、すなわち女性一人当たりの子どもの数（\\ *y* 軸、対数目盛り）。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the size of each data point is proportional to the country's population;"
+msgstr "各データ点の大きさは、その国の人口に比例する。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid "the marker colour shows life expectancy at birth (years);"
+msgstr "印の色は、出生時の平均余命（年）を示す。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"and the GapMinder website allows you to \"play\" the graph over time, effectively adding a fifth "
+"dimension to the 2D plot."
+msgstr "さらに、GapMinder のウェブサイトでは、図を時間に沿って「再生」できるので、2D のプロットに第五の次元が加わることになる。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"On a logarithmic axis equal distances stand for equal ratios: the step from 400 to 4000 dollars is"
+" as long as the step from 4000 to 40000 dollars. Before you read positions from an axis, check how"
+" the numbers along it progress."
+msgstr ""
+"対数目盛りの軸では、等しい距離が等しい比を表します。400 ドルから 4000 ドルまでの長さは、4000 ドルから 40000 "
+"ドルまでの長さと同じです。軸から位置を読み取る前に、軸に沿って数値がどのように増えていくかを確かめてください。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"So 5 dimensions are shown on a 2D surface. A 6th dimension could be added with a technology such "
+"as a virtual-reality display, using the third spatial dimension to show another variable from the "
+"data set."
+msgstr ""
+"このように、2D の面に 5 つの次元が示されています。バーチャルリアリティの表示装置のような技術を使い、空間の第三の次元でデータセットの別の変数を示せば、第 6 の次元を加えることもできます。"
+
+#: data-visualization/relational-graphs-scatter-plots.rst
+msgid ""
+"Use the hyperlink above to see how countries move towards higher income and lower fertility over "
+"time."
+msgstr "上のハイパーリンクを使うと、時間とともに、各国がより高い所得とより低い出生率のほうへ動いていく様子を見ることができます。"

@@ -1,0 +1,1990 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Combining initial conditions and trajectories: multiblock batch PLS on a batch dryer"
+msgstr ""
+"Combinar condições iniciais e trajetórias: PLS multibloco de bateladas em um secador em batelada"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the third of three case studies on batch data, and the most complete. Each batch is "
+"described by four blocks rather than one, the chemistry of the charge, the operating conditions, "
+"the trajectories and the final quality, so a multiblock PLS can show in which of the three input "
+"blocks a batch is unusual, and how much each block has to do with quality."
+msgstr ""
+"Este é o terceiro de três estudos de caso sobre dados de bateladas, e o mais completo. Cada "
+"batelada é descrita por quatro blocos em vez de um: a química da carga, as condições de operação, "
+"as trajetórias e a qualidade final. Assim, uma PLS multibloco pode mostrar em qual dos três blocos"
+" de entrada uma batelada é incomum, e quanto cada bloco tem a ver com a qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`first case <APPS_batch_case_dupont>` had trajectories alone and the :ref:`second case "
+"<APPS_batch_case_sbr>` added final quality. Both cases came with batches of a common length and "
+"without gaps. Here the batches run for different lengths and the record has gaps: the aligned "
+"trajectories of the original study come with the plant's unaligned record, so the alignment itself"
+" can be shown."
+msgstr ""
+"O :ref:`primeiro caso <APPS_batch_case_dupont>` tinha apenas trajetórias, e o :ref:`segundo caso "
+"<APPS_batch_case_sbr>` acrescentou a qualidade final. Os dois casos tinham bateladas de mesma "
+"duração e sem lacunas. Aqui, as bateladas têm durações diferentes e há lacunas no registro: as "
+"trajetórias alinhadas do estudo original vêm acompanhadas do registro não alinhado da planta, "
+"portanto o próprio alinhamento pode ser mostrado."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"An agricultural chemical is dried in an industrial batch dryer. Wet cake, the solid product with "
+"the solvent still in it, is charged, and the solvent is driven off into a side tank. Chemical "
+"changes take place in the solid while it dries, so the drying step partially determines the "
+"product quality, not only its residual solvent level."
+msgstr ""
+"Um produto químico agrícola é secado em um secador industrial em batelada. Carrega-se a torta "
+"úmida (*wet cake*), o produto sólido que ainda contém o solvente, e o solvente é evaporado e "
+"recolhido em um tanque lateral. Ocorrem mudanças químicas no sólido enquanto ele seca, portanto a "
+"etapa de secagem determina em parte a qualidade do produto, e não apenas o seu teor de solvente "
+"residual."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The recipe has three phases, each bounded by a landmark in the trajectories:"
+msgstr ""
+"A receita tem três fases, cada uma delimitada por um ponto de referência (*landmark*) das "
+"trajetórias:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "solvent collection, from the start until the agitator is turned up to high speed;"
+msgstr "coleta do solvente, do início até o agitador passar para a velocidade alta;"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the temperature ramp, from there until the dryer temperature reaches its maximum;"
+msgstr "a rampa de temperatura, daí até a temperatura do secador atingir o seu máximo;"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cooling, from there to the end of the batch."
+msgstr "resfriamento, daí até o fim da batelada."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The operators adjusted the peak temperature set point from batch to batch to correct the product "
+"quality, a manual feedback loop. This is the case study of García-Muñoz and co-workers (2003)."
+msgstr ""
+"Os operadores ajustavam o valor de referência (*setpoint*) da temperatura máxima de uma batelada "
+"para outra, para corrigir a qualidade do produto: uma malha de realimentação manual. Este é o "
+"estudo de caso de García-Muñoz e colaboradores (2003)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Flowsheet of the batch dryer: the dryer tank with its agitator and heating medium, the collector "
+"tank with its level measurement, a pressure controller between them, and two temperature "
+"controllers for the jacket and the dryer; the ten measured trajectories are numbered on the "
+"drawing."
+msgstr ""
+"Fluxograma do secador em batelada: o tanque do secador com o seu agitador e o fluido de "
+"aquecimento, o tanque coletor com a sua medição de nível, um controlador de pressão entre eles e "
+"dois controladores de temperatura, para a camisa e para o secador; as dez trajetórias medidas "
+"estão numeradas no desenho."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The batch dryer and its ten measured trajectories: the level in the collector tank (``CTankLvl``),"
+" the differential pressure (``DiffPres``), the dryer pressure (``DryPress``), the agitator power, "
+"torque and speed (``Power``, ``Torque``, ``Agitator``), the jacket temperature and its set point "
+"(``J-Temp``, ``J-Temp-SP``) and the dryer temperature and its set point (``D-Temp``, ``D-Temp-"
+"SP``)."
+msgstr ""
+"O secador em batelada e as suas dez trajetórias medidas: o nível do tanque coletor (``CTankLvl``),"
+" a pressão diferencial (``DiffPres``), a pressão do secador (``DryPress``), a potência, o torque e"
+" a velocidade do agitador (``Power``, ``Torque``, ``Agitator``), a temperatura da camisa e o seu "
+"valor de referência (``J-Temp``, ``J-Temp-SP``) e a temperatura do secador e o seu valor de "
+"referência (``D-Temp``, ``D-Temp-SP``)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Four blocks of data describe each batch:"
+msgstr "Quatro blocos de dados descrevem cada batelada:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{chem}`, the chemistry of the wet cake before the batch: eleven "
+"measurements, ``Z1`` to ``Z11``."
+msgstr ""
+":math:`\\mathbf{Z}_\\text{chem}`, a química da torta úmida antes da batelada: onze medições, de "
+"``Z1`` a ``Z11``."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Z}_\\text{op}`, nine values the original study calls the operating conditions: the"
+" weight of the cake charged, known before the batch starts, and eight landmarks read off the "
+"batch's own trajectories when they were aligned: the collector level at the end of the first phase"
+" (``Level1``), the dryer temperature at the ends of the first and second phases (``Temp1`` and "
+"``Temp2``, the second being the peak), the lengths of the ramp and of the cooling phase "
+"(``Time2``, ``Time3``), the length of high-speed agitation (``Time4``), the slope of the "
+"temperature ramp (``TempSlope``) and ``Time1``. In the original study ``Time1`` is the length of "
+"the first phase; in the public workbook it equals ``Time2`` plus ``Time3`` in every batch, so the "
+"block holds eight independent columns and no first-phase duration. Because those landmarks are "
+"read from the trajectories, this block and the trajectory block share information: the lengths of "
+"the ramp and of the cooling phase are what ``ClockTime`` records and the peak temperature is the "
+"maximum of the dryer temperature. The multiblock models below split the credit for that shared "
+"variation between the two blocks."
+msgstr ""
+":math:`\\mathbf{Z}_\\text{op}`, nove valores que o estudo original chama de condições de operação:"
+" a massa da torta carregada, conhecida antes do início da batelada, e oito valores em pontos de "
+"referência, lidos nas próprias trajetórias da batelada quando elas foram alinhadas: o nível do "
+"coletor no fim da primeira fase (``Level1``), a temperatura do secador no fim da primeira e da "
+"segunda fase (``Temp1`` e ``Temp2``; a segunda é a máxima), as durações da rampa e da fase de "
+"resfriamento (``Time2``, ``Time3``), a duração da agitação em velocidade alta (``Time4``), a "
+"inclinação da rampa de temperatura (``TempSlope``) e ``Time1``. No estudo original, ``Time1`` é a "
+"duração da primeira fase; na planilha pública, ele é igual a ``Time2`` mais ``Time3`` em todas as "
+"bateladas, de modo que o bloco contém oito colunas independentes e nenhuma duração da primeira "
+"fase. Como esses pontos de referência são lidos nas trajetórias, este bloco e o bloco de "
+"trajetórias têm informação em comum: as durações da rampa e da fase de resfriamento são o que "
+"``ClockTime`` registra, e a temperatura máxima é o maior valor da temperatura do secador. Os "
+"modelos multibloco abaixo repartem entre os dois blocos o mérito dessa variação comum."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ":math:`\\mathbf{X}`, the ten trajectories over the batch, and an eleventh described below."
+msgstr ""
+":math:`\\mathbf{X}`, as dez trajetórias ao longo da batelada, e uma décima primeira, descrita "
+"abaixo."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`\\mathbf{Y}`, eight final quality attributes: seven numbered attributes, ``Y1`` to ``Y11`` "
+"with gaps, and the residual solvent concentration ``SolventConc``. The original study had eleven; "
+"the public workbook carries these eight."
+msgstr ""
+":math:`\\mathbf{Y}`, oito atributos de qualidade final: sete atributos numerados, de ``Y1`` a "
+"``Y11`` com lacunas, e a concentração de solvente residual ``SolventConc``. O estudo original "
+"tinha onze; a planilha pública contém estes oito."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks side by side: two flat blocks with one row per batch for the chemistry and the "
+"operating conditions, a three-way block of trajectories with batches, variables and time as its "
+"dimensions, and a flat block of final properties."
+msgstr ""
+"Os quatro blocos lado a lado: dois blocos planos com uma linha por batelada, para a química e as "
+"condições de operação, um bloco tridimensional de trajetórias, cujas dimensões são bateladas, "
+"variáveis e tempo, e um bloco plano de propriedades finais."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four blocks: two blocks with one row per batch describing its incoming chemistry and its "
+"operation, the three-way block of trajectories, and the block of final properties."
+msgstr ""
+"Os quatro blocos: dois blocos com uma linha por batelada, que descrevem a sua química de entrada e"
+" a sua operação, o bloco tridimensional de trajetórias e o bloco de propriedades finais."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The questions are those a plant engineer or operator asks, in the order they ask them:"
+msgstr "As perguntas são as que faz um engenheiro ou um operador da planta, na ordem em que as faz:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What does product quality look like, and do the batches fall into groups?"
+msgstr "Como é a qualidade do produto, e as bateladas se dividem em grupos?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain it?"
+msgstr "A química e as condições de operação explicam a qualidade?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "What do the trajectories add?"
+msgstr "O que as trajetórias acrescentam?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Which batches deserve a closer look?"
+msgstr "Quais bateladas merecem um exame mais detalhado?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study answers with a sequence of two-component models: a PCA on quality, PLS models "
+"from the initial conditions, and a batch PLS from the trajectories. This page follows the same "
+"order and adds the multiblock versions:"
+msgstr ""
+"O estudo original responde com uma sequência de modelos de dois componentes: uma PCA da qualidade,"
+" modelos de PLS a partir das condições iniciais e uma PLS de bateladas a partir das trajetórias. "
+"Esta página segue a mesma ordem e acrescenta as versões multibloco:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A PCA on the quality block."
+msgstr "Uma PCA do bloco de qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from the chemistry block and from the operating-condition block to the quality block."
+msgstr ""
+"Um modelo de PLS do bloco de química para o bloco de qualidade, e outro do bloco de condições de "
+"operação para o bloco de qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A multiblock PLS on the two blocks together."
+msgstr "Uma PLS multibloco com os dois blocos juntos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch PCA and a batch PLS on the trajectories."
+msgstr "Uma PCA de bateladas e uma PLS de bateladas com as trajetórias."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "A batch multiblock PLS that joins all three blocks."
+msgstr "Uma PLS multibloco de bateladas que reúne os três blocos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The data"
+msgstr "Os dados"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The `batch dryer dataset <https://openmv.net/info/batch-dryer>`_ holds the four blocks for 59 "
+"batches, numbered 2 to 71 with gaps. The plant record has 71 batches; the original study removed "
+"12 as outliers in its quality PCA, and the public workbook holds the remaining 59. The numbering "
+"encodes the plant's classification, good up to 33, abnormal to 61 and high in residual solvent "
+"beyond, which plays no part in the models and appears on the score plots only as a colour and "
+"marker shape."
+msgstr ""
+"O `conjunto de dados do secador em batelada <https://openmv.net/info/batch-dryer>`__ contém os "
+"quatro blocos de 59 bateladas, numeradas de 2 a 71 com lacunas. O registro da planta tem 71 "
+"bateladas; o estudo original removeu 12 como valores atípicos na sua PCA da qualidade, e a "
+"planilha pública contém as 59 restantes. A numeração reflete a classificação da planta: boas até "
+"33, anormais até 61 e com alto teor de solvente residual daí em diante. Essa classificação não "
+"participa dos modelos e aparece nos gráficos de escores apenas como cor e forma do marcador."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch durations vary widely, so the trajectories were aligned phase by phase to 325 samples in "
+"all: 175 for solvent collection, 75 for the ramp and 75 for cooling. The first two phases were "
+"aligned against a maturity variable, a quantity that rises steadily through the phase, first the "
+"collector tank level and then the dryer temperature, and the cooling phase linearly in time. The "
+"first phase ends at sample 175 and the ramp at 249."
+msgstr ""
+"As durações das bateladas variam muito, por isso as trajetórias foram alinhadas fase por fase, "
+"para 325 amostras no total: 175 para a coleta do solvente, 75 para a rampa e 75 para o "
+"resfriamento. As duas primeiras fases foram alinhadas em relação a uma variável de maturidade, uma"
+" quantidade que aumenta de forma contínua ao longo da fase (primeiro o nível do tanque coletor e "
+"depois a temperatura do secador), e a fase de resfriamento, linearmente no tempo. A primeira fase "
+"termina na amostra 175, e a rampa, na 249."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Within the phase it aligns, a maturity variable is resampled at equal steps of its own range, so "
+"after alignment it is a straight line to the batch's own end value. The collector-level columns of"
+" the first phase therefore all carry one number per batch, ``Level1``, and the dryer-temperature "
+"columns of the ramp carry two, ``Temp1`` and ``Temp2``."
+msgstr ""
+"Dentro da fase que ela alinha, uma variável de maturidade é reamostrada em passos iguais da sua "
+"própria faixa de variação, de modo que, depois do alinhamento, ela é uma linha reta até o valor "
+"final da própria batelada. Por isso, todas as colunas do nível do coletor na primeira fase contêm "
+"um único número por batelada, ``Level1``, e as colunas da temperatura do secador na rampa contêm "
+"dois, ``Temp1`` e ``Temp2``."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``ClockTime``, the wall-clock time at each aligned sample, is the eleventh trajectory. It records "
+"how much each batch was stretched or compressed, so a batch whose ramp took longer than usual has "
+"a ``ClockTime`` rising faster over that phase. The aligned trajectories are those of the original "
+"study, and ``load_dryer`` bundles the same dryer's unaligned trajectories, so the batches can be "
+"drawn before and after. (`batch_dtw <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`_ aligns raw batch data by dynamic "
+"time warping, a different method, and is not used here.)"
+msgstr ""
+"``ClockTime``, o tempo de relógio em cada amostra alinhada, é a décima primeira trajetória. Ela "
+"registra quanto cada batelada foi esticada ou comprimida, de modo que uma batelada cuja rampa "
+"durou mais do que o habitual tem um ``ClockTime`` que aumenta mais depressa nessa fase. As "
+"trajetórias alinhadas são as do estudo original, e ``load_dryer`` inclui as trajetórias não "
+"alinhadas do mesmo secador, para que as bateladas possam ser desenhadas antes e depois. "
+"(`batch_dtw <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/batch/preprocessing.py>`__ alinha dados brutos de bateladas "
+"por alinhamento temporal dinâmico (*dynamic time warping*), um método diferente, que não é usado "
+"aqui.)"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Thirteen batches have no, or almost no, chemistry measurements (eight have none, five have two of "
+"the eleven) and are left out; ``load_fmc`` lists them as ``missing_chemistry``, and 46 remain. The"
+" original study left out fifteen on the same ground and worked with 44 batches, so the models on "
+"this page are fitted to a slightly larger set than the ones it reports."
+msgstr ""
+"Treze bateladas não têm nenhuma medição da química, ou quase nenhuma (oito não têm nenhuma, cinco "
+"têm duas das onze), e são deixadas de fora; ``load_fmc`` as lista como ``missing_chemistry``, e "
+"restam 46. O estudo original deixou de fora quinze pelo mesmo motivo e trabalhou com 44 bateladas;"
+" portanto, os modelos desta página são ajustados a um conjunto um pouco maior do que o dos modelos"
+" que ele apresenta."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"One quality attribute, ``Y2``, is missing for 18 of the 46 batches. One other quality cell, one "
+"chemistry cell and samples in the trajectories of ten batches are also missing."
+msgstr ""
+"Um atributo de qualidade, ``Y2``, está faltando em 18 das 46 bateladas. Também faltam uma outra "
+"célula de qualidade, uma célula da química e amostras nas trajetórias de dez bateladas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``PCA``, ``PLS`` and `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`_ estimators handle missing values "
+"through the :ref:`NIPALS algorithm <LVM_PCA_NIPALS_algorithm>`, so this case study uses them on "
+"the unfolded trajectories. ``BatchPCA`` and ``BatchPLS`` need complete data."
+msgstr ""
+"Os estimadores ``PCA``, ``PLS`` e `MBPLS <https://github.com/kgdunn/process-"
+"improve/blob/main/src/process_improve/multivariate/_mbpls.py>`__ tratam os valores faltantes com o"
+" :ref:`algoritmo NIPALS <LVM_PCA_NIPALS_algorithm>`, por isso este estudo de caso os usa com as "
+"trajetórias desdobradas. ``BatchPCA`` e ``BatchPLS`` precisam de dados completos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels. Left, the dryer temperature of 59 batches against clock time: the traces end "
+"anywhere between 93 and 200 time units, with the shortest batch in aqua finishing while the "
+"longest, in orange, is still heating. Middle, the same batches against aligned sample: every trace"
+" now runs to 325 samples and the temperature ramps line up at the phase end. Right, the clock time"
+" at each aligned sample: the shortest batch rises almost as a straight line, the longest jumps "
+"steeply at the first phase end, and the rest lie between them."
+msgstr ""
+"Três painéis. À esquerda, a temperatura do secador de 59 bateladas em função do tempo de relógio: "
+"as curvas terminam em qualquer ponto entre 93 e 200 unidades de tempo; a batelada mais curta, em "
+"verde-água, termina enquanto a mais longa, em laranja, ainda está aquecendo. No meio, as mesmas "
+"bateladas em função da amostra alinhada: agora todas as curvas vão até 325 amostras, e as rampas "
+"de temperatura coincidem no fim da fase. À direita, o tempo de relógio em cada amostra alinhada: a"
+" batelada mais curta sobe quase como uma linha reta, a mais longa dá um salto acentuado no fim da "
+"primeira fase, e as demais ficam entre elas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What the alignment did. Left: the dryer temperature against clock time, as recorded. The batches "
+"end anywhere between 93 and 200 time units, so the same clock reading means a different stage of "
+"the recipe in each one; the shortest, a middling and the longest batch are drawn in colour. "
+"Middle: after alignment every batch runs to 325 samples and the ramps line up, which is what lets "
+"one column of the unfolded matrix hold the same event for every batch. Right: the clock time at "
+"each aligned sample is the record of the stretching, and it is kept as a trajectory of the model."
+msgstr ""
+"O que o alinhamento fez. À esquerda: a temperatura do secador em função do tempo de relógio, como "
+"foi registrada. As bateladas terminam em qualquer ponto entre 93 e 200 unidades de tempo, portanto"
+" a mesma leitura do relógio corresponde a uma etapa diferente da receita em cada uma; a batelada "
+"mais curta, uma intermediária e a mais longa estão desenhadas em cores. No meio: depois do "
+"alinhamento, todas as bateladas vão até 325 amostras e as rampas coincidem, e é isso que permite "
+"que uma coluna da matriz desdobrada contenha o mesmo evento em todas as bateladas. À direita: o "
+"tempo de relógio em cada amostra alinhada é o registro do estiramento, e ele é mantido como uma "
+"trajetória do modelo."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batch 20 in orange, with dashed vertical lines at"
+" the ends of the first two phases; the dryer pressure of batch 20 runs above the other batches "
+"through the first 175 samples, its dryer temperature sits well above them over the same span, and "
+"its ClockTime rises steeply between samples 200 and 240."
+msgstr ""
+"Quatro trajetórias das 46 bateladas em cinza, com a batelada 20 em laranja e linhas verticais "
+"tracejadas no fim das duas primeiras fases; a pressão do secador da batelada 20 fica acima da das "
+"outras bateladas ao longo das primeiras 175 amostras, a sua temperatura do secador fica bem acima "
+"da delas no mesmo trecho, e o seu ClockTime sobe de forma acentuada entre as amostras 200 e 240."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batch 20 (orange) drawn on top. Its dryer pressure"
+" ran above the other batches for the whole solvent-collection phase, and its dryer temperature sat"
+" well above them over the same phase. Its ``ClockTime`` rises steeply between samples 200 and 240,"
+" where its temperature ramp took longer than usual. The gaps in the orange line are missing "
+"samples. The vertical dashed lines mark the ends of the first two phases, at samples 175 and 249."
+msgstr ""
+"Quatro trajetórias das 46 bateladas (cinza), com a batelada 20 (laranja) desenhada por cima. A sua"
+" pressão do secador ficou acima da das outras bateladas durante toda a fase de coleta do solvente,"
+" e a sua temperatura do secador ficou bem acima da delas na mesma fase. O seu ``ClockTime`` sobe "
+"de forma acentuada entre as amostras 200 e 240, onde a sua rampa de temperatura durou mais do que "
+"o habitual. As lacunas na linha laranja são amostras faltantes. As linhas verticais tracejadas "
+"marcam o fim das duas primeiras fases, nas amostras 175 e 249."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20, chosen for the overlay, is one to keep in mind; the plant classed it good. Its dryer "
+"temperature averaged 33.8 °C over the solvent-collection phase against 23.7 °C for the other "
+"batches. The original study gives the temperatures in degrees Celsius, the dryer pressure in mmHg,"
+" the collector level in percent fill and the agitator speed in RPM. It does not give the unit of "
+"the differential pressure or the sampling interval; these are written as units on this page."
+msgstr ""
+"Convém guardar na memória a batelada 20, escolhida para a sobreposição; a planta a classificou "
+"como boa. A sua temperatura do secador teve média de 33,8 °C na fase de coleta do solvente, contra"
+" 23,7 °C nas outras bateladas. O estudo original dá as temperaturas em graus Celsius, a pressão do"
+" secador em mmHg, o nível do coletor em porcentagem de enchimento e a velocidade do agitador em "
+"RPM. Ele não dá a unidade da pressão diferencial nem o intervalo de amostragem; nesta página, eles"
+" são indicados simplesmente em unidades."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Product quality on its own"
+msgstr "A qualidade do produto isoladamente"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Product quality is a multivariate property. A :ref:`PCA <SECTION_PCA>` on the eight quality "
+"attributes shows how the batches group in quality space before any process data are involved. Its "
+"score plot, like every one on this page, draws the 95% ellipse for the batches the model was "
+"fitted to (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-rows>`)."
+msgstr ""
+"A qualidade do produto é uma propriedade multivariada. Uma :ref:`PCA <SECTION_PCA>` dos oito "
+"atributos de qualidade mostra como as bateladas se agrupam no espaço da qualidade, antes de usar "
+"qualquer dado do processo. O seu gráfico de escores, como todos os desta página, traz a elipse de "
+"95% para as bateladas às quais o modelo foi ajustado (:ref:`quais observações um limite avalia "
+"<LVM-Hotellings-T2-judged-rows>`)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the two-component PCA on the quality block, coded by the plant's "
+"classification with blue circles for good, purple triangles for abnormal and gold squares for high"
+" solvent, the abnormal batches mostly at negative t1 and batches 61 and 14 at opposite ends; "
+"right, their contributions to t1 for each quality attribute on alternately shaded positions, "
+"mirror images, with no bar for the missing Y2 of batch 61."
+msgstr ""
+"À esquerda, os escores da PCA de dois componentes do bloco de qualidade, identificados pela "
+"classificação da planta, com círculos azuis para as boas, triângulos roxos para as anormais e "
+"quadrados dourados para as de alto teor de solvente; as bateladas anormais têm, em sua maioria, t1"
+" negativo, e as bateladas 61 e 14 estão em extremos opostos. À direita, as contribuições dessas "
+"duas para t1 em cada atributo de qualidade, sobre posições com sombreamento alternado: são imagens"
+" espelhadas, sem barra para o Y2 faltante da batelada 61."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the two-component PCA on the quality block, coded by the plant's classification "
+"(blue circles good, purple triangles abnormal, gold squares high solvent); batches 61 (orange) and"
+" 14 (aqua) are at opposite ends of :math:`t_1`. Right: their contributions to :math:`t_1`, "
+"attribute by attribute, mirror each other in ``Y1``, ``Y4``, ``Y6`` and ``Y10``. ``Y2`` is missing"
+" for batch 61 and has no bar."
+msgstr ""
+"À esquerda: escores da PCA de dois componentes do bloco de qualidade, identificados pela "
+"classificação da planta (círculos azuis, boas; triângulos roxos, anormais; quadrados dourados, "
+"alto teor de solvente); as bateladas 61 (laranja) e 14 (verde-água) estão em extremos opostos de "
+":math:`t_1`. À direita: as contribuições delas para :math:`t_1`, atributo por atributo, são o "
+"espelho uma da outra em ``Y1``, ``Y4``, ``Y6`` e ``Y10``. ``Y2`` está faltando na batelada 61 e "
+"não tem barra."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components explain 70.3% of the quality block, and the first separates the batches by class. "
+"Of the 17 abnormal batches 15 have a negative :math:`t_1`, 21 of the 23 good ones a positive "
+":math:`t_1`, and the six high in residual solvent are positive on both components."
+msgstr ""
+"Dois componentes explicam 70,3% do bloco de qualidade, e o primeiro separa as bateladas por "
+"classe. Das 17 bateladas anormais, 15 têm :math:`t_1` negativo; das 23 boas, 21 têm :math:`t_1` "
+"positivo; e as seis com alto teor de solvente residual são positivas nos dois componentes."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 61 and 14, one from each of the first two groups, mirror each other in four attributes, "
+"with ``Y1`` and ``Y6`` low and ``Y4`` and ``Y10`` high in the abnormal batch, and the other way "
+"round in the good one. Batch 61 is also high in ``Y11``, its largest contribution, which batch 14 "
+"does not mirror. The first component contrasts ``Y1`` and ``Y6`` with ``Y2``, ``Y4``, ``Y10`` and "
+"``Y11`` rather than giving a general level of quality."
+msgstr ""
+"As bateladas 61 e 14, uma de cada um dos dois primeiros grupos, são o espelho uma da outra em "
+"quatro atributos: ``Y1`` e ``Y6`` são baixos e ``Y4`` e ``Y10`` são altos na batelada anormal, e o"
+" contrário ocorre na boa. A batelada 61 também tem ``Y11`` alto, a sua maior contribuição, que a "
+"batelada 14 não espelha. O primeiro componente contrasta ``Y1`` e ``Y6`` com ``Y2``, ``Y4``, "
+"``Y10`` e ``Y11``, em vez de dar um nível geral de qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "How many components does the quality block support?"
+msgstr "Quantos componentes o bloco de qualidade sustenta?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The fit improves with every component added, so it cannot answer this on its own. What settles it "
+"is whether a component helps predict a value the model has not seen. Each measured cell of the "
+"quality block is held out in turn, in seven groups, and predicted from a model fitted without it; "
+"the average over fifty different groupings is :math:`Q^2` (:ref:`choosing the number of components"
+" <LVM_number_of_components>`)."
+msgstr ""
+"O ajuste melhora a cada componente acrescentado, portanto ele, por si só, não pode responder a "
+"essa pergunta. O que a resolve é saber se um componente ajuda a predizer um valor que o modelo não"
+" viu. Cada célula medida do bloco de qualidade é deixada de fora uma vez, em sete grupos, e é "
+"predita por um modelo ajustado sem ela; a média de cinquenta agrupamentos diferentes é :math:`Q^2`"
+" (:ref:`escolha do número de componentes <LVM_number_of_components>`)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Packages differ in how they cross-validate a PCA, so a :math:`Q^2` computed elsewhere on this same"
+" block will not match the one below. :ref:`Two schemes compared on one data set "
+"<LVM_q2_across_packages>` shows how far apart they can sit."
+msgstr ""
+"Os pacotes de software diferem na forma de fazer a validação cruzada de uma PCA, portanto um "
+":math:`Q^2` calculado em outro programa com este mesmo bloco não coincidirá com o mostrado abaixo."
+" A :ref:`comparação de dois esquemas em um conjunto de dados <LVM_q2_across_packages>` mostra quão"
+" distantes eles podem ficar."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The quality block, as a cumulative percentage. :math:`R^2` is the fit to the 46 batches; "
+":math:`Q^2` predicts each measured cell from a model fitted without it."
+msgstr ""
+"O bloco de qualidade, em porcentagem acumulada. :math:`R^2` é o ajuste às 46 bateladas; "
+":math:`Q^2` prediz cada célula medida com um modelo ajustado sem ela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Components"
+msgstr "Componentes"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2`"
+msgstr ":math:`R^2` acumulado"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "50.0"
+msgstr "50,0"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "70.3"
+msgstr "70,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "78.8"
+msgstr "78,8"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "86.6"
+msgstr "86,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2`"
+msgstr ":math:`Q^2` acumulado"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "33.4"
+msgstr "33,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "25.1"
+msgstr "25,1"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-44.6"
+msgstr "-44,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-84.2"
+msgstr "-84,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two columns part company immediately. :math:`Q^2` is highest at one component, lower at two, "
+"and negative from three, which says that a model with three components predicts a held-out cell "
+"worse than that attribute's own average would. The eight attributes share one direction of common "
+"variation and little more."
+msgstr ""
+"As duas colunas se separam de imediato. :math:`Q^2` é máximo com um componente, menor com dois e "
+"negativo a partir de três, o que significa que um modelo com três componentes prediz uma célula "
+"deixada de fora pior do que a própria média daquele atributo. Os oito atributos têm em comum uma "
+"direção de variação, e pouco mais."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two-component PCA on the quality block is therefore one component past what that block "
+"supports on its own. It is kept because every model in this case study is read at two components, "
+"which is what makes them comparable with each other, and because a score plot needs a second axis,"
+" along which the six batches high in residual solvent sit apart from the rest. Where the aim is a "
+"single number for how much structure the block holds, one component is what the cross-validation "
+"supports."
+msgstr ""
+"A PCA de dois componentes do bloco de qualidade tem, portanto, um componente a mais do que esse "
+"bloco sustenta por si só. Ele é mantido porque todos os modelos deste estudo de caso são lidos com"
+" dois componentes, o que permite compará-los entre si, e porque um gráfico de escores precisa de "
+"um segundo eixo, ao longo do qual as seis bateladas com alto teor de solvente residual ficam "
+"separadas das demais. Quando o objetivo é um único número que diga quanta estrutura há no bloco, "
+"um componente é o que a validação cruzada sustenta."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Do the chemistry and the operating conditions explain quality?"
+msgstr "A química e as condições de operação explicam a qualidade?"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A PLS model from each of the two blocks to the quality block answers this question one block at a "
+"time, first from the incoming chemistry :math:`\\mathbf{Z}_\\text{chem}` and then from the "
+"operating conditions :math:`\\mathbf{Z}_\\text{op}`."
+msgstr ""
+"Um modelo de PLS de cada um dos dois blocos para o bloco de qualidade responde a essa pergunta um "
+"bloco por vez, primeiro com a química de entrada, :math:`\\mathbf{Z}_\\text{chem}`, e depois com "
+"as condições de operação, :math:`\\mathbf{Z}_\\text{op}`."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each of the two blocks alone explains about a quarter of the quality block after two components, "
+"the operating conditions more than the chemistry, the same order the original study found."
+msgstr ""
+"Cada um dos dois blocos, sozinho, explica cerca de um quarto do bloco de qualidade com dois "
+"componentes, e as condições de operação explicam mais do que a química, na mesma ordem encontrada "
+"pelo estudo original."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, after one and after two components. :math:`R^2_Y` "
+"is the fit to the 46 batches on the scaled quality block; :math:`Q^2_Y` is the held-out "
+"counterpart, averaged over the eight attributes so that each counts equally, as it does in "
+":math:`R^2_Y`. Data is held out in seven groups, and the held-out column says what a group is: "
+"whole batches for the two PLS models, averaged over ten groupings, and single cells for the PCA, "
+"averaged over fifty."
+msgstr ""
+"Qualidade explicada, em porcentagem acumulada, com um e com dois componentes. :math:`R^2_Y` é o "
+"ajuste às 46 bateladas no bloco de qualidade escalonado; :math:`Q^2_Y` é o equivalente com dados "
+"deixados de fora, com a média dos oito atributos calculada de modo que cada um tenha o mesmo peso,"
+" como em :math:`R^2_Y`. Os dados são deixados de fora em sete grupos, e a coluna \"Deixado de "
+"fora\" diz do que é formado um grupo: bateladas inteiras nos dois modelos de PLS, com a média de "
+"dez agrupamentos, e células individuais na PCA, com a média de cinquenta."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Model"
+msgstr "Modelo"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Quality explained from"
+msgstr "Qualidade explicada a partir de"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Held out"
+msgstr "Deixado de fora"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`R^2_Y`"
+msgstr ":math:`R^2_Y` acumulado"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Cumulative :math:`Q^2_Y`"
+msgstr ":math:`Q^2_Y` acumulado"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PCA on quality"
+msgstr "PCA da qualidade"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the quality block itself"
+msgstr "o próprio bloco de qualidade"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "cells"
+msgstr "células"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{chem}`"
+msgstr "PLS a partir de :math:`\\mathbf{Z}_\\text{chem}`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the incoming chemistry"
+msgstr "a química de entrada"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "batches"
+msgstr "bateladas"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "16.3"
+msgstr "16,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "22.2"
+msgstr "22,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "0.4"
+msgstr "0,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-1.3"
+msgstr "-1,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "PLS from :math:`\\mathbf{Z}_\\text{op}`"
+msgstr "PLS a partir de :math:`\\mathbf{Z}_\\text{op}`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the operating conditions"
+msgstr "as condições de operação"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "20.7"
+msgstr "20,7"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "26.2"
+msgstr "26,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "1.3"
+msgstr "1,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-5.3"
+msgstr "-5,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first row answers a different question from the other two, and the gap between them is not a "
+"ranking. A PCA describes the quality block using that same block, so its number says how strongly "
+"the eight attributes co-vary with each other. The two PLS models predict those attributes from a "
+"separate block of process data, which is the harder task, and every later model on this page is "
+"measured the same way."
+msgstr ""
+"A primeira linha responde a uma pergunta diferente da das outras duas, e a diferença entre elas "
+"não é uma classificação. Uma PCA descreve o bloco de qualidade usando esse mesmo bloco, portanto o"
+" seu número diz quão fortemente os oito atributos variam em conjunto. Os dois modelos de PLS "
+"predizem esses atributos a partir de um bloco separado de dados do processo, que é a tarefa mais "
+"difícil, e todos os modelos posteriores desta página são medidos da mesma maneira."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The held-out column carries as much as the numbers beside it. A PCA can be cross-validated by "
+"holding out whole batches, but the held-out batch supplies the scores that rebuild it. The value "
+"then measures how closely a batch reproduces itself, and reaches 100% once the number of "
+"components equals the number of attributes."
+msgstr ""
+"A coluna \"Deixado de fora\" é tão importante quanto os números ao lado dela. Uma PCA pode passar "
+"por validação cruzada deixando de fora bateladas inteiras, mas a batelada deixada de fora fornece "
+"os escores com que ela mesma é reconstruída. O valor mede então quão fielmente uma batelada se "
+"reproduz e chega a 100% quando o número de componentes é igual ao número de atributos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Holding out single cells keeps the estimate independent of the value it predicts, and asks how "
+"well one attribute is predicted from the other seven of the same batch."
+msgstr ""
+"Deixar de fora células individuais mantém a estimativa independente do valor que ela prediz e "
+"pergunta quão bem um atributo é predito a partir dos outros sete da mesma batelada."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The two PLS rows in the table hold out whole batches, and are comparable with each other and with "
+"every later model. The PCA row in the table is a different measurement that happens to share the "
+"column."
+msgstr ""
+"As duas linhas de PLS da tabela deixam de fora bateladas inteiras e podem ser comparadas entre si "
+"e com todos os modelos posteriores. A linha da PCA é uma medida diferente, que apenas ocupa a "
+"mesma coluna."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`Q^2_Y` columns are far below the fits. Held out of the fit, neither block predicts more"
+" than 3.3% of the quality block at any of the five groupings tried, and the second component takes"
+" both below zero: it adds to the fit of each block and nothing to the prediction of either."
+msgstr ""
+"Os valores das colunas de :math:`Q^2_Y` são muito menores que os dos ajustes. Com dados deixados "
+"de fora do ajuste, nenhum dos dois blocos prediz mais de 3,3% do bloco de qualidade em nenhum dos "
+"cinco agrupamentos testados, e o segundo componente leva os dois para baixo de zero: ele aumenta o"
+" ajuste de cada bloco e não acrescenta nada à predição de nenhum deles."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 20 stands out in the operating-condition score plot, put there by the recipe timings and the"
+" temperature slope. It is the batch whose temperature ramp took longer in the trajectory overlay."
+msgstr ""
+"A batelada 20 se destaca no gráfico de escores das condições de operação, e o que a coloca ali são"
+" as durações da receita e a inclinação da rampa de temperatura. É a batelada cuja rampa de "
+"temperatura durou mais na sobreposição das trajetórias."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification, with batch 20 as an orange circle at the lower left well outside the confidence "
+"ellipse and batches 61 and 14 labelled inside the cloud. Right, batch 20's contribution to the "
+"first component, variable by variable: the two recipe timings Time2 and Time4 and the temperature "
+"slope are large and negative, the others near zero."
+msgstr ""
+"À esquerda, os escores da PLS das condições de operação para a qualidade, identificados pela "
+"classificação da planta, com a batelada 20 como um círculo laranja no canto inferior esquerdo, bem"
+" fora da elipse de confiança, e as bateladas 61 e 14 identificadas dentro da nuvem. À direita, a "
+"contribuição da batelada 20 para o primeiro componente, variável por variável: as duas durações da"
+" receita, Time2 e Time4, e a inclinação da rampa de temperatura são grandes e negativas, e as "
+"demais ficam perto de zero."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the PLS from the operating conditions to quality, coded by the plant's "
+"classification. Batch 20 (orange) lies well outside the confidence ellipse. Right: what puts it "
+"there, variable by variable. Two of the recipe timings and the temperature slope carry the batch's"
+" first-component score; the dryer temperature at the end of the first phase and the peak "
+"temperature contribute little."
+msgstr ""
+"À esquerda: escores da PLS das condições de operação para a qualidade, identificados pela "
+"classificação da planta. A batelada 20 (laranja) fica bem fora da elipse de confiança. À direita: "
+"o que a coloca ali, variável por variável. Duas das durações da receita e a inclinação da rampa de"
+" temperatura determinam o escore da batelada no primeiro componente; a temperatura do secador no "
+"fim da primeira fase e a temperatura máxima contribuem pouco."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The peak temperature (``Temp2``) carries almost no weight in this model, as the original study "
+"also found. It is the variable the operators adjusted to correct quality, so its relationship with"
+" quality in these data mixes its own effect with that of the disturbances it was moved to cancel. "
+"A small weight here does not say that it has a small effect."
+msgstr ""
+"A temperatura máxima (``Temp2``) quase não tem peso neste modelo, como também constatou o estudo "
+"original. Ela é a variável que os operadores ajustavam para corrigir a qualidade; por isso, a sua "
+"relação com a qualidade nestes dados mistura o seu próprio efeito com o das perturbações que ela "
+"era mudada para compensar. Um peso pequeno aqui não diz que o seu efeito é pequeno."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Both blocks together: multiblock PLS"
+msgstr "Os dois blocos juntos: PLS multibloco"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Multiblock PLS fits one set of components to several X blocks at once. Each block gets its own "
+"block scores and block weights, and those block scores combine into a super score, one number per "
+"batch per component, through super weights that say how much each block pulls."
+msgstr ""
+"A PLS multibloco ajusta um único conjunto de componentes a vários blocos X ao mesmo tempo. Cada "
+"bloco tem os seus próprios escores de bloco e pesos de bloco, e esses escores de bloco se combinam"
+" em um superescore (*super score*), um número por batelada e por componente, por meio de "
+"superpesos (*super weights*) que dizem quanto cada bloco influencia."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The ``MBPLS`` class scales each block on its own and then divides it by the square root of its "
+"number of columns, so no block dominates merely because it is wider. The super-score plot shows "
+"the batches in the combined space, and the :math:`R^2` per block says how much of each block the "
+"components describe."
+msgstr ""
+"A classe ``MBPLS`` escalona cada bloco separadamente e depois o divide pela raiz quadrada do seu "
+"número de colunas, para que nenhum bloco domine só por ser mais largo. O gráfico de superescores "
+"mostra as bateladas no espaço combinado, e o :math:`R^2` por bloco diz quanto de cada bloco os "
+"componentes descrevem."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Six panels in three columns: the super scores of the multiblock PLS on the chemistry and "
+"operating-condition blocks, coded by classification, with batch 20 at the upper right, above the "
+"super weights of the two components, larger for the operating-condition block on both; the "
+"chemistry block scores, where batch 20 sits inside the cloud of batches, above the chemistry block"
+" weights; and the operating-condition block scores, where batch 20 sits far outside, above the "
+"operating-condition block weights."
+msgstr ""
+"Seis painéis em três colunas: os superescores da PLS multibloco com os blocos de química e de "
+"condições de operação, identificados pela classificação, com a batelada 20 no canto superior "
+"direito, acima dos superpesos dos dois componentes, maiores para o bloco de condições de operação "
+"nos dois; os escores do bloco de química, em que a batelada 20 fica dentro da nuvem de bateladas, "
+"acima dos pesos do bloco de química; e os escores do bloco de condições de operação, em que a "
+"batelada 20 fica muito fora, acima dos pesos do bloco de condições de operação."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left column: super scores of the multiblock PLS on the chemistry and operating-condition blocks, "
+"coded by the plant's classification, with batch 20 (orange) at the upper right, and below them the"
+" super weights of the two components. Middle and right columns: the chemistry block and the "
+"operating-condition block, each with its block scores above the block weights that define them. "
+"Batch 20 sits inside the cloud of batches in the chemistry block and far outside it in the "
+"operating-condition block."
+msgstr ""
+"Coluna da esquerda: superescores da PLS multibloco com os blocos de química e de condições de "
+"operação, identificados pela classificação da planta, com a batelada 20 (laranja) no canto "
+"superior direito, e abaixo deles os superpesos dos dois componentes. Colunas do meio e da direita:"
+" o bloco de química e o bloco de condições de operação, cada um com os seus escores de bloco acima"
+" dos pesos de bloco que os definem. A batelada 20 fica dentro da nuvem de bateladas no bloco de "
+"química e muito fora dela no bloco de condições de operação."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Together the two blocks explain 36.4% of the quality block after two components, more than either "
+"alone, and the super weights give the operating conditions the larger pull on both. The block "
+"scores make the same point for a single batch. Batch 20 sits inside the cloud in the chemistry "
+"block and far outside it in the operating-condition block. Along the two components of each, it is"
+" unusual in its operation and not in its chemistry; what those components leave in the chemistry "
+"block's residual is not examined here."
+msgstr ""
+"Juntos, os dois blocos explicam 36,4% do bloco de qualidade com dois componentes, mais do que "
+"qualquer um deles sozinho, e os superpesos dão às condições de operação a maior influência nos "
+"dois componentes. Os escores de bloco mostram o mesmo para uma única batelada. A batelada 20 fica "
+"dentro da nuvem no bloco de química e muito fora dela no bloco de condições de operação. Ao longo "
+"dos dois componentes de cada bloco, ela é incomum na sua operação, e não na sua química; o que "
+"esses componentes deixam no resíduo do bloco de química não é examinado aqui."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The second component raises the fit from 29.2 to 36.4% and lowers the held-out value from 8.6 to "
+"4.5%. At one component, joining the two blocks raises the fit from 20.7 to 29.2% and the held-out "
+"value from 1.3 to 8.6%, or to about 10% at four other groupings. That is what the two blocks "
+"together buy: a prediction that is still weak, but higher than either block gives alone. With only"
+" 46 batches, the standard error of each of these held-out values is at least as large as the value"
+" itself, so none of the three is clearly above zero."
+msgstr ""
+"O segundo componente eleva o ajuste de 29,2 para 36,4% e reduz o valor com dados deixados de fora "
+"de 8,6 para 4,5%. Com um componente, juntar os dois blocos eleva o ajuste de 20,7 para 29,2% e o "
+"valor com dados deixados de fora de 1,3 para 8,6%, ou para cerca de 10% em outros quatro "
+"agrupamentos. É isso que os dois blocos juntos permitem obter: uma predição ainda fraca, mas "
+"melhor do que a que cada bloco dá sozinho. Com apenas 46 bateladas, o erro padrão de cada um "
+"desses valores com dados deixados de fora é pelo menos tão grande quanto o próprio valor, portanto"
+" nenhum dos três está claramente acima de zero."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the chemistry and operating-condition blocks "
+"used together, added to the earlier table. The multiblock row holds out whole batches, as the two "
+"single-block rows above do, and all three held-out values weight the eight attributes equally, so "
+"the three are read against each other. The held-out column reads as in that table."
+msgstr ""
+"Qualidade explicada, em porcentagem acumulada, com os blocos de química e de condições de operação"
+" usados juntos, acrescentada à tabela anterior. A linha multibloco deixa de fora bateladas "
+"inteiras, como as duas linhas de um único bloco acima, e os três valores com dados deixados de "
+"fora dão o mesmo peso aos oito atributos, portanto os três podem ser comparados entre si. A coluna"
+" \"Deixado de fora\" é lida como naquela tabela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Multiblock PLS on :math:`\\mathbf{Z}`"
+msgstr "PLS multibloco com :math:`\\mathbf{Z}`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "both blocks together"
+msgstr "os dois blocos juntos"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "29.2"
+msgstr "29,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "36.4"
+msgstr "36,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "8.6"
+msgstr "8,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "4.5"
+msgstr "4,5"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The trajectories alone"
+msgstr "Somente as trajetórias"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"``dict_to_wide`` unfolds the trajectories batchwise, one row per batch of 11 tags by 325 samples, "
+"3575 columns, the layout ``BatchPCA`` uses internally. Two of those columns, the collector level "
+"and the clock time at the first sample, hold the same value in every batch; the models warn about "
+"them and leave them out. The eleventh tag is ``ClockTime``, so how fast each batch moved through "
+"each phase is part of what the models see."
+msgstr ""
+"``dict_to_wide`` faz o desdobramento por batelada (*batchwise unfolding*) das trajetórias: uma "
+"linha por batelada, com 11 *tags* (variáveis medidas do processo) por 325 amostras, ou seja, 3575 "
+"colunas, a disposição que ``BatchPCA`` usa internamente. Duas dessas colunas, o nível do coletor e"
+" o tempo de relógio na primeira amostra, têm o mesmo valor em todas as bateladas; os modelos "
+"emitem um aviso sobre elas e as deixam de fora. O décimo primeiro *tag* é ``ClockTime``, portanto "
+"a rapidez com que cada batelada passou por cada fase faz parte do que os modelos veem."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores and the influence plot of the batch PCA on the trajectories, coded by the plant's "
+"classification; batch 20 is outside the confidence ellipse and is the only batch above both "
+"limits, while batches 41 and 51 are above the SPE limit only and batches 10 and 60 above the T2 "
+"limit only."
+msgstr ""
+"Escores e gráfico de influência da PCA de bateladas com as trajetórias, identificados pela "
+"classificação da planta; a batelada 20 está fora da elipse de confiança e é a única acima dos dois"
+" limites, enquanto as bateladas 41 e 51 estão acima apenas do limite do SPE, e as bateladas 10 e "
+"60, acima apenas do limite de T2."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Scores (left) and Hotelling's :math:`T^2` against the SPE (right) of the batch PCA on the "
+"trajectories, coded by the plant's classification. Batch 20 (orange) is outside the 95% confidence"
+" ellipse and is the only batch above both limits; batches 41 and 51 are above the SPE limit only, "
+"and batches 10 and 60 the :math:`T^2` limit only."
+msgstr ""
+"Escores (à esquerda) e o :math:`T^2` de Hotelling em função do SPE (à direita) da PCA de bateladas"
+" com as trajetórias, identificados pela classificação da planta. A batelada 20 (laranja) está fora"
+" da elipse de confiança de 95% e é a única acima dos dois limites; as bateladas 41 e 51 estão "
+"acima apenas do limite do SPE, e as bateladas 10 e 60, apenas do limite de :math:`T^2`."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Two components describe 37.6% of the batch-to-batch variation in the trajectories. Batch 20 is the"
+" only batch above both limits: its :math:`T^2` is 2.3 times its limit and its SPE the second "
+"largest of the 46, so it is both unusual along the components and poorly described by them."
+msgstr ""
+"Dois componentes descrevem 37,6% da variação entre bateladas nas trajetórias. A batelada 20 é a "
+"única acima dos dois limites: o seu :math:`T^2` é 2,3 vezes o limite, e o seu SPE é o segundo "
+"maior das 46; portanto, ela é incomum ao longo dos componentes e também é mal descrita por eles."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 41 and 51 are above the SPE limit alone, and batch 47 at 0.99 of it. Batches 10 and 60 are"
+" above the :math:`T^2` limit alone. Two batches above a 95% limit is what that limit allows among "
+"46, so none of these is a finding on its own. Batch 20, above both limits, is."
+msgstr ""
+"As bateladas 41 e 51 estão acima apenas do limite do SPE, e a batelada 47 está em 0,99 desse "
+"limite. As bateladas 10 e 60 estão acima apenas do limite de :math:`T^2`. Duas bateladas acima de "
+"um limite de 95% é o que esse limite admite entre 46, portanto nenhuma delas é, por si só, uma "
+"constatação relevante. A batelada 20, acima dos dois limites, é."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The first loading of the batch PCA over the batch, one panel per tag, with the R2 of every cell "
+"after two components on a second axis in orange and two faint vertical lines at the ends of the "
+"first two phases; the loading is positive and nearly constant for the collector tank level and, "
+"after the first 50 samples, for the clock time, negative through the first phase for the dryer "
+"pressure and the jacket temperature set point, and changes sign within the batch for the dryer "
+"temperature; the R2 is highest for the collector tank level and the clock time and falls in the "
+"cooling phase for most tags."
+msgstr ""
+"A primeira carga da PCA de bateladas ao longo da batelada, com um painel por tag, o R2 de cada "
+"célula com dois componentes em um segundo eixo, em laranja, e duas linhas verticais tênues no fim "
+"das duas primeiras fases; a carga é positiva e quase constante para o nível do tanque coletor e, "
+"depois das primeiras 50 amostras, para o tempo de relógio; é negativa durante a primeira fase para"
+" a pressão do secador e o valor de referência da temperatura da camisa, e muda de sinal dentro da "
+"batelada para a temperatura do secador; o R2 é maior para o nível do tanque coletor e o tempo de "
+"relógio e cai na fase de resfriamento para a maioria dos tags."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Loading :math:`\\mathbf{p}_1` of the batch PCA over the batch (blue), one panel per tag, with the "
+":math:`R^2` of each (tag, time) cell after two components (orange, right-hand axis) and the ends "
+"of the first two phases at samples 175 and 249 (grey). The collector tank level, and the clock "
+"time after the first 50 samples, hold one sign over the whole batch; the dryer pressure, the "
+"jacket temperature set point and the dryer temperature change sign within it."
+msgstr ""
+"Carga (*loading*) :math:`\\mathbf{p}_1` da PCA de bateladas ao longo da batelada (azul), com um "
+"painel por *tag*, o :math:`R^2` de cada célula (*tag*, tempo) com dois componentes (laranja, eixo "
+"da direita) e o fim das duas primeiras fases nas amostras 175 e 249 (cinza). O nível do tanque "
+"coletor e, depois das primeiras 50 amostras, o tempo de relógio mantêm um único sinal durante toda"
+" a batelada; a pressão do secador, o valor de referência da temperatura da camisa e a temperatura "
+"do secador mudam de sinal dentro dela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch with a high :math:`t_1` ended the first phase with a higher collector level than average, "
+"which the alignment spreads over every sample of that phase, and took more clock time to reach "
+"each sample. Where a loading changes sign the component contrasts the phases, as the dryer "
+"temperature (``D-Temp``) does in going from negative over the first part of the batch to positive "
+"from about sample 130 onwards."
+msgstr ""
+"Uma batelada com :math:`t_1` alto terminou a primeira fase com um nível do coletor acima da média,"
+" que o alinhamento distribui por todas as amostras dessa fase, e levou mais tempo de relógio para "
+"chegar a cada amostra. Quando uma carga muda de sinal, o componente contrasta as fases, como "
+"ocorre com a temperatura do secador (``D-Temp``), que passa de negativa na primeira parte da "
+"batelada a positiva a partir de aproximadamente a amostra 130."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :math:`R^2` per cell says how much of that cell's batch-to-batch variation the two components "
+"describe, and so where the loadings can be read with confidence. The collector tank level and the "
+"clock time are described best, about 70% of their variance on average; the agitator speed least, "
+"under 10%. Through the first phase the collector level's columns repeat one landmark, ``Level1``, "
+"so its :math:`R^2` there is that of a single number per batch."
+msgstr ""
+"O :math:`R^2` por célula diz quanto da variação entre bateladas dessa célula os dois componentes "
+"descrevem e, portanto, onde as cargas podem ser lidas com confiança. O nível do tanque coletor e o"
+" tempo de relógio são os mais bem descritos, com cerca de 70% da sua variância em média; a "
+"velocidade do agitador é a menos bem descrita, com menos de 10%. Durante a primeira fase, as "
+"colunas do nível do coletor repetem um único ponto de referência, ``Level1``, portanto o "
+":math:`R^2` ali é o de um único número por batelada."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The agitator runs at one of a few fixed speeds, and the alignment places its first switch at the "
+"same sample in every batch, so about three quarters of its columns (250 of 325) carry only noise "
+"once each is scaled to unit variance. A low :math:`R^2` there says the column is noise, not that "
+"the model missed something. The remaining columns, around the later switches, record when each "
+"batch switched, and two components describe little of that."
+msgstr ""
+"O agitador funciona em uma de algumas velocidades fixas, e o alinhamento coloca a sua primeira "
+"mudança na mesma amostra em todas as bateladas; por isso, cerca de três quartos das suas colunas "
+"(250 de 325) contêm apenas ruído depois que cada uma é escalonada para variância unitária. Um "
+":math:`R^2` baixo ali diz que a coluna é ruído, e não que o modelo deixou passar alguma coisa. As "
+"colunas restantes, em torno das mudanças posteriores, registram quando cada batelada mudou de "
+"velocidade, e dois componentes descrevem pouco disso."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"For most tags the :math:`R^2` falls in the cooling phase, so the model says little about how the "
+"batches differ there."
+msgstr ""
+"Para a maioria dos *tags*, o :math:`R^2` cai na fase de resfriamento, portanto o modelo diz pouco "
+"sobre como as bateladas diferem nela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A missing cell has no residual and no contribution, so a batch with missing samples still has "
+"contributions wherever it was measured. As in the :ref:`first case study "
+"<APPS_batch_case_dupont>`, the vector has one entry per (tag, time) cell, here :math:`J = 11` tags"
+" by :math:`K = 325` samples."
+msgstr ""
+"Uma célula faltante não tem resíduo nem contribuição, portanto uma batelada com amostras faltantes"
+" ainda tem contribuições onde quer que tenha sido medida. Como no :ref:`primeiro estudo de caso "
+"<APPS_batch_case_dupont>`, o vetor tem um elemento por célula (*tag*, tempo), aqui :math:`J = 11` "
+"*tags* por :math:`K = 325` amostras."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels for batch 20: the share of the squared SPE carried by each unfolded cell, blank over "
+"samples 95 to 109 in every tag but the collector tank level and over samples 34 to 44 in five of "
+"them, where the record has gaps, and largest in the dryer pressure through the first phase; the "
+"shares summed per tag, half of them in the dryer pressure; and the shares summed per sample with "
+"orange lines at the phase ends and the three phases named, most of the share in the solvent-"
+"collection phase."
+msgstr ""
+"Três painéis da batelada 20: a fração do SPE ao quadrado que corresponde a cada célula desdobrada,"
+" em branco nas amostras 95 a 109 em todos os tags, menos no nível do tanque coletor, e nas "
+"amostras 34 a 44 em cinco deles, onde o registro tem lacunas, e máxima na pressão do secador "
+"durante a primeira fase; as frações somadas por tag, metade delas na pressão do secador; e as "
+"frações somadas por amostra, com linhas laranja no fim das fases e os nomes das três fases, a "
+"maior parte delas na fase de coleta do solvente."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Top: the share of the squared SPE of batch 20 carried by each (tag, time) cell; the blank "
+"positions, samples 95 to 109 in every tag but the collector tank level and samples 34 to 44 in "
+"five of the tags, are the missing cells, which carry no residual. Middle: the same shares summed "
+"per tag. Bottom: summed per sample, with the three phases named between the orange phase ends. The"
+" dryer pressure carries half of the residual, and most of it lies in the solvent-collection phase."
+msgstr ""
+"Em cima: a fração do SPE ao quadrado da batelada 20 que corresponde a cada célula (*tag*, tempo); "
+"as posições em branco, nas amostras 95 a 109 em todos os *tags*, menos no nível do tanque coletor,"
+" e nas amostras 34 a 44 em cinco dos *tags*, são as células faltantes, que não têm resíduo. No "
+"meio: as mesmas frações somadas por *tag*. Embaixo: somadas por amostra, com os nomes das três "
+"fases entre as linhas laranja do fim das fases. A pressão do secador corresponde a metade do "
+"resíduo, e a maior parte dele está na fase de coleta do solvente."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The squared residual of batch 20 belongs to the dryer pressure (49%), most of it in the first "
+"phase (58% of the total). Its dryer pressure sat at 85 mmHg against 37 for the average batch "
+"through solvent collection, where its dryer temperature also ran hot in the :ref:`raw trajectory "
+"overlay <APPS_batch_case_fmc_overlay>`. The temperatures, power and torque share the rest."
+msgstr ""
+"O resíduo ao quadrado da batelada 20 vem da pressão do secador (49%), e a maior parte dele está na"
+" primeira fase (58% do total). A sua pressão do secador ficou em 85 mmHg, contra 37 na batelada "
+"média, durante a coleta do solvente, fase em que a sua temperatura do secador também foi alta na "
+":ref:`sobreposição das trajetórias brutas <APPS_batch_case_fmc_overlay>`. As temperaturas, a "
+"potência e o torque dividem o restante."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Trajectories to quality"
+msgstr "Das trajetórias à qualidade"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the scores of the batch PLS model from the trajectories to the quality block with batch 13 "
+"at the low end of t1 and batches 5 and 7 on the other side; right, the contributions of batch 13 "
+"to t1 summed per tag, all negative and led by the clock time and the collector tank level."
+msgstr ""
+"À esquerda, os escores do modelo de PLS de bateladas das trajetórias para o bloco de qualidade, "
+"com a batelada 13 no extremo inferior de t1 e as bateladas 5 e 7 do outro lado; à direita, as "
+"contribuições da batelada 13 para t1 somadas por tag, todas negativas, com as maiores no tempo de "
+"relógio e no nível do tanque coletor."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: scores of the batch PLS model from the trajectories to the quality block, coded by the "
+"plant's classification, with batch 13 (orange) and batches 5 and 7 (aqua) marked. Right: the "
+"contributions of batch 13 to :math:`t_1`, summed per tag; every tag contributes in the same "
+"direction and the clock time and the collector tank level lead."
+msgstr ""
+"À esquerda: escores do modelo de PLS de bateladas das trajetórias para o bloco de qualidade, "
+"identificados pela classificação da planta, com a batelada 13 (laranja) e as bateladas 5 e 7 "
+"(verde-água) marcadas. À direita: as contribuições da batelada 13 para :math:`t_1`, somadas por "
+"*tag*; todos os *tags* contribuem no mesmo sentido, e as maiores contribuições são as do tempo de "
+"relógio e do nível do tanque coletor."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The score plot axes carry the share of the trajectory block each component describes, its "
+":math:`R^2_X`. The model is judged on the quality block, where the trajectories explain 41.0% "
+"after two components, against 26.2% for the better of the two other blocks. Both are fits rather "
+"than held-out predictions, and the trajectory block brings 3575 columns to the 46 batches against "
+"the nine of the operating conditions. That width lifts a fit on its own, so the gap does not by "
+"itself say that the trajectories predict quality better."
+msgstr ""
+"Os eixos do gráfico de escores trazem a fração do bloco de trajetórias que cada componente "
+"descreve, o seu :math:`R^2_X`. O modelo é avaliado no bloco de qualidade, do qual as trajetórias "
+"explicam 41,0% com dois componentes, contra 26,2% no melhor dos outros dois blocos. Os dois "
+"valores são ajustes, e não predições com dados deixados de fora, e o bloco de trajetórias usa 3575"
+" colunas para as 46 bateladas, contra as nove das condições de operação. Essa largura por si só "
+"eleva um ajuste, portanto a diferença, sozinha, não diz que as trajetórias predizem melhor a "
+"qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Quality explained, as a cumulative percentage, with the trajectory block added to the earlier "
+"table. The held-out value of the batch PLS row is below zero; the text after the table gives the "
+"reason. The held-out column reads as in the first table."
+msgstr ""
+"Qualidade explicada, em porcentagem acumulada, com o bloco de trajetórias acrescentado à tabela "
+"anterior. O valor com dados deixados de fora da linha da PLS de bateladas é menor que zero; o "
+"texto depois da tabela dá o motivo. A coluna \"Deixado de fora\" é lida como na primeira tabela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PLS on :math:`\\mathbf{X}`"
+msgstr "PLS de bateladas com :math:`\\mathbf{X}`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the trajectories"
+msgstr "as trajetórias"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "26.6"
+msgstr "26,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "41.0"
+msgstr "41,0"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-13.1"
+msgstr "-13,1"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "-13.9"
+msgstr "-13,9"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Held out, the batch PLS predicts the quality block worse than its average does: -13.1% after one "
+"component. The agitator's columns are the reason. Each column is scaled by the spread of the "
+"batches in the fit, and around the agitator's later switches a batch that switched at a different "
+"sample from the rest lands far outside that spread: batch 23 is more than 100 standard deviations "
+"from the other batches in 11 agitator columns. Without the agitator tag the same cross-validation "
+"gives 12.6% after one component and 14.7% after two, against 8.6% and 4.5% for the chemistry and "
+"operating conditions together."
+msgstr ""
+"Com dados deixados de fora, a PLS de bateladas prediz o bloco de qualidade pior do que a média "
+"desse bloco: -13,1% com um componente. O motivo são as colunas do agitador. Cada coluna é "
+"escalonada pela dispersão das bateladas usadas no ajuste, e, em torno das mudanças posteriores do "
+"agitador, uma batelada que mudou de velocidade em uma amostra diferente das demais fica muito fora"
+" dessa dispersão: a batelada 23 está a mais de 100 desvios padrão das outras bateladas em 11 "
+"colunas do agitador. Sem o *tag* do agitador, a mesma validação cruzada dá 12,6% com um componente"
+" e 14,7% com dois, contra 8,6% e 4,5% para a química e as condições de operação juntas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 sits at the low end of :math:`t_1` with contributions all of one sign, led by the clock "
+"time (-8.1) and the collector tank level (-8.0), then the dryer temperature (-4.7) and the jacket "
+"temperature set point (-4.2). The collector level's total is summed over first-phase columns that "
+"repeat one value, which weights it against tags whose columns vary independently. Batches 5 and 7 "
+"lie on the other side of :math:`t_1` among the batches classed abnormal, although both were "
+"classed good."
+msgstr ""
+"A batelada 13 fica no extremo inferior de :math:`t_1`, com contribuições todas do mesmo sinal: as "
+"maiores são as do tempo de relógio (-8,1) e do nível do tanque coletor (-8,0), seguidas pelas da "
+"temperatura do secador (-4,7) e do valor de referência da temperatura da camisa (-4,2). O total do"
+" nível do coletor é somado sobre colunas da primeira fase que repetem um mesmo valor, o que lhe dá"
+" mais peso em comparação com os *tags* cujas colunas variam de forma independente. As bateladas 5 "
+"e 7 ficam do outro lado de :math:`t_1`, entre as bateladas classificadas como anormais, embora as "
+"duas tenham sido classificadas como boas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches in grey with batches 13 in orange, 5 in aqua and 7 in blue, "
+"with dashed vertical lines at the ends of the first two phases; batch 13 collected less solvent "
+"than most of the batches and reached the end of the first phase in less clock time than all but "
+"three of them."
+msgstr ""
+"Quatro trajetórias das 46 bateladas em cinza, com as bateladas 13 em laranja, 5 em verde-água e 7 "
+"em azul, e linhas verticais tracejadas no fim das duas primeiras fases; a batelada 13 coletou "
+"menos solvente do que a maioria das bateladas e chegou ao fim da primeira fase em menos tempo de "
+"relógio do que todas as outras, exceto três."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Four trajectories of the 46 batches (grey) with batches 13 (orange), 5 (aqua) and 7 (blue) drawn "
+"on top. Batch 13 collected less solvent than most of the batches and reached the end of the first "
+"phase in less clock time than all but three of them. The vertical dashed lines mark the ends of "
+"the first two phases."
+msgstr ""
+"Quatro trajetórias das 46 bateladas (cinza), com as bateladas 13 (laranja), 5 (verde-água) e 7 "
+"(azul) desenhadas por cima. A batelada 13 coletou menos solvente do que a maioria das bateladas e "
+"chegou ao fim da primeira fase em menos tempo de relógio do que todas as outras, exceto três. As "
+"linhas verticais tracejadas marcam o fim das duas primeiras fases."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The :ref:`overlay of these three batches <APPS_batch_case_fmc_overlay_13>` shows what batch 13's "
+"contributions refer to: a collector level below most of the batches, and a first phase that ended "
+"in less clock time than all but three of them."
+msgstr ""
+"A :ref:`sobreposição dessas três bateladas <APPS_batch_case_fmc_overlay_13>` mostra a que se "
+"referem as contribuições da batelada 13: um nível do coletor abaixo do da maioria das bateladas e "
+"uma primeira fase que terminou em menos tempo de relógio do que em todas as outras, exceto três."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batch 13 was classed good, so a batch at the end of a component is not necessarily a bad one. The "
+"component describes a direction of variation related to quality, and batch 13 sits well out along "
+"it. The observed-against-fitted plot of the residual solvent concentration shows how closely the "
+"model reproduces the training batches; it is a fit, not a prediction, and is shown again for the "
+"final model in the next section."
+msgstr ""
+"A batelada 13 foi classificada como boa, portanto uma batelada no extremo de um componente não é "
+"necessariamente ruim. O componente descreve uma direção de variação relacionada com a qualidade, e"
+" a batelada 13 está bem afastada ao longo dela. O gráfico dos valores observados em função dos "
+"ajustados da concentração de solvente residual mostra quão bem o modelo reproduz as bateladas de "
+"treinamento; trata-se de um ajuste, não de uma predição, e ele é mostrado de novo para o modelo "
+"final na próxima seção."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "All three blocks: batch multiblock PLS"
+msgstr "Os três blocos: PLS multibloco de bateladas"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The final model joins the chemistry, operating-condition and unfolded trajectory blocks in one "
+"multiblock PLS. The trajectory block enters as 3575 columns, so dividing each block by the square "
+"root of its number of columns that vary is what keeps it from drowning out the eleven chemistry "
+"columns and the nine operating ones."
+msgstr ""
+"O modelo final reúne os blocos de química, de condições de operação e de trajetórias desdobradas "
+"em uma única PLS multibloco. O bloco de trajetórias entra com 3575 colunas, portanto dividir cada "
+"bloco pela raiz quadrada do número das suas colunas que variam é o que impede que ele encubra as "
+"onze colunas da química e as nove da operação."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three panels: the super scores of the batch multiblock PLS with batches 13, 5 and 7 marked; the R2"
+" of each block after two components beside the super VIP of each block; and the observed against "
+"fitted residual solvent concentration, coded by classification as the score plot is, with batches "
+"13, 5 and 7 marked."
+msgstr ""
+"Três painéis: os superescores da PLS multibloco de bateladas, com as bateladas 13, 5 e 7 marcadas;"
+" o R2 de cada bloco com dois componentes, ao lado do super VIP de cada bloco; e os valores "
+"observados e ajustados da concentração de solvente residual, identificados pela classificação como"
+" no gráfico de escores, com as bateladas 13, 5 e 7 marcadas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: super scores of the batch multiblock PLS, coded by the plant's classification, with batches "
+"13 (orange), 5 and 7 (aqua) marked. Middle: :math:`R^2` of each block after two components (blue) "
+"and the super VIP of each block (orange). Right: observed and fitted residual solvent "
+"concentration, coded by classification and marked exactly as the left panel, so each batch can be "
+"followed from the score plot to its fit."
+msgstr ""
+"À esquerda: superescores da PLS multibloco de bateladas, identificados pela classificação da "
+"planta, com as bateladas 13 (laranja), 5 e 7 (verde-água) marcadas. No meio: o :math:`R^2` de cada"
+" bloco com dois componentes (azul) e o super VIP de cada bloco (laranja). À direita: valores "
+"observados e ajustados da concentração de solvente residual, identificados pela classificação e "
+"marcados exatamente como no painel da esquerda, para que se possa acompanhar cada batelada do "
+"gráfico de escores até o seu ajuste."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The combined model explains 47.0% of the quality block after two components, against 41.0% for the"
+" trajectories alone and 36.4% for the chemistry and operating conditions together. Held out the "
+"same way as the earlier models, it predicts 16.4% of the quality block after one component and "
+"12.8% after two. The components describe 23.4% of the chemistry block, 30.4% of the operating-"
+"condition block and 25.9% of the trajectory block."
+msgstr ""
+"O modelo combinado explica 47,0% do bloco de qualidade com dois componentes, contra 41,0% das "
+"trajetórias sozinhas e 36,4% da química e das condições de operação juntas. Com dados deixados de "
+"fora da mesma maneira que nos modelos anteriores, ele prediz 16,4% do bloco de qualidade com um "
+"componente e 12,8% com dois. Os componentes descrevem 23,4% do bloco de química, 30,4% do bloco de"
+" condições de operação e 25,9% do bloco de trajetórias."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Every one of the six batches classed high in residual solvent is fitted below the line, by 0.47 on"
+" average in an attribute spanning 1.26 across the batches. A model that describes under half of "
+"the quality block pulls the extremes back towards the middle, so a group sitting at the top of the"
+" range is fitted below it."
+msgstr ""
+"Cada uma das seis bateladas classificadas como de alto teor de solvente residual tem um valor "
+"ajustado abaixo da reta, por 0,47 em média, em um atributo que abrange 1,26 entre as bateladas. Um"
+" modelo que descreve menos de metade do bloco de qualidade puxa os extremos de volta para o "
+"centro, portanto um grupo situado no topo da faixa recebe valores ajustados mais baixos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The Variable Importance in Projection (VIP) summarises, per variable, how much it contributes to "
+"explaining the quality block, scaled so that a value above one marks above-average importance. "
+"Wold, Johansson and Cocchi (1993) proposed it. The super VIP applies the same idea to a whole "
+"block. It puts the operating conditions (1.07) and the trajectories (1.06) level and the chemistry"
+" last (0.86), which is where the earlier models left the chemistry, one block at a time."
+msgstr ""
+"A importância das variáveis na projeção (VIP, do inglês *Variable Importance in Projection*) "
+"resume, para cada variável, quanto ela contribui para explicar o bloco de qualidade, em uma escala"
+" em que um valor acima de um indica uma importância acima da média. Ela foi proposta por Wold, "
+"Johansson e Cocchi (1993). O super VIP aplica a mesma ideia a um bloco inteiro. Ele coloca as "
+"condições de operação (1,07) e as trajetórias (1,06) no mesmo nível e a química por último (0,86),"
+" que é onde os modelos anteriores, um bloco por vez, deixavam a química."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"That ordering is what the original study concluded: the chemistry of the charge had little impact "
+"on the quality, and the variation in how the batches were operated was the dominant contribution "
+"to the poor-quality product."
+msgstr ""
+"Essa ordem é a que o estudo original concluiu: a química da carga teve pouco impacto na qualidade,"
+" e a variação na forma de operar as bateladas foi a contribuição dominante para o produto de má "
+"qualidade."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A model of this kind is what a plant builds its monitoring and prediction tools on. The super-"
+"score plot places every batch in one space. A batch's contributions in the trajectory block, drawn"
+" with ``unfolded_contribution_plot``, name the tags and the phase. The predicted quality "
+"attributes are available as soon as a batch ends, but with 16.4% of the quality block predicted on"
+" held-out batches they do not replace the laboratory results. The block scores, which say whether "
+"a batch is unusual in its chemistry, its operation or its trajectories, are read in the next "
+"section."
+msgstr ""
+"É sobre um modelo desse tipo que uma planta constrói as suas ferramentas de monitoramento e "
+"predição. O gráfico de superescores coloca todas as bateladas em um mesmo espaço. As contribuições"
+" de uma batelada no bloco de trajetórias, desenhadas com ``unfolded_contribution_plot``, "
+"identificam os *tags* e a fase. Os atributos de qualidade preditos ficam disponíveis assim que uma"
+" batelada termina, mas, com 16,4% do bloco de qualidade predito em bateladas deixadas de fora, "
+"eles não substituem os resultados do laboratório. Os escores de bloco, que dizem se uma batelada é"
+" incomum na sua química, na sua operação ou nas suas trajetórias, são lidos na próxima seção."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The block scores, and four batches whose trajectories look off-specification"
+msgstr "Os escores de bloco, e quatro bateladas cujas trajetórias parecem fora de especificação"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A multiblock model has a score plot for every block, not only the super-score plot. The block "
+"scores of a batch say where it sits when only its chemistry, only its operating conditions or only"
+" its trajectories are considered, and the three plots need not agree."
+msgstr ""
+"Um modelo multibloco tem um gráfico de escores para cada bloco, e não apenas o gráfico de "
+"superescores. Os escores de bloco de uma batelada dizem onde ela fica quando se consideram apenas "
+"a sua química, apenas as suas condições de operação ou apenas as suas trajetórias, e os três "
+"gráficos não precisam concordar."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Three score plots side by side, one per block of the batch multiblock PLS, with the batches "
+"coloured by the plant's classification; batches 2, 3, 6 and 7, classed good, sit among the batches"
+" classed abnormal in the trajectory block and among the good ones in the chemistry and operating-"
+"condition blocks."
+msgstr ""
+"Três gráficos de escores lado a lado, um para cada bloco da PLS multibloco de bateladas, com as "
+"bateladas coloridas pela classificação da planta; as bateladas 2, 3, 6 e 7, classificadas como "
+"boas, ficam entre as bateladas classificadas como anormais no bloco de trajetórias e entre as boas"
+" nos blocos de química e de condições de operação."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Block scores of the batch multiblock PLS: the chemistry block (left), the operating-condition "
+"block (middle) and the trajectory block (right), coded by the plant's classification. Batches 2, "
+"3, 6 and 7 (orange) were classed good. Each batch is joined by a faint line to the average point "
+"of the group it is placed with, and a cross marks the two averages. In the trajectory block the "
+"four reach across to the abnormal group (purple); in the other two blocks they reach to the good "
+"one (blue)."
+msgstr ""
+"Escores de bloco da PLS multibloco de bateladas: o bloco de química (à esquerda), o bloco de "
+"condições de operação (no meio) e o bloco de trajetórias (à direita), identificados pela "
+"classificação da planta. As bateladas 2, 3, 6 e 7 (laranja) foram classificadas como boas. Cada "
+"batelada está ligada por uma linha tênue ao ponto médio do grupo a que foi atribuída, e uma cruz "
+"marca as duas médias. No bloco de trajetórias, as linhas das quatro vão até o grupo anormal "
+"(roxo); nos outros dois blocos, vão até o grupo bom (azul)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A batch can be unusual in one block and ordinary in the others, and the super score hides exactly "
+"that. The block scores show it, as separate models of each block do."
+msgstr ""
+"Uma batelada pode ser incomum em um bloco e comum nos outros, e é exatamente isso que o "
+"superescore esconde. Os escores de bloco o mostram, assim como modelos separados de cada bloco."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Batches 2, 3, 6 and 7 are the case. Placing every batch with whichever of the two class centres is"
+" nearer puts these four with the abnormal batches in the trajectory block and with the good "
+"batches in the other two; the figure joins each batch to the average of the batches it was placed "
+"with. Their product was on-specification, so they ran an unusual path and still made good "
+"material: either the trajectory block carries variation that does not reach the quality, or "
+"something else compensated, in another block or outside all three. On the super score they sit "
+"between the two groups with nothing to mark them out."
+msgstr ""
+"É o caso das bateladas 2, 3, 6 e 7. Atribuir cada batelada ao mais próximo dos dois centros de "
+"classe coloca essas quatro com as bateladas anormais no bloco de trajetórias e com as boas nos "
+"outros dois; a figura liga cada batelada à média das bateladas a que foi atribuída. O produto "
+"delas estava dentro da especificação, portanto elas seguiram um caminho incomum e ainda assim "
+"produziram bom material: ou o bloco de trajetórias contém variação que não chega à qualidade, ou "
+"alguma outra coisa a compensou, em outro bloco ou fora dos três. No superescore, elas ficam entre "
+"os dois grupos, sem nada que as distinga."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A fifth good batch, batch 5, is placed with the abnormal ones in the trajectory block as well. It "
+"is kept apart from the four because its operating conditions are placed there too. On the super "
+"score batch 5 and batch 20 are the two good batches on the abnormal side (0.36 and 0.71, against "
+"an abnormal average of 0.55), so the reading of the four below is not a rule the model supports "
+"for every batch."
+msgstr ""
+"Uma quinta batelada boa, a batelada 5, também é colocada com as anormais no bloco de trajetórias. "
+"Ela é mantida separada das quatro porque as suas condições de operação também são colocadas com as"
+" anormais. No superescore, as bateladas 5 e 20 são as duas boas que ficam do lado anormal (0,36 e "
+"0,71, contra uma média de 0,55 das anormais); portanto, a leitura das quatro bateladas apresentada"
+" a seguir não é uma regra que o modelo sustente para todas as bateladas."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left, the contribution from the neighbours' average to the four batches' average in the operating-"
+"condition block, with negative bars for the cool-down, the ramp length and slope and the length of"
+" high-speed agitation, and positive bars for the collector level and the cake weight; right, four "
+"raw trajectories with the four batches in orange and their neighbours in aqua, running together in"
+" the collector level and the clock time, with the same peak set point."
+msgstr ""
+"À esquerda, a contribuição da média das vizinhas até a média das quatro bateladas no bloco de "
+"condições de operação, com barras negativas para o resfriamento, a duração e a inclinação da rampa"
+" e a duração da agitação em velocidade alta, e barras positivas para o nível do coletor e a massa "
+"da torta; à direita, quatro trajetórias brutas, com as quatro bateladas em laranja e as suas "
+"vizinhas em verde-água, que seguem juntas no nível do coletor e no tempo de relógio, com o mesmo "
+"valor de referência máximo."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Left: the contribution from the average point of the five neighbours to the average point of the "
+"four batches, in the operating-condition block. Right: four raw trajectories, with the four "
+"batches (orange) and their nearest abnormal neighbours (aqua) over the other batches (grey), with "
+"the ends of the first two phases marked. The two groups run together in the collector level and "
+"the clock time, and their peak temperature set points are the same."
+msgstr ""
+"À esquerda: a contribuição do ponto médio das cinco vizinhas até o ponto médio das quatro "
+"bateladas, no bloco de condições de operação. À direita: quatro trajetórias brutas, com as quatro "
+"bateladas (laranja) e as suas vizinhas anormais mais próximas (verde-água) sobre as outras "
+"bateladas (cinza), com o fim das duas primeiras fases marcado. Os dois grupos seguem juntos no "
+"nível do coletor e no tempo de relógio, e os seus valores de referência da temperatura máxima são "
+"os mesmos."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four and their neighbours share one trajectory signature: the collector tank level, the clock "
+"time and the jacket temperature set point carry the largest contributions in both groups, and the "
+"overlays show a high collector level and a slow first phase."
+msgstr ""
+"As quatro e as suas vizinhas têm em comum uma mesma assinatura de trajetória: o nível do tanque "
+"coletor, o tempo de relógio e o valor de referência da temperatura da camisa têm as maiores "
+"contribuições nos dois grupos, e as sobreposições mostram um nível do coletor alto e uma primeira "
+"fase lenta."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"What separates them lies in the operating-condition block. ``score_contributions`` of a multiblock"
+" model gives each block's contribution to the *super* score: the block's own contribution scaled "
+"by its super weight. The bars therefore rank the variables within the block, without being on the "
+"block score's scale."
+msgstr ""
+"O que as separa está no bloco de condições de operação. ``score_contributions`` de um modelo "
+"multibloco dá a contribuição de cada bloco para o *superescore*: a contribuição do próprio bloco "
+"escalonada pelo seu superpeso. As barras, portanto, ordenam as variáveis dentro do bloco, sem "
+"estar na escala do escore de bloco."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The contribution from the neighbours' average point to the four's, the construction of the "
+":ref:`first case study <APPS_batch_case_dupont>`, moves by 0.05 or more in six of the nine "
+"variables:"
+msgstr ""
+"A contribuição do ponto médio das vizinhas até o das quatro, construída como no :ref:`primeiro "
+"estudo de caso <APPS_batch_case_dupont>`, muda em 0,05 ou mais em seis das nove variáveis:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of the cooling phase (``Time3``);"
+msgstr "a duração da fase de resfriamento (``Time3``);"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length and slope of the ramp (``Time2``, ``TempSlope``);"
+msgstr "a duração e a inclinação da rampa (``Time2``, ``TempSlope``);"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the length of high-speed agitation (``Time4``);"
+msgstr "a duração da agitação em velocidade alta (``Time4``);"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the collector tank level (``Level1``);"
+msgstr "o nível do tanque coletor (``Level1``);"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "the weight of the cake charged (``WgtCake``)."
+msgstr "a massa da torta carregada (``WgtCake``)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A contribution carries the sign of the variable's weight as well as the sign of the move, so the "
+"direction of a bar is not the direction of the raw value. Two of these six run the opposite way."
+msgstr ""
+"Uma contribuição traz o sinal do peso da variável além do sinal da mudança, portanto o sentido de "
+"uma barra não é o sentido do valor bruto. Duas dessas seis vão no sentido contrário."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"In clock time the four ramped in 24 time units against 32 and cooled for 50 against 38, at the "
+"same peak set point (86.9 against 87.2): not a set point that was moved, but how long each phase "
+"was run."
+msgstr ""
+"Em tempo de relógio, as quatro fizeram a rampa em 24 unidades de tempo, contra 32, e resfriaram "
+"durante 50, contra 38, com o mesmo valor de referência máximo (86,9 contra 87,2): não foi um valor"
+" de referência que mudou, e sim a duração de cada fase."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Read together:"
+msgstr "Em conjunto, a leitura é a seguinte:"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The four began like an off-specification batch, with a slow first phase, were run differently "
+"through the later phases, and gave on-specification product. They were charged heavier than their "
+"nearest abnormal neighbours, not lighter, so the charge is one of the things that separates them "
+"rather than something they share."
+msgstr ""
+"As quatro começaram como uma batelada fora de especificação, com uma primeira fase lenta, foram "
+"operadas de outra maneira nas fases posteriores e deram um produto dentro da especificação. A "
+"carga delas foi mais pesada do que a das suas vizinhas anormais mais próximas, não mais leve, "
+"portanto a carga é uma das coisas que as separam, e não algo que tenham em comum."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Whether the later phases were run that way to correct for the first, the record does not say."
+msgstr ""
+"O registro não diz se as fases posteriores foram operadas dessa maneira para corrigir a primeira."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The model does not say that a shorter ramp and a longer cool-down would rescue a slow batch: it "
+"describes how the batches co-varied, not cause and effect (Nomikos and MacGregor, 1995). That "
+"reading is a hypothesis for a designed experiment."
+msgstr ""
+"O modelo não diz que uma rampa mais curta e um resfriamento mais longo recuperariam uma batelada "
+"lenta: ele descreve como as bateladas variaram em conjunto, não causa e efeito (Nomikos e "
+"MacGregor, 1995). Essa leitura é uma hipótese para um experimento planejado."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The original study singled out four batches with this same signature and named the same two "
+"operating differences, reading the shorter ramp and the longer cool-down as compensating for the "
+"adverse features of their trajectories."
+msgstr ""
+"O estudo original destacou quatro bateladas com essa mesma assinatura e apontou as mesmas duas "
+"diferenças de operação, interpretando a rampa mais curta e o resfriamento mais longo como uma "
+"compensação das características desfavoráveis das suas trajetórias."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "The models side by side"
+msgstr "Os modelos lado a lado"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Each model sees a different set of blocks, and what its two components describe of each says what "
+"that model captured. The table below collects every model on this page across the four blocks, the"
+" chemistry :math:`\\mathbf{Z}_\\text{chem}`, the operating conditions "
+":math:`\\mathbf{Z}_\\text{op}`, the trajectories :math:`\\mathbf{X}` and the quality "
+":math:`\\mathbf{Y}`, with a dash where the model never saw that block."
+msgstr ""
+"Cada modelo vê um conjunto diferente de blocos, e o que os seus dois componentes descrevem de cada"
+" bloco diz o que esse modelo captou. A tabela abaixo reúne todos os modelos desta página para os "
+"quatro blocos, a química :math:`\\mathbf{Z}_\\text{chem}`, as condições de operação "
+":math:`\\mathbf{Z}_\\text{op}`, as trajetórias :math:`\\mathbf{X}` e a qualidade "
+":math:`\\mathbf{Y}`, com um traço onde o modelo nunca viu aquele bloco."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+":math:`R^2` of each block, as a percentage, per component, for every model on this page. The PLS "
+"rows' :math:`R^2` of an X block is the average over that block's columns, and the PCA rows' is the"
+" block's total sum-of-squares ratio."
+msgstr ""
+":math:`R^2` de cada bloco, em porcentagem, por componente, para todos os modelos desta página. Nas"
+" linhas de PLS, o :math:`R^2` de um bloco X é a média das colunas desse bloco; nas linhas de PCA, "
+"é a razão entre as somas de quadrados do bloco inteiro."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "20.3"
+msgstr "20,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "28.8"
+msgstr "28,8"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "23.2"
+msgstr "23,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "5.8"
+msgstr "5,8"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "30.4"
+msgstr "30,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "23.6"
+msgstr "23,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "5.5"
+msgstr "5,5"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "11.1"
+msgstr "11,1"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "18.4"
+msgstr "18,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "22.3"
+msgstr "22,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "13.3"
+msgstr "13,3"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "7.2"
+msgstr "7,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch PCA on :math:`\\mathbf{X}`"
+msgstr "PCA de bateladas com :math:`\\mathbf{X}`"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "23.1"
+msgstr "23,1"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "14.6"
+msgstr "14,6"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "21.7"
+msgstr "21,7"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "13.1"
+msgstr "13,1"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "14.4"
+msgstr "14,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Batch multiblock PLS"
+msgstr "PLS multibloco de bateladas"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "6.5"
+msgstr "6,5"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "16.9"
+msgstr "16,9"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "20.0"
+msgstr "20,0"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "10.5"
+msgstr "10,5"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "12.4"
+msgstr "12,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "13.4"
+msgstr "13,4"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "36.9"
+msgstr "36,9"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "10.2"
+msgstr "10,2"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read down the quality columns. Leaving aside the PCA, which describes that block rather than "
+"predicting it, the fit rises with every block added. The trajectory rows carry the width of that "
+"block, so the column orders the fits, not the predictive value of the blocks; the held-out values "
+"in the earlier tables order that."
+msgstr ""
+"Leia as colunas de qualidade de cima para baixo. Deixando de lado a PCA, que descreve esse bloco "
+"em vez de predizê-lo, o ajuste aumenta a cada bloco acrescentado. As linhas com trajetórias "
+"refletem também a largura desse bloco, portanto a coluna ordena os ajustes, e não o valor "
+"preditivo dos blocos; este último é ordenado pelos valores com dados deixados de fora das tabelas "
+"anteriores."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Read across a row and the cost appears. The chemistry block is half described over the two "
+"components of its own PLS, and keeps under a quarter of itself over the two of the batch "
+"multiblock PLS, while the quality block gains."
+msgstr ""
+"Leia ao longo de uma linha e o custo aparece. O bloco de química tem metade da sua variação "
+"descrita pelos dois componentes da sua própria PLS e conserva menos de um quarto com os dois da "
+"PLS multibloco de bateladas, enquanto o bloco de qualidade ganha."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The super score is one direction shared by the three blocks, chosen for what predicts "
+":math:`\\mathbf{Y}` across all of them. With the smallest super weight on the first component "
+"(0.47 against 0.64 and 0.60), the chemistry block is described along a direction the other two "
+"blocks mostly chose; the second component gives it more weight."
+msgstr ""
+"O superescore é uma única direção compartilhada pelos três blocos, escolhida pelo que prediz "
+":math:`\\mathbf{Y}` em todos eles. Com o menor superpeso no primeiro componente (0,47 contra 0,64 "
+"e 0,60), o bloco de química é descrito ao longo de uma direção escolhida principalmente pelos "
+"outros dois blocos; o segundo componente lhe dá mais peso."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "Where to go next"
+msgstr "Como continuar"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Wold and co-workers (2009) go one step further on this dryer, replacing the raw trajectories with "
+"thirteen landmark features, each read from one phase: the duration of each of the three phases, "
+"the dryer temperature at the end of the first two, the average collector level, differential "
+"pressure, dryer pressure, dryer temperature and its set point, and the slopes of the power, the "
+"torque and the dryer temperature. Their contributions name a feature rather than a (tag, time) "
+"cell."
+msgstr ""
+"Wold e colaboradores (2009) avançam um passo com este secador: substituem as trajetórias brutas "
+"por treze características extraídas em pontos de referência, cada uma lida em uma fase: a duração "
+"de cada uma das três fases; a temperatura do secador no fim das duas primeiras; as médias do nível"
+" do coletor, da pressão diferencial, da pressão do secador, da temperatura do secador e do seu "
+"valor de referência; e as inclinações da potência, do torque e da temperatura do secador. As "
+"contribuições do modelo deles identificam uma característica, e não uma célula (*tag*, tempo)."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"This is the landmark feature approach: pick a handful of quantities that summarise each "
+"trajectory, such as the slope of the temperature over a phase or its duration, and use those as "
+"the columns. The operating-condition block here is already one, since eight of its nine columns "
+"are landmarks of the trajectories."
+msgstr ""
+"Essa é a abordagem das características em pontos de referência (*landmark features*): escolher "
+"algumas quantidades que resumam cada trajetória, como a inclinação da temperatura em uma fase ou a"
+" duração dessa fase, e usá-las como colunas. O bloco de condições de operação desta página já é um"
+" exemplo, pois oito das suas nove colunas são pontos de referência das trajetórias."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Of the three ways of handling the trajectory array, landmark features, batchwise unfolding and "
+"observation-wise unfolding, it is the simplest to set up. The engineer chooses which landmarks "
+"matter, so a feature that is important but not obvious can be left out."
+msgstr ""
+"Das três maneiras de tratar o arranjo de trajetórias (características em pontos de referência, "
+"desdobramento por batelada e desdobramento por observação), ela é a mais simples de montar. O "
+"engenheiro escolhe quais pontos de referência importam, portanto uma característica importante, "
+"mas não evidente, pode ficar de fora."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"It suits a process with distinct operational changes, which this dryer has, and less so one whose "
+"trajectories are smooth, such as the reactor of the :ref:`first case study "
+"<APPS_batch_case_dupont>`. Wold and co-workers (2009) build all three kinds on this dryer, and "
+"their score plots separate the on- from the off-specification batches in the same way."
+msgstr ""
+"Ela é adequada para um processo com mudanças de operação bem definidas, como as deste secador, e "
+"menos para um processo de trajetórias suaves, como o reator do :ref:`primeiro estudo de caso "
+"<APPS_batch_case_dupont>`. Wold e colaboradores (2009) constroem os três tipos de modelo com este "
+"secador, e os seus gráficos de escores separam da mesma maneira as bateladas dentro da "
+"especificação das que estão fora dela."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"A second step is an on-line monitoring model: it tracks a running batch against the reference "
+"model and predicts final quality before the batch ends. Estimating the scores of a batch observed "
+"so far is a missing-data problem of the same shape as the gaps in these trajectories, with the "
+"samples not yet seen standing in for the missing cells."
+msgstr ""
+"Um segundo passo é um modelo de monitoramento em linha: ele compara uma batelada em andamento com "
+"o modelo de referência e prediz a qualidade final antes que a batelada termine. Estimar os escores"
+" de uma batelada com o que foi observado até o momento é um problema de dados faltantes com a "
+"mesma forma das lacunas destas trajetórias, em que as amostras ainda não vistas ocupam o lugar das"
+" células faltantes."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The package's batch classes take complete reference batches, as the gaps in these ten batches "
+"already showed, so those ten would be filled or left out before the reference model is fitted. The"
+" :ref:`SBR case study <APPS_batch_case_sbr_online>` works that step through."
+msgstr ""
+"As classes do pacote para bateladas exigem bateladas de referência completas, como já mostraram as"
+" lacunas destas dez bateladas; portanto, essas dez teriam de ser preenchidas ou deixadas de fora "
+"antes de ajustar o modelo de referência. O :ref:`estudo de caso do SBR "
+"<APPS_batch_case_sbr_online>` desenvolve esse passo."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid "References and readings"
+msgstr "Referências e leituras"
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"The full list of readings on batch data is on the :ref:`batch process monitoring page "
+"<APPS_batch_readings>`; this page lists what it draws on."
+msgstr ""
+"A lista completa de leituras sobre dados de bateladas está na :ref:`página sobre monitoramento de "
+"processos em batelada <APPS_batch_readings>`; esta página lista as que usa."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003. The source of the case study."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos e Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003. A fonte do estudo de caso."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor and Kevin G. Dunn, \"`Batch process modeling "
+"and MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`_\", "
+"*Comprehensive Chemometrics*, **2**, chapter 2.10, 163-197, 2009. Builds landmark-feature, "
+"batchwise-unfolded and observation-wise-unfolded models on this same dryer."
+msgstr ""
+"Svante Wold, Nouna Kettaneh-Wold, John F. MacGregor e Kevin G. Dunn, \"`Batch process modeling and"
+" MSPC <https://literature.learnche.org/item/155/batch-process-modeling-and-mspc>`__\", "
+"*Comprehensive Chemometrics*, **2**, capítulo 2.10, 163-197, 2009. Constrói modelos com "
+"características em pontos de referência, com desdobramento por batelada e com desdobramento por "
+"observação para este mesmo secador."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`_, Ph.D thesis, McMaster University, 2004."
+msgstr ""
+"Salvador García-Muñoz, `Batch process improvement using latent variable methods "
+"<https://literature.learnche.org/item/3/batch-process-improvement-using-latent-variable-"
+"methods>`__, tese de doutorado, McMaster University, 2004."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Theodora Kourti, Paul Nomikos and John F. MacGregor, \"`Analysis, monitoring and fault diagnosis "
+"of batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`_\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+msgstr ""
+"Theodora Kourti, Paul Nomikos e John F. MacGregor, \"`Analysis, monitoring and fault diagnosis of "
+"batch processes using multiblock and multiway PLS "
+"<https://literature.learnche.org/item/33/analysis-monitoring-and-fault-diagnosis-of-batch-"
+"processes-using-multiblock-and-multiway-pls>`__\", *Journal of Process Control*, **5**, 277-284, "
+"1995."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Paul Nomikos and John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`_\", *Technometrics*, **37**, 41-59, 1995. Its closing discussion (page 57) sets out "
+"why a batch model describes correlation, not cause and effect."
+msgstr ""
+"Paul Nomikos e John F. MacGregor, \"`Multivariate SPC charts for monitoring batch processes "
+"<https://literature.learnche.org/item/34/multivariate-spc-charts-for-monitoring-batch-"
+"processes>`__\", *Technometrics*, **37**, 41-59, 1995. A sua discussão final (página 57) explica "
+"por que um modelo de bateladas descreve correlação, e não causa e efeito."
+
+#: product-development-product-improvement/batch-case-study-fmc.rst
+msgid ""
+"Svante Wold, Erik Johansson and Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", in H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, "
+"ESCOM, Leiden, 1993, 523-550. Where the VIP was proposed."
+msgstr ""
+"Svante Wold, Erik Johansson e Marina Cocchi, \"PLS: partial least squares projections to latent "
+"structures\", em H. Kubinyi (ed.), *3D QSAR in Drug Design: Theory, Methods and Applications*, "
+"ESCOM, Leiden, 1993, 523-550. Onde o VIP foi proposto."

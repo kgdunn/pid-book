@@ -1,0 +1,53 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/uniform-distribution.rst
+msgid "Uniform distribution"
+msgstr "均匀分布"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`uniform distribution` arises when an observation's value is equally as likely to occur "
+"as all the other options of the recorded values. The classic example are dice: each face of a die "
+"is equally as likely to show up as any of the other faces. This forms a :index:`discrete, uniform "
+"distribution <single: uniform distribution; discrete>`."
+msgstr ""
+"当一个观测取某个值的可能性，与取记录值的所有其他选项的可能性都相等时，就得到\\ :index:`均匀分布 <uniform distribution>`\\ "
+"。经典的例子是骰子：骰子的每一面出现的可能性都与其他各面相同。这就形成了\\ :index:`离散均匀分布 <single: uniform distribution; discrete>`\\ "
+"。"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"The histogram for an event with 4 possible outcomes that are uniformly distributed is shown below."
+" Notice that the *sample* histogram will not necessarily have equal bar heights for all categories"
+" (bins), especially for small sample sizes."
+msgstr "下面给出一个事件的直方图，它有 4 种可能的结果，并且这些结果服从均匀分布。请注意，\\ **样本**\\ 的直方图中，各类别（组）的条形高度不一定相等，样本较小时尤其如此。"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A bar plot of the number of defects of four types, for 1000 defects in total: 244 of type A, 256 "
+"of type B, 246 of type C and 254 of type D. The four bars have almost the same height, but not "
+"exactly."
+msgstr "四种类型缺陷的数量的条形图，共 1000 个缺陷：A 型 244 个，B 型 256 个，C 型 246 个，D 型 254 个。四个条形的高度几乎相同，但不完全相同。"
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"You can simulate uniformly distributed random numbers in most software packages. As an example, to"
+" generate 50 uniformly distributed random *integers* between 2 and 10, inclusive:"
+msgstr "大多数软件包都可以模拟服从均匀分布的随机数。例如，要生成 50 个在 2 到 10 之间（包括两端）均匀分布的随机\\ **整数**\\ ："
+
+#: univariate-review/uniform-distribution.rst
+msgid ""
+"A :index:`continuous, uniform distribution <single: uniform distribution; continuous>` arises when"
+" there is equal probability of every measurement occurring within a given lower- and upper-bound. "
+"This sort of phenomenon is not often found in practice. Usually, continuous measurements follow "
+"some other distribution, of which we will discuss the normal and :math:`t`-distribution next."
+msgstr ""
+"当每个测量值在给定的下界和上界之间出现的概率都相等时，就得到\\ :index:`连续均匀分布 <single: uniform distribution; continuous>`\\ "
+"。这种现象在实践中并不常见。连续的测量值通常服从其他分布，下面我们将讨论其中的正态分布和 :math:`t` 分布。"

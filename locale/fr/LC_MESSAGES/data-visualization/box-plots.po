@@ -1,0 +1,313 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/box-plots.rst
+msgid "Box plots"
+msgstr "Boîtes à moustaches"
+
+#: data-visualization/box-plots.rst
+msgid ""
+":index:`Box plots <pair: box plot; visualization>` are an efficient summary of one variable "
+"(univariate chart), but can also be used effectively to compare variables that are in the same "
+"units of measurement."
+msgstr ""
+"Les :index:`boîtes à moustaches <pair: box plot; visualization>` sont un résumé efficace d'une "
+"variable (graphique univarié), mais elles peuvent aussi servir à comparer efficacement des "
+"variables exprimées dans les mêmes unités de mesure."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The box plot is built around the so-called :index:`five-number summary <pair: five-number summary;"
+" box plot>` of a univariate data series:"
+msgstr ""
+"La boîte à moustaches est construite à partir de ce que l'on appelle le :index:`résumé à cinq "
+"nombres <pair: five-number summary; box plot>` d'une série de données univariée :"
+
+#: data-visualization/box-plots.rst
+msgid "Minimum sample value"
+msgstr "Valeur minimale de l'échantillon"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"25th `percentile <https://en.wikipedia.org/wiki/Percentile>`_ (1st `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`_)"
+msgstr ""
+"25e `centile <https://en.wikipedia.org/wiki/Percentile>`__ (1er `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`__)"
+
+#: data-visualization/box-plots.rst
+msgid "50th percentile (median)"
+msgstr "50e centile (médiane)"
+
+#: data-visualization/box-plots.rst
+msgid "75th percentile (3rd quartile)"
+msgstr "75e centile (3e quartile)"
+
+#: data-visualization/box-plots.rst
+msgid "Maximum sample value"
+msgstr "Valeur maximale de l'échantillon"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The 25th percentile is the value below which 25% of the observations in the sample are found. The "
+"box spans from the 25th percentile (the box's lower edge) to the 75th percentile (the box's upper "
+"edge). The distance between those two edges, from the 1st to the 3rd quartile, is known as the "
+":index:`interquartile range (IQR) <pair: interquartile range; box plot>`. The IQR is a measure of "
+"the data's spread, playing a similar role to the standard deviation, but it is less influenced by "
+"extreme values. In the simplest form of the plot the whiskers span the entire data range, from "
+"minimum to maximum; most software packages instead draw the whiskers by the convention described "
+"at the end of this section."
+msgstr ""
+"Le 25e centile est la valeur au-dessous de laquelle se trouvent 25 % des observations de "
+"l'échantillon. La boîte s'étend du 25e centile (le bord inférieur de la boîte) au 75e centile (le "
+"bord supérieur de la boîte). La distance entre ces deux bords, du 1er au 3e quartile, est appelée "
+":index:`écart interquartile (IQR) <pair: interquartile range; box plot>`, de l'anglais "
+"*interquartile range*. L'IQR est une mesure de la dispersion des données, qui joue un rôle "
+"semblable à celui de l'écart type, mais il est moins influencé par les valeurs extrêmes. Dans la "
+"forme la plus simple du graphique, les moustaches couvrent toute l'étendue des données, du minimum"
+" au maximum ; la plupart des logiciels tracent plutôt les moustaches selon la convention décrite à"
+" la fin de cette section."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal "
+"thickness and width of the wooden board, in inches), taken at six locations around the edge. Here "
+"is a sample of the measurements and a summary of the first 100 boards:"
+msgstr ""
+"Les données suivantes sont des mesures de l'épaisseur de planches de 2 par 6 (2 par 6 désigne "
+"l'épaisseur et la largeur nominales de la planche de bois, en pouces), prises à six emplacements "
+"le long du bord. Voici une partie des mesures et un résumé des 100 premières planches :"
+
+#: data-visualization/box-plots.rst
+msgid "The following box plot is a graphical summary of these numbers."
+msgstr "La boîte à moustaches suivante est un résumé graphique de ces nombres."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"Six boîtes à moustaches côte à côte de l'épaisseur, en millièmes de pouce, des 100 premières "
+"planches, une boîte à moustaches pour chacune des six positions sur la planche. Les six médianes "
+"se trouvent toutes près de 1675 millièmes de pouce, et chaque boîte a une hauteur d'environ 30 à "
+"40 millièmes de pouce. Chaque position a des valeurs aberrantes, et la plus basse est proche de "
+"1450 millièmes de pouce, à la position 4."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A box plot is great for comparisons. In this figure we see that the box for position 1 sits "
+"slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while "
+"positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is "
+"expected from 100 normally distributed values. Differences like these between positions are a "
+"reason to examine the saw blade at each position. The median for position 1 is also not centered "
+"between the two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and "
+"25 mils below the 3rd."
+msgstr ""
+"Une boîte à moustaches est excellente pour faire des comparaisons. Dans cette figure, nous voyons "
+"que la boîte de la position 1 est située légèrement plus haut que les autres. Les positions 3 et 6"
+" ont les boîtes et les moustaches les plus étendues, tandis que les positions 1, 2, 4 et 5 ont "
+"chacune une dizaine de points au-delà des moustaches, alors qu'on en attend environ un pour 100 "
+"valeurs qui suivent une loi normale. De telles différences entre les positions sont une raison "
+"d'examiner la lame de scie à chaque position. De plus, la médiane de la position 1 n'est pas "
+"centrée entre les deux quartiles, par comparaison avec les autres : elle se trouve 9 millièmes de "
+"pouce au-dessus du 1er quartile et 25 millièmes de pouce au-dessous du 3e."
+
+#: data-visualization/box-plots.rst
+msgid "Some variations for the box plot are possible:"
+msgstr "Quelques variantes de la boîte à moustaches sont possibles :"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Show suspected :index:`outliers <pair: outlier; box plot>` as individual dots. The most common "
+"rule, due to :index:`John Tukey <single: Tukey, John>`, flags any point lying more than 1.5 IQR "
+"units beyond the edges of the box: below the box's lower edge (the 25th percentile), or above the "
+"box's upper edge (the 75th percentile). Points beyond these fences are worth investigating, but "
+"they are not necessarily errors: for normally distributed data about 0.7% of the observations fall"
+" outside the fences, so a few flagged points are expected in large samples."
+msgstr ""
+"Montrer les :index:`valeurs aberrantes <pair: outlier; box plot>` présumées sous forme de points "
+"individuels. La règle la plus courante, due à :index:`John Tukey <single: Tukey, John>`, signale "
+"tout point situé à plus de 1,5 fois l'IQR au-delà des bords de la boîte : au-dessous du bord "
+"inférieur de la boîte (le 25e centile) ou au-dessus du bord supérieur (le 75e centile). Les points"
+" situés au-delà de ces barrières (*fences*) méritent d'être examinés, mais ce ne sont pas "
+"nécessairement des erreurs : pour des données qui suivent une loi normale, environ 0,7 % des "
+"observations se trouvent en dehors des barrières ; on s'attend donc à quelques points signalés "
+"dans les grands échantillons."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"When that rule is used, the :index:`whiskers <pair: whisker; box plot>` are not drawn to the "
+"sample minimum and maximum. Each whisker extends to the most extreme data point that still lies "
+"within 1.5 IQR units of the box's edge, and the flagged points are drawn individually beyond the "
+"whiskers. This is the default in most software packages."
+msgstr ""
+"Lorsque cette règle est utilisée, les :index:`moustaches <pair: whisker; box plot>` ne sont pas "
+"tracées jusqu'au minimum et au maximum de l'échantillon. Chaque moustache s'étend jusqu'au point "
+"le plus extrême qui se trouve encore à une distance d'au plus 1,5 fois l'IQR du bord de la boîte, "
+"et les points signalés sont tracés individuellement au-delà des moustaches. C'est l'option par "
+"défaut dans la plupart des logiciels."
+
+#: data-visualization/box-plots.rst
+msgid "Use the mean instead of the median [*not too common*]."
+msgstr "Utiliser la moyenne au lieu de la médiane [*pas très courant*]."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than "
+"at the most extreme points within the 1.5 IQR fences."
+msgstr ""
+"Tracer les moustaches à des centiles fixes, tels que les 2e et 98e centiles, plutôt qu'aux points "
+"les plus extrêmes à l'intérieur des barrières à 1,5 IQR."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>` "
+"(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which combines "
+"three views of the same variable: a one-sided density curve (the \"cloud\"), the box plot, and the"
+" jittered raw observations (the \"rain\"). Showing the raw points guards against the box plot's "
+"main weakness: distributions that differ in important ways can still produce the same five-number "
+"summary. The accompanying ``process_improve`` library draws one raincloud per group with a single "
+"function call, reusing the ``boards`` data frame loaded above. The library is installed with ``pip"
+" install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for the "
+"figures in this book:"
+msgstr ""
+"Une variante plus récente est le :index:`graphique en nuage de pluie <pair: raincloud plot; "
+"visualization>` (*raincloud plot*) (Allen et ses coauteurs, 2019, dans les :ref:`références "
+"<visualization_references>`), qui combine trois vues de la même variable : une courbe de densité "
+"d'un seul côté (le \"nuage\"), la boîte à moustaches et les observations brutes avec un petit "
+"décalage aléatoire (la \"pluie\"). Montrer les points bruts protège contre la principale faiblesse"
+" de la boîte à moustaches : des distributions qui diffèrent sur des points importants peuvent tout"
+" de même donner le même résumé à cinq nombres. La bibliothèque ``process_improve`` qui accompagne "
+"le livre trace un nuage de pluie par groupe avec un seul appel de fonction, en réutilisant le "
+"*data frame* ``boards`` chargé plus haut. La bibliothèque s'installe avec ``pip install 'process-"
+"improve[all]'``, qui comprend l'option graphique (Plotly) nécessaire pour les figures de ce "
+"livre :"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Raincloud plot of the board thickness at the six positions; each group shows a density curve, a "
+"box plot, and the jittered raw observations."
+msgstr ""
+"Graphique en nuage de pluie de l'épaisseur des planches aux six positions ; chaque groupe montre "
+"une courbe de densité, une boîte à moustaches et les observations brutes avec un petit décalage "
+"aléatoire."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The rainclouds confirm what the box plot showed, and add to it: the rain under position 1 shows "
+"the raw observations bunched around 1680 mils with stray points on both sides, and no second "
+"cluster hiding inside the box."
+msgstr ""
+"Les nuages de pluie confirment ce que montrait la boîte à moustaches, et y ajoutent quelque "
+"chose : la pluie sous la position 1 montre les observations brutes regroupées autour de 1680 "
+"millièmes de pouce, avec des points isolés des deux côtés, et sans second groupe caché à "
+"l'intérieur de la boîte."
+
+#: data-visualization/box-plots.rst
+msgid "**Example**"
+msgstr "**Exemple**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"In a final exam for a particular course at McMaster University there was an open-ended question. "
+"These `data values are the grades <https://openmv.net/info/systematic-method>`_ achieved for the "
+"answer to that question, broken down by whether the student used a systematic method, or not. No "
+"grades were given for using a systematic method; grades were awarded only for answering the "
+"question."
+msgstr ""
+"À l'examen final d'un cours de l'Université McMaster, il y avait une question ouverte. Ces "
+"`données sont les notes <https://openmv.net/info/systematic-method>`__ obtenues pour la réponse à "
+"cette question, réparties selon que l'étudiant a utilisé une méthode systématique ou non. Aucun "
+"point n'était accordé pour l'utilisation d'une méthode systématique ; des points n'étaient "
+"attribués que pour la réponse à la question."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A systematic method is any method that assists the student with problem solving. For example, a "
+"strategy could be to: define the problem, identify knowns/unknowns and assumptions, explore "
+"alternatives, plan a strategy, implement the strategy and then check the solution."
+msgstr ""
+"Une méthode systématique est toute méthode qui aide l'étudiant à résoudre des problèmes. Par "
+"exemple, une stratégie pourrait être de : définir le problème, recenser ce qui est connu, ce qui "
+"est inconnu et les hypothèses, explorer des solutions possibles, planifier une stratégie, "
+"appliquer la stratégie, puis vérifier la solution."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw two box plots next to each other that compare the grades of students who did, or did not use "
+"a problem solving strategy. Comment on any features you notice in the comparison."
+msgstr ""
+"Tracez deux boîtes à moustaches côte à côte qui comparent les notes des étudiants ayant utilisé "
+"une stratégie de résolution de problèmes et celles des étudiants n'en ayant pas utilisé. Commentez"
+" les particularités que vous remarquez dans la comparaison."
+
+#: data-visualization/box-plots.rst
+msgid "*Answer*"
+msgstr "*Réponse*"
+
+#: data-visualization/box-plots.rst
+msgid "Several points are apparent in the box plot:"
+msgstr "Plusieurs points ressortent de la boîte à moustaches :"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Two box plots side by side of the grades for one exam question, out of 28 points. For the students"
+" who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28."
+" For the students who did not use the method the median is 15, the box runs from about 7 to 20 and"
+" the whiskers from 2 to 28."
+msgstr ""
+"Deux boîtes à moustaches côte à côte des notes d'une question d'examen, sur 28 points. Pour les "
+"étudiants qui ont utilisé la méthode, la médiane est 18, la boîte va de 11 à 21,5 et les "
+"moustaches de 8 à 28. Pour les étudiants qui n'ont pas utilisé la méthode, la médiane est 15, la "
+"boîte va d'environ 7 à 20 et les moustaches de 2 à 28."
+
+#: data-visualization/box-plots.rst
+msgid "students in either category achieved the highest grade possible"
+msgstr "dans les deux catégories, des étudiants ont obtenu la note la plus élevée possible"
+
+#: data-visualization/box-plots.rst
+msgid "the spread (interquartile distance) when using the problem solving method is smaller"
+msgstr ""
+"la dispersion (distance interquartile) est plus petite avec la méthode de résolution de problèmes"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"both box plots show a skew towards the lower grades (compare the distance from the median to each "
+"of the first and third quartiles)"
+msgstr ""
+"les deux boîtes à moustaches montrent une asymétrie vers les notes les plus basses (comparez la "
+"distance de la médiane au premier quartile et la distance de la médiane au troisième quartile)"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in "
+"a later chapter, is used to judge whether a difference between two groups such as these is "
+"statistically significant or not."
+msgstr ""
+"un :ref:`intervalle de confiance <univariate-group-to-group-differences-no-reference-set>`, traité"
+" dans un chapitre ultérieur, sert à juger si une différence entre deux groupes tels que ceux-ci "
+"est statistiquement significative ou non."
+
+#: data-visualization/box-plots.rst
+msgid "**More readings**"
+msgstr "**Lectures complémentaires**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"You can read more about box plots in the `paper by Hadley Wickham and Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`_. It summarizes variations of this plot, such as the"
+" :index:`violin plot <pair: violin plot; visualization>`, and two-dimensional versions of it. The "
+"box plot is a powerful summary plot, introduced by John Tukey around 1970."
+msgstr ""
+"Vous pouvez en lire plus sur les boîtes à moustaches dans l'`article de Hadley Wickham et Lisa "
+"Stryjewski <https://vita.had.co.nz/papers/boxplots.pdf>`__. Il résume les variantes de ce "
+"graphique, telles que le :index:`diagramme en violon <pair: violin plot; visualization>`, et ses "
+"versions bidimensionnelles. La boîte à moustaches est un graphique de synthèse puissant, présenté "
+"par John Tukey vers 1970."

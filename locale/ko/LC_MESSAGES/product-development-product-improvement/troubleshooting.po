@@ -1,0 +1,165 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Troubleshooting process problems"
+msgstr "공정 문제의 해결"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We already saw a troubleshooting example in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`. In general, troubleshooting with latent variable methods uses this "
+"approach:"
+msgstr ""
+":ref:`스코어의 해석 <LVM_interpreting_scores>`\\ 에 대한 절에서 문제 해결의 예를 이미 보았습니다. 일반적으로 잠재변수 방법을 사용하는 문제 해결은"
+" 다음과 같이 진행합니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Collect data from all relevant parts of the process: do not exclude variables that you think might"
+" be unimportant; often the problems are due to unexpected sources. Include information on "
+"operators, weather, equipment age (e.g. days since pump replacement), raw material properties "
+"being processed at that time, raw material supplier (indicator variable). Because the PCA model "
+"disregards unimportant or noisy variables, these can later be pruned out, but they should be kept "
+"in for the initial analysis. (Note: this does not mean the uninformative variables are not "
+"important - they might only be uninformative during the period of data under observation)."
+msgstr ""
+"공정에서 관련이 있는 모든 부분의 데이터를 수집합니다. 중요하지 않을 것 같다고 생각되는 변수도 제외하지 마십시오. 문제는 예상하지 못한 원인에서 생기는 경우가 많습니다. "
+"작업자, 날씨, 장비의 사용 기간(예: 펌프 교체 후 지난 일수), 그때 처리하던 원료의 물성, 원료 공급업체(지시 변수)에 대한 정보도 포함합니다. PCA 모형은 중요하지 "
+"않거나 잡음이 많은 변수를 거의 반영하지 않으므로, 이런 변수는 나중에 뺄 수 있지만 첫 분석에서는 남겨 두어야 합니다. (참고: 정보를 주지 않는 변수가 중요하지 않다는 뜻은"
+" 아닙니다. 관측한 데이터의 기간에만 정보를 주지 않는 것일 수도 있습니다.)"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Structure the data so that the majority of the data is from normal, common-cause operation. The "
+"reason is that the PCA model plane should be oriented in the directions of normal operation. The "
+"rest of the |X| matrix should be from when the problem occurs and develops."
+msgstr ""
+"데이터의 대부분이 우연원인만 있는 정상 운전에서 나온 것이 되도록 데이터를 구성합니다. PCA 모형 평면이 정상 운전의 방향을 향해야 하기 때문입니다. 행렬 |X|\\ 의 "
+"나머지 부분은 문제가 발생하고 진행되는 시기의 데이터여야 합니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"A tall data matrix divided by dashed lines into three sections, from top to bottom: Typical "
+"operation, the largest section; Onset of problem; and Problem. An arrow beside each section marks "
+"its rows."
+msgstr ""
+"파선으로 위에서 아래로 세 부분으로 나눈, 세로로 긴 데이터 행렬: 가장 큰 부분인 Typical operation(일반적인 운전), Onset of problem(문제의 "
+"시작), Problem(문제). 각 부분 옆의 화살표가 그 부분에 속하는 행을 나타냅니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Given the wealth of data present on many processes these days, it is helpful to prune the |X| "
+"matrix so that it is only several hundred rows in length. Simply subsample, or using averages of "
+"time; e.g. hourly averages. Later we can come back and look at a higher resolution. Even as few as"
+" 50 rows can often work well."
+msgstr ""
+"요즘에는 많은 공정에 데이터가 풍부하므로, 행렬 |X|\\ 의 길이가 몇백 개의 행 정도가 되도록 줄이는 것이 도움이 됩니다. 간단히 일부 행만 추출하거나, 시간별 평균처럼 "
+"시간에 대한 평균을 사용합니다. 나중에 다시 돌아와 더 높은 해상도로 살펴볼 수 있습니다. 행이 50개뿐이어도 좋은 결과를 얻는 경우가 많습니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Build the PCA model. You should observe the abnormal operation appearing as outliers in the score "
+"plots and SPE plots. If not, use colours or different markers to highlight the regions of poor "
+"operation in the scores: they might be clustered in a region of the score plot, but not appear as "
+"obvious outliers."
+msgstr ""
+"PCA 모형을 만듭니다. 비정상 운전은 스코어 그림과 SPE 그림에서 이상치로 나타날 것입니다. 그렇지 않으면 색이나 모양이 다른 표식을 사용하여 스코어에서 운전이 나빴던 "
+"구간을 강조해 보십시오. 이런 구간은 뚜렷한 이상치로 보이지는 않지만 스코어 그림의 한 영역에 모여 있을 수도 있습니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Interrogate and think about the model. Use the loadings plots to understand the general trends "
+"between the variables. Use contribution plots to learn why clusters of observations are different "
+"from others. Use contribution plots to isolate the variables related to large SPE values."
+msgstr ""
+"모형에 질문을 던지고 모형에 대해 생각합니다. 로딩 그림을 사용하여 변수들 사이의 일반적인 경향을 이해합니다. 기여도 그림을 사용하여 어떤 관측값의 군집이 다른 군집과 왜 "
+"다른지 알아봅니다. 또한 기여도 그림을 사용하여 큰 SPE 값과 관련된 변수를 가려냅니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"It should be clear that this is all iterative work; the engineer has to be using her/his brain to "
+"formulate hypotheses, and then verify them in the data. The latent variable models help to reduce "
+"the size of the problem down, but they do not remove the requirement to think about the data and "
+"interpret the results."
+msgstr ""
+"이 모든 것이 반복적인 작업이라는 점은 분명합니다. 엔지니어는 스스로 생각하여 가설을 세우고, 데이터에서 그 가설을 확인해야 합니다. 잠재변수 모형은 문제의 크기를 줄이는 데 "
+"도움이 되지만, 데이터에 대해 생각하고 결과를 해석할 필요를 없애 주지는 않습니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Here is an example where the yield of a company's product was declining. They suspected that their"
+" raw material was changing in some way, since no major changes had occurred on their process.  "
+"They measured 6 characteristic values on each lot (batch) of raw materials: 3 of them were a size "
+"measurement on the plastic pellets, while the other 3 were the outputs from thermogravimetric "
+"analysis (TGA), differential scanning calorimetry (DSC) and thermomechanical analysis (TMA), "
+"measured in a laboratory. Also provided was an indication of the yield: \"Adequate\" or \"Poor\". "
+"There were 24 samples in total, 17 batches of adequate yield and the remaining 7 of poor yield."
+msgstr ""
+"한 회사의 제품 수율이 떨어지고 있던 예를 살펴봅시다. 공정에 큰 변화가 없었으므로, 이 회사는 원료가 어떤 식으로든 변하고 있다고 의심했습니다. 원료의 각 로트(배치)에서 "
+"6가지 특성값을 측정했습니다. 그 가운데 3가지는 플라스틱 펠릿의 크기 측정값이고, 나머지 3가지는 실험실에서 측정한 열중량 분석(TGA), 시차 주사 열량측정(DSC), "
+"열기계 분석(TMA)의 출력입니다. 수율에 대한 표시도 함께 제공되었습니다: \"Adequate\"(충분함) 또는 \"Poor\"(나쁨). 표본은 모두 24개이며, 17개의 "
+"배치는 수율이 충분했고 나머지 7개는 수율이 나빴습니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"The score plot (left) and loadings plot (right) help isolate potential reasons for the reduced "
+"yield. All 7 batches with reduced yield have positive :math:`t_2` values, and 5 of the 7 also have"
+" negative :math:`t_1` values; batch 22 is a visible exception, examined below. What factors lead "
+"to batches having a negative :math:`t_1` together with a positive :math:`t_2`?  It would take "
+"batches with a combination of low values of TGA and TMA, and/or above average size5, size10 and "
+"size15 levels, and/or high DSC values to get these sort of score values. These would be the "
+"*generally expected* trends, based on an interpretation of the scores and loadings."
+msgstr ""
+"스코어 그림(왼쪽)과 로딩 그림(오른쪽)은 수율이 떨어진 원인일 가능성이 있는 것을 가려내는 데 도움이 됩니다. 수율이 떨어진 7개의 배치는 모두 :math:`t_2` 값이 "
+"양수이고, 7개 가운데 5개는 :math:`t_1` 값이 음수이기도 합니다. 배치 22는 눈에 띄는 예외이며 아래에서 살펴봅니다. 어떤 요인들이 배치의 :math:`t_1`\\"
+" 을 음수로, :math:`t_2`\\ 를 양수로 만들까요? 이런 스코어 값이 나오려면 TGA와 TMA의 값이 낮은 것, size5, size10, size15의 수준이 "
+"평균보다 높은 것, DSC 값이 높은 것 가운데 일부 또는 전부가 결합되어야 합니다. 이것이 스코어와 로딩의 해석에 따라 **일반적으로 예상되는** 경향입니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "수율이 나쁜 로트를 표시한 스코어 그림과, 그 옆에 놓인 여섯 가지 측정값의 로딩 그림"
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"We can investigate *specific* batches and look at the contribution of each variable to the score "
+"values. Let's look at the contributions for batch 8 for both the :math:`t_1` and :math:`t_2` "
+"scores. In the equations :math:`x_{8,k}` is the centred and scaled value of variable :math:`k` for"
+" batch 8, and s5, s10 and s15 stand for Size5, Size10 and Size15."
+msgstr ""
+"**특정한** 배치를 조사하여 각 변수가 스코어 값에 얼마나 기여하는지 볼 수 있습니다. 배치 8에 대해 :math:`t_1` 스코어와 :math:`t_2` 스코어의 기여도를 "
+"모두 살펴봅시다. 아래 식에서 :math:`x_{8,k}`\\ 는 배치 8에서 변수 :math:`k`\\ 를 중심화하고 척도화한 값이며, s5, s10, s15는 Size5, "
+"Size10, Size15를 나타냅니다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 8 is at its location in the score plot due to the high values of the 3 size variables (the "
+"size loadings are negative on :math:`p_1` and positive on :math:`p_2`, so above-average sizes give"
+" strong negative contributions to :math:`t_1`, and positive contributions to :math:`t_2`); and "
+"also because of its low TGA value (the 0.57 contribution in :math:`t_2`) and its above-average DSC"
+" value (the 0.37 contribution)."
+msgstr ""
+"배치 8이 스코어 그림에서 그 위치에 있는 이유는 크기 변수 3개의 값이 높기 때문입니다(크기의 로딩은 :math:`p_1`\\ 에서 음수이고 :math:`p_2`\\ 에서 "
+"양수이므로, 평균보다 큰 크기는 :math:`t_1`\\ 에 강한 음의 기여를 하고 :math:`t_2`\\ 에 양의 기여를 합니다). 또한 TGA 값이 "
+"낮고(:math:`t_2`\\ 에 대한 기여도 0.57) DSC 값이 평균보다 높기 때문이기도 합니다(기여도 0.37)."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"Batch 22 on the other hand had very low values of TGA and TMA, even though its size values were "
+"below average. Let's take a look at the :math:`t_2` value for batch 22 to see where we get this "
+"interpretation:"
+msgstr ""
+"반면 배치 22는 크기 값이 평균보다 낮았는데도 TGA와 TMA의 값이 매우 낮았습니다. 이 해석이 어디에서 나오는지 보기 위해 배치 22의 :math:`t_2` 값을 "
+"살펴봅시다."
+
+#: product-development-product-improvement/troubleshooting.rst
+msgid ""
+"This illustrates that the actual contribution values are a more precise diagnostic tool than just "
+"interpreting the loadings."
+msgstr "이 예는 로딩을 해석하는 것만으로 진단할 때보다 실제 기여도 값을 사용할 때 더 정밀하게 진단할 수 있다는 것을 보여 줍니다."

@@ -1,0 +1,535 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Enrichment topics"
+msgstr "発展的な話題"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"These topics are not covered in depth in this book, but might be of interest to you. I provide a "
+"small introduction to each topic, showing what their purpose is, together with some examples."
+msgstr "ここで取り上げる話題は、本書では詳しく扱いませんが、興味をもたれるかもしれません。それぞれの話題について、何のためのものかを、いくつかの例とともに簡単に紹介します。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Nonparametric models"
+msgstr "ノンパラメトリックモデル"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+":index:`Nonparametric modelling <single:nonparametric modelling>` is a general model where the "
+"relationship between :math:`x` and :math:`y` is of the form: :math:`y = f(x) + \\epsilon`, but the"
+" function :math:`f(x)`, i.e. the model, is left unspecified. The model is usually a smooth "
+"function."
+msgstr ""
+":index:`ノンパラメトリックモデリング <single:nonparametric modelling>`\\ は一般的なモデルで、\\ :math:`x` と :math:`y` の関係は"
+" :math:`y = f(x) + \\epsilon` の形ですが、関数 :math:`f(x)`\\ 、すなわちモデルは特定しません。モデルは、普通は滑らかな関数です。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Consider the example of plotting Prestige (the Pineo-Porter prestige score of an occupation, from "
+"a social survey of the mid-1960s) against Income (the average income in that occupation, from the "
+"1971 Canadian census). The data are the `Prestige data set "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`_ of 102 Canadian "
+"occupations, used in the book by Fox. A snippet of the data is given by:"
+msgstr ""
+"威信（Prestige、1960 年代半ばの社会調査による、職業についての Pineo-Porter 威信スコア）を、収入（Income、1971 "
+"年のカナダの国勢調査による、その職業の平均収入）に対してプロットする例を考えます。データは、カナダの 102 の職業についての `Prestige データセット "
+"<https://search.r-project.org/CRAN/refmans/carData/html/Prestige.html>`__ で、Fox "
+"の本で使われているものです。データの一部を次に示します。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The plot on the left is the raw data, while on the right is the raw data with the nonparametric "
+"model (line) superimposed. The smoothed line is the nonparametric function, :math:`f(x)`, referred"
+" to above, and :math:`x` = Income ($), and :math:`y` = Prestige."
+msgstr ""
+"左のプロットは生データ、右のプロットは生データにノンパラメトリックモデル（線）を重ねたものです。滑らかな線が、上で述べたノンパラメトリックな関数 :math:`f(x)` で、\\ "
+":math:`x` = 収入（ドル）、\\ :math:`y` = 威信です。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Prestige against income: the raw data, and the data with a LOESS smoother superimposed"
+msgstr "収入に対する威信のプロット。生データと、LOESS による平滑化曲線を重ねたデータ"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For bivariate cases, the nonparametric model is often called a :index:`scatterplot smoother <pair:"
+" scatterplot smoother; nonparametric modelling>`. There are several methods to calculate the "
+"model; one way is by :index:`locally weighted scatterplot smoothing <pair: LOESS; nonparametric "
+"modelling>` (LOWESS; a later generalization is called LOESS), described as follows. Inside a fixed"
+" subregion along the :math:`x`-axis (called the window):"
+msgstr ""
+"二変数の場合、ノンパラメトリックモデルは\\ :index:`散布図平滑化 <pair: scatterplot smoother; nonparametric modelling>`\\ "
+"と呼ばれることがよくあります。モデルを計算する方法はいくつかあります。その一つが\\ :index:`局所重み付き散布図平滑化 <pair: LOESS; nonparametric "
+"modelling>`\\ （LOWESS、\\ *locally weighted scatterplot smoothing*\\ 。後に一般化されたものは LOESS "
+"と呼ばれます）で、次のように行います。\\ :math:`x` 軸に沿った一定の幅の部分領域（窓と呼びます）の中で、"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "collect the :math:`x`- and :math:`y`-values inside this window"
+msgstr "この窓の中の :math:`x` の値と :math:`y` の値を集める"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"calculate a fitted :math:`y`-value, but use a weighted least squares procedure, with weights that "
+"peak at the center of the window and decline towards the edges,"
+msgstr "当てはめた :math:`y` の値を計算する。ただし、窓の中心で最大になり、端に向かって小さくなる重みを付けた、重み付き最小二乗法を使う"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "record that fitted :math:`y`-value against the window's center (:math:`x`-value)"
+msgstr "当てはめた :math:`y` の値を、窓の中心（\\ :math:`x` の値）に対応させて記録する"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "slide the window along the :math:`x` axis and repeat"
+msgstr "窓を :math:`x` 軸に沿って動かし、これを繰り返す"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The *model* is the collection of these :math:`x`- and :math:`y`-values. This is why it is called "
+"nonparametric: there are no parameters to quantify the model. For example: if the relationship "
+"between the two variables is linear, then a linear smooth is achieved. It is hard to express the "
+"relationship between :math:`x` and :math:`y` in written form, so usually these models are shown "
+"visually. The nonparametric model is not immune to outliers, but it is resistant to them."
+msgstr ""
+"**モデル**\\ とは、これらの :math:`x` と :math:`y` "
+"の値の集まりのことです。モデルを数量で表すパラメーターがないので、ノンパラメトリックと呼ばれます。たとえば、二つの変数の関係が線形であれば、平滑化の結果も線形になります。\\ :math:`x` "
+"と :math:`y` "
+"の関係を式や言葉で表すのは難しいので、このようなモデルは普通、図で示します。ノンパラメトリックモデルは、外れ値の影響をまったく受けないわけではありませんが、影響を受けにくいモデルです。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"More details can be found in W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing "
+"Scatterplots <https://www.jstor.org/stable/2286407>`_, *Journal of the American Statistical "
+"Association*, **74** (368), p. 829-836, 1979."
+msgstr ""
+"詳しくは、W.S. Cleveland, `Robust Locally Weighted Regression and Smoothing Scatterplots "
+"<https://www.jstor.org/stable/2286407>`__, *Journal of the American Statistical Association*, "
+"**74** (368), p. 829-836, 1979 を見てください。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Robust least squares models"
+msgstr "頑健な最小二乗モデル"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Outliers are often the most interesting observations and are usually the points from which we "
+"learn the most about the system. A manual step where we review the :index:`outliers <pair: "
+"outliers; least squares>` and their influence should always be done for any important model, for "
+"example by inspecting the residual plots described in the preceding sections."
+msgstr ""
+"外れ値は、最も興味深い観測であることが多く、システムについて最も多くを学べる点であるのが普通です。重要なモデルでは、\\ :index:`外れ値 <pair: outliers; least "
+"squares>`\\ とその影響を人の目で確かめる段階を必ず設けるべきです。たとえば、前の節までで説明した残差のプロットを調べます。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"However, the ability to build a linear model that is not heavily influenced by outliers might be "
+"of interest in certain cases."
+msgstr "しかし、外れ値に大きく影響されない線形モデルを構築できることが、役に立つ場合もあります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The model is built automatically and is not reviewed by a human (e.g. as an intermediate step in a"
+" data-mining procedure). This is increasingly common in systems that build on top of the least "
+"squares model to improve their performance in some way."
+msgstr ""
+"モデルが自動的に構築され、人が確認しない場合（例：データマイニングの手順の途中の段階）。最小二乗モデルの上に構築し、何らかの方法でその性能を高めるシステムでは、このような場合がますます増えています。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The human reviewer is not skilled to know which plots to inspect for influential and discrepant "
+"observations, or may not know how to interpret these plots."
+msgstr "確認する人に十分な技能がなく、影響の大きい観測や乖離の大きい観測を見つけるためにどのプロットを調べればよいかが分からない場合や、プロットの解釈の仕方を知らない場合。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"One criticism of robust methods is that there are many different robust methods to choose from; "
+"another is that these routines are much more computationally expensive than ordinary least "
+"squares. The first point is true, as this is a rapidly evolving field, however the latter "
+"objection is not of too much concern these days. Robust methods are now available in most decent "
+"software packages, and are stabilizing towards a few reliable robust estimators."
+msgstr ""
+"頑健な手法に対する批判の一つは、選べる頑健な手法が数多くあることです。もう一つは、通常の最小二乗法よりも計算にはるかに手間がかかることです。一つ目の点は、急速に発展している分野なので、そのとおりです。しかし、二つ目の点は、今ではあまり問題になりません。頑健な手法は、今ではほとんどの優れたソフトウェアパッケージで使えるようになっており、信頼できる少数の頑健な推定量に落ち着きつつあります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"If you would like to read up some more, a nice introduction targeted at engineering readers is "
+"given in PJ Rousseeuw's \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`_\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991."
+msgstr ""
+"さらに読みたい場合は、PJ Rousseeuw の \"`Tutorial to Robust Statistics "
+"<https://literature.learnche.org/item/173/tutorial-to-robust-statistics>`__\", *Journal of "
+"Chemometrics*, **5**, 1-20, 1991 が、工学系の読者に向けた良い入門になります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In Python, the ``RLM`` class of ``statsmodels`` fits robust linear models, and the "
+"`process_improve <https://github.com/kgdunn/process-improve>`_ package (the Python library "
+"accompanying this book) implements a robust fit built on Siegel's *repeated median* slope (A. F. "
+"Siegel, \"`Robust regression using repeated medians <https://doi.org/10.1093/biomet/69.1.242>`_\","
+" *Biometrika*, **69** (1), 242-244, 1982): for each point, take the median of the pairwise slopes "
+"to every other point, then take the median of those medians. Up to half the observations can be "
+"unusual before this slope estimate breaks down."
+msgstr ""
+"Python では、\\ ``statsmodels`` の ``RLM`` クラスで頑健な線形モデルを当てはめられます。また、\\ `process_improve "
+"<https://github.com/kgdunn/process-improve>`__ パッケージ（本書に付属する Python ライブラリー）には、Siegel の\\ "
+"**反復中央値**\\ （\\ *repeated median*\\ ）の傾きに基づく頑健な当てはめがあります（A. F. Siegel, \"`Robust regression using "
+"repeated medians <https://doi.org/10.1093/biomet/69.1.242>`__\", *Biometrika*, **69** (1), "
+"242-244, "
+"1982）。それぞれの点について、ほかのすべての点との間の傾きの中央値を取り、次に、それらの中央値の中央値を取ります。観測の半分までが通常と異なるものであっても、この傾きの推定値は破綻しません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "For example:"
+msgstr "たとえば、次のようになります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In this example the robust fit shifts the coefficients noticeably: the intercept moves from 196 to"
+" 176, and the slope from :math:`-0.331` to :math:`-0.290` (about 13%). The ordinary least squares "
+"estimates are influenced by the outlying observations, visible in the largest residual of over 14 "
+"units in both fits. Which model to use depends on the purpose: the robust fit describes the bulk "
+"of the data, while the ordinary fit is pulled towards the unusual observations."
+msgstr ""
+"この例では、頑健な当てはめによって係数が目に見えて変わります。切片は 196 から 176 に、傾きは :math:`-0.331` から :math:`-0.290` に変わります（約 "
+"13%）。通常の最小二乗法の推定値は、外れた観測の影響を受けています。このことは、どちらの当てはめでも、最も大きい残差が 14 "
+"単位を超えていることから分かります。どちらのモデルを使うべきかは、目的によります。頑健な当てはめはデータの大部分を表すのに対し、通常の当てはめは、通常と異なる観測のほうへ引っ張られます。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Logistic modelling (regression)"
+msgstr "ロジスティックモデリング（回帰）"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"There are many practical cases in engineering modelling where our |y|-variable is a discrete "
+"entity. The most common case is pass or failure, naturally coded as |y| = 0 for failure, and |y| ="
+" 1 is coded as success. Some examples:"
+msgstr ""
+"工学のモデリングでは、変数 |y| が離散的なものである場合が、実際に数多くあります。最も多いのは合格か不合格かという場合で、不合格を |y| = 0、合格を |y| = 1 "
+"と符号化するのが自然です。例をいくつか挙げます。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict whether our product specifications are achieved (|y| = 0 or 1) given the batch reaction's "
+"temperature as :math:`x_1`, the reaction duration :math:`x_2` and the reactor vessel, where "
+":math:`x_3=0` for reactor A and :math:`x_3=1` for reactor B."
+msgstr ""
+"バッチ反応の温度 :math:`x_1`\\ 、反応時間 :math:`x_2`\\ 、反応器（反応器 A では :math:`x_3=0`\\ 、反応器 B では :math:`x_3=1`\\"
+" ）が与えられたときに、製品の規格が満たされるかどうか（\\ |y| = 0 または 1）を予測する。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict the likelihood of making a sale in your store (|y| = 0 or 1), given the customer's age "
+":math:`x_1`, whether they are a new or existing customers, :math:`x_2` is either 0 or 1, and the "
+"day of the week (six indicator variables, in place of a single :math:`x_3`)."
+msgstr ""
+"顧客の年齢 :math:`x_1`\\ 、新規の顧客か既存の顧客か（\\ :math:`x_2` は 0 または 1）、そして曜日（一つの :math:`x_3` "
+"の代わりに六つの指示変数）が与えられたときに、店で販売が成立する見込み（\\ |y| = 0 または 1）を予測する。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Predict if the final product will be |y| = acceptable, medium, or unsellable based on the raw "
+"material's properties :math:`x_1, x_2, x_3` and the ambient temperature :math:`x_4`. This case has"
+" more than two classes, so it needs an extension of the two-class model described here: ordinal or"
+" multinomial logistic regression."
+msgstr ""
+"原材料の特性 :math:`x_1, x_2, x_3` と周囲の温度 :math:`x_4` に基づいて、最終製品が |y| = "
+"許容できる、中程度、販売できない、のどれになるかを予測する。この場合はクラスが二つより多いので、ここで説明する 2 "
+"クラスのモデルを拡張した、順序ロジスティック回帰または多項ロジスティック回帰が必要である。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"We could naively assume that we just code our |y| variable as 0 or 1 (pass/fail) and build our "
+"least squares model as usual, using the |x| variables. While a seemingly plausible approach, the "
+"problems are that:"
+msgstr ""
+"変数 |y| を 0 または 1（不合格/合格）と符号化し、変数 |x| "
+"を使って、いつものように最小二乗モデルを構築すればよい、と単純に考えるかもしれません。もっともらしい方法に見えますが、次のような問題があります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The predictions when using the model are not dichotomous (0 or 1), which is not too much of a "
+"problem if we interpret our prediction more as a probability. That is, our prediction is the "
+"probability of success or failure, according to how we coded it originally. However the "
+"predictions often lie outside the range :math:`[0, 1]`.  We could build the limits into the model,"
+" as a line that is cut off at 0 and at 1, but the corners in that line make the model difficult to"
+" fit, and they are not realistic either."
+msgstr ""
+"モデルを使ったときの予測値が、二値（0 または "
+"1）になりません。予測値を確率に近いものと解釈すれば、これはあまり大きな問題ではありません。つまり、予測値は、最初にどのように符号化したかに応じて、合格または不合格の確率になります。しかし、予測値は"
+" :math:`[0, 1]` の範囲の外に出ることがよくあります。0 と 1 "
+"で切り取った直線として、この限界をモデルに組み込むこともできますが、その線の角のためにモデルの当てはめが難しくなり、また、そのような角は現実的でもありません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The errors are not normally distributed."
+msgstr "誤差が正規分布に従いません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The variance of the errors is not constant and the assumption of linearity breaks down."
+msgstr "誤差の分散が一定ではなく、線形性の仮定が成り立ちません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The logistic function, an S-shaped curve bounded between 0 and 1"
+msgstr "ロジスティック関数。0 と 1 の間に収まる S 字形の曲線"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A logistic model however accounts for the nature of the y-variable: rather than predicting |y| "
+"directly, it models the *probability* of success as a function of the |x| variables, passed "
+"through a function, called a logistic function, which is bounded between 0 and 1. In fact you are "
+"already familiar with a function of this shape: the cumulative probability of the normal "
+"distribution looks similar."
+msgstr ""
+"これに対して、ロジスティックモデルは変数 y の性質を考慮に入れます。\\ |y| を直接予測するのではなく、合格の\\ **確率**\\ を、変数 |x| "
+"の関数としてモデル化します。その際、ロジスティック関数と呼ばれる、0 と 1 の間に収まる関数を通します。実は、この形の関数はすでにおなじみのものです。正規分布の累積確率がよく似た形をしています。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The 0/1 data themselves are not transformed; the model's coefficients are estimated by maximum "
+"likelihood rather than by minimizing a sum of squares. In Python one uses the ``Logit`` class of "
+"``statsmodels`` to build such a model, as ``sm.Logit(y, X).fit()``, where ``y`` is a 0/1 numeric "
+"vector and ``X`` holds the |x| variables and a column of ones for the intercept."
+msgstr ""
+"0/1 のデータそのものは変換しません。モデルの係数は、平方和の最小化ではなく、最尤法で推定します。Python では、\\ ``statsmodels`` の ``Logit`` "
+"クラスを使い、\\ ``sm.Logit(y, X).fit()`` としてこのようなモデルを構築します。\\ ``y`` は 0/1 の数値のベクトルで、\\ ``X`` には、変数 |x| "
+"と、切片のための 1 の列を入れます。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The model for the probability of success, :math:`p`, is:"
+msgstr "合格の確率 :math:`p` のモデルは、次のとおりです。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The output is not read as that of a least squares model. Each coefficient is the change in the "
+"logarithm of the odds, :math:`\\ln\\left(p/(1-p)\\right)`, for a one-unit change in that |x| "
+"variable with the others held fixed; the change in the probability itself depends on where on the "
+"curve the observation lies. The summary reports a :math:`z`-value for each coefficient and the "
+"log-likelihood of the model, in place of the :math:`t`-values and the standard error of a least "
+"squares model."
+msgstr ""
+"出力は、最小二乗モデルの出力と同じようには読めません。それぞれの係数は、ほかの変数を固定したまま、その変数 |x| を一単位変えたときの、オッズの対数 "
+":math:`\\ln\\left(p/(1-p)\\right)` の変化を表します。確率そのものの変化は、観測が曲線のどこにあるかによって異なります。要約には、最小二乗モデルの "
+":math:`t` 値と標準誤差の代わりに、それぞれの係数の :math:`z` 値と、モデルの対数尤度が示されます。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Testing of least-squares models"
+msgstr "最小二乗モデルのテスト"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Before launching into this concept, first step back and understand why we are building least "
+"squares models. One objective is to learn more about our systems: (a) what is the effect of one "
+"variable on another, or (b) is the effect significant (examine the confidence interval). Another "
+"objective is purely predictive: build a model so that we can use it to make predictions. For this "
+"last case we must test our model's capability for accurate predictions."
+msgstr ""
+"この考え方に入る前に、一歩下がって、なぜ最小二乗モデルを構築するのかを確認しましょう。目的の一つは、システムについてさらに学ぶことです。つまり、(a) "
+"ある変数が別の変数にどのような効果をもつか、あるいは (b) "
+"その効果が有意かどうか（信頼区間を調べます）ということです。もう一つの目的は、純粋に予測です。モデルを構築し、それを使って予測を行います。この最後の場合には、モデルがどれだけ正確に予測できるかをテストしなければなりません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The gold standard is always to have a :index:`testing data <pair: testing data; least squares>` "
+"set available to quantify how good (adequate) your least squares model is. It is important that "
+"(a) the test set has no influence on the calculation of the model parameters, and (b) is "
+"representative of how the model will be used in the future. We will illustrate this with 2 "
+"examples: you need to build a predictive model for product viscosity from 3 variables on your "
+"process. You have data available, once per day, for 2006 and 2007 (730 observations)."
+msgstr ""
+"最も確かなのは、\\ :index:`テストデータ <pair: testing data; least squares>`\\ "
+"を用意し、最小二乗モデルがどれだけ良いか（適切か）を数量で表せるようにしておくことです。重要なのは、(a) テストデータがモデルのパラメーターの計算にまったく影響しないこと、(b) "
+"モデルが将来どのように使われるかを代表していることです。これを 2 つの例で説明します。プロセスの 3 つの変数から製品の粘度を予測するモデルを構築する必要があるとします。2006 年と 2007"
+" 年の、一日一回のデータがあります（730 個の観測）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observation 1, 3, 5, 7, ... 729 to build the least squares model; then use observation 2, 4, "
+"6, 8, ... 730 to test the model."
+msgstr "観測 1、3、5、7、…、729 を使って最小二乗モデルを構築し、観測 2、4、6、8、…、730 を使ってモデルをテストする。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Use observations 1 to 365 (data from 2006) to build the model, and then use observations 366 to "
+"730 (data from 2007) to test the model."
+msgstr "観測 1 から 365（2006 年のデータ）を使ってモデルを構築し、観測 366 から 730（2007 年のデータ）を使ってモデルをテストする。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In both cases, the testing data has no influence on the model parameters. However the first case "
+"is not representative of how the model will be used in the future. The results from the first case"
+" are likely to give over-optimistic results, while the second case represents the intended use of "
+"the model more closely, and gives a more realistic estimate of future performance. Find out "
+"sooner, rather than later, that the model's long-term performance is not what you expect. It may "
+"be that you have to keep rebuilding the model every 3 months, updating the model with the most "
+"recent data, in order to maintain its predictive performance."
+msgstr ""
+"どちらの場合も、テストデータはモデルのパラメーターにまったく影響しません。しかし、一つ目の場合は、モデルが将来どのように使われるかを代表していません。一つ目の場合の結果は楽観的すぎるものになりがちですが、二つ目の場合は、モデルの本来の使い方により近く、将来の性能をより現実的に推定できます。モデルの長期的な性能が期待どおりでないことは、後になってからではなく、早いうちに見つけてください。予測の性能を保つために、3"
+" か月ごとに、最新のデータを使ってモデルを構築し直し続けなければならないかもしれません。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"How do we quantify this predictive performance?  A common way is to calculate the root mean square"
+" of the prediction error (:index:`RMSEP`), this is very similar to the :ref:`standard error "
+"<standard-error-section>` that we saw earlier for regression models. If the prediction errors "
+"average zero, the RMSEP is their standard deviation, whatever their distribution. Otherwise "
+":math:`\\text{RMSEP}^2 = \\text{standard deviation}^2 + \\text{bias}^2`, where the bias is the "
+"average prediction error. It is important the RMSEP be calculated only from new, unseen testing "
+"data. By contrast, you might see the term RMSEE (root mean square error of estimation), which is "
+"the RMSEP, but calculated from the :index:`training data <pair: training data; least squares>` "
+"(model-building data). The :index:`RMSEE` :math:`\\approx S_E` = standard error; the small "
+"difference being due to the denominator used (:math:`n` versus :math:`n-k`)."
+msgstr ""
+"この予測の性能は、どのように数量で表せばよいでしょうか。よく使われる方法は、予測誤差の二乗平均平方根（\\ :index:`RMSEP`\\ "
+"）を計算することです。これは、回帰モデルについて前に見た\\ :ref:`標準誤差 <standard-error-section>`\\ "
+"によく似ています。予測誤差の平均がゼロであれば、誤差の分布が何であっても、RMSEP は予測誤差の標準偏差になります。そうでなければ、\\ :math:`\\text{RMSEP}^2 = "
+"\\text{standard deviation}^2 + \\text{bias}^2`\\ 、すなわち、標準偏差の二乗と偏り（\\ *bias*\\ "
+"）の二乗の和になります。ここで、偏りは予測誤差の平均です。RMSEP "
+"は、まだ見たことのない新しいテストデータだけから計算することが重要です。これに対して、RMSEE（推定の二乗平均平方根誤差、\\ *root mean square error of "
+"estimation*\\ ）という用語を目にすることがあります。これは RMSEP と同じものですが、\\ :index:`訓練データ <pair: training data; least "
+"squares>`\\ （モデル構築データ）から計算します。\\ :index:`RMSEE` :math:`\\approx S_E` = 標準誤差で、わずかな違いは、使う分母（\\ "
+":math:`n` と :math:`n-k`\\ ）によるものです。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "The units of RMSEP and RMSEE are the same as the units of the |y|-variable."
+msgstr "RMSEP と RMSEE の単位は、変数 |y| の単位と同じです。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the :ref:`latent variable modelling <SECTION_latent_variable_modelling>` section of the book we"
+" will introduce the concept of :index:`cross-validation` to test a model. Cross-validation uses "
+"the model training data to simulate the testing process. So it is not as desirable as having a "
+"fresh testing data set, but it works well in many cases. Cross-validation can be equally well "
+"applied to least squares models. See `Esbensen and Geladi (2010) "
+"<https://literature.learnche.org/item/77/principles-of-proper-validation-use-and-abuse-of-re-"
+"sampling-for-validation>`_, *Principles of proper validation: use and abuse of re-sampling for "
+"validation*, for a critical view on common pitfalls. We will revisit this topic later."
+msgstr ""
+"本書の\\ :ref:`潜在変数モデリング <SECTION_latent_variable_modelling>`\\ の部分では、モデルをテストするための\\ :index:`交差検証 "
+"<cross-validation>`\\ "
+"の考え方を紹介します。交差検証では、モデルの訓練データを使って、テストの過程を模擬します。そのため、新しいテストデータのセットがある場合ほど望ましくはありませんが、多くの場合にうまく働きます。交差検証は、最小二乗モデルにも同じように適用できます。よくある誤りについての批判的な見方は、\\"
+" `Esbensen と Geladi（2010） <https://literature.learnche.org/item/77/principles-of-proper-"
+"validation-use-and-abuse-of-re-sampling-for-validation>`__, *Principles of proper validation: use "
+"and abuse of re-sampling for validation* を見てください。この話題には、後でもう一度戻ります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid "Bootstrapping"
+msgstr "ブートストラップ法"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping is an extremely useful tool when theoretical techniques to estimate confidence "
+"intervals and uncertainty are not available to us."
+msgstr "ブートストラップ法は、信頼区間や不確かさを推定するための理論的な方法が使えないときに、非常に役に立つ道具です。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Let's give an example where :index:`bootstrapping` is strictly not required, but is definitely "
+"useful. When fitting a least squares model of the form :math:`y = \\beta_0 + \\beta_1 x` we are "
+"interested in the confidence interval of the slope coefficient, :math:`\\beta_1`. Recall this "
+"coefficient indicates by how much the |y|-variable changes on average when changing the |x| "
+"variable by one unit. The slope coefficient might represent a rate constant, or be related to the "
+"magnitude of the feedback control loop gain. Whatever the case, it is important we understand the "
+"degree of uncertainty associated with it, so we can make an appropriate judgement."
+msgstr ""
+":index:`ブートストラップ法 <bootstrapping>`\\ が厳密には必要ないものの、確かに役に立つ例を挙げます。\\ :math:`y = \\beta_0 + \\beta_1 "
+"x` の形の最小二乗モデルを当てはめるとき、関心があるのは、傾きの係数 :math:`\\beta_1` の信頼区間です。この係数は、変数 |x| を一単位変えたときに、変数 |y| "
+"が平均してどれだけ変わるかを示すことを思い出してください。傾きの係数は、速度定数を表すこともあれば、フィードバック制御ループのゲインの大きさに関係することもあります。いずれの場合も、適切な判断ができるように、この係数の不確かさの程度を理解することが重要です。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"In the preceding section on least squares model analysis we :ref:`derived this confidence interval"
+" <LS_eqn_least-squares-CI>` for :math:`\\beta_1`, repeated here:"
+msgstr ""
+"最小二乗モデルの分析についての前の節で、\\ :math:`\\beta_1` の\\ :ref:`この信頼区間を導きました <LS_eqn_least-squares-CI>`\\ "
+"。ここにもう一度示します。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Visualize this confidence in the context of the following example where |x| is the dose of "
+"radiation administered (rads), and |y| is the survival percentage. The plot shows the data and the"
+" least square slope coefficient (notice the |y| variable is a transformed variable, "
+"``log(survival)``)."
+msgstr ""
+"この信頼区間を、次の例で視覚的に考えてみましょう。\\ |x| は照射した放射線の線量（ラド）、\\ |y| "
+"は生存率（パーセント）です。プロットには、データと、最小二乗法による傾きの係数を示しています（変数 |y| は、変換した変数 ``log(survival)`` であることに注意してください）。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"The thick line represents the slope coefficient (:math:`-0.0059`) using all the data. Clearly the "
+"unusual point number 13 has some influence on that coefficient. Eliminating it and refitting the "
+"model makes the slope coefficient more steep (:math:`-0.0078`), which could change our "
+"interpretation of the model. This raises the question though: what happens to the slope "
+"coefficient when we eliminate other points in the training data?  How sensitive are our model "
+"parameters *to the data themselves*?"
+msgstr ""
+"太い線は、すべてのデータを使った傾きの係数（\\ :math:`-0.0059`\\ ）を表します。通常と異なる 13 "
+"番の点が、この係数に影響を与えていることは明らかです。この点を除いてモデルを当てはめ直すと、傾きの係数はより急になり（\\ :math:`-0.0078`\\ "
+"）、モデルの解釈が変わる可能性があります。しかし、ここで疑問が生じます。訓練データのほかの点を除くと、傾きの係数はどうなるでしょうか。モデルのパラメーターは、\\ **データそのものに**\\ "
+"どれだけ敏感なのでしょうか。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Radiation survival data with fitted slopes, and a histogram of 1000 bootstrapped slope "
+"coefficients"
+msgstr "放射線を照射したときの生存のデータと当てはめた傾き、および 1000 個のブートストラップ法による傾きの係数のヒストグラム"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"Bootstrapping gives us an indication of that sensitivity, as shown in the other plot. The original"
+" data set had 14 observations. What bootstrapping does is to randomly select 14 rows from the "
+"original data, allowing for duplicate selection. These selected rows are used to build a least "
+"squares model, and the slope coefficient is recorded. Then another 14 random rows are selected and"
+" this process is repeated ``R`` times (in this case ``R=1000``). On some of these occasions the "
+"outlier points will be included, and other times they will be excluded."
+msgstr ""
+"もう一方のプロットに示すように、ブートストラップ法から、この敏感さの目安が得られます。元のデータセットには 14 個の観測があります。ブートストラップ法では、元のデータから、重複を許して、14 "
+"行をランダムに選びます。選んだ行を使って最小二乗モデルを構築し、傾きの係数を記録します。次に、別の 14 行をランダムに選び、この手順を ``R`` 回繰り返します（ここでは "
+"``R=1000``\\ ）。外れ値の点は、含まれる回もあれば、含まれない回もあります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"A histogram of the 1000 computed slope coefficients is shown here. This histogram gives us an "
+"additional indication of the uncertainty of the slope coefficient. It shows many possible slope "
+"coefficients that could have been obtained. One in particular has been marked, the slope when "
+"point 13 was omitted."
+msgstr ""
+"計算した 1000 "
+"個の傾きの係数のヒストグラムをここに示します。このヒストグラムは、傾きの係数の不確かさについて、さらに情報を与えてくれます。得られる可能性のあった、多くの傾きの係数を示しているからです。その中の一つに特に印を付けてあります。13"
+" 番の点を除いたときの傾きです。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"For completeness the confidence interval at the 95% level for :math:`\\beta_1` is calculated here,"
+" and also superimposed on the histogram."
+msgstr "完全を期すため、\\ :math:`\\beta_1` の 95% の水準での信頼区間をここで計算し、ヒストグラムにも重ねて示しています。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"This confidence interval, together with the bootstrapped values of :math:`b_1` give us additional "
+"insight when making our interpretation of :math:`b_1`."
+msgstr "この信頼区間と、ブートストラップ法で得た :math:`b_1` の値を合わせると、\\ :math:`b_1` を解釈するときの理解が深まります。"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
+"By now you should also be wondering whether you can bootstrap the confidence interval bounds! "
+"That's left as an exercise for interested readers. The above example follows A. C. Davison and D. "
+"Kuonen, \"An introduction to the bootstrap with applications in R\", `Statistical Computing and "
+"Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-section/newsletter>`_, "
+"**13** (1), 6-10, 2002, which takes the data from Efron, \"`Computer-intensive methods in "
+"statistical regression <https://doi.org/10.1137/1030093>`_\", *SIAM Review*, **30** (3), 421-449, "
+"1988. The standard reference on the bootstrap is `Efron and Tibshirani (1993) "
+"<https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`_, *An Introduction to "
+"the Bootstrap*, Chapman and Hall."
+msgstr ""
+"ここまで来ると、信頼区間の限界そのものにもブートストラップ法を使えるのではないか、と考えているかもしれません。これは、興味のある読者のための演習として残しておきます。上の例は、A. C. "
+"Davison and D. Kuonen, \"An introduction to the bootstrap with applications in R\", `Statistical "
+"Computing and Statistical Graphics Newsletter <https://community.amstat.org/jointscsg-"
+"section/newsletter>`__, **13** (1), 6-10, 2002 に従ったもので、そのデータは Efron, \"`Computer-intensive methods"
+" in statistical regression <https://doi.org/10.1137/1030093>`__\", *SIAM Review*, **30** (3), "
+"421-449, 1988 から取られています。ブートストラップ法の標準的な参考書は、\\ `Efron と Tibshirani（1993） "
+"<https://literature.learnche.org/item/93/an-introduction-to-the-bootstrap>`__, *An Introduction to"
+" the Bootstrap*, Chapman and Hall です。"

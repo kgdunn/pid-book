@@ -1,0 +1,1370 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate process monitoring case studies"
+msgstr "多变量过程监控案例研究"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Chapter 3 introduced the toolkit of univariate process monitoring -- the :ref:`Shewhart chart "
+"<monitoring_shewhart_chart>`, :ref:`CUSUM <monitoring_CUSUM_charts>` and :ref:`EWMA "
+"<monitoring_EWMA>` -- and applied them one variable at a time. That works when the process problem"
+" appears as a change in a single tag, but real industrial faults usually distort several variables"
+" at once, in directions that respect the correlation structure of the process. A chart that "
+"watches each tag on its own does not see the joint shift; it can either miss the fault entirely "
+"or, more often, raise the alarm only after the disturbance has grown large enough to be visible in"
+" one variable. The first part of this section sets out *what* a latent variable model lets us "
+"monitor and *how* the monitoring charts are built; the rest is a worked example on the same "
+"mineral flotation cell mentioned in :ref:`an earlier chapter <SECTION-process-monitoring>`, where "
+"we build a Shewhart chart on a single variable, then a multivariate-statistical-process-control "
+"(MSPC) chart on all five variables, and compare what each one detects. The :ref:`closing section "
+"<APPS_multivariate_monitoring_literature>` then places the example among published case studies on"
+" larger processes."
+msgstr ""
+"第 3 章介绍了单变量过程监控的工具，即 :ref:`Shewhart 控制图 <monitoring_shewhart_chart>`\\ 、\\ :ref:`CUSUM "
+"<monitoring_CUSUM_charts>` 和 :ref:`EWMA <monitoring_EWMA>`\\ ，每次把它们用于一个变量。当过程中的问题表现为单个过程变量（\\ "
+"*tag*\\ "
+"）的变化时，这种做法有效；但真实的工业故障通常会同时使多个变量发生偏离，而且偏离的方向遵循过程的相关结构。只监视单个变量的控制图看不到这种联合的偏移：它可能完全漏掉故障，或者更常见的是，要等到干扰大到在某一个变量中能够看出来时才报警。本节的第一部分说明潜变量模型让我们能够监控\\"
+" **什么**\\ ，以及\\ **如何**\\ 建立控制图；其余部分是一个完整的例子，使用\\ :ref:`前面一章 <SECTION-process-monitoring>`\\ "
+"提到过的同一个矿物浮选槽：我们先对单个变量建立 Shewhart 控制图，再对全部五个变量建立多变量统计过程控制（\\ *multivariate statistical process "
+"control*\\ ，MSPC）的控制图，并比较两者各能检测到什么。\\ :ref:`最后一节 <APPS_multivariate_monitoring_literature>`\\ "
+"再把这个例子与已发表的、针对更大过程的案例研究联系起来。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring with latent variable methods"
+msgstr "用潜变量方法进行监控"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Any variable can be monitored using control charts, as we saw in the earlier section on "
+":ref:`process monitoring <SECTION-process-monitoring>`. The main purpose of these charts is to "
+"rapidly distinguish between two types of operation: in-control and out-of-control. We also aim to "
+"have a minimum number of false alarms (type I error: we raise an alarm when one isn't necessary) "
+"and the lowest number of false negatives possible (type II error, when an alarm should be raised, "
+"but we don't pick up the problem with the chart). We used Shewhart charts, CUSUM and EWMA charts "
+"to achieve these goals."
+msgstr ""
+"正如前面关于\\ :ref:`过程监控 <SECTION-process-monitoring>`\\ "
+"的部分所述，任何变量都可以用控制图来监控。这些控制图的主要目的是快速区分两种运行状态：受控和失控。我们还希望误报的次数最少（I 型错误：在不必要时发出报警），漏报的次数也尽可能少（II "
+"型错误：应当报警，但控制图没有发现问题）。为了达到这些目标，我们使用了 Shewhart 控制图、CUSUM 控制图和 EWMA 控制图。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Consider the case of two variables, called :math:`x_1` and :math:`x_2`, each with its own control "
+"chart in the figure. These could be time-oriented data, or just measurements from various "
+"sequential batches of material. The main point is that each variable's :math:`3\\sigma` Shewhart "
+"control limits flag only one of the 50 observations: sample 30, on the :math:`x_1` chart, which is"
+" discussed below. It may not be apparent, but these two variables are negatively correlated with "
+"each other: as :math:`x_1` increases, the :math:`x_2` value decreases."
+msgstr ""
+"考虑有两个变量的情形，分别称为 :math:`x_1` 和 :math:`x_2`\\ "
+"，图中各有自己的控制图。它们可以是按时间顺序排列的数据，也可以只是对依次到来的各批物料的测量值。要点是，每个变量的 :math:`3\\sigma` Shewhart 控制限在 50 "
+"个观测中只标出了一个：\\ :math:`x_1` 控制图上的样本 30，下面会讨论它。这两个变量彼此呈负相关，这一点也许不明显：当 :math:`x_1` 增大时，\\ :math:`x_2` "
+"的值减小。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joint scatter plot of two negatively correlated variables with their T-squared ellipse, beside "
+"each variable's own control chart, marking one sample that only the ellipse flags and one that "
+"only a control chart flags"
+msgstr "两个负相关变量的联合散点图及其 T² 椭圆，旁边是每个变量各自的控制图；图中标出了一个只有椭圆能标出的样本，和一个只有控制图能标出的样本"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rearranging the axes at 90 degrees to each other, and plotting the joint scatter plot of the two "
+"variables in the upper left corner reveals the negative correlation, if you didn't notice it "
+"initially. The ellipse is the 99.9% Hotelling's :math:`T^2` limit for the two variables jointly, a"
+" different level from the 99.73% of each pair of :math:`3\\sigma` limits. It is clear that sample "
+"11, marked and labelled in all three panels, is very different from the other samples. It is not "
+"an outlier from the perspective of :math:`x_1`, nor of :math:`x_2`, but jointly it is an outlier. "
+"This particular batch of materials would result in very different process operation and final "
+"product quality to the other samples. Yet a producer using separate control charts for :math:`x_1`"
+" and :math:`x_2` would not pick up this problem."
+msgstr ""
+"把两条坐标轴重新排列成互成 90 度，并在左上角绘制两个变量的联合散点图，就能看出这种负相关，即使您起初没有注意到它。椭圆是两个变量联合的 99.9% Hotelling :math:`T^2` "
+"限值，这个水平与每对 :math:`3\\sigma` 限值的 99.73% 不同。样本 11 在三个子图中都作了标记和标注，它显然与其他样本很不相同。无论从 :math:`x_1` 还是从 "
+":math:`x_2` 的角度看，它都不是异常值；但从联合的角度看，它是异常值。这一批物料会使过程的运行和最终产品的质量与其他样本很不相同。然而，对 :math:`x_1` 和 "
+":math:`x_2` 分别使用控制图的生产商不会发现这个问题。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample 30, marked in the same three panels, shows the disagreement running the other way. Its "
+":math:`x_1` value falls outside that variable's own :math:`3\\sigma` limit, so the :math:`x_1` "
+"chart raises an alarm, while its :math:`x_2` value is unremarkable. Jointly, though, it sits "
+"inside the ellipse. A low :math:`x_1` together with a high :math:`x_2` is the direction in which "
+"these two variables move anyway, and the ellipse reaches furthest in that direction, so the pair "
+"of measurements is ordinary even though one of them on its own is not. Reacting to that alarm "
+"means stopping a process that is behaving normally: a type I error, and a cost paid in lost "
+"production rather than in lost quality."
+msgstr ""
+"样本 30 在同样的三个子图中也作了标记，它显示了相反方向的不一致。它的 :math:`x_1` 值超出了该变量自己的 :math:`3\\sigma` 限值，因此 :math:`x_1` "
+"控制图发出报警，而它的 :math:`x_2` 值并无特别之处。但从联合的角度看，它位于椭圆之内。较低的 :math:`x_1` 与较高的 :math:`x_2` "
+"同时出现，正是这两个变量本来就会变化的方向，而椭圆在这个方向上延伸得最远，因此这一对测量值是普通的，尽管其中一个单独来看并不普通。对这个报警作出反应，意味着停止一个运行正常的过程：这是 I "
+"型错误，所付出的代价是产量损失，而不是质量损失。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"So the two views disagree in both directions. A sample can be inside every univariate limit and "
+"still be jointly unusual, as sample 11 is, and a sample can breach a univariate limit and still be"
+" jointly ordinary, as sample 30 is. The limits are different shapes: the univariate charts "
+"together mark out a rectangle, while the joint limit is an ellipse tilted along the correlation. "
+"Neither shape contains the other."
+msgstr ""
+"因此，这两种看法在两个方向上都会不一致。一个样本可以处于每个单变量限值之内，而从联合的角度看仍然不寻常，如样本 11；一个样本也可以超出某个单变量限值，而从联合的角度看仍然是普通的，如样本 "
+"30。两种限值的形状不同：各个单变量控制图合起来划定的是一个矩形，而联合限值是一个沿相关方向倾斜的椭圆。两种形状互不包含。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"While using univariate control charts is *necessary* to pick up problems, univariate charts are "
+"not *sufficient* to pick up all quality problems if the variables are correlated. The key point "
+"here is that **quality is a multivariate attribute**. All our measurements on a system must be "
+"jointly within the limits of common operation. Using only univariate control charts will raise the"
+" type II error: an alarm should be raised, but we don't pick up the problem with the charts."
+msgstr ""
+"虽然要发现问题，使用单变量控制图是\\ **必要的**\\ ，但如果各变量是相关的，单变量控制图就\\ **不足以**\\ 发现所有的质量问题。这里的要点是，\\ "
+"**质量是一种多变量的属性**\\ 。我们对一个系统的所有测量值，必须联合起来处于正常运行的限值之内。只使用单变量控制图会增大 II 型错误：应当报警，但控制图没有发现问题。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Let's take a look at how process monitoring can be improved when dealing with *many attributes* "
+"(many variables). We note here that the same charts are used: Shewhart, CUSUM and EWMA charts, the"
+" only difference is that we replace the variables in the charts with variables from a *latent "
+"variable model*. We monitor instead the:"
+msgstr ""
+"下面来看，在处理\\ **许多属性**\\ （许多变量）时，如何改进过程监控。这里请注意，所用的控制图是相同的：Shewhart、CUSUM 和 EWMA "
+"控制图，唯一的区别是，我们把控制图中的变量换成来自\\ **潜变量模型**\\ 的变量。我们改为监控："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "scores from the model, :math:`t_1, t_2, \\ldots, t_A`"
+msgstr "来自模型的得分 :math:`t_1, t_2, \\ldots, t_A`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+msgstr "Hotelling :math:`T^2 = \\displaystyle \\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{a}}{s_a}\\right)^2}`"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "SPE value"
+msgstr "SPE 值"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The last two values are particularly appealing: they measure the on-the-plane and off-the-plane "
+"variation respectively, compressing :math:`K` measurements into 2 very compact summaries of the "
+"process."
+msgstr "最后这两个值特别有吸引力：它们分别度量平面上的变异和偏离平面的变异，把 :math:`K` 个测量值压缩成对过程的 2 个非常紧凑的概括。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "There are a few other good reasons to use latent variables models:"
+msgstr "使用潜变量模型还有另外几个很好的理由："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The scores are uncorrelated with each other in the data used to build the model, and the residuals"
+" of those rows are orthogonal to the scores, so |T2| and SPE describe two separate kinds of "
+"deviation. Two charts in place of :math:`K` also keep the overall false alarm rate low, because "
+"that rate grows with the number of charts that are watched."
+msgstr ""
+"在用来建立模型的数据中，各个得分彼此不相关，而且这些行的残差与得分正交，因此 |T2| 和 SPE 描述的是两种不同的偏离。用两张控制图代替 :math:`K` "
+"张，也使总的误报率保持在较低水平，因为误报率随着所监视的控制图数量的增加而升高。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"There are far fewer scores than original variables on the process, yet the scores capture all the "
+"essential variation in the original data, leading to fewer monitoring charts on the operators' "
+"screens."
+msgstr "得分的数量远少于过程中的原始变量，但得分包含了原始数据中所有重要的变异，因此操作人员屏幕上的控制图更少。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We can calculate the scores, |T2| and SPE values even if there are missing data present; "
+"conversely, univariate charts have gaps when sensors go off-line."
+msgstr "即使存在缺失数据，也可以计算得分、\\ |T2| 和 SPE 值；相反，当传感器离线时，单变量控制图中会出现空缺。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Rather than waiting for laboratory final quality checks, we can use the automated measurements "
+"from our process. There are many more of these measurements, so they will be correlated -- we have"
+" to use latent variable tools. The process data are usually measured with better precision (less "
+"noise) than the lab values, and they are measured at a much higher frequency (often once per "
+"second). Furthermore, if a problem is detected in the lab values, then we would have to come back "
+"to these process data anyway to uncover the reason for the problem."
+msgstr ""
+"我们可以使用过程中自动得到的测量值，而不必等待实验室对最终质量的检验。这类测量值要多得多，因此它们会是相关的，必须使用潜变量工具。过程数据的测量精密度通常优于实验室值（噪声更小），测量频率也高得多（常常是每秒一次）。此外，如果在实验室值中发现了问题，我们反正也得回到这些过程数据中去寻找问题的原因。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"But by far, one of the most valuable attributes of the process data is the fact that they are "
+"measured in real-time. The residence time in complex processes can be in the order of hours to "
+"days, going from start to end. Having to wait till much later in time to detect problems, based on"
+" lab measurements can lead to monetary losses as off-spec product must be discarded or reworked. "
+"Conversely, having the large quantity of data available in real-time means we can detect faults as"
+" they occur (making it much easier to decode what went wrong). But we need to use a tool that "
+"handles these highly correlated measurements."
+msgstr ""
+"不过，过程数据最有价值的特点之一，是它们是实时测量的。在复杂的过程中，从开始到结束的停留时间可以达到数小时至数天的量级。如果要等到很晚才根据实验室测量值发现问题，就可能造成经济损失，因为不合规格的产品必须报废或返工。相反，能够实时获得大量数据，意味着可以在故障发生时就检测到它（这样就容易得多地弄清哪里出了问题）。但是，我们需要使用能够处理这些高度相关的测量值的工具。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A paper that outlines the reasons for multivariate monitoring is by John MacGregor, \"`Using on-"
+"line process data to improve quality: Challenges for statisticians "
+"<https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-quality-challenges-"
+"for-statisticians>`_\", *International Statistical Review*, **65**, p 309-323, 1997."
+msgstr ""
+"John MacGregor 的一篇论文概述了进行多变量监控的理由：\"`Using on-line process data to improve quality: Challenges for"
+" statisticians <https://literature.learnche.org/item/75/using-on-line-process-data-to-improve-"
+"quality-challenges-for-statisticians>`__\", *International Statistical Review*, **65**, p 309-323,"
+" 1997。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"We will look at the steps for phase I (building the monitoring charts) and phase II (using the "
+"monitoring charts)."
+msgstr "下面介绍阶段 I（建立控制图）和阶段 II（使用控制图）的步骤。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase I: building the control chart"
+msgstr "阶段 I：建立控制图"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The procedure for building a multivariate monitoring chart, i.e. the phase I steps:"
+msgstr "建立多变量控制图的过程，即阶段 I 的步骤："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Collect the relevant process data for the system being monitored. The preference is to collect the"
+" measurements of all attributes that characterize the system being monitored. Some of these are "
+"direct measurements, others might have to be calculated first."
+msgstr "收集所监控系统的相关过程数据。最好收集能够表征所监控系统的所有属性的测量值。其中有些是直接的测量值，另一些可能需要先计算出来。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Assemble these measurements into a matrix |X|."
+msgstr "把这些测量值汇集成矩阵 |X|\\ 。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"As we did with univariate control charts, remove observations (rows) from |X| that are from out-of"
+" control operation, then build a latent variable model (either PCA or PLS). The objective is to "
+"build a model using only data that is from in-control operation."
+msgstr "与单变量控制图的做法一样，从 |X| 中剔除来自失控运行的观测（行），然后建立潜变量模型（PCA 或 PLS）。目标是只使用来自受控运行的数据来建立模型。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"In all real cases the practitioner seldom knows which observations are from in-control operation, "
+"so this is an iterative step."
+msgstr "在所有真实的案例中，使用者很少知道哪些观测来自受控运行，因此这是一个需要反复进行的步骤。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Prune out observations which have high |T2| and SPE (after verifying they are outliers)."
+msgstr "剔除 |T2| 和 SPE 较高的观测（在确认它们是异常值之后）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Prune out variables in |X| that have low :math:`R^2`. The model does not describe such a variable,"
+" so once it is removed it needs its own univariate chart if it is still to be monitored."
+msgstr "剔除 |X| 中 :math:`R^2` 较低的变量。模型没有描述这样的变量，因此，把它剔除之后，如果仍要监控它，就需要为它单独建立单变量控制图。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The observations that are pruned out are excellent testing data that can be set aside and used "
+"later to verify the detection limits for the scores, |T2| and SPE."
+msgstr "被剔除的观测是极好的测试数据，可以留存起来，以后用来验证得分、\\ |T2| 和 SPE 的检测限值。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The control limits depend on the type of variable:"
+msgstr "控制限取决于变量的类型："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Each score has variance of :math:`s_a^2`, so this can be used to derive the Shewhart or EWMA "
+"control limits. If each row of |X| is one observation (or one subgroup mean) and each new row is "
+"plotted as it arrives, the Shewhart limits for score :math:`a` are :math:`\\pm 3 s_a`."
+msgstr ""
+"每个得分的方差为 :math:`s_a^2`\\ ，因此可以用它来推导 Shewhart 或 EWMA 控制限。如果 |X| "
+"的每一行是一个观测（或一个子组平均值），并且每个新的行一到来就绘制出来，那么得分 :math:`a` 的 Shewhart 限值为 :math:`\\pm 3 s_a`\\ 。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's |T2| and SPE have limits provided by the software (we do not derive here how these "
+"limits are calculated, though it is not difficult)."
+msgstr "Hotelling |T2| 和 SPE 的限值由软件给出（这里不推导这些限值的计算方法，不过它并不难）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"However, do not feel that these control limits are fixed. Adjust them up or down, using your "
+"testing data to find the desirable levels of type I and type II error."
+msgstr "但是，不要认为这些控制限是固定的。可以把它们调高或调低，并利用测试数据找到合适的 I 型错误和 II 型错误水平。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Keep in reserve some \"known good\" data to test what the type I error level is; also keep some "
+"\"known out-of-control\" data to assess the type II error level."
+msgstr "留出一些“已知良好”的数据，用来检验 I 型错误的水平；也留出一些“已知失控”的数据，用来评估 II 型错误的水平。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase II: using the control chart"
+msgstr "阶段 II：使用控制图"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase II steps, when we now wish to apply this quality chart on-line, are similar to the phase"
+" II steps for :ref:`univariate control charts <monitoring_general_approach>`. Calculate the "
+"scores, SPE and Hotelling's :math:`T^2` for the new observation, :math:`\\mathbf{x}'_\\text{new}`,"
+" as described in the :ref:`section on using an existing PCA model <LVM-using-a-PCA-model>`. Then "
+"plot these new quantities, rather than the original variables. The only other difference is how to"
+" deal with an alarm."
+msgstr ""
+"当我们要在线使用这种质量控制图时，阶段 II 的步骤与\\ :ref:`单变量控制图 <monitoring_general_approach>`\\ 的阶段 II 步骤相似。按照\\ "
+":ref:`关于使用已有 PCA 模型的一节 <LVM-using-a-PCA-model>`\\ 所述，计算新观测 :math:`\\mathbf{x}'_\\text{new}` "
+"的得分、SPE 和 Hotelling :math:`T^2`\\ 。然后绘制这些新的量，而不是原始变量。除此之外，唯一的区别是如何处理报警。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The usual phase II approach when an alarm is raised is to investigate the variable that raised the"
+" alarm, and use your engineering knowledge of the process to understand why it was raised. When "
+"using scores, SPE and |T2|, we actually have a bit more information, but the approach is generally"
+" the same: use your engineering knowledge, in conjunction with the relevant contribution plot."
+msgstr ""
+"报警时，阶段 II 通常的做法是调查引起报警的变量，并利用您对过程的工程知识来弄清为什么会报警。使用得分、SPE 和 |T2| "
+"时，我们实际上有更多一些信息，但做法大体相同：把您的工程知识与相应的贡献图结合起来使用。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A score variable, e.g. :math:`t_a` raised the alarm. We :ref:`derived earlier "
+"<LVM_interpreting_scores>` that the contribution to each score was :math:`t_{\\text{new},a} = "
+"x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + \\ldots + x_{\\text{new},k} "
+"\\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}`. It indicates which of the original "
+":math:`K` variables contributed most to the very high or very low score value."
+msgstr ""
+"某个得分变量（例如 :math:`t_a`\\ ）引起了报警。我们\\ :ref:`前面推导过 <LVM_interpreting_scores>`\\ ，对每个得分的贡献为 "
+":math:`t_{\\text{new},a} = x_{\\text{new},1} \\,\\, p_{1,a} + x_{\\text{new},2} \\,\\, p_{2,a} + "
+"\\ldots + x_{\\text{new},k} \\,\\, p_{k,a} + \\ldots + x_{\\text{new},K} \\,\\, p_{K,a}`\\ 。它表明在 "
+":math:`K` 个原始变量中，哪些对这个很高或很低的得分值贡献最大。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"SPE alarm. The contribution to SPE for a new observation was derived in an :ref:`earlier section "
+"<LVM-interpreting-SPE-residuals>` as well; it is conveniently shown using a barplot of the "
+":math:`K` elements in the vector below. These are the variables most associated with the broken "
+"correlation structure."
+msgstr ""
+"SPE 报警。新观测对 SPE 的贡献也已在\\ :ref:`前面一节 <LVM-interpreting-SPE-residuals>`\\ 中推导过；用下面这个向量中 :math:`K` "
+"个元素的条形图来显示它很方便。这些就是与被破坏的相关结构关系最密切的变量。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"|T2| alarm: an alarm in |T2| implies one or more scores are large. In many cases it is sufficient "
+"to go investigate the score(s) that caused the value of :math:`T^2_\\text{new}` to be large. "
+"Though as long as the SPE value is below its alarm level, many practitioners will argue that a "
+"high |T2| value really isn't an alarm at all; it indicates that the observation is multivariately "
+"in-control (on the plane), but beyond the boundaries of what has been observed when the model was "
+"built. Our advice is to consider this point tentative: investigate it further (it might well be an"
+" interesting operating point that still produces good product)."
+msgstr ""
+"|T2| 报警：\\ |T2| 的报警意味着一个或多个得分较大。在许多情况下，只需调查使 :math:`T^2_\\text{new}` 的值变大的那个（或那些）得分就够了。不过，只要 SPE "
+"值低于其报警水平，许多使用者会认为，较高的 |T2| "
+"值其实根本不是报警；它表明该观测在多变量意义上是受控的（位于平面上），但超出了建立模型时所观测到的范围。我们的建议是，把这个点看作暂时的：进一步调查它（它很可能是一个有意思的、仍能生产出良好产品的操作点）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "The flotation cell"
+msgstr "浮选槽"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Flotation <https://openmv.net/info/flotation-cell>`_ is the workhorse separation step in mineral "
+"processing. Finely ground ore is mixed with water and a collector reagent into a slurry, fed into "
+"an agitated tank, and aerated from below. Hydrophobic particles (the valuable mineral) attach to "
+"the rising bubbles and concentrate in the froth at the surface; hydrophilic particles (the gangue)"
+" stay in the pulp and leave through the tailings stream. The product is the froth that overflows. "
+"The data come from a zinc-lead flotation cell, where five process tags are recorded about every 30"
+" seconds. The data set gives their names but not their units:"
+msgstr ""
+"`浮选 <https://openmv.net/info/flotation-cell>`__ "
+"是矿物加工中主要的分离步骤。磨细的矿石与水和捕收剂混合成矿浆，送入带搅拌的槽中，并从下方充气。疏水性颗粒（有价值的矿物）附着在上升的气泡上，在表面的泡沫中富集；亲水性颗粒（脉石）留在矿浆中，随尾矿流排出。产品是溢流出来的泡沫。数据来自一个锌铅浮选槽，其中大约每"
+" 30 秒记录一次五个过程变量。数据集给出了它们的名称，但没有给出单位："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Feed rate``: the slurry feed into the cell,"
+msgstr "``Feed rate``\\ ：进入浮选槽的矿浆进料，"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Upstream pH``: the pH at a point before the cell,"
+msgstr "``Upstream pH``\\ ：浮选槽之前某一点的 pH，"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``CuSO4 added``: the copper sulphate dose, an activator used to make the zinc mineral more "
+"responsive to the collector,"
+msgstr "``CuSO4 added``\\ ：硫酸铜的加入量，它是一种活化剂，用来使锌矿物更容易与捕收剂作用，"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Pulp level``: the level of the pulp, where the froth begins,"
+msgstr "``Pulp level``\\ ：矿浆的液位，泡沫从这里开始，"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "``Air flow rate``: the aeration of the cell."
+msgstr "``Air flow rate``\\ ：浮选槽的充气量。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The data set has 2922 rows, sampled about every 30 seconds for roughly 25 hours (the evening of 15"
+" December 2004 and most of 16 December), with one gap of 28 minutes that falls inside one phase-1 "
+"subgroup (the charts below flag the same phase-2 points without that subgroup). The first 479 "
+"observations (all of 15 December 2004 and the first sample of 16 December) were visibly unsettled "
+"and make a poor in-control reference, so we discard them entirely. Phase 1 is the next 1000 "
+"observations (125 4-minute subgroups of 8 samples, plenty for fitting a 2-component PCA model on "
+"five variables) and phase 2 is everything after that (1443 observations). Both the univariate "
+"chart limits and the multivariate model are built on phase 1, and both charts are then evaluated "
+"on phase 2."
+msgstr ""
+"数据集有 2922 行，大约每 30 秒采样一次，历时约 25 小时（2004 年 12 月 15 日晚上和 12 月 16 日的大部分时间），其中有一段 28 分钟的空缺，落在阶段 1 "
+"的一个子组之内（去掉这个子组后，下面的控制图标出的阶段 2 的点相同）。前 479 个观测（2004 年 12 月 15 日的全部观测和 12 月 16 "
+"日的第一个样本）明显不稳定，不适合作为受控状态的参考，因此我们把它们全部舍弃。阶段 1 是接下来的 1000 个观测（125 个 4 分钟的子组，每个子组 8 个样本，足以对五个变量拟合一个含 2"
+" 个成分的 PCA 模型），阶段 2 是此后的所有观测（1443 个）。单变量控制图的限值和多变量模型都建立在阶段 1 上，然后两种控制图都在阶段 2 上进行评估。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading the data and setting up the phase split:"
+msgstr "加载数据并划分两个阶段："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "This gives 1000 raw phase-1 observations and 1443 raw phase-2 observations."
+msgstr "这样得到 1000 个阶段 1 的原始观测和 1443 个阶段 2 的原始观测。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Univariate Shewhart chart on the pulp level"
+msgstr "矿浆液位的单变量 Shewhart 控制图"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For the univariate side of the comparison we pick the ``Pulp level`` tag. An operator adjusts this"
+" level to control the residence time and the recovery. Before fixing a subgroup size we look at "
+"how autocorrelated the raw 30-second observations are; Shewhart limits assume the underlying noise"
+" is independent between samples, and an inflated false-alarm rate from ignoring autocorrelation "
+"would not be informative. Here is the autocorrelation function of ``Pulp level`` on phase 1, with "
+"the :math:`\\pm 1.96/\\sqrt{N}` band drawn in for the standard 95% noise envelope:"
+msgstr ""
+"在比较的单变量一侧，我们选择 ``Pulp level`` 这个变量。操作人员通过调整这个液位来控制停留时间和回收率。在确定子组大小之前，我们先看看每 30 "
+"秒一次的原始观测的自相关程度；Shewhart 限值假设样本之间的基础噪声是独立的，而因忽略自相关而升高的误报率不会提供有用的信息。下面是阶段 1 中 ``Pulp level`` "
+"的自相关函数，并画出了 :math:`\\pm 1.96/\\sqrt{N}` 的带，作为标准的 95% 噪声范围："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Autocorrelation of Pulp level on phase 1, with the 95% noise band."
+msgstr "阶段 1 中 Pulp level 的自相关，带有 95% 噪声带。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Sample autocorrelation function of ``Pulp level`` on the 1000 raw phase-1 observations. The lag-"
+"to-lag autocorrelation first falls within the :math:`\\pm 1.96/\\sqrt{N}` noise band around lag 9,"
+" then there is a slow negative-then-positive oscillation that reflects real periodic structure in "
+"the flotation cell, not noise."
+msgstr ""
+"由阶段 1 的 1000 个原始观测计算的 ``Pulp level`` 的样本自相关函数。随着滞后增大，自相关在滞后约为 9 时首次落入 :math:`\\pm 1.96/\\sqrt{N}` "
+"噪声带之内，此后出现先负后正的缓慢振荡，它反映的是浮选槽中真实的周期性结构，而不是噪声。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The short-range autocorrelation is large (:math:`\\rho_1` is 0.89, and :math:`\\rho_k` does not "
+"drop within the noise band until :math:`k \\approx 9`) so monitoring the raw 30-second samples "
+"with Shewhart limits would over-flag. Averaging each block of :math:`n = 8` consecutive samples "
+"into a 4-minute subgroup mean takes us through the most autocorrelated lags; the residual "
+"oscillation at longer lags is process behaviour that we want the chart to *see*, not noise we want"
+" to smooth out. We therefore use :math:`n_\\text{sub} = 8` throughout the case study, for both the"
+" univariate chart below and the multivariate model in the next section."
+msgstr ""
+"短程的自相关很大（\\ :math:`\\rho_1` 为 0.89，而且 :math:`\\rho_k` 直到 :math:`k \\approx 9` 才降到噪声带之内），因此，用 "
+"Shewhart 限值监控每 30 秒一次的原始样本会标出过多的点。把每 :math:`n = 8` 个连续样本平均成一个 4 "
+"分钟的子组平均值，就跨过了自相关最强的那些滞后；在更长的滞后上剩下的振荡是过程的行为，我们希望控制图能够\\ **看到**\\ "
+"它，而不是要平滑掉的噪声。因此，在整个案例研究中，无论是下面的单变量控制图，还是下一节的多变量模型，我们都使用 :math:`n_\\text{sub} = 8`\\ 。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With the subgroup size fixed, we follow the same recipe as in :ref:`the Shewhart chapter "
+"<monitoring_shewhart_chart>`: compute the phase-1 subgroup means and standard deviations, turn "
+"them into target / lower / upper limits, and apply those limits to the phase-2 subgroups:"
+msgstr ""
+"确定子组大小之后，我们按照与\\ :ref:`Shewhart 控制图一节 <monitoring_shewhart_chart>`\\ 相同的步骤进行：计算阶段 1 "
+"的子组平均值和标准差，由它们得到目标值、下限和上限，再把这些限值应用于阶段 2 的子组："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 99.7% Shewhart limits on Pulp level come out at :math:`30.12 \\pm 2.72` (LCL = 27.40, UCL = "
+"32.83), and the **first phase-2 alarm appears at subgroup 2**. Subgroups are numbered from 0, so "
+"this is the third subgroup, which is complete about 12 minutes into the monitoring period. The "
+"limits are tight, though: 54 of the 125 phase-1 subgroup means, the data the limits were estimated"
+" from, fall outside them. That is the autocorrelation at work. The half-width assumes that the "
+"subgroup means have a standard deviation of :math:`\\hat{\\sigma}/\\sqrt{8} = 0.91`, where "
+":math:`\\hat{\\sigma} = 2.56` comes from the *within*-subgroup spread. Consecutive 30-second "
+"samples inside a subgroup stay close to each other, so that spread understates how much the "
+"subgroup means move from one subgroup to the next: their standard deviation is 3.55, about four "
+"times larger. A chart with these limits alarms on 43% of its own reference period, so its phase-2 "
+"alarm at subgroup 2 carries little weight on its own."
+msgstr ""
+"Pulp level 的 99.7% Shewhart 限值为 :math:`30.12 \\pm 2.72`\\ （LCL = 27.40，UCL = 32.83），\\ **阶段 2 "
+"的第一次报警出现在子组 2**\\ 。子组从 0 开始编号，因此这是第三个子组，它在监控期开始约 12 分钟后完成。不过，这些限值很窄：在 125 个阶段 1 "
+"子组平均值（正是用来估计限值的数据）中，有 54 个落在限值之外。这是自相关造成的。计算限值的半宽时，假设子组平均值的标准差为 :math:`\\hat{\\sigma}/\\sqrt{8} = "
+"0.91`\\ ，其中 :math:`\\hat{\\sigma} = 2.56` 来自\\ **子组内**\\ 的离散程度。子组内每 30 "
+"秒一次的连续样本彼此接近，因此这种离散程度低估了子组平均值从一个子组到下一个子组的变动：它们的标准差是 3.55，约为前者的四倍。使用这些限值的控制图在它自己的参考时段内就有 43% "
+"的子组报警，因此，它在阶段 2 子组 2 处的报警本身说明不了什么。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"One remedy is to estimate the spread from the subgroup means rather than from within the "
+"subgroups. The limits then widen to :math:`30.12 \\pm 10.66` (LCL = 19.45, UCL = 40.78): one "
+"phase-1 subgroup falls outside them, and no phase-2 subgroup does. Which construction to prefer "
+"depends on the purpose of the chart. Limits from the within-subgroup spread react quickly and "
+"alarm often; limits from the between-subgroup spread are quiet in phase 1 and do not flag the "
+"phase-2 upset on this tag at all. The figure below keeps the within-subgroup limits, the textbook "
+"construction, and shows the phase-1 subgroups (in black) and the phase-2 subgroups (in blue) with "
+"those limits carried across; the comparison with the multivariate chart returns to the difference."
+msgstr ""
+"一种补救方法是用子组平均值来估计离散程度，而不是用子组内的数据。这时限值放宽到 :math:`30.12 \\pm 10.66`\\ （LCL = 19.45，UCL = 40.78）：阶段 1 "
+"有一个子组落在限值之外，阶段 2 则一个也没有。选用哪种构造方法，取决于控制图的用途。由子组内离散程度得到的限值反应快，但报警频繁；由子组间离散程度得到的限值在阶段 1 "
+"很少报警，但完全不会标出阶段 2 中这个变量的异常波动。下图保留子组内限值，即教科书中的构造方法，用黑色显示阶段 1 的子组，用蓝色显示阶段 2 "
+"的子组，并使这些限值贯穿全图；后面与多变量控制图比较时，会再谈到这一差别。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Shewhart chart of Pulp level subgroup means across phase 1 and phase 2 with 3-sigma limits."
+msgstr "阶段 1 和阶段 2 中 Pulp level 子组平均值的 Shewhart 控制图，带有 3 倍标准差限值。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Shewhart chart on ``Pulp level`` (subgroup size 8, 4-minute aggregation): phase-1 subgroups in "
+"black, phase-2 subgroups in blue, 3-sigma limits (``LCL = 27.40`` and ``UCL = 32.83``) carried "
+"across from phase 1. The first phase-2 alarm sits at subgroup 2; 54 of the 125 phase-1 subgroups "
+"are also outside the limits, because the within-subgroup spread that set them understates the "
+"movement between subgroups."
+msgstr ""
+"``Pulp level`` 的 Shewhart 控制图（子组大小为 8，按 4 分钟汇总）：阶段 1 的子组为黑色，阶段 2 的子组为蓝色，3 倍标准差限值（\\ ``LCL = "
+"27.40`` 和 ``UCL = 32.83``\\ ）由阶段 1 延伸而来。阶段 2 的第一次报警位于子组 2；在 125 个阶段 1 子组中，也有 54 "
+"个位于限值之外，因为用来设定限值的子组内离散程度低估了子组之间的变动。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"With limits set the textbook way the ``Pulp level`` chart alarms at phase-2 subgroup 2, but it "
+"alarms on 43% of the reference subgroups and on only 20% of the phase-2 subgroups (36 of 180), so "
+"that alarm is not evidence that the chart detected the change. The question for the multivariate "
+"model is therefore not \"can we detect faster than this?\" but \"what does watching all five tags "
+"jointly tell us that watching one of them cannot?\"."
+msgstr ""
+"按教科书的方法设定限值时，\\ ``Pulp level`` 控制图在阶段 2 的子组 2 处报警，但它在 43% 的参考子组上报警，而在阶段 2 的子组中只有 20%（180 个中的 36 "
+"个）报警，因此这次报警并不能证明控制图检测到了变化。所以，对多变量模型要问的问题不是“我们能否比这更快地检测到变化？”，而是“同时监视全部五个变量，能告诉我们哪些只监视其中一个变量所不能得知的信息？”。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Multivariate model on phase 1"
+msgstr "阶段 1 的多变量模型"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"For a like-for-like comparison with the Shewhart chart above, the multivariate analysis uses the "
+"same :math:`n_\\text{sub} = 8` aggregation: each block of eight consecutive 30-second observations"
+" becomes one 4-minute subgroup mean, and we fit and monitor on those. Otherwise the multivariate "
+"machinery would be picking up within-subgroup noise that the Shewhart chart has averaged away, and"
+" the comparison later in the section would be unfair."
+msgstr ""
+"为了与上面的 Shewhart 控制图进行同等条件的比较，多变量分析使用相同的 :math:`n_\\text{sub} = 8` 汇总方式：每八个连续的、30 秒一次的观测组成一组，得到一个 4"
+" 分钟的子组平均值，我们用这些平均值来拟合和监控。否则，多变量方法会捕捉到 Shewhart 控制图已经通过平均消除的子组内噪声，本节后面的比较就不公平了。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"This gives 125 phase-1 subgroups and 180 phase-2 subgroups. We centre and scale the 5 tags using "
+"their phase-1 subgroup means and standard deviations, then fit a PCA model with :math:`A = 2` "
+"components on phase 1 only. The cumulative :math:`R^2_X` tells us how much joint variability each "
+"latent variable picks up:"
+msgstr ""
+"这样得到 125 个阶段 1 子组和 180 个阶段 2 子组。我们用阶段 1 的子组平均值和标准差对这 5 个变量进行中心化和缩放，然后只用阶段 1 拟合一个含 :math:`A = 2` "
+"个成分的 PCA 模型。累积 :math:`R^2_X` 告诉我们每个潜变量解释了多少联合变异："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A 2-component model captures :math:`R^2_X \\approx [0.36, 0.66]` (36% and an extra 30%, for a "
+"cumulative 66%), and a third component adds another 15%. Two components are enough to demonstrate "
+"the monitoring idea, so we proceed with the 2-component model."
+msgstr ""
+"含 2 个成分的模型解释了 :math:`R^2_X \\approx [0.36, 0.66]`\\ （36%，再增加 30%，累积为 66%），第三个成分还会再增加 "
+"15%。两个成分足以说明监控的思路，因此我们继续使用含 2 个成分的模型。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Air flow rate`` barely moves in phase 1, so scaling it to unit variance gives that small "
+"movement the same weight as the movement of the other four tags, and a later change in air flow "
+"would show as a large scaled deviation:"
+msgstr ""
+"``Air flow rate`` 在阶段 1 几乎没有变化，因此把它缩放到单位方差，会使这种微小的变动与其他四个变量的变动具有相同的权重，此后空气流量的变化就会表现为很大的缩放后偏差："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The score plot of phase 1 with the 95% Hotelling's :math:`T^2` ellipse shows where the in-control "
+"operating region lies in score space. The ellipse is drawn for the subgroups the model was fitted "
+"to, ``judged_rows=\"fitted\"`` (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-"
+"rows>`):"
+msgstr ""
+"阶段 1 的得分图带有 95% Hotelling :math:`T^2` 椭圆，显示了受控的操作区域在得分空间中的位置。椭圆是针对用来拟合模型的子组绘制的，即 "
+"``judged_rows=\"fitted\"``\\ （\\ :ref:`限值用来判断哪些观测 <LVM-Hotellings-T2-judged-rows>`\\ ）："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Phase-1 score plot of the flotation cell with the 95% T^2 ellipse."
+msgstr "浮选槽阶段 1 的得分图，带有 95% T^2 椭圆。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-1 score plot (125 subgroup means from the training stretch) with the 95% :math:`T^2` ellipse"
+" drawn in. Nearly all the subgroups sit inside the ellipse, with no separate cluster."
+msgstr "阶段 1 的得分图（来自训练时段的 125 个子组平均值），并画出了 95% :math:`T^2` 椭圆。几乎所有子组都位于椭圆之内，没有单独的聚类。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The phase-1 scores show no separate clusters and no points far outside the ellipse; their centre "
+"is at the origin by construction, because the model is fitted to centred data. The loadings tell "
+"us which raw tags align with each latent direction:"
+msgstr "阶段 1 的得分没有显示出单独的聚类，也没有远在椭圆之外的点；它们的中心位于原点，这是构造方法决定的，因为模型是用中心化的数据拟合的。载荷告诉我们，哪些原始变量与每个潜在方向一致："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Loading bar plots for the first two principal components of the flotation model."
+msgstr "浮选模型前两个主成分的载荷条形图。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"First and second loading vectors as bar plots. All five loadings on :math:`p_1` are positive and "
+"of similar size (0.34 to 0.52): it is the direction along which every tag rises and falls "
+"together. :math:`p_2` contrasts ``Feed rate`` and ``CuSO4 added`` (positive, 0.46 and 0.51) with "
+"``Pulp level``, ``Upstream pH`` and ``Air flow rate`` (negative, -0.49 to -0.36)."
+msgstr ""
+"用条形图表示的第一和第二载荷向量。\\ :math:`p_1` 上的五个载荷都为正，大小相近（0.34 到 0.52）：它是所有变量一起升高和降低的方向。\\ :math:`p_2` 则把 "
+"``Feed rate`` 和 ``CuSO4 added``\\ （为正，0.46 和 0.51）与 ``Pulp level``\\ 、\\ ``Upstream pH`` 和 ``Air "
+"flow rate``\\ （为负，-0.49 到 -0.36）对比开来。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Monitoring phase 2 with :math:`T^2` and SPE"
+msgstr "用 :math:`T^2` 和 SPE 监控阶段 2"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To monitor phase 2, we project each new subgroup mean onto the model and read out two diagnostics:"
+msgstr "为了监控阶段 2，我们把每个新的子组平均值投影到模型上，并读出两个诊断量："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the Hotelling's :math:`T^2` score on the model plane (how unusual the subgroup is *within* the in-"
+"control subspace), and"
+msgstr "模型平面上的 Hotelling :math:`T^2` 值（该子组在受控的子空间\\ **之内**\\ 有多不寻常），以及"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"the squared prediction error SPE (how far off the model plane the subgroup sits -- i.e. how much "
+"of the joint structure is *not* explained by the model). ``process_improve`` reports SPE on the "
+"square-root scale, as a distance from the plane, and its ``spe_limit`` is on the same scale."
+msgstr ""
+"平方预测误差 SPE（该子组偏离模型平面有多远，也就是说，联合结构中有多少\\ **没有**\\ 被模型解释）。\\ ``process_improve`` 按平方根的尺度报告 "
+"SPE，即到平面的距离，它的 ``spe_limit`` 也采用同样的尺度。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``PCA.diagnose`` returns both, alongside the per-subgroup scores. The phase-2 subgroups are new "
+"rows to the model, so their :math:`T^2` and SPE limits are the wider ones for new observations, "
+"``judged_rows=\"new\"``:"
+msgstr ""
+"``PCA.diagnose`` 返回这两个量，以及每个子组的得分。对模型来说，阶段 2 的子组是新的行，因此它们的 :math:`T^2` 和 SPE 限值是针对新观测的较宽的限值，即 "
+"``judged_rows=\"new\"``\\ ："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The 95% T² limit is 6.24 and the 95% SPE limit is 2.33. **The first phase-2 SPE alarm comes at "
+"subgroup 0 and the first T² alarm at subgroup 3** (subgroups are numbered from 0, so these alarms "
+"come 4 and 16 minutes into the monitoring period). Drawing the two multivariate traces side by "
+"side with their 95% limits:"
+msgstr ""
+"95% T² 限值为 6.24，95% SPE 限值为 2.33。\\ **阶段 2 的第一次 SPE 报警出现在子组 0，第一次 T² 报警出现在子组 3**\\ （子组从 0 "
+"开始编号，因此这两次报警分别出现在监控期开始后 4 分钟和 16 分钟）。把两条多变量曲线及其 95% 限值并排画出："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Hotelling's T^2 and SPE traces on the phase-2 flotation subgroups with 95% limits."
+msgstr "阶段 2 浮选子组的 Hotelling T^2 和 SPE 曲线，带有 95% 限值。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Hotelling's :math:`T^2` (top, 95% limit at 6.24) and SPE (bottom, 95% limit at 2.33) on the 180 "
+"phase-2 subgroups. The SPE first crosses its limit at subgroup 0, the :math:`T^2` at subgroup 3; "
+"both stay elevated through the rest of the monitoring period."
+msgstr ""
+"180 个阶段 2 子组的 Hotelling :math:`T^2`\\ （上图，95% 限值为 6.24）和 SPE（下图，95% 限值为 2.33）。SPE 在子组 0 首次越过限值，\\ "
+":math:`T^2` 在子组 3 首次越过限值；两者在监控期的其余时间里都保持在较高水平。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both diagnostics rise within the first few subgroups and stay elevated for the rest of phase 2: "
+":math:`T^2` is above its limit on 176 of the 180 subgroups and SPE on 168. A model that flags "
+"nearly all of a 12-hour period is reporting a lasting change in how the cell is run, not a brief "
+"upset. The data cannot say whether that later operation is a fault or a second normal operating "
+"point. If it is normal operation, the nine overnight hours of phase 1 are too narrow a reference, "
+"and the model would be built on a longer period that covers both."
+msgstr ""
+"两个诊断量都在最初几个子组内升高，并在阶段 2 的其余时间里保持在较高水平：在 180 个子组中，\\ :math:`T^2` 有 176 个高于其限值，SPE 有 168 个。一个模型在 12 "
+"小时的时段内几乎标出了所有子组，它所报告的是浮选槽运行方式的持久变化，而不是短暂的异常波动。数据无法说明后来的这种运行是故障，还是第二个正常的操作点。如果它是正常运行，那么阶段 1 "
+"夜间的九个小时作为参考就过于狭窄，应当用涵盖两种运行方式的更长时段来建立模型。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Diagnosing the alarm: contribution plot"
+msgstr "诊断报警：贡献图"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The :math:`T^2` and SPE statistics tell us *that* the operation has moved away from the phase-1 "
+"reference; the contribution plot tells us *which* tags carry the alarm. "
+"``PCA.t2_contributions(X)`` splits each subgroup's :math:`T^2` into one signed term per variable: "
+"the subgroup's scaled value for that variable, multiplied by the sum over the components of the "
+"score divided by its variance and the variable's loading. The terms of a row add up to that row's "
+":math:`T^2`, so a bar chart of the row at the alarm shows where the statistic comes from. The "
+"method takes the preprocessed data rather than the score vector, because the decomposition needs "
+"the subgroup's own values:"
+msgstr ""
+":math:`T^2` 和 SPE 统计量告诉我们，运行状态\\ **已经**\\ 偏离了阶段 1 的参考；贡献图则告诉我们，报警来自\\ **哪些**\\ 变量。\\ "
+"``PCA.t2_contributions(X)`` 把每个子组的 :math:`T^2` "
+"拆分为每个变量一个带符号的项：该子组在这个变量上的缩放后的值，乘以对各成分求的和，求和的每一项是得分除以其方差，再乘以该变量的载荷。一行中各项相加就得到该行的 :math:`T^2`\\ "
+"，因此，报警处那一行的条形图显示了这个统计量来自哪里。这个方法的输入是预处理后的数据，而不是得分向量，因为分解需要用到子组本身的值："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Per-variable T^2 contributions at the first phase-2 T^2 alarm."
+msgstr "阶段 2 第一次 T^2 报警处各变量对 T^2 的贡献。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Per-variable contributions to :math:`T^2` at phase-2 subgroup 3 (first :math:`T^2` alarm; "
+":math:`T^2 = 9.3` against a 95% limit of 6.24). ``Upstream pH`` carries 6.4 of the 9.3 and ``CuSO4"
+" added`` 2.2; the other three tags contribute less than 0.7 each. ``Air flow rate`` is slightly "
+"negative: it sits on the opposite side of the model centre from where the other tags pull."
+msgstr ""
+"阶段 2 子组 3 处各变量对 :math:`T^2` 的贡献（第一次 :math:`T^2` 报警；\\ :math:`T^2 = 9.3`\\ ，95% 限值为 6.24）。在 9.3 "
+"中，\\ ``Upstream pH`` 占 6.4，\\ ``CuSO4 added`` 占 2.2；其他三个变量的贡献各小于 0.7。\\ ``Air flow rate`` "
+"略为负值：它位于模型中心的一侧，与其他变量牵引的方向相反。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"At the first :math:`T^2` alarm the shift is **not spread evenly over the five tags**. ``Upstream "
+"pH`` is 5.9 scaled standard deviations above its phase-1 mean and ``CuSO4 added`` is 2.8 above; "
+"``Pulp level``, the tag the univariate chart watches, is only 0.7 above. The contribution plot "
+"points the operator at the upstream pH and the copper sulphate (activator) dosing first, from a "
+"chart that was not built around either tag. That is the step a univariate chart cannot take: a "
+"limit on one tag can report that the tag is off, but not which of the other four moved with it, or"
+" by how much relative to their normal spread."
+msgstr ""
+"在第一次 :math:`T^2` 报警处，偏移\\ **并不是均匀地分布在五个变量上**\\ 。\\ ``Upstream pH`` 比它在阶段 1 的平均值高 5.9 个缩放后的标准差，\\ "
+"``CuSO4 added`` 高 2.8 个；而单变量控制图所监视的 ``Pulp level`` 只高 0.7 个。贡献图首先把操作人员引向上游的 pH "
+"和硫酸铜（活化剂）的加入量，而这张控制图并不是围绕其中任何一个变量建立的。这正是单变量控制图无法做到的一步：单个变量的限值可以报告这个变量出现了偏离，但不能说明其他四个变量中哪些与它一起变动，也不能说明相对于各自正常的离散程度变动了多少。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "One model in place of five univariate charts"
+msgstr "用一个模型代替五张单变量控制图"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"To make the comparison concrete we plot the ``Pulp level`` subgroup mean (left axis, blue) and the"
+" multivariate Hotelling's :math:`T^2` (right axis, red) on the same time axis -- 180 phase-2 "
+"subgroups, each four minutes apart:"
+msgstr ""
+"为了使比较更具体，我们在同一条时间轴上绘制 ``Pulp level`` 的子组平均值（左轴，蓝色）和多变量的 Hotelling :math:`T^2`\\ （右轴，红色）。共有 180 个阶段"
+" 2 子组，相邻两个子组间隔四分钟："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Dual-axis overlay of Pulp-level subgroups and Hotelling's T^2 on phase 2."
+msgstr "双轴叠加图：阶段 2 中 Pulp level 的子组和 Hotelling T^2。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Phase-2 ``Pulp level`` subgroup mean (left axis, blue) and Hotelling's :math:`T^2` of the "
+"5-variable subgroup mean (right axis, red), on a shared subgroup-index x-axis. Dashed lines are "
+"the limits of each chart (3-sigma for ``Pulp level``, 95% for :math:`T^2`); vertical dotted lines "
+"mark the first alarm on each chart. ``Pulp level`` crosses its limits now and then throughout "
+"phase 2, as it does in phase 1, while :math:`T^2` leaves its limit at subgroup 3 and stays above "
+"it."
+msgstr ""
+"阶段 2 中 ``Pulp level`` 的子组平均值（左轴，蓝色）和由 5 个变量的子组平均值计算的 Hotelling :math:`T^2`\\ （右轴，红色），共用以子组序号表示的 x "
+"轴。虚线是每张控制图的限值（\\ ``Pulp level`` 为 3 倍标准差，\\ :math:`T^2` 为 95%）；竖直的点线标出每张控制图上的第一次报警。\\ ``Pulp "
+"level`` 在整个阶段 2 中不时越过限值，与它在阶段 1 中的表现一样；而 :math:`T^2` 在子组 3 越过限值，此后一直保持在限值之上。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"``Pulp level`` is one tag of five. A chart on each tag, with limits at three standard deviations "
+"of its phase-1 subgroup means (the between-subgroup construction of the :ref:`univariate section "
+"<APPS_multivariate_monitoring_univariate>`), shows which of them moved:"
+msgstr ""
+"``Pulp level`` 是五个变量中的一个。为每个变量各画一张控制图，限值取其阶段 1 子组平均值的三倍标准差（即\\ :ref:`单变量部分 "
+"<APPS_multivariate_monitoring_univariate>`\\ 中的子组间构造方法），就可以看出哪些变量发生了变动："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Putting the charts side by side:"
+msgstr "把这些控制图放在一起比较："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate Shewhart chart on Pulp level**, with limits from the within-subgroup spread, "
+"alarms on 54 of the 125 phase-1 subgroups and on 36 of the 180 phase-2 subgroups. With limits from"
+" the between-subgroup spread it alarms once in phase 1 and not at all in phase 2."
+msgstr ""
+"**Pulp level 的单变量 Shewhart 控制图**\\ ，使用由子组内离散程度得到的限值时，在 125 个阶段 1 子组中有 54 个报警，在 180 个阶段 2 子组中有 36 "
+"个报警。使用由子组间离散程度得到的限值时，它在阶段 1 报警一次，在阶段 2 完全没有报警。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **univariate chart on Upstream pH**, with limits from the between-subgroup spread, has no "
+"phase-1 alarm and first alarms at phase-2 subgroup 1."
+msgstr "**Upstream pH 的单变量控制图**\\ ，使用由子组间离散程度得到的限值，在阶段 1 没有报警，在阶段 2 的子组 1 处首次报警。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate** :math:`T^2` -- on the *same* 4-minute subgroups -- alarms at subgroup 3, "
+"after 16 minutes, and on 4 of the 125 phase-1 subgroups against the limit for fitted rows, 5.90 "
+"(about 6 would be expected at 95%)."
+msgstr ""
+"**多变量**\\ 的 :math:`T^2`\\ ，在\\ **相同的** 4 分钟子组上，于子组 3 处报警，即 16 分钟之后；在 125 个阶段 1 子组中有 4 "
+"个报警，这里使用的是针对拟合行的限值 5.90（在 95% 水平下预期约为 6 个）。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The **multivariate SPE** -- the off-plane residual -- alarms on the very first phase-2 subgroup, "
+"after 4 minutes, and on 6 of the 125 phase-1 subgroups against the limit for fitted rows."
+msgstr "**多变量的 SPE**\\ ，即偏离平面的残差，在阶段 2 的第一个子组就报警，即 4 分钟之后；按针对拟合行的限值，在 125 个阶段 1 子组中有 6 个报警。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Two observations:"
+msgstr "由此得到两点观察："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Five univariate charts detect this change about as fast as the model does. SPE at its 95% limit "
+"alarms one subgroup before the ``Upstream pH`` chart at its 3-sigma limits; with every limit at "
+"99.73%, both alarm at subgroup 1 and :math:`T^2` at subgroup 4. The data do not show a joint "
+"change that every univariate chart misses, which is the situation of sample 11 in the "
+":ref:`opening figure <LVM_monitoring>`."
+msgstr ""
+"五张单变量控制图检测到这一变化的速度与模型大致相同。使用 95% 限值的 SPE 比使用 3 倍标准差限值的 ``Upstream pH`` 控制图早一个子组报警；当所有限值都取 99.73% "
+"时，两者都在子组 1 报警，\\ :math:`T^2` 在子组 4 报警。这些数据并没有显示出所有单变量控制图都会漏掉的联合变化，也就是\\ :ref:`开头的图 "
+"<LVM_monitoring>`\\ 中样本 11 的情形。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"What the multivariate model adds is **one place to look**. Two statistics watch all five tags, and"
+" the contribution decomposition at the first :math:`T^2` alarm attributes most of the statistic to"
+" ``Upstream pH``, with ``CuSO4 added`` second and ``Pulp level`` a minor term. Five separate "
+"charts show the same tags; the model ranks them by how far each moved relative to its normal "
+"spread."
+msgstr ""
+"多变量模型所增加的，是\\ **只需查看一处**\\ 。两个统计量监视全部五个变量，而第一次 :math:`T^2` 报警处的贡献分解把该统计量的大部分归于 ``Upstream pH``\\ "
+"，其次是 ``CuSO4 added``\\ ，\\ ``Pulp level`` "
+"则只占很小的一项。五张单独的控制图显示的是同样的变量；模型则按照每个变量相对于其正常离散程度变动的大小，对它们进行排序。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Both kinds of chart aggregate the same data into the same 4-minute subgroups, so the one-subgroup "
+"lead of SPE does not come from faster sampling. It comes from the lower confidence level of its "
+"limit, and it disappears at matched limits."
+msgstr "两种控制图都把相同的数据汇总成相同的 4 分钟子组，因此 SPE 提前一个子组报警并不是因为采样更快。它来自 SPE 限值较低的置信水平，当限值的水平一致时，这种提前就消失了。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Catching the change early gives the operator time to act before the disturbance moves downstream. "
+"That action is manual and made for a special cause, which is what separates :ref:`monitoring from "
+"feedback control <monitoring_is_not_feedback_control>`. The price of admission is a model -- not "
+"three chart limits, but a 2-component PCA on a phase-1 stretch -- and the running cost is a single"
+" ``model.diagnose(scaler.transform(new_row))`` per new observation."
+msgstr ""
+"及早发现变化，可以使操作人员有时间在干扰向下游传播之前采取行动。这种行动是人工进行的，针对的是特殊原因，这正是\\ :ref:`监控与反馈控制的区别 "
+"<monitoring_is_not_feedback_control>`\\ 所在。所需的投入是一个模型：不是三个控制图限值，而是用阶段 1 的一段数据建立的含 2 个成分的 PCA "
+"模型；运行时的开销则是对每个新观测执行一次 ``model.diagnose(scaler.transform(new_row))``\\ 。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "A few practical considerations not pursued here but worth flagging:"
+msgstr "还有几点实际的考虑，这里没有展开，但值得指出："
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Re-fitting**. The phase-1 / phase-2 split is a static demonstration; in production the model has"
+" to be kept current. Several strategies are in routine use: re-fit periodically on the most recent"
+" stretch of fresh data; re-fit *reactively* when the alarm rate climbs above some threshold "
+"(simple, but it can produce frustrating false alarms if \"alarm rate\" is just measuring a real "
+"but slow drift the operator is already aware of); or use a *recursive* model that updates from "
+"each new in-control observation and stores no window of data. `Kadlec, Grbić and Gabrys (2011) "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`_ review adaptation mechanisms under three headings: moving-window techniques, recursive "
+"adaptation and ensembles of models. The same considerations apply to the :ref:`Kappa soft sensor "
+"<APPS_soft_sensors_case_kamyr>` discussed in a later section."
+msgstr ""
+"**重新拟合**\\ 。阶段 1 / 阶段 2 的划分是一种静态的演示；在生产中，模型必须保持最新。常用的策略有几种：定期用最近一段新数据重新拟合；当报警率超过某个阈值时\\ **被动地**\\ "
+"重新拟合（这种做法简单，但如果“报警率”只是反映了操作人员已经知道的、真实而缓慢的漂移，就可能产生令人困扰的误报）；或者使用\\ **递推**\\ "
+"模型，它用每个新的受控观测进行更新，不需要保存一个窗口的数据。\\ `Kadlec、Grbić 和 Gabrys（2011） "
+"<https://literature.learnche.org/item/106/review-of-adaptation-mechanisms-for-data-driven-soft-"
+"sensors>`__ 从三个方面综述了自适应机制：移动窗口技术、递推自适应和模型集成。同样的考虑也适用于后面一节讨论的\\ :ref:`卡伯值软测量 "
+"<APPS_soft_sensors_case_kamyr>`\\ 。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Autocorrelation**. The 30-second sampling makes consecutive observations highly correlated. A "
+"practical deployment usually monitors the 4-minute subgroup mean rather than every 30-second "
+"sample, as this section does. Subgrouping removes the short-range correlation but not the slower "
+"oscillation in ``Pulp level``, so the limits also have to be set from the spread of the subgroup "
+"means, as the :ref:`univariate section <APPS_multivariate_monitoring_univariate>` shows."
+msgstr ""
+"**自相关**\\ 。30 秒的采样间隔使连续的观测高度相关。实际应用时，通常像本节这样监控 4 分钟的子组平均值，而不是监控每个 30 秒的样本。划分子组可以消除短程的相关，但不能消除 "
+"``Pulp level`` 中较慢的振荡，因此限值还必须由子组平均值的离散程度来设定，如\\ :ref:`单变量部分 "
+"<APPS_multivariate_monitoring_univariate>`\\ 所示。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"**Contribution plots are correlational**. A high :math:`T^2` contribution from ``Upstream pH`` "
+"says that tag is far from its phase-1 level along the directions of the model, not that it is the "
+"*cause* of the change. Diagnosis is for the process engineer with knowledge of the unit operation."
+msgstr ""
+"**贡献图反映的是相关关系**\\ 。\\ ``Upstream pH`` 对 :math:`T^2` 的贡献大，说明沿着模型的各个方向，这个变量离它在阶段 1 的水平很远，而不说明它是变化的\\"
+" **原因**\\ 。诊断要由了解该单元操作的过程工程师来完成。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Published case studies, from detecting a fault to a system that stays in use"
+msgstr "已发表的案例研究：从检测故障到持续使用的系统"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A PCA or PLS model of a process in its normal operation turns many correlated tags into two "
+"monitoring statistics, :math:`T^2` along the model and SPE off it, plus a contribution plot that "
+"names the tags behind an alarm. For the people running the process, that is two charts to watch in"
+" place of one per tag, and a bar plot to read when either chart alarms. The flotation cell has "
+"five tags. The published case studies below apply the same three steps (a :ref:`model of a "
+"reference period <LVM_monitoring>`, :ref:`both statistics on new data "
+"<APPS_multivariate_monitoring_phase2>`, :ref:`contributions at an alarm "
+"<APPS_multivariate_monitoring_contribution>`) to reactors, refineries and dryers with many more "
+"tags."
+msgstr ""
+"针对正常运行的过程建立的 PCA 或 PLS 模型，把许多相关的变量转化为两个监控统计量，即沿模型方向的 :math:`T^2` 和偏离模型的 "
+"SPE，再加上一张贡献图，指出报警背后是哪些变量。对运行过程的人员来说，这意味着要监视的是两张控制图，而不是每个变量一张，并且当其中任何一张报警时，有一张条形图可供查看。浮选槽有五个变量。下面的已发表案例研究把同样的三个步骤（\\"
+" :ref:`参考时段的模型 <LVM_monitoring>`\\ 、\\ :ref:`新数据上的两个统计量 <APPS_multivariate_monitoring_phase2>`\\ "
+"、\\ :ref:`报警处的贡献 <APPS_multivariate_monitoring_contribution>`\\ ）应用于变量多得多的反应器、炼油厂和干燥器。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"`Kresta, MacGregor and Marlin (1991) <https://literature.learnche.org/item/9/multivariate-"
+"statistical-monitoring-of-process-operating-performance>`_ set out the scheme as a multivariate "
+"counterpart of the Shewhart chart, on simulations of a fluidized bed reactor and an extractive "
+"distillation column. `MacGregor and Kourti (1995) "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-processes>`_ "
+"and `Kourti and MacGregor (1995) <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_ review the methods for process "
+"data :math:`\\mathbf{X}` together with quality data :math:`\\mathbf{Y}`, for continuous and batch "
+"processes. Both include the monitoring of a continuous polymerization process and of an industrial"
+" batch process; the first adds a mineral processing plant, the second the catalytic cracking "
+"section of a refinery. `Kourti and MacGregor (1996) "
+"<https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-product-"
+"monitoring>`_ set the projection charts beside Hotelling's :math:`T^2` on the original variables, "
+"which suits a small set of variables that are not close to collinear, and illustrate the methods "
+"on a simulated high-pressure low-density polyethylene (LDPE) reactor."
+msgstr ""
+"`Kresta、MacGregor 和 Marlin（1991） <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__ 在流化床反应器和萃取精馏塔的模拟上，提出了与 Shewhart 控制图相对应的多变量方案。\\ "
+"`MacGregor 和 Kourti（1995） <https://literature.learnche.org/item/16/statistical-process-control-of-"
+"multivariate-processes>`__ 以及 `Kourti 和 MacGregor（1995） "
+"<https://literature.learnche.org/item/31/process-analysis-monitoring-and-diagnosis-using-"
+"multivariate-projection-methods>`__ 综述了针对连续过程和批次过程、把过程数据 :math:`\\mathbf{X}` 与质量数据 "
+":math:`\\mathbf{Y}` 结合起来的方法。两篇论文都包括对一个连续聚合过程和一个工业批次过程的监控；前一篇还增加了一个矿物加工厂，后一篇增加了一家炼油厂的催化裂化工段。\\ "
+"`Kourti 和 MacGregor（1996） <https://literature.learnche.org/item/81/multivariate-spc-methods-for-"
+"process-and-product-monitoring>`__ 把投影控制图与基于原始变量的 Hotelling :math:`T^2` "
+"放在一起讨论，后者适用于数量较少且不接近共线的变量；他们在一个模拟的高压低密度聚乙烯（LDPE）反应器上说明了这些方法。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"On a plant with several units, the tags can be grouped into one block per unit, so that a chart "
+"points to the unit as well as to the tags. `MacGregor and co-workers (1994) "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_ build multiblock PLS charts for each section of a simulated tubular LDPE reactor and for"
+" the reactor as a whole. The website of the :ref:`LDPE data set <LVM-LDPE-case-study>` used in the"
+" PLS exercises points to this paper; the last 4 of its 54 rows show an impurity in the ethylene "
+"feed developing. `Westerhuis, Kourti and MacGregor (1998) "
+"<https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-pca-and-pls-"
+"models>`_ show that consensus PCA and multiblock PLS can be calculated from an ordinary PCA or PLS"
+" when the variables are scaled the same way. `Qin, Valle and Piovoso (2001) "
+"<https://literature.learnche.org/item/165/on-unifying-multiblock-analysis-with-application-to-"
+"decentralized-process-monitoring>`_ use that equivalence to compute block and variable "
+"contributions to SPE and :math:`T^2` from an ordinary model, on an industrial polyester film "
+"process."
+msgstr ""
+"在有多个单元的工厂中，可以按单元把变量分组，每个单元一个数据块，这样控制图不仅能指出变量，还能指出单元。\\ `MacGregor 等人（1994） "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`__ 为一个模拟的管式 LDPE 反应器的每个区段以及整个反应器建立了多块（\\ *multiblock*\\ ）PLS 控制图。PLS 习题中使用的 :ref:`LDPE 数据集"
+" <LVM-LDPE-case-study>`\\ 的网站指向这篇论文；该数据集 54 行中的最后 4 行显示，乙烯进料中正在出现一种杂质。\\ `Westerhuis、Kourti 和 "
+"MacGregor（1998） <https://literature.learnche.org/item/95/analysis-of-multiblock-and-hierarchical-"
+"pca-and-pls-models>`__ 证明，当变量的缩放方式相同时，共识 PCA（\\ *consensus PCA*\\ ）和多块 PLS 可以由普通的 PCA 或 PLS "
+"计算出来。\\ `Qin、Valle 和 Piovoso（2001） <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`__ "
+"利用这种等价关系，在一个工业聚酯薄膜过程上，由普通模型计算各数据块和各变量对 SPE 和 :math:`T^2` 的贡献。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"An alarm on :math:`T^2` or SPE is one number computed from every tag, so it says that the process "
+"has moved but not which tags moved. `Miller, Swanson and Heckler (1998) "
+"<https://literature.learnche.org/item/78/contribution-plots-a-missing-link-in-multivariate-"
+"quality-control>`_ call this a missing link in multivariate quality control, and propose "
+"contribution plots for an individual score and for the residual. The :math:`T^2` contributions "
+"used at the :ref:`flotation alarm <APPS_multivariate_monitoring_contribution>` add the score "
+"contributions over the components, each weighted by its score divided by the score's variance. "
+"`Alvarez, Brandolin and Sánchez (2007) <https://literature.learnche.org/item/21/on-the-variable-"
+"contributions-to-the-d-statistic>`_ split the D-statistic, computed in the original variables "
+"rather than in the scores, into one contribution per variable, which avoids choosing a number of "
+"components, and explain what a negative contribution means. Hotelling's :math:`T^2` is a squared "
+"Mahalanobis distance, and `De Maesschalck, Jouan-Rimbaud and Massart (2000) "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_ set out that distance in the "
+"original variables and in the space of the principal components."
+msgstr ""
+":math:`T^2` 或 SPE 的报警是由所有变量计算出的一个数值，因此它说明过程发生了变动，但不说明是哪些变量变动了。\\ `Miller、Swanson 和 Heckler（1998） "
+"<https://literature.learnche.org/item/78/contribution-plots-a-missing-link-in-multivariate-"
+"quality-control>`__ 把这称为多变量质量控制中缺失的一环，并提出了针对单个得分和残差的贡献图。在\\ :ref:`浮选报警 "
+"<APPS_multivariate_monitoring_contribution>`\\ 处使用的 :math:`T^2` "
+"贡献，是把各成分的得分贡献相加，每个得分贡献的权重是该得分除以其方差。\\ `Alvarez、Brandolin 和 Sánchez（2007） "
+"<https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-statistic>`__ "
+"把用原始变量而不是用得分计算的 D 统计量拆分为每个变量一个贡献，这样就不必选择成分的个数；他们还解释了负的贡献意味着什么。Hotelling :math:`T^2` 是马氏距离（\\ "
+"*Mahalanobis distance*\\ ）的平方，\\ `De Maesschalck、Jouan-Rimbaud 和 Massart（2000） "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`__ 阐述了在原始变量空间和主成分空间中的这种距离。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"A contribution plot names the tags that moved with a fault, not which fault it was. `Yoon and "
+"MacGregor (2001) <https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-"
+"statistical-models-part-i-using-steady-state-fault-signatures>`_ add data from past faults: each "
+"known fault is stored as a direction in the model space and in the residual space, and a new fault"
+" is isolated by the angles between its direction and those in the library. `Yoon and MacGregor "
+"(2000) <https://literature.learnche.org/item/89/statistical-and-causal-model-based-approaches-to-"
+"fault-detection-and-isolation>`_ compare these models from historical data with causal models from"
+" first principles or plant tests, and find that the two approaches differ mainly in the model and "
+"data they are built from, with complementary strengths. Both papers use a simulated continuous "
+"stirred-tank reactor."
+msgstr ""
+"贡献图指出的是与故障一起变动的变量，而不是发生了哪一种故障。\\ `Yoon 和 MacGregor（2001） "
+"<https://literature.learnche.org/item/90/fault-diagnosis-with-multivariate-statistical-models-"
+"part-i-using-steady-state-fault-signatures>`__ "
+"加入了来自以往故障的数据：每种已知的故障都作为模型空间中的一个方向和残差空间中的一个方向保存下来，新的故障则根据它的方向与故障库中各方向之间的夹角来识别。\\ `Yoon 和 "
+"MacGregor（2000） <https://literature.learnche.org/item/89/statistical-and-causal-model-based-"
+"approaches-to-fault-detection-and-isolation>`__ "
+"把这些由历史数据得到的模型与由第一性原理或工厂试验得到的因果模型进行了比较，发现两种方法的主要区别在于建立时所用的模型和数据，并且各有互补的优势。两篇论文都使用了一个模拟的连续搅拌釜反应器。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"The same models serve troubleshooting from historical data, where nothing is monitored on-line. "
+"`Skagerberg, MacGregor and Kiparissides (1992) "
+"<https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-"
+"polyethylene-reactors>`_ use PLS on a simulated LDPE process to relate the process variables to "
+"each other, to build multivariate control charts, and to build :ref:`inferential models "
+"<APPS_soft_sensors>`. `García-Muñoz and co-workers (2003) "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_ use plant data from an industrial batch dryer to find why its product "
+"often missed the quality specification; the :ref:`batch dryer case study <APPS_batch_case_fmc>` is"
+" built on those data."
+msgstr ""
+"同样的模型也可以用来根据历史数据进行故障排查，这时没有任何在线监控。\\ `Skagerberg、MacGregor 和 Kiparissides（1992） "
+"<https://literature.learnche.org/item/27/multivariate-data-analysis-applied-to-low-density-"
+"polyethylene-reactors>`__ 把 PLS 用于一个模拟的 LDPE 过程，以建立过程变量之间的关系、建立多变量控制图，并建立\\ :ref:`推断模型 "
+"<APPS_soft_sensors>`\\ 。\\ `García-Muñoz 等人（2003） "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__ 利用一台工业批次干燥器的工厂数据，查找其产品经常达不到质量规格的原因；\\ :ref:`批次干燥器案例研究 "
+"<APPS_batch_case_fmc>`\\ 就是以这些数据为基础的。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Running such a system on a plant raises questions that a simulation does not. `Kourti (2002) "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_ reviews on-line systems on large industrial processes, with the pitfalls at "
+"each stage from data acquisition through modelling to on-line use. `Kourti (2003) "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_ covers batch "
+"operations and the startups and grade changes of continuous plants, where the tags are related "
+"over time as well as to each other, and how such data should be stored. `Kourti (2005) "
+"<https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-process-"
+"control-and-multivariate-statistical-process-control-in-industry>`_ shows that compressing and "
+"reconstructing each tag on its own can create correlations that the process does not have. "
+"`Miletic and co-workers (2004) <https://literature.learnche.org/item/18/an-industrial-perspective-"
+"on-implementing-on-line-applications-of-multivariate-statistics>`_ draw on their own on-line "
+"installations to set out the technical and non-technical factors in building an application that "
+"stays in use."
+msgstr ""
+"在工厂中运行这样的系统，会遇到模拟中不会出现的问题。\\ `Kourti（2002） <https://literature.learnche.org/item/87/process-"
+"analysis-and-abnormal-situation-detection-from-theory-to-practice>`__ "
+"综述了大型工业过程上的在线系统，以及从数据采集、建模到在线使用的每个阶段中容易出现的问题。\\ `Kourti（2003） "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`__ "
+"讨论了批次操作，以及连续工厂的开车和牌号切换，在这些情形下，变量不仅彼此相关，而且在时间上也相关；文中还讨论了应当如何存储这类数据。\\ `Kourti（2005） "
+"<https://literature.learnche.org/item/88/application-of-latent-variable-methods-to-process-"
+"control-and-multivariate-statistical-process-control-in-industry>`__ "
+"表明，对每个变量单独进行压缩和重构，可能会产生过程中并不存在的相关。\\ `Miletic 等人（2004） "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`__ 根据他们自己的在线应用，阐述了建立一个能够持续使用的应用所涉及的技术因素和非技术因素。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Further reading"
+msgstr "延伸阅读"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Foundational MSPC papers"
+msgstr "MSPC 的基础论文"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"James V. Kresta, John F. MacGregor and Thomas E. Marlin, \"`Multivariate statistical monitoring of"
+" process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`_\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+msgstr ""
+"James V. Kresta, John F. MacGregor and Thomas E. Marlin, \"`Multivariate statistical monitoring of"
+" process operating performance <https://literature.learnche.org/item/9/multivariate-statistical-"
+"monitoring-of-process-operating-performance>`__\", *Canadian Journal of Chemical Engineering*, "
+"**69**, 35-47, 1991."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor and Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`_\", *Control Engineering Practice*, **3**, 403-414, 1995."
+msgstr ""
+"John F. MacGregor and Theodora Kourti, \"`Statistical process control of multivariate processes "
+"<https://literature.learnche.org/item/16/statistical-process-control-of-multivariate-"
+"processes>`__\", *Control Engineering Practice*, **3**, 403-414, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`_\", *Chemometrics and Intelligent"
+" Laboratory Systems*, **28**, 3-21, 1995."
+msgstr ""
+"Theodora Kourti and John F. MacGregor, \"`Process analysis, monitoring and diagnosis using "
+"multivariate projection methods <https://literature.learnche.org/item/31/process-analysis-"
+"monitoring-and-diagnosis-using-multivariate-projection-methods>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **28**, 3-21, 1995."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti and John F. MacGregor, \"`Multivariate SPC methods for process and product "
+"monitoring <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`_\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+msgstr ""
+"Theodora Kourti and John F. MacGregor, \"`Multivariate SPC methods for process and product "
+"monitoring <https://literature.learnche.org/item/81/multivariate-spc-methods-for-process-and-"
+"product-monitoring>`__\", *Journal of Quality Technology*, **28**, 409-428, 1996."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`_\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+msgstr ""
+"Johan A. Westerhuis, Theodora Kourti and John F. MacGregor, \"`Analysis of multiblock and "
+"hierarchical PCA and PLS models <https://literature.learnche.org/item/95/analysis-of-multiblock-"
+"and-hierarchical-pca-and-pls-models>`__\", *Journal of Chemometrics*, **12**, 301-321, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`_\", *IEEE Control Systems*, **22**, 10-25, 2002."
+msgstr ""
+"Theodora Kourti, \"`Process analysis and abnormal situation detection: From theory to practice "
+"<https://literature.learnche.org/item/87/process-analysis-and-abnormal-situation-detection-from-"
+"theory-to-practice>`__\", *IEEE Control Systems*, **22**, 10-25, 2002."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`_\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+msgstr ""
+"Theodora Kourti, \"`Abnormal situation detection, three-way data and projection methods; robust "
+"data archiving and modeling for industrial applications "
+"<https://literature.learnche.org/item/120/abnormal-situation-detection-three-way-data-and-"
+"projection-methods-robust-data-archiving-and-modeling-for-industrial-applications>`__\", *Annual "
+"Reviews in Control*, **27**, 131-139, 2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`_\", *International Journal of Adaptive Control and Signal Processing*, **19**, 213-246,"
+" 2005."
+msgstr ""
+"Theodora Kourti, \"`Application of latent variable methods to process control and multivariate "
+"statistical process control in industry <https://literature.learnche.org/item/88/application-of-"
+"latent-variable-methods-to-process-control-and-multivariate-statistical-process-control-in-"
+"industry>`__\", *International Journal of Adaptive Control and Signal Processing*, **19**, "
+"213-246, 2005."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Fault detection and diagnosis"
+msgstr "故障检测与诊断"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`_\", *AIChE Journal*, **46**, 1813-1824, 2000."
+msgstr ""
+"Seongkyu Yoon and John F. MacGregor, \"`Statistical and causal model-based approaches to fault "
+"detection and isolation <https://literature.learnche.org/item/89/statistical-and-causal-model-"
+"based-approaches-to-fault-detection-and-isolation>`__\", *AIChE Journal*, **46**, 1813-1824, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Seongkyu Yoon and John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part "
+"I: Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-"
+"with-multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`_\", *Journal of "
+"Process Control*, **11**, 387-400, 2001."
+msgstr ""
+"Seongkyu Yoon and John F. MacGregor, \"`Fault diagnosis with multivariate statistical models part "
+"I: Using steady state fault signatures <https://literature.learnche.org/item/90/fault-diagnosis-"
+"with-multivariate-statistical-models-part-i-using-steady-state-fault-signatures>`__\", *Journal of"
+" Process Control*, **11**, 387-400, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Paige Miller, Ronald E. Swanson and Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`_\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+msgstr ""
+"Paige Miller, Ronald E. Swanson and Charles E. Heckler, \"`Contribution plots: A missing link in "
+"multivariate quality control <https://literature.learnche.org/item/78/contribution-plots-a-"
+"missing-link-in-multivariate-quality-control>`__\", *Applied Mathematics and Computer Science*, "
+"**8**, 775-792, 1998."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carlos R. Alvarez, Adriana Brandolin and Mabel C. Sánchez, \"`On the variable contributions to the"
+" D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`_\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+msgstr ""
+"Carlos R. Alvarez, Adriana Brandolin and Mabel C. Sánchez, \"`On the variable contributions to the"
+" D-statistic <https://literature.learnche.org/item/21/on-the-variable-contributions-to-the-d-"
+"statistic>`__\", *Chemometrics and Intelligent Laboratory Systems*, **88**, 189-196, 2007."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud and D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`_\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+msgstr ""
+"Roy De Maesschalck, Delphine Jouan-Rimbaud and D. Luc Massart, \"`The Mahalanobis distance "
+"<https://literature.learnche.org/item/67/the-mahalanobis-distance>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **50**, 1-18, 2000."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Joe Qin, Sergio Valle and Michael J. Piovoso, \"`On unifying multiblock analysis with application "
+"to decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`_\", *Journal of "
+"Chemometrics*, **15**, 715-742, 2001."
+msgstr ""
+"Joe Qin, Sergio Valle and Michael J. Piovoso, \"`On unifying multiblock analysis with application "
+"to decentralized process monitoring <https://literature.learnche.org/item/165/on-unifying-"
+"multiblock-analysis-with-application-to-decentralized-process-monitoring>`__\", *Journal of "
+"Chemometrics*, **15**, 715-742, 2001."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Industrial troubleshooting case studies"
+msgstr "工业故障排查案例研究"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Bert Skagerberg, John F. MacGregor and Costas Kiparissides, \"`Multivariate data analysis applied "
+"to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`_\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+msgstr ""
+"Bert Skagerberg, John F. MacGregor and Costas Kiparissides, \"`Multivariate data analysis applied "
+"to low-density polyethylene reactors <https://literature.learnche.org/item/27/multivariate-data-"
+"analysis-applied-to-low-density-polyethylene-reactors>`__\", *Chemometrics and Intelligent "
+"Laboratory Systems*, **14**, 341-356, 1992."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, \"`Process "
+"monitoring and diagnosis by multiblock PLS methods "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`_\", *AIChE Journal*, **40**, 826-838, 1994."
+msgstr ""
+"John F. MacGregor, Christiane M. Jaeckle, Costas Kiparissides and M. Koutoudi, \"`Process "
+"monitoring and diagnosis by multiblock PLS methods "
+"<https://literature.learnche.org/item/29/process-monitoring-and-diagnosis-by-multiblock-pls-"
+"method>`__\", *AIChE Journal*, **40**, 826-838, 1994."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`_\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+msgstr ""
+"Salvador García-Muñoz, Theodora Kourti, John F. MacGregor, Arthur G. Mateos and Gerald Murphy, "
+"\"`Troubleshooting of an industrial batch process using multivariate methods "
+"<https://literature.learnche.org/item/24/troubleshooting-of-an-industrial-batch-process-using-"
+"multivariate-methods>`__\", *Industrial and Engineering Chemistry Research*, **42**, 3592-3601, "
+"2003."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik and Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`_\", *Journal of Process Control*, **14**, 821-836, 2004."
+msgstr ""
+"Ivan Miletic, Shannon Quinn, Michael Dudzic, Vit Vaculik and Marc Champagne, \"`An industrial "
+"perspective on implementing on-line applications of multivariate statistics "
+"<https://literature.learnche.org/item/18/an-industrial-perspective-on-implementing-on-line-"
+"applications-of-multivariate-statistics>`__\", *Journal of Process Control*, **14**, 821-836, "
+"2004."
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid "Theses (McMaster University)"
+msgstr "学位论文（McMaster University）"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`_, Masters thesis, 1991."
+msgstr ""
+"Carol F. Slama, `Multivariate statistical analysis of data from an industrial fluidized catalytic "
+"cracking process using PCA and PLS <https://literature.learnche.org/item/59/multivariate-"
+"statistical-analysis-of-data-from-an-industrial-fluidized-catalytic-cracking-process-using-pca-"
+"and-pls>`__\\ ，硕士论文，1991。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`_, Ph.D thesis, 2000."
+msgstr ""
+"Carl Duchesne, `Improvement of processes and product quality through multivariate data analysis "
+"<https://literature.learnche.org/item/46/improvement-of-processes-and-product-quality-through-"
+"multivariate-data-analysis>`__\\ ，博士论文，2000。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`_, "
+"Ph.D thesis, 2006."
+msgstr ""
+"François Yacoub, `Learning from data using latent variable methods "
+"<https://literature.learnche.org/item/112/learning-from-data-using-latent-variable-methods>`__\\ "
+"，博士论文，2006。"
+
+#: product-development-product-improvement/multivariate-process-monitoring.rst
+msgid ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`_, Masters thesis, 2011."
+msgstr ""
+"Emily Nichols, `Latent variable methods: Case studies in the food industry "
+"<https://literature.learnche.org/item/113/latent-variable-methods-case-studies-in-the-food-"
+"industry>`__\\ ，硕士论文，2011。"

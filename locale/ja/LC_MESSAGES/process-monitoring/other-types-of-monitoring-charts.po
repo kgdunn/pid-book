@@ -1,0 +1,62 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "Other types of monitoring charts"
+msgstr "そのほかの種類の管理図"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid "You may encounter other charts in practice:"
+msgstr "実務では、ほかの管理図に出会うこともあります。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *S chart* is for monitoring the subgroup's standard deviation. Take the group of :math:`n` "
+"samples and show their standard deviation on a Shewhart-type chart. The limits for the chart are "
+"calculated using similar correction factors as were used in the derivation for the "
+":math:`\\overline{x}` Shewhart chart. This chart has a LCL :math:`\\geq 0`."
+msgstr ""
+"**S 管理図**\\ は、群の標準偏差を監視するためのものです。\\ :math:`n` 個のサンプルからなる群を取り、その標準偏差をシューハート型の管理図に示します。この管理図の限界は、\\ "
+":math:`\\overline{x}` のシューハート管理図の導出で使ったのと同じような補正係数を使って計算します。この管理図の LCL は :math:`\\geq 0` です。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *R chart* was a precursor for the *S chart*, where the *R* stands for range, the subgroup's "
+"maximum minus minimum. It was used when charting was done manually, as standard deviations were "
+"tedious to calculate by hand."
+msgstr ""
+"**R 管理図**\\ は **S 管理図**\\ の前身です。\\ *R* は範囲（\\ *range*\\ "
+"）、すなわち、群の最大値から最小値を引いた値を表します。標準偏差を手で計算するのは手間がかかったので、管理図を手作業で描いていた時代に使われていました。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *np chart* and *p chart* are used when monitoring the proportion of defective items using a "
+"pass/fail criterion. The *np chart* plots the number of defective items in samples of a constant "
+"size :math:`n`; the *p chart* plots the fraction of defective items, and allows the sample size to"
+" vary. Both charts are derived using the binomial distribution."
+msgstr ""
+"**np 管理図**\\ と **p 管理図**\\ は、合格/不合格の基準を使って、不良品の比率を監視するときに使います。\\ **np 管理図**\\ には、一定の大きさ :math:`n` "
+"の標本に含まれる不良品の数を描きます。\\ **p 管理図**\\ には、不良品の割合を描き、標本の大きさは変わってもかまいません。どちらの管理図も、二項分布を使って導かれます。"
+
+#: process-monitoring/other-types-of-monitoring-charts.rst
+msgid ""
+"The *exponentially weighted moving variance* (EWMV) chart is an excellent chart for monitoring for"
+" an increase in product variability. Like the :math:`\\lambda` from an EWMA chart, the EWMV also "
+"has a sliding parameter that can balance current information and historical information to trade-"
+"off sensitivity. More information is available in the paper by J.F. MacGregor, and T.J. Harris, "
+"\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`_\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993."
+msgstr ""
+"**指数加重移動分散**\\ （EWMV、\\ *exponentially weighted moving variance*\\ "
+"）管理図は、製品のばらつきが大きくなっていないかを監視するのに非常に適しています。EWMA 管理図の :math:`\\lambda` と同じように、EWMV "
+"にも連続的に調整できるパラメーターがあり、現在の情報と過去の情報の釣り合いをとって、感度のトレードオフを調整できます。詳しくは、J.F. MacGregor と T.J. Harris "
+"の論文、\"`The Exponentially Weighted Moving Variance "
+"<https://doi.org/10.1080/00224065.1993.11979433>`__\", *Journal of Quality Technology*, **25**, p "
+"106-118, 1993 を参照してください。"

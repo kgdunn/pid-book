@@ -1,0 +1,271 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "The industrial practice of process monitoring"
+msgstr "过程监控的工业实践"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The preceding sections of the book are only intended to give an overview of the concepts of "
+"process monitoring. As you move into an industrial environment you will find there are many such "
+"systems already in place. Higher levels of management track statistics from a different point of "
+"view, often summarizing data from an entire plant, geographic region, or country. The techniques "
+"learned in this book, while focusing mainly on unit operations, are equally applicable though to "
+"data from a plant, region, or country."
+msgstr ""
+"本书前面各节只是概述过程监控的概念。当您进入工业环境时，会发现已经有许多这样的系统在运行。较高层的管理者从不同的角度跟踪统计数据，往往对来自整个工厂、某个地理区域或国家的数据进行概括。本书所介绍的技术虽然主要针对单元操作，但同样适用于来自工厂、区域或国家的数据。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You may come across systems called dashboards, which are often part of :index:`enterprise resource"
+" planning` (ERP) systems. These dashboards are supposed to monitor the pulse of a company and are "
+"tracked like any other monitoring chart discussed above. Another area is called :index:`business "
+"intelligence` (BI) systems. These typically track sales and other financial information."
+msgstr ""
+"您可能会遇到称为仪表板（\\ *dashboard*\\ ）的系统，它们往往是\\ :index:`企业资源计划 <enterprise resource planning>`\\ （ERP，\\"
+" *enterprise resource planning*\\ ）系统的一部分。这些仪表板用来监测公司的运行状况，其跟踪方式与前面讨论的任何控制图一样。另一个领域是\\ "
+":index:`商业智能 <business intelligence>`\\ （BI，\\ *business intelligence*\\ ）系统，它们通常跟踪销售信息和其他财务信息。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Yet another acronym is the :index:`KPI <see: KPI; key performance indicator>`, :index:`key "
+"performance indicator`, which is a summary variable, such as profit per hour, or energy cost per "
+"unit of production. These are often monitored and acted on by site managers on a daily or weekly "
+"basis. Sites in a global company with the worst KPIs receive the greatest scrutiny."
+msgstr ""
+"还有一个缩写是 :index:`KPI <see: KPI; key performance indicator>`\\ ，即\\ :index:`关键绩效指标 <key performance "
+"indicator>`\\ （\\ *key performance indicator*\\ "
+"）。它是一个概括性的变量，例如每小时利润或单位产量的能源成本。厂区经理往往每天或每周监测这些指标，并据此采取行动。在全球性公司中，KPI 最差的厂区受到的审查最严格。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"But at the unit operation and plant level, you will likely find the hardest part of getting a "
+"monitoring chart implemented is the part where you need access to the data. Getting data out of "
+"most database systems is not easy."
+msgstr "但在单元操作和工厂层面，您很可能会发现，实施控制图最困难的部分是获取数据。从大多数数据库系统中取出数据并不容易。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"It is critical that your monitoring chart display the quantity as close to real-time as possible. "
+"It is almost as if the monetary value of the information in a monitoring chart decays "
+"exponentially from the time an event occurs. It is hard to diagnose and correct a problem detected"
+" yesterday, and harder still if the problem occurred last week or month."
+msgstr ""
+"控制图所显示的量必须尽可能接近实时，这一点至关重要。从事件发生的那一刻起，控制图中信息的经济价值几乎就像按指数规律衰减一样。昨天检测到的问题很难诊断和纠正，如果问题发生在上周或上个月，就更难了。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"You will also realize that good operator training to interpret and act on the monitoring chart is "
+"time-consuming; operators are often cycled between different units or plants, so frequent re-"
+"training is required. Concepts from the :ref:`data visualization <SECTION-data-visualization>` "
+"section are helpful to minimize training effort - make sure the online plots contain the right "
+"level of information, without clutter, so they can be acted on accurately."
+msgstr ""
+"您还会认识到，对操作人员进行良好的培训，使他们能够解读控制图并据此采取行动，是很费时间的；操作人员往往在不同的装置或工厂之间轮换，因此需要经常重新培训。\\ :ref:`数据可视化 "
+"<SECTION-data-visualization>`\\ 部分的概念有助于尽量减少培训的工作量：要确保在线显示的图包含适当程度的信息，并且不杂乱，使操作人员能够据此准确地采取行动。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Another side effect of large quantities of data is that you will have to work with IT groups to "
+"manipulate large chunks of data on dedicated networks, separate from the rest of the plant. The "
+"last thing you want to be responsible for is clogging the company network with your traffic. Many "
+"plants have a \"production\" network running in parallel to the \"corporate\" network. The "
+"production network carries real-time data, images from cameras and so forth, while the company "
+"network carries office email and web traffic."
+msgstr ""
+"数据量很大的另一个附带后果是，您必须与 IT "
+"部门合作，在与工厂其他部分分开的专用网络上处理大块的数据。您一定不希望因为自己的数据流量而造成公司网络拥堵。许多工厂都有一个“生产”网络，与“公司”网络并行运行。生产网络传输实时数据、摄像机图像等，而公司网络传输办公电子邮件和网页流量。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Approach to implement a monitoring chart in an industrial setting"
+msgstr "在工业环境中实施控制图的方法"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Here is some general guidance; feel free to adjust the steps as required for your unique "
+"situation."
+msgstr "下面是一些一般性的指导；请根据您的具体情况对各步骤作必要的调整。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Identify the variable(s) to monitor. Make sure each variable shows different, uncorrelated "
+"phenomena to avoid redundancy. If unsure which variables to select, use a :ref:`multivariate "
+"monitoring system <LVM_monitoring>`."
+msgstr "确定要监控的变量。确保每个变量显示的是不同的、不相关的现象，以避免冗余。如果不确定应选择哪些变量，请使用\\ :ref:`多变量监控系统 <LVM_monitoring>`\\ 。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Retrieve historical data from your computer systems, or lab data, or paper records."
+msgstr "从计算机系统、实验室数据或纸质记录中取得历史数据。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Import the data and just plot it. Do you see any time trends, outliers, spikes, missing data gaps?"
+" Investigate these (to learn more about your process), but then remove them to create the phase 1 "
+"data set."
+msgstr "导入数据，先直接作图。您是否看到时间趋势、异常值、尖峰或缺失数据造成的空缺？对它们进行调查（以便更多地了解您的过程），然后将其剔除，形成阶段 1 的数据集。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Locate any regions of data which are from generally stable operation. Remove spikes and outliers "
+"that will bias your control limits calculations. In other words, find regions of common-cause "
+"operation."
+msgstr "找出大体上来自稳定运行的数据区段。剔除会使控制限的计算产生偏差的尖峰和异常值。换句话说，就是找出只有普通原因的运行区段。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Split your phase 1 data into say a 60% and 40% split. Set aside 40% of the cleaned portion to use "
+"as phase 1 testing data later on. Keep the data from outliers, spikes and unstable process "
+"operation aside as another testing data set (to ensure that these problems are actually "
+"detectable)."
+msgstr ""
+"把阶段 1 的数据划分为例如 60% 和 40% 两部分。把清理后数据的 40% 留出来，以后用作阶段 1 "
+"的测试数据。把含有异常值、尖峰和不稳定过程运行的数据另外保留，作为另一个测试数据集（以确保这些问题确实能够被检测出来）。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Using the cleaned 60% portion, estimate limits that you would expect to contain this stable region"
+" of operation just by looking at the plots."
+msgstr "利用清理后的 60% 的数据，仅通过观察图形，估计您认为能够包含这一稳定运行区段的限值。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"On the 60% portion, calculate preliminary control limits (UCL, LCL), using the formulas shown in "
+"this section. They should agree with limits in the previous step."
+msgstr "对这 60% 的数据，用本节给出的公式计算初步的控制限（UCL、LCL）。它们应当与上一步得到的限值一致。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"How does your chart work? Test your chart on the 40% cleaned portion. These testing data should "
+"not raise many alarms. Any alarms raised will be type I errors, so you can quantify your type I "
+"error rate from the fraction of false alarms raised."
+msgstr "您的控制图效果如何？用清理后的 40% 的数据测试控制图。这些测试数据不应引发很多报警。由它们引发的任何报警都是 I 型错误，因此可以根据误报所占的比例，量化 I 型错误率。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test your chart on the unusual data you found earlier. You can quantify the type II error by "
+"counting the fraction of this bad data that went undetected by your chart."
+msgstr "用前面找出的异常数据测试控制图。计算这些不良数据中未被控制图检测出来的比例，就可以量化 II 型错误。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Adjust the limits and monitoring chart parameters (e.g. :math:`\\lambda`) if necessary, to achieve"
+" the required type I and type II balance that is acceptable to your operation staff.  You may even"
+" have to resort to using a different chart, or monitoring based on a different variable."
+msgstr ""
+"必要时调整限值和控制图的参数（例如 :math:`\\lambda`\\ ），以达到操作人员能够接受的 I 型错误与 II "
+"型错误之间的平衡。您甚至可能不得不改用另一种控制图，或者改为监控另一个变量。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Test the chart on your desktop computer for a couple of days. When you detect an unusual event, go"
+" and check with the process operators and verify the event. Would they have reacted to it, had "
+"they known about it?  Or, would this have been a false alarm?  You may need to refine your limits,"
+" or the value you are plotting again."
+msgstr ""
+"在您的台式计算机上对控制图进行几天的测试。检测到不寻常的事件时，去向过程操作人员核实该事件。如果他们当时知道这件事，会不会采取行动？还是说，这会是一次误报？您可能需要再次改进限值，或改进所绘制的量。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Remember that this form of charting is not an expert system - it will not diagnose problems: you "
+"have to use your engineering knowledge by looking at patterns in the chart, and use knowledge of "
+"other process events."
+msgstr "请记住，这种控制图不是专家系统，它不会诊断问题：您必须运用工程知识，观察图中的模式，并结合对过程中其他事件的了解。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Demonstrate the system to your colleagues and manager. But show them economic estimates of the "
+"value of early detection. They are usually not interested in the plots alone, so convert the "
+"statistics into monetary values. For example, dollars saved if we had detected that problem in "
+"real-time, rather than waiting till later."
+msgstr ""
+"向您的同事和经理演示该系统，同时要向他们展示及早发现问题所具有的经济价值的估计值。他们通常不会只对图感兴趣，因此要把统计数据换算成金额。例如，如果能够实时检测到那个问题，而不是等到以后才发现，可以节省多少美元。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Installation and operator training will take time. This assumes that you have real-time data "
+"acquisition systems and real-time processing systems in place - most companies do. You will have "
+"to work with your company's IT staff to get this implemented."
+msgstr "安装系统和培训操作人员需要时间。这里假设您已经有实时数据采集系统和实时处理系统，大多数公司都有。您必须与公司的 IT 人员合作，才能实施该系统。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Listen to your operators for what they want to see. Use principles of :ref:`good data "
+"visualization <SECTION-data-visualization>` to reduce unnecessary information. Make your plots "
+"interactive - if you click on an unusual point it should \"drill-down\" and give you more details "
+"and historical context."
+msgstr ""
+"听取操作人员的意见，了解他们希望看到什么。运用\\ :ref:`良好的数据可视化 <SECTION-data-visualization>`\\ "
+"的原则，减少不必要的信息。使图具有交互功能：点击一个不寻常的点时，应能“向下钻取”（\\ *drill-down*\\ ），给出更多的细节和历史背景。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Future monitoring charts are easier to get going, once the first system is in place."
+msgstr "第一个系统就位之后，以后的控制图就更容易投入使用。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid "Industrial case study"
+msgstr "工业案例研究"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"ArcelorMittal Dofasco's steel mill in Hamilton, Ontario has used multivariate process monitoring "
+"tools in many areas of their plant for decades now. One of their most successful applications is "
+"that applied to their casting operation. In this section we only focus on the application; the "
+"sort of multivariate calculations used by this system are discussed :ref:`later on "
+"<SECTION_latent_variable_modelling>`."
+msgstr ""
+"ArcelorMittal Dofasco "
+"位于安大略省汉密尔顿的钢铁厂，在工厂的许多区域使用多变量过程监控工具已有数十年。其中最成功的应用之一是在连铸作业中的应用。本节只关注应用本身；该系统所用的这类多变量计算，将在\\ :ref:`后面"
+" <SECTION_latent_variable_modelling>`\\ 讨论。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"The computer screenshot shows the monitoring system, called Caster SOS (Stable Operation "
+"Supervisor), which is followed by the operators. There are several charts on the screen: two "
+"charts, called \"Stability Index 1\" and \"Stability Index 2\", are one-sided monitoring charts. "
+"Notice the warning limits and the action limits. In the middle is a two-sided chart. A wealth of "
+"information is presented on the screen - their design was heavily influenced and iterated on "
+"several times, working with the *operators*. The screen shot is used with permission of Dr. John "
+"MacGregor."
+msgstr ""
+"计算机屏幕截图显示的是操作人员所使用的监控系统，称为 Caster SOS（Stable Operation Supervisor，稳定运行监督系统）。屏幕上有几张图：其中名为 "
+"\"Stability Index 1\" 和 \"Stability Index "
+"2\"（稳定性指数）的两张图是单侧控制图。请注意其中的警告限和行动限。中间是一张双侧控制图。屏幕上显示了大量的信息；其设计是与\\ **操作人员**\\ "
+"一起完成的，深受他们的影响，并经过了多次反复修改。屏幕截图经 Dr. John MacGregor 许可使用。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Screenshot of the Caster SOS operator screen: two stability-index charts with warning and action "
+"limits above a display of the mould level and a grid of numbered readings"
+msgstr "Caster SOS 操作人员屏幕的截图：两张带有警告限和行动限的稳定性指数图，下方是结晶器液位的显示和一组带编号的读数"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"A monitoring system can have a large economic value. The ArcelorMittal example above was "
+"introduced around 1997. The calculations required by this system are complex - however the "
+"computer system performs them in near real-time, allowing the operators to take corrective action "
+"within a few seconds. The data show a significant reduction in breakouts since 1997 (*used with "
+"permission of Dr. John MacGregor*)."
+msgstr ""
+"监控系统可以具有很大的经济价值。上面 ArcelorMittal 的例子大约是在 1997 "
+"年引入的。该系统所需的计算很复杂，但计算机系统能够近乎实时地完成这些计算，使操作人员可以在几秒钟内采取纠正措施。数据显示，自 1997 年以来，漏钢（\\ *breakout*\\ "
+"）的次数显著减少（\\ **经 Dr. John MacGregor 许可使用**\\ ）。"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"Breakouts per year from 1988 to 2006: between 8 and 23 a year before multivariate monitoring began"
+" in 1997, and 9 or fewer a year from then on"
+msgstr "1988 年至 2006 年每年的漏钢次数：在 1997 年开始多变量监控之前，每年在 8 到 23 次之间；从那时起，每年 9 次或更少"
+
+#: process-monitoring/the-industrial-practice-of-process-monitoring.rst
+msgid ""
+"By the company's own figures, given in a conference presentation, each breakout costs around "
+"$200,000 to $500,000 in process shutdowns and equipment damage. The savings are therefore in the "
+"millions of dollars per year."
+msgstr "根据该公司在一次会议报告中给出的数字，每次漏钢因过程停车和设备损坏而造成的损失约为 200,000 到 500,000 美元。因此，每年节省的金额达数百万美元。"

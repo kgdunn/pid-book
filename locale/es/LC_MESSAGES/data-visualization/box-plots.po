@@ -1,0 +1,311 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data-visualization/box-plots.rst
+msgid "Box plots"
+msgstr "Diagramas de caja"
+
+#: data-visualization/box-plots.rst
+msgid ""
+":index:`Box plots <pair: box plot; visualization>` are an efficient summary of one variable "
+"(univariate chart), but can also be used effectively to compare variables that are in the same "
+"units of measurement."
+msgstr ""
+"Los :index:`diagramas de caja <pair: box plot; visualization>` son un resumen eficiente de una "
+"variable (gráfico univariante), pero también se pueden usar con eficacia para comparar variables "
+"que tienen las mismas unidades de medida."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The box plot is built around the so-called :index:`five-number summary <pair: five-number summary;"
+" box plot>` of a univariate data series:"
+msgstr ""
+"El diagrama de caja se construye a partir del llamado :index:`resumen de cinco números <pair: "
+"five-number summary; box plot>` de una serie de datos univariante:"
+
+#: data-visualization/box-plots.rst
+msgid "Minimum sample value"
+msgstr "Valor mínimo de la muestra"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"25th `percentile <https://en.wikipedia.org/wiki/Percentile>`_ (1st `quartile "
+"<https://en.wikipedia.org/wiki/Quartile>`_)"
+msgstr ""
+"`Percentil <https://en.wikipedia.org/wiki/Percentile>`__ 25 (1.er `cuartil "
+"<https://en.wikipedia.org/wiki/Quartile>`__)"
+
+#: data-visualization/box-plots.rst
+msgid "50th percentile (median)"
+msgstr "Percentil 50 (mediana)"
+
+#: data-visualization/box-plots.rst
+msgid "75th percentile (3rd quartile)"
+msgstr "Percentil 75 (3.er cuartil)"
+
+#: data-visualization/box-plots.rst
+msgid "Maximum sample value"
+msgstr "Valor máximo de la muestra"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The 25th percentile is the value below which 25% of the observations in the sample are found. The "
+"box spans from the 25th percentile (the box's lower edge) to the 75th percentile (the box's upper "
+"edge). The distance between those two edges, from the 1st to the 3rd quartile, is known as the "
+":index:`interquartile range (IQR) <pair: interquartile range; box plot>`. The IQR is a measure of "
+"the data's spread, playing a similar role to the standard deviation, but it is less influenced by "
+"extreme values. In the simplest form of the plot the whiskers span the entire data range, from "
+"minimum to maximum; most software packages instead draw the whiskers by the convention described "
+"at the end of this section."
+msgstr ""
+"El percentil 25 es el valor por debajo del cual se encuentra el 25 % de las observaciones de la "
+"muestra. La caja abarca desde el percentil 25 (el borde inferior de la caja) hasta el percentil 75"
+" (el borde superior de la caja). La distancia entre esos dos bordes, del 1.er al 3.er cuartil, se "
+"conoce como :index:`rango intercuartílico (IQR) <pair: interquartile range; box plot>`, del inglés"
+" *interquartile range*. El IQR es una medida de la dispersión de los datos, con un papel similar "
+"al de la desviación estándar, pero en él influyen menos los valores extremos. En la forma más "
+"sencilla del diagrama, los bigotes abarcan todo el rango de los datos, del mínimo al máximo; en "
+"cambio, la mayoría de los paquetes de software dibujan los bigotes según la convención que se "
+"describe al final de esta sección."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The following data are thickness measurements of 2-by-6 boards (2-by-6 refers to the nominal "
+"thickness and width of the wooden board, in inches), taken at six locations around the edge. Here "
+"is a sample of the measurements and a summary of the first 100 boards:"
+msgstr ""
+"Los datos siguientes son mediciones del espesor de tablas de 2 por 6 (2 por 6 se refiere al "
+"espesor y al ancho nominales de la tabla de madera, en pulgadas), tomadas en seis posiciones a lo "
+"largo del borde. Aquí se muestran una parte de las mediciones y un resumen de las primeras 100 "
+"tablas:"
+
+#: data-visualization/box-plots.rst
+msgid "The following box plot is a graphical summary of these numbers."
+msgstr "El siguiente diagrama de caja es un resumen gráfico de estos números."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Six box plots side by side of the thickness, in mils, of the first 100 boards, one box plot for "
+"each of the six positions on a board. All six medians lie near 1675 mils and each box is about 30 "
+"to 40 mils tall. Every position has outliers, and the lowest is near 1450 mils at position 4."
+msgstr ""
+"Seis diagramas de caja, uno al lado del otro, del espesor, en milésimas de pulgada, de las "
+"primeras 100 tablas, un diagrama de caja para cada una de las seis posiciones en la tabla. Las "
+"seis medianas están cerca de 1675 milésimas de pulgada, y cada caja tiene una altura de unas 30 a "
+"40 milésimas de pulgada. Todas las posiciones tienen valores atípicos, y el más bajo está cerca de"
+" 1450 milésimas de pulgada, en la posición 4."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A box plot is great for comparisons. In this figure we see that the box for position 1 sits "
+"slightly higher than the others. Positions 3 and 6 have the widest boxes and whiskers, while "
+"positions 1, 2, 4 and 5 each have about ten points beyond the whiskers, where about one is "
+"expected from 100 normally distributed values. Differences like these between positions are a "
+"reason to examine the saw blade at each position. The median for position 1 is also not centered "
+"between the two quartiles, when compared to the others: it lies 9 mils above the 1st quartile and "
+"25 mils below the 3rd."
+msgstr ""
+"Un diagrama de caja es excelente para hacer comparaciones. En esta figura vemos que la caja de la "
+"posición 1 está ligeramente más alta que las otras. Las posiciones 3 y 6 tienen las cajas y los "
+"bigotes más amplios, mientras que las posiciones 1, 2, 4 y 5 tienen cada una unos diez puntos más "
+"allá de los bigotes, donde se espera alrededor de uno con 100 valores de distribución normal. "
+"Diferencias como estas entre las posiciones son un motivo para examinar la hoja de la sierra en "
+"cada posición. Además, la mediana de la posición 1 no está centrada entre los dos cuartiles, en "
+"comparación con las otras: se encuentra 9 milésimas de pulgada por encima del 1.er cuartil y 25 "
+"milésimas de pulgada por debajo del 3.º."
+
+#: data-visualization/box-plots.rst
+msgid "Some variations for the box plot are possible:"
+msgstr "Son posibles algunas variaciones del diagrama de caja:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Show suspected :index:`outliers <pair: outlier; box plot>` as individual dots. The most common "
+"rule, due to :index:`John Tukey <single: Tukey, John>`, flags any point lying more than 1.5 IQR "
+"units beyond the edges of the box: below the box's lower edge (the 25th percentile), or above the "
+"box's upper edge (the 75th percentile). Points beyond these fences are worth investigating, but "
+"they are not necessarily errors: for normally distributed data about 0.7% of the observations fall"
+" outside the fences, so a few flagged points are expected in large samples."
+msgstr ""
+"Mostrar los posibles :index:`valores atípicos <pair: outlier; box plot>` como puntos individuales."
+" La regla más común, debida a :index:`John Tukey <single: Tukey, John>`, marca todo punto que esté"
+" a más de 1.5 unidades de IQR fuera de los bordes de la caja: por debajo del borde inferior de la "
+"caja (el percentil 25) o por encima del borde superior (el percentil 75). Vale la pena investigar "
+"los puntos que quedan fuera de estas barreras (*fences*), pero no son necesariamente errores: con "
+"datos de distribución normal, cerca del 0.7 % de las observaciones quedan fuera de las barreras, "
+"así que en muestras grandes se esperan algunos puntos marcados."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"When that rule is used, the :index:`whiskers <pair: whisker; box plot>` are not drawn to the "
+"sample minimum and maximum. Each whisker extends to the most extreme data point that still lies "
+"within 1.5 IQR units of the box's edge, and the flagged points are drawn individually beyond the "
+"whiskers. This is the default in most software packages."
+msgstr ""
+"Cuando se usa esa regla, los :index:`bigotes <pair: whisker; box plot>` no se dibujan hasta el "
+"mínimo y el máximo de la muestra. Cada bigote se extiende hasta el punto más extremo que todavía "
+"está a una distancia de hasta 1.5 unidades de IQR del borde de la caja, y los puntos marcados se "
+"dibujan individualmente más allá de los bigotes. Esta es la opción predeterminada en la mayoría de"
+" los paquetes de software."
+
+#: data-visualization/box-plots.rst
+msgid "Use the mean instead of the median [*not too common*]."
+msgstr "Usar la media en lugar de la mediana [*no es muy común*]."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw the whiskers at fixed percentiles instead, such as the 2nd and 98th percentiles, rather than "
+"at the most extreme points within the 1.5 IQR fences."
+msgstr ""
+"Dibujar los bigotes en percentiles fijos, como los percentiles 2 y 98, en lugar de en los puntos "
+"más extremos dentro de las barreras de 1.5 IQR."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A more recent variation is the :index:`raincloud plot <pair: raincloud plot; visualization>` "
+"(Allen and co-authors, 2019, in the :ref:`references <visualization_references>`), which combines "
+"three views of the same variable: a one-sided density curve (the \"cloud\"), the box plot, and the"
+" jittered raw observations (the \"rain\"). Showing the raw points guards against the box plot's "
+"main weakness: distributions that differ in important ways can still produce the same five-number "
+"summary. The accompanying ``process_improve`` library draws one raincloud per group with a single "
+"function call, reusing the ``boards`` data frame loaded above. The library is installed with ``pip"
+" install 'process-improve[all]'``, which includes the plotting extra (Plotly) needed for the "
+"figures in this book:"
+msgstr ""
+"Una variación más reciente es el :index:`gráfico de nube de lluvia <pair: raincloud plot; "
+"visualization>` (*raincloud plot*) (Allen y coautores, 2019, en las :ref:`referencias "
+"<visualization_references>`), que combina tres vistas de la misma variable: una curva de densidad "
+"de un solo lado (la \"nube\"), el diagrama de caja y las observaciones sin procesar con un pequeño"
+" desplazamiento aleatorio (la \"lluvia\"). Mostrar los puntos sin procesar protege contra la "
+"principal debilidad del diagrama de caja: distribuciones que difieren en aspectos importantes "
+"pueden dar el mismo resumen de cinco números. La biblioteca ``process_improve`` que acompaña al "
+"libro dibuja una nube de lluvia por grupo con una sola llamada a una función, reutilizando el "
+"*data frame* ``boards`` cargado antes. La biblioteca se instala con ``pip install 'process-"
+"improve[all]'``, que incluye el extra de gráficos (Plotly) necesario para las figuras de este "
+"libro:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Raincloud plot of the board thickness at the six positions; each group shows a density curve, a "
+"box plot, and the jittered raw observations."
+msgstr ""
+"Gráfico de nube de lluvia del espesor de las tablas en las seis posiciones; cada grupo muestra una"
+" curva de densidad, un diagrama de caja y las observaciones sin procesar con un pequeño "
+"desplazamiento aleatorio."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"The rainclouds confirm what the box plot showed, and add to it: the rain under position 1 shows "
+"the raw observations bunched around 1680 mils with stray points on both sides, and no second "
+"cluster hiding inside the box."
+msgstr ""
+"Las nubes de lluvia confirman lo que mostró el diagrama de caja y añaden algo: la lluvia debajo de"
+" la posición 1 muestra las observaciones sin procesar agrupadas alrededor de 1680 milésimas de "
+"pulgada, con puntos sueltos a ambos lados, y sin un segundo grupo oculto dentro de la caja."
+
+#: data-visualization/box-plots.rst
+msgid "**Example**"
+msgstr "**Ejemplo**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"In a final exam for a particular course at McMaster University there was an open-ended question. "
+"These `data values are the grades <https://openmv.net/info/systematic-method>`_ achieved for the "
+"answer to that question, broken down by whether the student used a systematic method, or not. No "
+"grades were given for using a systematic method; grades were awarded only for answering the "
+"question."
+msgstr ""
+"En el examen final de un curso de la Universidad McMaster hubo una pregunta abierta. Estos `datos "
+"son las calificaciones <https://openmv.net/info/systematic-method>`__ obtenidas en la respuesta a "
+"esa pregunta, separadas según si el estudiante usó un método sistemático o no. No se dieron puntos"
+" por usar un método sistemático; solo se dieron puntos por responder la pregunta."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"A systematic method is any method that assists the student with problem solving. For example, a "
+"strategy could be to: define the problem, identify knowns/unknowns and assumptions, explore "
+"alternatives, plan a strategy, implement the strategy and then check the solution."
+msgstr ""
+"Un método sistemático es cualquier método que ayude al estudiante a resolver problemas. Por "
+"ejemplo, una estrategia podría ser: definir el problema, identificar lo conocido, lo desconocido y"
+" los supuestos, explorar alternativas, planificar una estrategia, aplicar la estrategia y después "
+"comprobar la solución."
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Draw two box plots next to each other that compare the grades of students who did, or did not use "
+"a problem solving strategy. Comment on any features you notice in the comparison."
+msgstr ""
+"Dibuje dos diagramas de caja, uno al lado del otro, que comparen las calificaciones de los "
+"estudiantes que usaron una estrategia de resolución de problemas con las de los que no la usaron. "
+"Comente cualquier característica que observe en la comparación."
+
+#: data-visualization/box-plots.rst
+msgid "*Answer*"
+msgstr "*Respuesta*"
+
+#: data-visualization/box-plots.rst
+msgid "Several points are apparent in the box plot:"
+msgstr "En el diagrama de caja se aprecian varios puntos:"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"Two box plots side by side of the grades for one exam question, out of 28 points. For the students"
+" who used the method the median is 18, the box runs from 11 to 21.5 and the whiskers from 8 to 28."
+" For the students who did not use the method the median is 15, the box runs from about 7 to 20 and"
+" the whiskers from 2 to 28."
+msgstr ""
+"Dos diagramas de caja, uno al lado del otro, de las calificaciones de una pregunta de examen, "
+"sobre 28 puntos. Para los estudiantes que usaron el método, la mediana es 18, la caja va de 11 a "
+"21.5 y los bigotes de 8 a 28. Para los estudiantes que no usaron el método, la mediana es 15, la "
+"caja va de aproximadamente 7 a 20 y los bigotes de 2 a 28."
+
+#: data-visualization/box-plots.rst
+msgid "students in either category achieved the highest grade possible"
+msgstr "en ambas categorías hubo estudiantes que obtuvieron la calificación más alta posible"
+
+#: data-visualization/box-plots.rst
+msgid "the spread (interquartile distance) when using the problem solving method is smaller"
+msgstr ""
+"la dispersión (distancia intercuartílica) es menor cuando se usa el método de resolución de "
+"problemas"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"both box plots show a skew towards the lower grades (compare the distance from the median to each "
+"of the first and third quartiles)"
+msgstr ""
+"ambos diagramas de caja muestran una asimetría hacia las calificaciones más bajas (compare la "
+"distancia de la mediana al primer cuartil con la distancia de la mediana al tercer cuartil)"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"a :ref:`confidence interval <univariate-group-to-group-differences-no-reference-set>`, covered in "
+"a later chapter, is used to judge whether a difference between two groups such as these is "
+"statistically significant or not."
+msgstr ""
+"para juzgar si una diferencia entre dos grupos como estos es estadísticamente significativa o no, "
+"se usa un :ref:`intervalo de confianza <univariate-group-to-group-differences-no-reference-set>`, "
+"que se trata en un capítulo posterior."
+
+#: data-visualization/box-plots.rst
+msgid "**More readings**"
+msgstr "**Más lecturas**"
+
+#: data-visualization/box-plots.rst
+msgid ""
+"You can read more about box plots in the `paper by Hadley Wickham and Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`_. It summarizes variations of this plot, such as the"
+" :index:`violin plot <pair: violin plot; visualization>`, and two-dimensional versions of it. The "
+"box plot is a powerful summary plot, introduced by John Tukey around 1970."
+msgstr ""
+"Puede leer más sobre los diagramas de caja en el `artículo de Hadley Wickham y Lisa Stryjewski "
+"<https://vita.had.co.nz/papers/boxplots.pdf>`__. Resume las variaciones de este gráfico, como el "
+":index:`gráfico de violín <pair: violin plot; visualization>`, y sus versiones bidimensionales. El"
+" diagrama de caja es un gráfico de resumen potente, presentado por John Tukey alrededor de 1970."
