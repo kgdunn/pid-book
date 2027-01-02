@@ -30,14 +30,17 @@ Consider a catalytic reactor that converts a substrate to our product. The conve
 
 The base operating point is 346 K with a feed substrate concentration of 1.5 g/L, marked with a circle in the figure below. At these conditions, we report a conversion of approximately 63%.
 
-.. _DOE-fig-COST:
-.. figure:: ../figures/doe/COST-contours.png
-	:align: center
-	:scale: 70
-	:width: 900px
-	:alt: Contour plot illustrating the one-factor-at-a-time search path
+.. interactive:: one-at-a-time
+	:ask: Eight runs, changing one variable at a time. In which process do they find the best conversion?
 
-.. FUTURE: use a curved surface like figure (c) on page 445 of BHH2
+	.. _DOE-fig-COST:
+	.. figure:: ../figures/doe/one-at-a-time-two-processes.png
+		:align: center
+		:width: 900px
+		:alt: Two contour plots of the conversion over temperature, from 317 to 378 K, and substrate concentration, from 0 to 2 g/L, with the same eight runs in both. They start at the base case, 346 K and 1.5 g/L: four along a horizontal line at 1.5 g/L, and four along a vertical line at 330 K. On the left, a simple process: the contours are ovals around a top of 93% at 330 K and 1.0 g/L, and run 7 stands on it. On the right, a process with severe curvature: the contours form a narrow ridge that rises towards high temperature and low substrate concentration, to a top of 93% near 365 K and 0.2 g/L. The best run, run 8 at 330 K and 0.75 g/L, gives 69.7% and lies at the foot of the ridge.
+
+		The same eight runs on two processes; the one described in the text is on the right. The dotted
+		contours are the true conversion, which an experimenter does not know.
 
 At this point, we start to investigate the effect of temperature. We decide to move up by 8 K to 354 K, marked as point 1. After running the experiment, we record a lower conversion than at our starting point. So we go in the other direction and try temperatures at 338 K, 330 K and 322 K. We are happy that the conversion is increasing, but experiment 4 shows a slightly lower value. So we figure that we've reached a plateau in terms of the temperature variable. Our manager is pretty satisfied because we've boosted the conversion from 63% to around 67%. These four runs have cost us around $10,000 in equipment time and manpower costs so far.
 

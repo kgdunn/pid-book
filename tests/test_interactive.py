@@ -745,3 +745,136 @@ def test_confidence_intervals_miss_as_often_as_the_level_says(tmp_path_factory):
             assert abs(missed - expected) < 3 * np.sqrt(expected * (1 - expected) / 1000)
     drawn = figure_script("interactive_tool_figures.py", "univariate").experiments(9)
     np.testing.assert_allclose([[r["mean"], r["sd"]] for r in got["runs"][1]], np.transpose(drawn))
+
+
+def test_one_at_a_time_makes_the_eight_runs_of_the_text(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "one-at-a-time",
+        """const base = { T: 346, S: 1.5 }, grid = [];
+        for (let T = 318; T <= 374; T += 2) for (let S = 0; S <= 2; S += 0.1) grid.push([T, S, tool.curved(T, S), tool.simple(T, S)]);
+        const { simple, curved } = tool.PROCESSES;
+        console.log(JSON.stringify({ base: [tool.curved(346, 1.5), tool.simple(346, 1.5)], best: curved.best, top: simple.best, grid,
+          ends: tool.everywhere(), easy: tool.everywhere(tool.simple),
+          corners: [[338, 1.25], [354, 1.25], [338, 1.75], [354, 1.75]].map(([T, S]) => tool.curved(T, S)),
+          T: tool.experiments(base, "T").runs, S: tool.experiments(base, "S").runs, simple: tool.experiments(base, "T", tool.simple).runs }));""",
+    )
+    path = [(r["T"], r["S"]) for r in got["T"]]
+    assert path == [
+        *((354, 1.5), (338, 1.5), (330, 1.5), (322, 1.5)),
+        *((330, 1.75), (330, 1.25), (330, 1), (330, 0.75)),
+    ]
+    # The conversions that the text quotes, and the factorial that it runs on the same reactor.
+    assert (round(got["base"][0]), round(got["T"][-1]["y"], 1)) == (63, 69.7)
+    assert got["T"][2]["y"] == pytest.approx(67, abs=0.7)
+    assert got["corners"] == pytest.approx([69, 60, 64, 53], abs=0.8)
+    # "We would have likely landed closer to the optimum", with the substrate first.
+    assert max(r["y"] for r in got["S"]) > max(r["y"] for r in got["T"])
+    surface = figure_script("doe_chapter_figures.py", "doe").ridge_surface
+    t, s, y, easy = np.transpose(got["grid"])
+    np.testing.assert_allclose(y, surface(t, s), atol=1e-9)
+    t, s = np.meshgrid(np.linspace(317, 375, 581), np.linspace(0, 2, 401))
+    assert got["best"]["y"] == pytest.approx(surface(t, s).max(), abs=0.02)
+    # The point of the section: no base case in the region where the process runs comes close.
+    assert len(got["ends"]) == 2 * 29 * 19
+    assert max(got["ends"]) < got["best"]["y"] - 12
+    assert np.median(got["ends"]) < got["best"]["y"] - 20
+    # The simple process: no interaction, the same conversion at the base case and at the top, the
+    # same eight runs from there, and the method finds the top from every base case.
+    table = easy.reshape(29, -1)
+    parts = table[:, :1] + table[:1, :] - table[0, 0]
+    np.testing.assert_allclose(table, parts, atol=1e-9)
+    assert got["base"][1] == pytest.approx(got["base"][0], abs=0.1)
+    assert got["top"]["y"] == pytest.approx(got["best"]["y"], abs=0.1)
+    assert [(r["T"], r["S"]) for r in got["simple"]] == path
+    assert max(r["y"] for r in got["simple"]) == pytest.approx(got["top"]["y"])
+    assert min(got["easy"]) > got["top"]["y"] - 2
+
+
+def test_interaction_gives_the_effects_of_the_text(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "interaction",
+        """console.log(JSON.stringify(Object.fromEntries(Object.entries(tool.SYSTEMS).map(([k, y]) =>
+          [k, { y, ...tool.effects(y), model: tool.coefficients(y), surface: [[-1, -1], [1, -1], [-1, 1], [1, 1], [0.3, -0.6]].map(([t, s]) => tool.model(y)(t, s)) }]))));""",
+    )
+    sign = np.array([[1, -1, -1, 1], [1, 1, -1, -1], [1, -1, 1, -1], [1, 1, 1, 1]])
+    for system in got.values():
+        b = np.linalg.solve(sign, system["y"])
+        assert (system["main"] / 2, system["interaction"] / 2) == pytest.approx((b[1], b[3]))
+        assert system["model"] == pytest.approx(b)
+        at = np.array([1, 0.3, -0.6, -0.18])
+        np.testing.assert_allclose(system["surface"], [*system["y"], at @ b])
+    assert got["small"]["y"] == [77, 79, 81, 89]
+    assert [got["small"][k] for k in ("low", "high", "main", "interaction")] == [2, 8, 5, 3]
+    assert [got[k]["interaction"] for k in ("flat", "none", "small", "large")] == [0, 0, 3, 6]
+    # Only the interaction changes: the main effects are those of the text. In the first system T has none.
+    assert [got["flat"][k] for k in ("low", "high", "main")] == [0, 0, 0]
+    for name, system in got.items():
+        low_low, high_low, low_high, high_high = system["y"]
+        assert system["main"] == (0 if name == "flat" else 5)
+        assert (low_high + high_high - low_low - high_low) / 2 == 7
+
+
+def test_half_fraction_adds_the_alias_to_the_coefficient(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "half-fraction",
+        """console.log(JSON.stringify({ runs: tool.RUNS, all: ["A", "B", "C", "AB", "AC", "BC", "ABC"].map((k) => tool.coefficient(tool.RUNS, k)),
+          half: ["plus", "minus"].map((d) => ["A", "B", "C"].map((k) => tool.coefficient(tool.RUNS.filter(tool.DESIGNS[d]), k))) }));""",
+    )
+    # The results of the three-factor example, with T as A, C as B and S as C. Its model in the text:
+    # 11.25 + 6.25 C + 0.75 T - 7.25 S + 0.25 CT - 6.75 CS - 0.25 TS - 0.25 CTS
+    example = {(r["B"], r["A"], r["C"]): r["y"] for r in got["runs"]}
+    order = [(c, t, s) for s in (-1, 1) for t in (-1, 1) for c in (-1, 1)]
+    assert [example[run] for run in order] == [5, 30, 6, 33, 4, 3, 5, 4]
+    a, b, c, ab, ac, bc, abc = got["all"]
+    assert got["all"] == [0.75, 6.25, -7.25, 0.25, -0.25, -6.75, -0.25]
+    # The aliases that the section lists: A + BC, B + AC and C + AB.
+    assert got["half"] == [[a + bc, b + ac, c + ab], [a - bc, b - ac, c - ab]]
+    assert got["half"][0][0] == -6
+
+
+def test_steepest_ascent_gives_the_models_and_the_runs_of_the_text(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "steepest-ascent",
+        """console.log(JSON.stringify(Object.fromEntries(Object.entries(tool.PLACES).map(([k, p]) => {
+          const { runs, b, arrow, top } = tool.analyse(p), at = (n) => [p.T + n * arrow[0] * p.half[0], p.S + n * arrow[1] * p.half[1]];
+          return [k, { runs, b, top, path: [0, 1, 2, 3].map((n) => [...at(n), tool.run(...at(n)), tool.surface(...at(n))]) }];
+        }))));""",
+    )
+    for place in got.values():
+        t, s, y = (np.array([r[key] for r in place["runs"]]) for key in ("t", "s", "y"))
+        terms = [np.ones_like(t), t, s, t * s, *([t**2, s**2] if len(t) > 4 else [])]
+        expected = np.linalg.lstsq(np.column_stack(terms), y, rcond=None)[0]
+        np.testing.assert_allclose(place["b"], expected, atol=1e-9)
+    assert got["first"]["b"] == pytest.approx([385.5, 55, 134, -3.5])
+    assert got["second"]["b"] == pytest.approx([670.25, 13.25, -39.25, -2.25])
+    text = [688, 12.99, -39.07, -2.25, -4.19, -12.19]
+    assert got["axial"]["b"] == pytest.approx(text, abs=0.006)
+    assert [round(p[2]) for p in got["first"]["path"]] == [407, 669, 688, 463]
+    assert [round(p[2]) for p in got["second"]["path"][:2]] == [688, 716]
+    for place in got.values():  # the runs of the text lie on the surface behind its figures
+        for _, _, measured, true in place["path"]:
+            assert measured == pytest.approx(true, abs=1.5)
+    top = got["axial"]["path"][2]
+    assert (round(top[0]), round(top[1], 1)) == (343, 1.6)
+
+
+def test_mixture_keeps_the_sum_and_the_ratio(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "mixture",
+        """const blends = [[0.3, 0.3, 0.4], [0.05, 0.9, 0.05], [0, 0.25, 0.75], [1, 0, 0]];
+        console.log(JSON.stringify({ text: tool.rounded(tool.raise(blends[0], 0, 0.5)),
+          all: blends.flatMap((b) => [0, 1, 2].flatMap((i) => [0, 0.17, 0.5, 0.99, 1].map((v) => ({ b, i, v, got: tool.raise(b, i, v), shown: tool.rounded(tool.raise(b, i, v)) })))) }));""",
+    )
+    assert got["text"] == ["0.500", "0.214", "0.286"]
+    for case in got["all"]:
+        blend, new, i = case["b"], case["got"], case["i"]
+        others = [k for k in range(3) if k != i]
+        assert new[i] == pytest.approx(case["v"])
+        assert sum(new) == pytest.approx(1)
+        assert new[others[0]] * blend[others[1]] == pytest.approx(new[others[1]] * blend[others[0]])
+        assert round(sum(map(float, case["shown"])), 9) == 1

@@ -127,3 +127,17 @@ It means we cannot separate, for example, the effect of the **BC** interaction f
 This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is paid by the price of confounding within the factors we estimate.
 
 We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for **BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these aliased effects.
+
+To see how large the difference can be, suppose that all eight runs had been made, with the results shown at the corners of
+the cube. Then keep only the four runs where **C = AB**.
+
+.. interactive:: half-fraction
+	:ask: Keep only four of the eight runs. Which factors seem to matter now?
+
+	.. figure:: ../../figures/doe/half-fraction-confounding.png
+		:align: center
+		:width: 900px
+		:alt: Two cubes with the factors A, B and C along their edges, and a result at each corner. In the left cube all eight runs are made, and the coefficient of A is 0.75. In the right cube only the four runs with C = AB are made: 6 and 4 where A is high, 30 and 4 where A is low. The coefficient of A is then -6.00, which is the sum of 0.75 and the coefficient of BC, -6.75.
+
+		The coefficient of **A**, from all eight runs and from the four where **C = AB**. Blue points:
+		**A** is high. Orange points: **A** is low. Gray points: not run.

@@ -285,14 +285,17 @@ line from the :math:`x_1` vertex through the current point, shown dashed below.
 	fig.update_layout(ternary=dict(aaxis_title="x1", baxis_title="x2", caxis_title="x3"))
 	fig.show()
 
-.. figure:: ../figures/doe/mixture-cox-direction.png
-	:align: center
-	:width: 500px
-	:alt: A triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom left and x3 = 1 at the bottom right. A dashed line runs from the top corner to the bottom side. On that line an arrow points towards the top corner, from the point (0.30, 0.30, 0.40) to the point (0.50, 0.214, 0.286).
+.. interactive:: mixture
+	:ask: Raise one ingredient. What happens to the other two?
 
-	Moving along the Cox-effect direction for ingredient 1, from :math:`(0.30, 0.30, 0.40)` to
-	:math:`(0.50, 0.214, 0.286)`. The other two proportions shrink but keep their ratio, so the
-	point stays on the line from the :math:`x_1` vertex to the opposite edge.
+	.. figure:: ../figures/doe/mixture-one-ingredient.png
+		:align: center
+		:width: 800px
+		:alt: On the left, a triangle whose corners are the three pure ingredients: x1 = 1 at the top, x2 = 1 at the bottom left and x3 = 1 at the bottom right. A dashed line runs from the top corner to the bottom side. On that line an arrow points towards the top corner, from the point (0.30, 0.30, 0.40) to the point (0.50, 0.214, 0.286). On the right, the two blends as bars of the same length, divided into the three proportions. In both, x2 / x3 is 0.75 and the sum is 1.
+
+		Moving along the Cox-effect direction for ingredient 1, from :math:`(0.30, 0.30, 0.40)` to
+		:math:`(0.50, 0.214, 0.286)`. The other two proportions shrink but keep their ratio, so the
+		point stays on the line from the :math:`x_1` vertex to the opposite edge.
 
 The mixture coordinate-exchange algorithm evaluates the optimality criterion at several points
 along this direction, within the feasible range set by the bounds and any other constraints, and
