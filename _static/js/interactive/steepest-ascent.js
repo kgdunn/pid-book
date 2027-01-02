@@ -14,6 +14,8 @@ export const PLACES = { first: { T: 325, S: 0.75, half: [5, 0.25], axial: false 
 
 /** What came before each place: the places, and how many steps the experimenter of the text took from there. */
 const BEFORE = { first: [], second: [["first", 3]], axial: [["first", 3], ["second", 1]] };
+/** Each place has its own color, for all that belongs to it: its button, runs, arrow, contours, line and equation. */
+const COLORS = { first: "--third", second: "--fourth", axial: "--ochre" };
 
 /** The true profit [$ per day], which the experimenter does not know: the surface behind the figures of the text. */
 export function surface(T, S) {
@@ -44,7 +46,7 @@ export function analyse({ T, S, half: [hT, hS], axial }) {
 }
 
 export default function (stage) {
-  const choice = (key, name) => `<button type="button" class="choice" data-place="${key}">${name}</button>`;
+  const choice = (key, name) => `<button type="button" class="choice" data-place="${key}" style="--accent: var(${COLORS[key]})">${name}</button>`;
   stage.innerHTML = `<div class="pid-tool__buttons">${choice("first", t("First factorial"))}${choice("second", t("Second factorial"))}${choice("axial", t("With axial runs"))}</div>
     <div class="pid-tool__grid">
       <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
@@ -59,11 +61,11 @@ export default function (stage) {
         <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">${t("Reveal true surface")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
     </div>
-    <div class="pid-tool__stack"><p class="pid-tool__formula model"></p><p class="pid-tool__formula longest" aria-hidden="true"></p></div>
+    <div class="pid-tool__stack"><p class="pid-tool__formula model" style="color: var(--accent)"></p><p class="pid-tool__formula longest" aria-hidden="true"></p></div>
     <p class="pid-tool__hint">${t("Drag the square to put the factorial somewhere else.")}</p>`;
   const find = (s) => stage.querySelector(s), map = find(".map"), profile = find(".profile"), sliding = find("#rsm-steps");
   const truth = contours(surface, [0, 100, 200, 300, 400, 500, 600, 650, 700, 725, 740], X, Y, 60);
-  let key = "first", before = [], place = PLACES.first, steps = 0, open = false, now = analyse(place), time = 0, plot;
+  let key = "first", latest = "first", before = [], place = PLACES.first, steps = 0, open = false, now = analyse(place), time = 0, plot;
   const along = ({ T, S, half }, arrow, k) => [T + k * arrow[0] * half[0], S + k * arrow[1] * half[1]];
   const inside = ([T, S]) => T >= X[0] && T <= X[1] && S >= Y[0] && S <= Y[1];
   const at = (k) => along(place, now.arrow, k);
@@ -83,31 +85,31 @@ export default function (stage) {
   function draw() {
     const { runs, b, model, top } = now, { T, S, half: [hT, hS] } = place, far = furthest(), here = at(steps);
     plot = frame(map, { x: X, y: Y, xTicks: [320, 330, 340, 350], yTicks: [0.5, 1, 1.5, 2, 2.5] });
-    const { c, px, py } = plot, pink = getComputedStyle(map).getPropertyValue("--mean").trim();
+    const { c, px, py } = plot, color = (name) => getComputedStyle(map).getPropertyValue(COLORS[name]).trim(), own = color(latest);
     if (open) drawContours(plot, truth, c.muted, { dash: [2, 3], where: (line) => line.reduce((p, q) => (Math.abs(q[0] - 320) < Math.abs(p[0] - 320) ? q : p)) });
-    const reach = place.axial ? 2.6 : 1.5, [x, y] = [[T - reach * hT, T + reach * hT], [S - reach * hS, S + reach * hS]], own = (t, s) => model((t - T) / hT, (s - S) / hS);
+    const reach = place.axial ? 2.6 : 1.5, [x, y] = [[T - reach * hT, T + reach * hT], [S - reach * hS, S + reach * hS]], fitted = (t, s) => model((t - T) / hT, (s - S) / hS);
     const ends = runs.map((r) => r.y), low = Math.min(...ends), step = [5, 10, 20, 50, 100].find((v) => (Math.max(...ends) - low) / v < 7) ?? 200;
     plot.ctx.save(); plot.ctx.beginPath(); plot.ctx.rect(px(X[0]), py(Y[1]), px(X[1]) - px(X[0]), py(Y[0]) - py(Y[1])); plot.ctx.clip();
-    const violet = getComputedStyle(map).getPropertyValue("--past").trim();  // what the experimenter did before
-    for (const [name, taken] of before) {
+    for (const [name, taken] of before) {  // what the experimenter did before
       const was = PLACES[name], { runs: made, arrow: way } = analyse(was);
-      square(was, violet, 2); arrow([was.T, was.S], along(was, way, taken), violet, 2);
-      for (const r of made) plot.dot(r.T, r.S, violet, 4.5);
-      for (let k = 0; k <= taken; k++) plot.dot(...along(was, way, k), violet, 4.5);
+      square(was, color(name), 2); arrow([was.T, was.S], along(was, way, taken), color(name), 2);
+      for (const r of made) plot.dot(r.T, r.S, color(name), 5);
+      for (let k = 0; k <= taken; k++) plot.dot(...along(was, way, k), color(name), 5);
     }
-    drawContours(plot, contours(own, Array.from({ length: 30 }, (_, i) => (Math.floor(low / step) - 4 + i) * step), x, y, 30), c.accent, { width: 1.25, where: (line) => line.reduce((p, q) => (q[0] < p[0] ? q : p)) });
-    square(place, c.fg, 2);
-    for (const r of runs) plot.dot(r.T, r.S, r.t && r.s ? c.fg : c.ochre, 5);
-    plot.ring(T, S, c.ochre, 8); plot.dot(T, S, c.ochre, 4);
-    if (far > 0) arrow(at(0), at(far), pink, 2.5);
-    for (let k = 1; k <= steps + 1e-9; k++) plot.dot(...at(k), pink, 5);
+    drawContours(plot, contours(fitted, Array.from({ length: 30 }, (_, i) => (Math.floor(low / step) - 4 + i) * step), x, y, 30), own, { width: 1.25, where: (line) => line.reduce((p, q) => (q[0] < p[0] ? q : p)) });
+    const added = key === "axial" ? runs.filter((r) => !r.t || !r.s) : runs;  // the axial runs are added to the square that is there
+    if (added === runs) square(place, own, 2.5);
+    for (const r of added) plot.dot(r.T, r.S, own, 5.5);
+    plot.ring(T, S, own, 8); plot.dot(T, S, own, 4);
+    if (far > 0) arrow(at(0), at(far), own, 2.5);
+    for (let k = 1; k <= steps + 1e-9; k++) plot.dot(...at(k), own, 5);
     plot.ctx.restore();
     if (top && inside(at(2))) {  // below the end of the arrow, at the right edge: clear of the runs before it
       const words = t("top of the model"), y = py(at(far)[1]) + 24, wide = plot.ctx.measureText(words).width + 6;
       plot.ctx.fillStyle = c.card; plot.ctx.fillRect(px(X[1]) - wide, y - 12, wide, 16);
-      plot.text(X[1], at(far)[1], words, pink, "right", [-3, 24]);
+      plot.text(X[1], at(far)[1], words, own, "right", [-3, 24]);
     }
-    plot.ring(...here, pink, 7);
+    plot.ring(...here, own, 7);
     plot.text(X[0], Y[1], t("Substrate concentration [g/L]"), c.fg, "left", [8, 14]);
 
     const promised = (k) => model(k * now.arrow[0], k * now.arrow[1]), given = (k) => run(...at(k)), many = Array.from({ length: 61 }, (_, i) => (i * far) / 60);
@@ -115,10 +117,10 @@ export default function (stage) {
     const floor = Math.floor(down / grid) * grid, ceiling = Math.ceil((up + 0.16 * (up - down)) / grid) * grid;
     const chart = frame(profile, { x: [-0.1, MOST + 0.1], y: [floor, ceiling], xTicks: [0, 1, 2, 3], yTicks: Array.from({ length: 12 }, (_, i) => floor + i * grid).filter((v) => v <= up + 0.05 * (up - down)) });
     if (open) chart.line(many.map((k) => [k, surface(...at(k))]), c.muted, 1.75, [2, 3]);  // the true profit, as dotted as its contours
-    chart.line(many.map((k) => [k, promised(k)]), c.accent, 2, [7, 5]);
-    for (let k = 0; k <= steps + 1e-9; k++) chart.dot(k, given(k), k ? pink : c.ochre, 5);
-    chart.line([[steps, promised(steps)], [steps, given(steps)]], pink, 1.5);
-    chart.dot(steps, promised(steps), c.accent, 5); chart.ring(steps, given(steps), pink, 7);
+    chart.line(many.map((k) => [k, promised(k)]), own, 2, [7, 5]);
+    for (let k = 0; k <= steps + 1e-9; k++) chart.dot(k, given(k), own, 5);
+    chart.line([[steps, promised(steps)], [steps, given(steps)]], own, 1.5);
+    chart.dot(steps, promised(steps), own, 3.5); chart.ring(steps, given(steps), own, 7);
     chart.text(-0.1, chart.iy(0), t("Profit [$ per day]"), c.fg, "left", [8, 24]);
 
     sliding.max = Math.max(far, 0.05); sliding.value = steps;
@@ -130,11 +132,12 @@ export default function (stage) {
     const names = ["", "x_T", "x_S", "x_T x_S", "x_T^2", "x_S^2"];
     writeModel(find(".model"), b.map((v, i) => [v, names[i]]), ["888.8", "888.88"], [1, 2]);
     writeModel(find(".longest"), names.map((name) => [0, name]), ["888.8", "888.88"], [1, 2]);  // unseen: its room is there from the start
+    for (const part of [find(".model"), sliding.closest("label")]) part.style.setProperty("--accent", `var(${COLORS[latest]})`);
     find(".reveal").setAttribute("aria-pressed", open);
     for (const e of stage.querySelectorAll("[data-place]")) e.setAttribute("aria-pressed", e.dataset.place === key);
   }
   const put = (to, name, k = 0) => { [place, key] = [to, name]; now = analyse(place); steps = Math.min(k, furthest()); draw(); };
-  const go = (name) => { before = BEFORE[name]; put(PLACES[name], name); };
+  const go = (name) => { [before, latest] = [BEFORE[name], name]; put(PLACES[name], name); };
   const move = (T, S) => { const [hT, hS] = place.half; put({ ...place, T: clamp(Math.round(T), X[0] + hT, X[1] - hT), S: clamp(Math.round(S * 20) / 20, Y[0] + hS, Y[1] - hS) }, "", steps); };
   for (const e of stage.querySelectorAll("[data-place]")) e.addEventListener("click", () => go(e.dataset.place));
   sliding.addEventListener("input", () => { steps = Number(sliding.value); draw(); });

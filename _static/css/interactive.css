@@ -14,7 +14,7 @@
 	--ochre: #d55e00;
 	--third: #009e73;
 	--mean: #c2188a;  /* the mean of a process: distinct from the blue of its samples and the orange of a signal */
-	--past: #6b3fc0;  /* what came before the thing that the tool shows now */
+	--fourth: #6b3fc0;
 	--thumb: 1.25rem;  /* of a slider */
 	--axis-font: 600 13px system-ui, sans-serif;  /* the numbers and names on the charts: frame() in plot.js */
 	--box: #f6b27a40;  /* an error drawn as a square */
@@ -28,7 +28,7 @@ html[data-theme="dark"] .pid-interactive {
 	--ochre: #f08a3c;
 	--third: #2fc79a;
 	--mean: #ff4d9d;
-	--past: #b197fc;
+	--fourth: #b197fc;
 	--box: #ffc79a59;
 	--box-edge: #ffbd8a;
 }

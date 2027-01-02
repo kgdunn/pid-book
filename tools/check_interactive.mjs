@@ -432,8 +432,8 @@ const TOOLS = {
       await slide(tool, "rsm-steps", steps);
       same([await text("output.promised"), await text("output.gives")], [model, run], `step ${steps} from the place "${place}"`);
     }
-    // Behind the later places the earlier ones stay, in violet: run 5 of the text, just beside the grid line at 330 K.
-    const drawn = () => map.evaluate((c) => { const k = devicePixelRatio, w = c.clientWidth - 44, h = c.clientHeight - 36; return c.getContext("2d").getImageData((34 + (15 / 37) * w + 2.5) * k, (10 + (1 - (1.359 - 0.25) / 2.5) * h) * k, 1, 1).data; }).then(([r, g, b]) => b > 1.3 * r && r > g);
+    // Behind the later places the earlier ones stay, each in its color: run 5 of the text, in green, just beside the grid line at 330 K.
+    const drawn = () => map.evaluate((c) => { const k = devicePixelRatio, w = c.clientWidth - 44, h = c.clientHeight - 36; return c.getContext("2d").getImageData((34 + (15 / 37) * w + 2.5) * k, (10 + (1 - (1.359 - 0.25) / 2.5) * h) * k, 1, 1).data; }).then(([r, g, b, a]) => a > 200 && g > 1.2 * b && g > 2 * r);
     for (const [place, shown] of [["first", false], ["second", true], ["axial", true]]) { await choose(at, `[data-place=${place}]`); await slide(tool, "rsm-steps", 0); check((await drawn()) === shown, `the place "${place}" shows the runs before it: ${!shown}`); }
     same(await tex(tool), "ŷ = 688.0 + 12.99x_T - 39.07x_S - 2.25x_T x_S - 4.19x_T^2 - 12.19x_S^2", "the quadratic model of the text");
     const hidden = await pixels(map);
