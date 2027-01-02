@@ -318,7 +318,7 @@ msgid ""
 " desirability to the sweet-spot boundary already drawn."
 msgstr ""
 "이 예제에서 경사는 각 규격 한계에서 시작하여 이 영역에서 얻을 수 있는 가장 좋은 값에 가까운 어림수에서 끝납니다. 이익은 하루 725달러에서 740달러까지, 순도는 "
-"90%에서 96%까지입니다. :math:`L`\\ 을 규격 한계로 정하면 규격을 충족하지 못하는 설정의 점수는 영이 되며, 이로써 만족도는 앞에서 그린 적합 영역의 경계와 "
+"90%에서 96%까지입니다. :math:`L`\\ 을 규격 한계로 정하면 규격을 충족하지 못하는 설정의 점수는 0이 되며, 이로써 만족도는 앞에서 그린 적합 영역의 경계와 "
 "연결됩니다."
 
 #: design-analysis-experiments/multi-response-optimization.rst
@@ -348,7 +348,7 @@ msgid ""
 "misses one specification outright cannot be compensated for by doing well elsewhere. An arithmetic"
 " mean would allow exactly that compensation."
 msgstr ""
-"평균 대신 기하평균을 사용하는 이유는 오직 다음 결과 때문입니다. 어느 하나의 :math:`d_i`\\ 라도 영이면, 다른 값이 무엇이든 :math:`D`\\ 는 영입니다. 한"
+"평균 대신 기하평균을 사용하는 이유는 오직 다음 결과 때문입니다. 어느 하나의 :math:`d_i`\\ 라도 0이면, 다른 값이 무엇이든 :math:`D`\\ 는 0입니다. 한"
 " 규격을 전혀 충족하지 못하는 설정은 다른 곳에서 좋은 결과를 얻어도 보완할 수 없습니다. 산술평균에서는 바로 그런 보완이 가능합니다."
 
 #: design-analysis-experiments/multi-response-optimization.rst
@@ -386,8 +386,8 @@ msgid ""
 msgstr ""
 "제목이 Overall desirability, and the setting that maximizes it(종합 만족도와 이를 최대화하는 설정)인 채워진 등고선 그림. 온도는 "
 "339 K에서 347 K까지, 기질 농도는 1.40 g/L에서 1.80 g/L까지입니다. 종합 만족도 D는 그림 왼쪽의 한 영역, 즉 약 344 K 아래이면서 약 1.43 "
-"g/L와 1.80 g/L 사이인 영역에서만 영보다 큽니다. 339.8 K, 1.64 g/L 근처의 별표 쪽으로 갈수록 높아지며, 별표에서는 약 0.5입니다. 그림의 나머지 "
-"부분에서는 영입니다."
+"g/L와 1.80 g/L 사이인 영역에서만 0보다 큽니다. 339.8 K, 1.64 g/L 근처의 별표 쪽으로 갈수록 높아지며, 별표에서는 약 0.5입니다. 그림의 나머지 "
+"부분에서는 0입니다."
 
 #: design-analysis-experiments/multi-response-optimization.rst
 msgid ""
@@ -666,7 +666,7 @@ msgid ""
 " zero."
 msgstr ""
 "개별 만족도는 한 쌍의 한계 사이에서 한 반응에 0에서 1까지의 점수를 매기며, 가중치가 경사의 모양을 조절합니다. 종합 만족도는 개별 점수를 중요도로 가중한 기하평균이므로, "
-"규격 하나만 충족하지 못해도 종합값은 영이 됩니다."
+"규격 하나만 충족하지 못해도 종합값은 0이 됩니다."
 
 #: design-analysis-experiments/multi-response-optimization.rst
 msgid ""
