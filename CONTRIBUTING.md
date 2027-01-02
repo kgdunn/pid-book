@@ -264,14 +264,16 @@ paragraph of `<page>.rst` with its Spanish text. Equations, code and figures sta
 - `make html` builds each language that has catalogues into its own folder: `_build/html/es/` is
   served at `/pid/es/`. A page that exists in more than one language gets a row of links between
   them, and links to pages without a translation lead to the English book.
-- When the English of a paragraph changes, the translated page shows that paragraph in English
-  until the catalogue has the new text. `make gettext` writes the current English to
-  `_build/locale/`.
-- To add a page, copy its `.pot` file from `_build/locale/` to `locale/<language>/LC_MESSAGES/`
-  with the ending `.po`, and fill in the translations. To add a language, add it to `EDITIONS` in
-  `my-extensions/translations.py` as well.
-- `locale/terms.csv` lists the Spanish and French word for each statistical term. Use it for every
-  page, and add a term that it lacks.
+- When the English of a paragraph changes, the translated page shows that paragraph in English until
+  it is translated again. Nobody has to do that in the pull request that changes the English:
+  `.github/workflows/translations.yml` lists the missing paragraphs there, and translates them every
+  Monday with Claude. The workflow names the two repository settings that it needs.
+- `uv run make gettext` and then `uv run --script tools/translate.py status` show what is missing now.
+- The rules for a translation are in `docs/development/translation-brief.md`, and `locale/terms.csv`
+  lists the word for each statistical term in every language. Both go to Claude with each request, so a
+  correction of a word belongs in the term list as well as on the page.
+- To add a language, add it to `EDITIONS` and `COLUMNS` in `my-extensions/translations.py`, to `COLUMNS`
+  in `tools/translate.py`, to the brief, and as a column to both tables in `locale/`.
 - `locale/interface.csv` holds the texts around the page in each language: the header, the sidebar, the
   buttons and what the scripts write. A new text there needs a row; a script asks for it with `t("...")`.
 - `tests/test_translations.py` checks that each translated paragraph keeps the equations, links and
