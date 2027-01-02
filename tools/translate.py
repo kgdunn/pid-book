@@ -24,6 +24,9 @@ A paragraph that still fails stays in English, and the report names it. A page t
 language is written only when all of it is translated. ``.github/workflows/translations.yml`` runs
 this every week.
 
+Both readers also name the slips that they notice in the English. ``_build/english.md`` lists them;
+nothing changes the English by itself.
+
 ``review`` has the second reader go through pages that are translated already. It is sent as one batch,
 which costs half as much and takes up to a day, mostly less than an hour. ``_build/corrections.md`` lists
 each correction with its reason.
@@ -72,6 +75,12 @@ READ = (
     "where a change is needed. Leave out a paragraph that is good as it is, and do not change wording "
     "only for taste."
 )
+#: What both readers say about the English, which only the author changes.
+SLIPS = (
+    " If the English itself has a clear slip (grammar, a wrong term, a number or a statement that the "
+    "rest of the page contradicts), name it in `english`: the number of the paragraph, its words, what "
+    "is wrong and what you suggest. Leave out matters of style. Usually there is none."
+)
 CODE = re.compile(r"(`[^`]*`_{0,2}|\|[^|\s][^|]*\|)")
 INLINE = re.compile(
     r"(:[\w+.-]+:`[^`]*`|``[^`]*``|`[^`]*`__?|\|[^|\s][^|]*\|"
@@ -92,8 +101,18 @@ class Paragraph(BaseModel):
     text: str
 
 
+class Slip(BaseModel):
+    """Something wrong in the English."""
+
+    number: int
+    words: str
+    wrong: str
+    suggestion: str
+
+
 class Reply(BaseModel):
     paragraphs: list[Paragraph]
+    english: list[Slip]
 
 
 class Correction(Paragraph):
@@ -102,6 +121,7 @@ class Correction(Paragraph):
 
 class Corrections(BaseModel):
     paragraphs: list[Correction]
+    english: list[Slip]
 
 
 def has_words(english: str) -> bool:
@@ -268,6 +288,7 @@ class Translator:
     def __init__(self, client: anthropic.Anthropic, models: list[str], language: str) -> None:
         self.client, self.models, self.language = client, models, language
         self.tokens: Counter = Counter()
+        self.slips: list[tuple[str, Slip]] = []
         name = COLUMNS[language]
         with (ROOT / "locale" / "terms.csv").open(encoding="utf-8", newline="") as file:
             terms = "\n".join(f"{r['English']} = {r[name]}" for r in csv.DictReader(file))
@@ -300,6 +321,7 @@ class Translator:
         self.tokens["out"] += usage.output_tokens
         if reply.stop_reason != "end_turn" or reply.parsed_output is None:
             raise ValueError(f"no usable reply: {reply.stop_reason}")
+        self.slips += [(group[0].page, slip) for slip in reply.parsed_output.english]
         gaps = {gap.number: gap for gap in group}
         texts = {
             p.number: tidy(p.text, self.language, plain=is_image_text(gaps[p.number]))
@@ -318,7 +340,7 @@ class Translator:
         request = (
             f"This page is partly translated into {COLUMNS[self.language]}. Translate these paragraphs "
             f"of it: {numbers}. Use the words that the rest of the page uses. Return each translation "
-            "with the number of its paragraph, and write backslashes as the English has them."
+            f"with the number of its paragraph, and write backslashes as the English has them.{SLIPS}"
         )
         texts, messages = self.ask(group, [self.question(context, request)])
         wrong = self.wrong(group, texts)
@@ -338,7 +360,7 @@ class Translator:
         )
         request = (
             f"Someone else translated these paragraphs of the page into {COLUMNS[self.language]}. "
-            f"{READ}\n\n{listed}"
+            f"{READ}{SLIPS}\n\n{listed}"
         )
         better, _ = self.ask(group, [self.question(context, request)])
         better = {n: text for n, text in better.items() if n in texts and text != texts[n]}
@@ -383,8 +405,11 @@ def translate_language(
     pages: dict[str, list[str]],
     language: str,
     limit: int,
-) -> str:
-    """Translate what one language lacks, write its catalogues, and return its part of the report."""
+) -> tuple[str, list[str], list[tuple[str, Slip]]]:
+    """Translate what one language lacks and write its catalogues.
+
+    Returns its row of the report, its notes, and the slips in the English that it came across.
+    """
     every = find_gaps(pages, language)
     gaps = within(every, limit)
     claude = Translator(client, models, language)
@@ -417,7 +442,31 @@ def translate_language(
         f"| {COLUMNS[language]} | {written} | {corrected} | {len(every) - written} "
         f"| {tokens['in']:,} and {tokens['cached']:,} cached | {tokens['out']:,} |"
     )
-    return row, [f"- {COLUMNS[language]}, {note}" for note in notes]
+    return row, [f"- {COLUMNS[language]}, {note}" for note in notes], claude.slips
+
+
+def write_slips(slips: list[tuple[str, Slip]], pages: dict[str, list[str]]) -> None:
+    """List the slips in the English, those that most readers named first."""
+    path = ROOT / "_build" / "english.md"
+    path.parent.mkdir(exist_ok=True)
+    path.unlink(missing_ok=True)
+    named: dict[tuple[str, int], list[Slip]] = defaultdict(list)
+    for page, slip in slips:
+        if 0 <= slip.number < len(pages.get(page, [])):
+            named[page, slip.number].append(slip)
+    if not named:
+        return
+    lines = [
+        "Readers of the translations noticed these places in the English. Nothing was changed.",
+        "",
+    ]
+    for (page, _), found in sorted(named.items(), key=lambda item: -len(item[1])):
+        first, times = found[0], f" (named {len(found)} times)" if len(found) > 1 else ""
+        lines += [
+            f'- [ ] **{page}**{times}: "{first.words}"',
+            f"  {first.wrong} Suggestion: {first.suggestion}",
+        ]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def as_batch(
@@ -437,7 +486,7 @@ def as_batch(
                 request = (
                     f"Someone else translated this page into {COLUMNS[language]}. Check these paragraphs "
                     f"of it: {numbers}. {READ} Say in a few English words why. Write backslashes as the "
-                    "translation has them."
+                    f"translation has them.{SLIPS}"
                 )
                 name = f"{language}-{len(requests)}"
                 about[name] = (language, group)
@@ -485,7 +534,7 @@ def review(
         time.sleep(30)
     counts: dict[str, Counter] = defaultdict(Counter)
     new: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
-    details = []
+    details, slips = [], []
     for result in client.messages.batches.results(batch):
         language, group = about[result.custom_id]
         count = counts[language]
@@ -498,13 +547,14 @@ def review(
         count["out"] += reply.usage.output_tokens
         try:
             text = next(block.text for block in reversed(reply.content) if block.type == "text")
-            found = Corrections.model_validate_json(text).paragraphs
+            found = Corrections.model_validate_json(text)
         except (StopIteration, ValidationError):
             count["unread"] += len(group)
             continue
         count["read"] += len(group)
+        slips += [(group[0].page, slip) for slip in found.english]
         gaps = {gap.number: gap for gap in group}
-        for correction in found:
+        for correction in found.paragraphs:
             gap = gaps.get(correction.number)
             if gap is None:
                 continue
@@ -523,6 +573,7 @@ def review(
             )
     for (language, page), texts in new.items():
         write(language, page, pages[page], texts)
+    write_slips(slips, pages)
     path = ROOT / "_build" / "corrections.md"
     path.parent.mkdir(exist_ok=True)
     path.write_text("\n".join(details), encoding="utf-8")
@@ -538,13 +589,11 @@ def review(
     return "\n".join(lines)
 
 
-def newest_opus(client: anthropic.Anthropic) -> list[str]:
-    """The newest Opus, and the one before it. The service lists its newest models first."""
-    models = [
-        model.id for model in client.models.list(limit=100) if model.id.startswith("claude-opus")
-    ]
+def newest(client: anthropic.Anthropic, family: str) -> list[str]:
+    """The newest model of a family, and the one before it. The service lists its newest first."""
+    models = [m.id for m in client.models.list(limit=100) if m.id.startswith(f"claude-{family}")]
     if not models:
-        sys.exit("This API key has no Opus model.")
+        sys.exit(f"This API key has no {family} model.")
     return models[:2]
 
 
@@ -573,7 +622,13 @@ def main() -> None:
         default=60_000,
         help="English characters to translate in one run, for each language; the rest waits",
     )
-    parser.add_argument("--pages", nargs="+", help="review only these pages")
+    parser.add_argument("--pages", nargs="+", help="review only these pages, or folders of pages")
+    parser.add_argument(
+        "--model",
+        choices=["opus", "fable"],
+        default="opus",
+        help="review: the newest of this family",
+    )
     parser.add_argument("--batch", help="review: collect this batch of an earlier run")
     chosen = parser.parse_args()
     pages = english_pages()
@@ -582,15 +637,22 @@ def main() -> None:
         return
     if chosen.what == "review":
         client = anthropic.Anthropic()
-        some = {page: pages[page] for page in chosen.pages or pages}
-        print(review(client, newest_opus(client)[0], some, chosen.languages, chosen.batch))
+        wanted = [name.strip("/") for name in chosen.pages or []]
+        some = {
+            page: messages
+            for page, messages in pages.items()
+            if not wanted or any(f"{page}/".startswith(f"{name}/") for name in wanted)
+        }
+        if not some:
+            sys.exit(f"No page has one of these names: {', '.join(wanted)}")
+        print(review(client, newest(client, chosen.model)[0], some, chosen.languages, chosen.batch))
         return
     languages = [language for language in chosen.languages if find_gaps(pages, language)]
     if not languages:
         print("Every paragraph has a translation.")
         return
     client = anthropic.Anthropic()
-    models = newest_opus(client)
+    models = newest(client, "opus")
     with ThreadPoolExecutor(3) as pool:
         work = [
             pool.submit(translate_language, client, models, pages, language, chosen.limit)
@@ -601,8 +663,9 @@ def main() -> None:
         "| Language | Translated | Corrected by the second reader | Still English | Tokens in | Out |"
     )
     print("|---|---|---|---|---|---|")
-    print("\n".join(row for row, _ in parts))
-    notes = [note for _, found in parts for note in found]
+    print("\n".join(row for row, _, _ in parts))
+    write_slips([slip for _, _, found in parts for slip in found], pages)
+    notes = [note for _, found, _ in parts for note in found]
     if notes:
         print("\nLeft in English:\n\n" + "\n".join(notes))
 

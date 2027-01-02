@@ -32,6 +32,7 @@ def claude(monkeypatch, *replies: dict[int, str]) -> list:
 
     def start(self, client, models, language):
         self.language, self.tokens = language, {"in": 0, "cached": 0, "out": 0}
+        self.slips = []
 
     monkeypatch.setattr(translate.Translator, "ask", ask)
     monkeypatch.setattr(translate.Translator, "__init__", start)
@@ -67,7 +68,7 @@ def test_both_readers_get_the_whole_page_and_what_is_translated(book, monkeypatc
 def test_a_changed_number_goes_back_once_and_then_stays_in_english(book, monkeypatch):
     wrong = {1: "Siehe 1.520 Läufe.", 3: "Dritter Absatz."}
     sent = claude(monkeypatch, wrong, {1: "Siehe 1.205 Läufe."}, {})
-    row, notes = run(book)
+    _, notes, _ = run(book)
     assert "1: the digits differ" in sent[1]
     assert ENGLISH[1] not in translate.translated("de", PAGE)
     assert len(notes) == 1 and ENGLISH[1] in notes[0]
@@ -117,7 +118,7 @@ def test_the_newest_opus_translates_and_the_one_before_it_stands_in():
         SimpleNamespace(id=f"claude-{name}") for name in ("x-9", "opus-9", "opus-8", "opus-7")
     ]
     client = SimpleNamespace(models=SimpleNamespace(list=lambda limit: listed))
-    assert translate.newest_opus(client) == ["claude-opus-9", "claude-opus-8"]
+    assert translate.newest(client, "opus") == ["claude-opus-9", "claude-opus-8"]
 
 
 def test_the_status_names_each_page_and_its_languages(book):
@@ -125,9 +126,9 @@ def test_the_status_names_each_page_and_its_languages(book):
     assert f"| {PAGE} | 3 | 2: de, fr |" in found
 
 
-def reading(name: str, *corrections: dict) -> SimpleNamespace:
+def reading(name: str, *corrections: dict, slips: tuple = ()) -> SimpleNamespace:
     """One result of a batch, with the corrections of the second reader."""
-    text = translate.Corrections(paragraphs=corrections).model_dump_json()
+    text = translate.Corrections(paragraphs=corrections, english=slips).model_dump_json()
     usage = {"input_tokens": 9, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
     reply = SimpleNamespace(
         content=[SimpleNamespace(type="text", text=text)],
@@ -183,3 +184,21 @@ def test_a_batch_of_an_earlier_run_is_collected_and_not_sent_again(book, monkeyp
     client, sent = service(reading("de-0"))
     translate.review(client, "claude-opus-9", book, ["de"], "msgbatch_1")
     assert not sent
+
+
+def test_a_slip_in_the_english_is_listed_once_with_the_number_of_readers(
+    book, tmp_path, monkeypatch
+):
+    claude(monkeypatch)
+    monkeypatch.setattr(translate.Translator, "system", [], raising=False)
+    slip = {"number": 3, "words": "Third paragraph", "wrong": "No verb.", "suggestion": "Add one."}
+    other = {"number": 1, "words": "runs", "wrong": "Plural.", "suggestion": "run"}
+    for language in ("de", "nl"):
+        translate.write(language, PAGE, ENGLISH, {ENGLISH[1]: "1.250", ENGLISH[3]: "x"})
+    client, _ = service(reading("de-0", slips=(other, slip)), reading("nl-1", slips=(slip,)))
+    translate.review(client, "claude-fable-9", book, ["de", "nl"], None)
+    found = (tmp_path / "_build" / "english.md").read_text(encoding="utf-8")
+    assert found.index("named 2 times") < found.index("Plural.")
+    assert found.count("No verb.") == 1
+    translate.write_slips([], book)
+    assert not (tmp_path / "_build" / "english.md").exists()

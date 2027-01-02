@@ -14,6 +14,8 @@
 # - Settings > Actions > General > Workflow permissions: "Allow GitHub Actions to create and approve
 #   pull requests".
 #
+# Slips that the readers notice in the English go into an issue; no run changes the English.
+#
 # Started by hand with the task "review", it has a second reader go through pages that are translated,
 # and opens a pull request with the corrections, which a person merges.
 #
@@ -32,8 +34,13 @@ on:
         options: [translate, review]
         default: translate
       pages:
-        description: "Pages to review, such as: process-monitoring/shewhart-charts (empty: all)"
+        description: "Pages or chapters to review, such as: latent-variable-modelling (empty: all)"
         default: ""
+      model:
+        description: "Who reviews: the newest of this family"
+        type: choice
+        options: [opus, fable]
+        default: opus
       batch:
         description: "To collect an earlier review that did not finish: its batch (msgbatch_...)"
         default: ""
@@ -93,6 +100,7 @@ jobs:
     permissions:
       contents: write # the branch with the translations, and its merge
       pull-requests: write
+      issues: write
       actions: write # to start the deployment
     steps:
       - uses: actions/checkout@v4
@@ -115,6 +123,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.WEEKLY_TRANSLATION }}
           TASK: ${{ inputs.task || 'translate' }}
           PAGES: ${{ inputs.pages }}
+          MODEL: ${{ inputs.model || 'opus' }}
           BATCH: ${{ inputs.batch }}
           LANGUAGES: ${{ inputs.languages }}
           LIMIT: ${{ inputs.limit || '60000' }}
@@ -125,7 +134,7 @@ jobs:
           fi
           read -ra languages <<< "$LANGUAGES"
           read -ra pages <<< "$PAGES"
-          uv run --script tools/translate.py "$TASK" --limit "$LIMIT" \
+          uv run --script tools/translate.py "$TASK" --limit "$LIMIT" --model "$MODEL" \
             ${languages:+--languages "${languages[@]}"} ${pages:+--pages "${pages[@]}"} \
             ${BATCH:+--batch "$BATCH"} | tee report.md
           cat report.md >> "$GITHUB_STEP_SUMMARY"
@@ -135,7 +144,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: corrections
-          path: _build/corrections.md
+          path: |
+            _build/corrections.md
+            _build/english.md
+
+      - name: Open an issue for the slips in the English, if there are any
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s _build/english.md ] || exit 0
+          head -c 60000 _build/english.md > slips.md # an issue holds 65,536 characters
+          gh issue create --title "Possible slips in the English text, $(date -u +'%-d %B %Y')" --body-file slips.md
 
       - name: See whether there is something new
         id: new
