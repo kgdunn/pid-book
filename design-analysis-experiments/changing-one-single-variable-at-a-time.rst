@@ -31,7 +31,7 @@ Consider a catalytic reactor that converts a substrate to our product. The conve
 The base operating point is 346 K with a feed substrate concentration of 1.5 g/L, marked with a circle in the figure below. At these conditions, we report a conversion of approximately 63%.
 
 .. interactive:: one-at-a-time
-	:ask: Eight runs, changing one variable at a time. Do they find the best conversion?
+	:ask: Eight runs, changing one variable at a time. In which process do they find the best conversion?
 
 	.. _DOE-fig-COST:
 	.. figure:: ../figures/doe/COST-contours.png

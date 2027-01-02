@@ -752,10 +752,12 @@ def test_one_at_a_time_makes_the_eight_runs_of_the_text(tmp_path_factory):
         tmp_path_factory,
         "one-at-a-time",
         """const base = { T: 346, S: 1.5 }, grid = [];
-        for (let T = 318; T <= 374; T += 2) for (let S = 0; S <= 2; S += 0.1) grid.push([T, S, tool.conversion(T, S)]);
-        console.log(JSON.stringify({ base: tool.conversion(346, 1.5), best: tool.BEST, grid, ends: tool.everywhere(),
-          corners: [[338, 1.25], [354, 1.25], [338, 1.75], [354, 1.75]].map(([T, S]) => tool.conversion(T, S)),
-          T: tool.experiments(base, "T").runs, S: tool.experiments(base, "S").runs }));""",
+        for (let T = 318; T <= 374; T += 2) for (let S = 0; S <= 2; S += 0.1) grid.push([T, S, tool.curved(T, S), tool.simple(T, S)]);
+        const { simple, curved } = tool.PROCESSES;
+        console.log(JSON.stringify({ base: [tool.curved(346, 1.5), tool.simple(346, 1.5)], best: curved.best, top: simple.best, grid,
+          ends: tool.everywhere(), easy: tool.everywhere(tool.simple),
+          corners: [[338, 1.25], [354, 1.25], [338, 1.75], [354, 1.75]].map(([T, S]) => tool.curved(T, S)),
+          T: tool.experiments(base, "T").runs, S: tool.experiments(base, "S").runs, simple: tool.experiments(base, "T", tool.simple).runs }));""",
     )
     path = [(r["T"], r["S"]) for r in got["T"]]
     assert path == [
@@ -763,13 +765,13 @@ def test_one_at_a_time_makes_the_eight_runs_of_the_text(tmp_path_factory):
         *((330, 1.75), (330, 1.25), (330, 1), (330, 0.75)),
     ]
     # The conversions that the text quotes, and the factorial that it runs on the same reactor.
-    assert (round(got["base"]), round(got["T"][-1]["y"], 1)) == (63, 69.7)
+    assert (round(got["base"][0]), round(got["T"][-1]["y"], 1)) == (63, 69.7)
     assert got["T"][2]["y"] == pytest.approx(67, abs=0.7)
     assert got["corners"] == pytest.approx([69, 60, 64, 53], abs=0.8)
     # "We would have likely landed closer to the optimum", with the substrate first.
     assert max(r["y"] for r in got["S"]) > max(r["y"] for r in got["T"])
     surface = figure_script("doe_chapter_figures.py", "doe").ridge_surface
-    t, s, y = np.transpose(got["grid"])
+    t, s, y, easy = np.transpose(got["grid"])
     np.testing.assert_allclose(y, surface(t, s), atol=1e-9)
     t, s = np.meshgrid(np.linspace(317, 375, 581), np.linspace(0, 2, 401))
     assert got["best"]["y"] == pytest.approx(surface(t, s).max(), abs=0.02)
@@ -777,6 +779,16 @@ def test_one_at_a_time_makes_the_eight_runs_of_the_text(tmp_path_factory):
     assert len(got["ends"]) == 2 * 29 * 19
     assert max(got["ends"]) < got["best"]["y"] - 12
     assert np.median(got["ends"]) < got["best"]["y"] - 20
+    # The simple process: no interaction, the same conversion at the base case and at the top, the
+    # same eight runs from there, and the method finds the top from every base case.
+    table = easy.reshape(29, -1)
+    parts = table[:, :1] + table[:1, :] - table[0, 0]
+    np.testing.assert_allclose(table, parts, atol=1e-9)
+    assert got["base"][1] == pytest.approx(got["base"][0], abs=0.1)
+    assert got["top"]["y"] == pytest.approx(got["best"]["y"], abs=0.1)
+    assert [(r["T"], r["S"]) for r in got["simple"]] == path
+    assert max(r["y"] for r in got["simple"]) == pytest.approx(got["top"]["y"])
+    assert min(got["easy"]) > got["top"]["y"] - 2
 
 
 def test_interaction_gives_the_effects_of_the_text(tmp_path_factory):

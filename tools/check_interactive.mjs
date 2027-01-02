@@ -361,14 +361,19 @@ const TOOLS = {
 
   async "one-at-a-time"(at) {
     const { page, tool, check } = at, { same, text } = says(at), map = tool.locator("canvas.map");
+    await choose(at, "[data-process=simple]");
     await choose(at, "[data-first=T]");
+    if ((await tool.locator(".reveal").getAttribute("aria-pressed")) === "false") await tool.locator(".reveal").click();  // the play may have revealed it
+    same([await text("output.found"), await text(".found-at"), await text("output.any")], ["93.4%", "at 330 K and 1.00 g/L", "91.7%"], "the simple process");
+    await tool.locator(".reveal").click();
+    await choose(at, "[data-process=curved]");
     same([await text("output.found"), await text(".found-at"), await text("output.top")], ["69.7%", "at 330 K and 0.75 g/L", "?"], "the eight runs of the text");
     for (const [runs, best] of [[0, "62.9%"], [4, "67.6%"]]) { await slide(tool, "ofat-runs", runs); same(await text("output.found"), best, `the best of ${runs} runs`); }
     const hidden = await pixels(map);
     await tool.locator(".reveal").click();
     await page.waitForTimeout(50);
     check((await pixels(map)) !== hidden, "the true surface is not revealed");
-    same([await text("output.top"), await text("output.any")], ["93.4%", "81.1%"], "the highest conversion, and the luckiest base case");
+    same([await text("output.top"), await text("output.any")], ["93.4%", "81.1%"], "the highest conversion, and the luckiest start");
     await choose(at, "[data-first=S]");
     same(await text("output.found"), "71.1%", "the substrate first");
     const { width, height } = await map.boundingBox(), spot = (T, S) => ({ x: 34 + ((T - 317) / 58) * (width - 44), y: 10 + (1 - S / 2) * (height - 36) });
