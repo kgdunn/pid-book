@@ -123,3 +123,63 @@ def test_the_newest_opus_translates_and_the_one_before_it_stands_in():
 def test_the_status_names_each_page_and_its_languages(book):
     found = translate.status(book, ["de", "fr"])
     assert f"| {PAGE} | 3 | 2: de, fr |" in found
+
+
+def reading(name: str, *corrections: dict) -> SimpleNamespace:
+    """One result of a batch, with the corrections of the second reader."""
+    text = translate.Corrections(paragraphs=corrections).model_dump_json()
+    usage = {"input_tokens": 9, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+    reply = SimpleNamespace(
+        content=[SimpleNamespace(type="text", text=text)],
+        usage=SimpleNamespace(**usage, output_tokens=5),
+    )
+    return SimpleNamespace(custom_id=name, result=SimpleNamespace(type="succeeded", message=reply))
+
+
+def service(*results) -> tuple[SimpleNamespace, list]:
+    """A made-up batch service that answers at once, and the requests that it got."""
+    sent = []
+
+    def create(requests):
+        sent.extend(requests)
+        return SimpleNamespace(id="msgbatch_1")
+
+    batches = SimpleNamespace(
+        create=create,
+        retrieve=lambda name: SimpleNamespace(processing_status="ended"),
+        results=lambda name: results,
+    )
+    return SimpleNamespace(messages=SimpleNamespace(batches=batches)), sent
+
+
+def test_a_review_writes_the_corrections_that_pass_the_checks(book, tmp_path, monkeypatch):
+    claude(monkeypatch)
+    monkeypatch.setattr(translate.Translator, "system", [], raising=False)
+    translate.write(
+        "de", PAGE, ENGLISH, {ENGLISH[1]: "Siehe 1.250 Rennen.", ENGLISH[3]: "Dritter."}
+    )
+    client, sent = service(
+        reading(
+            "de-0",
+            {"number": 1, "text": "Siehe 1.250 Läufe.", "why": "run of an experiment"},
+            {"number": 3, "text": "Absatz 3.", "why": "a digit that the English does not have"},
+        )
+    )
+    report = translate.review(client, "claude-opus-9", book, ["de"], None)
+    found = translate.translated("de", PAGE)
+    assert (found[ENGLISH[1]], found[ENGLISH[3]]) == ("Siehe 1.250 Läufe.", "Dritter.")
+    assert "| German | 3 | 1 | 1 | 0 | 9 and 0 cached | 5 |" in report
+    details = (tmp_path / "_build" / "corrections.md").read_text(encoding="utf-8")
+    assert "run of an experiment" in details and "NOT USED, the digits differ" in details
+    assert (
+        "Check these paragraphs of it: 0, 1, 3."
+        in sent[0]["params"]["messages"][0]["content"][1]["text"]
+    )
+
+
+def test_a_batch_of_an_earlier_run_is_collected_and_not_sent_again(book, monkeypatch):
+    claude(monkeypatch)
+    monkeypatch.setattr(translate.Translator, "system", [], raising=False)
+    client, sent = service(reading("de-0"))
+    translate.review(client, "claude-opus-9", book, ["de"], "msgbatch_1")
+    assert not sent

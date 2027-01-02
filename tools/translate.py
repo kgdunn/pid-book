@@ -6,8 +6,9 @@
 
     uv run --script tools/translate.py status      # what is missing; sends nothing anywhere
     uv run --script tools/translate.py translate   # needs ANTHROPIC_API_KEY, and costs API credits
+    uv run --script tools/translate.py review      # the same: a second reading of what is translated
 
-Both read the English of today from ``make gettext`` (``_build/locale/``). ``translate`` takes one
+All read the English of today from ``make gettext`` (``_build/locale/``). ``translate`` takes one
 language at a time, page by page:
 
 1. Claude gets the brief, the term list and the whole page, in English and as far as it is translated,
@@ -22,6 +23,10 @@ language at a time, page by page:
 A paragraph that still fails stays in English, and the report names it. A page that is new to a
 language is written only when all of it is translated. ``.github/workflows/translations.yml`` runs
 this every week.
+
+``review`` has the second reader go through pages that are translated already. It is sent as one batch,
+which costs half as much and takes up to a day, mostly less than an hour. ``_build/corrections.md`` lists
+each correction with its reason.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ import argparse
 import csv
 import re
 import sys
+import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -37,6 +43,8 @@ from typing import NamedTuple
 
 import anthropic
 import polib
+from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
+from anthropic.types.messages.batch_create_params import Request
 from pydantic import BaseModel, ValidationError
 from translation_checks import MARKUP, image_texts, marks, same_numbers
 
@@ -54,7 +62,16 @@ COLUMNS = {
     "ko": "Korean",
 }
 GROUP = 8_000  # English characters to translate in one request
+REVIEW = 24_000  # and to read: most pages in one request, since each request holds the whole page
 NO_BREAK = "\u00a0"
+#: What the second reader looks for.
+READ = (
+    "Read each against its English and the rest of the page, as an editor who knows statistics: a wrong "
+    "meaning, something missing or added, a wrong term, another word than the page uses, or a sentence "
+    "that a native reader would not write. Return the whole corrected paragraph, with its number, only "
+    "where a change is needed. Leave out a paragraph that is good as it is, and do not change wording "
+    "only for taste."
+)
 CODE = re.compile(r"(`[^`]*`_{0,2}|\|[^|\s][^|]*\|)")
 INLINE = re.compile(
     r"(:[\w+.-]+:`[^`]*`|``[^`]*``|`[^`]*`__?|\|[^|\s][^|]*\|"
@@ -77,6 +94,14 @@ class Paragraph(BaseModel):
 
 class Reply(BaseModel):
     paragraphs: list[Paragraph]
+
+
+class Correction(Paragraph):
+    why: str
+
+
+class Corrections(BaseModel):
+    paragraphs: list[Correction]
 
 
 def has_words(english: str) -> bool:
@@ -312,12 +337,8 @@ class Translator:
             f'<translation number="{number}">{text}</translation>' for number, text in texts.items()
         )
         request = (
-            f"Someone else translated these paragraphs of the page into {COLUMNS[self.language]}. Read "
-            "each against its English and the rest of the page, as an editor who knows statistics: a "
-            "wrong meaning, something missing or added, a wrong term, another word than the page uses, "
-            "or a sentence that a native reader would not write. Return the whole corrected paragraph, "
-            "with its number, only where a change is needed. Leave out a paragraph that is good as it "
-            f"is, and do not change wording only for taste.\n\n{listed}"
+            f"Someone else translated these paragraphs of the page into {COLUMNS[self.language]}. "
+            f"{READ}\n\n{listed}"
         )
         better, _ = self.ask(group, [self.question(context, request)])
         better = {n: text for n, text in better.items() if n in texts and text != texts[n]}
@@ -331,12 +352,12 @@ class Translator:
         return {number: why for number, why in found.items() if why}
 
 
-def groups_of(gaps: list[Gap]) -> list[list[Gap]]:
-    """The gaps in groups for one request each: of one page, and of at most GROUP characters."""
+def groups_of(gaps: list[Gap], most: int = GROUP) -> list[list[Gap]]:
+    """The gaps in groups for one request each: of one page, and of at most ``most`` characters."""
     groups: list[list[Gap]] = []
     for gap in gaps:
         size = sum(len(g.english) for g in groups[-1]) if groups else 0
-        if not groups or groups[-1][0].page != gap.page or size + len(gap.english) > GROUP:
+        if not groups or groups[-1][0].page != gap.page or size + len(gap.english) > most:
             groups.append([])
         groups[-1].append(gap)
     return groups
@@ -399,6 +420,124 @@ def translate_language(
     return row, [f"- {COLUMNS[language]}, {note}" for note in notes]
 
 
+def as_batch(
+    client: anthropic.Anthropic, model: str, pages: dict[str, list[str]], languages: list[str]
+) -> tuple[list[Request], dict[str, tuple[str, list[Gap]]]]:
+    """The requests of a second reading, and the language and paragraphs that each is about."""
+    requests, about = [], {}
+    form = {"type": "json_schema", "schema": anthropic.transform_schema(Corrections)}
+    for language in languages:
+        reader = Translator(client, [model], language)
+        for page, messages in pages.items():
+            texts = translated(language, page)
+            context = as_context(page, messages, texts)
+            there = [Gap(page, n, m) for n, m in enumerate(messages) if has_words(m) and m in texts]
+            for group in groups_of(there, REVIEW):
+                numbers = ", ".join(str(gap.number) for gap in group)
+                request = (
+                    f"Someone else translated this page into {COLUMNS[language]}. Check these paragraphs "
+                    f"of it: {numbers}. {READ} Say in a few English words why. Write backslashes as the "
+                    "translation has them."
+                )
+                name = f"{language}-{len(requests)}"
+                about[name] = (language, group)
+                requests.append(
+                    Request(
+                        custom_id=name,
+                        params=MessageCreateParamsNonStreaming(
+                            model=model,
+                            max_tokens=32_000,
+                            system=reader.system,
+                            output_config={"effort": "high", "format": form},
+                            # Not marked for the cache: most pages are sent once only.
+                            messages=[
+                                {
+                                    "role": "user",
+                                    "content": [
+                                        {"type": "text", "text": context},
+                                        {"type": "text", "text": request},
+                                    ],
+                                }
+                            ],
+                        ),
+                    )
+                )
+    return requests, about
+
+
+def review(
+    client: anthropic.Anthropic,
+    model: str,
+    pages: dict[str, list[str]],
+    languages: list[str],
+    batch: str | None,
+) -> str:
+    """Have the second reader go through ``pages``; write its corrections, and return the report.
+
+    ``batch`` is the name of a batch that an earlier run sent and did not wait for: its results stay
+    for 29 days, so nothing is paid twice.
+    """
+    requests, about = as_batch(client, model, pages, languages)
+    if not batch:
+        batch = client.messages.batches.create(requests=requests).id
+    print(f"{len(requests)} requests in batch {batch}", file=sys.stderr, flush=True)
+    while client.messages.batches.retrieve(batch).processing_status != "ended":
+        time.sleep(30)
+    counts: dict[str, Counter] = defaultdict(Counter)
+    new: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
+    details = []
+    for result in client.messages.batches.results(batch):
+        language, group = about[result.custom_id]
+        count = counts[language]
+        if result.result.type != "succeeded":
+            count["unread"] += len(group)
+            continue
+        reply = result.result.message
+        count["in"] += reply.usage.input_tokens + (reply.usage.cache_creation_input_tokens or 0)
+        count["cached"] += reply.usage.cache_read_input_tokens or 0
+        count["out"] += reply.usage.output_tokens
+        try:
+            text = next(block.text for block in reversed(reply.content) if block.type == "text")
+            found = Corrections.model_validate_json(text).paragraphs
+        except (StopIteration, ValidationError):
+            count["unread"] += len(group)
+            continue
+        count["read"] += len(group)
+        gaps = {gap.number: gap for gap in group}
+        for correction in found:
+            gap = gaps.get(correction.number)
+            if gap is None:
+                continue
+            old = translated(language, gap.page)[gap.english]
+            better = tidy(correction.text, language, plain=is_image_text(gap))
+            wrong = problems(gap, better, language)
+            if better == old:
+                continue
+            count["refused" if wrong else "corrected"] += 1
+            if not wrong:
+                new[language, gap.page][gap.english] = better
+            details.append(
+                f"## {COLUMNS[language]}, {gap.page}\n\n"
+                f"{'NOT USED, ' + '; '.join(wrong) + '. ' if wrong else ''}{correction.why}\n\n"
+                f"- English: {gap.english}\n- Before: {old}\n- After: {better}\n"
+            )
+    for (language, page), texts in new.items():
+        write(language, page, pages[page], texts)
+    path = ROOT / "_build" / "corrections.md"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("\n".join(details), encoding="utf-8")
+    lines = [
+        "| Language | Read | Corrected | Refused by the checks | Not read | Tokens in | Out |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for language, c in counts.items():
+        lines.append(
+            f"| {COLUMNS[language]} | {c['read']} | {c['corrected']} | {c['refused']} | {c['unread']} "
+            f"| {c['in']:,} and {c['cached']:,} cached | {c['out']:,} |"
+        )
+    return "\n".join(lines)
+
+
 def newest_opus(client: anthropic.Anthropic) -> list[str]:
     """The newest Opus, and the one before it. The service lists its newest models first."""
     models = [
@@ -426,7 +565,7 @@ def status(pages: dict[str, list[str]], languages: list[str]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("what", choices=["status", "translate"])
+    parser.add_argument("what", choices=["status", "translate", "review"])
     parser.add_argument("--languages", nargs="+", default=list(COLUMNS), choices=list(COLUMNS))
     parser.add_argument(
         "--limit",
@@ -434,10 +573,17 @@ def main() -> None:
         default=60_000,
         help="English characters to translate in one run, for each language; the rest waits",
     )
+    parser.add_argument("--pages", nargs="+", help="review only these pages")
+    parser.add_argument("--batch", help="review: collect this batch of an earlier run")
     chosen = parser.parse_args()
     pages = english_pages()
     if chosen.what == "status":
         print(status(pages, chosen.languages))
+        return
+    if chosen.what == "review":
+        client = anthropic.Anthropic()
+        some = {page: pages[page] for page in chosen.pages or pages}
+        print(review(client, newest_opus(client)[0], some, chosen.languages, chosen.batch))
         return
     languages = [language for language in chosen.languages if find_gaps(pages, language)]
     if not languages:
